@@ -2,73 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87570606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 15:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D832606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 16:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b3eF1et6;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EVzUFfcX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L1iXjfy8;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZT6ajTqQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=P8IO3vCtqvqx1aEvOuucdUp2bScFUsgMzMfZHQJjoVA=; b=b3eF1et6d2XqO8
-	6NedLjA+LdsfNNsXeG2SdQMpIN69ngp4/fY/Ks8Aog66EaWrwZ7wXrmG6ddAwv6XBPCayUXBCGXgD
-	kz60nudEvuzRFh8Od+jsTw6VacLNqG/4rrcWfMd839z1/XG5rewJm9MTeB7gJ0xu13mxVxDJzy9S8
-	cnTZs7JFNfBIqFT6xeDPbwIPkUJRN8faklfeEs4iUIA0zlkRFfiETSCbYqYiuqHwjQfJrrZEZv3ma
-	at6gXJtyCZskffSPD9qQn4fG83uQyAvkdkZfLukjC9zG9+w8FgdIS8TMeklh0uX8AjR5s4WPiusgz
-	2F61L4D/RmaYjHouLUUA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NHGpgIfT9gkN8XNOZtZ1BNbjuZbQs+r1ps/kAc1Q9Es=; b=L1iXjfy8oVj5j7K9VRXrgs27hu
+	JmIbs8xTP+mlIYE7Wq0ZI4JHujkCwIzDXMgctjm+HA+BHmfUpgA/zvMsmRk7qau+nL3ID9O1gWn+5
+	vMoGe5zTxzxzgMqoBxk7FaEPSZJ8F4LO1XVU0wd/0PSJ4bv80TiXana2mxiRm703KdWQpciERLo3R
+	QG+5OszWtghSkC0ldnWgS+tckQQ/Ubr3llVSpTJthgxexyBx/Uyo42FcuYM//oCSslM9AWtJUjH0m
+	RzzTFn8pAvBg87z3QQEXI0wLJlZxZFQpaVKxZr5W4v3UXFzEVTbRHMwXpXAdQgZ8svk/r+Pandgcn
+	VUdeWNFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXKZn-00000000vbk-49wi;
-	Sat, 28 Nov 2026 15:43:00 +0000
-Received: from out-41.mta1.migadu.com ([2001:41d0:203:375::29] helo=mta1.migadu.com)
+	id 1xXKsP-00000000wB3-3DhQ;
+	Sat, 28 Nov 2026 16:02:13 +0000
+Received: from mail-pl1-x62b.google.com ([2607:f8b0:4864:20::62b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXKZl-00000000vbM-2NlC
+	id 1xXKsM-00000000wAd-2m0q
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 15:42:59 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Gc2MBCVr0cvJC0ixGH9EG0pqsnnL2S2e3AAX4gt4HeE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795880573; v=1; x=1796485373;
- b=EVzUFfcXIStrgw2PuPBOpB2Wz7vBv9fMq/B32eKaFseuxBWJu+nnVCpXPaMJ3R5++5MEc9xF
- 2orHXpICWhnT4QbSwNwtslnn282SUR6O87pz+aF9ZRAnm5bNCBfM8SeSfPeH6wHZsSYO70+YeqL
- 5mfO7CsuqQx0R0bThFuyBpG0=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 6482d69470591e88;
-	Sat, 28 Nov 2026 15:42:53 +0000
-X-Mizu-Trace-ID: 6482d69470591e88
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?UTF-8?q?Cl=C3=A9ment=20Blaudeau?= <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] KVM: arm64: Drop a pending MMIO access when injecting an unmasked SError
-Date: Sat, 28 Nov 2026 15:42:50 +0000
-Message-ID: <20261128154250.3059937-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261127-serror-drop-mmio-v2-v1-1-96bd01bef6d8@pereq.eu>
-References: <20261127-serror-drop-mmio-v2-v1-1-96bd01bef6d8@pereq.eu>
+	Sat, 28 Nov 2026 16:02:11 +0000
+Received: by mail-pl1-x62b.google.com with SMTP id d9443c01a7336-2f03920c477so75712805ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 08:02:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795881730; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y2f011siC9WOzn9stcQSK+Myq2G0qU5Inf7SpJF7cD0UEKG0+vmca95ZSFM3Q8NOa0
+         Nqax6m+JLJR36Sw8Bw6SaWlvSRbqGsE4SV425AEvth5LxZXw7HN/tf9vGE6Tbdst6VKk
+         iEJXnH/NiArFPpjB7yIBUo3l1Hd+67y5pEk9nbVGSRTwOPenLaU0MKVAylEG6MQB/Tjx
+         BLdMaVHElZS/jQQUDx853+DAbnPsOmPePwOR5skCtnM8PJl/vNv6HpwM/ucfuCl1BqEC
+         4ysR9lzYeF0EEo2a2RMfsNsetK47qnr6JzklMyd0tiwjjTM0CO+ESGsMXOU0KSmkBajy
+         jLig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=NHGpgIfT9gkN8XNOZtZ1BNbjuZbQs+r1ps/kAc1Q9Es=;
+        fh=09R2y2+xTJT0tX6pNao3qPtRvPyGR3I85OkzZ/DDuN0=;
+        b=WxhIl1gPW+xXMI7Sm2+w9YTusn2Qj4uAcyl78PWQZPBa9tcGTeiYCAzFogW5a3QXGj
+         Zwwvkk/yS8vAKQWd/p7rlLb6WkhhcDUp27Luop1M3kZNzV9m20uH2dHO/Igvm03A92li
+         RFMuk1GaURQkjZU70UTMCeFu2NrWMKa418fK2zyiVzMSthVZhTQvnFSQoGbYw0BmREqf
+         KGzw3+iWsTo/kQ/LB0A77kisKmXHMNlo523Cjp0XBPd8l9YlYj1ZSnPyhRutyWqdIvcN
+         w8ibvDMUwvJVT0XYttS1kZVAI8+FqzLervQF9X1wfBXMv/NhVIE0BvXGy+NoipFFHa3V
+         yWqQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795881730; x=1796486530; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NHGpgIfT9gkN8XNOZtZ1BNbjuZbQs+r1ps/kAc1Q9Es=;
+        b=ZT6ajTqQYml7cl/SMnmiKzIjen4MD21ANtw37Zi/LN37orzOHLFl+l6BRRmmOFfVUt
+         vQndsIhc2VApQ+542msagnvgkDyuGThv9G9hzIPDlFu2Tt8OXC8iuHcBDmi703F7DdoR
+         WnBNaaHykQ1me5mhDifr3kFBEK+oDsMinHwTFL++cgibSJ1uEPw4/UWX3enV1WTTVM3J
+         BodE5Wn876+WYpi9nruemzEgBR0IGBHeiflQHu7iyxKyNRG1Rsqq7TQ+RwChXJCzH2kO
+         AQZOFOvboX1Wa8Z+YQEnnMsMlo2cLuL8U4W8WLbyJ3C4CH8fX9GGaW+d2ImXB+/XAgDP
+         rbNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795881730; x=1796486530;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NHGpgIfT9gkN8XNOZtZ1BNbjuZbQs+r1ps/kAc1Q9Es=;
+        b=wOZSxdCS3H0R6YKO0rtPMMWdtZ/I0EVb75p9ph3DveOPaBSUrpNgjqpqgkk63EXj8i
+         Y5JAdJu5/doM53S4xtSiN/YRGRrzsdlFV2Dddnh+n5Sw/zMp+WS+dmpySf1CBmJRURm+
+         JX9FK7e6DY4fabpE0esTv9wCzBXz+rr6aQwHJ4xxTN6srQ7kJWKM7BoWixuMrqjnOQ5T
+         Y5WjLFKkkW1GVwG5WgoJpQFzagpabcbeotdFFWZXeKJjquGWQDSAYz+TbpQH7XAmdVDl
+         TU0Xun6QBn8A5pYGXimnM5Lk0FuJmALN67hZUftHWnHOyKfDJx+m8EyZ7cXpxGgHq4S4
+         Ap5A==
+X-Forwarded-Encrypted: i=1; AL+hErGLwMZt6lNkslMrsMfDBUOTPR4VwdGjiQlYNb4LXcKFME4X44IrK3N8ldXA5slddQXwfM8SFGEdMSdWdeKNS3WI@lists.infradead.org
+X-Gm-Message-State: APuU4Z80jUzPMn2F7V2VNC72XOy172FLc3Ypi+CvEuD6TgpPAbI4Tn/V
+	W/Irv1k7K4Od/ZcHBvuFfAtWPpblQ9RVh2wWL1Igj5Gfm3mszCmEtSEPs1Gn1NPqI5yvAcL61rP
+	llPXRJ7CPpQTupJBeg6aXWQUGNWP1N08=
+X-Gm-Gg: AZFdTZcWDnj0Xrii+vAyrQBLGkelDRC/jc659RD8UGt163PcoFgbuuQysyjzUDkvczB
+	Aqm96gkUcAxCQLXqcDyS4Vvhw5Y/Dhdfiki6D3GLAPU5DS4y4zJoLOVpumRlqu8d3KckM4AzHb9
+	OHNLyYbe54j+7xCDyHbedIEfZweKyXMoRNMrPsn+sLe0gTSbkd+oCVfeLwxENzouR5kl3rM9Rsy
+	9x+hP9bU7JKdTGObngUN5H8b2gMMMK1MMoMoYh5FFb5xzVbLk6oW2nVsbJSWQnW81cdIYxLi6SV
+	J9h84xUVZ8H9CQ9fcj8edvUQec5URpIYKPq+s3FHorQ7YfKqrw25nYo8GFnhEsjcNs/r2TA24QQ
+	IRRa2k+zrxECU2qFztYdnwcF8v61A4Jo4+fmdDQXyGFHQZPLfdBZKIBJvqZdzPu2i9lIFHnrvTq
+	3wBqkLPgnF3Dtm2h3dLtdwimMgYXdgG0ciefQXfSD71c+wjzML5H+/
+X-Received: by 2002:a17:902:dacc:b0:2ef:d54b:fb64 with SMTP id
+ d9443c01a7336-2f03f16ca9amr296567885ad.47.1795881729557; Sat, 28 Nov 2026
+ 08:02:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261017182455.1884-1-aamsdoumani@gmail.com> <20261017182455.1884-3-aamsdoumani@gmail.com>
+ <awnPKRtczyTiEcN0@willie-the-truck>
+In-Reply-To: <awnPKRtczyTiEcN0@willie-the-truck>
+From: Abdalla ElDoumani <aamsdoumani@gmail.com>
+Date: Sat, 28 Nov 2026 10:01:39 -0600
+X-Gm-Features: Aa3M54p_u_6mkEHPaD6ExPttp73kj64YHWdX--Ern0ly-UwQ8x2k4BuVhLkwJnc
+Message-ID: <CAB8CcCh+kCbC=5mM6ueqObnDudAkXAw+dv3oG01MdnKUC1__5A@mail.gmail.com>
+Subject: Re: [PATCH 2/2] kselftest/arm64: Check that PR_SVE_VL_INHERIT
+ survives a second exec
+To: Will Deacon <will@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Shuah Khan <shuah@kernel.org>, 
+	Mark Brown <broonie@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	Abdalla Eldoumani <abdalla.eldoumani@ucalgary.ca>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_074257_752058_BE4AF0B0 
-X-CRM114-Status: GOOD (  13.32  )
+X-CRM114-CacheID: sfid-20261128_080210_710421_65C1CADE 
+X-CRM114-Status: GOOD (  13.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,57 +122,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dan,
+On Fri, Nov 27, 2026 at 06:42:49PM +0000, Will Deacon wrote:
+> Since this TODO list was authored by Mark (Brown), it would be good for
+> him to assess whether or not your patch implements what he had in mind.
 
-On Fri, 27 Nov 2026 17:52:37 +0000, Dan Carpenter <dan@pereq.eu> wrote:
-[...]
-> diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
-[...]
-> @@ -396,6 +396,13 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
->                 return 1;
->         }
->
-> +       /*
-> +        * Like the emulated entry above, an unmasked SError cancels the MMIO
-> +        * access the vcpu exited on.
-> +        */
-> +       if (!(*vcpu_cpsr(vcpu) & PSR_A_BIT))
-> +               vcpu->mmio_needed = false;
+Mark, I took it to mean checking that the flag survives a second exec(),
+since one fork() and exec() is already tested. Happy to change it if you
+meant something else.
 
-This is the check I suggested on v1, but after taking a closer look I
-found an issue with the drop itself, which I missed then.
+> I can't see where the initial parent touches the prctl() and the way
+> you've added the fork() before we even print the selftest header looks
+> a bit weird to me.
 
-With the access dropped, the vcpu runs the same instruction again with
-the vSError pending, and the instruction faults at stage 2 again. For
-the first instruction after an exception return, R_RBZYL in the ARM ARM
-states:
+It's in the existing part of prctl_set_for_child(), just above the
+hunk. It sets min_vl | PR_SVE_VL_INHERIT and writes max_vl as the
+default. The middle process never calls prctl(), so the grandchild
+only gets min_vl if the setting made it through both exec()s.
 
-  If the first instruction after the Context synchronization event
-  generates a synchronous exception, the architecture does not define
-  whether the PE takes the asynchronous exception or the synchronous
-  exception first.
+The early return in main() is there because the middle process is
+vec-syscfg run again through /proc/self/exe, and it can't print TAP
+output. I can move it into a small helper next to rdvl-sve and
+rdvl-sme in a v2 so main() is left alone. I'll wait for Mark first.
 
-If the PE takes the abort first, the vcpu exits on the same access
-again and the next KVM_RUN completes it. The emulated entry isn't
-affected, since KVM emulates it before the vcpu runs.
+(Resending as plain text, the lists rejected my first copy.)
 
-So I don't think the drop can be relied on, and I'd leave the code as
-it is. Could you instead make your selftest not depend on whether the
-access completes for a vcpu without EL2?
-
-Regarding Sashiko's finding, that isn't an issue, since NMEA doesn't
-affect a virtual SError. The description of SCTLR2_EL1.NMEA reads "This
-field has no effect on the masking of virtual and delegated SError
-interrupts."
-
-Cheers,
-/fuad
+Thanks,
+Abdalla
 
