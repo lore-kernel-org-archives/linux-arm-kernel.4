@@ -2,105 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D62606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 18:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A21606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 18:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NW7fx8r2;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPNAmfen
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kg584wv9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYr7HZxn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=; b=NW7fx8r2KcluHcz8v59cBPSRkN
-	w418WJeIP2Yc41Ov6xtQwF8J5gop9Vur1NO8LVXqAAxSpuEburI5FU/Cw6yA7847gIhDT3BeGp4gV
-	j4KG3xfhr3SQe63gcyyLGnmXgZpJIuzSwhAtP7BGt+8RpPGrr++S5oKqEwetGkT5seTUsQ8nsxunj
-	AHJkxVbRGdiPAnI40mUBJv3H3An5R1wUZQDz2EU/2ObMim2OkKQ4KN7tjZ075YaF8m2ZENDab8R7D
-	f9JiD5xLnoizcRZoASbl4QXPl5N5NmoRlFZy3BMnHM3QUEPAOF3zDQY0+/tpMq213BbGiyabsYXdS
-	u1Lu8EEQ==;
+	bh=Uv33dSmkynq4CdBu0L0/9PIUy5J3a+8OHp7PVunZ0Kk=; b=Kg584wv9Hon3likAUvR4Eutdor
+	AvdgYokVsxnGxMJW5c7xl/Ejp8AstzTFY0vPXuzvsV+MrppxEx9ulW/heHkGemUWIeq1BNTWkotlN
+	4+rP5RlM+uLrcnH9AFAnS4pSVZ+KlJMRJ5zcqVpsMr7X9iYUUXSk63l4fgzI2Mx94xoXemi9hV9wa
+	zg0FwQe2HsMT+gSHdikUJlQoQhBTsoXYvp/+isiflh28K1KqhImuMjwIo3xv1S836n3F9eWsCjvCJ
+	9aLaUXfTgW4kqZ6VIh92cb65jaLwei4wHw4WiujSPSpgvpm02ZtTZlJp4Oi3S4K5occR96ufwzzMK
+	OMdUpk7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNCQ-000000016gA-0grS;
-	Sat, 28 Nov 2026 18:31:02 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xXND8-000000016ml-1EOB;
+	Sat, 28 Nov 2026 18:31:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNCN-000000016fX-3F0H
+	id 1xXND6-000000016mX-3G6M
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 18:31:00 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so93261405e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 10:30:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795890658; x=1796495458; darn=lists.infradead.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
-        b=lPNAmfeniR9O2+o53O5qq7pYK6pikFHOBliwGljV0qtgPb1dRA3qnsz8vsTpJ8MEoG
-         ZHLYH7iN3OC1bqOzK1bE4Imp2orRAuIYfmdzU9Mn7X8iyQ4i+TmG8lznOtF5GQLx7zsO
-         LIWRoAmrIADaK1WNtNSFhKPNMDwmsuLo4i88TUOCD2ETRivQRRdKoZtrcyXJF/ezQhTN
-         tExw0plwdc/zmdUb3tvKxzYXZQWYsJLXNe5Qy2WxppXnhLB5x1YypTPZzC7fCGEYu3AD
-         MUACOn8brkAosx/zDQmcsh1LDjdbt5hmqrqPD5TG6Fo28BroYlA4aD6rVwWoX8bu9hmh
-         mPKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890658; x=1796495458;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
-        b=IQ6P8Emq1kYzF1tMDfXwRqh9BH3Y0XtS3a05BVD6X62R5FiA0jBEpD1SyN8YWfVaAs
-         E95LGzSGtnbl1AlW9S7XXC2sX9lf2zq0MlRjPgz5nanEUmbeADBAsbiaTURD7nWZBK7E
-         Yc+pS2nZT0apN07QpP6uQQZAGznLfQutLt3X58MQoOBqFMBBbV8g4Ck9VQ6B8wPfAD++
-         RymrjZpaXSa1FJwh0r9DlLO7HMzuBTT/tKg9TjD8mR+ata4W0GosaXF34P3uziJpz1Am
-         BRxHt7wDTrz3W920TkRQvC45HyNF0ioulIrccW7By1PU5UynVOFeW9FmEjLifG3K3MVT
-         aRMA==
-X-Forwarded-Encrypted: i=1; AL+hErFnxXyLlKIfcC48Ap6T9xqjr5hOCPLkL/97LAq16tKEdWk9+WXCx/5KLsL2sk30wn9vCHCcduPAciCaEynpBqs+@lists.infradead.org
-X-Gm-Message-State: APuU4Z/5cYOv6NkS8hDsqvecqPALs62W9hiGxzXW1vpm5trEUhqYNcsn
-	ay89fNH+xK65xO2kZtNuhMtQOjPh4FgNnMLKV7BHWkRot67/TeHdVVUR
-X-Gm-Gg: AZFdTZfjggQIv7VoFfzqE5Dvpyg1aLzwlYk6v6ffdqC36nKtCIxqIP/5x66H66lDwBR
-	f97Cp9fYFteaEMy7OITxZNzr7lKwQQX9JyqeP9dyskSRDWMcT/z/1cKzVaOCsBc4mSn5FAeQaJy
-	2PCOkgQBbCOiuYAHDekSW/zIHSUGnYn8SPta+PZrvWKPWDaY4sMMJOi/TadaPObl6/E41y+jHmI
-	c65Ud3nNVxVmRCftZliXzNwpqs7tnF+1yIeb1Ljdq21QU9qzeTMdOJkHDwSSk6AV8rYHu9tWYHE
-	ZWHpAGLsGNNiRfTCScEx3Umo1a1GmPpLgnrbJR0auxAPxCLDw7fW9MhTh2f2mDp+XK7Czwac+SB
-	KObcWv+HF0uyF3x3Bzl6xx5pnX7Rrngp5POUHDV/DtH1h4pgt7ohrKm1lF+YXnzv2NArw0K6bLZ
-	vX8dEsB/fTeGPoGafJkRUbR4X9uDPk1v6Zj9NEEtyKwYvdGvCXDa6JMMVCvTFVzJDjCdfmYBgvG
-	V9jEM/JD+VL0Ih8aaeuYijWRyp6wc2XOg++1PM1CHbuvbaPy+UnVm4two2tvn60y7ngH6NvesfA
-	PciDH04IKoIpM6cr4CfuEThyDprH+0isu7CQZ2EP32p6ZBcUoVJevzSTjOZ8ttBUPSVSnZugubJ
-	ViRLQLEKrOtybfj5o4cbvJyeXNvmJFPiQB05O7398J7U4GW98lCwKRjd+64Ji+rLT4qFQFQS8/6
-	MGlxCHQV6lj9qVc7Fqqns7X6221FII4FaBZnvAby1GvbRgLqYWyPmTmOHaDUHj3W7cApg/mbVyM
-	BlQo1u4zZKL2W0Nr6xdz1rTrg==
-X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr690441835e9.12.1795890657825;
-        Sat, 28 Nov 2026 10:30:57 -0800 (PST)
-Received: from jernej-laptop.localnet ([2a00:ee2:6a02:9300:bb69:6bcf:1b11:e85b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm772328825e9.1.2026.11.28.10.30.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:30:57 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Maxime Ripard <mripard@kernel.org>, Paul Kocialkowski <paulk@sys-base.io>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- Hans Verkuil <hverkuil@kernel.org>, aiyengar1990@gmail.com
-Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-Subject: Re: [PATCH v2 1/2] media: cedrus: fail buffer allocations that do not fit
- with -ENOMEM
-Date: Sat, 28 Nov 2026 19:30:56 +0100
-Message-ID: <RfFbI8ONQVOfjM3r1bq-gw@gmail.com>
-In-Reply-To: <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
-References: <20261128-b4-cedrus-generic-fixes-v2-0-af8472be660b@gmail.com>
- <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
+	Sat, 28 Nov 2026 18:31:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3E2FC44706;
+	Sat, 28 Nov 2026 18:31:44 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795890704;
+	b=fxjStLHtrDJDb2ZtqlVRn3UBDSlEGaTq4KTQdGdrCQTx6uUF7M3TNLMa9MMQUJSEvcMz
+	 Cbhmz4L1wQ9EN0zNiGTqnD6Lu0oFjo9paEBQIItjNyx5UoVerj1CeJ1xbmcY8/fyak/5U
+	 9L0A5DWKW2Ynk6tXFc6iHfxw3VBGaxjxofmfwRiqH4eY13GsNJZ54zPULGM2ETs/hvbYB
+	 L4VYb0QInQbtpJGqZWu73uPM7EXNBwwNI79aNrQeDecXrrZeRvToSdu3s9+ONIFjGIytS
+	 3Sbdnv2swefc3+394eUQiW7jdJrdqVWV4+FVZmbfdLMI9/wP5cNfiV4cY9NfTEmgsLA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795890704;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Uv33dSmkynq4CdBu0L0/9PIUy5J3a+8OHp7PVunZ0Kk=;
+	b=sqSQmi3/6xiKs0DVXWlqZe0cbMrKtXg6JuGaGO9HnnJBSDGtt7TYW612S+rVsx/Mfjo9
+	 LRBI5zs3AzaY2RuQF+duC8rYVkdsCPznP0ISeoP+8usDLdAByQDRQhM4QYr75WqhDFQxh
+	 c59bpawDb8CPvXEM0ZgalqRLg7gZpBu04BApBQAWEasyshQPPKPD1d7s/XyJ1w4eZS2rm
+	 nDnRTtM5iLaIK4y+2iahtseqdpeC0Ua8iHdlrp66y5WYKc2V0FEDuth+oXSlYTX+GJC4f
+	 fn+CKN5LHTOQdHSHzhrLRIpPcCOHduhpQuShIbQzoxMEg1guX7H0WwtwCcLQkn2riAA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D99C1F00893;
+	Sat, 28 Nov 2026 18:31:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795890704;
+	bh=Uv33dSmkynq4CdBu0L0/9PIUy5J3a+8OHp7PVunZ0Kk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XYr7HZxn0KGne3ltTQwkXKMy0MFtAeWZ/KcVV9AyrFMmA+FzknTcaZngRGh9gmQEx
+	 OhJ97v2c0YfvlPh6Pg5OEDcQng/jNqwPk4VMZAbSpbvioNTylVcmILUfUB8mRuboAQ
+	 JC/zs9zHon8ulpfcGZNhaz9UALeE45VxneGEHOk6H3UKRWmplikZT+4D/TlM6YnSn7
+	 vcfLpO5XSCBXaOQVyq8xDnkaOXJVxBkiO0Cgkk/Kyj4SNWuiHj29du0YMYRfdgS3BW
+	 GFDPv/DGsg+w0QbW0Ylm2tUGyDpDM69+pBD1Wgbai97P+3CzSy2F4bb95HWrveEHad
+	 qBY73U7fhaHHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 19C474E1E6;
+	Sat, 28 Nov 2026 18:31:43 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sat, 28 Nov 2026 18:28:30 +0000
+Subject: [PATCH 6.6.y] KVM: arm64: vgic-v3: take an LPI reference in
+ vgic_v3_save_pending_tables
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_103059_823786_C7DE8B5A 
-X-CRM114-Status: GOOD (  13.84  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-vgic-66-v1-1-42c9b298dd47@certik.com>
+X-B4-Tracking: v=1; b=H4sIAE0dC2sC/y2MQQ7CIBAAv9Ls2a2AKVG/YjwA3bZrDBi2Npqmf
+ xfU40wms4JQZhI4NytkWlg4xQJ610CYXBwJuS8MRhmrtTniMnJAa9EPBwqdOnXKaSj1I9PAr+/
+ pAra17RuuPy1Pf6Mw10sNvRNCn10MU1VCsZ9TumP1+/8dtu0Da8cLZZoAAAA=
+X-Change-ID: 20261128-vgic-66-bf3ec50950a1
+To: stable@vger.kernel.org
+Cc: Qihang <q.h.hack.winter@gmail.com>, Oliver Upton <oupton@kernel.org>, 
+ Marc Zyngier <maz@kernel.org>, kvmarm@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795890509; l=5156;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=UY6rhXp3UTm9G5h9OzeaO1EkD8Fe6erxDeZcgb6uqxg=;
+ b=+ewcjb/ddFuW/9+OrDUyaqW3XuFCj+IVrSuckw+tB9NHxweBuNnj+TlG5JSHuL/hDzOu9ofO5
+ wOf6YUcp9IaB7mnKWlMTiwNQHvCJ8rqfOUk6n7MCOjyX3mxGyUsN36k
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,64 +110,157 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dickson.wu@certik.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dne sobota, 28. november 2026 ob 18:35:52 Srednjeevropski standardni =C4=8D=
-as je Arun Iyengar via B4 Relay napisal(a):
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> Behind an IOMMU, vb2-dma-contig builds buffers from GFP_KERNEL pages,
-> so a buffer pool that does not fit in memory invokes the OOM killer.
-> CMA allocations fail directly and are not affected.
->=20
-> Set __GFP_RETRY_MAYFAIL on both queues: the request then returns fewer
-> buffers or -ENOMEM.
->=20
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+From: Qihang <q.h.hack.winter@gmail.com>
 
-Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+commit f5b8f203bfc07a5a257dff859e66d2c500f9f509 upstream.
+
+vgic_v3_save_pending_tables() iterates dist->lpi_xa using xa_for_each()
+and dereferences the returned struct vgic_irq in the loop body without
+holding a reference on the LPI.
+
+The xarray iterator only provides temporary RCU coverage while looking up
+the current entry. That is not sufficient for this loop body, which reads
+fields from struct vgic_irq and performs guest memory accesses before the
+iteration completes.
+
+A concurrent path can trigger this race: the irqfd cached injection path
+(vgic_its_inject_cached_translation) obtains a transient LPI reference
+via vgic_its_check_cache() without holding kvm->lock, vcpu->mutex,
+config_lock, or its_lock. If guest ITS DISCARD then drops the cache and
+ITE references under its_lock, the transient inject reference may become
+the final one. When vgic_put_irq() drops it, the LPI is erased from
+lpi_xa and freed via kfree_rcu(). Meanwhile, vgic_v3_save_pending_tables()
+may still hold a stale pointer obtained from the xarray iterator and
+dereference it after the RCU grace period completes.
+
+Fix this by re-fetching each iterated LPI via vgic_get_irq(), which takes
+a stable reference, and dropping it with vgic_put_irq() on all paths.
+This matches the pattern already used by other lpi_xa iterators in the
+vgic ITS code.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20260807025534.34125-1-q.h.hack.winter@gmail.com
+Signed-off-by: Oliver Upton <oupton@kernel.org>
+[ adapted to 6.6.y: pin each LPI under the list lock before use ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+This one never made it to 6.6.y. 6.12.y got it as 4000462866bc, but
+6.6 still keeps LPIs on lpi_list_head rather than the lpi_xa xarray,
+so the upstream patch doesn't apply. The backport takes a reference on
+each LPI under lpi_list_lock, drops the lock for the guest memory
+accesses, then retakes it to step to the next entry and drop the
+reference with __vgic_put_lpi_locked(). That's the same idea as
+upstream's vgic_get_irq()/vgic_put_irq() pairing.
+
+Tested on 6.6 (e2bb30811e06): arm64 W=1 build of vgic-v3.o, base vs
+patched, no new warnings. Both kernels booted under QEMU TCG with KVM
+initialized. The KVM vgic_init selftest fails the same way on both at
+memslot deletion, so it doesn't cover this path, and I didn't hit the
+race itself. Build and boot only.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ arch/arm64/kvm/vgic/vgic-v3.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/arch/arm64/kvm/vgic/vgic-v3.c b/arch/arm64/kvm/vgic/vgic-v3.c
+index 3dfc8b84e03e..a34c1b95964e 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3.c
++++ b/arch/arm64/kvm/vgic/vgic-v3.c
+@@ -377,9 +377,11 @@ static void map_all_vpes(struct kvm *kvm)
+ int vgic_v3_save_pending_tables(struct kvm *kvm)
+ {
+ 	struct vgic_dist *dist = &kvm->arch.vgic;
+-	struct vgic_irq *irq;
++	struct list_head *head = &dist->lpi_list_head;
++	struct vgic_irq *irq, *next;
+ 	gpa_t last_ptr = ~(gpa_t)0;
+ 	bool vlpi_avail = false;
++	unsigned long flags;
+ 	int ret = 0;
+ 	u8 val;
+ 
+@@ -396,16 +398,21 @@ int vgic_v3_save_pending_tables(struct kvm *kvm)
+ 		vlpi_avail = true;
+ 	}
+ 
+-	list_for_each_entry(irq, &dist->lpi_list_head, lpi_list) {
++	raw_spin_lock_irqsave(&dist->lpi_list_lock, flags);
++	for (irq = list_first_entry(head, struct vgic_irq, lpi_list);
++	     !list_entry_is_head(irq, head, lpi_list); irq = next) {
+ 		int byte_offset, bit_nr;
+ 		struct kvm_vcpu *vcpu;
+ 		gpa_t pendbase, ptr;
+ 		bool is_pending;
+ 		bool stored;
+ 
++		vgic_get_irq_kref(irq);
++		raw_spin_unlock_irqrestore(&dist->lpi_list_lock, flags);
++
+ 		vcpu = irq->target_vcpu;
+ 		if (!vcpu)
+-			continue;
++			goto put_irq;
+ 
+ 		pendbase = GICR_PENDBASER_ADDRESS(vcpu->arch.vgic_cpu.pendbaser);
+ 
+@@ -416,7 +423,7 @@ int vgic_v3_save_pending_tables(struct kvm *kvm)
+ 		if (ptr != last_ptr) {
+ 			ret = kvm_read_guest_lock(kvm, ptr, &val, 1);
+ 			if (ret)
+-				goto out;
++				goto put_irq;
+ 			last_ptr = ptr;
+ 		}
+ 
+@@ -428,7 +435,7 @@ int vgic_v3_save_pending_tables(struct kvm *kvm)
+ 			vgic_v4_get_vlpi_state(irq, &is_pending);
+ 
+ 		if (stored == is_pending)
+-			continue;
++			goto put_irq;
+ 
+ 		if (is_pending)
+ 			val |= 1 << bit_nr;
+@@ -436,11 +443,16 @@ int vgic_v3_save_pending_tables(struct kvm *kvm)
+ 			val &= ~(1 << bit_nr);
+ 
+ 		ret = vgic_write_guest_lock(kvm, ptr, &val, 1);
++put_irq:
++		raw_spin_lock_irqsave(&dist->lpi_list_lock, flags);
++		next = list_next_entry(irq, lpi_list);
++		__vgic_put_lpi_locked(kvm, irq);
+ 		if (ret)
+ 			goto out;
+ 	}
+ 
+ out:
++	raw_spin_unlock_irqrestore(&dist->lpi_list_lock, flags);
+ 	if (vlpi_avail)
+ 		map_all_vpes(kvm);
+ 
+
+---
+base-commit: e2bb30811e063ce0db964484357973b855b06572
+change-id: 20261128-vgic-66-bf3ec50950a1
 
 Best regards,
-Jernej
-
-> ---
->  drivers/staging/media/sunxi/cedrus/cedrus_video.c | 2 ++
->  1 file changed, 2 insertions(+)
->=20
-> diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_video.c b/drivers/=
-staging/media/sunxi/cedrus/cedrus_video.c
-> index ad4ec3490775..9b2d24e77fdb 100644
-> --- a/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-> +++ b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-> @@ -602,6 +602,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *s=
-rc_vq,
->  	src_vq->dev =3D ctx->dev->dev;
->  	src_vq->supports_requests =3D true;
->  	src_vq->requires_requests =3D true;
-> +	src_vq->gfp_flags =3D __GFP_RETRY_MAYFAIL;
-> =20
->  	ret =3D vb2_queue_init(src_vq);
->  	if (ret)
-> @@ -616,6 +617,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *s=
-rc_vq,
->  	dst_vq->timestamp_flags =3D V4L2_BUF_FLAG_TIMESTAMP_COPY;
->  	dst_vq->lock =3D &ctx->dev->dev_mutex;
->  	dst_vq->dev =3D ctx->dev->dev;
-> +	dst_vq->gfp_flags =3D __GFP_RETRY_MAYFAIL;
-> =20
->  	return vb2_queue_init(dst_vq);
->  }
->=20
->=20
-
-
+--  
+Dickson Wu <dickson.wu@certik.com>
 
 
 
