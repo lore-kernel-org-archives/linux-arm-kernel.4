@@ -2,65 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB27606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 20:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3134F606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 21:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mssMAEum;
-	dkim=pass (2048-bit key, unprotected) header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0UEoIVJB;
+	dkim=pass (2048-bit key) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=p3GaGfXJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:In-Reply-To:References:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=; b=mssMAEum8hMnGuI2UW1rDZfo5F
-	yYMTm68O3FWb1T6Pu5vdmLzDLtX4E6XgMOwVymMZMUTSkajpl5B+UrbeRDI00NCrDw0/6Qq2Qw3IY
-	fzwwaFt2X1HY+Iy1H4OfRhtzhdnSrBpyKXpSrAhGlFbfWlk1G+uCGp8k9SP07Lkt4anzRQz0IkRP/
-	3Az/ArUoM6vi8UNz5oaZBqrUSUI27PnhmmCfWNErK8yFJzFLZ7MuOsbU9ytTNprpc6RA07DUgkCUY
-	2EQMNQd/5ff3MQlmxTCBTE927m2kDlSX3hrIcxpONwuP5WkLuy7bPK67fHZekc5mVkzJmRUNTywKv
-	0kvopPZw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=O02And2mFs0AauGjC7sbLOJneyg+0ovKYyqg8rPiEbY=; b=0UEoIVJBAiVXB/
+	dwRAAhFMcYvkiV9J/beAN8pZoXFhmCrbKLy9nL+YVcNUKinhRaW4x7k7oet1d7VxZRWZcUhOCjYCR
+	j++Z4UnGC3u9h8urZr2gR8kBI8eXr7FPmw+8FkEH8LqK3y91E6dFsbA8RxMxxDV9JYgP8IQ9b/fEB
+	oJNoIgLEuIOwemZNfm9qYNdY4RKIkliTad7Egog0Di7Bj4QB9PD/bbLAOj4vK1+NX2Pnx44Ax5yZx
+	C50tEGYZqeT6TNr8yMh0A1lPn7L3FPskqnsEAhA0nyibmAgg6ZmHOJ8/zNqFDHCA6bavHkyfyGj5r
+	oINLQpS2OF8M05mbLxHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXPVh-00000001ByE-1dxr;
-	Sat, 28 Nov 2026 20:59:05 +0000
-Received: from out-1.mta0.migadu.com ([2001:41d0:1004:224b::1] helo=mta0.migadu.com)
+	id 1xXPuQ-00000001CmY-2tWO;
+	Sat, 28 Nov 2026 21:24:38 +0000
+Received: from smtp-23.smtpout.orange.fr ([80.12.242.23] helo=smtp.smtpout.orange.fr)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXPVe-00000001Bxm-07Mt
+	id 1xXPuM-00000001Cm9-3cfw
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 20:59:03 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
- c=simple/simple; d=postmarketos.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795899537; v=1; x=1796504337;
- b=P3Ao12PQz57RYVd1/cr5bgQSVKj7tTu2Kjzkykfx61x1gauWe49FBUhsslQj9ObjEgVyoqAR
- /YyscpaG1du4GqYnXQ4A3mLH4vXf4GEYzrIaBMZwPo6FtgfdtGkNUhqF/AXW/S7di0lQsjx8a7l
- nzLtNOeJmA7FrInkqQqURIDfBOSEE5wV4f4ykw3/YlsMchux1NTcuJmlE0UYu9REBEmSEtTekMg
- cE/QT/eX9lWtKAY6YKD4yeH9WlvEAlXjo1pQfGLeKGb5IzxPsT1S2impQulNqUnOiDo9VrxjjC4
- PUMad6IouHaYTqvMDa0fVgEwTdsbYK6sOs0u9JpbzoB5Q==
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id db0d9ad53f6f7032;
-	Sat, 28 Nov 2026 20:58:56 +0000
-X-Mizu-Trace-ID: db0d9ad53f6f7032
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 28 Nov 2026 20:58:09 +0000
-From: Ferass El Hafidi <funderscore@postmarketos.org>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede <hansg@kernel.org>, David Heidelberg <david@ixit.cz>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Val Packett <val@packett.cool>, Hendrik Noack <hendrik-noack@gmx.de>, Ferass El Hafidi <funderscore@postmarketos.org>, Sasha Finkelstein <fnkl.kernel@gmail.com>, Jeff LaBundy <jeff@labundy.com>, linux-input@vger.kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] Input: wacom_w9000 - rely on touchscreen_parse_properties() for resolution
-User-Agent: meli/0.8.13
-References: <20261103044708.2461481-1-dmitry.torokhov@gmail.com> <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
-In-Reply-To: <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
-Message-ID: <tp8cy3.3dx4chclbanza@postmarketos.org>
+	Sat, 28 Nov 2026 21:24:37 +0000
+Received: from [IPV6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b]
+ ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
+	by smtp.orange.fr with ESMTPSA
+	id XPuCxQ2qHCCXKXPuCxje1X; Sat, 28 Nov 2026 22:24:29 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
+	s=t20230301; t=1795901069;
+	bh=O02And2mFs0AauGjC7sbLOJneyg+0ovKYyqg8rPiEbY=;
+	h=Message-ID:Date:MIME-Version:Subject:To:From;
+	b=p3GaGfXJbkJzMkECIQekcF47Dz7kJ1+4774RhZSfRH7mE1/ZNYBBLqfBGMOtWZH/U
+	 S+KhEM12edEORA+1NN5rRKD0KFmasJu0HXIHtGOZm2g/UGWBDAeZwMOGe43R2VkpHa
+	 csdIZczB1jCsSc/vLpErisFhuvpmIZAgYJnEw+VmR8lQb6L+hatN3br5EyUVDjAg43
+	 ShmLfxXG658gKGvuFDVk4ZENaeXliOhEOTlSxDOQTGjG2ZaCHMtiReMIf5574cdzZE
+	 h2+9L6NkOx1Pd9X8uAoVIKQoUhX6GY9tTTtHH8pWDJNwvwF+28T/O//Qlv7cMjWaeY
+	 +HBxzx9cLqsrg==
+X-ME-Helo: [IPV6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b]
+X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
+X-ME-Date: Sat, 28 Nov 2026 22:24:29 +0100
+X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
+Message-ID: <abd8cab5-11cb-441e-884c-cb738287a871@wanadoo.fr>
+Date: Sat, 28 Nov 2026 22:24:23 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: ethernet: cortina: Use
+ devm_clk_get_enabled() in gemini_ethernet_port_probe()
+To: Markus Elfring <Markus.Elfring@web.de>, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, Jakub Kicinski
+ <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Fabio Estevam <festevam@gmail.com>, Florian Fainelli <f.fainelli@gmail.com>,
+ Frank Li <Frank.Li@kernel.org>
+References: <1dfbd918-ad30-454c-88f5-8d162ab469ae@web.de>
+From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+Content-Language: en-US, fr-FR
+In-Reply-To: <1dfbd918-ad30-454c-88f5-8d162ab469ae@web.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset=utf-8; format=flowed
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_125902_671612_1526D31A 
-X-CRM114-Status: UNSURE (   5.18  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261128_132435_319078_249950CF 
+X-CRM114-Status: GOOD (  19.00  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,32 +82,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 03 Nov 2026 04:47, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
->The input core's touchscreen_parse_properties() helper now parses the
->touchscreen-x-mm and touchscreen-y-mm properties and calculates axis
->resolution in units per millimeter automatically, including handling
->axis swapping.
->
->Rely on touchscreen_parse_properties() to configure axis resolutions and
->remove the manual property parsing and resolution assignment block in
->wacom_w9000_probe(), along with the now-unused local variable.
->
->Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
->---
-> drivers/input/touchscreen/wacom_w9000.c | 10 ----------
-> 1 file changed, 10 deletions(-)
->
+Le 28/11/2026 à 17:36, Markus Elfring a écrit :
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Sat, 28 Nov 2026 17:18:49 +0100
+> 
+> * Reuse existing functionality from devm_clk_get_enabled() instead of
+>    keeping duplicate source code.
+> 
+> * Delete a clk_disable_unprepare() call on an error handling path.
+> 
+> * Omit the label “unprepare”.
+> 
+> This issue was detected by using the Coccinelle software.
+> 
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+> ---
+>   drivers/net/ethernet/cortina/gemini.c | 30 +++++++++------------------
+>   1 file changed, 10 insertions(+), 20 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
+> index 3ed8b1ae0bbc..73842a4ddf99 100644
+> --- a/drivers/net/ethernet/cortina/gemini.c
+> +++ b/drivers/net/ethernet/cortina/gemini.c
+> @@ -2517,25 +2517,19 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
+>   	port->irq = irq;
+>   
+>   	/* Clock the port */
+> -	port->pclk = devm_clk_get(dev, "PCLK");
+> -	if (IS_ERR(port->pclk)) {
+> -		dev_err(dev, "no PCLK\n");
+> -		return PTR_ERR(port->pclk);
+> -	}
+> -	ret = clk_prepare_enable(port->pclk);
+> -	if (ret)
+> -		return ret;
+> +	port->pclk = devm_clk_get_enabled(dev, "PCLK");
+> +	if (IS_ERR(port->pclk))
+> +		return dev_err_probe(dev, PTR_ERR(port->pclk),
+> +				     "failed to get and enable a clock\n");
+>   
+>   	/* Maybe there is a nice ethernet address we should use */
+>   	gemini_port_save_mac_addr(port);
+>   
+>   	/* Reset the port */
+>   	port->reset = devm_reset_control_get_exclusive(dev, NULL);
+> -	if (IS_ERR(port->reset)) {
+> -		dev_err(dev, "no reset\n");
+> -		ret = PTR_ERR(port->reset);
+> -		goto unprepare;
+> -	}
+> +	if (IS_ERR(port->reset))
+> +		return dev_err_probe(dev, PTR_ERR(port->reset), "no reset\n");
+> +
+>   	reset_control_reset(port->reset);
+>   	usleep_range(100, 500);
+>   
+> @@ -2596,24 +2590,20 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
+>   					port_names[port->id],
+>   					port);
+>   	if (ret)
+> -		goto unprepare;
+> +		return ret;
+>   
+>   	ret = gmac_setup_phy(netdev);
+>   	if (ret) {
+>   		netdev_err(netdev,
+>   			   "PHY init failed\n");
+> -		goto unprepare;
+> +		return ret;
+>   	}
+>   
+>   	ret = register_netdev(netdev);
+>   	if (ret)
+> -		goto unprepare;
+> +		return ret;
+>   
+>   	return 0;
+> -
+> -unprepare:
+> -	clk_disable_unprepare(port->pclk);
+> -	return ret;
+>   }
+>   
+>   static void gemini_ethernet_port_remove(struct platform_device *pdev)
 
-Acked-by: Ferass El Hafidi <funderscore@postmarketos.org>
+NACK.
 
-Best regards,
-Ferass
+This patch will generate an unbalanced clk_disable_unprepare() call when 
+.remove() is called.
+
+CJ
 
