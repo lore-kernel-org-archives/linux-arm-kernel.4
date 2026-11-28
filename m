@@ -2,63 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F633606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 18:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C25606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 19:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QOtwnOtn;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=RbwgLavl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ncK4S33r;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DN2PjBvR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bD+u1GSoGUo9De3k7P6T7dy69rP9VHGiIPN7UvmwbWA=; b=QOtwnOtnGxoINy
-	j/bvV12NvxMGtpGYyHyHwYGPQFYfQWSCHgDjbKOZBuJ+0M+GrOCA8BAqVrsAVmDNyZnB7cNaoj0nk
-	cpBKlK7qfEGUxPEHxz6ODRbTu4pXp0VmpePE+POgdV6vQAF4O5CQ7LA22hlNoYUZHMn159lE0XthC
-	wEVMFbREOnn5UauuDPlNDUOtxNPp0TlJtkGUcATgr+pWghUEfw1m0jnrIkeq+vrrN1hVsVucYKwzk
-	mkg+fubG3OxhjSm/GvCpQC1JHLvT6iuiyOyAlCxNXXEXJ8NgnBSkESSCOvbjxV9EQW+urHfv3Tbg5
-	Kks6Zexa9eO9xmrLZZUg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=b6pj/aH4gWBKyZr73GguJXovw9+TYJt/x+CnbRp9od8=; b=ncK4S33rVmU+NxiMUENuRldD6h
+	2Lee0ZPa9SyXuck9R6Cvqo5XdsopnjiIBDqFy8aKhwPbaT2zObfXJNDxl1EDPi9cyn2kaiIaI/Npu
+	6cLjZL6YwNEV6AycL9yTQNYkEuwme4e9TghaIY++XGPxgT8zfknA2X28yTxJYyq2VBvIAkysUwpky
+	Zh/ACmzqOUGbm57hcKeagQk6BtR5q2mnMUa8++c6iAZOO832GV4sSvjrskWyW2qCXKSoYIcD0CoeN
+	JD7S8MrPOyLnkP3fWTw2X2nM2nQo0GqDx8F+AS03w8Y1EPde5lwd6jwRtTpfxNh9MNjpsWTvnABqD
+	3Z4GC8WA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNMB-000000017DY-0wJw;
-	Sat, 28 Nov 2026 18:41:07 +0000
-Received: from mail-106118.protonmail.ch ([79.135.106.118])
+	id 1xXNf7-000000017h7-3T30;
+	Sat, 28 Nov 2026 19:00:41 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNM7-000000017Cc-3KAs
+	id 1xXNf6-000000017h0-3I8g
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 18:41:06 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795891258; x=1796150458;
-	bh=bD+u1GSoGUo9De3k7P6T7dy69rP9VHGiIPN7UvmwbWA=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=RbwgLavlkVS0/L0ruPFWmBOTig4e8iD1a5xVR9C5+s4rIkNpIoUglBuN4u/D4flSg
-	 xIkUh1gs6nxWjsyn7GhzR9m3P3zU7om0+Hv+qdRXbxzzb/js8wWntiKOHYP4dWuY9b
-	 vcD9YFFGIABWE6vO6EmbW/GfhfuwVCsvGdWrd7mV5alaXUNop5NJJOkzmSXnSZyyTn
-	 MmHToCCZ+7B7DcaT9SISvmysFETFUu9X8trbjBGGG0RkMIS4VtzFAIOHTEY/UsRuid
-	 FDz/7HX4LJhJOHM10x08PMCyzRuLeaIeJ5j+/J07PjT2kcjNjBbi1rqXVij6TpQew5
-	 pti8+/owz7BNA==
-Date: Sat, 28 Nov 2026 18:40:46 +0000
-To: Daniel Golle <daniel@makrotopia.org>, Alastair D'Silva <alastair@d-silva.org>
-From: Norman Herms <dockseed@proton.me>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>, linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
-Message-ID: <3226b5c8-c10b-457f-85e4-a3dc43d31d1f@proton.me>
-In-Reply-To: <awroPiqKWB6Wl7yE@makrotopia.org>
-References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech> <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech> <20261125115320.3692954-1-alastair@d-silva.org> <awroPiqKWB6Wl7yE@makrotopia.org>
-Feedback-ID: 144388465:user:proton
-X-Pm-Message-ID: d272de9c8153ee5d3cbf5de6e19d8b3b21a01606
+	Sat, 28 Nov 2026 19:00:40 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C7F17602D4;
+	Sat, 28 Nov 2026 19:00:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795892439;
+	b=PU5QindKjtz0kUjCze5aW68ss8MrUALDzAm7uxrwxz7ZNpKGt3oE3FDg2bfscn/+/Q+k
+	 izfvzUL72QDNGyhdqKGpFcrYpqUs3YZcKTWGEDTF021sgPHyl4/pzcUCBVSg2eRMNiI8U
+	 I5xFSyHfzkz/8YRew/+QZjBprMKQiAV9Bl+bMFxUeRkUvW9YowTQgIjrDyGtAVl/ftbpx
+	 yV2xqX8YEUDrfxjVFvungf7ESPZwa9UtS+gJL5/kMGZhMwrpZcDxgQ318BXpG9UNtaDgs
+	 xb3W8kv5Xwje07zDuVf2AWUz1Bat9HOAUgGyaZI0XapeFhTGSEHwYDkagmOPFTMgA6A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795892439;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b6pj/aH4gWBKyZr73GguJXovw9+TYJt/x+CnbRp9od8=;
+	b=dNN5Zhm9+26/8CK5kSjeva9xgw4VXXfxoW9gfgyoKfwTihnQP250dmAP6NU8t3CeXUBD
+	 7Ma7kC2A2xczZZj51BJX2x17JwAMUyRNhn4aUl/dCAPPR4/FXVieW4Dds+DRSnp+KxTQ1
+	 wGQrZR3G+qeuvEe3sR2OLN1VMiQ89ZvlUuxr9GBF4GG1wAJbC8huZ7AcaiOAe2nHfaHZ8
+	 Fd0irglqF/hFNfWTRACSQBa0BPzixGDHsdPgH0nZ1vHm4MMO4lJwPaaWvVIGKhRsd6+M0
+	 ChUFPmQxzaXOLVjXRVaTTdexpZLlG/bCymury6dztDz3Ia7siEKoDxAnazXWLiGgJmw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D81F51F00899;
+	Sat, 28 Nov 2026 19:00:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795892439;
+	bh=b6pj/aH4gWBKyZr73GguJXovw9+TYJt/x+CnbRp9od8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DN2PjBvRJVF5YwwyC0RxuKxsssi1RrX+SYOzvuvB7PUBoBaWsa5piVHdM9Vu7MH4D
+	 h7t9+mTOyg4RFBKn9JlTCad1EKgZGvj/fzXXJBkAOYu77UP/YwdlVLdqQTq7AStNdu
+	 n3rtPx/L9BV1NVe1EK/2pTuYqJzvnLBENLtKQ15mE3GK3uOH+34e7mGGldiWUIZTE+
+	 2o+ADBBr1s7vkNoG3jbQXGVFbCE/fexPykW/0qQU0ISlK23LiPp5chVvJheDhRZ1bJ
+	 dDKAo9ujfEXpV24tT/SDXo5JwQhHOuyy8l/m5pvJWvs/ua1fcb7IISq0jwTnZpiE6R
+	 e5qjvcEFvnGJA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 386C04E1E1;
+	Sat, 28 Nov 2026 19:00:38 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 19:00:38 +0000
+Subject: [PATCH net] net: stmmac: Drop TX buffers too long for normal
+ descriptors
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_104104_471141_807458BF 
-X-CRM114-Status: UNSURE (   7.13  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2QU3B7X+inhIN6+6YqNkoxRK/
+ 92oxxmYWchRDE7HbqGCt7k9cgPZdKTXmC9gS40pbMNOJOzZ6zRF5ZzgynXmOzJj7HtNEImHgVr
+ 5LBht/l1PlFHp/Jf+Gm7Q+v3Run4AgfLLEnwAAAA=
+X-Change-ID: 20261127-stmmac-ndesc-tx-len-ef99cde11a8b
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892437; l=3104;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=UKsD2T2AGKzpC1WaupMUb300yebHh9UxQbyihv5XzcA=;
+ b=6CotknO2Uph/1v38egcb3CMfNMft+oF9JiuwTddyu+L6OEZsBanvDXRX7duiPGFb92TCJ68BP
+ C+T6P+VYkEFDIk2MHgC2bC0qPoPiHpwECs94HSYuEysoB5jkBbiOu7E
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,43 +115,98 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 02:42:06PM +0000, Daniel Golle wrote:
-> Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The A733 User Manual v1.00 groups them in its memory map (chapter 2):
-under MSI_LITE0_SYS it lists GMAC0, DMAC0 and the crypto engine
-(CE_NS, CE_S, CE_KEY_SRAM), together with the MSI_LITE0 registers and
-SECURE_DEBUG_CFG.
+Sashiko found in [1] that stmmac_xmit() does not check buffer sizes for
+normal descriptors, whose size field has 11 bits. As Chen-Yu Tsai noted
+in [2], only enhanced descriptors take the jumbo path that splits
+buffers, since commit 29896a674c8e ("stmmac: fix chained mode"). A
+longer buffer gets its size cut in chain mode, and in ring mode its
+rest goes to buffer 2 at DES3, which is 0.
 
-I checked this on a Radxa Cubie A7S from userspace with devmem, clearing
-one gate at a time and restoring it right after:
+Such skbs come from MTUs above one buffer, and from act_mirred and BPF
+redirect, which do not check the MTU. Drop them and count them in
+tx_dropped.
 
-- ahb-msi-lite0 (0x5c0 bit 16) cleared: the GMAC0 MAC_Version register
-  (0x4500110) reads 0 instead of 0x2053, and a value written to
-  CE_TDA0_NS or to the descriptor address register of an idle DMAC0
-  channel reads back as 0. With the gate set again, all three read back
-  correctly.
-- mbus-msi-lite0 (0x5e0 bit 29) or bus-msi-lite0 (0x594 bit 0) cleared:
-  register access to all three is unchanged.
+Link: https://lore.kernel.org/r/179542841718.3135.3290374626862889297@kernel.org [1]
+Link: https://lore.kernel.org/r/CAGb2v66oxp7G92psuF-pQsha5doh47j2gSMiTY7PAB2dYfozUw@mail.gmail.com [2]
+Fixes: 48febf7e6476 ("stmmac: allow mtu bigger than 1500 in case of normal desc (V4)")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an H616 (chain mode) with skbs of 1600 to 9000 bytes from
+tc mirred at MTU 1500. Without this patch, TX stops at a 2048-byte
+linear skb until the TX watchdog resets it. With it, every skb with a
+buffer of 2048 bytes or more is dropped and counted, and TX stays up.
+Ring mode is untested. AF_XDP zero-copy TX has the same gap and is not
+covered.
 
-So DMAC0 and CE need ahb-msi-lite0 for register access as well. If the
-gates go into the consumer nodes, the DMAC0 and CE nodes would have to
-list ahb-msi-lite0 too, not only GMAC0. Whether they also need
-mbus-msi-lite0 for DMA is open; I did not test DMA with that gate
-cleared.
+Developed with Claude (Anthropic), which wrote the code and the commit
+message. I reviewed every change.
+---
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 25 +++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-The board ran a 6.18 kernel whose CCU driver does not touch these gates.
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index a685ce4638f6..f21f7fc1beb7 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -2033,6 +2033,25 @@ static void stmmac_set_tx_dma_last_segment(struct stmmac_tx_queue *tx_q,
+ 	tx_q->tx_skbuff_dma[entry].last_segment = true;
+ }
+ 
++/* Normal descriptors have an 11-bit buffer size */
++static bool stmmac_ndesc_tx_too_long(struct stmmac_priv *priv,
++				     struct sk_buff *skb)
++{
++	unsigned int i;
++
++	if (priv->hw->desc != &ndesc_ops)
++		return false;
++
++	if (skb_headlen(skb) >= BUF_SIZE_2KiB)
++		return true;
++
++	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
++		if (skb_frag_size(&skb_shinfo(skb)->frags[i]) >= BUF_SIZE_2KiB)
++			return true;
++
++	return false;
++}
++
+ /**
+  * __init_dma_tx_desc_rings - init the TX descriptor ring (per queue)
+  * @priv: driver private structure
+@@ -4889,6 +4908,12 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		}
+ 	}
+ 
++	if (unlikely(stmmac_ndesc_tx_too_long(priv, skb))) {
++		dev_kfree_skb(skb);
++		priv->xstats.tx_dropped++;
++		return NETDEV_TX_OK;
++	}
++
+ 	if (unlikely(stmmac_tx_avail(priv, queue) < nfrags + 1)) {
+ 		if (!netif_tx_queue_stopped(netdev_get_tx_queue(dev, queue))) {
+ 			netif_tx_stop_queue(netdev_get_tx_queue(priv->dev,
 
-Measured and written up by AI agents (Claude) on my board.
+---
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+change-id: 20261127-stmmac-ndesc-tx-len-ef99cde11a8b
 
-Norman
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
 
