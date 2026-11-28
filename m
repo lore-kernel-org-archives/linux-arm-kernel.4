@@ -2,54 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BF3606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 22:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1BD606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 22:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P1ccN0Iu;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=oRVF0kJ8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Awq6IHPV;
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=iLQu08v7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=0qos7ceKqKH+KW/I7Ewbsi65nUiM85cBqMmt3umB+1k=; b=P1ccN0IurTq8tnsHHYwQPGfs5z
-	sl2pCUUsU+3A8oeETdDsZ8KlYg1tX2z1WpN7zzbiar1XuNjU+AMimimGWgjGI9XsEHJTeHIkxxcA9
-	vICcFt1KJ/wK2777Wfy1MiUERSjzeEspGRVsyfLD3HXs9E6/R0t2jen82G6pdHb3+n+mfgZVX4wOF
-	QZLEJFeLYllSQ88ptG9+tkv+TxDcIpeD/H7Dd4KaFhMAE5gQQMdore3JWHLcHO5SS8KHa09Eakxpf
-	TJeEV6+x142Wdg8cP3iz/TM6WzVNMKQTcepc97vItw2DMoNEzM9UXFwLu3sXi8BKQZ3weqjp4sGXh
-	3D9Y+kEA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=D1ibzTYYK2MkxvGaoywRjIwc/y+1nrxv29nUDSyBjAo=; b=Awq6IHPViyCSZh
+	TFTOZT4cOiaCuABFLC1MKgFDopPdfJ/Fd4KBdjzvB0cLKZShxeOipUz5VxY/Mb6dBjXsKX/NWMj/q
+	USxr3UVl55PdnMcIq2N2bowptRp3/RU8/6S6Q/Ey7CpDABW/eZhM688JKUG4BXDosKR0X2xCPGVk0
+	rEPU3q8Qwl9cQnAjvxLPippIjVAlv0KDrLbc4ircRRM1U28sh+k+NVKvL6EsvSYhhSNEgVY7/i+I+
+	kHDnZcVSPifM3NsU5j+MuAYwesvft8OENcK2/MK+gw2e5DduT2InSkq+2rG7Yx6iAZb4MyUm7V7kG
+	wcPwwGu0gh8R7wcvLciw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQWB-00000001Eih-0Sr4;
-	Sat, 28 Nov 2026 22:03:39 +0000
-Received: from qs-2001f-snip6-11.eps.apple.com ([2a01:b747:3006:201::3f] helo=outbound.qs.icloud.com)
+	id 1xXQWM-00000001EuY-0rUs;
+	Sat, 28 Nov 2026 22:03:50 +0000
+Received: from qs-2001c-snip6-11.eps.apple.com ([2a01:b747:3006:201::21] helo=outbound.qs.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQVF-00000001Dyv-3QHr
+	id 1xXQVL-00000001E3m-03Po
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 22:02:45 +0000
+	Sat, 28 Nov 2026 22:02:54 +0000
 Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 0C01D18001F3;
-	Sat, 28 Nov 2026 22:02:30 +0000 (UTC)
-X-ICL-RepId: 01a2242e-688e-78b8-a438-b35ce72aee3f
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903360; x=1827439360; bh=0qos7ceKqKH+KW/I7Ewbsi65nUiM85cBqMmt3umB+1k=; h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:x-icloud-hme; b=oRVF0kJ8diMPx1zOIeMkS2I4ohCA2DfGDMCMSnBVyHuYuyWagIgNWNjqlNe7biTuXLeB7CStkoX4lLnD32rsFBS6cEughPWE30Nm8ioJHDPwAQAZcphzQ3Bl0PfakQPoYw+XnwBsebxeBBPNjI9ERqgYagQbwk/jK/GV7j+Fxyp8rAymnFd7k3zV/JLbd9ZfvJwZyQ7ZCfs+muLlCQAvNZCzfozuAZ4tcNFc+iPb0gTP6AMX8d7ZiNiKj+v85XJgCjyYmM012ghK+2xTc8GpUnYG3M3a7+0TDBP1zNugKhJl53m23UmT9z9Vl3M1O14+feb7inSnPBc434nz1nr9GA==
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id CA5071800221;
+	Sat, 28 Nov 2026 22:02:44 +0000 (UTC)
+X-ICL-RepId: 01a2242e-9ec6-7600-b300-d4bc151bd3b7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903366; x=1827439366; bh=D1ibzTYYK2MkxvGaoywRjIwc/y+1nrxv29nUDSyBjAo=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=iLQu08v7bMw2luufXPFwrN+hv/a1EdORB9ZY9DGIP/m8oL62eHZKTBtdclUX5DGP9N64go9EP8oHKOFiURJ14Bk2EPHmoyVu+k1ASmMEP2MXcnwkoUO5Aivai+wzzXbCp8/zvMiYU3TcDIwvHu7h8VIhXsbXTghPSyRAw1c9GyYarUhXPcehSb1msxTciCBgXMhCenbEAKhuXUTlnvaVo9ihIjInj0ph7RciQgbhnKFCbqKTfVVuBzDq+RlO+HsUGIufG2Wt/PmXfL2j/e/M6KFHaWIPkLQ+xHL6wmefIKQ03U6/M3SnWGwcVHn+/se7F1WpDlIQoS09GbtwH6jkGQ==
 Received: from [127.0.0.1] (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 08A421800207;
-	Sat, 28 Nov 2026 22:02:27 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 0E54E1800223;
+	Sat, 28 Nov 2026 22:02:42 +0000 (UTC)
 From: Sofus Forstreuter <sofus.c@icloud.com>
-Subject: [PATCH v4 00/17] media: apple: add avd driver
-Date: Sat, 28 Nov 2026 23:02:19 +0100
-Message-Id: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+Date: Sat, 28 Nov 2026 23:02:27 +0100
+Subject: [PATCH v4 08/17] media: apple: avd: add vp9 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XNSw6CMBgE4KuYrq3pu8WV9zAuSvsjNQqGQqMh3
- N0C0WhcTjLfzIgidAEi2m9G1EEKMbRNDmK7Qa62zRlw8DkjRpgiBdXYJo81gBRalEIZh3Lz3kE
- VHsvK8bTmOJQXcP1M50YdYt92z+Um0bn3XjTLYqKYYFEUWhecVkLKQ3DXdvA7197QPJnYF2JqR
- SwjcFCCslwJA3+IfxAljKyIZ2SkK61llElvftA0TS/zpsB7EwEAAA==
-X-Change-ID: 20260917-avd-7ee5474b468c
+Message-Id: <20261128-avd-v4-8-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
 To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
  Neal Gompa <neal@gompa.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -57,57 +53,45 @@ To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
  Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
 Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
  linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Xiaoyong Lu <xiaoyong.lu@mediatek.com>
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfXxxKnp/E312hy
- KUxbKLcLIX8dBqVVpTt31z7u9Ug5Ouixd4r/R+KPtNO0eeanoTD0SJXzOj1bkbJKPdjrPxN86gn
- gkVvObekIt0zgauNHCt7iPPk6PjPZMI=
-X-Authority-Info-Out: v=2.4 cv=LsgHWXdc c=1 sm=1 tr=0 ts=6b0b4f7e
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6O5+M4Ye0X+t
+ 7OfuNp5/rSuUJtfNbZsQ7ImIXlF9ZiDZ46cNkW9PDwKPaQRlT/eTeY8KCnhLLlmjn1VHRgHZoq/
+ 73pVWgmkyvJwaKiY0Lij+pZnmBV3GuXGEhDlWozPMQnu7CpDM2/iFichVBlTaRXCYMvat31fId+
+ X6gFYIqPPELROUV5RwrUkTVhz4lLuBCZL8euFTAPYC8kq7Ccm68uFwoCmGLdWcVw5PhB6I4Ro5O
+ AKUtQJmOrXgbVR25gAhg9TxsMd3JCQdxBOKU68pPU/9pjC0HanUPk6Z6dZHi5qLwvSirrv95tIr
+ eMxIjly4Yy9hN865kRGWFkpTIOOGq24pYNpIRd6npCYEKMPh6zml4u9F7AdZLM=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfXx2PcfZ99yM9E
+ CvmsGIbCwZJdylzqmSVVjRAviu9zWk+UIx0jBsAOISlGC/ONwDy4CmLXhCvnsPFWMo512HEKbso
+ 3V1qcdg1tE2X2Tjf7y6RGsRHCeu45IY=
+X-Proofpoint-ORIG-GUID: _TeEGeAa4ONc2c6ey0OiVILAzob1LEGz
+X-Authority-Info-Out: v=2.4 cv=M7TYuCws c=1 sm=1 tr=0 ts=6b0b4f85
  cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
  a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
  a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=fajnDIswKVxD1YtQT70F:22 a=DklAH-oqaN1iciwkUFA5:22 a=NEAV23lmAAAA:8
- a=bC-a23v3AAAA:8 a=v3ZZPjhaAAAA:8 a=VwQbUJbxAAAA:8 a=dOLNmq4gAAAA:8
- a=JfrnYn6hAAAA:8 a=heJNy-4494lu-r3jR4IA:9 a=QEXdDO2ut3YA:10
- a=FO4_E8m0qiDe52t0p3_H:22 a=_m6CO-mWuQdSFutSHjXj:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-GUID: X7A6IcB4ScH6f-N4CGIHpddX9FWc26F2
-X-Proofpoint-ORIG-GUID: X7A6IcB4ScH6f-N4CGIHpddX9FWc26F2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX5ijDGx+CbK33
- RIoOF+Fp1pS7SJyhvSG3lfnvBlTeIIQuO/7XvP96n+C+Oi9JDcz6XshgjN+xMZQjfnBEHLyVTS8
- XfMjk4jzxy8m0tVlxPI9BhQ8ivqjajKIoXFjIpOLsm3CIW/yLgGtEl8iH1xy8qjO5U4dCrE0WGC
- FuaegW6qywD1wPN71I21sh6EYSBAkXQVyE3qe+b0VUblV7k/LGZmvdJ3ro8j7LDI8L8/lc3KBbg
- xx+2m2nEdAgdQovijVcO7w+zqwOBIjLYVW20VYz/FlCa7kCCAsw+tuSr18qObGbsykKjNMnJFFq
- /SJ6z7C9jTnAx0yk44EY27+xbWUkAXLUly2uL4vR+vkN8thLV+FmK0U+sS7klw=
-X-JNJ: AAAAAAABNvB4wW9C9AlHAhTEWb/KyN1DRCy2pcqM2JnuV3QglpegDAHwCdsK2fTLwIKHKL
- T4XN87+Iv+G8H3yxavOMnjTGaqjqipbICYywAtP9CdXB9Tp4QQXb+ryvsdw8hqMOQMPQb3
- L1WAixC3/J4PYo8CPRaP/quYMTZComUZIh7yzPo5FkLcxUyM1CkTWyNsdMKEGDZZYwEj4a
- Tbr95koLBwwxXpr1NpG+LflvFt0j+iI3gIIy7dwtywED1Iw1S6aMzD3AABVI9bBrAo+hfn
- AClYpk4pT7sXBeIzu9Aa3ua+JDW9HoIYc9MQbf5beV5kSjxbj3p5Zi1jhc15yJchNrTeLq
- Rk4q9DmADxqkrcE8leuYYsBKX2dnxLFrkBy8N+xnAnFRXyDncAui9+I0l72FHc5t8JfinU
- Cy3XQpNl/o18T3eBj3qldh3pYfVzjxYN5R6soDusF8ljKAFg2J0n8qk0B6x246c6hgHufE
- gDIEHAYH67RAwBF1xT+UBs6qkiMNcEyCClUl6EiTDDWKaJYkX7LbkaiT30iTNjs2zJZgii
- V9/2onHybD1ctQelib+MMwa5Y3DaEIQD4bvWT55unHkUKJ5G3VJAJEEuR1nhS23JsCFd4V
- IDqowlxIFi2qP5C9q/RAQ0GDqumvQRoIaEeWsaCpAWsjJf7nrw4xqyVhbtH6kZAocCLkpK
- cG96BmgPciURg2xHPI3Jfh9SJz8ReteYp0HcMnhB7e/dy0OOXxbtMF7tNKKMkiURHSGfXy
- RSoWWwPbiGDo0pqbBFqt2w2hWWr/XHnwvwrJhCQYdWgZDp4BRXirY/SaQ6fspZSqyFLujB
- IHn7gK+3ITd/lrQRQ3L43Y6dJ3ZIwAWcznsZM9iizhB9VPzkxoqCVRvCSdhQTVbVsSA6Y1
- ZGu6Romf/Z4Bdi/DfbUwxfYI0k/XeiGV0C5hwivhrZTdPpglwaLN+10oNNCA989H+bjO92
- qBa+mQekcuU5YetOtnWaNbzz6RvT2cdsKqZIXix2qptb9oE+TMJJpRZX7k4kIvZcOEOkjk
- WNFqrubO5j2HlonoLtwVZUh4IIbHQe7zeABb9GxaHKN0S2uPF/oTDuLGGDF807G8iEhtMN
- NCdT62Z0B5q7rKwGCmokQSeTqjSG1o8QJ3BDgkshrbQKr5c1vsG3jeePK729M+KkdrsoKx
- Hvk2M8/YGwqf1Bcm6ADT2kvOR/7A434vWVx0Y7pne8soGz5Rfb25o08NrP5njzAXIp8NNu
- lWVIaxNQ0dDBeNvZpym7n1+Uh7PMZ9jwiB5j5Nfbq2fxLooqojlhGqdZ+Raqn3klRMCv9D
- ZnjRFGllBlcPao3XXaq7MVu8ydtnXZ1xPhyiirHvaYwogAsRc8Caatm0sqBiAC+D9r3gsk
- JwckeqaAmrUPdQqcxQpa4lPNt4V6oMRmna2Cg7VD1YlJKd5Qfq4IIEXhfaIHlkhxhlKQu1
- riLOdtrnhU98Qu81D09iN8PX+0S6iMFFcFDzo8PcbafB9cXJ0v
+ a=wbbCu9YnSpm8ZdSLOl1R:22 a=__9QxtVTdCNDNBp0H-tI:22 a=v3ZZPjhaAAAA:8
+ a=7YfXLusrAAAA:8 a=QX4gbG5DAAAA:8 a=s8YR1HE3AAAA:8 a=lYQ3WHKetLefPiURmgcA:9
+ a=QEXdDO2ut3YA:10 a=SLz71HocmBbuEhFRYD3r:22 a=AbAUZ8qAyYyZVLSsDulk:22
+ a=jGH_LyMDp9YhSvY-UuyI:22
+X-Proofpoint-GUID: _TeEGeAa4ONc2c6ey0OiVILAzob1LEGz
+X-JNJ: AAAAAAAB8G8PioSsrJMSjqadHA4xr55lEkZyp8gysLzgWZBbcZD/AJdouf82/Og++HyDiC
+ SND/6A+OS9xxzGlqlmfgFB0n/qjB8yRP1tkKymLW36oPGciBOUnm6gnMwGsCo/nbHeLAH2
+ ZFi+lwBcc+7B0Dz5NzUlVCUjh3n75ZRCBI24zSWXF4Wbt4DxVUnQpIsndv8NONYGIvN4m9
+ 5Y8IaXoMMW8wlYRYl9oHEs42r8hvYok9r947uUMvDwcatck44dX9JwBf3BocORYZhln0mH
+ SrlecbNv63HDItkTB8QIWXYwykuj48TpGNiq6Zl++2XipUdIyQn6neIrCPhg+MxE7PoXas
+ /BgDrRCzjvVU4TPZKzb6pT3b/2wKFQs3jWa/DEqW46ZAZNjnRx1Vfur/OE6YwiATFjJBp/
+ ICHrJ7Pyi7XHBT/+bWfAru56Wx1DR7df+Gh2YqLDZ9OPW16MzHHzlN7SD/JMB0R/pIKz+l
+ xKw8TlPHm6WRUjr2eajelrCPQnQ2mW//xsmjdoLQuZtZz6HVklbZ7eBHTjRYwtokalVKCc
+ PJcmjtxaI0WHxlJZU5Dw1y1G/biMmPimGFdQG2Oj3wiEF+6eTNk4yjWrO5C9aHG3gTWkIm
+ RdAIwGXZIHEhLekKKdBTn6vDbsvnzDPRuPavFdiPrk23AEicld9mb0oNlHCR1+QHyDl3JV
+ IPLnFoLh5w2g1qXogZQX2xJgvwtGv/P5sf1P7NfNoqE+Cxa9h6wOhUBH7IJBzZZrW8xm33
+ wXEqFXtOdC01AAsh2Ek6dpsyzum+7je7r46qa3xEFJhPXaUdfgCKVubPvPwWeMXpXdKPwa
+ dfghF2cigsYcOy5rqjLE5h1OdXQ4opJxtGa4pqm5Rj8y1kEJvZczEml23/dsqn7iGKCKEj
+ t0xP7n5j6Nb58VNG4I
 X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_140241_989029_33FA95D8 
-X-CRM114-Status: GOOD (  24.26  )
+X-CRM114-CacheID: sfid-20261128_140247_290486_FCE8534C 
+X-CRM114-Status: GOOD (  17.86  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,186 +103,1194 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+The fluster scores is 216/305 for VP9-TEST-VECTORS and 1/6 for
+VP9-TEST-VECTORS-HIGH.
 
-This series enables hardware video decoding on Apple Silicon M1, M2 and
-M3 SoCs. It adds support for all the codecs AVD (Apple Video Decoder)
-supports, which is H264, H265, VP9 and AV1 (only on M3+).
-
-The AVD is a bit unique both as a video decoder and an IP block on Apple
-Silicon SoCs. Instead of following the normal "a register for each
-parameter", AVD is programmed through one single register. This means
-the order of the writes are important, but its also important to ensure
-we dont write faster than the hardware can process. To solve this, we
-use the included Cortex-M3 co-processor. The CM3 accepts unsigned code,
-which we take advantage off [1].
-The driver prepares the instructions and writes them into segments,
-which are submitted to the CM3. The CM3 then programs the hardware and
-notifies the AP when the job is done or if an error occurred.
-
-The firmware is still missing a few bits and pieces, but when that's
-settled it will be submitted to linux-firmware. Until then it should be
-build from source, which can be found on github [1].
-
-The driver implements the V4L2 M2M stateless decoder API. The driver's
-framework is based very heavy on rkvdecs driver. It therefore comes as
-no suprise that `v4l2-compliance` reports no errors:
-Total for avd device /dev/video0: 49, Succeeded: 49, Failed: 0, Warnings: 0
-
-The fluster scores are:
-JVT-AVC_V1: 77/135
-JVT-FR-EXT: 42/69
-VP9-TEST-VECTORS: 216/305
-VP9-TEST-VECTORS-HIGH: 1/6
-JCT-VC-HEVC_V1: 145/147
-AV1-TEST-VECTORS: 238/242
-
-Since not all unsupported H264 streams are rejected, the scores
-depend on the reset working, this only works with a patch to the
-apple-dart driver so that the IOMMU attach/detach trick works.
-
-All codecs support 4:2:2, 4:2:0, in 10 and 8 bit. By default, AVD
-outputs in NV12, NV16, P010 and P210. Support for 4:4:4 and 12 bit
-formats has not been added yet.
-
-Internally the AVD uses an Apple specific compressed and tiled format
-called Interchange to store reference image data. This is stored after
-image data across all codecs. Apple Interchange is used for sharing
-buffers with other hardware blocks (GPU, display controller).
-The V4L2 pixel formats have been added to help with calculating sizes.
-
-This driver has been tested on most Apple Silicon SoCs in our downstream
-tree [2]. Its expected this driver will work on M4, M5, M6 and the Neo,
-with firmware already being written for all except the M6 SoCs [3].
-
-The groundwork for this was laid many years ago by Jamie, R and Eileen,
-who through a combined effort managed to reverse engineer many core
-parts of the AVD block.
-This driver would not have been possible without the work done by
-Eileen, who wrote initial support for H264, H265, VP9 and excellent
-tooling [4], allowing me to reverse engineer AV1 and make the driver
-conformant.
-
-[1] https://github.com/sofus13/avd-fw/tree/avd-next-fw
-[2] https://github.com/AsahiLinux/linux
-[3] https://github.com/AsahiLinux/avd-fw
-[4] https://github.com/eiln/avd/tree/main
-
+Reviewed-by: Neal Gompa <neal@gompa.dev>
 Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 ---
-Changes in v4:
-- Mark devices as dma-coherent
-- Updated dma handling
-- Switched to vb2_dma_sg_memops
-- Updated firmware
-- Added the APPLE_AX* formats in pixfmt-reserved.rst
-- Fix things reported by sashiko
-- Pickup Nicolas's R-b
-- Link to v3: https://patch.msgid.link/20261020-avd-v3-0-85cbaa2125d8@icloud.com
+ drivers/media/platform/apple/avd/Kconfig    |    1 +
+ drivers/media/platform/apple/avd/Makefile   |    2 +-
+ drivers/media/platform/apple/avd/avd-v4l2.c |   37 +
+ drivers/media/platform/apple/avd/avd-vp9.c  | 1047 +++++++++++++++++++++++++++
+ drivers/media/platform/apple/avd/avd.h      |   10 +
+ 5 files changed, 1096 insertions(+), 1 deletion(-)
 
-Changes in v3:
-- Align output buffer (fixes 2 hevc tests)
-- Renamed interchange formats
-- Fix various bitmasks
-- Fix minor things reported by sashiko
-- Pickup Krzysztof and Neal's R-b
-- Link to v2: https://patch.msgid.link/20260926-avd-v2-0-ecebe6a3648e@icloud.com
+diff --git a/drivers/media/platform/apple/avd/Kconfig b/drivers/media/platform/apple/avd/Kconfig
+index 8775e82150d0..c9e4d65b3d70 100644
+--- a/drivers/media/platform/apple/avd/Kconfig
++++ b/drivers/media/platform/apple/avd/Kconfig
+@@ -10,6 +10,7 @@ config VIDEO_APPLE_AVD
+ 	select V4L2_MEM2MEM_DEV
+ 	select VIDEOBUF2_DMA_SG
+ 	select V4L2_H264
++	select V4L2_VP9
+ 	help
+ 	  Support for hardware video decoding on Apple Silicon devices using
+ 	  the Apple Video Decoder (AVD).
+diff --git a/drivers/media/platform/apple/avd/Makefile b/drivers/media/platform/apple/avd/Makefile
+index 482d43f8ea8e..26763a13edb2 100644
+--- a/drivers/media/platform/apple/avd/Makefile
++++ b/drivers/media/platform/apple/avd/Makefile
+@@ -1,4 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
+-apple-avd-y := avd-drv.o avd-v4l2.o avd-h264.o
++apple-avd-y := avd-drv.o avd-v4l2.o avd-h264.o avd-vp9.o
+ obj-$(CONFIG_VIDEO_APPLE_AVD) += apple-avd.o
+diff --git a/drivers/media/platform/apple/avd/avd-v4l2.c b/drivers/media/platform/apple/avd/avd-v4l2.c
+index 19fee769b3c0..d4ed64756c33 100644
+--- a/drivers/media/platform/apple/avd/avd-v4l2.c
++++ b/drivers/media/platform/apple/avd/avd-v4l2.c
+@@ -265,6 +265,29 @@ static const struct avd_ctrls avd_h264_ctrls = {
+ 	.num_ctrls = ARRAY_SIZE(avd_h264_ctrl_descs),
+ };
+ 
++static const struct avd_ctrl_desc avd_vp9_ctrl_descs[] = {
++	{
++		.cfg.id = V4L2_CID_STATELESS_VP9_FRAME,
++		.cfg.ops = &avd_ctrl_ops,
++	},
++	{
++		.cfg.id = V4L2_CID_STATELESS_VP9_COMPRESSED_HDR,
++	},
++	{
++		.cfg.id = V4L2_CID_MPEG_VIDEO_VP9_PROFILE,
++		.cfg.min = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
++		.cfg.max = V4L2_MPEG_VIDEO_VP9_PROFILE_2,
++		.cfg.menu_skip_mask =
++			BIT(V4L2_MPEG_VIDEO_VP9_PROFILE_1),
++		.cfg.def = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
++	},
++};
++
++static const struct avd_ctrls avd_vp9_ctrls = {
++	.ctrls = avd_vp9_ctrl_descs,
++	.num_ctrls = ARRAY_SIZE(avd_vp9_ctrl_descs),
++};
++
+ static const struct avd_coded_fmt_desc avd_coded_fmts[] = {
+ 	{
+ 		.fourcc = V4L2_PIX_FMT_H264_SLICE,
+@@ -281,6 +304,20 @@ static const struct avd_coded_fmt_desc avd_coded_fmts[] = {
+ 		.subsystem_flags = VB2_V4L2_FL_SUPPORTS_M2M_HOLD_CAPTURE_BUF,
+ 		.capability = AVD_CAPABILITY_H264,
+ 	},
++	{
++		.fourcc = V4L2_PIX_FMT_VP9_FRAME,
++		.frmsize = {
++			.min_width = 64,
++			.max_width = 16384,
++			.step_width = 64,
++			.min_height = 64,
++			.max_height = 16384,
++			.step_height = 16,
++		},
++		.ctrls = &avd_vp9_ctrls,
++		.ops = &avd_vp9_fmt_ops,
++		.capability = AVD_CAPABILITY_VP9,
++	},
+ };
+ 
+ static bool avd_is_capable(struct avd_ctx *ctx, unsigned int capability)
+diff --git a/drivers/media/platform/apple/avd/avd-vp9.c b/drivers/media/platform/apple/avd/avd-vp9.c
+new file mode 100644
+index 000000000000..822de33d6a51
+--- /dev/null
++++ b/drivers/media/platform/apple/avd/avd-vp9.c
+@@ -0,0 +1,1047 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Apple Video Decoder VP9 driver
++ *
++ * Copyright (C) 2026 The Asahi Linux Contributors
++ * Copyright (C) 2026 Sofus Forstreuter <sofus.c@icloud.com>
++ * Copyright (C) 2023 Eileen Yoon <eyn@gmx.com>
++ *
++ * Copyright (C) 2019 Collabora, Ltd.
++ *	Boris Brezillon <boris.brezillon@collabora.com>
++ * Copyright (C) 2021 Collabora, Ltd.
++ *	Andrzej Pietrasiewicz <andrzej.p@collabora.com>
++ *
++ * Copyright (C) 2016 Rockchip Electronics Co., Ltd.
++ *	Alpha Lin <Alpha.Lin@rock-chips.com>
++ */
++
++#include <linux/dev_printk.h>
++#include <linux/unaligned.h>
++
++#include <media/v4l2-vp9.h>
++
++#include "avd.h"
++#include "avd-inst.h"
++
++#define VP9_Q_IDX(v)	FIELD_PREP(GENMASK(31, 15), v)
++#define VP9_Q_DC_Y(v)	FIELD_PREP(GENMASK(14, 10), v)
++#define VP9_Q_DC_UV(v)	FIELD_PREP(GENMASK(9, 5), v)
++#define VP9_Q_AC_UV(v)	FIELD_PREP(GENMASK(4, 0), v)
++
++#define VP9_LF_SHARPNESS(v)	FIELD_PREP(GENMASK(31, 28), v)
++#define VP9_LF_REF0(v)		FIELD_PREP(GENMASK(27, 21), v)
++#define VP9_LF_REF1(v)		FIELD_PREP(GENMASK(20, 14), v)
++#define VP9_LF_REF2(v)		FIELD_PREP(GENMASK(13, 7), v)
++#define VP9_LF_REF3(v)		FIELD_PREP(GENMASK(6, 0), v)
++
++#define VP9_LF_LV(v)	FIELD_PREP(GENMASK(31, 14), v)
++#define VP9_LF_MODE0(v)	FIELD_PREP(GENMASK(13, 7), v)
++#define VP9_LF_MODE1(v)	FIELD_PREP(GENMASK(6, 0), v)
++
++#define VP9_FEAT_LVL_ALT_Q_EN(v)	FIELD_PREP(BIT(21), !!(v))
++#define VP9_FEAT_LVL_ALT_Q(v)		FIELD_PREP(GENMASK(20, 12), v)
++#define VP9_FEAT_LVL_ALT_L_EN(v)	FIELD_PREP(BIT(11), !!(v))
++#define VP9_FEAT_LVL_ALT_L(v)		FIELD_PREP(GENMASK(10, 4), v)
++#define VP9_FEAT_LVL_REF_FRAME_EN(v)	FIELD_PREP(BIT(3), !!(v))
++#define VP9_FEAT_LVL_REF_FRAME(v)	FIELD_PREP(GENMASK(2, 1), v)
++#define VP9_FEAT_LVL_SKIP_EN(v)		FIELD_PREP(BIT(0), !!(v))
++#define VP9_FEAT_LVL_SKIP(v)
++
++#define VP9_REF_SEL_LAST(v)	FIELD_PREP(GENMASK(2, 0), v)
++#define VP9_REF_BIAS_LAST(v)	FIELD_PREP(BIT(3), !!(v))
++#define VP9_REF_SEL_GOLDEN(v)	FIELD_PREP(GENMASK(6, 4), v)
++#define VP9_REF_BIAS_GOLDEN(v)	FIELD_PREP(BIT(7), !!(v))
++#define VP9_REF_SEL_ALT(v)	FIELD_PREP(GENMASK(10, 8), v)
++#define VP9_REF_BIAS_ALT(v)	FIELD_PREP(BIT(11), !!(v))
++#define VP9_REFERENCE_MODE(v)	FIELD_PREP(GENMASK(13, 12), v)
++#define VP9_PARALLEL_DEC(v)	FIELD_PREP(BIT(14), !!(v))
++#define VP9_REFRESH_CTX(v)	FIELD_PREP(BIT(15), !!(v))
++#define VP9_INTERP_FILTER(v)	FIELD_PREP(GENMASK(18, 16), v)
++#define VP9_HIGH_PREC_MV(v)	FIELD_PREP(BIT(19), !!(v))
++#define VP9_ERR_RES(v)		FIELD_PREP(BIT(20), !!(v))
++#define VP9_HAS_REF(v)		FIELD_PREP(BIT(21), !!(v))
++#define VP9_SEG_ABS(v)		FIELD_PREP(BIT(22), !!(v))
++#define VP9_SEG_UDATA_TEMP(v)	FIELD_PREP(BIT(23), !!(v))
++#define VP9_SEG_UPDATE_MAP(v)	FIELD_PREP(BIT(24), !!(v))
++#define VP9_SEG_ENABLED(v)	FIELD_PREP(BIT(25), !!(v))
++#define VP9_SEG_RESET(v)	FIELD_PREP(BIT(26), !!(v))
++
++#define VP9_MAX_TILE_COLS	(1 << 6)
++#define VP9_REF_SCALE_SHIFT	14
++#define VP9_LAST_FRAME		1
++#define VP9_GOLDEN_FRAME	2
++#define VP9_ALTREF_FRAME	3
++
++struct avd_vp9_seg_probs {
++	u8 tree_probs[7];
++	u8 pred_probs[3];
++};
++
++struct avd_vp9_probs {
++	struct avd_vp9_seg_probs seg;
++	u8 tx8[2][1];
++	u8 tx16[2][2];
++	u8 tx32[2][3];
++	/* [4][2][2][k=6][(k == 0) ? 3 : 6][3] */
++	u8 coef[1584];
++	u8 skip[3];
++	u8 inter_mode[7][3];
++	u8 interp_filter[4][2];
++	u8 is_inter[4];
++	u8 comp_mode[5];
++	u8 single_ref[5][2];
++	u8 comp_ref[5];
++	u8 y_mode[4][9];
++	u8 uv_mode[10][9];
++	u8 partition[16][3];
++	u8 joint[3];
++	struct mv_comp {
++		u8 sign;
++		u8 classes[10];
++		u8 class0_bit;
++		u8 bits[10];
++	} mv_comp[2];
++	struct mv_fr {
++		u8 class0_fr[2][3];
++		u8 fr[3];
++	} mv_fr[2];
++	struct mv_hp {
++		u8 class0_hp;
++		u8 hp;
++	} mv_hp[2];
++};
++
++struct avd_vp9_frame_symbol_counts {
++	u32 padding;
++	u32 tx8p[2][2];
++	u32 tx16p[2][3];
++	u32 tx32p[2][4];
++	/* [4][2][2][k=6][(k == 0) ? 3 : 6] */
++	u32 eob_0[528];
++	/*
++	 * struct ref_cnt { u32 coef[3]; u32 eob_1; }
++	 * struct ref_cnt cef_counts[4][2][2][k=6][(k == 0) ? 3 : 6];
++	 */
++	u32 ref_cnt[2112];
++	u32 skip[3][2];
++	u32 mv_mode[7][4];
++	u32 filter[4][3];
++	u32 intra_inter[4][2];
++	u32 comp[5][2];
++	u32 single_ref[5][2][2];
++	u32 comp_ref[5][2];
++	u32 y_mode[4][10];
++	u32 uv_mode[10][10];
++	u32 partition[16][4];
++	u32 mv_joint[4];
++	struct mv_comp_ctn {
++		u32 sign[2];
++		u32 classes[11];
++		u32 class0[2];
++		u32 bits[10][2];
++	} mv_comp[2];
++	struct mv_fr_cnt {
++		u32 class0_fr[2][4];
++		u32 fr[4];
++	} mv_fr[2];
++	struct mv_hp_cnt {
++		u32 class0_hp[2];
++		u32 hp[2];
++	} mv_hp[2];
++};
++
++struct avd_vp9_frame_info {
++	u32 valid : 1;
++	u32 segmapid : 1;
++	u32 frame_context_idx : 2;
++	u32 reference_mode : 2;
++	u32 tx_mode : 3;
++	u32 interpolation_filter : 3;
++	u32 flags;
++	u64 timestamp;
++	struct v4l2_vp9_segmentation seg;
++	struct v4l2_vp9_loop_filter lf;
++};
++
++struct avd_vp9_run {
++	struct avd_run base;
++
++	const struct v4l2_ctrl_vp9_frame *decode_params;
++	const struct v4l2_ctrl_vp9_compressed_hdr *prob_updates;
++};
++
++struct avd_vp9_ctx {
++	struct v4l2_vp9_frame_symbol_counts cnts;
++	struct v4l2_vp9_frame_context probability_tables;
++	struct v4l2_vp9_frame_context frame_context[4];
++	struct avd_vp9_bufs {
++		struct avd_buf az_left;
++		struct avd_buf above_info;
++		struct avd_buf ip_above;
++		struct avd_buf lf_above;
++		struct avd_buf lf_left_info;
++		struct avd_buf lf_left;
++		struct avd_buf color;
++		struct avd_buf seg;
++		struct avd_buf counts;
++		struct avd_buf probs;
++	} bufs;
++	struct avd_vp9_frame_info cur;
++	struct avd_vp9_frame_info last;
++};
++
++static void set_refs(struct avd_ctx *ctx, struct avd_vp9_run *run)
++{
++	const struct v4l2_ctrl_vp9_frame *frame = run->decode_params;
++	struct avd_decoded_buffer *dst, *ref_buf[4];
++	int xscale, yscale;
++
++	dst = vb2_to_avd_decoded_buf(&run->base.bufs.dst->vb2_buf);
++
++	ref_buf[0] = avd_get_ref_buf(ctx, &dst->base.vb, frame->last_frame_ts);
++	ref_buf[1] =
++		avd_get_ref_buf(ctx, &dst->base.vb, frame->golden_frame_ts);
++	ref_buf[2] = avd_get_ref_buf(ctx, &dst->base.vb, frame->alt_frame_ts);
++
++	push(0, "");
++	push(0, "");
++	push(0, "");
++
++	for (int i = 0; i < V4L2_VP9_NUM_FRAME_CTX - 1; i++) {
++		push(AVD_REF_FLAG_CONST, "hdr_9c_ref_100");
++		push(AVD_HDR_HEIGHT(ref_buf[i]->vp9.height - 1) |
++			     AVD_HDR_WIDTH(ref_buf[i]->vp9.width - 1),
++		     "hdr_70_ref_height_width");
++
++		xscale = (ref_buf[i]->vp9.width << VP9_REF_SCALE_SHIFT) /
++			 dst->vp9.width;
++		yscale = (ref_buf[i]->vp9.height << VP9_REF_SCALE_SHIFT) /
++			 dst->vp9.height;
++		push(AVD_HDR_HEIGHT(xscale) | AVD_HDR_WIDTH(yscale),
++		     "ref_scale");
++
++		push_comp(ctx, ref_buf[i]);
++	}
++}
++
++static u32 make_flags1(struct avd_ctx *ctx, struct avd_vp9_run *run)
++{
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	const struct v4l2_ctrl_vp9_frame *frame = run->decode_params;
++	struct avd_decoded_buffer *dst, *last, *golden, *alt;
++
++	dst = vb2_to_avd_decoded_buf(&run->base.bufs.dst->vb2_buf);
++	last = avd_get_ref_buf(ctx, &dst->base.vb, frame->last_frame_ts);
++	golden = avd_get_ref_buf(ctx, &dst->base.vb, frame->golden_frame_ts);
++	alt = avd_get_ref_buf(ctx, &dst->base.vb, frame->alt_frame_ts);
++	u32 flags;
++
++	/*
++	 * i have only seen V4L2_VP9_SIGN_BIAS_ALT, im simply guessing the
++	 * same applies for last and golden
++	 */
++	flags = VP9_REF_SEL_LAST(VP9_LAST_FRAME);
++
++	flags |= VP9_REF_BIAS_LAST(frame->ref_frame_sign_bias &
++				   V4L2_VP9_SIGN_BIAS_LAST);
++	flags |= VP9_REF_SEL_GOLDEN(golden == last ? VP9_LAST_FRAME :
++						     VP9_GOLDEN_FRAME);
++	flags |= VP9_REF_BIAS_GOLDEN(frame->ref_frame_sign_bias &
++				     V4L2_VP9_SIGN_BIAS_GOLDEN);
++	flags |= VP9_REF_SEL_ALT(alt != golden ? VP9_ALTREF_FRAME :
++				 alt != last   ? VP9_GOLDEN_FRAME :
++						 VP9_LAST_FRAME);
++	flags |= VP9_REF_BIAS_ALT(frame->ref_frame_sign_bias &
++				  V4L2_VP9_SIGN_BIAS_ALT);
++
++	flags |= VP9_REFERENCE_MODE(frame->reference_mode);
++
++	flags |= VP9_PARALLEL_DEC(frame->flags &
++				  V4L2_VP9_FRAME_FLAG_PARALLEL_DEC_MODE);
++	flags |= VP9_REFRESH_CTX(frame->flags &
++				 V4L2_VP9_FRAME_FLAG_REFRESH_FRAME_CTX);
++	flags |= VP9_INTERP_FILTER(frame->interpolation_filter);
++	flags |= VP9_HIGH_PREC_MV(frame->flags &
++				  V4L2_VP9_FRAME_FLAG_ALLOW_HIGH_PREC_MV);
++
++	flags |=
++		VP9_ERR_RES(frame->flags & V4L2_VP9_FRAME_FLAG_ERROR_RESILIENT);
++
++	flags |= VP9_SEG_ABS(frame->seg.flags &
++			     V4L2_VP9_SEGMENTATION_FLAG_ABS_OR_DELTA_UPDATE);
++	flags |= VP9_SEG_UDATA_TEMP(
++		frame->seg.flags & V4L2_VP9_SEGMENTATION_FLAG_UPDATE_DATA &&
++		frame->seg.flags & V4L2_VP9_SEGMENTATION_FLAG_TEMPORAL_UPDATE);
++	flags |= VP9_SEG_UPDATE_MAP(frame->seg.flags &
++				    V4L2_VP9_SEGMENTATION_FLAG_UPDATE_MAP);
++	flags |= VP9_SEG_ENABLED(frame->seg.flags &
++				 V4L2_VP9_SEGMENTATION_FLAG_ENABLED);
++
++	flags |= VP9_HAS_REF(
++		!(frame->flags & V4L2_VP9_FRAME_FLAG_ERROR_RESILIENT) &&
++		!(frame->flags & V4L2_VP9_FRAME_FLAG_KEY_FRAME) &&
++		vp9_ctx->last.valid &&
++		vp9_ctx->last.flags & V4L2_VP9_FRAME_FLAG_SHOW_FRAME &&
++		!(vp9_ctx->last.flags & V4L2_VP9_FRAME_FLAG_KEY_FRAME));
++
++	flags |= VP9_SEG_RESET(
++		frame->seg.flags & V4L2_VP9_SEGMENTATION_FLAG_ENABLED &&
++		(frame->flags & V4L2_VP9_FRAME_FLAG_KEY_FRAME ||
++		 (vp9_ctx->last.valid &&
++		  !(vp9_ctx->last.seg.flags &
++		    V4L2_VP9_SEGMENTATION_FLAG_ENABLED) &&
++		  vp9_ctx->last.flags & (V4L2_VP9_FRAME_FLAG_KEY_FRAME |
++					 V4L2_VP9_FRAME_FLAG_INTRA_ONLY))));
++
++	return flags;
++}
++
++static u32 seg_features(struct avd_ctx *ctx, struct avd_vp9_run *run,
++			unsigned int segid)
++{
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	const struct v4l2_vp9_segmentation *seg = &vp9_ctx->cur.seg;
++	u32 feature_val = 0;
++	int feature_id = 0;
++
++	feature_id = V4L2_VP9_SEG_LVL_ALT_Q;
++	feature_val |= VP9_FEAT_LVL_ALT_Q_EN(v4l2_vp9_seg_feat_enabled(
++		seg->feature_enabled, feature_id, segid));
++	feature_val |= VP9_FEAT_LVL_ALT_Q(seg->feature_data[segid][feature_id]);
++
++	feature_id = V4L2_VP9_SEG_LVL_ALT_L;
++	feature_val |= VP9_FEAT_LVL_ALT_L_EN(v4l2_vp9_seg_feat_enabled(
++		seg->feature_enabled, feature_id, segid));
++	feature_val |= VP9_FEAT_LVL_ALT_L(seg->feature_data[segid][feature_id]);
++
++	feature_id = V4L2_VP9_SEG_LVL_REF_FRAME;
++	feature_val |= VP9_FEAT_LVL_REF_FRAME_EN(v4l2_vp9_seg_feat_enabled(
++		seg->feature_enabled, feature_id, segid));
++	feature_val |=
++		VP9_FEAT_LVL_REF_FRAME(seg->feature_data[segid][feature_id]);
++
++	feature_id = V4L2_VP9_SEG_LVL_SKIP;
++	feature_val |= VP9_FEAT_LVL_SKIP_EN(v4l2_vp9_seg_feat_enabled(
++		seg->feature_enabled, feature_id, segid));
++
++	return feature_val;
++}
++
++static void set_header(struct avd_ctx *ctx, struct avd_vp9_run *run)
++{
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	const struct v4l2_ctrl_vp9_compressed_hdr *prob_updates =
++		run->prob_updates;
++	const struct v4l2_ctrl_vp9_frame *frame = run->decode_params;
++	struct avd_dev *avd = ctx->dev;
++	u32 bytesperline;
++
++	bool intra_only = !!(frame->flags & (V4L2_VP9_FRAME_FLAG_KEY_FRAME |
++					     V4L2_VP9_FRAME_FLAG_INTRA_ONLY));
++
++	push(AVD_OP_HDR | AVD_OP_HDR_FLAG_DECOMP(ctx->decomp) |
++		     AVD_OP_HDR_FLAG_INTRA(intra_only) | AVD_OP_HDR_CONST |
++		     AVD_OP_HDR_FLAG_HIST(
++			     !(avd->variant->quirks & AVD_QUIRK_NO_HISTOGRAM)),
++	     "hdr_34_start_hdr");
++
++	push(AVD_HDR_CODEC_MODE(AVD_CODEC_VP9), "hdr_38_mode");
++
++	push(AVD_HDR_HEIGHT(frame->frame_height_minus_1) |
++		     AVD_HDR_WIDTH(frame->frame_width_minus_1),
++	     "hdr_28_height_width_shift3");
++	push(0, "");
++	push(AVD_HDR_HEIGHT(frame->frame_height_minus_1) |
++		     AVD_HDR_WIDTH(frame->frame_width_minus_1),
++	     "hdr_38_height_width_shift3");
++
++	push(AVD_HDR_COMMON_CHROMA_FORMAT(1) |
++		     AVD_HDR_COMMON_BIT_DEPTH_C(frame->bit_depth - 8) |
++		     AVD_HDR_COMMON_BIT_DEPTH_L(frame->bit_depth - 8) |
++		     AVD_HDR_COMMON_LUMA_CBS(3) |
++		     AVD_HDR_COMMON_LUMA_TBS(min(prob_updates->tx_mode, 3)) |
++		     AVD_HDR_COMMON_FLAG0(prob_updates->tx_mode &
++					  V4L2_VP9_TX_MODE_SELECT),
++	     "hdr_2c_txfm_mode");
++
++	push(make_flags1(ctx, run), "hdr_40_flags1_pt1");
++
++	for (int i = 0; i < 8; i++)
++		push(seg_features(ctx, run, i), "seg");
++
++	push(AVD_HDR_FEAT_VP9, "unk_const");
++	push(0, "");
++	push(0, "");
++
++	pusha(vp9_ctx->bufs.counts.addr, "counts", 0);
++	pusha(vp9_ctx->bufs.probs.addr, "probs", 0);
++	pusha(vp9_ctx->bufs.above_info.addr, "above_info", 0);
++	pusha(vp9_ctx->bufs.seg.addr, "seg", 1);
++	pusha(vp9_ctx->bufs.seg.addr, "seg", 2);
++	pusha(vp9_ctx->bufs.color.addr, "color", 3);
++	pusha(vp9_ctx->bufs.color.addr, "color", 4);
++
++	push(VP9_Q_IDX(frame->quant.base_q_idx) |
++		     VP9_Q_DC_Y(frame->quant.delta_q_y_dc) |
++		     VP9_Q_DC_UV(frame->quant.delta_q_uv_dc) |
++		     VP9_Q_AC_UV(frame->quant.delta_q_uv_ac),
++	     "hdr_4c_base_q_idx");
++	/* filter related flags? */
++	push(VP9_LF_SHARPNESS(frame->lf.sharpness) |
++		     (frame->lf.flags &
++				      V4L2_VP9_LOOP_FILTER_FLAG_DELTA_ENABLED ?
++			      VP9_LF_REF0(frame->lf.ref_deltas[0]) |
++				      VP9_LF_REF1(frame->lf.ref_deltas[1]) |
++				      VP9_LF_REF2(frame->lf.ref_deltas[2]) |
++				      VP9_LF_REF3(frame->lf.ref_deltas[3]) :
++			      0),
++	     "hdr_44_flags1_pt2");
++
++	push(VP9_LF_LV(frame->lf.level) |
++		     (frame->lf.flags &
++				      V4L2_VP9_LOOP_FILTER_FLAG_DELTA_ENABLED ?
++			      VP9_LF_MODE0(frame->lf.mode_deltas[0]) |
++				      VP9_LF_MODE1(frame->lf.mode_deltas[1]) :
++			      0),
++	     "hdr_48_loop_filter_level");
++
++	push(0, "");
++	push(0, "");
++
++	if (avd->variant->revision == 3)
++		push(0, "");
++	if (!(avd->variant->quirks & AVD_QUIRK_NO_HISTOGRAM))
++		pusha(ctx->histogram.addr, "histogram", 0);
++
++	pusha(vp9_ctx->bufs.ip_above.addr, "ip_above", 0);
++	pusha(vp9_ctx->bufs.lf_above.addr, "lf_above", 0);
++	/* no lf_above_info? */
++	pusha((u64)0, "hdr_e8_sps0_tile_addr_lsb8", 0);
++	pusha(vp9_ctx->bufs.lf_left.addr, "lf_left", 0);
++	pusha(vp9_ctx->bufs.lf_left_info.addr, "lf_left_info", 0);
++	pusha(vp9_ctx->bufs.az_left.addr, "az_left", 0);
++
++	push(0, "");
++
++	push_comp(ctx, run->base.dst);
++
++	pusha((u64)0, "packed_fmt_scratch", 0);
++
++	bytesperline = ctx->decoded_fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
++	bytesperline >>= avd->variant->bpl_shift;
++
++	pusha(run->base.dst->dma.y, "hdr_168_y_addr_lsb8", 0);
++	push(bytesperline, "hdr_170_width_align");
++	pusha(run->base.dst->dma.uv, "hdr_16c_uv_addr_lsb8", 0);
++	push(bytesperline, "hdr_174_width_align");
++	push(0, "");
++	push(AVD_HDR_HEIGHT(frame->frame_height_minus_1) |
++		     AVD_HDR_WIDTH(frame->frame_width_minus_1),
++	     "cm3_height_width");
++
++	if (!(intra_only))
++		set_refs(ctx, run);
++}
++
++static int set_tiles(struct avd_ctx *ctx, struct avd_vp9_run *run)
++{
++	const struct v4l2_ctrl_vp9_frame *frame = run->decode_params;
++	struct vb2_v4l2_buffer *src = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
++	const u8 *data = vb2_plane_vaddr(&src->vb2_buf, 0);
++	unsigned long plane_payload = vb2_get_plane_payload(&src->vb2_buf, 0);
++	u32 offset =
++		frame->uncompressed_header_size + frame->compressed_header_size;
++	u32 num_tile_rows = 1 << frame->tile_rows_log2;
++	u32 num_tile_cols = 1 << frame->tile_cols_log2;
++	u32 tile_size, size;
++	dma_addr_t coded_in;
++
++	if (!data || plane_payload < offset)
++		return -EINVAL;
++	size = plane_payload - offset;
++
++	/* 6.2.6 Compute image size syntax */
++	u32 sb_64_cols = (((frame->frame_width_minus_1 + 8) >> 3) + 7) >> 3;
++	u32 sb_64_rows = (((frame->frame_height_minus_1 + 8) >> 3) + 7) >> 3;
++
++	for (int row = 0; row < num_tile_rows; row++)
++		for (int col = 0; col < num_tile_cols; col++) {
++			if (row == num_tile_rows - 1 &&
++			    col == num_tile_cols - 1) {
++				tile_size = size;
++			} else {
++				if (size < 4)
++					return -EINVAL;
++				tile_size = get_unaligned_be32(&data[offset]);
++				if (tile_size > size - 4)
++					return -EINVAL;
++				offset += 4;
++				size -= 4;
++			}
++
++			coded_in = run->base.coded_in + offset;
++			push(AVD_OP_CODED_DATA | AVD_OP_CODED_IN_HI(coded_in),
++			     "cm3_cmd_set_slice_data");
++			push(AVD_OP_CODED_IN_LO(coded_in), "coded_in");
++			push(tile_size, "til_ab8_tile_size");
++			push(AVD_OP_SL_DIM_START |
++				     AVD_OP_SL_DIM_START_Y((row * sb_64_rows) /
++							   num_tile_rows) |
++				     AVD_OP_SL_DIM_START_X((col * sb_64_cols) /
++							   num_tile_cols),
++			     "i");
++
++			push(AVD_SL_DIM_END_COL(col) |
++				     AVD_SL_DIM_END_Y(((row + 1) * sb_64_rows) /
++							      num_tile_rows - 1) |
++				     AVD_SL_DIM_END_X(((col + 1) * sb_64_cols) /
++							      num_tile_cols - 1),
++			     "til_ac0_tile_dims");
++
++			offset += tile_size;
++			size -= tile_size;
++			avd_end_segment(ctx, true);
++		}
++
++	return 0;
++}
++
++static void update_dec_buf_info(struct avd_decoded_buffer *buf,
++				const struct v4l2_ctrl_vp9_frame *dec_params)
++{
++	buf->vp9.width = dec_params->frame_width_minus_1 + 1;
++	buf->vp9.height = dec_params->frame_height_minus_1 + 1;
++	buf->vp9.bit_depth = dec_params->bit_depth;
++}
++
++static void update_ctx_cur_info(struct avd_vp9_ctx *vp9_ctx,
++				struct avd_decoded_buffer *buf,
++				const struct v4l2_ctrl_vp9_frame *dec_params)
++{
++	vp9_ctx->cur.valid = true;
++	vp9_ctx->cur.reference_mode = dec_params->reference_mode;
++	vp9_ctx->cur.interpolation_filter = dec_params->interpolation_filter;
++	vp9_ctx->cur.flags = dec_params->flags;
++	vp9_ctx->cur.timestamp = buf->base.vb.vb2_buf.timestamp;
++	vp9_ctx->cur.seg = dec_params->seg;
++	vp9_ctx->cur.lf = dec_params->lf;
++}
++
++static void update_ctx_last_info(struct avd_vp9_ctx *vp9_ctx)
++{
++	vp9_ctx->last = vp9_ctx->cur;
++}
++
++static void copy_vp9_frame_mv(struct avd_vp9_probs *avd_probs,
++			      const struct v4l2_vp9_frame_context *probs)
++{
++	memcpy(avd_probs->joint, probs->mv.joint, sizeof(avd_probs->joint));
++	for (int i = 0; i < 2; i++) {
++		avd_probs->mv_comp[i].sign = probs->mv.sign[i];
++		memcpy(avd_probs->mv_comp[i].bits, probs->mv.bits[i],
++		       sizeof(avd_probs->mv_comp[i].bits));
++		avd_probs->mv_comp[i].class0_bit = probs->mv.class0_bit[i];
++		memcpy(avd_probs->mv_comp[i].classes, probs->mv.classes[i],
++		       sizeof(avd_probs->mv_comp[i].bits));
++
++		memcpy(avd_probs->mv_fr[i].class0_fr, probs->mv.class0_fr[i],
++		       sizeof(avd_probs->mv_fr[i].class0_fr));
++		memcpy(avd_probs->mv_fr[i].fr, probs->mv.fr[i],
++		       sizeof(avd_probs->mv_fr[i].fr));
++
++		avd_probs->mv_hp[i].class0_hp = probs->mv.class0_hp[i];
++		avd_probs->mv_hp[i].hp = probs->mv.hp[i];
++	}
++}
++
++static void init_probs(struct avd_ctx *ctx, const struct avd_vp9_run *run)
++{
++	const struct v4l2_ctrl_vp9_frame *dec_params;
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	struct avd_vp9_probs *avd_probs = vp9_ctx->bufs.probs.cpu;
++	const struct v4l2_vp9_segmentation *seg;
++	const struct v4l2_vp9_frame_context *probs;
++	bool intra_only;
++	int count = 0;
++
++	dec_params = run->decode_params;
++	probs = &vp9_ctx->probability_tables;
++	seg = &dec_params->seg;
++
++	memset(avd_probs, 0, sizeof(*avd_probs));
++
++	intra_only = !!(dec_params->flags & (V4L2_VP9_FRAME_FLAG_KEY_FRAME |
++					     V4L2_VP9_FRAME_FLAG_INTRA_ONLY));
++
++	memcpy(avd_probs->tx8, probs->tx8, sizeof(avd_probs->tx8));
++	memcpy(avd_probs->tx16, probs->tx16, sizeof(avd_probs->tx16));
++	memcpy(avd_probs->tx32, probs->tx32, sizeof(avd_probs->tx32));
++	memcpy(avd_probs->skip, probs->skip, sizeof(avd_probs->skip));
++	memcpy(avd_probs->inter_mode, probs->inter_mode,
++	       sizeof(avd_probs->inter_mode));
++	memcpy(avd_probs->interp_filter, probs->interp_filter,
++	       sizeof(avd_probs->interp_filter));
++	memcpy(avd_probs->is_inter, probs->is_inter,
++	       sizeof(avd_probs->is_inter));
++	memcpy(avd_probs->comp_mode, probs->comp_mode,
++	       sizeof(avd_probs->comp_mode));
++	memcpy(avd_probs->single_ref, probs->single_ref,
++	       sizeof(avd_probs->single_ref));
++	memcpy(avd_probs->comp_ref, probs->comp_ref,
++	       sizeof(avd_probs->comp_ref));
++	memcpy(avd_probs->y_mode, probs->y_mode, sizeof(avd_probs->y_mode));
++
++	memcpy(avd_probs->partition,
++	       intra_only ? v4l2_vp9_kf_partition_probs : probs->partition,
++	       sizeof(avd_probs->partition));
++	memcpy(avd_probs->uv_mode,
++	       intra_only ? v4l2_vp9_kf_uv_mode_prob : probs->uv_mode,
++	       sizeof(avd_probs->uv_mode));
++
++	copy_vp9_frame_mv(avd_probs, probs);
++
++	for (int t = 0; t < 4; t++)
++		for (int i = 0; i < 2; i++)
++			for (int j = 0; j < 2; j++)
++				for (int k = 0; k < 6; k++) {
++					int max_l = (k == 0) ? 3 : 6;
++					for (int l = 0; l < max_l; l++) {
++						for (int n = 0; n < 3; n++)
++							avd_probs->coef[count++] =
++								probs->coef[t][i][j][k][l][n];
++					}
++				}
++
++	memcpy(avd_probs->seg.pred_probs, seg->pred_probs,
++	       sizeof(avd_probs->seg.pred_probs));
++	memcpy(avd_probs->seg.tree_probs, seg->tree_probs,
++	       sizeof(avd_probs->seg.tree_probs));
++}
++
++static int validate_dec_params(struct avd_ctx *ctx,
++			       const struct v4l2_ctrl_vp9_frame *dec_params)
++{
++	unsigned int aligned_width, aligned_height;
++
++	if (dec_params->bit_depth > 10)
++		/* not implemented */
++		return -EINVAL;
++
++	if (dec_params->profile == 1 || dec_params->profile > 2)
++		return -EINVAL;
++
++	if (dec_params->frame_height_minus_1 + 1 < 64 ||
++	    dec_params->frame_width_minus_1 + 1 < 64)
++		return -EINVAL;
++
++	aligned_width = round_up(dec_params->frame_width_minus_1 + 1, 64);
++	aligned_height = round_up(dec_params->frame_height_minus_1 + 1, 16);
++
++	/*
++	 * Userspace should update the capture/decoded format when the
++	 * resolution changes.
++	 */
++	if (aligned_width != ctx->decoded_fmt.fmt.pix_mp.width ||
++	    aligned_height != ctx->decoded_fmt.fmt.pix_mp.height) {
++		dev_err(ctx->dev->dev,
++			"unexpected bitstream resolution %dx%d\n",
++			aligned_width, aligned_height);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int avd_vp9_alloc_bufs(struct avd_ctx *ctx)
++{
++	struct avd_dev *avd = ctx->dev;
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	int ret, w, h, bit_depth;
++
++	w = fmt_width(ctx);
++	h = fmt_height(ctx);
++	bit_depth = (ctx->image_fmt == AVD_IMG_FMT_420_10BIT ||
++		     ctx->image_fmt == AVD_IMG_FMT_422_10BIT) ?
++			    10 :
++			    8;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.probs,
++			    sizeof(struct avd_vp9_probs));
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.counts,
++			    sizeof(struct avd_vp9_frame_symbol_counts));
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.color,
++			    DIV_ROUND_UP(w, 16) * DIV_ROUND_UP(h, 64) * 144);
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.ip_above,
++			    DIV_ROUND_UP(w, 16) * 4 * bit_depth +
++				    (VP9_MAX_TILE_COLS - 1) * 128);
++	if (ret)
++		return ret;
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.lf_above,
++			    DIV_ROUND_UP(w, 8) * 16 * bit_depth);
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.seg, DIV_ROUND_UP(w, 8) * 24);
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.lf_left,
++			    DIV_ROUND_UP(h, 8) * 16 * bit_depth);
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.lf_left_info,
++			    DIV_ROUND_UP(h, 64) * 16);
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.az_left,
++			    bit_depth * 36 * DIV_ROUND_UP(h, 8) +
++				    bit_depth * 18 * DIV_ROUND_UP(h, 16));
++	if (ret)
++		return ret;
++
++	ret = avd_buf_alloc(avd, &vp9_ctx->bufs.above_info,
++			    DIV_ROUND_UP(w, 64) * 288 +
++				    (VP9_MAX_TILE_COLS - 1) * 128);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int avd_vp9_run_preamble(struct avd_ctx *ctx, struct avd_vp9_run *run)
++{
++	struct v4l2_ctrl *ctrl;
++	const struct v4l2_ctrl_vp9_frame *dec_params;
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	unsigned int fctx_idx;
++	int ret;
++
++	avd_run_preamble(ctx, &run->base);
++
++	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
++			      V4L2_CID_STATELESS_VP9_COMPRESSED_HDR);
++	if (WARN_ON(!ctrl))
++		return -EINVAL;
++	run->prob_updates = ctrl->p_cur.p;
++
++	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl, V4L2_CID_STATELESS_VP9_FRAME);
++	if (WARN_ON(!ctrl))
++		return -EINVAL;
++	dec_params = ctrl->p_cur.p;
++
++	ret = validate_dec_params(ctx, dec_params);
++	if (ret)
++		return ret;
++
++	run->decode_params = dec_params;
++
++	vp9_ctx->cur.tx_mode = run->prob_updates->tx_mode;
++
++	fctx_idx = v4l2_vp9_reset_frame_ctx(dec_params, vp9_ctx->frame_context);
++	vp9_ctx->cur.frame_context_idx = fctx_idx;
++
++	vp9_ctx->probability_tables = vp9_ctx->frame_context[fctx_idx];
++	v4l2_vp9_fw_update_probs(&vp9_ctx->probability_tables,
++				 run->prob_updates, dec_params);
++
++	return 0;
++}
++
++static int avd_vp9_run(struct avd_ctx *ctx)
++{
++	struct avd_vp9_run run;
++	struct avd_vp9_ctx *vp9_ctx;
++	struct avd_decoded_buffer *dst;
++	int ret;
++
++	ret = avd_vp9_run_preamble(ctx, &run);
++	if (ret)
++		goto postamble;
++
++	ret = avd_init_job(
++		ctx, AVD_CODEC_VP9,
++		(1 << run.decode_params->tile_rows_log2) *
++				(1 << run.decode_params->tile_cols_log2) +
++			1);
++	if (ret)
++		goto postamble;
++
++	init_probs(ctx, &run);
++
++	vp9_ctx = ctx->priv;
++	dst = vb2_to_avd_decoded_buf(&run.base.bufs.dst->vb2_buf);
++	update_dec_buf_info(dst, run.decode_params);
++	update_ctx_cur_info(vp9_ctx, dst, run.decode_params);
++
++	set_header(ctx, &run);
++	avd_end_segment(ctx, false);
++	ret = set_tiles(ctx, &run);
++	if (ret)
++		goto postamble;
++
++	ret = avd_submit_job(ctx);
++
++postamble:
++	avd_run_postamble(ctx, &run.base);
++	return ret;
++}
++
++#define copy_tx_and_skip(p1, p2)                                    \
++	do {                                                        \
++		memcpy((p1)->tx8, (p2)->tx8, sizeof((p1)->tx8));    \
++		memcpy((p1)->tx16, (p2)->tx16, sizeof((p1)->tx16)); \
++		memcpy((p1)->tx32, (p2)->tx32, sizeof((p1)->tx32)); \
++		memcpy((p1)->skip, (p2)->skip, sizeof((p1)->skip)); \
++	} while (0)
++
++static void avd_vp9_done(struct avd_ctx *ctx, struct vb2_v4l2_buffer *src_buf,
++			 struct vb2_v4l2_buffer *dst_buf,
++			 enum vb2_buffer_state result)
++{
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	unsigned int fctx_idx;
++
++	/* v4l2-specific stuff */
++	if (result == VB2_BUF_STATE_ERROR)
++		goto out_update_last;
++
++	/*
++	 * vp9 stuff
++	 *
++	 * 6.1.2 refresh_probs()
++	 *
++	 * In the spec a complementary condition goes last in 6.1.2 refresh_probs(),
++	 * but it makes no sense to perform all the activities from the first "if"
++	 * there if we actually are not refreshing the frame context. On top of that,
++	 * because of 6.2 uncompressed_header() whenever error_resilient_mode == 1,
++	 * refresh_frame_context == 0. Consequently, if we don't jump to out_update_last
++	 * it means error_resilient_mode must be 0.
++	 */
++	if (!(vp9_ctx->cur.flags & V4L2_VP9_FRAME_FLAG_REFRESH_FRAME_CTX))
++		goto out_update_last;
++
++	fctx_idx = vp9_ctx->cur.frame_context_idx;
++
++	if (!(vp9_ctx->cur.flags & V4L2_VP9_FRAME_FLAG_PARALLEL_DEC_MODE)) {
++		/* error_resilient_mode == 0 && frame_parallel_decoding_mode == 0 */
++		struct v4l2_vp9_frame_context *probs =
++			&vp9_ctx->probability_tables;
++		bool frame_is_intra = vp9_ctx->cur.flags &
++				      (V4L2_VP9_FRAME_FLAG_KEY_FRAME |
++				       V4L2_VP9_FRAME_FLAG_INTRA_ONLY);
++		struct tx_and_skip {
++			u8 tx8[2][1];
++			u8 tx16[2][2];
++			u8 tx32[2][3];
++			u8 skip[3];
++		} _tx_skip, *tx_skip = &_tx_skip;
++		struct v4l2_vp9_frame_symbol_counts *counts;
++
++		/* buffer the forward-updated TX and skip probs */
++		if (frame_is_intra)
++			copy_tx_and_skip(tx_skip, probs);
++
++		/* 6.1.2 refresh_probs(): load_probs() and load_probs2() */
++		*probs = vp9_ctx->frame_context[fctx_idx];
++
++		/* if FrameIsIntra then undo the effect of load_probs2() */
++		if (frame_is_intra)
++			copy_tx_and_skip(probs, tx_skip);
++
++		counts = &vp9_ctx->cnts;
++
++		v4l2_vp9_adapt_coef_probs(
++			probs, counts,
++			!vp9_ctx->last.valid ||
++				vp9_ctx->last.flags &
++					V4L2_VP9_FRAME_FLAG_KEY_FRAME,
++			frame_is_intra);
++		if (!frame_is_intra) {
++			const struct avd_vp9_frame_symbol_counts *cnts;
++			int i;
++			u32 tx16p[2][4];
++			u32 sign[2][2];
++			u32 classes[2][11];
++			u32 class0[2][2];
++			u32 bits[2][10][2];
++			u32 class0_fp[2][2][4];
++			u32 fp[2][4];
++			u32 class0_hp[2][2];
++			u32 hp[2][2];
++
++			cnts = vp9_ctx->bufs.counts.cpu;
++
++			for (i = 0; i < ARRAY_SIZE(cnts->tx16p); ++i)
++				memcpy(tx16p[i], cnts->tx16p[i],
++				       sizeof(cnts->tx16p[0]));
++
++			for (i = 0; i < 2; i++) {
++				memcpy(sign[i], cnts->mv_comp[i].sign,
++				       sizeof(sign[0]));
++				memcpy(classes[i], cnts->mv_comp[i].classes,
++				       sizeof(classes[0]));
++				memcpy(class0[i], cnts->mv_comp[i].class0,
++				       sizeof(class0[0]));
++				memcpy(bits[i], cnts->mv_comp[i].bits,
++				       sizeof(bits[0]));
++				memcpy(class0_fp[i], cnts->mv_fr[i].class0_fr,
++				       sizeof(class0_fp[0]));
++				memcpy(fp[i], cnts->mv_fr[i].fr, sizeof(fp[0]));
++				memcpy(class0_hp[i], cnts->mv_hp[i].class0_hp,
++				       sizeof(class0_hp[0]));
++				memcpy(hp[i], cnts->mv_hp[i].hp, sizeof(hp[0]));
++			}
++
++			counts->tx16p = &tx16p;
++			counts->sign = &sign;
++			counts->classes = &classes;
++			counts->class0 = &class0;
++			counts->bits = &bits;
++			counts->class0_fp = &class0_fp;
++			counts->fp = &fp;
++			counts->class0_hp = &class0_hp;
++			counts->hp = &hp;
++
++			/* load_probs2() already done */
++			v4l2_vp9_adapt_noncoef_probs(
++				&vp9_ctx->probability_tables, counts,
++				vp9_ctx->cur.reference_mode,
++				vp9_ctx->cur.interpolation_filter,
++				vp9_ctx->cur.tx_mode, vp9_ctx->cur.flags);
++		}
++	}
++
++	/* 6.1.2 refresh_probs(): save_probs(fctx_idx) */
++	vp9_ctx->frame_context[fctx_idx] = vp9_ctx->probability_tables;
++
++out_update_last:
++	update_ctx_last_info(vp9_ctx);
++}
++
++static noinline_for_stack void
++avd_init_v4l2_vp9_count_tbl(struct avd_ctx *ctx)
++{
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	struct avd_vp9_frame_symbol_counts *cnts = vp9_ctx->bufs.counts.cpu;
++	int coeff_cnts = 0, eob_cnts = 0;
++
++	vp9_ctx->cnts.intra_inter = &cnts->intra_inter;
++	vp9_ctx->cnts.y_mode = &cnts->y_mode;
++	vp9_ctx->cnts.uv_mode = &cnts->uv_mode;
++	vp9_ctx->cnts.comp = &cnts->comp;
++	vp9_ctx->cnts.comp_ref = &cnts->comp_ref;
++	vp9_ctx->cnts.single_ref = &cnts->single_ref;
++	vp9_ctx->cnts.filter = &cnts->filter;
++	vp9_ctx->cnts.mv_mode = &cnts->mv_mode;
++	vp9_ctx->cnts.mv_joint = &cnts->mv_joint;
++	/* all of the mv use a different structure, so they must all be copied */
++	vp9_ctx->cnts.tx8p = &cnts->tx8p;
++	/*
++	 * AVD also uses "u32 tx16p[2][3]" instead of "u32 tx16p[2][4]", so
++	 * they must also be copied
++	 */
++	vp9_ctx->cnts.tx32p = &cnts->tx32p;
++	vp9_ctx->cnts.partition = &cnts->partition;
++	vp9_ctx->cnts.skip = &cnts->skip;
++
++	for (int t = 0; t < 4; t++)
++		for (int i = 0; i < 2; i++)
++			for (int j = 0; j < 2; j++)
++				for (int k = 0; k < 6; k++) {
++					int max_l = (k == 0) ? 3 : 6;
++					for (int l = 0; l < max_l; l++) {
++						vp9_ctx->cnts.coeff[t][i][j][k][l] =
++							(u32 (*)[3])&cnts->ref_cnt[coeff_cnts];
++						coeff_cnts += 3;
++						vp9_ctx->cnts.eob[t][i][j][k][l][0] =
++							&cnts->eob_0[eob_cnts++];
++						vp9_ctx->cnts.eob[t][i][j][k][l][1] =
++							&cnts->ref_cnt[coeff_cnts++];
++					}
++				}
++}
++
++static void avd_vp9_stop(struct avd_ctx *ctx)
++{
++	struct avd_vp9_ctx *vp9_ctx = ctx->priv;
++	struct avd_dev *avd = ctx->dev;
++
++	avd_buf_free(avd, &vp9_ctx->bufs.probs);
++	avd_buf_free(avd, &vp9_ctx->bufs.counts);
++	avd_buf_free(avd, &vp9_ctx->bufs.seg);
++	avd_buf_free(avd, &vp9_ctx->bufs.color);
++	avd_buf_free(avd, &vp9_ctx->bufs.ip_above);
++	avd_buf_free(avd, &vp9_ctx->bufs.lf_above);
++	avd_buf_free(avd, &vp9_ctx->bufs.above_info);
++	avd_buf_free(avd, &vp9_ctx->bufs.az_left);
++	avd_buf_free(avd, &vp9_ctx->bufs.lf_left_info);
++	avd_buf_free(avd, &vp9_ctx->bufs.lf_left);
++
++	kfree(vp9_ctx);
++}
++
++static int avd_vp9_start(struct avd_ctx *ctx)
++{
++	struct avd_vp9_ctx *vp9_ctx;
++	int ret;
++
++	vp9_ctx = kzalloc_obj(*vp9_ctx, GFP_KERNEL);
++	if (!vp9_ctx)
++		return -ENOMEM;
++
++	ctx->priv = vp9_ctx;
++	ret = avd_vp9_alloc_bufs(ctx);
++	if (ret)
++		goto err_free_ctx;
++
++	avd_init_v4l2_vp9_count_tbl(ctx);
++
++	return 0;
++
++err_free_ctx:
++	avd_vp9_stop(ctx);
++	ctx->priv = NULL;
++	return ret;
++}
++
++static enum avd_image_fmt avd_vp9_get_image_fmt(struct avd_ctx *ctx,
++						struct v4l2_ctrl *ctrl)
++{
++#define BIT_DEPTH(chroma)                                      \
++	(frame->bit_depth == 8 ? AVD_IMG_FMT_##chroma##_8BIT : \
++				 AVD_IMG_FMT_##chroma##_10BIT)
++	const struct v4l2_ctrl_vp9_frame *frame = ctrl->p_new.p_vp9_frame;
++
++	if (ctrl->id != V4L2_CID_STATELESS_VP9_FRAME)
++		return AVD_IMG_FMT_ANY;
++
++	/* 7.2.2 Color config semantics */
++	if (frame->flags & V4L2_VP9_FRAME_FLAG_X_SUBSAMPLING) {
++		if (frame->flags & V4L2_VP9_FRAME_FLAG_Y_SUBSAMPLING)
++			return BIT_DEPTH(420);
++		else
++			return BIT_DEPTH(422);
++	}
++
++	return AVD_IMG_FMT_ANY;
++#undef BIT_DEPTH
++}
++
++const struct avd_coded_fmt_ops avd_vp9_fmt_ops = {
++	.start = avd_vp9_start,
++	.stop = avd_vp9_stop,
++	.run = avd_vp9_run,
++	.done = avd_vp9_done,
++	.get_image_fmt = avd_vp9_get_image_fmt,
++};
+diff --git a/drivers/media/platform/apple/avd/avd.h b/drivers/media/platform/apple/avd/avd.h
+index f27a6de7126c..b56f0e3dc863 100644
+--- a/drivers/media/platform/apple/avd/avd.h
++++ b/drivers/media/platform/apple/avd/avd.h
+@@ -62,6 +62,12 @@ struct avd_ctrls {
+ 	unsigned int num_ctrls;
+ };
+ 
++struct avd_vp9_decoded_buffer_info {
++	unsigned short width;
++	unsigned short height;
++	unsigned int bit_depth : 4;
++};
++
+ struct avd_comp {
+ 	u32 size;
+ 	/* relative offsets to start */
+@@ -78,6 +84,9 @@ struct avd_decoded_buffer {
+ 		u64 aux_start;
+ 	} dma;
+ 	struct avd_comp comp;
++	union {
++		struct avd_vp9_decoded_buffer_info vp9;
++	};
+ };
+ 
+ struct avd_run {
+@@ -224,6 +233,7 @@ void avd_run_preamble(struct avd_ctx *ctx, struct avd_run *run);
+ void avd_run_postamble(struct avd_ctx *ctx, struct avd_run *run);
+ 
+ extern const struct avd_coded_fmt_ops avd_h264_fmt_ops;
++extern const struct avd_coded_fmt_ops avd_vp9_fmt_ops;
+ 
+ extern const struct v4l2_ctrl_ops avd_ctrl_ops;
+ extern const struct v4l2_ioctl_ops avd_ioctl_ops;
 
-Changes in v2:
-- Patch order
-- Fixed dt-bindings by constraining all properties
-- Fixed dts, add interrupts, iommus and regs. Drop labels, fix names
-- Add Apple Interchange format
-- Add more av1 and vp9 validation to v4l2-ctrls
-- Validate more codec parameters
-- Use the new CM3 firmware (drop avd-hw, drop submission loops)
-- Updated cover to reflect changes
-- Link to v1: https://patch.msgid.link/20260918-avd-v1-0-49977931f455@icloud.com
-
-To: Sven Peter <sven@kernel.org>
-To: Janne Grunau <j@jannau.net>
-To: Neal Gompa <neal@gompa.dev>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Sofus Forstreuter <sofus.c@icloud.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: asahi@lists.linux.dev
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-media@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-
----
-Sofus Forstreuter (17):
-      dt-bindings: media: add apple,avd
-      media: v4l2: Add P210 pixel format
-      media: v4l2: Add Apple interchange pixel formats
-      media: v4l2-ctrls: validate AV1 context_update_tile_id
-      media: v4l2-ctrls: validate vp9 tile_rows_log2
-      media: apple: add avd driver
-      media: apple: avd: add h264 support
-      media: apple: avd: add vp9 support
-      media: apple: avd: add hevc support
-      media: apple: avd: add av1 support
-      arm64: dts: apple: t8103: add avd nodes
-      arm64: dts: apple: t8112: add avd nodes
-      arm64: dts: apple: t8122: add avd nodes
-      arm64: dts: apple: t600x: add avd nodes
-      arm64: dts: apple: t602x: add avd nodes
-      arm64: dts: apple: t6030: add avd nodes
-      arm64: dts: apple: t6031: add avd nodes
-
- .../devicetree/bindings/media/apple,avd.yaml       |  127 +
- .../userspace-api/media/v4l/pixfmt-reserved.rst    |   30 +
- .../userspace-api/media/v4l/pixfmt-yuv-planar.rst  |   14 +-
- MAINTAINERS                                        |    2 +
- arch/arm64/boot/dts/apple/t600x-dieX.dtsi          |   33 +
- arch/arm64/boot/dts/apple/t602x-dieX.dtsi          |   33 +
- arch/arm64/boot/dts/apple/t6030.dtsi               |   33 +
- arch/arm64/boot/dts/apple/t6031-dieX.dtsi          |   33 +
- arch/arm64/boot/dts/apple/t8103.dtsi               |   33 +
- arch/arm64/boot/dts/apple/t8112.dtsi               |   33 +
- arch/arm64/boot/dts/apple/t8122.dtsi               |   33 +
- drivers/media/platform/Kconfig                     |    1 +
- drivers/media/platform/Makefile                    |    1 +
- drivers/media/platform/apple/Kconfig               |    5 +
- drivers/media/platform/apple/Makefile              |    3 +
- drivers/media/platform/apple/avd/Kconfig           |   18 +
- drivers/media/platform/apple/avd/Makefile          |    5 +
- .../media/platform/apple/avd/avd-av1-entropymode.c | 4698 ++++++++++++++++++++
- .../media/platform/apple/avd/avd-av1-entropymode.h |  284 ++
- drivers/media/platform/apple/avd/avd-av1.c         | 1432 ++++++
- drivers/media/platform/apple/avd/avd-drv.c         |  881 ++++
- drivers/media/platform/apple/avd/avd-h264.c        |  849 ++++
- drivers/media/platform/apple/avd/avd-hevc.c        | 1327 ++++++
- drivers/media/platform/apple/avd/avd-inst.h        |  215 +
- drivers/media/platform/apple/avd/avd-v4l2.c        | 1031 +++++
- drivers/media/platform/apple/avd/avd-vp9.c         | 1047 +++++
- drivers/media/platform/apple/avd/avd.h             |  280 ++
- drivers/media/v4l2-core/v4l2-common.c              |    8 +
- drivers/media/v4l2-core/v4l2-ctrls-core.c          |   11 +-
- drivers/media/v4l2-core/v4l2-ioctl.c               |    7 +
- include/uapi/linux/v4l2-controls.h                 |    2 +-
- include/uapi/linux/videodev2.h                     |    9 +
- 32 files changed, 12514 insertions(+), 4 deletions(-)
----
-base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
-change-id: 20260917-avd-7ee5474b468c
-
-Best regards,
---  
-Sofus Forstreuter <sofus.c@icloud.com>
+-- 
+2.56.0
 
 
