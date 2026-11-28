@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C25606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 19:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19531606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 19:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ncK4S33r;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DN2PjBvR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gYTWenE1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0D8RZox
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,92 +14,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=b6pj/aH4gWBKyZr73GguJXovw9+TYJt/x+CnbRp9od8=; b=ncK4S33rVmU+NxiMUENuRldD6h
-	2Lee0ZPa9SyXuck9R6Cvqo5XdsopnjiIBDqFy8aKhwPbaT2zObfXJNDxl1EDPi9cyn2kaiIaI/Npu
-	6cLjZL6YwNEV6AycL9yTQNYkEuwme4e9TghaIY++XGPxgT8zfknA2X28yTxJYyq2VBvIAkysUwpky
-	Zh/ACmzqOUGbm57hcKeagQk6BtR5q2mnMUa8++c6iAZOO832GV4sSvjrskWyW2qCXKSoYIcD0CoeN
-	JD7S8MrPOyLnkP3fWTw2X2nM2nQo0GqDx8F+AS03w8Y1EPde5lwd6jwRtTpfxNh9MNjpsWTvnABqD
-	3Z4GC8WA==;
+	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=; b=gYTWenE1UcZyI09+3LhFr9DfH/
+	qo4kKEOPEuIKB5snOZkGKcGAf4jdNNlBxDiBN3rbfFQP3WL7oOQuGy5C8nkkxwtN4Ug1VrfeReuUF
+	kKLgxshqUqJb4UjM3+mWyKfjZobx712nq1e+MckNlzX69jhVDcSNh89XE0CSGfHB7n8XG9lFw5Cs3
+	LigqiEUcf9MPg2nJS9MR18h8b3Jpv28bxxJndP2eZ1gf8Gc/V2SoJfPXnz5JT/gV8s3XmKQvusbyu
+	NHFsYyHAP4SLd+K3ZIS88QsyBoj2qFfoUx6iBrMeav0wl9W/mUoGTNLs4X562vkGPH1+U95Nr45s7
+	NMGENCtQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNf7-000000017h7-3T30;
-	Sat, 28 Nov 2026 19:00:41 +0000
+	id 1xXNfH-000000017iA-3rBt;
+	Sat, 28 Nov 2026 19:00:51 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXNf6-000000017h0-3I8g
+	id 1xXNfA-000000017hK-2rFb
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 19:00:40 +0000
+	Sat, 28 Nov 2026 19:00:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C7F17602D4;
-	Sat, 28 Nov 2026 19:00:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2566D611C3;
+	Sat, 28 Nov 2026 19:00:44 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892439;
-	b=PU5QindKjtz0kUjCze5aW68ss8MrUALDzAm7uxrwxz7ZNpKGt3oE3FDg2bfscn/+/Q+k
-	 izfvzUL72QDNGyhdqKGpFcrYpqUs3YZcKTWGEDTF021sgPHyl4/pzcUCBVSg2eRMNiI8U
-	 I5xFSyHfzkz/8YRew/+QZjBprMKQiAV9Bl+bMFxUeRkUvW9YowTQgIjrDyGtAVl/ftbpx
-	 yV2xqX8YEUDrfxjVFvungf7ESPZwa9UtS+gJL5/kMGZhMwrpZcDxgQ318BXpG9UNtaDgs
-	 xb3W8kv5Xwje07zDuVf2AWUz1Bat9HOAUgGyaZI0XapeFhTGSEHwYDkagmOPFTMgA6A==
+	t=1795892443;
+	b=zSGZ0GcAF6MzCvhSUiP7KG+sn37yGffwQOBoofb6hkt6saATz/cnOrDWh+5p0MleVy7K
+	 Z/Bp+3vG1Z41lU+xPPB3AZQdgzSR12VsuY8ODhrDAm3mSjAS8XhMpDDqxsNBR/Xi7tHhJ
+	 15HMe1jMPNncuIbKy7eitWAdhA23QxzorTzOdBSNh/u1kmb/oG3Fvau1vFKS7bkjrS/mM
+	 FqfYDAbS7vATFTlmMg3e5dUYR9Uiie2Y8lMG4KbM0f1iSkY20stfg8zWwvLjSa9+RJXe8
+	 OeqPdM58JY1G4z/RGwKMqAsJwxcKOBM+HG3L6yAzBpjQRCIKF86+cM7EVFvjz+xEMww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892439;
+	c=relaxed/relaxed; t=1795892443;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=b6pj/aH4gWBKyZr73GguJXovw9+TYJt/x+CnbRp9od8=;
-	b=dNN5Zhm9+26/8CK5kSjeva9xgw4VXXfxoW9gfgyoKfwTihnQP250dmAP6NU8t3CeXUBD
-	 7Ma7kC2A2xczZZj51BJX2x17JwAMUyRNhn4aUl/dCAPPR4/FXVieW4Dds+DRSnp+KxTQ1
-	 wGQrZR3G+qeuvEe3sR2OLN1VMiQ89ZvlUuxr9GBF4GG1wAJbC8huZ7AcaiOAe2nHfaHZ8
-	 Fd0irglqF/hFNfWTRACSQBa0BPzixGDHsdPgH0nZ1vHm4MMO4lJwPaaWvVIGKhRsd6+M0
-	 ChUFPmQxzaXOLVjXRVaTTdexpZLlG/bCymury6dztDz3Ia7siEKoDxAnazXWLiGgJmw==
+	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
+	b=wQkZdY7a5P3xxbCPsYJAEKLBrbU+90FlTQkkpnFRrgQhitzBeNaE0mVszXIPSqxIE7cZ
+	 9qh1uzqO7qeX40Iapm01nv9tK6EdhQXPXxnx0gP2mTruDTsTzm/9GhRkHWJBVZHiaFTFy
+	 JQ33VZcZwQ3rEzh72bORWDRhetm/4GA+kt4PKQLlWUkacC6SqAF+X7Xe2DmGQETev4GVt
+	 rs0or+X6ixzeDD55+rrBKil1E2TKEHPxV9i1s+vM3g2nlmsL9UiOWI9sUJxbvQjMl/4Kr
+	 W4UVxN7U/UFXQfanddkRZyTNn23cnfGrneekyJ5Fy7xGjROLlzSJJWybZVpvrTH7odA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D81F51F00899;
-	Sat, 28 Nov 2026 19:00:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 538CC1F0089C;
+	Sat, 28 Nov 2026 19:00:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892439;
-	bh=b6pj/aH4gWBKyZr73GguJXovw9+TYJt/x+CnbRp9od8=;
+	s=k20260515; t=1795892443;
+	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DN2PjBvRJVF5YwwyC0RxuKxsssi1RrX+SYOzvuvB7PUBoBaWsa5piVHdM9Vu7MH4D
-	 h7t9+mTOyg4RFBKn9JlTCad1EKgZGvj/fzXXJBkAOYu77UP/YwdlVLdqQTq7AStNdu
-	 n3rtPx/L9BV1NVe1EK/2pTuYqJzvnLBENLtKQ15mE3GK3uOH+34e7mGGldiWUIZTE+
-	 2o+ADBBr1s7vkNoG3jbQXGVFbCE/fexPykW/0qQU0ISlK23LiPp5chVvJheDhRZ1bJ
-	 dDKAo9ujfEXpV24tT/SDXo5JwQhHOuyy8l/m5pvJWvs/ua1fcb7IISq0jwTnZpiE6R
-	 e5qjvcEFvnGJA==
+	b=M0D8RZoxjgtINBQsDrroN9Q8PiZQtQY24KjrG3sNG6Q5KtLbNzagrsFtbi5ozI333
+	 jvTBKsWzsha1UOpKoM5dxxd66UZDjT7coWQobc03kVVXoc754iWV5BtBrToCQBQhDB
+	 sf8HtqaTcOxBth6yxqJ3qAqke2JIzub7swKMX/8PIqVuH8mnqn67tr+6tLEEEMRsL9
+	 fbtEh+zLC0jz2gyW3MN6uANTfGdV1OfcKWS7WVBCYTeClFXC/IomqOeXjbEjPhRMIm
+	 fjrfzunqV5p0ET6aV91V7OAq5ywvLgc+oGqsUPkvcYSdxgyN6QBqVDLmGj7HDiUdZ2
+	 PDbVM0b24GCbw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 386C04E1E1;
-	Sat, 28 Nov 2026 19:00:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D8FC34E1E1;
+	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:00:38 +0000
-Subject: [PATCH net] net: stmmac: Drop TX buffers too long for normal
- descriptors
+Date: Sat, 28 Nov 2026 19:00:43 +0000
+Subject: [PATCH net-next] dt-bindings: net: sun8i-emac: Require the
+ mdio-mux node on H3 and V3s
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-stmmac-ndesc-tx-len-v1-1-69f737224dc0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2QU3B7X+inhIN6+6YqNkoxRK/
- 92oxxmYWchRDE7HbqGCt7k9cgPZdKTXmC9gS40pbMNOJOzZ6zRF5ZzgynXmOzJj7HtNEImHgVr
- 5LBht/l1PlFHp/Jf+Gm7Q+v3Run4AgfLLEnwAAAA=
-X-Change-ID: 20261127-stmmac-ndesc-tx-len-ef99cde11a8b
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
+Message-Id: <20261128-sun8i-emac-mux-required-v1-1-187490b1aa45@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBAFf6XsswsmQlv8FfEhl1NdoVFzKYHSf
+ ze2j8Mws1JCFCS6ditFLJLkHRqoU0fuacIDLL4x6bPuldIjpxJGYczG8VwqR3yLRHi22g3mMvl
+ e24Fa/YmYpO7nGwVkDqiZ7odJxb7g8n9M2/YD/vOTQYUAAAA=
+X-Change-ID: 20261128-sun8i-emac-mux-required-b2c7a3fd62b7
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, Arun Iyengar <aiyengar1990@gmail.com>
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892437; l=3104;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892442; l=1385;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=UKsD2T2AGKzpC1WaupMUb300yebHh9UxQbyihv5XzcA=;
- b=6CotknO2Uph/1v38egcb3CMfNMft+oF9JiuwTddyu+L6OEZsBanvDXRX7duiPGFb92TCJ68BP
- C+T6P+VYkEFDIk2MHgC2bC0qPoPiHpwECs94HSYuEysoB5jkBbiOu7E
+ bh=9uE/k+HI8ZaqDnoeVabbl4K8WHCPMxQEnlQ4YkoyXj8=;
+ b=mXnMXngTFwXiwUUyox16paN3Z0wX47wsfhaLelZoR282raRhyipPe4LSU1AmEn+lJQdd6Uk78
+ EKzD4qrSZjEAqxEZolecOTPlV2eyoz/lqpQtIzT1/TJ9lxQTrmEMbl0
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -127,82 +128,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Sashiko found in [1] that stmmac_xmit() does not check buffer sizes for
-normal descriptors, whose size field has 11 bits. As Chen-Yu Tsai noted
-in [2], only enhanced descriptors take the jumbo path that splits
-buffers, since commit 29896a674c8e ("stmmac: fix chained mode"). A
-longer buffer gets its size cut in chain mode, and in ring mode its
-rest goes to buffer 2 at DES3, which is 0.
+Commit 0569929d9799 ("dt-bindings: net: sun8i-emac: Convert the binding
+to a schemas") dropped the mdio-mux requirement for H3 and V3s, but the
+driver fails the probe without the node. Restore it.
 
-Such skbs come from MTUs above one buffer, and from act_mirred and BPF
-redirect, which do not check the MTU. Drop them and count them in
-tx_dropped.
-
-Link: https://lore.kernel.org/r/179542841718.3135.3290374626862889297@kernel.org [1]
-Link: https://lore.kernel.org/r/CAGb2v66oxp7G92psuF-pQsha5doh47j2gSMiTY7PAB2dYfozUw@mail.gmail.com [2]
-Fixes: 48febf7e6476 ("stmmac: allow mtu bigger than 1500 in case of normal desc (V4)")
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Tested on an H616 (chain mode) with skbs of 1600 to 9000 bytes from
-tc mirred at MTU 1500. Without this patch, TX stops at a 2048-byte
-linear skb until the TX watchdog resets it. With it, every skb with a
-buffer of 2048 bytes or more is dropped and counted, and TX stays up.
-Ring mode is untested. AF_XDP zero-copy TX has the same gap and is not
-covered.
+Found by Sashiko [1]. dt_binding_check is clean, dtbs_check of the in-tree
+H3/H5/V3/V3s/S3 DTBs is unchanged, and an orangepi-pc DTB without the
+node now fails. Developed with Claude (Anthropic); I reviewed it.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-message. I reviewed every change.
+[1] https://lore.kernel.org/r/179551897695.3135.144965187993855310@kernel.org
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 25 +++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index a685ce4638f6..f21f7fc1beb7 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2033,6 +2033,25 @@ static void stmmac_set_tx_dma_last_segment(struct stmmac_tx_queue *tx_q,
- 	tx_q->tx_skbuff_dma[entry].last_segment = true;
- }
+diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+index 2cae0133b3cd..661bb5a16013 100644
+--- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
++++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+@@ -228,6 +228,9 @@ allOf:
+             - mdio-parent-bus
+             - mdio@1
  
-+/* Normal descriptors have an 11-bit buffer size */
-+static bool stmmac_ndesc_tx_too_long(struct stmmac_priv *priv,
-+				     struct sk_buff *skb)
-+{
-+	unsigned int i;
++      required:
++        - mdio-mux
 +
-+	if (priv->hw->desc != &ndesc_ops)
-+		return false;
-+
-+	if (skb_headlen(skb) >= BUF_SIZE_2KiB)
-+		return true;
-+
-+	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
-+		if (skb_frag_size(&skb_shinfo(skb)->frags[i]) >= BUF_SIZE_2KiB)
-+			return true;
-+
-+	return false;
-+}
-+
- /**
-  * __init_dma_tx_desc_rings - init the TX descriptor ring (per queue)
-  * @priv: driver private structure
-@@ -4889,6 +4908,12 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
- 		}
- 	}
- 
-+	if (unlikely(stmmac_ndesc_tx_too_long(priv, skb))) {
-+		dev_kfree_skb(skb);
-+		priv->xstats.tx_dropped++;
-+		return NETDEV_TX_OK;
-+	}
-+
- 	if (unlikely(stmmac_tx_avail(priv, queue) < nfrags + 1)) {
- 		if (!netif_tx_queue_stopped(netdev_get_tx_queue(dev, queue))) {
- 			netif_tx_stop_queue(netdev_get_tx_queue(priv->dev,
+   - if:
+       properties:
+         compatible:
 
 ---
-base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
-change-id: 20261127-stmmac-ndesc-tx-len-ef99cde11a8b
+base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
+change-id: 20261128-sun8i-emac-mux-required-b2c7a3fd62b7
 
 Best regards,
 --  
