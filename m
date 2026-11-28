@@ -2,112 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D35606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 18:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D62606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 18:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VXFewYNx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxFFKp6F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NW7fx8r2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lPNAmfen
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fUPE6w5YiebuqamtEftvySmxsc7jqCcj5zEzC+EdRhE=; b=VXFewYNxYxFln8bdqd5ZBHKTRa
-	vuA6w6hpOJTllhfMCS7/40LWPDhhgiz3BHW+J0gOS4cyH15uavhBGDwePt3uaPZVU+gaTfNmloQda
-	y/jgj/E8WvInMIBhzI6ZOt3Gi2QRSmkisJAom2K7uu7SKhkavxuA+v7dnYSZmXxaKyuEnsf9U6NW+
-	8iPTIKxf1MenqpUG+QxuY0cLpaenU4+GrPRK9OkzuWdakmvE2CFzi2aZ8UNZWhS0X9lW1hWs9JIip
-	NWZQ4HmNCzr68jwcy/w1Z5/HgwE0LyhPSU/h8Ny+RaEo2IzRAvSClrPcy9zP6/HVAd47KrM69Llyn
-	1WRafKNQ==;
+	bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=; b=NW7fx8r2KcluHcz8v59cBPSRkN
+	w418WJeIP2Yc41Ov6xtQwF8J5gop9Vur1NO8LVXqAAxSpuEburI5FU/Cw6yA7847gIhDT3BeGp4gV
+	j4KG3xfhr3SQe63gcyyLGnmXgZpJIuzSwhAtP7BGt+8RpPGrr++S5oKqEwetGkT5seTUsQ8nsxunj
+	AHJkxVbRGdiPAnI40mUBJv3H3An5R1wUZQDz2EU/2ObMim2OkKQ4KN7tjZ075YaF8m2ZENDab8R7D
+	f9JiD5xLnoizcRZoASbl4QXPl5N5NmoRlFZy3BMnHM3QUEPAOF3zDQY0+/tpMq213BbGiyabsYXdS
+	u1Lu8EEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXMMj-000000013dS-37wb;
-	Sat, 28 Nov 2026 17:37:37 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXNCQ-000000016gA-0grS;
+	Sat, 28 Nov 2026 18:31:02 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXMML-000000013SS-1WxB
+	id 1xXNCN-000000016fX-3F0H
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 17:37:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CB1D661379;
-	Sat, 28 Nov 2026 17:37:12 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795887432;
-	b=j054Z3ILtBh6fsvIJdvJPPaWiqxQkDk4DSw11Ss7hd61Qrx4TWiS8xpJzUfLgI234kDi
-	 l8iE3CakyCEvhiUA0UUJZ0pVZ74Nx03GqOuGbep4LrgZh1SKYhLBDa0qZSikGbqrShEHk
-	 QBtVDyU27IiwJTWz3pUWvI24N5TyU9BrPWY0pI/3Fx6esVC4AuRR5QwfplnltJdQHRyWA
-	 7QHaA7fUC5QCadbTGToRkdV+TmiIhoULyFhwrZVHUyslm/p1T/AAa0MImkNIzT2aNhhp7
-	 ojm6UP9a71jK9KiYu8h8uQ+5LJn2Noh6/zMCAX0rbwWa9P4u0s2NuI8F0YE3oDUd3sA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795887432;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fUPE6w5YiebuqamtEftvySmxsc7jqCcj5zEzC+EdRhE=;
-	b=zLLJfozSSgbRtDmYyPawOQVxSVCp8DCOY6te0xZbNOriCG+tNcYz3FCIakZf8mEsZCbP
-	 9WmK/QrCULgUTofUShQ6aYVf6OBR60mOYkoYbMfKjK+Bs5VHCDMnWsemVUmHChbsdOV3h
-	 QIfCwEzFTpu9bNYOEYlsp5kyG/Ye0mSieHPBkzDlcCjESyqY4crCTIXN7q9QCk3gdIHO4
-	 9mIs8Xf1XIdGYwOColE815eFvBshw+jvVdjt7cuxb2rhTJ31NBJLv48O3rpwiduB8aNoV
-	 M4VhxIU9kGlaHfzymnzY/ojs7G41cQjvN7xs4dX/cYmFxcekxyTVcNt8EGuRJNnUyZA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 70ABC1F00899;
-	Sat, 28 Nov 2026 17:37:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795887432;
-	bh=fUPE6w5YiebuqamtEftvySmxsc7jqCcj5zEzC+EdRhE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HxFFKp6F0FAqVH5y9rB2YjWbh7eRBU1ESha03D5kTPBfKqJ55J93NeNxOvfumYG36
-	 6nSgbwHlaHFMPs8rC4rE7JOGqwTPruaKY3uE8B5UXD7JG0MD8oGAuP1M29zAYRptJu
-	 wjTmaiRLcjw5pf1XBSI5xADKeaBo7kFii10nIbYB/ngXXCyymH/qDfB9lp44PbJZfd
-	 Mf/A16xWk+kMVttfLL9GJXfuCd/1Y+MYAR1Ub+xWO+l2eYESeLS2dOax/NswCJ+8yL
-	 NDt0dd5fhgafwZcZpglCp5ahf2W2IqA8P2Sgq3uS5kprLv80912GXIxOhE1pWzfMBD
-	 /fi9WXeZg2cLg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 004074E1B2;
-	Sat, 28 Nov 2026 17:37:01 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:37:02 +0000
-Subject: [PATCH net-next v5 3/6] net: stmmac: Balance runtime PM when the
- probe fails
+	Sat, 28 Nov 2026 18:31:00 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so93261405e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 10:30:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795890658; x=1796495458; darn=lists.infradead.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
+        b=lPNAmfeniR9O2+o53O5qq7pYK6pikFHOBliwGljV0qtgPb1dRA3qnsz8vsTpJ8MEoG
+         ZHLYH7iN3OC1bqOzK1bE4Imp2orRAuIYfmdzU9Mn7X8iyQ4i+TmG8lznOtF5GQLx7zsO
+         LIWRoAmrIADaK1WNtNSFhKPNMDwmsuLo4i88TUOCD2ETRivQRRdKoZtrcyXJF/ezQhTN
+         tExw0plwdc/zmdUb3tvKxzYXZQWYsJLXNe5Qy2WxppXnhLB5x1YypTPZzC7fCGEYu3AD
+         MUACOn8brkAosx/zDQmcsh1LDjdbt5hmqrqPD5TG6Fo28BroYlA4aD6rVwWoX8bu9hmh
+         mPKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795890658; x=1796495458;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AyiKezli0RYx9Mvjbqu7vMXhiT3k6KCySiVoTo3XEic=;
+        b=IQ6P8Emq1kYzF1tMDfXwRqh9BH3Y0XtS3a05BVD6X62R5FiA0jBEpD1SyN8YWfVaAs
+         E95LGzSGtnbl1AlW9S7XXC2sX9lf2zq0MlRjPgz5nanEUmbeADBAsbiaTURD7nWZBK7E
+         Yc+pS2nZT0apN07QpP6uQQZAGznLfQutLt3X58MQoOBqFMBBbV8g4Ck9VQ6B8wPfAD++
+         RymrjZpaXSa1FJwh0r9DlLO7HMzuBTT/tKg9TjD8mR+ata4W0GosaXF34P3uziJpz1Am
+         BRxHt7wDTrz3W920TkRQvC45HyNF0ioulIrccW7By1PU5UynVOFeW9FmEjLifG3K3MVT
+         aRMA==
+X-Forwarded-Encrypted: i=1; AL+hErFnxXyLlKIfcC48Ap6T9xqjr5hOCPLkL/97LAq16tKEdWk9+WXCx/5KLsL2sk30wn9vCHCcduPAciCaEynpBqs+@lists.infradead.org
+X-Gm-Message-State: APuU4Z/5cYOv6NkS8hDsqvecqPALs62W9hiGxzXW1vpm5trEUhqYNcsn
+	ay89fNH+xK65xO2kZtNuhMtQOjPh4FgNnMLKV7BHWkRot67/TeHdVVUR
+X-Gm-Gg: AZFdTZfjggQIv7VoFfzqE5Dvpyg1aLzwlYk6v6ffdqC36nKtCIxqIP/5x66H66lDwBR
+	f97Cp9fYFteaEMy7OITxZNzr7lKwQQX9JyqeP9dyskSRDWMcT/z/1cKzVaOCsBc4mSn5FAeQaJy
+	2PCOkgQBbCOiuYAHDekSW/zIHSUGnYn8SPta+PZrvWKPWDaY4sMMJOi/TadaPObl6/E41y+jHmI
+	c65Ud3nNVxVmRCftZliXzNwpqs7tnF+1yIeb1Ljdq21QU9qzeTMdOJkHDwSSk6AV8rYHu9tWYHE
+	ZWHpAGLsGNNiRfTCScEx3Umo1a1GmPpLgnrbJR0auxAPxCLDw7fW9MhTh2f2mDp+XK7Czwac+SB
+	KObcWv+HF0uyF3x3Bzl6xx5pnX7Rrngp5POUHDV/DtH1h4pgt7ohrKm1lF+YXnzv2NArw0K6bLZ
+	vX8dEsB/fTeGPoGafJkRUbR4X9uDPk1v6Zj9NEEtyKwYvdGvCXDa6JMMVCvTFVzJDjCdfmYBgvG
+	V9jEM/JD+VL0Ih8aaeuYijWRyp6wc2XOg++1PM1CHbuvbaPy+UnVm4two2tvn60y7ngH6NvesfA
+	PciDH04IKoIpM6cr4CfuEThyDprH+0isu7CQZ2EP32p6ZBcUoVJevzSTjOZ8ttBUPSVSnZugubJ
+	ViRLQLEKrOtybfj5o4cbvJyeXNvmJFPiQB05O7398J7U4GW98lCwKRjd+64Ji+rLT4qFQFQS8/6
+	MGlxCHQV6lj9qVc7Fqqns7X6221FII4FaBZnvAby1GvbRgLqYWyPmTmOHaDUHj3W7cApg/mbVyM
+	BlQo1u4zZKL2W0Nr6xdz1rTrg==
+X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr690441835e9.12.1795890657825;
+        Sat, 28 Nov 2026 10:30:57 -0800 (PST)
+Received: from jernej-laptop.localnet ([2a00:ee2:6a02:9300:bb69:6bcf:1b11:e85b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm772328825e9.1.2026.11.28.10.30.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 10:30:57 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>, Paul Kocialkowski <paulk@sys-base.io>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Hans Verkuil <hverkuil@kernel.org>, aiyengar1990@gmail.com
+Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+Subject: Re: [PATCH v2 1/2] media: cedrus: fail buffer allocations that do not fit
+ with -ENOMEM
+Date: Sat, 28 Nov 2026 19:30:56 +0100
+Message-ID: <RfFbI8ONQVOfjM3r1bq-gw@gmail.com>
+In-Reply-To: <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
+References: <20261128-b4-cedrus-generic-fixes-v2-0-af8472be660b@gmail.com>
+ <20261128-b4-cedrus-generic-fixes-v2-1-af8472be660b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-sun8i-emac-mux-uaf-v5-3-0869f2ccdb8b@gmail.com>
-References: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
-In-Reply-To: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
- linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795887420; l=1668;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=rH+Zx3E8Ab2jJngSw5MrXl2wadN+CIxd4Z/MEuIR690=;
- b=ZZuVlul74eZkfRspC30kctOJoK9HdJwPwlJ/KX46SvgNxnRgyEMr4Cncv2SZewpcMNwNFzrPy
- F5dOSRPvzhXB46a1Rn8reIJJDoDxpC50zsJ4rhZI+OH3y6nP4dvPCNe
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261128_103059_823786_C7DE8B5A 
+X-CRM114-Status: GOOD (  13.84  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,67 +110,64 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Dne sobota, 28. november 2026 ob 18:35:52 Srednjeevropski standardni =C4=8D=
+as je Arun Iyengar via B4 Relay napisal(a):
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> Behind an IOMMU, vb2-dma-contig builds buffers from GFP_KERNEL pages,
+> so a buffer pool that does not fit in memory invokes the OOM killer.
+> CMA allocations fail directly and are not affected.
+>=20
+> Set __GFP_RETRY_MAYFAIL on both queues: the request then returns fewer
+> buffers or -ENOMEM.
+>=20
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-__stmmac_dvr_probe() takes a usage count and, unless the bus already
-did, enables runtime PM before it registers the MDIO bus, but its error
-path undoes neither. After a failed or deferred probe the device never
-runtime-suspends.
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Drop the usage count, and disable runtime PM if the probe enabled it.
+Best regards,
+Jernej
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> ---
+>  drivers/staging/media/sunxi/cedrus/cedrus_video.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_video.c b/drivers/=
+staging/media/sunxi/cedrus/cedrus_video.c
+> index ad4ec3490775..9b2d24e77fdb 100644
+> --- a/drivers/staging/media/sunxi/cedrus/cedrus_video.c
+> +++ b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
+> @@ -602,6 +602,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *s=
+rc_vq,
+>  	src_vq->dev =3D ctx->dev->dev;
+>  	src_vq->supports_requests =3D true;
+>  	src_vq->requires_requests =3D true;
+> +	src_vq->gfp_flags =3D __GFP_RETRY_MAYFAIL;
+> =20
+>  	ret =3D vb2_queue_init(src_vq);
+>  	if (ret)
+> @@ -616,6 +617,7 @@ int cedrus_queue_init(void *priv, struct vb2_queue *s=
+rc_vq,
+>  	dst_vq->timestamp_flags =3D V4L2_BUF_FLAG_TIMESTAMP_COPY;
+>  	dst_vq->lock =3D &ctx->dev->dev_mutex;
+>  	dst_vq->dev =3D ctx->dev->dev;
+> +	dst_vq->gfp_flags =3D __GFP_RETRY_MAYFAIL;
+> =20
+>  	return vb2_queue_init(dst_vq);
+>  }
+>=20
+>=20
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index ca4c7fb11b73..1280496741e7 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -8091,6 +8091,7 @@ static int __stmmac_dvr_probe(struct device *device,
- 			      struct stmmac_resources *res)
- {
- 	struct net_device *ndev = NULL;
-+	bool rpm_enabled = false;
- 	struct stmmac_priv *priv;
- 	int i, ret = 0;
- 	u8 rxq;
-@@ -8343,8 +8344,10 @@ static int __stmmac_dvr_probe(struct device *device,
- 
- 	pm_runtime_get_noresume(device);
- 	pm_runtime_set_active(device);
--	if (!pm_runtime_enabled(device))
-+	if (!pm_runtime_enabled(device)) {
- 		pm_runtime_enable(device);
-+		rpm_enabled = true;
-+	}
- 
- 	ret = stmmac_mdio_register(ndev);
- 	if (ret < 0) {
-@@ -8398,6 +8401,9 @@ static int __stmmac_dvr_probe(struct device *device,
- error_pcs_setup:
- 	stmmac_mdio_unregister(ndev);
- error_mdio_register:
-+	if (rpm_enabled)
-+		pm_runtime_disable(device);
-+	pm_runtime_put_noidle(device);
- 	stmmac_napi_del(ndev);
- error_hw_init:
- 	destroy_workqueue(priv->wq);
 
--- 
-2.55.0
 
 
 
