@@ -2,113 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71534606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 20:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0118C606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 20:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gcF9GUPk;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIGBrvzC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZcUVZroL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I49sPc8k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2FRxwKdYKM+GMvf4nDruwmWg1g4puns7abrvZANrHqY=; b=gcF9GUPkh6UvyG
-	ALcOaOdA5J6DdhALcd9KTSdMkMR3POrblEEASBScymgPnQjTM8C2kXlV2ah6XZm/mwEICjoEH2UlF
-	X/SrAqDpD+BzK0B32wkwJdKLqMH/1VmOJCJ5yyIggu9BQ+gFjsa5ZRvDUzBxAgid49ON3i9DkUtYe
-	n0YxyGfb4J/EKJE1s7uGyqV2lt8IRM8dw3MF70UIaYjY1beXlJey4m0PIMlhKvb5U8UMYbz1LxpxH
-	QdVELuqklREAotDIXyvhgsJwEiLDm8iPCN3QhUtB2uiUHzm0EDjubQxw5kGw65ZIh7VxAwgmbwA7a
-	B+w0cQ6OLVIE3ZyxkFzg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Q47aRM2QNGqkFqQBA85EIO0RPyTAnys38T1MItbpufI=; b=ZcUVZroLq0sto6VQp24jbpP1uI
+	FGNsyzaCa4h0xWIsJkh8iVWaTjEvEzM4AoAx9bb2ExwMtOwl70Q6bvih/ta1A74h7rIBgMwAYVPCv
+	MLqd/g+rH4oPJzsQzJQzMg9I+/iPVi5BKx8QGgitIZcmjPz9w5z45yAwgEU1hmxV6xVZft1oHNl7X
+	VauE2i4kkNZx0juxPe8zZY35j+QzSWBHD3jaNCKtg/5Z/+mSVsUpa7EMQliXqme+iXCotdmQclmJ/
+	gBKThtjk/mvF0wMDvvDbcJoBL8rXAqhEoJhrMJA3AerMWZhtDB7KlMyCF1ijpkIcVpTV5xMC9dUxK
+	9UlSZv8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXOsn-00000001AMh-2L5I;
-	Sat, 28 Nov 2026 20:18:53 +0000
-Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
+	id 1xXPLN-00000001BM4-00nN;
+	Sat, 28 Nov 2026 20:48:25 +0000
+Received: from mail-qv1-xf2f.google.com ([2607:f8b0:4864:20::f2f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXOsi-00000001ALw-0IDW
+	id 1xXPLJ-00000001BLI-31dE
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 20:18:49 +0000
-Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-86288992de5so6653278a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 12:18:47 -0800 (PST)
+	Sat, 28 Nov 2026 20:48:23 +0000
+Received: by mail-qv1-xf2f.google.com with SMTP id 6a1803df08f44-92157f2e8c1so79224766d6.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 12:48:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795897127; x=1796501927; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2FRxwKdYKM+GMvf4nDruwmWg1g4puns7abrvZANrHqY=;
-        b=PIGBrvzCBIIuR69K+ru47foWAQOkAmBZK51ewDVNRzQbX9qKXmpt6T5Bs1KEX0SqdZ
-         PbVS9wDuU0xdH7n4QOoOeJyAZ9ahFwdS0b13DmM6MVSmkVYIR8KTevS5eL4nLdahWR++
-         +pwUvawxItum4HCtp5iZr18F6E4e1dNqRgpdMyg13hVZRrNO5G7bQxQ2xrnkZZRrrc87
-         ik2QrwwX72FshoDoysrJFZu6OifiUOzIiP+KwbQ8DRk3sOya6Fq4jjI4edlkbg12869p
-         vxDjiyz2snTAeZqyG0nCQlanz8RphqBANxfhlXxX1jPJIsOjz2gq/FoCupsjeTXzum2k
-         7SEQ==
+        d=gmail.com; s=20260707; t=1795898900; x=1796503700; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q47aRM2QNGqkFqQBA85EIO0RPyTAnys38T1MItbpufI=;
+        b=I49sPc8kHqFPzVR+fRz7QFmgboChkzQpet/HRUvFI5DOse37HyJnsHS6UvY+RbUiMw
+         et8Y6efUDcVcsjjbZXPBFb20DqgVn101EyzkIyJCgGqzwa6Yp6XT3esRcjlHP0LBE9b2
+         zJpBhWsXCveKrxmir64BvT7u7u2+c9tDvMKfLEebVQmUxlY+SwbCpEfAWma3Nhtprx4V
+         ze7mGHWRLDDT5dQ4oJ2yGf79XB+6Z2TQVyDsNDHbvrkx3LctqOG0+qgTpq1iVBhKASzQ
+         1r8A5t4q4L60awayv3f9gkNhy+jwuXHTRldmdwngQ0wSHTjGz6h5nY2CY81sHfHTgIw2
+         YdIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795897127; x=1796501927;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2FRxwKdYKM+GMvf4nDruwmWg1g4puns7abrvZANrHqY=;
-        b=Zzm7cg3yIC5g8qp5BiHDSH5Z4V6XWZEdxXp183NUbOX/B6m2ZGtN38epk7+lQBO6hm
-         hFtvDRqjrg1KRmXcl8LB4wwoQrM/luKPIjueL8vsBlYb9Yx0xRHcsmsH0SzijpY518oh
-         FomHyquLZ5D1/57TeHc6yLyWnjWfwpOJ55MPWBrFU8cSFmXHkyHHzZYDzuAT+h6jvYrR
-         KbCUEPkG1Tz40E4LYsmA0CC54Z+Uly/XpgvfjlD/CGIjSJBxmZ3+TJvv07ZNMaW6gDMU
-         llRGo0Z04Qff2L2jYg0xtbvTnTcCa3jgRE1vFfxd4hO7USU6OnNnU7xzQRQHiH1wFAKS
-         bdXg==
-X-Forwarded-Encrypted: i=1; AL+hErEmIU15XAJoTbvnvCmxzWIQ6l33bI//3erNDKch47JPe0VcLhBbPxdnTiWG2WJeWYt679bo6X2U3BHd9JTXUzb+@lists.infradead.org
-X-Gm-Message-State: APuU4Z/GqW1gzCFhsVUhLOFxc7oJxrSJi5YG2kSOT1VKv7GPFrgh9SPm
-	dDGKsQCmrivihPyKGIsiP50K+jyRwfP8VO53n6/NEAbdWE78RyHME2Opc8+RJMuZ
-X-Gm-Gg: AZFdTZfDjj8n5yzHm2qC+ZnJmP+gviYS9kUl9JFXdeUBVG5NN7CRV8Znzu5IZGdeWwt
-	Pzt9gDaj2+pfqVff0lCopxm94UpoR5hv2s8dlWhN+ZpwOLAdiqhqSl0xYB6Cbi1p7lC94h7M3T0
-	Ut1pkz1qGNNtEFCVguqmyCt5dFTee7lJDZcTpMc7K85c9TV2W0VfNAe3RKRlKrg1fAKUC7M5jua
-	wBEhoV2f2+hTGc6kUa2vN8SB79dVXFdNWGeSQNmQCQkjETDYMNQW0kZuHghmbIO8DaVDO/YMg3s
-	pcAR79vCqhL9u22/V3kNI48BwTruB+zwk9bLMkq+Kz9cN+JnTXsPadQ3YNv78DESbbedfjL+8Mb
-	0hf6bSHj6MjC51HXeIsnkYKDteWrCVonPjiKRVLSvrmfXvoYXlz+Gv3OtZ/Ar7N3+oaweuUq8lg
-	k9wPnG8eVr02rfEvZYpf186CBKLoN7e0uaPDPMUTiGz47o1DpuJg3j2iAwi8dC8fHas+x+rZK9u
-	IX5YxLMWyKMeh22hpOnVXQuVoG32IwqoLXk+2JsfC4MF8gi26QjN0jFeXYLwLosXdKAwUmcBGbO
-	nMj+5LEVMY7AY1U6FLDKnRDNikxHb20eu2Nfj0aWlBSb0WI3BD8nHB2icKdoS83JliR5/bme5sQ
-	t+p8GYLuGHVeTdP8OH6fkf0IPn/o=
-X-Received: by 2002:a05:6830:2587:b0:863:3a1a:91db with SMTP id 46e09a7af769-8633a1a9fffmr15373346a34.11.1795897127059;
-        Sat, 28 Nov 2026 12:18:47 -0800 (PST)
-Received: from AMD.home.internal (dhcp-9-244-8-156.gobrightspeed.net. [9.244.8.156])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631670c44dsm19465810a34.0.2026.11.28.12.18.44
+        d=1e100.net; s=20260707; t=1795898900; x=1796503700;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q47aRM2QNGqkFqQBA85EIO0RPyTAnys38T1MItbpufI=;
+        b=hVVVKiuE8vGICU71s1zR/MOsMaT0w7c4tfzc8ekR4OSFzxkb4xtjKKrgJKmCjophng
+         IHSB0uG/NDLzTVr/bLe3BNWmHRa6KPl3v602UhibzAShfO4zNiJ3ZPtmJiTLyiRd/xQW
+         fdBG60XJtFxWMcbqezoKVD94em5pxbOnpImAsHk4NLYPnyP/LmIgmB+aU3o+GYM5AHIr
+         V9idJo6nvZEY7Jy2glsqF1OkFhl44e97iNcTMXDiPmOAjVZzQLcB9uhrpzgCxZ+feq5m
+         NJE2i1UbBtoSuLBqXsbLlFjc2D36W63EYOYY0SHDWRFhkYM57wjqCyDjf80+9p6oimBc
+         jliA==
+X-Forwarded-Encrypted: i=1; AL+hErHXQyKVbnO9X7K4DYlHjtXTTC3yx4EKIwUYlzUzEdSIgsH9G/isE4IP9+/o/EE02W3njRDYHnAYmY4SSvtSvCaT@lists.infradead.org
+X-Gm-Message-State: APuU4Z+G7bvowg0qwkGht2wf5WZrPSQwdPC/eqSAV2dckskTMo+SoePD
+	NjcpooKkGjV3Ww6MYGU0CQ7aSG23DH8gI4k7tX5kUJQ1Cw/UvTe3Ld6x
+X-Gm-Gg: AZFdTZeu072Nmgfz+8xzUaNBe8mYpCG26k3A467+83Bzh/yzXUGFt1/cTJzG7licNKq
+	n92EuzdaarF2++CQsUnHxd+xDE7BOw0hPg08JsdAmjkg6s+ezQQ6JWVDdtotIxWMjQU3QNGRxZf
+	yqCMP0FBkmdxQimO8L4uWGR6beaCtHUHbS8NRxkYDElEn5mfRswYV8NzDpIa2KDZcgXZoXnjTwY
+	chqjMmYMKho0FMgZ7j2Lm+Fc+pCbREIMqUuX4bQb2JGTdZpsruhBpaCn4FxafswUdlZivgl6Hah
+	w0OwtVto1XlM/ntYq2gnkqA+ghxx4m9zcM6khwIF//E8+unpo5BXeeCth2dsXq6jfb2soLGqGD5
+	EiRWI5sBmD1jDRGmWNqkS4od9BfDHLPs5oEMJGrW0sWbmYg7dfWnvIfWpQnhtN6cap487ZktUj2
+	LkkS2W6O9NPDXalAcqUUgV0UZWnQeSMCRteQ5AGZXshLXlSAT6iBL3iU8JeVZrJ+VpChnhzN8bC
+	0WGaU4lgUyhnUD5ZHdFyNUW3w3Wj86EcFWWmdW6WqtmAThqm9+EBrP5VCJygG21IDDSoCAYEXb9
+	WKLWi6xpT8OvyBrMZ5ngDTFQVIA66vJHQZFD+8Q/klS90GsBpwkJ+/LBzLcXptING937B3O8TNF
+	3rmmv87gvogMinX3I6nHwiBZ3NJ5O6e4l0voW
+X-Received: by 2002:a05:620a:5411:20b0:94a:a39:6fb7 with SMTP id af79cd13be357-94a0a397806mr1734117685a.46.1795898899958;
+        Sat, 28 Nov 2026 12:48:19 -0800 (PST)
+Received: from BOOST-MACHINE.localdomain ([163.252.152.153])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb349db3sm2129739885a.7.2026.11.28.12.48.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 12:18:46 -0800 (PST)
-From: Enzo Adriano <enzo.adriano.code@gmail.com>
-To: andre.przywara@arm.com
-Cc: Norman Herms <dockseed@proton.me>,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
+        Sat, 28 Nov 2026 12:48:19 -0800 (PST)
+From: Timur Kussainov <kusainov.timur@gmail.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	Corentin Labbe <clabbe@baylibre.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-crypto@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>
-Subject: Re: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
-Date: Sat, 28 Nov 2026 15:18:44 -0500
-Message-ID: <20261128-a733-dt-v6-07-reply@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <fcdd57ea-8f03-45ce-886e-f0efb6f23d3a@arm.com>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-3@gmail.com> <0a7f4a31-81ac-44ee-8cd2-7b5526af7442@arm.com> <IUp5Ow8SUNdgtour7we7BN_rry0fuoBNw-ucfXERukfbwTWvoWo5QjYLXAzxftTjGnsuhCCnwvxZ5fBpL6pFPL62oTr2hZddgE6XmrQ76o0=@proton.me> <fcdd57ea-8f03-45ce-886e-f0efb6f23d3a@arm.com>
-Content-Type: text/plain; charset="us-ascii"
+	Timur Kussainov <kusainov.timur@gmail.com>
+Subject: [PATCH 0/2] crypto: rockchip - fix hash timeouts and debugfs leak
+Date: Sat, 28 Nov 2026 15:47:43 -0500
+Message-ID: <20261128204745.1044083-1-kusainov.timur@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_121848_116995_506463AB 
-X-CRM114-Status: UNSURE (   9.69  )
+X-CRM114-CacheID: sfid-20261128_124821_770465_7071040E 
+X-CRM114-Status: UNSURE (   9.59  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -121,38 +105,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Regardless I wouldn't want to leave it completely unbound, but
-> instead provide some limits. I guess for VDD2L, potentially the same
-> as VDD2H, it should be 0.87V - 1.12V, which seem to be limits Google
-> turns up for those LPDDR5 specified values.
+On RK3288 (tested on an ASUS Tinker Board) all hardware hashes of the
+rockchip crypto driver currently fail with "HASH idle timeout" and the
+rk-md5/rk-sha1/rk-sha256 self-tests fail. Patch 1 fixes the inverted
+completion poll that causes this.
 
-v7 gives the A7S ELDO1 (VDD2L) a range of 0.87 V - 1.12 V.
+Patch 2 fixes a debugfs directory leak with
+CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG=n, which leads to an oops when the
+stale stats file is read after the module is removed (found while
+testing patch 1 by reloading the module).
 
-Per Norman [1], Radxa's boot0 sets DCDC7 (VDD2H) to 1.12 V, above the
-1.10 V maximum v6 has for vcc-dram. v7 raises that maximum to 1.12 V.
-With either loader neither rail is then moved after training: on our
-chain DCDC7 is 1.08 V and ELDO1 reads 1.075 V, with Radxa's boot0
-DCDC7 is 1.12 V and ELDO1 reads 1.10 V.
+Timur Kussainov (2):
+  crypto: rockchip - fix inverted hash completion poll
+  crypto: rockchip - fix debugfs leak when stats are disabled
 
-v7 also drops no-1-8-v from the A7S &mmc0, as you suggested on 5/5 [2].
+ drivers/crypto/rockchip/rk3288_crypto.c       | 19 +++++++------------
+ drivers/crypto/rockchip/rk3288_crypto_ahash.c |  2 +-
+ 2 files changed, 8 insertions(+), 13 deletions(-)
 
-> I will adjust the DT for the A7A.
+-- 
+2.47.3
 
-The A7A board file travels in this series as 5/5. Should I make the
-change there for v7, or would you rather send the updated file?
-
-[1]
-https://lore.kernel.org/r/AzjLG4iAqXVYU5xs3jzLGCHNElMjyalfu_xCbgGLeyvgkAXIXMDFHCm4LUyEe1sq6C4gcLhjyje0myr_eNKHhYEmWpoAVHJF0YHgGW7cDVA=@proton.me
-[2]
-https://lore.kernel.org/r/5cde8317-61c0-4405-915f-44fcc3c54389@arm.com
-
-Enzo
 
