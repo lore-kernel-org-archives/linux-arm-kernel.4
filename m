@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F143606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D46E606A321
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 20:48:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jW08fmAL;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zUUd6Lw/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aOfiJuNV;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tBUvCane
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YEIOmdONe37RhIWuru5PWrPcaCmyPrb3JXUJ+Va48sg=; b=jW08fmALbZ36fm
-	9NbBkzOU8awLDwrKYiIsU+1XPjINdeRbeVitXO5g4HE5kzfPfJpxuYNKeWClKYYEjghtRyI68gqrY
-	xUHnfycDF2seWNOKl2DCFH8s/i/9oYXeAy2sagJCnlocnJHUgZx2nPs7lKJc5k/YL1bSgzzZedhe3
-	JjoFdQVX310t6RKX7u65Dao2oVL1+MmoTjR9k+y/e11J7D+7/+L64m0i0aVl0EsC52Sdo+Qlk+aaU
-	Xma6GHHmP/VZYdQ0tVhRUmXgCSuU1UMeJ1Grk7wIVq8PP+SbPUHnpeIIRaUmsdaO8q+ACNDFCw+Z3
-	LXKkpTeHP6AWz6kFC7gw==;
+	List-Owner; bh=8uFkCouADvv/PwrDiLIDkEmbHzshEe6Pf7KjecclxlQ=; b=aOfiJuNVbpgEzC
+	jp7zKVxKwFqFW0o+N2E6T3PxavYSHIeLinjTeWg+Q/2Urlxbuh9p7iSAAMVr7q8arnXSAz6mvM+h5
+	LMPkznfEYTCG+bF745dnIsxHTc5rBqofoIe8pQlynhLr7igZbDZu44r/sIwJ635Or/wS3DnJpZ5aY
+	zfv8gvzkGjtm010JtcPiAG7cFp/4AfiAVUSK+ZkdxvnYqGUAnKtaRNBjp1I8vPoVCkBEEn7MqytcA
+	YqoSbmpSyOF13x99Gi+8BtQ2WGLsncg4BmXmTXzNOjZv/11x3KRfRv1v+c571JJ5IyMUwLQpkwNvc
+	/i9DaaBam/y8MBKFnVHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXPLX-00000001BQF-0kH7;
+	id 1xXPLX-00000001BQp-1vvz;
 	Sat, 28 Nov 2026 20:48:35 +0000
-Received: from mail-qk1-x72b.google.com ([2607:f8b0:4864:20::72b])
+Received: from mail-qv1-xf2b.google.com ([2607:f8b0:4864:20::f2b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXPLN-00000001BM2-0dme
+	id 1xXPLR-00000001BO1-0qHN
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 20:48:26 +0000
-Received: by mail-qk1-x72b.google.com with SMTP id af79cd13be357-949680e6d82so955633385a.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 12:48:24 -0800 (PST)
+	Sat, 28 Nov 2026 20:48:30 +0000
+Received: by mail-qv1-xf2b.google.com with SMTP id 6a1803df08f44-9211bbce3abso69981366d6.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 12:48:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795898904; x=1796503704; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1795898908; x=1796503708; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YEIOmdONe37RhIWuru5PWrPcaCmyPrb3JXUJ+Va48sg=;
-        b=zUUd6Lw/L7uwpb/sZyrCBn6gyFADPks774GjFIMsvIkW3g0FSqL07KXhGkdula5NkY
-         /nqCQiihNH7J+mE1lVf7jAtnBycPtskucycDyBvvJRnNF2GhPo2KyY4dn/ceAewl0CUy
-         s4kKAj/ISAkHibAouWsx2/2WTBR2LKzBJTiFIXkeZ6qiuK7zyQG87/cGis+01Z1ZaN4F
-         9mtcAi1fD8lPFM5F2JL0i46+tViYDZQeemx2evkOPTrTesjE7T8z4c9KYl3u5MnrhR0Q
-         z0c4CRvXevaqU3XiMZQXFWNgluRKiJKXLSenfLFmtwfL3WU1XyRNvTFRGcD7eP7K1jXT
-         aG/g==
+        bh=8uFkCouADvv/PwrDiLIDkEmbHzshEe6Pf7KjecclxlQ=;
+        b=tBUvCaneS9BDg9eubM6U9qo0aunFzStT+gE5RiYXCxOCOyKTrGtCFh3yLTgqU1ISH0
+         3Mq62igVvz9HIlRMjgWgN4bi1Xy13+9tFiDGmoVijeEJf0n3HMsXBfCWoXR/ibnPFC1F
+         DG3OVD5GVqscyPe2T/Uun2//GaEDys1laC/eGTIrwAFkd0OM+Rcxjwfc2OCefl8ECXzS
+         3f0Mt4s0KJAVcb/eo4cXR4Xzb98TSTsybSGqMpSznaRZ4s0L8sVONerPMpLFVSqE7fyv
+         Xyt74lDfkT1sevTMlHAWKF58C2RgMg9nQQ+L774MfFU8ZMG/T2w6ogaH046rcqyQRAoU
+         XsSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795898904; x=1796503704;
+        d=1e100.net; s=20260707; t=1795898908; x=1796503708;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YEIOmdONe37RhIWuru5PWrPcaCmyPrb3JXUJ+Va48sg=;
-        b=i1U99+KuOpvV7rVZ/mvYdYAx6sp3IK6aHnwv1iVV2KzsBYJZ4IO2K5XTAlf39MUK4F
-         Gi0ctXyRY77agDou3AzfvRwcmULwGye7js7kE1GDXWbVIDqB5S9yTCinxWyajWXQFC8c
-         2jK5v+l1pA80tYYSMRCDP3rqWDjtrzPQLZXgz/swX9oA7exOS+o5Fz6a+OGDVFJTCE+e
-         /zUtyhXNatJGCq295nFUzJMjzOL7dCcsgqK+hxI1XhTsK6L/dWLSPTTgpVFKOnphEDHy
-         A9+IUF0VSIflahnWK4C1c5XHaDcynJq86M+GvvDBX0v80lJNAgYWgpnXvgl10iybRqjZ
-         kI3Q==
-X-Forwarded-Encrypted: i=1; AL+hErH93qq8q6MUtERJToMEQ5Zbg88KpHyutqdf4VZNdf3RmyrbtJGHVywuIKURNrwsFWQu6ZTPRonZ6qwe/FnPkdBg@lists.infradead.org
-X-Gm-Message-State: APuU4Z/9Zjd1wk/bAaKeiNeCc4a4gB4L8GE2kujoJzMVXPWRVx33KKo6
-	kscrs5QTYKZDnFqWgZVtEV61R2FmRYquznr+zTnfei9P4CxEhJgR+Gav
-X-Gm-Gg: AZFdTZcaEq3SgY2aC8LibQtBPAk69mYoouLJ7qSGxRYmdUGZeO/BaZMVYpVODCTI0K5
-	4KYktoKW/12oKWToRsqUkJd/as+8bTKP1E/3/mFcI5nrVCKcEk/rfV9TVtluDttQ4dQZt2Q48O8
-	pFSEdMuA0VT9bfSRbzFxNvfTv37FxFRxOb8Str9uSERsbGcf2/JwuoG0CSwVu9A4CkxEp/o/WT6
-	rGtIx8zjac0ZUQ93zjOFMjtJQfLFacte5H+g7nKB2kwyqyPFOCFnFTWFnXRar+11yx/qjbO7vIO
-	IrJknhRZtirfrTaQh6DuqrnvJ6OLag/3fdJDXzc58SUHQpZ2rk0BPysaILn5M/Obzp4dM4R7RrB
-	XkjVqlsEuORHJXG/uJTMZbiVuPgr1X71e8EY2AO88JCFCoq+7tNjd3Jbym1my1DzSPOFkqrGTei
-	PZ41Xa4UrdkxNTtz7NU8nxmlw9azpsB9zQC673bUDYn4VJhY5fzrrXxx/tKWUKleWaXHf/Z5Y8G
-	dZyyL42gXcLqlfNjHZNolE8Pk+Ura/qwUS6t3EIBUssa67optqCAvSNE4AWLmPmyucJTgZgjbS+
-	CgwKnGcGaE//+w9AUkf99jvTMajicyeRLFPmckAPP11SLSE+v6wGEEVvE/fLEQ3yQ+cP+ebO5ig
-	J1Euh3PcybhjSN1brQdN7Sfn+HRxP+IIpeACC
-X-Received: by 2002:a05:620a:1724:b0:949:71fa:5b0f with SMTP id af79cd13be357-949baa053dbmr5182999485a.61.1795898904079;
-        Sat, 28 Nov 2026 12:48:24 -0800 (PST)
+        bh=8uFkCouADvv/PwrDiLIDkEmbHzshEe6Pf7KjecclxlQ=;
+        b=qQf+yqrQNWX4iHI0Cpk+p7P8wpotcyKa5jrkYKzlsbnobCgyCfONAnXtGqWyJDlSSb
+         EI9WsftbNBUQ5KRR0cPinX5vKu5EB+x8aIuNlitSeHD6iX4grItmy1Z2jZJkY3nGEevz
+         T47JEpDzroUXrysDiag7MQ3a4cbqteAEFSZOLjWwCBM9OH40G/CrB4lOos89AgzGRXOP
+         /rQIIAk69GZOzNKnOfPGsEuiBBsJpZihfFb217eu12OsPyUbFqXjKmKRhbPtqDsEXh9R
+         b/QSXCZsz//9KAQdiJXAUFEaP6FGhjjZHExRmteRXHqf1ccziztoK1gnDmW7SJqBK6Yh
+         rkJQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJZedpNDiIKYROlVybsDEECJZTdo9dcnZU4e8WEByuNokwk9xoxlzKc99m76iq+I52ms2iKTgKeqG9N6jYN9Nv@lists.infradead.org
+X-Gm-Message-State: APuU4Z+KYbSLPwyZIbiRMWQRhvykrOsVoZu5iDnTzNyiN77gdv0tkSmF
+	4+yMkZZ86LmjDY1pmQQr+ZjTJKXq47f4FwhGvoofatlNE06Vf75t7oRi03Zf3KR4NUc=
+X-Gm-Gg: AZFdTZfQkYeydSg5o6dQBHizHXv3gH2KBzwCYse44BOgSmkyS5VeHyiRk0iEqcGcCTY
+	bbKJZX9NXnQ0xr7zn8z4ivxt31ct4HjS3cMbVNqWYXxp+7Dq/FQMiVa5jLUkJLuMhQuaFDdPIvb
+	gDNNinwgxdtyQ32e5lNbokLbJnD5IPejPY/LBxpqC4TbphmIfWF7OyTstHwQa3jhhA53xtJQ78q
+	TySFVyD/LjXNPtKdBVgsA1joPm40O1gPUzQMl2Ox+Ws6bBEX9M6O9T2gTDMsLFjVN56Sh6lecBk
+	VvnS01zD6NpibkFqjxjvxcdJY0V+n6txP9i5YdDEBO5TOB0upnmzsPIIWwVC8sH65X/2IT9tDFG
+	A4rmlFxT7eUtoqrEIyFCmJWpXwKTaGseY3PhbpJ1CnJPY8zJjM2lhIJKDm5GLZPwKvmWX9OrGp/
+	ugQ3sAP9ED046K8C7Ca/N0krFkeAXPecmMPzBPAZNMNrS5+C2MlnfKckizYAa7mZ+usEoXlGS/j
+	dgZdxPTxSSOT5Gtfm+d93f4adIlEj2D95OlVAPj5D2P+7S6SG20pGXWYqQI2LgF6H4gCP+5NIK8
+	qyfekB2IgHoSHXLCdYwbW/D1d3aDLCfv0tb7/iESZC4l+O9MBAZCsC2yWgRfsuuAi/Uj8vAs14I
+	BFbFLPgn/bny7jlBzgVOhzZxsuBh5cAa2CjFn
+X-Received: by 2002:a05:620a:838a:b0:949:6f9f:34fe with SMTP id af79cd13be357-949ba9fe0acmr4910187985a.36.1795898907994;
+        Sat, 28 Nov 2026 12:48:27 -0800 (PST)
 Received: from BOOST-MACHINE.localdomain ([163.252.152.153])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb349db3sm2129739885a.7.2026.11.28.12.48.23
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb349db3sm2129739885a.7.2026.11.28.12.48.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 12:48:23 -0800 (PST)
+        Sat, 28 Nov 2026 12:48:27 -0800 (PST)
 From: Timur Kussainov <kusainov.timur@gmail.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	Corentin Labbe <clabbe@baylibre.com>
@@ -82,11 +82,10 @@ Cc: "David S . Miller" <davem@davemloft.net>,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Timur Kussainov <kusainov.timur@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] crypto: rockchip - fix inverted hash completion poll
-Date: Sat, 28 Nov 2026 15:47:44 -0500
-Message-ID: <20261128204745.1044083-2-kusainov.timur@gmail.com>
+	Timur Kussainov <kusainov.timur@gmail.com>
+Subject: [PATCH 2/2] crypto: rockchip - fix debugfs leak when stats are disabled
+Date: Sat, 28 Nov 2026 15:47:45 -0500
+Message-ID: <20261128204745.1044083-3-kusainov.timur@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128204745.1044083-1-kusainov.timur@gmail.com>
 References: <20261128204745.1044083-1-kusainov.timur@gmail.com>
@@ -94,8 +93,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_124825_207525_A3A106A7 
-X-CRM114-Status: GOOD (  13.81  )
+X-CRM114-CacheID: sfid-20261128_124829_241160_4E10C4AB 
+X-CRM114-Status: GOOD (  12.52  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,48 +114,66 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Before commit 37bc22159c45 ("crypto: rockchip - use read_poll_timeout"),
-rk_hash_run() waited for the hash engine with
+Since commit 1a15d26c3131 ("crypto: rk3288 - Use new crypto_engine_op
+interface") register_debugfs() creates /sys/kernel/debug/rk3288_crypto
+unconditionally, but the dentry is only stored in rocklist, and only
+removed in rk_crypto_remove(), when CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG is
+enabled.
 
-	while (!CRYPTO_READ(tctx->dev, RK_CRYPTO_HASH_STS))
-		udelay(10);
+With the option disabled the directory is leaked on module removal.
+Reading the stale "stats" file afterwards dereferences the freed module
+and oopses, and a re-probe fails to create the directory again.
 
-i.e. it spun until RK_CRYPTO_HASH_STS became non-zero (HASH_DONE set).
-The conversion to readl_poll_timeout() inverted the condition to
-"v == 0", so the poll now waits for the opposite state. The return value
-was ignored at the time, so the bug went unnoticed: the digest was read
-after the 1 ms timeout and happened to be correct.
+Create the debugfs entries only when CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG is
+enabled, as the Kconfig help text describes, and remove them
+unconditionally (debugfs_remove_recursive() handles NULL).
 
-Now that the timeout is reported as an error, every hash request fails
-with "HASH idle timeout" and the rk-sha1/rk-sha256/rk-md5 self-tests
-fail.
-
-Poll for the HASH_DONE bit, as the original code did.
-
-Tested on an ASUS Tinker Board (RK3288): the md5/sha1/sha256 self-tests
-pass, and 300 digests of random buffers (4 bytes to 1 MiB) computed via
-AF_ALG match the generic implementation.
-
-Fixes: 37bc22159c45 ("crypto: rockchip - use read_poll_timeout")
-Cc: stable@vger.kernel.org
+Fixes: 1a15d26c3131 ("crypto: rk3288 - Use new crypto_engine_op interface")
 Signed-off-by: Timur Kussainov <kusainov.timur@gmail.com>
 ---
- drivers/crypto/rockchip/rk3288_crypto_ahash.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/crypto/rockchip/rk3288_crypto.c | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/crypto/rockchip/rk3288_crypto_ahash.c b/drivers/crypto/rockchip/rk3288_crypto_ahash.c
-index d3482619a..922980b66 100644
---- a/drivers/crypto/rockchip/rk3288_crypto_ahash.c
-+++ b/drivers/crypto/rockchip/rk3288_crypto_ahash.c
-@@ -325,7 +325,7 @@ static int rk_hash_run(struct crypto_engine *engine, void *breq)
- 	 * complete.
- 	 */
- 	err = readl_poll_timeout(rkc->reg + RK_CRYPTO_HASH_STS, v,
--				 v == 0, 10, 1000);
-+				 v & RK_CRYPTO_HASH_DONE, 10, 1000);
- 	if (err) {
- 		dev_err(rkc->dev, "HASH idle timeout\n");
- 		goto theend;
+diff --git a/drivers/crypto/rockchip/rk3288_crypto.c b/drivers/crypto/rockchip/rk3288_crypto.c
+index b2b629fff..b600ef8b0 100644
+--- a/drivers/crypto/rockchip/rk3288_crypto.c
++++ b/drivers/crypto/rockchip/rk3288_crypto.c
+@@ -235,18 +235,15 @@ DEFINE_SHOW_ATTRIBUTE(rk_crypto_debugfs);
+ 
+ static void register_debugfs(struct rk_crypto_info *crypto_info)
+ {
+-	struct dentry *dbgfs_dir __maybe_unused;
+-	struct dentry *dbgfs_stats __maybe_unused;
++	if (!IS_ENABLED(CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG))
++		return;
+ 
+ 	/* Ignore error of debugfs */
+-	dbgfs_dir = debugfs_create_dir("rk3288_crypto", NULL);
+-	dbgfs_stats = debugfs_create_file("stats", 0444, dbgfs_dir, &rocklist,
+-					  &rk_crypto_debugfs_fops);
+-
+-#ifdef CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG
+-	rocklist.dbgfs_dir = dbgfs_dir;
+-	rocklist.dbgfs_stats = dbgfs_stats;
+-#endif
++	rocklist.dbgfs_dir = debugfs_create_dir("rk3288_crypto", NULL);
++	rocklist.dbgfs_stats = debugfs_create_file("stats", 0444,
++						   rocklist.dbgfs_dir,
++						   &rocklist,
++						   &rk_crypto_debugfs_fops);
+ }
+ 
+ static int rk_crypto_register(struct rk_crypto_info *crypto_info)
+@@ -420,9 +417,7 @@ static void rk_crypto_remove(struct platform_device *pdev)
+ 	spin_unlock_bh(&rocklist.lock);
+ 
+ 	if (!first) {
+-#ifdef CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG
+ 		debugfs_remove_recursive(rocklist.dbgfs_dir);
+-#endif
+ 		rk_crypto_unregister();
+ 	}
+ 	rk_crypto_pm_exit(crypto_tmp);
 -- 
 2.47.3
 
