@@ -2,86 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A060606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4D4606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 23:33:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xGYKeRHY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tng1Fv+W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Slb4H7WH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToMwOU6a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=T1xIv2JvJHSjn/Wbp7SoMdiDchH3CFzXJcVJyxGrYIM=; b=xGYKeRHYl3pxpRPlhC3hfV3wfv
-	+o97MEZQlPdO9vgOI+tlsXTzB0mXZJ81i3ZND/wL1Wm+9qJrG5ldSnKg0LAjfDrJk62PGT81l8ZdW
-	cBKfVs0c9MPjSBSXxoG7s8A1UiF3+IKHOFVazffeKIO2Pb6anNR4E+5UGnXBr3t1gjINMxcTwhhSZ
-	VDsObOnEBMQ85l/+Vx5Qt0FRsXgttmjRpw4lfH72+qxRy8wpOXPR2jOidQkB9DZZmxyrvU29gAWAd
-	kXvgtSXkwfePAf0a57gNsLCSj1I8RRDYY9SQbUzKjO7LU5JY//UCQO03pE38ewcVEiIqTB/crtvSc
-	zuhpVg4A==;
+	bh=lLn5EOjLbJt99zPqolCyBAtiD2LQHC4Wt09vNQwvWNk=; b=Slb4H7WHek6U2iqHPdviugawDM
+	jbq2BuoLziMnsjsZVvPyJEqNGuq4JfGFbpyqnGrVCwY2JWP68DHxqBpZbU+b47t6Ge0XHd9cQakyf
+	QF7IOtc91G/GrbEv4EY3ZQulZRttKiViykUkKCLjqvMPe5LvRjlCrdxQ68KEVPMztIL0ngbjdGttn
+	kLdj7lq+SvHw9wlijnk3k9zvJr1G5oXUfxEvNmGg1cO7U3BVzgZRzvbrOqqRBKYC/EXlm7oOGl415
+	bnix11X+zItU0zKms5KMi1TDR99110Dvbe8xanOlOLOVMW5Oppn/4Z3MkW7VSk0qyxh0NQCdHIHOb
+	D0xXvx8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXRun-00000001JPE-0XO6;
+	id 1xXRun-00000001JPU-1410;
 	Sat, 28 Nov 2026 23:33:09 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXRud-00000001JMq-0Ium
+	id 1xXRud-00000001JNC-2R4s
 	for linux-arm-kernel@lists.infradead.org;
 	Sat, 28 Nov 2026 23:32:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2756E44D3D;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1AFE060E1E;
 	Sat, 28 Nov 2026 23:32:58 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795908778;
-	b=xFpnAbbV4HeG3Rl6NA9OZw4lte2iPE5pr2GOyIizPM8sNn/XepefXNmsvJlGfgvYq//w
-	 8+kqUjNkDgXcPyABynYfbORaRnmG+qXC0EqElS8W9lwOixB37mTcPMAITMdRXxClauRXN
-	 P0ymdT7NBjXAwxnViBnAVKBc23rYLBb8Ooj3j2jvY4iBZ+Xnh+Ry0OX8WM6Jp5lgVizIB
-	 g9pbWkCdIswqb8F8GnMMlq14bnxkAtqUbQQSk3mZeoj7ZYB0VUBKyQDi/UwY0Hb1nKDqn
-	 DmV7PJQKfuPojUUn7xhYy8gpllmOlbGrWOIR0C2pDzZcMZTzXqRDJgqluqo1Hy2ALQA==
+	t=1795908777;
+	b=IT5e8s9kI3RLdXgfZ6fC430xR46Ysg3nAOb4AukMTTn7dC5tuDsNBdTGZSiNcRBTiK2a
+	 puFsn13qDsi64sYNMv5xrHv5Vne2FUvqCk9+Py2Gzz0c9sQxeVqVqlKhzdptwxOZo7gzS
+	 ug9rLm/nLgT/6TCa2MAC91lu1U+Ft4XJFJILiLkzlJzrD2tGG7ARIuuYMmHc15YTI4Z2/
+	 neo5Uh8h32ufrlEzi6TpEyivSLwKKVpM5RaiyH0OSpU7OQ1hN4hthlNYTi/cTmpisZEmK
+	 954PUiFUj4SVKG5hD94Ks4P4m8awzhyv4igITlJ0NKsCga4m6q4JAtEgpFEW+6wKirQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795908778;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=T1xIv2JvJHSjn/Wbp7SoMdiDchH3CFzXJcVJyxGrYIM=;
-	b=0Bj4iLXF1nKwSKF2u6yQ0vBGqZcekwrMMunZS/5lUoJMD/p0ZaS5FtQaKrYwIrp+2UkR
-	 07ucZqk1Ifp/hkf/dp9ky/1OmyvOh8ykQfHanlG8SN4EJfeW6MD8ccfS7DNv9uxsZbjG5
-	 HAWgJmkm4sZ1u96bfw5cJmM5Z5t1GoyZWZ5TOc/gdYk2Ri4Jn7DM+qAqdhLbVernOEnTg
-	 wjHSq/SZMxYD2Og/0plErdpq/cU1irz0nj82SVJPM+TZGh9tRi/qgaUGbVtTGSfMyTvKN
-	 NLuRMS88ogI/6axydI9W/JW7xIAoOs95ScRTGV930frkpUqmDjUXBeg0QMiC9deqgKg==
+	c=relaxed/relaxed; t=1795908777;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lLn5EOjLbJt99zPqolCyBAtiD2LQHC4Wt09vNQwvWNk=;
+	b=Q6RUKGKsv3gW1BG9W2U8zCdHDcK3SZfNvsUoIseWxUk+uwx5DB4Yd6UMeZBaSC33GyQ0
+	 NJx324M2MGhdSfdoSyqbk1CFhqEFbGWOF1UYKgXn6/zF8uDLfSZ1i8eudQsRSV0+y/HIL
+	 bHvBCwYV7Ne9d616q+xBiP8yIrAw7aX6hCEknxoCvAzolA/dDv9+m1g0ErNlJU85IbZil
+	 yZZriRWGS4y9/e42zgzPSUYISqBA/4lgNY6/kymE0zZmg+iRRTgWQ1hzsIYPaji0JdgS0
+	 lzErAEr0S6x960i67gFgha1ipeDSUAtVYFJprHxVuupFizAZKuDXh27TSN62+CqLzjA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CE2481F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id B1CB21F00893;
 	Sat, 28 Nov 2026 23:32:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795908778;
-	bh=T1xIv2JvJHSjn/Wbp7SoMdiDchH3CFzXJcVJyxGrYIM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Tng1Fv+WGP6JkrUByDAynMLBBDsVB7I9geeUV46ZVfZoAJDGgA/pGal1hs/Yqtb5u
-	 NOqj21ktSaYwwgBb36npDF+zFRZKoo8lGfqpQ7vDtVhKF5LvhTgTf7BuR8NgEPu7tx
-	 l8vxS30UFpfDVKHX2uwAZmQGpQrQ8Xu876rQyFfu0pjZwSUSPvuDmjU2dY+NxLVLnf
-	 HwQIKClHbes7uXE1cH7NOHj1YEOrTXncutpbWm8D8J/z4a/5SpyzIYkXSgpui70/I8
-	 vJ3/tI3Vl8N0mGnKB9lV8KnwHfasxI9WSHhAkzVce0RVrCXG9zuAAA5y995iWfMKCy
-	 KmcsZs70PRKmQ==
+	s=k20260515; t=1795908777;
+	bh=lLn5EOjLbJt99zPqolCyBAtiD2LQHC4Wt09vNQwvWNk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ToMwOU6aW7PwFCW0Pq/kf6bkr2yj6jSGYQf1AmFMhpgHDI74xXX5RLh4W6W2i/FK1
+	 cdRP+zDj2WkUwEZx9Cw9u2egwC/VVufEDbDRtLcax98weRdwfCfnzMP/JThvNIRUZs
+	 BrjB6u/3RJoXg+Sh1GustZpp5K6pOhNBHTEL864uz8p0L+T17kOLZmE42sq/NmB7b6
+	 lE1YWPUYClxV+7HfgTlNZDQoVYZFTQ5KDLkAj/aRXV/8ujoaYvTIC3hMRWcIlnSatj
+	 +NYLx2YJ29xUQDbRav/jQ/NOYbf0I0Z9WxZW4CYVBk5p/lPFR37KbZ9F70oWstsjjf
+	 lEjDGHTzJUM1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B2794E2B8;
+	by lkml.kernel.org (Postfix) with ESMTP id 0FF134E2B4;
 	Sat, 28 Nov 2026 23:32:56 +0000 (UTC)
 From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:32:56 -0600
-Subject: [PATCH v2 2/4] dt-bindings: arm: sunxi: Add KickPi K5C
+Subject: [PATCH v2 0/4] arm64: dts: allwinner: Add KickPi K5C
+Date: Sat, 28 Nov 2026 17:32:54 -0600
+Message-Id: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-k5c-dt-v1-v2-2-eac2647049cd@gmail.com>
-References: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
-In-Reply-To: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKZkC2sC/22NwQ6CMBAFf4Xs2Zq2QkFO/ofhAO0Cq0JNi0RD+
+ u+2eDV5l0km8zbw6Ag91NkGDlfyZOcI8pCBHtt5QEYmMkgulRCSs3uhmVnYKtipKlEVbZULnUP
+ 0nw57eu+ta/Nj/+puqJcUSMZIfrHus5+tInn/unGcmbOqhOlV2Wl+GaaWHkdtJ2hCCF+YfwkQt
+ AAAAA==
+X-Change-ID: 20261120-k5c-dt-v1-387e65a841c4
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
  Jernej Skrabec <jernej.skrabec@gmail.com>, 
@@ -92,17 +96,16 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Paul Kocialkowski <paulk@sys-base.io>, 
  Rajan Yadav <rajanyadav0307@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795908775; l=1206;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795908775; l=1978;
  i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=URv5cj4OXEjTgq7mQVOobiIz+ANbpqloXfreM/pbqHs=;
- b=64MjMjUO7oZ+EvwtdmkupIUDipCdal91Ier8pWg11eIy+82cKChwRGbXwUUlPMmrKWtLdA4ZN
- SOuiSy+BFB9AwQIkjTaaCIrjXKEVwdhB2lMaXCL9n0NpsqRdOP8tw8W
+ bh=7o2q8CAVmn4F8suBzsZnm2bnMMpXk6mhTAZ59CtJUI4=;
+ b=sycHswf7f76sKaSZl1bWBJxwSYy5qhQVra7UevcqfhFI4s2TF3+9HDSp6dTxnpD2O5gXkBrvs
+ +3sbj0PQGcrDHqEI7kxA0ALuvazYAlHNvYH1wUsum2mDkkUhs5l7ZD6
 X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
  pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
 X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
  auth_id=1391
 X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,53 +117,66 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: rajanyadav0307@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+The KickPi K5C is an SBC based on Allwinner A133 SoC.
+4 patches add:
+- KickPi vendor prefix
+- board compatible
+- I2C3 pin group on PH12/PH13 (for RTC)
+- board device tree
 
-KickPi K5C is a Single Board Computer with Allwinner A133 SoC.
-Add its compatible.
+Testing (KickPi K5C, PCB V1.3):
+Compiled board file is identical to the one tested for v1.
+30 warm reboots, 3 cold boots, soaks of 1 hour and 3 hours
+under full load with no errors.
+dtbs_check with W=1 adds no warning;
+dt_binding_check and checkpatch are clean.
 
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
 Changes in v2:
-- rebased on next-20261127
-- moved AI note from commit message below "---" line
+- rebased on next-20261127 (v1 failed to apply for the DT bot)
+- AI notes moved below --- (Krzysztof)
+- commit messages rewritten
+- 1/4: subject shortened, trademark sentence dropped
+- 3/4: added Andre's Reviewed-by
+- 4/4: dropped the AXP707/AXP803 paragraph;
+  Ethernet note now says the schematic shows an RTL8211F
+  and the board has a Maxio PHY (Andre); DTS unchanged.
+- Link to v1: https://patch.msgid.link/20261120-k5c-dt-v1-v1-0-d9681df67bc0@gmail.com
 
-Anthropic's Claude Code (Opus 5.5) added the 5 YAML lines in v1.
-For v2 it rebased the patch onto next-20261127 and ran checkpatch,
-dt_binding_check and dtbs_check.
+Anthropic's Claude Code (Opus 5.5) drafted v1 patches and their messages.
+For v2, I wrote all messages. The AI tool helped rebase the series
+and ran the checks.
 I reviewed the code line by line, ensuring correctness and purpose
-of change.
+of change. I tested it on my K5C board.
+
 ---
- Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+Rajan Yadav (4):
+      dt-bindings: vendor-prefixes: Add KickPi
+      dt-bindings: arm: sunxi: Add KickPi K5C
+      arm64: dts: allwinner: a100: Add I2C3 pins on PH12/PH13
+      arm64: dts: allwinner: a133: Add KickPi K5C
 
-diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-index 7da84e2de748..b21205f327ff 100644
---- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-+++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-@@ -405,6 +405,11 @@ properties:
-           - const: jesurun,q5
-           - const: allwinner,sun4i-a10
- 
-+      - description: KickPi K5C
-+        items:
-+          - const: kickpi,k5c
-+          - const: allwinner,sun50i-a133
-+
-       - description: Lamobo R1
-         items:
-           - const: lamobo,lamobo-r1
+ Documentation/devicetree/bindings/arm/sunxi.yaml   |   5 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
+ arch/arm64/boot/dts/allwinner/Makefile             |   1 +
+ arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi     |   6 +
+ .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 228 +++++++++++++++++++++
+ 5 files changed, 242 insertions(+)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261120-k5c-dt-v1-387e65a841c4
 
--- 
-2.34.1
+Best regards,
+--  
+Rajan Yadav <rajanyadav0307@gmail.com>
 
 
 
