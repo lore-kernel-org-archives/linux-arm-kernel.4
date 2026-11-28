@@ -2,79 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84CE606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 21:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B9B60A260B
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 22:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nT/qFHtK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmjHPvyD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cc8xTMB5;
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=RLtiaEshZYDA0sNSd7243lTuKZq3VocJmtl3LW/5Cdg=; b=nT/qFHtK9PQ81e8uwzuA49pcYD
-	1gaIYcH4WeGXMguQIaqG3WufSltRgNDBlPxzPkmBwLs1M7db3sq88h/k/U+fundSufaUljzqhwzsD
-	V5u/+Lh9IGTGQwbKcUmlrIfJ+BCX0IuvfRj88QUbYpEp9csWm8HlnXrdpQbTuukAuLgg5Elp59N4u
-	NQ+Q4WkRpDLanPd+mYoZevAyUSKOeGKqSAu9uYPmQaleG3Usaw8Xpvuki76kgzqFrrTqwHsDr7JUl
-	MLdBV9/xVM0gTrspGBkJg7/EfG7w0xKtvqc7uxPEZOceGtw3NV29OOPRKUzNAaTb+aE5tb5k23ZxO
-	BFLiFv6g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=; b=cc8xTMB5DId/32
+	/PNUznJNTs4703kAYxWmxPmm2rPd2+B0ujZFQKAiQ0KSMMRr6P5plsa6LWXDZfXBQK/pLeChGs/IH
+	U7ZMFqZPzHUksofiDyGBt1dC/YJcQ/LQpz2UEvCv9Brt62TvSaMQlrWWSyhAooo6oj0ptePbXbHyG
+	HH8E6tzOII6X7ybFbFq9d4ktpt5fNtJEvVkD0juQnX4YoqUOIrVCxRirsf/IB17De9/nfoSisb71u
+	x4rSNTX8uLBe0xPszB+lzVAD2hsFVM1RvwcL6kYqj8vDV2zGuVR5d3ym0q+QjrbRMwfHai37SERAp
+	/rWmC7mhnC08LYJWh/1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQ87-00000001DQd-0A10;
-	Sat, 28 Nov 2026 21:38:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXQVF-00000001Dyq-06EQ;
+	Sat, 28 Nov 2026 22:02:41 +0000
+Received: from qs-2001j-snip6-11.eps.apple.com ([2a01:b747:3006:201::67] helo=outbound.qs.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQ85-00000001DQV-0WkU
+	id 1xXQVC-00000001Dy9-2CvY
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 21:38:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 93A1C43DC2;
-	Sat, 28 Nov 2026 21:38:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57401F000C1;
-	Sat, 28 Nov 2026 21:38:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795901924;
-	bh=RLtiaEshZYDA0sNSd7243lTuKZq3VocJmtl3LW/5Cdg=;
-	h=From:Date:Subject:To:Cc;
-	b=fmjHPvyDDEex7F54Es5rc9lggp04x6Gt4NLmom7yzHdaYpqlQP80+ioyRNwxEgyaU
-	 udSpxvYqqcnkQ0u62Yq+t1MfwhWryjZAM8riTiy56EmgbC1s6n1CJ0j7NzFi/UZq9E
-	 NmerffROSlCCSZyeVEHciW0Cr7taLpMWIbHNP3f0iq/YwSzLbv8EIRcEvZoLZzEa9W
-	 WtUVwSpHME8iPQlaor2nS+4LQsu9ReEjizj6aKiD9T0VdXTdCRSzSaoNBEytdutkV+
-	 YkC/wmMyYQ5untJJ+ZnGypOfWvE7kz27nm6lJgXsdDRLIB427WJtIk7VVPp0ZNlIlN
-	 B2DeMmFN7VLZQ==
-From: Mark Brown <broonie@kernel.org>
-Date: Sat, 28 Nov 2026 21:33:52 +0000
-Subject: [PATCH] KVM: arm64: Handle trapped reads of SCTLR2_EL2
+	Sat, 28 Nov 2026 22:02:39 +0000
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 6C39718001EB;
+	Sat, 28 Nov 2026 22:02:32 +0000 (UTC)
+X-ICL-RepId: 01a2242e-6e32-7a1a-a6d9-b88eb83dbcb5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903355; x=1827439355; bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=wHfHuW2DfZRD3w2evU5P1phQ1XGxTvba4qyGzqbOpukRIBw2mJWS923D+pUtvV/JZuRLA2FuIADACtFqRfDBXBgrTQAsNXIAFYh4a/QDo/JdeoXoEzQz8GHCMC/h/+o4rj2lAMVBOhuNECPp8otFTRxf11Xo7BNciM4naDdVNXtRFqEJwOBf//XSluFdjaLg8eSWp0jbFoGBW7looQduWy1xxOIBkVggYVe66UOfE6oL9Iyc7mOldWL4G1tAU225hSHncnd8g0txsZozBfp2Hts3ECqDVTswHeGi/ZBsvrbU/wkmvDWoptIK8O2fCbFjr7qncFV29mnW1dETxSldCA==
+Received: from [127.0.0.1] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 3553B180022E;
+	Sat, 28 Nov 2026 22:02:30 +0000 (UTC)
+From: Sofus Forstreuter <sofus.c@icloud.com>
+Date: Sat, 28 Nov 2026 23:02:20 +0100
+Subject: [PATCH v4 01/17] dt-bindings: media: add apple,avd
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAMBIC2sC/yXM0Q6CMAyF4VchvbaJXdhMfBXDxRxFq4KmRUKy8
- O4MuPySc/4MxipscK0yKE9i8h0K6FRBesbhwShtMbizC0Tugu+px6h9qNHS+FGHyrHFwJ58Vxa
- Baijfn3In8969NYftf39xGrcYLMsK/N1ijnkAAAA=
-X-Change-ID: 20261127-kvm-arm64-sctlr2-read-6e515f611614
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- kvmarm@lists.linux.dev, Mark Brown <broonie@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1932; i=broonie@kernel.org;
- h=from:subject:message-id; bh=fIdS1Dy0wAU5VCy+uMZuy03ZAvQGWwUEwXmTJ5u7rhE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK5Pe//NDA1Vkppvzm/40b0nau+eeI3LmoW7WhP8tyue
- KyftzO2o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO58oDhn32w9pSk5lWZPK37
- y2yvHv4aO/s5h131t+pX9sdy6n4lHWFkWCrGf2pqUYaT58o/+3rq9qppbNWVa7Rg9C5IvR518ON
- WdgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-Id: <20261128-avd-v4-1-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sofus Forstreuter <sofus.c@icloud.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6uP7n2ljpJJQ
+ Mi+QbMtzNT92X0uJBQ93gUcz2fsa9Vyg7BuTBRQkRt3+hOZHhDAqFEHnbnVxQTo5TS59fEh7Ym3
+ Py50OoJwu6KcG6RLZf4pdlspzGdyTRw=
+X-Proofpoint-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Authority-Info-Out: v=2.4 cv=IuGL47/g c=1 sm=1 tr=0 ts=6b0b4f7a
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=v3ZZPjhaAAAA:8 a=WCOQ0BZNcKcpk45iT-AA:9 a=QEXdDO2ut3YA:10
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6iY02FmU+WbB
+ S5j5Vuo950XRJ9uSZVf3W/3yeMVEtPD02g0RU/e1W5CJL3K57gaqH5gdEYnmml5qNxDuEJL7obD
+ Zx0oBRtwIobHnL3KkCNhvzQVJ7bXhHI7sYQSvjaGbPSjw+XgzilRtjPOEhVkouqyv662APWzWHy
+ Y8trWCVny3vNIXk20NW0UQNsn5EXVVHBHUlIBA2L2XuH4Ksdc/JF25KHHwtiajUzUKcqYjcOeaz
+ I5OERlbBdFyRzkYRx/qW5EoDNWKyL7KQ07KuBzAzh2uSvk2Ez0avH8TBbGDsap1tknzE6hX26fS
+ PTppqGgTr4SToM3Ylsbz1krkNJ7vU02xEYiFRfBEi8HSXJdIwbVTiuOMpIns88=
+X-JNJ: AAAAAAABvDUfbULxnG5z4F+/I6Jeh9LdgwQmQzeRfzait5GBcdB7qYEpUB9NC8XS1DoFBh
+ HNFRVCwhUfoobx3qooJJnZmyUF16X5Zczu/VAuJrw1BRPU/4c3XBmWZqsQJ+A8MRDQl6z7
+ KrQ2dmDu+xPEFf4KPwGyTXqjRQuJKbalGdD/wAevqP+P0gubbHTBysRzoLPufFfEVzlNUX
+ 8W6WvMKEnhjGvt1bV5F+yLuSMejCkM94QSpGKxgP3+GGu9wGAQojTXZHNNNxJAdtuFDsIr
+ c2Nsx5s83LNiiMkHOxpjS5d7mRpSZGXaAa4EUft8HKxPfRyLmzyGjPL8Hz62vHaaG1SIo/
+ QCGL2iFTv9g04NdYgsCG54jGDwROOIuyNcwiCqBzLhmsmvD7FiZd2YM6ecHOcGwjDh9v7a
+ o4Lwi2Yxw3dZCXXy9+Y9pphdSgXDQ2Wb+3WYsyL1RtNp7+evfNYkTRnCSZgEkWcFNwhRe/
+ xctr/i7TagHlvDG88RWDBy3wIArfHQOKjrW6jamiqCQHs5Q3fLskwxkhCdPuUf6TWFRtqM
+ ulQ8Obg0JA9EtJTB1elyATg9FArtWoUn+5KQRFTqLx1c3iU7puZ57VMOQFQLbCMd5pHSsM
+ F7Rct6F0TU8QT5eo0PWVxYAgKPu7yO2s9MhJKw1UTsWl5LlMJJEYhcEbRtgtuDexKDwYck
+ Hs304RmpnXLiwFZCFkxVXMKtjH/GHZ3PavGiy6CORNSG1fYl736jyZYDuEnr2aMBx7apxu
+ cdhD+LzLFnwgYxVErXhJlbgpiRzYKWlhx+DBcpgLJGQ6wgM+w+IT8G0HwYYs01ooMxJrCG
+ ncXckMtPIW6mycY/FaQ4gXcT7jEp3asQCcvdtbbyZw/UwzipWG+DOszvUW0dgNi5AQNwEE
+ 99Hwh1FUIHr82VEviI9h0gg6sXxZNmM/4P2bgy7fwXq0trS/LxpCXG6BFpBbW1
+X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261128_140238_655063_BE27C7DB 
+X-CRM114-Status: GOOD (  12.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,56 +103,172 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
-local emulation.  The descriptor for it uses access_vm_reg(), which
-is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
-for a read.
+Document the Apple Video Decoder. A hardware video decoder present on
+Apple hardware.
 
-Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
-a straightforward read path.  For the write path this drops the use of
-kvm_toggle_cache() which checks if cache flushes or disabling of
-HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
-so a write to it cannot trigger a flush.  If the caches were already on
-we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
-present on systems with FEAT_S2FWB this should not occur, but in any
-case it would be a performance rather than correctness issue.
-
-Fixes: 81fbef164766 ("KVM: arm64: Wire up SCTLR2_ELx sysreg descriptors")
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Cc: stable@vger.kernel.org
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Neal Gompa <neal@gompa.dev>
+Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 ---
- arch/arm64/kvm/sys_regs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../devicetree/bindings/media/apple,avd.yaml       | 127 +++++++++++++++++++++
+ MAINTAINERS                                        |   1 +
+ 2 files changed, 128 insertions(+)
 
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index c7d91138a6d4..6bc0bccfcda4 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -3833,7 +3833,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	EL2_REG_VNCR(VMPIDR_EL2, reset_unknown, 0),
- 	EL2_REG(SCTLR_EL2, access_rw, reset_val, SCTLR_EL2_RES1),
- 	EL2_REG(ACTLR_EL2, access_rw, reset_val, 0),
--	EL2_REG_FILTERED(SCTLR2_EL2, access_vm_reg, reset_val, 0,
-+	EL2_REG_FILTERED(SCTLR2_EL2, access_rw, reset_val, 0,
- 			 sctlr2_el2_visibility),
- 	EL2_REG_VNCR(HCR_EL2, reset_hcr, 0),
- 	EL2_REG(MDCR_EL2, access_mdcr, reset_mdcr, 0),
+diff --git a/Documentation/devicetree/bindings/media/apple,avd.yaml b/Documentation/devicetree/bindings/media/apple,avd.yaml
+new file mode 100644
+index 000000000000..108b4971914a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/apple,avd.yaml
+@@ -0,0 +1,127 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/apple,avd.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple Video Decoder (AVD)
++
++description: |
++  AVD is a stateless video decode IP block present on Apple devices.
++  Notably it includes an ARM Cortex-M3 and associated DMA controller.
++  AVD is capable of decoding H264, H265, VP9 and AV1 on newer SoCs.
++
++  The IP does not change much, with changes being mostly the CM3 having more
++  memory and interrupts.
++
++maintainers:
++  - Sofus Forstreuter <sofus.c@icloud.com>
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - apple,t6030-avd
++              - apple,t6031-avd
++          - const: apple,t8122-avd
++      - enum:
++          - apple,t6000-avd
++          - apple,t6020-avd
++          - apple,t8103-avd
++          - apple,t8112-avd
++          - apple,t8122-avd
++
++  reg:
++    items:
++      - description: DMA control
++      - description: Cortex-M3 code (unsigned)
++      - description: Cortex-M3 sram
++      - description: Mailbox
++      - description: Video decode control
++
++  reg-names:
++    items:
++      - const: piodma
++      - const: code
++      - const: sram
++      - const: mbox
++      - const: ctrl
++
++  iommus:
++    items:
++      - description: Decode related
++      - description: DMA controller
++
++  power-domains:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: mailbox 0
++      - description: mailbox 1
++      - description: mailbox 2
++      - description: mailbox 3
++      - description: flag 0
++      - description: flag 1
++      - description: DMA status
++    description: |
++      Notably there are no decode related interrupts. All decode related
++      interrupts are sent to the CM3.
++
++  interrupt-names:
++    items:
++      - const: mbox0
++      - const: mbox1
++      - const: mbox2
++      - const: mbox3
++      - const: flag0
++      - const: flag1
++      - const: piodma
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reg-names
++  - iommus
++  - power-domains
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/apple-aic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        video-codec@289070000 {
++            compatible = "apple,t8122-avd";
++            reg = <0x2 0x89070000 0x0 0x4000>,
++                  <0x2 0x89080000 0x0 0x10000>,
++                  <0x2 0x89092000 0x0 0x14000>,
++                  <0x2 0x890a4000 0x0 0x4000>,
++                  <0x2 0x89100000 0x0 0x10000>;
++            reg-names = "piodma", "code", "sram", "mbox", "ctrl";
++            interrupt-parent = <&aic>;
++            interrupts = <AIC_IRQ 679 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 680 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 681 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 682 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 683 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 684 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 685 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "mbox0", "mbox1", "mbox2", "mbox3",
++                              "flag0", "flag1", "piodma";
++            power-domains = <&ps_avd_sys>;
++            resets = <&ps_avd_sys>;
++            iommus = <&avd_dart 0>, <&avd_dart 1>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f72ce07a4e38..5dd197078130 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2736,6 +2736,7 @@ F:	Documentation/devicetree/bindings/iommu/apple,dart.yaml
+ F:	Documentation/devicetree/bindings/iommu/apple,sart.yaml
+ F:	Documentation/devicetree/bindings/leds/backlight/apple,dwi-bl.yaml
+ F:	Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml
++F:	Documentation/devicetree/bindings/media/apple,avd.yaml
+ F:	Documentation/devicetree/bindings/mfd/apple,smc.yaml
+ F:	Documentation/devicetree/bindings/net/bluetooth/brcm,bcm4377-bluetooth.yaml
+ F:	Documentation/devicetree/bindings/nvme/apple,nvme-ans.yaml
 
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm master
-change-id: 20261127-kvm-arm64-sctlr2-read-6e515f611614
-
-Best regards,
---  
-Mark Brown <broonie@kernel.org>
+-- 
+2.56.0
 
 
