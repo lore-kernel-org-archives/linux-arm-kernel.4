@@ -2,67 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEFB8606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 21:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E84CE606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 21:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pc31XYIA;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=tizmuvWc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nT/qFHtK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmjHPvyD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2lKGTLU+pp7rIL/la0aEpW/x8LEjT5X1Fwc92DV7VYU=; b=Pc31XYIAD+SVpp04xYlTjV44PI
-	49IrZU1csJIElN+jPyoVLehjewfRjxpdnrt/VBITkGXgDLRlAzT8Rkh2+vR2sP3OUcHIW7SJNBiZ2
-	7BoGU55rZMFX4tcxlh10ux+I0BuFOq80UJBHlHdkGX5XkGQqeXAJ5nXb+kxxriFemuaYCR626pj4T
-	Fl3qkuncNt70Wf0NnYkniO/WgNQncfBSydMGwMf33eSmPEnnodKW+anSb2FqPc0prfbdopVpNEMyE
-	MCFd3z6tCtTu/zUGFtQKy6i8zP1WdOfsodIjVn+iPhZ/DJ91i6pHckpn7HbTNZ7ZXzfEPz7LpGe/C
-	WBLdchtQ==;
+	bh=RLtiaEshZYDA0sNSd7243lTuKZq3VocJmtl3LW/5Cdg=; b=nT/qFHtK9PQ81e8uwzuA49pcYD
+	1gaIYcH4WeGXMguQIaqG3WufSltRgNDBlPxzPkmBwLs1M7db3sq88h/k/U+fundSufaUljzqhwzsD
+	V5u/+Lh9IGTGQwbKcUmlrIfJ+BCX0IuvfRj88QUbYpEp9csWm8HlnXrdpQbTuukAuLgg5Elp59N4u
+	NQ+Q4WkRpDLanPd+mYoZevAyUSKOeGKqSAu9uYPmQaleG3Usaw8Xpvuki76kgzqFrrTqwHsDr7JUl
+	MLdBV9/xVM0gTrspGBkJg7/EfG7w0xKtvqc7uxPEZOceGtw3NV29OOPRKUzNAaTb+aE5tb5k23ZxO
+	BFLiFv6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQ6S-00000001DHS-3ZzP;
-	Sat, 28 Nov 2026 21:37:04 +0000
-Received: from xs1.mindbit.ro ([80.86.107.70] helo=mail.mindbit.ro)
+	id 1xXQ87-00000001DQd-0A10;
+	Sat, 28 Nov 2026 21:38:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQ6Q-00000001DGc-0lj0
+	id 1xXQ85-00000001DQV-0WkU
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 21:37:03 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1795901816;
-	bh=0xEXz/mJwH0tV5UoztstlNp8ug2uZPdFpj0hg57reQk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=tizmuvWcVvMoCjV212LtzyKLD2IwqBaTBnFBLKNCONrPXRW/cmYThq+fUFKiPoMCj
-	 9iyZQr+LKIeX82jxaA318aNkMucJ2gd44FAInjMNiVm/FrwT01574g3zyHu81+IU6f
-	 FJRgxnA/1ZnSF+hEpcydiGK8YlWV09Kui9dGAmkRCTHTdFttKVD5lIovqQjAiOD3mP
-	 QZCjrWwDaT9I3yzGMTQSbz4pQxkytgwdN2z7iSYDbQ3pEC+UDJoPyBgpvrKwH9JC99
-	 1cNwwXR1h3lWxjo7NCGos6QzlFbEZee7G6WV3k3CNP5aHUpqayPZV16mso4kTSq015
-	 NgL1oVutQ8o+Q==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 02BE31C005E;
-	Sat, 28 Nov 2026 23:36:53 +0200 (EET)
-Message-ID: <c3d6cdb5b17436413ee894bb109dca5b776c7684.camel@rendec.net>
-Subject: Re: [PATCH 0/3] irqchip: Remove interrupt domains on driver teardown
-From: Radu Rendec <radu@rendec.net>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org, nm@ti.com, 
-	kristo@kernel.org, ssantosh@kernel.org, hayashi.kunihiko@socionext.com, 
-	mhiramat@kernel.org, ioana.ciornei@nxp.com,
- alexander.stein@ew.tq-group.com, 	maz@kernel.org, lokeshvutla@ti.com,
- yamada.masahiro@socionext.com, robh@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Date: Sat, 28 Nov 2026 16:36:52 -0500
-In-Reply-To: <20261128-f81b700d6c-u38-0@mail.sdu.edu.cn>
-References: <20261128-f81b700d6c-u38-0@mail.sdu.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	Sat, 28 Nov 2026 21:38:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 93A1C43DC2;
+	Sat, 28 Nov 2026 21:38:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57401F000C1;
+	Sat, 28 Nov 2026 21:38:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795901924;
+	bh=RLtiaEshZYDA0sNSd7243lTuKZq3VocJmtl3LW/5Cdg=;
+	h=From:Date:Subject:To:Cc;
+	b=fmjHPvyDDEex7F54Es5rc9lggp04x6Gt4NLmom7yzHdaYpqlQP80+ioyRNwxEgyaU
+	 udSpxvYqqcnkQ0u62Yq+t1MfwhWryjZAM8riTiy56EmgbC1s6n1CJ0j7NzFi/UZq9E
+	 NmerffROSlCCSZyeVEHciW0Cr7taLpMWIbHNP3f0iq/YwSzLbv8EIRcEvZoLZzEa9W
+	 WtUVwSpHME8iPQlaor2nS+4LQsu9ReEjizj6aKiD9T0VdXTdCRSzSaoNBEytdutkV+
+	 YkC/wmMyYQ5untJJ+ZnGypOfWvE7kz27nm6lJgXsdDRLIB427WJtIk7VVPp0ZNlIlN
+	 B2DeMmFN7VLZQ==
+From: Mark Brown <broonie@kernel.org>
+Date: Sat, 28 Nov 2026 21:33:52 +0000
+Subject: [PATCH] KVM: arm64: Handle trapped reads of SCTLR2_EL2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_133702_547189_A6E3519E 
-X-CRM114-Status: GOOD (  15.28  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAMBIC2sC/yXM0Q6CMAyF4VchvbaJXdhMfBXDxRxFq4KmRUKy8
+ O4MuPySc/4MxipscK0yKE9i8h0K6FRBesbhwShtMbizC0Tugu+px6h9qNHS+FGHyrHFwJ58Vxa
+ Baijfn3In8969NYftf39xGrcYLMsK/N1ijnkAAAA=
+X-Change-ID: 20261127-kvm-arm64-sctlr2-read-6e515f611614
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ kvmarm@lists.linux.dev, Mark Brown <broonie@kernel.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1932; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=fIdS1Dy0wAU5VCy+uMZuy03ZAvQGWwUEwXmTJ5u7rhE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK5Pe//NDA1Vkppvzm/40b0nau+eeI3LmoW7WhP8tyue
+ KyftzO2o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO58oDhn32w9pSk5lWZPK37
+ y2yvHv4aO/s5h131t+pX9sdy6n4lHWFkWCrGf2pqUYaT58o/+3rq9qppbNWVa7Rg9C5IvR518ON
+ WdgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,55 +85,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 2026-11-28 at 17:41 +0800, Guangshuo Li wrote:
-> Pair domain creation with removal in the LS external interrupt, TI SCI
-> interrupt and UniPhier AIDET drivers.
->=20
-> Guangshuo Li (3):
-> =C2=A0 irqchip/ls-extirq: Remove the interrupt domain on unbind
-> =C2=A0 irqchip/ti-sci-intr: Remove the interrupt domain on unbind
-> =C2=A0 irqchip/uniphier-aidet: Remove the interrupt domain on unbind
->=20
-> base-commit: 1aed0e209f0c3bb1f28d4d69c2fc23528d30981e
+A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
+local emulation.  The descriptor for it uses access_vm_reg(), which
+is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
+for a read.
 
-Thanks for the patches! I agree that they fix a real bug: leaking the
-IRQ domain on the removal path - and it's true even for the drivers
-that can be compiled only as built-in because (at least in theory) the
-platform device can be explicitly unbound from the driver, even if the
-driver itself cannot be removed from the kernel.
+Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
+a straightforward read path.  For the write path this drops the use of
+kvm_toggle_cache() which checks if cache flushes or disabling of
+HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
+so a write to it cannot trigger a flush.  If the caches were already on
+we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
+present on systems with FEAT_S2FWB this should not occur, but in any
+case it would be a performance rather than correctness issue.
 
-But I think the fix is incomplete and makes things worse in the
-presence of downstream IRQ consumers. irq_domain_remove() makes *no*
-checks for active mappings, and this is documented in the comment block
-above the function. So it will remove the per-domain data associated
-with mapped IRQs as well as the domain itself, while those IRQs are
-active and can trigger at any time.
+Fixes: 81fbef164766 ("KVM: arm64: Wire up SCTLR2_ELx sysreg descriptors")
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Cc: stable@vger.kernel.org
+---
+ arch/arm64/kvm/sys_regs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-For irq-ls-extirq.c and irq-uniphier-aidet.c, I think the more
-reasonable fix is to disable unbinding by setting .suppress_bind_attrs
-to true in the driver structure. devm handling still makes sense for
-the reset of the probe function, for rollback on the failure paths; but
-the domain is created last and there's nothing else that can fail after
-that, so there's no need to ever remove it at probe time.
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index c7d91138a6d4..6bc0bccfcda4 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -3833,7 +3833,7 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	EL2_REG_VNCR(VMPIDR_EL2, reset_unknown, 0),
+ 	EL2_REG(SCTLR_EL2, access_rw, reset_val, SCTLR_EL2_RES1),
+ 	EL2_REG(ACTLR_EL2, access_rw, reset_val, 0),
+-	EL2_REG_FILTERED(SCTLR2_EL2, access_vm_reg, reset_val, 0,
++	EL2_REG_FILTERED(SCTLR2_EL2, access_rw, reset_val, 0,
+ 			 sctlr2_el2_visibility),
+ 	EL2_REG_VNCR(HCR_EL2, reset_hcr, 0),
+ 	EL2_REG(MDCR_EL2, access_mdcr, reset_mdcr, 0),
 
-For irq-ti-sci-intr.c, things are different because it's defined as
-tristate in Kconfig, so it can be unloaded. I would do something
-similar to what drivers/irqchip/irq-ts4800.c does in its remove
-function: iterate through the mappings and explicitly remove them,
-before calling irq_domain_remove().
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm master
+change-id: 20261127-kvm-arm64-sctlr2-read-6e515f611614
 
-That said, I think there are at least two other drivers that have
-similar/related problems:
- * drivers/irqchip/irq-ast2700-intc0.c has the same problem as this
-   series tries to fix: it calls irq_domain_create_hierarchy() but
-   there is no matching irq_domain_remove() for the unbind path.
- * drivers/irqchip/irq-stm32mp-exti.c does exactly what you did, and
-   therefore has the problem I described above (for active mappings).
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
+
 
