@@ -2,109 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5EF606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 22:21:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F2E606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 22:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZyQ8nvsP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqHYpPfR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fVr+0qm2;
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=ty7nB+FP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=bWcsdSS/FfaNEN5p2zErP2jYupmZRR734CPgVvGCr50=; b=ZyQ8nvsPg4yyBUStynwbqo5XF8
-	BcxgD0TeR2TwVrT8wbQqBoMGpqvWzfmZRD6I7TELwtNrSA6NdxkKhQ69jcU0H6OZXLjKs8kxDvbZC
-	H9xKUrYa97qOiSXh+zNqnzL8+fGq44n6wOybq7ibFbMENFqBqLNafVA/5OKunw4I3RItkHi4/YQQM
-	ur0IHKOWHfNMpAWTiR/Gos0jc5JhKgx3x3qFV72VY9IHFvUmzv5drdJ2qoWAueGG9X+DIYbv3qf6m
-	yfqeKQYyTRm/ylz/TK74vFle42tJ3ItkwvUdCwR6/lyGhT2dJ/+z0No1ToKBAy7dJNcF10h4EUKB/
-	v924Vq0A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=YfSWsiikFMiYQ3OA+O0K/y5dSSQA2XTuxUvoM62ZsVE=; b=fVr+0qm2l1gWGA
+	j0/bnCY33eS6iHDhVun2JhHpCVUakyEazdyy1UqS3L3nmtYxlaVPqCuQFkWrVtnAIHaDIkyx/ZBJF
+	QXR0Am6YGDSAX9NBGWpByAixMCVXErEuwndDiHn8ahH/Oex7DPx4V0QqFMIK/s+3wN1IJf8hq58pq
+	LgFlbl1sR6x6JDpgkLGgInjx0OxutVyfNjK9UtT8Bg0xMJB+6oxyIaMlAHZpYSXTH2kkNXIUoyxGI
+	6Rocw0DmeC5m1/DR0IDnvLdNHekpllbpQgJ7v9ag+JEMWo/wkrQBwT7wtI0S3ggGfOuKFU+f8jst6
+	IBOMAcEf/dTgq4qZGUFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQn7-00000001H9a-2Lut;
-	Sat, 28 Nov 2026 22:21:09 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXQVR-00000001E8X-2twA;
+	Sat, 28 Nov 2026 22:02:53 +0000
+Received: from qs-2001g-snip6-5.eps.apple.com ([2a01:b747:3006:201::44] helo=outbound.qs.icloud.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXQn5-00000001H9U-3aSW
+	id 1xXQVG-00000001Dzx-3VQY
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 22:21:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 57B184308A;
-	Sat, 28 Nov 2026 22:21:07 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795904467;
-	b=fyMQi23p1pgzEOkqKWPFFAO/tKoySsyDHTJ0qFxT0rowByvc84Gr0NSyWwka1sKrB0+1
-	 mdH31fmgpWS1D+7G6ZKdJMTUbnBXkluwHCT59SRcoi044ZQEJblkaeXwpYHlN+uuejiRy
-	 2tuhrh0INYbbYmz+FT+K9ehPFqiPnDtUNrLxCvgg6kkdGEwRp1UiHVlTMAZBJrHvwIsuE
-	 nPNcMfjZ60x1TR//xRtIJNkjHJwFLvCrWIY3haPdxj/UvMt8372SAnc2n4nSOjvQ4O5AC
-	 uKwrYnr2fyY8Z81P2Ciss2W28nCTAl1miirShHK7QTV0tebsNXB9rVCq9eAxEzfl6WQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795904467;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bWcsdSS/FfaNEN5p2zErP2jYupmZRR734CPgVvGCr50=;
-	b=LofOdYjdqY/cIPIyLzAqJeqrLPQ1nB/j0K7YpOR0Ni+70KPC//+s66F0gbVaiyWC+0gp
-	 QGoTjp7dBsK9sjLWA600nxa0ywRc6VxSLyeSlesh134qKeiFm5JqcKKsfnuuXf8qNVXKZ
-	 89tnF2ZW4WeaHrjhzNgBkBxwauUuehpTRlMp/zv0NJWkPefeCC6atFrXApYcDnmf8GVRe
-	 3hRtJlyLCV4ezLiN6pDPPUt9PXUdY270F9AkAgNdaWiSJqI+oVLcO/Cokiwe73GecOIIH
-	 C9JxQaiRcyXhkBSr9Y+ypQTRgrCrpb0B5kIqaBX06uul6DIiIeSZA25WO2eBVEgI7Tg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A0CCD1F0089B;
-	Sat, 28 Nov 2026 22:21:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904467;
-	bh=bWcsdSS/FfaNEN5p2zErP2jYupmZRR734CPgVvGCr50=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=AqHYpPfR9P1AI0pstxphGrM3/rcLzQLNT2vly6wiQMxHspaSaHEOWZqglASFg49Tn
-	 q/zCNdr0pQzVLYAhnCUz7Enkxi9OgihGP+pvr6lhktxVlccNItJ2TKuuWzk3PZFC5v
-	 TNwJzoCqcqcdwOZo4SG/XEBAwwDiAHXdeUU52ah4LMgwrzyQtEKe83CEN8pfwSdszk
-	 2bAzuIGL8uPmm4uPZTfBsg3Gq9vUzBRA2J+sTjKx74qLZwbrztvsPkVcDwzetZE7ha
-	 WOTIDWDWFEq9+OPPRmrROHwNABDoyn/LjRf3vR5ryIcSIXaOV0d9Eh6x16l766d/xQ
-	 6wH5fBAeu/l5g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2DE5B4E281;
-	Sat, 28 Nov 2026 22:21:06 +0000 (UTC)
-From: TAKANO Mitsuhiro via B4 Relay <devnull+takano32.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 22:21:06 +0000
-Subject: [PATCH] usb: gadget: aspeed_udc: validate pointers before
- dereferencing in ast_udc_ep_enable()
+	Sat, 28 Nov 2026 22:02:44 +0000
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 7B94F180029C;
+	Sat, 28 Nov 2026 22:02:36 +0000 (UTC)
+X-ICL-RepId: 01a2242e-7d8e-7ee1-8e3e-b600fbde1817
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903362; x=1827439362; bh=YfSWsiikFMiYQ3OA+O0K/y5dSSQA2XTuxUvoM62ZsVE=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=ty7nB+FPvGaT2yt3Ia7iozKuUWqgBIN3HPua8PM9xCT0gXShLkibL9J4FbOXtmx+IImzwZaqmiNgwu9jzmRO3jbcZ36k2BYu0qOizDY74jGnSEaX2TLVEhR372mhDPTtQfCEiZIDSKDjuj9rjFoOeskzMG0btjjbj+RfP3ikb1cPpeaxaArkhDRqplSGoVWni1x1iAbcl+4ZeZS2fzU+xjVYk5IwRtGIHvFSmgkT1I4YGiUAXT0qzW1XvsHkuK61JA1MnlB+n4lntecHgzQq7wL+a9KhIZI/dIuSpnBccZYi1nQJD74ZoAJ5i/LTRXAF1tOqitof2svIYPVvn1lZeQ==
+Received: from [127.0.0.1] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id D25071800287;
+	Sat, 28 Nov 2026 22:02:33 +0000 (UTC)
+From: Sofus Forstreuter <sofus.c@icloud.com>
+Date: Sat, 28 Nov 2026 23:02:22 +0100
+Subject: [PATCH v4 03/17] media: v4l2: Add Apple interchange pixel formats
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-b4-aspeed-udc-ep-enable-null-v1-1-26e41e0cd96b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANFTC2sC/yXMQQ7CIBAF0Ks0s3YSwQYbr2JcDPCrGIIExJg0v
- XuxLt/mLVRRAipdhoUKPqGGV+pQh4HcQ9IdHHw36aM2SumJ7chSM+C5ecfIjCQ2glOLkc9mBoz
- IacJIvcgFc/ju/fX2d232Cff+nbSuG7G2meeAAAAA
-X-Change-ID: 20261128-b4-aspeed-udc-ep-enable-null-76fee6aa38e4
-To: Neal Liu <neal_liu@aspeedtech.com>, Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-aspeed@lists.ozlabs.org, 
- linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795904465; l=2602;
- i=takano32@gmail.com; s=20261128; h=from:subject:message-id;
- bh=hcvHTQ6F2wMbzfbaW5W4RNDZ0gjobLsb675NENMCyVI=;
- b=iZhkV21Yfbx1j7MSGFdvPXTQLi07UpvoM8pSg3LLuRqgXMhIzxERGYTlj6fPzraKlhBB0Eoiz
- abXiQewEZwcCyt9xVmEZ2Ofavc3f0iTdr7GD6k88enkjJIhwCdcwu74
-X-Developer-Key: i=takano32@gmail.com; a=ed25519;
- pk=TRagOzwhUH617+mf3t6zOBDec87yxkHafrF76srBcI8=
-X-Endpoint-Received: by B4 Relay for takano32@gmail.com/20261128 with
- auth_id=1682
-X-Original-From: TAKANO Mitsuhiro <takano32@gmail.com>
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-avd-v4-3-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sofus Forstreuter <sofus.c@icloud.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfXyAMK7S6SuLYx
+ RnRh3LHGZuIhI0lv2vm9e+SsZZZbMPjWW2Dn9EZBehxdb1wYz8ZpGj7M9NocHez3WRwwcsGF4Js
+ 65MBfwTR7iUBbbaO2EkHdv0IYJaiRx7jdsUfIwycWOU4Jg7XYRhWpJtUmcHSQuxviKmxfxF6m4J
+ QfKiQP2k9Kvp7PnKs5NBST87zxVqJPJdHYWsjYcWN3wNHaiRMqliuNJ13lQQMi8PgXe4DuUgyUz
+ MzAZK/LIEiibqfX1ycX7A+TFmpvxWVLLDbntqlomovixWbe12j8Sk8h0GKKMGkL0XefJQLSSiyo
+ 4rliCLkG1SIl1hxuZ4zEClhi0v0u3A6WAGkLwm0iZwWnQEX/4gXmGWS+CFsznk=
+X-Authority-Info-Out: v=2.4 cv=cdFHPXDM c=1 sm=1 tr=0 ts=6b0b4f7f
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22 a=v3ZZPjhaAAAA:8
+ a=sP95FScnSs7eF5LNQV4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: OvKRIFb64D874cbS1HT99o-ddU18P5ui
+X-Proofpoint-GUID: OvKRIFb64D874cbS1HT99o-ddU18P5ui
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX04PakIDm61qW
+ yETw5N/mYihZBJV0gTnhuF/hF8qVRixQnhvf+0hj5r/vnZgyJDJr1AxfTT5PwltU/yprqkW2MZE
+ tD6fYaMK8rueYo1cKKeEQmOt4hna8Ok=
+X-JNJ: AAAAAAABaMIDciDDLm87cPGylTO4oVqU5s1ONiQEHzaR6+Czp+dZGgD3V+2TeNAXITw5la
+ IOTs3mwtFUjybSYjng4yw2JpZDFYqA2ZH2LzLABJwPVZnL4SsVVgLCnjtznhglyEesL/Cc
+ 6FC4Z8V1nho9kO3Fl1yDnYUaDiAbwqghLFG3N8lJaw/knnC43YrqXjxVGKEgnKghnNgqDv
+ 2x8tNFvZmDfNkXNbe+3Lm2XOgwul0YVYGtVeEWH7neLysJoBpUxivS1OQxq3Hgb7GHc/h/
+ XoNY+DIliehXuWjyb8ehzRWcEqj6ztUo0ADXIpdZUnX6F6VPt+FPfOOkxTuXgzSnbQTWKF
+ XYOpqd9T28MneBV3Ybe0WUAkntPIyOXCdRmo+TsObQccaMYGf1OAVsaie+dNyBd2FlWgAg
+ g9AMY44mWCrunHHGqmpSLWuCVXd4pEQ+J9wTxBWVXm2gSrlU4hcXFAoX/YThm1bJbJMqEw
+ JeJ0g+qDaXwR+IjQFkQcqFTb4wQvHiaaOlPNQvNFlai3Z9V+7Uj/aTkXY1jB9aoG2AUrh5
+ lqoGqkTEKBHgHjVDu5WPmRIIEZ+ocSPI6ELFTLAicVIscOOe8xHfo9ULcZdP5xT1Foxg4A
+ 3IV//VoR/YIttbf7Ng0NJyrZXT7QhmevJdiw2jn21qC1h1d9jCYRLBdSSAJHWQpMsSi9FE
+ RiUZg+AQynRwsX8/3x+KKJ92dZ9muSV3lESPIM07y8H0lrwdDUt0ShqhSxdE1/mjUbjnJL
+ 0lcFZMyBNU2Dhm67Z1F7Dsg5teVG+i4OwH7Oc7fRIfZ8FOnDo4BOmDgOm99BP7GWi30uNe
+ r0yU9wpR23IEVTafc160/jnwor8iMh0Xzy8Ku/Z/xuwlNBrzSaG5eJZb18oCymRatjRhah
+ zeICGi
+X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261128_140242_972513_11AA364B 
+X-CRM114-Status: GOOD (  10.38  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,86 +100,128 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: takano32@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+Apple Interchange is a compressed and tiled format modifier.
 
-In ast_udc_ep_enable(), desc and ep are dereferenced in local variable
-initializers (usb_endpoint_maxp(desc), ep->udc, and usb_endpoint_num(desc))
-before checking whether _ep or desc is NULL. In addition, the error path
-calls EP_DBG(ep, ...), which dereferences ep->udc and ep->ep.name when
-AST_EP_DEBUG is enabled.
+Its intended use is for sharing buffers between hardware blocks (GPU,
+display controller, video codecs) on Apple platforms.
 
-Check _ep and desc for NULL first, then derive ep, udc, maxpacket, and
-epnum. Since _ep is already verified non-NULL, the redundant !ep check
-after container_of() is also removed.
+Add it to the v4l2_format_info table to help with calculating sizes.
 
-Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Reviewed-by: Neal Gompa <neal@gompa.dev>
+Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
 ---
-Verification: compile-tested on x86_64 with CONFIG_COMPILE_TEST=y and
-CONFIG_USB_ASPEED_UDC=m (make W=1 drivers/usb/gadget/udc/aspeed_udc.o;
-0 warnings) and checked with scripts/checkpatch.pl --strict. Checked
-against linux-next (next-20261127) and lore.kernel.org for duplicates.
-Not runtime-tested on Aspeed hardware.
+ .../userspace-api/media/v4l/pixfmt-reserved.rst    | 30 ++++++++++++++++++++++
+ drivers/media/v4l2-core/v4l2-common.c              |  7 +++++
+ drivers/media/v4l2-core/v4l2-ioctl.c               |  6 +++++
+ include/uapi/linux/videodev2.h                     |  8 ++++++
+ 4 files changed, 51 insertions(+)
 
-The change and the changelog text were produced with an AI coding
-assistant (Gemini) working from the tree; I reviewed the diff and the
-reasoning, and I am responsible for the submission.
----
- drivers/usb/gadget/udc/aspeed_udc.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
-index 10214232c..38817d99c 100644
---- a/drivers/usb/gadget/udc/aspeed_udc.c
-+++ b/drivers/usb/gadget/udc/aspeed_udc.c
-@@ -341,16 +341,24 @@ static void ast_udc_stop_activity(struct ast_udc_dev *udc)
- static int ast_udc_ep_enable(struct usb_ep *_ep,
- 			     const struct usb_endpoint_descriptor *desc)
- {
--	u16 maxpacket = usb_endpoint_maxp(desc);
--	struct ast_udc_ep *ep = to_ast_ep(_ep);
--	struct ast_udc_dev *udc = ep->udc;
--	u8 epnum = usb_endpoint_num(desc);
-+	struct ast_udc_ep *ep;
-+	struct ast_udc_dev *udc;
- 	unsigned long flags;
- 	u32 ep_conf = 0;
-+	u16 maxpacket;
-+	u8 epnum;
- 	u8 dir_in;
- 	u8 type;
+diff --git a/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst b/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst
+index 1cf6c59f4bc4..54995ea35a0e 100644
+--- a/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst
++++ b/Documentation/userspace-api/media/v4l/pixfmt-reserved.rst
+@@ -283,6 +283,36 @@ please make a proposal on the linux-media mailing list.
+       - Compressed format used by Nuvoton NPCM video driver. This format is
+         defined in Remote Framebuffer Protocol (RFC 6143, chapter 7.7.4 Hextile
+         Encoding).
++    * .. _V4L2-PIX-FMT-APPLE-AX12:
++
++      - ``V4L2_PIX_FMT_APPLE_AX12``
++      - 'AX12'
++      - Apple Interchange NV12
++    * .. _V4L2-PIX-FMT-APPLE-AX16:
++
++      - ``V4L2_PIX_FMT_APPLE_AX16``
++      - 'AX16'
++      - Apple Interchange NV16
++    * .. _V4L2-PIX-FMT-APPLE-AX24:
++
++      - ``V4L2_PIX_FMT_APPLE_AX24``
++      - 'AX24'
++      - Apple Interchange NV24
++    * .. _V4L2-PIX-FMT-APPLE-AX03:
++
++      - ``V4L2_PIX_FMT_APPLE_AX03``
++      - 'AX03'
++      - Apple Interchange P030
++    * .. _V4L2-PIX-FMT-APPLE-AX23:
++
++      - ``V4L2_PIX_FMT_APPLE_AX23``
++      - 'AX23'
++      - Apple Interchange P230
++    * .. _V4L2-PIX-FMT-APPLE-AX43:
++
++      - ``V4L2_PIX_FMT_APPLE_AX43``
++      - 'AX43'
++      - Apple Interchange P430
+ .. raw:: latex
  
--	if (!_ep || !ep || !desc || desc->bDescriptorType != USB_DT_ENDPOINT ||
-+	if (!_ep || !desc)
-+		return -EINVAL;
+     \normalsize
+diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-core/v4l2-common.c
+index 43ef12d073a3..e57819a7fb40 100644
+--- a/drivers/media/v4l2-core/v4l2-common.c
++++ b/drivers/media/v4l2-core/v4l2-common.c
+@@ -336,6 +336,13 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
+ 		{ .format = V4L2_PIX_FMT_GREY,    .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 1, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+ 		{ .format = V4L2_PIX_FMT_Y12,     .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 1, .bpp = { 2, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
+ 
++		{ .format = V4L2_PIX_FMT_APPLE_AX12, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX16, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 1 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX24, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX03, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 4, 8, 0, 0 }, .bpp_div = { 3, 3, 1, 1 }, .hdiv = 2, .vdiv = 2 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX23, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 4, 8, 0, 0 }, .bpp_div = { 3, 3, 1, 1 }, .hdiv = 2, .vdiv = 1 },
++		{ .format = V4L2_PIX_FMT_APPLE_AX43, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 4, 8, 0, 0 }, .bpp_div = { 3, 3, 1, 1 }, .hdiv = 1, .vdiv = 1 },
 +
-+	ep = to_ast_ep(_ep);
-+	udc = ep->udc;
-+	maxpacket = usb_endpoint_maxp(desc);
-+	epnum = usb_endpoint_num(desc);
+ 		/* Tiled YUV formats */
+ 		{ .format = V4L2_PIX_FMT_NV12_4L4, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 1, 2, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 2, .vdiv = 2 },
+ 		{ .format = V4L2_PIX_FMT_NV15_4L4, .pixel_enc = V4L2_PIXEL_ENC_YUV, .mem_planes = 1, .comp_planes = 2, .bpp = { 5, 10, 0, 0 }, .bpp_div = { 4, 4, 1, 1 }, .hdiv = 2, .vdiv = 2,
+diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
+index f2655c5ea54c..bbf81a89e2c5 100644
+--- a/drivers/media/v4l2-core/v4l2-ioctl.c
++++ b/drivers/media/v4l2-core/v4l2-ioctl.c
+@@ -1561,6 +1561,12 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
+ 		case V4L2_PIX_FMT_PISP_COMP2_GBRG: descr = "PiSP 8b GBGB/RGRG mode2 compr"; break;
+ 		case V4L2_PIX_FMT_PISP_COMP2_BGGR: descr = "PiSP 8b BGBG/GRGR mode2 compr"; break;
+ 		case V4L2_PIX_FMT_PISP_COMP2_MONO: descr = "PiSP 8b monochrome mode2 compr"; break;
++		case V4L2_PIX_FMT_APPLE_AX12:	descr = "Apple Interchange NV12"; break;
++		case V4L2_PIX_FMT_APPLE_AX16:	descr = "Apple Interchange NV16"; break;
++		case V4L2_PIX_FMT_APPLE_AX24:	descr = "Apple Interchange NV24"; break;
++		case V4L2_PIX_FMT_APPLE_AX03:	descr = "Apple Interchange P030"; break;
++		case V4L2_PIX_FMT_APPLE_AX23:	descr = "Apple Interchange P230"; break;
++		case V4L2_PIX_FMT_APPLE_AX43:	descr = "Apple Interchange P430"; break;
+ 		default:
+ 			if (fmt->description[0])
+ 				return;
+diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
+index 5472e433ed06..f218f4fb26a4 100644
+--- a/include/uapi/linux/videodev2.h
++++ b/include/uapi/linux/videodev2.h
+@@ -842,6 +842,14 @@ struct v4l2_pix_format {
+ #define V4L2_PIX_FMT_PISP_COMP2_BGGR	v4l2_fourcc('P', 'C', '2', 'B') /* PiSP 8-bit mode 2 compressed BGGR bayer */
+ #define V4L2_PIX_FMT_PISP_COMP2_MONO	v4l2_fourcc('P', 'C', '2', 'M') /* PiSP 8-bit mode 2 compressed monochrome */
+ 
++/* Apple Interchange, compressed and tiled formats */
++#define V4L2_PIX_FMT_APPLE_AX12	v4l2_fourcc('A', 'X', '1', '2') /* Apple Interchange NV12 */
++#define V4L2_PIX_FMT_APPLE_AX16	v4l2_fourcc('A', 'X', '1', '6') /* Apple Interchange NV16 */
++#define V4L2_PIX_FMT_APPLE_AX24	v4l2_fourcc('A', 'X', '2', '4') /* Apple Interchange NV24 */
++#define V4L2_PIX_FMT_APPLE_AX03	v4l2_fourcc('A', 'X', '0', '3') /* Apple Interchange P030 */
++#define V4L2_PIX_FMT_APPLE_AX23	v4l2_fourcc('A', 'X', '2', '3') /* Apple Interchange P230 */
++#define V4L2_PIX_FMT_APPLE_AX43	v4l2_fourcc('A', 'X', '4', '3') /* Apple Interchange P430 */
 +
-+	if (desc->bDescriptorType != USB_DT_ENDPOINT ||
- 	    maxpacket == 0 || maxpacket > ep->ep.maxpacket) {
- 		EP_DBG(ep, "Failed, invalid EP enable param\n");
- 		return -EINVAL;
+ /* Renesas RZ/V2H CRU packed formats. 64-bit units with contiguous pixels */
+ #define V4L2_PIX_FMT_RAW_CRU10	v4l2_fourcc('C', 'R', '1', '0')
+ #define V4L2_PIX_FMT_RAW_CRU12	v4l2_fourcc('C', 'R', '1', '2')
 
----
-base-commit: f93eb7cfc4bfa5d46340f360873726e3e77f2365
-change-id: 20261128-b4-aspeed-udc-ep-enable-null-76fee6aa38e4
-
-Best regards,
---  
-TAKANO Mitsuhiro <takano32@gmail.com>
-
+-- 
+2.56.0
 
 
