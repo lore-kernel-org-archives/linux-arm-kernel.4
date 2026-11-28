@@ -2,114 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCADB606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 17:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BD5606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 17:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oxnftXKr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OgyiTpjK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xxq13nRt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFolrwnq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mvTIDJQ/3Q0lKf7roOlEc0yMxMUnQLZQ2cxdMB73PSw=; b=oxnftXKrGe8ABJ63/Yk5a437x6
-	RqG2XAS1LeFTMhegFLYEJlvl2A5kMcmiSlaaFCcH9P3n64GS9RpytwcT5w8Cd/WeuDhml/Upm/bLe
-	HIhVdD53P2Vh4HF0O2cWYk2jf6JFxfzkKfmTeKeN1enTEJQeatnMujLcWRc4stEKcNRmgV6HpklSH
-	DYDvtBSFWZE8iLH82jBilNKm8PCzyxHuHDq5WKxGAiONsvvGRQkAWS1H13Xr8BUckS8blHS5ABtTw
-	3ykrOUXNKZP+eehoWtYhv8uctDJapchslZk/dA6mWcgGzrwgkFftQpZkLfTYfKyUbMrmThCk1aZ1z
-	vCiMLJIQ==;
+	bh=qO9HsP4Omb9n01bpVc8c+WT40hoj6Ove/jdtFoAjw/w=; b=xxq13nRt517Qlm/N5alYJvuTLC
+	zeVprbRyD5IcDetn/lY8GCjqtO9oHpZHIeiUb3/um4LNfbkFVKqj3A16mdu3ni3ndfbsUnkPFQGAe
+	M0LMEASJ65mrwdcB+5CjknFk20Tz+CwMqw1EX0clXsEM0dSO1dx/6OvnyFwN9+Hc94bDsiucSCrZl
+	tSHatUNwxRX5Hl09X5fPI3AsEYbNH7qfARB4uTPsjmlaw1PAAe0KYg+Bm3jJ0if8fOuzQ/bjwskHj
+	jX5oGVmAeVpGgPOrj5APYha7hIdEOYIPPFAoe1qcRHvNZNwMHfUwQNyDi/edZfFw7gFvHjjY148Dn
+	8D6f7MQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXMDe-000000012iN-440b;
-	Sat, 28 Nov 2026 17:28:14 +0000
+	id 1xXMLF-000000013A5-3Rky;
+	Sat, 28 Nov 2026 17:36:05 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXMDd-000000012iD-40he
+	id 1xXMLD-0000000139o-3CnT
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 17:28:14 +0000
+	Sat, 28 Nov 2026 17:36:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 284CB41FC5;
-	Sat, 28 Nov 2026 17:28:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B52643971;
+	Sat, 28 Nov 2026 17:36:03 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795886893;
-	b=JX05bcSIkGAMYXzxhEyyllBEdvuqLRFLT9acKpmk/c+nCTdFDuHydhYe1aXCoikWStLi
-	 VjlQDVODjMzGIfQQ7B8y9Y9jrIvq2Tley4Aia5VQV4XZdA3xCFFVcjNer2wYT707rApDb
-	 Edia0Tf4KF/CXBBXuD8HFBehSdb822zkpUGIK6YUrslPuSDig8UHhVA9vL0qCOOsnDqv0
-	 F/yoFJJ9b6QLjbS0Vleklb7hlTkMWZxOlOEWVD0xBfszp33aR7G93EwtxqXdYyJtQ2ISS
-	 pLZkYzhRAg6rGA3AR1vZ95JhnysdrWDfT30wbnOTtsGhTvdRzm+x6Ar2NMuUi9ckIFA==
+	t=1795887363;
+	b=hbbf7HlMrtCOM3crGE+cmCP6WDs60/RnOFKmt/wMKPGy4lcGfmC7MmPWoMUQ6AgXCtj6
+	 3ES6iJF1Pu73ZKJTaMCd226rrOJ33PF4FbY1whCof6XX2XxmzgzUOP1sP8Zwb1sObKuGo
+	 UgBxFGANlunvbpnmd1RaBdLo083S5sJJn+ZG9ZwO3yrTUrFKq3kQDFEpXMSavRQX9mQ4I
+	 exOhYB9raMN3xXWj9cC0lCQ4211BUpOn+pD9Jh11xcDSENGLNHTP0kmW04/wPb+DJeg9e
+	 mOh8hPZ5V2UP/QpwZcsEu5tB2+dXXUL2JpWrecnBPI2wv6n6se9C2T2HokZaqCwAOJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795886893;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mvTIDJQ/3Q0lKf7roOlEc0yMxMUnQLZQ2cxdMB73PSw=;
-	b=IzEgP7XHiRyvvda5ccyzu5sdPmQ6yPzFPsIp7BO6K/8sL5NUoPJUDFgZ9vhXxOXL5Ymv
-	 w6iz0pKc0wh3jxZ16+CfMppjPZs+ikz9sOOC9bZttGFWMX6U4MOzx/003U1z/EgTyx0md
-	 Vbvxy6hBvRoppTQgahgyj8DU1R4xARV2mnukev2Q6L3HrDG2NNma3jc58DEoXN1qeJA7p
-	 t1j7a9wfi9H1r4Rbtl/sFHOBH/BB7NpcGENF6pZ1uVuqBNFHrSIf4l9sxgF1C7L1w/wGg
-	 DqnjNULZGwpWxKfgigOyAZi50H7/Fc2q6M03JIT/pcuWXphFjEjrQmo25cSmc+TvKBA==
+	c=relaxed/relaxed; t=1795887363;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qO9HsP4Omb9n01bpVc8c+WT40hoj6Ove/jdtFoAjw/w=;
+	b=shH/132yBlMlsTy9NTzFQ69DlGiPL6TNc5C8MlMNMo6o2RHCxOx8Q7AH771RIlGzvVAT
+	 +NvJjreC0BRNkch1i3tEqeowIn5meL18za/D6KT2Rx0DPNT4IeEs0sKpgv4NDAhSBEsUG
+	 kxObpbPYLaYl9059Drtu+R2O2U1OXWudYlaIwrokb5KR9L7MMtpvBgBDXF51d0smleR2g
+	 EiCynA5Bx8qciRilKJlUt7WuGXQG9aw4oNrkQJErJX4srnI75wjRBqJWms8DPWdGrtjtz
+	 UIRVJLMGtWNC7EA8yWhnJXRxElr758R0Hcrpv+9IIe0Sb3pcu2wZjfM3XSsZkUuU7sQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BDCC91F00897;
-	Sat, 28 Nov 2026 17:28:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0AE361F00924;
+	Sat, 28 Nov 2026 17:35:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795886893;
-	bh=mvTIDJQ/3Q0lKf7roOlEc0yMxMUnQLZQ2cxdMB73PSw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OgyiTpjKsFgH3VLCY8FfwwCovW8MJ4JASRsg2FP983wH4RSy0/Ruu8CDOD4R4gvgt
-	 T96R32JO62EC2lWgKIYelBOi3oHkZDdlsDEQeh69XDs+QLaMgM0PMxECSzSHEQel1F
-	 j8Wbe+jCipXcl4LV3OVymhn/zY0bGKJNaINB2EpTlnR5gBNLKrcrEAZfAzvpchj28Q
-	 VW7D6P6cS4zAiNCPCAEag3z1yT90l99fqiJJvMrHjBOn3KcSWHXVYHtGz+oOH860/U
-	 S7YfN8+ngQX250dEKC9P+FmPb79EVx6ZG4RLKlVcpc2DW8FBrXkaR4ZeMUIl9wIXwt
-	 J8z9+prgYfZVw==
+	s=k20260515; t=1795887363;
+	bh=qO9HsP4Omb9n01bpVc8c+WT40hoj6Ove/jdtFoAjw/w=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PFolrwnqcJC1fr6bvQ1zqdClXqqwZIMtHI3SDllmTAYlVaCbLKai1HdM0qYv4ZaYy
+	 Rl3GqIs/xIa4yWhRHAJZBrchcvA3+qqqyIOzSa59fByR/6wRRaO1mNSfPc9Y0WX/8n
+	 pzbvLLj09gNqOBJKJBS7P7YCdIQd7COWKIQC3XrD1S8JBxgl2WQfaeWnRhi2+Of+ya
+	 jyZ0+GAmhQxowLG/XlIBjxvfB1SchPY+PZm5IVk+cDK9zp1W+65tyBtF31JtDKZEHj
+	 vQyi9tOgu4o3Rce6a6UDb7gZZY825eW0yTMX+wmab/tvETRK95FQyevwcmuD/2vXEy
+	 CyGiKr9Cf6qzA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B1784E13D;
-	Sat, 28 Nov 2026 17:28:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 63FB94E173;
+	Sat, 28 Nov 2026 17:35:52 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:28:09 +0000
-Subject: [PATCH net-next v2] net: stmmac: dwmac-sun8i: Drop received MAC
- control frames
+Subject: [PATCH v2 0/2] media: cedrus: allocation failure and capture
+ payload fixes
+Date: Sat, 28 Nov 2026 17:35:51 +0000
+Message-Id: <20261128-b4-cedrus-generic-fixes-v2-0-af8472be660b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-sun8i-emac-ctl-frames-v2-1-fdfb23123c38@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwQ6CMBBEf4Xs2TVtMUg9+R+GQ1lXqKHFtIVgC
- P8uoFePk5k3MzNEDpYjXLIZAo822t6vQh0yoNb4htHeVw1KqEJKpTAOvrTIzhBS6vARjOOIsix
- I5CzyXGtY2Vfgh5323ht4Tuh5SlB9nTjUT6a01W7Z1sbUh/d+YZQ78Vsr/qyNEiWyFob0qaaSz
- tfGGdsdqXdQLcvyAfa5FK/WAAAA
-X-Change-ID: 20261122-sun8i-emac-ctl-frames-186c03e03399
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0Jm7RjagIIr72FYwHQKY4SaFoiGc
+ HcLxqXLl/lv3gKBvXCAS7KA51mCuCGCPiRAXT20jGIig071SSmVYZMhsfFTwJaH6BJaeXHAgvi
+ sSJvamhyi/fS8H6J8q74cpubONG7vtkUnYXT+vadnte1+lfJvZVaYoi1tnhZKU5E317av5XEk1
+ 0O1rusHDlibTtAAAAA=
+X-Change-ID: 20261114-b4-cedrus-generic-fixes-8ce71c2dafd5
+To: Maxime Ripard <mripard@kernel.org>, 
+ Paul Kocialkowski <paulk@sys-base.io>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- LABBE Corentin <clabbe.montjoie@gmail.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ Samuel Holland <samuel@sholland.org>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
  linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Arun Iyengar <aiyengar1990@gmail.com>
+ linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795886889; l=1808;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795887352; l=1257;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=Tg24+za4ID7UyLamOD5zPKEccZ2A2sTrNusAybm3U38=;
- b=tu+zcFWid5Ar1Bt5QKT37pI6OpxjxQEPNq78+eB6b+0zN0Udo4lyx86fEHBBVQjRUWOIS1l6r
- nR7Msp+l84kAMxyuFfn2wy7QvSNPK3zgNgMQfviYmMJkapfRV6QRZJZ
+ bh=dJGnmVJGpSJaB86690jlc2NnembJd/VR2+GSpaAGP1c=;
+ b=F6GLmg1EGyXRb9oUOc0xusNvvZCBujsLbLSA5KQe/uDZGRfNSoVrU5kZIhF25a4Xfag2E3IBk
+ Kw5yGqSEUQRDtGMbDWNykmFcCaUccclorEgBgMwj3YpAQonIJTqD0tt
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,57 +118,43 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Two cedrus fixes, found on an Orange Pi Zero2 (H616) and reproduced on
+media-committers next. Patch 2 concerns the private plane of Jernej
+Skrabec's 10-bit HEVC support.
 
-sun8i_dwmac_set_filter() sets CTL_FRM_FILTER to "receive all control
-frames", so every PAUSE frame reaches the stack and is counted in
-rx_dropped. Leave it at 0, "drop", as the Allwinner BSP does; the MAC
-still obeys PAUSE.
+Tested on H616 only: 17 x 64 MiB REQBUFS gives 12 buffers and no OOM
+kill (next: five processes killed); 10-bit H.265 bytesused 12441600
+(next: 15552000); v4l2-compliance 49/49; MPEG-2, H.264 and H.265
+bit-exact.
 
-Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Tested on an Orange Pi Zero2 (H616), net-next, MAC loopback, PAUSE
-(quanta 0xffff) sent to itself from a raw socket: the next frame waits
-32.6 ms with and without this patch; rx_dropped per 20 PAUSE 20 -> 0.
-ethtool -t Flow Control passes on both (the test sets promiscuous mode).
-Claude (AI) helped find the cause and write the patch; I reviewed and
-tested it.
+Developed with Claude (Anthropic) as a coding assistant, which wrote
+the code and the commit messages. I reviewed and tested them.
+
 ---
 Changes in v2:
-- Target net-next (Maxime).
-- Keep the EMAC_FRM_FLT_CTL define (Andrew).
-- Add the flow control test results (Maxime).
-- Link to v1: https://patch.msgid.link/20261126-sun8i-emac-ctl-frames-v1-1-e90ac94bc8c7@gmail.com
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 613199da57c1..aa1b62f84d07 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -728,7 +728,7 @@ static void sun8i_dwmac_set_filter(struct mac_device_info *hw,
- 	struct netdev_hw_addr *ha;
- 	int macaddrs = netdev_uc_count(dev) + netdev_mc_count(dev) + 1;
- 
--	v = EMAC_FRM_FLT_CTL;
-+	v = 0;
- 
- 	if (dev->flags & IFF_PROMISC) {
- 		v = EMAC_FRM_FLT_RXALL;
+- 1/2: commit message: only the IOMMU path is affected (Jernej).
+- 2/2: add Jernej's Reviewed-by.
+- Rebase on media-committers next.
+- Link to v1: https://patch.msgid.link/20261119-b4-cedrus-generic-fixes-v1-0-f9f50812c85b@gmail.com
 
 ---
-base-commit: ccb81d5e317b0ae2cc66ca1c628c0ca907928f94
-change-id: 20261122-sun8i-emac-ctl-frames-186c03e03399
+Arun Iyengar (2):
+      media: cedrus: fail buffer allocations that do not fit with -ENOMEM
+      media: cedrus: report only the picture as capture payload
+
+ drivers/staging/media/sunxi/cedrus/cedrus_video.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+---
+base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
+change-id: 20261114-b4-cedrus-generic-fixes-8ce71c2dafd5
 
 Best regards,
 --  
