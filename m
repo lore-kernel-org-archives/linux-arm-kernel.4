@@ -2,74 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5801D606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 17:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CD3606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 17:06:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nzFj+mAI;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WJSalcbm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Get05yrP;
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RLqWNvtL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3bYdss1ed8s9M0znVEnCKXW7uP24Gi2rVDF9qKwxSjc=; b=nzFj+mAIHo4w7m
-	23i8lKP2zb46JEmzy9R8BUFTYRZxVD9tc46pNuAx2xaKllIuDarTg6ycdy5mhY+E8L37yRsLrEcVQ
-	XGJ0EnmDHeWpUKOSxJdbqDzMO2KI4ojHAVgsr17P+jKvzRfBD8Geer1LWm/qqFLkq3RY8cOSqhx/D
-	gtMj6Mtq+l4U5oN3J4R0Ek9cMYM2aYEg7o4FogTyy519+ImIHzJkabIFDFdBsFC74uZLO/d4H6+mb
-	90edjFcWj6Avn5pler0H0G2j84I97j0zXQjyBHeUjyVXHbVKpu1KuTl8IvAOBCw2r8MpfFdgkU0Gv
-	SAOs92Kkuk1hCdeV25lA==;
+	List-Owner; bh=IL+abS4drh2AObDh33qBlAYz3+fsSFXOg4eQrW6BQ48=; b=Get05yrPsZcmS0
+	AenObc2lAvSV60ovzerxih8S8myiVGmi/XfYVKfIedw6CRuxkW0R7Ysr8pcpEyxz013R5+Z+HAsxm
+	TZSDw7EAZ0WrND6BmeTn3cnSEC3d1ecienUJQmwJKRFNuJub8jpJ2zUzF4BjqPm6tIYjReiZN+zsU
+	vpRytgiXSM8ipXpn0+p+HRKKpsWhi8w0tdLG1DSn002YfhH+4Xz3ST8hGnq5xokuyR8eCSmhRENyV
+	jfnB0yTiSxdYA1wPX+mo5cjkD2nWt84REhB+VOmungEeyZD/ZH9FUOx/74DaXVhrmhmQ8nJ1meM7G
+	Ug7N3GofEngBTbHA+ZCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXLrr-00000001088-2wnS;
-	Sat, 28 Nov 2026 17:05:43 +0000
+	id 1xXLss-000000010E4-0IDf;
+	Sat, 28 Nov 2026 17:06:46 +0000
 Received: from linux.microsoft.com ([13.77.154.182])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXLro-0000000107k-1Flz
+	id 1xXLsL-000000010BN-2C0o
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 17:05:41 +0000
+	Sat, 28 Nov 2026 17:06:17 +0000
 Received: from [192.168.1.10] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 3876420B7166;
-	Sat, 28 Nov 2026 09:05:30 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3876420B7166
+	by linux.microsoft.com (Postfix) with ESMTPSA id 9764120B7166;
+	Sat, 28 Nov 2026 09:06:03 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9764120B7166
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1795885532;
-	bh=3bYdss1ed8s9M0znVEnCKXW7uP24Gi2rVDF9qKwxSjc=;
+	s=default; t=1795885566;
+	bh=IL+abS4drh2AObDh33qBlAYz3+fsSFXOg4eQrW6BQ48=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WJSalcbmSk3eA5Cove7z2u1LFojqCxdYnyjycX8sUp7f/QOYlnZKxDsPewI1mPjlw
-	 jSYOifXHNNwJVVRWPlp1XIR3RthSovELv42l0AbZ7ymt4Ifk+RWM9PBZJzAYeNm/Md
-	 PI7qMqmBE8lxaaPY0JAevP/kFgGfqddkdhHxj0gQ=
-Message-ID: <d47482fa-f2bc-4ebb-97f6-fc305751d4da@linux.microsoft.com>
-Date: Sat, 28 Nov 2026 22:35:34 +0530
+	b=RLqWNvtLz6mS1BX6YDSCfNAV5whm+Ov7yv0NAWVmfzLA24y/hx/+V8RhbW/huLLM6
+	 OyYvqinv5K0glIcodmDC3nFkV76M1fDVnoM5GdxD0Sm9FOfubA2a0WvtztqKQxi1MV
+	 DfAcMj+n4w8JIJOjXF9ieNnxL5a4rGEiZwP2LYaI=
+Message-ID: <3a44999e-655b-409a-8806-cd434722ff45@linux.microsoft.com>
+Date: Sat, 28 Nov 2026 22:36:08 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] soc: xilinx: Fix event manager CPU hotplug state
- cleanup
-To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-Cc: tgopinath@linux.microsoft.com, ssengar@linux.microsoft.com,
- michal.simek@amd.com, rajan.vaja@xilinx.com, tejas.patel@xilinx.com,
- abhyuday.godhasara@xilinx.com, gregkh@linuxfoundation.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- tglx@linutronix.de
+Subject: Re: [PATCH 1/2] mailbox: zynqmp-ipi: Fix CPU hotplug state cleanup
+To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>,
+ "Pandey, Radhey Shyam" <radheys@amd.com>
+Cc: jassisinghbrar@gmail.com, michal.simek@amd.com, tanmay.shah@amd.com,
+ saeed.nowshadi@amd.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, ssengar@linux.microsoft.com,
+ tgopinath@linux.microsoft.com, tglx@linutronix.de
 References: <20261103062051.676519-1-ptsm@linux.microsoft.com>
- <20261103063515.679043-1-ptsm@linux.microsoft.com>
- <av1GyoUdnxMV_C2p@csail.mit.edu>
+ <15903ed0-d3bd-4cf9-a051-ec663411ae38@amd.com>
+ <av1DetqUhUGqdyu3@csail.mit.edu>
 Content-Language: en-US
 From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <av1GyoUdnxMV_C2p@csail.mit.edu>
+In-Reply-To: <av1DetqUhUGqdyu3@csail.mit.edu>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_090540_429641_ACFBE9A4 
-X-CRM114-Status: GOOD (  19.81  )
+X-CRM114-CacheID: sfid-20261128_090616_080998_D9C41F26 
+X-CRM114-Status: GOOD (  16.40  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,91 +81,72 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 
-Hi Srivatsa,
 
-On 18-11-2026 12:03, Srivatsa S. Bhat wrote:
-> On Mon, Nov 02, 2026 at 10:35:15PM -0800, Prasanna Kumar T S M wrote:
->> On driver removal, the event manager removes the CPUHP_AP_ONLINE_DYN
->> CPU hotplug state instead of the its actual state. This can leave the
->> event manager callbacks dangling. Use the actual CPU hotplug state
->> during driver removal.
->>
->> Hotplug registration failures are also ignored, allowing probe to
->> succeed without the callbacks needed to enable event interrupts on
->> CPUs brought online later.
->>
->> Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
->> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
->> ---
->>   drivers/soc/xilinx/xlnx_event_manager.c | 14 ++++++++++----
->>   1 file changed, 10 insertions(+), 4 deletions(-)
->>
->> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
->> index f733dc42b3b1..2d8bfeab4190 100644
->> --- a/drivers/soc/xilinx/xlnx_event_manager.c
->> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
->> @@ -24,6 +24,7 @@ static DEFINE_PER_CPU_READ_MOSTLY(int, dummy_cpu_number);
->>   
->>   static int virq_sgi;
->>   static int event_manager_availability = -EACCES;
->> +static enum cpuhp_state hp_state;
->>   
->>   /* SGI number used for Event management driver */
->>   #define XLNX_EVENT_SGI_NUM	(15)
->> @@ -625,8 +626,6 @@ static int xlnx_event_init_sgi(struct platform_device *pdev)
->>   
->>   static void xlnx_event_cleanup_sgi(struct platform_device *pdev)
->>   {
->> -	cpuhp_remove_state(CPUHP_AP_ONLINE_DYN);
->> -
->>   	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
->>   
->>   	irq_clear_status_flags(virq_sgi, IRQ_PER_CPU);
->> @@ -660,8 +659,13 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
->>   	}
->>   
->>   	/* Setup function for the CPU hot-plug cases */
->> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
->> -			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
->> +	hp_state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
->> +			"soc/event:starting", xlnx_event_cpuhp_start,
-> 
-> Let's change :starting to :online as per convention, as this is
-> associated with the ONLINE_DYN state.
-> 
-> Can we also edit the callback names for symmetry similar to the
-> suggestion for patch 1/2?
 
-I will incorporate these in v2.
+On 18-11-2026 11:49, Srivatsa S. Bhat wrote:
+> On Wed, Nov 04, 2026 at 11:23:33AM +0530, Pandey, Radhey Shyam wrote:
+>> On 11/3/2026 11:50 AM, Prasanna Kumar T S M wrote:
+>>> On driver removal, the CPUHP_AP_ONLINE_DYN CPU hotplug state is removed
+>>> instead of the its actual state. This can leave the mailbox driver
+>>> callbacks dangling. Use the actual CPU hotplug state during driver
+>>> removal.
+>>>
+>>> Hotplug registration failures are also ignored, allowing probe to
+>>> succeed without the callbacks needed to enable interrupts on CPUs
+>>> brought online later.
+>>>
+>>> Fixes: 6ffb1635341be ("mailbox: zynqmp: handle SGI for shared IPI")
+>>
+> [...]
+>>
+>>> +			  xlnx_mbox_cpuhp_down);
+>>> +	if (pdata->hp_state < 0) {
+>>> +		irq_clear_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
+>>> +		free_percpu_irq(pdata->virq_sgi, &per_cpu_pdata);
+>>> +		irq_dispose_mapping(pdata->virq_sgi);
+>>> +		return pdata->hp_state;
+>>
+>>   1. The new error path double-frees and then hits BUG().
+>> Please reconfirm.
+>>
+>> zynqmp_ipi_probe() sets pdata->irq_type before calling xlnx_mbox_init_sgi(),
+>> and its only error label runs
+>>    zynqmp_ipi_free_mboxes() → xlnx_mbox_cleanup_sgi() whenever irq_type ==
+>> IPI_IRQ_TYPE_SGI. So the new unwind runs, then the caller's unwind repeats
+>>    irq_clear_status_flags(), free_percpu_irq() and irq_dispose_mapping().
+> 
+> Good catch!
+> 
+>> Before any of that, cleanup calls cpuhp_remove_state(pdata->hp_state) with
+>> the negative errno still in the field, and _cpuhp_remove_state_cpuslocked()
+>> opens with BUG_ON(cpuhp_cb_check(state)), which rejects anything <=
+>> CPUHP_OFFLINE. A failed hotplug registration now panics instead of failing
+>> probe.
+>>
+> 
+> So, xlnx_mbox_init_sgi() should simply return an error upon CPU
+> hotplug registration failure and let the caller handle the cleanup;
+> and in xlnx_mbox_cleanup_sgi(), a check for pdata->hp_state > 0 should
+> be added like this:
+> 
+> if (pdata->hp_state > 0)
+> 	cpuhp_remove_state(pdata->hp_state);
+> 
+> I think that ought to fix both the issues pointed out above.
+
+Sure, I will incorporate these in v2.
 
 > 
->> +			xlnx_event_cpuhp_down);
->> +	if (hp_state < 0) {
->> +		xlnx_event_cleanup_sgi(pdev);
->> +		return hp_state;
->> +	}
->>   
->>   	ret = zynqmp_pm_register_sgi(sgi_num, 0);
->>   	if (ret) {
->> @@ -670,6 +674,7 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
->>   		else
->>   			dev_err(&pdev->dev, "SGI %d registration failed, err %d\n", sgi_num, ret);
->>   
->> +		cpuhp_remove_state(hp_state);
->>   		xlnx_event_cleanup_sgi(pdev);
->>   		return ret;
->>   	}
->> @@ -704,6 +709,7 @@ static void xlnx_event_manager_remove(struct platform_device *pdev)
->>   	if (ret)
->>   		dev_err(&pdev->dev, "SGI unregistration over TF-A failed with %d\n", ret);
->>   
->> +	cpuhp_remove_state(hp_state);
->>   	xlnx_event_cleanup_sgi(pdev);
->>   
->>   	event_manager_availability = -EACCES;
-> 
-> It looks like this patch 2/2 doesn't have the kind of bugs in the
-> cleanup path that affected patch 1/2, so that's good.
+>>
+>>> +	}
+>>>    	return ret;
+>>>    }
+>>>    static void xlnx_mbox_cleanup_sgi(struct zynqmp_ipi_pdata *pdata)
+>>>    {
+>>> -	cpuhp_remove_state(CPUHP_AP_ONLINE_DYN);
+>>> +	cpuhp_remove_state(pdata->hp_state);
+>>>    	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
+>>
 > 
 > Regards,
 > Srivatsa
