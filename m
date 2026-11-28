@@ -2,63 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E41A7606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 17:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5801D606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 17:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q6ZigNBT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xl5HzyC6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nzFj+mAI;
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=WJSalcbm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=q6ZigNBTxKCHouDi5txLSj02W9
-	sfrqeIj3IibPGCHnp/xMI3V+pl6ZnCuKcd+jKWotizMYicscQEQ38CQgihZ+8wJPqN1FxgGV/O6Bz
-	Y4YJLpqWBIUa0wGVzSqyzSz3rVHdxpKGzHaxOHcVJEJUvuaCWHkxtTYL38W+q0QS0FqlZvOEKKwU5
-	LRl1xAfn5UMPRwXWrrv7KlngYL/1vSmxgDKo2cl+vvpqzhjGYBqwxeuSq0kUri7oJdo5kBkESXBRw
-	ZtJWBOZTFAwwVm8pQJpReSQtKIKt7ST8FIl/Z1fF+rx2dYN51ZnHdjDA0SV9HAWFq/nRAuMR6TRr8
-	4fkm0prQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=3bYdss1ed8s9M0znVEnCKXW7uP24Gi2rVDF9qKwxSjc=; b=nzFj+mAIHo4w7m
+	23i8lKP2zb46JEmzy9R8BUFTYRZxVD9tc46pNuAx2xaKllIuDarTg6ycdy5mhY+E8L37yRsLrEcVQ
+	XGJ0EnmDHeWpUKOSxJdbqDzMO2KI4ojHAVgsr17P+jKvzRfBD8Geer1LWm/qqFLkq3RY8cOSqhx/D
+	gtMj6Mtq+l4U5oN3J4R0Ek9cMYM2aYEg7o4FogTyy519+ImIHzJkabIFDFdBsFC74uZLO/d4H6+mb
+	90edjFcWj6Avn5pler0H0G2j84I97j0zXQjyBHeUjyVXHbVKpu1KuTl8IvAOBCw2r8MpfFdgkU0Gv
+	SAOs92Kkuk1hCdeV25lA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXLq7-00000000zyu-1OEz;
-	Sat, 28 Nov 2026 17:03:55 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXLq5-00000000zyl-1YYs
+	id 1xXLrr-00000001088-2wnS;
+	Sat, 28 Nov 2026 17:05:43 +0000
+Received: from linux.microsoft.com ([13.77.154.182])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXLro-0000000107k-1Flz
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 17:03:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C213F43E63;
-	Sat, 28 Nov 2026 17:03:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607FE1F000C1;
-	Sat, 28 Nov 2026 17:03:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795885432;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xl5HzyC6gmwb6Mf75Cabe0g21lCLPTOMe/rqkLturVqbZZ5xbSrMsNevRLS3YITsO
-	 ojW245iyemzh3P0y6EoGoXWBQePb8LN4V7dYlYhgAO0PzxGtuq9kNtMnFVCL+1cO4d
-	 O9v1wU/dv5YY9bW6jaVOrd6an47QQ9dkoBomhH7s/epN0Aj76wjGO2KNeyAQ8Cidwe
-	 lkOzAfpmIUJw9lmnfBuNuaTr+JBVgwdXvc1MEsh9IQIOdY01VPZkGqTSmBsesnR3oP
-	 3G6aSwWppiKs8gn9Mq2KnJYSzFhv2YPmsqGhzj1btyOOq7SaYbx3ANGt78R45n/9gD
-	 y10NGbqnqnixA==
-From: netdev-bot+sinfo@kernel.org
-To: Yuwei Chen <2522445001@qq.com>
-Cc: netdev@vger.kernel.org, MD Danish Anwar <danishanwar@ti.com>,
- Roger Quadros <rogerq@kernel.org>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net] net: ti: icssg-prueth: fix device node leak in
- prueth_netdev_init()
-Date: Sat, 28 Nov 2026 17:03:51 +0000
-Message-ID: <179588543188.3294.18422662871369870293@kernel.org>
-In-Reply-To: <tencent_CC61965B59BD6B3C2A8B8259BDE2F6511205@qq.com>
-References: <tencent_CC61965B59BD6B3C2A8B8259BDE2F6511205@qq.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	Sat, 28 Nov 2026 17:05:41 +0000
+Received: from [192.168.1.10] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3876420B7166;
+	Sat, 28 Nov 2026 09:05:30 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3876420B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1795885532;
+	bh=3bYdss1ed8s9M0znVEnCKXW7uP24Gi2rVDF9qKwxSjc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WJSalcbmSk3eA5Cove7z2u1LFojqCxdYnyjycX8sUp7f/QOYlnZKxDsPewI1mPjlw
+	 jSYOifXHNNwJVVRWPlp1XIR3RthSovELv42l0AbZ7ymt4Ifk+RWM9PBZJzAYeNm/Md
+	 PI7qMqmBE8lxaaPY0JAevP/kFgGfqddkdhHxj0gQ=
+Message-ID: <d47482fa-f2bc-4ebb-97f6-fc305751d4da@linux.microsoft.com>
+Date: Sat, 28 Nov 2026 22:35:34 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] soc: xilinx: Fix event manager CPU hotplug state
+ cleanup
+To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+Cc: tgopinath@linux.microsoft.com, ssengar@linux.microsoft.com,
+ michal.simek@amd.com, rajan.vaja@xilinx.com, tejas.patel@xilinx.com,
+ abhyuday.godhasara@xilinx.com, gregkh@linuxfoundation.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ tglx@linutronix.de
+References: <20261103062051.676519-1-ptsm@linux.microsoft.com>
+ <20261103063515.679043-1-ptsm@linux.microsoft.com>
+ <av1GyoUdnxMV_C2p@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <av1GyoUdnxMV_C2p@csail.mit.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261128_090540_429641_ACFBE9A4 
+X-CRM114-Status: GOOD (  19.81  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,37 +81,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+Hi Srivatsa,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On 18-11-2026 12:03, Srivatsa S. Bhat wrote:
+> On Mon, Nov 02, 2026 at 10:35:15PM -0800, Prasanna Kumar T S M wrote:
+>> On driver removal, the event manager removes the CPUHP_AP_ONLINE_DYN
+>> CPU hotplug state instead of the its actual state. This can leave the
+>> event manager callbacks dangling. Use the actual CPU hotplug state
+>> during driver removal.
+>>
+>> Hotplug registration failures are also ignored, allowing probe to
+>> succeed without the callbacks needed to enable event interrupts on
+>> CPUs brought online later.
+>>
+>> Fixes: c7fdb2404f66 ("drivers: soc: xilinx: add xilinx event management driver")
+>> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+>> ---
+>>   drivers/soc/xilinx/xlnx_event_manager.c | 14 ++++++++++----
+>>   1 file changed, 10 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+>> index f733dc42b3b1..2d8bfeab4190 100644
+>> --- a/drivers/soc/xilinx/xlnx_event_manager.c
+>> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
+>> @@ -24,6 +24,7 @@ static DEFINE_PER_CPU_READ_MOSTLY(int, dummy_cpu_number);
+>>   
+>>   static int virq_sgi;
+>>   static int event_manager_availability = -EACCES;
+>> +static enum cpuhp_state hp_state;
+>>   
+>>   /* SGI number used for Event management driver */
+>>   #define XLNX_EVENT_SGI_NUM	(15)
+>> @@ -625,8 +626,6 @@ static int xlnx_event_init_sgi(struct platform_device *pdev)
+>>   
+>>   static void xlnx_event_cleanup_sgi(struct platform_device *pdev)
+>>   {
+>> -	cpuhp_remove_state(CPUHP_AP_ONLINE_DYN);
+>> -
+>>   	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
+>>   
+>>   	irq_clear_status_flags(virq_sgi, IRQ_PER_CPU);
+>> @@ -660,8 +659,13 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+>>   	}
+>>   
+>>   	/* Setup function for the CPU hot-plug cases */
+>> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "soc/event:starting",
+>> -			  xlnx_event_cpuhp_start, xlnx_event_cpuhp_down);
+>> +	hp_state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+>> +			"soc/event:starting", xlnx_event_cpuhp_start,
+> 
+> Let's change :starting to :online as per convention, as this is
+> associated with the ONLINE_DYN state.
+> 
+> Can we also edit the callback names for symmetry similar to the
+> suggestion for patch 1/2?
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+I will incorporate these in v2.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> 
+>> +			xlnx_event_cpuhp_down);
+>> +	if (hp_state < 0) {
+>> +		xlnx_event_cleanup_sgi(pdev);
+>> +		return hp_state;
+>> +	}
+>>   
+>>   	ret = zynqmp_pm_register_sgi(sgi_num, 0);
+>>   	if (ret) {
+>> @@ -670,6 +674,7 @@ static int xlnx_event_manager_probe(struct platform_device *pdev)
+>>   		else
+>>   			dev_err(&pdev->dev, "SGI %d registration failed, err %d\n", sgi_num, ret);
+>>   
+>> +		cpuhp_remove_state(hp_state);
+>>   		xlnx_event_cleanup_sgi(pdev);
+>>   		return ret;
+>>   	}
+>> @@ -704,6 +709,7 @@ static void xlnx_event_manager_remove(struct platform_device *pdev)
+>>   	if (ret)
+>>   		dev_err(&pdev->dev, "SGI unregistration over TF-A failed with %d\n", ret);
+>>   
+>> +	cpuhp_remove_state(hp_state);
+>>   	xlnx_event_cleanup_sgi(pdev);
+>>   
+>>   	event_manager_availability = -EACCES;
+> 
+> It looks like this patch 2/2 doesn't have the kind of bugs in the
+> cleanup path that affected patch 1/2, so that's good.
+> 
+> Regards,
+> Srivatsa
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
 
