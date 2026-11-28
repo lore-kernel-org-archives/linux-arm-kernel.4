@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44CE606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 20:18:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71534606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 28 Nov 2026 20:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gnkULNCo;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WVt965Gs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gcF9GUPk;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIGBrvzC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PDJ2ODlu7qz8vLMzUQQTIbFjvpAdtoMIfAo9B+P0yIE=; b=gnkULNCodmR3qs
-	XF1zx1Zry1gBRpcqgyzJ/oayi/KcVVfpTwvn+YacgkuIng6zUEgAMx4MM7dR7m9t+AF3EH2LksjAM
-	Q8n+syhB8L24NN5wL6zXJXGUI0hhu8KKJBvxB2AuUemPSAl+fArAaDjVZLJ3t64qhH6i1Ktl94Y79
-	Rk+VmTo3zpz0Y5h0qyS8uBwalL44WS3iWxN6OZ//J9MCiUvc4I6pnz4bfElk4gpWHdyqQ/AGJ7Eqx
-	DqY/5bN4UxSBv/xGbP+xttmCRATVOhFk4Ry5IFzlRX+mNFTmD9jXqW8+Y4ctha37cpwY5dCE5uK0t
-	YOL27zfzLYl3z30+iGNQ==;
+	List-Owner; bh=2FRxwKdYKM+GMvf4nDruwmWg1g4puns7abrvZANrHqY=; b=gcF9GUPkh6UvyG
+	ALcOaOdA5J6DdhALcd9KTSdMkMR3POrblEEASBScymgPnQjTM8C2kXlV2ah6XZm/mwEICjoEH2UlF
+	X/SrAqDpD+BzK0B32wkwJdKLqMH/1VmOJCJ5yyIggu9BQ+gFjsa5ZRvDUzBxAgid49ON3i9DkUtYe
+	n0YxyGfb4J/EKJE1s7uGyqV2lt8IRM8dw3MF70UIaYjY1beXlJey4m0PIMlhKvb5U8UMYbz1LxpxH
+	QdVELuqklREAotDIXyvhgsJwEiLDm8iPCN3QhUtB2uiUHzm0EDjubQxw5kGw65ZIh7VxAwgmbwA7a
+	B+w0cQ6OLVIE3ZyxkFzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXOsd-00000001ALQ-1oQT;
-	Sat, 28 Nov 2026 20:18:43 +0000
-Received: from mail-oo1-xc29.google.com ([2607:f8b0:4864:20::c29])
+	id 1xXOsn-00000001AMh-2L5I;
+	Sat, 28 Nov 2026 20:18:53 +0000
+Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXOsa-00000001AL4-3Hou
+	id 1xXOsi-00000001ALw-0IDW
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 28 Nov 2026 20:18:42 +0000
-Received: by mail-oo1-xc29.google.com with SMTP id 006d021491bc7-71ae5389c00so5727877eaf.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 12:18:39 -0800 (PST)
+	Sat, 28 Nov 2026 20:18:49 +0000
+Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-86288992de5so6653278a34.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 12:18:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795897119; x=1796501919; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1795897127; x=1796501927; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PDJ2ODlu7qz8vLMzUQQTIbFjvpAdtoMIfAo9B+P0yIE=;
-        b=WVt965GsCPSn+r9P5ni1ZDBalNIal7Ld0BF3b5/3FEUnrSHgb3GC+G4oqZhYupwS9g
-         Y0u9l2HQ4oeLhQe3m8HzNMF7nTttq7Or+zmiEzxxSXknIyc73l2T4zkDlXiUVZVtmcXC
-         0Bb3/k23Om1HM1KZVNjnb4CMK0Py4+QKzouWX22pxW/19BD69Wlbl9bCjry/EkJlm1ar
-         o41mhzaAvKJpfng1gy5giA0BSPvCBEsvT0wTs5zxNEtP5mEEYuCPJveTQrEGVNnu1vOj
-         VAxRX6qlrU/Mh2lXZ9nyy1LcfUILDYDsjdI2+5rdtJdklisR62Ybt5XmZ/cd4VgnH7F1
-         +YYg==
+        bh=2FRxwKdYKM+GMvf4nDruwmWg1g4puns7abrvZANrHqY=;
+        b=PIGBrvzCBIIuR69K+ru47foWAQOkAmBZK51ewDVNRzQbX9qKXmpt6T5Bs1KEX0SqdZ
+         PbVS9wDuU0xdH7n4QOoOeJyAZ9ahFwdS0b13DmM6MVSmkVYIR8KTevS5eL4nLdahWR++
+         +pwUvawxItum4HCtp5iZr18F6E4e1dNqRgpdMyg13hVZRrNO5G7bQxQ2xrnkZZRrrc87
+         ik2QrwwX72FshoDoysrJFZu6OifiUOzIiP+KwbQ8DRk3sOya6Fq4jjI4edlkbg12869p
+         vxDjiyz2snTAeZqyG0nCQlanz8RphqBANxfhlXxX1jPJIsOjz2gq/FoCupsjeTXzum2k
+         7SEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795897119; x=1796501919;
+        d=1e100.net; s=20260707; t=1795897127; x=1796501927;
         h=content-transfer-encoding:mime-version:content-type:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PDJ2ODlu7qz8vLMzUQQTIbFjvpAdtoMIfAo9B+P0yIE=;
-        b=JjY6Akq4g5V6cPzi6UCyl1Y3bGQgtkGQvBNbrRsvtu8jn9OLb6WWYx8n1BicyYfbqC
-         1AKd6DrYWJyqrX4C5XKE235VVtak4til3OW33qwbUh2iR86bTSwU7EtHGyUTNaZkPjtr
-         +K0PTWgLRSGqngewfbmLAg6AsvxPioPjHxxF8SQsZlZ2uLw8zZ5S7cvORmJLReap48dI
-         ObQ9dMaBN0BnEUOkOkpcHZsbqVqcbMUCOB4UDhp8JB3t0cqUNelai5nHe67CfjZRabHd
-         i6rXJ+stHCdrus+RORj5hKhH51haqmFJvnhSfEPEqgT8NBVlIcx5QvRJVj45NM457pSg
-         L3YQ==
-X-Forwarded-Encrypted: i=1; AL+hErEm6srIJFfL24cuW7Kh/Tfu23za5YfLj37EdFwzHIgKOagW91N7J84Sqzqznb37Q91ZoQMISiQ66OehWdx9xSO6@lists.infradead.org
-X-Gm-Message-State: APuU4Z8frbaTVYaGjbSpATVSxH66YOdkW6gkI6GPQjzR+GL1igsmflWH
-	Q5WpyB0G9a6T9BvYkg2ucO2x8ty1FSmewL+eb97T8T5jXKVY2azioMfPl2KMbNDf
-X-Gm-Gg: AZFdTZf7bysy5QTcJZps8dAmkk2aWXI1f7Ckfej7joHTXyzKGSldoD8KGuxDhQzcEdW
-	fm2/9fYbv63I19PeDLYqwphgyXZrlOoS490DEVJR32KMP/U1GrVC2CgGKNh+s/z98zr38Ap8Sy0
-	XWmpiOFw9bTB+CeDKW6/scBbfS/6BvOLyfgzEdbkhdJFpQQJS0Iwwav62dP7QSajhFjSjsoU0cP
-	AJRM9g8c/K9H33Cwj2A8CxPDPAnHbG3mBGOIoBvdq/jjXBeK0+g+4vQru5TBiiDlXOjxTkfcal6
-	KxGZ7bUss88r1J+1bx2klaY+rM02SG9tFuxTa+PnEPU0EYSD+4CjUXK/rbzRjv19cUKgBNOdhPv
-	yfUYdGIN8M1hz2fWB/rHcfBuFo56fnPU4TOFVX8WeuUcPno2SjhMoojpYZGaJk/tM4nMIJEAybu
-	TDsWPriZDMh4iX915+HgG4b5FfndTUY3wuParUUj8Qqso8tjmZftmevfW0g20zAIqzVBHQ9Y3e1
-	UheUPS0sQCQ501JTp7tyJud6sC48SQBZlfxj3otvkoF8nMc9AoxXBp653kuI28SQV+VDSv5Tkhi
-	Q/e5Iixb/l4EfYQarg6tu/Y7TiJ6/VHwaVrDPCrbSIE2fEDTpsfscPk6RLY8W7tZuByYpYcPnXi
-	lVkGJHw==
-X-Received: by 2002:a05:6820:f021:b0:71b:7f47:4ea5 with SMTP id 006d021491bc7-71b7f477464mr9878661eaf.83.1795897119246;
-        Sat, 28 Nov 2026 12:18:39 -0800 (PST)
+        bh=2FRxwKdYKM+GMvf4nDruwmWg1g4puns7abrvZANrHqY=;
+        b=Zzm7cg3yIC5g8qp5BiHDSH5Z4V6XWZEdxXp183NUbOX/B6m2ZGtN38epk7+lQBO6hm
+         hFtvDRqjrg1KRmXcl8LB4wwoQrM/luKPIjueL8vsBlYb9Yx0xRHcsmsH0SzijpY518oh
+         FomHyquLZ5D1/57TeHc6yLyWnjWfwpOJ55MPWBrFU8cSFmXHkyHHzZYDzuAT+h6jvYrR
+         KbCUEPkG1Tz40E4LYsmA0CC54Z+Uly/XpgvfjlD/CGIjSJBxmZ3+TJvv07ZNMaW6gDMU
+         llRGo0Z04Qff2L2jYg0xtbvTnTcCa3jgRE1vFfxd4hO7USU6OnNnU7xzQRQHiH1wFAKS
+         bdXg==
+X-Forwarded-Encrypted: i=1; AL+hErEmIU15XAJoTbvnvCmxzWIQ6l33bI//3erNDKch47JPe0VcLhBbPxdnTiWG2WJeWYt679bo6X2U3BHd9JTXUzb+@lists.infradead.org
+X-Gm-Message-State: APuU4Z/GqW1gzCFhsVUhLOFxc7oJxrSJi5YG2kSOT1VKv7GPFrgh9SPm
+	dDGKsQCmrivihPyKGIsiP50K+jyRwfP8VO53n6/NEAbdWE78RyHME2Opc8+RJMuZ
+X-Gm-Gg: AZFdTZfDjj8n5yzHm2qC+ZnJmP+gviYS9kUl9JFXdeUBVG5NN7CRV8Znzu5IZGdeWwt
+	Pzt9gDaj2+pfqVff0lCopxm94UpoR5hv2s8dlWhN+ZpwOLAdiqhqSl0xYB6Cbi1p7lC94h7M3T0
+	Ut1pkz1qGNNtEFCVguqmyCt5dFTee7lJDZcTpMc7K85c9TV2W0VfNAe3RKRlKrg1fAKUC7M5jua
+	wBEhoV2f2+hTGc6kUa2vN8SB79dVXFdNWGeSQNmQCQkjETDYMNQW0kZuHghmbIO8DaVDO/YMg3s
+	pcAR79vCqhL9u22/V3kNI48BwTruB+zwk9bLMkq+Kz9cN+JnTXsPadQ3YNv78DESbbedfjL+8Mb
+	0hf6bSHj6MjC51HXeIsnkYKDteWrCVonPjiKRVLSvrmfXvoYXlz+Gv3OtZ/Ar7N3+oaweuUq8lg
+	k9wPnG8eVr02rfEvZYpf186CBKLoN7e0uaPDPMUTiGz47o1DpuJg3j2iAwi8dC8fHas+x+rZK9u
+	IX5YxLMWyKMeh22hpOnVXQuVoG32IwqoLXk+2JsfC4MF8gi26QjN0jFeXYLwLosXdKAwUmcBGbO
+	nMj+5LEVMY7AY1U6FLDKnRDNikxHb20eu2Nfj0aWlBSb0WI3BD8nHB2icKdoS83JliR5/bme5sQ
+	t+p8GYLuGHVeTdP8OH6fkf0IPn/o=
+X-Received: by 2002:a05:6830:2587:b0:863:3a1a:91db with SMTP id 46e09a7af769-8633a1a9fffmr15373346a34.11.1795897127059;
+        Sat, 28 Nov 2026 12:18:47 -0800 (PST)
 Received: from AMD.home.internal (dhcp-9-244-8-156.gobrightspeed.net. [9.244.8.156])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dde05sm21011285a34.13.2026.11.28.12.18.36
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631670c44dsm19465810a34.0.2026.11.28.12.18.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 12:18:38 -0800 (PST)
+        Sat, 28 Nov 2026 12:18:46 -0800 (PST)
 From: Enzo Adriano <enzo.adriano.code@gmail.com>
-To: daniel@makrotopia.org
-Cc: andre.przywara@arm.com,
-	jernej.skrabec@gmail.com,
+To: andre.przywara@arm.com
+Cc: Norman Herms <dockseed@proton.me>,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
 	wens@kernel.org,
+	jernej.skrabec@gmail.com,
 	samuel@sholland.org,
 	Maxime Ripard <mripard@kernel.org>,
 	devicetree@vger.kernel.org,
@@ -95,22 +95,20 @@ Cc: andre.przywara@arm.com,
 	Alexander Sverdlin <alex@sverdlin.org>,
 	Jun Yan <jerrysteve1101@gmail.com>,
 	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v6 2/5] arm64: dts: allwinner: add A733 SoC description
-Date: Sat, 28 Nov 2026 15:18:35 -0500
-Message-ID: <20261128-a733-dt-v6-06-reply@gmail.com>
+	Cristian Filipescu <filipescu.cristian@gmail.com>
+Subject: Re: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
+Date: Sat, 28 Nov 2026 15:18:44 -0500
+Message-ID: <20261128-a733-dt-v6-07-reply@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <awrsYdpvQe15l8KX@makrotopia.org>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-2@gmail.com> <p3YaXlLJTguQBGnWyMpb1w@gmail.com> <9ab5f851-1b56-49ed-bfdd-46abdbdda1c0@arm.com> <20261127-a733-dt-v6-01-reply@gmail.com> <awrsYdpvQe15l8KX@makrotopia.org>
+In-Reply-To: <fcdd57ea-8f03-45ce-886e-f0efb6f23d3a@arm.com>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-3@gmail.com> <0a7f4a31-81ac-44ee-8cd2-7b5526af7442@arm.com> <IUp5Ow8SUNdgtour7we7BN_rry0fuoBNw-ucfXERukfbwTWvoWo5QjYLXAzxftTjGnsuhCCnwvxZ5fBpL6pFPL62oTr2hZddgE6XmrQ76o0=@proton.me> <fcdd57ea-8f03-45ce-886e-f0efb6f23d3a@arm.com>
 Content-Type: text/plain; charset="us-ascii"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_121840_830426_D13EBD05 
-X-CRM114-Status: UNSURE (   9.67  )
+X-CRM114-CacheID: sfid-20261128_121848_116995_506463AB 
+X-CRM114-Status: UNSURE (   9.69  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -131,23 +129,30 @@ X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Please keep it. The Xunlong Orange Pi 4 Pro has an eMMC module socket
-> on SMHC2. Alastair's posted board file does not enable it yet, but
-> the socket needs &mmc2 (8 bit, HS200 at 1.8 V, hardware reset), so
-> that board would be a user soon after yours.
+> Regardless I wouldn't want to leave it completely unbound, but
+> instead provide some limits. I guess for VDD2L, potentially the same
+> as VDD2H, it should be 0.87V - 1.12V, which seem to be limits Google
+> turns up for those LPDDR5 specified values.
 
-v7 keeps mmc2.
+v7 gives the A7S ELDO1 (VDD2L) a range of 0.87 V - 1.12 V.
 
-> While at it, the mmc2 pin group misses two signals the eMMC socket
-> uses: the data strobe on PC0 and the reset output on PC1, both
-> function 3 like the other MMC2 pins:
+Per Norman [1], Radxa's boot0 sets DCDC7 (VDD2H) to 1.12 V, above the
+1.10 V maximum v6 has for vcc-dram. v7 raises that maximum to 1.12 V.
+With either loader neither rail is then moved after training: on our
+chain DCDC7 is 1.08 V and ELDO1 reads 1.075 V, with Radxa's boot0
+DCDC7 is 1.12 V and ELDO1 reads 1.10 V.
 
-Agreed. The A733 User Manual v1.00, table 18-30 (Port C Multiplex
-Function) and PC_CFG0 (section 18.14.6.18) give SDC2-DS on PC0 and
-SDC2-RST on PC1, both at function 3. The A523 dtsi has the same pin
-group with both pins. v7 adds them.
+v7 also drops no-1-8-v from the A7S &mmc0, as you suggested on 5/5 [2].
 
-No board in this series enables mmc2, so this is not tested here.
+> I will adjust the DT for the A7A.
+
+The A7A board file travels in this series as 5/5. Should I make the
+change there for v7, or would you rather send the updated file?
+
+[1]
+https://lore.kernel.org/r/AzjLG4iAqXVYU5xs3jzLGCHNElMjyalfu_xCbgGLeyvgkAXIXMDFHCm4LUyEe1sq6C4gcLhjyje0myr_eNKHhYEmWpoAVHJF0YHgGW7cDVA=@proton.me
+[2]
+https://lore.kernel.org/r/5cde8317-61c0-4405-915f-44fcc3c54389@arm.com
 
 Enzo
 
