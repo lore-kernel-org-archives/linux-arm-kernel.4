@@ -2,119 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68A1606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:39:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5AD606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g/tJO1pR;
-	dkim=pass (2048-bit key, unprotected) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W2oNe5o2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GAQSGc+o;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv5rtR8y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=; b=g/tJO1pRq5ZOn6
-	4PL65R6GD3RA5O4PUdduzLWOtOF3u+gnL0LEe8d5g09GXc85zPK2l1xXfnmaXYv/g7jurFCkvZxL0
-	LHufqEdDlZiozBPcdPLgXYh7NdPRzS9AriZ49THK1uVWFkInAfIaDZv1y2gX5SV0Cv1tLO7PRcYZs
-	C4uDOY25SUfTD3DD0UlKwa384PFKNJ7QybyU9GNsTs8XcdR4+EBwx0VeTxzV5THJcq9skrMz3Vf1U
-	AGShrO4drpN+27HdwU4MvQg2Mye0LjOApYgdANTRn2ed7/Fg2EYg3e5ClZbhxQD1QPeN6oOV0Ncba
-	LnLSoFp1fiP13lE/bTAQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HmMbfuR8qZWXedkWYy1Xowkem0CWmaZ0iAND1W1coJ4=; b=GAQSGc+oglrueQgccoNiwZe5rV
+	4G42HWaTaMVezywSB+46MgLoe4QyA0++54urtffOvBGQ6xHL4M7NOH0YbPNh8LnoWmK9oRRYzZ+4f
+	5BTgsJm+mhTnZ2FUAoQoodGWSm2X4rRtzeZo8vIuYEiJmbWgAK8zsMdv9wV9JZAGsYZyT93QVruwJ
+	83L67QbM6M83YiSOkEHVZknnK5Zh/wyuqJdJ+DuixQWJM4JO0J0N1vTCk8CCAGoeA2RkguY8BN00C
+	FHBjtjd+FtJlLW6Lv46rnzfCBaaZZdgqm+DC3Fso8m2m0i5xdRsgddKySIQSRJoJRumRyCnOCKF3b
+	k4fet9Kw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdDV-00000001tNb-3Oge;
-	Sun, 29 Nov 2026 11:37:13 +0000
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	id 1xXdau-00000001vZW-3UKU;
+	Sun, 29 Nov 2026 12:01:24 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdDJ-00000001tIw-0AMN
+	id 1xXdat-00000001vZP-19yR
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 11:37:02 +0000
-Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so77724315e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:37:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952219; x=1796557019; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
-        b=W2oNe5o24eHEQag3hStbpCQrAbne1FczPjsIqr9M/ZXvU5oWL3fE7j+vOhGx2lwlm/
-         onVH2MuiqoP2t7BH3Z0R4FDk+iFoHfNo7RCi8uXuEiQp4kmVXtPdjRs1ukrwcXt0O+Pr
-         xrFTPdFG6torwoBzK1EarzXc+5ssLCQUi1/KH25JTbduEPGfQ3XABesA9KQF/w0c2tz3
-         WEyiEv1wGVrykkf3ZSYIIjw/2Mc+D5Cj1MwUfjnMMVz9b7awWmiSJNq2sHBSqsNiCLXJ
-         Bcne1Fj7HN5knIhGb85PGuzX+YLY+sAHdkpk374gRnJJXq7dY24cEcwLF4gqX47xmJEW
-         L4wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952219; x=1796557019;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
-        b=sGNNvawjQwvhn9K7vYcuephm/y5DEtXr1HWbkaVKy3zgeN7gZl9rUnoL+oKnOfqdP6
-         lWRYzRo54ZpvSzyQIc8cGMI8IUVf+gKHIgUH4MkVoAZBQ6TQ6bFL+74grR3Li88tlBad
-         CYWRJaBCzlR/SW+Xu8thnsJRMVejqpbdZ6bxvLYXhB6pgK5OepuTQ0ip+Qu1QpEOaRHn
-         G0VXQNNp9gEnUV8fs7K3EFCKe4o+e3A3kJ7e8ntIcCrVmIlYGfQDjSsjqM5VedLpW9TV
-         nW8m4bI6H+fyy5JSTwmh1HLKpXaHNLIayiq1K+G911Hzcv/47rLVBTii3ecpBjr8abCX
-         NDog==
-X-Gm-Message-State: APuU4Z+75p5ZbRBuoSQLk2O949931FD022NvUNla48xi2ZdUNOyKL4H0
-	RLgxCdRfNGt3LTHA82+YuhL8TI9ZZ9vGppFfGl394E1KKGhcT0GHxJOHnsPS2lohXG8=
-X-Gm-Gg: AZFdTZe1HfMqpiykCntEi5riHilFoYTQ9qNHyrs7GeEUCRJP40KURK65/6GO7YPNoQt
-	9Q25tDE/3Q+ueLAmRfBFmKFPIBJ/LfYKuLTfpSrRsWSUBTqDS8Nrsv6fVOpychNM1O+BS8w10cL
-	+96AQDFJfjOJlTmEvPs2ZuO+8wdDO4zNf9YK7qM8TRBrAEDSMSykciGPtiJFFLutMWKaxzMBsZF
-	KAKQp7BBPZghr6hVHnUrOxwcRkTTwsH9zIloXpROKbRKWCIjdvURKF9LHi7H1AYzVhgG16zbBqk
-	CiuuuM4wtk2Ej5zg3Gydsm3oiMBoLGu1Dy4zy3d/iaoVUON6xeZPzmIaMXNrr7IdVJL86WaL5aS
-	C+L2LyQiVKyHDrDs48mWUGX1XKsOEculLSp+J4JmfqJWzXCYI5ZPcz8RIpbPgoVQmeMng9YDlrw
-	xitQ/UpnTSw5btLIAo1ZUbdc4/ZBD+yvXVRawkBTa+ixpfahd0PJBg9VDoDF7ASrkDH9ylmEfWD
-	K6eAofzOh+FhHTKhAbR/xIyr7J1TCtqQJvXOWfWMVc2Osy23LnLNa1Vh4ia4T+QqohiWoYvozr9
-	tB3C41DYyWZ0sUjE3ovR5Wy3v0OAis+vKmZfumsl2LnIPDz0uNRcazso9M2Z34cI4BYiYhikl3U
-	owTHei87tu7jTjgOgqtRyuUFfaqzJtb/0vPhJpq3Hd0LHaSF1Tg==
-X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr599635895e9.34.1795952219141;
-        Sun, 29 Nov 2026 03:36:59 -0800 (PST)
-Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:36:58 -0800 (PST)
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:34 +0100
-Subject: [PATCH v4 01/14] dt-bindings: remoteproc: k3-dsp: Add the L2
- auxiliary and DRU regions
+	Sun, 29 Nov 2026 12:01:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B953C43591;
+	Sun, 29 Nov 2026 12:01:22 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795953682;
+	b=eAeapwHHxNdJSdlaes+G539wS6Far4VB7YoqIJwZcIk2Ym8NZqxjShnU2yNgxitc3Izt
+	 bh2pS4sFPFNN8Fvq8fwGP4wPYD+Y9sTbxTqNn0292T2X1LQELGvVIzv6kiNf3AoNNTSum
+	 zdJGF50DdDIRXriXI7PUPJTq5WakT6BeMpXeUl44mO2tXKzQeb+ZSDms+4r9aPKCfKB13
+	 Kv1itKu1+tIH+x9EVdtrhcPQRC9bdl2JhcR9XSPoss3fTYdYX63Vk9lEGLxo59CmEyVV2
+	 xVwPUWNf7nTtgKtj5TnqV81BrO0HhPqfMpT/U5oRZQBfdzDMUVwKJ3aYnK9pCrxv22g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795953682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HmMbfuR8qZWXedkWYy1Xowkem0CWmaZ0iAND1W1coJ4=;
+	b=pd5aNn/JnMYGZwavQj+OK/wggI+j1e23WdI+sQf+NHfYn9aP67UHBuHWZQwwLUrxh1P5
+	 B/aelO3vhd/BAdJVkDjMhJ8hD31g3r5WTKOFCeg7tOmTZKYaxnVRRbbxjG2015p8C+h6B
+	 urj4/h+VDSAER0sxDyk8ln7IUA4u27SGOgXkZTeyqT3+kiz0xKg6Nrq/3nx9L3lr4YV/A
+	 7O8Smca/fB9heWEABcrJK/qqIzJT2dt0q6n2qlox5pf1vQBOOyVpzgYe3q1LTvSE7NSyG
+	 B17ZAn9bp6aJCabzwuwEgM1xaRnxRr5SOGxw/QZvvwCUWUx4B9B1u0MJuXdcbq0BK9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B5F541F00897;
+	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795953682;
+	bh=HmMbfuR8qZWXedkWYy1Xowkem0CWmaZ0iAND1W1coJ4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Dv5rtR8y+7JWzjMbR8WtBhcYea5zjGEy8SYPT+jXzBBybXNhjMzAph9648cfq4FOQ
+	 J0J4CvNwnPTaFwzIzGe0DrqXVvW6jAsctSMWnUt80D64LgWIUldZm/s2DEHL8C3b79
+	 sqwyicVLTOq7SRfoAxN2ndOiXFW2zKd1cXZj9TzLgpjfHywAm3obB0vrz0Uz5ajfPF
+	 CiaHhKm0fVAde3nocbbTVV8FDnHGfVPrsfsCohsjmoq6jN/2pkBxlKo9MJkbtSE0JV
+	 YT+/XBfQsJoSS2hV4RNWhDwJpJ3na3EKO6eYA28XYtBHgoPX79PnSfbiPrJ6d2Jnia
+	 krVJfrjeNXByQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F70C4E450;
+	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 15:00:50 +0300
+Subject: [PATCH v6 1/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
+ pin mux
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-1-003b1e3365bf@tomeuvizoso.net>
-References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
-In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
-To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
- Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
- Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Markus Elfring <Markus.Elfring@web.de>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, 
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>
+Message-Id: <20261129-cs7542-syscon-v6-1-553dc4c01460@gmail.com>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+In-Reply-To: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
 Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
- linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_033701_099769_A6A0DBE2 
-X-CRM114-Status: GOOD (  10.35  )
-X-Spam-Score: -1.9 (-)
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953678; l=2245;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=olOwi3ogD3VBFxnp/upjChNi7umBmGpeu3uliBmjPVw=;
+ b=oHDMQmhXd9thOkdAYXqexPSsd6IfUPQDx9mfhIhozrVWG7PJdSSz/a8B8bbqARZ2TSL5tSLcc
+ uO95wctkS67CEyw2EYneQHGM7sfxewuKcxQi4YbKZi42sn+OVripiQU
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,60 +112,97 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Besides the existing L2 SRAM region, at least some C7x DSPs in K3 SoCs
-have an additional region called in the documentation "AUX L2 SRAM".
-This is just some more SRAM that is accessed separately.
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Also add the memory region for the control registers of the DRU (Data
-Routing Unit), which allow starting DMA transactions and polling for
-their completion.
+Describe the GPIO and UART mux functions of the pin controller inside
+the CS7542 global register block. The parent binding provides the
+complete example.
 
-The two entries are optional, so existing device trees still validate,
-and are allowed only for the ti,am62a-c7xv-dsp compatible, the C7x
-generation that has them.
-
-Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
+ .../bindings/pinctrl/cortina,cs7542-pinctrl.yaml   | 61 ++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
 
-v3:
-- Initial version
----
- Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-index 8b1ed384ef22..278b88b7f906 100644
---- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-+++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-@@ -122,11 +122,17 @@ allOf:
-     then:
-       properties:
-         reg:
-+          minItems: 1
-           items:
-             - description: Address and Size of the L2 SRAM internal memory region
-+            - description: Address and Size of the auxiliary L2 SRAM aperture
-+            - description: Address and Size of the DRU real-time register page
-         reg-names:
-+          minItems: 1
-           items:
-             - const: l2sram
-+            - const: l2aux
-+            - const: dru
- 
-   - $ref: /schemas/arm/keystone/ti,k3-sci-common.yaml#
- 
+diff --git a/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml
+new file mode 100644
+index 000000000..90bf0ce6b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 pin multiplexer
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The pin multiplexer is a child of the CS7542 global control syscon.
++  Five 32-bit registers select GPIO mode when a pin's bit is set, or the
++  peripheral signal when it is clear. Pin numbers match the five GPIO
++  banks, from gpio0 to gpio159. Initially only GPIO mode and the UART
++  signals on gpio72 through gpio77 are supported. Other peripheral
++  routes and electrical configuration are not described here.
++
++allOf:
++  - $ref: pinctrl.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-pinctrl
++
++patternProperties:
++  '-pins$':
++    type: object
++    $ref: pinmux-node.yaml#
++    additionalProperties: false
++
++    properties:
++      function:
++        enum: [gpio, uart]
++
++      pins:
++        items:
++          pattern: '^gpio([0-9]|[1-9][0-9]|1[0-5][0-9])$'
++        minItems: 1
++        maxItems: 160
++
++    required:
++      - function
++      - pins
++
++    allOf:
++      - if:
++          properties:
++            function:
++              const: uart
++        then:
++          properties:
++            pins:
++              items:
++                enum: [gpio72, gpio73, gpio74, gpio75, gpio76, gpio77]
++
++required:
++  - compatible
++
++additionalProperties: false
 
 -- 
-2.54.0
+2.53.0
+
 
 
