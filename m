@@ -2,91 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E1D606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:43:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9C6606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 13:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G0HabH36;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M6f361qD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZUSp8xCE;
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cs38PjfT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=; b=G0HabH36JLkqj7XX0E28wZRaGC
-	veNBWSIEvJv6bilIIlqz4XQeQe5g2dUglUOj3zdyI1NiidhRAumRJ0hxQwNGKc+nryOin3R5kP2E7
-	IBsQNyzEq7DihkA/vUprlmJTLSmAM12C2y1yFElm491hhabKWbf2dpQWYVJpMznOOBeUHhrWg3xSh
-	ozE2Y6WuwKrs+WCsrhCZFQ5K16KE9NL6FLrCyuUP2UWZE/J8LRyPU6+107ut0rjwolZ3hBZ1Q5beA
-	2zzkLv8T+6xK9LNrFrMAZfP+DlIA9QvoPnfM4EaTGWsjp3oisVA2qsJss0OFYXglDiAjkWAsQ2gEh
-	2KzKyLLA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=O90SDAjujySEWta2fpOrIIjtiqcHlwW+H3zC7B8gxpI=; b=ZUSp8xCEVs9ZiT
+	VEGXfRHI3zIWJe1fe4whiHa79uRv96cpXXY3d+f9JyBfnNRwUcfnOjn9VcLAdWMOMX9zPMuO+UUTt
+	8rOBmnRkWOmODcknkjoWeSz4ys2L/fvqEFkXkXDgkoC+fAzXnd1xcDv7816qaAVsSD7kEuu8D9ONU
+	8spWTjt9PONxAwi8Ye1m22jBfmsHh9AK5EjcTMj1KnkQ98mqovXY/iFKsTUwLlyrz/RaFpOcW5Oc3
+	UZ8T5l/4+QmFyv1mk4xbH/eub7oFUjPtYE9VaK+cY/kjpxnMvTSbJOB6wFC4/yXKnzGuNzazsTcpt
+	N+Ao0pm1aCqORHvHTgPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdDK-00000001tJY-2YtD;
-	Sun, 29 Nov 2026 11:37:02 +0000
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+	id 1xXdE6-00000001tkd-3DKk;
+	Sun, 29 Nov 2026 11:37:50 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdDG-00000001tIU-3ZKx
+	id 1xXdDj-00000001tXZ-37bS
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 11:37:01 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4a2f4ca0dcfso5425956f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:36:58 -0800 (PST)
+	Sun, 29 Nov 2026 11:37:29 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso85805075e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:37:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952217; x=1796557017; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
-        b=M6f361qDm0NHM42UNUoVN6ZFPhMTlRkVGSDXRLURTwl9JqyedpCuNfJaUAq4+Oc6On
-         sdi7mT8zpZRjwcIZYuX4u359q59fJM5vxeu6299UdNohrdV4yNf6SWDw6k2Z8sj0m90o
-         2DfFnfQgMO2/iw4MC0P8GgwuY6xx6idrFvThhLXf4vR6xOrNJPoqJ9hWr5+931KYKxBX
-         WxfHpQpYejRzDj7N/6AqM9s78xDwu1Hs8Yc27u/rQfDeONfYTboFvtcFvY9cmHtu+4WF
-         rUxqhu4JjsC8aMjBjwhvXqpDIoBsTyEHi90FNSNmEGFf/DBfnrGTqS+TKzdTvfWMPa8q
-         r5SA==
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952246; x=1796557046; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=O90SDAjujySEWta2fpOrIIjtiqcHlwW+H3zC7B8gxpI=;
+        b=cs38PjfTTppWLV6Q/nWW3PN2IfOtnyChuNBTk6cQx/DT/CKluFqpmzY9j5JgIKtgTT
+         hmCMKsh5YvBDpdrLnnegv8xJ+vmMZhdc2IQhee+pFCoGAD8R791Nw7xtm4LMBcbpNDnT
+         c40sSvKoG3vjTR9LZlyUBpt7abiOFW9FuLXPxpSlKabEtd3HCZZpCfksSyybOGAhMyWp
+         JTfZjZbTW1hBinZIYjVzn6NE74zm0MNcJ1B355qxRUEqfqDW4R5T9nQdwKWglI5VhGU2
+         H+OGkyTcqbuseTSyLqVrZY/t/Xv5vxoFhLSEbbR/T7uBi1XHhDLyXCTuxuAySpG9hNtD
+         OOhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952217; x=1796557017;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
-        b=GLtGRbXyasq0BinH0u9f37d7PZNqYfYN6j4mEN/iIe26jTItCPZm6ualYLLa3OM0RV
-         VDfpyIMyNtE+oqj6iH20mcKD+KGXWa9rOvp/b0IjDz0CrnLnJ72hmIGDAGhE1uK2Bm6v
-         LGmPTv5X/GwZ826qg/mD0PrfZuH+v0vTCy9vHjaNd6Dk/IbTSVTwFxwUaszTTSgDRtT4
-         /TqUcmYUpKb01a7ze8bQUSBRpFVkUOiKc3S2TL3SLm6tV09cZYVZu7XitI1hl0OAtDS6
-         lCYIj6hAQhNt8yuxTdQqMqCxpOaOOJ/SvSWACt0QVB4XyLcbwuZ7EQnM24KG1uMxo1Gj
-         7nAg==
-X-Gm-Message-State: APuU4Z+LH7nH7VG94ItaugwADx026WN2fmiqjqqaD7nN6rqQfpXqXXKd
-	BM0pzDEKsKzndtF5cy86olL9vvo7+3RrTOtPAdfeMB+HvMP6J/OjmDJT9bdIGRZcj00=
-X-Gm-Gg: AZFdTZfsp2K/osjAejVyfbyMKrz9KvYbxZ/t+ystPtVkgIbDo0dzRMT4yCebSeRJgcP
-	kQewAcq3PRD3jhBpoDE4p9/yqVoQHvPMjwtD4c1wI04CnT4K9PlXgx9cYyZfTLsesMozJEkyUal
-	rBHwqrClf4yizYDtdJL1evTmwXaGNNKYpcQ2GqYvzZBWVasiAAIYp4ZHiBVSyfEFHAxTPXLj4he
-	2xdHV8PZYKf6KU6ifT422fLYISclY6NK/2INOyK6PgXGuYX6KtwN4IyO5jtrCjHSFc12Gr3AqmN
-	HZC+RNKHReGoaLnv0cN8X1SuDfZ5eeWotefvBfm78Ru7BXIk1qdgc67+1iATZmUim/Kr9o0ofuU
-	ZrQwz2vhm8FBJZigGrCxo9bqROoD3QSn8MQsGQWcMVbGEYs2Exhu6VCGiVghAFc5uoZ/TMOprc0
-	16vD7XJCbkkPy2wvqlJ+XlD5zVY1nqxFhilLkWEP6IVC7Zgb008z9VF7CxEBS3XQUGz6Tm8eBKb
-	OdkabrbCVQoVW/LBVZEq+M+oiXjfOiBE2PRHfy6Hj6z44fLRK21NcwAZmGq0H67E0j/V0bP90vt
-	0sI6PIGSSIK9OaKpYXuHKMeUTpXvsKjwHuMYHL2b3LDQw5eOByYRSskLd0ucQRjD7IqPZEB76g4
-	96VHKAqQY+a1uRJ3/K3c7e6P7+JugWI9fUS7ylHPifm5c1KdUbQ==
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr599751225e9.31.1795952216666;
-        Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795952246; x=1796557046;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O90SDAjujySEWta2fpOrIIjtiqcHlwW+H3zC7B8gxpI=;
+        b=lS8E+3QDzWBk4LcXh88nQMb2MWcjs33VPkykOlqdIoopvoAHCAGUOvxDRfk6S9tljZ
+         kGkhduZ2WpfVOVIiFWCzNPR3z+1sLvFc5tHh0/TYuPxHP/K40ZFY/ldMsN/f9FeLWATq
+         OyYXPFRj6WfAwUt3DxOXLCPGaTYSLNMZCS1aNdFKfBsWm9XgKT9baixuXic+KjAR0Ti4
+         FykofqG3j7CQZXM1nyEeWBFMA5X1rVCsw+0IzSDUmqLN+aRxCEorfsYkv5N3L39td3Xa
+         2+va/YmoPuO3sBYOsaaDlHn3joQYrneFCnsu7Ih3syD2AhctAJkNDO1LXYnXXfFR1o6d
+         Cv5w==
+X-Gm-Message-State: APuU4Z8pkTKOeS9d2q2CLyAReP26Ry/OyRGeFCSgME9AwgB9llbbTGTL
+	QudCG+b3l2NaPA2Zfz6R620JlTESlFSn0I2nHOWk21q5EitpnITASoRrIC2kQjBp5k4=
+X-Gm-Gg: AZFdTZeyO66LzziWWWIgg6ecFMipD7bk4IuAUA6j/XgmqIuNsIU9KEjCX8OiAt82kgq
+	G28gngtpOD+B7cjRjYnHUVhNhh3ZF0QBKZXfgIlPfDjtS0TzDd9qS+AkmNOReYvWFrZjEwu6yxb
+	K0xyeq70wLUipocaYHzZcNVz+HQp9HcVDPcYAZv/DOwEjty5Q8Vvx8YzkEHuKQOt1s5CgwpynXS
+	kGXDyPCQdI+//RRpjto2mn27211iv9OLVkdZbvMMkGSOD55/g9xNeCqwjOeUcqyixz9nENOsC2G
+	0IA81zCK5v3zfkLzTiizqjGJVUaxW9Mp4OxN/PcjHNqVs2NA7BSrJGEUAU3lQ0o8ZEm4N1C04UO
+	tdQzUTMZIE3RgUgrO9z90vD5FAz3q4QD+N2FT6TonbFrlmwVgldBfv8uRMyn/PUgJWNfQJ2U9h5
+	KS7X7Tk0xpBcR0maja5OToIGxZDESFSRaqYzzVAU6pbrTmzOJO/chAlTV1fiL3QwB9vfBpuXgzU
+	RTgD5aXaYbqfzEbsmylqxZwNKLyxX8WCPRVQcH/pOCfky/1d4zsFVtEknBuwBK2Jlfdy8x+VIFs
+	guU658UEZOBBUEUPDvWMrDCCoRxQdesklFmKLuYsSNXCUin+bCNFZhC1IbQI+9nBR20jJFnm13c
+	vmLx/hfr9U2DBFoK61eWSvchVtiu0En7aWVbplr6FPTjzvIXKdQ==
+X-Received: by 2002:a05:600c:3b1a:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bb88820bfamr653132665e9.30.1795952245584;
+        Sun, 29 Nov 2026 03:37:25 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:25 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Subject: [PATCH v4 00/14] New DRM accel driver for Texas Instruments' C7x
- DSPs
-Date: Sun, 29 Nov 2026 12:35:33 +0100
-Message-Id: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 12:35:43 +0100
+Subject: [PATCH v4 10/14] accel/thames: Add IOCTL for memory
+ synchronization
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAUODGsC/22NwQ6CMAxAf4Xs7My6ji3z5H8YDxOq7AAzDBeV8
- O8ODmiCx9f2vY4sUu8pskMxsp6Sjz50GdSuYFXjuhtxX2dmUkgtAJAPjWspckQF0jhZW6hZPr7
- 3dPXPJXQ6Z258HEL/WroJ5ukmkYALbi1akRcWTXUcQkuP5N8hhn1HA5tDSf7KapVllskqpzVqE
- qX4L+Mqg5Dfz5hldBclnAMDpdnK0zR9AOcIP8QcAQAA
-X-Change-ID: 20260113-thames-334127a2d91d
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-thames-v4-10-003b1e3365bf@tomeuvizoso.net>
+References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
+In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
  Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
  Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
@@ -115,8 +112,8 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_033659_040397_74B43911 
-X-CRM114-Status: GOOD (  34.89  )
+X-CRM114-CacheID: sfid-20261129_033727_844694_1403812F 
+X-CRM114-Status: GOOD (  26.31  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -135,204 +132,227 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a new DRM accel driver that supports the C7x DSPs
-inside some Texas Instruments SoCs such as the J722S (the only SoC
-currently supported). These can be used as accelerators for various
-workloads, including machine learning inference.
+These DSP cores have their own access to the memory bus, and it isn't
+cache coherent with the CPUs. Contiguous buffers are mapped
+write-combined and need no cache maintenance; the others are cached.
 
-This driver attaches to the DSPs through remoteproc and talks to the
-firmware running on them through shared memory and a mailbox. The
-firmware is the accelerator's command processor: the driver pushes Jobs
-onto a per-core Ring in shared memory and rings a mailbox doorbell; the
-firmware runs each Job's Kernel in the DSP's user mode on the client's
-own page table, writes the Job's sequence number when the Job is done
-and rings back.
+Add IOCTLs so userspace can mark when the caches of a page-backed buffer
+need to be flushed, and wait for every Job still using a buffer, readers
+included, before the CPU accesses it. A wait that fails returns before
+any cache maintenance.
 
-The kernel driver itself allocates buffers, manages contexts and submits
-jobs to the DSP firmware. It also populates the per-client page tables
-with io-pgtable-arm.
-
-No carveout holds buffers any more: every buffer is the kernel driver's
-and mapped through the DSP's MMU in the client's own page table, which
-answers Andrew F. Davis's question on v2. The one reserved region the
-driver uses is the first 256 KiB of the IPC pool, where the handshake,
-the Ring, the Context table and the Jobs' transfer tables live. A buffer
-that a DMA transfer names must be physically contiguous, since the DRU
-does not go through the MMU; the client asks for that at creation. Such
-a buffer is coherent memory the CPU maps write-combined, as Ethos-U and
-vc4 do, from the default CMA pool, which a model's largest buffer can
-exceed.
-
-If there is more than one C7x DSP core, the driver will load balance
-jobs between them with drm-gpu-scheduler.
-
-The firmware isolates clients by using its MMU to protect their memory
-and by running their kernels at a lower privilege level.
-
-Besides executing user-generated DSP kernels, the firmware can also
-execute DMA transfers at the request of userspace. These don't go via
-the MMU, so are validated by the kernel driver.
-
-The source code for the firmware running on the DSP is available at:
-https://gitlab.freedesktop.org/tomeu/thames-firmware/ mostly under the MIT
-license. The ABI with the firmware is defined in a shared header with
-versioning. This series was tested with the firmware at its tag
-thames-v4.
-
-Known limitations of this version:
-
-- Runtime power management is not implemented (system suspend and
-  resume are).
-- The J722S does not resume from s2idle with TI's shipped
-  system-controller firmware, on the EVM or on the BeagleY-AI, with or
-  without this driver loaded. The driver's suspend and resume callbacks
-  ran on the BeagleY-AI as the freeze and thaw of a hibernation attempt,
-  also with Jobs in flight, but never across a real suspend.
-- The submit IOCTL waits on no sync object, which a Vulkan driver will
-  need.
-- The 4D block move is the only DMA transfer type accepted.
-- One firmware image serves both cores; a core found running another
-  firmware stays offline after the handshake's five seconds, until
-  remoteproc stops and starts it.
-- The DRU channel stride is stated for the J722S instead of queried.
-- The J722S is the only SoC this version runs on.
-
-Two additions were needed in the device tree bindings:
-
-- a second mailbox doorbell, since remoteproc's own serves rpmsg and
-  this firmware rings the Ring's; and
-- reg entries for the AUX SRAM and the DMA engine's registers, which
-  the driver maps into every client's page table.
-
-Everything else is done in userspace, as a Gallium driver (also called
-thames) that is part of the Mesa3D project: https://docs.mesa3d.org/teflon.html
-
-Userspace portion of the driver: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/39298
+Initially based on the same IOCTLs from the Etnaviv driver.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+
 ---
-Changes in v4:
-- The firmware requests its own timer from the system controller; the
-  timers' power domains are gone from the bindings, the device tree and
-  the driver
-- A core is attached whenever remoteproc starts it; the probe no longer
-  boots cores or defers while remoteproc's auto-boot is pending
-- The platform device is created only with an available C7x node
-- The capability query carries the kernel driver's own limits and the
-  hardware ID
-- Contiguous buffers come from the GEM DMA helper, coherent and
-  write-combined
-- Client buffers are no longer 2 MiB aligned and are mapped in 4 KiB
-  pages only (Christian König)
-- A buffer unbound while Jobs of its Context may run is kept until they
-  end
-- A transfer's destination is bounded by the counts the DRU walks
-- After a reset the firmware empties the Ring; the kernel no longer
-  moves its head
-- The uAPI comments state each errno
-- The driver depends on 4 KiB host pages
-- List the two sub-mailboxes as items (Krzysztof Kozlowski)
-- Smaller changes are listed in each patch
-- Link to v3: https://patch.msgid.link/20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net
 
-Changes in v3:
-- Shared-memory ring and mailbox doorbell replace rpmsg
-- The kernel driver writes the client page tables
-- Buffers are bound at userspace-chosen DSP addresses
-- Kernels run in the DSP's user mode; faults reported per job
-- DRU transfers submitted by userspace, checked and translated by the kernel driver
-- System suspend and resume
-- Versioned firmware ABI; hardware ID reported and checked against the SoC
-- Firmware rewritten bare-metal, MIT
-- Link to v2: https://lore.kernel.org/r/20260114-thames-v2-0-e94a6636e050@tomeuvizoso.net
+v4:
+- No cache maintenance for contiguous buffers, which are write-combined.
+- A wait that fails returns before any cache maintenance.
 
-Changes in v2:
+v2:
 - Add thames_accel.h UAPI header (Robert Nelson).
-- Link to v1: https://lore.kernel.org/r/20260113-thames-v1-0-99390026937c@tomeuvizoso.net
-
-To: Bjorn Andersson <andersson@kernel.org>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Suman Anna <s-anna@ti.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-To: Oded Gabbay <ogabbay@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Kees Cook <kees@kernel.org>
-To: "Gustavo A. R. Silva" <gustavoars@kernel.org>
-To: Sumit Semwal <sumit.semwal@linaro.org>
-To: Christian König <christian.koenig@amd.com>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-To: Nishanth Menon <nm@ti.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-To: Tero Kristo <kristo@kernel.org>
-To: Philipp Stanner <phasta@kernel.org>
-Cc: linux-remoteproc@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-hardening@vger.kernel.org
-Cc: linux-media@vger.kernel.org
-Cc: linaro-mm-sig@lists.linaro.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-
 ---
-Tomeu Vizoso (14):
-      dt-bindings: remoteproc: k3-dsp: Add the L2 auxiliary and DRU regions
-      dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
-      accel/thames: Add header with IPC definitions
-      accel/thames: Add driver for the C7x DSPs in TI SoCs
-      accel/thames: Create a context per client on device open
-      accel/thames: Add IOCTLs for BO creation and mapping
-      accel/thames: Add support for submitting DMA operations
-      accel/thames: Add IOCTLs for job creation and submission
-      accel/thames: Recover from faults and timeouts
-      accel/thames: Add IOCTL for memory synchronization
-      accel/thames: Install memory mappings populated and dirty
-      Documentation: accel/thames: Add initial docs
-      arm64: dts: ti: k3-j722s: Add the AUX L2 SRAM and DRU regions
-      arm64: dts: ti: k3-j722s: Add second submailbox to the C7x cores
+ drivers/accel/thames/thames_drv.c |  3 ++
+ drivers/accel/thames/thames_gem.c | 62 +++++++++++++++++++++++++++++++++++++++
+ drivers/accel/thames/thames_gem.h |  4 +++
+ include/uapi/drm/thames_accel.h   | 60 +++++++++++++++++++++++++++++++++++++
+ 4 files changed, 129 insertions(+)
 
- Documentation/accel/index.rst                      |    1 +
- Documentation/accel/thames/index.rst               |   54 +
- .../bindings/remoteproc/ti,k3-dsp-rproc.yaml       |   18 +-
- MAINTAINERS                                        |    9 +
- arch/arm64/boot/dts/ti/k3-j722s-main.dtsi          |   16 +-
- .../boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi      |   16 +-
- arch/arm64/boot/dts/ti/k3-j722s.dtsi               |    4 +
- drivers/accel/Kconfig                              |    1 +
- drivers/accel/Makefile                             |    3 +-
- drivers/accel/thames/Kconfig                       |   32 +
- drivers/accel/thames/Makefile                      |   12 +
- drivers/accel/thames/thames_abi.h                  |  242 ++++
- drivers/accel/thames/thames_core.c                 |  808 ++++++++++++
- drivers/accel/thames/thames_core.h                 |  120 ++
- drivers/accel/thames/thames_device.h               |  112 ++
- drivers/accel/thames/thames_drv.c                  |  588 +++++++++
- drivers/accel/thames/thames_drv.h                  |   83 ++
- drivers/accel/thames/thames_gem.c                  | 1080 ++++++++++++++++
- drivers/accel/thames/thames_gem.h                  |   74 ++
- drivers/accel/thames/thames_job.c                  | 1333 ++++++++++++++++++++
- drivers/accel/thames/thames_job.h                  |   86 ++
- drivers/accel/thames/thames_trace.h                |   77 ++
- drivers/accel/thames/thames_transfers.c            |  401 ++++++
- drivers/accel/thames/thames_transfers.h            |   52 +
- include/uapi/drm/thames_accel.h                    |  820 ++++++++++++
- 25 files changed, 6031 insertions(+), 11 deletions(-)
----
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
-change-id: 20260113-thames-334127a2d91d
+diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
+index a51938ed492d..1b34e1269f19 100644
+--- a/drivers/accel/thames/thames_drv.c
++++ b/drivers/accel/thames/thames_drv.c
+@@ -253,6 +253,7 @@ static int thames_ioctl_##func##_entered(struct drm_device *dev, void *data,	\
+ 
+ THAMES_IOCTL_ENTERED(bo_create)
+ THAMES_IOCTL_ENTERED(bo_mmap_offset)
++THAMES_IOCTL_ENTERED(bo_fini)
+ THAMES_IOCTL_ENTERED(dev_query)
+ THAMES_IOCTL_ENTERED(job_create)
+ THAMES_IOCTL_ENTERED(job_submit)
+@@ -263,6 +264,8 @@ static const struct drm_ioctl_desc thames_drm_driver_ioctls[] = {
+ #define THAMES_IOCTL(n, func) DRM_IOCTL_DEF_DRV(THAMES_##n, thames_ioctl_##func, 0)
+ 	THAMES_IOCTL(BO_CREATE, bo_create_entered),
+ 	THAMES_IOCTL(BO_MMAP_OFFSET, bo_mmap_offset_entered),
++	THAMES_IOCTL(BO_PREP, bo_prep),
++	THAMES_IOCTL(BO_FINI, bo_fini_entered),
+ 	THAMES_IOCTL(DEV_QUERY, dev_query_entered),
+ 	THAMES_IOCTL(JOB_CREATE, job_create_entered),
+ 	THAMES_IOCTL(JOB_SUBMIT, job_submit_entered),
+diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/thames_gem.c
+index fd1ee8429e0c..3c2846bb5297 100644
+--- a/drivers/accel/thames/thames_gem.c
++++ b/drivers/accel/thames/thames_gem.c
+@@ -972,3 +972,65 @@ int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_
+ 	return 0;
+ }
+ 
++int thames_ioctl_bo_prep(struct drm_device *ddev, void *data, struct drm_file *file)
++{
++	struct drm_thames_bo_prep *args = data;
++	struct thames_gem_object *bo;
++	struct drm_gem_object *gem_obj;
++	unsigned long timeout = drm_timeout_abs_to_jiffies(args->timeout_ns);
++	long ret = 0;
++
++	if (args->reserved != 0)
++		return -EINVAL;
++
++	gem_obj = drm_gem_object_lookup(file, args->handle);
++	if (!gem_obj)
++		return -ENOENT;
++
++	ret = dma_resv_wait_timeout(gem_obj->resv, DMA_RESV_USAGE_READ, true, timeout);
++	if (ret == 0)
++		ret = timeout ? -ETIMEDOUT : -EBUSY;
++	else if (ret > 0)
++		ret = 0;
++	if (ret)
++		goto out_put;
++
++	bo = to_thames_bo(gem_obj);
++	if (!(bo->flags & DRM_THAMES_BO_CONTIGUOUS))
++		dma_sync_sgtable_for_cpu(ddev->dev, bo->shmem.sgt, DMA_BIDIRECTIONAL);
++	/* Order the cache maintenance before the CPU reads. */
++	mb();
++
++out_put:
++	drm_gem_object_put(gem_obj);
++
++	return ret;
++}
++
++int thames_ioctl_bo_fini(struct drm_device *ddev, void *data, struct drm_file *file)
++{
++	struct drm_thames_bo_fini *args = data;
++	struct thames_gem_object *bo;
++	struct drm_gem_object *gem_obj;
++
++	if (args->reserved != 0)
++		return -EINVAL;
++
++	gem_obj = drm_gem_object_lookup(file, args->handle);
++	if (!gem_obj)
++		return -ENOENT;
++
++	bo = to_thames_bo(gem_obj);
++	if (!(bo->flags & DRM_THAMES_BO_CONTIGUOUS))
++		dma_sync_sgtable_for_device(ddev->dev, bo->shmem.sgt, DMA_BIDIRECTIONAL);
++
++	/*
++	 * Order the cache maintenance before a later submit hands the buffer to
++	 * the DSP.
++	 */
++	mb();
++
++	drm_gem_object_put(gem_obj);
++
++	return 0;
++}
+diff --git a/drivers/accel/thames/thames_gem.h b/drivers/accel/thames/thames_gem.h
+index eb58193644e5..18b170820944 100644
+--- a/drivers/accel/thames/thames_gem.h
++++ b/drivers/accel/thames/thames_gem.h
+@@ -45,6 +45,10 @@ int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file
+ 
+ int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_file *file);
+ 
++int thames_ioctl_bo_prep(struct drm_device *ddev, void *data, struct drm_file *file);
++
++int thames_ioctl_bo_fini(struct drm_device *ddev, void *data, struct drm_file *file);
++
+ int thames_ioctl_bo_bind(struct drm_device *ddev, void *data, struct drm_file *file);
+ 
+ int thames_context_create(struct thames_file_priv *priv);
+diff --git a/include/uapi/drm/thames_accel.h b/include/uapi/drm/thames_accel.h
+index 2c2d997415cd..74d340f368da 100644
+--- a/include/uapi/drm/thames_accel.h
++++ b/include/uapi/drm/thames_accel.h
+@@ -54,6 +54,12 @@ enum drm_thames_ioctl_id {
+ 	 */
+ 	DRM_THAMES_BO_MMAP_OFFSET,
+ 
++	/** @DRM_THAMES_BO_PREP: Prepare a BO for CPU access after DSP writes. */
++	DRM_THAMES_BO_PREP,
++
++	/** @DRM_THAMES_BO_FINI: Finish CPU access and prepare BO for DSP access. */
++	DRM_THAMES_BO_FINI,
++
+ 	/** @DRM_THAMES_DEV_QUERY: Query the device's capabilities. */
+ 	DRM_THAMES_DEV_QUERY,
+ 
+@@ -144,6 +150,56 @@ struct drm_thames_bo_mmap_offset {
+ 	__u64 offset;
+ };
+ 
++/**
++ * struct drm_thames_bo_prep - ioctl argument for preparing a BO for CPU access.
++ *
++ * Waits for the DSP to be done with the buffer and invalidates the CPU caches,
++ * so that what the DSP wrote is visible to the CPU.  The DSP is not coherent
++ * with the CPU, and the wait and the cache invalidation are deliberately the
++ * same operation: userspace has no way of skipping the wait and keeping the
++ * invalidation, so a mapping is never handed out with stale cache lines.
++ * For a buffer created DRM_THAMES_BO_CONTIGUOUS there are no caches to
++ * invalidate, and the call only waits.
++ *
++ * Returns 0 once the buffer is ready for CPU access, -ETIMEDOUT if
++ * &drm_thames_bo_prep.timeout_ns passed before the DSP was done with it, or
++ * -EBUSY if that timestamp was not in the future at the call, 0 included, and
++ * the buffer is still in use.  It must never return -EAGAIN: userspace reaches
++ * this ioctl through drmIoctl(), which restarts on both -EINTR and -EAGAIN and
++ * would spin forever.
++ */
++struct drm_thames_bo_prep {
++	/** @handle: Handle of the buffer to prepare for CPU access. */
++	__u32 handle;
++
++	/** @reserved: MBZ. */
++	__u32 reserved;
++
++	/**
++	 * @timeout_ns: Absolute CLOCK_MONOTONIC timestamp at which the wait
++	 * gives up.  A timestamp in the past, 0 included, makes the ioctl
++	 * return without blocking.
++	 */
++	__s64 timeout_ns;
++};
++
++/**
++ * struct drm_thames_bo_fini - ioctl argument for finishing CPU access to a BO.
++ *
++ * Flushes the CPU caches, so that what the CPU wrote is visible to the DSP.
++ * Userspace has to call this after writing to a mapping and before the buffer
++ * is used by a Job, as the DSP is not coherent with the CPU.  For a buffer
++ * created DRM_THAMES_BO_CONTIGUOUS there are no caches to flush, and the
++ * call only orders the CPU's writes before the Job.
++ */
++struct drm_thames_bo_fini {
++	/** @handle: Handle of the buffer the CPU is done writing to. */
++	__u32 handle;
++
++	/** @reserved: MBZ. */
++	__u32 reserved;
++};
++
+ /**
+  * struct drm_thames_obj_array - An array of versioned objects passed by pointer.
+  *
+@@ -741,6 +797,10 @@ enum {
+ 		DRM_IOCTL_THAMES(WR, BO_CREATE, bo_create),
+ 	DRM_IOCTL_THAMES_BO_MMAP_OFFSET =
+ 		DRM_IOCTL_THAMES(WR, BO_MMAP_OFFSET, bo_mmap_offset),
++	DRM_IOCTL_THAMES_BO_PREP =
++		DRM_IOCTL_THAMES(WR, BO_PREP, bo_prep),
++	DRM_IOCTL_THAMES_BO_FINI =
++		DRM_IOCTL_THAMES(WR, BO_FINI, bo_fini),
+ 	DRM_IOCTL_THAMES_DEV_QUERY =
+ 		DRM_IOCTL_THAMES(WR, DEV_QUERY, dev_query),
+ 	DRM_IOCTL_THAMES_JOB_CREATE =
 
-Best regards,
---  
-Tomeu Vizoso <tomeu@tomeuvizoso.net>
+-- 
+2.54.0
 
 
