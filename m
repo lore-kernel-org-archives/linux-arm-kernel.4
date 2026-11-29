@@ -2,82 +2,151 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323F9606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 14:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D08B606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 14:30:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qqfXj5Ai;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=p3KXxbHZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K55LxGxY;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y4Fk65oT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IQYXLJho
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:Subject:Date:From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9cUwnjO64mnAD/mXv0/VDg3+KfLpwi28eSY5hwBrz5c=; b=qqfXj5Ai4zA+O3
-	hpKOmkNMOf4duv3HWdYzlQCXJm6/1C14PYaIp1YtuwXKsTGk9+a60/Eob/cVrY9UbmDhWFsFRtzA0
-	mi8/UDBS6saqDXSN6MRroJh4JXA7yH4b95VQeMVft5lIsxDmGoOGpEt1NAse20HE4cBGXXH2vaX8g
-	kFvTGMgQRFKDFvK90g6ihyWlmKquXfMBj9Hok19qsRphdqqTKbW1K+SPgUSjS+8zgXAvmCoIwxZme
-	hvWXsewa4ZuNT8adv488ZvBEZ+s9+zUPNXuGKv1OtDZLCR0DpZ7Wiov6YVXeABpUtUNxLqPJZjzwk
-	L2rRS4Z1cc1xa+CKbuYA==;
+	List-Owner; bh=FO2i6hYLQ3OvWzT6dO7P4Xw2wZBfNgGLU6NYgYe67Tk=; b=K55LxGxYXUP79O
+	uQdmcpxzOE5p2m8kzxb9CW0ToXgPVg2sOtzDVPAESgIuneZhmtcK6e8pMVdg0tacV5gPNUOw/grzx
+	GzlSKlKh7RROL6HnamfXdCiYIBUfaVAsHGl8WPrNfQFryG6GlEmkznJiCy2gEqjZJ1G3fc04e0LCp
+	gckdOauMbvXa0SdLaxHIPpeVW0evjyIoKR/YLDZA4TarKjFctzsVnNMTtfuLB6NAoyTF3X9US38R+
+	7JnAIFKCg7+QyyGj8+91wLj0nfePGWERwcMHG6Y+2o6lfuuVSsMm6j0GSCkYN175x8JHeQNJNHXR/
+	Oq2BkM3Hduugb5Hs32KA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfpy-000000027jM-1X3a;
-	Sun, 29 Nov 2026 14:25:06 +0000
-Received: from xmbghk7.mail.qq.com ([43.163.128.50])
+	id 1xXfZM-000000026HO-43ya;
+	Sun, 29 Nov 2026 14:07:57 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfps-000000027gM-346n
+	id 1xXfZK-000000026Gd-27xA
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 14:25:05 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795962298; bh=9cUwnjO64mnAD/mXv0/VDg3+KfLpwi28eSY5hwBrz5c=;
-	h=From:Date:Subject:To:Cc:In-Reply-To:References;
-	b=p3KXxbHZKcB3f7lrottHXETkXDFHpZwWRI4ji348+FTqdG2KaSPGH0/7/f8PictHh
-	 QqXxbsY/Mg9uWgdmLlF/Br+Ws22HMEf6t3hQsIjDhbrb0Z/1Mja5JljAg6R10PXW5y
-	 /H/D2uvPmqjRKugpskp9lyQPB3M8fCjXjsFjQvfo=
-Received: from [127.0.1.1] ([5.195.0.150])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795962234tmxqmo5zn
-Message-ID: <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
-X-QQ-XMAILINFO: M1rD3f8svNznSqTugOIIMC6TW6osxm6tCP90uy9xiO706IUEHUA4gJi199hJT7
-	 NPeH7ix6lN967q0x8GC5V044yOu7GsSJLM4ECZi52arR/cCUsXYeX70oNYAM01H+vzlnldztnU4e
-	 eEdQTO0roo/wqzuV8QCz30KWQ4YTEigp/wXS5hQQh72t7jGMJPebEUvX4GKQMgzY0247+kds/5ra
-	 Wfx2qEDYLOEyzquQ7l6sVFbvD2yAz3YrglT8CzdFT7CMvWvfHM5VAOkkrwHqlzUivpgMXkbDFse+
-	 lCFdW6BcJccrolJmNKft5+qLt/NmYZOi/Yv8oJB4J852OdwqYgCZPk1CYhYWlZHPrJvMI19qvgcS
-	 S0bnx8rB0rj5SwW7orGvXNtRMULDBE9TO2hnrZCYDcFd0E2jO6XR08W9dPHzWDUAfylQ909sQ8SF
-	 I9NOS6MIPrYrllsHlCzP4t5uR8+ocPRaFv96ybRS3YkczKZVvSRobQDyZEddvafxOxyVuv51KoaH
-	 xNVruHLNjE2VNaSovnZXg8fARyjF0JrTwtCcdLR/eX9FtKwTX6E8SLvSGTHdse5vtIKowCV7beLu
-	 T1/1EKDpZka/QvJlllPPwyE93DG80dwvRv5uk3GQeBnMAPcaZtDo/0Eg9dn9MtnzWPfOKj671OKp
-	 ibPlgtsE39AfpP1PFHumIza7+MLYHAr7Y3IhyuVKQx/4JUzp1jSW0zfoJl4fUjnz8e+oAQMu4bJB
-	 L2A4c84oY236vA7ydLmFtjR9Y0T4oA8jpFRzcHIigFCYrWZhjgauxm5O4AP0mprBzJ7k+iXEJdiR
-	 Waz/dqTAwUVZ8FfJlUK25PQObnbbMm7tJcEmniH75g2tSLzb42aW7nfl4ndqg4Kp56wWJ2q1HZqb
-	 lm3TAyWXefyK+PLXGzvCkogWuF/F752BbXoVyX7B12LPQUxFmlmBcrvE09tHL45IMX1/E98jUxrV
-	 /0Z+vdaBlrkCUaKhCGHQYQl5y/PadXjGj9A9lKFOOB2mb621zlb1+lKrVpo6dfEVwkseZfSamBlp
-	 iGWlJSCXLp8kszRomOPa2ah8m7iye4d7hUkNYmP2B7CLsaDL7+2RGEGQn5fAYMmjBD2le1Fg==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 17:05:07 +0400
-Subject: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume
- failure
-To: Chen-Yu Tsai <wens@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+	Sun, 29 Nov 2026 14:07:56 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALHim3587978
+	for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 14:07:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	FO2i6hYLQ3OvWzT6dO7P4Xw2wZBfNgGLU6NYgYe67Tk=; b=Y4Fk65oTel8vZYTu
+	wLMNkB6B269QXmoIytJglx9NFQWsG055z8eLdWieItXQBycmyPB4ST/80WMPOSGO
+	3w/1QY+e7teVumWfGl3PTInRJ8QXtDeId3XdNu/NFGC6XNYDOe8hpDmYxAOmqpqy
+	hviYco3PAJlKpvEfyV3v7ye9uqzErtL+ILIH6fTY5jDN9V3sJIHQp/3l37/JJMBF
+	EH/dHWScaBH5S6gVh6vVFWHtvNwIIgDsQj/e8PW2nvFcj51JDViZU8rVZuC3gcx2
+	vacs0sy6rdZkYhxqNAlTu2SGccM3KndW45cQ4PXqXjXSyuJ3ao1cnn4t1dBjhO/s
+	W6rxhg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q6331gc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 14:07:53 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so7156211a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 06:07:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1795961273; x=1796566073; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FO2i6hYLQ3OvWzT6dO7P4Xw2wZBfNgGLU6NYgYe67Tk=;
+        b=IQYXLJhoGbGtoQ+iklCAlfTA3LSs/DXRZTLoEQpuEczAwQ/Wd+rFH6m+5yq6nuim/8
+         JGYVvTKjJDNBlDjHyy6osc6HQPl6p35MyjLG3ARMOuCPOhzXQiTqtWrAHP7wc7dS9tBr
+         2o0BtY26GgqrRy0W4badviUq0QwZGGjIydADfIRD7l9ebEDPbV8/9J4UcGfA5KRfEKkq
+         a6tU09ghHUM6UBM2vF1c+Z3VtYQweh5Qcjz2YHvXVAOnmVWLkSQT69xDTQHYgfBlBGyR
+         8qNRfUt0VA/ViriJMs+6QGTf9qm23vdZHEsANgG6vZtOa4sRy6fcBrX7/BKuQeE88CgX
+         KVdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795961273; x=1796566073;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FO2i6hYLQ3OvWzT6dO7P4Xw2wZBfNgGLU6NYgYe67Tk=;
+        b=oCpWQVeAD+mVG45bUZnqQ/M7Nrr0FP5dkaSN/bExARF+u8DEB4xizlmJRPQc9lgmgE
+         MVB7N8wnCf1Xmwxb7t1AXkdKssOXQY72nvg6DnCxU57yRi/4SUKYwtHPmIhMMHjT7urX
+         TU4nXUV+KINcIBkGjewmSL2JsAPGQc9Z20d4/uHBByCkMu1A2DWqtQXfqCBHMx3SZ847
+         1+gfoqKluxAaIAdBgxwOdP7Pur01FYZi3kSXfMTUksxNuP8rYbwI5HZb5ne8o22Vh7Rj
+         ueNgqNl0nkAGNaDkwDXGkQXVQ3SjE8aBsx47Cu9KD/WJ33IVgdfq/N4GStyWDgj2Lgq8
+         iYog==
+X-Forwarded-Encrypted: i=1; AL+hErHJSywUVbxFo5JTL7qVSg2RViLvHHCfYeukcmUSHqQ2AbTPkt2Wx6u3UhIh5dGQGAC3I44TMlmBf9kfezACE1ZE@lists.infradead.org
+X-Gm-Message-State: APuU4Z/1bnuTKC3i2S0V41Oc0M3V5Ope5Ms0n6RtSdlm4MZwAUJ8f/yl
+	cSgHfRpyRMxBd+P9B7Yw2LPv3SYSSWNASz9UODMxwElvzonARZ1W8nKqQkgL7OCxDVBvybRd4y8
+	69re0Z7jdZ8JR43hUYYJXHB2o8jPp0uHXT0w9B1UBcZNB/bwyzVbrKLH34eeRoeDoMASt6aNHmK
+	YCCSCevqBDBg==
+X-Gm-Gg: AZFdTZdv+S9PiYWAiVnryMHVESEwkUmH2Hmxi2mRpQrM738xPp5E3fAhvlT27kIS/uC
+	4a1J3aJivi1v6GagEVQ3LEYH/7bXoVosXk1QBHyGURNtndbnglZNKkA+shxQ1y9iC4k2t7josCL
+	UZkgTXxyUWaddQMFFZKFiA5Ia1ex1mii5bH2KAB4w27OOH2Xz8uVQI8IVaiDwerx42yP1yyDeQB
+	ib9cBX+nh3SXV+MDioKfcpPa2gdmgexoJKHyrS1L31BhtiSiE4xwP1JfAxJswc+aqGyt7kDTXmn
+	amxpKV+WZXM2PzZkObLotTLmS1fVCmIvdnKOoidN3SWlJU2jUXGrWCydYIM5fsLZQEF+UdV5usS
+	Hz8ED0o0fJNlht9sAh6JCVWDgCC7eIhtFOPFza11P4wiUE/ETmw1PMqDRT0PvhZD5jbSFmWdhps
+	vleVequk/NeIor3T7pt3CD8FoIlAv0THnDts9LQXTkjVsuNQ==
+X-Received: by 2002:a17:90b:224e:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b41c7d6061mr29332212a91.5.1795961272846;
+        Sun, 29 Nov 2026 06:07:52 -0800 (PST)
+X-Received: by 2002:a17:90b:224e:b0:3b4:22d:e066 with SMTP id 98e67ed59e1d1-3b41c7d6061mr29332182a91.5.1795961272376;
+        Sun, 29 Nov 2026 06:07:52 -0800 (PST)
+Received: from [10.133.33.211] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41abb1b66sm49369964a91.1.2026.11.29.06.07.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 06:07:51 -0800 (PST)
+Message-ID: <d0333474-4804-437d-a2ed-931c084f5a9a@oss.qualcomm.com>
+Date: Sun, 29 Nov 2026 22:07:46 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <7f14cd334c1f1a04741c.2.20261129142251759689@1298662399.qq.com>
-In-Reply-To: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
-References: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] cpufreq: s5pv210: Add teardown and unwind probe
+ failures
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>, rafael@kernel.org,
+        viresh.kumar@linaro.org, krzk@kernel.org, peter.griffin@linaro.org,
+        t.figa@samsung.com, kgene.kim@samsung.com
+Cc: alim.akhtar@samsung.com, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-samsung-soc@vger.kernel.org,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261127113322.390337-1-202300460064@mail.sdu.edu.cn>
+ <20261127113322.390337-2-202300460064@mail.sdu.edu.cn>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261127113322.390337-2-202300460064@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX9AVal5r1egXz
+ ikzKOodAgwqnCPmTj+wgtI7hPoIqF6zQq8WKqa63kz68Vew7BsgqThgE9TnlBj5xNMDKv2BqrCd
+ juo36U+8/8Be5+S2W8mXTJnGeTcr35s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1NiBTYWx0ZWRfX0FuKSgx60V/f
+ bxsF4mm9AGdJqM6hlMGdQtbGv67d5kMur5KR8rO/5drQwNQD8p5/2l15hU6hnn+Ymg3c9+zVJE7
+ YBMkzQL+w/dZy+KLuPVqCQhALtBYzm6MsQJTXI0xaiCnoOfQyrPuiCjwzRL6mY5IgND7OIE2Ave
+ xDzguk0Lo00wvVLUtFGz/Xpe7QA+NEzLW3CjWKXbOwHxwmwOtuEG8NEElX5Hb7sOEJcBmPkJizc
+ KUNhZc2vV/hYc0fQXNkC7X5kBbksfha2V0Fr8joVrRYd1wcBc65pouHOsCeBv8NvHJ8HVm0NdJq
+ 8t2FNHM9j7IkwdfkXh3gKkFAWayA83Wr3qKsHxg3bN03VBYRHvO7G3AA6X8otyGKMpV/TtfVcRJ
+ euxTPcb1RMkPrwy5ua/wupJNkNpjtKqBnXfP165UekaaO6GxsvgV/DxFRVIwgNyemI2QxjRvGsR
+ IAityOTeJipFMSrKDbQ==
+X-Proofpoint-ORIG-GUID: fF4W-1QARxtfhWiMovlXLPutPAzRtCku
+X-Authority-Analysis: v=2.4 cv=WtO+otfv c=1 sm=1 tr=0 ts=6b0c31b9 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=SfQPy7HAtBPqrh3d2YIA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: fF4W-1QARxtfhWiMovlXLPutPAzRtCku
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611290056
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_062501_125633_7DFD633F 
-X-CRM114-Status: GOOD (  12.99  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261129_060754_579556_5868B4B3 
+X-CRM114-Status: GOOD (  29.16  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,54 +157,149 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sun4i_backend_layer_atomic_update() ignores a failed
-sun4i_frontend_init() and still programs the frontend through MMIO. Now
-that the runtime resume callback can report clock and reset failures,
-stop the update before touching the frontend.
+On 11/27/2026 7:33 PM, Tian Xuechen wrote:
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> 
+> Platform unbind leaves the cpufreq driver and reboot notifier registered
+> and retains the clocks, regulators and register mappings. A failed
+> registration also bypasses probe cleanup.
+> 
+> Register the reboot notifier after the cpufreq driver and unwind both in
+> reverse order. Drop the policy clocks on policy exit and release the
+> register mappings and regulators on failure and removal.
+> 
+> This issue was found by our static analysis tool under development.
 
-pm_runtime_get_sync() returns 1 when the device is already active, so
-only a negative result is an error. On failure it retains the usage
-reference, which the existing deferred-vblank path releases when the
-plane is disabled.
+The probe error path part of this patch is already fixed by commit
+5850b6ad8f16 ("cpufreq: s5pv210: Fix resource leaks on probe error
+paths") in tree (git://git.kernel.org/pub/scm/linux/kernel/git/vireshk
+pm.git cpufreq/arm/linux-next). Could you please rebase onto that branch
+and keep only the remaining changes in v2?
 
-Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
----
- drivers/gpu/drm/sun4i/sun4i_layer.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> Fixes: 6d4ed0f46af6 ("cpufreq: s5pv210: Make the driver multiplatform aware")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> ---
+>   drivers/cpufreq/s5pv210-cpufreq.c | 52 ++++++++++++++++++++++++-------
+>   1 file changed, 40 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/s5pv210-cpufreq.c b/drivers/cpufreq/s5pv210-cpufreq.c
+> index e64e84e1ee79..b01b77564ff8 100644
+> --- a/drivers/cpufreq/s5pv210-cpufreq.c
+> +++ b/drivers/cpufreq/s5pv210-cpufreq.c
+> @@ -553,6 +553,13 @@ static int s5pv210_cpu_init(struct cpufreq_policy *policy)
+>   	return ret;
+>   }
+>   
+> +static void s5pv210_cpu_exit(struct cpufreq_policy *policy)
+> +{
+> +	clk_put(dmc1_clk);
+> +	clk_put(dmc0_clk);
+> +	clk_put(policy->clk);
+> +}
+> +
+>   static int s5pv210_cpufreq_reboot_notifier_event(struct notifier_block *this,
+>   						 unsigned long event, void *ptr)
+>   {
+> @@ -579,6 +586,7 @@ static struct cpufreq_driver s5pv210_driver = {
+>   	.target_index	= s5pv210_target,
+>   	.get		= cpufreq_generic_get,
+>   	.init		= s5pv210_cpu_init,
+> +	.exit		= s5pv210_cpu_exit,
+>   	.name		= "s5pv210",
+>   	.suspend	= cpufreq_generic_suspend,
+>   	.resume		= cpufreq_generic_suspend, /* We need to set SLEEP FREQ again */
+> @@ -588,6 +596,17 @@ static struct notifier_block s5pv210_cpufreq_reboot_notifier = {
+>   	.notifier_call = s5pv210_cpufreq_reboot_notifier_event,
+>   };
+>   
+> +static void s5pv210_unmap_registers(void)
+> +{
+> +	unsigned int id;
+> +
+> +	for (id = 0; id < ARRAY_SIZE(dmc_base); ++id) {
+> +		iounmap(dmc_base[id]);
+> +		dmc_base[id] = NULL;
+> +	}
+> +	iounmap(clk_base);
+> +}
+> +
+>   static int s5pv210_cpufreq_probe(struct platform_device *pdev)
+>   {
+>   	struct device *dev = &pdev->dev;
+> @@ -633,8 +652,8 @@ static int s5pv210_cpufreq_probe(struct platform_device *pdev)
+>   		id = of_alias_get_id(dmc, "dmc");
+>   		if (id < 0 || id >= ARRAY_SIZE(dmc_base)) {
+>   			dev_err(dev, "failed to get alias of dmc node '%pOFn'\n", dmc);
+> -			result = id;
+> -			goto err_clk_base;
+> +			result = id < 0 ? id : -EINVAL;
+> +			goto err_dmc;
+>   		}
+>   
+>   		dmc_base[id] = of_iomap(dmc, 0);
+> @@ -653,19 +672,18 @@ static int s5pv210_cpufreq_probe(struct platform_device *pdev)
+>   		}
+>   	}
+>   
+> -	register_reboot_notifier(&s5pv210_cpufreq_reboot_notifier);
+> +	result = cpufreq_register_driver(&s5pv210_driver);
+> +	if (result)
+> +		goto err_dmc;
+>   
+> -	return cpufreq_register_driver(&s5pv210_driver);
+> +	result = register_reboot_notifier(&s5pv210_cpufreq_reboot_notifier);
+> +	if (!result)
+> +		return 0;
+>   
+> -err_dmc:
+> -	for (id = 0; id < ARRAY_SIZE(dmc_base); ++id)
+> -		if (dmc_base[id]) {
+> -			iounmap(dmc_base[id]);
+> -			dmc_base[id] = NULL;
+> -		}
+> +	cpufreq_unregister_driver(&s5pv210_driver);
+>   
+> -err_clk_base:
+> -	iounmap(clk_base);
+> +err_dmc:
+> +	s5pv210_unmap_registers();
+>   
+>   err_clock:
+>   	regulator_put(int_regulator);
+> @@ -676,10 +694,20 @@ static int s5pv210_cpufreq_probe(struct platform_device *pdev)
+>   	return result;
+>   }
+>   
+> +static void s5pv210_cpufreq_remove(struct platform_device *pdev)
+> +{
+> +	unregister_reboot_notifier(&s5pv210_cpufreq_reboot_notifier);
+> +	cpufreq_unregister_driver(&s5pv210_driver);
+> +	s5pv210_unmap_registers();
+> +	regulator_put(int_regulator);
+> +	regulator_put(arm_regulator);
+> +}
+> +
+>   static struct platform_driver s5pv210_cpufreq_platdrv = {
+>   	.driver = {
+>   		.name	= "s5pv210-cpufreq",
+>   	},
+>   	.probe = s5pv210_cpufreq_probe,
+> +	.remove = s5pv210_cpufreq_remove,
+>   };
+>   builtin_platform_driver(s5pv210_cpufreq_platdrv);
+> 
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/sun4i_layer.c
-index cdfefbeee7b88..384e210d78503 100644
---- a/drivers/gpu/drm/sun4i/sun4i_layer.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
-@@ -84,11 +84,17 @@ static void sun4i_backend_layer_atomic_update(struct drm_plane *plane,
- 	struct sun4i_layer *layer = plane_to_sun4i_layer(plane);
- 	struct sun4i_backend *backend = layer->backend;
- 	struct sun4i_frontend *frontend = backend->frontend;
-+	int ret;
- 
- 	sun4i_backend_cleanup_layer(backend, layer->id);
- 
- 	if (layer_state->uses_frontend) {
--		sun4i_frontend_init(frontend);
-+		ret = sun4i_frontend_init(frontend);
-+		if (ret < 0) {
-+			dev_err(frontend->dev, "failed to resume frontend: %d\n",
-+				ret);
-+			return;
-+		}
- 		sun4i_frontend_update_coord(frontend, plane);
- 		sun4i_frontend_update_buffer(frontend, plane);
- 		sun4i_frontend_update_formats(frontend, plane,
+
 -- 
-2.34.1
-
+Thx and BRs,
+Zhongqiu Han
 
