@@ -2,107 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA85606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 09:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A78C606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 09:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gJMF0O6S;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oEwzPl4L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lbepNKYN;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ZPEUIC7Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=x4PvKzkYs//A9uy5AM5hqyGdR6BD3lkYlkVu8K/6ENg=; b=gJMF0O6SFDCtst
-	RmNhMmPqdK4OfyrTV0SSg33wva8gTyJ/s0NZ+9F5Yh1ZVZ5vt8pKC/UYP01pSwm8UbjytfM8iI+8Q
-	a9wkreaXuZ+sQdcpZbdC3z0kK2F2gwePFJYI4d6rbVPhu10KQPNRDfICjaxK2Cti88DlNeTY16aaR
-	BiMz9o4dqU4oKsMbcZQVu65TH7heYiJFqpTwmy1RbJdnLgPSca7SUpA3lBhcC4P7Fn2gF0nqTKIPz
-	RDXhGigTZ2pWHCHOTHRhYqR/+KD8gTZ5g0JBuA0O806HVOclP5d7E66gL1RwMe9NcTt47AcrMx/Fp
-	+DCVdOvIvdpwCC9sPLSg==;
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=t70d/sMMpTy+PU+1wuwu9Ojjk6yRCQECQP7+2cbTg0Y=; b=lbepNKYNc7D9dyxKzuZ2MvOlbg
+	1Ay2mevdXYBUlrj+8Kro9XF7yu7Ma38a7lDnNLkYgELQY/CwKpZqBE7dLRBAjOKfB8zNAYDFHrtAb
+	YkgqBT1Agw+uqHL7YfMUJCgymAtGhqVjpMCwgAu15at+4c1PiP2wlMxVlxf/HDdWfj3giKp3FY0op
+	iqBX2/Ua2aUZaES8ARd3/0q/EJTYy/wtpxY8SeEFNPEaSh+C6b4hLH1btXuxkVVJJEsRACKXMG10v
+	0SSX2+ClnSV5qm3y0JNCpIZPmu66vrXaU7QI7nzQNDgABtWT1fuJoXuYLPJIAsyQmv68GVjOgKYTm
+	NB79ZnYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXayW-00000001ixH-3aNp;
-	Sun, 29 Nov 2026 09:13:36 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXazj-00000001j6o-10x4;
+	Sun, 29 Nov 2026 09:14:51 +0000
+Received: from xmbghk7.mail.qq.com ([43.163.128.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXayV-00000001ixB-10EI
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 09:13:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9857143916;
-	Sun, 29 Nov 2026 09:13:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 972C81F000C1;
-	Sun, 29 Nov 2026 09:13:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795943614;
-	bh=x4PvKzkYs//A9uy5AM5hqyGdR6BD3lkYlkVu8K/6ENg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oEwzPl4LRQyLtJHeqjT/csPbvOG4LGXja3CXNRorhWPZn+T9iJTvk7KKp63ebxxy4
-	 0CMD8KBL2muLTV57SYL8cR4wRjr6/XA7EtvJVfuGZcAp3PqPowyq0rZ3qwmK4o/Pgk
-	 d51WQ8uazg4rKN3eMkNlOJirXyGL1T7WIX8J99M+lUQpSe+zkLY1LE/tELIPRk2tOA
-	 eU/cvahep2ROJ9Mu9v7hBsuEH51gH1lz23vXg5/LeaqUZBSZ/C7hz9XbpY6veeWppN
-	 JG2xcz/Ols0OkvCMONvK7YMlZUD0M5rkDCbW49lFIj757jcNrJD3RSPqps4VfWcw4L
-	 PK+jDO1kuYzlg==
-Message-ID: <4ffb6c69-aee1-43c6-a7a5-2e27a5a51da8@kernel.org>
-Date: Sun, 29 Nov 2026 10:13:29 +0100
+	id 1xXaze-00000001j6L-1zQ3;
+	Sun, 29 Nov 2026 09:14:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795943682; bh=t70d/sMMpTy+PU+1wuwu9Ojjk6yRCQECQP7+2cbTg0Y=;
+	h=From:To:Cc:Subject:Date;
+	b=ZPEUIC7ZDFCBEVf+4IKfS1aaXStSPZezA15P2ebWwrnYh9Q0TrS9+qWR57g+Jl3p8
+	 UpNYb81ahbQAB6pyIr5XYm2Vuz4l6gpgowyWNQxnB3EEQLPsFqwx0kTZYOLP8RJK5q
+	 rPLCy7Gs95HlrMDIUvOx5qt87QBkHkONL5fEjpcM=
+Received: from localhost.localdomain ([39.144.200.205])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id 3A698087; Sun, 29 Nov 2026 17:14:38 +0800
+X-QQ-mid: xmsmtpt1795943678tfcbufs2j
+Message-ID: <tencent_8CBF26AEE0A30976D669C6FF243C03645907@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4AgXIv+l/4jrtZr4LmRAxrdfSZVlqJgQNcudRzJTEY0IGvNevUnpT
+	 TUugiUZN+xZ2p0VaTVPkC0MHbXNJrXbGj1VmuQIolPqqE6a3uE+btwY98sF5wPgR7Mc4YnA1rp/j
+	 TKCs6nQHaWRSW8Xp1Mysq9n2QRU6hSgQCANgxa9Lcjw7OM/OBL7tMfFXJqpDcCjxJNtB9V2F/YA+
+	 YDX9BiqKNnOVViJ0X1aoyUm4XuHwwnGa2GdRRCIPApj5tzMRNZ7OIHbHmcmmwelU4VbKAizq7hMn
+	 v44OaumF40kBqqDDJ6AOcJX4popBPBZDzrTavFi4brzQ4n+HDAUyAOnf9aa1Q7AN1sMKTAzNxH4t
+	 uXNDjHGW845Plj9BxfTsxUX4mmrq1oOiOyC1h+bmntblCmEdGMnsXP8A5Bd6S7ZY0dwNxKVvQJTj
+	 f35mHZHdui1DcKXDlLaoQET4MnrXdbVQDMGTiHE+YFnbuugEl5R/NIboli3YzGRjTNWuqr1TVV0+
+	 rUT/3pZdDQ98IR7SKmBjw+ocBYVdx0MqADSsIGP5hbXhTgojD8VPniO45CMXmGfKg5n/RjjR5uEu
+	 eevvXfAEVB0AGGdJBHqdUBp/1YVWSu/Prgw/0Wm/x+kPoCveyvCfllNhK4kQ6t8WX6+OKZtgO8Tx
+	 r1s4MBSvSduRBjy+02SHYwG56zglWrCI+znL5DEu44xkjbADhavN7YhaPfGN6H67je9gdCzCcYzR
+	 UlXQaiUhzyZY5P1TKd0leahAi5f1gnMIdUnQmFY/5GM2tTLPt7c2valAOqgJl3b5JjGJ0c05/lsn
+	 xOx5Yq/D7OmCqFltCKSFWByfFlQcbKz696K4ewjLEXnpK7cYOYJ+CTBCTeVy+YoVgeykqg13CTsu
+	 KbkSclQ39VEFKpBs43Xf0NoxObmlzY0xCpFJs8wYZ3JcgedHgSDz1tDy6ZO/NloBBgQftv8cT+ZZ
+	 CVCYZozXs4vgSCLBTP3zjurcvZDP6XJ4O0jlk3VgSfZPzjcpRhlTAEpb+GlTIZ5eedfIHq9+2Cnh
+	 FSLLyvT0d+dZswpqNZ8eMo9084QS7jqFbQsbZIAA==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Abduwaris Nurmemet <daabu@qq.com>
+To: linux-rockchip@lists.infradead.org
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Chiyuki Akatsuki <thesnowfield@sakurapi.org>
+Subject: [PATCH v2] arm64: dts: rockchip: fix SDIO Wi-Fi on the Sakura Pi RK3308B
+Date: Sun, 29 Nov 2026 17:14:38 +0800
+X-OQ-MSGID: <20261129091438.4421-1-daabu@qq.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] cpuidle: psci: Skip Gaokun3 cluster power-down in
- s2idle
-To: Lee Youngjoon <getfeus@gmail.com>, ulfh@kernel.org
-Cc: rafael@kernel.org, daniel.lezcano@linaro.org, christian.loehle@arm.com,
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <CA+m4KrDVNkHhqJhRVv7NRWhStNq8ZW+BfyAme6ZZrN-gqr9Q7g@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <CA+m4KrDVNkHhqJhRVv7NRWhStNq8ZW+BfyAme6ZZrN-gqr9Q7g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_011446_856942_C79C5768 
+X-CRM114-Status: GOOD (  11.06  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,30 +83,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 27/11/2026 11:56, Lee Youngjoon wrote:
->  static int psci_pd_init(struct device_node *np, bool use_osi)
->  {
->  	struct generic_pm_domain *pd;
-> @@ -71,6 +86,13 @@
-> 
->  	/* Use governor for CPU PM domains if it has some states to manage. */
->  	pd_gov = pd->states ? &pm_domain_cpu_gov : NULL;
-> +	if (pd_gov && of_machine_is_compatible("huawei,gaokun3") &&
-> +	    of_node_name_eq(np, "power-domain-cpu-cluster0")) {
+The AP6255 (BCM43455) SDIO Wi-Fi module is wired to VCCIO4, which this
+board supplies with 1.8 V.  VCCIO3 (eMMC and SPI flash I/O) is also
+1.8 V, while VCCIO0, VCCIO1, VCCIO2 and VCCIO5 run at 3.3 V.
 
-Where did you document this ABI?
+Describe those rails on the io-domains node so that the rockchip-iodomain
+driver programs GRF_SOC_CON0 for the voltages the board actually uses,
+and add the matching vqmmc-supply to the SDIO controller.  Without this
+the SoC configures its SDIO pads for a 3.3 V I/O domain although the
+module runs at 1.8 V; the resulting drive and slew mismatch makes the bus
+unreliable, and the card either fails to enumerate (mmc2: error -84) or
+only links up at a very low clock rate.
 
-(and if you tried answer would be: no, you cannot)
+The BCM43455 SDIO interface is limited to 50 MHz, so cap the bus at that
+rate instead of the 150 MHz default inherited from the SoC dtsi.
 
+Fixes: 79f2a1702441 ("arm64: dts: rockchip: add DTs for Sakura Pi RK3308B")
+Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
+---
+Changes in v2:
+- Drop the custom io-1v8-domains property, DT binding and pinctrl driver
+  from v1.  Describe the I/O rails on the standard io-domains node and add
+  vqmmc-supply to the SDIO controller instead.
+- Cap the SDIO bus at 50 MHz, the maximum supported by the BCM43455.
+- Tested on a Sakura Pi RK3308B: rockchip-iodomain probes, mmc2
+  enumerates at 50 MHz and Wi-Fi associates, with no dmesg errors.
 
-Best regards,
-Krzysztof
+ .../boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts    | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
+index 3473db0..9344f9b 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
+@@ -183,16 +183,28 @@
+ 	status = "okay";
+ };
+ 
++&io_domains {
++	vccio0-supply = <&vcc_io>;
++	vccio1-supply = <&vcc_io>;
++	vccio2-supply = <&vcc_io>;
++	vccio3-supply = <&vcc_1v8>;
++	vccio4-supply = <&vcc_1v8>;
++	vccio5-supply = <&vcc_io>;
++	status = "okay";
++};
++
+ &sdio {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	cap-sd-highspeed;
+ 	cap-sdio-irq;
+ 	keep-power-in-suspend;
++	max-frequency = <50000000>;
+ 	mmc-pwrseq = <&sdio_pwrseq>;
+ 	non-removable;
+ 	no-mmc;
+ 	no-sd;
++	vqmmc-supply = <&vcc_1v8>;
+ 	status = "okay";
+ 
+ 	brcmf: wifi@1 {
+-- 
+2.47.3
+
 
