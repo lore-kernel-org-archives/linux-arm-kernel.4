@@ -2,61 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB906606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 16:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B83606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 16:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z773G3nW;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=rULfHOt2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3kgwpUvv;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Njx7K309
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=baRi97FEjoztNU2Y8dkJmzCyslz/mom/ASGLWrKBO+Y=; b=z773G3nWAFXWAdE07Uuo3Mp6Dg
-	o0CnQ2w58JeIlPOIpK/6g1fxAKdH1be/27QZfXZGhmVqj3/U5Pbdj3mm5hdDfwtw/UgvZtUUrRJ6r
-	ZrWi+zbfARuZB8ZEamJyKT7gTwxpPW4CbaQa5+1z3nBPjapn9eTywMXI7EJWnfkAKoB/pOO83om2B
-	duu2xIXhzFB4JHhCleTG+232sUa2wVEHbnlHyP5MAZLh2/n3cSdTiDcpgo+ENSsMLO6j3zHwkDwnR
-	XxSDE3JdEXedyWr5itRCgAsWCaqrch8v9MJkLUJhSZYmA7FKPT7x2f6sn9sqS1I8sDM3TJeW2XfMp
-	TSjb51QQ==;
+	bh=NsWPSyximA5hPh/1PAK0f/Rhnv9VhKgWU786gZ/lyn0=; b=3kgwpUvvVxiqDY6H5kgPYExcUy
+	Xqk1xEJLPh4zSXpJoedNNRfZJtbPbMQE9YW5EyYtIdfXmSJcBuX2K520JHkZk+ezte0mKGt+kCODX
+	tEKuxjkTJ+HEdxrCyBqDlQ/MAP7SV/kfJlCrO59R9Kwakw4Z7Uv3sVzSdgsb2HaKxJH4Ruv8zmbPK
+	0eit9HGYlhYdPbudfI3KCGAYvejedMx9jcRiidTgRG3OqM2jRQb6cmlxYK6pq+m72P6od44fvJTxo
+	aUycpH247nws6sN1bNKMfQPNnXEluG1I1HUgjmQTkoDSt8bJb3WEB0dFnnZ5o2MewX4YeydRrCuoy
+	3dcVK/KQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXi74-00000002Gg2-1KpZ;
-	Sun, 29 Nov 2026 16:50:54 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xXiAW-00000002Gpz-3lRV;
+	Sun, 29 Nov 2026 16:54:28 +0000
+Received: from out162-62-57-210.mail.qq.com ([162.62.57.210])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXi71-00000002GfH-1svz;
-	Sun, 29 Nov 2026 16:50:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=baRi97FEjoztNU2Y8dkJmzCyslz/mom/ASGLWrKBO+Y=; b=rULfHOt2qjWIk59r/FyAX+5/iQ
-	gmbnNDImV5QgAEt2YBWK/iXBFrH4oHVRxv9JCqSqoUTcOlYyZwpZtJHjpBbQRU3gUvd1d7NaimnpS
-	d8LWR2xBaUE0BviHQjhyEnny23abI5msgIjK54+iS4QiD2dGr2NeG6SQn/MIHw2EpYv1Me3v9GRB3
-	jePPdcpl95F2bD8ZK48sH9K+tkwcsPeo7hmew6EtGJNwOrT5rFcdx7oHOSHKAUI9+ySlxqthHjPUq
-	ESERcgE5hdUDaZajxDmHF9s1tLQv3/idB8aqlbI+l3biEKfxbXYXJzSHWh+C9ThTfjcZc/KeMUFeL
-	faB4150Q==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: vkoul@kernel.org, Xiangyu Zhu <jerrytech92@163.com>
-Cc: neil.armstrong@linaro.org, mani@kernel.org, linux-phy@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- jerrytech92@163.com
-Subject: Re: [PATCH v3] phy: rockchip: inno-dsidphy: Fix 1.5GHz timing table rate
- units
-Date: Sun, 29 Nov 2026 17:50:46 +0100
-Message-ID: <owadKmibSNWH10cAPXB5kg@sntech.de>
-In-Reply-To: <20261124092154.2280807-1-jerrytech92@163.com>
-References: <20261124092154.2280807-1-jerrytech92@163.com>
+	id 1xXiAT-00000002Gpa-0JCa
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 29 Nov 2026 16:54:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795971257; bh=NsWPSyximA5hPh/1PAK0f/Rhnv9VhKgWU786gZ/lyn0=;
+	h=From:To:Cc:Subject:Date;
+	b=Njx7K309x/Ze6CPzSZh7STciN5F+/izxMJSTtWC+zcG7RfRfKPpQQRqsFeIuK8DSL
+	 V5drCyDjiDp+dHhJjUgTZS26z6b9J7imlUQcWgoxuTMvWup5iFJ9P8pIQwBFLu+i9K
+	 4kEGJkpWnOpiERtIvqXtoy7VSkc1AhrM1BSTGJF8=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D8E0BE01; Mon, 30 Nov 2026 00:54:14 +0800
+X-QQ-mid: xmsmtpt1795971254tao8uylbm
+Message-ID: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+X-QQ-XMAILINFO: NwU6Bou9okj/AYpTlHlXdKxG6opftH1pyT+tTEaMKd28nKOl6JM3EZvXKOYKle
+	 Gg7eGHbdCVvbw/8XuOGbMmwpyMoBRMtSKeLcsmrl+4c9ojlEzLtD3Li9RM8/1yCZknhhQkZhi/HL
+	 QlHD1vGEieySj5hljkfw2n+2+02yQ9KNcCkTXgCu/N4NjfzFWqe1fU0apNt5fxjbAB8F945PXa2r
+	 UeKRW2s26rTiPFF7adslTaHfOmIeyBRMTHmKsbyYMQS1vQYmqKzr3C5DOZJtAYAbicaGQk3gS9SW
+	 8qm479JKNOjJcXFiS7Sho3rNX4NxTFmnbAezdm071hY/N7TVz1I5f+aSwZC+U833A+2Yw5tF+IsF
+	 Z2T9+xFseyMdhPyMqBU8tS4HDxr2LMUwrDgGDXWbKDmJGLKQiPOhiZACZ6FHC7osVomcInY9jnAa
+	 Fc2UBDDEURfOk/G2eU1qgbJ1WsImMwD6rVe3teZEQT7mhxk9+l88xCngqCNI3ZQV5+zvEaFgzdXE
+	 BBr7IR1Z0mkK6WrgAfV5UfvHlRMLQiErhKGW1jMTgYiQZ/OZaGmXlU3j2e+WrPx7tQuWkClRsNCS
+	 3V+RKdEvgmpB596siO0oXH4Lt7Tlaw4y74GCsLwZ+2908YH4mfXZy8y/ETzh9rJUeK59WKOZgI/z
+	 oMaAfQoOkph11S43m9x4IapWOI0XAVStQCesrE+4W3tIXJ3Lo9j/bpJuNnf8PG4ziE0rIDnX0YPu
+	 Ax8CK2MOTy0krzQgAkYfTw4eW2/k7QdyLqRLpB3XarSHb3XkBMXJzW3K2GKrYQPV2wd3nWZL/rlH
+	 J3ji0xixVm5Pg8K/s7K7PfOM4SxvbvqDs0yXBJYCqe41urGXr4jJJ/g4AL+3OftbsAhpHUHCN507
+	 DL4cTNRsEhPQSrJn7tundGa19mhbWndbc/Zl/ooG97VAfAtTZfZUxNCd4pztwvctjvbYmNEkA5Vp
+	 v+rWc0h7Fi/oOdVzmt4h9EqyZ9iQyvgPkkoHlj8o1h9b9CLC18FQroL3hpCkR+JkDbPgFBeak/SQ
+	 3rGEGVPUaCSCdygHHw9CdID33SVdMCZgxM9Yk98if5L8TEEpdGCrGxlzvufEDf3JKFrlVHZw==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Lin Huiyi <xinghui79@qq.com>
+To: s.nawrocki@samsung.com
+Cc: mchehab@kernel.org,
+	krzk@kernel.org,
+	peter.griffin@linaro.org,
+	alim.akhtar@samsung.com,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	Lin Huiyi <xinghui79@qq.com>
+Subject: [PATCH] media: exynos4-is: fimc: Fix reading uninitialized plane sizes
+Date: Mon, 30 Nov 2026 00:54:08 +0800
+X-OQ-MSGID: <20261129165408.772872-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_085051_922525_DCBB2368 
-X-CRM114-Status: UNSURE (   9.08  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_085425_650996_6FF59929 
+X-CRM114-Status: GOOD (  13.04  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,35 +87,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Dienstag, 24. November 2026, 10:21:54 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Xiangyu Zhu:
-> The 1.5 GHz Innosilicon DSI PHY timing table stores its rates in Mbps,
-> whereas the other timing tables and the lookup loop use Hz. When
-> enabling a mode, the driver compares inno->pll.rate in Hz (e.g.
-> 372000000) against timings[].rate in Mbps (e.g. 400), so no entry
-> matches. The loop falls through to the last, fastest entry and programs
-> an excessively large TLPX/LPX counter, preventing panels from decoding
-> low-power DCS initialization commands.
->=20
-> Convert the 1.5 GHz timing table rate values to Hz so the lookup
-> selects the matching entry.
->=20
-> Tested on an RK3506B board: the panel receives the low-power init
-> sequence and the framebuffer console displays properly.
->=20
-> Fixes: 785a9d5bb145 ("phy: rockchip: inno-dsidphy: Add support for rk3506=
-")
-> Signed-off-by: Xiangyu Zhu <jerrytech92@163.com>
+fimc_get_sensor_frame_desc() pre-fills the media bus frame descriptor
+entries from plane_fmt[].sizeimage before invoking the sensor subdev
+operation. The only call site that sets the frame description
+(__video_try_or_set_format(), try=true) passes a properly initialized
+array, but fimc_pipeline_validate() passes a plain uninitialized stack
+array and only wants to query the sensor with get_frame_desc(). The
+pre-fill thus reads uninitialized stack memory and passes it to the
+sensor driver.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Only fill the descriptor entries when the caller is going to set the
+frame description.
 
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+---
+ .../media/platform/samsung/exynos4-is/fimc-capture.c   | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+index 8d7e7b1905..ecfff86f9c 100644
+--- a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
++++ b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+@@ -858,8 +858,14 @@ static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
+ 	int i, ret;
+ 	int pad;
+ 
+-	for (i = 0; i < num_planes; i++)
+-		fd.entry[i].length = plane_fmt[i].sizeimage;
++	/*
++	 * Pre-fill the frame descriptor with the caller provided plane
++	 * sizes. Callers which only query the sensor pass an uninitialized
++	 * array here, so only do this when setting the frame description.
++	 */
++	if (try)
++		for (i = 0; i < num_planes; i++)
++			fd.entry[i].length = plane_fmt[i].sizeimage;
+ 
+ 	pad = sensor->entity.num_pads - 1;
+ 	if (try)
+-- 
+2.56.1
 
 
