@@ -2,97 +2,140 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CCA606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 20:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF63606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 20:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dk3yu5zQ;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=X5oWZ7vx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y2A2GEMS;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W4xvoe1g;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U9nECSnV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=00N670P2vky2YhvgaotKd12B6fd2od54UnZabCuagtk=; b=dk3yu5zQgGw4Nc
-	J+79ByY0f9FpyksmRKqBdAlNNRGjCBgdhzTGG1dVbSH5sTs/Z2PS+q+0x40HvoBXBuHlv4xyLUEmP
-	J5a9qHR3jKuEGQ01NuCJTAHC5yWmy8ItcGUIqMU9Ml2ICAoS8qg+x0gVh/Rad716yQh/T8C37TiE3
-	GROuuiqZ1SBUzTZO9R64zimbcfKvVFXnon+pEoFza6lr/WadFM+p+Z+D0OUz7zbStxl2JQgRFIOMf
-	qM2Z05pwhYJ7OuAyhJtvrC4l0+9/wK/8eBsq2hq08AGZMsMact2aa1XE8KwllqyiOW7e0Tq5MHMdT
-	bz30bBVyVPf5JjGAd2ew==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ecfhAzwDgvi7Mldfgtfc90cpm9hNairKqKiH9MMmmDw=; b=y2A2GEMS1YSIhCLOoeyre1WMLs
+	c8rkuaMTN8qbr0MkuvgRQO1+ANQx6qYs4Mh0qbs/Aeq08pVhjSScoSIP0KkUlrz6nAvZQmcFPKgNs
+	GKf0lmvlEEY7+Vy02ZoD5NPAe/at4fQmyu+WF48JYCmEn4t+SzOl8YPE58IsHOZEb2HintGsR7jFa
+	nB9TqsjBERh2YDitLmeygV8z+pF4dL+q00y2Yf+juGLlfi5wt3sqJDBFtvIUhsS8hd5yPYGhmdhHI
+	GsK6cZWhO+BTQQjKYEBf+Y3YdQog5hzZJXrw/2qKCl7hWWzVVGPb7Tcs8MSLlm2aBJ8YYzlSUsKh+
+	qi2ugWaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXl6F-00000002RIi-2RIb;
-	Sun, 29 Nov 2026 20:02:15 +0000
-Received: from sonic-euwe1-0017.asd.mail.yahoo.com ([34.2.82.16] helo=sonic.asd.mail.yahoo.com)
+	id 1xXl6v-00000002RSh-40D7;
+	Sun, 29 Nov 2026 20:02:57 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXl5v-00000002REL-2G57
+	id 1xXl6q-00000002RRn-0rTU
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 20:01:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1795982513; bh=00N670P2vky2YhvgaotKd12B6fd2od54UnZabCuagtk=; h=From:To:Cc:Subject:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type; b=X5oWZ7vxR5xhpHta/e/bX9pO3YGohMk0ey8ZQ4KC8BttS1phGa8NJ1KsvCDiNj5mz8i+eKQgHToaHhEyooVCWPYJG5Z0zebc3B3VXN/XzdkpUysmwswI/FdTqtwXT/zKsBcmLtzCL8y8DD3hqibcGgVvk/m75pr4K7EBVXFa/UbBc2GzZm5hEDfqA6Jwg9nq8yItLmqOyBXAcnXey3RrbEpnmq3PRTRgkyDPXAU2z5LGwZTKm7k9pN+1c1MX6wy6W+ohaw1hzr34igVfJSOsKf5WYLUHTpKua4s3FO9x1BP+0R99ds30rs2QGeA2h2TjylDr8DZXMkvTat9eYuawQQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795982513; bh=Fd8eOSJ4HegZBHsxr2u/9nb4dHdpuYKwuGLAc8PFhAf=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=eXKq/BKznr8Dom6miTiBno4HpRjSzsxBHTCBeJm2Uxz9expPd8rDFSzMtC5TpsrW+aatd07zkePn8AwQZGHAcZxjuUcC5Hc4FoYupaIGNRk7zKNJhiGUJX+Rtv+BnB1mR1vwcjJZ+jvBX4DmKOLwEFRSA5ebsXN9GNLZutXZ/M7Mg0p3RPE23PxBey3S0lVNoSjbzB1jWlOJfu2gxGitqja2y98UV6XgJP20klCqpcTEJQ9etakxWrVw+daK+bSfZ8p2JZZMEKBAMqEg6grmqrl0oXPA9nvhPuMpaVK7jIyaGVzqPPIy50BoMUBj7e69sAPb8UmyLVW+5fXh/5mUVA==
-X-YMail-OSG: 83lUU8AVM1mVAc_gkq5TjwOEQLzZv3_fSF9vLCu8fBZdS3U5GjoZ.lXe8SkNzce
- E3wCQqrPFZzyBIAiEXB8jX3wZA82_Noz4C7uucsaPoz9.J6C68vwa6bTwbdj5R2hLr3VK9JPx_6N
- mBDV20fOqPm1z4eKXojEdQZGuy8WCLcNEcWEPeIpVHbijaMUncJ2jCdyoEf8Y1fpEQ2ONrt.bxpb
- 7SOoq8xtv3lgDzqCoNlp7dZ2Zohz_vh0TF_7T2SVOGQUCV3OE0tZxf_wdu2O6mPA4zf2LNVX75La
- GZm5zadjCWIZ8MOmdENLxvtsZ69bFunFjL0GUUJJRVbQjlvoGivgTfv5XP286HKOkLJHmmokfw5d
- Dp_SwjqyxF4Sdn89fb3E4Jw8shXnaYBNHkn0vGxbtn8eSWgN8oNYL68UV_JVJvGwlsdcBUff6k5w
- 8w6TgaNqliEW2mkXmUiFFUjxcPw.CeOeUMdiVY9xzPoNz1WLOl1BhVJnmnu84n_B4XYTzbSQYVlU
- FZh3CmL4k0Lfn1iEVdCS66ZUpdhWlQYp1TtaZf1dWCCybL.F5CweZnjYfN76c4IYSJK8ytR.cyhe
- CBXdT7tPxqtq5OPc5p8FRIUmgfPTvCkpHUG4XXqn36KmNXlvWaZSFnI6quJfUfvIKJObDhmCoZzT
- UmC3riInpVVTgiBY9eWbRhLT7Ljz2uE0Ma4HmIsw4lYbCqyVYPcHZM0dYGsdaPaBY1uA00rEmRMZ
- PwjkYmDd25jhrxNcTbxLIDO7QiRpPHEVtjeXap.ZC6fFNne3Bg_MUNioBo57dDegQK5GTH2LN8xX
- 7EwPIjVnu3qk1qXU0VC3dbzgrcFwJ5lrIeMSMB39Jbi8fKhJgjBnUE1hB76GuRS0JmEs.x1pmAG.
- M5kJJ2KWrRaKTBoPJbiPTeACNTKs1x1nO1kGEhriRdaf3_J2F2MQy9MjCKAIRrM2RtQzZh9EY4dQ
- x.nJgeesm.1n827Ps_STkz8faMSd_okZxPpxQdPLu55x5jwt9HZSyJn5QLUkF8iZMXJ99W0oY76d
- HLaSrSFlZOVq_hL2d2H2PatWaHOZ52Y0KoBm8vLzhcgceeyPZwpr0b9pftDHvNRGe6k7dk.jmc_j
- EksqGAeAd992ZwBEtfPONIkaQTnDSmBJ_Vbh3Yptz26GY3cxyA75YDcIcePQVl9UJMev8JBWA5rL
- uHQ9Qil5PsyFx4DEUs4kmod7QJ5LGWORu2hR2BYMLkO6N66ncz.w5Vv5c0Hx2Ly6Zj67EGaRkbx1
- KOxDGbOfdcBjKgbZz1HEopvVcxX3OlA9_x73V0q5NvUJQvMkNXTblRXmL9Ny2oEOfoQPjNzNqPOP
- Fdb6nbhiJPbW_VtyWm77zuFZKqYsNJAZIyW2Zyplh8d3wqTtfhPJCGxkgo9YkweHVUrHBbdgBso_
- fd47fWImovN3SxuAlyWQvt_ruXVzKZ19ShHABsnorf_aPn8wXbu1eXvLFPn53Pbybc9M.M1r36eV
- EW0av36OgkBWO9vJT6A9PGSdJHO_jcbkR82hqc9J22TvOXJfOMvOmBRUqb2m26dOWBJ8uGKaGQ9a
- OMJ_nL20KQbBO4.5DovhLQaAvV9KDBAzSyAGQTXUgRfa0yWphUInLrH.puykq3kzAg8EyVOqL3Mw
- B.7MJ6dDwQTDxmWkVZcT1BY2fenMorCbuR7SI014s.IQtdZKS2cC0SYLxujKC5tnplX_i1ebI7wr
- aOl3so0krhdj5IavaYCw7vQ.hLLtcLR0vGF.OwIN0O5hFGQBWkHCgvsLNjCY4LR0aFiS.lBRYSyH
- sMra7Znr6JBePSk.79kn6jwojUcAoWKosbTe6MdJ7xHfDB7CwBLAZJV31lBZv39nMFbaQj_8tnnb
- As2l1GZvo2GhZ0xz5GsrihbDpRymPSArC6iW1L5c5Y_LEDAlJsTukkCeQjOOSPVFlNsASuaphgiK
- uNw6Rm3mkBUo4f92P2z4x.I8WAHLf7ySf2yPyift8UOrb081l1VzJwGuW.zbNQKORjKMwmiD0gcs
- 6Kst1KFYZzq2xnC1u_2JjvXXsZ15Wqv7hULw8R8iLY2PhgbGsVQ--
-X-Sonic-MF: <tomasz.unger@yahoo.pl>
-X-Sonic-ID: 67ba017f-04e5-46fb-9211-bc17dda954ab
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-101 with HTTP; Sun, 29 Nov 2026 20:01:53 +0000
-Received: from dip37.lsn.ir2.yahoo.com ([87.248.99.46])
-          by hello (SMTP) with SMTP ID 0861a6a73c32b5205d423989d557642c;
-          Sun, 29 Nov 2026 20:01:48 +0000 (UTC)
-From: tomasz.unger@yahoo.pl
-To: Vinod Koul <vkoul@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Tomasz Unger <tomasz.unger@yahoo.pl>,
-	Frank Li <Frank.Li@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>,
-	dmaengine@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] dmaengine: bcm2835-dma: Convert to managed resources
-Date: Sun, 29 Nov 2026 21:01:45 +0100
-Message-ID: <20261129-bcm2835-dma-of-dma-free-v3-2-cdb1c9a32b55@yahoo.pl>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129-bcm2835-dma-of-dma-free-v3-0-cdb1c9a32b55@yahoo.pl>
-References: <20261129-bcm2835-dma-of-dma-free-v3-0-cdb1c9a32b55@yahoo.pl>
+	Sun, 29 Nov 2026 20:02:56 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALGWI2667019
+	for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 20:02:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=ecfhAzwDgvi7Mldfgtfc90cpm9hNairKqKi
+	H9MMmmDw=; b=W4xvoe1gigdlwj16m2g1DbXfuvrRBnYpDwv2n4iUtTYkH4yuZGU
+	xYDZzZP4B0lkCxqVpkQnKW3VXx623t1Ha9thC4bZbbCJnEBVmhSeEky8mfjHU2S3
+	BOffzJKGdkYF8olOGT1EnHPkE5+ui+vsjpkA8tEkHekdFFIfaYX3SMhv3KOELPOY
+	6E599/jsEhvuaK/XIBiT7rCh5ORy7sZYsNVTZxfwXvJZIKcUvjG2dtac/g+uB+Qh
+	YnghvkOUJDX8d1okyORVXfI9CgA9khGcSlybmkUF5YTNz4VD+fHbjNrt+M1JqE9v
+	Pk5XQ+ZfKZmfd07EUoqov+ajwMMdW7Dkntg==
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89bgqk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 20:02:51 +0000 (GMT)
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67be4f2f42eso14710911d50.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 12:02:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1795982570; x=1796587370; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ecfhAzwDgvi7Mldfgtfc90cpm9hNairKqKiH9MMmmDw=;
+        b=U9nECSnVw/eZEAfFUHHDSSLs1RuxeMYux5NxQI+RZl+1MbZt9RUVMNtQfUMp6aJh61
+         M+i5aYFAkvPA8iSpc/KeRZIwWqAHIRWvQ+US32A3Iru2F6//48LnhRuUIPCI/l3Jbvl+
+         JXjcEQgZE43B8XbR4sel5SxUl06vYfbSaRkaqI5FMWi6yIBME9k/2/1sdkG3wUad4sPz
+         U/1sU/j6yXMKbALbplNcPV/Bm3lyiZDhrEtuHelNXtKhxq2vze5ja5yR3GGjHJOvZm4s
+         57LiA+g4f3uESMnL9z96PvvHOfyj3RXKWtgrj+xKsYA/OQz0QksrdAKECsnQSdwdk6CF
+         GpnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795982570; x=1796587370;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ecfhAzwDgvi7Mldfgtfc90cpm9hNairKqKiH9MMmmDw=;
+        b=qDSJZkk1EWVfeikTzCOaXpRa09ocMZicJ/SpcDVG9fBHpkfLTT/b1VgbjYTFO0OkL2
+         GXGP30SSeC4YTG9cKGGMH0GHl4UmAOmKErvD2/v6E0hO1Q4vaiZqfz+GEFd8CPqzcjz7
+         VjqBYRSRUlQdZMiXhCSI/wJCl9TmlhCbBR/h8KnmxGKE7LSEomXPj4Voh0xh5Gvy0w9x
+         lI1OBwORHMQmazGSLQd038AHBcAaw9480XutkSRLa9KNSGKrntEHKNyb94nHIRhADzyf
+         rAoLShNJWSMKvMcIh7JCEOcdzKY2BZKng0NZnfnhOD4pUSfec2A1EgKmmF6hE5Z0rw+3
+         gh5g==
+X-Gm-Message-State: APuU4Z/1a5orSDuBpNtmON6cPeiYchOUQYVFVMZdOFwDkW0RcAjKNrpP
+	hYRyhWNYwXT32/KgAYX8aBD4iZOA8BfA+EEm5lQkfnEJxZomBHzQnrrt59VdVzWIdW2Rpuloljl
+	Rmnsi7SfTcAg7mviZ9drCXTrQFlSnyUZwfzPj7NP0QWykw7jtfnU+9OCeg6+aVYXIWOmwC6SNtI
+	j+iQ==
+X-Gm-Gg: AZFdTZcJ1xy3qK+kjLxLPC2PQ2RZqdXZSGkPc5gutIbDndzGffjGhj9dc+URqw8BfDa
+	i0ZnZy4QtMvASdOoe8EdxzvLpil5Q//wuXNiJFGZxNg7LdRMm5QV4z1bNuWVljwsfEFOFvkH2aP
+	fGuLCtxHW4RJrvUlnqtaxWkpz3rL/3OcZjPNfkhUxF1u/usrgsdiRc26BpfuZ0gf+resee4RRRz
+	GIuPjtkql92bAFtHDMh8HTGfZ7pawDMjOX1AjgE0VXjM4HeuK6kM0Yw8TR9buBYpts/08n+IuMl
+	Ix+1AEqb9aUBq2uIhEDoptOVcwbQkUx2VyY7Q3XSPXOwSIq1DyjPjeNY281vJmZup3dNFYsRgYz
+	pvMR4IkFmubjDn4qO2bdM8G2UEEQmta6qF2jHqgoip9YziYvPH8plICfa+f5g18MHOVsSxuSbpl
+	fHBc1jtuFdcch/FVlzjmKrSfnI9SKqprV37Yvx44ZTn0cLsn8wAB6RLXcsTD8=
+X-Received: by 2002:a05:690e:1388:b0:67c:1cf8:84fc with SMTP id 956f58d0204a3-67df44f731dmr12790939d50.125.1795982570267;
+        Sun, 29 Nov 2026 12:02:50 -0800 (PST)
+X-Received: by 2002:a05:690e:1388:b0:67c:1cf8:84fc with SMTP id 956f58d0204a3-67df44f731dmr12790907d50.125.1795982569689;
+        Sun, 29 Nov 2026 12:02:49 -0800 (PST)
+Received: from hu-sawahn-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb38c903sm2362443185a.19.2026.11.29.12.02.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 12:02:48 -0800 (PST)
+From: Sawan H N <sawan.n@oss.qualcomm.com>
+To: will@kernel.org, mark.rutland@arm.com, anshuman.khandual@arm.com,
+        robh@kernel.org
+Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
+        linux-kernel@vger.kernel.org, ganapatrao.kulkarni@oss.qualcomm.com,
+        trilok.soni@oss.qualcomm.com, ashok.raj@oss.qualcomm.com,
+        jonathan.cameron@oss.qualcomm.com,
+        Sawan H N <sawan.n@oss.qualcomm.com>, stable@vger.kernel.org
+Subject: [PATCH] perf/arm_brbe: fix shift-out-of-bounds in brbinf_get_cycles()
+Date: Mon, 30 Nov 2026 01:32:17 +0530
+Message-Id: <20261129200217.3193798-1-sawan.n@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795982479; l=4990; i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id; bh=fLOqGQPo8XN5x5b8EEF/ke+jSWdCui1cg9HsZ2O0KEY=; b=E7wLDR1isMALOj27sRQlHVNBmMofVAXJmTJJ4LgwfiS/cvi4N1ejS6EyovzqoduehqFKigsA/ rCE9fM/mpAzC+So0cTQaR1/4oPPAN+t54/g5/fYSCg9ROjD/O7ovVxU
-X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519; pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: ypbJuJqbeS80bmVa4mh67cyY2feUZjAw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA3OSBTYWx0ZWRfX1WTazhSt11qZ
+ E44Du/DX4ltPG8YAAxsb1roiMHQHMcZ3MCF8uGmq+GjLcE0+RlHe5ly93jSuCJycmmov6wgM9+u
+ 82/GlArbgihc5Qexnh/T+Iac+81QKz8=
+X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0c84eb cx=c_pps
+ a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=b4QbMQgcCY26UlbiE5AA:9 a=nd2WpGr1bMy9NW-iytEl:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA3OSBTYWx0ZWRfX3tqImixKyg9U
+ 0gl2E8XqOhiQTmUGiLmgdpbXQur0R8c8MYvbeMQov9y5rAYtBFBHLL2rz31KFXRGWJHSNif3lnV
+ t8T6SlDjIEWoYDJeWlK/TJA03CPfeb6Iv/yMP8mhKNdoUg1y2pt7dxGljrjSqdlj6iTK8M1hH7K
+ iwTbzSWlcegAel6d/dkV6rikDS31U5KKHZ6IBNPirMvKJvlEntf4hKRBXVdTVxVp8+/p1HjmIc4
+ 9WHh9iIj/UfHBVtHGDTZIcFUZSv+aPCVhCecImSxc9ZLZkfV4vhce0wEFfb4+XzMTpdH8ILbkNv
+ RTqogCREMxLk+KD92efpCoPGJXzh8cs4fZu/XrYl+xTaAosOh8qTo//Vro6gR/LGPtKmGN4xjIp
+ ZZoJd/zIYyTFk0Nh6PGIzJNWOGhgQgSS6W2PsbfIiijk+bCtS7T/yAl+K2mDpepNnjKMB4wpsMO
+ HOi5tzUw2kG73+wQpNw==
+X-Proofpoint-GUID: ypbJuJqbeS80bmVa4mh67cyY2feUZjAw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ phishscore=0 clxscore=1011 spamscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611290079
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_120155_731931_7C5F3BDF 
-X-CRM114-Status: GOOD (  18.56  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_120252_258350_E9B54D86 
+X-CRM114-Status: GOOD (  14.87  )
+X-Spam-Score: -1.5 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,170 +146,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tomasz Unger <tomasz.unger@yahoo.pl>
+brbinf_get_cycles() computes (mant | 0x100) << (exp - 1) in a u32, but
+CC_EXP is a 6-bit field, so the shift can reach 62. Shifting by 32 or
+more is undefined: UBSAN reports it during "perf record -j any", and
+in practice the shift count wraps, so exp == 33 yields a tiny cycle
+count instead of a saturated one.
 
-bcm2835_dma_probe() registers the OF DMA controller before the DMA
-device, so a client can request a channel from a device that is not
-registered yet.
+    UBSAN: shift-out-of-bounds in drivers/perf/arm_brbe.c:200:26
+    shift exponent 62 is too large for 32-bit type 'unsigned int'
 
-Convert the driver to managed resources and register the OF controller
-last, so that devres frees it first. This removes bcm2835_dma_remove()
-and the error labels. Use dev_err_probe() for the error messages in
-probe.
+Since (mant | 0x100) is 9 bits, the result exceeds U16_MAX once
+exp >= 9. Return U16_MAX for that case before shifting, which bounds
+the shift to 7 on the remaining path. The min() clamp is then
+redundant and is dropped. Decoding for exp < 9 is unchanged.
 
-Suggested-by: Frank Li <Frank.Li@kernel.org>
-Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
+Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
+Cc: stable@vger.kernel.org # 6.17+
+Signed-off-by: Sawan H N <sawan.n@oss.qualcomm.com>
+Reviewed-by: Ashok Raj <ashok.raj@oss.qualcomm.com>
 ---
- drivers/dma/bcm2835-dma.c | 80 +++++++++++++++++++++--------------------------
- 1 file changed, 36 insertions(+), 44 deletions(-)
+ drivers/perf/arm_brbe.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-index cf29d897450e..b3870c444a14 100644
---- a/drivers/dma/bcm2835-dma.c
-+++ b/drivers/dma/bcm2835-dma.c
-@@ -822,8 +822,9 @@ static int bcm2835_dma_chan_init(struct bcm2835_dmadev *d, int chan_id,
- 	return 0;
+diff --git a/drivers/perf/arm_brbe.c b/drivers/perf/arm_brbe.c
+index 073d14584741..ee096d8eb2e5 100644
+--- a/drivers/perf/arm_brbe.c
++++ b/drivers/perf/arm_brbe.c
+@@ -187,9 +187,13 @@ static u16 brbinf_get_cycles(u64 brbinf)
+ 	if (!exp)
+ 		return mant;
+ 
++	/* (mant | 0x100) << (exp - 1) exceeds U16_MAX from exp == 9 */
++	if (exp >= 9)
++		return U16_MAX;
++
+ 	cycles = (mant | 0x100) << (exp - 1);
+ 
+-	return min(cycles, U16_MAX);
++	return cycles;
  }
  
--static void bcm2835_dma_free(struct bcm2835_dmadev *od)
-+static void bcm2835_dma_free(void *data)
- {
-+	struct bcm2835_dmadev *od = data;
- 	struct bcm2835_chan *c, *next;
- 
- 	list_for_each_entry_safe(c, next, &od->ddev.channels,
-@@ -831,6 +832,11 @@ static void bcm2835_dma_free(struct bcm2835_dmadev *od)
- 		list_del(&c->vc.chan.device_node);
- 		tasklet_kill(&c->vc.task);
- 	}
-+}
-+
-+static void bcm2835_dma_unmap_zero_page(void *data)
-+{
-+	struct bcm2835_dmadev *od = data;
- 
- 	dma_unmap_page_attrs(od->ddev.dev, od->zero_page, PAGE_SIZE,
- 			     DMA_TO_DEVICE, DMA_ATTR_SKIP_CPU_SYNC);
-@@ -894,10 +900,9 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
- 		pdev->dev.dma_mask = &pdev->dev.coherent_dma_mask;
- 
- 	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
--	if (rc) {
--		dev_err(&pdev->dev, "Unable to set DMA mask\n");
--		return rc;
--	}
-+	if (rc)
-+		return dev_err_probe(&pdev->dev, rc,
-+				     "Unable to set DMA mask\n");
- 
- 	od = devm_kzalloc(&pdev->dev, sizeof(*od), GFP_KERNEL);
- 	if (!od)
-@@ -939,19 +944,21 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
- 	od->zero_page = dma_map_page_attrs(od->ddev.dev, ZERO_PAGE(0), 0,
- 					   PAGE_SIZE, DMA_TO_DEVICE,
- 					   DMA_ATTR_SKIP_CPU_SYNC);
--	if (dma_mapping_error(od->ddev.dev, od->zero_page)) {
--		dev_err(&pdev->dev, "Failed to map zero page\n");
--		return -ENOMEM;
--	}
-+	if (dma_mapping_error(od->ddev.dev, od->zero_page))
-+		return dev_err_probe(&pdev->dev, -ENOMEM,
-+				     "Failed to map zero page\n");
-+
-+	rc = devm_add_action_or_reset(&pdev->dev, bcm2835_dma_unmap_zero_page,
-+				      od);
-+	if (rc)
-+		return rc;
- 
- 	/* Request DMA channel mask from device tree */
- 	if (of_property_read_u32(pdev->dev.of_node,
- 			"brcm,dma-channel-mask",
--			&chans_available)) {
--		dev_err(&pdev->dev, "Failed to get channel mask\n");
--		rc = -EINVAL;
--		goto err_no_dma;
--	}
-+			&chans_available))
-+		return dev_err_probe(&pdev->dev, -EINVAL,
-+				     "Failed to get channel mask\n");
- 
- 	/* get irqs for each channel that we support */
- 	for (i = 0; i <= BCM2835_DMA_MAX_DMA_CHAN_SUPPORTED; i++) {
-@@ -994,49 +1001,34 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
- 		/* initialize the channel */
- 		rc = bcm2835_dma_chan_init(od, i, irq[i], irq_flags);
- 		if (rc)
--			goto err_no_dma;
-+			return rc;
- 	}
- 
- 	dev_dbg(&pdev->dev, "Initialized %i DMA channels\n", i);
- 
--	/* Device-tree DMA controller registration */
--	rc = of_dma_controller_register(pdev->dev.of_node,
--			bcm2835_dma_xlate, od);
--	if (rc) {
--		dev_err(&pdev->dev, "Failed to register DMA controller\n");
--		goto err_no_dma;
--	}
-+	rc = devm_add_action_or_reset(&pdev->dev, bcm2835_dma_free, od);
-+	if (rc)
-+		return rc;
- 
--	rc = dma_async_device_register(&od->ddev);
--	if (rc) {
--		dev_err(&pdev->dev,
--			"Failed to register slave DMA engine device: %d\n", rc);
--		goto err_of_dma;
--	}
-+	rc = dmaenginem_async_device_register(&od->ddev);
-+	if (rc)
-+		return dev_err_probe(&pdev->dev, rc,
-+				     "Failed to register slave DMA engine device\n");
-+
-+	/* Device-tree DMA controller registration */
-+	rc = devm_of_dma_controller_register(&pdev->dev, pdev->dev.of_node,
-+					     bcm2835_dma_xlate, od);
-+	if (rc)
-+		return dev_err_probe(&pdev->dev, rc,
-+				     "Failed to register DMA controller\n");
- 
- 	dev_dbg(&pdev->dev, "Load BCM2835 DMA engine driver\n");
- 
- 	return 0;
--
--err_of_dma:
--	of_dma_controller_free(pdev->dev.of_node);
--err_no_dma:
--	bcm2835_dma_free(od);
--	return rc;
--}
--
--static void bcm2835_dma_remove(struct platform_device *pdev)
--{
--	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
--
--	of_dma_controller_free(pdev->dev.of_node);
--	dma_async_device_unregister(&od->ddev);
--	bcm2835_dma_free(od);
- }
- 
- static struct platform_driver bcm2835_dma_driver = {
- 	.probe	= bcm2835_dma_probe,
--	.remove = bcm2835_dma_remove,
- 	.driver = {
- 		.name = "bcm2835-dma",
- 		.of_match_table = of_match_ptr(bcm2835_dma_of_match),
-
+ static int brbinf_get_type(u64 brbinf)
 -- 
-2.56.1
+2.34.1
 
 
