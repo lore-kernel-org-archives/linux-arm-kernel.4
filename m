@@ -2,112 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C639606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 08:49:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08946606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 08:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PCHCM9ZP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=G/WRWyK1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iGZR7/57;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsyGdo5/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=; b=PCHCM9ZP+QC2gGtsRCMdQz6Yag
-	BqID3+znd/5bzhXtvEgDrIvIutTnx1RM1gUkhFA9sZJ7cPtTcvYDmh2zCia6vSo/PH7yX9P4AzR+I
-	/5Ht0yCvMqLiltxBDSBJ02pUDPfMN3Rt+uuxkOr22yGxxQOYcHdtyWwe7tbHmb3KfXKz457BMRO7v
-	o0ke+jU4WZadGmk18YHD4VGB30pi1fDkrJMdcdjFeLFvQ+GZYE+zLE45cyDhmmvRRvs2/fEdnY21W
-	66es1p9E1rnzDmfc5gE/Oz8VbhWNYPT3Qe99xZX/zuo6uJX7JOBzt1NsJQESD+EAfIwbMwbCVPwCv
-	DQ0IUxHA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7V876ZDrUJZ8C5fHIYngXWyQQs9QHjvfkpE1fIVREA0=; b=iGZR7/57yszZlC
+	kVYsapK40Py4vUs0Vyxeo35birFzOfs2hTkU2rPz1IDsrzSB3tOuc7lJtrGZ2Jsolqd1+rxfUXNbD
+	hO1sCDvVpeSQxHkEedIvnZnXsX9uRTmXc/J8psravM8WVodmbkTxD4bjYs4oM+d3/z9DBB2IfObER
+	WL0qIQ4H07oKyDZOgflPvcj2qiVYLRTKYKGSFXtAKBOjYwDVcr6EgXdqf0/I9ZNMBlQbSA5jRt365
+	5IXWDlV7O9ZSTkTLo4ZTXKWbNoYGzx/4dIsLsLDjWI41Iglmi944OzQBfdZkccci6gFhumvOQOZqa
+	u6qEkYvq+IlEfifZDuqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXab7-00000001hob-3YdO;
-	Sun, 29 Nov 2026 08:49:25 +0000
-Received: from mail-qk1-x734.google.com ([2607:f8b0:4864:20::734])
+	id 1xXabM-00000001hrW-0JHK;
+	Sun, 29 Nov 2026 08:49:40 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXab5-00000001hoA-36Bn
+	id 1xXabL-00000001hrD-1a3I
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 08:49:25 +0000
-Received: by mail-qk1-x734.google.com with SMTP id af79cd13be357-9496577d4c4so1082518485a.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
-        d=google.com; s=arc-20260327;
-        b=b2c3KBHD2FE011BF7GV3Bxw3hBXs4L82Nls2ASC5vOW26qWTZ1231IJC7spiwO7ucT
-         U5UQtXGeD8enz8u2LL8HhZXS6rLEmXNTuYT9iJcnwZ1yidHdjzdcQb2WA+TjrhCfomkR
-         uWqUUdUk+XlSWH8B5wKdU2TWUnXpN+lQqxIX9ViIB2vHAuZKTDJY+5jsYTY6NfgmT3gY
-         WQUfhqmwHih7KNI0slQsWNRUhiEZZ0rphP8rzR4LMP+xfY0iEb0MyIsOZlr4NSL5D0U8
-         2gdTlYHZE9x8LtEFKiQKNv9Glq0qjsPtUfOOhiPhQ5/CmSLlzBrfZH6XhHtm3fGLltxT
-         tNzg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        fh=JanhRDaFJmboW+YjmaCFtmKYsJ46p9D9+vOxq/fXkc0=;
-        b=NXiiOdVys8nnZZfCjT8HY2WDSCtAuCxFRMHA6NZcm0SuLklwm+ElXR+V8LrfLYapxW
-         ZYYovG6Kb3KmGUrl3xYqXHHx4f8zEtCmz+bKsmONXziWNYiXdyURhYyx4ND9xbDDTWKj
-         youDzqpu62yimPqcBG/yPEci+LXNy6YGTg4WAn3zhH3zwxmw3pv4VG3VR01lbHZoOZ4V
-         0apVzNo6Y2YreR2ajMtvqv4llZg1dcj4EBIgEzW1AZIHd2vxqqF82IvDxUY8Ys7Cm+tF
-         +dNmaf21+G5n+LD96fORa/fBrim/nuAxqMPjTCygexT7MUDyeL+SwbcEOa8hrTLsMH7Y
-         +gGA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162; x=1796546962; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        b=G/WRWyK1aVawlOP5pqkYSHDWKVS1KWBcEOHYLbau/5HaUu6gotncsxwixBJ18Tpc18
-         YjGw6qOj3eMQ/JRBjhjPpw67iaPVqIIx1EGZhdY2NJvAB9iTLXtr990PJMh7u2IBbIc3
-         yoEFuxcsCj1CnLQeWICs0OmE8RYBFtiATdse+Mp8vBGE1jNAcy6CfLKdWLzrD/L3hZDn
-         CzPTAnBN+JUAEDQvCaPZbiz+pWts1mQr1Jkqmx/u/9ftwZms0DY4dxFhPxl/VM/97BbI
-         7yyLXiWxuPLLYsWFZTibMsXPOKQruvaDtcog2zL0biurWjS8/Vk1RC5d4rifQ3PschbJ
-         8c0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942162; x=1796546962;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        b=ECl6u+pCT+luhK6H928nZQ1CFCNritmwheuAvtjbgvNz3XPRgSbJWfqEKL3Zrlp9li
-         uqG4eVsmHdVS0e9K6qCyiL/sF8Wwm5ItDmaeeDq3ecrvEN2wqzlN4cxNzEHYX3GN3Tgu
-         xjYWcNah8qQN1t3/2GbJWi7CYdFAqUVorSG2Yex3+6Z/G7wbqDWhwPtOFVX8dt/QVt0R
-         OsFrzp1tDuirEeuwPYnaEpJX8HcF/6FZyKAfuazqeGyD9Gvu3x3b3UpAUukFnCnM9Mvi
-         ++dH7xpYd7SNAtFR37iBeIVin2+c9obEExLOyCfic679ZJfmw+qGKEk98hN///bBcM4Y
-         lIIg==
-X-Forwarded-Encrypted: i=1; AL+hErEZAoJLsaSYjoXmfwdeQjtWFgetyHGafvYCDlDUoTAmYGRWKGVVpX3eLgBXuKF0W8EfhUTKOfOyBg1l/G981MTV@lists.infradead.org
-X-Gm-Message-State: APuU4Z9LsQhZm9HJ3nw4WTphY9k5Stm4EMvDxZj0Poz46H1GIuUU9LLd
-	uVL1KZSUKFY2SDKnvOV4vUPSabhMtBYgm1fUg+YdgkEzgThdby2Wg7/zafhkyszsiEcKve+76vx
-	UjAZf1te8PXjUa7+gW197/7XsXNyXPPNHURcsQVAL0wVw4cwI/QJPPu+7oA==
-X-Gm-Gg: AZFdTZfad7XLZFHCLTeEF0tgfsVN8M9WrimBgSxwyzZxAafQPJE74odd5qm5S5AJ5OW
-	CklZdnsWu1uCImUrapdAZCH7zuMh9A2Kj/yuwD+CA/c0Wf4ijHFxGkxuivTbljBdkW2ik99mCUf
-	s2fUYSNUbW3ipSLuleO+AMwBOf2U3CBA8vtp/7B17nfkxIpGSvYEhL2eepD7hzvx9LOPb75gcHy
-	JtORbuXAUagMa/B3T6d28D5IqjQjY75yEqKg0EnIsUN165bPUEOzebpvy6NFj2SyN+ndLg7FPOw
-	EdFW3Dq57R0mwovVdWi/W+Cy1IkzR/Sz6Ek/EBSr6a/LrhDm1r1gxY3N7EATKUoZCuX39R2Slbj
-	14FoHt6tLobbYNqQa6B5H5hBWXBcPXIgNPlla7gFYziJDIx+QcsQDov/v15D4J54iFsbmhq57f+
-	/4fy+RTYwXs+GL8495G1Y=
-X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
- af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
- 00:49:21 -0800 (PST)
+	Sun, 29 Nov 2026 08:49:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BA5D14486A;
+	Sun, 29 Nov 2026 08:49:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BA31F000C1;
+	Sun, 29 Nov 2026 08:49:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795942178;
+	bh=7V876ZDrUJZ8C5fHIYngXWyQQs9QHjvfkpE1fIVREA0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OsyGdo5/2xIIiUgqpxMdYZbPhGefzm94k6MmPBnJzCUv+JvXjgwW17djvCPHxIw05
+	 MrMA5TH0kU458i5UM9T4jZTlQtovHBAcH1c56ekjVWjQo09eGs88RVBQfb0pMGM2Vf
+	 OK41lU0ircAtwfA2vQ+ywjYNXkltdEg+YXOQtJXAI389kypS12Hd8eYr3hmlwx+Fyj
+	 /ACp7Oq37b7UQ1Kt1Psj047/8O22VV/aQRAQm/XdAbw8CwH0T0Nw9trVeFD9hJpmXK
+	 kDINrCdfvvYJSrvxvhbR10Ps5dEK/SiE/74oog1Wl21R1RW4C0LKROTt8Hx92ZeUyh
+	 xIqAmmnDFkorA==
+Message-ID: <1bc6b056-cae7-4ff1-b1f3-760a2d7a64e6@kernel.org>
+Date: Sun, 29 Nov 2026 09:49:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
- <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net> <20261026-illegal-gifted-rooster-047a1a@quoll>
-In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 09:49:10 +0100
-X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
-Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
-Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_004923_888759_05F75E20 
-X-CRM114-Status: GOOD (  24.45  )
-X-Spam-Score: -1.9 (-)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/6] dt-bindings: soc: Add Cortina Systems CS7542
+ global controls
+To: Fil Dunsky <filipp.dunsky@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261127-cs7542-syscon-v5-0-d5a373c72b05@gmail.com>
+ <20261127-cs7542-syscon-v5-1-d5a373c72b05@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-cs7542-syscon-v5-1-d5a373c72b05@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,75 +118,106 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: Nishanth Menon <nm@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, linux-doc@vger.kernel.org, Kees Cook <kees@kernel.org>, Bjorn Andersson <andersson@kernel.org>, linux-remoteproc@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, Andrei Aldea <a-aldea@ti.com>, David Airlie <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Tomeu Vizoso <tomeu.vizoso@gmail.com>, Tvrtko Ursulin <tursulin@ursulin.net>, Markus Elfring <Markus.Elfring@web.de>, linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, linaro-mm-sig@lists.linaro.org, Chirag Shilwant <c-shilwant@ti.com>, Beleswar Padhi <b-padhi@ti.com>, Jani Nikula <jani.nikula@linux.intel.com>, Shuah Khan <skhan@linuxfoundation.org>, Robert Nelson <robertcnelson@gmail.com>, Randolph Sapp <rs@ti.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, Tero Kristo <kristo@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "Andrew F. Davis" <afd@ti.com>, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
->
-> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
-> > Allow specifying a second sub-mailbox that could be used by the firmwar=
-e
-> > in addition to the first one, which is taken by remoteproc.
-> >
-> > This is required by firmware that doesn't use rpmsg for their
-> > communication with the Linux kernel.
-> >
-> > Assisted-by: LLM
->
-> Drop
->
-> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
->
-> DCO mismatch.
->
-> >
-> > ---
-> >
-> > v3:
-> > - Initial version
-> > ---
-> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
-++++----
-> >  1 file changed, 6 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
-oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > index 278b88b7f906..d6319c8e96f8 100644
-> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > @@ -51,10 +51,12 @@ properties:
-> >
-> >    mboxes:
-> >      description: |
-> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
-> > -      communication with the remote processor. This property should ma=
-tch
-> > -      with the sub-mailbox node used in the firmware image.
-> > -    maxItems: 1
-> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
-> > +      communication with the remote processor. The first is the one th=
-e
-> > +      remoteproc core uses and should match the sub-mailbox node used =
-in the
-> > +      firmware image. The second is optional.
->
-> Instead list the items with description and minItems: 1. Don't repeat
-> constraints in free form text.
+On 27/11/2026 21:50, Fil Dunsky wrote:
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: cortina,cs7542-syscon
+> +      - const: syscon
+> +      - const: simple-mfd
 
-All feedback taken in v4, thanks.
 
-Tomeu
+You do not have any children, this cannot be a simple-mfd.
 
-> > +    minItems: 1
->
-> Best regards,
-> Krzysztof
->
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  "#clock-cells":
+> +    const: 1
+> +
+> +  "#reset-cells":
+> +    const: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - "#clock-cells"
+
+
+Also, reset-cells should be required.
+
+
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    syscon@f0000000 {
+> +        compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
+> +        reg = <0xf0000000 0x100>;
+> +        #clock-cells = <1>;
+> +        #reset-cells = <1>;
+> +    };
+> diff --git a/include/dt-bindings/clock/cortina,cs7542-clock.h b/include/dt-bindings/clock/cortina,cs7542-clock.h
+> new file mode 100644
+> index 000000000..c68c6ba20
+> --- /dev/null
+> +++ b/include/dt-bindings/clock/cortina,cs7542-clock.h
+> @@ -0,0 +1,13 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +#ifndef _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
+> +#define _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
+> +
+> +#define CS7542_CLK_APB	0
+> +#define CS7542_CLK_CPU	1
+> +#define CS7542_CLK_AXI	2
+> +
+> +#define CS7542_CLK_PCIE0	3
+> +#define CS7542_CLK_PCIE1	4
+> +#define CS7542_CLK_PCIE2	5
+> +
+> +#endif
+> diff --git a/include/dt-bindings/reset/cortina,cs7542-reset.h b/include/dt-bindings/reset/cortina,cs7542-reset.h
+> new file mode 100644
+> index 000000000..136d21432
+> --- /dev/null
+> +++ b/include/dt-bindings/reset/cortina,cs7542-reset.h
+> @@ -0,0 +1,20 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +#ifndef _DT_BINDINGS_RESET_CORTINA_CS7542_H
+> +#define _DT_BINDINGS_RESET_CORTINA_CS7542_H
+> +
+> +#define CS7542_RESET_PCIE0	0
+> +#define CS7542_RESET_PCIE1	1
+> +#define CS7542_RESET_PCIE2	2
+> +
+> +/* Reserved legacy composite ID; never reinterpret it as an individual line. */
+
+This is confusing. Please do not add legacy bindings. Drop everything
+which is legacy here.
+
+> +#define CS7542_RESET_NE		3
+> +#define CS7542_RESET_NI		4
+> +#define CS7542_RESET_FE		5
+> +#define CS7542_RESET_TM		6
+> +#define CS7542_RESET_SCH		7
+> +#define CS7542_RESET_QM		8
+> +#define CS7542_RESET_DMA		9
+> +#define CS7542_RESET_NI_XRAM	10
+> +#define CS7542_RESET_FLASH	11
+> +
+
+Best regards,
+Krzysztof
 
