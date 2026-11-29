@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13925606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 10:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE891606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 10:09:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZIhiKBhd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXCHzxGL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M3DeHGVm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cqh1KFFy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MqhbB1jf4ZOCIn6AjL5TnLRPukQvPSoIOAD/aXqbP7I=; b=ZIhiKBhd6brQ/tjsAeGL2FjMMK
-	b3Q9g/azlH1ytB4ZVNQmloTeR0MCnINyEYQ8SGzdkkNRB42BcWIBP2hDa6Vd2NzHpY5VX2RHs/JqL
-	rZIJZN75/zzkr1bVLle6uX1YGSqTki3Ei4RFALo0jny0UPhXX9AO+GtudJ7uUS3VfQQPgNfWNqc4x
-	riVuOIqpdysKSxMwMou3mcRhaEO6VpQDFRyr9OkESvZE9UyrRm5QOpaagDPGJHh8vDB2uPEDhUg+T
-	oHclrYw5nFTi1yQ+a/JMZ5zfykme4LfGLKygd8YkOwPWc0nS3tSIQ2y+5Lx0P5MJpoFmRAYCt0Wli
-	iiKaThHg==;
+	bh=lE6NlHREcORnUmSvs/vXD4SifRKWb+VolxOXlySP1/4=; b=M3DeHGVmJMTS659b+rg/3jSBJ2
+	YDpbsacrErOY1TqylfvVFq6Fprf4Hht2EcFvkn5BlKt/2uSFZDwtQ2isTj4cbNiCzLBLUGZe4DzjU
+	zpcUrp5bpZPA+Us4RrgZII0msCyKFt+BZ7Skd5pay+vLT6q3AVuTItuf8lGBm3bCO1rFcF+LLxU69
+	1jYQPJMDn4bDgxdFofFqhbq/dua0eCmkrTWMRFA4T1TJS8Q7yvrwea0UR8G9gnvjeWnIE4dOrrCr4
+	bqa4pGY+Anbm9bweEUb/OCXoPxT1Sddq6oeiKsvsWr9urWgGLWz0ewjK1QB9Rpsum4iUyJDy0PxKX
+	7Yn9ZYYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXbo7-00000001o1I-1CSV;
-	Sun, 29 Nov 2026 10:06:55 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXbpv-00000001oCx-2OBE;
+	Sun, 29 Nov 2026 10:08:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXbo6-00000001o1B-24Yw
+	id 1xXbpu-00000001oCp-1npr
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 10:06:54 +0000
+	Sun, 29 Nov 2026 10:08:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 96B3C61196;
-	Sun, 29 Nov 2026 10:06:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438351F00896;
-	Sun, 29 Nov 2026 10:06:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E1870407D3;
+	Sun, 29 Nov 2026 10:08:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22D91F0092A;
+	Sun, 29 Nov 2026 10:08:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946813;
-	bh=MqhbB1jf4ZOCIn6AjL5TnLRPukQvPSoIOAD/aXqbP7I=;
+	s=k20260515; t=1795946925;
+	bh=lE6NlHREcORnUmSvs/vXD4SifRKWb+VolxOXlySP1/4=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aXCHzxGLAp9NBTShm03cbTgNGUHCKaucvtHWC/xmOhonp6ZHnnTZaYbaJ52tZ4qZB
-	 OYzu5KqxWx/CMr9ne8n3dByK0ACpFzRb+ZxFRM9/+nsLuXcif90yODDURIZHmy7gcF
-	 xPQ1ISqar8LidRGzFEpsjv/Ky6h77M+dkXKRW8FSW2NIbqkLhBKBBMjvE0MdpA6M8Q
-	 tf5jnjDylE7GbsuJqkch1+k8wJrHjzfer0JMghFyV5IaWSdljgrM5fhS7diWitrSc4
-	 uLk+VLKSi44/YWApz/IHUftifebtdAgcU+qSjYPX03lSf6oM2bpbJICGNO2ALzhYGt
-	 6Wy53I9wJk21g==
+	b=Cqh1KFFyxX1JU6h4E/1VCt7wVgLCbYa02IUtSowLB2Y0ca1Hd3E7iMciXEfiBOAd5
+	 s5dXIJ5CvRw2iJ3SN8kjgsUCbY/sJs7keiyoGIsHYMDqVYbJlm9rJtde/ok0YDhvBC
+	 LSuAa5bEDrhnHoCNdukoM/h32DmGqQ6aPEK2/ETyHlBvoEXnc+XGDDfhJmnAR10XWi
+	 XBSmP55D7GEBXx9Ul/bz/5LNb+MRLT0Oeu0P7QeqXasaHDIgphk95/tuL9Is9Q5lnC
+	 nf6VPcsoGvS7YnLa0zMEm3xHdsygvoPkNxMLs4ectOKxeQzBB7YkchfsLN5C+mwCn8
+	 YNeFVvdKEzxrw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xXbo2-00000004bsn-3Ycr;
-	Sun, 29 Nov 2026 10:06:50 +0000
-Date: Sun, 29 Nov 2026 10:07:42 +0000
-Message-ID: <87jylwne6p.wl-maz@kernel.org>
+	id 1xXbpr-00000004buz-3Dat;
+	Sun, 29 Nov 2026 10:08:43 +0000
+Date: Sun, 29 Nov 2026 10:09:44 +0000
+Message-ID: <87ik1gne3b.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Fuad Tabba <fuad.tabba@linux.dev>
 Cc: Thomas Gleixner <tglx@kernel.org>,
@@ -65,10 +65,9 @@ Cc: Thomas Gleixner <tglx@kernel.org>,
 	Fuad Tabba <tabba@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/5] irqchip/gic-v3-its: Zero ITTs reused from the ITT pool
-In-Reply-To: <20261127120623.891129-5-fuad.tabba@linux.dev>
+Subject: Re: [PATCH v3 0/5] irqchip/gic-v3-its: Fixes to table allocation and the ITT pool
+In-Reply-To: <20261127120623.891129-1-fuad.tabba@linux.dev>
 References: <20261127120623.891129-1-fuad.tabba@linux.dev>
-	<20261127120623.891129-5-fuad.tabba@linux.dev>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -89,34 +88,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 12:06:22 +0000,
+On Fri, 27 Nov 2026 12:06:18 +0000,
 Fuad Tabba <fuad.tabba@linux.dev> wrote:
 > 
-> Commit b08e2f42e86b5 ("irqchip/gic-v3-its: Share ITS tables with a
-> non-trusted hypervisor") moved sub-page ITTs from kzalloc_node() to a
-> genpool. An ITT freed back to the pool goes to the next device as the
-> previous one left it. MAPD is then UNPREDICTABLE: "When V == 1, the
-> specified ITT does not contain all zeros" (IHI 0069H.b, 5.3.10).
+> Hi folks,
 > 
-> Zero every ITT that comes from the pool. The ITS then no longer needs
-> the pages added to the pool zeroed, so drop __GFP_ZERO from their
-> allocation. A pKVM guest shares each new pool page with the host,
-> though, and pkvm_set_memory_decrypted() doesn't zero what it shares, so
-> the host now sees that page's old contents.
+> Changes since v2 [1]:
+>   - Dropped __GFP_ZERO from the pages added to the ITT pool. (Marc)
+>   - Added Cc: stable to patch 3. (Marc)
+>   - Changed patch 2's prefix to irqchip/gic-v4.1. (Zenghui)
+>   - Collected Reviewed-by from Zenghui. (thanks!)
+> 
+> Five fixes to how the ITS driver sets up the memory the GIC reads.
 
-I really don't see what this pKVM comment adds to the reasoning, and
-it reads like an AI leftover. By definition, if we don't zero the
-pages, we see the old content. If pKVM needs to prevent this, it can
-do it itself, but that has nothing to do with the driver.
+With the commit message on patch #4 fixed:
 
-Thanks,
+Reviewed-by: Marc Zyngier <maz@kernel.org>
 
 	M.
 
