@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CA4606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 19:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7E4606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 19:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v9haNqam;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJxbFJMW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jQYQZrTY;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NevmrPrV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,81 +14,83 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HO5YFMWvn/yBF2dLUIv2PwuKmDvLW5aFhtT111wxskU=; b=v9haNqamlE0Mo/gAQkcBd0+7B/
-	GsBQVRLzrkzItu1CSXuXoQbmpTIRGq7xFSQexPWBLyf0O/AOki37vhoPFUnBfVyjVm454JMoS/mcU
-	ZhySRLtEvfhhqPW1r+skKDwgnFlDjnH8ftY1FK/mJLtMnzhXrJWtDDTHj3fs9Qg3C4CruoLIvdRAH
-	hGmUYSf1Ubt7tiVwwjLvRPvD5rZj6MthEEVJlwyFcZtKQ1FdCzBugOC8R5ffWRiZ4/+6z+8N54A7e
-	MpUKEV4xPkNG30VDd566ZtJSTssV7nGUQMjPT8h1uqdemflVY+X+BnLx9O5MbLgI4jwNo2gnf1d9a
-	QOQCJU5w==;
+	bh=DUGBMOfVnpA4cHYmKnhcUMnfxjyWbVana5dxfWIKKDQ=; b=jQYQZrTYXh2fXksesgCGd6cyTq
+	glE83Er+bIjrDNcuqTpJlYLTZR2+6h0lKOwfGZmolyzTfpYoXnqt3CL92BHpuzdV0RNWUTq3R4IO6
+	VPSBXAXN9oyupt96fKmm7ffH3bhh/FIiBpvyLxrnVmlJ2rQtHToMFvwoPPlnzdwGI9dJv0vfJHPVn
+	whFKbLictzxAIVCQEqbTPukBdf5OvR50rE0l97S6ZmeuwqeeZq6T4x07hbhI1yanudkZ3XQkMnuS7
+	7UJ8eSbNZ2DcOxFqVQv43qRiiy0ETEArtK/m//M5IaNj7MDQfUxVsrymgLEeGpkpgtXYeQ5pXSeoT
+	HmwkbHHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkj3-00000002Pip-34Wn;
-	Sun, 29 Nov 2026 19:38:17 +0000
-Received: from mail-lf1-x132.google.com ([2a00:1450:4864:20::132])
+	id 1xXkja-00000002PrT-3bZt;
+	Sun, 29 Nov 2026 19:38:50 +0000
+Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkj2-00000002Pi0-0xqN
+	id 1xXkjY-00000002Pq2-2p1L
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 19:38:17 +0000
-Received: by mail-lf1-x132.google.com with SMTP id 2adb3069b0e04-5c148d4dbfbso8012689e87.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 11:38:15 -0800 (PST)
+	Sun, 29 Nov 2026 19:38:50 +0000
+Received: by mail-lj1-x22f.google.com with SMTP id 38308e7fff4ca-3ab3b29a298so79968751fa.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 11:38:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795981094; x=1796585894; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1795981127; x=1796585927; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HO5YFMWvn/yBF2dLUIv2PwuKmDvLW5aFhtT111wxskU=;
-        b=OJxbFJMW8od/3nKb/BcLfEiIXdfUNQiSDLug+RXnt91l4CbyF8NMzzJcsn0a+D9WQN
-         1d8ISaeOu3iSuH8tSUdu/fVGoeyoyNbsOFRaxWAZELSUG6DLrsy5w/l+sS60oznBaMsd
-         /CV6sRdbnDwj8a9SAtvuSIw6tAxG7SqxVydtQa593sTmgCPPxlMGt3rI5VI2tENO7V6L
-         jeOuvq/U9EoszQUHrhhOgl9h8Tio5wTiESjYSpfWiBBSfYXBu4NQej0dVAagsJ8xNO1l
-         bXhJ8KFbvRHfWRVxmw3BgEzlwB7FSZIwTlkcx0q1Fta5gl8QYD1kMtX6eWdfJL5dkTBT
-         PV2Q==
+        bh=DUGBMOfVnpA4cHYmKnhcUMnfxjyWbVana5dxfWIKKDQ=;
+        b=NevmrPrVXHQlTXVxQ40jjQ0UHKnYGlHRn5AVXaodyOcKkXRTDNtQyLqPZJSNXeSdeO
+         X4MFO/fPHX9LzgKyfgsfpr5Vwb/D7ZxFnX4z7C/AaRyDK8BEc2mqxATJhJvCgIWR7z4g
+         zKNdQygY0BrhJ52TDJ8zZ6bZQMLU1oMISKgEtJLeCwNr0oZe0pdGgOeI41Sod2fG1jq/
+         UnF6IAu0TDGugLgyr1CKbeHYZXz2MoMK22KrkHxiLnrU0WnUM/7GANqeffghpDPLKlfP
+         ZEKY+1/Fko58SusjjgOYXgrJnmMcOwxJiKQyho+EACo6WwAWiAqygcb0gbgsjzCkyNYC
+         3oZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795981094; x=1796585894;
+        d=1e100.net; s=20260707; t=1795981127; x=1796585927;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HO5YFMWvn/yBF2dLUIv2PwuKmDvLW5aFhtT111wxskU=;
-        b=QXN8sokRzFNi2oyV/ChlOj2TWQXn/6KZv2cfoQbkdbTMqFNWPgc73tOCTBpl41idMf
-         oPI3xM1OzTxUVXFQaAoLR5rVY63i5tiqNTt+1h+ZyfdfrCCQXiR1fA+DWLSasDTLGFB6
-         ndYrgJJ69YmJMA1gPtX59aJYoUl6YK4B09liBeo6RbN9RBLXZrdxC07gEKFZ69ARwgsn
-         FTj7CmsKwLYJsOOXEbjDnsnVbLAiw+AigjB9SewoKJEjBjnQRakUfAJi+0jNM/rG8l4W
-         yTDwZPVWbFCF9o50rUemyDW3nxfVOzGu545a4rtCQ5dJH0iCPVog2SXvZugH0MvbtgO+
-         5Jew==
-X-Forwarded-Encrypted: i=1; AL+hErEJ7otErAbcF4J4Bn1Msz2ihmRszf4Iec67m+QN2PyCE7eRB6m/5KO+COSuAhsU21yFySmyvv4t6b8zvus3uQyV@lists.infradead.org
-X-Gm-Message-State: APuU4Z/pNW9bp+OE5UoeYb8EX664aYkUxH+ObZXcHM7a6HFGn8SEVYFM
-	dDna9MYRRi2y9436wc4aYO8E12VYTo9nWzWna4FI5NapCVXekZuAwKTZ
-X-Gm-Gg: AZFdTZfGGXRmvXkWdhs5Q0+o8IcBnA/ScyAkwNo7FpuMg7Wu1Yq54F7r+jqTQmniHrE
-	RJjfHsWeMtWWGFkqwviW2r490EajapfZ103vrW2p318BBLAWyFIjS/afarbHCN6JrrE9HCWTrnh
-	ml4x1R6+om40aCtJcyyY//tPTpNfCd0HbRHqhBnUxl1Rj6qoyotEncKmJpWCp8vvnGUEjHO+9JI
-	0ZeyggAKM8BZ2JUUgWzsShHlyuqxV4Y8DVKCTPj5WqClyikOxkd7wqLiPpPZICK2fs4rc1SSgAF
-	mPXfS0AuUMEb5dpS0iiITbIkzousrPGR+EcByEc38MUL3NAsqG45kystaAzJEbqsuztHXhB9kN9
-	dhW/MCnALstGGBpxRj2Z65G9HeKgKpr+pKOIzVmqGJtQrQz1megmRc4kqvjlKi78kcNgzrFNQM5
-	wPThwHdPoJyFDHo1TJ8d9TR1D/CG7vpICTr1o4qGSFkq3hr9GktKaOGIMOsBwSLz6gphi7xLhqL
-	m64D3PRyU21/7D8/nBYWD+JfggO0pJPsOVxgWZ3mSifXPQCK+xYG7vUXKmOtdfL9VtwXGMC43B2
-	LXmB7zIbSGjoIoc6KI75q54i0wYTZg==
-X-Received: by 2002:a05:6512:224d:b0:5bf:d0d5:3b12 with SMTP id 2adb3069b0e04-5c1bc805a72mr11263152e87.42.1795981094205;
-        Sun, 29 Nov 2026 11:38:14 -0800 (PST)
+        bh=DUGBMOfVnpA4cHYmKnhcUMnfxjyWbVana5dxfWIKKDQ=;
+        b=Khqvix4ivrI4mcql47QBhC+NNG8BgQkVtfGmG0J/KQGaCBn2faxgdsbqGX/MmXU78J
+         a+1nHNzEIL+0nK5U3Yyqel7x2TjMMpIsOpKMRVEkkAFuOUXjOIVQXuC6PhaTLKPLlrQR
+         ZmKHX9HEPnym7kU2g1GjTJ2bAWFtM2fi2RY3YpL556700ZMEeag3ouZ/TEbv3K//zSBw
+         JJWET8lSRMADGhSvwr+QwXnr3x2VZApNWaCo2oWPvAgIL990RzZW7VZHApHzRK8iueU6
+         jXdaDR5vHe9HFf0VQ5EfKwEogjXrwzIX7BFBvLtX86hZoAAMjh8TmPvDGKic1VNrVs3g
+         uh6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFw1dy7yQQlMR1JnWnKS7ZJJLIg5wP1A7fBPVDPKfbl+bMo48PumuNQQGTdsIWdBNcXjBGm9KmuqFA2paW8tKsO@lists.infradead.org
+X-Gm-Message-State: APuU4Z9IFh4HYcS0JdJGPdME5qQmeL9Degp1vEGH9cWt1MAj8rB5GAzm
+	sb0KjailrZrxtN33qqT/nkq4KfY9GrXdH+l56OqcsOf7BrdOnKV5EzXb
+X-Gm-Gg: AZFdTZfa5SFbjT/5oo3q9zc4hjI68U2Q4GGOIKrQc3kbR88oGNheH9r955bO/REgsOj
+	rOdMsc0L8FwURkDvIU6H3gt7kLnwRluyQU5I4NvOS3mSaKuKik9VNit5RQr2fqPd/pCIoKUe+RC
+	ime8jZ+FhGFPfHQuOPDi8X2nEOxus8Tob1dDB7T4GDxESMtmXBVQ9kSBOvsTuCnrLcYzBXkDun0
+	RRVowgYDBJX3gcjJmaPUD0QgVvSX9LF0ALrhgKAUq2ldW+I6w3BNNZbjXBulb9Llb8JAkBCCZHr
+	TMaDvO2GGB8lmulFsbplxj9XnpXwW+I/2BA1wZ/KSz3yr6A9OyJP8GqDxOLKOUKy4b3BxksjMd/
+	cRN3dCl/jBPl58+TxQNK+tCTx7gnmaRXHV4VSXkfBWyy9zyUUajsAuxPd8cEVrhlP1BpgSldnuV
+	rhUkjswmBP0A+iu52YSO7bmBoyCtBVRILsmNkCfYQbjwDvKao6KSt9HE2TJV3bZITJLER6FCMor
+	zyFYuIYKTrDju9UUvaVEEEH57ECNH4JRHAZu4p9FODo7QCu5uOtozXX3dc4pKA9M64VSAt2A/Wg
+	XcynbPzyz+cQdlp3hWV2XsOl7C7dFlcdpiGNKVWuJ3HpSFdY1tE=
+X-Received: by 2002:a05:6512:1247:b0:5bf:cf80:aa76 with SMTP id 2adb3069b0e04-5c1bc57644cmr9010825e87.0.1795981126635;
+        Sun, 29 Nov 2026 11:38:46 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.38.11
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.38.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:38:13 -0800 (PST)
+        Sun, 29 Nov 2026 11:38:46 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, linux-pm@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] pmdomain: imx: gpc: Abort power-on on reset clock failure
+To: Daniel Golle <daniel@makrotopia.org>,
+ Aurelien Jarno <aurelien@aurel32.net>,
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+ Olivia Mackall <olivia@selenic.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Subject: [PATCH] hwrng: rockchip - handle reset deassertion errors in probe
 Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598034233.2.15063208684049946861.pattern-ext-127.22@gmail.com>
+Message-ID: <179598034269.2.13563565241278722159.pattern-ext-132.23@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_113816_289885_F3E574F4 
-X-CRM114-Status: GOOD (  17.22  )
+X-CRM114-CacheID: sfid-20261129_113848_931782_F9474694 
+X-CRM114-Status: GOOD (  14.01  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,105 +110,42 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The i.MX6 GPC needs the domain's reset clocks running during power-up
-so reset can propagate to its peripherals. On i.MX6SX, the PU domain's
-GPU clock can fail to prepare when it uses a PLL3-derived parent and
-PLL3 times out waiting for lock on first prepare. The driver still
-requests power-up, disables and unprepares the failed clock, and reports
-success. The unmatched cleanup can trigger clock framework warnings.
+The RK3588 RNG uses an SCMI reset. After assertion succeeds, the
+deassert request can fail before reaching firmware, for example if SCMI
+cannot allocate a transmit transfer. rk_rng_probe() ignores the error
+and can register an RNG that remains in reset and cannot supply data.
 
-Abort before issuing the GPC request if clk_prepare_enable() fails.
-Unwind the previously enabled clocks in reverse order, call
-regulator_disable() if the domain supply was enabled, and return the
-original error. Have both DT initialization paths release their clock
-handles and return the error before initializing or registering the
-domain.
+Return the deassertion error through dev_err_probe() before setting up
+runtime PM or registering the hwrng. Keep the reset delay and rely on
+the existing managed resource cleanup.
 
-The tool traced the error paths,
-ran git diff --check and checkpatch, and built the ARM i.MX6 GPC object
-with generic PM domains enabled and with PM disabled. Runtime and
-hardware reproduction were not performed.
+Verification
+included static control-flow review, git diff --check, checkpatch, and
+driver object builds for ARM64 Rockchip with SCMI reset enabled and for
+x86-64 COMPILE_TEST with reset and PM disabled. Runtime and hardware
+reproduction was not performed.
 
-Fixes: 00eb60a8b4f7 ("ARM: imx6: gpc: Add PU power domain for GPU/VPU")
+Fixes: 8eff8eb83fc0 ("hwrng: rockchip - add support for rk3588's standalone TRNG")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/pmdomain/imx/gpc.c | 28 +++++++++++++++++++++++-----
- 1 file changed, 23 insertions(+), 5 deletions(-)
+ drivers/char/hw_random/rockchip-rng.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pmdomain/imx/gpc.c b/drivers/pmdomain/imx/gpc.c
-index abca5f449a226..d881e4d61a40f 100644
---- a/drivers/pmdomain/imx/gpc.c
-+++ b/drivers/pmdomain/imx/gpc.c
-@@ -101,8 +101,11 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
- 	}
+diff --git a/drivers/char/hw_random/rockchip-rng.c b/drivers/char/hw_random/rockchip-rng.c
+index fc389832c72f5..e6259831c3e7e 100644
+--- a/drivers/char/hw_random/rockchip-rng.c
++++ b/drivers/char/hw_random/rockchip-rng.c
+@@ -414,7 +414,9 @@ static int rk_rng_probe(struct platform_device *pdev)
  
- 	/* Enable reset clocks for all devices in the domain */
--	for (i = 0; i < pd->num_clks; i++)
--		clk_prepare_enable(pd->clk[i]);
-+	for (i = 0; i < pd->num_clks; i++) {
-+		ret = clk_prepare_enable(pd->clk[i]);
+ 		reset_control_assert(rst);
+ 		udelay(2);
+-		reset_control_deassert(rst);
++		ret = reset_control_deassert(rst);
 +		if (ret)
-+			goto disable_clks;
-+	}
- 
- 	/* Gate off domain when powered down */
- 	regmap_update_bits(pd->regmap, pd->reg_offs + GPC_PGC_CTRL_OFFS,
-@@ -126,6 +129,14 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
- 		clk_disable_unprepare(pd->clk[i]);
- 
- 	return 0;
-+
-+disable_clks:
-+	while (i--)
-+		clk_disable_unprepare(pd->clk[i]);
-+	if (pd->supply)
-+		regulator_disable(pd->supply);
-+
-+	return ret;
- }
- 
- static int imx_pgc_get_clocks(struct device *dev, struct imx_pm_domain *domain)
-@@ -191,8 +202,11 @@ static int imx_pgc_power_domain_probe(struct platform_device *pdev)
++			return dev_err_probe(dev, ret, "Failed to deassert reset\n");
  	}
  
- 	/* initially power on the domain */
--	if (domain->base.power_on)
--		domain->base.power_on(&domain->base);
-+	if (domain->base.power_on) {
-+		ret = domain->base.power_on(&domain->base);
-+		if (ret)
-+			goto put_clocks;
-+	}
- 
- 	if (IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)) {
- 		pm_genpd_init(&domain->base, NULL, false);
-@@ -207,6 +221,7 @@ static int imx_pgc_power_domain_probe(struct platform_device *pdev)
- 
- genpd_err:
- 	pm_genpd_remove(&domain->base);
-+put_clocks:
- 	imx_pgc_put_clocks(domain);
- 
- 	return ret;
-@@ -375,7 +390,9 @@ static int imx_gpc_old_dt_init(struct device *dev, struct regmap *regmap,
- 			if (ret)
- 				goto clk_err;
- 
--			domain->base.power_on(&domain->base);
-+			ret = domain->base.power_on(&domain->base);
-+			if (ret)
-+				goto put_clocks;
- 		}
- 	}
- 
-@@ -394,6 +411,7 @@ static int imx_gpc_old_dt_init(struct device *dev, struct regmap *regmap,
- genpd_err:
- 	for (i = 0; i < num_domains; i++)
- 		pm_genpd_remove(&imx_gpc_domains[i].base);
-+put_clocks:
- 	imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
- clk_err:
- 	return ret;
+ 	platform_set_drvdata(pdev, rk_rng);
 -- 
 2.34.1
 
