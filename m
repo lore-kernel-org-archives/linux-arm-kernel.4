@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08946606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 08:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D198606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 08:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iGZR7/57;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsyGdo5/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e3knw6Fa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5165gN1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7V876ZDrUJZ8C5fHIYngXWyQQs9QHjvfkpE1fIVREA0=; b=iGZR7/57yszZlC
-	kVYsapK40Py4vUs0Vyxeo35birFzOfs2hTkU2rPz1IDsrzSB3tOuc7lJtrGZ2Jsolqd1+rxfUXNbD
-	hO1sCDvVpeSQxHkEedIvnZnXsX9uRTmXc/J8psravM8WVodmbkTxD4bjYs4oM+d3/z9DBB2IfObER
-	WL0qIQ4H07oKyDZOgflPvcj2qiVYLRTKYKGSFXtAKBOjYwDVcr6EgXdqf0/I9ZNMBlQbSA5jRt365
-	5IXWDlV7O9ZSTkTLo4ZTXKWbNoYGzx/4dIsLsLDjWI41Iglmi944OzQBfdZkccci6gFhumvOQOZqa
-	u6qEkYvq+IlEfifZDuqw==;
+	List-Owner; bh=o7USUz2skbcDW2ma/u+sGVcLkuN5v6R3gZN0+eYazBY=; b=e3knw6FaHufWSO
+	6+gj0SxBLK4Rz6oKkmXUqG8A8RtaTSW6fEP+GrpXY33zzWYvRTa8gI+hq4mahE3404MEPuIdsPAtZ
+	Qfwcucgx5qm0AbU5V1YAy29Ic+xnAwcaA4FxsH7XnkUM2+eSjnEaUZa/YR8dse3yUxV4RNbakoPPQ
+	nAZUIIK9i2u9IpLoYujjd8v6sRa/aZzJTf4ExCeNnA9MoBs4Shi7ap9e/4/MZBYplEG37S8iH+vZK
+	98v1pyWjZ6yzN7rly9hZ+5JkfuNsvmk+gtklriuOOcs3DiVChOUBucXVCP5Ov/l9pfAAfImwg0GmG
+	dZA///YTrjzoAKRsSA5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXabM-00000001hrW-0JHK;
-	Sun, 29 Nov 2026 08:49:40 +0000
+	id 1xXadY-00000001i4P-1KAi;
+	Sun, 29 Nov 2026 08:51:56 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXabL-00000001hrD-1a3I
+	id 1xXadX-00000001i4J-2Dmg
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 08:49:39 +0000
+	Sun, 29 Nov 2026 08:51:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BA5D14486A;
-	Sun, 29 Nov 2026 08:49:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BA31F000C1;
-	Sun, 29 Nov 2026 08:49:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4C62C43C84;
+	Sun, 29 Nov 2026 08:51:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C9B11F00897;
+	Sun, 29 Nov 2026 08:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942178;
-	bh=7V876ZDrUJZ8C5fHIYngXWyQQs9QHjvfkpE1fIVREA0=;
+	s=k20260515; t=1795942315;
+	bh=o7USUz2skbcDW2ma/u+sGVcLkuN5v6R3gZN0+eYazBY=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OsyGdo5/2xIIiUgqpxMdYZbPhGefzm94k6MmPBnJzCUv+JvXjgwW17djvCPHxIw05
-	 MrMA5TH0kU458i5UM9T4jZTlQtovHBAcH1c56ekjVWjQo09eGs88RVBQfb0pMGM2Vf
-	 OK41lU0ircAtwfA2vQ+ywjYNXkltdEg+YXOQtJXAI389kypS12Hd8eYr3hmlwx+Fyj
-	 /ACp7Oq37b7UQ1Kt1Psj047/8O22VV/aQRAQm/XdAbw8CwH0T0Nw9trVeFD9hJpmXK
-	 kDINrCdfvvYJSrvxvhbR10Ps5dEK/SiE/74oog1Wl21R1RW4C0LKROTt8Hx92ZeUyh
-	 xIqAmmnDFkorA==
-Message-ID: <1bc6b056-cae7-4ff1-b1f3-760a2d7a64e6@kernel.org>
-Date: Sun, 29 Nov 2026 09:49:32 +0100
+	b=Q5165gN15pMW/HOFcvJSpRSGwnc8d4yGLamV/ljmsFH7g63C8P7DoH7AVduUAXnCX
+	 Xq0LTz/0WFb/uHeHTs71JAPsShspqU2DvtNT1DiJIzUYCSsfgHcdQDxyOtj4euQDZe
+	 2YTPbGYNmxmpUgx+uneC2MVPkWqfiKjK3PopBQmTRx40AHRxmnAwrg6cOlQmOCGhlq
+	 IVdmavyXHShywz/cV1IqkpJGdbgOWszMRI6V++lyRP6KPVqhHlsk/nDJ6f5HTH2eNK
+	 ECqR9YnQaGDMWaCFsgspl6uUUoEBOKds33JaY93V5RRlecj/O1tj3PxwLRyYS61F0m
+	 CcSMewNKOhBUw==
+Message-ID: <9b8a2d99-a910-4630-8b28-6d467b345459@kernel.org>
+Date: Sun, 29 Nov 2026 09:51:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/6] dt-bindings: soc: Add Cortina Systems CS7542
- global controls
+Subject: Re: [PATCH v5 2/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
+ pin mux
 To: Fil Dunsky <filipp.dunsky@gmail.com>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
  <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
@@ -60,7 +60,7 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-gpio@vger.kernel.org
 References: <20261127-cs7542-syscon-v5-0-d5a373c72b05@gmail.com>
- <20261127-cs7542-syscon-v5-1-d5a373c72b05@gmail.com>
+ <20261127-cs7542-syscon-v5-2-d5a373c72b05@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,7 +106,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261127-cs7542-syscon-v5-1-d5a373c72b05@gmail.com>
+In-Reply-To: <20261127-cs7542-syscon-v5-2-d5a373c72b05@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -128,95 +128,38 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 27/11/2026 21:50, Fil Dunsky wrote:
+> +        pinctrl {
+> +            compatible = "cortina,cs7542-pinctrl";
 > +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: cortina,cs7542-syscon
-> +      - const: syscon
-> +      - const: simple-mfd
-
-
-You do not have any children, this cannot be a simple-mfd.
-
+> +            reset-pins {
+> +                function = "gpio";
+> +                pins = "gpio37";
+> +            };
 > +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#clock-cells":
-> +    const: 1
-> +
-> +  "#reset-cells":
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - "#clock-cells"
-
-
-Also, reset-cells should be required.
-
-
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    syscon@f0000000 {
-> +        compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
-> +        reg = <0xf0000000 0x100>;
-> +        #clock-cells = <1>;
-> +        #reset-cells = <1>;
+> +            aux-uarts-pins {
+> +                function = "uart";
+> +                pins = "gpio72", "gpio73", "gpio74", "gpio75",
+> +                       "gpio76", "gpio77";
+> +            };
+> +        };
 > +    };
-> diff --git a/include/dt-bindings/clock/cortina,cs7542-clock.h b/include/dt-bindings/clock/cortina,cs7542-clock.h
-> new file mode 100644
-> index 000000000..c68c6ba20
-> --- /dev/null
-> +++ b/include/dt-bindings/clock/cortina,cs7542-clock.h
-> @@ -0,0 +1,13 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +#ifndef _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
-> +#define _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
-> +
-> +#define CS7542_CLK_APB	0
-> +#define CS7542_CLK_CPU	1
-> +#define CS7542_CLK_AXI	2
-> +
-> +#define CS7542_CLK_PCIE0	3
-> +#define CS7542_CLK_PCIE1	4
-> +#define CS7542_CLK_PCIE2	5
-> +
-> +#endif
-> diff --git a/include/dt-bindings/reset/cortina,cs7542-reset.h b/include/dt-bindings/reset/cortina,cs7542-reset.h
-> new file mode 100644
-> index 000000000..136d21432
-> --- /dev/null
-> +++ b/include/dt-bindings/reset/cortina,cs7542-reset.h
-> @@ -0,0 +1,20 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-> +#ifndef _DT_BINDINGS_RESET_CORTINA_CS7542_H
-> +#define _DT_BINDINGS_RESET_CORTINA_CS7542_H
-> +
-> +#define CS7542_RESET_PCIE0	0
-> +#define CS7542_RESET_PCIE1	1
-> +#define CS7542_RESET_PCIE2	2
-> +
-> +/* Reserved legacy composite ID; never reinterpret it as an individual line. */
 
-This is confusing. Please do not add legacy bindings. Drop everything
-which is legacy here.
+Skip the example here and make the parent device schema example complete.
 
-> +#define CS7542_RESET_NE		3
-> +#define CS7542_RESET_NI		4
-> +#define CS7542_RESET_FE		5
-> +#define CS7542_RESET_TM		6
-> +#define CS7542_RESET_SCH		7
-> +#define CS7542_RESET_QM		8
-> +#define CS7542_RESET_DMA		9
-> +#define CS7542_RESET_NI_XRAM	10
-> +#define CS7542_RESET_FLASH	11
-> +
+> diff --git a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+> index 59bd1cfe3..384c0eac2 100644
+> --- a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+> +++ b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+> @@ -39,6 +39,10 @@ properties:
+>    "#reset-cells":
+>      const: 1
+>  
+> +  pinctrl:
+> +    type: object
+> +    $ref: /schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
+
+OK, so this explains previous odd choice. Please re-order these patches
+and this hunk goes to MFD patch which will be 2/6.
 
 Best regards,
 Krzysztof
