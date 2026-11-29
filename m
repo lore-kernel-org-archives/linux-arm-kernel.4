@@ -2,73 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB87C606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 16:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9D6606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 16:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z/0kFdGL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wocS/hpV;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=A+JH+zB8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rQ3EmzSkGhLvmIcSafwlmOPEmEsZSr7frQbOzaXtDUg=; b=Z/0kFdGLfnKu5g
-	OGR9EjqBgRHHnwXCLz9KMMA1WpC2kTl/4fXQW7FZLkThQGrOc08f/3pV8C/YbdcmSRg2HLch5sHgJ
-	7i99H4HjkexfwjYMQ1NU+xxl2TlG/i2xKjIVtg45vTqTJ8n/MaKSO0vAYKz7ToNNeb4uQV44K9RZl
-	b8xG0jeRaFeA5m7fyrVw3/AtD42hjAV5gCe0K1JlHoxvkQIKmxGuWPUS9qgjuMmjWSaxsSs54oWyz
-	DdfsGi0jdb0KXfQHNwVJi2F9wh7eF6otRRujv7hf7Hzo949xrDdu+t5v7HdhEDHYjZz3O9lPojk/4
-	IxbPv23wYkpChrRwCQOg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=T8qmAMdRcUcSkTDa2vdS/PFoizY4YAUJ2HVjQxnHQxk=; b=wocS/hpVMsZ8dMaZO8cXTzaM4c
+	cj5SZpUc1OFVzF9y9+u6iKBBCypAhXG8sNqg1Zu4EZKY1uSRE1B86Qsm5DE7a4IUUSjpx/f/WZExR
+	4bUCzKo0XEA2rr/J8u0OSudoXB/i4R0OT0QvnQ9QFEkvi9EjjAqSpcsb6WuZqneD1L1vLurOawZjR
+	gk2W0GmVwurY2JQ7leucoLXW/5Jabfh30Z5fC9keUMYejlB9erFML4HIbgotpF757jd8jB2tNeKoU
+	zOsDvROjMx8gILWA9lHm4Hotl/v+XK58r1RCYi6/wTV3lFC1u/RQ8oBch8DwQaqRJaD+LtPL8xmdX
+	mi/Auhow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXhT3-00000002DB6-3v0Y;
-	Sun, 29 Nov 2026 16:09:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXhkA-00000002Er6-157h;
+	Sun, 29 Nov 2026 16:27:14 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXhT2-00000002DAz-3kNS
+	id 1xXhk6-00000002EqQ-0dhl
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 16:09:32 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1FD83431DE;
-	Sun, 29 Nov 2026 16:09:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95EA1F000C1;
-	Sun, 29 Nov 2026 16:09:26 +0000 (UTC)
+	Sun, 29 Nov 2026 16:27:12 +0000
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566456040;
+	Mon, 30 Nov 2026 00:27:06 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: mani@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org
+Subject: [PATCH] clk: bm1880: Release clocks before unmapping their registers
+Date: Mon, 30 Nov 2026 00:27:05 +0800
+Message-ID: <20261130-7242f82796-u06-0@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E5=9B=9E=E8=A6=86=3A_=5BPATCH=5D_PCI=3A_aspeed=3A_Dro?=
- =?utf-8?q?p_PROBE=5FPREFER=5FASYNCHRONOUS_to_fix_enumeration_race?=
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Jacky Chou <jacky_chou@aspeedtech.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-aspeed@lists.ozlabs.org, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <SEYPR06MB513455ADB80786FF8E4AD6A89D452@SEYPR06MB5134.apcprd06.prod.outlook.com>
-References: <20261109-aspeed-pcie-sync-probe-v1-1-71cc9e718623@aspeedtech.com>
- <179539502571.13869.8848645925220262755.b4-reply@b4>
- <SEYPR06MB513455ADB80786FF8E4AD6A89D452@SEYPR06MB5134.apcprd06.prod.outlook.com>
-Date: Sun, 29 Nov 2026 21:39:22 +0530
-Message-Id: <179596856291.2288.11802318260827917932.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6646;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=I6ZC9jypf4y/NSzJew8thfQ8O4iJYuPQ4kDxau3zJXo=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDE41cEwApynWobCRUZ/60B6HpbJRH6fYz4vJ2
- NW1+fvqdFqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCawxONQAKCRBVnxHm/pHO
- 9dwLCACOOsodCIkBfUSxAuKo4QcSwlrqyUtlCA/HNOE5vfi1apHFnT08EpuOBKjnBsM5Ae0DnNw
- h/dKSUUyEDtvWGrVoYL6IdHK4HjYmYpLgo0RrhaUCAokt3Gf8KjyM1RqIRCFYCBPlgqlAHlN8RZ
- +merR5Gxpvg014ZhVZ+oGYT6KuFoHUVryVKJMAdD6ocWWw5VRosW337gtEi0np8N8Val8Q+mw9d
- zS6vZ1KPKpSXlSYkxh/BlilpPF6IPQiDfqrOymC/tJaWwJhO7W71jjJP4ioW5e3zUVyD/FNQgmw
- 0RIRl1ZoyPYqj8aBdVi/5WHieh2R/J4WQ/FalyxUP8KPuW5v
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22821b28803a1kunmf63729e24a2b3c
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUsZVhlIQkhJTB9CTh9NTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=A+JH+zB8x7XSyPbQYqY1XlxJehlk0yTanU5qNFWaChB1MfKOQV0ox55XstAmcEnu1IBpg+XvP77i1R+g0F7PC/hkymZ49xAjHN78HsBvMsJjjx9ArFZJuBH60V793m9r+X8HW1aGsaHD7ryk8+4gU8ULfwe4+3XBksxYsfbGkfw=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=T8qmAMdRcUcSkTDa2vdS/PFoizY4YAUJ2HVjQxnHQxk=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_082711_329507_D7ABEC0A 
+X-CRM114-Status: GOOD (  18.27  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,121 +70,446 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-23 05:21 +0000, Jacky Chou wrote:
-> Hi Mani,
-> 
-> Thank you for your reply.
-> 
-> > > The ASPEED PCIe RC driver opts in to asynchronous probing via
-> > > PROBE_PREFER_ASYNCHRONOUS. This allows the driver core to probe it on
-> > > a kthread in parallel with other drivers instead of waiting for it to
-> > > finish during the synchronous probe pass.
-> > >
-> > > On boards where a PCIe endpoint driver is bound early (e.g. built into
-> > > the kernel or probed from an initcall that runs before late_
-> > > initcall), this races against the RC driver: the EP driver can start
-> > > probing before the RC driver has finished enumerating the bus, so the
-> > > EP device is not yet present and the EP driver fails to bind.
-> > >
-> > > Remove PROBE_PREFER_ASYNCHRONOUS so the RC driver probes
-> > synchronously
-> > > again, guaranteeing that bus enumeration completes before any
-> > > downstream EP driver's probe() runs.
-> > >
-> > 
-> > I don't understand the problem here. EP drivers will get enumerated only
-> > during bus scan, which depends on the RC driver's pci_host_probe() call.
-> > 
-> > Are you saying that the PCI devices are created before RC driver probe and
-> > gettting enumerated? Not sure how that can happen.
-> > 
-> 
-> We found there is a NIC from Realtek (10ec:8168) could reproduce this.
-> The following log is from dmesg when booting on our system.
-> 
-> ```
-> [    2.127140] aspeed-pcie 120f0000.pcie: PCI host bridge to bus
-> ** replaying previous printk message **
-> [    2.127140] aspeed-pcie 120f0000.pcie: PCI host bridge to bus 0001:00
-> [    2.127158] pci_bus 0001:00: root bus resource [bus 00-ff]
-> [    2.127168] pci_bus 0001:00: root bus resource [mem 0x80000000-0x9fffffff]
-> [    2.127259] pci 0001:00:00.0: [1a03:1150] type 01 class 0x060400 PCIe Root Port
-> [    2.127281] pci 0001:00:00.0: PCI bridge to [bus 00]
-> [    2.127291] pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
-> [    2.127299] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
-> [    2.127311] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
-> [    2.127324] pci 0001:00:00.0: enabling Extended Tags
-> [    2.130479] pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
-> [    2.130629] pci 0001:01:00.0: [10ec:8168] type 00 class 0x020000 PCIe Endpoint
-> [    2.130780] pci 0001:01:00.0: BAR 0 [io  0x0000-0x00ff]
-> [    2.130796] pci 0001:01:00.0: BAR 2 [mem 0x00000000-0x00000fff 64bit]
-> [    2.130808] pci 0001:01:00.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
-> [    2.130966] pci 0001:01:00.0: supports D1 D2
-> [    2.130972] pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
-> [    2.131287] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
-> [    2.131324] pci 0001:00:00.0: bridge window [mem 0x80000000-0x800fffff]: assigned
-> [    2.131335] pci 0001:00:00.0: bridge window [mem 0x80100000-0x801fffff 64bit pref]: assigned
-> [    2.131344] pci 0001:00:00.0: bridge window [io  size 0x1000]: can't assign; no space
-> [    2.131351] pci 0001:00:00.0: bridge window [io  size 0x1000]: failed to assign
-> [    2.131368] pci 0001:00:00.0: bridge window [io  size 0x1000]: can't assign; no space
-> [    2.131375] pci 0001:00:00.0: bridge window [io  size 0x1000]: failed to assign
-> [    2.131385] pci 0001:01:00.0: BAR 4 [mem 0x80100000-0x80103fff 64bit pref]: assigned
-> [    2.131411] pci 0001:01:00.0: BAR 2 [mem 0x80000000-0x80000fff 64bit]: assigned
-> [    2.131434] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: can't assign; no space
-> [    2.131440] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: failed to assign
-> [    2.131455] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: can't assign; no space
-> [    2.131462] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: failed to assign
-> [    2.131476] pci 0001:00:00.0: PCI bridge to [bus 01]
-> [    2.131485] pci 0001:00:00.0:   bridge window [mem 0x80000000-0x800fffff]
-> [    2.131494] pci 0001:00:00.0:   bridge window [mem 0x80100000-0x801fffff 64bit pref]
-> [    2.131504] pci_bus 0001:00: Some PCI device resources are unassigned, try booting with pci=realloc
-> [    2.131510] pci_bus 0001:00: resource 4 [mem 0x80000000-0x9fffffff]
-> [    2.131517] pci_bus 0001:01: resource 0 [io  size 0x1000]
-> [    2.131524] pci_bus 0001:01: resource 1 [mem 0x80000000-0x800fffff]
-> [    2.131531] pci_bus 0001:01: resource 2 [mem 0x80100000-0x801fffff 64bit pref]
-> [    2.131876] pcieport 0001:00:00.0: enabling device (0000 -> 0002)
-> [    2.133870] pcieport 0001:00:00.0: PME: Signaling with IRQ 68
-> [    2.134638] r8169 0001:01:00.0: enabling device (0000 -> 0002)
-> [    2.135491] ------------[ cut here ]------------
-> [    2.135497] WARNING: kernel/module/kmod.c:145 at __request_module+0x1bc/0x2c0, CPU#0: kworker/u16:1/41
-> [    2.455514] Modules linked in:
-> [    2.458928] CPU: 0 UID: 0 PID: 41 Comm: kworker/u16:1 Tainted: G        W       T   7.4.0-rc3+ #8 PREEMPT(full)
-> [    2.470290] Tainted: [W]=WARN, [T]=RANDSTRUCT
-> [    2.475147] Hardware name: AST2700 EVB (DT)
-> [    2.479812] Workqueue: async async_run_entry_fn
-> [    2.484874] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-> [    2.492645] pc : __request_module+0x1bc/0x2c0
-> [    2.497506] lr : __request_module+0x1b8/0x2c0
-> [    2.502367] sp : ffff8000820bb370
-> [    2.506061] x29: ffff8000820bb370 x28: ffff000006ed6000 x27: ffff000006ed5000
-> [    2.514032] x26: ffff000006ed60b8 x25: ffff000005d5ea80 x24: 0000000000000000
-> [    2.522004] x23: ffff000006ed5000 x22: ffff80008098fd6c x21: 0000000000000001
-> [    2.529976] x20: 00000000001cc915 x19: ffff800081470d78 x18: 0000000000000002
-> [    2.537948] x17: 0000000000000000 x16: 0000000000000001 x15: 0000000000000000
-> [    2.545920] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000001
-> [    2.553891] x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
-> [    2.561861] x8 : ffff8000820bb428 x7 : 0000000000000000 x6 : 0000000000000000
-> [    2.569831] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000030
-> [    2.577802] x2 : 0000000000000008 x1 : ffff80008008ba74 x0 : 0000000000000001
-> [    2.585774] Call trace:
-> [    2.588499]  __request_module+0x1bc/0x2c0 (P)
-> [    2.593363]  phy_request_driver_module+0x118/0x17c
-> [    2.598713]  phy_device_create+0x238/0x264
+BM1880 registers clocks against device-managed register mappings but
+never removes the clocks on unbind or provider registration failure. A
+remaining clock can then read the unmapped registers.
 
-Ah, the classic PHY/driver core issue with async probing. We were bitten by it
-already [1], but no fix yet.
+Manage the registrations and composite clock parts with the device, and
+unwind the entire set if a registration fails. Keep the PLL and divider
+initialization data available for a subsequent bind.
 
-I'll apply this one.
+This issue was found by our static analysis tool under development.
 
-- Mani
+Fixes: 1ab4601da55b ("clk: Add common clock driver for BM1880 SoC")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/clk/clk-bm1880.c | 188 +++++++++++++++++----------------------
+ 1 file changed, 83 insertions(+), 105 deletions(-)
 
-[1] https://lore.kernel.org/linux-pci/20260226101032.1042-1-linux.amoon@gmail.com/
+diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
+index da8ff672ee0f..68166c76d32d 100644
+--- a/drivers/clk/clk-bm1880.c
++++ b/drivers/clk/clk-bm1880.c
+@@ -59,6 +59,7 @@
+ static DEFINE_SPINLOCK(bm1880_clk_lock);
+ 
+ struct bm1880_clock_data {
++	struct device *dev;
+ 	void __iomem *pll_base;
+ 	void __iomem *sys_base;
+ 	struct clk_hw_onecell_data hw_data;
+@@ -99,7 +100,7 @@ struct bm1880_div_hw_clock {
+ 	void __iomem *base;
+ 	spinlock_t *lock;
+ 	struct clk_hw hw;
+-	struct clk_init_data init;
++	const struct clk_init_data *init;
+ };
+ 
+ struct bm1880_composite_clock {
+@@ -133,7 +134,7 @@ struct bm1880_pll_hw_clock {
+ 	struct bm1880_pll_clock pll;
+ 	void __iomem *base;
+ 	struct clk_hw hw;
+-	struct clk_init_data init;
++	const struct clk_init_data *init;
+ };
+ 
+ static const struct clk_ops bm1880_pll_ops;
+@@ -174,7 +175,7 @@ static const struct clk_ops bm1880_clk_div_ops;
+ 		.pll.id = _id,						\
+ 		.pll.name = _name,					\
+ 		.pll.reg = _reg,					\
+-		.hw.init = CLK_HW_INIT_PARENTS_DATA(_name, _parent,	\
++		.init = CLK_HW_INIT_PARENTS_DATA(_name, _parent,	\
+ 						    &bm1880_pll_ops,	\
+ 						    _flags),		\
+ 	}
+@@ -188,7 +189,7 @@ static const struct clk_ops bm1880_clk_div_ops;
+ 		.div.width = _width,					\
+ 		.div.initval = _initval,				\
+ 		.div.table = _table,					\
+-		.hw.init = CLK_HW_INIT_HW(_name, _parent,		\
++		.init = CLK_HW_INIT_HW(_name, _parent,		\
+ 					  &bm1880_clk_div_ops,		\
+ 					  _flags),			\
+ 	}
+@@ -506,15 +507,16 @@ static const struct clk_ops bm1880_pll_ops = {
+ };
+ 
+ static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_clk,
+-					      void __iomem *sys_base)
++					      struct bm1880_clock_data *data)
+ {
+ 	struct clk_hw *hw;
+ 	int err;
+ 
+-	pll_clk->base = sys_base;
++	pll_clk->base = data->pll_base;
+ 	hw = &pll_clk->hw;
+ 
+-	err = clk_hw_register(NULL, hw);
++	hw->init = pll_clk->init;
++	err = devm_clk_hw_register(data->dev, hw);
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+@@ -526,29 +528,22 @@ static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
+ 				    struct bm1880_clock_data *data)
+ {
+ 	struct clk_hw *hw;
+-	void __iomem *pll_base = data->pll_base;
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_pll_hw_clock *bm1880_clk = &clks[i];
+ 
+-		hw = bm1880_clk_register_pll(bm1880_clk, pll_base);
++		hw = bm1880_clk_register_pll(bm1880_clk, data);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->pll.name);
+-			goto err_clk;
++			return PTR_ERR(hw);
+ 		}
+ 
+ 		data->hw_data.hws[clks[i].pll.id] = hw;
+ 	}
+ 
+ 	return 0;
+-
+-err_clk:
+-	while (i--)
+-		clk_hw_unregister(data->hw_data.hws[clks[i].pll.id]);
+-
+-	return PTR_ERR(hw);
+ }
+ 
+ static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
+@@ -560,29 +555,23 @@ static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+-		hw = clk_hw_register_mux(NULL, clks[i].name,
+-					 clks[i].parents,
+-					 clks[i].num_parents,
+-					 clks[i].flags,
+-					 sys_base + clks[i].reg,
+-					 clks[i].shift, 1, 0,
+-					 &bm1880_clk_lock);
++		hw = devm_clk_hw_register_mux(data->dev, clks[i].name,
++					      clks[i].parents,
++					      clks[i].num_parents,
++					      clks[i].flags,
++					      sys_base + clks[i].reg,
++					      clks[i].shift, 1, 0,
++					      &bm1880_clk_lock);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, clks[i].name);
+-			goto err_clk;
++			return PTR_ERR(hw);
+ 		}
+ 
+ 		data->hw_data.hws[clks[i].id] = hw;
+ 	}
+ 
+ 	return 0;
+-
+-err_clk:
+-	while (i--)
+-		clk_hw_unregister_mux(data->hw_data.hws[clks[i].id]);
+-
+-	return PTR_ERR(hw);
+ }
+ 
+ static unsigned long bm1880_clk_div_recalc_rate(struct clk_hw *hw,
+@@ -667,17 +656,18 @@ static const struct clk_ops bm1880_clk_div_ops = {
+ };
+ 
+ static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_clk,
+-					      void __iomem *sys_base)
++					      struct bm1880_clock_data *data)
+ {
+ 	struct clk_hw *hw;
+ 	int err;
+ 
+ 	div_clk->div.flags = CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO;
+-	div_clk->base = sys_base;
++	div_clk->base = data->sys_base;
+ 	div_clk->lock = &bm1880_clk_lock;
+ 
+ 	hw = &div_clk->hw;
+-	err = clk_hw_register(NULL, hw);
++	hw->init = div_clk->init;
++	err = devm_clk_hw_register(data->dev, hw);
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+@@ -689,17 +679,16 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
+ 				    struct bm1880_clock_data *data)
+ {
+ 	struct clk_hw *hw;
+-	void __iomem *sys_base = data->sys_base;
+ 	unsigned int i, id;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_div_hw_clock *bm1880_clk = &clks[i];
+ 
+-		hw = bm1880_clk_register_div(bm1880_clk, sys_base);
++		hw = bm1880_clk_register_div(bm1880_clk, data);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->div.name);
+-			goto err_clk;
++			return PTR_ERR(hw);
+ 		}
+ 
+ 		id = clks[i].div.id;
+@@ -707,12 +696,6 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
+ 	}
+ 
+ 	return 0;
+-
+-err_clk:
+-	while (i--)
+-		clk_hw_unregister(data->hw_data.hws[clks[i].div.id]);
+-
+-	return PTR_ERR(hw);
+ }
+ 
+ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
+@@ -724,33 +707,33 @@ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+-		hw = clk_hw_register_gate(NULL, clks[i].name,
+-					  clks[i].parent,
+-					  clks[i].flags,
+-					  sys_base + clks[i].gate_reg,
+-					  clks[i].gate_shift, 0,
+-					  &bm1880_clk_lock);
++		hw = devm_clk_hw_register_gate(data->dev, clks[i].name,
++					       clks[i].parent,
++					       clks[i].flags,
++					       sys_base + clks[i].gate_reg,
++					       clks[i].gate_shift, 0,
++					       &bm1880_clk_lock);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, clks[i].name);
+-			goto err_clk;
++			return PTR_ERR(hw);
+ 		}
+ 
+ 		data->hw_data.hws[clks[i].id] = hw;
+ 	}
+ 
+ 	return 0;
++}
+ 
+-err_clk:
+-	while (i--)
+-		clk_hw_unregister_gate(data->hw_data.hws[clks[i].id]);
+-
+-	return PTR_ERR(hw);
++static void bm1880_clk_unregister_composite(void *hw)
++{
++	clk_hw_unregister_composite(hw);
+ }
+ 
+ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_clock *clks,
+-						    void __iomem *sys_base)
++						    struct bm1880_clock_data *data)
+ {
++	void __iomem *sys_base = data->sys_base;
+ 	struct clk_hw *hw;
+ 	struct clk_mux *mux = NULL;
+ 	struct clk_gate *gate = NULL;
+@@ -763,7 +746,7 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 	int ret;
+ 
+ 	if (clks->mux_shift >= 0) {
+-		mux = kzalloc_obj(*mux);
++		mux = devm_kzalloc_obj(data->dev, *mux);
+ 		if (!mux)
+ 			return ERR_PTR(-ENOMEM);
+ 
+@@ -783,11 +766,9 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 	}
+ 
+ 	if (clks->gate_shift >= 0) {
+-		gate = kzalloc_obj(*gate);
+-		if (!gate) {
+-			ret = -ENOMEM;
+-			goto err_out;
+-		}
++		gate = devm_kzalloc_obj(data->dev, *gate);
++		if (!gate)
++			return ERR_PTR(-ENOMEM);
+ 
+ 		gate->reg = sys_base + clks->gate_reg;
+ 		gate->bit_idx = clks->gate_shift;
+@@ -798,11 +779,9 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 	}
+ 
+ 	if (clks->div_shift >= 0) {
+-		div_hws = kzalloc_obj(*div_hws);
+-		if (!div_hws) {
+-			ret = -ENOMEM;
+-			goto err_out;
+-		}
++		div_hws = devm_kzalloc_obj(data->dev, *div_hws);
++		if (!div_hws)
++			return ERR_PTR(-ENOMEM);
+ 
+ 		div_hws->base = sys_base;
+ 		div_hws->div.reg = clks->div_reg;
+@@ -818,24 +797,19 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 		div_ops = &bm1880_clk_div_ops;
+ 	}
+ 
+-	hw = clk_hw_register_composite(NULL, clks->name, parent_names,
++	hw = clk_hw_register_composite(data->dev, clks->name, parent_names,
+ 				       num_parents, mux_hw, mux_ops, div_hw,
+ 				       div_ops, gate_hw, gate_ops,
+ 				       clks->flags);
+ 
+-	if (IS_ERR(hw)) {
+-		ret = PTR_ERR(hw);
+-		goto err_out;
+-	}
+-
+-	return hw;
++	if (IS_ERR(hw))
++		return hw;
+ 
+-err_out:
+-	kfree(div_hws);
+-	kfree(gate);
+-	kfree(mux);
++	ret = devm_add_action_or_reset(data->dev, bm1880_clk_unregister_composite, hw);
++	if (ret)
++		return ERR_PTR(ret);
+ 
+-	return ERR_PTR(ret);
++	return hw;
+ }
+ 
+ static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
+@@ -843,29 +817,22 @@ static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
+ 					  struct bm1880_clock_data *data)
+ {
+ 	struct clk_hw *hw;
+-	void __iomem *sys_base = data->sys_base;
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_composite_clock *bm1880_clk = &clks[i];
+ 
+-		hw = bm1880_clk_register_composite(bm1880_clk, sys_base);
++		hw = bm1880_clk_register_composite(bm1880_clk, data);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->name);
+-			goto err_clk;
++			return PTR_ERR(hw);
+ 		}
+ 
+ 		data->hw_data.hws[clks[i].id] = hw;
+ 	}
+ 
+ 	return 0;
+-
+-err_clk:
+-	while (i--)
+-		clk_hw_unregister_composite(data->hw_data.hws[clks[i].id]);
+-
+-	return PTR_ERR(hw);
+ }
+ 
+ static int bm1880_clk_probe(struct platform_device *pdev)
+@@ -873,7 +840,7 @@ static int bm1880_clk_probe(struct platform_device *pdev)
+ 	struct bm1880_clock_data *clk_data;
+ 	void __iomem *pll_base, *sys_base;
+ 	struct device *dev = &pdev->dev;
+-	int num_clks, i;
++	int num_clks, i, ret;
+ 
+ 	pll_base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(pll_base))
+@@ -893,6 +860,7 @@ static int bm1880_clk_probe(struct platform_device *pdev)
+ 	if (!clk_data)
+ 		return -ENOMEM;
+ 
++	clk_data->dev = dev;
+ 	clk_data->pll_base = pll_base;
+ 	clk_data->sys_base = sys_base;
+ 
+@@ -901,25 +869,35 @@ static int bm1880_clk_probe(struct platform_device *pdev)
+ 
+ 	clk_data->hw_data.num = num_clks;
+ 
+-	bm1880_clk_register_plls(bm1880_pll_clks,
+-				 ARRAY_SIZE(bm1880_pll_clks),
+-				 clk_data);
+-
+-	bm1880_clk_register_divs(bm1880_div_clks,
+-				 ARRAY_SIZE(bm1880_div_clks),
+-				 clk_data);
+-
+-	bm1880_clk_register_mux(bm1880_mux_clks,
+-				ARRAY_SIZE(bm1880_mux_clks),
+-				clk_data);
+-
+-	bm1880_clk_register_composites(bm1880_composite_clks,
+-				       ARRAY_SIZE(bm1880_composite_clks),
++	ret = bm1880_clk_register_plls(bm1880_pll_clks,
++				       ARRAY_SIZE(bm1880_pll_clks),
+ 				       clk_data);
++	if (ret)
++		return ret;
+ 
+-	bm1880_clk_register_gate(bm1880_gate_clks,
+-				 ARRAY_SIZE(bm1880_gate_clks),
+-				 clk_data);
++	ret = bm1880_clk_register_divs(bm1880_div_clks,
++				       ARRAY_SIZE(bm1880_div_clks),
++				       clk_data);
++	if (ret)
++		return ret;
++
++	ret = bm1880_clk_register_mux(bm1880_mux_clks,
++				      ARRAY_SIZE(bm1880_mux_clks),
++				      clk_data);
++	if (ret)
++		return ret;
++
++	ret = bm1880_clk_register_composites(bm1880_composite_clks,
++					     ARRAY_SIZE(bm1880_composite_clks),
++					     clk_data);
++	if (ret)
++		return ret;
++
++	ret = bm1880_clk_register_gate(bm1880_gate_clks,
++				       ARRAY_SIZE(bm1880_gate_clks),
++				       clk_data);
++	if (ret)
++		return ret;
+ 
+ 	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+ 				      &clk_data->hw_data);
+
+base-commit: d8f05ec001e838cdb94fc14efa7c411e676f9ab9
+-- 
+2.43.0
 
 
