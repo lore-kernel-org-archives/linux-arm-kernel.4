@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B4D606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 19:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA63E606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 19:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kpsbRJyn;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tyPqhY57
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3dDgOEU5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6fU03Ee
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,81 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
 	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dlOBD1Vk8GB8mUt6DcsZ/xzomyatotmjwx7B0OojHN8=; b=kpsbRJynDrupZGOpK99SUlcpqA
-	6ERv8nIs6SbgebWTgqGk8ceunmZiIAMhABZaKOp6wcyomx6YJvaOJjrDgjdm+mRtkHZnW1/gQm/ds
-	Zx7NkcqzZSwKyG5QaGjNdwWPQ5S+asyBn0GNjU+O6f+Nwx+9CdHlos5ztDEtOj10PLbebe77QJNm+
-	KPIVLdHjA6APrzjGtKKB0q9YjCFdc94pDf+9drefwnSKHU0v59mZ3D8wiD7u7x9FB5S3eay/uuc7Y
-	JcuGyUSTfruBkHQ33TKbTObW7BG7UFxVUFuPR415Ds4YZ6Y5iezGcC/kXV2dvdE68kWk9qHnvPAEz
-	sX5Bledg==;
+	bh=/x4Kxxpq0HdzIdlAJFS3N5pPteY874SFP4FLPMUExlo=; b=3dDgOEU5Ev3JrNc1XSVQhBct0r
+	2rB9qLKGf/YP+XMxCQITvF4FQyvTYqQieA8A/8AEQVi5WMIyc0HvgC3VMxFYmANtvxcD8W+0QLs6I
+	1ctldwk+KhEN7+B0roa3i4HeqgThqgyF1OaNqmBgKi1CZ3c9QJ5AQStqioy4304ccyFqDbUfPhcop
+	apPFRdcf2pXVMfWWKJ4aWOPqW60f7HzqMXpgQjAILdCP1LpsC0TXW4nFMD5tagSxuoIsYln9ThJZy
+	9RWRYDbz9ZoUVW1kxAx8o5UJUI7ythu5cL80ZdB8gQ82pGdQDFRQeSa5sgxKHGArVqWHUsF4OXxd0
+	NWGWE22Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkfx-00000002P1v-1sVU;
-	Sun, 29 Nov 2026 19:35:05 +0000
-Received: from mail-lf1-x132.google.com ([2a00:1450:4864:20::132])
+	id 1xXkgP-00000002P9S-3AGG;
+	Sun, 29 Nov 2026 19:35:33 +0000
+Received: from mail-lj1-x22f.google.com ([2a00:1450:4864:20::22f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXkfr-00000002P0S-0H5K
+	id 1xXkgN-00000002P8t-1MRx
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 19:35:03 +0000
-Received: by mail-lf1-x132.google.com with SMTP id 2adb3069b0e04-5c14f3dab09so4665321e87.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 11:34:58 -0800 (PST)
+	Sun, 29 Nov 2026 19:35:32 +0000
+Received: by mail-lj1-x22f.google.com with SMTP id 38308e7fff4ca-3ae0d0b9db2so90550741fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 11:35:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795980897; x=1796585697; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1795980929; x=1796585729; darn=lists.infradead.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dlOBD1Vk8GB8mUt6DcsZ/xzomyatotmjwx7B0OojHN8=;
-        b=tyPqhY57D9XEaCF79V4W1q1yHg0C74bRvxi09/o3vxuJaQj6b0TrFK9yxkP8eizMsH
-         4c7A2B8Qpzwt8gd0Y+eRm3zSfLGF3BfkIbYwAgp7feV8Infjcu0I8fPzpY7NH2VXNhXa
-         WzJgKIexmb9TMRN7rs+ANy3Ipk8Ct43VJrDe99TJ1LtLi2TElRVFukFfwuhBmnGdkJBR
-         Sw3O0GxCXLs5d8LD38nfMspQhsXFHHyRot1mGx49j4m2XuNPF4IUdVee4LSD4zbgrwHh
-         3S52cjdj5LMG2vfnm2UMFz+PoVH+vHw+0G5euktUx533TU55ARc9UKBMox86De2JNJ5j
-         Douw==
+        bh=/x4Kxxpq0HdzIdlAJFS3N5pPteY874SFP4FLPMUExlo=;
+        b=G6fU03EeSu+x79AB7Td5EPpVPF2bEznrqB/S1CC/jWg63AWBe3cOBkllyQoz4X7zSC
+         Ev3A7ZlSnowyJAIddISVUy/GCSvtRTD0svXqmpivdxQuVBHdTecFSih/bdjsLmnJO5H2
+         INr3Add+sSV7+6JttwmPGbgrh2F/6im+Y6XNitmdT0F2EMBSWHDsl5LGZ2VxAoB6pZNp
+         ++Imt/qo5jaRp08OW53FzRWSDAdvSaU5idKZvHwfT6nhDkgN/ScL5uoUivq3bojc9aEj
+         77DDRbfwteem9TnVlqNQePkk709PnA/nutwF9fThBAayupyXCPVnWto2RyO43S2o4QfB
+         9OsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980897; x=1796585697;
+        d=1e100.net; s=20260707; t=1795980929; x=1796585729;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dlOBD1Vk8GB8mUt6DcsZ/xzomyatotmjwx7B0OojHN8=;
-        b=MZlZ70jKqfX14uvSPcbI3wN6AQwb/LVLk3IqGkTzGO5MeJnQN33Lc31Sunph6SdWdO
-         31KYjz5mnx0yoTyU27LzgkMhQ6nIMUhDB6+yfCHU23kXKPCo7qPYymOtZyKGjD7kRD7M
-         2qJMaggi1k1kYpsj1jqIIAKgLMLLZSCyLcwtqIvTJm7+IAF3JjzTfQLsxyni3ON+At9Y
-         ATYotqiYyU05aw4HFuf33Q8EZLz3TLnE+vzaqgGTNLvdxhi8ydXXwJM7uSEJLtALqGHq
-         isY5DzpyhNWYuPCHnPcOEPzMjl7FhxKQl1pAmolpqXmpK8yRqLExREDcF2HMMqyJhKPP
-         YHtA==
-X-Forwarded-Encrypted: i=1; AL+hErEq0IMc/1B0xOI6AVSSFX+fUTyVO3KiWX2g1PJHXtAj/SGbdCvTrbhKULJM6kOflLl89QgtFU4JZSIJqK7fDwR8@lists.infradead.org
-X-Gm-Message-State: APuU4Z/tCtJidM1bkf1CIgpCkIOv9/8sNem/2td8wRstalWYCWdJ2bjN
-	ddYfGpcVJS5TNRw79b5wYyGDtN+KXEHFPrJn/DZcnU0Zm7H3O4HVysB6LpVxiZpt
-X-Gm-Gg: AZFdTZcaB4WCH3FX8E9OfWZgKCT4TEPTx+xC1+JLa18kQMCCAdRQrk3Uc5Lk5zCv3Jg
-	cfZ5/JCFZ9bqe+7ClwI7P1VZUi2tyDWjI37E58a4Z5bOzgvR9U6OFH9rE0eDdLMqn+foSFIF9NH
-	d81EsKoHvow+2HAsfIj90n/CF0xwHKJjVI43jWmZUzVOEhSN+WAzrJujfO5VTuuSfKHmTtmaL7e
-	B5O3I92b5yUYfoJFaYuoQO9tnZ4+hNSUpf2HOgwDgCXpWKH5fzpvQu1QWnqgLxYpkTcUPwiLMiU
-	/IlSAdBCQ3LSO8gvrcH/80vbMKuETqWDA4GyYp37wBvu4Ygj2vtiDrewV6V9VgE0nB6h/nhr+DG
-	HhWyN43pBfcjGSIWNWwSHTs+LOubpag0fuTjFvNx0n7CfAcONJp+osr7TCe/FcOiIXcdBe74skU
-	8IUYn0wV1tpeZFd4MxYi5O8n48CZ0y1RlBIkntHGfC9ZideF0dS3fqoeJKEHgsUnkC9PvoPDXvg
-	NKHCO6A5MIB1MRhirZGm/rRk5nJiqR/wGNPm5wsw/YSZ4+lBIU5ffvagpKtvPoFHhV8PXFVdhzy
-	CEzskFK18Wm2kzqUGDn1tVOwWrPGvw==
-X-Received: by 2002:a05:6512:31cd:b0:5c1:4d49:cd70 with SMTP id 2adb3069b0e04-5c1bc7c9f8bmr9278924e87.26.1795980896814;
-        Sun, 29 Nov 2026 11:34:56 -0800 (PST)
+        bh=/x4Kxxpq0HdzIdlAJFS3N5pPteY874SFP4FLPMUExlo=;
+        b=rKeGX+2pJ5BZrHIMMVTeXlDbZXYx3cZCAC8/vAxVUk149BwSsv79YUryIRcKOzVOqq
+         pLDyWq1bmu/4WCSR8iYrP0h38d6QBHNEondVFmGfvuxi6Fae62hHPMs0xbCGROz22URz
+         RQPAgrEpWpmcUfuV7fCsuljZoZvdHkU/qUs1UBqrcqokSpzFrAitz8K3cMGhayFhs/rz
+         OLHBaHY2uytKRSbnZsolWleAZ+a/19TVJTxsRcX0NqUDCPOHALNnsZdY9G/AuVgoI7pm
+         b3FPC6l+ITAiNPEPO0f0gSEP6dtsXoLSSxdj4Nh5Am0ouUAUFyjb6EzcoyRVV2Z7wW1Y
+         39qg==
+X-Forwarded-Encrypted: i=1; AL+hErFshxc2CbwQX/z9bTuNuWXq/Y9SrJYnzN/kEQmzp/Mlh8rfCXxSaSx4zmhWC1JXuLpQksirMr8/ugYmm6DM0vz7@lists.infradead.org
+X-Gm-Message-State: APuU4Z8IhBAkw366VbE/952CsNp4qxqyfmww7VI/w7ScTtz0m8rdnF3E
+	ySwz0XH5zKN5gkwHuFntBShRueYiOk3AjgywNNGqYGMZPiK/F2EKrDSqKOeUq7Jk
+X-Gm-Gg: AZFdTZcxv1wS5BJ4VYoyhivPVhYhrKek8c3zEy4jHiUNS5qCC0IHLox1TLLyGLm0aQo
+	VeCUuB5bGTsFRzZVr5E5AstLnMbs1+UAd/ii/ZzaBm8pp8csor26KgAj+4lJIvOyChl8YVqUjDF
+	KjnoCjpDmsLNH7ivZQrM64k0ANI4V1J54+qXFeTpB+hJeiHa7+mEMrwDR6xrkK0Jzg3PHc+0YPe
+	Zn8dYMm9w0KHdrh89FhEe+g2G9h8D/sH3fp72/KJFU+VNzjfBcjDM1lvQ6BrichBnMkuhT8cYbo
+	wDX6Jq5b1gztgARSIT83IY/JFIFC+LJGIO0Ms0RphMgI4UP4tTVxQTacVAEAda02RcqlHu1RPiA
+	NFqu2QvURgk9A0U1aKggwtRMplsY4y/NY+vjvs8dXlqncXRl40utggpK2miscHTNkQg7AIyEBrw
+	S2JiGiiQgcTyqHSY944Bff+i99mreWFwGJc8aEdqyp/KJD6tCOM9sACexBbedbqdlxj4EfX3IgV
+	OSkEToJA+Hj30f9boR60jaiZ4bdLYFyQ0yv0diQzcZDAharBbbCeWS8dajh1Q5dWH85quD7bJHn
+	RLH38jBpnUc0mFYhOldvWY9BAX62uyM=
+X-Received: by 2002:a05:6512:23a9:b0:5c1:57bf:e7f7 with SMTP id 2adb3069b0e04-5c1bc716f8bmr10000591e87.1.1795980929081;
+        Sun, 29 Nov 2026 11:35:29 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.34.54
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.35.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:34:56 -0800 (PST)
+        Sun, 29 Nov 2026 11:35:28 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>,
- Andreas =?utf-8?q?F=C3=A4rber?= <afaerber@suse.de>,
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-actions@lists.infradead.org
-Subject: [PATCH] dmaengine: owl-dma: Handle clock enable failure in probe
+To: Srinivas Kandagatla <srini@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] nvmem: imx-ocotp: Propagate clock setup errors from probe
 Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598034012.2.15395740333230434940.pattern-ext-109.16@gmail.com>
+Message-ID: <179598034049.2.7027133837868788777.pattern-ext-112.17@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_113501_072908_DBA8AE43 
-X-CRM114-Status: GOOD (  13.07  )
+X-CRM114-CacheID: sfid-20261129_113531_378749_7B6869B8 
+X-CRM114-Status: GOOD (  13.22  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,61 +108,55 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On S900, with firmware device links disabled, the CMU driver can unbind
-after owl_dma_probe() gets the DMA clock and before it prepares it. The
-clock framework can then return -ENXIO when preparing the retained clock.
+imx_ocotp_probe() ignores the return value of clk_prepare_enable().
+On i.MX6SL, preparing the OCOTP clock can propagate a PLL2 lock timeout
+if PLL2 is selected and the shared clock chain is unprepared. The clock
+provider can still publish the OCOTP gate if registration of the critical
+MMDC IPG gate fails to prepare that chain.
 
-Ignoring that error can expose DMA channels without the required clock.
-A later registration failure or device removal can also attempt an
-unmatched clock disable and unprepare, which can trigger clock warnings.
+Probe then accesses the OCOTP registers without acquiring the clock,
+attempts an unmatched clk_disable_unprepare(), and can report success
+if NVMEM registration succeeds.
 
-Check clk_prepare_enable() and return its error after freeing the
-descriptor pool. Keep clock teardown on the registration error paths,
-where clock setup has succeeded.
+Return the original clock error before clearing the OCOTP status or
+registering NVMEM. On success, release the clock after clearing the
+status, before registering NVMEM.
 
-Verification covered
-the probe and remove paths by source inspection, git diff --check,
-checkpatch, and an arm64 defconfig build of drivers/dma/owl-dma.o with
-CONFIG_OWL_DMA=y. Runtime and hardware reproduction were not performed.
+Verified the probe and devres paths
+by source inspection, ran git diff --check and checkpatch.pl, and built
+imx-ocotp.o with Clang 19 using the ARM imx_v6_v7_defconfig.
+Runtime and hardware reproduction were not performed.
 
-Fixes: 47e20577c24d ("dmaengine: Add Actions Semi Owl family S900 DMA driver")
+Fixes: c33c585f1b3a ("nvmem: imx-ocotp: reset error status on probe")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
- drivers/dma/owl-dma.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/nvmem/imx-ocotp.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/owl-dma.c b/drivers/dma/owl-dma.c
-index 31a6c6e01a750..c4032643c49ad 100644
---- a/drivers/dma/owl-dma.c
-+++ b/drivers/dma/owl-dma.c
-@@ -1199,12 +1199,14 @@ static int owl_dma_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 	}
+diff --git a/drivers/nvmem/imx-ocotp.c b/drivers/nvmem/imx-ocotp.c
+index 55e07fd919a21..ecc085bb39e31 100644
+--- a/drivers/nvmem/imx-ocotp.c
++++ b/drivers/nvmem/imx-ocotp.c
+@@ -598,6 +598,7 @@ static int imx_ocotp_probe(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	struct ocotp_priv *priv;
+ 	struct nvmem_device *nvmem;
++	int ret;
  
--	clk_prepare_enable(od->clk);
-+	ret = clk_prepare_enable(od->clk);
+ 	priv = devm_kzalloc_obj(dev, *priv);
+ 	if (!priv)
+@@ -622,7 +623,10 @@ static int imx_ocotp_probe(struct platform_device *pdev)
+ 
+ 	priv->config = &imx_ocotp_nvmem_config;
+ 
+-	clk_prepare_enable(priv->clk);
++	ret = clk_prepare_enable(priv->clk);
 +	if (ret)
-+		goto err_pool_free;
++		return ret;
++
+ 	imx_ocotp_clr_err_if_set(priv);
+ 	clk_disable_unprepare(priv->clk);
  
- 	ret = dma_async_device_register(&od->dma);
- 	if (ret) {
- 		dev_err(&pdev->dev, "failed to register DMA engine device\n");
--		goto err_pool_free;
-+		goto err_clk_disable;
- 	}
- 
- 	/* Device-tree DMA controller registration */
-@@ -1219,8 +1221,9 @@ static int owl_dma_probe(struct platform_device *pdev)
- 
- err_dma_unregister:
- 	dma_async_device_unregister(&od->dma);
--err_pool_free:
-+err_clk_disable:
- 	clk_disable_unprepare(od->clk);
-+err_pool_free:
- 	dma_pool_destroy(od->lli_pool);
- 
- 	return ret;
 -- 
 2.34.1
 
