@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC062606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 11:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A6A606A6A1
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 11:40:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oJvVd86Z;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B0ReT4Am
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eq25C6By;
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HJc8qoGu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=00s78g+IyrPlvsKp4G0WwwqwHfUMSLYuv3sKQP0hJA0=; b=oJvVd86ZO4jUgZ
-	5HaU9ENhLKl6EeuGmcT73s5Sui/q8/zTbHyUpUHSXjBWP5zokitguSW4BvhN8/WOofdDfmLGV/w4U
-	+pod4eWhVYcNV45vHeM5cFwuf/su3EckLXBBoC14CqU+Herd8hwyS6u1alFMPvairMI1Gf9rL9IJ7
-	LjMR2rawymGUe3lPoZLaiYYyUIYBQIShOgBmDcSuIFY0YsYQRaklGFr4YjMLvJBj2D+HGW9yIol/Z
-	mxveWbpz2njDcc7R+RqBAPlBK/b32rUCFo+wNlAqBuB0RocdhN/i1MXNjnbGdshn8tgx38u3nMz70
-	kOQitA8i5JKPc8Ng65mQ==;
+	List-Owner; bh=TTxB6xZA+f0bNxqeSfNvud3pgZ1Zadzhx3VAgT+48Ak=; b=Eq25C6ByCkIcQC
+	OnzGEmMc3dZ8w8uJYHaQpDPpHgiqklAevhjBn6ot1kkNmKJkGhdoJQ0UCJseLzy3a/6/9pble4HqM
+	FgnLkMjpphMc3kvaZ1bH6NwgUJVcQ2ZKGbM4MT0y8oWxLIE7+POwLQkAEYIcnltmF8IguJnUgZlOc
+	X2VtL6EAY0VT/65EfySMRdjmsawcjLQJRGXw40mkeAiiuvGNJzRrXM07jfliTK9sF2nfnQG/6kKFx
+	jQxC1yud27Rnaj/tnA6zRgevv2Y+YDvCvD7h8TPZgMcc+aUp6IyVF6uUxA7W3JGjgkLV1NB2CJ7ia
+	vmwFHMYQkAeSpj92VtHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdFJ-00000001uQr-1pbq;
+	id 1xXdFJ-00000001uQi-10a2;
 	Sun, 29 Nov 2026 11:39:05 +0000
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdDt-00000001tcF-2me1
+	id 1xXdDm-00000001tZn-00n7
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 11:37:40 +0000
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-497614c95f0so5320393f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:37:37 -0800 (PST)
+	Sun, 29 Nov 2026 11:37:31 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so89791225e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:37:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952256; x=1796557056; darn=lists.infradead.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952248; x=1796557048; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=00s78g+IyrPlvsKp4G0WwwqwHfUMSLYuv3sKQP0hJA0=;
-        b=B0ReT4Amn1z3UE4ZIP6Rfah6JP4+iYSjYnmwEnikzLFMGOrhmuewtpAH2abojwdA4+
-         tHGSnWi69KaCShNEbum2571vYrvZ2oVrTiA5NY/K8iggfMWJJzKI7oT1kyBsc06VBME/
-         6C8GIXRZMN6odN6g0cL6VGN6aSvIWrn51gfaG/LHsxwYVNc/2in651f8+SzyPKJi/9t5
-         zY5NWAzd5MkaMjKNBOh6qK3ARTCDu17WI4m2SoUuwxhbH/SXLVmo7joKIdXO4DX7VGjF
-         sp8bZuv+QB43ZcwyW4GCWgm/I2sba1vZEt1RY9Hw1N7nIyrE+6Mu906OOYxpwSTyXwwr
-         lngw==
+        bh=TTxB6xZA+f0bNxqeSfNvud3pgZ1Zadzhx3VAgT+48Ak=;
+        b=HJc8qoGuo2nUpnFyIv4mECubtX5lH4lVT80pyhKRlDTsiI91l9XDY0IvliEQaQ8Egy
+         +eh6tpdPC7NxIhvXcsOK6bBRKG5Lo7I1de47d76gpkt4l9Vc8s8YZB41mwKk/GQi8BD4
+         10RZeCi4c2se7Pr6rOSKZ8w0K0p/B48SjSgbFciExhsevfWYeOG9C82B3ODFXbv2zzPX
+         cnLUDmeZItDxvJXC6NTGLgjX08Lh12YkqrfzZ08vBrkJ4C02RlemHDp6mvfELeawUbjf
+         R4vy1AIKg2i6IyeHGXeawQhMoZ8gKs1kaEKoryJxATZqsGpEZsJ7FYars2kxyRODtxhf
+         b/7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952256; x=1796557056;
+        d=1e100.net; s=20260707; t=1795952248; x=1796557048;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=00s78g+IyrPlvsKp4G0WwwqwHfUMSLYuv3sKQP0hJA0=;
-        b=ZQ9yMrD3spZ0ryFMw0WxgRbAZ5k6uIm1OsCYz3F3sR1aXCfyqwavgF4p0OY7V/0C+h
-         obOfl0LGAcSGQJsSrsVTX5G1D9K6w3g8wSbN5yVmvRYe+TEvpG/68i/5fiYXMhqlNjZ7
-         SyW3BvJsN4aKeT/wqYGq2tuWFWYNsqglLKIMAx1kFbKa4zmGl6xAALtPMYcPql3dksOJ
-         /Kdfyf0/De+hoQzvJDsaEs2mBwAWNKXUdloROqnonz7A4X6gPSkeo1DrBfYQ2+nJH8nC
-         NKnCHnAg3xZhI77vD/CZHSZWgAA3MBNcWq/hGN/5Ys7mwOUmj3azXfgviJe63WaR934W
-         Aw/w==
-X-Gm-Message-State: APuU4Z93PJ8Umjw3nvJ32Y912eP6GaF8tD6UYgYXq5bn8B2Fg/n6w8PE
-	CKgpZKknpY8Rw1u8DgPq/2RN4PP9z+sWOZXdqKByDuU3w5e7jddlBbYk5NLcy7ziZ0M=
-X-Gm-Gg: AZFdTZcK26rXBzgbMEWNo6rwILINMLiwRDC3EDpH2xuDiZsu9taEXCMPZoDHeG/tEHI
-	f9G8ifsrtd3UCdTzRIgzp7ewe0HJheAjdHFGaiOwXxJ21ODnlpZMqd6FOTNLz02HIHZJRECOsQE
-	c/jL18Fqx1rjiB4pdd0jgQXXLs6sGJcjnWYDRnbpVXMcCaOHmQFym/5BV+Qmk/R10HXcF7t/fFl
-	OmY1tjcXjnVg1sjqbzw4htiV1v8pot6wvqKhBvT7ztSFWu98x4CZ3obkGT73e/gJJSbbI/rkbby
-	6dE9ZMKsBVJ1nlSLcGHWtrfNtYjXDir2orkwmkCuy5edzfOjoRfSUKUnY2iDGufH9K3DJPAi0aP
-	2q8l/gdHcQbckrIqax00fHPnjJhYdEDsxF3NsNzfrf1RxrqNYrymt/pb3GTzNzhKs37TDexGilC
-	RLUkBHt9z1fwdmecP9F1Qx6Ea5cztY+4rgpZdmE3y72iOk+an+idicAIv/dgQbdiJwPWN0M13Au
-	v9lnjpdPW7s9IVy8cATIxvR/qQUkVd9CcuCJFwNJIsD20gm6lWduUI3LwPyTronWXBCKbEcDcEn
-	PHF20ClGAoJaBMeHPKvECEDY953hlWFLmAOv4A6o7HgzTmbMv62dysTJmNGizgqy5con/7BWnvj
-	eI1HcPOANEjWPqXGQX8CP36uTBPHq9vNVg7ZtXqRVuSJiORg1AA==
-X-Received: by 2002:a05:6000:41d3:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4abaa97737emr58068157f8f.4.1795952256014;
-        Sun, 29 Nov 2026 03:37:36 -0800 (PST)
+        bh=TTxB6xZA+f0bNxqeSfNvud3pgZ1Zadzhx3VAgT+48Ak=;
+        b=LjOzKtV82PF+RDRQ1OnB+g0Pk4gpFWPAhZ13GNFZnZgSzOOYCi6iYBPNC07rt86dyA
+         4UQmF0STVJ4ujNkkGWS8NfRT3s5k9OonrkjWcW9HejF8yGqImdYpVp6Ma9fKZ5agTiQA
+         Gw4TMg8AdBw21svVVIMB59O3rMnMai9K4HscvyfNBZxOJqluzrRW885/eD05+mafNVVp
+         L1Ufk/wl9NuV6Cmj6kfMMG3qymX9a72JQwJKWoljp9daK3HiT4xQbAbv4TGUnoxlOi5o
+         Ez28vG1e0Dq+1U8EIySjgfKbQtdEm+ZA3D2fErByzC4O/HOny5hKIKqYGkWHPCE49l16
+         mYcw==
+X-Gm-Message-State: APuU4Z+lV8TihHR7yiNEvkQ7quEAJkQ4UEXJZuyNGgClJiRGVm8O9TNX
+	XMkog3w/xoQFNeCehPwyi3d/Y8quOjMvDy547l7WLqNF66T00aXK9hoM7UtbGJajja8=
+X-Gm-Gg: AZFdTZeAzDlWXcJDnZGVMXwxbAD6FYOTKehKxjMu9eNox/ek6h4Wqo00MNqzyh4AzL2
+	yfT+xuXCDJfZt3UDoJ6Q6ENmRvh/bxQ7ofzsRKmCMf/Kj2hxv1E1VS2byOBFDYOcW+chTMWV3Pd
+	nzfXqicBsBO5iAyqyShQVGaTYeS/srVLBTVEAKpNDosH27QN0bB2Q5zBVgf318UfDAnRtuMHIMx
+	xy8BIHQ7Ces8o3B75kuKEpbuLG5DdV9lvQ/N99Av+Fe+6hmpDOBECoYVHLrY9x1oj2e2Ov2KFmd
+	9nI9FjD5tiO8rPNTDdkZSxK77ZfY1wN9VzbBGmBtxF0j6ZzaowEeU5v5TWEym/z4gjogNtVYa4f
+	IFmFPUNVt8q0eerMQ72L/N/5BZ576q8msCsqN7KgzaDRbTe1/Pw3K3OOXzl+pIDaMfvZTvgHghi
+	SDjQW3SDURiSqDlTSugEtGU4vObQVwEuojdodHD2OM53pvdCXdFLlCs3rNyTHZLOt8JKMKsdgXt
+	sfME9NBOQwlmkzCmYcj6t21iUJmg4+4vMT/kMNRBrFPepotP+Zzg9qeQKVk4Vfo4B5dxcG3rzFu
+	TLatJxArylfkKfbNNpchCBhM11+fyj+p0LcKQJjPKfG5SGVRgxGEwsCvFVb8IdZjLzNjFNGn9DJ
+	0o2oKcDuAihIMkLE/B8OfNVEn2gEfgpIn48TJZ+P94DN+dy7XVA==
+X-Received: by 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr633843655e9.31.1795952247989;
+        Sun, 29 Nov 2026 03:37:27 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:34 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:27 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:47 +0100
-Subject: [PATCH v4 14/14] arm64: dts: ti: k3-j722s: Add second submailbox
- to the C7x cores
+Date: Sun, 29 Nov 2026 12:35:44 +0100
+Subject: [PATCH v4 11/14] accel/thames: Install memory mappings populated
+ and dirty
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-14-003b1e3365bf@tomeuvizoso.net>
+Message-Id: <20261129-thames-v4-11-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -112,8 +112,8 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_033739_530281_73BB8A06 
-X-CRM114-Status: GOOD (  12.59  )
+X-CRM114-CacheID: sfid-20261129_033730_079795_FCD172B4 
+X-CRM114-Status: GOOD (  17.19  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,61 +132,92 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For firmware that uses something other than RPMsg for communication with
-the Linux kernel.
+The GEM shmem helper maps by page fault, one at each page's first touch
+and another at its first write, which its write-notify needs. The driver
+installs the pages of a page-backed buffer itself with
+remap_pfn_range(), writable and dirty: the A53 in the J722S has no
+hardware dirty-bit management, so a clean page would still fault on its
+first write. Contiguous buffers keep the GEM DMA helper's mapping.
+
+This saves those faults in the first invoke of a model.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
----
- arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi b/arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi
-index a59c3648d805..611220ff2655 100644
---- a/arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi
-@@ -86,6 +86,11 @@ mbox_c7x_0: mbox-c7x-0 {
- 		ti,mbox-rx = <0 0 0>;
- 		ti,mbox-tx = <1 0 0>;
- 	};
+---
+
+v4:
+- Install only the pages of page-backed buffers; contiguous buffers keep
+  the GEM DMA helper's mapping.
+---
+ drivers/accel/thames/thames_gem.c | 48 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 46 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/thames_gem.c
+index 3c2846bb5297..930444a732e7 100644
+--- a/drivers/accel/thames/thames_gem.c
++++ b/drivers/accel/thames/thames_gem.c
+@@ -834,6 +834,50 @@ static void thames_gem_shmem_bo_free(struct drm_gem_object *obj)
+ 	drm_gem_shmem_free(&bo->shmem);
+ }
+ 
++/*
++ * Every page installed now, dirty and writable: they are pinned for the
++ * object's life, and the helper would take two faults on each.
++ */
++static int thames_gem_shmem_mmap(struct drm_gem_object *obj, struct vm_area_struct *vma)
++{
++	struct thames_gem_object *bo = to_thames_bo(obj);
++	unsigned long addr = vma->vm_start;
++	struct scatterlist *sg;
++	pgprot_t prot;
++	unsigned int i;
++	int ret;
 +
-+	mbox_c7x_0_client: mbox-c7x-0-client {
-+		ti,mbox-rx = <3 0 0>;
-+		ti,mbox-tx = <2 0 0>;
-+	};
- };
- 
- &mailbox0_cluster3 {
-@@ -100,6 +105,11 @@ mbox_c7x_1: mbox-c7x-1 {
- 		ti,mbox-rx = <2 0 0>;
- 		ti,mbox-tx = <3 0 0>;
- 	};
++	if (vma_is_cow_mapping(vma))
++		return -EINVAL;
 +
-+	mbox_c7x_1_client: mbox-c7x-1-client {
-+		ti,mbox-rx = <5 0 0>;
-+		ti,mbox-tx = <4 0 0>;
-+	};
++	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
++
++	prot = vm_get_page_prot(vma->vm_flags);
++	if (vma->vm_flags & VM_WRITE)
++		prot = pte_pgprot(pte_mkdirty(pte_mkwrite_novma(pfn_pte(0, prot))));
++	vma->vm_page_prot = prot;
++
++	for_each_sgtable_sg(bo->shmem.sgt, sg, i) {
++		unsigned long len = min_t(unsigned long, sg->length, vma->vm_end - addr);
++
++		ret = remap_pfn_range(vma, addr, page_to_pfn(sg_page(sg)), len, prot);
++		if (ret)
++			return ret;
++
++		addr += len;
++		if (addr == vma->vm_end)
++			break;
++	}
++
++	return 0;
++}
++
++/* Only the GEM reference: the pages are pinned for the object's life. */
++static const struct vm_operations_struct thames_gem_shmem_vm_ops = {
++	.open = drm_gem_vm_open,
++	.close = drm_gem_vm_close,
++};
++
+ static const struct drm_gem_object_funcs thames_gem_funcs = {
+ 	.free = thames_gem_bo_free,
+ 	.close = thames_gem_close,
+@@ -853,8 +897,8 @@ static const struct drm_gem_object_funcs thames_gem_shmem_funcs = {
+ 	.get_sg_table = drm_gem_shmem_object_get_sg_table,
+ 	.vmap = drm_gem_shmem_object_vmap,
+ 	.vunmap = drm_gem_shmem_object_vunmap,
+-	.mmap = drm_gem_shmem_object_mmap,
+-	.vm_ops = &drm_gem_shmem_vm_ops,
++	.mmap = thames_gem_shmem_mmap,
++	.vm_ops = &thames_gem_shmem_vm_ops,
  };
  
- /* Timers are used by Remoteproc firmware */
-@@ -152,14 +162,16 @@ &main_r5fss0_core0 {
- };
- 
- &c7x_0 {
--	mboxes = <&mailbox0_cluster2 &mbox_c7x_0>;
-+	mboxes = <&mailbox0_cluster2 &mbox_c7x_0>,
-+		 <&mailbox0_cluster2 &mbox_c7x_0_client>;
- 	memory-region = <&c7x_0_dma_memory_region>,
- 			<&c7x_0_memory_region>;
- 	status = "okay";
- };
- 
- &c7x_1 {
--	mboxes = <&mailbox0_cluster3 &mbox_c7x_1>;
-+	mboxes = <&mailbox0_cluster3 &mbox_c7x_1>,
-+		 <&mailbox0_cluster3 &mbox_c7x_1_client>;
- 	memory-region = <&c7x_1_dma_memory_region>,
- 			<&c7x_1_memory_region>;
- 	status = "okay";
+ int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file *file)
 
 -- 
 2.54.0
