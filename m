@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3DE606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 01:52:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9EA606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 01:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4a9x4ciP;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzPpQtC9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B9LYxkaD;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DGs1m8gg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ydQldxlidieVFxVNgZjgqbUGjt3n5wFskjEmqKjpT60=; b=4a9x4ciPYoE50j
-	cXLMwGW1RugLwVmMQ8DZkYF+jH5JUr4xdbYy108+O7ZpdpMqvD4pcMCm3h/lPnyDSmZ4/LAgcxll9
-	DCTl6L/a5s5UfU383N8nvKBZS4Io9GpnDS6OOJsBTVaO74tY276Lb3LXCZCGQpV5HUd0xt9CTWP9o
-	TJoacvrVsIw2evYXGaqjaIbczgm5DCqaMWRaN073IsCBmlUsHHrHC/xLs7DWp1ATxNV2wap8dqw+s
-	NsMseM/l0dGm75RnVe9qdSbur+I1JudFtrX1DMU1mkV55Ziey9TePnO2tlH+BMvB0dqfe9dljZ6PV
-	RzicOG9awXGhBwCoiUng==;
+	List-Owner; bh=G82EvklR22dnZaUW7TBvHQfvJZ0TQEaBz4S0NIMhNw0=; b=B9LYxkaDqcm75p
+	pIrNUNcw9hd03BgOdigtWSyt/A9kK8a2bDU2L0qWGI7camJGMBQMIioFLavUCzqrRwdV1grotFAVd
+	gICwBQYU1+eTVPBFoW9lalG05gxBGjKJv/J/vVvfOPWByBJA3PerGEBu0wPjoBvfy2bXLP4vh1mEq
+	TSmfQxFotzTZg74OPpO+jnuulFeXSecBO5ZTsrDyZPf3ScB+gp1CgohwhqllOSUz6XNQ4yA5pm+fy
+	mB+IG/4i3mXfKy4Js6YKZtj0KPzrpxwLq2MppRko6a7/PNJc2WBqTZdCScAfsvf1BEXUEMXOD07/C
+	tkNE/Z8zh6eNTUk3ysbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXU5K-00000001TD0-3rcm;
-	Sun, 29 Nov 2026 01:52:10 +0000
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+	id 1xXU5X-00000001TON-2EkN;
+	Sun, 29 Nov 2026 01:52:23 +0000
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXU2O-00000001RGM-1hiT
+	id 1xXU1Y-00000001QFk-0nor
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 01:49:16 +0000
-Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-386cf1041cdso7325125eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 17:49:08 -0800 (PST)
+	Sun, 29 Nov 2026 01:48:18 +0000
+Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-380c28f9e35so10179785eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 17:48:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916948; x=1796521748; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1795916895; x=1796521695; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ydQldxlidieVFxVNgZjgqbUGjt3n5wFskjEmqKjpT60=;
-        b=yzPpQtC9VWBFO0xD4LzyC8XVnxPYAf1HUgylvYYpwjxfyyzY4JGdmf3J6YVT8ODFbI
-         NV9crTC0PwlcPT+d5II0bOZ8f2JJOh16YvJR2YOlSbXk4acKiBnnswwmlDPz0ciGVPev
-         kw9B7etq/drbXBtVAq1SSEJPKFClK/tUFMlAfkMmIACGpc4CfBXJ1SVWp8+BqPsO+miA
-         qSrcKv1AoFgpGbjTvVUJmp4VRa3JwnDhpYGCV+v/M0hB9HoxFLtoNLVGDXQbffVCSix3
-         vCg+rjudSbC60/2b89ztJOMfxbzxVilwlpNbwKSYSOQL/52NbcVA21jrvVjjmeQoNr7A
-         iZCQ==
+        bh=G82EvklR22dnZaUW7TBvHQfvJZ0TQEaBz4S0NIMhNw0=;
+        b=DGs1m8ggPAPoiULydMhgH54VjIi6KjFkUTBHijlDNfvFeKT77beACQd4DsoqC9Otnh
+         X6DsTnQz6wzaRCdPSKwoFx3O98Ddf06+dUd4oOTzDIEcraw6M3BiDPioYHbyEsWTsrwf
+         ztYhhpK7+FfWKH8Xc57jI9FCiSS54QI9VeReknR+PfW+jtQ7LKAAwRaIt6h8sYe4oKiD
+         ML6iC202Y1wgrFbWpwV1Xz1/p2LurvoKEPiSAge94VoM7pJOMwjxy5jrtTngKxzGUB5Z
+         V5eIqQ51MSJTJqiWY7nH5MhEI+gMf25fU4WreeLPrxYTL1htybYjqE4JJnTEZVsxHp+E
+         4XpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916948; x=1796521748;
+        d=1e100.net; s=20260707; t=1795916895; x=1796521695;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ydQldxlidieVFxVNgZjgqbUGjt3n5wFskjEmqKjpT60=;
-        b=oZjNDC0jA9kqEy4rPrXDT/+L1Lc3oAo6ttLvcDQ2LCUdyk1PL1JN1fFyXhARy7IUgi
-         JDT8MOWEbF/XTMiOg+oYkMXAopUP9YOi4RWUYvpW/aXNwQpbryRZJA5Ems+h2gmy0H6r
-         G+7YI04S03XW+k6eua8FKisDQDrs3K61tzHtgbZGBvno0FLcml3p94UdgoBVtkHgZiO/
-         wH+ULT4oH9OMbxUz8x9Sy+G6Gql0DfBDLutucyW39BQquu7S/hG80R24Rb84w8Cq/5l4
-         z9Kno0eI/wpgftlE6rBO0KP5Ot0ZeAv5NlyRpPcNlsr2H1mXo4zriHnh+1mYhMvXcJUV
-         JvHA==
-X-Forwarded-Encrypted: i=1; AL+hErFY3LZlvKUfw11034W8Sb6H+IZFZ2xdwgB5wggqa6EeVXrJd9+Ep3zTygoPGsJigTsdDuxxjXGJiORe9D4j6cN+@lists.infradead.org
-X-Gm-Message-State: APuU4Z/ihx6Yh2hCUrH6g6t5/0uYYS4FAnLpBx+sHc+vGd433QjrmUxT
-	hL4kEyDfcsvQ+SRXxBDzzd0zvbqEpVEk04QIW+i9SSYx+lC6X7aRYreX
-X-Gm-Gg: AZFdTZeLvP31KxYydI6SY7ZleitU5byXYZl4Cyi5ZnQabT/hMvdHT7u3dokR1Sj5wHc
-	3baedgAT+MeUEOp8bmJ6OqShUoKhMmOqsiGsWdm5DOfYyCxpx+TMeZ0mJCHhp4Gi47xoHeX6Yk9
-	U9iJqBOLjeNgIGo98FqAUyepoSm4IbwsR917tEMBcbN7DAbymyvoTo1uiSM3xFzmohDrx4gwfs3
-	/Dd9zyaEgP9ZEBIkeAUUQx0tUPlw/mOp8lXWEot4szXlvEomFSgcmr4OaCaxLEoDjEyS+zINncx
-	5qThQlS2nSejwyanQ50Vv2Oe/IKUPzbtBepElMcfFhzCO6H+MO+CBTDoG71Og6bpt/scN4d+wXW
-	9Grk2/ZmxAn/vHWtgNZ+bHsKKufhHYb2pdvX9KAVkCu1yaqjnj8tr461Ul1A205FvmQw56akQnS
-	pd2SUVxs9Y0mT3ijZFmhipdMvGQHHqI+cAUZ1fHP8xUaXVmFsdckCnh98GH8Ucf/hlcu1/zXiIe
-	xk2yH1ebwc4x6v2tM0CuzUcKqS1bZjEEi7wJrnG1mTWKHpI8CEiaAlWZsct0D/5u5jQplO7hbLz
-	BD/p+MhOB+jOMsMMelUfGb+UQec4p5JLI/zMnpVLnA==
-X-Received: by 2002:a05:693c:864c:10b0:386:964d:45d2 with SMTP id 5a478bee46e88-38705a988e5mr211574eec.11.1795916947689;
-        Sat, 28 Nov 2026 17:49:07 -0800 (PST)
+        bh=G82EvklR22dnZaUW7TBvHQfvJZ0TQEaBz4S0NIMhNw0=;
+        b=ioAkpxyp68+zwnuor7UjeGgVJn6tsSg7EYEBbujtQakUKfKZYOjU1dGFIqIrwfgj1O
+         ujyA/hiHKIBgv3DMMycT/CDEURsCget18aHnGS1cnG/8cChuiMqCkRzIlH6RWbrLvrtR
+         rIdCS6+JkoK4JcWm3568X6ikDOAZCoRpoBSJenMirZd8NLJNShVOcDh5s+LxKmH/jIoN
+         +k++hkmpAqB3Tb9B1YUh4wB1EcCP0remEw36ZpRKAl8O/pBFYITjqSOwpXaKbN5ghRf0
+         GJ26a7s6hawifffsuggmGUrXe0BlFWv+ApVGz9ZKhp6lNQvLF58X9pSES7etS3VRFniS
+         qcgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFuVzyY5P4wBwsoTCMAF5U5Z2YLam/niWcV7jNeT5YvpAR35ldOJLTyns2RdY2VETKR8g0J5u1L15fCQ/O/VRec@lists.infradead.org
+X-Gm-Message-State: APuU4Z8QnfTjWoKySPG2AfEX8hdvx9LI2Q7R5/6/lk4ARAc6P5BKLOU0
+	7UrcgeQ+ODULVlmVMGH0Ih9OWL1Iv6ZRwdfip5nWtreu2Ev/JT1kQoS6
+X-Gm-Gg: AZFdTZdg1MKl0W067A7WsaLcD655am1Zegi/494HCu5yXKGYCYGz7RszGmgy+n54sUm
+	IheoMNzSgqkZXrXUkfPH1E5grSXhpFUcCI84V36YrdtrKm9cJg70FMxmtVF7g/KLfSfHd6Y9rCB
+	Ro+lU9w2EjdmEtePf1eI+8n0B1bDLALNaS98kPC35Xqd+tQsptjnr1AEbqO34kHnfXmFS2kUj5Q
+	LVkGwYatLRPHPB5UqLUCxLmY9zvt9RWM0k0yqHR6G5baDvLL2zX5W3uNb7vxbZ/nSbWLwKQc656
+	hxicDx+YT5h8oE6rwH3YbR8Whedj6+Cown8NfbgjND4LgQRUAvk2BgBqKZHvZvDSEhhX9Azac9P
+	cgvFHG7ZefZbORNq6rRia6aYgG/e3PvAvSSGh54P6XFMbOT1ZgRCMInEnfuLFrjnCyHoru0fIVm
+	2WANgXs1rLPXKUHg/F4fCgieOHzd7ib5JJ7Hwwugddd72VsEWMObMT2iz3XE1pCQkdmdKoRo/Jb
+	9EPhZ5Iw/ru4sR3UnlWwnX0g/4Y82EuM0ozQaUwlecT/XP4+AVca/mmie7IHfzA3KMQXQPI2ySs
+	wizbiGiX22JqoU2CF6cYNWje/j3sxY4+aUVXJua3rA==
+X-Received: by 2002:a05:7300:e003:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-386a75c4cb3mr21212141eec.15.1795916895248;
+        Sat, 28 Nov 2026 17:48:15 -0800 (PST)
 Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b40:a18::2ff:66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm107620417eec.11.2026.11.28.17.49.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm107620417eec.11.2026.11.28.17.48.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:49:07 -0800 (PST)
+        Sat, 28 Nov 2026 17:48:15 -0800 (PST)
 From: Akari Tsuyukusa <akkun11.open@gmail.com>
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Akari Tsuyukusa <akkun11.open@gmail.com>,
 	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
 	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
 	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
-Subject: [PATCH linux-next 32/33] dt-bindings: clock: mt8365: Drop unused _NR macros
-Date: Sun, 29 Nov 2026 10:47:44 +0900
-Message-ID: <20261129014745.3375923-33-akkun11.open@gmail.com>
+Subject: [PATCH linux-next 13/33] clk: mediatek: Fix MT8135 onecell IDs after common probe migration
+Date: Sun, 29 Nov 2026 10:47:25 +0900
+Message-ID: <20261129014745.3375923-14-akkun11.open@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261129014745.3375923-1-akkun11.open@gmail.com>
 References: <20261129014745.3375923-1-akkun11.open@gmail.com>
@@ -99,9 +99,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_174908_464580_D159FC00 
-X-CRM114-Status: UNSURE (   9.64  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261128_174816_249673_3EE8B052 
+X-CRM114-Status: GOOD (  10.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,145 +116,49 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UPPERCASE_50_75,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove obsolete clock-count macros that are no longer referenced
-by in-tree sources.
+Migrating the MT8135 apmixedsys clock driver to the common
+probe/remove helpers stopped using CLK_*_NR for onecell data
+allocation, causing an out-of-bounds registration due to a missing
+dummy slot for ID 0.
 
-Removed definitions:
-- CLK_TOP_NR_CLK
-- CLK_IFR_NR_CLK
-- CLK_PERI_NR_CLK
-- CLK_GCE_NR_CLK
-- CLK_AUD_NR_CLK
-- CLK_MIPI_RX_ANA_CSI0A_NR_CLK
-- CLK_MIPI_RX_ANA_CSI0B_NR_CLK
-- CLK_MIPI_RX_ANA_CSI1A_NR_CLK
-- CLK_MIPI_RX_ANA_CSI1B_NR_CLK
-- CLK_MIPI_RX_ANA_CSI2A_NR_CLK
-- CLK_MIPI_RX_ANA_CSI2B_NR_CLK
-- CLK_MCU_NR_CLK
-- CLK_MFG_NR_CLK
-- CLK_MM_NR_CLK
-- CLK_CAM_NR_CLK
-- CLK_VDEC_NR_CLK
-- CLK_VENC_NR_CLK
-- CLK_APU_NR_CLK
+Add the missing dummy slot so all clock IDs stay within bounds.
 
+Fixes: 3dba20de43a0 ("clk: mediatek: mt8135-apmixedsys: Switch to common probe/remove helpers")
 Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
 ---
- .../dt-bindings/clock/mediatek,mt8365-clk.h    | 18 ------------------
- 1 file changed, 18 deletions(-)
+ drivers/clk/mediatek/clk-mt8135-apmixedsys.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/include/dt-bindings/clock/mediatek,mt8365-clk.h b/include/dt-bindings/clock/mediatek,mt8365-clk.h
-index f9aff1775810..0a1f02a7d0d2 100644
---- a/include/dt-bindings/clock/mediatek,mt8365-clk.h
-+++ b/include/dt-bindings/clock/mediatek,mt8365-clk.h
-@@ -147,7 +147,6 @@
- #define CLK_TOP_CONN_26M		137
- #define CLK_TOP_DSP_32K			138
- #define CLK_TOP_DSP_26M			139
--#define CLK_TOP_NR_CLK			140
+diff --git a/drivers/clk/mediatek/clk-mt8135-apmixedsys.c b/drivers/clk/mediatek/clk-mt8135-apmixedsys.c
+index fe868417de48..2de7ed9b1510 100644
+--- a/drivers/clk/mediatek/clk-mt8135-apmixedsys.c
++++ b/drivers/clk/mediatek/clk-mt8135-apmixedsys.c
+@@ -11,6 +11,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
  
- /* INFRACFG */
- #define CLK_IFR_PMIC_TMR		0
-@@ -221,11 +220,9 @@
- #define CLK_IFR_SSUSB_SYS		68
- #define CLK_IFR_SSUSB_REF		69
- #define CLK_IFR_SSUSB_XHCI		70
--#define CLK_IFR_NR_CLK			71
++#include "clk-gate.h"
+ #include "clk-mtk.h"
+ #include "clk-pll.h"
  
- /* PERICFG */
- #define CLK_PERIAXI			0
--#define CLK_PERI_NR_CLK			1
+@@ -47,7 +48,13 @@ static const struct mtk_pll_data plls[] = {
+ 	PLL(CLK_APMIXED_VDECPLL, "vdecpll", 0x304, 0x31c, 0x80000000, 0, 21, 0x2b0, 6, 0x0, 0x308, 0),
+ };
  
- /* APMIXEDSYS */
- #define CLK_APMIXED_ARMPLL		0
-@@ -245,7 +242,6 @@
- 
- /* GCE */
- #define CLK_GCE_FAXI			0
--#define CLK_GCE_NR_CLK			1
- 
- /* AUDIOTOP */
- #define CLK_AUD_AFE			0
-@@ -266,40 +262,31 @@
- #define CLK_AUD_I2S2_BK			15
- #define CLK_AUD_I2S3_BK			16
- #define CLK_AUD_I2S4_BK			17
--#define CLK_AUD_NR_CLK			18
- 
- /* MIPI_CSI0A */
- #define CLK_MIPI0A_CSR_CSI_EN_0A	0
--#define CLK_MIPI_RX_ANA_CSI0A_NR_CLK	1
- 
- /* MIPI_CSI0B */
- #define CLK_MIPI0B_CSR_CSI_EN_0B	0
--#define CLK_MIPI_RX_ANA_CSI0B_NR_CLK	1
- 
- /* MIPI_CSI1A */
- #define CLK_MIPI1A_CSR_CSI_EN_1A	0
--#define CLK_MIPI_RX_ANA_CSI1A_NR_CLK	1
- 
- /* MIPI_CSI1B */
- #define CLK_MIPI1B_CSR_CSI_EN_1B	0
--#define CLK_MIPI_RX_ANA_CSI1B_NR_CLK	1
- 
- /* MIPI_CSI2A */
- #define CLK_MIPI2A_CSR_CSI_EN_2A	0
--#define CLK_MIPI_RX_ANA_CSI2A_NR_CLK	1
- 
- /* MIPI_CSI2B */
- #define CLK_MIPI2B_CSR_CSI_EN_2B	0
--#define CLK_MIPI_RX_ANA_CSI2B_NR_CLK	1
- 
- /* MCUCFG */
- #define CLK_MCU_BUS_SEL			0
--#define CLK_MCU_NR_CLK			1
- 
- /* MFGCFG */
- #define CLK_MFG_BG3D			0
- #define CLK_MFG_MBIST_DIAG		1
--#define CLK_MFG_NR_CLK			2
- 
- /* MMSYS */
- #define CLK_MM_MM_MDP_RDMA0		0
-@@ -338,7 +325,6 @@
- #define CLK_MM_MM_DPI0			33
- #define CLK_MM_LVDSTX_PXL		34
- #define CLK_MM_LVDSTX_CTS		35
--#define CLK_MM_NR_CLK			36
- 
- /* IMGSYS */
- #define CLK_CAM_LARB2			0
-@@ -349,17 +335,14 @@
- #define CLK_CAMSV1			5
- #define CLK_CAM_FDVT			6
- #define CLK_CAM_WPE			7
--#define CLK_CAM_NR_CLK			8
- 
- /* VDECSYS */
- #define CLK_VDEC_VDEC			0
- #define CLK_VDEC_LARB1			1
--#define CLK_VDEC_NR_CLK			2
- 
- /* VENCSYS */
- #define CLK_VENC			0
- #define CLK_VENC_JPGENC			1
--#define CLK_VENC_NR_CLK			2
- 
- /* APUSYS */
- #define CLK_APU_IPU_CK			0
-@@ -368,6 +351,5 @@
- #define CLK_APU_IF_CK			3
- #define CLK_APU_EDMA			4
- #define CLK_APU_AHB			5
--#define CLK_APU_NR_CLK			6
- 
- #endif /* _DT_BINDINGS_CLK_MT8365_H */
++static const struct mtk_gate apmixed_clks[] = {
++	GATE_DUMMY(CLK_DUMMY, "apmixed_dummy"),
++};
++
+ static const struct mtk_clk_desc apmixed_desc = {
++	.clks = apmixed_clks,
++	.num_clks = ARRAY_SIZE(apmixed_clks),
+ 	.plls = plls,
+ 	.num_plls = ARRAY_SIZE(plls),
+ };
 -- 
 2.56.0
 
