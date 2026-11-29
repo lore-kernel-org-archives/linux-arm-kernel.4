@@ -2,85 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386FD606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68A1606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:39:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WoGnbLL5;
-	dkim=pass (2048-bit key, unprotected) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M6XSYsbH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g/tJO1pR;
+	dkim=pass (2048-bit key, unprotected) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W2oNe5o2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Qea1v0Vp8hLC0WNJOyR/kczlx5f60fRohRROOhdGfLg=; b=WoGnbLL5sZIAEc
-	Wm4LnSuUNu9+Y6Nvn72aqhlqflONkQm6IcRZjmj2e4dW2UB08JIkm/RN5A8G1PRpTuijKBjwP1MJo
-	PTz8ysEESnWsZHt5ZuciiHQp7G+j436bL9QkInYVqsMH916PWgy2vhd5OxOvZRdosPaQxQktrHKoo
-	ptkZR4SiN/bhxzbfcViAxvk3ELVaNLObdk43mCitVMboWKXbJBucVrttnSl2hE369ClakEPKuFSmT
-	7xxAo5AGRBUBTsJYFoMDnSI+17zrfr4Cqtt2VbW/+RT8cdhXzw8KM68+JeF9MizkTQ31WAQqbz2Fq
-	aUW/k80AMGSSDN/JxUqw==;
+	List-Owner; bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=; b=g/tJO1pRq5ZOn6
+	4PL65R6GD3RA5O4PUdduzLWOtOF3u+gnL0LEe8d5g09GXc85zPK2l1xXfnmaXYv/g7jurFCkvZxL0
+	LHufqEdDlZiozBPcdPLgXYh7NdPRzS9AriZ49THK1uVWFkInAfIaDZv1y2gX5SV0Cv1tLO7PRcYZs
+	C4uDOY25SUfTD3DD0UlKwa384PFKNJ7QybyU9GNsTs8XcdR4+EBwx0VeTxzV5THJcq9skrMz3Vf1U
+	AGShrO4drpN+27HdwU4MvQg2Mye0LjOApYgdANTRn2ed7/Fg2EYg3e5ClZbhxQD1QPeN6oOV0Ncba
+	LnLSoFp1fiP13lE/bTAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdFJ-00000001uQm-1NG4;
-	Sun, 29 Nov 2026 11:39:05 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xXdDV-00000001tNb-3Oge;
+	Sun, 29 Nov 2026 11:37:13 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdDo-00000001tac-1ziy
+	id 1xXdDJ-00000001tIw-0AMN
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 11:37:33 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5611193f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:37:31 -0800 (PST)
+	Sun, 29 Nov 2026 11:37:02 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so77724315e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 03:37:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952250; x=1796557050; darn=lists.infradead.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952219; x=1796557019; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qea1v0Vp8hLC0WNJOyR/kczlx5f60fRohRROOhdGfLg=;
-        b=M6XSYsbHHf1o6B5yw/qnxX5EOamJT1W5e9FUPEtqTbbCIjdNlBox6WH6r4ga2V11Wc
-         CIdDRTgICz6c0yeJwofN2SSFhWY8/M0FuQXjuqtQ79mUC/uOGrlXqPP3+dNu2Oa2bOB2
-         03C1dKCWPU7swMMNYGhBJZ6Hl+8OQnWYqi4AKlfMZwKSq+Vi2pzmIoikWqlOjVi7/dl5
-         D+h2WOX/TkgClcb5H50FezP/W6lI/N6frNI8jjGVcmZQ4pS1+sqcu06i4s0KTV5/TizC
-         uPbayBJ1EKci6QMoHI3jxl/U9w0Yc6AqEIOzxztWTuQI/zf8hGfa9X/UsnuwYC1fCmXQ
-         NSpw==
+        bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
+        b=W2oNe5o24eHEQag3hStbpCQrAbne1FczPjsIqr9M/ZXvU5oWL3fE7j+vOhGx2lwlm/
+         onVH2MuiqoP2t7BH3Z0R4FDk+iFoHfNo7RCi8uXuEiQp4kmVXtPdjRs1ukrwcXt0O+Pr
+         xrFTPdFG6torwoBzK1EarzXc+5ssLCQUi1/KH25JTbduEPGfQ3XABesA9KQF/w0c2tz3
+         WEyiEv1wGVrykkf3ZSYIIjw/2Mc+D5Cj1MwUfjnMMVz9b7awWmiSJNq2sHBSqsNiCLXJ
+         Bcne1Fj7HN5knIhGb85PGuzX+YLY+sAHdkpk374gRnJJXq7dY24cEcwLF4gqX47xmJEW
+         L4wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952250; x=1796557050;
+        d=1e100.net; s=20260707; t=1795952219; x=1796557019;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Qea1v0Vp8hLC0WNJOyR/kczlx5f60fRohRROOhdGfLg=;
-        b=QLkskrZ+KDJ1JeU83cwimlfWZuYrHh2tApco3xTjyq72AVWPc1nnqqp3441tvr9YnI
-         nGR1aV1iCIGfNT3P0YZ4qPKkR/t/H8AXaQP6lv6ijAfz9Uvaxn3JTunJkMKSz+7g4TWV
-         /Fyf8K5V4mcoV3w6ulYqFjqWS/Of1mFYHRgAxiimJv9RMgOy3Os6+nPecgzahVavbMAc
-         oWhKFPi+9ebq9QYG5cZyctdVfHg5UoP5VDfMff0lE124xw5cONWgb9f9xpJ22RHvG/nS
-         DodOQsnXwQcUgFU9+lafCUYJvXKA4prok4XpS3m0MN0O+1yyxCwH4k0SF3bh1J2J90Ql
-         bTvQ==
-X-Gm-Message-State: APuU4Z/eqsI4Pjx1OEh9MGDFVVnAU218OZu+X3yhI8Y7/0jKtuEzVsWb
-	si1YVOuLpGGh8MurjAmJd2qKgoiDY91Ev0PR+7yqb3Ks+DfcbG0Se0b+UkUM+tvXnuM=
-X-Gm-Gg: AZFdTZdsBmJ10/1OEJ530x7Cg8yooyQGFD3B9o/rMklWb0i/+CjPgCaWT/v9Ma+kXux
-	eW5Xp3X/zd9N9/g4fVxgj7z3jDSyyxFYkmWGA12g7Tu/RKgMryMJ16Nt19Y0IWlDDDZf0iYYtjV
-	qFcSjFAcvGYrdmn3Lxi76o7VSqFaZxMNuY8M36/PDsIDagUD2zEjEZ826smSJZH0KANc0BGh+ap
-	wTkBA3FcqiZwWWrVk7oVSfHOrQlxpZH3hZxESDKNvIMeDPZUBDwJAX/p1DkFsJh5BMnr7pVY3v1
-	tX7TsFmFiOaCYhIma063Wf29txCoIAZTLF+CjTFA8D17WZIZEmjkSOFkJFWuFtQePlk7oHJ+wS4
-	79iHBDLqo6WUXaI4cmi1Mcwc7wwt06jCRFBowFMwItp/f7qpnTOPDrPv5FRQlCutlJXedpJvDF6
-	errb42PwE8l03Ovr6IUGmTwR3DHhr2j+GVLgFBH1RqkFgyNZhKe/XqiM0DpxfAIX8KqAlCOejd+
-	IFhbQNfR6KWz0OowUCj88zyqJt2fruDdp1eMhXEYX7vtqhw1I9GIiNXab+0VXDSae/ZmgLstq3z
-	x7dkkR2ngksf7EXDjiwZ02ZJrs3OnxayRzldZbQ8Dq1m9Nuo1u20x/JIjwV0tBUUp4C9Fe3C33U
-	+edZMzoNMAw4nHMf/CKDl2mhTYfnFv/R+kc3gpq5qIk1OvYrxeG5GFMnKR5+01KJ4CzfxjCs=
-X-Received: by 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id ffacd0b85a97d-4c0a100dca2mr13519288f8f.43.1795952250386;
-        Sun, 29 Nov 2026 03:37:30 -0800 (PST)
+        bh=IPxhcaAoHLOv2Tw0ZjYVkprTnSL5JjqTI8pXQQM267o=;
+        b=sGNNvawjQwvhn9K7vYcuephm/y5DEtXr1HWbkaVKy3zgeN7gZl9rUnoL+oKnOfqdP6
+         lWRYzRo54ZpvSzyQIc8cGMI8IUVf+gKHIgUH4MkVoAZBQ6TQ6bFL+74grR3Li88tlBad
+         CYWRJaBCzlR/SW+Xu8thnsJRMVejqpbdZ6bxvLYXhB6pgK5OepuTQ0ip+Qu1QpEOaRHn
+         G0VXQNNp9gEnUV8fs7K3EFCKe4o+e3A3kJ7e8ntIcCrVmIlYGfQDjSsjqM5VedLpW9TV
+         nW8m4bI6H+fyy5JSTwmh1HLKpXaHNLIayiq1K+G911Hzcv/47rLVBTii3ecpBjr8abCX
+         NDog==
+X-Gm-Message-State: APuU4Z+75p5ZbRBuoSQLk2O949931FD022NvUNla48xi2ZdUNOyKL4H0
+	RLgxCdRfNGt3LTHA82+YuhL8TI9ZZ9vGppFfGl394E1KKGhcT0GHxJOHnsPS2lohXG8=
+X-Gm-Gg: AZFdTZe1HfMqpiykCntEi5riHilFoYTQ9qNHyrs7GeEUCRJP40KURK65/6GO7YPNoQt
+	9Q25tDE/3Q+ueLAmRfBFmKFPIBJ/LfYKuLTfpSrRsWSUBTqDS8Nrsv6fVOpychNM1O+BS8w10cL
+	+96AQDFJfjOJlTmEvPs2ZuO+8wdDO4zNf9YK7qM8TRBrAEDSMSykciGPtiJFFLutMWKaxzMBsZF
+	KAKQp7BBPZghr6hVHnUrOxwcRkTTwsH9zIloXpROKbRKWCIjdvURKF9LHi7H1AYzVhgG16zbBqk
+	CiuuuM4wtk2Ej5zg3Gydsm3oiMBoLGu1Dy4zy3d/iaoVUON6xeZPzmIaMXNrr7IdVJL86WaL5aS
+	C+L2LyQiVKyHDrDs48mWUGX1XKsOEculLSp+J4JmfqJWzXCYI5ZPcz8RIpbPgoVQmeMng9YDlrw
+	xitQ/UpnTSw5btLIAo1ZUbdc4/ZBD+yvXVRawkBTa+ixpfahd0PJBg9VDoDF7ASrkDH9ylmEfWD
+	K6eAofzOh+FhHTKhAbR/xIyr7J1TCtqQJvXOWfWMVc2Osy23LnLNa1Vh4ia4T+QqohiWoYvozr9
+	tB3C41DYyWZ0sUjE3ovR5Wy3v0OAis+vKmZfumsl2LnIPDz0uNRcazso9M2Z34cI4BYiYhikl3U
+	owTHei87tu7jTjgOgqtRyuUFfaqzJtb/0vPhJpq3Hd0LHaSF1Tg==
+X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr599635895e9.34.1795952219141;
+        Sun, 29 Nov 2026 03:36:59 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:29 -0800 (PST)
+        Sun, 29 Nov 2026 03:36:58 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:45 +0100
-Subject: [PATCH v4 12/14] Documentation: accel/thames: Add initial docs
+Date: Sun, 29 Nov 2026 12:35:34 +0100
+Subject: [PATCH v4 01/14] dt-bindings: remoteproc: k3-dsp: Add the L2
+ auxiliary and DRU regions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-12-003b1e3365bf@tomeuvizoso.net>
+Message-Id: <20261129-thames-v4-1-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -111,8 +112,8 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_033732_567808_A9717CC5 
-X-CRM114-Status: GOOD (  22.92  )
+X-CRM114-CacheID: sfid-20261129_033701_099769_A6A0DBE2 
+X-CRM114-Status: GOOD (  10.35  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,103 +132,49 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With pointers to the other components, how users can make use of it, and
-how to enlarge the CMA pool when a model's buffers exceed it.
+Besides the existing L2 SRAM region, at least some C7x DSPs in K3 SoCs
+have an additional region called in the documentation "AUX L2 SRAM".
+This is just some more SRAM that is accessed separately.
+
+Also add the memory region for the control registers of the DRU (Data
+Routing Unit), which allow starting DMA transactions and polling for
+their completion.
+
+The two entries are optional, so existing device trees still validate,
+and are allowed only for the ti,am62a-c7xv-dsp compatible, the C7x
+generation that has them.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
 ---
 
-v4:
-- Describe the attach, the capability query's contents and the CMA pool.
-- Call the firmware's word the sequence number, as the uAPI's Fence is
-  the dma-fence.
+v3:
+- Initial version
 ---
- Documentation/accel/index.rst        |  1 +
- Documentation/accel/thames/index.rst | 54 ++++++++++++++++++++++++++++++++++++
- MAINTAINERS                          |  1 +
- 3 files changed, 56 insertions(+)
+ Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/Documentation/accel/index.rst b/Documentation/accel/index.rst
-index cbc7d4c3876a..eb115413db07 100644
---- a/Documentation/accel/index.rst
-+++ b/Documentation/accel/index.rst
-@@ -11,3 +11,4 @@ Compute Accelerators
-    amdxdna/index
-    qaic/index
-    rocket/index
-+   thames/index
-diff --git a/Documentation/accel/thames/index.rst b/Documentation/accel/thames/index.rst
-new file mode 100644
-index 000000000000..7d3c4727b5bc
---- /dev/null
-+++ b/Documentation/accel/thames/index.rst
-@@ -0,0 +1,54 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+============================================================
-+ accel/thames Driver for the C7x DSPs from Texas Instruments
-+============================================================
-+
-+The accel/thames driver supports the C7x DSP cores of the Texas Instruments
-+J722S as compute accelerators, for workloads such as machine learning
-+inference.
-+
-+Each core runs a firmware that remoteproc (Documentation/staging/remoteproc.rst)
-+loads; the driver attaches to a core when remoteproc starts it, or at once if it
-+is running, and resets a core through it after a fault or a timeout.  The
-+firmware's source is at https://gitlab.freedesktop.org/tomeu/thames-firmware/.
-+
-+The driver and the firmware of a core share a block of memory reserved in the
-+device tree.  It holds the core's Ring, the queue of submitted Jobs in the order
-+the core runs them, and the sequence number the firmware writes as each Job
-+completes.  The driver adds an entry to the Ring and rings a mailbox doorbell;
-+the firmware rings one back when the sequence number moves.
-+
-+Each file that opens the device gets a Context: a page table the core switches
-+to while it runs the Context's Jobs, so the buffers of one client are isolated
-+from the others'.  A buffer is created without a mapping and bound into the
-+Context at a DSP address the client chooses.
-+
-+A Job is created once from a program, its parameters and the transfers the
-+core's DMA unit performs around it, and is checked then.  It can then be
-+submitted any number of times, in arrays of Jobs that run in order and signal
-+sync objects when they finish; the call waits on no sync object, the fences of
-+the listed buffers order the work.  The drm-gpu-scheduler spreads the
-+submissions over the cores.  A Job that faults leaves a fault record, which
-+userspace reads with a query; the capability query returns the kernel driver's
-+own limits and address ranges, and the hardware ID on which userspace keys the
-+hardware's sizes and addresses.
-+
-+The buffers a Job's transfers read or write are created contiguous, from the
-+kernel's default CMA pool.  A model's largest buffer can exceed the pool's
-+default size (32 MiB in the arm64 defconfig); the driver then logs an error
-+with the size asked for, and the pool is enlarged with the ``cma=`` kernel
-+parameter or ``CONFIG_CMA_SIZE_MBYTES``
-+(Documentation/admin-guide/kernel-parameters.txt).
-+
-+Everything else is done in userspace, as a Gallium driver (also called thames)
-+that is part of the Mesa3D project: https://docs.mesa3d.org/teflon.html
-+
-+The interface is described in ``include/uapi/drm/thames_accel.h``.
-+
-+.. kernel-doc:: include/uapi/drm/thames_accel.h
-+   :doc: Terms
-+
-+Hardware currently supported:
-+
-+* J722S
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 065723fa307c..9ef30eaf381b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8224,6 +8224,7 @@ M:	Tomeu Vizoso <tomeu@tomeuvizoso.net>
- L:	dri-devel@lists.freedesktop.org
- S:	Supported
- T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-+F:	Documentation/accel/thames/
- F:	drivers/accel/thames/
- F:	include/uapi/drm/thames_accel.h
+diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+index 8b1ed384ef22..278b88b7f906 100644
+--- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
++++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+@@ -122,11 +122,17 @@ allOf:
+     then:
+       properties:
+         reg:
++          minItems: 1
+           items:
+             - description: Address and Size of the L2 SRAM internal memory region
++            - description: Address and Size of the auxiliary L2 SRAM aperture
++            - description: Address and Size of the DRU real-time register page
+         reg-names:
++          minItems: 1
+           items:
+             - const: l2sram
++            - const: l2aux
++            - const: dru
+ 
+   - $ref: /schemas/arm/keystone/ti,k3-sci-common.yaml#
  
 
 -- 
