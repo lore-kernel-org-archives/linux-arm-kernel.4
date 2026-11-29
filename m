@@ -2,62 +2,170 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9CA606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 13:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B44606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 13:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jeIHLAVV;
-	dkim=pass (2048-bit key, unprotected) header.d=guns4hire.cc header.i=@guns4hire.cc header.a=rsa-sha256 header.s=protonmail3 header.b=U6DKGI7k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zmxF0JeB;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=eLsuMYT9;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=EJpEDWOG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Subject:From:To:Date:Reply-To:Cc:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M5OiRfYMTR1uppfWDbwubNMGsgcWl9qT3k9Ovn3VfEs=; b=jeIHLAVVL0Jxw/cU+18BypNKc5
-	p7Vf9zWIDoVsE4AwXPKIFRW+2FB9q5SpMiZYOPnYk6nEmosqBbS6mqU5MbQvTB4D9RftkYdHVIvj1
-	1O78L5Is+xOVkm1RkrG6ryxVSmK9e0zVRws52pv/aMVKoDyWUHtvzHLYn+X7OblRTUIq1hZA9oe7r
-	NNBpBUPf5kmVgXOEJnUQZNKUbyEjXH7T0x+uFHcA+sCp9tRHS4VdTlNcNaW4fYZamt0g1iEnuv1hG
-	hzPxmbPrLpmL4MBQvqMeAljBE7Mu4FMPNAiNZnsSeBc1o+eL4vKvic9ZMtzPVHtfXD0RQkdlv1qdO
-	DrXq9jYQ==;
+	bh=atoh6k6CzrNiW/3aDc+ut1xp9kJFctxWPz0bz4AS6Uk=; b=zmxF0JeBM2PgCZR198DaDvn5hm
+	/KdEsz7X1K462w6a2SOf2ltJpX1cKwVLW3LmWOQsQrYGnY5Qhj9HMy4w9eHyEfFWXbeoug1xQSn6z
+	cHvhuhfkeaguONVFJURtlTfPQYl5qeI0Ws5pdu6MaSJDSZyl1TAkU7xppjKAah5D9/UOb1G1yJ4G8
+	vSeg7/mWNg9cHyVJ2O+CvqJqHXTsm4glYPvb8qoQbpaeSH8ClpebWsNF1KrZSRil47sktgCsWs2Q4
+	HhIEqnhhu1DHRKwlovFJoKqV2kGTBqEsRhyF5CKerVEM7RI7XMNdkExv46tpqlmpS9O8KkDconcKS
+	JYdGW3YQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXecc-0000000229N-1gSg;
-	Sun, 29 Nov 2026 13:07:14 +0000
-Received: from mail-4317.protonmail.ch ([185.70.43.17])
+	id 1xXexr-000000022zG-1z3A;
+	Sun, 29 Nov 2026 13:29:11 +0000
+Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXecZ-0000000228n-0fgN
+	id 1xXexm-000000022yZ-0xGD
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 13:07:13 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=guns4hire.cc;
-	s=protonmail3; t=1795957626; x=1796216826;
-	bh=M5OiRfYMTR1uppfWDbwubNMGsgcWl9qT3k9Ovn3VfEs=;
-	h=Date:To:From:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=U6DKGI7kOMcJwSJSFRuHAJvSp3nzs/7ZYGdlIz8bSLOv1lQMIAA8mZAn3th76nn3a
-	 JxNo47cFy8lNNZnqp+Pm9OhL8EAek4Y2iVQRt6A/M2MqZdgg6VFesE6xIYum1ktZo1
-	 4C8nmxKZbhI7CxhNpmxk8N+B7hsdqbyHmO4caq1BY8/NtyTBgb3Qso5EZ9o4ToFQkv
-	 1/jcTMGUWuMAEUZOYQpAasfRchteYx/S5bOGwUfoJyd7c+45Ygwx3eOf0FlDGYqlGA
-	 hkSDYKeGF0ka8ISrLKBYtT2bhIE3g2l+tTO8nr+z47xetK1TCudDuxBxPG90xlTRtu
-	 oxYO7GkQIV3dw==
-Date: Sun, 29 Nov 2026 13:07:00 +0000
-To: "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "bhelgaas@google.com" <bhelgaas@google.com>, "lpieralisi@kernel.org" <lpieralisi@kernel.org>, "kwilczynski@kernel.org" <kwilczynski@kernel.org>, "mani@kernel.org" <mani@kernel.org>, "robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org" <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>, "matthias.bgg@gmail.com" <matthias.bgg@gmail.com>, "angelogioacchino.delregno@collabora.com" <angelogioacchino.delregno@collabora.com>, "jianjun.wang@mediatek.com" <jianjun.wang@mediatek.com>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "frank.wunderlich@linux.dev" <frank.wunderlich@linux.dev>
-From: =?utf-8?Q?=C5=81ukasz_Bu=C5=9Bko?= <lukasz.busko@guns4hire.cc>
-Subject: [PATCH] mediatek: mt7988: give each PCIe host its PEXTP clock (BPi-R4 Pro 8X, BE14 WiFi module)
-Message-ID: <WPbvQ5bN1rWZUCz7EPql9EZIfTCossuyvgobtVAYvP1JM0m-RohvumoDmBdEAz2H593XEGyTh9T8zn_BYb7OlKc7LePH1RQbjjCel2mu86s=@guns4hire.cc>
-In-Reply-To: <20261129123118.187289-1-lukasz.busko@guns4hire.cc>
-References: <20261129123118.187289-1-lukasz.busko@guns4hire.cc>
-Feedback-ID: 29743494:user:proton
-X-Pm-Message-ID: 10f4894a24aebbd463327119a32ece476295e7ed
+	Sun, 29 Nov 2026 13:29:09 +0000
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALL843269221;
+	Sun, 29 Nov 2026 07:28:46 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=atoh6k6CzrNiW
+	/3aDc+ut1xp9kJFctxWPz0bz4AS6Uk=; b=eLsuMYT9D8+yxp4uaxDUT3mv4QdR9
+	sKnQz2EP+UJgBH0k+bmaBZ3qraLMRb+xQLJsGCH+OjCB7JHnZCkbh0iRwnAx3pEx
+	DgmWw7F7wF21B44Hk1uxjlmIXgq7qfaPsrgeb/U8eZan3BL//fcIkFDwVk0VhIG9
+	p7P58DudCDj68FvPnvFrnyE0k9x0xomMZ02naxRM/UyuXKGv+gmZGUMyb1Zsonpg
+	GMkxz05aDi+0nNzYib1ii17qK/FKeQnMc3J4FMk8sx+fUZ01bcVHj1uJzXBAD1Wl
+	LnD9bjqhAIQccnDYaK1QKG9tIzHNRaefcG59iRaDvoOAwt9rt/YV83m0g==
+Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013063.outbound.protection.outlook.com [40.93.196.63])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4j8f788rur-2
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 07:28:46 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b2HPn7mWOrFtqK0DoJ3FIVi/qGlkDVGWHMBYl1OmVepIv4oxyL6VGHFC8sr0rO1MHy16AzbYarGH9iEa3wllk7wl5TyiW2rUG0gSFZT748AYn7j7Kqo0XSaAHhhWLujBv3oVw9wSYMoDcelUji5l4UFG0/NSeS+FujwpwiEB01EGi4TmVOUnrRf/wpMJqkdisNUZx8rY9jt0jsiRyW+aFznbpDpeZhtO8mFShAhJyLwoeHnFO8bo5lGMtJZrUt8mgZ6ab8aguVaEwwwShriERFPx7j6imyu+aj3AK/Ky5AW9oDkjGZON9kxNjAXQ3QmkvVvVOGbMNlE8pAR+UeC8UA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=atoh6k6CzrNiW/3aDc+ut1xp9kJFctxWPz0bz4AS6Uk=;
+ b=Q0sb/a/k5uPAIBs8g1yyHg+4dIxApRXDjZEFsJpNB1v6cMTPqmqLzAz6i9GGT0oMx44Ym8Degbz+wnYVT6vYgeL9Ugt3voXKpn0SA2KNeqN5I9e9iV2j3ibFqTts2PkZHxk4K9oTic74lDvyRUHmI4+RpcFClKx101kd6kGioU5/MbYbAoU5VLLOjmLU8Wr5Gt5Ucw4v8oDBhqmnrG3QMn+fpA7StwYCmWINcvTaIEViKI9akffQu48mWxNme0Xa0iRcbXR9k3JmOy7Av+ZILA6nPbtWdb/8h4GTy8tA+3sTuEKFbgllw9LluZhGqoeUy1YayusVO8tUTrVccOj5ag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=atoh6k6CzrNiW/3aDc+ut1xp9kJFctxWPz0bz4AS6Uk=;
+ b=EJpEDWOGD6/BXcVPUJcLfwNZtZhe0YV37YF01TsWz8WiLF4tC+z4JZkwkQxM5sYCagifKXUQvNwwDucRUSlvapB0bj43Uw5wN9fFUt0S4mrZMUMhR4o5/Fl9GnT5DxGWYjoUCmosBJbBbrEi6wuWbUxA7ZOAQ9ldvCrIl9/VFkY=
+Received: from BN0PR04CA0119.namprd04.prod.outlook.com (2603:10b6:408:ec::34)
+ by PH0PR10MB997782.namprd10.prod.outlook.com (2603:10b6:510:3b1::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 13:28:43 +0000
+Received: from BN1PEPF00018075.namprd04.prod.outlook.com
+ (2603:10b6:408:ec:cafe::64) by BN0PR04CA0119.outlook.office365.com
+ (2603:10b6:408:ec::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 13:28:43 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
+Received: from lewvzet200.ext.ti.com (198.47.23.194) by
+ BN1PEPF00018075.mail.protection.outlook.com (10.167.245.203) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 13:28:42 +0000
+Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet200.ext.ti.com
+ (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sun, 29 Nov
+ 2026 07:28:31 -0600
+Received: from DLEE212.ent.ti.com (157.170.170.114) by DLEE203.ent.ti.com
+ (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Sun, 29 Nov
+ 2026 07:28:31 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE212.ent.ti.com
+ (157.170.170.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Sun, 29 Nov 2026 07:28:31 -0600
+Received: from toolbx.dhcp.ti.com (uhda0492258.dhcp.ti.com [10.24.68.238])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6ATDSQVo2337407;
+	Sun, 29 Nov 2026 07:28:27 -0600
+From: Siddharth Vadapalli <s-vadapalli@ti.com>
+To: <mchehab@kernel.org>, <jai.luthra@linux.dev>,
+        <nicolas.dufresne@collabora.com>, <detlev.casanova@collabora.com>,
+        <hverkuil+cisco@kernel.org>, <sakari.ailus@linux.intel.com>,
+        <richard.leitner@linux.dev>, <jackson.lee@chipsnmedia.com>
+CC: <linux-media@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+        <devarsht@ti.com>, <vigneshr@ti.com>, <srk@ti.com>,
+        <s-vadapalli@ti.com>
+Subject: [PATCH 0/3] media: Add V4L2_EVENT_BUF_PROGRESS and use it in j721e-csi2rx
+Date: Sun, 29 Nov 2026 18:58:14 +0530
+Message-ID: <20261129132825.4031308-1-s-vadapalli@ti.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
- boundary="b1=_et0Sr3WzrfxNHYqTTLHAgHScl3rYEVJ2HvdqZg2s"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN1PEPF00018075:EE_|PH0PR10MB997782:EE_
+X-MS-Office365-Filtering-Correlation-Id: 02180e46-ee6f-4efd-e534-08df4e1caf8d
+X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info: C189Xo4Al8KWOSFe1XUECuhXhxxLf2Q7nPI9x6KutArJSpHq4t6gSpxSYpuiV8mHC0GQUMI0D2NR7a1j6ua63cxYwM5D9LArar/zXjOGLLbPaRglqBTqXesaM7MhegxNNx1VIarQxvMfKZOzMgiPtRMZ8hjmDBoDdHAQXODDyItdGg5tYqXp1kc1iGH3q8QS423l82RPGYZeuJfg1HXPGS6ZpO6rHlAe+ve3zgeu7Rn14j7ql0xr378RGk/V8YCAMSY/zfIWSxEd7RqBL+YpE3j0+M+C0aN3uhcuZYZTlDYhX+nS3Bf2bpMn7wbxxq+8vVw15WR0rNjCPII/NsfTHeJAoGlDjXXyrsA6gxdzKbaGHrb8knVeNvO06lBiOBEmEsmPKbm1EdlEl95jzfvChzwoJWeY9SrS18VD6SL1kXq2x4zHgPZYoXb+tsh4SJESt4B5oHlbFnUeYV3WWpVhh4eeHLEtTUr1D5QQBuuOyfQ/xbps2LEHvcDo/8W81rr4nlhVnMzA5gAp4cmeU8f1/U6jeVX5pT1Q8u3CPrHcqUZ3PI9fGNyVZJuOI8MQQ/H7YZenKr9+c05aNe67wVwvEdxaCaZS68ePTI8jri64kqZSzSVwZmhfwiHb3yMwhGFnNtKwJ8QRialzElN/LSK+P2AV5l5FccHXgcjFTikFIwCOrRUdkbK8IPOP3/PbJAOWZWqZV9hDKedJcG9f22ojWw==
+X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: o6LWA7ntCtUoeHujRjCX2IQ2tDIxpuDkfUwZes5WLj21rQHQxUzZluyDkysN+fPKcgqFfhjZTfFYo4+xBn5jZ5N2+AlrUbCsjsDrv5NNIfXkSLrBQUZ8TrKuo/OmJwqk6LcMTd8u2JwsDrlarpPzcqImun/j8HRszPINhp/HgcKl4fF3bYkJhHiuED6MR+SYXa71h+UyRlLnP0QULhXwMprS6FV2i+mTAhnTXnJ26m5+OjtX9R2odeWm9aGroedkbuzaONoBcJyNFj0JET9BZUtoTjmJnKS2Mq+fh4ZhhkXQGusdJBxH5FEpdDkvD7IeoLB1xZHzP/+YRRMNTr8CRctYlKJ0GdaLWRCXwQpVPqJbtqUQ1P4CJHnGHZjE4/bRWXQuKwacUZUGw/QOHVhHznp5F6NluMFRROXwbyUXSvriNGzTcpqBA8nvo+IVQKpq
+X-Exchange-RoutingPolicyChecked: hHFRHuZvTyQWvav/6+oH/A1GayDtBhtEeXoUlBmpLX60ouJrtZK3Pk+2bKBoaFP6xr1ltJS/DiEZ3Fyg2TJCSIGjz+UpS63/QjJ5Rp9pBcWVWEpIRl7IuCFO9BXkHBZylUtiA/GUmn07uGq0OZuAABPnv0UdyuPxjFYA4CcqiBXT1psxVqVtyojJCwYaRyptoZp2qXmYZNS6zRSZ8TbP4HmrMGo4LcoShlcB+Tlskr8wBr47ISO38hJa9+d52j6pixqC0Q9GfclTbhVg1005xoyLiw/GNPaldDvj46FGRLm4u9EvyxbFdHCu6YK2ZlJpPlUu4ni8K/wVcYKwq1OJkQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:28:42.0029
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02180e46-ee6f-4efd-e534-08df4e1caf8d
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN1PEPF00018075.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB997782
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MyBTYWx0ZWRfX90DTCHngrjpo
+ ZAr3dZJn477GSYnfOY5gHz81BMhi+U1fJXffLd7AFZoyakNeY7JIqEhC5bQX1FtbZwt3d7P/YWe
+ vZEFb6Yhm9+5NGkhXTSVlmwbgnTpIvQ=
+X-Proofpoint-GUID: Gk4_U8w9Ha_UD_NwEFsS2BIq7UIKweyb
+X-Proofpoint-ORIG-GUID: Gk4_U8w9Ha_UD_NwEFsS2BIq7UIKweyb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MyBTYWx0ZWRfXwmgrRPhewjti
+ VlUnp92iCFNKhm9UM5IWyb/kshNTk7iMmMjWpdlt7dKd3je0U/q4WZGoxbFmSjFditOI50FaMkh
+ WHb1RJEAhNz3czleyhQg+nDE72XW04VMlp8/bEIf4ztFBsY4f2PSj3NQ5ft8JSveWf9R/2PgL1h
+ hR6h7odufmAHJVz8NqcD5f4akOKjGzw4Z7RE4UJhNInG+HxdcGDkODg8XuqFjOlnC82TLY3uKVc
+ /+x+L2uOhgV5wBV8Tbf/1zdVboRsKuBQtfYkSfQNW6vJvf9/BtYzF685pAmmnvrg/1jpK7inhkP
+ uu64n8EzhY3jglcTZLJgJ3LkqBeCDfCtNpc04tcnZVs6UYgsyHwkMg2DDpzSVrdWswIFAiHfaSO
+ yWJL1RAWx8OTDljyn9U766ESdS813emYKlX235Nil41Wye9POf2Sz1CsrLTRfxsTYbZ5NW1blw1
+ 136elz5SDyPucYo4RAQ==
+X-Authority-Analysis: v=2.4 cv=DbGCOftW c=1 sm=1 tr=0 ts=6b0c288e cx=c_pps
+ a=VUNJaWZlx74G+l0QYBOIDQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=zJRp6_cAMcgA:10 a=s63m1ICgrNkA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=fPAWb5peG099m5CrUpKH:22 a=HnxqRSFR88imn-5BKRsA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 impostorscore=0 malwarescore=0 suspectscore=0
+ adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1011 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290053
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_050712_006249_96167E46 
-X-CRM114-Status: GOOD (  17.83  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261129_052906_583980_187B51CF 
+X-CRM114-Status: GOOD (  17.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,455 +176,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---b1=_et0Sr3WzrfxNHYqTTLHAgHScl3rYEVJ2HvdqZg2s
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hello,
 
-Hi,
-Its my first time to commit patch. Email body+attachment.
+This series adds support for processing sub-frames of a capture buffer
+before the whole buffer has been captured, in order to reduce the latency
+of video pipelines by a large part of a frame period.
 
-Each MT7988 PCIe port feeds its SerDes through a per-port transceiver PHY
-driven by the topckgen pextp_p<n>_sel mux. The hosts are described with
-the mediatek,mt7986-pcie fallback, whose schema pins a host to exactly
-four clocks, so nothing ever claims that mux and clk.c keeps it off as an
-unused clock for the whole uptime:
+A capture buffer is only returned by VIDIOC_DQBUF once the whole frame has
+been captured, and no generic mechanism exists to tell userspace how much
+of the buffer has been written. The series adds:
 
-  pextp_p0_sel  0  0  0  26000000  ...  N  deviceless
+1. V4L2_EVENT_BUF_PROGRESS, a generic event which reports the number of
+   bytes from the start of a buffer that have been written so far.
+2. V4L2_CID_BUF_PROGRESS_SIZE and V4L2_CID_BUF_PROGRESS_INTERVAL, which
+   select the granularity of the event in lines and the interval at which
+   a driver that has to sample the progress does so.
+3. Support in the TI J721E CSI2RX driver. A single DMA descriptor is used
+   for each frame, which only completes at the end of the frame. Hence,
+   the progress is sampled periodically using dmaengine_tx_status() from
+   a high resolution timer.
 
-mtk_pcie_parse_port() collects the clocks of a host node with
-devm_clk_bulk_get_all() and mtk_pcie_power_up() enables them before the
-LTSSM is started, so the host runs its state machine against a PHY with
-no reference clock. That is never reported as a missing clock, only as a
-link failure:
+The vb2 buffer life cycle is not changed. A buffer is still returned by
+VIDIOC_DQBUF at the end of the frame, and the last event for a buffer that
+completed successfully is queued before that.
 
-  mtk-pcie-gen3 11300000.pcie: PCIe link down, current LTSSM state: detect.=
-quiet (0x1)
+Series is based on linux-next tagged next-20261127.
 
-- 991 dt-bindings: PCI: mediatek-gen3 add mediatek,mt7988-pcie, paired
-  with the mediatek,mt8192-pcie fallback, and pin its clocks to the four
-  infracfg clocks plus pextp_clk.
-- 992 DTS: describe <&topckgen CLK_TOP_PEXTP_Pn_SEL> "pextp_clk" on each
-  of the four hosts and move them onto the new compatible.
+Series has been tested on the AM62A7-SK board with the AM62Ax SoC of
+Texas Instruments connected to the OV5640 Sensor.
 
-The driver needs no change: the hosts already bind through the
-mediatek,mt8192-pcie entry of mtk_pcie_of_match[], so this only
-describes the clock the driver has been collecting all along.
+Timestamping the v4l2 EVENTS without sub-frames enabled shows about 33
+milliseconds of interval between frames corresponding to the 30 FPS
+frame-rate for a 1280x720 resolution. Enabling sub-frames with each
+sub-frame being 10 lines and the polling interval for HRTIMERS being
+100 microseconds using the following commands:
+v4l2-ctl -d /dev/video3 --set-ctrl=buffer_progress_size=10
+v4l2-ctl -d /dev/video3 --set-ctrl=buffer_progress_interval=100
+shows each sub-frame being queued to the v4l2 event queue every
+258 microseconds on average (with a total of 72 such sub-frames
+i.e. 720 / 10) resulting in the entire frame now being queued by
+18.5 milliseconds and a blanking period of 14.8 milliseconds.
+This not only proves sub-frame queueing to v4l2 event queue but also
+shows that the OV5640 sensor which also supports 60 FPS seems to have
+the frame ready by about 18.5 milliseconds even when operating at 30 FPS.
 
-On a BPi-R4 Pro 8X with the BE14/MT7996 module both PCIe links come back
-on every boot - 11300000 enumerates 14c3:7990 (mt7996e) and 11310000
-14c3:7991 (mt7996e_hif) - with the 2.4 GHz, 5 GHz/160 MHz and 6
-GHz/320 MHz BSS up, and pextp_p0_sel/p1_sel read `2 2 ... Y
-pcie@11300000` / `pcie@11310000` while the two unused ports stay off.
+Early processing of the sub-frames by userspace applications not only
+reduce the latency but also provide a safe guard-band when the Sensor has
+a blanking period as seen in the specific experimental setup described
+above. Given the benefits and the use-cases that can be enabled with this
+series, I hope to receive feedback on the implementation with the
+objective of eventually having it supported in Mainline Linux.
 
-Signed-off-by: =C5=81ukasz Bu=C5=9Bko <lukasz.busko@guns4hire.cc>
----
- ...mediatek-add-MT7988-with-its-PEXTP-r.patch |  67 ++++++++++
- ...-mt7988a-give-each-PCIe-host-its-PEX.patch | 120 ++++++++++++++++++
- 2 files changed, 187 insertions(+)
- create mode 100644 target/linux/mediatek/patches-6.18/991-dt-bindings-PCI-=
-mediatek-add-MT7988-with-its-PEXTP-r.patch
- create mode 100644 target/linux/mediatek/patches-6.18/992-arm64-dts-mediat=
-ek-mt7988a-give-each-PCIe-host-its-PEX.patch
+Regards,
+Siddharth.
 
-diff --git a/target/linux/mediatek/patches-6.18/991-dt-bindings-PCI-mediate=
-k-add-MT7988-with-its-PEXTP-r.patch b/target/linux/mediatek/patches-6.18/99=
-1-dt-bindings-PCI-mediatek-add-MT7988-with-its-PEXTP-r.patch
-new file mode 100644
-index 00000000..a7b1ba09
---- /dev/null
-+++ b/target/linux/mediatek/patches-6.18/991-dt-bindings-PCI-mediatek-add-M=
-T7988-with-its-PEXTP-r.patch
-@@ -0,0 +1,67 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: =C5=81ukasz Bu=C5=9Bko <lukasz.busko@guns4hire.cc>
-+Date: Sat, 17 Oct 2026 09:10:00 +0200
-+Subject: [PATCH] dt-bindings: PCI: mediatek: add MT7988 with its PEXTP
-+ reference clock
-+
-+The MT7988 PCIe hosts are described with the mediatek,mt7986-pcie
-+fallback, whose schema pins the host to exactly four clocks. Each MT7988
-+port drives its SerDes through a per-port transceiver PHY fed by the
-+topckgen pextp_p<n>_sel mux, so the MT7988 hosts need a fifth clock and
-+a compatible of their own to describe it.
-+
-+Add mediatek,mt7988-pcie, paired with the mediatek,mt8192-pcie fallback
-+the driver already matches, and pin its clocks to the four infracfg
-+clocks plus pextp_clk.
-+
-+---
-+ .../devicetree/bindings/pci/mediatek-pcie-gen3.yaml | 31 ++++++++++++++++=
-+++
-+ 1 file changed, 31 insertions(+)
-+
-+--- a/Documentation/devicetree/bindings/pci/mediatek-pcie-gen3.yaml
-++++ b/Documentation/devicetree/bindings/pci/mediatek-pcie-gen3.yaml
-+@@ -49,6 +49,7 @@ properties:
-+       - items:
-+           - enum:
-+               - mediatek,mt7986-pcie
-++              - mediatek,mt7988-pcie
-+               - mediatek,mt8188-pcie
-+               - mediatek,mt8195-pcie
-+           - const: mediatek,mt8192-pcie
-+@@ -268,6 +269,36 @@ allOf:
-+
-+         resets:
-+           minItems: 1
-++          maxItems: 2
-++
-++        reset-names:
-++          minItems: 1
-++          maxItems: 2
-++
-++        mediatek,pbus-csr: false
-++
-++  - if:
-++      properties:
-++        compatible:
-++          contains:
-++            enum:
-++              - mediatek,mt7988-pcie
-++    then:
-++      properties:
-++        clocks:
-++          minItems: 5
-++          maxItems: 5
-++
-++        clock-names:
-++          items:
-++            - const: pl_250m
-++            - const: tl_26m
-++            - const: peri_26m
-++            - const: top_133m
-++            - const: pextp_clk
-++
-++        resets:
-++          minItems: 1
-+           maxItems: 2
-+
-+         reset-names:
-diff --git a/target/linux/mediatek/patches-6.18/992-arm64-dts-mediatek-mt79=
-88a-give-each-PCIe-host-its-PEX.patch b/target/linux/mediatek/patches-6.18/=
-992-arm64-dts-mediatek-mt7988a-give-each-PCIe-host-its-PEX.patch
-new file mode 100644
-index 00000000..038cd39d
---- /dev/null
-+++ b/target/linux/mediatek/patches-6.18/992-arm64-dts-mediatek-mt7988a-giv=
-e-each-PCIe-host-its-PEX.patch
-@@ -0,0 +1,120 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: =C5=81ukasz Bu=C5=9Bko <lukasz.busko@guns4hire.cc>
-+Date: Sat, 17 Oct 2026 09:20:00 +0200
-+Subject: [PATCH] arm64: dts: mediatek: mt7988a: give each PCIe host its PE=
-XTP
-+ reference clock
-+
-+mtk_pcie_parse_port() takes every clock listed on the host with
-+devm_clk_bulk_get_all() and mtk_pcie_power_up() enables them before the
-+LTSSM is started. The MT7988 device tree lists four infracfg clocks per
-+host and stops there, so the per-port transceiver PHY reference clock
-+(topckgen pextp_p<n>_sel) is never among them and is left disabled as an
-+unused clock:
-+
-+  pextp_p0_sel  0  0  0  26000000  ...  N  deviceless
-+
-+The host then polls a link that cannot come up because its PHY has no
-+reference clock:
-+
-+  mtk-pcie-gen3 11300000.pcie: PCIe link down, current LTSSM state: detect=
-.quiet (0x1)
-+
-+Describe that clock on all four hosts and move them onto the
-+mediatek,mt7988-pcie compatible, which the binding now pins to the five
-+clocks. The driver keeps matching through the mediatek,mt8192-pcie
-+fallback, so this is a description-only change.
-+
-+Based on the BPi-R4 Pro 8X device tree from the Bananapi vendor tree.
-+---
-+ arch/arm64/boot/dts/mediatek/mt7988a.dtsi | 28 ++++++++++++++------------
-+ 1 file changed, 16 insertions(+), 12 deletions(-)
-+
-+--- a/arch/arm64/boot/dts/mediatek/mt7988a.dtsi
-++++ b/arch/arm64/boot/dts/mediatek/mt7988a.dtsi
-+@@ -632,7 +632,7 @@
-+ =09=09};
-+
-+ =09=09pcie2: pcie@11280000 {
-+-=09=09=09compatible =3D "mediatek,mt7986-pcie",
-++=09=09=09compatible =3D "mediatek,mt7988-pcie",
-+ =09=09=09=09     "mediatek,mt8192-pcie";
-+ =09=09=09device_type =3D "pci";
-+ =09=09=09#address-cells =3D <3>;
-+@@ -649,9 +649,10 @@
-+ =09=09=09clocks =3D <&infracfg CLK_INFRA_PCIE_PIPE_P2>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_GFMUX_TL_P2>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_PERI_26M_CK_P2>,
-+-=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P2>;
-++=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P2>,
-++=09=09=09=09 <&topckgen CLK_TOP_PEXTP_P2_SEL>;
-+ =09=09=09clock-names =3D "pl_250m", "tl_26m", "peri_26m",
-+-=09=09=09=09      "top_133m";
-++=09=09=09=09      "top_133m", "pextp_clk";
-+ =09=09=09pinctrl-names =3D "default";
-+ =09=09=09pinctrl-0 =3D <&pcie2_pins>;
-+ =09=09=09status =3D "disabled";
-+@@ -673,7 +674,7 @@
-+ =09=09};
-+
-+ =09=09pcie3: pcie@11290000 {
-+-=09=09=09compatible =3D "mediatek,mt7986-pcie",
-++=09=09=09compatible =3D "mediatek,mt7988-pcie",
-+ =09=09=09=09     "mediatek,mt8192-pcie";
-+ =09=09=09device_type =3D "pci";
-+ =09=09=09#address-cells =3D <3>;
-+@@ -690,9 +691,10 @@
-+ =09=09=09clocks =3D <&infracfg CLK_INFRA_PCIE_PIPE_P3>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_GFMUX_TL_P3>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_PERI_26M_CK_P3>,
-+-=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P3>;
-++=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P3>,
-++=09=09=09=09 <&topckgen CLK_TOP_PEXTP_P3_SEL>;
-+ =09=09=09clock-names =3D "pl_250m", "tl_26m", "peri_26m",
-+-=09=09=09=09      "top_133m";
-++=09=09=09=09      "top_133m", "pextp_clk";
-+ =09=09=09pinctrl-names =3D "default";
-+ =09=09=09pinctrl-0 =3D <&pcie3_pins>;
-+ =09=09=09status =3D "disabled";
-+@@ -711,7 +713,7 @@
-+ =09=09};
-+
-+ =09=09pcie0: pcie@11300000 {
-+-=09=09=09compatible =3D "mediatek,mt7986-pcie",
-++=09=09=09compatible =3D "mediatek,mt7988-pcie",
-+ =09=09=09=09     "mediatek,mt8192-pcie";
-+ =09=09=09device_type =3D "pci";
-+ =09=09=09#address-cells =3D <3>;
-+@@ -728,9 +730,10 @@
-+ =09=09=09clocks =3D <&infracfg CLK_INFRA_PCIE_PIPE_P0>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_GFMUX_TL_P0>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_PERI_26M_CK_P0>,
-+-=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P0>;
-++=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P0>,
-++=09=09=09=09 <&topckgen CLK_TOP_PEXTP_P0_SEL>;
-+ =09=09=09clock-names =3D "pl_250m", "tl_26m", "peri_26m",
-+-=09=09=09=09      "top_133m";
-++=09=09=09=09      "top_133m", "pextp_clk";
-+ =09=09=09pinctrl-names =3D "default";
-+ =09=09=09pinctrl-0 =3D <&pcie0_pins>;
-+ =09=09=09status =3D "disabled";
-+@@ -749,7 +752,7 @@
-+ =09=09};
-+
-+ =09=09pcie1: pcie@11310000 {
-+-=09=09=09compatible =3D "mediatek,mt7986-pcie",
-++=09=09=09compatible =3D "mediatek,mt7988-pcie",
-+ =09=09=09=09     "mediatek,mt8192-pcie";
-+ =09=09=09device_type =3D "pci";
-+ =09=09=09#address-cells =3D <3>;
-+@@ -766,9 +769,10 @@
-+ =09=09=09clocks =3D <&infracfg CLK_INFRA_PCIE_PIPE_P1>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_GFMUX_TL_P1>,
-+ =09=09=09=09 <&infracfg CLK_INFRA_PCIE_PERI_26M_CK_P1>,
-+-=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P1>;
-++=09=09=09=09 <&infracfg CLK_INFRA_133M_PCIE_CK_P1>,
-++=09=09=09=09 <&topckgen CLK_TOP_PEXTP_P1_SEL>;
-+ =09=09=09clock-names =3D "pl_250m", "tl_26m", "peri_26m",
-+-=09=09=09=09      "top_133m";
-++=09=09=09=09      "top_133m", "pextp_clk";
-+ =09=09=09pinctrl-names =3D "default";
-+ =09=09=09pinctrl-0 =3D <&pcie1_pins>;
-+ =09=09=09status =3D "disabled";
---
-2.56.1
+Siddharth Vadapalli (3):
+  media: v4l2: Add V4L2_EVENT_BUF_PROGRESS to report progress of capture
+  media: v4l2-ctrls: Add buffer progress controls for sub-frame
+    functionality
+  media: ti: j721e-csi2rx: Generate capture-progress events for
+    sub-frames
 
---
-Pozdrawiam / Best regards
-=C5=81ukasz Bu=C5=9Bko
+ .../userspace-api/media/v4l/control.rst       |  21 ++
+ .../media/v4l/videodev2.h.rst.exceptions      |   1 +
+ .../media/v4l/vidioc-dqevent.rst              |  74 ++++++
+ .../platform/ti/j721e-csi2rx/j721e-csi2rx.c   | 251 +++++++++++++++++-
+ drivers/media/v4l2-core/v4l2-ctrls-defs.c     |   2 +
+ include/uapi/linux/v4l2-controls.h            |   5 +-
+ include/uapi/linux/videodev2.h                |  18 ++
+ 7 files changed, 366 insertions(+), 6 deletions(-)
 
---b1=_et0Sr3WzrfxNHYqTTLHAgHScl3rYEVJ2HvdqZg2s
-Content-Type: text/x-patch; name=0001-mediatek-mt7988-give-each-PCIe-host-its-PEXTP-clock-.patch
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=0001-mediatek-mt7988-give-each-PCIe-host-its-PEXTP-clock-.patch
-
-RnJvbSBhNWYyODcwNTEyNTcwOGViZjJjYWNlOWRlMzExM2JhM2Y3ZDAwZDAxIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiA9P1VURi04P3E/PUM1PTgxdWthc3o9MjBCdT1DNT05QmtvPz0g
-PGx1a2Fzei5idXNrb0BndW5zNGhpcmUuY2M+CkRhdGU6IE1vbiwgMjMgTm92IDIwMjYgMjE6NDE6
-MzIgKzAxMDAKU3ViamVjdDogW1BBVENIXSBtZWRpYXRlazogbXQ3OTg4OiBnaXZlIGVhY2ggUENJ
-ZSBob3N0IGl0cyBQRVhUUCBjbG9jayAoQlBpLVI0CiBQcm8gOFgsIEJFMTQgV2lGaSBtb2R1bGUp
-Ck1JTUUtVmVyc2lvbjogMS4wCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD1VVEYt
-OApDb250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA4Yml0CgpFYWNoIE1UNzk4OCBQQ0llIHBvcnQg
-ZmVlZHMgaXRzIFNlckRlcyB0aHJvdWdoIGEgcGVyLXBvcnQgdHJhbnNjZWl2ZXIgUEhZCmRyaXZl
-biBieSB0aGUgdG9wY2tnZW4gcGV4dHBfcDxuPl9zZWwgbXV4LiBUaGUgaG9zdHMgYXJlIGRlc2Ny
-aWJlZCB3aXRoCnRoZSBtZWRpYXRlayxtdDc5ODYtcGNpZSBmYWxsYmFjaywgd2hvc2Ugc2NoZW1h
-IHBpbnMgYSBob3N0IHRvIGV4YWN0bHkKZm91ciBjbG9ja3MsIHNvIG5vdGhpbmcgZXZlciBjbGFp
-bXMgdGhhdCBtdXggYW5kIGNsay5jIGtlZXBzIGl0IG9mZiBhcyBhbgp1bnVzZWQgY2xvY2sgZm9y
-IHRoZSB3aG9sZSB1cHRpbWU6CgogIHBleHRwX3AwX3NlbCAgMCAgMCAgMCAgMjYwMDAwMDAgIC4u
-LiAgTiAgZGV2aWNlbGVzcwoKbXRrX3BjaWVfcGFyc2VfcG9ydCgpIGNvbGxlY3RzIHRoZSBjbG9j
-a3Mgb2YgYSBob3N0IG5vZGUgd2l0aApkZXZtX2Nsa19idWxrX2dldF9hbGwoKSBhbmQgbXRrX3Bj
-aWVfcG93ZXJfdXAoKSBlbmFibGVzIHRoZW0gYmVmb3JlIHRoZQpMVFNTTSBpcyBzdGFydGVkLCBz
-byB0aGUgaG9zdCBydW5zIGl0cyBzdGF0ZSBtYWNoaW5lIGFnYWluc3QgYSBQSFkgd2l0aApubyBy
-ZWZlcmVuY2UgY2xvY2suIFRoYXQgaXMgbmV2ZXIgcmVwb3J0ZWQgYXMgYSBtaXNzaW5nIGNsb2Nr
-LCBvbmx5IGFzIGEKbGluayBmYWlsdXJlOgoKICBtdGstcGNpZS1nZW4zIDExMzAwMDAwLnBjaWU6
-IFBDSWUgbGluayBkb3duLCBjdXJyZW50IExUU1NNIHN0YXRlOiBkZXRlY3QucXVpZXQgKDB4MSkK
-Ci0gOTkxIGR0LWJpbmRpbmdzOiBQQ0k6IG1lZGlhdGVrLWdlbjMgYWRkIG1lZGlhdGVrLG10Nzk4
-OC1wY2llLCBwYWlyZWQKICB3aXRoIHRoZSBtZWRpYXRlayxtdDgxOTItcGNpZSBmYWxsYmFjaywg
-YW5kIHBpbiBpdHMgY2xvY2tzIHRvIHRoZSBmb3VyCiAgaW5mcmFjZmcgY2xvY2tzIHBsdXMgcGV4
-dHBfY2xrLgotIDk5MiBEVFM6IGRlc2NyaWJlIDwmdG9wY2tnZW4gQ0xLX1RPUF9QRVhUUF9Qbl9T
-RUw+ICJwZXh0cF9jbGsiIG9uIGVhY2gKICBvZiB0aGUgZm91ciBob3N0cyBhbmQgbW92ZSB0aGVt
-IG9udG8gdGhlIG5ldyBjb21wYXRpYmxlLgoKVGhlIGRyaXZlciBuZWVkcyBubyBjaGFuZ2U6IHRo
-ZSBob3N0cyBhbHJlYWR5IGJpbmQgdGhyb3VnaCB0aGUKbWVkaWF0ZWssbXQ4MTkyLXBjaWUgZW50
-cnkgb2YgbXRrX3BjaWVfb2ZfbWF0Y2hbXSwgc28gdGhpcyBvbmx5CmRlc2NyaWJlcyB0aGUgY2xv
-Y2sgdGhlIGRyaXZlciBoYXMgYmVlbiBjb2xsZWN0aW5nIGFsbCBhbG9uZy4KCk9uIGEgQlBpLVI0
-IFBybyA4WCB3aXRoIHRoZSBCRTE0L01UNzk5NiBtb2R1bGUgYm90aCBQQ0llIGxpbmtzIGNvbWUg
-YmFjawpvbiBldmVyeSBib290IC0gMTEzMDAwMDAgZW51bWVyYXRlcyAxNGMzOjc5OTAgKG10Nzk5
-NmUpIGFuZCAxMTMxMDAwMAoxNGMzOjc5OTEgKG10Nzk5NmVfaGlmKSAtIHdpdGggdGhlIDIuNCBH
-SHosIDUgR0h6LzE2MCBNSHogYW5kIDYKR0h6LzMyMCBNSHogQlNTIHVwLCBhbmQgcGV4dHBfcDBf
-c2VsL3AxX3NlbCByZWFkIGAyIDIgLi4uIFkKcGNpZUAxMTMwMDAwMGAgLyBgcGNpZUAxMTMxMDAw
-MGAgd2hpbGUgdGhlIHR3byB1bnVzZWQgcG9ydHMgc3RheSBvZmYuCgpTaWduZWQtb2ZmLWJ5OiDF
-gXVrYXN6IEJ1xZtrbyA8bHVrYXN6LmJ1c2tvQGd1bnM0aGlyZS5jYz4KLS0tCiAuLi5tZWRpYXRl
-ay1hZGQtTVQ3OTg4LXdpdGgtaXRzLVBFWFRQLXIucGF0Y2ggfCAgNjcgKysrKysrKysrKwogLi4u
-LW10Nzk4OGEtZ2l2ZS1lYWNoLVBDSWUtaG9zdC1pdHMtUEVYLnBhdGNoIHwgMTIwICsrKysrKysr
-KysrKysrKysrKwogMiBmaWxlcyBjaGFuZ2VkLCAxODcgaW5zZXJ0aW9ucygrKQogY3JlYXRlIG1v
-ZGUgMTAwNjQ0IHRhcmdldC9saW51eC9tZWRpYXRlay9wYXRjaGVzLTYuMTgvOTkxLWR0LWJpbmRp
-bmdzLVBDSS1tZWRpYXRlay1hZGQtTVQ3OTg4LXdpdGgtaXRzLVBFWFRQLXIucGF0Y2gKIGNyZWF0
-ZSBtb2RlIDEwMDY0NCB0YXJnZXQvbGludXgvbWVkaWF0ZWsvcGF0Y2hlcy02LjE4Lzk5Mi1hcm02
-NC1kdHMtbWVkaWF0ZWstbXQ3OTg4YS1naXZlLWVhY2gtUENJZS1ob3N0LWl0cy1QRVgucGF0Y2gK
-CmRpZmYgLS1naXQgYS90YXJnZXQvbGludXgvbWVkaWF0ZWsvcGF0Y2hlcy02LjE4Lzk5MS1kdC1i
-aW5kaW5ncy1QQ0ktbWVkaWF0ZWstYWRkLU1UNzk4OC13aXRoLWl0cy1QRVhUUC1yLnBhdGNoIGIv
-dGFyZ2V0L2xpbnV4L21lZGlhdGVrL3BhdGNoZXMtNi4xOC85OTEtZHQtYmluZGluZ3MtUENJLW1l
-ZGlhdGVrLWFkZC1NVDc5ODgtd2l0aC1pdHMtUEVYVFAtci5wYXRjaApuZXcgZmlsZSBtb2RlIDEw
-MDY0NAppbmRleCAwMDAwMDAwMC4uYTdiMWJhMDkKLS0tIC9kZXYvbnVsbAorKysgYi90YXJnZXQv
-bGludXgvbWVkaWF0ZWsvcGF0Y2hlcy02LjE4Lzk5MS1kdC1iaW5kaW5ncy1QQ0ktbWVkaWF0ZWst
-YWRkLU1UNzk4OC13aXRoLWl0cy1QRVhUUC1yLnBhdGNoCkBAIC0wLDAgKzEsNjcgQEAKK0Zyb20g
-MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCBNb24gU2VwIDE3IDAwOjAw
-OjAwIDIwMDEKK0Zyb206IMWBdWthc3ogQnXFm2tvIDxsdWthc3ouYnVza29AZ3VuczRoaXJlLmNj
-PgorRGF0ZTogU2F0LCAxNyBPY3QgMjAyNiAwOToxMDowMCArMDIwMAorU3ViamVjdDogW1BBVENI
-XSBkdC1iaW5kaW5nczogUENJOiBtZWRpYXRlazogYWRkIE1UNzk4OCB3aXRoIGl0cyBQRVhUUAor
-IHJlZmVyZW5jZSBjbG9jaworCitUaGUgTVQ3OTg4IFBDSWUgaG9zdHMgYXJlIGRlc2NyaWJlZCB3
-aXRoIHRoZSBtZWRpYXRlayxtdDc5ODYtcGNpZQorZmFsbGJhY2ssIHdob3NlIHNjaGVtYSBwaW5z
-IHRoZSBob3N0IHRvIGV4YWN0bHkgZm91ciBjbG9ja3MuIEVhY2ggTVQ3OTg4Citwb3J0IGRyaXZl
-cyBpdHMgU2VyRGVzIHRocm91Z2ggYSBwZXItcG9ydCB0cmFuc2NlaXZlciBQSFkgZmVkIGJ5IHRo
-ZQordG9wY2tnZW4gcGV4dHBfcDxuPl9zZWwgbXV4LCBzbyB0aGUgTVQ3OTg4IGhvc3RzIG5lZWQg
-YSBmaWZ0aCBjbG9jayBhbmQKK2EgY29tcGF0aWJsZSBvZiB0aGVpciBvd24gdG8gZGVzY3JpYmUg
-aXQuCisKK0FkZCBtZWRpYXRlayxtdDc5ODgtcGNpZSwgcGFpcmVkIHdpdGggdGhlIG1lZGlhdGVr
-LG10ODE5Mi1wY2llIGZhbGxiYWNrCit0aGUgZHJpdmVyIGFscmVhZHkgbWF0Y2hlcywgYW5kIHBp
-biBpdHMgY2xvY2tzIHRvIHRoZSBmb3VyIGluZnJhY2ZnCitjbG9ja3MgcGx1cyBwZXh0cF9jbGsu
-CisKKy0tLQorIC4uLi9kZXZpY2V0cmVlL2JpbmRpbmdzL3BjaS9tZWRpYXRlay1wY2llLWdlbjMu
-eWFtbCB8IDMxICsrKysrKysrKysrKysrKysrKysKKyAxIGZpbGUgY2hhbmdlZCwgMzEgaW5zZXJ0
-aW9ucygrKQorCistLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvcGNpL21l
-ZGlhdGVrLXBjaWUtZ2VuMy55YW1sCisrKysgYi9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmlu
-ZGluZ3MvcGNpL21lZGlhdGVrLXBjaWUtZ2VuMy55YW1sCitAQCAtNDksNiArNDksNyBAQCBwcm9w
-ZXJ0aWVzOgorICAgICAgIC0gaXRlbXM6CisgICAgICAgICAgIC0gZW51bToKKyAgICAgICAgICAg
-ICAgIC0gbWVkaWF0ZWssbXQ3OTg2LXBjaWUKKysgICAgICAgICAgICAgIC0gbWVkaWF0ZWssbXQ3
-OTg4LXBjaWUKKyAgICAgICAgICAgICAgIC0gbWVkaWF0ZWssbXQ4MTg4LXBjaWUKKyAgICAgICAg
-ICAgICAgIC0gbWVkaWF0ZWssbXQ4MTk1LXBjaWUKKyAgICAgICAgICAgLSBjb25zdDogbWVkaWF0
-ZWssbXQ4MTkyLXBjaWUKK0BAIC0yNjgsNiArMjY5LDM2IEBAIGFsbE9mOgorIAorICAgICAgICAg
-cmVzZXRzOgorICAgICAgICAgICBtaW5JdGVtczogMQorKyAgICAgICAgICBtYXhJdGVtczogMgor
-KworKyAgICAgICAgcmVzZXQtbmFtZXM6CisrICAgICAgICAgIG1pbkl0ZW1zOiAxCisrICAgICAg
-ICAgIG1heEl0ZW1zOiAyCisrCisrICAgICAgICBtZWRpYXRlayxwYnVzLWNzcjogZmFsc2UKKysK
-KysgIC0gaWY6CisrICAgICAgcHJvcGVydGllczoKKysgICAgICAgIGNvbXBhdGlibGU6CisrICAg
-ICAgICAgIGNvbnRhaW5zOgorKyAgICAgICAgICAgIGVudW06CisrICAgICAgICAgICAgICAtIG1l
-ZGlhdGVrLG10Nzk4OC1wY2llCisrICAgIHRoZW46CisrICAgICAgcHJvcGVydGllczoKKysgICAg
-ICAgIGNsb2NrczoKKysgICAgICAgICAgbWluSXRlbXM6IDUKKysgICAgICAgICAgbWF4SXRlbXM6
-IDUKKysKKysgICAgICAgIGNsb2NrLW5hbWVzOgorKyAgICAgICAgICBpdGVtczoKKysgICAgICAg
-ICAgICAtIGNvbnN0OiBwbF8yNTBtCisrICAgICAgICAgICAgLSBjb25zdDogdGxfMjZtCisrICAg
-ICAgICAgICAgLSBjb25zdDogcGVyaV8yNm0KKysgICAgICAgICAgICAtIGNvbnN0OiB0b3BfMTMz
-bQorKyAgICAgICAgICAgIC0gY29uc3Q6IHBleHRwX2NsaworKworKyAgICAgICAgcmVzZXRzOgor
-KyAgICAgICAgICBtaW5JdGVtczogMQorICAgICAgICAgICBtYXhJdGVtczogMgorIAorICAgICAg
-ICAgcmVzZXQtbmFtZXM6CmRpZmYgLS1naXQgYS90YXJnZXQvbGludXgvbWVkaWF0ZWsvcGF0Y2hl
-cy02LjE4Lzk5Mi1hcm02NC1kdHMtbWVkaWF0ZWstbXQ3OTg4YS1naXZlLWVhY2gtUENJZS1ob3N0
-LWl0cy1QRVgucGF0Y2ggYi90YXJnZXQvbGludXgvbWVkaWF0ZWsvcGF0Y2hlcy02LjE4Lzk5Mi1h
-cm02NC1kdHMtbWVkaWF0ZWstbXQ3OTg4YS1naXZlLWVhY2gtUENJZS1ob3N0LWl0cy1QRVgucGF0
-Y2gKbmV3IGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggMDAwMDAwMDAuLjAzOGNkMzlkCi0tLSAvZGV2
-L251bGwKKysrIGIvdGFyZ2V0L2xpbnV4L21lZGlhdGVrL3BhdGNoZXMtNi4xOC85OTItYXJtNjQt
-ZHRzLW1lZGlhdGVrLW10Nzk4OGEtZ2l2ZS1lYWNoLVBDSWUtaG9zdC1pdHMtUEVYLnBhdGNoCkBA
-IC0wLDAgKzEsMTIwIEBACitGcm9tIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw
-MDAwMDAgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tOiDFgXVrYXN6IEJ1xZtrbyA8bHVr
-YXN6LmJ1c2tvQGd1bnM0aGlyZS5jYz4KK0RhdGU6IFNhdCwgMTcgT2N0IDIwMjYgMDk6MjA6MDAg
-KzAyMDAKK1N1YmplY3Q6IFtQQVRDSF0gYXJtNjQ6IGR0czogbWVkaWF0ZWs6IG10Nzk4OGE6IGdp
-dmUgZWFjaCBQQ0llIGhvc3QgaXRzIFBFWFRQCisgcmVmZXJlbmNlIGNsb2NrCisKK210a19wY2ll
-X3BhcnNlX3BvcnQoKSB0YWtlcyBldmVyeSBjbG9jayBsaXN0ZWQgb24gdGhlIGhvc3Qgd2l0aAor
-ZGV2bV9jbGtfYnVsa19nZXRfYWxsKCkgYW5kIG10a19wY2llX3Bvd2VyX3VwKCkgZW5hYmxlcyB0
-aGVtIGJlZm9yZSB0aGUKK0xUU1NNIGlzIHN0YXJ0ZWQuIFRoZSBNVDc5ODggZGV2aWNlIHRyZWUg
-bGlzdHMgZm91ciBpbmZyYWNmZyBjbG9ja3MgcGVyCitob3N0IGFuZCBzdG9wcyB0aGVyZSwgc28g
-dGhlIHBlci1wb3J0IHRyYW5zY2VpdmVyIFBIWSByZWZlcmVuY2UgY2xvY2sKKyh0b3Bja2dlbiBw
-ZXh0cF9wPG4+X3NlbCkgaXMgbmV2ZXIgYW1vbmcgdGhlbSBhbmQgaXMgbGVmdCBkaXNhYmxlZCBh
-cyBhbgordW51c2VkIGNsb2NrOgorCisgIHBleHRwX3AwX3NlbCAgMCAgMCAgMCAgMjYwMDAwMDAg
-IC4uLiAgTiAgZGV2aWNlbGVzcworCitUaGUgaG9zdCB0aGVuIHBvbGxzIGEgbGluayB0aGF0IGNh
-bm5vdCBjb21lIHVwIGJlY2F1c2UgaXRzIFBIWSBoYXMgbm8KK3JlZmVyZW5jZSBjbG9jazoKKwor
-ICBtdGstcGNpZS1nZW4zIDExMzAwMDAwLnBjaWU6IFBDSWUgbGluayBkb3duLCBjdXJyZW50IExU
-U1NNIHN0YXRlOiBkZXRlY3QucXVpZXQgKDB4MSkKKworRGVzY3JpYmUgdGhhdCBjbG9jayBvbiBh
-bGwgZm91ciBob3N0cyBhbmQgbW92ZSB0aGVtIG9udG8gdGhlCittZWRpYXRlayxtdDc5ODgtcGNp
-ZSBjb21wYXRpYmxlLCB3aGljaCB0aGUgYmluZGluZyBub3cgcGlucyB0byB0aGUgZml2ZQorY2xv
-Y2tzLiBUaGUgZHJpdmVyIGtlZXBzIG1hdGNoaW5nIHRocm91Z2ggdGhlIG1lZGlhdGVrLG10ODE5
-Mi1wY2llCitmYWxsYmFjaywgc28gdGhpcyBpcyBhIGRlc2NyaXB0aW9uLW9ubHkgY2hhbmdlLgor
-CitCYXNlZCBvbiB0aGUgQlBpLVI0IFBybyA4WCBkZXZpY2UgdHJlZSBmcm9tIHRoZSBCYW5hbmFw
-aSB2ZW5kb3IgdHJlZS4KKy0tLQorIGFyY2gvYXJtNjQvYm9vdC9kdHMvbWVkaWF0ZWsvbXQ3OTg4
-YS5kdHNpIHwgMjggKysrKysrKysrKysrKystLS0tLS0tLS0tLS0KKyAxIGZpbGUgY2hhbmdlZCwg
-MTYgaW5zZXJ0aW9ucygrKSwgMTIgZGVsZXRpb25zKC0pCisKKy0tLSBhL2FyY2gvYXJtNjQvYm9v
-dC9kdHMvbWVkaWF0ZWsvbXQ3OTg4YS5kdHNpCisrKysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL21l
-ZGlhdGVrL210Nzk4OGEuZHRzaQorQEAgLTYzMiw3ICs2MzIsNyBAQAorIAkJfTsKKyAKKyAJCXBj
-aWUyOiBwY2llQDExMjgwMDAwIHsKKy0JCQljb21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4Ni1w
-Y2llIiwKKysJCQljb21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4OC1wY2llIiwKKyAJCQkJICAg
-ICAibWVkaWF0ZWssbXQ4MTkyLXBjaWUiOworIAkJCWRldmljZV90eXBlID0gInBjaSI7CisgCQkJ
-I2FkZHJlc3MtY2VsbHMgPSA8Mz47CitAQCAtNjQ5LDkgKzY0OSwxMCBAQAorIAkJCWNsb2NrcyA9
-IDwmaW5mcmFjZmcgQ0xLX0lORlJBX1BDSUVfUElQRV9QMj4sCisgCQkJCSA8JmluZnJhY2ZnIENM
-S19JTkZSQV9QQ0lFX0dGTVVYX1RMX1AyPiwKKyAJCQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBX1BD
-SUVfUEVSSV8yNk1fQ0tfUDI+LAorLQkJCQkgPCZpbmZyYWNmZyBDTEtfSU5GUkFfMTMzTV9QQ0lF
-X0NLX1AyPjsKKysJCQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBXzEzM01fUENJRV9DS19QMj4sCisr
-CQkJCSA8JnRvcGNrZ2VuIENMS19UT1BfUEVYVFBfUDJfU0VMPjsKKyAJCQljbG9jay1uYW1lcyA9
-ICJwbF8yNTBtIiwgInRsXzI2bSIsICJwZXJpXzI2bSIsCistCQkJCSAgICAgICJ0b3BfMTMzbSI7
-CisrCQkJCSAgICAgICJ0b3BfMTMzbSIsICJwZXh0cF9jbGsiOworIAkJCXBpbmN0cmwtbmFtZXMg
-PSAiZGVmYXVsdCI7CisgCQkJcGluY3RybC0wID0gPCZwY2llMl9waW5zPjsKKyAJCQlzdGF0dXMg
-PSAiZGlzYWJsZWQiOworQEAgLTY3Myw3ICs2NzQsNyBAQAorIAkJfTsKKyAKKyAJCXBjaWUzOiBw
-Y2llQDExMjkwMDAwIHsKKy0JCQljb21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4Ni1wY2llIiwK
-KysJCQljb21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4OC1wY2llIiwKKyAJCQkJICAgICAibWVk
-aWF0ZWssbXQ4MTkyLXBjaWUiOworIAkJCWRldmljZV90eXBlID0gInBjaSI7CisgCQkJI2FkZHJl
-c3MtY2VsbHMgPSA8Mz47CitAQCAtNjkwLDkgKzY5MSwxMCBAQAorIAkJCWNsb2NrcyA9IDwmaW5m
-cmFjZmcgQ0xLX0lORlJBX1BDSUVfUElQRV9QMz4sCisgCQkJCSA8JmluZnJhY2ZnIENMS19JTkZS
-QV9QQ0lFX0dGTVVYX1RMX1AzPiwKKyAJCQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBX1BDSUVfUEVS
-SV8yNk1fQ0tfUDM+LAorLQkJCQkgPCZpbmZyYWNmZyBDTEtfSU5GUkFfMTMzTV9QQ0lFX0NLX1Az
-PjsKKysJCQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBXzEzM01fUENJRV9DS19QMz4sCisrCQkJCSA8
-JnRvcGNrZ2VuIENMS19UT1BfUEVYVFBfUDNfU0VMPjsKKyAJCQljbG9jay1uYW1lcyA9ICJwbF8y
-NTBtIiwgInRsXzI2bSIsICJwZXJpXzI2bSIsCistCQkJCSAgICAgICJ0b3BfMTMzbSI7CisrCQkJ
-CSAgICAgICJ0b3BfMTMzbSIsICJwZXh0cF9jbGsiOworIAkJCXBpbmN0cmwtbmFtZXMgPSAiZGVm
-YXVsdCI7CisgCQkJcGluY3RybC0wID0gPCZwY2llM19waW5zPjsKKyAJCQlzdGF0dXMgPSAiZGlz
-YWJsZWQiOworQEAgLTcxMSw3ICs3MTMsNyBAQAorIAkJfTsKKyAKKyAJCXBjaWUwOiBwY2llQDEx
-MzAwMDAwIHsKKy0JCQljb21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4Ni1wY2llIiwKKysJCQlj
-b21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4OC1wY2llIiwKKyAJCQkJICAgICAibWVkaWF0ZWss
-bXQ4MTkyLXBjaWUiOworIAkJCWRldmljZV90eXBlID0gInBjaSI7CisgCQkJI2FkZHJlc3MtY2Vs
-bHMgPSA8Mz47CitAQCAtNzI4LDkgKzczMCwxMCBAQAorIAkJCWNsb2NrcyA9IDwmaW5mcmFjZmcg
-Q0xLX0lORlJBX1BDSUVfUElQRV9QMD4sCisgCQkJCSA8JmluZnJhY2ZnIENMS19JTkZSQV9QQ0lF
-X0dGTVVYX1RMX1AwPiwKKyAJCQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBX1BDSUVfUEVSSV8yNk1f
-Q0tfUDA+LAorLQkJCQkgPCZpbmZyYWNmZyBDTEtfSU5GUkFfMTMzTV9QQ0lFX0NLX1AwPjsKKysJ
-CQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBXzEzM01fUENJRV9DS19QMD4sCisrCQkJCSA8JnRvcGNr
-Z2VuIENMS19UT1BfUEVYVFBfUDBfU0VMPjsKKyAJCQljbG9jay1uYW1lcyA9ICJwbF8yNTBtIiwg
-InRsXzI2bSIsICJwZXJpXzI2bSIsCistCQkJCSAgICAgICJ0b3BfMTMzbSI7CisrCQkJCSAgICAg
-ICJ0b3BfMTMzbSIsICJwZXh0cF9jbGsiOworIAkJCXBpbmN0cmwtbmFtZXMgPSAiZGVmYXVsdCI7
-CisgCQkJcGluY3RybC0wID0gPCZwY2llMF9waW5zPjsKKyAJCQlzdGF0dXMgPSAiZGlzYWJsZWQi
-OworQEAgLTc0OSw3ICs3NTIsNyBAQAorIAkJfTsKKyAKKyAJCXBjaWUxOiBwY2llQDExMzEwMDAw
-IHsKKy0JCQljb21wYXRpYmxlID0gIm1lZGlhdGVrLG10Nzk4Ni1wY2llIiwKKysJCQljb21wYXRp
-YmxlID0gIm1lZGlhdGVrLG10Nzk4OC1wY2llIiwKKyAJCQkJICAgICAibWVkaWF0ZWssbXQ4MTky
-LXBjaWUiOworIAkJCWRldmljZV90eXBlID0gInBjaSI7CisgCQkJI2FkZHJlc3MtY2VsbHMgPSA8
-Mz47CitAQCAtNzY2LDkgKzc2OSwxMCBAQAorIAkJCWNsb2NrcyA9IDwmaW5mcmFjZmcgQ0xLX0lO
-RlJBX1BDSUVfUElQRV9QMT4sCisgCQkJCSA8JmluZnJhY2ZnIENMS19JTkZSQV9QQ0lFX0dGTVVY
-X1RMX1AxPiwKKyAJCQkJIDwmaW5mcmFjZmcgQ0xLX0lORlJBX1BDSUVfUEVSSV8yNk1fQ0tfUDE+
-LAorLQkJCQkgPCZpbmZyYWNmZyBDTEtfSU5GUkFfMTMzTV9QQ0lFX0NLX1AxPjsKKysJCQkJIDwm
-aW5mcmFjZmcgQ0xLX0lORlJBXzEzM01fUENJRV9DS19QMT4sCisrCQkJCSA8JnRvcGNrZ2VuIENM
-S19UT1BfUEVYVFBfUDFfU0VMPjsKKyAJCQljbG9jay1uYW1lcyA9ICJwbF8yNTBtIiwgInRsXzI2
-bSIsICJwZXJpXzI2bSIsCistCQkJCSAgICAgICJ0b3BfMTMzbSI7CisrCQkJCSAgICAgICJ0b3Bf
-MTMzbSIsICJwZXh0cF9jbGsiOworIAkJCXBpbmN0cmwtbmFtZXMgPSAiZGVmYXVsdCI7CisgCQkJ
-cGluY3RybC0wID0gPCZwY2llMV9waW5zPjsKKyAJCQlzdGF0dXMgPSAiZGlzYWJsZWQiOwotLSAK
-Mi41Ni4xCgo=
-
---b1=_et0Sr3WzrfxNHYqTTLHAgHScl3rYEVJ2HvdqZg2s--
+-- 
+2.56.0
 
 
