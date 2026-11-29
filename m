@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414A7606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 07:31:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6913606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 07:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PrDIzmwH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSGCeBpQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HOGmbFH4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgT+1G1Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,91 +14,92 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=; b=PrDIzmwH9h3ACh0lHuWX+F347c
-	f0n+6TIOkXejMbZQazYZ6kXJQS0FEk6kOHQ7DfpN04XPkOriFQlPpYcWLYi28sfHlSNJYjSeE2NSN
-	Jwur83jAbGjQegxAMaw4GxofPnByJ2o2aDpGgFgcsi2KfF2XX7uqv8IQhT8HL5XCWH/WBS1ZVRlyP
-	MVGVoQAAJC2hZvPUu5O1KSrcMAjVlkRzatvd7iUc+lPAxGRXtZ1mE/cDMDxAh+mA6kraxdfTEt/4b
-	ZK0MfcXbimQXPiRKePSECTm5M1uUu29IVb8daMNdFUgZkcpUyXl2HSjDl3fNRKMr2Cg8fC0jtObCj
-	L4tKFVQA==;
+	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=; b=HOGmbFH4cM2sH7/+JK/+Xl5BkY
+	PTXbiYStgxz5iXATH0OldWLgXibEXqhNFd2EHNceW/L6xhllEV5SL6BaR7/Fu2RgtF3yLeaNHADMP
+	2vGHq4V9SJ7XYtfm+rpDWznWTiMEYVpfSfBGQ+Opri4FSPzMRFdkf7RCdRYhvQiXdlkBdLcXVc6Do
+	A4IxxyEB9gnRsQUcF1if2bS5NwDUMZjufHlQpuUJvwgRP1cef+IjDquSYKYDlImRb5kBRpPjarnVU
+	b9CuEFJozVUP0yIKhWJSWDuYN9m1eE/ZBpiz9oit0C5v8Ngl2btbzXANzxsR8T/OYrzqd+ishJhzD
+	w4IlX5Tw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZN5-00000001ezT-1D1L;
-	Sun, 29 Nov 2026 07:30:51 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXZNa-00000001f5u-1tvg;
+	Sun, 29 Nov 2026 07:31:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZN4-00000001ezC-02C2;
-	Sun, 29 Nov 2026 07:30:50 +0000
+	id 1xXZNZ-00000001f52-0EXt
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 29 Nov 2026 07:31:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ABC304397E;
-	Sun, 29 Nov 2026 07:30:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E235760CEB;
+	Sun, 29 Nov 2026 07:31:19 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937449;
-	b=gKgpGBy3AUsS542GKl0CZJ5ugMXYk4TvcCvOQn2D1LL6nz+FL/hX41oHUsXadXUAG3vz
-	 loqKAHiFK6XJTxwrMCCk1JRc4pdq7rfgpaDN7t4dorBPH2ES3WXG8y93USYLWl6MMAu/h
-	 oW2q45UusF5tsJ1PHG2dcQjOFrMpWzAMx0KlAUxi1OCDeZtUQjuWVHhJm8HTLgrtDdSyt
-	 SW6DuyKDCWBEijSKGpJt62onEyIOMVP0Yz1H193YXIYcfTL5vKYv7Q1q0rZAzCniKFVti
-	 kqiKVMJw3KLK7nR67t/gXhelbCxLB8wog+KlzSrvN4JaiLYQAjlfSryx6oOj17m+EdA==
+	t=1795937479;
+	b=IDYxiElS0mDY8wys/iJofEhJE+tjrGmOzi/czXZxEObH9kkF2cjpQiMpUm4vO3AeWEs0
+	 nrufK7BwKYMoMbspn/QmkT6VgfC06pm01ZWv/YDO49mEIMFArwtoX62BzcE0LeEIC5xiZ
+	 RqTT6bAMue9gi26u8KLK/SrO2E6T4PRdSX3YtFOBnGR5dPsIN0DmF4N69XZsP++Fg7g/s
+	 l/pMDZ2ka6SwregM5FEqpamrRc6EVOeMO/m8mQVPA1KioEn/OdzKaLbmcqJI0DKzF8yaA
+	 w6E6T89mEPo1gJ6ktmtOfjJwaQz7rm9IBdzaujoOsMviVVwdQs9U4h365MAFvwQPOLw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937449;
+	c=relaxed/relaxed; t=1795937479;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=;
-	b=bjTCkzVNJpOv/lE3sxmmEsoPtMIBPTOUZh5oFHATDEC+ZuYi2bwc0AzpGBwxY5L2Q+BQ
-	 kpDwzcHFbfyhvYnWDbm89TN3icJE6e0fMhEH2rKPgHTwvsK8Caokyyul8BMQvhOPgxHnv
-	 VBryc60DEpnOby4eD0Z7bZVgjZYuyrLylIaUepQvLQ4l6bvplGrz7SHDIw3ynwJvEWD/Z
-	 KeLU85Hj27McoZGQkN7kS6pf6rYc8uiMm9gKYkSH8M4oa2CAZJ6NBTwWMX/4UjDFz+u7v
-	 1PrclYnbXOFuQS1cnd27SYCVZMt/3qJxAuK7OkbCbWivYNK+9qMpVPcL4zys0PB81aw==
+	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
+	b=IwAJ/sOv3/3OM5g2lztKZWeZucD0d+7vU7/3p/5Ows62MAflpdNtHDjOybZbaDHWtuM+
+	 5ZN3ErGx8IsdheDMu3rdMoqT3QDs2jx+kJ03C7amfhlgFx+11chnnPazD5/yXZ+UkHKsi
+	 TpC7E7AcF3XeaJbI1K8sU49WCKOsRkcmPlUC6S8zwEZNekFcTabD/Cdy8qGC2m7X4/klr
+	 P0gJqY6qOKEvgCclBCpgkRlcS3eLsXar+krCMQskKNAy03/11Ib9snNSvgWYYXjyWcqJr
+	 Hy85/m7D2ZoCBidrYGPGtiTTbQ6KTYBUXOG++U92HpEfpF5XUbhcJb7zQtOs3w6T3eQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85D921F00924;
-	Sun, 29 Nov 2026 07:30:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C8BD1F0089B;
+	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937449;
-	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=;
+	s=k20260515; t=1795937479;
+	bh=db7GIFRQeQ382RLlFp+wsrlsbwrctsi8R1Fo53YnggA=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NSGCeBpQcrRdGfg/6d6ltx7klK6daw57nm3deq00PRJ5SSvpa2Kc7X3ZeKO5TYYhf
-	 aqrhnoguHo+/OKNrxMeNJ64AyG9sDvrUB7NPaS90g+KzouC3zf/3ylmXbvi8YTUJCI
-	 6Ozt2ltiW9wYCtCuVR5PYmPtknfg3rO7PYwWOVweP0gAx9+kHXzmNORJroPFPi1eAH
-	 W0rEo20P84F2jpuERJJDolZxgQY1Ku9rvFfrh5zW8bUIahg+FRZsEkzRiu/8yXSdjQ
-	 ljKM+RPAQKl4TN7nLxOBHak8qjWyY3bidjFjd752e7P/0SJ3bIr6qZapnoW5dRhxhe
-	 ty+04/0Q251ug==
+	b=QgT+1G1ZqbegXQhiNEsA3BJN45fuI8L3A6qqpZfCyCYub6GdjWJ7hn7465bboXkV6
+	 e/nBvuUC3n9fGhPpSsWGHNZjN2g2LImpczLsg5IdXY/RD46ZTT0NcpQTEM+x5K6kiF
+	 5bQcwO2e/IyfiDlsfXMzr0NyjvCpFZGTPDq3NnyRjur1rBpyFrJwUt3B7o+U2kF0TY
+	 FMKGqBx/76GlcpNJWplQY9eUkWCKLP/dh/X24RRTTpXNujgfmd1AnAkznb9iUoHSNx
+	 KOYbCmGQHspgK7WBoYh6zVIQFDXtDy1ANMAuMWQbWTltm/M555go0Fj4H3DBPMf0LA
+	 7vK64nbipuRDw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 13A2A4E390;
-	Sun, 29 Nov 2026 07:30:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 29D224E388;
+	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:30:44 +0400
-Subject: [PATCH] usb: dwc3: meson-g12a: disable the OTG ID interrupt at
- unbind
+Date: Sun, 29 Nov 2026 11:31:13 +0400
+Subject: [PATCH] thermal/drivers/imx8mm: Keep the clock on until the zones
+ are unregistered
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d88-v1-1-8cdfa0ca7bf8@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvSS1LlVcSCGowF0kEkjXdXL
- L/kPycCYyBkqLIIAU9iWpcElWfgp3YZUVCfDFpqq5QuBetN9M6JVhlbDEZKlA5SvQUc6Pqe6uY
- 3H92Mfn/ncN8PsTpyFGsAAAA=
-X-Change-ID: 20261129-s2p-d88-a1367f300e08
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Felipe Balbi <felipe.balbi@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, 
+Message-Id: <20261129-s2p-d97-v1-1-c47a189e6e64@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRIaSuIhbVDsYC6SAScXfF8
+ kv+9y4QCkwCdXJBoIOFlzlCpwm40c4DKfbRgBmWWqNRgqvyplLWVZgba6nwBLFeA/V8fk9N+1v
+ 2biK3vXO47wdh4z0dawAAAA==
+X-Change-ID: 20261129-s2p-d97-ac7239aae4de
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Anson Huang <Anson.Huang@nxp.com>
+Cc: linux-pm@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937445; l=2009;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937473; l=3030;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=dZQTfd0ENmE8zZuYo6NS8naSA85CDEX7IkTIpQamUZI=;
- b=iVjNK0Fc9wSyJSSyqo+HwybXquACvCP3hjYWI73e1x+L3FXXgqh2AYWhC3aLS2RARMI+oodZ9
- v5pI8xA5by5DDPk4ykitx+Mjlczh7J0ecPeEz09a3iHykqQtIcJn/Ii
+ bh=KMNAou5k3LyDCWhxjkTSbKxr+eotD9mG4etxL2ju1wc=;
+ b=xyrBSyJVjh4pnEylevSl1fBx/bXZGjtZOc2FT+LusuYRaTODZX6C0bJLXSqDlMcyjZn8064qR
+ +KBHjbMaJg9BZ4fAfn/dWtFNwHWkMYG9jhQdQCXfkoRKr9VeauvnN10
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -126,60 +127,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The OTG ID interrupt is requested with devm and is only freed after
-dwc3_meson_g12a_remove() returns, but remove() already powers off and
-exits the PHYs and disables the glue clocks. An ID pin change in that
-window runs dwc3_meson_g12a_irq_thread(), which switches the PHY mode
-on PHYs that were exited and writes the glue registers with the clocks
-off.
+The thermal zones are registered with devm_thermal_of_zone_register(),
+but the TMU clock is enabled by hand and disabled in remove(). devres
+unregisters the zones only after remove() has returned, so in that
+window the polling work or a sysfs read of the temperature can still
+call tmu_get_temp() and read TRITSR with the clock gated. The same
+happens on the probe error path after the zones are registered.
 
-Keep the interrupt number and disable the interrupt at the start of
-remove().
+Get the clock with devm_clk_get_enabled(). It is acquired before the
+zones, so devres disables it after they are gone, and the manual
+disables in remove() and on the error path can go.
 
-Fixes: f90db10779ad ("usb: dwc3: meson-g12a: Add support for IRQ based OTG switching")
+Fixes: 5eed800a6811 ("thermal: imx8mm: Add support for i.MX8MM thermal monitoring unit")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/usb/dwc3/dwc3-meson-g12a.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/thermal/imx8mm_thermal.c | 17 +++--------------
+ 1 file changed, 3 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
-index ca07e813fd64..e05923cb94d9 100644
---- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-+++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-@@ -255,6 +255,7 @@ struct dwc3_meson_g12a {
- 	struct phy		*phys[PHY_COUNT];
- 	enum usb_dr_mode	otg_mode;
- 	enum phy_mode		otg_phy_mode;
-+	int			otg_irq;
- 	unsigned int		usb2_ports;
- 	unsigned int		usb3_ports;
- 	struct regulator	*vbus;
-@@ -596,6 +597,7 @@ static int dwc3_meson_g12a_otg_init(struct platform_device *pdev,
- 						IRQF_ONESHOT, pdev->name, priv);
- 		if (ret)
- 			return ret;
-+		priv->otg_irq = irq;
- 	}
+diff --git a/drivers/thermal/imx8mm_thermal.c b/drivers/thermal/imx8mm_thermal.c
+index 8cf9d554a218..a2fed7076b4a 100644
+--- a/drivers/thermal/imx8mm_thermal.c
++++ b/drivers/thermal/imx8mm_thermal.c
+@@ -310,17 +310,11 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
+ 	if (IS_ERR(tmu->base))
+ 		return PTR_ERR(tmu->base);
  
- 	/* Setup OTG mode corresponding to the ID pin */
-@@ -835,6 +837,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	int i;
+-	tmu->clk = devm_clk_get(&pdev->dev, NULL);
++	tmu->clk = devm_clk_get_enabled(&pdev->dev, NULL);
+ 	if (IS_ERR(tmu->clk))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(tmu->clk),
+ 				     "failed to get tmu clock\n");
  
-+	if (priv->otg_irq)
-+		disable_irq(priv->otg_irq);
-+
- 	usb_role_switch_unregister(priv->role_switch);
+-	ret = clk_prepare_enable(tmu->clk);
+-	if (ret) {
+-		dev_err(&pdev->dev, "failed to enable tmu clock: %d\n", ret);
+-		return ret;
+-	}
+-
+ 	/* disable the monitor during initialization */
+ 	imx8mm_tmu_enable(tmu, false);
  
- 	put_device(priv->switch_desc.udc);
+@@ -335,7 +329,7 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
+ 			dev_err(&pdev->dev,
+ 				"failed to register thermal zone sensor[%d]: %d\n",
+ 				i, ret);
+-			goto disable_clk;
++			return ret;
+ 		}
+ 		tmu->sensors[i].hw_id = i;
+ 
+@@ -346,7 +340,7 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
+ 
+ 	ret = imx8mm_tmu_probe_set_calib(pdev, tmu);
+ 	if (ret)
+-		goto disable_clk;
++		return ret;
+ 
+ 	/* enable all the probes for V2 TMU */
+ 	if (tmu->socdata->version == TMU_VER2)
+@@ -356,10 +350,6 @@ static int imx8mm_tmu_probe(struct platform_device *pdev)
+ 	imx8mm_tmu_enable(tmu, true);
+ 
+ 	return 0;
+-
+-disable_clk:
+-	clk_disable_unprepare(tmu->clk);
+-	return ret;
+ }
+ 
+ static void imx8mm_tmu_remove(struct platform_device *pdev)
+@@ -369,7 +359,6 @@ static void imx8mm_tmu_remove(struct platform_device *pdev)
+ 	/* disable TMU */
+ 	imx8mm_tmu_enable(tmu, false);
+ 
+-	clk_disable_unprepare(tmu->clk);
+ 	platform_set_drvdata(pdev, NULL);
+ }
+ 
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d88-a1367f300e08
+change-id: 20261129-s2p-d97-ac7239aae4de
 
 Best regards,
 --  
