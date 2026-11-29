@@ -2,107 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397D6606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 18:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8BB606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 19:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vgVISWCE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqxv48G6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FAlaSKMo;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MFOikbVR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=; b=vgVISWCEY/8InqRA7MQmIatJnd
-	TOjely9GA+CF5HckviWEiUkh2XLeFsxOigfXejLWH2dSTEfwBAi1v+JKyKYqVWlOXlTCLTilm9yyy
-	Oje8u0E6St3aWJAsmPQWLPP94oTtvHT1n7CMkZM9BdYjChjzURvHQHEQTO2qejHJ2ZQo7mYYcM663
-	yqZRZ5b8gamHXF/uh9DutEOwagvMX2nJ7HG085eGWqYkq4SEHOO2kiz8gR1r+s5k9UGB5GX6fUcgV
-	NXoAEyWBoENQ86EVl47xToYX+uUrvqkaAytNLNhP6NaC/Y5zOpEtBSWa8WBufu6TuYcK2LIZewgqi
-	AhiRDV5w==;
+	bh=heIBFNoLstcAo4j9fbNagnO2jDIBY8/hgG0mGeMJ4X8=; b=FAlaSKMovLfLT2EhQnYC3jWi7L
+	mgHDgB3DRYBcoqV50TXYdA49+4lKKopw0i0sRLwhVRNxyYdOzyK4mbdtU2JZap9jHT7Ig9C6rNTji
+	JGWwU6FPYZCnr8p+IXFCbpgOhcdPtBASTMh8QRXdLcwtAailmdYXRdkv3UVDOL8NjaSvIE7b3uLJv
+	sU9/0detuqeDB0xq7INFSxwcbo0m3TbCo7B3big1bQ4nS6RLlDr/GdrPz1eXjqA0VLkvDc5hnl19k
+	dohODLSwmcYpu9/V9wet6tyFNtJImjtxisN2CAaXQpVf4VkurkttKSDNEZ58F7ycGNtgGPIuVa+YS
+	AJ0F5lBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXk6W-00000002Mo4-43Op;
-	Sun, 29 Nov 2026 18:58:28 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXk6V-00000002Mnc-08mh;
-	Sun, 29 Nov 2026 18:58:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6C30741341;
-	Sun, 29 Nov 2026 18:58:25 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795978705;
-	b=QxEsR222Qb7PhIoyT7EUYwJgbJQ4q3zlvyTfrmse54tObmmftnIYdWbUDchOZTzX2D+0
-	 0JMD4pINO2aaQv9Fge5QO+gvhNYaPqDBGnHAnYO3H32/XTwQDu2Vf57UIdFTRLNacWWst
-	 9yeBPiQR23ELAeHbx3mh2RmYtVoXiRLnSK05Aeaw3GIqn3L5/xYwAituc8YJ/HIjnnMyX
-	 MNeVcZ13T352GgrKyyke9NJQrN3+DwtNmO0Sn0HBS9Dp75MyzBgV/TX3MUZ0L/jjfNF/F
-	 k7FHTocPphUTYCPuX0PO0uOq6pfYh20n/8cO9vgTuOgaCqr9cruxlnrG+mLjG2LPgQQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795978705;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
-	b=uB6fOgEuQ7nsfasYrdjle0mBqlhcqyVQjsPXMRBmLeZkBzR/jM8Scfj4Gy3lSnKf2pKE
-	 K0W9VZb+g3K4qCZafDxr8+0Mg6LfPY79TLt/xbRpieklTrp0OFXqFvjzDKd87GGiXiT0W
-	 po4Aa9tSM1rfOThi5C9R1tIchjxRqzfExf3mYyQGrXQZKT0valDLcAcozcF4WTmsGtUSV
-	 ZzEbtNA/KL3+RC32UaeSlEOBil7dQdReeVBaCCXZr67m2BTwnCOEDtNNpcGL9jjeibi15
-	 yAYwNvacggDah1FEiLBgk6FCFI2duqH87E92wlaweusiz7dTPnHlsT1P3uWrvKKwKsg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 523E31F00896;
-	Sun, 29 Nov 2026 18:58:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978705;
-	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Uqxv48G6ABMPStH1mEhYqS1MnARJpmNkXdyFvTs9o/OjHDBBMc8b4Myu5lcarTm+4
-	 zY2pifm+EhMudPgo9PlEqUX7k6A9hB445d5okkzUt//3x8X16YnAnD8/LTDkpJ0C1n
-	 JTv9837JJulUP2ImVFHf2dhz0EwSHMi1PYLsvIvOukhSlGA++q3fV/fdyXdcyEk7j0
-	 nBZYgCV8N2xQ5MIY7/fmQ72+4tcEfB5ycYqKzeKcqWpV+76NsDGGnjL631yt630i1X
-	 bre+ZCAKe3pJdEb+k7PO/n1gGiRftTgbSNJxedhhCipgIqekUeC4VrNZN1SE4cW/X2
-	 UmkgMt3HXWalQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8E8E4E55B;
-	Sun, 29 Nov 2026 18:58:21 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 18:58:22 +0000
-Subject: [PATCH] ASoC: rockchip: i2s-tdm: Mark the device active before
- enabling runtime PM
+	id 1xXk66-00000002MlW-3UJi;
+	Sun, 29 Nov 2026 18:58:02 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXk64-00000002MlB-2Mjd
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 29 Nov 2026 18:58:01 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 064EB1575;
+	Sun, 29 Nov 2026 10:57:54 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EC2753F632;
+	Sun, 29 Nov 2026 10:57:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1795978676; bh=Bf6+fdOyqE0CbTelRsQbe0CpeGzCKlbJIyk7EtDs0bg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=MFOikbVRcrHt+td9GPjnkU570SDb+tOPG6QVlwQJX2UNwWHF+HJwnAQFfGNlHIzmd
+	 xq/SAeASi3dEBx6/tDDkray4vZ+Sc5nOpwi+XsX4ih3AqdKigw6ARhSLKWBDvXZLX7
+	 yjLOWuMeFOOsCIKoiKcFau85fZXHuUwROski0Lyc=
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	arm-scmi@vger.kernel.org
+Cc: sudeep.holla@kernel.org,
+	philip.radford@arm.com,
+	tanure@linux.com,
+	Cristian Marussi <cristian.marussi@arm.com>
+Subject: [RFC PATCH] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+Date: Sun, 29 Nov 2026 18:57:38 +0000
+Message-ID: <20261129185738.3640567-1-cristian.marussi@arm.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gZMFEd7FXFhNWoErUympSDe3
- WldvsX/B5h4FYNHcoCXj5q+tghKE+jnbpsEdYgGzrgk4hqVDcOwot9XdBXX+ehcQVRCLHYvo37
- /t6a9be/nIn34LeA8L2ORM+RvAAAA
-X-Change-ID: 20261129-i2s-tdm-rpm-78293f774116
-To: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978701; l=2202;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=pO1tBUw28KxbLbE/15HBQJKKt9HNLjtrdoiyddvuUfI=;
- b=CzXF0VTikmQz0xSs3IYnieO+/7CFvVL6U7W2QDdVTNvncgdTJmXpIyWZp8f+oqojhDI6oOKUA
- xt5nJS7ECBEAoArVv4felrDB+9ACLaXb0S8ObLyYSFij69I2aWcAY5d
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_105800_706793_61DA8808 
+X-CRM114-Status: GOOD (  11.86  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,76 +69,98 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
 
-Probe enables hclk and the mclks but leaves the runtime PM status
-suspended. The probe error path then skips i2s_tdm_runtime_suspend()
-and leaks the mclk enables, and the first runtime resume enables all
-clocks a second time, so they never turn off.
-
-Set the device active before pm_runtime_enable() and release the clocks
-on error only through i2s_tdm_runtime_suspend(), after
-pm_runtime_disable() has finished any suspend in flight.
-
-Fixes: 081068fd6414 ("ASoC: rockchip: add support for i2s-tdm controller")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Reported-by: Lucas Tanure <tanure@linux.com>
+Closes: https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
+Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
 ---
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
-
-Found by the Sashiko review of the earlier i2s-tdm series.
-
-Tested on 7.3 on an Orange Pi 5 (RK3588S): failslab on unbind/bind of
-both I2S controllers. Probe failures in the PCM and component
-registration run i2s_tdm_runtime_suspend() and every clock enable count
-returns to its unbound value. Without the patch each rebind leaks the
-probe's enables (mclk +2, hclk +1 on fddf0000).
+RFC since it ahas to be tested on AMLOGC affected devices and maybe the quirk
+matching rules updated.
 ---
- sound/soc/rockchip/rockchip_i2s_tdm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/firmware/arm/scmi/clock.c  | 12 ++++++++++++
+ drivers/firmware/arm/scmi/quirks.c |  2 ++
+ drivers/firmware/arm/scmi/quirks.h |  1 +
+ 3 files changed, 15 insertions(+)
 
-diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
-index 023d603d27e7..a1c1ad84945e 100644
---- a/sound/soc/rockchip/rockchip_i2s_tdm.c
-+++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
-@@ -1407,6 +1407,7 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 		goto err_disable_hclk;
- 	}
+diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
+index ed93970c3b87..d30da796fdf8 100644
+--- a/drivers/firmware/arm/scmi/clock.c
++++ b/drivers/firmware/arm/scmi/clock.c
+@@ -355,6 +355,14 @@ scmi_clock_get_permissions(const struct scmi_protocol_handle *ph, u32 clk_id,
+ 	return ret;
+ }
  
-+	pm_runtime_set_active(&pdev->dev);
- 	pm_runtime_enable(&pdev->dev);
++#define QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING				 \
++({									 \
++	/* Ignore clock_enable_latency, always missing in the reply */	 \
++	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x2)			 \
++		rx_size = offsetof(struct scmi_msg_resp_clock_attributes,\
++				   clock_enable_latency);		 \
++})
++
+ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
+ 				     u32 clk_id, struct clock_info *cinfo)
+ {
+@@ -368,6 +376,8 @@ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
+ 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
+ 		rx_size -= sizeof(attr->clock_enable_latency);
  
- 	regmap_update_bits(i2s_tdm->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
-@@ -1437,9 +1438,10 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	return 0;
++	SCMI_QUIRK(clock_attributes_latency_missing,
++		   QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING);
+ 	ret = ph->xops->xfer_get_init(ph, CLOCK_ATTRIBUTES,
+ 				      sizeof(clk_id), rx_size, &t);
+ 	if (ret)
+@@ -1014,6 +1024,8 @@ scmi_clock_config_get(const struct scmi_protocol_handle *ph, u32 clk_id,
+ 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
+ 		rx_size -= sizeof(resp->clock_enable_latency);
  
- err_suspend:
-+	pm_runtime_disable(&pdev->dev);
- 	if (!pm_runtime_status_suspended(&pdev->dev))
- 		i2s_tdm_runtime_suspend(&pdev->dev);
--	pm_runtime_disable(&pdev->dev);
-+	return ret;
++	SCMI_QUIRK(clock_attributes_latency_missing,
++		   QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING);
+ 	ret = ph->xops->xfer_get_init(ph, CLOCK_ATTRIBUTES,
+ 				      sizeof(clk_id), rx_size, &t);
+ 	if (ret)
+diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
+index 9ed5ce4feded..f07de6b9b7f4 100644
+--- a/drivers/firmware/arm/scmi/quirks.c
++++ b/drivers/firmware/arm/scmi/quirks.c
+@@ -172,6 +172,7 @@ struct scmi_quirk {
+ /* Global Quirks Definitions */
+ DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
+ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
++DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
  
- err_disable_hclk:
- 	clk_disable_unprepare(i2s_tdm->hclk);
-
----
-base-commit: 626d2233d48884f22c16011a6e44f905824bd8e0
-change-id: 20261129-i2s-tdm-rpm-78293f774116
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+ /*
+  * Quirks Pointers Array
+@@ -182,6 +183,7 @@ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
+ static struct scmi_quirk *scmi_quirks_table[] = {
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
++	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
+ 	NULL
+ };
+ 
+diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
+index d8ba60b95652..11b57ffb2d4d 100644
+--- a/drivers/firmware/arm/scmi/quirks.h
++++ b/drivers/firmware/arm/scmi/quirks.h
+@@ -48,5 +48,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
+ /* Quirk delarations */
+ DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
+ DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
++DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
+ 
+ #endif /* _SCMI_QUIRKS_H */
+-- 
+2.54.0
 
 
