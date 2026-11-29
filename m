@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B9D606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D36606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OjnmzrjL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbQyRYrw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KsEwbDjT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOji5r2i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UPRnK5aZnNV/IXpQ8zCMO3eLYZpub5HRN80yCcAodEw=; b=OjnmzrjL1XSfvEDDdFvbRdGNdq
-	MtFloZkerufgyityw2OGeGr2XxooKQevBkWAgfEd4ENVDeRtODvWse26CqE15VfrFUouiXIWTBLyq
-	FLmuJ/YtPFS7m3H7oB/ctlfjb7dSuRgDeroJheD4TWM6RLb3TTpj+ggpangHzMNzUKygkf3XHW9z4
-	feV6jK+5/OQoZBgdGxH+ZE4d/gMmBVadr/jh+dhxZpMMYZDCHwLhuskUGymL1Xjs38LSTNzsyYzOX
-	FOgyQMuGbt/+osK+JfUUnI5mTax5eqf2Rj7z43lwLwKIJY0MDA8NTRjre42CtqGqo1k3FyHoxM70a
-	XrZ/t03g==;
+	bh=zN+6c4k3IKic25BZ49YS6U2tLrq5jw8qUCqKdxTafyA=; b=KsEwbDjTWIXCkDH7bv1+aGjL+Q
+	ph7KouvV78LUmfk7zR5QM/m9Sn39QWQgRemPeZpRZbTgmmiptHEB6cns37akgPgbdE1vWRPCTaLtZ
+	7HpiWVXPWGx+7eqxqTLgwbCy2hcxIx/FEKcj4yWOcrzza7A71nbZNccSK0+IrMWLZCOCqe6Xtca3l
+	jTzz0TXTo26Ix3R97hpPye/QHxXk+5n0fVu3NiatJb7udw83TtFAhBvFM9PaRIxaK7rHxKWwfJO8v
+	GuYsdIkiO0jVGscrSwi699IuTrmVwwG3OOM1OkJYY9q5Qy6cMCHVtp5Ruh7qthHOEIXLUZbbGlD6m
+	TWLcxbPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdb7-00000001vdC-1Mzy;
-	Sun, 29 Nov 2026 12:01:37 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXdbw-00000001w3F-2izC;
+	Sun, 29 Nov 2026 12:02:28 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdb1-00000001vbV-3cAi
+	id 1xXdbA-00000001vfs-0Kld
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 12:01:31 +0000
+	Sun, 29 Nov 2026 12:01:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4506E43BBA;
-	Sun, 29 Nov 2026 12:01:31 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 74E0A6125D;
+	Sun, 29 Nov 2026 12:01:39 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795953691;
-	b=RFsKIvHJ1kcINe6d9CyxZ3zwPzhlorgTaJc9DtJjQSA+uC0hU2bQj3tKGAACJbP4quxv
-	 +GFim2s+R5ryE7LOdXsJ1HDTgVMMjzTy/BXNmGFuhhbG6JjyjyOnHWMkMT+cd4zA0r2bN
-	 TLbB2V9hnvtp2v423UEsZh6QoP+g6VI4UdobcpC+Nl6EODPxPbC8vudvj0wBgBzQq05qg
-	 JeO0DN5Rpk4k23pvbkHzm2xxZGsYDnSqa7n4td01P/6IE0seD/9Q9nWG3EPV1FjCXG2UO
-	 x/XPDACn8swpcTH0VOwZhPexd0FPlt0h/tjHSXVDd9cGMze4cZUVuES/H+DqPklLmcQ==
+	t=1795953699;
+	b=FWv6Zz71mfScEB5OOFlbQbbTfpuNcQXBvEkztJEznYicBH87nnYhKHLVOITx1DmXd4Jl
+	 VWJn1xRh41LOzt+AiPskEo4ITzOnNKHAGiKjAT1R0ZTnSLFQHEs4XSv0bqa+/UyVhdZf6
+	 KZXqVddhX3CBKqv5sM+cNF3eZO6Nhu6AN0t8wyqQhcIEryNXY2dasTCWpHVP2Oum6N8Gh
+	 TyRKB9pOIbBRhwgHoK71vPcaCn6H4eGYNUcjcnJYA0bjkEZN9dwjsQ9JCyoyiyOq7rCf8
+	 UEmI+cvSbhIvxSK63M+OT1RiTuXJrok3bsE+PQ4bi1kD0y6TirsTBdaOWuSefYbFWNw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795953691;
+	c=relaxed/relaxed; t=1795953699;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UPRnK5aZnNV/IXpQ8zCMO3eLYZpub5HRN80yCcAodEw=;
-	b=3gGhE+2CyQQP6TIZiHN4k2uzYj0sARnUo2/PLd+LOA9IkQ7jll6sEnRHXWWgRfwlK6N3
-	 9xLXBd/aL5hL/t+WOcktZCvvS/wFOcehBbT9KGYIhZL0OaHyzATUa/sB5SAB8OgA7TJK2
-	 +VdURVl2R29TBcKAasmfJ68yEdrZHtXuisDdNl+w9XrHdE8hd52h5AKlQY1Zcznx9eIQH
-	 q5Z8h1LMJiG+27XlKAV6w9kfHUWC0CXyhrb/MwJESAkBv5b6G/6pSKGflRYpyuP84VHtW
-	 8nJjcG8X1vA1r+KHdT6dPHWHr/6n70n0n7YHAQkTOPzf0lJSLcV3FXU9dAdOuXezevQ==
+	bh=zN+6c4k3IKic25BZ49YS6U2tLrq5jw8qUCqKdxTafyA=;
+	b=Yh9ixeuFNw197m8XAFe/UdKRdzkB61EbmBzfaqX96tyQRLjHYYQluRIUAjObEE54QFbU
+	 6atMKOkP+1ZgkCn8fcjo+dz2rSc+i6egsue+9P6PLtNzphYKRd8Imi7APGEe7Iq+Rfl8z
+	 LFo8gaHXSanvjHXtdYbZ4EyrjoS7kw7mhv4FOmXTHPML3bHMtLl4b+PW7v1td/eAfhTRF
+	 CE3trZb37xUywOQHQY6e0+3HOsNp7r4lgOm1GroL3Dp7QmbkvCy7XTAxr4JnlaCq7f/wv
+	 VDpvF+IknNEoNtxouMOR16cAFv8dogbDzfC95jNpFJNcgk3H2R2UgOTG0mVSc4mA59w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D39C61F00899;
-	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 348B41F00923;
+	Sun, 29 Nov 2026 12:01:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953690;
-	bh=UPRnK5aZnNV/IXpQ8zCMO3eLYZpub5HRN80yCcAodEw=;
+	s=k20260515; t=1795953699;
+	bh=zN+6c4k3IKic25BZ49YS6U2tLrq5jw8qUCqKdxTafyA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JbQyRYrwMGXgspY8mBiW/mU2WMSgcrnotzEsk+3rxxZZzHvNdf/hbTgFVeOrUQJ75
-	 t3fI/73vXT2378RQQvlD6z/kA9GP6b8V44HTBeadIkZF5jwy/lqLBfw+dfMHA6VGun
-	 wdMA9w9jDKvX7J2Y/NgM+vq3NYDuWbO8jrSgEe4oKt9b1+stPowF63+NWb9LTDuKvX
-	 0Z+R7XPZXLWON6tnTe2SQruXTDrSeMJJyEbqQ6NUE0VDiJdcfl8/nEYQ55dgWmSraH
-	 4YF+fHRxD8gM6zuEF1FdCweH7Xh2mNmqQt0+TCDRBd7A+AWmmyFhZrxYm4iZBWPf/k
-	 nDRe45tUbpq1Q==
+	b=cOji5r2iZj18vTdLT+LtDKGwE2wrYTRKiV+HmIBWIMr1yLyfYkBmeZYuOI4lVi0Vq
+	 ywqtjhGAncvxEIbs75wNDKBgMqnDDNTjDoRa+RE+2LYFhMAZ7fWnSJryuh4arMjpdS
+	 +GPh95qPGlgYPteW516HI/bSheXQ0Ald7Mi7Sqr+I/S4NTcn4qVrTlljuikF3bNKT/
+	 w5EBmzzQnJ1x6kbwiF0vkeB+sxT8bQr6NHIMxETHbPe/DLQUFrLpC8f1VeRRR9pALo
+	 gmTRjZMBrdk0/5y80Ozh3rd3KCyh07ibSiSMVzNfGT98TJC2Qidv685cEJzco874Mx
+	 lEkh/FpfFoCIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 60B9B4E460;
+	by lkml.kernel.org (Postfix) with ESMTP id C6CA44E46C;
 	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 15:00:51 +0300
-Subject: [PATCH v6 2/6] dt-bindings: soc: Add Cortina Systems CS7542 global
- controls
+Date: Sun, 29 Nov 2026 15:00:54 +0300
+Subject: [PATCH v6 5/6] pinctrl: Add Cortina Systems CS7542 pin multiplexer
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-cs7542-syscon-v6-2-553dc4c01460@gmail.com>
+Message-Id: <20261129-cs7542-syscon-v6-5-553dc4c01460@gmail.com>
 References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
 In-Reply-To: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -92,11 +91,11 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
  linux-gpio@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953678; l=4494;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953678; l=8372;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=4Ryj6Un3/cogk5m+ZW5eXt02uPGP0dzpCRrcLvfpALo=;
- b=Ova1UIjb8EFx7AccNdtxgDk7NMmSBMMob2Jekjb75+Ky4aH1gWqtlI6FsFxyq0ynV4pd3RyyQ
- 1BmY2fIdathDABFdTMSpmUyd2B5DKKXK1GwyAHp7UJJCAjolr29ANzb
+ bh=swKgo2GIeH24alE68CiVQWwTM+uJD9TyCwLGYdF3ylU=;
+ b=MRAwCuR67hkjjCDKlPXAZbFmRSdg6acImRn7hssKYJf6WnRx6mt0e0qqVnjeDPhNjn93hLeov
+ 0ZZ7YGnjdbZCgNLsQ6vPQc3zD49xxBjcEMG3QurBTZA7bUDwHqGj7PD
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
@@ -124,142 +123,264 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Describe the syscon containing the CS7542 boot straps, clocks, resets
-and pin multiplexer, including a complete example of its child node.
-Define the clock gates and individual reset lines used by consumers.
+Use the global syscon regmap for the five GPIO mux registers. Each
+bit selects GPIO when set and a peripheral signal when clear. Support
+GPIO on all 160 lines and the six UART pins exercised by the OpenWrt
+port. Do not guess mux settings for the other peripherals.
 
+Use masked regmap updates so independent pins and users of the shared
+block retain their settings. No register changes are made merely by
+probing; only a selected state or a GPIO request changes a pin.
+Register and initialize the controller before enabling its own hogs.
+
+AI assistance: Codex prepared this change from the existing OpenWrt port
+and GPL vendor sources.
+
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 ---
- .../soc/cortina/cortina,cs7542-syscon.yaml         | 76 ++++++++++++++++++++++
- include/dt-bindings/clock/cortina,cs7542-clock.h   | 13 ++++
- include/dt-bindings/reset/cortina,cs7542-reset.h   | 18 +++++
- 3 files changed, 107 insertions(+)
+ drivers/pinctrl/Kconfig          |  13 +++
+ drivers/pinctrl/Makefile         |   1 +
+ drivers/pinctrl/pinctrl-cs7542.c | 195 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 209 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
+diff --git a/drivers/pinctrl/Kconfig b/drivers/pinctrl/Kconfig
+index dc7138302..89f247cb2 100644
+--- a/drivers/pinctrl/Kconfig
++++ b/drivers/pinctrl/Kconfig
+@@ -188,6 +188,19 @@ config PINCTRL_BM1880
+ 	help
+ 	  Pinctrl driver for Bitmain BM1880 SoC.
+ 
++config PINCTRL_CS7542
++	tristate "Cortina Systems CS7542 pin multiplexer"
++	depends on OF && HAS_IOMEM
++	select MFD_SYSCON
++	select PINMUX
++	select GENERIC_PINCONF
++	help
++	  Select GPIO mode or the supported peripheral signals in the CS7542
++	  global control block. This driver shares the syscon register map
++	  with the clock provider and leaves unrelated pins unchanged.
++	  Electrical pin configuration and other peripheral routes are not
++	  implemented.
++
+ config PINCTRL_CY8C95X0
+ 	tristate "Cypress CY8C95X0 I2C pinctrl and GPIO driver"
+ 	depends on I2C
+diff --git a/drivers/pinctrl/Makefile b/drivers/pinctrl/Makefile
+index ce0825f4f..59541be4d 100644
+--- a/drivers/pinctrl/Makefile
++++ b/drivers/pinctrl/Makefile
+@@ -23,6 +23,7 @@ obj-$(CONFIG_PINCTRL_AW9523)	+= pinctrl-aw9523.o
+ obj-$(CONFIG_PINCTRL_AXP209)	+= pinctrl-axp209.o
+ obj-$(CONFIG_PINCTRL_BM1880)	+= pinctrl-bm1880.o
+ obj-$(CONFIG_PINCTRL_CY8C95X0)	+= pinctrl-cy8c95x0.o
++obj-$(CONFIG_PINCTRL_CS7542)	+= pinctrl-cs7542.o
+ obj-$(CONFIG_PINCTRL_DA850_PUPD) += pinctrl-da850-pupd.o
+ obj-$(CONFIG_PINCTRL_DA9062)	+= pinctrl-da9062.o
+ obj-$(CONFIG_PINCTRL_DIGICOLOR)	+= pinctrl-digicolor.o
+diff --git a/drivers/pinctrl/pinctrl-cs7542.c b/drivers/pinctrl/pinctrl-cs7542.c
 new file mode 100644
-index 000000000..633ded44d
+index 000000000..748682675
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/soc/cortina/cortina,cs7542-syscon.yaml
-@@ -0,0 +1,76 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/soc/cortina/cortina,cs7542-syscon.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/pinctrl/pinctrl-cs7542.c
+@@ -0,0 +1,195 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Cortina Systems CS7542 GPIO/peripheral pin multiplexer */
 +
-+title: Cortina Systems CS7542 global control block
++#include <linux/bits.h>
++#include <linux/err.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
 +
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
++#include <linux/pinctrl/pinconf-generic.h>
++#include <linux/pinctrl/pinctrl.h>
++#include <linux/pinctrl/pinmux.h>
 +
-+description:
-+  The global control block contains the boot strap status, GPIO/peripheral
-+  mux registers, reset controls and the secondary CPU release register.
-+  It provides the APB, CPU and AXI clock rates selected by the boot straps,
-+  and the three PCIe clock gates and controller reset lines. Individual
-+  reset lines control NI, FE, TM, scheduler, QM, NI XRAM and the entire DMA
-+  block (LSO and SSP). The network engine consumer must acquire all seven
-+  lines exclusively; it cannot run concurrently with a separate SSP DMA
-+  user. The flash controller has a separate reset. SDRAM is excluded.
-+  Clock specifiers are defined in dt-bindings/clock/cortina,cs7542-clock.h;
-+  reset specifiers are defined in dt-bindings/reset/cortina,cs7542-reset.h.
-+  The pin controller uses the same register map through its parent syscon.
++#include "pinctrl-utils.h"
 +
-+properties:
-+  compatible:
-+    items:
-+      - const: cortina,cs7542-syscon
-+      - const: syscon
-+      - const: simple-mfd
++#define CS7542_GPIO_MUX		0x1c
++#define CS7542_NUM_PINS		160
++#define CS7542_UART_FIRST	72
++#define CS7542_UART_LAST	77
 +
-+  reg:
-+    maxItems: 1
++enum cs7542_function {
++	CS7542_FUNCTION_GPIO,
++	CS7542_FUNCTION_UART,
++};
 +
-+  "#clock-cells":
-+    const: 1
++struct cs7542_pinctrl {
++	struct regmap *map;
++	struct pinctrl_desc desc;
++	struct pinctrl_pin_desc pins[CS7542_NUM_PINS];
++	const char *groups[CS7542_NUM_PINS];
++};
 +
-+  "#reset-cells":
-+    const: 1
++static const char * const cs7542_functions[] = { "gpio", "uart" };
++static const char * const cs7542_uart_groups[] = {
++	"gpio72", "gpio73", "gpio74", "gpio75", "gpio76", "gpio77",
++};
 +
-+  pinctrl:
-+    type: object
-+    $ref: /schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
++static int cs7542_get_groups_count(struct pinctrl_dev *pctldev)
++{
++	return CS7542_NUM_PINS;
++}
 +
-+required:
-+  - compatible
-+  - reg
-+  - "#clock-cells"
-+  - "#reset-cells"
-+  - pinctrl
++static const char *cs7542_get_group_name(struct pinctrl_dev *pctldev,
++					 unsigned int group)
++{
++	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
 +
-+additionalProperties: false
++	return pctl->groups[group];
++}
 +
-+examples:
-+  - |
-+    syscon@f0000000 {
-+        compatible = "cortina,cs7542-syscon", "syscon", "simple-mfd";
-+        reg = <0xf0000000 0x100>;
-+        #clock-cells = <1>;
-+        #reset-cells = <1>;
++static int cs7542_get_group_pins(struct pinctrl_dev *pctldev,
++				 unsigned int group, const unsigned int **pins,
++				 unsigned int *num_pins)
++{
++	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
 +
-+        pinctrl {
-+            compatible = "cortina,cs7542-pinctrl";
++	*pins = &pctl->pins[group].number;
++	*num_pins = 1;
++	return 0;
++}
 +
-+            reset-pins {
-+                function = "gpio";
-+                pins = "gpio37";
-+            };
++static const struct pinctrl_ops cs7542_pinctrl_ops = {
++	.get_groups_count = cs7542_get_groups_count,
++	.get_group_name = cs7542_get_group_name,
++	.get_group_pins = cs7542_get_group_pins,
++	.dt_node_to_map = pinconf_generic_dt_node_to_map_pin,
++	.dt_free_map = pinctrl_utils_free_map,
++};
 +
-+            aux-uarts-pins {
-+                function = "uart";
-+                pins = "gpio72", "gpio73", "gpio74", "gpio75",
-+                       "gpio76", "gpio77";
-+            };
-+        };
-+    };
-diff --git a/include/dt-bindings/clock/cortina,cs7542-clock.h b/include/dt-bindings/clock/cortina,cs7542-clock.h
-new file mode 100644
-index 000000000..c68c6ba20
---- /dev/null
-+++ b/include/dt-bindings/clock/cortina,cs7542-clock.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+#ifndef _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
-+#define _DT_BINDINGS_CLOCK_CORTINA_CS7542_H
++static int cs7542_get_functions_count(struct pinctrl_dev *pctldev)
++{
++	return ARRAY_SIZE(cs7542_functions);
++}
 +
-+#define CS7542_CLK_APB	0
-+#define CS7542_CLK_CPU	1
-+#define CS7542_CLK_AXI	2
++static const char *cs7542_get_function_name(struct pinctrl_dev *pctldev,
++					    unsigned int function)
++{
++	return cs7542_functions[function];
++}
 +
-+#define CS7542_CLK_PCIE0	3
-+#define CS7542_CLK_PCIE1	4
-+#define CS7542_CLK_PCIE2	5
++static int cs7542_get_function_groups(struct pinctrl_dev *pctldev,
++				      unsigned int function,
++				      const char * const **groups,
++				      unsigned int *num_groups)
++{
++	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
 +
-+#endif
-diff --git a/include/dt-bindings/reset/cortina,cs7542-reset.h b/include/dt-bindings/reset/cortina,cs7542-reset.h
-new file mode 100644
-index 000000000..e27cea906
---- /dev/null
-+++ b/include/dt-bindings/reset/cortina,cs7542-reset.h
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+#ifndef _DT_BINDINGS_RESET_CORTINA_CS7542_H
-+#define _DT_BINDINGS_RESET_CORTINA_CS7542_H
++	if (function == CS7542_FUNCTION_GPIO) {
++		*groups = pctl->groups;
++		*num_groups = CS7542_NUM_PINS;
++	} else {
++		*groups = cs7542_uart_groups;
++		*num_groups = ARRAY_SIZE(cs7542_uart_groups);
++	}
++	return 0;
++}
 +
-+#define CS7542_RESET_PCIE0	0
-+#define CS7542_RESET_PCIE1	1
-+#define CS7542_RESET_PCIE2	2
++static int cs7542_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
++			  unsigned int group)
++{
++	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
++	unsigned int mask;
 +
-+#define CS7542_RESET_NI		3
-+#define CS7542_RESET_FE		4
-+#define CS7542_RESET_TM		5
-+#define CS7542_RESET_SCH		6
-+#define CS7542_RESET_QM		7
-+#define CS7542_RESET_DMA		8
-+#define CS7542_RESET_NI_XRAM	9
-+#define CS7542_RESET_FLASH	10
++	if (group >= CS7542_NUM_PINS || function >= ARRAY_SIZE(cs7542_functions))
++		return -EINVAL;
++	if (function == CS7542_FUNCTION_UART &&
++	    (group < CS7542_UART_FIRST || group > CS7542_UART_LAST))
++		return -EINVAL;
 +
-+#endif
++	mask = BIT(group % 32);
++	return regmap_update_bits(pctl->map, CS7542_GPIO_MUX + (group / 32) * 4,
++				  mask, function == CS7542_FUNCTION_GPIO ? mask : 0);
++}
++
++static int cs7542_gpio_request_enable(struct pinctrl_dev *pctldev,
++				      struct pinctrl_gpio_range *range,
++				      unsigned int pin)
++{
++	return cs7542_set_mux(pctldev, CS7542_FUNCTION_GPIO, pin);
++}
++
++static bool cs7542_function_is_gpio(struct pinctrl_dev *pctldev,
++				    unsigned int selector)
++{
++	return selector == CS7542_FUNCTION_GPIO;
++}
++
++static const struct pinmux_ops cs7542_pinmux_ops = {
++	.get_functions_count = cs7542_get_functions_count,
++	.get_function_name = cs7542_get_function_name,
++	.get_function_groups = cs7542_get_function_groups,
++	.function_is_gpio = cs7542_function_is_gpio,
++	.set_mux = cs7542_set_mux,
++	.gpio_request_enable = cs7542_gpio_request_enable,
++	.strict = true,
++};
++
++static int cs7542_pinctrl_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct cs7542_pinctrl *pctl;
++	struct pinctrl_dev *pctldev;
++	unsigned int i;
++	int ret;
++
++	pctl = devm_kzalloc(dev, sizeof(*pctl), GFP_KERNEL);
++	if (!pctl)
++		return -ENOMEM;
++
++	pctl->map = syscon_node_to_regmap(dev->of_node->parent);
++	if (IS_ERR(pctl->map))
++		return dev_err_probe(dev, PTR_ERR(pctl->map), "cannot get global regmap\n");
++
++	for (i = 0; i < CS7542_NUM_PINS; i++) {
++		pctl->groups[i] = devm_kasprintf(dev, GFP_KERNEL, "gpio%u", i);
++		if (!pctl->groups[i])
++			return -ENOMEM;
++		pctl->pins[i].number = i;
++		pctl->pins[i].name = pctl->groups[i];
++	}
++
++	pctl->desc.name = dev_name(dev);
++	pctl->desc.owner = THIS_MODULE;
++	pctl->desc.pins = pctl->pins;
++	pctl->desc.npins = CS7542_NUM_PINS;
++	pctl->desc.pctlops = &cs7542_pinctrl_ops;
++	pctl->desc.pmxops = &cs7542_pinmux_ops;
++
++	ret = devm_pinctrl_register_and_init(dev, &pctl->desc, pctl, &pctldev);
++	if (ret)
++		return dev_err_probe(dev, ret, "cannot register pin controller\n");
++
++	return pinctrl_enable(pctldev);
++}
++
++static const struct of_device_id cs7542_pinctrl_match[] = {
++	{ .compatible = "cortina,cs7542-pinctrl" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, cs7542_pinctrl_match);
++
++static struct platform_driver cs7542_pinctrl_driver = {
++	.probe = cs7542_pinctrl_probe,
++	.driver = {
++		.name = "cs7542-pinctrl",
++		.of_match_table = cs7542_pinctrl_match,
++	},
++};
++module_platform_driver(cs7542_pinctrl_driver);
++
++MODULE_DESCRIPTION("Cortina Systems CS7542 pin multiplexer");
++MODULE_LICENSE("GPL");
 
 -- 
 2.53.0
