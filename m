@@ -2,106 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D36606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5D4606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KsEwbDjT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOji5r2i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TnagSBw+;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E4j3VECi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zN+6c4k3IKic25BZ49YS6U2tLrq5jw8qUCqKdxTafyA=; b=KsEwbDjTWIXCkDH7bv1+aGjL+Q
-	ph7KouvV78LUmfk7zR5QM/m9Sn39QWQgRemPeZpRZbTgmmiptHEB6cns37akgPgbdE1vWRPCTaLtZ
-	7HpiWVXPWGx+7eqxqTLgwbCy2hcxIx/FEKcj4yWOcrzza7A71nbZNccSK0+IrMWLZCOCqe6Xtca3l
-	jTzz0TXTo26Ix3R97hpPye/QHxXk+5n0fVu3NiatJb7udw83TtFAhBvFM9PaRIxaK7rHxKWwfJO8v
-	GuYsdIkiO0jVGscrSwi699IuTrmVwwG3OOM1OkJYY9q5Qy6cMCHVtp5Ruh7qthHOEIXLUZbbGlD6m
-	TWLcxbPg==;
+	bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=; b=TnagSBw+MrSRCaxl7vUmfFN4Ac
+	qM6hTBfsX3/jRVVE4eBi90PBWcgSbEgk32UqGoIZn3rvzfss1VHhUR+VP0YCUM5T5wKRaWO8AVHwh
+	ss0tyaQerUpZJ7YjWLvMGduqk9oDyupEOjQ0RPGukjrtTfn+wgsISxq3uV0qntn8Om1221Epd2X80
+	kNYPpn+IfqB5Lwh+pH7WlJ1hLkrgZYTd74wFtgVXGiuavQad26BNfNJD9kpncWpeJUvIJmlXeupEP
+	4ukS9RpsxDiAlVNsb8kxO3SWiiM2dHY1TNU/gNDGQawUwjSO55jtGqs/inVyK5nzoI9RJZ1u6kuu4
+	w06gP05w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdbw-00000001w3F-2izC;
-	Sun, 29 Nov 2026 12:02:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXdzg-00000001wtH-0jTG;
+	Sun, 29 Nov 2026 12:27:00 +0000
+Received: from mail-oo1-xc33.google.com ([2607:f8b0:4864:20::c33])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdbA-00000001vfs-0Kld
+	id 1xXdzd-00000001wsw-3spb
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 12:01:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 74E0A6125D;
-	Sun, 29 Nov 2026 12:01:39 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795953699;
-	b=FWv6Zz71mfScEB5OOFlbQbbTfpuNcQXBvEkztJEznYicBH87nnYhKHLVOITx1DmXd4Jl
-	 VWJn1xRh41LOzt+AiPskEo4ITzOnNKHAGiKjAT1R0ZTnSLFQHEs4XSv0bqa+/UyVhdZf6
-	 KZXqVddhX3CBKqv5sM+cNF3eZO6Nhu6AN0t8wyqQhcIEryNXY2dasTCWpHVP2Oum6N8Gh
-	 TyRKB9pOIbBRhwgHoK71vPcaCn6H4eGYNUcjcnJYA0bjkEZN9dwjsQ9JCyoyiyOq7rCf8
-	 UEmI+cvSbhIvxSK63M+OT1RiTuXJrok3bsE+PQ4bi1kD0y6TirsTBdaOWuSefYbFWNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795953699;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zN+6c4k3IKic25BZ49YS6U2tLrq5jw8qUCqKdxTafyA=;
-	b=Yh9ixeuFNw197m8XAFe/UdKRdzkB61EbmBzfaqX96tyQRLjHYYQluRIUAjObEE54QFbU
-	 6atMKOkP+1ZgkCn8fcjo+dz2rSc+i6egsue+9P6PLtNzphYKRd8Imi7APGEe7Iq+Rfl8z
-	 LFo8gaHXSanvjHXtdYbZ4EyrjoS7kw7mhv4FOmXTHPML3bHMtLl4b+PW7v1td/eAfhTRF
-	 CE3trZb37xUywOQHQY6e0+3HOsNp7r4lgOm1GroL3Dp7QmbkvCy7XTAxr4JnlaCq7f/wv
-	 VDpvF+IknNEoNtxouMOR16cAFv8dogbDzfC95jNpFJNcgk3H2R2UgOTG0mVSc4mA59w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 348B41F00923;
-	Sun, 29 Nov 2026 12:01:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953699;
-	bh=zN+6c4k3IKic25BZ49YS6U2tLrq5jw8qUCqKdxTafyA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cOji5r2iZj18vTdLT+LtDKGwE2wrYTRKiV+HmIBWIMr1yLyfYkBmeZYuOI4lVi0Vq
-	 ywqtjhGAncvxEIbs75wNDKBgMqnDDNTjDoRa+RE+2LYFhMAZ7fWnSJryuh4arMjpdS
-	 +GPh95qPGlgYPteW516HI/bSheXQ0Ald7Mi7Sqr+I/S4NTcn4qVrTlljuikF3bNKT/
-	 w5EBmzzQnJ1x6kbwiF0vkeB+sxT8bQr6NHIMxETHbPe/DLQUFrLpC8f1VeRRR9pALo
-	 gmTRjZMBrdk0/5y80Ozh3rd3KCyh07ibSiSMVzNfGT98TJC2Qidv685cEJzco874Mx
-	 lEkh/FpfFoCIw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6CA44E46C;
-	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 15:00:54 +0300
-Subject: [PATCH v6 5/6] pinctrl: Add Cortina Systems CS7542 pin multiplexer
+	Sun, 29 Nov 2026 12:26:59 +0000
+Received: by mail-oo1-xc33.google.com with SMTP id 006d021491bc7-716c0217635so11409418eaf.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 04:26:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795955216; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BtzSeLUVrklGmAgb1LiEqPT3m64BGavCYGWIypOTd1Uvxk7DSL5H43THu95wwMHgd4
+         1qUGyCqiQEPmBe/6EcgmG/KhCTlcF8xOWL7jvwhhAsHYlSrfg2LFlYOolsJDNI5sPt2N
+         fkNZTSyIGZsDf52M9CxQPvPY8Vsj9eFn7S36XI6qkSDZO4oJiobeN6PZFmhrnktnddce
+         /iIYrexOftBQzGKkPlW6579it59Dz+HggZyhk9KLJ/jik3zpk/A0MyTL5S5pLy963xZk
+         9P1jE22t4ffy3nYx/8rqrx8DDvx4VBkN2Ep7ixN3rp9f+VcVyagXYPK8ONS2GtyBRI+W
+         ii2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+        fh=W7pwh5BdacBfrl5duUvJqrBt7g+VmRFIZqM/GkCJHxI=;
+        b=MAAfIdh+crJ+uPCkr14JXwU1sA1qRASF+RwSkLNI+nJV2yUazgvg0at2r3NI0wiVwO
+         zSy26sH5fK2dOJ2voByffB2GFh7zfL+EOxd5/5lt5GiEXntOkkbxKBzbfEuOdyUAJcHm
+         ctOQDIZZzk8QwFz7M4Y69wLaVGF24DcNov2FUGkwGQEqppZjnttqqpotF1naNzo14z72
+         Zlkh0k7bAmzmjGc3avcRXoVr3HmdY33vr3Qmh8HPp3vjpPJFTx5i7OL1O3vd3bMCUqIt
+         zF4ITuRdHTyMN9GVcjAlpRz75msdup5gWHRmMOA4JJSJRHcJShpWG/R82bqyePYIUh5g
+         YB+Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795955216; x=1796560016; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+        b=E4j3VECi3z4A7TtSfRxE36lQCw4dL6//1KQRJMqXiNckwUikGYu5eKV59TAv6FWpyH
+         DtsD0bDpx8TxTptCJ4WSgM2/H2XAYhq7FsEw3FIo/IZ/vsic6C8o5WYFQF4EQUqi5EAO
+         EYqsRQUKTi6b21HWgzqCayM6VM38m5MY7Sevv0vEGU9uNqlmCnT98W0LdsPZV99Wurdc
+         WcBgbdaYzyS+bJvxbwEdhkHpQlLPMVK+7GRl4k445O+YWiYEvNFTT3DDgRfycWIvVGgN
+         ByvwtDGRDm4dFhSf3747K+nCz+iH3gj9rprhSDbFygGZcJA0YqXdarAwxwaU9AMdjYp9
+         0zeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795955216; x=1796560016;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+        b=spJQ+vASJh7+hXkh2UTq12doL4Ji9ZLBYrxoyRHmVGh0LDjUczpdzL0JET1vIf9ML4
+         vzMlBvROL7nA+047O6ivCixufXusTt838Xcn8ywStyPNL/NMlIrU7zBAKOYoCeM345Ol
+         J4qybZgXicoMeGu04RUcw9ghUw/wSRhOhZx0QyRdx/YuiaYmJVLL5Rj1CXG9HW2Ffjxw
+         /gwxsBAJOijvEEGMMEDyQ/pxq/lcfm9uzSEYjhAmO8rqpdW9I0EInnHfBKiKkl8hqKyO
+         aRBtAc6suk036BgpM9jgQH74+qrERvvoJOk+OyG/lzd5dtciBUfvDwRRI74Za85dNHHJ
+         +1NA==
+X-Forwarded-Encrypted: i=1; AL+hErGLEAJBMvVqAvwg/7zrvGVT+N1JTGFg/3j+tBLk7PEAtuGroYgN1OEpAdUkai9iPYjs4t5GnNvk06jwu8QoukIw@lists.infradead.org
+X-Gm-Message-State: APuU4Z/T8JoRMAHQlU2aeuPaGeNceLVfN42sK8//lL2cKQMFc3fdAe6Y
+	HYlUmkkjCF2pcku7ESHKXcSSa7wA/nV7qFKNZGE5GBZi3JXTa0HiuyrzYOjt3RliHnislyW5BKc
+	egNabyTlRH8rd/Y+vs0BRu0wXxUnsrHQ=
+X-Gm-Gg: AZFdTZd0aveHqhAyhAHDMBR6mig2d6rW9HBKoD1CB+k70T6RuwjZBI4T8W8++ps7vO4
+	xpjxomEbyO1U39QV373zDVBsWbtBZBl19zE9fFFs0Nmi6pmfpWJilNMGokl/vmOcER2jLVKDHzD
+	yreifkb50m1lDOo12wjF9fP7bvUngtr+meCpw/h7G4nLHaBdR2qBzKOn5YT9eOJ0+5USm1tFhLZ
+	b2EqbB07shptxwAVz77jx36owoa2Wq4Zyehzcwu02+yMJkkHqvz045WUGE6/AL99ImLp0udAaq+
+	m7TJeQa6bGNZ/9CSWwqrtCUQ77vFWdTa926ynsfL8rQPajFOOykCHohQke+45IGO8DtZh4z+WWz
+	kBg+WjVcXOBfuC5zZJSZrxFOpICoMU2d9Klw8wFTLYeWiClJMkBox1PKL+RMnOjlXcVo=
+X-Received: by 2002:a05:6820:a001:b0:71a:f98b:3be7 with SMTP id
+ 006d021491bc7-71b3956f157mr18784198eaf.26.1795955215734; Sun, 29 Nov 2026
+ 04:26:55 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 07:26:55 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-cs7542-syscon-v6-5-553dc4c01460@gmail.com>
-References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
-In-Reply-To: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-gpio@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953678; l=8372;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=swKgo2GIeH24alE68CiVQWwTM+uJD9TyCwLGYdF3ylU=;
- b=MRAwCuR67hkjjCDKlPXAZbFmRSdg6acImRn7hssKYJf6WnRx6mt0e0qqVnjeDPhNjn93hLeov
- 0ZZ7YGnjdbZCgNLsQ6vPQc3zD49xxBjcEMG3QurBTZA7bUDwHqGj7PD
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Content-Transfer-Encoding: 7bit
+From: YoungJoon Lee <getfeus@gmail.com>
+Date: Sun, 29 Nov 2026 07:26:55 -0500
+X-Gm-Features: Aa3M54qDkdOYnr1VMd4ydQF6aeALG9XnxJPgTDAHKtQ3-htJEUlrmRBRBteg5sU
+Message-ID: <CA+m4KrBkbTK9CrQXQ5Oci0LoSJ+LisLhnRh8qj5dh=zDkOUSLw@mail.gmail.com>
+Subject: [PATCH v3] cpuidle: psci: Skip Gaokun3 cluster power-down in s2idle
+To: ulfh@kernel.org
+Cc: rafael@kernel.org, daniel.lezcano@linaro.org, christian.loehle@arm.com, 
+	krzk@kernel.org, linux-pm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_042657_978473_A8A28884 
+X-CRM114-Status: GOOD (  12.56  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,279 +114,101 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On a Huawei MateBook E Go (Gaokun3, GK-W7X, firmware 2.18), s2idle
+does not resume successfully when the SC8280XP cluster idle state
+with PSCI suspend parameter 0x4100c344 is used.
 
-Use the global syscon regmap for the five GPIO mux registers. Each
-bit selects GPIO when set and a peripheral signal when clear. Support
-GPIO on all 160 lines and the six UART pins exercised by the OpenWrt
-port. Do not guess mux settings for the other peripherals.
+Match the board compatible and the parsed PSCI idle state parameter.
+Let the default system governor select a state first, then reject
+power-down if it selects the affected state during s2idle. Keep the
+DT state and runtime governor so runtime idle and the RPMh
+next-wakeup lookup retain their configuration.
 
-Use masked regmap updates so independent pins and users of the shared
-block retain their settings. No register changes are made merely by
-probing; only a selected state or a GPIO request changes a pin.
-Register and initialize the controller before enabling its own hogs.
+On the same GK-W7X, a power-button test without an RTC alarm
+resumed in the same boot after about 122 seconds. The cluster idle
+counter advanced from 130 to 1014 across the observation window,
+while its s2idle count stayed at zero. This test kernel also
+contained the separate RPMh KTIME_MAX guard.
 
-AI assistance: Codex prepared this change from the existing OpenWrt port
-and GPL vendor sources.
-
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Link: https://lore.kernel.org/r/CA+m4KrB1p2u_y92phm-xpn3up=kebi1OmiVc3X4CCdFzHT9-5Q@mail.gmail.com
+Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
 ---
- drivers/pinctrl/Kconfig          |  13 +++
- drivers/pinctrl/Makefile         |   1 +
- drivers/pinctrl/pinctrl-cs7542.c | 195 +++++++++++++++++++++++++++++++++++++++
- 3 files changed, 209 insertions(+)
+Changes in v3:
+- Replace the DT node-name check with the parsed PSCI suspend parameter.
+- Check the selected state after the default governor runs.
 
-diff --git a/drivers/pinctrl/Kconfig b/drivers/pinctrl/Kconfig
-index dc7138302..89f247cb2 100644
---- a/drivers/pinctrl/Kconfig
-+++ b/drivers/pinctrl/Kconfig
-@@ -188,6 +188,19 @@ config PINCTRL_BM1880
- 	help
- 	  Pinctrl driver for Bitmain BM1880 SoC.
- 
-+config PINCTRL_CS7542
-+	tristate "Cortina Systems CS7542 pin multiplexer"
-+	depends on OF && HAS_IOMEM
-+	select MFD_SYSCON
-+	select PINMUX
-+	select GENERIC_PINCONF
-+	help
-+	  Select GPIO mode or the supported peripheral signals in the CS7542
-+	  global control block. This driver shares the syscon register map
-+	  with the clock provider and leaves unrelated pins unchanged.
-+	  Electrical pin configuration and other peripheral routes are not
-+	  implemented.
+--- a/drivers/cpuidle/cpuidle-psci-domain.c
++++ b/drivers/cpuidle/cpuidle-psci-domain.c
+@@ -18,6 +18,7 @@
+ #include <linux/psci.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
++#include <linux/suspend.h>
+
+ #include "cpuidle-psci.h"
+ #include "dt_idle_genpd.h"
+@@ -44,6 +45,40 @@
+ 	return 0;
+ }
+
++#define GAOKUN3_CLUSTER_SUSPEND_PARAM	0x4100c344
 +
- config PINCTRL_CY8C95X0
- 	tristate "Cypress CY8C95X0 I2C pinctrl and GPIO driver"
- 	depends on I2C
-diff --git a/drivers/pinctrl/Makefile b/drivers/pinctrl/Makefile
-index ce0825f4f..59541be4d 100644
---- a/drivers/pinctrl/Makefile
-+++ b/drivers/pinctrl/Makefile
-@@ -23,6 +23,7 @@ obj-$(CONFIG_PINCTRL_AW9523)	+= pinctrl-aw9523.o
- obj-$(CONFIG_PINCTRL_AXP209)	+= pinctrl-axp209.o
- obj-$(CONFIG_PINCTRL_BM1880)	+= pinctrl-bm1880.o
- obj-$(CONFIG_PINCTRL_CY8C95X0)	+= pinctrl-cy8c95x0.o
-+obj-$(CONFIG_PINCTRL_CS7542)	+= pinctrl-cs7542.o
- obj-$(CONFIG_PINCTRL_DA850_PUPD) += pinctrl-da850-pupd.o
- obj-$(CONFIG_PINCTRL_DA9062)	+= pinctrl-da9062.o
- obj-$(CONFIG_PINCTRL_DIGICOLOR)	+= pinctrl-digicolor.o
-diff --git a/drivers/pinctrl/pinctrl-cs7542.c b/drivers/pinctrl/pinctrl-cs7542.c
-new file mode 100644
-index 000000000..748682675
---- /dev/null
-+++ b/drivers/pinctrl/pinctrl-cs7542.c
-@@ -0,0 +1,195 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Cortina Systems CS7542 GPIO/peripheral pin multiplexer */
-+
-+#include <linux/bits.h>
-+#include <linux/err.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
-+
-+#include <linux/pinctrl/pinconf-generic.h>
-+#include <linux/pinctrl/pinctrl.h>
-+#include <linux/pinctrl/pinmux.h>
-+
-+#include "pinctrl-utils.h"
-+
-+#define CS7542_GPIO_MUX		0x1c
-+#define CS7542_NUM_PINS		160
-+#define CS7542_UART_FIRST	72
-+#define CS7542_UART_LAST	77
-+
-+enum cs7542_function {
-+	CS7542_FUNCTION_GPIO,
-+	CS7542_FUNCTION_UART,
-+};
-+
-+struct cs7542_pinctrl {
-+	struct regmap *map;
-+	struct pinctrl_desc desc;
-+	struct pinctrl_pin_desc pins[CS7542_NUM_PINS];
-+	const char *groups[CS7542_NUM_PINS];
-+};
-+
-+static const char * const cs7542_functions[] = { "gpio", "uart" };
-+static const char * const cs7542_uart_groups[] = {
-+	"gpio72", "gpio73", "gpio74", "gpio75", "gpio76", "gpio77",
-+};
-+
-+static int cs7542_get_groups_count(struct pinctrl_dev *pctldev)
++static bool gaokun3_cluster_idle_state(const struct genpd_power_state *state)
 +{
-+	return CS7542_NUM_PINS;
++	const u32 *param = state->data;
++
++	return param && *param == GAOKUN3_CLUSTER_SUSPEND_PARAM;
 +}
 +
-+static const char *cs7542_get_group_name(struct pinctrl_dev *pctldev,
-+					 unsigned int group)
++static bool gaokun3_has_cluster_idle_state(const struct generic_pm_domain *pd)
 +{
-+	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
-+
-+	return pctl->groups[group];
-+}
-+
-+static int cs7542_get_group_pins(struct pinctrl_dev *pctldev,
-+				 unsigned int group, const unsigned int **pins,
-+				 unsigned int *num_pins)
-+{
-+	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
-+
-+	*pins = &pctl->pins[group].number;
-+	*num_pins = 1;
-+	return 0;
-+}
-+
-+static const struct pinctrl_ops cs7542_pinctrl_ops = {
-+	.get_groups_count = cs7542_get_groups_count,
-+	.get_group_name = cs7542_get_group_name,
-+	.get_group_pins = cs7542_get_group_pins,
-+	.dt_node_to_map = pinconf_generic_dt_node_to_map_pin,
-+	.dt_free_map = pinctrl_utils_free_map,
-+};
-+
-+static int cs7542_get_functions_count(struct pinctrl_dev *pctldev)
-+{
-+	return ARRAY_SIZE(cs7542_functions);
-+}
-+
-+static const char *cs7542_get_function_name(struct pinctrl_dev *pctldev,
-+					    unsigned int function)
-+{
-+	return cs7542_functions[function];
-+}
-+
-+static int cs7542_get_function_groups(struct pinctrl_dev *pctldev,
-+				      unsigned int function,
-+				      const char * const **groups,
-+				      unsigned int *num_groups)
-+{
-+	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
-+
-+	if (function == CS7542_FUNCTION_GPIO) {
-+		*groups = pctl->groups;
-+		*num_groups = CS7542_NUM_PINS;
-+	} else {
-+		*groups = cs7542_uart_groups;
-+		*num_groups = ARRAY_SIZE(cs7542_uart_groups);
-+	}
-+	return 0;
-+}
-+
-+static int cs7542_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
-+			  unsigned int group)
-+{
-+	struct cs7542_pinctrl *pctl = pinctrl_dev_get_drvdata(pctldev);
-+	unsigned int mask;
-+
-+	if (group >= CS7542_NUM_PINS || function >= ARRAY_SIZE(cs7542_functions))
-+		return -EINVAL;
-+	if (function == CS7542_FUNCTION_UART &&
-+	    (group < CS7542_UART_FIRST || group > CS7542_UART_LAST))
-+		return -EINVAL;
-+
-+	mask = BIT(group % 32);
-+	return regmap_update_bits(pctl->map, CS7542_GPIO_MUX + (group / 32) * 4,
-+				  mask, function == CS7542_FUNCTION_GPIO ? mask : 0);
-+}
-+
-+static int cs7542_gpio_request_enable(struct pinctrl_dev *pctldev,
-+				      struct pinctrl_gpio_range *range,
-+				      unsigned int pin)
-+{
-+	return cs7542_set_mux(pctldev, CS7542_FUNCTION_GPIO, pin);
-+}
-+
-+static bool cs7542_function_is_gpio(struct pinctrl_dev *pctldev,
-+				    unsigned int selector)
-+{
-+	return selector == CS7542_FUNCTION_GPIO;
-+}
-+
-+static const struct pinmux_ops cs7542_pinmux_ops = {
-+	.get_functions_count = cs7542_get_functions_count,
-+	.get_function_name = cs7542_get_function_name,
-+	.get_function_groups = cs7542_get_function_groups,
-+	.function_is_gpio = cs7542_function_is_gpio,
-+	.set_mux = cs7542_set_mux,
-+	.gpio_request_enable = cs7542_gpio_request_enable,
-+	.strict = true,
-+};
-+
-+static int cs7542_pinctrl_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cs7542_pinctrl *pctl;
-+	struct pinctrl_dev *pctldev;
 +	unsigned int i;
-+	int ret;
 +
-+	pctl = devm_kzalloc(dev, sizeof(*pctl), GFP_KERNEL);
-+	if (!pctl)
-+		return -ENOMEM;
++	for (i = 0; i < pd->state_count; i++)
++		if (gaokun3_cluster_idle_state(&pd->states[i]))
++			return true;
 +
-+	pctl->map = syscon_node_to_regmap(dev->of_node->parent);
-+	if (IS_ERR(pctl->map))
-+		return dev_err_probe(dev, PTR_ERR(pctl->map), "cannot get global regmap\n");
-+
-+	for (i = 0; i < CS7542_NUM_PINS; i++) {
-+		pctl->groups[i] = devm_kasprintf(dev, GFP_KERNEL, "gpio%u", i);
-+		if (!pctl->groups[i])
-+			return -ENOMEM;
-+		pctl->pins[i].number = i;
-+		pctl->pins[i].name = pctl->groups[i];
-+	}
-+
-+	pctl->desc.name = dev_name(dev);
-+	pctl->desc.owner = THIS_MODULE;
-+	pctl->desc.pins = pctl->pins;
-+	pctl->desc.npins = CS7542_NUM_PINS;
-+	pctl->desc.pctlops = &cs7542_pinctrl_ops;
-+	pctl->desc.pmxops = &cs7542_pinmux_ops;
-+
-+	ret = devm_pinctrl_register_and_init(dev, &pctl->desc, pctl, &pctldev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "cannot register pin controller\n");
-+
-+	return pinctrl_enable(pctldev);
++	return false;
 +}
 +
-+static const struct of_device_id cs7542_pinctrl_match[] = {
-+	{ .compatible = "cortina,cs7542-pinctrl" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cs7542_pinctrl_match);
++static bool gaokun3_cluster_system_power_down_ok(struct dev_pm_domain *pd)
++{
++	struct generic_pm_domain *genpd = pd_to_genpd(pd);
 +
-+static struct platform_driver cs7542_pinctrl_driver = {
-+	.probe = cs7542_pinctrl_probe,
-+	.driver = {
-+		.name = "cs7542-pinctrl",
-+		.of_match_table = cs7542_pinctrl_match,
-+	},
-+};
-+module_platform_driver(cs7542_pinctrl_driver);
++	if (!pm_domain_cpu_gov.system_power_down_ok(pd))
++		return false;
 +
-+MODULE_DESCRIPTION("Cortina Systems CS7542 pin multiplexer");
-+MODULE_LICENSE("GPL");
++	/* The firmware fails to resume from this state during s2idle. */
++	return pm_suspend_target_state != PM_SUSPEND_TO_IDLE ||
++	       !gaokun3_cluster_idle_state(&genpd->states[genpd->state_idx]);
++}
++
++static struct dev_power_governor gaokun3_cluster_gov;
++
+ static int psci_pd_init(struct device_node *np, bool use_osi)
+ {
+ 	struct generic_pm_domain *pd;
+@@ -76,6 +111,13 @@
 
--- 
-2.53.0
+ 	/* Use governor for CPU PM domains if it has some states to manage. */
+ 	pd_gov = pd->states ? &pm_domain_cpu_gov : NULL;
++	if (pd_gov && use_osi && of_machine_is_compatible("huawei,gaokun3") &&
++	    gaokun3_has_cluster_idle_state(pd)) {
++		gaokun3_cluster_gov = pm_domain_cpu_gov;
++		gaokun3_cluster_gov.system_power_down_ok =
++			gaokun3_cluster_system_power_down_ok;
++		pd_gov = &gaokun3_cluster_gov;
++	}
 
-
+ 	ret = pm_genpd_init(pd, pd_gov, use_osi);
+ 	if (ret)
 
