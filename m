@@ -2,90 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 907F5606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 11:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF7F606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 12:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tkiu43Z7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLL4MKGu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Ub0Mdz3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaKMN0O1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WAUYxhv0vB83YDZ8HT1pI2OUJIE6FerF+7V/RjNBtHU=; b=tkiu43Z736ArD7zhyW9zHjMMZ3
-	6W4jem30ktTEQ7PLa5aW5TY33chfFtpXDMnswQpQPM6vZlT+QIWPdAR7UF3iVmU4Cd60F70ta0Krn
-	fYB27ijQFzpEI90C8d9buW9T81vWmgi9C0NmOdB1GAY/+UenDnxb+V1U67eXsIFuyrCnDkVResb39
-	53d/RVe7fh2GLC/2cVhIppa6KZzGyYNDN3u4fVZSaqt/csbklbYDyAnp4FAwD0JdMhKNAKdJAU/Q6
-	RD2/XYL/n+Gj9OHHpvV3hbzKMWNBz1LP2x8tipUg6DkmHSJTvsqeByI4IGY40plzVUEbg16uZSJ+3
-	Zw3KM2Ng==;
+	bh=9jjys1NwSJjbk8KnYHOCkvlegt17jtVNL7dVvrptlBU=; b=0Ub0Mdz3nxULxBDnoluE5C/L1V
+	tbh8NZwYJn5ONArEssY6LtzSxegmChgIdb8gJxrRD8wkPgF0qgDQc/QXX5nZs7Zz3ZSqcFwm/QQM1
+	oYWgLT1uClm6ppvhFe/TUxnLD7XqG8vWzeOPDw/z5Sv7g0E5Z7uki2CwfTsnu56O5Cxrv2h6BvHKK
+	IxuT49/AQXlA1fRM32JTHbz8/tPgPk7inXYZdutBgaYBSgHopHlaeqNt9blhulnrgiaIlZiYmh39G
+	SqbR1WN5c4Cz+1dDuv0COp9wjs/B82u24uf1lJTmWTigaYrT9n4Cjg/qRn8805Gu6NNPGs/S3Ka74
+	p3A+35Kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdSE-00000001vMi-4C4g;
-	Sun, 29 Nov 2026 11:52:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXdb7-00000001vcj-0VYy;
+	Sun, 29 Nov 2026 12:01:37 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXdSD-00000001vMc-3X3w
+	id 1xXdaz-00000001vas-0pwf
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 11:52:25 +0000
+	Sun, 29 Nov 2026 12:01:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0BCF3605EC;
-	Sun, 29 Nov 2026 11:52:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B283A1F00896;
-	Sun, 29 Nov 2026 11:52:24 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F033443BBA;
+	Sun, 29 Nov 2026 12:01:28 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795953688;
+	b=El8ksuYRBN0nnmwMeUfa+bDV65sdMtbimlS+9SUvEezzbjwhnmAHtqpyGLIP2/H2Z2N7
+	 KexeiBlCVcA0vVw9lKmuAkD39LUg0VEDcaFREJk1QrDsZH0stYH+HSXDy/7VOjur4MxqL
+	 JEj5K9K71+EvXO7E4owI6VtW328Q8xHn6Mz9qEF+TwF67LLqBLeRwg3Ql3KDhQC/ftPOg
+	 0cCYJIsBJWGwIpPDIuS0qyXcLIFH1OevCKN3GK/Fkg0EIEoYcokNsxUQ5Ihc7LquIXyxp
+	 QThYt/UhmrPzeWYMWNsNpiAVt38eKd2MxkcXp1BKIAhI4VznpE3cil3XtW9YTH7dJyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795953688;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9jjys1NwSJjbk8KnYHOCkvlegt17jtVNL7dVvrptlBU=;
+	b=FTtLho82dAxXc3ZpeUGT9dq3OCP6eh+gJVmIiLffu4UOstVVPpGChEGS77yqvUBe5wam
+	 M3oPB5DQmIbpwC/2CVwri4UZakoGPRq3s/FRgHgDRW0MR5b3n/4QFdiVQpz+XpOkGHuoo
+	 e5OaEbp0zh0XKpqlaXiBeDlIAHa7IQf9k5IRaG6WKIh1llXVc37MLIkEhiWsM9NW9C6wt
+	 /4kBIJAjlY2K4gU5znxbns3fGMMykOxNyeGvmZTFFhYxXGyeozARin4twmaqYeGvkt+Gn
+	 AQ2Lr+Aibbil/Fz1J9TR9DKJRDg7T1x/+CrwpA1YeR0x1wboew80GbQ20YkfFQDQ/TA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 04CE51F0089A;
+	Sun, 29 Nov 2026 12:01:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953144;
-	bh=WAUYxhv0vB83YDZ8HT1pI2OUJIE6FerF+7V/RjNBtHU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DLL4MKGu84N6q/qF0nc6sS+qmoh7aHcdyI14vg935LqLcYsYi0JxDMr5VNC23kAxO
-	 udg0wXuh57o0wEudrBUTk8mFMOMc6CaxELYa9nk4oAZVDERlIIp2dZqsAlZ+H2BiEG
-	 OxEhiZUTd7bPHQg6paqrp7R7A3cOETiQnHEAS/1VPRdoMKsrSO3YFrlAOsbsv2t1pj
-	 248LiMhO/B1lPIvBff9aeRz1iy1W4/f5H552xresDCQUhZ/Pp4WBFm5KzpmYbwXWfN
-	 w9aL6zEAqRAxy3bFHAV9mURl1l95awx0DkFMIo0STlXsA9Il/29eKSYv5b+xCRRj8H
-	 P4EI+4zZ8JpRQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xXdSA-00000004d4S-0ttU;
-	Sun, 29 Nov 2026 11:52:22 +0000
-Date: Sun, 29 Nov 2026 11:52:21 +0000
-Message-ID: <86mrqryhvu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	shuah@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3 1/4] KVM: arm64: nv: Locate the VNCR page in the host page from its PA
-In-Reply-To: <20261128011447.3588988-2-justin.he@arm.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-2-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1795953688;
+	bh=9jjys1NwSJjbk8KnYHOCkvlegt17jtVNL7dVvrptlBU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AaKMN0O1q4S/BLWZxdm8lnPu0hDlIgYxtHE5VxfLoIfhELqOopNcPE/tTs9xE/EFa
+	 WENRV32mMuWVTeItOBPu4VEbpAOoyGSFGEjo/cYcBCfx31jqUoHa4DX0Dqcjjxueea
+	 SIs9UlEFOvqR/h0+QS3dcSyOAjrRHyjNWCXsTLtx4vmx2wXJQcx0QsRt/XojSXZznM
+	 Kwl8Vj/+g6LhfWdBA5MbdB6IedQ5IPzMi6sqpyORJZFK5gSMBABjEy1XjvSoGYpSdB
+	 q/vktPx2Nlm/zlrATySByQIIhs96dFnvGEnVqawVrQzdYuWeOOcEan+/9dckdTSxiN
+	 HwKpRtebFpKtQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 828BA4E464;
+	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 15:00:52 +0300
+Subject: [PATCH v6 3/6] clk: Add Cortina Systems CS7542 clocks
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-cs7542-syscon-v6-3-553dc4c01460@gmail.com>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+In-Reply-To: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953678; l=6562;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=zO7JbACrM9uYJ7gzn3nVwA9o6Uh0BovScf7z3en9G34=;
+ b=KIuhwgOZRrDQ0fT2emWT2mkWM6ZFzHZC+kQBboBK/MynkL6roTV7GXI1VofDe8Xy0hI3PSGRk
+ LZrs1iWNg/mDrlFtp7bl8YGIA/S4u2XXulLHgHvWohB/BAApKWB/mqB
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,134 +111,231 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 01:14:44 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> VNCR_EL2 only needs to be 4K aligned. On a host with 16K or 64K pages,
-> kvm_translate_vncr() records the host page that contains the guest
-> hypervisor's VNCR page, and that host page is mapped at the VNCR fixmap.
-> __compute_hcr() then takes the offset of the VNCR page in the host page
-> from bits [PAGE_SHIFT-1:12] of the guest's VNCR_EL2, which is a VA.
-> 
-> If the guest hypervisor uses a stage-1 granule smaller than the host
-> page, these bits of the VA and of the PA can differ. The nested context
-> then accesses another 4K page of the guest instead of the VNCR page.
->
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-That's a pretty dubious setup, given that a guest hypervisor cannot
-use a S2 that is smaller than the host page size, and therefore would
-have to use a S1 size different from its S2. Possible, but unlikely.
+Register the APB, CPU and AXI clocks from the boot strap and the three
+PCIe gates through one provider on the global syscon. Timers require
+the APB rate before platform device registration.
 
-> Take the offset from the PA that the walk returns, and keep it in
-> vt->hpa. Use it only while the VNCR page is mapped. Otherwise the
-> fixmap is clear, the access faults and KVM translates VNCR_EL2 again,
-> so the offset does not matter.
-> 
-> Tested on a Neoverse-N2 host running 16K and 64K page kernels, with the
-> selftest added later in this series. The test maps the VNCR page at a VA
-> whose bits [15:12] differ from those of its PA. With the offset taken
-> from the VA, the nested context reads 0 instead of the value in the VNCR
-> page. With this patch, it reads the expected value.
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ drivers/clk/Kconfig      |   9 +++
+ drivers/clk/Makefile     |   1 +
+ drivers/clk/clk-cs7542.c | 161 +++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 171 insertions(+)
 
-That's for the test commit message, not this.
-
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-232440@kernel.org/
-> Fixes: 73e1b621b25d ("KVM: arm64: nv: Program host's VNCR_EL2 to the fixmap address")
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/include/asm/kvm_nested.h | 1 +
->  arch/arm64/kvm/hyp/vhe/switch.c     | 9 +++++++--
->  arch/arm64/kvm/nested.c             | 8 +++++++-
->  3 files changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-> index 0f899addafa8..bc54a4b2e863 100644
-> --- a/arch/arm64/include/asm/kvm_nested.h
-> +++ b/arch/arm64/include/asm/kvm_nested.h
-> @@ -432,6 +432,7 @@ int __kvm_find_s1_desc_level(struct kvm_vcpu *vcpu, u64 va, u64 ipa,
->  /* VNCR management */
->  int kvm_vcpu_allocate_vncr_tlb(struct kvm_vcpu *vcpu);
->  int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu);
-> +unsigned long kvm_vncr_page_offset(struct kvm_vcpu *vcpu);
->  void kvm_handle_s1e2_tlbi(struct kvm_vcpu *vcpu, u32 inst, u64 val);
->  
->  u16 get_asid_by_regime(struct kvm_vcpu *vcpu, enum trans_regime regime);
-> diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-> index 3f2390a13173..0d15beea418c 100644
-> --- a/arch/arm64/kvm/hyp/vhe/switch.c
-> +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-> @@ -94,8 +94,13 @@ static u64 __compute_hcr(struct kvm_vcpu *vcpu)
->  		if (guest_hcr & HCR_EL2_NV) {
->  			u64 va = __fix_to_virt(vncr_fixmap(smp_processor_id()));
->  
-> -			/* Inherit the low bits from the actual register */
-> -			va |= __vcpu_sys_reg(vcpu, VNCR_EL2) & GENMASK(PAGE_SHIFT - 1, 0);
-> +			/*
-> +			 * The fixmap maps the host page that contains the VNCR
-> +			 * page. Locate the VNCR page in it from its PA: with a
-> +			 * smaller guest granule, the VA may have another offset.
-> +			 */
-> +			if (host_data_test_flag(L1_VNCR_MAPPED))
-> +				va |= kvm_vncr_page_offset(vcpu);
-
-This is a bit gross. If nothing is mapped in the fixmap, then the page
-offset doesn't matter, does it? The comment is also pretty confusing.
-It should read something like:
-
-	/*
-	 * Inherit the offset in the fixmap page from the PA bits
-	 * obtained after translating the guest's VA.
-	 */
-	 va |= offset_in_page(vcpu->arch.vncr_tlb->hpa);
-
->  			write_sysreg_s(va, SYS_VNCR_EL2);
->  
->  			/* Force NV2 in case the guest is forgetful... */
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..08582fbc09d5 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1643,7 +1643,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  		}
->  
->  		vt->gva = va;
-> -		vt->hpa = pfn << PAGE_SHIFT;
-> +		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
-
-You should also make sure that when this is fed to set_fixmap(), the
-sub-page bits are cleared. Yes, it currently does the right thing, but
-I don't want to rely on this.
-
->  		vt->hpa_writable = writable;
->  		vt->valid = true;
->  		atomic_set(&vt->cpu, -1);
-> @@ -1683,6 +1683,12 @@ static void handle_vncr_perm(struct kvm_vcpu *vcpu)
->  	kvm_inject_nested_sync(vcpu, esr);
->  }
->  
-> +/* Offset of the VNCR page in the host page mapped at the VNCR fixmap */
-> +unsigned long kvm_vncr_page_offset(struct kvm_vcpu *vcpu)
-> +{
-> +	return offset_in_page(vcpu->arch.vncr_tlb->hpa);
-> +}
-
-And this helper can go.
-
-Thanks,
-
-	M.
+diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+index 37a8e35d4..acf16b40c 100644
+--- a/drivers/clk/Kconfig
++++ b/drivers/clk/Kconfig
+@@ -58,6 +58,15 @@ config LMK04832
+ 	  Say yes here to build support for Texas Instruments' LMK04832 Ultra
+ 	  Low-Noise JESD204B Compliant Clock Jitter Cleaner With Dual Loop PLLs
+ 
++config COMMON_CLK_CS7542
++	bool "Cortina Systems CS7542 clocks"
++	depends on OF && HAS_IOMEM
++	select MFD_SYSCON
++	help
++	  Read the boot straps to provide the APB, CPU and AXI clocks.
++	  Also provide the three PCIe clock gates. The APB clock is needed
++	  by the timers before platform devices probe.
++
+ config COMMON_CLK_APPLE_NCO
+ 	tristate "Clock driver for Apple SoC NCOs"
+ 	depends on ARCH_APPLE || COMPILE_TEST
+diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+index 52d138d4f..16b1168c8 100644
+--- a/drivers/clk/Makefile
++++ b/drivers/clk/Makefile
+@@ -63,6 +63,7 @@ obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
+ obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
+ obj-$(CONFIG_COMMON_CLK_BM1880)		+= clk-bm1880.o
+ obj-$(CONFIG_COMMON_CLK_CDCE706)	+= clk-cdce706.o
++obj-$(CONFIG_COMMON_CLK_CS7542)		+= clk-cs7542.o
+ obj-$(CONFIG_COMMON_CLK_CDCE925)	+= clk-cdce925.o
+ obj-$(CONFIG_ARCH_CLPS711X)		+= clk-clps711x.o
+ obj-$(CONFIG_COMMON_CLK_CS2000_CP)	+= clk-cs2000-cp.o
+diff --git a/drivers/clk/clk-cs7542.c b/drivers/clk/clk-cs7542.c
+new file mode 100644
+index 000000000..643bfaf84
+--- /dev/null
++++ b/drivers/clk/clk-cs7542.c
+@@ -0,0 +1,161 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Cortina Systems CS7542 global clocks. */
++
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/err.h>
++#include <linux/init.h>
++#include <linux/mfd/syscon.h>
++#include <linux/of.h>
++#include <linux/printk.h>
++#include <linux/regmap.h>
++#include <linux/slab.h>
++
++#include <dt-bindings/clock/cortina,cs7542-clock.h>
++
++#define CS7542_GLOBAL_STRAP	0x0c
++#define CS7542_STRAP_SPEED	GENMASK(3, 1)
++#define CS7542_NUM_FIXED_CLKS	3
++#define CS7542_NUM_CLKS		6
++
++/* Rates from the GPL vendor kernel's get_platform_clk(). */
++static const unsigned long cs7542_rates[][CS7542_NUM_FIXED_CLKS] = {
++	/* APB, CPU, AXI */
++	{ 100000000, 400000000, 133333333 },
++	{ 100000000, 600000000, 150000000 },
++	{ 100000000, 700000000, 140000000 },
++	{ 100000000, 800000000, 160000000 },
++	{ 100000000, 900000000, 150000000 },
++	{ 150000000, 750000000, 150000000 },
++	{ 170000000, 850000000, 141666667 },
++};
++
++static const char * const cs7542_clock_names[] = {
++	[CS7542_CLK_APB] = "cs7542-apb",
++	[CS7542_CLK_CPU] = "cs7542-cpu",
++	[CS7542_CLK_AXI] = "cs7542-axi",
++	[CS7542_CLK_PCIE0] = "cs7542-pcie0",
++	[CS7542_CLK_PCIE1] = "cs7542-pcie1",
++	[CS7542_CLK_PCIE2] = "cs7542-pcie2",
++};
++
++#define CS7542_PORTS	3
++#define GLOBAL_CONFIG	0x10
++
++struct cs7542_gate {
++	struct clk_hw hw;
++	struct regmap *map;
++	u32 mask;
++};
++
++struct cs7542_clocks {
++	struct cs7542_gate gates[CS7542_PORTS];
++	struct clk_hw_onecell_data *clks;
++};
++
++static int cs7542_gate_prepare(struct clk_hw *hw)
++{
++	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
++
++	return regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, gate->mask);
++}
++
++static void cs7542_gate_unprepare(struct clk_hw *hw)
++{
++	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
++
++	regmap_update_bits(gate->map, GLOBAL_CONFIG, gate->mask, 0);
++}
++
++static int cs7542_gate_is_prepared(struct clk_hw *hw)
++{
++	struct cs7542_gate *gate = container_of(hw, struct cs7542_gate, hw);
++
++	return regmap_test_bits(gate->map, GLOBAL_CONFIG, gate->mask) > 0;
++}
++
++static const struct clk_ops cs7542_gate_ops = {
++	.prepare = cs7542_gate_prepare,
++	.unprepare = cs7542_gate_unprepare,
++	.is_prepared = cs7542_gate_is_prepared,
++};
++
++static void __init cs7542_clk_init(struct device_node *np)
++{
++	struct cs7542_clocks *ctl;
++	struct regmap *map;
++	unsigned int strap, speed;
++	int i, j, ret;
++
++	map = syscon_node_to_regmap(np);
++	if (IS_ERR(map)) {
++		pr_err("%pOF: cannot get global regmap: %ld\n", np, PTR_ERR(map));
++		return;
++	}
++
++	ret = regmap_read(map, CS7542_GLOBAL_STRAP, &strap);
++	if (ret) {
++		pr_err("%pOF: cannot read clock strap: %d\n", np, ret);
++		return;
++	}
++
++	speed = FIELD_GET(CS7542_STRAP_SPEED, strap);
++	if (speed >= ARRAY_SIZE(cs7542_rates)) {
++		pr_err("%pOF: unsupported clock strap %u\n", np, speed);
++		return;
++	}
++
++	ctl = kzalloc(sizeof(*ctl), GFP_KERNEL);
++	if (!ctl)
++		return;
++	ctl->clks = kzalloc_flex(*ctl->clks, hws, CS7542_NUM_CLKS);
++	if (!ctl->clks) {
++		kfree(ctl);
++		return;
++	}
++	ctl->clks->num = CS7542_NUM_CLKS;
++
++	for (i = 0; i < CS7542_NUM_FIXED_CLKS; i++) {
++		ctl->clks->hws[i] = clk_hw_register_fixed_rate(NULL,
++							       cs7542_clock_names[i], NULL,
++							       0, cs7542_rates[speed][i]);
++		if (IS_ERR(ctl->clks->hws[i])) {
++			ret = PTR_ERR(ctl->clks->hws[i]);
++			goto err_unregister_fixed;
++		}
++	}
++
++	for (j = 0; j < CS7542_PORTS; j++) {
++		struct cs7542_gate *gate = &ctl->gates[j];
++		struct clk_init_data init = {
++			.name = cs7542_clock_names[CS7542_CLK_PCIE0 + j],
++			.ops = &cs7542_gate_ops,
++		};
++
++		/* Gate-only controls: no source frequency is assumed. */
++		gate->map = map;
++		gate->mask = BIT(10 + 2 * j);
++		gate->hw.init = &init;
++		ret = clk_hw_register(NULL, &gate->hw);
++		if (ret)
++			goto err_unregister_gates;
++		ctl->clks->hws[CS7542_CLK_PCIE0 + j] = &gate->hw;
++	}
++
++	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, ctl->clks);
++	if (!ret)
++		return;
++
++err_unregister_gates:
++	while (j--)
++		clk_hw_unregister(&ctl->gates[j].hw);
++err_unregister_fixed:
++	while (i--)
++		clk_hw_unregister_fixed_rate(ctl->clks->hws[i]);
++	kfree(ctl->clks);
++	kfree(ctl);
++	pr_err("%pOF: cannot register clocks: %d\n", np, ret);
++}
++
++/* Timers need APB before platform devices, but the pinctrl child must probe. */
++CLK_OF_DECLARE_DRIVER(cs7542_clk, "cortina,cs7542-syscon", cs7542_clk_init);
 
 -- 
-Without deviation from the norm, progress is not possible.
+2.53.0
+
+
 
