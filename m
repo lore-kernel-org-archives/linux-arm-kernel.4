@@ -2,79 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7949606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 13:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C8E606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 13:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mH8s2JBn;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NhufuWWJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tGqwLOGu;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YEHxdF5B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jByQMGmXjCJYMLyL62RDDglVrMPciymS1ZmsLA8K84c=; b=mH8s2JBnUUx1FOHpxGcOOle5mL
-	mU7Idjn+5IxbzKHwyvkJoEMyeH6NFURleoT0rep0LE3ZX+cDoUJ1yQqMmeyONKclsfs56w+oHIm9i
-	b9ETAA4fLTmGRv06gtNRCcc4QDmPt16c/Mbnb3pB89Nc6/V2MgG/Ry2zStHV4tv08rWHB7SFmur/l
-	B2/idIzMheciUoLX8392bP88WsBiWZQr2pkAm0kH9UHoBzytIVyE8fnexT5vwUXYsuRw8QF7/5qW7
-	6BgzbbcE4q1bvzgGF+bySEfmtQZtEm0xH8Z07aDXrYhE5NbpLbyTvktEwpxqXr/PYgFl1jJ/TJbHO
-	HpDFSNcQ==;
+	bh=7nDVn7QQ8uvutQsgHNuEiUX26YpZBUimElrNs0LDOmk=; b=tGqwLOGuKojwZHufDPoSulMlXk
+	cOAeP9cK5sXD17nTyhNIkaa2OvggLjW770NrgQpUCeZNDsiiM7JQSdy4R3qqDRL43X3t6/c/v6QJJ
+	q5IpYl2sGY2OzETsb2BrgW9GnRka92Xdnj/NVynePZaJ9mMWbMWZhWGxzQPYNzo9pU7454g6yNeJx
+	TTiE/nYVwGgcaW9oBXUzp8pBZKPSXetpwmFE3Qljbum0T01HFiCBw5sDZ271ypZX3KO0p4VsI4aU/
+	xWfQoe4GwlmVvqNdqsEKrIZRpYJA0lhJIcU7DvvUTBprw+oAYPlclrqiyJKIcLMDjHb/7BKBq9hgc
+	PeWUQyIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfD9-000000024J0-1UVM;
-	Sun, 29 Nov 2026 13:44:59 +0000
-Received: from out162-62-57-137.mail.qq.com ([162.62.57.137])
+	id 1xXfPp-000000025gw-0CNt;
+	Sun, 29 Nov 2026 13:58:05 +0000
+Received: from mail-qk1-x748.google.com ([2607:f8b0:4864:20::748])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXfCY-000000024Ad-3euq
+	id 1xXfPk-000000025fS-3yEz
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 13:44:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795959858; bh=jByQMGmXjCJYMLyL62RDDglVrMPciymS1ZmsLA8K84c=;
-	h=From:To:Cc:Subject:Date;
-	b=NhufuWWJq005tinY5KFrTaceWTRrwhsuF2VUW0tXe8V58x8dQoQDL7yr90q2gugXV
-	 TiSEwbSye6ojZ421J+Iuit5r+tKCUDdCEbZz92WPaKUdDK3U8r4uw6rv2YAxjtUWoc
-	 5qi/uCRX8F492Fz38WCIWWEWjl1ZzcMThIdu/HJ0=
-Received: from ws006419.mbzu.ae ([5.195.0.150])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id B0F30A8A; Sun, 29 Nov 2026 21:44:15 +0800
-X-QQ-mid: xmsmtpt1795959855tgfq13r3h
-Message-ID: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
-X-QQ-XMAILINFO: Nx5J06Esz7r7Bx6+tgYqiKWB5WwjN4vfZ6fuFkxLLtQy5iRbSOuWxGFyR/TsQ/
-	 AyPXtRdoya9f8ekHNyhDdTG6MpTGwTHECtMI9fVRFX9q8KgEn+dDeWiWWb1bx1Z1/9Xfh4d+YtPM
-	 aAgU9PKiUodWSv4yHokZJi2kJOUA/Z0pgKxBrPYcf0S+tI/Lc9WC0Zxn3ttP8PHHf2mSTRBdr52E
-	 DeGqYQ+cGsOfTc24Acano4ZaBZRd6DdZmjgW0dKRV900aNsgiXrsc9BJB/7z+RFvaJAUrx/GvKe7
-	 epe/a50Yn2OsbOpHIGL2+KF0KItecM0HmX6r8ItfzltyKVMpkr8a2t1xuT7STLTRXZxLoUhPu/GQ
-	 3IoCht6XwiD1nbPftvCaCNAKBmef7bb3K2qAWmzC3t1kg5UdvtHGB+/R4vcgWz4cILj9zT+82OkQ
-	 LzWFao8ssrD344Z7+GTYcIeJl/ZRnmzuffzaCHMZIfjrzJApVfdD5iBcOsyhr7WKu+snhY5x9qwl
-	 Qkq0j/iWIRgf9gcDth2e9OzScyO6QUNFcBUb3/Hi6JXEjha6SLtlLFPYbKwvim/kwz79l6+dBo3M
-	 aYsXONM1NbG+M9tWvAzpBfIJz1q10tZvYDyWSommshqOAbqX/8YY52+tAAM2MVu8cyxCk9T7MDdG
-	 KBeq/oen3f9QHXxosVksgErK4d+LyIcuBq9cARYsfTe99/vyeMBl4BhedQwbgt9CPb6yIsIL4/gU
-	 /IqMM5Jr1TImFXZ0hTcuZkFR/brVoeDEdnwnf/dWvRMfju89YVHuJBjeUg+A0UvHSH135pMgE68H
-	 QdHe3O8eWuwRXnVbb9Thtr05wDisQ1E0uOEBl5tPRlc2jPazCovJhApizGMfpVPgieqCysdL4qXJ
-	 75bY+d6OWHM9tJHs0Y8ZjlzXup1jut+TNkhBXLIFelvz43REJo91j5rz4K1qFIsgI++Hsin8Bjkm
-	 zZ9Odi6obHUe/9/VJldepoiu6q40Rfdgto3lllaIpCZ8Q7SOvkEnxyzYeEznxmaHgGE9MZsviwvI
-	 wznqTPi+sMCw2dGRWB/AnLJ6THSU6Ssws0Vb7tzIt7cRUt519lXJah6LWlGX2uRAg1aCZsJQ==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Jiawen Liu <1298662399@qq.com>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] memory: stm32-omm: fail probe if runtime PM setup fails
-Date: Sun, 29 Nov 2026 17:44:14 +0400
-X-OQ-MSGID: <20261129134414.1554161-1-1298662399@qq.com>
-X-Mailer: git-send-email 2.34.1
+	Sun, 29 Nov 2026 13:58:03 +0000
+Received: by mail-qk1-x748.google.com with SMTP id af79cd13be357-948d83322f6so899488685a.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 05:57:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795960678; x=1796565478; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7nDVn7QQ8uvutQsgHNuEiUX26YpZBUimElrNs0LDOmk=;
+        b=YEHxdF5BGiTL1jPTh5+jeRhQLH3eypWfDJXBaWHk3AY3B5w0nfRn1qOmQUjQshxhZZ
+         v5QUlWFg8c6IhHSz11N7z9bEsOL0kXc3cIbNRnq9YLDRPNQyOpTRyqIeQxsNDEteKzT9
+         Za6zXsa16xSEDohT6ZefVC43pByMocX5lVnXdKD3vy2Pkd1cwq9nXj1huA0sMBxAkei8
+         8x6DU8LDdzpMPmJOL2lNGsVqLGf7WyFyiqnOopviwDd4ZkMCgumMJly6yOoh/3oJqWG0
+         VKMXP0YhfMhASNGMmn1CcLSI4s3HUYoyqpxhDjOCF9xFiQh27FKC+gLZw73yu43H98lj
+         PEEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795960678; x=1796565478;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7nDVn7QQ8uvutQsgHNuEiUX26YpZBUimElrNs0LDOmk=;
+        b=jXRRkkvK4ghvHsz2jugSaG5SNQFADT70CPA2P6bmHAEn4rjr19J/ovClnTVqaPEUAA
+         TQ+Ldw1nfbDr7jpOGnzAvDjVSVjppYyMQzvLajyqWYHC2H6HMCK9Hzu/x24euTNWTEaD
+         JPmi8UwH1345iJRK8vobfwcUJyXeFBgL7cQ9lFm+1ZDgyPO7B7yCDafU0AiC16OJ6daZ
+         1gKaHPoA/4DumdFRRNnFrYTx8CIXw71v0ORsGmpi6mkBzE0JWKI4niTTE56qPpUFDyKu
+         JWpdIwJCO2bOL5pzJiJ7a86Bdvbol59ZI1f5RdWpdlEnkR0yaLSgwjlwa4m8HJdZS+Vj
+         rIZw==
+X-Forwarded-Encrypted: i=1; AL+hErHR3wSPll4ZcwkZ108VKZfqAsKUZDuUMwOjHEJeFKirP5GCqVVge9Cafth1vdwPEJI9cifNc05w41Ev+9RMnsph@lists.infradead.org
+X-Gm-Message-State: APuU4Z+zCVChv7YF8Y3H8WLqdW2bWpAeZ9elZ28lU0VWVMzzCrMRY0nx
+	nheyzSOnrOQBOPtQ66PJS8K4+Ddl6mnd17v6djo+z8zUtjbt4Q8O9VN9onEViCEgtNV4WjJdnCR
+	bOgT4kygYww==
+X-Received: from qknre6.prod.google.com ([2002:a05:620a:8e06:b0:93f:18ba:bf7a])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:838a:b0:949:7497:7c22
+ with SMTP id af79cd13be357-949bab72ed0mr5110351985a.80.1795960678155; Sun, 29
+ Nov 2026 05:57:58 -0800 (PST)
+Date: Sun, 29 Nov 2026 08:57:56 -0500
+In-Reply-To: <179549408701.90856.922626687148@iav.lv>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261123-b4-phylib-mac-pm-irq-v3-v8-4-e9f706e79614@iav.lv>
+ <179548270110.3135.13757603939004535921@kernel.org> <179549408701.90856.922626687148@iav.lv>
+Message-ID: <willemb.1480725d820b1@google.com>
+Subject: Re: [PATCH net v8 4/5] net: phy: run a postponed PHY interrupt
+ handler directly on resume
+From: willemb@google.com
+To: Igor Velkov <iav@iav.lv>, netdev-bot+sashiko@kernel.org
+Cc: iav@iav.lv, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com, 
+	lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com, 
+	niklas.soderlund@ragnatech.se, paul@pbarker.dev, 
+	florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com, 
+	shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, netdev@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_054423_447251_9B70649B 
-X-CRM114-Status: GOOD (  11.00  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261129_055801_019817_0D2996C8 
+X-CRM114-Status: GOOD (  11.28  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,44 +98,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-stm32_omm_probe() ignored a failure from devm_pm_runtime_enable(). The
-helper rolls runtime PM back when action registration fails, but probe
-could continue and later require runtime resume while runtime PM was
-disabled.
+Igor Velkov wrote:
+> > Can phydev->interrupts reliably tell us that the PHY still has its
+> > interrupt requested at this point?
 
-Propagate the setup error before configuring the OMM or populating its
-children.
+> > Is this read of phydev->interrupts really serialized against the write  
+> in
+> > phy_free_interrupt()?
 
-Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
----
- drivers/memory/stm32_omm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> Agreed on both: some resume callbacks set the bit again, and it shares
+> a bitfield word. I will gate the rerun on a separate bool that only
+> phy_request_interrupt() and phy_free_interrupt() write under
+> irq_pm_lock, in the next version or in a follow-up, and update both
+> irq_pm_lock comments with it.
 
-diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-index e5d646e0a13cf..2d0c8fe7625be 100644
---- a/drivers/memory/stm32_omm.c
-+++ b/drivers/memory/stm32_omm.c
-@@ -337,7 +337,9 @@ static int stm32_omm_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, omm);
- 
--	devm_pm_runtime_enable(dev);
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable runtime PM\n");
- 
- 	/* check if OMM's resource access is granted */
- 	ret = stm32_omm_check_access(dev->of_node);
--- 
-2.34.1
+Please go ahead and post v9 incorporating the phy_free_interrupt() matching  
+fix and the separate bool under irq_pm_lock.
 
+--
+
+pw-bot: cr
 
