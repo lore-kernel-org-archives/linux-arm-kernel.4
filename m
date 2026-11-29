@@ -2,67 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C03E606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 18:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397D6606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 18:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u22Dkm3b;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RQ1ytMRn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vgVISWCE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uqxv48G6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jiaW+s6Uly0WzG95DQ7wC1Fw6X2oyiBNqo1JMhfFCrw=; b=u22Dkm3bZylohGLEuZXvIW2JiS
-	ld75NhK5CPcgG7jNcs/YPvUSCOUiNi08Wrg4Fkwa0pT6496QIXfnjg3/bbqikKU0CPqPQKNiypAns
-	Rv+Rqr4TNvz9BALGhGO7fK7KhwqSyYl3de0WVuYu/0IIGPeJcb8VYEZOjJUfWMMr3Z4bVzrg9E+rS
-	0fprLBTwQ4S9NS3PwPT3JooPcpp4F42hErYK2pNlC/qumvz0DnkFkLlljcsFrMX2Vx+UV1cM2Hppo
-	LduZP2BfjvwqLZfnjMMa+NZTHdOEkonHwh60CuhQ3BcFloc74jPbIpu6eyAif1r22urgbIqhsgt9H
-	pfcnsHoA==;
+	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=; b=vgVISWCEY/8InqRA7MQmIatJnd
+	TOjely9GA+CF5HckviWEiUkh2XLeFsxOigfXejLWH2dSTEfwBAi1v+JKyKYqVWlOXlTCLTilm9yyy
+	Oje8u0E6St3aWJAsmPQWLPP94oTtvHT1n7CMkZM9BdYjChjzURvHQHEQTO2qejHJ2ZQo7mYYcM663
+	yqZRZ5b8gamHXF/uh9DutEOwagvMX2nJ7HG085eGWqYkq4SEHOO2kiz8gR1r+s5k9UGB5GX6fUcgV
+	NXoAEyWBoENQ86EVl47xToYX+uUrvqkaAytNLNhP6NaC/Y5zOpEtBSWa8WBufu6TuYcK2LIZewgqi
+	AhiRDV5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXjuO-00000002MVk-3FgH;
-	Sun, 29 Nov 2026 18:45:56 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXjuK-00000002MVE-2wag;
-	Sun, 29 Nov 2026 18:45:54 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 26C521575;
-	Sun, 29 Nov 2026 10:45:46 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7E7D43F632;
-	Sun, 29 Nov 2026 10:45:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1795977949; bh=f01OQeovlhoNfagch6nLAE4PvrcUWFOie97fA6pmFSg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RQ1ytMRnVcHCDbJ2AHFCrkewqqLPuJC+46vIPGiu0NBRFpQCyke0de9e9/A63fYJf
-	 NPvxqV30kId1QsR8AjsJlwdrGjeICMbzh1qCnCs+E287319k6++BGUBGjQHfLZ143L
-	 tqnEvPpaY35kG43YE4AgRR40a6944LKkgFdrKGm0=
-Date: Sun, 29 Nov 2026 18:45:37 +0000
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Jian Hu <jian.hu@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Nick Xie <nick@khadas.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	arm-scmi@vger.kernel.org,
-	Linux ARM <linux-arm-kernel@lists.infradead.org>,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [BUG] T7 SCMI firmware: CLOCK_ATTRIBUTES reply is too short for
- the clock protocol version it reports
-Message-ID: <awxy0ewB8jpyEOhn@pluto>
-References: <CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com>
+	id 1xXk6W-00000002Mo4-43Op;
+	Sun, 29 Nov 2026 18:58:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXk6V-00000002Mnc-08mh;
+	Sun, 29 Nov 2026 18:58:27 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6C30741341;
+	Sun, 29 Nov 2026 18:58:25 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795978705;
+	b=QxEsR222Qb7PhIoyT7EUYwJgbJQ4q3zlvyTfrmse54tObmmftnIYdWbUDchOZTzX2D+0
+	 0JMD4pINO2aaQv9Fge5QO+gvhNYaPqDBGnHAnYO3H32/XTwQDu2Vf57UIdFTRLNacWWst
+	 9yeBPiQR23ELAeHbx3mh2RmYtVoXiRLnSK05Aeaw3GIqn3L5/xYwAituc8YJ/HIjnnMyX
+	 MNeVcZ13T352GgrKyyke9NJQrN3+DwtNmO0Sn0HBS9Dp75MyzBgV/TX3MUZ0L/jjfNF/F
+	 k7FHTocPphUTYCPuX0PO0uOq6pfYh20n/8cO9vgTuOgaCqr9cruxlnrG+mLjG2LPgQQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795978705;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
+	b=uB6fOgEuQ7nsfasYrdjle0mBqlhcqyVQjsPXMRBmLeZkBzR/jM8Scfj4Gy3lSnKf2pKE
+	 K0W9VZb+g3K4qCZafDxr8+0Mg6LfPY79TLt/xbRpieklTrp0OFXqFvjzDKd87GGiXiT0W
+	 po4Aa9tSM1rfOThi5C9R1tIchjxRqzfExf3mYyQGrXQZKT0valDLcAcozcF4WTmsGtUSV
+	 ZzEbtNA/KL3+RC32UaeSlEOBil7dQdReeVBaCCXZr67m2BTwnCOEDtNNpcGL9jjeibi15
+	 yAYwNvacggDah1FEiLBgk6FCFI2duqH87E92wlaweusiz7dTPnHlsT1P3uWrvKKwKsg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 523E31F00896;
+	Sun, 29 Nov 2026 18:58:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795978705;
+	bh=WcwfpXaraWzVM+l8yBkMyhVwq8cEuuVG6r6yqwFzJc8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Uqxv48G6ABMPStH1mEhYqS1MnARJpmNkXdyFvTs9o/OjHDBBMc8b4Myu5lcarTm+4
+	 zY2pifm+EhMudPgo9PlEqUX7k6A9hB445d5okkzUt//3x8X16YnAnD8/LTDkpJ0C1n
+	 JTv9837JJulUP2ImVFHf2dhz0EwSHMi1PYLsvIvOukhSlGA++q3fV/fdyXdcyEk7j0
+	 nBZYgCV8N2xQ5MIY7/fmQ72+4tcEfB5ycYqKzeKcqWpV+76NsDGGnjL631yt630i1X
+	 bre+ZCAKe3pJdEb+k7PO/n1gGiRftTgbSNJxedhhCipgIqekUeC4VrNZN1SE4cW/X2
+	 UmkgMt3HXWalQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A8E8E4E55B;
+	Sun, 29 Nov 2026 18:58:21 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 18:58:22 +0000
+Subject: [PATCH] ASoC: rockchip: i2s-tdm: Mark the device active before
+ enabling runtime PM
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_104552_927254_7D74BF4F 
-X-CRM114-Status: GOOD (  31.18  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-i2s-tdm-rpm-v1-1-d81d9818be1c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1gZMFEd7FXFhNWoErUympSDe3
+ WldvsX/B5h4FYNHcoCXj5q+tghKE+jnbpsEdYgGzrgk4hqVDcOwot9XdBXX+ehcQVRCLHYvo37
+ /t6a9be/nIn34LeA8L2ORM+RvAAAA
+X-Change-ID: 20261129-i2s-tdm-rpm-78293f774116
+To: Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978701; l=2202;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=pO1tBUw28KxbLbE/15HBQJKKt9HNLjtrdoiyddvuUfI=;
+ b=CzXF0VTikmQz0xSs3IYnieO+/7CFvVL6U7W2QDdVTNvncgdTJmXpIyWZp8f+oqojhDI6oOKUA
+ xt5nJS7ECBEAoArVv4felrDB+9ACLaXb0S8ObLyYSFij69I2aWcAY5d
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,125 +112,76 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 09:19:03AM +0000, Lucas Tanure wrote:
-> Hello,
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Hi Lucas,
+Probe enables hclk and the mclks but leaves the runtime PM status
+suspended. The probe error path then skips i2s_tdm_runtime_suspend()
+and leaks the mclk enables, and the first runtime resume enables all
+clocks a second time, so they never turn off.
 
-> 
-> I am working on mainline Linux support for the Amlogic T7 (A311D2) on
-> the Khadas VIM4. The SCMI server in the T7 firmware sends a reply that
-> does not match the SCMI specification. Because of it, linux-next no
-> longer boots on these boards, and mainline will not either once that
-> change is merged.
-> 
-> The problem
-> -----------
-> The firmware reports SCMI clock protocol version 2.0 or later. From
-> that version (SCMI v3.1) the CLOCK_ATTRIBUTES reply has a
-> clock_enable_latency field at the end, so the payload is 24 bytes:
-> attributes (4), name (16), clock_enable_latency (4). The T7 firmware
-> sends only 20 bytes, without clock_enable_latency.
+Set the device active before pm_runtime_enable() and release the clocks
+on error only through i2s_tdm_runtime_suspend(), after
+pm_runtime_disable() has finished any suspend in flight.
 
-this is the typical case in which after tightening the kernel checks we
-broke some out-of-spec platform running in the wild.
+Fixes: 081068fd6414 ("ASoC: rockchip: add support for i2s-tdm controller")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
 
-While we'd like to have the FW fixed (as per your ask) we try NOT to
-break existent deployment by using quirks when needed.
+Found by the Sashiko review of the earlier i2s-tdm series.
 
-I'll post a possible trivial quirk for you to try about this AMLOGiC
-issue.
+Tested on 7.3 on an Orange Pi 5 (RK3588S): failslab on unbind/bind of
+both I2S controllers. Probe failures in the PCM and component
+registration run i2s_tdm_runtime_suspend() and every clock enable count
+returns to its unbound value. Without the patch each rebind leaks the
+probe's enables (mclk +2, hclk +1 on fddf0000).
+---
+ sound/soc/rockchip/rockchip_i2s_tdm.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> 
-> Linux log, one line per clock (37 clocks), with a debug change that
-> only warns:
-> 
->   arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'AMLOGIC:' Firmware version 0x0
+diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
+index 023d603d27e7..a1c1ad84945e 100644
+--- a/sound/soc/rockchip/rockchip_i2s_tdm.c
++++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
+@@ -1407,6 +1407,7 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
+ 		goto err_disable_hclk;
+ 	}
+ 
++	pm_runtime_set_active(&pdev->dev);
+ 	pm_runtime_enable(&pdev->dev);
+ 
+ 	regmap_update_bits(i2s_tdm->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
+@@ -1437,9 +1438,10 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ err_suspend:
++	pm_runtime_disable(&pdev->dev);
+ 	if (!pm_runtime_status_suspended(&pdev->dev))
+ 		i2s_tdm_runtime_suspend(&pdev->dev);
+-	pm_runtime_disable(&pdev->dev);
++	return ret;
+ 
+ err_disable_hclk:
+ 	clk_disable_unprepare(i2s_tdm->hclk);
 
-While at it, it would be good if the FW guys could fix also the reported
-FW version which is now 0x0 BUT it should identify somehow the installed
-FW binary blob...given that all of the SCMI quirk framework is based on
-this.
+---
+base-commit: 626d2233d48884f22c16011a6e44f905824bd8e0
+change-id: 20261129-i2s-tdm-rpm-78293f774116
 
->   arm-scmi arm-scmi.0.auto: Truncated reply - HDR:002C5003
-> expected:24  received:20
->   ...
->   arm-scmi arm-scmi.0.auto: Truncated reply - HDR:014C5003
-> expected:24  received:20
-> 
-> (protocol 0x14 = clock, message 0x03 = CLOCK_ATTRIBUTES)
-> 
-> Effect on Linux
-> ---------------
-> linux-next now checks the size of every SCMI reply ("firmware: arm_scmi:
-> Add centralized detection of truncated replies"). With the T7 firmware
-> every SCMI clock fails, so devices that use them do not probe. On the
-> VIM4 the SD card and eMMC hosts fail, and the board cannot mount its
-> root filesystem. Older kernels accepted the short reply, but they read
-> clock_enable_latency from past the end of it, so the value was wrong
-> there too.
-> 
-> Two other replies from the same firmware are also out of spec:
->  - CLOCK_DESCRIBE_RATES: Linux needs a quirk for it
->    (quirk_clock_rates_triplet_out_of_spec).
->  - During SCMI initialisation Linux logs "Malformed reply -
->    real_sz:8 calc_sz:4 (loop_num_ret:1)". I have not checked which
->    command this is.
-
-This is an historical quirk that is enabled on any FW, because was
-historically present on most of original FW reference from which many
-vendor FW were forked....nothing really to do here...the quirk is active
-and working...
-
-> 
-> Firmware on my board
-> --------------------
->   BL2   : Built 11:37:41, Apr 12 2024, t7 projects/t7 g6adeddf
->   BL2E  : Built 11:23:05, Apr 17 2024, t7 projects/amlogic-dev g31eecf9
->   BL2X  : Built 11:37:21, Apr 25 2024, t7 projects/amlogic-dev g767c913
->   BL31  : v1.3.2(release):2dd964006, Built 16:38:51, Feb 1 2026,
->           t7 amlogic-dev-1.3 g2dd964006
->   BL32  : ATOS-V3.8.0-ec8c40b03, 11 May 2024
->   U-Boot: 2019.01 (Aug 02 2026), Khadas VIMs mainline build
->   SCMI transport: SMC
-> 
-> This BL31 is the newest one Khadas has published: khadas/u-boot branch
-> khadas-vims-v2019.01-mainline, commit a7b06ca0498f ("bl31: bl31_1.3:
-> bin: update to version 3539ff675", 6 Mar 2026), which contains Amlogic
-> BL31 commit 2dd964006 (16 Jan 2026).
-> 
-> Questions
-> ---------
-> 1. Can the SCMI server send the full 24-byte CLOCK_ATTRIBUTES reply
->    (clock_enable_latency may be 0), or report clock protocol version
->    1.0 if version 2.0 is not fully supported?
-> 2. Which other SoCs use the same SCMI server code (S4, A4, others)? They
->    may have the same problem.
-> 3. Khadas: if Amlogic fixes this, can you release an updated firmware
->    (bootloader) for the VIM4?
-> 
-> Boards that keep the current firmware will probably still need a
-> workaround in Linux, so a firmware fix alone does not solve this. But a
-> fixed firmware would help everyone who uses mainline on these boards.
-> I have copied Cristian Marussi, who works on the Linux SCMI code and
-> wrote the new size check, so that the firmware side and the Linux side
-> can be agreed together.
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
-I'll post a possoble quirk for you to test...it will be matching against
-
-	Vendor:AMLOGIC SubVendor:<NULL> FirmVersion:0x0
-
-Feel free to adapt to your needs.
-
-Thanks,
-Cristian
 
