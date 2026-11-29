@@ -2,69 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4C8606A324
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 06:34:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE756606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 06:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1fjApw/1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BX8/+x7q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W6KA7jF2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUbTBF29
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1XYOwiO7TcrrD4LYgk9hns6j5+6lZYu1NRvKXPgbvGg=; b=1fjApw/1GYKHkhm3ZJusTZ/G4b
-	YH+spetOGdsEazC/KWF3CgBSAz7sJLqU47ox46jY11WBQRvST3zGXcoCfPXzgFBncuYRnJO99tHsn
-	2YYWwbvUSyxcm+9Xmta/f27sAhK7QyudiQeJR87DBusqFUgcq/UnE/aUJ9cpCSwagd9LvEScd3MAX
-	f9UmkgbnuJjr8Hor2RCfQDtOl216OJafEaMbBTAbwzVWYHNv9inQq0dsx1BjFLrGTEov1JrJSzSbq
-	7fcaGLeCVPkwO5O8E4smEpKancgTH0IujTJulCe6ZQHHhkACiM19x5uauQOBr18/AVKIh5NyAUS61
-	VB43p5uw==;
+	bh=B2TQwJsyW5826Hr8LUWk/a7Eb4P0esuvBKc6AiI9Rdw=; b=W6KA7jF2O1h3+tfwqJhFh4kniF
+	nmj2HqOErjZu8zPC2lz25lZYbEbNFmfRm6HhKEufuo8bRBWnwxNbKHmt9Zrp9iprsqcwnExGI+AdN
+	0yCu17fUMrr1OtLDkbfL3w1vfGNsEUdGuFccrVUr7/SkdNHw0evQHOwd69q+N1ew5ccDzytMLt7Qk
+	p8jGb0W+u1+vQ2I6dkosF2/CfWi4iQVK5UL+QOd06P8diZUH3Yxd1+iEbNl5q7zVLCKFd6iCVdUIl
+	swy1kRmHaT/E36zdlHQn6a54jkgkxEMZwpIcC7FRZ710q6pcgsA5RSkQlb9/IP42D5X4j/jQ7W9bK
+	yQZIsIzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXYUh-00000001cf1-3yok;
-	Sun, 29 Nov 2026 06:34:39 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXYe8-00000001czX-3Hoq;
+	Sun, 29 Nov 2026 06:44:24 +0000
+Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXYUg-00000001cet-2IYR
+	id 1xXYe6-00000001czC-0pI5
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 06:34:38 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B36CF601EE;
-	Sun, 29 Nov 2026 06:34:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E7501F000C1;
-	Sun, 29 Nov 2026 06:34:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795934077;
-	bh=1XYOwiO7TcrrD4LYgk9hns6j5+6lZYu1NRvKXPgbvGg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BX8/+x7qXwnBvDSOsltdmFnpTStbLsgehfJQtABkeN7Xby6cEqJyntWqwNt7kV4iP
-	 yMebdEn3JLzZ74DMeT2kCFa9PP4U/b8uocOZeUOjkp19JHFnYaJlbU+71MfQEg/NQH
-	 lnfDekorcuilvaGVID9L588AYdKe81JqITFnyBDqElgrj7Rb01DSintsFpvKDp+owA
-	 BXklXhNk7FcAEmMDorZyWbayiz2gpIu8gb3Demf/KkBtiuYqIREHLgR2aapGc6Dw19
-	 P3oz69HVabNYJF4qsgT5ueiH6RP59KTMy6miiYr3dGZc8B/PaALj3Q7TJREacRM11V
-	 0zVEdivbcAahQ==
-Subject: Re: [PATCH net v2] net: stmmac: retry a failed RX refill from a timer
-From: netdev-bot+sashiko@kernel.org
-To: Anandu.Padinhare@electrifex.com
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net,
- hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org,
- rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de,
- david.wu@rock-chips.com, stable@vger.kernel.org
-Date: Sun, 29 Nov 2026 06:34:35 +0000
-Message-ID: <179593407568.3146.3078773695061553580@kernel.org>
-In-Reply-To: <MA0PR01MB92174ED1110DC61766D591C4FD432@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-References: <MA0PR01MB92174ED1110DC61766D591C4FD432@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Sun, 29 Nov 2026 06:44:23 +0000
+Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so6034459b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 28 Nov 2026 22:44:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795934660; x=1796539460; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B2TQwJsyW5826Hr8LUWk/a7Eb4P0esuvBKc6AiI9Rdw=;
+        b=cUbTBF29B92YJ41H/TCBYRMjmnWYAbKNrPc3Jf8bjtuZRzho0t7Q7bBy9JpJ/SvYKR
+         x/etenrnpDcyTdVYUqqvt/W7cL+2W9iM17V3dqFSvgBQE4v3/iFw6e9+FvXgIJD8NSFT
+         fpCDHn6StwQytJ4UlnlMCWgLWnAv2UiLJY4shgaTGYlhICiedUeABSeE49bj9gdtEau6
+         M8Y/ygSgadg2dU/RlN3b2nGWbBeuQcP9dYkCaRlLeMr3RK/XA02RH8eCho7oZjNgLpAJ
+         mU9A+wjAczsN/RdJLBzdBYUeQ3yUUVqleMUmDc3++vZPWRXo9Ns0nC+CaVm02q2X0oV7
+         UCFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795934660; x=1796539460;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B2TQwJsyW5826Hr8LUWk/a7Eb4P0esuvBKc6AiI9Rdw=;
+        b=ejeBHYGdHt8aObslywr0QRsygBkIAndQGBgHH/wVEr3m9YSrPJHerkAd5mVPwAwL0k
+         HwRUuny11uvE4nrxdW0guvAL+sr76QxTTo/7JyebEqr7F9ZORsyvlEYcziYZHSo+CFeo
+         UT/HMLntLOdhpR/3c3fCDUb9jI84MuPbVm2QwnewuppJWZedP8qNNT5aEE5HzHOXH97X
+         laUppj9mzHrh3e+4Dat9d18ABpHLOhg2oI8mDSwfJVVQZQYmtIYMmFrhQ2q78I0L0K60
+         7dRsxcl3lgTRQ79uyyjzAezkUlVE+YXcrgQlfGtTRaRkfekpT/kF170zz8Tjq8V+Cmtx
+         ScMg==
+X-Forwarded-Encrypted: i=1; AL+hErHqk7pJ00MqstUgzzl+eHgO2SFucMsLoJn2XLnBPt+UPf93t4LfEKUETFlQfEhPYY3yVsu+mU66gZtF9UwUXB14@lists.infradead.org
+X-Gm-Message-State: APuU4Z+qD8b2tMTuUPbAug/ZYT85zMLjWXkBEmILgnU4GjBnBjmZbaUv
+	29AW4F4ysZe4iWfRLXhSUsyUDl4WfPTsnMPlBM+uNvNTlDdph4YkJOHc
+X-Gm-Gg: AZFdTZdbqI7zn7nMAB2NWoZjGMX5S0taCDuu5sgwhAHPVyffkJ9aspux1yNzBw0U74x
+	pCWeXN3OeB8VfYdFP54vZ4p0ik8K+oeSKyUo2RSVdTXf45oL417hszLY/Yml3Vpl3N70ZEWKPVH
+	ufRVvLYw+CXrs4vZOnhsolGi+ySy1wUYSiweQSnL0QIKM5HN2eVsEZc6DMWFGUREta88XOizIzv
+	1SNdXgMEllzd723waH0JKzrz1+K3KuO5K75el5/X5cOXV4tEvfxQBGF/A+XHRMqJEr604loWWqe
+	EgEfW8UJXy3B4x7l8hSWVIHH0jUDSLwLObLKnu7K0NYRUTRYYrE48AvLVUuelcz+Uq3hsVBERDF
+	V3EGQV/9lkHekQINYCuRnDEgpnoFI4wKqVgNz3lroQZ65ZFJWnKhjNz75joi00AgSdo+Lxli0yN
+	8ttFCpU4YxKSVT6UvSYK73U5KACj4rSIW56/NF1ir2FsjI25Y7Ux84m3qbFR4F9XsVbDdkTRX6G
+	J1TImXHMFRF8EWCV9F+SzU5kSFPeAIzfPRmJiCnT+kqqxPT7kRbTOefUwHojQFsr7Wl835bMt0S
+	lkb+XpeeuSUYP3lD0vYGjbQXMBivTBlJyjoqZYJAWHvGja5X8/4U6b5724Ks/hG7L878
+X-Received: by 2002:a05:6a20:51a7:b0:40a:5639:4a6b with SMTP id adf61e73a8af0-40a56394b39mr8377012637.30.1795934660471;
+        Sat, 28 Nov 2026 22:44:20 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdebb45c972sm6872747a12.20.2026.11.28.22.44.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 22:44:20 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal/drivers/imx: drop the runtime PM reference on early error returns
+Date: Sun, 29 Nov 2026 13:44:12 +0700
+Message-Id: <20261129064412.2874472-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261128_224422_245186_85185BB7 
+X-CRM114-Status: GOOD (  11.29  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,170 +105,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+imx_get_temp() returns -EAGAIN and imx_set_trip_temp() returns -EINVAL
+after taking a runtime PM reference, without dropping it. The usage count
+stays raised, so the device can no longer runtime suspend.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Drop the reference before returning on those paths.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 4cf2ddf16e17 ("thermal/drivers/imx: Implement runtime PM support")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/thermal/imx_thermal.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-- [High] The new full-budget return in stmmac_rx() can leave RX dead in
-  the tc block offload path, which is the failure this patch is meant to…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but resume hands
-  RX descriptors without valid buffer addresses back to the DMA, and the…
-
---
-
-net: stmmac: retry a failed RX refill from a timer
-
-The patch adds a per-channel timer to stmmac. The timer schedules RX NAPI
-when a page_pool refill failure leaves too few RX descriptors with the DMA.
-stmmac_rx() now also returns the full budget when it stopped at the
-descriptor before dirty_rx and the refill then succeeded. That way NAPI
-polls again instead of waiting for an RX interrupt.
-
-Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
-Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index a685ce4638f61..bd0badb90bc8a 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -328,8 +361,17 @@ static void stmmac_enable_all_queues(struct stmmac_priv *priv)
->  			continue;
->  		}
->  
-> -		if (queue < rx_queues_cnt)
-> +		if (queue < rx_queues_cnt) {
-> +			/* Disabling the queues cancelled any pending refill
-> +			 * retry, but the ring may have been kept as it was.
-> +			 * Check it while no poll can run.
-> +			 */
-> +			bool refill = stmmac_rx_refill_needed(priv, queue);
-> +
->  			napi_enable(&ch->rx_napi);
-> +			if (refill)
-> +				stmmac_rx_refill_timer_arm(ch);
-> +		}
->  		if (queue < tx_queues_cnt)
->  			napi_enable(&ch->tx_napi);
->  	}
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the new check here can't
-catch it. On resume, can the RX DMA get descriptors that have no valid
-buffer address?
-
-stmmac_resume() calls stmmac_reset_queues_param(), and
-stmmac_reset_rx_queue() does:
-
-	rx_q->cur_rx = 0;
-	rx_q->dirty_rx = 0;
-
-It then calls stmmac_clear_descriptors(). stmmac_clear_rx_descriptors()
-runs stmmac_init_rx_desc() on every slot without checking
-buf_pool[i].page.
-
-On dwmac4, dwmac4_rd_init_rx_desc() only calls dwmac4_set_rx_owner(). That
-ORs OWN and BUFFER1_VALID into des3 and leaves des0/des1 unchanged.
-
-Suppose an earlier stmmac_rx_refill() stopped on a page_pool allocation
-failure. The slots after it were already consumed: buf->page is NULL, and
-des0/des1 still hold write-back data (for example the VLAN tag that
-dwmac4_wrback_get_rx_vlan_tci() reads from des0).
-
-After resume the DMA owns those descriptors. Could it write received
-frames to an address built from those stale write-back words?
-
-Resume reset the indices, so stmmac_rx_refill_needed() sees
-CIRC_SPACE(0, 0, size) = size - 1 here and never arms the refill timer.
-
-The notes below the --- line list "resume after a failed refill" as not
-changed. Is a separate fix planned for it?
-
-[ ... ]
-
-> @@ -6146,6 +6195,13 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
->  	priv->xstats.rx_dropped += rx_dropped;
->  	priv->xstats.rx_errors += rx_errors;
->  
-> +	/* A frame may be waiting in the descriptor we stopped at. If the
-> +	 * refill freed it, poll again rather than wait for an interrupt
-> +	 * that already fired. If not, the refill timer polls again.
-> +	 */
-> +	if (unlikely(at_dirty) && !stmmac_rx_refill_needed(priv, queue))
-> +		return limit;
-> +
->  	return count;
->  }
-
-[Severity: High]
-Can this full-budget return leave the RX DMA interrupt masked for good
-on the tc block offload path?
-
-stmmac_napi_check() masks the channel's RX DMA interrupt before it
-schedules rx_napi:
-
-	if (napi_schedule_prep(rx_napi)) {
-		spin_lock_irqsave(&ch->lock, flags);
-		stmmac_disable_dma_irq(priv, priv->ioaddr, chan, 1, 0);
-		spin_unlock_irqrestore(&ch->lock, flags);
-		__napi_schedule(rx_napi);
-	}
-
-Only stmmac_napi_poll_rx() unmasks it, and only when work_done < budget
-and napi_complete_done() succeeds.
-
-With this change, stmmac_rx() returns limit even when count < limit. If a
-napi_disable() is pending at that point, __napi_poll() completes NAPI
-itself:
-
-	if (unlikely(napi_disable_pending(n))) {
-		napi_complete(n);
-		return work;
-	}
-
-so the driver's unmask never runs.
-
-stmmac_setup_tc_block_cb() (cls_u32 / flower offload) calls
-__stmmac_disable_all_queues() and then stmmac_enable_all_queues(). Neither
-unmasks the DMA interrupt or reinitialises the ring.
-
-The new check in stmmac_enable_all_queues() arms the timer only when
-stmmac_rx_refill_needed() is true. This full-budget return only happens
-when it is false, and the ring indices don't change in between. After
-napi_enable() there is no pending timer and no scheduled poll, and the RX
-interrupt is still masked.
-
-Before this patch, a 64-entry ring (DMA_MIN_RX_SIZE) with the default NAPI
-weight of 64 could return at most 63, so every poll completed and
-unmasked the interrupt. The notes below the --- line report 400 of 851
-polls returning the full budget with a 64-entry ring. With larger rings
-the same thing now also happens after an allocation failure followed by a
-successful refill, which is the case this patch is meant to fix.
-
-The notes say a separate fix will follow, but that text won't reach git,
-and the patch is tagged for stable. Could the fix be part of this patch?
-For example, always call napi_schedule(&ch->rx_napi), or arm the refill
-timer, after napi_enable() in stmmac_enable_all_queues() or
-stmmac_setup_tc_block_cb().
-
+diff --git a/drivers/thermal/imx_thermal.c b/drivers/thermal/imx_thermal.c
+index 1a57aa9dc900..3529b4a4cce1 100644
+--- a/drivers/thermal/imx_thermal.c
++++ b/drivers/thermal/imx_thermal.c
+@@ -266,8 +266,10 @@ static int imx_get_temp(struct thermal_zone_device *tz, int *temp)
+ 
+ 	regmap_read(map, soc_data->temp_data, &val);
+ 
+-	if ((val & soc_data->temp_valid_mask) == 0)
++	if ((val & soc_data->temp_valid_mask) == 0) {
++		pm_runtime_put(data->dev);
+ 		return -EAGAIN;
++	}
+ 
+ 	n_meas = (val & soc_data->temp_value_mask)
+ 		>> soc_data->temp_value_shift;
+@@ -342,8 +344,10 @@ static int imx_set_trip_temp(struct thermal_zone_device *tz,
+ 		return ret;
+ 
+ 	/* do not allow passive to be set higher than critical */
+-	if (temp < 0 || temp > trips[IMX_TRIP_CRITICAL].temperature)
++	if (temp < 0 || temp > trips[IMX_TRIP_CRITICAL].temperature) {
++		pm_runtime_put(data->dev);
+ 		return -EINVAL;
++	}
+ 
+ 	imx_set_alarm_temp(data, temp);
+ 	trips[IMX_TRIP_PASSIVE].temperature = temp;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/MA0PR01MB92174ED1110DC61766D591C4FD432%40MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
+2.25.1
+
 
