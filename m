@@ -2,71 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5794E606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 17:23:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F05F606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 17:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nYpuga6A;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E+wuhI4J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ahX5UBZN;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=m+8Fir0+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Twaa33hG8eO3G9ihDndaUVyIyTD4LCVfFN6OgjmvWu0=; b=nYpuga6As87qgsBAEPQTh1DOJu
-	CzEd4ZD8oNIqr92XUsFvytf9dPe0Dr2cN64AVmWky6RmMSDsh9chC+zhSaRdHh7J+z5hlGHDLzOpX
-	X0jdTo7DjYlJEbZ4gIvr037jubcVb2bcdpSGBhBHu5FUZwg+BQQ7U14bvbRu52IjcLDN/p9+8ewP0
-	G2W3dzw+1pXPIANyJiS+HDWzMjPyWSqhHhu2zEvh6lpig+HQiCW/UNq66f8bduGg3jpkaWmkSjO3p
-	0/T10h5oqeqlRHaGF79lmBsJKxB+ZqSAQTcEzNqcDjfAqbANBUSRTZ8705WwTGes1A+1e64cAbc1m
-	Dr/JXsmQ==;
+	bh=w7aSa+yPe5615EIW9ncTA0/P2rZdwQNXA8EB7MQdthA=; b=ahX5UBZNUFz7y2d9ebeNRFLNax
+	c/yEbVH8YKtp9LOrvK+dtH50f+LRXbDxxJuy2SU9lzwpIAGWCRvmjhMTg07C2GOOZRsmAS4MCADud
+	KnxbLcoo1OjbD0HjrShmF1rDhNfT/IGVx0gNvyxOi3didremoSj1Z1a4K3mek8OZS4ZO58BRsbAUP
+	aNlLeC23fDuHobjTC7GdFIkgmHCaTGvFU4wVNjyhw6hA7uVgb9/ZXVoR6Ygax4RiMXb3EiiEIJ5Nh
+	AxvMFkzLPa6AX8TSW8N4r1m3U8kzQdqyNUPAAMIN72+TTHV9JQ41LP/awJunV+uvtuk2ZMEGqGJRj
+	nOo5FZAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXicv-00000002IeL-33CW;
-	Sun, 29 Nov 2026 17:23:50 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xXiVr-00000002I9d-1sGa;
+	Sun, 29 Nov 2026 17:16:31 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXicl-00000002IbR-0K1u
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 17:23:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id; bh=Twaa33hG8eO3G9i
-	hDndaUVyIyTD4LCVfFN6OgjmvWu0=; b=E+wuhI4JX++mKpxfzwPdBYgltU6ZO4a
-	eGjwF6TIqIqMRIHg7NVNPP9g19thDeYKpyu+caq85GP5nxMbHAGE2yYWOfAX5TCA
-	KZ5OC56xQx1zkRfmRKnqrL01ptU0iDyOWCgXNnH1JknCnxHnV33moriKe4qVbKYq
-	FR9p6n/MPl7E=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnH3GCXwxrKOCWKQ--.12618S3;
-	Mon, 30 Nov 2026 01:23:15 +0800 (CST)
-From: Zunyi Hu <roberhu001@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Zunyi Hu <roberhu001@163.com>
-Subject: [PATCH 2/2] arm: dts: sunxi: Add AiLian MR-DHV3 board with SPI NAND
-Date: Mon, 30 Nov 2026 01:20:27 +0800
-Message-Id: <20261129172027.2410-3-roberhu001@163.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261129172027.2410-2-roberhu001@163.com>
-References: <20261129172027.2410-2-roberhu001@163.com>
-X-CM-TRANSID: _____wDnH3GCXwxrKOCWKQ--.12618S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXF4Dur1ruFWrZF47CFW8Crg_yoW5uF4Upw
-	srurZ5Gw4rWr1Yg343WFy8AF1DGr1kXryFvrnrCFy7CrsFqa4q9rWrtrZxCry3GrWDXwsY
-	yF93ZryDtws0qaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRwmi_UUUUU=
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC6APVcWsMX4OCTAAA36
+	id 1xXiVp-00000002I8q-2Zjv;
+	Sun, 29 Nov 2026 17:16:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=w7aSa+yPe5615EIW9ncTA0/P2rZdwQNXA8EB7MQdthA=; b=m+8Fir0+0VdppC8Zn6IZ1bEAFh
+	VNCnunm1Wwxbz7XNXClWu7ZVL3XgRg6ISZSNW4HVdt6ThF71buLnDvRH0ZTEq/7FHY5ztN3Rj5Hon
+	uOk4mTh4z/QioVwEuYv7B41mRFb298qyLrI1K5zap165Xx1nydahyyn4L3J4Loeb05zFGv+OnO7yq
+	Nx1gIGRMwVa8s3Kmm58BoMi3HOzdT6MutUPqCrczDV6qdtcxThq7OdkD3I+klCKszFGQ4goakG3dq
+	snWXd5xe5Yepxv0UnrNGdVZ6tLP75nHiJ5ubU29brpDj0iZYds4ubb9ZCil2hiBqsTJS/cGpa1bWI
+	5nRTLthQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, aiyengar1990@gmail.com
+Cc: Pranjal Shrivastava <praan@google.com>,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Finley Xiao <finley.xiao@rock-chips.com>,
+ Arun Iyengar <aiyengar1990@gmail.com>
+Subject: Re: [PATCH v4 1/3] dt-bindings: iommu: arm,smmu-v3: Allow a clock and a reset
+Date: Sun, 29 Nov 2026 18:16:20 +0100
+Message-ID: <hlVct_BEQxOM1Y_DkHlkMA@sntech.de>
+In-Reply-To: <20261126-smmu-v3-pcie-pd-v4-1-c340c2dbd1d2@gmail.com>
+References: <20261126-smmu-v3-pcie-pd-v4-0-c340c2dbd1d2@gmail.com>
+ <20261126-smmu-v3-pcie-pd-v4-1-c340c2dbd1d2@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_092339_551949_23098D80 
-X-CRM114-Status: GOOD (  14.14  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261129_091629_694912_55E1D1A9 
+X-CRM114-Status: UNSURE (   7.98  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,159 +75,26 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-The AiLian MR-DHV3 V1.0 is an Allwinner V3s network phone with an
-onboard Winbond W25N01G 1Gbit SPI NAND on SPI0 (PC0-PC3, standard
-4-wire SPI).
+Am Donnerstag, 26. November 2026, 10:54:13 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Arun Iyengar via B4 Relay:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> The RK3588 PCIe MMU-600 has a clock (ACLK_MMU_PCIE) and a reset
+> (SRST_A_MMU_PCIE) in the CRU. When no PCIe controller holds the clock,
+> it is gated as unused and the SMMU stops responding. Allow one clock and
+> one reset.
+>=20
+> Acked-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Enable UART0, MMC0, EMAC, USB OTG, and describe fixed MTD partitions
-for boot0, U-Boot, kernel and rootfs.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-Signed-off-by: Zunyi Hu <roberhu001@163.com>
----
- arch/arm/boot/dts/allwinner/Makefile          |   1 +
- .../boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts  | 110 ++++++++++++++++++
- 2 files changed, 111 insertions(+)
- create mode 100644 arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-
-diff --git a/arch/arm/boot/dts/allwinner/Makefile b/arch/arm/boot/dts/allwinner/Makefile
-index 75b2b6a2f7a6..35582b0d8277 100644
---- a/arch/arm/boot/dts/allwinner/Makefile
-+++ b/arch/arm/boot/dts/allwinner/Makefile
-@@ -273,6 +273,7 @@ dtb-$(CONFIG_MACH_SUN8I) += \
- 	sun8i-v3s-anbernic-rg-nano.dtb \
- 	sun8i-v3s-licheepi-zero.dtb \
- 	sun8i-v3s-licheepi-zero-dock.dtb \
-+	sun8i-v3s-mr-dhv3.dtb \
- 	sun8i-v3s-netcube-kumquat.dtb \
- 	sun8i-v40-bananapi-m2-berry.dtb
- sun8i-h2-plus-orangepi-zero-interface-board-dtbs += \
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-new file mode 100644
-index 000000000000..94922f8f8308
---- /dev/null
-+++ b/arch/arm/boot/dts/allwinner/sun8i-v3s-mr-dhv3.dts
-@@ -0,0 +1,110 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2026 Zunyi Hu <roberhu001@163.com>
-+ *
-+ * Device Tree for MR-DHV3 V1.0 (Allwinner V3s network phone).
-+ * Onboard SPI NAND is Winbond W25N01G on SPI0 (PC0-PC3).
-+ */
-+
-+/dts-v1/;
-+#include "sun8i-v3s.dtsi"
-+#include "sunxi-common-regulators.dtsi"
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "AiLian MR-DHV3 V1.0";
-+	compatible = "ailian,mr-dhv3", "allwinner,sun8i-v3s";
-+
-+	aliases {
-+		serial0 = &uart0;
-+		ethernet0 = &emac;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+
-+		led-run {
-+			gpios = <&pio 6 3 GPIO_ACTIVE_HIGH>; /* PG3 */
-+			linux,default-trigger = "heartbeat";
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-0 = <&uart0_pb_pins>;
-+	pinctrl-names = "default";
-+	status = "okay";
-+};
-+
-+&mmc0 {
-+	broken-cd;
-+	bus-width = <4>;
-+	vmmc-supply = <&reg_vcc3v3>;
-+	status = "okay";
-+};
-+
-+&mmc1 {
-+	status = "disabled";
-+};
-+
-+/*
-+ * W25N01G 1 Gbit SPI NAND on SPI0 (PC0-PC3). Standard 4-wire SPI only;
-+ * the V3s SPI0 pinmux does not expose IO2/IO3 for quad mode.
-+ */
-+&spi0 {
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "spi-nand";
-+		reg = <0>;
-+		spi-max-frequency = <48000000>;
-+
-+		partitions {
-+			compatible = "fixed-partitions";
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+
-+			partition@0 {
-+				label = "boot0";
-+				reg = <0x0 0x200000>;
-+			};
-+
-+			partition@200000 {
-+				label = "uboot";
-+				reg = <0x200000 0x200000>;
-+			};
-+
-+			partition@400000 {
-+				label = "kernel";
-+				reg = <0x400000 0x800000>;
-+			};
-+
-+			partition@c00000 {
-+				label = "rootfs";
-+				reg = <0xc00000 0x7400000>;
-+			};
-+		};
-+	};
-+};
-+
-+&emac {
-+	status = "okay";
-+};
-+
-+&usb_otg {
-+	dr_mode = "otg";
-+	status = "okay";
-+};
-+
-+&usbphy {
-+	usb0_id_det-gpios = <&pio 5 6 GPIO_ACTIVE_HIGH>; /* PF6 */
-+	status = "okay";
-+};
--- 
-2.17.1
 
 
