@@ -2,71 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ADD1606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 09:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC826606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 10:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YwDtq3KO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSh2m7qO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vTLqFScI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=AL34tABb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n8DkK/udYxorlFhnMKVreUMStE/0uxjtcsSQQ68hIko=; b=YwDtq3KOL55pVM+uiVwbr6SvcK
-	ajnkvV0x2X+L/B+eDknWs5451O7uY/hDIakykVuNhiJ0J7lhOAOP0l7yTopdpDs9tLvhh2ndKfH5x
-	fI2mcHLjprhjLwT2s6kEkv7kB9iznDrnbcA1ErXjcr1BE1P1vJ6jj4c6l9v2DFCeLSZD/Sir287aw
-	fPEnqOV4dxmM0hRI+P/qFu1yQsbzFadMSClQiJUIwbY1bpZ6/YSnFx0xNW5UjkrBGv3JbwsNMAbZO
-	xbIH3e7VDKsqZiyu7j5UiIsYQA1DHjscGrPudZJFazzNtBIow94tqpzajR8yULU6GsWPBqIJidr8d
-	vv556eMg==;
+	bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=; b=vTLqFScI+YNSemzr6x16u2ujPg
+	uPRfw9UFaeuq+aGu/z5T6l2SxPOVRThuz+XcHX5wOIa4kujulE/2UUElol0mGGFtX0Ikw7fesmJvn
+	EhrUWLVLTgmqZFTh3u5VGnUvKuF+ygRJpctQChRo7DQ1FN6dne0QhgZWPNOCq1eDJ39XwJaz1Sphz
+	5qtV6Nq0cWyPXfZ6e/BYk+MWbETxJmCS45VbNVLlaQklvhPO3ZG4J1AUg3jZxmJIK/bNDpfApliWV
+	AA/kMuo1n7qaAtWfC0fLU2hN6+oHi55I/tOuv+q2fDNCApGBCwbtvCroD6cq0lceyQRUe8Qem2YBz
+	pRTCMkSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXbgy-00000001nCe-1q1c;
-	Sun, 29 Nov 2026 09:59:32 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXbkQ-00000001naT-0Jlt;
+	Sun, 29 Nov 2026 10:03:06 +0000
+Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXbgw-00000001nCL-3fkH;
-	Sun, 29 Nov 2026 09:59:30 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0C41460DE1;
-	Sun, 29 Nov 2026 09:59:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3CA1F00898;
-	Sun, 29 Nov 2026 09:59:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946369;
-	bh=n8DkK/udYxorlFhnMKVreUMStE/0uxjtcsSQQ68hIko=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RSh2m7qORCgmN3vsZOl8GzvJfC71cjiALbLuUwmPkL+PqIpWkodl6tHSyilhzzHvH
-	 xPCM46lKVIjGaXUeLIzoMpQJzA+WPuZO8eWXU9sHCN9OkeB9ACEIbFZbNM3hZ89fDi
-	 /9ewRrKzisXGZwsoxQbOWge3WmLKhGg5Yd2OJSG/g0vFJQo8//lBQzkb5i9TILkW3u
-	 gpFs/2dM8GfcKd+KClSYV1KnJaKZs5jE+DEvMDxMc7jDh6+VEG8EBOClKGnHhiS6HU
-	 voH1VmtZJqYQOrZLORpzhCiNoWt2PUTImjgr/xT7Gk6OnPpF9ka4YxC3h+/DeshJCe
-	 FpA4CR4v+h51g==
-Date: Sun, 29 Nov 2026 11:59:21 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	Thomas Huth <thuth@redhat.com>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Pingfan Liu <piliu@redhat.com>,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	Anton Blanchard <anton@samba.org>, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Russell King <linux@armlinux.org.uk>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] kexec: use phys_addr_t in generic
- crash_free_reserved_phys_range()
-Message-ID: <awv3eVjAiS-5bdk2@kernel.org>
-References: <tencent_0EE98A1C2110785434DE9692533FF737DD07@qq.com>
+	id 1xXbkN-00000001nZx-3hQK
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 29 Nov 2026 10:03:05 +0000
+Received: by mail-qk1-x731.google.com with SMTP id af79cd13be357-945e6d9ceeaso819492485a.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 02:03:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795946582; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aWO82JnsKEcP+ejEKqmKZ6A5n7mSlJNX8MqCz279YWBdDHaKXi2GBgrBZWDokUxpFO
+         yocum/nuGeEegkAQueElldH/wie2kKkEuh96GbAer5HKo6f8V6NCdAiaBX7fAyLs0K/F
+         wIefb/cWeotjnztddpD0dDw2AGI4N+FA8FOURWTwWOFFa6HKvfnJb//FNnuqmbQ7F40B
+         9He9P9Y/AvuRi3VOZk7ncr4LGvn7qJzRFHfN73pk0rv9p3THwqB55CJvns+4/EkKCfSF
+         yKcxM6FCenrf5zgd7x932Jh9L01ZpgFPOXL1bZHEJcEwGl6XqpUvnZW4SfjXO21rwjj3
+         Uyfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+        fh=dvKPVlqx+lvVnN7MYKcd2TIRSPQ6xCDeDAzFTw5GJgo=;
+        b=B6bzSRRv1N/bX0PiOJXChjcirzRmihw+/ulPEuf26/8fE1OekN2ASZwJFsfe3dZBdj
+         HA1WXJ/tPQm8BXGTRdfXmhJIiWpK9c3yC9QPVqvnYMshhGZgoAqCKk2Gwm4cAme2Pcl9
+         2dd/kxqJljOW3EJkpYmaW5KX/fGeBDlAKDzNLNh68xnbSnmnWD88QLRH8PdqxK5FUzOG
+         YsyjrIjy/kdNnoWb6XVy0z8cb5I7xbn1497ZWxM5LXmBPONAUg3l85RHDlzlUKJA6a3r
+         gIOEjJ+QCOo1t6eSaLNuu+43TUK9xVKDFKcsL9KqMSow7z6YoJU+SDotzgPfu6uL2vuh
+         y08Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795946582; x=1796551382; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+        b=AL34tABbWlqGgJEEY0AiHzfblDcaef1qdDMhkoAXzBuadlCJ7DTNNvE5RcxvSPEKpc
+         SH9wxZMmfmlv7MPnM64W6cBFI2dfuE511LgmYNYcCImzoGfGm9tQVfdzszrBNEMY5gPm
+         EtZr4ISseUrM39JCzZ2qH4StoipFN8rpsGym3OA/BKBjJTX9xn+mS6plbiTho4Bd//m1
+         PdSzaaCMVfYi/T6WeeG5cimsEeg2KobGMNG3k26VEEdFh824w7wYD9QAvkLmgonQjz/E
+         Trm3F7RYmapm1W5XEO60v70DkFj1+aSS9tcJR9kGlSQwxtioOYyP7ra5IGXKAEP94Xve
+         3ctQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795946582; x=1796551382;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
+        b=siyj72e9ljcjLW/3Y5M8oKL6BgqafReMD074B1XfaL4DdNjSsEv0GHUJiXehvVKOUE
+         tSZxvmMBjZXruG7tUd9Lfi3cxtI3FPXxOLeuTBB7wy45VBDrL6RN6PuCpZcQ2v6J2Yp1
+         ayXbAq8psKaChAWaJpc+Nx9ut+Q4Ga1AYicHa6bVDQhBTBroaiRxbUmefCvz+MI2/0u1
+         0JXlQXuxipcOo14Xh7yfyRPJF7bGrYhpUEjSnrFsFlO6DQ4eaCADc1Y0Y2CnfElCRG62
+         0+24y4gat05mH5b0m3s2YSPx8g2OqQGkuBb+GtdCoUEQLODONo4h5BOTv8+waU/cuww6
+         szcw==
+X-Forwarded-Encrypted: i=1; AL+hErHCaU8G+XAHjFh9qlI6Sk3onFqxJfdYF8fzaiuqXWD3QWHGuMO4oxP2n2j5Y1v0oIr5D1ADR0Z424Soh9Yk6+48@lists.infradead.org
+X-Gm-Message-State: APuU4Z8BpCMLk8N3dURfzzmcNaxIy7EhNf5ReVt2d79rBNyIdHvzipvy
+	/kFnTYRjIHBPmASO9UixfSYfrzKmj4zXPApemzBxNWBQIZFSFDr+0ljaTYUOUHWorDiNnI2Say/
+	z+FaKcLr10IyB007bYYBSoRIcX+UH7C4y6eV2zn14OQ==
+X-Gm-Gg: AZFdTZffwQ0B7k9h2uI8o23oRguyT4uXKLSV9XjoqnrC6EXp/o7tbiAvalD5MThg/l3
+	RlE3CdE/srwzNnMITTnPoXlrGCmMk5twmgoG3HAkRJllz0P+ourFjsKLDLebqehl5Sm66SeD7PQ
+	Y7YlDJqyTm4JQQbfAkmncjTjQ0vFln+FDWARAhaOxOacXVfhE9nAFkIzGwdsmZfbLtNDRdOWqGk
+	uqv5wxXqc7cZ2QDqAth7KpX6k9WqELB+sNvgcJXmhcA60i58zRY07B3z+uO+jV+8C0IN/XfcVnt
+	mO/8p6o2mQ3A3LhnSxTMTmpFrwk//eHX1xMZH4BrhAVQ/i8NlDo7bH8wy7JkvcQzQrKrXjpsJh5
+	6VIQTnz5+Dbz3Q8PbNUxtf8DnrgwIBin/jj5YLQn0WGGZJxyKzPIBChUrsLe+SfvWzF5LK4zXk5
+	lsvm87dBVHn/gyCQJksRfvnjdwDRoFBcfdlt5TENEX
+X-Received: by 2002:a05:620a:8387:b0:947:8f04:1c1b with SMTP id
+ af79cd13be357-949ba7e4216mr4863537485a.3.1795946582229; Sun, 29 Nov 2026
+ 02:03:02 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_0EE98A1C2110785434DE9692533FF737DD07@qq.com>
+References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
+ <20261023-thames-v3-7-3ab40aa17157@tomeuvizoso.net> <93a8d4f5-fcbb-4fb1-a601-9503c215dfa6@amd.com>
+In-Reply-To: <93a8d4f5-fcbb-4fb1-a601-9503c215dfa6@amd.com>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 11:02:51 +0100
+X-Gm-Features: Aa3M54prkYx1d2s0G0ortxXu9zHoF1bc_-aVPDtAWe7JsSStISzOXNWU4ZYeCkk
+Message-ID: <CAPsqS2TuMqariZXAHj8tCX7MYjcLEif7J0zQXVZLiYvK7uX3cQ@mail.gmail.com>
+Subject: Re: [PATCH v3 07/16] accel/thames: Add IOCTLs for BO creation and mapping
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_020304_028983_78BA04F9 
+X-CRM114-Status: GOOD (  18.52  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,80 +117,48 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: Nishanth Menon <nm@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, linux-doc@vger.kernel.org, Kees Cook <kees@kernel.org>, linux-remoteproc@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, Andrei Aldea <a-aldea@ti.com>, David Airlie <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Tomeu Vizoso <tomeu.vizoso@gmail.com>, Tvrtko Ursulin <tursulin@ursulin.net>, Markus Elfring <Markus.Elfring@web.de>, linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, linaro-mm-sig@lists.linaro.org, Chirag Shilwant <c-shilwant@ti.com>, Beleswar Padhi <b-padhi@ti.com>, Jani Nikula <jani.nikula@linux.intel.com>, Shuah Khan <skhan@linuxfoundation.org>, Robert Nelson <robertcnelson@gmail.com>, Randolph Sapp <rs@ti.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, Tero Kristo <kristo@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "Andrew F. Davis" <afd@ti.com>, Thomas Zimmermann <tzimmermann@suse.de>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On Mon, Oct 26, 2026 at 11:07=E2=80=AFAM Christian K=C3=B6nig
+<christian.koenig@amd.com> wrote:
+>
+> On 10/23/26 08:39, Tomeu Vizoso wrote:
+> > Creation returns a handle and maps nothing. The client maps a buffer
+> > with DRM_IOCTL_THAMES_BO_BIND at a DSP address of its choice, as a
+> > Vulkan driver would; the kernel enters the mapping in the page table
+> > of every core, because we cannot know upfront which core will run a
+> > given job.
+> >
+> > We use the SHMEM helpers for non-contiguous memory. Contiguous memory
+> > comes from the driver's own allocator, which aligns a buffer of 2 MiB o=
+r
+> > more to 2 MiB so it can be mapped as blocks; only the GEM DMA object
+> > and its mmap and vmap helpers are used for it.
+>
+> How exactly do you do that? IIRC the SHMEM helpers can only do 2MiB alloc=
+ations on a best effort basis.
 
-On Sat, Nov 28, 2026 at 04:19:03PM +0800, Jingyi Sun wrote:
-> The generic crash_free_reserved_phys_range() takes the range as
-> unsigned long, but its only caller, __crash_shrink_memory(), passes
-> resource_size_t values from crashk_res / crashk_low_res. On 32-bit
-> architectures with a 64-bit phys_addr_t that do not provide their own
-> helper (e.g. ARM with LPAE), a crash kernel region above 4GiB is then
+Only contiguous memory was aligned in v3, and that doesn't use the
+SHMEM helpers. But I have remeasured the performance impact of
+alignment and have decided that any gains are not worth it, so I
+dropped the custom allocator and I'm using the GEM DMA helpers in the
+soon to be posted v4.
 
-Which helper that would be?
+> In other words you don't get a guarantee that this always works and when =
+memory is fragmented the 4k fallback must work as well.
 
-> truncated to its low 32 bits when /sys/kernel/kexec_crash_size is
-> shrunk: free_reserved_page() is called on unrelated low-memory pages,
-> while the pages that were actually released from the reservation stay
-> reserved forever.
-> 
-> This was observed on QEMU (virt, cortex-a15, ARM_LPAE, 6G) with
-> "mem=1G@0x40000000 mem=512M@0x140000000 crashkernel=64M@0x150000000":
-> after "echo 0 > /sys/kernel/kexec_crash_size" the HighMem zone's
-> managed page count stayed unchanged, while the low-memory zone grew by
-> 16384 pages (64MiB), i.e. the pages at 0x50000000-0x53ffffff were
-> "freed" instead of 0x150000000-0x153ffffff. x86_64 with the same layout
-> behaves correctly.
+Yep, thanks, now that I have dropped the 2MiB alignment and am using
+the helpers, we allocate contiguous memory if at all available and
+error out if we run out of it.
 
-How is x86_64 related?
- 
-> Use phys_addr_t for the range and the loop variable, and PHYS_PFN() to
-> derive the PFN.
-> 
-> Fixes: c0bb9e45f3a7 ("kdump: Allow shrinking of kdump region to be overridden")
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Regards,
 
-Other than nits in the changelong the patch looks good, thanks!
-
-> ---
->  include/linux/kexec.h | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
-> index bac11e940e74..e21dcc316bf9 100644
-> --- a/include/linux/kexec.h
-> +++ b/include/linux/kexec.h
-> @@ -484,12 +484,12 @@ static inline phys_addr_t boot_phys_to_phys(unsigned long boot_phys)
->  #endif
->  
->  #ifndef crash_free_reserved_phys_range
-> -static inline void crash_free_reserved_phys_range(unsigned long begin, unsigned long end)
-> +static inline void crash_free_reserved_phys_range(phys_addr_t begin, phys_addr_t end)
->  {
-> -	unsigned long addr;
-> +	phys_addr_t addr;
->  
->  	for (addr = begin; addr < end; addr += PAGE_SIZE)
-> -		free_reserved_page(boot_pfn_to_page(addr >> PAGE_SHIFT));
-> +		free_reserved_page(boot_pfn_to_page(PHYS_PFN(addr)));
->  }
->  #endif
->  
-> 
-> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-> -- 
-> 2.43.0
-> 
-
--- 
-Sincerely yours,
-Mike.
+Tomeu
 
