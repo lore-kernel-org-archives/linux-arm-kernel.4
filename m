@@ -2,113 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFE0606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 20:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE157606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 20:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WNjNwqsW;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Fae1jmG9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mD4bM93x;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDcOMzuk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Okn4mF2lAldiHqHbYQLEsOFx6oK4KOjLfhVw3ww3kRQ=; b=WNjNwqsW4nVRkV
-	/H15vnsXL1TCXXLa7S8hW7RaTxU2FkBUPGVZ21p4CBltmShpwdgTsD/DjQkFUlEIdvSDK8ZCmHUOo
-	Vo0dyKmwcKPQAYm4zZSAZcjAHCmoNapyXjCB0UCWB3ncREHm1ZO2HkSjjE24Bb+dxg+1gQPTYcTn5
-	c4wbptaCLNXOo+FRbQmOIZqhC3LY+QDeLvNXRSzG4HVKaS6LaUGBR7cMUeiOf8m9DZYf87c7k4N18
-	jk3Fs38dHbd9ayvVlDXloYUzpROKnHDjB33jacA92sfxxMCKrHfQrDXPYWNRo6gBu0Y+9oHAXY3tn
-	h3IVxVtXnqL30zQfjiKg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mPZ2Ha1AWvl9g4pHPh/vvjbx+gDIzd6ahTB0Vz/Tvso=; b=mD4bM93xG07bnkKYfpCfUHER4/
+	gUaXuZmDdTrZQiJvdsrWgQVKgrivTBSHzF0/yzSdxuDS689FdPCVbK30kpLWi48ieiHgDfWQvZJx+
+	eX3iTh1rA9ElEKETOYoDpjawAZpM+v0wCegdwL/KGr5Wvu04OVntjaJyNEM+C4jOsinlJU0Ud6l5b
+	4mAkXBBC1rPRjozyBEmr4apE/42tG5vxTZZb653h/KgfB1D3k4W1cI+JSZFnSlCQ1fWUZWDcSqO8d
+	UNnFJ8maXokEFZ2bJcKw8I4oLoN9e7B1KvgrcV0Gck9Zvkumhk1hmrO0kT/QWtCdGkq/tpk+5Ppm+
+	ZQvzJMqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXlNJ-00000002Rwc-2XUX;
-	Sun, 29 Nov 2026 20:19:55 +0000
-Received: from mout.gmx.net ([212.227.15.19])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXlN9-00000002RwC-2lrK
+	id 1xXkio-00000002PeJ-2GT2;
+	Sun, 29 Nov 2026 19:38:02 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXkil-00000002PcV-0uK2
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 20:19:52 +0000
-DKIM2-Signature: i=1; m=1; t=1795983581;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:Ulmpl81Hc6S7ZguluGTgUF0lctba
-   60XvmL5GjOtiPPEThQTV7mnhZtSFJeBEa4/EWwzKwlUufco2ujF/kGKaOlnc0kw/it68kTEbHQp
-   /QdUGX/lMUf/Ut7jQeGmiBQLYGeHdO7UMVdMKnibV6ZBL1Ul+GDmSBXLAiLmMfhZZIegZijFPHp
-   SahyLLMxZzDQgNvC9vxGBtuBP9Uz2SV6E13F+RwkchNRd279CPoJlh2MiVkZmHkZFsXjZqaq/Yr
-   xBq/ibc0LAEwiV4yYwN4KxyzSJGCc/HiF4oau4ERXOgB1rlf+AOmkvttDR3wfoNEoaHpViwKnk7
-   YHfVTcTOvD0uZA==;
-Message-Instance: m=1;
- h=sha256:
-   u1lAGzmI80uF5psLEhksJFV+L9fOuJ0naCy6BJQwX6g=:
-   MtO91vAEYX3HtBVDyli+CHIDr1XPPF5LSMU1gVojJbQ=,
-  sha512:
-   TuI5cq0hTJvXP+gsyOA08JXYw9jOdCci58v8nfU7/zPLbP49SKhkrXentsXzUdSxgZ+L8j6BrLpSrr2uFpaufA==:
-   G2iWaHn/+yGVnYqPG+Kl/PYy1S9fRigmC1Xgdh7tAMGLBwBnSO5xve45hw9tHXuVLqbOcaIZuJcquj4S2XSpyw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1795983577; x=1796588377; i=wahrenst@gmx.net;
-	bh=Okn4mF2lAldiHqHbYQLEsOFx6oK4KOjLfhVw3ww3kRQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Fae1jmG9/SIy8b6NjrXrpBQ67V6Rt8EO4dpMvuz770mGXiHj6Wvq0bl+Tshi21K2
-	 tJOQH1R8FCDWgc2K8nRWhup96W0SiIHCb0C652RkknRNm7USFloiCFZAGuYhdJa8V
-	 FPtCsQmUVNTeNbxYW0hUCeOzqllWsP4yxBr8c9N+iRZPO26AeObfJSzPM/CJzCeNE
-	 kVbat2nZdYo9V/JpmTuwN9ozFLA8rGGVgCUhbcO20wW2mdL+4GaLrd5HLhxiWVFY6
-	 UGXuj/nBtTPahyB45g/2Wqn+DlIAcUOPeUPPKMjE/WVeKWl04GvSiUdiKFE2NBoDN
-	 6+8hPcs+coghWL3+Fw==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N7zFZ-1ycZLO23vf-00s0xv; Sun, 29
- Nov 2026 21:19:37 +0100
-Message-ID: <36bc39b2-9f71-4772-8999-e7aef506ab57@gmx.net>
-Date: Sun, 29 Nov 2026 21:19:36 +0100
+	Sun, 29 Nov 2026 19:38:00 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13FD11575;
+	Sun, 29 Nov 2026 11:37:55 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0D2E63F86F;
+	Sun, 29 Nov 2026 11:37:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1795981077; bh=zc+NZIEkcSQl49HE9Tzk/R/R12aJv0sv+qhF2M0R8dc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=tDcOMzukv1NMkthhQdajrSaLHaYZVcjB1RSTItfwDdZ9GDhoM9XXmYx6aZIHE39YU
+	 ypQ1pDG8neb4sCqnbWI8ddlLiTnFKggdsQP7u3mzLFOs03eNF6JreUCZPuzqU1/hLX
+	 Dtwbn+u1y32rn7L7KGTJiHxbcqVSrNf3hvGqCy1A=
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	arm-scmi@vger.kernel.org
+Cc: sudeep.holla@kernel.org,
+	philip.radford@arm.com,
+	tanure@linux.com,
+	Cristian Marussi <cristian.marussi@arm.com>
+Subject: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+Date: Sun, 29 Nov 2026 19:37:02 +0000
+Message-ID: <20261129193702.3730319-1-cristian.marussi@arm.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] ARM: dts: broadcom: bcm2711: Add DMA to i2s
-To: cleverline1mc@gmail.com, Mark Brown <broonie@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Ray Jui <ray.jui@broadcom.com>,
- Scott Branden <scott.branden@broadcom.com>,
- Kanak Shilledar <kanakshilledar111@protonmail.com>,
- Florian Fanelli <f.fainelli@gmail.com>
-Cc: Conor Dooley <conor.dooley@microchip.com>, linux-spi@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Miroslav Ondra <ondra@faster.cz>,
- =?UTF-8?B?TWF0b3XFoSBIw71ibA==?= <hyblmatous@gmail.com>
-References: <20261127-bcm2835-spi-dma-v1-0-8b134991ba2e@gmail.com>
- <20261127-bcm2835-spi-dma-v1-3-8b134991ba2e@gmail.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261127-bcm2835-spi-dma-v1-3-8b134991ba2e@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:u0w/Fa+XjJ8nizwtkvzXv1ma0DHl1hDNTz469Yd4u7OWfevst/R
- J1Ps8T/evscfaanYT5oIa7twpP+CPKxJ3R1X1kxfIaAFNzd6L+3ZeGbHB8pqc3KXpAOLftg
- vS9tVpEuTd/8AVRMJmG7V2jS5Z8Y+AU/2xeixA+1ZATBS1mriKNnrb0lOHVZg4cOPw5aIpA
- F95XqW3wS3a3IMSpxuM9w==
-UI-OutboundReport: notjunk:1;M01:P0:G7myA1m/QfE=;IKSehqJ4iKCof0cK78/+4HQ4Z/l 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 bLhrkB5WyXpZym627l9EtquOfSw0NK4lFsyvR6w==
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_121947_799192_2DD79B80 
-X-CRM114-Status: GOOD (  14.93  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_113759_344614_0626C3D7 
+X-CRM114-Status: GOOD (  12.11  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,57 +70,115 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 27.11.26 um 16:21 schrieb Kry=C5=A1tof =C4=8Cern=C3=BD via B4 Relay:
-> From: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
->
-> On BCM2835/6/7, i2s gets its DMA channels from bcm2835-common.dtsi.
-> Commit 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
-> added the BCM2711 DMA controller but gave i2s no channels, although the
-> binding requires them. The driver has no PIO fallback, so on BCM2711
-> i2s fails to create its PCM and no sound card using it can register:
->
->    bcm2835-i2s fe203000.i2s: Missing dma channel for stream: 0
->
-> Add the same dmas as on BCM2835/6/7; the BCM2711 legacy DMA engine uses
-> the same DREQ numbers.
->
-> Tested on a Raspberry Pi 4 B with simple-audio-card and a dummy S/PDIF
-> codec: 48 kHz/S16 and 192 kHz/S32 stereo play without xruns.
->
-> Fixes: 7dbe8c62ceeb ("ARM: dts: Add minimal Raspberry Pi 4 support")
-> Signed-off-by: Kry=C5=A1tof =C4=8Cern=C3=BD <cleverline1mc@gmail.com>
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
 
-Thanks
-> ---
->   arch/arm/boot/dts/broadcom/bcm2711.dtsi | 5 +++++
->   1 file changed, 5 insertions(+)
->
-> diff --git a/arch/arm/boot/dts/broadcom/bcm2711.dtsi b/arch/arm/boot/dts=
-/broadcom/bcm2711.dtsi
-> index 8ebf52b20c66..0680a0b1ca67 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm2711.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm2711.dtsi
-> @@ -1140,6 +1140,11 @@ &i2c1 {
->   	interrupts =3D <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH>;
->   };
->  =20
-> +&i2s {
-> +	dmas =3D <&dma 2>, <&dma 3>;
-> +	dma-names =3D "tx", "rx";
-> +};
-> +
->   &mailbox {
->   	interrupts =3D <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
->   };
->
+Reported-by: Lucas Tanure <tanure@linux.com>
+Closes: https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
+Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
+---
+RFC since it ahas to be tested on AMLOGC affected devices and maybe the quirk
+matching rules updated.
+
+v1 --> v2
+ - also access to the field MUST not be attempted, as reported by Sashiko
+---
+ drivers/firmware/arm/scmi/clock.c  | 20 ++++++++++++++++++++
+ drivers/firmware/arm/scmi/quirks.c |  2 ++
+ drivers/firmware/arm/scmi/quirks.h |  1 +
+ 3 files changed, 23 insertions(+)
+
+diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
+index ed93970c3b87..08f0db58661a 100644
+--- a/drivers/firmware/arm/scmi/clock.c
++++ b/drivers/firmware/arm/scmi/clock.c
+@@ -355,6 +355,19 @@ scmi_clock_get_permissions(const struct scmi_protocol_handle *ph, u32 clk_id,
+ 	return ret;
+ }
+ 
++#define QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING				 \
++({									 \
++	/* Ignore clock_enable_latency, always missing in the reply */	 \
++	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x2)			 \
++		rx_size = offsetof(struct scmi_msg_resp_clock_attributes,\
++				   clock_enable_latency);		 \
++})
++
++#define QUIRK_CLK_ATTRIBUTES_LATENCY_IGNORED	\
++({						\
++	clk->enable_latency = U32_MAX;		\
++})
++
+ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
+ 				     u32 clk_id, struct clock_info *cinfo)
+ {
+@@ -368,6 +381,8 @@ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
+ 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
+ 		rx_size -= sizeof(attr->clock_enable_latency);
+ 
++	SCMI_QUIRK(clock_attributes_latency_missing,
++		   QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING);
+ 	ret = ph->xops->xfer_get_init(ph, CLOCK_ATTRIBUTES,
+ 				      sizeof(clk_id), rx_size, &t);
+ 	if (ret)
+@@ -386,6 +401,9 @@ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
+ 		if (PROTOCOL_REV_MAJOR(ph->version) >= 0x2)
+ 			latency = le32_to_cpu(attr->clock_enable_latency);
+ 		clk->enable_latency = latency ? : U32_MAX;
++
++		SCMI_QUIRK(clock_attributes_latency_missing,
++			   QUIRK_CLK_ATTRIBUTES_LATENCY_IGNORED);
+ 	}
+ 
+ 	ph->xops->xfer_put(ph, t);
+@@ -1014,6 +1032,8 @@ scmi_clock_config_get(const struct scmi_protocol_handle *ph, u32 clk_id,
+ 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
+ 		rx_size -= sizeof(resp->clock_enable_latency);
+ 
++	SCMI_QUIRK(clock_attributes_latency_missing,
++		   QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING);
+ 	ret = ph->xops->xfer_get_init(ph, CLOCK_ATTRIBUTES,
+ 				      sizeof(clk_id), rx_size, &t);
+ 	if (ret)
+diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
+index 9ed5ce4feded..f07de6b9b7f4 100644
+--- a/drivers/firmware/arm/scmi/quirks.c
++++ b/drivers/firmware/arm/scmi/quirks.c
+@@ -172,6 +172,7 @@ struct scmi_quirk {
+ /* Global Quirks Definitions */
+ DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
+ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
++DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
+ 
+ /*
+  * Quirks Pointers Array
+@@ -182,6 +183,7 @@ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
+ static struct scmi_quirk *scmi_quirks_table[] = {
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
++	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
+ 	NULL
+ };
+ 
+diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
+index d8ba60b95652..11b57ffb2d4d 100644
+--- a/drivers/firmware/arm/scmi/quirks.h
++++ b/drivers/firmware/arm/scmi/quirks.h
+@@ -48,5 +48,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
+ /* Quirk delarations */
+ DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
+ DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
++DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
+ 
+ #endif /* _SCMI_QUIRKS_H */
+-- 
+2.54.0
 
 
