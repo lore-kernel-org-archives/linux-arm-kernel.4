@@ -2,64 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE7A606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93744606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tOipFWVj;
-	dkim=temperror header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=MoEyIP header.b=TXGz/bI/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3bxbQPNF;
+	dkim=temperror header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=MoEyIP header.b=h+sSBFGR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mWucQTu1TaBmJMfiM3lszjkz2QiHt7bmlJiqMOG/ycE=; b=tOipFWVjvf7S2I
-	FX/i+E3Ky/fYsJPqGXETLAm2Os+cljqnBJ5PjYH2y6GJxRzy/8tqy2S1sdjLNkBGb5EwMda39DkqX
-	kamDnf37QCsU2HelvUuq9le6HfIy78ddhCgnNUBuR9bo1sMA7HejMwQnzRI4+KTrLuDLp7W8fegXK
-	JdyG82AUt5YHyGHMl7UmIUrAe0XfV8+NagYtNjPB3jprHV/jIDCru4QM2MEH/BOKG1ivH2yVtRcwm
-	93zfPxjh4C0w7Dik7pYXwsGs8Zg9Psp1dlIvUpKxOlUVml8kzcaPpmczgtTxBL5K/IDLZOfwl487S
-	fDO/LU/onkawh810Zonw==;
+	List-Owner; bh=V7sBKStH5eIkho9bwZPdOYqGv6J0KNP4Tt/jEjSd40c=; b=3bxbQPNFFC0vks
+	a4D5Cycbgjg9qGsruOPSojBEIc6n+x5R1ZGIiiOufRw5q39ERIgk5CF6NtRyn2ZE0ghcyY5pwTdfM
+	eb/AGRdFIjR87EGmWabJ3r43XhvE+IU62s43H/8chTL7NahMAJlpycKDdP2+u32uiv07XTqnyjzSl
+	4v352pmETy0t/kcAbSQP19jdn98vBVvyXBl/qEwSV6FxPNb9EqpiiafVzrXlROD7+pAr5iwQ5QzOO
+	+t+nurVPHck3w+gED/K5Dsl4+4+rnykb4JCRtzYZUGwrej8OQ17MPFTqszgR2CPj/M6rpAOgrpo0Y
+	DGj+4pHR1sFvx1JDahgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0rW-00000004XtD-1H3T;
+	id 1xY0rW-00000004Xtj-21ut;
 	Mon, 30 Nov 2026 12:52:06 +0000
-Received: from esa3.hc555-34.eu.iphmx.com ([207.54.77.50])
+Received: from esa1.hc555-34.eu.iphmx.com ([23.90.104.144])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0r4-00000004XlA-04wQ
+	id 1xY0r6-00000004Xmg-3JvZ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:51:40 +0000
+	Mon, 30 Nov 2026 12:51:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
-  t=1796043097; x=1827579097;
+  t=1796043100; x=1827579100;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=BAc8zF8qWs4khX6bfZ1lpkgoCKvNp2qOYJSfFJ8kldI=;
-  b=TXGz/bI/P4FDydLkZGeANHQ4mysk+gHdJI2lZ+c1yEoxEY1RhvjdL0Vb
-   pwywNSUpEC9E2WqpW3gdOZg7VTIVUUyGoOVCOBlStpuEbw9CfIfSVsjfW
-   JNpqIeu21Xjwyyf2/9gp1BAhxcyM1JfjA+YMKy/57PFAKFgLZBFyWYaAd
-   plPrpUDrt20/rJ1L1QHyuaIb5vUfCZQnMOlLH87Z1EfbNJ1zJioT0ZZU7
-   9JkN6QMYbrS0eLJqDachqUeMjlEgWs1HTl3V73HCfyzAZmmyAnJCTMquZ
-   J/UjsZ1pRT2nfiqCTC0VF8mbLOb/jFIGZHqACAWelwxA7R7fxU4p+5OmL
-   Q==;
-X-CSE-ConnectionGUID: 0toOlNhlSvatwQeS9uCJSQ==
-X-CSE-MsgGUID: NXgWqSI1TL+cGvybIjYuJQ==
+  bh=KeMuRCemdc9yyFs7EddcUA1FAz8/3HYJEujTJJXsJ3k=;
+  b=h+sSBFGROfbQM/TheV6vQb23Dhow3aa8PjxCVTkSP1/sFXiFIexWXxxj
+   WrnAN5Uhy5vTU8HEaAnvV4knHEzK1niBsF4knN6QrTEVjDHSN29vuSYB6
+   ncRiofe6aPCaelzZQPk/RwSFyjzviPKUHyRF4nSMEcr7AezJdU6E+h9OF
+   ZeqXlpDY8AXgo74G8tsaLpPIBOH4edbucWaCdkgqpFgEz3qnJv6920xH8
+   F4/2MVgqhDAYjOjT3M6Q5HXU4q8OwiSf7valuPxqQoFsfwHBQ00juCyWF
+   WP3Vdyax4+90d4ZEKdqp/i/ompRhRu5uVHEN984l0E5zhLIL/G71H1y5u
+   g==;
+X-CSE-ConnectionGUID: hR02asKpRZ2TGZKAoywGFw==
+X-CSE-MsgGUID: MCe7MK+WSf2es6Xu31N08A==
 X-Amp-Result: SKIPPED(no attachment in message)
 X-Amp-File-Uploaded: False
-Received: from unknown (HELO ces04_data.me-crop.lan) ([146.255.191.134])
-  by esa3.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:34 +0200
-X-CSE-ConnectionGUID: e0Kh59FsQwC8oZUNTzII4w==
-X-CSE-MsgGUID: cebiU33gQQuEbV5d+2x+XA==
+Received: from unknown (HELO ces02_data.me-corp.lan) ([146.255.191.134])
+  by esa1.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:39 +0200
+X-CSE-ConnectionGUID: sIDP3fKGSYOZWx03rm/1pw==
+X-CSE-MsgGUID: RFnAV0LeSMKsEZw1t9e9LA==
 Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.3])
-  by ces04_data.me-crop.lan with SMTP; 30 Nov 2026 15:00:02 +0200
-Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:33 +0200
+  by ces02_data.me-corp.lan with SMTP; 30 Nov 2026 15:00:07 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:37 +0200
 From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Date: Mon, 30 Nov 2026 14:51:10 +0200
-Subject: [PATCH 2/6] dt-bindings: perf: Add Arteris FlexNoC interconnect
+Date: Mon, 30 Nov 2026 14:51:14 +0200
+Subject: [PATCH 6/6] MIPS: eyeq6_defconfig: Enable Arteris FlexNoC PMU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-flexnoc-pmu-v1-2-76c1ecf6f188@mobileye.com>
+Message-Id: <20261130-flexnoc-pmu-v1-6-76c1ecf6f188@mobileye.com>
 References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
 In-Reply-To: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
 To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
@@ -77,8 +77,8 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
  Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_045138_343701_ACE313EE 
-X-CRM114-Status: GOOD (  18.04  )
+X-CRM114-CacheID: sfid-20261130_045141_149609_F28A3210 
+X-CRM114-Status: GOOD (  12.28  )
 X-Spam-Score: -4.0 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,100 +97,34 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a Device Tree binding for the Arteris FlexNoC interconnect used by
-the performance monitoring driver. Each node describes a single service-
-network register range where hardware units (including packet probes) are
-discovered at runtime.
-
-Document the optional "arteris,counter-bits" property for counter widths
-that cannot be read back from hardware, and the optional "label"
-property used to name the resulting PMUs.
+Enable CONFIG_PERF_EVENTS and build CONFIG_ARTERIS_FLEXNOC_PMU as a
+module for EyeQ6 platforms.
 
 Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 ---
- .../devicetree/bindings/perf/arteris,flexnoc.yaml  | 74 ++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+ arch/mips/configs/eyeq6_defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/perf/arteris,flexnoc.yaml b/Documentation/devicetree/bindings/perf/arteris,flexnoc.yaml
-new file mode 100644
-index 000000000000..ed8f68da7062
---- /dev/null
-+++ b/Documentation/devicetree/bindings/perf/arteris,flexnoc.yaml
-@@ -0,0 +1,74 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/perf/arteris,flexnoc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Arteris FlexNoC interconnect
-+
-+maintainers:
-+  - Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-+
-+description:
-+  An Arteris FlexNoC interconnect gives run-time access to the registers of
-+  its hardware units, such as observation probes, sideband managers and error
-+  loggers, through a service network. The units are mapped one after the
-+  other in a single register range, in blocks of 128 to 1024 bytes, each
-+  starting with the same identification registers. Units are discovered by
-+  reading those registers; a SoC usually has several FlexNoC instances, each
-+  with its own set of units. Packet probes with statistics counters are
-+  exposed as performance monitoring units.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - enum:
-+              - mobileye,eyeq6h-flexnoc
-+          - const: arteris,flexnoc
-+      - const: arteris,flexnoc
-+
-+  reg:
-+    maxItems: 1
-+    description:
-+      The range of unit registers of the interconnect. It must not extend
-+      past the last unit; registers in gaps between units answer with a bus
-+      error, but the range must be backed by the service network.
-+
-+  arteris,counter-bits:
-+    description:
-+      Width in bits of the statistics counters of the packet probes of this
-+      interconnect, which is a build option of the NoC that cannot be read
-+      back from the hardware.
-+    minimum: 8
-+    maximum: 32
-+    default: 32
-+
-+  label:
-+    description:
-+      human-readable name for the interconnect node
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        noc_ncore_ccti: interconnect@d1d00000 {
-+            compatible = "mobileye,eyeq6h-flexnoc", "arteris,flexnoc";
-+            reg = <0 0xd1d00000 0 0x1000>;
-+            label = "flexnoc_ccti";
-+        };
-+
-+        interconnect@48419000 {
-+            compatible = "arteris,flexnoc";
-+            reg = <0x0 0x48419000 0x0 0x1000>;
-+            arteris,counter-bits = <24>;
-+        };
-+    };
+diff --git a/arch/mips/configs/eyeq6_defconfig b/arch/mips/configs/eyeq6_defconfig
+index 0a00a201937b..a3beb0b19806 100644
+--- a/arch/mips/configs/eyeq6_defconfig
++++ b/arch/mips/configs/eyeq6_defconfig
+@@ -19,6 +19,7 @@ CONFIG_USER_NS=y
+ CONFIG_SCHED_AUTOGROUP=y
+ CONFIG_BLK_DEV_INITRD=y
+ CONFIG_EXPERT=y
++CONFIG_PERF_EVENTS=y
+ CONFIG_EYEQ=y
+ CONFIG_MACH_EYEQ6H=y
+ CONFIG_MIPS_CPS=y
+@@ -86,6 +87,7 @@ CONFIG_MMC_SDHCI_PLTFM=y
+ CONFIG_MMC_SDHCI_CADENCE=y
+ # CONFIG_IOMMU_SUPPORT is not set
+ CONFIG_RESET_CONTROLLER=y
++CONFIG_ARTERIS_FLEXNOC_PMU=m
+ # CONFIG_NVMEM is not set
+ CONFIG_EXT4_FS=y
+ CONFIG_EXT4_FS_POSIX_ACL=y
 
 -- 
 2.43.0
