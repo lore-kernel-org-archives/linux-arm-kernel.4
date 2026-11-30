@@ -2,75 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18354606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:29:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69306606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MpkQRw4y;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1KbAUYgB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eMDElKJT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bRirOhxT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TibLvA7bNfWtCmuf9GlDDSmbMckui4JZeUmIUIupxCc=; b=MpkQRw4y3rVZzq
-	dVVrIn4uzPnhR9g1NDjV2YET2OSQ0T9mZ2W2hfumWLmkKph3LrmhkFJDPnIg+CJyJMSfj6jLduV2l
-	vUMNbQRnGgA6vRFwI+PKAKc61J5At7mjTYX4CobKvsE5vUEcHJUu03ksci23s8UmAyEi3Eyc/4oie
-	0CTj/wzg3LAURj8jqKIqzvQL83vFTpjLPVYc6aGG4qgy4NxasZINxRFuOJIKTR7ErTOAgjwteWAVn
-	OwsEiiRntyXKFHsFiMgae/Ff2BjkUM5ft2IwZgf8hZ0v84xVpiRynUayw9A8Wl8mqDL0ePfsYjayN
-	JyAKvPyZKHJ89wGpmJ6A==;
+	List-Owner; bh=6KlVNI76yWbkVoOv/a7QFtjpi3CvhG/TsW/a0ut2xHA=; b=eMDElKJTsqRsBm
+	1JiPUxE7k+OFcSZzeZ3KD7SUAZBncfgGDgE3sDrizpVH0giL+p03qbRicrm4gVCM1RUOJjfU5HViR
+	hd35A3+93nIXwZLbVNeaj4KhtLcX2zHzGaq1hbdq51Zyqb+9KYp7AqYoTgkzaNcmS3JN28BHKHTHq
+	9NGdFWneblxXpPfKpH5zocaS8omDI5bB/7nlJLtlcil9NW+TaPv4PERHvp1+6qsnvem/TekRz+e6n
+	pxrqv7o6l6X3BH7EAxogvwPjYfCYUG6GF0GosYlhqRj1j1fZTI5hKSI5Um6yIu1f0HgShv4YYbAaL
+	OhQ/Z1MWU2rwws9bfSCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0VR-00000004UrW-2M5R;
-	Mon, 30 Nov 2026 12:29:17 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xY0cY-00000004Vp7-2ma5;
+	Mon, 30 Nov 2026 12:36:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0VD-00000004UlF-2cLa
+	id 1xY0cW-00000004Voo-3ocw
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:29:04 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2343CC2AC67;
-	Mon, 30 Nov 2026 12:29:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0DFC46007C;
-	Mon, 30 Nov 2026 12:29:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7D9FB11EA021B;
-	Mon, 30 Nov 2026 13:28:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796041737; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=TibLvA7bNfWtCmuf9GlDDSmbMckui4JZeUmIUIupxCc=;
-	b=1KbAUYgBQUkuW1xBBgmR0eQvxQI9KfU20CcPDD6CiIg6Fxj13JJrO88u1sSSYdmSKb9r/v
-	PULbjT4fOfcwykOO5XNMvTlabZgpSBUm21hJIVQ+N2Cu8v/MvWxPCBV9loM5QYgrH+6wX1
-	DKVwQKzulbrhnxO45mdZYLxXZj/JuWjBAX/dddwzNBIC9EoUIWxENoXegjYqCoML0BzARS
-	lBdLeh4L4EgdClQopde5TQddZ+2YEWc0Dxz4OTmFl3jtvhiWyQwA73VFE7T5Qw38GavUpg
-	z9UhQhaASH4mC4yVcImVek5bJWaKpF/LYJjIJppaZfd1IvBniWybmwgJtFtrUg==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Mon, 30 Nov 2026 13:28:27 +0100
-Message-ID: <20261130122827.157946-3-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130122827.157946-1-paul.cercueil@bootlin.com>
-References: <20261130122827.157946-1-paul.cercueil@bootlin.com>
+	Mon, 30 Nov 2026 12:36:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5D4FF40A8A;
+	Mon, 30 Nov 2026 12:36:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFC71F000C1;
+	Mon, 30 Nov 2026 12:36:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796042196;
+	bh=6KlVNI76yWbkVoOv/a7QFtjpi3CvhG/TsW/a0ut2xHA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bRirOhxTN2lyBIq0ySilFXV5YPh8bcm68x7dCzwuZATO2euv6QRqHmL0JeH/mrUey
+	 15jdgkpQGzoeEmejbVyLUECw/c4EOPhVIeMILBLgKMQfbrGA2v6lU4ZNsYP8fVzbyZ
+	 a7ywhkchjxLLmYD1Xok1u3fz+iDFIhy/2d5HHeTxGyNhLrLxTMgbhKh6pvU+RZy0Wf
+	 FIV8JccAmnz+PeRaMEVHuRauq51zh9a3MtfeDp1yIh3HYlMkN8g0U2IyIbx6ogiLgq
+	 1Ummer21mQI3OcBIA+M+cEQWt7JgZyKztn67hdb+JONUAcakWw+TTcShE7N2+lmzTl
+	 LkXqOxGZueEiw==
+Message-ID: <d3c8ba6c-583d-4578-bb23-b2d0698fcaef@kernel.org>
+Date: Mon, 30 Nov 2026 13:36:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_042903_816426_9F0A0D22 
-X-CRM114-Status: GOOD (  13.98  )
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH 0/6] i2c: remove redundant
+ pm_runtime_dont_use_autosuspend() calls
+To: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Chris Brandt <chris.brandt@renesas.com>,
+ Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+ Alain Volmat <alain.volmat@foss.st.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+ linux-renesas-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+References: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,67 +77,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks. If we can't find our clock there,
-fall back to the regular path.
+On 09-Nov-26 21:50, Joshua Crofts wrote:
+> Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
+> driver core is now responsible for undoing any
+> pm_runtime_use_autosuspend() calls on driver exit.
+> 
+> Remove the redundant function calls.
+> 
+> NOTE: Some drivers in drivers/i2c/ still keep their calls because they either
+> rely on pm_runtime_dont_use_autosuspend() before pm_runtime_disable() to flush
+> pending autosuspend delays and trigger synchronous runtime suspension,
+> or operate on a parent device rather than the platform device itself.
+> 
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+> ---
+Hi, another ping on this series!
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+Thanks!
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
-
-v6: New patch
----
- drivers/clk/clkdev.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..396715f30ff0 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,7 +101,9 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
- 	struct clk_hw *hw;
-+	struct clk *clk;
- 
- 	if (dev && dev->of_node) {
- 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
-@@ -108,6 +111,13 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
- 
-+	if (dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		clk = clk_get(&adev->dev, con_id);
-+		if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
-+			return clk;
-+	}
-+
- 	return __clk_get_sys(dev, dev_id, con_id);
- }
- EXPORT_SYMBOL(clk_get);
 -- 
-2.47.3
-
+Kind regards,
+Joshua Crofts
 
