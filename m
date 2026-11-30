@@ -2,66 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59015606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB3B606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:03:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=el/D0wQ9;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=jud1nJgm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qUYZ2cUt;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iNETuPVj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=THjcusyI3zcSNIocW/EePSHbZrOiLLsLzK4x3y5/l3o=; b=el/D0wQ9C5+K3M6R/oT2mVogZq
-	LTsmgpPRvwLCbnYcp5HwQezXYC1LPoyD/tGaktSQASgSaBfuSl1ZiWB09CqBJ9/AqFLGpWiiIL2kS
-	i13BzJCOqJvzhc/DASbdBUyCM6PwexJIvn8qjll6qQ48esMRJG1ojsZeeBbN72urpy7jj/ui/Y35L
-	p3YcvYVsiTqMkkay98gYcjdhWxCLTxZ0le+NTd0q3wjPRDs/G8GZi4FfhjZ13XLv28PRAZEnGBLLg
-	FYEUt0ydbAjhz3UTlR6kBrKy9S7VsMjHhPcjuer/mO7YcJFa6AlYaPjdL2nX7DUHOAI4Sv2Ibg0hH
-	RiJL0voA==;
+	bh=rHZsoYbqOSHXZMxfaVYuIU6FBF/AOnJu5QDfSZ/zey0=; b=qUYZ2cUttcEgVueKl4nKgkrhOP
+	ZeC8VMBj1K2vpPKK9GKTpY6HIkKJJOwb2L5yp8NBZld9KBZKVMCNi+W0UAITO/dxDiSGZvLT77O6I
+	oCjYp9UVr/xB5mbM48Sh8Q9Ndv7sdWyLSpFmSQu4aeuH7829V+iWkPVOvNobm1YkEUveOE160Mpzh
+	UN0WJaYH2OtTLdiMZzdNOk/lRuyUWEVyxd4KOaulDv9OmbSmaGe2HJuevHaS5GUCvMVgKAHtIJX0w
+	f2lB6RbXsrWtGjQkzBK40R+P9mSNBGL/jpsRiZRtl1pOq/k+1v6T2pq2cuHrlGSb91rseMiBz/3R4
+	BPm3Obvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1xc-00000004p4e-1HOK;
-	Mon, 30 Nov 2026 14:02:28 +0000
-Received: from sender6-pp-f112.zoho.com ([165.173.180.112])
+	id 1xY1TW-00000004ifV-2PD8;
+	Mon, 30 Nov 2026 13:31:22 +0000
+Received: from m16.mail.163.com ([117.135.210.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1xZ-00000004p3z-0rte;
-	Mon, 30 Nov 2026 14:02:26 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796047336; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=eBGgQ9zqIvWYQkg8BnG4GXcXHPeo9b4C0A8cudhJjdVy17eYYvLB25zX8FYG2zSQiRW+xkgUBZwPO4xgEVI09rDVrxcXjA9sQFYKOV8lR/4y+hLhpw0CbITelWfw9y5vlw0/FWZXgXloUmivSeTU4L8rCqINgLxZn3heT1tBimM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796047336; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=THjcusyI3zcSNIocW/EePSHbZrOiLLsLzK4x3y5/l3o=; 
-	b=K3KYjg8hyHMvrS67z8uoxgr9xIpkx9dxuUM4mbzblrBBIu2+mYKIlGPAjtbDtdZxU4PwLtZPhgqeiAGUQMpqMRBdryK2Toboq1o7ZDtdO1gDD+Vt8FZjgSAMR8v8QWqUEeqZX0/IMgeg+VpNdmLjqQoPKL1w0RwrdYDU9F1O6vc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=jud1nJgmZGJhukpHSdIo7KUzwEgiN/anJREwIb9S6GjbNu2MMEZoxgIX1vjCu5VAnpRLNbLB7ADsvrzCHxDUwGh+Ld8CNpQcaus4ttrayEtyCt68rOMUSXFlzIC+Mhx4zCdMkxAuI6KSPEsvDFsjuaPx8OeERia+Ch4R7FuUsaU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=THjcusyI3zcSNIocW/EePSHbZrOiLLsLzK4x3y5/l3o=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796047331557922.285216659971;
-	Mon, 30 Nov 2026 06:02:11 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Jiawen Liu <liu1298662399@gmail.com>, linux-pm@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Subject: Re: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors
-Date: Mon, 30 Nov 2026 15:02:05 +0100
-Message-ID: <W4iB1xBkSaKt5c7jvaHFlQ@collabora.com>
-In-Reply-To: <20261130-glorious-lemur-of-resistance-2eabd1@quoll>
-References: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
- <20261130-glorious-lemur-of-resistance-2eabd1@quoll>
+	id 1xY1TL-00000004iZm-2Vhf;
+	Mon, 30 Nov 2026 13:31:18 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rH
+	ZsoYbqOSHXZMxfaVYuIU6FBF/AOnJu5QDfSZ/zey0=; b=iNETuPVjpllS/5fakF
+	hqEhWmwDWS0w0bmoIQlwKhA0gchF6jz2m08sSXRiIdwFeUz8Ebw6zbCSPtprUeq3
+	LHvsEczHlD8U2vFLstJ+vv0w4PpKdmej83GZ4vL2l/1wKl5+QWoMDoQuFCJKhaGn
+	h25v3sAgzDIAgY/ILpgmi55p0=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wB3n5l_eg1rRi96Kg--.59491S2;
+	Mon, 30 Nov 2026 21:30:40 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: neil.armstrong@linaro.org
+Cc: mchehab@kernel.org,
+	khilman@baylibre.com,
+	jbrunet@baylibre.com,
+	martin.blumenstingl@googlemail.com,
+	linux-media@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] media: meson-ge2d: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:30:37 +0800
+Message-ID: <20261130133037.84849-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wB3n5l_eg1rRi96Kg--.59491S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CryUZr43Xr13AF4DKry3Jwb_yoW8GFWxpr
+	Z7Ka4xAr97XrW5KF1jva47uFW8JwnaqFW7GryrZwnF9r98ZFnIk34j9a1a9r98Ars7Aa1a
+	qrWrKanIvF4DArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUb2-bUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QDcpWsNeoBwFwAA3v
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_060225_320346_0985665C 
-X-CRM114-Status: GOOD (  25.73  )
+X-CRM114-CacheID: sfid-20261130_053112_060751_373578DD 
+X-CRM114-Status: UNSURE (   8.22  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -73,87 +76,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Monday, 30 November 2026 03:11:49 Central European Standard Time Krzysztof Kozlowski wrote:
-> 
-> On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> > The MT8196 variant can fail to prepare the EB clock if its provider is
-> > removed after lookup and no managed device link serializes removal
-> > with probe. mtk_mfg_mt8196_init() ignores the error and reads the
-> > revision register without acquiring a clock reference. If the read
-> > returns, the unmatched release can trigger the clock framework's
-> > already-disabled and already-unprepared warnings when the respective
-> > counts are zero. Variant initialization then reports success.
-> > 
-> > Return the clock error before reading the revision register. The
-> > existing dev_err_probe() path reports and propagates the error. After
-> > a successful clock enable, release the temporary clock reference after the
-> > read.
-> > 
-> > Static review verified the error
-> > and success paths, and the driver object built with arm64 defconfig.
-> > git diff --check and checkpatch.pl passed. Runtime and hardware
-> > reproduction were not performed.
-> > 
-> > Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
-> > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
-> > ---
-> >  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
-> >  1 file changed, 4 insertions(+), 1 deletion(-)
-> > 
-> 
-> You sent multiple independent patches, to multiple independent
-> subsystems. The amount of these patches clearly suggest this was
-> AI generated and most likely not tested.
+ge2d.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
+VIDEO_MESON_GE2D does not select REGMAP_MMIO. The driver can
+therefore be enabled without the required register-transport
+implementation and fail to build.
 
-The one patch of theirs I did review did end up being nonsense,
-so yes you're spot on in your assessment I think:
-https://lore.kernel.org/linux-arm-kernel/LUJ0Hv_lSZ-inrMBSS0Lrw@collabora.com/
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-This patch has a higher chance of being real (the HW id reading function
-is the first time the clock is enabled, so ignoring an error here could
-be unpleasant) but I also don't think people like this should get the
-credit. Plus,
+The issue was found by our static-analysis tool and manually reviewed.
 
-> >After a successful clock enable, release the temporary clock reference
-> >after the read.
+Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-is complete nonsense. This is already done and the patch changes nothing
-here, and this isn't a "clock reference".
+ drivers/media/platform/amlogic/meson-ge2d/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Kind regards
-Nicolas Frattaroli
+diff --git a/drivers/media/platform/amlogic/meson-ge2d/Kconfig b/drivers/media/platform/amlogic/meson-ge2d/Kconfig
+index 312c416..ba51bd6 100644
+--- a/drivers/media/platform/amlogic/meson-ge2d/Kconfig
++++ b/drivers/media/platform/amlogic/meson-ge2d/Kconfig
+@@ -5,6 +5,7 @@ config VIDEO_MESON_GE2D
+ 	depends on ARCH_MESON || COMPILE_TEST
+ 	select VIDEOBUF2_DMA_CONTIG
+ 	select V4L2_MEM2MEM_DEV
++	select REGMAP_MMIO
+ 	help
+ 	  This is a v4l2 driver for Amlogic GE2D 2D graphics accelerator.
+ 	  GE2D is a standalone 2D graphic acceleration unit, with color converter,
 
-> 
-> More importantly, you sent all this work without properly organizing
-> relevant patches into patchsets. This makes reviewing difficult
-> and might cause multiple reviewers to address the same issue.
-> Replying to the entire set is impossible and requires handling each
-> patch independently, instead of applying or discarding the set.
-> Maintainers also won't see the bigger picture of your work. Quite
-> worrying.
-> 
-> Please read kernel documentation BEFORE posting more work. It will
-> explain you how to identify subsystems, how to organize your work per
-> subsystem (so a patchset grouping multiple patches with a short cover
-> letter), how to document the issue discovery method and what was
-> or was not tested.
-> 
-> Best regards,
-> Krzysztof
-> 
-> 
-> 
-> 
-> 
-
-
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
 
