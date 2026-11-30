@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB81B606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 19:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3A7606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 19:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aMMAFf9X;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=f6hwS0zC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QtB8S7NG;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=HmebTqoK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; b=aMMAFf9X/+C78e
-	C/eddBCvAvRU1EZf9YfiWIQcxtIwDFLiFXzIp+KeMwqtr5znwT5DUWFa+saNbTFmbVscDD8qi2ogp
-	GAxvJ5K+uZ8OrIpCKev/nt5LX11vftFBVwJFQtwmS/pAps8k3oXUnhQIXFXpKZ8im63GuyjHgb9Z1
-	WDSivimFnf6DBSfoskg74nAn4S7Iyj7Xm1QdDYaq3ldUV4hRV5+hlCAXJKxiNdx+ClYORFY5+cuUM
-	2NF6+V4V4KjB1hDG+xPIzU3o9wu1A2YK3q/k9iMI9dTlNEVhVVl90pe8tdDyJRXiPYPm3NHnaG24o
-	ofXTl7gPNHkL7dJfu03w==;
+	List-Owner; bh=PgtLfiwquFra84GqOT0bHZ9kcbwvxdncW0luKBJ5G4A=; b=QtB8S7NG9RpzQI
+	p7WI6+4fCmOBx4p+EzCt7F5HRdl1G1lopPJTeO96zaVYlfPNCw5OGXfI5DPyD8yL2gzYlIMrHl8ch
+	xauINZpHFd0hXskjyNhd7ZbrIqJlUtQS7HUne4qL56vM6zxTH39LSkGezbECMap4DeUWizbuyCAwU
+	QQFePdWgpOLfOpGYGYuIdyMnZ8a0NpnRmL9sbe9UXVRkdrBBa+seu7OoG5dCjemAQ3nMMg0Ppvgkq
+	Ja56yM+2Rm8Sac8TSWGr2OFsOiCyo8gFmXsLxoR5XrP8g76Koya5Dtu/r/pLTWHwpaNoITVg5lKvx
+	lo49qwVnH/v1XeT+Pwew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6l8-00000005iSE-2ION;
-	Mon, 30 Nov 2026 19:09:54 +0000
+	id 1xY6lS-00000005iYV-00M5;
+	Mon, 30 Nov 2026 19:10:14 +0000
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6l6-00000005iQs-1ecU
+	id 1xY6l8-00000005iQl-2mie
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 19:09:53 +0000
+	Mon, 30 Nov 2026 19:09:56 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
 	Reply-To:Content-ID:Content-Description;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796065792; x=1797275392; 
-	b=f6hwS0zCHkpyTCGf3silaXWJhmQ/VhPIc7KCA0Ra72kZTj4ExfK1DyRN+sC4iN6qJYPwRSsoLFu
-	3VcUUDvWDyNTk6kayfcfcl5CaSI+0/tGEGx5lzrW6vD1ME1cF2L1UcC9lXPD0uNH6N1744t8NP98E
-	R3tWKUgtHpvg+w0e8eik4IolyYFov+kfoMFdQHVakWrsUChFEHWHUourCjVw5W/PelFhJLqcoDmtW
-	U8skiF3D7aNi3QCuPa4cRPglKosuL9Qmvxanu3ujw53Yl1OL94xW3yJ0Vvl3KkUBzPpIRkI9jH9BT
-	ht9ZtaG5s1tG3rdKJ71ngqZLBU8K/X0psArQ==;
+	bh=PgtLfiwquFra84GqOT0bHZ9kcbwvxdncW0luKBJ5G4A=; t=1796065794; x=1797275394; 
+	b=HmebTqoKsQTHVxIm6WoaQ/Bsc1qTpMVnxZFF5gtILq9vgUcP8v/i2PsZqSezybzlOZrx0wEA4Dh
+	x+pp1+ep62LzP/G3RDFe8L4EcGuvqJNgK0pXBSElnjo3PYbc4l7ZYl69oH81jQ58XJxBihRrqrTcR
+	0v7PMsjHtzmqFSJgEawlKGls2nHt+dEatoR/tRGESwufl37w6KnNpn1eY6VzeTS8DoySqy889lt+I
+	Z73gpfveSQ/zl5xXzwUFsK+8cJFfb8KWY/wklRgVIVWmskSu1o3CTTxaIqYlY5S+OGESf6HIhxgyk
+	Rb142L3jFqkGoSy5Ktju4DcTc6DXLPAr+lfw==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 30 Nov 2026 20:08:09 +0100
-Subject: [PATCH 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+Date: Mon, 30 Nov 2026 20:08:08 +0100
+Subject: [PATCH 2/4] video: backlight: Add Awinic AW99703
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bl-aw99703-upstr-v1-3-986a15505ad7@kemnade.info>
+Message-Id: <20261130-bl-aw99703-upstr-v1-2-986a15505ad7@kemnade.info>
 References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
 In-Reply-To: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
 To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
@@ -61,25 +61,25 @@ Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrDcm0SYbwfRIwgm/1QjKkE8yEg7MV02QqGyVUC
- 5dIw8Vha6eJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaw3JtAAKCRCEYUX6QCjc
- 8SkYD/4vC14FnBJl4DdNs+Lq1HvwTfiEKcbPuUYFDhcxQvCIT2I8ogYB7FS2qPZjKfeQ5MEZJHc
- 9/c1Ur4VhttEgzREFEDMlo+J/jFbN6TyvsdUGH7Y7o1p9LAG/qMnE9pdlo/QId+oK2aMKgMsN4R
- L8yGboTvkkAuw9YIfERWjcbFrO5kwhOxNdXi9dAdoAIeO1B49VU0nrMJVOAMfm0Trc0bCh3HFYP
- A9U8z76YaXp53k2ZFVz4EJZekmBSJEdDgu149jjPpb+N99RMH2X9LCNDZGV4Cd6MK6J01oe6olc
- SJgCtwKUdYBa+GyN2EIs68IJk+EfPASzMWNOa4Kek+NiZde6xlVJw7iwqGqAt51g2P/Cmi4lehg
- EYiyvzmX2emsjuW62XyqSwPZJRXn74AnCdirJmqJxRSpXPM1DYb4rVg4jeNmJvahd+cQJNKxBxX
- kIVSikbp1ZdRFo8gHukJEwR7VkR1VnRm3M5TqcWe0bRZioR6RCA2Fa7mJs7SKdwEX0QkjBWpIGf
- mAPV9fZP23xTq8i9UUGtRFClTkmWnyGLuhdqQOVm0Q/e4q7JStjKEuKQatf37AxGCJs0cID/2Sp
- GrUUpAIM4HFxg7F0MtvaGzwFxFcMqki5a9fZ0r6aweChSKaftonKPWptxpUu6boppSzRX+3/P1t
- IQRwVr3EHw2/D8Q==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14609; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=fMjtLnyijCXDOHNuZNgEXpIkgKXmwzHuP3UEfFQbW8A=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrDcmxQ8O/E9Kg9h44xPmArmyYmYtrqKLKeVXSD
+ m33KjIaByeJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaw3JsQAKCRCEYUX6QCjc
+ 8TpKD/9+c+CirGdVXR9bPuu+d/S/13fWAT9OAq9pW1Q50ua0SBdaZzodtN8JY+R6VyvyDFhNI4A
+ PVbjq0AI+08Hga5R/XRXqojMkfQMN+9UigKpPK4JTRGfA1fIaifvgSjTBEF4fC+IGrq0nLQh3wr
+ viIp5tU2++31rU1hw7toI49xUv6x4tFt5fs+5p+66AM5yM6mKtUBZYiFfMWH9l634BgDcsrDR8x
+ vzjhmCPdHsgcMGmpOk6EPQ/6HxVh9FPcyogcLE+X3Bp3X7T8M22lS8na+1La9Kbez+kNCms7JSe
+ YqKCpmokXfttVWpm+nceuKh9Dvrz9mhC2C1S9rcP91ASfl72oyOWG6/jOkpLL6Ipm3nuwF4Bn2F
+ t1BCXvoQuc0pA/BZgmQL+dq0/WfaI39JBtA7Bc/NYkAyAzdB7Ubp5u+r0gxBB7aK6sHfq9IiNLO
+ PW70SCrRD3msAYtdRjrt2MMAnTJ8zscMM5TSZ4XsN7tlLfRhSPOWbXM20bRPijQqqZzI2mVb+RL
+ Ie8NUg4i2YUNEjMcJcKG7UrE5tTwmrz0oI+KjlOVZICG6afhNsVaDpk0vudm1IdK3RgzXNGLCdI
+ rUXiDD+MQjVCJjw4y9PxmY2/CJAlA6qkrxLeUkIiuCmoxJdMxeiLvAAw5yZCqg5oFbE89jvzamc
+ x9bImvZYogTYrBw==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_110952_435979_BD85AC0C 
-X-CRM114-Status: GOOD (  10.48  )
+X-CRM114-CacheID: sfid-20261130_110955_278688_2C4FB944 
+X-CRM114-Status: GOOD (  23.96  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,81 +91,535 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+Add a driver for the Awinic AW99703. It currently only implements
+controlling the brightness via I2C. Controlling it
+via PWM input is not supported at the moment.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ drivers/video/backlight/Kconfig   |  10 +
+ drivers/video/backlight/Makefile  |   1 +
+ drivers/video/backlight/aw99703.c | 471 ++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 482 insertions(+)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
+diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
+index dbf4ca23a9b6d..2df54994d057e 100644
+--- a/drivers/video/backlight/Kconfig
++++ b/drivers/video/backlight/Kconfig
+@@ -156,6 +156,16 @@ config BACKLIGHT_ATMEL_LCDC
+ 	  If in doubt, it's safe to enable this option; it doesn't kick
+ 	  in unless the board's description says it's wired that way.
  
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
++config BACKLIGHT_AW99703
++	tristate "Backlight Driver for Awinic AW99703"
++	depends on I2C
++	select REGMAP_I2C
++	help
++	  If you have a backlight connected to the Awininc AW99703
++	  and want to set the brightness through I2C, say y here.
++	  Controlling the brightness through PWM input is not supported
++	  by this driver yet.
 +
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
+ config BACKLIGHT_AW99706
+ 	tristate "Backlight Driver for Awinic AW99706"
+ 	depends on I2C
+diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
+index 34469711c6cd9..09ec9bd71c92a 100644
+--- a/drivers/video/backlight/Makefile
++++ b/drivers/video/backlight/Makefile
+@@ -25,6 +25,7 @@ obj-$(CONFIG_BACKLIGHT_ADP8870)		+= adp8870_bl.o
+ obj-$(CONFIG_BACKLIGHT_APPLE)		+= apple_bl.o
+ obj-$(CONFIG_BACKLIGHT_APPLE_DWI)	+= apple_dwi_bl.o
+ obj-$(CONFIG_BACKLIGHT_AS3711)		+= as3711_bl.o
++obj-$(CONFIG_BACKLIGHT_AW99703)		+= aw99703.o
+ obj-$(CONFIG_BACKLIGHT_AW99706)		+= aw99706.o
+ obj-$(CONFIG_BACKLIGHT_BD6107)		+= bd6107.o
+ obj-$(CONFIG_BACKLIGHT_CGBC)		+= cgbc_bl.o
+diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/aw99703.c
+new file mode 100644
+index 0000000000000..3491895e9ac82
+--- /dev/null
++++ b/drivers/video/backlight/aw99703.c
+@@ -0,0 +1,471 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * aw99703.c   aw99703 backlight module
++ *
++ * Copyright (c) 2026 Andreas Kemnade <andreas@kemnade.info>
++ *
++ */
 +
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
++#include <linux/bits.h>
++#include <linux/bitfield.h>
++#include <linux/i2c.h>
++#include <linux/slab.h>
++#include <linux/input.h>
++#include <linux/types.h>
++#include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
++#include <linux/device.h>
++#include <linux/module.h>
++#include <linux/version.h>
++#include <linux/gpio/consumer.h>
++#include <linux/delay.h>
++#include <linux/backlight.h>
++#include <linux/regmap.h>
 +
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- 
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
++#define AW99703_REG_MAX				0x10
++#define AW99703_REG_MODE			0x02
++#define AW99703_REG_LEDCUR			0x03
++#define AW99703_REG_BSTCTR1			0x04
++#define AW99703_REG_LEDLSB			0x06
++#define AW99703_REG_LEDMSB			0x07
++#define AW99703_REG_TURNCFG			0x09
++
++/* MODE:0x02 */
++#define AW99703_MODE_PDIS_MASK			BIT(4)
++#define AW99703_MODE_MAP_MASK			BIT(2)
++#define AW99703_MODE_WORKMODE_MASK		GENMASK(1, 0)
++#define AW99703_MODE_WORKMODE_STANDBY		0
++#define AW99703_MODE_WORKMODE_BACKLIGHT		BIT(0)
++
++/* LEDCUR:0x03 */
++#define AW99703_LEDCUR_BLFS_MASK		GENMASK(7, 3)
++#define AW99703_LEDCUR_CHANNEL_MASK		GENMASK(2, 0)
++
++/* BSTCTR1:0x04 */
++#define AW99703_BSTCTR1_OVPSEL_MASK		GENMASK(4, 2)
++#define AW99703_BSTCTR1_OCPSEL_MASK		GENMASK(1, 0)
++
++/* BSTCTR2:0x05 */
++#define AW99703_BSTCTR2_IDCTSEL_MASK		BIT(6)
++#define AW99703_REG_BSTCTR2			0x05
++
++/* TURNCFG:0x09 */
++#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
++#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
++
++#define MAX_BRIGHTNESS		(2047)
++
++struct aw99703_data {
++	struct device *dev;
++	struct regmap *regmap;
++	struct regulator *vin;
++	unsigned int brightness;
++	bool enable;
++	u8 pwm_cfg;
++	u8 full_scale_current;
++	struct gpio_desc *hwen_gpio;
++	const char *label;
++	u8 ovp_level;
++	u8 ocp_level;
++	u8 auto_freq_high;
++	u8 auto_freq_low;
++	u8 full_scale_led;
++	u8 channel_mask;
++	u8 map_type;
++	u8 inductor;
++
++	struct backlight_device *bl_dev;
++};
++
++static int aw99703_set_channel_mask(struct aw99703_data *drvdata)
++{
++	int ret = 0;
++	unsigned int val = FIELD_PREP(AW99703_LEDCUR_CHANNEL_MASK, drvdata->channel_mask);
++
++	ret = regmap_update_bits(drvdata->regmap,
++				 AW99703_REG_LEDCUR,
++				 AW99703_LEDCUR_CHANNEL_MASK,
++				 val);
++
++	return ret;
++}
++
++static int aw99703_i2c_mode_enable(struct aw99703_data *drvdata)
++{
++	unsigned int v = FIELD_PREP(AW99703_MODE_PDIS_MASK, 1);
++
++	return regmap_update_bits(drvdata->regmap, AW99703_REG_MODE,
++				  AW99703_MODE_PDIS_MASK,
++				  v);
++}
++
++static int aw99703_set_ovp_level(struct aw99703_data *drvdata)
++{
++	unsigned int v;
++
++	v = FIELD_PREP(AW99703_BSTCTR1_OVPSEL_MASK, drvdata->ovp_level);
++
++	return regmap_update_bits(drvdata->regmap,
++				  AW99703_REG_BSTCTR1,
++				  AW99703_BSTCTR1_OVPSEL_MASK, v);
++}
++
++static int aw99703_set_ocp_level(struct aw99703_data *drvdata)
++{
++	unsigned int v = FIELD_PREP(AW99703_BSTCTR1_OCPSEL_MASK,
++				    drvdata->ocp_level);
++
++	return regmap_update_bits(drvdata->regmap,
++				  AW99703_REG_BSTCTR1,
++				  AW99703_BSTCTR1_OCPSEL_MASK,
++				  v);
++}
++
++static int aw99703_set_full_scale_cur(struct aw99703_data *drvdata)
++{
++	unsigned int v = FIELD_PREP(AW99703_LEDCUR_BLFS_MASK,
++				    drvdata->full_scale_current);
++
++	return regmap_update_bits(drvdata->regmap,
++				  AW99703_REG_LEDCUR,
++				  AW99703_LEDCUR_BLFS_MASK,
++				  v);
++}
++
++static int aw99703_set_work_mode(struct aw99703_data *drvdata, int work_mode)
++{
++	int v = FIELD_PREP(AW99703_MODE_WORKMODE_MASK,
++			   work_mode);
++
++	return regmap_update_bits(drvdata->regmap,
++				  AW99703_REG_MODE,
++				  AW99703_MODE_WORKMODE_MASK,
++				  v);
++}
++
++static int aw99703_set_inductor(struct aw99703_data *drvdata)
++{
++	int v = FIELD_PREP(AW99703_BSTCTR2_IDCTSEL_MASK, drvdata->inductor);
++
++	return regmap_update_bits(drvdata->regmap,
++				  AW99703_REG_BSTCTR2,
++				  AW99703_BSTCTR2_IDCTSEL_MASK,
++				  v);
++}
++
++static int aw99703_set_map_type(struct aw99703_data *drvdata)
++{
++	unsigned int v = FIELD_PREP(AW99703_MODE_MAP_MASK, drvdata->map_type);
++
++	return regmap_update_bits(drvdata->regmap,
++				  AW99703_REG_MODE,
++				  AW99703_MODE_MAP_MASK,
++				  v);
++}
++
++static int aw99703_set_fade(struct aw99703_data *drvdata)
++{
++	/* set 0x200 ms off/on time */
++	unsigned int v = FIELD_PREP(AW99703_TURNCFG_ON_TIM_MASK, 10) |
++			 FIELD_PREP(AW99703_TURNCFG_OFF_TIM_MASK, 10);
++
++	return regmap_update_bits(drvdata->regmap, AW99703_REG_TURNCFG,
++				  AW99703_TURNCFG_ON_TIM_MASK |
++				  AW99703_TURNCFG_OFF_TIM_MASK,
++				  v);
++}
++
++static int aw99703_backlight_init(struct aw99703_data *drvdata)
++{
++	int r;
++
++	r = aw99703_set_ovp_level(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_set_ocp_level(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_set_full_scale_cur(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_set_channel_mask(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_set_inductor(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_i2c_mode_enable(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_set_map_type(drvdata);
++	if (r)
++		return r;
++
++	r = aw99703_set_fade(drvdata);
++	return 0;
++}
++
++static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_val)
++{
++	int ret;
++
++	if (!drvdata->enable && brt_val > 0) {
++		ret = pm_runtime_resume_and_get(drvdata->dev);
++		if (ret < 0)
++			return ret;
++
++		drvdata->enable = true;
++	}
++
++	if (brt_val > 0) {
++		regmap_write(drvdata->regmap,
++			     AW99703_REG_LEDLSB,
++			     brt_val & 0x07);
++		regmap_write(drvdata->regmap,
++			     AW99703_REG_LEDMSB,
++			     (brt_val >> 3) & 0xff);
++		regmap_update_bits(drvdata->regmap,
++				   AW99703_REG_MODE,
++				   AW99703_MODE_WORKMODE_MASK,
++				   AW99703_MODE_WORKMODE_BACKLIGHT);
++	} else {
++		regmap_update_bits(drvdata->regmap,
++				   AW99703_REG_MODE,
++				   AW99703_MODE_WORKMODE_MASK,
++				   AW99703_MODE_WORKMODE_STANDBY);
++	}
++
++	drvdata->brightness = brt_val;
++
++	if (drvdata->brightness == 0) {
++		/* Give the fade out mechanism in the chip some time to dim down. */
++		if (drvdata->enable)
++			pm_runtime_put_autosuspend(drvdata->dev);
++
++		drvdata->enable = false;
++	}
++
++	return 0;
++}
++
++static int aw99703_bl_update_status(struct backlight_device *bl_dev)
++{
++	struct aw99703_data *drvdata = bl_get_data(bl_dev);
++	int brt;
++
++	brt = backlight_get_brightness(bl_dev);
++
++	return aw99703_set_brightness(drvdata, brt);
++}
++
++static const struct backlight_ops aw99703_bl_ops = {
++	.update_status = aw99703_bl_update_status,
++};
++
++static const struct regmap_config aw99703_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = AW99703_REG_MAX,
++};
++
++static void parse_dt_prop_list(struct device *dev, const char *name, u32 def,
++			       const u32 *values, u8 num_values,
++			       u8 *dest, int *err)
++{
++	int ret;
++	u32 dt_val;
++	u8 i;
++
++	if (*err)
++		return;
++
++	ret = device_property_read_u32(dev, name, &dt_val);
++	if (ret < 0)
++		dt_val = def;
++
++	for (i = 0; i < num_values; i++)
++		if (values[i] == dt_val) {
++			*dest = i;
++			return;
++		}
++
++	*err = -EINVAL;
++	dev_err_probe(dev, *err, "invalid value for prop %s\n", name);
++}
++
++#define PARSE_DT_LIST(name, def, values, dest, err) \
++	parse_dt_prop_list(dev, name, def, values, ARRAY_SIZE(values), dest, err)
++
++static const u32 ovp_level_vals[] = {17500000, 24000000, 310000000, 38000000, 41500000};
++static const u32 ocp_level_vals[] = {900000, 1800000, 2700000, 3400000};
++/* auto freq high/low */
++static const u32 channel_mask_vals[] = {0, 1, 2, 3, 4, 5, 6, 7};
++static const u32 map_type_vals[] = {0, 1};
++static const u32 henry_vals[] = {4700, 10000};
++
++static int aw99703_get_dt_data(struct aw99703_data *drvdata)
++{
++	int rc = 0;
++	u32 dtval;
++	struct device *dev = drvdata->dev;
++
++	PARSE_DT_LIST("awinic,ovp-microvolt", 38000000, ovp_level_vals, &drvdata->ovp_level, &rc);
++	PARSE_DT_LIST("awinic,ocp-microamp", 2700000, ocp_level_vals, &drvdata->ocp_level, &rc);
++	PARSE_DT_LIST("awinic,inductor-nanohenry", 4700, henry_vals, &drvdata->inductor, &rc);
++
++	if (rc < 0)
++		return rc;
++
++	if (device_property_read_u32(dev, "awinic,iled-max-microamp", &dtval) < 0)
++		dtval = 20000;
++
++	if ((dtval % 800) || dtval < 4800 || dtval > 29600)
++		return dev_err_probe(dev, -EINVAL, "invalid value for max current\n");
++
++	drvdata->full_scale_current = dtval / 800 - 6;
++
++	PARSE_DT_LIST("awinic,channel-mask", 7, channel_mask_vals, &drvdata->channel_mask, &rc);
++	PARSE_DT_LIST("awinic,map-type", 0, map_type_vals, &drvdata->map_type, &rc);
++	if (device_property_read_string(dev, "label", &drvdata->label) < 0)
++		drvdata->label = dev_name(dev);
++
++	return rc;
++}
++
++static int aw99703_probe(struct i2c_client *client)
++{
++	struct aw99703_data *drvdata;
++	struct backlight_device *bl_dev;
++	struct backlight_properties props = {};
++	int ret = 0;
++
++	drvdata = devm_kzalloc(&client->dev, sizeof(struct aw99703_data),
++			       GFP_KERNEL);
++	if (!drvdata)
++		return -ENOMEM;
++
++	drvdata->dev = &client->dev;
++	drvdata->brightness = 0;
++	drvdata->enable = false;
++	aw99703_get_dt_data(drvdata);
++	i2c_set_clientdata(client, drvdata);
++
++	drvdata->regmap = devm_regmap_init_i2c(client, &aw99703_regmap_config);
++	if (IS_ERR(drvdata->regmap))
++		return dev_err_probe(&client->dev, PTR_ERR(drvdata->regmap),
++				    "Failed to init regmap\n");
++
++	drvdata->hwen_gpio = devm_gpiod_get_optional(&client->dev, "enable",
++						     GPIOD_OUT_LOW);
++	if (IS_ERR(drvdata->hwen_gpio))
++		return dev_err_probe(&client->dev,
++				     PTR_ERR(drvdata->vin),
++				     "Failed to get gpio\n");
++
++	drvdata->vin = devm_regulator_get(&client->dev, "vin");
++	if (IS_ERR(drvdata->vin))
++		return dev_err_probe(&client->dev,
++				     PTR_ERR(drvdata->vin),
++				     "Failed to get regulator\n");
++
++	props.type = BACKLIGHT_RAW;
++	props.scale = drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
++					  BACKLIGHT_SCALE_NON_LINEAR;
++	props.max_brightness = MAX_BRIGHTNESS;
++
++	pm_runtime_set_autosuspend_delay(&client->dev, 3000);
++	pm_runtime_use_autosuspend(&client->dev);
++	ret = devm_pm_runtime_enable(&client->dev);
++	if (ret)
++		return ret;
++
++	bl_dev = devm_backlight_device_register(&client->dev,
++						drvdata->label,
++						&client->dev, drvdata,
++						&aw99703_bl_ops, &props);
++	if (IS_ERR(bl_dev))
++		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
++				     "Failed to register backlight!\n");
++
++	return 0;
++}
++
++static int aw99703_runtime_suspend(struct device *dev)
++{
++	struct aw99703_data *drvdata = dev_get_drvdata(dev);
++	int ret;
++
++	aw99703_set_work_mode(drvdata, 0);
++
++	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
++	if (ret < 0)
++		return ret;
++
++	ret = regulator_disable(drvdata->vin);
++	if (ret < 0) {
++		ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
++		return ret;
++	}
++
++	return 0;
++}
++
++static int aw99703_runtime_resume(struct device *dev)
++{
++	struct aw99703_data *drvdata = dev_get_drvdata(dev);
++	int ret;
++
++	ret = regulator_enable(drvdata->vin);
++	if (ret < 0)
++		return ret;
++
++	ret = gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
++	if (ret < 0) {
++		ret = regulator_disable(drvdata->vin);
++		return ret;
++	}
++
++	usleep_range(250, 1000);
++
++	aw99703_backlight_init(drvdata);
++	aw99703_set_brightness(drvdata, drvdata->brightness);
++	return 0;
++}
++
++static const struct dev_pm_ops aw99703_pm_ops = {
++	SET_RUNTIME_PM_OPS(aw99703_runtime_suspend, aw99703_runtime_resume, NULL)
++	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
++};
++
++static const struct i2c_device_id aw99703_id[] = {
++	{ "aw99703", 0},
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, aw99703_id);
++
++static const struct of_device_id match_table[] = {
++	{.compatible = "awinic,aw99703"},
++	{ }
++};
++MODULE_DEVICE_TABLE(of, match_table);
++
++static struct i2c_driver aw99703_i2c_driver = {
++	.probe = aw99703_probe,
++	.id_table = aw99703_id,
++	.driver = {
++		.name = "aw99703",
++		.of_match_table = match_table,
++		.pm = &aw99703_pm_ops,
++	},
++};
++
++module_i2c_driver(aw99703_i2c_driver);
++MODULE_DESCRIPTION("Backlight driver for aw99703");
++MODULE_LICENSE("GPL");
++
 
 -- 
 2.47.3
