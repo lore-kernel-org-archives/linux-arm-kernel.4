@@ -2,62 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB88D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DB8606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 21:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0pS3OtAd;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JO+3S0Q/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z0FTKlDO;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gwrhjkx/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YWJSJbRfp8z0VQLw7PA20Lhj+ENdXZXvfRqkS7Bam1o=; b=0pS3OtAdXfswBu
-	yQiJsWxk5yH71Xf1G5XDGZTAwPdfbMRS6mt3rvMM26fZ+Nerts8u1T2k2PXMHyY45HpOecPjVkZ3x
-	0wt83m1OZknv+vioT0lNYxYHTVz6CzK8cujOslzDK75K+TJpg2kMFqGgfoHB+xk8khNb4FrzIJEGH
-	1k8AtvwMLn2uPTCdn6na9QSGe3hXCphDhPaWKMEW8mc/z9pIfPJ0wybkh37RemCRw7DSxcQpWN6En
-	47JQnMjXIxbaUU2kx2vtxGHHWmuXSF8E7YZVivkN1bCjs+uZ7nt+9R/tuPGAaxFH2MHLTqKUjkMoU
-	2vD00xAY72eIbvDrS/Bw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=w7mEAJ8nDKZIh8vM6XZrklooQTHc1ZYf6+wl4zh8S7I=; b=z0FTKlDOcRtc0FrE3KF1QDD9Lv
+	3awuxUZAR0uW1lgRdRb09W5MrqnDnFSPYTZfxIrFPjBSylA1rjBhHbC61n/tU15nhTpQ/D0xnnVuV
+	xXefpHpCW+Wru2B7bdIrlC+T2wJlPMrbaA64ObkHi3mRUmGH9SZRGTn8yhYiQzF4pvUOBGLxgrUHB
+	pFydbyYboZC5YZGiVXwK6r5LearWOKdZLWeXCtmo8t4/7m4ZDtPhpRyXNCuBNL2Xe7AD+P2CRKB11
+	tKPF7mbYlcvS1KNPXN7Uz+2u2+7ECVETCW9UOCP+HhX5f7RwOpHDYYCwbyAai5NuRZWL/1twvI5wm
+	wPoZ3IJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY8Ok-00000005pwk-1vq4;
-	Mon, 30 Nov 2026 20:54:54 +0000
-Received: from mail-10630.protonmail.ch ([79.135.106.30])
+	id 1xY8WS-00000005qEd-1xfD;
+	Mon, 30 Nov 2026 21:02:52 +0000
+Received: from out-80.mta0.migadu.com ([2001:41d0:1004:224b::50] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY8Oh-00000005pvr-1H1e
+	id 1xY8WP-00000005qE3-2yix
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 20:54:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796072080; x=1796331280;
-	bh=YWJSJbRfp8z0VQLw7PA20Lhj+ENdXZXvfRqkS7Bam1o=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JO+3S0Q/EUnrmpMqvQvv+DOwtA1kM7XvkQsxxAzQcjoLRgp72OpEyl4H450Dc4oF1
-	 wTK/I68Nlrf+t6pLXdGFhxHcgPo8BoCQNXspLi0VD8FYg9s94TR5WaaixlvXKI0brb
-	 sAcAhjbKnYD39tQCqwi4ccUo+iZZBlnqpBTcrXwY53zPeSu24UylPM92wmG5zyqfeR
-	 AqEQhThoEwhqJzmfsuV/NmDW3a5cahJbG75tQglaPGvyxMzx2hwdoeWEhC+ewAZ0Cx
-	 Nr4Bnn28x27297HaoaW5xE5K0AKodJSR1W/Vu1VIqIcJaKfydMcvSJEi2/EndPwEnW
-	 MkKdfBwIIZ1vA==
-Date: Mon, 30 Nov 2026 20:54:33 +0000
-To: Luca Leonardo Scorcia <l.scorcia@gmail.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: devnull+rva333.protonmail.com@kernel.org, andrew-ct.chen@mediatek.com, angelogioacchino.delregno@collabora.com, conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, lala.lin@mediatek.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com, robh@kernel.org, srini@kernel.org
-Subject: Re: [PATCH v6 3/4] nvmem: mtk-efuse: add CPU speedbin post-processing
-Message-ID: <0YQSUvYlZ2tIsw0hevzRE_HpdAnZhwvROER8odrbAbMmzoSs40L2Ys2EQrCbGjoGj56yMS6mvXcu0YKJ0cw9ocmzoFwQjBcmvFdshzvFQNQ=@protonmail.com>
-In-Reply-To: <20261130201147.439221-1-l.scorcia@gmail.com>
-References: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com> <20261130201147.439221-1-l.scorcia@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: c2078076f376db405ac64e3fbb095ec3626a83e6
+	Mon, 30 Nov 2026 21:02:51 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=v/eJUdGEO2QzYE27pJQVakBhmhmf/ap0E9kseKEVpQQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796072567; v=1; x=1796677367;
+ b=Gwrhjkx/rN0u9v2AKfPldaAHIbjcxUgeLOdfdkRG015rw/9xqWnmMfOiBaI66gDz9I02Rz07
+ WiVOfGz8h3f5HlMZTe3WGS1iT+KegTu5C6+5+yzP6Z2XcfL3e2B/01/Vng/3i7dsWbj5j4ZnVuF
+ WyRUq7tf4DNoedRKhvvL9Hyk=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 30192a94a266a321;
+	Mon, 30 Nov 2026 21:02:47 +0000
+X-Mizu-Trace-ID: 30192a94a266a321
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c144eb2f43so59986e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 13:02:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHvozMKblOmjAu1+eE13JKvialU1UtGSGx6w8Ga7e2msi2s7AwSmcFgxouK1eqo3EMWukEbHjWwT9PwPNNSyRjn@lists.infradead.org
+X-Gm-Message-State: APuU4Z+fpU3NCbpTAwQTSavzytTIL/q6ZUkcAfkfLTYGuLe4SPUB/gxV
+	kPyCw0tt9XphkQz3KwFy8WLQEL+CIgUcMZ1j2Cm0WVxnZWyHJo60bDuPyqgrfr3hC5nBypGK5ml
+	Iju3EqJXDzSMhpHiaObBdB/GQDzqgyDm379VrQ6jZ
+X-Received: by 2002:a05:6512:32c8:b0:5bf:b994:6598 with SMTP id
+ 2adb3069b0e04-5c21a1ebb99mr1201097e87.6.1796072562033; Mon, 30 Nov 2026
+ 13:02:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261130155710.2371874-1-vdonnefort@google.com> <20261130155710.2371874-26-vdonnefort@google.com>
+In-Reply-To: <20261130155710.2371874-26-vdonnefort@google.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Mon, 30 Nov 2026 21:01:00 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwnn+KoZ71UO9ZVRDfNyB8G+2AHupUSRK=kj6YOhJTqXQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rhEwIAigGK1tXPSwufVuVy2Z1FE2bxxBmm6xZshFcrEyaeFPKw_pNWFr4
+Message-ID: <CA+EHjTwnn+KoZ71UO9ZVRDfNyB8G+2AHupUSRK=kj6YOhJTqXQ@mail.gmail.com>
+Subject: Re: [PATCH v5 25/25] KVM: arm64: Stage-2 huge mappings for protected VMs
+To: Vincent Donnefort <vdonnefort@google.com>
+Cc: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com, 
+	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, 
+	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com, 
+	qperret@google.com, weilin.chang@arm.com
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_125451_720984_25D9A57C 
-X-CRM114-Status: GOOD (  16.70  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261130_130249_970488_5E393BEC 
+X-CRM114-Status: UNSURE (   8.04  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,71 +83,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Luca,
+Hi Vincent,
 
-On Monday, November 30th, 2026 at 10:11 PM, Luca Leonardo Scorcia <l.scorci=
-a@gmail.com> wrote:
+On Mon, 30 Nov 2026 15:57:09 +0000, Vincent Donnefort
+<vdonnefort@google.com> wrote:
+[...]
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+[...]
+> +static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+> +{
+[...]
+> +        size = s2vi.vma_pagesize;
+> +
+> +        ret = account_locked_vm(mm, size / PAGE_SIZE, true);
+> +        if (ret)
+> +                goto unpin;
 
-> Hello, I am interested in this series as I have the same need to identify
-> the cpu variant for OPPs on MT8167A/S/D.
->=20
-> I have two questions:
->=20
-> 1. Is post-processing really needed?
+I'm not sure about Sashiko's report on the locked_vm accounting here
+[1], worth fixing?
 
-Yes.
+Cheers,
+/fuad
 
-> It seems that nvmem cells can use
-> the bits property to retrieve only the necessary bits from the cell, e.g.=
-:
->=20
->   cpu_speed_bin: cpu-speed-bin@40 {
->     reg =3D <0x40 0x4>;
->     bits =3D <0 2>;
->   };
->
-> To me this seems more intuitive than driver-based post-processing and
-> is already supported by device tree syntax. I did a quick test and it
-> seems to work, but I'm sure there's some step that I'm missing.
-
-I guess you're missing how this links with OPP tables. In short, there's
-opp-supported-hw property, which expects a *bitmask*.
-
-Let's assume the mt8167 A/S/D is 0 (the worst), 1 (medium) and 2 (the
-best) in the efuse. There's e.g. 16 OPPs, some of them are shared for
-worst and medium, and some are exclusive to the best. If we simply take
-raw numbers, we can't create a bitmask.
-
-That's why there's post-processing - we apply BIT (so 1 << n) to
-the raw number, so we can have opp-supported-hw =3D <0x03> (after
-post-processing: BIT(0) and BIT(1) =3D 3) for the shared opp, and
-opp-supported-hw =3D <0x04> for best-tier OPP.
-(note you can also mix BIT(1) and BIT(2) to exclude the worst speedbin).
-
-> 2. Am I correct in saying that at the moment there is no upstream support
-> for nvmem-cells references in the operating-points-v2 OPPs? How do you
-> plan to connect your new cpu-speedbin support to OPPs?
-
-There's generic nvmem-cells and nvmem-cell-names =3D "speed_grade" for
-device_type =3D "cpu". I've posted series for mediatek-cpufreq driver
-support some time ago [1], but it's blocked by this one.
-
-If you want to look at more complex example regarding speedbins
-and maybe pick some patches (note they're not very upstream ready),
-you can take a look at mt6768 fork [2].
-
-[1] https://lore.kernel.org/linux-mediatek/20260923-6572-cpufreq-v1-1-41f7a=
-f6d6d1a@protonmail.com/
-[2] https://github.com/mt6768-mainline/linux
-
-Best regards,
-Roman
+[1] https://lore.kernel.org/all/sashiko-outbox-241597@kernel.org/
 
