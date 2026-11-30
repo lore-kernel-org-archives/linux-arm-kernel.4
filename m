@@ -2,68 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5695D606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07A1606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sQbqamHf;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=rI0LlZ9m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d26lqVxN;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tB8LDjWU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cdOzs+tUgEWYjtEH+nvPeeizzFa6eszY0kqnk6yTKIU=; b=sQbqamHfttAM971w7GeNEeRah7
-	04GtOvVDNF/CV52rQoD9BnIVM9yzGaAjmupg13XWwSOoU1LOs5M43rJSBLu8Rs1p2daTYnsA2Er3Q
-	1/Z5QreJzsobc6KpIyOgI1hb32vySH7xoI11N7EQ2fb9BKQERToKmuAmKl3mSJtH2CtUlRbcwhCXw
-	LF/iCz6msqgMAsQcpeEUTnMy3JYPUTzr4RU3JfNidRu8rb6lCqR7CL+hKHywHvqiZcyUV207OW2NX
-	6dXfisIph/qCxAc/4WgRTRVEqnrujMv9M4CmVLm3zjdqaQ15AAvXYbtqh7lKx0DFwvr+JD0iqW1iK
-	LJLysH/Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=L4XN97MWScRHUJmEQ1JgIluTlif1W4b1EvwWjPbbOTM=; b=d26lqVxNeexr/T
+	e+e/q8xbzdORT2jjkc1LlpLf+Iguwuas5t40R6/qSOX21jPy7PyN3/Plz+i02qjWxwHvkcHcY2OT6
+	VMJPyGNX+k6uoUGxmNidH1kb2a8SLf4zFg/u6+FXxtIGDXFCIW4LvdEu9WDHnEzqIHzAd9lz805p9
+	aLlCw9Rc+g++98s40jz6W4/bcu8f6ikFwlraiXOUQGhApsSO4tEYqdh7zGRbBXZizeE31e7DLN9Rl
+	Jcs4M6z2R5zCEyTnIczfEmpotfaAfQZA7ukDDSyVNNQ9JSloYekcMF9vIHgfUASXX3sMGQ3K6PP11
+	vJqc90WK4BDIjN+/kLzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxoI-00000003wzY-2UoX;
-	Mon, 30 Nov 2026 09:36:34 +0000
-Received: from mail11.truemail.it ([217.194.8.81])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxoC-00000003wyi-3NtU
+	id 1xXyQK-000000046Pv-3YJ3;
+	Mon, 30 Nov 2026 10:15:52 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXyQD-000000046P7-1yeb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 09:36:33 +0000
-Received: from francesco-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch [83.173.201.248])
-	by mail11.truemail.it (Postfix) with ESMTPA id 9C5601FB20;
-	Mon, 30 Nov 2026 10:36:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1796031381;
-	bh=cdOzs+tUgEWYjtEH+nvPeeizzFa6eszY0kqnk6yTKIU=; h=From:To:Subject;
-	b=rI0LlZ9mugfA86T0XnJv0VvDrJV1xrgpOpW2ZS54wE4GqNIj0d5P7Jap+3y14rWxr
-	 bLHySeM34wFvV4/AG1zrhQRWuNX9o50p45OK5Ezda60loEY2hM/Lc62WLH7PgX9U+F
-	 rlnQg0nf0eILWjELndHZQB6a7V78kKDP93Ilg8YiPh4l7DqIciZIe8cAfM/t2tIl9s
-	 DFm7ppUcdRJt/GMPQL3eINmoR0fxMraZm4kFABxNGMgAwBCCOZfFHoypOwp94OMEem
-	 1a1o5DjiasRxl2ZrAuCO14jevEmiPswE6QVodJVRqVvOuJ9OdoVndqsui/+/OG2p2m
-	 B1dPJKYs6fwvw==
-Date: Mon, 30 Nov 2026 10:36:18 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
-	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Francesco Dolcini <francesco.dolcini@toradex.com>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: ti: k3-am62-verdin: Add RPi Touch Display 2
- 5-inch
-Message-ID: <20261130093618.GA51218@francesco-nb>
-References: <20261107202157.163218-1-francesco@dolcini.it>
+	Mon, 30 Nov 2026 10:15:52 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BA4C41595;
+	Mon, 30 Nov 2026 02:15:39 -0800 (PST)
+Received: from [10.57.63.145] (unknown [10.57.63.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BAE853F86F;
+	Mon, 30 Nov 2026 02:15:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796033742; bh=Sr9YulUeTNerVEB7XaNfy1UUPPzICXKS+08QagY6Zh0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tB8LDjWUwZtFAF9VKiN9M5JAso5fUWsE4mWRS1B36hAawHHobZNUIcG95Xtyv9csJ
+	 er/FcW1lZMU8k10K1XhCNLCa5SpAQuXNIQMimD0+YuRVnC4unppVmhpI2KdsYL1R3u
+	 GhgqfHzWkbcV7WaNHqA3BTZ3Edj7qRXDuWKSZobA=
+Message-ID: <a0a93b99-6703-4397-9c4d-286299bf3a91@arm.com>
+Date: Mon, 30 Nov 2026 10:15:33 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261107202157.163218-1-francesco@dolcini.it>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 08/11] KVM: Allow architectures to reject memslot
+ changes before invalidation
+To: Fuad Tabba <tabba@google.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261123104233.95710-1-steven.price@arm.com>
+ <20261123104233.95710-9-steven.price@arm.com>
+ <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_013629_007113_B69F6B7E 
-X-CRM114-Status: GOOD (  11.35  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_021545_550258_19680227 
+X-CRM114-Status: GOOD (  10.68  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,33 +86,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Vignesh,
-
-On Sat, Nov 07, 2026 at 09:21:56PM +0100, Francesco Dolcini wrote:
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
+On 30/11/2026 09:05, Fuad Tabba wrote:
+> Hi Suzuki,
 > 
-> Add a device tree overlay for the Raspberry Pi Touch Display 2 5" on
-> the Verdin DSI_1 interface.
+> On Mon, 23 Nov 2026 10:42:28 +0000, Steven Price <steven.price@arm.com> wrote:
+>> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+>>
+>> The next patch needs to reject changes to a realm guest_memfd memslot
+>> before invalidation. KVM currently invalidates the slot and calls
+> [...]
+>> Move arm64's existing pVM checks into the new hook as part of early
+>> validation. pVM invalidation uses no_stage2_unmap_range(), so the realm
+>> case motivates this hook. Keep resource preparation after invalidation,
 > 
-> The display is identical to the 7" one apart from the panel compatible.
-> To avoid duplicating the 7" overlay, rework it moving the common part to
-> a shared dtsi file.
-> 
-> Link: https://www.raspberrypi.com/products/touch-display-2/
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+> With the Realm memslot restrictions in patch 9 being dropped in the
+> next version, is this hook still needed? pVM invalidation doesn't
+> touch stage-2, so the pVM checks could stay in
+> kvm_arch_prepare_memory_region().
 
-No rush, but I noticed later patches that were applied, but not this
-one.
+Indeed with the memslot restrictions gone this hook isn't needed.
 
-I just want to be sure it's not getting lost.
-
-Francesco
+Thanks,
+Steve
 
 
