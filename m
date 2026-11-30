@@ -2,73 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A5860A3807
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A50606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZademvWY;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sQyn7/X1;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZY67atgd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2FwQ7tYp01M98Y0OgU+TBc4Z1XWMtFPN/wR4plK8Uq0=; b=ZademvWYCwRM5u
-	BNowmePQZ89EJ7nzTCcwcnCFxjXD81EIogv0+/ZJlImPvkjcvtp0JGjisIzD6b7rfOEetXe7R9B1T
-	xDSG7hEPS0MTS4AuNIpouze5DiMOvxzfDEb9bhsqQzPOlMOOJpt/Lj5BsfoFN0wBFjCn5yJXzBOxQ
-	VjZHmHsiywXW7spmWZuCOqelt4dCUW7BxfrJlpM1m7iOIrbqrNsT9+4BQQJBJs0e9aSNopUepR/dL
-	tfnnp6PEBVMmqKPo/cqFcz8Gh492cgNYd4AP7qwoISwb/aYoQFSLw8llVLVZhJlXNOLDRiELRrY7+
-	/q/AY+fDeVsfxYNvpjzQ==;
+	List-Owner; bh=6Pc2dWECgFNEXcOT+84LabR4fHyv1zBy76lB5u0ewLA=; b=sQyn7/X1gRMzl0
+	9DTafGihm+Vyteo2QafFHKWA1czSCH2FK5rrPLnQnBFO00DfPJwcYos8Hlk7EPZLSHEP+Bps+iUOJ
+	WZOULXh1AlSvkK0tcWITgQt1c44kPFMHSQ4Fspbpb0wIQjDz+2Zdi9+QnHcD9NZO5N0vMLmkZREYt
+	DA/T5aHu+4J+Y10vWSqwEjbefIioYL/fpAdfCg6X/XTbTozfDtaD3KMgPJpkgrOishz+HfpulSclK
+	jDuVoW9WJKMVQIdaBKCtV2LQIceTbu+czjV5t+j6SGIVYXnnY0O7Ex7D4Dvp3sLh6pztV1XKcL09j
+	D8/DFcZ2m4pPOzwLAQLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69L-00000005cVx-0FMn;
-	Mon, 30 Nov 2026 18:30:51 +0000
+	id 1xY6A8-00000005d6u-3QSp;
+	Mon, 30 Nov 2026 18:31:40 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY68u-00000005cIS-3FX2;
-	Mon, 30 Nov 2026 18:30:33 +0000
+	id 1xY69B-00000005cQ1-0aY8
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 18:30:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063422;
-	bh=KordWpiEZxiYMAmfrNJYOUfwvH2vuQktTwBJDFCZU54=;
+	s=mail; t=1796063438;
+	bh=rUlmZyjLKAHL8Zm3JbcuuCEdbqPI6ciO5/nYcObKEn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=m9WFAUHpFy2L0yhF1cIpCfDC82akEX9IrSCOIRU5HmrCW2xy74nFNN7A1U/IvkvYJ
-	 o5Aw2vHWA+5dUjGMb/x0DwvOPlqGB/Gjb4HdiPud/kvgwmlYrEZLBXPXMvYECxEeUN
-	 DMJeacMRKmKngSEy0VLtyl+JvkP4ib0W4rfcdQfFhT6IgFBIRm4gV6oZEMjBE/7qZF
-	 WxaBDvGNC/QPL7v4saG9M99UgXw54+2vT5lgMlbBxfQJm+du+VGZNgzWc1HSMWxX0K
-	 lqPQgu4X/EDmyH0BfarNtnJa6Id0n1enjNCvocTpc989YBitg+OjrwYofZVRjco2fA
-	 SPYCJgZg4/Eog==
+	b=ZY67atgdflu15v3PWTufGLVYFVUDrUCo86pFOSHViVajIJ9WzA3/yjP/fawn8fczB
+	 88HmXQrrV0AkZ61j37FTiFTE0xsdktSaDvMUg4MkODBjtCqqesJUIMpPFNwdxB1y59
+	 HU4hHQYMZx6AhJLNtLOTtUi1xkOL/FcGrmPno1PkLD30d3wvZtS9jAQYVCEMGsIaMP
+	 trdbOILyNakeR1NO92W7OyIwD+C/wI+wWstniPwJUbNP8mXMx2WuDVxo+FC2afkkiC
+	 T7wF7N5mvod7EBdfPKCQMgLmybJ6zzn4Huc029hj6M/Q4EeVUU0E3Yayee7LKc4u9o
+	 AZ//qxQwlEUUw==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id F161817E09D8;
-	Mon, 30 Nov 2026 19:30:20 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E894017E09D8;
+	Mon, 30 Nov 2026 19:30:35 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Alex Kazinsky <a.kazinsky@ideco.ru>
+To: mripard@kernel.org,
+	paulk@sys-base.io,
+	mchehab@kernel.org,
+	Caio Vinicius Ferreira <contatocaio.ferreira7@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
+	gregkh@linuxfoundation.org,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
+	linux-staging@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: Re: [PATCH v3] media: rkvdec: Handle interrupts without a current context
-Date: Mon, 30 Nov 2026 13:29:25 -0500
-Message-ID: <179606297687.348956.4377531584519999165.b4-ty@collabora.com>
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: cedrus: fix typo in comment
+Date: Mon, 30 Nov 2026 13:29:32 -0500
+Message-ID: <179606297695.348956.2056656718467032384.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
-References: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
+In-Reply-To: <20261007140056.7447-1-contatocaio.ferreira7@gmail.com>
+References: <20261007140056.7447-1-contatocaio.ferreira7@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103027_942205_7C0F5EBA 
-X-CRM114-Status: GOOD (  10.01  )
+X-CRM114-CacheID: sfid-20261130_103041_656379_E12B8D62 
+X-CRM114-Status: UNSURE (   7.23  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,23 +93,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 13 Nov 2026 14:24:52 +0400, Alex Kazinsky wrote:
-> The watchdog can finish the current job before the threaded IRQ handler
-> retrieves its context. In that case, v4l2_m2m_get_curr_priv() returns NULL,
-> but the variant IRQ handlers unconditionally dereference ctx->dev.
+On Wed, 07 Oct 2026 11:00:56 -0300, Caio Vinicius Ferreira wrote:
+> Fix a spelling mistake in a comment: Neightbor -> Neighbor.
 > 
-> Pass only the device pointer to the variant IRQ handlers, so they can
-> acknowledge interrupts without accessing the current context. Retrieve
-> the context inside rkvdec_job_finish() instead. In the IRQ path, this
-> happens only after successfully cancelling the watchdog, while the job
-> is still active.
 > 
-> [...]
 
 Applied, thanks!
 
-[1/1] media: rkvdec: Handle interrupts without a current context
-      commit: 16aeaa611a7af47426322dda56ef2ffd53932681
+[1/1] media: cedrus: fix typo in comment
+      commit: 82299b4d48a365fabfa9deedb8a9e85427a24d3f
 
 Best regards,
 -- 
