@@ -2,131 +2,140 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE5FA606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:32:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1BF606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:33:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jm33vMNw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=q0iU8ICg;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=DrT3Wy67
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uzRUrM5s;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=uTKnRZzs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=; b=Jm33vMNwtmYPS9
-	VsfH3ej3qKn1768tzFH3tLCcJCJtBiDC3H7xSYkQWrawTV94o3rCLub0SjxXZv1kPmnYNvbiYQszU
-	gZD+FTQAQu02plqYNxJgbdQYn8U4j8i5UEtXVPHOGKothGdDXeJLI/4qAkkLt366GPgBgsc4I0JIH
-	IJZCUcK/hEV/9Ovw6oT5AcC1rZ6Wa9PyO79ol/zGqb41+Rq+Z8yGSEsGyfx7cdv7IuC3rxbzNvkj9
-	ukX81xtZQqzoFUBDhIwrLt9XAiuZTMmgKNDiPHaO92zz02nnPXiD3cjsludY7BfGS03BiFOQZogpq
-	iIFeOwslAc+05t3o40YQ==;
+	List-Owner; bh=Y7KqR7aeYPI+0e/LJNPqmOYjFf6EdmUGcCRPHWJ4Nfw=; b=uzRUrM5skHSkQi
+	1cfLLldEBh0MI1fIipkLL8O1KGV1vGTjyths/WI5qAWt6DpUwjJraRAeHG4AYn9vzAa1e75AG5NBk
+	tDDchsJ0/uSaKcdRX8lJGWptqxcaltpvIwNinprcIrSY5SNN2+36/U0489zBbnOgwUxQTDIFrrPmy
+	3P0DaDGtoZ3cSvLf43yPj1zH8vqUcth6RHQlohiWOd1BK0BI+t1c+LM2l3cCLvSzAidss0UBpTnlX
+	ZWBsao7kKoqpqbJNPXS3f36Vm8G4qXNBupjlvN3iNJ7wX9Qr2MK4y7oeVHmIgC6tyRGp/ziWh1Msh
+	G3RyywLdwSOwyjXFIkQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrBw-00000002zNP-1Pho;
-	Mon, 30 Nov 2026 02:32:32 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xXrCN-00000002zqI-25wu;
+	Mon, 30 Nov 2026 02:32:59 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrBO-00000002yq4-3ESH
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 30 Nov 2026 02:31:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=; b=q0iU8ICg68aW/I49y4/d9P0QFw
-	U7ejfrYNrIp5x82f2GSe80zryfyRdRavzGuH6gkZNfnM6bOLsive4p01j/wWBr1X4DQbeVlgkhXZ/
-	8qoCJZOPvl6xqvBvOICYKVdYktxrlwwknvVrc9X+SuCY+blDTW7yhcL8dEurv43Lx/fA99HHOL7It
-	oSTYah6isXGS70WGcXMdN0qSvNd23Tu3V+4dlaqMUrhUUXYuNpah5tKv0c9tWlZvXHMGWuM5u30tg
-	6WceRWsp+UMyvSX48whXArDQzcaEct1RdcUE5ceBuk8aUcmDFWPEL8PohB4xyf1B8cqjqCQ3wj1VI
-	06Ahns7g==;
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrBK-00000009Pi4-2lfw
+	id 1xXrC2-00000002zTF-0bo9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:31:56 +0000
-Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3ac9f49b984so5462396a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:31:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005912; x=1796610712; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=;
-        b=DrT3Wy67+HcPSIkC7eDAzAh+ncaXY9L0njtSshGuWAhWE4hByBlMLvaL/ZeINAvE8Q
-         yGctXwDSSxjXQRuOlMW0lZFw8RAgOvX34lmkoZzqmocSApNsLcgaLwdJIocVJvWOhE/c
-         NZVr0YccDlpYAW7Pj+qSyZ0d/9zNkQ/BKnhmiaT4XNySr4n63D7fNjKmcWqSwZ02EUGg
-         uwMw6qLhKlP/Dk2BIm9BOts+t1nqJryJpO7ghad4xzKDxFL0/nH2RsiQUC3VQja5GLkY
-         D1jbuxihcOUbaQM4DAdLVvRg1kDyZxsHubkSuokZovPDX850xVOtrov/DVNIvkuuQpX9
-         aiWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005912; x=1796610712;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CNEORCbdiZYzOgv5E13vjY99sbesTaEieI2ReHRtP6s=;
-        b=aOa8y7ovO9DVEC0SkWNtsnJwzYhXUbBwFPP+JjRAGSI6R/jmH0zVBrES6M6NpDJ7QF
-         FXmXEQ2XMBTHDvqMKWy5ctbF/Rh+TEnDGScIxlLsbWtY6KQOdv1n/iAp2cRsoqwOgv0A
-         wNViwkQ52tUagluiTF/0k1AFDF1dm09tiEt+3Cm98KfJp2HD1mRtXrh1InA1iwdNsAuz
-         SlV+Pxk+TAvFpnVmnoCu4pvLk8TCnglkiWZ+ZYRdEh47iTM+h23jd8488Y+xWnbsXA/P
-         Sqd/9MDLX0LxVqRNi3RMjeMHOPVjJCgWhXdzcVeX8nCCrSuETGa7wOluj2C2ZhUhUdoo
-         MDMg==
-X-Forwarded-Encrypted: i=1; AL+hErHSmbNZy5hdGwRJctpzJXJjseDUe3q6+iv1/F/IcKrz2Bfn7JvfqwjE2PQLT4W8pLDgvyr1jYeYwYxsuemk+mcP@lists.infradead.org
-X-Gm-Message-State: APuU4Z+ec8UY+Vwn7ojPGTczFvwyAz4fRxrmQVzcgWzXY5IA7M/FDkB4
-	RoAj625H6n2qUyzBlewsTqapEeBvvq00EXnWouS6wvLmoMH0H3zIX/Nfrlfj+50D56k=
-X-Gm-Gg: AZFdTZftDi4Vb/e07mt17pOL7iQp8ARZgd5y2Z+a+keTst3Tywrhi7FdSbaMFcPIqap
-	XpcywfJd+rmOF3VpCRFS6Iwit5DK03e9Rq1NA89yR/m4Rgw97R3awOEFSk1uukctH+icI+UCNJ2
-	W6NOem3OoUFiq1O6DTk46H8uDtLZ4W3m7TXLodHH5vZAq2JvRNDqk0FPY2Z4+t2iXpNcZmHfmFK
-	wd03mCpi5G7p1PT6z9LfQC7t56Yfmug9+/A01pawgEMkANhTIF3SD7vsAIMhFEeAC66cdnjQYJt
-	0oVWkBVeoA76H3kebiuI/eteZYuJM412TvXo92F+MXHsN7A2KFEnF1ZjsiksqpLs9A3gt/a9Kgw
-	jYZLV2E6paefQF8SoOfccQbvvRiH21laDctPdCsVgz6tevoqwriRfBmPPeaOAwWM/FkI8BlXE3i
-	kP+8yZu8qaKXDn/Q6duwCPSoecmWOqCRlPjcVbuV2JF9FIHFXOJIQ/VahSyAsvPl8X10bXn7/Xc
-	yTf0IkaxJ6tP7+tyEVFl8mknBecDiUUH9nZanhTIwVdrV52D5/Bkm+uHFd6Ue/w3YuVGi84Yetf
-	MGtyrPqlbfTbTiRwWreap0iZcs+WwaSbbkafkelkt9a+/h8kKHV6CBYzQfGx7rBqMxjD
-X-Received: by 2002:a17:90a:e70c:b0:3a0:d7f2:5a58 with SMTP id 98e67ed59e1d1-3b41c7bc5a5mr23110615a91.3.1796005911990;
-        Sun, 29 Nov 2026 18:31:51 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.43
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:51 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 12/13] selftests/resctrl: Add a test for control ID allocation and reuse
-Date: Mon, 30 Nov 2026 10:29:28 +0800
-Message-Id: <20261130022929.71748-13-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+	Mon, 30 Nov 2026 02:32:41 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nvidV7FTdCQGGnPJAnrIBu4QSDq2W+5+Yj3S70c4UvktVjFfI7bIhDj7DmFgLsJaN25pznPyNPYfv/3h7QbqZDors3eHN3ss8kKB5N9fetkWjFBEfcwnBwa1WLV7JtVqkotuQqYujSBw7NfxOUPt0+2o8Zd4Lp0sx6coQWf9CgK8wiUzuR8HHLVZIrtuYbfBU0wDyoZg0HMjH0ZsaV7ZIXjnG7oS0PbYw8NqfwP4uRdIzp4FH0wdBRq0/oFMNdQok/n1EfNO1iHAH2NYwoSHIiJguBzMjchZazyzok4TFLGrP4cCK2gYbJbb8hzq5QmN+g92nM1tnlDsNMMgiXNQWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y7KqR7aeYPI+0e/LJNPqmOYjFf6EdmUGcCRPHWJ4Nfw=;
+ b=O2G0z9MWgaFkBYmeZ4axb1iVOruyNCFIkq3F+M3ft4tY5kGSD1l3M+bOVkkahM5jJKo4IeCm3ArYtFeQ+Z/3TUqJHZxrQZ7s/lgvpZ+Jfpk52PznZftljdRLMkAKSfM5C28DodnfMN3lG/nLT9el3+YpHzvCECHz7mlF0Gwk8ZbYLrjVSdHA00vFfRkEH5N1aC3usTGIcPqrJr/T2svv+MPblVUMD9sOmIsvn59orF7F/rFMmPqL5qqy5i6p/nMNTRgWn18cgLsNTca9mTB7Bojqcaa18YUfpx5MxeROcISzg0XCgrELw7yEZwk+g47nBS1WgCBXClRyRnUv+UXIdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y7KqR7aeYPI+0e/LJNPqmOYjFf6EdmUGcCRPHWJ4Nfw=;
+ b=uTKnRZzs5U5fItPq002JduhBGEYeC+wEHH+qSRsnVNm0Oe02+a8jCoe77wRYOaIQUGoGI6t7U5uOms605FSuMry5pbco4O2ph6iURCiJipQbsppwU1/wBpCOf00zeagnEfk3oxy4csyfYR7K4HDQb/S2A2UWgPkg2VaPrGuafs9arP/2nhUySRYyzLmdLvqKa8ge7odKCd8lNfYOTBwqp5np32nEb/FGxdZM9ZFKfrC34ariksP0umDtrRez2+TQnxNxUfu/eHTVWvkiZVW5S0OvGwLDwP29Cr/YkFAx1KjuINOs2xM/s4PlwmyMCd00pOtq0g6GlOYKBE8WPqXlew==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by VI0PR04MB870005.eurprd04.prod.outlook.com (2603:10a6:800:365::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 02:32:32 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 02:32:32 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] clk: imx5: Check the IIM clock before reading the i.MX53 revision
+Date: Mon, 30 Nov 2026 10:29:23 +0800
+Message-ID: <20261130022924.109151-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2PR01CA0183.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:189::16) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|VI0PR04MB870005:EE_
+X-MS-Office365-Filtering-Correlation-Id: 302b7a51-acf2-4951-8238-08df4e8a2fb2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|1800799024|23010399003|376014|7416014|366016|22082099003|18002099003|260925021911599003|11063799006|260925021311599003|56012099006|260925022911599003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|261021123027099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: v7T7MHSqaz67NK5oabZEfvN27tqDbx0NG1Wms2ZjyVDMytZFw6m7vaF/ybW4UPY0eUu5vTohiZm9GbIsGC6D0megycn4IMpEzSbdQhxonl7+jxolz5G74uQSv0za3RBTCD11khFwAB9ThqyXCrh+tZpV8bcQOk6hIXgnYgsw6eI4VWe+YE3i5QvidvzfLhhSyr0/hgFKOEjHy1uvO4p6Xv8qG6OhV+OqQZkvVzYexfC65H/4re4+RljaaFy1wFB13BLf89k4KxwIxFztOWTpbzPdgjVec+wMtWgjsWMJNxgIzcuAWpqeMbRWugdP0FrnpIGcXEL1O6aL5I89SZkPYy6pYC4Tc96uB+ejGbPcf4346h5k8DSvuNz8M+jWQ+6g89Ki0VKEGDr7jaad07R1wPIhYueriC0CeTwO+UpLJ0p6g7jED/tSXRiJfXLxHEJt9EBiSlxy8D8S/oJ2wsCTW858tUitRqoMdShU2t7KY+26oxj71RjL2ukS72ltlL+YGMu9n17M6XYaV/fqORpuBcnCSmMUkhzOuhZu//eHel4sQ1D+/AF0ibjgna057H/9Gx3BTOEFBq4bw3U8pJYvoxETZzIPMONvVM/xzX7RZeu1uUVDAZ5441jq0xSPLQl+I9vHYEno2gCNPT7FCRLQ9ZIrn747fiNpjqW/DPlVC1w=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(23010399003)(376014)(7416014)(366016)(22082099003)(18002099003)(260925021911599003)(11063799006)(260925021311599003)(56012099006)(260925022911599003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(261021123027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/A+w5E3HxMCpBl1qVChuUgoSOaXfFD3MpBxPX9rSSTmTXW2XuyOnJNPlIh2L?=
+ =?us-ascii?Q?uqmjoa37Tlj5YCBONTp4iQoUE2tpNbDCWpSM4dRxnS7ErLXWO9q6x3rnyWeq?=
+ =?us-ascii?Q?COqcwKln9R/6vqkGLOXRzztNAfDbr3d69YH5dnxw1fHZKefx/QbYURVPmRxy?=
+ =?us-ascii?Q?eyyH3zvRxloVCw1Qzji8MoYfpxYVxPpBLsHuCFWj22PCzdBQx3Fl2j24FCUL?=
+ =?us-ascii?Q?xdO1Yygy1gxBq3b5j0LopneS+JZQtYZ6PLDY7Owb8q0xlUW4g3DIXZSXlySb?=
+ =?us-ascii?Q?+FaYMN2lSwhePhizEAad6gEvGontpJAXgJRI8zI9TwRsNqbL7EgDRw4y7/nB?=
+ =?us-ascii?Q?/xXb05xjZGWmU6Hy/sUwZ8l5FPCsXmVn0pTJo9dOA1Ug6D1RF/y8AZjPWq8q?=
+ =?us-ascii?Q?pa2ZFJYjTvNeKLqWFFUntK5DjQC0xHQ6/WtTzXiodXlzQXmeqZFfvnwFGSZ/?=
+ =?us-ascii?Q?FffLvkwCOJCmr1PcGhm/G/nYyA2kMB/6uWK0blRRaxQ+1+xW87WHD/RdQNfq?=
+ =?us-ascii?Q?wDZVA7Uu1efHtPVprdvSuwVkZWQAl0RR0ZiW5nhrB/plXrMWVZUjvvmHzCI/?=
+ =?us-ascii?Q?JMfhBKhWPCcQJ+Dg0mDRCAi2xUeTGlIKnyzI05O6UYkxC/prkIdnsTJsSjYg?=
+ =?us-ascii?Q?roMu20UvVTdyxxesS326yMGn9Hk6MxL4NkhvnXPPym5n4fVvdaw/QO7EpaiP?=
+ =?us-ascii?Q?8MtDzsA5Hn69nntblE71s43jnSrZdLLWuxbcuqZMR7Ev+AYEP9amSnc3hNMh?=
+ =?us-ascii?Q?FijfQHGryoVQPd+LbDwgSN4mXwqvQ4GTVAj3LWhnV+33X9rigaKODVwgGAvl?=
+ =?us-ascii?Q?uXF1nY8B1kLlK92L0jgaXtHsQy9sVK1gHdIk4XH4f4rODOqJ6CFiHm5pKNcM?=
+ =?us-ascii?Q?Q5mmfIeK7D5iOt5ucXAB0QjHf1TrnpXisJGg4U/n9aCf3yAhkT7Be+ZnwvkE?=
+ =?us-ascii?Q?SfqHjkeP6Uz7M/Gnp9RpYd06fRW4KK9iB+4cHxp7CdweHk4BNA1hOqr0YVBC?=
+ =?us-ascii?Q?+D66zD96vra+YjBwWUfnpvyoayKzuvd51bg/junXSBMEfrNmLGAx3XC4N9uz?=
+ =?us-ascii?Q?S3M5NqxkuTFhyH0JSEqQHW+TdorEB9L9oDNBlqXD7+3Fm7VKoPRG1tkC0E4F?=
+ =?us-ascii?Q?fx3CzkEAvi5BsUfcimrUK9MJm0S8kLRo8MaDqkPKXNw1uwnYUq6ENL2kgpbg?=
+ =?us-ascii?Q?LdlarDaDGZojLL8FrTP+ffcXnCCSqPS+1aME9Zv4T/Ey18eXLf6eC0dDMDc2?=
+ =?us-ascii?Q?nzH34aKsvCQdBaT7mjKxYgng9eTUl6QvD0rThxsO/luFvBvohejjKdJvrgTB?=
+ =?us-ascii?Q?Iqod0aycbw7CBUG1eeb9WTWSCRkQnzuDhKuXYqYbESoD6he0n+KpjCyA/3jF?=
+ =?us-ascii?Q?ZzUT9OHXgbknxbzgNv1kin9c4ofRbfBKQqg5twjh78CBnzAqAbbd9+bgaqga?=
+ =?us-ascii?Q?opvQWhs+iaAgsQjGEsJMTEmQ8HIIUwvGC+TFaT2j6P/w4hZEXrPUghkQpyfe?=
+ =?us-ascii?Q?MsW4j00HfLI37J7Zqltb7wGbSyPK4RASSFDTCptR+gR7JNKLSh6yBoXutsvA?=
+ =?us-ascii?Q?+cJgKKHszd9T1jAP+ggShzAHVN9/BBmdsJAy5WdJIPWugSwAHojQFPcYCmmW?=
+ =?us-ascii?Q?ZONMMWi39Mhv+atA9s0mLhU79DtSxfQ467H89NS2NCBWC3u0RsxsZrQPuFAZ?=
+ =?us-ascii?Q?26rCfYniMeSjpEbLd6xpTyAealg3sdQHyANdMYOieRFBRERmYavblCQ5X5SK?=
+ =?us-ascii?Q?gTVZfplm5jcBIPD0AcJXERq0XtwJ/kYrpsX4hYPnkxgUSCPBn7r6?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 302b7a51-acf2-4951-8238-08df4e8a2fb2
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:32:32.3675
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: gcHK3Pt8v/kFdbCD8QpxPDaVhCiNzsqwxrjapEMRKIVUbUPbWF1UHl9lxlW1ktH0ESD3Lsz9ggCI9AD0INEKA/fBpjLQ7zAK6AMSjY41L0zNVzNsF9dEBzOOKEplWQT7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB870005
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_023155_314427_B798A6E5 
-X-CRM114-Status: GOOD (  25.70  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261129_183238_256810_30043B52 
+X-CRM114-Status: GOOD (  21.39  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,439 +146,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A control group that reads the root policy may either share the root
-entry or own a private entry with the same value. Add a CTRL_ID test that
-distinguishes controller-local and identity modes with a root policy
-update, checks that same-value writes allocate private entries, releases
-and reuses an entry after exhaustion, and verifies that a reused direct
-ID does not retain the previous policy.
+On Sun, 29 Nov 2026 19:25:33 +0000 Jiawen Liu <liu1298662399@gmail.com> wrote:
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++++++++++++
- tools/testing/selftests/resctrl/resctrl.h     |   1 +
- .../testing/selftests/resctrl/resctrl_tests.c |   1 +
- 3 files changed, 382 insertions(+)
- create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
+> During i.MX53 device-tree boot, mx53_clocks_init() reads the silicon
+> revision from the IIM after calling clk_prepare_enable(). The IIM gate
+> registration can return an error pointer that clk_prepare() dereferences.
+> If a valid clock fails to prepare or enable, the callback still reads
+> the IIM without acquiring its clock and then attempts an unmatched
+> disable and unprepare.
+> 
+> Use the existing registration diagnostic and skip the revision read
+> when the IIM gate failed to register. Log prepare or enable failures,
+> and read the revision and release the clock only after a successful
+> acquisition. Continue USB and UART clock setup in all cases.
+> 
+> Verified the control flow by source
+> inspection, cross-built clk-imx5.o with ARM imx_v6_v7_defconfig, and ran
+> git diff --check and checkpatch. No runtime or hardware reproduction
+> was performed.
+> 
+> Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+> ---
+>  drivers/clk/imx/clk-imx5.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/clk/imx/clk-imx5.c b/drivers/clk/imx/clk-imx5.c
+> index 9c5f489b3975d..d3fc9fcd8ec2f 100644
+> --- a/drivers/clk/imx/clk-imx5.c
+> +++ b/drivers/clk/imx/clk-imx5.c
+> @@ -472,7 +472,9 @@ static void __init mx53_clocks_init(struct device_node *np)
+>  {
+>  	void __iomem *ccm_base;
+>  	void __iomem *pll_base;
+> +	struct clk *iim_clk;
+>  	unsigned long r;
+> +	int ret;
+>  
+>  	pll_base = ioremap(MX53_DPLL1_BASE, SZ_16K);
+>  	WARN_ON(!pll_base);
+> @@ -602,9 +604,16 @@ static void __init mx53_clocks_init(struct device_node *np)
+>  	/* make sure step clock is running from 24MHz */
+>  	clk_set_parent(clk[IMX5_CLK_STEP_SEL], clk[IMX5_CLK_LP_APM]);
+>  
+> -	clk_prepare_enable(clk[IMX5_CLK_IIM_GATE]);
+> -	imx_print_silicon_rev("i.MX53", mx53_revision());
+> -	clk_disable_unprepare(clk[IMX5_CLK_IIM_GATE]);
+> +	iim_clk = clk[IMX5_CLK_IIM_GATE];
+> +	if (!IS_ERR(iim_clk)) {
+> +		ret = clk_prepare_enable(iim_clk);
+> +		if (ret) {
+> +			pr_err("i.MX53: failed to enable IIM clock: %d\n", ret);
+> +		} else {
+> +			imx_print_silicon_rev("i.MX53", mx53_revision());
+> +			clk_disable_unprepare(iim_clk);
+> +		}
+> +	}
+>  
 
-diff --git a/tools/testing/selftests/resctrl/ctrl_id_test.c b/tools/testing/selftests/resctrl/ctrl_id_test.c
-new file mode 100644
-index 0000000000000..e9b26ff2d6b5e
---- /dev/null
-+++ b/tools/testing/selftests/resctrl/ctrl_id_test.c
-@@ -0,0 +1,380 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test the relationship between resctrl control groups and hardware entries.
-+ */
-+#include "resctrl.h"
-+
-+#include <fcntl.h>
-+
-+#define CTRL_ID_MAX_GROUPS	64
-+#define CTRL_ID_NAME_LEN	64
-+#define CTRL_ID_VALUE_LEN	64
-+
-+struct ctrl_id_group {
-+	char name[CTRL_ID_NAME_LEN];
-+	bool created;
-+};
-+
-+struct ctrl_id_ctx {
-+	struct ctrl_id_group groups[CTRL_ID_MAX_GROUPS];
-+	char root_value[CTRL_ID_VALUE_LEN];
-+	const char *resource;
-+	int domain_id;
-+	bool root_changed;
-+};
-+
-+static struct ctrl_id_ctx ctrl_id_ctx;
-+
-+static int ctrl_id_schemata_path(char *path, size_t size, const char *group)
-+{
-+	int len;
-+
-+	if (group)
-+		len = snprintf(path, size, "%s/%s/schemata", RESCTRL_PATH,
-+			       group);
-+	else
-+		len = snprintf(path, size, "%s/schemata", RESCTRL_PATH);
-+
-+	if (len < 0 || (size_t)len >= size)
-+		return -ENAMETOOLONG;
-+
-+	return 0;
-+}
-+
-+static int ctrl_id_read_policy(const char *group, char *value, size_t size)
-+{
-+	char path[PATH_MAX];
-+	char *line = NULL;
-+	size_t line_size = 0;
-+	FILE *fp;
-+	int ret;
-+
-+	ret = ctrl_id_schemata_path(path, sizeof(path), group);
-+	if (ret)
-+		return ret;
-+
-+	fp = fopen(path, "r");
-+	if (!fp)
-+		return -errno;
-+
-+	ret = -ENOENT;
-+	while (getline(&line, &line_size, fp) >= 0) {
-+		char *entry;
-+		char *resource_line = line;
-+		char *saveptr;
-+		size_t resource_len;
-+
-+		while (isspace(*resource_line))
-+			resource_line++;
-+		resource_len = strlen(ctrl_id_ctx.resource);
-+		if (strncmp(resource_line, ctrl_id_ctx.resource, resource_len) ||
-+		    resource_line[resource_len] != ':')
-+			continue;
-+
-+		entry = strtok_r(resource_line + resource_len + 1, ";\n",
-+				 &saveptr);
-+		while (entry) {
-+			char current[CTRL_ID_VALUE_LEN];
-+			unsigned int domain;
-+			int len;
-+
-+			if (sscanf(entry, "%u=%63s", &domain, current) == 2 &&
-+			    domain == ctrl_id_ctx.domain_id) {
-+				len = snprintf(value, size, "%s", current);
-+				if (len < 0 || (size_t)len >= size)
-+					ret = -ENOSPC;
-+				else
-+					ret = 0;
-+				goto out;
-+			}
-+			entry = strtok_r(NULL, ";\n", &saveptr);
-+		}
-+	}
-+
-+out:
-+	free(line);
-+	fclose(fp);
-+	return ret;
-+}
-+
-+static int ctrl_id_write_policy(const char *group, const char *value)
-+{
-+	char path[PATH_MAX];
-+	char schemata[256];
-+	ssize_t written;
-+	int fd;
-+	int len;
-+	int ret;
-+
-+	ret = ctrl_id_schemata_path(path, sizeof(path), group);
-+	if (ret)
-+		return ret;
-+
-+	len = snprintf(schemata, sizeof(schemata), "%s:%d=%s\n",
-+		       ctrl_id_ctx.resource, ctrl_id_ctx.domain_id, value);
-+	if (len < 0 || len >= sizeof(schemata))
-+		return -ENAMETOOLONG;
-+
-+	fd = open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -errno;
-+
-+	written = write(fd, schemata, len);
-+	ret = written < 0 ? -errno : 0;
-+	close(fd);
-+	if (!ret && written != len)
-+		ret = -EIO;
-+
-+	return ret;
-+}
-+
-+static int ctrl_id_create_group(unsigned int index)
-+{
-+	struct ctrl_id_group *group = &ctrl_id_ctx.groups[index];
-+	char path[PATH_MAX];
-+	int len;
-+
-+	len = snprintf(group->name, sizeof(group->name), "ctrl-id-%d-%u",
-+		       getpid(), index);
-+	if (len < 0 || len >= sizeof(group->name))
-+		return -ENAMETOOLONG;
-+
-+	len = snprintf(path, sizeof(path), "%s/%s", RESCTRL_PATH,
-+		       group->name);
-+	if (len < 0 || len >= sizeof(path))
-+		return -ENAMETOOLONG;
-+
-+	if (mkdir(path, 0755))
-+		return -errno;
-+
-+	group->created = true;
-+	return 0;
-+}
-+
-+static int ctrl_id_remove_group(unsigned int index)
-+{
-+	struct ctrl_id_group *group = &ctrl_id_ctx.groups[index];
-+	char path[PATH_MAX];
-+	int len;
-+
-+	if (!group->created)
-+		return 0;
-+
-+	len = snprintf(path, sizeof(path), "%s/%s", RESCTRL_PATH,
-+		       group->name);
-+	if (len < 0 || len >= sizeof(path))
-+		return -ENAMETOOLONG;
-+
-+	if (rmdir(path))
-+		return -errno;
-+
-+	group->created = false;
-+	return 0;
-+}
-+
-+static void ctrl_id_cleanup(void)
-+{
-+	int i;
-+
-+	if (ctrl_id_ctx.root_changed) {
-+		ctrl_id_write_policy(NULL, ctrl_id_ctx.root_value);
-+		ctrl_id_ctx.root_changed = false;
-+	}
-+
-+	for (i = CTRL_ID_MAX_GROUPS - 1; i >= 0; i--)
-+		ctrl_id_remove_group(i);
-+
-+	memset(&ctrl_id_ctx, 0, sizeof(ctrl_id_ctx));
-+}
-+
-+static int ctrl_id_changed_policy(const char *original, char *changed,
-+				  size_t size)
-+{
-+	unsigned int min_bits;
-+	unsigned long candidate;
-+	unsigned long mask;
-+	unsigned int first;
-+	char *end;
-+	int len;
-+
-+	if (resource_info_unsigned_get(ctrl_id_ctx.resource, "min_cbm_bits",
-+				       &min_bits))
-+		return -ENOENT;
-+
-+	errno = 0;
-+	mask = strtoul(original, &end, 16);
-+	if (errno || *end || !mask)
-+		return -EINVAL;
-+
-+	first = __builtin_ctzl(mask);
-+	if (min_bits >= sizeof(mask) * 8 - first)
-+		return -ERANGE;
-+
-+	candidate = ((1UL << min_bits) - 1) << first;
-+	if (candidate == mask || (candidate & mask) != candidate)
-+		return -ERANGE;
-+
-+	len = snprintf(changed, size, "%lx", candidate);
-+	if (len < 0 || (size_t)len >= size)
-+		return -ENAMETOOLONG;
-+
-+	return 0;
-+}
-+
-+static bool ctrl_id_feature_check(const struct resctrl_test *test)
-+{
-+	unsigned int num_closids;
-+
-+	if (!resctrl_resource_exists(test->resource))
-+		return false;
-+
-+	if (resource_info_unsigned_get(test->resource, "num_closids",
-+				       &num_closids))
-+		return false;
-+
-+	return num_closids >= 3;
-+}
-+
-+static int ctrl_id_run_test(const struct resctrl_test *test,
-+			    const struct user_params *uparams)
-+{
-+	char changed[CTRL_ID_VALUE_LEN];
-+	char current[CTRL_ID_VALUE_LEN];
-+	unsigned int num_closids;
-+	unsigned int group_count;
-+	unsigned int pending = 0;
-+	bool local_mapping;
-+	int ret;
-+	unsigned int i;
-+
-+	memset(&ctrl_id_ctx, 0, sizeof(ctrl_id_ctx));
-+	ctrl_id_ctx.resource = test->resource;
-+
-+	ret = get_domain_id(test->resource, uparams->cpu,
-+			    &ctrl_id_ctx.domain_id);
-+	if (ret)
-+		return ret;
-+
-+	ret = resource_info_unsigned_get(test->resource, "num_closids",
-+					 &num_closids);
-+	if (ret)
-+		return ret;
-+
-+	ret = ctrl_id_read_policy(NULL, ctrl_id_ctx.root_value,
-+				  sizeof(ctrl_id_ctx.root_value));
-+	if (ret)
-+		return ret;
-+
-+	group_count = num_closids - 1;
-+	if (group_count > CTRL_ID_MAX_GROUPS)
-+		group_count = CTRL_ID_MAX_GROUPS;
-+
-+	for (i = 0; i < group_count; i++) {
-+		ret = ctrl_id_create_group(i);
-+		if (ret == -ENOSPC && i >= 2) {
-+			group_count = i;
-+			break;
-+		}
-+		if (ret)
-+			return ret;
-+		ret = ctrl_id_read_policy(ctrl_id_ctx.groups[i].name, current,
-+					  sizeof(current));
-+		if (ret || strcmp(current, ctrl_id_ctx.root_value))
-+			return ret ?: -EINVAL;
-+	}
-+
-+	ret = ctrl_id_write_policy(ctrl_id_ctx.groups[0].name,
-+				   ctrl_id_ctx.root_value);
-+	if (ret)
-+		return ret;
-+
-+	ret = ctrl_id_changed_policy(ctrl_id_ctx.root_value, changed,
-+				     sizeof(changed));
-+	if (ret)
-+		return ret;
-+
-+	ctrl_id_ctx.root_changed = true;
-+	ret = ctrl_id_write_policy(NULL, changed);
-+	if (ret)
-+		return ret;
-+
-+	ret = ctrl_id_read_policy(ctrl_id_ctx.groups[0].name, current,
-+				  sizeof(current));
-+	if (ret || strcmp(current, ctrl_id_ctx.root_value))
-+		return ret ?: -EINVAL;
-+
-+	ret = ctrl_id_read_policy(ctrl_id_ctx.groups[1].name, current,
-+				  sizeof(current));
-+	if (ret)
-+		return ret;
-+	if (!strcmp(current, changed))
-+		local_mapping = true;
-+	else if (!strcmp(current, ctrl_id_ctx.root_value))
-+		local_mapping = false;
-+	else
-+		return -EINVAL;
-+	ksft_print_msg("Detected %s control ID mode\n",
-+		       local_mapping ? "controller-local" : "identity");
-+
-+	ret = ctrl_id_write_policy(NULL, ctrl_id_ctx.root_value);
-+	if (ret)
-+		return ret;
-+	ctrl_id_ctx.root_changed = false;
-+
-+	if (!local_mapping) {
-+		ret = ctrl_id_write_policy(ctrl_id_ctx.groups[0].name,
-+					   changed);
-+		if (ret)
-+			return ret;
-+		ret = ctrl_id_remove_group(0);
-+		if (ret)
-+			return ret;
-+		ret = ctrl_id_create_group(0);
-+		if (ret)
-+			return ret;
-+		ret = ctrl_id_read_policy(ctrl_id_ctx.groups[0].name,
-+					  current, sizeof(current));
-+		if (ret)
-+			return ret;
-+		return strcmp(current, ctrl_id_ctx.root_value) ? -EINVAL : 0;
-+	}
-+
-+	for (i = 1; i < group_count; i++) {
-+		ret = ctrl_id_write_policy(ctrl_id_ctx.groups[i].name,
-+					   ctrl_id_ctx.root_value);
-+		if (ret == -ENOSPC) {
-+			pending = i;
-+			break;
-+		}
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (!pending) {
-+		ksft_print_msg("Physical control entry exhaustion was not reached\n");
-+		return 0;
-+	}
-+	ksft_print_msg("Physical entry exhaustion reached at test group %u\n",
-+		       pending);
-+
-+	ret = ctrl_id_remove_group(0);
-+	if (ret)
-+		return ret;
-+
-+	ret = ctrl_id_write_policy(ctrl_id_ctx.groups[pending].name,
-+				   ctrl_id_ctx.root_value);
-+	if (ret)
-+		return ret;
-+	ksft_print_msg("Released entry reused by test group %u\n", pending);
-+
-+	return 0;
-+}
-+
-+struct resctrl_test ctrl_id_test = {
-+	.name = "CTRL_ID",
-+	.group = "CTRL_ID",
-+	.resource = "L3",
-+	.feature_check = ctrl_id_feature_check,
-+	.run_test = ctrl_id_run_test,
-+	.cleanup = ctrl_id_cleanup,
-+};
-diff --git a/tools/testing/selftests/resctrl/resctrl.h b/tools/testing/selftests/resctrl/resctrl.h
-index a7556cdae0de3..6b727b080e0b8 100644
---- a/tools/testing/selftests/resctrl/resctrl.h
-+++ b/tools/testing/selftests/resctrl/resctrl.h
-@@ -244,5 +244,6 @@ extern struct resctrl_test cmt_test;
- extern struct resctrl_test l3_cat_test;
- extern struct resctrl_test l3_noncont_cat_test;
- extern struct resctrl_test l2_noncont_cat_test;
-+extern struct resctrl_test ctrl_id_test;
- 
- #endif /* RESCTRL_H */
-diff --git a/tools/testing/selftests/resctrl/resctrl_tests.c b/tools/testing/selftests/resctrl/resctrl_tests.c
-index dbcd5eea9fbc9..c706912b5ae3d 100644
---- a/tools/testing/selftests/resctrl/resctrl_tests.c
-+++ b/tools/testing/selftests/resctrl/resctrl_tests.c
-@@ -21,6 +21,7 @@ static struct resctrl_test *resctrl_tests[] = {
- 	&l3_cat_test,
- 	&l3_noncont_cat_test,
- 	&l2_noncont_cat_test,
-+	&ctrl_id_test,
- };
- 
- static unsigned int detect_vendor(void)
--- 
-2.39.2 (Apple Git-143)
-
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
 
