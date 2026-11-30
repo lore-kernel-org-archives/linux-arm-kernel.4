@@ -2,106 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F55606A32A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:13:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D73F606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:16:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rESmW0u+;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Iiv9Z+68;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOp2ldpq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qfqyxoJS;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OFBQ9DBM;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SvBprmVK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=; b=rESmW0u+ZsGWry
-	zT9MoG8xwjUJDGP2vQhAy4yc+Phwf0NebDMN2A6/PBZWqNrkxe3rZAYb6N4j8LcJsTCylu7CKWZAr
-	XCWMIXaeSnuXldL1rVkBuQ+A07UdP8NcNV4hPY9SvGIQfSa84rZJGSehD38/8zbM5awucu6itAahJ
-	6BEly9+/yexQhP5VulTIkFU/f+ve3NX5ytXFEzQvpD7Cp4tVGGQxr8JN9XLl02hi6/qKowc6q9GG5
-	KRZRxFvTTZWdAXHo4WoFZ34zB5tvfIZ3NLzB9M5hPJ4GiCdPVNtzZugRCmTLxUqmTuRYh/uDd/YF+
-	x/aJxMmXe35mOpQ8l5ow==;
+	List-Owner; bh=3OSKJIHH1Lq08Aiq3FNaz9umrVKe2TWdIc8/3hfZk+A=; b=qfqyxoJS9tFZmR
+	ih9JuI5/McY4rCJ7CKC9O4W6x5XQpb7A5rD788Lb+RmV2Rg0FLpvKJQmZzY3RG24p5ImIqtdC2Q3P
+	yTD42MPq3MnJKYZX+bYJNdHHPrLNtJQFNCCCC1WVPNzB8TG8aUGoS4Eu3Snxq9/SoRRN0fD0SLJ9U
+	BGPZ6Rk2VfOjaajrAmrguc4CKESeHD5JkEspcmhTUfYqRdyTUPLRTwfk1cM5Za50UfgyNVmgBfVrN
+	s++M/Ow0E7YR+edm4qXyOLW1biFxbOLaNPuGsVYcxnfdM6JOaVehvYfXc5BtNaOvKgZ1LUuCGezXy
+	D4t647Jh6IkLYMz1GYxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvZt-00000003Wwu-46Qf;
+	id 1xXvZt-00000003WwN-1lNe;
 	Mon, 30 Nov 2026 07:13:33 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvYv-00000003Wjf-1RYf
+	id 1xXvYk-00000003Wfk-2nyi
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 07:12:34 +0000
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GiMu787225
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:33 GMT
+	Mon, 30 Nov 2026 07:12:27 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GNAw2449067
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=; b=Iiv9Z+68gdGw+nJQ
-	OXdX1XEcUp3fu+e3SFK0oq3vofqHDM/PP9mIQ41ga8eXtf6sDXxQCOlQsca8xYSd
-	FqZ0a9OaCsvx8D0vHEbzet+wLMbNTw0KXKesWm80UdMKHVJIHhh+tmkIwcN71WUQ
-	t5RO71A6glyj/1Zz2V/30AKT2xfpzO9VcY3kSsZTaKvbC861MjBjnyqky4VZAw9N
-	uMKs1heoDE5/JpZvxc46deXrIJGoirnRqqvZQlUYH4/RNgexmIeEMYm60BT4ttSk
-	FigrQOsu73U5F4uW62geVQnXkf3rOlWMek4y43EeX2rD6R6enT780fmqokfbdWmR
-	eVe9sQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89cxpj-1
+	3OSKJIHH1Lq08Aiq3FNaz9umrVKe2TWdIc8/3hfZk+A=; b=OFBQ9DBMbZ6rba6i
+	ETYQy1jTYZFE4PNpRyvC2e4NG1HQWFRPmTMXMPqmh3Ezx1sGvouYSOTAwulkz+2s
+	gWcbD4JW/j4qB4PigSVja/yyW1SK8Ix4jxhDpu38ZbLKPrjwkkz5POd4XsxQDia8
+	FRFstuWeRj0spZpe/nV5oLJekKdIzlFbB2W0G8+G0+1ddmf0KieEqTdhh4ihnuW4
+	VZArRSOmOeeS0lB0v6bmjR5fBTxWwWldQL/8fA8410F1MRuCV9upUPX8U+dz4wmT
+	cMZNzP2tUG+1yHKfT12eGmIZmRieEaXwQgert5LlPCgxZaWZ3uBclMOW48g1lpvU
+	6WipwA==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpgd6d-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:32 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8d3a6306dadso1476603b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 23:12:32 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:21 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdea3a64d1bso4893247a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 23:12:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796022752; x=1796627552; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1796022740; x=1796627540; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=;
-        b=GOp2ldpqRGd4lahDdahCxI3929W/hUoTxvwrzyOGGS4X6JdgJIe25EdStjVl9LMqL9
-         9lTGZcOVT4kE4kPgMmKo3rlGHdSkQE+C6xDCI7gvn1fmhOY4AFCbyTEPxFR1ezgL81ML
-         XIJ2ZuLnHp++9exAmoHAG7p03Mr50UJavs0l9b+YR2eWCNAKpspRbAlICAdWTVM161HA
-         zjoYEMhLPGxupFdagDXYa33WCp18KaCcKZ1MeYKEWRzXhBV3HcM6cGFgBCYO+HS5OKpv
-         dHFFw6TV0UebuIFCTl1Ndrd/BQzNpdEA3TKMCd7eO49a5GwpcrU07uanOrNb7RBcSCjq
-         pntQ==
+        bh=3OSKJIHH1Lq08Aiq3FNaz9umrVKe2TWdIc8/3hfZk+A=;
+        b=SvBprmVKvjPgsK/NJPA+i+Lwk1mMgb/a9pZ5Y1zavFzrmEjuDRljE56TcrWXvGoCYy
+         Qh11DZgqds303DiH1wacY80viQsrNnJ32ZIXHwgjGHhWDAaGd1Cn3Ro5vgLaGvrvbNUc
+         CQmJAxAXKRNauwi2uMDq0RO1ydgaV+Py5icPfSQUdnbvme6n47p1qQGZ4v06dTKkJciA
+         bb3D40vi4TmDFlMM36Bj2RDs54X0c8c97kR/B+aCnc9PsR7ctui3TgEIxSIT0bOq8iof
+         51hoTS+25yPod/FgyHfGgrvAEiwE+XzhMUPxQz+07TzQX+RHk7oKr+cRnVVMuGqCGvqi
+         lyPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022752; x=1796627552;
+        d=1e100.net; s=20260707; t=1796022740; x=1796627540;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VLX5MZp8x1rpfaZfQUd21QKZP969PXKxCHaOHeOkAX4=;
-        b=LdTtpjc/hYcJBQkvm5GpPu2zN4DEuj4jGDnYZlgkaj77OP7b93WUwLzL+8Rkk8gYEV
-         DeFZQpQeVZap+Jmf5H48DH++WDEjPRAPn3ejjhb2i3V4M9p7vd8A8E2ENbo7WNH48gvx
-         +qwiGB1s6LxZCvnPYHXNvQPpxOVCOicohfswQyDGWoD9BnGs7jBgnGZbOKQcxd4Z3ESA
-         J8Cr3Rj6cOxPGaZgqgWmXOP2N3gS207q3LJ02B25+7sKjo46CvKfISl36XhfSXgAyPh4
-         fzLuBwc3+gkhW8TkuLKVHKGVXuMfdg9JdRR42/cMgKUz4WkwL/K7SsYXI2J87gOz63nv
-         gwYA==
-X-Forwarded-Encrypted: i=1; AL+hErEekEUm3kTJDOIm2ldkSCoNaovaUw2DXulRuE2wYg4a4bamZxczyflQvxLEz7Gf3XwukEZd0Nm+EXoFE7CDNvvL@lists.infradead.org
-X-Gm-Message-State: APuU4Z/7gTocaa4rS7xlN9u6vde5mMffmFiklEPYMudOxsRKIRW+s04O
-	SurwTGxe7kkTJf+GGilqE8xb9LFgno1H9dvh0ucnbQBBt5yXm1yvftHMVtNFGR3++fuMWJ5+nvS
-	bMeet8nteAUvQ5Y+dNMDX6XpLg6igvezgo8rpgSgSPijJQP/93ef5h456j/JoZ9RHC/1HZLOmhY
-	/2SA==
-X-Gm-Gg: AZFdTZc102METG39LsCgSKlTj/QqMqDGNbm7mLGgv+uDnWg6xzPylv1/MQisix07TzD
-	aJ/7UUeh96WV73r4zydFedKmh7B8f0qcba7MW00T1Q4tesT1w86enNd/+Db7vqX2u86/HCZmvoF
-	EToEbDU6ZVSSud7JQ0Vd9vSmSuQjA0dHcEbOfTvW8MSwGbZgcSkJVdgWQohsN+R/vjDfEi93E5D
-	BGgAbS1YUvXMRMQyfZlzrlkrFJ/fCkIy7YO7PUW0JzoS5heRH3VAKG4Afy+9xrB6ICoCiH6+lu7
-	CmtxMkA6ikDk+u4RR+hHngBIQFQUSaQThgLAT/Mohx5Z+VSn4PxWKP42PxqAoaFl6KSbT+bgDwm
-	BgZR0K0bcST/heY3vCsrMMUz1rjM4GXmVjXFXzLNglGEpBVR3mxvDgON0Z/pomUS9/EWe2+olwz
-	DTQ/gPnAqSnDmvKQ6cNbP1auG9U04oZjhQy7U=
-X-Received: by 2002:a05:6a00:1818:b0:89e:261c:448b with SMTP id d2e1a72fcca58-8c87cb46a15mr30238319b3a.34.1796022751548;
-        Sun, 29 Nov 2026 23:12:31 -0800 (PST)
-X-Received: by 2002:a05:6a00:1818:b0:89e:261c:448b with SMTP id d2e1a72fcca58-8c87cb46a15mr30238300b3a.34.1796022751032;
-        Sun, 29 Nov 2026 23:12:31 -0800 (PST)
+        bh=3OSKJIHH1Lq08Aiq3FNaz9umrVKe2TWdIc8/3hfZk+A=;
+        b=I9n01wwfv6bcfZuso4s8kyWYvwYpqEO8IODqJLKb1VM89KaYGzQpe9zEKQWR5GDMFG
+         IxdwjKFXpS8hc2KKHTV+BbwUIQzo7ZUYzPiARvkuGvlq1Im/y3zttkOn8354q7dJL1F5
+         +6jo+3tSPjm5AMJPhs4/az783uWQJoQN4J2OdrMkRdOUc5LfMfbgSqhgm6webz+v+N1Y
+         QWsXq0MqQNRt8XM0Q0JegYB3AuQoo7IqvZzethcivXS/knss8Rg5OnwM1PSsXLg45hoW
+         baMG0WxILQWtsKtSVXuBHBfP4wG2YtxEoqOJ+yMjdGQD2HoZnDlzgies9vzzopvtPh85
+         fNpA==
+X-Forwarded-Encrypted: i=1; AL+hErHayMYsm9yK4wSZxbm1ePEV4Rfr+Hc1m+ESRDlEFqdsnTQ5Oqgb/AETe7UVfBnaz76dlS1lFLiE05hHx1bE4gEt@lists.infradead.org
+X-Gm-Message-State: APuU4Z9cEHzz1rHNJEop94oNckgDHjm+IQFle2YobUFGzjITB++bUsXN
+	qlZo68kX3qbnDRF+2M33e67sQEHbQfO9zMg+qke1BI3fLXbjR5lbJ0DtvVmLo8ymzRsJrbIU1dS
+	xGNLD2aNGlgSI8mVUqN/5K9wnrdOD/4Qs4DCUqm9KXXvWrsS/imhL99cfieVuR34vWAKHAFQ/CA
+	Q6Mg==
+X-Gm-Gg: AZFdTZd3/fB6b6vXraTQoZdric4VZH2bxLOcsBK2i1+adHlvBPePLcQRnUcim8chN+7
+	S1N0UuN01FSw+4FbWJGRXtiQz/fKccjyOaJ4IJbp3KxhmzWCpggw2itGB8kamLzDgaPrCymqKRo
+	0fru1C239na6guW/Xdn1yt1N3nqNouoruyfEGaJQq1PQUvNPRhG72+hr8efItGUdAwTGVIH3yvL
+	0tkVlrz/JU9JBqghdZA3thpiDsim6S0+UdPAsNOQYe4vKKD+VzK0930pBWXNl3ST1Pcpoo/l9ha
+	jCCR7L16QUu1zhVZmFiY2Xqye3fVs7cSHY2pk5xyDCp4nkHxpsDWX9FMaigIyhiRvwRYmCeku8Q
+	+ddJJcnxdIomGJwuWNhoAT0gIxapwHDXyuOy2mKTXDFKBNGmIbkM7fs71wUN/C3yn76m/lDJmzp
+	P4dwSPw3e3GPtNc/yV873PwgS6HUBhdkcFdc0=
+X-Received: by 2002:a05:6a20:7a9a:b0:3fa:5900:6e44 with SMTP id adf61e73a8af0-40205f1edc5mr24525765637.52.1796022739765;
+        Sun, 29 Nov 2026 23:12:19 -0800 (PST)
+X-Received: by 2002:a05:6a20:7a9a:b0:3fa:5900:6e44 with SMTP id adf61e73a8af0-40205f1edc5mr24525733637.52.1796022739034;
+        Sun, 29 Nov 2026 23:12:19 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.25
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:12:30 -0800 (PST)
+        Sun, 29 Nov 2026 23:12:18 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 15:11:31 +0800
-Subject: [PATCH v2 3/8] coresight: tmc: factor out common ETR probe
- initialisation
+Date: Mon, 30 Nov 2026 15:11:29 +0800
+Subject: [PATCH v2 1/8] soc: qcom: add QDCP client library
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-introduce-qcom-qecp-feature-v2-3-dff9ae87327b@oss.qualcomm.com>
+Message-Id: <20261130-introduce-qcom-qecp-feature-v2-1-dff9ae87327b@oss.qualcomm.com>
 References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -122,44 +121,43 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022725; l=5940;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022725; l=39070;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=OaUeDFlDMnOQ400hBbHqihjFwmjEI3LkX1J0k3ptzKM=;
- b=9ElrM5s5plC+VtqDzHtw0CnVwxkw9+qfzUVwjF+MLsVGJratSfYPJOAXqQbwgF27GFIqX1RXN
- ZJlvv6zqkcnBmNPRxDtokC2hUW3eeyyxw3dR78NX4/u/p/tKqjvQzLi
+ bh=yYt77YVFLGUqas/8JtEsi1c8+DAsO1zWPTynWtaIK44=;
+ b=uxyjTf3tgPbeg2P9BLHMbSqEBoZiNcS5HbQxVZnCY30E9j44UHxOoBJ75e6I0UJ+2YRLPQgAp
+ ORAfGeb7vywDeJ0Lju03x1iXnQZhArnN5liLjd3+G6x9R/Xjyeg3cDU
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Proofpoint-ORIG-GUID: 570ZAtAwfiiQ1q1oSt-FsnWrV6eDaZRR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX+sIKffr7QTze
- VwNnB5DEvQpPevipgJM4K7l0ZSJZQjHEKRTACpP3JyD+1m+N7hYTYvxF66B9l3vT6lBeWl6qu3L
- WbCKR9jAFKYxYjCXRIztM9i9vgQ1YIs=
-X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d21e0 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-ORIG-GUID: t5R54uYFSpvsRXe040KRGRu8Ld4gE5pB
+X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d21d5 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=mLp6BA_F2S4cr3UhA4AA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX0CvZLSqFkMW2
- zrFvLNHLz4r1crA8C0Xx7K0tlcPP1sDGIs4oaOHzSr9gGPLxWCgJfxcQP4kxd5B7oxxjMTbsFzz
- 0yVc4gR1GSlWKA9ineAqaj2Btd5AlmsOLeuoqqD+RKAxEQgjQ4eDwlU4g2Bsj24ytNymF4EZJwS
- wKGEEBLr4D21OksmSNlP1zUtvKCf/fefXzjD5pC0VdD3/rtjn3q5EnUvpiRmtjVoq/ZTRSt6tk5
- 8UQCkXwh/Ifkqi6mEikXSs3Yu0zhMYiqsfIUVWyZJ39npKptaGYLPIKOzuTSiOofngrncxKCNTU
- wBcCSmzU2//UnMgnb+KmecXMoxrCTnEfQ3yAxkG4AUF28BwGKszl3m/OKVD14w0/u9Hv2Wcp25m
- uYmKNkvamY2QCgKujigEPqxRTLwLZ9G7vLHqrA6WnCUeXysISahm4hgLcBShj2tYa6fDFR8+OFh
- MXSZkGLkHIiiPltRJGQ==
-X-Proofpoint-GUID: 570ZAtAwfiiQ1q1oSt-FsnWrV6eDaZRR
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=neInaOfeCdiQOmoNB5wA:9 a=4q_Ep0YlfIzoj5F8:21
+ a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX6wv9nI/j+UDv
+ Fpntm+ed3gVIEFTUjQfR12pd8HjC5HZX/GSBYkDyc4onIHZJEwmedbwwoghVaNMMwNvG+2S7Ma8
+ ouv7yY6ENH0Kef88aXAcSdRiweGGrGI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX3GNSWJu9VoZm
+ IPcHMTEgaT9OgJ2AviydmzcVPi0PpSWMbguokJwCDPEwYLFWiPekiglpS44RmiHoXUYpCHpIwQC
+ OL5vGPv9YMKgdVVvwbBg7F8ZaeLczAZ40YmUWAI//RHsNy8jlrkrZhB/56qlRVSlcDoTUaXJ8V9
+ bBAeIt/qXepj4fvg/c2tlxAIKS3AdzwTd8wHLLVdCeG7eDeB2wtlXMfrrQqNQxgLNXrbmRnNs1W
+ DVKTuNu4Y5Y+O7d6u8IW8yUtpYNgi5p4jcpi+CsVWWkJpeJ2zT+9pGPSOgPsDumOXJZirfInLoH
+ a3HfcWElVQCYPbc7mhkl5L7zB76u5G8+Ewes3RXKlw4OmvBUxnSVGenrnxNI+chdhGO5IZx9FKP
+ bS6tOhvrzC3GvlAR/6f22oNsCieM0PRr+AqRe3P8NDYlvAKvxd8xUgIVhwNZA0zidOjUZ8BaRz5
+ iigPN3rCvnKXxaec8EQ==
+X-Proofpoint-GUID: t5R54uYFSpvsRXe040KRGRu8Ld4gE5pB
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300028
+ adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
+ bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300028
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_231233_413983_885218C8 
-X-CRM114-Status: GOOD (  25.58  )
+X-CRM114-CacheID: sfid-20261129_231225_349560_33951929 
+X-CRM114-Status: GOOD (  25.76  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -179,180 +177,1335 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TMC ETR probe mixes configuration that needs access to the TMC
-registers, the AUTHSTATUS check and the PID based unadvertised
-capabilities, with configuration derived only from DEVID and the
-firmware properties: the buffer and AXI burst sizes, scatter-gather
-support, the DMA mask and the perf buffer IDR.
+On the Qualcomm Hawi and Maili SoCs, part of the CoreSight trace
+hardware is owned by the Qualcomm Embedded Co-Processor (QECP). The
+control registers of these blocks are protected by access control and
+cannot be accessed from the application processor; the QECP firmware
+programs them on request instead. The requests are carried by the
+Qualcomm Debug Control Protocol (QDCP), a QMI service provided by the
+QECP firmware.
 
-Move the latter into tmc_etr_probe_common() and leave
-tmc_etr_setup_caps() with the register based checks only. The buffer
-and burst sizes are now set together with the rest of the ETR
-configuration, after the reserved region lookup, which does not depend
-on them.
+Add a client library for QDCP, selected by the drivers of the
+QECP-owned blocks. Each driver creates its own QMI client with
+devm_qdcp_client_get(), passing the QMI service, version and instance
+of the QDCP server, which are fixed by the platform firmware. The
+server may register after the driver probes, so
+qdcp_client_wait_for_service() lets a driver wait for it. The client is
+released after the driver's remove callback, so that a driver can still
+stop its block from there.
 
-This allows an ETR whose registers are not accessible by the kernel to
-share the common ETR initialisation.
+The firmware identifies each block by the base address of its
+registers. The library provides:
 
-No functional change intended.
+ - requests common to all trace sources and sinks, taking their type:
+   qdcp_source_set_atid() sets the trace ID of a source, and
+   qdcp_source_{enable,disable}() and qdcp_sink_{enable,disable}()
+   start and stop a source or a sink;
+
+ - requests specific to a block type: qdcp_stm_set_port_mask() and
+   qdcp_stm_get_param() for the STM, and qdcp_tmc_etr_configure(),
+   qdcp_tmc_get_param() and qdcp_tmc_{begin,end}_read() for the TMC,
+   which program the buffer mode, trace buffer and FFCR of an ETR, read
+   TMC registers and parameters such as DEVID, STS and the read and
+   write pointers, and flush and stop a TMC before its trace data is
+   read.
+
+The requests sleep and must not be issued from atomic context. A failed
+or timed out request may still have been executed by the firmware, so
+the caller has to stop the block again before releasing any resource
+the block may still use.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-core.c | 101 ++++++++++++++---------
- 1 file changed, 60 insertions(+), 41 deletions(-)
+ drivers/soc/qcom/Kconfig      |   10 +
+ drivers/soc/qcom/Makefile     |    1 +
+ drivers/soc/qcom/qcom_qdcp.c  | 1118 +++++++++++++++++++++++++++++++++++++++++
+ include/linux/soc/qcom/qdcp.h |  120 +++++
+ 4 files changed, 1249 insertions(+)
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 0ef4b817b297..ad2c99eae5ae 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -601,7 +601,7 @@ static bool tmc_etr_can_use_sg(struct device *dev)
- 		return fwnode_property_present(dev->fwnode, "arm,scatter-gather");
- 	} else if (is_acpi_device_node(dev->fwnode)) {
- 		/*
--		 * TMC_DEVID_NOSCAT test in tmc_etr_setup_caps(), has already ensured
-+		 * TMC_DEVID_NOSCAT test in tmc_etr_probe_common(), has already ensured
- 		 * this property is only checked for Coresight SoC 400 TMC configured
- 		 * as ETR.
- 		 */
-@@ -676,12 +676,11 @@ static void tmc_get_reserved_region(struct device *parent)
- 	drvdata->crash_mdata.size  = resource_size(&res);
- }
+diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
+index 535c8619197b..6f20a0ecde0a 100644
+--- a/drivers/soc/qcom/Kconfig
++++ b/drivers/soc/qcom/Kconfig
+@@ -330,6 +330,16 @@ config QCOM_QMI_TMD
+ 	  TMD messaging and handles QMI communication with remote processors
+ 	  to exchange mitigation state and apply thermal mitigation requests.
  
--/* Detect and initialise the capabilities of a TMC ETR */
--static int tmc_etr_setup_caps(struct device *parent, u32 devid,
-+/* Detect and initialise the unadvertised capabilities of a TMC ETR */
-+static int tmc_etr_setup_caps(struct device *parent,
- 			      struct csdev_access *access)
- {
--	int rc;
--	u32 tmc_pid, dma_mask = 0;
-+	u32 tmc_pid;
- 	struct tmc_drvdata *drvdata = dev_get_drvdata(parent);
- 	void *dev_caps;
- 
-@@ -694,34 +693,7 @@ static int tmc_etr_setup_caps(struct device *parent, u32 devid,
- 	/* Set the unadvertised capabilities */
- 	tmc_etr_init_caps(drvdata, (u32)(unsigned long)dev_caps);
- 
--	if (!(devid & TMC_DEVID_NOSCAT) && tmc_etr_can_use_sg(parent))
--		tmc_etr_set_cap(drvdata, TMC_ETR_SG);
--
--	/* Check if the AXI address width is available */
--	if (devid & TMC_DEVID_AXIAW_VALID)
--		dma_mask = ((devid >> TMC_DEVID_AXIAW_SHIFT) &
--				TMC_DEVID_AXIAW_MASK);
--
--	/*
--	 * Unless specified in the device configuration, ETR uses a 40-bit
--	 * AXI master in place of the embedded SRAM of ETB/ETF.
--	 */
--	switch (dma_mask) {
--	case 32:
--	case 40:
--	case 44:
--	case 48:
--	case 52:
--		dev_info(parent, "Detected dma mask %dbits\n", dma_mask);
--		break;
--	default:
--		dma_mask = 40;
--	}
--
--	rc = dma_set_mask_and_coherent(parent, DMA_BIT_MASK(dma_mask));
--	if (rc)
--		dev_err(parent, "Failed to setup DMA mask: %d\n", rc);
--	return rc;
-+	return 0;
- }
- 
- static u32 tmc_etr_get_default_buffer_size(struct device *dev)
-@@ -748,6 +720,56 @@ static u32 tmc_etr_get_max_burst_size(struct device *dev)
- 	return burst_size;
- }
- 
++config QCOM_QDCP
++	tristate
++	depends on NET
++	select QCOM_QMI_HELPERS
++	help
++	  Client library for the Qualcomm Debug Control Protocol (QDCP), the
++	  QMI service used to control debug and trace blocks owned by the
++	  Qualcomm Embedded Co-Processor (QECP) firmware. Drivers for such
++	  blocks select it.
++
+ config QCOM_UBWC_CONFIG
+ 	tristate
+ 	depends on QCOM_SMEM
+diff --git a/drivers/soc/qcom/Makefile b/drivers/soc/qcom/Makefile
+index bddd6f0a5836..5c2b4e1c67dc 100644
+--- a/drivers/soc/qcom/Makefile
++++ b/drivers/soc/qcom/Makefile
+@@ -17,6 +17,7 @@ CFLAGS_pmic_pdcharger_ulog.o	:=  -I$(src)
+ obj-$(CONFIG_QCOM_QMI_TMD) += qmi_tmd.o
+ obj-$(CONFIG_QCOM_QMI_HELPERS)	+= qmi_helpers.o
+ qmi_helpers-y	+= qmi_encdec.o qmi_interface.o
++obj-$(CONFIG_QCOM_QDCP)	+= qcom_qdcp.o
+ obj-$(CONFIG_QCOM_RAMP_CTRL)	+= ramp_controller.o
+ obj-$(CONFIG_QCOM_RMTFS_MEM)	+= rmtfs_mem.o
+ obj-$(CONFIG_QCOM_RPM_MASTER_STATS)	+= rpm_master_stats.o
+diff --git a/drivers/soc/qcom/qcom_qdcp.c b/drivers/soc/qcom/qcom_qdcp.c
+new file mode 100644
+index 000000000000..28be1480e21e
+--- /dev/null
++++ b/drivers/soc/qcom/qcom_qdcp.c
+@@ -0,0 +1,1118 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Initialise the TMC ETR configuration derived from @devid and the
-+ * firmware properties: buffer and AXI burst sizes, scatter-gather
-+ * support and DMA mask. The unadvertised capabilities must already be
-+ * set with tmc_etr_init_caps().
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ *
++ * Client library for the Qualcomm Debug Control Protocol (QDCP), the QMI
++ * service used to control debug and trace blocks owned by the Qualcomm
++ * Embedded Co-Processor (QECP) firmware.
 + */
-+static int tmc_etr_probe_common(struct device *dev,
-+				struct tmc_drvdata *drvdata, u32 devid)
++
++#include <linux/device.h>
++#include <linux/jiffies.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/soc/qcom/qdcp.h>
++#include <linux/soc/qcom/qmi.h>
++#include <linux/wait.h>
++
++#define QDCP_TIMEOUT_MS			10000
++#define QDCP_MAX_ATIDS			8
++
++#define QDCP_STM_SET_STATE		0x0003
++#define QDCP_STM_SET_PARAM		0x0007
++#define QDCP_STM_GET_PARAM		0x0008
++#define QDCP_TMC_SET_STATE		0x002b
++#define QDCP_TMC_ASSIGN_BUFFER		0x002d
++#define QDCP_TMC_BEGIN_READ		0x0030
++#define QDCP_TMC_END_READ		0x0032
++#define QDCP_TMC_SET_PARAM		0x0033
++#define QDCP_TMC_GET_PARAM		0x0034
++#define QDCP_ATID_SET			0x0036
++
++/*
++ * Maximum encoded request lengths. Each top level element is a TLV with a
++ * 1 byte type and a 2 byte length in front of its payload.
++ */
++#define QDCP_STATE_REQ_MAX_LEN			18
++#define QDCP_STM_SET_PARAM_REQ_MAX_LEN		25
++#define QDCP_STM_GET_PARAM_REQ_MAX_LEN		18
++#define QDCP_ATID_SET_REQ_MAX_LEN		30
++#define QDCP_TMC_ASSIGN_BUFFER_REQ_MAX_LEN	38
++#define QDCP_TMC_ID_REQ_MAX_LEN			11
++#define QDCP_TMC_SET_PARAM_REQ_MAX_LEN		29
++#define QDCP_TMC_GET_PARAM_REQ_MAX_LEN		18
++
++/*
++ * Maximum size of a message from the QDCP server, as defined by the QDCP
++ * interface, used as the size of the QMI receive buffer.
++ */
++#define QDCP_RECV_MAX_LEN			16401
++
++struct qdcp_trace_source_v01 {
++	s32 type;
++	u64 id;
++};
++
++/*
++ * Every QDCP response starts with the mandatory QMI result TLV;
++ * qdcp_send_resp() relies on that to check the result.
++ */
++struct qdcp_resp_v01 {
++	struct qmi_response_type_v01 resp;
++};
++
++struct qdcp_state_req_v01 {
++	u64 id;
++	s32 state;
++};
++
++struct qdcp_stm_set_param_req_v01 {
++	u64 source_id;
++	u32 param;
++	u32 value;
++};
++
++struct qdcp_stm_get_param_req_v01 {
++	u64 source_id;
++	u32 param;
++};
++
++struct qdcp_stm_get_param_resp_v01 {
++	struct qmi_response_type_v01 resp;
++	u8 value_valid;
++	u32 value;
++};
++
++struct qdcp_atid_set_req_v01 {
++	struct qdcp_trace_source_v01 trace_source;
++	u8 atids[QDCP_MAX_ATIDS];
++	u8 num_atids;
++};
++
++struct qdcp_tmc_buffer_v01 {
++	u64 paddr;
++	u64 iaddr;
++	u64 size;
++};
++
++struct qdcp_tmc_assign_buffer_req_v01 {
++	u64 tmc_id;
++	struct qdcp_tmc_buffer_v01 buffer;
++};
++
++struct qdcp_tmc_id_req_v01 {
++	u64 tmc_id;
++};
++
++struct qdcp_tmc_begin_read_resp_v01 {
++	struct qmi_response_type_v01 resp;
++	u8 write_ptr_valid;
++	u64 write_ptr;
++	u8 status_valid;
++	u32 status;
++};
++
++struct qdcp_tmc_set_param_req_v01 {
++	u64 tmc_id;
++	u32 param;
++	u64 value;
++};
++
++struct qdcp_tmc_get_param_req_v01 {
++	u64 tmc_id;
++	u32 param;
++};
++
++struct qdcp_tmc_get_param_resp_v01 {
++	struct qmi_response_type_v01 resp;
++	u8 value_valid;
++	u64 value;
++};
++
++static_assert(offsetof(struct qdcp_resp_v01, resp) == 0);
++static_assert(offsetof(struct qdcp_tmc_get_param_resp_v01, resp) == 0);
++static_assert(offsetof(struct qdcp_stm_get_param_resp_v01, resp) == 0);
++static_assert(offsetof(struct qdcp_tmc_begin_read_resp_v01, resp) == 0);
++
++/**
++ * struct qdcp_client - QDCP connection owned by a client device
++ * @dev:	client device.
++ * @qmi:	QMI handle.
++ * @lock:	protects @sq and @connected.
++ * @sq:		address of the QDCP server.
++ * @connected:	the QDCP server is available.
++ * @wait:	woken up when the QDCP server becomes available.
++ */
++struct qdcp_client {
++	struct device *dev;
++	struct qmi_handle qmi;
++	/* Protects @sq and @connected */
++	struct mutex lock;
++	struct sockaddr_qrtr sq;
++	bool connected;
++	wait_queue_head_t wait;
++};
++
++static const struct qmi_elem_info qdcp_resp_ei[] = {
++	{
++		.data_type = QMI_STRUCT,
++		.elem_len = 1,
++		.elem_size = sizeof(struct qmi_response_type_v01),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_resp_v01, resp),
++		.ei_array = qmi_response_type_v01_ei,
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_state_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_state_req_v01, id),
++	},
++	{
++		.data_type = QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len = 1,
++		.elem_size = sizeof(s32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_state_req_v01, state),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_stm_set_param_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_stm_set_param_req_v01, source_id),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_stm_set_param_req_v01, param),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_stm_set_param_req_v01, value),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_trace_source_ei[] = {
++	{
++		.data_type = QMI_SIGNED_4_BYTE_ENUM,
++		.elem_len = 1,
++		.elem_size = sizeof(s32),
++		.array_type = NO_ARRAY,
++		.tlv_type = QMI_COMMON_TLV_TYPE,
++		.offset = offsetof(struct qdcp_trace_source_v01, type),
++	},
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = QMI_COMMON_TLV_TYPE,
++		.offset = offsetof(struct qdcp_trace_source_v01, id),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_atid_set_req_ei[] = {
++	{
++		.data_type = QMI_STRUCT,
++		.elem_len = 1,
++		.elem_size = sizeof(struct qdcp_trace_source_v01),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_atid_set_req_v01, trace_source),
++		.ei_array = qdcp_trace_source_ei,
++	},
++	{
++		.data_type = QMI_UNSIGNED_1_BYTE,
++		.elem_len = QDCP_MAX_ATIDS,
++		.elem_size = sizeof(u8),
++		.array_type = STATIC_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_atid_set_req_v01, atids),
++	},
++	{
++		.data_type = QMI_UNSIGNED_1_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u8),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_atid_set_req_v01, num_atids),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_tmc_buffer_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = QMI_COMMON_TLV_TYPE,
++		.offset = offsetof(struct qdcp_tmc_buffer_v01, paddr),
++	},
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = QMI_COMMON_TLV_TYPE,
++		.offset = offsetof(struct qdcp_tmc_buffer_v01, iaddr),
++	},
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = QMI_COMMON_TLV_TYPE,
++		.offset = offsetof(struct qdcp_tmc_buffer_v01, size),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_tmc_assign_buffer_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_tmc_assign_buffer_req_v01, tmc_id),
++	},
++	{
++		.data_type = QMI_STRUCT,
++		.elem_len = 1,
++		.elem_size = sizeof(struct qdcp_tmc_buffer_v01),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_tmc_assign_buffer_req_v01, buffer),
++		.ei_array = qdcp_tmc_buffer_ei,
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_tmc_get_param_resp_ei[] = {
++	{
++		.data_type = QMI_STRUCT,
++		.elem_len = 1,
++		.elem_size = sizeof(struct qmi_response_type_v01),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_tmc_get_param_resp_v01, resp),
++		.ei_array = qmi_response_type_v01_ei,
++	},
++	{
++		.data_type = QMI_OPT_FLAG,
++		.elem_len = 1,
++		.elem_size = sizeof(u8),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_tmc_get_param_resp_v01,
++				   value_valid),
++	},
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_tmc_get_param_resp_v01, value),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_tmc_set_param_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_tmc_set_param_req_v01, tmc_id),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_tmc_set_param_req_v01, param),
++	},
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_tmc_set_param_req_v01, value),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_tmc_get_param_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_tmc_get_param_req_v01, tmc_id),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_tmc_get_param_req_v01, param),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_stm_get_param_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_stm_get_param_req_v01, source_id),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_stm_get_param_req_v01, param),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_stm_get_param_resp_ei[] = {
++	{
++		.data_type = QMI_STRUCT,
++		.elem_len = 1,
++		.elem_size = sizeof(struct qmi_response_type_v01),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_stm_get_param_resp_v01, resp),
++		.ei_array = qmi_response_type_v01_ei,
++	},
++	{
++		.data_type = QMI_OPT_FLAG,
++		.elem_len = 1,
++		.elem_size = sizeof(u8),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_stm_get_param_resp_v01,
++				   value_valid),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_stm_get_param_resp_v01, value),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static const struct qmi_elem_info qdcp_tmc_id_req_ei[] = {
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x01,
++		.offset = offsetof(struct qdcp_tmc_id_req_v01, tmc_id),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++/*
++ * The write pointer and status in the reply are not used, but must be
++ * described as qmi_decode_message() rejects unknown mandatory TLVs.
++ */
++static const struct qmi_elem_info qdcp_tmc_begin_read_resp_ei[] = {
++	{
++		.data_type = QMI_STRUCT,
++		.elem_len = 1,
++		.elem_size = sizeof(struct qmi_response_type_v01),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x02,
++		.offset = offsetof(struct qdcp_tmc_begin_read_resp_v01, resp),
++		.ei_array = qmi_response_type_v01_ei,
++	},
++	{
++		.data_type = QMI_OPT_FLAG,
++		.elem_len = 1,
++		.elem_size = sizeof(u8),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_tmc_begin_read_resp_v01,
++				   write_ptr_valid),
++	},
++	{
++		.data_type = QMI_UNSIGNED_8_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u64),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x03,
++		.offset = offsetof(struct qdcp_tmc_begin_read_resp_v01, write_ptr),
++	},
++	{
++		.data_type = QMI_OPT_FLAG,
++		.elem_len = 1,
++		.elem_size = sizeof(u8),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x04,
++		.offset = offsetof(struct qdcp_tmc_begin_read_resp_v01,
++				   status_valid),
++	},
++	{
++		.data_type = QMI_UNSIGNED_4_BYTE,
++		.elem_len = 1,
++		.elem_size = sizeof(u32),
++		.array_type = NO_ARRAY,
++		.tlv_type = 0x04,
++		.offset = offsetof(struct qdcp_tmc_begin_read_resp_v01, status),
++	},
++	{
++		.data_type = QMI_EOTI,
++	},
++};
++
++static int qdcp_check_resp(struct qdcp_client *client,
++			   const struct qmi_response_type_v01 *resp)
 +{
-+	int rc;
-+	u32 dma_mask = 0;
++	if (resp->result == QMI_RESULT_SUCCESS_V01)
++		return 0;
 +
-+	drvdata->size = tmc_etr_get_default_buffer_size(dev);
-+	drvdata->max_burst_size = tmc_etr_get_max_burst_size(dev);
++	dev_err(client->dev, "QDCP request failed: result=%u error=%u\n",
++		resp->result, resp->error);
++	return -EIO;
++}
 +
-+	if (!(devid & TMC_DEVID_NOSCAT) && tmc_etr_can_use_sg(dev))
-+		tmc_etr_set_cap(drvdata, TMC_ETR_SG);
-+
-+	/* Check if the AXI address width is available */
-+	if (devid & TMC_DEVID_AXIAW_VALID)
-+		dma_mask = ((devid >> TMC_DEVID_AXIAW_SHIFT) &
-+				TMC_DEVID_AXIAW_MASK);
++static int qdcp_send_resp(struct qdcp_client *client, unsigned int msg_id,
++			  const struct qmi_elem_info *req_ei, const void *req,
++			  size_t req_len, const struct qmi_elem_info *resp_ei,
++			  void *resp, size_t resp_len)
++{
++	/* @resp starts with the QMI result TLV, see struct qdcp_resp_v01 */
++	struct qmi_response_type_v01 *qmi_resp = resp;
++	struct sockaddr_qrtr sq;
++	struct qmi_txn txn;
++	bool connected;
++	int ret;
 +
 +	/*
-+	 * Unless specified in the device configuration, ETR uses a 40-bit
-+	 * AXI master in place of the embedded SRAM of ETB/ETF.
++	 * Don't hold the lock across qmi_txn_wait(): the server callbacks
++	 * take it on the QMI workqueue, which must also deliver the response.
 +	 */
-+	switch (dma_mask) {
-+	case 32:
-+	case 40:
-+	case 44:
-+	case 48:
-+	case 52:
-+		dev_info(dev, "Detected dma mask %dbits\n", dma_mask);
-+		break;
-+	default:
-+		dma_mask = 40;
++	mutex_lock(&client->lock);
++	connected = client->connected;
++	sq = client->sq;
++	mutex_unlock(&client->lock);
++
++	if (!connected)
++		return -EAGAIN;
++
++	/*
++	 * qmi_decode_message() does not fail on a missing TLV, so poison the
++	 * result to make a reply without the result TLV read as a failure.
++	 */
++	memset(resp, 0, resp_len);
++	qmi_resp->result = QMI_RESULT_FAILURE_V01;
++	qmi_resp->error = QMI_ERR_MALFORMED_MSG_V01;
++
++	ret = qmi_txn_init(&client->qmi, &txn, resp_ei, resp);
++	if (ret < 0)
++		return ret;
++
++	ret = qmi_send_request(&client->qmi, &sq, &txn, msg_id, req_len,
++			       req_ei, req);
++	if (ret < 0) {
++		qmi_txn_cancel(&txn);
++		return ret;
 +	}
 +
-+	rc = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(dma_mask));
-+	if (rc) {
-+		dev_err(dev, "Failed to setup DMA mask: %d\n", rc);
-+		return rc;
-+	}
++	ret = qmi_txn_wait(&txn, msecs_to_jiffies(QDCP_TIMEOUT_MS));
++	if (ret < 0)
++		return ret;
 +
-+	idr_init(&drvdata->idr);
-+	mutex_init(&drvdata->idr_mutex);
++	return qdcp_check_resp(client, qmi_resp);
++}
++
++static int qdcp_send(struct qdcp_client *client, unsigned int msg_id,
++		     const struct qmi_elem_info *req_ei, const void *req,
++		     size_t req_len)
++{
++	struct qdcp_resp_v01 resp;
++
++	return qdcp_send_resp(client, msg_id, req_ei, req, req_len,
++			      qdcp_resp_ei, &resp, sizeof(resp));
++}
++
++static int qdcp_set_state(struct qdcp_client *client, unsigned int msg_id,
++			  u64 id, bool enable)
++{
++	struct qdcp_state_req_v01 req = {
++		.id = id,
++		.state = enable,
++	};
++
++	return qdcp_send(client, msg_id, qdcp_state_req_ei, &req,
++			 QDCP_STATE_REQ_MAX_LEN);
++}
++
++static int qdcp_set_atid(struct qdcp_client *client,
++			 enum qdcp_source_type type, u64 source_id, u8 atid)
++{
++	struct qdcp_atid_set_req_v01 req = {
++		.trace_source = {
++			.type = type,
++			.id = source_id,
++		},
++		.atids = { atid },
++		.num_atids = 1,
++	};
++
++	return qdcp_send(client, QDCP_ATID_SET, qdcp_atid_set_req_ei, &req,
++			 QDCP_ATID_SET_REQ_MAX_LEN);
++}
++
++/* SET_STATE message of each source and sink type */
++static const u16 qdcp_source_set_state[] = {
++	[QDCP_SOURCE_STM]	= QDCP_STM_SET_STATE,
++};
++
++static const u16 qdcp_sink_set_state[] = {
++	[QDCP_SINK_ETR]		= QDCP_TMC_SET_STATE,
++};
++
++static unsigned int qdcp_source_msg(enum qdcp_source_type type)
++{
++	if (type >= ARRAY_SIZE(qdcp_source_set_state))
++		return 0;
++
++	return qdcp_source_set_state[type];
++}
++
++static unsigned int qdcp_sink_msg(enum qdcp_sink_type type)
++{
++	if (type >= ARRAY_SIZE(qdcp_sink_set_state))
++		return 0;
++
++	return qdcp_sink_set_state[type];
++}
++
++/**
++ * qdcp_source_set_atid() - set the trace ID of a firmware owned trace source
++ * @client:	QDCP client.
++ * @type:	type of the trace source.
++ * @source_id:	firmware identifier of the source, the base address of its
++ *		registers.
++ * @atid:	trace ID to tag the trace with, or 0 to clear it.
++ *
++ * Return: 0 on success, -EINVAL for an unknown @type, -EAGAIN if the QDCP
++ * server is not available, or another negative error code.
++ */
++int qdcp_source_set_atid(struct qdcp_client *client,
++			 enum qdcp_source_type type, u64 source_id, u8 atid)
++{
++	if (!qdcp_source_msg(type))
++		return -EINVAL;
++
++	return qdcp_set_atid(client, type, source_id, atid);
++}
++EXPORT_SYMBOL_GPL(qdcp_source_set_atid);
++
++/**
++ * qdcp_source_enable() - enable a firmware owned trace source
++ * @client:	QDCP client.
++ * @type:	type of the trace source.
++ * @source_id:	firmware identifier of the source, the base address of its
++ *		registers.
++ *
++ * The trace ID and any source specific configuration must be set before.
++ *
++ * Return: 0 on success, -EINVAL for an unknown @type, -EAGAIN if the QDCP
++ * server is not available, or another negative error code.
++ */
++int qdcp_source_enable(struct qdcp_client *client, enum qdcp_source_type type,
++		       u64 source_id)
++{
++	unsigned int msg_id = qdcp_source_msg(type);
++
++	if (!msg_id)
++		return -EINVAL;
++
++	return qdcp_set_state(client, msg_id, source_id, true);
++}
++EXPORT_SYMBOL_GPL(qdcp_source_enable);
++
++/**
++ * qdcp_source_disable() - disable a firmware owned trace source
++ * @client:	QDCP client.
++ * @type:	type of the trace source.
++ * @source_id:	firmware identifier of the source, the base address of its
++ *		registers.
++ *
++ * Return: 0 once firmware confirmed the source is stopped, -EINVAL for an
++ * unknown @type, or another negative error code.
++ */
++int qdcp_source_disable(struct qdcp_client *client, enum qdcp_source_type type,
++			u64 source_id)
++{
++	unsigned int msg_id = qdcp_source_msg(type);
++
++	if (!msg_id)
++		return -EINVAL;
++
++	return qdcp_set_state(client, msg_id, source_id, false);
++}
++EXPORT_SYMBOL_GPL(qdcp_source_disable);
++
++/**
++ * qdcp_stm_set_port_mask() - set the stimulus ports of a firmware owned STM
++ * @client:	QDCP client.
++ * @source_id:	firmware identifier of the STM, the base address of its
++ *		registers.
++ * @port_mask:	stimulus port enable mask, 0 disables all the ports.
++ *
++ * Return: 0 on success, -EAGAIN if the QDCP server is not available, or
++ * another negative error code.
++ */
++int qdcp_stm_set_port_mask(struct qdcp_client *client, u64 source_id,
++			   u32 port_mask)
++{
++	struct qdcp_stm_set_param_req_v01 req = {
++		.source_id = source_id,
++		.param = QDCP_STM_PARAM_PORT_ENABLE,
++		.value = port_mask,
++	};
++
++	return qdcp_send(client, QDCP_STM_SET_PARAM, qdcp_stm_set_param_req_ei,
++			 &req, QDCP_STM_SET_PARAM_REQ_MAX_LEN);
++}
++EXPORT_SYMBOL_GPL(qdcp_stm_set_port_mask);
++
++/**
++ * qdcp_stm_get_param() - read an STM parameter from firmware
++ * @client:	QDCP client.
++ * @source_id:	firmware identifier of the STM, the base address of its
++ *		registers.
++ * @param:	parameter to read.
++ * @value:	returned parameter value.
++ *
++ * Return: 0 on success, -EAGAIN if the QDCP server is not available,
++ * -EPROTO if the reply has no value, or another negative error code.
++ */
++int qdcp_stm_get_param(struct qdcp_client *client, u64 source_id,
++		       enum qdcp_stm_param param, u32 *value)
++{
++	struct qdcp_stm_get_param_req_v01 req = {
++		.source_id = source_id,
++		.param = param,
++	};
++	struct qdcp_stm_get_param_resp_v01 resp;
++	int ret;
++
++	ret = qdcp_send_resp(client, QDCP_STM_GET_PARAM,
++			     qdcp_stm_get_param_req_ei, &req,
++			     QDCP_STM_GET_PARAM_REQ_MAX_LEN,
++			     qdcp_stm_get_param_resp_ei, &resp, sizeof(resp));
++	if (ret)
++		return ret;
++
++	if (!resp.value_valid)
++		return -EPROTO;
++
++	*value = resp.value;
++	return 0;
++}
++EXPORT_SYMBOL_GPL(qdcp_stm_get_param);
++
++/**
++ * qdcp_sink_enable() - enable a firmware owned trace sink
++ * @client:	QDCP client.
++ * @type:	type of the trace sink.
++ * @sink_id:	firmware identifier of the sink, the base address of its
++ *		registers.
++ *
++ * Any sink specific configuration must be done before. A failed or timed
++ * out request may still have been executed by firmware, so the caller must
++ * call qdcp_sink_disable() before releasing the resources used by the sink.
++ *
++ * Return: 0 on success, -EINVAL for an unknown @type, -EAGAIN if the QDCP
++ * server is not available, or another negative error code.
++ */
++int qdcp_sink_enable(struct qdcp_client *client, enum qdcp_sink_type type,
++		     u64 sink_id)
++{
++	unsigned int msg_id = qdcp_sink_msg(type);
++
++	if (!msg_id)
++		return -EINVAL;
++
++	return qdcp_set_state(client, msg_id, sink_id, true);
++}
++EXPORT_SYMBOL_GPL(qdcp_sink_enable);
++
++/**
++ * qdcp_sink_disable() - disable a firmware owned trace sink
++ * @client:	QDCP client.
++ * @type:	type of the trace sink.
++ * @sink_id:	firmware identifier of the sink, the base address of its
++ *		registers.
++ *
++ * Return: 0 once firmware confirmed the sink is stopped, -EINVAL for an
++ * unknown @type, or another negative error code, in which case firmware may
++ * still be using the resources of the sink, such as its trace buffer.
++ */
++int qdcp_sink_disable(struct qdcp_client *client, enum qdcp_sink_type type,
++		      u64 sink_id)
++{
++	unsigned int msg_id = qdcp_sink_msg(type);
++
++	if (!msg_id)
++		return -EINVAL;
++
++	return qdcp_set_state(client, msg_id, sink_id, false);
++}
++EXPORT_SYMBOL_GPL(qdcp_sink_disable);
++
++static int qdcp_tmc_set_param(struct qdcp_client *client, u64 tmc_id,
++			      enum qdcp_tmc_param param, u64 value)
++{
++	struct qdcp_tmc_set_param_req_v01 req = {
++		.tmc_id = tmc_id,
++		.param = param,
++		.value = value,
++	};
++
++	return qdcp_send(client, QDCP_TMC_SET_PARAM, qdcp_tmc_set_param_req_ei,
++			 &req, QDCP_TMC_SET_PARAM_REQ_MAX_LEN);
++}
++
++/**
++ * qdcp_tmc_get_param() - read a TMC parameter from firmware
++ * @client:	QDCP client.
++ * @tmc_id:	firmware identifier of the TMC, the base address of its
++ *		registers.
++ * @param:	parameter to read.
++ * @value:	returned parameter value.
++ *
++ * Return: 0 on success, -EAGAIN if the QDCP server is not available,
++ * -EPROTO if the reply has no value, or another negative error code.
++ */
++int qdcp_tmc_get_param(struct qdcp_client *client, u64 tmc_id,
++		       enum qdcp_tmc_param param, u64 *value)
++{
++	struct qdcp_tmc_get_param_req_v01 req = {
++		.tmc_id = tmc_id,
++		.param = param,
++	};
++	struct qdcp_tmc_get_param_resp_v01 resp;
++	int ret;
++
++	ret = qdcp_send_resp(client, QDCP_TMC_GET_PARAM,
++			     qdcp_tmc_get_param_req_ei, &req,
++			     QDCP_TMC_GET_PARAM_REQ_MAX_LEN,
++			     qdcp_tmc_get_param_resp_ei, &resp, sizeof(resp));
++	if (ret)
++		return ret;
++
++	if (!resp.value_valid)
++		return -EPROTO;
++
++	*value = resp.value;
++	return 0;
++}
++EXPORT_SYMBOL_GPL(qdcp_tmc_get_param);
++
++static int qdcp_tmc_assign_buffer(struct qdcp_client *client, u64 tmc_id,
++				  phys_addr_t paddr, dma_addr_t iaddr,
++				  size_t size)
++{
++	struct qdcp_tmc_assign_buffer_req_v01 req = {
++		.tmc_id = tmc_id,
++		.buffer = {
++			.paddr = paddr,
++			.iaddr = iaddr,
++			.size = size,
++		},
++	};
++
++	return qdcp_send(client, QDCP_TMC_ASSIGN_BUFFER,
++			 qdcp_tmc_assign_buffer_req_ei, &req,
++			 QDCP_TMC_ASSIGN_BUFFER_REQ_MAX_LEN);
++}
++
++/**
++ * qdcp_tmc_etr_configure() - configure a firmware owned TMC ETR
++ * @client:	QDCP client.
++ * @tmc_id:	firmware identifier of the TMC, the base address of its
++ *		registers.
++ * @cfg:	ETR configuration.
++ *
++ * Program the buffer mode, the trace buffer and the FFCR. The ETR is then
++ * enabled with qdcp_sink_enable(). The configuration is not rolled back on
++ * failure.
++ *
++ * Return: 0 on success, -EAGAIN if the QDCP server is not available, or
++ * another negative error code.
++ */
++int qdcp_tmc_etr_configure(struct qdcp_client *client, u64 tmc_id,
++			   const struct qdcp_tmc_cfg *cfg)
++{
++	int ret;
++
++	ret = qdcp_tmc_set_param(client, tmc_id, QDCP_TMC_PARAM_SG_MODE,
++				 cfg->sg_mode);
++	if (ret)
++		return ret;
++
++	ret = qdcp_tmc_assign_buffer(client, tmc_id, cfg->paddr, cfg->iaddr,
++				     cfg->size);
++	if (ret)
++		return ret;
++
++	return qdcp_tmc_set_param(client, tmc_id, QDCP_TMC_PARAM_FFCR,
++				  cfg->ffcr);
++}
++EXPORT_SYMBOL_GPL(qdcp_tmc_etr_configure);
++
++static int qdcp_tmc_send_id(struct qdcp_client *client, unsigned int msg_id,
++			    u64 tmc_id, const struct qmi_elem_info *resp_ei,
++			    void *resp, size_t resp_len)
++{
++	struct qdcp_tmc_id_req_v01 req = {
++		.tmc_id = tmc_id,
++	};
++
++	return qdcp_send_resp(client, msg_id, qdcp_tmc_id_req_ei, &req,
++			      QDCP_TMC_ID_REQ_MAX_LEN, resp_ei, resp, resp_len);
++}
++
++/**
++ * qdcp_tmc_begin_read() - flush and stop a firmware owned TMC for reading
++ * @client:	QDCP client.
++ * @tmc_id:	firmware identifier of the TMC, the base address of its
++ *		registers.
++ *
++ * Flush and stop the TMC, so that its read and write pointers describe the
++ * trace data. qdcp_tmc_end_read() is called before the TMC is enabled again
++ * for the same session.
++ *
++ * Return: 0 on success, -EAGAIN if the QDCP server is not available, or
++ * another negative error code.
++ */
++int qdcp_tmc_begin_read(struct qdcp_client *client, u64 tmc_id)
++{
++	struct qdcp_tmc_begin_read_resp_v01 resp;
++
++	return qdcp_tmc_send_id(client, QDCP_TMC_BEGIN_READ, tmc_id,
++				qdcp_tmc_begin_read_resp_ei, &resp,
++				sizeof(resp));
++}
++EXPORT_SYMBOL_GPL(qdcp_tmc_begin_read);
++
++/**
++ * qdcp_tmc_end_read() - end reading a firmware owned TMC
++ * @client:	QDCP client.
++ * @tmc_id:	firmware identifier of the TMC, the base address of its
++ *		registers.
++ *
++ * Return: 0 on success, -EAGAIN if the QDCP server is not available, or
++ * another negative error code.
++ */
++int qdcp_tmc_end_read(struct qdcp_client *client, u64 tmc_id)
++{
++	struct qdcp_resp_v01 resp;
++
++	return qdcp_tmc_send_id(client, QDCP_TMC_END_READ, tmc_id,
++				qdcp_resp_ei, &resp, sizeof(resp));
++}
++EXPORT_SYMBOL_GPL(qdcp_tmc_end_read);
++
++static int qdcp_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
++{
++	struct qdcp_client *client = container_of(qmi, struct qdcp_client,
++						  qmi);
++
++	mutex_lock(&client->lock);
++	client->sq.sq_family = AF_QIPCRTR;
++	client->sq.sq_node = svc->node;
++	client->sq.sq_port = svc->port;
++	WRITE_ONCE(client->connected, true);
++	svc->priv = client;
++	mutex_unlock(&client->lock);
++
++	wake_up_all(&client->wait);
++	dev_dbg(client->dev, "QDCP server %u:%u available\n", svc->node,
++		svc->port);
 +	return 0;
 +}
 +
- static void register_crash_dev_interface(struct tmc_drvdata *drvdata,
- 					 const char *name)
- {
-@@ -805,12 +827,8 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 	drvdata->pid = -1;
- 	drvdata->etr_mode = ETR_MODE_AUTO;
- 
--	if (drvdata->config_type == TMC_CONFIG_TYPE_ETR) {
--		drvdata->size = tmc_etr_get_default_buffer_size(dev);
--		drvdata->max_burst_size = tmc_etr_get_max_burst_size(dev);
--	} else {
-+	if (drvdata->config_type != TMC_CONFIG_TYPE_ETR)
- 		drvdata->size = readl_relaxed(drvdata->base + TMC_RSZ) * 4;
--	}
- 
- 	tmc_get_reserved_region(dev);
- 
-@@ -829,11 +847,12 @@ static int __tmc_probe(struct device *dev, struct resource *res)
- 		desc.type = CORESIGHT_DEV_TYPE_SINK;
- 		desc.subtype.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM;
- 		desc.ops = &tmc_etr_cs_ops;
--		ret = tmc_etr_setup_caps(dev, devid, &desc.access);
-+		ret = tmc_etr_setup_caps(dev, &desc.access);
-+		if (ret)
-+			goto out;
-+		ret = tmc_etr_probe_common(dev, drvdata, devid);
- 		if (ret)
- 			goto out;
--		idr_init(&drvdata->idr);
--		mutex_init(&drvdata->idr_mutex);
- 		dev_list = "tmc_etr";
- 		break;
- 	case TMC_CONFIG_TYPE_ETF:
++static void qdcp_del_server(struct qmi_handle *qmi, struct qmi_service *svc)
++{
++	struct qdcp_client *client = svc->priv;
++
++	if (!client)
++		return;
++
++	mutex_lock(&client->lock);
++	/*
++	 * A firmware restart can announce the new server before the old one
++	 * is removed, so only disconnect if this is the current server.
++	 */
++	if (client->connected && client->sq.sq_node == svc->node &&
++	    client->sq.sq_port == svc->port) {
++		WRITE_ONCE(client->connected, false);
++		memset(&client->sq, 0, sizeof(client->sq));
++		dev_dbg(client->dev, "QDCP server %u:%u removed\n", svc->node,
++			svc->port);
++	}
++	mutex_unlock(&client->lock);
++}
++
++static void qdcp_net_reset(struct qmi_handle *qmi)
++{
++	struct qdcp_client *client = container_of(qmi, struct qdcp_client,
++						  qmi);
++
++	mutex_lock(&client->lock);
++	WRITE_ONCE(client->connected, false);
++	memset(&client->sq, 0, sizeof(client->sq));
++	mutex_unlock(&client->lock);
++}
++
++static const struct qmi_ops qdcp_qmi_ops = {
++	.new_server = qdcp_new_server,
++	.del_server = qdcp_del_server,
++	.net_reset = qdcp_net_reset,
++};
++
++static void qdcp_client_release(void *data)
++{
++	struct qdcp_client *client = data;
++
++	qmi_handle_release(&client->qmi);
++}
++
++/**
++ * devm_qdcp_client_get() - create a QDCP client for a device
++ * @dev:	client device.
++ * @svc:	QDCP service to connect to.
++ *
++ * Create a QMI handle and look up the QDCP server described by @svc. The
++ * server may become available later, see qdcp_client_wait_for_service().
++ * The client is released when @dev is unbound, after its remove callback,
++ * so the driver can still stop the blocks it controls from there.
++ *
++ * Return: the client, or an error pointer on failure.
++ */
++struct qdcp_client *devm_qdcp_client_get(struct device *dev,
++					 const struct qdcp_service *svc)
++{
++	struct qdcp_client *client;
++	int ret;
++
++	client = devm_kzalloc(dev, sizeof(*client), GFP_KERNEL);
++	if (!client)
++		return ERR_PTR(-ENOMEM);
++
++	client->dev = dev;
++	init_waitqueue_head(&client->wait);
++	ret = devm_mutex_init(dev, &client->lock);
++	if (ret)
++		return ERR_PTR(ret);
++
++	ret = qmi_handle_init(&client->qmi, QDCP_RECV_MAX_LEN, &qdcp_qmi_ops,
++			      NULL);
++	if (ret)
++		return ERR_PTR(ret);
++
++	ret = devm_add_action_or_reset(dev, qdcp_client_release, client);
++	if (ret)
++		return ERR_PTR(ret);
++
++	ret = qmi_add_lookup(&client->qmi, svc->service_id, svc->version,
++			     svc->instance_id);
++	if (ret)
++		return ERR_PTR(ret);
++
++	return client;
++}
++EXPORT_SYMBOL_GPL(devm_qdcp_client_get);
++
++/**
++ * qdcp_client_wait_for_service() - wait for the QDCP server
++ * @client:	QDCP client.
++ * @timeout_ms:	maximum time to wait in milliseconds.
++ *
++ * Return: 0 if the server is available, -ETIMEDOUT otherwise.
++ */
++int qdcp_client_wait_for_service(struct qdcp_client *client,
++				 unsigned int timeout_ms)
++{
++	if (!wait_event_timeout(client->wait, READ_ONCE(client->connected),
++				msecs_to_jiffies(timeout_ms)))
++		return -ETIMEDOUT;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(qdcp_client_wait_for_service);
++
++MODULE_DESCRIPTION("Qualcomm Debug Control Protocol client library");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/soc/qcom/qdcp.h b/include/linux/soc/qcom/qdcp.h
+new file mode 100644
+index 000000000000..4218a9ff63c6
+--- /dev/null
++++ b/include/linux/soc/qcom/qdcp.h
+@@ -0,0 +1,120 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef _LINUX_SOC_QCOM_QDCP_H
++#define _LINUX_SOC_QCOM_QDCP_H
++
++#include <linux/types.h>
++
++struct device;
++struct qdcp_client;
++
++/**
++ * struct qdcp_service - QMI service implementing QDCP for a set of blocks
++ * @service_id:	QMI service identifier.
++ * @version:	QMI service version.
++ * @instance_id: QMI service instance identifier.
++ *
++ * The service is fixed by the platform firmware, so drivers provide it
++ * from their SoC specific match data. The blocks controlled through the
++ * service are identified by the base address of their registers: the
++ * source ID of a trace source such as the STM, and the TMC ID of a TMC.
++ */
++struct qdcp_service {
++	u32 service_id;
++	u32 version;
++	u32 instance_id;
++};
++
++/**
++ * enum qdcp_source_type - firmware owned trace source types
++ * @QDCP_SOURCE_STM:	System Trace Macrocell.
++ *
++ * The values are used by the firmware to identify the type of a source.
++ */
++enum qdcp_source_type {
++	QDCP_SOURCE_STM = 0,
++};
++
++/**
++ * enum qdcp_sink_type - firmware owned trace sink types
++ * @QDCP_SINK_ETR:	TMC configured as an Embedded Trace Router.
++ */
++enum qdcp_sink_type {
++	QDCP_SINK_ETR,
++};
++
++/*
++ * QDCP STM parameter identifiers used in QDCP_STM_GET_PARAM/SET_PARAM
++ * requests. Register parameters use the offset of the STM register, the
++ * firmware reads or writes the register on behalf of the caller.
++ */
++enum qdcp_stm_param {
++	QDCP_STM_PARAM_SPFEAT2R = 0xea4,
++	QDCP_STM_PARAM_DEVID = 0xfc8,
++	QDCP_STM_PARAM_PORT_ENABLE = 0x1002,
++};
++
++/*
++ * QDCP TMC parameter identifiers used in QDCP_TMC_GET_PARAM/SET_PARAM
++ * requests. Register parameters use the offset of the TMC register, the
++ * firmware reads or writes the register on behalf of the caller. SG_MODE,
++ * RRP and RWP are firmware only parameter IDs.
++ */
++enum qdcp_tmc_param {
++	QDCP_TMC_PARAM_STS = 0x00c,
++	QDCP_TMC_PARAM_TRG = 0x01c,
++	QDCP_TMC_PARAM_FFCR = 0x304,
++	QDCP_TMC_PARAM_AUTHSTATUS = 0xfb8,
++	QDCP_TMC_PARAM_DEVID = 0xfc8,
++	QDCP_TMC_PARAM_SG_MODE = 0x1002,
++	QDCP_TMC_PARAM_RRP = 0x1003,
++	QDCP_TMC_PARAM_RWP = 0x1004,
++};
++
++/**
++ * struct qdcp_tmc_cfg - TMC ETR configuration passed to firmware
++ * @paddr:	physical address of the trace buffer.
++ * @iaddr:	DMA address of the trace buffer as seen by the ETR.
++ * @size:	size of the trace buffer in bytes.
++ * @sg_mode:	the buffer uses the TMC ETR scatter-gather table format.
++ * @ffcr:	formatter and flush control register value.
++ */
++struct qdcp_tmc_cfg {
++	phys_addr_t paddr;
++	dma_addr_t iaddr;
++	size_t size;
++	bool sg_mode;
++	u32 ffcr;
++};
++
++struct qdcp_client *devm_qdcp_client_get(struct device *dev,
++					 const struct qdcp_service *svc);
++int qdcp_client_wait_for_service(struct qdcp_client *client,
++				 unsigned int timeout_ms);
++
++int qdcp_source_set_atid(struct qdcp_client *client,
++			 enum qdcp_source_type type, u64 source_id, u8 atid);
++int qdcp_source_enable(struct qdcp_client *client, enum qdcp_source_type type,
++		       u64 source_id);
++int qdcp_source_disable(struct qdcp_client *client, enum qdcp_source_type type,
++			u64 source_id);
++int qdcp_stm_set_port_mask(struct qdcp_client *client, u64 source_id,
++			   u32 port_mask);
++int qdcp_stm_get_param(struct qdcp_client *client, u64 source_id,
++		       enum qdcp_stm_param param, u32 *value);
++
++int qdcp_sink_enable(struct qdcp_client *client, enum qdcp_sink_type type,
++		     u64 sink_id);
++int qdcp_sink_disable(struct qdcp_client *client, enum qdcp_sink_type type,
++		      u64 sink_id);
++int qdcp_tmc_etr_configure(struct qdcp_client *client, u64 tmc_id,
++			   const struct qdcp_tmc_cfg *cfg);
++int qdcp_tmc_get_param(struct qdcp_client *client, u64 tmc_id,
++		       enum qdcp_tmc_param param, u64 *value);
++int qdcp_tmc_begin_read(struct qdcp_client *client, u64 tmc_id);
++int qdcp_tmc_end_read(struct qdcp_client *client, u64 tmc_id);
++
++#endif
 
 -- 
 2.34.1
