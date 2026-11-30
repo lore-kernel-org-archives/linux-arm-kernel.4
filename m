@@ -2,34 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C50D606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A16A8606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pULdUuHf;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ObYgwyLX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxTpIPgS;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hIFAMUUt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8OvgXfV5RW6MUZS7JD0F5QsbBBUeIDq2o+22mmfeqcQ=; b=pULdUuHfKbc4la
-	R+/08rXC68mc6ePrU9prib5V2rrB+aOzpQKMbn6zr9ySpyYVjkc4kbPSKQo+F6a43Q1Zl55oOGe2c
-	RS1moPTRqKfDEduIxXxoE64azqEQI6tCJDHnEb+yT4k5HsA0Sj0zn0S0pgUfTFab+5Oryjf6IxyxU
-	PaoLlMEpeXsMt1+0mTGGyrtlajAh5DV2Z6N5oLLBqj2Ec5o1TGnMZioy58Z49SkHhNXGZJI+4FQgI
-	i8XXaPJ8Gq4SaFJMrKCwTa9diFlHBjQ6ssFYLZlxJdzN1iE5QHPUjHROL/y+K2TqX/FGVL/rqVK/l
-	Oa+RKvo52PEuZ9ey1C5Q==;
+	List-Owner; bh=8wdlz0LG+mt5/jNeMcYINGDfpLpelVy5XiXlc9r/roo=; b=zxTpIPgS+kpSY/
+	gAM5b+LVhgC+hwtK8FAm1TBuNmdqsLqM78c+hU33N416OMafQDEmUcNjHoIseav1SttBU/7sLy5X1
+	f5VQlbZgoa4e67VHltRlY+j1HMPZLY8qiMdATwIhqOo43pkOW0a6YkFU4y4Pkd2Jod+0QxH/Hi9fS
+	4JHb77FJJoLD7BawvVWedqQtyeAKaYnQN7vFw48321nLCQrg/etq9N2fLyCgn14eJj7qDiGVQu59A
+	mCGqSN1FPDxt6nivI6jR/Aepkp5a//yAaHr+P1zCsecbRPTCi2+azPaS6rpwPWhi9Wmh14efcyeTe
+	+gJDxBkXQUNOZd+DJ+Ug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzy0-00000004PNN-2bxg;
-	Mon, 30 Nov 2026 11:54:44 +0000
-Received: from mail-m158223.netease.com ([47.251.158.223])
+	id 1xXzyF-00000004Pe2-2S3P;
+	Mon, 30 Nov 2026 11:54:59 +0000
+Received: from mail-m1602365380.xmail.ntesmail.com ([160.236.53.80])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzwC-00000004Nzt-1nkl;
-	Mon, 30 Nov 2026 11:52:55 +0000
+	id 1xXzwP-00000004OBr-18FK;
+	Mon, 30 Nov 2026 11:53:06 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e23;
-	Mon, 30 Nov 2026 19:52:47 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e5d;
+	Mon, 30 Nov 2026 19:53:00 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -62,28 +62,29 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 04/20] drm/bridge: analogix_dp: Restrict forced connected status to panel endpoints
-Date: Mon, 30 Nov 2026 19:51:36 +0800
-Message-Id: <20261130115152.1797928-5-damon.ding@rock-chips.com>
+Subject: [PATCH v8 14/20] drm/rockchip: analogix_dp: Unbind bridge when connector init fails
+Date: Mon, 30 Nov 2026 19:51:46 +0800
+Message-Id: <20261130115152.1797928-15-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4ce85403a8kunm7cbe3259a5182f
+X-HM-Tid: 0aa22c4d1c6203a8kunm7cbe3259a5188a
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaGBkeVh4YTBpIGUMYGE8YSlYVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMaVkhITUMYThhJS0hMSVYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=ObYgwyLXExysL+7hNYOmBcLv3Qfjs/OfJdS5POAZxsAs9wQp61xAxbddiBxLU/FDmhPVHGuvZ452btdya9D0nF/XHTUpuzVJozMLwD+FwcceXjVw2IfGXqpfqzfamosVp1G16yjxHFUn68M3bVVRLqZXGpVRzrL0TH2qs0EPCjc=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=8OvgXfV5RW6MUZS7JD0F5QsbBBUeIDq2o+22mmfeqcQ=;
+	b=hIFAMUUtYXHwj5qT3kYnv8IAS2TX2Wlk6uJEz+F4/EJP4WXITe8aAlU0wmlfrRWXDXRlV7vJkwiCEzufXge6wbroF7JxvPirYeajossfYK/ZeP41dU93RzoKSLWuuaOl1E38xuh9eBfwiUwQzw4MmL1x7IDPi/D0pywJrwxmmck=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=8wdlz0LG+mt5/jNeMcYINGDfpLpelVy5XiXlc9r/roo=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_035253_269211_9A25D067 
-X-CRM114-Status: GOOD (  16.94  )
+X-CRM114-CacheID: sfid-20261130_035305_587674_F5161713 
+X-CRM114-Status: UNSURE (   9.59  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,127 +104,39 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Limit the forced connected status so that it only applies when the
-bridge chain ends with a panel and no downstream bridge supports
-DRM_BRIDGE_OP_DETECT, which is tracked by the new
-&analogix_dp_device.force_connected_mode.  For all the other cases,
-rely on analogix_dp_detect_hpd() to report the accurate hotplug
-state.
+The rockchip_dp_bind() returns without unwinding analogix_dp_bind()
+when drm_bridge_connector_init() fails.  The aux device registered by
+analogix_dp_bind() is then left behind with a dangling drm_dev
+pointer, which could be accessed on later AUX transfers.
 
-Background for the special handling:
-- If the chain ends with a DP connector bridge, the connector relies
-  on Analogix DP to perform detection. We must avoid hardcoding
-  connected status here.
-- For intermediate bridges such as PS8625 / PTN3460 without detect
-  support [1], historically the bridge connector defaults to connected
-  via drm_helper_probe_detect() when no per-bridge detect callback
-  exists.
+Call analogix_dp_unbind() in the error path to release the aux device.
 
-[1] https://lore.kernel.org/all/4939d55e-b560-4235-8295-adf8e48d9b74@samsung.com/
-
-Reported-by: Heiko Stuebner <heiko@sntech.de>
-Link: https://lore.kernel.org/all/5209243.oAaWjsssbx@diego/
+Fixes: 99a49ff5ef7a ("drm/bridge: analogix_dp: Apply drm_bridge_connector helper")
 Tested-by: Heiko Stuebner <heiko@sntech.de>
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
 ---
-
-Changes in v3:
-- Add missing drm_bridge_put() after drm_bridge_chain_get_last_bridge()
-  to fix a reference count leak. (Sashiko)
-- Report panel endpoints as always connected from
-  analogix_dp_get_plug_in_status() via newly added
-  &analogix_dp_device.force_connected_mode.
-
-Changes in v4:
-- Add Tested-by tag.
-
-Changes in v5:
-- Move the force_connected_mode check from
-  analogix_dp_get_plug_in_status() to analogix_dp_bridge_detect(), as
-  the hardware status reader is also used by the force HPD fallback
-  and the AUX HPD waiting paths. (Sashiko)
-- Hold a runtime PM reference in analogix_dp_bridge_detect(), since
-  analogix_dp_detect_hpd() may access the registers while the device
-  is runtime suspended. (Sashiko)
 
 Changes in v6:
 - Add Tested-by tag.
 
 Changes in v7:
-- Move the runtime PM reference handling in analogix_dp_bridge_detect()
-  to a separate patch.
+- Add Fixes tag.
 ---
- .../drm/bridge/analogix/analogix_dp_core.c    | 29 ++++++++++++++++++-
- .../drm/bridge/analogix/analogix_dp_core.h    |  1 +
- 2 files changed, 29 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index af7fc5afb8ec..46d4dd9d7cd7 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -905,7 +905,7 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
- 	struct analogix_dp_device *dp = to_dp(bridge);
- 	enum drm_connector_status status = connector_status_disconnected;
- 
--	if (dp->bridge.next_bridge)
-+	if (dp->force_connected_mode)
- 		return connector_status_connected;
- 
- 	if (!analogix_dp_detect_hpd(dp))
-@@ -914,6 +914,24 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
- 	return status;
- }
- 
-+static bool analogix_dp_bridge_force_connected(struct analogix_dp_device *dp)
-+{
-+	struct drm_bridge *last_bridge;
-+	bool force_connected = false;
-+
-+	drm_for_each_bridge_in_chain_from(dp->bridge.next_bridge, bridge) {
-+		if (bridge->ops & DRM_BRIDGE_OP_DETECT)
-+			return false;
-+	}
-+
-+	last_bridge = drm_bridge_chain_get_last_bridge(dp->encoder);
-+	if (last_bridge)
-+		force_connected = drm_bridge_is_panel(last_bridge);
-+	drm_bridge_put(last_bridge);
-+
-+	return force_connected;
-+}
-+
- static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
- 				     struct drm_encoder *encoder,
- 				     enum drm_bridge_attach_flags flags)
-@@ -933,6 +951,15 @@ static int analogix_dp_bridge_attach(struct drm_bridge *bridge,
- 			dev_err(dp->dev, "failed to attach following panel or bridge (%d)\n", ret);
- 			return ret;
- 		}
-+
-+		/*
-+		 * Only assume connected when the bridge chain ends with a panel.
-+		 * Panel bridges lack a detect callback and historically rely on
-+		 * this shortcut. For other next bridge types (e.g., DP connector
-+		 * bridges), fall back to analogix_dp_detect_hpd() to report
-+		 * accurate hotplug state.
-+		 */
-+		dp->force_connected_mode = analogix_dp_bridge_force_connected(dp);
+diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
+index 635146746b42..39eca3ec7160 100644
+--- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
++++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
+@@ -419,6 +419,7 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
+ 	if (IS_ERR(connector)) {
+ 		ret = PTR_ERR(connector);
+ 		dev_err(dp->dev, "Failed to initialize bridge_connector\n");
++		analogix_dp_unbind(dp->adp);
+ 		goto err_cleanup_encoder;
  	}
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-index 4560597604ad..64aaba67e669 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.h
-@@ -170,6 +170,7 @@ struct analogix_dp_device {
- 	bool			force_hpd;
- 	bool			fast_train_enable;
- 	bool			psr_supported;
-+	bool			force_connected_mode;
- 
- 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
  
 -- 
 2.34.1
