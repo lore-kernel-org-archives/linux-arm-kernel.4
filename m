@@ -2,113 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D618606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BB1606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tmDPnimO;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WXTOLRHC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jf+WrGjI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GI3OcJlJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=; b=tmDPnimOLR3G2T
-	WrWQHyyOf4Z5Mp8AxdmDsRDqWsPjKYV9pFi+FJYg2pvkhAq56LpC2ObsUH/ZxtjE2VlX6DNZBFLQt
-	n3+Qlnr97HiSQN/5FjIq5JUiCbX3VXU6/J2//ESPTLaBbaQlOh89J50Y7k1v+LB9jXTjIz7gUTfq5
-	KgMCF/SJf28R0jTf01ii6jPp2KWPJvj88eH/d6cyg0mZ7dI2N1JnALGziXEo52/qQ+6CTdl5uosYY
-	5sna0C85GyKMTlb6Kmz9qTlCPIzLIhSQAqIIkysj3mUnU/QDi9rebOWa15xPJaNMb5z9kG3KbXM2L
-	5th5w5lnnaqj4TJ+OQRA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=nAPWRPaPxJqekdUP2p2IXMgu7q6kenOIc3nDtqDpsCw=; b=Jf+WrGjIzIidHg4mDJy5SWIP73
+	BGOK6QU5sqlcUqjn2QENqLaWPoINMuTzvM6smOdbFF2otxig7Sy6u7F/zNaxmv0lfyFTnBrgWQeJN
+	mcwkTm0a5DRa5QYz0BOqFvIbYvTM8j6vfqb5M4n+oLj0xrC5f0khv/Vxhm+rDMNeil60/JUAic6qU
+	lMIHDeXUqyFKVodBDef+kFQCyaZbMbNX6+Qoy7cXNmLBmForgSscnzqfT5e5Q3muzxxRIWNUSeusX
+	aDZMwP0RNVxvAYZ596nBOt2IboKdoep2Aq5R28YQSbxUE1i3e36/eNP2A7C2hErYBb4A5TiDTBT4Q
+	QqXLTpKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAIK-000000061Sw-0QfJ;
-	Mon, 30 Nov 2026 22:56:24 +0000
-Received: from mail-lf1-x133.google.com ([2a00:1450:4864:20::133])
+	id 1xYAJC-000000061dw-1JiG;
+	Mon, 30 Nov 2026 22:57:18 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAI0-000000061Ki-43cw
+	id 1xYAJ3-000000061cQ-26of
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 22:56:09 +0000
-Received: by mail-lf1-x133.google.com with SMTP id 2adb3069b0e04-5be4fea434bso10380074e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:56:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796079360; x=1796684160; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-        b=WXTOLRHCRLAHJdHdtuDuYfJgDRi9ry8WkD03/Ys4XmIyNum4+UPtCHAes4vR8t8NOz
-         0moWM4IYCUt/kdXGSW5uF9R3ykPEN299aclGz+TTuEwHUh2s/FKj3Q2nArsfuUJkYKqv
-         4XggHtJw0wCBm+dQ+fGbsH9CKMcBsSXqF/Ecs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079360; x=1796684160;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-        b=Dr+ScEoPEO+HiuDmPWwb+qAcGzcvEuxjgtaKfMtxXFKzof5wUWBBQvYuhq//xU9flz
-         8WAWeKDRmqav7rceXIoNFTz/wmaRl9ILfOB9iFq5ui3aLUvZRm3cxFaud7wAftt3AY55
-         f5bcdp5yHLfC95BFWQUAoYAygPNvh2sHb4K/erGyf4iJ7lBHqQEEUrrvHNpooYo6SFRJ
-         rNNP3O5fXUSGabm5h/PIrVqe61J+9zB+fnQz9/3q5ICL7j/1E7O3itNckpbePcVujVlX
-         ksjodC5bHLMv/yoVzxgXQHy9gTYKlDOf7VGa1JEkP2MwCMc34HpcisNmliFXZJrainph
-         Zyzg==
-X-Forwarded-Encrypted: i=1; AL+hErH9bsEvuz/lqkFNVX3+Rzmjeow8e8/T2QqkAJXgrHoC81b5rC8YHF8eBi+UpJ2TqM5vM6BL41581DYDJQIbRFem@lists.infradead.org
-X-Gm-Message-State: APuU4Z9lgizIL2Mj5+lAsyxzTK6WGPQurwW32zBFce9sU0LZsdj7Tt2g
-	VIRIPIVLEXCw0GocWME3Lp3Vz5XpOQpQMy1zztT2PrAMZ6nh0BbNBFsOh+1q4jaFUcrYxBUQRtU
-	6pDO4ialt
-X-Gm-Gg: AZFdTZczEmK+1LpXrVBdac/JIc8a3xZmf2Vwc4rZvzRV5xpTwlcJR5NbhnFNoj8/Drc
-	EZ09R61dP9oBBZBP9Ku9UDAdr0FPd6S/zbW48MU70YnFzGPsYk39exR6bzyWjzqxGjk5qspEvQv
-	5qqlVDvkB5DbnAuqva3OLeKe/uJdXXpEyG7EfKNWkTt9gVaaFAamzYBaSsrDdrwPsu0QcXlKcEW
-	pyoq0DeNv3RcgD/hyaPaFBNPZt+lQV8T36oLAMP7ZOwRJnGH+QWwM+0/rNYnX8yOGKvWuglmCbo
-	4P5rarZUE0kIQpv+k1GOLzIlk4uao7NkeICpQpzsAh7d9bh0lPkKOPBSq6HnTLsRhoFUq1L/Xde
-	mU8JQA47Y7fh3XDlw3XPEAOIcgyh16knuWEgEMasKUD2aeQ3xYv7LUn7UsZk1oaxDwx4CmM+1PZ
-	UV9hzDr5Zt/IIVp74uNqQvR+qibb2pAel41yQUMeBByP1125r7/XVrctQu/sYwIoRASVnj30hSz
-	0dk4+e1CLhCtGpEI7W8/AQ3Z1NfgH6QpHj8VkM7YeDXMxLchTS7Hq5creCws+fI/49cudL4nlZq
-	MVBki8m7a23NOXLLXq/UHxgB7mcMS7Q+FFzaeVBJ0zMo7OHwTZAVgXrDOz6eO1JdjZBx
-X-Received: by 2002:a05:6512:3e1a:b0:5c1:4d49:cd84 with SMTP id 2adb3069b0e04-5c1bc89a84emr8548955e87.17.1796079360263;
-        Mon, 30 Nov 2026 14:56:00 -0800 (PST)
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com. [209.85.167.45])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8836704e87.48.2026.11.30.14.56.00
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:56:00 -0800 (PST)
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso12674084e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:56:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGwgBhBXkO4cl+yY71VB0kIYPHvoaFjfHjFVwMQeaDZIkZ8/ZIGjDKtzLCDaSIMSMf1nHpu3F9b4dSlU3MxD1Mq@lists.infradead.org
-X-Received: by 2002:a05:6000:3113:b0:499:527f:ce55 with SMTP id
- ffacd0b85a97d-4aa5ab78750mr87878471f8f.27.1796078911753; Mon, 30 Nov 2026
- 14:48:31 -0800 (PST)
+	Mon, 30 Nov 2026 22:57:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E1B10409CF;
+	Mon, 30 Nov 2026 22:57:08 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796079428;
+	b=mKVMn0XfrDahI/ub7g/Mwrx4NKIY5bu19Akx4e6bmjeQmTZhpyc+H+UrMm7qBhxO3Vkb
+	 HVL0Js8ZzT/mh3c7gk/jWiwfd6gK3mWSxrn8TIQd5XwBO/pQRkOF9+K1IoReZaiIETKt1
+	 jum9ugu5hmthU4pCEXT7vZzFKuuEYoZmDMZrgdODCkhudnPcHxNaNBXqoOUw+nq6Xangl
+	 4WgY96kkOBDpMVoqdYOeqrURgwxPGqtwb1QzR2Yb/ALWUKAL+vONm3+Ou/z+feKqLavPl
+	 ipTND6YUkWEwhPcCUBZgqyumGC4FPRdBQZ7qNciyNH+GvE2PW/tnboD4FFba1d39lbQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796079428;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nAPWRPaPxJqekdUP2p2IXMgu7q6kenOIc3nDtqDpsCw=;
+	b=1coIB6lm2pX1R76uShPvEvo9m8Do/SIMQntU15FA7C0XrDNx23smZVqd62Tp0vO3Hszg
+	 JyUPolLfwa8uWEp+sHyHteb0nZac9b6n23v03DpZJfhQFz/uRAMWWDm8L+5ZrR8I10vcF
+	 qhSr8kbQe31qmO8yoyE5z3JU0vIU94U5s+iPkSOS6sIQcW/yiUEVdyuTfr+r25yH/bCAu
+	 roxZsAtlCLQyQH+rKo3m2t4bxqiM8yF8BHIcF0SKAdSUAM8aR/6YiEp6Y7xgofFOHejZF
+	 GKXh183wfxrJmWWjMplVdhFGgtixpgI09Mq7jhkq2/8GTSeqaX/soCN+WxivPrTxIDA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 816221F000C1;
+	Mon, 30 Nov 2026 22:57:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079428;
+	bh=nAPWRPaPxJqekdUP2p2IXMgu7q6kenOIc3nDtqDpsCw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=GI3OcJlJmgsPJNnpZvhZcYrDHEt5rvthilBx+hLLYndC2FLdtOJh8zC55nfDBl9H1
+	 FYZ7/naHZ87Sm9wSTi+pgDZYNnatBBhGyxN3GE06QgWgBC1XrwZg8T2GCFPYJt+2cO
+	 eAOv3sWlOFqUowohK/lQZfFA9re3osGPfT2LnhTLtB7UWjwg65J3wgQXKhZCe620aN
+	 g11x+17m3jtUo6nka5V7R09m8kRH59Fg32x7cxpA+k2K8zOE+PRzglQ/9rLzyNIhzP
+	 TAcYWn+jyIK9uTN0WPFL7iwhrgTvsrep8gQZEE9/NN7oG49sY0nH0olPLPEY4fL0KJ
+	 L0TkOnQ62EiKg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0EFA54EACE;
+	Mon, 30 Nov 2026 22:57:05 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:57:02 +0400
+Subject: [PATCH] thermal/drivers/stm32: Turn the sensor off after the zone
+ is unregistered
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113210918.356261-1-dianders@chromium.org>
- <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid> <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
-In-Reply-To: <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 30 Nov 2026 14:48:20 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-X-Gm-Features: Aa3M54oVtwFpV1BjmhnosWdZKgkOLNAKOr7D5qThX-H3WY7nrZl05pl_ud2TjQU
-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
- sc7180-trogdor.fitconfig FIT config file
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Michal Simek <michal.simek@amd.com>
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	cros-qcom-dts-watchers@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_145605_078456_2EB7024E 
-X-CRM114-Status: GOOD (  17.91  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-d100-v1-1-de2b3253b738@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avErBMcicCuEi3KxpoWJk5FEN09q
+ +UH/3sXCCUmgaa4INHBwmvIwLIAN/dhIsVjNhhtakRjlZioRtRa+dr3A9rKWUeQ85jI8/ldtd1
+ v2YeF3Pbu4b4fTtwj5GwAAAA=
+X-Change-ID: 20261129-s2p-d100-f6fab194c9ce
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ David HERNANDEZ SANCHEZ <david.hernandezsanchez@st.com>, 
+ Eduardo Valentin <edubezval@gmail.com>
+Cc: linux-pm@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079424; l=2269;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=UUarzhKlXxo8Kzl5/CwVwG5hKVosZgMdllj+jQDohpE=;
+ b=DrGDqfeVmtBOdn5uEJfvJlE3r/yZW2xx7+lsOgVsR0b/0jqcTZSh8jaWISOiWnqHdpR6Ohc/T
+ y//BPCIstiFDtdP6aG6ZUjqsqcHnnquCLKBRyNKUs1+hOf5XcBBvyB4
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,60 +116,86 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Konrad,
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-On Fri, Nov 27, 2026 at 4:13=E2=80=AFAM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 11/13/26 10:09 PM, Douglas Anderson wrote:
-> > Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
-> > SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
-> > FIT image to be built with:
-> >
-> >   make \
-> >     FIT_CONFIG=3Dqcom/sc7180-trogdor.fitconfig \
-> >     FIT_COMPRESSION=3Dlz4 \
-> >     FIT_FACTOR_DTBS=3D1 \
-> >     image.fit
-> >
-> > Having an in-tree `.fitconfig` configuration file for Trogdor produces =
-a
-> > FIT image matching what downstream ChromeOS build scripts
-> > programmatically generate, makes it easy to use `fdtfactor` on the
-> > Trogdor kernel image, serves as a template for future Chromebooks (whic=
-h
-> > could encode board/SKU matching metadata in configuration match subnode=
-s
-> > rather than combinatorial `compatible` strings), and helps community
-> > users building upstream kernels for `sc7180-trogdor` devices.
-> >
-> > Signed-off-by: Douglas Anderson <dianders@chromium.org>
-> > ---
->
-> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+remove() calls stm_thermal_sensor_off(), which powers the sensor down
+and disables its clock. The threaded interrupt requested with
+devm_request_threaded_irq() is only freed by devres after remove()
+returns. If it runs in that window, stm_thermal_irq_handler() reads and
+writes the DTS registers with the clock off and enables the sensor
+interrupts again.
 
-Thanks for the Ack! One thing I just realized is that I messed up and
-totally disregarded Michal's feedback from v1 [1], where he said:
+Also, when probe fails after the sensor was powered on, nothing turns
+it off.
 
-> I would consider in this case to put it to any folder. There are a lot of
-> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO b=
-etter
-> structure.
+Register the power off as a devres action before the zone and the
+interrupt, so it runs after both are released, and drop the call from
+remove().
 
-I don't have a strong opinion either way. Do you? If I put it in a
-sub-folder, do you have an opinion of what you'd like it called?
+Fixes: 1d6931556073 ("thermal: add stm32 thermal driver")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/thermal/st/stm_thermal.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Thanks!
+diff --git a/drivers/thermal/st/stm_thermal.c b/drivers/thermal/st/stm_thermal.c
+index 46d1db8618e9..77e048e006cb 100644
+--- a/drivers/thermal/st/stm_thermal.c
++++ b/drivers/thermal/st/stm_thermal.c
+@@ -413,6 +413,11 @@ static int stm_thermal_sensor_off(struct stm_thermal_sensor *sensor)
+ 	return 0;
+ }
+ 
++static void stm_thermal_sensor_off_action(void *data)
++{
++	stm_thermal_sensor_off(data);
++}
++
+ static int stm_thermal_prepare(struct stm_thermal_sensor *sensor)
+ {
+ 	int ret;
+@@ -529,6 +534,11 @@ static int stm_thermal_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
++	ret = devm_add_action_or_reset(&pdev->dev,
++				       stm_thermal_sensor_off_action, sensor);
++	if (ret)
++		return ret;
++
+ 	sensor->th_dev = devm_thermal_of_zone_register(&pdev->dev, 0,
+ 						       sensor,
+ 						       &stm_tz_ops);
+@@ -568,7 +578,6 @@ static void stm_thermal_remove(struct platform_device *pdev)
+ {
+ 	struct stm_thermal_sensor *sensor = platform_get_drvdata(pdev);
+ 
+-	stm_thermal_sensor_off(sensor);
+ 	thermal_remove_hwmon_sysfs(sensor->th_dev);
+ }
+ 
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d100-f6fab194c9ce
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
 
-[1] https://lore.kernel.org/r/fed9a5f3-8da5-4755-b75f-5f9ef22b4388@amd.com/
 
