@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A9C606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76544606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QmbLB8+M;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CLtpAyp/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GxiP/faL;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i9XL0O4F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1Haofz6OCdZDZFmrvUKxqPsz8drj+4BKuAnYZWqcWks=; b=QmbLB8+MTsAx59
-	u1bjnHTPiAriq0Sqr7Lj5MW5S+UuHTbTvPgfTjC2Ke/Zon1WTy9DK1tLc7/iSbEsDByKj1S0XhMyM
-	dbNZBpZ2o1JuU2zG9F3DtiQJpSlMmQ3nDPt1imQkBXq+JpLMKRhTQ4n1uG7al1Pi4Qe0fBck8q7em
-	Hw2EdccZDan3YjFcctjX7dwOj34BiqOZMloiO538LS75Az0lh6AbJHxbr/va8RJ2/uRXk9WRfJemT
-	/TB11qOf07yCrh0iKlauyu1owDxoeYIH39nGcsLYRRo92UYe60MRE46d2plpPUICxz58qHEaGGqf5
-	XSOUYoMVL43cj8IQP0QA==;
+	List-Owner; bh=6Q7TAyaAr3/dlMkiDPUBe/4eOkTLvQMHWuDb3cZCbo4=; b=GxiP/faL0Qk80a
+	9fJrFllYu2DMWbvnY/EyuqD7LWtH3IXwi9NxVcB/C/EfIcuvH+k6AVSZ4Tu9WdFnOGOsy0ork6gtU
+	7QFgCFdoBgbzeFY45PwQFUFq2pWcD/RmTIzXveSQOEviVrksaLZi3FDXQV+WI7wtqyI6vSAZbx2m7
+	9roBO32MZaPYahfsPPOBL1InbYRTrPc4G+XWVp05kPy2X5dW0LidbwJTSiZlKnSwq+fhHB2k1i7WO
+	P8lECgcQtfP93DhMSfPET5013zEqjbo/b92T9pk1zQWMUYq5zOBw//Jgh/olIwpbM6hXm0rZmEGfp
+	Fvd6N6mLNCh/Gn06ECjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwSE-00000003hZg-1aGX;
+	id 1xXwSE-00000003hZs-27Tx;
 	Mon, 30 Nov 2026 08:09:42 +0000
-Received: from out-245.mta0.migadu.com ([2001:41d0:1004:224b::f5] helo=mta0.migadu.com)
+Received: from out-164.mta1.migadu.com ([2001:41d0:203:375::a4] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwRm-00000003hLe-1lkc
+	id 1xXwRq-00000003hOD-3Fig
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 08:09:15 +0000
+	Mon, 30 Nov 2026 08:09:21 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=I/BEUnLpC84XUNVHp3EFzF0vKXG3DENeR6dVNCC+e6A=;
+DKIM-Signature: a=rsa-sha256; bh=3jqbQqxQK1lzq2M44KmXAvoUVBNaC6jl4FMYD7MS224=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796026152; v=1; x=1796630952;
- b=CLtpAyp/PrlHvz+LXRj/ImHDVLqoJgbTzgWCIKg27n5liZLleWAj1gQntLtd/P8qgKLqTt29
- ayPGuK22DUM9p1w9REW4HICkSaXgsu2lGBqqThaJxNRU5Vzzdsqzb107BsvIlh9zAJ2WW0l0/cH
- CyXTPHeZc4cSLpNLQyhYq6r8=
+ t=1796026156; v=1; x=1796630956;
+ b=i9XL0O4FUh3DK9Vay4MwlGx0phm5xmQkQU/Uk1N3du+xSLB1exhtQkaLojoWQ21Ng0cBDNam
+ GztdS4iOV2Z13NV24gzgSX8t4GBNgq3MnPzoxiPP4w6V4iegsaPvCDIHldztTHoFcUhVf+VDBaH
+ FQSPlLUE5GSAivR3BxCv7aZ4=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 37c508204e7ee40e;
-	Mon, 30 Nov 2026 08:09:12 +0000
-X-Mizu-Trace-ID: 37c508204e7ee40e
+Received: by smtp.migadu.com with ESMTPS id 9c0ffe5826bc53b9;
+	Mon, 30 Nov 2026 08:09:16 +0000
+X-Mizu-Trace-ID: 9c0ffe5826bc53b9
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -53,11 +53,10 @@ Cc: Radu Rendec <radu@rendec.net>,
 	Will Deacon <will@kernel.org>,
 	Fuad Tabba <tabba@google.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 3/5] irqchip/gic-v3-its: Align sub-page ITTs to 256 bytes
-Date: Mon, 30 Nov 2026 08:08:54 +0000
-Message-ID: <20261130080856.636755-4-fuad.tabba@linux.dev>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 4/5] irqchip/gic-v3-its: Zero ITTs reused from the ITT pool
+Date: Mon, 30 Nov 2026 08:08:55 +0000
+Message-ID: <20261130080856.636755-5-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130080856.636755-1-fuad.tabba@linux.dev>
 References: <20261130080856.636755-1-fuad.tabba@linux.dev>
@@ -65,8 +64,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_000914_610542_E328643B 
-X-CRM114-Status: GOOD (  10.80  )
+X-CRM114-CacheID: sfid-20261130_000918_959341_CB480384 
+X-CRM114-Status: GOOD (  11.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,40 +85,43 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit e36d4165f0796 ("irqchip/gic-v3-its: Rely on genpool alignment")
-dropped the ALIGN() of the ITT address in MAPD, on the premise that the
-ITT pool returns 256-byte aligned blocks. However, the pool's minimum
-allocation order is get_order(ITS_ITT_ALIGN), which is 0, so its
-granule is a single byte. An ITT whose size is not a multiple of 256
-leaves the next device's ITT misaligned. MAPD drops the low bits of its
-address, so that device's ITEs land on the previous device's ITT.
-QEMU's emulated ITS has 12-byte ITEs, so two devices with 32 vectors
-each are enough to hit it.
+Commit b08e2f42e86b5 ("irqchip/gic-v3-its: Share ITS tables with a
+non-trusted hypervisor") moved sub-page ITTs from kzalloc_node() to a
+genpool. An ITT freed back to the pool goes to the next device as the
+previous one left it. MAPD is then UNPREDICTABLE: "When V == 1, the
+specified ITT does not contain all zeros" (IHI 0069H.b, 5.3.10).
 
-Create the pool with a granule of ITS_ITT_ALIGN.
+Zero every ITT that comes from the pool. The ITS then no longer needs
+the pages added to the pool zeroed, so drop __GFP_ZERO from their
+allocation.
 
-Fixes: e36d4165f0796 ("irqchip/gic-v3-its: Rely on genpool alignment")
+Fixes: b08e2f42e86b5 ("irqchip/gic-v3-its: Share ITS tables with a non-trusted hypervisor")
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Reviewed-by: Zenghui Yu <yuzenghui@huawei.com>
 Reviewed-by: Marc Zyngier <maz@kernel.org>
-Cc: stable@vger.kernel.org
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- drivers/irqchip/irq-gic-v3-its.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/irqchip/irq-gic-v3-its.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index 6932dd0a02c42..5756ffe4ec13e 100644
+index 5756ffe4ec13e..6eb2dbec5f0ed 100644
 --- a/drivers/irqchip/irq-gic-v3-its.c
 +++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -5854,7 +5854,7 @@ int __init its_init(struct fwnode_handle *handle, struct rdists *rdists,
- 	bool has_v4_1 = false;
- 	int err;
+@@ -270,10 +270,12 @@ static void *itt_alloc_pool(int node, int size)
  
--	itt_pool = gen_pool_create(get_order(ITS_ITT_ALIGN), -1);
-+	itt_pool = gen_pool_create(ilog2(ITS_ITT_ALIGN), -1);
- 	if (!itt_pool)
- 		return -ENOMEM;
+ 	do {
+ 		addr = gen_pool_alloc(itt_pool, size);
+-		if (addr)
++		if (addr) {
++			memset((void *)addr, 0, size);
+ 			break;
++		}
+ 
+-		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
++		page = its_alloc_pages_node(node, GFP_KERNEL, 0);
+ 		if (!page)
+ 			break;
  
 -- 
 2.47.3
