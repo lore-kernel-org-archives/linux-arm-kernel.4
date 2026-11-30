@@ -2,85 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB592606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF5A606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AKIZ6oFP;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVFCKrKI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PURIJnpJ;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/R1BGWH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NHXVNd5mAL9MIAiN1Hpb+so6t9yU9lStYyG+WRfEtCA=; b=AKIZ6oFP0Nqq9W
-	iL6gHKj3syURH/NZBd7DregfHbHUsIWUJcc/fJVWRGDp+Jec0DolT4AhmxxfOQWr8hBa2UiV19Cgs
-	AzdjkeDtLk+vh5wRT6VmDxRzoydqcsmQneyhDKzUXizjSGs8lXOec4ddAYxAYegodzSsaDWGyD3M+
-	pEETDfnc0xD6MwLPpvlueeKxgXIXO7jLqJanxYO15N534ckmpBZ7B//MMlcn5Nid6uZQDTFCFsOf5
-	r4GHUJ3UzJYNfvg3KdSvYSxN6hT96flSzpeKME95d9Nv6glGBeKRlQK46quzH++CWNQew+lPTjiMO
-	dDCPcCRKmcV3ujlsPaeQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+TfIaXXstIp3AqBvE34fYtIJZylPoWuxLaBq6CWofpw=; b=PURIJnpJmkpgCte57S4FRZOkcE
+	8+58lOiZqOiDO5gkiO4tDAmZ/1/nwn2Pb1YVh5XL6Ib7YHYhtgvbgJquwlbb+4xlqDi0kgDl/olSa
+	tAXfDUAHR+MxNCzPnxayJm7HfQM0QCGAh8CZwyoUGCAtDZoVCho5YElcsx9dmYG4gLkCHZfaskFpS
+	KHUZFIGcVGO//5N+KDAACIenVXklYL3hGRnDeq4IZURQuOfzj4zqNTyn/RcgAAXwMzvuV9C1TDIVb
+	Ha2I6CYUXZqoGtwl0oLXpPg9Fk1Nh7Ii8YkLa6ivN4YhnYVFgsOCH1xh5h8OWIT2xDsOlTeR7ov6J
+	AdM2UnEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1F4-00000004fe3-1GhF;
-	Mon, 30 Nov 2026 13:16:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xY2PD-00000004u8s-3bAG;
+	Mon, 30 Nov 2026 14:30:59 +0000
+Received: from out-69.mta0.migadu.com ([2001:41d0:1004:224b::45] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1Cb-00000004eN5-1oXL
+	id 1xY2P6-00000004u7z-38KW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 13:13:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29DD143B33;
-	Mon, 30 Nov 2026 13:13:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EA11F00A2E;
-	Mon, 30 Nov 2026 13:13:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044432;
-	bh=NHXVNd5mAL9MIAiN1Hpb+so6t9yU9lStYyG+WRfEtCA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QVFCKrKIrR3in7EQyBShytQP4CDo9rr/wuKhbXWVJWEvM9eD2oufCgSujPJAPIiRz
-	 n194Y5099K4kttGLprskNh0RlG2Z3fsp/7MYeA5e7OndLC2H7KvpjzGSXyLoFp4Et4
-	 ehrvBUqEP/zfgoRHJj020P2Yc1QjVVceainQIg0EL2ldFIxi3ORxqj4B0G5JRFV/qH
-	 v4E7MFGlClA0Tts5s5SilQih+f5r3CdqkOXs1eYr9NSAXqqB+BcZLWyhEdrywfzhbS
-	 LYN2DrnCMX2xXOgp/k0II5TbfMNJ3MT6mv0OvIW6NLFqZiyoU93niZLFvw0uyh7w75
-	 e1btKeRB/FbjA==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org,
+	Mon, 30 Nov 2026 14:30:57 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=6WMgm9aAfDPZtJF9dJpctELJ5VdIiIiDkLePYxTUmi0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049051; v=1; x=1796653851;
+ b=e/R1BGWHt9q0+bGbRHbW9mbsDAeUAkfKdGoHyl7fr9jVdgPwG+1+KyYaIEh2tAGciXiNRsMw
+ iPhKEBFqmJHjWdBD/Bogxb1gkI6C16ZiMkMKU1j9bp5jIIYU9wZR/NmpZ4/yAUOST/QuAAyQjkQ
+ taAU4HqJFR6aryb6T6l3RENM=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta12.migadu.com with ESMTPS id f03428641b39d119;
+	Mon, 30 Nov 2026 14:30:47 +0000
+X-Mizu-Trace-ID: f03428641b39d119
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: ljs@kernel.org,
+	leo.bras@arm.com,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v7 09/14] pmdomain: Make genpd_get_from_provider() public
-Date: Mon, 30 Nov 2026 14:12:40 +0100
-Message-ID: <f331a6a00ba13d198bc173f2cf1e67d8b18d747a.1796043912.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
-References: <cover.1796043912.git.geert+renesas@glider.be>
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
+Date: Mon, 30 Nov 2026 06:30:39 -0800
+Message-ID: <20261130143039.867874-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_063053_872168_6D0EE998 
+X-CRM114-Status: GOOD (  16.19  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,167 +94,121 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+fault that may need new tables refills the vCPU's memcache to
+KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
+one table per level below the preallocated root, which is
+kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
+frees the memcache, so whatever a refill leaves unused stays allocated:
+up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
+VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
+25 MiB of stage-2 tables in use.
 
-Unlike the corresponding function in the clock subsystem[1],
-genpd_get_from_provider() is private, and thus cannot be used by PM
-Domain drivers.
+Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
+VM's stage-2s instead, so that each refill covers at least two
+worst-case maps. With NV, the vCPU's memcache also feeds the shadow
+stage-2s, and a memcache's capacity can't change once used, so record
+the largest value as each stage-2 is initialised. The VM's stage-2 is
+set up at VM creation and the first shadow stage-2s by the first
+KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
+have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
+the same capacity, so arm64 no longer uses the value of
+KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
 
-Make it public, so the R-Car X5H Module Controller driver can call it.
-Add an "of_"-prefix for consistency with public genpd function naming.
+With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
+and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
+host above and on a production host also running 101 VMs with 4 vCPUs
+each, both with 64 KiB pages and 48-bit IPA VMs:
 
-[1] of_clk_get_from_provider().
+                     memcaches                saved
+                     before      after
+  host above         986 MiB     81 MiB       905 MiB
+  production host    869 MiB     <= 101 MiB   >= 768 MiB
 
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+A memcache now refills at most once every two tables, as a capacity of
+4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
+for the median vCPU, one VM at a time:
+
+                                        40           4
+  2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
+  1G block split, then refaulted        2.7-2.8 us   2.8 us
+  every fault allocating a table        4.0-4.1 us   3.7-4.1 us
+
+Suggested-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
-v7:
-  - No changes,
+ arch/arm64/include/asm/kvm_host.h |  2 ++
+ arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-v6:
-  - No changes,
-
-v5:
-  - Add Tested-by,
-
-v4:
-  - Improve patch description,
-
-v3:
-  - Add "of_" prefix,
-
-v2:
-  - No changes.
----
- drivers/pmdomain/core.c   | 22 +++++++++++-----------
- include/linux/pm_domain.h |  7 +++++++
- 2 files changed, 18 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
-index 633a6e642b1ba50d..467d6e6e34dc21f8 100644
---- a/drivers/pmdomain/core.c
-+++ b/drivers/pmdomain/core.c
-@@ -3024,7 +3024,7 @@ void of_genpd_del_provider(struct device_node *np)
- EXPORT_SYMBOL_GPL(of_genpd_del_provider);
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 97332ffcb1300e..e96c6208686240 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
  
- /**
-- * genpd_get_from_provider() - Look-up PM domain
-+ * of_genpd_get_from_provider() - Look-up PM domain
-  * @genpdspec: OF phandle args to use for look-up
-  *
-  * Looks for a PM domain provider under the node specified by @genpdspec and if
-@@ -3034,8 +3034,7 @@ EXPORT_SYMBOL_GPL(of_genpd_del_provider);
-  * Returns a valid pointer to struct generic_pm_domain on success or ERR_PTR()
-  * on failure.
+ struct kvm_arch {
+ 	struct kvm_s2_mmu mmu;
++	/* Capacity of the vCPU stage-2 memcaches */
++	int mmu_page_cache_capacity;
+ 	const struct kvm_vm_s2_ops *vm_s2_ops;
+ 
+ 	enum kvm_arm_vm_flavor vm_flavor;
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 042dc53267cb36..cd0605cce45d2a 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
   */
--static struct generic_pm_domain *genpd_get_from_provider(
--					const struct of_phandle_args *genpdspec)
-+struct generic_pm_domain *of_genpd_get_from_provider(const struct of_phandle_args *genpdspec)
+ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
  {
- 	struct generic_pm_domain *genpd = ERR_PTR(-EPROBE_DEFER);
- 	struct of_genpd_provider *provider;
-@@ -3057,6 +3056,7 @@ static struct generic_pm_domain *genpd_get_from_provider(
+-	int cpu, err;
++	int cpu, err, capacity;
+ 	struct kvm_pgtable *pgt;
  
- 	return genpd;
- }
-+EXPORT_SYMBOL_GPL(of_genpd_get_from_provider);
+ 	/* Initialize the VM ops for the VM instance for the first time */
+@@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+ 		goto out_free_pgtable;
  
- /**
-  * of_genpd_add_child_ids() - Parse power-domains-child-ids property
-@@ -3129,7 +3129,7 @@ int of_genpd_add_child_ids(struct device_node *np,
- 			goto err_unwind;
- 
- 		/* Get the parent domain */
--		parent_genpd = genpd_get_from_provider(&parent_args);
-+		parent_genpd = of_genpd_get_from_provider(&parent_args);
- 		of_node_put(parent_args.np);
- 		if (IS_ERR(parent_genpd)) {
- 			pr_err("Failed to get parent domain for %pOF: %ld\n",
-@@ -3212,7 +3212,7 @@ int of_genpd_remove_child_ids(struct device_node *np,
- 		if (ret)
- 			continue;
- 
--		parent_genpd = genpd_get_from_provider(&parent_args);
-+		parent_genpd = of_genpd_get_from_provider(&parent_args);
- 		of_node_put(parent_args.np);
- 		if (IS_ERR(parent_genpd))
- 			continue;
-@@ -3243,7 +3243,7 @@ int of_genpd_add_device(const struct of_phandle_args *genpdspec, struct device *
- 
- 	mutex_lock(&gpd_list_lock);
- 
--	genpd = genpd_get_from_provider(genpdspec);
-+	genpd = of_genpd_get_from_provider(genpdspec);
- 	if (IS_ERR(genpd)) {
- 		ret = PTR_ERR(genpd);
- 		goto out;
-@@ -3275,13 +3275,13 @@ int of_genpd_add_subdomain(const struct of_phandle_args *parent_spec,
- 
- 	mutex_lock(&gpd_list_lock);
- 
--	parent = genpd_get_from_provider(parent_spec);
-+	parent = of_genpd_get_from_provider(parent_spec);
- 	if (IS_ERR(parent)) {
- 		ret = PTR_ERR(parent);
- 		goto out;
- 	}
- 
--	subdomain = genpd_get_from_provider(subdomain_spec);
-+	subdomain = of_genpd_get_from_provider(subdomain_spec);
- 	if (IS_ERR(subdomain)) {
- 		ret = PTR_ERR(subdomain);
- 		goto out;
-@@ -3313,13 +3313,13 @@ int of_genpd_remove_subdomain(const struct of_phandle_args *parent_spec,
- 
- 	mutex_lock(&gpd_list_lock);
- 
--	parent = genpd_get_from_provider(parent_spec);
-+	parent = of_genpd_get_from_provider(parent_spec);
- 	if (IS_ERR(parent)) {
- 		ret = PTR_ERR(parent);
- 		goto out;
- 	}
- 
--	subdomain = genpd_get_from_provider(subdomain_spec);
-+	subdomain = of_genpd_get_from_provider(subdomain_spec);
- 	if (IS_ERR(subdomain)) {
- 		ret = PTR_ERR(subdomain);
- 		goto out;
-@@ -3507,7 +3507,7 @@ static int __genpd_dev_pm_attach(struct device *dev, struct device *base_dev,
- 		return ret;
- 
- 	mutex_lock(&gpd_list_lock);
--	pd = genpd_get_from_provider(&pd_args);
-+	pd = of_genpd_get_from_provider(&pd_args);
- 	of_node_put(pd_args.np);
- 	if (IS_ERR(pd)) {
- 		mutex_unlock(&gpd_list_lock);
-diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
-index a382b88a023221cf..0f2a9bf48c3e388d 100644
---- a/include/linux/pm_domain.h
-+++ b/include/linux/pm_domain.h
-@@ -466,6 +466,7 @@ int of_genpd_add_provider_simple(struct device_node *np,
- int of_genpd_add_provider_onecell(struct device_node *np,
- 				  struct genpd_onecell_data *data);
- void of_genpd_del_provider(struct device_node *np);
-+struct generic_pm_domain *of_genpd_get_from_provider(const struct of_phandle_args *genpdspec);
- int of_genpd_add_device(const struct of_phandle_args *args, struct device *dev);
- int of_genpd_add_subdomain(const struct of_phandle_args *parent_spec,
- 			   const struct of_phandle_args *subdomain_spec);
-@@ -500,6 +501,12 @@ static inline int of_genpd_add_provider_onecell(struct device_node *np,
- 
- static inline void of_genpd_del_provider(struct device_node *np) {}
- 
-+static inline struct generic_pm_domain *of_genpd_get_from_provider(
-+				const struct of_phandle_args *genpdspec)
-+{
-+	return ERR_PTR(-ENODEV);
-+}
+ 	mmu->pgt = pgt;
 +
- static inline int of_genpd_add_device(const struct of_phandle_args *args,
- 				      struct device *dev)
++	/*
++	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
++	 * resized once used, so make them cover two maps on the deepest one.
++	 */
++	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
++	if (capacity > kvm->arch.mmu_page_cache_capacity)
++		kvm->arch.mmu_page_cache_capacity = capacity;
++
+ 	if (is_protected_kvm_enabled())
+ 		return 0;
+ 
+@@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+ 	guest_ipa &= PAGE_MASK;
+ 
+ 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+-		ret = kvm_mmu_topup_memory_cache(&cache,
+-						 kvm_mmu_cache_min_pages(mmu));
++		ret = __kvm_mmu_topup_memory_cache(&cache,
++						   kvm->arch.mmu_page_cache_capacity,
++						   kvm_mmu_cache_min_pages(mmu));
+ 		if (ret)
+ 			break;
+ 
+@@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
+ 
+ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
  {
++	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
+ 	int min_pages = kvm_mmu_cache_min_pages(mmu);
+ 
+ 	if (!is_protected_kvm_enabled())
+-		return kvm_mmu_topup_memory_cache(memcache, min_pages);
++		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
+ 
+ 	return topup_hyp_memcache(memcache, min_pages);
+ }
 -- 
-2.43.0
+2.53.1-Meta
 
 
