@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C42606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:55:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ED8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oQq9zIa/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaxY4UP3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GvMgruPF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R21FzU4L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,89 +14,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JQjn5tIvK2eHA9kAFOMzJ63a25lAKOJpQCp7lv0vSgw=; b=oQq9zIa/z1oJvSxk1YBo+Cueky
-	SWwjR3hLD8tTyUWbyThfktBsokhNnBiuM6FG8HB+IDmPAqLULHw+yShd8pZKR6P6xU/m66WttJ8jt
-	BwyGBhwei6os8DUbnDhbrJvX+sOU225nxNm8WBygn/abZWzevPqTiDLas/qRw6TUfdvP0Rx5x6McS
-	FmOB+x2SueZBqebxJxEOxx4xnTnc0MWGlE77gqoEGU8eUNyJjlRr1hK9B8Dfux5d14F7mm6lGMtMk
-	OjM2+p2sYYpHZEoK0WQWk8aTdo2AeBqjUQdKrAuqWalW6jsgwPLJufbm21zpq++Y7+blTqFCwh2xA
-	sp9UyBmg==;
+	bh=zNJp8LEG9yQGYS6/Hh65jB2AkFFcA9P6xWQy4aGMHbQ=; b=GvMgruPFgxSTRiPTo0d5y0hrLy
+	aynyjzVKbmxOMACNeIf5xUBhSHQ/NL989rV0BGPC0PqfdnGmMlmnocsp+0obpaSFLTlvkCmXTCKE8
+	GVNpdGRmzB67g0K3M91aVnECoPvINWPjsWWILvixmsBY+qKUGzp1ygsAxlTNCXrhScNVFQZPylutP
+	52ozqcGelwYvjKi3BAqb0Q4wnHZG8HtKhnfDUYfd1ergjOZNbjSfxXH9laREyHp7cahXhkiJg+V7J
+	nl1Wniw4OIQz3XLVXELKcvpmsIQ25MhOxwWlyGm3BmC1UJrlee3NATCJCtwQz9etVeyShXRX3oC85
+	aPijdT0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAHb-000000061Co-366f;
-	Mon, 30 Nov 2026 22:55:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYAI8-000000061Nn-3aIh;
+	Mon, 30 Nov 2026 22:56:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAHZ-000000061CI-3jGR;
-	Mon, 30 Nov 2026 22:55:38 +0000
+	id 1xYAI5-000000061MP-0T6z;
+	Mon, 30 Nov 2026 22:56:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2E980402E4;
-	Mon, 30 Nov 2026 22:55:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 19B2462286;
+	Mon, 30 Nov 2026 22:56:08 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796079337;
-	b=V51tpDyuS7NRYJ01vsprWnn2ixKtlsT8urMhS0t66Ynw1V2QwR2m1jLZXOwWW5+VaImm
-	 BEhGePr9gpoiWVFMRhNdbHsym++uMrVn88BIGcqEo82LTTUxlgLZ++DOu7dEjJr7yxRb/
-	 bqvcwah7myl/nj5Ig+h8AHYbSKQayxH8hQ6Ft4Aayv4t0qmuhY99rRAntj2N00ALdLDu7
-	 LvF5NzoxfuXOgQ5vvMClt/Nx34bwS8XPq4k7a5bOmjUYHhbJTW09FEyHdFuZt9+UU4RMP
-	 U5rASkLfdS/cIAnFrIpDhNjPXUfU22V8CbWd9aF6A209831QoXi9C58Mj1gIHF4bvbw==
+	t=1796079367;
+	b=w/AkTlIyPS5Qn7OPnoV0TIUh2rWf0gZczFwKNBdv91U4Y0YMx2EKlX68ejYHcMD7Bage
+	 BaRAqTOwnv22FL8UhyElVeu3fXJXfP1aDdvzFO5dr7XMuFEnKAsQUWqePKar1Z4Mkvt+L
+	 t8CBRWyG66SEgtHYFqLXkgM4DtaZp24rxLIeG4lLNMEO5/GI0i0jvf6lQGYJk/1gLqVFW
+	 05JyzbBG+EXgyZFpga55LC4VQE1Z+4zuIK9oh395y0KFGQ2vbwRvnU5y3bN/NHNBToh/z
+	 Ga2f7LbOfaTdY3/fCH3bhM9URUTgnOyF+mFrB0e6CiMPOiPziV7636jIy/jXvhkSMpA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796079337;
+	c=relaxed/relaxed; t=1796079367;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JQjn5tIvK2eHA9kAFOMzJ63a25lAKOJpQCp7lv0vSgw=;
-	b=iPDd/k0ycdrJCIBK+/uU/o6yGQkkjiVnuNSsnELCKa2vcUojqyJblt8gkPdsxp7nB4OT
-	 PsBZLWNvw4KQsD4icCyKox0daz61V/0q5r6k4WH5sua5SZp3ALBiv69mcTaLsEM3f02Wt
-	 aafrbcPJA5k7oPsvKl6BxrhNluB7FEFzSW0NWN2tagWop3MCp1WbQXt2CVNabEN2polWU
-	 DGTvX5rAAVzGl5vf1SZrafWpL8aApsdLR2Sn88KtkT7yvuziv1uSqkTMrhp2kBw6PfTen
-	 OA2V2rhRSPkzOtIRoI7jA9co/XSSRqhVaCFC5xJ2ZTwl4QxDF3VGQnSh5UOluDfQt6w==
+	bh=zNJp8LEG9yQGYS6/Hh65jB2AkFFcA9P6xWQy4aGMHbQ=;
+	b=kE7h+//4STiFq9m0ILqTppgPEKt8UW7+2CMS/Zg+Oia85+zFFiSnKswPSoCOPBaAdfEJ
+	 VLsEMyo7vifbLXXPiht3mTIXsH2yLT/621y9+OMeDFd7sYbrueJ+wx5Rp27YY2xV/ap5g
+	 LyYVeLTBCte1mu3HJ2rm5KgZWf6VYv+6HwsXjey6gh/gJr6B8C3HtLjDxeKUuHJrn0955
+	 ogH1S8dVusdm/ECJFFFpx8nZutvxrJmu0WidC11LrgF44sxwZvQi2jV1/16n2zD7iXKdX
+	 34asvmjeyE2hp+EMusGkkxl2l0bobCXHDIoEITocKndlqclhtW99lbdZFMi8w/GkF2w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41B161F0089C;
-	Mon, 30 Nov 2026 22:55:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BD3341F000C1;
+	Mon, 30 Nov 2026 22:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079337;
-	bh=JQjn5tIvK2eHA9kAFOMzJ63a25lAKOJpQCp7lv0vSgw=;
+	s=k20260515; t=1796079367;
+	bh=zNJp8LEG9yQGYS6/Hh65jB2AkFFcA9P6xWQy4aGMHbQ=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZaxY4UP3ZyT8HYx+FrF/8p7Fo/ZGEHvvpX6Uw8cMnWWHFpizRB6zrDW44968NK/N+
-	 wK0SYD3WQCqP9uzTOKneBeQohcLhJzM2grso5y5yNowJL/PNfRQN1RDMcCTJNwy72S
-	 T7zSowd9Tx9kb3yLoqXHi58iC29QMae7J9yNI0lVFRcZMs4CXkASvRxIoJSXA61GGw
-	 J7XHm+tmr5HX3KrtXBBcAk1j7vxmA4NIkvqeY0CsiDQ9wvvmllVVAQVRU/TQi8CA4I
-	 T8DaiStQww5H94OVvqk5i70uer7c7/bAhwFXPvlDCARwCNxY1iCfKdKha/FjlN0jSM
-	 t9CfDt5CwerVA==
+	b=R21FzU4LRpAZvdLOeBpnT48HWMDEYDZIenINwBC6GRYRoI7tiZoTynutak+tLFvlU
+	 VfQSRMCBmcue6JMxiuliIGcf8DBRu0OECFQ2TTLJDPs6XyL2q2Du0EyAaHG0OeZac7
+	 uVEYPXH2LAr8xY88tV/HEoHwBkhVGCrIM/HLX069I8UPSd6KNnVT0mVe69qYtADYms
+	 1RNEvIMQt3Pjy+0TkL6IaVa47iJbVQqEx2CArQw0jY6A+kK7iDsp12Q6hXunB8UzKl
+	 8qrHrjECITEWWVHnskJ+A4SWP5/e398WoW2bcIFJcuhbpOzgKRQK64n/PdhALJydUx
+	 ysNOQVdTCPWYg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8ED6D4EAAD;
-	Mon, 30 Nov 2026 22:55:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4AFC74EAAB;
+	Mon, 30 Nov 2026 22:56:03 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 02:55:28 +0400
-Subject: [PATCH] dmaengine: mediatek: mtk-uart-apdma: Fix runtime PM usage
- count
+Date: Tue, 01 Dec 2026 02:56:00 +0400
+Subject: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM
+ handling in probe
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-c03-v1-1-1db0d74a538c@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXREsJVxGJag7FAOoikcXfF8
- kv+9wIIeSaBJgng6WThdYnQaQJuwmUkxX00mMyUWptaidmUy3KFWFFhrS4Ra4j15mng63tqu99
- y2Jnc/s7hvh9ChVSGawAAAA==
-X-Change-ID: 20261129-s2p-c03-aa7e4bb16aa9
-To: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- zhangqilong <zhangqilong3@huawei.com>
-Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+Message-Id: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRJgRXEQs1U8aCpoNIGndXL
+ L/kfy+CUGASaLMIgU4W3tYEnWcwzsM6kWJMBlOYSmvTKDFeYVErxNJqi1XtBgup9oEcX99T1/+
+ Wwy407u8c7vsB9v6yw2sAAAA=
+X-Change-ID: 20261129-s2p-d08-dd5b1bd68fab
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Pei Xiao <xiaopei01@kylinos.cn>, 
+ Sugar Zhang <sugar.zhang@rock-chips.com>
+Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079331; l=2187;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079362; l=4720;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=V1v0Wvg2hl412+YsoLvVLjmWRkCOa6Eb98LPX1NvGfk=;
- b=JcE0LXxVZlDQGgAWq1/pVynHmrKhAdtx14MwFkW4fknoWr1jVSWLyXLm2N8ShM8vF+aC3kUB7
- dBbvu0ZBVV8C5OYOyrYXPcjTBn0TAc6AW8G9yPB3XXc3ksYme3mxchu
+ bh=t6Vmde25eOg2ylEqhrpfXPnd9MHXMCmOxF6i1Q2VwZE=;
+ b=Xqt5j8SWA5WyjN5nOLH+a0Nn+MzhJ0Gymqkx1gHNMvMU3W14hUkMAIR+EucHEOhSyLflJ1RXv
+ D0VcOAtIDLgBJDndAl40uGY76gzkas1si/yd7GYdU9NsLJbPlbLKj/O
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -117,68 +118,131 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Commit 545b2baac89b ("dmaengine: mediatek:Fix PM usage reference leak
-of mtk_uart_apdma_alloc_chan_resources") switched
-mtk_uart_apdma_alloc_chan_resources() to pm_runtime_resume_and_get()
-and added an err_pm label. It left two problems behind.
+Probe powers the device up by calling rockchip_sai_runtime_resume()
+directly, but runtime PM is not told about it and the status stays
+suspended. The pm_runtime_put() at the end of probe then does nothing,
+so the mclk and hclk enables taken by that call are never dropped: both
+clocks stay on while the device is idle, and mclk stays on after unbind.
 
-The pm_runtime_put_noidle() on the resume error path was kept, but
-pm_runtime_resume_and_get() already drops the usage count when it
-fails, so the count is dropped twice.
+hclk is also got with devm_clk_get_enabled(), although probe drops its
+own enable with clk_disable_unprepare() once the device is registered,
+so devres disables it a second time at unbind. With CONFIG_PM the two
+bugs cancel out for hclk; without it hclk is disabled once too often.
 
-The success path falls through into err_pm, so the function drops the
-reference it has just taken. mtk_uart_apdma_free_chan_resources() then
-calls pm_runtime_put_sync() on a count that is already zero.
+Get hclk with devm_clk_get() and enable it by hand, as before the
+conversion, and disable it on the probe error paths. Resume the device
+first, mark it active and only then enable runtime PM. Use
+pm_runtime_put_sync() on the error path, so the device is suspended
+before devres disables runtime PM.
 
-Return the error directly when the resume fails, and return 0 before
-err_pm on success.
+The two fixes go together: either one alone leaves hclk unbalanced.
 
-Fixes: 545b2baac89b ("dmaengine: mediatek:Fix PM usage reference leak of mtk_uart_apdma_alloc_chan_resources")
+Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
+Fixes: 03b778d19948 ("ASOC: rockchip: Use helper function devm_clk_get_enabled()")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
+Two fixes for the clock handling in rockchip_sai_probe().
+
+1. hclk is got with devm_clk_get_enabled(), but probe also drops the
+   enable by hand once the device is registered, so devres disables the
+   clock a second time at unbind. Get it with devm_clk_get() and enable
+   it by hand, as before the conversion.
+
+2. Probe powers the device up by calling the runtime resume callback
+   directly without marking it active, so the pm_runtime_put() at the
+   end of probe does nothing and mclk and hclk are never released.
+   Resume first, mark the device active, then enable runtime PM.
+
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/dma/mediatek/mtk-uart-apdma.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ sound/soc/rockchip/rockchip_sai.c | 34 +++++++++++++++++++++++++---------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/dma/mediatek/mtk-uart-apdma.c b/drivers/dma/mediatek/mtk-uart-apdma.c
-index bf242c4c262f..d59a07ab1aae 100644
---- a/drivers/dma/mediatek/mtk-uart-apdma.c
-+++ b/drivers/dma/mediatek/mtk-uart-apdma.c
-@@ -274,10 +274,8 @@ static int mtk_uart_apdma_alloc_chan_resources(struct dma_chan *chan)
- 	int ret;
+diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
+index b625d69f76c8..866b68cc706c 100644
+--- a/sound/soc/rockchip/rockchip_sai.c
++++ b/sound/soc/rockchip/rockchip_sai.c
+@@ -1459,20 +1459,30 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(sai->mclk),
+ 				     "Failed to get mclk\n");
  
- 	ret = pm_runtime_resume_and_get(mtkd->ddev.dev);
--	if (ret < 0) {
--		pm_runtime_put_noidle(chan->device->dev);
-+	if (ret < 0)
- 		return ret;
--	}
+-	sai->hclk = devm_clk_get_enabled(&pdev->dev, "hclk");
++	sai->hclk = devm_clk_get(&pdev->dev, "hclk");
+ 	if (IS_ERR(sai->hclk))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(sai->hclk),
+ 				     "Failed to get hclk\n");
  
- 	mtk_uart_apdma_write(c, VFF_ADDR, 0);
- 	mtk_uart_apdma_write(c, VFF_THRE, 0);
-@@ -300,6 +298,8 @@ static int mtk_uart_apdma_alloc_chan_resources(struct dma_chan *chan)
- 	if (mtkd->support_ext_addr)
- 		mtk_uart_apdma_write(c, VFF_ADDR2, VFF_ADDR2_CLR_B);
- 
-+	return 0;
++	/*
++	 * hclk is only needed until runtime PM takes over below, so it is
++	 * enabled by hand and not with devm_clk_get_enabled().
++	 */
++	ret = clk_prepare_enable(sai->hclk);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Failed to enable hclk\n");
 +
- err_pm:
- 	pm_runtime_put_noidle(mtkd->ddev.dev);
+ 	regmap_read(sai->regmap, SAI_VERSION, &sai->version);
+ 
+ 	ret = rockchip_sai_init_dai(sai, res, &dai);
+-	if (ret)
+-		return dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
++	if (ret) {
++		dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
++		goto err_disable_hclk;
++	}
+ 
+ 	ret = rockchip_sai_parse_paths(sai, node);
+ 	if (ret)
+-		return ret;
++		goto err_disable_hclk;
+ 
+ 	/*
+ 	 * From here on, all register accesses need to be wrapped in
+@@ -1480,11 +1490,15 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+ 	 *
+ 	 * NB: we don't rely on _resume_and_get in case of !CONFIG_PM
+ 	 */
+-	devm_pm_runtime_enable(&pdev->dev);
+-	pm_runtime_get_noresume(&pdev->dev);
+ 	ret = rockchip_sai_runtime_resume(&pdev->dev);
+-	if (ret)
+-		return dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
++	if (ret) {
++		dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
++		goto err_disable_hclk;
++	}
++
++	pm_runtime_set_active(&pdev->dev);
++	pm_runtime_get_noresume(&pdev->dev);
++	devm_pm_runtime_enable(&pdev->dev);
+ 
+ 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
+ 	if (ret)
+@@ -1505,9 +1519,11 @@ static int rockchip_sai_probe(struct platform_device *pdev)
+ 
+ err_runtime_suspend:
+ 	if (IS_ENABLED(CONFIG_PM))
+-		pm_runtime_put(&pdev->dev);
++		pm_runtime_put_sync(&pdev->dev);
+ 	else
+ 		rockchip_sai_runtime_suspend(&pdev->dev);
++err_disable_hclk:
++	clk_disable_unprepare(sai->hclk);
+ 
  	return ret;
+ }
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-c03-aa7e4bb16aa9
+change-id: 20261129-s2p-d08-dd5b1bd68fab
 
 Best regards,
 --  
