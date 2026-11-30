@@ -2,110 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56872606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DE5606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SIrQbqBL;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cwIWBXTW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2GoYO2RM;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=cJisKegd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=; b=SIrQbqBL3fdP0QmYDmJnpPpmzJ
-	WCpTgjWMY96BEiTGTWq1krxFSh4BThxZ1tAPMT4LeOMQiyF6XwbHVtyJf5Qf4ddXmjmbfgGcW2rhx
-	s+SF+fUuCmWp7h9MONqLp1bYeW9sPFtdCetCRyyLhm8W8EKpX+0/5u3Yztxpa3sm/45tg2+pAc4hk
-	sQatdqBjwlRg2r5K0sQ97VmskDp413ljYYzjUK/GKpXSCx3PchBFkeYEfLzhohNgZNx58moBgZ03d
-	lQU8mfipaB/NsbDBomwija688a5CJzKA72PMu4cXWP1njGJfNfjYxmtzi3MYu4qC05pIK5PBT9Wh8
-	2foyNLPg==;
+	bh=tpYTWpDP6zcwowd1LbDVaML0L1UAsNMI9QHatv5W+9o=; b=2GoYO2RMUgN9RWvnm8WdYlQ1U2
+	69xKvHOdhdvkTwqEl2gT4jG21lY/YrPlpzwtz5Ch3hePFtO+L99ignjBeliUfB+i670TknG4GCdon
+	/12LOA02JXuziFKSjRfPUZrHF9FMytijveYgx3Pt9gIDsynKH2VP+OjPMmJIeeV+YbFmmFQ15Y6Vp
+	Z90Abn9qZHzLUNhUTMRCOtPNkxqWG3TrsWkXI4TJPEyacGtSTm77f3O2HfsVFTLd+O4wIJSUPLpEo
+	dLmuh0dbkYla6hq7tOzalRCycVGsscyrREms/6Wgu77apGoXdH79u6ciqSupzZ6iPm4LDyaaIGODu
+	qPY0fYpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY34l-000000050EI-2jqJ;
-	Mon, 30 Nov 2026 15:13:55 +0000
-Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	id 1xY39A-000000050qG-1R4I;
+	Mon, 30 Nov 2026 15:18:28 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY34M-00000005079-0Unt
+	id 1xY394-000000050pf-1ZYN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:13:37 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso75886885e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:13:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796051608; x=1796656408; darn=lists.infradead.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
-        b=cwIWBXTWpPmeW0W92dHl1n/XaqGf7vaEBszz+e/blW6PjWvfaaNVDsbk9VubAn4lmR
-         BBfb5rGFI6iJ1ELSEBMzvySaJHQ7cabXPnH/JADRK2gRrHhuCk7tshf+BvI+Rq+fXcWK
-         AYN1xfNzwkJbsP0HBHfmhiVIjilAUxOSiFvVOkdDpMBewkiMwlEK+pLriZ2c598+B2Qa
-         xWH3AWiN46TcGrUOeL2wu+C9wJXdwMyo+9xidwCXuyU0H3MWsqhhS+sNBHQ96WyCIACx
-         BgkgLlWZdORKRmn9Vp1LskFMTkjloj+x0ldurAJMWR+nPA8lVTEDCUEotIUXhPEDvZTM
-         g/vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051608; x=1796656408;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RgGQ1WlC9w0lPXYXip0YoZ0f3VlvRKR8qtDcJbmH1Fg=;
-        b=PvQsTqOYXMPtyFCR+vpKlSHE9ilm+vFB9X209D/XeWFoTxGcHNG/IT4gu16MK46gMd
-         5MuAlwd0HbrLZpXtZX+0ku3VSuGG3MmEHIkLKOMR5d84CoU+XtiYLpoWqwER2kRP9kgT
-         Ct/SGGLtlnJyZipZ7bKSdsOVd6Dvx+UOPukNi63qY1wGV5MUX/tF0GTivHlPOIxBjoS2
-         FGA9NgPBVAV/IpC6+gLYi0HFwEJm8lKteNmub1i50x9iBiI+uDgf40iHpjZqTtwkwqaS
-         XxaI5O2trSSfk6kE8z7xdy8Nlfl+dUKM0GQ4/ruakLD5GF8ovWCJd+/3oQ6t8BKcrCTC
-         uuFw==
-X-Forwarded-Encrypted: i=1; AL+hErEeZU8xNEcXV8DuMrXoo6XVNoPj6kpY/mMESYC993DgwkZmgSqydm2C3E3aqKhpG3CWaMLB+BpeRWVn0lkUulAG@lists.infradead.org
-X-Gm-Message-State: APuU4Z8HAEffs1kjDQ8LbPHl2WNN34rDsNjAivcAJ7diqjn+L/0k9oMi
-	amtlW79bIS68ToEDkIPOW70XQPshpkOrg6fThzIsTH0TbVQPHBQs8Xx9
-X-Gm-Gg: AZFdTZf6BEPtRibS6ky7ux5lliF8qhCGtuf0luSP9Nzy+Oq3kNRTlDAIya98FvmZduH
-	Gs9u2G9Cz9LJjomHmqJA+PS+7S8XpMafJz5rhhi30Dn6UYIZU1uJV++sQMdvx6r/W+V5TlTDJ7M
-	f87NSKDGheKjJBB1q/mG0sitQvMF03ytnfSW7iQphi9C5NXfbYmoncNsotHNp9TQaOdvQ/j3jvL
-	7CxIex1OjTSnWoN+TN63P/N8z60I9+VXzDHgb9WgRQmAvyF+uoQqau1pGBuAQkdJ1MyzhPUlJut
-	ur+niSiQ4+WKYl0/qGfoBtrzuhISbOtfkiyUNmJA0RifyGL6x5WmfomzHIQcH774+0jDqeZvA6V
-	DH86LWPQyRTghEDWnkcYJUCe/q4Miu1Cftuh0VORw0SxbuztPuyCqdAiNKr8SlGax/aI7+T59aU
-	W/esWi2cWmYbFfJ1kZ6lU292jUVX7ovD1AsLhCsKMqzZRvb+0kFzHXC6r4U+ytE0f8tZYQag1yb
-	1sTQ90Ut4FXYLAqAAu7OdJ9sI+jjwhpW2f3FXJ7M0QO/jMhK3sfWWZmfGxkUquJH0X14ZYUrnvF
-	QqIDZ1KWa0oVpcUxKDLJghv7PyMERB//CdjdpstrLor6leZBeV6KNuWd8Cd3eVY8VHaV0r4BDNl
-	9JLmkW3HIezjVRnZ2vCbyXL11QDyJ4gMHo2ijf0kFi7uxBOSAf/eOD29JxgttMwY/THBTpv45G+
-	sLA+owe+zhjdd+HD8wT/eFh0F7yUhouI3iE807QKEjgR8Fvad30JwNSrNUn/EZYzvHjLKAy6aKl
-	3EKSLcELgWBVS7P9PUTQQxumTPM7IOBpztjTnZhe/vKq1+/+/rDzw==
-X-Received: by 2002:a05:600c:46d3:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bb888097b0mr708062025e9.9.1796051607473;
-        Mon, 30 Nov 2026 07:13:27 -0800 (PST)
-Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm62344830f8f.26.2026.11.30.07.13.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:13:26 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- Maxime Ripard <mripard@kernel.org>, Daniel Golle <daniel@makrotopia.org>,
- Alastair D'Silva <alastair@d-silva.org>
-Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [RFC PATCH 00/13] drm/sun4i: Add Allwinner A733 DE3.5 and DW-HDMI 2.0
- support
-Date: Mon, 30 Nov 2026 16:13:25 +0100
-Message-ID: <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
-In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
-References: <20261130020758.3593663-1-alastair@d-silva.org>
+	Mon, 30 Nov 2026 15:18:26 +0000
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 8E1644B0;
+	Mon, 30 Nov 2026 16:15:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796051743;
+	bh=x8kqgRzVQU9imMra4KDpoApzuQqJXKgwqF6O0hwOpqs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=cJisKegdlHmCf+hmRvSV98TKkAzh6hdceTnfNyOBbS9GoMcsuq+lJtl59r+u9wOSL
+	 m0IDrreBIniA0RzoNAWep6YYeGyTIH31+O1KFLLyTnis3JDX2bTndvGyoG06r8iEz1
+	 xaN1OOS3xPzipOOfCv2zPIm0NQhDV1cnAdn7KXWs=
+Date: Tue, 1 Dec 2026 00:18:16 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 08/11] media: imx8-isi: Exclude RAW10/12/14 output
+ formats on i.MX95
+Message-ID: <20261130151816.GA70809@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-8-46de1d24efd4@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261116-isi_imx952-v5-8-46de1d24efd4@oss.nxp.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_071330_223308_51A0F9AF 
-X-CRM114-Status: GOOD (  22.47  )
+X-CRM114-CacheID: sfid-20261130_071822_859779_58CE64C3 
+X-CRM114-Status: GOOD (  33.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,141 +76,210 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dne ponedeljek, 30. november 2026 ob 03:07:45 Srednjeevropski standardni =
-=C4=8Das je Alastair D'Silva napisal(a):
-> This RFC series adds Allwinner A733 (sun60i-a733) HDMI display support:
-> - DE3.5 RCQ DMA commit helper, planes, and mixer support
-> - TCON TOP1 and TCON TV0 support with runtime PM
-> - DW-HDMI 2.0 and TOP PHY support with system-control RESCAL calibration
-> - Device tree bindings, SoC pipeline, and board HDMI enablement for
->   Xunlong OrangePi 4 Pro, Radxa Cubie A7A, and Radxa Cubie A7Z
->=20
-> I am posting this early as an RFC because Daniel Golle expressed
-> interest in collaborating on A733 display support, and we want to do
-> that work in the open. There is no rush for maintainer review while the
-> existing A733 patch queue clears.
+On Mon, Nov 16, 2026 at 11:28:26AM +0800, Guoniu Zhou wrote:
+> On i.MX95, the CSI formatter provides MSB-aligned RAW data to the ISI
+> via the Pixel Link. The RAW16 passthrough that older platforms use to
+> produce LSB-aligned output now passes through MSB-aligned data instead,
+> so it no longer produces correct V4L2-compatible output. Exclude
+> RAW10/12/14 from format enumeration on i.MX95.
 
-Stop. Just stop for a moment. This is getting ridiculous, with all the
-patches you sent in a few days. Some of them v2, with possibly no human
-reviewer saying any word. This is a good way to become ignored.
+The important part is that the hardware is not able to shift the data
+right, unlike on the i.MX952. Please explain clearly here that producing
+the V4L2 RAW 10/12/14 formats is not possible.
 
-sun4i-drm driver for DE2 and onwards needs architecture fix in order to
-clear up technical debt accumulated over the years, when we didn't know
-better.
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+> Changes in v4:
+> - New patch
+> ---
+>  .../media/platform/nxp/imx8-isi/imx8-isi-core.h    |  6 ++--
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c |  2 +-
+>  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    | 10 +++---
+>  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 38 ++++++++++++++++++----
+>  4 files changed, 42 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> index a30633a7e2e9..ba0d6df98fd4 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> @@ -320,9 +320,11 @@ mxc_isi_bus_format_by_code(u32 code, unsigned int pad);
+>  const struct mxc_isi_bus_format_info *
+>  mxc_isi_bus_format_by_index(unsigned int index, unsigned int pad);
+>  const struct mxc_isi_format_info *
+> -mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type);
+> +mxc_isi_format_by_fourcc(const struct mxc_isi_plat_data *pdata, u32 fourcc,
 
-Throwing AI task to add support for newer hardware only adds technical
-debt. It just adds new code while keeping original as-is as much as
-possible. Such approach just makes spaghetti code which is getting worse
-and worse.
+Let's pass the mxc_isi_pipe pointer to this function, to match
+mxc_isi_format_try().
 
-I actually have patches prepared, but of course, wide testing needs a lot
-of time. Every detail have to be checked, on DE2, DE3 and DE33 devices.
-It's comming close to the end. And of course, it will be splitted into 4
-series. Main fix is to program registers at the right time, avoiding all
-glitches which can be triggered in some cases. With that in, you'll see
-that RCQ support becomes just opmitization, not a requirement.
+> +			 enum mxc_isi_video_type type);
+>  const struct mxc_isi_format_info *
+> -mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
+> +mxc_isi_format_enum(const struct mxc_isi_plat_data *pdata,
 
-When this series become relevant, e.g. when all prerequisite patches are
-actually merged, my arch fix will be long posted. At that time, you will ha=
-ve to
-do just minor adjustments and new compatibles.
+Same here.
 
-Jernej
+> +		    const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
+>  const struct mxc_isi_format_info *
+>  mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix,
+>  		   enum mxc_isi_video_type type);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> index 1178947bb548..1ad0fd1af3b1 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> @@ -492,7 +492,7 @@ static int mxc_isi_m2m_enum_fmt_vid(struct file *file, void *fh,
+>  		MXC_ISI_VIDEO_M2M_OUT : MXC_ISI_VIDEO_M2M_CAP;
+>  	const struct mxc_isi_format_info *info;
+>  
+> -	info = mxc_isi_format_enum(f, type);
+> +	info = mxc_isi_format_enum(NULL, f, type);
 
->=20
-> Tested on Xunlong OrangePi 4 Pro:
-> - Cold-boot HDMI console (1920x1080)
-> - X11 modesetting driver (/dev/dri/card0)
-> - 60 Hz VSync page-flipping (modetest -v)
-> - Multi-plane hardware overlays, alpha, zpos, and 10-bit RGB (AR30)
-> - Dynamic mode switching (1920x1080, 1280x720, 1024x768)
->=20
-> Radxa Cubie A7A and Cubie A7Z HDMI enablement is schema- and
-> compile-tested only.
->=20
-> Prerequisites (not yet merged in linux-next):
->   [PATCH 0/3] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
->   https://lore.kernel.org/r/20261125124407.4098345-1-alastair@d-silva.org
->=20
->   [PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe
->   https://lore.kernel.org/r/20261127080625.1982574-1-alastair@d-silva.org
->=20
->   [PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain=
- controller
->   https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
->=20
-> Alastair D'Silva (13):
->   dt-bindings: sram: sunxi: Add A733 system-control compatible
->   dt-bindings: display: sun4i: Document A733 DE3.5 display pipeline
->   dt-bindings: display: sun4i: Document A733 TCON TOP, TCON TV, and HDMI
->   soc: sunxi: sram: Add A733 system-control RESCAL support
->   drm/sun4i: Add A733 TCON TOP1 and TCON TV0 support
->   drm/bridge: dw-hdmi: Export dw_hdmi_phy_enable_svsret()
->   drm/sun4i: Add A733 DW-HDMI 2.0 and TOP PHY support
->   drm/sun4i: Add A733 DE3.5 RCQ helper
->   drm/sun4i: Add A733 DE3.5 planes and mixer support
->   arm64: dts: allwinner: sun60i-a733: Add DE3.5 and HDMI display
->     pipeline
->   arm64: dts: allwinner: orangepi-4-pro: Enable HDMI output
->   arm64: dts: allwinner: cubie-a7a: Enable HDMI output
->   arm64: dts: allwinner: cubie-a7z: Enable HDMI output
->=20
->  .../allwinner,sun4i-a10-display-engine.yaml   |   1 +
->  .../display/allwinner,sun4i-a10-tcon.yaml     |  19 +
->  .../allwinner,sun50i-h616-de33-planes.yaml    |  13 +-
->  .../allwinner,sun8i-a83t-de2-mixer.yaml       |  46 ++-
->  .../display/allwinner,sun8i-a83t-dw-hdmi.yaml | 142 +++++---
->  .../allwinner,sun8i-a83t-hdmi-phy.yaml        | 148 +++++---
->  .../display/allwinner,sun8i-r40-tcon-top.yaml |  44 ++-
->  .../allwinner,sun4i-a10-system-control.yaml   |   1 +
->  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  26 ++
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  26 ++
->  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  32 ++
->  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 186 ++++++++++
->  drivers/gpu/drm/bridge/synopsys/dw-hdmi.c     |   3 +-
->  drivers/gpu/drm/sun4i/Makefile                |   2 +-
->  drivers/gpu/drm/sun4i/sun4i_drv.c             |  10 +-
->  drivers/gpu/drm/sun4i/sun4i_tcon.c            |  74 +++-
->  drivers/gpu/drm/sun4i/sun4i_tcon.h            |   8 +
->  drivers/gpu/drm/sun4i/sun50i_planes.c         |  98 ++++--
->  drivers/gpu/drm/sun4i/sun50i_planes.h         |   5 +
->  drivers/gpu/drm/sun4i/sun60i_de35_rcq.c       | 220 ++++++++++++
->  drivers/gpu/drm/sun4i/sun60i_de35_rcq.h       |  44 +++
->  drivers/gpu/drm/sun4i/sun8i_csc.c             |   3 +-
->  drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c         | 114 +++++-
->  drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h         |   7 +
->  drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c        | 333 ++++++++++++++++++
->  drivers/gpu/drm/sun4i/sun8i_mixer.c           | 200 +++++++++--
->  drivers/gpu/drm/sun4i/sun8i_mixer.h           |  31 +-
->  drivers/gpu/drm/sun4i/sun8i_tcon_top.c        |  61 +++-
->  drivers/gpu/drm/sun4i/sun8i_tcon_top.h        |   3 +
->  drivers/gpu/drm/sun4i/sun8i_ui_layer.c        |  12 +-
->  drivers/gpu/drm/sun4i/sun8i_vi_layer.c        |   6 +
->  drivers/gpu/drm/sun4i/sun8i_vi_layer.h        |   2 +
->  drivers/gpu/drm/sun4i/sun8i_vi_scaler.c       |   3 +-
->  drivers/soc/sunxi/sunxi_sram.c                |  18 +-
->  include/drm/bridge/dw_hdmi.h                  |   2 +
->  35 files changed, 1736 insertions(+), 207 deletions(-)
->  create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.c
->  create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.h
->=20
->=20
-> base-commit: 3ce19e522a53b81f208b340b30534515f7f12b9c
-> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
-> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
-> prerequisite-patch-id: 4a4aed175e3d69b1962a9225cd0eb47cdad600fc
-> prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
->=20
+I'd rather not allow passing NULL to mxc_isi_format_enum() (and down to
+mxc_isi_format_is_raw_unsupported()), as that's fragile. You can access
+the pipe pointer here from struct file.
 
+If the goal is to not disallow raw formats in M2M mode on i.MX95, using
+NULL as a magic value is even worse. The code should be explicit.
 
+>  	if (!info)
+>  		return -EINVAL;
+>  
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index 35438abf3172..b83a25a58ebe 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -425,11 +425,11 @@
+>  #define CHNL_IN_BUF_XTND_ADDR					0x00b8
+>  
+>  /*
+> - * The ISI shifts the 10-bit and 12-bit RAW formats left by 6 and 4 bits when
+> - * using CHNL_IMG_CTRL_FORMAT_RAW10 or CHNL_IMG_CTRL_FORMAT_RAW12 respectively,
+> - * to align the bits to the left and pad with zeros in the LSBs. The
+> - * corresponding V4L2 formats are however right-aligned, so
+> - * CHNL_IMG_CTRL_FORMAT_RAW16 must be used to avoid the left shift.
+> + * The ISI shifts the 10/12/14-bit RAW formats left to MSB-align the output.
+> + * On platforms where the Pixel Link provides LSB-aligned data, the RAW16
+> + * passthrough must be used instead to preserve LSB alignment. On platforms
+> + * where the Pixel Link provides MSB-aligned data (i.MX95), these formats
+> + * cannot produce correct V4L2-compatible output and must be excluded.
+>   */
+>  static inline bool isi_out_raw_shifted(u32 format)
+>  {
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index ca8fe8782af8..708aa4c775c7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -458,14 +458,32 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
+>  	}
+>  };
+>  
+> +/*
+> + * On i.MX95, the Pixel Link provides MSB-aligned RAW data, so neither the
+> + * RAW16 passthrough nor the native RAW10/12/14 output formats can produce
+> + * correct V4L2-compatible LSB-aligned output. Exclude these formats.
+> + */
+> +static bool
+> +mxc_isi_format_is_raw_unsupported(const struct mxc_isi_plat_data *pdata,
+> +				  const struct mxc_isi_format_info *fmt)
 
+As explained in the review of a previous patch, the function naming
+makes the code harder to understand.
 
+> +{
+> +	return pdata && pdata->model == MXC_ISI_IMX95 &&
+> +	       isi_out_raw_shifted(fmt->isi_out_format);
+> +}
+> +
+>  const struct mxc_isi_format_info *
+> -mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
+> +mxc_isi_format_by_fourcc(const struct mxc_isi_plat_data *pdata, u32 fourcc,
+> +			 enum mxc_isi_video_type type)
+>  {
+>  	unsigned int i;
+>  
+>  	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
+>  		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
+>  
+> +		/* Skip formats unsupported by the platform. */
+> +		if (mxc_isi_format_is_raw_unsupported(pdata, fmt))
+> +			continue;
+> +
+>  		if (fmt->fourcc == fourcc && fmt->type & type)
+>  			return fmt;
+>  	}
+> @@ -474,7 +492,8 @@ mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
+>  }
+>  
+>  const struct mxc_isi_format_info *
+> -mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
+> +mxc_isi_format_enum(const struct mxc_isi_plat_data *pdata,
+> +		    const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
+>  {
+>  	unsigned int index = f->index;
+>  	unsigned int i;
+> @@ -482,6 +501,10 @@ mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
+>  	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
+>  		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
+>  
+> +		/* Skip formats unsupported by the platform. */
+> +		if (mxc_isi_format_is_raw_unsupported(pdata, fmt))
+> +			continue;
+> +
+>  		if (f->mbus_code && fmt->mbus_code != f->mbus_code)
+>  			continue;
+>  
+> @@ -509,7 +532,7 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
+>  		  ? MXC_ISI_MAX_WIDTH_UNCHAINED
+>  		  : MXC_ISI_MAX_WIDTH_CHAINED;
+>  
+> -	fmt = mxc_isi_format_by_fourcc(pix->pixelformat, type);
+> +	fmt = mxc_isi_format_by_fourcc(pipe->isi->pdata, pix->pixelformat, type);
+>  	if (!fmt)
+>  		fmt = &mxc_isi_formats[0];
+>  
+> @@ -803,7 +826,8 @@ static int mxc_isi_video_validate_format(struct mxc_isi_video *video)
+>  
+>  	state = v4l2_subdev_lock_and_get_active_state(sd);
+>  
+> -	info = mxc_isi_format_by_fourcc(video->pix.pixelformat,
+> +	info = mxc_isi_format_by_fourcc(video->pipe->isi->pdata,
+> +					video->pix.pixelformat,
+>  					MXC_ISI_VIDEO_CAP);
+>  	format = v4l2_subdev_state_get_format(state, MXC_ISI_PIPE_PAD_SOURCE);
+>  
+> @@ -1222,9 +1246,10 @@ static int mxc_isi_video_querycap(struct file *file, void *priv,
+>  static int mxc_isi_video_enum_fmt(struct file *file, void *priv,
+>  				  struct v4l2_fmtdesc *f)
+>  {
+> +	struct mxc_isi_video *video = video_drvdata(file);
+>  	const struct mxc_isi_format_info *fmt;
+>  
+> -	fmt = mxc_isi_format_enum(f, MXC_ISI_VIDEO_CAP);
+> +	fmt = mxc_isi_format_enum(video->pipe->isi->pdata, f, MXC_ISI_VIDEO_CAP);
+>  	if (!fmt)
+>  		return -EINVAL;
+>  
+> @@ -1281,7 +1306,8 @@ static int mxc_isi_video_enum_framesizes(struct file *file, void *priv,
+>  	if (fsize->index)
+>  		return -EINVAL;
+>  
+> -	info = mxc_isi_format_by_fourcc(fsize->pixel_format, MXC_ISI_VIDEO_CAP);
+> +	info = mxc_isi_format_by_fourcc(video->pipe->isi->pdata,
+> +					fsize->pixel_format, MXC_ISI_VIDEO_CAP);
+>  	if (!info)
+>  		return -EINVAL;
+>  
+
+-- 
+Regards,
+
+Laurent Pinchart
 
