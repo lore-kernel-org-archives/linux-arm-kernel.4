@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B1E606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6397C606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BdzJCf5p;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=j3GUODud
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nUVZEqcc;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lCyy0fBH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dX2EPE5t2XA23rlH/PUH2KMv6E1TBuLlbKkbPtiPsME=; b=BdzJCf5phXcpQY
-	ry8I2irc34tR+oDMVXi1DGPtpDzc2KHorbv2jQeuhyuQ6DCy68rmXs3Ed71hfUsebldicB5agrugG
-	gzi2+v/7Srh0+dGhrRIC3kIfI/DPjfJXFzyeKi10TmUi6TSbmkdTwCaaA8ySbW55NV7FlOul/MrqW
-	YQzzNjm+G31xdMRJskLPhziuGqHf71ar0yazUY9I9wwX3rSlL4KRIPO8kOgRwaK7a29NLF7X/Uxqk
-	TTU6Gn1LgyJ+k+CkXS0KQtSnJODqgwEh6e1a84XrA685TJskmCihw43fTqItAJZIuyKmvtHKEyBO6
-	1vZzT+F4DlZCeGYnCqww==;
+	List-Owner; bh=MuUBtPEIsuQGHKQIGqWVoHTGwGT2+PwAuQx3qI2vsgI=; b=nUVZEqccOEML62
+	Z6RNqZeQHSdZv92qLbRmV4cmFXd4GKK7fHzBYDoYAtqlwj0Q6YCHeqdlh8PGIIAnPpZozObl4F2VK
+	9UMASDxKJ/D2wkGS57T3iXwA83ysFBt251Eq8yj8yyZXsPbYknRkNPJtyIoS11OoZuRIL9zNCLJQS
+	n0o8LgVoo3lA0umSwKcef3wCWiB02JUuY3mhmAgaZur4niAMvTRgCVgd+HNZ8oNPopSGqu6DZV4LY
+	fcQNL9gSISuArpTp1K9zXoiQ7jI8MbONfOQh7ecH/Ew6M+3dAEKDbdQlIj7iv7GLv2vWBAvDRMx/k
+	QSVpmfLbBuFbJTx/y1ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3jQ-00000005643-1qK3;
+	id 1xY3jQ-0000000563h-0tB1;
 	Mon, 30 Nov 2026 15:55:56 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3jJ-0000000561o-2XK9
+	id 1xY3jG-00000005606-0XaO
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:55:52 +0000
+	Mon, 30 Nov 2026 15:55:47 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0493F16F2;
-	Mon, 30 Nov 2026 07:55:46 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3EA911655;
+	Mon, 30 Nov 2026 07:55:42 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4A2C03F86F;
-	Mon, 30 Nov 2026 07:55:47 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 907263F86F;
+	Mon, 30 Nov 2026 07:55:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054148; bh=iu5CA662g1km/Au09v0ce59zBlrnvDg253xT6AhvXu8=;
+	t=1796054145; bh=Nud9BG5nI2qq45ZWzPkhafVAZsMp1Mr2VT0zY1MybCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=j3GUODudaojv5OHLy2UBhBdraSLoMmX8MXFyS6NobNGjM377JZIcpyP3UiCr73Rzp
-	 xFU++6guOwq/iJaY+69mtj+31G22zitlQTLYJfExqa6qjrQeknSAL0dv1tMOiZFOzc
-	 h/tEQMyXTqu2fuAwwtnw82ZXdB3WkGX7yVUvZl/U=
+	b=lCyy0fBHryf6Lzq43nWIPC3VCzt4ZgI8J6v/7t4XhuDk70X7JxCrYj3mn9gX4a+6W
+	 IlTIu1P2EsAUXUJwbq2pCnhCeaf3QWWZaI/RM00X6IMdxOyFGvAJpYvFKcU6U/6v17
+	 eqFOQYpCTX3dgZLvZYR0fRaTpvplUmM4oza82Lj4=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 04/44] arm64: smp: Abstract SGI and LPI operations
-Date: Mon, 30 Nov 2026 15:54:26 +0000
-Message-Id: <20261130155506.118408-5-vladimir.murzin@arm.com>
+Subject: [PATCH v3 02/44] arm64: acpi: Drop redundant IRQ state check from apei_claim_sea()
+Date: Mon, 30 Nov 2026 15:54:24 +0000
+Message-Id: <20261130155506.118408-3-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075551_100097_3F8EB308 
-X-CRM114-Status: GOOD (  15.18  )
+X-CRM114-CacheID: sfid-20261130_075546_243310_29B7B143 
+X-CRM114-Status: GOOD (  18.32  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,239 +82,146 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGI and LPI backed IPIs require different setup, enable, disable and
-send operations. These differences are currently handled by repeatedly
-checking percpu_ipi_descs. As the implementation specific logic grows,
-these checks make the common IPI code increasingly difficult to
-follow.
+Currently, apei_claim_sea() can be invoked from two places: KVM and
+the arch fault handling code.
 
-Introduce an operations structure for each implementation to
-encapsulate the specific of SGI and LPI handling, leaving the common
-IPI paths generic.
+The former always calls apei_claim_sea() with IRQs enabled:
+
+| /*
+|  * Give APEI the opportunity to claim the abort before handling it
+|  * within KVM. apei_claim_sea() expects to be called with IRQs enabled.
+|  */
+| lockdep_assert_irqs_enabled();
+| if (apei_claim_sea(NULL) == 0)
+|	return 1;
+
+Since KVM does not pass regs, apei_claim_sea() relies on the live
+interrupt state:
+
+| return_to_irqs_enabled = !irqs_disabled_flags(arch_local_save_flags());
+
+which always evaluates to true.
+
+The latter guards the call with a user_mode() check:
+
+| if (user_mode(regs) && apei_claim_sea(regs) == 0) {
+|	...
+| }
+
+In this case, regs_irqs_disabled(regs) cannot be true.
+
+Thus, return_to_irqs_enabled is always true for both callers.
+
+Drop the redundant check and simplify the code.
 
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/kernel/smp.c | 136 ++++++++++++++++++++++++++--------------
- 1 file changed, 89 insertions(+), 47 deletions(-)
+ arch/arm64/include/asm/acpi.h |  4 ++--
+ arch/arm64/kernel/acpi.c      | 28 ++++++++--------------------
+ arch/arm64/kvm/mmu.c          |  2 +-
+ arch/arm64/mm/fault.c         |  2 +-
+ 4 files changed, 12 insertions(+), 24 deletions(-)
 
-diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
-index 014b163ce658..ef3bf69c292e 100644
---- a/arch/arm64/kernel/smp.c
-+++ b/arch/arm64/kernel/smp.c
-@@ -77,11 +77,18 @@ static DEFINE_PER_CPU_READ_MOSTLY(struct ipi_descs, pcpu_ipi_desc);
+diff --git a/arch/arm64/include/asm/acpi.h b/arch/arm64/include/asm/acpi.h
+index 8a54ca6ba602..2ca5221bdd52 100644
+--- a/arch/arm64/include/asm/acpi.h
++++ b/arch/arm64/include/asm/acpi.h
+@@ -118,10 +118,10 @@ int get_cpu_for_acpi_id(u32 uid);
  
- #define get_ipi_desc(__cpu, __ipi) (per_cpu_ptr(&pcpu_ipi_desc, __cpu)->descs[__ipi])
+ static inline void arch_fix_phys_package_id(int num, u32 slot) { }
+ void __init acpi_init_cpus(void);
+-int apei_claim_sea(struct pt_regs *regs);
++int apei_claim_sea(void);
+ #else
+ static inline void acpi_init_cpus(void) { }
+-static inline int apei_claim_sea(struct pt_regs *regs) { return -ENOENT; }
++static inline int apei_claim_sea(void) { return -ENOENT; }
+ #endif /* CONFIG_ACPI */
  
--static bool percpu_ipi_descs __ro_after_init;
-+struct ipi_irq_ops {
-+	void (*setup)(int ipi, int ncpus);
-+	void (*disable)(int cpu, int ipi);
-+	void (*enable)(int cpu, int ipi);
-+	void (*send)(const cpumask_t *mask, unsigned int nr);
-+};
-+
-+static const struct ipi_irq_ops *ipi_ops __ro_after_init;
- 
- static bool crash_stop;
- 
--static void ipi_setup(int cpu);
-+static void ipi_enable(int cpu);
- 
- #ifdef CONFIG_HOTPLUG_CPU
- static void ipi_teardown(int cpu);
-@@ -244,7 +251,7 @@ asmlinkage notrace void secondary_start_kernel(void)
- 	notify_cpu_starting(cpu);
- 	trace_hardirqs_off_finish();
- 
--	ipi_setup(cpu);
-+	ipi_enable(cpu);
- 
- 	numa_add_cpu(cpu);
- 
-@@ -937,13 +944,7 @@ void __noreturn panic_smp_self_stop(void)
- 
- static void arm64_send_ipi(const cpumask_t *mask, unsigned int nr)
+ #ifdef CONFIG_ARM64_ACPI_PARKING_PROTOCOL
+diff --git a/arch/arm64/kernel/acpi.c b/arch/arm64/kernel/acpi.c
+index 681aa2bbc399..2f36f2aafb7b 100644
+--- a/arch/arm64/kernel/acpi.c
++++ b/arch/arm64/kernel/acpi.c
+@@ -384,24 +384,18 @@ void __iomem *acpi_os_ioremap(acpi_physical_address phys, acpi_size size)
+  * Claim Synchronous External Aborts as a firmware first notification.
+  *
+  * Used by KVM and the arch do_sea handler.
+- * @regs may be NULL when called from process context.
+  */
+-int apei_claim_sea(struct pt_regs *regs)
++int apei_claim_sea(void)
  {
--	unsigned int cpu;
+ 	int err = -ENOENT;
+-	bool return_to_irqs_enabled;
+ 	unsigned long current_flags;
+ 
+ 	if (!IS_ENABLED(CONFIG_ACPI_APEI_GHES))
+ 		return err;
+ 
+-	current_flags = local_daif_save_flags();
 -
--	if (!percpu_ipi_descs)
--		__ipi_send_mask(get_ipi_desc(0, nr), mask);
--	else
--		for_each_cpu(cpu, mask)
--			__ipi_send_single(get_ipi_desc(cpu, nr), cpu);
-+	ipi_ops->send(mask, nr);
- }
+-	/* current_flags isn't useful here as daif doesn't tell us about pNMI */
+-	return_to_irqs_enabled = !irqs_disabled_flags(arch_local_save_flags());
++	lockdep_assert_irqs_enabled();
  
- static void arm64_backtrace_ipi(cpumask_t *mask)
-@@ -1074,54 +1075,37 @@ static bool ipi_should_be_nmi(enum ipi_msg_type ipi)
- 	}
- }
+-	if (regs)
+-		return_to_irqs_enabled = !regs_irqs_disabled(regs);
++	current_flags = local_daif_save_flags();
  
--static void ipi_setup(int cpu)
-+static void ipi_enable(int cpu)
- {
--	int i;
-+	int ipi;
+ 	/*
+ 	 * SEA can interrupt SError, mask it and describe this as an NMI so
+@@ -413,19 +407,13 @@ int apei_claim_sea(struct pt_regs *regs)
+ 	nmi_exit();
  
- 	if (WARN_ON_ONCE(!ipi_irq_base))
- 		return;
- 
--	for (i = 0; i < nr_ipi; i++) {
--		if (!percpu_ipi_descs) {
--			if (ipi_should_be_nmi(i)) {
--				prepare_percpu_nmi(ipi_irq_base + i);
--				enable_percpu_nmi(ipi_irq_base + i, 0);
--			} else {
--				enable_percpu_irq(ipi_irq_base + i, 0);
--			}
+ 	/*
+-	 * APEI NMI-like notifications are deferred to irq_work. Unless
+-	 * we interrupted irqs-masked code, we can do that now.
++	 * APEI NMI-like notifications are deferred to irq_work.
+ 	 */
+ 	if (!err) {
+-		if (return_to_irqs_enabled) {
+-			local_daif_restore(DAIF_PROCCTX_NOIRQ);
+-			__irq_enter();
+-			irq_work_run();
+-			__irq_exit();
 -		} else {
--			enable_irq(irq_desc_get_irq(get_ipi_desc(cpu, i)));
+-			pr_warn_ratelimited("APEI work queued but not completed\n");
+-			err = -EINPROGRESS;
 -		}
--	}
-+	for (ipi = 0; ipi < nr_ipi; ipi++)
-+		ipi_ops->enable(cpu, ipi);
- }
- 
- #ifdef CONFIG_HOTPLUG_CPU
- static void ipi_teardown(int cpu)
- {
--	int i;
-+	int ipi;
- 
- 	if (WARN_ON_ONCE(!ipi_irq_base))
- 		return;
- 
--	for (i = 0; i < nr_ipi; i++) {
--		if (!percpu_ipi_descs) {
--			if (ipi_should_be_nmi(i)) {
--				disable_percpu_nmi(ipi_irq_base + i);
--				teardown_percpu_nmi(ipi_irq_base + i);
--			} else {
--				disable_percpu_irq(ipi_irq_base + i);
--			}
--		} else {
--			disable_irq_nosync(irq_desc_get_irq(get_ipi_desc(cpu, i)));
--		}
--	}
-+	for (ipi = 0; ipi < nr_ipi; ipi++)
-+		ipi_ops->disable(cpu, ipi);
- }
- #endif
- 
--static void ipi_setup_sgi(int ipi)
-+static void ipi_sgi_setup(int ipi, int ncpus)
- {
- 	int err, irq, cpu;
- 
-+	if (WARN_ON_ONCE(ncpus))
-+		return;
-+
- 	irq = ipi_irq_base + ipi;
- 
- 	if (ipi_should_be_nmi(ipi)) {
-@@ -1138,7 +1122,53 @@ static void ipi_setup_sgi(int ipi)
- 	irq_set_status_flags(irq, IRQ_HIDDEN);
- }
- 
--static void ipi_setup_lpi(int ipi, int ncpus)
-+static void ipi_sgi_enable(int cpu, int ipi)
-+{
-+	int irq = ipi_irq_base + ipi;
-+
-+	if (ipi_should_be_nmi(ipi)) {
-+		prepare_percpu_nmi(irq);
-+		enable_percpu_nmi(irq, 0);
-+	} else {
-+		enable_percpu_irq(irq, 0);
-+	}
-+}
-+
-+static void ipi_sgi_disable(int cpu, int ipi)
-+{
-+	int irq = ipi_irq_base + ipi;
-+
-+	if (ipi_should_be_nmi(ipi)) {
-+		disable_percpu_nmi(irq);
-+		teardown_percpu_nmi(irq);
-+	} else {
-+		disable_percpu_irq(irq);
-+	}
-+}
-+
-+static void ipi_sgi_send(const cpumask_t *mask, unsigned int nr)
-+{
-+	__ipi_send_mask(get_ipi_desc(0, nr), mask);
-+}
-+
-+static const struct ipi_irq_ops ipi_sgi_ops = {
-+	.setup = ipi_sgi_setup,
-+	.disable = ipi_sgi_disable,
-+	.enable = ipi_sgi_enable,
-+	.send = ipi_sgi_send,
-+};
-+
-+static void ipi_lpi_enable(int cpu, int ipi)
-+{
-+	enable_irq(irq_desc_get_irq(get_ipi_desc(cpu, ipi)));
-+}
-+
-+static void ipi_lpi_disable(int cpu, int ipi)
-+{
-+	disable_irq_nosync(irq_desc_get_irq(get_ipi_desc(cpu, ipi)));
-+}
-+
-+static void ipi_lpi_setup(int ipi, int ncpus)
- {
- 	for (int cpu = 0; cpu < ncpus; cpu++) {
- 		int err, irq;
-@@ -1158,6 +1188,21 @@ static void ipi_setup_lpi(int ipi, int ncpus)
++		local_daif_restore(DAIF_PROCCTX_NOIRQ);
++		__irq_enter();
++		irq_work_run();
++		__irq_exit();
  	}
- }
  
-+static void ipi_lpi_send(const cpumask_t *mask, unsigned int nr)
-+{
-+	int cpu;
-+
-+	for_each_cpu(cpu, mask)
-+		__ipi_send_single(get_ipi_desc(cpu, nr), cpu);
-+}
-+
-+static const struct ipi_irq_ops ipi_lpi_ops = {
-+	.setup = ipi_lpi_setup,
-+	.disable = ipi_lpi_disable,
-+	.enable = ipi_lpi_enable,
-+	.send = ipi_lpi_send,
-+};
-+
- void __init set_smp_ipi_range_percpu(int ipi_base, int n, int ncpus)
- {
- 	int i;
-@@ -1165,18 +1210,15 @@ void __init set_smp_ipi_range_percpu(int ipi_base, int n, int ncpus)
- 	WARN_ON(n < MAX_IPI);
- 	nr_ipi = min(n, MAX_IPI);
+ 	local_daif_restore(current_flags);
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 86aa0b6fa8b5..e53d99c3bc4b 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -2364,7 +2364,7 @@ int kvm_handle_guest_sea(struct kvm_vcpu *vcpu)
+ 	 * within KVM. apei_claim_sea() expects to be called with IRQs enabled.
+ 	 */
+ 	lockdep_assert_irqs_enabled();
+-	if (apei_claim_sea(NULL) == 0)
++	if (apei_claim_sea() == 0)
+ 		return 1;
  
--	percpu_ipi_descs = !!ncpus;
- 	ipi_irq_base = ipi_base;
+ 	if (host_owns_sea(vcpu, esr) ||
+diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
+index b22736853fcd..6438532b6909 100644
+--- a/arch/arm64/mm/fault.c
++++ b/arch/arm64/mm/fault.c
+@@ -881,7 +881,7 @@ static int do_sea(unsigned long far, unsigned long esr, struct pt_regs *regs)
  
--	for (i = 0; i < nr_ipi; i++) {
--		if (!percpu_ipi_descs)
--			ipi_setup_sgi(i);
--		else
--			ipi_setup_lpi(i, ncpus);
--	}
-+	ipi_ops = ncpus ? &ipi_lpi_ops : &ipi_sgi_ops;
-+
-+	for (i = 0; i < nr_ipi; i++)
-+		ipi_ops->setup(i, ncpus);
+ 	inf = esr_to_fault_info(esr);
  
- 	/* Setup the boot CPU immediately */
--	ipi_setup(smp_processor_id());
-+	ipi_enable(smp_processor_id());
- }
- 
- void arch_smp_send_reschedule(int cpu)
+-	if (user_mode(regs) && apei_claim_sea(regs) == 0) {
++	if (user_mode(regs) && apei_claim_sea() == 0) {
+ 		/*
+ 		 * APEI claimed this as a firmware-first notification.
+ 		 * Some processing deferred to task_work before ret_to_user().
 -- 
 2.34.1
 
