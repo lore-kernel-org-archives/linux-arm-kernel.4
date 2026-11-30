@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54A8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 23:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26010606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 23:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uCCsUnPx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WadacLIn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jk9rjj8x;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9LJiQHe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pKV8WXb0qjnWoBDHn+cQjl//uOwfucbOLsU6Ms1mxV4=; b=uCCsUnPxSuCYq3daJBwciVVFiB
-	TTrLKu4fnToc0TGbTHMOKmderJq0Og8N7ILlm+CRdcYMXdv9A3LrsW2DNfGLgjW7JQup/9bs8aFRz
-	/0AeaMhDWIYjQHvlU+4hQYBepIBy8clsF5Z7x+Hct1WIS9S7nijg6GKx3bZ6enW7pRdk4/9X0DCrU
-	GM9sxPkm0LssZw97BYwszCthj4PClIqZjW5Y288Mjyd/3GlCvWH7LN50mQxLJZyQwY6gUnEqjKT4j
-	LklcrXHWkHhM2ROPvdIzI6KZpunTBTOncubkC78nZONX4Sccwgll9evm6SpgNSa8qkqyFPcTeAjYE
-	ablvWzNw==;
+	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=; b=jk9rjj8x+1J6/i+McIAYjRPBJ2
+	goXFIzL+wepbj2bEHim3ZO6fs52HmIBZ34HSaLERU0qYvBjyD02ATaGWRsiQgfi7DH8EXJB1GNI2l
+	HiuFA1djg6aLHBf+WyrOLk/Qce3O0t14zLtWZq5fiRsPBhS5AnuUAvr33d3NHkZF1lJDfDP6l8V7x
+	+ZdcI2z92gVQU4c+qGTtPX2zueudw5B0sV0YIO6ueoeHa5p0AkguJxyTLLGjKSXHuRKhTgGItX6jP
+	RxSzswDgEWqLofP+0ObsQqnBOoCsmKxJEgfLrTVVELAhwPp8N72PauzNfkRKn/a9MmCuOx3QIU0P7
+	Dvv/Ln6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYB7O-000000064g8-20nK;
-	Mon, 30 Nov 2026 23:49:10 +0000
+	id 1xYB7x-000000064r7-11EH;
+	Mon, 30 Nov 2026 23:49:45 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYB6C-00000006455-1X2H;
-	Mon, 30 Nov 2026 23:47:56 +0000
+	id 1xYB6K-00000006493-1BIX;
+	Mon, 30 Nov 2026 23:48:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 21ECA4418F;
-	Mon, 30 Nov 2026 23:47:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 405DC1F00933;
-	Mon, 30 Nov 2026 23:47:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B41E430AA;
+	Mon, 30 Nov 2026 23:48:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7D51F000C1;
+	Mon, 30 Nov 2026 23:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082476;
-	bh=pKV8WXb0qjnWoBDHn+cQjl//uOwfucbOLsU6Ms1mxV4=;
+	s=k20260515; t=1796082483;
+	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WadacLInfcnT613db47eeD7FPQqXBsKjNeGEC66h6/0FVBpi9Q1wpaA0jNwVZE4Ol
-	 q96kuG4TfwJFmDgHf7BeWAZv3wFCb4ijancZnpAsH4CEUWJvbWmvtAtMmn7YWnn/KL
-	 38u5OaFoxoLUqH89oadI17KlqXomOGZQAUDE3g9NP2ylSkLT7ytlpr0AkCPd1v1NvS
-	 JDUaCyFTaP1Q+RsEnAt00MQggnVVWsafvS4oWAn9DNOjPbZT071/rTyBbwp600U4Ll
-	 jyCmH+DfKS5Oa+UP0cnPTnu7qVsEe+RQB+v5VnPesqew6m1wnaRuZ3BqdBFU8M8rUR
-	 20HSfqEozAt4A==
-Subject: Re: [PATCH net-next v23 12/15] net: phylink: add .pcs_link_down PCS OP
+	b=f9LJiQHezgBO50aCcfFMZdFfNgqmv/jpVvfrSC8I96ZEwY75+ELtzu8pVou4FfE3F
+	 j0lsRhe07fFL6Wg0FvV7lwgUhztHG7/iXgAMWpnL3vhpfpiHN5fBGEDLoX7QvjayDX
+	 887q15AQcLiTAhrg5np4OcbBDsERLP6PXSugUEk6Wi7CcC8fB4sF+QlF66pOyalxJc
+	 7WyrxPZNjKt7yleZy+4iglG8CXbtlr/bdNRGak5G8fE9YP2v+Mx+Ps9kFIEVwp7kUw
+	 g8kz9YN0HJl9NivzhR7axCCkR5rvOSJvZutr3ZIOLkth5c5doAU0FBslJDj1Oi1XVt
+	 jwaGRtEYbP7pA==
+Subject: Re: [PATCH net-next v23 15/15] net: airoha: add phylink support
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -57,11 +57,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:47:53 +0000
-Message-ID: <179608247377.3146.11725760694388618130@kernel.org>
-In-Reply-To: <20261129230558.612526-13-ansuelsmth@gmail.com>
-References: <20261129230558.612526-13-ansuelsmth@gmail.com>
-X-sashiko-severity: Low
+Date: Mon, 30 Nov 2026 23:48:01 +0000
+Message-ID: <179608248143.3146.12006385619749340136@kernel.org>
+In-Reply-To: <20261129230558.612526-16-ansuelsmth@gmail.com>
+References: <20261129230558.612526-16-ansuelsmth@gmail.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -79,119 +79,249 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-- [Low] The comment in rtl8365mb_phylink_mac_link_down()
-  (drivers/net/dsa/realtek/rtl8365mb_main.c, lines 1839-1843) is now…
-- [Low] The new pcs_link_down() kernel-doc
-  (include/linux/phylink.h:698-706) copies the mac_link_down() contract…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] This patch turns three device-tree properties into hard
+  requirements without updating the DT binding or saying so in the…
+- [Medium] The hardware flow-control state does not follow the pause
+  result that phylink negotiates and reports.
+- [Medium] For GDM2/3/4, airoha_setup_phylink() sets mac_capabilities to
+  include MAC_10 | MAC_100 | MAC_1000.
+- [Low] The commit message does not fully describe what the patch does.
 
 --
 
-net: phylink: add .pcs_link_down PCS OP
+net: airoha: add phylink support
 
-This commit adds an optional .pcs_link_down operation to struct
-phylink_pcs_ops. phylink_link_down() calls it right after
-.mac_link_down, so a PCS driver can tear down the link between the MAC
-and the PCS.
+This adds phylink support to every GDM port of the airoha ethernet
+driver. GDM1 uses the internal interface. GDM2/3/4 look up PCS instances
+through pcs-handle. Phylink is connected and started in ndo_open, stopped
+in ndo_stop, GDM4 MBI fragment sizes are programmed on link up, and
+get/set_link_ksettings now go through phylink.
 
-> diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-> index 3471ba8d5ba6f..b57a7de058b8f 100644
-> --- a/drivers/net/phy/phylink.c
-> +++ b/drivers/net/phy/phylink.c
+> Add phylink support for each GDM port. For GDM1 add the internal interface
+> mode as the only supported mode. For GDM2/3/4 add the required
+> configuration of the PCS to make the external PHY or attached SFP cage
+> work.
+
+[Severity: Low]
+This isn't a bug, but is this description accurate for this patch?
+
+The MAC driver change does not touch any PCS registers. It only fills
+pcs_interfaces, num_possible_pcs and fill_available_pcs in phylink_config
+so PCS instances can be looked up through pcs-handle. The PCS programming
+itself is in the separate "net: pcs: airoha: add PCS driver for Airoha
+AN7581 SoC" commit.
+
+The message also leaves out the one MAC-side hardware change. On link up,
+GDM4 now writes speed-dependent TX/RX fragment sizes into the SGMII0 or
+SGMII1 field of the new REG_FE_GDM4_TMBI_FRAG and REG_FE_GDM4_RMBI_FRAG
+registers, protected by a new per-port link_lock mutex.
+
+The "Nothing to do in MAC, everything is handled in PCS" comments on
+airoha_mac_config() and airoha_mac_link_down() are also misleading,
+because airoha_mac_link_up() does program FE state for GDM4.
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
+> index 044ad0302ef35..e41dfad58b258 100644
+> --- a/drivers/net/ethernet/airoha/airoha_eth.c
+> +++ b/drivers/net/ethernet/airoha/airoha_eth.c
 
 [ ... ]
 
-> @@ -1889,6 +1895,9 @@ static void phylink_link_down(struct phylink *pl)
->  
->  	pl->mac_ops->mac_link_down(pl->config, pl->act_link_an_mode,
->  				   pl->cur_interface);
-> +
-> +	phylink_pcs_link_down(pl->pcs);
-> +
->  	phylink_info(pl, "Link is Down\n");
+> @@ -3752,6 +3790,155 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
+>  	return false;
 >  }
+>  
+> +/* Nothing to do in MAC, everything is handled in PCS */
+> +static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
+> +			      const struct phylink_link_state *state)
+> +{
+> +}
+> +
+> +static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
+> +			       unsigned int mode, phy_interface_t interface,
+> +			       int speed, int duplex, bool tx_pause, bool rx_pause)
+> +{
+> +	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
+> +						  phylink_config);
+> +	struct airoha_gdm_port *port = dev->port;
+> +	struct airoha_eth *eth = dev->eth;
+> +	u32 frag_size_tx, frag_size_rx;
+> +
+> +	/* TX/RX frag is configured only for GDM4 */
+> +	if (port->id != AIROHA_GDM4_IDX)
+> +		return;
 
-[Severity: Low]
-With this hook added, the comment in rtl8365mb_phylink_mac_link_down()
-in drivers/net/dsa/realtek/rtl8365mb_main.c is no longer accurate:
+[Severity: Medium]
+Should tx_pause and rx_pause be applied to the hardware somewhere?
 
-	/* phylink has no pcs_link_down callback, so on the SerDes path only the
-	 * MAC external interface force is reset here. Clearing the MAC force is
-	 * enough to bring the link down; the SerDes keeps presenting its last
-	 * forced state until the next pcs_link_up() reprograms it.
-	 */
+airoha_setup_phylink() advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE on every
+GDM port. Phylink will negotiate pause and pass the result here, but
+airoha_mac_link_up() never uses it, and airoha_mac_config() and
+airoha_mac_link_down() are empty. GDM_INGRESS_FC_EN_MASK in
+REG_GDM_INGRESS_CFG is never written by the driver either.
 
-rtl8365mb_pcs_ops does not set .pcs_link_down, so runtime behaviour does
-not change. The comment still says phylink lacks this callback, and it
-uses that to explain the stale SerDes state. The comment is unchanged at
-the end of the series.
+The only flow-control programming is in the PCS driver:
 
-Should this comment be updated in this series? Another option would be
-to move the SerDes teardown into a .pcs_link_down implementation.
+drivers/net/pcs/airoha/pcs-airoha-common.c:airoha_pcs_config() {
+    ...
+	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
+			   AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN,
+			   permit_pause_to_mac ?
+				AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN :
+				0);
+    ...
+}
 
-> diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-> index 9ce66b0344370..d53319e67f776 100644
-> --- a/include/linux/phylink.h
-> +++ b/include/linux/phylink.h
+permit_pause_to_mac comes from link_config.pause & MLO_PAUSE_AN, and
+phylink_create() defaults link_config.pause to MLO_PAUSE_AN. No
+.get_pauseparam or .set_pauseparam is routed to phylink, so the user
+cannot change this.
+
+If the link partner advertises no pause, or only asymmetric pause, would
+the XFI MAC still send and honour PAUSE frames in both directions?
+ethtool would then report a different pause state from the one the
+hardware is actually using.
 
 [ ... ]
 
-> @@ -693,6 +695,16 @@ void pcs_an_restart(struct phylink_pcs *pcs);
->  void pcs_link_up(struct phylink_pcs *pcs, unsigned int neg_mode,
->  		 phy_interface_t interface, int speed, int duplex);
->  
-> +/**
-> + * pcs_link_down() - tear down link between MAC and PCS
-> + * @pcs: a pointer to a &struct phylink_pcs.
-> + *
-> + * This call will be made just after mac_link_down() to inform the PCS the
-> + * link has gone down. PCS should be configured to stop processing packets
-> + * for transmission and reception.
-> + */
-> +void pcs_link_down(struct phylink_pcs *pcs);
+> +static int airoha_setup_phylink(struct net_device *netdev)
+> +{
 
-[Severity: Low]
-This text follows the mac_link_down() contract but leaves out its
-in-band caveat:
+[ ... ]
 
- * If @mode is %MLO_AN_INBAND, then this function must not prevent the
- * link coming up.
+> +	err = of_get_phy_mode(np, &phy_mode);
+> +	if (err) {
+> +		dev_err(&netdev->dev, "incorrect phy-mode\n");
+> +		return err;
+> +	}
 
-Should pcs_link_down() have the same caveat? With MLO_AN_INBAND,
-phylink_resolve() gets link state from pcs_get_state(). The only call
-that reverses pcs_link_down() is pcs_link_up(), and phylink_link_up()
-calls it only after pcs_get_state() has reported link up:
+[ ... ]
 
-phylink_link_down()
-  phylink_pcs_link_down()        <- PCS stops RX/AN, as this doc allows
-phylink_resolve()
-  phylink_mac_pcs_get_state()    <- link stays false
-  phylink_link_up()->pcs_link_up() is never reached
+> +	if (port->id == AIROHA_GDM1_IDX) {
+> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+> +					   MAC_10000FD;
+> +
+> +		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
+> +			  config->supported_interfaces);
+> +	} else {
+> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+> +					   MAC_10 | MAC_100 | MAC_1000 |
+> +					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
 
-phylink_link_down() calls the hook on every link-down, including the
-latched link-fail retrigger path. Could a PCS driver that follows this
-doc literally and stops its receive or AN logic here leave an in-band
-port down for good?
+[Severity: Medium]
+Can the hardware actually do half duplex here?
 
-Unlike pcs_link_up(), the new callback gets no neg_mode or interface
-argument. A driver cannot tell from the call alone whether in-band
-detection has to stay active.
+MAC_10, MAC_100 and MAC_1000 include the HD variants, so phylink lets an
+attached SGMII PHY advertise and resolve half duplex. Nothing seems to
+program duplex, though:
 
-The only implementation in the series is airoha_pcs_link_down() in "net:
-pcs: airoha: add PCS driver for Airoha AN7581 SoC". It is not affected.
-It only sets the XFI MAC RX/TX MPI/MBI STOP bits, which
-airoha_pcs_pre_config() also sets before link-up. airoha_pcs_get_state()
-reads the hsgmii_an and usxgmii_pcs registers.
+- airoha_mac_link_up() ignores its duplex argument
+- airoha_mac_config() is empty
+- airoha_pcs_link_up() in the PCS driver also ignores duplex
+- AIROHA_PCS_HSGMII_AN_DUPLEX_FORCE_MODE is defined but never used
+- the PCS get_state helpers hard-code state->duplex = DUPLEX_FULL
+
+Suppose an external SGMII PHY resolves 10/100/1000 half duplex, for
+example to a hub. Would that leave phylink reporting half duplex while
+the MAC/PCS still runs full duplex, giving a duplex mismatch?
+
+If the datapath is full duplex only, MAC_10FD | MAC_100FD | MAC_1000FD
+may be the right capabilities.
+
+> +
+> +		config->num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
+> +		config->fill_available_pcs = airoha_fill_available_pcs;
+> +
+
+[ ... ]
+
+> +		phy_interface_copy(config->pcs_interfaces,
+> +				   config->supported_interfaces);
+> +	}
+> +
+> +	phylink = phylink_create(config, of_fwnode_handle(np),
+> +				 phy_mode, &airoha_phylink_ops);
+> +	if (IS_ERR(phylink))
+> +		return PTR_ERR(phylink);
+
+[Severity: High]
+Does this break probe for device trees that follow the current binding?
+
+phy-mode is now mandatory on every GDM node, because a failing
+of_get_phy_mode() returns an error.
+
+For GDM2/3/4, pcs_interfaces and fill_available_pcs are always set.
+num_possible_pcs comes from fwnode_phylink_pcs_count(), which returns 0
+when there is no pcs-handle or no #pcs-cells. phylink_create() then
+rejects the config:
+
+drivers/net/phy/phylink.c:phylink_create() {
+    ...
+	if (has_pcs_interfaces != has_pcs_callback ||
+	    has_pcs_interfaces != has_pcs_count) {
+		dev_err(config->dev,
+			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
+		return ERR_PTR(-EINVAL);
+	}
+    ...
+}
+
+Errors from fwnode_pcs_get() other than -ENOENT/-ENODEV are also passed
+back up.
+
+airoha_alloc_gdm_device() now ends with "return
+airoha_setup_phylink(netdev)", so the failure travels up this path:
+
+airoha_probe()->airoha_alloc_gdm_port()->airoha_alloc_gdm_device()->
+airoha_setup_phylink()
+
+airoha_probe() then jumps to error_napi_stop and tears down every port,
+including the GDM1 DSA conduit.
+
+Documentation/devicetree/bindings/net/airoha,en7581-eth.yaml still
+requires only reg and compatible for the ethernet@ nodes. Its own example
+(ethernet@1, and ethernet@4 with eth-port children) has no phy-mode,
+pcs-handle or fixed-link. The binding also does not say whether pcs-handle
+goes on the GDM node or on the airoha,eth-port child.
+
+The new PCS provider only matches airoha,an7581-pcs-* compatibles, but
+this MAC driver also binds airoha,an7583-eth. Would AN7583 GDM2/3/4 nodes,
+which probed before this patch, now fail probe for the whole controller?
+
+For GDM1, if phy-mode is "internal" but there is no fixed-link or
+phy-handle, phylink stays in MLO_AN_PHY. phylink_of_phy_connect() in
+airoha_dev_open() then returns -ENODEV, so the conduit can no longer be
+opened. Is fixed-link now required on GDM1 as well?
+
+The in-tree en7581.dtsi gdm1 node already has phy-mode = "internal" and
+fixed-link, so in-tree boards look unaffected.
+
+The commit message only says:
+
+    These needs to be defined in the GDM port node using the pcs-handle
+    property.
+
+It does not say that a missing pcs-handle fails the whole controller, and
+it does not mention the phy-mode or fixed-link requirements.
+
+Could these cases fail only the affected netdev, for example by setting
+the PCS fields only when num_possible_pcs is non-zero? Could the binding
+and commit message also document the new requirements?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
