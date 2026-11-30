@@ -2,150 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D6D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44249606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RFGyiXpJ;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RezqECYq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DqWAIcXO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejayQMUC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9C23hnmiWd2D+ind6LU7u7u5QPqtAEjy+tsPe9CKcm4=; b=RFGyiXpJ92yVr3c46reB4/q4Jb
-	5Xs28PicyHB+KjholiNCM9bU4le6u7s3O7hcgRzz6sLbYSPr35GkkLEBtfFcfduUhos8KAN9y8tVs
-	zbggYajuJV1C3jYprh5sG4CMq6TPLUDLnnrti13cgCSrelLAk0PRTLFdjlIPM+PhEfAACUXpZossb
-	gzzf+qX5Lm1+TcKrez62pN552x4CocnGtZFFUKUTmsuicfZfprn++vIkS5aSWTI+hkrVh+DnAR8OZ
-	1EwKPYm7J7ISjdgnaOMU7epwAG/YYnHLliz//phjtUrZWWnoHXO7DeBt4vKYAxMYmKumSg2jXwJGV
-	iK2BFyBA==;
+	bh=RzRDyiKOB+pF/hyd8heLQW+SJtkw/CBe7cT/ZfyvgRQ=; b=DqWAIcXOf2Q6atr7bAzyTwePCt
+	IBPlD7HrZN9XAjcR0HEQBMDcLOyFME3P2q/IE02fx4mpVDogMz7OqZGQoxk3GbTGOOzftJhOdEnqg
+	cswyB95RbzxDdR6trurInfzqOTAkZHssiUI5Ln2lYvbYT0cw875giudAGr0aaANp3me+dJ/W1mS7p
+	Ney1oEsRMhZhjqMyTHeJer/97/1khawmY3NdnJlVkV+Fb1RdbjT5L4In5dGEqcwhuOvsy8qEaFC+0
+	YYTCw5zEKsIxSGC3UzabXzeP4frDWPIirKb5J3GhGiOI/wJPaQV6kajRWehkY1loFCtg5o4s55tr4
+	6Zrdh74A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY7TF-00000005kwE-4C7f;
-	Mon, 30 Nov 2026 19:55:31 +0000
-Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
+	id 1xY8Bs-00000005ozD-1f2K;
+	Mon, 30 Nov 2026 20:41:36 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY7TD-00000005kvi-0I1W
+	id 1xY8B9-00000005ow5-0pbd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 19:55:28 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ohBlBZloT9+VsZYeEcao2/dP2PPu61oWVqwh6KNp/SWZLhet+BEY7bqxsjemi9dV80sJMOsqCZSTmEwMExKp3JM+16vYstFauRxatTL8kKTMyv18vj7MjPzq7p9XV/GhKdwVmDyie4+s3XZBw2u2QTC66SNyvbSq0IhREljyLjz8wlhvLNvb2HhMMjecMvwNeAvsyaZQQoWlCaTjF+T31H0ZwD7r94IVS7UvgnvfDrnyhSB9I4UdAUvE9tRIvfFdBtjQ7O9FdePYXdjOE/vzRBeen2aoQVPC81W+jDFmwRorUFrzCn6GFCZhfR1r4LYBrS/HkicOedBzQIWwdH4LhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9C23hnmiWd2D+ind6LU7u7u5QPqtAEjy+tsPe9CKcm4=;
- b=azMRkCqCMgzrhLm2C2BJrztdCfZLAJnbKOfqD6V3lI/KfrOJ6QzECPsZpO4djpFOgXzBQEwgQhOX17OzdiPJ40DETRaL+xRW78tEdnxI/caKLZ3P98n+QUkHIRbkKRG9lpHH4pJHhF89KVLp/bVa8mFj0vpEhst3yVQ5YrgzKuf7A9/8zsf6s79eQbfTqU3CvUQ1CKAXxSOLq0bO4N+31AnOaQoEGMUiT+j/lA/l0l5lAE9k9pv9UnSswiPJD7qzKJsV8M66so4hVSSeKCuHCUkgLGV+heegA9anOintIVkMZcbaar/tJSPfltnRx0RG6FPxUTA1a4m+adbDIaupbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9C23hnmiWd2D+ind6LU7u7u5QPqtAEjy+tsPe9CKcm4=;
- b=RezqECYqzYqR4W9wV9Nb3fUJacamJ73fOjuiVHAfPqMF+Zes9h5ZK7ARnE2Ofisij++r0RLwfzGlNVtE9ydA0+jpZvQIljPI+lLbW28OuNyAAt3mAbygLtzYC4txUDetcLUlf1/vu0YGC00q71RhOvjeW6RaIjbY54dUkihJ5wZX5AScwey3Nphp49sqXE/okLNy6Wge/tfwR+5eiIiwdPsznLAGzg5yvNZiQSILh5FJjokQc0cSvnUwCwE1jwXIqiqh58uV+2pThCqKi2ye1lgbGBmvn9B5dQMhG0v2X1Y1qESvxUuvHl+HsEY7Wi+eigVOa5/OaoI3Q+N3NfA6ZQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB10510.eurprd04.prod.outlook.com (2603:10a6:800:233::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 19:55:21 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 19:55:21 +0000
-From: Frank.Li@oss.nxp.com
-To: Daniel Baluta <daniel.baluta@nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Fugang Duan <fugang.duan@nxp.com>
-Subject: Re: [PATCH] arm64: dts: imx8qm-mek: configure ENET0 pad compensation for fec1
-Date: Mon, 30 Nov 2026 14:55:13 -0500
-Message-ID: <179606851019.2100748.255349101884494213.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261127135237.2153934-1-daniel.baluta@nxp.com>
-References: <20261127135237.2153934-1-daniel.baluta@nxp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PH7P221CA0071.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:328::24) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Mon, 30 Nov 2026 20:40:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5250660261;
+	Mon, 30 Nov 2026 20:40:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99E6D1F00899;
+	Mon, 30 Nov 2026 20:40:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796071249;
+	bh=RzRDyiKOB+pF/hyd8heLQW+SJtkw/CBe7cT/ZfyvgRQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=ejayQMUC4vLKDeTqOYy3BeyvyAztUVgBl7DPs1NYdREoI0p02URTxHx+oVqtOOR65
+	 ihFj/iUcX56hYYVpGyUny398gOL6wrSZLwSbaIR7UHrrnUFFdOd13tcY7HSX6ZuRdI
+	 VIbFz/vw84f8oD/h6bFx1YLH41G4qQsOCPnBs1mXLHrj84rAhLdrpOhgiQam+I3Dpx
+	 CMoPb+Tk60u0mV1yyBFSCWGcArRLwRWSPYjeHPineB9gx3MrBFPaTAVn5uxc+tzANC
+	 2SThG5joVlPeqiMJC6sq4k4BoQBxylca9KU0E4hFKwdxZH7b5jhzMTOWaDRmdLQfzT
+	 2zr6Upwz+68BA==
+Date: Mon, 30 Nov 2026 14:40:48 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Anton Protopopov <a.s.protopopov@gmail.com>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>,
+	Ye Zhang <ye.zhang@rock-chips.com>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
+Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
+Message-ID: <20261130204048.GA368348@bhelgaas>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB10510:EE_
-X-MS-Office365-Filtering-Correlation-Id: 761b5837-e609-427f-36cb-08df4f1bddec
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|56012099006|10067099003|261009223027099003|22082099003|18002099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: VLVh8Woo0vcOzbbkcSNHgmFcwY7sEUGcnjzyCW0Sp81voCagnjc2hDQ4m18odfIo5yrpRlC70asKwovoQI2kaTeOBLTATzZyG4g4eu4a9NVUfU8iVxPgr2b929Y8iucQElJyZDUKF87gxoAC9HiHVqcdcmwer2qBXAAmHfyJZcDBGPbX0R5CtkDy7RqTnfux/CE6b5gNcJXKplGTjVRhBJcdVh8Z1Xh59hzaL/g/szPGs1Ms98t7EckyvP2/2tT+haDLCjDTIlMpnEUnY7uOJEtY7m334YuAe+Ou27oODeancscwWMhHSkwW1DC5VtFt5VPYrF5GyXOHn80XQvmpL4ugC5Im11uMAl96xVkmn3NnFHr0nTwmlPo7lIzCA8E5dQhS4Jqi6k4NvvRYEnZ25EF06APUGrnxJehhnxx0yvsQhPsHyWow2ZTQsT5uN1nBFPflm7ygZAlPKEXq5avu24nV/cAK8aBN+eSVc99yE9Xbe9z3w+OkLiZflm060WEQPAuoIJ7l3TKrMtv46nP6kwi+8r84+K8Nqcxp+fE7KoCNDZdojgmb/aBdydNoFSvoi593fMCZeDigMWWHxXWN1LcI2nNfUtGVWvlb1ejYqmVyHErp0JWrOUJQlDEhYIDF8K2Xi41Qppi7lhzkxX1NZ4tHZ924bW/PxukEgNYxxY4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(56012099006)(10067099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VjBENmVRWTV4eG1CcHdkdkxOaFgza0ZyNVBkaTdiRDRBbkpQQnJtZ09wUTg2?=
- =?utf-8?B?TnN5S20vN01MZjFzZGY0VURITTg1R0w2Z3pxTTBHNUkzdlNzV1dpaXhUamhz?=
- =?utf-8?B?SC9oZDdhNk9DY0VSWWEzbmVwdEJoSGprQ2oxdXp4dzNGbHBQTnBBSnhIc1Rn?=
- =?utf-8?B?TmQ3MktaTm14MXN6ZEprN0d2dVFJczFwWkZQckFkazJtUkQrclY3ZHd5RW8z?=
- =?utf-8?B?V2ZjNGFid0R1NVVLb0w3UnNlZ2NqV2NXK0RLMjM1amdIZytxUGNpVUNRbVZa?=
- =?utf-8?B?aWg1OXU5NlllMzhIaDJJTWZtTzVlOTcrSjdpYU1WaVdlN0dFTVlialNqeGZw?=
- =?utf-8?B?dVFzdUxiUTlEZVNIRVRZbDZ2WTZZejlpcjlBWUtFRTlhWVk2Q0N5RlErVUpK?=
- =?utf-8?B?TnVJblQzaWNmLzFsZm5VUE51TWVBVzI1MEEwZ1BxUlBqbUpYdGNFdGN3K3Y0?=
- =?utf-8?B?VVorUHF3S1hKWXJkbTFIdFF6U01zNWJReW1mSVQrbStodnNGejlTbEVJUEJi?=
- =?utf-8?B?bUUwRlkydnYwLzl6WlBKL215ME11N2FCeDVxNG0zWTFoQTNSai9UUzM0K1gv?=
- =?utf-8?B?TFdLejVGNGZucWtOeGdCNFJHSDl4NS9ZWUVuWTZ4REtXNCs4VGtHRERJdDl5?=
- =?utf-8?B?eDNtUk9PdzF4Y2NoT2EvdXhDWkNoVS93L3d1dzdqUnI5QXkxZHE3UW15YUNu?=
- =?utf-8?B?azE5SkdsNzhVSXRVZUZ4MGxFbWFQVHV6SnVjV0l6eStySmJkNVViN1Z1bmJv?=
- =?utf-8?B?ak1VVEhGR1dTTDc5SXpXK3BqNzVhd2NCV0JWZFQyV0dDZnZad2ZleURGZ2Qx?=
- =?utf-8?B?cUkwVVdjTWZJcDNaZFdVOVBmeFRVcUJoQWVmNUdsbjFnd3dvWFJJSG9yVXIz?=
- =?utf-8?B?Q1FMUk84a0doTTlmSnQ1cVRaSHB3dFdWRU9taWQzWkoyQ0pqNXJMeDBNWVBR?=
- =?utf-8?B?UjFySTJ4VURJd1ZMUmhneEtEaDBsb204Z2ZYM1IvY1JYelEyblJVYjE0L290?=
- =?utf-8?B?RlJLdkRZajZkcmZvb2V6ZDg0K3RjTWg3L1Q0bHdzMDJNekhrZWY5TmlUc1dp?=
- =?utf-8?B?OUlTcDdLWmlUbzcrVmlOT3RhV0QzQ1N5RDBzOXJTM1c5cWZxM0o0OVl4RkNY?=
- =?utf-8?B?YTFVQVIvaHU2NWIxNzFrWHBuY2ZnblNmL0QrOVpFWWpRUUt4VmtncFRwdmVp?=
- =?utf-8?B?WXVCYTBaSjJ2dTF2ZHJsQXc4L0ZhZ1BzU0FLcThnZ2txa2NZMjFtUGwraUlX?=
- =?utf-8?B?YWFtMXdyTXJrNE0wS1NSSTF5Rm1wejhrbUM2Q29sSzk3aWRwMXBsUWhTbWlw?=
- =?utf-8?B?TzFQajN6eGdZVS9oNU5hL1EzVFlyOXI4elNlZjdNellSSGU5Vlo0K2YxRWo5?=
- =?utf-8?B?dzZDQ0R5N1hwS0d3Rzd0TFpNWmxCbXo4NVprbzBySEtzZ1RKZ3llZXpNbk4x?=
- =?utf-8?B?dWN0dThXMnp0a01uU2U0MEpRRjdKWGJERldLZE5aUXNsR1NvcEdEK3lmKyt1?=
- =?utf-8?B?NjRBY1ZNYUxRNUgwbnFVYlRSLzBEdGNHYytvQ2RFRkVjb1NLbVpaaWFOdHJG?=
- =?utf-8?B?YXRST2EwQjlkMTdtamw5WUlGWVhnaHFLK0czQzJhd3FOS3NkbzczRDh3ODNh?=
- =?utf-8?B?VHNoVFVFS0pibWFmZlBXWlhGWkFaUWkwUjc5R1I1N1doUnlKYXI4OHFsRkor?=
- =?utf-8?B?eUZLbkR6SXV0YnN0TXpKS09TNm5PVkVkTlU1MVY3bFN6clkwSHBsaTJza2tW?=
- =?utf-8?B?Wk04OEZ3djg3dmV5VHF4OXVYemlCek10UVVQV25uWERxQ1FDVVZiZythZkUv?=
- =?utf-8?B?ck9zcXE2b1lITmRWaEJsNTQ3MTZ5bHRna0d0VllIY3RGOVExUS91NU96QXdK?=
- =?utf-8?B?L2d1VG56QzVHUEgwdExYL2RvUlVUYVJidXY5R3hQbldsVG5IMmV1WVhiYnNj?=
- =?utf-8?B?Q0h2SDZ5Rzh1dWRjbEU1Qk9LVzh3UDZBMUplYktrdWhWL01YYVJVbzlKaWk0?=
- =?utf-8?B?SVB2M2IxNGRBVS9CWGZPYzBtV1luZHlNNG04Zkh5ZVZ4L0ZiUkVzMFlQMXBJ?=
- =?utf-8?B?RzBvbTZVcE1mTUd5VFYvckFQVUYxWHJWZ21sTm9OWk5lbC83VXRQZGJFeTZJ?=
- =?utf-8?B?Y2c3WDI3WVdFR3ZMOUdJYTNRUWZMMzk2Vno3NXprb1laZmRtZG5jNFNpVWlD?=
- =?utf-8?B?T3Z6L1p5VGw5QkxDcHZRMTlXRXk1WUdQbDFsY0tGOWNsUWlSYmswQWd4RkhZ?=
- =?utf-8?B?MVR2UFBwZjBaNjg3aW9nbVJWVWFlSCsxY1IwWVFzd09pWkI1UzZWZzBZUDZs?=
- =?utf-8?B?dXpzVGtteEs1R2xTRkxmdGxkMm5LUm9HYkRKaStYeUNkQlVtQy9Nd2J4cnpP?=
- =?utf-8?Q?fheUaUl34xjfP1svYoFcIORqzYYhF5pOCdilu?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 761b5837-e609-427f-36cb-08df4f1bddec
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:55:21.6534
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6alqyYqHau+gyF7KvnEUYwTpeDuFXmsqx+ajH90dF6R+Qi24cewMe1d1tCtsaDBLmhA9ndDwTqC4meP+iZuYyWq56RmXvlcpILPFGBRFDPmMedbvFmN7oMkwC1FXMYkI
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10510
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_115527_107674_73E8530E 
-X-CRM114-Status: UNSURE (   9.86  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.0 (/)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,34 +76,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frank Li <Frank.Li@nxp.com>
+[+cc Jonathan for wpcm_fiu_probe()]
 
-
-On Fri, 27 Nov 2026 15:52:36 +0200, Daniel Baluta wrote:
-> The i.MX8QM ENET0 pads used by fec1 support 1.8V or 3.3V operation,
-> and their compensation control pad (COMP_CTL_GPIO_1V8_3V3_ENET_ENETB)
-> must match the I/O supply. For 1.8V or 3.3V the datasheet requires
-> PSW_OVR = 0 and COMP = 0b000.
+On Mon, Nov 30, 2026 at 09:34:00PM +0100, Anton Protopopov wrote:
+> On Mon, Nov 30, 2026 at 8:59 PM Bjorn Helgaas <helgaas@kernel.org> wrote:
+> >
+> > [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
+> >
+> > On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
+> > > The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+> > > only when the property is missing (-ENODEV). On other errors it returns
+> > > an error pointer. The j721e_pcie_ctrl_init() function checks only for
+> > > NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+> > > which uses it as a regmap. Propagate the error instead.
+> >
+> > "Properly" in the subject is a noise word that takes up space without
+> > adding much value.
 > 
-> The fec1 pinctrl group never configures this pad, so its state depends
-> on the boot firmware. fec2 already sets the equivalent ENETA pad to
-> 0x000014a0, which programs COMP = 0b000 with no override bits set.
+> Yes, thanks, not needed.
 > 
-> [...]
+> > IIUC this avoids issues like a kernel oops when using an error pointer
+> > (-EINVAL, etc) as a regmap pointer.
+> 
+> I will add this to the commit description.
+> 
+> > There are only five callers of syscon_regmap_lookup_by_phandle_optional()
+> > in the tree.  wpcm_fiu_probe() looks right
+> 
+> Actually, I think it also stores an error and later dereferences it in
+> similar way. Probably should be something like
+> 
+> fiu->shm_regmap =
+> syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm");
+> +          if (IS_ERR(fiu->shm_regmap))
+> +                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap),
+> +                                       "Failed to look up the SHM syscon\n");
 
-Applied, thanks!
+Yeah, you're right.  wpcm_fiu at least checks fiu->shm_regmap for NULL
+before using it, but obviously the error pointers are non-NULL, so
+checking for NULL isn't enough.
 
-[1/1] arm64: dts: imx8qm-mek: configure ENET0 pad compensation for fec1
-      commit: 23584f71d97a5af1377b3fdced7dd1bd82909f07
+> > and you're fixing this one.
+> >
+> > The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
+> > kind of suspicious, or at least too complicated to verify at a glance.
+> 
+> Yes, 2 of 3 look buggy. Should I send fixes for all of them?
 
-Best regards,
--- 
-Frank Li <Frank.Li@nxp.com>
+Somebody should :)
+
+> > These were added by:
+> >
+> >   63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
+> >   dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+> >
+> > > Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
+> > > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+> > > ---
+> > >
+> > > (Accidentally bumped into this while working on BPF stuff.)
+> > >
+> > >  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+> > >  1 file changed, 2 insertions(+)
+> > >
+> > > diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+> > > index 822602836b12..fdae51e368e0 100644
+> > > --- a/drivers/pci/controller/cadence/pci-j721e.c
+> > > +++ b/drivers/pci/controller/cadence/pci-j721e.c
+> > > @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+> > >                                               "ti,syscon-acspcie-proxy-ctrl");
+> > >       if (!syscon)
+> > >               return 0;
+> > > +     if (IS_ERR(syscon))
+> > > +             return PTR_ERR(syscon);
+> > >
+> > >       return j721e_enable_acspcie_refclk(pcie, syscon);
+> > >  }
 
