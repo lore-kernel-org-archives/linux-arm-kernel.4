@@ -2,110 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6E6606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398E4606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xoCgdfKg;
-	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Icm/pHdp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VGLVdK1/;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=b910UuJC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9Uu7SJVciUVRBD54igsENm5KVha62oQwpgXU1M0a59Q=; b=xoCgdfKgt0iWOE
-	BKThqiDr99SRL/xKv5PgwV2M/v/+35Q5hZhHTKuALRXM/l2aXaQzN6aIVYc7SxZBg40UeouHe/qKm
-	eMomtS3AYkbBv+FRMrReKGigYLKDJ/sA7sCGQq5ybbQBkSNykKq/FCWQmbyBFGtDX7NcpPeAuXdpo
-	lJfeQpgXkiVRr0FWnjHSBCbq71zJzrfgIasD/d49+V2gm0K7XW+W9MpHWBjkZVlQj1K0Q6szYkxgl
-	iJKSRb5yBDJJieEouKXaAMngwZYxaYNQcJLlc+bkmyYUn5hI0KxlBHHCF+Nt2IRPh1r+rW/6WGKSI
-	ptOfo+51k5Qj1qtlpZjg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cms3bWIP1vgr6bHIMKwi0ooHp+nc5dZu48CQYh5OIp0=; b=VGLVdK1/OWzSjelFEyD16TPTKi
+	19g3v0bHD5mTU/OfjwFj5ebNuPc4FRTW56lZlX8eU8/GI4p5KM25fni72flraeqqffvapH/DXHkC0
+	lpeQRcfmP6b59F/xNv7mgQRZUPdjreO9EBfBpludi5UwgrcYNHI0feMMq+KKsbHRTvS8wYFRQzrGW
+	/L4wGcXaPgqAN9U8b9MJ2uPlDQn2/+GZNAFQfWYutcjHT4jdGmQja6BzQhsxU+70TgBMw3wJAF7fa
+	3QkZWwt7gjOc843jrwLnge+iCZvWJ1TonXyo+8MjZigt8KE2lZb+VhTd3Ey5yfnHAE6/7IZ+XLtcq
+	AlHKr5PQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXx4Y-00000003pGA-40gU;
-	Mon, 30 Nov 2026 08:49:18 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+	id 1xXyEs-000000042gj-06dU;
+	Mon, 30 Nov 2026 10:04:02 +0000
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXx3y-00000003ouM-3xUX
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 08:48:44 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so104617035e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 00:48:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796028521; x=1796633321; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9Uu7SJVciUVRBD54igsENm5KVha62oQwpgXU1M0a59Q=;
-        b=Icm/pHdpwZNJnKWXta7LPKZc+/Sjy0pHdDpNjF6RlOlUVX6FpZ9oMwg3zF0iouod11
-         /f/M9zAjPDq6+XhtcFMkKwD3NOvplhW2FljOijAw/LjI2VmHrUTz4yg06tI8C57IBV8r
-         P5Rog8tckCVU8WejH/S0Hxogb0U8g6tnKOApPVRHgmXWWtuJimokxn8ozWBvVHWF+p9T
-         qoGXBaNmtq7LSi9YYJzYk6RYSdmOud64H0xs3i/TTmq0mIG+Uw8Mj85G0wiFxODu6TCN
-         FrAtYAxkvqi3qNIPQsIacq8GNLpyQDJ0/gClmn4zms/QiIG0gQNjGho/bdX+MZwDHmkN
-         zHUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028521; x=1796633321;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9Uu7SJVciUVRBD54igsENm5KVha62oQwpgXU1M0a59Q=;
-        b=2ReFj818tH7DG/IBGuj30RJtNfqaDY1kgqFBd/oPwnTVW+6QIzg+3v+McvCsKkQ9mv
-         wPyFyQPletdtN0zvldidVvcDrefQrtOxr3jhwiAQT37phH7nP302YxelIBgAn7TfuDK+
-         xQ+NZL7yKVtISRlMF0yLHK50i8X57FftRlcV5y6q729P9xk04Ga9A+hPFNIJ0ThD73ws
-         pzXDgGWaFEDXQLXCcp6l+8SNUlWpSMIJyUd6FDErkcpJw374O9rag+As7QFeWfmyHGQr
-         T5MUQdiZHhMWtmvF8X9qXpD9qCUocD2TX48Lh/Ur/7YdquVOd2Dd5tziswNy1F5hIXtv
-         lZxw==
-X-Forwarded-Encrypted: i=1; AL+hErGlHltuNT2Sx+LKQyzCYJd9YSGQOAErCgxOKVMzfbqYtEp1NDHk8wjd1G6w7oA5+qQZtzmyWVsak7gQVUXf1ePN@lists.infradead.org
-X-Gm-Message-State: APuU4Z/Tj21cxgJIjm/FcHmUG124iyyE6y+Wx+uziWUKyocPGTNeeIFD
-	UGAeat65QCPYqCrrAMb58K9dlx+MN9QAuM8X1MNoSwcGReQt7jbivkRpZjG5vtALvcE=
-X-Gm-Gg: AZFdTZemQFs7Ni/7GddLdvIre+B/1FW6knpnc50xlFS8yI5ZEc8jOL9UFkELbt372A2
-	vm8tdsOLExFItU5ja5bZ+rdQFuICyuussfGpeOP46muoV2wX0xCB1znJALScA5S0rtSkttZWvM9
-	pI9EfAA0gXsYJlIPYAN3YCM39rjOjLn7RiQQFCLkD8OhlfJ8NCxUVm4PreSozlx9pu9Gkas2k2M
-	jn6DuMCHR6P/PQTGoDAIgmfjKDtTKE7pmB0oEoMQ+BiECSP0SnlRjLGLhFiDpEXWuw8R0hjhJiQ
-	fFLG091ao+/4w058l0lRlHZhwXrG3RRhYzyhIovrYSvnU3TUTO07KpoQKFfYf8cD0qcjHz+H0U8
-	GTW/jGwT4D6yBJZTNiyw+SdjyGuoUUpXm9blgdu4MXhmGWZhwW2v8nEyEXLZ2KnZdBVz5GLUIHU
-	I2trsfQrJDzIhH+aBHY7clwsiCMOGxOyDVWK/+Int0g4YP2gP2PaIQRxWWBxsH1lNZOgnd3IHW5
-	rpcX0wKhrZirbPHLcpa39qiqmgC98dDTMwazUkhc4JkXb4PBvLvErKwJfFj2G6M1ow0irsmmRIA
-	MpqSNTs06WCF4Y+x6BMEd8486eIklEH6eEMOWn6/
-X-Received: by 2002:a05:600c:e558:10b0:4bb:c9f8:aeb with SMTP id 5b1f17b1804b1-4bbc9f80cb1mr3657735e9.1.1796028520907;
-        Mon, 30 Nov 2026 00:48:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1019819865e9.3.2026.11.30.00.48.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:48:40 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Mon, 30 Nov 2026 11:48:18 +0300
-Subject: [PATCH v3 6/9] KVM: arm64: nv: Replace a pending SError when
- injecting a new one
+	id 1xXyEn-000000042fl-3QIh;
+	Mon, 30 Nov 2026 10:04:00 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AshPEXvKbaBMOS512UAkMUdlm5+3QwR7gdr/9wA1v4eGdQyou0IMnWIQHgAdkOIFyt5yWKJ5n9ZEL3NecjVDlD/ePQG9UtyJ6iI9gmR1ftwM5HtisaCSI1a9L0lslRG6fh0RV6tycKsiE2Uk+5qlwBToWA/84KCdtuj5hJdr38pxAZsSZ0SyLpIhAPlrUdsjKQlEH5sySF69PxfjV9/P4rEcit/oZDAwzquhB3B0K5Es6nEoQhlkVflfi/dXMZzzf3u4fuyMfNZ/DdnNlICSRgXjjVRoGN92OGd61pe1FlEMj5AYggY/Jlsegm0wVrney6A6HRuSHclhWtOZRpkYig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cms3bWIP1vgr6bHIMKwi0ooHp+nc5dZu48CQYh5OIp0=;
+ b=qTBq+1fgjXunw0EJnwDfF7MGRyqBzAFelY7RJpp3JXhzyaXl2sZNBaIAuMdVcTWEDs/8xGHCzP+sD+xjVE3V6Uns7M2+26dHF4GMsZpgqWJdp577ToKDv3TlXYUhzzeXLxG3ploueWt7XSXVA6lTM1Z6YckaC/Bv7vQNkbRDQ7KO7kW/YqAtoZArS6/mWyYDOoqIrPaEcakMXiVz4CDEQvrnAP30/KUIRHQ72RvOw69Mw5dzejFvVS8DW9C+c6eGt/VrM+y3ioHp1dXvc+NA6uzUEIgoOoOwIRoRT5UAUIk2UdjnYWuxCrrCbsk33l9WDb7INdOQ6QwvQNI9TC9t1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cms3bWIP1vgr6bHIMKwi0ooHp+nc5dZu48CQYh5OIp0=;
+ b=b910UuJCdTxhqiiIz4fEDXCegtkxyucFh2WUYlS7CjituPYrVgLRU0StAVl2AgRQAAst+x7uJeqwvMp30wev8FRqLoOT3/BxM45ZT6ZLr2XChUjDUasKFTFgo/+X4UT2hvBXNQJ4bTefGN73dsEXL52mymsiWEdlQ+yGEeopGOsRi62TvyflAcMYicVwc2CDnenu0ggsN0MucAdWfsqyb6ySsHMXQ8BL+31RFm+lGHXeyV2so2sDlCmbyQTy3+2wlp2BC6mszc+XKrQC0Jiv3a5OaDMV6T+dpyGm9XdpnCPcryIGdZ6KIWGwgEdmp2ZP2jqE+EHmcsDEiuQ69Q0vKw==
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
+ by TYNPR03MB10067.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 30 Nov
+ 2026 10:03:45 +0000
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:03:45 +0000
+Message-ID: <7aca152a-007e-4732-8ea7-28cd743e6911@amlogic.com>
+Date: Mon, 30 Nov 2026 18:03:39 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/4] pwm: meson: Add support for Amlogic S7
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org
+References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
+ <20260827-s6-s7-pwm-v4-4-d28a2015177d@amlogic.com>
+ <aw05vMvxlINl1pwu@monoceros>
+Content-Language: en-US
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+In-Reply-To: <aw05vMvxlINl1pwu@monoceros>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TP0P295CA0003.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:2::9)
+ To TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-double_exception_v3-v3-6-864856664b26@pereq.eu>
-References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
-In-Reply-To: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Rusty Russell <rusty@rustcorp.com.au>, 
- Marcelo Tosatti <mtosatti@redhat.com>, James Morse <james.morse@arm.com>, 
- Sebastian Ott <sebott@redhat.com>, Eric Auger <eric.auger@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: Dan Carpenter <dan@pereq.eu>, Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|TYNPR03MB10067:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 48809ab5-09ce-448b-a3b2-104849b708ea
+request-id: 120d034e-c724-43ec-597d-08df4ec93890
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: B+0oFDhj/3iPhVj7IiouR7yXO31/KmCxSsZimzeHtq+J6hwWezhJwuu7pBT4TU1Is67sQWWDbLbxSdcOrxLfsgpDwPCRPkD5xt6LsepAN86Zf7r6UWFG7dvhJ3HwwhxTZ3ZC55+F83b8Stx9dGAZ3rgjId54/4p8uARndMPz93inkJklqXJlNlDeXFv3kWWCUtToBNOZOKbvXbpqr84jRStSsFBmiDOzGDX40jxa2QjXAocpOYEqfXrdoofzXFSKqmKwmQNF9TwPhdHB+vgakKkDNf2v/kDB+Io9Vdh+W0s8C+LBIFLzIDlzoXJp6hhcUHHUz5MVYLKze2Rt4ZaWTj7QVu3lxsWYMEMIMkInsquxFAvjIi2qUqsrMoJdnHNkYCHCRH3FjPDJLC6mzW8SXAX9PoBUdxUucYKzYBdMzuNO8u8cU6ZL0ApWyji81lfGAnv7L1f+TEBfbrIynxWF9TjGMQ8sQ7ynUDk2UryA+wSOm8mi/WHvhNlwrQFgKY73h/FsF9OzsDHbNCARiGION/YHAMU5MWlBcI6qtMsEu0PQKXsQnooGzYPqe6gOJujvoleT7IEbgBcisYX72G1/iYQ40BFduc3OjudV+5bedUCYwBBdg2X1kX9I3RvppJnBk4X2lznR3ixBNs9I12xWAL8wzZ0JMlQvCSeIXSIDcHw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eU9ML1c1VzhkK1VMRjQ5ZXo5ZWdkNWVMdytscmxyeWFQWWRFMlBFc2F1NDhN?=
+ =?utf-8?B?NFVJTCtyenNaQjFESDZZb25BR3lveGhNamNNaFl6cmdNMjBZRTMzZDM2YTZ1?=
+ =?utf-8?B?QXRSb2ZqNEZJT3RHOExKY0I4cEszck9MemwrMW5XN29DYXVGeThYM0k3d1By?=
+ =?utf-8?B?UTN4ZXU4NmtHdFUrWHB1V2RVemd4MXErMHc2cmNNNE5uczJHelJnVlhZNkg5?=
+ =?utf-8?B?aE5WTDFNRVdwVC8yM0lXUUVHQjBwTnRaNjE2Y2hacEpETWxDbktjMC9rYXIv?=
+ =?utf-8?B?MjYwQXBuUVJzMzA5dUloSmF2aGxFSmtaRGw5ZEtVUFlkd0dvZ3ZUdDJVRlh5?=
+ =?utf-8?B?TWFsbnBUM2xvTVhqS1hFcCtUeWpxbVJrRDJYMzB6aGdkcndUbVRETzN2TWFi?=
+ =?utf-8?B?bG44SEdXcnA0VFd4UFg4S0pFYkNpdWZ5N1E1WW9MVVFuekFLMm96U3dnSlRB?=
+ =?utf-8?B?K1RHRmxSdVJCVHdSY1JQWk5tRS9iYkRLMHZlL1dCNjAzRlR1ZzVzalpwS21U?=
+ =?utf-8?B?RnNlMS9QallzZU82UGkvdUxaaUVDbVFoOTg1S1d5a1R4blNaK3pEVHJFMHRt?=
+ =?utf-8?B?VUtyQk80WCtjWjhwYlJLNUMxNS9icDRsRjRyTEdCTkFtVlZrcjJ6cFVaTndp?=
+ =?utf-8?B?NG51N2Jid2kzVzlJR0pqcjRYQXJpQVBMZmZnQ09DVVovbjFHK1lRamU3UVQ3?=
+ =?utf-8?B?NmViOWt5b0RPTFlvblEzVThsSTMvZ0p5WXBpRmsrdUNPbWE1ekZGNHM5Sksx?=
+ =?utf-8?B?cmhZRzFyYjI0ZFhaMUFIeFBIN3JTbTVMSlFrUXZOZGJtN3NtcHhzT3h2TS9s?=
+ =?utf-8?B?STRFQlZyWmxUblBlWjY1a1U3WC9PYzJUQ29sU1k3M0l3R09TK2R0ZUttaGFS?=
+ =?utf-8?B?YmN2MWs2NmJpcENHeXJJM1U4akVWRlNTYzA1WVZ0VmFvTUY0eFRoUzF5RFNt?=
+ =?utf-8?B?MnYxVFVNSjJxWm53QlphTUFJWGRRUjFESXBoVS9QYXE3UjhUc25OUmM2eXhK?=
+ =?utf-8?B?YU9IM3pBY1loS05JMGhLeWF1S3c0azlkVDBVUlY1dnZQY3NUdkpOSFJNMVA5?=
+ =?utf-8?B?UmVvZGNJN3lUazJ6ZGF4MENMMU5ZOURtMjNPT05rd25RU1o2S3JTOXhwMkp6?=
+ =?utf-8?B?Y1daaTZaa1RCSjNWYmlMQzNxU2k5ZFJrY0tTaS9WVnpnSGk5OCsxckNTRkZr?=
+ =?utf-8?B?TXl2NDBkR2NRbkZTbDY0NnpINk5Md0c4bHFjc3JGT25DeVJGNFBFb3VrVzdi?=
+ =?utf-8?B?ZUJXY2loTWl5bjVubEtpM1BrU08vS3JBeUwyV1czaTJxWlRxZmNWRTR5R05r?=
+ =?utf-8?B?Zk9NOGtxMlhDZ1E2ODgzRFhtOFI1d1FWYnloazdMdWJRcFYxYUUyZXFOaU9K?=
+ =?utf-8?B?eVBpTEhQQ1VRbkR6TGJqR2FlUlZEeVVybjVTWFgrQTFySWEwWUszdkxRazRq?=
+ =?utf-8?B?NkFsdllJS2Y1ZGR2eUpFYmt5MnUvSW9sZkdBSHFCd3h0SVEydXROemkrYVlz?=
+ =?utf-8?B?VFY0czhPMkVwdEtKWWoreG9KbDJQU3l4WEFhK1FtOUhPT1NsdlVXWis5MGRU?=
+ =?utf-8?B?N3BrTm1hampZV29SNnc4MVZDckFzRWJqYS9lcmcyWHZhMlF5NWgrZXBzR2Q0?=
+ =?utf-8?B?TjRGQTBlR1hCTEZhT1pEWWd5ZGd3Z1JHUFcxQ0hLRVdrT2dUMEFQT1llUWdB?=
+ =?utf-8?B?eit0L25OYzQyTmtIQzh3SUVoeUdRRFI0aXR5QWU2RjcvVHpTeFhpOFRCSi8x?=
+ =?utf-8?B?QU9xT2NyZFBqRTVyblRWQXFWUVIyc3FKZXlsQmllSUI1UWY0WkloTUo5YjB0?=
+ =?utf-8?B?TjkxR1N5anpHRnZFNVRQbE41dUtlblJNRGM4elY0YnNIYVBQd3JMd3BiTCtm?=
+ =?utf-8?B?UnozTzFHL2w1eG94eW4yNjRKbTZvbUpVMmErV1VGRGhyejYvTDFPSDlXSjRD?=
+ =?utf-8?B?Umd1ZXBwbEFFWWlzeVpHOWdkdFJUbU4rVllrTmhNME5GYUp2azRJNStYWGhY?=
+ =?utf-8?B?QVd3UlhaUVYwSWZubzE1aHlTRWJHUnVnZ1ZHNElXMCt0c3UxdGtxeXpIQmZJ?=
+ =?utf-8?B?OHdBWS95NnJzRS9Vc2s4RGJsbDVpTEN6OExhVXBIdktUU1BTdHFvV1BYMEFv?=
+ =?utf-8?B?U0NvSDJMTnljWlhXVkczaFFKdi9oQS9QMnViODl0RTl3SUprbmttdlJwWU1R?=
+ =?utf-8?B?S0FuekViTGx2UTROWDIvU3lld3h4T1hMRVZ2U0VZc1NzRjliekh4cFpXVGtW?=
+ =?utf-8?B?TEJUQUNXeUdLcWxnR0c4N1M3c0dQYnpIdzRyNkNJbkVjVDMwZ0YyTEd1c2dT?=
+ =?utf-8?B?Q2lMc2hyT3h5VGgwclovbldOZXc5N2FqUkVSNGNBSHAxN0I2UHJTZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 120d034e-c724-43ec-597d-08df4ec93890
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:03:45.5665
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: IXoOn4WQIUbC3ptP05ba0ZvHZdJC5FcgNgHJUS3goKa9z+ABQM5A3Al6EmMs+mL8OHPnaEDcjpHRoN5xDN5VFVTnPsSP/1mT2wVRbpX2KNw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR03MB10067
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_004843_016414_86A7DB7A 
-X-CRM114-Status: GOOD (  21.03  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261130_020357_861393_F9B39889 
+X-CRM114-Status: GOOD (  20.49  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,82 +149,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kvm_inject_serror_esr() function injects SErrors as the name
-implies.  The bug is that it doesn't handle already pending errors
-correctly in nested virtualization.
+Hi Uwe,
+    Thanks for your review.
 
-In vanilla KVM the kvm_inject_serror_esr() function always sets
-the SError to pending.  However with nested KVM, it might set it
-to pending or it might deliver the SError directly.  We can only
-have one pending error at a time.  Imagine we enter the function
-with an SError pending already.  In the current code if we decide
-to pend the new error that's fine, everything works.  However if
-we decide to deliver it directly then the pend flags should be
-cleared but they are not.  So we deliver the SError directly and
-then deliver the SError that was pending on the next exit or entry.
+On 2026/11/30 16:57, Uwe Kleine-König wrote:
+> On Thu, Aug 27, 2026 at 08:40:13AM +0000, Xianwei Zhao via B4 Relay wrote:
+>> From: Xianwei Zhao<xianwei.zhao@amlogic.com>
+>>
+>> Add support for Amlogic S7 PWM. Amlogic S7 different from the previous
+>> SoCs, a controller includes one pwm, at the same time,the controller has
+>> only one input clock source.
+> nitpick: s/,/, /
+>
 
-This bug can be triggered in the current code, however in a later patch
-in this series "KVM: arm64: nv: Re-inject a stored SError after the exit
-is handled" the bug will become much easier to trigger.
+Will do.
 
-In the current code this can only happen when userspace changes where
-the SError goes between two KVM_RUN calls.  For example, userspace
-injects an SError with the KVM_SET_VCPU_EVENTS ioctl while the vcpu is
-at vEL2 with SErrors masked, so KVM sets HCR_EL2.VSE.  Then userspace
-uses KVM_SET_ONE_REG to move the vcpu to L2 and injects a second SError.
-L1 takes SErrors from L2, so KVM delivers the second SError to L1
-straight away, but HCR_EL2.VSE is still set.  When L1 unmasks SErrors,
-it takes the first SError as well.
+>> Also use the kernel coding style for the empty of_device_id terminator.
+>>
+>> Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
+>> ---
+>>   drivers/pwm/pwm-meson.c | 13 ++++++++++++-
+>>   1 file changed, 12 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
+>> index 6f151464d7cc..2da958231719 100644
+>> --- a/drivers/pwm/pwm-meson.c
+>> +++ b/drivers/pwm/pwm-meson.c
+>> @@ -595,6 +595,13 @@ static const struct meson_pwm_data pwm_s4_data = {
+>>   	.npwm = 2,
+>>   };
+>>   
+>> +static const struct meson_pwm_data pwm_s7_data = {
+>> +	.channels_init = meson_pwm_init_channels_per_channel_clk,
+>> +	.has_constant = true,
+>> +	.has_polarity = true,
+>> +	.npwm = 1,
+>> +};
+>> +
+>>   static const struct of_device_id meson_pwm_matches[] = {
+>>   	{
+>>   		.compatible = "amlogic,meson8-pwm-v2",
+>> @@ -645,7 +652,11 @@ static const struct of_device_id meson_pwm_matches[] = {
+>>   		.compatible = "amlogic,meson-s4-pwm",
+>>   		.data = &pwm_s4_data
+>>   	},
+>> -	{},
+>> +	{
+>> +		.compatible = "amlogic,s7-pwm",
+>> +		.data = &pwm_s7_data
+> Missing , after the assignment to .data, but that is a pre-existing
+> inconsistency. If you want address it in a separate patch together with
+> consistently using `}, {` (or if you prefer `},\n\t{`) between the
+> entries.
+> 
+I will send a separate patch to address this later. For now, I'd prefer 
+to keep it consistent with the existing code.
 
-After the "KVM: arm64: nv: Re-inject a stored SError after the exit
-is handled" commit then kvm_nested_sync_hwstate() only stores a pending
-SError when the guest exits.  Then kvm_nested_flush_hwstate() re-injects
-the SError before the next entry.  In between, KVM handles the exit and
-may return to userspace.  If userspace injects an SError during that
-time, for example on an MMIO exit, the stored SError is still pending,
-without any change to the routing or masking.  So this patch has to come
-first before the re-inject path.
+>> +	},
+>> +	{ }
+> Further above there is a note:
+> 
+>          /* The following compatibles are obsolete */
+> 
+> I guess that doesn't apply to this new compatible and thus it should
+> better be added above that comment.
+> 
 
-Clear the pend flags unconditionally at the start of the function.
+Will do.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-229065@kernel.org/
-Fixes: ce66109cec86 ("KVM: arm64: nv: Take "masked" aborts to EL2 when HCRX_EL2.TMEA is set")
-Fixes: 77ee70a07357 ("KVM: arm64: nv: Honor SError exception routing / masking")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-v3: Add how the bug is triggered to the commit message
-v2: New patch
----
- arch/arm64/kvm/inject_fault.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
-index aa2011cc0d5a..0f6a89b65074 100644
---- a/arch/arm64/kvm/inject_fault.c
-+++ b/arch/arm64/kvm/inject_fault.c
-@@ -361,6 +361,10 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
- {
- 	lockdep_assert_held(&vcpu->mutex);
- 
-+	/* A new SError replaces any that is already pending. */
-+	vcpu_clear_flag(vcpu, NESTED_SERROR_PENDING);
-+	*vcpu_hcr(vcpu) &= ~HCR_EL2_VSE;
-+
- 	if (is_nested_ctxt(vcpu) && kvm_serror_target_is_el2(vcpu))
- 		return kvm_inject_nested_serror(vcpu, esr);
- 
-
--- 
-2.53.0
-
+> Best regards
+> Uwe
 
