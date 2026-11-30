@@ -2,78 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7F5606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AEE606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ETzvXpc1;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3YwTgyKX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7yJpgWC;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=kUvPvWIP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ORpLcK0Biws9gDrd7xpIQt0uSj+6MY/PtyC3D88faXg=; b=ETzvXpc1DrglS4
-	yF7SR54iOcf7EbJ3GdY/MnmOsvl3z/dAqqpG8EoM4jVED2HPlGgm3vN6Zkirp3kGXSRLTr1aqnVfJ
-	2HLyxgpZyauMDYMB/xk/sbxu+4v1w0nJDgnGXrwy2o9JbtD5gmtiledkmFoJqsRMWSVLA3PW3tZFo
-	oNqMjAEDJcf1iLh49LPsV+XVrXJMJkbp27wtSvYJm9fC1rmflv/ftiG9EneWPcx862oiOY5HH1XXO
-	cW6+xhNhNKJfdvk0uAWGNhipkF3TqZv+8dOVXgjqIPF/DeULe6bAJddUWi6cAkRAi9rAkHj1BTtCt
-	67tLHA6xH35Vjv1P9aXQ==;
+	List-Owner; bh=lnHvcoGQX6CqRUx+XMJ0gV0vHJrw6H+umAa2tOSAD2c=; b=m7yJpgWC9ubzF+
+	hcAtazdUoV82r0vEmOTc9RDv1EktZGWK0VsUoSaDiGEk376CjQIIeAgD1fa65F3z9wwkNVqPxnlC0
+	5BZFABYQ3RRCLEcr+3a7SwKaTvE1iMQIUQ+ioXKFTCjCaWNBaVzqXM+sN/BkhB87sU7JrijTqT34w
+	vPEl1OHBqJ+GmcZJGZOsAn8FKJ647FoPeEzwdJL/TnPAmB2gC9IJNGGYwCVCVPKXlSLB01N3mCSKy
+	TUHHrFpuTsXrAQaCdUQ+vJICv4Xfmc9C2YxiZiXu/zSrx53Wxdhnz5esOzdEJHUkCq65LENkQ1yal
+	APVxS0I5C0aj3oq1KWXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvpF-00000003ZxP-0yU0;
-	Mon, 30 Nov 2026 07:29:25 +0000
-Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
+	id 1xXvq1-00000003aBP-2vVW;
+	Mon, 30 Nov 2026 07:30:13 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvp7-00000003ZuM-2VX2;
-	Mon, 30 Nov 2026 07:29:22 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=ORpLcK0Biws9gDrd7xpIQt0uSj+6MY/PtyC3D88faXg=;
-	b=3YwTgyKXe3U3WZNWf/Hpzmva1eVzJmvIF5KZdEvnO3I97Z1T2FZQN3jghRdKgHOqeTgnsefF5
-	8gCwjrvCuNmdcIbFQ6R91DU7HdgIeusfEn14/IiW3bVuHUNL7SlAM231BQ2sQ+a5w34nm/INHKX
-	Zf9xLEqbdOEZQjN3rDTKBis=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdFwt2MgjzcZxt;
-	Mon, 30 Nov 2026 15:27:58 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id D33104056E;
-	Mon, 30 Nov 2026 15:29:12 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 15:29:11 +0800
-Message-ID: <228f8604-b48c-47dc-84f2-6056b19a2695@huawei.com>
-Date: Mon, 30 Nov 2026 15:29:11 +0800
+	id 1xXvpv-00000003aA2-34wS
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 07:30:12 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b6ZzaWGpfe6KgozcEJChNZ8WCx/wWvVzXIJ9Ob9rMMGw4kPafEmPE2yQTcetDM/C+cqVhxDyF154ov3mM0CXs14j8RTHAXwzknpQ1toaRFU2YBqgezfyTovfkubNGGRgqbHld4X1QnRZhGBWRWUe/ghKZbYhLI6HDEwslOs5jX/ZpKeQFWtAkw5tuZpvA6cGHzbs7l1yjClHLM7HN+H6yvYIoKo1FLiiTvxkIy2yBxiVkZqDvZoLURV5T/BaM1Cd8k4Pa6PuuUiSRRjlKIbBH6D9sDJWojvCqMbkBnYI3vqCXGDMQxWRG+jJE69z3AP9KhwbN8JKAzJ+0NZFl3qReg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lnHvcoGQX6CqRUx+XMJ0gV0vHJrw6H+umAa2tOSAD2c=;
+ b=r2eP6qBmFPN6XAYpaOs9b9d7OBGnH/9tWGTzaU+46eWME+Fj80bBrlp/JXE+oeEAFdIhhMpX96l8m1DOADJTKD7CJLJR15Q1s5EYjAaQfY6pB03auFf3rB2NlSQU2Tgu1D0PZ7BvUI+xe9BrFY8H2LrfoMYj6/8pmZETPMqZTZvPwJNOwW0Gei6nvKlsgkYie67unhaJaYxAmJbzl3MINSx/bUvXCW8ffeGM1FK64ZiAjLGCYBnmgSVWDAl1PL9jAe9aBbDqNMJHTkdG9rnUN7aDBhs4Q+u92czQExQ8aiW4wLT8vXieWXsjf3h5cB+3RBKJRmSgjneep/jngvqXkA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=mail.sdu.edu.cn smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lnHvcoGQX6CqRUx+XMJ0gV0vHJrw6H+umAa2tOSAD2c=;
+ b=kUvPvWIPGa/npE3yzHzFaTaQ3racqRuGYsKWfh9PyvTtxt0BnpwPJoY9aIC6AGBBBeZv8/WyU/vywRIyag7P4QEh6tojaZLPKdd0CFziCNQLFW9Y2um441R8YvbhIhLHA9sy5HA8QkFfuP1lrjSiv1x9Ls/6cutmaJKuaabtrf4ZHJOer5LL4zsnghqzqa5HY904a6EatlubSlJ6CwZLt8nnTfujC/MAhtOJAqOZQ3VZvt3G4jNH0cEMBBfDIUOcjvmOQca/ymQA47p3mmAG3p/weSwMFNtz23D9Pb94DIrxAy/xoo3Z/sEYGPMnWXO4VdgDKwghAIF9EO96NdI7/Q==
+Received: from PAZP264CA0090.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1fa::17)
+ by PAVPR10MB7137.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:315::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.4; Mon, 30 Nov
+ 2026 07:29:59 +0000
+Received: from ZR1PEPF0000E6B9.eurprd07.prod.outlook.com
+ (2603:10a6:102:1fa:cafe::41) by PAZP264CA0090.outlook.office365.com
+ (2603:10a6:102:1fa::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 07:29:59 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ ZR1PEPF0000E6B9.mail.protection.outlook.com (10.167.241.72) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 07:29:58 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 08:31:03 +0100
+Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 08:29:57 +0100
+Message-ID: <f0907722-4978-4a57-b90e-ab56a0514cc9@foss.st.com>
+Date: Mon, 30 Nov 2026 08:29:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: yunhui cui <cuiyunhui@bytedance.com>
-CC: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <fenghuay@nvidia.com>,
-	<shuah@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kselftest@vger.kernel.org>, <kunit-dev@googlegroups.com>,
-	<linux-doc@vger.kernel.org>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
- <CAEEQ3wkhVy1Zo5pW_JMi7tC+CJ0dzwe+v_DscZNVToyybE+rRA@mail.gmail.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <CAEEQ3wkhVy1Zo5pW_JMi7tC+CJ0dzwe+v_DscZNVToyybE+rRA@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: st: Remove the GPIO banks on teardown
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>, <linusw@kernel.org>,
+	<srini@kernel.org>, <broonie@linaro.org>
+CC: <linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>,
+	<liguangshuo@mail.sdu.edu.cn>
+References: <20261129094738.1691730-1-202300460064@mail.sdu.edu.cn>
+Content-Language: en-US
+From: Patrice CHOTARD <patrice.chotard@foss.st.com>
+In-Reply-To: <20261129094738.1691730-1-202300460064@mail.sdu.edu.cn>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6B9:EE_|PAVPR10MB7137:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4b22dec3-a5fa-41b0-d6bc-08df4eb3bcc5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|22082099003|18002099003|56012099006|11063799006|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: FmUQ2RuHUzSO7gvJL49t8PKs3uJAJKB0bDwd/D2IiOkfb5Nzzig9trd9pPNbdkCmgVAmiPKC/jVBILI6kHjpBN7/bcki67tTqb7joueUyLu1I6nKEioui/rYNhGo0ovog4a6TJ9QIeTzQf8wTsm9ZqJ5E3rPY+RrIk39PFIpKNXk6FNIeaCS9+sX/XEz6WCL+Ib9ZbN4149cyNuGszUTs1UtgdU3zmajmM8awlFHYhCpfWjsl7ipshUa3YaRoK3NOhqGwl/OtXPauT4MJjtFOQPjpCDYXomMj2gUv0zv55cbhP95Yz9jJxGI/K657ImfVzw0NmufqWv42ezNzPQo0CjpS1/6Apq6lccWn/UKim0IN/KooXQqXBHr5Th2PLV+8eyRMXQhmUlE+XIPAAHmRCY4NdHnnjVt3wHIdLaCRPR8Xh1M37JpnRyEHCSZgBGZX7TqOpBmdlfmezx2BPipVShgyCbjGKfGblnBTfnAylHQ3/7pX3x2pBtPTUGjMglVJewwLDdXLMlANQ4rCAD96FN+Nqf2FAxCQjjV+NYv1y4+tBfTyb0szUJwWqI46w/97dt/Hax9+dEt1F1oCWgMNYOVxxLp6yFbFl8dJuIbZ4NwfA5s4SAbe0P887zwJgl2p10Mg+HFTDG5P/hmDBReb44k3MzU/hH8P6MFGLLxo/0EgqcaE3lIhWZrhOkzHa36Ric9Mo7WIhhAzR1M796Tsw==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(22082099003)(18002099003)(56012099006)(11063799006)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 7z6phH+LQH2xB/KK5VhPd09EgvWEemZldSxQepIfkTGVZThk5yigpX60ptx6VdiO2c6crIy/V7l+USaSpX+OmPC5UdTyJFVkWAXPDCsmqlPj7KbdwUTlUA9W85+5a+gdtbHwIPnwlBOvzWM2bOfkHEnvDmT4MqhsKr+HkZ3AOIvuKU1uH/do5S5QEmGE7jt7O3FJGCj0ODW1zxBdpzRXoW0wqEnsXCLeaIbXECo2WwxLTKjH67LMY/eNlr49f/I6xxwizL7TXbI60b1G6x0ayDoZKUAtuXuQs5KEdEziZ40TPazlrl0z89mTDf874YdVmHXL5nQHrHeBGB1+AXBozuGB5jbYgnTWDVeV6uK3XHOcmYg00kRTvldzJYtM9P2XYf5DjB2CL6qhbJmkctwDTniMfSMAxUXVDkqNqV25rANJ5b6NXfD3sXO0o6mrdK7p
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:29:58.2813
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4b22dec3-a5fa-41b0-d6bc-08df4eb3bcc5
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E6B9.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7137
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_232920_331892_B418812D 
-X-CRM114-Status: GOOD (  24.84  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261129_233008_414141_08BFFFB3 
+X-CRM114-Status: GOOD (  13.65  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,155 +125,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-在 2026/11/30 14:56, yunhui cui 写道:
-> Hi Jinjie,
+On 11/29/26 10:47, Tian Xuechen wrote:
+> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 > 
-> On Mon, Nov 30, 2026 at 2:15 PM Jinjie Ruan <ruanjinjie@huawei.com> wrote:
->>
->>
->>
->> 在 2026/11/30 10:29, Yunhui Cui 写道:
->>> Some resource controllers can accept a wider request-ID namespace than
->>> the number of configuration entries they provide. Arm MPAM PARTID
->>> narrowing is one example: requests carry a PARTID, while an MSC maps it
->>> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
->>
->> We have been working on narrow partid  for a long time. Could you please
->> drop the patches related to MPAM narrow partid?
->>
->> Link:
->> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+> Each bank publishes a GPIO chip backed by managed storage. A later
+> probe failure or driver removal frees that storage with the chip
+> still registered. Manage each GPIO registration with the device.
 > 
-> Thanks for pointing me to the v10 series.
+> This issue was found by our static analysis tool under development.
 > 
-> This RFC focuses on the generic resctrl logical-control-ID framework.
-> It is not intended to modify or extend MPAM's Narrow-PARTID
-> functionality itself.
+> Fixes: 701016c0cba5 ("pinctrl: st: Add pinctrl and pinconf support.")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+> ---
+>  drivers/pinctrl/pinctrl-st.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> The idea is for generic resctrl to provide a common lifecycle, with
-> each architecture backend integrating according to its hardware model:
-> x86 retains its direct-index behavior, MPAM implements the
-> mapped-controller interfaces, and a future RISC-V CBQRI backend can
-> use the same framework.
+> diff --git a/drivers/pinctrl/pinctrl-st.c b/drivers/pinctrl/pinctrl-st.c
+> index dc23599764e2..6886fcb37977 100644
+> --- a/drivers/pinctrl/pinctrl-st.c
+> +++ b/drivers/pinctrl/pinctrl-st.c
+> @@ -1565,7 +1565,7 @@ static int st_gpiolib_register_bank(struct st_pinctrl *info,
+>  	}
+>  
+>  skip_irq:
+> -	err  = gpiochip_add_data(&bank->gpio_chip, bank);
+> +	err = devm_gpiochip_add_data(dev, &bank->gpio_chip, bank);
+>  	if (err)
+>  		return dev_err_probe(dev, err, "Failed to add gpiochip(%d)!\n", bank_num);
+>  	dev_info(dev, "%s bank added.\n", range->name);
+> 
+> base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
 
-Hi Yunhui,
 
-Don't you think it is too early to provide a framework now?
+Hi Tian
 
-Currently, the narrow partid on the mpam side cannot work properly on
-the mainline, and RISC-V seems to have only just started providing
-support. There are some suggestions from James on v8, where he
-recommends implementing the simplest static narrow partid first.
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
 
-Should we follow James's suggestion in v8 and ensure that these features
-work properly across different architectures before considering the
-framework?
-
-v8:
-https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
-https://lore.kernel.org/all/88c6c8cd-5da7-4c28-8d5c-7d6489e5913f@picoheart.com/
-
-> 
-> The current series is based on next-20261127, which does not include
-> the v10 patches, so the MPAM backend changes are implemented against
-> the current code. In a subsequent revision, even if v10 has not been
-> merged, I can use it as the base for the MPAM part and rebase this
-> series on top of it.
-> 
-> Thanks,
-> Yunhui
-> 
->>
->>
->>> expected to need a similar mapping from request RCIDs to controller-local
->>> entries. Resctrl currently uses one ID both to identify a control group
->>> and to select its hardware entry, so the smallest table limits the number
->>> of groups exposed to user space.
->>>
->>> The framework uses a logical control ID in generic resctrl while each
->>> architecture selects a hardware entry according to its own model:
->>>
->>>                          generic resctrl
->>>                         logical control ID
->>>                                 |
->>>              +------------------+------------------+
->>>              |                  |                  |
->>>             x86             arm64 MPAM       RISC-V CBQRI
->>>         direct index        MSC mapping     mapping (proposed)
->>>              |                  |                  |
->>>        hardware entry     internal PARTID    controller entry
->>>
->>> Without controller-local request-ID mapping, the same request ID directly
->>> indexes every controller. If g1 configures only A and g2 only B, g1
->>> cannot select its private entry in A and B's root entry while g2 makes
->>> the opposite selection. Each group therefore consumes an entry in both
->>> controllers. Controller-local mapping makes these selections independent,
->>> so A needs entries only for the root group and g1 while B needs only the
->>> root group and g2.
->>>
->>> This series gives control groups logical IDs. A new group initially
->>> selects the root policy and consumes no private entry on a narrowing
->>> controller. Its first explicit policy write allocates and programs an
->>> entry only on the affected controllers, then publishes the
->>> request-to-internal ID mapping. Controllers that have not been configured
->>> continue to follow the root policy. A same-value write still creates a
->>> private policy, so a later root update does not change it.
->>>
->>> Entry reservation is completed before a multi-controller policy update
->>> and mapping changes are published only after the entries are programmed.
->>> Group removal maps requests back to the root entry before an internal
->>> entry or logical ID can be reused. CDP keeps separate data and code root
->>> entries so the default policies remain distinct.
->>>
->>> Identity-mapped architectures retain their current behavior, and I/O
->>> allocation continues to address a hardware entry directly. The generic
->>> framework supports both direct-index and mapped controllers. The RISC-V
->>> backend itself is outside this series.
->>>
->>> Base: next-20261127
->>>
->>> Yunhui Cui (13):
->>>   resctrl: Introduce interfaces for logical control IDs
->>>   resctrl: Add prepare, commit and abort hooks for control updates
->>>   resctrl: Add a release hook before logical control ID reuse
->>>   arm_mpam: Record PARTID narrowing capacity per MSC
->>>   arm_mpam: Select PARTID narrowing per component
->>>   arm_mpam: Add an internal PARTID allocator
->>>   arm_mpam: Add request-to-internal PARTID mapping
->>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>>   arm_mpam: Separate request and internal PARTID limits
->>>   arm_mpam: Map CDP data and code defaults separately
->>>   arm_mpam: Add kunit tests for PARTID narrowing
->>>   selftests/resctrl: Add a test for control ID allocation and reuse
->>>   docs/resctrl: Document logical control IDs and hardware entries
->>>
->>>  Documentation/filesystems/resctrl.rst         |  88 ++
->>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>>  drivers/resctrl/mpam_internal.h               |  25 +-
->>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>>  fs/resctrl/rdtgroup.c                         |  18 +-
->>>  include/linux/resctrl.h                       |  17 +-
->>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>>
->>
-> 
-
+Thanks
+Patrice
 
