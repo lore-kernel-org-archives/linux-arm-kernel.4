@@ -2,64 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FD9606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 01:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048B5606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 01:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qslpI0HP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoM0arai
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3+jGG5kC;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=WU68Buyg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=45tYfNU5L2c61+VDuCQj1oBKHzKSQx02FGC5ybdN4uE=; b=qslpI0HPmlDrADE4tGrx8ZY2hR
-	aghfUISCQ+6Ulk1Gg8ufbHxRHDh2Bf7DMel+bHgagU6863iJmGx7dnfwVysuU1GQUqRNWiCiL/wAz
-	iIEuGr9MLz601A+8965mI52DprjZPJ4KsOPQEb6XHCzyg55iUSBboRxUwTc8qUrcIwMpnjlkFLhMm
-	MioZ1Q2R9VdDtCRB2ZV5yYyNSBZ9bL/8Ec2d37a3mZcukr2FplixMlNZvrudlQ3A/8/l3OvuV9qlt
-	8yctQzONiJcDp0xGomPCMBqyOXKlpHcZJD1yMh8kQPfTpVXG9SORFaJV0p19L82R8PSCHX0CTm4Nz
-	mOYwsH4w==;
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Y5YeLQW6sQ1eut82i7RoVyOopuSEgRMJLsV/DiX99Uk=; b=3+jGG5kCt276UN
+	rR+T/9ex1C6+0mip8Qnavy71qmvbww9L6l70U40ttRXMBCPnV1iZmoV2iAhKGfr36dP64esglGTNZ
+	hyLzqZyujmp8mD51o+4GMXLvQy8WVDND3fw41xF3OQDqbX0AQVTG6wMCw09MdH4sUtnx+rApKgosC
+	jkB2zbfzfFWF4Vq56j5y3wPTabO8kgQnJ87UtiqAwIX44sr78T+zvfGZasrrP2ZqnyNRzckkKin4q
+	MNwiD5eVAEbuLVREvjnqLKt36IQk1Bsos4Am4Kc6GihHA7zODAmD3dgmJ2RNyKggVPIi/GaMeq8CN
+	LHXyNPSGZMI04cfGysRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqCw-00000002pJq-2Pi6;
-	Mon, 30 Nov 2026 01:29:30 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXqW5-00000002rrQ-3GCi;
+	Mon, 30 Nov 2026 01:49:17 +0000
+Received: from mail-m83202.xmail.ntesmail.com ([156.224.83.202])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqCu-00000002pIy-2PRW
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 01:29:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E9134618EB;
-	Mon, 30 Nov 2026 01:29:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2FA21F00898;
-	Mon, 30 Nov 2026 01:29:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796002167;
-	bh=45tYfNU5L2c61+VDuCQj1oBKHzKSQx02FGC5ybdN4uE=;
-	h=From:To:Cc:Subject:Date;
-	b=IoM0araiCy/NRlXp/YYJizzfXdwYn2mC0HqUUOkV322QE954yvxvxRuD50T28uUi/
-	 DWnXD8tqoCbfd4JutTPFuKpIbdUaDnSCBKpUwrMu2pkp50vctJ8h952GU7WhBDDuCf
-	 DpYPJATpKARa3NtGqLY5EWJgxI0TJTx+lPGrtQtH2Jwe0oZ/VUsYzrDXojWhvhrz+d
-	 4xeD7/aQrXpc6VLOmmssY8mG3uN7oz1mlxz5S00QpEzlLDO91RJqdlGdZAgSeMzQpg
-	 YbzErKogk/NpWtjUCmedNDduWn9PyV5qKuSswnC6CxG0fWPutT5efi/cX09DKpptyM
-	 DcHd0yKFPKT/Q==
-From: Sasha Levin <sashal@kernel.org>
-To: Will Deacon <will@kernel.org>,
-	Marc Zyngier <maz@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] clocksource/drivers/arm_arch_timer: Make the read_sched_clock_is_arch_counter() stub inline
-Date: Sun, 29 Nov 2026 20:29:25 -0500
-Message-ID: <20261130012925.921019-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	id 1xXqW1-00000002rqt-417n;
+	Mon, 30 Nov 2026 01:49:16 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566c69bf2;
+	Mon, 30 Nov 2026 09:49:00 +0800 (GMT+08:00)
+Message-ID: <1c5a8286-d61f-4c7c-b2ff-33aac9018abe@rock-chips.com>
+Date: Mon, 30 Nov 2026 09:48:47 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Heiko Stuebner <heiko@sntech.de>,
+ Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
+ <20261129100436.290926-1-gahing@gahingwoo.com>
+ <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <47C82988-469A-4998-97EE-1D7E770C4EFB@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa22a241fd303a7kunm7261fa97131dd6d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTENJVkIfTh1MGhpIH0gYTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=WU68BuygVuuKZf6FkxZrmw57Wr59VfBv+U1ikhHkgX+O0kFrGoNxuQDsZ0bxihryngY28HLkZn51eDReLA71SzXgvNR+eI/NKdUkDxHH0bK832AfUxjds0h1F4d2C6TmP9LI2mjNwXNImnWUoYBp0nugd+8vx0P+c6FJMyFnihg=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=Y5YeLQW6sQ1eut82i7RoVyOopuSEgRMJLsV/DiX99Uk=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_174914_784291_056A8CD1 
+X-CRM114-Status: GOOD (  20.00  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,52 +79,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The !CONFIG_ARM_ARCH_TIMER stub of read_sched_clock_is_arch_counter() is
-a plain static function in a header. A file that includes
-<clocksource/arm_arch_timer.h> without the arch timer enabled and does
-not call it gets an unused function, which breaks x86_64 allmodconfig
-(COMPILE_TEST builds of rpmh-rsc.c and qcom_stats.c with CONFIG_WERROR):
+Hi,
 
-  In file included from drivers/soc/qcom/rpmh-rsc.c:30:
-  include/clocksource/arm_arch_timer.h:113:13: error: 'read_sched_clock_is_arch_counter' defined but not used [-Werror=unused-function]
+On 11/30/2026 12:40 AM, Francesco Saverio Pavone wrote:
+> Hi Jiaxing,
+> 
+> Thanks, that fills in a lot.
+> 
+>> A CM5-IO running Fedora (where rockchipdrm is built as a module) showed
+>> none of these faults across 16 boots in September (7.3.0-rc3-next). I
+>> suspect clk_disable_unused gates the VOP clocks before the module gets
+>> a chance to load, though I haven't verified that yet.
+> 
+> With rockchipdrm built in, the VOP here binds at 0.23 s, with the two
+> stall timeouts, long before the late initcalls that switch off unused
+> clocks and power domains (around 2.8 s). So I built plain v7.4-rc4 with
+> DRM_ROCKCHIP=m and booted it three times on the ROCK 5B+, changing only
+> the command line:
+> 
+>  (nothing added)     no rk_iommu errors
+>  clk_ignore_unused   no rk_iommu errors
+>  pd_ignore_unused    two stall timeouts and a page fault at 13 s
 
-Make the stub static inline, like the other stubs around it.
+For clk_ignore_unused and pd_ignore_unused, see this series:
 
-Fixes: 71c11e8be95d ("clocksource/drivers/arm_arch_timer: Add read_sched_clock_is_arch_counter() predicate")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261127235920.1xBAAn8s-lkp@intel.com/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Built drivers/soc/qcom/rpmh-rsc.o and qcom_stats.o with x86_64 allmodconfig
-(gcc 16) on top of arm64 for-next/perf: both fail before, both build after.
+https://lore.kernel.org/linux-clk/20260626-clk-sync-state-v1-0-4156d8196dc8@redhat.com/
 
- include/clocksource/arm_arch_timer.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> In all three the module binds the VOP about 0.5 s after the late
+> initcalls, and the bind itself is clean. So with a module it looks like
+> the power domain being switched off, not the clocks, is what stops the
+> firmware window. One boot each, and all three had
+> drm_client_lib.active= set; a built-in kernel with that option still
+> shows the timeouts at bind.
+> 
+> I have not seen POST_BUF_EMPTY or a bus error here, only the timeouts,
+> plus the page fault line on plain mainline. On mainline the same pair
+> comes back once about 13 s into the boot, which may be your "on every
+> DRM enable".
+> 
+> Quiescing at ExitBootServices sounds like the practical fix for now,
+> and it is probably worth raising with the firmware project for this
+> board too. The identity mapping would be nicer, since it keeps the
+> picture, but that is the get_resv_regions work in rockchip-iommu, and I
+> would rather hear from Robin or Joerg whether they want it done that
+> way.
 
-diff --git a/include/clocksource/arm_arch_timer.h b/include/clocksource/arm_arch_timer.h
-index 84cdbaffcfb5e..f74e0d4d913e4 100644
---- a/include/clocksource/arm_arch_timer.h
-+++ b/include/clocksource/arm_arch_timer.h
-@@ -110,7 +110,7 @@ static inline bool arch_timer_evtstrm_available(void)
- 	return false;
- }
- 
--static bool read_sched_clock_is_arch_counter(const struct clock_read_data *crd)
-+static inline bool read_sched_clock_is_arch_counter(const struct clock_read_data *crd)
- {
- 	return false;
- }
+This looks more like some kind of hack.
+Why not just use iommu_map() to establish a 1:1 mapping?
 
-base-commit: caee2c799f896b49f5247db3b2c4bf3926b0738a
+
 -- 
-2.53.0
+Best, 
+Chaoyi
 
 
