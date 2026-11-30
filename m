@@ -2,78 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601FD606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEB0606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WWKCVJg4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBIU6x1W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Np6ttaVA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzdFTnYM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5Wi7njAo9rGDjTkU+AIMOQ68aYGLtwviHQ89Lv18Mzo=; b=WWKCVJg4unJthA
-	uy/4UKDZVCMiUz2TKgjp2snJMOvvH9dQ6HmtLNuT2Lf1xlxmb+XNAiJOza+f8lJet9jbUkn5QTDNL
-	CU1uODA6amM8qB4ddsKax7jFh3VtvjjGsl6qLlulK8Ja3MU8hNJPY8PVwElm2feSxezQLw3Cpx0NT
-	3N1HQHcCbhuz8cxKEnXBU6J2urmWIGiO4am707XTJiz0R8NmganMkDArD9rb3CVfzGZ3arbqvFp3/
-	yr8dZAEdkLBmiPpnNg3kl2HhmZKXbtWBsAWCw6UZRImt3xJnWc5/KbpYT1KpLtDFJpjDUlraY9M04
-	DxQCxZIkpImWB/C6VaYQ==;
+	List-Owner; bh=gzNklG0j7/QTiDrVxysjj1rKQMlHcHWT5EiAb6MbDug=; b=Np6ttaVAFnGAX6
+	neGrBntAdg5MtNrukAOshTkVRAoK3nJPDh7IWe5OXSTYP/9cXzPAZ0al2IEcdscAMk/qPBUdg8FWf
+	w3D9XYsaEpv5SJV9nIWZ5NXhkiij0lFhBzW1Go/ZvOZ4iU3BIN1lcwTXh/rAxuCZKdcRvYt1YTBOA
+	azJ4ldjy/CpCw2d9FK8ZNxi3F+64EcacsfKJbflB9S9JObwJPgsanhsJ1p5teL1mCQptUE3UCpAXb
+	vvYqZCnt9VTb4iheP229LL1sWDNO4DU/yqYp5mjlZSIOIfALFYpdkjHasHO7gE4yknD+K7AuWNj0x
+	beBByAoh8P5J2aLBo5Yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4UT-00000005IyA-2k9F;
-	Mon, 30 Nov 2026 16:44:33 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xY5QS-00000005VXQ-2Zi8;
+	Mon, 30 Nov 2026 17:44:28 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4U7-00000005ImH-3PWx
+	id 1xY5QM-00000005VWw-418m
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 16:44:13 +0000
+	Mon, 30 Nov 2026 17:44:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8D642414A3;
-	Mon, 30 Nov 2026 16:44:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A351F00925;
-	Mon, 30 Nov 2026 16:44:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E6700605CD;
+	Mon, 30 Nov 2026 17:44:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DAB01F000C1;
+	Mon, 30 Nov 2026 17:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057051;
-	bh=5Wi7njAo9rGDjTkU+AIMOQ68aYGLtwviHQ89Lv18Mzo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QBIU6x1W0xeAvMmLdE9gS1RFHeJfpT31FESyr3Bcnxt9z97S5o2/Dwava2GfuYYe5
-	 KDa+/yHniyERkxPBN8S0vDIFkTG6KKeR1wyq4+U1LMYVAPMbpXFnz+Gv86pxHwtflS
-	 XcjQLhg2a5c5Vi2IjH/fAECLZZL99wTc9K+3BPLhN7a2d52J08NHCcIdRUWzMnr8Qx
-	 4p712EBeflFz979QvLuNwDne/jEnBMgjnpQqq1MICFc+wQ7idhQWiZD01W3qEtWz9X
-	 lhpfMu4MXzb8knEb3xfRgF7lRf2v1ebflyfEUrYwwpJtQ7GJg+kv25iosZ3WK7t1Kz
-	 RN5sUy15jS/wg==
-From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:57 +0000
-Subject: [PATCH v22 16/16] KVM: selftests: arm64: Add GCS EXLOCK exception
- emulation test
+	s=k20260515; t=1796060661;
+	bh=gzNklG0j7/QTiDrVxysjj1rKQMlHcHWT5EiAb6MbDug=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=lzdFTnYM8i7wFwCwJBjw1g5c7swjAoNa4iJpxYWlu3IU1POBEFWMLjOmlSDYcMVfY
+	 Vf3JNhJm0fYEZEqIXtEXjsbA7ywgHWDZBvs46cQUiXiNeG3CzuPBhlBiyreuI2dCgL
+	 LfaUNed5pSx9wVMeUrrWgRKuy9jsN5AB2J3YJ1Lof1YyeOgBVVFoEYIHULe11xSVyZ
+	 +yadbwCLy25cCJfo+Bfeu6BehcPW66mJfndOAIu1TTjJQn9uKC9Zy+lbJOWuTrtI2N
+	 pdwIQH7qCfhbCVD+W+VSfc4t6OyZ6Jpds5vq3PTeBzFNfJmFzZHLzn8ic6fQv2DK11
+	 cxLnNpzkGVDiQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-16-80454edf47ea@kernel.org>
-References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
-In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>, 
- Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Shuah Khan <shuah@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Peter Maydell <peter.maydell@linaro.org>, 
- Leonardo Bras <leo.bras@arm.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
- Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, 
- linux-doc@vger.kernel.org, kvmarm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mark Brown <broonie@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17308; i=broonie@kernel.org;
- h=from:subject:message-id; bh=SQEmc0JKJQBfnBWk9fI+5nP7juwhFJ/d/6VPQVHnVvg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l3ekM56dtjjhAeupaKZJAsu3fJdsPK9eZNS1U4Z55
- mzfxOqCjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExk/1+G/w4dLE2P24zXH/7x
- v3br+8jTZ+J3ShcYsy2scmZzcdv88QrDP+WoDpHbzIYfK2S0fJdPe536Xm9+U0rZhP8ak9T5/a+
- +YAEA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Subject: Re: [PATCH] clk: aspeed: Manage AST2700 gate and divider clocks
+From: Brian Masney <masneyb@kernel.org>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: ryan_chen@aspeedtech.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
+ jbrunet+clk@baylibre.com, joel@jms.id.au, andrew@codeconstruct.com.au, 
+ billy_tsai@aspeedtech.com, linux-clk@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261130-7242f82796-u04-0@mail.sdu.edu.cn>
+References: <20261130-7242f82796-u04-0@mail.sdu.edu.cn>
+Date: Mon, 30 Nov 2026 12:44:16 -0500
+Message-Id: <179606065608.299249.11649845308855077940.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4361; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=A5G6Z1YXjgm6XNb1su+DkvkoQYFdnUx0+O3elRGfIno=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5t358FLVONMA66qeHxymLZRHvHkfOnswU4KewMvim5
+ OF3u+9t6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiDFsZ/gpt9pqsoJqxvOvH
+ 16MWnNvc+CJWiew4vansLpf7/5Iq3veMDHtemebZfT1lvPj5hf/mLl7nXnzet/xDedCknq/Hlt1
+ X3M0HAA==
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,559 +87,120 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When running in vEL2 ERET is emulated, this means that we must emulate
-the behaviour of GCSCR_EL2.EXLOCKEN.  As per DDI0487 R_WTXBY
-PSTATE.EXLOCK is set to the value of GCSCR_ELx.EXLOCKEN when taking an
-exception to the same exception level.  As per DDI0487 R_TYTWB if on
-exception return to the same EL, GCSCR_ELx.EXLOCKEN is 1 and
-PSTATE.EXLOCK is not 1 then the exception return is illegal, and as per
-the pseudocode for the registers writes to SPSR_ELx and ELR_ELx will
-generate exceptions.
+Hi Guangshuo,
 
-Add a test that validates that we set PSTATE.EXLOCK, checking that
-behaviour is seen by vEL2 consistent with it being set.
+> The AST2700 driver registers the custom gates and table dividers without
+> arranging cleanup. They can outlive the register mapping and lock that
+> they use on probe failure or unbind.
+> 
+> Use managed registration for both clock types and allocate the gate
+> alongside its registration.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/clk/aspeed/clk-ast2700.c | 30 +++++++++++++-----------------
+>  include/linux/clk-provider.h     | 22 ++++++++++++++++++++++
+>  2 files changed, 35 insertions(+), 17 deletions(-)
+>
+> diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
+> index 495b7fa3395b..6c67f89e9d20 100644
+> --- a/drivers/clk/aspeed/clk-ast2700.c
+> +++ b/drivers/clk/aspeed/clk-ast2700.c
+> @@ -826,10 +826,9 @@ static struct clk_hw *ast2700_clk_hw_register_gate(struct device *dev, const cha
+>  {
+>  	struct clk_init_data init = {};
+>  	struct clk_gate *gate;
+> -	struct clk_hw *hw;
+> -	int ret = -EINVAL;
+> +	int ret;
+>  
+> -	gate = kzalloc_obj(*gate);
+> +	gate = devm_kzalloc_obj(dev, *gate);
+>  	if (!gate)
+>  		return ERR_PTR(-ENOMEM);
+>  
+> @@ -847,14 +846,11 @@ static struct clk_hw *ast2700_clk_hw_register_gate(struct device *dev, const cha
+>  	gate->lock = lock;
+>  	gate->hw.init = &init;
+>  
+> -	hw = &gate->hw;
+> -	ret = clk_hw_register(dev, hw);
+> -	if (ret) {
+> -		kfree(gate);
+> -		hw = ERR_PTR(ret);
+> -	}
+> +	ret = devm_clk_hw_register(dev, &gate->hw);
+> +	if (ret)
+> +		return ERR_PTR(ret);
+>  
+> -	return hw;
+> +	return &gate->hw;
+>  }
+>  
+>  static void ast2700_soc1_configure_i3c_clk(struct ast2700_clk_ctrl *clk_ctrl)
+> @@ -994,13 +990,13 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+>  
+>  			reg = clk_ctrl->base + divider->reg;
+>  			phw = hws[divider->parent_id];
+> -			hws[id] = clk_hw_register_divider_table_parent_hw(dev, clk->name,
+> -									  phw,
+> -									  0, reg,
+> -									  divider->bit_shift,
+> -									  divider->bit_width, 0,
+> -									  divider->div_table,
+> -									  &clk_ctrl->lock);
+> +			hws[id] = devm_clk_hw_register_divider_table_parent_hw(dev, clk->name, phw,
+> +									       0, reg,
+> +									       divider->bit_shift,
+> +									       divider->bit_width,
+> +									       0,
+> +									       divider->div_table,
+> +									       &clk_ctrl->lock);
+>  		} else if (clk->type == CLK_GATE_ASPEED) {
+>  			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
 
-We nest handling of two exceptions to allow us to both observe and
-modify PSTATE.EXLOCK, checking that expected exceptions are generated
-for ERET.  In order to cover both hardware programming and emulation the
-first exception is done with both UDF (for hardware) and HVC (for
-emulation).
+The changes to this file look correct and need to be one patch.
 
-We also attempt to write to both SPSR_ELx and ELR_ELx, again using a UDF
-or HVC handler to control PSTATE.EXLOCK. We do all this both with and
-without having enabled EXLOCKEN, though only for code running at EL2 due
-to framework limitations.
+>  
+> diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
+> index a355d1ee5189..ff5425171101 100644
+> --- a/include/linux/clk-provider.h
+> +++ b/include/linux/clk-provider.h
+> @@ -1019,6 +1019,28 @@ struct clk *clk_register_divider_table(struct device *dev, const char *name,
+>  				       (width), (clk_divider_flags), (table), \
+>  				       (lock))
+>  
+> +/**
+> + * devm_clk_hw_register_divider_table_parent_hw - register a table based divider
+> + * clock with the clock framework
+> + * @dev: device registering this clock
+> + * @name: name of this clock
+> + * @parent_hw: pointer to parent clk
+> + * @flags: framework-specific flags
+> + * @reg: register address to adjust divider
+> + * @shift: number of bits to shift the bitfield
+> + * @width: width of the bitfield
+> + * @clk_divider_flags: divider-specific flags for this clock
+> + * @table: array of divider/value pairs ending with a div set to 0
+> + * @lock: shared register lock for this clock
+> + */
+> +#define devm_clk_hw_register_divider_table_parent_hw(dev, name, parent_hw, flags,  \
+> +						reg, shift, width,	      \
+> +						clk_divider_flags, table,     \
+> +						lock)			      \
+> +	__devm_clk_hw_register_divider((dev), NULL, (name), NULL, (parent_hw),     \
+> +				  NULL, (flags), (reg), (shift), (width),     \
+> +				  (clk_divider_flags), (table), (lock))
 
-For completeness we also inject a range of exceptions with
-GCSCR_ELx.EXLOCKEN set, ensuring that PSTATE.EXLOCK is set
-appropriately.
+This needs to be split out into a separate patch. Also the reg and other
+line starts don't line up with the dev parameter. The \ line
+continuations at the end don't line up with the first line.
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- tools/testing/selftests/kvm/arm64/gcs_exceptions.c | 500 +++++++++++++++++++++
- 2 files changed, 501 insertions(+)
-
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c..d6e7d049ff99 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -186,6 +186,7 @@ TEST_GEN_PROGS_arm64 += arm64/host_sve
- TEST_GEN_PROGS_arm64 += arm64/hypercalls
- TEST_GEN_PROGS_arm64 += arm64/nv_pre_fault_memory_test
- TEST_GEN_PROGS_arm64 += arm64/external_aborts
-+TEST_GEN_PROGS_arm64 += arm64/gcs_exceptions
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
- TEST_GEN_PROGS_arm64 += arm64/psci_test
-diff --git a/tools/testing/selftests/kvm/arm64/gcs_exceptions.c b/tools/testing/selftests/kvm/arm64/gcs_exceptions.c
-new file mode 100644
-index 000000000000..bffd913e7530
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/gcs_exceptions.c
-@@ -0,0 +1,500 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Test KVM's handling of Guarded Control Stack exception state.
-+ */
-+
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall.h"
-+
-+#include <asm/ptrace.h>
-+#include <asm/sysreg.h>
-+
-+#define PSTATE_IL_BIT	BIT(20)
-+
-+static void require_guest_gcs(struct kvm_vcpu *vcpu)
-+{
-+	u64 pfr1 = vcpu_get_reg(vcpu,
-+				KVM_ARM64_SYS_REG(SYS_ID_AA64PFR1_EL1));
-+
-+	TEST_REQUIRE(SYS_FIELD_GET(ID_AA64PFR1_EL1, GCS, pfr1) >=
-+		     ID_AA64PFR1_EL1_GCS_IMP);
-+}
-+
-+static bool expect_exlock;
-+static unsigned int undef_count;
-+static unsigned int hvc_count;
-+static unsigned int illegal_count;
-+static unsigned int gcs_count;
-+static u64 handler_pstate;
-+static u64 illegal_pstate;
-+
-+static u64 expected_illegal_pc;
-+static enum udf_mode {
-+	UDF_COLLECT,	/* Initial UDF we collect PSTATE from */
-+	UDF_VALIDATE,	/* Secondary UDF that collects and validates */
-+	UDF_REPAIR,	/* UDF to clear EXLOCK */
-+	UDF_ELR_EL1,	/* Write to ELR_EL1 with EXLOCK */
-+	UDF_ELR_EL2,	/* Write to ELR_EL2 with EXLOCK */
-+	UDF_SPSR_EL1,	/* Write to SPSR_EL1 with EXLOCK */
-+	UDF_SPSR_EL2,	/* Write to SPSR_EL2 with EXLOCK */
-+} udf_mode;
-+
-+/*
-+ * A UDF at vEL2 is taken by the CPU without involving the host, the
-+ * host only sees the ERET from the handler.  A HVC traps to the host
-+ * which then emulates taking the exception to vEL2, so it is KVM that
-+ * has to set PSTATE.EXLOCK for the handler.
-+ */
-+static void take_exception(bool hvc)
-+{
-+	if (hvc)
-+		asm volatile("hvc #0" ::: "memory");
-+	else
-+		asm volatile("udf #0" ::: "memory");
-+}
-+
-+static void guest_exception_handler(struct ex_regs *regs)
-+{
-+	u64 esr = read_sysreg(esr_el2);
-+	u64 val;
-+
-+	switch (ESR_ELx_EC(esr)) {
-+	case ESR_ELx_EC_UNKNOWN:
-+		undef_count++;
-+
-+		/* Just skip the instruction either way. */
-+		GUEST_ASSERT_EQ(esr, ESR_ELx_IL);
-+		regs->pc += 4;
-+		break;
-+
-+	case ESR_ELx_EC_HVC64:
-+		hvc_count++;
-+
-+		/* We return to the instruction after the HVC, don't skip. */
-+		GUEST_ASSERT_EQ(esr, (ESR_ELx_EC_HVC64 << ESR_ELx_EC_SHIFT) |
-+				     ESR_ELx_IL);
-+		break;
-+
-+	default:
-+		GUEST_FAIL("Unexpected exception, ESR %#lx", esr);
-+	}
-+
-+	switch (udf_mode) {
-+	case UDF_COLLECT:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				expect_exlock ? GCSCR_ELx_EXLOCKEN : 0);
-+
-+		/*
-+		 * If we want the nested exception handler to change
-+		 * PSTATE it can't have EXLOCK set.
-+		 */
-+		write_sysreg_s(0, SYS_GCSCR_EL2);
-+		isb();
-+
-+		/*
-+		 * Take another exception without returning so we can
-+		 * collect the EXLOCK state we're seeing here and make
-+		 * our return illegal.
-+		 */
-+		expected_illegal_pc = regs->pc;
-+		udf_mode = UDF_VALIDATE;
-+		asm volatile("udf #0" ::: "memory");
-+
-+		/* Reenable so PSTATE.EXLOCK is checked */
-+		write_sysreg_s(expect_exlock ? GCSCR_ELx_EXLOCKEN : 0,
-+			       SYS_GCSCR_EL2);
-+		isb();
-+		break;
-+
-+	case UDF_VALIDATE:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				0);
-+
-+		/* Validate the EXLOCK of the original exception. */
-+		handler_pstate = regs->pstate;
-+		GUEST_ASSERT_EQ(!!(regs->pstate & PSR_EXLOCK_BIT),
-+				expect_exlock);
-+
-+		/* Clearing PSTATE.EXLOCK triggers an illegal ERET. */
-+		regs->pstate &= ~PSR_EXLOCK_BIT;
-+		break;
-+
-+	case UDF_REPAIR:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				0);
-+
-+		/* Disable EXLOCK for the requesting context */
-+		regs->pstate &= ~PSR_EXLOCK_BIT;
-+		break;
-+
-+	case UDF_ELR_EL1:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				expect_exlock ? GCSCR_ELx_EXLOCKEN : 0);
-+
-+		asm volatile("mrs %0, elr_el1   \n\
-+	                      msr elr_el1, %0"
-+			     : "=r"(val) :: "memory");
-+		break;
-+
-+	case UDF_ELR_EL2:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				expect_exlock ? GCSCR_ELx_EXLOCKEN : 0);
-+
-+		asm volatile("mrs %0, elr_el2   \n\
-+	                      msr elr_el2, %0"
-+			     : "=r"(val) :: "memory");
-+		break;
-+
-+	case UDF_SPSR_EL1:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				expect_exlock ? GCSCR_ELx_EXLOCKEN : 0);
-+
-+		asm volatile("mrs %0, spsr_el1   \n\
-+			      msr spsr_el1, %0"
-+			     : "=r"(val) :: "memory");
-+		break;
-+
-+	case UDF_SPSR_EL2:
-+		GUEST_ASSERT_EQ(read_sysreg_s(SYS_GCSCR_EL2) & GCSCR_ELx_EXLOCKEN,
-+				expect_exlock ? GCSCR_ELx_EXLOCKEN : 0);
-+
-+		asm volatile("mrs %0, spsr_el2   \n\
-+			      msr spsr_el2, %0"
-+			     : "=r"(val) :: "memory");
-+		break;
-+
-+	default:
-+		GUEST_FAIL("Invalid udf_mode");
-+	}
-+}
-+
-+static void guest_illegal_handler(struct ex_regs *regs)
-+{
-+	u64 esr = read_sysreg(esr_el2);
-+
-+	illegal_count++;
-+	illegal_pstate = regs->pstate;
-+
-+	GUEST_ASSERT_EQ(ESR_ELx_EC(esr), ESR_ELx_EC_ILL);
-+	GUEST_ASSERT(esr & ESR_ELx_IL);
-+	GUEST_ASSERT(regs->pstate & PSTATE_IL_BIT);
-+	GUEST_ASSERT(!(regs->pstate & PSR_EXLOCK_BIT));
-+	GUEST_ASSERT_EQ(regs->pc, expected_illegal_pc);
-+
-+	/* Disable exception locking so we can repair the return state. */
-+	write_sysreg_s(0, SYS_GCSCR_EL2);
-+	isb();
-+
-+	/* We need our own EXLOCK clearing so we can repair the original */
-+	udf_mode = UDF_REPAIR;
-+	asm volatile("udf #0" ::: "memory");
-+
-+	/* Disable EXLOCK for the generating context, making things legal */
-+	regs->pstate &= ~(PSTATE_IL_BIT | PSR_EXLOCK_BIT);
-+}
-+
-+static void guest_gcs_handler(struct ex_regs *regs)
-+{
-+	u64 esr = read_sysreg(esr_el2);
-+
-+	gcs_count++;
-+
-+	GUEST_ASSERT_EQ(ESR_ELx_EC(esr), ESR_ELx_EC_GCS);
-+	GUEST_ASSERT_EQ(FIELD_GET(ESR_ELx_ExType_MASK, esr),
-+			ESR_ELx_ExType_EXLOCK);
-+
-+	/* Disabling EXLOCKEN makes sysreg writes legal. */
-+	write_sysreg_s(0, SYS_GCSCR_EL2);
-+	isb();
-+}
-+
-+static noinline void test_exception(bool hvc, bool enable_exlock)
-+{
-+	unsigned int initial_undef = undef_count;
-+	unsigned int initial_hvc = hvc_count;
-+	unsigned int initial_illegal = illegal_count;
-+	unsigned int initial_gcs = gcs_count;
-+
-+	expect_exlock = enable_exlock;
-+	write_sysreg_s(enable_exlock ? GCSCR_ELx_EXLOCKEN : 0,
-+		       SYS_GCSCR_EL2);
-+	isb();
-+
-+	udf_mode = UDF_COLLECT;
-+	take_exception(hvc);
-+
-+	/* Leave GCS disabled even if a broken ERET skipped the ILL handler. */
-+	write_sysreg_s(0, SYS_GCSCR_EL2);
-+	isb();
-+
-+	/* The nested exceptions are always UDFs */
-+	GUEST_ASSERT_EQ(hvc_count, initial_hvc + hvc);
-+	GUEST_ASSERT_EQ(undef_count, initial_undef + !hvc + 1 + enable_exlock);
-+	GUEST_ASSERT_EQ(illegal_count, initial_illegal + enable_exlock);
-+	GUEST_ASSERT_EQ(!!(handler_pstate & PSR_EXLOCK_BIT), enable_exlock);
-+	if (enable_exlock)
-+		GUEST_ASSERT(illegal_pstate & PSTATE_IL_BIT);
-+	GUEST_ASSERT_EQ(initial_gcs, gcs_count);
-+}
-+
-+static noinline void test_sysreg(bool hvc, enum udf_mode reg,
-+				 bool enable_exlock)
-+{
-+	unsigned int initial_undef = undef_count;
-+	unsigned int initial_hvc = hvc_count;
-+	unsigned int initial_gcs = gcs_count;
-+
-+	expect_exlock = enable_exlock;
-+
-+	write_sysreg_s(enable_exlock ? GCSCR_ELx_EXLOCKEN : 0,
-+		       SYS_GCSCR_EL2);
-+	isb();
-+
-+	udf_mode = reg;
-+	take_exception(hvc);
-+
-+	/* Ensure EXLOCK is disabled */
-+	write_sysreg_s(0, SYS_GCSCR_EL2);
-+	isb();
-+
-+	GUEST_ASSERT_EQ(gcs_count, initial_gcs + expect_exlock);
-+	GUEST_ASSERT_EQ(undef_count, initial_undef + !hvc);
-+	GUEST_ASSERT_EQ(hvc_count, initial_hvc + hvc);
-+}
-+
-+static void test_exceptions(bool hvc)
-+{
-+	/*
-+	 * Try straightforwardly generating an exception without and
-+	 * with EXLOCK.
-+	 */
-+	test_exception(hvc, false);
-+	test_sysreg(hvc, UDF_ELR_EL1, false);
-+	test_sysreg(hvc, UDF_ELR_EL2, false);
-+	test_sysreg(hvc, UDF_SPSR_EL1, false);
-+	test_sysreg(hvc, UDF_SPSR_EL2, false);
-+
-+	test_exception(hvc, true);
-+	test_sysreg(hvc, UDF_ELR_EL1, true);
-+	test_sysreg(hvc, UDF_ELR_EL2, true);
-+	test_sysreg(hvc, UDF_SPSR_EL1, true);
-+	test_sysreg(hvc, UDF_SPSR_EL2, true);
-+}
-+
-+static void guest_code(void)
-+{
-+	GUEST_ASSERT_EQ(get_current_el(), 2);
-+
-+	/* Exceptions taken to vEL2 by the CPU */
-+	test_exceptions(false);
-+
-+	/* Exceptions injected into vEL2 by KVM */
-+	test_exceptions(true);
-+
-+	GUEST_DONE();
-+}
-+
-+static void test_exception_from_same_el(void)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	require_guest_gcs(vcpu);
-+
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT,
-+				ESR_ELx_EC_UNKNOWN, guest_exception_handler);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT,
-+				ESR_ELx_EC_HVC64, guest_exception_handler);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT,
-+				ESR_ELx_EC_ILL, guest_illegal_handler);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT,
-+				ESR_ELx_EC_GCS, guest_gcs_handler);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+
-+	vcpu_run(vcpu);
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unhandled ucall: %ld", uc.cmd);
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+/*
-+ * The host injects an external abort on an MMIO exit.  When the
-+ * exception is taken to the EL it came from PSTATE.EXLOCK should be set
-+ * to the EXLOCKEN for that EL, when it is taken from a lower EL it
-+ * should be cleared.  Either way the old value should be preserved in
-+ * the SPSR.  Where only one of the ELs is involved the EXLOCKEN for
-+ * the other is given the opposite value in order to check that the
-+ * right one is used.
-+ */
-+static const struct inject_test {
-+	const char *name;
-+	u64 pstate;
-+	bool tge;
-+	u64 gcscr_el1;
-+	u64 gcscr_el2;
-+	unsigned int target_mode;
-+	bool exlock;
-+} inject_tests[] = {
-+	{
-+		.name = "EL2h to EL2 with EXLOCKEN",
-+		.pstate = PSR_MODE_EL2h,
-+		.tge = true,
-+		.gcscr_el2 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL2h,
-+		.exlock = true,
-+	},
-+	{
-+		.name = "EL2h to EL2 without EXLOCKEN",
-+		.pstate = PSR_MODE_EL2h | PSR_EXLOCK_BIT,
-+		.tge = true,
-+		.gcscr_el1 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL2h,
-+		.exlock = false,
-+	},
-+	{
-+		.name = "EL2t to EL2 with EXLOCKEN",
-+		.pstate = PSR_MODE_EL2t,
-+		.tge = true,
-+		.gcscr_el2 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL2h,
-+		.exlock = true,
-+	},
-+	{
-+		.name = "EL1h to EL1 with EXLOCKEN",
-+		.pstate = PSR_MODE_EL1h,
-+		.gcscr_el1 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL1h,
-+		.exlock = true,
-+	},
-+	{
-+		.name = "EL1h to EL1 without EXLOCKEN",
-+		.pstate = PSR_MODE_EL1h | PSR_EXLOCK_BIT,
-+		.gcscr_el2 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL1h,
-+		.exlock = false,
-+	},
-+	{
-+		.name = "EL0 to EL1",
-+		.pstate = PSR_MODE_EL0t | PSR_EXLOCK_BIT,
-+		.gcscr_el1 = GCSCR_ELx_EXLOCKEN,
-+		.gcscr_el2 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL1h,
-+		.exlock = false,
-+	},
-+	{
-+		.name = "EL0 to EL2",
-+		.pstate = PSR_MODE_EL0t | PSR_EXLOCK_BIT,
-+		.tge = true,
-+		.gcscr_el1 = GCSCR_ELx_EXLOCKEN,
-+		.gcscr_el2 = GCSCR_ELx_EXLOCKEN,
-+		.target_mode = PSR_MODE_EL2h,
-+		.exlock = false,
-+	},
-+};
-+
-+/* ldr x0, [x0] runs at any EL without a stack or BTI landing pad. */
-+static const __le32 guest_mmio_read = cpu_to_le32(0xf9400000);
-+
-+static void test_injected_exception(const struct inject_test *test)
-+{
-+	struct kvm_vcpu_events events = {};
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	u64 hcr, pstate, spsr;
-+	gpa_t fault_pc, mmio_gpa;
-+
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+
-+	/* Leave stage 1 disabled so every source EL can run the load by IPA. */
-+	vcpu = __vm_vcpu_add(vm, 0);
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+	require_guest_gcs(vcpu);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+
-+	/*
-+	 * With TGE set exceptions from EL0 go to vEL2, without it
-+	 * exceptions from EL0 and EL1 go to vEL1.
-+	 */
-+	hcr = HCR_EL2_RW | HCR_EL2_E2H;
-+	if (test->tge)
-+		hcr |= HCR_EL2_TGE;
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_HCR_EL2), hcr);
-+
-+	fault_pc = addr_gva2gpa(vm, (gva_t)&guest_mmio_read);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), fault_pc);
-+
-+	/* Use the unbacked ucall page, past the address reserved for ucalls. */
-+	mmio_gpa = vm->ucall_mmio_addr + sizeof(u64);
-+	vcpu_args_set(vcpu, 1, mmio_gpa);
-+
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_GCSCR_EL1), test->gcscr_el1);
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_GCSCR_EL2), test->gcscr_el2);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pstate), test->pstate);
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-+	TEST_ASSERT_EQ(vcpu->run->mmio.phys_addr, mmio_gpa);
-+	TEST_ASSERT_EQ(vcpu->run->mmio.len, sizeof(u64));
-+	TEST_ASSERT(!vcpu->run->mmio.is_write, "%s: expected an MMIO read", test->name);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)), fault_pc);
-+	pstate = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate));
-+	TEST_ASSERT((pstate & (PSR_MODE_MASK | PSR_EXLOCK_BIT)) == test->pstate,
-+		    "%s: unexpected PSTATE %#lx at MMIO exit", test->name, pstate);
-+
-+	events.exception.ext_dabt_pending = true;
-+	vcpu_events_set(vcpu, &events);
-+
-+	pstate = vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate));
-+	TEST_ASSERT((pstate & PSR_MODE_MASK) == test->target_mode,
-+		    "%s: exception taken to mode %#x, expected %#x",
-+		    test->name, (unsigned int)(pstate & PSR_MODE_MASK),
-+		    test->target_mode);
-+	TEST_ASSERT(!!(pstate & PSR_EXLOCK_BIT) == test->exlock,
-+		    "%s: PSTATE.EXLOCK %s by the exception",
-+		    test->name, test->exlock ? "not set" : "not cleared");
-+
-+	if (test->target_mode == PSR_MODE_EL2h)
-+		spsr = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_SPSR_EL2));
-+	else
-+		spsr = vcpu_get_reg(vcpu, ARM64_CORE_REG(spsr[KVM_SPSR_EL1]));
-+	TEST_ASSERT((spsr & PSR_MODE_MASK) == (test->pstate & PSR_MODE_MASK),
-+		    "%s: source mode not preserved in SPSR", test->name);
-+	TEST_ASSERT((spsr & PSR_EXLOCK_BIT) == (test->pstate & PSR_EXLOCK_BIT),
-+		    "%s: PSTATE.EXLOCK not preserved in SPSR", test->name);
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	int i;
-+
-+	TEST_REQUIRE(kvm_check_cap(KVM_CAP_ARM_EL2));
-+	test_exception_from_same_el();
-+	TEST_REQUIRE(kvm_check_cap(KVM_CAP_ARM_INJECT_EXT_DABT));
-+	for (i = 0; i < ARRAY_SIZE(inject_tests); i++)
-+		test_injected_exception(&inject_tests[i]);
-+
-+	return 0;
-+}
+Brian
 
 -- 
-2.47.3
-
+Brian Masney <masneyb@kernel.org>
 
