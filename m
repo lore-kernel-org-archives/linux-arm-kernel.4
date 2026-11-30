@@ -2,88 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8F2606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:08:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DE9606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xPL509cZ;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TM/UHuPF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X0sYewPB;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dSXwqpBc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=t+jL2kZNi1HBhbdXn2PTg+TJ0FDqMXHdz4SBFPt5KDk=; b=xPL509cZo7VNRozmUGeVGu1aIm
-	2No0SZpTafn0D10pU0M6Vv+qSAoSvsrpbuOCM3AK0GdnisvOqkIEXZzPZ1us9uj2H7mdlunibpAXt
-	TOM874EEHNuGQ76AveQlnwni7gxZCyLQn9faIYzkODvZQreTxVRsE7dfo1hyxBMv8d7Az6rBwWuPF
-	XbKww5TGsw+jf4NVjHrLqQTR2zlnjwAjAvRRkrd2ejxTCBCf6oynOS863F0GZlabmuF/gKoaasXTb
-	+bIrstrQqCv7QhiYAk7FYsZyQ76oMID2cvcYn8zVCMimbdvRSq75EHeU4YsWrUdSWi+mLvZF8SBxs
-	4UzkQyuA==;
+	bh=i7+Hk/KK1xuFlDXukwZhW+cZiKqe4EetDuJJu5TMMBM=; b=X0sYewPBPlYGD1dqQ0rONqGyFO
+	pK9ZHhjBBH5zJgPTUbVsvtHDP64rnFdrJE9q5V26/5fSqvFy8r/sdpTYl0D7omGvZUtI8NciMLnLy
+	ge4/q10jtjuLTMXYrv1HfboZin+7zZTTwJfbLs0uqbxUsfbg9DbuEFNZLja/BggbwngzFkXTAsdhO
+	nfvrpeQwzZnl47eu41agEPOuVubaNeL5qaRpR/mCOTRuJPPqK0PTO1k+Eadpekh9OXoS/8Tmnd8+v
+	TL3P5KDVh9apTyUSDFfc739gbqGTZRqiPmKukHWViQoUf5aHbFPY2jqO61/pUVH33oNGIXqExrroA
+	pab1ljRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwRB-00000003hD0-3U6f;
-	Mon, 30 Nov 2026 08:08:37 +0000
-Received: from out-139.mta1.migadu.com ([2001:41d0:203:375::8b] helo=mta1.migadu.com)
+	id 1xXwRe-00000003hJ7-0Eif;
+	Mon, 30 Nov 2026 08:09:06 +0000
+Received: from out-235.mta0.migadu.com ([2001:41d0:1004:224b::eb] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwR8-00000003hCL-0jpO
+	id 1xXwRb-00000003hHd-1ZH8
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 08:08:37 +0000
+	Mon, 30 Nov 2026 08:09:04 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=4Gf3t7XPlLhXXCXgG64vGJm4P5gOQaLG4kJHCFDALAA=;
+DKIM-Signature: a=rsa-sha256; bh=cMad3UXYn6gFMSnHUWZajHe+IsElNJvQGzyP1RfzKgc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796026110; v=1; x=1796630910;
- b=TM/UHuPFTvzJHE1uhL7KW653afChvO5kT9+yrBy6O0DYwa+wL2MOY2DgewaGk4b/xCsbJyae
- xHiBA+oVhD80r6w9qfopqtUDn5USsN4/2BRz2TY3I53WzaA1+3sNm9ciwqixxRoZvABP/DLe3Jd
- iqI/lWoXjbGGSAFZZuGNyZPM=
+ t=1796026141; v=1; x=1796630941;
+ b=dSXwqpBcuGEtvMFay+zrOzRawcld9+AnV+JsHkuPQBIgTGUCrdcpJiyO3/7K81p/sOpKueI+
+ +iR2vZtmhi6kYPnVX8O+JEAkH2h2Y8zsTfGrxmtXHwa4/lwRB5GfdzMePndCzjvNtgF+FmfHf2i
+ PG1HHrEcEefsBQjT7j9WGmU4=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 5cb544f505593894;
-	Mon, 30 Nov 2026 08:08:30 +0000
-X-Mizu-Trace-ID: 5cb544f505593894
+Received: by smtp.migadu.com with ESMTPS id 15edaf06f96537a6;
+	Mon, 30 Nov 2026 08:09:01 +0000
+X-Mizu-Trace-ID: 15edaf06f96537a6
 X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Mon, 30 Nov 2026 16:08:08 +0800
-Subject: [PATCH v2] i2c: Convert to subsys_platform_driver()
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Radu Rendec <radu@rendec.net>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <tabba@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/5] irqchip/gic-v3-its: Fixes to table allocation and the ITT pool
+Date: Mon, 30 Nov 2026 08:08:51 +0000
+Message-ID: <20261130080856.636755-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-i2c-subsys-v2-1-54bc7dcd0bee@nxp.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHQUlJIzE
- vPSU3UzU4B8JSMDIzNDQ2MD3UyjZN3i0qTiymJdS0OLJANTo0RTi2RjJaCGgqLUtMwKsGHRsbW
- 1AABgGgBcAAAA
-X-Change-ID: 20261130-i2c-subsys-918b052a58c3
-To: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
- Andi Shyti <andi.shyti@kernel.org>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Bartosz Golaszewski <brgl@kernel.org>, Mika Westerberg <westeri@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
- Vignesh R <vigneshr@ti.com>, Andreas Kemnade <andreas@kemnade.info>, 
- Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
- Vladimir Zapolskiy <vz@mleia.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Linus Walleij <linusw@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- imx@lists.linux.dev, linux-omap@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- Peng Fan <peng.fan@nxp.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_000834_438782_36FDE8E8 
-X-CRM114-Status: GOOD (  10.02  )
+X-CRM114-CacheID: sfid-20261130_000903_551130_193D0894 
+X-CRM114-Status: UNSURE (   9.64  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,328 +77,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peng Fan <peng.fan@nxp.com>
+Hi folks,
 
-Replace the open-coded subsys_initcall()/module_exit() platform driver
-registration with subsys_platform_driver().
+Changes since v3 [1]:
+  - Fixed patch 4's commit message. (Marc)
+  - Collected Reviewed-by from Marc. (thanks!)
 
-No functional change.
+A few fixes to how the ITS driver sets up the memory the GIC reads.
 
-Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Reviewed-by: Vladimir Zapolskiy <vz@mleia.com> # I2C PNX
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
----
-Changes in v2:
-- Collects R-b
-- Drop empty line, add back some comments, move subsys_platform_driver
-  above "MODULE_X" macros for some drivers. (Wolfram Sang)
-- Link to v1: https://lore.kernel.org/all/20261104113316.1634141-1-peng.fan@oss.nxp.com/
----
- drivers/i2c/busses/i2c-at91-core.c          | 14 +-------------
- drivers/i2c/busses/i2c-davinci.c            | 13 +------------
- drivers/i2c/busses/i2c-designware-platdrv.c | 13 +------------
- drivers/i2c/busses/i2c-imx.c                | 13 +------------
- drivers/i2c/busses/i2c-mxs.c                | 13 +------------
- drivers/i2c/busses/i2c-omap.c               | 14 +-------------
- drivers/i2c/busses/i2c-pnx.c                | 16 ++--------------
- drivers/i2c/busses/i2c-pxa.c                | 14 +-------------
- drivers/i2c/busses/i2c-s3c2410.c            | 13 +------------
- drivers/i2c/busses/i2c-sh_mobile.c          | 13 +------------
- drivers/i2c/busses/i2c-versatile.c          | 14 +-------------
- 11 files changed, 12 insertions(+), 138 deletions(-)
+The first adds the barrier that was missing between zeroing a table
+page and the write that makes the page visible to the GIC. The second
+cleans the GICv4.1 vPE table to PoC, as the driver already does for the
+pending table. Without the clean, only a redistributor that accesses
+the table as non-shareable can read stale contents from it.
 
-diff --git a/drivers/i2c/busses/i2c-at91-core.c b/drivers/i2c/busses/i2c-at91-core.c
-index 2a515a2e4ef5..0846321a9912 100644
---- a/drivers/i2c/busses/i2c-at91-core.c
-+++ b/drivers/i2c/busses/i2c-at91-core.c
-@@ -340,19 +340,7 @@ static struct platform_driver at91_twi_driver = {
- 		.pm	= pm_ptr(&at91_twi_pm),
- 	},
- };
--
--static int __init at91_twi_init(void)
--{
--	return platform_driver_register(&at91_twi_driver);
--}
--
--static void __exit at91_twi_exit(void)
--{
--	platform_driver_unregister(&at91_twi_driver);
--}
--
--subsys_initcall(at91_twi_init);
--module_exit(at91_twi_exit);
-+subsys_platform_driver(at91_twi_driver);
- 
- MODULE_AUTHOR("Nikolaus Voss <n.voss@weinmann.de>");
- MODULE_DESCRIPTION("I2C (TWI) driver for Atmel AT91");
-diff --git a/drivers/i2c/busses/i2c-davinci.c b/drivers/i2c/busses/i2c-davinci.c
-index 34f5f99dfd62..b49f3fddbddb 100644
---- a/drivers/i2c/busses/i2c-davinci.c
-+++ b/drivers/i2c/busses/i2c-davinci.c
-@@ -896,19 +896,8 @@ static struct platform_driver davinci_i2c_driver = {
- 		.of_match_table = davinci_i2c_of_match,
- 	},
- };
--
- /* I2C may be needed to bring up other drivers */
--static int __init davinci_i2c_init_driver(void)
--{
--	return platform_driver_register(&davinci_i2c_driver);
--}
--subsys_initcall(davinci_i2c_init_driver);
--
--static void __exit davinci_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&davinci_i2c_driver);
--}
--module_exit(davinci_i2c_exit_driver);
-+subsys_platform_driver(davinci_i2c_driver);
- 
- MODULE_AUTHOR("Texas Instruments India");
- MODULE_DESCRIPTION("TI DaVinci I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-designware-platdrv.c b/drivers/i2c/busses/i2c-designware-platdrv.c
-index 13dd7c50486a..ea83b0b329b1 100644
---- a/drivers/i2c/busses/i2c-designware-platdrv.c
-+++ b/drivers/i2c/busses/i2c-designware-platdrv.c
-@@ -315,18 +315,7 @@ static struct platform_driver dw_i2c_driver = {
- 	},
- 	.id_table = dw_i2c_platform_ids,
- };
--
--static int __init dw_i2c_init_driver(void)
--{
--	return platform_driver_register(&dw_i2c_driver);
--}
--subsys_initcall(dw_i2c_init_driver);
--
--static void __exit dw_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&dw_i2c_driver);
--}
--module_exit(dw_i2c_exit_driver);
-+subsys_platform_driver(dw_i2c_driver);
- 
- MODULE_AUTHOR("Baruch Siach <baruch@tkos.co.il>");
- MODULE_DESCRIPTION("Synopsys DesignWare I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index 89f2b764bbc4..14885a3ab924 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -2126,18 +2126,7 @@ static struct platform_driver i2c_imx_driver = {
- 	},
- 	.id_table = imx_i2c_devtype,
- };
--
--static int __init i2c_adap_imx_init(void)
--{
--	return platform_driver_register(&i2c_imx_driver);
--}
--subsys_initcall(i2c_adap_imx_init);
--
--static void __exit i2c_adap_imx_exit(void)
--{
--	platform_driver_unregister(&i2c_imx_driver);
--}
--module_exit(i2c_adap_imx_exit);
-+subsys_platform_driver(i2c_imx_driver);
- 
- MODULE_LICENSE("GPL");
- MODULE_AUTHOR("Darius Augulis");
-diff --git a/drivers/i2c/busses/i2c-mxs.c b/drivers/i2c/busses/i2c-mxs.c
-index 0e634c23919b..7a4c2d0e29a0 100644
---- a/drivers/i2c/busses/i2c-mxs.c
-+++ b/drivers/i2c/busses/i2c-mxs.c
-@@ -888,18 +888,7 @@ static struct platform_driver mxs_i2c_driver = {
- 	.probe = mxs_i2c_probe,
- 	.remove = mxs_i2c_remove,
- };
--
--static int __init mxs_i2c_init(void)
--{
--	return platform_driver_register(&mxs_i2c_driver);
--}
--subsys_initcall(mxs_i2c_init);
--
--static void __exit mxs_i2c_exit(void)
--{
--	platform_driver_unregister(&mxs_i2c_driver);
--}
--module_exit(mxs_i2c_exit);
-+subsys_platform_driver(mxs_i2c_driver);
- 
- MODULE_AUTHOR("Marek Vasut <marex@denx.de>");
- MODULE_AUTHOR("Wolfram Sang <kernel@pengutronix.de>");
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 6a577db3cb64..5a1e43f47e71 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1608,20 +1608,8 @@ static struct platform_driver omap_i2c_driver = {
- 		.of_match_table = of_match_ptr(omap_i2c_of_match),
- 	},
- };
--
- /* I2C may be needed to bring up other drivers */
--static int __init
--omap_i2c_init_driver(void)
--{
--	return platform_driver_register(&omap_i2c_driver);
--}
--subsys_initcall(omap_i2c_init_driver);
--
--static void __exit omap_i2c_exit_driver(void)
--{
--	platform_driver_unregister(&omap_i2c_driver);
--}
--module_exit(omap_i2c_exit_driver);
-+subsys_platform_driver(omap_i2c_driver);
- 
- MODULE_AUTHOR("MontaVista Software, Inc. (and others)");
- MODULE_DESCRIPTION("TI OMAP I2C bus adapter");
-diff --git a/drivers/i2c/busses/i2c-pnx.c b/drivers/i2c/busses/i2c-pnx.c
-index 9df76f4b15b7..1222fdfd4d76 100644
---- a/drivers/i2c/busses/i2c-pnx.c
-+++ b/drivers/i2c/busses/i2c-pnx.c
-@@ -734,23 +734,11 @@ static struct platform_driver i2c_pnx_driver = {
- 	.probe = i2c_pnx_probe,
- 	.remove = i2c_pnx_remove,
- };
--
--static int __init i2c_adap_pnx_init(void)
--{
--	return platform_driver_register(&i2c_pnx_driver);
--}
--
--static void __exit i2c_adap_pnx_exit(void)
--{
--	platform_driver_unregister(&i2c_pnx_driver);
--}
-+/* We need to make sure I2C is initialized before USB */
-+subsys_platform_driver(i2c_pnx_driver);
- 
- MODULE_AUTHOR("Vitaly Wool");
- MODULE_AUTHOR("Dennis Kovalev <source@mvista.com>");
- MODULE_DESCRIPTION("I2C driver for Philips IP3204-based I2C busses");
- MODULE_LICENSE("GPL");
- MODULE_ALIAS("platform:pnx-i2c");
--
--/* We need to make sure I2C is initialized before USB */
--subsys_initcall(i2c_adap_pnx_init);
--module_exit(i2c_adap_pnx_exit);
-diff --git a/drivers/i2c/busses/i2c-pxa.c b/drivers/i2c/busses/i2c-pxa.c
-index bbc5a6141b0b..c981532fb127 100644
---- a/drivers/i2c/busses/i2c-pxa.c
-+++ b/drivers/i2c/busses/i2c-pxa.c
-@@ -1606,19 +1606,7 @@ static struct platform_driver i2c_pxa_driver = {
- 	},
- 	.id_table	= i2c_pxa_id_table,
- };
--
--static int __init i2c_adap_pxa_init(void)
--{
--	return platform_driver_register(&i2c_pxa_driver);
--}
--
--static void __exit i2c_adap_pxa_exit(void)
--{
--	platform_driver_unregister(&i2c_pxa_driver);
--}
-+subsys_platform_driver(i2c_pxa_driver);
- 
- MODULE_DESCRIPTION("Intel PXA2XX I2C adapter");
- MODULE_LICENSE("GPL");
--
--subsys_initcall(i2c_adap_pxa_init);
--module_exit(i2c_adap_pxa_exit);
-diff --git a/drivers/i2c/busses/i2c-s3c2410.c b/drivers/i2c/busses/i2c-s3c2410.c
-index 35583d7f34a7..e38b654ade3d 100644
---- a/drivers/i2c/busses/i2c-s3c2410.c
-+++ b/drivers/i2c/busses/i2c-s3c2410.c
-@@ -1188,18 +1188,7 @@ static struct platform_driver s3c24xx_i2c_driver = {
- 		.of_match_table = of_match_ptr(s3c24xx_i2c_match),
- 	},
- };
--
--static int __init i2c_adap_s3c_init(void)
--{
--	return platform_driver_register(&s3c24xx_i2c_driver);
--}
--subsys_initcall(i2c_adap_s3c_init);
--
--static void __exit i2c_adap_s3c_exit(void)
--{
--	platform_driver_unregister(&s3c24xx_i2c_driver);
--}
--module_exit(i2c_adap_s3c_exit);
-+subsys_platform_driver(s3c24xx_i2c_driver);
- 
- MODULE_DESCRIPTION("S3C24XX I2C Bus driver");
- MODULE_AUTHOR("Ben Dooks <ben@simtec.co.uk>");
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce..0a9964c76d05 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -986,18 +986,7 @@ static struct platform_driver sh_mobile_i2c_driver = {
- 	.probe		= sh_mobile_i2c_probe,
- 	.remove		= sh_mobile_i2c_remove,
- };
--
--static int __init sh_mobile_i2c_adap_init(void)
--{
--	return platform_driver_register(&sh_mobile_i2c_driver);
--}
--subsys_initcall(sh_mobile_i2c_adap_init);
--
--static void __exit sh_mobile_i2c_adap_exit(void)
--{
--	platform_driver_unregister(&sh_mobile_i2c_driver);
--}
--module_exit(sh_mobile_i2c_adap_exit);
-+subsys_platform_driver(sh_mobile_i2c_driver);
- 
- MODULE_DESCRIPTION("SuperH Mobile I2C Bus Controller driver");
- MODULE_AUTHOR("Magnus Damm");
-diff --git a/drivers/i2c/busses/i2c-versatile.c b/drivers/i2c/busses/i2c-versatile.c
-index ad2fc895bb8d..7c482de2e609 100644
---- a/drivers/i2c/busses/i2c-versatile.c
-+++ b/drivers/i2c/busses/i2c-versatile.c
-@@ -115,19 +115,7 @@ static struct platform_driver i2c_versatile_driver = {
- 		.of_match_table = i2c_versatile_match,
- 	},
- };
--
--static int __init i2c_versatile_init(void)
--{
--	return platform_driver_register(&i2c_versatile_driver);
--}
--
--static void __exit i2c_versatile_exit(void)
--{
--	platform_driver_unregister(&i2c_versatile_driver);
--}
--
--subsys_initcall(i2c_versatile_init);
--module_exit(i2c_versatile_exit);
-+subsys_platform_driver(i2c_versatile_driver);
- 
- MODULE_DESCRIPTION("ARM Versatile I2C bus driver");
- MODULE_LICENSE("GPL");
+The other three fix the ITT pool. Its 1-byte granule keeps ITTs aligned
+only while every ITT's size is a multiple of 256, which holds for
+power-of-two ITE sizes but not for QEMU's 12-byte ones. The third gives
+the pool a 256-byte granule. The fourth zeroes an ITT reused from the
+pool, as MAPD requires. The fifth frees the page when gen_pool_add()
+fails.
 
----
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
-change-id: 20261130-i2c-subsys-918b052a58c3
+Based on Linux 7.4-rc3 (aebb727447640).
 
-Best regards,
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261127120623.891129-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (5):
+  irqchip/gic-v3-its: Order table zeroing before the GIC can see it
+  irqchip/gic-v4.1: Clean the vPE table to PoC
+  irqchip/gic-v3-its: Align sub-page ITTs to 256 bytes
+  irqchip/gic-v3-its: Zero ITTs reused from the ITT pool
+  irqchip/gic-v3-its: Free the page when gen_pool_add() fails
+
+ drivers/irqchip/irq-gic-v3-its.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-Peng Fan <peng.fan@nxp.com>
+2.47.3
 
 
