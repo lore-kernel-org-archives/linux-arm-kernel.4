@@ -2,102 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1E9606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E55606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MqkSeq54;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HqT/yjvF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yquSNlUz;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fxm6JVjE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5dnZJ9XWuR4I/QQHBrmwZspDanfZVvJVYIbyIjI3FRE=; b=MqkSeq54g3pglY9St2GgSH9W3M
-	NRqGNUZUAx+m1lhQBpnS3F1QTyvnnn6RaymcyXqSRocK3f4VPPj5D0nEIc8z9BI2ePHRzYo49UlFh
-	u3WDc8Avpl6bWhdlDHDmDs+bgOkWPxSxdnlrUMjZnWjzbz1sliMYYJ61theRqH06XS5MqFFQmYhqL
-	VpVH143eXn8m13da4r0HURDPF9Eux2M5vpI5ZFtFYNHeYxjLzfn9sLvHPe37A4s+2oo8OWdWp96V8
-	92zVWcJQnhHMUF8NEVbFxb7P5IiKyahBEwDwLqSnzjXpeYlnHXm2TMloEvZGNVn954szCzPvweoCM
-	pAN8Q1lw==;
+	bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=; b=yquSNlUz6DWI/SwyFVj9u85yKj
+	tO+yIz7J6Ad22WMXMqA7LkI7dhA27ZlzrmrZaaam0B7CySc4C0h/xXRml5uGoGLrf8ffv5+WB5xCI
+	1rOfZt++ELTTyJwPWKQDS7dwSb6zuLAT8mv4T7NVgqHpNezi5nw2TXeLCNt0bU2vj4YVe6A1kYQ81
+	63wPmyo722eHEvnIg46+8bOSq+tuUQzxkc8wT+5amX05WPG/Uu6K67fKP0ReKZ796jjrgMx56Kh7z
+	w+/IfFRgI8o9nVMyplMg1O2yulMB78fgcAn5PkTzRQqD5krU1+fJBimQ7aqH4DRppK8Uq/oRtK8vi
+	8G2eQhXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyyR-00000004Ciq-31z5;
-	Mon, 30 Nov 2026 10:51:07 +0000
-Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
+	id 1xXyzt-00000004CyC-0ow8;
+	Mon, 30 Nov 2026 10:52:37 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyyO-00000004ChF-2cYj
+	id 1xXyzn-00000004CxZ-30kj
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 10:51:06 +0000
-Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c4d427836e9so1338978766b.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 02:51:04 -0800 (PST)
+	Mon, 30 Nov 2026 10:52:32 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so97597025e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 02:52:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796035863; x=1796640663; darn=lists.infradead.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5dnZJ9XWuR4I/QQHBrmwZspDanfZVvJVYIbyIjI3FRE=;
-        b=HqT/yjvFCx3rp9VTfQEegQicIsByt5lRZ+zoTyYa3XCh2hs2NqqNapqtsy3hPX4Z0M
-         d38MYm2XWcJ5NhUTH6fWKba+Wur9yhDYM2yzpXCGhl/P3W9P4SlwNiOp4nCUh6QxtG0C
-         EhnPlFqKlxqrUJsq2oUWAqR9O7p/4MQZ5DSIRBUwEWqWU/4Gj+9JYTTm00Z2jiVHM6If
-         hn5Jz6QkgmSCQf6Rn+TOFCEBCNXHlKENGXLPat/1a9B0HavH1tAMbx1JojRbjxRyXgSW
-         CUNK+ONhbFsf35L3JLPKCcTEDXhfk0IUbVjJGzOhEDhyv25uPxIuSDXbKD9GKM1gRSgs
-         6kUA==
+        d=gmail.com; s=20260707; t=1796035949; x=1796640749; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
+        b=Fxm6JVjEtx2rBNX8tpDh4TVaZyq/RkAHdEPSw45rPonVhl1Sjzw4PcuYBqkaaUDfuF
+         xE3pr3zg7mmG0A3ZX9WxV3BcIdNyBN5g8JNsXaWUNEOFbo72YRM1lzXI6gkzvgFHDv25
+         W2NPZLDhMxcDmxLvr1R58+l4oRCL9isi5l1YqsgDwQgIXeDKA2EkwEFT8NwGRXZqzH1c
+         sgFfRevdWx/w/siZVM7+Knh7x9dZICK5w90QqSZC3yWQ7GDrZMKm+XMym/cFZ5M//0oH
+         kIlYHBxTdIWfjWzKfQkUtlCoAx5CR9vNAWBJqJ6n48tUMnbSrbo3CaD859iLgxb1Gpe6
+         A8cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035863; x=1796640663;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5dnZJ9XWuR4I/QQHBrmwZspDanfZVvJVYIbyIjI3FRE=;
-        b=U1K7kN4Dqdxwq4cPh+SbI5+nf0gdJn6D3tBhFkNC7qHq7MUXbiVLyzjKQxxCtP4uPB
-         tsNgvwDRTW85pOeoXsvsqAL+1M1f5ODL5yhDlIrhnLs4cZ3OzbVHmo0SFJ2QNxAWpnNP
-         MQ90llunAFJc6IW9MzFV4CZ/UlFODvXGihhBE/6Y+TNeg3pkAyzzc0JeBYjj2KxXbFEL
-         EtbBhTzRp5DjoMwX51fP4yGnuh9y90Hzios86CLP2FF2p3Tm2caeFjmZB1kO8CVcIqjq
-         K2XhkLMVeDr+lvBl0WYgi/Cs7t3nQAIxa8EG2IKa3/yU5q9VeFXbHoaLUOQofNUBmnGt
-         1NTQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyPT+5XklU1bYY4BVr12APz1HK0iWnCjn3SaPAqGemQJ54XPUB+BOMAEhTdmGRQDTpRt5VM/trpwDMdPxKP/1q@lists.infradead.org
-X-Gm-Message-State: APuU4Z8xmmMCDOHKHrNHV8lxqQb+XBbu7nbQeq5DWYz8sQy96JCRtbg8
-	iFnPpzHKn0BSZNNjCs2rRis0WOvGIkH0ZmxX2A9uC2PWd/JTHMpShGYZu48/68vbIUA=
-X-Gm-Gg: AZFdTZecTth3XNjaonCYUUskUgUG8ae6pCRpZcymu7XeOYoFEhyyreDWLCqqQtE3Kll
-	l6UQ+e625n0fdwT6N0BpWT/PRez5onzHpQAUkQidvoT9n/zY5C/E4CckM/dbUKR32cXYESh/iV5
-	7CT5mtLC7OAz0/TEtp7vWUL1XTu9rUYAxd99jgRIeIGQgGYKqoPtVayxICoRUFWplmXjxNNeCxV
-	I//SgpiUMWXgTO00LBYmZLobSbvepxmov3y71PC4NV4rTvrgI2Qp++VhlfLADpnzGBUeTnAEovo
-	3PGBlhsXAQxxt+ajRKXoP6CL+4RWMfhj9BwnfaOSlm8c21+f/wrDJpwplMa4CcSFzC+Vr5ps0o1
-	NI8lveA837b+y6QFAYfhI7F7KjpzqNTtAVgps7x2v1Sy1HxNDfYR6ULBYL6lrRUnTquUiC2i4pR
-	TPuSV99Im3DtqhtU1cNPHNLbseHs3ownDXyyK3UiiwCkREmd38IAWFuvUAKQ5GZ5SLO5xgepTyZ
-	kiBoQYsuMhYuGeZ1HP/QDHB7ZDILlKt1MbheBP6cEVupPaUIv75O/6Y5PjZCxwZDe8jRiWP+BNm
-	t3W4gVOigRjYhQaxqXSBHfoiPe3SJ3/+lPD02mc7DwrgSl/e
-X-Received: by 2002:a17:907:3c92:b0:c50:51e1:c141 with SMTP id a640c23a62f3a-c513a4aea6fmr2718248466b.2.1796035862686;
-        Mon, 30 Nov 2026 02:51:02 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b01e242sm1110794166b.82.2026.11.30.02.51.01
+        d=1e100.net; s=20260707; t=1796035949; x=1796640749;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n7mBvgY2RfQ2aPH9cNZb4iU8wRcG1GqONVN9R7RO9oc=;
+        b=Da1eZChIgPP8r4JZjwY9QZd3G5sp0USU7N5MciPkZ4RVKu2lz8szMpYImvloamSamm
+         Jjw4qHXNrynKV+c9pYZ21wOYhPwVaoa5fpgMF0efr6cF0cxEWH3EANGUWhtTI+g0MbaC
+         4DZz24G4abI5SJzfK6PMeOvhGRs+O3TW6QjmtSCHJ2PoXOhvo08/kVDvqW3P2KB8eDai
+         J9BONpE5O4MrYVgilZ9EvRBSAHsmSiJeVvQ//M4BDlL9lzEMlHP//TKj2wf7OklV83yI
+         rBkTdtsdNOxd36nawnhL4jrosqIBYHVRXbXcg7ew6C7wg/26BSnXnZ4l77vAulda7KuQ
+         kGxQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGcFHDs6tEafkjp83o59I9ZOvc9P5JHzizFH19jtuzddzrwiGECsrrPTDxsHsxMaF6TCUEoRdKounqbd/yLZpX@lists.infradead.org
+X-Gm-Message-State: APuU4Z8cWhaeZwLYEIAr3k+qVhEiSpkg+EfZEBd1EC/qZjBo3JUXanOs
+	lMq5hg6a9pEUV8n1sOBOTsxFUytZeuAdGM8PXTgyAoMhwEuVKrlVVUbY
+X-Gm-Gg: AZFdTZcjiy22ScSgmTA43b6wU9DfSp5JKOyqqyEN1uVrgjf61Uz0cmtWxWtFRak3/5W
+	boyxv9cbk+C8xKiJDEnyWDISStYuJObaAD41G7u8vHZdSmAnxx0dqYd1VrxNAogoLnNfNFwKECd
+	PnLYxb881o2fNUEHGJkQ5/EL3oV/ZxjnZFn+e+5d0vPQxXM6FUHNLtO0C2i6HQkZfrRIeXWpfRS
+	Y+o8PfOLo9VnPr/J8Q3BO6XcMtssXtmuKnHpzfG2rUBUgDgjukV32xP5G4IfOymMa6bJ+o17K3B
+	CQWRwGSWRjPh5vPLXu2tZRopsT59JPUy+22V1kEmkjehd0AE4Zv1FNhM0VoWLqDbWmIkVWXiT51
+	fiJSWi5t+cIYgydUPNUitiwPmg2w2WeTlIFL+jUvbee2NL65g7gHAPGC9IuK6AcT7tE2e/McTcZ
+	dflLjw7Dr7qKfyn18zuJ9FQDAcO6LFhpxK5LZaw0ID/RLnxKS4D64Z7se0KnU6WjdmgIk0N/cac
+	9F5nI5zuc9EjXFTmL9Ltd2FiD7CMBAODjg2JDGAg194HulgeZIf26D9tviJIZTfXjfKTXquT+Iw
+	29ZOcm6RoMqTHEdg0zvEWSSPdklUnLVcUhzju6La498eH9M=
+X-Received: by 2002:a05:600c:8b2b:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbc0b76e34mr100822885e9.2.1796035949395;
+        Mon, 30 Nov 2026 02:52:29 -0800 (PST)
+Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1270000735e9.13.2026.11.30.02.52.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:51:02 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman
- <khilman@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org
-Subject: Re: [PATCH RFC RFT v2 2/3] clk: divider: add
- CLK_DIVIDER_INVALID_ZERO flag
-In-Reply-To: <179390104085.2573818.16461908615505096359.b4-review@b4>
-References: <20261029-meson_refactor_n-v2-0-ff4ac74e527b@amlogic.com>
- <20261029-meson_refactor_n-v2-2-ff4ac74e527b@amlogic.com>
- <179390104085.2573818.16461908615505096359.b4-review@b4>
-Date: Mon, 30 Nov 2026 11:51:01 +0100
-Message-ID: <1jjylusicq.fsf@starbuckisacylon.baylibre.com>
+        Mon, 30 Nov 2026 02:52:28 -0800 (PST)
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+To: Sven Peter <sven@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Robin Murphy <robin.murphy@arm.com>,
+	iommu@lists.linux.dev,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: Anton Protopopov <a.s.protopopov@gmail.com>
+Subject: [PATCH v2] iommu/apple-dart: Properly check the error
+Date: Mon, 30 Nov 2026 11:04:16 +0000
+Message-ID: <20261130110418.3531-1-a.s.protopopov@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_025104_697654_7CF2C8A3 
-X-CRM114-Status: GOOD (  24.15  )
+X-CRM114-CacheID: sfid-20261130_025231_770891_F3903B61 
+X-CRM114-Status: GOOD (  12.97  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,98 +104,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On jeu. 05 nov. 2026 at 18:50, Jerome Brunet <jbrunet@baylibre.com> wrote:
+The apple_dart_device_group() function expects pci_device_group()
+(or generic_device_group() for a non-PCI device) to return NULL on
+failure. However, both of them return an error pointer instead of
+NULL. The error pointer then is immediately dereferenced by the
+iommu_group_get_iommudata() function.
 
->> When a divider register reads zero, divider_recalc_rate() currently
->> emits a warning (unless CLK_DIVIDER_ALLOW_ZERO is set) and returns
->> the parent rate.
->> 
->> This behaviour assumes a zero divisor acts as a pass-through, which
->> does not apply to all hardware. Some dividers, for example PLL
->> pre-dividers on Amlogic SoCs, come out of reset with a zero value
->> that does not produce a usable clock. Returning the parent rate
->> hides this fault behind an incorrect, plausible value.
->> 
->> CLK_DIVIDER_ALLOW_ZERO only suppresses the warning while still
->> reporting the parent rate, so it cannot represent this hardware
->> behaviour.
->> 
->> Add CLK_DIVIDER_INVALID_ZERO for dividers where a zero divisor value
->> is invalid. When this flag is set, recalc_rate() returns 0, making
->> the faulty state visible to the clock framework rather than hiding it
->> as a pass-through.
->> 
->> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
->> ---
->>  drivers/clk/clk-divider.c    | 3 +++
->>  include/linux/clk-provider.h | 6 ++++++
->>  2 files changed, 9 insertions(+)
->>
->> diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
->> index f68216c65d3d..6c1523d22477 100644
->> --- a/drivers/clk/clk-divider.c
->> +++ b/drivers/clk/clk-divider.c
->> @@ -143,6 +143,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
->>  
->>  	div = _get_div(table, val, flags, width);
->>  	if (!div) {
->> +		if (flags & CLK_DIVIDER_INVALID_ZERO)
->> +			return 0;
->
-> While I think CLK_DIVIDER_INVALID_ZERO really makes sense for a writeable divider
-> only, to gracefully handle a reset value at zero that we would later correct,
-> we should still handle all paths correctly. This include a RO divider and its
-> determine rate path. I'll try to send something for this soon.
+Check for an error pointer instead of NULL and return the error.
+Small related change: the kmemdup() error path relied on res
+holding ERR_PTR(-ENOMEM), so set it there explicitly, as the
+function does in other places.
 
-Hi Jian,
+Fixes: f0b636804c7c ("iommu/dart: Clear sid2group entry when a group is freed")
+Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+---
 
-After looking at it, I think you should keep divider_recalc_rate() as
-sent here.
+v1 -> v2:
+- Return -ENOMEM again when kmemdup() fails; v1 returned the group
+  after dropping its reference.
 
-For the RO divider, return -EINVAL in divider_ro_determine_rate() after
-_get_div() since it is now a possible expected value.
+ drivers/iommu/apple-dart.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-The documentation could read like this:
-
-CLK_DIVIDER_INVALID_ZERO - A decoded divisor of zero indicates no usable
-output. recalc_rate() returns 0 instead of the parent rate.
-
->
->> +
->>  		WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
->>  			"%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
->>  			clk_hw_get_name(hw));
->> diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
->> index dc8e161f9c2c..fe2dbbba49e3 100644
->> --- a/include/linux/clk-provider.h
->> +++ b/include/linux/clk-provider.h
->> @@ -744,6 +744,11 @@ struct clk_div_table {
->>   *	big endian.
->>   * CLK_DIVIDER_EVEN_INTEGERS - clock divisor is 2, 4, 6, 8, 10, etc.
->>   *	Formula is 2 * (value read from hardware + 1).
->> + * CLK_DIVIDER_INVALID_ZERO - a zero value read from the register is not a
->> + *	divide by one / bypass but an invalid setting which does not produce
->> + *	a usable clock.  recalc_rate() returns 0 so that the broken state is
->> + *	reported to the framework instead of the parent rate, without
->> + *	triggering the CLK_DIVIDER_ALLOW_ZERO warning.
->
->
->  CLK_DIVIDER_INVALID_ZERO - a zero divisor is an invalid setting with no
->  	usable output. recalc_rate() returns 0 instead of the parent rate.
-> 	Takes precedence over CLK_DIVIDER_ALLOW_ZERO.
->
-> -- 
-> Jerome
->
-
--- 
-Jerome
+diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
+index d8302128b465..779be265acbe 100644
+--- a/drivers/iommu/apple-dart.c
++++ b/drivers/iommu/apple-dart.c
+@@ -981,9 +981,10 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
+ #endif
+ 		group = generic_device_group(dev);
+ 
+-	res = ERR_PTR(-ENOMEM);
+-	if (!group)
++	if (IS_ERR(group)) {
++		res = group;
+ 		goto out;
++	}
+ 
+ 	group_master_cfg = iommu_group_get_iommudata(group);
+ 	if (group_master_cfg) {
+@@ -1001,6 +1002,7 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
+ 					   GFP_KERNEL);
+ 		if (!group_master_cfg) {
+ 			iommu_group_put(group);
++			res = ERR_PTR(-ENOMEM);
+ 			goto out;
+ 		}
+ 
 
