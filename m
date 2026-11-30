@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64D3606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A69606A695
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D+itmOVL;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N99uFaed
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fsMHIb2t;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGpGXbjS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=XP/8CXQu0utb1jD0sMEfMiD9oFgvQLWv21zOG0HmzsM=; b=D+itmOVLtJEr9Q
-	Jp6b5iGIHYaM7HsToRrMeNENEqOwdwIstKyTmPmsfJMyFeWlW5mN8YzyWIvh9KNUda1aH/udZ4/eY
-	XbIE/a/6WWYjI+OFbgJnaSx4hrTyTBig3caoa880teUBCKcED32u7POCWzpHuBilgNo1abNkUfoiw
-	6YDqTaFzfaAQW3VeKSYr8yL33TdwQclGvfQx2Z2/hCAeHmJkwgU+Hzcxs9UKCRbBkSAAMtNchLsUu
-	lDbdS1JnmEpB/gV5VLxdM0fyukF4zM8jCSgnMCDkawC164a98aPrHK0vbYaxzwKBgFQRtKaUMMFJg
-	kbG/eDe9OfX9EHKKfKOQ==;
+	List-Owner; bh=J9ctcuRWM9CeJOwHrPRYmvfhLOdulAoA1eAmdEJJM1U=; b=fsMHIb2tYlGseo
+	PufxbwaP0Fe670unE2GkXo1GnULysoKmW7rtb9fjC8+2IXDnui6G8kOgNQ8TCEl+PQ1GlsNt7Zn9L
+	2fMEv3lP+r1qReBgtpB5MyTSgMqvjoU9GKwIgjxCiusmRGFFdkwRaoUh/uBracZ5dmzqHkb8Jsdtz
+	j8OGU3+HaGsNrEAyV860zTcSWL0oRia6tlRr0wC4XpcNJu0rLHD6tuqOPjsfkNdKR+0dkAgjZ3eBz
+	0482J/b4+YtoGmdgLSnpS1QsOfMIsBZrL4jRi3qjCnK37z2HAwo3mK+lOipjhLByYiv/JKX5opa8J
+	VKF92+IddT9+yHXY2G3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5Gt-00000005Trs-2tgD;
-	Mon, 30 Nov 2026 17:34:36 +0000
-Received: from mail-oo2-x00.google.com ([2607:f8b0:4864:31::])
+	id 1xY5HG-00000005U0T-27k6;
+	Mon, 30 Nov 2026 17:34:58 +0000
+Received: from mail-oo2-x08.google.com ([2607:f8b0:4864:31::8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5Gf-00000005Ths-2sGL
+	id 1xY5Gg-00000005Tj3-40V3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 17:34:23 +0000
-Received: by mail-oo2-x00.google.com with SMTP id 006d021491bc7-71b2862dbeeso2106966eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:34:21 -0800 (PST)
+	Mon, 30 Nov 2026 17:34:24 +0000
+Received: by mail-oo2-x08.google.com with SMTP id 46e09a7af769-860f8b7b943so3896890a34.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:34:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060060; x=1796664860; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796060062; x=1796664862; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XP/8CXQu0utb1jD0sMEfMiD9oFgvQLWv21zOG0HmzsM=;
-        b=N99uFaedRULYNe+y27uPjZHKZ9MzTNMEcnfIJ7hyB9pHmTb6MAUzqBb9NhiqeQ3J9U
-         0dV0dBjGzbJVcT3M4EE10WGPIMaHUcQYpysHOshmrAWlPNVOMIWQMQRh+LOi4rSrVZiv
-         GrozR5VldaliaVSotBvfoCz3Xva2Xe+MQsILqdNUhnuuNpOtqwPNpZ03WfayAX1LmJyI
-         jSls9bbCF9zP/CRPcOzrEkjptwBDKP0zeeHZ7bkPttUniMG0izvQj0ckjmG0z6deetl6
-         aqmKjR3xxJuupJC5Ue9zwTR6ZMw6/tFoVaJEWNhuTOiXscNKXpEGg94rC3plQuTeT3Ao
-         oWVA==
+        bh=J9ctcuRWM9CeJOwHrPRYmvfhLOdulAoA1eAmdEJJM1U=;
+        b=CGpGXbjSH8KBNsy7MEu18xujfGOagUbV0yDMiVmN5krWPBXt7RCrxUPcIMM85kN3xH
+         jr6wOd9niLbKgg14pFrY++ClWngC6IlNBn4mrNa/MsYC9xxcgSX5tZ9IZdoY0dmglMMR
+         O8vWEdCipSsJWl1za67PubUnvluaIn5cN/50VwDto1WcD8rQ7txFAZlx7Fj2vSTX01pK
+         N8PS8DdUltfHKB/DBWi+M7IBCEAxeBG96XmqDS6NRBx4K59paO/0ubsXjJdjysx4j8MU
+         EhGYS0a/P4xZxUy7Y+wslQYReO8GDg4HF1SbVA611yneD/jds9sZc/EWfp9tcCjysApE
+         ob1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060060; x=1796664860;
+        d=1e100.net; s=20260707; t=1796060062; x=1796664862;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XP/8CXQu0utb1jD0sMEfMiD9oFgvQLWv21zOG0HmzsM=;
-        b=oCG9cuU9IaMDLpmLe7c+ULZZQFk/sZ9Mn4REbwjrN3Wzec1LEIZ0TMCqyLqQe/8CPa
-         01kqOh78L6oIUROMsMZLgGFoL9HF57eyeg2Yd49DYC5bPEUVayvIEJwRAjPftC7X6YY5
-         slRIjAzMptwWuZpTPalgofmrRLm9kycV4Cs1rd/+NC1LkrPKl2hONrTBtk6qOkb83wZ7
-         LjXkKLC9j8dAMFdDt6XIWT5F4MN+0BFUDAM9XMJYXMbeaEn6LqLDRLd9kw8WzrH9DWUg
-         F/4dLrZsq5hDQ/oWdRmW+7JA+bWsCyENcfnekEjEcf9Y997z26RkJ8jbL+43CcedOBJO
-         g+Bg==
-X-Forwarded-Encrypted: i=1; AL+hErHBSL6M4zd9F6Dr/ISBoM5/d4N86rYID+RBqum2W5f/9bKGcjuoQPLqVJB1u+TGJfPa/mdnnFbFp15YsjbQgBHM@lists.infradead.org
-X-Gm-Message-State: APuU4Z/iESjjgr6hq0LhniODT1mRlhmqw46/nCijy4+7F/nPk1aDzrmM
-	pu7f7O/dy3czumJrjDBCvK9bdArkz3L3YgiKDo/4UtnpNLPwtsCYyzuS
-X-Gm-Gg: AZFdTZfsqjYx443hk7Mbgw1OVYCYhE/ZNF9EMLRkPqLU6roUr+w63D93Rye/NBU3LzS
-	QFhVGvS4aFs8eH1QXug0CHMWeABjG5pNMQqkcRVEaYH/bVYNsYVZhA3KJpFo64orMVqBofLeDZ4
-	YYq8PiGkZwKuQtJtHTl3bAL4HP3yxln2SYg3JFQLZYmPUBAlNSHns4o+sg9insN6Qry4si2ZcqV
-	JqC/URv6K77RmiSnMmF12QAJ/JkB7Bim+uKoeeKDEh56XGrVYgUCVRQeoOKuWzzz6QVoqcmsAci
-	gP6jlxaXwv/frHv8Zu/GmwRnmrjAc6zpUQ5BmVdyrAFJc6WjKbq1gI21YQaq+kuQruScH1VIVJG
-	wjICGdOJWfBaPbTMBIRI19N045BvXe4uNjN1hyr1Xu1Lik63f48mBRRe6BS9bvwAVOgJWS6UQR7
-	C1Bk91G68aSnhOing29VRdaRihT/INaPHBnLbR3IhKElV5oxlYZeJqZrwNjExnySN8B2JSNmacd
-	WdR/DxLphNzsCBH1aFG479YVqXIKxAbRbcuLErWp4dqmWNU+Fh49mhmQh0jxFKtiOyfhEUmSk9m
-	8hh1u+nA95HItt9uz7Jg/6h4c9B88yI1v2ZFp6On5UbzUzgAG2Jku1OoFGA3C0UEHv3TinGRSQC
-	p8NzDLM9snGzTvjNv8OWxKLLJ+ccvOG6FuFd8NGK+mg==
-X-Received: by 2002:a05:6820:1518:b0:71b:78f3:1e84 with SMTP id 006d021491bc7-71b78f321a8mr16734044eaf.45.1796060060466;
-        Mon, 30 Nov 2026 09:34:20 -0800 (PST)
+        bh=J9ctcuRWM9CeJOwHrPRYmvfhLOdulAoA1eAmdEJJM1U=;
+        b=A71BADci+C4tO1txgw13Lb+Z4ce4aAS+3L3udOi0mWuBocNWzg6CJk5WF8tVXou2os
+         c42acP+C/XChXY2Krwnc+/ZeBgPOKWjzpHDAyTvbxxIlE5XMNGyYVZElO2fibPaMTx4u
+         ixQWPLwMXCk+nNb4d52ZJquq3QZs29mM9LaAxN49RnGgt1u8cdQtUbMl1CuFrY6rvegE
+         e3TFgaH8lWiD1nfpU07zNH1L1I04sTKtXcxfluoXxGJvsOherDlmUtAwLMdqmO90LQ9k
+         aGsAs8pCM4JAciR/W/Z2NZoSTX+Ke/KiF4KqZoSTVuoVxitiYt+xndwymmIgvl0n5EId
+         bKcQ==
+X-Forwarded-Encrypted: i=1; AL+hErFe4GraThTuqnEL9so/h9Hpzphr0Vz/2J+jpawDucSq/9rJ0RzFvIddtnmCkXk745IwUSx6BXwi1pZ/fDMe/IJZ@lists.infradead.org
+X-Gm-Message-State: APuU4Z+RfXOAz9zU1CvOrvI9KH7Y0BRP5HfQoWQtGicDxYq5LuuJa42H
+	89hHzzAM7z+cVPHuYmizKYbYFILGQYlVDx8EErYytGVkYna9IvVVKdAdacx6aToX1Xkt8g==
+X-Gm-Gg: AZFdTZcWisEjGYRRsqMhSrbI0niY6QrvPmuMUJNHm3QO3QRJYRL7s9v1QhLWpIlrCt5
+	iJ3q4q7qZJLWSweBcly6XCUSCM8vrky/cxLYvCqt+FyB3ecYfBedUtqBQnbfW2D8zQFGZeqo+hF
+	j7tRgkuSnVIWSA0DhiiRP1zYIG+dCZz4+tVf/48PDao/Cg7IhGHEFWhUw4xkTOUagcHzwHQFUuj
+	RqFUHYeyjt7ny4QLzVsugrcJbPclaIcLnd0qc7GBUXBdD2+PRvUws3LB+eG5Wr+UyzD67/yGBu5
+	RDDvg74m7sIfF0tb4aS8tmh9wLmYKss4PijVb5ezE3lGA1yxDTCqcQLtDEgs1twrUWfKnABaAlc
+	GtLOOEqt9NkulD2haSwAe565LaYxfe1o/rKM/0mXcqazhQRDlicpuc/UbfvStS9Tz1bW3OqncM5
+	loHIi4Hp6eSzMTc5j3ABmWo+S6LgNay5on84iHMQ1CwNiS4J6UYBXRzsdlyy9WnGnVZo0i5rNbE
+	J1Gjkur3d9UXQOmb7ziSMqoYRIeqgbu+NaupJa2bJ0sTlhp0qcxPa7UjGSDPmsD61x58F702CzS
+	HSXKji1l5SKSUoCdqLjtgd10s0VIEiVKSwtPEoHyL4kFKmFAxNHi9M2Ko5NsNKJgUSeRRZ/G5uW
+	wNmjWohwI6VKTgiqkqk8=
+X-Received: by 2002:a05:6830:2705:b0:862:9f06:8663 with SMTP id 46e09a7af769-86315646d1bmr36652004a34.10.1796060061856;
+        Mon, 30 Nov 2026 09:34:21 -0800 (PST)
 Received: from [10.10.18.223] (wsip-64-207-253-118.tu.ok.cox.net. [64.207.253.118])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm26121126a34.8.2026.11.30.09.34.19
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm26121126a34.8.2026.11.30.09.34.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:34:20 -0800 (PST)
+        Mon, 30 Nov 2026 09:34:21 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Mon, 30 Nov 2026 11:34:14 -0600
-Subject: [PATCH 2/4] wifi: mt76: mt7615: keep the other-BSS beacon drop in
- rxfilter
+Date: Mon, 30 Nov 2026 11:34:15 -0600
+Subject: [PATCH 3/4] wifi: mt76: sdio: wake the status worker only for
+ completed entries
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-2-a3eab86bbd8c@gmail.com>
+Message-Id: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-3-a3eab86bbd8c@gmail.com>
 References: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
 In-Reply-To: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
@@ -94,16 +94,16 @@ Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060056; l=3931;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060056; l=2436;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=o5QKTfS/cbN/eXiYC8vT2uYjsMZcHE1ZRW77fsS7+18=;
- b=2bhPOoqHvrBkFUk1Vb+bc0HmBzPOQV4hFuB90tzx4CvFyyWXvcJeMZbs01Zp1D9lbjrxNWm5S
- AcQXPEOTRAABB8pw2k1HpFq90zQaWhWryCyewX6OC5Qh/2NoqkuGzwj
+ bh=P9Myz755tjTtw8v/zG38fnU7F0IZEgbeFt+mmiQhezg=;
+ b=cBjWKb0ircF8IksVph3wFNbKj0GSgM44wwm5hUy7mk6dtH+AXN+1tBH95G5gJe96FKcoPIInI
+ CbZfCJMh0QeDAVpaRwYIYYC6qU8JOlIJehzZvjpwHWFKmhghn8WGino
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_093421_813034_6E369D31 
-X-CRM114-Status: GOOD (  16.66  )
+X-CRM114-CacheID: sfid-20261130_093423_016361_703EDC25 
+X-CRM114-Status: GOOD (  15.81  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,93 +123,72 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt7615_mac_set_beacon_filter() sets MT_WF_RFCR_DROP_OTHER_BEACON in the
-RX filter register when a station interface associates, but not in
-phy->rxfilter. mt7615_configure_filter() writes phy->rxfilter to the same
-register as a whole, so the next filter update clears the bit again.
-mac80211 calls configure_filter right after association (the interface
-joins its IPv6 multicast groups), so in practice the drop is never in
-effect, and every beacon from every network on the channel goes to the
-host.
+mt76s_tx_run_queue() schedules the status worker at its end whether or
+not it took anything off the queue. The txrx worker calls it for every
+data queue and the MCU queue on each pass, and makes a pass for every
+interrupt, so the status worker is woken on every pass and, on an idle
+link, almost always finds nothing to do.
 
-Since commit 7124198ab1a4 ("mt76: mt7615: enable beacon filtering by
-default for offload fw"), mt7615_configure_filter() keeps the bit as
-phy->rxfilter has it, but nothing ever put it there.
+Schedule it only if the queue's first pointer moved, i.e. this call
+marked entries done, also when the SDIO write fails afterwards. Entries
+completed by an earlier call already scheduled it then. The loop stops
+at q->head, so it can't move first by a whole ring and leave it
+unchanged.
 
-Set and clear the bit in phy->rxfilter as well, including where a
-beaconing interface comes up. With the bit now kept, set it only while
-the station is associated, so a disconnected station does not keep
-dropping beacons, and clear it while mac80211 asks for other BSSs'
-frames (FIF_OTHER_BSS or FIF_BCN_PRBRESP_PROMISC), as it does for a
-monitor interface.
+On an MT7663 SDIO module (mt7663s) on an idle link, the status worker
+woke about 1100 times a second before and about 200 after.
 
-On an MT7663 SDIO module (mt7663s) associated in a busy 2.4 GHz band,
-MT_WF_RFCR read back 0x001ce302 (bit 11 clear) and mac80211 processed
-about 300 beacons a second. With the bit kept, that falls to the
-associated AP's, and the SDIO host's interrupt rate when idle from
-about 6200 to 3600 a second.
-
-Fixes: 83b9f42aea98 ("mt76: mt7615: enable beacon hw filter for runtime-pm")
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7615/mac.c  | 17 +++++++++++++----
- drivers/net/wireless/mediatek/mt76/mt7615/main.c |  4 +++-
- 2 files changed, 16 insertions(+), 5 deletions(-)
+ drivers/net/wireless/mediatek/mt76/sdio_txrx.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/mac.c b/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
-index 3d7128cdca8b..53a5cc48da6e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
-@@ -2277,14 +2277,23 @@ int mt7615_mac_set_beacon_filter(struct mt7615_phy *phy,
- 	if (err)
- 		return err;
+diff --git a/drivers/net/wireless/mediatek/mt76/sdio_txrx.c b/drivers/net/wireless/mediatek/mt76/sdio_txrx.c
+index 3f314e8e1e69..896d5060a558 100644
+--- a/drivers/net/wireless/mediatek/mt76/sdio_txrx.c
++++ b/drivers/net/wireless/mediatek/mt76/sdio_txrx.c
+@@ -247,6 +247,7 @@ static int mt76s_tx_run_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ 	int err, nframes = 0, len = 0, pse_sz = 0, ple_sz = 0;
+ 	bool mcu = q == dev->q_mcu[MT_MCUQ_WM];
+ 	struct mt76_sdio *sdio = &dev->sdio;
++	u16 first = q->first;
+ 	u8 pad;
  
--	if (phy->n_beacon_vif) {
-+	if (phy->n_beacon_vif)
- 		vif->driver_flags &= ~IEEE80211_VIF_BEACON_FILTER;
--		mt76_clear(dev, MT_WF_RFCR(ext_phy),
--			   MT_WF_RFCR_DROP_OTHER_BEACON);
--	} else {
-+	else
- 		vif->driver_flags |= IEEE80211_VIF_BEACON_FILTER;
-+
-+	/* Drop other BSSs' beacons only while associated, and keep
-+	 * phy->rxfilter in sync: mt7615_configure_filter() writes it to
-+	 * MT_WF_RFCR as a whole.
-+	 */
-+	if (enable && !phy->n_beacon_vif) {
-+		phy->rxfilter |= MT_WF_RFCR_DROP_OTHER_BEACON;
- 		mt76_set(dev, MT_WF_RFCR(ext_phy),
- 			 MT_WF_RFCR_DROP_OTHER_BEACON);
-+	} else {
-+		phy->rxfilter &= ~MT_WF_RFCR_DROP_OTHER_BEACON;
-+		mt76_clear(dev, MT_WF_RFCR(ext_phy),
-+			   MT_WF_RFCR_DROP_OTHER_BEACON);
+ 	while (q->first != q->head) {
+@@ -263,11 +264,11 @@ static int mt76s_tx_run_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ 			err = __skb_grow(e->skb, roundup(e->skb->len,
+ 							 sdio->func->cur_blksize));
+ 			if (err)
+-				return err;
++				goto out;
+ 			err = __mt76s_xmit_queue(dev, e->skb->data,
+ 						 e->skb->len);
+ 			if (err)
+-				return err;
++				goto out;
+ 
+ 			goto next;
+ 		}
+@@ -303,13 +304,16 @@ static int mt76s_tx_run_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ 		memset(sdio->xmit_buf + len, 0, 4);
+ 		err = __mt76s_xmit_queue(dev, sdio->xmit_buf, len + 4);
+ 		if (err)
+-			return err;
++			goto out;
  	}
+ 	mt76s_tx_update_quota(sdio, mcu, pse_sz, ple_sz);
++	err = nframes;
  
- 	return 0;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-index a7ffb3af9b9a..cc35880bef92 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-@@ -255,6 +255,7 @@ static int mt7615_add_interface(struct ieee80211_hw *hw,
- 	/* a beaconing vif wants other BSSs' beacons and no runtime PM */
- 	if (mt7615_vif_sends_beacons(vif)) {
- 		phy->n_beacon_vif++;
-+		phy->rxfilter &= ~MT_WF_RFCR_DROP_OTHER_BEACON;
- 		mt76_clear(dev, MT_WF_RFCR(ext_phy),
- 			   MT_WF_RFCR_DROP_OTHER_BEACON);
- 	}
-@@ -539,7 +540,8 @@ static void mt7615_configure_filter(struct ieee80211_hw *hw,
- 			   MT_WF_RFCR_DROP_UNWANTED_CTL |
- 			   MT_WF_RFCR_DROP_STBC_MULTI);
+-	mt76_worker_schedule(&sdio->status_worker);
++out:
++	if (q->first != first)
++		mt76_worker_schedule(&sdio->status_worker);
  
--	if (phy->n_beacon_vif || !mt7615_firmware_offload(dev))
-+	if (phy->n_beacon_vif || !mt7615_firmware_offload(dev) ||
-+	    (*total_flags & (FIF_OTHER_BSS | FIF_BCN_PRBRESP_PROMISC)))
- 		phy->rxfilter &= ~MT_WF_RFCR_DROP_OTHER_BEACON;
+-	return nframes;
++	return err;
+ }
  
- 	MT76_FILTER(OTHER_BSS, MT_WF_RFCR_DROP_OTHER_TIM |
+ void mt76s_txrx_worker(struct mt76_sdio *sdio)
 
 -- 
 2.56.1
