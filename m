@@ -2,80 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B60606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 00:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B09606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 01:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ACvM33ux;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ERtjtr47
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3VfvjMrf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C95Li8fa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=PMGp7j+VZMALPuEDefoXKdyreuPF7vCsQwC/AC4sT0o=; b=ACvM33uxDHtMZdW9cjnIUOBy8D
-	nge53mZP8R0Z16dqJ0ZhfzdalxJMoDaGw5gVAMvsgLyzbhPDUJImxhinWWlEITUfReUADOeEiZ2tg
-	ojtVBo10giyB2NOHtjHOAtMaxPvb9xLIdVgqhn+RSokQQIY1DAh+MxD5h/472/Ym4tPh40H3sINaT
-	XyOXCoVJCrzmQ5mQy4UvXw/lvw8M9mUAgXwmIFlhfSC2pqw9k+VortYh4RywgjCQxU1E+vjeRkKiW
-	hTP3vzBS3ImpqUFEtDqiJ1Q+MdPhYJLxYLd/WyKcvttZqDjgBnUSYyKkeME7+6uobEE4uP5/pk1Nh
-	TfEq0X+w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OpcEqzJDSJW8NV132V9l+JBv+ZPD/rBb1i31KeBbEXk=; b=3VfvjMrfZGUsWg
+	8fFL9YWcgR0EidPd9SauHl5zx9qSamHi1D0rkFQ02nxSK2VS2qbbNLtxImUYcvRNhkjMIfexzvr1m
+	AL05FhAmWU+s0qlQpCI21PCqU6m8arJL0+BmfMzRDeeTHC/PTgbsyb3qFbBmvDmYbPlGz85Hw/GCF
+	3k+dtiHQ38Gja1mWyO15tkhVR1rK5rbw6YFQ2RuYiBDi8rAbdVbjWnPl34F/Bg5IhhUutANuVw8qw
+	2OY/2Y1Sx859E13bBoCq6tm9tQIbXi2COEzXDtFhRi5ZUgilYi5PBd7ijX1MGG8dieG7IGlZYuTiE
+	PeBt0m7KtV9kwG8yhUaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXpde-00000002hWB-3DDx;
-	Mon, 30 Nov 2026 00:53:02 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXpkX-00000002iyW-1nTG;
+	Mon, 30 Nov 2026 01:00:09 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXpda-00000002hV0-3gYG
+	id 1xXpkV-00000002ixj-0q3g
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 00:53:00 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id DC6DA42A36;
-	Mon, 30 Nov 2026 11:52:42 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1795999962;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=PMGp7j+VZMALPuEDefoXKdyreuPF7vCsQwC/AC4sT0o=;
-	b=ERtjtr47EaCPawk/tQqUF5DG/sS3u8fPFgkggEFvcyeeLDlyaEsBxaOYcY169ykcXmwarr
-	ItQcm8eBgGt+ZNodPzxtwHxe1xq3yNZuZX9s+VwCWEvD4S3mDS8JSTvlaxePXqx8mKzDHB
-	lnGwVwpjQRM8aJ2SJfX4urFpotjqzGv962kpHRhSMINOqhgw9PxeOdziJ5r6M8JoEcNJbP
-	TMh7DEArcEex14DvaKS9FaWoD7+2IMU2Robvj6PCwJlDjduUyLACgZgh/gzLOd83DemaTP
-	XYP1oSfmtde+IZ7gU/31iE0zXlUQJB1oKJUO0i+KtsalljMUxHilDE9bfciJOw==
-X-GPT-Reason: legitimate; this is a technical software patch submission
-	for the Linux kernel, which is consistent with the recipient's
-	personal/professional domain (alastair@d-silva.org) and the sender's
-	identity; the content contains specific technical diffs, a signed-off-by
-	tag, and a link to a lore.kernel.org mailing list; there are no
-	indicators of marketing, phishing, or urgency, and the presence of
-	kernel.org links aligns with standard open-source development
-	workflows.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
-Date: Mon, 30 Nov 2026 11:52:42 +1100
-Message-ID: <20261130005242.3366676-1-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
+	Mon, 30 Nov 2026 01:00:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 57D1060D33;
+	Mon, 30 Nov 2026 01:00:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070881F00896;
+	Mon, 30 Nov 2026 01:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796000406;
+	bh=OpcEqzJDSJW8NV132V9l+JBv+ZPD/rBb1i31KeBbEXk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=C95Li8faG2ntzjoNgzVT05uEgm8Dz073GEo+uz0pjkeZUbWzda/FBXCsmEg8r6rjr
+	 ChAgN+RbL6eJmj09Mv/BM1NHWDzg2gEYoPxJbqlbX/EdXTh4MLcfXhmughfDpvuR8J
+	 brZG/nBqrNmG1p+DDEmN3AcCFhF8+to4kizMdpsp6QzlvNTaykUJvcVxuVGB/QhUyv
+	 jlkjvnO2iLclTpQ78xJn2SuvAGY+hO8BkcWpnETO0DympVkwHuhcjZImpNQO0fBPyB
+	 8rB/teFzWLIIb1Sd6EfETl5yLYtb+nEqwYMxShATLzWVjbpQWhKoDEW2aRZ4KuWuy4
+	 ZFAp0cKGQ+2PQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A0392E9F0;
+	Mon, 30 Nov 2026 01:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_165259_380583_BD310475 
-X-CRM114-Status: UNSURE (   8.49  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH bpf-next v3] bpf,
+ arm32: build constants inline instead of using a literal pool
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179600040476.2970245.18262885729694409406.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 01:00:04 +0000
+References: <20261122195600.2573516-1-ramin.moussavi@yacoub.de>
+In-Reply-To: <20261122195600.2573516-1-ramin.moussavi@yacoub.de>
+To: Ramin Moussavi <ramin.moussavi@yacoub.de>
+Cc: linux@armlinux.org.uk, puranjay@kernel.org, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, nschichan@freebox.fr,
+ bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,51 +72,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the PCK-600 power domain controller node to sun60i-a733.dtsi.
-The 0xb000 register window covers the 11 power domains (0x1000 each).
+Hello:
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
-Split out from the obsolete simplefb HDMI series:
-https://lore.kernel.org/r/20261127080649.1982883-3-alastair@d-silva.org
+This patch was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-Changes since v1:
-- Shrink register size from 0x10000 to 0xb000 as recommended by Daniel
-  Golle (11 power domains x 0x1000 each).
-- Drop the unused dt-bindings/power header include.
+On Sun, 22 Nov 2026 20:56:00 +0100 you wrote:
+> Below __LINUX_ARM_ARCH__ 7, where MOVW/MOVT cannot be assumed,
+> emit_mov_i_no8m() put every constant that is not an imm8m into a literal
+> pool behind the epilogue and loaded it with LDR rX, [pc, #off].  That
+> offset field is 12 bits and the pool sits at the end of the image, so
+> from roughly 4 KB of JITed code on, the load no longer reaches it.
+> 
+> Commit 0b59d8806a31 ("ARM: net: delegate filter to kernel interpreter
+> when imm_offset() return value can't fit into 12bits.") handles that by
+> setting FLAG_IMM_OVERFLOW and dropping the whole program to the
+> interpreter, and already noted that multiple pools "would better be done
+> as a feature instead of fix".  That check does not catch every case: imm
+> is a u16 in imm_offset(), so
+> 
+> [...]
 
- arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 7 +++++++
- 1 file changed, 7 insertions(+)
+Here is the summary with links:
+  - [bpf-next,v3] bpf, arm32: build constants inline instead of using a literal pool
+    https://git.kernel.org/bpf/bpf-next/c/b7a509bd4470
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index e062b08006da..fe62d0e0b013 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -595,6 +595,13 @@ r_i2c1_pl_pins: r-i2c1-pl-pins {
- 			};
- 		};
- 
-+		pck600: power-controller@7060000 {
-+			compatible = "allwinner,sun60i-a733-pck-600";
-+			reg = <0x07060000 0xb000>;
-+			clocks = <&r_ccu CLK_BUS_R_PPU>;
-+			#power-domain-cells = <1>;
-+		};
-+
- 		r_uart0: serial@7080000 {
- 			compatible = "allwinner,sun60i-a733-uart",
- 				     "snps,dw-apb-uart";
-
-base-commit: 3ce19e522a53b81f208b340b30534515f7f12b9c
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
 
