@@ -2,90 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41187606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:31:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B899C606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:31:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TV9NqvDw;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=yt/5mdiE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ti38qFyk;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PmzhGaIg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qveaagKP6Z3mU79pmlvfps5k/DhQpm0pV+KzHl0T5z4=; b=TV9NqvDwePb/sY
-	LS8LCtfUdewoR/rhOf04zH6D/KJ6O/qZ4UZtEvjx4vPMECg9DiTHtMNd2PMWtJpwfc7LroghoHmrp
-	kXfUvu5TwIaBpZRGD6izFms/RxdCv9Xgd+se2x7HGi03PH/hTgej9bZaUy0SyYsr/ACY4Jj611Iaa
-	GIMcOXVobQi1CozJ/08LUkbyppfd3MTcBoFbial/9J7Lc5A0kpezVrwnjhETjJOIB5X7jHKuQ0BCo
-	FnGRGIMZK2/jtAhPLiulkqL2WEqO40vp/dg50cjAE3zJBa25YiznRpRKwp+HB6ZmlbGPMmHrgomvr
-	8VcM8Ns/WMWA6jeqoKPQ==;
+	List-Owner; bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=; b=Ti38qFyk488mrG
+	3Vd5ktomyy79eWUKBB4rTe4PDIOKomGaElzXsJc0m2yvC4WdE/fN4IjXNhNKmX6s4Xp5amBZ17Vjj
+	tBHpOL/CNr4eV2UB8nZm36pdPo1Y37whaN1fgZ/rfuPvpi+m0KkJNyH31QCwg4l5o0Rd9aSWzhmqj
+	SOzQfBgAjE87nPw7wK6U7/jZK6qjMsJiUlp8KXAYdVWfNnwVzohwYSM6nusXulr9D6fZykFSXTimR
+	QV0m6tobTzOuZWWfPR03w9d+0JwoYNBqVxTJ7plzAQC1VC60HU3ToOUT16CYQED8QJR5axOCzKE8G
+	hp4gKirPamNOoamLzL2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqEI-00000002poA-0cDE;
-	Mon, 30 Nov 2026 01:30:54 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXrAR-00000002xmn-3EEq;
+	Mon, 30 Nov 2026 02:30:59 +0000
+Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqE5-00000002pie-36z1
+	id 1xXrA9-00000002xXM-2LP1
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 01:30:43 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id E857844BB3;
-	Mon, 30 Nov 2026 12:30:32 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796002233;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qveaagKP6Z3mU79pmlvfps5k/DhQpm0pV+KzHl0T5z4=;
-	b=yt/5mdiEqksQildyT4n86GtQE1hmetLiJXUeZwTgBQdGjEMCr7RtivLzOsIvc7jtgnKFpp
-	NREeHu/oRDzcUGibZyQj6WmiF9FZRg7yPqh80llwNUt0Rv7lFVISWP3OtDsZX3s9zYwTdv
-	KHofHXxQ4GNNn4F7Qd2UGj9hnhL6F2uOyvc0wE2eRuQxAy4z4k3hLb0YD09ElMo4NX2C1l
-	SDWKfyVWXIn+b41eFUl98j3SAFoX8OGBBHaJvdCEex7XmKNGyoeAyxO7hOF/RAK5K8wzoN
-	4rOQ3j1J1Vw1gkJ1fbS7jaTHnIT/v5tfcE/auxM9su+xjDwFmMUlgqPqx5a7Xw==
-X-GPT-Reason: legitimate; the message is a technical software patch
-	description related to kernel networking (stmmac) and hardware
-	drivers, which is highly consistent with a personal or professional
-	technical mailbox; the From domain (d-silva.org) matches the sender
-	identity and the content is a specific, non-promotional technical
-	update; no phishing indicators, urgency tactics, or suspicious URLs
-	were identified in the message body.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Mon, 30 Nov 2026 02:30:46 +0000
+Received: by mail-pj1-x1032.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so4040014a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:30:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796005840; x=1796610640; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+        b=PmzhGaIgfjNRZjcNYShZA77s+yL8+DwN9QGZvee631q1JrSauDE7sZULfmJ0AZ4jpq
+         Ob/W6E/BQu5FukLxuJt48fyi5M2vNvXOszc6yI6OMDe6Svx93qS4Sd9eByfdz+AgPEph
+         kP4M1dXBvzjz0JRoAp3kx7bz21LpXn1Cu4z6oeO/SP3JMbdBF6NKHXYrpPdNzWtr5WIh
+         5VTKDg7k81VbJ+AZ2glDLWJGg79uCSsO8PwedefSNwIdExq1ZVT9yvjgo/ngSX3ld9Nq
+         yZnOIMHLMFBjiLpqrRjPzQjY87VOovn1xzvxDANgk/pj2Vc1gtAPsLIiBV8tMmvMgIAJ
+         pvtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005840; x=1796610640;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VpU3VLMLWNv6zNMkFqzgjaAQqglVT2LJ7RyGNlycw0g=;
+        b=nu7xDhx7X8o/8kdYO9mkLgGFgvGaid2JWvPT6EnSZCfeR1jgeAw58Jx0w9s7XbNz8o
+         j3pvuGRB8ab8s/w2gLXaQg5wZ1z24wH/kmFgilfNaCLqDhcZ9snCTRaJl37g6nOBRQxz
+         cBg/EraEPkoh+p3/eF3rdpyCbbDRfv1iBPfqipHh8Zum0NgM24ka2pdEAww7fAcPkUk+
+         zqFSyZHNtHUvWczhU5B6vdZo+yc50PuB0VRhItH+P4EaD+iF2bJeCCwFqR86bbRVQ/03
+         wtcIZnKm2lFAIRRg20Vj1eazPZnL4yoWlDAzNxTkR9FtUxIMf7bSvJdzbrMFOV8HUYGj
+         Y4Aw==
+X-Forwarded-Encrypted: i=1; AL+hErFAZ+wUC1Gv5B5Yhscjjh1WH8MCAWkZoxi9ynurc265Q0uWE0pKTVK3Va1TbwrWLfpp3X9i2Jd7Aw7E7OTA1pKV@lists.infradead.org
+X-Gm-Message-State: APuU4Z/MBslJMk273XoK48Ldtk6gjWGzFQinPIpQAheVhwPGrf/HwQaU
+	un9d3pwBlXmxjCUKbuFlbHoAO8VXoBBx8xhLOW69W2MIGdnazcdg1zQdTvaGwIAEAX4=
+X-Gm-Gg: AZFdTZf3jdXlvo+ve2kSIvdAjctjrAveLtE0mq+sLjhS0hn23aWQA+6SCudTJmeLl1A
+	MRi7aA/3qR+RCawtZTrp/mQbj0CkoZXQEcq0XCpHNIDsIHz0LXKQZYsNWvqxLxBcIKvB1dk/xGk
+	9tDbW5Wz6a/G3+Q3vSXTSOIkwth6dLxXCmM9VJK7Tg9XlNH+NMnORGEio2M/cxmqJwiTaCZ5R8A
+	2umKr4wA3uboe03YxUgyucVNz3VapNCF9vTXxs6W4c/gpzBLuOpsYHGCRVU1jjXeedQoekGj9g0
+	ooazktRt81EIOcDUpsJT4/EtPqXPmktt08YxqWfxVRNyNBG8y9TzeDUJPiveA0C+b2+PymUpQpr
+	qnOtg9QqNuK3yQrhg328NnfpAwkkdJmfot+EOkDq8M7oL21LpJQHM/02e1uRqoD7RRgo+/UtYsK
+	Fsqye4GXexeilqpDhQ0tMOwEwHA1W4YKgoSLpwH6K14zKfV9+KMiouUe05VGDuyBTgMfbjuVlJ7
+	W7JuqKaQWd1Up9ukzj7PknnlFCsOqQA0Qa5/9tRN98u/W7VqGrJT55YQjlrpZz6XzcFxyU4pXtO
+	I9qgyeEOFB/fHyekNaLflY1THvQvrEzM3YSZ2a01vfnXwVhitoQAQcxg6tqAVNQWucSJ
+X-Received: by 2002:a17:90b:2701:b0:3b4:184c:c20e with SMTP id 98e67ed59e1d1-3b41c7b6809mr28557514a91.4.1796005840346;
+        Sun, 29 Nov 2026 18:30:40 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 18:30:40 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 4/7] net: stmmac: dwmac-sun55i: Invert RGMII RX clock on A733 GMAC210
-Date: Mon, 30 Nov 2026 12:29:59 +1100
-Message-ID: <20261130013002.3513695-5-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130013002.3513695-1-alastair@d-silva.org>
-References: <20261130013002.3513695-1-alastair@d-silva.org>
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Cc: Yunhui Cui <cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 04/13] arm_mpam: Record PARTID narrowing capacity per MSC
+Date: Mon, 30 Nov 2026 10:29:20 +0800
+Message-Id: <20261130022929.71748-5-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_173041_930900_15D20456 
-X-CRM114-Status: GOOD (  14.93  )
+X-CRM114-CacheID: sfid-20261129_183043_494350_1FCDF712 
+X-CRM114-Status: GOOD (  16.83  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,67 +129,73 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A733 GMAC210 requires RX clock inversion (SYSCON_ERXIE, BIT(4) in glue
-offset 0x00) for standard RGMII timing. Without ERXIE set, RX requires
-~3.8-4.1 ns of total delay (almost half a 125 MHz clock period) instead
-of standard 2 ns RGMII-ID timing.
+PARTID_NRW_IDR reports the number of internal PARTIDs provided by an MSC
+and is not selected by RIS, so every RIS in an MSC sees the same
+capacity. Record the internal PARTID count when the first usable
+narrowing RIS is probed and use it for the existing request PARTID limit
+instead of reading the same register for each RIS. No functional change
+is intended.
 
-With ERXIE enabled, RX timing is satisfied without PHY or MAC RX delay
-chains. Downgrade PHY_INTERFACE_MODE_RGMII_ID to
-PHY_INTERFACE_MODE_RGMII_TXID (and RGMII_RXID to RGMII) so the PHY only
-applies TX delay and boards do not need rx-internal-delay-ps overrides.
-
-Assisted-by: LLM
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ drivers/resctrl/mpam_devices.c  | 25 +++++++++++--------------
+ drivers/resctrl/mpam_internal.h |  1 +
+ 2 files changed, 12 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-index 7a3ce92be821..e311d5fccfbb 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-@@ -31,7 +31,8 @@
- #define SYSCON_ETXDC_MASK		GENMASK(12, 10)
- #define SYSCON_ERXDC_MASK		GENMASK(9, 5)
- /* EMAC PHY Interface Type */
--#define SYSCON_EPIT			BIT(2) /* 1: RGMII, 0: MII */
-+#define SYSCON_ERXIE		BIT(4) /* 1: invert RX clock */
-+#define SYSCON_EPIT		BIT(2) /* 1: RGMII, 0: MII */
- #define SYSCON_ETCS_MASK		GENMASK(1, 0)
- #define SYSCON_ETCS_MII		0x0
- #define SYSCON_ETCS_EXT_GMII	0x1
-@@ -47,6 +48,7 @@ struct sun55i_gmac_data {
- 	u32 txdly_step_ps;
- 	u32 rxdly_step_ps;
- 	u32 offset;
-+	bool rx_clk_inv;
- };
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 27abf60f4d675..e2791d5368765 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -1131,25 +1131,22 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+ 		}
+ 	}
  
- struct sun55i_gmac {
-@@ -163,6 +165,13 @@ static int sun55i_gmac200_setup(struct device *dev,
- 			reg |= SYSCON_ETCS_EXT_GMII;
- 		else
- 			reg |= SYSCON_ETCS_INT_GMII;
-+		if (gmac->data->rx_clk_inv) {
-+			reg |= SYSCON_ERXIE;
-+			if (plat->phy_interface == PHY_INTERFACE_MODE_RGMII_ID)
-+				plat->phy_interface = PHY_INTERFACE_MODE_RGMII_TXID;
-+			else if (plat->phy_interface == PHY_INTERFACE_MODE_RGMII_RXID)
-+				plat->phy_interface = PHY_INTERFACE_MODE_RGMII;
+-	/*
+-	 * RIS with PARTID narrowing don't have enough storage for one
+-	 * configuration per PARTID. If these are in a class we could use,
+-	 * reduce the supported partid_max to match the number of intpartid.
+-	 * If the class is unknown, just ignore it.
+-	 */
++	/* Cache the MSC-wide limit without probing unused resource classes. */
+ 	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr) &&
+ 	    class->type != MPAM_CLASS_UNKNOWN) {
+-		u16 partid_max;
+ 		u32 nrwidr;
+ 
+-		err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
+-		if (err)
+-			return err;
+-
+-		partid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
+-
++		if (!msc->nr_intpartids) {
++			err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
++			if (err)
++				return err;
++			msc->nr_intpartids =
++				FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX,
++					  nrwidr) + 1;
 +		}
- 		break;
- 	case PHY_INTERFACE_MODE_RMII:
- 		reg |= SYSCON_RMII_EN;
-@@ -253,6 +262,7 @@ static const struct sun55i_gmac_data sun60i_a733_gmac210_data = {
- 	.etxdc_ext_mask = GENMASK(17, 16),
- 	.txdly_step_ps = 180,
- 	.rxdly_step_ps = 180,
-+	.rx_clk_inv = true,
- };
+ 		mpam_set_feature(mpam_feat_partid_nrw, props);
+-		msc->partid_max = min(msc->partid_max, partid_max);
++		msc->partid_max = min_t(u32, msc->partid_max,
++					msc->nr_intpartids - 1);
+ 	}
  
- static const struct of_device_id sun55i_gmac200_match[] = {
+ 	return 0;
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index 1f86cc158100b..90430bd208ee8 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -94,6 +94,7 @@ struct mpam_msc {
+ 	struct mutex		probe_lock;
+ 	bool			probed;
+ 	u16			partid_max;
++	u32			nr_intpartids;
+ 	u8			pmg_max;
+ 	unsigned long		ris_idxs;
+ 	u32			ris_max;
 -- 
-2.53.0
+2.39.2 (Apple Git-143)
 
 
