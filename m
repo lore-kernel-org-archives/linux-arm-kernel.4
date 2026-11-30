@@ -2,70 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3515A606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 05:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F707606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 05:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dZ1PmR8K;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Ns48pfM3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QsW20oIr;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=IpU0r52c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZHJQt4tHC3igw7eEiBvfg3w69U2l3ulXIxg7aoMESL0=; b=dZ1PmR8K/HFX5nJeGd8pbFV807
-	cdfbVYajmJSlUHl4H0aUI+6IAN1jbFs6EKJ9tm35igaEi7/b7GQRMqAw2u+HEwVznkWm9NKf8vMGR
-	IZ85FHsXei6EM70ISvJcpTfrdp1KPsHwaPwPgbHSLBSfa8g9cERMnEATttlqYf1KapNaQ7Gp/8dfL
-	GPfNZPZpBYPlpcYPq3vDNvM6axKt08VlrWbU41NiY44vNEfGFf14gpsiSTbpGa1rkxE6CaRGDkSAl
-	nk4phFeA4qgPVJr1AjttFoOOhh24xXKUoEkLgzeRyR+Zu1nOsmOoZnxFSCXJ2avX06mJO76Y2wHci
-	JHOR3H3Q==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jB/1U0fWdj0DZ0gZKs1wUQuMfdnKTfbWdwKCxQuzKHM=; b=QsW20oIrOsjoAK
+	MCgytsKiUUJc7BDgNXh8uKykLYnpD4Xi+DrvulFRvvtd515IWzLH/zLf3npAsccy03Cutb5BGxdsp
+	oLR7HsVZHzwC7fqZg8quisejwxqHyNtMXtzLd+uUU4irmtdPRZ/NtnOwpITDZCcv7NaEG7w4/7PDh
+	serJRzLN2nHHO65ZeYGn7lkHzcaHbaNgeC0p5dDClrR5KlO5xQZkKLBjZ1IdH0aL2T/Ggi+2hcdz3
+	LtLUWT1dwdg+9BoVuGbclKqkIikqtaP2QlwN+/UnQgm1GANczm5BnG5mdUDb31FL1JY/sB6Rosxqn
+	Mqt/Cz6JrNgSkIW50khg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXswy-00000003CAL-1ncc;
-	Mon, 30 Nov 2026 04:25:12 +0000
-Received: from cmccmta6.chinamobile.com ([111.22.67.139])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsws-00000003C8w-2vgH
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 04:25:09 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=Ns48pfM3XaNScUkxXui6lmJHPXgZmw7If4kOtSxmLfoVykKycznijTKo8kXQXIka/JeBJUomJ1KBv
-	 IgZCx7wPzur3gAe6/ax45oWLfWKK4bLdpPvyLcJYYQ0MAahq7PQntIxKTX50POAkW8wMcQWJHkDlJ9
-	 UqOmszRRHDYA1iBM=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b0cfa95eeb-74054;
-	Mon, 30 Nov 2026 12:24:56 +0800 (CST)
-X-RM-TRANSID: 2ee56b0cfa95eeb-74054
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b0cfa95eab-e6421;
-	Mon, 30 Nov 2026 12:24:56 +0800 (CST)
-X-RM-TRANSID: 2ee56b0cfa95eab-e6421
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: Li Yang <leoyang.li@nxp.com>
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	Roy Pledge <Roy.Pledge@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
+	id 1xXu3g-00000003JJy-1f9d;
+	Mon, 30 Nov 2026 05:36:12 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXu3C-00000003J0x-2tZD;
+	Mon, 30 Nov 2026 05:35:44 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 874584B6B7;
+	Mon, 30 Nov 2026 16:35:33 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796016933;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jB/1U0fWdj0DZ0gZKs1wUQuMfdnKTfbWdwKCxQuzKHM=;
+	b=IpU0r52cGE6RMITAXpqF0D28+Dmv96GISnmmPDt5+iMfsjt46VNDBr/Of3lj5UgaCN924g
+	5EhIxG/UUg3HWIMQ8QkAZaILR0lvgSLyrb9wQJ1WmXPksAbix9bJ73fbumny4dqUSvQffZ
+	blopZWcKFhQ37Zo3CObtTdR8XoPQDorWLsPnXBqHsqxVL0NKkZMN5UvrrDLc4tQV1moKBO
+	aOH47mLmdTwtvveyxNxbPSZ/3+tUF+SAh6Edy/Sx/HjRntX4VkGl620nSP5UrHziPzEbbG
+	QlKXkyEsyWUmhWNhIUQBj747GnlslCgB/KuxBuz2su5FPsi8xeTsj59DbrEfaA==
+X-GPT-Reason: The email is classified as personal/technical correspondence
+	and is definitely not spam. The sender domain (alastair@d-silva.org)
+	perfectly matches the recipient mailbox (alastair@d-silva.org),
+	and the content is a technical kernel patch for the Linux "xhci" driver.
+	The subject line and body are highly specific to software engineering
+	(mentioning "W1C port change quirk" and "Allwinner A733"), and
+	there are no marketing indicators, suspicious links, or urgency
+	tactics.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Mathias Nyman <mathias.nyman@intel.com>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] soc: fsl: qbman: fix OF node leak in qbman_init_private_mem()
-Date: Mon, 30 Nov 2026 12:24:53 +0800
-Message-ID: <20261130042454.1862-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
+Subject: [PATCH v2 09/14] usb: host: xhci: Add W1C port change quirk for Allwinner A733
+Date: Mon, 30 Nov 2026 16:34:04 +1100
+Message-ID: <20261130053428.253765-10-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
+References: <20261130053428.253765-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_202507_323296_376DF0A2 
-X-CRM114-Status: GOOD (  10.55  )
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261129_213542_909810_613C1CB0 
+X-CRM114-Status: GOOD (  17.78  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,97 +100,166 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+Allwinner A733 xHCI PORTSC change bits do not clear on write-1-to-clear
+when a SuperSpeed device is active. Track cleared bits per port and
+sync connection state when reading PORTSC. Use warm port reset on
+SuperSpeed port reset.
 
-qbman_init_private_mem() obtains a reference to the reserved-memory
-node via of_parse_phandle() (falling back to
-of_find_compatible_node()), but never releases it: the
-of_reserved_mem_lookup() failure path, all the reg-property
-insertion error paths and the successful return all leak the
-reference.
-
-Converge the failure paths on a common out_put label that drops the
-reference, and let the successful path fall through to the same
-cleanup.
-
-Fixes: 42d0349784c7 ("soc/fsl/qbman: Add common routine for QBMan private allocations")
-Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
-Verified against current upstream master.  Leak found by code
-inspection (OF reference-counting audit of qbman_init_private_mem()).
+ drivers/usb/host/xhci-hub.c  | 53 +++++++++++++++++++++++++++++++++++-
+ drivers/usb/host/xhci-plat.c |  3 ++
+ drivers/usb/host/xhci.h      |  2 ++
+ 3 files changed, 57 insertions(+), 1 deletion(-)
 
- drivers/soc/fsl/qbman/dpaa_sys.c | 29 ++++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 10 deletions(-)
-
---- a/drivers/soc/fsl/qbman/dpaa_sys.c
-+++ b/drivers/soc/fsl/qbman/dpaa_sys.c
-@@ -39,7 +39,7 @@
- {
- 	struct device_node *mem_node;
- 	struct reserved_mem *rmem;
--	int err;
-+	int err = 0;
- 	__be32 *res_array;
+diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
+index 55430b673f1e..566cebbd0998 100644
+--- a/drivers/usb/host/xhci-hub.c
++++ b/drivers/usb/host/xhci-hub.c
+@@ -623,6 +623,9 @@ static void xhci_clear_port_change_bit(struct xhci_hcd *xhci, u16 wValue, struct
+ 	xhci_portsc_writel(port, portsc | status);
+ 	portsc = xhci_portsc_readl(port);
  
- 	mem_node = of_parse_phandle(dev->of_node, "memory-region", idx);
-@@ -55,7 +55,8 @@
- 	rmem = of_reserved_mem_lookup(mem_node);
- 	if (!rmem) {
- 		dev_err(dev, "of_reserved_mem_lookup() returned NULL\n");
--		return -ENODEV;
-+		err = -ENODEV;
-+		goto out_put;
- 	}
- 	*addr = rmem->base;
- 	*size = rmem->size;
-@@ -70,24 +71,32 @@
- 		struct property *prop;
- 
- 		prop = devm_kzalloc_obj(dev, *prop);
--		if (!prop)
--			return -ENOMEM;
-+		if (!prop) {
-+			err = -ENOMEM;
-+			goto out_put;
-+		}
- 		prop->value = res_array = devm_kzalloc(dev, sizeof(__be32) * 4,
- 						       GFP_KERNEL);
--		if (!prop->value)
--			return -ENOMEM;
-+		if (!prop->value) {
-+			err = -ENOMEM;
-+			goto out_put;
-+		}
- 		res_array[0] = cpu_to_be32(upper_32_bits(*addr));
- 		res_array[1] = cpu_to_be32(lower_32_bits(*addr));
- 		res_array[2] = cpu_to_be32(upper_32_bits(*size));
- 		res_array[3] = cpu_to_be32(lower_32_bits(*size));
- 		prop->length = sizeof(__be32) * 4;
- 		prop->name = devm_kstrdup(dev, "reg", GFP_KERNEL);
--		if (!prop->name)
--			return -ENOMEM;
-+		if (!prop->name) {
-+			err = -ENOMEM;
-+			goto out_put;
-+		}
- 		err = of_add_property(mem_node, prop);
- 		if (err)
--			return err;
-+			goto out_put;
- 	}
- 
--	return 0;
-+out_put:
-+	of_node_put(mem_node);
-+	return err;
++	if (xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK)
++		port->cleared_change_bits |= (portsc & status);
++
+ 	xhci_dbg(xhci, "clear port%d %s change, portsc: 0x%x\n",
+ 		 port->hcd_portnum + 1, port_change_bit, portsc);
  }
-
+@@ -1122,6 +1125,33 @@ static void xhci_get_usb2_port_status(struct xhci_port *port, u32 *status,
+ 	}
+ }
+ 
++static u32 xhci_w1c_filter_portsc(struct xhci_hcd *xhci, struct xhci_port *port,
++				  u32 portsc)
++{
++	u32 pls;
++
++	if (!(xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK))
++		return portsc;
++
++	/*
++	 * Stuck W1C bits prevent new Port Status Change Events after initial
++	 * attach, so keep port->connected and port->link_inactive synced here.
++	 */
++	pls = portsc & PORT_PLS_MASK;
++	if (!(portsc & PORT_RESET)) {
++		port->link_inactive = (pls == XDEV_INACTIVE);
++		port->connected = !!(portsc & PORT_CONNECT);
++	}
++
++	if (!(portsc & PORT_CONNECT) || pls == XDEV_RXDETECT ||
++	    pls == XDEV_DISABLED || pls == XDEV_INACTIVE) {
++		port->cleared_change_bits = 0;
++		return portsc;
++	}
++
++	return portsc & ~port->cleared_change_bits;
++}
++
+ /*
+  * Converts a raw xHCI port status into the format that external USB 2.0 or USB
+  * 3.0 hubs use.
+@@ -1138,12 +1168,15 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd, struct xhci_bus_state *bus_
+ 	__acquires(&xhci->lock)
+ {
+ 	u32 status = 0;
++	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+ 	struct xhci_hub *rhub;
+ 	struct xhci_port *port;
+ 
+ 	rhub = xhci_get_rhub(hcd);
+ 	port = rhub->ports[portnum];
+ 
++	portsc = xhci_w1c_filter_portsc(xhci, port, portsc);
++
+ 	/* common wPortChange bits */
+ 	if (portsc & PORT_CSC)
+ 		status |= USB_PORT_STAT_C_CONNECTION << 16;
+@@ -1472,7 +1505,21 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
+ 			xhci_set_port_power(xhci, port, true, &flags);
+ 			break;
+ 		case USB_PORT_FEAT_RESET:
+-			portsc |= PORT_RESET;
++			if (xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK) {
++				port->cleared_change_bits &= ~PORT_RC;
++				/*
++				 * A733 SuperSpeed ports fail to re-enumerate
++				 * after a hot reset; issue a warm reset.
++				 */
++				if (hcd->speed >= HCD_USB3) {
++					port->cleared_change_bits &= ~PORT_WRC;
++					portsc |= PORT_WR;
++				} else {
++					portsc |= PORT_RESET;
++				}
++			} else {
++				portsc |= PORT_RESET;
++			}
+ 			xhci_portsc_writel(port, portsc);
+ 
+ 			portsc = xhci_portsc_readl(port);
+@@ -1487,6 +1534,8 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
+ 				 hcd->self.busnum, portnum + 1, portsc);
+ 			break;
+ 		case USB_PORT_FEAT_BH_PORT_RESET:
++			if (xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK)
++				port->cleared_change_bits &= ~PORT_WRC;
+ 			portsc |= PORT_WR;
+ 			xhci_portsc_writel(port, portsc);
+ 			portsc = xhci_portsc_readl(port);
+@@ -1667,6 +1716,8 @@ int xhci_hub_status_data(struct usb_hcd *hcd, char *buf)
+ 		}
+ 		trace_xhci_hub_status_data(ports[i], temp);
+ 
++		temp = xhci_w1c_filter_portsc(xhci, ports[i], temp);
++
+ 		if ((temp & mask) != 0 ||
+ 			(bus_state->port_c_suspend & 1 << i) ||
+ 			(ports[i]->resume_timestamp && time_after_eq(
+diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
+index 6fd595f81a30..a3307135b3ac 100644
+--- a/drivers/usb/host/xhci-plat.c
++++ b/drivers/usb/host/xhci-plat.c
+@@ -277,6 +277,9 @@ int xhci_plat_probe(struct platform_device *pdev, struct device *sysdev, const s
+ 		if (device_property_read_bool(tmpdev, "xhci-skip-phy-init-quirk"))
+ 			xhci->quirks |= XHCI_SKIP_PHY_INIT;
+ 
++		if (device_property_read_bool(tmpdev, "xhci-w1c-port-change-quirk"))
++			xhci->quirks |= XHCI_W1C_PORT_CHANGE_QUIRK;
++
+ 		device_property_read_u32(tmpdev, "imod-interval-ns",
+ 					 &xhci->imod_interval);
+ 		device_property_read_u16(tmpdev, "num-hc-interrupters",
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 86a615c6fd2b..70135907e4c0 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -1491,6 +1491,7 @@ struct xhci_port {
+ 	int			slot_id;
+ 	struct completion	rexit_done;
+ 	struct completion	u3exit_done;
++	u32			cleared_change_bits;
+ };
+ 
+ struct xhci_hub {
+@@ -1652,6 +1653,7 @@ struct xhci_hcd {
+ #define XHCI_CDNS_SCTX_QUIRK	BIT_ULL(48)
+ #define XHCI_ETRON_HOST	BIT_ULL(49)
+ #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
++#define XHCI_W1C_PORT_CHANGE_QUIRK	BIT_ULL(51)
+ 
+ 	unsigned int		num_active_eps;
+ 	unsigned int		limit_active_eps;
+-- 
+2.53.0
 
 
