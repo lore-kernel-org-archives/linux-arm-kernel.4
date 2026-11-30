@@ -2,92 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44559606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C75606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yVWT1x4F;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=tW2QX/37
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uVLrY4NO;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=QbrCUYjR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UTu/0qiilAe0d4mr/1Z0bacaLCHAROmDik3r3S5Z1Yw=; b=yVWT1x4F2WJqYh
-	H89Y7duBn931INgSWpcQOmWRHg0RUa9OgfGfGT1O/15t3dX4sp1ICPBqA+3u2NkBl446bD2imlUQ+
-	lBbmmXki6UJdFF6/TIHvTZCjEKS4Z0DNjLzZW/AcREo1eXK46dIRnPZ9UUQ6LCe0D3kRhtcwg99Yx
-	Ab2gciWYEkJAexDZwT70TqIafyTVGcm7HFZYlAMUjdVL6cHESr4AvPF7uu0o/b991hnzKMhpsBNoL
-	w4U1DjGobafbhwUyhaBckT/3PB2Wf+gcn1FLZK/8ISwaVX7bxcsb0hXTJDxX1tn05CgBmFQuG4oMw
-	AJclqDPU2BI/yU7Jha5g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=; b=uVLrY4NO3H1Amx6MYH1g0RQlYI
+	6VeI5xEQZIZTgCiYKh28aiqLTdv9amcWwWrtv9NOEO/XSuuAAn7IF0ctQxP/Ro0afcqlZcO5WiGC4
+	1K5ajHzHi14rGc1xcipZ1ABPCoCBmqFVsLKotwwCoxNtk/VKxNWkaTCNjHYH7mjcc1E+k88e05shn
+	93uztKYjIYepx7NHeZyQ7ZbxICpggwN8sJgBA9837eRk7k+5sgrvr6KEcFT2xaT595smu/ul2fvjn
+	j+BHa9ZqVPEdoBE8uklSXLcemjuWr+Qv3W9wv2ZdL2g6muIAS1pgK7KYy6rM1VnWF4aae11PcuMzL
+	7ya+StNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqp5-00000002tz6-335u;
-	Mon, 30 Nov 2026 02:08:55 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXrfT-0000000335B-3tA4;
+	Mon, 30 Nov 2026 03:03:03 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqow-00000002tuW-0BFi
+	id 1xXrfR-0000000334F-0etQ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:08:50 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 1AFD64585A;
-	Mon, 30 Nov 2026 13:08:37 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UTu/0qiilAe0d4mr/1Z0bacaLCHAROmDik3r3S5Z1Yw=;
-	b=tW2QX/37Ql1ypKLFHAwuozzMan9ZmlAeZRSethqmJ2SU4Ww4Pma5siu7XZLeB1n/dbHVwv
-	7+2zHHZ0SI5JHculYQireNdorOeG4rc3dJDM+5aP5i0z2nRfGkiWNMSCnbRWhoNxth04oM
-	Wt9n+DWDt9d79GELAzazJJu9w450XeSexltnMw9QN0MQ7Brk/9JVyZk3/ZwiDmnspgdOTP
-	LN7wjAeNCZ8eezNBlc2RhA8s8ogLILLDSiLoHFGQmJrnB8YAXtMP+HgcZgRjLoAtsmleES
-	ZCcUfogsmGog3c/s6U69G3jxmZTl85sXIeJv+iRQMBO9ccEi0x67CxhE2qzXqw==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The intended mailbox (alastair@d-silva.org) directly
-	matches the sender's identity (alastair@d-silva.org), and the content
-	describes a technical Linux kernel patch (RFC PATCH) which is
-	consistent with the technical nature of the domain. There are
-	no phishing indicators, no suspicious links, and the message follows
-	a standard developer communication format with a clear "Signed-off-by" signature.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 05/13] drm/sun4i: Add A733 TCON TOP1 and TCON TV0 support
-Date: Mon, 30 Nov 2026 13:07:50 +1100
-Message-ID: <20261130020758.3593663-6-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
-References: <20261130020758.3593663-1-alastair@d-silva.org>
+	Mon, 30 Nov 2026 03:03:02 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bJT7KJ5xAwIPL+692A4VV2om6SmcHakRr5DxvSUpqrt2RoJtqL9PZ3RC+iG+NkxGPexodZbHcvgcOOBDwHaWSYJ8Zc7dyvIUVwddWhBhkX1XXmk+P9yKOT82vTrKvQs5+GAVHaLJhD1Eo1MHvll7jixNGRQ0fW0Y4H9hfnKf/4qkxrY7BSgh+04QqtESO+3rfxiIEI8Mz2vLpfwfEZifZIznlRa4BsFC1euDI+W+uUYeoWa6mAhrYlPq7ZciwnBTInhoAsxnQegH0dZfG6dCZGw9vxDR9MVoPpZyMLHh/aZ0OaRy8KeSr9Z2h679n/A9jEx8yQdoCbu+3tT/lhuogw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
+ b=te91CjvfLH/6qrNg0NrhuJHr/iL+CFYrF18ANiJ6GJooYA/ojGqcyaFBNDtLcovRvLPMxQ2l3VxsSvvqJPspPF7fAYVSvjz11PNchOiZOml7Yod3UIDZ1WMw2205JIpyfM5pvYm8E5H4VN8okbWZ6uZGfzvimzApS2O1QwPxcxAM8suBk+GYBC15aLfhSo2/YDDiWtYwYCO09xKap+w0i0LWCnFa1ml773UMcRZZi0GPKZ/zMxTRXgP4J3GXXTC+gr6Xki42Zt3EugaodJAeovKmq1lMfmGfWgxEMPeFIG8hRpXVPa13hyzfai48TS1NqBqcuC/Tx1YN8V2XtbSZVg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k+A4xUUbg3seSqweVnIywZtp47APMptVpp+ei/iQ7Rs=;
+ b=QbrCUYjRr7FQOfmsf8bK02vTNPnM/cHktww8Y9yNztalqa+M+X02BDjx1gDIzwF0sy0PsssEVJjqTaJSI/IgonawaCG4BL2xgyrs0Qt9b0Tf49QbVKyCHINlEX0WCiScwAK/Lp5yQ+pwflNoGsFWLy36odQ+kxQ7j7T6rPJ7YAjowO7KSZbclHwaj8LvKXr64lkNRoo/FlD+06jQxvoGbzIbIEx4KZxs3wA/sLaxhhwD7VQGPjNtr+ibdaXsdrwACoNJ15xqQwT8+UJGwwvo6oKYNpaDBCzkzdgEZQ6u46xhGkUD9qWA9Jn2G6uA1Gk52Ek8dkqyGHhMqA8EB6UpgA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MRWPR04MB12117.eurprd04.prod.outlook.com (2603:10a6:501:97::14)
+ by AM8PR04MB8034.eurprd04.prod.outlook.com (2603:10a6:20b:249::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 03:02:53 +0000
+Received: from MRWPR04MB12117.eurprd04.prod.outlook.com
+ ([fe80::9a10:5b39:708:7f43]) by MRWPR04MB12117.eurprd04.prod.outlook.com
+ ([fe80::9a10:5b39:708:7f43%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 03:02:47 +0000
+Message-ID: <b407654c-5fd9-4fa0-b6a6-2151646e2335@oss.nxp.com>
+Date: Mon, 30 Nov 2026 11:02:21 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm64: dts: imx93-11x11-frdm: fix ethernet PHY reset
+ GPIOs
+To: Daniel Baluta <daniel.baluta@nxp.com>, Frank.Li@nxp.com
+Cc: conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+ s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
+ francesco@valla.it, f.pflug@pengutronix.de, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ Steven Yang <steven.yang@nxp.com>
+References: <20261127111508.2091413-1-daniel.baluta@nxp.com>
+Content-Language: en-US
+From: Joseph Guo <qijian.guo@oss.nxp.com>
+In-Reply-To: <20261127111508.2091413-1-daniel.baluta@nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SI2PR01CA0052.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:193::11) To MRWPR04MB12117.eurprd04.prod.outlook.com
+ (2603:10a6:501:97::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MRWPR04MB12117:EE_|AM8PR04MB8034:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0f57c46d-86aa-4569-de07-08df4e8e6989
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|19092799006|366016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: 5l+LggSA7YOKq8UUI5c65NeYSZYKgeGW+5pDafDOQirO+WJD1UrwSZyZyZqJRRova3yrnXz8UE9WlEYGbReksptL5qoVXd1xyoE1hnsWlo5JVh/z3gmgIPiaB5hMfw2WOHlqSWk/bnKxWyqpthdbkSGH9X2WPfw3v/lycc61uLHFxENPtsPXA+d7Ff/zJMIDK+s1S4c5WK5wioxbMUH3QERKy/gozP+77BQHZF9TGg4xwbeOl6VYLqvLWE1sL8ch+d14MGQCYkemJdweONexr0y/Y9VUPV7zbVNiT+2P6UQstaOwsRr5WmiIlupioUOpN4XoiSe+U0RugOS7dEfcpbaOWWp0JV0BkZdIjGRgC0TgiNVug0K/w1jmhJI2MncXqftP7l7Yfo98KIJ4PCVSaeW0BGzjFYKfS6DHH7KV6652sxv3zhs1KwTqb0noWpzvPkVL7yEaaTi1Nnq8/9WbdiwFbPdDVbhQvKqk9fqIvVFMAxrkNPPen3D0zhcktQ4ah1fOrz8RK0zKgzoSh8jzO8//RX7WoDlFYxDJIQM/ItbN0gglpckbo88Wvsi1fqd5E++sbTTFxc5hErff5joJJc3A6F1VkQIfUl6OwmLq+6VkJnxUXG9lKDHhKfEDy5H3
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MRWPR04MB12117.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QmoxTTJ4QzB3RHhTSFQ4UjAwYVZQcndyYXAveUFET29yQ0RNdmJHL0dpQ2tY?=
+ =?utf-8?B?THBSeW9NZk82S0h3YkcyWDhrVjZpRTRIRml5eDZWMWVqMy8xZHNSZkdKQzQy?=
+ =?utf-8?B?eXRvL2ZKR3hGUmhVajcwYTlkaktmZS9EbG11YjJQWFRqNXdLaDIxQmthK0VG?=
+ =?utf-8?B?eXhKMmt5MHdQNFdCSTFMaWR6UU5CUFJlaHZQWE1xRzBURm5yRzc0OTU2K1Za?=
+ =?utf-8?B?S2gvcUxNTENramxUNmFBZGVoaGIvQWh1NWIyUmVJYmNpb2hrbHBFcHU5WVZy?=
+ =?utf-8?B?ZXNzY2NYd2laRDFPZ0VXZVBQZEREK3IzbWhqd2h2TjZJblNVSEJVRG1CNHhO?=
+ =?utf-8?B?RXZneXg2SEQ0ZHBDUTdnU0J6Unh3K3JDWG1GYXlKRkNWb1NTN1ZjRzFsNmFp?=
+ =?utf-8?B?bnEzdFZtYUlRK3pkMzFYZldzVGQ1MjFYTWNmblVhanBaUlRNOHlCVjUvNCtJ?=
+ =?utf-8?B?QWxkbThQVVh5dTRkSkxsU2tMVUZqYnB1L0YvRVFyYU9zbExLSUI5LzdhZlVI?=
+ =?utf-8?B?TEQzNEsya2JHdHFUcEh3bVR5V2RCalFnbUUvK0tNMldBMkFUT2NrdW9BSlF6?=
+ =?utf-8?B?aVVKT1d4Mk5oeFFLa1puVzJIdURuL0t1TXV0TXFqWitUVlA5b0dDQ3NtazQ2?=
+ =?utf-8?B?bUR1alBJN2dmekFoN3k3MlpDTHdwY09XanQvdmU5SVFENUtVZVZHR0YrV0g1?=
+ =?utf-8?B?TnQyM3pjN2o4R1ZnNnV1ZFhaSmNUazZNMkFLeFpaRUdJc1ZPSXlJTTVvUFJk?=
+ =?utf-8?B?c2cvZUkrajh0b0Q3cTNOMDhmNzhPblljbDBpcjZZcC9TMW5nYzhhY3BqUXZm?=
+ =?utf-8?B?SmNFWG5OaU1COVBZa29uYjNiK1dabjJMOGpYZEZ4STZETE1VWGVGRUVBa2py?=
+ =?utf-8?B?T0tnZTZuVUpCSVZRR1JGbmhnQ000YTN0RlhRRlRBMnVTZWtKMW1QODhHOVNK?=
+ =?utf-8?B?WDkzMnJKK1hGVFFpNkl4SmdjYUhpa25lSTlRMG9JSlJQdGVLU2c4Q0hiTFFO?=
+ =?utf-8?B?SnVJdmszUXRabTlVOS9IQ055R0FFRWJBbU5JeUppK2gvV2k5dW81MjhTVXRo?=
+ =?utf-8?B?U1RCT2l0MmVUUlBKMGNwcG1VN3oxMGdZS0VsWkVJdE80OXZzM05mUWJ1WXI3?=
+ =?utf-8?B?R3YvMzU0cmhnSEJlVXJGUDNzM3p0aEtDR0JzSXNtL1lYMmZJNHdINDQ3Yk51?=
+ =?utf-8?B?MytsQ2NDejdXQnN2QTNqai9URjdJc3JudWM3a0FOQmdYdGtjWU1ib2kzNWJ4?=
+ =?utf-8?B?RHlxckNnamlVVGNUSFBXa2dvOWlzOFZ1STlvL25RVGRzVlN4NDgwRjRDMVow?=
+ =?utf-8?B?MWdCTml4TkZXY1FnT3JqWWlIK3BJTkdVKytkTFU4cVJwL0U3NlJ0b2hrRjlG?=
+ =?utf-8?B?aWVDMk95eHUySTZ6ZTY5akpMdEI5UWNGYms5NndLS1luNEcvTzF0NHBjNWM1?=
+ =?utf-8?B?ZU1KY3ljQjJ1Nlhsb3JiMXhPaS82Kzl1NzhiUVZXUVBtKzBFMFIwaFhoMzdD?=
+ =?utf-8?B?ejV4bGRUY1NMclcxdW5Jd2pmNUZPa2xJK09mYVhhbE9LUTVzZFI3ZWIya0tN?=
+ =?utf-8?B?U0laeGdraytMVU0vYml6ZlN1OVBjVXRldUMvaGRPang5UGVsMDM0MytJa2V5?=
+ =?utf-8?B?LzFhaUhpTVg5WXpjUmZUWm0raEEwM3VRT2toSEY0QU5EY2NjMDJ0c3d4UWFH?=
+ =?utf-8?B?cGlLeENtN20zNGlrd3Vya3p1dzRPb3NNcXVXMk9jUjI4VzN1eDNYazN5K2Vz?=
+ =?utf-8?B?REZJTFZIazI5YzlLK0x2dElVTFVwTnB1NTN5OWVJbDQ0bGdsbkVldHlra256?=
+ =?utf-8?B?dVFXTFVrU3NXNmZKUUdCWS8xUk1yejZ3MWRTV05NcTlFTkJZWS8rT0J1QVdn?=
+ =?utf-8?B?aE1OOUJqMldISkgwbENuTmFqZXBhVUN4QnF3OEJ0cnk2SUh6L3B1RzQvODhU?=
+ =?utf-8?B?YnZETjFIZ3ZjVVo1Q1Y4NFBWVldWeUdJbk5oMHZUYXRuMDMxQm9LYlVLemp1?=
+ =?utf-8?B?UTlxWnN2T2pSWGErM2tuZS8ra3VhZkt1clZVRFRUVzQzZ04xT2U5RXAvYjBq?=
+ =?utf-8?B?d0w0bTBmQUV4VjVhVXRPcmtVd1cwN00rVzBVVC9SanFIRVFVcWFoNTNLUXhX?=
+ =?utf-8?B?eVdTUU5yL2w1V0hyaWN1ZlZXNjZSV1FCQ0l3M2ZnM055b3F5WXA0ZXN3V2tj?=
+ =?utf-8?B?L2tyMnk4elZSQUhOcnNTQXVHU0pFKzZrdlI4R3U5TlpqbnYrOHZoUUdETCt2?=
+ =?utf-8?B?MjJObm1WdWZTYzBIQ3doT1hid0RCdzllYy9iVHM1c1crVkhRVmhVWUFvYXRC?=
+ =?utf-8?B?UkJJQWZJeVpDeHRkMlUzMW9kN2ZITEt4MWE0eWpzM2E2TmVFbUkyQT09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f57c46d-86aa-4569-de07-08df4e8e6989
+X-MS-Exchange-CrossTenant-AuthSource: MRWPR04MB12117.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:02:47.7331
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hzqbJi+Z5o18eYvH4F8bivYK6jjKlUj1EM6WkY8natl5ISTn9wwMYxnWrjd9ULN4F4KS3xe1qbg4Jp/CG7bW2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB8034
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_180846_870030_4A8F86E4 
-X-CRM114-Status: GOOD (  26.65  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_190301_208591_6ABDC8E0 
+X-CRM114-Status: GOOD (  19.85  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,415 +152,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add Allwinner A733 TCON TOP1 and TCON TV0 support with runtime PM.
-TCON TOP1 omits the DE-to-TCON mux and uses an optional AHB clock.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- drivers/gpu/drm/sun4i/sun4i_tcon.c     | 74 +++++++++++++++++++++-----
- drivers/gpu/drm/sun4i/sun4i_tcon.h     |  8 +++
- drivers/gpu/drm/sun4i/sun8i_tcon_top.c | 61 +++++++++++++++++++--
- drivers/gpu/drm/sun4i/sun8i_tcon_top.h |  3 ++
- 4 files changed, 127 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_tcon.c b/drivers/gpu/drm/sun4i/sun4i_tcon.c
-index 20740fa10ce8..927601a7be07 100644
---- a/drivers/gpu/drm/sun4i/sun4i_tcon.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_tcon.c
-@@ -13,6 +13,7 @@
- #include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
- #include <linux/regmap.h>
- #include <linux/reset.h>
- 
-@@ -604,6 +605,14 @@ static void sun4i_tcon1_mode_set(struct sun4i_tcon *tcon,
- 
- 	WARN_ON(!tcon->quirks->has_channel_1);
- 
-+	/* A733 TCON TV0 requires a reset before reprogramming timings */
-+	if (tcon->quirks->basic1_vtotal) {
-+		clk_disable_unprepare(tcon->clk);
-+		reset_control_reset(tcon->lcd_rst);
-+		if (clk_prepare_enable(tcon->clk))
-+			dev_err(tcon->dev, "Failed to re-enable TCON bus clock\n");
-+	}
-+
- 	/* Configure the dot clock */
- 	clk_set_rate(tcon->sclk1, mode->crtc_clock * 1000);
- 
-@@ -622,15 +631,22 @@ static void sun4i_tcon1_mode_set(struct sun4i_tcon *tcon,
- 			   SUN4I_TCON1_CTL_INTERLACE_ENABLE,
- 			   val);
- 
-+	vtotal = mode->vtotal;
-+	if (!(mode->flags & DRM_MODE_FLAG_INTERLACE))
-+		vtotal = vtotal * 2;
-+
- 	/* Set the input resolution */
- 	regmap_write(tcon->regs, SUN4I_TCON1_BASIC0_REG,
- 		     SUN4I_TCON1_BASIC0_X(mode->crtc_hdisplay) |
- 		     SUN4I_TCON1_BASIC0_Y(mode->crtc_vdisplay));
- 
--	/* Set the upscaling resolution */
--	regmap_write(tcon->regs, SUN4I_TCON1_BASIC1_REG,
--		     SUN4I_TCON1_BASIC1_X(mode->crtc_hdisplay) |
--		     SUN4I_TCON1_BASIC1_Y(mode->crtc_vdisplay));
-+	/* Set the upscaling resolution (or extended vtotal on A733) */
-+	if (tcon->quirks->basic1_vtotal)
-+		regmap_write(tcon->regs, SUN4I_TCON1_BASIC1_REG, vtotal);
-+	else
-+		regmap_write(tcon->regs, SUN4I_TCON1_BASIC1_REG,
-+			     SUN4I_TCON1_BASIC1_X(mode->crtc_hdisplay) |
-+			     SUN4I_TCON1_BASIC1_Y(mode->crtc_vdisplay));
- 
- 	/* Set the output resolution */
- 	regmap_write(tcon->regs, SUN4I_TCON1_BASIC2_REG,
-@@ -662,10 +678,6 @@ static void sun4i_tcon1_mode_set(struct sun4i_tcon *tcon,
- 	 * To work around this, we will always use vtotal, and
- 	 * multiply by two only if we're not in interlace.
- 	 */
--	vtotal = mode->vtotal;
--	if (!(mode->flags & DRM_MODE_FLAG_INTERLACE))
--		vtotal = vtotal * 2;
--
- 	/* Set vertical display timings */
- 	regmap_write(tcon->regs, SUN4I_TCON1_BASIC4_REG,
- 		     SUN4I_TCON1_BASIC4_V_TOTAL(vtotal) |
-@@ -703,6 +715,16 @@ static void sun4i_tcon1_mode_set(struct sun4i_tcon *tcon,
- 		regmap_write(tcon->regs, SUN4I_TCON1_IO_POL_REG, val);
- 	}
- 
-+	if (tcon->quirks->has_pixel_depth) {
-+		regmap_write(tcon->regs, SUN4I_TCON0_IO_TRI_REG, 0);
-+		regmap_write(tcon->regs, SUN4I_TCON1_DATA_IO_POL0_REG, 0);
-+		regmap_write(tcon->regs, SUN4I_TCON1_DATA_IO_POL1_REG, 0);
-+		regmap_write(tcon->regs, SUN4I_TCON1_DATA_IO_TRI0_REG, 0);
-+		regmap_write(tcon->regs, SUN4I_TCON1_DATA_IO_TRI1_REG, 0);
-+		regmap_write(tcon->regs, SUN4I_TCON1_PIXEL_DEPTH_REG,
-+			     SUN4I_TCON1_PIXEL_DEPTH_8BIT);
-+	}
-+
- 	/* Map output pins to channel 1 */
- 	regmap_update_bits(tcon->regs, SUN4I_TCON_GCTL_REG,
- 			   SUN4I_TCON_GCTL_IOMAP_MASK,
-@@ -1136,23 +1158,30 @@ static int sun4i_tcon_bind(struct device *dev, struct device *master,
- 	tcon->id = engine->id;
- 	tcon->quirks = of_device_get_match_data(dev);
- 
-+	pm_runtime_enable(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
-+		goto err_pm_disable;
-+
- 	tcon->lcd_rst = devm_reset_control_get(dev, "lcd");
- 	if (IS_ERR(tcon->lcd_rst)) {
- 		dev_err(dev, "Couldn't get our reset line\n");
--		return PTR_ERR(tcon->lcd_rst);
-+		ret = PTR_ERR(tcon->lcd_rst);
-+		goto err_pm_put;
- 	}
- 
- 	if (tcon->quirks->needs_edp_reset) {
- 		edp_rstc = devm_reset_control_get_shared(dev, "edp");
- 		if (IS_ERR(edp_rstc)) {
- 			dev_err(dev, "Couldn't get edp reset line\n");
--			return PTR_ERR(edp_rstc);
-+			ret = PTR_ERR(edp_rstc);
-+			goto err_pm_put;
- 		}
- 
- 		ret = reset_control_deassert(edp_rstc);
- 		if (ret) {
- 			dev_err(dev, "Couldn't deassert edp reset line\n");
--			return ret;
-+			goto err_pm_put;
- 		}
- 	}
- 
-@@ -1160,7 +1189,7 @@ static int sun4i_tcon_bind(struct device *dev, struct device *master,
- 	ret = reset_control_reset(tcon->lcd_rst);
- 	if (ret) {
- 		dev_err(dev, "Couldn't deassert our reset line\n");
--		return ret;
-+		goto err_pm_put;
- 	}
- 
- 	if (tcon->quirks->supports_lvds) {
-@@ -1174,7 +1203,8 @@ static int sun4i_tcon_bind(struct device *dev, struct device *master,
- 		tcon->lvds_rst = devm_reset_control_get_optional(dev, "lvds");
- 		if (IS_ERR(tcon->lvds_rst)) {
- 			dev_err(dev, "Couldn't get our reset line\n");
--			return PTR_ERR(tcon->lvds_rst);
-+			ret = PTR_ERR(tcon->lvds_rst);
-+			goto err_pm_put;
- 		} else if (tcon->lvds_rst) {
- 			has_lvds_rst = true;
- 			reset_control_reset(tcon->lvds_rst);
-@@ -1196,7 +1226,8 @@ static int sun4i_tcon_bind(struct device *dev, struct device *master,
- 					has_lvds_alt = false;
- 				} else {
- 					dev_err(dev, "Couldn't get the LVDS PLL\n");
--					return PTR_ERR(tcon->lvds_pll);
-+					ret = PTR_ERR(tcon->lvds_pll);
-+					goto err_pm_put;
- 				}
- 			} else {
- 				has_lvds_alt = true;
-@@ -1296,6 +1327,10 @@ static int sun4i_tcon_bind(struct device *dev, struct device *master,
- 		sun4i_dclk_free(tcon);
- err_assert_reset:
- 	reset_control_assert(tcon->lcd_rst);
-+err_pm_put:
-+	pm_runtime_put_sync(dev);
-+err_pm_disable:
-+	pm_runtime_disable(dev);
- 	return ret;
- }
- 
-@@ -1307,6 +1342,8 @@ static void sun4i_tcon_unbind(struct device *dev, struct device *master,
- 	list_del(&tcon->list);
- 	if (tcon->quirks->has_channel_0)
- 		sun4i_dclk_free(tcon);
-+	pm_runtime_put_sync(dev);
-+	pm_runtime_disable(dev);
- }
- 
- static const struct component_ops sun4i_tcon_ops = {
-@@ -1546,6 +1583,14 @@ static const struct sun4i_tcon_quirks sun20i_d1_lcd_quirks = {
- 	.set_mux		= sun8i_r40_tcon_tv_set_mux,
- };
- 
-+static const struct sun4i_tcon_quirks sun60i_a733_tv_quirks = {
-+	.has_channel_1		= true,
-+	.polarity_in_ch0	= true,
-+	.basic1_vtotal		= true,
-+	.has_pixel_depth	= true,
-+	.set_mux		= sun8i_r40_tcon_tv_set_mux,
-+};
-+
- /* sun4i_drv uses this list to check if a device node is a TCON */
- const struct of_device_id sun4i_tcon_of_table[] = {
- 	{ .compatible = "allwinner,sun4i-a10-tcon", .data = &sun4i_a10_quirks },
-@@ -1565,6 +1610,7 @@ const struct of_device_id sun4i_tcon_of_table[] = {
- 	{ .compatible = "allwinner,sun9i-a80-tcon-tv", .data = &sun9i_a80_tcon_tv_quirks },
- 	{ .compatible = "allwinner,sun20i-d1-tcon-lcd", .data = &sun20i_d1_lcd_quirks },
- 	{ .compatible = "allwinner,sun20i-d1-tcon-tv", .data = &sun8i_r40_tv_quirks },
-+	{ .compatible = "allwinner,sun60i-a733-tcon-tv", .data = &sun60i_a733_tv_quirks },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, sun4i_tcon_of_table);
-diff --git a/drivers/gpu/drm/sun4i/sun4i_tcon.h b/drivers/gpu/drm/sun4i/sun4i_tcon.h
-index fa23aa23fe4a..35932cbf5a51 100644
---- a/drivers/gpu/drm/sun4i/sun4i_tcon.h
-+++ b/drivers/gpu/drm/sun4i/sun4i_tcon.h
-@@ -229,6 +229,12 @@
- #define SUN4I_TCON1_FILL_BEG2_REG		0x31c
- #define SUN4I_TCON1_FILL_END2_REG		0x320
- #define SUN4I_TCON1_FILL_DATA2_REG		0x324
-+#define SUN4I_TCON1_DATA_IO_POL0_REG		0x330
-+#define SUN4I_TCON1_DATA_IO_POL1_REG		0x334
-+#define SUN4I_TCON1_DATA_IO_TRI0_REG		0x338
-+#define SUN4I_TCON1_DATA_IO_TRI1_REG		0x33c
-+#define SUN4I_TCON1_PIXEL_DEPTH_REG		0x340
-+#define SUN4I_TCON1_PIXEL_DEPTH_8BIT		0
- #define SUN4I_TCON1_GAMMA_TABLE_REG		0x400
- 
- #define SUN4I_TCON_MAX_CHANNELS		2
-@@ -243,6 +249,8 @@ struct sun4i_tcon_quirks {
- 	bool    needs_edp_reset; /* a80 edp reset needed for tcon0 access */
- 	bool	supports_lvds;   /* Does the TCON support an LVDS output? */
- 	bool	polarity_in_ch0; /* some tcon1 channels have polarity bits in tcon0 pol register */
-+	bool	basic1_vtotal; /* sun60i tcon-tv stores extended vtotal in BASIC1 */
-+	bool	has_pixel_depth; /* sun60i tcon-tv has data io pol/tri and pixel depth regs */
- 	u8	dclk_min_div;	/* minimum divider for TCON0 DCLK */
- 
- 	/* callback to handle tcon muxing options */
-diff --git a/drivers/gpu/drm/sun4i/sun8i_tcon_top.c b/drivers/gpu/drm/sun4i/sun8i_tcon_top.c
-index 86e1e8fed03a..9a40a5b7df6d 100644
---- a/drivers/gpu/drm/sun4i/sun8i_tcon_top.c
-+++ b/drivers/gpu/drm/sun4i/sun8i_tcon_top.c
-@@ -10,6 +10,7 @@
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
- 
- #include <dt-bindings/clock/sun8i-tcon-top.h>
- 
-@@ -18,6 +19,11 @@
- struct sun8i_tcon_top_quirks {
- 	bool has_tcon_tv1;
- 	bool has_dsi;
-+	/*
-+	 * DE-to-TCON routing is handled in DE3.5 TOP; pre-route TCON_TV0
-+	 * to HDMI and clear TVE mode in TCON_TOP_TCON_TV_SETUP_REG.
-+	 */
-+	bool no_de_mux;
- };
- 
- static bool sun8i_tcon_top_node_is_tcon_top(struct device_node *node)
-@@ -109,6 +115,9 @@ int sun8i_tcon_top_de_config(struct device *dev, int mixer, int tcon)
- 		return -EINVAL;
- 	}
- 
-+	if (tcon_top->no_de_mux)
-+		return 0;
-+
- 	if (mixer > 1) {
- 		dev_err(dev, "Mixer index is too high!\n");
- 		return -EINVAL;
-@@ -193,10 +202,11 @@ static int sun8i_tcon_top_bind(struct device *dev, struct device *master,
- 	clk_data->num = CLK_NUM;
- 	tcon_top->clk_data = clk_data;
- 	tcon_top->tcon_map = sun8i_tcon_top_get_tcon_map(dev->of_node);
-+	tcon_top->no_de_mux = quirks->no_de_mux;
- 
- 	spin_lock_init(&tcon_top->reg_lock);
- 
--	tcon_top->rst = devm_reset_control_get(dev, NULL);
-+	tcon_top->rst = devm_reset_control_array_get_exclusive(dev);
- 	if (IS_ERR(tcon_top->rst)) {
- 		dev_err(dev, "Couldn't get our reset line\n");
- 		return PTR_ERR(tcon_top->rst);
-@@ -208,25 +218,49 @@ static int sun8i_tcon_top_bind(struct device *dev, struct device *master,
- 		return PTR_ERR(tcon_top->bus);
- 	}
- 
-+	tcon_top->ahb = devm_clk_get_optional(dev, "ahb");
-+	if (IS_ERR(tcon_top->ahb))
-+		return PTR_ERR(tcon_top->ahb);
-+
- 	regs = devm_platform_ioremap_resource(pdev, 0);
- 	tcon_top->regs = regs;
- 	if (IS_ERR(regs))
- 		return PTR_ERR(regs);
- 
-+	pm_runtime_enable(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
-+		goto err_pm_disable;
-+
- 	ret = reset_control_deassert(tcon_top->rst);
- 	if (ret) {
- 		dev_err(dev, "Could not deassert ctrl reset control\n");
--		return ret;
-+		goto err_pm_put;
-+	}
-+
-+	ret = clk_prepare_enable(tcon_top->ahb);
-+	if (ret) {
-+		dev_err(dev, "Could not enable ahb clock\n");
-+		goto err_assert_reset;
- 	}
- 
- 	ret = clk_prepare_enable(tcon_top->bus);
- 	if (ret) {
- 		dev_err(dev, "Could not enable bus clock\n");
--		goto err_assert_reset;
-+		goto err_disable_ahb;
- 	}
- 
--	writel(0, regs + TCON_TOP_PORT_SEL_REG);
--	writel(0, regs + TCON_TOP_GATE_SRC_REG);
-+	if (quirks->no_de_mux) {
-+		writel(readl(regs + TCON_TOP_TCON_TV_SETUP_REG) &
-+		       ~TCON_TOP_TV_SETUP_TVE_MODE,
-+		       regs + TCON_TOP_TCON_TV_SETUP_REG);
-+		/* Route TCON_TV0 as HDMI source so DW-HDMI bus access works */
-+		writel(FIELD_PREP(TCON_TOP_HDMI_SRC_MSK, 1),
-+		       regs + TCON_TOP_GATE_SRC_REG);
-+	} else {
-+		writel(0, regs + TCON_TOP_PORT_SEL_REG);
-+		writel(0, regs + TCON_TOP_GATE_SRC_REG);
-+	}
- 
- 	/*
- 	 * TCON TOP has two muxes, which select parent clock for each TCON TV
-@@ -274,8 +308,14 @@ static int sun8i_tcon_top_bind(struct device *dev, struct device *master,
- 		if (!IS_ERR_OR_NULL(clk_data->hws[i]))
- 			clk_hw_unregister_gate(clk_data->hws[i]);
- 	clk_disable_unprepare(tcon_top->bus);
-+err_disable_ahb:
-+	clk_disable_unprepare(tcon_top->ahb);
- err_assert_reset:
- 	reset_control_assert(tcon_top->rst);
-+err_pm_put:
-+	pm_runtime_put_sync(dev);
-+err_pm_disable:
-+	pm_runtime_disable(dev);
- 
- 	return ret;
- }
-@@ -293,7 +333,10 @@ static void sun8i_tcon_top_unbind(struct device *dev, struct device *master,
- 			clk_hw_unregister_gate(clk_data->hws[i]);
- 
- 	clk_disable_unprepare(tcon_top->bus);
-+	clk_disable_unprepare(tcon_top->ahb);
- 	reset_control_assert(tcon_top->rst);
-+	pm_runtime_put_sync(dev);
-+	pm_runtime_disable(dev);
- }
- 
- static const struct component_ops sun8i_tcon_top_ops = {
-@@ -324,6 +367,10 @@ static const struct sun8i_tcon_top_quirks sun50i_h6_tcon_top_quirks = {
- 	/* Nothing special */
- };
- 
-+static const struct sun8i_tcon_top_quirks sun60i_a733_tcon_top_quirks = {
-+	.no_de_mux	= true,
-+};
-+
- /* sun4i_drv uses this list to check if a device node is a TCON TOP */
- const struct of_device_id sun8i_tcon_top_of_table[] = {
- 	{
-@@ -338,6 +385,10 @@ const struct of_device_id sun8i_tcon_top_of_table[] = {
- 		.compatible = "allwinner,sun50i-h6-tcon-top",
- 		.data = &sun50i_h6_tcon_top_quirks
- 	},
-+	{
-+		.compatible = "allwinner,sun60i-a733-tcon-top",
-+		.data = &sun60i_a733_tcon_top_quirks
-+	},
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, sun8i_tcon_top_of_table);
-diff --git a/drivers/gpu/drm/sun4i/sun8i_tcon_top.h b/drivers/gpu/drm/sun4i/sun8i_tcon_top.h
-index 2b887470a49f..2010672943a3 100644
---- a/drivers/gpu/drm/sun4i/sun8i_tcon_top.h
-+++ b/drivers/gpu/drm/sun4i/sun8i_tcon_top.h
-@@ -10,6 +10,7 @@
- #include <linux/spinlock.h>
- 
- #define TCON_TOP_TCON_TV_SETUP_REG	0x00
-+#define TCON_TOP_TV_SETUP_TVE_MODE		BIT(3)
- 
- #define TCON_TOP_PORT_SEL_REG		0x1C
- #define TCON_TOP_PORT_DE0_MSK			GENMASK(1, 0)
-@@ -29,11 +30,13 @@
- 
- struct sun8i_tcon_top {
- 	struct clk			*bus;
-+	struct clk			*ahb;
- 	struct clk_hw_onecell_data	*clk_data;
- 	void __iomem			*regs;
- 	struct reset_control		*rst;
- 
- 	unsigned int			tcon_map;
-+	bool				no_de_mux;
- 
- 	/*
- 	 * spinlock is used to synchronize access to same
--- 
-2.53.0
+On 11/27/2026 7:15 PM, Daniel Baluta wrote:
+> From: Steven Yang <steven.yang@nxp.com>
+> 
+> The reset-gpios of both ethernet PHYs point to the PHY interrupt lines
+> instead of the PHY reset lines.
+> 
+> On the FRDM-IMX93 board, the PCAL6524 GPIO expander lines are connected
+> to the PHYs as follows:
+> 
+>    Expander       Net name (rev B2)  Net name (rev B3)  PHY pin
+>    P0_4 (line 4)  ENET1_nINT         ENET1_nRST         ENET1 RESET_N
+>    P1_1 (line 9)  ENET2_nINT         ENET2_nRST         ENET2 RESET_N
+>    P1_7 (line 15) ENET1_nRST         ENET1_nINT         ENET1 INT_N
+>    P2_0 (line 16) ENET2_nRST         ENET2_nINT         ENET2 INT_N
+> 
+> In rev B2 of the schematic (SPF-94611), the net names on the expander
+> side do not match the PHY pins they are connected to, because the
+> board is assembled with the nRST and nINT nets crossed on the PHY side.
+> Rev B3 corrects the net names; the wiring is unchanged.
+> 
+> The device tree followed the rev B2 net names and uses lines 15 and 16
+> as reset-gpios. As a result, the PHY reset sequence toggles the INT_N
+> pins, while the real RESET_N pins stay deasserted by their pull-ups and
+> the PHYs are never reset by software.
+> 
+> Use lines 4 and 9, which are connected to the PHY RESET_N pins.
+> 
+> Fixes: eb2f28413e23 ("arm64: dts: freescale: add support for NXP i.MX93 FRDM")
+> Signed-off-by: Steven Yang <steven.yang@nxp.com>
+> Signed-off-by: Daniel Baluta <daniel.baluta@nxp.com>
+> ---
+> Changes since v1:
+>   - updated commit message with info about rev B3 as discussed in v1
+>     thread https://lore.kernel.org/imx/7652e6ad-a34c-453b-a461-6105d9c86813@oss.nxp.com/T/#m9665c439ccd322469ac0e1e61ad53ebfee230aef
+> 
+
+Reviewed-by: Joseph Guo <qijian.guo@nxp.com>
+>   arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi | 4 ++--
+>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+> index 33ed26aafde88..8c7b08894bc0d 100644
+> --- a/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx93-11x11-frdm-common.dtsi
+> @@ -145,7 +145,7 @@ ethphy1: ethernet-phy@1 {
+>   			reg = <1>;
+>   			reset-assert-us = <10000>;
+>   			reset-deassert-us = <80000>;
+> -			reset-gpios = <&pcal6524 15 GPIO_ACTIVE_LOW>;
+> +			reset-gpios = <&pcal6524 4 GPIO_ACTIVE_LOW>;
+>   			realtek,clkout-disable;
+>   		};
+>   	};
+> @@ -169,7 +169,7 @@ ethphy2: ethernet-phy@2 {
+>   			reg = <2>;
+>   			reset-assert-us = <10000>;
+>   			reset-deassert-us = <80000>;
+> -			reset-gpios = <&pcal6524 16 GPIO_ACTIVE_LOW>;
+> +			reset-gpios = <&pcal6524 9 GPIO_ACTIVE_LOW>;
+>   			realtek,clkout-disable;
+>   		};
+>   	};
 
 
