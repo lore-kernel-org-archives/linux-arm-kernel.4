@@ -2,91 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E32A606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:37:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B14A606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:37:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ahM2PVim;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gYsVSRp+;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYkMI4qK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=; b=ahM2PVimL7/zix
-	Ys8OUKE2KoVSaNvLhOqhdKQS9+exTzT86suE7Sam7ngofOnAtftxpa5xqUOOjy1f3JDXfYV4vyS3P
-	J5ANAQnJDKS9h1YcbsHou7vyvPxoYkOyT4ajkHQOlcn9oa3jYq8vtCRWu0hAhjmyGpTXw+85SIZiw
-	uBRchfnGptMozKv043G89RM/tK9ndLi2a/rPb9Bxvl2aYb7aPTqY/uOFDXtx9eQtz/H/F1S8P9uda
-	5yo5rauL2Co1sK7ICGDeOqGsR5epqlOAQxNRjRiMPoQetlY8VmPXm9mP8fLz4/woG3q8dXL30Jxel
-	ZCjt3LyFvEnn7TNhyteA==;
+	List-Owner; bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=; b=gYsVSRp+GwUn8s
+	DfvPqW1orxgWCkA2e7FNntVWVGZcadi96dvO1+kLt5BfJGJ+AUFcZam+rjmqstCBDHQejfwZjxD2G
+	S1FViSuEX/U5lq923BjWb3Lx+JVuT14gq9XdEbQhHy0UgdnshQc3FGMsJnkS99B/g2EMnbXjud6kK
+	PNJ75ZQW083Yc4x6CE4wF9hjQT08RmbGh3+jEyUo/Zfw1Kfm2vfRxjDXH+OxLn2u1RJ+E1oLUp9AJ
+	gWmI6vYOIkQHfie8oX8bMVOhHxy+iHAsQG0GDDKokAgccEyyxiYqRIaLgRE4SA16Z8jBsaZTBLKz8
+	gCMP5DFSyWUfc+i9ehMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu4T-00000003Jo0-2cRO;
-	Mon, 30 Nov 2026 05:37:01 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXv0Q-00000003RZW-1swu;
+	Mon, 30 Nov 2026 06:36:54 +0000
+Received: from mail-pf1-x430.google.com ([2607:f8b0:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu3h-00000003JK7-42RS;
-	Mon, 30 Nov 2026 05:36:20 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 4A2CD4B6BF;
-	Mon, 30 Nov 2026 16:36:06 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016966;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=HsAdg0TVIERIAGtKoT8WQYGZ2pgaVuTEUQb0sgw8r2lyd/cf/sVN0FmWIsvEOaCDdKEI8r
-	Dxd7E2bzFXS4jC4p4wLo2r8EQ1ppRGUNvOQk1EnUpjgH7NNA1zdKIVPCh/XLA52l285DgS
-	/sIKEJThruhy3c9d4uJerzo5a0ERBZ1xt65/g9sU9u+JzbDcTMxyuHX6h3PulHdEHESN3w
-	QjF6mCSddN799f7awywGbIbxsVUN01yt5ri/6wK09X7i7xykOoj/IR/u5A/JoVHIDNuju3
-	y8CenBy3bMYw6iQXXt4m2GwzEvR2bvMEVRfru3ChDR8y5WxSaLtIEnyHnJGNkw==
-X-GPT-Reason: This email is classified as legitimate. The mailbox
-	alastair@d-silva.org matches the From domain alastair@d-silva.org,
-	and the content describes a specific technical patch for a hardware
-	controller (USB 3.0 on Radxa Cubie A7Z). There are no phishing
-	indicators, no urgency/scare tactics, and the subject line aligns
-	perfectly with the technical body of the message.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	id 1xXv08-00000003RNf-2mUe
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 06:36:42 +0000
+Received: by mail-pf1-x430.google.com with SMTP id d2e1a72fcca58-8a9f9473029so7582931b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 22:36:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796020596; x=1796625396; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
+        b=tYkMI4qKqIWcPMoZi9pRi7s9Ah8aDs2fPAKQeXAhHnwncjZ0YXGKSsLHNBlLtMJiTF
+         5lyKmPRN5hXHSOs9jfL8A3uwilPmMJQPXdkT0RFg7bJU3NX9ami8UGer5UBZpJONqnDj
+         RnSusiY+ilEwR0QZNpXHeuC6cmLPnA4OnuUtaMEVzwRNQjhOkMzjwrTsukAPAApsXZUG
+         Oa/PV5yqM3aNPH9gCpihMwVvyr9ztEjWIlMygXGHqngyMr4JyWdm7qWEReolwzuVuQBN
+         5ctzU0k2t5qP9TVQNun/TUx7EIdZE2zAd1zDN4dJ88IR/SUQ9dVRTz9KVt7eX2bviY1h
+         6xaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796020596; x=1796625396;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
+        b=e/MzCkDkwOc+Se7O7NjnL9D7bSRIc4UZ5rVcDMUYEkymooa00wOaYyTb+tLErvWOv5
+         yJ7Pw6YN0MeoB+Ufzzq39lmnERHJriV21xSp4R8vkpHfWWTUHYC47wMO8e1tZspLI0sH
+         Xn1QpsbWduQ5OSkcRPf0yy8wF6Jxa1VvWROZaOjGF8/FjusMUTtLATCt1XR91hZ6rp9a
+         C4bPpK9ofCsUJ2czppMARzGbWLdOpP/v2iFM/vJxm/T/CExGWEfcRmYN643C/lFGD6bW
+         s0FtBreXsHwyxIHHDvm4BBKfwRpOWXlLV23MbMSbPDqgQOlXpDvtZ13XPxnn+VfJa56Z
+         sKEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtHN0RIzhAgPUo5GsI3y9hiqjmC1BfyawNR6QkVLwA6y2zXc8Mjt2ilWHVYzifnDPNztb6L5/JtPvRHGCrCLqP@lists.infradead.org
+X-Gm-Message-State: APuU4Z+Y79UOaZFBokGng3dWTZpzzI+IpTgr0Jd4FXYHd5qyqT+hOOME
+	ttH+WUbENOGr8z1cHbd28DidSjkMz/MCsG53zkwnwdAQ2s/JcANiKOzs
+X-Gm-Gg: AZFdTZe10jxTDdqahfGj1b3AkPs3LwUh6zN1kBhwsazRkoUOSXxX4kxGmotS2KZQcuc
+	pbews62COUvBs1rh7LvSIUV8QTxX42tFdN/G/Px+sLk3FrtnlkF54fdhrhUxkiwn25PEZM3kNgq
+	u/qXg+NHJwwLknxn0+OrQjC0dGLe4y0WCZcVxGcVwvbin0X8vQjTy+KiOaYr8n6I2U2EviKwFgM
+	lBypmsgOsJnTazl9k9D1RWvErtiWBvgRMgi1d06efDVKrfjtuhPDlzeNcoRO0+LYDci3ETx6M+d
+	5tw/kRbeQ7lrc+yyvKvu08XpVSrzzBJUJzTeIjC54NFqkNDOObpX7sL3ddy/jX3Z3BEO7brWuc/
+	M5o9KYyZJR67iUJMiwuKbRW2GGDx8Z3DHrLnksDcMhDieWDLv++Vmz3BODGDPhpcbKrbBG/bNQd
+	impFUIjKJKIha6Sd+pm8Lw3Hx62Qi+a2n6qHU8NmVGE9G9Vp5IGEU8inXzlpqFFFx0iJzbVbtIN
+	rzBsVwhgXafP/l9oZWECEq+pOVhJigiitcGeuLOVWVKdHspkTM0dNYXfrF/DaKlifTEgyzLODgw
+	6U0EwQxDtcTL6AWispT5wdy7K6Y=
+X-Received: by 2002:a05:6a21:7d05:b0:3e2:13d6:812c with SMTP id adf61e73a8af0-4014c94a647mr34096636637.32.1796020595631;
+        Sun, 29 Nov 2026 22:36:35 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm17025929b3a.15.2026.11.29.22.36.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:36:35 -0800 (PST)
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Aksh Garg <a-garg7@ti.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	Rhys Tumelty <rhys@tumelty.co.uk>,
+	Inochi Amaoto <inochiama@gmail.com>,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Manikandan K Pillai <mpillai@cadence.com>,
+	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>,
+	Hans Zhang <18255117159@163.com>,
+	Yao Zi <me@ziyao.cc>
+Cc: linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 14/14] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 3.0
-Date: Mon, 30 Nov 2026 16:34:09 +1100
-Message-ID: <20261130053428.253765-15-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	linux-pci@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	Yixun Lan <dlan@gentoo.org>,
+	Longbin Li <looong.bin@gmail.com>
+Subject: [PATCH v6 2/8] phy: core: Add common helper for get phy phandle by index
+Date: Mon, 30 Nov 2026 14:36:01 +0800
+Message-ID: <20261130063607.294823-3-inochiama@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
+References: <20261130063607.294823-1-inochiama@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_213614_649394_D53160BC 
-X-CRM114-Status: GOOD (  11.92  )
+X-CRM114-CacheID: sfid-20261129_223636_758749_01CE52C2 
+X-CRM114-Status: GOOD (  17.86  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,156 +131,121 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the DWC3 controller, USB2 PHY, combophy0 orientation switch, and
-ET7304Y Type-C controller on the Radxa Cubie A7Z. Add the PL2-controlled
-5V Type-C VBUS regulator and wire combophy0 to CLDO5.
+Two phy helpers use index to get phy phandle of a device node,
+add a common function for the future reuse.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
+ drivers/phy/phy-core.c | 57 ++++++++++++++++++++++++------------------
+ 1 file changed, 33 insertions(+), 24 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..cbe231de2423 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -5,7 +5,9 @@
- #include "sun60i-a733.dtsi"
+diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
+index b7550ca37e66..efbd7e139dce 100644
+--- a/drivers/phy/phy-core.c
++++ b/drivers/phy/phy-core.c
+@@ -697,38 +697,55 @@ static struct phy *_of_phy_get(struct device_node *np, int index)
+ 	return phy;
+ }
  
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/usb/pd.h>
++/**
++ * _of_phy_get_by_index() - lookup and obtain a reference to a phy using a
++ * device_node by index.
++ * @np: device_node for which to get the phy
++ * @index: index of the phy from device's point of view
++ *
++ * Returns: the phy device, after getting a refcount to it; or
++ * -ENODEV if there is no such phy. The caller is responsible for
++ * calling of_phy_put() to release that count.
++ */
++static struct phy *_of_phy_get_by_index(struct device_node *np, int index)
++{
++	struct phy *phy;
++
++	phy = _of_phy_get(np, index);
++	if (IS_ERR(phy))
++		return phy;
++
++	if (!try_module_get(phy->ops->owner)) {
++		phy = ERR_PTR(-EPROBE_DEFER);
++		return phy;
++	}
++
++	get_device(&phy->dev);
++
++	return phy;
++}
++
+ /**
+  * of_phy_get() - lookup and obtain a reference to a phy using a device_node.
+  * @np: device_node for which to get the phy
+  * @con_id: name of the phy from device's point of view
+  *
+- * Returns: the phy driver, after getting a refcount to it; or
++ * Returns: the phy device, after getting a refcount to it; or
+  * -ENODEV if there is no such phy. The caller is responsible for
+  * calling of_phy_put() to release that count.
+  */
+ struct phy *of_phy_get(struct device_node *np, const char *con_id)
+ {
+-	struct phy *phy = NULL;
++	struct phy *phy;
+ 	int index = 0;
  
- / {
- 	model = "Radxa Cubie A7Z";
-@@ -60,6 +62,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
+ 	if (con_id)
+ 		index = of_property_match_string(np, "phy-names", con_id);
  
-+	reg_vbus_typec: regulator-vbus-typec {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vbus-typec";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
+ 	mutex_lock(&phy_provider_mutex);
+-
+-	phy = _of_phy_get(np, index);
+-	if (IS_ERR(phy))
+-		goto out_unlock;
+-
+-	if (!try_module_get(phy->ops->owner)) {
+-		phy = ERR_PTR(-EPROBE_DEFER);
+-		goto out_unlock;
+-	}
+-
+-	get_device(&phy->dev);
+-
+-out_unlock:
++	phy = _of_phy_get_by_index(np, index);
+ 	mutex_unlock(&phy_provider_mutex);
 +
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +82,18 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
+ 	return phy;
+ }
+ EXPORT_SYMBOL_GPL(of_phy_get);
+@@ -1001,20 +1018,12 @@ struct phy *devm_of_phy_get_by_index(struct device *dev, struct device_node *np,
+ 		return ERR_PTR(-ENOMEM);
  
-+&combophy0 {
-+	phy-supply = <&reg_cldo5>;
-+	orientation-switch;
-+	status = "okay";
-+
-+	port {
-+		combophy0_typec_ss: endpoint {
-+			remote-endpoint = <&typec_con_ss>;
-+		};
-+	};
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -102,6 +126,19 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
+ 	mutex_lock(&phy_provider_mutex);
+-	phy = _of_phy_get(np, index);
++	phy = _of_phy_get_by_index(np, index);
+ 	if (IS_ERR(phy)) {
+ 		devres_free(ptr);
+ 		goto out_unlock;
+ 	}
  
-+&dwc3 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+	role-switch-default-mode = "host";
-+	status = "okay";
-+
-+	port {
-+		dwc3_typec_hs: endpoint {
-+			remote-endpoint = <&typec_con_hs>;
-+		};
-+	};
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -328,6 +365,50 @@ reg_swout2: swout2 {
- 	};
- };
+-	if (!try_module_get(phy->ops->owner)) {
+-		devres_free(ptr);
+-		phy = ERR_PTR(-EPROBE_DEFER);
+-		goto out_unlock;
+-	}
+-
+-	get_device(&phy->dev);
+-
+ 	*ptr = phy;
+ 	devres_add(dev, ptr);
  
-+&r_i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c1_pl_pins>;
-+	status = "okay";
-+
-+	typec-portc@4e {
-+		compatible = "etekmicro,et7304", "richtek,rt1715";
-+		reg = <0x4e>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
-+		vbus-supply = <&reg_vbus_typec>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C";
-+			data-role = "dual";
-+			power-role = "source";
-+			source-pdos = <PDO_FIXED(5000, 1500,
-+						 PDO_FIXED_USB_COMM | PDO_FIXED_DATA_SWAP)>;
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					typec_con_hs: endpoint {
-+						remote-endpoint = <&dwc3_typec_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					typec_con_ss: endpoint {
-+						remote-endpoint = <&combophy0_typec_ss>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &r_pio {
- 	/*
- 	 * PL powers the PMIC bus itself, so firmware must keep ALDO1 enabled:
-@@ -342,6 +423,10 @@ &rtc {
- 	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
- };
- 
-+&u2phy {
-+	status = "okay";
-+};
-+
- &uart0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&uart0_pb_pins>;
 -- 
-2.53.0
+2.56.1
 
 
