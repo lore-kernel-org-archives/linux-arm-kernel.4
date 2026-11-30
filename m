@@ -2,85 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7F09606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 482E1606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:56:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=44sdVIXS;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fCUy2U7i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SkHyCDLy;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5iBuOk8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PU/EFB+VchMZfy9q7Y3QQl5gRcVp9NfFdbFPAQA+Sio=; b=44sdVIXSbz4m/X
-	R+TkVqg4d9GwZx5aBJy0fT6Fj19ayMEm7sRH1DPnpMj5n1r24g8wdj0Q88ypJib76XmZd+BpSqvBK
-	ub1/pXp4Nz+J5TiyZBKfa+Q+1tZbYgWnnwi4WGkuW6jIVzJhI7B6sBLvBz1RF3q2cnNELTlKiVosf
-	3thD89knVSmoB10JB6rIMLyWeGNAhrlhQrLg+Mcbex9tDLV5UOvT+BAoJg2NH7Dk2uCgGzV2Aa2tn
-	Ta4YTOupI9hjyjvlZW2s5MwiTrtY4gDE7UPFuTDiSJo5TpmGztvSLe0ghd4fLTGc56fDuaIDVoXAw
-	77eoF1qe7Frw/yaTbUbA==;
+	List-Owner; bh=urrgTOdhrZbA2FGtYgxftgMNBud/Y8/6+LuWZZfe/7k=; b=SkHyCDLyQ8hb80
+	+FEw+oATESLdnVonsJm8C3v7lnTC6ICFiQXY7zVOs5GWcmyprLsFV1veBuw8kWgHEiGrvyx/1irqx
+	iDsnb1cNa9Y9eqYvdJI494n944coYvNUwzouSUuIWbCuIU/G2cHXng4bgJQe0stb4Kb3QuqLJQ7dV
+	ucUtdXDhmzb0ZXhEOnz8/aTeHkI3//u+HWKD+MUQtZnmA9ujsAoEtQga1MVWAtWULl+ohcFXSfqzp
+	FivpiDANNCDjLd8lf/BWq2TcY6w5XSA2lRTw5G6zINEhtp1HSul3KF/ELuBEMnq5fCBTOkBbldWxz
+	uHuSPqoHUs7bgK/mU5lA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0w2-00000004ZGd-21uz;
-	Mon, 30 Nov 2026 12:56:46 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xY0w1-00000004ZFT-47II;
+	Mon, 30 Nov 2026 12:56:45 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0ve-00000004Ywh-0WyR
+	id 1xY0vf-00000004YxM-0PaW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:56:27 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb606491faso54456925e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:21 -0800 (PST)
+	Mon, 30 Nov 2026 12:56:26 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so94880525e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043380; x=1796648180; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796043381; x=1796648181; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PU/EFB+VchMZfy9q7Y3QQl5gRcVp9NfFdbFPAQA+Sio=;
-        b=fCUy2U7iudZYnK3pajHbMbsGI48b+aOZlMUYKlT9Kh/25//KXy2etO2Vps9+tgs0JB
-         PUD7lIHCf6A69yPW8Byn3OlCxL8rjUfsFbiMWITSbCi9SX7SsfRvWbR7xLYk1nXqaojq
-         qyF2LXyz9pV9UtBkESG2NKUFAbgh3hBYI9XPmb1htYyFxnL6x510j2mnk/eWccVMr6Zs
-         hzfrzdQlvza4ACYRP4pr1pRvSLSC9JXvdkDjFkQq2WaYzfkAoGAnCnjnQ02w0TUhCT3T
-         q1FycIH814UsGKKDj8zSM9UFI36vKG9Ngq6qABhZ9u81D5mPtrpWySjeHSRzXPXo5fTG
-         lPiA==
+        bh=urrgTOdhrZbA2FGtYgxftgMNBud/Y8/6+LuWZZfe/7k=;
+        b=U5iBuOk8AE7zK8CS/neL/2nwiFIUz/JHlnNrABkjE5s7g+X0XTdNykv4qDpeXavibT
+         5QlC4YdLyZIxgUvzhX5jua5H+7dy4o+W80affSRQzzFHaXExWpMLcQBgDyS9hZdjN+uF
+         sCoSApuK9+242OqSGJ/ni6myjr0gr6Gm20oUMJVQerkweh9/sRzq/uVaBKLgLj9I6z59
+         MZDvVsakj8+9D7soiyM4zUK37y9FyDoB7CoyrFBaP697E5xCwawGXmP4+10s0Hln1fJE
+         HPLfPvsmwLN+hM6TaAXqou17cc2AYepeSawQPwa1yxjULCmPIFb30aNmpDYTR7PPrxRA
+         XTXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043380; x=1796648180;
+        d=1e100.net; s=20260707; t=1796043381; x=1796648181;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PU/EFB+VchMZfy9q7Y3QQl5gRcVp9NfFdbFPAQA+Sio=;
-        b=2hb981GJBAQVIr3FS8MYSlVnrUCh86UBzf3LQdY4WSmRTxDRpmqYYwVktTULTHpIGL
-         u7MVe5XHeZMA2W7w00XRjJ57iGaXadSkWHpWUcVvJpldwkxNB6Pq8pHc5LJn6clgGoJb
-         fsdSY/RwXjpORd/WvlVwIdmgI9MWY6wgVesAqq9I18nd9TypSuDJb2TfRbTV8fuIgYdV
-         I4JK4e/n+qoCRGXphlbDeoTzI6i4Ezz55J88Wbaf05xLpbNev4gQkUEmdfYtZe2PCunU
-         6UXMWG6z45j7opbNwKsuoEKW3A4FI4HoQUy2tNAbCBgAnFYBzB9Zp8c0UKiA6mZxFtJ5
-         nNRQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4QSFZi2aE68U/6ejUOFGsHph48MY7Io8f0npsxSgCYzD9f1SR01zsQYaBLOKp5OlrLZ5wODNwFV1U/xFaaxl4@lists.infradead.org
-X-Gm-Message-State: APuU4Z9WM1dR/3jcS99RiO++RCvMEIYId3QmCzsxIb6XZDTZYOOOZiMi
-	RiY6Ktamaywh/XBe8ASmJKUgqy6NLfGy83vmdubYjWfc635IYwW7D3D1IE+ZUxxdSg8=
-X-Gm-Gg: AZFdTZf8RvXQ0+ZBAtSgC3r+80OA/WOTWMIvOOmlHx8IJUVcqs7aUadYjhN66QrEP3X
-	P0770DoXLvLMc9B/H5ryGv3MtTb7GA0thOSqCpgHXWrezDUV9HYagRGm5y8Fpg7/mQXZ3Fkr+r6
-	meJ8eqqXCgJ8mcKT0D/WamTBgQH/cDiRGrCJurwdmaAh+OrxAutxkKKOGhztGUK0qzT/EeV+T7B
-	7x1EC6FcIjglYblf+EVFRe0hpfDMOE/G24cL6MMEVMtHY1rF9mxaZfEa6y6rXEWHEHRQbdq7yDq
-	GqHqITSnNZ+r4DgqNRpFW8BC78KwE7+seRmtXAjMT2fe6VgVwONNYmq1w9pcxoFP7AiZxkqv57N
-	FDjKT0mS4ce3lIQtcfIM9qK8RG/xfoL3miTV9xyAi/oGPqQUV7k9UVNRIzns+vyvF0KvrCv/Tps
-	BvM6F7Xu8dlrxJWv56GsH6EYbqlh6sMUByxDTBU4/TSDKkimxVRkTVaj0u9Ox0q0zKmlhOFxgRP
-	NlfwxOpggEXzgdpFOJ6pKIl3dj+TdsnsTxpY8M9WkAs53T63AJhSH3mcx9vqrURG6dFPukdS3HM
-	sJc4ea7WT9dJl1Kjf7LWw52NmvmzzojvW3wdW4S/s8XDbn1P4LB/5g==
-X-Received: by 2002:a05:600c:8210:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bb887e25e8mr650821895e9.2.1796043380169;
-        Mon, 30 Nov 2026 04:56:20 -0800 (PST)
+        bh=urrgTOdhrZbA2FGtYgxftgMNBud/Y8/6+LuWZZfe/7k=;
+        b=gC5JSIe394DHgm2OlHC0uguG5DLLBE9L7ri9i7tjDvtCfct7sOAab/uXgz4WqISpbu
+         T35Oqy2N4Jro9Pp925OUK9j4HTaH7n4uN5KgPw7pGLWuOedIkGLFXaULhfWfJGw9VJHe
+         5MmCfMlojxfv6+++uIanqBnOhgqLPp+whIqZa5IoNiQLVbRHBWjDcwcIJThqdWL/ZYf8
+         6FmZHph9CKpDnhEdCkL6A6FqUs05ZhsjEDj8eQTwx0ATSU++c05m129dTaUg6XcZnpQQ
+         UC++QodIc6AND3tXCnxVXaJRHAZ/IS0r5Bcw3zOGVznpw6Ym1mt9sYoYf9/Mstd3712G
+         9faQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHuKkTkgzM21/YWE6PohCOhGNF84bny3r5z0goYBCwi3DIw6SJ1MICLfPaBatO01PrE2eVCSpLXlocTb5/c6bh@lists.infradead.org
+X-Gm-Message-State: APuU4Z/nsWAWn94BRK3bddYFzcEWlcQbmoy3oeVNsJRu8Em7zEBdaUX0
+	joxZ6gIum4t6Nz8x8QKc2ASjI1eFOzwzhoHo2s5T+yGwWtvHVvGnS43ZZ5mrzJkhLaw=
+X-Gm-Gg: AZFdTZfGVySKR9o61RsvrignJJOjiD0YkTMk+BvYKa3MNG7I7byj2aypHJb2IrkeaLb
+	/IkgtA251QXeTNmHdB5c+qUdtJ84Q3wcGsEWATngLyGo8U+9YaZTyNul3FGhUw++b2sD9KnJLoC
+	bK6Q4Ne8wS5HaH77Wk1b7eR31tbaYQBuTLpN9Z5wM6i2ZeuSXhMGLjTqiwFkcNlCAphyYfwqpli
+	bpwwplfP1OraBsLNn/9mf3v46GWPQg6hsEgEjitHyeEEd5nFiLeUTuicmm/41QM+nkjtPokpisr
+	0a9PbTLLxbpF/qFtk1/Otf+a0JNLU9CyDoV2ZhGO+LQuo8CFfTx/U0U0RC/RW+3IGUtOzb+KVMG
+	jz/9+zVPiQUvE0VmgfCcxkAEp3BZ8sZ+XMRZ2zmFgeiGBqLogjJrWGckOCK2q8oVF2lb3veKQBS
+	v5qB58/aLo91ua0IsapPgO2y09c5e7wqoTaadUuZd2uGMgKwig7QcJ2E1p6UHfhXXmXwkhfXBUJ
+	nIWzy2U8il0EW7tdUIE7NgGtQmYrPBQpreuIxwQzTyLJ84SOAqVCbWr4phUnJfl1o5qbprGn1yx
+	Dqd9oCZ66ZG//f+3izSEj/cB+uZMt1Y1
+X-Received: by 2002:a05:600c:1548:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bb88814405mr687408385e9.13.1796043381519;
+        Mon, 30 Nov 2026 04:56:21 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:19 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:21 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:29 +0000
-Subject: [PATCH v5 17/19] perf test: cs-etm: Add test for per-thread mode
+Date: Mon, 30 Nov 2026 12:55:30 +0000
+Subject: [PATCH v5 18/19] perf test: cs-etm: Test multiple per-thread
+ threads
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-17-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-18-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -100,8 +101,8 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_045625_295174_6025A45A 
-X-CRM114-Status: GOOD (  15.43  )
+X-CRM114-CacheID: sfid-20261130_045624_573206_7BC50511 
+X-CRM114-Status: GOOD (  16.97  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,40 +122,51 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test that per-thread mode works when the process migrates across CPUs
-and that the decode happens in the correct order.
+Launch something that has multiple child threads, attach to it and
+make sure that all child threads are present in the samples
 
-A TODO is left in for when support for decoding in order with Perf
-records is added.
+This will only work with 1:1 sinks/sources, and looking for TRBE is an
+easy way to guarantee this. In theory this could also work for ETR
+sinks, but we'd have to attempt to record and skip if that fails, which
+would make the test silently skip if the record command started failing
+on TRBE too.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/tests/shell/coresight/per-thread.sh | 48 ++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ .../perf/tests/shell/coresight/per-thread-multi.sh | 76 ++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-diff --git a/tools/perf/tests/shell/coresight/per-thread.sh b/tools/perf/tests/shell/coresight/per-thread.sh
+diff --git a/tools/perf/tests/shell/coresight/per-thread-multi.sh b/tools/perf/tests/shell/coresight/per-thread-multi.sh
 new file mode 100755
-index 000000000000..8a1ab9d8f1e7
+index 000000000000..bace76cb6a51
 --- /dev/null
-+++ b/tools/perf/tests/shell/coresight/per-thread.sh
-@@ -0,0 +1,48 @@
++++ b/tools/perf/tests/shell/coresight/per-thread-multi.sh
+@@ -0,0 +1,76 @@
 +#!/bin/bash -e
-+# CoreSight per-thread CPU attribution (exclusive)
++# CoreSight per-thread multiple threads (exclusive)
 +
 +# SPDX-License-Identifier: GPL-2.0
 +
 +# If CoreSight is not available, skip the test
 +perf list pmu | grep -q cs_etm || exit 2
 +
-+if ! tmpdir=$(mktemp -d /tmp/perf-cs-per-thread-test.XXXXXX); then
++if ! tmpdir=$(mktemp -d /tmp/perf-cs-per-thread-multi-test.XXXXXX); then
 +	echo "mktemp failed"
 +	exit 1
 +fi
 +
 +cleanup_files()
 +{
++	if [[ $parent ]]; then
++		kill -9 $parent
++		wait $parent || true
++	fi
++	if [[ $perf ]]; then
++		kill -9 $perf
++		wait $perf || true
++	fi
 +	rm -rf "$tmpdir"
 +	trap - EXIT TERM INT
 +}
@@ -162,30 +174,50 @@ index 000000000000..8a1ab9d8f1e7
 +trap cleanup_files EXIT
 +trap 'cleanup_files; exit 1' TERM INT
 +
++# Multiple --per-thread events are only supported with 1:1 sinks/sources
++if ! ls /sys/bus/coresight/devices/trbe* > /dev/null 2>&1; then
++	echo "No TRBE sinks, skipping"
++	exit 2
++fi
++
++# Launch 2 threads to run indefinitely
++nthreads=2
++perf test -w named_threads $nthreads 0 &
++parent=$!
++
++# While parent still exists, wait for the 2 children to spawn
++while kill -0 "$parent" 2>/dev/null; do
++  threads=(/proc/"$parent"/task/*)
++
++  if (( ${#threads[@]} >= $(($nthreads + 1)))); then
++    break
++  fi
++
++  sleep 0.1
++done
++
 +echo "Recording..."
-+perf record -o "$tmpdir/data" -e cs_etm//u --per-thread -- \
-+	taskset --cpu-list 0 taskset --cpu-list 1 taskset --cpu-list 2 true > /dev/null 2>&1
++perf record -o "$tmpdir/data" -e cs_etm//u --per-thread -Se -m,128K --pid $parent > /dev/null 2>&1 &
++perf=$!
++
++sleep 1
++
++kill $parent
++wait $parent || true
++unset parent
++wait $perf
++unset perf
 +
 +echo "Decoding..."
-+perf script -i "$tmpdir/data" --itrace=b -F comm,cpu 2> /dev/null | \
-+	grep -Eo '(taskset|true).*(\[[0-9]+\])' | \
-+	uniq | tail -n 3 > "$tmpdir/script" 2>/dev/null
++perf script -i "$tmpdir/data" > "$tmpdir/script" 2>/dev/null
 +
-+# Check that the decode says it ran on CPU 0, 1, 2, in that order. TODO: The
-+# correct result should be "taskset [0,1,2], true 2" but we don't decode trace
-+# in order of the Perf events yet, so everything is associated with the last
-+# exec.
-+cat > "$tmpdir/expected" << EOF
-+true [000]
-+true [001]
-+true [002]
-+EOF
-+
-+if ! diff -q "$tmpdir/script" "$tmpdir/expected"; then
-+	echo "FAIL: per-thread output doesn't match expected:"
-+	cat "$tmpdir/script"
-+	exit 1
-+fi
++# Check all threads were traced and they have the correct thread name and symbol
++for i in $(seq 1 $nthreads); do
++	if ! grep -q "thread${i} .* named_threads_thread${i}" "$tmpdir/script"; then
++		echo "Error: thread${i} missing" >&2
++		exit 1
++	fi
++done
 +
 +exit 0
 
