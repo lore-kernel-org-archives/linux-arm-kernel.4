@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A77606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4302606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2FLhNJe1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nkzk2jez
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z4mgeMHf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONhVwUEp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,50 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kWMknUWfl1plmf6q31/O/DY0f0jatTQSS5eoMrBBw1E=; b=2FLhNJe113pF7oI3g6ya3cU9hm
-	kaTimQRkTxXjGTDlVX2HUI0sDxVeMaK/3nKOhUl1gpJJOZeT4Vw4RUn1CTCxnyoSMWV3eEzy8NuYt
-	mrdLPl9hA/twEbTupP0qSlaUCoJsWfRQybD5Igb0aAoS6wAHZQVyqmjZGm46B+46nhPhFodbiIpVz
-	D/wZP6R2rTI5EQKpgOuzW23EmcT29Yk4zYjA5x44oX1YZeUl4wSggKGduuEO2nBfLYh09v9R72Iwa
-	rVx9/p6m2QhpO+ocuQsY7HRsF5/GiD8Gnp4VWp8G5NJiPfxMm8hwI1H4qWnDqiuhb6F7U8S+Gu/Qy
-	NYgzNR9w==;
+	bh=Oe42gaI5QGTfgbdVeMa4g0d5zxUPdWOmaHHBNx6ok1A=; b=z4mgeMHfbqa/oClR/D3trvc6Ku
+	htGmhTk/fVeCVw6dg4nWw/Jrz2ePmz0JtfwHYusHaiOC/EkkPhAAig3xfDkDuOQxbROdQ5fHHV99T
+	yjC6bwhUgXA7oPPns76kWjS+Rep+RDgEYwj813QSwbz5+YnzdLET/LUc4rRDmyzAs3j6AxxucfgaI
+	kzfbBorNJRfs4UuSNypRao/3Ympx/nlP1f3kdlNE77gw373CH3pX45cUgDDBeBuvD1pV5pXGS6oyC
+	6s4cJDJz3auczWMHoA3yJc8HewiOvr5N6HqdnDk7sZENhZaJkX6agi7r6O2nJLowqMSrjgnFIolG+
+	UObU+QMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqsh-00000002vU6-081d;
+	id 1xXqsh-00000002vUf-1Q3t;
 	Mon, 30 Nov 2026 02:12:39 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrx-00000002vAQ-02Wi;
+	id 1xXqrx-00000002vAY-1GGz
+	for linux-arm-kernel@lists.infradead.org;
 	Mon, 30 Nov 2026 02:11:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C17724494E;
+	by tor.source.kernel.org (Postfix) with ESMTP id BA48461934;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6B81F00924;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD021F000C1;
 	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796004712;
-	bh=kWMknUWfl1plmf6q31/O/DY0f0jatTQSS5eoMrBBw1E=;
+	bh=Oe42gaI5QGTfgbdVeMa4g0d5zxUPdWOmaHHBNx6ok1A=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Nkzk2jezQRyjziLp9cOmDQCq1JiFt01OCZR9sW7g0joQiR0fC+pqYCmX71ypCJTwa
-	 snhpi8QzRXD2ubbmBe0GB16EfwBJYy8GA/D4m8HhbADdqhJHk33EcmGxFt0GvwY7RR
-	 H2FSeOC1CSISTksuNe68Rose0d9386jETWiLsxxgapU8o50s5L7P0iCsbZli5qFAKF
-	 hTN9Dt6Xu0xvNef1ZA2yUhiSEcoLvlASMk0soLpIvSZvuMvITyPqr8D8bJLO8PQUHL
-	 F5FqIzei1T4hz0MR/BxUniETd/ypchJbbVCpSSkOUlovJmn/V7yl9cIkQ3Je1rVl1F
-	 Bjh7mGyNuaRTw==
+	b=ONhVwUEpVzt1ym+FKsTCTrtZn/cYu2zYb8n3b44FLRP0W+q72F4OivIC9qIDPSTaO
+	 aOAgLPjpi+cir00Fn5xyqhjNTuNYdBvHkIU2YAaMV377xq0RIAvadAJGO/TWCc1vIA
+	 dacuzn33pCR7ffJCoZRg7jXP8RZ8MZw9Ne14S5qe4b/PKvDCY7yb+FyBFM3nKAJbyj
+	 EI+d6gHR3HTjVtJyli2goloK2QBbSIR3migZ8tKu9K32tjuYOFx57U3LEfv4A3jZN9
+	 qXe857DBKPSm7coZ0fibJ0KWMWGdayR3ywUkUo7jdoQhpI6pmv/Vg3GwpWtiszuj7q
+	 /+Yur19bR1TVw==
 Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
-	Manivannan Sadhasivam <mani@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Frank Li <Frank.Li@kernel.org>, linux-actions@lists.infradead.org, dmaengine@vger.kernel.org, 
-	Vinod Koul <vkoul@kernel.org>
-Subject: Re: [PATCH] dmaengine: owl-dma: Handle clock enable failure in probe
-Message-ID: <20261130-purple-woodlouse-of-freedom-cbecca@quoll>
-References: <179598034012.2.15395740333230434940.pattern-ext-109.16@gmail.com>
+Cc: Abel Vesa <abelvesa@kernel.org>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Brian Masney <bmasney+clk@redhat.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Stephen Boyd <sboyd@kernel.org>, linux-clk@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, Frank Li <Frank.Li@nxp.com>, imx@lists.linux.dev, 
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] clk: imx: Drop unnecessary i.MX50 IIM clock toggling
+Message-ID: <20261130-positive-complex-kraken-3f195f@quoll>
+References: <179598034157.2.12985192856369003609.pattern-ext-123.20@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598034012.2.15395740333230434940.pattern-ext-109.16@gmail.com>
+In-Reply-To: <179598034157.2.12985192856369003609.pattern-ext-123.20@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,28 +81,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> On S900, with firmware device links disabled, the CMU driver can unbind
-> after owl_dma_probe() gets the DMA clock and before it prepares it. The
-> clock framework can then return -ENXIO when preparing the retained clock.
+> During early boot, mx50_clocks_init() prepares and enables the IIM gate
+> to print a fixed silicon revision. If IIM gate registration fails,
+> imx_check_clocks() logs the error and initialization continues.
+> clk_prepare() then dereferences the error pointer. If preparation of a
+> valid gate fails, clk_disable_unprepare() still runs and can warn about
+> missing enable and prepare references.
 > 
-> Ignoring that error can expose DMA channels without the required clock.
-> A later registration failure or device removal can also attempt an
-> unmatched clock disable and unprepare, which can trigger clock warnings.
+> Drop both IIM clock calls. The revision helper only prints its
+> arguments, so it can log the fixed revision without the IIM clock.
 > 
-> Check clk_prepare_enable() and return its error after freeing the
-> descriptor pool. Keep clock teardown on the registration error paths,
-> where clock setup has succeeded.
+> Verified by source and diff review,
+> checkpatch, and an ARM imx_v6_v7_defconfig build of clk-imx5.o.
+> Runtime or hardware reproduction was not performed.
 > 
-> Verification covered
-> the probe and remove paths by source inspection, git diff --check,
-> checkpatch, and an arm64 defconfig build of drivers/dma/owl-dma.o with
-> CONFIG_OWL_DMA=y. Runtime and hardware reproduction were not performed.
-> 
-> Fixes: 47e20577c24d ("dmaengine: Add Actions Semi Owl family S900 DMA driver")
+> Fixes: 7a9cc1ad213d ("ARM: imx: add clocking support code for the IMX50 SoC")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/dma/owl-dma.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
+>  drivers/clk/imx/clk-imx5.c | 2 --
+>  1 file changed, 2 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
