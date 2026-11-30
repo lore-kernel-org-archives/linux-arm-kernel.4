@@ -2,110 +2,157 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFA0606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 09:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D36606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 09:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2A2OzGt6;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WN87dl+J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U23CCTlK;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NMFxwuJc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FqhkOXgM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=; b=2A2OzGt6U1dpki
-	YDWXevuw1N+mArOJY/U8L4v3e+9UY8ehfTe4td/vEX0ETXVZ4B8ZccP9fNahl+AwoOm0WOe+0CqXc
-	nbYA698UMG1Z09YrOulOD8aoFfnFDYBtuzgPeT3IeB5XvkbHzk1DCvinJjNAJ5qN6OVTQdpmSbZvH
-	+pfahCrca1fvsmkhHAmo7vcBWqf38alLH/aP4YWntst3g0sXZ9OU5Lzb1RIZGPiWRz7aM6wMxPK8u
-	Cgu8NmaQOsW1hnx1qYu4ds2v9v+uwCOWePO3AVDXNsPCerVc8dPsvB5UiajfDIZs4nww1zzAvl39r
-	zhpKhUi7fzr/VgiyTnHg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UsxVGFs8bkUwPWOAhPaVZ84aJ9vCLQCxVMq6IZh4EuI=; b=U23CCTlKvx3d8PV9bhgLgQ/yhK
+	isikp79fszVbqp4kw92j6GAr3p7jJqkgtjk/8rkfxiez5yapC/MZYhXDzUjWyG07WXb2qlORYUwkB
+	U7JjW5tTuNrfGL+sDAXO8ZFXNQADVvrALUpxEfkJW3h7mNd7VaDPVWEeYLaJH5SvIUVOQQad9k41Y
+	2ROUPJoE4NAjIfBunoA+cWlPxQtfBiMyUcKOng8JhG0RX6ewoKiN3ep8lTSRfaJGFiCoXpwEhyTuA
+	9OVBc8O7qG8cKKNnEOKZntuKywD1Xrdlbu5IZOEkmvfuJQ80B/bBCGj6yp+U0upXSYe/qFUix/so0
+	VQ+1yo5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxYP-00000003urc-1x90;
-	Mon, 30 Nov 2026 09:20:09 +0000
-Received: from mail-yw1-x112b.google.com ([2607:f8b0:4864:20::112b])
+	id 1xXxay-00000003v68-3eMp;
+	Mon, 30 Nov 2026 09:22:48 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxYM-00000003uqR-1FTw
+	id 1xXxav-00000003v5f-0ihb
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 09:20:08 +0000
-Received: by mail-yw1-x112b.google.com with SMTP id 00721157ae682-8b4cc793704so81516587b3.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 01:20:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796030405; cv=none;
-        d=google.com; s=arc-20260327;
-        b=m/F6yYIo9dUsTt7sbH2PnAlwKS4W9LufN9dC7jDfzUs+89uzIY1Ez1vVHCy/uKQBGJ
-         h2JjSzRmbCZagozbdDc22yZI+C408p4lcoJCy2v7ICub2tERnOwMbyn0kiuPiOG4CpD5
-         DBc9QPz2N/75QWqoAVN7BpO3il29KY0QRs+g972QXnlYvztt6IKGbok8ZGMfiTbAtAaN
-         G/gtFTmZancw2YYkneAPDmVysSs8k5y/yko2ZopzaCUeQ8LCyThXKbqYbTYkUMuKfr/D
-         Mv0wPWXYYwusCbqV6+MhPfXzWNNzTLK+gavFoPJKDFVN3U3oygLRRkxF4kYfvuPOdVfy
-         wovw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-        fh=Z5herUp6oa3CW9vW536AA/J2/Omg9C6a9BfE3oB6XS4=;
-        b=q3eZe0qVOj2fg4GksN5WgfaWVE+RuZ6r/PhxZh7nEWb7jyKp4WwAuRyrRBT+/1VMs0
-         TG54eXoyYbB5Rm862gEcZ7qGfVLcfEkUtX+hkZzHztEIaKtvJ2QYzPfvozuaXcDYgJLq
-         5CUzvglRApSsYTrZ+pyPVbyFUVpLGe8kXDJCBaX3ipV3MbS0fLDLnzC6/L4R0RKmT9wO
-         2Masx8IwtP+FmBMYmO0WJ0QYs8Gdm2nXqxdUs6tbowVGsFFkG2CiA1UHN54/7e1v21Wv
-         WLd0jitlDSNscfQ2fAiAHAZk2Hd7cNjCH/6VJ19sbDt/nPZKgxlcZGbBJ5WEa7hLJRIS
-         +UzA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Mon, 30 Nov 2026 09:22:47 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GhiU787195
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:22:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=UsxVGFs8bkUwPWOAhPaVZ8
+	4aJ9vCLQCxVMq6IZh4EuI=; b=NMFxwuJc2UXkg7UayuRBc7k4GgiaqMfR6Y57kn
+	ofoZBIQffOj/gBj+gPfP9ypwLQN+oEMZMspJ8WiAZLeqR2PzwDsaQ48XasmNpLR5
+	Na2/a9jkvrtjXG2gDO8ymz1etGNqiMBZYnEy6QSxNy6lEE6CuGrU7SEOW7e2q7nj
+	8B9+aA/3MytjyRYpJpSLeuXuw4ZBrKVGq/j1KfJtWVFTj8Oxjd1c9bxrMGMUouoL
+	QU2T/y2SF86s3CHaHVTLWg6QXsM1TnB3308f6ZoLUdt58BiuDoo9vJbuX0HHIY9n
+	1rySjhWqHpD+r3gaGuC5Nr3rSvVudq3c4mdwNv60/l7wDHdQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r89dg2s-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:22:44 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0a5868265so67874005ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 01:22:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796030405; x=1796635205; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-        b=WN87dl+JjP3eOAyzI7FPa+DXAEjPCblI20+WfP7fb1azJJNVobobKb8/edxIJthCY7
-         Vo+u0b/83wMibUtEzQH1aK4XlhN/JHKk58bm4F8KuzfyT6I+oKW8BpDNSyocxB93Qnt1
-         DIgTIh9lA2cFGwCcnniTfPxodX/Q8LBscy5DA=
+        d=oss.qualcomm.com; s=google; t=1796030564; x=1796635364; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=UsxVGFs8bkUwPWOAhPaVZ84aJ9vCLQCxVMq6IZh4EuI=;
+        b=FqhkOXgM3mulWA64+/vJLKRAY6qQRuDsna1HBT5qg1jt8EpwF+Ya8LD+wqPu2uMogE
+         eR1huZkzYI8BOAW5lzTS35GZ5F5zVm85lSXTEStT6XZP2nv9rlASXyhdIJRtzLhb0cSp
+         hVOaB+orO1FOW6rZ3zAh1pZdslh5LhlnOF/L35iCxr/auub2cYQjZCueekp8H1Yz1rEg
+         0AB0SOdfhOnd44+HEElJ86I2qjKdLs7bGI0uzcU523KsuI+8GYTkn6bgcMEEhqWPPmBB
+         n3Z8luT0ixq2TJZa/gL4e+FdFNpY43k99OK1O7Df/ejpcAuH1LcBP8ALfap8F0ueD9uO
+         pr1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030405; x=1796635205;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IrP1GHjOnpCInSljoBvTivypZJ7IvL13FW+ryBJrqoA=;
-        b=T3brhFM4ljhBcXG9KOKFOOgU2WHDzBWciv8SlLRkbjo5mTpLB0UnnTmTtOzpcXk0bZ
-         p5gK409IlYZVJj5zkxr0vKmSR4a8oqmWX+iNkfU+H393XueUzNSNN9p1cTqv/GiNsrP0
-         90sUvZaJJeDmuWH/rUBTiFPpGdA6UN7yeTjGVVP+DlATYHcVXnSpfzH7gSBoNZ8mmuhy
-         SgTRlN8xqwjFJLj5FR/59ZuMpECTxkGadHPhFHlWf2Wyg9T2CpArg83Z1fGvhEYx7BVm
-         MuUDnbb5Gnh30n1DpcdqNbUUlAjwGIIibYNQCqzvEb1Tk8g4Zc7uI4HaaU5sTR1+srp0
-         1zUA==
-X-Forwarded-Encrypted: i=1; AL+hErEbJ5FBfd9FMDM1Lp5SaNeTvK06b2V63Zr1qx6JWEuW09LXk45tP4DLGhFWkH7pTZmZ89qX/GV/+9xdXCtr+iLW@lists.infradead.org
-X-Gm-Message-State: APuU4Z/+vCkX710J4v9CaRhzQhj2Jq3lNjyN3sbXMDn0qVPMoHfo4YrC
-	GMAbSVat8w4sJKu8sXkZRUc6C2T+4PbDCFgtYedvMMIZkCRUWnxHw2gX1QDSuR8xyi6Et5qD6HY
-	yoAazZdE7p6IzteLTYlz7Sjn8zHByMk9Q9skj6KjB/aovb0f2z/pqlg==
-X-Gm-Gg: AZFdTZfwrtUCMl4HFemRp1JKAqyonPUfVUM12sKnXCQRwzWsW8IgWZTQ2WcYSuHaR03
-	pVi0kLvrn/z46Cm4YXoQU0ncBtlT55WN0EX0dgSFYJv2H+lYv2MUUVYOAx6IqFohXLg1LMUipQD
-	ngjVsfpQhS6BRl/RXJDyyXmF52MaHb6uzYTrQUxB+bHDns487wiryEjubTwirU/9Joz81uJJUDS
-	r16H4QhFT9HWzt5c0SvKFvw6xB3orxPcjRPzVF8gQJqr5jUtfyTfn/AhCHV5vLacN+y9GRNrekN
-	j9xLTAdqaOJdZKROUEosCFtR0yXtSUSB/aqrqHAsxGBj3WZ7LTyawNaYUHq1lvOQ6hh2hfENLFw
-	Mr+nxxCh7AIen6hl4d1XIucZC6+XEFtgUk9eCxYhJIZ5YqSlJGoJPWVSJKmX87ELuGvE=
-X-Received: by 2002:a05:690c:6b13:b0:8b4:fae5:191 with SMTP id
- 00721157ae682-8b5204f1269mr117346607b3.56.1796030404848; Mon, 30 Nov 2026
- 01:20:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796030564; x=1796635364;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=UsxVGFs8bkUwPWOAhPaVZ84aJ9vCLQCxVMq6IZh4EuI=;
+        b=Bxwy3jeEwDz2SvZgMJ2E649oDuXlRF5wVD3wksw91/Nux5cGIaDPIgsNHduWfyNmsM
+         M+8mVyQXWG3VZ3Nme4Ky3OQZ+4Tj4bRgG/WkzSV07/3PqFmgs5X9wef8Imt0dqdaLEtr
+         dtmRSWDFjhN1ZnzOKMGiSJ+xxs+0kn8u3tVZoiuIoGCxAy74InynWYXDRSM20acEmSZE
+         M5s7+XSqSCDGhnMZ9wfiKrX6Gz2lSneX0HD+281rGmkQwIWJbMEoCUQAcODWpnvrKX5J
+         FD/06IfszrZfoc44IJlJ/x7hwJuYNdl5XreF5WgVscljBPc7LpHgWScvf6bs6FYdoQ9G
+         yS5w==
+X-Forwarded-Encrypted: i=1; AL+hErEpGyumJKhKV7zFbIMncFUWWiFOCuDi+glTXZ5db41ZQiYGM67KOb/JWaddbYepN5X5BH8vtRFDPnyXVxWTGzw2@lists.infradead.org
+X-Gm-Message-State: APuU4Z++FN9ZmI19FlqSOIYT1hMWxIYoxS2qiTT8mRQ6zaxsmGEjQRAa
+	e9lsaLextjPxs5rmQzA7gW6b6BJutH/+X6rvym+3owHC4hLLkJ/xdZ0XGLlu5yaFrfgq+PAt1zg
+	zn+Xx0ysMgDdJfg4y87lD1+uNuwxcEZHkXwD/fH0z1hBFzzPYkFFKRpYZ6pgsA2Qp2mWzdx5j0i
+	GQxQ==
+X-Gm-Gg: AZFdTZdzPwCosSGo0HfBq1ndjyY67sa9kaJdyuD7w+rQnqgttKhd/qiUa02sy7k6uSx
+	RD10vFa7+pZfI563d6HfxlD4he1QnwpLSvhDn6zdmJzETM7Uyv0ZlvbFSjT3BOvNCjuKCn3b2BR
+	/pzcbja0YPwhemLwVim4YRLoA31/AEphn2wzIaYvPXsBoXs9TaOvpiFQ6M5TXUMuQ58uljIrb67
+	C3Zm9ZV4OgXcEC7kY6jna5NQOenrffAjBa1vj4J/Wb3RM9AU31Pl2O9jTWeIxb3KdZCZaotdiws
+	AMaTVPcMKGcD+hwyB3m3lZkT+IUNwdkza3SRjupAwx2h4RIB4kDiPDVbPa0iC3yh9njI0OJO3eQ
+	3D/4NJDniNhjvAXLTtS/LE77smqDy8jcxMADFU/Qtz+7o58Yb2BwDe8VSp/ZSF1Td0cOPDJNhkm
+	FobEkemVwuNQLzb3nZQ02eiDHpVi/ph8pGdRY=
+X-Received: by 2002:a17:903:298c:b0:2ed:42d5:e682 with SMTP id d9443c01a7336-2f03f21d8f7mr310487385ad.41.1796030563991;
+        Mon, 30 Nov 2026 01:22:43 -0800 (PST)
+X-Received: by 2002:a17:903:298c:b0:2ed:42d5:e682 with SMTP id d9443c01a7336-2f03f21d8f7mr310487085ad.41.1796030563545;
+        Mon, 30 Nov 2026 01:22:43 -0800 (PST)
+Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215d7sm158205475ad.65.2026.11.30.01.22.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:22:43 -0800 (PST)
+From: Jie Gan <jie.gan@oss.qualcomm.com>
+Subject: [PATCH 0/2] Fix TMC resource leak issues
+Date: Mon, 30 Nov 2026 17:22:24 +0800
+Message-Id: <20261130-fix-tmc-issues-v1-0-fb0893a65bea@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119035113.4046607-1-wenst@chromium.org>
-In-Reply-To: <20261119035113.4046607-1-wenst@chromium.org>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Mon, 30 Nov 2026 17:19:53 +0800
-X-Gm-Features: Aa3M54qRFszc3NOm6sKoeevfYgJQchZcsvoOb-1Z7Fr4FYxXMRtceJwUAtrc4vE
-Message-ID: <CAGXv+5Ev6fRMzYLwUULT__jih5kMDmn7yndj26PODyZo826s3Q@mail.gmail.com>
-Subject: Re: [PATCH v2] arm64: dts: mediatek: mt8173-elm: Clean up unused
- MT6397 regulators
-To: Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFFADWsC/x2MMQqAMAwAv1IyG2hacPAr4lBqqhms0qgIxb9bH
+ A/uroJyEVYYTIXCt6jsuQF1BuIa8sIoc2Nw1vVE3mKSB88toqherGjJc/KBiIOFFh2Fm/EPx+l
+ 9P6BTcuhgAAAA
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+        James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+        Tanmay Jagdale <tanmay@marvell.com>,
+        Anil Kumar Reddy <areddy3@marvell.com>,
+        Linu Cherian <lcherian@marvell.com>,
+        Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        Jie Gan <jie.gan@oss.qualcomm.com>, Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.14.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796030559; l=632;
+ i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
+ bh=ThsrgnrYiJcNw/JflNDH1bV1M2sVWFv85+QV9NcsZ4E=;
+ b=Zw7kKvDwps1F6qLPwDWT4u+0ayZhavvM4sko3Svp61+4QGVyuVIvO5gmTncXRRfTbfOuIp8v8
+ aFjaM6mV5cxBp+wNChBk6IMhh06KFNADFrrIERqJMCY9M6L9DaRZQAU
+X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
+ pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
+X-Proofpoint-ORIG-GUID: KlQYMb5KaiyYdIXqTSpg4pmXeNBL7Wwu
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfXxxnDQ2YO3Vnv
+ 22E7ZjgjpVQo/uJaAZh+DxGIVpmW/Y0FUmzwSbunodaMDHwEfmYPBAsO08XP9y5HCWmjDSLWkps
+ jvi5kKqOISCT630hAoDYJ4UrKNKYT2I=
+X-Authority-Analysis: v=2.4 cv=Eedd0/mC c=1 sm=1 tr=0 ts=6b0d4064 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=7u83iMqovnTJGYDM9rcA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNyBTYWx0ZWRfX28/TsDnakdqE
+ kTiOUmNGSbtHN9e0h/U+Y5ahzsjstNFuR1cTihrwtal51KAIiGlsiH7Ss0Raf2O9HBSAKn4PN7V
+ zbpppKeoEFeSP+U6CcNhpQkY88eMNU4OFlTohapH4aOSI3fWiuDW6aUOtehI88mQZThbhTVdHeA
+ t02N8y5SF6rVhwvLjut/SfIg+V9Sfp6rM6oOwuphZ7SrXbE+vtsF0PGsXqzo77cC/x468RHTNeQ
+ Umdw8y/sKqfYTOUQDEbq0U0PCFPKnUzDsbT7/4X+hjjVTTbbsLwJKK/rZ1yrgF93qOemewS8kkN
+ DlBX6bLZ2BeQvvUaTKYtBimPLa3WZIA6Y5vW384wOWyqtB1dCAoK10upcDiQ4/oasDKXhLILuTe
+ VvTdejqH85OjkeOr+JA2wqE7d35wg8ZcMgKsNIm0eo3kHtP9cKrm8p4upuAutEgho9rqjKCtJDF
+ FeqrtttDOTdysXLzFfA==
+X-Proofpoint-GUID: KlQYMb5KaiyYdIXqTSpg4pmXeNBL7Wwu
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 bulkscore=0 lowpriorityscore=0
+ phishscore=0 clxscore=1015 spamscore=0 suspectscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300037
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_012006_815097_40AB8C19 
-X-CRM114-Status: GOOD (  23.06  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_012245_861270_5CFB4123 
+X-CRM114-Status: UNSURE (   9.87  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,116 +163,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Fix the TMC resource leak issues reported by Sashiko:
+https://sashiko.dev/#/bug/linux-f23df7b7-bae5-4fa0-96ef-4e83632058e8
 
-On Thu, Nov 19, 2026 at 11:51=E2=80=AFAM Chen-Yu Tsai <wenst@chromium.org> =
-wrote:
->
-> Several MT6397 (MT6391) PMIC regulator nodes in mt8173-elm.dtsi are
-> not actually used on either Elm or Hana according to the board
-> schematics. They may have been copied from the EVB dts.
->
-> - buck_vgpu: Output pins are unconnected; GPU power is supplied by an
->   external DA9212 buck regulator instead.
-> - ldo_va28: Only connected to a decoupling capacitor for the PMIC's
->   internal audio codec and fuel gauge ADC blocks, both of which are
->   unused as both boards use an external ALC5650 codec and EC-managed
->   smart battery.
-> - ldo_vgp4: Only routed to a test point on Elm and an unpopulated
->   resistor on Hana.
-> - ldo_vibr: Output pins are unconnected.
->
-> Keep these regulator nodes in place so that the regulator core still
-> considers them constrained and can disable any unused rails left on at
-> power-up (such as ldo_va28), but drop all their properties and unused
-> labels. This is meant to preserve prior behavior.
->
-> Checking the regulator nodes against the schematics, drafting the change
-> and reviewing it were done by an agent. Manually tested on a Hana
-> (Telesu) device.
->
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collab=
-ora.com>
-> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
-> ---
-> Changes since v1:
-> - Rebased (so "arm64: dts: mediatek: mt8173-elm-hana: Unmark trackpad
->   supply as always-on" is not applied)
+Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+---
+Jie Gan (2):
+      coresight: tmc: register the crash data interface only on probe success
+      coresight: tmc: fix the reserved memory mapping leak
 
-A reminder to take this patch so it lands with the other cleanups already
-merged.
+ drivers/hwtracing/coresight/coresight-tmc-core.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+---
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+change-id: 20261130-fix-tmc-issues-013ef3a11ea0
 
->  arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi | 26 ++++++--------------
->  1 file changed, 8 insertions(+), 18 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi b/arch/arm64/bo=
-ot/dts/mediatek/mt8173-elm.dtsi
-> index 1b8f1b6fd788..ac5e9e387294 100644
-> --- a/arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi
-> +++ b/arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi
-> @@ -988,12 +988,8 @@ mt6397_vcore_reg: buck_vcore {
->                                 regulator-always-on;
->                         };
->
-> -                       mt6397_vgpu_reg: buck_vgpu {
-> -                               regulator-name =3D "vgpu";
-> -                               regulator-min-microvolt =3D < 700000>;
-> -                               regulator-max-microvolt =3D <1350000>;
-> -                               regulator-ramp-delay =3D <12500>;
-> -                               regulator-enable-ramp-delay =3D <115>;
-> +                       buck_vgpu {
-> +                               /* unused */
->                         };
->
->                         mt6397_vdrm_reg: buck_vdrm {
-> @@ -1017,8 +1013,8 @@ mt6397_vtcxo_reg: ldo_vtcxo {
->                                 regulator-always-on;
->                         };
->
-> -                       mt6397_va28_reg: ldo_va28 {
-> -                               regulator-name =3D "va28";
-> +                       ldo_va28 {
-> +                               /* unused */
->                         };
->
->                         mt6397_vcama_reg: ldo_vcama {
-> @@ -1079,11 +1075,8 @@ mt6397_vgp3_reg: ldo_vgp3 {
->                                 regulator-enable-ramp-delay =3D <218>;
->                         };
->
-> -                       mt6397_vgp4_reg: ldo_vgp4 {
-> -                               regulator-name =3D "vgp4";
-> -                               regulator-min-microvolt =3D <1200000>;
-> -                               regulator-max-microvolt =3D <3300000>;
-> -                               regulator-enable-ramp-delay =3D <218>;
-> +                       ldo_vgp4 {
-> +                               /* unused */
->                         };
->
->                         mt6397_vgp5_reg: ldo_vgp5 {
-> @@ -1101,11 +1094,8 @@ mt6397_vgp6_reg: ldo_vgp6 {
->                                 regulator-always-on;
->                         };
->
-> -                       mt6397_vibr_reg: ldo_vibr {
-> -                               regulator-name =3D "vibr";
-> -                               regulator-min-microvolt =3D <1300000>;
-> -                               regulator-max-microvolt =3D <3300000>;
-> -                               regulator-enable-ramp-delay =3D <218>;
-> +                       ldo_vibr {
-> +                               /* unused */
->                         };
->                 };
->
-> --
-> 2.56.1.708.g77570a6a1d-goog
->
+Best regards,
+-- 
+Jie Gan <jie.gan@oss.qualcomm.com>
+
 
