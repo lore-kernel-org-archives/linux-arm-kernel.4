@@ -2,62 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2B9606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7192606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bNBJIMKY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnT8wcgX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x7oiHKM+;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GZekQbof
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eX4T2DtCyQH0vG1F2/FWFb9xadGSGMSKrAJQQsILnRU=; b=bNBJIMKYKrH2/lsAQ7KO9NMjXC
-	d5JFmvWEEQeq+S+VFYM397UGpICX1HntSYgqx7w1ukkB8YXBNTznTRmtRFIDMfgBcScaUk5g3Adg/
-	LC2UyJESJ79C3P52m5aIlZgkQq01K9+P+JpLXw71mbmaTlDBOSw4s+i1fGDCRKgJO9csMKzKcLHwD
-	5G+vXToQL82KyDV8yItlLBm9MNv8y1C2PiQEK5B6WqIgh3mzMp3FsmIWjLGsM8xzRFb/1m2RC4v0T
-	IHjzoZgfmuIIqyzA5gB5WVKdQDDieoexFMmhLKq+QAIeHUyQTPrklhWnpGGqDkZCr0K1B3z8REL89
-	LBYzLGvQ==;
+	bh=N/2QW8MRWPS6kYum+Uu0aCsMOUutPXMcG6lpXv84Zn0=; b=x7oiHKM+x9BQoV1ompacl47+HB
+	VuvqtMAsxc0y4Aho/7dUe8FakIg7F54pN04XGRaGxwd1MNQd8gZoBrkXVDS7rmfYyILa+6juqzioi
+	L8zgmy0bRZjKrA+vlevHwACrsGcYam1nJhCdcEa2zMGBnGRNW4x86bJ4VHI8BRo7XqNTo+9TBPOIe
+	QkKOGHjKdHh6eLueuj9gJL1e07Wl6ByFdtiK1HxLfKPBZWR2s38K9sdXtOtbkfxSlBQEsIh9lTJnV
+	cqSqbW2LVL0RTU3XM1eAl7U6Bnj6myaz+Oi8aCcdGtbJtJG6uUheqrzmbz4akNX2kAYJCS8oRiQK/
+	LGxsjWYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2mi-00000004yG5-43Us;
-	Mon, 30 Nov 2026 14:55:16 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xY2n4-00000004yK1-0HRg;
+	Mon, 30 Nov 2026 14:55:38 +0000
+Received: from mail-ej1-x646.google.com ([2a00:1450:4864:20::646])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2mh-00000004yFz-1JYt
+	id 1xY2mz-00000004yIJ-0bKJ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:55:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 99EA7611D9;
-	Mon, 30 Nov 2026 14:55:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2A21F00897;
-	Mon, 30 Nov 2026 14:55:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050514;
-	bh=eX4T2DtCyQH0vG1F2/FWFb9xadGSGMSKrAJQQsILnRU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JnT8wcgXUaHjSHti+PKaPCzhN7i3YE1rDGGayPeIub/OXQ2Co52yGkWJ14VyCbpRn
-	 pbBwPjRcjh1ia+pXzVOs5ZxtrNYSduCnTZtWwdmj2pq4aDAZJEWnIJt2PVY7Rz1w4B
-	 dbtVuPz/gpUxrphKyACtJeE8XqAIz5HcJe8UpispkVb3ezh/YuruSSMiqEUTUWV9x7
-	 qFQ2jtQEZje1FcWBycccaZ8vaUnyx23/cuaEfxsxrAIUtx28KPOstFd1tn+BRYVcx7
-	 AryfEBe7Q5/cfhYJN71ud/bVjiWq3anM9VF1CZKMOBXZqv9FoxmRXnS7qJ3ZCdQtWn
-	 pFRndySzaCVog==
-Date: Mon, 30 Nov 2026 14:55:05 +0000
-From: Lee Jones <lee@kernel.org>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Subject: Re: [PATCH 00/10] remoteproc: Assorted bug fixes across remoteproc
- core and drivers
-Message-ID: <20261130145505.GC90630@joneslee-mac.roam.internal>
-References: <20261123172140.3547896-1-lee@kernel.org>
- <awmyfo4HYoQ2dqKT@p14s>
+	Mon, 30 Nov 2026 14:55:34 +0000
+Received: by mail-ej1-x646.google.com with SMTP id a640c23a62f3a-c521ac612bfso45607166b.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 06:55:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796050531; x=1796655331; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=N/2QW8MRWPS6kYum+Uu0aCsMOUutPXMcG6lpXv84Zn0=;
+        b=GZekQbofKGWKTXj2RXJZZ/ODqJ52vTxN0mYFtPAf8extkQSUIfFM++5KB9iuJ2mZRC
+         g+s6asF8AAfs+124AMmSpc7HusfHE9UirJiuHMIlkZoexYkgDNasVfaEuBZ9mZIPkCRY
+         gHs68JG8JfQR32Ql+FDKav7JY/dJqik6M0kitPrcovPcOPnOszkf+8jBR4xalMu1mCBF
+         WMeUBgSx/Cy/238/85/QgMDv5Er+J9Aja0MNMDD4JUCveyhLl6JtNi50ulk9l1fkdqFd
+         MwzvMBPHgFQSzqOX5PZ7aYOTevjQNqzw8q+1SADq+viPyh/HB4KIxS6qrZZeENlYaqnL
+         Vp3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796050531; x=1796655331;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N/2QW8MRWPS6kYum+Uu0aCsMOUutPXMcG6lpXv84Zn0=;
+        b=bPos0vl1bduj92tAhQMVM4bfE88vEjm/5JBMUqkOHBYSAiUh2gEVRqIQQ91aeKW2/g
+         IpUYaZYofhtJoNeSEUg3Kgn2zcIgHVZNpuswpkdvowQYiaO69KanFlOWbdDLh9MKjA5y
+         aQsf6rzJziR6slmAHLTTObn3TBQIMBQTg9vQGC3mi1Rl+qtmMqFXg4Updh+IkMRwPaQS
+         2Cv3fP/1bD0+ColYVnweWg5xuzqL2gzAxXPXE+55jF6/M76fWxpYTIUVpxrBvYgCBYCw
+         IsO41GZcZr4c7IQ1JSsChxer6zKd0nGgxTqUTnkESpJjMUu00e2AzKv/BuVdABVHShUR
+         2q/g==
+X-Forwarded-Encrypted: i=1; AL+hErHsUaD1o8wgiDxZSO9AsT80UJVJAcTh3AvahNfFovAgFZ2Q/fknDbsPSvcvGaT6ueD9T5wx7LDlJ2IA1AI5ekFJ@lists.infradead.org
+X-Gm-Message-State: APuU4Z82b8+fCg1ltFN9GKZ3Mf0j/T+qNMzHT9AkNw4ZCNlmKAaKbFVV
+	JK3DFnmzAsRAURYuhUseLR2NtXLYCHHVf4PIhlIeFAenedx/9cCM/7pn0hF2RNHlq+oom24evVz
+	kO/iDTyT1KKSpNfnusg==
+X-Received: from ejbca20.prod.google.com ([2002:a17:906:a3d4:b0:c33:12e4:e7d0])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:1b1a:b0:c50:52b4:eb04 with SMTP id a640c23a62f3a-c513a99a675mr2654892966b.16.1796050530840;
+ Mon, 30 Nov 2026 06:55:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:55:30 +0000
+In-Reply-To: <avntYdLF2xvDh47A@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <awmyfo4HYoQ2dqKT@p14s>
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-3-tarunsahu@google.com>
+ <DMRK0PU0VCN3.15F59WLOQ05P4@soleen.com> <avntYdLF2xvDh47A@kernel.org>
+Message-ID: <9huzv75emkrh.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 02/19] kho: block: Record the entry size in the block header
+From: tarunsahu@google.com
+To: Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, 
+	loganodell@google.com, arnd@arndb.de, dwmw2@infradead.org, 
+	baolu.lu@linux.intel.com, Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, 
+	alex@shazbot.org, gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_065533_216909_3D0A4F91 
+X-CRM114-Status: GOOD (  35.14  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,80 +98,146 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: imx@lists.linux.dev, Peng Fan <peng.fan@nxp.com>, Frank Li <Frank.Li@nxp.com>, Fabio Estevam <festevam@gmail.com>, Mark Grosen <mgrosen@ti.com>, Hari Nagalla <hnagalla@ti.com>, "Rob Herring \(Arm\)" <robh@kernel.org>, Guzman Lugo <fernando.lugo@ti.com>, Uday Khare <udaykhare77@gmail.com>, Clement Leger <cleger@kalray.eu>, Oleksij Rempel <o.rempel@pengutronix.de>, Sascha Hauer <s.hauer@pengutronix.de>, Ohad Ben-Cohen <ohad@wizery.com>, HyeongJun An <sammiee5311@gmail.com>, Iuliana Prodan <iuliana.prodan@nxp.com>, linux-arm-msm@vger.kernel.org, De Leon <x0095078@ti.com>, Beleswar Padhi <b-padhi@ti.com>, linux-remoteproc@vger.kernel.org, Daniel Baluta <daniel.baluta@nxp.com>, Siddharth Gupta <sidgup@codeaurora.org>, linux-arm-kernel@lists.infradead.org, Hari Kanigeri <h-kanigeri2@ti.com>, Alex Elder <elder@kernel.org>, Robert Tivy <rtivy@ti.com>, Loic Pallardy <loic.pallardy@st.com>, Brian Swetland <swetland@google.com>, Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org, Andrew Davis <afd@ti.com>, Tero Kristo <t-kristo@ti.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, Rishabh Bhatnagar <rishabhb@codeaurora.org>, Shengjiu Wang <shengjiu.wang@nxp.com>, Sjur =?iso-8859-1?Q?Br=E6ndeland?= <sjur.brandeland@stericsson.com>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026, Mathieu Poirier wrote:
+Mike Rapoport <rppt@kernel.org> writes:
 
-> Hi,
-> 
-> On Mon, Nov 23, 2026 at 05:20:44PM +0000, Lee Jones wrote:
-> > These issues were reported by Sashiko.
-> > 
-> > None of these changes have been tested on physical hardware.
-> > 
-> > Cc: "Rob Herring (Arm)" <robh@kernel.org>
-> > Cc: "Sjur Brændeland" <sjur.brandeland@stericsson.com>
-> > Cc: Alex Elder <elder@kernel.org>
-> > Cc: Andrew Davis <afd@ti.com>
-> > Cc: Beleswar Padhi <b-padhi@ti.com>
-> > Cc: Bjorn Andersson <andersson@kernel.org>
-> > Cc: Brian Swetland <swetland@google.com>
-> > Cc: Clement Leger <cleger@kalray.eu>
-> > Cc: Daniel Baluta <daniel.baluta@nxp.com>
-> > Cc: De Leon <x0095078@ti.com>
-> > Cc: Fabio Estevam <festevam@gmail.com>
-> > Cc: Frank Li <Frank.Li@nxp.com>
-> > Cc: Guzman Lugo <fernando.lugo@ti.com>
-> > Cc: Hari Kanigeri <h-kanigeri2@ti.com>
-> > Cc: Hari Nagalla <hnagalla@ti.com>
-> > Cc: HyeongJun An <sammiee5311@gmail.com>
-> > Cc: imx@lists.linux.dev
-> > Cc: Iuliana Prodan <iuliana.prodan@nxp.com>
-> > Cc: linux-arm-kernel@lists.infradead.org
-> > Cc: linux-arm-msm@vger.kernel.org
-> > Cc: linux-remoteproc@vger.kernel.org
-> > Cc: Loic Pallardy <loic.pallardy@st.com>
-> > Cc: Mark Grosen <mgrosen@ti.com>
-> > Cc: Mathieu Poirier <mathieu.poirier@linaro.org>
-> > Cc: Ohad Ben-Cohen <ohad@wizery.com>
-> > Cc: Oleksij Rempel <o.rempel@pengutronix.de>
-> > Cc: Peng Fan <peng.fan@nxp.com>
-> > Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-> > Cc: Rishabh Bhatnagar <rishabhb@codeaurora.org>
-> > Cc: Robert Tivy <rtivy@ti.com>
-> > Cc: Sascha Hauer <s.hauer@pengutronix.de>
-> > Cc: Shengjiu Wang <shengjiu.wang@nxp.com>
-> > Cc: Siddharth Gupta <sidgup@codeaurora.org>
-> > Cc: Suman Anna <s-anna@ti.com>
-> > Cc: Tero Kristo <t-kristo@ti.com>
-> > Cc: Uday Khare <udaykhare77@gmail.com>
-> > 
-> > Lee Jones (10):
-> >   remoteproc: core: Fix integer overflow in rproc_check_carveout_da()
-> >   remoteproc: k3: Fix integer overflow in k3_rproc_da_to_va()
-> >   remoteproc: omap: Fix integer overflow in omap_rproc_da_to_va()
-> >   remoteproc: elf_loader: Fix overflow in rproc_elf_load_segments()
-> >   remoteproc: imx_rproc: Avoid stale mailbox pointers on request failure
-> >   remoteproc: imx_rproc: Register SCU cleanup after resource acquisition
-> >   remoteproc: qcom: Clear glink->node on allocation failure
-> >   remoteproc: qcom: Skip unregistering uninitialised SSR subdevice
-> >   remoteproc: imx_dsp_rproc: Fix pointer stride in
-> >     imx_dsp_rproc_memset()
-> >   remoteproc: imx_dsp_rproc: Fix off-by-one bitmask for trailing bytes
-> >
-> 
-> Other than patches 7 and 8 that will be handled by Bjorn, I have applied this
-> set.
+> On Tue, Nov 10, 2026 at 08:10:32AM -0500, Pasha Tatashin wrote:
+>> On Tue Nov 10, 2026 at 12:01 AM EST, Tarun Sahu wrote:
+>> > Subsystems using the KHO Serialization Blocks framework currently do
+>> > not record the serialized entry size in the block header. The entry size
+>> > is only known to individual callers, which must track and store it in an
+>> > owning serialized data structure. If a newer source kernel adds fields
+>> > to an entry, the changed entry size breaks the stride when an older
+>> > target kernel iterates over blocks.
+>> >
+>> > Add an entry_size field to struct kho_block_header_ser. On the outgoing
+>> > side, record bs->entry_size into every block header during allocation.
+>> > During restoration, derive the entry stride directly from the block
+>> > header instead of relying on caller-supplied dimensions. The
+>> > kho_block_set_init() interface remains unchanged. A zero entry size,
+>> > or one that differs between blocks of a set, is rejected during
+>> > restoration.
+>> >
+>> > This change modifies the serialized layout of struct kho_block_header_ser
+>> > and shifts the offset of serialized entries within preserved blocks.
+>> > Bump KHO_FDT_COMPATIBLE from kho-v4 to kho-v5 so that pre-v5 and post-v5
+>> > kernels cleanly reject mismatched handover state during boot. Also
+>> > update the stale compatible string example in the documentation.
+>> >
+>> > Suggested-by: Pratyush Yadav <pratyush@kernel.org>
+>> > Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+>> > ---
+>> >  include/linux/kho/abi/block.h          | 10 ++++----
+>> >  include/linux/kho/abi/kexec_handover.h |  6 ++---
+>> >  kernel/liveupdate/kho_block.c          | 32 +++++++++++++++++++++++---
+>> >  3 files changed, 38 insertions(+), 10 deletions(-)
+>> >
+>> > diff --git a/include/linux/kho/abi/block.h b/include/linux/kho/abi/block.h
+>> > index 36bdbaf9b3b8..a40b0906c821 100644
+>> > --- a/include/linux/kho/abi/block.h
+>> > +++ b/include/linux/kho/abi/block.h
+>> > @@ -40,9 +40,10 @@
+>> >  
+>> >  /**
+>> >   * struct kho_block_header_ser - Header for the serialized data block.
+>> > - * @next:  Physical address of the next struct kho_block_header_ser.
+>> > - * @count: The number of entries that immediately follow this header in the
+>> > - *         memory block.
+>> > + * @next:       Physical address of the next struct kho_block_header_ser.
+>> > + * @count:      The number of entries that immediately follow this header in the
+>> > + *              memory block.
+>> > + * @entry_size: The size in bytes of each serialized entry in the block.
+>> >   *
+>> >   * This structure is located at the beginning of a block of physical memory
+>> >   * preserved across a kexec. It provides the necessary metadata to interpret
+>> > @@ -51,9 +52,10 @@
+>> >  struct kho_block_header_ser {
+>> >  	u64 next;
+>> >  	u64 count;
+>> > +	u64 entry_size;
+>> >  };
+>> >  
+>> > -static_assert(sizeof(struct kho_block_header_ser) == 16);
+>> > +static_assert(sizeof(struct kho_block_header_ser) == 24);
+>> >  static_assert(!IS_ENABLED(CONFIG_64BIT) ||
+>> >  	      __alignof__(struct kho_block_header_ser) == 8);
+>> 
+>> The above change goes away once my comment on the previous patch 
+>> is addressed.
+>> 
+>> >  
+>> > diff --git a/include/linux/kho/abi/kexec_handover.h b/include/linux/kho/abi/kexec_handover.h
+>> > index 2f4fb9c63942..6f12f5037ea5 100644
+>> > --- a/include/linux/kho/abi/kexec_handover.h
+>> > +++ b/include/linux/kho/abi/kexec_handover.h
+>> > @@ -41,7 +41,7 @@
+>> >   *   restore the preserved data.::
+>> >   *
+>> >   *     / {
+>> > - *         compatible = "kho-v3";
+>> > + *         compatible = "kho-v5";
+>> >   *
+>> >   *         preserved-memory-map = <0x...>;
+>> >   *
+>> > @@ -62,7 +62,7 @@
+>> >   *     };
+>> >   *
+>> >   *   Root KHO Node (/):
+>> > - *     - compatible: "kho-v3"
+>> > + *     - compatible: "kho-v5"
+>> 
+>> These are just examples, don't update them.
+>> 
+>> >   *
+>> >   *       Identifies the overall KHO ABI version.
+>> >   *
+>> > @@ -90,7 +90,7 @@
+>> >   */
+>> >  
+>> >  /* The compatible string for the KHO FDT root node. */
+>> > -#define KHO_FDT_COMPATIBLE "kho-v4"
+>> > +#define KHO_FDT_COMPATIBLE "kho-v5"
+>> >  
+>> >  /* The FDT property for the preserved memory map. */
+>> >  #define KHO_FDT_MEMORY_MAP_PROP_NAME "preserved-memory-map"
+>> > diff --git a/kernel/liveupdate/kho_block.c b/kernel/liveupdate/kho_block.c
+>> > index 0d2a342ef422..9b148009085e 100644
+>> > --- a/kernel/liveupdate/kho_block.c
+>> > +++ b/kernel/liveupdate/kho_block.c
+>> > @@ -16,6 +16,12 @@
+>> >   * array of serialized entries. Multiple blocks are linked together via a
+>> >   * physical pointer in the header, forming a linked list that can be easily
+>> >   * traversed in both the current and the next kernel.
+>> > + *
+>> > + * Each block header also records the size of its entries. A newer kernel may
+>> 
+>> "newer kernel" does not make sense in the documentation comment, as any 
+>> kernel can do that. I would suggest "outgoing kernel." 
+>
+> My understanding that here "newer" kernel refers to a newer kernel version
+> rather than incoming or outgoing. So the docs should say something like
+> "different kernel versions may have different size of the entry"
 
-Thank you Mathieu.  I hope that you are well.
+Yes, Mike, this suggestion is more clear. Ack.
 
--- 
-Lee Jones
+~Tarun
+
+
+>
+>> By the way, in this series you use the terms "source" and "destination"
+>> kernel, whereas traditionally we have used "outgoing" and "incoming."
+>> While both conventions work, it would be preferable to maintain
+>> consistency.
+>
+> -- 
+> Sincerely yours,
+> Mike.
 
