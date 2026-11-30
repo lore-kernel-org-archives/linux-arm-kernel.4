@@ -2,114 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF54B606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:30:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41187606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B1Cc/1WV;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bAOeRQ31
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TV9NqvDw;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=yt/5mdiE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1yM3ISVL9GDMgvESF1qUH71o7KabbkmOfn3qrqKYrQk=; b=B1Cc/1WVRsF7dO
-	aVwc+k3QKX+ecJuKAntXVcWa92jt1pgbubH9EAV+ADmGO23P4nf+HUYyNP8GmQw8GVhepgC3njH54
-	+0OgPwT2xrJ/ZMTuZcUYKuS2dRcEaOCD54bfP/eah4GlloAyqnkvvix42q1+8lk41fPdMFoAHo8CV
-	Fn1jgPWZF/QvXQGcH5QprDB3/4n/C+KxdxyQsy+dHFoKy6RTPISZd57vRxqG/jhFTyE9IEvYZjJgn
-	99mEU12YuaYSAgx0A/IrB3+FYHwGC8jj//nL7m7zxuMiopKQPhfpfNvrt+MkJI805HL/q9lkk2/gr
-	1tvGMGLGNesmqnv7DrLQ==;
+	List-Owner; bh=qveaagKP6Z3mU79pmlvfps5k/DhQpm0pV+KzHl0T5z4=; b=TV9NqvDwePb/sY
+	LS8LCtfUdewoR/rhOf04zH6D/KJ6O/qZ4UZtEvjx4vPMECg9DiTHtMNd2PMWtJpwfc7LroghoHmrp
+	kXfUvu5TwIaBpZRGD6izFms/RxdCv9Xgd+se2x7HGi03PH/hTgej9bZaUy0SyYsr/ACY4Jj611Iaa
+	GIMcOXVobQi1CozJ/08LUkbyppfd3MTcBoFbial/9J7Lc5A0kpezVrwnjhETjJOIB5X7jHKuQ0BCo
+	FnGRGIMZK2/jtAhPLiulkqL2WEqO40vp/dg50cjAE3zJBa25YiznRpRKwp+HB6ZmlbGPMmHrgomvr
+	8VcM8Ns/WMWA6jeqoKPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXr9w-00000002xNt-3POw;
-	Mon, 30 Nov 2026 02:30:28 +0000
-Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
+	id 1xXqEI-00000002poA-0cDE;
+	Mon, 30 Nov 2026 01:30:54 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXr9r-00000002xKI-3OtI
+	id 1xXqE5-00000002pie-36z1
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:30:26 +0000
-Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1084402a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:30:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005823; x=1796610623; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1yM3ISVL9GDMgvESF1qUH71o7KabbkmOfn3qrqKYrQk=;
-        b=bAOeRQ31BZWuvawClEpIRWFK5IsqgTQT4MUA7oKrhX9lKa/fC8MRPIvUpQKPaN9b7q
-         jEo7khh2G0dbNGMfYAYEkZmpangbx2JCwUNd372N1ado0YL3lN2EMsq4xl1+HiHQeWpZ
-         3KhCdRxtFI/EED2by7nwHdIzIHtzepwQprWIzI0l1ohRpoisJHv/IV/bamOiUklNi194
-         ij6fyX0oLwbYvl69ealRyaJ6Akaoof5hzvusoKK30tpJTCPn+XoP43pLBzP8hRyUtNif
-         9DnJe8MrSrLGo2iYSlw+8MLPWnDbip6FU9E+GQIEcsbj01PTeGIRGavzHSTz1hbhZSZ5
-         PH6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005823; x=1796610623;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1yM3ISVL9GDMgvESF1qUH71o7KabbkmOfn3qrqKYrQk=;
-        b=uXN+gBTFo3Pbg/lv3hQZ4mHFoT2xVN67nHqLZMDxscB4XLwVzsqZZXgyj1Lh/DmbUc
-         qq3S1uTsDlh1h+tZRj8XkHCgJOC8PMM2JcBJtXMtQVk61Gk7/rAYhLJLmZama+M4hU5R
-         yOA97FuyOSa2my76lQ2qATy+ennsTRnB5znJa4I6wj1vB3h/DfcXQSxTqShf9ssy8syd
-         Jh4Qtq1rrs6K0Mjcsvu+c1w1m9LQSAstYhNttOPpHstSBaiCNyVM7kZzjYhGN8UCcKve
-         8sPPQqS/RFqhNAHs/ksOPQi2GCsrc9Fn6rGjdgOhFxU6G4n7dKO3BjH+f5SxmLnYQt4k
-         R51w==
-X-Forwarded-Encrypted: i=1; AL+hErF6OVIGs6OoNBZ757k34eM1E+6AQqHhnfqM6PMlUtnKw23XPVs3+htLF63Dbnzv+xUTsolYTGJhRTeayonjJuFK@lists.infradead.org
-X-Gm-Message-State: APuU4Z8hRMDxoteHdnbYfZUd/a/Go7t79oMDBzYc7857y8OfN07zdMtj
-	t5P6vdZB7EooERem6zGACyzP9U+zxRMQxa/08uOkznlVNj6tYPbkgDV2GBbjxZPgcwQ=
-X-Gm-Gg: AZFdTZfptil1k50O2gCBrQKbDhVvX6md/FQZufau1y2DwL3nP2oxW1mNcvGegyCGmO0
-	yqxUnFvedME2BRTiQDF4bbcmd2VVst5MX+XdycY4bJ1mzcHGgKqyLfmHRwZq5hB46pMFaSb3lYu
-	EgFNlraeK/54j4/qk76R5koMTDj4pryFNUBbw6+cEp9MV4DsQXIsye1qcCvgQ3fhlSb0/capqit
-	sOLcAFRnY82JqSg9qn6/l2oW+T+M9/lgjUoBChL5L4FxZxR6BXU0jeAmf0bVblmfGAw2yBRhyvE
-	HrjWR8u9rF0Wgs9bz0IGTTpWOLIor58akUvDHZO9A3XiE20OdgGg+RkjYf9h8qtZLBOfaj6XDFp
-	m9CQlZ9g1MgH+LwKWudcNaRUTuPKAjIATxSn1Et9/pZpS9OOhBeoTXj6RCmsnybPYg2YHk31hh+
-	FKibBe0L07d5PuhH1Qyho+Ti6f7x6pj2qzzfI/RMvtet3LDK2sJ5DzwfhjEYUzSeQRkYFq+qbJW
-	F8gkZ5ZWRv8pivESnJnjOUDlP62ocbxc8LWkT+8iMjToQn0RGEn/WHrtelz8tybVeBVXc0j4nUo
-	zVFXWCQ4u3HxK+pKBSYCZ8Yylbw+DPpGg7syJiBUtBfBm5yOirx+tPM46Knc4jK6y02J
-X-Received: by 2002:a17:90b:4ad0:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b41c95e7cbmr33004433a91.48.1796005822396;
-        Sun, 29 Nov 2026 18:30:22 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:30:22 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
+	Mon, 30 Nov 2026 01:30:43 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id E857844BB3;
+	Mon, 30 Nov 2026 12:30:32 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796002233;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qveaagKP6Z3mU79pmlvfps5k/DhQpm0pV+KzHl0T5z4=;
+	b=yt/5mdiEqksQildyT4n86GtQE1hmetLiJXUeZwTgBQdGjEMCr7RtivLzOsIvc7jtgnKFpp
+	NREeHu/oRDzcUGibZyQj6WmiF9FZRg7yPqh80llwNUt0Rv7lFVISWP3OtDsZX3s9zYwTdv
+	KHofHXxQ4GNNn4F7Qd2UGj9hnhL6F2uOyvc0wE2eRuQxAy4z4k3hLb0YD09ElMo4NX2C1l
+	SDWKfyVWXIn+b41eFUl98j3SAFoX8OGBBHaJvdCEex7XmKNGyoeAyxO7hOF/RAK5K8wzoN
+	4rOQ3j1J1Vw1gkJ1fbS7jaTHnIT/v5tfcE/auxM9su+xjDwFmMUlgqPqx5a7Xw==
+X-GPT-Reason: legitimate; the message is a technical software patch
+	description related to kernel networking (stmmac) and hardware
+	drivers, which is highly consistent with a personal or professional
+	technical mailbox; the From domain (d-silva.org) matches the sender
+	identity and the content is a specific, non-promotional technical
+	update; no phishing indicators, urgency tactics, or suspicious URLs
+	were identified in the message body.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 02/13] resctrl: Add prepare, commit and abort hooks for control updates
-Date: Mon, 30 Nov 2026 10:29:18 +0800
-Message-Id: <20261130022929.71748-3-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 4/7] net: stmmac: dwmac-sun55i: Invert RGMII RX clock on A733 GMAC210
+Date: Mon, 30 Nov 2026 12:29:59 +1100
+Message-ID: <20261130013002.3513695-5-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130013002.3513695-1-alastair@d-silva.org>
+References: <20261130013002.3513695-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_183023_868923_5ABF9D16 
-X-CRM114-Status: GOOD (  12.82  )
+X-CRM114-CacheID: sfid-20261129_173041_930900_15D20456 
+X-CRM114-Status: GOOD (  14.93  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -129,139 +105,67 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A schemata write may update several controllers, and allocating entries
-while each controller is programmed can leave a partial update if a
-later allocation fails. Add prepare, commit and abort hooks so mapping
-backends can reserve all required entries before programming policies,
-publish mappings after the updates succeed, and discard reservations on
-failure. Identity backends use no-op hooks.
+A733 GMAC210 requires RX clock inversion (SYSCON_ERXIE, BIT(4) in glue
+offset 0x00) for standard RGMII timing. Without ERXIE set, RX requires
+~3.8-4.1 ns of total delay (almost half a 125 MHz clock period) instead
+of standard 2 ns RGMII-ID timing.
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+With ERXIE enabled, RX timing is satisfied without PHY or MAC RX delay
+chains. Downgrade PHY_INTERFACE_MODE_RGMII_ID to
+PHY_INTERFACE_MODE_RGMII_TXID (and RGMII_RXID to RGMII) so the PHY only
+applies TX delay and boards do not need rx-internal-delay-ps overrides.
+
+Assisted-by: LLM
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- arch/x86/kernel/cpu/resctrl/ctrlmondata.c | 14 +++++++++++++
- drivers/resctrl/mpam_resctrl.c            | 14 +++++++++++++
- fs/resctrl/ctrlmondata.c                  | 24 +++++++++++++++++++++--
- include/linux/resctrl.h                   |  7 +++++++
- 4 files changed, 57 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-index 1c2b20f623a37..f6ecbf10ca700 100644
---- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-+++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-@@ -104,6 +104,20 @@ int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
- 	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
- }
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
+index 7a3ce92be821..e311d5fccfbb 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
+@@ -31,7 +31,8 @@
+ #define SYSCON_ETXDC_MASK		GENMASK(12, 10)
+ #define SYSCON_ERXDC_MASK		GENMASK(9, 5)
+ /* EMAC PHY Interface Type */
+-#define SYSCON_EPIT			BIT(2) /* 1: RGMII, 0: MII */
++#define SYSCON_ERXIE		BIT(4) /* 1: invert RX clock */
++#define SYSCON_EPIT		BIT(2) /* 1: RGMII, 0: MII */
+ #define SYSCON_ETCS_MASK		GENMASK(1, 0)
+ #define SYSCON_ETCS_MII		0x0
+ #define SYSCON_ETCS_EXT_GMII	0x1
+@@ -47,6 +48,7 @@ struct sun55i_gmac_data {
+ 	u32 txdly_step_ps;
+ 	u32 rxdly_step_ps;
+ 	u32 offset;
++	bool rx_clk_inv;
+ };
  
-+int resctrl_arch_prepare_ctrl_update(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
-+int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
-+void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
-+{
-+}
-+
- u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 			    u32 closid, enum resctrl_conf_type type)
- {
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 2cb098eaf22a1..9d34b1c214d32 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1548,6 +1548,20 @@ int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id)
- 	return resctrl_arch_update_domains_id(r, physical_ctrl_id);
- }
- 
-+int resctrl_arch_prepare_ctrl_update(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
-+int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
-+void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
-+{
-+}
-+
- void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
- {
- 	struct mpam_resctrl_res *res;
-diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
-index eb3248350254b..4e95f5ded87cb 100644
---- a/fs/resctrl/ctrlmondata.c
-+++ b/fs/resctrl/ctrlmondata.c
-@@ -349,6 +349,12 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
- 			goto out_clear_staged;
- 	}
- 
-+	ret = resctrl_arch_prepare_ctrl_update(rdtgrp->closid);
-+	if (ret) {
-+		rdt_last_cmd_printf("Failed to prepare control update: %d\n", ret);
-+		goto out_clear_staged;
-+	}
-+
- 	list_for_each_entry(s, &resctrl_schema_all, list) {
- 		r = s->res;
- 
-@@ -360,8 +366,17 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
- 			continue;
- 
- 		ret = resctrl_arch_update_domains(r, rdtgrp->closid);
--		if (ret)
--			goto out_clear_staged;
-+		if (ret) {
-+			rdt_last_cmd_printf("Failed to update resource %s: %d\n",
-+					    r->name, ret);
-+			goto out_abort_update;
+ struct sun55i_gmac {
+@@ -163,6 +165,13 @@ static int sun55i_gmac200_setup(struct device *dev,
+ 			reg |= SYSCON_ETCS_EXT_GMII;
+ 		else
+ 			reg |= SYSCON_ETCS_INT_GMII;
++		if (gmac->data->rx_clk_inv) {
++			reg |= SYSCON_ERXIE;
++			if (plat->phy_interface == PHY_INTERFACE_MODE_RGMII_ID)
++				plat->phy_interface = PHY_INTERFACE_MODE_RGMII_TXID;
++			else if (plat->phy_interface == PHY_INTERFACE_MODE_RGMII_RXID)
++				plat->phy_interface = PHY_INTERFACE_MODE_RGMII;
 +		}
-+	}
-+
-+	ret = resctrl_arch_commit_ctrl_update(rdtgrp->closid);
-+	if (ret) {
-+		rdt_last_cmd_printf("Failed to commit control update: %d\n", ret);
-+		goto out_abort_update;
- 	}
+ 		break;
+ 	case PHY_INTERFACE_MODE_RMII:
+ 		reg |= SYSCON_RMII_EN;
+@@ -253,6 +262,7 @@ static const struct sun55i_gmac_data sun60i_a733_gmac210_data = {
+ 	.etxdc_ext_mask = GENMASK(17, 16),
+ 	.txdly_step_ps = 180,
+ 	.rxdly_step_ps = 180,
++	.rx_clk_inv = true,
+ };
  
- 	if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
-@@ -374,6 +389,11 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
- 		ret = rdtgroup_pseudo_lock_create(rdtgrp);
- 	}
- 
-+	goto out_clear_staged;
-+
-+out_abort_update:
-+	resctrl_arch_abort_ctrl_update(rdtgrp->closid);
-+
- out_clear_staged:
- 	rdt_staged_configs_clear();
- out_unlock:
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index a5e3e4b3fd836..db6558a8f47eb 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -417,6 +417,13 @@ int resctrl_arch_update_domains(struct rdt_resource *r, u32 logical_ctrl_id);
- 
- int resctrl_arch_update_io_alloc(struct rdt_resource *r, u32 physical_ctrl_id);
- 
-+/* Failed prepare unwinds its reservations; later failures call abort. */
-+int resctrl_arch_prepare_ctrl_update(u32 logical_ctrl_id);
-+
-+int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id);
-+
-+void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id);
-+
- bool resctrl_enable_mon_event(enum resctrl_event_id eventid, bool any_cpu,
- 			      unsigned int binary_bits, void *arch_priv);
- 
+ static const struct of_device_id sun55i_gmac200_match[] = {
 -- 
-2.39.2 (Apple Git-143)
+2.53.0
 
 
