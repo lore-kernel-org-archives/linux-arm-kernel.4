@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAC6606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4E7606A31C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gPEI+6jw;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=oQqogWm2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xyh95BsS;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T11PLc9D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iAYEwJFY7g7O4F7he0Y/1VajaFwmIP6UPZ4Q7hfbdrU=; b=gPEI+6jwFM4OHbB/hbN4M1yyr0
-	iiMynZ7nocDP8O1+dexx2UgM0NewFMzaUFvm8+eSeETEJT+U5a7roR9u0Q64b3lHWKDVuTgJWE9mT
-	JcXGCImpaxUZZlSU5yizbx0WsDQSh8G/F7rjeCuJeEZ1C3IMI9a4925YlCSqdTrxaunPDmsCA1K5C
-	kG5/mri43CPM3Swmv8KQ5cmiFrCZn6LxqFqQa/RGX0d7UON7p+UQqBW1lDc2xjX/HDZAkS3D1CPpA
-	Zg0rNs/8w0YHm/ph8buDnJ4C4BBjaEw6D76SI2g+W/rfB6qC/+G6doGrx+e78y+jeQ6CCn8LONAsv
-	GFNQlHyg==;
+	bh=X/E7xLLpqYCm5tqHKjYfIhZrwqAU7KnHSEgMt6vRZ50=; b=Xyh95BsSwKs2Iq1/Yixbyx+IPp
+	mxiLVN3TZCa+WCDTBMa0d1SokiSOlxkLUutwYxBhQVYIANGg/J/gwsZz/pKAfHwRDS1/UQgIFsEI6
+	fE90i+ZBCLd7iZC1jdRHUQDPOU8Rm0ilq3p+YaXRWr9pVQyof5VM3fX3legFY0PobEvxtV3qSe81m
+	gqUIwfIdOpXwcRfy2uvk2RPZ9zoLvfUoqrgSIzTrBz3itdtk2r2WXg/Dk9X3r/c8Cz3Zx96SiisO8
+	fc1E9naIMIB9tJUqlK6Rsnechch4AYZaZQ7MGlUIgpngzVhECin5sydB+DCDcFwFjk9+nr10wy85c
+	mCjIBqNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs1U-000000036IE-1iek;
+	id 1xXs1U-000000036I4-1E3e;
 	Mon, 30 Nov 2026 03:25:48 +0000
-Received: from [113.46.200.218] (helo=canpmsgout03.his.huawei.com)
+Received: from [113.46.200.224] (helo=canpmsgout09.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs0y-000000035vK-0Ltr
+	id 1xXs0x-000000035xw-3qCm
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 30 Nov 2026 03:25:19 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=iAYEwJFY7g7O4F7he0Y/1VajaFwmIP6UPZ4Q7hfbdrU=;
-	b=oQqogWm2eI58jDB7EBfA7PyJ8Ss+1GWIMcQeGINPJhXQbvmNC5Da2KRPCxRZtEK08qBqbd8p5
-	LykmK3Jjw3/D5LTZNOkvr+q0oGr2DzkCsxJxZSXFd/XojEPnY5WxATKLdiTawY02MdMN9NKtgVP
-	G14Fmlqomp7YnhVDnKp2dpA=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jd8WB0W0mzpSvC;
-	Mon, 30 Nov 2026 11:23:50 +0800 (CST)
+	bh=X/E7xLLpqYCm5tqHKjYfIhZrwqAU7KnHSEgMt6vRZ50=;
+	b=T11PLc9DoefRbvaRoaPYFAST+eJLJr/MfcOqrGjOTptAm4z/qrYWYBNWfnJJT4Awi4r7uZJF2
+	3LmNgJSS+CbGidU25k1YRyXE/sYOLbiwthAptvj1SklwJN8CHmDzTcJa6cVJ+7rKHCc6O2Nio4c
+	G6/yYIgi5bcxWlYWKHOnmhY=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jd8XB5y1lz1cyNr;
+	Mon, 30 Nov 2026 11:24:42 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id D6FFB4056E;
-	Mon, 30 Nov 2026 11:25:00 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id EB69F4056A;
+	Mon, 30 Nov 2026 11:25:09 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 11:24:59 +0800
+ 2026 11:25:08 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -56,9 +56,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 01/12] fs/resctrl: Do not update bandwidth from a failed counter read
-Date: Mon, 30 Nov 2026 11:24:36 +0800
-Message-ID: <20261130032447.3400694-2-ruanjinjie@huawei.com>
+Subject: [PATCH 10/12] fs/resctrl: Extract the counter assignment mode switch
+Date: Mon, 30 Nov 2026 11:24:45 +0800
+Message-ID: <20261130032447.3400694-11-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130032447.3400694-1-ruanjinjie@huawei.com>
 References: <20261130032447.3400694-1-ruanjinjie@huawei.com>
@@ -69,8 +69,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_192516_309318_63D8E993 
-X-CRM114-Status: GOOD (  15.44  )
+X-CRM114-CacheID: sfid-20261129_192516_681118_00884BA8 
+X-CRM114-Status: GOOD (  17.77  )
 X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,41 +90,129 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Every second, mbm_update_one_event() reads a monitoring group's
-counter and passes the result to mbm_bw_count(). When the read fails,
-rmid_read::err is set but the value stays zero, and mbm_bw_count()
-runs anyway. Subtracting the previous sample from zero wraps to a
-huge bandwidth, and the controller moves the control the wrong way.
+resctrl_mbm_assign_mode_write() switches the counter assignment mode
+inline: the call to the architecture, and the follow-up work of
+resetting the event configuration, the assignment on mkdir, and the
+counter and RMID state, which differs between the modes. The MBA
+software controller needs to switch the mode too, with the same
+follow-up work.
 
-The read fails when the architecture reports the counter as
-unavailable, and, with assignable counters, when the group has no
-counter because the shared pool is exhausted.
+Move the switching into a resctrl_mbm_assign_mode_set() helper, and
+call it from the write path. The helper does nothing when the mode is
+already the requested one. The visibility of the BMEC files is left to
+the caller: the files only exist while resctrl is mounted, and the
+mount switches the mode before the files are created.
 
-Update the bandwidth only after a successful read. A failed read keeps
-the previous bandwidth; the counter keeps accumulating, so the next
-sample spans the failed interval and is larger. The controller steps
-down once and recovers in the next round.
+No functional change.
 
-Fixes: 30442571ec81 ("x86/resctrl: Calculate bandwidth from the previous __mon_event_count() chunks")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: <stable@vger.kernel.org>
 ---
- fs/resctrl/monitor.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/resctrl/internal.h |  2 ++
+ fs/resctrl/monitor.c  | 62 ++++++++++++++++++++++++++-----------------
+ 2 files changed, 40 insertions(+), 24 deletions(-)
 
+diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
+index e62a277dee85..79e2ad4e6ead 100644
+--- a/fs/resctrl/internal.h
++++ b/fs/resctrl/internal.h
+@@ -423,6 +423,8 @@ void *rdt_kn_parent_priv(struct kernfs_node *kn);
+ 
+ int resctrl_mbm_assign_mode_show(struct kernfs_open_file *of, struct seq_file *s, void *v);
+ 
++int resctrl_mbm_assign_mode_set(struct rdt_resource *r, bool enable);
++
+ ssize_t resctrl_mbm_assign_mode_write(struct kernfs_open_file *of, char *buf,
+ 				      size_t nbytes, loff_t off);
+ 
 diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index b9336464cc53..d4dfcab0943c 100644
+index b9896a0df35b..8ca9477ed825 100644
 --- a/fs/resctrl/monitor.c
 +++ b/fs/resctrl/monitor.c
-@@ -787,7 +787,7 @@ static void mbm_update_one_event(struct rdt_resource *r, struct rdt_l3_mon_domai
- 	 * If the software controller is enabled, compute the
- 	 * bandwidth for this event id.
- 	 */
--	if (is_mba_sc(NULL))
-+	if (is_mba_sc(NULL) && !rr.err)
- 		mbm_bw_count(rdtgrp, &rr);
+@@ -1583,11 +1583,47 @@ int resctrl_mbm_assign_mode_show(struct kernfs_open_file *of,
+ 	return 0;
+ }
  
- 	if (rr.arch_mon_ctx)
++int resctrl_mbm_assign_mode_set(struct rdt_resource *r, bool enable)
++{
++	struct rdt_l3_mon_domain *d;
++	int ret;
++
++	if (enable == resctrl_arch_mbm_cntr_assign_enabled(r))
++		return 0;
++
++	ret = resctrl_arch_mbm_cntr_assign_set(r, enable);
++	if (ret)
++		return ret;
++
++	/*
++	 * Initialize the default memory transaction values for
++	 * total and local events.
++	 */
++	if (resctrl_is_mon_event_enabled(QOS_L3_MBM_TOTAL_EVENT_ID))
++		mon_event_all[QOS_L3_MBM_TOTAL_EVENT_ID].evt_cfg = r->mon.mbm_cfg_mask;
++	if (resctrl_is_mon_event_enabled(QOS_L3_MBM_LOCAL_EVENT_ID))
++		mon_event_all[QOS_L3_MBM_LOCAL_EVENT_ID].evt_cfg = r->mon.mbm_cfg_mask &
++								   (READS_TO_LOCAL_MEM |
++								    READS_TO_LOCAL_S_MEM |
++								    NON_TEMP_WRITE_TO_LOCAL_MEM);
++	/* Enable auto assignment when switching to "mbm_event" mode */
++	if (enable)
++		r->mon.mbm_assign_on_mkdir = true;
++	/*
++	 * Reset all the non-achitectural RMID state and assignable counters.
++	 */
++	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
++		mbm_cntr_free_all(r, d);
++		resctrl_reset_rmid_all(r, d);
++	}
++
++	return 0;
++}
++
+ ssize_t resctrl_mbm_assign_mode_write(struct kernfs_open_file *of, char *buf,
+ 				      size_t nbytes, loff_t off)
+ {
+ 	struct rdt_resource *r = rdt_kn_parent_priv(of->kn);
+-	struct rdt_l3_mon_domain *d;
+ 	int ret = 0;
+ 	bool enable;
+ 
+@@ -1628,34 +1664,12 @@ ssize_t resctrl_mbm_assign_mode_write(struct kernfs_open_file *of, char *buf,
+ 			goto out_unlock;
+ 		}
+ 
+-		ret = resctrl_arch_mbm_cntr_assign_set(r, enable);
++		ret = resctrl_mbm_assign_mode_set(r, enable);
+ 		if (ret)
+ 			goto out_unlock;
+ 
+ 		/* Update the visibility of BMEC related files */
+ 		resctrl_bmec_files_show(r, NULL, !enable);
+-
+-		/*
+-		 * Initialize the default memory transaction values for
+-		 * total and local events.
+-		 */
+-		if (resctrl_is_mon_event_enabled(QOS_L3_MBM_TOTAL_EVENT_ID))
+-			mon_event_all[QOS_L3_MBM_TOTAL_EVENT_ID].evt_cfg = r->mon.mbm_cfg_mask;
+-		if (resctrl_is_mon_event_enabled(QOS_L3_MBM_LOCAL_EVENT_ID))
+-			mon_event_all[QOS_L3_MBM_LOCAL_EVENT_ID].evt_cfg = r->mon.mbm_cfg_mask &
+-									   (READS_TO_LOCAL_MEM |
+-									    READS_TO_LOCAL_S_MEM |
+-									    NON_TEMP_WRITE_TO_LOCAL_MEM);
+-		/* Enable auto assignment when switching to "mbm_event" mode */
+-		if (enable)
+-			r->mon.mbm_assign_on_mkdir = true;
+-		/*
+-		 * Reset all the non-achitectural RMID state and assignable counters.
+-		 */
+-		list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
+-			mbm_cntr_free_all(r, d);
+-			resctrl_reset_rmid_all(r, d);
+-		}
+ 	}
+ 
+ out_unlock:
 -- 
 2.34.1
 
