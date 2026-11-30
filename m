@@ -2,100 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FD1606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87174606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WOX73KnO;
-	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=Ms7W3h9B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tAGii7re;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnaaL+mn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=; b=WOX73KnOWJHEid
-	6zE52mgRmd2yLpsrNdSNtjUY3tusrCNrCSEsAwYZvTVwwvVZ12qwxS2HxURibN0EkjB/Hfp+gCA/1
-	JGuRkyXjeYAigVtcAnIZZccwk+Hrxe9260/dTIgLVwNx0A4LT4UKImz02Wo1TCESgo9JH6r8sfxo4
-	nqDW5G1zl5/AbxUyZA6YNtE2NpqUsC11DLHAFsqk2EkA45tYtfzg7jTtBE3FnV7j/Qy+PyszptfZY
-	fTMaxAt7Ct7Xsh/HP58fO5tKFl+HTsWWhymzGvv0lQuQYajQwKMS9tivT01vIedaWdT6Kr+7EOXa6
-	0Qdp511CXkKlTuUaxrYw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uRTQqAQU4FM0gTXf+B34cTDGtvNIvl5h2oE2kxZOxyw=; b=tAGii7reegYOB2O5r5tOAv0+CU
+	h1Rzw10gWot/0eG8o8Gvcd4jf/q4FdHC68zFj2DGOQAWfULfjDYFDLCqZtM0IFPNivBvZl4zEdRA4
+	BokqBmqBn9PEg4sXDO31U6ttZ3n31cpX635XNQp1qbw+M2vYy3IYrD3s8Zw6lmbKKn4DAMdNz1+N9
+	/8VLeY/5/bIn8K463JDvH3cQyvRaolSWsk1lc3c+lwQeCD/aN62z594+DYp/Ed9cVMq3HgH59/h61
+	oNXX2gQSSEef19LZT57ysKm/BO0zxbOMnBuJA1E6W5kVQ8WiNJupeddSVOf0BlAxaxsnu7RAQbGmw
+	lyfh8BTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrxC-0000000355D-0vxy;
-	Mon, 30 Nov 2026 03:21:23 +0000
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+	id 1xXrxs-000000035Dq-2jvv;
+	Mon, 30 Nov 2026 03:22:04 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrx9-00000003546-0Cou
+	id 1xXrxr-000000035Cl-1Ibh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:21:20 +0000
-Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2569942eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 19:21:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796008878; x=1796613678; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
-        b=Ms7W3h9BTkpxjrFhpvOOhT6HjQcttOp0QTmf/w2B+SZVZ7TFFAz+kkE7LPxuI3JXIK
-         QgEQnpz29yaTLJbRxMvaGnzebZjPoBFk/3tLCmMJgqDfZopRM0zA13sv7MSxdYT44+am
-         HtLmtA7xX6SEoyOgCsvY0YhlyLk/LaFkJ4ciBUlmTGZW9FfSa9IyvMcxQT77QIKXhqxK
-         SAbVzbaLCpkXuZVltG4TJD7va6EGh0Ckup6CvC5KI+XaVtJ6accplg4ajBqo4NAtcwV2
-         sLmUvQ8MDGNwi/KO1GPICiNXezRzXxgSIINuiEdu5vIloglh2ugRewjfZKB30WfsHkqd
-         GDtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008878; x=1796613678;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WzwFFkEdMPZvKvgRLOpMEByhGKaQWI/9wMQ8hTBVaiY=;
-        b=L4UBBkZYkxBWc2omAbhkXhUBpqWbWXZGRynvABKp7XoDpv/eYR03LOKN+tq3ZjKfVB
-         /f8ACF2Tuq4WRYckgltYHMRNo0gBPGsfbrwtbdqbZi/mW8rXE0ByWrWuFiC1CwX5JI6u
-         7w/RcsiYLLCfED0dwzHYnEzLcx+5bi68s6YOP3Ik+VUBNZdAeIX6TKsOYbo9CAEI/q+E
-         gAPkiemCRZzkQggViiY/LxHaI40Dj8JH77CmVW4OjSIT4sdoiFsl45wN9zZPE1VfQS5h
-         rkYd2nNiP4k4027lTIGX1FZ7GQGvMgphdzGqNGI9p3iVvGlJKIq5J9FSTk+ZcMjh6aMx
-         rLnw==
-X-Forwarded-Encrypted: i=1; AL+hErELniGhpSlVgxt5wcjfj/E6j7EloxlzzDTx/ekbOLTRRBogW5z+Q8cBy+QVym6991Qp2SRbY3sgLOEqIYQks0lJ@lists.infradead.org
-X-Gm-Message-State: APuU4Z/XRjv+dUCKV94ejbjvHjA4RKUd326qmy3AsIGzgI7bfkIIdG3N
-	pQKLOiXMzurNTAhB15lh0lFQIjDACnJ2vSDLw4Ip+CY2YCK1ogARqnWR2OsBG6dhrhI=
-X-Gm-Gg: AZFdTZcCweWYZ5iLbpQMqUOi0zOva/w1l4oF5SCWEs4dmBa+XD0EFK7ajRkJCRxhwEZ
-	n3JPEAQyXl5IZQ0oF5rnBAU+F/M7lLhPX/frAh/X/xTcyKcpCSXKuYS1Oog8piksFCoYgM3GVK5
-	mEKHEFr7azvPBm4sefd9+02V5di5yMkG0GseMIyl5N5YNULtL2gwVLqTDtI/ooZk+8mP/ZuE1D6
-	zYXNKxYarAxjeMejW8pwEhWyMy4YHqr6ESFCjVQVStnAlh00gofMx4oPwqWiWOlcpQRR/NfdkiN
-	cBB+UJLUjxdsH9BFo0dMYb4srAwGBMolBMUQQQ1tJcMHbj8GpNiCKLUnpW7wt0XSacReCuVDs2v
-	36IQc6L3r2sCfCRpNqinjG7N9LFqCghaNrbBGEmVA8FAxy4t5ruMxVh0E1pgbWmX9+6KeeYZV/P
-	EiTEad03nIMovhE7gZvQnjg9qHTWhTh3uXGaBqzHLSHOGyCfxvu6WFobDC2LPKivB1N+0VQhluL
-	gyDbauaPOKkuNrnr3tAFPsgj4rwkcZgokYLE0uiqt3+VsoqznzIEL1rD6sWU3LDGIHdi+P6XiqF
-	Fx9sK5XGSgdOwASdHazprZT8cw==
-X-Received: by 2002:a05:693c:8604:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-386b3e6e883mr19027260eec.26.1796008878101;
-        Sun, 29 Nov 2026 19:21:18 -0800 (PST)
-Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm79385114eec.1.2026.11.29.19.21.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:21:17 -0800 (PST)
-From: Raymond Berger <ray.berger@archive.org>
-To: dev@deq.rocks
-Cc: Sven Peter <sven@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] Bluetooth: hci_bcm4377: probe again after a resume through firmware
-Date: Sun, 29 Nov 2026 19:20:58 -0800
-Message-ID: <20261130032058.26628-1-ray.berger@archive.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-3-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-3-dev@deq.rocks>
+	Mon, 30 Nov 2026 03:22:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B7F14449A7
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 03:22:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DA371F008A0
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 03:22:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796008922;
+	bh=uRTQqAQU4FM0gTXf+B34cTDGtvNIvl5h2oE2kxZOxyw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=XnaaL+mnb0oANdhvm0nytVcl9b6+eDtZ5vgEbXA1cVLfyqoZwg49A8N65nd7VUDB/
+	 2A7Yjn2zcD1yGRSRZbwrdS0sHYqWwjzaZayTHwCfHRXKS7benIj2gIyclsX7xeftEy
+	 oamxf7wccsPRDolwtXxfSnoZmcSNmkNcFQWxO3PUujXE3es+x/CAkk9iG1ckjrWjvJ
+	 5dLcnezo9LHwuDnNaVJq79Lcdz+bLbZg0FIMASt9Osp/QT2MqT7d87BbVVUmF0+9Mo
+	 11CIpMuvW7I0ShQe+0IGnVFHcEDOCnuG95s2hzUi1WUmq2y0J6YDjWKlL9krNEFEpL
+	 abplwXZaMldOw==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ada7d53082so111307751fa.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 19:22:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFNTQiNpJmTvNITs5KcNQOkFoWHqv01jndHM6cwItFfKA61d2UA1KA3vaPdQjvsXySPEtmXxyOoLlZTtW95uI94@lists.infradead.org
+X-Gm-Message-State: APuU4Z8HNgDKRVgJy9Fb/CLq1MIjQhtf189tWeXJMovCmheofy79yaB5
+	NNSlYTWpV7e5nmkYsVu0eze7WQLEpGdkS1xY6nsXBqoY7c5IT7ZQmk4Mr/g3vgIcZsGlkv+R0E7
+	NzmUw1SO4ERsTOflZx3pIO/Ff+oR0ycQ=
+X-Received: by 2002:a2e:a590:0:b0:3ac:43b3:d926 with SMTP id
+ 38308e7fff4ca-3ae7facf693mr82192171fa.8.1796008920725; Sun, 29 Nov 2026
+ 19:22:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_192119_092722_7577FD7B 
-X-CRM114-Status: GOOD (  11.61  )
-X-Spam-Score: -2.1 (--)
+References: <20261130020253.3574516-1-alastair@d-silva.org>
+In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Mon, 30 Nov 2026 11:21:48 +0800
+X-Gmail-Original-Message-ID: <CAGb2v65DktjDoB8=nJCvRE-JaZRgVubU0DU=Erp7Te46OQ_wcQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ptf6CnI7qw2T-aC3vsZ1sA_SGDK5Bc8ylFj2uvdyXCCVvL22XZctBp-xs
+Message-ID: <CAGb2v65DktjDoB8=nJCvRE-JaZRgVubU0DU=Erp7Te46OQ_wcQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] crypto: sun55i-ce: Add Allwinner A733 CE v5 TRNG support
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
+	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-crypto@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,49 +82,106 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Tested on a MacBookAir9,1 on 7.2.15, with your "wifi: brcmfmac: reload
-the firmware after a missing D3 ACK" (as carried in linux-t2-patches
-PR 80 [1]) for Wi-Fi, not your brcmfmac S3 series. Bluetooth came back
-after S3: 4 of 4 resumes on AC, 8 of 8 on battery (45 s to 15 min) and
-3 of 3 with audio streaming, plus the 8 short ones in my 3/3 reply.
-Most of these runs had 3/3 applied too; 3 of the battery resumes had
-only 1/3 and 2/3. One other resume failed, but not because of this
-patch; see below.
+On Mon, Nov 30, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
+.org> wrote:
+>
+> This series adds True Random Number Generator (TRNG) support for the
+> Allwinner Crypto Engine v5 on A523 and A733 SoCs. It also enables the
+> device on all supported A733 boards.
+>
+> This series is rebased on linux-next (next-20261125) and builds on the
+> following unmerged prerequisite series:
+> - [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+>   https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+> - [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the fir=
+st one that has IRQs
+>   https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
+> - [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
+>   https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+> - [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
+>   https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@b=
+aylibre.com
+> - [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+>   https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa=
+@gmail.com
+> - [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 suppo=
+rt
+>   https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+> - [PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro suppor=
+t
+>   https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+>
+> Tested on Xunlong OrangePi 4 Pro (/dev/hwrng).
+>
+> Changes in v2:
+> - Move the driver from drivers/char/hw_random/ to
+>   drivers/crypto/allwinner/sun55i-ce/ (Andre Przywara).
+> - Rebase onto next-20261125 + A733 SoC DTSI v6 (&hosc, 4-cell GIC
+>   interrupts) and OrangePi 4 Pro v2.
+> - Enable Crypto Engine on Radxa Cubie A7A, Cubie A7S, and Cubie A7Z in
+>   addition to OrangePi 4 Pro.
+> - Add base-commit and prerequisite-patch-id footer and lore URLs.
+> - Link to v1: https://lore.kernel.org/r/20261125210532.695823-1-alastair@=
+d-silva.org
+>
+> Alastair D'Silva (4):
+>   dt-bindings: crypto: Add Allwinner A523/A733 Crypto Engine
+>   crypto: sun55i-ce - Add Allwinner CE v5 TRNG driver
+>   arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
+>   arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
+>
+>  .../crypto/allwinner,sun55i-a523-crypto.yaml  |  68 ++++
 
-One observation: the re-probe's function reset lands at nearly the
-same moment as brcmfmac's firmware reload on the Wi-Fi function. In 59
-of 65 logged resumes the two were within 50 ms (mostly with PR 87's
-re-probe; with this patch, 8 of 8 at 13-27 ms). Once, with PR 87, the
-Wi-Fi firmware crashed 2 s after the overlapping reset ("Firmware has
-halted or crashed") and Wi-Fi stayed down until reboot. I now unbind
-Bluetooth before suspend and bind it again once Wi-Fi is back, from
-userspace, so the re-probe path isn't used; that has given 0 failures
-in over 140 resumes. I can't prove the overlap caused the firmware
-crash, but it may matter for the brcmfmac series too.
+This binding does not exist in linux-next. You are missing at least one
+dependency.
 
-The failed resume, with all three of your patches, was the only one I
-started with a bare "rtcwake -m mem" instead of systemctl suspend.
-While suspending, before entering S3, the root port logged a DPC
-containment event (status 0x1f01) and both functions "AER: can't
-recover". On resume brcmfmac's reload read 0xffffffff and failed
-(-19), then the re-probe failed reading the OTP (-2). The machine hung
-on the next suspend. I've seen the same DPC/AER pair once before
-(August, 7.1.8, in-tree drivers), so I don't think the re-probe caused
-it.
-
-[1] https://github.com/t2linux/linux-t2-patches/pull/80
-
-Tested-by: Raymond Berger <ray.berger@archive.org>
-
-I used Claude Opus 5.5 to help run these tests and go through the
-logs.
+>  MAINTAINERS                                   |   7 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |   4 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |   4 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |   4 +
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |   4 +
+>  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  12 +
+>  drivers/crypto/allwinner/Kconfig              |  13 +
+>  drivers/crypto/allwinner/Makefile             |   1 +
+>  drivers/crypto/allwinner/sun55i-ce/Makefile   |   2 +
+>  .../allwinner/sun55i-ce/sun55i-ce-trng.c      | 377 ++++++++++++++++++
+>  11 files changed, 496 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/crypto/allwinner,su=
+n55i-a523-crypto.yaml
+>  create mode 100644 drivers/crypto/allwinner/sun55i-ce/Makefile
+>  create mode 100644 drivers/crypto/allwinner/sun55i-ce/sun55i-ce-trng.c
+>
+> base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+> prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+> prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
+> prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+> prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+> prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
+> prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+> prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+> prerequisite-patch-id: 079d60101e1b9e5425458060314bde3e9cc2fe4c
+> prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+> prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+> prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+> prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+> prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+> prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+> prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+> prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+> prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+> prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+> --
+> 2.53.0
+>
 
