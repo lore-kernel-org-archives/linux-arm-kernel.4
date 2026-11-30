@@ -2,75 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283A7606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:54:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84C6606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzVPYqQl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4PAa/MK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O1HfcQNx;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tOf5180h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4UOcZpkIrbsEZeEF6n4giL74i+KCTe/GgTo7PWMq74A=; b=WzVPYqQlgrD1GP
-	iJqeoe1XuLkSTG10N87bG1GDW6XQBDk1GWfj3DajFn46VKNnBHhHEzTEuVG812QFyrz/sfYbuLz6r
-	rR7Uki2t/5ixIO/fiGZ3pV2tQaWJZNGc/OHONcLMnbEg4CZLlRFlcuC0jocxI3eccjOa4+L87yhWz
-	rqwKeYNtyGG25fv09m0Ez90imXMWkKAoGLGdctwuPCSc22p+rLxBmL4QdZl0aRaZwm9PuXkN1S5Rl
-	R6yKD7wOse0r1DLh8jTgQwnivQ3YerZAkmwJApKX7lXjMyZPfqvR+mmgj2tLuiMz5jQbAT2AV6qQu
-	sOW0G9YTXOda3lccv7Ww==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GyI6kQu3pUA+pusKIS4Gp050bqMYmIbg4jjZ+HQyjzM=; b=O1HfcQNxMlwJmiPNKkcsA85c41
+	iYtAo1QwFWnKenklRkHN3wviAoSu1PVMP82vbholcBCMJ0/NJaBrztXP3lbDqi7qX3eKxKzYBpmKj
+	NZrWHtIqaSHD4Srh1QWvxbMiFLEXUcJ65X47O9e7ITlnwlAZA0ogeKJivJ3k6fvrk5dkWNaj+xUwm
+	s573dZyae+jC+6zQyhqS/IG7TyHqxW1IaY0wYlS3UENc7T/WnkaZPGThTB+9P+i5qxV7rKgXa2mZz
+	7zoIj3Dxa0j0OXYHUClM5L6JJyBfULgksIKbN1+55QLElN8B+44AOnGRCOLfIgK2XQaIYnj1xgxk+
+	d6uOUl+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5A5-00000005SYl-0fqX;
-	Mon, 30 Nov 2026 17:27:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5A2-00000005SXI-1QkE;
-	Mon, 30 Nov 2026 17:27:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 150784131B;
-	Mon, 30 Nov 2026 17:27:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2FC1F000C1;
-	Mon, 30 Nov 2026 17:27:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059650;
-	bh=4UOcZpkIrbsEZeEF6n4giL74i+KCTe/GgTo7PWMq74A=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=c4PAa/MKmb/zVIecyjiONU2BAkyE51o1bFOF4+mpzO4uN3zF2uMT0GqRruHGtn4SZ
-	 n2FmcTWKcHwaDLoLXfVKc3wbD6iom/rqN2808rPDquQZsh37kzNRkdI4G2wAtvBx1Z
-	 X67DLVehXVf0IgacLRuP3MS8C45eIwf5WJxNXLNiGpjT4ceShv4Ol5rmSoF8vNRpXz
-	 X6iBcUWnMiG5dxyoZ/eOA92jTa8Q8jGSZ7UytbZ1/XJ0Cu4mX778piDVoAtoAvHOxy
-	 JwCkLpI8BeRmG5ABdge9hEdv0wAUvmhlm/Kag+xjt8HNMUo8Tufmu4UoRo/zz9wiBT
-	 04Yq9lYRTdWUA==
+	id 1xY5b0-00000005XCm-1OxD;
+	Mon, 30 Nov 2026 17:55:22 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY5ax-00000005XCE-43tA
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 17:55:21 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 343061595;
+	Mon, 30 Nov 2026 09:55:16 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8189B3F86F;
+	Mon, 30 Nov 2026 09:55:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796061319; bh=jc070KZzgqB7M8uDGpOgx6p0NErieIzR0d5gI6vPiTo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=tOf5180hK7YmqbrzO1wEgkP5BzguQr+vipbN5vw+BJA4LuGoMa+79HXIimmtBVKs7
+	 q/Eeudc8zT9qYUqI61ojBtYyVGuoLJ23o2OneOGLrXotZT2aXn/MBSa+ch0iyyqHcc
+	 rzNeWn84lGCwr0PmMQjCXNsFfOMPHi1DcVjHLeXY=
+Date: Mon, 30 Nov 2026 17:55:15 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Amir Ayupov <aaupov@fb.com>
+Cc: James Clark <james.clark@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Daniel Pereira <danielmaraboo@gmail.com>,
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 4/4] coresight: Add pmu_pulse/extout_pulse
+Message-ID: <20261130175515.GO861809@e132581.arm.com>
+References: <cover.1795196854.git.aaupov@fb.com>
+ <d15e5919ff7c24a6454befcc6ccd2e1928530528.1795196854.git.aaupov@fb.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] clk: bcm2835: aux: Fix potential use-after-free on
- unbind
-From: Brian Masney <masneyb@kernel.org>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
- florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, 
- mturquette@baylibre.com, eric@anholt.net, swarren@wwwdotorg.org, 
- bcm-kernel-feedback-list@broadcom.com, linux-clk@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261128-f81b700d6c-u05-1@mail.sdu.edu.cn>
-References: <20261128-f81b700d6c-u05-0@mail.sdu.edu.cn>
- <20261128-f81b700d6c-u05-1@mail.sdu.edu.cn>
-Date: Mon, 30 Nov 2026 12:27:24 -0500
-Message-Id: <179605964441.299249.16951058560089097644.b4-review@b4>
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1286; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=hkUUwAqX1ntROxYdOTIcpNQyDH0ti/SH1Ac2vyNyPRI=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5N/7VO97hMXnLJceC+6HZ/O9tZPJm1t0XnbWzc6O4w
- uxNSv4CHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAExk8nNGhomKx81vZ/e3XRB7
- r3Na6cnSRbZZPEcTb7B4p1feuqWwRJ6RobXbYze70uSPfRUuR9k5O0z37F/XP/mO7PZc5iVnbpo
- 4cgMA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d15e5919ff7c24a6454befcc6ccd2e1928530528.1795196854.git.aaupov@fb.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_095520_044234_A3F3E581 
+X-CRM114-Status: GOOD (  14.25  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,44 +81,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Guangshuo,
+On Fri, Nov 20, 2026 at 10:54:34AM -0800, Amir Ayupov wrote:
 
-> The OF clock provider remains registered when the driver is unbound,
-> although its onecell data is released by devres. A later clock lookup
-> can access that freed data.
-> 
-> Manage the provider so it is removed before its data is released.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 5e63dcc74b30 ("clk: bcm2835: Add a driver for the auxiliary peripheral clock gates.")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/clk/bcm/clk-bcm2835-aux.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/bcm/clk-bcm2835-aux.c b/drivers/clk/bcm/clk-bcm2835-aux.c
-> index 0fafa5cba442..8cba5cbff1d2 100644
-> --- a/drivers/clk/bcm/clk-bcm2835-aux.c
-> +++ b/drivers/clk/bcm/clk-bcm2835-aux.c
-> @@ -48,8 +48,7 @@ static int bcm2835_aux_clk_probe(struct platform_device *pdev)
->  	onecell->hws[BCM2835_AUX_CLOCK_SPI2] =
->  		clk_hw_register_gate(dev, "aux_spi2", parent, 0, gate, 2, 0, NULL);
+[...]
 
-This just happens to be another spot that's not freed. Either, convert
-this (plus the other callers) to use the devm_ variant, or set
-'suppress_bind_attrs = true' since this is a builtin_platform_driver.
+> --- a/Documentation/trace/coresight/coresight-perf.rst
+> +++ b/Documentation/trace/coresight/coresight-perf.rst
+> @@ -109,6 +109,21 @@ Example for triggering AUX pause and resume with PMU event::
+>          -e cycles/aux-action=pause,period=10000000/ \
+>          -e cycles/aux-action=resume,period=1050000/ -- sleep 1
+>  
+> +Using external-output pulses
+> +----------------------------
+> +
+> +The ``pmu_pulse`` configuration drives fixed external output 1. Separately
+> +select the matching PMU event, ``trcextout1``, to count it. The hardware must
+> +support and connect this output to that PMU; this is not checked automatically.
+> +
+> +Perf skips CPUs whose trace units do not support this configuration and fails
+> +setup if none remain. Use the PMU instance that counts output 1 on your system::
+> +
+> +  perf record -a -e '{cs_etm/pmu_pulse,aux-action=start-paused/u,cycles/aux-action=resume,period=10000000/u,armv8_pmuv3_0/trcextout1,aux-action=pause,period=5000/u}' -- sleep 1
 
-Brian
+For the record, this series drops the PMU feature check. Since TRCEXTOUT
+support is already in mainline, the ETM driver is only responsible for
+enabling ETM pulses, while the PMU driver handles the corresponding
+events.
 
--- 
-Brian Masney <masneyb@kernel.org>
+If PMU feature is missing, I'd use a separate patch for the PMU driver.
+
+For this patch:
+
+Reviewed-by: Leo Yan <leo.yan@arm.com>
 
