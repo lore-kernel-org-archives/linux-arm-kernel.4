@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B92606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:32:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D06606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:32:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e/R1wG8p;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VKZhYBn1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vwGZyEPY;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ckcBSDIo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=whUe+kRtXcw3UyW09j6hAmhzNuGySDCyKtuGaWZfK8g=; b=e/R1wG8pZJ5PY1
-	IKMmqP9cMmJ9vwkucYlSre/A3BPHjntvAG6VQkCdtzbkm2evxTUaYKQiE4Vi8Gn264+O8+Nv6UW7f
-	6L39LwU+e+P3gQvAJ0h0d6hza/IXspi4pHYJEE2yBrn6eAl8ZQ9IdPWpL890FXFDaV/gcZXlKRDwZ
-	8Srpj59ZukKqwXODO4T1oFXDRmYzPNcQ+Ac5qazV6vaC73WHnvQSjwd8IETTuvR03x0+B4/bQMdc4
-	xvhU0X1UsxcF1T/26Ew/5Lz9Sv6qpb8vr3By9mL1IjDSJsY7pLGR8WkTyhgRClY2qQjtX3F2yvtsZ
-	gJaycrA+tFNiuqZhuzTw==;
+	List-Owner; bh=qAUnvwZRxtAyEK4NN87ElvyzFJ6HNvA3K8mjov1Nnys=; b=vwGZyEPYH5gMmh
+	09JRPXIKyhMowxkJRO/pLBq13k8zcavgQZaDCrhMJ1YgMOFj02CBr4vwdeVZ6REzNvaK4Jcke+jWC
+	OJ4yVFxDXG6tt9K4h/C9fTRSq0X3saKBCi6T+VkUWb6NUNEs9qJlzpnRsnwUbXFMPe22mWAm5XZAg
+	v6yZZgBTIjy8qWLjSVzm3xlVCS9tv4KxiSspUjKX81qArIPlbFAuq1ojTszHL0exX8S4K5VwzgkwM
+	Nw1ye3HPrAKAttX0oaFvvvnTx/PhAM6jcCsTtf3Woqgxv8IfD0fVkldm2Oi0lB0nXYZckbQeXr08k
+	p8bu+QgCVVh4f+R18JVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrBk-00000002zB6-2IDY;
+	id 1xXrBl-00000002zCX-1dxv;
 	Mon, 30 Nov 2026 02:32:21 +0000
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrB1-00000002yRI-3n3E
+	id 1xXrBA-00000002ybG-1eZu
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:31:37 +0000
-Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso4018453a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:31:35 -0800 (PST)
+	Mon, 30 Nov 2026 02:31:48 +0000
+Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1365964a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:31:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005895; x=1796610695; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1796005903; x=1796610703; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=whUe+kRtXcw3UyW09j6hAmhzNuGySDCyKtuGaWZfK8g=;
-        b=VKZhYBn1o9FG7DZh2fIgZfzgtDmAw8pQmUVFGTzSfQHlHxMIR3o0yIqJQekcvoZ6/E
-         dSDDNfr520Y0VcjV/dwF/arxmdjuYaJiMlbvVtRKp2jd1tyqrDAs4UpnX96+s5ffHzE4
-         ww+ACcbVGLLcAq4LJNBOYSFSl7CW3Zu9KakqmabCUoR1/IAmcKYnBWQBHI2dY0Roe8+R
-         cjuHs0jmh7c/3i/GzT+00i22fN6cmtckNSoWkbPBQqey4VTjVBPUEZ+JbZHh0VVFMcfT
-         TF9/VnfIig870h7iJJh4SijY/SGqn1D6SSs0pp/oy+CrPjVOJUMu2YKcHUi/D+9ENcST
-         kdJg==
+        bh=qAUnvwZRxtAyEK4NN87ElvyzFJ6HNvA3K8mjov1Nnys=;
+        b=ckcBSDIofaqxvYcWmPhWy23qKnISwvBalsVPe6TtqASdqnBjPevkK7JEO7qPwE4ckL
+         fTdQ3v2t3R7zXtvJCdNnUi6cz/6neeaNdn56NLd5ylV3h5rlqpEP7jeeO0Ma39qSkP6J
+         Z00QNUmuQQbQyETMvRBDpvlk1/QFcEhOfXQY6VJUQYotjtFLBj86dl/O3VG5NLwCatch
+         QMo5lP6IeUq0KKxScwuTj2JgvUpo2HKMCwSro7lNs5HJJ53tZigZPCoXn2idZxvYf3C8
+         C1bS7G7hR3l4Eopik6ESdGQQMNOIGZS7yuMOAqNA9T45F7YmTPcGfllhzS6u7UboVFFy
+         bF2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005895; x=1796610695;
+        d=1e100.net; s=20260707; t=1796005903; x=1796610703;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=whUe+kRtXcw3UyW09j6hAmhzNuGySDCyKtuGaWZfK8g=;
-        b=DvNJKaZDa1ZqkVWhUo7iOJyMP4l1alOiZ7TzTzxObjQRL8RfAjpv3TSBjm7mbAp2ze
-         LDGE05SxaFWhmzmCMJjzSYmCArTgRHKCYLECF5jpALcop9eqPO3zVaKoPBIYvaLEpjzi
-         OPSZq2Rn53a9jcX/jiuxtAQJXvafQ/bQJD+MEGoUPDZB462P8aYRKkf0Gr3Ypc0/Vg+u
-         dSJ6VZg+JFDG5XzfKSscf2bFqAj6O5v4m80rGE7c2K6ZsdEZ+nKsrpgn0KDXKwPKlPIj
-         Odd+JfyRjDzPsbJS5e1E13Tjfg7GKjn09tCa4G+6h4L0iJ8x1WHjBboANvzSFSuykcGM
-         1M/w==
-X-Forwarded-Encrypted: i=1; AL+hErFSZnTmkDtzCSNEtvWYZmdmCsKSzkbEIOoV2tzHvLE35kKA2uI9YTSZF8Z0i/7ijOuVFCXBPxKXFnK0q2pJ3KA/@lists.infradead.org
-X-Gm-Message-State: APuU4Z/nzfzNVxvQ5hJGgWVUBktTcVTWq19Asqoy9n2xGlhCSZJ1ldj7
-	AUC8udszIxFxS3vnB54j9PAiaTzEKWOyGPNgRRPooyLGeiduemkGTCFMfzb7SwcvzVs=
-X-Gm-Gg: AZFdTZec+i7JsSUYWYaEfY5jYJyi1lpC3arSyIf+Bq00bv/UxTLtsaBciBh8BrclsCz
-	0s1vtsXmaue1maM6g22GsEAw6wYOROPczL7og+rz86uXkn6VagHvz+589qAESlJ3IC41SP5KosY
-	elZZSATxl+5R06z2H+N8gwrqdPZ6oHLuf8H6rLrE4S8a0Jb7DIwxK8wClNxoNhTzQ8oeWPEQHbK
-	Gn7JW2FmFAPVYLz6Ze3lg82+TJZgf0LvN3x7oC8HqFC1OhFHOaM5FJ7uW/z7XizuDck1DfZLiOK
-	5tJEMYsz23Dd760OxR2YSnG6P5mPUOTKStFhmZ2HUgsoIbNZ/k4Gf0QAz8kDb/xiu9igvZJislu
-	OLy7uHZzdiQ3xn3EYf7ZfDdGDCja2EM1ZMSGYCQv5bbVy3j5AaAqeC7Iapj3Wcl48/flLz5V5hK
-	Ubn9w4W61lruKoIMQuIkG+ppApBnWz/z47JAQ8CN/+HDb5zASps/ii3oFi2MzlBqfPrMzbrHFm3
-	ZyHglcSlvEbz6Ze9vEDUEFSay/m5Exf4pmvk2OTzQeUf+lCqAEC93X6mIkYOWdPDtEt5krSB+Lp
-	eUlCi8yFs5enLaK0WlHb+8/WJ9C+0y4F7n9PfFJovmBEiuD7mZjzBfOWujjlnfoFh7uu
-X-Received: by 2002:a17:90b:4a48:b0:3ad:eb15:aed9 with SMTP id 98e67ed59e1d1-3b41c7ac064mr28814197a91.9.1796005894637;
-        Sun, 29 Nov 2026 18:31:34 -0800 (PST)
+        bh=qAUnvwZRxtAyEK4NN87ElvyzFJ6HNvA3K8mjov1Nnys=;
+        b=fbQrJxZ6e3DB+yyJypaoKQDGazC1CY+5NPwusRmT2F1B3+TmlO90Uh8YkcnWUvv0P+
+         +vE1gfk7y/4HVlQlPGYG7bw8oYMVA3O0STGFXpeP/E6xvNg4hDnxF3XORaX2Obj0LRz8
+         C5drj3gzuJm27U/Plk0QG/7DAAwhBdusgLECG2AwppS87jkM9SdPNDq3WDfYIGbQV4oX
+         EB9T3hTnip66DILekZjNfsnIU3XAZG4X6m2m3415NtpekEVgC4ZTwZW/klROQSei4OZj
+         yVnYe876JT8/GVKPq30c5T1oCIXGqnfHJ7TeeBUpQuXNbjH5yZNGuawjwegf0SVhVsZ+
+         2E9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGgRNahdSEEZkgofk0gWBc4FjmaSRatG0YtHx4dR80h1LQg+UWUYfHi4yyuhbSFt6oGXUBMC/b3h22wM78W70VJ@lists.infradead.org
+X-Gm-Message-State: APuU4Z+WliBw+Ul11yqGRwetRYvhWr9T0xnh6fn8LoBo8OwiE4zr8qMp
+	B0+QxPI0FILPZ0xMBvy3dbfsYIupCUVOV6w4Ah/If/Rze4lh9QQnl2Fh7nk8egtq0rI=
+X-Gm-Gg: AZFdTZdtQaVCSwIk21/RUA4CtfgpJVB9wRIPddstiFI7H2fllpkTfFmriwZtqLy2Jmo
+	4Bq8V4pZCV13VfzhQdx7ukNCDfnVTl1F0L5hYcBNwa2T91j9y0tGaGePIFbG2SnouXVQNsd0bEb
+	i3R3LfTJctFzrfxOXlwoSu6kU6fIJlfTiSx6SAmZTvGoImprE9UUCZp1YHoIyUf4tsOASZu8wCR
+	Xvi1POZAM9F2y4j9fNgzieKaRqP3iPTcYpfP9eOWApxAq3GIjkwpAzGUQrf9ynZTMvJa6hS2MPU
+	bo2JKYd6ybquyBde4wbRfhhjEsWh9jJOivwZtmM/Hjaok2xL6BWMYxXvOStYf8OdWWwQYD9RFfM
+	iDel97gsmf0Vnfw9iEZjp5i8BDtsE86q7pyc3ocfm9yAMv8sT4tiWuYrrpFXEcV24BCicJqf0rB
+	dap85bKfdm/A8qdELdcwPmBdD6ABUIf4GvcW3WZIreZ52upGvIAaNJVWAyhV5C6L6XFxhY6mbsA
+	+HDDVK8oZMfqFEr5GZO4Pp9ee1PwWAeTo8BoFFCenPgKTixakDZ/heiSzHS1CuWGipgmnleovAS
+	bIQagJ+PrjKtgDRDPcAFd0n5mJ+T3jaraqXerxh8fT6rbjUICjDPr4EEnxbNF5RGFtFL
+X-Received: by 2002:a17:90b:2807:b0:3b5:7d1d:8829 with SMTP id 98e67ed59e1d1-3b57d1d8ebamr2155575a91.52.1796005903333;
+        Sun, 29 Nov 2026 18:31:43 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.35
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:33 -0800 (PST)
+        Sun, 29 Nov 2026 18:31:42 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -98,9 +98,9 @@ To: tony.luck@intel.com,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
 Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 10/13] arm_mpam: Map CDP data and code defaults separately
-Date: Mon, 30 Nov 2026 10:29:26 +0800
-Message-Id: <20261130022929.71748-11-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 11/13] arm_mpam: Add kunit tests for PARTID narrowing
+Date: Mon, 30 Nov 2026 10:29:27 +0800
+Message-Id: <20261130022929.71748-12-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
@@ -108,8 +108,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_183135_968890_9EE61F67 
-X-CRM114-Status: GOOD (  21.68  )
+X-CRM114-CacheID: sfid-20261129_183144_502131_405BBAD3 
+X-CRM114-Status: GOOD (  15.39  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -129,305 +129,928 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PARTID mapping initially sends all unconfigured request PARTIDs to a
-single root entry, but CDP requires separate default policies for data
-and code. Allocate a code-root entry and map unconfigured even and odd
-request PARTIDs to the data and code roots. Before disabling CDP or
-rolling back a failed enable, restore all default mappings to the data
-root before releasing the code-root entry; retain it if restoration
-fails because hardware may still select it.
+PARTID narrowing shares allocation state across RIS and may update
+several MSCs before a control change completes. Add KUnit coverage for
+component mode selection, request and internal PARTID limits, per-MSC
+allocation and mapping, CDP defaults, and failure paths that must keep
+entries reserved until hardware mappings can be restored.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  | 179 +++++++++++++++++++++++++++++---
- drivers/resctrl/mpam_internal.h |   1 +
- drivers/resctrl/mpam_resctrl.c  |  16 +--
- 3 files changed, 175 insertions(+), 21 deletions(-)
+ drivers/resctrl/mpam_devices.c      |   4 +
+ drivers/resctrl/mpam_resctrl.c      |   9 +
+ drivers/resctrl/test_mpam_devices.c | 619 +++++++++++++++++++++++++++-
+ drivers/resctrl/test_mpam_resctrl.c | 172 ++++++++
+ 4 files changed, 801 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 4925b61be162c..f67bcda8209c9 100644
+index f67bcda8209c9..665ac4f8fc546 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -155,9 +155,15 @@ static bool partid_max_init, partid_max_published;
- static DEFINE_SPINLOCK(partid_max_lock);
- static DEFINE_MUTEX(partid_map_lock);
- static bool partid_narrowing_enabled;
-+static unsigned int default_partid_count = 1;
- static bool partid_mapping_failed;
- static void mpam_fail_partid_mapping(void);
+@@ -5,6 +5,7 @@
  
-+static u16 mpam_default_partid(u16 partid, bool cdp)
-+{
-+	return cdp ? partid & 1 : 0;
-+}
-+
- /*
-  * mpam is enabled once all devices have been probed from CPU online callbacks,
-  * scheduled via this work_struct. If access to an MSC depends on a CPU that
-@@ -2280,10 +2286,12 @@ static void mpam_reprogram_msc(struct mpam_msc *msc)
+ #include <linux/acpi.h>
+ #include <linux/atomic.h>
++#include <kunit/static_stub.h>
+ #include <linux/arm_mpam.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitmap.h>
+@@ -2201,6 +2202,7 @@ static int mpam_get_msc_preferred_cpu(struct mpam_msc *msc)
  
- 	if (msc->partid_to_intpartid) {
- 		for (u32 partid = 0; partid <= mpam_partid_max; partid++) {
-+			bool cdp = READ_ONCE(default_partid_count) == 2;
-+			u16 root = mpam_default_partid(partid, cdp);
- 			struct mpam_partid_map_arg map_arg = {
- 				.msc = msc,
- 				.partid = partid,
--				.intpartid = msc->partid_to_intpartid[0],
-+				.intpartid = msc->partid_to_intpartid[root],
- 			};
+ static int mpam_touch_msc(struct mpam_msc *msc, int (*fn)(void *a), void *arg)
+ {
++	KUNIT_STATIC_STUB_REDIRECT(mpam_touch_msc, msc, fn, arg);
+ 	if (msc->iface != MPAM_IFACE_MMIO)
+ 		return fn(arg);
  
- 			if (test_bit(partid, msc->partid_has_entry))
-@@ -2978,18 +2986,6 @@ bool mpam_has_partid_narrowing(void)
+@@ -2983,6 +2985,7 @@ bool mpam_component_uses_partid_narrowing(struct mpam_component *comp)
+ 
+ bool mpam_has_partid_narrowing(void)
+ {
++	KUNIT_STATIC_STUB_REDIRECT(mpam_has_partid_narrowing);
  	return partid_narrowing_enabled;
  }
  
--bool mpam_partid_mapping_failed(void)
--{
--	return READ_ONCE(partid_mapping_failed);
--}
--
--static void mpam_fail_partid_mapping(void)
--{
--	WRITE_ONCE(partid_mapping_failed, true);
--	mpam_disable_reason = "Failed to restore MPAM controller state.";
--	schedule_work(&mpam_broken_work);
--}
--
- static bool __mpam_component_has_partid_entries(struct mpam_component *comp,
- 						u16 logical_partid)
+@@ -3358,6 +3361,7 @@ static int mpam_remove_code_root(bool pending_only)
+ 
+ static void mpam_fail_partid_mapping(void)
  {
-@@ -3293,6 +3289,159 @@ int mpam_release_partid(struct mpam_component *comp, u16 logical_partid,
- 	return __mpam_unmap_partid(comp, logical_partid, root_partid, false);
- }
- 
-+bool mpam_partid_mapping_failed(void)
-+{
-+	return READ_ONCE(partid_mapping_failed);
-+}
-+
-+static int mpam_update_default_msc_mappings(struct mpam_msc *msc)
-+{
-+	u32 partid;
-+
-+	if (!msc->partid_to_intpartid)
-+		return 0;
-+
-+	for (partid = 0; partid <= mpam_partid_max; partid++) {
-+		bool cdp = READ_ONCE(default_partid_count) == 2;
-+		u16 root = mpam_default_partid(partid, cdp);
-+		u16 intpartid;
-+		int ret;
-+
-+		if (partid >= default_partid_count &&
-+		    test_bit(partid, msc->partid_has_entry))
-+			continue;
-+		intpartid = msc->partid_to_intpartid[root];
-+		ret = mpam_set_msc_partid_map(msc, partid, intpartid);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static int mpam_update_default_partid_mappings(void)
-+{
-+	struct mpam_msc *msc;
-+
-+	guard(srcu)(&mpam_srcu);
-+	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
-+				 srcu_read_lock_held(&mpam_srcu)) {
-+		int ret = mpam_update_default_msc_mappings(msc);
-+
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static int mpam_remove_code_root(bool pending_only)
-+{
-+	struct mpam_class *class;
-+	struct mpam_component *comp;
-+	int error = 0;
-+
-+	list_for_each_entry(class, &mpam_classes, classes_list) {
-+		list_for_each_entry(comp, &class->components, class_list) {
-+			int ret;
-+
-+			if (!comp->uses_partid_narrowing)
-+				continue;
-+			if (pending_only)
-+				ret = mpam_abort_partid(comp, 1, 0);
-+			else
-+				ret = mpam_release_partid(comp, 1, 0);
-+			if (ret && !error)
-+				error = ret;
-+		}
-+	}
-+	return error;
-+}
-+
-+static void mpam_fail_partid_mapping(void)
-+{
-+	WRITE_ONCE(partid_mapping_failed, true);
-+	mpam_disable_reason = "Failed to restore MPAM controller state.";
-+	schedule_work(&mpam_broken_work);
-+}
-+
-+/*
-+ * CDP has separate data and code defaults. Reserve the code root before
-+ * publishing the odd-PARTID default mappings. Callers have moved all tasks
-+ * and CPUs back to the data root before removing the code root.
-+ */
-+int mpam_set_cdp_mapping(bool enable)
-+{
-+	struct mpam_class *class;
-+	struct mpam_component *comp;
-+	unsigned int count = enable ? 2 : 1;
-+	u16 code_partid = 1;
-+	int ret, rollback_ret;
-+
-+	lockdep_assert_cpus_held();
-+	if (mpam_partid_mapping_failed())
-+		return -EIO;
-+	if (!partid_narrowing_enabled || count == default_partid_count)
-+		return 0;
-+
-+	if (!enable) {
-+		WRITE_ONCE(default_partid_count, 1);
-+		ret = mpam_update_default_partid_mappings();
-+		if (!ret)
-+			ret = mpam_remove_code_root(false);
-+		if (ret)
-+			mpam_fail_partid_mapping();
-+		return ret;
-+	}
-+
-+	list_for_each_entry(class, &mpam_classes, classes_list) {
-+		list_for_each_entry(comp, &class->components, class_list) {
-+			if (!comp->uses_partid_narrowing)
-+				continue;
-+			if (mpam_component_has_partid_entries(comp, 1))
-+				return -EBUSY;
-+		}
-+	}
-+	list_for_each_entry(class, &mpam_classes, classes_list) {
-+		list_for_each_entry(comp, &class->components, class_list) {
-+			if (!comp->uses_partid_narrowing)
-+				continue;
-+			ret = mpam_prepare_partid_entries(comp, &code_partid, 1);
-+			if (ret)
-+				goto abort;
-+			ret = mpam_configure_pending_partid(comp, 1, 0);
-+			if (ret)
-+				goto abort;
-+		}
-+	}
-+	list_for_each_entry(class, &mpam_classes, classes_list) {
-+		list_for_each_entry(comp, &class->components, class_list) {
-+			if (!comp->uses_partid_narrowing)
-+				continue;
-+			ret = mpam_commit_partid(comp, 1);
-+			if (ret)
-+				goto abort;
-+		}
-+	}
-+
-+	WRITE_ONCE(default_partid_count, 2);
-+	ret = mpam_update_default_partid_mappings();
-+	if (ret)
-+		goto abort;
-+	list_for_each_entry(class, &mpam_classes, classes_list) {
-+		list_for_each_entry(comp, &class->components, class_list)
-+			mpam_finish_partid(comp, 1);
-+	}
-+	return 0;
-+
-+abort:
-+	WRITE_ONCE(default_partid_count, 1);
-+	rollback_ret = mpam_update_default_partid_mappings();
-+	if (!rollback_ret)
-+		rollback_ret = mpam_remove_code_root(true);
-+	if (rollback_ret)
-+		mpam_fail_partid_mapping();
-+	return ret;
-+}
-+
- static bool mpam_component_shares_direct_msc(struct mpam_component *comp)
- {
- 	struct mpam_vmsc *vmsc;
-@@ -3378,7 +3527,9 @@ static int mpam_init_msc_partid_mappings(struct mpam_msc *msc)
- 		return ret;
- 
- 	for (partid = 0; partid <= mpam_partid_max; partid++) {
--		u16 intpartid = msc->partid_to_intpartid[0];
-+		bool cdp = READ_ONCE(default_partid_count) == 2;
-+		u16 root = mpam_default_partid(partid, cdp);
-+		u16 intpartid = msc->partid_to_intpartid[root];
- 
- 		ret = mpam_set_msc_partid_map(msc, partid, intpartid);
- 		if (ret)
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index d0c501ab94aae..8c5a5e5f9312b 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -523,6 +523,7 @@ int mpam_apply_config(struct mpam_component *comp, u16 logical_partid,
- 		      struct mpam_config *cfg);
- bool mpam_component_uses_partid_narrowing(struct mpam_component *comp);
- bool mpam_has_partid_narrowing(void);
-+int mpam_set_cdp_mapping(bool enable);
- bool mpam_partid_mapping_failed(void);
- bool mpam_component_has_partid_entries(struct mpam_component *comp,
- 				       u16 logical_partid);
++	KUNIT_STATIC_STUB_REDIRECT(mpam_fail_partid_mapping);
+ 	WRITE_ONCE(partid_mapping_failed, true);
+ 	mpam_disable_reason = "Failed to restore MPAM controller state.";
+ 	schedule_work(&mpam_broken_work);
 diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 528159a48da4b..c470594807953 100644
+index c470594807953..1bd1035506fbc 100644
 --- a/drivers/resctrl/mpam_resctrl.c
 +++ b/drivers/resctrl/mpam_resctrl.c
-@@ -196,7 +196,7 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- 	u32 partid_i = RESCTRL_RESERVED_CLOSID, partid_d = RESCTRL_RESERVED_CLOSID;
- 	struct mpam_resctrl_res *res = &mpam_resctrl_controls[RDT_RESOURCE_L3];
- 	struct rdt_resource *l3 = &res->resctrl_res;
--	int cpu;
-+	int cpu, ret;
+@@ -3,6 +3,7 @@
  
- 	if (!IS_ENABLED(CONFIG_EXPERT) && enable) {
- 		/*
-@@ -206,8 +206,13 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- 		pr_warn("CDP not supported\n");
- 		return -EOPNOTSUPP;
- 	}
--	if (enable && mpam_has_partid_narrowing())
--		return -EOPNOTSUPP;
-+	if (enable) {
-+		if (mpam_partid_max < 1)
-+			return -EINVAL;
-+		ret = mpam_set_cdp_mapping(true);
-+		if (ret)
-+			return ret;
-+	}
+ #define pr_fmt(fmt) "%s:%s: " fmt, KBUILD_MODNAME, __func__
  
- 	if (enable)
- 		pr_warn("CDP is an expert feature and may cause MPAM to malfunction.\n");
-@@ -241,9 +246,6 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- 		mpam_resctrl_controls[RDT_RESOURCE_MBA].resctrl_res.alloc_capable = true;
++#include <kunit/static_stub.h>
+ #include <linux/arm_mpam.h>
+ #include <linux/cacheinfo.h>
+ #include <linux/cpu.h>
+@@ -1450,6 +1451,9 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
+ 	struct mpam_resctrl_res *res;
+ 	struct mpam_resctrl_dom *dom;
  
- 	if (enable) {
--		if (mpam_partid_max < 1)
--			return -EINVAL;
++	KUNIT_STATIC_STUB_REDIRECT(resctrl_arch_update_one, r, d, closid, t,
++				   cfg_val);
++
+ 	lockdep_assert_cpus_held();
+ 	lockdep_assert_irqs_enabled();
+ 
+@@ -1524,6 +1528,9 @@ static int resctrl_arch_update_domains_id(struct rdt_resource *r, u32 id,
+ 	int err;
+ 	struct rdt_ctrl_domain *d;
+ 
++	KUNIT_STATIC_STUB_REDIRECT(resctrl_arch_update_domains_id, r, id,
++				   group_init);
++
+ 	lockdep_assert_cpus_held();
+ 	lockdep_assert_irqs_enabled();
+ 
+@@ -1659,6 +1666,8 @@ static int mpam_component_partid_op(struct mpam_component *comp, u32 logical_ctr
+ 	size_t i, nr_partids = 0;
+ 	int error = 0;
+ 
++	KUNIT_STATIC_STUB_REDIRECT(mpam_component_partid_op, comp, logical_ctrl_id, op);
++
+ 	if (!mpam_component_uses_partid_narrowing(comp))
+ 		return 0;
+ 
+diff --git a/drivers/resctrl/test_mpam_devices.c b/drivers/resctrl/test_mpam_devices.c
+index 31871f5197299..06364229510bf 100644
+--- a/drivers/resctrl/test_mpam_devices.c
++++ b/drivers/resctrl/test_mpam_devices.c
+@@ -65,6 +65,17 @@ static inline void reset_fake_hierarchy(void)
+ 	INIT_LIST_HEAD(&fake_vmsc2.comp_list);
+ 	fake_vmsc2.msc = &fake_msc2;
+ 
++	memset(&fake_msc1, 0, sizeof(fake_msc1));
++	memset(&fake_msc2, 0, sizeof(fake_msc2));
++	INIT_LIST_HEAD(&fake_msc1.ris);
++	INIT_LIST_HEAD(&fake_msc2.ris);
++	mutex_init(&fake_msc1.cfg_lock);
++	mutex_init(&fake_msc2.cfg_lock);
++	mutex_init(&fake_msc1.part_sel_lock);
++	mutex_init(&fake_msc2.part_sel_lock);
++	fake_msc1.pdev = &fake_pdev;
++	fake_msc2.pdev = &fake_pdev;
++
+ 	memset(&fake_ris1, 0, sizeof(fake_ris1));
+ 	memset(&fake_ris2, 0, sizeof(fake_ris2));
+ 	fake_ris1.ris_idx = 1;
+@@ -72,9 +83,6 @@ static inline void reset_fake_hierarchy(void)
+ 	fake_ris2.ris_idx = 2;
+ 	INIT_LIST_HEAD(&fake_ris2.msc_list);
+ 
+-	fake_msc1.pdev = &fake_pdev;
+-	fake_msc2.pdev = &fake_pdev;
 -
- 		partid_d = resctrl_get_config_index(RESCTRL_RESERVED_CLOSID, CDP_DATA);
- 		partid_i = resctrl_get_config_index(RESCTRL_RESERVED_CLOSID, CDP_CODE);
- 	}
-@@ -258,7 +260,7 @@ int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- 		mpam_set_cpu_defaults(cpu, partid_d, partid_i, 0, 0);
- 	on_each_cpu(resctrl_arch_sync_cpu_closid_rmid, NULL, 1);
- 
--	return 0;
-+	return enable ? 0 : mpam_set_cdp_mapping(false);
+ 	list_add(&fake_class.classes_list, &fake_classes_list);
  }
  
- static bool mpam_resctrl_hide_cdp(enum resctrl_res_level rid)
+@@ -382,9 +390,614 @@ static void test_mpam_reset_msc_bitmap(struct kunit *test)
+ 	mutex_unlock(&fake_msc.part_sel_lock);
+ }
+ 
++static void test_mpam_component_partid_narrowing(struct kunit *test)
++{
++	reset_fake_hierarchy();
++	fake_comp1.class = &fake_class;
++	list_add(&fake_comp1.class_list, &fake_class.components);
++	fake_vmsc1.comp = &fake_comp1;
++	list_add(&fake_vmsc1.comp_list, &fake_comp1.vmsc);
++	fake_ris1.vmsc = &fake_vmsc1;
++	fake_ris2.vmsc = &fake_vmsc1;
++	list_add(&fake_ris1.vmsc_list, &fake_vmsc1.ris);
++	list_add(&fake_ris2.vmsc_list, &fake_vmsc1.ris);
++
++	fake_msc1.nr_intpartids = 4;
++	KUNIT_EXPECT_TRUE(test, mpam_component_all_mscs_narrow(&fake_comp1));
++
++	fake_msc1.nr_intpartids = 0;
++	KUNIT_EXPECT_FALSE(test, mpam_component_all_mscs_narrow(&fake_comp1));
++
++	fake_class.type = MPAM_CLASS_UNKNOWN;
++	fake_msc1.nr_intpartids = 4;
++	KUNIT_EXPECT_FALSE(test, mpam_component_all_mscs_narrow(&fake_comp1));
++}
++
++static void test_mpam_component_safe_partid_max(struct kunit *test)
++{
++	reset_fake_hierarchy();
++	fake_comp1.class = &fake_class;
++	list_add(&fake_comp1.class_list, &fake_class.components);
++	fake_vmsc1.comp = &fake_comp1;
++	list_add(&fake_vmsc1.comp_list, &fake_comp1.vmsc);
++	fake_vmsc2.comp = &fake_comp1;
++	list_add(&fake_vmsc2.comp_list, &fake_comp1.vmsc);
++	fake_msc1.nr_intpartids = 4;
++	fake_msc2.nr_intpartids = 4;
++	fake_msc1.nr_intpartids = 4;
++	fake_msc2.nr_intpartids = 8;
++
++	fake_comp1.uses_partid_narrowing = true;
++	KUNIT_EXPECT_EQ(test, mpam_component_safe_partid_max(&fake_comp1, 255),
++			255);
++
++	fake_comp1.uses_partid_narrowing = false;
++	KUNIT_EXPECT_EQ(test, mpam_component_safe_partid_max(&fake_comp1, 255),
++			3);
++
++	fake_msc1.nr_intpartids = 0;
++	fake_msc2.nr_intpartids = 0;
++	KUNIT_EXPECT_EQ(test, mpam_component_safe_partid_max(&fake_comp1, 255),
++			255);
++}
++
++static void test_mpam_components_choose_partid_mode(struct kunit *test)
++{
++	u16 saved_partid_max;
++
++	reset_fake_hierarchy();
++	fake_comp1.class = &fake_class;
++	fake_comp2.class = &fake_class;
++	list_add(&fake_comp1.class_list, &fake_class.components);
++	list_add(&fake_comp2.class_list, &fake_class.components);
++
++	fake_vmsc1.comp = &fake_comp1;
++	fake_vmsc2.comp = &fake_comp2;
++	list_add(&fake_vmsc1.comp_list, &fake_comp1.vmsc);
++	list_add(&fake_vmsc2.comp_list, &fake_comp2.vmsc);
++	fake_msc1.nr_intpartids = 4;
++	fake_msc1.nr_intpartids = 32;
++	fake_msc2.nr_intpartids = 0;
++	fake_msc2.partid_max = 255;
++
++	mutex_lock(&mpam_list_lock);
++	spin_lock(&partid_max_lock);
++	saved_partid_max = mpam_partid_max;
++	mpam_partid_max = 255;
++	spin_unlock(&partid_max_lock);
++
++	mpam_enable_set_partid_narrowing(&fake_classes_list);
++
++	KUNIT_EXPECT_TRUE(test, mpam_has_partid_narrowing());
++	KUNIT_EXPECT_TRUE(test, fake_comp1.uses_partid_narrowing);
++	KUNIT_EXPECT_FALSE(test, fake_comp2.uses_partid_narrowing);
++	KUNIT_EXPECT_EQ(test, mpam_partid_max, 255);
++
++	spin_lock(&partid_max_lock);
++	mpam_partid_max = saved_partid_max;
++	spin_unlock(&partid_max_lock);
++	partid_narrowing_enabled = false;
++	mutex_unlock(&mpam_list_lock);
++}
++
++static void test_mpam_logical_partid_allocator(struct kunit *test)
++{
++	unsigned long entries[BITS_TO_LONGS(8)] = {};
++	unsigned long pending[BITS_TO_LONGS(8)] = {};
++	unsigned long intpartids[BITS_TO_LONGS(4)] = {};
++	u16 map[8] = {};
++	u16 pair[] = { 1, 2 };
++	u16 partid;
++	int ret;
++
++	reset_fake_hierarchy();
++	fake_comp1.class = &fake_class;
++	fake_comp1.uses_partid_narrowing = true;
++	list_add(&fake_comp1.class_list, &fake_class.components);
++	fake_vmsc1.comp = &fake_comp1;
++	list_add(&fake_vmsc1.comp_list, &fake_comp1.vmsc);
++	fake_ris1.vmsc = &fake_vmsc1;
++	fake_ris2.vmsc = &fake_vmsc1;
++	list_add(&fake_ris1.vmsc_list, &fake_vmsc1.ris);
++	list_add(&fake_ris2.vmsc_list, &fake_vmsc1.ris);
++
++	fake_msc1.nr_intpartids = 4;
++	fake_msc1.partid_to_intpartid = map;
++	fake_msc1.intpartid_allocated = intpartids;
++	fake_msc1.partid_has_entry = entries;
++	fake_msc1.partid_pending = pending;
++	__set_bit(0, intpartids);
++	__set_bit(0, entries);
++
++	ret = mpam_prepare_partid_entries(&fake_comp1, pair, ARRAY_SIZE(pair));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, map[1], 1);
++	KUNIT_EXPECT_EQ(test, map[2], 2);
++	KUNIT_EXPECT_TRUE(test,
++			  mpam_component_has_partid_entries(&fake_comp1, 1));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, pending));
++	KUNIT_EXPECT_EQ(test, bitmap_weight(intpartids, 4), 3);
++
++	partid = 3;
++	KUNIT_ASSERT_EQ(test, mpam_prepare_partid_entries(&fake_comp1, &partid, 1), 0);
++	partid = 4;
++	KUNIT_EXPECT_EQ(test, mpam_prepare_partid_entries(&fake_comp1, &partid, 1),
++			-ENOSPC);
++}
++
++struct test_partid_maps {
++	DECLARE_BITMAP(entries1, 8);
++	DECLARE_BITMAP(entries2, 8);
++	DECLARE_BITMAP(pending1, 8);
++	DECLARE_BITMAP(pending2, 8);
++	DECLARE_BITMAP(intpartids1, 4);
++	DECLARE_BITMAP(intpartids2, 4);
++	u16 map1[8];
++	u16 map2[8];
++};
++
++static struct test_partid_maps *setup_test_partid_maps(struct kunit *test)
++{
++	struct test_partid_maps *maps;
++
++	maps = kunit_kzalloc(test, sizeof(*maps), GFP_KERNEL);
++	if (!maps)
++		return NULL;
++
++	reset_fake_hierarchy();
++	fake_comp1.class = &fake_class;
++	fake_comp1.uses_partid_narrowing = true;
++	list_add(&fake_comp1.class_list, &fake_class.components);
++	fake_vmsc1.comp = &fake_comp1;
++	fake_vmsc2.comp = &fake_comp1;
++	fake_vmsc1.msc = &fake_msc1;
++	fake_vmsc2.msc = &fake_msc2;
++	list_add(&fake_vmsc1.comp_list, &fake_comp1.vmsc);
++	list_add(&fake_vmsc2.comp_list, &fake_comp1.vmsc);
++	fake_ris1.vmsc = &fake_vmsc1;
++	fake_ris2.vmsc = &fake_vmsc2;
++	list_add(&fake_ris1.vmsc_list, &fake_vmsc1.ris);
++	list_add(&fake_ris2.vmsc_list, &fake_vmsc2.ris);
++	list_add(&fake_ris1.msc_list, &fake_msc1.ris);
++	list_add(&fake_ris2.msc_list, &fake_msc2.ris);
++	fake_msc1.nr_intpartids = 4;
++	fake_msc2.nr_intpartids = 4;
++	fake_msc1.partid_to_intpartid = maps->map1;
++	fake_msc2.partid_to_intpartid = maps->map2;
++	fake_msc1.partid_has_entry = maps->entries1;
++	fake_msc2.partid_has_entry = maps->entries2;
++	fake_msc1.partid_pending = maps->pending1;
++	fake_msc2.partid_pending = maps->pending2;
++	fake_msc1.intpartid_allocated = maps->intpartids1;
++	fake_msc2.intpartid_allocated = maps->intpartids2;
++	fake_msc1.partid_max = 7;
++	fake_msc2.partid_max = 7;
++	fake_msc1.iface = MPAM_IFACE_MMIO;
++	fake_msc2.iface = MPAM_IFACE_MMIO;
++	__set_bit(0, maps->intpartids1);
++	__set_bit(0, maps->intpartids2);
++	__set_bit(0, maps->entries1);
++	__set_bit(0, maps->entries2);
++	return maps;
++}
++
++static void test_mpam_partid_pair_preflight(struct kunit *test)
++{
++	struct test_partid_maps *maps = setup_test_partid_maps(test);
++	u16 pair[] = { 6, 7 };
++	u16 repeated[] = { 6, 6 };
++	int ret;
++
++	KUNIT_ASSERT_NOT_NULL(test, maps);
++	__set_bit(1, maps->intpartids2);
++	__set_bit(2, maps->intpartids2);
++	ret = mpam_prepare_partid_entries(&fake_comp1, pair, ARRAY_SIZE(pair));
++	KUNIT_EXPECT_EQ(test, ret, -ENOSPC);
++	KUNIT_EXPECT_EQ(test, bitmap_weight(maps->intpartids1, 4), 1);
++	KUNIT_EXPECT_EQ(test, bitmap_weight(maps->intpartids2, 4), 3);
++	KUNIT_EXPECT_FALSE(test, test_bit(6, maps->entries1));
++	KUNIT_EXPECT_FALSE(test, test_bit(6, maps->entries2));
++
++	ret = mpam_prepare_partid_entries(&fake_comp1, repeated, ARRAY_SIZE(repeated));
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, test_bit(6, maps->entries1));
++	KUNIT_EXPECT_TRUE(test, test_bit(6, maps->entries2));
++}
++
++static void test_mpam_partid_pair_allocation(struct kunit *test)
++{
++	struct test_partid_maps *maps = setup_test_partid_maps(test);
++	u16 pair[] = { 6, 7 };
++	u16 partid = 4;
++	int ret;
++
++	KUNIT_ASSERT_NOT_NULL(test, maps);
++	__set_bit(1, maps->intpartids2);
++	ret = mpam_prepare_partid_entries(&fake_comp1, pair, ARRAY_SIZE(pair));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, maps->map1[6], 1);
++	KUNIT_EXPECT_EQ(test, maps->map2[6], 2);
++	KUNIT_EXPECT_EQ(test, maps->map1[7], 2);
++	KUNIT_EXPECT_EQ(test, maps->map2[7], 3);
++	ret = mpam_prepare_partid_entries(&fake_comp1, pair, ARRAY_SIZE(pair));
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, bitmap_weight(maps->intpartids1, 4), 3);
++	KUNIT_EXPECT_EQ(test, bitmap_weight(maps->intpartids2, 4), 4);
++	KUNIT_EXPECT_EQ(test, mpam_prepare_partid_entries(&fake_comp1, &partid, 1),
++			-ENOSPC);
++}
++
++static void test_mpam_default_partid_selection(struct kunit *test)
++{
++	for (u16 partid = 0; partid < 8; partid++) {
++		KUNIT_EXPECT_EQ(test, mpam_default_partid(partid, false), 0);
++		KUNIT_EXPECT_EQ(test, mpam_default_partid(partid, true),
++				partid & 1);
++	}
++}
++
++static void test_mpam_cleanup_srcu(void *arg)
++{
++	struct srcu_struct *srcu = arg;
++
++	cleanup_srcu_struct(srcu);
++	memset(srcu, 0, sizeof(*srcu));
++}
++
++static void test_mpam_partid_release_retry(struct kunit *test)
++{
++	struct test_partid_maps *maps = setup_test_partid_maps(test);
++	void *regs1, *regs2;
++	u16 partid = 6;
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_SMP)) {
++		kunit_skip(test, "Requires an unavailable CPU target");
++		return;
++	}
++	KUNIT_ASSERT_NOT_NULL(test, maps);
++	/* The driver skips SRCU setup when the virtual CPU has no MPAM. */
++	if (!mpam_srcu.sda) {
++		KUNIT_ASSERT_EQ(test, init_srcu_struct(&mpam_srcu), 0);
++		ret = kunit_add_action_or_reset(test, test_mpam_cleanup_srcu,
++						&mpam_srcu);
++		KUNIT_ASSERT_EQ(test, ret, 0);
++	}
++	regs1 = kunit_kzalloc(test, SZ_64K, GFP_KERNEL);
++	regs2 = kunit_kzalloc(test, SZ_64K, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, regs1);
++	KUNIT_ASSERT_NOT_NULL(test, regs2);
++	fake_msc1.mapped_hwpage = (void __iomem *)regs1;
++	fake_msc2.mapped_hwpage = (void __iomem *)regs2;
++	fake_msc1.mapped_hwpage_sz = SZ_64K;
++	fake_msc2.mapped_hwpage_sz = SZ_64K;
++	KUNIT_ASSERT_EQ(test, mpam_prepare_partid_entries(&fake_comp1, &partid, 1), 0);
++	cpus_read_lock();
++	cpumask_set_cpu(raw_smp_processor_id(), &fake_msc1.accessibility);
++	cpumask_clear(&fake_msc2.accessibility);
++	ret = mpam_release_partid(&fake_comp1, 6, 0);
++	cpus_read_unlock();
++	KUNIT_EXPECT_LT(test, ret, 0);
++	KUNIT_EXPECT_TRUE(test, test_bit(1, maps->intpartids1));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, maps->intpartids2));
++	KUNIT_EXPECT_TRUE(test, test_bit(6, maps->entries1));
++	KUNIT_EXPECT_TRUE(test, test_bit(6, maps->entries2));
++
++	cpus_read_lock();
++	cpumask_set_cpu(raw_smp_processor_id(), &fake_msc2.accessibility);
++	ret = mpam_release_partid(&fake_comp1, 6, 0);
++	cpus_read_unlock();
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_EXPECT_FALSE(test, test_bit(1, maps->intpartids1));
++	KUNIT_EXPECT_FALSE(test, test_bit(1, maps->intpartids2));
++	KUNIT_EXPECT_FALSE(test, test_bit(6, maps->entries1));
++	KUNIT_EXPECT_FALSE(test, test_bit(6, maps->entries2));
++	KUNIT_EXPECT_EQ(test, maps->map1[6], 0);
++	KUNIT_EXPECT_EQ(test, maps->map2[6], 0);
++	partid = 4;
++	KUNIT_ASSERT_EQ(test, mpam_prepare_partid_entries(&fake_comp1, &partid, 1), 0);
++	KUNIT_EXPECT_EQ(test, maps->map1[4], 1);
++	KUNIT_EXPECT_EQ(test, maps->map2[4], 1);
++}
++
++struct test_mapping_update {
++	struct test_partid_maps *maps;
++	struct list_head saved_classes;
++	struct list_head saved_mscs;
++	unsigned int saved_count;
++	u16 saved_partid_max;
++	bool saved_published;
++	bool saved_enabled;
++	bool saved_failed;
++	bool fail_config;
++	int fail_enable;
++	int fail_restore;
++	unsigned int map_writes;
++	unsigned int config_writes;
++	bool published_without_config;
++	unsigned int code_removals;
++	u16 hardware_map[2][8];
++};
++
++static void test_restore_mapping_state(void *arg)
++{
++	struct test_mapping_update *state = arg;
++
++	list_splice_init(&mpam_classes, &fake_classes_list);
++	list_splice_init(&state->saved_classes, &mpam_classes);
++	list_del_init(&fake_msc1.all_msc_list);
++	list_del_init(&fake_msc2.all_msc_list);
++	list_splice_init(&state->saved_mscs, &mpam_all_msc);
++	default_partid_count = state->saved_count;
++	partid_narrowing_enabled = state->saved_enabled;
++	partid_mapping_failed = state->saved_failed;
++	spin_lock(&partid_max_lock);
++	mpam_partid_max = state->saved_partid_max;
++	partid_max_published = state->saved_published;
++	spin_unlock(&partid_max_lock);
++}
++
++static void test_mapping_failure_stub(void)
++{
++	WRITE_ONCE(partid_mapping_failed, true);
++}
++
++static int test_mapping_touch_stub(struct mpam_msc *msc,
++				   int (*fn)(void *arg), void *arg)
++{
++	struct kunit *test = kunit_get_current_test();
++	struct test_mapping_update *state = test->priv;
++
++	if (fn == __write_internal_config) {
++		state->config_writes++;
++		return state->fail_config ? -EIO : 0;
++	}
++	if (fn == __mpam_set_partid_map) {
++		struct mpam_partid_map_arg *map = arg;
++		unsigned int index = msc == &fake_msc1 ? 0 : 1;
++
++		state->map_writes++;
++		if (!state->config_writes)
++			state->published_without_config = true;
++		if (default_partid_count == 2 && map->partid == state->fail_enable) {
++			state->fail_enable = -1;
++			return -EIO;
++		}
++		if (default_partid_count == 1 && map->partid == state->fail_restore) {
++			state->fail_restore = -1;
++			return -EIO;
++		}
++		if (default_partid_count == 1 && map->partid == 1 &&
++		    map->intpartid == 0)
++			state->code_removals++;
++		state->hardware_map[index][map->partid] = map->intpartid;
++	}
++
++	return 0;
++}
++
++static struct test_mapping_update *setup_mapping_update(struct kunit *test)
++{
++	struct test_mapping_update *state;
++	int ret;
++
++	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
++	if (!state)
++		return NULL;
++	if (!mpam_srcu.sda) {
++		if (init_srcu_struct(&mpam_srcu))
++			return NULL;
++		ret = kunit_add_action_or_reset(test, test_mpam_cleanup_srcu,
++						&mpam_srcu);
++		if (ret)
++			return NULL;
++	}
++	state->maps = setup_test_partid_maps(test);
++	if (!state->maps)
++		return NULL;
++	fake_comp1.cfg = kunit_kcalloc(test, 8, sizeof(*fake_comp1.cfg), GFP_KERNEL);
++	if (!fake_comp1.cfg)
++		return NULL;
++	fake_ris1.in_reset_state = true;
++	fake_ris2.in_reset_state = true;
++	state->saved_count = default_partid_count;
++	state->saved_enabled = partid_narrowing_enabled;
++	state->saved_failed = partid_mapping_failed;
++	spin_lock(&partid_max_lock);
++	state->saved_partid_max = mpam_partid_max;
++	state->saved_published = partid_max_published;
++	mpam_partid_max = 7;
++	partid_max_published = true;
++	spin_unlock(&partid_max_lock);
++	INIT_LIST_HEAD(&state->saved_classes);
++	list_splice_init(&mpam_classes, &state->saved_classes);
++	list_splice_init(&fake_classes_list, &mpam_classes);
++	INIT_LIST_HEAD(&state->saved_mscs);
++	list_splice_init(&mpam_all_msc, &state->saved_mscs);
++	INIT_LIST_HEAD(&fake_msc1.all_msc_list);
++	INIT_LIST_HEAD(&fake_msc2.all_msc_list);
++	list_add_tail(&fake_msc1.all_msc_list, &mpam_all_msc);
++	list_add_tail(&fake_msc2.all_msc_list, &mpam_all_msc);
++	default_partid_count = 1;
++	partid_narrowing_enabled = true;
++	partid_mapping_failed = false;
++	state->fail_enable = -1;
++	state->fail_restore = -1;
++	test->priv = state;
++	ret = kunit_add_action_or_reset(test, test_restore_mapping_state, state);
++	if (ret)
++		return NULL;
++	kunit_activate_static_stub(test, mpam_touch_msc, test_mapping_touch_stub);
++	kunit_activate_static_stub(test, mpam_fail_partid_mapping,
++				   test_mapping_failure_stub);
++
++	return state;
++}
++
++static void test_mpam_cdp_disable_restore_failure(struct kunit *test)
++{
++	struct test_mapping_update *state = setup_mapping_update(test);
++	u16 code_partid = 1;
++	unsigned int i;
++	int ret;
++
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	KUNIT_ASSERT_EQ(test, mpam_prepare_partid_entries(&fake_comp1, &code_partid, 1), 0);
++	mpam_finish_partid(&fake_comp1, code_partid);
++	default_partid_count = 2;
++	for (i = 0; i < 8; i++) {
++		state->hardware_map[0][i] = i & 1;
++		state->hardware_map[1][i] = i & 1;
++	}
++	state->fail_restore = 3;
++	cpus_read_lock();
++	ret = mpam_set_cdp_mapping(false);
++	cpus_read_unlock();
++
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++	KUNIT_EXPECT_TRUE(test, mpam_partid_mapping_failed());
++	KUNIT_EXPECT_EQ(test, state->hardware_map[0][3], 1);
++	KUNIT_EXPECT_EQ(test, state->code_removals, 0);
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->intpartids1));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->intpartids2));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->entries1));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->entries2));
++}
++
++static void test_mpam_cdp_enable_rollback_failure(struct kunit *test)
++{
++	struct test_mapping_update *state = setup_mapping_update(test);
++	int ret;
++
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	state->fail_enable = 5;
++	state->fail_restore = 3;
++	cpus_read_lock();
++	ret = mpam_set_cdp_mapping(true);
++	cpus_read_unlock();
++
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++	KUNIT_EXPECT_TRUE(test, mpam_partid_mapping_failed());
++	KUNIT_EXPECT_EQ(test, state->hardware_map[0][3], 1);
++	KUNIT_EXPECT_EQ(test, state->code_removals, 0);
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->intpartids1));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->intpartids2));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->pending1));
++	KUNIT_EXPECT_TRUE(test, test_bit(1, state->maps->pending2));
++}
++
++static void test_mpam_config_restore_failure(struct kunit *test)
++{
++	struct test_mapping_update *state = setup_mapping_update(test);
++
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	state->fail_config = true;
++	cpus_read_lock();
++	scoped_guard(srcu, &mpam_srcu)
++		mpam_reprogram_msc(&fake_msc1);
++	cpus_read_unlock();
++
++	KUNIT_EXPECT_EQ(test, state->map_writes, 0);
++	KUNIT_EXPECT_TRUE(test, mpam_partid_mapping_failed());
++}
++
++static void test_mpam_mapping_restore_failure(struct kunit *test)
++{
++	struct test_mapping_update *state = setup_mapping_update(test);
++
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	state->fail_restore = 3;
++	cpus_read_lock();
++	scoped_guard(srcu, &mpam_srcu)
++		mpam_reprogram_msc(&fake_msc1);
++	cpus_read_unlock();
++
++	KUNIT_EXPECT_EQ(test, state->map_writes, 4);
++	KUNIT_EXPECT_TRUE(test, mpam_partid_mapping_failed());
++}
++
++static void test_mpam_initial_root_mapping(struct kunit *test)
++{
++	struct test_mapping_update *state = setup_mapping_update(test);
++	int ret;
++
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	state->hardware_map[0][0] = 3;
++	cpus_read_lock();
++	scoped_guard(srcu, &mpam_srcu)
++		ret = mpam_init_msc_partid_mappings(&fake_msc1);
++	cpus_read_unlock();
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, state->hardware_map[0][0], 0);
++	KUNIT_EXPECT_GT(test, state->config_writes, 0);
++	KUNIT_EXPECT_FALSE(test, state->published_without_config);
++}
++
++static void test_mpam_shared_msc_mode(struct kunit *test)
++{
++	struct mpam_vmsc *shared;
++	u16 saved_max;
++	bool saved_enabled;
++
++	reset_fake_hierarchy();
++	shared = kunit_kzalloc(test, sizeof(*shared), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, shared);
++	fake_comp1.class = &fake_class;
++	fake_comp2.class = &fake_class;
++	list_add(&fake_comp1.class_list, &fake_class.components);
++	list_add(&fake_comp2.class_list, &fake_class.components);
++	fake_vmsc1.comp = &fake_comp1;
++	fake_vmsc2.comp = &fake_comp2;
++	list_add(&fake_vmsc1.comp_list, &fake_comp1.vmsc);
++	list_add(&fake_vmsc2.comp_list, &fake_comp2.vmsc);
++	shared->comp = &fake_comp2;
++	shared->msc = &fake_msc1;
++	INIT_LIST_HEAD(&shared->ris);
++	INIT_LIST_HEAD(&shared->comp_list);
++	list_add(&shared->comp_list, &fake_comp2.vmsc);
++	fake_ris1.vmsc = &fake_vmsc1;
++	fake_ris2.vmsc = shared;
++	list_add(&fake_ris1.msc_list, &fake_msc1.ris);
++	list_add(&fake_ris2.msc_list, &fake_msc1.ris);
++	fake_msc1.nr_intpartids = 4;
++	fake_msc1.nr_intpartids = 32;
++	fake_msc2.nr_intpartids = 0;
++
++	mutex_lock(&mpam_list_lock);
++	spin_lock(&partid_max_lock);
++	saved_max = mpam_partid_max;
++	mpam_partid_max = 255;
++	spin_unlock(&partid_max_lock);
++	saved_enabled = partid_narrowing_enabled;
++	mpam_enable_set_partid_narrowing(&fake_classes_list);
++	KUNIT_EXPECT_FALSE(test, fake_comp1.uses_partid_narrowing);
++	KUNIT_EXPECT_FALSE(test, fake_comp2.uses_partid_narrowing);
++	KUNIT_EXPECT_FALSE(test, mpam_has_partid_narrowing());
++	KUNIT_EXPECT_EQ(test, mpam_partid_max, 31);
++	spin_lock(&partid_max_lock);
++	mpam_partid_max = saved_max;
++	spin_unlock(&partid_max_lock);
++	partid_narrowing_enabled = saved_enabled;
++	mutex_unlock(&mpam_list_lock);
++}
++
+ static struct kunit_case mpam_devices_test_cases[] = {
++	KUNIT_CASE(test_mpam_cdp_disable_restore_failure),
++	KUNIT_CASE(test_mpam_cdp_enable_rollback_failure),
++	KUNIT_CASE(test_mpam_config_restore_failure),
++	KUNIT_CASE(test_mpam_mapping_restore_failure),
++	KUNIT_CASE(test_mpam_initial_root_mapping),
++	KUNIT_CASE(test_mpam_shared_msc_mode),
+ 	KUNIT_CASE(test_mpam_reset_msc_bitmap),
+ 	KUNIT_CASE(test_mpam_enable_merge_features),
++	KUNIT_CASE(test_mpam_component_partid_narrowing),
++	KUNIT_CASE(test_mpam_component_safe_partid_max),
++	KUNIT_CASE(test_mpam_components_choose_partid_mode),
++	KUNIT_CASE(test_mpam_logical_partid_allocator),
++	KUNIT_CASE(test_mpam_partid_pair_preflight),
++	KUNIT_CASE(test_mpam_partid_pair_allocation),
++	KUNIT_CASE(test_mpam_default_partid_selection),
++	KUNIT_CASE(test_mpam_partid_release_retry),
+ 	KUNIT_CASE(test__props_mismatch),
+ 	{}
+ };
+diff --git a/drivers/resctrl/test_mpam_resctrl.c b/drivers/resctrl/test_mpam_resctrl.c
+index b93d6ad87e43f..7fcae7aa2b8d9 100644
+--- a/drivers/resctrl/test_mpam_resctrl.c
++++ b/drivers/resctrl/test_mpam_resctrl.c
+@@ -296,7 +296,179 @@ static void test_percent_to_max_rounding(struct kunit *test)
+ 	KUNIT_EXPECT_LE(test, 4 * num_rounded_up, 3 * total);
+ }
+ 
++struct test_ctrl_update {
++	struct rdt_resource resource;
++	struct mpam_resctrl_dom domains[2];
++	struct mpam_component components[2];
++	unsigned int calls[2];
++};
++
++static bool test_narrowing_enabled_stub(void)
++{
++	return true;
++}
++
++static int test_update_one_stub(struct rdt_resource *r,
++				struct rdt_ctrl_domain *d, u32 closid,
++				enum resctrl_conf_type type, u32 value)
++{
++	struct test_ctrl_update *state = kunit_get_current_test()->priv;
++	struct mpam_resctrl_dom *dom;
++
++	dom = container_of(d, struct mpam_resctrl_dom, resctrl_ctrl_dom);
++	state->calls[dom->ctrl_comp == &state->components[0] ? 0 : 1]++;
++	return 0;
++}
++
++static int test_update_domains_stub(struct rdt_resource *r, u32 id,
++				    bool group_init)
++{
++	struct rdt_ctrl_domain *d;
++	int ret;
++
++	list_for_each_entry(d, &r->ctrl_domains, hdr.list) {
++		struct mpam_resctrl_dom *dom;
++		enum resctrl_conf_type type;
++
++		dom = container_of(d, struct mpam_resctrl_dom,
++				   resctrl_ctrl_dom);
++		if (group_init && id &&
++		    mpam_component_uses_partid_narrowing(dom->ctrl_comp))
++			continue;
++		for (type = 0; type < CDP_NUM_TYPES; type++) {
++			struct resctrl_staged_config *cfg = &d->staged_config[type];
++
++			if (!cfg->have_new_ctrl)
++				continue;
++			ret = resctrl_arch_update_one(r, d, id, type,
++						      cfg->new_ctrl);
++			if (ret)
++				return ret;
++		}
++	}
++
++	return 0;
++}
++
++static void test_mpam_mixed_domain_initialization(struct kunit *test)
++{
++	struct test_ctrl_update *state;
++	unsigned int i;
++	int ret;
++
++	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	test->priv = state;
++	INIT_LIST_HEAD(&state->resource.ctrl_domains);
++	state->components[1].uses_partid_narrowing = true;
++	for (i = 0; i < 2; i++) {
++		struct rdt_ctrl_domain *d = &state->domains[i].resctrl_ctrl_dom;
++
++		state->domains[i].ctrl_comp = &state->components[i];
++		INIT_LIST_HEAD(&d->hdr.list);
++		list_add_tail(&d->hdr.list, &state->resource.ctrl_domains);
++		d->staged_config[CDP_NONE].have_new_ctrl = true;
++	}
++	kunit_activate_static_stub(test, mpam_has_partid_narrowing,
++				   test_narrowing_enabled_stub);
++	kunit_activate_static_stub(test, resctrl_arch_update_domains_id,
++				   test_update_domains_stub);
++	kunit_activate_static_stub(test, resctrl_arch_update_one, test_update_one_stub);
++	cpus_read_lock();
++	ret = resctrl_arch_init_ctrl_domains(&state->resource, 4);
++	cpus_read_unlock();
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, state->calls[0], 1);
++	KUNIT_EXPECT_EQ(test, state->calls[1], 0);
++
++	memset(state->calls, 0, sizeof(state->calls));
++	cpus_read_lock();
++	ret = resctrl_arch_update_domains(&state->resource, 4);
++	cpus_read_unlock();
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, state->calls[0], 1);
++	KUNIT_EXPECT_EQ(test, state->calls[1], 1);
++
++	memset(state->calls, 0, sizeof(state->calls));
++	cpus_read_lock();
++	ret = resctrl_arch_init_ctrl_domains(&state->resource, 0);
++	cpus_read_unlock();
++	KUNIT_EXPECT_EQ(test, ret, 0);
++	KUNIT_EXPECT_EQ(test, state->calls[0], 1);
++	KUNIT_EXPECT_EQ(test, state->calls[1], 1);
++}
++
++struct test_partid_operations {
++	struct mpam_class class;
++	struct mpam_component components[2];
++	struct mpam_class *saved_classes[RDT_NUM_RESOURCES];
++	bool saved_alloc_capable[RDT_NUM_RESOURCES];
++	unsigned int calls[2];
++};
++
++static void test_restore_resctrl_classes(void *arg)
++{
++	struct test_partid_operations *state = arg;
++	unsigned int i;
++
++	for (i = 0; i < RDT_NUM_RESOURCES; i++) {
++		mpam_resctrl_controls[i].class = state->saved_classes[i];
++		mpam_resctrl_controls[i].resctrl_res.alloc_capable =
++			state->saved_alloc_capable[i];
++	}
++}
++
++static int test_component_partid_op_stub(struct mpam_component *comp, u32 ctrl_id,
++					 enum mpam_partid_op op)
++{
++	struct test_partid_operations *state = kunit_get_current_test()->priv;
++	unsigned int index = comp == &state->components[0] ? 0 : 1;
++
++	state->calls[index]++;
++	return index ? 0 : -EIO;
++}
++
++static void test_mpam_abort_all_components(struct kunit *test)
++{
++	struct test_partid_operations *state;
++	unsigned int i;
++	int ret;
++
++	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, state);
++	test->priv = state;
++	INIT_LIST_HEAD(&state->class.components);
++	for (i = 0; i < 2; i++) {
++		INIT_LIST_HEAD(&state->components[i].class_list);
++		list_add_tail(&state->components[i].class_list, &state->class.components);
++	}
++	for (i = 0; i < RDT_NUM_RESOURCES; i++) {
++		state->saved_classes[i] = mpam_resctrl_controls[i].class;
++		state->saved_alloc_capable[i] =
++			mpam_resctrl_controls[i].resctrl_res.alloc_capable;
++		mpam_resctrl_controls[i].class = NULL;
++	}
++	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test,
++							test_restore_resctrl_classes, state), 0);
++	mpam_resctrl_controls[RDT_RESOURCE_L3].class = &state->class;
++	mpam_resctrl_controls[RDT_RESOURCE_L3].resctrl_res.alloc_capable = true;
++	kunit_activate_static_stub(test, mpam_component_partid_op,
++				   test_component_partid_op_stub);
++	ret = mpam_all_components_partid_op(4, MPAM_PARTID_ABORT);
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++	KUNIT_EXPECT_EQ(test, state->calls[0], 1);
++	KUNIT_EXPECT_EQ(test, state->calls[1], 1);
++
++	memset(state->calls, 0, sizeof(state->calls));
++	ret = mpam_all_components_partid_op(4, MPAM_PARTID_COMMIT);
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++	KUNIT_EXPECT_EQ(test, state->calls[0], 1);
++	KUNIT_EXPECT_EQ(test, state->calls[1], 0);
++}
++
+ static struct kunit_case mpam_resctrl_test_cases[] = {
++	KUNIT_CASE(test_mpam_mixed_domain_initialization),
++	KUNIT_CASE(test_mpam_abort_all_components),
+ 	KUNIT_CASE(test_get_mba_granularity),
+ 	KUNIT_CASE_PARAM(test_mbw_max_to_percent, test_percent_value_gen_params),
+ 	KUNIT_CASE_PARAM(test_percent_to_mbw_max, test_percent_value_gen_params),
 -- 
 2.39.2 (Apple Git-143)
 
