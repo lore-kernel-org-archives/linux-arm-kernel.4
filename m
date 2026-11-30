@@ -2,88 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6C1606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:04:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8C0606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pl4BWqgf;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d+42Ra2/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XJVnO2Ec;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RIbNG4dx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FyxaEffqRvS0rLspqOB6l/xmx3Q0hOyEcdR6RI2VRWo=; b=Pl4BWqgfWg9swa
-	Ya0tlWiy+GXuMBnVfx2n/cVuK0mCskagqAIwmrXwD7dJtUGjHv+OCXjFU3xQ30DtKsrMaNlNzJ6sI
-	NZkkugGrGqMXstqZzJdhcuChfXUANJKp8fWIGhh2rYnhnvUGccuZvleZPsKzz+j2n6r+8wlRhagXj
-	XqcGxNwx3lRy6QlGq7/VoL8z7guoGHmrXB7ajuGlgA5UQ4EWc5GuBPhGTqBBETGlz1IeoM4/k5odN
-	2K2LXFXcCc9Lw9Vy7Es4PxA3h9evnww70omWoVsCcoNeyIswAaV4FlrphaqBRuHtwTi5vM7y3TyEW
-	/hkTaI9LUqExxsi5vZRg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sKf2VODE2WsgYEdx7N9wBFqJbO23GUb99pMrUO3fuL4=; b=XJVnO2Ec0PV6e6FnUgtCNywwCe
+	Gei82EVWK+deyQXHBps1U8033Q+9t4TbadJe7TgYsqRyOPsFkdkNciJ5FI/k2stdKLyIWiROdXaUY
+	OTXgNad+OI4yhb5OKYey2hHJoQi/psOfO/oQTOKWCpM1H1w6vWiKTRhFzBr2VaBgOD7iGvNVa4Hzv
+	1nNbBEkqRKRCbLZsc5NXPIc0+GVQkzBC6EN3kVY/ReBA5Lu/FjfthM5OCuuqqwYW7FGcDrjX2/6+O
+	gMp1+B//kQt2MIT20s1mER4NKRr2uL47KX4AsYOwjNh/VGN/339z1zvcehVqBdt9MWWBAvTI2Scvt
+	zeGBzcUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzwa-00000004OQL-304Y;
-	Mon, 30 Nov 2026 11:53:16 +0000
-Received: from mail-m1044.netease.com ([154.81.10.44])
+	id 1xY13v-00000004cMm-0RaF;
+	Mon, 30 Nov 2026 13:04:55 +0000
+Received: from m16.mail.163.com ([117.135.210.2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzwD-00000004O05-0F8i;
-	Mon, 30 Nov 2026 11:52:54 +0000
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e29;
-	Mon, 30 Nov 2026 19:52:48 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Andy Yan <andyshrk@163.com>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
+	id 1xY13I-00000004c56-1tZ8
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 13:04:21 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sK
+	f2VODE2WsgYEdx7N9wBFqJbO23GUb99pMrUO3fuL4=; b=RIbNG4dxwBwhgRLCKq
+	ZyAlDlS/6pAZ8wSupZM92Q2L9TDSjYbdwEfyCpTDTfxiX/c3gzU8uqTBIXsu3q2Z
+	HdIMKv29cEi5Tl2w+zd+uJVrRouKrqw34uL6bgjQFlM1A8gPRt7DsKoVp/z8zVWs
+	63aWYO3gibbyRimdvGdMQdNfs=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3_xs2dA1rAW5oLQ--.55436S2;
+	Mon, 30 Nov 2026 21:03:51 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: abelvesa@kernel.org
+Cc: peng.fan@nxp.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	kernel@pengutronix.de,
+	festevam@gmail.com,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 05/20] drm/bridge: analogix_dp: Take a runtime PM reference in bridge detect
-Date: Mon, 30 Nov 2026 19:51:37 +0800
-Message-Id: <20261130115152.1797928-6-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
-References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] clk: imx8ulp: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:03:48 +0800
+Message-ID: <20261130130348.78719-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4cedb703a8kunm7cbe3259a51838
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGB9JVk5LGBpMSh4ZSUseGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=d+42Ra2/nNFMdHAri0HixptkHCIEZfGyjWLXQXk1QezSzmjgdTtUqNEkKwmPOV0GtvytPpNCgkFz1YxcG/chM4kSXup6e1C6qvIdix5hX3BKWC0B810PzGMA7AAOP5IZQeYPwE/5F48CYXIFHRimY81jUITevALXDn2xsRLCPl0=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=FyxaEffqRvS0rLspqOB6l/xmx3Q0hOyEcdR6RI2VRWo=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID: _____wD3_xs2dA1rAW5oLQ--.55436S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4DJF4kGF4rJr1kCw4fAFb_yoWkArc_W3
+	Wvqry7AanY9rZrCF1Dur1fZryFvan5urn7XFs093s3X347Z3Z7Krs09Fn5Xr17G3y8WFyD
+	Xw4IkrWUCr13KjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRiveH7UUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hdIEWsNdDctigAA3i
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_035253_357552_1ECFEB5C 
-X-CRM114-Status: GOOD (  12.54  )
+X-CRM114-CacheID: sfid-20261130_050419_294946_6B82DA4E 
+X-CRM114-Status: UNSURE (   8.78  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,57 +81,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The analogix_dp_bridge_detect() calls analogix_dp_detect_hpd(), which
-reads the controller registers and may write them for the force HPD
-fallback. The connector is polled and can be queried by userspace at
-any time, so this runs while the device is runtime suspended when the
-display is disabled.
+clk-imx8ulp-sim-lpav.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but CLK_IMX8ULP does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Take a runtime PM reference around the HPD check, and report the
-connector status as unknown when the device cannot be resumed.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Fixes: 2b77a2918c5d ("drm: bridge: analogix/dp: move hpd detect to connector detect function")
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+The issue was found by our static-analysis tool and manually reviewed.
 
+Fixes: fdc1dc7dd53b ("clk: imx: add driver for imx8ulp's sim lpav")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
+AI assistance: gpt 5 (patch preparation and review).
 
-Changes in v7:
-- Add this patch to take a runtime PM reference in
-  analogix_dp_bridge_detect(), as the register accesses behind it may
-  run while the device is runtime suspended.
----
- drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/clk/imx/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-index 46d4dd9d7cd7..b9f4e5757fc5 100644
---- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-+++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-@@ -908,9 +908,14 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
- 	if (dp->force_connected_mode)
- 		return connector_status_connected;
+diff --git a/drivers/clk/imx/Kconfig b/drivers/clk/imx/Kconfig
+index b292e7c..c27e0cb 100644
+--- a/drivers/clk/imx/Kconfig
++++ b/drivers/clk/imx/Kconfig
+@@ -106,6 +106,7 @@ config CLK_IMX8ULP
+ 	depends on ARCH_MXC || COMPILE_TEST
+ 	select MXC_CLK
+ 	select AUXILIARY_BUS
++	select REGMAP_MMIO
+ 	help
+ 	    Build the driver for i.MX8ULP CCM Clock Driver
  
-+	if (pm_runtime_resume_and_get(dp->dev) < 0)
-+		return connector_status_unknown;
-+
- 	if (!analogix_dp_detect_hpd(dp))
- 		status = connector_status_connected;
- 
-+	pm_runtime_put_autosuspend(dp->dev);
-+
- 	return status;
- }
- 
--- 
-2.34.1
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
 
