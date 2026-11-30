@@ -2,91 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E98606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:59:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3CE606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KQX9hM0O;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=G4igDCCQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EoWTHOj2;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FqNMLAYx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HrJaQ4IGLrTeqJ8I6ef+9LA4sxmOsqML/877ZscWApY=; b=KQX9hM0OIgLsVR
-	ftJwirL396bgg8WksCQ/Z2c1F6wg9EX0KnJuwWANPEAbmWvrUxTWHPRn4MBbYkapVclgJrrlxWRP1
-	cRyZTO0BbMUypkAmLGpbhqVj38ACWQkpq/41NTRX6k+fC9a3k2dRUWqhO/qaVW9hLSxDWHA+gm/gN
-	RBVxr0nAXzOY/3v15Vo4F/OWr9B6cXbUSr9WhbgwAg4GtT1Dec0HUhuULUhQ459/1sx5/Y6UrcVrg
-	pco0Cv/rVqQ9Z+Ip8/ianlZ012xCvxLXJIzMc3jR283CZKACXpoAqMjVR7R5fsG6GQl29UVqpvJlz
-	bkwfLjEAB7WfjcEqGbWA==;
+	List-Owner; bh=t5U2fWCXh1d9lTojfSJQAZXZwsxGgDk2I/SJgtF+r5o=; b=EoWTHOj21X88cW
+	YC4hX6vOzenu6FmNO3gSua1BGIbnpMTuF81I2fAQnbxA3Kfg5Zdt3f6ZaegbTgIaamQeETAv+kNyR
+	5lDRGcSYZUAnicrzBEB6Sbj6D3/E6F5PrlGeuCbdSYHvjB608ezWhkL/j0TNJk4mIE0iUijAWyZJm
+	hikzkiuFZkMxHfUNdkd40L+FFYJjmqKzsPZV+FOWywmejZbnr9dXbxwYOwHmWE0vGqcooVoEHTLjx
+	EpSUlFfvWW9zYNoj/XO3VPxBy//Xx/GVpVYSiWeQ4+hA0TC7PAK904GMd+F8MgV8FD3oEGS9yoi5A
+	onrkMhMwJcLwDe6cy56w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2t-00000003Ino-2dQa;
-	Mon, 30 Nov 2026 05:35:23 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXvNl-00000003UH6-1wJM;
+	Mon, 30 Nov 2026 07:01:01 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu2f-00000003IdT-0jn0;
-	Mon, 30 Nov 2026 05:35:10 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id AC2FF4585E;
-	Mon, 30 Nov 2026 16:35:00 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016900;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HrJaQ4IGLrTeqJ8I6ef+9LA4sxmOsqML/877ZscWApY=;
-	b=G4igDCCQhnS6PnDsffyCR533OMdnpxqyT9Kkjxiim999oWmKMDFZAt3cmAcxGEwhqbbJPt
-	2F6WWm4eclvDhAgFkBvS3du/zD62y8hO5/2HL475FVUSVppN71mVuBhACEWnc/P8QgrACZ
-	xQkcUyT13PjnZe88MNNo6n+PlczSo78iOdE8+KV3Doo4hIpH3YKFqD/jfNhlRQBbrcbP4J
-	iYaWOP17d+mph6oHIWROStV5Z1hX8ET1Ak2x4RA2OLptFRYnf5WfDWt4OD7AhR+mOSwep5
-	9LA0pLUEuvEd4YyHDB19bGMZ0FILru6Su0+4+grmgtp+ujqr6dl9elx+ma8w2g==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	submission (Linux kernel style) which matches the sender's personal
-	domain (alastair@d-silva.org) and the recipient's personal domain
-	(alastair@d-silva.org); there are no phishing indicators, no sense
-	of urgency, and no external links; the content is a standard developer
-	"Signed-off-by" message regarding hardware clock implementations.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 04/14] clk: sunxi-ng: sun60i-a733: Add USB2 bus and sys clocks
-Date: Mon, 30 Nov 2026 16:33:59 +1100
-Message-ID: <20261130053428.253765-5-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	id 1xXvNf-00000003UFQ-1Z5F
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 07:00:57 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Qyfod0UH0kNjdjrIcaRZti1/jdQbiAG2JxNfqbIOORURR+ifCdLRrhx26qyKJywfks2mKGe6qZw+FvBTxLBVRZLdLBE/cIRAsaSjtf+vgG9ZQiA1y3cvrDeQLERXk4CAe5O7Gifyq4RfEN/0ojU2G28kA7yEwZ59O82pQF+tFiMseqvJO89iKLlTI+l4a7EmHWGvU5CRG+/JK4YkRPF3dUmovNL2Tld90i//WhZwJd4hasQpbIJye7Nh6E+X4aO0GBDsbwYTL4lWEY6FNmnOM8lI/DGhdjZYoG7Bq8y4dFo1r/eaCMrxYZZ0MnypusknmGQfaS7kN9wQtr+CqqgPpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=t5U2fWCXh1d9lTojfSJQAZXZwsxGgDk2I/SJgtF+r5o=;
+ b=dWX5VQ1eKWsUSUD+MPvOIqtUYzQcscoiRq9QFcVGaauIwppk7hBUcwuSvklwsfgY5R/u/hxFagtcrfK6fPwPQeTVtNjo4JyoKovysCSP4AkOyexSCT1IP9armE0wxoSNQk484gjB1aImuYUVsaBd1kqesPoHLDCGDpj6KYxpu+LOF7VugHmhQ7IioWHN8Tbx1FyApAAaXCJ86Aj5w+dbHF+hRRL2/rhY6nWelYDK2lcWzTwadxHPmLDQFkMsMyTr4SLI7ta7Rs6gZYikiXgKS21Vwa7bs8WyXRGjVzuRxN2mdkdr6vg8zDgG7tG69DOFPKbGBb6Zp1jgPWH1FjJFjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=qq.com smtp.mailfrom=foss.st.com; dmarc=fail
+ (p=none sp=none pct=100) action=none header.from=foss.st.com; dkim=none
+ (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=t5U2fWCXh1d9lTojfSJQAZXZwsxGgDk2I/SJgtF+r5o=;
+ b=FqNMLAYxKQ2QcTH5clxegSHJ52U5to1qGf2JVI2vL9YCCkRu5Sy5mZEBAEvNpiXnSSvLaL/qPaUdeU2Kg2GmG2swLNepoWkGgd3LLI8ZWp289QB98Nk5vsKbtqmr4LNJTSDgYzNVAXq1LHFVQ5o8WhasCImqxlrPZ6o8BwAC9yriRelF0DROL3yfmt5irlNvo/WM9WXDeJhiHxx9Lkwagzpd8zJVpAMLTakq/Yn+oZx5leP2EtKVahuIRFI3m5+ZpBCGJqRpA1CqUbUMgiHeXQQ7AL427g0oGaLye9iqQrqbGZWrZcWkldhVeiGSrmnN0l57LM3nX8smU712zUZncg==
+Received: from VIZP296CA0008.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:2a1::8)
+ by DU0PR10MB6273.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:3ec::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
+ 2026 07:00:46 +0000
+Received: from MI3PEPF00008488.eurprd02.prod.outlook.com
+ (2603:10a6:800:2a1:cafe::1c) by VIZP296CA0008.outlook.office365.com
+ (2603:10a6:800:2a1::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 07:00:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MI3PEPF00008488.mail.protection.outlook.com (10.167.240.135) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 07:00:44 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 08:01:49 +0100
+Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 30 Nov
+ 2026 08:00:43 +0100
+Message-ID: <e7790eb1-d7e6-4556-8087-cc6aa9f6608f@foss.st.com>
+Date: Mon, 30 Nov 2026 08:00:36 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] memory: stm32-omm: fail probe if runtime PM setup fails
+To: Jiawen Liu <1298662399@qq.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>
+CC: <linux-kernel@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>
+References: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
+Content-Language: en-US
+From: Patrice CHOTARD <patrice.chotard@foss.st.com>
+In-Reply-To: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008488:EE_|DU0PR10MB6273:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8ea649b2-4557-415a-f4da-08df4eafa7c2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: bgkGpngoow6ZUn80WHXeFroCYhL8lprfcr0j+uNrVIhDAZT2/OYk3eqo0s/tMQxvBWln4R6Mik5zPqQXT+Hb0r6QRm8VLN1Bf21Ln1FgPlQ5JCSJm769X5l//87NVY/rA7kLYyhxUhh5NWpLq9MI6Qc2hcEtziZSlkjhFgdJQ+6V54xQJFbPZAEIj5QnqGtG3dMqlVwEt4YprloL2pKnc6w/B4m/IURl4856lWTSmVJreAUEqnWTaZnfo6IncDSKustK4gFRc/yGRQC2osgulK7pNlGMBzkWbcxj6XCa+d0l4Tx4KbouHYo+ZI/+FTuzLpWm2KgCd2Pb95D4k3gw7DXmTLJGewULVvLMNJqCFvqkQe+92a8yMXgDboiP0hkGa4mnHQKMS1rULhAgoh9Ql/1TCjK/JusFAGqG4t7QX6ll3TPxYDhItfvtF0THzmMr6DYvXwFIYULrQKV2s+8+8cH/JzQe9D3hAZAEBZ2eNVIA/vuPnWJXZL9Bh5HR5unowG8GVCFUAbyyyIUFhmeF0L5f39boRec5OrK/GpXRrNmJnoLWQrW25tAQl9RCoD18bODitcz+g6uTnJrLeBbR+k3ZZBExFHRA1Jban2be6khOSoe1F9eJb6MdpwIHg2NcjZ7cksmwmyCrX7mpuGJFCcCkt0+iJUtM08TD1TBOa/XpGtiPVJlV1VDiM/pJeKnmyCvJlmBCfYirEKDDVnzC6A==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: tsO5SpSYHi37IDz4BOgeLrkOZbBhreuIbK8r8qBs3t6a5Xg0TqPa7QEedUnt54MUNyi4pHml4AlDGQa0nuNRT2wKoIZhu45wU7qpgFdJd4sq+DPwQMybLyxQi+CjowSjf3IxANyuoKgucE+tFDXAx0K7I/MQmCDMQxK/NQPY9e0jTgtSYd78IBC34xz1/AAPkY8vSXzihxfEGbNUpFuV+pa7NxUpyUgAgDMI2yro3cUxpsd95FujBbeAF1ytJZzEyTn2a7fmBgm+5091IQ96164CNT9FuQKO/O8P6tgtRxZFpuBbv4kqKcU9GNnrZpeZ2gwskoQOwV7+ZJyQvzA7SflHRsBpTsb6gKsAoNaj4emKwADwJu/WRfETMIgqioZ+CgY0naDLb9hR4Kl58mu3MtYhYfZPg2jDayZjUvcFgzFnv8pk3MTHWk/ohtJfn0BS
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:00:44.9370
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8ea649b2-4557-415a-f4da-08df4eafa7c2
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008488.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB6273
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_213509_609169_A3E092E7 
-X-CRM114-Status: GOOD (  11.61  )
+X-CRM114-CacheID: sfid-20261129_230055_754831_E44E9463 
+X-CRM114-Status: GOOD (  15.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,66 +127,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement CLK_BUS_USB2 and CLK_USB2_SYS gate clocks for the A733 USB 3.0
-controller.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- drivers/clk/sunxi-ng/ccu-sun60i-a733.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-index 958a2a2bcf76..ef22e82a4e05 100644
---- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
-@@ -1317,6 +1317,8 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(usb2_mf_clk, "usb2-mf", usb2_mf_utmi_paren
- 				      BIT(31),	/* gate */
- 				      0);
- 
-+static SUNXI_CCU_GATE_HWS(bus_usb2_clk, "bus-usb2", ahb_hws, 0x135c, BIT(0), 0);
-+
- static SUNXI_CCU_M_DATA_WITH_MUX_GATE(usb2_u3_utmi_clk, "usb2-u3-utmi", usb2_mf_utmi_parents,
- 				      0x1360,
- 				      0, 5,	/* M */
-@@ -1569,6 +1571,8 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(isp_clk, "isp", isp_parents, 0x1860,
- 
- static SUNXI_CCU_GATE_DATA(res_dcap_24m_clk, "res-dcap-24m", hosc, 0x1a00, BIT(3), 0);
- 
-+static SUNXI_CCU_GATE_HWS(usb2_sys_clk, "usb2-sys", mbus_hws, 0x1b30, BIT(0), 0);
-+
- static const struct clk_parent_data apb2jtag_parents[] = {
- 	{ .hw = &sys_24M_clk.hw },
- 	{ .fw_name = "losc" },
-@@ -1855,6 +1859,8 @@ static struct ccu_common *sun60i_a733_ccu_clks[] = {
- 	&usb2_mf_clk.common,
- 	&usb2_u3_utmi_clk.common,
- 	&usb2_u2_pipe_clk.common,
-+	&bus_usb2_clk.common,
-+	&usb2_sys_clk.common,
- 	&pcie_aux_clk.common,
- 	&pcie_axi_slv_clk.common,
- 	&serdes_phy_clk.common,
-@@ -2189,8 +2195,10 @@ static struct clk_hw_onecell_data sun60i_a733_hw_clks = {
- 		[CLK_FANOUT1]		= &fanout1_clk.common.hw,
- 		[CLK_FANOUT2]		= &fanout2_clk.common.hw,
- 		[CLK_FANOUT3]		= &fanout3_clk.common.hw,
-+		[CLK_BUS_USB2]		= &bus_usb2_clk.common.hw,
-+		[CLK_USB2_SYS]		= &usb2_sys_clk.common.hw,
- 	},
--	.num	= CLK_FANOUT3 + 1,
-+	.num	= CLK_USB2_SYS + 1,
- };
- 
- static const struct ccu_reset_map sun60i_a733_ccu_resets[] = {
--- 
-2.53.0
+On 11/29/26 14:44, Jiawen Liu wrote:
+> stm32_omm_probe() ignored a failure from devm_pm_runtime_enable(). The
+> helper rolls runtime PM back when action registration fails, but probe
+> could continue and later require runtime resume while runtime PM was
+> disabled.
+> 
+> Propagate the setup error before configuring the OMM or populating its
+> children.
+> 
+> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
+> ---
+>  drivers/memory/stm32_omm.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
+> index e5d646e0a13cf..2d0c8fe7625be 100644
+> --- a/drivers/memory/stm32_omm.c
+> +++ b/drivers/memory/stm32_omm.c
+> @@ -337,7 +337,9 @@ static int stm32_omm_probe(struct platform_device *pdev)
+>  
+>  	platform_set_drvdata(pdev, omm);
+>  
+> -	devm_pm_runtime_enable(dev);
+> +	ret = devm_pm_runtime_enable(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to enable runtime PM\n");
+>  
+>  	/* check if OMM's resource access is granted */
+>  	ret = stm32_omm_check_access(dev->of_node);
 
+Hi Jiawen
+
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+
+Thanks
+Patrice
 
