@@ -2,100 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EC4606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48935606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jy0lSkSn;
-	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=b3FkolcK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ThFx3hWH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=ZYlAbQDB;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=WyV5AIhY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=; b=Jy0lSkSnDr5V0G
-	T9GvIos/xapkxuvGW460fITqd1kwPIIJQKtbWA/PfRnNqroklqawlqNkf4gqDMRxEaouythch+3tS
-	LtQ4nZuxkcmHA9Z6ZwG93b8knlhxxZdSXwrkS2NlwXmBkW9720llgq/jrhjBRfdE82fdxo/l/ggVl
-	WoWyI7WKZjYwa1QoANZVUYA9v8XWcwH1DA1CbPrFxqOncs0M03go8aIdv7b8dPqeg0la2G30fOnJS
-	D3sNb0ZKbVbNJ2cAOqJu3I1Z5W9GWrG7tYcuZ6KCvyC2v7B2hVqiFoHQ6IoiVNoMYPNDqUH5OxcaX
-	oFdSl/DTj4erB6RdL5/w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=BmIZY9W1Zpi+dDNRiNebCtu2jjmlrlSmrBb1MqenUNs=; b=ThFx3hWHo5qaPN+kotlNFszsDX
+	YXf7REsj97NTktVDFfFcioKQlC8G2KjedHcLsIHegigZcMAcn1FA10w+9OaICTKTvkGqn2y2C5btE
+	Xu7yyQxR+2mCDSLIkR43ebS5zhtxmav8hI+m7bbuWZoShR/sAPjeoQCC9GNJtXpSWJiEQiTaf/9Zt
+	R91Qk/9hrBH2MT+vI3gDcQ8bzl5bm4qhRpa13ki/9B0Q7cX8uKte42Fn2Fhy8klOWcdkXIWIbO82U
+	aVV4ChWiKGpPlWmbmCh1L8JHoeF+BAXA7q/cbmnr/znWn3hKgDf6I0iRKk3XG7co7Ei5fstmq6ScU
+	XLyB9OHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs2N-000000036p1-0Az0;
-	Mon, 30 Nov 2026 03:26:43 +0000
-Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
+	id 1xXs2t-0000000374D-2W6s;
+	Mon, 30 Nov 2026 03:27:15 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs1v-000000036fH-0gK3
+	id 1xXs2O-000000036pS-0Iah
+	for linux-arm-kernel@bombadil.infradead.org;
+	Mon, 30 Nov 2026 03:26:44 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=BmIZY9W1Zpi+dDNRiNebCtu2jjmlrlSmrBb1MqenUNs=; b=ZYlAbQDB+HkLi6pLrKbZUFKKzJ
+	MmLAFuHqvMGtqAekSCU6QYZaZYy3X/JCT8eY5mpd3EDoFdrh2oCtAjgDfJBM1MI34vHwIQvXjR86c
+	cWwp7Rwc46HHonZuT+tISACz47H0zn4OtOKVl3ck/Nx4JBW8J1xSabzM7dRelouH1U6Sk7rJclXqk
+	9yonBBO671MTIz3Sn/c06bTR8nrxSggf37EF9015/3dmPf3WoA5e1EM1uMYCyI6Sw80PXjeV5iLdJ
+	VicYcmdqbnIDoALTzKF3Wu0Yq3HYWj982t5GhQD+fylmldl3pY8AEQcGI0t+5o6XiCxeAhu8rYUFs
+	sUMPbZGg==;
+Received: from canpmsgout02.his.huawei.com ([113.46.200.217])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXs1A-00000005OhF-2qba
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:26:18 +0000
-Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-380c28f9e35so10911033eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 19:26:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796009174; x=1796613974; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-        b=b3FkolcK4T9N29GGTNi3r7tNz5ZaECkIzSINlj/C/IVENh+t6Y3pTSX+XQGKTnNA9K
-         uHeEfeNJWRSkQx1ucPFFnZXUzLqV66RzvdoRabPjJaQEepZj5czniNJE7L0arC8rNaiJ
-         ArpGqHLYlY/702jg6wqVgxRzhyu3B+2/eBXrWAgdQJUC1hvDFeDajGGu573LRQ5ZX3/H
-         WktvsXcVH7wjbYqiHDNfgJZdXUQz1YCKCEe9kKly5qAyVFN618FjAhIm3HvkP631nikH
-         ON/p3mQSO1xWPBLpppE8nNbnGB4VuJxqhkXKJMtwZzr4wooGwRP20Yq/u5vWguvc1xN/
-         WkRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796009174; x=1796613974;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
-        b=IOsYYspZwWMKmyaZto9EYrhPc6DRk/Byg4b1zEOjyKEjJsMP6zd5z/n7eHwhZnOqNm
-         aNXTq0E6Mj/qRZk9LBq/79KfnspY9tiZp3aIUN2D1gv8fJFbwN6Yu8Uj6REhqKjOXVlQ
-         X4Jx1oKFjTN5UdXUp0ALLiXnKMBnzkgY/BKFjG1iuUL0DMwp/MXcQLLZKAMpINrUoKLF
-         5iJYYjQw2TZIQEOVAkHtR/g/THahLqu2Pxtl3LEHwWm/5QgsnyYeZPspp1tLmqJ5N0XN
-         Mv+JKZ0ab1kWVOiy/dvxVGGNSrWjkw3CRtF1ZFv7u8RC461yxRAEK59zBiXjypfdGjQ2
-         L0kQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNnyZTA+kd9fTxHYAVeIt6bCJRisPMbcHLJrlue/3JAXXFRBsmFDGC98vxZZP5xkpYHWWePFYXegeSrEnqHiMS@lists.infradead.org
-X-Gm-Message-State: APuU4Z92OgjAcofu0HDXNpC5dHY9FfFxgqJFj8YLeSrEVKsOS65OdBZE
-	h2eMEoSShD8goIIEzD/w52Wqfmkql2UmMLAFj0O+93T+Vttkf3Y3C7ZZfLLyU6R6QCI=
-X-Gm-Gg: AZFdTZcGD+KxJeyeMqUE31oDYBnuNUTI0NFcRFPlKlLsBGjwHIljYAD3zRjptCJoy5g
-	7uWGJV0SUpywI16Tv8vsFG77KHWKADiU17F8PXRPZg8dKSjKza2w/lLL5kEwzJHOb6W27gYUDon
-	8Biap1t/bZ5olH9NE5gqwOqKxufa5twBoZURn5sy5OkIOitahe59RUpVB9XfnKAzwkcgJFi8GxH
-	JAZ5UYBpkwYEGqc1eM/k/upeo/6cXl5IIzvWXyrgvrcKMREBxSRw7B7ClfmxOBRoxWfYT4xz3KF
-	LHpT+3VxOB8tMt6KGqCA2FYYMmPK7An0Sq+HyVSxg4TW05QHetRurqeNME0sx18aiTGGZR8XhRR
-	y+u15Jb78hx66oCwSs+nm4zuNfyBLaBciaOaVEs1Scf4tNq1D8nzNA6Nn3c9H8czZLT1AVCyyWp
-	s8COpNTN3SgwDHTKvnprSPa6Io6/edOV785aDzHaHW/D2xAtLLgYYWM7MtwBEaaQcheLOj8wH1o
-	jIvVZQqPiTFQ2CHqcDF4Xxm175Vjq8TM8J72dfE7PxL3Ocses5z/2ARdHIylfk4R/dblnnK+Pnd
-	Pt0mlQyyXYwalyPPdgQF2wix
-X-Received: by 2002:a05:7022:4181:b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b5568abf0bmr43579250c88.4.1796009174316;
-        Sun, 29 Nov 2026 19:26:14 -0800 (PST)
-Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm66048806c88.11.2026.11.29.19.26.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:26:13 -0800 (PST)
-From: Raymond Berger <ray.berger@archive.org>
-To: dev@deq.rocks
-Cc: Sven Peter <sven@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
-Date: Sun, 29 Nov 2026 19:25:06 -0800
-Message-ID: <20261130032506.27039-1-ray.berger@archive.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-4-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-4-dev@deq.rocks>
+	Mon, 30 Nov 2026 03:26:40 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=BmIZY9W1Zpi+dDNRiNebCtu2jjmlrlSmrBb1MqenUNs=;
+	b=WyV5AIhYW7Ek9JxZxVUXHu8Ll6FCQ0GZkCub0D0Mos37a3RnMqvXlueS05h8x7dEFgZgL9d/a
+	zA+QCs+z7nEU1qiBODRUc0LLs++ZSFFDc9ryOpT7WeeFjAMXPfWDzmex6JWWPU09gS2IAISsX6O
+	wnpS/kSRnm+07gTN8pshuf4=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jd8WB3CNmzcZxt;
+	Mon, 30 Nov 2026 11:23:50 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id A24D240591;
+	Mon, 30 Nov 2026 11:25:04 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 11:25:03 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>,
+	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <tan.shaopeng@fujitsu.com>, <quic_jiles@quicinc.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH 06/12] x86,fs/resctrl: Let the architecture refuse RMIDs
+Date: Mon, 30 Nov 2026 11:24:41 +0800
+Message-ID: <20261130032447.3400694-7-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130032447.3400694-1-ruanjinjie@huawei.com>
+References: <20261130032447.3400694-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_192615_220871_9BD511F1 
-X-CRM114-Status: GOOD (  16.02  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_032538_240193_D11D2A6E 
+X-CRM114-Status: GOOD (  18.85  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,68 +106,141 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 02:25:01PM +0100, Andre Eikmeyer wrote:
->  static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
->  {
-[...]
-> +	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
-> +				  &bcm4377->link_ctl);
->  	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
->  				   PCI_EXP_LNKCTL_ASPMC);
->  }
-[...]
-> @@ -2425,6 +2436,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
->  	if (ret)
->  		return ret;
->
-> +	if (bcm4377->hw->disable_aspm)
-> +		bcm4377_restore_aspm(bcm4377);
-> +
+resctrl allocates an RMID by walking a free list over the whole rmid_idx
+space. An architecture that assigns the counters from a shared pool caps
+the monitoring groups to the number of counters while the default
+assignment mode is used, and needs a way to tell resctrl which RMIDs are
+beyond the cap. The rmid_idx space itself cannot change: rmid_ptrs[] is
+set up on the first mount, and RMIDs in limbo outlive an unmount.
 
-I think ASPM can end up off for good when a probe fails between these
-two. Any error return between bcm4377_disable_aspm() and
-bcm4377_restore_aspm() (enabling the device, BAR mapping, OTP read,
-IRQ setup, firmware boot, RTI setup) leaves ASPM cleared in LNKCTL.
-The next probe, after a rebind or a reload, saves that cleared value
-and later "restores" it, so ASPM stays off until reboot. Restoring the
-saved value on the error paths, for example with a devm action
-registered right after bcm4377_disable_aspm(), would avoid that. I
-haven't written or tested such a change.
+Add resctrl_arch_rmid_valid() and skip the RMIDs the architecture
+refuses in resctrl_find_free_rmid().
 
-Failed probes do happen on this MacBookAir9,1. With all three patches,
-Bluetooth hung during setup on most boots, and on the rebinds that
-followed, probes often failed with -110 (firmware boot timeout) before
-one succeeded. On those boots lspci showed ASPM disabled on the
-Bluetooth function afterwards; after a clean probe it shows L1
-enabled. The timeouts themselves came from outside this series:
-brcmfmac's probe reset the whole chip while hci_bcm4377 was still
-starting, because my distribution loads hci_bcm4377 first. Loading it
-after Wi-Fi is up fixed that (50 of 50 clean boots, 10 of them with
-all three patches).
+resctrl_find_cleanest_closid() only considers the CLOSIDs that can
+allocate one of the remaining RMIDs, so a CLOSID whose allowed RMIDs
+are all in limbo does not hide another one that has a free RMID. When
+no CLOSID can, the first unusable one is returned, and alloc_rmid()
+then reports why the RMID allocation failed. A CLOSID with no RMID in
+limbo has all its RMIDs on the free list, so it is taken without
+scanning the list.
 
-ASPM on the Bluetooth function is what moves the package C-state here.
-Idle, with its ASPM bits cleared by hand (setpci) and then restored to
-what 3/3 leaves, each pair measured back to back in one boot:
+The hook is a no-op on x86 and, for now, on MPAM.
 
-  AC, screen on:       PC3 28%, 2.49 W  ->  PC6 22%, 1.97 W  (package)
-  AC, screen off:      PC3 55%, 1.51 W  ->  PC6 54%, 0.90 W  (package)
-  battery, screen off: PC3 54%, 1.45 W  ->  PC6 53%, 0.93 W  (package)
-                       3.35 W  ->  2.67 W  (whole system, discharge)
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ arch/x86/include/asm/resctrl.h |  6 ++++++
+ fs/resctrl/monitor.c           | 29 +++++++++++++++++++++++------
+ include/linux/arm_mpam.h       |  6 ++++++
+ 3 files changed, 35 insertions(+), 6 deletions(-)
 
-Your commit message says this model reaches PC8; here it stops at PC6
-(PC7 to PC10 stayed at 0 where I logged them). Did your PC8 run
-include other changes?
+diff --git a/arch/x86/include/asm/resctrl.h b/arch/x86/include/asm/resctrl.h
+index 8f6edcdcfd87..0cd5e17857a4 100644
+--- a/arch/x86/include/asm/resctrl.h
++++ b/arch/x86/include/asm/resctrl.h
+@@ -181,6 +181,12 @@ static inline u32 resctrl_arch_rmid_idx_encode(u32 ignored, u32 rmid)
+ 	return rmid;
+ }
+ 
++/* x86 can use every RMID */
++static inline bool resctrl_arch_rmid_valid(u32 closid, u32 rmid)
++{
++	return true;
++}
++
+ /* x86 can always read an rmid, nothing needs allocating */
+ struct rdt_resource;
+ static inline void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r,
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 6da838a41200..b9896a0df35b 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -216,12 +216,13 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+ 		 * to be if it were used with this CLOSID.
+ 		 * If the CLOSID is irrelevant on this architecture, the two
+ 		 * index values are always the same on every entry and thus the
+-		 * very first entry will be returned.
++		 * very first entry will be returned. Skip the RMIDs the
++		 * architecture does not allow.
+ 		 */
+ 		itr_idx = resctrl_arch_rmid_idx_encode(itr->closid, itr->rmid);
+ 		cmp_idx = resctrl_arch_rmid_idx_encode(closid, itr->rmid);
+ 
+-		if (itr_idx == cmp_idx)
++		if (itr_idx == cmp_idx && resctrl_arch_rmid_valid(closid, itr->rmid))
+ 			return itr;
+ 	}
+ 
+@@ -235,7 +236,9 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+  *
+  * MPAM's equivalent of RMID are per-CLOSID, meaning a freshly allocated CLOSID
+  * may not be able to allocate clean RMID. To avoid this the allocator will
+- * choose the CLOSID with the most clean RMID.
++ * choose the CLOSID with the most clean RMID. A CLOSID the architecture
++ * cannot allocate an RMID for is skipped: some of its RMIDs may be refused,
++ * and the rest may all be in limbo.
+  *
+  * When the CLOSID and RMID are independent numbers, the first free CLOSID will
+  * be returned.
+@@ -245,6 +248,7 @@ static struct rmid_entry *resctrl_find_free_rmid(u32 closid)
+ int resctrl_find_cleanest_closid(void)
+ {
+ 	u32 cleanest_closid = ~0;
++	u32 unusable_closid = ~0;
+ 	int i = 0;
+ 
+ 	lockdep_assert_held(&rdtgroup_mutex);
+@@ -262,6 +266,16 @@ int resctrl_find_cleanest_closid(void)
+ 		if (num_dirty == 0)
+ 			return i;
+ 
++		/*
++		 * Leave a CLOSID that cannot allocate for last so that
++		 * alloc_rmid() can still report why the RMID allocation failed.
++		 */
++		if (IS_ERR(resctrl_find_free_rmid(i))) {
++			if (unusable_closid == ~0)
++				unusable_closid = i;
++			continue;
++		}
++
+ 		if (cleanest_closid == ~0)
+ 			cleanest_closid = i;
+ 
+@@ -269,10 +283,13 @@ int resctrl_find_cleanest_closid(void)
+ 			cleanest_closid = i;
+ 	}
+ 
+-	if (cleanest_closid == ~0)
+-		return -ENOSPC;
++	if (cleanest_closid != ~0)
++		return cleanest_closid;
++
++	if (unusable_closid != ~0)
++		return unusable_closid;
+ 
+-	return cleanest_closid;
++	return -ENOSPC;
+ }
+ 
+ /*
+diff --git a/include/linux/arm_mpam.h b/include/linux/arm_mpam.h
+index 002f56e15362..76c192302bc6 100644
+--- a/include/linux/arm_mpam.h
++++ b/include/linux/arm_mpam.h
+@@ -63,6 +63,12 @@ u32 resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid);
+ void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid);
+ u32 resctrl_arch_system_num_rmid_idx(void);
+ 
++/* MPAM does not limit the RMIDs yet. */
++static inline bool resctrl_arch_rmid_valid(u32 closid, u32 rmid)
++{
++	return true;
++}
++
+ struct rdt_resource;
+ void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r, enum resctrl_event_id evtid);
+ void resctrl_arch_mon_ctx_free(struct rdt_resource *r, enum resctrl_event_id evtid, void *ctx);
+-- 
+2.34.1
 
-With ASPM actually on (after a clean probe; in my earlier runs failed
-probes had left it off), resumes with all three patches were fine
-apart from the rtcwake one in my 2/3 reply: 7 of 7 with Bluetooth
-unbound around suspend from userspace (ASPM on again after each), and
-8 of 8 that went through the re-probe from 2/3, alternating ASPM on
-and off before suspend. That's too few to rule ASPM out, but it
-doesn't seem to trigger that failure by itself.
-
-Tested-by: Raymond Berger <ray.berger@archive.org>
-
-I used Claude Opus 5.5 to help run these tests. It spotted this issue
-while going through the code.
 
