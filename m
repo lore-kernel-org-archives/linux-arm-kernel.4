@@ -2,77 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4E2606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 19:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B95AC606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 19:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wj/hn8rg;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nVJ+T8kf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ynpyIZB2;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=yJ/pUYVH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ypRiE0PLvbTeq0QdpuL4F82eua+irtMLo6liIvLgDRo=; b=Wj/hn8rgs15Gdd
-	5NbUcWHMCDX4TWoHdV2RdUmbQBSmICh20q+rsh5k/myhdrJ/4CJhV3KFIMdeRZ7bJz+Jlni8yrUmz
-	/aQR3qNVpbmu/sTUX4swZMcmdXKnCnMoeT4VYYlpgxi4eiQPbPBTQNftVeK3HagstIBmr7pF35HmL
-	g3ojip2TTT1qbBdgYk5XKIxUSE7Ch0FcvCUyNOsW2QarFzeeoD6oPbdhii3hA77fqXPDMBTaN74NN
-	kiqlLK4LHA087dqaCHOZ6ROOh28AnywV0J8ODaOt5Suifp5T02Lp4Sqi2uZinkjZgONJlhqoRWeDr
-	QpgWZOG6/ewdRLRlWIFw==;
+	List-Owner; bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; b=ynpyIZB2lMfYbg
+	4nyxZEUZ3Eh6MKeXkWWNXedLJ2VUzfR31IP/urR6hAcWucBMUVGs+Nyc5bYR8JuF7W+bW1Nv25fFm
+	SRyoEZoXE+6lMcpgleXdOhhoqKB6ZLJsq6SN2DUNvGprpl8lAXlAAjmddIfTPd4vJaYmjVNo884DS
+	6VBnni7VDVjMn8NA+a02FCL+QnjmhTnVxyCmRmB25GH/bddkNM8VTqId0o+694LkvbXLbJGqKahGs
+	r4OFbZ5miZw2ifrbi2j9LGKp27oEstvrC7z/SciL298AhBzjOPx7bSlzDpYO/Mt9kFx829pL86+tz
+	MVc6vadJ87xnIF2w/ZfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6AW-00000005dMH-0hxs;
-	Mon, 30 Nov 2026 18:32:04 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xY6l8-00000005iSP-2lwV;
+	Mon, 30 Nov 2026 19:09:54 +0000
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY69P-00000005caR-2Zcf
+	id 1xY6l6-00000005iQO-0lln
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 18:30:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063453;
-	bh=nFClxUwbnOdzmlCGidSVdJlPkyqaBDGwQfTpb49Z1Go=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nVJ+T8kff9Da7tM+VqcNFkZUv6ZuqDmUVzGECP9F7rcNIdfK9I174q6xv7mZrFGQh
-	 mCEml877tUqjK7N0Sfc7fIDZsG7BXXtx4cWWJYRoNUB/O+HJ66+8dYhZ1AgrauQKWK
-	 j+Kw7vNd8BLlzhu6vsIEbBCTWito/21LY1WB4UvfgKoAgTOqgVYo4YdQseKCJSvqpf
-	 /0eV7kmZVL8blQwv97IReRLYXdYqngyfJ/MxrXsNxM4IENoo3Sa9rOsYT8chtY/JwJ
-	 7BFbup0luBqmU1poR348oIyFF4ec+TaYus1ak3tMxtXcBg95HjoZ7sUIpGi7c4iaIU
-	 Rqu4VevvvMkoA==
-Received: from nicolas-x1.lan (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A52D417E09D8;
-	Mon, 30 Nov 2026 19:30:51 +0100 (CET)
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Paul Kocialkowski <paulk@sys-base.io>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] staging: media: cedrus: assorted fixes and VP8 4K support
-Date: Mon, 30 Nov 2026 13:29:40 -0500
-Message-ID: <179606297703.348956.13747067359938559619.b4-ty@collabora.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261109175016.42061-1-jernej.skrabec@gmail.com>
-References: <20261109175016.42061-1-jernej.skrabec@gmail.com>
+	Mon, 30 Nov 2026 19:09:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; t=1796065792; x=1797275392; 
+	b=yJ/pUYVHqFiAcvr/A5NGhHGV0Tecnm97zbxmIPhQiB057rmpOZWrwL6dBg/4j8rLsjrDtn/AOl6
+	TQhnqTiTsJCZ5M84ZjobeMVUi9IZymMpdltKuVxEzmjAWAe+XO5M+AOYLTw9CQ7NRjty9jEi3WjKT
+	KEDaz0kpsp1+tF58La28t4EAMBSslUpSnP1O3+bqRqpjxzHKGhK9mAkAsj2QjbfSy5ZQ0N3rrEdyS
+	epxgkpWvBzEoP789oy2qh53NHTA5OcgxVXue0jN0YwIGTkXyWaP4pbjricbhdU9pYhPVA/OwIRebq
+	4EJQfW6CovfzGJ2Vb+h4GPzyrvmbFG/OM08w==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Mon, 30 Nov 2026 20:08:10 +0100
+Subject: [PATCH 4/4] arm: mach-imx: enable shared gpios
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-bl-aw99703-upstr-v1-4-986a15505ad7@kemnade.info>
+References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
+In-Reply-To: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
+ Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=576; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=SZDDq+kT9+NwzxJD5Yfr3A1GtjR6B3ouiNUf4z6+W1o=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrDcm32vWl55BiblM/uvKPi/p4Vhw4jeSUenJoo
+ qLaHn2ZFL6JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaw3JtwAKCRCEYUX6QCjc
+ 8arYD/9fManRCbqjv5v8jAH+Rm0oOtUqhbf4jql6y+82nZuZ6dG9OzfTAECSYrr1xSdnRhmIZHt
+ GrSf4lfx9BQXO6Wuj0OOXqy+B3mwSm621X3ceX+oEwvzCGAHXSP2Su7YMP5IKcNxkkk93MxyC62
+ YUAliOB1IzM8ao4t0T9Xyqy47zZ6TBa2NcKYflKmuW0EPXNQMRnr5Vhjn9v5I1AL2syT2k6znOj
+ ESRj3SDTLY8LyfS05h8Mb6g4O5brNRxsZanjk3qTDaZkxsu/l6ybJlnrdcR+rEZC0j+Yv4dcQle
+ qYYjRDUFwEPnL3nH7+HlXLfQiXrSS+b5RjdOK4uLPQohF3cuQ/RJ6H3tW7lH7VtABGdF3ctqABl
+ gysP6br3vIsIK3lW3YJOHJfs9OQCbq9YGrRE56PNyyM8H8DJ5rIwyLR7mTBGdoWxxVnhmlgyB54
+ PMfUjJsGAD2urPbfH/mt6bVv9welFWTCeEZYyDKhV5OuOxe+/cuxGu3NsJY4ThrFR2AIS12dsQa
+ 0J7fL4OzyyOJGfuj+0sXMLldUHfSLBdLKtrzsCKZ5+gdKhXPNU/RgeVs5gjhvfbgOAvO2j/KMfq
+ 4K6Tdf6AUG/MRIrTBpgN1Cs6TmKXjLAdiuSPG7dKws9c3TbAROAn4Ukou+6aPypXqqPpUldLsFA
+ Y/l9R6UW0o7sRdA==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103056_789371_C04D667E 
-X-CRM114-Status: GOOD (  16.73  )
+X-CRM114-CacheID: sfid-20261130_110952_224566_99804A0B 
+X-CRM114-Status: UNSURE (   7.95  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,65 +92,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Backlights of Kobo Clara 2e use a shared enable.
 
-On Mon, 09 Nov 2026 18:50:05 +0100, Jernej Skrabec wrote:
-> This series fixes a number of bugs in the Cedrus driver, found while
-> running the conformance suites and comparing with the vendor library,
-> mostly on H616.
-> 
-> Patches 1-10 are fixes:
-> - patch 1 fixes MV-col buffer leak when the file handle is closed
->   without STREAMOFF,
-> - patches 2 and 7 reject H.264/HEVC SPS and VP8 frame sizes beyond the
->   hardware limits, and fail jobs whose picture doesn't fit the buffers,
->   preventing memory overruns and hardware hangs,
-> - patch 3 marks H.264 long-term references, which fixes MR8_BT_B and
->   MR9_BT_B conformance samples,
-> - patches 4-6 fix MPEG-2 field picture decoding (field height, field
->   order detection and references of the second field),
-> - patch 8 enlarges VP8 probability table to the size used by the vendor
->   libraries, since the hardware uses the area past it as scratch space,
-> - patch 9 switches H616 to the 256-bit DDR mode, which fixes corrupted
->   reference chroma in H.264 and VP8,
-> - patch 10 clears the sizes of the H.264 DRAM buffers on start, which
->   fixes a double free when a narrow H.264 stream follows a wide one on
->   the same file handle.
-> 
-> [...]
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+---
+ arch/arm/mach-imx/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Applied, thanks!
+diff --git a/arch/arm/mach-imx/Kconfig b/arch/arm/mach-imx/Kconfig
+index 3f0521c652cb0..67b1e9e4dd743 100644
+--- a/arch/arm/mach-imx/Kconfig
++++ b/arch/arm/mach-imx/Kconfig
+@@ -10,6 +10,7 @@ menuconfig ARCH_MXC
+ 	select PM_OPP if PM
+ 	select SOC_BUS
+ 	select SRAM
++        select HAVE_SHARED_GPIOS
+ 	help
+ 	  Support for Freescale MXC/iMX-based family of processors
+ 
 
-[01/11] staging: media: cedrus: free MV-col buffers in buf_cleanup
-        commit: 6eff75d7d9f8f6752dbbf716a542bfc437039d5e
-[02/11] staging: media: cedrus: reject too large H.264/HEVC SPS
-        commit: 36ab8e87241cd11bdc83f3797120e15aa1b504c2
-[03/11] staging: media: cedrus: h264: mark long-term references in the frame info
-        commit: 7598dad4b50961e8a7dc442ea5d6c40ec5b3fd51
-[04/11] staging: media: cedrus: mpeg2: use the field height for field pictures
-        commit: 628be510efec4a351383275676efb9f44a4fdfd6
-[05/11] staging: media: cedrus: mpeg2: derive the field order of field pictures
-        commit: 359030d60d61f86ef3abbb47427a4695de1a1dc0
-[06/11] staging: media: cedrus: mpeg2: fix the references of field pictures
-        commit: 8663f6fee9d241f4c71a0e8aa140178de1f8f2f4
-[07/11] staging: media: cedrus: validate VP8 frame size
-        commit: 23379bb0a5a4532b719199cc99e966010b545849
-[08/11] staging: media: cedrus: vp8: use the vendor probability table size
-        commit: 961e2e367dbe1a24ecb1e69bdb057527266dc657
-[09/11] staging: media: cedrus: h616: use the 256-bit DDR mode
-        commit: d00c0bb41a067901cb5e2169c2c18bd0b53491bc
-[10/11] staging: media: cedrus: h264: clear the DRAM buffer sizes on start
-        commit: a3132907339b705693df2c874ea97676669b159f
-[11/11] staging: media: cedrus: vp8: support frames wider than 2048 pixels
-        commit: e923da6c35a0ee3206186e3cd1756c7eeb7b109d
-
-Best regards,
 -- 
-Nicolas Dufresne <nicolas.dufresne@collabora.com>
+2.47.3
+
 
