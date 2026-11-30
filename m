@@ -2,65 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA9A606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4138D606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vHMgc0zq;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WcivCFs2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vNiv9ZHC;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=R7WEizO/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fE0WesNCVHjo80cD3EfAX4PyH5ZQNqUY5W0u86FeqUk=; b=vHMgc0zqoRT6Je6HrwcjrnlqrL
-	Hij3nP58cRvjrG3Ld6hPdQ7lDgwUaBAIu50A+qvx7Nu54SkV+ViqZTkeumXsg+C6tohYWY65AKUY1
-	tAWj5CG11eslQ/nFdETqX6uyJOsNMJuPipgfxMtIluzHAtncLSXwUkgOwtOuZPIXGPR6+S949NMth
-	WeqcffSmVlknR8sAw7k1w2zNGwEcQfAqe9620l0LCVq26oOf1ZrZB5SuKD7/V7mm17ST14DWqX5Lj
-	qWg1xnIdjHD9vxI3x7tk4i4PhCCEOxaNwiZ9kQQzNwbWp2M67TpXclTY1hE9URNc1NsVJ+f1ElU58
-	0ub2Opxw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=CjuekHTg1IPIHHzcUJJtGa2Wwxx5iSrUjpvG7vu6QUg=; b=vNiv9ZHC4K8SGy
+	abRuTVkYvweHg70PEDOTHouxBjUvk+QmfZge1fmg7iR2F6lecLDwNz87plgMxa46VA/9YRPNkahSU
+	yE1Z2upvoH3nsAScJMrItPCNBYAYac1PsRdeZAS1asVszGdcjchtO96OKfT+Y51zplC4Hr/IWJV9P
+	8Wi3lxgzB+59DL6kTiM8Lt1XNqy2aoFSWJohfSGAuBfeS8+QQc73OURGOThBHemA5uKh4JCQ+SC7P
+	T3Kj+z39uwvqXowMFF625tAUf2oXRanVnhP37ZAKAdgxzxdqH5SzXbqzcB6SZXu6LG7VFmaWWUuWa
+	SdrNEjiLyxUs9hMIdw9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXz4I-00000004E8D-3Kxq;
-	Mon, 30 Nov 2026 10:57:10 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXz4G-00000004E7K-0UTY
+	id 1xXz4o-00000004EMk-3oce;
+	Mon, 30 Nov 2026 10:57:42 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXz4j-00000004EJR-03x5
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 10:57:09 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9002A1570;
-	Mon, 30 Nov 2026 02:57:04 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 812E03F86F;
-	Mon, 30 Nov 2026 02:57:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796036227; bh=H7p0+FYIzQzWuqlShG38leDPBXiFQosjdSKe5BAs90c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WcivCFs2PS4v3pFhele2oBwjzZCvUYc5+IiZCVcounWN91VpTRN2J4zjA4IFHBuYb
-	 I/rN0/X32stiGfappzKlvPIwVHICkeqAsW8GH5WwLXti5zEU8d/7Qlzf/n9qGJ3gof
-	 M6vEn823ucH/pwGNEtv3BBZc9aFKqMtU/QtdsTeI=
-Date: Mon, 30 Nov 2026 10:57:03 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] arm64: cpufeature: Enable BBML3 on Cortex-A320,
- A520 and A720
-Message-ID: <aw1Wf8zG-vIEfPIl@arm.com>
-References: <20261127151157.406111-1-ryan.roberts@arm.com>
- <20261127151157.406111-4-ryan.roberts@arm.com>
+	Mon, 30 Nov 2026 10:57:41 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 123CF4E417C0;
+	Mon, 30 Nov 2026 10:57:34 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D1DC86007C;
+	Mon, 30 Nov 2026 10:57:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 434E111EA0FA2;
+	Mon, 30 Nov 2026 11:57:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796036250; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=CjuekHTg1IPIHHzcUJJtGa2Wwxx5iSrUjpvG7vu6QUg=;
+	b=R7WEizO/k0O2grLL/B1fSYSXS05Y5d+P+CB20QzkLGsozfTE2ktN6QYnLLPscZmrwMrECD
+	BIuoB3GAvHTGd2ynu8w7wfLF1ZJfT5roYR9+5Ng87AdvqbOIVMLRc0o/hQb9MvOI/npgFv
+	5OCVfoEK/xJrScqg3QelCs/wG0KRxKULrC7SCGrj/76pR/M31XpFllUR2Y8lz/aHCxRDQM
+	N3hrp7MKRsA4gTr4zejct6ZSjMmJQnVFWFHC4xril7CYP4eTBUdHtTsDGqKp5ZjEvPFcbB
+	/Ge3qUpCGF3UT8llnIpGOUus/+27HKkFwjbkq1ypVYlspVbdKNIPyQ4I2f6E+w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Bough Chen <haibo.chen@oss.nxp.com>
+Cc: Mark Brown <broonie@kernel.org>,  Liang Yang <liang.yang@amlogic.com>,
+  Feng Chen <feng.chen@amlogic.com>,  Xianwei Zhao
+ <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor Dooley
+ <conor.dooley@microchip.com>,  Valentina Fernandez
+ <valentina.fernandezalanis@microchip.com>,  Daire McNamara
+ <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
+ Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
+  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
+ <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
+  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
+ <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
+ Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
+ <nicolas.ferre@microchip.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
+ <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
+  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
+  linux-riscv@lists.infradead.org,
+  linux-stm32@st-md-mailman.stormreply.com,
+  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
+  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
+  openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 04/35] spi: spi-mem: Sanitize mixed DTR modes
+In-Reply-To: <20261130103040.4yj5iue7j4hkmxnm@shlinux89> (Bough Chen's message
+	of "Mon, 30 Nov 2026 18:30:40 +0800")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<20261127-macronix-upstreaming-spi-mem-cycles-v2-4-5c93f5e5d630@bootlin.com>
+	<20261130103040.4yj5iue7j4hkmxnm@shlinux89>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 30 Nov 2026 11:57:13 +0100
+Message-ID: <875wxe37ue.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127151157.406111-4-ryan.roberts@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_025708_197023_FF5DB2F9 
-X-CRM114-Status: GOOD (  12.52  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261130_025737_745842_71C22254 
+X-CRM114-Status: UNSURE (   8.15  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,33 +107,23 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:11:56PM +0000, Ryan Roberts wrote:
-> Cortex-A320, Cortex-A520 and Cortex-A720 advertise BBML2 and are known
-> not to raise conflict aborts for mapping-granularity changes. They can
-> therefore use the BBML3 semantics, but their MIDRs are missing from the
-> allow list.
-> 
-> Commit a7ac60414475 ("arm64: cpufeature: Extend bbml2_noabort support
-> list") named A520(AE) and A720(AE), but added only the AE MIDRs. The
-> non-AE CPUs have distinct MIDRs and need their own entries. Cortex-A320
-> can now be identified using its new MIDR definition.
-> 
-> Add all revisions of these three CPUs to the allow list. The reviewed
-> SDENs identify no BBML3 exclusion erratum for them.
-> 
-> Cortex-A510 remains excluded because it can raise conflict aborts.
-> 
-> Link: https://support.arm.com/documentation/SDEN-2877630/0000?lang=en&rev=0000-06
-> Link: https://support.arm.com/documentation/SDEN-2444153/0000?lang=en&rev=0000-12
-> Link: https://support.arm.com/documentation/SDEN-2439421/0000?lang=en&rev=0000-17
-> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 
-Acked-by: Catalin Marinas <catalin.marinas@arm.com>
+>> +	/* xD-xS-xS is not allowed */
+>
+> better change the comment to xD-xS-xS-xS, add dummy inside.
+
+I have mixed feelings about this, I think SPI NOR maintainers prefer the
+more common triptych.
+
+But I'm open on that.
+
+Thanks,
+Miqu=C3=A8l
 
