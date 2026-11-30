@@ -2,144 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF9C5606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC11D606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zglHk+iN;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=FiGvHRJO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nk8SdbV7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TE+12+zZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=p2y4aPXmcxHBB7zOJN91QAiC8F2WXdxmXDV7/o/nt9g=; b=zglHk+iNrAUOHt
-	2fGEeHNdExEoR8vS2PXkbQ3o5GTYkXyTWq4hREOGVTvrwIqFRZ5ttceYX3OveLHUDKj9RE86LX0Vq
-	lqKd1gXlc4oVAeWk/5UYlKk32IrqNgeiQTXi5+U5VGPdpbRIZk2/KwUhSE/7ng1EdqXRBa+yu392P
-	nXbihXOSRKluGo0HZ0tsSvlmoRTC5yfSBXJ5tNl7D2mU935d/zSpkWEdyf0ULo32LqPo6X2eTmsXG
-	sHcbIT8Yau378yh+zRqmmsfEzqhGf/Y4kSIouTSX11WHzhgIrANRMziB4tMcNDlh4XkAUrmKUKojl
-	hLwzi2LqlqMLPQDmfWlw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6KuAacuQ3TofdjXUjO0odKsMeoKMHrjeoapAwfXqd0E=; b=Nk8SdbV7AiU2x8Y/KsqFJUQHvM
+	8/L0P6y9g2PWeFUfE4OjTGdFZybxWZzsiQgxRyA+OlO6LmEDEBt5PEssc8UMqZxp9GL2Q3PJkQ1/9
+	n3jm17nvtoAOFIaA3ppmwrMRYDWCMnh4iir3/lxY+tRq3bOi/nPP9mMM3ENjMRFpW3yPW1R7Nosgm
+	6rvxBy+CqAa0YX5w5h51mpwuUuqjZ1St0D7I7kg6b0nMsxv6aYWjlPxb0+BwAnaJjkZ1tHgNZAoaZ
+	en8fHFZ1fTqj160wSUh6uoLzPZj1Xdfo1V4RqawGz+hJZnUAUVNYKZkuMNmfa91Ekw4SKJuKIKz0q
+	Bi6DHGIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrzk-000000035UO-02RF;
-	Mon, 30 Nov 2026 03:24:00 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xXrzw-000000035Wp-0T2t;
+	Mon, 30 Nov 2026 03:24:12 +0000
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrzg-000000035Tl-313g
+	id 1xXrzp-000000035V9-0v39
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:23:58 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o19sbx0V3HaIWl8fpLjRqLbBN2IRW8OY1zzyf3mCZmCN3Jm3rMFppKYiaazo+fpXuxY4jO+JIGMQbT+nIUxZNjo6/89wjcq0FYm65NpGUt9riHX7Iq9puNTl3PF0ThfDtwkQ7I7HbnCR/zpez+rQFIYAqn7D6hcWLKylDqi0rubxCd3H+VhTjqvT8aoI+X0EHmKNXy0AK59QMKCb6hSBas5vinp5K8/CSdtaRc3bp0/iVJfI4Cov0/ixIvpvGF0X580J/aSZK3nxGxsdLkAsViWU3McovkLjgeucdk02hcDnN+naL4hdsPM0irM1m3AewfqEn57Ykj2eazrYVK84gg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p2y4aPXmcxHBB7zOJN91QAiC8F2WXdxmXDV7/o/nt9g=;
- b=rldJhJ6ii0HnTXN4EiA7bjaX34gXwqQLl8COl57lZtEd7Rn7E4opAHu43uWU82PAvqFB/HUrTvNpTIr4/hGlUMbPQmSEXf6DhyWIlDyKD+DHfeTIVtm9O0vjzNV2YmrBJHUyIYyhP+aEVJqKeO0y5tsh4zaDVr+/PtpG6YHbSZTiJpVKspZakwVOqGb8uz5oHkSSCj1UwEBzH/3docMO7+E9DlGxUFB5FXNEe0Get/2f3X6gI0YGi2AFzkvolV6XoTFilLE+XowbuF4ZXDnD8fvucB0BTZsccz5KxzoQKbOSwO3eLR1rT+mivEeG02U5I+itdrHh51Zk8/HE6056Hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p2y4aPXmcxHBB7zOJN91QAiC8F2WXdxmXDV7/o/nt9g=;
- b=FiGvHRJORtGQ8Kb+QUFPce9ykUUClULXlmJHdt2+2pbQLaL8bbhiY9wLnasd1fNjDjAxGOHsA8iwP9GMaT8PinH8ak+/QCGiLac7gUm1kOqg4uo7VLJ7H/EzGwwlWr/e1iM/hJt5jMndgYEMphfb/iO40nvc36gcjl4t4xUQdHQ4fnzVg3/nlGTgIRSss3VoDJlXUD6V76VOR/J4xDndoyOJzxKO6DVZr7SwZQpffs4EQ6y+AgTGtX/Ua6Zp7ogIF5qrG8yzRuKmW1tr/SUF0w7I0gquTUeiZChKfVwSblh6YD4VRs3Ptg7r3SoOqYaCLs5hgbAxeySc/SNPC5Lvnw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by DBBPR04MB7706.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 30 Nov
- 2026 03:23:51 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 03:23:51 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	abelvesa@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	m202171776@hust.edu.cn,
-	peng.fan@nxp.com,
-	dzm91@hust.edu.cn,
-	lyx2022@hust.edu.cn,
-	zero12113@hust.edu.cn,
-	mr.bossman075@gmail.com,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/2] clk: imx: Manage the OF clock providers for i.MX8M and i.MX93
-Date: Mon, 30 Nov 2026 11:20:41 +0800
-Message-ID: <20261130032042.109355-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261128-f81b700d6c-u08-1@mail.sdu.edu.cn>
-References: 
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2P153CA0043.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::12)
- To AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+	Mon, 30 Nov 2026 03:24:06 +0000
+Received: by mail-pg1-x529.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so4539945a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 19:24:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796009044; x=1796613844; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6KuAacuQ3TofdjXUjO0odKsMeoKMHrjeoapAwfXqd0E=;
+        b=TE+12+zZgXhoP3z2NKPs+Q2d967xN42uTKZAISripYaMYu6Qd6+/jIQ7Ye9hMTUSum
+         gj7NlxSblcUMZWE1QmG+eFTjOOyyJ2RHo+MJT1Op/rPrigQXvB9z9MzMOlR6sHYuBZbY
+         s1t5sbhPigI5bh42jYJN/J6eYwQbrQ6vNzWNs+70jXJxrPbU2l/dJTyrpjkLBDLF8leG
+         Zy2hYXx1bRWUcpAyo1HNpCN2iO8XkzPxPnQHO1tdFlaSJKDSDBqPnPm+tefz05frspfP
+         MAcbVGzKaZRR+angGDh8NjvjnnATr+IbUVSkTKDln66VWrBVrkTRr4fVsfFCJd1OLU4R
+         fnBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796009044; x=1796613844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6KuAacuQ3TofdjXUjO0odKsMeoKMHrjeoapAwfXqd0E=;
+        b=YURykNJjSgXBhLaN22vujSW++Jy4ZbswBD/OyPsAd1wrCx7B50I/SjsnXrUmIbluuc
+         f5LjBJx2h5pbCSrxvpdajqteFUzSezDpA/kcWB3sypHa+0YSyB82pCwyti6kKvm7VV6S
+         kDIy/StuDXb/omyMca1JHbLghEnFF7RYg1Gz1sYZn7rtV/cVNPoZX+nv7LPHSfEWrguE
+         4+OnzItW8l+IAfQrHqDCOc7Yo9Nj9dI4HPReb0Q3ASDhhF6vkj/DsuCgAIL1FAikW8E9
+         lQule8amC5UNLuXtm4VKPvyrgsHPwj0/6tOypC1YutJU4G755t79c6lWtmi4FD8uDgan
+         pSRw==
+X-Forwarded-Encrypted: i=1; AL+hErGbMVkZIjsht9LYIR4sLWKr3OJDvXTCoHrgHNf8WathyMfoBM/brvjVmtXDMAsZCZSRHv/0FzF56qsLVrnxtKHg@lists.infradead.org
+X-Gm-Message-State: APuU4Z/kcjTCN7EYql5MHA46RZZKxaX7e0+/F6fVrRYUnwXoGZ26Jn8p
+	wGeZ/i1wlF2JW0XOb6joCY6/NddK3tvOyvnIE7J9DPgU0EVEMSkT2uhI
+X-Gm-Gg: AZFdTZdkr7ObLXAJbIFobtKqwIzoiYeymUTYgqhHKwbAQmG9MNziuu3fvP4PGfyGsbD
+	1rBV+KQdzGOFdUBXkvkO3mfvQdvfgr8QlMQNr1P5PxA3CnToTk2/zKXCNj0YzIYhjdPPy8ee92Z
+	zx8BXOm/qreq0GfxQSuNZO7IewCZXU9XS9k75yFriz6KqTkv5w6PNTIikSWhWqyI3tm2MwW6VBi
+	R5qlylBapzXUGQl8zfZ1FBSFXqJlURmfuh31kDXWspgHk3W5mzK9LX2HBHitQDlGJuJ214hBGlE
+	SdblFLl7sbPCuAy++tTF72kXTdVLcg5O2WXXU7uBjBZmjQ+Ppk7i8kjvxUhCyF5desjkRi/xGXW
+	W9vFR+izVCSjPSUaXwnCgMCLLFztloqqVQk0Kkk2M9Zah76S0H8JCSILfPAJDsNutaTyZkEAhs7
+	XL148RSWpHFr5r0tdUbDoOE+rmo0t98HFpMJ03qBh+b4PfhKc21qOFqy8XiF3ztrZNEnbz+8oJ0
+	/CwOJUchfKMbG+KpdQJBCB5Y1L5hwSaHfnpTonfPQaPsN1E4/wzvyXVjPOBKVuYpCldNYh/xuex
+	1BQRzvaf5hyTPqQChjImsOJqN+UL/jfPHGPCM7KVPfI6pknbYr++X21BNl1xB2wywdJa5yRimaP
+	G5Eub8HnLPQW712IvcRTf+79MMoHI1hn+
+X-Received: by 2002:a17:90b:17cd:b0:3ac:9599:a689 with SMTP id 98e67ed59e1d1-3b41c9d3111mr27576241a91.34.1796009043920;
+        Sun, 29 Nov 2026 19:24:03 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53207150a91.7.2026.11.29.19.24.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:24:03 -0800 (PST)
+From: Zi-Yu Chen <zychennvt@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Zi-Yu Chen <zychennvt@gmail.com>
+Subject: [PATCH RESEND v12 0/3] i2c: ma35d1: Add support for MA35D1 I2C controller
+Date: Mon, 30 Nov 2026 11:23:43 +0800
+Message-Id: <20261130032346.1720769-1-zychennvt@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|DBBPR04MB7706:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 9fb70607-325c-4272-8d42-4c7ea28f2d4a
-request-id: 675cf996-3362-4b8e-30f9-08df4e915ab5
-X-MS-Office365-Filtering-Correlation-Id: 675cf996-3362-4b8e-30f9-08df4e915ab5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|19092799006|1800799024|366016|7416014|376014|6133799003|18002099003|22082099003|3023799007|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261021121427099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: k47KG8aFJLP1pCCCZapBGGX2Bi/G5AEeilvPmVm9q8PlqywvjCrzo9PqXjo1hYNZt6PwZbQu/xmtsa4ikTrQ0dhtcEp166kEOEY5onSmEGEKM6AWkKQ9z+2uYikWRecFJrcs/Q22pkRwwPuXcm2tPzDg3HybyEHLCUb55ieNajYPjp9lZyC4ct/xYJdsmSH10cUviGqI0F3YZBiOX+N/0ELZY/cKBEq5xp2joviKdSIntNzGzCk2XfBXA87mTP2UcaLNPVfqmf6bcpyHrCPJZPiPmXXhg+Y4TFLQHmrS6GPNy8BOlS6gnfyZ8cRQYqqaARfUIZ5b7A2p0GSlnm6p8ENOb28nGI8WDeIaYBfDzV0sWuw/YT9QE3+rbBS/E4XK1Lrc2cSodrh5n4LSJp5lZfGGNWmQJtgl+bTv6MpSZjwokhCOg1TwzvNQ84DBY2MserbJLD3n8eRbQOTG7VEgMG8DhpJmL4mYiW09l0bG2C3iXKN8o7HpPBP7XJeXtaETTHVhN0c7Rbc+WqxkC1fJBr47GYw75qpiQzcV7XbAEkwJdEy/udi3yRAyBUTEBKXaKi+1/XD8yTVQQIlAclbXOvPRvIPvEgeEHFYeRTb2SyXWVjZssl1tMZxuvzyVr4otIAEDpGXd8CXCDUR7E+dNVw8yB0nazkEV8FU/9QQXLpA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(1800799024)(366016)(7416014)(376014)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pO5A/epVq0Jq4B44Vi1j2iPNpZTsfsZ+I+IZdQN5p3EB3CS5WtLrRM8dw7SN?=
- =?us-ascii?Q?iBVn8ihTrBAauDBQ4Gd3kWPdP/eOziol528CBBWZg4zOnSElTLn4t2cj8DUj?=
- =?us-ascii?Q?ruHkXfxie/SK3LyvrRCKxmblywEcM1T5fu+0FmzRY60FGzqEMIBfvPONs5Vk?=
- =?us-ascii?Q?f7UxXVlacoihmmRy//MnEz2aebFfvo7BA1OVQUL3vGRFmUxOnVdQ+CxaDxaQ?=
- =?us-ascii?Q?wP/uO7Ek46Y1fFxOrCUzPsB4Hq0KAmEakK4AU+ABheDvX8gqoSAEOhtf3OWd?=
- =?us-ascii?Q?9pUurbaRxr7LVLUZb86LRWZk9QcUvrLihJ/B8yjA/gr+RbFhgv10kHNjCpWV?=
- =?us-ascii?Q?FAm4ybY7XhKFpq200+2Mxr0+FmwO0rD5WaTnSNMc1Tc8Gk7qt3o+d2LXF1VB?=
- =?us-ascii?Q?Lq95Wl5J5t2h99t+8E6CI2CG6jpGS+LTJeqJIPKslbQHng/yZcpcrbrTrpHJ?=
- =?us-ascii?Q?ucyI8qOx9kG18rwbCHtsSGgBj4/GmLMN/2LrV9VjeH4RG+rt4catjWnPjTJN?=
- =?us-ascii?Q?090IzHNmFOJf/ZCiDcsexTHEgdz1Q+1nQgCsPCepYreP5rmkpWRoD2/rppzj?=
- =?us-ascii?Q?sXqkdJsDQrOxq4Mb6QojG0R8ANKcQ6HJtwxegDl6teSsepLg9p87lCDpK3n2?=
- =?us-ascii?Q?v9hgzRHr+8pwh1GUmYldeQPksdaK1aV2QLL6oMk3Ce0/C1DO5Lu3bwXtkaHh?=
- =?us-ascii?Q?cN4oMgLdcRZFIppuv55MjO882pgd3fagxji8/NX/ImuKqpKEKCcR+IaRc1aK?=
- =?us-ascii?Q?Cu/MQUTiHQwB5snyWU515KzHZnE+fixzo6WxLtgdF1R1zJ9uNcT1xCLFRlDE?=
- =?us-ascii?Q?gk7HJBmLxgKVqIg44piMCIy4aKowyPOdWn+QWSJ+2NMG4X9+LzeVFrisgwQm?=
- =?us-ascii?Q?7Y1gvGZMpzBiprTTlPkOn6RIP81dPdIPbjdklBGIHHx59bybDx6A14+vBA/W?=
- =?us-ascii?Q?RP10LQwX4aErs9q65MkzzcCCKFQ3hVyyQKh44EeFReRfjToN8f/CnwQpAvYY?=
- =?us-ascii?Q?k6R6wINesBDRP5GFI8endyxSGBrsoc/FzEPgL72G4FAEnxfDCcO/CXZgn8FH?=
- =?us-ascii?Q?f0/Mx8jP/HdFd/oVAUEX88cCtQAQnJ6gPl9MCg0BlpVWrg/haderIKbUdV9I?=
- =?us-ascii?Q?r/kHEc5ddv1pmBBT/PuXgLe6BJMld1j4qXrmgH67qQ6p389CA46f6FXoeYih?=
- =?us-ascii?Q?EIFzwJRTYJJZTkcyMwq9OPTxuS0af4l04LASx3fAo42GWXaFMVbsGxPkjbQ6?=
- =?us-ascii?Q?X2BSfvFy92CQMCUhl3Vltdyayz3K5jeDPaCkeooxm6RWyZFAsUeO07FGqLC+?=
- =?us-ascii?Q?3x4g2m0iGz05cLfjV1XSAMjvvXkM2plTaSwAfCp2TYUZJ+AHOlKT6lQJc1XU?=
- =?us-ascii?Q?6QGNuWyR94uSXyldf1iT6wYnTBxM0GwOZSg1XCVYf3Fyr3fxMz6EQ4wbU3Ep?=
- =?us-ascii?Q?2AI4bLcGKqlKpiyjzgxCOApSMQ7HjPI9ZXdX8s8DjgiivEOg1XGVfvNtsmF6?=
- =?us-ascii?Q?ikbZAqjLbpEFVURXenT4BWQ+JsgTOQKU8ovy2EUZlBrYD3D8cFV/MClQUVP1?=
- =?us-ascii?Q?0pJp0FaekYxpwSKEDDFOHmd6S6Qokggh+ghw4Rw21BVXRUIXsURWtftWoGee?=
- =?us-ascii?Q?3ypHo6CC0HJRG6t3j2ncW9UqrSJGRwtLik1t56Hqb3objObY0K9PGoMDdhu5?=
- =?us-ascii?Q?jmER2sXVyTd1oeZq4cljDgmbSxpOrJaGNw/cLeldz+8uiXlooRNNvBGs/XaW?=
- =?us-ascii?Q?SJk2IKsRyAYErVNWbVgq/z8Eb/nNZnpExfMxqMOU/eb3AZ0w1cfA?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 675cf996-3362-4b8e-30f9-08df4e915ab5
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:23:51.1210
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DpCAHd9eMtg9s+FjpXkxZ/UJOvrc0dc5XTlKiFnRKi0WBH1sxhDENbX+sHD5P+JHydk7gtac5dC2fuNwJSJnQ17miimrwxgUoC2RAaMto8ihAX1DVIuBBJpgw83E20qT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR04MB7706
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_192356_813911_2A6965C2 
-X-CRM114-Status: GOOD (  17.10  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261129_192405_270259_D29591A5 
+X-CRM114-Status: GOOD (  20.44  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,99 +108,148 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 17:45:36 +0800 Guangshuo Li <liguangshuo@mail.sdu.edu.cn> wrote:
+Resending the v12 series for review.
+No changes since the previous submission.
+The Sashiko AI findings were addressed in the previous discussion.
 
-> The i.MX8MN, i.MX8MP, i.MX8MQ and i.MX93 clock drivers register an OF
-> provider backed by a device-managed lookup table. When a modular
-> controller can be unloaded, the provider survives the table it points
-> to.
-> 
-> Manage the provider on the same device so OF stops exposing the clock
-> table before devres frees it.
-> 
-> This issue was found by our static analysis tool under development.
-> 
-> Fixes: 188d070de913 ("clk: imx: clk-imx8mn: fix memory leak in imx8mn_clocks_probe")
-> Fixes: 878b02d5f3b5 ("clk: imx: clk-imx8mp: improve error handling in imx8mp_clocks_probe()")
-> Fixes: 577ad169966e ("clk: imx: imx8mq: correct error handling path")
-> Fixes: e02ba11b4576 ("clk: imx93: fix memory leak and missing unwind goto in imx93_clocks_probe")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+This series adds support for the I2C controller found in the Nuvoton
+MA35D1 SoC. The driver supports controller and optional target mode
+and runtime power management.
 
-The clock driver is system critical driver, we should not unload it.
+The implementation has been tested on the Nuvoton MA35D1 SOM board.
 
-Regards
-Peng
+Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
+---
+Changes in v12:
+	- Synchronize IRQs while initializing transfer state and issuing START.
+	- Clear wake-up control if enabling IRQ wake fails.
+	v11: https://lore.kernel.org/r/20261001075101.489660-1-zychennvt@gmail.com/
 
-> ---
->  drivers/clk/imx/clk-imx8mn.c | 2 +-
->  drivers/clk/imx/clk-imx8mp.c | 2 +-
->  drivers/clk/imx/clk-imx8mq.c | 2 +-
->  drivers/clk/imx/clk-imx93.c  | 2 +-
->  4 files changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/clk/imx/clk-imx8mn.c b/drivers/clk/imx/clk-imx8mn.c
-> index 9d4c3064dd2c..3d9f54c00d34 100644
-> --- a/drivers/clk/imx/clk-imx8mn.c
-> +++ b/drivers/clk/imx/clk-imx8mn.c
-> @@ -596,7 +596,7 @@ static int imx8mn_clocks_probe(struct platform_device *pdev)
->  
->  	imx_check_clk_hws(hws, IMX8MN_CLK_END);
->  
-> -	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, clk_hw_data);
-> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_hw_data);
->  	if (ret < 0) {
->  		dev_err(dev, "failed to register hws for i.MX8MN\n");
->  		goto unregister_hws;
-> diff --git a/drivers/clk/imx/clk-imx8mp.c b/drivers/clk/imx/clk-imx8mp.c
-> index c621beb1fa0a..a41616776dc7 100644
-> --- a/drivers/clk/imx/clk-imx8mp.c
-> +++ b/drivers/clk/imx/clk-imx8mp.c
-> @@ -866,7 +866,7 @@ static int imx8mp_clocks_probe(struct platform_device *pdev)
->  			imx8mp_clocks_apply_constraints(imx8mp_clock_overdrive_constraints);
->  	}
->  
-> -	err = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, clk_hw_data);
-> +	err = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_hw_data);
->  	if (err < 0) {
->  		dev_err(dev, "failed to register hws for i.MX8MP\n");
->  		imx_unregister_hw_clocks(hws, IMX8MP_CLK_END);
-> diff --git a/drivers/clk/imx/clk-imx8mq.c b/drivers/clk/imx/clk-imx8mq.c
-> index a1f34e05ef77..ddb2d4a43ce4 100644
-> --- a/drivers/clk/imx/clk-imx8mq.c
-> +++ b/drivers/clk/imx/clk-imx8mq.c
-> @@ -598,7 +598,7 @@ static int imx8mq_clocks_probe(struct platform_device *pdev)
->  
->  	imx_check_clk_hws(hws, IMX8MQ_CLK_END);
->  
-> -	err = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, clk_hw_data);
-> +	err = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_hw_data);
->  	if (err < 0) {
->  		dev_err(dev, "failed to register hws for i.MX8MQ\n");
->  		goto unregister_hws;
-> diff --git a/drivers/clk/imx/clk-imx93.c b/drivers/clk/imx/clk-imx93.c
-> index 1f10833659df..8c7373ca4441 100644
-> --- a/drivers/clk/imx/clk-imx93.c
-> +++ b/drivers/clk/imx/clk-imx93.c
-> @@ -354,7 +354,7 @@ static int imx93_clocks_probe(struct platform_device *pdev)
->  
->  	imx_check_clk_hws(clks, IMX93_CLK_END);
->  
-> -	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, clk_hw_data);
-> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_hw_data);
->  	if (ret < 0) {
->  		dev_err(dev, "failed to register clks for i.MX93\n");
->  		goto unregister_hws;
-> 
-> -- 
-> 2.43.0
+Changes in v11:
+	According to Andi's comments:
+	- Prefix the remaining timeout macros with `MA35_`.
+	- Handle errors returned by `i2c_slave_event()` by sending NACK when the
+		target driver rejects a request.
+	- Use `dev_err_probe()` consistently in probe error paths.
+	v10: https://lore.kernel.org/r/20260921083753.1109826-1-zychennvt@gmail.com/
 
-Sent using hkml (https://github.com/sjp38/hackermail)
+Changes in v10:
+	- Handle enable_irq_wake() return value in suspend.
+	- Correct clock divider mask and maximum limit to 10-bit.
+	v9: https://lore.kernel.org/r/20260807060400.2047517-1-zychennvt@gmail.com/
+
+Changes in v9:
+	- Centralize SI handling in the interrupt handler.
+	- Fix target mode comments.
+	- Initialize the target transmit byte.
+	- Add reset_control_deassert() during probe.
+	v8: https://lore.kernel.org/r/20260804084806.1846570-1-zychennvt@gmail.com/
+
+Changes in v8:
+	- Remove rpm_put avoid duplicate processing.
+	- Add synchronize_irq wait for interrupt to finish before i2c->target = NULL.
+	- Add ma35d1_i2c_restore_idle() to handle bus errors or spurious interrupts.
+	- Change return types of TRX helper functions to irqreturn_t, returning
+		IRQ_NONE for unhandled status codes.
+	v7: https://lore.kernel.org/r/20260727081859.1737223-1-zychennvt@gmail.com/
+
+Changes in v7:
+	- Disable IRQ before clearing i2c->msg.
+	- Support	CONFIG_PM=n, and simplify runtime PM setup accordingly.
+	- Remove redundant register access in runtime suspend/resume callbacks.
+	- Defer clearing i2c->target until after pm_runtime_put_sync() in ma35d1_unreg_target().
+	- Enable interrupts alongside I2C enable in ma35d1_i2c_reset().
+  v6: https://lore.kernel.org/r/20260720030616.1067660-1-zychennvt@gmail.com/
+
+Changes in v6:
+  - Patch 2 (driver):
+		- Removed dynamic IRQ toggling helpers for simpler interrupt management.
+		Based on Sashiko AI Feedback:
+		- Added zero-length read quirk.
+		- Set i2c->msg to NULL on timeout to avoid use-after-free.
+		- Cleared hardware registers on target unregistration to release the bus.
+		- Protected suspend-path register writes with a spinlock.
+		- Validated clock-frequency to prevent division-by-zero.
+		- Removed incorrect I2C_M_IGNORE_NAK handling.
+		- Corrected a comment typo in the receive data path.		
+  - Patch 3 (dts):
+    - use a generic functional name audio-codec@1a
+  v5: https://lore.kernel.org/r/20260630012106.3616821-1-zychennvt@gmail.com/
+
+Changes in v5:
+  - Patch 2 (driver):
+    - Add spinlock protection for MA35_CTL0 register access.
+    - Add NULL pointer check for i2c->msg in the ISR.
+    - Use devres-managed cleanup (devm_add_action_or_reset) for runtime PM.
+    - Use pm_runtime_force_suspend/resume() for Controller mode 
+      system sleep.
+    - Control I2CEN bit enabling/disabling via runtime PM.
+    - Refactor arbitration lost handling in state machines.
+    - Remove unsupported I2C_FUNC_PROTOCOL_MANGLING flag.
+    - Clean up readl_poll_timeout() parameters, retry loop, and
+      unused macros.
+  v4: https://lore.kernel.org/r/20260610030208.2020275-1-zychennvt@gmail.com/
+
+Changes in v4:
+  - Patch 1 (dt-bindings):
+    - Update example interrupt number.
+  - Patch 2 (driver):
+    - Remove redundant spinlocks and fix 'irq' type to signed.
+    - Fix target address recovery in ma35d1_i2c_reset().
+    - Refactor IRQ handler for multi-msg reads and NACK/IGNORE_NAK.
+    - Fix timeout UAF via explicit IRQ disabling during recovery.
+    - Drop IRQF_SHARED and fix PM paths in probe/unregistration.
+    - Limit suspend/resume wakeup logic to target mode only.
+  - Patch 3 (dts):
+    - Add missing i2c0 node to dtsi.
+    - Switch SoM configuration from i2c1 to i2c2 with updated pinctrl.
+    - Add nau8822 audio codec node under i2c2 on the SoM board.
+    - Drop redundant i2c0 alias and clean up dtsi property ordering.
+  v3: https://lore.kernel.org/r/20260512073953.564323-1-zychennvt@gmail.com/
+
+Changes in v3:
+  - Fix minor DTS formatting issues (whitespace, missing newline)  
+  v2: https://lore.kernel.org/r/20260316063726.41048-1-zychennvt@gmail.com
+
+Changes in v2:
+  - Overall:
+    - Rebase on linux-i2c/i2c-next
+    - Switched terminology from "master/slave" to "controller/target".  
+  - Patch 1 (dt-bindings):
+    - Simplified description and fixed 'reg' size in example.
+  - Patch 2 (driver):
+    - Modernized using devm_*, generic device properties, and FIELD_PREP/GENMASK.
+    - Optimized power management by moving clock control to runtime PM.
+    - Simplified code by removing redundant .remove(), .owner, and inlines.
+    - Added dev_err_probe() and default bus frequency handling.
+  - Patch 3 (dts):
+    - Moved i2c aliases to board dts and reordered nodes alphabetically.
+  v1: https://lore.kernel.org/r/20260302020822.13936-1-zychennvt@gmail.com
+
+Zi-Yu Chen (3):
+  dt-bindings: i2c: nuvoton,ma35d1-i2c: Add MA35D1 I2C controller
+  i2c: ma35d1: Add Nuvoton MA35D1 I2C driver support
+  arm64: dts: nuvoton: Add I2C nodes for MA35D1 SoC
+
+ .../bindings/i2c/nuvoton,ma35d1-i2c.yaml      |  63 ++
+ .../boot/dts/nuvoton/ma35d1-som-256m.dts      |  20 +
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       |  72 ++
+ drivers/i2c/busses/Kconfig                    |  13 +
+ drivers/i2c/busses/Makefile                   |   1 +
+ drivers/i2c/busses/i2c-ma35d1.c               | 800 ++++++++++++++++++
+ 6 files changed, 969 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nuvoton,ma35d1-i2c.yaml
+ create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
+
+-- 
+2.34.1
+
 
