@@ -2,106 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF0606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:54:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B0A606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:55:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wBvoTVOK;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xifclxMu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CUQoUfAy;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Ap2tjk1N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=; b=wBvoTVOKnWbx/A
-	SlNsVdSDXftCo9UCUh2DSWWwOi0hjZGzJhzLRGY0FYbkcWBnnMPo2CDDDffz3m8VrokpKnTFNK3Z4
-	rD0TZfOByFDQ/hDYGw5mftfAGnk3kTLRcp/tZFZbFuj4bUZIlxV8AbAuZMjig0U6yHkanIvSpkPvJ
-	msWbSnZllb62GtiHsidKCCSbbZw/mN/JnyKGv17Jm9+EsRc6GipJAfwpUSItJQKk09oJndrG562hS
-	+CSX6TTGI2S8e6MSNoNDlC5goXG+BixiP6pQMDt9qS2BTciT9L/TqHbYhhJ4DCamr2yHhEB1m6CUZ
-	DRrYdku2mhX1IL5iEF0Q==;
+	List-Owner; bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=; b=CUQoUfAyvsmoNo
+	XRhV8YGFDpG7gW/m9JzCLhiSsh3Bwc6pW93nzIHUFFHQDF/AsWLwWq2ywkBxlqFIWUypCR6dPJ7In
+	maRLTX9R/bjn7srYXA1YFDDtc/fApZIQDxbRgLsopCJl0Q1OW+h3sibVb5eqZY1nt+yPc0IAcNE0Y
+	cihkLW6vLENHLOOiLtjEz3Xe4O6gaQQjWr9x5SqqdoOOhnblYxlIy8kag+QvvaPGMKQh1tq+xNPZN
+	k9Q1YxKAzbCiJ6aNZ1GZ7Q+Yso/lkcJUJ1sxXumEfOuSWWBExQV1mARhNtv5VlW01qQIRGhFgVX0s
+	LIFuI8Xz7vIWuLq7pOKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0w0-00000004ZD2-3Iro;
-	Mon, 30 Nov 2026 12:56:44 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xXzwD-00000004O2n-3Z1q;
+	Mon, 30 Nov 2026 11:52:53 +0000
+Received: from mail-m1602365396.xmail.ntesmail.com ([160.236.53.96])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0vc-00000004Yw5-3SOI
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:56:25 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so75227005e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043379; x=1796648179; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
-        b=xifclxMuy1Qgo/CQtmchHObrwETpIskAW2qu0ELxEcboYhHc74uRhCSPZU6Oe7t0lU
-         prEXruy6gNbW0qII2FeXyPHmfnoZvr7R3T7ZB+7uB6UjgMljjTYNu34yMPRzVLq4z6W+
-         iGzde5oFZjniRPSz6Cjc2ROhg3ZzVRobmxBadFIRVXcjAjvIkCSiaGLS79JwZgS60+I1
-         W1JJXWFRr9D+Qs+OXw69obY07kD7rpndKFZ3xoNmPAggIUaB0Xa06o2qR6P/cTXsVO1w
-         a6TdNEZvZPMK63OzurHqWRVpeJoQF660secKS559m1+DSBqhYVpCvLkYZfarBc0fROPq
-         /7ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043379; x=1796648179;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
-        b=TqKSLMUSk4qXuuz2sw/h5paHHhfEh2c1rI62sJGEYy4dUbhNXKaYGpk9o5jiN46+g0
-         uN9wsKmAfNhPmExEwk3I4a731Dlyz25kWA53Vx2fiTvsDi2h3YJ5M6zo2plmOoqAzZJY
-         pHp+c2C7gLhj5A3RvoKVawZudqz8YgFTnP7m2busZoiDanU4WplHTXxdD2p5Svyl2G1L
-         GgeN+8d45MxmNVESi5TcjJSEwRx/ve+tgKfzqYN7Jp+MtULLNArbhwLkxVXgBvFEMT7N
-         cipKyDxXHBidyJb01pSHq927upWp2DOx+flhpaPXvhXwutrYoTZRr9s3ynNoEa5HHf6j
-         wwvw==
-X-Forwarded-Encrypted: i=1; AL+hErFnV7vGf5fFcq0nQe21v5azbqBqMXq/EeSlVRlUbAhfUzdfXLgpl5RiQUpoX5L+zEuFD/ETXxeOwEnhKe3X8s/y@lists.infradead.org
-X-Gm-Message-State: APuU4Z/7pFb1nIuLhhHTFvdpJAVyO8kQce8kWOtJBbGbKJVChOZbzEwH
-	F3TMduU0pXhw0pux6T+gL2crcQEj+IJC4QwBLeNI0lOhNLZhrUqEEkEQT90G+1p1G0Y=
-X-Gm-Gg: AZFdTZcFTeXSywDVkRlsk3I4XrJ1Z6CP/9vL1/gwGpPepz9/9W1Q5zFxB+zkj8DpPYt
-	qVh33/rpOh7iVJXDOCaj/rUZJih6hHusectdBQDSB+9NJwrJQ5WZoD1XrmfHtyCAsK/N9Gsm1FH
-	8amILVfxduPzPcifQc5/oTeGu4TT+eUN5gmVCXQ+a+eeucW1Fj5s/pAjSwdCJQsFNGbJkyDI7E0
-	bU717PGxvtmS187wQXQcXr7dybuerLtBjZeZUHUXYSidDtghHjBCsaqKsPcIpRL0eik0+xKSHys
-	Db/fFRiF5nHksza4MK5LKhHUH+AkYs4NGRWY+ol/mMHqfNJsF+h76ndsCOJfSjAQCMepIPbAhVh
-	gvnSnl1WnuSDp8plmkjHyIXnYKZ1DO0c7wjzsTDyTTaT6Ol4qXIguRCOgcfJveQeAW+5cU0bBir
-	45btWtQXjDBjObnFndbjyPprKT0yX/9kJi2s0PKhq3lsamJDvTYD//qvpe1N3uTyxoIWdR2JSW1
-	dz6VuI8TjnqnaXHHSl9QKoR8SD8hbRzA2xKv16ZVvIh1lv79JzKiEbKApad1bzmOVPCI3iOxQjJ
-	yndVAZ8lu5a54E7m+MJEVKKBamU3sX1r
-X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr656669725e9.3.1796043378957;
-        Mon, 30 Nov 2026 04:56:18 -0800 (PST)
-Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:18 -0800 (PST)
-From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:28 +0000
-Subject: [PATCH v5 16/19] perf test: Allow infinite named_thread loops
+	id 1xXzw9-00000004Nyw-1V0V;
+	Mon, 30 Nov 2026 11:52:52 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e1d;
+	Mon, 30 Nov 2026 19:52:44 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v8 02/20] drm/bridge: analogix_dp: Drop the redundant pm_runtime_mark_last_busy() calls
+Date: Mon, 30 Nov 2026 19:51:34 +0800
+Message-Id: <20261130115152.1797928-3-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
+References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-16-f1bcc4d18c9b@linaro.org>
-References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
-In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
-To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>, 
- Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>, 
- linux-arm-kernel@lists.infradead.org, coresight@lists.linaro.org, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Arnaldo Carvalho de Melo <acme@redhat.com>, linux-doc@vger.kernel.org, 
- James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22c4cddc703a8kunm7cbe3259a5181e
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHRpCVktKT0saGRhOS0NCTlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Ap2tjk1NJcqFHgJIMtiJ1fDE5B55hhMEYU1yCW3VmHH6GipvQTDH8j184yt6B8G7yztlI/vrD31L67x6UX+t30yQjY2VwZH1QjRR4vTx1GZaQxAnjm1USnhlTZu/V6Nt3eew5yblqOq+gswcdG5fPt9seTMYLxGosXwsdBZpGoE=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=LN55FevueCSpgrf/yglA1ahNWl9iVPOBwH9tWUd+Rbo=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_045621_184957_CBA0CA72 
-X-CRM114-Status: GOOD (  14.50  )
+X-CRM114-CacheID: sfid-20261130_035249_666813_240F8C1F 
+X-CRM114-Status: UNSURE (   9.27  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,66 +104,44 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following test will want this to run forever, so add support by
-treating 0 loops as infinite.
+Since commit b3db492e8335 ("PM: runtime: Mark last busy stamp in
+pm_runtime_put_autosuspend()"), pm_runtime_put_autosuspend() updates
+the last busy timestamp itself, so the explicit
+pm_runtime_mark_last_busy() calls right before it are no longer needed.
 
-Convert i and named_threads_work to be unsigned to avoid undefined
-signed overflow behavior in infinite loop mode.
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 
-Tested-by: Leo Yan <leo.yan@arm.com>
-Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/Documentation/perf-test.txt     | 2 +-
- tools/perf/tests/workloads/named_threads.c | 7 ++++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/Documentation/perf-test.txt b/tools/perf/Documentation/perf-test.txt
-index ca58f8d6298f..b5ad77873807 100644
---- a/tools/perf/Documentation/perf-test.txt
-+++ b/tools/perf/Documentation/perf-test.txt
-@@ -108,7 +108,7 @@ OPTIONS
- 		nrloops: brstack, context_switch_loop
- 
- 	'named_threads' accepts the number of threads and the number of loops to
--	do in each thread.
-+	do in each thread. Use 0 for an infinite loop.
- 
- 	The datasym, landlock, deterministic and callchain workloads don't accept
- 	any.
-diff --git a/tools/perf/tests/workloads/named_threads.c b/tools/perf/tests/workloads/named_threads.c
-index d051d41a3cfe..6672c2f77684 100644
---- a/tools/perf/tests/workloads/named_threads.c
-+++ b/tools/perf/tests/workloads/named_threads.c
-@@ -11,7 +11,7 @@
- #define MAX_THREADS 25
- 
- static int iterations = 500;
--int named_threads_work = 1234;
-+unsigned int named_threads_work = 1234;
- 
- typedef void *(*thread_fn_t)(void *);
- 
-@@ -19,7 +19,8 @@ typedef void *(*thread_fn_t)(void *);
- noinline void *named_threads_thread##n(void *arg __maybe_unused)	\
- {									\
- 	pthread_setname_np(pthread_self(), "thread" #n);		\
--	for (int i = 0; i < iterations; i++)				\
-+	for (unsigned int i = 0;					\
-+	     i < (unsigned int) iterations || iterations == 0; i++)	\
- 		named_threads_work += 3;				\
- 									\
- 	return NULL;							\
-@@ -65,7 +66,7 @@ static thread_fn_t thread_fns[MAX_THREADS] = {
- 
- /*
-  * Creates argv[0] threads that run a unique function named "thread[x]" which performs
-- * a multiplication in a loop for argv[1] loops.
-+ * a multiplication in a loop for argv[1] loops (use 0 for infinite loop).
-  */
- static int named_threads(int argc, const char **argv)
- {
+Changes in v7:
+- Add this patch to drop the redundant pm_runtime_mark_last_busy()
+  calls, as pm_runtime_put_autosuspend() updates the last busy stamp
+  since commit b3db492e8335.
+---
+ drivers/gpu/drm/bridge/analogix/analogix_dp_core.c | 2 --
+ 1 file changed, 2 deletions(-)
 
+diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+index 8bb4c48aa3b4..50da43d64034 100644
+--- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
++++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+@@ -1369,7 +1369,6 @@ static ssize_t analogix_dpaux_transfer(struct drm_dp_aux *aux,
+ 
+ 	ret = analogix_dp_transfer(dp, msg);
+ out:
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
+@@ -1389,7 +1388,6 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
+ 	ret = readx_poll_timeout(analogix_dp_get_plug_in_status, dp, val, !val,
+ 				 wait_us / 100, wait_us);
+ 
+-	pm_runtime_mark_last_busy(dp->dev);
+ 	pm_runtime_put_autosuspend(dp->dev);
+ 
+ 	return ret;
 -- 
-2.43.0
+2.34.1
 
 
