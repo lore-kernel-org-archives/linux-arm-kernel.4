@@ -2,102 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5BA606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 29 Nov 2026 23:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC14A606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 00:17:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kvcpIsPe;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icthHKWG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1wJMc2bq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl8tbzdF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=76M6XthHXWLp7J3iZOe8U5GTVDSzZ+2tPfq+hEyB3Ow=; b=kvcpIsPeisCON9
-	dVO6FR17ZTgBXiEc8Zh5cesPEqYo0eSmkPgirmF9XCiHOH76FfO6Ausf05+qSDZ0MWj6Wauq70t/6
-	Ohg7JvB4HkK9bLDmrG27koNAo5MhB7cybhOz7G6YKpFfTJhUgogyqabojRksiFBn4FQkRoO/Z8vie
-	HT6hh43KiAFPZLYaCqev2KnnkwAaEkLZMW1ml0ioxs1zb9lProJIxaNnHkcZ2HngYrLs0wyfdaBVE
-	jw3rZUnahXPkboai7WrY1VtSlQgvwQStFfg3PL3AojlB56Kv/OZqFrqH+oNs6Gt+x+3I0hktbChO5
-	UhHiZlW2GmblIjJJqD1g==;
+	List-Owner; bh=xqIQ7Zb7NYsjENRGhbQiRmDHA7kwAtX89JEz37v3wns=; b=1wJMc2bqzxcprk
+	6gGQ/oi4fFpMhvD7WFySxTXDVTJG9JCKnb5mhrM6w+ETVq1Qhe7YqHz80BRJ8JrPMV5Iq0V59mWmy
+	7J444jj7yMPNq/IICVGuSiG5Wv513u+F8wGCW6WomoZiINxCioj7HQ21F31piSXgjtJRVtiGSO85W
+	MYDEikC0TswrQt6r4Pxu+PxG0VdAPLWZZlFgX6SDJrRAD2Ds91ATZiTcj+JG3BHY019gIijQaLbwc
+	B9iLOhIq5k/V9kGFNGV7xUvBxLvNZtM5eKsrq+kzQwGeoidhc1uE5Bm/056h8w7XuxoUw3y19nQub
+	BiPchMcuB/nVc2ziBsSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXoYU-00000002e1B-1je9;
-	Sun, 29 Nov 2026 23:43:38 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xXp5J-00000002f1g-2MzS;
+	Mon, 30 Nov 2026 00:17:33 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXoXx-00000002duc-31v3
+	id 1xXp5I-00000002f1a-2W2c
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 29 Nov 2026 23:43:10 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so84555325e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 15:43:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795995784; x=1796600584; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=76M6XthHXWLp7J3iZOe8U5GTVDSzZ+2tPfq+hEyB3Ow=;
-        b=icthHKWGFP40TnNP0tdOEJo/t2/Ij+66eYlgkJvVBuhCbHA5IzbKpU/oKiPMyOfDpP
-         YBocNpwWdFXLQRk4g+ByqdYm/tfaYhC168HiWKr+/NxIgyBPSV2frzHF/Y9rglnnXFUB
-         cka2NyLEUnCeUsp+QbijSVCqj0NL9rV6YGfrfCu4tI2Tx0mv6FhcuUakfqo9113n7UiA
-         hWDeQ1Y+Lq4W9Rjjty0g1/k1wT9K9h8jq643OqMMVfl+y1QEDyAExi4fCVvKizbxNT7Q
-         048bHxNq9R9kcKHGxKiV+kY+uR21RXlLtRhqVUhN3qvdQgn6XPYeFIPyquUpIO9yJ4z4
-         mohA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795995784; x=1796600584;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=76M6XthHXWLp7J3iZOe8U5GTVDSzZ+2tPfq+hEyB3Ow=;
-        b=O13INcalgVu8JvzzqJSEKe/FJRHgG5k01EAO2GqTZf45nDSdMuOo61X4+OPqv5lwVy
-         5MPrPwnsCbwaoHKaJvR/Y5axP5X9QeSLB/0HtrvSKO8HHGKdDZZYlqEeWbiavoRG8LEC
-         2mkMQg3jdUNtaOpsfT9iQhbGMHOM4qp7RuTB7gh+MkWEu5yhtQOun+TrCqOplSLZuQCF
-         DeKLmm3e3StELOd0CBnh6wZKHcLqnshpG3hqkSZmIazB5WeWXbHt/SBnavr4ciHeRmAa
-         NNJ5KWzIDY9D3jhsujE5ESs23yBfp4hWzt8YHZKu0dy8VlRBIbFyzyEE64kKkkN62Bkn
-         omNQ==
-X-Forwarded-Encrypted: i=1; AL+hErGXTFiWIOaBurLtIfMg4OX9LgmdoShowYJRjD3hWalobfbY/7YeBKk9RBB+hXSV8uioKElkiANjfeL+Sbgkhank@lists.infradead.org
-X-Gm-Message-State: APuU4Z8TQoruU/6EJiC92j7q4i1eHoNYuSW87AcKhZH+OmDFedZurfOH
-	YqiAHxB+qYebao6PHCj9IXTBcWTT46QEotMoH/+1xbey3OETdwv4r+5x
-X-Gm-Gg: AZFdTZe2V61rPHmygAwS049ZzB6Q0NpkvLORjCBz9EmE+xG0znLVNsi97DQbFXcWy1/
-	fe3VM5hTkNH7o10l+kicgYx1U9KvcrwSLrA1/mRHFF90ljWTHHf6zcQTvcYMs3bH+ra9cuLAhJp
-	/esbF+hzX+H45rWN0Zgf0xDlow7qWj8ORCRvVGojHoV3A1nD3WEd92aoBPWUz3ZB9QsxDCFclFQ
-	6QIBzkS2aZ7pmDNEhkp22EaLq3CK6I82OB1sXbZ4JREVa1KvXrCDfnfgHHQaNFcyvZB/ZyOgSQl
-	jiY7zPq+0ysFctdiEymfBeGknpv/E5SXTnrWIIu0hbw42l8kyd6AApKssaphJVS5Sf/0a8husqJ
-	n0UyXUMi0x+tbU5NBJs+E0/cBCHiSG2hcAKlENeFZ/ZIUYgssl2En3DgRsEgg0XVJYRrWstEfxE
-	+g++sEbeqiLyqIHgOyre+mdgvcYwsllrm4AoXvTA+EgonpVk4nzM9+ipSdheTStCf4jjc9JIr51
-	CQilRlHHCnX/YZQ7kGQKW9YMHLEWKboXkam2s+S11Qh28sTslf7f3XNWNqwYiHMHzHnGEXj6PHW
-	id24Lf2SQGlRmVbY/lFr
-X-Received: by 2002:a05:600d:6512:20b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbbe79013bmr68792465e9.29.1795995783790;
-        Sun, 29 Nov 2026 15:43:03 -0800 (PST)
-Received: from debian ([185.57.100.179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9066f6e6sm446591005e9.3.2026.11.29.15.43.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:43:03 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Alistair Francis <alistair@alistair23.me>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 2/2] ARM: imx_v6_v7_defconfig: drop the SY7636A MFD option
-Date: Sun, 29 Nov 2026 23:42:07 +0000
-Message-ID: <20261129234207.138115-3-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129234207.138115-1-pmazzini@gmail.com>
-References: <20261129234207.138115-1-pmazzini@gmail.com>
+	Mon, 30 Nov 2026 00:17:32 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C801D609CE
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 00:17:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F16A1F00898
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 00:17:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795997851;
+	bh=xqIQ7Zb7NYsjENRGhbQiRmDHA7kwAtX89JEz37v3wns=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Jl8tbzdFyyjoqVHxWbXP6hGlaJkBip61xSjvGVZnQNrugk/B3heVYVKHxo/sxom2K
+	 cmwKIqSQDBi8MNKw1izlpYBrKBZOZGWqxhRP/0I74k1uIj3mUQiRUcyVIJrv3KCo8m
+	 qPmtp6UJw/UnE/htJiqDNeReakKXTqogpunad9xU2fhRzvSC6h+0SgtfaTroFzrfZe
+	 wUANfUX+pUuRt/dCKv8cr5Vh96j6AXCM5QIc9GDd6yIVdRR9utlGXmu+ldOfSQ0RL2
+	 +knzKxACxcgDR5qrlssb+77Dz+/nTKCYqlBe4wPTMfd15xv/h+YTfaYkhXAGD+FZgW
+	 aprTFrD8aIn9A==
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ae1fd4252fso97078411fa.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 16:17:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHBa2ssmWlxVDnUDVsnCUFSu73fr4JRcVMYO0RFu/cwfAX0jN0EhdaPU0QC8bYCSjcvS7D/bZHVh6pLGMbrumdP@lists.infradead.org
+X-Gm-Message-State: APuU4Z8NsRoWJSmiI0bdLvdXTQMVT716l5+4YPNIeVrLbysYuuX0oS5W
+	BEt2VDZzgSQh2RUPuMX+OdyzwehJ9v3QBywiSuIRzxdPd+Gj2D8MxXQJQJ/NdYm1v8mSnoc4ZYe
+	iDIOMySwZCDLzDgfJNHCPv+L84tRjqPM=
+X-Received: by 2002:a05:6512:3c9d:b0:5c3:4a64:9864 with SMTP id
+ 2adb3069b0e04-5c34a649b6cmr1221479e87.8.1795997850293; Sun, 29 Nov 2026
+ 16:17:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_154309_642879_D00F6C05 
-X-CRM114-Status: UNSURE (   9.65  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+References: <20261117091944.12082-1-hsyysy@163.com> <20261117231807.264348-1-hsyysy@163.com>
+In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 01:17:17 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Ph=OrHU15hWrmh1K4mrv-Tdo6Tt_ixk_8R3EHXpwu2g@mail.gmail.com>
+X-Gm-Features: Aa3M54qxcFNXIu09vtW8laKry6A9sxWDBvEBneedTVYeC43PWCD0afhUSELBQqw
+Message-ID: <CAD++jL=Ph=OrHU15hWrmh1K4mrv-Tdo6Tt_ixk_8R3EHXpwu2g@mail.gmail.com>
+Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
+To: Yang Siyuan <hsyysy@163.com>, Mark Brown <broonie@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,34 +79,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The SY7636A is no longer bound through an MFD.
+Hi Yang,
 
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
----
- arch/arm/configs/imx_v6_v7_defconfig | 1 -
- 1 file changed, 1 deletion(-)
+thanks for your patch!
 
-diff --git a/arch/arm/configs/imx_v6_v7_defconfig b/arch/arm/configs/imx_v6_v7_defconfig
-index ed588add8d31..f02b5605e533 100644
---- a/arch/arm/configs/imx_v6_v7_defconfig
-+++ b/arch/arm/configs/imx_v6_v7_defconfig
-@@ -239,7 +239,6 @@ CONFIG_MFD_DA9062=y
- CONFIG_MFD_DA9063=y
- CONFIG_MFD_MC13XXX_SPI=y
- CONFIG_MFD_MC13XXX_I2C=y
--CONFIG_MFD_SY7636A=y
- CONFIG_MFD_RN5T618=y
- CONFIG_MFD_STMPE=y
- CONFIG_MFD_ROHM_BD71828=y
--- 
-2.52.1
+On Wed, Nov 18, 2026 at 12:18=E2=80=AFAM Yang Siyuan <hsyysy@163.com> wrote=
+:
 
+> +       if (!np)
+> +               return 0;
+
+This is good.
+
+>         snprintf(supply, sizeof(supply), "vcc-p%c", 'a' + bank);
+> -       reg =3D regulator_get(pctl->dev, supply);
+> -       if (IS_ERR(reg))
+> +       /*
+> +        * Use the OF-only lookup: regulator_get_optional() also falls ba=
+ck to
+> +        * a global regulator-name lookup and could bind a same-named
+> +        * regulator that is not the supply of this bank.
+> +        */
+
+Is that a real problem or a theoretical one?
+
+> +       reg =3D of_regulator_get_optional(pctl->dev, np, supply);
+> +       if (IS_ERR(reg)) {
+> +               if (PTR_ERR(reg) =3D=3D -ENODEV)
+> +                       return 0;
+> +
+>                 return dev_err_probe(pctl->dev, PTR_ERR(reg),
+>                                      "Couldn't get bank P%c regulator\n",
+>                                      'A' + bank);
+> +       }
+
+I think Mark Brown want to look at this.
+
+Yours,
+Linus Walleij
 
