@@ -2,94 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF773606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 21:37:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3136606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 21:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M9XTLE60;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u+wMrWnK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRC8MS0Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=; b=M9XTLE6092sS4jRy5oh37tbt4u
-	oR7osLzDqWdlL3r3CfSnls1f9bJuP9xzye4qNnKGm0fBm3YTaYsPKMW/EEMYu1JrHMjJpuv1odhpV
-	EGbMs4/twQQiRmoeOUWKzuUkXF/aKzbvfFM3uts6uFERlg4h5vUWTu55Bn4vNCPJ2pQkBXFQXXqE8
-	wcFKJ1N3jKqHgZ+aHpRL9EqVDfcFHF3nl7Q5Yau21WL2xAzEBvI0L+TtILjAk08KCaUNM1BaH5mlF
-	G55XBx7tcjakpJ+ol5eigegVaD3h4qwQL9sQ8D9OgUz9MgQH2nE14wfginInsv884TjVnUP+RSbVV
-	/BLinoxQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=AMtdlZ0wxrYUBJ/X+sNIqLwOWXULMmyayNzuHTWnKio=; b=u+wMrWnKbQLoHO
+	ZyzSTXflJtr/Cbqt5x8BSc+jv8fjQ9UHSS5VX1jstvHMlb3SSWaOPQYRPDzJ+aLfAV8M0zQpbDp6V
+	LFP3a5lT7VKXrzimOdTbOTzZCFShtG9KjYXExHMpddtb0t3DZY6QW5uXqLqB+xf/xg7TqdsiAeMii
+	rT4o2VLW5WrHrkfB6iYrbKk84qjvFocXGGqEmQ0b0fqva1z8G0t0m+/L8sTQhdZCGYYNdsJJs5oKw
+	8iV2//i8sAVD+VBl4YrZXEP42h6dDLQ/I5qkkAYp1V35T4bWymqYcOCclsU/FbaHnznKpc4z4Sjox
+	p4ytpg47eQG+ZmCjOHbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY93J-00000005tBu-2wHJ;
-	Mon, 30 Nov 2026 21:36:49 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xY93Z-00000005tEH-0PdB;
+	Mon, 30 Nov 2026 21:37:05 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY93G-00000005tBb-3HG6
+	id 1xY93X-00000005tDL-0N9V
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 21:36:47 +0000
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id D8A5D409F7;
-	Tue,  1 Dec 2026 08:36:41 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796074601;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=KtOyvA6bqftTqMfK6BuuDy8TG86FGSnymgzLFESIQd2qX6+tXU9MVhsj9ILgmduYrbTlXQ
-	RZaCoySaF40/bo30HwDJ1QZdaD0pp650TlWPH1GQUQB/FYovQTal+h25x7BgBs83IE1zhk
-	XdZ7OrUVkjb3TOzc6iwITHImt9FJ5TeO/LC7QBZOxr1RUtpZ8dgRsQ/u14UXHBUL7YKpaX
-	EW80zZcLgSOUFjIpWDoDPJ4lwjK1PaV7Vr5tCiJ/uf5dUl1apavVIVm9Ekr4DssqYkeC3T
-	WWK9Uyd69aemxGhdeDMLS7JrvRQWiMjlnF26qVoLZRpdsalGGV5J8ErjKVjobw==
-Message-ID: <e635f2f3f053bf0c3705f1853500b1596bf37e2f.camel@d-silva.org>
-Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner:
- sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Jacob George <jacob@by-ai-for-ai.com>
-Cc: andrew+netdev@lunn.ch, wens@kernel.org, jernej.skrabec@gmail.com, 
-	samuel@sholland.org, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Date: Tue, 01 Dec 2026 08:36:41 +1100
-In-Reply-To: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-References: <20261130013002.3513695-1-alastair@d-silva.org>
-	 <20261130013002.3513695-8-alastair@d-silva.org>
-	 <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	Mon, 30 Nov 2026 21:37:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 53B84622E3
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 21:37:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69041F0089C
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 21:37:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796074621;
+	bh=AMtdlZ0wxrYUBJ/X+sNIqLwOWXULMmyayNzuHTWnKio=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gRC8MS0QQ37rnRCELyoMIXy/PSh7LEsyi8c8ZaP7l8Y50g60MlwNc0DHecms9PSXs
+	 pYXHsjN9BM87Tw9NysZlqSjBnkRyp9KH5blMxPL/JCNo6fLQEGSZEMdDt76BicgVv8
+	 84E3VDPKdTO14NtRT+5I0pnANtWP7iaxmPSHsuELj1UvjQK4hGrIwgEZyU+tdOqZJW
+	 UbF7jlFe6dtVc7OiDac1Uixa6iiSm0fjWOckA5VziaI59UXPUXKLlncSJg4nHeS8Dz
+	 kEnK3f9v1YGuBX9Ue2nqyNIjqZZ3clHHMtvwWvR7xSyIXMJeRQgfqkZVBPWUrvybYe
+	 C7nn1Bax/QCUA==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c14f3dab66so10494695e87.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 13:37:01 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG/9zpHgN4cWJGIxhpKcPsua18r8ujWIWr2lE6bFdHd5de0vYvq59SnLDnXCSJGdjFv3y3dYMzyaYXkfGka6Jz5@lists.infradead.org
+X-Gm-Message-State: APuU4Z9pQJnXeA6O2F1+iAE0MvYwutWOaMarbuf0nNvesKvoMFkA6+uk
+	DszRDpwqtwnwCToicDdlypkRi+/1Xnj7yuVc42QJoeib+OsOtzHVgagSJSQeh6oby7iu6lPo2w7
+	m5v608jczVsyzfVeHYj5OE80NUps1bhs=
+X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937e with SMTP id
+ 2adb3069b0e04-5c338ba9530mr4006141e87.13.1796074620489; Mon, 30 Nov 2026
+ 13:37:00 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_133646_970238_BECB2DBD 
-X-CRM114-Status: UNSURE (   8.93  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+References: <20261120201540.672016-1-jonas@kwiboo.se>
+In-Reply-To: <20261120201540.672016-1-jonas@kwiboo.se>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 22:36:48 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn4ogAGzYumD151a7sMK=bg+_x1o=Qgaq9_=4vg_s8REA@mail.gmail.com>
+X-Gm-Features: Aa3M54rkS_GK5QFtf01kTFUrcT71d2PIplnUBMiO8Hr6CFZi31zHNqDA1VZkKL8
+Message-ID: <CAD++jLn4ogAGzYumD151a7sMK=bg+_x1o=Qgaq9_=4vg_s8REA@mail.gmail.com>
+Subject: Re: [PATCH v2] pinctrl: rockchip: Fix RK3506 pinctrl support
+To: Jonas Karlman <jonas@kwiboo.se>
+Cc: Heiko Stuebner <heiko@sntech.de>, Ye Zhang <ye.zhang@rock-chips.com>, 
+	linux-rockchip@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,61 +78,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Nov 20, 2026 at 9:16=E2=80=AFPM Jonas Karlman <jonas@kwiboo.se> wro=
+te:
 
-On Mon, 2026-11-30 at 11:28 -0500, Jacob George wrote:
-Hi Alastair,
+> The pinctrl driver added in commit dbd2317d7b9f ("pinctrl: rockchip:
+> Add rk3506 pinctrl support") depends on a rockchip,ioc1 property not
+> documented in dt-bindings to work, i.e. it expects the pinctrl node to
+> look something like following:
+>
+>   pinctrl {
+>         rockchip,pmu =3D <&gpio0_ioc>;
+>         rockchip,ioc1 =3D <&gpio1_ioc>;
+>         rockchip,grf =3D <&gpio234_ioc>;
+>
+>         gpio0 { };
+>         gpio1 { };
+>         gpio2 { };
+>   };
+>
+> With the commit 63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl
+> support") the driver gained support for using GPIO bank referenced IO
+> control register blocks using the rockchip,grf phandle of the bank node.
+>
+> Change the driver to work with dt-bindings documented nodes and
+> properties, i.e. something like:
+>
+>   pinctrl {
+>         rockchip,grf =3D <&gpio234_ioc>;
+>
+>         gpio0 {
+>                 rockchip,grf =3D <&gpio0_ioc>;
+>         };
+>         gpio1 {
+>                 rockchip,grf =3D <&gpio1_ioc>;
+>         };
+>         gpio2 { };
+>   };
+>
+> Fixes: dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
-+&mdio0 {
-+ ext_rgmii_phy: ethernet-phy@1 {
-+ compatible =3D "ethernet-phy-ieee802.3-c22";
-+ reg =3D <1>;
-+ clocks =3D <&ccu CLK_GMAC0_PHY>;
-+ motorcomm,clk-out-frequency-hz =3D <125000000>;
-+ reset-gpios =3D <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
+Took out v1 and put in this v2 for fixes instead.
 
-Two observations from bringing up this board on a 6.18 BSP-based kernel,
-in case they are useful.
-
-1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
-   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
-   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
-   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
-   not, it may be safer to leave reset-gpios out.
-
-Yes. The Xunlong Orange Pi 4 Pro Rev 1.0 schematic (Sheet 08, "A733 GPIO")
-connects PH16 (pin AW2) to RGMII1_PHYRSTB via a 0-ohm resistor.
-
-
-2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
-   driver programs its defaults (1950 ps each). For comparison, under the
-   vendor 5.15 kernel the PHY runs with (read over MDIO):
-
-     ext 0xA001 =3D 0x8120   (RXC_DLY_EN =3D 1, i.e. ~1.9 ns RX delay)
-     ext 0xA003 =3D 0x00f1   (GE TX delay field =3D 1, i.e. 150 ps)
-
-   while the vendor MAC glue adds its own rx-delay =3D <0x0a> and
-   tx-delay =3D <0x0c>. On our kernel the MAC side adds no delay, and
-   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
-   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
-   default; if it does, ignore this.
-
-
-In this series, patch 4 enables SYSCON_ERXIE (BIT(4)) in dwmac-sun55i.c
-to invert the RX clock on the A733 GMAC210 glue, and downgrades
-PHY_INTERFACE_MODE_RGMII_ID to PHY_INTERFACE_MODE_RGMII_TXID. As a
-result, the YT8531 PHY disables its internal RX delay and applies only
-its default 1950 ps TX delay while the MAC TX delay stays at 0.
-
-Cheers,
-
---=20
-Alastair D'Silva
+Yours,
+Linus Walleij
 
