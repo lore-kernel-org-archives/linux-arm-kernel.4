@@ -2,74 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A16B1606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E7E606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:39:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UDaiCVuU;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ev7FOYGo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=blbwuf9g;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=azMTGA92
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=M3wmQX6W3ggklxeQaCZJI+Vm2y+X3346jIWkmnUtM7A=; b=UDaiCVuUvXmL+d
-	7EqWR3NjlRtxUIwuhRPFkNmO/CMxg9GZa7UlkrsBvhr7p1OvAtlqTkfUOWGnrx57msmKGL6YGqlqE
-	zxui35tK5MmcEbsZj+JQprGP+OviWp+TzIREE5OGCQp+qcDhIXZc/C441hvbbbQaoSEe6szMtt3uE
-	4JR0d4/N/c10nqytXq1pL09ThGVREGR0/cId94Xg60s1FumYfciK5xf5sBvECW4l7xxf3Jfq2R4+v
-	OtGuoPKHzFBdOA1ZZ4TpFjg7WujS5+SUvxBRsArlC390VUV0+k2Xhs3EXkfwTeQ1G2ZL/UJcis6tQ
-	McblGAje3drueQKOobhA==;
+	List-Owner; bh=q52lyEcwZ5QbollFaTfON3RSizEKj9u+GeA7gWca1+w=; b=blbwuf9gfcfNIv
+	DOYBJGQSs/xsyon1kqWZ62saolrWS5MvfSGEftmlDARnwZpLeQy+9KSZJvndrCdcwD9/B3adA1YfA
+	isCmdetrsRJatDHUxG2XPGcnOP9PqtPWGpjOZaC37RJJ/56L8LK8QQaTb9CcblNoIWmtQTvFed/W6
+	goCw/ilc/HLOtcm8HsGhYPT/L4/W7E56ZJAcEB9lC3rg/6uZDzViTC3hAD4V2d9hs+5FyR42MV/fT
+	MJxIbaVxrX2xqpi71bXgV6Ea+SBzugZyfrCIm0aa9CREHTYISAavI3OMAMGKVRUeO1F4ygmvPuCZE
+	CoMKf8XjpPjJibfn5WNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwuV-00000003n6q-2kQU;
+	id 1xXwuV-00000003n6x-3NmK;
 	Mon, 30 Nov 2026 08:38:55 +0000
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwuM-00000003n5F-343z
+	id 1xXwuS-00000003n5f-0QCq
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 30 Nov 2026 08:38:54 +0000
-Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b402824d07so6531649a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 00:38:46 -0800 (PST)
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so546507a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 00:38:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796027925; x=1796632725; darn=lists.infradead.org;
+        d=chromium.org; s=google; t=1796027931; x=1796632731; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=M3wmQX6W3ggklxeQaCZJI+Vm2y+X3346jIWkmnUtM7A=;
-        b=ev7FOYGo2FqhhwjTp7t5hfpvBaMD2/LRbL3U62Joc97kv/qAbBcp8wfr5kwyqWt9V6
-         HBTSkMdfGsf8f0ksTcNSeiyiorgtBRqdPtHlHAXlopESIvVI5IkHKiFLn+aBahe58ZPL
-         jG+10uTpFCWTOTL1NFJJsmKtbbjQ6+7p2uk3Q=
+        bh=q52lyEcwZ5QbollFaTfON3RSizEKj9u+GeA7gWca1+w=;
+        b=azMTGA92iQ5YJovdqpTXCx9Qm2rdUOVqMkgE/S3YHFRJ79DtHfgPeFt4rLT0uNNq5f
+         v0FL5qrjEO2gvJ8HQihzssAwvpePNPPENyPQuXfzWnQqIjMqY4UL5Q2Rds1os3YBSKSk
+         ULe6ugIjTRM/3WYtWvbbn7zTQwoSIuT00rI5w=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027925; x=1796632725;
+        d=1e100.net; s=20260707; t=1796027931; x=1796632731;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M3wmQX6W3ggklxeQaCZJI+Vm2y+X3346jIWkmnUtM7A=;
-        b=0qeW00DwAfXbgwoBW5SRPsbykewguT8igr/8G9C1VEzvfLfCH1DsTgy+GkJiil0LBU
-         /wU+1/io9dRBQxmi+3jbQk7+Pur1urOF8XZwBwy1SPb2RBhc3OCu7fRqVuHsHkG1IGFX
-         +yutXHLSdpEyKogzB8n5ZvdBkxIhdJuandkI+UD45Bz2MlKa3Hm/cOK7wnIBuKHqfDsS
-         1IhjVfZaAPHMZxLvxKOGxd2pQnlQsdJ9jSPUVDqnJFzj3saYhaFpF0zggi3qBDQG6jwS
-         redOkImTqMHikYw+SKIKURcrif6hWuv+RYiZg9coMCuhziFVEhssaMBxCCGU/Arw2JPm
-         j8sg==
-X-Forwarded-Encrypted: i=1; AL+hErE/y9FF1aoMy/cyee/ky5HOdLyEWgN8nicMR+nQVly+yTxucYETDkuNP+jrFNKF3rIwCOGjfkWh4FoQ5/90FLWc@lists.infradead.org
-X-Gm-Message-State: APuU4Z8l2Q8krGurfPf0cOTAlZtJrqOWOSBqgTU5+1Iv5Ib41XH4bHHr
-	6DwSD44o8CY56hDJfYrYjQ9rJzimZp243yvnXi7WfxMDKmmcavW0AcWo2saJD0hDaQ==
-X-Gm-Gg: AZFdTZd8rVGuQQqP7lFS8uB4JH0b6f85SmvRHatVzMQLAYxbz4XaFw4n/TyEJf9ouDn
-	YMgnz0jQPhUqww5P9NZBJv6r5jexcz3QSclZl3OoRDymJ9uRZzgSDM11gbdOXvNIYCatxSoIdiA
-	UMDvNI3ZEZvRUd09zoPIRPdoObdz0CeIFXzG3RVLcuOWjRqXei7U82GTaSC9EB+Vb8Z6fLa2Q4y
-	Xe18rFbKMDkfzHLVKzf0qgBb4w/e0YhjuybNW5LqUQmjr8Jt8B2jJHhajn+KGJluk7TuwN9syAW
-	1bSvhgVhvck1Ypi+JN2xM1ADAbHOx0eVQoMj0z1aR5/eZOulwHozr6Ur4ALn95yBZoTuO9YAqXR
-	Fo9s7DgYmiAxRG4UEkvMbY0JGzX5rXN4/u9RFrk+Gbu/1XNz0YpxYUd8YDi17TmdzF0RPrUqS89
-	j+apzU4l+AP0Gs3WxZLb9CRVhGFlFbWoKa/tW/LEUEucedPzFj8ObtX3f16XsnN4lo2Crv6o0Ct
-	6in2CwZdc51QHYLfzw2N+TZOyJ0qDbKH0SN+D2eiZetXwSHwUzi7gMjSIVn7f9gVCY79SuUVbqV
-	VvdU/UU0MgGqYYiltYNBDlZ0uIlmyzUVWtHqQ3Zicc9czQlgNc521l/m4IU=
-X-Received: by 2002:a17:90a:ec88:b0:3b4:127a:2bb9 with SMTP id 98e67ed59e1d1-3b41c8d9275mr32150891a91.13.1796027925630;
-        Mon, 30 Nov 2026 00:38:45 -0800 (PST)
+        bh=q52lyEcwZ5QbollFaTfON3RSizEKj9u+GeA7gWca1+w=;
+        b=B/QK9ZF+rp+U+gHJqO8pYzgJnL38R9dZlg4t3u8GaGOS/MPHijUV4tK7VMNNzxtBCA
+         JLbH+ww1lc1hj0HIc0zC1XYTtcwjZJh+RDSZJJKZqur2ysHySQlaTgIR3bC5PFdp4c26
+         RNgwl+gZhTStX3J2OrHS9X6b5b54TO16DYVQoPgJ8rseVBNnEm7d4p2cvRej1KloaEqE
+         sMZaq9+yA1s8KmI4ePPvAn3D9E/u50/0U1mGHoblLWE0J8dXWnS0VU27ByDe1HgnHkDv
+         LYHgP5dYSsEnoQEVqcwwqxE23HKsj78SCKEWhLGIRYSrDFtXLLMCMQ+rA7vz1DDcEw++
+         bs3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGm3tLgDh2l6PIDelRcvlCkeKFfsSMphpLtqzkHyENtatv5MA07NO5ERydk43m3cXgefbSyRyCQYUlmBX6N8YfT@lists.infradead.org
+X-Gm-Message-State: APuU4Z90j8jPFo1mT0TD3Hj4ruP0dwpg5rsskFekRBr7H1cYrwaOKjmI
+	WiSCcUyuOap4sd/L0oDqB7vkTANO5Mgparhgjwq6I/KIi3nxRgyP7RkO0XKLRnEmUw==
+X-Gm-Gg: AZFdTZcmWfc5POY/XckATbjaInxVy/yTR6Q0XmBuuKRGDeIXWm/TTIalpUP5sRBr5w9
+	PmyFKDJYJ+87jYkGiy3GLkwgK1LmwvmjpGodFCupV1obF3neRrxsJk57/p10ro8bcNquKlU/7TJ
+	HLSaowC9mR36d+z4y1CWwHcuy77erUNi1GotToXvxF+jlWICGIjeV1IRMMwoKNlJP7T+S5UIqqO
+	LnImYotZPS+YIDiwPshTZpY2fEAghcdpWOiWXBAK36guybINxpr29PqikNsER17lZBu1nJt9Q9m
+	8BbZkIolUL4mXua1UhjY0a1VOSoj3FTpTxNQKaAmhZ17rdxqYh/nOsF1w6QhqxYZ38RtPgvp+c8
+	HpmqohEoWTRHxcDmcTAdb+oZjXb58ZOssWMdEcXv1vlBPJnqJes7r1ips7xzYVGSwQViMK0HEw+
+	O2iAGTJwaaclGoj7hFwXke6V3HHDLomKUlPEkhxfiGKGDcJk9HoGaGvFcxAyjzZ8YhBd09doQ96
+	3fs1+tvw04bHvRDDzybblSy3cFww7/q5TguHkFUV6ENdItc7chFqYGRydTP1Pd/smU7WQAxNhNQ
+	9QLGYUngBHNy1vj9f/A4af+3BrWwos57ysoUghc65UnoS22rL/QogLMtvck=
+X-Received: by 2002:a17:90b:3d92:b0:3ac:7842:bd50 with SMTP id 98e67ed59e1d1-3b41c8dd1a2mr32187751a91.15.1796027931344;
+        Mon, 30 Nov 2026 00:38:51 -0800 (PST)
 Received: from localhost ([2a00:79e0:203d:7:243f:5342:2e7:954e])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-cde6cfebdbasm17436353a12.13.2026.11.30.00.38.42
+        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-cde6cea770asm17852585a12.3.2026.11.30.00.38.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 00:38:45 -0800 (PST)
+        Mon, 30 Nov 2026 00:38:51 -0800 (PST)
 From: Chen-Yu Tsai <wenst@chromium.org>
 To: Liu Ying <victor.liu@nxp.com>, 
  Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>, 
@@ -82,20 +82,21 @@ Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  linux-sunxi@lists.linux.dev, imx@lists.linux.dev, 
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org
-In-Reply-To: <20260916033327.3054126-1-wenst@chromium.org>
-References: <20260916033327.3054126-1-wenst@chromium.org>
-Subject: Re: [PATCH RFT v2 0/5] drm: Add and use
+In-Reply-To: <20261126071314.253890-1-wenst@chromium.org>
+References: <20261126071314.253890-1-wenst@chromium.org>
+Subject: Re: (subset) [PATCH RFT v4 0/5] drm: Add and use
  drm_fb_dma_get_gem_clipped_addr() helper
-Message-Id: <179602792025.2912928.9665601046842881869.b4-ty@chromium.org>
-Date: Mon, 30 Nov 2026 16:38:40 +0800
+Message-Id: <179602792598.2912928.2659530476666190290.b4-ty@chromium.org>
+Date: Mon, 30 Nov 2026 16:38:45 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_003846_815227_E7FD6194 
-X-CRM114-Status: GOOD (  11.01  )
+X-CRM114-CacheID: sfid-20261130_003852_460062_6A4CDB2F 
+X-CRM114-Status: UNSURE (   9.15  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,16 +115,16 @@ X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 16 Sep 2026 11:33:21 +0800, Chen-Yu Tsai wrote:
-> This is v2 of my drm_fb_dma_get_gem_clipped_addr() series.
+On Thu, 26 Nov 2026 15:12:48 +0800, Chen-Yu Tsai wrote:
+> This is v4 of my drm_fb_dma_get_gem_clipped_addr() series.
 > 
-> Changes since v1:
-> - Add and use new drm_framebuffer_get_block_offset() helper (Thomas)
-> 
-> 
-> This series adds a helper to retrieve the buffer starting address of a
-> "clipped" framebuffer. This contrasts with drm_fb_dma_get_gem_addr(),
-> which gives the address of the full buffer.
+> Changes since v3:
+> - Expanded drm_fb_dma_get_gem_clipped_addr() kernel-doc to explain clipping
+>   and added an inline comment highlighting the clipped source coordinates
+>   (Thomas)
+> - Collected Reviewed-by tags on patches 1-3 and Tested-by on patch 3
+>   (Thomas, Jernej)
+> - Link to v3: https://lore.kernel.org/all/20261124074041.115251-1-wenst@chromium.org/
 > 
 > [...]
 
@@ -135,10 +136,6 @@ Applied to drm-misc-next in drm-misc, thanks!
       commit: bd97c3c02f8255ae8fa8383228da8804240bfa2e
 [3/5] drm/sun4i: layers: Fix VI buffer address for clipped offsets
       commit: a3146757147e62a0385ec22d3b9006a46f9d888a
-[4/5] drm/imx/dc: plane: Switch to drm_fb_dma_get_gem_clipped_addr()
-      (no commit info)
-[5/5] drm/imx/dcss: plane: Switch to drm_fb_dma_get_gem_clipped_addr()
-      (no commit info)
 
 Best regards,
 -- 
