@@ -2,77 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FDC606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98683606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:46:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FvPqvm3R;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlMtbUif
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PjvoV0em;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bD2YKpDK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vFnYFSgWiy6rGq6bt+cFxsFy4npoapoiXKWw35SrDAQ=; b=FvPqvm3RZBrAi4
-	ARwAgX4QDZ5Ie5whcFu11KaO/NZdmpFL7W9E3qpPMo4luMlsCxZwLYKTE+prhzEzuuQlcqgIRt882
-	kGFAG8JVhimcgLeMKxzspfq3bzUc3to8ZzgZ+ylXUnTmZwdVbQVh8RAnJ4llL+DnGkS0YllNQnlM1
-	zfUdSs/nNPmUgdARC5OVGMZmmRlPrQH3inPwQG6w9B6DKLt/wZuek3MXbPvnJelAn8Ksx/vDDoH+8
-	iXpOgsfMnM6I+BdO6HT5ihqPdP+e8qjzBucNQrX07ZqNr1foMgSIBR01Rhkw5iTxoUJ6XS7updzB1
-	8b7gl7N6h9s3lOKpZECw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=; b=PjvoV0emP7H+O7Bk2OJErVihb5
+	4AxpDPvuZrzb0dKU43sPcI1774nSYv4hcBSrI6CBHeoZZdrbSLerGmmFL58Dl8iYy83sXglqgO6qr
+	T9Yl9mYHwmUeMTcOM0jBYjBLJ5R2XLsCYSdRiAanEwpn1aync+y8qbwPAiQjtL59iuQgHQv+KvjPG
+	7qUQI0CbR1g2XWfoxlSnDIzWHnLPh4RJ5z1jLLX+J1cXsw4HGOdNBo+hH4Zaw96bVXaKbp89f3Mjq
+	3ZRNDJXB8zZ2FLZhrqsGkQaRroHBz6TcaLIVc118FsL0PPpJT3oiAZKALNuDEM594mMxxLLeh7+GA
+	l0STPRGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4US-00000005IwG-3HUI;
-	Mon, 30 Nov 2026 16:44:32 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xY4Vq-00000005Jwp-1YuE;
+	Mon, 30 Nov 2026 16:45:58 +0000
+Received: from mgamail.intel.com ([192.198.163.14])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4Tu-00000005IdU-2wIQ
+	id 1xY4Us-00000005JXR-0HCx
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 16:43:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6BB1043277;
-	Mon, 30 Nov 2026 16:43:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D49B1F00A22;
-	Mon, 30 Nov 2026 16:43:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057037;
-	bh=vFnYFSgWiy6rGq6bt+cFxsFy4npoapoiXKWw35SrDAQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=TlMtbUif+uOhzfoxRhYHayUji7YUuFw+Z+QqZwTlzHvnSTIDY1WWb+aSJPIJbQZFq
-	 SJRLDTAB7bBynSGXwUJ3XPH//qluM3j4/6bXYKJUpbG9q7u28yMLz4vvCYuWRfDGtg
-	 XyFfbiRbZ/qwPxvBfQRuiiusu9sApRecOhmoWxYMM4FfmDVg1vRbSaZ/dx6Tk8NcyU
-	 L9sqiyYNNsaSEuKePihjC4qyZmh/B4bJ9Tc1tn//XXq8eXBNFWdFZnTrTbjBtcGMRt
-	 qo+yy72dKnMVhjI/4hjnAQoA9f7ly42JrX9om0HzBBuJWMzVBUvxkpNUaiN6FHSs0c
-	 tHqjbwefnBB6A==
-From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:54 +0000
-Subject: [PATCH v22 13/16] KVM: selftests: arm64: Add GCS to set_id_regs
+	Mon, 30 Nov 2026 16:45:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796057098; x=1827593098;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
+  b=bD2YKpDKn7Fq8xdZh+iQFQkoSn8xBkFSI6LVUWvqZS8YZlGdkZYzxMN1
+   GpqJkzNIKlpaYJ3Y2UoRZolNAoOzYHs6lEz2q4+1vfBnZYw6bvoWHtWeg
+   lMkKHVKs9B6VoejZGVCXosUb/j4+rtafDxSMUewD1R5qDHR/N3EuiPfvt
+   bsdYuicoepzrqz0S1c3XX6qZ0NBtWge/NF7v/aPt8EMNRJXmbxmECYRFq
+   9LCmgMLchOfjfKn82YObZYnEoLoMtRVohcIKpz+kGFcmwMxP/X6Qzz9V3
+   qlgOXZqQSM3UiHhLxG1DjNIJfNe7ugLf9jlZI853w+Fh9wBIPE7NFh0kX
+   g==;
+X-CSE-ConnectionGUID: qsiPaUzAQNyNrg+oRNELxA==
+X-CSE-MsgGUID: lreVu4dlRXqoVla6RHFTKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4862241"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4862241"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
+X-CSE-ConnectionGUID: PlX77PWdQziu+9lwjAqdXQ==
+X-CSE-MsgGUID: rZKmiKTJSiKkCZkGxLfFRw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4478265"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xY4Uk-00000001bAR-1350;
+	Mon, 30 Nov 2026 16:44:50 +0000
+Date: Tue, 1 Dec 2026 00:44:19 +0800
+From: kernel test robot <lkp@intel.com>
+To: Paul Cercueil <paul.cercueil@bootlin.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: Re: [PATCH v6 2/2] clk: Search clocks of ACPI device with its
+ companion device
+Message-ID: <20261201003418.VGtmNGd5-lkp@intel.com>
+References: <20261130122827.157946-3-paul.cercueil@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-13-80454edf47ea@kernel.org>
-References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
-In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>, 
- Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Shuah Khan <shuah@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Peter Maydell <peter.maydell@linaro.org>, 
- Leonardo Bras <leo.bras@arm.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
- Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, 
- linux-doc@vger.kernel.org, kvmarm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mark Brown <broonie@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1785; i=broonie@kernel.org;
- h=from:subject:message-id; bh=J4rPd27d3CRvI1WarcQbsN+j+XFdtwCH0G4X4zMD4is=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l3e41M1uXuk7cbv4HcbO34ej/HqnJH9LKrH/qWzO0
- fzIMvlDRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZSbcrI8MYxPr+IqeLttiNm
- f5aw1bOpHa8x3fH6NpPDrP9Ppj5WnszIsOPCxDthMZsiNjy2C/WdphH3zUWbM+9z2eaVR/U/ZS6
- 9wAwA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_084458_535743_E1F895CB 
+X-CRM114-Status: GOOD (  13.93  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,58 +95,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that GCS is configurable via the ID registers update set_id_regs to
-cover ID_AA64PFR1_EL1.GCS.
+Hi Paul,
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Mark Brown <broonie@kernel.org>
----
- tools/testing/selftests/kvm/arm64/set_id_regs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+kernel test robot noticed the following build errors:
 
-diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-index bea4dab7496c..abcb84fd2fe7 100644
---- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
-+++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-@@ -155,6 +155,7 @@ static const struct reg_ftr_bits ftr_id_aa64pfr0_el1[] = {
- 
- static const struct reg_ftr_bits ftr_id_aa64pfr1_el1[] = {
- 	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64PFR1_EL1, DF2, 0),
-+	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64PFR1_EL1, GCS, 0),
- 	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64PFR1_EL1, CSV2_frac, 0),
- 	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64PFR1_EL1, SSBS, ID_AA64PFR1_EL1_SSBS_NI),
- 	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64PFR1_EL1, BT, 0),
-@@ -933,6 +934,12 @@ struct reg_ftr_val {
- 	  .mask = r ## _ ## f ## _MASK,				\
- 	  .val = (r ## _ ## f ## _ ## v  << r ## _ ## f ## _SHIFT) }
- 
-+static const struct reg_ftr_val gcs_no_s1pie[] = {
-+	REG_FTR_VAL(ID_AA64PFR1_EL1, GCS, IMP),
-+	REG_FTR_VAL(ID_AA64MMFR3_EL1, S1PIE, NI),
-+	{ }
-+};
-+
- static const struct reg_ftr_val s1pie_no_tcr2[] = {
- 	REG_FTR_VAL(ID_AA64MMFR3_EL1, TCRX, NI),
- 	REG_FTR_VAL(ID_AA64MMFR3_EL1, S1PIE, IMP),
-@@ -951,6 +958,7 @@ struct ftr_config {
- };
- 
- static const struct ftr_config invalid_configs[] = {
-+	{ .name = "GCS without S1PIE", .regs = gcs_no_s1pie },
- 	{ .name = "S1PIE without TCRX", .regs = s1pie_no_tcr2 },
- 	{ .name = "S1POE without TCRX", .regs = s1poe_no_tcr2 },
- };
+[auto build test ERROR on rafael-pm/linux-next]
+[also build test ERROR on rafael-pm/bleeding-edge linus/master v7.4-rc5 next-20261127]
+[cannot apply to arm/for-next arm/fixes rmk-arm/clkdev]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Paul-Cercueil/ACPI-Add-basic-support-for-ACPI-6-5-fixed-clock-resources/20261130-132826
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git linux-next
+patch link:    https://lore.kernel.org/r/20261130122827.157946-3-paul.cercueil%40bootlin.com
+patch subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
+config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003418.VGtmNGd5-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/clk/clkdev.c:116:22: error: incomplete definition of type 'struct acpi_device'
+     116 |                 clk = clk_get(&adev->dev, con_id);
+         |                                ~~~~^
+   include/linux/device/bus.h:222:8: note: forward declaration of 'struct acpi_device'
+     222 | struct acpi_device;
+         |        ^
+   1 error generated.
+
+
+vim +116 drivers/clk/clkdev.c
+
+   100	
+   101	struct clk *clk_get(struct device *dev, const char *con_id)
+   102	{
+   103		const char *dev_id = dev ? dev_name(dev) : NULL;
+   104		struct acpi_device *adev;
+   105		struct clk_hw *hw;
+   106		struct clk *clk;
+   107	
+   108		if (dev && dev->of_node) {
+   109			hw = of_clk_get_hw(dev->of_node, 0, con_id);
+   110			if (!IS_ERR(hw) || PTR_ERR(hw) == -EPROBE_DEFER)
+   111				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
+   112		}
+   113	
+   114		if (dev && has_acpi_companion(dev)) {
+   115			adev = ACPI_COMPANION(dev);
+ > 116			clk = clk_get(&adev->dev, con_id);
+   117			if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
+   118				return clk;
+   119		}
+   120	
+   121		return __clk_get_sys(dev, dev_id, con_id);
+   122	}
+   123	EXPORT_SYMBOL(clk_get);
+   124	
 
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
