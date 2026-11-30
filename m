@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6722606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 410B7606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YdKsrxGO;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IJJzOAxk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DrpHGME+;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OjNSXvfX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vqsT4G0D4V6nNi7E6egQ9VCKY9RzrNCtBwi3Kq/WrH4=; b=YdKsrxGONuwpIm
-	QxlR1PRrJBObiktl0j385BVSTCJs95nKo/Yvaw7ER6OJHReJiICCCaC9PzycjLzzjLnJcCnL3NQoh
-	qxHq2uD8J5E7g4GV+nG9FsTK2wxQO8xNAC/aqILs/RH/Ep3am5CqXA+0AX9Xn0D9rTYowbY6G7RcU
-	889fubZ/QSx0weuLIN+FY0Hef/bWcXKjuwUABAPp+/oVahKP0MBRIAhaf0t84z9yFszRxUQ1JDmJT
-	dtSmHAsLEYrIfEjcAftPJ3gawzK2QUK9gXjuOjkvbOSuXNVtqohUNLIlGGTSBl7d/YLyA6lB8Tgfn
-	kVxBEriZK7zg3mPM1Ciw==;
+	List-Owner; bh=YY6AdVyYEHUrRZbQkcabiSKlcYykhSDKhhT9FhOqLHs=; b=DrpHGME+M6cjM2
+	eXCgrGzhgRccAE0zD0R9uJUgdMV8G+Hiy0eSgN21Evk83U8rAvkBcouruvjIzmJZBwAL+sSAaFZfr
+	zHwH2CjgBCPOLffoW4VkxhSHKEI7Z0rpN5DFurPI4ZdcH970FWdjx45KAeaqRMZwBLrSo16FDWf0X
+	qcW3e8o/EtbGLP92qvI8uGIvI+lu8XQvtl8R1ebI53S9u0+VXEy6tXDJ6QncaHrZqs0Kf/8kSe2RX
+	KVtAQgGi3mDSha2RqKar0QBlMg903I0xPHcP6iCX8U2Ru7hKmN4FUz9g2aA+ylXWmi+DvpDHR/3gS
+	0YP3sWwfiAcaug3tw/Sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kw-000000057KK-1Lzd;
-	Mon, 30 Nov 2026 15:57:30 +0000
+	id 1xY3kl-0000000571C-3GMR;
+	Mon, 30 Nov 2026 15:57:20 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kE-000000056fP-2X1G
+	id 1xY3jU-000000056AY-147e
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:56:51 +0000
+	Mon, 30 Nov 2026 15:56:01 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 648DE16F3;
-	Mon, 30 Nov 2026 07:56:43 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2AD3F1655;
+	Mon, 30 Nov 2026 07:55:56 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8ED9E3F86F;
-	Mon, 30 Nov 2026 07:56:44 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 336113F86F;
+	Mon, 30 Nov 2026 07:55:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054206; bh=yfTVytMDkRPJBccmL6FgsVQYvGctfTicJEosytb/oGo=;
+	t=1796054159; bh=SuKweHIVlUUVtypHV02jlcIsQlxpoYzpxhDEer9o6Ug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=IJJzOAxkcBfJt+14IkEDM4kpPPYV/Yk4OqLQ97G6NGWCfQY2ZUK+Bj0V6+EfbH5WM
-	 TLqRBSyLTyFFskaxbyKNk2SOhmJpPkyfygYKL7BAED2JqbYCYt84StKiE9400dJV+0
-	 njKe8et+rvEflOjVPSNci/4hniPhYrZ+SX+ZMRuA=
+	b=OjNSXvfXZaGnqAdHTJXTn9jmz50AQzkp2U7jAP9+0NI3ro8agN03qIxN1/6I+BynE
+	 p3GlRx/787o2EinAgB4su4twI6IanxB2AaQ7SK/U6MQmamZNmtF6AXOx/ufwOeVhMK
+	 kdayVzTAC3coNuTGrJb5uArGd6J3LTlLnlSp/lIk=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 32/44] arm64: suspend: Always initialise PSTATE.ALLINT
-Date: Mon, 30 Nov 2026 15:54:54 +0000
-Message-Id: <20261130155506.118408-33-vladimir.murzin@arm.com>
+Subject: [PATCH v3 09/44] arm64: interrupts: Add common exception state helpers
+Date: Mon, 30 Nov 2026 15:54:31 +0000
+Message-Id: <20261130155506.118408-10-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075646_697848_136CCCFF 
-X-CRM114-Status: GOOD (  11.41  )
+X-CRM114-CacheID: sfid-20261130_075600_581037_B3393FEF 
+X-CRM114-Status: GOOD (  18.30  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,42 +82,202 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PSTATE.ALLINT is always set to the inverse of SCTLR_ELx.SPINTMASK,
-regardless of the value of SCTLR_ELx.NMI. SCTLR_ELx.NMI is initialised
-to 0 by default, so PSTATE.ALLINT does not cause any interrupt
-masking. With upcoming FEAT_NMI support, SCTLR_ELx.NMI will be set as
-part of the enable sequence.
+From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 
-However, during CPU suspend/resume, we reinitialise PSTATE to
-INIT_PSTATE_EL1. INIT_PSTATE_EL1 currently does not set
-PSR_ALLINT_BIT, but SCTLR_ELx.NMI is restored from the saved
-value. Since all exceptions are masked during CPU suspend/resume,
-avoid a state where SCTLR_ELx.NMI is restored to 1 but PSTATE.ALLINT
-is clear, since that would permit an NMI during resume.
+The entry code and the rest of the kernel require different interrupt
+masking APIs, but all need a common representation of the hardware
+exception state.
 
-Include PSR_ALLINT_BIT in INIT_PSTATE_EL1 so PSTATE.ALLINT is always
-set.
+Introduce exception contexts that map DAIF and PMR state to the
+corresponding masking context. Provide helpers to translate between
+exception contexts and hardware state and update the hardware state.
 
+Updating PMR is unnecessary when a caller knows that its value has not
+changed. Allow such callers to avoid the update, while providing a
+force option for callers that cannot rely on the previous PMR state.
+
+Entry specific and general purpose masking APIs will be built on these
+helpers in subsequent patches.
+
+Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Ashok Raj <ashok.raj@oss.qualcomm.com>
 Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/include/asm/ptrace.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../include/asm/interrupts/common_flags.h     | 163 ++++++++++++++++++
+ 1 file changed, 163 insertions(+)
+ create mode 100644 arch/arm64/include/asm/interrupts/common_flags.h
 
-diff --git a/arch/arm64/include/asm/ptrace.h b/arch/arm64/include/asm/ptrace.h
-index 2c42296b7675..d0cb50bcda68 100644
---- a/arch/arm64/include/asm/ptrace.h
-+++ b/arch/arm64/include/asm/ptrace.h
-@@ -17,7 +17,7 @@
- #define CurrentEL_EL2		(2 << 2)
- 
- #define INIT_PSTATE_EL1 \
--	(PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT | PSR_MODE_EL1h)
-+	(PSR_ALLINT_BIT | PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT | PSR_MODE_EL1h)
- 
- #include <linux/irqchip/arm-gic-v3-prio.h>
- 
+diff --git a/arch/arm64/include/asm/interrupts/common_flags.h b/arch/arm64/include/asm/interrupts/common_flags.h
+new file mode 100644
+index 000000000000..41364a4e9726
+--- /dev/null
++++ b/arch/arm64/include/asm/interrupts/common_flags.h
+@@ -0,0 +1,163 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (C) 2025 Arm Ltd.
++ */
++#ifndef __ASM_INTERRUPTS_COMMON_FLAGS_H
++#define __ASM_INTERRUPTS_COMMON_FLAGS_H
++
++#include <asm/arch_gicv3.h>
++#include <asm/bug.h>
++#include <asm/cpufeature.h>
++#include <asm/ptrace.h>
++#include <asm/sysreg.h>
++#include <asm/irqflags.h>
++
++#define DAIF_PROCCTX		0
++#define DAIF_PROCCTX_NOIRQ	(PSR_I_BIT | PSR_F_BIT)
++#define DAIF_ERRCTX		(PSR_A_BIT | PSR_I_BIT | PSR_F_BIT)
++#define DAIF_MASK		(PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT)
++
++/*
++ * Exception context mapping
++ *
++ * pseudo-NMI
++ *
++ * CRITICAL -> DAIF + IRQON  (corresponds to the state on exception entry)
++ * ERROR    ->  AIF + IRQON
++ * NONMI    ->   IF + IRQON
++ * NOIRQ    ->    0 + IRQOFF
++ * PROCESS  ->    0 + IRQON
++ *
++ * Otherwise
++ *
++ * CRITICAL -> DAIF           (corresponds to the state on exception entry)
++ * ERROR    ->  AIF
++ * NONMI    ->   IF
++ * NOIRQ    ->   IF
++ * PROCESS  ->    0
++ */
++typedef enum arm64_exc_context {
++	PROCESS_CONTEXT,
++	NOIRQ_CONTEXT,
++	NONMI_CONTEXT,
++	ERROR_CONTEXT,
++	CRITICAL_CONTEXT,
++} arm64_exc_context_t;
++
++static __always_inline
++arm64_exc_hwstate_t __arm64_exc_hwstate_of_process_context(void)
++{
++	if (system_uses_irq_prio_masking())
++		return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX, .pmr=GIC_PRIO_IRQON};
++
++	return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX};
++}
++
++static __always_inline
++arm64_exc_hwstate_t __arm64_exc_hwstate_of_noirq_context(void)
++{
++	if (system_uses_irq_prio_masking())
++		return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX, .pmr=GIC_PRIO_IRQOFF};
++
++	return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ};
++}
++
++static __always_inline
++arm64_exc_hwstate_t __arm64_exc_hwstate_of_nonmi_context(void)
++{
++	if (system_uses_irq_prio_masking())
++		return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ, .pmr=GIC_PRIO_IRQON};
++
++	return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ};
++}
++
++static __always_inline
++arm64_exc_hwstate_t __arm64_exc_hwstate_of_error_context(void)
++{
++	if (system_uses_irq_prio_masking())
++		return (arm64_exc_hwstate_t){.daif=DAIF_ERRCTX, .pmr=GIC_PRIO_IRQON};
++
++	return (arm64_exc_hwstate_t){.daif=DAIF_ERRCTX};
++}
++
++static __always_inline
++arm64_exc_hwstate_t __arm64_exc_hwstate_of_critical_context(void)
++{
++	if (system_uses_irq_prio_masking())
++		return (arm64_exc_hwstate_t){.daif=DAIF_MASK, .pmr=GIC_PRIO_IRQON};
++
++	return (arm64_exc_hwstate_t){.daif=DAIF_MASK};
++}
++
++static __always_inline
++arm64_exc_hwstate_t arm64_exc_hwstate_of_context(arm64_exc_context_t context) {
++	switch (context) {
++	case PROCESS_CONTEXT:
++		return __arm64_exc_hwstate_of_process_context();
++	case NOIRQ_CONTEXT:
++		return __arm64_exc_hwstate_of_noirq_context();
++	case NONMI_CONTEXT:
++		return __arm64_exc_hwstate_of_nonmi_context();
++	case ERROR_CONTEXT:
++		return __arm64_exc_hwstate_of_error_context();
++	case CRITICAL_CONTEXT:
++		return __arm64_exc_hwstate_of_critical_context();
++	default:
++		BUG();
++	}
++}
++
++static __always_inline
++void __arm64_update_exc_hwstate(arm64_exc_hwstate_t hwstate, bool force)
++{
++	bool pseudo_nmi = system_uses_irq_prio_masking();
++
++	barrier();
++
++	if (pseudo_nmi && hwstate.pmr == GIC_PRIO_IRQOFF && force) {
++		/*
++		 * There has been concern that the write to daif
++		 * might be reordered before this write to PMR.
++		 * From the ARM ARM DDI 0487D.a, section D1.7.1
++		 * "Accessing PSTATE fields":
++		 *   Writes to the PSTATE fields have side-effects on
++		 *   various aspects of the PE operation. All of these
++		 *   side-effects are guaranteed:
++		 *     - Not to be visible to earlier instructions in
++		 *       the execution stream.
++		 *     - To be visible to later instructions in the
++		 *       execution stream
++		 *
++		 * Also, writes to PMR are self-synchronizing, so no
++		 * interrupts with a lower priority than PMR is signaled
++		 * to the PE after the write.
++		 *
++		 * So we don't need additional synchronization here.
++		 */
++		write_sysreg_s(hwstate.pmr, SYS_ICC_PMR_EL1);
++	}
++
++	write_sysreg(hwstate.daif, daif);
++
++	if (pseudo_nmi && hwstate.pmr == GIC_PRIO_IRQON && force) {
++		write_sysreg_s(hwstate.pmr, SYS_ICC_PMR_EL1);
++		pmr_sync();
++	}
++
++	barrier();
++}
++
++static __always_inline
++void arm64_update_exc_hwstate(arm64_exc_hwstate_t hwstate)
++{
++	__arm64_update_exc_hwstate(hwstate, true);
++}
++
++static __always_inline
++void arm64_update_exc_context(arm64_exc_context_t context)
++{
++	arm64_exc_hwstate_t hwstate = arm64_exc_hwstate_of_context(context);
++
++	arm64_update_exc_hwstate(hwstate);
++}
++#endif /* __ASM_INTERRUPTS_COMMON_FLAGS_H */
 -- 
 2.34.1
 
