@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FA9606A69B
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93575606A6A4
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 12:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yrvx5BDM;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SsQ7ISGF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D00EQKNw;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EJU2NRsC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gUWiFRM+jw/H+hBVieDnKYNLauqU39ebBR9r6EahKCk=; b=Yrvx5BDMJDNr3q
-	dEDveE5Zxrh2bl+AplIuYA7gv/9NfRlgyHmFlKi1JrSsn0p8/LZuZzJ+RJlFP4+VAFTicss02SHQu
-	B5v1OcGr/dsaIqdbOKi0Q1V5QUUjSTI0h3ghqyinrpNgLc4wgI5+RVB6kSq1ahtwGNIdOn+/Wqj2I
-	bg9oTdZKQqxNIkWiixXp0Zwb3kdrhp6a9x1Qv1kRzqX3C1ciskYbC1HKGvDzqNiKd91P7jIEkuu7U
-	sCZizWZ+iGhG9pqJZoKwXMRIxeND8eHcV1KgFv+6EYlE+lB5TNddJ76sz8WavmqzoDBnQC5zbOlma
-	EwvTY7dDO7B1FafZyYCg==;
+	List-Owner; bh=SBB4E1cdIK6ypRojxJrVPdhDpxyA24gDAz038IMcsCE=; b=D00EQKNwGbeGu+
+	EbQMMamrf14wReGZdsKNp8vm9pBTwMYfs8uBwNqMSAZKt+o0sDsXc/DxvtLIYMg11PswQcgQzvHn3
+	cAP0nmjvnQk+C+zI1r0zvl9jSbhXY60XZV/YQZ7ATkN3vdkHLxgd7hIFvWkFMOCZyYgsb8VFpOaw7
+	2zvpNQKjop8EXew7HyyeBdH+en3iSFY1Dx07GdtD8j7tFYVGSS0EJb3cRyVi7GivborXGxJNmv0YC
+	ppqlV73dkvdg5uQFEOpLDMhXEMQJSlJ2v6rOOc/uhqAZKgsOXN7Wt3j9T/bTVJHbmtccbHZIWi6UG
+	25VNcuHAKcKwA5KPjFxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0vq-00000004Z2D-3Z7H;
-	Mon, 30 Nov 2026 12:56:34 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xY0vr-00000004Z2X-0QZy;
+	Mon, 30 Nov 2026 12:56:35 +0000
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0vL-00000004Ymf-40Gx
+	id 1xY0vP-00000004Yni-07yn
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:56:06 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso128936525e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:03 -0800 (PST)
+	Mon, 30 Nov 2026 12:56:08 +0000
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-492690dd5daso8118114f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043362; x=1796648162; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796043365; x=1796648165; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gUWiFRM+jw/H+hBVieDnKYNLauqU39ebBR9r6EahKCk=;
-        b=SsQ7ISGFB5cMCVHgRoziAFMxV0sfekQJZcClOP4oul9Yv99JpPzPMF9/XeIFVV6apw
-         f76u9Ijgrs8iU2/c2MAktduSSwc6DR+1CTUdCbuI3tjvIFjcew2iNu130qPLHS7Km7Ax
-         7odt2C1W/06w1pjXB2VImt+Sqj1TVjlyB4xluuOUF+pAVC2S0L6fDLnBLD9VZkXRt0Oy
-         ggen1r7cEL0TxqZR+DB9LUx/rMjC4N+kMuWTzMytAeNng/lvGMAZdgAYGW9Ea16+htdL
-         geIOynIKCnnpUAuuj8xd4M/hBGtWH/QZsDa8Wyo7ldJiJhJYYh3YrcBGBzAmB2hw00LT
-         sfow==
+        bh=SBB4E1cdIK6ypRojxJrVPdhDpxyA24gDAz038IMcsCE=;
+        b=EJU2NRsCPOksKplB+UwJk3WXJj1k8vSgPqkDgzBSwdKlt5TMF9x+jq7eiywdECy7ok
+         SAV1NeOqxUIF8Xo0CJM+DLNN7bK6+c8d06hN3wgMOeXiEMiA/2MhEWEm0AiZfHzDN1al
+         3Z4twz9BuftR+ADPWfgjXyAvBrL8OB0tqjxMfmuPG0xZil+v2MnTFr1iWGZ3Z9wsNJe5
+         5tmxZHFyoDo+7R2CX7ZtgixawXw6kclP/FQcRrhd7MqM2u1o+IunyUvMd3Tyoop93q/3
+         7ikSDA4bz0ouUKuiO/nVJ9pI3u1D8X931rLNGzY3cvGd2FvxWCuaD16mySJDlxb41x5R
+         fLxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043362; x=1796648162;
+        d=1e100.net; s=20260707; t=1796043365; x=1796648165;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gUWiFRM+jw/H+hBVieDnKYNLauqU39ebBR9r6EahKCk=;
-        b=ugjKI/58mt966Fgr3/zYpAAV19YiEp9/Qay8LVIdyBFtoeZ1SrsQzDrhCSTYJWchSI
-         z2vrEq0Z+Xwa24CGRQMz4LmaEQYWD8ECMfwdwoPK5cnWlmTckdjt7hUnAVp2PoC7a/k3
-         BJMeTJZhhZt3tFKYoS5oIaGhy26t0QbXLu3Wjh1eNUj+QNOt5X8rlXiojbMKr4RyCl3V
-         SCO0Ud2v4e0DhIeAOQFzqPqKv2YMCeYPNaJGRDLqo9tygENINXpg1QgfFdLJWeWm/GQy
-         AbE/1HHcH/vV4+wOscEJmntbBtv8J1YCRZlCnEvS8rWmpkeaRcLghoqX+HzWD/JEwzkS
-         TbPw==
-X-Forwarded-Encrypted: i=1; AL+hErEEaPUCURQEiu9X8QRBspzWqIfX2GbzwAJ+21IGE1NeH/LdJsYhNZV1h4OOGMP6K5JSYA4Bg3kkItnDQkopllXG@lists.infradead.org
-X-Gm-Message-State: APuU4Z9y726HZ/h22mEPLE25B8QzbcqpJqlDUGex+satmDtXTHeUlLEN
-	pLHboNoPhxw+233xHFPWrUVdf7FwPIajOgz1i45k3F6xubzM0tH/mPIR+sMKbH9uKO8=
-X-Gm-Gg: AZFdTZelxYc2fRZOeNq+HjYEZMdP1deApJwwdpTspczs++2xdVai1h20uT7Tz8es8nA
-	H13ckAsOVXg9XKmxGOGS39ILTSGJ4byknNYcgcSzQmAwJ15K4ZUPCzA9W3ljKxmOECUT1818Q6/
-	gnMPU4aaD09DXx50c9xcOms/ClSul6QWpTkcS47qpbTkeAmreXaU8HSRLl0JtN6++K1ftzRn0On
-	Kwp+PeKuUWdf3AZITX9qMeK4UdmgRI+tyQG9+OqhMMH7XvHrHwsrOhybwGarl7GlxybbM9jGlrb
-	09ePP6V7zPUpmarwZEOpcYlpt2XH+/AKgTrwYgbMPJ9IALaakX6DTRwFRMHS5SrTHWVGQl7mxSI
-	EuymeYJYFzCCBeA5J6uT9CfIk2ZYsGEikOK4hIgHcfwivJvBLflhBrHT8R77BjWZWNpU6zQBQnZ
-	O7PlXKm/z4ELv3nfKqtVHDxSnFz3eYpSvK4RXj9TG9o3Bun0Ph4EKfFA7AwSbm/Djt8joxtVlgK
-	b2piYGCW5s3iiVVf6Mz2l+Fr+3+UByH+KU/noTXf5kcxhEw/sb6MrnUGoKRwRRNVLPuRFhz9TL1
-	55Pi88kyMy6VpkSUOcQu/IL+tp9yEE9nOGK/B2cWMwsjcDF42KJCVQ==
-X-Received: by 2002:a05:600c:4755:b0:4bb:7033:de79 with SMTP id 5b1f17b1804b1-4bb8881dd02mr699158915e9.35.1796043362425;
-        Mon, 30 Nov 2026 04:56:02 -0800 (PST)
+        bh=SBB4E1cdIK6ypRojxJrVPdhDpxyA24gDAz038IMcsCE=;
+        b=dBCeKGB+FrQI0HIX3MBHWtX4P8XS5fW84YABobcbMZvxH2dr2GOZg8JqB71Uw//NCr
+         wfR/rOhLZGYB5SnXH1G/Brg3fyTs19cYVb0X/J5p+zBQnC58hDpiTPkHcx6qzC73sCyB
+         hfAFcs+P2yvGWMryn9QLaELOhSfmI8ictiuvlGNwUvZl9L188BYdwXPDMm1nOtDp2YU5
+         MKEdqzYDRUNbQ8RmeBpS8ugGuw7rpZWwl501BS5Ombnq6YvsK3ObSwKxiFjwJyLMB4+x
+         dgf5RjmtjXoaX3mml5rkQzaZsqGVJLhxLSoEWPLcE6mHsOUMLUhXyS/hTdCi1aCONdAu
+         lqzg==
+X-Forwarded-Encrypted: i=1; AL+hErFvpYpF0Wbc8B7LDEhLjm4AaUrLv/c5rVIxHh4ntSlXvTsZxs8smACzz3CPStM70VEsE1cIQxqUmtfAHwwE1Ohy@lists.infradead.org
+X-Gm-Message-State: APuU4Z+KZnCTc/r2TsM8HnsmUv+yw2KVitMTR6TFDlotnuboO6OhUIkV
+	JQW31YlexpCeFqnWcJPUw/0FyF4ZnUB5Aeip+IRLp9pZMxAmnfklfFesZ36S/SoyH1U=
+X-Gm-Gg: AZFdTZdRifi3mT7ThlUZiWqrATBhZAGljb9fOueBGYwL5vBp6QRydnQGZOLEx0zYA5M
+	p0+dlYubNVXNRTRiBJKDadPS3U++zT127lOCADttJOBj+kRcN4K2/yekS9MgStuH2Bm1grSIlWA
+	hwXc1sjOMBRxZa1+C3FGvB/1E77RzOTaUEEDQiCApoRwv5eKAtctuoahxu94+gDiQWJ/puJcovW
+	6odYYza9yihYEyGHA8NXQKfkpBkJF8iIt09D+DB5TKQDJ0DDU6IdlIFyreVVdcaHiZkyqiBq5+y
+	x8FPV5gz2hMdOXy4QRmuvlMpyxyrmYzZBpsBSyQ/iYT7TsrYfAhXKIbuMBo783/P9emHjcVBEZS
+	cCP2am1X0FvU3I369F190oSzN/RPNxqKAz+8oFktWmARJQojjEEVb5fmX8zWHc8frkY3qK+vMu5
+	DP4SGNmQN1ev+Hvvxmi0tJjaPuBXRSJCEs1y/QzX9de6tMb5TF/CjYQZV+/nzE0+5Wf9zTSsaPs
+	93rQt2ghmrQMWMSRKB67ccKpC/mKXsLVGxTN6Z4FnpTB3znopMaoyjbxOgyC2pPKR36jk5W5R2A
+	4XPcziEJrQ6266usCHDH64zptBCs/JxB
+X-Received: by 2002:a05:600c:848a:b0:4bb:6626:5a25 with SMTP id 5b1f17b1804b1-4bb88813462mr564769215e9.20.1796043365044;
+        Mon, 30 Nov 2026 04:56:05 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:02 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:04 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:15 +0000
-Subject: [PATCH v5 03/19] perf cs-etm: Turn on context packet timestamps in
- per-thread mode
+Date: Mon, 30 Nov 2026 12:55:17 +0000
+Subject: [PATCH v5 05/19] perf test: cs-etm: Increase window size in
+ disassembly test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-3-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-5-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -101,8 +101,8 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_045605_282605_5FADA33B 
-X-CRM114-Status: GOOD (  17.09  )
+X-CRM114-CacheID: sfid-20261130_045607_133235_AD32E6C2 
+X-CRM114-Status: GOOD (  15.27  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,53 +122,46 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Practically this costs nothing and preempts future changes that will be
-made to support decoding trace in order with Perf MMAP and JIT events.
-It also helps keep samples in order when we add support for multiple
-per-thread mode threads in the next commit.
+When we increase the default timestamp interval in a later commit, less
+trace will be recorded. At the moment the amount of trace overflows the
+64K buffer, so the exit snapshot trace is what happened at the end of
+the process rather than the beginning. With the new default interval,
+the entire execution will be contained in one buffer and the first few
+samples are always various instruction and data faults. These go to the
+kernel so don't result in ranges that can be disassembled.
+
+Increase the window to 6 samples to ensure something with a branch can
+be disassembled even with the fault samples.
 
 Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/arch/arm/util/cs-etm.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/cs-etm.c
-index acfdb3f53821..47b4e386cc53 100644
---- a/tools/perf/arch/arm/util/cs-etm.c
-+++ b/tools/perf/arch/arm/util/cs-etm.c
-@@ -453,13 +453,26 @@ static int cs_etm_recording_options(struct auxtrace_record *itr,
- 	 */
- 	evsel__set_sample_bit(cs_etm_evsel, CPU);
+diff --git a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
+index d298b18154b2..236c4160e480 100755
+--- a/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
++++ b/tools/perf/tests/shell/coresight/test_arm_coresight_disasm.sh
+@@ -50,7 +50,7 @@ if [ "$(id -u)" == 0 ] && [ -e /proc/kcore ]; then
+ 	echo "Testing kernel disassembly"
+ 	perf record -o ${perfdata} -e cs_etm//k --kcore -Se -m,64K -- touch $file > /dev/null 2>&1
+ 	perf script -i ${perfdata} arm-cs-trace-disasm -- \
+-		-d --stop-sample=2 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
++		-d --stop-sample=6 -k ${perfdata}/kcore_dir/kcore 2> /dev/null > ${file}
+ 	grep -q -E ${branch_search} ${file}
+ 	echo "Found kernel branches"
+ else
+@@ -62,7 +62,7 @@ fi
+ echo "Testing userspace disassembly"
+ perf record -o ${perfdata} -e cs_etm//u -Se -m,64K -- touch $file > /dev/null 2>&1
+ perf script -i ${perfdata} arm-cs-trace-disasm -- \
+-	-d --stop-sample=2 2> /dev/null > ${file}
++	-d --stop-sample=6 2> /dev/null > ${file}
+ grep -q -E ${branch_search} ${file}
+ echo "Found userspace branches"
  
--	/*
--	 * Also the case of per-cpu mmaps, need the contextID in order to be notified
--	 * when a context switch happened.
--	 */
- 	if (!perf_cpu_map__is_any_cpu_or_is_empty(cpus)) {
-+		/*
-+		 * Timestamps are required to interleave samples from different
-+		 * CPUs.
-+		 */
- 		evsel__set_config_if_unset(cs_etm_evsel, "timestamp", 1);
-+		/* Context IDs are required to associate trace to a process */
- 		evsel__set_config_if_unset(cs_etm_evsel, "contextid", 1);
-+	} else {
-+		/*
-+		 * Disable periodic timestamps but generate timestamps for trace
-+		 * synchronization. Even in per-thread mode with a single
-+		 * process we still need to correlate trace to a specific mmap
-+		 * around execs, which can be done with only timestamps of trace
-+		 * synchronization.
-+		 *
-+		 * Use MAX to support the kernel widening the field in the
-+		 * future.
-+		 */
-+		evsel__set_config_if_unset(cs_etm_evsel, "timestamp", UINT64_MAX);
- 	}
- 
- 	/*
 
 -- 
 2.43.0
