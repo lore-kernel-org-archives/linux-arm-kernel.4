@@ -2,68 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F21606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5DB606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zNJ6zmZ2;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ha9DpGFC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xg2quyAl;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxHZszDl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DitWT76IqiTpYINI2gNTsviX09T89byhvTm4mxLIyps=; b=zNJ6zmZ2Uq2fOO
-	vpZGMHAIXnyiYk5PQUl3+ceKWafQV/TBB6nZQTH5rKiRPKsjmj2a+MveoC3nAk966WDchauKgVp+R
-	JAlIEQ72Ai3XnGCuTkZXXWVUrheKWubSUmhUDD3KP20YuO0J19YkMWfnEOh6eSwPNWJss2U0eC6hM
-	4kpCfkSp1609KqlA1Y+LPeKYDFqRRlGsA1aDz2nFItPwnRIHj03/qdTox6YdBpL/ZWdnDE4pJfm9p
-	olEUir0UujLPkxgtvIZVSf0GVe3QVm0chjI3GlCseOsntEtaQd4bVnRmQirsPBufAq/K15uF+9mDP
-	XwV/p+UOIH8tXI54b6uw==;
+	List-Owner; bh=2leZhbKUSaWKsjsDrzELV5ryhe140BzqNF3vMDx9Ojc=; b=Xg2quyAl2oFMEu
+	+LqEg4z/m7M5UMOUrN5Jrg0c6b0zcYCdn0yBjXBgBXu9oeQNBdyBI7ABilT1i3Wvxj/Uke1vzoCHI
+	19iD7sfmuhgkxn0r+XME9LN6WtJsMhO42U11xEJ9uUkx8dsF6tkEFiy8LMXdGTFPMd/5e/mJknsn8
+	0Ouoy1vLPm+dUJKhIGj+wdnFMzDB6i6ZZGuwvOV8Wibq0lOKSJDtmpaI+rQETdsyNFpBpJ73sATKJ
+	0QNjcNctKb/YxBYhJN4ccFndWde9Hx9RvPr/KKuW7AIdPW6+Rp4KLXxcyxj9v6JFycGUXNKz/jEF9
+	m5XbFoBgyEJiOx5ev8NQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3l3-000000057bX-2eCp;
-	Mon, 30 Nov 2026 15:57:37 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kR-000000056rb-1GmD
+	id 1xY5G4-00000005TYS-1hjr;
+	Mon, 30 Nov 2026 17:33:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY5G3-00000005TYG-0wrI
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:57:03 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A0F6C169C;
-	Mon, 30 Nov 2026 07:56:55 -0800 (PST)
-Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 95DB53F86F;
-	Mon, 30 Nov 2026 07:56:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054218; bh=uGG2RN61rxhzV6S2MSL8FapLngPOSsyVrZYrkgqm9pc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ha9DpGFCDlnuI2fNz2mWkuf/ggZ6JbZoq+D0JZBNhKAicngFQWTv4hHVLfv5FvlWz
-	 6I3+p70NGXT0Ru5fuT0cy3ibW25Y8nDxKOnpXC3nHaO0sZACF8snHKG34vflzBvo/9
-	 73jnH0XXrclc0VXXO46kOpBOIr9nOBEEYq06HD/E=
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	lpieralisi@kernel.org,
-	ruanjinjie@huawei.com,
-	liaochang1@huawei.com,
-	ashok.raj@oss.qualcomm.com,
-	maz@kernel.org,
-	kas@kernel.org
-Subject: [PATCH v3 38/44] irqchip/gic-v3: Rename nmi to pseudo_nmi
-Date: Mon, 30 Nov 2026 15:55:00 +0000
-Message-Id: <20261130155506.118408-39-vladimir.murzin@arm.com>
-X-Mailer: git-send-email 2.24.0
-In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
+	Mon, 30 Nov 2026 17:33:43 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id BF4C04020D;
+	Mon, 30 Nov 2026 17:33:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B28E1F00898;
+	Mon, 30 Nov 2026 17:33:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796060022;
+	bh=2leZhbKUSaWKsjsDrzELV5ryhe140BzqNF3vMDx9Ojc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=FxHZszDlX+3owvEIHzG4Gngu8g3+qq7nyC0Kl8A7sRMJbAxaZyDzq3u/YRIj6GcAs
+	 frd/59fGFQdQwaeGaUr+jDGwKvu7SWQrBYGhlpHhLUsOj7dKN1qN0cHqevyxhaBaXX
+	 YLTLAzQidRQf1SiU+FcVvc0VW2A8rAExNzr2rG/BkWCkrOqr1e1buj8ml4TVvfAnCR
+	 QO5gPOwq1ZBL4tdg14l8g91QYgVYJT0SCMaJRyBAa1Ev2J9xS+TEzjn9KIDcQAaq2v
+	 xM1kZeGO6pqpzRQMX278CN6PPt/lcjrLrC74aifBWb4pnY9JT5EsDdRPmT7oK9H/+5
+	 LfB9RMyOAT+TQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075659_620648_D8F85633 
-X-CRM114-Status: GOOD (  15.39  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] clk: milbeaut: Register M10V clocks on the early
+ controller mapping
+From: Brian Masney <masneyb@kernel.org>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ sugaya.taichi@socionext.com, orito.takao@socionext.com, 
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261130-7242f82796-u11-0@mail.sdu.edu.cn>
+References: <20261130-7242f82796-u11-0@mail.sdu.edu.cn>
+Date: Mon, 30 Nov 2026 12:33:36 -0500
+Message-Id: <179606001666.299249.14045295795337339199.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=970; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=Y1gliIdQEgLecafak7xywpQ26Z1xf2BDuXUzfCKWU7M=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5NxeK9BnHek75dONDot3v4P6YyCvCN78HHNizfYNdX
+ s1UzqclHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAEwkPY3hf7z4Of38i0s95kTf
+ rgwJNeScZL+q21GyN/3inQKNb+xMEYwM/UuuheTbqVydohpzMlfq/+qDBc8Ozz2b8L506ZSmXUk
+ OXAA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,149 +79,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> The M10V muxes and dividers use a platform-managed mapping, but are
+> published on the permanent timer clock provider. Unbinding the platform
+> driver unmaps registers that the clock operations still access.
+> 
+> Register all clocks from the existing early controller initializer. They
+> use the same register block and only require the parent clock name. The
+> provider and the mapping then share the lifetime of the timer clock.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 6a6ba5b55a72 ("clock: milbeaut: Add Milbeaut M10V clock controller")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-Currently, the terms "NMI" and "pseudo-NMI" are used
-interchangeably. That creates confusion with upcoming FEAT_GICv3_NMI
-support. Rename helper functions and variables related to pseudo-NMI
-to make the code paths clearer and more explicit.
+I think this is another case where "suppress_bind_attrs = true" can be
+used since this is a builtin_platform_driver. We are trying to keep most
+clock drivers as platform drivers, with the exception of the few clocks
+that are needed for the system timer.
 
-Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
- drivers/irqchip/irq-gic-v3.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+Brian
 
-diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-index 94873646d46f..d9049c0679ff 100644
---- a/drivers/irqchip/irq-gic-v3.c
-+++ b/drivers/irqchip/irq-gic-v3.c
-@@ -87,7 +87,7 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
- #define GIC_LINE_NR	min(GICD_TYPER_SPIS(gic_data.rdists.gicd_typer), 1020U)
- #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
- 
--static bool nmi_support_forbidden;
-+static bool pseudo_nmi_support_forbidden;
- 
- /*
-  * There are 16 SGIs, though we only actually use 8 in Linux. The other 8 SGIs
-@@ -117,7 +117,7 @@ static bool nmi_support_forbidden;
-  * - Figure 4-7 Secure read of the priority field for a Non-secure Group 1
-  *   interrupt.
-  */
--static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmis);
-+static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmi);
- 
- static u32 gic_get_pribits(void)
- {
-@@ -187,7 +187,7 @@ static void __init gic_prio_init(void)
- 				pr_warn("Broken GIC integration, security disabled\n");
- 		} else {
- 			pr_warn("Broken GIC integration, pNMI forbidden\n");
--			nmi_support_forbidden = true;
-+			pseudo_nmi_support_forbidden = true;
- 		}
- 	}
- 
-@@ -514,10 +514,10 @@ static void gic_unmask_irq(struct irq_data *d)
- 	gic_poke_irq(d, GICD_ISENABLER);
- }
- 
--static inline bool gic_supports_nmi(void)
-+static inline bool gic_supports_pseudo_nmi(void)
- {
- 	return IS_ENABLED(CONFIG_ARM64_PSEUDO_NMI) &&
--	       static_branch_likely(&supports_pseudo_nmis);
-+	       static_branch_likely(&supports_pseudo_nmi);
- }
- 
- static int gic_irq_set_irqchip_state(struct irq_data *d,
-@@ -600,7 +600,7 @@ static int gic_irq_nmi_setup(struct irq_data *d)
- {
- 	struct irq_desc *desc = irq_to_desc(d->irq);
- 
--	if (!gic_supports_nmi())
-+	if (!gic_supports_pseudo_nmi())
- 		return -EINVAL;
- 
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -628,7 +628,7 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
- {
- 	struct irq_desc *desc = irq_to_desc(d->irq);
- 
--	if (WARN_ON(!gic_supports_nmi()))
-+	if (WARN_ON(!gic_supports_pseudo_nmi()))
- 		return;
- 
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -806,7 +806,7 @@ static inline void gic_complete_ack(u32 irqnr)
- 
- static bool gic_rpr_is_nmi_prio(void)
- {
--	if (!gic_supports_nmi())
-+	if (!gic_supports_pseudo_nmi())
- 		return false;
- 
- 	return unlikely(gic_read_rpr() == GICV3_PRIO_NMI);
-@@ -913,7 +913,7 @@ static void __gic_handle_irq_from_irqsoff(struct pt_regs *regs)
- 
- static void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
- {
--	if (unlikely(gic_supports_nmi() && !interrupts_enabled(regs)))
-+	if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
- 		__gic_handle_irq_from_irqsoff(regs);
- 	else
- 		__gic_handle_irq_from_irqson(regs);
-@@ -1164,7 +1164,7 @@ static void gic_cpu_sys_reg_init(void)
- 	/* Set priority mask register */
- 	if (!gic_prio_masking_enabled()) {
- 		write_gicreg(DEFAULT_PMR_VALUE, ICC_PMR_EL1);
--	} else if (gic_supports_nmi()) {
-+	} else if (gic_supports_pseudo_nmi()) {
- 		/*
- 		 * Check that all CPUs use the same priority space.
- 		 *
-@@ -1958,15 +1958,15 @@ static const struct gic_quirk gic_quirks[] = {
- 	}
- };
- 
--static void gic_enable_nmi_support(void)
-+static void gic_enable_pseudo_nmi(void)
- {
--	if (!gic_prio_masking_enabled() || nmi_support_forbidden)
-+	if (!gic_prio_masking_enabled() || pseudo_nmi_support_forbidden)
- 		return;
- 
- 	pr_info("Pseudo-NMIs enabled using %s ICC_PMR_EL1 synchronisation\n",
- 		gic_has_relaxed_pmr_sync() ? "relaxed" : "forced");
- 
--	static_branch_enable(&supports_pseudo_nmis);
-+	static_branch_enable(&supports_pseudo_nmi);
- 
- 	if (static_branch_likely(&supports_deactivate_key))
- 		gic_eoimode1_chip.flags |= IRQCHIP_SUPPORTS_NMI;
-@@ -2050,7 +2050,7 @@ static int __init gic_init_bases(phys_addr_t dist_phys_base,
- 	gic_prio_init();
- 	gic_dist_init();
- 	gic_cpu_init();
--	gic_enable_nmi_support();
-+	gic_enable_pseudo_nmi();
- 	gic_smp_init();
- 	gic_cpu_pm_init();
- 
 -- 
-2.34.1
-
+Brian Masney <masneyb@kernel.org>
 
