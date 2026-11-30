@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A860A606A6AB
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:06:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCE3606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rDGa9hDO;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=BvukanQX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TUOD8hnc;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AK01aU/v
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,57 +14,62 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NLAUSBn7u3ll/ZXknMk683esG2rIeeTEBdnVOi+Tmxk=; b=rDGa9hDO/+tkhohg1NS4YauFtn
-	BxM1xik/A3FR+qFGpP0kJAl3BlRkDwH8C7QsuTvWw+x/9aqjKuOwXCJZ6YKETNmkzfHEmqIZkOXUs
-	XC4I0P9gjSf0mp4WiI1BLpWrNQ5Hm18n5VRPcb55yDNtDttFtqUVC8PHPfrIYmX9GYQgFz1lyQPIb
-	PrcMnmB3ksPTERQKDHOXd1jWn3KJyl9Nq9nr8m21XPfA09XdUqYG+rNXpcSO1l/wIxvM2Cy8rNpxJ
-	j4Qkzv1ta1cm9AXwt8YMVjphukU5ljGcX73zcsLSZ9DVDbUfrHOME3grniPlNLW6YoTygQBfC67bm
-	VptDDNwA==;
+	bh=LchMFe3gul/SurJHhvqNXJQJ/8ur20cxGHjKvhe72OY=; b=TUOD8hncI/f08tTKNTzHDgtNqU
+	acxFXZjAetoT5WCgdBbgLpkdHGTX523hY0iumMA18RzRhh8Xh2V1Ja36XGrFqL+wdU00Xz+c3yvNa
+	lRrKV9R35PH0Ktwx22dcO+dTfDVURTPJH4KBTdVuLnZGKJLoA4Ijv6EOwFcVOTRlhh5W5b7gfYlW6
+	IKxm/RNsyNZQbcyyqv4IJOoVkaxA2TNYS0UmfxTGrq4ITHtHNndN8o5VhohQYBeH98kfgoKx/CLL3
+	3DrqT9/ZkOFsSzXWda6EULYI0XmQRuvKB1wJmg6p+RfrtQrsw4oZ8rbv7CuNij1gD2FFL+S2kglG+
+	SijyzDBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY14v-00000004cgq-2uMe;
-	Mon, 30 Nov 2026 13:05:57 +0000
-Received: from m16.mail.163.com ([117.135.210.2])
+	id 1xY16Q-00000004cy9-0PJP;
+	Mon, 30 Nov 2026 13:07:32 +0000
+Received: from m16.mail.163.com ([220.197.31.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY14p-00000004ccQ-3tkJ;
-	Mon, 30 Nov 2026 13:05:56 +0000
+	id 1xY16M-00000004cxV-1IEh
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 13:07:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=NL
-	AUSBn7u3ll/ZXknMk683esG2rIeeTEBdnVOi+Tmxk=; b=BvukanQXeoSrPEbNoq
-	nk6zZxMVtkTW1HDNz0wf/vutvuP4jngbphfFK4aXf3Ld2YNPgC5oBthLjiWKtT/Y
-	/ngSfdDU5yQrWKXbSDds/cYEGijwbPN4417XDI/VsZMZWoGPAx52tunIPuEtPdti
-	bpV8nxLVFmEAkQyOAayz7xUNY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lc
+	hMFe3gul/SurJHhvqNXJQJ/8ur20cxGHjKvhe72OY=; b=AK01aU/v/0oyfMDUUJ
+	19jpiTqw3oa5ax1cEiy26aZJpNTCHKWrot+emu/D8wYw11vHoS8IJ1MfdncAic8R
+	7nmDnNGw7GHy4a2bVKSEwr1s9KKwxD2Lc/oG3ifaKl1RxhES0FVE27AWIMBrgopT
+	MOSIIhujVuv9RbsM0+mZT/B/M=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3HyB9dA1roMAkIg--.35938S2;
-	Mon, 30 Nov 2026 21:05:02 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV0+7dA1rnKGxJA--.47884S2;
+	Mon, 30 Nov 2026 21:06:04 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: chunkuang.hu@kernel.org
-Cc: p.zabel@pengutronix.de,
+To: yannick.fertre@foss.st.com
+Cc: raphael.gallais-pou@foss.st.com,
+	philippe.cornu@foss.st.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch,
-	matthias.bgg@gmail.com,
-	angelogioacchino.delregno@collabora.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
 	dri-devel@lists.freedesktop.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	hppiscas@163.com
-Subject: [PATCH] drm/mediatek: dp: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:04:59 +0800
-Message-ID: <20261130130459.78998-1-hppiscas@163.com>
+Subject: [PATCH] drm/stm: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:06:01 +0800
+Message-ID: <20261130130601.79220-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PSgvCgD3HyB9dA1roMAkIg--.35938S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKw4DJr13uF4xGF4kXrW5Jrb_yoW8Jr13pr
-	Z7K34UAFWxJ3yYqF4UAFy8uFWrC3Z2gFW7Gr12qwsxWa45CFyakasYvay7KryUArs7Cry7
-	t34kK347tFWUZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZ0eDUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7h5aI2sNdH46mwAA3E
+X-CM-TRANSID: PigvCgCnV0+7dA1rnKGxJA--.47884S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4kCF4fXF4Dur4kAF1kZrb_yoWkCFc_GF
+	40qr17XanI9FyDGF17ZF4fZrySvan8uF17Jw4Uta4fX342vFn2q3sIkFykXr47Ga1UJF90
+	qw4SvFW2yry7tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRR3xhUUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R1qM2sNdL16ogAA3e
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_050553_241008_E721DF2A 
-X-CRM114-Status: UNSURE (   7.82  )
+X-CRM114-CacheID: sfid-20261130_050726_823394_63E31E6E 
+X-CRM114-Status: UNSURE (   8.47  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -81,15 +86,15 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_dp.c initializes an MMIO regmap using devm_regmap_init_mmio(),
-but DRM_MEDIATEK_DP does not select REGMAP_MMIO. The driver can
-therefore be enabled without the required register-transport
-implementation and fail to build.
+ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
+DRM_STM does not select REGMAP_MMIO. The driver can therefore be
+enabled without the required register-transport implementation and
+fail to build.
 
 Select REGMAP_MMIO so the backend is enabled at the linkage level
 required by this consumer, rather than relying on another driver to
@@ -97,26 +102,26 @@ pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: f70ac097a2cf ("drm/mediatek: Add MT8195 Embedded DisplayPort driver")
+Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 AI assistance: gpt 5 (patch preparation and review).
 
- drivers/gpu/drm/mediatek/Kconfig | 1 +
+ drivers/gpu/drm/stm/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/mediatek/Kconfig b/drivers/gpu/drm/mediatek/Kconfig
-index ad8c8b8..31f2aad 100644
---- a/drivers/gpu/drm/mediatek/Kconfig
-+++ b/drivers/gpu/drm/mediatek/Kconfig
-@@ -27,6 +27,7 @@ config DRM_MEDIATEK_DP
- 	select DRM_DISPLAY_HELPER
- 	select DRM_DISPLAY_DP_HELPER
- 	select DRM_DISPLAY_DP_AUX_BUS
+diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
+index 1e3205a..5e08949 100644
+--- a/drivers/gpu/drm/stm/Kconfig
++++ b/drivers/gpu/drm/stm/Kconfig
+@@ -10,6 +10,7 @@ config DRM_STM
+ 	select DRM_PANEL_BRIDGE
+ 	select VIDEOMODE_HELPERS
+ 	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
 +	select REGMAP_MMIO
- 	help
- 	  DRM/KMS Display Port driver for MediaTek SoCs.
  
+ 	help
+ 	  Enable support for the on-chip display controller on
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
