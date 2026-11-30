@@ -2,102 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E737606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B4F606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N4Uab81Y;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=W83aruJv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MtVLwYfF;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hVW1T3pX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fjureq0/S9Mjc6o9KFCmV/KGmOKiayHaO5NxqhnV6K8=; b=N4Uab81Ygnzbl3
-	iLNDVgA4RDfeTyX4mkfWwqL+5ZLZJ+VzTlbz4yg66slN+JSFRlSgTBKX1xtbOeKO1eI9DHG4U5Yqj
-	PZTnPF8yQDKsgL5gQIr71kykTKxGabp7u+51iEAJFfgbjWpS+zQfdGug4yWQ+FwAdqithCVeVrr19
-	PIBgYEqC2G8xOaL5gctvKCEs1Fc0AmWamCVB8LmcHzBbfBt3HQlZ4LKBZYeDth3H1XrevMspzMa6X
-	MRUF57IR0FKy0Z0xveHmClBj+bZE/jqt1HBZKwHYQoelVy/PVExEvD5rspTGOobSUuz8jvm2o72rq
-	FRY1QgTHohgLkqhapJQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Oc6RfhqKrDrmVx/sAYgCiuiYjfzC7/kZHchy1wdA1lU=; b=MtVLwYfFqNOpPq3IVZBG1GtZzB
+	U+m+jP6GLBgBbtpOh7S/ksEY/gco149IJ+GPWSTo0gjUe32sxPEy+oEiErshyEiDo8fhRigC3RaqK
+	Vbxrc3IqmHYqwwjYi+VPELjf+VzxKAL9uM7Fd27ErB+qZo986VNxo6+tSm9unKr72qOKycH2GkG77
+	/w7mMiiA19zoQneN8OmWlw7IZ9GGdXQzZByin9AJeQH5T1i/zj8VDHe+64AzL3J+yDSApzWepYZVl
+	t7eacg58WNYLz6SMo7OavSRdQuBSVI2jaO6hIgRtFj1BL3o1U+b7/4/Sf+8DrQ3+FgsPPx/7zgawo
+	mhdTL1lQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2Ei-00000004qwI-02tv;
-	Mon, 30 Nov 2026 14:20:08 +0000
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+	id 1xY2G0-00000004rO8-3VUQ;
+	Mon, 30 Nov 2026 14:21:28 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2EL-00000004qiW-1wYT
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:19:50 +0000
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so87806105e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 06:19:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796048383; x=1796653183; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fjureq0/S9Mjc6o9KFCmV/KGmOKiayHaO5NxqhnV6K8=;
-        b=W83aruJvaMfLoV7fiHkhcko9xACEhtASwHwp+UzS4m3Hagw+J98HuQeqxqFr8txr3p
-         5W4PcOwNu/UNnOM3nxbWeCNgw8n+XwUiilTcLCgD8WGMiNMU2Xnu8CWwIcrtSTzjRycc
-         8ZBFprrjp2wB90NbsGyopDffApOPhu4/QURdjZYCKxigTlzlc/0Omn0EtveYDCHZCRt+
-         nAx+bEpSrmDL2ukgJpy7axoIQ/T5weDiRfSfZRBVFoHaIZ00iGN7m85/R8nU49DNNyUh
-         JkKdYvIQYQxqvSNQ8PrM7rAiGs9qLcxuAlSnZ+3F4nNtVgvRsEJ78Yic1hXjKzkbfV0z
-         0tug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048383; x=1796653183;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fjureq0/S9Mjc6o9KFCmV/KGmOKiayHaO5NxqhnV6K8=;
-        b=2kOupFOegPjYaZau8nL3x0jjBA6JqB7xigj1sK23s9J0zDIw3SWfxuP2VwGgspWio9
-         jVDC0iFhTo06GHdHOwoAQTDZ5tZ2llbUQFeCq3Vvw4VmYNCFQlNxC/c+/BMmIXfJ2K0e
-         2V8pIZ1gffOCnjK63vJCiM2DRfG++o9MkD+g7cRVqi5D7cDP5tfP5h97Oipc1j9+9jpS
-         zTokWdgYphYgEbZDSDTp3l5HlEfGEtZrHrcjHfCLYRN8dKXnVY0vMlfFd+AkFnSPrCRP
-         hHRXDw8iPoxRnsqhT8kSsafEZrBdX1I8J4/Ck6G9VM4e20Wh3VSrSue2rMAhI1j/UAJ6
-         yIrA==
-X-Forwarded-Encrypted: i=1; AL+hErFgV0SuFwH7gzLGwyPURBRbNhP/Npo7FlwbpDHDwWAMMNaAf0eNdY7Gv+ibr15/0JDw92KcZfNh8Bgv6xfRcU1Z@lists.infradead.org
-X-Gm-Message-State: APuU4Z9LNrLE3oDAhF/sqjwJz/cvM47lCdH1wDSfI3hv9kLmtf+pOpWj
-	DR1EzTvOgUBtWpMpUvmBROSZjJpPru7Onb94kKOgbLcMgqstSwoJk/a1VY+5oyh9Dl0=
-X-Gm-Gg: AZFdTZfkiMQGTXManTbWq5vwaiJAM+XFpnTpScrX6eO0fPUJGXjoD40no4pB8d0SLVv
-	R5lPd8YXJKnArfcGrIDLTiuiU9ArwXOR4guNrlT/hebjCrgcEnjtuyjbmPMv7QAjrk+ibUkbOrp
-	MCR+RQBs+Z70hZBjZrsk0Udp1rHum2v2QfxmJK9sIKRoiNlv1Xgk28VFTCE/u+q4Z0UgKdArqz+
-	q5rBXzxMzgYIN5/DvgE9p1Hk2Htj5m2MjHskuNVGnWxQM7k6wl+kWhqGWBGkdiAvGIgv/sElmUE
-	thmr+HIlRroLWiUvZBjRHgRBKhU2FU0L8WGb+Q1i7lbzeSPR3qHps6qDjWGZGxrvbNa1iNSgpWp
-	axBXzDEq3U+2uqy/xlzM2p5jgq8MiAFe1cANkZNX6N29Q7qXFB3oiBvQXJrqOC4B8SiEYS2KjSC
-	6OHH9OUNaI8y50J8I4qKJN2YoUJY9v97OQo1eFlQoKy2rJQarsunn1tjKtfblRA1m1+EdgOdr9Q
-	fpsNkg9QGq/DtbygcsD9YzLR96ZIejucC0CdRrvigR19D+fzG/HdPUpXrLRy1XXCRmGczvUEKW9
-	UeUa2vRfkhCHiQPnYFNLj/53bsVz/lQhZDd6GnQFtShthXINDD9D5frW
-X-Received: by 2002:a05:600c:5303:b0:4ba:495c:2f5d with SMTP id 5b1f17b1804b1-4bb8880767amr618760225e9.9.1796048383529;
-        Mon, 30 Nov 2026 06:19:43 -0800 (PST)
-Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm624295435e9.2.2026.11.30.06.19.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:19:43 -0800 (PST)
-From: Alexandre Mergnat <amergnat@baylibre.com>
-Date: Mon, 30 Nov 2026 14:19:32 +0000
-Subject: [PATCH 2/3] pmdomain: mediatek: mfg: Expose GPU temperature
+	id 1xY2Ff-00000004rE6-3NG5;
+	Mon, 30 Nov 2026 14:21:18 +0000
+X-UUID: 4203a9daecc911f1a36277631523a8d6-20261130
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=Oc6RfhqKrDrmVx/sAYgCiuiYjfzC7/kZHchy1wdA1lU=;
+	b=hVW1T3pXhlIuaMMaRrEJDDNmMrIsB1jDnsNl9WeqeojHjj3ShRrR8fzsaZx8jKMX8JtithXhu8636U9De9AujnqoQZ18B01ysGRcPbBL5h/G0a+1velZzAqGkn/F6kGF5CdRdlM2tDnOcl8dEycbYlFMKN/XRGWC66TVT1OdtUU=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:a000c30d-f664-437b-bc03-07e0493a7b1e,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:b0318ac,CLOUDID:06fe431a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 4203a9daecc911f1a36277631523a8d6-20261130
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <shubham.paralikar@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 831659047; Mon, 30 Nov 2026 07:20:56 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 22:20:54 +0800
+Received: from mediatek.com (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 30 Nov 2026 22:20:54 +0800
+Received: by mediatek.com (Postfix, from userid 10034982)
+	id 03DF620267; Mon, 30 Nov 2026 22:20:54 +0800 (CST)
+From: Shubham Paralikar <shubham.paralikar@mediatek.com>
+To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>
+CC: Bartosz Golaszewski <brgl@kernel.org>, =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?=
+	<ukleinek@kernel.org>, <Fred-WY.Chen@mediatek.com>,
+	<Arnab.Layek@mediatek.com>, <linux-gpio@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v5 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+Date: Mon, 30 Nov 2026 22:20:52 +0800
+Message-ID: <20261130142053.189002-1-shubham.paralikar@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-mtk-mfg-thermal-v1-2-e0617e26f902@baylibre.com>
-References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
-In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_061945_520774_75914AFE 
-X-CRM114-Status: GOOD (  21.86  )
+X-CRM114-CacheID: sfid-20261130_062108_047771_9F941928 
+X-CRM114-Status: GOOD (  15.78  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,122 +90,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The GPUEB reports the GPU temperature in the shared memory that
-mtk-mfg maps, but mtk-mfg does not read it, so no thermal zone can
-use it.
+MT8901 and MT8971 boot with ACPI firmware and both describe their
+GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
+MediaTek Paris pinctrl drivers only probe from devicetree, so neither
+SoC gets pin control, GPIOs or EINT interrupts.
 
-Create an auxiliary device for a thermal driver, and export to it
-a function that returns the temperature reported by the GPUEB.
+This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
+pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
+pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
+data to the helper, which reads the "ChipId" from the controller's
+vendor _DSD and returns -ENODEV when the device belongs to the other
+SoC, so the matching driver binds.
 
-Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
----
- drivers/pmdomain/mediatek/Kconfig            |  1 +
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 29 ++++++++++++++++++++++++++++
- include/linux/soc/mediatek/mtk-mfg.h         | 13 +++++++++++++
- 3 files changed, 43 insertions(+)
+It also extends the shared Paris, common-v2 and EINT code for ACPI and
+for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
+fixed-stride pin register layouts and per-pin pull type registers
+(MT8971), firmware-owned skip-listed EINTs (MT8971 PROCHOT), wake-event
+EINTs, EINT-only virtual GPIOs and bus-hold bias.
 
-diff --git a/drivers/pmdomain/mediatek/Kconfig b/drivers/pmdomain/mediatek/Kconfig
-index a2eb704a773c..b7c0fa40b9cf 100644
---- a/drivers/pmdomain/mediatek/Kconfig
-+++ b/drivers/pmdomain/mediatek/Kconfig
-@@ -32,6 +32,7 @@ config MTK_MFG_PM_DOMAIN
- 	depends on PM
- 	depends on OF
- 	depends on COMMON_CLK
-+	select AUXILIARY_BUS
- 	select MAILBOX
- 	select PM_GENERIC_DOMAINS
- 	imply MTK_GPUEB_MBOX
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index 1417ffc22b3e..28f6d84a2774 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2025, Collabora Ltd.
-  */
- 
-+#include <linux/auxiliary_bus.h>
- #include <linux/completion.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
-@@ -22,6 +23,7 @@
- #include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/soc/mediatek/mtk-mfg.h>
- #include <linux/units.h>
- 
- #define GPR_LP_STATE		0x0028
-@@ -908,6 +910,28 @@ static int mtk_mfg_init_nvmem_provider(struct mtk_mfg *mfg)
- 	return 0;
- }
- 
-+/**
-+ * mtk_mfg_get_temp() - Get the GPU temperature reported by the GPUEB
-+ * @adev: the auxiliary device created by mtk-mfg
-+ * @temp: the temperature in millidegrees Celsius
-+ *
-+ * Return: 0 on success, -ENODATA while the GPU is off, as the GPUEB does not
-+ * update the temperature then.
-+ */
-+int mtk_mfg_get_temp(struct auxiliary_device *adev, int *temp)
-+{
-+	struct mtk_mfg *mfg = dev_get_drvdata(adev->dev.parent);
-+
-+	if (READ_ONCE(mfg->pd.status) != GENPD_STATE_ON)
-+		return -ENODATA;
-+
-+	*temp = (s32)readl(mfg->shared_mem + GF_REG_TEMP_RAW) *
-+		MILLIDEGREE_PER_DEGREE;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(mtk_mfg_get_temp, "MTK_MFG_PM_DOMAIN");
-+
- static int mtk_mfg_probe(struct platform_device *pdev)
- {
- 	struct mtk_mfg *mfg;
-@@ -1024,6 +1048,11 @@ static int mtk_mfg_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_power_off;
- 
-+	if (!devm_auxiliary_device_create(dev, "thermal", NULL)) {
-+		ret = -ENODEV;
-+		goto err_power_off;
-+	}
-+
- 	ret = of_genpd_add_provider_simple(dev->of_node, &mfg->pd);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "Failed to add pmdomain provider\n");
-diff --git a/include/linux/soc/mediatek/mtk-mfg.h b/include/linux/soc/mediatek/mtk-mfg.h
-new file mode 100644
-index 000000000000..8ca41b7faffd
---- /dev/null
-+++ b/include/linux/soc/mediatek/mtk-mfg.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2026 BayLibre, SAS
-+ */
-+
-+#ifndef __MTK_MFG_H
-+#define __MTK_MFG_H
-+
-+struct auxiliary_device;
-+
-+int mtk_mfg_get_temp(struct auxiliary_device *adev, int *temp);
-+
-+#endif /* __MTK_MFG_H */
+Sorry for the delay since v4. v5 addresses Uwe's review and the
+problems reported by the Sashiko AI review of v4. Most notably, Linux
+now leaves the firmware-owned PROCHOT EINT completely alone (no D0EN,
+mask or ack writes, no Linux IRQ), which also fixes the v4 known issue
+of it being masked on suspend. The full changelog is in the patch.
 
+AngeloGioacchino, v4 reworked the driver structure as you asked in your
+v3 review (pinctrl-mtk-acpi helper, one driver and Kconfig symbol per
+SoC, no ChipId table, no mtk-pinctrl.h). I would appreciate it if you
+could take a look at v5.
+
+For other MediaTek SoCs, EINT init now acks interrupts left pending by
+firmware and sets D0EN only for EINTs present in the SoC's pin table,
+using read-modify-write. No behaviour change is expected beyond that.
+
+Built and tested on MT8901 and MT8971 hardware.
+
+Shubham Paralikar (1):
+  pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+
+ drivers/pinctrl/mediatek/Kconfig              |   33 +-
+ drivers/pinctrl/mediatek/Makefile             |    3 +
+ drivers/pinctrl/mediatek/mtk-eint.c           |  286 +-
+ drivers/pinctrl/mediatek/mtk-eint.h           |   15 +-
+ drivers/pinctrl/mediatek/pinctrl-moore.c      |    7 +-
+ drivers/pinctrl/mediatek/pinctrl-mt8901.c     | 1482 +++++++++++
+ drivers/pinctrl/mediatek/pinctrl-mt8971.c     |  108 +
+ drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c   |  153 ++
+ drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h   |   17 +
+ .../pinctrl/mediatek/pinctrl-mtk-common-v2.c  |  181 +-
+ .../pinctrl/mediatek/pinctrl-mtk-common-v2.h  |   41 +
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h | 2296 +++++++++++++++++
+ drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h | 1676 ++++++++++++
+ drivers/pinctrl/mediatek/pinctrl-paris.c      |  125 +-
+ drivers/pinctrl/mediatek/pinctrl-paris.h      |    2 +
+ include/linux/gpio/driver.h                   |    5 +
+ 16 files changed, 6359 insertions(+), 71 deletions(-)
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mt8901.c
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mt8971.c
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-acpi.c
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-acpi.h
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt8901.h
+ create mode 100644 drivers/pinctrl/mediatek/pinctrl-mtk-mt8971.h
+
+
+base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
 -- 
-2.43.0
+2.45.2
 
 
