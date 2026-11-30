@@ -2,62 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B5C606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 198EC606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:55:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V76D4pMN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D8N34XTH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fj6LyV6f;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XwX46yTv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=nKya9eG13AvQ64W9MKUQQGXlivDAJZafRjvrDBiIzVs=; b=V76D4pMNNr8HO5rYTLA1lhQ8Zg
-	3Bs65aBvJshQ0JzA2Uk0/fU8sgaOF7P58OW3DVK+nKGW8gUWeojPuV2T29JivHfm8zj0o02Wx5ut3
-	h9Dg5ouw7U3OBCZxly+1cxxPfC8bB0tJ1amlMNNz9fMCoIlijrvIrG2rOqOd7j8jjaVFMAtt07fbJ
-	Ws3ScdkZkab1tJlKtr947Sjybq3axpToB8t8RPMKss4UG1CrU9J0NshLYo3CJESCeRHSnyH8/DkSu
-	5Esv1tmCWMCX2WNGt0Mi7s1QWcSVLHMihBxYdiWGPD8SzCLuTSPyf8yvQAvZdV7chKfxs2X7C5Nws
-	d4ssNxtQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=8ij+wpcsmUDOYzO1iyFlqetDywZlHBIm001MImADEvY=; b=Fj6LyV6fXT7yGD
+	UvGJGNokMh9QUgEEGHqRbJGNB7PonMRDcnIPXuZi7TxJBiJ/oBkChWuS4eV5FyE7hmZba1HQf+FGx
+	dkFQKvi/90UO7PKQqr7tCQfwE2xhp3Pd0uD5yspMl7OOnNaWqRwQlWp9V+Q8iWmOHgUjAdLvR7bI6
+	68ebVbi2lzEvWGdkYTmfVZKikiSN7lx1cackDtTHzMtxxq19Rls9BJngQENvpu6y1bmzBmkxIBu1Q
+	uOBPzNYfiFR17YoPYk/58bss7ie0VhitPmJWsCm/CdwenfN6YojFIuJno01R/zfjTdpx2HvZUxDkw
+	wHqi7YS9vWoWnPTbh1zg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxAV-00000003r7O-1Dl3;
+	id 1xXxAV-00000003r7q-2PpQ;
 	Mon, 30 Nov 2026 08:55:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxA8-00000003r18-47Bd
+	id 1xXxAJ-00000003r4S-27U7
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 08:55:05 +0000
+	Mon, 30 Nov 2026 08:55:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 405BE60F34;
-	Mon, 30 Nov 2026 08:55:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C1E31F0092F;
-	Mon, 30 Nov 2026 08:54:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1110740317;
+	Mon, 30 Nov 2026 08:55:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD311F000C1;
+	Mon, 30 Nov 2026 08:55:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796028903;
-	bh=nKya9eG13AvQ64W9MKUQQGXlivDAJZafRjvrDBiIzVs=;
-	h=From:Subject:Date:To:Cc;
-	b=D8N34XTHC96GTYktyi+UcTuw9/cCkBPwK8ewNt/CLBh2MR6XmU4gvmo9XqyRyeH5r
-	 rsh0qYmYiWeMvHbwp3POaBBaFgRBCBn41/7qoxmk4P/B78gofhn6YkbKfFSyt64WYV
-	 BCwwI+yh3byXmF3MTUzev1DEAmI3ZPvubNAdMvCFULRyoNlL1mId/7Xu3ExocZn6Y3
-	 gDlhqtmbjuqXFC47z6pLreYdVhM4XAJOtl4Xy74AoIjDOMByo7ziSSbg2vFvvnugZ6
-	 N2aUOqTLB+43bA/Bj5tpeGyJEJclnGwxZXuzsAUE1BeE8Z4fUAT8CrluFfqcHZc7gJ
-	 yXp6Yn2molRCw==
+	s=k20260515; t=1796028914;
+	bh=8ij+wpcsmUDOYzO1iyFlqetDywZlHBIm001MImADEvY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=XwX46yTvkfztu4+ENgWd/fmr5yU5CY3l9VMfIbhJ0MFz01U4tMofJh5cQpyC5Bzkd
+	 Hkd7YBCoA0MBA9xwYk2cpxg/CvNPB34eojjNZ80btdmI2jarN4YIN81A6fds4FoUCq
+	 F1Ppj+mVqcQE1DfAQAxAanZTJyBpAJk8L5BBBpnGK855NSz3EgjyRHwPXxx3j4KFOb
+	 RNJ78VjHeo//LOsPvLkbSyH1obW91DGMhWTTSRpgY3QtYvKLxVhrGBF6mlF2ONfyyb
+	 6u/q3cGcSH9KuM3k2/6g743RivJ0NfhdraO/SM+g9gnzJjYxE+/mV22/mxtWn61xLH
+	 NeJE8FfiISRbw==
 From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: [PATCH RFC v2 0/9] ACPI: ARM64: Implement IRQ mapping probe
- deferral for static table devices
-Date: Mon, 30 Nov 2026 09:54:32 +0100
-Message-Id: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+Date: Mon, 30 Nov 2026 09:54:34 +0100
+Subject: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OSw6CQBBEr2J6bZthFBBXJiYewK1hMZ8GRglgz
- 0g0hLsL6AFcVuWlXg3giR15OKwGYOqdd20zBblegalUUxI6O2WQQiYikztUpnPogwrOYFC6ngB
- +YMetJrRUEGOS6SxNtE3l1sK00zEV7rU4rnA5nyD/lv6pb2TCvD5jlfOh5ffypI8W+CeN/5D2E
- QqUJpGRjK0Q+/h4J26o3rRcQj6O4wfmw8Ko6gAAAA==
-X-Change-ID: 20260924-acpi-static-table-irq-probe-defer-69b976bd723d
+Message-Id: <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
  Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, 
@@ -91,120 +86,178 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On ACPI ARM64 some platform devices (ie SMMUs, MPAM, MMIO MEM timer) are
-created when the respective static ACPI table (GTDT, IORT, MPAM) entries
-are parsed and the platform device resources, inclusive of their
-IRQ number are stashed in the platform device resources to be used by
-device drivers at probe time to retrieve the resource values.
+To describe and map GSIs for firmware nodes created out of ACPI static
+table entries in a uniform way later than at static tables parsing time,
+it is required to store GSI data (number, trigger/polarity and name) in
+the ACPI static fwnode for late retrieval.
 
-For IRQs, this works well as long as interrupt controller drivers
-managing IRQs for those devices are probed before the code creating
-the  IRQ mapping out of static table GSI numbers is run, in that the
-interrupt controller drivers create the IRQ domain that allow the actual
-IRQ mappings.
-
-So far, that's always been the case on ACPI ARM64 systems given that
-IRQs were routed to the GICv<5 interrupt controllers (wired and MSI)
-and those controllers drivers probe earlier than any code creating
-GSI mappings out of static ACPI table entries.
-
-With the advent of GICv5 - wired IRQs (former GICv3 SPIs) can be routed
-to a GICv5 IWB; the IWB is modelled as a device and its IRQ domain
-is created when the IWB driver probes - that might be later than
-the device drivers for platform devices created out of static ACPI tables
-probe, resulting in failures to map the IRQs because the IRQ domain is not
-registered yet so the IRQ mapping cannot be resolved.
-
-This RFC series aims at solving this issue and should be used as
-a starting point to build a solution and hopefully get some feedback.
-
-PATCH 4 is a fixlet, I included with the series since I noticed
-while updating the arch MEM MMIO timer driver.
-
-Herein below, some technical details behind the patchset decisions
-and questions to be addressed.
-
-================
-Misc design info
-================
-
-The main idea behind the patchset relies in augmenting the ACPI
-static fwnode with a structure backing to stash GSI number,
-trigger and polarity (and possibly its "name") so that the device drivers
-can retrieve their values in a uniform manner when the device drivers
-probe, the same way it is done on OF.
-
-I converted IORT table platform devices to provide an example of
-what it looks like and check whether that's the right direction of travel.
-
-A question I have about this approach is that resources for a given
-device are stored in separate data, struct resource for MMIO address
-space and ACPI static fwnode for GSI data.
-
-I decided to handle the arch MMIO timer conversion differently as
-a point solution. Converting the arch MMIO timer to ACPI static fwnodes
-would require creating an ACPI static fwnode per-frame and would
-complicate things for not much. Instead, I just stash the GSI
-number and properties in static data per frame (that exists already,
-struct arch_timer_mem_frame) at GTDT parse time that can be
-used by the driver later to map the GSI when the MMIO timer driver
-probes.
-
-acpi_register_gsi() was augmented to return -EPROBE_DEFER to handle
-a missing IRQ domain and therefore enabling probe deferral.
-
-The fwnode API was augmented as well so that device drivers can actually
-retrieve IRQ numbers using standard platform device APIs:
-
-platform_get_irq*()
-
-when the fwnode itself is an ACPI static fwnode value.
-
-I tested this on a GICv5 FVP model by re-routing MMIO timer and SMMUv3
-IRQs to an IWB and checking that IRQ mappings and probe deferral work.
-
-Feedback more than welcome.
+Define an ACPI static fwnode structure and add to it data that can store
+GSI number/flag/names to describe GSIs and their trigger mode/polarity,
+and implement irq_get()/property_read_string_array() callbacks for static
+fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
+in standard manner.
 
 Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 ---
-Changes in v2:
-- Removed software nodes usage and converted the set to use ACPI static
-  fwnode instead
-- Fixed minor !CONFIG_ACPI compilation issue
-- Removed SBSA watchdog conversion following Sashiko's report
-  https://lore.kernel.org/all/20260925075726.B0A6B1F000FF@smtp.kernel.org/
-- Link to v1: https://patch.msgid.link/20260925-acpi-static-table-irq-probe-defer-v1-0-2c62125d0085@kernel.org
-
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
 ---
-Lorenzo Pieralisi (9):
-      ACPI: irq: Return -EPROBE_DEFER on missing IRQ domain
-      ACPI: Introduce IRQ methods for static fwnodes
-      driver core: platform: Add static ACPI nodes IRQ retrieval/mapping code
-      clocksource/drivers/arm_arch_timer_mmio: Dispose IRQ mappings on probe failure
-      clocksource/drivers/arm_arch_timer_mmio: Implement arch mem timer deferred probe
-      ACPI/IORT: Convert IORT devices to use the ACPI static fwnode IRQs
-      iommu/arm-smmu: Add arm-smmu IRQ mapping -EPROBE_DEFER handling
-      iommu/arm-smmu-v3: Add IRQ mapping -EPROBE_DEFER handling
-      perf/arm-smmuv3: Add IRQ mapping -EPROBE_DEFER handling
+ drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
+ include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
+ 2 files changed, 100 insertions(+), 9 deletions(-)
 
- drivers/acpi/arm64/gtdt.c                   |  42 +-----
- drivers/acpi/arm64/iort.c                   | 206 +++++++++++-----------------
- drivers/acpi/irq.c                          |   6 +
- drivers/acpi/property.c                     |  41 +++++-
- drivers/base/platform.c                     |   6 +
- drivers/clocksource/arm_arch_timer_mmio.c   | 135 +++++++++++++++++-
- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c |  43 ++++--
- drivers/iommu/arm/arm-smmu/arm-smmu.c       |   2 +
- drivers/perf/arm_smmuv3_pmu.c               |   3 +
- include/clocksource/arm_arch_timer.h        |   4 +
- include/linux/acpi.h                        |  68 +++++++--
- 11 files changed, 363 insertions(+), 193 deletions(-)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20260924-acpi-static-table-irq-probe-defer-69b976bd723d
+diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
+index 8ee5a1f0eb48..4df29c725e44 100644
+--- a/drivers/acpi/property.c
++++ b/drivers/acpi/property.c
+@@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
+ 
+ DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
+ DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
+-const struct fwnode_operations acpi_static_fwnode_ops;
++
++static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
++						const char *propname,
++						const char **val, size_t nval)
++{
++	const struct acpi_static_fwnode *node = container_of(fwnode,
++						struct acpi_static_fwnode, fwnode);
++	unsigned int i;
++
++	if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
++		return -EINVAL;
++
++	if (!val)
++		return node->irq_count;
++
++	nval = min_t(size_t, nval, node->irq_count);
++
++	for (i = 0; i < nval; i++)
++		val[i] = node->irqs[i].name;
++
++	return nval;
++}
++
++int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
++{
++	const struct acpi_static_fwnode *node = container_of(fwnode,
++						struct acpi_static_fwnode, fwnode);
++	const struct acpi_static_irq *irq;
++
++	if (index >= node->irq_count)
++		return -ENXIO;
++
++	irq = &node->irqs[index];
++	return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
++}
++
++const struct fwnode_operations acpi_static_fwnode_ops = {
++	.property_read_string_array = acpi_static_fwnode_read_string_array,
++	.irq_get = acpi_static_fwnode_irq_get,
++};
+ 
+ bool is_acpi_device_node(const struct fwnode_handle *fwnode)
+ {
+diff --git a/include/linux/acpi.h b/include/linux/acpi.h
+index 9d3f039ebd94..8a4d218841c2 100644
+--- a/include/linux/acpi.h
++++ b/include/linux/acpi.h
+@@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
+ #define ACPI_HANDLE_FWNODE(fwnode)	\
+ 				acpi_device_handle(to_acpi_device_node(fwnode))
+ 
+-static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
+-{
+-	struct fwnode_handle *fwnode;
+ 
+-	fwnode = kzalloc_obj(struct fwnode_handle);
+-	if (!fwnode)
++struct acpi_static_irq {
++	u32 gsi;
++	u8 trigger;
++	u8 polarity;
++	const char *name;
++};
++
++struct acpi_static_fwnode {
++	struct fwnode_handle fwnode;
++	unsigned int irq_count;
++	unsigned int nr_irqs;
++	struct acpi_static_irq irqs[];
++};
++
++int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode,
++			       unsigned int index);
++
++static inline struct fwnode_handle *acpi_alloc_fwnode_static_irqs(unsigned int nr_irqs)
++{
++	struct acpi_static_fwnode *node;
++
++	node = kzalloc(struct_size(node, irqs, nr_irqs), GFP_KERNEL);
++	if (!node)
+ 		return NULL;
+ 
+-	fwnode_init(fwnode, &acpi_static_fwnode_ops);
++	fwnode_init(&node->fwnode, &acpi_static_fwnode_ops);
++	node->nr_irqs = nr_irqs;
+ 
+-	return fwnode;
++	return &node->fwnode;
++}
++
++static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
++{
++	return acpi_alloc_fwnode_static_irqs(0);
++}
++
++static inline void acpi_static_fwnode_add_irq(struct fwnode_handle *fwnode,
++					      u32 gsi, u8 trigger, u8 polarity,
++					      const char *name)
++{
++	struct acpi_static_fwnode *node = container_of(fwnode,
++					  struct acpi_static_fwnode, fwnode);
++	struct acpi_static_irq *irq;
++
++	if (WARN_ON(node->irq_count >= node->nr_irqs))
++		return;
++	irq = &node->irqs[node->irq_count++];
++	irq->gsi = gsi;
++	irq->trigger = trigger;
++	irq->polarity = polarity;
++	irq->name = name;
+ }
+ 
+ static inline void acpi_free_fwnode_static(struct fwnode_handle *fwnode)
+@@ -82,7 +123,7 @@ static inline void acpi_free_fwnode_static(struct fwnode_handle *fwnode)
+ 	if (WARN_ON(!is_acpi_static_node(fwnode)))
+ 		return;
+ 
+-	kfree(fwnode);
++	kfree(container_of(fwnode, struct acpi_static_fwnode, fwnode));
+ }
+ 
+ static inline bool has_acpi_companion(struct device *dev)
+@@ -890,6 +931,17 @@ static inline bool is_acpi_device_node(const struct fwnode_handle *fwnode)
+ 	return false;
+ }
+ 
++static inline bool is_acpi_static_node(const struct fwnode_handle *fwnode)
++{
++	return false;
++}
++
++static inline int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode,
++					     unsigned int index)
++{
++	return -ENXIO;
++}
++
+ static inline struct acpi_device *to_acpi_device_node(const struct fwnode_handle *fwnode)
+ {
+ 	return NULL;
 
-Best regards,
---  
-Lorenzo Pieralisi <lpieralisi@kernel.org>
+-- 
+2.53.0
 
 
