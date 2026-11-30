@@ -2,108 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ED8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D618606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GvMgruPF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R21FzU4L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tmDPnimO;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WXTOLRHC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=zNJp8LEG9yQGYS6/Hh65jB2AkFFcA9P6xWQy4aGMHbQ=; b=GvMgruPFgxSTRiPTo0d5y0hrLy
-	aynyjzVKbmxOMACNeIf5xUBhSHQ/NL989rV0BGPC0PqfdnGmMlmnocsp+0obpaSFLTlvkCmXTCKE8
-	GVNpdGRmzB67g0K3M91aVnECoPvINWPjsWWILvixmsBY+qKUGzp1ygsAxlTNCXrhScNVFQZPylutP
-	52ozqcGelwYvjKi3BAqb0Q4wnHZG8HtKhnfDUYfd1ergjOZNbjSfxXH9laREyHp7cahXhkiJg+V7J
-	nl1Wniw4OIQz3XLVXELKcvpmsIQ25MhOxwWlyGm3BmC1UJrlee3NATCJCtwQz9etVeyShXRX3oC85
-	aPijdT0w==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=; b=tmDPnimOLR3G2T
+	WrWQHyyOf4Z5Mp8AxdmDsRDqWsPjKYV9pFi+FJYg2pvkhAq56LpC2ObsUH/ZxtjE2VlX6DNZBFLQt
+	n3+Qlnr97HiSQN/5FjIq5JUiCbX3VXU6/J2//ESPTLaBbaQlOh89J50Y7k1v+LB9jXTjIz7gUTfq5
+	KgMCF/SJf28R0jTf01ii6jPp2KWPJvj88eH/d6cyg0mZ7dI2N1JnALGziXEo52/qQ+6CTdl5uosYY
+	5sna0C85GyKMTlb6Kmz9qTlCPIzLIhSQAqIIkysj3mUnU/QDi9rebOWa15xPJaNMb5z9kG3KbXM2L
+	5th5w5lnnaqj4TJ+OQRA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAI8-000000061Nn-3aIh;
-	Mon, 30 Nov 2026 22:56:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYAIK-000000061Sw-0QfJ;
+	Mon, 30 Nov 2026 22:56:24 +0000
+Received: from mail-lf1-x133.google.com ([2a00:1450:4864:20::133])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAI5-000000061MP-0T6z;
+	id 1xYAI0-000000061Ki-43cw
+	for linux-arm-kernel@lists.infradead.org;
 	Mon, 30 Nov 2026 22:56:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 19B2462286;
-	Mon, 30 Nov 2026 22:56:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796079367;
-	b=w/AkTlIyPS5Qn7OPnoV0TIUh2rWf0gZczFwKNBdv91U4Y0YMx2EKlX68ejYHcMD7Bage
-	 BaRAqTOwnv22FL8UhyElVeu3fXJXfP1aDdvzFO5dr7XMuFEnKAsQUWqePKar1Z4Mkvt+L
-	 t8CBRWyG66SEgtHYFqLXkgM4DtaZp24rxLIeG4lLNMEO5/GI0i0jvf6lQGYJk/1gLqVFW
-	 05JyzbBG+EXgyZFpga55LC4VQE1Z+4zuIK9oh395y0KFGQ2vbwRvnU5y3bN/NHNBToh/z
-	 Ga2f7LbOfaTdY3/fCH3bhM9URUTgnOyF+mFrB0e6CiMPOiPziV7636jIy/jXvhkSMpA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796079367;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zNJp8LEG9yQGYS6/Hh65jB2AkFFcA9P6xWQy4aGMHbQ=;
-	b=kE7h+//4STiFq9m0ILqTppgPEKt8UW7+2CMS/Zg+Oia85+zFFiSnKswPSoCOPBaAdfEJ
-	 VLsEMyo7vifbLXXPiht3mTIXsH2yLT/621y9+OMeDFd7sYbrueJ+wx5Rp27YY2xV/ap5g
-	 LyYVeLTBCte1mu3HJ2rm5KgZWf6VYv+6HwsXjey6gh/gJr6B8C3HtLjDxeKUuHJrn0955
-	 ogH1S8dVusdm/ECJFFFpx8nZutvxrJmu0WidC11LrgF44sxwZvQi2jV1/16n2zD7iXKdX
-	 34asvmjeyE2hp+EMusGkkxl2l0bobCXHDIoEITocKndlqclhtW99lbdZFMi8w/GkF2w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BD3341F000C1;
-	Mon, 30 Nov 2026 22:56:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079367;
-	bh=zNJp8LEG9yQGYS6/Hh65jB2AkFFcA9P6xWQy4aGMHbQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=R21FzU4LRpAZvdLOeBpnT48HWMDEYDZIenINwBC6GRYRoI7tiZoTynutak+tLFvlU
-	 VfQSRMCBmcue6JMxiuliIGcf8DBRu0OECFQ2TTLJDPs6XyL2q2Du0EyAaHG0OeZac7
-	 uVEYPXH2LAr8xY88tV/HEoHwBkhVGCrIM/HLX069I8UPSd6KNnVT0mVe69qYtADYms
-	 1RNEvIMQt3Pjy+0TkL6IaVa47iJbVQqEx2CArQw0jY6A+kK7iDsp12Q6hXunB8UzKl
-	 8qrHrjECITEWWVHnskJ+A4SWP5/e398WoW2bcIFJcuhbpOzgKRQK64n/PdhALJydUx
-	 ysNOQVdTCPWYg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4AFC74EAAB;
-	Mon, 30 Nov 2026 22:56:03 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 02:56:00 +0400
-Subject: [PATCH] ASoC: rockchip: rockchip_sai: Fix hclk and runtime PM
- handling in probe
+Received: by mail-lf1-x133.google.com with SMTP id 2adb3069b0e04-5be4fea434bso10380074e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:56:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796079360; x=1796684160; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
+        b=WXTOLRHCRLAHJdHdtuDuYfJgDRi9ry8WkD03/Ys4XmIyNum4+UPtCHAes4vR8t8NOz
+         0moWM4IYCUt/kdXGSW5uF9R3ykPEN299aclGz+TTuEwHUh2s/FKj3Q2nArsfuUJkYKqv
+         4XggHtJw0wCBm+dQ+fGbsH9CKMcBsSXqF/Ecs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079360; x=1796684160;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
+        b=Dr+ScEoPEO+HiuDmPWwb+qAcGzcvEuxjgtaKfMtxXFKzof5wUWBBQvYuhq//xU9flz
+         8WAWeKDRmqav7rceXIoNFTz/wmaRl9ILfOB9iFq5ui3aLUvZRm3cxFaud7wAftt3AY55
+         f5bcdp5yHLfC95BFWQUAoYAygPNvh2sHb4K/erGyf4iJ7lBHqQEEUrrvHNpooYo6SFRJ
+         rNNP3O5fXUSGabm5h/PIrVqe61J+9zB+fnQz9/3q5ICL7j/1E7O3itNckpbePcVujVlX
+         ksjodC5bHLMv/yoVzxgXQHy9gTYKlDOf7VGa1JEkP2MwCMc34HpcisNmliFXZJrainph
+         Zyzg==
+X-Forwarded-Encrypted: i=1; AL+hErH9bsEvuz/lqkFNVX3+Rzmjeow8e8/T2QqkAJXgrHoC81b5rC8YHF8eBi+UpJ2TqM5vM6BL41581DYDJQIbRFem@lists.infradead.org
+X-Gm-Message-State: APuU4Z9lgizIL2Mj5+lAsyxzTK6WGPQurwW32zBFce9sU0LZsdj7Tt2g
+	VIRIPIVLEXCw0GocWME3Lp3Vz5XpOQpQMy1zztT2PrAMZ6nh0BbNBFsOh+1q4jaFUcrYxBUQRtU
+	6pDO4ialt
+X-Gm-Gg: AZFdTZczEmK+1LpXrVBdac/JIc8a3xZmf2Vwc4rZvzRV5xpTwlcJR5NbhnFNoj8/Drc
+	EZ09R61dP9oBBZBP9Ku9UDAdr0FPd6S/zbW48MU70YnFzGPsYk39exR6bzyWjzqxGjk5qspEvQv
+	5qqlVDvkB5DbnAuqva3OLeKe/uJdXXpEyG7EfKNWkTt9gVaaFAamzYBaSsrDdrwPsu0QcXlKcEW
+	pyoq0DeNv3RcgD/hyaPaFBNPZt+lQV8T36oLAMP7ZOwRJnGH+QWwM+0/rNYnX8yOGKvWuglmCbo
+	4P5rarZUE0kIQpv+k1GOLzIlk4uao7NkeICpQpzsAh7d9bh0lPkKOPBSq6HnTLsRhoFUq1L/Xde
+	mU8JQA47Y7fh3XDlw3XPEAOIcgyh16knuWEgEMasKUD2aeQ3xYv7LUn7UsZk1oaxDwx4CmM+1PZ
+	UV9hzDr5Zt/IIVp74uNqQvR+qibb2pAel41yQUMeBByP1125r7/XVrctQu/sYwIoRASVnj30hSz
+	0dk4+e1CLhCtGpEI7W8/AQ3Z1NfgH6QpHj8VkM7YeDXMxLchTS7Hq5creCws+fI/49cudL4nlZq
+	MVBki8m7a23NOXLLXq/UHxgB7mcMS7Q+FFzaeVBJ0zMo7OHwTZAVgXrDOz6eO1JdjZBx
+X-Received: by 2002:a05:6512:3e1a:b0:5c1:4d49:cd84 with SMTP id 2adb3069b0e04-5c1bc89a84emr8548955e87.17.1796079360263;
+        Mon, 30 Nov 2026 14:56:00 -0800 (PST)
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com. [209.85.167.45])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd040a9bsm8836704e87.48.2026.11.30.14.56.00
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 14:56:00 -0800 (PST)
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso12674084e87.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:56:00 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGwgBhBXkO4cl+yY71VB0kIYPHvoaFjfHjFVwMQeaDZIkZ8/ZIGjDKtzLCDaSIMSMf1nHpu3F9b4dSlU3MxD1Mq@lists.infradead.org
+X-Received: by 2002:a05:6000:3113:b0:499:527f:ce55 with SMTP id
+ ffacd0b85a97d-4aa5ab78750mr87878471f8f.27.1796078911753; Mon, 30 Nov 2026
+ 14:48:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-d08-v1-1-e6905d3dc4e7@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRJgRXEQs1U8aCpoNIGndXL
- L/kfy+CUGASaLMIgU4W3tYEnWcwzsM6kWJMBlOYSmvTKDFeYVErxNJqi1XtBgup9oEcX99T1/+
- Wwy407u8c7vsB9v6yw2sAAAA=
-X-Change-ID: 20261129-s2p-d08-dd5b1bd68fab
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>, Pei Xiao <xiaopei01@kylinos.cn>, 
- Sugar Zhang <sugar.zhang@rock-chips.com>
-Cc: linux-rockchip@lists.infradead.org, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079362; l=4720;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=t6Vmde25eOg2ylEqhrpfXPnd9MHXMCmOxF6i1Q2VwZE=;
- b=Xqt5j8SWA5WyjN5nOLH+a0Nn+MzhJ0Gymqkx1gHNMvMU3W14hUkMAIR+EucHEOhSyLflJ1RXv
- D0VcOAtIDLgBJDndAl40uGY76gzkas1si/yd7GYdU9NsLJbPlbLKj/O
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Content-Transfer-Encoding: 7bit
+References: <20261113210918.356261-1-dianders@chromium.org>
+ <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid> <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
+In-Reply-To: <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 30 Nov 2026 14:48:20 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+X-Gm-Features: Aa3M54oVtwFpV1BjmhnosWdZKgkOLNAKOr7D5qThX-H3WY7nrZl05pl_ud2TjQU
+Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
+ sc7180-trogdor.fitconfig FIT config file
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Michal Simek <michal.simek@amd.com>
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	cros-qcom-dts-watchers@chromium.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_145605_078456_2EB7024E 
+X-CRM114-Status: GOOD (  17.91  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,140 +118,60 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Konrad,
 
-Probe powers the device up by calling rockchip_sai_runtime_resume()
-directly, but runtime PM is not told about it and the status stays
-suspended. The pm_runtime_put() at the end of probe then does nothing,
-so the mclk and hclk enables taken by that call are never dropped: both
-clocks stay on while the device is idle, and mclk stays on after unbind.
+On Fri, Nov 27, 2026 at 4:13=E2=80=AFAM Konrad Dybcio
+<konrad.dybcio@oss.qualcomm.com> wrote:
+>
+> On 11/13/26 10:09 PM, Douglas Anderson wrote:
+> > Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
+> > SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
+> > FIT image to be built with:
+> >
+> >   make \
+> >     FIT_CONFIG=3Dqcom/sc7180-trogdor.fitconfig \
+> >     FIT_COMPRESSION=3Dlz4 \
+> >     FIT_FACTOR_DTBS=3D1 \
+> >     image.fit
+> >
+> > Having an in-tree `.fitconfig` configuration file for Trogdor produces =
+a
+> > FIT image matching what downstream ChromeOS build scripts
+> > programmatically generate, makes it easy to use `fdtfactor` on the
+> > Trogdor kernel image, serves as a template for future Chromebooks (whic=
+h
+> > could encode board/SKU matching metadata in configuration match subnode=
+s
+> > rather than combinatorial `compatible` strings), and helps community
+> > users building upstream kernels for `sc7180-trogdor` devices.
+> >
+> > Signed-off-by: Douglas Anderson <dianders@chromium.org>
+> > ---
+>
+> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-hclk is also got with devm_clk_get_enabled(), although probe drops its
-own enable with clk_disable_unprepare() once the device is registered,
-so devres disables it a second time at unbind. With CONFIG_PM the two
-bugs cancel out for hclk; without it hclk is disabled once too often.
+Thanks for the Ack! One thing I just realized is that I messed up and
+totally disregarded Michal's feedback from v1 [1], where he said:
 
-Get hclk with devm_clk_get() and enable it by hand, as before the
-conversion, and disable it on the probe error paths. Resume the device
-first, mark it active and only then enable runtime PM. Use
-pm_runtime_put_sync() on the error path, so the device is suspended
-before devres disables runtime PM.
+> I would consider in this case to put it to any folder. There are a lot of
+> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO b=
+etter
+> structure.
 
-The two fixes go together: either one alone leaves hclk unbalanced.
+I don't have a strong opinion either way. Do you? If I put it in a
+sub-folder, do you have an opinion of what you'd like it called?
 
-Fixes: cc78d1eaabad ("ASoC: rockchip: add Serial Audio Interface (SAI) driver")
-Fixes: 03b778d19948 ("ASOC: rockchip: Use helper function devm_clk_get_enabled()")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Two fixes for the clock handling in rockchip_sai_probe().
-
-1. hclk is got with devm_clk_get_enabled(), but probe also drops the
-   enable by hand once the device is registered, so devres disables the
-   clock a second time at unbind. Get it with devm_clk_get() and enable
-   it by hand, as before the conversion.
-
-2. Probe powers the device up by calling the runtime resume callback
-   directly without marking it active, so the pm_runtime_put() at the
-   end of probe does nothing and mclk and hclk are never released.
-   Resume first, mark the device active, then enable runtime PM.
-
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- sound/soc/rockchip/rockchip_sai.c | 34 +++++++++++++++++++++++++---------
- 1 file changed, 25 insertions(+), 9 deletions(-)
-
-diff --git a/sound/soc/rockchip/rockchip_sai.c b/sound/soc/rockchip/rockchip_sai.c
-index b625d69f76c8..866b68cc706c 100644
---- a/sound/soc/rockchip/rockchip_sai.c
-+++ b/sound/soc/rockchip/rockchip_sai.c
-@@ -1459,20 +1459,30 @@ static int rockchip_sai_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(sai->mclk),
- 				     "Failed to get mclk\n");
- 
--	sai->hclk = devm_clk_get_enabled(&pdev->dev, "hclk");
-+	sai->hclk = devm_clk_get(&pdev->dev, "hclk");
- 	if (IS_ERR(sai->hclk))
- 		return dev_err_probe(&pdev->dev, PTR_ERR(sai->hclk),
- 				     "Failed to get hclk\n");
- 
-+	/*
-+	 * hclk is only needed until runtime PM takes over below, so it is
-+	 * enabled by hand and not with devm_clk_get_enabled().
-+	 */
-+	ret = clk_prepare_enable(sai->hclk);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Failed to enable hclk\n");
-+
- 	regmap_read(sai->regmap, SAI_VERSION, &sai->version);
- 
- 	ret = rockchip_sai_init_dai(sai, res, &dai);
--	if (ret)
--		return dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
-+	if (ret) {
-+		dev_err_probe(&pdev->dev, ret, "Failed to initialize DAI\n");
-+		goto err_disable_hclk;
-+	}
- 
- 	ret = rockchip_sai_parse_paths(sai, node);
- 	if (ret)
--		return ret;
-+		goto err_disable_hclk;
- 
- 	/*
- 	 * From here on, all register accesses need to be wrapped in
-@@ -1480,11 +1490,15 @@ static int rockchip_sai_probe(struct platform_device *pdev)
- 	 *
- 	 * NB: we don't rely on _resume_and_get in case of !CONFIG_PM
- 	 */
--	devm_pm_runtime_enable(&pdev->dev);
--	pm_runtime_get_noresume(&pdev->dev);
- 	ret = rockchip_sai_runtime_resume(&pdev->dev);
--	if (ret)
--		return dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
-+	if (ret) {
-+		dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
-+		goto err_disable_hclk;
-+	}
-+
-+	pm_runtime_set_active(&pdev->dev);
-+	pm_runtime_get_noresume(&pdev->dev);
-+	devm_pm_runtime_enable(&pdev->dev);
- 
- 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
- 	if (ret)
-@@ -1505,9 +1519,11 @@ static int rockchip_sai_probe(struct platform_device *pdev)
- 
- err_runtime_suspend:
- 	if (IS_ENABLED(CONFIG_PM))
--		pm_runtime_put(&pdev->dev);
-+		pm_runtime_put_sync(&pdev->dev);
- 	else
- 		rockchip_sai_runtime_suspend(&pdev->dev);
-+err_disable_hclk:
-+	clk_disable_unprepare(sai->hclk);
- 
- 	return ret;
- }
-
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d08-dd5b1bd68fab
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Thanks!
 
 
+[1] https://lore.kernel.org/r/fed9a5f3-8da5-4755-b75f-5f9ef22b4388@amd.com/
 
