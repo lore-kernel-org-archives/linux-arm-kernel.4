@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F46F606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2E9606A6AC
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:54:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q/7lvE15;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WSL9wXUR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P2C+dE6S;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lRxmQ8NW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,75 +14,76 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=; b=Q/7lvE15MYBpDUmtDON6hlHaNb
-	IdI/65FeiSQNgV5JtEgHzBq4vSguWlymZd91ocvCzY437vR25dyHWu23s4ONURbQuWHb+tKs8pa4u
-	g0h5grkPxu0D9f9EjW5KpqHgiodnbZKbkLynRmphit7MTkD+bWyJJiVxCOOyBfEYXHfFqs0YgBzuN
-	XAUby+hTpBI5DBkeaCVfb875EuuyGaqk72fmzVeR/Kq7WBHn26kQ4/dFD1mIOUTp8FPg4/Wo3nF2e
-	YUl9OlKM/xh0bG1gLW/5bxV9cvRnXbxzNLKy+vsbfmvOy6swa/JizVdMiQi3R4ZnpjSzXIs7nj3CV
-	NU7VyMIg==;
+	bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=; b=P2C+dE6S8kCOGqijNA9SchyEVt
+	10P7xJWg6HclxOkl5tEnRot33VF3QwI3KPtSuKjO84YUda/fHRyyWRnzDPnnkQ+icfJkiKDHNUv2o
+	6Ht7I6r5gJleaz341dsLkuNmnkHZ3d0nOcSfWtvb17ybBxtT++I3IJtMusxsybx8jCVuG9TmUZ4hu
+	zzyDpqO7rECPiuO8TmvMBQ56RKw9FrTjWDBmkXVOCcolVzy+GV8TFwiPlGKJ8jX40KSvB73T0st3k
+	D6wpv7TwxHTrzgxpb0a03Yt9sJ0lVwBp8yxSvNVrper3k3oMkjmNt9BkzifExUEEwAk76NA9qvq/X
+	Z6LyKtaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAGU-000000060ak-1N58;
-	Mon, 30 Nov 2026 22:54:30 +0000
-Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
+	id 1xYAGh-000000060jf-37Rn;
+	Mon, 30 Nov 2026 22:54:43 +0000
+Received: from mail-dy1-x1348.google.com ([2607:f8b0:4864:20::1348])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAGR-000000060Yg-3eS9
+	id 1xYAGa-000000060d2-3hcW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 22:54:29 +0000
-Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso12974021eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:54:26 -0800 (PST)
+	Mon, 30 Nov 2026 22:54:38 +0000
+Received: by mail-dy1-x1348.google.com with SMTP id 5a478bee46e88-341eff9e381so16087871eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079266; x=1796684066; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796079274; x=1796684074; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=;
-        b=WSL9wXURn5xhISlraS373q3/LnBi36+lx7ALiAPhDhMUsiMB0Zn+Xm0mSH6O07jOUG
-         ce1TyPHoDA3cBHWlyR3QBYjzstQzRQe1rSnxDzaR75KrSMEVhX3dJnxTc0zQ3YKGEYb1
-         LShqxuv3jsvKjHZZ3OjW8qbUNtzBcJNbPOs2ufnU4rK0l5NeXu1g+NU0C7YQdO5zRcM5
-         5QDjIrgyoRGfEgKzp1y36bM0CN0ymoIn/9B5L+qCIdOznYFajv8DaF6h8GgGJGGnSIBH
-         jP8gjuAuoeX6eG+uOo0IbRwdiK7jznk2FUZRjv3XK89u2YzBFgeId1SIHdBNMWfJLsiJ
-         HG+g==
+        bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
+        b=lRxmQ8NWf0KKrVDyF1moHHlQ0dwAZD0BiixntRNeXYi4bl7JcJU1//O5b4dciDMyyd
+         OmcSzUOQqvtaVCcFVoSZB7F+dsP8LZP1qucpOVZ1POd4i6ejGZ+2ExDjuSeGtrN+IpLf
+         t0WEfggu/jF/I76FwOFkdV+Jc6EdpVyRRCinmSShlFnRmnbnUfbCsRDp+RXgtmz+Vsu6
+         d1ofHukjtmusVahnnK8PU2LTQvabzGIbrchSqmyShEQTTzPn7/FkAQL045kTT7ahH4AO
+         ktYwYwhXA3N1QXM+QePDHqagC+ahUPi4Ef/QFJ/g4MojN62Q5j5MXWs4AHaowGIjwaH/
+         zV+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079266; x=1796684066;
+        d=1e100.net; s=20260707; t=1796079274; x=1796684074;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=;
-        b=dcKHq6YPPM4OXZFMu9kMvAh5xG4PBIhkDVwIGVQh8/IZ/Hi/8ZBVZ27XxwO7qq2VN5
-         wAqUU7XTSsCLNNVcHxpfHKDVVswUBQVIm/fNokubDYr9tV4UjYXPCNutVsHGNX0N06g5
-         q0r7spMVOp8DQUMOL3QOe+ifbSuxvtpnTWYmjmmQrsrGhnG91Xo2K9f3ECdrWttnaSh9
-         daYMuVBS2iPaMQW7JPjvJDfuAKR1S+FswZhMy7nVBgSFp3e2mCDuphx6mGskGpp8Ueee
-         xITmRaspysYfbOGGfpF5wONhaDiH4s0Y4/1euMzxD/Oo0s9q1qOGkUC0IR+K+Ulltwbe
-         jn8w==
-X-Forwarded-Encrypted: i=1; AL+hErH1eCZtio19jnAtH7S4yZa3gWeWq3ZnZQsDxtRvVy+NpalvN7rFYuSA3ccorMyCTcmBo6rNAjO9InlCHUNRocED@lists.infradead.org
-X-Gm-Message-State: APuU4Z/aXNRPuurwZxYavHVY+lGtwqzjo1yNh6oPPNbmSUk4fK4lLpf7
-	9ltT0S61PiH9HTEWFt8Mpxbcf+1dTaXMv8++ugR847ZSmu2/CBuTZNaWx5SXrWczKMxoU5vyd26
-	LuNAwY5AqFg==
-X-Received: from dyaw26-n1.prod.google.com ([2002:a05:693c:415a:10b0:359:a8c8:38e2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6188:10b0:386:9ba8:2864
- with SMTP id 5a478bee46e88-3869ba82acfmr27930297eec.0.1796079265624; Mon, 30
- Nov 2026 14:54:25 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:09 -0800
-In-Reply-To: <20261130225410.98349-1-irogers@google.com>
+        bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
+        b=Otrd0Y2lfkpakiHe/ISu1OB1tBnZjt0HALx7jsQZurbPt0GLAP9wo306DhUH3ZwjJX
+         8/BRpqcC64PRleX0y1f4JwWIzSq6qASR4P6dFfFDs6PKycYWoYrgtCqa/5g5OoQ3w9Ua
+         nO5mEESagoDIh4bDpo8OFFSViQeIsPT6tYlU3IWz5i3WWidQsG1nvVl/HQaE3umMVXHR
+         hQtWfsmAOL/iS6ASaMks3IWgbuwrUtGTXO5UpCtCp7So3/DT+TxWidCZ6P3tzBndw6RX
+         3zl5rdoox1tFz319ZRT6rQShstDk/0kPGz9WyeKOS7e5c7mglwjNZnUepVEewVrI6NUC
+         I0Xg==
+X-Forwarded-Encrypted: i=1; AL+hErF58qcsGZjxtsHFjqcSttVrzzVhus+No+CpgYZie9VZkhOedX4qaSlHmfzbkYNeE0CktnrWjLERpjoyD6LsMe/+@lists.infradead.org
+X-Gm-Message-State: APuU4Z+9dM+b/Q7zY7Q2dPhqy7d/PoAxdRi3LV4tjp1qV58M6EfIUFVt
+	wYMqI2XQ4y/qPnWffz2wUWMY9sF/t+uEVDXC7InLRzXuPhzw4ysPVwabhHYcrMF/DyemnUxsdCS
+	josOQd/7kEQ==
+X-Received: from dybsl8.prod.google.com ([2002:a05:7301:7308:b0:379:1aaf:7a27])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:65cb:b0:386:b12f:c693
+ with SMTP id 5a478bee46e88-386b12fcaabmr22455176eec.39.1796079273373; Mon, 30
+ Nov 2026 14:54:33 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:17 -0800
+In-Reply-To: <20261130225428.99361-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261130225410.98349-1-irogers@google.com>
+References: <20261130225428.99361-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225410.98349-6-irogers@google.com>
-Subject: [PATCH 5/5] watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Message-ID: <20261130225428.99361-2-irogers@google.com>
+Subject: [PATCH 01/10] phy: allwinner: phy-sun6i-mipi-dphy: Set .owner = THIS_MODULE
 From: Ian Rogers <irogers@google.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Paul Kocialkowski <paul.kocialkowski@bootlin.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_145427_930291_11B3C283 
-X-CRM114-Status: GOOD (  11.15  )
+X-CRM114-CacheID: sfid-20261130_145437_218876_09A5C9E0 
+X-CRM114-Status: GOOD (  10.07  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,34 +103,34 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
-watchdog driver module from being unloaded while /dev/watchdog is open,
-and watchdog_release() calls module_put(wdd->ops->owner). Because
-try_module_get(NULL) succeeds without incrementing any module reference
-count, omitting .owner = THIS_MODULE allows the module to be unloaded
-while the watchdog character device is open.
+phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+the PHY provider module while the PHY is in use, and of_phy_put() calls
+module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
+phy_create() cannot populate ops->owner at runtime, and
+try_module_get(NULL) returns true without incrementing the module
+reference count.
 
-Set .owner = THIS_MODULE in meson_gxbb_wdt_ops, found with Clang's
+Set .owner = THIS_MODULE in sun6i_dphy_ops, found with Clang's
 require_explicit_initialization attribute.
 
-Fixes: 683fa50f0e18 ("watchdog: Add Meson GXBB Watchdog Driver")
+Fixes: bb3b6fcb6849 ("sun6i: dsi: Convert to generic phy handling")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/watchdog/meson_gxbb_wdt.c | 1 +
+ drivers/phy/allwinner/phy-sun6i-mipi-dphy.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/watchdog/meson_gxbb_wdt.c b/drivers/watchdog/meson_gxbb_wdt.c
-index a88fe8cbeef5..7ee8632eba36 100644
---- a/drivers/watchdog/meson_gxbb_wdt.c
-+++ b/drivers/watchdog/meson_gxbb_wdt.c
-@@ -108,6 +108,7 @@ static unsigned int meson_gxbb_wdt_get_timeleft(struct watchdog_device *wdt_dev)
- }
+diff --git a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
+index e5a9aa3f4aac..663b3d4d295b 100644
+--- a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
++++ b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
+@@ -535,6 +535,7 @@ static const struct phy_ops sun6i_dphy_ops = {
+ 	.power_off	= sun6i_dphy_power_off,
+ 	.init		= sun6i_dphy_init,
+ 	.exit		= sun6i_dphy_exit,
++	.owner		= THIS_MODULE,
+ };
  
- static const struct watchdog_ops meson_gxbb_wdt_ops = {
-+	.owner = THIS_MODULE,
- 	.start = meson_gxbb_wdt_start,
- 	.stop = meson_gxbb_wdt_stop,
- 	.ping = meson_gxbb_wdt_ping,
+ static const struct regmap_config sun6i_dphy_regmap_config = {
 -- 
 2.56.1.839.g22a8290db9-goog
 
