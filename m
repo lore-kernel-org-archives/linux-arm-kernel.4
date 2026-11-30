@@ -2,55 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77963606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2622606A325
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 01:31:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sCVKl7Jh;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=EIFWoUrK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tAg6nA38;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=EYeCWH+x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mraA8suGq+EB4qLF/UHgMKoKd6DhWj3gcvHjmFHO/Y8=; b=sCVKl7JhhrAOMw
-	ThLSYq0o157REdzAYs1N31Sp2uVjY1Ljerx9O1IUzKNxq9xpI7fbxGGMepBol4BjlWktwd/7a2CAH
-	e/UkY3Rf8yOw0opurapIKS070WG7JYFScKNHN1T6gYONgHOhgpw7IXzqXtr6FnQ7oZCgGKN7vmwYR
-	Bq5T+mI4V3/MDrTxkmlGyKmu3HrFTb3qBUAqAT6ELZJvEtlcG0wJqZ0VdbYqHoW2ecB8mLjIZ7YDF
-	r+1tLF/mAM5JiYbCpog2WXXlj2J7Gxitju4JJpu880V+yvaW8RTFkp+yw2kz3S31QvQ7uTDt1BOaR
-	lM3hwutHRS4EVPDDsM8g==;
+	List-Owner; bh=c1QwxVnD9nYG6SG2MNZBpdijv6Qv7eqPivai9JWigSU=; b=tAg6nA38Z03cId
+	ggP4sIe6XBYPWM5WZsU5XRah/bH0Bt4p9v8UPDCEooyObIAN1kb8AXuzIgrRCax8sirH9CGl2CivJ
+	HAyaZWInL92a84fqafsWV+cGgxJzJ5zIM5k1QhFz69xE417H90f2qnHS5EVbAm+MxKlASakGahvG1
+	icVf3CWbIm+qyyYpY29fhBq6ib0r+HBl6mDBy7v6bzU8eTzpG+LPdLV51x7HOTpfy2nrBjVbLnjuc
+	laBQfyGqWlPeuoR58MfDMksSgs2RyD7yt00lQ9ZMTDC6M+t4Vrs73s+dSVEFH4G1ZemY6sYps28Lw
+	yroBwqRI83+OTACQ/s8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqEd-00000002q0r-28PU;
+	id 1xXqEd-00000002q0c-1W38;
 	Mon, 30 Nov 2026 01:31:15 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqEM-00000002pqs-0QIZ
+	id 1xXqEB-00000002pka-2mXi
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 01:30:59 +0000
+	Mon, 30 Nov 2026 01:30:55 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 26CB14585E;
-	Mon, 30 Nov 2026 12:30:46 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 389B042A36;
+	Mon, 30 Nov 2026 12:30:40 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796002246;
+	t=1796002240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mraA8suGq+EB4qLF/UHgMKoKd6DhWj3gcvHjmFHO/Y8=;
-	b=EIFWoUrKgGmLwuvDcC+rUdgW0X2DaDavrF8OXMJ2+5RxxIpPIHL9t0CYEiUS9patFoj5A5
-	hbOIPcSaB9PFEIzq1lLuK92WVO/iTYloUHGwSAj13+ibnLC8Hjdfe8xm/7oGmZ0BYz2x3Y
-	nflde3HUOXXjxuHPVlIet7A+1xD6aEYIVCDAust9/tSTKg9vioz2aupx2dPohzf0i+s7Iv
-	ESegwtREYqbLvVfooKximB1pCkpk2Bf5yYbHFhAiWTuXxSbJLOqetvcjDw25vuhjznom6b
-	948deutCAWzpRaDi31IcPVxZUmPtSOY3acD9+rR5ZC0tKW8B/NdVaWqVLTrrXQ==
-X-GPT-Reason: This is a legitimate technical communication. The
-	message is a software patch/commit description regarding a Linux
-	kernel or device tree (dts) update for the Allwinner A733 SoC,
-	which aligns perfectly with the personal mailbox (alastair@d-silva.org)
-	and the sender's identity (alastair@d-silva.org). There are no
-	phishing indicators, no marketing content, and the technical content
-	is specific to embedded systems engineering rather than unsolicited
-	spam.
+	bh=c1QwxVnD9nYG6SG2MNZBpdijv6Qv7eqPivai9JWigSU=;
+	b=EYeCWH+xEAvsE8JprnjtJQ1gbpsfYbMc8AUp/zBHsyv/cTZ87JIucFVRpBT6q2ecw0jmh9
+	cwb0puMxLSWBsM4Y2p49Mu7pbcgyGsgf2HRDGSjZF70scQVjhLapL/FzE2roB4ys+/sov8
+	Vbyl8MbJxZdNb7Sl9eXi9SisgrDGOwXhmDGRISdw96qUV0HvV0SgBVcGEHniBTpAXf8lAI
+	n1TZ7u1jwYeYa8NZTlQ8dLpZ8sj/HwUVhWZIaJ19AuiGw4bPD+vdsvxJS+MYT3xf5sg4j5
+	g/7DSOGJbYkxVPIsW6d7QcyouY4Jo7Wyz35XTpCUHtXqc8xuDu6T9FxJNqoOGw==
+X-GPT-Reason: legitimate; This is a technical software patch notification
+	involving Linux kernel networking drivers (net: stmmac). The content
+	is highly specific and technical, matching the personal/professional
+	context of the recipient's mailbox (alastair@d-silva.org). The
+	sender identity (alastair@d-silva.org) perfectly matches the recipient's
+	domain and the "Signed-off-by" signature, and there are no phishing
+	indicators, urgency, or suspicious URLs.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -75,9 +74,9 @@ Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-stm32@st-md-mailman.stormreply.com,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 6/7] arm64: dts: allwinner: sun60i-a733: Add GMAC0 node
-Date: Mon, 30 Nov 2026 12:30:01 +1100
-Message-ID: <20261130013002.3513695-7-alastair@d-silva.org>
+Subject: [PATCH v2 5/7] net: stmmac: dwmac-sun55i: Enable optional MSI-Lite0 clocks on A733
+Date: Mon, 30 Nov 2026 12:30:00 +1100
+Message-ID: <20261130013002.3513695-6-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130013002.3513695-1-alastair@d-silva.org>
 References: <20261130013002.3513695-1-alastair@d-silva.org>
@@ -85,8 +84,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_173058_294747_8EC3D579 
-X-CRM114-Status: GOOD (  10.96  )
+X-CRM114-CacheID: sfid-20261129_173047_851189_AC3957BC 
+X-CRM114-Status: GOOD (  14.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,85 +105,53 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Boards using the Allwinner A733 SoC need the SoC-level GMAC0 controller,
-MDIO bus, and PH0-PH15 RGMII pinmux nodes to enable wired Ethernet.
-Disable internal bias pulls and use drive-strength = <20> on
-gmac0_rgmii_pins to avoid distorting 125 MHz RGMII signaling.
-
-Include the ahb-msi-lite0 and mbus-msi-lite0 clocks so the shared
-MSI-Lite0 bus fabric stays enabled while GMAC0 is active.
-
-Add gmac0, mdio0, and gmac0_rgmii_pins (disabled by default) to
-sun60i-a733.dtsi.
+Enable the optional ahb-msi-lite0 and mbus-msi-lite0 bus fabric clocks
+when provided in the A733 GMAC210 device tree node so the shared
+MSI-Lite0 fabric remains clocked during clk_disable_unused() without
+marking the gates CLK_IS_CRITICAL in the CCU driver.
 
 Assisted-by: LLM
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index e062b08006da..513f30ef1e09 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -197,6 +197,18 @@ mmc2_pins: mmc2-pins {
- 				bias-pull-up;
- 			};
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
+index e311d5fccfbb..648e2f9a1b0d 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
+@@ -11,6 +11,7 @@
  
-+			/omit-if-no-ref/
-+			gmac0_rgmii_pins: gmac0-rgmii-pins {
-+				pins = "PH0", "PH1", "PH2", "PH3",
-+				       "PH4", "PH5", "PH6", "PH7",
-+				       "PH8", "PH9", "PH10", "PH11",
-+				       "PH12", "PH13", "PH14", "PH15";
-+				function = "gmac0";
-+				allwinner,pinmux = <5>;
-+				drive-strength = <20>;
-+				bias-disable;
-+			};
-+
- 			uart0_pb_pins: uart0-pb-pins {
- 				pins = "PB9", "PB10";
- 				function = "uart0";
-@@ -546,6 +558,38 @@ mmc2: mmc@4022000 {
- 			status = "disabled";
- 		};
+ #include <linux/bitfield.h>
+ #include <linux/bits.h>
++#include <linux/clk.h>
+ #include <linux/mfd/syscon.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+@@ -77,10 +78,23 @@ static const struct regmap_config sun60i_a733_regmap_cfg = {
+ static int sun60i_gmac210_init_resources(struct platform_device *pdev,
+ 					 struct sun55i_gmac *gmac)
+ {
++	static const char * const msi_clks[] = {
++		"ahb-msi-lite0",
++		"mbus-msi-lite0",
++	};
+ 	struct device *dev = &pdev->dev;
+ 	struct reset_control *ahb_reset;
+ 	void __iomem *base;
  
-+		gmac0: ethernet@4500000 {
-+			compatible = "allwinner,sun60i-a733-gmac210",
-+				     "snps,dwmac-5.20";
-+			reg = <0x04500000 0x8000>,
-+			      <0x04508000 0x100>;
-+			interrupts = <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 178 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 173 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH 0>;
-+			interrupt-names = "macirq", "eth_lpi",
-+					  "tx-queue-0", "rx-queue-0";
-+			clocks = <&ccu CLK_BUS_GMAC0>,
-+				 <&ccu CLK_MBUS_GMAC0>,
-+				 <&ccu CLK_GMAC_PTP>,
-+				 <&ccu CLK_AHB_MSI_LITE0>,
-+				 <&ccu CLK_MBUS_MSI_LITE0>;
-+			clock-names = "stmmaceth", "mbus", "ptp_ref",
-+				      "ahb-msi-lite0", "mbus-msi-lite0";
-+			resets = <&ccu RST_BUS_GMAC0_AXI>,
-+				 <&ccu RST_BUS_GMAC0>;
-+			reset-names = "stmmaceth", "ahb";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&gmac0_rgmii_pins>;
-+			status = "disabled";
++	for (unsigned int i = 0; i < ARRAY_SIZE(msi_clks); i++) {
++		struct clk *clk = devm_clk_get_optional_enabled(dev, msi_clks[i]);
 +
-+			mdio0: mdio {
-+				compatible = "snps,dwmac-mdio";
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+			};
-+		};
++		if (IS_ERR(clk))
++			return dev_err_probe(dev, PTR_ERR(clk),
++					     "Failed to enable %s clock\n",
++					     msi_clks[i]);
++	}
 +
- 		r_ccu: clock-controller@7010000 {
- 			compatible = "allwinner,sun60i-a733-r-ccu";
- 			reg = <0x07010000 0x250>;
+ 	/*
+ 	 * Get the configuration region out of reset before changing it.
+ 	 * stmmac core holds the same shared reset but only deasserts it later.
 -- 
 2.53.0
 
