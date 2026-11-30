@@ -2,94 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F707606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 05:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8613606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 05:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QsW20oIr;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=IpU0r52c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BwGYbtqf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR+cjk8e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jB/1U0fWdj0DZ0gZKs1wUQuMfdnKTfbWdwKCxQuzKHM=; b=QsW20oIrOsjoAK
-	MCgytsKiUUJc7BDgNXh8uKykLYnpD4Xi+DrvulFRvvtd515IWzLH/zLf3npAsccy03Cutb5BGxdsp
-	oLR7HsVZHzwC7fqZg8quisejwxqHyNtMXtzLd+uUU4irmtdPRZ/NtnOwpITDZCcv7NaEG7w4/7PDh
-	serJRzLN2nHHO65ZeYGn7lkHzcaHbaNgeC0p5dDClrR5KlO5xQZkKLBjZ1IdH0aL2T/Ggi+2hcdz3
-	LtLUWT1dwdg+9BoVuGbclKqkIikqtaP2QlwN+/UnQgm1GANczm5BnG5mdUDb31FL1JY/sB6Rosxqn
-	Mqt/Cz6JrNgSkIW50khg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=; b=BwGYbtqfJ7fBsDhNwsXY087VTq
+	i9c8F0ES+s9BsjEwD79xBl4Qwn3t+0Gq0+YQKtUpDZoRBdF9ZmuuvWI3FZID2UNUlI5NWIIDv9AZC
+	OfHTiV1pMKOk29ziiCUbOferRGcxWGB7GjS/nhAhRVLazarjDeZVqgyIBWcX9gsQxLO8Yvdy8VWMj
+	PF2nN8aJknzV/TJkvFVHCI47w54Dl1r1u21IJLL/P/3Q5iyl17AuRtvdJ5E0mrGQAUykADO8/Zfeg
+	sw3SDEmeiJeC995nx4F2sIRZzb0CcJmHjbLtmfTKeae33x96cbtxfbRZH95fgG/ABTgon1LVy/lUV
+	xvOYWG/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu3g-00000003JJy-1f9d;
-	Mon, 30 Nov 2026 05:36:12 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXuEa-00000003KnO-0X1w;
+	Mon, 30 Nov 2026 05:47:28 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXu3C-00000003J0x-2tZD;
-	Mon, 30 Nov 2026 05:35:44 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 874584B6B7;
-	Mon, 30 Nov 2026 16:35:33 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016933;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jB/1U0fWdj0DZ0gZKs1wUQuMfdnKTfbWdwKCxQuzKHM=;
-	b=IpU0r52cGE6RMITAXpqF0D28+Dmv96GISnmmPDt5+iMfsjt46VNDBr/Of3lj5UgaCN924g
-	5EhIxG/UUg3HWIMQ8QkAZaILR0lvgSLyrb9wQJ1WmXPksAbix9bJ73fbumny4dqUSvQffZ
-	blopZWcKFhQ37Zo3CObtTdR8XoPQDorWLsPnXBqHsqxVL0NKkZMN5UvrrDLc4tQV1moKBO
-	aOH47mLmdTwtvveyxNxbPSZ/3+tUF+SAh6Edy/Sx/HjRntX4VkGl620nSP5UrHziPzEbbG
-	QlKXkyEsyWUmhWNhIUQBj747GnlslCgB/KuxBuz2su5FPsi8xeTsj59DbrEfaA==
-X-GPT-Reason: The email is classified as personal/technical correspondence
-	and is definitely not spam. The sender domain (alastair@d-silva.org)
-	perfectly matches the recipient mailbox (alastair@d-silva.org),
-	and the content is a technical kernel patch for the Linux "xhci" driver.
-	The subject line and body are highly specific to software engineering
-	(mentioning "W1C port change quirk" and "Allwinner A733"), and
-	there are no marketing indicators, suspicious links, or urgency
-	tactics.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
+	id 1xXuEX-00000003Kmd-2P7S
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 05:47:27 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so9072045f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 21:47:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796017643; x=1796622443; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+        b=LR+cjk8eZZJbcO1tbm4dahorsvapGsvOM0m7Gn4VjB0t+kvapIl8Alb+KSewxADfwY
+         EuW2vZW7OdYQKNRcYUce9+XE5kFwp5ph2bD7SByM9xGzNjiDDFTf1sFiyyyod/yMVEmg
+         wZmy/jZ75aQn2Py+aqaISMJf4aC2MjmJtX1NobAmzTo0d2DAtXqldbkI3DyKj1IFlDWo
+         +0rA142NW1TpmKfHsEN7EnDzobOIS8EdcM+h8P5Qq4tqI5CRHZtaBcc++B5U66SkmkUz
+         OCkzQrHB6jcCGNggu3KDNUV53KRHJh5Lv/dmkI8e9/arblSQmqR97IiXO8XU/E3WIAVM
+         6f9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796017643; x=1796622443;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lPANJcM20owYPhBYAEH9WhnOILcwUO/wA62klKgKzYs=;
+        b=Ang8eSykmivfmmZFtWJNyWlgeXMCOd2W9A1sVkJMbFeGQhP+RAK739iNAbZ2xycV9e
+         /+BeAFhcnhAH/7GCr4Zrf4KMzAFZjX4ppovrpgt50B6B/0Wkg85GjnFi/lodN4OMfFFE
+         QYCXxEffxbij/SXtd0b6FXY5Szdf1a643kdqz1WB6uyZSQ4khyuSjULeuWnqajIphXEn
+         ieK/5GP0LejXUJPt/06B63BHr1zdWU7OES67goKJzJ2b55g81cEW4YwzJsAkGShRC/Ef
+         hXxYkPmuZeW6EIR3/aXCQsH2ckEvRXDhhRAU5aTqyGisfeLrQBlWEeqamf2ML/7YlNUI
+         nECA==
+X-Forwarded-Encrypted: i=1; AL+hErGnw+xedvhrkBKS48ByqjwtLM4OY1CVK4dBg3/DUbnpiqDg4eBhSha5oudvgzTm4ce0x9kGrA48HqtoGxMhbovE@lists.infradead.org
+X-Gm-Message-State: APuU4Z8CUBgqmcwz6GhUOdq4sv1+pbR9dsf2q5tD3FDtIB/ZACipVNwe
+	Gyb0a4O1bFaj0AYpRRo8GzQPd1Dx+26H4Xg95VCYeckzojNJuEtkmxhE
+X-Gm-Gg: AZFdTZc9SldOn8JrTml+FNJjWx59NnFpMWAN858ydKjpC56qJ7kNEDAi1mYVwE0Zw0x
+	ENf8r3TjcL0W4YViDJhCMXrKqa3pY4JnO9Wt6JnS7oeQoAMdQdPDZYIRUgrCcuCO7jAi8so3nhI
+	kgw/i1VI76bwfquzDot/+amay6ShkQgXCaRqR4WOiZxXNyl/lQBPfwxV0rBmRABIRoUDdUTsZFB
+	fBcelcichxeyvnMDGe/WMOKpGE4eR3dLYsZbIiwj8/4pEAvdlEaInnQBR245TN4DnldqIfGqigH
+	CXbaMxrL3xRhfrlM3VgHByYVhKB5RrAe6YQLT2my68suOQOnZHW2XdL5ZcMbXuBI7/2cbppWp80
+	OZeJf2d4GeIDGH9kzqbhvNcXIOCgv2GJLHrowA+6KdXSZUKRNGi7j4h17kz+3u0NxUo1zI00KVN
+	OWXDqzTdj1biRigLvBjfiT7ucB7LaDJ7lfDV8H71P6OR/HZedys4XJ1F3T8iPnYpKtslkSPcJHc
+	bWuXjK6UjNoHmpKJmLuOUoGqVtCa0E5i0nDGuZ4avE4PujOOymjI+y1mNzMj75gSpHkDfSCbsFL
+	CQfUd93UP/wbVgCgcbXUhsVjm98Jc7deWVZgOXHBUFFPNLkcKUaP2MjV72zNRc/hp/7IIsS2gfN
+	H3NaikoasrBKzmUSDjqKFfkk8a5IKWjFBBggWrDmAFTvEpGe3NuRHHSBRVIU8RHq/eMk=
+X-Received: by 2002:a05:6000:299c:20b0:4a7:9630:7b4c with SMTP id ffacd0b85a97d-4abb9459073mr45637905f8f.47.1796017642876;
+        Sun, 29 Nov 2026 21:47:22 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm71376677f8f.14.2026.11.29.21.47.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 21:47:21 -0800 (PST)
+Date: Mon, 30 Nov 2026 08:47:17 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev, Damon Ding <damon.ding@rock-chips.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Jingoo Han <jingoohan1@gmail.com>, Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 09/14] usb: host: xhci: Add W1C port change quirk for Allwinner A733
-Date: Mon, 30 Nov 2026 16:34:04 +1100
-Message-ID: <20261130053428.253765-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	linux-samsung-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific
+ HPD detection scheme
+Message-ID: <20261127191930.YPrJQfCE-lkp@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125112141.1434903-13-damon.ding@rock-chips.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_213542_909810_613C1CB0 
-X-CRM114-Status: GOOD (  17.78  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_214725_653639_31560770 
+X-CRM114-Status: GOOD (  10.41  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,166 +126,90 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allwinner A733 xHCI PORTSC change bits do not clear on write-1-to-clear
-when a SuperSpeed device is active. Track cleared bits per port and
-sync connection state when reading PORTSC. Use warm port reset on
-SuperSpeed port reset.
+Hi Damon,
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- drivers/usb/host/xhci-hub.c  | 53 +++++++++++++++++++++++++++++++++++-
- drivers/usb/host/xhci-plat.c |  3 ++
- drivers/usb/host/xhci.h      |  2 ++
- 3 files changed, 57 insertions(+), 1 deletion(-)
+kernel test robot noticed the following build warnings:
 
-diff --git a/drivers/usb/host/xhci-hub.c b/drivers/usb/host/xhci-hub.c
-index 55430b673f1e..566cebbd0998 100644
---- a/drivers/usb/host/xhci-hub.c
-+++ b/drivers/usb/host/xhci-hub.c
-@@ -623,6 +623,9 @@ static void xhci_clear_port_change_bit(struct xhci_hcd *xhci, u16 wValue, struct
- 	xhci_portsc_writel(port, portsc | status);
- 	portsc = xhci_portsc_readl(port);
- 
-+	if (xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK)
-+		port->cleared_change_bits |= (portsc & status);
-+
- 	xhci_dbg(xhci, "clear port%d %s change, portsc: 0x%x\n",
- 		 port->hcd_portnum + 1, port_change_bit, portsc);
- }
-@@ -1122,6 +1125,33 @@ static void xhci_get_usb2_port_status(struct xhci_port *port, u32 *status,
- 	}
- }
- 
-+static u32 xhci_w1c_filter_portsc(struct xhci_hcd *xhci, struct xhci_port *port,
-+				  u32 portsc)
-+{
-+	u32 pls;
-+
-+	if (!(xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK))
-+		return portsc;
-+
-+	/*
-+	 * Stuck W1C bits prevent new Port Status Change Events after initial
-+	 * attach, so keep port->connected and port->link_inactive synced here.
-+	 */
-+	pls = portsc & PORT_PLS_MASK;
-+	if (!(portsc & PORT_RESET)) {
-+		port->link_inactive = (pls == XDEV_INACTIVE);
-+		port->connected = !!(portsc & PORT_CONNECT);
-+	}
-+
-+	if (!(portsc & PORT_CONNECT) || pls == XDEV_RXDETECT ||
-+	    pls == XDEV_DISABLED || pls == XDEV_INACTIVE) {
-+		port->cleared_change_bits = 0;
-+		return portsc;
-+	}
-+
-+	return portsc & ~port->cleared_change_bits;
-+}
-+
- /*
-  * Converts a raw xHCI port status into the format that external USB 2.0 or USB
-  * 3.0 hubs use.
-@@ -1138,12 +1168,15 @@ static u32 xhci_get_port_status(struct usb_hcd *hcd, struct xhci_bus_state *bus_
- 	__acquires(&xhci->lock)
- {
- 	u32 status = 0;
-+	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
- 	struct xhci_hub *rhub;
- 	struct xhci_port *port;
- 
- 	rhub = xhci_get_rhub(hcd);
- 	port = rhub->ports[portnum];
- 
-+	portsc = xhci_w1c_filter_portsc(xhci, port, portsc);
-+
- 	/* common wPortChange bits */
- 	if (portsc & PORT_CSC)
- 		status |= USB_PORT_STAT_C_CONNECTION << 16;
-@@ -1472,7 +1505,21 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
- 			xhci_set_port_power(xhci, port, true, &flags);
- 			break;
- 		case USB_PORT_FEAT_RESET:
--			portsc |= PORT_RESET;
-+			if (xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK) {
-+				port->cleared_change_bits &= ~PORT_RC;
-+				/*
-+				 * A733 SuperSpeed ports fail to re-enumerate
-+				 * after a hot reset; issue a warm reset.
-+				 */
-+				if (hcd->speed >= HCD_USB3) {
-+					port->cleared_change_bits &= ~PORT_WRC;
-+					portsc |= PORT_WR;
-+				} else {
-+					portsc |= PORT_RESET;
-+				}
-+			} else {
-+				portsc |= PORT_RESET;
-+			}
- 			xhci_portsc_writel(port, portsc);
- 
- 			portsc = xhci_portsc_readl(port);
-@@ -1487,6 +1534,8 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
- 				 hcd->self.busnum, portnum + 1, portsc);
- 			break;
- 		case USB_PORT_FEAT_BH_PORT_RESET:
-+			if (xhci->quirks & XHCI_W1C_PORT_CHANGE_QUIRK)
-+				port->cleared_change_bits &= ~PORT_WRC;
- 			portsc |= PORT_WR;
- 			xhci_portsc_writel(port, portsc);
- 			portsc = xhci_portsc_readl(port);
-@@ -1667,6 +1716,8 @@ int xhci_hub_status_data(struct usb_hcd *hcd, char *buf)
- 		}
- 		trace_xhci_hub_status_data(ports[i], temp);
- 
-+		temp = xhci_w1c_filter_portsc(xhci, ports[i], temp);
-+
- 		if ((temp & mask) != 0 ||
- 			(bus_state->port_c_suspend & 1 << i) ||
- 			(ports[i]->resume_timestamp && time_after_eq(
-diff --git a/drivers/usb/host/xhci-plat.c b/drivers/usb/host/xhci-plat.c
-index 6fd595f81a30..a3307135b3ac 100644
---- a/drivers/usb/host/xhci-plat.c
-+++ b/drivers/usb/host/xhci-plat.c
-@@ -277,6 +277,9 @@ int xhci_plat_probe(struct platform_device *pdev, struct device *sysdev, const s
- 		if (device_property_read_bool(tmpdev, "xhci-skip-phy-init-quirk"))
- 			xhci->quirks |= XHCI_SKIP_PHY_INIT;
- 
-+		if (device_property_read_bool(tmpdev, "xhci-w1c-port-change-quirk"))
-+			xhci->quirks |= XHCI_W1C_PORT_CHANGE_QUIRK;
-+
- 		device_property_read_u32(tmpdev, "imod-interval-ns",
- 					 &xhci->imod_interval);
- 		device_property_read_u16(tmpdev, "num-hc-interrupters",
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 86a615c6fd2b..70135907e4c0 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1491,6 +1491,7 @@ struct xhci_port {
- 	int			slot_id;
- 	struct completion	rexit_done;
- 	struct completion	u3exit_done;
-+	u32			cleared_change_bits;
- };
- 
- struct xhci_hub {
-@@ -1652,6 +1653,7 @@ struct xhci_hcd {
- #define XHCI_CDNS_SCTX_QUIRK	BIT_ULL(48)
- #define XHCI_ETRON_HOST	BIT_ULL(49)
- #define XHCI_LIMIT_ENDPOINT_INTERVAL_9 BIT_ULL(50)
-+#define XHCI_W1C_PORT_CHANGE_QUIRK	BIT_ULL(51)
- 
- 	unsigned int		num_active_eps;
- 	unsigned int		limit_active_eps;
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Damon-Ding/drm-bridge-Select-VIDEOMODE_HELPERS-for-DRM_OF_DISPLAY_MODE_BRIDGE/20261125-192122
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/20261125112141.1434903-13-damon.ding%40rock-chips.com
+patch subject: [PATCH v7 12/20] drm/bridge: analogix_dp: Use platform-specific HPD detection scheme
+config: riscv-randconfig-2200-20261127 (https://download.01.org/0day-ci/archive/20261127/20261127191930.YPrJQfCE-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 13.5.0
+smatch: v0.5.0-9187-g5189e3fb
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261127191930.YPrJQfCE-lkp@intel.com/
+
+smatch warnings:
+drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c:163 analogix_dp_reset() error: we previously assumed 'dp->plat_data' could be null (see line 136)
+
+vim +163 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
+
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  129  void analogix_dp_reset(struct analogix_dp_device *dp)
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  130  {
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  131  	u32 reg;
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  132  
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  133  	analogix_dp_stop_video(dp);
+3424e3a4f844c0a drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Yakir Yang     2016-03-29  134  	analogix_dp_enable_video_mute(dp, 0);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  135  
+709445fb6fc57aa drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-06-01 @136  	if (dp->plat_data && analogix_dp_is_rockchip(dp->plat_data->dev_type))
+                                                                                                            ^^^^^^^^^^^^^
+Can this really be NULL?
+
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  137  		reg = RK_VID_CAP_FUNC_EN_N | RK_VID_FIFO_FUNC_EN_N |
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  138  			SW_FUNC_EN_N;
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  139  	else
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  140  		reg = MASTER_VID_FUNC_EN_N | SLAVE_VID_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  141  			AUD_FIFO_FUNC_EN_N | AUD_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  142  			HDCP_FUNC_EN_N | SW_FUNC_EN_N;
+4805b7ce5031381 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c zain wang      2018-04-23  143  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  144  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_1);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  145  
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  146  	reg = SSC_FUNC_EN_N | AUX_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  147  		SERDES_FIFO_FUNC_EN_N |
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  148  		LS_CLK_DOMAIN_FUNC_EN_N;
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  149  	writel(reg, dp->reg_base + ANALOGIX_DP_FUNC_EN_2);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  150  
+a2c81bc12c81189 drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-07-18  151  	usleep_range(20, 30);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  152  
+bf63a72ea005d5e drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-08-28  153  	analogix_dp_lane_mapping(dp);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  154  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  155  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_1);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  156  	writel(0x40, dp->reg_base + ANALOGIX_DP_SYS_CTL_2);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  157  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  158  	writel(0x0, dp->reg_base + ANALOGIX_DP_SYS_CTL_4);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  159  
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  160  	writel(0x0, dp->reg_base + ANALOGIX_DP_PKT_SEND_CTL);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  161  	writel(0x0, dp->reg_base + ANALOGIX_DP_HDCP_CTL);
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  162  
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25 @163  	if (analogix_dp_is_rockchip(dp->plat_data->dev_type)) {
+                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+Because if so we are screwed.
+
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  164  		writel(0x80, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  165  		writel(0xbb, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  166  	} else {
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  167  		writel(0x5e, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_L);
+092f899420c9e8c drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Heiko Stuebner 2016-02-15  168  		writel(0x1a, dp->reg_base + ANALOGIX_DP_HPD_DEGLITCH_H);
+b02deccc10792c1 drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c Damon Ding     2026-11-25  169  	}
+e9474be4eb6918c drivers/video/exynos/exynos_dp_reg.c              Jingoo Han     2012-02-03  170  
+
 -- 
-2.53.0
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
 
