@@ -2,72 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6FB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 21:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E3D606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 21:19:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lCwfGqG4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WVwZD+nQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LaEWLfwf;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=QOuTrTpn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jm1tv6PoSdmn9yQ70InV8birvVhBjDEsq45D6VeEOQw=; b=lCwfGqG4+vjkbV
-	6noivQzGupiZ+ffcM9aW/bzaXIwMJIXgoRPhF5Kfv6uXntjSHEf6FNEI5JRZLaAdAY1TYeIzRwG87
-	7JFjKN4fNefhXkdpj1OLbbQ4jLELaGQmzcSXktKc3O6aQz+xXTabxwCbT8z0iRy9w7bgu1bPY0hLk
-	TvyNUBcqYEr49hCAmgBMt+b+K7syIY0rjrmIZXrtMhEyWxYNCC8ijs8VMpJP/VS5HmMw3N+ydMHHU
-	5Wdv1PGW9fjmhoFAlJ6+LSFLoqiVl1Qlvb0bi8x9qPhNQqicneL14AlNzFf9ZCm0o72cO8m3n/SoU
-	IhC4xiRI+WJGsy1rMWVw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=3V5N9MY//Ghc+ZP1Ii6CKzxfqMjVjbYHULXMsLy3/xg=; b=LaEWLfwfnWpMlyt/2Ot1vd1ou0
+	j9SZ5MWCS1rEFb/Hju0r2Q3QKYT15b3loeZsrHDiz0PdUtzrcazz+ZdZAN6uelxdF3M58xR7ort8E
+	joTHrn+sU8o1+nxRco1Yx8MGPSYqnWaQnu+Rp+kTTvfEXzGSd8bBYvR3rjGZrZRc1mEeG7XDNDTmy
+	Swoz0YCvJIfxnPW+8D8AOa0gbSVLUtrpJa+HfOdbynNxitG1mjlE7NvPIa6O07jDuDFbGmP3oUCS0
+	WyuMEeO6A2hhWsMtuAuHAB3u1BHCyn+p4xmZ+yBiUxSkkihWziK38Qpdqb3DrttZEpf/e8byLesqf
+	cY15NRZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY8k8-00000005qvh-2V7S;
-	Mon, 30 Nov 2026 21:17:00 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY8lw-00000005r68-3evc;
+	Mon, 30 Nov 2026 21:18:52 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY8k7-00000005qvQ-43QZ
+	id 1xY8lu-00000005r5g-3WP5
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 21:17:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 123A861438
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 21:16:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8901F0089B
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 21:16:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796073418;
-	bh=jm1tv6PoSdmn9yQ70InV8birvVhBjDEsq45D6VeEOQw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WVwZD+nQ+68KZmY6RhDk4bEQZLUJAFk8Jh4h3T54rxhz69rIDpQeYh9o2F/f+mhZL
-	 oqr6eeHraY2eOxwB281IS6RGeSpFU7a8unDtFDVprofTNnwD0Sg/6k7eNGjqBjtXpG
-	 7CF02DhQ1PKtAAmzk6X/YZne4TMZvItGuJGoyV9KqIP0vifruJw2XyPD1R1HkA2zNz
-	 C3WH4AtGuzicjnz++Zx1DZh7LAZi2DwLr2yT0o39ljV0ewKeDWiVSvcWMdklNFKrVD
-	 do49vIMvk6iwNzZxuzndFY//5UtbC6LydIqDb4C8E6jGApb+LXZngRG0rUTQAXEE1A
-	 VBXll11SALA0w==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so10718707e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 13:16:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHjRpAcVe1OtgyQZQpGhES2M5freIXvhYd3m4OxvrKwHmfQfZ930xaV75oOhfMFYvcvBRv7PePx752r3wl+Y3aZ@lists.infradead.org
-X-Gm-Message-State: APuU4Z8T77GyJuUDZtIRdoBnqDmXEOM87EdfwEtMdnlvFLdvgiY3/eXR
-	HoD8QFeSc4tCGE3bsAT1NkXf+pW6v7NR727AAgl3p3Gyt66EXFGwoiTWoWFCd3X9wOYvNpEjkXS
-	74rId0HJ1j5fRpg1++pCOXmvUhw0QGuo=
-X-Received: by 2002:a05:6512:85c7:20b0:5c0:ca1:46c3 with SMTP id
- 2adb3069b0e04-5c1bc7d205cmr6451851e87.22.1796073417527; Mon, 30 Nov 2026
- 13:16:57 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261119211739.566874-1-jonas@kwiboo.se>
-In-Reply-To: <20261119211739.566874-1-jonas@kwiboo.se>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:16:41 +0100
-X-Gmail-Original-Message-ID: <CAD++jLngMkvCib80nc6VUdNFp6b44TAQNaAg_9aOWjChCNSNOQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p5wwqOfqXXuebJd1DJbFA7v2iTksMozbfr0WFxRJyjLTy8nRae7wGYhNI
-Message-ID: <CAD++jLngMkvCib80nc6VUdNFp6b44TAQNaAg_9aOWjChCNSNOQ@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: rockchip: Fix RK3506 pinctrl support
-To: Jonas Karlman <jonas@kwiboo.se>
-Cc: Heiko Stuebner <heiko@sntech.de>, Ye Zhang <ye.zhang@rock-chips.com>, 
-	linux-rockchip@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
+	Mon, 30 Nov 2026 21:18:52 +0000
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id A61F54015C;
+	Tue,  1 Dec 2026 08:18:44 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796073524;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=3V5N9MY//Ghc+ZP1Ii6CKzxfqMjVjbYHULXMsLy3/xg=;
+	b=QOuTrTpnqjkl3bAZnQGBfF+UiyCAx/6v95W/YoFyi3CsH9g8GfkEgcrBi2JXHq8vqg5r6a
+	elHNsWEa2af2R3SIcBzvI9TGW++F1sgiqeMAtz4pT29vCIlQTkIfvi1YuW4MCb+557U+H8
+	vRQkB43MdxW7R1Q7DNv4fiTvkK3VURiZRGUXuSZn4BWiHFqoU5bO1vQoHqhagm+Z7KZavq
+	FhjfPBr8rVEqhCLNNro6dsxdiHDCbxJPH4JC586Ivhuk4OYq9eomhbOay2nf+Xbs2TfDqp
+	k9YxMGxZ10yq5MFXdsaCsSx1gAxAaBqEzUEgOMop+rquKN7BkQkqlc4D270aBw==
+Message-ID: <dc39a5fb6768ad667c79f004f3ff505ee12fa760.camel@d-silva.org>
+Subject: Re: [RFC PATCH 00/13] drm/sun4i: Add Allwinner A733 DE3.5 and
+ DW-HDMI 2.0 support
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Jernej =?UTF-8?Q?=C5=A0krabec?= <jernej.skrabec@gmail.com>, Chen-Yu Tsai
+	 <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, Maxime Ripard
+	 <mripard@kernel.org>, Daniel Golle <daniel@makrotopia.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Maarten Lankhorst	 <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,  Neil Armstrong
+ <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Robert
+ Foss <rfoss@kernel.org>,  Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, 	dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 08:18:44 +1100
+In-Reply-To: <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
+References: <20261130020758.3593663-1-alastair@d-silva.org>
+	 <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_131851_032050_249EEDB5 
+X-CRM114-Status: GOOD (  22.27  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,57 +107,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 19, 2026 at 10:17=E2=80=AFPM Jonas Karlman <jonas@kwiboo.se> wr=
-ote:
 
-> The pinctrl driver added in commit dbd2317d7b9f ("pinctrl: rockchip:
-> Add rk3506 pinctrl support") depends on a rockchip,ioc1 property not
-> documented in dt-bindings to work, i.e. it expects the pinctrl node to
-> look something like following:
->
->   pinctrl {
->         rockchip,pmu =3D <&gpio0_ioc>;
->         rockchip,ioc1 =3D <&gpio1_ioc>;
->         rockchip,grf =3D <&gpio234_ioc>;
->
->         gpio0 { };
->         gpio1 { };
->         gpio2 { };
->   };
->
-> With the commit 63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl
-> support") the driver gained support for using GPIO bank referenced IO
-> control register blocks using the rockchip,grf phandle of the bank node.
->
-> Change the driver to work with dt-bindings documented nodes and
-> properties, i.e. something like:
->
->   pinctrl {
->         rockchip,grf =3D <&gpio234_ioc>;
->
->         gpio0 {
->                 rockchip,grf =3D <&gpio0_ioc>;
->         };
->         gpio1 {
->                 rockchip,grf =3D <&gpio1_ioc>;
->         };
->         gpio2 { };
->   };
->
-> Fixes: dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
-> Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+On Mon, 2026-11-30 at 16:13 +0100, Jernej =C5=A0krabec wrote:
+> Dne ponedeljek, 30. november 2026 ob 03:07:45 Srednjeevropski standardni =
+=C4=8Das je Alastair D'Silva
+> napisal(a):
+> > This RFC series adds Allwinner A733 (sun60i-a733) HDMI display support:
+> > - DE3.5 RCQ DMA commit helper, planes, and mixer support
+> > - TCON TOP1 and TCON TV0 support with runtime PM
+> > - DW-HDMI 2.0 and TOP PHY support with system-control RESCAL calibratio=
+n
+> > - Device tree bindings, SoC pipeline, and board HDMI enablement for
+> > =C2=A0 Xunlong OrangePi 4 Pro, Radxa Cubie A7A, and Radxa Cubie A7Z
+> >=20
+> > I am posting this early as an RFC because Daniel Golle expressed
+> > interest in collaborating on A733 display support, and we want to do
+> > that work in the open. There is no rush for maintainer review while the
+> > existing A733 patch queue clears.
+>=20
+> Stop. Just stop for a moment. This is getting ridiculous, with all the
+> patches you sent in a few days. Some of them v2, with possibly no human
+> reviewer saying any word. This is a good way to become ignored.
+>=20
+> sun4i-drm driver for DE2 and onwards needs architecture fix in order to
+> clear up technical debt accumulated over the years, when we didn't know
+> better.
+>=20
+> Throwing AI task to add support for newer hardware only adds technical
+> debt. It just adds new code while keeping original as-is as much as
+> possible. Such approach just makes spaghetti code which is getting worse
+> and worse.
+>=20
+> I actually have patches prepared, but of course, wide testing needs a lot
+> of time. Every detail have to be checked, on DE2, DE3 and DE33 devices.
+> It's comming close to the end. And of course, it will be splitted into 4
+> series. Main fix is to program registers at the right time, avoiding all
+> glitches which can be triggered in some cases. With that in, you'll see
+> that RCQ support becomes just opmitization, not a requirement.
+>=20
+> When this series become relevant, e.g. when all prerequisite patches are
+> actually merged, my arch fix will be long posted. At that time, you will =
+have to
+> do just minor adjustments and new compatibles.
+>=20
+> Jernej
 
-Patch applied for fixes!
+Ack, my apologies. I only posted (as RFC) because others expressed an inter=
+est
+in it, and I wanted to keep development on-list.
 
-Thanks Jonas.
+I'm happy to help with the testing, I have the boards with the following
+SoCs on hand:
 
-Yours,
-Linus Walleij
+Allwinner H3/DE2.0
+Allwinner H618/DE2.0
+Allwinner H5/DE3.3
+Allwinner A733/DE3.5
+
+Cheers,
+
+--=20
+Alastair D'Silva
+>=20
 
