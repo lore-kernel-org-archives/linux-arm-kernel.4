@@ -2,108 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1A6606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157C5606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MjlVwyM0;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f7u5I/WI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jDz9vnef;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=y1R6kgBC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=P8Uch3UUKZNP2ZR03JoAzxNXQmMXACKE0caY7c1XRoU=; b=MjlVwyM0SEHek3
-	Kd1fAurVGN1k3hEnmNR0FKj0wMpU9A+GZOdgYD1wDYlWcTNTLnRY4yzH57VPLPRuJ6ezoCyuSZBns
-	pzaXZWTT/tnGLYzMRWshBQLCZ58sQRqyGWLV2/CqrJ/R67rcDYO5ofoRY7Ny2YAn4gupgS/oQJRXn
-	H46ssR5aP4PBxDGf8X+5QniZoMojP/JogGRd/OQJrKChsCr7f05zB8nOhtthRf9P/MbsjAaEYlr+X
-	CAS0xRkjZt8PVHfinCEAIEBgBfl+qnP4C0V5buqPu+jolfhpuGcfTynRH71dXmkRuJ0oZmrdBfYhp
-	ba3fhuQnZnmP3I86Uckg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=MX55zSBzY5gSohOG5XtPcV/kUI+89i/78ZCRDmahSOE=; b=jDz9vnefe/9Wb6T+LpGysQahwI
+	9DKDlG3pDOTx+Z4VYPA2mFr/jImyDwsDm/DABh03qRClZXx9pcOLu13ulSH6HAujtSCUzmpLkMkLQ
+	++5r5LSv+e2h/da/GFt/sS5kQPIKNJsx5KRphZoolyAGnhLktv//N15P7IH/LtDXgF9oOve97NHRo
+	5/D43v2ttFVFXYUyAYMxucx8/Gt+qF8S/PKlOeqg8pcmGIYa6uGJ+ExXVOUGd3fv2OoFiqgs7AUQE
+	bhp1D2kXSTmaSOo9biGrNerQqDRFIPmVITGqZztn2ieZOYCPhik6L5zAIzoVAwa28ZjcIKsutGVVv
+	sWrtn4eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqiU-00000002sbz-04ic;
-	Mon, 30 Nov 2026 02:02:06 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xXqjU-00000002skw-1TFe;
+	Mon, 30 Nov 2026 02:03:08 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqiR-00000002sbC-1slh
+	id 1xXqjR-00000002sk8-0XqS
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:02:04 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so3126034a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:02:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796004122; x=1796608922; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P8Uch3UUKZNP2ZR03JoAzxNXQmMXACKE0caY7c1XRoU=;
-        b=f7u5I/WIgmpbjKDz93LQ1wAW5O8Djsu8W0kC4DvCQYG4jDBBLjFvcjsJ+loHaJlEhD
-         eHA0ZGqmenCMM7w5dr4VKtwg3lD2lofw8ffp5GtO/5mk2iYl6nWe97dpJ4jVsGmq8MDh
-         fEezj3ZUVTu4zY1cYlANYC7uukHKFxqnc+2QPbUqlR3456ZK1AahdQMwf1DS1xVgSG10
-         BtiD48IloBsm5aamB34/fugSe14fCPZW1zyyFxzj/bKKQmxXDjzLtrzRbwCuPOz3IJBu
-         CEJe+opgSmUKhxD5cph5l+e0m3/JZNWGTRC0THOAQ/VsgY9izn1l+uOcXSkJqhlVD2k8
-         csEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796004122; x=1796608922;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P8Uch3UUKZNP2ZR03JoAzxNXQmMXACKE0caY7c1XRoU=;
-        b=Cg9xehFhLnSWO1ZeW+ysVaSY46z8zb3on1/s/J3wHbe3MmXQCsJtlJhY6jkj7VWBlI
-         KLt1p492jdIx7uacNExTUleppG7YcL+DJzLVJAnvB2EDXfh2Gs7JE1b+gI9oqs14sQ16
-         dE1UjZeLjww0F4tjczkdMvYqttGqYFNML6imkpXzRY2bavBvUqBv5aUJFjwEbI+73k+c
-         rKajTuHiU5CquI67Fxkc/jhJWJdiN6EXvmvKafvu4DhVyMGKOVxaQi5IFNz9CoZd9yh9
-         Zx/4mZk4toOZGnOErAjAxTxDOhY/3sRZ921zmMbyMErcwnZD7xQ93y9Tr3/xK0J+cCsg
-         /PLA==
-X-Forwarded-Encrypted: i=1; AL+hErE1uGQb1IpYTgaxcOGeZwDS0qsjD7hc3wQ/0KUZhZIbUKTZEWWHUSvLjeMHAHjBnocwJAVwA/2qA/KytjIvmH9i@lists.infradead.org
-X-Gm-Message-State: APuU4Z8WnO2mgdwchBjgsCJMq8OjAuvdnplwdbE6rFB3AOQ5j5Er1dHn
-	tXnRQH3aJAurx4gUlqEhkmSqsAZ7IyoBB6h1VMymdv+llH8u/R6QY7Kc
-X-Gm-Gg: AZFdTZc9EA/N2+HKJslpBAMEjI1a5hhBFjd/gi2CY+XUHVJ7nrD8PKER+DhLH3waZoP
-	U1eoDrtcg6H+UYDSoV3nKSeJ8MYqKQRkIPkvHtbpLLPXpWKr2/ZVjKglHJVW7ZHDLfdu4a2zQxT
-	ZiWE6/VRO92yTlaKhOjp1tLuf5P5/6PTmjvdU7Y0BFlxYi1EYO4eab1QJr1s9aL+mAPBaFj2s/m
-	LwXVFdR/LOMrzaPK4cUJqhnmHYfOhBWffNJfaHRqvzW2K1336GBL+JNi0rEnVqSJ0OkvLsrm4GM
-	W0jt2zPSOiWAy36fF+uFb1sHyCe7kQuFJvov+a4ESF7Rj1BuoCXknVS+whRdLBGuw2nSQnBvVQq
-	QezN6UAghm/fhTEOo2B/GmpPmHx6LaEH0p864RSF8TidSdyy+0PfQvLi4HsuWNmxf2eRayf3WMl
-	fUAEkO/w8aJQLiHsy0HthbeKVht7MRSzjdiXTaESWFZSfJCdww6/lhX/Sc4tmWM1BGf9pjUriZA
-	bBm2szqalihzhXcZHVaKmQwvAIStVpHJEjwqFemqz8tZ3aDhh1J7aAuAF7B5duTl0UH9BahuCW0
-	bMp9gzeQiHbApV4DTMFB937GByL5ZPF1wwGlTrTB2NxE1VPkDDxsWz5dn6i2n1fTe5wMOzet7z8
-	HYCu10Y9pJA==
-X-Received: by 2002:a17:90b:5109:b0:3b4:1621:ba5d with SMTP id 98e67ed59e1d1-3b41c95afa2mr32574007a91.38.1796004121933;
-        Sun, 29 Nov 2026 18:02:01 -0800 (PST)
-Received: from [192.168.0.100] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d639fdsm53107495a91.10.2026.11.29.18.01.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 18:02:00 -0800 (PST)
-Message-ID: <fc0f61f4-cad1-464b-9bea-b520e9cf7e2c@gmail.com>
-Date: Mon, 30 Nov 2026 10:01:56 +0800
+	Mon, 30 Nov 2026 02:03:06 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 3120044BB3;
+	Mon, 30 Nov 2026 13:02:53 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796004173;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=MX55zSBzY5gSohOG5XtPcV/kUI+89i/78ZCRDmahSOE=;
+	b=y1R6kgBCev4BtojKbZNy5qv9ArGxsNavpk8bOaHEOQN9gORe9+iqXNzYO5rpY+VAUZocZ6
+	Jf+BLpIBh43GG22oDcykDGFY1ezouqhmiCx+6+02paVlm6nG1VY0IXBfL4KvuylnNMEe6o
+	gnIypOt5PIX1XsOjERnlb1wWHme1YsgATbKac9DGe38Mk0sNc6v8iqsrgEunD9aIvJfWaK
+	KboUTsbXJNuwiEJXFAimbf6l2qNQlsgWcGcODyrKNLwMNN59PSktVDhYbDHjfRyEnryjHP
+	u+lYLmh2m1o6rGhGCoizyup5OH9yo1vfM3GjyUGsB/+byLgv0yA28Ps/GZPYSA==
+X-GPT-Reason: legitimate_transactional_technical_communication.
+	The email is a technical software patch submission for the Linux
+	kernel, which perfectly matches the technical nature of the "alastair@d-silva.org" mailbox.
+	The sender domain "d-silva.org" is consistent with a developer
+	persona, and the content contains highly specific, non-commercial
+	technical data (git diffs, commit IDs, and lore.kernel.org links).
+	There are no indicators of marketing, urgency, or phishing; instead,
+	it follows a standard open-source mailing list protocol.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	Olivia Mackall <olivia@selenic.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	linux-crypto@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v2 0/4] crypto: sun55i-ce: Add Allwinner A733 CE v5 TRNG support
+Date: Mon, 30 Nov 2026 13:02:48 +1100
+Message-ID: <20261130020253.3574516-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 4/4] phy: nuvoton: phy-ma35d1-usb2: extend to dual-port
- with OTG support
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Jacky Huang
- <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Hui-Ping Chen <hpchen0nvt@gmail.com>, Joey Lu <yclu4@nuvoton.com>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261111073137.381966-1-a0987203069@gmail.com>
- <20261111073137.381966-5-a0987203069@gmail.com>
- <179578192017.13164.17032072234431650540.b4-reply@b4>
-Content-Language: en-US
-From: Joey Lu <a0987203069@gmail.com>
-In-Reply-To: <179578192017.13164.17032072234431650540.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_180203_494218_0CA50CEB 
-X-CRM114-Status: GOOD (  34.97  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261129_180305_319054_3B4497B3 
+X-CRM114-Status: GOOD (  13.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,305 +89,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series adds True Random Number Generator (TRNG) support for the
+Allwinner Crypto Engine v5 on A523 and A733 SoCs. It also enables the
+device on all supported A733 boards.
 
-On 11/27/2026 8:18 PM, Manivannan Sadhasivam wrote:
-> On 2026-11-11 15:31 +0800, Joey Lu wrote:
->> PHY0 and PHY1 use the same power-on/reset sequence in USBPMISCR, with
->> PHY1 control bits shifted 16 positions relative to PHY0.  A separate
->> driver for PHY1 would duplicate this logic, so the existing driver is
->> extended to manage both ports.
->>
->> The original driver polled only DEVCKSTB after releasing PHY0 from
->> reset.  When USB0 operates in host mode (USB ID pin floating or tied
->> high) only HSTCKSTB and CK12MSTB assert; DEVCKSTB never sets.  Polling
->> exclusively for DEVCKSTB in host mode causes a 1 ms timeout on every
->> phy_init() call from the EHCI driver.  The init callback is changed to
->> accept either host-mode or device-mode clock stability, whichever
->> asserts first.
->>
->> The init callback handles PHY reset and clock-stable polling.  The
->> power_on and power_off callbacks only gate the HUSBH0_GATE clock shared
->> by both ports, so it stays off when neither port is in use.  If a PHY
->> already in operation mode does not report stable clocks, it is reset
->> before failing.
->>
->> A read-only USB role switch is registered for PHY0 to expose the USB0
->> role to userspace via the standard role-switch sysfs interface.  The
->> .set callback returns -EOPNOTSUPP because the hardware mux is fully
->> automatic with no software override path.  When CONFIG_USB_ROLE_SWITCH
->> is not enabled, the registration returns -ENODEV and the driver skips
->> the role switch gracefully without failing probe.
->>
->> Two new optional device-tree properties are implemented:
->>    - nuvoton,rcalcode: writes per-port 4-bit resistor calibration trim
->>      codes to the RCALCODE field in USBPMISCR.
->>    - nuvoton,oc-active-high: sets the UHOVRCURH bit in MISCFCR0 to treat
->>      the over-current detect input as active-high.  When absent, the bit
->>      is cleared (active-low) regardless of the bootloader setting.
->>
->> Signed-off-by: Joey Lu <a0987203069@gmail.com>
->> ---
->>   drivers/phy/nuvoton/Kconfig           |   2 +
->>   drivers/phy/nuvoton/phy-ma35d1-usb2.c | 312 ++++++++++++++++++++------
->>   2 files changed, 241 insertions(+), 73 deletions(-)
->>
->> diff --git a/drivers/phy/nuvoton/Kconfig b/drivers/phy/nuvoton/Kconfig
->> index d02cae2db315..573acd03e6c5 100644
->> --- a/drivers/phy/nuvoton/Kconfig
->> +++ b/drivers/phy/nuvoton/Kconfig
->> @@ -6,7 +6,9 @@ config PHY_MA35_USB
->>   	tristate "Nuvoton MA35 USB2.0 PHY driver"
->>   	depends on ARCH_MA35 || COMPILE_TEST
->>   	depends on OF
->> +	depends on USB_ROLE_SWITCH || !USB_ROLE_SWITCH
->>   	select GENERIC_PHY
->> +	select MFD_SYSCON
->>   	help
->>   	  Enable this to support the USB2.0 PHY on the Nuvoton MA35
->>   	  series SoCs.
->> diff --git a/drivers/phy/nuvoton/phy-ma35d1-usb2.c b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> index 0b9976fb15c1..bc706356c434 100644
->> --- a/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> +++ b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
->> @@ -1,6 +1,12 @@
->>   // SPDX-License-Identifier: GPL-2.0
->>   /*
->> - * Copyright (C) 2024 Nuvoton Technology Corp.
->> + * Nuvoton MA35D1 USB 2.0 PHY driver
->> + *
->> + * Supports PHY0 (USB0 OTG port, shared between DWC2 gadget and EHCI0/OHCI0)
->> + * and PHY1 (USB1 host-only port, used by EHCI1/OHCI1). The hardware mux on
->> + * PHY0 switches automatically via the USB ID pin.
->> + *
->> + * Copyright (C) 2024-2026 Nuvoton Technology Corp.
-> Are you affiliated with Nuvoton? Your email doesn't say so. So you do not have
-> the authority to change the copyright (not even extend it).
-Sorry about that. I'll restore the original line and keep it unchanged.
->>    */
->>   #include <linux/bitfield.h>
->>   #include <linux/clk.h>
->> @@ -12,131 +18,291 @@
->>   #include <linux/phy/phy.h>
->>   #include <linux/platform_device.h>
->>   #include <linux/regmap.h>
->> +#include <linux/usb/role.h>
->>   
->> -/* USB PHY Miscellaneous Control Register */
->> -#define MA35_SYS_REG_USBPMISCR	0x60
->> -#define PHY0POR			BIT(0)  /* PHY Power-On Reset Control Bit */
->> -#define PHY0SUSPEND			BIT(1)  /* PHY Suspend; 0: suspend, 1: operaion */
->> -#define PHY0COMN			BIT(2)  /* PHY Common Block Power-Down Control */
->> -#define PHY0DEVCKSTB			BIT(10) /* PHY 60 MHz UTMI clock stable bit */
->> +#define MA35_SYS_PWRONOTP		0x04
->> +#define PWRONOTP_USBP0ID		BIT(16)
->> +
->> +#define MA35_SYS_USBPMISCR		0x60
->> +#define USBPMISCR_PHY_POR(n)		BIT(0  + (n) * 16)
->> +#define USBPMISCR_PHY_SUSPEND(n)	BIT(1  + (n) * 16)
->> +#define USBPMISCR_PHY_COMN(n)		BIT(2  + (n) * 16)
->> +#define USBPMISCR_PHY_HSTCKSTB(n)	BIT(8  + (n) * 16)
->> +#define USBPMISCR_PHY_CK12MSTB(n)	BIT(9  + (n) * 16)
->> +#define USBPMISCR_PHY_DEVCKSTB(n)	BIT(10 + (n) * 16)
->> +/* Mask for control bits (POR, SUSPEND, COMN) */
->> +#define USBPMISCR_PHY_CTL_MASK(n)	(0x7u << ((n) * 16))
->> +/* Host-mode ready */
->> +#define USBPMISCR_PHY_HOST_READY(n)	(USBPMISCR_PHY_SUSPEND(n)  | \
->> +					 USBPMISCR_PHY_HSTCKSTB(n) | \
->> +					 USBPMISCR_PHY_CK12MSTB(n))
->> +/* Device-mode ready */
->> +#define USBPMISCR_PHY_DEV_READY(n)	(USBPMISCR_PHY_SUSPEND(n)  | \
->> +					 USBPMISCR_PHY_DEVCKSTB(n))
->> +/* RCALCODE: 4-bit resistor trim */
->> +#define USBPMISCR_RCAL_SHIFT(n)		(12 + (n) * 16)
->> +#define USBPMISCR_RCAL_MASK(n)		GENMASK(USBPMISCR_RCAL_SHIFT(n) + 3, \
->> +						USBPMISCR_RCAL_SHIFT(n))
->> +
->> +#define MA35_SYS_MISCFCR0		0x70
->> +/* USB host over-current detect polarity (shared, both ports) */
->> +#define MISCFCR0_UHOVRCURH		BIT(12)
->> +
->> +#define MA35_PHY_NUM			2
->> +
->> +struct ma35_phy_port {
->> +	struct phy *phy;
->> +	unsigned int idx;
-> u32
-I'll change it to u32.
->> +};
->>   
->>   struct ma35_usb_phy {
->> -	struct clk *clk;
->>   	struct device *dev;
->>   	struct regmap *sysreg;
->> +	struct clk *clk;
->> +	struct ma35_phy_port port[MA35_PHY_NUM];
->> +	struct usb_role_switch *role_sw;
->>   };
->>   
->> -static int ma35_usb_phy_power_on(struct phy *phy)
->> +static int ma35_usb_phy_wait_ready(struct ma35_usb_phy *p, unsigned int n,
->> +				   unsigned int *val)
-> u32 instead of 'unsigned int' wherever applicable.
-I'll convert all of them to u32.
->>   {
->> -	struct ma35_usb_phy *p_phy = phy_get_drvdata(phy);
->> +	if (n == 0)
->> +		return regmap_read_poll_timeout(p->sysreg, MA35_SYS_USBPMISCR,
->> +						*val,
->> +						((*val & USBPMISCR_PHY_HOST_READY(0)) ==
->> +						 USBPMISCR_PHY_HOST_READY(0)) ||
->> +						((*val & USBPMISCR_PHY_DEV_READY(0)) ==
->> +						 USBPMISCR_PHY_DEV_READY(0)),
->> +						10, 1000);
->> +
->> +	return regmap_read_poll_timeout(p->sysreg, MA35_SYS_USBPMISCR, *val,
->> +					(*val & USBPMISCR_PHY_HOST_READY(n)) ==
->> +					USBPMISCR_PHY_HOST_READY(n),
->> +					10, 1000);
->> +}
->> +
->> +static int ma35_usb_phy_init(struct phy *phy)
->> +{
->> +	struct ma35_phy_port *port = phy_get_drvdata(phy);
->> +	struct ma35_usb_phy *p = container_of(port - port->idx,
->> +					      struct ma35_usb_phy, port[0]);
->> +	unsigned int n = port->idx;
->>   	unsigned int val;
->>   	int ret;
->>   
->> -	ret = clk_prepare_enable(p_phy->clk);
->> -	if (ret < 0) {
->> -		dev_err(p_phy->dev, "Failed to enable PHY clock: %d\n", ret);
->> -		return ret;
->> -	}
->> +	ret = clk_prepare_enable(p->clk);
->> +	if (ret)
->> +		return dev_err_probe(p->dev, ret, "failed to enable clock\n");
-> Please do not use dev_err_probe() outside of probe(). It is meant to be used in
-> probe() where the driver probe can fail with probe deferrals.
-I'll use plain dev_err() with the error code and return ret in init().
->>   
->> -	regmap_read(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, &val);
->> -	if (val & PHY0SUSPEND) {
->> -		/*
->> -		 * USB PHY0 is in operation mode already
->> -		 * make sure USB PHY 60 MHz UTMI Interface Clock ready
->> -		 */
->> -		ret = regmap_read_poll_timeout(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, val,
->> -						val & PHY0DEVCKSTB, 10, 1000);
->> -		if (ret == 0)
->> -			return 0;
->> -	}
->> +	regmap_read(p->sysreg, MA35_SYS_USBPMISCR, &val);
->>   
->> -	/*
->> -	 * reset USB PHY0.
->> -	 * wait until USB PHY0 60 MHz UTMI Interface Clock ready
->> -	 */
->> -	regmap_update_bits(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, 0x7, (PHY0POR | PHY0SUSPEND));
->> +	if ((val & USBPMISCR_PHY_SUSPEND(n)) &&
->> +	    !ma35_usb_phy_wait_ready(p, n, &val))
->> +		goto out;
->> +
->> +	regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
->> +			   USBPMISCR_PHY_CTL_MASK(n),
->> +			   USBPMISCR_PHY_POR(n) | USBPMISCR_PHY_SUSPEND(n));
->>   	udelay(20);
->>   
->> -	/* make USB PHY0 enter operation mode */
->> -	regmap_update_bits(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, 0x7, PHY0SUSPEND);
->> +	regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
->> +			   USBPMISCR_PHY_CTL_MASK(n),
->> +			   USBPMISCR_PHY_SUSPEND(n));
->>   
->> -	/* make sure USB PHY 60 MHz UTMI Interface Clock ready */
->> -	ret = regmap_read_poll_timeout(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, val,
->> -					val & PHY0DEVCKSTB, 10, 1000);
->> -	if (ret == -ETIMEDOUT) {
->> -		dev_err(p_phy->dev, "Check PHY clock, Timeout: %d\n", ret);
->> -		clk_disable_unprepare(p_phy->clk);
->> -		return ret;
->> -	}
->> +	ret = ma35_usb_phy_wait_ready(p, n, &val);
->> +	if (ret)
->> +		dev_err(p->dev, "USB PHY%u clock not stable (USBPMISCR=0x%08x)\n",
->> +			n, val);
->> +out:
->> +	clk_disable_unprepare(p->clk);
->> +	return ret;
->> +}
->>   
->> -	return 0;
->> +static int ma35_usb_phy_power_on(struct phy *phy)
->> +{
->> +	struct ma35_phy_port *port = phy_get_drvdata(phy);
->> +	struct ma35_usb_phy *p = container_of(port - port->idx,
->> +					      struct ma35_usb_phy, port[0]);
->> +
->> +	return clk_prepare_enable(p->clk);
->>   }
->>   
->>   static int ma35_usb_phy_power_off(struct phy *phy)
->>   {
->> -	struct ma35_usb_phy *p_phy = phy_get_drvdata(phy);
->> +	struct ma35_phy_port *port = phy_get_drvdata(phy);
->> +	struct ma35_usb_phy *p = container_of(port - port->idx,
->> +					      struct ma35_usb_phy, port[0]);
->>   
->> -	clk_disable_unprepare(p_phy->clk);
->> +	clk_disable_unprepare(p->clk);
->>   	return 0;
->>   }
->>   
->>   static const struct phy_ops ma35_usb_phy_ops = {
->> -	.power_on = ma35_usb_phy_power_on,
->> -	.power_off = ma35_usb_phy_power_off,
->> -	.owner = THIS_MODULE,
->> +	.init		= ma35_usb_phy_init,
->> +	.power_on	= ma35_usb_phy_power_on,
->> +	.power_off	= ma35_usb_phy_power_off,
->> +	.owner		= THIS_MODULE,
-> Just keep a single space before =
-I'll use a single space before = .
->>   };
->>   
-> [...]
->
->> +static void ma35_usb_phy_remove(struct platform_device *pdev)
->> +{
->> +	struct ma35_usb_phy *p = platform_get_drvdata(pdev);
->> +
->> +	ma35_role_switch_exit(p);
->> +}
->> +
->>   static const struct of_device_id ma35_usb_phy_of_match[] = {
->> -	{ .compatible = "nuvoton,ma35d1-usb2-phy", },
->> -	{ },
->> +	{ .compatible = "nuvoton,ma35d1-usb2-phy" },
->> +	{ /* sentinel */ }
-> Not necessary.
-I'll drop it.
->>   };
->>   MODULE_DEVICE_TABLE(of, ma35_usb_phy_of_match);
->>   
->>   static struct platform_driver ma35_usb_phy_driver = {
->>   	.probe		= ma35_usb_phy_probe,
->> -	.driver	= {
->> -		.name	= "ma35d1-usb2-phy",
->> -		.of_match_table = ma35_usb_phy_of_match,
->> +	.remove		= ma35_usb_phy_remove,
->> +	.driver		= {
-> I'd argue that you should just leave a single space before =.
-I'll use a single space before =
-Thanks.
-> - Mani
+This series is rebased on linux-next (next-20261125) and builds on the
+following unmerged prerequisite series:
+- [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+- [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+  https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
+- [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
+  https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+- [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
+  https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com
+- [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+- [PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+
+Tested on Xunlong OrangePi 4 Pro (/dev/hwrng).
+
+Changes in v2:
+- Move the driver from drivers/char/hw_random/ to
+  drivers/crypto/allwinner/sun55i-ce/ (Andre Przywara).
+- Rebase onto next-20261125 + A733 SoC DTSI v6 (&hosc, 4-cell GIC
+  interrupts) and OrangePi 4 Pro v2.
+- Enable Crypto Engine on Radxa Cubie A7A, Cubie A7S, and Cubie A7Z in
+  addition to OrangePi 4 Pro.
+- Add base-commit and prerequisite-patch-id footer and lore URLs.
+- Link to v1: https://lore.kernel.org/r/20261125210532.695823-1-alastair@d-silva.org
+
+Alastair D'Silva (4):
+  dt-bindings: crypto: Add Allwinner A523/A733 Crypto Engine
+  crypto: sun55i-ce - Add Allwinner CE v5 TRNG driver
+  arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
+  arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
+
+ .../crypto/allwinner,sun55i-a523-crypto.yaml  |  68 ++++
+ MAINTAINERS                                   |   7 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |   4 +
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |   4 +
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |   4 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  |   4 +
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  12 +
+ drivers/crypto/allwinner/Kconfig              |  13 +
+ drivers/crypto/allwinner/Makefile             |   1 +
+ drivers/crypto/allwinner/sun55i-ce/Makefile   |   2 +
+ .../allwinner/sun55i-ce/sun55i-ce-trng.c      | 377 ++++++++++++++++++
+ 11 files changed, 496 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/crypto/allwinner,sun55i-a523-crypto.yaml
+ create mode 100644 drivers/crypto/allwinner/sun55i-ce/Makefile
+ create mode 100644 drivers/crypto/allwinner/sun55i-ce/sun55i-ce-trng.c
+
+base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: 079d60101e1b9e5425458060314bde3e9cc2fe4c
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+-- 
+2.53.0
+
 
