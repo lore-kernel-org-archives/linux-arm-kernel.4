@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99E3606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AEB606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JxnHabC9;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=bjXbC3sh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hCc4ltIj;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=FHL6r96F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NSpC8mm4Bd6yc5HkBaBgQUIBH2OibsERWSzOr0QzBjI=; b=JxnHabC9Fr3ZFw
-	wFudMSNOVWYhmVZljVRWQVH4NFnrc+WLXnVO8JRPlBcypdOVKri2woX0gbGzKXvYuXLHe1BtVXthJ
-	K7OJqa7JfISSFnC3ZxDksE2SxtesITHVSvT09jbVeYZ7GvnR2X9y2zwffF6/SPlAUNsvtJ6qzgTuA
-	lLYD2/vxwO5Qkd47x6Z3/0yYcQ0jKaPG7DKq8gKE2zzfO9zQlZMVjwptz6iAXWM7q7b7LHiVLJYhy
-	da3gakAdX5OHZTl5EQK9/kH4oB96vjTXbKPW6/PGVl9qq/ObnbKFS0JNgskJzj8P9YNAkxEkH55t1
-	JYr5NQNOcPXbswbMzuEQ==;
+	List-Owner; bh=2LLg220lQYiNyzA8Vhx4nX1Z/DLIRAE0pXwVHuyCs38=; b=hCc4ltIjCxmA3N
+	VYSvPoPoEx5IXbZ5pQAIJ2pkpSwGCyolh4mVFPGWb8G0DFBrKvv6YpeC/C+WAuqo6DAi8MQ0cb3v1
+	oqowkJualYdclo3Uwh+RwZtD0gLbNEHmRoVxD8GXhrw3vCOuA5eROYWXY8NuYEhf27SIIPUGJTu1f
+	IgJs89+Qc+uSprVMoq0wQxlXSAetdfwx1xdShkYUiZ/q+aW1wVKZI0S2MKcFQpFmoc0f1aUlg6UYf
+	wcjnZMoafOpeO/Tqz1F5x3vn8VrKTWa415RO2Okc2esoqNtyJimZiUtA3LmqEEDAUKMvewLzykN0k
+	cC0feSJJLCUIDALh3tIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrwF-000000034p3-3mdX;
+	id 1xXrwF-000000034ot-3Kia;
 	Mon, 30 Nov 2026 03:20:23 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXruz-000000034Ya-2Nif
+	id 1xXrup-000000034Sc-3Fdi
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:19:17 +0000
+	Mon, 30 Nov 2026 03:18:57 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 46D3F4585E;
-	Mon, 30 Nov 2026 14:18:54 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id A91B045857;
+	Mon, 30 Nov 2026 14:18:48 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796008734;
+	t=1796008728;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=NSpC8mm4Bd6yc5HkBaBgQUIBH2OibsERWSzOr0QzBjI=;
-	b=bjXbC3shKxdCo7e6xp/e6L7/RcvajGsRYXlw0ZzorRXfQNr8R2E4N5JDLuypH2+vXdaUgb
-	23gp/bQ5n8OZe9M/uCHubFY/D6ifZ8drQ3AIAlgskBgnLPHaV5PohmoqrW4b9LrRL9SMPs
-	dU7V/JywZ17i5Aw1h5dQP+hAT8Iy8VEL0sSZQctcdAcGUlSBQylGX8ZMFZJ5OUtQ8LrPoR
-	Lusbx4mSWytdc4DHq6hfjeS6QFlDI0Ep1pqyTClHNoOTh6bHIAFt2oXiKGZsQBGKSWWV57
-	1+3mYOZwvGYdPIxEFJftVB4NzYcn5eM20PTfSNUoQMn14N0MCN79KC4MdPeKMQ==
-X-GPT-Reason: legitimate_personal_business_communication. The
-	message is a technical patch submission related to Linux kernel
-	development (arm64, dts, sun60i) which aligns perfectly with the
-	sender's domain (d-silva.org) and the recipient's personal mailbox
-	(alastair@d-silva.org). There are no phishing indicators, no marketing
-	content, no URLs, and the From/Return-Path domains are consistent
-	with a known personal/professional identity.
+	bh=2LLg220lQYiNyzA8Vhx4nX1Z/DLIRAE0pXwVHuyCs38=;
+	b=FHL6r96FJdK7hWK3O2n98e0cOBkHo2O8Zk8Gc/zzHVaXwOKKt8+zjR+GIw8Eq2Bolp9jBz
+	wfBId3MzZ2ou2XcDa8r6Hu6n5A4d5rS8MmbjqEb5gcnsy2T/DGpqbdJ2/xFS5VkiPOvyBe
+	mn1Bu6mU3zIP8Yg2uXpKkdUHHJmj/l9NyKY72DBBVZte4cZkwSOUgeDHiVSiNENUH7tca9
+	E0U6z+i8SwcMfuGzVn265oTGw7QZnXCy5J6CJ28CQcn5DXEDLJoUvcrIYuJDzbdKvSeo3/
+	mcDlcjNbCsqGWF44pAOMnSo5E9Dm/iaIszCxcKX+b+LXhoWAjCySgdYwYnMFPQ==
+X-GPT-Reason: This is a legitimate technical communication. The
+	message is a standard Linux kernel-style patch submission with
+	a technical subject line ("arm64: dts: allwinner...") and a relevant
+	body describing a specific hardware configuration change. The
+	sender's domain (d-silva.org) matches the "From" address and the
+	"Signed-off-by" signature, and the content is highly specific to
+	technical development rather than marketing or phishing.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -64,9 +64,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 2/3] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable SPI0 NOR flash
-Date: Mon, 30 Nov 2026 14:18:39 +1100
-Message-ID: <20261130031840.3709230-3-alastair@d-silva.org>
+Subject: [PATCH v3 1/3] arm64: dts: allwinner: sun60i-a733: Add SPI0 node
+Date: Mon, 30 Nov 2026 14:18:38 +1100
+Message-ID: <20261130031840.3709230-2-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130031840.3709230-1-alastair@d-silva.org>
 References: <20261130031840.3709230-1-alastair@d-silva.org>
@@ -74,8 +74,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_191906_171351_4EA68C9D 
-X-CRM114-Status: GOOD (  10.30  )
+X-CRM114-CacheID: sfid-20261129_191856_590381_84585D5E 
+X-CRM114-Status: UNSURE (   9.82  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,63 +96,60 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the SPI0 controller and onboard JEDEC SPI NOR flash on Orange
-Pi 4 Pro, supplied by AXP318W BLDO1 (1.8 V).
+Add the SPI0 controller and PC pinmux nodes to sun60i-a733.dtsi.
+Omit dmas and spi1..spi4 until the DMA controller is added and other
+buses are tested.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index 374287d962a8..0ed121a245c7 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-@@ -36,6 +36,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&pio {
-+	vcc-pc-supply = <&reg_bldo1>;
-+};
-+
- &r_i2c0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&r_i2c0_pl_pins>;
-@@ -58,6 +62,13 @@ reg_dcdc2: dcdc2 {
- 				regulator-always-on;
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e062b08006da..a749dade0ce2 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -197,6 +197,20 @@ mmc2_pins: mmc2-pins {
+ 				bias-pull-up;
  			};
  
-+			reg_bldo1: bldo1 {
-+				regulator-name = "vcc-1v8-io";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
++			/omit-if-no-ref/
++			spi0_pc_pins: spi0-pc-pins {
++				pins = "PC2", "PC4", "PC12";
++				function = "spi0";
++				allwinner,pinmux = <5>;
 +			};
 +
- 			reg_dldo1: dldo1 {
- 				regulator-name = "vcc-sd";
- 				regulator-min-microvolt = <3300000>;
-@@ -68,6 +79,19 @@ reg_dldo1: dldo1 {
- 	};
- };
++			/omit-if-no-ref/
++			spi0_cs0_pc_pin: spi0-cs0-pc-pin {
++				pins = "PC3";
++				function = "spi0";
++				allwinner,pinmux = <5>;
++			};
++
+ 			uart0_pb_pins: uart0-pb-pins {
+ 				pins = "PB9", "PB10";
+ 				function = "uart0";
+@@ -467,6 +481,19 @@ i2c12: i2c@251c000 {
+ 			status = "disabled";
+ 		};
  
-+&spi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&spi0_pc_pins>, <&spi0_cs0_pc_pin>;
-+	status = "okay";
++		spi0: spi@2540000 {
++			compatible = "allwinner,sun60i-a733-spi",
++				     "allwinner,sun55i-a523-spi";
++			reg = <0x02540000 0x1000>;
++			interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_BUS_SPI0>, <&ccu CLK_SPI0>;
++			clock-names = "ahb", "mod";
++			resets = <&ccu RST_BUS_SPI0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
 +
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <50000000>;
-+		vcc-supply = <&reg_bldo1>;
-+	};
-+};
-+
- &uart0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&uart0_pb_pins>;
+ 		gic: interrupt-controller@3400000 {
+ 			compatible = "arm,gic-v3";
+ 			reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
 -- 
 2.53.0
 
