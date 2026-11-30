@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCE3606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE50606A698
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:08:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TUOD8hnc;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AK01aU/v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AUBmWq4f;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AlWA/CQt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,62 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LchMFe3gul/SurJHhvqNXJQJ/8ur20cxGHjKvhe72OY=; b=TUOD8hncI/f08tTKNTzHDgtNqU
-	acxFXZjAetoT5WCgdBbgLpkdHGTX523hY0iumMA18RzRhh8Xh2V1Ja36XGrFqL+wdU00Xz+c3yvNa
-	lRrKV9R35PH0Ktwx22dcO+dTfDVURTPJH4KBTdVuLnZGKJLoA4Ijv6EOwFcVOTRlhh5W5b7gfYlW6
-	IKxm/RNsyNZQbcyyqv4IJOoVkaxA2TNYS0UmfxTGrq4ITHtHNndN8o5VhohQYBeH98kfgoKx/CLL3
-	3DrqT9/ZkOFsSzXWda6EULYI0XmQRuvKB1wJmg6p+RfrtQrsw4oZ8rbv7CuNij1gD2FFL+S2kglG+
-	SijyzDBA==;
+	bh=DRW1NwJi4+ZiS52AwgLUjcIbdjA3m2cBqmiOm+uwmLc=; b=AUBmWq4fXcqBA33N2sLLmPzqCO
+	YPFTJPtQb3ht1IoipV/EBx6z8tsJA+VjvdiRDZJsVnP6BQVYmoqxXqjxIs75CAZO2jwuwtgcqOcxi
+	gGLOirkDSsoVKngTZm3+97pj6OaqpVcSK+DRle2NhILIwL1qbockgsQpQGHblVbM5ysKhGnqafqVk
+	q9hnLCJBftlELDJwoTnLJJ0Ll5LDCXhhIjk5xUZ4Hg7h5UuxvnOAGWv+oCzsmlEupAXLZPYUEBO/h
+	EZEd+0CnMe6F+7Pf6BOPgKhfCr1VxUqUU9MyRDCacc31ERmOd6oUalRaKDo5DmrJ/NVPlvZD/EfLr
+	6ffv9alQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY16Q-00000004cy9-0PJP;
-	Mon, 30 Nov 2026 13:07:32 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xY17b-00000004dFL-1tJA;
+	Mon, 30 Nov 2026 13:08:43 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY16M-00000004cxV-1IEh
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 13:07:28 +0000
+	id 1xY17X-00000004dEB-0Hnm;
+	Mon, 30 Nov 2026 13:08:42 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lc
-	hMFe3gul/SurJHhvqNXJQJ/8ur20cxGHjKvhe72OY=; b=AK01aU/v/0oyfMDUUJ
-	19jpiTqw3oa5ax1cEiy26aZJpNTCHKWrot+emu/D8wYw11vHoS8IJ1MfdncAic8R
-	7nmDnNGw7GHy4a2bVKSEwr1s9KKwxD2Lc/oG3ifaKl1RxhES0FVE27AWIMBrgopT
-	MOSIIhujVuv9RbsM0+mZT/B/M=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DR
+	W1NwJi4+ZiS52AwgLUjcIbdjA3m2cBqmiOm+uwmLc=; b=AlWA/CQtbSPmQ0MJrm
+	hN/oN9wvohjtJtpUil92ZARNE+d8GJ3BIpvTSln68YmhQTDGRqk2PujqR1mIW+o0
+	6FXXMkyP9vn0vpK21ytuKZ8lPbCtxZrifYKUFC4Hu2A2prQgkksMr85am2JrqGSS
+	Z//Lys+2LarqaGwzgsjjbcr48=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgCnV0+7dA1rnKGxJA--.47884S2;
-	Mon, 30 Nov 2026 21:06:04 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCna8skdQ1rW4FmLA--.43163S2;
+	Mon, 30 Nov 2026 21:07:49 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: yannick.fertre@foss.st.com
-Cc: raphael.gallais-pou@foss.st.com,
-	philippe.cornu@foss.st.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	dri-devel@lists.freedesktop.org,
-	linux-stm32@st-md-mailman.stormreply.com,
+To: ulfh@kernel.org
+Cc: neil.armstrong@linaro.org,
+	khilman@baylibre.com,
+	jbrunet@baylibre.com,
+	martin.blumenstingl@googlemail.com,
+	linux-mmc@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	hppiscas@163.com
-Subject: [PATCH] drm/stm: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:06:01 +0800
-Message-ID: <20261130130601.79220-1-hppiscas@163.com>
+Subject: [PATCH] mmc: meson-mx-sdhc: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:07:46 +0800
+Message-ID: <20261130130746.79597-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PigvCgCnV0+7dA1rnKGxJA--.47884S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4kCF4fXF4Dur4kAF1kZrb_yoWkCFc_GF
-	40qr17XanI9FyDGF17ZF4fZrySvan8uF17Jw4Uta4fX342vFn2q3sIkFykXr47Ga1UJF90
-	qw4SvFW2yry7tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRR3xhUUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R1qM2sNdL16ogAA3e
+X-CM-TRANSID: _____wCna8skdQ1rW4FmLA--.43163S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Gr15ZrWftr1UXF45ArW8WFg_yoW8JrWrpF
+	4Sg34UArn7t3yYy3Wjya47uFW5uwsFqrWjyr93Ww4Y9Fyq9FyUu3sFqayaqa4UAr4kJF43
+	XFy8u3WYyFyDArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZ0eDUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gWETWsNdSVZXAAA3R
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_050726_823394_63E31E6E 
-X-CRM114-Status: UNSURE (   8.47  )
+X-CRM114-CacheID: sfid-20261130_050840_813310_B1C28016 
+X-CRM114-Status: UNSURE (   7.89  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -91,10 +85,10 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
-DRM_STM does not select REGMAP_MMIO. The driver can therefore be
-enabled without the required register-transport implementation and
-fail to build.
+meson-mx-sdhc-mmc.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but MMC_MESON_MX_SDHC does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
 Select REGMAP_MMIO so the backend is enabled at the linkage level
 required by this consumer, rather than relying on another driver to
@@ -102,26 +96,26 @@ pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
+Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 AI assistance: gpt 5 (patch preparation and review).
 
- drivers/gpu/drm/stm/Kconfig | 1 +
+ drivers/mmc/host/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
-index 1e3205a..5e08949 100644
---- a/drivers/gpu/drm/stm/Kconfig
-+++ b/drivers/gpu/drm/stm/Kconfig
-@@ -10,6 +10,7 @@ config DRM_STM
- 	select DRM_PANEL_BRIDGE
- 	select VIDEOMODE_HELPERS
- 	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
+diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
+index 79bfc42..63e38bc 100644
+--- a/drivers/mmc/host/Kconfig
++++ b/drivers/mmc/host/Kconfig
+@@ -504,6 +504,7 @@ config MMC_MESON_MX_SDHC
+ 	depends on (ARM && ARCH_MESON) || COMPILE_TEST
+ 	depends on COMMON_CLK
+ 	depends on OF
 +	select REGMAP_MMIO
- 
  	help
- 	  Enable support for the on-chip display controller on
+ 	  This selects support for the SDHC Host Controller on
+ 	  Amlogic Meson6, Meson8, Meson8b and Meson8m2 SoCs.
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
