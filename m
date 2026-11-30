@@ -2,118 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BCC606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C105A606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nybFZx9U;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRG8VQRj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t4aspT5w
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=6qycfNdsjX4QLBwgQfMQ4alQxFVNkc/BlhUz6Alxg1k=; b=nybFZx9UHyXJkfo6ky3qGGBQ+X
-	Y8Dj6gHzTmhW/lAavu5nkMTvTOJ7pos6s4JyvxUWrbgy3xlIidvn5L6scfmLDXEhtMRbxVd4AJXpA
-	QpjGK5xoCsyF63Csmho65+y+994a1FzIK6IbagOxwps1Z+tdETjFCrgjSUeE6XL5DMEAQXiDEDka/
-	mZ78PWMUgaoauZQ40n0rSef6VDKGKImvoP12ZZvgBCsmxutYPdagIN9sMEZhxvI/ZPUHh4znoa7BR
-	mAt9YqxvzQ0JYpxmCA8JqczEVGdJVUfIA+SvlDijav0VGcDInXRW+L66LRPyDFK9KSSQ/sk0TAYa/
-	om2AjPpw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=RpmsYS8nTmlPANBwJfen53ziCKLGt1PhmajVag+2eKk=; b=t4aspT5wnz8+9z
+	gF6A48ILvt23rpOf1gZaLzZir+exhkgu2OOUJpIaPnh0OfFOf90ro6IwxGaR6pGk64Icj7E+vHUsz
+	My4rZ2sol7pCxKwoVSLF7QhuHx4eWczCb0XYsuhNkBTEAP0gPJJsU4Bm96M2ZzqCCDQfbmo7b1mfL
+	f7cifk7AGpdIsNLQJ/nl6TDWD1jiAX1fc7TxFtVFddaol7+zhR2GWxUh+soIfzJyOEDMe3c+NpAXk
+	IA4Pwm93EW5yijK0SpwzMO7Fwb1//Y3bTexem+5LwNScVRpHuuDK6lpGrYQ/kOoHa2uZqt41fgIDx
+	xw0d+lk4g5sQgI8olSAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvS9-00000003UwA-0G8b;
-	Mon, 30 Nov 2026 07:05:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXvmr-00000003ZT6-44aQ;
+	Mon, 30 Nov 2026 07:26:57 +0000
+Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvRe-00000003Udi-35Px;
-	Mon, 30 Nov 2026 07:05:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 78D8843264;
-	Mon, 30 Nov 2026 07:05:02 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796022302;
-	b=azXKnN3CjzGEbwuu6EWL2ZC763HVHsLRIajQk5YRAobV5TWqhQMnb9dBtjXLv2sA0mvp
-	 5rfXSEt8wvYJ8k1oyj6Ey2MUrIsYBPN+9PMavqpNy48h5QZ3Fypqs+INdKEqHD7uyEmie
-	 /CQIruhEHwFHYUD9cQVUKupEkmXXVRUMnQ02ycXNJlNElO72+WvXMFidCHooRWR1BHB7M
-	 2hC7KMYsPI8EL5rRiEGfxlb6XGjcOhruyRqe6neT2yMkNYdq4pW/mfG0cwhuQhVEanRNC
-	 n4Tb5QDvU9pgBkfUfW8ShONqFqzjX4hFcBpN7PZb6mv9SbNPmQbtKHmmmhuT8P32Fkg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796022302;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6qycfNdsjX4QLBwgQfMQ4alQxFVNkc/BlhUz6Alxg1k=;
-	b=DuhZKYF0PUL98yHgtEw/XeA5DyP5Dt6/7K+/POGvD7aN7orelKUr33ITkF4fPda5PESk
-	 HfdbdOlQ93p501bfnHoYhi5q9VcE9VSQ3CjB3fUIYKi8FzaNpRIU4A6le/JAMeBJ1vir+
-	 UCoql3VDLvAclpu0XQBB2SYWiCMSJe6/5ak1H2HB9u5+AAoE0K88MwWT1KvFr6GPUuvPv
-	 rzicP4vJyBeV8nG99JLYcX6efHSGXEo9XUMuLaFVPGzsD6nLddi0xF06rTwkZzYhqBV86
-	 wSlq0GawI3Yp/EylpcafwOxbsZImMLZf2kRx3WjYwV0A9gL1R1RG3Tzu/3GJqyc9jJA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F2BB1F0089A;
-	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022302;
-	bh=6qycfNdsjX4QLBwgQfMQ4alQxFVNkc/BlhUz6Alxg1k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eRG8VQRjHK3I82i7NGSPDdtNpK6R5qVYGxfey9YSmvKOvxDiOwh+CfrrS3r9ezbgJ
-	 XN5zcJFmL80UV8hluPR4qTVwQDcAW0VlCGofH0BWHpDpRu29Tw/Gfqn2OpvtsdC2zz
-	 HCCNl9rtUUkqBtCU3tbvyyTMn2tTjIKuH+o3ui7jnRsQGDC4BqpurXqUa5HWYFef9s
-	 yTucjOLeNkwuFfqMxXI0+3nFP+zKVZY3NNcruChHDqTinLmihV3D4r8oAvI1uCMdOa
-	 NAnQhvMAptSZxyBQIpRmrMchLmdl3f2PUCx/agWRjAxeAjPPmnO9rpL4FJCm6uqbEa
-	 ExJfO0CE0fzXA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C0344E741;
-	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 30 Nov 2026 07:04:38 +0000
-Subject: [PATCH net v9 4/5] net: phy: run a postponed PHY interrupt handler
- directly on resume
+	id 1xXvlC-00000003Ybq-1OER
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 07:25:15 +0000
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
+ 2026 15:24:47 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 30 Nov 2026 15:24:47 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Date: Mon, 30 Nov 2026 15:24:35 +0800
+Subject: [PATCH v7 08/10] EDAC/aspeed: Disable interrupts before requesting
+ the interrupt line
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-phylib-mac-pm-irq-v3-v9-4-7b9c3c9ac9f7@iav.lv>
-References: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
-In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5865; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=MvhLGwGvovpP43emQOP3KZ/BIaSG3tp9dOOwD/EbBj4=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8ClztruJX5gkuZPlYysO97sw9l5438+UvrF/Vbn35R
- ufmP5vMOkpZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEnpUzMpxj8rY023Hi1LTq
- Au19s+cc0jRkkuQ7b3Rk75Ft4k02We8Y/me8eaO5zN/64XT3N2G3d78/svW+6PHOSxN6nb49UlO
- v/coFAA==
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261130-edac-v7-8-3aaf6d243f07@aspeedtech.com>
+References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
+In-Reply-To: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=855;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=VX7lNd2KfItZ47URYHdAGUvxAtnxc++VyEkrTI7Sh/w=;
+ b=aQ6oqMxvtWIfPvTsXSmYaGV3ujFn+Sk1HdDdppNSuyherHH8O8AvxMJTJmK5rvuQL0eZ/91Jy
+ 6lPh+/PXEtLBfNEsmUQU/RKUnLj+SJUObyP91lHxpdn1DonbxOkNLEk
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_232514_391109_40047296 
+X-CRM114-Status: UNSURE (   9.85  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,155 +75,41 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+Prepare for the AST2700, whose interrupt line also carries memory
+controller events the driver doesn't handle. They may already be
+enabled when the driver loads, so turn them off before the handler is
+installed.
 
-mdio_bus_phy_resume_irq() reruns a postponed interrupt with
-irq_wake_thread(). A PHY interrupt behind a nested threaded interrupt
-controller, such as an I2C or SPI GPIO expander, has no interrupt
-thread, so irq_wake_thread() does nothing and the postponed interrupt
-is lost: the PHY keeps its status latched and its INT line asserted.
-
-For a PHY that the MDIO bus suspended, mdio_bus_phy_resume() calls
-phy_init_hw() before the rerun, and config_intr() there acknowledges
-the latched status in drivers such as realtek. A PHY that the bus did
-not suspend, as with Wake-on-LAN enabled, gets no phy_init_hw() and
-loses the interrupt today. A later patch brings PHYs with MAC-managed
-PM under postponing, and stmmac, for one, does not call phy_init_hw()
-on resume.
-
-Call the PHY driver's handler from mdio_bus_phy_resume_irq(), as
-phy_interrupt() does, but only for a PHY that has its interrupt
-requested: on a shared line irq_rerun outlives phy_free_interrupt(),
-and the handler would run on a PHY that no longer uses the line.
-Hold irq_pm_lock across the call and around phy_disable_interrupts()
-in phy_free_interrupt(), so that the free waits for the handler, as
-free_irq() waits for the thread.
-
-The interrupts flag does not tell whether the interrupt is requested:
-some drivers, such as dp83867 and micrel, set it in their resume
-callbacks. Add irq_requested for that; only phy_request_interrupt() and
-phy_free_interrupt() write it, under irq_pm_lock held across
-request_threaded_irq() and free_irq().
-
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Signed-off-by: Igor Velkov <iav@iav.lv>
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- drivers/net/phy/phy.c        |  8 +++++---
- drivers/net/phy/phy_device.c | 13 ++++++++++---
- include/linux/phy.h          |  7 +++++--
- 3 files changed, 20 insertions(+), 8 deletions(-)
+ drivers/edac/aspeed_edac.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index b91723867892..6dce49f01d2b 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1488,11 +1488,13 @@ void phy_request_interrupt(struct phy_device *phydev)
- 	mutex_lock(&phydev->irq_pm_lock);
- 	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
- 		phydev->irq_rerun = false;
--	mutex_unlock(&phydev->irq_pm_lock);
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index f397e8bdbda5..36599ddf589a 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -211,6 +211,9 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
  
- 	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
- 				   IRQF_ONESHOT | IRQF_SHARED,
- 				   phydev_name(phydev), phydev);
-+	phydev->irq_requested = !err;
-+	mutex_unlock(&phydev->irq_pm_lock);
++	/* keep interrupts off until the handler is in place */
++	priv->chip->set_irq(priv, false);
 +
- 	if (err) {
- 		phydev_warn(phydev, "Error %d requesting IRQ %d, falling back to polling\n",
- 			    err, phydev->irq);
-@@ -1516,10 +1518,10 @@ EXPORT_SYMBOL(phy_request_interrupt);
-  */
- void phy_free_interrupt(struct phy_device *phydev)
- {
--	phy_disable_interrupts(phydev);
--
- 	mutex_lock(&phydev->irq_pm_lock);
-+	phy_disable_interrupts(phydev);
- 	free_irq(phydev->irq, phydev);
-+	phydev->irq_requested = false;
- 	/* free_irq() shuts down a line left without users and the next request
- 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
- 	 */
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 2d2058c29f30..16b398794486 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -355,12 +355,19 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
- 	mutex_lock(&phydev->irq_pm_lock);
- 	if (phy_interrupt_is_valid(phydev))
- 		synchronize_irq(phydev->irq);
--	/* The PHY may have fallen back to polling since it disabled the line */
-+	/* The PHY may have fallen back to polling since it disabled the line,
-+	 * or freed its interrupt while another user keeps the line.
-+	 */
- 	if (phydev->irq_rerun) {
- 		phydev->irq_rerun = false;
- 		enable_irq(phydev->irq_rerun_line);
--		if (phydev->irq == phydev->irq_rerun_line)
--			irq_wake_thread(phydev->irq, phydev);
-+		/* A nested threaded line has no thread; we run the handler */
-+		if (phydev->irq == phydev->irq_rerun_line &&
-+		    phydev->irq_requested) {
-+			mutex_lock(&phydev->lock);
-+			phydev->drv->handle_interrupt(phydev);
-+			mutex_unlock(&phydev->lock);
-+		}
- 	}
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 42004e45fb3a..23d88cfa858b 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -653,6 +653,7 @@ struct phy_oatc14_sqi_capability {
-  *                 handling shall be postponed until PHY has resumed
-  * @irq_rerun: Set by the postponed interrupt that disabled the line
-  * @irq_rerun_line: The line the postponed interrupt disabled
-+ * @irq_requested: Set while the PHY has its interrupt requested
-  * @default_timestamp: Flag indicating whether we are using the phy
-  *		       timestamp as the default one
-  * @interface: enum phy_interface_t value
-@@ -677,6 +678,7 @@ struct phy_oatc14_sqi_capability {
-  * @lock:  Mutex for serialization access to PHY
-  * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
-  *               of the interrupt where they test and clear @irq_rerun;
-+ *               protects @irq_requested; taken before @lock;
-  *               phy_interrupt() never takes it
-  * @state_queue: Work queue for state machine
-  * @link_down_events: Number of times link was lost
-@@ -735,6 +737,7 @@ struct phy_device {
- 	bool irq_suspended;
- 	bool irq_rerun;
- 	int irq_rerun_line;
-+	bool irq_requested;
- 
- 	unsigned default_timestamp:1;
- 
-@@ -812,8 +815,8 @@ struct phy_device {
- 	struct delayed_work state_queue;
- 
- 	struct mutex lock;
--	/* Held where the PM callbacks and the requesting and freeing of the
--	 * interrupt test and clear irq_rerun
-+	/* Protects irq_requested; held where the PM callbacks and the interrupt
-+	 * request and free paths test and clear irq_rerun
- 	 */
- 	struct mutex irq_pm_lock;
- 
+ 	rc = request_irq(irq, priv->chip->isr, IRQF_TRIGGER_HIGH, DRV_NAME,
+ 			 ctx);
+ 	if (rc)
 
 -- 
-2.43.0
-
+2.34.1
 
 
