@@ -2,106 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE9D606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:18:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C535B606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vKWlEiJp;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yAJl9JBN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g0DabMgS;
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=El/HFbCH;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kkJS4xLd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5VpZmLsY0AR9D5+9nolz44ebXrVtzXazwol1LfNDNM0=; b=vKWlEiJpdBr+jP
-	vEjiWTAKCPteElL6HBTZEoi7wHRUsGidOUefzuDZDf0t6HQo93NisWAudkbS+RfArF3VHa0M1YmSH
-	iIUa8dYyR5YNhjGPzAMt7jcjXpB9BVn//qG3bc+VvDeJU+4hAp1H9/z4FNEGbohOzm5S05goUwl5u
-	PZUGqKrJ4hysUMlh7hM7IQBxJkBmd7kb5vFG9Kzlx2x/0o4cERSZF12YMvwkzPVuwQolLSNOnD0KX
-	0f6YH4cStdLFhEGjP5IDIT5Xcj0JGI0SG9icvVglTICjI0PWicUfkgMribhV1WFR9MhlHfi10ePr2
-	DfGhRtKkvvWcPFrk7mig==;
+	List-Owner; bh=ayiAvK4mDkVomCzhzbU4uFah8JsKXH0F0yB01TRxNCo=; b=g0DabMgSeO2dXJ
+	GBd/ZYYOzoG9R207ivbjv3QgWPdft/rx8nkspLhODCSYPy8ZYsEWfcneyyNIWuM2JiYGoZ93LKwd4
+	lGcGbDwPuOvUqB4BrR8uIXconyS99XHsJgklwJr2WrT5T0ha4hh7n2RsuwsRRzf2UtWkGbQxYIpCn
+	H6dymvweB6+7aPvMFhUyp0R9VvTlOJoNyV2+/sMUdRBPoT1gX9SjS3xDj6/q3UdVwPD+0D2E+TFMt
+	Ks9xgPev640xXYHDExPoBs2CXiYB1AZOF4GYpfkD7CSLLYrmFEDK3tCI3YhKdXGAVZcvGnHFvuOmp
+	3huWoWJAuOFAbzkIAnkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0vL-00000004Ymg-26Rc;
-	Mon, 30 Nov 2026 12:56:05 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xY1H5-00000004gMs-0N1e;
+	Mon, 30 Nov 2026 13:18:31 +0000
+Received: from flow-a5-smtp.messagingengine.com ([103.168.172.140])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0vI-00000004YlT-37zM
+	id 1xY1H2-00000004gLC-2BjD
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:56:02 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so94876345e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043359; x=1796648159; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5VpZmLsY0AR9D5+9nolz44ebXrVtzXazwol1LfNDNM0=;
-        b=yAJl9JBN4UjTN0nliH5uELTfU/NlFTKbBJXdYxUXWfG83D9l4lgF/MZsvTSKoehS/1
-         JpZWQUtPnKLAgKnjZFDzJ335oFuma8taJcZ3+KVquOf8ci3G+x7q0ptsSffd9D+4w0HD
-         mbysCeYLqT0qqY50+xvHyP4BHkQCLbkKECE4Z67h1YFnjFnegnK0oupW2qSQT+HpFr4O
-         HIEswJUrvxb2xcjA8sR8MmL6xIxpISsNWTT1Rz0IBnrFJu8syTMccXB83aT1NeK94fxU
-         XvDlIQyNWWWaeVGm/p5vIifQEa3zgK/m4gipmDcpnD4I/CoVvryWVp3EDYbXYI8lgKZe
-         vDoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043359; x=1796648159;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5VpZmLsY0AR9D5+9nolz44ebXrVtzXazwol1LfNDNM0=;
-        b=CkkN7K7CA2MnVYR9ol8f+dllgEsLP0AaaGrmJMp9pRLa0NWn7JVP5Om7sQYSOdMu9b
-         9Tkoq8sgf5gB2n2rRcEBrlfTyQycsiFYLUW8NZAbI1spsQDycy8VjdHcwDkpEeGNl6h5
-         DiYlpzMJjMHUJDCiNwr6VM7wJeqZZDpclQx20/J7cj1JKO6wyAKtL25PPXxkNZq7kmL1
-         3VfUfZsWU1MXNKzlaR/I6mROD6kAhjZw8Qx1hDpgvw2u4nJr+hPG3sOc1BssJRUpL7y9
-         cc78/18Sbe43SH3kpVd3JT1QD9s3n2kINH7DBD1Ksn2Awx3Xqaaj+4s5xnrJ4KI/1OyS
-         sNdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBqa38EQibdbSOOhg1uIIsj5EdWE8EIW7zubW8tHLTbL+ByRiDSyiK/9vWznA0Wbm/6MIEZuddY7PLM+Yq176u@lists.infradead.org
-X-Gm-Message-State: APuU4Z9DKpdzpfd43qsceJoNe4QLPW1yDmc2aAJSttl7PNsMugIK+XQa
-	CmSrPXxapXfbZzllj6OZps/nXTFObYQ+6TgwkvTZM27I8XZ0JpqMkOb/gTh7PrN+I3U=
-X-Gm-Gg: AZFdTZdyuRhq27pKx1nDJBihAG6OGi7+w5oI+9HoLizPrqEkmNfCROVrhTFq7ynFZ0g
-	Zqb8zj+t6FfMzmhzHSru36fKbc7Dww93oTP0VMUiT2Q397xDNx0Vrr3xbUlJc0TzHamkFHTjSkH
-	GivZgSFXhnNn7b0OFKaD3Na460E7fcrB2h0WoRhLIQrTxHTgWe3Za3sW/D3N3lP7YuyP6PTxc0N
-	MMqIwIv4YMmqWbGKoOVSLtkIzLBwRqAV8ZizVMAxOuECm/piraAV2ASUjVPKxdFrmwroCE7fbZ6
-	PhsJO2DtBu74o6XMdBPxy5LL/KJqkk3/isBWSMxHjPguxiWvuUTzTRR1mN5FLqXnJt8YcPJNFjY
-	+P44eCzx4y8imP9pOgRInP/RP85XQAfO1TOgwyaXEQ9tdxOwKw5tUhGsWqwYyIWqBaXte5+2hlR
-	maCiHovQ6sUu/4Im6rNx+cjWZX//hoUijVLE1ah4xXFIkWeOaSYaxR1QOJHd1sQ59Skv3s2GpV5
-	ynHCrbWsXJKLayL7kF+5OHMWmC/WjuyIA6jnEjllII5VFxP6cv4Yy9m5cBLy1fGqF8zNzoui9NB
-	pTITKoo4AZaexXMWjjhOOtJUx44Bjoin
-X-Received: by 2002:a05:600c:5246:b0:4bb:6de4:2f7c with SMTP id 5b1f17b1804b1-4bb8881c5bdmr681726105e9.20.1796043358993;
-        Mon, 30 Nov 2026 04:55:58 -0800 (PST)
-Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.55.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:55:58 -0800 (PST)
-From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:13 +0000
-Subject: [PATCH v5 01/19] perf cs-etm: Fix nVHE per-thread decoding
+	Mon, 30 Nov 2026 13:18:30 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id CCC9A1380DF5
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 08:18:23 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 08:18:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796044696;
+	 x=1796048296; bh=ayiAvK4mDkVomCzhzbU4uFah8JsKXH0F0yB01TRxNCo=; b=
+	El/HFbCHBStYjoIxsYSqjAm2DRqUdff7lbggR4v5woXj72WUQYBQ5BOMOC5hRNXw
+	Q6sYQUI/UFCJ+H0cnNw4B2PZEg0guilMzqCEtepVyIyf8WkYsryNz8BnCOZsWGrC
+	GwGuEYSng4A1jXrv+y7bIL5whycZorHy+8ucQVXqrWIclD1uCYehY5S4XhKmySiT
+	6HcdC3x54igh0hy6Oi4dpml0oiYxCn5bm0v88hdlqa4oobdIKV25T5jvsO8e0R/r
+	cclUUpgALperLh0LZoFgdY8EZm756cgfeHMRj/uUgiU63iRXsOs7KkmGF+EMCuQr
+	QlNJPz4uz5UjwFToQKOfPQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796044696; x=
+	1796048296; bh=ayiAvK4mDkVomCzhzbU4uFah8JsKXH0F0yB01TRxNCo=; b=k
+	kJS4xLdr/4AO3ktxOusNHy1r2gy/P8bsFNIi9E+d/Lkl6vtIhHqHaYWY9WB6wX4b
+	uJHz5ECiTshw4MaSQfMfWqFG6lXWzkL6AXm2obmODoajq0Y4C6PmrxYrm+K6lcBM
+	QP7Un365a1YIRvZx5oGNEGtDqh0c+5b+FtYbqk2KfG8wVRd5j1DnJSc/f//orHAy
+	sYYNuCDSZAH/ohdATBXMC8m5WvclxUvLbwn54mP5oJ/JsN+crwedI4jCCe9EHQRL
+	4JmZ7KnKKyMJtvzZyj/NTRIm677Gw8O2g+OLCtGj2XZd0lD0aaDHyRutRriUeiUF
+	rWakpa/adCpsFzdA5CUmg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796044696; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm1:rsa-sha256:lc+HA+yD97lEoRJDBgJWdXWGageARpeRq/B/WwYNIFokOLB
+	cAiCIbO8CWZ0qVELx2Wgp+Tm1bPpZoJgGZeTy3ufEA9EUkobvtwzhtGjD/5S40js
+	XMbsi4177SNTT5uNnXowA57/NBtuYQDv0kPxbzAvYXNNe+D0VKOsXnYtQIAZT0qV
+	jmVXLzs0lReJzuamNNfBpQEmi4rSDOWMEInG0c7Z5JQOIBDKRcCzfE+k9HiIdocu
+	xAN0xrtiXZyE0xDtjpkrg8cnaZkUyXxhotSAPUmKQv1LgF+dKhnfBIt4wtXeJoSe
+	JQun6q11g0yFg4qKEUZvurbr7GK+R7qOruMWMTw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:RsFCI7gB0X/3wlEYRkmiwGJsVL/JXaYS62UwDMv6fBs=:uqfIV6FmDwGDhgeNgp+ZNFF8Jq4dvmuDjGLTRVMTRoc=;
+X-ME-Sender: <xms:j3cNa-a9MVSB04nX2KJCfJsK1dgoSdHWkuE3Pa1Hs_YL1jMfpJVa_g>
+    <xme:j3cNa8NSYen1AEupfi1bnDYz2MlALGmftWO1b4Rl9WaPJ77t8gpwBAFS8UcLfWi0Q
+    SJIdePiTM3yhBinqjn2DOCZ23TBAY7MznIxw4pdcUJ34k_VkbyMhxM>
+X-ME-Proxy-Cause: dmFkZTE1ptT1vCWkD6j/GPA26Rmob9wGdb4wf1iwFIzIvuMLR53pZ9a+V86DrWM3mmuUNG
+    aajbQKEfADw4yIp+lXgBJv5OfVqxbUIxks34PL07nNC0ihRxDLVrqpCsPiSQg+zoRExxIk
+    CmJ6VZROy7DpOYmHw3DWqmxs70aio6fgxEa3/lyWqFe9BdQIliqdZ5wEQXvUs5ItME323Y
+    ABuHQl9ebe8KUGRsS8wLdHU5djpUJBJdbLlYOKirfUJvz3c3y/usu4oUHZ2EaO01zHnaGV
+    nJTm3meIOyMnZJrEW2AiYJz0X1EGzt3nUyj/FfrMV5JTuw9CM+0TEtzImyDySxsmNq+/FF
+    yD5wshxeakasxS/6qgWnuuJNAO9iHp0BmkrbOz0S9fFTKEP6+xmV8zIrXpRch7Q1ngty/o
+    p87s7SOtZtiZqFmFzChPo+EilHjYSJ0Z7NbbSsvEi/dYykwyJmhl7r0d2mkqcFSZfIDpm0
+    Y/dBOBy+i9qbVfu5KGpvAV5cIxFrEeGRqYqrj5rWYtHkJhtvz5deord3D64r4p4BYwRf+i
+    9tULeAjxe0vzEpPhTkaavml+gzWIIusjWRF9Z4Ie/xkM7u7hvI4Px2UDr4wcKISqRICeJq
+    aqjDuyHiFMnSdkzEJuxIzqiL7v5TLyeI/gxK8fVx2oQsxoOuAey3fe75wEGA
+X-ME-Proxy: <xmx:k3cNa2CILgsvcLkxjx-ojFdYvgOB5b9n5O4tSWyLY22-LTj-0EWARg>
+    <xmx:k3cNaxuk-caU9m6oVK2QlvcsGNJwPKj8AdnsB0F9GYyuww2tApNA1w>
+    <xmx:k3cNa6ALWpl23L4VdlYi10JSDJqHLEVGVZcom21YNnbslra10aTeEQ>
+    <xmx:k3cNa-I2lCVC08rPn5V2STxlGL_-q1WDAJxvSOi-nmj5ui7Jgr_iiA>
+    <xmx:mHcNa-rpxbFtALPxAIOrncQz_1X4GekwTs5hmVZl4UfuU0t5S6to1EJh>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5C63AF8009C; Mon, 30 Nov 2026 08:18:07 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AKN9Nm8pr6Uk
+Date: Mon, 30 Nov 2026 14:17:47 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Ulf Hansson" <ulfh@kernel.org>,
+ "Philipp Zabel" <p.zabel@pengutronix.de>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
+ "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
+ "Kevin Hilman" <khilman@baylibre.com>, "Vinod Koul" <vkoul@kernel.org>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
+ "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
+ =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>,
+ "Cristian Marussi" <cristian.marussi@arm.com>
+Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Message-Id: <79b8e073-293f-47d7-9bba-7525c2881669@app.fastmail.com>
+In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-1-f1bcc4d18c9b@linaro.org>
-References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
-In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
-To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>, 
- Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>, 
- linux-arm-kernel@lists.infradead.org, coresight@lists.linaro.org, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Arnaldo Carvalho de Melo <acme@redhat.com>, linux-doc@vger.kernel.org, 
- James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
-X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_045600_803608_D7B2481B 
-X-CRM114-Status: GOOD (  18.01  )
+X-CRM114-CacheID: sfid-20261130_051828_846230_D157C88B 
+X-CRM114-Status: GOOD (  14.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,59 +144,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pid_fmt is unset in per-thread mode because we don't need PIDs, so we
-can't use it as a hint to determine which EL the host is running at.
-That results in falling though to the next part where EL1 is treated as
-guest, which is wrong for nVHE.
+On Mon, Nov 30, 2026, at 14:12, Geert Uytterhoeven wrote:
+>> https://lore.kernel.org/cover.1781171705.git.geert+renesas@glider.be
+> [12] topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v6 branch of
 
-Fix it by only returning a guest machine when run from perf kvm where a
-guest image would be provided, which matches existing behavior in other
-parts of Perf. The exception is when pid_fmt shows that the host is
-running at EL2 (VHE). Then EL1 is always a guest, so keep using the guest
-machine rather than decoding guest trace with the host kernel maps.
+-v7, ofc.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
-Tested-by: Leo Yan <leo.yan@arm.com>
-Signed-off-by: James Clark <james.clark@linaro.org>
----
- tools/perf/util/cs-etm.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+>      
+> https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git
 
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index 303e16a54445..6f981ea53ca2 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -1102,6 +1102,20 @@ static struct machine *cs_etm__get_machine(struct cs_etm_queue *etmq,
- 	if (pid_fmt == CS_ETM_PIDFMT_CTXTID)
- 		return &etmq->etm->session->machines.host;
- 
-+	/*
-+	 * If guest processing hasn't been enabled, also assume everything is
-+	 * the host, unless the host is known to be running at EL2 (VHE).
-+	 *
-+	 * This matches Perf's guest handling in machines__find_for_cpumode()
-+	 * etc where guest machines are only created and used when perf_guest is
-+	 * set. This also guards against accidentally using guest machines when
-+	 * pid_fmt can't be used as a hint (per-thread mode). With VHE, EL1 is
-+	 * always a guest so keep using the guest machine to avoid decoding guest
-+	 * trace with the host kernel maps.
-+	 */
-+	if (!perf_guest && pid_fmt != CS_ETM_PIDFMT_CTXTID2)
-+		return &etmq->etm->session->machines.host;
-+
- 	/*
- 	 * Not perfect, but otherwise assume anything in EL1 is the default
- 	 * guest, and everything else is the host. Distinguishing between guest
+Gr{oetje,eeting}s,
 
--- 
-2.43.0
+                                                Geert
 
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
 
