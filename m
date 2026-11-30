@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B14A606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:37:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02A9606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gYsVSRp+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tYkMI4qK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XTVCSQmF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ALhtY5Be
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=; b=gYsVSRp+GwUn8s
-	DfvPqW1orxgWCkA2e7FNntVWVGZcadi96dvO1+kLt5BfJGJ+AUFcZam+rjmqstCBDHQejfwZjxD2G
-	S1FViSuEX/U5lq923BjWb3Lx+JVuT14gq9XdEbQhHy0UgdnshQc3FGMsJnkS99B/g2EMnbXjud6kK
-	PNJ75ZQW083Yc4x6CE4wF9hjQT08RmbGh3+jEyUo/Zfw1Kfm2vfRxjDXH+OxLn2u1RJ+E1oLUp9AJ
-	gWmI6vYOIkQHfie8oX8bMVOhHxy+iHAsQG0GDDKokAgccEyyxiYqRIaLgRE4SA16Z8jBsaZTBLKz8
-	gCMP5DFSyWUfc+i9ehMQ==;
+	List-Owner; bh=Cj7SJS22ovWqVoAONdLtsgSUP7ccYKoEdjqfmFBZwl4=; b=XTVCSQmFa0l+2I
+	ZuBSgc98flgUgP1c+av3cYVXwJiqYfDNCGSFx5o9+JO9dg/L9NpB5NQEnQpaNKcvYLY1DSNU3P4mi
+	DuzpqQdOVeoAldOw/d6QFtSKDRFArTFHKWs5rvvHnWXltH8sEUWkcdvT77gC715t1fJwklNP8RHHD
+	cTEcyzBgSaWq8OwgFVW1JjqYAaJVvCBkpmHT+9J/eoyNrBbF6nZOeEjxWojNzfBfzsD1lkUBYsNb/
+	+F8hf9U5ZCuaMBNzTJo4WruUigraRctPQ/yqLueH2w4iU4pgvSdTJjtQ/EcGHipcFojNLmwCtS3i1
+	TVWOdxTJC5U21ZZ63bXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXv0Q-00000003RZW-1swu;
+	id 1xXv0Q-00000003RZi-2FlV;
 	Mon, 30 Nov 2026 06:36:54 +0000
-Received: from mail-pf1-x430.google.com ([2607:f8b0:4864:20::430])
+Received: from mail-pj1-x1033.google.com ([2607:f8b0:4864:20::1033])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXv08-00000003RNf-2mUe
+	id 1xXv0F-00000003RRq-3eA3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 06:36:42 +0000
-Received: by mail-pf1-x430.google.com with SMTP id d2e1a72fcca58-8a9f9473029so7582931b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 22:36:36 -0800 (PST)
+	Mon, 30 Nov 2026 06:36:46 +0000
+Received: by mail-pj1-x1033.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso5214068a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 22:36:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020596; x=1796625396; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796020603; x=1796625403; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
-        b=tYkMI4qKqIWcPMoZi9pRi7s9Ah8aDs2fPAKQeXAhHnwncjZ0YXGKSsLHNBlLtMJiTF
-         5lyKmPRN5hXHSOs9jfL8A3uwilPmMJQPXdkT0RFg7bJU3NX9ami8UGer5UBZpJONqnDj
-         RnSusiY+ilEwR0QZNpXHeuC6cmLPnA4OnuUtaMEVzwRNQjhOkMzjwrTsukAPAApsXZUG
-         Oa/PV5yqM3aNPH9gCpihMwVvyr9ztEjWIlMygXGHqngyMr4JyWdm7qWEReolwzuVuQBN
-         5ctzU0k2t5qP9TVQNun/TUx7EIdZE2zAd1zDN4dJ88IR/SUQ9dVRTz9KVt7eX2bviY1h
-         6xaQ==
+        bh=Cj7SJS22ovWqVoAONdLtsgSUP7ccYKoEdjqfmFBZwl4=;
+        b=ALhtY5Be4HjTPcGCW90oeXs4wMofy6TVHIyYBH6X+kCm4Eonlc/yox4KbrDW1jBi8R
+         i3vTuBgZYqmtyhWP4jlfmZcAVyWFQxT6jOq/LiEBx7ic76p+KZ4ua7gI7x6d/0pWiRvf
+         VCtu1XLj+BKEV67z92dydH1qgiyDcd5LguYHfVIpn+ONTWPwlLaER3LWYWhhDJKNMyX3
+         9Ea1uY9TEOlxi7k+liLOh0DxmcNata27oyc4phmdHGN5mvkJeCvDFgpGxHh8I5h1AU9R
+         w+yLiI6/C52b0xNuEkeH6LcRQNMAdTF/Dxp8+IZejEZ/BC0w77BdgO1G6Log6k80uC9/
+         fAZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020596; x=1796625396;
+        d=1e100.net; s=20260707; t=1796020603; x=1796625403;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qTrL4/9jM8t7yAmF2IG8ye/8M/WX8AYVFJWYbaSsj7w=;
-        b=e/MzCkDkwOc+Se7O7NjnL9D7bSRIc4UZ5rVcDMUYEkymooa00wOaYyTb+tLErvWOv5
-         yJ7Pw6YN0MeoB+Ufzzq39lmnERHJriV21xSp4R8vkpHfWWTUHYC47wMO8e1tZspLI0sH
-         Xn1QpsbWduQ5OSkcRPf0yy8wF6Jxa1VvWROZaOjGF8/FjusMUTtLATCt1XR91hZ6rp9a
-         C4bPpK9ofCsUJ2czppMARzGbWLdOpP/v2iFM/vJxm/T/CExGWEfcRmYN643C/lFGD6bW
-         s0FtBreXsHwyxIHHDvm4BBKfwRpOWXlLV23MbMSbPDqgQOlXpDvtZ13XPxnn+VfJa56Z
-         sKEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtHN0RIzhAgPUo5GsI3y9hiqjmC1BfyawNR6QkVLwA6y2zXc8Mjt2ilWHVYzifnDPNztb6L5/JtPvRHGCrCLqP@lists.infradead.org
-X-Gm-Message-State: APuU4Z+Y79UOaZFBokGng3dWTZpzzI+IpTgr0Jd4FXYHd5qyqT+hOOME
-	ttH+WUbENOGr8z1cHbd28DidSjkMz/MCsG53zkwnwdAQ2s/JcANiKOzs
-X-Gm-Gg: AZFdTZe10jxTDdqahfGj1b3AkPs3LwUh6zN1kBhwsazRkoUOSXxX4kxGmotS2KZQcuc
-	pbews62COUvBs1rh7LvSIUV8QTxX42tFdN/G/Px+sLk3FrtnlkF54fdhrhUxkiwn25PEZM3kNgq
-	u/qXg+NHJwwLknxn0+OrQjC0dGLe4y0WCZcVxGcVwvbin0X8vQjTy+KiOaYr8n6I2U2EviKwFgM
-	lBypmsgOsJnTazl9k9D1RWvErtiWBvgRMgi1d06efDVKrfjtuhPDlzeNcoRO0+LYDci3ETx6M+d
-	5tw/kRbeQ7lrc+yyvKvu08XpVSrzzBJUJzTeIjC54NFqkNDOObpX7sL3ddy/jX3Z3BEO7brWuc/
-	M5o9KYyZJR67iUJMiwuKbRW2GGDx8Z3DHrLnksDcMhDieWDLv++Vmz3BODGDPhpcbKrbBG/bNQd
-	impFUIjKJKIha6Sd+pm8Lw3Hx62Qi+a2n6qHU8NmVGE9G9Vp5IGEU8inXzlpqFFFx0iJzbVbtIN
-	rzBsVwhgXafP/l9oZWECEq+pOVhJigiitcGeuLOVWVKdHspkTM0dNYXfrF/DaKlifTEgyzLODgw
-	6U0EwQxDtcTL6AWispT5wdy7K6Y=
-X-Received: by 2002:a05:6a21:7d05:b0:3e2:13d6:812c with SMTP id adf61e73a8af0-4014c94a647mr34096636637.32.1796020595631;
-        Sun, 29 Nov 2026 22:36:35 -0800 (PST)
+        bh=Cj7SJS22ovWqVoAONdLtsgSUP7ccYKoEdjqfmFBZwl4=;
+        b=TPkbWozRiuS7KDidlLdOxCIy0sOjCBgDstfeHRny7obgArrndoorwD3w4IumKv6Q3S
+         LkfGZvUkloWHFETvmFrx2KDbgEFW5wmLJTtqMLiXmU2g9TatbB6p3mbhFAHBcKz4r56o
+         bs3jR41DqaLx2Wz12UzuI0IVfEKBPmnGNsZxxTSyEIBxIkOclJCFH6HVTU6c52xGxU2b
+         oAPB77BThpmTdm2T8ZRV8MxUNCrq0JU2HtDZdqDNENL12264x/vg0gL38u3yw2tOsnSF
+         EHGVJfgEBCyuVKde2suUZt8n5r3UuVuEeAo1HRvmspmmcgW5O1cOo9CQk2hc/ljZ34Hn
+         fJQg==
+X-Forwarded-Encrypted: i=1; AL+hErFEvO207J3aR1ITBV4v1IgNKQ99JQzhwqro6UXddnaYiXw7z6FbNuGD1IODC4picc+UoYcnDnqa7ivyVBfrMPEm@lists.infradead.org
+X-Gm-Message-State: APuU4Z8lQW8gqiauCF7yHHmC239pwypbcNUtC097U9SOV1Uh4tmTJwHC
+	CQgvZNijKUeETx2GLzZeynsk40/UdOYRuxWK4hwqClH1eztv0ZTVYfE3
+X-Gm-Gg: AZFdTZf327A6Ofo8I44T2Y4y2n6qgTpjvUfOTxdtYAEIPluFUyU9/DtKBamv5fbdBrs
+	O0SkDS4VkAa4tgc8FDyeSNwN3dPi5CSj9qJmHlwnlVrLrTKdgmLu24nrmZnZ94sFn96r5NPHT36
+	e+OQTnOIeTgFWEMCz7LozlNI4OQ3g3KMDbVtO8Aob2Tfs6sGi7h3mywqgzKldvssmTCsolRIFDN
+	q/07eHkhpfOefMa3I4+EP51KqyuhzxFdGuJuzJosdS+FwaAtxwC7HSFb0k54grXRma5/jbm8sdv
+	KVj7uf+TvbkV5PSqg8jjA7mHoLl9IBmhud+WN0K+mzhGD0soSJ9S2eY/5m7U7xXJVTOB+nMU+eF
+	ZLM5H049czLuD8x9J7e3xxkYdTCwJVPyYK14NQRdKUJHYCHQz0nu5FCzo4UBtL/0jSMfTUDF8pR
+	0vcFDf9LRo1YbLKUFCCQN2fNiyTU+TFnIauQ+TKGpuosW2wQU0m/zuEg+OAetQTzLDNSbSqmeGW
+	vR134PMKGpROjHnI5GJeNuFyV3GvfNqfXOIWLrRdCOC81GlFOv8RR6n9dvWQHzJtPdlkB3RvsZ1
+	KNEU3qgWzEEj/521gUXaZbBJnlc=
+X-Received: by 2002:a17:90b:39a7:b0:3b3:bb55:d9c with SMTP id 98e67ed59e1d1-3b41c7b5dfamr31954328a91.2.1796020602889;
+        Sun, 29 Nov 2026 22:36:42 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c14fsm17025929b3a.15.2026.11.29.22.36.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm50851254a91.4.2026.11.29.22.36.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:35 -0800 (PST)
+        Sun, 29 Nov 2026 22:36:42 -0800 (PST)
 From: Inochi Amaoto <inochiama@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jonathan Corbet <corbet@lwn.net>,
@@ -108,9 +108,9 @@ Cc: linux-doc@vger.kernel.org,
 	linux-phy@lists.infradead.org,
 	Yixun Lan <dlan@gentoo.org>,
 	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 2/8] phy: core: Add common helper for get phy phandle by index
-Date: Mon, 30 Nov 2026 14:36:01 +0800
-Message-ID: <20261130063607.294823-3-inochiama@gmail.com>
+Subject: [PATCH v6 4/8] phy: core: Add phy bulk data helper functions
+Date: Mon, 30 Nov 2026 14:36:03 +0800
+Message-ID: <20261130063607.294823-5-inochiama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
 References: <20261130063607.294823-1-inochiama@gmail.com>
@@ -118,8 +118,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_223636_758749_01CE52C2 
-X-CRM114-Status: GOOD (  17.86  )
+X-CRM114-CacheID: sfid-20261129_223645_107644_15165F88 
+X-CRM114-Status: GOOD (  20.38  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,112 +139,210 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two phy helpers use index to get phy phandle of a device node,
-add a common function for the future reuse.
+Add several helper functions that allow drivers to operate the many
+PHYs in one operation. This can relieve the driver owners' life who
+needs to handle many phys, as well as each phy error handling.
 
 Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 ---
- drivers/phy/phy-core.c | 57 ++++++++++++++++++++++++------------------
- 1 file changed, 33 insertions(+), 24 deletions(-)
+ drivers/phy/phy-core.c  | 120 ++++++++++++++++++++++++++++++++++++++++
+ include/linux/phy/phy.h |  38 +++++++++++++
+ 2 files changed, 158 insertions(+)
 
 diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
-index b7550ca37e66..efbd7e139dce 100644
+index 5004d28b167a..6991e5359afb 100644
 --- a/drivers/phy/phy-core.c
 +++ b/drivers/phy/phy-core.c
-@@ -697,38 +697,55 @@ static struct phy *_of_phy_get(struct device_node *np, int index)
- 	return phy;
+@@ -1100,6 +1100,126 @@ struct phy *devm_phy_get_by_of_node(struct device *dev, struct device_node *np)
  }
+ EXPORT_SYMBOL_GPL(devm_phy_get_by_of_node);
  
 +/**
-+ * _of_phy_get_by_index() - lookup and obtain a reference to a phy using a
-+ * device_node by index.
-+ * @np: device_node for which to get the phy
-+ * @index: index of the phy from device's point of view
++ * phy_bulk_init() - initialize multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to initialize
 + *
-+ * Returns: the phy device, after getting a refcount to it; or
-+ * -ENODEV if there is no such phy. The caller is responsible for
-+ * calling of_phy_put() to release that count.
++ * Initializes the PHYs in array order. If an initialization fails, all PHYs
++ * initialized by this call are exited in reverse order.
++ *
++ * Return: %0 if successful, a negative error code otherwise
 + */
-+static struct phy *_of_phy_get_by_index(struct device_node *np, int index)
++int phy_bulk_init(int num_phys, struct phy_bulk_data *phys)
 +{
-+	struct phy *phy;
++	int ret, i;
 +
-+	phy = _of_phy_get(np, index);
-+	if (IS_ERR(phy))
-+		return phy;
-+
-+	if (!try_module_get(phy->ops->owner)) {
-+		phy = ERR_PTR(-EPROBE_DEFER);
-+		return phy;
++	for (i = 0; i < num_phys; i++) {
++		ret = phy_init(phys[i].phy);
++		if (ret)
++			goto err;
 +	}
 +
-+	get_device(&phy->dev);
++	return 0;
 +
-+	return phy;
++err:
++	while (i--)
++		phy_exit(phys[i].phy);
++
++	return ret;
 +}
++EXPORT_SYMBOL_GPL(phy_bulk_init);
++
++/**
++ * phy_bulk_exit() - exit multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to exit
++ *
++ * Exits the PHYs in reverse array order. If error occurs, all exited
++ * phys are inited again.
++ *
++ * Return: %0 if successful, or negative error code if one fails.
++ */
++int phy_bulk_exit(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = num_phys - 1; i >= 0; i--) {
++		ret = phy_exit(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (++i < num_phys)
++		phy_init(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_exit);
++
++/**
++ * phy_bulk_power_on() - power on multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to power on
++ *
++ * Powers on the PHYs in array order. If a power-on operation fails, all PHYs
++ * powered on by this call are powered off in reverse order.
++ *
++ * Return: %0 if successful, or negative error code if one fails.
++ */
++int phy_bulk_power_on(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = 0; i < num_phys; i++) {
++		ret = phy_power_on(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (i--)
++		phy_power_off(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_power_on);
++
++/**
++ * phy_bulk_power_off() - power off multiple PHYs
++ * @num_phys: number of entries in the phys array
++ * @phys: array of struct phy_bulk_data to power off
++ *
++ * Power off the PHYs in reverse order. If a powers off fails, already
++ * power-off phys are powered on again.
++ *
++ * Return: %0 if successful, the first negative error code otherwise
++ */
++int phy_bulk_power_off(int num_phys, struct phy_bulk_data *phys)
++{
++	int ret, i;
++
++	for (i = num_phys - 1; i >= 0; i--) {
++		ret = phy_power_off(phys[i].phy);
++		if (ret)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (++i < num_phys)
++		phy_power_on(phys[i].phy);
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(phy_bulk_power_off);
 +
  /**
-  * of_phy_get() - lookup and obtain a reference to a phy using a device_node.
-  * @np: device_node for which to get the phy
-  * @con_id: name of the phy from device's point of view
-  *
-- * Returns: the phy driver, after getting a refcount to it; or
-+ * Returns: the phy device, after getting a refcount to it; or
-  * -ENODEV if there is no such phy. The caller is responsible for
-  * calling of_phy_put() to release that count.
-  */
- struct phy *of_phy_get(struct device_node *np, const char *con_id)
- {
--	struct phy *phy = NULL;
-+	struct phy *phy;
- 	int index = 0;
+  * phy_create() - create a new phy
+  * @dev: device that is creating the new phy
+diff --git a/include/linux/phy/phy.h b/include/linux/phy/phy.h
+index c480d6cb42c5..c170d9aeeeb4 100644
+--- a/include/linux/phy/phy.h
++++ b/include/linux/phy/phy.h
+@@ -83,6 +83,18 @@ union phy_configure_opts {
+ 	struct phy_configure_opts_hdmi		hdmi;
+ };
  
- 	if (con_id)
- 		index = of_property_match_string(np, "phy-names", con_id);
- 
- 	mutex_lock(&phy_provider_mutex);
--
--	phy = _of_phy_get(np, index);
--	if (IS_ERR(phy))
--		goto out_unlock;
--
--	if (!try_module_get(phy->ops->owner)) {
--		phy = ERR_PTR(-EPROBE_DEFER);
--		goto out_unlock;
--	}
--
--	get_device(&phy->dev);
--
--out_unlock:
-+	phy = _of_phy_get_by_index(np, index);
- 	mutex_unlock(&phy_provider_mutex);
++/**
++ * struct phy_bulk_data - Data used for bulk phy operations.
++ *
++ * @id: phy consumer ID
++ */
++struct phy_bulk_data {
++	const char	*id;
 +
- 	return phy;
++	/* private: Internal use */
++	struct phy	*phy;
++};
++
+ /**
+  * struct phy_ops - set of function pointers for performing phy operations
+  * @init: operation to be performed for initializing phy
+@@ -313,6 +325,12 @@ void devm_of_phy_provider_unregister(struct device *dev,
+ 	struct phy_provider *phy_provider);
+ int phy_create_lookup(struct phy *phy, const char *con_id, const char *dev_id);
+ void phy_remove_lookup(struct phy *phy, const char *con_id, const char *dev_id);
++
++int phy_bulk_init(int num_phys, struct phy_bulk_data *phys);
++int phy_bulk_exit(int num_phys, struct phy_bulk_data *phys);
++int phy_bulk_power_on(int num_phys, struct phy_bulk_data *phys);
++int phy_bulk_power_off(int num_phys, struct phy_bulk_data *phys);
++
+ #else
+ static inline int phy_pm_runtime_get(struct phy *phy)
+ {
+@@ -584,6 +602,26 @@ phy_create_lookup(struct phy *phy, const char *con_id, const char *dev_id)
  }
- EXPORT_SYMBOL_GPL(of_phy_get);
-@@ -1001,20 +1018,12 @@ struct phy *devm_of_phy_get_by_index(struct device *dev, struct device_node *np,
- 		return ERR_PTR(-ENOMEM);
+ static inline void phy_remove_lookup(struct phy *phy, const char *con_id,
+ 				     const char *dev_id) { }
++
++static inline int phy_bulk_init(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
++
++static inline int phy_bulk_exit(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
++
++static inline int phy_bulk_power_on(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
++
++static inline int phy_bulk_power_off(int num_phys, struct phy_bulk_data *phys)
++{
++	return 0;
++}
+ #endif
  
- 	mutex_lock(&phy_provider_mutex);
--	phy = _of_phy_get(np, index);
-+	phy = _of_phy_get_by_index(np, index);
- 	if (IS_ERR(phy)) {
- 		devres_free(ptr);
- 		goto out_unlock;
- 	}
- 
--	if (!try_module_get(phy->ops->owner)) {
--		devres_free(ptr);
--		phy = ERR_PTR(-EPROBE_DEFER);
--		goto out_unlock;
--	}
--
--	get_device(&phy->dev);
--
- 	*ptr = phy;
- 	devres_add(dev, ptr);
- 
+ #endif /* __DRIVERS_PHY_H */
 -- 
 2.56.1
 
