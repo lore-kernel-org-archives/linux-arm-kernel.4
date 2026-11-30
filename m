@@ -2,75 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA81606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:05:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BC9606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G0aMiXAg;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m8gonyZV;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YOSjEZN/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8jrihXcDVOCzexP0oTMBPwUP2nut+QtLfLZJFa0HJes=; b=G0aMiXAgszv2Ve9HkNU3z4Pt8h
-	0QMqAnENor8w0zVR6msKAMnnTy8EHPSExd47BIuH9MEiXf0Q4filNfA9xIKoXtTpfhniowoG+7nWm
-	h9YFL1ckxV6iy3iBuJgUNmRCRX9wR3HHRS+goGHUtyv9lQaIP8RT++omssQWn5QQ6HAUjTqOjyYpo
-	AE9siGKI19ZQz56zO3F16f9RvEFJ4Ub8xxEhU4MUOuYtc/Ozp/iHz8cmFwaJsRvtujMxzWmtkfjWc
-	k2HhdIIj9NzvPFCHFd624b0HTNw29hkXYMrFGPHVDOMoKni27W3q3U/a0HQyRJ+z+m1SzuNcK3HT7
-	e4VzWNDQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=YIXEI30CSEfKrA2Q9p0XCjFQgHU+l/9NVAgXmUSyV58=; b=m8gonyZVTVYKqo
+	e2RxVEfRA40zZY25CCvDNoucJHv207bUIp2ph28AV0Rp1xK/YhfV3wZS0zt60o218XKoOywOTHJyS
+	C1I78/LUK/HYT3hnuLbIJxDgbS5ooaS+bLqa4A1LuZPPBpTdmfzpL66D/zX9UPCT3oI4Xw0HUVUQD
+	fYzoM2StgzU6hqWdDfrYuIQNY+uYF1Ud0kGOG9MIGx/tzRtWMQGdH7SGF6sZsHK0tQ+NrqK2K3/1V
+	jCGevQ0qaYwaCqe077RkdJORUsFQtW31PlfnzKH3qMKpJgrm5UEkIwpLmVhmpXKiwwEhon+tgjhzc
+	LFqMAJkGXRU2mVJfEcMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3fZ-00000005572-3g1z;
-	Mon, 30 Nov 2026 15:51:57 +0000
+	id 1xY3kq-0000000576A-3dxt;
+	Mon, 30 Nov 2026 15:57:24 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3fX-0000000556g-2QbB
+	id 1xY3js-000000056YH-0lKH
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:51:56 +0000
+	Mon, 30 Nov 2026 15:56:26 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2580C1595;
-	Mon, 30 Nov 2026 07:51:51 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 85B3C3F86F;
-	Mon, 30 Nov 2026 07:51:53 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 49BD71595;
+	Mon, 30 Nov 2026 07:56:20 -0800 (PST)
+Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8A8323F86F;
+	Mon, 30 Nov 2026 07:56:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796053914; bh=5UTm91gIUApYbdWmAQ8KOVzlcRZScddCvW9pwh1h5TQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fbEvmeJ9tt10GMAOqN5fXdGet2XONTdUy++YIwGUHBLrq87PhI3Z8Azpr2tu0yJX0
-	 pogn0y7orlSs0sZ85g6awgc1zv8nPZrbUT9XmzN6aRPNUHT2rHWaF8WHp1vNI4tnAk
-	 lSUudPtPkwqJwIxQOYqdijlumcjwf4miY8Hykh/M=
-Date: Mon, 30 Nov 2026 15:51:51 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Amir Ayupov <aaupov@fb.com>
-Cc: James Clark <james.clark@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Daniel Pereira <danielmaraboo@gmail.com>,
-	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/4] coresight: etm4x: Skip features requiring
- unavailable events
-Message-ID: <20261130155151.GM861809@e132581.arm.com>
-References: <cover.1795196854.git.aaupov@fb.com>
- <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
+	t=1796054183; bh=ypV+MiIfbJq6KqIuU4AO42mPuT5vHbV+Y+r3rsmn80w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=YOSjEZN/0o0HfAjhg34zMCLjTvJ4py8YkDjUxS4sjwI6PytQTaQfRjM27bM6iEnWk
+	 m3gHVHvY1eKRkt3tkLuLJM9i5JBhix6CY/c2m/HItEK7rjPAjtb4eLYsIdsw2GFDPE
+	 uLDlHEx0vu4oZtR2/ZC+LyhKfNDv/3fyGJus/P2w=
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	lpieralisi@kernel.org,
+	ruanjinjie@huawei.com,
+	liaochang1@huawei.com,
+	ashok.raj@oss.qualcomm.com,
+	maz@kernel.org,
+	kas@kernel.org
+Subject: [PATCH v3 21/44] efi/runtime-wrappers: Permit architectures to override IRQ flags checks
+Date: Mon, 30 Nov 2026 15:54:43 +0000
+Message-Id: <20261130155506.118408-22-vladimir.murzin@arm.com>
+X-Mailer: git-send-email 2.24.0
+In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
+References: <20261130155506.118408-1-vladimir.murzin@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075155_693830_2D30A921 
-X-CRM114-Status: GOOD (  22.42  )
+X-CRM114-CacheID: sfid-20261130_075624_302535_F9CABDBB 
+X-CRM114-Status: GOOD (  11.97  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,94 +74,90 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 10:54:32AM -0800, Amir Ayupov wrote:
+Representation of IRQ flags on arm64 has recently changed. They now
+track both DAIF and PMR state while remaining compatible with the
+irqflags API by encoding the state in an unsigned long.
 
-[...]
+While the generic check can still detect corruption of the IRQ flags
+caused by EFI runtime services, the resulting error message is cryptic
+because it does not understand the arm64-specific representation.
 
-> +static int etm4_cfg_check_eventctl0_support(const struct cscfg_regval_desc *reg_desc,
-> +					    unsigned int nr_event)
-> +{
-> +	u32 requested;
-> +
-> +	if (reg_desc->offset != TRCEVENTCTL0R)
-> +		return 0;
-> +
-> +	/* Parameters can change after loading, so check all writable fields. */
-> +	if (reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM)
-> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
-> +			    reg_desc->mask32 : U32_MAX;
-> +	else
-> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
-> +			    reg_desc->val32 & reg_desc->mask32 : reg_desc->val32;
-> +
-> +	/* Four events use the full register: do not shift a u32 by 32. */
-> +	if (nr_event < 4 && (requested >> (8 * nr_event)))
-> +		return -EOPNOTSUPP;
-> +	return 0;
-> +}
-> +
->  /**
->   * etm4_cfg_load_feature - load a feature into a device instance.
->   *
-> @@ -149,6 +171,7 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
->  	struct device *dev = csdev->dev.parent;
->  	struct etmv4_drvdata *drvdata = dev_get_drvdata(dev);
->  	const struct cscfg_feature_desc *feat_desc = feat_csdev->feat_desc;
-> +	const struct cscfg_regval_desc *reg_desc;
->  	u32 offset;
->  	int i = 0, err = 0;
->  
-> @@ -162,12 +185,28 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
->  	 */
->  	feat_csdev->drv_spinlock = NULL;
->  
-> -	/* process the register descriptions */
-> -	for (i = 0; i < feat_csdev->nr_regs && !err; i++) {
-> -		offset = feat_desc->regs_desc[i].offset;
-> +	/* Validate every description before deciding whether to skip a device. */
-> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
-> +		reg_desc = &feat_desc->regs_desc[i];
-> +		offset = reg_desc->offset;
-> +		if ((reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM) &&
-> +		    reg_desc->param_idx >= (u32)feat_csdev->nr_params)
-> +			return -EINVAL;
-> +		if (offset == TRCEVENTCTL0R &&
-> +		    (reg_desc->type & CS_CFG_REG_TYPE_VAL_64BIT))
-> +			return -EINVAL;
->  		err = etm4_cfg_map_reg_offset(drvdata, &feat_csdev->regs_csdev[i], offset);
-> +		if (err)
-> +			return err;
->  	}
-> -	return err;
-> +
-> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
-> +		err = etm4_cfg_check_eventctl0_support(&feat_desc->regs_desc[i],
-> +						       drvdata->caps.nr_event);
-> +		if (err)
-> +			return err;
-> +	}
-> +	return 0;
->  }
+Permit architectures to override the IRQ flags checks and associated
+error messages, while keeping the existing implementation as the
+default.
 
-Validating EVENTCTL0 here seems redundant, as built-in configs use
-fixed values.
+Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ drivers/firmware/efi/runtime-wrappers.c | 38 +++++++++++++++----------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-For dynamically loaded configs, I still think the ETMv4 driver should
-handle resource allocation, validation and register programming in
-dedicated functions, such as etm4_pulse_config(). This would avoid the
-need for the validation above, which checks EVENTCTL0 alone and is
-insufficient for other configs.
+diff --git a/drivers/firmware/efi/runtime-wrappers.c b/drivers/firmware/efi/runtime-wrappers.c
+index 20d63d028922..4b633132f707 100644
+--- a/drivers/firmware/efi/runtime-wrappers.c
++++ b/drivers/firmware/efi/runtime-wrappers.c
+@@ -151,6 +151,28 @@ static bool efi_rts_abandoned;
+ #define arch_efi_restore_flags(state_flags)	local_irq_restore(state_flags)
+ #endif
+ 
++#ifndef arch_efi_check_flags
++#define arch_efi_check_flags(state_flags, caller) 							\
++do {													\
++	unsigned long cur_flags, mismatch;								\
++													\
++	cur_flags = efi_call_virt_save_flags();								\
++													\
++	mismatch = (flags ^ cur_flags) & ARCH_EFI_IRQ_FLAGS_MASK;					\
++													\
++	if (!mismatch)											\
++		break;											\
++													\
++	arch_efi_restore_flags(state_flags);								\
++													\
++	WARN_ON_ONCE(1);										\
++	add_taint(TAINT_FIRMWARE_WORKAROUND, LOCKDEP_NOW_UNRELIABLE); 					\
++	pr_err_ratelimited(FW_BUG "IRQ flags corrupted (0x%08lx=>0x%08lx) by EFI call from %pS\n",	\
++			   state_flags, cur_flags,							\
++			   caller ?: __builtin_return_address(0));					\
++} while(0)
++#endif
++
+ unsigned long efi_call_virt_save_flags(void)
+ {
+ 	unsigned long flags;
+@@ -161,21 +183,7 @@ unsigned long efi_call_virt_save_flags(void)
+ 
+ void efi_call_virt_check_flags(unsigned long flags, const void *caller)
+ {
+-	unsigned long cur_flags, mismatch;
+-
+-	cur_flags = efi_call_virt_save_flags();
+-
+-	mismatch = (flags ^ cur_flags) & ARCH_EFI_IRQ_FLAGS_MASK;
+-
+-	if (!mismatch)
+-		return;
+-
+-	arch_efi_restore_flags(flags);
+-
+-	WARN_ON_ONCE(1);
+-	add_taint(TAINT_FIRMWARE_WORKAROUND, LOCKDEP_NOW_UNRELIABLE);
+-	pr_err_ratelimited(FW_BUG "IRQ flags corrupted (0x%08lx=>0x%08lx) by EFI call from %pS\n",
+-			   flags, cur_flags, caller ?: __builtin_return_address(0));
++	arch_efi_check_flags(flags, caller);
+ }
+ 
+ /*
+-- 
+2.34.1
 
-Since this patch should not depend on refactoring, I'm happy for it to
-be merged:
-
-Reviewed-by: Leo Yan <leo.yan@arm.com>
 
