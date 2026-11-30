@@ -2,119 +2,140 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E01606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:23:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B2606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dhVghkqF;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=fxO2k8EG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1+omMDk0;
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=kYDr6lYt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SSwE06Q5bCdNRDKCz0yQZxvN6HocY2elcFOoCwnovr4=; b=dhVghkqFBIwLnG
-	+wW8SaAdyEjTOBFRMDhZyPCcUoWKFA5ybRarvGEqjAaHjKe6233NX+wZPyqkOWBcR+Gu2J8v2vKx9
-	whKiLfSswSC2ZJjxXW6Z07dGPB9hzF1Q9YEtrmjzNM/ry5lDt9IWwn7X7Vp8ZFCtfDptdbBWZ5P2o
-	MfJUfFQ+4lKtk8m3b9TAXyLMSed8WrBHP905YAZlgtFTPleREsBoftTHjAZKIatNE/k/tEYmC9bAg
-	yTwOsoLD41dPrnxmrtfWyZmc/rmupUOuoew6/YmQICBTkabXkAFFtlecIIiJ455q42sdL/OSeJgxx
-	WG/RlumNGeQ/17gsE79Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=; b=1+omMDk0d29zVtEzjW/1yWqHVz
+	o1mMJDtHHmhHNkopGrPtm5hRscTqfBPpiOz+S8dJUsdJXccIzMcYiFMUrW5RQIfBd8vqOtlYQX0Pq
+	EgeqrbSZj2b5M6upOJ85ST4a5JneOy3Jqbk8X+XLJFOHMaNPO1ah/xoIwZPdv/4M2BVnPq9tEFAmE
+	hhl3pAO3bF813TlqA5tqsxSXY0o24DcJnhtyKc+1wsS7gWDCdJ9JyWlURbPecZ39P97h2W4AOQ+rk
+	piF5sDiCDZNDYj+n8sbkfQo3MD3JwMnZbLFWizin7Nvcs0VALaVa3KI2+9dwaG4/nGxql2OtQOEI4
+	bvZ7wysA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY256-00000004peZ-1tc4;
-	Mon, 30 Nov 2026 14:10:12 +0000
-Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f])
+	id 1xY2IU-00000004ryX-0UJj;
+	Mon, 30 Nov 2026 14:24:02 +0000
+Received: from mail-westusazolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d000::] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY250-00000004pcm-1KoZ
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:10:10 +0000
-Received: by mail-ot1-x32f.google.com with SMTP id 46e09a7af769-862bb0a189aso4491204a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 06:10:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796047804; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qbz5g1kMvnEBZlFhOkV471kvEevv10htKDi9xXnRuCIk6f/t1MeQ5aVW+P62B10Odn
-         GHYY4By6lKAHsEBiiIJO3lsT7VlIKnax1NrYbXVOR6wwdj7iWr5mIczewnChSc8haeYQ
-         eLZR+Z9DcMsIkbw2aze8Ig2KvlWSfOlaIEkvhaMwOKSWcQ3HJoQE/ONCbSA8+ubBKwPM
-         VLqX7NwyXAnbTnE6SakJqen05wGYCCzYeNl7amgXxqNnO+nQC+x1ZMrFC0dfpe5FSaHZ
-         ruttjT1WhCwnyZ0mytlJFx0JRKHScovmCKNuYOaUDueOUZ53vqefmZn6AMy/yZlkgfkv
-         W3Cw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SSwE06Q5bCdNRDKCz0yQZxvN6HocY2elcFOoCwnovr4=;
-        fh=35cnVYwtWl1tgL+qoDxu8cV+k6rPievPAKBPB/NJ/iU=;
-        b=A28uKybi0GbVClSYJwqwqx8r2+QsHF1L1xoF1wlqpy3b0m/4HIzyy2P82bEVmrJ+ob
-         X4HQUQGV3IIRNF7GXfdeorlQOlVCVOVZQPbX8V2ruS//KvNlWc7X1rT/bBZ+2SXd2usG
-         UpglGWKD8du594bX1PVqY+5TKrrXdfpwSbgfeiWlXm1Ig5QkqAA5ot1ocj1se6tAxpLd
-         Gm6Te1i3gx6XO37dxzESH804oYZE+PwhFK4mDx71xvW6m/qglzWfqNQkM/N3ZyiWdRNw
-         w/f/3Qm+TrQAsviMp57uXrfy+2jDyADxJh2GR9RkxwhK183ths5bLzO5JMokO7kcbTtW
-         qfXg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796047804; x=1796652604; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SSwE06Q5bCdNRDKCz0yQZxvN6HocY2elcFOoCwnovr4=;
-        b=fxO2k8EGyVTZRohS5InTzyzm2ofPAqqELfw3y1UvK0DNGuy/jeF/gDkF4Qm3OMlClr
-         VThEtajgEhWnsDh0Yag0f5cEJJBKeiyg2MHo6BHOJHN+JztYP1ouLb29v1BnBwPSkxdM
-         2r/YM/N2j1LgnL7YyAOH3n15EFDqIzODbHrszvd3IPl6UmYqhM8cwG56YR36aBEU2to2
-         DfeYGv25TUN3kM5x2yG+xmoV9tRGYvNF1Upfpb8nPHsXRBE31jnFmmrdu0Uv6dYxTLmv
-         ea9rk/j6IyUf1izchSceiGYicaFJoSZ/Y+M33sVWIeabYQMWGqobx44Eu8zXiRBFSQ5P
-         mx/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047804; x=1796652604;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SSwE06Q5bCdNRDKCz0yQZxvN6HocY2elcFOoCwnovr4=;
-        b=1vYu+zAGgmQuuy6niLf5EhucUmis840FCLt/pxe+3jWbVvYuBZo5tNTc8WxdEEbNWz
-         J7IpZMpWpOBopZ2nDCyb8evVCfyIMjoxFCRLWgAjNWqY7ZlMij4iQ/d/yKUiClVWuzr6
-         Sqc2DOF4xaheOK4StN/bCwfBASt0pqjZ3Dj3yGBhfWzTL5CxWY5r7SwGbzV8SG3CxYRM
-         TZowzPJ9vO7Kx8LYAe8+PakD5eyhN63mawVn3zpjFfNPbhhem9pvHc5z4qT/OM0m0nHV
-         SW8dMPJwKvQBGb2OIWI/QF6kxBDJ8Y45kHof5Nk9W7882UspEjfNV0WykVcaKAB7NcJG
-         spoA==
-X-Forwarded-Encrypted: i=1; AL+hErEj46yM+Jl4XsKuGG8TNFHkmnO1JhIijyrZsVD72YK7X4hv0E9Cp87Ivsf6NfpB7Qh/HPXIssWlcXOiDTsdEqDS@lists.infradead.org
-X-Gm-Message-State: APuU4Z+hJRDAVuM4AAHCAj9Qd0JGl5QBDoROeDz2ePnROTkwFO9+Ux4j
-	s5A3AzIogj+9UVZeFmrDDTii5TbjgerzhVmkqOzOiXPfjrmDbTnra24g/IIoYZcHVGQ/0pNqis2
-	WZxnVTMhJrn40ywivSLfeA5c0VljYYw5bQr7Ogj+bPg==
-X-Gm-Gg: AZFdTZfDEc3NY1b44s3y70bzkG+WSiy4l1vPJH/eFXDm9tVyZY1IMLQqopfjn+MTqXo
-	3GxfiKtb9vwLHliDY2Q4lC7Re748QGM7LoCE0swFpmEPNCVZkNwBVQ7eD0X+TffAs/H2tEq7l3n
-	Sq7mmlHmmxLOYtlyFQ4HzNuSSx+KH7ZxNVGrsDpNL512YzPIEPI4lsF7fzCH21gLOiD1+GeGmi9
-	/v6OlMFbDIwlEzQ6PXbxRRurtUrItXIVxL9CCflJAjRnsO38vYi6E/oZs7IxdTVgxYozHlVwbxh
-	GAWPbytGYVv6Fev661XCLr6if4hoLveAJaUtsJiY1v83Mrdul/sEGEiE6/0GfdtDofBKjvJAOUF
-	Yw5gGQYB5a1n+kTMDr2z2KD/66W/aldZbLAEEMJn0ePw=
-X-Received: by 2002:a05:6830:34aa:b0:862:b979:866e with SMTP id
- 46e09a7af769-86315674ddfmr41095171a34.12.1796047804163; Mon, 30 Nov 2026
- 06:10:04 -0800 (PST)
+	id 1xY2IR-00000004rxd-36vD;
+	Mon, 30 Nov 2026 14:24:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D5S8W8E+IWhp3GjQVGcVceHDfE629M1uGiR9yIQc1Wy77p7TCNWDalup35tAL3rJGICIiuqGP6p/nZndMo0kZSwLJew+7sXo9h4evNnCw/chvV6qWrJCGS6Ju3QkQo2eaGLaNeIc3tj3uqKOb8V+afPECzhj5PjUFHABBA0vdk/EF0xlujcKzeKwitYv7sncKQ1tcXS4g8qf5pUnnHbQabBSkGr32aYQwbcc8jRag1VbMPUSFlJU7jbWWz7MTGxUgvIVMch9eeF+uAJ3BS9Cwzd3KJw88z1NSYT+TPIu7KU8omYGbyKLpFb2Gkd+sQx2jOtDPVvz2Q8GrtqsWFefSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
+ b=XUkxDU1ML9PrPT93J1/mKslp8H6nNs11M9zXraWHgxcWLaVCMT4gc1X3ixTdWaIE6k4Z22YKN5VzCIgyCuW7Qxw7HhYjOKUMy+cd7FpZfaQ1jVGbrag86GVNE+Hz3oyD14Fa8bqzoklxhGkXcs8gFOd9xx8pqoOkcLZ3UukMzbSNdtGRJlxRLiy7m1MCqHDlCgzW8RY9QHHKpNAvgnZHQBUmFv1O5lbRRyimiwIbK5rfnWoSL4GLgK091Qd9X7vJRVF2fE9bjEo1K9S7FTmjCBTzy120qNBsmsGYE8HV2aykE30IzirP/Kf79W85dSONYIFe69KyE6Da3MWNHdDMUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
+ b=kYDr6lYteBDb8fxo3MJg/JRspkmtwBVFL2C/wDu9sO2fAyf5IfGPYHXqKHnj0Yx+ytsVGGpX0R+rYvVJ6Ik0cP5TosqCD4LttmV2guHp/6Sfqru0IfE+YzNDR9egNQq+NyMNLFB54MSUjyP2sgzABlAi94eRh3Fv96z+r/nWdDJktfN5YKbmrXzz8AiIW2HfwtWT6XfXIazHevXon56tgvYLGUMXhVplMbXw7Ubntp6/8+byoHkuNKBO1KA23iEhCcI51G/utUYuhPu3DrU4N4an0dInQiu+HgdZuq6dB5+BZLs+7yacUE/xprEVL5Q78KjlT7fijnEP0LocYTOoeg==
+Received: from PH0PR19MB997338.namprd19.prod.outlook.com
+ (2603:10b6:510:3b1::18) by PH9PR19MB682776.namprd19.prod.outlook.com
+ (2603:10b6:510:3f2::23) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 14:23:51 +0000
+Received: from PH0PR19MB997338.namprd19.prod.outlook.com
+ ([fe80::fd22:ee23:3e25:3172]) by PH0PR19MB997338.namprd19.prod.outlook.com
+ ([fe80::fd22:ee23:3e25:3172%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 14:23:51 +0000
+Date: Mon, 30 Nov 2026 08:23:47 -0600
+From: Chris Morgan <macromorgan@hotmail.com>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Cunhao Lu <1579567540@qq.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kernel@collabora.com, stable@vger.kernel.org
+Subject: Re: [PATCH v2 03/11] arm64: dts: rockchip: Fix USBDP ports for
+ Indiedroid Nova
+Message-ID: <PH0PR19MB997338E3FCA12A3FA7A6065DABA54E2@PH0PR19MB997338.namprd19.prod.outlook.com>
+References: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
+ <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
+X-ClientProxiedBy: SA1P222CA0055.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:806:2c1::7) To PH0PR19MB997338.namprd19.prod.outlook.com
+ (2603:10b6:510:3b1::18)
+X-Microsoft-Original-Message-ID: <aw2G8-ql-FefUnxK@wintermute.localhost.fail>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com> <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-In-Reply-To: <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Mon, 30 Nov 2026 22:09:52 +0800
-X-Gm-Features: Aa3M54pFVx5CxMWArrtKDkrjvHdVuGY-3IqTSY5J80wGedreBnSQIYN9brcSoXA
-Message-ID: <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: Ben Horgan <ben.horgan@arm.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
-	Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, 
-	fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
-	shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, 
-	linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR19MB997338:EE_|PH9PR19MB682776:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
+X-Microsoft-Antispam: BCL:0;ARA:14566002|8060799015|19110799012|25010399006|4140399003|25031999004|5072599009|23021999003|6090799003|41001999006|55001999006|24021099003|15080799012|37011999003|53005399003|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?mfboBfOtchbuFlzNueeKd0pxYKaY2TtYb7rYGyGwMgb7fzGGPXwwq4rIUOg7?=
+ =?us-ascii?Q?hBhxWQW+/FeJ8EQQhKHslzN2QriNoenfVg9oqcMqOCa8TcRshLCyq6Xs3epN?=
+ =?us-ascii?Q?RPjxVdpJeiyaGhUrl2S6thncTquiS6Ye6EAcBjjzpIY7n/8O2e+mvD/7S/oV?=
+ =?us-ascii?Q?CVoLZbSG5WNvaDJGaL8e+Dj6nth1dMakSAS8HojXEogOhZbG9mfX/ciFXzmE?=
+ =?us-ascii?Q?h5dNGYH2WwQwdEJnMxF8gmG5jV92s2g37un7DcKMND1UY1IzPAbinT0kC4ax?=
+ =?us-ascii?Q?9LnuportFNaqycWf0r42Zj6Xno1zt3t+38SP17xaxp2mrPfLte2ogiZggiha?=
+ =?us-ascii?Q?+Pi62+8ILzsATkBdX4jUlnEBmEBJTX9JcwiCW50oF7e815VQ67QYQ7DKRsNb?=
+ =?us-ascii?Q?7Nb3bgXVex7xK8dUXUj24AfZRuPluZg4PURST5lGGG9mVfLVu7lbktofYutF?=
+ =?us-ascii?Q?Ap0yEPJTZtoGyc2uttpBZ7AX0yn++zLXRWSMiaS6n+AdNZBIcK2Wuhdc5PZN?=
+ =?us-ascii?Q?zN1/jvzJK94w3ZSpmtLyOdBXeo/et6RrM4orG1vnC4eZeFEfjdU0xD2QAfOv?=
+ =?us-ascii?Q?n9S8BR3WxAgH4ciP1N6/Rwi3cBzUtTXxry7FLcETS4Etr5NJHS1vSl1w7C5G?=
+ =?us-ascii?Q?XwxQ5v88EfaEC8xjMCdr5lGBqwJao3yu47MaMvIaByDxi1FJbbHr8JYyUOEV?=
+ =?us-ascii?Q?WCUS2zFy61IasDKWAalfS9JNcJC1GEvNySD3QEZDSdI4bg7QDQaXlJS+X8Dj?=
+ =?us-ascii?Q?5N8F3PaxAZQym5ZeCLf2Txplf8Frlwa+L7A01xVsowipEJ47GubUcjxVzWcC?=
+ =?us-ascii?Q?nt7VfsB38nMKy+BOioHX1K2ZKxY2rBTtQaw2y/r9qW2UN1MZfKo9P5vy/ic8?=
+ =?us-ascii?Q?VL1AxI56WwEFtmdUTmQCa8ETQhhmDS8MwvjMLjyiBs45r73ukxvnLEZnpA/s?=
+ =?us-ascii?Q?U0Bu86LmNdXoacffkCQ7KFFSrdCx5LUaWKwnFTjLLHM6wtwWhKzaIQaur0U1?=
+ =?us-ascii?Q?Rbb/c/JDqeAuDui6icqgKUFv5mi9H3jkkYRXQMHzut9NfxvZ92sOqjU+fsf3?=
+ =?us-ascii?Q?F4zDVXX51Jt9r4rRCRnu/EmmhxiC3Q=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Hzb1Qow3QTITyVwWW33bKGBwJ2OYYl409JbpQW2tkz1tI4q2S541RutMVYMX?=
+ =?us-ascii?Q?cYphk5AKd6nsptwgVlFlXziGQebZ6P83l7NNyxyXxrdDAEd3c3Cya6J3q4vf?=
+ =?us-ascii?Q?OSP9c8NSVAiqrw9BjmFG0tPUIme7WLILGwa09ea3w/sjkXe+H8TTNFRZcKIm?=
+ =?us-ascii?Q?urEY5h2HbGpvjOV2m9jtSCwzjsXrgryFnd7M2efQxMdVi5z4LaNAGP/7gqmi?=
+ =?us-ascii?Q?kdADQ847yI3J+TlJLj29zN8nIh0O3Vlaxr+P8+BBNqJFuDUSQNiHa29idyld?=
+ =?us-ascii?Q?+uRpeDXo+6WlYoxh09yg54Bg/C2YJBu8/dbbKBvI/WJMlnnpnWlk7zjzUEcF?=
+ =?us-ascii?Q?hLsas9nJgef8LW0oSM2PLH+bnuPY72R+sngsmj9V7QiI1xxDZx2hSIM7rQdi?=
+ =?us-ascii?Q?ha7z+EOM6sG2hP6AJp/uaUZjnMmqTBwKx+ovdWWtHL2/J52uvV7fQ1b+Mp4/?=
+ =?us-ascii?Q?v+1AifjOvGlQ5f+0X0HHfIJrz09sAi+JX3bW5PBYu71PKSR7+FCeXYFe4N1C?=
+ =?us-ascii?Q?QDSPQfmqzxj7GU93WRZl3hXNuzSmF7sIGGMhwsIWiFvP9kiwVC/n9QK6Brdl?=
+ =?us-ascii?Q?WoufbJ7upwi8EbvvNuTrilM1UAZnWY7hoQH+8ie/eAtUt6ghQPiqZYYc1Fs/?=
+ =?us-ascii?Q?SakB84FNZLhuRatxlmngHBybDLuVwL0FwJf9NptHtyTVIhbJRzTw9wYrUhjI?=
+ =?us-ascii?Q?NaVFC4aBj5o+W/puzJU6cKVnofile4XQVAFISO+9BVsXKwtUvi452OngLFK6?=
+ =?us-ascii?Q?oeqVRKlQ+8uwgCCxwp4lnk/rk/GxbNgj80xzctWeJPJ1Gb+NTTBjkTppo6LI?=
+ =?us-ascii?Q?dBBsd+M5TCC0uPkiwdULz3M2hfvneQXlaTfBIF4k8n6FOAqGwZqa2JTZc2Y9?=
+ =?us-ascii?Q?3gPK6fkNHFC+7k/vGLb/XY6iRshwKVI5W8wD+is5nPRUOhl4l5xvfpDlL3Yc?=
+ =?us-ascii?Q?k++sgNnClbZ1PGhJ5VuHAMtsWZ/jYbtczEmvkOXABRXfnEO/PdWfKFZM7HUi?=
+ =?us-ascii?Q?DFJaEPYKlWo+EsdOA+T+c8jyxVbfYOPZETYs+kwW3qvKOF7v4fKtARqqiM4U?=
+ =?us-ascii?Q?4aB6kDd+v3SMrzCSLhB/SFeMbLhdLzFycAEFuuwid/NoLcOdSj99xTwGy8zp?=
+ =?us-ascii?Q?cTeAttaKfkuYnkbV2WtX7iWMpVAhYhH4bTITVp7KwVxwLuYDGGHUotbI+fUF?=
+ =?us-ascii?Q?NJIRKcmD5NG+HkMkCE6WcRDF5Lrke3zGnSlmbylnlaejHMLEuj0F1/nfNnAa?=
+ =?us-ascii?Q?/5UF85SBB3q3SsZEKLqx16sd3q+qDIjqGTRQwaysQagbEeTYhL3fRfXger3o?=
+ =?us-ascii?Q?fCFF+q3ubLWqPFz0lFqzczqHgeAXZY8I9hFV1yR+M7dNIqc/Ye5G1BoKJBOM?=
+ =?us-ascii?Q?/GszBrIUlt9OczbfcpIrLHJEprer?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR19MB997338.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:23:51.2809
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR19MB682776
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_061006_672753_0F115592 
-X-CRM114-Status: GOOD (  58.07  )
+X-CRM114-CacheID: sfid-20261130_062359_787146_C0612F12 
+X-CRM114-Status: GOOD (  17.73  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,326 +147,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ben,
+On Fri, Nov 27, 2026 at 11:51:40AM +0100, Sebastian Reichel wrote:
+> Fix the USBDP PHY ports description for the Indiedroid Nova, so that it
+> follows the documented ABI. The current binding confuses endpoints with
+> ports and makes no sense at all.
+> 
+> While at it drop the rockchip,dp-lane-mux property, which makes no sense
+> for USB-C as the DP lanes are routed dynamically based on negotiation
+> via the USB-PD protocol.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 7230cdc1fc3c ("arm64: dts: rockchip: Enable USB-C DP Alt for Indiedroid Nova")
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+>  .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  | 31 +++++++++++++++-------
+>  1 file changed, 21 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
+> index c775f82c0624..59b95461df57 100644
+> --- a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
+> +++ b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
+> @@ -1059,31 +1059,42 @@ &usbdp_phy0 {
+>  	mode-switch;
+>  	sbu1-dc-gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
+>  	sbu2-dc-gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
+> -	rockchip,dp-lane-mux = <2 3>;
+>  	status = "okay";
+>  
+> -	port {
+> +	ports {
+>  		#address-cells = <1>;
+>  		#size-cells = <0>;
+>  
+> -		usbdp_phy0_ss_out: endpoint@0 {
+> +		port@0 {
+>  			reg = <0>;
+> -			remote-endpoint = <&usbc0_ss>;
+> +
+> +			usbdp_phy0_ss_out: endpoint {
+> +				remote-endpoint = <&usbc0_ss>;
+> +			};
+>  		};
+>  
+> -		usbdp_phy0_ss_in: endpoint@1 {
+> +		port@1 {
+>  			reg = <1>;
+> -			remote-endpoint = <&usb_host0_xhci_ss>;
+> +
+> +			usbdp_phy0_ss_in: endpoint {
+> +				remote-endpoint = <&usb_host0_xhci_ss>;
+> +			};
+>  		};
+>  
+> -		usbdp_phy0_dp_in: endpoint@2 {
+> +		port@2 {
+>  			reg = <2>;
+> -			remote-endpoint = <&dp0_out_con>;
+> +
+> +			usbdp_phy0_dp_in: endpoint {
+> +				remote-endpoint = <&dp0_out_con>;
+> +			};
+>  		};
+>  
+> -		usbdp_phy0_dp_out: endpoint@3 {
+> +		port@3 {
+>  			reg = <3>;
+> -			remote-endpoint = <&usbc0_sbu>;
+> +
+> +			usbdp_phy0_dp_out: endpoint {
+> +				remote-endpoint = <&usbc0_sbu>;
+> +			};
+>  		};
+>  	};
+>  };
+> 
+> -- 
+> 2.53.0
+> 
 
-On Mon, Nov 30, 2026 at 7:22=E2=80=AFPM Ben Horgan <ben.horgan@arm.com> wro=
-te:
->
-> Hi Jinjie, Yunhui,
->
-> On 30/11/2026 06:15, Jinjie Ruan wrote:
-> >
-> >
-> > =E5=9C=A8 2026/11/30 10:29, Yunhui Cui =E5=86=99=E9=81=93:
-> >> Some resource controllers can accept a wider request-ID namespace than
-> >> the number of configuration entries they provide. Arm MPAM PARTID
-> >> narrowing is one example: requests carry a PARTID, while an MSC maps i=
-t
-> >> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
-> >
-> > We have been working on narrow partid  for a long time. Could you pleas=
-e
-> > drop the patches related to MPAM narrow partid?
-> > > Link:
-> > https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.=
-com/
->
-> As I see it, there are 3 different options for the use of PARTID narrowin=
-g:
->
-> Static mapping.
->
-> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowin=
-g series [1], is the latest
-> posting on this. This is an internal mechanism to the MPAM driver to prov=
-ide more RMIDs to resctrl.
-> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. =
-This works, without
-> altering the user interface, resctrl itself or the interface between resc=
-trl and the MPAM driver.
-> James also has a prototype branch [2] which has some known problems but d=
-emonstrates that only the
-> MPAM driver needs to change.
->
-> At components without PARTID narrowing non-aliasing controls have to be h=
-idden, e.g. any MIN or MAX
-> controls. The number of controls needs to be sanitized to the smallest nu=
-mber of intPARTID in any MSC.
->
-> The static mapping is useful for existing systems without many PMG in har=
-dware and that don't have
-> important non-aliasing controls on the MSC without PARTID narrowing. If m=
-onitors just match on PMG
-> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the s=
-tatic mapping doesn't give
-> us anything over the default MPAM driver policy of a 1-1 static mapping.
->
-> Dynamic mapping.
->
-> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqP=
-ARTID, PMG) for RMID and
-> intPARTID for CLOSID but it changes the mapping at monitor group creation=
- to allow more flexible
-> placement of monitor groups.
->
-> This was prototyped here [3]. Similar to the static mapping in that it pr=
-ovides PMG constrained
-> MPAMv1 systems a way of having more monitor groups. resctrl would need to=
- have an arch hook to call
-> into the architecture on monitor group creating so that the MPAM driver c=
-an create the mapping.
-> Similar to the static mapping, the non-aliasing controls at MSC without n=
-arrowing must be hidden,
-> the same intPARTID sanitization is needed and is only relevant for MPAMv1=
-.
->
-> User-controlled mapping.
->
-> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the ma=
-pping.
->
-> To make full use of MPAM PARTID narrowing the mapping of the request cont=
-rol ID (reqPARTID) to the
-> internal control configuration (intPARTID) would need to be made visible =
-to the user. For each
-> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal =
-configuration, e.g. for L2:
-> red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: w=
-olf, dog, fox... The
-> internal configuration would determine the actual hardware values, e.g. r=
-ed could be the cache
-> bitmap L2=3D0xff00. And in the schemata file you would specify the intern=
-al configurations, e.g.
-> L2:0=3Dred;1=3Dblue
-> L3:0=3Dowl;1=3Dnightingale
-> MB_NODE:32=3Dwolf;64=3Dfox
->
-> *L3 and MB will need the same mapping if they are backed by the same MPAM=
- class.
->
-> With a user-controlled mapping there is no need to sanitize to the smalle=
-st number of intPARTID as
-> each resource/mpam component can have a separate mapping. This allows hav=
-ing a heteregeneous number
-> of controls at different points int the system. Non-aliasing controls, on=
- MSC without PARTID
-> narrowing, don't need to be hidden.
->
-> The user-controlled mapping still makes sense when RMID is not scoped to =
-CLOSID and so the only one
-> of these proposals than is potentially useful across architectures. It is=
- however a big change to
-> the resctrl interface and would need some good justification.
->
-> From an MPAM driver point of view the static mapping makes sense to conce=
-ntrate on first. Any
-> changes here can be fully within the MPAM driver. After this we can consi=
-der whether a dynamic
-> mapping would be useful or if a user-controlled option supersedes this. T=
-he MPAM policy for when we
-> make use of the static mapping and if we need any flags will need to be c=
-arefully considered so that
-> we don't make future options harder.
->
-> Yunhui, does your series fall into one of these categories? I haven't loo=
-ked in any detail but it
-> looks to me to be a constrained version of the user controlled mapping. W=
-hat's are the motivating
-> usecases for this series?
-
-Thank you for laying out the three options in detail.
-
-As I understand it, the existing Narrow-PARTID work primarily uses
-additional request PARTIDs to expand the monitoring-group namespace.
-Please correct me if I have misunderstood or missed anything.
-
-The use case I am trying to address is the control-group limit imposed
-by the smallest internal PARTID table. Consider a simple example where
-the request PARTID range is 0..31, and both A and B support
-controller-local mapping but have different internal table sizes:
-
-Controller A: 32 internal entries
-Controller B:  8 internal entries
-
-The control-group ID is currently tied to the hardware entry number,
-so the whole system is limited by the smaller table:
-
-num_closids =3D min(32, 8) =3D 8
-
-This allows only the root group and g1..g7 to be created.
-
-Under the current model, g8, which uses ID 8, would need to select
-entry 8 in both A and B. A has that entry, but B does not, so simply
-increasing num_closids to
-32 would not be sufficient.
-
-Similarly, if only B is configured for g1, the desired result would be:
-
-A: g1 -> root entry 0
-B: g1 -> private entry 1
-
-The current ID 1 instead selects entry 1 in both A and B. Although A's
-entry 1 can be initialized with the same value as the root entry, it
-remains a separate
-entry and consumes capacity.
-
-The approach in this RFC is to treat the resctrl control ID as a
-logical ID. On controllers that support mapping, all logical IDs
-initially map to root entry 0.
-Creating a control group allocates only a logical ID, and a private
-entry is allocated on a controller only when that controller is first
-explicitly configured through schemata.
-
-This would allow g1..g7 to configure only B and g8..g31 to configure only A=
-:
-
-Controller A:
-g1..g7   -> root entry 0
-g8..g31  -> private entries 1..24
-
-Controller B:
-g1..g7   -> private entries 1..7
-g8..g31  -> root entry 0
-
-In this case:
-
-A uses the root entry plus 24 private entries: 25 entries in total
-B uses the root entry plus 7 private entries:   8 entries in total
-
-Neither controller exceeds its local capacity, so all 32 logical
-control IDs could be provided:
-
-Current:  num_closids =3D 8
-This RFC: num_closids =3D 32
-
-My intention is not to expose internal configurations to users. The
-existing control-group and schemata interfaces remain unchanged, and
-the kernel establishes the mappings in response to policy writes.
-
-Controllers without mapping support would retain their existing
-limits. The intended change is only that the internal-table size of a
-mapped controller would no longer impose a global limit on the whole
-system.
-
-I hope this clarifies the use case I am trying to address. I would
-appreciate your thoughts on whether this distinction makes sense.
-
-Thanks,
-Yunhui
-
->
-> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawe=
-i.com/
-> (Same link as in Jinjie's message)
-> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?=
-h=3Dmpam/narrowing/v0
-> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei=
-.com/
->
-> Thanks,
->
-> Ben
->
-> >
-> >
-> >> expected to need a similar mapping from request RCIDs to controller-lo=
-cal
-> >> entries. Resctrl currently uses one ID both to identify a control grou=
-p
-> >> and to select its hardware entry, so the smallest table limits the num=
-ber
-> >> of groups exposed to user space.
-> >>
-> >> The framework uses a logical control ID in generic resctrl while each
-> >> architecture selects a hardware entry according to its own model:
-> >>
-> >>                          generic resctrl
-> >>                         logical control ID
-> >>                                 |
-> >>              +------------------+------------------+
-> >>              |                  |                  |
-> >>             x86             arm64 MPAM       RISC-V CBQRI
-> >>         direct index        MSC mapping     mapping (proposed)
-> >>              |                  |                  |
-> >>        hardware entry     internal PARTID    controller entry
-> >>
-> >> Without controller-local request-ID mapping, the same request ID direc=
-tly
-> >> indexes every controller. If g1 configures only A and g2 only B, g1
-> >> cannot select its private entry in A and B's root entry while g2 makes
-> >> the opposite selection. Each group therefore consumes an entry in both
-> >> controllers. Controller-local mapping makes these selections independe=
-nt,
-> >> so A needs entries only for the root group and g1 while B needs only t=
-he
-> >> root group and g2.
-> >>
-> >> This series gives control groups logical IDs. A new group initially
-> >> selects the root policy and consumes no private entry on a narrowing
-> >> controller. Its first explicit policy write allocates and programs an
-> >> entry only on the affected controllers, then publishes the
-> >> request-to-internal ID mapping. Controllers that have not been configu=
-red
-> >> continue to follow the root policy. A same-value write still creates a
-> >> private policy, so a later root update does not change it.
-> >>
-> >> Entry reservation is completed before a multi-controller policy update
-> >> and mapping changes are published only after the entries are programme=
-d.
-> >> Group removal maps requests back to the root entry before an internal
-> >> entry or logical ID can be reused. CDP keeps separate data and code ro=
-ot
-> >> entries so the default policies remain distinct.
-> >>
-> >> Identity-mapped architectures retain their current behavior, and I/O
-> >> allocation continues to address a hardware entry directly. The generic
-> >> framework supports both direct-index and mapped controllers. The RISC-=
-V
-> >> backend itself is outside this series.
-> >>
-> >> Base: next-20261127
-> >>
-> >> Yunhui Cui (13):
-> >>   resctrl: Introduce interfaces for logical control IDs
-> >>   resctrl: Add prepare, commit and abort hooks for control updates
-> >>   resctrl: Add a release hook before logical control ID reuse
-> >>   arm_mpam: Record PARTID narrowing capacity per MSC
-> >>   arm_mpam: Select PARTID narrowing per component
-> >>   arm_mpam: Add an internal PARTID allocator
-> >>   arm_mpam: Add request-to-internal PARTID mapping
-> >>   arm_mpam: Apply PARTID narrowing to resctrl control groups
-> >>   arm_mpam: Separate request and internal PARTID limits
-> >>   arm_mpam: Map CDP data and code defaults separately
-> >>   arm_mpam: Add kunit tests for PARTID narrowing
-> >>   selftests/resctrl: Add a test for control ID allocation and reuse
-> >>   docs/resctrl: Document logical control IDs and hardware entries
-> >>
-> >>  Documentation/filesystems/resctrl.rst         |  88 ++
-> >>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
-> >>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++=
--
-> >>  drivers/resctrl/mpam_internal.h               |  25 +-
-> >>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
-> >>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
-> >>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
-> >>  fs/resctrl/ctrlmondata.c                      |  28 +-
-> >>  fs/resctrl/rdtgroup.c                         |  18 +-
-> >>  include/linux/resctrl.h                       |  17 +-
-> >>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
-> >>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
-> >>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
-> >>  13 files changed, 2470 insertions(+), 62 deletions(-)
-> >>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
-> >>
-> >
->
->
+Tested-by: Chris Morgan <macromorgan@hotmail.com>
 
