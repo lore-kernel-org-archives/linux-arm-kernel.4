@@ -2,127 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA3F606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D95B8606A327
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 09:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L72cEgIk;
-	dkim=pass (2048-bit key, unprotected) header.d=axiado.com header.i=@axiado.com header.a=rsa-sha256 header.s=selector1 header.b=f5qv/x6V
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WeOEzR++;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S7D/aj+K;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OkgIiDEV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=; b=L72cEgIk0zdrmP
-	9fi2mDMBp+Gzb6qxyWBx3O8PrItylUYwXB4sYXBDCLxO096PZ1jm3dYikmhk+6DCI1JXxuNbzz+yg
-	uC4r5/xp7M7NGn9mf0Hx7HOnhveaE1ivQKL58HmuRqnMVQ8lSm7blK5b6qPg8OgY37hBrriiwJMOe
-	PYxUm00CiShpOJn0H38gXoY5uD9IXj29k5HQhWleonXuA9ymOH7xs7qXJNfZaYqsIm6FqYpZ56ORa
-	VGXw7FiRohOkiVhKPh5vSpbxpEqf8rYNwyAGOAmF/wmh0EFsRTuYOBk1ncu5iqmPnFpT7Ep1BtBYW
-	3rvzaij/cXJhEubcyT6w==;
+	List-Owner; bh=rgemiTOGoLdSryXMNhI/MlhRy8lzOBbdmLrCheNicmw=; b=WeOEzR++NtDU7C
+	QiuybBoivGp5P8JJecV5dRZ5OottjjP56CFAO2j/akIXydxzQfBXZg98oqlbCfwp1MGAWhwJs68lo
+	EYfNmCy8Uq96OgMd3mfsonJuP+riJuNwMBH3Pz2L3G3geEMiINHnS4L2X8y7ZCcB7Sqlaz/5ZuxPl
+	yEA/2mjjBsx/KwH2dKPeZCmDZr3jqUVkB7XEYrdSOnZg5N1Aje+R4LrOZTIlc1dd4V3JfmElDnvyt
+	mT5HqnGnYIXnjtH9wlF2Q+EZ+gI8QMQ4nJ2VmhyRR6smKfQOr7EWKWmCfn+I8EgvGDKqlyilNYZZ2
+	uOjNk15pBMUWZilmAyeQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXy4J-000000040Bs-42Ps;
-	Mon, 30 Nov 2026 09:53:07 +0000
-Received: from mail-westusazlp170120002.outbound.protection.outlook.com ([2a01:111:f403:c001::2] helo=SJ2PR03CU001.outbound.protection.outlook.com)
+	id 1xXy4I-000000040Aa-3l8x;
+	Mon, 30 Nov 2026 09:53:06 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXy3A-00000003zsY-41Zv
+	id 1xXy2K-00000003zWm-3ApJ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 09:52:03 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=npgUPrHX11a1Maa1RUnuUeDqTB4Qiad4px0xOewzXl8+D8SCSvIcanKsYlN0M3SlFsbgKAhD9yD+8tW1fd9hXA4yZCw0zpACVsqBgtczPwHEC3DXd2/1V2uPNIJzJJ/qgWbSEMdcZ0jCWurCpJZj+TCNlxGZy5cZ/rSn0b67foJvdANd9dFYB4R26vlPXWRkr4ADbYGn0/CDXUF157LedkMO96V/6qWASlaf/2uDm8+4c2b11TSP4v9VvP8qVtH0FWeh9Mq746xttIS8TG9eOpzvTXwGY4kak8l11Y/3zNeoyuyfFgjbQCBIVBKXtWIGdqI4czFJJQipMzEViviWnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
- b=g4sY38cJU25UnBhN4X+xaRQwzdqdXmhxgheGEBx8VPGDOZ0vEpaGGGKdGw+ccplCs8ytTZwKT7fvLgGVcH6cox8cW5abQEsMifB148R7f8G39NWfAFDmlgNrvhtxW3T8lPq1SqQ6hbXQ+MTEDizpWdonMg2gLJQsaaTA2ds+1JUK45wuhd8nRwilG1o0Xml1VYDjMC/xczuYkB2vhRdocTbPQATlXePTnPoHNrKrGEtYHTs3Z2PB6FK9H0hbpSHeCVDw9uJ0JV+CqApILodqOkwoQ2YD5clkObB4zcosNte6OYIoJgFOTICnhF+NiL91yb0yuKpNUR8LbsMNyn1J5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 64.62.143.114) smtp.rcpttodomain=axiado.com smtp.mailfrom=axiado.com;
- dmarc=none action=none header.from=axiado.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axiado.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+uINOcsW5WCnGXX2CRHDumBtDL5wSJVeDLZG+RF5CJw=;
- b=f5qv/x6VEemWL0wLl72rH5iPP6xWhnDTlpcbZ3Ea58kwnsJoUFBVCFEtHcssLfAp7u+E4Stvzqjb178SKMv9Tu8reIgiF9lZGvo0plmG9N0mcOsJdPQrP0Ky2XcFOWCRKj2i+lTvVb+n07tfZGyYxK1bQZ1GoR5x3Pis4D78VvFPPhyjTRQO2KBtC8/zF7rHQIwdCXLi9V4UujNiBhI5VcRz0vlr/a1DLFrgKIoAOUp3MHvSVI2WT3RONX/g4IR1Z0CHwbagHv/bhloCeQuPWLcVbLaf1Ite6BaR5LU5O7eXfpcmuvT0tM8D9X0dOflYasrQXLGGqIipWCuE0PDYog==
-Received: from CYXPR02CA0075.namprd02.prod.outlook.com (2603:10b6:930:ce::28)
- by MW4PR18MB5108.namprd18.prod.outlook.com (2603:10b6:303:1b7::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 09:51:50 +0000
-Received: from MWH0EPF000DD311.namprd05.prod.outlook.com
- (2603:10b6:930:ce:cafe::66) by CYXPR02CA0075.outlook.office365.com
- (2603:10b6:930:ce::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 09:51:50 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 64.62.143.114) smtp.mailfrom=axiado.com; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=axiado.com;
-Received-SPF: Fail (protection.outlook.com: domain of axiado.com does not
- designate 64.62.143.114 as permitted sender) receiver=protection.outlook.com;
- client-ip=64.62.143.114; helo=smtp.corp.axiado.com;
-Received: from smtp.corp.axiado.com (64.62.143.114) by
- MWH0EPF000DD311.mail.protection.outlook.com (10.167.249.9) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Mon, 30 Nov 2026 09:51:50 +0000
-Received: from axz-uw1-build-vm02.corp.axiado.com (unknown [10.14.1.22])
-	by smtp.corp.axiado.com (Postfix) with ESMTP id B3A2E4186B58;
-	Mon, 30 Nov 2026 01:51:49 -0800 (PST)
-From: Petar Stepanovic <pstepanovic@axiado.com>
-Date: Mon, 30 Nov 2026 01:51:46 -0800
-Subject: [PATCH v7 1/6] dt-bindings: usb: gadget: udc: add Axiado AX3000
- and AX3005 UDC
+	Mon, 30 Nov 2026 09:51:17 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9XkAF3935371
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:51:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	rgemiTOGoLdSryXMNhI/MlhRy8lzOBbdmLrCheNicmw=; b=S7D/aj+Ku0Gq3k7m
+	Deg4iaKnkSFX3kkVPjvDsrtd8cj7lWUoYtPYaLTF6sn4EFcmKv10t3Waj2WYkhx+
+	IdTwXF+Nqm8ebjQd7LEjFe+hd3w0pEB1N5ToTfmmLKvdvv1W60+aMg2zLqcMmG9d
+	Pnh0sZd8VforM6n5TVatgJLKhYKLQGIoSBViwhsETOl1lp+BlrsQ6laOt24SGZ0X
+	1OTv2T4SN6lMKCnb8W7W0ev024TTqE2Xkx+41BWj60lWWwewsVk298MR5aTEflRk
+	oOdTwU3leeCjQnGFNl5vnL3uihnnyan1rbqDeTdVwHGnYVN8lEM36VyaxYgSwOrG
+	eaf9Lw==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyj6d1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:51:03 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53630cded29so32399811cf.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 01:51:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796032263; x=1796637063; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rgemiTOGoLdSryXMNhI/MlhRy8lzOBbdmLrCheNicmw=;
+        b=OkgIiDEV47jZj6bLtVZjAjetfZDmWZQJ0RmmIDQuye+xRFC4UVOHnj2Vcb73WjXE6W
+         pG+TWiQBPXadHoyAgxk1/HlMSYHDjG6d2rvxaOy+6LADFd/yDRm8ElRDuQ4XR1RHsr+p
+         RF4is5rfmeF19eiIyyDWHNO89wrXpbOoNFHf000lq0tzYRbV0jBz3/f9u0IShrA+8BVv
+         Ce5XHo8gW410xcExrqIWwM3xPkU/gbp5n74Jgc39aJNWSks5ECVcAyVN+J9neb9ShGp+
+         DN4hlxCrocfCdhWCfqxnmX1PfbgCBhL76R24FVPD2h3NHods3NMRLkHktLZZlw4iGPfT
+         uHqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796032263; x=1796637063;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rgemiTOGoLdSryXMNhI/MlhRy8lzOBbdmLrCheNicmw=;
+        b=xt+BZ2A5NPxAQqu7+P9yPwfOD2qlqCos2yBnH5e3TNVomw2Z66Hi7cvyUsd9V+KlmV
+         C+3O5ZWEb6kbAdlDyVYl2PXHhGXDu2o/TUOrE2dpRxXLIZd9Y6b1u9jgKTEIv8bCCzJy
+         mGw/8iqDNX3HyAemV13rjcbIWgr1ABVMYAhY+VNBiBljyKMnTS/Sykc4wPIbDs1Q+PkK
+         zajm6ubjlG2Yz2tbJy7I8xJdUDYkYkxxObpXzDBO7OAJ3vSxS16/qH5brkvO6z0bPCF9
+         I5EqjEZtt3ePxobyK408LSR0bSS6M3UER2MzR+zVSp4EuB5UmHd7XL04K+lKXcI0iuQs
+         L1pA==
+X-Gm-Message-State: APuU4Z+2E4+7ufgM/AMK7ffD7cPp801cxxfFmYYk0P1D5Wpx9+0OXT8M
+	oH6be8eBTIEu1ppwdmpuff0oUx/ptz1+/pwOFnLkv3xf3C/6Zfpis75mMHk77IqHcaZNP8bmRW3
+	V8/31SfpsRdz0dodBuSymq/pbcTK9TohQ1TFFv48aaDBhYLRanoietU2gHMUhc795BbWxBoaavF
+	ccHg==
+X-Gm-Gg: AZFdTZc8FXyMUwMDTdIt3R+yIVYUJm8yfYc/UREdXh96WVeN8qmz4CetJRNzO/34boz
+	kREBXothZKHUzH5LsOtrQ5k3O7IEFUKILRjmnCO6l5Ou51vSMqp4DlOlU0Pm/3DPhV+mpOOv6gq
+	+MnrqvWSSbqxZGH6+SFkgQriaI1sL9Irpg7sA6LkLqv0Pu4IvvBXT+ijkv6n2bvq0pqv+qFe0il
+	GkzWgzTjIfA84Gpw38AVlDAaQ+fIcEMtFWT05aBysk1w6AP4iRq06EptixmpHCRgICJv50TOntx
+	HOXY1ZzjEBXkfUm+rbESHycT4mAaBjaZFoEtH2PA6TYaCW1Yg2pnlIEkAXTi1ZMmpy0nwv1GxG3
+	pETXXGQm1zwRM6/6HK6NvTNN8iWryF4pPsTrFwIECwWURlguFCceIhO98w0yaqfD0BTiK6+U=
+X-Received: by 2002:a05:620a:2310:10b0:944:12fe:c8f1 with SMTP id af79cd13be357-949ba68ae5amr5734817685a.0.1796032263010;
+        Mon, 30 Nov 2026 01:51:03 -0800 (PST)
+X-Received: by 2002:a05:620a:2310:10b0:944:12fe:c8f1 with SMTP id af79cd13be357-949ba68ae5amr5734813685a.0.1796032262456;
+        Mon, 30 Nov 2026 01:51:02 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1133720266b.35.2026.11.30.01.50.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 01:51:01 -0800 (PST)
+Message-ID: <59dff1a4-672d-4c5d-be0e-e92ab5ee653e@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 10:50:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v4 13/20] arm64: dts: qcom: sm8550: Add GEM_NOC
+ interconnect for adreno SMMU
+To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com>
+ <20261120-smmu_interconnect_addition-v4-13-be30526391d9@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261120-smmu_interconnect_addition-v4-13-be30526391d9@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-axiado-ax3000-usb-device-controller-v7-1-f240b1418955@axiado.com>
-References: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
-In-Reply-To: <20261130-axiado-ax3000-usb-device-controller-v7-0-f240b1418955@axiado.com>
-To: Prasad Bolisetty <pbolisetty@axiado.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Tzu-Hao Wei <twei@axiado.com>, 
- Karthikeyan Mitran <kmitran@axiado.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Neill Kapron <nkapron@google.com>
-Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- openbmc@lists.ozlabs.org, Petar Stepanovic <pstepanovic@axiado.com>, 
- Krutik Shah <krutikshah@axiado.com>, 
- Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796032309; l=3700;
- i=pstepanovic@axiado.com; s=20250916; h=from:subject:message-id;
- bh=lnpyi6Q9RChYj2JDAeYW2gpvVeqZMNM8VW6oE8Bd6JI=;
- b=C+dvNex44EVkJbibwdgSkV3wnOrifZ37wbtXpBFlDvzn0Et2avMWEbUPP2vr6kuyD0+wZO9QO
- db7ujMOAwagDPbp11pPc8Tqyvagw+xKziC03S2fVtaPJluBhb0tQ/+4
-X-Developer-Key: i=pstepanovic@axiado.com; a=ed25519;
- pk=70f1UJOGT9U11ZK6o+ENXtv0I5wBE3e+Y9YWODzRsdI=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD311:EE_|MW4PR18MB5108:EE_
-X-MS-Office365-Filtering-Correlation-Id: d4396cc4-e3b7-448a-1cf5-08df4ec78e51
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|82310400026|376014|7416014|36860700016|23010399003|22082099003|18002099003|6133799003|261009223027099003|10067099003|3023799007|13003099007|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|5023799004|56012099006;
-X-Microsoft-Antispam-Message-Info: cC+Ul3mT1PhoXm3F3mHAw8rCeMl/Pp4+ZOI8SmlawfKoj6n3oMf+Ucka19u1qVEbJya1U/z2H3iXtxYOGbA0A4JWfkS9W6+dMEE72YiqEU+5tqJxBgAzGlU5sHJleq7QtJNFd2ksXhFieit6Ta8rrf6M7N7bcbAx3Y6+yoFfdHN0/NLfgP8p1q4GcS7DgrUBvZKj8TOgj/92dpzhhmGHZyho1TtHJWKU1EhYOzn+Jjgyp6JhmzhIhtwzVZz9oMADMjL4wSy6C0YNbtj3hTWjUEladfHLnYukUyNqRIE2vaTo8FvG5w2reRQsI6NdiaLUmxT6esO24+ZWVe2E6MlfOtLQzQfDGUW6mKr2tIgzYmVTBxYu4fesnWKmR37BkX/qVhv7vjwKhpRm47IUO6RGHhwzCwG+Spg05AOfw0ZM6Lr2p4tVp7MSmUVVsZxYmGBfgeyuCE1LP21ODJi2ynfO2baQw6/SIVbFBFzpzrLFWKNXA4EApS/SbrvtepgoV2Wf/Z9GwZAlXXVhz8Hw0k1KawgZrl0/xaSETKiEPi6jzEF2hYpxHpd4oduQlqpsUH7r9wxqBiyDtRBRx2rkR/dwig7GeeGKQ7G8OS5wqaSCaO2xGKdfgKcVQaBnlxiNYCGw8xdQAw7NSiE5NqHzlN7C8g==
-X-Forefront-Antispam-Report: CIP:64.62.143.114;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtp.corp.axiado.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(376014)(7416014)(36860700016)(23010399003)(22082099003)(18002099003)(6133799003)(261009223027099003)(10067099003)(3023799007)(13003099007)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(5023799004)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: b7p6WhNiZ8nSb1PqWcDSt+emdFfiFXIiu+iNK5nU3k/zSzm3lD4jTMbIFwTfBPGIlqo0oCfvzqOeuR5XMpCCC1qn/Y+da1egTK00FeHQAqa81Q0L+vzuzmfhfWY+b3tstBqYqFcpHhtrlJrLMtaLflcOuEQUjNXiqKO6ywMCCZHCa+a3jhEPsrk9t6cI2nZqj79hrDOGHyks0sM9XUndbj62gxBXRJ4KHGNv1mSJPp9GnTOP88EUJggtUhKv1Zb9uuP5NuCvo96ExwjzTWgLByyB4vfydc5iJ/FQD2zRyitJZaqtF6+4txiyVF/Wm052y/G3u0bNhEmAAjtuXNJbB9Oo2rmkm+1M/46uy3m9B7rwSWQ+U62EAMcEzfvzLj4+7nWCpaPOWKAuo9WPggSNcOlncrC8zlOZSAaPuZ7AApQGinQ+rndPBnEj3nfDVizi
-X-OriginatorOrg: axiado.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:51:50.1920
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d4396cc4-e3b7-448a-1cf5-08df4ec78e51
-X-MS-Exchange-CrossTenant-Id: ff2db17c-4338-408e-9036-2dee8e3e17d7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=ff2db17c-4338-408e-9036-2dee8e3e17d7;Ip=[64.62.143.114];Helo=[smtp.corp.axiado.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD311.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR18MB5108
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX17uvB6/c3VfO
+ /nW3L3TIu0xNy7qIp3N+T0SMBKJGWzKkRD8n1tLJ8MUCZuu04Uisg5jvIyPbez5aTIFuTPIUUma
+ 03pryiYoRShzC5vjzqkFAGbHEnShzQCPHIaV6hCyWka1Gau1RGMktIpaF+lEPZ+WGa5Nd8lveSa
+ p2x+VjdvgD1X+hZ/Ux5+YGKDZF83DHLGN+NZ/5Ban5FQi3f0gRImkqzJPOLcVwfvXoE7qvtBK6U
+ AdAkHv0OZ6dVg4NfNfiWTvLp6DdrED457yVE2SaePPLGEsmmgMglH/5Y1HyrLQ2LJrInGCuGtuD
+ wAnoUXHy9490fGxnRCxDIgD9qYzGL3O+UHn8p/YaRjPHt00KcBY1JTMLuB5i8eGpdhigk3C/IOz
+ fqP9y95NJJbh5xJnTgrFTuiqeSNEZmFheZuykUrlhlYVYu22Vy3nfPYD5KXne74So9xQFa7uZpL
+ gBIcwbrAXP0WKsRNUSQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfXyo1Psc1taxh8
+ Ba/2YDJP4Uz3eDOj0AwfEETn/Ve4zGEC+tW3fQYWt3eY8VljCelvgmFleuoIwxamkN1jJaxqHJD
+ MkieSOBo0JPlRrhjFmLftSTKiWksrqc=
+X-Proofpoint-ORIG-GUID: MCtUC8k2Q0Tm_9B050o8xtw34lzr3dGd
+X-Proofpoint-GUID: MCtUC8k2Q0Tm_9B050o8xtw34lzr3dGd
+X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d4707 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=hxsashYKOrg_e0hSxz8A:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ suspectscore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300039
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_015157_035795_7D665728 
-X-CRM114-Status: GOOD (  13.63  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_015116_057853_75D02DE5 
+X-CRM114-Status: GOOD (  11.08  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -133,132 +160,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a Devicetree binding for the USB device controller integrated into
-the Axiado AX3000 and AX3005 SoCs.
+On 11/20/26 2:41 PM, Bibek Kumar Patro wrote:
+> On SM8550 the Adreno SMMU GPU TCU is a separate hardware block with a
+> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
+> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
+> unvoted during sleep/wakeup transitions, causing intermittent SMMU
+> register access failures.
+> 
+> Add the required interconnect to ensure reliable register access.
+> 
+> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+> ---
 
-The controller is based on a Corigine USB 3.1 IP core that is
-dual-role capable (device and host), used here in device role. It
-provides SuperSpeed (5 Gb/s) or High-Speed (480 Mb/s) operation, and
-supports control, bulk, interrupt, and isochronous transfer types
-across multiple configurable endpoints.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Co-developed-by: Krutik Shah <krutikshah@axiado.com>
-Signed-off-by: Krutik Shah <krutikshah@axiado.com>
-Co-developed-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
-Signed-off-by: Naveen Kumar Rajgiri Bassappa <rbnaveenkumar@axiado.com>
-Co-developed-by: Tzu-Hao Wei <twei@axiado.com>
-Signed-off-by: Tzu-Hao Wei <twei@axiado.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Petar Stepanovic <pstepanovic@axiado.com>
----
- .../devicetree/bindings/usb/axiado,ax3000-udc.yaml | 69 ++++++++++++++++++++++
- MAINTAINERS                                        |  8 +++
- 2 files changed, 77 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml b/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
-new file mode 100644
-index 000000000000..e119013ade75
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
-@@ -0,0 +1,69 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/axiado,ax3000-udc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Axiado AX3000/AX3005 USB Device Controller
-+
-+maintainers:
-+  - Petar Stepanovic <pstepanovic@axiado.com>
-+  - Tzu-Hao Wei <twei@axiado.com>
-+  - Prasad Bolisetty <pbolisetty@axiado.com>
-+
-+description:
-+  Axiado USB dual-role controller based on the Corigine USB 3.1 IP core.
-+  Supports USB 3.1 SuperSpeed and USB 2.0 High-Speed device operation
-+  with control, bulk, interrupt, and isochronous transfers.
-+
-+allOf:
-+  - $ref: usb.yaml#
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - const: axiado,ax3000-udc
-+      - items:
-+          - const: axiado,ax3005-udc
-+          - const: axiado,ax3000-udc
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  resets:
-+    maxItems: 1
-+
-+  phys:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        usb@81200000 {
-+            compatible = "axiado,ax3000-udc";
-+            reg = <0x0 0x81200000 0x0 0x100000>;
-+            interrupt-parent = <&gic500>;
-+            interrupts = <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH>;
-+            resets = <&reset 0>;
-+            phys = <&usb_phy>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 222b7fc2c3aa..1bf0408e00f3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4662,6 +4662,14 @@ F:	Documentation/devicetree/bindings/hwmon/axiado,ax3000-tsadc.yaml
- F:	Documentation/hwmon/axiado-tsadc.rst
- F:	drivers/hwmon/axiado-tsadc.c
- 
-+AXIADO USB UDC DRIVER
-+M:	Petar Stepanovic <pstepanovic@axiado.com>
-+M:	Tzu-Hao Wei <twei@axiado.com>
-+M:	Prasad Bolisetty <pbolisetty@axiado.com>
-+L:	linux-usb@vger.kernel.org
-+S:	Supported
-+F:	Documentation/devicetree/bindings/usb/axiado,ax3000-udc.yaml
-+
- AYANEO PLATFORM EC DRIVER
- M:	Antheas Kapenekakis <lkml@antheas.dev>
- L:	platform-driver-x86@vger.kernel.org
-
--- 
-2.34.1
-
+Konrad
 
