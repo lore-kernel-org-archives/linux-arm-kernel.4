@@ -2,76 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EB4606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E0D606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ixhkBU7o;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VKvO1guX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gw0NGvdU;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eQmqTAxl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bgTsfx+251B8qtMKAEeLaL3PLyI39QNolphuv9XOChA=; b=ixhkBU7oeHtmLXoLiHwXr59btW
-	nJGi7cuYFFHhbYbWeiFeBYkVI2yxlHnj9A56sUTnI36O9U6xRZQsCsaRnJHeKkP4jJq7sbByeRQF+
-	ar1PIT2nhwO1YvO2+G9uCzGPdtWymiV30CumXNHX3b5Jqv0hIS/DLqGpsa2QiR1BhM5u5+7gbq9OL
-	e+/FCiyGiN3avPWgrIWdl2R4kJow5fBgJbCZ08o6DMHbtnolEh3YVv41PuW1Qy3Kk8QLRofYy4iH/
-	v941Z1Wt6HpFwOUfLbJH1xEMwGEbloKZkL4LhRinyYyEACMR1ONpZKTY2hZkkBkxfmeYu57d5GS1r
-	AVRBD4og==;
+	bh=W2s8Ljca8LmTvlQsIJYAvMyMANBmN06EuNRqvrWrugo=; b=gw0NGvdUOf6i8/D3LJyFGPFQTd
+	9NjNxTdx7kaUJh5QKWeUID9CybJkzhcGBS2yw9LZIm8Zb4lI7Y5/RdhHR3yiJgqPLh38/1rvqY/68
+	txu7UEMgI8ikC2+okZsZZ1wuvcepmVdGqEM4J1RZnSPgH8jt68LMPw7/MurK6aHZyqNOB7jy/5LiL
+	2hLSdViQEzF6rVLU958/L6ibBcBd8z864hiZKkk8iSPc4zJcFP5Mwx4jVsJgqS2Pj1x4NQ1calw9d
+	i3WujTVXRPADtDqmI1V1nfaRQF8lwGjPYbK5YXxzEIetrPsKAtNbNegm7dwmA5/Ud9LPtpMCW9Rho
+	buS39h/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3rc-00000005Akf-26kN;
+	id 1xY3rc-00000005Ajw-0C0C;
 	Mon, 30 Nov 2026 16:04:24 +0000
 Received: from mail-wm1-x348.google.com ([2a00:1450:4864:20::348])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3ky-000000057IT-1nyR
+	id 1xY3kv-000000057CL-2sX7
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:57:36 +0000
-Received: by mail-wm1-x348.google.com with SMTP id 5b1f17b1804b1-4bb9379a835so58691005e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:57:30 -0800 (PST)
+	Mon, 30 Nov 2026 15:57:33 +0000
+Received: by mail-wm1-x348.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso50483665e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:57:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054249; x=1796659049; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bgTsfx+251B8qtMKAEeLaL3PLyI39QNolphuv9XOChA=;
-        b=VKvO1guX7LyTmvKBlA5Ho/JdO+TLC7ENsNMxFoTolsIBnKkgdNWy96CidDByHGCluV
-         95wSt7rWlVkWfV4D1G4zCse0ecRAzNA9/67oKcEVNoxR441Mv0/0l7MMIjChfjhsVYHs
-         +fslRz8E+b6A33z8yRyWnzAZACmhuaKQKu16GBV3hlNg/zIkmy0CwdZC0of8ryheup/c
-         M4/6PTYrzS+ugw0kq+/IOgn2QjtqIFsGUFYPNC8XTf1KufX06t1+vBev2BlnYcALjrO5
-         +BlbxHa0bZxJN1vE+hqj3Lt/nm4D7S6XyBQj+JXFjP9rgr4r+lqPZOXxqc7TlRh65d+W
-         MJRw==
+        d=google.com; s=20260707; t=1796054247; x=1796659047; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W2s8Ljca8LmTvlQsIJYAvMyMANBmN06EuNRqvrWrugo=;
+        b=eQmqTAxli3169IMvTYYZQbfllrcuv3XPfEaQOHY/nuujfkivB9zmFmXyS3vfIVC+aZ
+         AI8zTzVy1oA+wv1XmoqN9ob1Vcwj+mT0JgdmWjZRmEv5XCuzMZiN1c5ep6uUY1S5vSzc
+         VMdlibcM+kiEPGFi5q0AmNkened6ixScP+bVA6lqaP6MqEI00QPQbbAzpEHEnQgbgJLH
+         FslsdEoH1GhRANBMfSkBOO5ltZv2zvreX6WfDA9fqEuyWydkNX53iSYU19pykZRIMQKI
+         xhgcVy+i62xOCO+U7JQ4jx/rf+HioSSZBk2lPZf9rj7WQlQfffJVdEMmDDXcSsb+XFDb
+         TMSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054249; x=1796659049;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bgTsfx+251B8qtMKAEeLaL3PLyI39QNolphuv9XOChA=;
-        b=f78a/GaZ2lIhjyjZI/ED0zZeosANvmP+pBFh7YVGOIoP+/R5O00QcREbxn85fAg/px
-         hHHjAxKUn8SKYeuT1C6143/Rx8KiAlHr/Wbsw687IV0ZrNzflcnP19n/Fwt1FzvBFoQV
-         EQayGWBMQy88i2mP3FlzntOueMRHWMOYMSP9ONcS6HRWIKjJSEOt6DzqGUYs7KuGwZ79
-         4oYEPmlFQoGsMUN6muN8BRjgTeXm4A1T+hdf0myStcpnXgwDhLTL3IlUhqaIDMViwKN9
-         Qm1xdB4Xg/ZCnS7xICySd3sRTnFD+OjG4yjVctNOU0UYXWc8qpKQPrMnbbnjUurXO0mh
-         KtXg==
-X-Forwarded-Encrypted: i=1; AL+hErGRqamDSCvH+FAScTRgUwSHbfIIS91G1UnzITrWOuviK/3pUZb9OARRR/Fu7DPtFXFUC75uNcrtuDwZ28HRcSXQ@lists.infradead.org
-X-Gm-Message-State: APuU4Z8SIdPAgvjYaFORbYMwoB0wWQXie8EcLEiGzK+SLKLT4RWlNZM9
-	M8Iv/dhS8Myn014MK1hi0OTFTt3CDAVCjkH+UHhMPezohmqT9naqS2V8GyNWzf1zB0GDd5upY/d
-	wro73WCirsFHbEEJ79mOO/Q==
-X-Received: from wmbh27.prod.google.com ([2002:a05:600c:a11b:b0:4bb:6a03:8800])
+        d=1e100.net; s=20260707; t=1796054247; x=1796659047;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W2s8Ljca8LmTvlQsIJYAvMyMANBmN06EuNRqvrWrugo=;
+        b=jaronRtgwDt5mj3L8S7L3IUO2Ji5TeIl1GuwVFh8BCpzort1yVVrlKApFPBJiAizRm
+         jHldttfkas0gl28G0bvIYzoMlajY0Tusk6EzA7LSNJJ61jVgZC/I3nFCYcsj4+UqKk96
+         N/6ZMoDKgdGRA5oPfnQBrauznVnHANtA+IeGH+BdbJb+NoIx8YrJUm7+ym3M5NmlSlUk
+         L6mj2MNfSuOOHqgsABAKhUeMRO6fUgfO1joCYSNon8T+QrPY2gJBAt9TH/MccfHC4tjU
+         1mjOiUZNbU3tUPs08NnLDx8Fyr2KLpn0PK4IGymTGjcA5Mg+TOyPyTc3BPW6V+/lV4cN
+         eTjw==
+X-Forwarded-Encrypted: i=1; AL+hErFavoOrKE1ZK8Ewai42EKAD1wRd58sHfZVJzg0AA41dRSPEXXTTAYGNsj1XjlG7ADSjIBX0E+uNKUbuaN2jX2PB@lists.infradead.org
+X-Gm-Message-State: APuU4Z/RjYv4tvKEw0QJSvKTX5yb3SGog/+kSwmhDBSIJeWcXfDvhYuT
+	0T0d2xU7QIAPrGoHV+vi6GUWFFj/XKHqtGuGiBGDIYp6hSVkzCt7o1YSMRKvn1MR6SLAZfgLybo
+	WfOw83CVyiTgRQRI8Q6oBkg==
+X-Received: from wmcn6.prod.google.com ([2002:a05:600c:c0c6:b0:4a2:853:1e95])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:848d:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bb8880c7f1mr718471365e9.19.1796054248573;
- Mon, 30 Nov 2026 07:57:28 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:56:46 +0000
-In-Reply-To: <20261130155710.2371874-1-vdonnefort@google.com>
+ 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr280129095e9.32.1796054246664;
+ Mon, 30 Nov 2026 07:57:26 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:56:44 +0000
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261130155710.2371874-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130155710.2371874-3-vdonnefort@google.com>
-Subject: [PATCH v5 02/25] KVM: arm64: Propagate host stage-2 annotated entries
- on block split
+Message-ID: <20261130155710.2371874-1-vdonnefort@google.com>
+Subject: [PATCH v5 00/25] Huge mapping support for protected VMs
 From: Vincent Donnefort <vdonnefort@google.com>
 To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org
@@ -81,8 +77,8 @@ Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
 	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075732_971085_E75AB336 
-X-CRM114-Status: GOOD (  13.05  )
+X-CRM114-CacheID: sfid-20261130_075729_845901_30ADA5F9 
+X-CRM114-Status: GOOD (  16.71  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,58 +90,143 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Propagate ownership refcounts for invalid stage-2 entries mapped on
-block split. This intends to allow splitting host stage-2 blocks while
-keeping existing page ownership and metadata annotations.
+Currently, pKVM handles stage-2 mappings and ownership tracking strictly
+at the PAGE_SIZE level. This series extends pKVM to support PMD_SIZE
+block mappings, thereby enabling Transparent Huge Pages (THP) for
+protected guests. hugetlbfs is currently unsupported as it does not
+appear as swapbacked.
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- arch/arm64/kvm/hyp/pgtable.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Summary of changes:
 
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 8fbcc5df9b63..fd4cc4c192e1 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -1035,14 +1035,15 @@ static int stage2_map_walk_table_pre(const struct kvm_pgtable_visit_ctx *ctx,
- static void stage2_map_prefault_idmap(const struct kvm_pgtable_visit_ctx *ctx, kvm_pte_t *ptep)
- {
- 	kvm_pte_t block_pte = ctx->old;
--	bool counted;
-+	bool counted, valid;
- 	u64 pa;
- 	int i;
- 
--	if (!kvm_pte_valid(block_pte))
--		return;
--
- 	counted = stage2_pte_is_counted(block_pte);
-+	valid = kvm_pte_valid(block_pte);
-+
-+	if (!valid && !counted)
-+		return;
- 
- 	/*
- 	 * Shared walks not supported: cannot rollback refcounts on break
-@@ -1053,7 +1054,9 @@ static void stage2_map_prefault_idmap(const struct kvm_pgtable_visit_ctx *ctx, k
- 
- 	pa = ALIGN_DOWN(ctx->addr, kvm_granule_size(ctx->level));
- 	for (i = 0; i < PTRS_PER_PTE; ++i, ++ptep, pa += kvm_granule_size(ctx->level + 1)) {
--		kvm_pte_t pte = kvm_init_valid_leaf_pte(pa, block_pte, ctx->level + 1);
-+		kvm_pte_t pte = valid ?
-+			kvm_init_valid_leaf_pte(pa, block_pte, ctx->level + 1) :
-+			block_pte;
- 
- 		/*
- 		 * Skip ptes in the range being modified by the caller if we're
+1. Enable host stage-2 block-level annotations:
+
+The host stage-2 being annotated with the GFN of the guest on the
+host->guest donation transitions, we allow block-level annotations to
+ensure the host stage-2 mapping size matches the guest stage-2.
+
+2. Expand ownership transition HVCs:
+
+Enable the ownership test to work with PMD_SIZE so we can test
+transitions supporting more than PAGE_SIZE.
+
+3. Implements the PKVM_HYP_REQ_SPLIT hypervisor request:
+
+Allows the hypervisor to ask the host to split a mapping. This ensures
+the guest s2, pkvm_mapping tree and host s2 are always using the same
+mapping size.
+
+4. Wires up THP support for protected VMs:
+
+Use a PMD_SIZE mapping for protected VMs whenever
+transparent_hugepage_adjust() acknowledge the presence of a huge-mapping
+in the VMM stage-1.
+
+Changelog:
+
+v5:
+  - Add missing dsb(ishst) to kvm_pgtable_stage2_annotate() (Fuad)
+  - Skip ownership selftest with a message when allocation fails (Fuad)
+  - Split host_stage2_encode_annotation() and
+    host_stage2_decode_gfn_meta() into separate patches (Fuad)
+  - Use unpin_user_folio() in __pkvm_pgtable_stage2_split() (Fuad)
+  - Align PKVM_HYP_REQ_SPLIT to PMD_SIZE in hyp (Fuad)
+  - Various comments and commit message improvements.
+  - Rebase on 7.4-rc4
+
+v4 (https://lore.kernel.org/all/20261117174403.58762-1-vdonnefort@google.com/):
+  - Pass level instead of size to kvm_pgtable_stage2_table_install(),
+    check addr alignment, and fix kernel-doc (Sashiko)
+  - Wrap host_stage2_split_gfn_meta() with host_stage2_try() (Sashiko)
+  - Drop PKVM_HYP_REQ_SPLIT from pkvm_memunshare_call() (Sashiko)
+
+v3 (https://lore.kernel.org/all/20261102204628.401871-1-vdonnefort@google.com/):
+  - Move get_page() in stage2_map_prefault_idmap() from PATCH2 to PATCH1 (Wei-Lin, Mostafa)
+  - Set map_data.phys in kvm_pgtable_stage2_annotate() (Sashiko)
+  - Propagate -EHWPOISON and -EAGAIN from pkvm_pin_user_pages() to protected_pkvm_mem_abort() (Sashiko)
+  - Fall back to PAGE_SIZE when a PMD_SIZE mapping overlaps an existing PAGE_SIZE one (Fuad)
+  - Reject !nr_pages in pfn_range_is_valid()
+  - Use mmu_invalidate_retry()
+  - Rebase on 7.4-rc1
+
+v2 (https://lore.kernel.org/all/20260911135053.146435-1-vdonnefort@google.com/):
+  - Reorder patches to make the series bisectable.
+  - Check memcache and WARN_ON if stage-2 split fails in __pkvm_host_split_guest()
+  - __pkvm_pgtable_stage2_split(): return 0 if the block is already split.
+  - kvm_pgtable_stage2_table_install() to let mem_protect handle the stage-2 splitting.
+  - Refactor fix_host_ownership() (Wei-Lin)
+  - Handle non-linear mappings in fix_host_ownership()
+  - Drop _page_ from __pkvm_host_reclaim_page_guest and __pkvm_reclaim_dying_guest_page() (Wei-Lin)
+  - Make a separate patch for hyp_poison_range() (Wei-Lin)
+  - Use folio_add_pins in __pkvm_pgtable_stage2_split() (Wei-Lin)
+  - Hold the mmap_read_lock() for transparent_hugepage_adjust() (Sashiko)
+  - Catch 2MiB fault on existing 4KiB fault (Sashiko)
+  - Add share/unshare testing of split blocks.
+  - Rebased on 7.3-rc2
+
+v1 (https://lore.kernel.org/all/20260803100904.3563942-1-vdonnefort@google.com/)
+
+Keir Fraser (1):
+  KVM: arm64: Prefault host stage-2 entries on block split
+
+Vincent Donnefort (24):
+  KVM: arm64: Propagate host stage-2 annotated entries on block split
+  KVM: arm64: Allow block-level stage-2 annotation
+  KVM: arm64: Use block-level annotations when setting up the host
+    stage-2
+  KVM: arm64: Make pKVM ownership selftest an HVC
+  KVM: arm64: Reject zero-sized ranges in pfn_range_is_valid()
+  KVM: arm64: Add a range to __pkvm_host_share/unshare_hyp()
+  KVM: arm64: Add a range to __pkvm_host_donate_guest()
+  KVM: arm64: Add a range to hyp_poison_page()
+  KVM: arm64: Add a range to __pkvm_host_reclaim_guest()
+  KVM: arm64: Add a range to __pkvm_guest_share_host()
+  KVM: arm64: Add a range to __pkvm_guest_unshare_host()
+  KVM: arm64: Handle huge mappings in
+    __pkvm_host_force_reclaim_page_guest()
+  KVM: arm64: Handle huge mappings in __pkvm_vcpu_in_poison_fault()
+  KVM: arm64: Add a range to pKVM ownership selftest
+  KVM: arm64: Warn on pKVM guest stage-2 block collapse
+  KVM: arm64: Add vcpu conduit for pkvm_hyp_req
+  KVM: arm64: Introduce kvm_pgtable_stage2_table_install()
+  KVM: arm64: Factor out host_stage2_encode_annotation()
+  KVM: arm64: Return VM handle from host_stage2_decode_gfn_meta()
+  KVM: arm64: Add __pkvm_host_split_guest HVC
+  KVM: arm64: Extend pKVM page ownership selftests to cover guest block
+    split
+  KVM: arm64: Add PKVM_HYP_REQ_SPLIT
+  KVM: arm64: Raise PKVM_HYP_REQ_SPLIT on guest to host sharing
+  KVM: arm64: Stage-2 huge mappings for protected VMs
+
+ arch/arm64/include/asm/kvm_asm.h              |  14 +-
+ arch/arm64/include/asm/kvm_hcall.h            |  10 +-
+ arch/arm64/include/asm/kvm_host.h             |  31 +
+ arch/arm64/include/asm/kvm_pgtable.h          |  13 +
+ arch/arm64/include/asm/kvm_pkvm.h             |  35 +-
+ arch/arm64/kvm/handle_exit.c                  |   3 +
+ arch/arm64/kvm/hyp/include/nvhe/mem_protect.h |  25 +-
+ arch/arm64/kvm/hyp/include/nvhe/memory.h      |   5 +
+ arch/arm64/kvm/hyp/include/nvhe/pkvm.h        |   6 +-
+ arch/arm64/kvm/hyp/nvhe/ffa.c                 |  12 +-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  43 +-
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c         | 598 ++++++++++++------
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                |  41 +-
+ arch/arm64/kvm/hyp/nvhe/setup.c               | 165 +++--
+ arch/arm64/kvm/hyp/pgtable.c                  | 141 ++++-
+ arch/arm64/kvm/mmu.c                          | 128 ++--
+ arch/arm64/kvm/pkvm.c                         | 237 ++++++-
+ arch/arm64/kvm/trace_pkvm.h                   |   4 +-
+ 18 files changed, 1108 insertions(+), 403 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
 2.56.1.839.g22a8290db9-goog
 
