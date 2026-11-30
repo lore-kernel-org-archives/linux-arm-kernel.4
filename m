@@ -2,125 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83DC606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:47:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1300C606A69B
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tma6Zr3n;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=He7Z5I6S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IDDFWseo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lZSWtXkVEZNZFooazLdcTDX9AMdzXZ/bYo244bilDrk=; b=Tma6Zr3nr/lV4qiPegWn9UX83b
-	J8MYMX2BkOXWLbUWQcJsHxz4KzCpS0/CmzgKvyaW1PAGb6x7kLarj0DnKqiAykVTDIqnYbeVYkSzv
-	CU20Q8UpIfVZJj0ISF++TZ10X/0UulyvX3N8anJ5nZCt4ZXGA8Ea5Lw5UDAf8N9pH6rR5Qe0VRWpW
-	z5jZqgzk8EUIPFMPvjdUqFZY/zUOvVk97lLWcP0UnSUQXJtBISjfUWSXvSeTvOxBy3ILbgQ/l6IhL
-	CA2e49ajFnf/A3juwjk7WGS5Y3CG5rX1QnNdLFdlLnhbSkitgyJ/oSfPn7E2zOCpj74jY1vwF2u5h
-	DjSrswsg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=rMG8CJsSKlqjS9AJV2B1defeoMtg7sU9cY6wJ8fpGtQ=; b=IDDFWseoCep7gI
+	O/ze3wKEjbR4oGlgXDuArS8wKPBwq3L0An3gdaPEvbX0+BQWJpHupG48qgh9bLgdk8BlIc1GvKsZ6
+	G4as3RmrUzKTQSBZqqVO3kTxZ02Np/CeUPVO3Mjeoc+uGFot2JUnKRMDUJ5XSq3Wj0FVH4xNC5qos
+	5s11cXdU7su8oV8UoX0B2BGVc/fiHbgRehbGhVD4mdbIa8W8f+PjJyG0zgH8Jmp2FkhwXHVssamYq
+	ZqIp4iDCgvSsBRftDQcmDAhB/aHPsUHKGmoO+w8QYKeNmPzWUm0vbgIp3YzkxztqikojoT/ufF4qu
+	XFEqzoWBM4woXLFSe5pg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvXj-00000003WA8-1kET;
-	Mon, 30 Nov 2026 07:11:19 +0000
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+	id 1xXvlC-00000003YjR-1JuF;
+	Mon, 30 Nov 2026 07:25:14 +0000
+Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvXU-00000003W6A-3dEt
+	id 1xXvkz-00000003Ybq-15vP
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 07:11:07 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DI3NSYUfO57TGOiVLw0aDGckUutVmuKf/Bl6D8WtCihJya5V2XodGuO37wAS4ZZJ7ut0b/oIW8BrEdBrjKZtrYK06rK0MTylgLqcCOyUHLCx0wRQGBFSSOqIH/rV3kIr4QQFEkzNYWmH6WSpRIEuS1CAChtMrzW2DoonfG/cRYCvRsfZZQo6dHsBnokv38OE4/Bh/QrJSlgT2xDnPdjMSz0yxHNzhzV6IJUa8VNiFjKv/2Gd5bKWwxjuc7I5xkDTOdgC/kYzmmY0NhIqDip6JbJR+3BbOveg76Zz1/LzIhG6v/CeqSJcLzbQvpl7EmiC4mUsTzgS5aWCjIMsGU+lNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lZSWtXkVEZNZFooazLdcTDX9AMdzXZ/bYo244bilDrk=;
- b=HCyuJBMIUJvcfSEwO+z2WaIvTSL4HsfaNB6p3agPqVou8UzPHpIC3SzcYDy9NgUwrJi8MpsNly7Dq17bmguOPtxvac7r9LbBzEbEkkfJQ1IH38QUr6b2Efa6nVNBhva9tyAeu4U8PS26WQl3Vv+cYsu/app8m9xem+xkdZcxn4iYlg74/2zasgXd88v7Tb52BIAD14sqs+qTlnMVuqVC31L2ZvRQD0uHXwv/91ZJ6aVUBadHyq/eR1yFiNoCfAFY8chb8FypagQBjOEAkKlYaKO3Cc1a/yn6nue+ddilc7cPA5FMpTaqEbKfes245HZZkfsAO66eUmlbXSlG4trzwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lZSWtXkVEZNZFooazLdcTDX9AMdzXZ/bYo244bilDrk=;
- b=He7Z5I6SkGke9ChWD3z7U6AZn345UDp29Ugo/Hz8YulgikKSPBKl690ZSc7qHTwEC5Hsu85NmibjursSYDra7b9KZqrlk5j7zu6KBx5PwhIi5FDKdGCHARbZljnqC0M6XI0xydcUF0Fox1/YuZwDjt9HmR5o0uHpIj/XmQ7Jz5M=
-Received: from SJ0PR03CA0060.namprd03.prod.outlook.com (2603:10b6:a03:33e::35)
- by DS0PR12MB8443.namprd12.prod.outlook.com (2603:10b6:8:126::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 07:10:58 +0000
-Received: from MWH0EPF000C6189.namprd02.prod.outlook.com
- (2603:10b6:a03:33e:cafe::3a) by SJ0PR03CA0060.outlook.office365.com
- (2603:10b6:a03:33e::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.14 via Frontend Transport; Mon,
- 30 Nov 2026 07:10:57 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- MWH0EPF000C6189.mail.protection.outlook.com (10.167.249.121) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 07:10:57 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 01:10:55 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 01:10:54 -0600
-Received: from xhdrdevl202.xilinx.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 01:10:50 -0600
-From: Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
-To: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Michal Simek
-	<michal.simek@amd.com>
-CC: <linux-sound@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<naveen.gaddipati@amd.com>, <git@amd.com>, Dhanunjanrao Katta
-	<katta.dhanunjanrao@amd.com>
-Subject: [PATCH v2 5/6] ASoC: xlnx: formatter: set the DMA mask from xlnx,addrwidth
-Date: Mon, 30 Nov 2026 12:40:19 +0530
-Message-ID: <20261130071020.2144873-6-katta.dhanunjanrao@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
-References: <20261125114839.3642735-1-katta.dhanunjanrao@amd.com>
- <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
+	Mon, 30 Nov 2026 07:25:02 +0000
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
+ 2026 15:24:46 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 30 Nov 2026 15:24:46 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Date: Mon, 30 Nov 2026 15:24:29 +0800
+Subject: [PATCH v7 02/10] EDAC/aspeed: Replace regmap with direct register
+ access
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000C6189:EE_|DS0PR12MB8443:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ea51f79-5480-4d9a-8ffb-08df4eb114a4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: KMA26TF2HkJEE8ItPhkoDMnGobVo2Jk/HQpaM5Fs4i0xyNx7PLo1vPrLG10Qxf2YiZpJ2yV+hfGa0Hh3CcNTqD88IPXgZ87o+lB0f90/VxPycwy3DTxYdo08ndsNwV5ubp2CvlfOl8zQ4lsdIMadYHDoG6s5dhyUzA8x7PooC46B6N8/QxIgz0Jh6wTWVvPCHxHaMjRWZ7Pw1rdOS/fRhyfUGq4/5e4D0nri+X2inRxDgJWNUybjVqushM2czmG+XIkKWB6QF0qIWepjFHe8fPnuSxrE/PB/cvLNlkyBQHRlZ8VV47R5oXtPbCdmr5LTZuKLUSi65HpeBEKqoI94gOM5uuSzX8ELOYbyQSlBqXS/COnJHmUu1suAsBphhpwWj0KwX8wm9ybcroSmb7lB71pa7uC3mJ8LAwbE4PoGcVeImgWv1n1lv1Y2JIrM+JMCwOYGGUa7t1d69JlL/7BhJbkS3BRrhbrXG8w4vFPKT0PGVZQNdOOiOAiycKdWI/eD9mKX8RU8LtJrho5t32UpCOzFZ9PMauF/wP1w/GPODcMSotJhYwykz94381GusPjrRvXZdRDV+MZ/qs7ou8N2SVGmz/TFcOFsg3IpD9rLfizwPheXnO9Hdsd2UblbgM483dTKr3RFWgSreC1FpUuseNC46XSrU+Dl8SL2OYVUrz5/5q3Ohc/x2d6IDJbLsEZ569sTqrnUUsu6DjZ4mGNdZw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: rNve1NGUm+y6ei/0X1QdrmP/zN+6UzPKyXhYX4aaWkrLsJJnSH0O8wwAPS4T9m8GJGtOXBfe3KuQDz8lHDn2t/MPYbkbsE0TCETkn39DFeo4O290SPl0A/yQfgocNO23+WEKmDfW4UBcoj+6hZ8QrTae7Rzuk1zKZk8ljtxEWc+Bb339ybnM5DPltcEzzmB4nU71KI/HqmMuViiz6HtFCdFzt90xX6ttuUPX3d37O8QvAZ9oMyC7I/CudYilFtBn53d/Q9Ob0UY/ty2wxdkTUoJkogMzX6tP3N8pf8jeTqxg7fYjTvmO3KPNLPLiWAlLpjvJCyTjdIy81wQIqDJZkzzU4BZSXGZC33cU0ZcjgFx7PyO1t3SXd3L9NOb/L/1FJ55bP6blgJ3O3kc1vsGZNmRl/XZ2a8QkKxmuKRbSZjqWz3QIcJ9p9j8tRzII+DWN
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:10:57.1166
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ea51f79-5480-4d9a-8ffb-08df4eb114a4
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000C6189.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8443
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261130-edac-v7-2-3aaf6d243f07@aspeedtech.com>
+References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
+In-Reply-To: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=7332;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=Wm6T869cVNvqbKKsQZQXnCiXa4kjh+3Ql4Bjfe2yPnE=;
+ b=8HjnpXiutw8xADBTAJu2+Ayz6fw9OIk8I8jBJy0HGS8dRpowAzggBccbmI01hr2RzxxfzZzUb
+ pQt9npQrT8PA+XDQ4P28zcjE+Rj97MW+lNmaMyA4iHSsLdiqt9CUve8
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_231106_045334_0303596B 
-X-CRM114-Status: GOOD (  17.67  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_232501_312313_25371D30 
+X-CRM114-Status: GOOD (  18.24  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,63 +75,233 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hw_params splits the ring buffer address over the LSB and MSB buffer
-address registers, but the device is left on the default 32 bit mask.
-The coherent buffer therefore always comes from below 4G and the MSB
-register is only ever written as zero.
+The regmap doesn't do anything the driver couldn't do itself: it has no
+cache, nothing else uses it, and the driver supplies its own read and
+write functions anyway.
 
-The address bus width is a build time option of the IP, so take it
-from the device tree rather than assuming it. An instance built with a
-32 bit address bus keeps the mask it has today, and one built with a
-64 bit bus can place the buffer in high memory as well.
-
-Signed-off-by: Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
- sound/soc/xilinx/xlnx_formatter_pcm.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/edac/aspeed_edac.c | 99 ++++++++++++++++------------------------------
+ 1 file changed, 33 insertions(+), 66 deletions(-)
 
-diff --git a/sound/soc/xilinx/xlnx_formatter_pcm.c b/sound/soc/xilinx/xlnx_formatter_pcm.c
-index fa7419439ec7..c412ce49d634 100644
---- a/sound/soc/xilinx/xlnx_formatter_pcm.c
-+++ b/sound/soc/xilinx/xlnx_formatter_pcm.c
-@@ -8,8 +8,10 @@
- 
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-+#include <linux/dma-mapping.h>
- #include <linux/io.h>
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index f0db0a221ce0..5bc5630b6c50 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -10,7 +10,7 @@
  #include <linux/module.h>
-+#include <linux/property.h>
- #include <linux/sizes.h>
+ #include <linux/of_address.h>
+ #include <linux/platform_device.h>
+-#include <linux/regmap.h>
++#include <linux/spinlock.h>
+ #include "edac_module.h"
  
- #include <sound/asoundef.h>
-@@ -594,10 +596,18 @@ static int xlnx_formatter_pcm_probe(struct platform_device *pdev)
+ #define DRV_NAME "aspeed-edac"
+@@ -20,7 +20,6 @@
+ #define ASPEED_MCR_INTR_CTRL   0x50 /* interrupt control/status register */
+ #define ASPEED_MCR_ADDR_UNREC  0x58 /* address of first un-recoverable error */
+ #define ASPEED_MCR_ADDR_REC    0x5c /* address of last recoverable error */
+-#define ASPEED_MCR_LAST        ASPEED_MCR_ADDR_REC
+ 
+ #define ASPEED_MCR_PROT_PASSWD          0xfc600309
+ #define ASPEED_MCR_CONF_DRAM_TYPE       BIT(4)
+@@ -31,58 +30,34 @@
+ #define ASPEED_MCR_INTR_CTRL_ENABLE     (BIT(0) | BIT(1))
+ 
+ struct aspeed_edac {
+-	struct regmap *regmap;
++	void __iomem *regs;
++	/* serializes register updates */
++	spinlock_t lock;
+ 	int irq;
+ };
+ 
+-static int regmap_reg_write(void *context, unsigned int reg, unsigned int val)
++static void mcr_update_bits(struct aspeed_edac *priv, u32 reg, u32 mask,
++			    u32 val)
  {
- 	int ret;
- 	u32 val;
-+	u32 addr_width;
- 	struct xlnx_pcm_drv_data *aud_drv_data;
- 	struct device *dev = &pdev->dev;
- 	struct clk *axi_clk, *aud_mclk, *axis_clk;
+-	void __iomem *regs = (void __iomem *)context;
++	unsigned long flags;
++	u32 tmp;
  
-+	if (device_property_read_u32(dev, "xlnx,addrwidth", &addr_width))
-+		addr_width = 32;
-+
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(addr_width));
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to set the DMA mask\n");
-+
- 	axi_clk = devm_clk_get_enabled(dev, "s_axi_lite_aclk");
- 	if (IS_ERR(axi_clk))
- 		return dev_err_probe(dev, PTR_ERR(axi_clk), "failed to get s_axi_lite_aclk");
+-	/* enable write to MCR register set */
+-	writel(ASPEED_MCR_PROT_PASSWD, regs + ASPEED_MCR_PROT);
++	spin_lock_irqsave(&priv->lock, flags);
+ 
+-	writel(val, regs + reg);
++	tmp = readl(priv->regs + reg);
++	tmp = (tmp & ~mask) | (val & mask);
+ 
+-	/* disable write to MCR register set */
+-	writel(~ASPEED_MCR_PROT_PASSWD, regs + ASPEED_MCR_PROT);
+-
+-	return 0;
+-}
+-
+-static int regmap_reg_read(void *context, unsigned int reg, unsigned int *val)
+-{
+-	void __iomem *regs = (void __iomem *)context;
++	/* enable write to MCR register set */
++	writel(ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
+ 
+-	*val = readl(regs + reg);
++	writel(tmp, priv->regs + reg);
+ 
+-	return 0;
+-}
++	/* disable write to MCR register set */
++	writel(~ASPEED_MCR_PROT_PASSWD, priv->regs + ASPEED_MCR_PROT);
+ 
+-static bool regmap_is_volatile(struct device *dev, unsigned int reg)
+-{
+-	switch (reg) {
+-	case ASPEED_MCR_PROT:
+-	case ASPEED_MCR_INTR_CTRL:
+-	case ASPEED_MCR_ADDR_UNREC:
+-	case ASPEED_MCR_ADDR_REC:
+-		return true;
+-	default:
+-		return false;
+-	}
++	spin_unlock_irqrestore(&priv->lock, flags);
+ }
+ 
+-static const struct regmap_config aspeed_regmap_config = {
+-	.reg_bits = 32,
+-	.val_bits = 32,
+-	.reg_stride = 4,
+-	.max_register = ASPEED_MCR_LAST,
+-	.reg_write = regmap_reg_write,
+-	.reg_read = regmap_reg_read,
+-	.volatile_reg = regmap_is_volatile,
+-	.fast_io = true,
+-};
+-
+ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
+ {
+ 	struct csrow_info *csrow = mci->csrows[0];
+@@ -154,7 +129,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	u32 reg50, reg5c, reg58;
+ 	u8  rec_cnt, un_rec_cnt;
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	reg50 = readl(priv->regs + ASPEED_MCR_INTR_CTRL);
+ 	dev_dbg(mci->pdev, "received edac interrupt w/ mcr register 50: 0x%x\n",
+ 		reg50);
+ 
+@@ -165,19 +140,18 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	dev_dbg(mci->pdev, "%d recoverable interrupts and %d unrecoverable interrupts\n",
+ 		rec_cnt, un_rec_cnt);
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_ADDR_UNREC, &reg58);
++	reg58 = readl(priv->regs + ASPEED_MCR_ADDR_UNREC);
+ 	un_rec_addr = reg58;
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_ADDR_REC, &reg5c);
++	reg5c = readl(priv->regs + ASPEED_MCR_ADDR_REC);
+ 	rec_addr = reg5c;
+ 
+ 	/* clear interrupt flags and error counters: */
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_CLEAR,
+-			   ASPEED_MCR_INTR_CTRL_CLEAR);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
++			ASPEED_MCR_INTR_CTRL_CLEAR, ASPEED_MCR_INTR_CTRL_CLEAR);
+ 
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_CLEAR, 0);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
++			ASPEED_MCR_INTR_CTRL_CLEAR, 0);
+ 
+ 	/* process recoverable and unrecoverable errors */
+ 	count_rec(mci, rec_cnt, rec_addr);
+@@ -186,7 +160,7 @@ static irqreturn_t mcr_isr(int irq, void *arg)
+ 	if (!rec_cnt && !un_rec_cnt)
+ 		dev_dbg(mci->pdev, "received edac interrupt, but did not find any ECC counters\n");
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_INTR_CTRL, &reg50);
++	reg50 = readl(priv->regs + ASPEED_MCR_INTR_CTRL);
+ 	dev_dbg(mci->pdev, "edac interrupt handled. mcr reg 50 is now: 0x%x\n",
+ 		reg50);
+ 
+@@ -213,9 +187,8 @@ static int config_irq(void *ctx, struct platform_device *pdev)
+ 	priv->irq = irq;
+ 
+ 	/* enable interrupts */
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_ENABLE,
+-			   ASPEED_MCR_INTR_CTRL_ENABLE);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL, ASPEED_MCR_INTR_CTRL_ENABLE,
++			ASPEED_MCR_INTR_CTRL_ENABLE);
+ 
+ 	return 0;
+ }
+@@ -254,7 +227,7 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 	nr_pages = resource_size(&r) >> PAGE_SHIFT;
+ 	csrow->last_page = csrow->first_page + nr_pages - 1;
+ 
+-	regmap_read(priv->regmap, ASPEED_MCR_CONF, &reg04);
++	reg04 = readl(priv->regs + ASPEED_MCR_CONF);
+ 	dram_type = (reg04 & ASPEED_MCR_CONF_DRAM_TYPE) ? MEM_DDR4 : MEM_DDR3;
+ 
+ 	dimm = csrow->channels[0]->dimm;
+@@ -271,11 +244,9 @@ static int init_csrows(struct mem_ctl_info *mci)
+ 
+ static int aspeed_probe(struct platform_device *pdev)
+ {
+-	struct device *dev = &pdev->dev;
+ 	struct edac_mc_layer layers[2];
+ 	struct aspeed_edac *priv;
+ 	struct mem_ctl_info *mci;
+-	struct regmap *regmap;
+ 	void __iomem *regs;
+ 	u32 reg04;
+ 	int rc;
+@@ -284,13 +255,8 @@ static int aspeed_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	regmap = devm_regmap_init(dev, NULL, (__force void *)regs,
+-				  &aspeed_regmap_config);
+-	if (IS_ERR(regmap))
+-		return PTR_ERR(regmap);
+-
+ 	/* bail out if ECC mode is not configured */
+-	regmap_read(regmap, ASPEED_MCR_CONF, &reg04);
++	reg04 = readl(regs + ASPEED_MCR_CONF);
+ 	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+ 		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
+ 		return -EPERM;
+@@ -311,7 +277,8 @@ static int aspeed_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	priv = mci->pvt_info;
+-	priv->regmap = regmap;
++	priv->regs = regs;
++	spin_lock_init(&priv->lock);
+ 
+ 	mci->pdev = &pdev->dev;
+ 	mci->mtype_cap = MEM_FLAG_DDR3 | MEM_FLAG_DDR4;
+@@ -360,8 +327,8 @@ static void aspeed_remove(struct platform_device *pdev)
+ 	struct aspeed_edac *priv = mci->pvt_info;
+ 
+ 	/* disable interrupts */
+-	regmap_update_bits(priv->regmap, ASPEED_MCR_INTR_CTRL,
+-			   ASPEED_MCR_INTR_CTRL_ENABLE, 0);
++	mcr_update_bits(priv, ASPEED_MCR_INTR_CTRL,
++			ASPEED_MCR_INTR_CTRL_ENABLE, 0);
+ 
+ 	free_irq(priv->irq, mci);
+ 
+
 -- 
 2.34.1
 
