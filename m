@@ -2,85 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3AF606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896EB606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4QF9EqKO;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lOjJ2zHh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X/fzRBLc;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=mHhpfk7z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=m7vlb3eK1TvY5AjxLmVDeIwh4TB4qUBDzY3ht88/zbU=; b=4QF9EqKOfEGMNg
-	VziNVMu+VKdpIkCstlilvzWHTI/FHfhc/onnQUTjXlkZtQN200q0pv01K20K3jb3QxO8Xkbo2QYBx
-	aHeh1tA/ilVORCnY0abKM0vhAdyUOKM6OeEvCbUT3gY3kCbOHybXB16Bd6tdcM8K+efvpBL5PUSXJ
-	NcKlhVlzGNUKMHVfTX4W1sGqCWwJ0GFADeD5CZiBLJ+iM6F7dm3ADsEA/FX6bP0kXO44EgOSrKKR3
-	5V98djjSS0FruksT9GzDx8KCuBzI2BinRAnAFeAcZJNkq/BKQxow+nKSqz3k0/zotyk1bn8QXt50U
-	iRe4Ef9k00yNH/FfsPew==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=H7AYQE8QciYkagPn4//SUt6RKW5FRiv6iYOpu0DOgpY=; b=X/fzRBLc9Ji/GS/Xm2eF6nqO7C
+	8SgqInR+su21SOmqJsi2byxOZLYfT7U6cH4mn6YkHniiHgnLAhZshg9PUE3sdG8+GI+kt4ibqhT3o
+	jIqyDis2Xg4CnEKH7dGP31/zF4ctWygmrkLHhfISlmoMdiBntsP9/PU/grpbHq8s0B83nrSQCGo4T
+	FXveFv5IL3/JkaM0Kl0Dr0I59PHofeGOIQIEzLYp6RssJ2ji6XIFkny3AktFPWCnTqDjsAT0i8K1a
+	hMcWhETVpbMefhWn/pmLGnrPj7mmZJ5TzrVJ62TfTtD6+xXvP1uQu9MSMatubL+QKRwWZrEKMFes0
+	wFq3FHUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2LB-00000004si6-2anP;
-	Mon, 30 Nov 2026 14:26:49 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2Kp-00000004saQ-0Rin
+	id 1xY1aZ-00000004juw-3s6H;
+	Mon, 30 Nov 2026 13:38:39 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY1aW-00000004juB-1rzY
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:26:35 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 846CD1655;
-	Mon, 30 Nov 2026 06:26:23 -0800 (PST)
-Received: from e122027.arm.com (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B90153F7D8;
-	Mon, 30 Nov 2026 06:26:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796048786; bh=5Pi+6G/5IbMVI608LufENNv5gDv9ULjAL2T0qL4RVwU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lOjJ2zHhtFPmfKXYBMvxZ+3G+Xbfq8NKWd0c84ToHEvlGdhk8eA5mX2n41pHD7HC7
-	 oIUYhFnowbS5IQW00twUGN0YfFn/ZfplV3Z+Gmdkq+AMTXJW2xDgiIZTzxxId+sqly
-	 EgulI7IxcFKNdoQ/izpxzJqmPNcLkJHIV81Iegos=
-From: Steven Price <steven.price@arm.com>
-To: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Cc: Steven Price <steven.price@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	James Morse <james.morse@arm.com>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-coco@lists.linux.dev,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v5 06/11] KVM: arm64: CCA: Destroy RTTs
-Date: Mon, 30 Nov 2026 14:25:27 +0000
-Message-ID: <20261130142534.219108-7-steven.price@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130142534.219108-1-steven.price@arm.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
+	Mon, 30 Nov 2026 13:38:38 +0000
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYeqK1645232;
+	Mon, 30 Nov 2026 13:38:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=H7AYQE8QciYkagPn4//SUt6RKW5FRi
+	v6iYOpu0DOgpY=; b=mHhpfk7zESF8attnpDSUnXG7NCQ0Mkm3uLJPv5DB1f6PBu
+	jO/+SVwaQibYAwyoLsxMqtfK26xW5E4QGAg5GVMNiEdXsuALz5+Axt2t2eyLKrUG
+	f6fh8TbMAs15LgfyuieKU8QtAdzvv8i7RJyDI5ZFVBCNCpCS4quOhONKfCfPTasx
+	lhmJgYXS1k/rRiH1QqX7855Bm/i/YaMSWV1kXfP/YJwZzPQ4m4o/lL7I4Ai0nMyZ
+	J22GeUjMH+IvzaCFisaQCNc+hN7liIWip7ORRmC61Liba+97vyCWa0tcwFwffQUr
+	qRo66KseFonXyyNEQD+t17ndki+B4s8L5i8f+KFg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsyyts-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:38:06 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJmZ03100440;
+	Mon, 30 Nov 2026 13:38:05 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggcvgq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:38:05 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUDc3oj17891676
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 13:38:03 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 79E3420043;
+	Mon, 30 Nov 2026 13:38:03 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4D73320040;
+	Mon, 30 Nov 2026 13:38:02 +0000 (GMT)
+Received: from osiris (unknown [9.111.45.38])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 13:38:02 +0000 (GMT)
+Date: Mon, 30 Nov 2026 14:38:00 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        James Morse <james.morse@arm.com>, Sebastian Ott <sebott@redhat.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/9] KVM: arm64: Discard a pending SError when
+ resetting a vcpu
+Message-ID: <20261130133800.20600-B-seiden@linux.ibm.com>
+References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
+ <20261130-double_exception_v3-v3-4-864856664b26@pereq.eu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-double_exception_v3-v3-4-864856664b26@pereq.eu>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: EElTCCyarod0jqwS7HP0dMxnbO-k2GY-
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX9sifdvL9z/g9
+ dB4gNFeswu0+8NtvJVFzb8uNpk+3pQuZZRjmPtc5P2Fgt69lodIqya8rWk2LdpiqmBNUvZgPXW2
+ RW0MSOOvSmMWcBOlVvuVw2caUWjzmpTe3YisfQdJuP8Mvsm9FwUGjt5GvD7GWwKQ4xjajInnqb0
+ fI3Rl0gyzoR5Qc5gbVliGjZNzpWVNfB4z3G3CgahNiLeYX7l1jpkzLMrLIXSVn/rUQO+hytrkQS
+ cERvScbbj/OU+1cW0RhquzooxJUUlZPNnkRPnEH6uk4IaVt/0dd5jaQBa6WPrTC0oZOr25aefJj
+ kT+LUhI4ZCOY4bmEFL+ybVWcScnPTdBKRf2XCK3/vFNGW4aAmjIQIzeEILaY+Zy1rZh1lraH47Z
+ ijjs0xijf8PssxoZsnLFdl/cNTU56/to+JqnFSRnoDiXjDeIn92yN8jKW0LjPuCEw8FajSNkThq
+ DUDErDx92OCj6I78htg==
+X-Proofpoint-GUID: n76H7qdvNI8Mx_NocGEtupi_PpwPS2DF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX94JDhdGlaoGC
+ whccSErb7xJZyg2qC2Find8/0Q7IFLen87bKYTJFD57Btq8HIF4BDekGmp0eQ2AVxfIyBRDxj0C
+ JHNjIVCknP8rRTHIv/sIMoHawCAkDg0=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d7c3e cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=QSgesBBaQ_ST1TijxPMA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1011 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300054
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_062633_304797_28DC47D4 
-X-CRM114-Status: GOOD (  23.74  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261130_053836_909006_28A087F2 
+X-CRM114-Status: GOOD (  15.50  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,345 +138,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RMM owns the stage 2 page tables for a realm, and KVM must request
-that the RMM creates/destroys entries as necessary. The physical pages
-to store the page tables are delegated to the realm as required, and can
-be undelegated when no longer used.
+On Mon, Nov 30, 2026 at 11:48:16AM +0300, Dan Carpenter wrote:
+> Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
+> SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
+> commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
+> it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
+> 
+> If we reboot a guest while there is a pending SError then KVM delivers
+> it to the freshly booted guest.
+> 
+> Clear HCR_EL2.VSE in kvm_reset_vcpu().
+> 
+> Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
 
-Creating new RTTs is the easy part, destroying them is a little more
-tricky. The result of realm_rtt_destroy() can be used to effectively
-walk the tree and destroy the entries (undelegating pages that were
-given to the realm).
-
-REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
-the protected IPA half, then use REALM_TERMINATE to move the Realm to
-ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
-entries are not live and need no explicit unmap. Undelegate the root
-RTTs only after the RD has gone away.
-
-Signed-off-by: Steven Price <steven.price@arm.com>
-
----
-Changes since v4:
-- Clarify Realm liveness and drop the stale start-level explanation.
-- Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
-  only private mappings during teardown.
-
-Changes since v3:
-- Match VTCR's minimum of two stage-2 levels for Realm RTTs.
-- Use explicit config_lock cleanup in Realm destruction.
-
-Changes since v2:
-- Use the actual stage-2 start level and correct the RTT skip
-  granularity. Free SRO state on final teardown errors.
-
-Changes since v1:
-- Tear down created Realms in both NEW and ACTIVE states. Fix the
-  RTT start level, page accounting on failed undelegation, and
-  handling of RTT granules returned by RMI.
----
- arch/arm64/include/asm/kvm_mmu.h |   5 +
- arch/arm64/include/asm/kvm_rmi.h |   3 +
- arch/arm64/kvm/mmu.c             |  23 ++++-
- arch/arm64/kvm/rmi.c             | 171 +++++++++++++++++++++++++++++++
- 4 files changed, 198 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..6ae9d07fefee 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -182,6 +182,11 @@ int create_hyp_exec_mappings(phys_addr_t phys_addr, size_t size,
- int create_hyp_stack(phys_addr_t phys_addr, unsigned long *haddr);
- void __init free_hyp_pgds(void);
- 
-+enum kvm_gfn_range_filter;
-+
-+void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-+				   u64 size, bool may_block,
-+				   enum kvm_gfn_range_filter filter);
- void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
- 			    u64 size, bool may_block);
- void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end);
-diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-index 4ac1af622872..ec6b06ffc28b 100644
---- a/arch/arm64/include/asm/kvm_rmi.h
-+++ b/arch/arm64/include/asm/kvm_rmi.h
-@@ -58,6 +58,7 @@ enum realm_state {
-  * @state: The lifetime state machine for the realm
-  * @ia_bits: Number of valid Input Address bits in the IPA
-  * @start_level: Starting level of the Realm Translation Table
-+ * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
-  */
- struct realm {
- 	phys_addr_t rd_phys;
-@@ -72,11 +73,13 @@ struct realm {
- 	enum realm_state state;
- 	unsigned int ia_bits;
- 	int start_level;
-+	bool stage2_unmapped;
- };
- 
- u32 kvm_rmm_ipa_limit(void);
- 
- int kvm_init_realm(struct kvm *kvm);
- void kvm_destroy_realm(struct kvm *kvm);
-+void kvm_realm_unmap_stage2_all(struct kvm *kvm);
- 
- #endif /* __ASM_KVM_RMI_H */
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index e4bfd25bda45..c2cb231ea65b 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -403,9 +403,9 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
-  * be called while holding mmu_lock otherwise another faulting VCPU may
-  * come in and mess with things behind our backs.
-  */
--static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
--					  u64 size, bool may_block,
--					  enum kvm_gfn_range_filter filter)
-+void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-+				   u64 size, bool may_block,
-+				   enum kvm_gfn_range_filter filter)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
- 
-@@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
- 	return err;
- }
- 
-+static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	guard(mutex)(&kvm->arch.config_lock);
-+	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
-+	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
-+		kvm_set_realm_state(kvm, REALM_STATE_DYING);
-+		kvm_realm_unmap_stage2_all(kvm);
-+	}
-+}
-+
- void kvm_uninit_stage2_mmu(struct kvm *kvm)
- {
--	kvm_free_stage2_pgd(&kvm->arch.mmu);
-+	if (kvm_realm_is_created(kvm))
-+		kvm_realm_uninit_stage2(&kvm->arch.mmu);
-+	else
-+		kvm_free_stage2_pgd(&kvm->arch.mmu);
- 	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
- }
- 
-diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-index 6a8bff1d8d46..140c7f9ab2c2 100644
---- a/arch/arm64/kvm/rmi.c
-+++ b/arch/arm64/kvm/rmi.c
-@@ -16,19 +16,187 @@ u32 kvm_rmm_ipa_limit(void)
- 	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
- }
- 
-+static void free_rtt(phys_addr_t phys)
-+{
-+	kvm_account_pgtable_pages(phys_to_virt(phys), -1);
-+	if (rmi_free_delegated_page(phys))
-+		kvm_account_pgtable_pages(phys_to_virt(phys), 1);
-+}
-+
-+/*
-+ * realm_rtt_destroy - Destroy an RTT at @level for @addr.
-+ *
-+ * Returns - Result of the RMI_RTT_DESTROY call, and:
-+ * @rtt_granule:	RTT granule, if the RTT was destroyed.
-+ * @next_addr:		IPA corresponding to the next possible valid entry we
-+ *			can target
-+ */
-+static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
-+			      int level, phys_addr_t *rtt_granule,
-+			      unsigned long *next_addr)
-+{
-+	unsigned long out_rtt;
-+	long ret;
-+
-+	ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
-+			      &out_rtt, next_addr);
-+
-+	if (ret == RMI_SUCCESS)
-+		*rtt_granule = out_rtt;
-+
-+	return ret;
-+}
-+
-+static int realm_destroy_rtt_level(struct realm *realm, int level,
-+				   unsigned long start, unsigned long end)
-+{
-+	ssize_t map_size;
-+	unsigned long addr, next_addr;
-+
-+	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
-+		return -EINVAL;
-+
-+	map_size = kvm_granule_size(level - 1);
-+	if (WARN_ON(!IS_ALIGNED(start, map_size)))
-+		return -EINVAL;
-+
-+	for (addr = start; addr < end; addr = next_addr) {
-+		phys_addr_t rtt_granule;
-+		long ret;
-+		unsigned long align_addr = ALIGN(addr, map_size);
-+
-+		next_addr = ALIGN(addr + 1, map_size);
-+
-+		if (next_addr > end || align_addr != addr) {
-+			/*
-+			 * The target range is smaller than what this level
-+			 * covers, recurse deeper.
-+			 */
-+			ret = realm_destroy_rtt_level(realm,
-+						      level + 1,
-+						      addr,
-+						      min(next_addr, end));
-+			if (ret)
-+				return ret;
-+			continue;
-+		}
-+
-+		ret = realm_rtt_destroy(realm, addr, level,
-+					&rtt_granule, &next_addr);
-+		if (ret < 0)
-+			return ret;
-+
-+		switch (RMI_RESULT_STATUS(ret)) {
-+		case RMI_SUCCESS:
-+			free_rtt(rtt_granule);
-+			break;
-+		case RMI_ERROR_RTT:
-+			if (next_addr > addr) {
-+				/* Missing RTT, skip */
-+				break;
-+			}
-+			/*
-+			 * We destroy the RTT range for the full IPA
-+			 * space, after everything is unmapped. Also we
-+			 * descend down only if we cannot destroy a
-+			 * top level RTT. Thus RMM must be able to walk
-+			 * to the requested level. e.g., a block mapping
-+			 * exists at L1 or L2.
-+			 */
-+			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
-+				return -EBUSY;
-+			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
-+				return -EBUSY;
-+
-+			/*
-+			 * The table has active entries in it, recurse deeper
-+			 * and destroy the RTTs.
-+			 */
-+			next_addr = ALIGN(addr + 1, map_size);
-+			ret = realm_destroy_rtt_level(realm,
-+						      level + 1,
-+						      addr,
-+						      next_addr);
-+			if (ret)
-+				return ret;
-+			/*
-+			 * Now that the child RTTs are destroyed,
-+			 * retry at this level.
-+			 */
-+			next_addr = addr;
-+			break;
-+		default:
-+			WARN_ON(1);
-+			return -ENXIO;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int realm_destroy_rtts(struct kvm *kvm)
-+{
-+	struct realm *realm = &kvm->arch.realm;
-+	unsigned int ia_bits = realm->ia_bits;
-+
-+	lockdep_assert_held(&kvm->arch.config_lock);
-+	if (WARN_ON_ONCE(!realm->stage2_unmapped))
-+		return -EINVAL;
-+
-+	/* Root RTTs remain until after the RD has been destroyed. */
-+	return realm_destroy_rtt_level(realm, realm->start_level + 1,
-+				       0, 1UL << ia_bits);
-+}
-+
-+void kvm_realm_unmap_stage2_all(struct kvm *kvm)
-+{
-+	struct realm *realm = &kvm->arch.realm;
-+
-+	lockdep_assert_held(&kvm->arch.config_lock);
-+
-+	if (realm->stage2_unmapped)
-+		return;
-+
-+	write_lock(&kvm->mmu_lock);
-+	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, 0,
-+				      BIT(realm->ia_bits - 1), true,
-+				      KVM_FILTER_PRIVATE);
-+	write_unlock(&kvm->mmu_lock);
-+
-+	realm->stage2_unmapped = true;
-+}
-+
- void kvm_destroy_realm(struct kvm *kvm)
- {
- 	struct realm *realm = &kvm->arch.realm;
- 	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
- 
-+	/*
-+	 * Serialize final Realm destruction with Realm creation and stage-2 unmapping,
-+	 * which also access Realm state under config_lock.
-+	 */
-+	guard(mutex)(&kvm->arch.config_lock);
-+
- 	if (!kvm_realm_is_created(kvm))
- 		goto out_free_sro;
- 
- 	kvm_set_realm_state(kvm, REALM_STATE_DYING);
- 
-+	/*
-+	 * REALM_DESTROY requires the realm to be non-live: all RECs must have
-+	 * been destroyed and the root RTTs must be empty. Unmap protected IPAs
-+	 * and destroy any non-root RTTs before tearing down the RD. The root
-+	 * RTT pages are still owned by the RMM at this point, so keep the KVM
-+	 * pgtable alive until after REALM_DESTROY and undelegation.
-+	 */
-+	kvm_realm_unmap_stage2_all(kvm);
-+
- 	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
- 		goto out_free_sro;
- 
-+	if (WARN_ON(realm_destroy_rtts(kvm)))
-+		goto out_free_sro;
-+
- 	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
- 		goto out_free_sro;
- 	rmi_free_delegated_page(realm->rd_phys);
-@@ -39,6 +207,9 @@ void kvm_destroy_realm(struct kvm *kvm)
- 
- 	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
- 
-+	/* Now that the realm is destroyed, free the entry-level RTTs. */
-+	kvm_free_stage2_pgd(&kvm->arch.mmu);
-+
- out_free_sro:
- 	kfree(realm->sro);
- 	realm->sro = NULL;
--- 
-2.43.0
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
 
 
