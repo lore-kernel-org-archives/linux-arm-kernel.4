@@ -2,118 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842C2606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B999F606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:08:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VQDGO9Fw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj76lgB3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=23800kjw;
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=goFfSDxm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=TVX1DIuf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4/8xe3qUi7RaXS5wxrFrPCt2aaCCke+414QFpcoLZVM=; b=VQDGO9Fw+wLFjbj8uc6UQqkJDi
-	4ATe7aqbfzpBj+n4/T7s0BLj21xEpGpaOW1AlvBC4/jDHyxjgTbc2VluDmnxPbs172JUZ2uAk55ei
-	ZAnrgCG7uDq02s6BRaGgH1ec+zQhIdHB7YdBA6hiEPeMwgBVgMF74SikjJeaQokavY1ZrOYP9y8eA
-	8rfDIpSwuXlke/TzHv6UcGfrKAeTN+F2xkNXMSXsVJHAMCop9vatzgr/8bFrmiRXkn2hZ24LB1hf2
-	0mE5GO7NNLhok8U6w2IIsRH0qzzIMWN8r5DY7KZjMv9FYimBZiWuJFm+zue+6tSlOma9reeqpFKtc
-	LP63p+cA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=bm6kxFdQY7pXxt2ZtAbN2BRx6SAWjyjsBdwICM9Vgbc=; b=23800kjwZPxeH4
+	hRVInr6U2C07RO0QZvmcHQGBPbIZXPtBWFHyAZeSBe3HwBxwvJlL8WmuUw+0a310u9SygUooO7JGb
+	PbvqYyNnR2Uu6oY5WTCNhpPe7HLj+URMDiapBxI0QE/UqKqp7UxtZzXBU9XjUy4lKtcqkkllShFdF
+	Z0Za2oAY9BtS1zeg5n4q+maYCTz5yBw30+TKHo7bWBo13/8OV9WI3oZ7xamX+kJZ6xSwKmAtVXvkX
+	AMFvr8piGV6EwLfKD41wiR1bmo7n4faPEzmxXWDtCDi/hPApVuIIDO2M8XhI0TyiRezFbYdvzbKrN
+	D3r8ho7nETjh1BXjcCgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvSp-00000003VG7-1chL;
-	Mon, 30 Nov 2026 07:06:15 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXvUL-00000003VWK-3sPu;
+	Mon, 30 Nov 2026 07:07:49 +0000
+Received: from fout-a2-smtp.messagingengine.com ([103.168.172.145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvRg-00000003UfO-0y81;
-	Mon, 30 Nov 2026 07:05:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D83C340E2D;
-	Mon, 30 Nov 2026 07:05:03 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796022303;
-	b=RQbDu+q3b/w313b+wvZ/f5xnI0IqHMDeEFVKKy/99d16ZbORM9dD9Mk5KUWF2a8hWaUY
-	 3uVgRAAaJirejHtpYIpuyg9ghpJNFaHlX/rCqmnxJ6IJJcN7mUVgCMLTEdJ7NpVotDbqv
-	 g8IRCBcq0GYEajKRxD22pWtQHpyc3koIzbP7t58wuZ29cC6phLU52DnJU3Vgc0ZdKj8Ug
-	 SAWVpclPWRKDYUIqqheZVS05nJWNWQieAFXMHGxwNAaZfuINc4Z04R9aUxyZ0aAhr2F0G
-	 gFVzfFG3nQTrFfm+L5UcheKRB9shq/7CisMqcoC9kZoobLU2Kk47d3A2lwZxdbVKcQw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796022303;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4/8xe3qUi7RaXS5wxrFrPCt2aaCCke+414QFpcoLZVM=;
-	b=cvZ/AP9miOCuMxPpMMk7BGSbUT7Ovo2bGwjEnLbIyeUvjOnEtDsicsXR3S3IEFmd4JAd
-	 PDarR2Fi9k4MTaPkk46zIcrKW6D7gf8DzOzQQy2ZQYtwkiDhiggrYmqs8XYIZiFGv5p0q
-	 0TH77BNYTBBQtigQy70G68TPBvmENs/QqKJkeaQDc97mLusji26JmyYFsd220L150kvZ/
-	 /loeHadVJokZy7Z3Rvycca4iLWOf4UYTVIKWdBEGbbUQN+AaLvHELY2G0QuTazgHIXI3b
-	 5HEuRfSocQGDHoJ4zVpDUuzySSJDUJiNYaw/btM9hJmm3p1WpI22ZwvN1S6hCb1Nd6w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 84C731F00896;
-	Mon, 30 Nov 2026 07:04:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796022303;
-	bh=4/8xe3qUi7RaXS5wxrFrPCt2aaCCke+414QFpcoLZVM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cj76lgB3g6bVtRnmhBf2H3EuGt46D9hnXNZZ28UNNjvdYIyiuaqAxnl0k4Cpw2U42
-	 w1EUS+IDJ/Y7+kph6cGu/p1ESBKYA0Ka86UApIl+k0epMsr2NFYA46r8i8uuugr3Cq
-	 rGrWKQlow0LDyqnR0o2vFMsAUiTsKB+59T/o72u5LaIGT53e3RXgeFIKfZ5hCmiGJI
-	 Vh3ovwCCSNhkdqmBIoZzo9bSMNdPvQY2jlANq3sawEQQaUdMOvEiYBafB4W+ymUkoL
-	 87bIQyqo++I7i4HEfjOs+t7bqOc1FoXjFCK2eSR8hCJbTjjyVt+dL/F/Qv1npTH0We
-	 fEku2af6sYbTQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D8AB4E745;
-	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 30 Nov 2026 07:04:39 +0000
-Subject: [PATCH net v9 5/5] net: phy: postpone PHY interrupts during sleep
- with MAC-managed PM
+	id 1xXvUF-00000003VUu-0i4Z
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 07:07:49 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 822B6EC3C7C
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 02:07:38 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 02:07:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796022454;
+	 x=1796108854; bh=bm6kxFdQY7pXxt2ZtAbN2BRx6SAWjyjsBdwICM9Vgbc=; b=
+	goFfSDxmpYtRQ6FtS8rkJLIc7HN06uLmPe8Xb6+jQGorUlRfbFhaSgZzOKAlkNfA
+	lxoReQOPNCRTo/35FCrmh2QJK2aG2Bf4h5Skiutgz8SxvGhgdpEqrIc4ymp0G9sY
+	EQS0WAOcTOrGwzI6MHgbO2SauIxFn2J5ZznkU1tPJEXo9zBdsC2lUJhLbraRd8H+
+	Yi8Z75q8vTonlweoLn8o7PpwmZo6ewD0y+ltboWD7N5eOJ+dXM7/ozZC0IoTGS3G
+	NgxGyGBRKB6JFARKXjn/bzFvV+Vdq4SFwSDSkgJ+aYUOizq2cAS2b/k/xuwfXNte
+	dPhzEASE/0rcfhTqOIeAaw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796022454; x=
+	1796108854; bh=bm6kxFdQY7pXxt2ZtAbN2BRx6SAWjyjsBdwICM9Vgbc=; b=T
+	VX1DIuf2JUoHQgENdLHtlES/RAyYxTpqcKTjIvS8fTnKRV7KZsyJeYx0GO54hTNa
+	ENnCr8XPf6oPi8Fkx0dCkGANXptApOxEnFnYkzgqwDI8ybVjVFS9n7rL6ckxvd62
+	VbS3vDoX57fnFh7lqL7rZ2Iv5abeuk28yPJ8gGkl6AOs0zHswN2RxZyNpBdQCbI5
+	TSB4CxO115qvTfTsDgZvy1pia7UxYoeZ8bYMBzfPesVuOY0o6lR24iymqcmZyyeA
+	I3yU9MlhIJLJx3jOs0FJ7f9+d0wpozpwI4hpgwd7EVAf6HE7NUoBvlHQR6Eb/Wzj
+	96yPvkmNg9MoTz38cXNWw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796022454; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:bAa3arSvy1pAC0rnafBmCykhj0d6DmyG+Z7+NmeubBMjcsV
+	1FN6MPYh0ZX3MHZEp97SXducVGn4YhRKeFnk9YmRe6TD07XHsOs8WjLG4Sb5mzs6
+	sOWUSSsq4RWtBFKtVz4Xr+w7a49GvW4lttJ3crrJTOrG5csnXCvaiL0Wb7yPWsOR
+	ec2o56ZZvfVwFbbT2t0Wo8seBl7ElwBLirWuOzOzEwnZwutlTyJ4iLdDVMIO745X
+	wTKBX03UcwO1/StSFC47fjVeRcaRXhhrJgW5/ztFuyhzU7mpAKdQtLFSzXj+2Fqx
+	9NWt7ullWBqgmuAG6503F+PB9/YS5qx/68LqAlg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:CAm+alnlnDKheKnJusQhalGPElcothnmsb2kpjQiMow=:C2XLUW8sS9ks5MUYyTprK6Anetm1NonR7NhboYtUO2w=;
+X-ME-Sender: <xms:syANawd6-fEwR7W8u6LS6c8Th1nhT4k2Q0GRJSeu0PT0FXD9w7TIzQ>
+    <xme:syANa9AS3pb9k47cFuz45bm57OyrqaOf1MRjmjzuNNh5DUEg9GNmBFaunmBmi42NB
+    qfGDcGqfn19xZiXv-o4AjLzoEJiNjepbMp5lgKi9lByUh_Z5d2q6APiOw>
+X-ME-Proxy-Cause: dmFkZTFTjwXLYehHN4woois77DKxwLExj29gLo8ISTeejV/dR2OfYJAqMfY7Y119HCZ8oR
+    YrppI+0knsCkNDck0orntybmszRjL/9VA/FH4JvcOtr2Ku/glbXVdKokQx4NhDpnEJymxZ
+    OR7lWH1gh7jfHp2N/jFDkKJQEKWQbvhnTKmpBr1QBFLHjE9yr3z1hH7tC3JLcVgPVZLKjV
+    WnvPeQ19aPFCmrI3gt2piIT+7lXel+wy4ofDnOEXlCJitN/me9rQH5Jm6XH2cDYafPpgXS
+    JY6ck1ErLrPDpXQlAy7bBXr6ltquuSOC7N5mzo7AxYb7Q5M+NDzriYWWHWB6iwl8d91KYZ
+    Ys8VMcwi34iWiUKXJtTDRuwAEePleDTmPIZAqF5yiKvN6ur+HtXpttbo453Ze/KOxa3eg8
+    7kzA+PKKjvhL74UXvqB5uBMntkGMFOorbFoei2XyYkm6KJknD+0Ss/P923cGYvl31DTvLc
+    rCT9/RzIyDqJ/vOEJazlpCzkaO3wHQct3kPehHXKsFOSfc/za1qAW6BFzqZEB12xv/OLkJ
+    XdS3Lc8Z8bspCuGl+7susj3kUxVmuUyebDpKTkaImT6TofszkBqpk7foM4tPVGaNDo2kjo
+    UNmYijKYVj6SzDBLBYG3PcEcxtdOGnaIX0cE1O+6nHkkyIW1TiK6/0O1kT0Q
+X-ME-Proxy: <xmx:tCANa9PT3OVRwCTgQ0--g1GZStHJRCR1KHuhcN_po9n6Gvq2j2lBtg>
+    <xmx:tCANayijjbi3wa8VEHRZABaoXILNkhcpkxGU4fAGAtmaMOpbwZHpGw>
+    <xmx:tCANa_484nSLBglCpwHE-Dw3-1qZUwlYbD0JDdu9IDhqyznd-iRkYA>
+    <xmx:tCANa53h1JKahsUFGMvNs83aNoz_cD4URI-CDdxMVa2T4ub9Yr9ixw>
+    <xmx:tiANa0mMGVQC2XULJ6HnkR8RFMbtR--wOV44AubHwmZ5TSFaFYygwNrr>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 1E1BF32A0099; Mon, 30 Nov 2026 02:07:31 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-phylib-mac-pm-irq-v3-v9-5-7b9c3c9ac9f7@iav.lv>
-References: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
-In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Lukas Wunner <lukas@wunner.de>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
- Wei Fang <wei.fang@nxp.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Paul Barker <paul@pbarker.dev>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Doug Berger <opendmb@gmail.com>, 
- Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
- Shenwei Wang <shenwei.wang@nxp.com>, 
- Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
- Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14214; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=GJ78WkiZwQ91y/yn6WpMoA/McqPQKrxXMJNBvxjV9oU=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8CtxXH+U+U/8mfuxI0dtdyblrGtr/qGRuPnvve1Cd4
- pRXD0RPdpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJaLxlZHjFe9Mi635GRuLm
- +PYbX85lWyutzt59dz3fmtOSp29YJrsy/HcT3Xvs7LHFvIk/nv3gPxe/hGfBxFr15RIKhZzJ3z6
- ca2cEAA==
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+X-ThreadId: AANMShwy9RWs
+Date: Mon, 30 Nov 2026 08:07:09 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: =?UTF-8?Q?Stefan_D=C3=B6singer?= <stefandoesinger@gmail.com>,
+ "Russell King" <linux@armlinux.org.uk>,
+ "Agustin Santiago Isasmendi" <isasmendi.agus@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ "Rob Herring" <robh@kernel.org>,
+ "Navid Ghahremani" <ghahramani.navid@gmail.com>,
+ "Krzysztof Kozlowski" <krzk@kernel.org>
+Message-Id: <d5b589f6-3f2d-4ba4-adf1-e90e3c0e6204@app.fastmail.com>
+In-Reply-To: <WL7WQU0STBiX270NzP56bw@gmail.com>
+References: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
+ <WL7WQU0STBiX270NzP56bw@gmail.com>
+Subject: Re: [PATCH v3] ARM: l2c: honour status = "disabled" on the L2 cache node
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_230743_691044_68CEC969 
+X-CRM114-Status: GOOD (  13.03  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,345 +130,44 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+On Sun, Nov 29, 2026, at 22:55, Stefan D=C3=B6singer wrote:
+> Am Donnerstag, 19. November 2026, 13:09:22 Ostafrikanische Zeit schrie=
+b=20
+> Agustin Santiago Isasmendi:
+>> l2x0_of_init() looks the L2 cache node up by compatible and enables t=
+he
+>> cache whatever its status property says, so a device tree cannot keep
+>> the L2 cache off.
+>>=20
+>> On the ZTE ZX279128S (dual Cortex-A9, L2C-310 r3p3) a PCIe read on one
+>> CPU deadlocks against an L2C-310 line operation by physical address o=
+r a
+>> Cache Sync on the other CPU, and the board hangs within seconds of Wi=
+Fi
+>> traffic.  Running with the L2 cache off avoids the deadlock, so a boa=
+rd
+>> needs a way to say so.
+>
+> To give this patch a nudge, and in case someone was waiting for me:
+>
+> Acked-by: Stefan D=C3=B6singer <stefandoesinger@gmail.com> # as ZTE ZX=
+ maintainer
+>
+> I can't say too much as my ZTE ZX SoC has no PCI at all, but the expla=
+nation=20
+> of the hardware problem and choice of workaround makes sense to me.
 
-mdio_bus_phy_suspend() and mdio_bus_phy_resume() return early when the
-MAC driver manages PHY PM, so the PHY never gets irq_suspended and
-phy_interrupt() runs the PHY driver's handler at any point of the sleep
-transition. If the MAC driver powers the MDIO bus down, the MDIO access
-in that handler can stall the CPU. This happens on both sides:
+Agustin, please follow the instructions at
+https://www.arm.linux.org.uk/developer/patches/info.php to add your
+patch to Russell's patch tracker for 7.5.
 
-- suspend: the MAC's suspend callback stops the PHY, the link goes
-  down, and the handler runs while the MAC powers down;
-- resume: resume_device_irqs() re-enables a pending interrupt before
-  the MAC resumes.
-
-On Helios64 (dwmac-rk, RTL8211F with its interrupt line described in DT)
-both hang the board: the handler reads INSR while the GMAC clocks are
-off, after rk_gmac_suspend() or before rk_gmac_resume(). The commit in
-the Fixes tag added the postponing after the early return for
-MAC-managed PHY PM, and stmmac has set mac_managed_pm since commit
-f151c147b3af ("net: stmmac: Enable mac_managed_pm phylink config").
-
-Postpone the interrupts of these PHYs too, and start in the prepare
-callback. The PM core calls prepare for all devices before the first
-suspend callback, so irq_suspended is set before any MAC driver
-suspends. The system still runs between prepare and the suspend
-callbacks, and for hibernation it allocates the image memory there: a
-link change of such a PHY in that window is handled only after resume or
-complete. mdio_bus_phy_suspend() is too late when the PHY sits on an
-MDIO bus the MAC does not own: phy_attach_direct() links the MAC as a
-consumer of the PHY, and the MAC suspends first. ODROID-HC4 (stmmac,
-RTL8211F behind mdio-mux-meson-g12a) takes this path. There, without
-this series, a magic packet that arrived after stmmac_suspend() ran the
-handler, which acknowledged the PME; the RTL8211F raises PME once per
-arming, and the board slept through the packets that followed. PHYs
-without MAC-managed PM still start postponing in mdio_bus_phy_suspend().
-
-The PM core skips the resume callback of a device whose suspend
-callback it did not call, so the complete callback stops the postponing
-when the transition aborted before mdio_bus_phy_suspend().
-
-The PHY device is a child of its MDIO bus, so mdio_bus_phy_resume() runs
-after the resume callbacks of the bus and its parents (with stmmac, the
-MAC) and replays the postponed interrupt then. The PM core resumes
-children of a device whose resume callback failed, and phylib cannot
-tell: if the MAC fails to power the bus up, the replay still reaches the
-bus. Behind the device link the PHY resumes before the MAC, so there
-the replay still runs before the MAC resumes, as the handler did from
-resume_device_irqs() before this change. phy_suspend(), phy_resume() and
-the state machine stay with the MAC driver, and no MAC driver needs a
-change. Doing this in phylink_suspend() instead would miss macb, which
-sets mac_managed_pm but suspends with phylink_stop().
-
-A postponed interrupt cannot read the PHY, so it cannot tell Wake-on-LAN
-from a link change. A PHY without MAC-managed PM reports what
-phy_interrupt() reports today. A PHY with MAC-managed PM reports no
-wakeup from the postponed interrupt: the MAC can change the link in its
-suspend callback, as stmmac lowers the link speed through
-phylink_suspend() when the PHY may wake the system.
-
-A postponed interrupt leaves its line disabled. suspend_device_irqs()
-runs before the noirq callbacks: it arms a wakeup line and leaves a
-disabled one disabled unless the irqchip has
-IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND, so a PHY whose interrupt line is also
-its wake IRQ would sleep through a wakeup. Enable the line a postponed
-interrupt disabled in the noirq suspend callback while it is still
-disabled and armed for wakeup, and disable it again in the noirq resume
-callback, before resume_device_irqs(). The irq core turns an interrupt
-on an armed line into a wakeup without running the handler, and clears
-the armed state before it disables the line, so a line that already woke
-the system is left alone, and so is a line that is no longer disabled.
-An edge the postponed interrupt consumed does not repeat, so on an
-edge-triggered line a magic packet that arrives during the transition
-does not abort it. The next one wakes the system if the PHY raises
-another edge for it; the RTL8211F, which raises PME once per arming,
-does not. On a level-triggered line, a PHY that keeps a link interrupt
-asserted, such as the one from the speed change above, aborts every
-suspend with Wake-on-LAN enabled: its driver has to restrict the
-interrupt to Wake-on-LAN in its suspend callback, as rtl8211f_suspend()
-does; with Wake-on-LAN enabled, phy_suspend() calls that callback only
-for a driver that sets PHY_ALWAYS_CALL_SUSPEND. The noirq callbacks also
-run as freeze_noirq and thaw_noirq, so all of this holds while a
-hibernation image is created.
-
-Tested with 7.4-rc4 and this series, s2idle with the link up.
-
-Helios64:
-- no Wake-on-LAN, GMAC clocks off in suspend: 10 of 10 cycles
-  suspended and resumed; on 7.3 without this series the same test hung
-  or reset the board after the link went down 10 of 10 times;
-- Wake-on-LAN in the PHY, so phylink_suspend() also drops the link
-  speed: a magic packet woke the board 4 of 4 times, no suspend
-  aborted;
-- the same under a flood of magic packets: a packet after
-  rtl8211f_suspend() was postponed and disabled the line, the noirq
-  callback enabled it, and the wakeup aborted the suspend 10 of 10
-  times, 5 of them after the interface went down and up (traced).
-
-ODROID-HC4:
-- Wake-on-LAN in the PHY under a flood of magic packets: a packet
-  after stmmac_suspend() was postponed, and the wakeup aborted the
-  suspend 10 of 10 times, 5 of them after the interface went down and
-  up (traced); without this series the board slept until the RTC
-  alarm 5 of 5 times;
-- Wake-on-LAN in the PHY, no packets: 3 of 3 slept until the RTC
-  alarm, with no PHY interrupt.
-
-Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
-Haoning Cheng's Tested-by on v5 is not carried: MAC-managed PHYs no
-longer report a wakeup.
----
- drivers/net/phy/phy.c        | 13 ++++++--
- drivers/net/phy/phy_device.c | 79 ++++++++++++++++++++++++++++++++++++++++++--
- include/linux/phy.h          | 18 ++++++----
- 3 files changed, 98 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-index 6dce49f01d2b..4a33100fa809 100644
---- a/drivers/net/phy/phy.c
-+++ b/drivers/net/phy/phy.c
-@@ -1419,7 +1419,10 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
- 	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
- 		struct net_device *netdev = phydev->attached_dev;
- 
--		if (netdev) {
-+		/* With MAC-managed PM, a postponed interrupt cannot tell
-+		 * Wake-on-LAN from a link change the MAC causes.
-+		 */
-+		if (netdev && !phydev->mac_managed_pm) {
- 			struct device *parent = netdev->dev.parent;
- 
- 			if (netdev->ethtool->wol_enabled)
-@@ -1486,8 +1489,10 @@ void phy_request_interrupt(struct phy_device *phydev)
- 
- 	/* A line without users restarts at depth 0, so our disable is gone */
- 	mutex_lock(&phydev->irq_pm_lock);
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 
- 	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
- 				   IRQF_ONESHOT | IRQF_SHARED,
-@@ -1525,8 +1530,10 @@ void phy_free_interrupt(struct phy_device *phydev)
- 	/* free_irq() shuts down a line left without users and the next request
- 	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
- 	 */
--	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-+	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line)) {
- 		phydev->irq_rerun = false;
-+		phydev->irq_wake_enabled = false;
-+	}
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- EXPORT_SYMBOL(phy_free_interrupt);
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 16b398794486..eaa6e284cfd3 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -18,6 +18,7 @@
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
-+#include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/list.h>
- #include <linux/mdio.h>
-@@ -372,11 +373,41 @@ static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
- 	mutex_unlock(&phydev->irq_pm_lock);
- }
- 
-+static __maybe_unused int mdio_bus_phy_prepare(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* The MAC can suspend the PHY or power the MDIO bus down before our
-+	 * suspend callback runs, so we postpone interrupts from here on.
-+	 */
-+	if (phydev->mac_managed_pm) {
-+		mdio_bus_phy_suspend_irq(phydev);
-+		phydev->irq_prepared = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static __maybe_unused void mdio_bus_phy_complete(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	/* The PM core skips our resume callback if the transition aborted
-+	 * before our suspend callback.
-+	 */
-+	if (phydev->irq_prepared) {
-+		phydev->irq_prepared = false;
-+		mdio_bus_phy_resume_irq(phydev);
-+	}
-+}
-+
- static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
- {
- 	struct phy_device *phydev = to_phy_device(dev);
- 	int ret;
- 
-+	phydev->irq_prepared = false;
-+
- 	if (phydev->mac_managed_pm)
- 		return 0;
- 
-@@ -414,8 +445,10 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	struct phy_device *phydev = to_phy_device(dev);
- 	int ret;
- 
--	if (phydev->mac_managed_pm)
-+	if (phydev->mac_managed_pm) {
-+		mdio_bus_phy_resume_irq(phydev);
- 		return 0;
-+	}
- 
- 	if (!phydev->suspended_by_mdio_bus)
- 		goto no_resume;
-@@ -446,8 +479,48 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
- 	return 0;
- }
- 
--static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
--			 mdio_bus_phy_resume);
-+static __maybe_unused int mdio_bus_phy_suspend_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+	struct irq_data *d;
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	/* We enable the line a postponed interrupt disabled if the irq core
-+	 * armed it for wakeup, so that it wakes the system.
-+	 */
-+	if (phydev->irq_rerun) {
-+		d = irq_get_irq_data(phydev->irq_rerun_line);
-+		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
-+			enable_irq(phydev->irq_rerun_line);
-+			phydev->irq_wake_enabled = true;
-+		}
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static __maybe_unused int mdio_bus_phy_resume_noirq(struct device *dev)
-+{
-+	struct phy_device *phydev = to_phy_device(dev);
-+
-+	mutex_lock(&phydev->irq_pm_lock);
-+	if (phydev->irq_wake_enabled) {
-+		phydev->irq_wake_enabled = false;
-+		disable_irq_nosync(phydev->irq_rerun_line);
-+	}
-+	mutex_unlock(&phydev->irq_pm_lock);
-+
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops mdio_bus_phy_pm_ops = {
-+	.prepare = pm_sleep_ptr(mdio_bus_phy_prepare),
-+	.complete = pm_sleep_ptr(mdio_bus_phy_complete),
-+	SET_SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend, mdio_bus_phy_resume)
-+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(mdio_bus_phy_suspend_noirq,
-+				      mdio_bus_phy_resume_noirq)
-+};
- 
- /**
-  * genphy_match_phy_device - match a PHY device with a PHY driver
-diff --git a/include/linux/phy.h b/include/linux/phy.h
-index 23d88cfa858b..e70cf66a60f2 100644
---- a/include/linux/phy.h
-+++ b/include/linux/phy.h
-@@ -649,11 +649,15 @@ struct phy_oatc14_sqi_capability {
-  * @mdix_ctrl: User setting of crossover
-  * @pma_extable: Cached value of PMA/PMD Extended Abilities Register
-  * @interrupts: Flag interrupts have been enabled
-- * @irq_suspended: Flag indicating PHY is suspended and therefore interrupt
-- *                 handling shall be postponed until PHY has resumed
-+ * @irq_suspended: Flag indicating a system sleep transition, so interrupt
-+ *                 handling shall be postponed until the PHY has resumed
-  * @irq_rerun: Set by the postponed interrupt that disabled the line
-  * @irq_rerun_line: The line the postponed interrupt disabled
-  * @irq_requested: Set while the PHY has its interrupt requested
-+ * @irq_wake_enabled: Set while @irq_rerun_line is enabled for the noirq
-+ *                    phase, as it wakes the system
-+ * @irq_prepared: Set for a PHY with MAC-managed PM from the prepare callback
-+ *                until the suspend callback runs
-  * @default_timestamp: Flag indicating whether we are using the phy
-  *		       timestamp as the default one
-  * @interface: enum phy_interface_t value
-@@ -677,9 +681,9 @@ struct phy_oatc14_sqi_capability {
-  * @max_n_ports: Max number of ports this PHY can expose
-  * @lock:  Mutex for serialization access to PHY
-  * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
-- *               of the interrupt where they test and clear @irq_rerun;
-- *               protects @irq_requested; taken before @lock;
-- *               phy_interrupt() never takes it
-+ *               of the interrupt where they test and clear @irq_rerun and
-+ *               @irq_wake_enabled; protects @irq_requested; taken before
-+ *               @lock; phy_interrupt() never takes it
-  * @state_queue: Work queue for state machine
-  * @link_down_events: Number of times link was lost
-  * @shared: Pointer to private data shared by phys in one package
-@@ -738,6 +742,8 @@ struct phy_device {
- 	bool irq_rerun;
- 	int irq_rerun_line;
- 	bool irq_requested;
-+	bool irq_wake_enabled;
-+	bool irq_prepared;
- 
- 	unsigned default_timestamp:1;
- 
-@@ -816,7 +822,7 @@ struct phy_device {
- 
- 	struct mutex lock;
- 	/* Protects irq_requested; held where the PM callbacks and the interrupt
--	 * request and free paths test and clear irq_rerun
-+	 * request and free paths test and clear irq_rerun and irq_wake_enabled
- 	 */
- 	struct mutex irq_pm_lock;
- 
-
--- 
-2.43.0
-
-
+      Arnd
 
