@@ -2,72 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CF1606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:49:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB88D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:55:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WKwLNjOk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRG4elLc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0pS3OtAd;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JO+3S0Q/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZYX1Z0TBslXVkPNohN43ZsO7RJBHNprSVIFfidKoTP4=; b=WKwLNjOkzk298s
-	q8XkexPi+LHdFSzZQYIULBCQR9Xfg8TEEAxOopBVMlIABWMX9N1LGigyTLVjBYSeIcbLWhFbhLM3V
-	r1/LcXuBS2Z/WIqfkQ5lUF5P5hytXx3pJCAOVw7sC28rgLKDNYSE7KT+3m4avbEw9Esrf2fBBu1Cy
-	4y+6dd7TbigfSsHX/xADQNsyafo0VTrofcRHOJuyYgMYubS3mVsSLZcmqYHNQm1vKrCrLtqAejD+Z
-	gdB4PbSDNEt+dFky2UXKSJ8Yq5oydMR/XggWYOLLSMGS54JLpLpYbUPjA2NhHB8uQP2BClqgm93CW
-	48NLCQHuJlC8TwAxtBqA==;
+	List-Owner; bh=YWJSJbRfp8z0VQLw7PA20Lhj+ENdXZXvfRqkS7Bam1o=; b=0pS3OtAdXfswBu
+	yQiJsWxk5yH71Xf1G5XDGZTAwPdfbMRS6mt3rvMM26fZ+Nerts8u1T2k2PXMHyY45HpOecPjVkZ3x
+	0wt83m1OZknv+vioT0lNYxYHTVz6CzK8cujOslzDK75K+TJpg2kMFqGgfoHB+xk8khNb4FrzIJEGH
+	1k8AtvwMLn2uPTCdn6na9QSGe3hXCphDhPaWKMEW8mc/z9pIfPJ0wybkh37RemCRw7DSxcQpWN6En
+	47JQnMjXIxbaUU2kx2vtxGHHWmuXSF8E7YZVivkN1bCjs+uZ7nt+9R/tuPGAaxFH2MHLTqKUjkMoU
+	2vD00xAY72eIbvDrS/Bw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY8J2-00000005pbo-3DwD;
-	Mon, 30 Nov 2026 20:49:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xY8Ok-00000005pwk-1vq4;
+	Mon, 30 Nov 2026 20:54:54 +0000
+Received: from mail-10630.protonmail.ch ([79.135.106.30])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY8J1-00000005pbd-0Uhg
+	id 1xY8Oh-00000005pvr-1H1e
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 20:48:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 73D3E40292
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 20:48:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F7E1F00899
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 20:48:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796071738;
-	bh=ZYX1Z0TBslXVkPNohN43ZsO7RJBHNprSVIFfidKoTP4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dRG4elLcF/M4vl2eSry4qeN8nZU3EQWFyOAw5+6SIsW1+f2vgASEl4/us/ZOKAuwl
-	 rBOFKe5qBM4V/om1kcBJKLJZCRK29kEq9SqzZ+bU+RG4R/aIOTP/JqLiSzXA9gD9O7
-	 XNtDd/CzJaVhC0FTYsBY3CHqVt1vtZpBauK6mjg2ceIefz0f/X768muZsBcGQqi9hK
-	 SCV98E3u31p/tNNnv8s/MVXrH211xUU+5BQzeONt1lPrkvBT0GtyQRDGDpk4VtOTTM
-	 6Ie4jOE4oV8LGvU2WXwPS2zqMuj+FvUxFwcZXkGMBKLfYC/R0oBxv1B41IUbenIbzs
-	 CiXOeKbaw018A==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c1b8120565so6988613e87.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 12:48:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErExzzsEhWPZFmlO9rXX7QVGleYnAnILoy/liBY1M7h9+yd0m8W685S8N4XeKgV3wnuBjZxR9Xj7WmpZaSdBLn3e@lists.infradead.org
-X-Gm-Message-State: APuU4Z+ueBbxsi5qcLc7NqcGcysdtObRQUH03gouh2FxuwWauJd11FjV
-	dxufvleV/3VJopuP/fwn1Jsbm2WsCCte0CqOdP3gST2eSFwGgTx2Q2YaQxiBIfz2wZ5VfEGsB+e
-	U/qvzpXeX+lmELh4h2k/vVeVvSYOmkmU=
-X-Received: by 2002:a05:6512:1045:b0:5bf:a89f:d46a with SMTP id
- 2adb3069b0e04-5c1bc6812afmr10563270e87.7.1796071737105; Mon, 30 Nov 2026
- 12:48:57 -0800 (PST)
+	Mon, 30 Nov 2026 20:54:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796072080; x=1796331280;
+	bh=YWJSJbRfp8z0VQLw7PA20Lhj+ENdXZXvfRqkS7Bam1o=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JO+3S0Q/EUnrmpMqvQvv+DOwtA1kM7XvkQsxxAzQcjoLRgp72OpEyl4H450Dc4oF1
+	 wTK/I68Nlrf+t6pLXdGFhxHcgPo8BoCQNXspLi0VD8FYg9s94TR5WaaixlvXKI0brb
+	 sAcAhjbKnYD39tQCqwi4ccUo+iZZBlnqpBTcrXwY53zPeSu24UylPM92wmG5zyqfeR
+	 AqEQhThoEwhqJzmfsuV/NmDW3a5cahJbG75tQglaPGvyxMzx2hwdoeWEhC+ewAZ0Cx
+	 Nr4Bnn28x27297HaoaW5xE5K0AKodJSR1W/Vu1VIqIcJaKfydMcvSJEi2/EndPwEnW
+	 MkKdfBwIIZ1vA==
+Date: Mon, 30 Nov 2026 20:54:33 +0000
+To: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: devnull+rva333.protonmail.com@kernel.org, andrew-ct.chen@mediatek.com, angelogioacchino.delregno@collabora.com, conor+dt@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, lala.lin@mediatek.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com, robh@kernel.org, srini@kernel.org
+Subject: Re: [PATCH v6 3/4] nvmem: mtk-efuse: add CPU speedbin post-processing
+Message-ID: <0YQSUvYlZ2tIsw0hevzRE_HpdAnZhwvROER8odrbAbMmzoSs40L2Ys2EQrCbGjoGj56yMS6mvXcu0YKJ0cw9ocmzoFwQjBcmvFdshzvFQNQ=@protonmail.com>
+In-Reply-To: <20261130201147.439221-1-l.scorcia@gmail.com>
+References: <20261123-6572-nvmem-v6-3-7ba710b15657@protonmail.com> <20261130201147.439221-1-l.scorcia@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: c2078076f376db405ac64e3fbb095ec3626a83e6
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261118111816.2483052-1-sai.krishna.potthuri@amd.com>
-In-Reply-To: <20261118111816.2483052-1-sai.krishna.potthuri@amd.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 21:48:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkq5t4Ro+v0-2aNFG-vtguEaKRAArb_ZGeOAz3tGs0vRA@mail.gmail.com>
-X-Gm-Features: Aa3M54r1r5WBVGA97ivik68TeAiFbafvtgypFbojxGYRYa3jfncGhbxNmEKg3C8
-Message-ID: <CAD++jLkq5t4Ro+v0-2aNFG-vtguEaKRAArb_ZGeOAz3tGs0vRA@mail.gmail.com>
-Subject: Re: [PATCH v2] pinctrl: zynqmp: Ensure function names are NUL terminated
-To: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-Cc: Michal Simek <michal.simek@amd.com>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	saikrishna12468@gmail.com, git@amd.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_125451_720984_25D9A57C 
+X-CRM114-Status: GOOD (  16.70  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,30 +68,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 18, 2026 at 12:18=E2=80=AFPM Sai Krishna Potthuri
-<sai.krishna.potthuri@amd.com> wrote:
+Hi Luca,
 
-> PM_QID_PINCTRL_GET_FUNCTION_NAME returns the function name in a fixed
-> 16-byte field and does not guarantee NUL termination. A 16-character
-> name fills the entire field.
-> The driver copies this field into a 16-byte buffer and subsequently
-> uses it as a C string. For a non-NUL-terminated name, string operations
-> can read past the end of the buffer into the adjacent groups pointer.
+On Monday, November 30th, 2026 at 10:11 PM, Luca Leonardo Scorcia <l.scorci=
+a@gmail.com> wrote:
+
+> Hello, I am interested in this series as I have the same need to identify
+> the cpu variant for OPPs on MT8167A/S/D.
+>=20
+> I have two questions:
+>=20
+> 1. Is post-processing really needed?
+
+Yes.
+
+> It seems that nvmem cells can use
+> the bits property to retrieve only the necessary bits from the cell, e.g.=
+:
+>=20
+>   cpu_speed_bin: cpu-speed-bin@40 {
+>     reg =3D <0x40 0x4>;
+>     bits =3D <0 2>;
+>   };
 >
-> Reserve an extra byte for the NUL terminator and explicitly terminate
-> the copied function name.
->
-> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> To me this seems more intuitive than driver-based post-processing and
+> is already supported by device tree syntax. I did a quick test and it
+> seems to work, but I'm sure there's some step that I'm missing.
 
-Patch applied!
+I guess you're missing how this links with OPP tables. In short, there's
+opp-supported-hw property, which expects a *bitmask*.
 
-Yours,
-Linus Walleij
+Let's assume the mt8167 A/S/D is 0 (the worst), 1 (medium) and 2 (the
+best) in the efuse. There's e.g. 16 OPPs, some of them are shared for
+worst and medium, and some are exclusive to the best. If we simply take
+raw numbers, we can't create a bitmask.
+
+That's why there's post-processing - we apply BIT (so 1 << n) to
+the raw number, so we can have opp-supported-hw =3D <0x03> (after
+post-processing: BIT(0) and BIT(1) =3D 3) for the shared opp, and
+opp-supported-hw =3D <0x04> for best-tier OPP.
+(note you can also mix BIT(1) and BIT(2) to exclude the worst speedbin).
+
+> 2. Am I correct in saying that at the moment there is no upstream support
+> for nvmem-cells references in the operating-points-v2 OPPs? How do you
+> plan to connect your new cpu-speedbin support to OPPs?
+
+There's generic nvmem-cells and nvmem-cell-names =3D "speed_grade" for
+device_type =3D "cpu". I've posted series for mediatek-cpufreq driver
+support some time ago [1], but it's blocked by this one.
+
+If you want to look at more complex example regarding speedbins
+and maybe pick some patches (note they're not very upstream ready),
+you can take a look at mt6768 fork [2].
+
+[1] https://lore.kernel.org/linux-mediatek/20260923-6572-cpufreq-v1-1-41f7a=
+f6d6d1a@protonmail.com/
+[2] https://github.com/mt6768-mainline/linux
+
+Best regards,
+Roman
 
