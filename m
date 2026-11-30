@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3EF606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0E8606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k9a1ozrs;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=emd+UBCT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XghlGl4R;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=n4HHqk8m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=E+Fc9spiWnLfh3jhHoi7dx7vVAeJEwiMr+m/X8dZKD0=; b=k9a1ozrsbgut7B
-	qSFlUiczwv2V36dKULi1Q73cEwwYv9B9i/eRIQZAaLxbd412raQnbHcYTB4g8YMyAhgVLBHQA45ai
-	M+gAhwwRKW/0+iz6F1T/8EIhVibv+TKivqpaiE5c0ya6IA5Um5xmx7YMNyOpg5YnsQm99fgj+Vfy4
-	mwDXZ22UC/D8Z1Qc1GDfLPl9/Zd9hYDBry0F6rqvMpadIfuseJtbtHjo/e8nuMpIuiBNAz3ItnEmC
-	Lb0hrPQKMjgKbkubnxMutB6M7AcU3rQ7sO+6alGMFut+MCTYbWQA2tD2WxgVQkhOFw+eCT9ghfzJ7
-	p+k63g7WlH8EqzY0paqg==;
+	List-Owner; bh=ogtgaj+gRm9MDPeV5j6f9vRqPMLzcWn/wUZEtzPgkV8=; b=XghlGl4RIdf0E+
+	CaPRoKfdAxkWkMasUz7wa19CTUbbsk32Evr2eXP5enMnRIQxw7UYXvg8k1nuIJqL4PmUe8rvV54Nl
+	0KqfKH4gWIMuabB8dMIVkJTwIsCQsYYTpjxqqypfNayrg9hv+xky52KgzPeokS2oCCflJwthEM4z0
+	q0n4xTe72ScHnmz/w4kRA12CDlGgNcOU8HxnZ6I4ShyAMJK4iBzecigfltA7LPjLFT4XmkDfHAgFI
+	A7KmedtOUQs5Gg1pxy1flVPLcktdx+jhrdNLwRFmJipo5wKPnr/0PnLv/yFm9C7bl9M7VpRjrtMYX
+	/kWF8y4Y7ZBt56+uuYLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3ko-0000000572f-22Ca;
-	Mon, 30 Nov 2026 15:57:22 +0000
+	id 1xY3kp-0000000573T-0VgZ;
+	Mon, 30 Nov 2026 15:57:23 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3je-000000056Kz-1S4m
+	id 1xY3ji-000000056Pl-0PdN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:56:12 +0000
+	Mon, 30 Nov 2026 15:56:15 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0B316176B;
-	Mon, 30 Nov 2026 07:56:07 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C4B5D1650;
+	Mon, 30 Nov 2026 07:56:10 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2799B3F86F;
-	Mon, 30 Nov 2026 07:56:08 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 1F3883F86F;
+	Mon, 30 Nov 2026 07:56:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054169; bh=SQ6IdiqTFYbOOPsHjZCVYyLm1V4lAVekcg5Sc222a4Y=;
+	t=1796054173; bh=f5xH8up8RvMX/61cajRvXoYlVYFGVcVJ46ad9RhSPls=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=emd+UBCTonJc/DhWK5ur8uUBiEsJ5SUsuTGepcmyoewgKKk5b6EoCQhp/FEqAmxUg
-	 Y0VWVbBCXlPbfHpQNWa+/g6XSoVjMIj+mKkeIMsCuxewOmLP0VXBM30F5iHygoea0L
-	 dM23oe/PMZcRJ4uh2zIFWQOrrYPeKxBEuklJvxSU=
+	b=n4HHqk8moCBTvcfcbFp7aFpcyYKpGDfaCQdknSvckkSnvgEPhixW72U24O4RJ/yMY
+	 vaVXPo6bL5fJAE3boANRV11ncbCualz6JqH50tRjwlC4FUNh1bpG+XB/iB82f7a/k8
+	 S13s/xWBA5T0mcz/h1LBr8JfWH81wLweSOLUC9rU=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 14/44] arm64: replace local_daif helpers
-Date: Mon, 30 Nov 2026 15:54:36 +0000
-Message-Id: <20261130155506.118408-15-vladimir.murzin@arm.com>
+Subject: [PATCH v3 16/44] arm64: remove daifflags.h
+Date: Mon, 30 Nov 2026 15:54:38 +0000
+Message-Id: <20261130155506.118408-17-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075610_496158_E2709464 
-X-CRM114-Status: GOOD (  23.70  )
+X-CRM114-CacheID: sfid-20261130_075614_229332_F051E471 
+X-CRM114-Status: GOOD (  21.19  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,514 +82,282 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace existing `local_daif_...` usage with the new `local_exceptions_...`
-helpers, adding the necessary save-state struct where required.
+From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 
-Remove the use of GIC_PRIO_PSR_I_SET in `kvm/hyp/nvhe/switch.c`,
-as we now check both PMR and DAIF everywhere and we don't need to signal
-interrupts being masked in DAIF in the PMR anymore.
+Interrupt masking is now split in different APIs and `local_daif_...`
+functions are not in use anymore.
+The `DAIF_...` masks defines are now in `asm/interrupts/common_flags.h`,
+so we can safely remove `daifflags.h` and all `#include`s referring to it.
+
+Only kprobes.c uses `DAIF_...` masks defines, so add the new header
+there.
 
 Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/kernel/acpi.c          | 17 ++++++++---------
- arch/arm64/kernel/hibernate.c     | 14 +++++++-------
- arch/arm64/kernel/hw_breakpoint.c | 16 +++++++++-------
- arch/arm64/kernel/irq.c           | 11 ++---------
- arch/arm64/kernel/machine_kexec.c |  4 ++--
- arch/arm64/kernel/setup.c         |  2 +-
- arch/arm64/kernel/smp.c           | 11 ++++++-----
- arch/arm64/kernel/suspend.c       | 14 +++++++-------
- arch/arm64/kvm/hyp/nvhe/switch.c  |  2 +-
- arch/arm64/kvm/hyp/vgic-v3-sr.c   |  7 ++++---
- arch/arm64/kvm/hyp/vhe/switch.c   | 14 ++++++++------
- arch/arm64/mm/mmu.c               |  7 ++++---
- 12 files changed, 59 insertions(+), 60 deletions(-)
+ arch/arm64/include/asm/daifflags.h    | 144 --------------------------
+ arch/arm64/include/asm/entry-common.h |   1 -
+ arch/arm64/include/asm/kvm_host.h     |   1 -
+ arch/arm64/include/asm/mmu_context.h  |   1 -
+ arch/arm64/kernel/debug-monitors.c    |   1 -
+ arch/arm64/kernel/probes/kprobes.c    |   2 +-
+ arch/arm64/kernel/signal.c            |   1 -
+ arch/arm64/kernel/traps.c             |   1 -
+ arch/arm64/mm/fault.c                 |   1 -
+ 9 files changed, 1 insertion(+), 152 deletions(-)
+ delete mode 100644 arch/arm64/include/asm/daifflags.h
 
-diff --git a/arch/arm64/kernel/acpi.c b/arch/arm64/kernel/acpi.c
-index 2f36f2aafb7b..ea796c6ae7b2 100644
---- a/arch/arm64/kernel/acpi.c
-+++ b/arch/arm64/kernel/acpi.c
-@@ -33,7 +33,7 @@
- #include <acpi/processor.h>
- #include <asm/cputype.h>
- #include <asm/cpu_ops.h>
--#include <asm/daifflags.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/smp_plat.h>
- 
- int acpi_noirq = 1;		/* skip ACPI IRQ initialization */
-@@ -387,21 +387,18 @@ void __iomem *acpi_os_ioremap(acpi_physical_address phys, acpi_size size)
-  */
- int apei_claim_sea(void)
- {
-+	arm64_exc_hwstates_t hwstate;
- 	int err = -ENOENT;
--	unsigned long current_flags;
- 
- 	if (!IS_ENABLED(CONFIG_ACPI_APEI_GHES))
- 		return err;
- 
- 	lockdep_assert_irqs_enabled();
+diff --git a/arch/arm64/include/asm/daifflags.h b/arch/arm64/include/asm/daifflags.h
+deleted file mode 100644
+index 795b35128467..000000000000
+--- a/arch/arm64/include/asm/daifflags.h
++++ /dev/null
+@@ -1,144 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only */
+-/*
+- * Copyright (C) 2017 ARM Ltd.
+- */
+-#ifndef __ASM_DAIFFLAGS_H
+-#define __ASM_DAIFFLAGS_H
 -
--	current_flags = local_daif_save_flags();
+-#include <linux/irqflags.h>
 -
- 	/*
- 	 * SEA can interrupt SError, mask it and describe this as an NMI so
- 	 * that APEI defers the handling.
- 	 */
--	local_daif_restore(DAIF_ERRCTX);
-+	hwstate = local_exceptions_save_mask(ERROR_CONTEXT);
- 	nmi_enter();
- 	err = ghes_notify_sea();
- 	nmi_exit();
-@@ -410,14 +407,16 @@ int apei_claim_sea(void)
- 	 * APEI NMI-like notifications are deferred to irq_work.
- 	 */
- 	if (!err) {
--		local_daif_restore(DAIF_PROCCTX_NOIRQ);
-+		arm64_exc_hwstates_t nested;
-+
-+		nested = local_exceptions_save_mask(NOIRQ_CONTEXT);
- 		__irq_enter();
- 		irq_work_run();
- 		__irq_exit();
-+		local_exceptions_restore(nested);
- 	}
- 
--	local_daif_restore(current_flags);
+-#include <asm/arch_gicv3.h>
+-#include <asm/barrier.h>
+-#include <asm/cpufeature.h>
+-#include <asm/ptrace.h>
 -
-+	local_exceptions_restore(hwstate);
- 	return err;
- }
- 
-diff --git a/arch/arm64/kernel/hibernate.c b/arch/arm64/kernel/hibernate.c
-index 8c39863d2d63..7712b6e87797 100644
---- a/arch/arm64/kernel/hibernate.c
-+++ b/arch/arm64/kernel/hibernate.c
-@@ -22,7 +22,7 @@
- #include <asm/barrier.h>
- #include <asm/cacheflush.h>
- #include <asm/cputype.h>
--#include <asm/daifflags.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/irqflags.h>
- #include <asm/kexec.h>
- #include <asm/memory.h>
-@@ -346,16 +346,16 @@ static void swsusp_mte_restore_tags(void)
- 
- int swsusp_arch_suspend(void)
- {
--	int ret = 0;
+-#define DAIF_PROCCTX		0
+-#define DAIF_PROCCTX_NOIRQ	(PSR_I_BIT | PSR_F_BIT)
+-#define DAIF_ERRCTX		(PSR_A_BIT | PSR_I_BIT | PSR_F_BIT)
+-#define DAIF_MASK		(PSR_D_BIT | PSR_A_BIT | PSR_I_BIT | PSR_F_BIT)
+-
+-
+-/* mask/save/unmask/restore all exceptions, including interrupts. */
+-static __always_inline void local_daif_mask(void)
+-{
+-	WARN_ON(system_has_prio_mask_debugging() &&
+-		(read_sysreg_s(SYS_ICC_PMR_EL1) == (GIC_PRIO_IRQOFF |
+-						    GIC_PRIO_PSR_I_SET)));
+-
+-	asm volatile(
+-		"msr	daifset, #0xf		// local_daif_mask\n"
+-		:
+-		:
+-		: "memory");
+-
+-	/* Don't really care for a dsb here, we don't intend to enable IRQs */
+-	if (system_uses_irq_prio_masking())
+-		gic_write_pmr(GIC_PRIO_IRQON | GIC_PRIO_PSR_I_SET);
+-
+-	trace_hardirqs_off();
+-}
+-
+-static __always_inline unsigned long local_daif_save_flags(void)
+-{
 -	unsigned long flags;
- 	struct sleep_stack_data state;
-+	arm64_exc_hwstates_t hwstate;
-+	int ret = 0;
+-
+-	flags = read_sysreg(daif);
+-
+-	if (system_uses_irq_prio_masking()) {
+-		/* If IRQs are masked with PMR, reflect it in the flags */
+-		if (read_sysreg_s(SYS_ICC_PMR_EL1) != GIC_PRIO_IRQON)
+-			flags |= PSR_I_BIT | PSR_F_BIT;
+-	}
+-
+-	return flags;
+-}
+-
+-static __always_inline unsigned long local_daif_save(void)
+-{
+-	unsigned long flags;
+-
+-	flags = local_daif_save_flags();
+-
+-	local_daif_mask();
+-
+-	return flags;
+-}
+-
+-static __always_inline void local_daif_restore(unsigned long flags)
+-{
+-	bool irq_disabled = flags & PSR_I_BIT;
+-
+-	WARN_ON(system_has_prio_mask_debugging() &&
+-		(read_sysreg(daif) & (PSR_I_BIT | PSR_F_BIT)) != (PSR_I_BIT | PSR_F_BIT));
+-
+-	if (!irq_disabled) {
+-		trace_hardirqs_on();
+-
+-		if (system_uses_irq_prio_masking()) {
+-			gic_write_pmr(GIC_PRIO_IRQON);
+-			pmr_sync();
+-		}
+-	} else if (system_uses_irq_prio_masking()) {
+-		u64 pmr;
+-
+-		if (!(flags & PSR_A_BIT)) {
+-			/*
+-			 * If interrupts are disabled but we can take
+-			 * asynchronous errors, we can take NMIs
+-			 */
+-			flags &= ~(PSR_I_BIT | PSR_F_BIT);
+-			pmr = GIC_PRIO_IRQOFF;
+-		} else {
+-			pmr = GIC_PRIO_IRQON | GIC_PRIO_PSR_I_SET;
+-		}
+-
+-		/*
+-		 * There has been concern that the write to daif
+-		 * might be reordered before this write to PMR.
+-		 * From the ARM ARM DDI 0487D.a, section D1.7.1
+-		 * "Accessing PSTATE fields":
+-		 *   Writes to the PSTATE fields have side-effects on
+-		 *   various aspects of the PE operation. All of these
+-		 *   side-effects are guaranteed:
+-		 *     - Not to be visible to earlier instructions in
+-		 *       the execution stream.
+-		 *     - To be visible to later instructions in the
+-		 *       execution stream
+-		 *
+-		 * Also, writes to PMR are self-synchronizing, so no
+-		 * interrupts with a lower priority than PMR is signaled
+-		 * to the PE after the write.
+-		 *
+-		 * So we don't need additional synchronization here.
+-		 */
+-		gic_write_pmr(pmr);
+-	}
+-
+-	write_sysreg(flags, daif);
+-
+-	if (irq_disabled)
+-		trace_hardirqs_off();
+-}
+-
+-/*
+- * Called by synchronous exception handlers to restore the DAIF bits that were
+- * modified by taking an exception.
+- */
+-static __always_inline void local_daif_inherit(struct pt_regs *regs)
+-{
+-	unsigned long flags = regs->pstate & DAIF_MASK;
+-
+-	if (!regs_irqs_disabled(regs))
+-		trace_hardirqs_on();
+-
+-	if (system_uses_irq_prio_masking())
+-		gic_write_pmr(regs->pmr);
+-
+-	/*
+-	 * We can't use local_daif_restore(regs->pstate) here as
+-	 * system_has_prio_mask_debugging() won't restore the I bit if it can
+-	 * use the pmr instead.
+-	 */
+-	write_sysreg(flags, daif);
+-}
+-#endif
+diff --git a/arch/arm64/include/asm/entry-common.h b/arch/arm64/include/asm/entry-common.h
+index 1905765159aa..73d82a8d8e95 100644
+--- a/arch/arm64/include/asm/entry-common.h
++++ b/arch/arm64/include/asm/entry-common.h
+@@ -6,7 +6,6 @@
+ #include <linux/thread_info.h>
  
- 	if (cpus_are_stuck_in_kernel()) {
- 		pr_err("Can't hibernate: no mechanism to offline secondary CPUs.\n");
- 		return -EBUSY;
- 	}
+ #include <asm/cpufeature.h>
+-#include <asm/daifflags.h>
+ #include <asm/fpsimd.h>
+ #include <asm/mte.h>
+ #include <asm/stacktrace.h>
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 0614c3b3a40d..76d7551005cd 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -24,7 +24,6 @@
+ #include <asm/barrier.h>
+ #include <asm/cpufeature.h>
+ #include <asm/cputype.h>
+-#include <asm/daifflags.h>
+ #include <asm/fpsimd.h>
+ #include <asm/kvm.h>
+ #include <asm/kvm_asm.h>
+diff --git a/arch/arm64/include/asm/mmu_context.h b/arch/arm64/include/asm/mmu_context.h
+index 803b68758152..b3354a1350cf 100644
+--- a/arch/arm64/include/asm/mmu_context.h
++++ b/arch/arm64/include/asm/mmu_context.h
+@@ -19,7 +19,6 @@
  
--	flags = local_daif_save();
-+	hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
+ #include <asm/cacheflush.h>
+ #include <asm/cpufeature.h>
+-#include <asm/daifflags.h>
+ #include <asm/gcs.h>
+ #include <asm/proc-fns.h>
+ #include <asm/cputype.h>
+diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
+index e271fbac5f82..5db27c7e86bb 100644
+--- a/arch/arm64/kernel/debug-monitors.c
++++ b/arch/arm64/kernel/debug-monitors.c
+@@ -19,7 +19,6 @@
  
- 	if (__cpu_suspend_enter(&state)) {
- 		/* make the crash dump kernel image visible/saveable */
-@@ -363,7 +363,7 @@ int swsusp_arch_suspend(void)
+ #include <asm/cpufeature.h>
+ #include <asm/cputype.h>
+-#include <asm/daifflags.h>
+ #include <asm/debug-monitors.h>
+ #include <asm/exception.h>
+ #include <asm/kgdb.h>
+diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
+index 4e0efad5caf2..68f4271ce02f 100644
+--- a/arch/arm64/kernel/probes/kprobes.c
++++ b/arch/arm64/kernel/probes/kprobes.c
+@@ -24,9 +24,9 @@
+ #include <linux/vmalloc.h>
  
- 		ret = swsusp_mte_save_tags();
- 		if (ret) {
--			local_daif_restore(flags);
-+			local_exceptions_restore(hwstate);
- 			return ret;
- 		}
+ #include <asm/cacheflush.h>
+-#include <asm/daifflags.h>
+ #include <asm/debug-monitors.h>
+ #include <asm/insn.h>
++#include <asm/interrupts/common_flags.h>
+ #include <asm/irq.h>
+ #include <asm/text-patching.h>
+ #include <asm/ptrace.h>
+diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+index 80398ac83c3b..3191319e4378 100644
+--- a/arch/arm64/kernel/signal.c
++++ b/arch/arm64/kernel/signal.c
+@@ -22,7 +22,6 @@
+ #include <linux/syscalls.h>
+ #include <linux/pkeys.h>
  
-@@ -407,7 +407,7 @@ int swsusp_arch_suspend(void)
- 		spectre_v4_enable_mitigation(NULL);
- 	}
- 
--	local_daif_restore(flags);
-+	local_exceptions_restore(hwstate);
- 
- 	return ret;
- }
-@@ -491,7 +491,7 @@ int __nocfi swsusp_arch_resume(void)
- 	 *   swsusp_arch_resume(), and expects to be re-entered in the
- 	 *   same state : with all DAIF exceptions masked.
- 	 */
--	local_daif_save();
-+	local_exceptions_save_mask(CRITICAL_CONTEXT);
- 	hibernate_exit(virt_to_phys(tmp_pg_dir), resume_hdr.ttbr1_el1,
- 		       resume_hdr.reenter_kernel, restore_pblist,
- 		       resume_hdr.__hyp_stub_vectors, virt_to_phys(zero_page));
-diff --git a/arch/arm64/kernel/hw_breakpoint.c b/arch/arm64/kernel/hw_breakpoint.c
-index 32b38967433e..f20f37d9d602 100644
---- a/arch/arm64/kernel/hw_breakpoint.c
-+++ b/arch/arm64/kernel/hw_breakpoint.c
-@@ -20,11 +20,11 @@
- #include <linux/uaccess.h>
- 
- #include <asm/current.h>
+-#include <asm/daifflags.h>
+ #include <asm/debug-monitors.h>
+ #include <asm/elf.h>
+ #include <asm/exception.h>
+diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+index d6391ab20db3..6bbfa8f543b8 100644
+--- a/arch/arm64/kernel/traps.c
++++ b/arch/arm64/kernel/traps.c
+@@ -33,7 +33,6 @@
+ #include <asm/atomic.h>
+ #include <asm/bug.h>
+ #include <asm/cpufeature.h>
+-#include <asm/daifflags.h>
+ #include <asm/debug-monitors.h>
+ #include <asm/efi.h>
+ #include <asm/esr.h>
+diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
+index 6438532b6909..af94d91bdfc2 100644
+--- a/arch/arm64/mm/fault.c
++++ b/arch/arm64/mm/fault.c
+@@ -35,7 +35,6 @@
+ #include <asm/cpufeature.h>
+ #include <asm/efi.h>
+ #include <asm/exception.h>
 -#include <asm/daifflags.h>
  #include <asm/debug-monitors.h>
  #include <asm/esr.h>
- #include <asm/exception.h>
- #include <asm/hw_breakpoint.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/traps.h>
- #include <asm/cputype.h>
- #include <asm/system_misc.h>
-@@ -299,18 +299,18 @@ static int hw_breakpoint_control(struct perf_event *bp,
-  */
- int arch_install_hw_breakpoint(struct perf_event *bp)
- {
--	unsigned long daif = local_daif_save();
-+	arm64_exc_hwstates_t hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 	int ret = hw_breakpoint_control(bp, HW_BREAKPOINT_INSTALL);
- 
--	local_daif_restore(daif);
-+	local_exceptions_restore(hwstate);
- 	return ret;
- }
- 
- void arch_uninstall_hw_breakpoint(struct perf_event *bp)
- {
--	unsigned long daif = local_daif_save();
-+	arm64_exc_hwstates_t hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 	hw_breakpoint_control(bp, HW_BREAKPOINT_UNINSTALL);
--	local_daif_restore(daif);
-+	local_exceptions_restore(hwstate);
- }
- 
- static int get_hbp_len(u8 hbp_len)
-@@ -945,7 +945,9 @@ void hw_breakpoint_thread_switch(struct task_struct *next)
- 	 */
- 
- 	struct debug_info *current_debug_info, *next_debug_info;
--	unsigned long daif = local_daif_save();
-+	arm64_exc_hwstates_t hwstate;
-+
-+	hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 
- 	current_debug_info = &current->thread.debug;
- 	next_debug_info = &next->thread.debug;
-@@ -962,7 +964,7 @@ void hw_breakpoint_thread_switch(struct task_struct *next)
- 				    DBG_ACTIVE_EL0,
- 				    !next_debug_info->wps_disabled);
- 
--	local_daif_restore(daif);
-+	local_exceptions_restore(hwstate);
- }
- 
- /*
-diff --git a/arch/arm64/kernel/irq.c b/arch/arm64/kernel/irq.c
-index 40016ee3b159..9b6c919f9d24 100644
---- a/arch/arm64/kernel/irq.c
-+++ b/arch/arm64/kernel/irq.c
-@@ -21,7 +21,6 @@
- #include <linux/seq_file.h>
- #include <linux/smp.h>
- #include <linux/vmalloc.h>
--#include <asm/daifflags.h>
- #include <asm/interrupts/masking.h>
- #include <asm/exception.h>
- #include <asm/numa.h>
-@@ -131,14 +130,8 @@ void __init init_IRQ(void)
- 
- 	irqchip_init();
- 
--	if (system_uses_irq_prio_masking()) {
--		/*
--		 * Now that we have a stack for our IRQ handler, set
--		 * the PMR/PSR pair to a consistent state.
--		 */
--		WARN_ON(read_sysreg(daif) & PSR_A_BIT);
--		local_daif_restore(DAIF_PROCCTX_NOIRQ);
--	}
-+	arm64_debug_exc_context(NONMI_CONTEXT);
-+	local_exceptions_cpu_init_mask(NOIRQ_CONTEXT);
- }
- 
- #ifdef CONFIG_DEBUG_IRQFLAGS
-diff --git a/arch/arm64/kernel/machine_kexec.c b/arch/arm64/kernel/machine_kexec.c
-index 24366b5b3259..d0f99261c62b 100644
---- a/arch/arm64/kernel/machine_kexec.c
-+++ b/arch/arm64/kernel/machine_kexec.c
-@@ -18,7 +18,7 @@
- 
- #include <asm/cacheflush.h>
- #include <asm/cpu_ops.h>
--#include <asm/daifflags.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/memory.h>
- #include <asm/mmu.h>
- #include <asm/mmu_context.h>
-@@ -188,7 +188,7 @@ void machine_kexec(struct kimage *kimage)
- 
- 	pr_info("Bye!\n");
- 
--	local_daif_mask();
-+	local_exceptions_final_mask();
- 
- 	/*
- 	 * Both restart and kernel_reloc will shutdown the MMU, disable data
-diff --git a/arch/arm64/kernel/setup.c b/arch/arm64/kernel/setup.c
-index 56c40575b39b..9742e57e5c3d 100644
---- a/arch/arm64/kernel/setup.c
-+++ b/arch/arm64/kernel/setup.c
-@@ -38,7 +38,7 @@
- #include <asm/fixmap.h>
- #include <asm/cpu.h>
- #include <asm/cputype.h>
--#include <asm/daifflags.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/elf.h>
- #include <asm/cpufeature.h>
- #include <asm/cpu_ops.h>
-diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
-index 42c9200eec8a..2606e382f464 100644
---- a/arch/arm64/kernel/smp.c
-+++ b/arch/arm64/kernel/smp.c
-@@ -43,7 +43,7 @@
- #include <asm/cpu.h>
- #include <asm/cputype.h>
- #include <asm/cpu_ops.h>
--#include <asm/daifflags.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/kvm_mmu.h>
- #include <asm/mmu_context.h>
- #include <asm/nmi.h>
-@@ -277,7 +277,8 @@ asmlinkage notrace void secondary_start_kernel(void)
- 	 * as the root irqchip has already been detected and initialized we can
- 	 * unmask IRQ and FIQ at the same time.
- 	 */
--	local_daif_restore(DAIF_PROCCTX);
-+	arm64_debug_exc_context(CRITICAL_CONTEXT);
-+	local_exceptions_cpu_init_mask(PROCESS_CONTEXT);
- 
- 	/*
- 	 * OK, it's off to the idle thread for us
-@@ -384,7 +385,7 @@ void __noreturn cpu_die(void)
- 
- 	idle_task_exit();
- 
--	local_daif_mask();
-+	local_exceptions_final_mask();
- 
- 	/* Tell cpuhp_bp_sync_dead() that this CPU is now safe to dispose of */
- 	cpuhp_ap_report_dead();
-@@ -908,14 +909,14 @@ void __noreturn arm64_nmi_cpu_stop(struct pt_regs *regs, bool die_on_crash)
- 	bool crash = IS_ENABLED(CONFIG_KEXEC_CORE) && crash_stop;
- 
- 	/*
--	 * Use local_daif_mask() instead of local_irq_disable() to make sure
-+	 * Use local_exceptions_final_mask() instead of local_irq_disable() to make sure
- 	 * that pseudo-NMIs are disabled. The "stop" code starts with an IRQ
- 	 * and falls back to NMI (which might be pseudo). If the IRQ finally
- 	 * goes through right as we're timing out then the NMI could interrupt
- 	 * us. It's better to prevent the NMI and let the IRQ finish since the
- 	 * pt_regs will be better.
- 	 */
--	local_daif_mask();
-+	local_exceptions_final_mask();
- 
- #ifdef CONFIG_KEXEC_CORE
- 	if (crash && regs)
-diff --git a/arch/arm64/kernel/suspend.c b/arch/arm64/kernel/suspend.c
-index 4c281ae6babe..a7e3b94fe6b7 100644
---- a/arch/arm64/kernel/suspend.c
-+++ b/arch/arm64/kernel/suspend.c
-@@ -10,7 +10,7 @@
- #include <asm/cacheflush.h>
- #include <asm/cpufeature.h>
- #include <asm/cpuidle.h>
--#include <asm/daifflags.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/debug-monitors.h>
- #include <asm/exec.h>
- #include <asm/fpsimd.h>
-@@ -70,7 +70,7 @@ void notrace __cpu_suspend_exit(void)
- 	/*
- 	 * Restore HW breakpoint registers to sane values
- 	 * before debug exceptions are possibly reenabled
--	 * by cpu_suspend()s local_daif_restore() call.
-+	 * by cpu_suspend()s local_exceptions_restore() call.
- 	 */
- 	if (hw_breakpoint_restore)
- 		hw_breakpoint_restore(cpu);
-@@ -98,7 +98,7 @@ void notrace __cpu_suspend_exit(void)
- int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- {
- 	int ret = 0;
--	unsigned long flags;
-+	arm64_exc_hwstates_t hwstate;
- 	struct sleep_stack_data state;
- 	bool idle = is_idle_task(current);
- 
-@@ -121,12 +121,12 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 	 *
- 	 * Strictly speaking the trace_hardirqs_off() here is superfluous,
- 	 * hardirqs should be firmly off by now. This really ought to use
--	 * something like raw_local_daif_save().
-+	 * something like raw_local_exceptions_save_mask().
- 	 *
- 	 * This also unmasks interrupts in PMR in order to reliably
- 	 * resume if we're using pseudo-NMIs.
- 	 */
--	flags = local_daif_save();
-+	hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 
- 	/*
- 	 * Function graph tracer state gets inconsistent when the kernel
-@@ -163,11 +163,11 @@ int cpu_suspend(unsigned long arg, int (*fn)(unsigned long))
- 	unpause_graph_tracing();
- 
- 	/*
--	 * Restore pstate flags. OS lock and mdscr have been already
-+	 * Restore interrupt masks. OS lock and mdscr have been already
- 	 * restored, so from this point onwards, debugging is fully
- 	 * reenabled if it was enabled when core started shutdown.
- 	 */
--	local_daif_restore(flags);
-+	local_exceptions_restore(hwstate);
- 
- 	return ret;
- }
-diff --git a/arch/arm64/kvm/hyp/nvhe/switch.c b/arch/arm64/kvm/hyp/nvhe/switch.c
-index c23fbd4ef286..d063a7fa489b 100644
---- a/arch/arm64/kvm/hyp/nvhe/switch.c
-+++ b/arch/arm64/kvm/hyp/nvhe/switch.c
-@@ -312,7 +312,7 @@ int __kvm_vcpu_run(struct kvm_vcpu *vcpu)
- 	 * Naturally, we want to avoid this.
- 	 */
- 	if (system_uses_irq_prio_masking()) {
--		gic_write_pmr(GIC_PRIO_IRQON | GIC_PRIO_PSR_I_SET);
-+		gic_write_pmr(GIC_PRIO_IRQON);
- 		pmr_sync();
- 	}
- 
-diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-index 2dfb5ff9db57..4e570a1ad739 100644
---- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
-+++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-@@ -10,6 +10,7 @@
- #include <linux/irqchip/arm-gic-v3.h>
- #include <linux/kvm_host.h>
- 
-+#include <asm/interrupts/masking.h>
- #include <asm/kvm_emulate.h>
- #include <asm/kvm_hyp.h>
- #include <asm/kvm_mmu.h>
-@@ -440,8 +441,8 @@ void __vgic_v3_init_lrs(void)
- /* Return true if GICv3 is MMIO (GICv2) capable, false otherwise */
- bool __vgic_v3_get_gic_config(void)
- {
-+	arm64_exc_hwstates_t hwstate;
- 	u64 val, sre;
--	unsigned long flags = 0;
- 
- 	sre = read_gicreg(ICC_SRE_EL1);
- 	/*
-@@ -462,7 +463,7 @@ bool __vgic_v3_get_gic_config(void)
- 	 * of the exception entry to EL2.
- 	 */
- 	if (has_vhe()) {
--		flags = local_daif_save();
-+		hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 	} else {
- 		sysreg_clear_set_hcr(0, HCR_EL2_AMO | HCR_EL2_FMO | HCR_EL2_IMO);
- 		isb();
-@@ -477,7 +478,7 @@ bool __vgic_v3_get_gic_config(void)
- 	isb();
- 
- 	if (has_vhe()) {
--		local_daif_restore(flags);
-+		local_exceptions_restore(hwstate);
- 	} else {
- 		sysreg_clear_set_hcr(HCR_EL2_AMO | HCR_EL2_FMO | HCR_EL2_IMO, 0);
- 		isb();
-diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index 5f7a46c4f516..ef526be6dc7a 100644
---- a/arch/arm64/kvm/hyp/vhe/switch.c
-+++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -17,6 +17,7 @@
- 
- #include <asm/barrier.h>
- #include <asm/cpufeature.h>
-+#include <asm/interrupts/masking.h>
  #include <asm/kprobes.h>
- #include <asm/kvm_asm.h>
- #include <asm/kvm_emulate.h>
-@@ -673,9 +674,10 @@ NOKPROBE_SYMBOL(__kvm_vcpu_run_vhe);
- 
- int __kvm_vcpu_run(struct kvm_vcpu *vcpu)
- {
-+	arm64_exc_hwstates_t hwstate;
- 	int ret;
- 
--	local_daif_mask();
-+	hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 
- 	/*
- 	 * Having IRQs masked via PMR when entering the guest means the GIC
-@@ -683,18 +685,18 @@ int __kvm_vcpu_run(struct kvm_vcpu *vcpu)
- 	 * only way to get out will be via guest exceptions.
- 	 * Naturally, we want to avoid this.
- 	 *
--	 * local_daif_mask() already sets GIC_PRIO_PSR_I_SET, we just need a
--	 * dsb to ensure the redistributor is forwards EL2 IRQs to the CPU.
-+	 * local_exceptions_save_mask(), via helpers, sets
-+	 * GIC_PRIO_IRQON along with pmr_sync(), so we can be sure
-+	 * that redistributor forwards EL2 IRQs to the CPU.
- 	 */
--	pmr_sync();
- 
- 	ret = __kvm_vcpu_run_vhe(vcpu);
- 
- 	/*
--	 * local_daif_restore() takes care to properly restore PSTATE.DAIF
-+	 * local_exceptions_restore() takes care to properly restore PSTATE.DAIF
- 	 * and the GIC PMR if the host is using IRQ priorities.
- 	 */
--	local_daif_restore(DAIF_PROCCTX_NOIRQ);
-+	local_exceptions_restore(hwstate);
- 
- 	return ret;
- }
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index 19459a4a870a..71134345276b 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -33,6 +33,7 @@
- 
- #include <asm/barrier.h>
- #include <asm/cputype.h>
-+#include <asm/interrupts/masking.h>
- #include <asm/fixmap.h>
- #include <asm/kasan.h>
- #include <asm/kernel-pgtable.h>
-@@ -2328,7 +2329,7 @@ void __cpu_replace_ttbr1(pgd_t *pgdp, bool cnp)
- 	typedef void (ttbr_replace_func)(phys_addr_t);
- 	extern ttbr_replace_func idmap_cpu_replace_ttbr1;
- 	ttbr_replace_func *replace_phys;
--	unsigned long daif;
-+	arm64_exc_hwstates_t hwstate;
- 
- 	/* phys_to_ttbr() zeros lower 2 bits of ttbr with 52-bit PA */
- 	phys_addr_t ttbr1 = phys_to_ttbr(virt_to_phys(pgdp));
-@@ -2344,9 +2345,9 @@ void __cpu_replace_ttbr1(pgd_t *pgdp, bool cnp)
- 	 * We really don't want to take *any* exceptions while TTBR1 is
- 	 * in the process of being replaced so mask everything.
- 	 */
--	daif = local_daif_save();
-+	hwstate = local_exceptions_save_mask(CRITICAL_CONTEXT);
- 	replace_phys(ttbr1);
--	local_daif_restore(daif);
-+	local_exceptions_restore(hwstate);
- 
- 	cpu_uninstall_idmap();
- }
 -- 
 2.34.1
 
