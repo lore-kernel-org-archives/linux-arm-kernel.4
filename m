@@ -2,111 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B73606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18195606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C+uqWBJq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeBBfy7r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c+OMPp7v;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=euM0tAwN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DLIVIvyOVTYtiNN3o7C4fxpie77nc7uIm/Uc+9VVQx0=; b=C+uqWBJqUNV2sJ
-	6GfTGR0iZV/NFkgtsPgkKHuW5IDv7CkDCQA8IKPyaepKapw2rDMridsu3bIWSveG6MBOJUPcnjC0R
-	fCnwTQg9kleUoFltu4kQ6Ovs+KHzW/u2JvqGxe4chDC4k+slAqXeSvT6k7ePA8DOCufJaI9SNPS4T
-	wIC4n0OPYWdT6rmwPh28WAyrfbtBX2Ew73rIHyJwHrWJqCcnErCeqNdIjCxGn/TI92fkN4gB4oqGY
-	ogNHc7EJ02cJA/DA02xoMnv+cq4ewsRTtfvOjDxaGf+pyjtYlkzdH/dFV0UOwmvklHwRZFKWT7u+m
-	TBsyDGlg+SNCYczWCpBQ==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=V9GrOW7kJV+OAg0VTh2DpPLTpIxB8hzSYc+j+7iTvNM=; b=c+OMPp7veSQO7UZO4TAsCddf2K
+	Zwz+148cwusT2U6BsL2/O5hFPLx2TKKc9pLbW0fLNkq15H6SHl0p2Ag+PyWISA/TfUOkYak8tjrh6
+	DerykkhjnOgh+g6YKr5TdKT0l7ifaN4r3JhbjkqjsopwBy9M6WdWt4Sro4EaISgN64hAAuFYQBvG7
+	+GCbKLFJtgXk2wMAvHEgNiQJx9yXxvu/2v6MktUiyOh6lNrFj0cXS83p2qKXjU+X+OZHnPMrR2yGa
+	Bt+wMXhNrVUFOFMF0ofeH3NsEsb/S2CmiEEnVEj8rLzAy48TlhZ0Wr2A0MeJtfLNaa9Pcj0l5GcVg
+	PQ4nwPHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXr4F-00000002wfY-1PLT;
-	Mon, 30 Nov 2026 02:24:35 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXr9i-00000002xGN-1Qdv;
+	Mon, 30 Nov 2026 02:30:14 +0000
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXr4E-00000002wfO-02YL;
-	Mon, 30 Nov 2026 02:24:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DEFC060148;
-	Mon, 30 Nov 2026 02:24:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889631F000C1;
-	Mon, 30 Nov 2026 02:24:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796005472;
-	bh=DLIVIvyOVTYtiNN3o7C4fxpie77nc7uIm/Uc+9VVQx0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IeBBfy7rqCmGQU6YTY5PoP8tlYs8tSoD1fmV9UgadrG6MmZlHpNfaKrwqe2whLUFZ
-	 4rBytue3YerPwJmOvD9eAYkx57HrXEmDXIGeTiJM6h8gdy5CnLLbZZvXb4YmexGU2Z
-	 YQNF+r2jiT3tOZ/AKVjMeAN/r6ACbTv81P1p9dgHpCXTfXJUOBz7JCNEZCGqBbesV/
-	 ctcXbCRqYHH4uJIoO+1TwoEBxb/+Cht8sSaDK1KKWtjBdxiqUdt2cnID1sIa+Ha4Bm
-	 8qI9pMxHE+Yi/VWirRzIuEBeiZfAk/CsOnXXZAowL39nIYrUGV6nkG/utWim5BhHAy
-	 B60+WR+VtTc5g==
-Message-ID: <692f18d2-11c8-439e-b89d-c77fc1b129fa@kernel.org>
-Date: Mon, 30 Nov 2026 03:24:24 +0100
+	id 1xXr9d-00000002xEv-0rQt
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 02:30:12 +0000
+Received: by mail-pg1-x535.google.com with SMTP id 41be03b00d2f7-cde5a7d7849so4249202a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:30:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796005804; x=1796610604; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V9GrOW7kJV+OAg0VTh2DpPLTpIxB8hzSYc+j+7iTvNM=;
+        b=euM0tAwNMcJow5hISLUNKjZuQCh9oF0rJC/twJx0tNu6VEKFGn0AXjk14Au89Ds7Gp
+         s5Glw5ksllIG6cEvsCh2gIGesBliAt8BLhdFkelHBsNix0akWMa5wpQ9ybiuu0RCjFAZ
+         /akY7K54Kb5ZoDl/BqWpbXbDMvQxge8bG6PVbSl+jnfYEan2Oa24SVogR2/+Nk6TqNRC
+         TbJJiDCX+2a8lXmhapMxOitA+PD33B1vGi5ianwXpkzRFnxuS6GAO4a0zEWBue7oJD/e
+         X1m3sGjApn6qJX3uAoAWu2lQE2FSLuyzBj/6oEQafWKrDBUbkDuWSScJmAjvmyD7NhEt
+         GvPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005804; x=1796610604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V9GrOW7kJV+OAg0VTh2DpPLTpIxB8hzSYc+j+7iTvNM=;
+        b=UpZWLPllmmucf/YikXfUzil6Vbbz2onvebgWpH+oIqO5fjGgWg9XY1iSmhmDykkf49
+         cnH3NoFqthj0uMulGNH1FoZPe7/7Z+5T/psdClA5J5/B7SCc3GPQUcsAa7ZvYZ+mJ6C3
+         I/AQcpJJA115rQVH67ILKsZ3nKqPmZYXuKyRaJWXCHq6fHA/NiP+2DmwKtsnPN515klb
+         jLRKfnjJgFFE3Nkyfjw1u860ivbb7QDEndvciAvaQ2R/f638War1lbawsG8vMy2rDJ21
+         d0eoxr6r+FkkMU7ib1N8+dSSRGtZuDesb1uhEfaJu6p4h4GbxtUIhAeqMj9zzxAAnVEO
+         ifCw==
+X-Forwarded-Encrypted: i=1; AL+hErHrepzivIiuIGHm7rC5PRddWxZvHKOj4vsd9P+l6dDx9O9kVtWgh0RDrUiiOfMjz1tnHI8rHonML2fO4I22nGn3@lists.infradead.org
+X-Gm-Message-State: APuU4Z/HcfDYOLmTn+grHrzbbSU3s99OvPO9BbA6XOLbZ9fO/IJwv3GT
+	/y6H00qZ9DGP3n8F9C6dWV0PUn8lkGR7AxBADGnweauUZG0iVUkbxfaY62/2mtfvwJE=
+X-Gm-Gg: AZFdTZcTqlJvAWKm/TOXoD8CZW8LCcJJnf7xCFLCCy2e9ZFzZT5JIouStgEJYM5XQFF
+	ob0iELD+LpKP9d5FzAx/fCZR3EairYjejmgaZnnEs12hUR4fk4ELLryJ8CsbQzvuind/89V3cNZ
+	pKzLBRptqo6BO57iPyJJmc6tQ1Cl/CgsSeWSGeHuXeLagsF78lejoEpCnN8NyEbhh2QgulSpgsc
+	q3XFKggsdixMhOkSvVt+NKK+bncMS4ZcOFFfSMC3n6KT5vmMZTOnu2kR34IFr6M7IbHRWyMdUF+
+	BXNcRN/4CJJSoqX5NDaWZarDANomGQtGzU2meI72i4PW7iYpE924wRfCgYqDeB6co4h0O87cxNJ
+	0CxRQ7O3dwTQyt3DIoa2ZvfO8zBEcAKsT51B/BEaYJfemi6VciwDcyAH8ovsEQNmtyRBDv7K1gx
+	714kdGBdzjbwFjEbGkTyEanaOOOkGEze6tD0qBs1f4B3KCMmdU+1oscarPqPy85EDktbb2vvE5r
+	OEez/BCjru3b4w/sHJpFPJ2rbHgl9qI+0lh8nzasGXM5uCKBq289lxOTeB3f7pGoSD5bpSTYrXh
+	x3ACq8YME7MBCKCbN7m1zF2Yn0LfnpHfZLftrutob8hqmqw+5zGPVVinOBurntuB68GL
+X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31681804a91.32.1796005804265;
+        Sun, 29 Nov 2026 18:30:04 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.29.55
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 18:30:03 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Cc: Yunhui Cui <cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 00/13] resctrl: Introduce a framework for logical control IDs
+Date: Mon, 30 Nov 2026 10:29:16 +0800
+Message-Id: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: phy: Add CIX Sky1 USB3 PHY
-To: Hongliang Yang <hongliang.yang@cixtech.com>, Vinod Koul
- <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Gary Yang <Gary.Yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>
-Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- cix-kernel-upstream@cixtech.com
-References: <20261130013200.2967788-1-hongliang.yang@cixtech.com>
- <20261130013200.2967788-2-hongliang.yang@cixtech.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261130013200.2967788-2-hongliang.yang@cixtech.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_183009_466421_DFF7BFF2 
+X-CRM114-Status: GOOD (  14.55  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,32 +119,97 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 30/11/2026 02:31, Hongliang Yang wrote:
-> Add device tree binding for the CIX Sky1 USB3 PHY, the SuperSpeedPlus
-> PHY of the two USB3 Type-A ports of the SoC.
-> 
-> The two lanes are not separate devices: they live in one register
-> block, share the same clocks and resets, and are brought up by the
-> same initialization sequence. The node is therefore a single PHY
-> provider with #phy-cells = <0>, referenced by both controllers, and the
-> driver reference counts phy_init() and phy_exit() so that the block is
-> set up once for all of them.
-> 
-> Signed-off-by: Hongliang Yang <hongliang.yang@cixtech.com>
-> ---
-> Changes in v7:
+Some resource controllers can accept a wider request-ID namespace than
+the number of configuration entries they provide. Arm MPAM PARTID
+narrowing is one example: requests carry a PARTID, while an MSC maps it
+to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+expected to need a similar mapping from request RCIDs to controller-local
+entries. Resctrl currently uses one ID both to identify a control group
+and to select its hardware entry, so the smallest table limits the number
+of groups exposed to user space.
 
-So we had some talks, some reviews, invested time and now you just
-ignore it. OK, we shall ignore your patches as well.
+The framework uses a logical control ID in generic resctrl while each
+architecture selects a hardware entry according to its own model:
 
-Best regards,
-Krzysztof
+                         generic resctrl
+                        logical control ID
+                                |
+             +------------------+------------------+
+             |                  |                  |
+            x86             arm64 MPAM       RISC-V CBQRI
+        direct index        MSC mapping     mapping (proposed)
+             |                  |                  |
+       hardware entry     internal PARTID    controller entry
+
+Without controller-local request-ID mapping, the same request ID directly
+indexes every controller. If g1 configures only A and g2 only B, g1
+cannot select its private entry in A and B's root entry while g2 makes
+the opposite selection. Each group therefore consumes an entry in both
+controllers. Controller-local mapping makes these selections independent,
+so A needs entries only for the root group and g1 while B needs only the
+root group and g2.
+
+This series gives control groups logical IDs. A new group initially
+selects the root policy and consumes no private entry on a narrowing
+controller. Its first explicit policy write allocates and programs an
+entry only on the affected controllers, then publishes the
+request-to-internal ID mapping. Controllers that have not been configured
+continue to follow the root policy. A same-value write still creates a
+private policy, so a later root update does not change it.
+
+Entry reservation is completed before a multi-controller policy update
+and mapping changes are published only after the entries are programmed.
+Group removal maps requests back to the root entry before an internal
+entry or logical ID can be reused. CDP keeps separate data and code root
+entries so the default policies remain distinct.
+
+Identity-mapped architectures retain their current behavior, and I/O
+allocation continues to address a hardware entry directly. The generic
+framework supports both direct-index and mapped controllers. The RISC-V
+backend itself is outside this series.
+
+Base: next-20261127
+
+Yunhui Cui (13):
+  resctrl: Introduce interfaces for logical control IDs
+  resctrl: Add prepare, commit and abort hooks for control updates
+  resctrl: Add a release hook before logical control ID reuse
+  arm_mpam: Record PARTID narrowing capacity per MSC
+  arm_mpam: Select PARTID narrowing per component
+  arm_mpam: Add an internal PARTID allocator
+  arm_mpam: Add request-to-internal PARTID mapping
+  arm_mpam: Apply PARTID narrowing to resctrl control groups
+  arm_mpam: Separate request and internal PARTID limits
+  arm_mpam: Map CDP data and code defaults separately
+  arm_mpam: Add kunit tests for PARTID narrowing
+  selftests/resctrl: Add a test for control ID allocation and reuse
+  docs/resctrl: Document logical control IDs and hardware entries
+
+ Documentation/filesystems/resctrl.rst         |  88 ++
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
+ drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
+ drivers/resctrl/mpam_internal.h               |  25 +-
+ drivers/resctrl/mpam_resctrl.c                | 288 +++++-
+ drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
+ drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
+ fs/resctrl/ctrlmondata.c                      |  28 +-
+ fs/resctrl/rdtgroup.c                         |  18 +-
+ include/linux/resctrl.h                       |  17 +-
+ .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
+ tools/testing/selftests/resctrl/resctrl.h     |   1 +
+ .../testing/selftests/resctrl/resctrl_tests.c |   1 +
+ 13 files changed, 2470 insertions(+), 62 deletions(-)
+ create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
+
+-- 
+2.39.2 (Apple Git-143)
+
 
