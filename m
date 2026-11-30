@@ -2,128 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552A5606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F46F606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 22:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jHVZ6mhL;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HEqBVi1H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q/7lvE15;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WSL9wXUR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HR8nKCFftd7vFOl9Elh3JY0GNmXCathn4exK3VcO7Mc=; b=jHVZ6mhLACU7ZpPpJY/QZz2Lqs
-	vKfW8ZaeCU4xtVDhBZvRdfW8jtae8Koy190daAcuw17q+Ain51PYugYzjCHk6LptW+UodT4gVgm5i
-	hnRRfpA0MEIWrdTliuO51h0sajXitERts57YBnmm72P8B/HXpjcoK88nKaVi1W4fv0LDeFVda4nkC
-	eN2vL8sttAtKFVgU2UM3hV9IujZk9A9zOkSOYk0lCe9eRb0Owg6UO2LBAMLd3Vwvi/R7Ll30MuQq8
-	ppGGG5qjpKjzqbsIEJr/PKVuN0ZbSjJeJrq+1ciMeVhTdN/svK6HE1IZfYhOlLyPsndUVzTxrFYqV
-	qx4C9/DQ==;
+	bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=; b=Q/7lvE15MYBpDUmtDON6hlHaNb
+	IdI/65FeiSQNgV5JtEgHzBq4vSguWlymZd91ocvCzY437vR25dyHWu23s4ONURbQuWHb+tKs8pa4u
+	g0h5grkPxu0D9f9EjW5KpqHgiodnbZKbkLynRmphit7MTkD+bWyJJiVxCOOyBfEYXHfFqs0YgBzuN
+	XAUby+hTpBI5DBkeaCVfb875EuuyGaqk72fmzVeR/Kq7WBHn26kQ4/dFD1mIOUTp8FPg4/Wo3nF2e
+	YUl9OlKM/xh0bG1gLW/5bxV9cvRnXbxzNLKy+vsbfmvOy6swa/JizVdMiQi3R4ZnpjSzXIs7nj3CV
+	NU7VyMIg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYA7V-00000005zrG-3coZ;
-	Mon, 30 Nov 2026 22:45:13 +0000
-Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
+	id 1xYAGU-000000060ak-1N58;
+	Mon, 30 Nov 2026 22:54:30 +0000
+Received: from mail-dy1-x1345.google.com ([2607:f8b0:4864:20::1345])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYA7S-00000005zqg-2mzr
+	id 1xYAGR-000000060Yg-3eS9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 22:45:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gJ6J997wGP5Y1ILRkCgR+OOOw+zuJlQIT0/etc5+fjIvJyg6cf1uwls8PPHUh2oKxKJl/Z+2H57Uvd6Hb3MdlBWuBeWcsdei1aYh9mrv4QpZj0eQ/szZPLRYxUDkvKWApdLmdk6z/U/g9UCOz77XKraNCjtw4bLmZQgxpQePrcP1lvZAuQpFNn4Lum8vhWlr30yU1/x751z++PI8Brdj8eE0SSm0xAXWKhN7Tfh8xfjxyBOQ4NuPitdiSg86smcKlhNXfVBqbgl7TpduYR0VbiRpy8JONM4qV2dU86OsWGdQ3Xykjk5nQU2s9k0U+63BpqTRhXrHowxfYTaX+ppscQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HR8nKCFftd7vFOl9Elh3JY0GNmXCathn4exK3VcO7Mc=;
- b=tBfNnnciftMqpyQSHMxVoGwxBmwS6gUL5SEgVTecr9RxywYfKuZWJUyAGBTMqBZHBdmMwOMdEfPCCUdG+TD/bLUvyevdN63JKmIY8FqmpRQHnbvnhas5TmNygVawTWpXMzHLJghH9vdc3oqK1en2Ct0Ma+FETyGbzTKO/2tmBFf+G6XSuPSUjFuVWlDD2IdkJnDbZ5dUW6tv0vu50uKKJq2DwjKirG9biqqj/8VHuGsNVfsqxw1gVH/11NdBsLZkhmsyRIS0Pf8hGZnCgAtJB1XJt/Ej+FVgsMEKQEWa+6QDs2rOg8FhtUtdaqSrWkMr/tey76a9qT7966tHtDpZKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.233) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HR8nKCFftd7vFOl9Elh3JY0GNmXCathn4exK3VcO7Mc=;
- b=HEqBVi1Hv3yvAEkaXUtXk/HpFkzDWYyA1oDq21XQj9voEGYAzRjieqGdi4J9SpnAj+DtrJQK5ZvIkjsyLrFVBjQqyvtpTmlWeNxr3yNO7d6D/NjG8tqyxpP5/FRWR1L7oAPXydCVVOppdM0cCnIkNa3r1RE5tkbkXRhibP1N+RtEq7M3hlYfRhxAXAZTR0YOvhxnG2nl53GRCpejS7Y0mgIjXcQQj0aB7KbWIgEa7hfhZ+Ju7H2BscvOAR/QeqcK2JoGL7QjKqdEI2GlxMjHK6C4Ym5JMpQJvhmToSDEjPY93jz9qeS0D6DzUj7/KY5lASnVqjLQiEu1GiaXYz9zeA==
-Received: from CH0PR03CA0267.namprd03.prod.outlook.com (2603:10b6:610:e5::32)
- by MN2PR12MB4207.namprd12.prod.outlook.com (2603:10b6:208:1d9::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 22:45:02 +0000
-Received: from DM3PEPF000265BF.namprd03.prod.outlook.com
- (2603:10b6:610:e5:cafe::4e) by CH0PR03CA0267.outlook.office365.com
- (2603:10b6:610:e5::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 22:45:02 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.233) by
- DM3PEPF000265BF.mail.protection.outlook.com (10.167.23.180) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 22:45:00 +0000
-Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
- (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 14:44:33 -0800
-Received: from drhqmail203.nvidia.com (10.126.190.182) by
- drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:44:33 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.182)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 14:44:31 -0800
-Date: Mon, 30 Nov 2026 14:44:29 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, Robin Murphy <robin.murphy@arm.com>,
-	Will Deacon <will@kernel.org>, David Matlack <dmatlack@google.com>, "John
- Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
-	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
- Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v3 05/13] iommupt/kunit: Skip test configs without
- supported features
-Message-ID: <aw38TWmjLf6MzZO3@nvidia.com>
-References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <5-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+	Mon, 30 Nov 2026 22:54:29 +0000
+Received: by mail-dy1-x1345.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso12974021eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 14:54:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796079266; x=1796684066; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=;
+        b=WSL9wXURn5xhISlraS373q3/LnBi36+lx7ALiAPhDhMUsiMB0Zn+Xm0mSH6O07jOUG
+         ce1TyPHoDA3cBHWlyR3QBYjzstQzRQe1rSnxDzaR75KrSMEVhX3dJnxTc0zQ3YKGEYb1
+         LShqxuv3jsvKjHZZ3OjW8qbUNtzBcJNbPOs2ufnU4rK0l5NeXu1g+NU0C7YQdO5zRcM5
+         5QDjIrgyoRGfEgKzp1y36bM0CN0ymoIn/9B5L+qCIdOznYFajv8DaF6h8GgGJGGnSIBH
+         jP8gjuAuoeX6eG+uOo0IbRwdiK7jznk2FUZRjv3XK89u2YzBFgeId1SIHdBNMWfJLsiJ
+         HG+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079266; x=1796684066;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=;
+        b=dcKHq6YPPM4OXZFMu9kMvAh5xG4PBIhkDVwIGVQh8/IZ/Hi/8ZBVZ27XxwO7qq2VN5
+         wAqUU7XTSsCLNNVcHxpfHKDVVswUBQVIm/fNokubDYr9tV4UjYXPCNutVsHGNX0N06g5
+         q0r7spMVOp8DQUMOL3QOe+ifbSuxvtpnTWYmjmmQrsrGhnG91Xo2K9f3ECdrWttnaSh9
+         daYMuVBS2iPaMQW7JPjvJDfuAKR1S+FswZhMy7nVBgSFp3e2mCDuphx6mGskGpp8Ueee
+         xITmRaspysYfbOGGfpF5wONhaDiH4s0Y4/1euMzxD/Oo0s9q1qOGkUC0IR+K+Ulltwbe
+         jn8w==
+X-Forwarded-Encrypted: i=1; AL+hErH1eCZtio19jnAtH7S4yZa3gWeWq3ZnZQsDxtRvVy+NpalvN7rFYuSA3ccorMyCTcmBo6rNAjO9InlCHUNRocED@lists.infradead.org
+X-Gm-Message-State: APuU4Z/aXNRPuurwZxYavHVY+lGtwqzjo1yNh6oPPNbmSUk4fK4lLpf7
+	9ltT0S61PiH9HTEWFt8Mpxbcf+1dTaXMv8++ugR847ZSmu2/CBuTZNaWx5SXrWczKMxoU5vyd26
+	LuNAwY5AqFg==
+X-Received: from dyaw26-n1.prod.google.com ([2002:a05:693c:415a:10b0:359:a8c8:38e2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6188:10b0:386:9ba8:2864
+ with SMTP id 5a478bee46e88-3869ba82acfmr27930297eec.0.1796079265624; Mon, 30
+ Nov 2026 14:54:25 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:09 -0800
+In-Reply-To: <20261130225410.98349-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <5-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265BF:EE_|MN2PR12MB4207:EE_
-X-MS-Office365-Filtering-Correlation-Id: b38db505-4366-4e25-782e-08df4f339116
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|7416014|376014|23010399003|82310400026|10067099003|56012099006|261026121527099003|261022075727099003|261021135927099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: OsinrDI9uVnXEcFFRk9R7s5oDVxzz+s/DSbE/UgNCLdJyMfw1vXvc4eeoKiS+pByv9guwZNhAFu1PX8JIBNOHsu2wKv6TNhfU4R/I5lecvnOXBJ8amDicMW4LLk+m9oor3VYMuGMWnKJfdXXkvGbUipoWWYHCkyg7w087WaFsmibBC9+ls1j/a5IQzYc2Y1DhSuzvOYDGAZyOb/GGLTN3/HGDnq/0a/4Fo2/fK0dDZn9hgiitgU0PaLQEUlDAMKrd0kmt3X3qNkAeA2bNAzWZFiKzY/MIpry2nR+C58mn7nvZ0Kcn9OFmyWUkSdRj+Sw3BWsqmnGVL1YfpTpzWEwZTYV0+tqvFNbqqmt5Yl8Gncu8xp5LGllYchfeb1dzEj4mb4Jnp1CUVEsinM3j5vBRjaGfgO1IUm045iADKp/huGxlu484ftyIP6tS7nT0l5F/Dc/rRd69dLKusA5OedIEV0+4dCOkKyCXGLstyr4eotblkIc5IjObboqTOuUB9BOSbHNdLpsl0XGmpNq4EGrd4KCu/xzVow07I+OX1ZJ67lLQAg8MdC7Fh+FL9RbjH5L0q+GM6gSF2A1NofmDSxMws+O6o/wrd+byOfjPFCjGZktf1EMqlmT0J56jWQdeqXec7H8Z1sMwDCElmqQXWRWWRIUIDgrhlm+sT+/DVEm29zdQzvRjku5h+HWKZfC5kR4
-X-Forefront-Antispam-Report: CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261021135927099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: +eTJZWvyfL+eu1lWY0+4sa0W3C2Ry2pnEgDMWOt8wBaE1fiLw2M/AbSTewpW+B7sRKkhJg5pF7XL/oEu+mt1zThJ3E2pR/t2F7tmne9e0GA3CDdQvaU0OX8H5ClEK9N+SiqQWYW33Zsm7rhkeDIIguzgIcj+wJK9qb/ruMM/owPS0pDPIMxTPQpSi0WzSfLpR/dsKv25uPbI6fiL7vNOt4zYcbRwD26B02NsyBZHFTK7C9OaPCpyFO6hueGTvaJl0UoV8an5/CamBI94W194AGHqp0xQe2Jr12aZIVhQD8Jgst4SlNXxZAE0HrNpoQxS47D7ciuLYJ3emzedHvieO37izk84M0spDP5r1hGv1RZpruSlVR0XxpfA4+lybYeMIhVevLqfn7TkqAftM1H0JVba4F4A+3ih81UH/G9ufNZh0mq5SEM9InapXoWjH56t
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:45:00.4764
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b38db505-4366-4e25-782e-08df4f339116
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265BF.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4207
+Mime-Version: 1.0
+References: <20261130225410.98349-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130225410.98349-6-irogers@google.com>
+Subject: [PATCH 5/5] watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
+From: Ian Rogers <irogers@google.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_144510_711362_6410DB58 
-X-CRM114-Status: UNSURE (   9.03  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_145427_930291_11B3C283 
+X-CRM114-Status: GOOD (  11.15  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,22 +94,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 07:30:35PM -0400, Jason Gunthorpe wrote:
-> Some of the tests configs can test features we don't currently enable,
-> like TTBR1 on ARMv8. Instead of blowing up, skip the test. When
-> CONFIG_DEBUG_GENERIC_PT is set all features are force enabled during
-> the build so everything can be tested. That is the normal mode for the
-> kunit.py runner.
-> 
-> Reviewed-by: Pranjal Shrivastava <praan@google.com>
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+watchdog driver module from being unloaded while /dev/watchdog is open,
+and watchdog_release() calls module_put(wdd->ops->owner). Because
+try_module_get(NULL) succeeds without incrementing any module reference
+count, omitting .owner = THIS_MODULE allows the module to be unloaded
+while the watchdog character device is open.
+
+Set .owner = THIS_MODULE in meson_gxbb_wdt_ops, found with Clang's
+require_explicit_initialization attribute.
+
+Fixes: 683fa50f0e18 ("watchdog: Add Meson GXBB Watchdog Driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ drivers/watchdog/meson_gxbb_wdt.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/watchdog/meson_gxbb_wdt.c b/drivers/watchdog/meson_gxbb_wdt.c
+index a88fe8cbeef5..7ee8632eba36 100644
+--- a/drivers/watchdog/meson_gxbb_wdt.c
++++ b/drivers/watchdog/meson_gxbb_wdt.c
+@@ -108,6 +108,7 @@ static unsigned int meson_gxbb_wdt_get_timeleft(struct watchdog_device *wdt_dev)
+ }
  
-Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
+ static const struct watchdog_ops meson_gxbb_wdt_ops = {
++	.owner = THIS_MODULE,
+ 	.start = meson_gxbb_wdt_start,
+ 	.stop = meson_gxbb_wdt_stop,
+ 	.ping = meson_gxbb_wdt_ping,
+-- 
+2.56.1.839.g22a8290db9-goog
+
 
