@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6C8606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852D5606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kXy7uFnm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjsNicEd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LBNha17K;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iK0rKs7b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=58GK3ft0sDkjl98W6/C6CFvzdwKlbW+HsgmlAPK7aX4=; b=kXy7uFnmL/AFHMTDODpLxPZG22
-	k4iX7F0ZB+Mc7bn5HVhZHvUJMBz79XST9G88uczU9dNde9t+bWpU2gPPzVGS/z6Ej8vyfG0EIhEhz
-	Puk7YVZq0yZITvtX14JfGWgf/w6AbkNaG0CfBCRP7Nd3SZQl7jW6IoErQDh1TAt2YaIOrTsQ919w2
-	ahKUn/0pcMPfaHvAGbXSaC1L5y/8zdNVo2YuTbD1hFExFvrr4pw/bUp8YXYnn3Ym+r7vAXJ3cZ/D+
-	OHdrKsrwzn/fN2e+0wJ3F0laoFrVrsk+Vks5XIcZfAUvkSbi9yfIccFIb/Wm3AfIRIe0sQVfu0HIE
-	eyDY1oSg==;
+	bh=TWvsoOOt7W8OEfFMFADmTP2mUKe53rIJHZrnFwIhXZg=; b=LBNha17KLo/CZgILhC0+54OF46
+	onz4Jx9wVWt2dXBUXx3xFq+HHTzaW65OBf3BUlz1DEZRK0l+HMFDqenJdqQBPmnu9Wm0I6ZRNSX6l
+	flfLQhTnYkkRkRUCPSVsncs5G5hNOP2sGFMtTsauIudYcsM7n/xqJ14x4wdyLFzRVMIfA1i9BVCrU
+	jf0x3BPLRWQ/d4t5yNj3fKCMavboP60nmxkxGLiHmcPsB2FurnpbCNJDUmRESMpGBlG8iPhPa6TVI
+	4R6jnSQaZsLcN4eKgHs/dIbAtSBnQfuBc83L2dm3BUmvJFm16YvfNCYxfrn6jNJbvheXhimkU6zUn
+	HRYkSk8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwcW-00000003itT-1igv;
-	Mon, 30 Nov 2026 08:20:20 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXwet-00000003jI5-3RJI;
+	Mon, 30 Nov 2026 08:22:47 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwcV-00000003it7-2F5i;
-	Mon, 30 Nov 2026 08:20:19 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CC3D561D32;
-	Mon, 30 Nov 2026 08:20:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86651F0089C;
-	Mon, 30 Nov 2026 08:20:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796026818;
-	bh=58GK3ft0sDkjl98W6/C6CFvzdwKlbW+HsgmlAPK7aX4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IjsNicEdXcV7MJLa75RIWh7ZuBb/36r60gn3pzWxerbAwFoK7v8vBFaFMbu8SuJwc
-	 khgYS/aY5UdFpPLgsBa6tBuCTgwZMFHm4xoaGBnQwge2UFvj0ahbGkWFkZWxAHtmcP
-	 wBWH0DSFsOi0YJoEydMICPhw7Kb//Me6wfHG8+KXMVg/IaO4u1kkZ95FmG7VwyirU+
-	 vLL3vwWWWBOe3mi/ILgdc98v2w7S/ip3WYfONL2/xt8ai1KRFYo8TliBIyjwqGOxXY
-	 iZF/jZ9S87g55BO078SwNLRWlfH4Hzb+NJQomVle40MONZUvRpxaVDG08L8Llq6dr3
-	 fk3p7xh232YMw==
-Date: Mon, 30 Nov 2026 09:20:16 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: airoha: deinit PPE on offload setup failures
-Message-ID: <aw0xwMYgf3Xxudwx@lore-desk>
-References: <20261130074419.98169-1-zhiqizhangg@gmail.com>
+	id 1xXweq-00000003jH4-26Uu
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 08:22:46 +0000
+Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 58AA04DC;
+	Mon, 30 Nov 2026 09:20:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796026801;
+	bh=1qPh+IzW+ut3BSKu0Jvx1S5VPU/OyGEihTrqulC0OHU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=iK0rKs7bROEzQj69ICL5g1oGf5VXLDOxpFH1ZcyD+KzN/xczHUH7pmcuhHth9CkiN
+	 Ts240HWxvsOhkMz98rvZqN+phCe25EByi8yoY13evkOeH4rTHMhaFiP5mgDeQkzT4r
+	 Ao8p+slhu/kH0elV06HAK1pGIolSWhRgrdhjaShY=
+Date: Mon, 30 Nov 2026 17:22:33 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 03/11] media: imx8-isi: Support mbus_code filtering in
+ format enumeration
+Message-ID: <20261130082233.GD24781@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-3-46de1d24efd4@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="h8BXUAuSAevFl+pp"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130074419.98169-1-zhiqizhangg@gmail.com>
+In-Reply-To: <20261116-isi_imx952-v5-3-46de1d24efd4@oss.nxp.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_002244_695827_068E137B 
+X-CRM114-Status: GOOD (  20.78  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,95 +79,89 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---h8BXUAuSAevFl+pp
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, Nov 16, 2026 at 11:28:21AM +0800, Guoniu Zhou wrote:
+> Extend mxc_isi_format_enum() to accept a v4l2_fmtdesc pointer instead
+> of a plain index, allowing callers to filter formats by mbus_code.
+> 
+> This is a preparatory change for capture format enumeration. No
+> functional change is introduced by this patch. For the M2M device,
+> mbus_code is always cleared by the V4L2 framework for devices without
+> V4L2_CAP_IO_MC (v4l2-ioctl.c), so format enumeration remains unchanged.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
 
-> airoha_ppe_offload_setup() calls the NPU PPE init callback before
-> waiting for the firmware-side configuration and before initializing flow
-> stats.
->=20
-> When either later step fails, the error path only drops the NPU
-> reference. That leaves the PPE side initialized even though setup did
-> not complete, while the normal teardown path calls ppe_deinit().
->=20
-> Run the PPE deinit callback before dropping the NPU reference on those
-> failures, matching the successful setup teardown sequence.
->=20
-> Fixes: 105ce7ad57e4 ("net: airoha: npu: Add a NPU callback to initialize =
-flow stats")
-> Fixes: f3206328bb52 ("net: airoha: Wait for NPU PPE configuration to comp=
-lete in airoha_ppe_offload_setup()")
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
-
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 
 > ---
-> AI assistance disclosure: I found the bug. Codex modified the code.
-> I reviewed the change.
->=20
-> Build-tested with ARCH=3Darm64 allmodconfig object builds.
-> I did not test on hardware.
->=20
->  drivers/net/ethernet/airoha/airoha_ppe.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
-net/airoha/airoha_ppe.c
-> index f5369c4576..35754f8d2d 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -1450,14 +1450,14 @@ static int airoha_ppe_offload_setup(struct airoha=
-_eth *eth)
->  	/* Wait for NPU PPE configuration to complete */
->  	err =3D airoha_ppe_wait_for_npu_init(eth);
->  	if (err)
-> -		goto error_npu_put;
-> +		goto error_ppe_deinit;
-> =20
->  	ppe_num_stats_entries =3D airoha_ppe_get_total_num_stats_entries(ppe);
->  	if (ppe_num_stats_entries > 0) {
->  		err =3D npu->ops.ppe_init_stats(npu, ppe->foe_stats_dma,
->  					      ppe_num_stats_entries);
->  		if (err)
-> -			goto error_npu_put;
-> +			goto error_ppe_deinit;
->  	}
-> =20
->  	airoha_ppe_hw_init(ppe);
-> @@ -1468,6 +1468,8 @@ static int airoha_ppe_offload_setup(struct airoha_e=
-th *eth)
-> =20
->  	return 0;
-> =20
-> +error_ppe_deinit:
-> +	npu->ops.ppe_deinit(npu);
->  error_npu_put:
->  	airoha_npu_put(npu);
-> =20
->=20
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-> prerequisite-patch-id: e29c14650c775fee7e7fa5755614582933aa0b48
-> --=20
-> 2.54.0 (Apple Git-157)
->=20
+> Changes in v5:
+> - Clarify that this preparatory patch introduces no functional change (Laurent).
+> 
+> Changes in v4:
+> - New patch
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h  | 2 +-
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c   | 2 +-
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 6 +++++-
+>  3 files changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> index 58b47335afc7..a30633a7e2e9 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> @@ -322,7 +322,7 @@ mxc_isi_bus_format_by_index(unsigned int index, unsigned int pad);
+>  const struct mxc_isi_format_info *
+>  mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type);
+>  const struct mxc_isi_format_info *
+> -mxc_isi_format_enum(unsigned int index, enum mxc_isi_video_type type);
+> +mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type);
+>  const struct mxc_isi_format_info *
+>  mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix,
+>  		   enum mxc_isi_video_type type);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> index b729eecad0fe..1178947bb548 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+> @@ -492,7 +492,7 @@ static int mxc_isi_m2m_enum_fmt_vid(struct file *file, void *fh,
+>  		MXC_ISI_VIDEO_M2M_OUT : MXC_ISI_VIDEO_M2M_CAP;
+>  	const struct mxc_isi_format_info *info;
+>  
+> -	info = mxc_isi_format_enum(f->index, type);
+> +	info = mxc_isi_format_enum(f, type);
+>  	if (!info)
+>  		return -EINVAL;
+>  
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index fc907d357149..a904cd2739ea 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -482,13 +482,17 @@ mxc_isi_format_by_fourcc(u32 fourcc, enum mxc_isi_video_type type)
+>  }
+>  
+>  const struct mxc_isi_format_info *
+> -mxc_isi_format_enum(unsigned int index, enum mxc_isi_video_type type)
+> +mxc_isi_format_enum(const struct v4l2_fmtdesc *f, enum mxc_isi_video_type type)
+>  {
+> +	unsigned int index = f->index;
+>  	unsigned int i;
+>  
+>  	for (i = 0; i < ARRAY_SIZE(mxc_isi_formats); i++) {
+>  		const struct mxc_isi_format_info *fmt = &mxc_isi_formats[i];
+>  
+> +		if (f->mbus_code && fmt->mbus_code != f->mbus_code)
+> +			continue;
+> +
+>  		if (!(fmt->type & type))
+>  			continue;
+>  
 
---h8BXUAuSAevFl+pp
-Content-Type: application/pgp-signature; name=signature.asc
+-- 
+Regards,
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaw0xwAAKCRA6cBh0uS2t
-rGZLAQDJuNr1Q+iyz9pGWYxduhc1KXarTckLtkF8ac6NZlY8iAD+MB2V2ja8Vvew
-snXoOkRASpgDqCuhCMCiJqBkIWD2mgE=
-=IYaq
------END PGP SIGNATURE-----
-
---h8BXUAuSAevFl+pp--
+Laurent Pinchart
 
