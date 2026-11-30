@@ -2,65 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81CC606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A48606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2G9DamnK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nv6QzrwO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l5+I/KXZ;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TC94hM5P
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=kw32Lrva9nBneKzdj8jG47cZNaTp5gkvolAgAU3TnzM=; b=2G9DamnKfg0hCF3GtJMF7Gsrjx
-	3HJxI2nRGGjkqsS0v1UBtY2bhMs2T3UAlX4yrN/OGgbB11SEymOeE7OtT48GvvaNvskkSofWota+m
-	hYkQ79FktUG1/OXgTBW7SVKVlq/q9mp01HUMq14Xhl1MOrJun6QNwFiOWUqR3dYdIMQiTLIueTp/i
-	QXq6SqsSgfJhTKM9wvBnzVKH2lErwr1+vFqRI833Aw0rgdT1JacoVnR17cWI3aAYapkGorQLBnwF2
-	AkC6UIDKULx5CncALGNhVtq6L33PKsNuZ0F1ie1ksrlQ1lWf1p46gnckFfMSVspkNlEPAxuqVkFJS
-	rHnAkWWw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=JkRFy1i4vhiZVRvGjTT4Ni8Vn8D+hJ416NgGkfqa7jM=; b=l5+I/KXZ+wCgtP
+	Lm9QPT+FIbAISxZoMMFxp6/Z81DaK8Id6Kr6x4ZCpc5d5sT2LZ9CYidh/wA46t8x2d8kdhLgjNc4a
+	pO7e9tactqFpKzkgQodHDK9dbMt+0EnnNdZRv9jyK8FHlcg9iveUz+SCPpnH0KxvrFDNja9L/4LPA
+	Zqjrhu+0ji7I1rTGZ09aj8WtFrYq8XkXm4R/CpvO8VZZxeo1egTy2onolarEwmhaKSic+f7f6orXA
+	vtq4ZqYQtyLPWAnlQptzDRfEcRIY+ALv2AAXNpltmywLtSQuFqy1VqjmReSNDnqs3eDC9RFQWvR5Q
+	4k4RlaYD/dMxHG5Y95oA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwjd-00000003kX5-0fEn;
-	Mon, 30 Nov 2026 08:27:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXwSd-00000003hjr-3ouD;
+	Mon, 30 Nov 2026 08:10:07 +0000
+Received: from out-8.mta0.migadu.com ([2001:41d0:1004:224b::8] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwjc-00000003kWN-1dcp;
-	Mon, 30 Nov 2026 08:27:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D090F6125E;
-	Mon, 30 Nov 2026 08:27:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB881F0089C;
-	Mon, 30 Nov 2026 08:27:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027259;
-	bh=kw32Lrva9nBneKzdj8jG47cZNaTp5gkvolAgAU3TnzM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Nv6QzrwONyUDlSZ710zmOz/C8WJvlpwjua0tMdC3i/RiKl0/cA22TpYzoX7rDxblI
-	 AFeSf2kNlX4qyKb7P0UUAodaP+5GT3WYmZykZHDeFkt5aAUqgjy3cX1hBKvCyG+g0d
-	 C5lC8irLYX3pWyFPgm6iqGOMdEOyNd4vJhLMuFQzjoEZPbjbesqwk2spr2vuJXfbuE
-	 EU+ECNAKJbXFPZwKk+KYYSuX1i4HPZej/5EyMJ9fd8VpwCDelkPaHzKHe9xuBykhLf
-	 mTboNjF2qE1Y5B4Fj4lWoK8LRplCGUAmX6JJL9vPiCce0KjDhK4mdbcRV+VlrAcAkZ
-	 iUhC2hCi+uVYg==
-Date: Mon, 30 Nov 2026 09:27:37 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Faliang Wang <faliang.wang@airoha.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	id 1xXwSA-00000003hX7-1da7
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 08:09:41 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=XlDRvy74yFFv8Q4BX0SuLW6eLTmYQVV57LgbkdQv8oI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796026176; v=1; x=1796630976;
+ b=TC94hM5PfZsGbtdgoRvjmzMTFmBEggBJiEJqcGf5DxacjhlewSNud6A0i3k72VSPbwomIItR
+ wCR4yqAza1Nf91WJDckuRkmugM4HNJXqkLb999J2zHXyYv+Hy144zPM6uD1dAMfKi5dBNJv2pUR
+ XB8Ea+W/C3ATCSSj7s3PVvoY=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id d8211244d12b7419;
+	Mon, 30 Nov 2026 08:09:36 +0000
+X-Mizu-Trace-ID: d8211244d12b7419
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Radu Rendec <radu@rendec.net>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Fuad Tabba <tabba@google.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net 1/2] net: airoha: fix NPU mailbox notification
- ordering
-Message-ID: <aw0zeAQz3H1rv0eH@lore-desk>
-References: <20261130034106.869059-1-faliang.wang@airoha.com>
- <20261130034106.869059-2-faliang.wang@airoha.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 5/5] irqchip/gic-v3-its: Free the page when gen_pool_add() fails
+Date: Mon, 30 Nov 2026 08:08:56 +0000
+Message-ID: <20261130080856.636755-6-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130080856.636755-1-fuad.tabba@linux.dev>
+References: <20261130080856.636755-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="plXdNZP7I9uPutUc"
-Content-Disposition: inline
-In-Reply-To: <20261130034106.869059-2-faliang.wang@airoha.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_000939_921832_48D32463 
+X-CRM114-Status: GOOD (  11.62  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,72 +77,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---plXdNZP7I9uPutUc
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+When the ITT pool has no room, itt_alloc_pool() grows it by a page and
+retries. gen_pool_add() fails when it cannot allocate its chunk
+descriptor, but its return is ignored, so the page is leaked and the
+retry allocates another page to leak, until an add succeeds or a page
+allocation fails.
 
-> During automated reboot testing, NPU mailbox communication can fail
-> intermittently and prevent Wi-Fi from coming up.
->=20
-> The message counter in CTRL(2) notifies the NPU that a new message is
-> ready. Write the function information to CTRL(3) before updating that
-> counter, so the NPU receives the function information before the
-> notification.
->=20
-> Fixes: REAL_LINUX_SHA ("EXACT_ORIGINAL_COMMIT_SUBJECT")
+Free the page and fail the allocation instead.
 
-This does not seem a valid Fixes tag.
+Fixes: b08e2f42e86b5 ("irqchip/gic-v3-its: Share ITS tables with a non-trusted hypervisor")
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Reviewed-by: Zenghui Yu <yuzenghui@huawei.com>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
+ drivers/irqchip/irq-gic-v3-its.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Regards,
-Lorenzo
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 6eb2dbec5f0ed..cb352ce69147d 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -279,7 +279,10 @@ static void *itt_alloc_pool(int node, int size)
+ 		if (!page)
+ 			break;
+ 
+-		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node);
++		if (gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node)) {
++			its_free_pages(page_address(page), 0);
++			break;
++		}
+ 	} while (!addr);
+ 
+ 	return (void *)addr;
+-- 
+2.47.3
 
-> Signed-off-by: Faliang Wang <faliang.wang@airoha.com>
-> ---
->  drivers/net/ethernet/airoha/airoha_npu.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ether=
-net/airoha/airoha_npu.c
-> index edec6b111895..7f7cdc2553ad 100644
-> --- a/drivers/net/ethernet/airoha/airoha_npu.c
-> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-> @@ -178,10 +178,10 @@ static int airoha_npu_send_msg(struct airoha_npu *n=
-pu, int func_id,
-> =20
->  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
->  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
-> -	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
-> -	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
->  	val =3D FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
->  	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(3) + offset, val);
-> +	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
-> +	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
-> =20
->  	ret =3D regmap_read_poll_timeout_atomic(npu->regmap,
->  					      REG_CR_MBQ0_CTRL(3) + offset,
-> --=20
-> 2.43.0
->=20
-
---plXdNZP7I9uPutUc
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaw0zeAAKCRA6cBh0uS2t
-rI31AP0QQbN0lPQqGx1dGrPTehxKOIgc5It35Ido0e5La21lVgD/VzccqeH2sMvT
-06A9kikWDn8XoRwdkjv6X1Oh/e2g8wg=
-=ceez
------END PGP SIGNATURE-----
-
---plXdNZP7I9uPutUc--
 
