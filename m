@@ -2,141 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674B2606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3916606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:26:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1+omMDk0;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=kYDr6lYt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CQABZWkO;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gLDIuLid
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=; b=1+omMDk0d29zVtEzjW/1yWqHVz
-	o1mMJDtHHmhHNkopGrPtm5hRscTqfBPpiOz+S8dJUsdJXccIzMcYiFMUrW5RQIfBd8vqOtlYQX0Pq
-	EgeqrbSZj2b5M6upOJ85ST4a5JneOy3Jqbk8X+XLJFOHMaNPO1ah/xoIwZPdv/4M2BVnPq9tEFAmE
-	hhl3pAO3bF813TlqA5tqsxSXY0o24DcJnhtyKc+1wsS7gWDCdJ9JyWlURbPecZ39P97h2W4AOQ+rk
-	piF5sDiCDZNDYj+n8sbkfQo3MD3JwMnZbLFWizin7Nvcs0VALaVa3KI2+9dwaG4/nGxql2OtQOEI4
-	bvZ7wysA==;
+	bh=aSH1doEDgwOIlN5DPT1131M3j58wldENs/AqLN4P0EU=; b=CQABZWkO53/AK0E7dXi7x/oktN
+	tePj22TiR/F7E+qAxv2EB2pHKoBEoEqZiTukXuYjTliU2yG05aSZlFBvL6LlXSRfY2c+g3QlyRor4
+	bOWEyIjwKy38BBU5/dA4PRcGw/SYST9WPTFaPzL/i9oTg0TYcNyorKs04mV0OF2zUOmFUoFSPFByD
+	XCur1AkcwUmfGDo0STngGg7ZcIvYTYj/braW+a+PqbojOpCWDcyW9z2ud4PPpbM5FYVqvcygotyi7
+	NMXaarOKedgf18UFKN/GvO9o8meXaO+nVq6nMRCfEwRHfb3ky6MTqlunoMMBpn8V/gBh3nG9JuW+9
+	h8QayIwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2IU-00000004ryX-0UJj;
-	Mon, 30 Nov 2026 14:24:02 +0000
-Received: from mail-westusazolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d000::] helo=BYAPR05CU005.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2IR-00000004rxd-36vD;
-	Mon, 30 Nov 2026 14:24:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=D5S8W8E+IWhp3GjQVGcVceHDfE629M1uGiR9yIQc1Wy77p7TCNWDalup35tAL3rJGICIiuqGP6p/nZndMo0kZSwLJew+7sXo9h4evNnCw/chvV6qWrJCGS6Ju3QkQo2eaGLaNeIc3tj3uqKOb8V+afPECzhj5PjUFHABBA0vdk/EF0xlujcKzeKwitYv7sncKQ1tcXS4g8qf5pUnnHbQabBSkGr32aYQwbcc8jRag1VbMPUSFlJU7jbWWz7MTGxUgvIVMch9eeF+uAJ3BS9Cwzd3KJw88z1NSYT+TPIu7KU8omYGbyKLpFb2Gkd+sQx2jOtDPVvz2Q8GrtqsWFefSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
- b=XUkxDU1ML9PrPT93J1/mKslp8H6nNs11M9zXraWHgxcWLaVCMT4gc1X3ixTdWaIE6k4Z22YKN5VzCIgyCuW7Qxw7HhYjOKUMy+cd7FpZfaQ1jVGbrag86GVNE+Hz3oyD14Fa8bqzoklxhGkXcs8gFOd9xx8pqoOkcLZ3UukMzbSNdtGRJlxRLiy7m1MCqHDlCgzW8RY9QHHKpNAvgnZHQBUmFv1O5lbRRyimiwIbK5rfnWoSL4GLgK091Qd9X7vJRVF2fE9bjEo1K9S7FTmjCBTzy120qNBsmsGYE8HV2aykE30IzirP/Kf79W85dSONYIFe69KyE6Da3MWNHdDMUg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/BY/4+FrF/yTouh7RTuQJ5LKpitRBVTxdszTzVreRnU=;
- b=kYDr6lYteBDb8fxo3MJg/JRspkmtwBVFL2C/wDu9sO2fAyf5IfGPYHXqKHnj0Yx+ytsVGGpX0R+rYvVJ6Ik0cP5TosqCD4LttmV2guHp/6Sfqru0IfE+YzNDR9egNQq+NyMNLFB54MSUjyP2sgzABlAi94eRh3Fv96z+r/nWdDJktfN5YKbmrXzz8AiIW2HfwtWT6XfXIazHevXon56tgvYLGUMXhVplMbXw7Ubntp6/8+byoHkuNKBO1KA23iEhCcI51G/utUYuhPu3DrU4N4an0dInQiu+HgdZuq6dB5+BZLs+7yacUE/xprEVL5Q78KjlT7fijnEP0LocYTOoeg==
-Received: from PH0PR19MB997338.namprd19.prod.outlook.com
- (2603:10b6:510:3b1::18) by PH9PR19MB682776.namprd19.prod.outlook.com
- (2603:10b6:510:3f2::23) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 14:23:51 +0000
-Received: from PH0PR19MB997338.namprd19.prod.outlook.com
- ([fe80::fd22:ee23:3e25:3172]) by PH0PR19MB997338.namprd19.prod.outlook.com
- ([fe80::fd22:ee23:3e25:3172%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 14:23:51 +0000
-Date: Mon, 30 Nov 2026 08:23:47 -0600
-From: Chris Morgan <macromorgan@hotmail.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>, Cunhao Lu <1579567540@qq.com>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kernel@collabora.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2 03/11] arm64: dts: rockchip: Fix USBDP ports for
- Indiedroid Nova
-Message-ID: <PH0PR19MB997338E3FCA12A3FA7A6065DABA54E2@PH0PR19MB997338.namprd19.prod.outlook.com>
-References: <20261127-rockchip-usb-c-dp-altmode-v2-0-77ee78869307@collabora.com>
- <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-rockchip-usb-c-dp-altmode-v2-3-77ee78869307@collabora.com>
-X-ClientProxiedBy: SA1P222CA0055.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:806:2c1::7) To PH0PR19MB997338.namprd19.prod.outlook.com
- (2603:10b6:510:3b1::18)
-X-Microsoft-Original-Message-ID: <aw2G8-ql-FefUnxK@wintermute.localhost.fail>
+	id 1xY2KJ-00000004sJv-26Le;
+	Mon, 30 Nov 2026 14:25:55 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY2KE-00000004sIx-3H2u
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 14:25:54 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6450A1655;
+	Mon, 30 Nov 2026 06:25:46 -0800 (PST)
+Received: from e122027.arm.com (unknown [10.57.63.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 532193F7D8;
+	Mon, 30 Nov 2026 06:25:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796048749; bh=xL3WWgSH8xMsLvAJgiHcpkPHTYzKj9tsyAD6TqaMxzA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=gLDIuLidG7+SuEC05BgLp4z4a+/bervtG7LrzVveCMGn3ppgcyCaZh0LPNdI5G7yK
+	 RQ3UdWk/cVOumWAhtnu0o8wrkM8j0McOj91h+0fCWCTPR8Ulp2kSyXYhNW3FvzBoHY
+	 cQz5LWsaNM7xKj9ZU6hu2eXD9qVJ4XDMSnVqD/KU=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>
+Subject: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
+Date: Mon, 30 Nov 2026 14:25:21 +0000
+Message-ID: <20261130142534.219108-1-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR19MB997338:EE_|PH9PR19MB682776:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
-X-Microsoft-Antispam: BCL:0;ARA:14566002|8060799015|19110799012|25010399006|4140399003|25031999004|5072599009|23021999003|6090799003|41001999006|55001999006|24021099003|15080799012|37011999003|53005399003|40105399003|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?mfboBfOtchbuFlzNueeKd0pxYKaY2TtYb7rYGyGwMgb7fzGGPXwwq4rIUOg7?=
- =?us-ascii?Q?hBhxWQW+/FeJ8EQQhKHslzN2QriNoenfVg9oqcMqOCa8TcRshLCyq6Xs3epN?=
- =?us-ascii?Q?RPjxVdpJeiyaGhUrl2S6thncTquiS6Ye6EAcBjjzpIY7n/8O2e+mvD/7S/oV?=
- =?us-ascii?Q?CVoLZbSG5WNvaDJGaL8e+Dj6nth1dMakSAS8HojXEogOhZbG9mfX/ciFXzmE?=
- =?us-ascii?Q?h5dNGYH2WwQwdEJnMxF8gmG5jV92s2g37un7DcKMND1UY1IzPAbinT0kC4ax?=
- =?us-ascii?Q?9LnuportFNaqycWf0r42Zj6Xno1zt3t+38SP17xaxp2mrPfLte2ogiZggiha?=
- =?us-ascii?Q?+Pi62+8ILzsATkBdX4jUlnEBmEBJTX9JcwiCW50oF7e815VQ67QYQ7DKRsNb?=
- =?us-ascii?Q?7Nb3bgXVex7xK8dUXUj24AfZRuPluZg4PURST5lGGG9mVfLVu7lbktofYutF?=
- =?us-ascii?Q?Ap0yEPJTZtoGyc2uttpBZ7AX0yn++zLXRWSMiaS6n+AdNZBIcK2Wuhdc5PZN?=
- =?us-ascii?Q?zN1/jvzJK94w3ZSpmtLyOdBXeo/et6RrM4orG1vnC4eZeFEfjdU0xD2QAfOv?=
- =?us-ascii?Q?n9S8BR3WxAgH4ciP1N6/Rwi3cBzUtTXxry7FLcETS4Etr5NJHS1vSl1w7C5G?=
- =?us-ascii?Q?XwxQ5v88EfaEC8xjMCdr5lGBqwJao3yu47MaMvIaByDxi1FJbbHr8JYyUOEV?=
- =?us-ascii?Q?WCUS2zFy61IasDKWAalfS9JNcJC1GEvNySD3QEZDSdI4bg7QDQaXlJS+X8Dj?=
- =?us-ascii?Q?5N8F3PaxAZQym5ZeCLf2Txplf8Frlwa+L7A01xVsowipEJ47GubUcjxVzWcC?=
- =?us-ascii?Q?nt7VfsB38nMKy+BOioHX1K2ZKxY2rBTtQaw2y/r9qW2UN1MZfKo9P5vy/ic8?=
- =?us-ascii?Q?VL1AxI56WwEFtmdUTmQCa8ETQhhmDS8MwvjMLjyiBs45r73ukxvnLEZnpA/s?=
- =?us-ascii?Q?U0Bu86LmNdXoacffkCQ7KFFSrdCx5LUaWKwnFTjLLHM6wtwWhKzaIQaur0U1?=
- =?us-ascii?Q?Rbb/c/JDqeAuDui6icqgKUFv5mi9H3jkkYRXQMHzut9NfxvZ92sOqjU+fsf3?=
- =?us-ascii?Q?F4zDVXX51Jt9r4rRCRnu/EmmhxiC3Q=3D=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Hzb1Qow3QTITyVwWW33bKGBwJ2OYYl409JbpQW2tkz1tI4q2S541RutMVYMX?=
- =?us-ascii?Q?cYphk5AKd6nsptwgVlFlXziGQebZ6P83l7NNyxyXxrdDAEd3c3Cya6J3q4vf?=
- =?us-ascii?Q?OSP9c8NSVAiqrw9BjmFG0tPUIme7WLILGwa09ea3w/sjkXe+H8TTNFRZcKIm?=
- =?us-ascii?Q?urEY5h2HbGpvjOV2m9jtSCwzjsXrgryFnd7M2efQxMdVi5z4LaNAGP/7gqmi?=
- =?us-ascii?Q?kdADQ847yI3J+TlJLj29zN8nIh0O3Vlaxr+P8+BBNqJFuDUSQNiHa29idyld?=
- =?us-ascii?Q?+uRpeDXo+6WlYoxh09yg54Bg/C2YJBu8/dbbKBvI/WJMlnnpnWlk7zjzUEcF?=
- =?us-ascii?Q?hLsas9nJgef8LW0oSM2PLH+bnuPY72R+sngsmj9V7QiI1xxDZx2hSIM7rQdi?=
- =?us-ascii?Q?ha7z+EOM6sG2hP6AJp/uaUZjnMmqTBwKx+ovdWWtHL2/J52uvV7fQ1b+Mp4/?=
- =?us-ascii?Q?v+1AifjOvGlQ5f+0X0HHfIJrz09sAi+JX3bW5PBYu71PKSR7+FCeXYFe4N1C?=
- =?us-ascii?Q?QDSPQfmqzxj7GU93WRZl3hXNuzSmF7sIGGMhwsIWiFvP9kiwVC/n9QK6Brdl?=
- =?us-ascii?Q?WoufbJ7upwi8EbvvNuTrilM1UAZnWY7hoQH+8ie/eAtUt6ghQPiqZYYc1Fs/?=
- =?us-ascii?Q?SakB84FNZLhuRatxlmngHBybDLuVwL0FwJf9NptHtyTVIhbJRzTw9wYrUhjI?=
- =?us-ascii?Q?NaVFC4aBj5o+W/puzJU6cKVnofile4XQVAFISO+9BVsXKwtUvi452OngLFK6?=
- =?us-ascii?Q?oeqVRKlQ+8uwgCCxwp4lnk/rk/GxbNgj80xzctWeJPJ1Gb+NTTBjkTppo6LI?=
- =?us-ascii?Q?dBBsd+M5TCC0uPkiwdULz3M2hfvneQXlaTfBIF4k8n6FOAqGwZqa2JTZc2Y9?=
- =?us-ascii?Q?3gPK6fkNHFC+7k/vGLb/XY6iRshwKVI5W8wD+is5nPRUOhl4l5xvfpDlL3Yc?=
- =?us-ascii?Q?k++sgNnClbZ1PGhJ5VuHAMtsWZ/jYbtczEmvkOXABRXfnEO/PdWfKFZM7HUi?=
- =?us-ascii?Q?DFJaEPYKlWo+EsdOA+T+c8jyxVbfYOPZETYs+kwW3qvKOF7v4fKtARqqiM4U?=
- =?us-ascii?Q?4aB6kDd+v3SMrzCSLhB/SFeMbLhdLzFycAEFuuwid/NoLcOdSj99xTwGy8zp?=
- =?us-ascii?Q?cTeAttaKfkuYnkbV2WtX7iWMpVAhYhH4bTITVp7KwVxwLuYDGGHUotbI+fUF?=
- =?us-ascii?Q?NJIRKcmD5NG+HkMkCE6WcRDF5Lrke3zGnSlmbylnlaejHMLEuj0F1/nfNnAa?=
- =?us-ascii?Q?/5UF85SBB3q3SsZEKLqx16sd3q+qDIjqGTRQwaysQagbEeTYhL3fRfXger3o?=
- =?us-ascii?Q?fCFF+q3ubLWqPFz0lFqzczqHgeAXZY8I9hFV1yR+M7dNIqc/Ye5G1BoKJBOM?=
- =?us-ascii?Q?/GszBrIUlt9OczbfcpIrLHJEprer?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e071df8-c79f-4e93-e2ae-08df4eed8e0d
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR19MB997338.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:23:51.2809
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR19MB682776
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_062359_787146_C0612F12 
-X-CRM114-Status: GOOD (  17.73  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_062551_278131_4EB2A2CB 
+X-CRM114-Status: GOOD (  17.25  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -147,91 +90,125 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 11:51:40AM +0100, Sebastian Reichel wrote:
-> Fix the USBDP PHY ports description for the Indiedroid Nova, so that it
-> follows the documented ABI. The current binding confuses endpoints with
-> ports and makes no sense at all.
-> 
-> While at it drop the rockchip,dp-lane-mux property, which makes no sense
-> for USB-C as the DP lanes are routed dynamically based on negotiation
-> via the USB-PD protocol.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 7230cdc1fc3c ("arm64: dts: rockchip: Enable USB-C DP Alt for Indiedroid Nova")
-> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-> ---
->  .../boot/dts/rockchip/rk3588s-indiedroid-nova.dts  | 31 +++++++++++++++-------
->  1 file changed, 21 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
-> index c775f82c0624..59b95461df57 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts
-> @@ -1059,31 +1059,42 @@ &usbdp_phy0 {
->  	mode-switch;
->  	sbu1-dc-gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
->  	sbu2-dc-gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
-> -	rockchip,dp-lane-mux = <2 3>;
->  	status = "okay";
->  
-> -	port {
-> +	ports {
->  		#address-cells = <1>;
->  		#size-cells = <0>;
->  
-> -		usbdp_phy0_ss_out: endpoint@0 {
-> +		port@0 {
->  			reg = <0>;
-> -			remote-endpoint = <&usbc0_ss>;
-> +
-> +			usbdp_phy0_ss_out: endpoint {
-> +				remote-endpoint = <&usbc0_ss>;
-> +			};
->  		};
->  
-> -		usbdp_phy0_ss_in: endpoint@1 {
-> +		port@1 {
->  			reg = <1>;
-> -			remote-endpoint = <&usb_host0_xhci_ss>;
-> +
-> +			usbdp_phy0_ss_in: endpoint {
-> +				remote-endpoint = <&usb_host0_xhci_ss>;
-> +			};
->  		};
->  
-> -		usbdp_phy0_dp_in: endpoint@2 {
-> +		port@2 {
->  			reg = <2>;
-> -			remote-endpoint = <&dp0_out_con>;
-> +
-> +			usbdp_phy0_dp_in: endpoint {
-> +				remote-endpoint = <&dp0_out_con>;
-> +			};
->  		};
->  
-> -		usbdp_phy0_dp_out: endpoint@3 {
-> +		port@3 {
->  			reg = <3>;
-> -			remote-endpoint = <&usbc0_sbu>;
-> +
-> +			usbdp_phy0_dp_out: endpoint {
-> +				remote-endpoint = <&usbc0_sbu>;
-> +			};
->  		};
->  	};
->  };
-> 
-> -- 
-> 2.53.0
-> 
+This series adds the memory management plumbing for CCA, building on the
+basic RMM support [1]. Thanks to everyone who reviewed and tested the
+earlier versions.
 
-Tested-by: Chris Morgan <macromorgan@hotmail.com>
+The patches introduce internal Realm VM state, prepare Realm stage-2
+setup and teardown, and provide RTT mapping and invalidation helpers.
+Realm memslots are restricted to the lower half of the IPA space because
+the protected and shared halves alias each other. The final patch
+connects the helpers to KVM's stage-2 MMU operations.
+
+This is the memory management portion of the larger Realm host series.
+Realm descriptor creation, REC entry and exit, activation, and the new
+uAPI follow in the integration stack. This series alone does not enable
+Realm creation.
+
+The integration branch [2] includes Realm creation, REC entry and exit,
+and the remaining host support on top of this series. The MM branch [3]
+contains just this series.
+
+Changes since v4:
+- Permit private-only guest_memfd backing by dropping the arm64 memslot
+  check that previously required mmap-capable guest_memfd.
+- Restrict Realm memslots to the protected IPA half and advertise Realm
+  private-memory support in separate patches. Remove the early
+  post-creation Realm memslot change restriction; faults validate the
+  guest_memfd state when mappings are made.
+- Unmap only private mappings during Realm teardown. Drop RTT folding
+  during unmap; shared invalidation uses atomic splits and unmaps the
+  enclosing block if a split cannot be allocated.
+- Preserve completed RMI mappings on partial failure or interruption,
+  and account for partially mapped writable backing memory.
+- Skip stage-2 debugfs dumps for Realms because the host cannot read
+  their RTTs.
+
+Changes since v3:
+- Keep pKVM-specific protected VM handling in the nVHE path and move
+  stage-2 destruction dispatch before basic Realm infrastructure.
+- Derive the Realm RTT start level from VTCR, matching KVM's minimum
+  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
+- Split Realm guest_memfd and userspace-backed faults into dedicated
+  paths, leaving the native fault handlers unchanged.
+- Unmap earlier shared mappings when a later RMI map call fails.
+- Clarify the early memslot validation rationale and the arm64-wide
+  effect of in-place guest_memfd conversion.
+
+Changes since v2:
+- Move RMM mode reservation and RMI availability and feature checks to
+  the integration stack.
+- Require mmap-capable guest_memfd backing for all arm64 VMs and route
+  all guest_memfd faults through gmem_abort().
+- Store the Realm Descriptor physical address from initial Realm setup,
+  and improve SRO cleanup and RTT teardown error handling.
+- Use a local MMU cache for RTT invalidation, handle failed splits, and
+  validate returned RTT levels.
+- Bound protected RMI mapping calls to the encoded range and tighten
+  RTT creation, retry, and error handling.
+- Split common stage-2 destruction dispatch into its own patch before
+  registering the Realm stage-2 MMU operations.
+
+Changes since v1:
+- Add a guest_memfd prerequisite patch that checks whether the backing
+  file supports mmap when preparing an arm64 memslot.
+- Combine the RMI availability and feature checks into one patch, and
+  move Realm vCPU feature restrictions to the integration stack.
+- Correct Realm IPA sizing and RTT teardown, including teardown before
+  activation, RTT accounting, and handling of missing or folded RTTs.
+- Rework RTT mapping to respect IPA and physical alignment, handle
+  partial RMI progress, and retry interrupted operations.
+- Preserve private mappings when a Realm guest_memfd memslot deletion is
+  rejected, and tighten Realm fault handling and stage-2 destruction.
+
+[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v5/integration
+[3] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v5/mm
+
+Steven Price (7):
+  KVM: arm64: guest_memfd: Drop mmap requirement for memslots
+  KVM: arm64: Dispatch stage-2 destruction by VM flavor
+  KVM: arm64: CCA: Add basic infrastructure for creating a realm
+  KVM: arm64: CCA: Destroy RTTs
+  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+  KVM: arm64: CCA: Advertise private memory support for Realms
+  KVM: arm64: CCA: Support runtime faulting of memory
+
+Suzuki K Poulose (4):
+  KVM: arm64: CCA: Introduce Realms
+  KVM: arm64: Pass range filter to stage2_unmap_range
+  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+  KVM: arm64: CCA: Add Realm stage-2 MMU operations
+
+ arch/arm64/include/asm/kvm_emulate.h |  29 +
+ arch/arm64/include/asm/kvm_host.h    |  27 +-
+ arch/arm64/include/asm/kvm_mmu.h     |   9 +-
+ arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
+ arch/arm64/kvm/Kconfig               |   1 +
+ arch/arm64/kvm/Makefile              |   2 +-
+ arch/arm64/kvm/arm.c                 |  13 +-
+ arch/arm64/kvm/mmu.c                 | 313 +++++++++--
+ arch/arm64/kvm/pkvm.c                |   2 +-
+ arch/arm64/kvm/psci.c                |   3 +-
+ arch/arm64/kvm/ptdump.c              |   4 +-
+ arch/arm64/kvm/rmi.c                 | 808 +++++++++++++++++++++++++++
+ drivers/firmware/arm_rmm/rmi.c       |  10 -
+ include/linux/arm-rmi-cmds.h         |   8 +
+ 14 files changed, 1273 insertions(+), 63 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+ create mode 100644 arch/arm64/kvm/rmi.c
+
+-- 
+2.43.0
+
 
