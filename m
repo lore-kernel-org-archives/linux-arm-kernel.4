@@ -2,74 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2600A606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:33:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A8B606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jniWj6B4;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=s0Mbg8WO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MBS3iD+a;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=scXP8BDP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=08yWwLtGo/doVXBOyJcr+delXW+Se4fpsIs2e/HCD1g=; b=jniWj6B4xqC09lBqFqlAx+vqFQ
-	XkoFdQRbMFA7hjqMADj9f6u72cktBKSh7iN9GJLO/jN2ok1wYO7OR1NejrN2pIZwnApw/XRJd5EJ1
-	K/2lttio/2MYpsTXz0F0pjep7EV06voybKtOruCWb2TIC1vxLGtPNdD71RATh167tYMyclLzT+sOX
-	6+kcFCU6Y76/tN/7mhlCdn1bnJrt5dfflpuaNvawRlKS4fTVxgEqqemyCrCvTviA1dK5kkMMbAVnX
-	quA1C8EGmsZhO/k/Zwc/L/PuOEpyojK/FJUcPT9RH4Y3Wo9SYK4gxCbdReDgs/A8X66EzekC4cMKH
-	616AZl/g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=s24QVB7qXncpXg+DDKWDbZ3KNq0jw7OEU2tcfRFtblQ=; b=MBS3iD+aS0LGiA
+	nW5Tc3vgY4SG8mKuRoVk2m71jOyro+3nMA0Jn9dEPfLmn8PPSvduvJaoLy/u4qozhe86/0ZmPj2j0
+	C1wzbdtzYawveUE0LJpWuMZMq3nEAX4nD0wuX7Rl+xO+a93G18n25XjOpzVaJntsMmDtFs5GGItFI
+	9TtQCSY5DaNDWB8lg0q2RxB6MqfTsOnmiFoHJbf9CJ+cGGv318JC0lUDNshpTPbvOIsnUWxsIsr9K
+	pj9RtihRYR0rj6zsWLsaXt1J2xuyWMOfw70PkgoqvkM2UtnVCQOtBp7OYFoBwPC/mmJgKd9nyqzzf
+	y3mJ08U7qPBZJhPUlTxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs1U-000000036IS-2DQs;
-	Mon, 30 Nov 2026 03:25:48 +0000
-Received: from [113.46.200.217] (helo=canpmsgout02.his.huawei.com)
+	id 1xXsAn-000000038HZ-3dEm;
+	Mon, 30 Nov 2026 03:35:25 +0000
+Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs0x-000000035vL-3wBy
+	id 1xXsAj-000000038GI-1bbV
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:25:19 +0000
+	Mon, 30 Nov 2026 03:35:23 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=08yWwLtGo/doVXBOyJcr+delXW+Se4fpsIs2e/HCD1g=;
-	b=s0Mbg8WOFWApn5C0xablrbqNKRpnz5NlTfM/DXlINqgYp63mtY+UgYHxg+31GI3xiIGAdJAHu
-	0HCWtCdYC3j4hyorpFNtsSh4I4IgQl1amfktrCRWjSolA2IjqW6eKIepXrTgp/R1rWdz2YLlDvK
-	bDTTiDBnaLo8qgGFyjrN4gc=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jd8W56GvJzcZxm;
-	Mon, 30 Nov 2026 11:23:45 +0800 (CST)
+	bh=s24QVB7qXncpXg+DDKWDbZ3KNq0jw7OEU2tcfRFtblQ=;
+	b=scXP8BDPqlu/SpLg2RNbJjpiWlfX9FnbS1f1veAHkc5jm5N5GArOX9oVGshDJWWhte/iUQTEb
+	Gd2RADqxpcmWOSWkC+c+SFyuOKxsM15hXBE405Pdi2ABhYLXMHDaf+1so9n4ec1dAd9VgGZQ6mg
+	6ZAdpp5BdTRUD83HxPrx4Ms=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jd8lw2crJzRhsR;
+	Mon, 30 Nov 2026 11:34:52 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 1A20B4056E;
-	Mon, 30 Nov 2026 11:25:00 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+	by mail.maildlp.com (Postfix) with ESMTPS id D1D7740561;
+	Mon, 30 Nov 2026 11:35:13 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 11:24:59 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>,
-	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <tan.shaopeng@fujitsu.com>, <quic_jiles@quicinc.com>,
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 00/12] fs/resctrl: Support mba_MBps on MPAM
-Date: Mon, 30 Nov 2026 11:24:35 +0800
-Message-ID: <20261130032447.3400694-1-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
+ 2026 11:35:12 +0800
+Message-ID: <a10363a6-a5a5-4ba6-b0f1-0ef641f83518@huawei.com>
+Date: Mon, 30 Nov 2026 11:35:12 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] arm64: entry: sdei: save and restore PMR for
+ pseudo-NMI
+To: Ada Couprie Diaz <ada.coupriediaz@arm.com>,
+	<linux-arm-kernel@lists.infradead.org>
+CC: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>, Vladimir Murzin
+	<vladimir.murzin@arm.com>, James Morse <james.morse@arm.com>, Usama Arif
+	<usama.arif@linux.dev>, Marc Zyngier <maz@kernel.org>, Kiryl Shutsemau
+	<kas@kernel.org>, Breno Leitao <leitao@debian.org>, Doug Anderson
+	<dianders@chromium.org>, Linus Walleij <linusw@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Thomas Huth <thuth@redhat.com>, Dawei Li
+	<dawei.li@linux.dev>, mrigendrachaubey <mrigendra.chaubey@gmail.com>,
+	<kernel-team@meta.com>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261123171557.140944-1-ada.coupriediaz@arm.com>
+ <20261123171557.140944-3-ada.coupriediaz@arm.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261123171557.140944-3-ada.coupriediaz@arm.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_192516_368100_C130ABC6 
-X-CRM114-Status: GOOD (  22.20  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261129_193522_227755_DA035EEC 
+X-CRM114-Status: GOOD (  23.14  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,190 +86,73 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Resctrl offers two ways to describe an MBA policy:
 
-- The percentage interface writes a fraction of the maximum bandwidth
-  into the hardware control register.
 
-- The MBA software controller (mounted with -o mba_MBps) takes an
-  absolute target in MiB/s and adjusts that percentage based on the
-  MBM counters sampled once per second.
+在 2026/11/24 1:15, Ada Couprie Diaz 写道:
+> When using pseudo-NMIs, the PMR affects if IRQs are disabled
+> and is not updated by the CPU on exception entry/exit. It must be saved
+> and restored to/from pt_regs, as the DAIF bits are, so that
+> `regs_irqs_disabled()` can reliably work with pseudo-NMIs.
+> 
+> We do so in the regular entry path, and set it to a known value
+> reflecting that DAIF is masking all interrupts.
+> Do the same for SDEI, as it can interrupt the kernel at any point
+> and does not mandate firmware to touch PMR, but does mandate masking DAIF.
+> 
+> This makes `regs_irqs_disabled()` reliable in the SDEI handler with
+> pseudo-NMIs enabled, which is critical as the return path to the kernel
+> depends on if the interrupted task had IRQs disabled or not.
+> This also avoids returning to the interrupted task with a different PMR
+> and a possible DAIF/PMR mismatch, as expected by the rest of the kernel.
+> 
+> Fixes: 133d05186325 ("arm64: Make PMR part of task context")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
+> ---
+>  arch/arm64/kernel/entry-common.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> 
+> diff --git a/arch/arm64/kernel/entry-common.c b/arch/arm64/kernel/entry-common.c
+> index cb122163a68d..91afd1a36ec6 100644
+> --- a/arch/arm64/kernel/entry-common.c
+> +++ b/arch/arm64/kernel/entry-common.c
+> @@ -1067,6 +1067,16 @@ __sdei_handler(struct pt_regs *regs, struct sdei_registered_event *arg)
+>  	else if (cpu_has_pan())
+>  		set_pstate_pan(0);
+>  
+> +	/*
+> +	 * Regular kernel entry saves and resets the PMR to align with DAIF,
+> +	 * but __sdei_asm_handler() does not ; do it now.
+> +	 */
+> +	if (system_uses_irq_prio_masking()) {
+> +		regs->pmr = read_sysreg_s(SYS_ICC_PMR_EL1);
+> +		write_sysreg_s(GIC_PRIO_IRQON | GIC_PRIO_PSR_I_SET,
+> +				SYS_ICC_PMR_EL1);
+> +	}
 
-A percentage alone is not enough for an absolute budget. The bandwidth
-it corresponds to depends on the memory frequency, the channel count,
-the number of threads generating traffic, the access pattern and the
-traffic of other groups, and neither MPAM nor x86 reports the maximum
-bandwidth in MiB/s. x86 has had the software controller since 2018;
-MPAM has never been able to use it. This series makes mba_MBps work on
-MPAM.
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 
-What this series does
-=====================
-
-MPAM refuses mba_MBps in two places:
-
-- Its MBM counters are assignable, and supports_mba_mbps() refuses the
-  option when they are.
-- Its maximum bandwidth control is a soft limit by default, which can't
-  hold a single requester down to the target.
-
-MPAM also makes three generic defects in the controller reachable:
-- With a 16-bit fraction min_bw rounds to 0%, so the estimate oscillates
-  and can divide by zero.
-- A failed counter read is turned into a huge bandwidth.
-- writing the control register sleeps while the worker holds the RCU
-  read lock.
-
-The patch organization is as follows:
-
-- Patch 1-4: Fix 3 bugs related to MPAM MBps.
-
-- Patch   5: Fix MPAM so that adopting a configuration feature with its
-             reset value is programmed into the  hardware.
-
-- Patch   6: Add resctrl_arch_rmid_valid(), so that an architecture can
-             refuse the RMIDs resctrl would otherwise allocate, without
-             changing the rmid_idx space.
-
-- Patch   7: Make the default counter assignment mode generally
-             available. (Ben)
-
-- Patch 8-9: Refuse mba_MBps where only the soft limit is implemented.
-             And uses that to set MBW_MAX.HARDLIM while the controller
-             is enabled.
-
-- Patch  10: Extract the counter assignment mode switch from the
-             mbm_assign_mode write path into a helper of its own.
-
-- Patch  11: Allow mba_MBps with assignable counters: mounting switches
-             to default mode, and restores the mode when the umount. The
-	     mode cannot be switched back while the controller is enabled.
-
-- Patch   12: Add KUnit tests for the cap and the hard-limit merge.
-
-On x86 the new hook is a no-op, and nothing else changes: the only
-systems with assignable counters refuse the controller, as their MBA
-is not linear.
-
-Testing
-=======
-
-With the MPAM MSC model in QEMU:
-
-- From a ~9600 MiB/s baseline, a 7000 MiB/s target converges to
-  ~6945 MiB/s, and a 9000 MiB/s target to 8630-8770 MiB/s.
-  mbm_assign_mode shows [default] while the controller is enabled.
-
-- Writing "default" to mbm_assign_mode on a plain mount caps the
-  groups: with 8 counters and 32 PARTIDs the numbers go from 32/32 to
-  8/8 CLOSIDs/RMIDs, and writing "mbm_event" restores 32/32. While the
-  software controller is enabled, writing "mbm_event" is refused, with
-  an explanation in last_cmd_status.
-
-- A modelled MSC that implements only the soft limit refuses the
-  mba_MBps mount, while a plain mount succeeds.
-
-- With 8 counters and 32 PARTIDs, an mba_MBps mount reports 8 CLOSIDs
-  and 8 RMIDs, 7 groups can be created, the 8th mkdir fails, and a
-  group with a 5000 MiB/s target is throttled.
-
-- With 8 counters and 32 PARTIDs, a plain mount, an mba_MBps mount
-  and a plain mount again report 32/32, 8/8 and 32/32 CLOSIDs/RMIDs.
-  During the mba_MBps mount, mbm_assign_on_mkdir, available_mbm_cntrs
-  and mbm_L3_assignments fail with -EINVAL and an explanation in
-  last_cmd_status.
-
-- With 4 PMGs and 64 counters, a plain mount reports 32 CLOSIDs and
-  128 RMIDs, an mba_MBps mount reports 32 and 64 and allows one
-  monitoring group per control group, and a plain mount after it
-  reports 32 and 128 again.
-
-- The MPAM KUnit tests pass (including the new ones).
-
-Kunpeng HIP12(32 CLOSIDs and 4 PMGs, 128 RMIDs):
-
-- Baseline with no limit is ~82 GB/s:
-  - A 49 GB/s target converges to ~40 GB/s.
-  - MBW_MAX is written with HARDLIM (bit 31) set throughout.
-
-- On a plain mount resctrl starts in mbm_event mode.
-
-- With the software controller enabled the mode is pinned:
-  - An mba_MBps mount shows `[default]`.
-  - Writing `mbm_event` is refused, `last_cmd_status` reads
-    `Unsupported assign mode`.
-  - Writing `default` succeeds as already the current mode.
-  - `event_filter` under `info/L3_MON/event_configs` returns -EINVAL
-    with an explanation in `last_cmd_status`.
-  - `num_rmids` reports 128 in both modes, which is 4 PMGs x 32 CLOSIDs
-    either way.
-
-Changes in v1:
-- Drup RFC tag as the discussion has been quite clear.
-- Make the default counter assignment mode generally available (Ben).
-- Refuse switching to "mbm_event" while software controller is enabled.
-- Switch the assignment mode from set_mba_sc() through the same path
-  as the mbm_assign_mode file, so that the policy lives in resctrl.
-- Treat adopting a config feature as a change.
-- Record only whether the hard limit is implemented.
-- Make resctrl_find_cleanest_closid() skip a CLOSID whose allowed RMIDs
-  are all in limbo, and take a CLOSID with no RMID in limbo without
-  scanning the free list.
-- Warn when there is only one bandwidth counter.
-- Document default mode and capped num_closids/rmids during mba_MBps mount.
-- Add KUnit tests.
-- Reorder the patches to make it more cleaer.
-- Rebase on v7.4-rc3.
-- Link to RFC v2: https://lore.kernel.org/all/20261112131255.4043381-1-ruanjinjie@huawei.com/
-
-Changes in RFC v2
-- Extract the step decision into a helper, with no behaviour change
-- Use bw_gran instead of min_bw in the estimate
-- Drop the warning when a monitor group gets no counter, as
-  the new cap makes it unreachable (Ben)
-- While the controller is enabled, cap the CLOSID/RMID space to the
-  number of bandwidth counters (Ben)
-- Link to RFC v1:
- - https://lore.kernel.org/all/20261109132621.3862497-1-ruanjinjie01@gmail.com/
- - https://lore.kernel.org/all/dc1398f4-b81c-4ad8-b706-df89a1622e6c@arm.com/
-
-Jinjie Ruan (12):
-  fs/resctrl: Do not update bandwidth from a failed counter read
-  fs/resctrl: Extract the software controller's step decision
-  fs/resctrl: Fix the step-up estimate of the MBA software controller
-  fs/resctrl: Take the CPU hotplug lock for software controller updates
-  arm_mpam: Treat adopting a config feature as a change
-  x86,fs/resctrl: Let the architecture refuse RMIDs
-  arm_mpam: resctrl: Support the default counter assignment mode
-  fs/resctrl: Reject mba_MBps when the maximum is only a soft limit
-  arm_mpam: Program the hard limit for the software controller
-  fs/resctrl: Extract the counter assignment mode switch
-  fs/resctrl: Allow mba_MBps with assignable MBM counters
-  arm_mpam: kunit: Test the capped groups and the hard limit
-
- Documentation/filesystems/resctrl.rst |  16 ++-
- arch/x86/include/asm/resctrl.h        |   6 +
- drivers/resctrl/mpam_devices.c        |  53 ++++++--
- drivers/resctrl/mpam_internal.h       |   4 +
- drivers/resctrl/mpam_resctrl.c        | 157 ++++++++++++++++++---
- drivers/resctrl/test_mpam_devices.c   |  45 ++++++
- drivers/resctrl/test_mpam_resctrl.c   |  54 ++++++++
- fs/resctrl/internal.h                 |   2 +
- fs/resctrl/monitor.c                  | 188 ++++++++++++++++++--------
- fs/resctrl/rdtgroup.c                 |  65 +++++++--
- include/linux/arm_mpam.h              |   2 +
- include/linux/resctrl.h               |   3 +
- 12 files changed, 490 insertions(+), 105 deletions(-)
-
--- 
-2.34.1
+> +
+>  	/*
+>  	 * Nothing saved the interrupted context's exception registers on the
+>  	 * way in, and it may be in the middle of exception entry or return
+> @@ -1110,6 +1120,9 @@ __sdei_handler(struct pt_regs *regs, struct sdei_registered_event *arg)
+>  	write_sysreg(far, far_el1);
+>  	write_sysreg(vbar, vbar_el1);
+>  
+> +	if (system_uses_irq_prio_masking())
+> +		write_sysreg_s(regs->pmr, SYS_ICC_PMR_EL1);
+> +
+>  	return ret;
+>  }
+>  #endif /* CONFIG_ARM_SDE_INTERFACE */
 
 
