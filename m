@@ -2,45 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3916606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB96606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CQABZWkO;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gLDIuLid
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g4b0GvmA;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vk5K41na
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=aSH1doEDgwOIlN5DPT1131M3j58wldENs/AqLN4P0EU=; b=CQABZWkO53/AK0E7dXi7x/oktN
-	tePj22TiR/F7E+qAxv2EB2pHKoBEoEqZiTukXuYjTliU2yG05aSZlFBvL6LlXSRfY2c+g3QlyRor4
-	bOWEyIjwKy38BBU5/dA4PRcGw/SYST9WPTFaPzL/i9oTg0TYcNyorKs04mV0OF2zUOmFUoFSPFByD
-	XCur1AkcwUmfGDo0STngGg7ZcIvYTYj/braW+a+PqbojOpCWDcyW9z2ud4PPpbM5FYVqvcygotyi7
-	NMXaarOKedgf18UFKN/GvO9o8meXaO+nVq6nMRCfEwRHfb3ky6MTqlunoMMBpn8V/gBh3nG9JuW+9
-	h8QayIwQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=itEt2+enuA61rTVezm8Ipt7FQlKdHA7QzwuyAetvBWM=; b=g4b0GvmAtWr49o
+	MShNLc0NYFe4NTUPVlMONXHkT2JbGYsPqzXGP5r46uy+I7VRD/X5pB7t7ucj8U9iFWH7SB4BUkgWh
+	wCHYmfDmecEKPhqsjp1bAv/fV7mpKNkMYw7WZWFQxo+wQUFK1gmj9S5zx3tWPxVmGO/pK2xqK0eQi
+	5RmXyGWnh/GPATxha58sFzFJ2FdOgKI8suwnOovuCmXAmLUdCsnRGEAypM/MlnK+lcN8/sZqm80i1
+	EGV327ybtV8fr6ZzeSKj8t8Q5VPnFMcFG5Wtwc9SKmlt78jjBqWXp2jGtcmsXl19OwlQV0rdshikW
+	3qa9JiVVgFkjNByhS0Aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2KJ-00000004sJv-26Le;
-	Mon, 30 Nov 2026 14:25:55 +0000
+	id 1xY2KT-00000004sP8-08EM;
+	Mon, 30 Nov 2026 14:26:05 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2KE-00000004sIx-3H2u
+	id 1xY2KJ-00000004sK7-45N9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:25:54 +0000
+	Mon, 30 Nov 2026 14:25:58 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6450A1655;
-	Mon, 30 Nov 2026 06:25:46 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7EB451650;
+	Mon, 30 Nov 2026 06:25:52 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 532193F7D8;
-	Mon, 30 Nov 2026 06:25:43 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A57503F7D8;
+	Mon, 30 Nov 2026 06:25:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796048749; bh=xL3WWgSH8xMsLvAJgiHcpkPHTYzKj9tsyAD6TqaMxzA=;
-	h=From:To:Cc:Subject:Date:From;
-	b=gLDIuLidG7+SuEC05BgLp4z4a+/bervtG7LrzVveCMGn3ppgcyCaZh0LPNdI5G7yK
-	 RQ3UdWk/cVOumWAhtnu0o8wrkM8j0McOj91h+0fCWCTPR8Ulp2kSyXYhNW3FvzBoHY
-	 cQz5LWsaNM7xKj9ZU6hu2eXD9qVJ4XDMSnVqD/KU=
+	t=1796048755; bh=brK+22tLl+zKGJrFnL0cZr7+Ckej2cRNJgK7CFTtQT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=vk5K41naHNNCvHZin7xHTqt7WZKn74Na67JAIpzjB5wG7AiPId5Cpz1HT6p0gubTl
+	 7FzXhLoBrmXABhdMre7vfxeU3W81ZExPo2qnBPZdOnQuCA2+5B0PMozp6wNujk+m1e
+	 esoVLoL6fA7I5YM3Ddz6n9RG+Kf9WGg4o7VSj/Fc=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
@@ -68,17 +67,20 @@ Cc: Steven Price <steven.price@arm.com>,
 	Vishal Annapurve <vannapurve@google.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
-Date: Mon, 30 Nov 2026 14:25:21 +0000
-Message-ID: <20261130142534.219108-1-steven.price@arm.com>
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	Ackerley Tng <ackerleytng@google.com>
+Subject: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement for memslots
+Date: Mon, 30 Nov 2026 14:25:22 +0000
+Message-ID: <20261130142534.219108-2-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130142534.219108-1-steven.price@arm.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_062551_278131_4EB2A2CB 
-X-CRM114-Status: GOOD (  17.25  )
+X-CRM114-CacheID: sfid-20261130_062556_058653_3A28AC86 
+X-CRM114-Status: GOOD (  10.20  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,124 +92,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the memory management plumbing for CCA, building on the
-basic RMM support [1]. Thanks to everyone who reviewed and tested the
-earlier versions.
+Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
+them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
+set for mmap-capable guest_memfd files, reflecting the original arm64
+requirement for userspace-mappable backing.
 
-The patches introduce internal Realm VM state, prepare Realm stage-2
-setup and teardown, and provide RTT mapping and invalidation helpers.
-Realm memslots are restricted to the lower half of the IPA space because
-the protected and shared halves alias each other. The final patch
-connects the helpers to KVM's stage-2 MMU operations.
+Realm VMs also need to bind private-only guest_memfd files, which do
+not support mmap. Their fault path obtains PFNs directly from
+guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
+Remove the memslot restriction so these files can be used by Realms.
+Userspace remains responsible for supplying backing for shared IPAs.
 
-This is the memory management portion of the larger Realm host series.
-Realm descriptor creation, REC entry and exit, activation, and the new
-uAPI follow in the integration stack. This series alone does not enable
-Realm creation.
+Suggested-by: Ackerley Tng <ackerleytng@google.com>
+Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
+Signed-off-by: Steven Price <steven.price@arm.com>
 
-The integration branch [2] includes Realm creation, REC entry and exit,
-and the remaining host support on top of this series. The MM branch [3]
-contains just this series.
-
+---
 Changes since v4:
-- Permit private-only guest_memfd backing by dropping the arm64 memslot
-  check that previously required mmap-capable guest_memfd.
-- Restrict Realm memslots to the protected IPA half and advertise Realm
-  private-memory support in separate patches. Remove the early
-  post-creation Realm memslot change restriction; faults validate the
-  guest_memfd state when mappings are made.
-- Unmap only private mappings during Realm teardown. Drop RTT folding
-  during unmap; shared invalidation uses atomic splits and unmaps the
-  enclosing block if a split cannot be allocated.
-- Preserve completed RMI mappings on partial failure or interruption,
-  and account for partially mapped writable backing memory.
-- Skip stage-2 debugfs dumps for Realms because the host cannot read
-  their RTTs.
+- Remove the arm64 memslot check that requires mmap-capable guest_memfd;
+  Realms can use private-only guest_memfd backing.
+---
+ arch/arm64/kvm/mmu.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Changes since v3:
-- Keep pKVM-specific protected VM handling in the nVHE path and move
-  stage-2 destruction dispatch before basic Realm infrastructure.
-- Derive the Realm RTT start level from VTCR, matching KVM's minimum
-  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
-- Split Realm guest_memfd and userspace-backed faults into dedicated
-  paths, leaving the native fault handlers unchanged.
-- Unmap earlier shared mappings when a later RMI map call fails.
-- Clarify the early memslot validation rationale and the arm64-wide
-  effect of in-place guest_memfd conversion.
-
-Changes since v2:
-- Move RMM mode reservation and RMI availability and feature checks to
-  the integration stack.
-- Require mmap-capable guest_memfd backing for all arm64 VMs and route
-  all guest_memfd faults through gmem_abort().
-- Store the Realm Descriptor physical address from initial Realm setup,
-  and improve SRO cleanup and RTT teardown error handling.
-- Use a local MMU cache for RTT invalidation, handle failed splits, and
-  validate returned RTT levels.
-- Bound protected RMI mapping calls to the encoded range and tighten
-  RTT creation, retry, and error handling.
-- Split common stage-2 destruction dispatch into its own patch before
-  registering the Realm stage-2 MMU operations.
-
-Changes since v1:
-- Add a guest_memfd prerequisite patch that checks whether the backing
-  file supports mmap when preparing an arm64 memslot.
-- Combine the RMI availability and feature checks into one patch, and
-  move Realm vCPU feature restrictions to the integration stack.
-- Correct Realm IPA sizing and RTT teardown, including teardown before
-  activation, RTT accounting, and handling of missing or folded RTTs.
-- Rework RTT mapping to respect IPA and physical alignment, handle
-  partial RMI progress, and retry interrupted operations.
-- Preserve private mappings when a Realm guest_memfd memslot deletion is
-  rejected, and tighten Realm fault handling and stage-2 destruction.
-
-[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
-[2] https://gitlab.arm.com/linux-arm/linux-cca
-    branch: cca-host-mm/v5/integration
-[3] https://gitlab.arm.com/linux-arm/linux-cca
-    branch: cca-host-mm/v5/mm
-
-Steven Price (7):
-  KVM: arm64: guest_memfd: Drop mmap requirement for memslots
-  KVM: arm64: Dispatch stage-2 destruction by VM flavor
-  KVM: arm64: CCA: Add basic infrastructure for creating a realm
-  KVM: arm64: CCA: Destroy RTTs
-  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
-  KVM: arm64: CCA: Advertise private memory support for Realms
-  KVM: arm64: CCA: Support runtime faulting of memory
-
-Suzuki K Poulose (4):
-  KVM: arm64: CCA: Introduce Realms
-  KVM: arm64: Pass range filter to stage2_unmap_range
-  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
-  KVM: arm64: CCA: Add Realm stage-2 MMU operations
-
- arch/arm64/include/asm/kvm_emulate.h |  29 +
- arch/arm64/include/asm/kvm_host.h    |  27 +-
- arch/arm64/include/asm/kvm_mmu.h     |   9 +-
- arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
- arch/arm64/kvm/Kconfig               |   1 +
- arch/arm64/kvm/Makefile              |   2 +-
- arch/arm64/kvm/arm.c                 |  13 +-
- arch/arm64/kvm/mmu.c                 | 313 +++++++++--
- arch/arm64/kvm/pkvm.c                |   2 +-
- arch/arm64/kvm/psci.c                |   3 +-
- arch/arm64/kvm/ptdump.c              |   4 +-
- arch/arm64/kvm/rmi.c                 | 808 +++++++++++++++++++++++++++
- drivers/firmware/arm_rmm/rmi.c       |  10 -
- include/linux/arm-rmi-cmds.h         |   8 +
- 14 files changed, 1273 insertions(+), 63 deletions(-)
- create mode 100644 arch/arm64/include/asm/kvm_rmi.h
- create mode 100644 arch/arm64/kvm/rmi.c
-
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 1db10d8d6db7..40e6159f4aed 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -2838,13 +2838,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ 	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
+ 		return -EFAULT;
+ 
+-	/*
+-	 * Only support guest_memfd backed memslots with mappable memory, since
+-	 * there aren't any CoCo VMs that support only private memory on arm64.
+-	 */
+-	if (kvm_slot_has_gmem(new) && !kvm_memslot_is_gmem_only(new))
+-		return -EINVAL;
+-
+ 	/* guest_memfd is incompatible with MTE. */
+ 	if (kvm_slot_has_gmem(new) && kvm_has_mte(kvm))
+ 		return -EINVAL;
 -- 
 2.43.0
 
