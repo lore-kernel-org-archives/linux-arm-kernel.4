@@ -2,82 +2,131 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B06606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:27:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CBA606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d2H6TEhv;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=m+S1XPSS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IfpMz3GD;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wSJwp4vp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=830wE5EZ6tlFaYaz5gwWoNm1csSD8Ac/+2pKQOIHuYs=; b=d2H6TEhvLS79QL
-	jdXGkYgf2crVhiT9CuJjZ2gtLVs0Ccc18GAsiYG3DW8lYGf4Oa5YqkY2CXn+sD2CBsDrs3XZ1Lv8j
-	axfUSqpEQfdSxCrtx03FIOS6Q4r/L6ZtO9nLJ770Q+q9yJtotZ9+5z1G/FgNxkNWd9tad/aagz2qH
-	egILkoP4vIIbGT6328geUkujc5dQHN5OsTVJtgmBJXEIVx8wBGnrx3WHP3WmCydB6Y1bfv+bjoYcx
-	woFNap45DyI3IYVc+wgGt4zTBh052cUwT6M6AbYGdf90aFeVUxChAdgTj4CsEfsmhqyakpmhIaS0E
-	1H7kJhc03hOXhEJ4rGdA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UUgmUCn5swDzfVAGoTIAWy919qH5ed8D11znJNnx8j8=; b=IfpMz3GD5Y2dvKJ7QXrmpSo5c9
+	aStoxbS7DC7rOVAQhw7o+W03gyv17siChQsA6GOam4KOHyivkrBmgz2k9gbz2GCZWUhJVWwXFR8d+
+	FqOTcU1Vf/JQLct1DGYfqINsYGwFNWBMsS1WoX7Frl29y6y4G2IlcqngxZFpYFARbkHnhvJVykdr+
+	N3nwjgJWgPe0B7vMnhOIMdtw3J6VIrSCPaWo/SSMFhayyvviNwzlk3l/CICNNzgnBJEQNE0nVWAgL
+	Ff4d1FrqDX8ydYrgCYFw2JzK6g8hZoIhUCCtiUNQFxBuxh1pc0VZ67gJoPru5UM/7vNk/3y9d/A9A
+	1okOxu+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3HF-000000052BO-40DI;
-	Mon, 30 Nov 2026 15:26:49 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3HC-000000052Au-2kZl
+	id 1xY3M8-000000052fv-2Rwt;
+	Mon, 30 Nov 2026 15:31:52 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY3M1-000000052eJ-1As9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:26:49 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5EAF9152B;
-	Mon, 30 Nov 2026 07:26:42 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7BE303F86F;
-	Mon, 30 Nov 2026 07:26:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796052405; bh=c+7YKOcm8Ccuoe0wkhSLtdM5mWLyQ+qf4YPbareK+/U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=m+S1XPSS5r1D1qQFViM70kQ+ZdWeoRZYGvXZGthURItGA3kNThwkE4dMD40C8HRrB
-	 HShbb8lG5aN44NAyFVBZB3WyamEYW1SZDWDZ9cVF5FEv9fegpGJU2a0DzS0btnKFhe
-	 eJNTM+W9H2Q2NTxWiZStzrkpD8nxxssiODR/Fl48=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	ljs@kernel.org,
-	maz@kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
-Date: Mon, 30 Nov 2026 15:26:32 +0000
-Message-ID: <aw2VqAAs4yhdeqY7@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130143039.867874-1-usama.arif@linux.dev>
-References: <20261130143039.867874-1-usama.arif@linux.dev>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	Mon, 30 Nov 2026 15:31:50 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DfR6POIeGPq2WeZPKP5inMylfApAjKDWcLlKYi5DfHLikMyQn5p9+RV+dHT8mgdh+3ih4YcbgkzwGj9sehicsqanlxzG3xMZHomzmTMxu2b9lYbRLzi3CexphGCDGWV2h97e9+/JnUU05/E2/jjkgZIfYxMlq5ncHtpkKAzBo/XdHfcEAOgoN/AY60WORFlU8exTbOtPAOsnt5qIw8xnSJNZa/Fyalsux97wmxzeSYGlQab7eNlcTk8fv3NToyWKjgfNhR8iV/5YPTRlrLVYHTWiM3keV3VMWI1L60AJBsLm348ZdEUNrHQIhRav54yFipi2JHgqOC2Ouy58Ps7Scw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=UUgmUCn5swDzfVAGoTIAWy919qH5ed8D11znJNnx8j8=;
+ b=rP/zeXyXueKv9DKLheeieaV8li1XTPt8yt1e7CDBWRL9KKJka+mr3liud0g1o4+BRnEx3cSaXGXuewgwba3vKydFxa6YpRUQYVazRhOkkcCb/hayM26bnJvLtNp+HqSJcKG5wqedLuBH/MuyHf3S5tZzl52DfBQy5QQAYJBNd+eELAtf+SMQKHn1GKMQT+bYSA0ZASKl+F5O6mX0Z13EZtvX5ppegIYPAXxSl7N+rkt4iMGinJSpuZlbkcbfW6PkGZYiC07iHz5g3gFQskZNa9AB0vZnSObjpjHROoCcCrRPg/e9Guu22ImZhBe2gmkmwfqM9fg1jxoImrGYXIu29A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=UUgmUCn5swDzfVAGoTIAWy919qH5ed8D11znJNnx8j8=;
+ b=wSJwp4vppSxhB8EWp7C577iX2z2BacRHWsfxh9n4fy7acVXCUFT3Jsbbg7VuYsaJl44hIWYw5CsTCEP9FDIgqykuVeqftjg3P7NAFkgZGMAlRRpp45H1WC9R9+Zg6hRsq+sXZm0vFq5KMkmGqkIPOtZEARVH56gRuUOVYffrK+bvIdIH7mDsA+/1jSRVrkcCeYFflWP76A3h4ZqqQgygwa4rvEi7f0gv+ZCqfFXwtnWVruyTSfsDQSlngxOuNaYL0U0Xfawf80wpFp8C+VdeRSdcG0nIwcW9053uklJ+pHA259XE6LMfAc8nNp/8S7o+CjQDKaQDy6kUqo0BNeGfVg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21) by GVXPR04MB12291.eurprd04.prod.outlook.com
+ (2603:10a6:150:31a::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 15:31:37 +0000
+Received: from AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06]) by AMBPR04MB12445.eurprd04.prod.outlook.com
+ ([fe80::ba23:1fa4:ce58:ff06%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:31:37 +0000
+Date: Mon, 30 Nov 2026 09:31:31 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: p.zabel@pengutronix.de, Frank.Li@nxp.com, s.hauer@pengutronix.de,
+	kernel@pengutronix.de, festevam@gmail.com,
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] reset: imx8mp-audiomix: select REGMAP_MMIO
+Message-ID: <aw2W0xoKmCyzOeRc@SMW015318>
+References: <20261130131906.82444-1-hppiscas@163.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130131906.82444-1-hppiscas@163.com>
+X-ClientProxiedBy: CPAP307CA0007.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::12) To AMBPR04MB12445.eurprd04.prod.outlook.com
+ (2603:10a6:20b:75e::21)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AMBPR04MB12445:EE_|GVXPR04MB12291:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7399d1ec-fabc-4709-d705-08df4ef7060a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|19092799006|366016|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: r7ASyxgnL2C+3bGMGaT9e+qKOTUNhaGoqTEwScTbd/6+Fz29kw021JdPeOENdl2E9GOR9uatKQYdU3jf4Znpo4g5lOnUosRucpCP87SyTl/CRnxlaFqW1W+8zR0gglDm6M6jL6kqDsQi2JMSs4dZaagM2kOmQh7W6qzBHe9T+PqCnXgb4Dp6tkqJgWovLpZ5OgnQEmFzPL8OTQbEl7bVrKiBAIOBRhnOpga4SZA8xQlbMDQ4sklk8h1naYJ9uLgJftaAQd09SQPVjWZiRND66WUIdnKB14d8YYVYoKIYaIEtbcUi6BWtZQQOtrKfCswtkJBNFGRsOs+jTIUcwQ8GH0v3Muk5L7sNj4HWd+I/yrcp0kpbLlgBziFBemiAZG4GSfCbX9Lg9Iyly75UfwlV1rySimMGb+9BRiWNnSmAIViKZ9YdMIlYC4Enhw2AK0LYqQ9/VEsltxDzCzvnj6JlpHXdiFPscCN69jilVYFNQkMwUTLJrG+wvWZb8qa05chOdS03oQHZdyLYookLdU1y1Cdc49JGHR3Mff7Qejzpi34iSwt8/nAjJ8vWSTLW9432odPVPNyQhABYvCdXgxKnW2AXQyT4oU9zk2H0QaALdBC8wXGIWHq6uSNp18QAgjQbzgGd4tUAokvXZtTa5Uw3YOcmoqXot+dF1hE5OHrjnUs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMBPR04MB12445.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?msuGFAq7We8zIC2x8nxGFSdyVEDaFTuKEjbs1Lea0R6OL5pboA+Q+UQU2psf?=
+ =?us-ascii?Q?L5n8HMFsebsaZRlvKsMuSPlyFKX4MVLO58Tkx8sFRbDh5HNxribKZw2hUOmo?=
+ =?us-ascii?Q?cwU6doyZLguUDt8JOXzyoapzGFxX2bjY5tQgAvrWqLZy4NNHpNvX1LmlrnOu?=
+ =?us-ascii?Q?z+hYlb9aSLu9llmyQXkVeieo/UjlmLmhb6MKgr/DofDYzRBWAfr7oxlQJwFs?=
+ =?us-ascii?Q?RAaY+51kcO11VM2Y+hClLzJ3BaAn+r8JXFFeg5e1BHXfSJsON/9VcgPn5fnQ?=
+ =?us-ascii?Q?GmPRoOXqqhY7V35DSiOG4USvQuc6ehBjot20akQzt6d6I2JGErXJ70TL3Ugi?=
+ =?us-ascii?Q?Rjao0GyBk+hOpmZHOCPN4PMZp1X1eIkxDA80YO74ax89xmifocPEmzqA6pvb?=
+ =?us-ascii?Q?jfwFgo8JqhDvLxZmNtZ/vZpKdUhncjRzsaGURKh/FzzQckZe1pUmsD56ImLo?=
+ =?us-ascii?Q?tycYZO4q1dd/76PR9bqZo+Rs9zpgIgnJePLKRA81L5zysZM11JnWAV/mx4/1?=
+ =?us-ascii?Q?koB16bMY8QpNAeXb6FyIQoFzfzOqrv1int5NMrNzOvrOTSidGJcsP5Iow/M2?=
+ =?us-ascii?Q?+0MFtPX8S6ik6lN0Hew00Q0nlby3wu+4vlwQ0veXfHk92Uv0cJPt8nl6CSnm?=
+ =?us-ascii?Q?m6ryeF+tptSkj5aO95KP3ovS42EB/BpOL8i33p7P3vG8SKN8XvmR8K3dGsZw?=
+ =?us-ascii?Q?YL2IbFXqvTA01AsXkdpCx6rCz5VV/1v+0x+YcwBoKUzhiLUoaZ5bzAxIIblp?=
+ =?us-ascii?Q?SNusWmJXFetfd1RE4muL1uVPmHYXwYBdsDQv7xU0TOpodbkx2FfzBblrpbno?=
+ =?us-ascii?Q?QuwdUGAM3cCbUnRyirHRWk3ylkLs/Un2bQHcBs9v8p6t0ApcffaryhCl4WkX?=
+ =?us-ascii?Q?8HN1prebla0139+r0jp/o/EID6RpsE8AG+bg7XziO8Y7VFpul77fg51X3KmM?=
+ =?us-ascii?Q?HqZHO9mNdaoWJcNmSSQqlZAmQYAJFbAyV0a5Lx5XGZZ1X9GFvnWEZNBwilBZ?=
+ =?us-ascii?Q?L1meehFbKv2glUYosnW21uPzlMMN4/5so5bGiBjXgQSN3FUdSXreg8ypyhgb?=
+ =?us-ascii?Q?FLZlqpe6B6aJ+EzMIRl8zcObkgXgaT+Jt0+vWVmExGtkY1BclgKrryw8DQGR?=
+ =?us-ascii?Q?2yjFot0T4nrodohHk2DrDNFvxeKoXpIWjVvNacJO6xmNxaUY/Ht+saIP5Ydq?=
+ =?us-ascii?Q?d6oecSxUtjUlEUM+/J42ktjfCUx95D6bl72/vbNkGi5qh1x1peL7FvrLD9lv?=
+ =?us-ascii?Q?8LFU2qeLBbsRSS0OS0lAHnloXJ8dScht62qT2VQbmwWyu/30VHk5y4X0RIru?=
+ =?us-ascii?Q?HFenZLSVfwUgrwA1ft8iXeWNqEuq1fcXBpcoWpp/hk91t/1xJKbZ17QCHxVG?=
+ =?us-ascii?Q?Imz0m7jWY+8AXzgn6RrCfklVWCa2Tra/n7hv6tIimOne7i4BZJcogrj1Bz6G?=
+ =?us-ascii?Q?h79QUM0ALM7NFn0KGt8h+l8hMzuAklLqa3TBlvmxPgWjv0aMdmDdsYVFLTih?=
+ =?us-ascii?Q?GD3tM9Qfd5WG/g+6KUlwVjScGfBKFl+5sx8cIPrQmJXjWDKHCrkWbQ0e+HmS?=
+ =?us-ascii?Q?EKWyo4aAkW9mjb4wuWRRDk12HIH/SfZTu1NphCL2SDtrRnuMbQnvVuMleUI2?=
+ =?us-ascii?Q?XnfjkVEujRCoN6rwheDPWUXVYmIV5s5wBEXE++zK5l4PQwvJt4S7AmFZ0Zd6?=
+ =?us-ascii?Q?srPa6p7BH0Q4BMh1SaiXw1euZ/LolGJOqOju+YzoRFQbgOqd7L/w4N275sq4?=
+ =?us-ascii?Q?yfrv3AeBQI8g7v2TPP3Qcc7YLZ2amL8uOGLGWOcpvy5No1c0xagx?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7399d1ec-fabc-4709-d705-08df4ef7060a
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB12445.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:31:37.7478
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TtwkXrh7FQyDFiNHP04Mx5EIwCHDGhh/2Yv2UuCgZrFD9SS0rfL2scQURhGhlmU0FsiZEsXUsgT8l5HQZPIHw998jeTYXoTwy2+OL1IlbL14IVlYhJgMIZ4m8WS3v7+T
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB12291
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_072646_926253_77A90462 
-X-CRM114-Status: GOOD (  36.32  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261130_073145_330084_0DC4C755 
+X-CRM114-Status: GOOD (  18.15  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,169 +137,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 06:30:39AM -0800, Usama Arif wrote:
-> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-> fault that may need new tables refills the vCPU's memcache to
-> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
-> one table per level below the preallocated root, which is
-> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
-> frees the memcache, so whatever a refill leaves unused stays allocated:
-> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
-> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
-> 25 MiB of stage-2 tables in use.
-> 
-> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
-> VM's stage-2s instead,
-
-Why 2? New heuristic to replace the current one? :P
-
-But really, do you have any performance numbers for 1, 2 and 4+ worst-case 
-block split maps? That would be good to have as a reason for picking a 
-multiplier.
-
-> so that each refill covers at least two
-> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
-> stage-2s, and a memcache's capacity can't change once used, so record
-> the largest value as each stage-2 is initialised. The VM's stage-2 is
-> set up at VM creation and the first shadow stage-2s by the first
-> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
-> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
-> the same capacity, so arm64 no longer uses the value of
-> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
-> 
-> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
-> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
-> host above and on a production host also running 101 VMs with 4 vCPUs
-> each, both with 64 KiB pages and 48-bit IPA VMs:
-> 
->                      memcaches                saved
->                      before      after
->   host above         986 MiB     81 MiB       905 MiB
->   production host    869 MiB     <= 101 MiB   >= 768 MiB
-> 
-> A memcache now refills at most once every two tables, as a capacity of
-> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
-> for the median vCPU, one VM at a time:	
-> 
->                                         40           4
->   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
->   1G block split, then refaulted        2.7-2.8 us   2.8 us
->   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
-> 
-
-Would be nice to have numbers for 16k and 64k as well, as longer tables 
-may just in case longer tables have different impact. If you run them, 
-please share the numbers for the whole operation, instead of a per-fault 
-version, as well as which code you used to test this, so people can 
-reproduce if they want. 
-
-> Suggested-by: Marc Zyngier <maz@kernel.org>
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+On Mon, Nov 30, 2026 at 09:19:06PM +0800, Pengpeng Hou wrote:
+> [You don't often get email from hppiscas@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> reset-imx8mp-audiomix.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but RESET_IMX8MP_AUDIOMIX does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
+>
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: 6d6818abec26 ("reset: imx8mp-audiomix: Switch to using regmap API")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 > ---
->  arch/arm64/include/asm/kvm_host.h |  2 ++
->  arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
->  2 files changed, 17 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 97332ffcb1300e..e96c6208686240 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
->  
->  struct kvm_arch {
->  	struct kvm_s2_mmu mmu;
-> +	/* Capacity of the vCPU stage-2 memcaches */
-> +	int mmu_page_cache_capacity;
 
-Why add a new struct member here, if you could instead use your 
-(MULTIPLIER * kvm_mmu_cache_min_pages(mmu) when you need it?
-
-You are already calculating kvm_mmu_cache_min_pages() anyway, so it's just 
-one extra operation, see below...
-
->  	const struct kvm_vm_s2_ops *vm_s2_ops;
->  
->  	enum kvm_arm_vm_flavor vm_flavor;
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 042dc53267cb36..cd0605cce45d2a 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
->   */
->  int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
->  {
-> -	int cpu, err;
-> +	int cpu, err, capacity;
->  	struct kvm_pgtable *pgt;
->  
->  	/* Initialize the VM ops for the VM instance for the first time */
-> @@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->  		goto out_free_pgtable;
->  
->  	mmu->pgt = pgt;
-> +
-> +	/*
-> +	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
-> +	 * resized once used, so make them cover two maps on the deepest one.
-> +	 */
-> +	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
-> +	if (capacity > kvm->arch.mmu_page_cache_capacity)
-> +		kvm->arch.mmu_page_cache_capacity = capacity;
-> +
-
-This would not be needed
-
->  	if (is_protected_kvm_enabled())
->  		return 0;
->  
-> @@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
->  	guest_ipa &= PAGE_MASK;
->  
->  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
-> -		ret = kvm_mmu_topup_memory_cache(&cache,
-> -						 kvm_mmu_cache_min_pages(mmu));
-> +		ret = __kvm_mmu_topup_memory_cache(&cache,
-> +						   kvm->arch.mmu_page_cache_capacity,
-> +						   kvm_mmu_cache_min_pages(mmu));
-
-This neither
-
->  		if (ret)
->  			break;
->  
-> @@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
->  
->  static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
->  {
-> +	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
-
-You could have, instead:
-
-  	int min_pages = kvm_mmu_cache_min_pages(mmu);
-+	int capacity = MULTIPLIER * min_pages;
-
-Which would even make it more clear to the reader that you are using a 
-multiple instead.
-
->  
->  	if (!is_protected_kvm_enabled())
-> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-> +		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
->  
->  	return topup_hyp_memcache(memcache, min_pages);
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
 
-It could even be an one-line change if you want :)
-
-Thanks!
-Leo
-
+> AI assistance: gpt 5 (patch preparation and review).
+>
+>  drivers/reset/Kconfig | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+> index eda9c69..1fe8bde 100644
+> --- a/drivers/reset/Kconfig
+> +++ b/drivers/reset/Kconfig
+> @@ -156,6 +156,7 @@ config RESET_IMX8MP_AUDIOMIX
+>         depends on ARCH_MXC || COMPILE_TEST
+>         select AUXILIARY_BUS
+>         default CLK_IMX8MP
+> +       select REGMAP_MMIO
+>         help
+>           This enables the reset controller driver for i.MX8MP AudioMix
+>
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+>
+>
 
