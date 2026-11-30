@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E043606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291BE606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xMmgsYpF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6SZcwno
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o5Fu+d16;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCshM2E8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,52 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0MSw+lqQ8SSU7CpGg1CIEnIty6vFWW3xHFB7uHkPUEs=; b=xMmgsYpFCWzeUotGjhxOeDJuF3
-	CQJZSM0uoGn1r01uZNxJOWSsyiIq3jnChd2eaZsWNs/vems6u65DDsq5zmLiBKeu8OJFoXK5lrkRz
-	Oxl9XCNan9Q6fncgLp8rWwkR1uzi0k+R+0hnKXwvXi98NMsMf6NWw9ilixTGteJQ8Cz93ICNGvDMD
-	G4BoJS27r3kuNBCVyliiNyLqUz8gvK3k73C5vQ3/MqNWBcER3l3dCPXmlF/ic4AlP9CM9hVQP56uF
-	dIPlf90KMjJNUobG80V7hhkbpKJOKLblBPSkCTkGuO25Hg6f88srPSYprvhLoqWBzRrVu1DWrMCX5
-	NnCjyadw==;
+	bh=mqPFleq+WkgcykBfCvIn1CHsSzzl3xeMt9RsBFEWtes=; b=o5Fu+d16FfpeSDWb+mE9TYxPtt
+	K4X3H04KwwuZzyLOQiOMu3wFco6OFBUKb06bF3G8FGP2gMxjXCbiEzJz74XG3qHkZ82ROzLk4/GH4
+	2pFqzlKZFcq+rPgFPa3gDwiSFSUPO6FIJaDLkysBbK1ps+y4+ee7aizhpjiesfe/CQJsRue5QxaPY
+	cKHPgOWk/4yutI3o1fGX93j0/SK5jiJDZ5jdrngiTrGTE8acunJRySXhxzoH2+hGsIvU0ynZ2i87D
+	nqEhdIWgl7sWZuLrdHMNPh4qpbsT0WmDsVdZ5IVVBVvuGjR/pPhX/90PLLECgSbPihLGxCa9FTl2v
+	FcyGsvSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqsV-00000002vNs-0kNg;
-	Mon, 30 Nov 2026 02:12:27 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXqsg-00000002vTe-3ToC;
+	Mon, 30 Nov 2026 02:12:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrx-00000002vAG-0CqI
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xXqrx-00000002vAZ-0i2h;
 	Mon, 30 Nov 2026 02:11:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3990961940;
+	by sea.source.kernel.org (Postfix) with ESMTP id E040841746;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E111F00899;
-	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CF41F00926;
+	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004711;
-	bh=0MSw+lqQ8SSU7CpGg1CIEnIty6vFWW3xHFB7uHkPUEs=;
+	s=k20260515; t=1796004712;
+	bh=mqPFleq+WkgcykBfCvIn1CHsSzzl3xeMt9RsBFEWtes=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e6SZcwnop1eVezzwMPAdLp1wPrA9ocYPRFREa/9np8/AaadM9sFzIIDB6MkXSP7Do
-	 eYUN1TcasPZjKhOOkrf/T8yu/QiCi+G+Ic7XjHgvFdmFE15GUNDAO6B9J0IoKvc9BB
-	 RdIDaHXiAETH5O80ZXKBVV0flt6UfRtOhPrziJRkqQu2le5z9MN2CejpdozpcKppLE
-	 fMmBYv5HmoVKQh4xxfqH5VvVeanYhn1Y9yNGoQIOXYY4BjA7DuWDSkiHXr5hMnBUv4
-	 kmgx7lymj/RRN9rITlmRqoGhkahJOq8I2SzoINUZCYBc4TiMnJG40cIdA8G5hn48m6
-	 qZ/W5gtvKaXlg==
-Date: Mon, 30 Nov 2026 03:11:48 +0100
+	b=dCshM2E8qlFLhu01X3LedsT6I3omrm4SG/ih16arSi2E6oDUJMjWnG3vw/f59bL3V
+	 y4lwYWt42WpLWBKxQrXVPbBr8vAWAXCP5vZyGJieSOAXK/rf/TWURJX6SkTJH7pJ5l
+	 vRKFidt8uMTm2vTzh7Qjjz0CIVF+ACup4ixW5FqFpivy1mVqjqM0lnm9ndJAzR3Onk
+	 juPmzK+aWcE/gzmmbGUGWeHNKdxs3FQ2wrR/dS2e+pmXjdjra8MozorwFm5D0j7Rcs
+	 SlhB+AaiFAr0lfcGBAQm64oXnoVbhQo/Hq0QpeUCUs7pdl7lkR+XK78lHbNl0igmEJ
+	 UsNziLITNz1wg==
+Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Alim Akhtar <alim.akhtar@samsung.com>
-Subject: Re: [PATCH] serial: samsung: Handle clock enable errors in noirq
- resume
-Message-ID: <20261130-dazzling-owl-of-chaos-2a5ca9@quoll>
-References: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
+Cc: linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Ulf Hansson <ulfh@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>
+Subject: Re: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable
+ errors
+Message-ID: <20261130-glorious-lemur-of-resistance-2eabd1@quoll>
+References: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
+In-Reply-To: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,37 +72,36 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> On Exynos5433 TM2 and TM2e, the audio UART gets its controller clock
-> from the audio CMU. If the CMU is runtime-suspended and runtime PM is
-> still disabled during noirq resume, preparing the clock can fail with
-> -EACCES. The S3C6400 resume callback ignores the error, attempts to
-> write the interrupt mask without acquiring the controller clock, and
-> releases an unacquired clock reference. The clock framework warns
-> when the enable or prepare count is zero.
+> The MT8196 variant can fail to prepare the EB clock if its provider is
+> removed after lookup and no managed device link serializes removal
+> with probe. mtk_mfg_mt8196_init() ignores the error and reads the
+> revision register without acquiring a clock reference. If the read
+> returns, the unmatched release can trigger the clock framework's
+> already-disabled and already-unprepared warnings when the respective
+> counts are zero. Variant initialization then reports success.
 > 
-> Return the clock error before writing the interrupt mask. If enabling
-> a present baud clock fails, release the controller clock before
-> returning the error. The PM core reports the error and continues
-> system resume.
+> Return the clock error before reading the revision register. The
+> existing dev_err_probe() path reports and propagates the error. After
+> a successful clock enable, release the temporary clock reference after the
+> read.
 > 
-> The drafting input was the source
-> review of the noirq clock failure. Verification included source
-> inspection of the clock paths, an ARM64 Exynos driver object build
-> with CONFIG_PM_SLEEP=y, checkpatch, and git diff --check. No runtime
-> or hardware reproduction was performed.
+> Static review verified the error
+> and success paths, and the driver object built with arm64 defconfig.
+> git diff --check and checkpatch.pl passed. Runtime and hardware
+> reproduction were not performed.
 > 
-> Fixes: a8a1781b8726 ("serial: samsung: enable clock before accessing interrupt mask resister")
+> Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/tty/serial/samsung_tty.c | 16 +++++++++++++---
->  1 file changed, 13 insertions(+), 3 deletions(-)
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
