@@ -2,101 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155B6606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4825C606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N2gnhlhC;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySwYZJz9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YBEJVehD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wiuLAHwfRIn6zpLLHrQ9/01j765SColqCoad2gJP2cM=; b=N2gnhlhCfCZ71p
-	kMvTkJHwj/LkydcPgwamPm3phB2Hnkryum99bcB3WHqdAT2QpVerOcwaZS4styaNa6g2URnwWsNt5
-	yMF5n5S9P0hYTzgKVPAYUOlhOiBqwZUQDRvy8k+SoexWl6WyAko65P1yR0RKalsYsN7tK+QiN+4gn
-	Csk2MoUyXDPyTW6hrFqfFTlIp1pAtcMPOFbAi8jvpzhlLKl+ufzabOTT6/UKNkDKZwADAYyLmvSM0
-	60gGMALSQdbdlQkno2plMP2xFWlJ5gudbX3yaYSJEeQYcWRIfkwdu3c+5XeDhLGi9rqRgWLWfKVf5
-	PX/h8tvkA8r6vMaHdCFA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=V1FoHPZuKtj2SD/pr8LZfvAr/1dhF2+Bdpw6O1JwggE=; b=YBEJVehDHajYcD0YT9PW4GaCbc
+	/OChkAfcnj2/NEMphAsP752tdVB2hfcheILrfwXq0Vu1f8Ykc3d+gB2RwPmwaWkPUKLCmu09axpaJ
+	SpGBWXJl7CfeCZi8lS1lJyHys7CxD+wHM3+Mx1zKpUB6TpaSiMQ2cFn31baD3rDoqbKR6cMIEYwPY
+	W7a0un0esnvAnef61VQiJoqklAZygxZIBnO+6Kvi/dJf6D7kOx3UV9w/11DoH+YPt+wWhm+ew6mVw
+	T5PbnP4KFiYpshbiazDyYKtp3VkBXzDVMs5NtxE9TcZeLdCqIUkNrb+p2DMgJ6Gvsf/5uQeXyZrdJ
+	0CRZCuwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXuja-00000003PGS-0MNA;
-	Mon, 30 Nov 2026 06:19:30 +0000
-Received: from mail-dl1-x1231.google.com ([2607:f8b0:4864:20::1231])
+	id 1xXukk-00000003PYg-1oU7;
+	Mon, 30 Nov 2026 06:20:42 +0000
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXujP-00000003PBf-1jdq
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 06:19:21 +0000
-Received: by mail-dl1-x1231.google.com with SMTP id a92af1059eb24-15dd124bbe7so16485661c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 22:19:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019558; x=1796624358; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wiuLAHwfRIn6zpLLHrQ9/01j765SColqCoad2gJP2cM=;
-        b=ySwYZJz97gMDRyQx5uggoWVx/Bd4u7gwGcAUnJu3x6MJOzVuB6X+FbnagnBxCC+o8I
-         XiSRLK+Hmpa5r1DAbC5RkPgAGf49TkOiBQukfdRNnGNSzM1rME4LMPZvOjQUgsip+IAo
-         AGgZ9W5/a86RsgtgLVwEZDqX7Un4otUtNp5ixWLxFDlWuT+C9QPPIUPBpV+5Mdy/I2Gh
-         y2jIUkXNYOv0tTNBW1EYW/rMqXOADMqc9Dqs26uwaIdWLatY3vf0ca9u1W+KqDyhlLjC
-         DDL93dPJDOMqwVZ3bw7rcqmtHigIefDFnenj2DO2NF7f5GRY0KoCswJtAidaa2/mFW7z
-         caWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019558; x=1796624358;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wiuLAHwfRIn6zpLLHrQ9/01j765SColqCoad2gJP2cM=;
-        b=DTeRFhm03pjvXH/acPZXWTNM873GnIR/MQ4Xfr5MV0GCi+tvA3twjI76bCand9kLO2
-         fFbCRYkvx/9DocDQ9p6386S41ZWESOq8LL3AsUhuAp+esXaH244qqYta9MEktWC7kbQD
-         4pEyy3PKqaKeNIkqnP7gZMdB/AxiWkNqV21GAkzUvY2JprAnIks1dE9vEAZ9epEBSyfa
-         g3LdTZZkP4AB1hTjsfvBmoG3p5XG0nlfdhRKtEAoXkwNjzlpIvLOCGs8rRVM+u5sO2Py
-         n4BOk5Ks3AQ6i+KtxZIlwSDTYRm/gP8KE9pHAw7ykhy4xa/c2ZO+YysZAwEdkUN0+Kxh
-         Z1Gg==
-X-Forwarded-Encrypted: i=1; AL+hErH7ryUNjnBmOfHncsd2LMOkWaod4RfvfZcpv93azMntMMplQO+r6mmmp0767fGNpeNQgDxWfHJNuuZuny25htOY@lists.infradead.org
-X-Gm-Message-State: APuU4Z/DB92ojihzKpQIniYo3ulp9eYqjXf2mQ08vX9mAdML3vwTQ2qd
-	JmYextwaS26tRBUWCSqBm3yJYUfdO7nB/jUmJKKl9gl5FF4NuT8axkZv
-X-Gm-Gg: AZFdTZcF+bd/1Wg4RqHIX2QVqKu6rIAuF5o2fsnrn92R2yJVAHIB5aOX8uLbzl252G2
-	ErrJU4NuKt48iCog9iiZG5wB09VopTqVazSNZfMkmbr5vEcD92jCW2ALlStonxqW6cfN7RLQZH7
-	ViMhrg7sKyknpdnaaV7422iqWu+3Rw9mfcunGRc7cxnPqH02EVJN8wkJwSeVl/Il93AipBLLtsj
-	xJKiETA9O+TbriadL1kaXEj8PhG6/F5FeGhsfuWv8/vTNjm48bhEFaoYl7zKl3rBB8+jF+EhiRX
-	xuyL0KHbRZ6KpAziG2uvHQ96zeSeG1/sMxCuLyh/ByzK8HxRs3KSsidpW0V8wB62ZnxBYXkg2/k
-	g7+k4XCl6t8sFaqqF3Fb0wkRkljkPvs588xFkNKIDBB4cid037wH+AC7wrosLaxg96dXB2vpcKA
-	rlueISzSqVxi4rUeY04EjaXotmERXCGiz9uIVkJ05i17zvaza6AdvbYlDpbzPf+TN2V5nRIGBLx
-	znHvBd/Az5/OyZl8fGCmamQ8PhQ2nHb880filYgFKsn9ceIPuMp8luVExWc0+df4YVB9zT1J8Ts
-	lCZlloYaBjnYInxtQLh7cuKGkLndisPmlCtBbtxwXaDatDO2z5IyipqzE7BqvMrO/w==
-X-Received: by 2002:a05:7022:2608:b0:1b5:342a:e4f0 with SMTP id a92af1059eb24-1b5568b678fmr43903556c88.6.1796019558216;
-        Sun, 29 Nov 2026 22:19:18 -0800 (PST)
-Received: from localhost.localdomain ([183.82.31.95])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm122120784c88.9.2026.11.29.22.19.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:19:17 -0800 (PST)
-From: dineshkumarv85@gmail.com
-To: Frank.Li@nxp.com,
-	robh@kernel.org,
-	krzk@kernel.org,
-	conor.dooley@microchip.com,
-	s.hauer@pengutronix.de
-Cc: daniel.baluta@nxp.com,
-	imx@lists.linux.dev,
+	id 1xXukg-00000003PXX-1FxR;
+	Mon, 30 Nov 2026 06:20:41 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yrwmptL1vC9SyXhs9FOWLTI/wQ/7fwBrLtRMQui+5MAJkJAY/+LB4I2/TJkjHmmMzswAhxA1RFmOQsaa0g1DGn3P663J72OYYu5Yob/3fKXp5nBcLI2xQAcBActuucsgddWIUYx/VK4EhON4nYL+hIVcI16oFhX9Ds7weCD5Y708UYUQoi0ogIs+0y6DPSh4oJxiErluwQsoSKb3dw9FlyqbYysBYecWZaTXEjFXvYQRNRTx9MUMn1gNsVmda407a5wsQqTpesCQIcI2vpeQryKorfXOWwWbYg1oKt0uIcvUA94jDaAkIMoNfQL7JsJW9BJGMlONdcf5RPuMaxlB5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V1FoHPZuKtj2SD/pr8LZfvAr/1dhF2+Bdpw6O1JwggE=;
+ b=HWZxK8VMutvCtOB3yf9Yf3OWdZUNO8p+deCmpeutlXdE01osYeRty+/6mbXlctFFVuAvC7qFLVw6iQ8HO8W53YIZPn1IGhZSl5A4S0AcldGFndDj8J8jcrCvYI6q2McohekuyRBPb6CSAxExfPS1AwDgz3wadGU81ihCUfP+iaXA3cHge2hewR9o/BIHyW32P040G58KMdb6KYshlUELFYqSBV5sjr4lFjKWZzr+M51teqBWQq7YfFLFi12xAbyuSIAFYjJ+mWUv1lcP6njYCWbGX+VEQpg2iRKqLuqZurOAHJdPUMZvl3dhsaI9kUXx5iWWkB1cW3p9K6CE3c0ypA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from JH0PR01CA0010.apcprd01.prod.exchangelabs.com
+ (2603:1096:990:56::19) by TY1PPF2322611A7.apcprd06.prod.outlook.com
+ (2603:1096:408::90a) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
+ 2026 06:20:32 +0000
+Received: from SG1PEPF000082E3.apcprd02.prod.outlook.com
+ (2603:1096:990:56:cafe::90) by JH0PR01CA0010.outlook.office365.com
+ (2603:1096:990:56::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
+ 30 Nov 2026 06:20:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG1PEPF000082E3.mail.protection.outlook.com (10.167.240.6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:20:31 +0000
+Received: from gary-System-Product-Name (unknown [172.16.66.27])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 03A11427EFE0;
+	Mon, 30 Nov 2026 14:20:29 +0800 (CST)
+From: Gary Yang <gary.yang@cixtech.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Fugang Duan <fugang.duan@cixtech.com>
+Cc: Gary Yang <gary.yang@cixtech.com>,
+	Luo Liu <Luo.Liu@cixtech.com>,
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+	linux-phy@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	Dinesh kumar v <dineshkumarv85@gmail.com>
-Subject: [PATCH v6 3/3] arm64: dts: imx95: Add ADLINK LEC-iMX95 board support
-Date: Mon, 30 Nov 2026 11:48:20 +0530
-Message-Id: <20261130061820.66437-4-dineshkumarv85@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261130061820.66437-1-dineshkumarv85@gmail.com>
-References: <20261130061820.66437-1-dineshkumarv85@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
+Date: Mon, 30 Nov 2026 14:20:27 +0800
+Message-ID: <20261130062028.3366748-2-gary.yang@cixtech.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261130062028.3366748-1-gary.yang@cixtech.com>
+References: <20261130062028.3366748-1-gary.yang@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG1PEPF000082E3:EE_|TY1PPF2322611A7:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 237cb25a-21ac-400c-5c03-08df4eaa095b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|7416014|376014|6133799003|21026099003|18002099003|22082099003|20046099003|5123799003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: vrvOMVb4kT9laXwI3bqUaZC4V0ow2Bm+4A29Hpm5rqWRMLN+6IdwM2kMgFNYWuijIYc4w1Sv03mXc9wzatcuwQ2L0Fh9KgmlzfsVx6Kmh7cltBF1epl8sYt2E2A6MxKnDYUsvo8VHMU5tCmzclWFrKE5XV66/BPjVW9GuhnIHbKUixbguH1DCJB9EDy55BKUzW07Gi0fHKWcJT9ZnP/x1T73/6SykdPDDr2ILwRYPqaiNK2qc60Q9Fg5Ul9xg7l/cADHRZeoglYayiStcMDf8M6iXBB6Qo4DyOwf+9g0aRUj2t9e09vR8mkP+GZih0/jSOTmxx73EK2nIF+Ey492b+j3dhNt0dtz2P2W0xaqAE0MeMnfQKw3tXgYXTyJqy51d6yUmb7uCb1csbU4o+rhNKsrqQ3BhAguptqtOPFl6UBM3QZOT/rJ9AGtvHLTX9R+dbvsc8Zc/RBSAcTBB3vfV0k0T6WToQ4r9BrfZacDMFAUp6uruHhHVFhwDTX2r8mdZ8+BKguVf68vFmZOgF2hLe+znfZCbIpVvRGma18XaRk0Cjarw+w8fWCtrvTV7nWElAoFGADG6rCfWmXik38bEiYFHO1PGFkCD5QqUtGrnXE0hoFecu6hd6//AMGqT30NZVASQqp9NS4HUJfMGIFzSQ==
+X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(7416014)(376014)(6133799003)(21026099003)(18002099003)(22082099003)(20046099003)(5123799003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: Buf2LEea0HIHzrO2iwNuBF+CxDl2nhtAJREac57N71SAKiH6/AX4BDmsrG8ilWpCUyOKy0A4j+Hf9NXnuJmfbWaRDUyXotcl0f84UX/dKvaoY9ZIUBanf6SdYlCM/OrDp+klVZbHOrQoUkn83oXBDx72KwIUAXiqylp7EZ+nTgrJWP7ZOyM4sZNJixX0BiZu7J1sOAvtiheneyJ8shI+gF7yIHqSDTYIk0pttqxJFtqX6iPqJW5/ge986AQKD1kZCoCpNS0hVHOKYcCHOzz27NpEggHwCulN+V9oKba5rMLOizxk7bBnByE9korGFw+OYAksR5+DMEhk8VvEksbziHt8CJYxHVduN9h1UjBWFqKetuoQSzVePa1EQBtBSGuj8x1LfNU8N58Feye/2QglhlS8kWAjmEe8qgWpXTbOh6PpF9Npwpx2WsjMHC6cLNJ5
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:20:31.5655
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 237cb25a-21ac-400c-5c03-08df4eaa095b
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource: SG1PEPF000082E3.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY1PPF2322611A7
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_221919_895066_5BA0AEF1 
-X-CRM114-Status: GOOD (  17.90  )
+X-CRM114-CacheID: sfid-20261129_222039_115501_0EF01A77 
+X-CRM114-Status: GOOD (  15.53  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,785 +121,188 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dinesh kumar v <dineshkumarv85@gmail.com>
+Document the USB/DP combo PHY of the CIX Sky1 SoC. One PHY instance
+provides one SuperSpeedPlus USB lane and up to four DisplayPort lanes of
+a USB Type-C port; consumers select the part they need with a PHY type
+cell, using PHY_TYPE_USB3 or PHY_TYPE_DP.
 
-Add device tree support for the ADLINK LEC-iMX95 SMARC 2.1
-computer-on-module based on the NXP i.MX95 application processor.
+The PHY performs Type-C plug orientation switching and USB/DP lane
+muxing in hardware and is therefore described with the properties of
+the common USB switch binding. The plug orientation is switched through
+the S5 system controller, identified by the "cix,usbphy-syscon" phandle
+followed by the PHY instance index.
 
-The module hardware description is provided in imx95-lec.dtsi.
-Add a board DTS for the LEC-iMX95 module mounted on the ADLINK
-I-Pi SMARC Plus carrier board, describing the carrier-specific
-hardware configuration.
-
-Signed-off-by: Dinesh kumar v <dineshkumarv85@gmail.com>
+Reviewed-by: Fugang Duan <fugang.duan@cixtech.com>
+Signed-off-by: Gary Yang <gary.yang@cixtech.com>
 ---
- arch/arm64/boot/dts/freescale/Makefile        |   1 +
- .../dts/freescale/imx95-lec-ipi-smarc.dts     | 118 ++++
- arch/arm64/boot/dts/freescale/imx95-lec.dtsi  | 609 ++++++++++++++++++
- 3 files changed, 728 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx95-lec.dtsi
+ .../bindings/phy/cix,sky1-usbdp-phy.yaml      | 150 ++++++++++++++++++
+ 1 file changed, 150 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
 
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index a80cccf34eb5..bb02809bb225 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -965,6 +965,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-sof.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-frdm-pro.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-aquila-clover.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-aquila-dev.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx95-lec-ipi-smarc.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-navq.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-toradex-osm-dev.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx95-toradex-smarc-dev.dtb
-diff --git a/arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts b/arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
+diff --git a/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
 new file mode 100644
-index 000000000000..cb5db5e21aae
+index 000000000000..9bdd01e348b2
 --- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx95-lec-ipi-smarc.dts
-@@ -0,0 +1,118 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
-+/*
-+ * Copyright (C) 2026 ADLINK Technology Inc.
-+ *
-+ * https://www.adlinktech.com/products/Computer_on_Modules/SMARC/LEC-IMX95
-+ * https://www.adlinktech.com/products/computer_on_modules/SMARCStarterKits/I-Pi_SMARC_IMX95
-+ */
-+
-+/dts-v1/;
-+
-+#include "imx95-lec.dtsi"
-+
-+/ {
-+	model = "ADLINK LEC-iMX95 on I-Pi SMARC Plus Carrier Board";
-+	compatible = "adlink,lec-imx95-ipi-smarc",
-+		     "adlink,lec-imx95",
-+		     "fsl,imx95";
-+
-+	chosen {
-+		stdout-path = &lpuart1;
-+	};
-+};
-+
-+/* Ethernet SMARC GBE0 */
-+&enetc_port0 {
-+	status = "okay";
-+};
-+
-+/* Ethernet SMARC GBE1 */
-+&enetc_port1 {
-+	status = "okay";
-+};
-+
-+&lpi2c8 {
-+	status = "okay";
-+
-+	/* SX1509(2) U1001@IPi SMARC Plus */
-+	i2c8_gpio_expander_3e: pinctrl@3e {
-+		compatible = "semtech,sx1509q";
-+		reg = <0x3e>;
-+		#gpio-cells = <2>;
-+		#interrupt-cells = <2>;
-+		gpio-controller;
-+		interrupt-controller;
-+		/* GPIO2_IO22 (module FAN_PWM_1V8) is the expander IRQ on this carrier */
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <22 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-0 = <&pinctrl_gpio_exp_3e>;
-+		pinctrl-names = "default";
-+		gpio-line-names =
-+			"E_GPIO1_0",		/* 0 - CN101 Pin 29 */
-+			"E_GPIO1_1",		/* 1 - CN101 Pin 31 */
-+			"E_GPIO1_2",		/* 2 - CN101 Pin 32 */
-+			"E_GPIO1_3",		/* 3 - CN101 Pin 33 */
-+			"E_GPIO1_4",		/* 4 - CN101 Pin 35 */
-+			"E_GPIO1_5",		/* 5 - CN101 Pin 36 */
-+			"E_GPIO1_6",		/* 6 - CN101 Pin 37 */
-+			"E_GPIO1_7",		/* 7 - CN101 Pin 38 */
-+			"E_GPIO2_8",		/* 8 - CN101 Pin 40 */
-+			"",			/* 9 - TP1002 */
-+			"",			/* 10 - TP1003 */
-+			"",			/* 11 - TP1004 */
-+			"",			/* 12 - TP1005 */
-+			"",			/* 13 - TP1006 */
-+			"",			/* 14 - TP1007 */
-+			"",			/* 15 - TP1008 */
-+			"";			/* 16 - OSCIO / TP1001 */
-+		semtech,probe-reset;
-+	};
-+};
-+
-+/* SMARC SPI0 */
-+&lpspi6 {
-+	status = "okay";
-+};
-+
-+/* SMARC SER1, used as the Linux Console */
-+&lpuart1 {
-+	status = "okay";
-+};
-+
-+/* SMARC SER3 */
-+&lpuart2 {
-+	status = "okay";
-+};
-+
-+/* SMARC SER0 */
-+&lpuart7 {
-+	status = "okay";
-+};
-+
-+/* SMARC PCIE_A */
-+&pcie0 {
-+	status = "okay";
-+};
-+
-+&usb3_dwc3 {
-+	dr_mode = "host";
-+
-+	status = "okay";
-+};
-+
-+&usb3_phy {
-+	status = "okay";
-+};
-+
-+/* SMARC SDIO, microSD slot */
-+&usdhc2 {
-+	status = "okay";
-+};
-+
-+&scmi_iomuxc {
-+	pinctrl_gpio_exp_3e: gpioexp3egrp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO22__GPIO2_IO_BIT22		0x1fe
-+		>;
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx95-lec.dtsi b/arch/arm64/boot/dts/freescale/imx95-lec.dtsi
-new file mode 100644
-index 000000000000..4c4b06d65e61
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx95-lec.dtsi
-@@ -0,0 +1,609 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
-+/*
-+ * Copyright (C) 2026 ADLINK Technology Inc.
-+ * https://www.adlinktech.com/products/Computer_on_Modules/SMARC/LEC-IMX95
-+ * https://www.adlinktech.com/products/computer_on_modules/SMARCStarterKits/I-Pi_SMARC_IMX95
-+ */
-+
-+#include "imx95.dtsi"
-+
-+/ {
-+	aliases {
-+		ethernet0 = &enetc_port0;
-+		ethernet1 = &enetc_port1;
-+		gpio0 = &gpio1;
-+		gpio1 = &gpio2;
-+		gpio2 = &gpio3;
-+		gpio3 = &gpio4;
-+		gpio4 = &gpio5;
-+		i2c1 = &lpi2c2;
-+		i2c2 = &lpi2c3;
-+		i2c7 = &lpi2c8;
-+		mmc0 = &usdhc1;
-+		mmc1 = &usdhc2;
-+		rtc0 = &rtc_i2c;
-+		rtc1 = &scmi_bbm;
-+		serial0 = &lpuart1;
-+		serial1 = &lpuart2;
-+		serial2 = &lpuart5;
-+		serial3 = &lpuart7;
-+		spi0 = &lpspi6;
-+	};
-+
-+	memory@80000000 {
-+		device_type = "memory";
-+		reg = <0x0 0x80000000 0x1 0x00000000>;
-+	};
-+
-+	reg_pcie0: regulator-pcie {
-+		compatible = "regulator-fixed";
-+		regulator-name = "RC210_EN_3V";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&i2c2_gpio_expander_71 3 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reg_usdhc2_vmmc: regulator-usdhc2 {
-+		compatible = "regulator-fixed";
-+		bootph-pre-ram;
-+		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
-+		pinctrl-names = "default";
-+		regulator-name = "VDD_SD2_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		off-on-delay-us = <12000>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		linux_cma: linux,cma {
-+			compatible = "shared-dma-pool";
-+			alloc-ranges = <0 0x80000000 0 0x7f000000>;
-+			size = <0 0x3c000000>;
-+			reusable;
-+			linux,cma-default;
-+		};
-+	};
-+};
-+
-+/* Ethernet SMARC GBE0 */
-+&enetc_port0 {
-+	pinctrl-0 = <&pinctrl_enetc0>;
-+	pinctrl-names = "default";
-+	phy-handle = <&ethphy0>;
-+	phy-mode = "rgmii-id";
-+};
-+
-+/* Ethernet SMARC GBE1 */
-+&enetc_port1 {
-+	pinctrl-0 = <&pinctrl_enetc1>;
-+	pinctrl-names = "default";
-+	phy-handle = <&ethphy1>;
-+	phy-mode = "rgmii-id";
-+};
-+
-+&gpio2 {
-+	gpio-line-names =
-+		"SMARC_SPI0_CS0#",	/* 0 - GPIO_IO00 */
-+		"SMARC_SPI0_DIN",	/* 1 - GPIO_IO01 */
-+		"SMARC_SPI0_DO",	/* 2 - GPIO_IO02 */
-+		"SMARC_SPI0_CK",	/* 3 - GPIO_IO03 */
-+		"",			/* 4 - GPIO_IO04 */
-+		"",			/* 5 - GPIO_IO05 */
-+		"",			/* 6 - GPIO_IO06 */
-+		"",			/* 7 - GPIO_IO07 */
-+		"SMARC_UART0_TXD",	/* 8 - GPIO_IO08 */
-+		"SMARC_UART0_RXD",	/* 9 - GPIO_IO09 */
-+		"SMARC_UART0_CTS_B",	/* 10 - GPIO_IO10 */
-+		"SMARC_UART0_RTS_B",	/* 11 - GPIO_IO11 */
-+		"SMARC_I2C_GP_DAT",	/* 12 - GPIO_IO12 */
-+		"SMARC_I2C_GP_CK",	/* 13 - GPIO_IO13 */
-+		"UART3_TXD_1V8",	/* 14 - GPIO_IO14 */
-+		"UART3_RXD_1V8",	/* 15 - GPIO_IO15 */
-+		"SAI3_TXC_1V8",		/* 16 - GPIO_IO16 */
-+		"SAI3_MCLK_1V8",	/* 17 - GPIO_IO17 */
-+		"SMB_INT_B_1V8",	/* 18 - GPIO_IO18 */
-+		"LVDS0_BKLT_PWM_1V8",	/* 19 - GPIO_IO19 */
-+		"SAI3_RXD_1V8",		/* 20 - GPIO_IO20 */
-+		"SAI3_TXD_1V8",		/* 21 - GPIO_IO21 */
-+		"FAN_PWM_1V8",		/* 22 - GPIO_IO22 */
-+		"LVDS1_BKLT_PWM_1V8",	/* 23 - GPIO_IO23 */
-+		"SPI6_SS1_1V8",		/* 24 - GPIO_IO24 */
-+		"",			/* 25 - GPIO_IO25 */
-+		"SAI3_TXFS_1V8",	/* 26 - GPIO_IO26 */
-+		"TPM_INT_N_1V8",	/* 27 - GPIO_IO27 */
-+		"SMARC_I2C_PM_DAT",	/* 28 - GPIO_IO28 */
-+		"SMARC_I2C_PM_CK",	/* 29 - GPIO_IO29 */
-+		"SMARC_CAN1_TX",	/* 30 - GPIO_IO30 (SMARC CAN1_H via transceiver) */
-+		"SMARC_CAN1_RX";	/* 31 - GPIO_IO31 (SMARC CAN1_L via transceiver) */
-+};
-+
-+&gpio3 {
-+	gpio-line-names =
-+		"SD2_CD_B",
-+		"SD2_CLK",
-+		"SD2_CMD",
-+		"SD2_DATA0",
-+		"SD2_DATA1",
-+		"SD2_DATA2",
-+		"SD2_DATA3",
-+		"SD2_RST_B_1V8A3V",
-+		"SD1_CLK",
-+		"SD1_CMD",
-+		"SD1_DATA0",
-+		"SD1_DATA1",
-+		"SD1_DATA2",
-+		"SD1_DATA3",
-+		"SD1_DATA4",
-+		"SD1_DATA5",
-+		"SD1_DATA6",
-+		"SD1_DATA7",
-+		"SD1_STROBE",
-+		"SD2_VSEL_1V8",
-+		"SD3_CLK",
-+		"SD3_CMD",
-+		"SD3_DATA0",
-+		"SD3_DATA1",
-+		"SD3_DATA2",
-+		"SD3_DATA3",
-+		"CCM_CLKO1",
-+		"CCM_CLKO2",
-+		"DAP_TDI",
-+		"DAP_TMS_SWDIO",
-+		"DAP_TCLK_SWCLK",
-+		"DAP_TDO_TRACESWO";
-+};
-+
-+&gpio4 {
-+	gpio-line-names =
-+		"ENET1_MDC",
-+		"ENET1_MDIO",
-+		"ENET1_TD3",
-+		"ENET1_TD2",
-+		"ENET1_TD1",
-+		"ENET1_TD0",
-+		"ENET1_TX_CTL",
-+		"ENET1_TXC",
-+		"ENET1_RX_CTL",
-+		"ENET1_RXC",
-+		"ENET1_RD0",
-+		"ENET1_RD1",
-+		"ENET1_RD2",
-+		"ENET1_RD3",
-+		"RTC_INT#_1V8",
-+		"IOEXP2_INT#_1V8",
-+		"ENET2_TD3",
-+		"ENET2_TD2",
-+		"ENET2_TD1",
-+		"ENET2_TD0",
-+		"ENET2_TX_CTL",
-+		"ENET2_TXC",
-+		"ENET2_RX_CTL",
-+		"ENET2_RXC",
-+		"ENET2_RD0",
-+		"ENET2_RD1",
-+		"ENET2_RD2",
-+		"ENET2_RD3",
-+		"CCM_CLKO3",
-+		"CCM_CLKO4";
-+};
-+
-+&gpio5 {
-+	gpio-line-names =
-+		"QSPIA_DATA0",
-+		"QSPIA_DATA1",
-+		"QSPIA_DATA2",
-+		"QSPIA_DATA3",
-+		"SKU_CONFIG1_1V8",
-+		"SKU_CONFIG2_1V8",
-+		"SKU_CONFIG3_1V8",
-+		"SYS_STATUS_1V8",
-+		"SD2_WP_1V8",
-+		"QSPIA_SCLK",
-+		"QSPIA_nSS0",
-+		"SYS_RST#_1V8",
-+		"PCIE1_IMX_CLKREQ#_1V8",
-+		"MCU_INTB1_1V8",
-+		"MCU_INTB2_1V8",
-+		"PCIE2_IMX_CLKREQ#_1V8",
-+		"ENET1_INT_B_1V8",
-+		"ENET2_INT_B_1V8";
-+};
-+
-+&lpi2c2 {
-+	clock-frequency = <100000>;
-+	pinctrl-0 = <&pinctrl_lpi2c2>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	eeprom@50 {
-+		compatible = "atmel,24c128";
-+		reg = <0x50>;
-+		pagesize = <64>;
-+	};
-+
-+	/* U1000 SX1509BIULTRT_SEMTECH on module */
-+	i2c2_gpio_expander_71: pinctrl@71 {
-+		compatible = "semtech,sx1509q";
-+		reg = <0x71>;
-+		#gpio-cells = <2>;
-+		#interrupt-cells = <2>;
-+		gpio-controller;
-+		interrupt-controller;
-+		interrupt-parent = <&gpio4>;
-+		interrupts = <15 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-0 = <&pinctrl_sx1509q>;
-+		pinctrl-names = "default";
-+		gpio-line-names =
-+			"ENET1_RST_B_3V",	/* U2001 RTL8211F phy 1 reset */
-+			"ENET2_RST_B_3V",	/* U2101 RTL8211F phy 2 reset */
-+			"USB_HUB_RST#_3V",	/* U1800A USB hub reset */
-+			"RC210_EN_3V",		/* U1300 RC21008 PCIe clock generator enable */
-+			"LT9611_RSTN_3V",	/* U1500 LT9611 HDMI bridge reset */
-+			"HDMI_INT_3V",		/* U1500 LT9611 HDMI bridge interrupt */
-+			"PCIEA_RST#_3V",	/* SMARC P75 PCIE_A_RST# */
-+			"PCIEB_RST#_3V",	/* SMARC S76 PCIE_B_RST# */
-+			"TPM_RST_N_1V8",	/* U2400 TPM reset */
-+			"SMARC_LID#",		/* SMARC S148 */
-+			"SMARC_SLEEP#",		/* SMARC S149 */
-+			"SMARC_CHARGING#",	/* SMARC S151 */
-+			"SMARC_CHARGER_PRSNT#",	/* SMARC S152 */
-+			"SMARC_BATLOW#",	/* SMARC S156 */
-+			"SMARC_TEST#",		/* SMARC S157 */
-+			"DSI0_TE_1V8",		/* SMARC S144 DSI0 TE */
-+			"";			/* OSCIO, TP1000 */
-+		semtech,probe-reset;
-+	};
-+};
-+
-+&lpi2c3 {
-+	clock-frequency = <100000>;
-+	pinctrl-0 = <&pinctrl_lpi2c3>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	rtc_i2c: rtc@32 {
-+		compatible = "epson,rx8130";
-+		reg = <0x32>;
-+	};
-+};
-+
-+&lpi2c8 {
-+	clock-frequency = <100000>;
-+	pinctrl-0 = <&pinctrl_lpi2c8>;
-+	pinctrl-names = "default";
-+};
-+
-+&lpspi6 {
-+	cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>, <&gpio2 24 GPIO_ACTIVE_LOW>;
-+	pinctrl-0 = <&pinctrl_lpspi6>;
-+	pinctrl-names = "default";
-+};
-+
-+&lpuart1 {
-+	bootph-pre-ram;
-+	pinctrl-0 = <&pinctrl_uart1>;
-+	pinctrl-names = "default";
-+};
-+
-+&lpuart2 {
-+	pinctrl-0 = <&pinctrl_uart2>;
-+	pinctrl-names = "default";
-+};
-+
-+&lpuart5 {
-+	pinctrl-0 = <&pinctrl_uart5>;
-+	pinctrl-names = "default";
-+};
-+
-+&lpuart7 {
-+	pinctrl-0 = <&pinctrl_uart7>;
-+	pinctrl-names = "default";
-+};
-+
-+&netc_blk_ctrl {
-+	status = "okay";
-+};
-+
-+&netc_emdio {
-+	pinctrl-0 = <&pinctrl_emdio>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	/* U2001 RTL8211F */
-+	ethphy0: ethernet-phy@1 {
-+		compatible = "ethernet-phy-id001c.c916";
-+		reg = <1>;
-+		reset-assert-us = <10000>;
-+		reset-deassert-us = <80000>;
-+		reset-gpios = <&i2c2_gpio_expander_71 0 GPIO_ACTIVE_LOW>;
-+		eee-broken-1000t;
-+		realtek,clkout-disable;
-+	};
-+
-+	/* U2101 RTL8211F */
-+	ethphy1: ethernet-phy@4 {
-+		compatible = "ethernet-phy-id001c.c916";
-+		reg = <4>;
-+		reset-assert-us = <10000>;
-+		reset-deassert-us = <80000>;
-+		reset-gpios = <&i2c2_gpio_expander_71 1 GPIO_ACTIVE_LOW>;
-+		eee-broken-1000t;
-+		realtek,clkout-disable;
-+	};
-+};
-+
-+&netc_timer {
-+	status = "okay";
-+};
-+
-+&netcmix_blk_ctrl {
-+	status = "okay";
-+};
-+
-+&pcie0 {
-+	pinctrl-0 = <&pinctrl_pcie0>;
-+	pinctrl-names = "default";
-+	supports-clkreq;
-+	vpcie-supply = <&reg_pcie0>;
-+};
-+
-+&pcie0_port0 {
-+	reset-gpios = <&i2c2_gpio_expander_71 6 GPIO_ACTIVE_LOW>; /* PCIEA_RST#_3V */
-+};
-+
-+/* U1900 AW-CM276NF Wi-Fi/BT on module */
-+&pcie1 {
-+	pinctrl-0 = <&pinctrl_pcie1>;
-+	pinctrl-names = "default";
-+	vpcie-supply = <&reg_pcie0>;
-+
-+	status = "okay";
-+};
-+
-+&pcie1_port0 {
-+	reset-gpios = <&i2c2_gpio_expander_71 7 GPIO_ACTIVE_LOW>; /* PCIEB_RST#_3V */
-+};
-+
-+&usb3_dwc3 {
-+	snps,dis-u1-entry-quirk;
-+	snps,dis-u2-entry-quirk;
-+};
-+
-+/* eMMC on module */
-+&usdhc1 {
-+	bootph-pre-ram;
-+	pinctrl-0 = <&pinctrl_usdhc1>;
-+	pinctrl-1 = <&pinctrl_usdhc1>;
-+	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	bus-width = <8>;
-+	non-removable;
-+	no-sdio;
-+	no-sd;
-+
-+	status = "okay";
-+};
-+
-+/* SMARC SDIO */
-+&usdhc2 {
-+	bootph-pre-ram;
-+	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-1 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
-+	vmmc-supply = <&reg_usdhc2_vmmc>;
-+	bus-width = <4>;
-+};
-+
-+&wdog3 {
-+	status = "okay";
-+};
-+
-+&scmi_iomuxc {
-+	pinctrl_emdio: emdiogrp {
-+		fsl,pins = <
-+			IMX95_PAD_ENET1_MDC__NETCMIX_TOP_NETC_MDC		0x50e
-+			IMX95_PAD_ENET1_MDIO__NETCMIX_TOP_NETC_MDIO		0x90e
-+		>;
-+	};
-+
-+	pinctrl_enetc0: enetc0grp {
-+		fsl,pins = <
-+			IMX95_PAD_ENET1_TD3__NETCMIX_TOP_ETH0_RGMII_TD3		0x50e
-+			IMX95_PAD_ENET1_TD2__NETCMIX_TOP_ETH0_RGMII_TD2		0x50e
-+			IMX95_PAD_ENET1_TD1__NETCMIX_TOP_ETH0_RGMII_TD1		0x50e
-+			IMX95_PAD_ENET1_TD0__NETCMIX_TOP_ETH0_RGMII_TD0		0x50e
-+			IMX95_PAD_ENET1_TX_CTL__NETCMIX_TOP_ETH0_RGMII_TX_CTL	0x57e
-+			IMX95_PAD_ENET1_TXC__NETCMIX_TOP_ETH0_RGMII_TX_CLK	0x58e
-+			IMX95_PAD_ENET1_RX_CTL__NETCMIX_TOP_ETH0_RGMII_RX_CTL	0x57e
-+			IMX95_PAD_ENET1_RXC__NETCMIX_TOP_ETH0_RGMII_RX_CLK	0x58e
-+			IMX95_PAD_ENET1_RD0__NETCMIX_TOP_ETH0_RGMII_RD0		0x57e
-+			IMX95_PAD_ENET1_RD1__NETCMIX_TOP_ETH0_RGMII_RD1		0x57e
-+			IMX95_PAD_ENET1_RD2__NETCMIX_TOP_ETH0_RGMII_RD2		0x57e
-+			IMX95_PAD_ENET1_RD3__NETCMIX_TOP_ETH0_RGMII_RD3		0x57e
-+		>;
-+	};
-+
-+	pinctrl_enetc1: enetc1grp {
-+		fsl,pins = <
-+			IMX95_PAD_ENET2_TD3__NETCMIX_TOP_ETH1_RGMII_TD3		0x50e
-+			IMX95_PAD_ENET2_TD2__NETCMIX_TOP_ETH1_RGMII_TD2		0x50e
-+			IMX95_PAD_ENET2_TD1__NETCMIX_TOP_ETH1_RGMII_TD1		0x50e
-+			IMX95_PAD_ENET2_TD0__NETCMIX_TOP_ETH1_RGMII_TD0		0x50e
-+			IMX95_PAD_ENET2_TX_CTL__NETCMIX_TOP_ETH1_RGMII_TX_CTL	0x57e
-+			IMX95_PAD_ENET2_TXC__NETCMIX_TOP_ETH1_RGMII_TX_CLK	0x58e
-+			IMX95_PAD_ENET2_RX_CTL__NETCMIX_TOP_ETH1_RGMII_RX_CTL	0x57e
-+			IMX95_PAD_ENET2_RXC__NETCMIX_TOP_ETH1_RGMII_RX_CLK	0x58e
-+			IMX95_PAD_ENET2_RD0__NETCMIX_TOP_ETH1_RGMII_RD0		0x57e
-+			IMX95_PAD_ENET2_RD1__NETCMIX_TOP_ETH1_RGMII_RD1		0x57e
-+			IMX95_PAD_ENET2_RD2__NETCMIX_TOP_ETH1_RGMII_RD2		0x57e
-+			IMX95_PAD_ENET2_RD3__NETCMIX_TOP_ETH1_RGMII_RD3		0x57e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c2: lpi2c2grp {
-+		fsl,pins = <
-+			IMX95_PAD_I2C2_SCL__AONMIX_TOP_LPI2C2_SCL		0x40000b9e
-+			IMX95_PAD_I2C2_SDA__AONMIX_TOP_LPI2C2_SDA		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c3: lpi2c3grp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO28__LPI2C3_SDA			0x40000b9e
-+			IMX95_PAD_GPIO_IO29__LPI2C3_SCL			0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c8: lpi2c8grp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO13__LPI2C8_SCL		0x40000b9e
-+			IMX95_PAD_GPIO_IO12__LPI2C8_SDA		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpspi6: lpspi6grp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO00__GPIO2_IO_BIT0	0x1fe
-+			IMX95_PAD_GPIO_IO24__GPIO2_IO_BIT24	0x1fe
-+			IMX95_PAD_GPIO_IO01__LPSPI6_SIN		0x3fe
-+			IMX95_PAD_GPIO_IO02__LPSPI6_SOUT	0x3fe
-+			IMX95_PAD_GPIO_IO03__LPSPI6_SCK		0x3fe
-+		>;
-+	};
-+
-+	pinctrl_pcie0: pcie0grp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO32__HSIOMIX_TOP_PCIE1_CLKREQ_B		0x4000031e
-+		>;
-+	};
-+
-+	pinctrl_pcie1: pcie1grp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO35__HSIOMIX_TOP_PCIE2_CLKREQ_B		0x4000031e
-+		>;
-+	};
-+
-+	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
-+		fsl,pins = <
-+			IMX95_PAD_SD2_RESET_B__GPIO3_IO_BIT7		0x31e
-+		>;
-+	};
-+
-+	pinctrl_sx1509q: sx1509qgrp {
-+		fsl,pins = <
-+			IMX95_PAD_ENET2_MDIO__GPIO4_IO_BIT15			0x1fe
-+		>;
-+	};
-+
-+	pinctrl_uart1: uart1grp {
-+		bootph-pre-ram;
-+		fsl,pins = <
-+			IMX95_PAD_UART1_RXD__AONMIX_TOP_LPUART1_RX	0x31e
-+			IMX95_PAD_UART1_TXD__AONMIX_TOP_LPUART1_TX	0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart2: uart2grp {
-+		fsl,pins = <
-+			IMX95_PAD_UART2_RXD__AONMIX_TOP_LPUART2_RX	0x31e
-+			IMX95_PAD_UART2_TXD__AONMIX_TOP_LPUART2_TX	0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart5: uart5grp {
-+		fsl,pins = <
-+			IMX95_PAD_DAP_TDO_TRACESWO__LPUART5_TX			0x31e
-+			IMX95_PAD_DAP_TDI__LPUART5_RX				0x31e
-+			IMX95_PAD_DAP_TMS_SWDIO__LPUART5_RTS_B			0x31e
-+			IMX95_PAD_DAP_TCLK_SWCLK__LPUART5_CTS_B			0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart7: uart7grp {
-+		fsl,pins = <
-+			IMX95_PAD_GPIO_IO08__LPUART7_TX				0x31e
-+			IMX95_PAD_GPIO_IO09__LPUART7_RX				0x31e
-+			IMX95_PAD_GPIO_IO11__LPUART7_RTS_B			0x31e
-+			IMX95_PAD_GPIO_IO10__LPUART7_CTS_B			0x31e
-+		>;
-+	};
-+
-+	pinctrl_usdhc1_200mhz: usdhc1-200mhzgrp {
-+		bootph-pre-ram;
-+		fsl,pins = <
-+			IMX95_PAD_SD1_CLK__USDHC1_CLK			0x15fe
-+			IMX95_PAD_SD1_CMD__USDHC1_CMD			0x13fe
-+			IMX95_PAD_SD1_DATA0__USDHC1_DATA0		0x13fe
-+			IMX95_PAD_SD1_DATA1__USDHC1_DATA1		0x13fe
-+			IMX95_PAD_SD1_DATA2__USDHC1_DATA2		0x13fe
-+			IMX95_PAD_SD1_DATA3__USDHC1_DATA3		0x13fe
-+			IMX95_PAD_SD1_DATA4__USDHC1_DATA4		0x13fe
-+			IMX95_PAD_SD1_DATA5__USDHC1_DATA5		0x13fe
-+			IMX95_PAD_SD1_DATA6__USDHC1_DATA6		0x13fe
-+			IMX95_PAD_SD1_DATA7__USDHC1_DATA7		0x13fe
-+			IMX95_PAD_SD1_STROBE__USDHC1_STROBE		0x15fe
-+		>;
-+	};
-+
-+	pinctrl_usdhc1: usdhc1grp {
-+		bootph-pre-ram;
-+		fsl,pins = <
-+			IMX95_PAD_SD1_CLK__USDHC1_CLK			0x158e
-+			IMX95_PAD_SD1_CMD__USDHC1_CMD			0x138e
-+			IMX95_PAD_SD1_DATA0__USDHC1_DATA0		0x138e
-+			IMX95_PAD_SD1_DATA1__USDHC1_DATA1		0x138e
-+			IMX95_PAD_SD1_DATA2__USDHC1_DATA2		0x138e
-+			IMX95_PAD_SD1_DATA3__USDHC1_DATA3		0x138e
-+			IMX95_PAD_SD1_DATA4__USDHC1_DATA4		0x138e
-+			IMX95_PAD_SD1_DATA5__USDHC1_DATA5		0x138e
-+			IMX95_PAD_SD1_DATA6__USDHC1_DATA6		0x138e
-+			IMX95_PAD_SD1_DATA7__USDHC1_DATA7		0x138e
-+			IMX95_PAD_SD1_STROBE__USDHC1_STROBE		0x158e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
-+		bootph-pre-ram;
-+		fsl,pins = <
-+			IMX95_PAD_SD2_CLK__USDHC2_CLK			0x15fe
-+			IMX95_PAD_SD2_CMD__USDHC2_CMD			0x13fe
-+			IMX95_PAD_SD2_DATA0__USDHC2_DATA0		0x13fe
-+			IMX95_PAD_SD2_DATA1__USDHC2_DATA1		0x13fe
-+			IMX95_PAD_SD2_DATA2__USDHC2_DATA2		0x13fe
-+			IMX95_PAD_SD2_DATA3__USDHC2_DATA3		0x13fe
-+			IMX95_PAD_SD2_VSELECT__USDHC2_VSELECT		0x51e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
-+		bootph-pre-ram;
-+		fsl,pins = <
-+			IMX95_PAD_SD2_CD_B__GPIO3_IO_BIT0		0x31e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2: usdhc2grp {
-+		bootph-pre-ram;
-+		fsl,pins = <
-+			IMX95_PAD_SD2_CLK__USDHC2_CLK			0x158e
-+			IMX95_PAD_SD2_CMD__USDHC2_CMD			0x138e
-+			IMX95_PAD_SD2_DATA0__USDHC2_DATA0		0x138e
-+			IMX95_PAD_SD2_DATA1__USDHC2_DATA1		0x138e
-+			IMX95_PAD_SD2_DATA2__USDHC2_DATA2		0x138e
-+			IMX95_PAD_SD2_DATA3__USDHC2_DATA3		0x138e
-+			IMX95_PAD_SD2_VSELECT__USDHC2_VSELECT		0x51e
-+		>;
-+	};
-+};
++++ b/Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
+@@ -0,0 +1,150 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/cix,sky1-usbdp-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: CIX Sky1 USB/DP Combo PHY
++
++maintainers:
++  - Gary Yang <gary.yang@cixtech.com>
++
++description:
++  The CIX Sky1 USB/DP combo PHY provides one SuperSpeedPlus USB lane and
++  up to four DisplayPort lanes for a USB Type-C port. Which of the two
++  functions is in use depends on the Type-C alt mode and on the plug
++  orientation.
++
++allOf:
++  - $ref: /schemas/usb/usb-switch.yaml#
++
++properties:
++  compatible:
++    const: cix,sky1-usbdp-phy
++
++  reg:
++    maxItems: 1
++
++  "#phy-cells":
++    description: |
++      Cell allows setting the type of the PHY. Possible values are:
++      - PHY_TYPE_USB3
++      - PHY_TYPE_DP
++    const: 1
++
++  clocks:
++    maxItems: 1
++    description: PHY APB clock.
++
++  resets:
++    items:
++      - description: PHY core reset
++      - description: PHY APB preset
++
++  reset-names:
++    items:
++      - const: core
++      - const: apb
++
++  orientation-switch:
++    description:
++      The PHY handles Type-C plug orientation switching.
++    type: boolean
++
++  mode-switch:
++    description:
++      The PHY handles multiplexing of the USB and DisplayPort lanes.
++    type: boolean
++
++  cix,usbphy-syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: phandle to the S5 system controller
++          - description: PHY instance index within the system controller
++    description:
++      Phandle to the system controller used for Type-C plug orientation
++      control, followed by the PHY instance index.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      "#address-cells":
++        const: 1
++
++      "#size-cells":
++        const: 0
++
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Output endpoint of the PHY for USB, or for DisplayPort when
++          configured into 4-lane mode, which should point to the
++          SuperSpeed port of a USB Type-C connector.
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the USB controller.
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Incoming endpoint from the DisplayPort controller.
++
++    additionalProperties: false
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++  - clocks
++  - resets
++  - reset-names
++  - cix,usbphy-syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/cix,sky1.h>
++    #include <dt-bindings/reset/cix,sky1-s5-system-control.h>
++
++    usbc_phy0: phy@9030000 {
++        compatible = "cix,sky1-usbdp-phy";
++        reg = <0x09030000 0x40000>;
++        #phy-cells = <1>;
++        clocks = <&scmi_clk CLK_TREE_USB3C_DRD_PHY3_GATE>;
++        resets = <&s5_syscon SKY1_USB_DP_PHY0_RST_N>,
++                 <&s5_syscon SKY1_USB_DP_PHY0_PRST_N>;
++        reset-names = "core", "apb";
++        cix,usbphy-syscon = <&s5_syscon 0>;
++        orientation-switch;
++        mode-switch;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                endpoint {
++                    remote-endpoint = <&usb_c_connector>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                endpoint {
++                    remote-endpoint = <&usb3_controller>;
++                };
++            };
++
++            port@2 {
++                reg = <2>;
++
++                endpoint {
++                    remote-endpoint = <&dp_controller>;
++                };
++            };
++        };
++    };
 -- 
-2.25.1
+2.50.1
 
 
