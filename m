@@ -2,34 +2,34 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 994B3606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:56:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB82606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jT1YIeye;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=NIc/R2al
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWzdA0uI;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=d9r0+sI4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=p4zmPdPsDeiWHAtXZWhH+tPhJrTy6vvnSAwhPV5ND4Q=; b=jT1YIeyeYOnsae
-	jpCP+5tCFdrdYr63ZFxegaHLIolx2ekevkFPKyLohs+rwnxvptUq3Sqgr+Zb1OlgCSwMvg4htMRDp
-	XMrZj/z4qlhSgQzMY4NJqIFTRv92Gi++/gC+Fn/iTnj8cr+1rJp9PBskUsQBBMvsy68OnhiF+Gdfl
-	dl2W3Yh2jF8cPRbXxr61DiUJjkN8XOWnfTCSDbK34Ih56McYXy/YMMZsBPHwsLKkpsTg/80b31ZSb
-	KhUyJL3c/9HLrG9ckrmXIoFUYvoQdUoKpj5aF1ydNSZXgbJLNMmiGAa3q888zIgQorqkeLMh4VqCf
-	IVKP2WbjfItpjKI4w2AA==;
+	List-Owner; bh=80wam7NVKgH3O2F9cshM67R6DyozoJjvMXzF6HQQCyw=; b=uWzdA0uIVFjFIJ
+	xxEx0V4Ai8e6IywcZP7+CM5GUzkUSd6WncD31SjGg/YR8lI2xdBtyANEU6C+r7Af1zXpZrzIAYSN5
+	7Ug86eD/963werXrcYExTpUvdgK3TbTnClsZ3KXNDF6cym3We+ksLTlxG7Ykdv1v1iZWpyOIq8sac
+	EJJK7wzc5hEmQ1XgUJaof1A681v3dcRbFvyeUSG8eCMPtSwT/oEAXs1ccQmxf76otcjA1Xbu3q5Dz
+	bJ37fhIwU+s1Q0ORZLxNBSFSHIJiY55ZX/1pUvHVBpP9y/qD3lNtetM6M1hsuQaa7FRCKUMX/eYZr
+	gfz9nlhE8om8X206l0pw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzzH-00000004QG5-0FzW;
+	id 1xXzzH-00000004QH3-3Cwa;
 	Mon, 30 Nov 2026 11:56:03 +0000
-Received: from mail-m81211.xmail.ntesmail.com ([156.224.81.211])
+Received: from mail-m128215.netease.com ([103.209.128.215])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzwQ-00000004ODP-2yrU;
-	Mon, 30 Nov 2026 11:53:08 +0000
+	id 1xXzwW-00000004OLg-3ljW;
+	Mon, 30 Nov 2026 11:53:14 +0000
 Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e60;
-	Mon, 30 Nov 2026 19:53:02 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 568433e76;
+	Mon, 30 Nov 2026 19:53:08 +0800 (GMT+08:00)
 From: Damon Ding <damon.ding@rock-chips.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -62,28 +62,28 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v8 15/20] drm/exynos: exynos_dp: Unbind bridge when connector init fails
-Date: Mon, 30 Nov 2026 19:51:47 +0800
-Message-Id: <20261130115152.1797928-16-damon.ding@rock-chips.com>
+Subject: [PATCH v8 20/20] MAINTAINERS: Add entry for Analogix DP controller bridge
+Date: Mon, 30 Nov 2026 19:51:52 +0800
+Message-Id: <20261130115152.1797928-21-damon.ding@rock-chips.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22c4d215703a8kunm7cbe3259a5188f
+X-HM-Tid: 0aa22c4d3b4703a8kunm7cbe3259a518bd
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSk4dVh5LSEwaGktJSU9IQ1YVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSRpDVkhLTkoaGU5NGEkYHlYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pKQk1VSktLVUpCWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=NIc/R2al4GIrLQbfdGLdDmv/uFrTyJiUMMZxwCmWaYno2/JhdZ0Ykgzt1NskvnQaBdQltn2EbFRaknK8TKzmhoea6jg5c6hK19jcrg17KHwChZleZ0K9nmQb/jgT9lH+bw0QtzPcQfYntQoq2n1kWs+sqyX1ON4znAnUfNEt0is=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=p4zmPdPsDeiWHAtXZWhH+tPhJrTy6vvnSAwhPV5ND4Q=;
+	b=d9r0+sI4XACF0LJkGAgL5KSyPHKeWXUSVMQT67MRqvk3OBSIYYKKvyD53CCCgeBqbjTTgicbT68zNIX1hdo+/7jDZAtBW9aebjSshY92ExUdUHaa8mfWW78tH9BRFa6zeGZsvZ0SitAeQtWqIpnhe4JfSPsBUsUoC0OBvCh84lw=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=80wam7NVKgH3O2F9cshM67R6DyozoJjvMXzF6HQQCyw=;
 	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_035307_029619_DB0EC22C 
-X-CRM114-Status: UNSURE (   9.55  )
+X-CRM114-CacheID: sfid-20261130_035313_173594_5A5EF17C 
+X-CRM114-Status: UNSURE (   8.17  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -104,40 +104,37 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The exynos_dp_bind() returns without unwinding analogix_dp_bind() when
-drm_bridge_connector_init() fails.  The aux device registered by
-analogix_dp_bind() is then left behind with a dangling drm_dev
-pointer, which could be accessed on later AUX transfers.
+Add a MAINTAINERS entry for the Analogix DP controller bridge, covering
+the core bridge driver, its register helpers, the public header and the
+DT binding, so that get_maintainer.pl routes related patches correctly.
 
-Call analogix_dp_unbind() in the error path to release the aux device.
-
-Fixes: 99a49ff5ef7a ("drm/bridge: analogix_dp: Apply drm_bridge_connector helper")
-Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-
 ---
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Changes in v6:
-- Add Tested-by tag.
-
-Changes in v7:
-- Add Fixes tag.
----
- drivers/gpu/drm/exynos/exynos_dp.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpu/drm/exynos/exynos_dp.c b/drivers/gpu/drm/exynos/exynos_dp.c
-index 572e261e09da..86dc53014fff 100644
---- a/drivers/gpu/drm/exynos/exynos_dp.c
-+++ b/drivers/gpu/drm/exynos/exynos_dp.c
-@@ -121,6 +121,7 @@ static int exynos_dp_bind(struct device *dev, struct device *master, void *data)
- 	if (IS_ERR(connector)) {
- 		ret = PTR_ERR(connector);
- 		dev_err(dp->dev, "Failed to initialize bridge_connector\n");
-+		analogix_dp_unbind(dp->adp);
- 		return ret;
- 	}
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 95a897dee61b..fc839f2cfebf 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8237,6 +8237,17 @@ S:	Supported
+ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+ F:	drivers/gpu/drm/sun4i/sun8i*
  
++DRM DRIVER FOR ANALOGIX DISPLAYPORT BRIDGE
++M:	Damon Ding <damon.ding@rock-chips.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	Documentation/devicetree/bindings/display/bridge/analogix,dp.yaml
++F:	drivers/gpu/drm/bridge/analogix/Kconfig
++F:	drivers/gpu/drm/bridge/analogix/Makefile
++F:	drivers/gpu/drm/bridge/analogix/analogix_dp_*
++F:	include/drm/bridge/analogix_dp.h
++
+ DRM DRIVER FOR APPLE TOUCH BARS
+ M:	Aun-Ali Zaidi <admin@kodeit.net>
+ M:	Aditya Garg <aditya.garg@linux.dev>
 -- 
 2.34.1
 
