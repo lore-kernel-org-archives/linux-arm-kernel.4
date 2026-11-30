@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2537F606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39934606A32E
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=enK5zmoB;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hzTmDRN+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0IsY5RoR;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jFxNtOyp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1LjzE4HY3wSlceypoFbFZx1ixma33P0KAUdMU1Gpa40=; b=enK5zmoBDXAGQO
-	TvFXHxoGO6d4Mm6PUEPyDfJVjun9Hx7U+20hc+2QYGJDIXz8tq/8aEuiiLhKXXWb73XajAVNkStfy
-	n7wVBQNGImPjbv8y/kZ5n5WcGeyCQ+KKtsUv4HIzVlSboiki/wv4UVO39Pa1a1TtxI9RXGWwWJYkx
-	MmgE+8Vy6yXyIpj2ozqZDpIkY8nO+idSlJiG2/VB14qmfftqlvIFXq8rCr48axArn7UY2uokTgzom
-	/ENlGiGQfTW61o0/h//4vQfPTgKO26Sagi/0B8Zvqz+Aer5xajaIFdp4PChjCjuAU4oBDz1D+jWmq
-	5YxEcrbX8rZbJBqAwSCg==;
+	List-Owner; bh=1C92UFzj0oki93jACZq/4dbln4w+bX8TCn8H9EwpSdg=; b=0IsY5RoRoMcsVn
+	NYk312a7MRHfIAEfZa69DXo6clIZRkmZQeXDzuBXFUQrNM7hFsML4lew5uyGjSaptSFiI/IpTMi7I
+	IllRWLC3+9o9apZ0nWTQN905sEz1g0MweuZPHHm1wdJjpr+LR+QOhIbOvUJzV+MR68x1Nory2d/bO
+	luUsuO8WEdCiAnFczFPW6x4j0wsuZTldabyR2ZCQ0oYsLMj8tyNFw5pwx4X7j67jtHMa4ig3K1XI5
+	1Wl30u4A388MhkphnULAl0WjMEKYgDh1G8Bs5wul4c/wSaZGUu/G1CgHbtPCYJia51OdzC0WPt7zR
+	WCHwZmiarGLm6nE2eEkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3l2-000000057Z6-3g5P;
-	Mon, 30 Nov 2026 15:57:36 +0000
+	id 1xY3l1-000000057Vp-30LL;
+	Mon, 30 Nov 2026 15:57:35 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kO-000000056qO-2mmy
+	id 1xY3kK-000000056fP-2RY6
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:57:01 +0000
+	Mon, 30 Nov 2026 15:56:53 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 61E7E1655;
-	Mon, 30 Nov 2026 07:56:53 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 59C7416F2;
+	Mon, 30 Nov 2026 07:56:49 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 59CFE3F86F;
-	Mon, 30 Nov 2026 07:56:54 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9C2CF3F86F;
+	Mon, 30 Nov 2026 07:56:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054216; bh=ILjmzqxapFZYdEtLsg1HVNKcJLgK/SjuHT8yDx+/hT4=;
+	t=1796054212; bh=iRc5/qtZdlJsYuV3n+wFCTGtz6D6zuuSWpYxbtsdfbg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hzTmDRN+HUQ/4ypi7lp8BGmYYkglLhR4baxirZL9cr5uUKmPvEpHxcjlxI7/x6Q8J
-	 LgwMniwVCbs0peBWTzU4p/vSWL2Z3ycK9wx7S64NhQFmJQJi1810dr9SQeg/aeBEAM
-	 E0HmiVjxLM9CU6WdAchv3J7BVMc6m39Cu5xUAvmo=
+	b=jFxNtOypIqZosJv87mnIYbwZOBhHu3fXPO7TDwZ6jCei2D4LMgW0boZbdWSi3Hv44
+	 Dw4TmgZ6oDXMO5WMch24bHoFB9cIMxCCEYpIOxurGpgGr+8Da5hsS2EYt7ZgWI/WJY
+	 DZdP8jIW7/y1a7C6TCwL/bodDTRHJc8GO2+A4Ivg=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 37/44] arm64: nmi: Select HAVE_PERF_EVENTS_NMI for FEAT_NMI
-Date: Mon, 30 Nov 2026 15:54:59 +0000
-Message-Id: <20261130155506.118408-38-vladimir.murzin@arm.com>
+Subject: [PATCH v3 35/44] arm64: kprobes: Disable NMIs
+Date: Mon, 30 Nov 2026 15:54:57 +0000
+Message-Id: <20261130155506.118408-36-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075656_742566_FB8A0144 
-X-CRM114-Status: GOOD (  10.07  )
+X-CRM114-CacheID: sfid-20261130_075652_658986_72E12935 
+X-CRM114-Status: GOOD (  10.24  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,28 +82,55 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HAVE_PERF_EVENTS_NMI is currently selected only when pseudo-NMIs are
-enabled. FEAT_NMI also allows performance events to use NMI context,
-so select HAVE_PERF_EVENTS_NMI when ARM64_NMI is enabled.
+Kprobes masks all DAIF exceptions to keep things simple and avoid
+nested exceptions. With FEAT_NMI, that is no longer enough. Mask
+ALLINT as well to ensure things stay simple.
 
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm64/kernel/probes/kprobes.c | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 780544519571..677e67119c22 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -216,7 +216,7 @@ config ARM64
- 	select HAVE_MOD_ARCH_SPECIFIC
- 	select HAVE_NMI
- 	select HAVE_PERF_EVENTS
--	select HAVE_PERF_EVENTS_NMI if ARM64_PSEUDO_NMI
-+	select HAVE_PERF_EVENTS_NMI if (ARM64_PSEUDO_NMI || ARM64_NMI)
- 	select HAVE_PERF_REGS
- 	select HAVE_PERF_USER_STACK_DUMP
- 	select HAVE_REGS_AND_STACK_ACCESS_API
+diff --git a/arch/arm64/kernel/probes/kprobes.c b/arch/arm64/kernel/probes/kprobes.c
+index 68f4271ce02f..0e9bb98d2b27 100644
+--- a/arch/arm64/kernel/probes/kprobes.c
++++ b/arch/arm64/kernel/probes/kprobes.c
+@@ -208,17 +208,27 @@ static void __kprobes set_current_kprobe(struct kprobe *p)
+  * the kprobe state is per-CPU and doesn't get migrated.
+  */
+ static void __kprobes kprobes_save_local_irqflag(struct kprobe_ctlblk *kcb,
+-						struct pt_regs *regs)
++						 struct pt_regs *regs)
+ {
+-	kcb->saved_irqflag = regs->pstate & DAIF_MASK;
+-	regs->pstate |= DAIF_MASK;
++	arm64_exc_hwstate_t next = arm64_exc_hwstate_of_context(CRITICAL_CONTEXT);
++
++	kcb->saved_irqflag = arm64_exc_hwstate_of_regs(regs).flags;
++
++	regs->pstate &= ~(DAIF_MASK | PSR_ALLINT_BIT);
++
++	regs->pstate |= next.daif;
++	regs->pstate |= next.allint;
+ }
+ 
+ static void __kprobes kprobes_restore_local_irqflag(struct kprobe_ctlblk *kcb,
+-						struct pt_regs *regs)
++						    struct pt_regs *regs)
+ {
+-	regs->pstate &= ~DAIF_MASK;
+-	regs->pstate |= kcb->saved_irqflag;
++	arm64_exc_hwstate_t prev = {.flags = kcb->saved_irqflag};
++
++	regs->pstate &= ~(DAIF_MASK | PSR_ALLINT_BIT);
++
++	regs->pstate |= prev.daif;
++	regs->pstate |= prev.allint;
+ }
+ 
+ static void __kprobes setup_singlestep(struct kprobe *p,
 -- 
 2.34.1
 
