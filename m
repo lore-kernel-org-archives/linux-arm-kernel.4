@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4302606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5770C606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z4mgeMHf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONhVwUEp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=swR2b5Z4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOkMdy0W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Oe42gaI5QGTfgbdVeMa4g0d5zxUPdWOmaHHBNx6ok1A=; b=z4mgeMHfbqa/oClR/D3trvc6Ku
-	htGmhTk/fVeCVw6dg4nWw/Jrz2ePmz0JtfwHYusHaiOC/EkkPhAAig3xfDkDuOQxbROdQ5fHHV99T
-	yjC6bwhUgXA7oPPns76kWjS+Rep+RDgEYwj813QSwbz5+YnzdLET/LUc4rRDmyzAs3j6AxxucfgaI
-	kzfbBorNJRfs4UuSNypRao/3Ympx/nlP1f3kdlNE77gw373CH3pX45cUgDDBeBuvD1pV5pXGS6oyC
-	6s4cJDJz3auczWMHoA3yJc8HewiOvr5N6HqdnDk7sZENhZaJkX6agi7r6O2nJLowqMSrjgnFIolG+
-	UObU+QMQ==;
+	bh=npIUxjq1jUWwONZ2IWbIAM5DTw7cwqbCk+mqGoTy5Gw=; b=swR2b5Z4ePyLXQnQ89S9GbkBv/
+	0Qk9o6yYahyPRVLMBmRl2ZnOvOGxhDT8cE4PeF8K0inRlfq9V8iwfMEkb8veCbNLkCuW6XC71KBg/
+	tqba1rdwtFbftpjrzTDM3Erae9lvwvgVfBMeUN4mc7EHZCfFgPPyFGFoWrWYBb7RkaFyNuJ1xAe/R
+	OieNv/2lriMZoH9EOjeqP+gtVA8ajLQpNvz6ap5NZwGkck2VnDJA7pn22OxttdgUwB6O0TN7joY5T
+	65VZ3sYWJ9sMOtAp81WsCLtfmbBfeqoqhIIP0rW0fDXao7ptmajqJJri1RrC6EhMXJZJ/UyWLu9yb
+	cTts5ziQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqsh-00000002vUf-1Q3t;
+	id 1xXqsh-00000002vUN-113K;
 	Mon, 30 Nov 2026 02:12:39 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrx-00000002vAY-1GGz
+	id 1xXqrw-00000002vAH-40qG
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 30 Nov 2026 02:11:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BA48461934;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C8934442E;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CD021F000C1;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62F461F00919;
 	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796004712;
-	bh=Oe42gaI5QGTfgbdVeMa4g0d5zxUPdWOmaHHBNx6ok1A=;
+	bh=npIUxjq1jUWwONZ2IWbIAM5DTw7cwqbCk+mqGoTy5Gw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ONhVwUEpVzt1ym+FKsTCTrtZn/cYu2zYb8n3b44FLRP0W+q72F4OivIC9qIDPSTaO
-	 aOAgLPjpi+cir00Fn5xyqhjNTuNYdBvHkIU2YAaMV377xq0RIAvadAJGO/TWCc1vIA
-	 dacuzn33pCR7ffJCoZRg7jXP8RZ8MZw9Ne14S5qe4b/PKvDCY7yb+FyBFM3nKAJbyj
-	 EI+d6gHR3HTjVtJyli2goloK2QBbSIR3migZ8tKu9K32tjuYOFx57U3LEfv4A3jZN9
-	 qXe857DBKPSm7coZ0fibJ0KWMWGdayR3ywUkUo7jdoQhpI6pmv/Vg3GwpWtiszuj7q
-	 /+Yur19bR1TVw==
+	b=cOkMdy0WgOHEa2q9Dtd0gTjYrbJ/s7AYJJ0VqL7Td1MwXO72jw5elPcZJ5zEin7Af
+	 hx3N7bi/UrqNEMAlzvA8QvLfkCH8GfRY+9dPcJ3aCdECmUgwJ3o3oFY7Ne3AEOLppX
+	 JSD6rB5EmNt0Uzb55D9vO86fJnsM3LjrMDUEOfnesm20+rH7NKtLSNGqoIrdL/pNBw
+	 k8qfTO7E9lYDfLGIqM90GtbftGhkm0b3E9vtmkpCr9oDfTxGBMf1cTMjg70wbIPTyf
+	 eP3aJts3f+TxPCo4tSlO//KEa8wlerLdFqJxI5M5sPeVVHpfxEx1CbvqWD/Br1HgaK
+	 oH1UWJMivdNIw==
 Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Stephen Boyd <sboyd@kernel.org>, linux-clk@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, Frank Li <Frank.Li@nxp.com>, imx@lists.linux.dev, 
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] clk: imx: Drop unnecessary i.MX50 IIM clock toggling
-Message-ID: <20261130-positive-complex-kraken-3f195f@quoll>
-References: <179598034157.2.12985192856369003609.pattern-ext-123.20@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	linux-clk@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+	Brian Masney <bmasney+clk@redhat.com>, Peng Fan <peng.fan@nxp.com>, 
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev
+Subject: Re: [PATCH] clk: imx5: Check the IIM clock before reading the i.MX53
+ revision
+Message-ID: <20261130-screeching-unbiased-earthworm-d758d5@quoll>
+References: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598034157.2.12985192856369003609.pattern-ext-123.20@gmail.com>
+In-Reply-To: <179598034195.2.4863762640537317638.pattern-ext-124.21@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,25 +82,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> During early boot, mx50_clocks_init() prepares and enables the IIM gate
-> to print a fixed silicon revision. If IIM gate registration fails,
-> imx_check_clocks() logs the error and initialization continues.
-> clk_prepare() then dereferences the error pointer. If preparation of a
-> valid gate fails, clk_disable_unprepare() still runs and can warn about
-> missing enable and prepare references.
+> During i.MX53 device-tree boot, mx53_clocks_init() reads the silicon
+> revision from the IIM after calling clk_prepare_enable(). The IIM gate
+> registration can return an error pointer that clk_prepare() dereferences.
+> If a valid clock fails to prepare or enable, the callback still reads
+> the IIM without acquiring its clock and then attempts an unmatched
+> disable and unprepare.
 > 
-> Drop both IIM clock calls. The revision helper only prints its
-> arguments, so it can log the fixed revision without the IIM clock.
+> Use the existing registration diagnostic and skip the revision read
+> when the IIM gate failed to register. Log prepare or enable failures,
+> and read the revision and release the clock only after a successful
+> acquisition. Continue USB and UART clock setup in all cases.
 > 
-> Verified by source and diff review,
-> checkpatch, and an ARM imx_v6_v7_defconfig build of clk-imx5.o.
-> Runtime or hardware reproduction was not performed.
+> Verified the control flow by source
+> inspection, cross-built clk-imx5.o with ARM imx_v6_v7_defconfig, and ran
+> git diff --check and checkpatch. No runtime or hardware reproduction
+> was performed.
 > 
-> Fixes: 7a9cc1ad213d ("ARM: imx: add clocking support code for the IMX50 SoC")
+> Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/clk/imx/clk-imx5.c | 2 --
->  1 file changed, 2 deletions(-)
+>  drivers/clk/imx/clk-imx5.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
