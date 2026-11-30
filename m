@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26010606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 23:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAC0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 23:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jk9rjj8x;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9LJiQHe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgUJwdKL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYJ21b0X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,36 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=; b=jk9rjj8x+1J6/i+McIAYjRPBJ2
-	goXFIzL+wepbj2bEHim3ZO6fs52HmIBZ34HSaLERU0qYvBjyD02ATaGWRsiQgfi7DH8EXJB1GNI2l
-	HiuFA1djg6aLHBf+WyrOLk/Qce3O0t14zLtWZq5fiRsPBhS5AnuUAvr33d3NHkZF1lJDfDP6l8V7x
-	+ZdcI2z92gVQU4c+qGTtPX2zueudw5B0sV0YIO6ueoeHa5p0AkguJxyTLLGjKSXHuRKhTgGItX6jP
-	RxSzswDgEWqLofP+0ObsQqnBOoCsmKxJEgfLrTVVELAhwPp8N72PauzNfkRKn/a9MmCuOx3QIU0P7
-	Dvv/Ln6g==;
+	bh=j2Ct9/fQqnfPO56804LeVRNuEuW1RPq5noSLHPgRrX4=; b=VgUJwdKLHgbz6PYL94fo45hs9I
+	mkAx1cPOVJDH2qmRDq4mvXFTBdNeqARHbQrt2f+z+NwoQPypRJbV6daWQJbxreN4LO5djp9SEfqhs
+	5t91Hkn1S4oTc4M4YczUEyBcfBrbg967oJTx48r11eqCUjHjZlmiLszzByrngxSl6w/J4ebpbTVAX
+	BFuuLld6dmnQ+KAq+P8pzal/NANJJqiq4SkcYpeWBSeL6cxgtJEBfXKn1WHi4QDofCC5fmew4K7qV
+	eHD+ld3GHaxYwLSulm2c/yxn7q0MwBVgjwG6Mi3g26nDri5RMbaecyCrFmRGNK7NJzK0NDhafuoNs
+	c5YD07bA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYB7x-000000064r7-11EH;
-	Mon, 30 Nov 2026 23:49:45 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYB88-000000064tO-00MI;
+	Mon, 30 Nov 2026 23:49:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYB6K-00000006493-1BIX;
-	Mon, 30 Nov 2026 23:48:09 +0000
+	id 1xYB5v-000000063yy-1oKX;
+	Mon, 30 Nov 2026 23:47:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0B41E430AA;
-	Mon, 30 Nov 2026 23:48:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7D51F000C1;
-	Mon, 30 Nov 2026 23:48:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E82C345060;
+	Mon, 30 Nov 2026 23:47:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B611F00897;
+	Mon, 30 Nov 2026 23:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082483;
-	bh=bIajpiT0Hvtql4Hp/JHI8Hh0uDoKgsh2uvil89ddgfE=;
+	s=k20260515; t=1796082458;
+	bh=j2Ct9/fQqnfPO56804LeVRNuEuW1RPq5noSLHPgRrX4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f9LJiQHezgBO50aCcfFMZdFfNgqmv/jpVvfrSC8I96ZEwY75+ELtzu8pVou4FfE3F
-	 j0lsRhe07fFL6Wg0FvV7lwgUhztHG7/iXgAMWpnL3vhpfpiHN5fBGEDLoX7QvjayDX
-	 887q15AQcLiTAhrg5np4OcbBDsERLP6PXSugUEk6Wi7CcC8fB4sF+QlF66pOyalxJc
-	 7WyrxPZNjKt7yleZy+4iglG8CXbtlr/bdNRGak5G8fE9YP2v+Mx+Ps9kFIEVwp7kUw
-	 g8kz9YN0HJl9NivzhR7axCCkR5rvOSJvZutr3ZIOLkth5c5doAU0FBslJDj1Oi1XVt
-	 jwaGRtEYbP7pA==
-Subject: Re: [PATCH net-next v23 15/15] net: airoha: add phylink support
+	b=EYJ21b0XbWCoDWKHJ2IJB+c0qbehb+NlJlA31lsvHLuGUax2Acmhu2vajIagMFAB9
+	 4sickvy0HyQ+ytdnJ1/fIpdq+3hRld+rV2Et0N8ic6GqlwkkAEjtXWihwqsewq3Awa
+	 0JB+fiKhO+6u6AhZbXOSwPWkSnnZSlUA7EA+YCfzvSCMtm3HyaAgSB0MWpUQQ4zUl2
+	 wmdFBBlP1vRo1hLRCznmDKIObD6iBC2XxlRWccRrrkcIACschI8NshI0QJ4k/UUAfz
+	 hTPva7igPTskd1CQU5uck0IVsLjfx/xYgnvGqc4QMM/aDVF+nhxFfR7KCyKDfZCoWf
+	 U3f4w43FpZztQ==
+Subject: Re: [PATCH net-next v23 04/15] net: pcs: implement Firmware node
+ support for PCS driver
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -57,11 +58,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:48:01 +0000
-Message-ID: <179608248143.3146.12006385619749340136@kernel.org>
-In-Reply-To: <20261129230558.612526-16-ansuelsmth@gmail.com>
-References: <20261129230558.612526-16-ansuelsmth@gmail.com>
-X-sashiko-severity: High
+Date: Mon, 30 Nov 2026 23:47:36 +0000
+Message-ID: <179608245661.3146.13401336858923870000@kernel.org>
+In-Reply-To: <20261129230558.612526-5-ansuelsmth@gmail.com>
+References: <20261129230558.612526-5-ansuelsmth@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -79,14 +80,15 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -94,234 +96,273 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch turns three device-tree properties into hard
-  requirements without updating the DT binding or saying so in the…
-- [Medium] The hardware flow-control state does not follow the pause
-  result that phylink negotiates and reports.
-- [Medium] For GDM2/3/4, airoha_setup_phylink() sets mac_capabilities to
-  include MAC_10 | MAC_100 | MAC_1000.
-- [Low] The commit message does not fully describe what the patch does.
+- [Medium] The new helpers make `#pcs-cells` mandatory on every PCS node
+  that `pcs-handle` points to.
+- [Low] `fwnode_phylink_pcs_count()` (drivers/net/pcs/pcs.c:229-241)
+  stops at the first non-zero return from…
+- [Low] Concern: `fwnode_pcs_get()`/`fwnode_phylink_pcs_parse()` hand out
+  raw `struct phylink_pcs` pointers with no reference count or put API,…
+- [Low] The `!CONFIG_FWNODE_PCS` stubs in include/linux/pcs/pcs.h return
+  different error codes from the real implementation for the same…
+- [Low] `fwnode_parse_pcsspec()` has a name-based lookup branch (`if
+  (name)` → `fwnode_property_match_string(fwnode, "pcs-handle-names",…
+- [Low] include/linux/pcs/pcs-provider.h does not compile on its own.
 
 --
 
-net: airoha: add phylink support
+net: pcs: implement Firmware node support for PCS driver
 
-This adds phylink support to every GDM port of the airoha ethernet
-driver. GDM1 uses the internal interface. GDM2/3/4 look up PCS instances
-through pcs-handle. Phylink is connected and started in ndo_open, stopped
-in ndo_stop, GDM4 MBI fragment sizes are programmed on link up, and
-get/set_link_ksettings now go through phylink.
+This adds a small provider API. PCS drivers can register PCS instances
+against a firmware node with an xlate callback, and a devm variant is
+included. Consumers get fwnode_pcs_get(), and MAC drivers get
+fwnode_phylink_pcs_count() and fwnode_phylink_pcs_parse() for PCS
+described through the "pcs-handle" property.
 
-> Add phylink support for each GDM port. For GDM1 add the internal interface
-> mode as the only supported mode. For GDM2/3/4 add the required
-> configuration of the PCS to make the external PHY or attached SFP cage
-> work.
+> diff --git a/drivers/net/pcs/pcs.c b/drivers/net/pcs/pcs.c
+> new file mode 100644
+> index 0000000000000..a0b3681db54bf
+> --- /dev/null
+> +++ b/drivers/net/pcs/pcs.c
+> @@ -0,0 +1,279 @@
+
+[ ... ]
+
+> +static void fwnode_pcs_free_provider(struct fwnode_pcs_provider *pp)
+> +{
+> +	struct phylink_pcs *pcs, *tmp;
+> +
+> +	mutex_lock(&fwnode_pcs_mutex);
+> +	list_for_each_entry_safe(pcs, tmp, &pp->pcss, provider_list) {
+> +		list_del(&pcs->provider_list);
+> +		pcs->provider = NULL;
+> +	}
+> +	mutex_unlock(&fwnode_pcs_mutex);
 
 [Severity: Low]
-This isn't a bug, but is this description accurate for this patch?
+fwnode_pcs_get() and fwnode_phylink_pcs_parse() return raw struct
+phylink_pcs pointers. They take no reference and there is no put API.
+On removal this only clears pcs->provider and provider_list.
 
-The MAC driver change does not touch any PCS registers. It only fills
-pcs_interfaces, num_possible_pcs and fill_available_pcs in phylink_config
-so PCS instances can be looked up through pcs-handle. The PCS programming
-itself is in the separate "net: pcs: airoha: add PCS driver for Airoha
-AN7581 SoC" commit.
+Could a consumer that stored the pointer keep using it after the provider
+frees its PCS?
 
-The message also leaves out the one MAC-side hardware change. On link up,
-GDM4 now writes speed-dependent TX/RX fragment sizes into the SGMII0 or
-SGMII1 field of the new REG_FE_GDM4_TMBI_FRAG and REG_FE_GDM4_RMBI_FRAG
-registers, protected by a new per-port link_lock mutex.
+This patch has no consumer yet. Later in the series, "net: phylink:
+support PCS provider release" makes fwnode_pcs_del_provider() call a
+FWNODE_PCS_PROVIDER_DEL notifier before fwnode_pcs_free_provider().
+phylink handles that notifier under pcs_list_mutex, so the intended
+consumer is covered.
 
-The "Nothing to do in MAC, everything is handled in PCS" comments on
-airoha_mac_config() and airoha_mac_link_down() are also misleading,
-because airoha_mac_link_up() does program FE state for GDM4.
-
-> diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/ethernet/airoha/airoha_eth.c
-> index 044ad0302ef35..e41dfad58b258 100644
-> --- a/drivers/net/ethernet/airoha/airoha_eth.c
-> +++ b/drivers/net/ethernet/airoha/airoha_eth.c
+That leaves a non-phylink caller of the exported fwnode_pcs_get(), and
+there is none in the tree. Would it help to document that such callers
+have to handle provider removal themselves?
 
 [ ... ]
 
-> @@ -3752,6 +3790,155 @@ bool airoha_is_valid_gdm_dev(struct airoha_eth *eth,
->  	return false;
->  }
->  
-> +/* Nothing to do in MAC, everything is handled in PCS */
-> +static void airoha_mac_config(struct phylink_config *config, unsigned int mode,
-> +			      const struct phylink_link_state *state)
+> +static int fwnode_parse_pcsspec(const struct fwnode_handle *fwnode,
+> +				unsigned int index, const char *name,
+> +				struct fwnode_reference_args *out_args)
 > +{
+> +	if (!fwnode)
+> +		return -EINVAL;
+> +
+> +	if (name) {
+> +		int ret;
+> +
+> +		ret = fwnode_property_match_string(fwnode, "pcs-handle-names",
+> +						   name);
+
+[Severity: Low]
+This isn't a bug, but can this branch ever run? __fwnode_pcs_get() has
+only one caller, fwnode_pcs_get(), and it always passes con_id as NULL:
+
+    return __fwnode_pcs_get(fwnode, index, NULL);
+
+Neither this patch nor the rest of the series adds a by-name lookup API,
+and the commit message doesn't mention name-based lookup.
+
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		index = ret;
+> +	}
+> +
+> +	return fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +						  "#pcs-cells", 0, index,
+> +						  out_args);
+> +}
+
+[Severity: Medium]
+Does a non-NULL nargs_prop here make #pcs-cells mandatory on every node
+that pcs-handle points to?
+
+On OF, of_fwnode_get_reference_args() does:
+
+	if (nargs_prop)
+		ret = of_parse_phandle_with_args(to_of_node(fwnode), prop,
+						 nargs_prop, index, &of_args);
+	else
+		ret = of_parse_phandle_with_fixed_args(to_of_node(fwnode), prop,
+						       nargs, index, &of_args);
+
+So the nargs = 0 fallback is never used. of_parse_phandle_with_args()
+uses a cell_count of -1. If the target node has no #pcs-cells,
+of_phandle_iterator_next() logs "could not get #pcs-cells" and returns
+-EINVAL.
+
+The generic binding in ethernet-controller.yaml describes pcs-handle as
+bare phandles and doesn't mention #pcs-cells:
+
+  pcs-handle:
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    items:
+      maxItems: 1
+
+None of the in-tree DTS files that use pcs-handle set #pcs-cells on the
+referenced node.
+
+On such a DT, wouldn't fwnode_pcs_get() return -EINVAL and
+fwnode_phylink_pcs_count() return 0? fwnode_phylink_pcs_parse() would
+pass the fwnode_property_present() check and then return -EINVAL to the
+MAC.
+
+The commit message says these helpers are:
+
+    "provided for MAC drivers that declare PCS in DT or ACPI"
+
+but no existing PCS description seems to work with them.
+
+The custom xlate case also conflicts with the generic schema. Later in
+the series the Airoha binding gives airoha,an7581-pcs-pcie
+#pcs-cells = <1>, so a consumer needs pcs-handle = <&pcs N>. That is two
+cells per item, but ethernet-controller.yaml still has items: maxItems: 1
+at the end of the series.
+
+Should the lookup fall back to 0 cells when #pcs-cells is absent? Or
+should the generic binding be updated in a way that still covers
+existing DTs?
+
+[ ... ]
+
+> +unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
+> +{
+> +	struct fwnode_reference_args out_args;
+> +	unsigned int index = 0;
+> +	int ret;
+> +
+> +	while (true) {
+> +		ret = fwnode_property_get_reference_args(fwnode, "pcs-handle",
+> +							 "#pcs-cells", 0, index,
+> +							 &out_args);
+> +		/* We expect to reach an -ENOENT error while counting */
+> +		if (ret)
+> +			break;
+
+[Severity: Low]
+Is any error supposed to end the count here, or only -ENOENT? A missing
+#pcs-cells, a phandle that doesn't resolve, or a malformed cell count
+gives -EINVAL. In that case this returns the partial index, and the
+caller can't tell that anything went wrong.
+
+fwnode_phylink_pcs_parse() returns that same -EINVAL for the same node,
+so the two helpers disagree. The kernel-doc also says this counts all
+PCS references in the firmware node.
+
+Later in the series airoha_eth.c sets config->num_possible_pcs from
+fwnode_phylink_pcs_count(). A short count means the later entries are
+never scanned.
+
+A count of 0 makes phylink_create() fail with "pcs_interfaces,
+num_possible_pcs and fill_available_pcs must be set together" instead
+of reporting the real parse error.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs-provider.h b/include/linux/pcs/pcs-provider.h
+> new file mode 100644
+> index 0000000000000..6b03a635f73c0
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs-provider.h
+> @@ -0,0 +1,72 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef __LINUX_PCS_PROVIDER_H
+> +#define __LINUX_PCS_PROVIDER_H
+> +
+> +struct fwnode_pcs_provider;
+> +
+
+[ ... ]
+
+> +struct phylink_pcs *fwnode_pcs_simple_xlate(struct fwnode_reference_args *pcsspec,
+> +					    void *data);
+
+[Severity: Low]
+This header has no includes and forward-declares only struct
+fwnode_pcs_provider. Its prototypes also use struct
+fwnode_reference_args, struct fwnode_handle, struct device and struct
+phylink_pcs.
+
+If a provider includes it before linux/fwnode.h, linux/device.h and
+linux/phylink.h, won't GCC warn that those structs are declared inside
+the parameter list? It would then report conflicting types against the
+real declarations.
+
+pcs.h has !CONFIG_FWNODE_PCS stubs, but this header doesn't, and pcs.o
+is only built for obj-$(CONFIG_FWNODE_PCS). Would a provider driver that
+doesn't select FWNODE_PCS fail to link against
+fwnode_pcs_add_provider(), devm_fwnode_pcs_add_provider() and
+fwnode_pcs_simple_xlate()?
+
+The users in this series only avoid both problems through their include
+order and the select FWNODE_PCS in PCS_AIROHA.
+
+[ ... ]
+
+> diff --git a/include/linux/pcs/pcs.h b/include/linux/pcs/pcs.h
+> new file mode 100644
+> index 0000000000000..b3bb158002d5a
+> --- /dev/null
+> +++ b/include/linux/pcs/pcs.h
+> @@ -0,0 +1,74 @@
+
+[ ... ]
+
+> +#else
+> +static inline struct phylink_pcs *fwnode_pcs_get(const struct fwnode_handle *fwnode,
+> +						 unsigned int index)
+> +{
+> +	return ERR_PTR(-ENOENT);
 > +}
 > +
-> +static void airoha_mac_link_up(struct phylink_config *config, struct phy_device *phy,
-> +			       unsigned int mode, phy_interface_t interface,
-> +			       int speed, int duplex, bool tx_pause, bool rx_pause)
+> +static inline unsigned int fwnode_phylink_pcs_count(struct fwnode_handle *fwnode)
 > +{
-> +	struct airoha_gdm_dev *dev = container_of(config, struct airoha_gdm_dev,
-> +						  phylink_config);
-> +	struct airoha_gdm_port *port = dev->port;
-> +	struct airoha_eth *eth = dev->eth;
-> +	u32 frag_size_tx, frag_size_rx;
+> +	return 0;
+> +}
 > +
-> +	/* TX/RX frag is configured only for GDM4 */
-> +	if (port->id != AIROHA_GDM4_IDX)
-> +		return;
-
-[Severity: Medium]
-Should tx_pause and rx_pause be applied to the hardware somewhere?
-
-airoha_setup_phylink() advertises MAC_SYM_PAUSE | MAC_ASYM_PAUSE on every
-GDM port. Phylink will negotiate pause and pass the result here, but
-airoha_mac_link_up() never uses it, and airoha_mac_config() and
-airoha_mac_link_down() are empty. GDM_INGRESS_FC_EN_MASK in
-REG_GDM_INGRESS_CFG is never written by the driver either.
-
-The only flow-control programming is in the PCS driver:
-
-drivers/net/pcs/airoha/pcs-airoha-common.c:airoha_pcs_config() {
-    ...
-	regmap_update_bits(maps->pcs_mac, AIROHA_PCS_XFI_MAC_XFI_GIB_CFG,
-			   AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN,
-			   permit_pause_to_mac ?
-				AIROHA_PCS_XFI_TX_FC_EN | AIROHA_PCS_XFI_RX_FC_EN :
-				0);
-    ...
-}
-
-permit_pause_to_mac comes from link_config.pause & MLO_PAUSE_AN, and
-phylink_create() defaults link_config.pause to MLO_PAUSE_AN. No
-.get_pauseparam or .set_pauseparam is routed to phylink, so the user
-cannot change this.
-
-If the link partner advertises no pause, or only asymmetric pause, would
-the XFI MAC still send and honour PAUSE frames in both directions?
-ethtool would then report a different pause state from the one the
-hardware is actually using.
-
-[ ... ]
-
-> +static int airoha_setup_phylink(struct net_device *netdev)
+> +static inline int fwnode_phylink_pcs_parse(struct fwnode_handle *fwnode,
+> +					   struct phylink_pcs **available_pcs,
+> +					   unsigned int num_pcs)
 > +{
+> +	return -EOPNOTSUPP;
+> +}
+> +#endif
 
-[ ... ]
+[Severity: Low]
+Should these stubs return the same error codes as the real
+implementation?
 
-> +	err = of_get_phy_mode(np, &phy_mode);
-> +	if (err) {
-> +		dev_err(&netdev->dev, "incorrect phy-mode\n");
-> +		return err;
-> +	}
+The fwnode_pcs_get() stub returns -ENOENT. fwnode_phylink_pcs_parse()
+treats that code as the end of the pcs-handle list, while the kernel-doc
+gives -ENODEV for "no PCS available".
 
-[ ... ]
+The fwnode_phylink_pcs_parse() stub returns -EOPNOTSUPP. The real
+function returns -ENODEV when pcs-handle is absent:
 
-> +	if (port->id == AIROHA_GDM1_IDX) {
-> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-> +					   MAC_10000FD;
-> +
-> +		__set_bit(PHY_INTERFACE_MODE_INTERNAL,
-> +			  config->supported_interfaces);
-> +	} else {
-> +		config->mac_capabilities = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
-> +					   MAC_10 | MAC_100 | MAC_1000 |
-> +					   MAC_2500FD | MAC_5000FD | MAC_10000FD;
+	if (!fwnode_property_present(fwnode, "pcs-handle"))
+		return -ENODEV;
 
-[Severity: Medium]
-Can the hardware actually do half duplex here?
-
-MAC_10, MAC_100 and MAC_1000 include the HD variants, so phylink lets an
-attached SGMII PHY advertise and resolve half duplex. Nothing seems to
-program duplex, though:
-
-- airoha_mac_link_up() ignores its duplex argument
-- airoha_mac_config() is empty
-- airoha_pcs_link_up() in the PCS driver also ignores duplex
-- AIROHA_PCS_HSGMII_AN_DUPLEX_FORCE_MODE is defined but never used
-- the PCS get_state helpers hard-code state->duplex = DUPLEX_FULL
-
-Suppose an external SGMII PHY resolves 10/100/1000 half duplex, for
-example to a hub. Would that leave phylink reporting half duplex while
-the MAC/PCS still runs full duplex, giving a duplex mismatch?
-
-If the datapath is full duplex only, MAC_10FD | MAC_100FD | MAC_1000FD
-may be the right capabilities.
-
-> +
-> +		config->num_possible_pcs = fwnode_phylink_pcs_count(dev_fwnode(config->dev));
-> +		config->fill_available_pcs = airoha_fill_available_pcs;
-> +
-
-[ ... ]
-
-> +		phy_interface_copy(config->pcs_interfaces,
-> +				   config->supported_interfaces);
-> +	}
-> +
-> +	phylink = phylink_create(config, of_fwnode_handle(np),
-> +				 phy_mode, &airoha_phylink_ops);
-> +	if (IS_ERR(phylink))
-> +		return PTR_ERR(phylink);
-
-[Severity: High]
-Does this break probe for device trees that follow the current binding?
-
-phy-mode is now mandatory on every GDM node, because a failing
-of_get_phy_mode() returns an error.
-
-For GDM2/3/4, pcs_interfaces and fill_available_pcs are always set.
-num_possible_pcs comes from fwnode_phylink_pcs_count(), which returns 0
-when there is no pcs-handle or no #pcs-cells. phylink_create() then
-rejects the config:
-
-drivers/net/phy/phylink.c:phylink_create() {
-    ...
-	if (has_pcs_interfaces != has_pcs_callback ||
-	    has_pcs_interfaces != has_pcs_count) {
-		dev_err(config->dev,
-			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
-		return ERR_PTR(-EINVAL);
-	}
-    ...
-}
-
-Errors from fwnode_pcs_get() other than -ENOENT/-ENODEV are also passed
-back up.
-
-airoha_alloc_gdm_device() now ends with "return
-airoha_setup_phylink(netdev)", so the failure travels up this path:
-
-airoha_probe()->airoha_alloc_gdm_port()->airoha_alloc_gdm_device()->
-airoha_setup_phylink()
-
-airoha_probe() then jumps to error_napi_stop and tears down every port,
-including the GDM1 DSA conduit.
-
-Documentation/devicetree/bindings/net/airoha,en7581-eth.yaml still
-requires only reg and compatible for the ethernet@ nodes. Its own example
-(ethernet@1, and ethernet@4 with eth-port children) has no phy-mode,
-pcs-handle or fixed-link. The binding also does not say whether pcs-handle
-goes on the GDM node or on the airoha,eth-port child.
-
-The new PCS provider only matches airoha,an7581-pcs-* compatibles, but
-this MAC driver also binds airoha,an7583-eth. Would AN7583 GDM2/3/4 nodes,
-which probed before this patch, now fail probe for the whole controller?
-
-For GDM1, if phy-mode is "internal" but there is no fixed-link or
-phy-handle, phylink stays in MLO_AN_PHY. phylink_of_phy_connect() in
-airoha_dev_open() then returns -ENODEV, so the conduit can no longer be
-opened. Is fixed-link now required on GDM1 as well?
-
-The in-tree en7581.dtsi gdm1 node already has phy-mode = "internal" and
-fixed-link, so in-tree boards look unaffected.
-
-The commit message only says:
-
-    These needs to be defined in the GDM port node using the pcs-handle
-    property.
-
-It does not say that a missing pcs-handle fails the whole controller, and
-it does not mention the phy-mode or fixed-link requirements.
-
-Could these cases fail only the affected netdev, for example by setting
-the PCS fields only when num_possible_pcs is non-zero? Could the binding
-and commit message also document the new requirements?
+With FWNODE_PCS=n, a caller that treats -ENODEV as "no PCS described"
+would get -EOPNOTSUPP instead. The only in-tree consumer selects
+FWNODE_PCS, so nothing is affected today.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
