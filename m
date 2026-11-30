@@ -2,70 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DD4606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8C0606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ogI8W+Rh;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=hq0i7rko
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TPrriRrI;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=dxxjyb9Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IP7mP8ntLhLhMo80XDqkr/knH2FpU8D0LKuEcHX0VSk=; b=ogI8W+RhAA2ElR
-	PFIiR4N/lEBcHr7a1VFGcDbyDQi3y9GNxyo7Nx2lJ5Gi2YK+dnZOpzbPpRh5lO/oF08oVbFkLRKri
-	Zce0JzGVQ7WgpObwReUYeCsCNHg8eVjo/8z47degYIhCWjNMiXijwTddHemoMbGuZgPwvYwiO4KvJ
-	a0CyePGRb718Qf1l/p1XBdR7ZDyhNLVvMMrXGI6QkRAxNgDeJC0M7Vyc/Koddd3Cflt1iJhKLLzZK
-	yu5ce3GcOyWd9aGcue1RZ3uUPT55ZXccF29M4DRfF7tNoJHpALuYNRHkTPTw+FP6qvV+/tWMIgHG1
-	kdDO3S2yO7/Sv9I3arJw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XlqA2FE88XBJAYNgEjHku7BRf7TOXwXBFP0OaM1XlGQ=; b=TPrriRrIfIqyOuj86fYPC3/P/y
+	tfnXf5kpUkIwjePG+1qOHCrPCtN/G9bZ75z3BDr9Cqge3Gkx/UL9wbhkwi/9tBYwci+xZhg2cRvyf
+	+hItLQ922vdJTMWPGR5OCAjJqd46ZMzdbwVF+ZhtqoPgAGyJzP0S/CzbRTL5M+k1pn0xwUqFaO9zS
+	LMIRVNOC3MNdQo1BA1b+2KS4nNazGXyGjWCiX7sbzNydIKh1ovQXNzoEE+rAJq1n/XEuaJILzuLq2
+	/6mf6x6DDSgXhn4rG9TFoXxX842APZDDmHoiIIYNG0uiAa79NTTZ7LXFHvT/dznhFqqEKYfCHdxWU
+	GI9/8IWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsGK-0000000391C-2qrq;
-	Mon, 30 Nov 2026 03:41:08 +0000
-Received: from cmccmta8.chinamobile.com ([111.22.67.151])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsGG-000000038zs-0W0w
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:41:07 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=hq0i7rkoPGqxY/UEQuek6sWeXnIcpru7GrlkY/MPT7uFAMsG6Gr+n3U24Gomygu+O106qjbYAe1IX
-	 Xf7h8O6SV6ia02OI+rXVV7rWeSxu2hYQsEAcYd7iUA2buT8g1NxtLl/XO6UUzRm7p1VS0Tc8GXBK2t
-	 p3G/kn8jl+9yoYyg=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0cf04853c-b30a6;
-	Mon, 30 Nov 2026 11:40:57 +0800 (CST)
-X-RM-TRANSID: 2ee26b0cf04853c-b30a6
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b0cf04661f-e4af9;
-	Mon, 30 Nov 2026 11:40:57 +0800 (CST)
-X-RM-TRANSID: 2ee46b0cf04661f-e4af9
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: Sudeep Holla <sudeep.holla@arm.com>
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: arm-cci: fix OF node leak in __cci_ace_get_port()
-Date: Mon, 30 Nov 2026 11:40:54 +0800
-Message-ID: <20261130034055.1344-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261127074222.466-1-zhaofeng2@cmss.chinamobile.com>
-References: <20261127074222.466-1-zhaofeng2@cmss.chinamobile.com>
+	id 1xXsGm-000000039F8-32ED;
+	Mon, 30 Nov 2026 03:41:36 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXsGY-0000000395t-0trf;
+	Mon, 30 Nov 2026 03:41:26 +0000
+X-UUID: e679af96ec6f11f1a170bf5142e12a73-20261129
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=XlqA2FE88XBJAYNgEjHku7BRf7TOXwXBFP0OaM1XlGQ=;
+	b=dxxjyb9ZvvoFMVg0XKAhEl9J9POn+JQItlabZuj5Xs1B9mX334+C7gzzag3jtNpO8n2tvHb9ptOOWArA/z6P2+uUdp4tKDFqFpc+Zg2KTXB2Vs2exrpvxsyWR9cWw1Y2jcJBYbkBUBkyGJmyaBgTL/RiZa9SFhU+WDQr4lThjq0=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:63e2bba3-265a-4510-930e-3fcf93f31cfb,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:b0318ac,CLOUDID:446f3d1a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,CO
+	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: e679af96ec6f11f1a170bf5142e12a73-20261129
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <faliang.wang@airoha.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1024800828; Sun, 29 Nov 2026 20:41:17 -0700
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ MTKMBS14N2.mediatek.inc (172.21.101.76) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 11:41:15 +0800
+Received: from mediatek.com (172.18.153.129) by mtkmbs13n2.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 30 Nov 2026 11:41:14 +0800
+From: Faliang Wang <faliang.wang@airoha.com>
+To: <netdev@vger.kernel.org>
+CC: <lorenzo@kernel.org>, <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
+	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	Faliang Wang <faliang.wang@airoha.com>
+Subject: [PATCH net 1/2] net: airoha: fix NPU mailbox notification ordering
+Date: Mon, 30 Nov 2026 11:41:05 +0800
+Message-ID: <20261130034106.869059-2-faliang.wang@airoha.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130034106.869059-1-faliang.wang@airoha.com>
+References: <20261130034106.869059-1-faliang.wang@airoha.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_194105_472436_7285FACC 
-X-CRM114-Status: UNSURE (   5.67  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261129_194122_608859_62BE2C42 
+X-CRM114-Status: GOOD (  11.29  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,26 +86,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+During automated reboot testing, NPU mailbox communication can fail
+intermittently and prevent Wi-Fi from coming up.
 
-Hi Sudeep,
+The message counter in CTRL(2) notifies the NPU that a new message is
+ready. Write the function information to CTRL(3) before updating that
+counter, so the NPU receives the function information before the
+notification.
 
-Please drop this patch.  The leak was already fixed upstream by
-commit 810ccc792193 ("bus: arm-cci: Drop cci-control-port node
-reference in __cci_ace_get_port()"); my patch was written against
-an older tree and duplicates that fix.
+Fixes: REAL_LINUX_SHA ("EXACT_ORIGINAL_COMMIT_SUBJECT")
+Signed-off-by: Faliang Wang <faliang.wang@airoha.com>
+---
+ drivers/net/ethernet/airoha/airoha_npu.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Sorry for the noise.
-
-Thanks,
-Zhao Feng
-
+diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+index edec6b111895..7f7cdc2553ad 100644
+--- a/drivers/net/ethernet/airoha/airoha_npu.c
++++ b/drivers/net/ethernet/airoha/airoha_npu.c
+@@ -178,10 +178,10 @@ static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+ 
+ 	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(0) + offset, dma_addr);
+ 	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(1) + offset, size);
+-	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
+-	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+ 	val = FIELD_PREP(MBOX_MSG_FUNC_ID, func_id) | MBOX_MSG_WAIT_RSP;
+ 	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(3) + offset, val);
++	regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, &val);
++	regmap_write(npu->regmap, REG_CR_MBQ0_CTRL(2) + offset, val + 1);
+ 
+ 	ret = regmap_read_poll_timeout_atomic(npu->regmap,
+ 					      REG_CR_MBQ0_CTRL(3) + offset,
+-- 
+2.43.0
 
 
