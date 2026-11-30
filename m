@@ -2,93 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137FC606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C236606A682
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:10:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=27Yac1ki;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXJCXvQr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T6BiCfAj;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b3rtoADW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KcKzVnz70p4P1A5puDuD1ROQz5Utf5Gd4ANiXs0QCXM=; b=27Yac1kipy0HwPcLObrdStnQAc
-	Q2mcyOE8kpNRVS4uNUqQqeWZXdr4D5M9/c5VnbSvhPsp2Cij3jQ//Cr8tNddLAcY8fZPsyguO/7WW
-	eGmb81/CKy4XRyscl0gQa4IStop1w9ceGcIJ/ZAOySUYvcSDukMVpwH9oPSH6uYfBe0C/nnSwJyUS
-	F1ZwAcl19fML0trz2D9llLwS2Chg1CUMJDy/FbhsjsbNM1PVs38mtpwO6/7jRs155oiHPuxos5O5b
-	n+GvmNvBDRg546gKN1QTJJmoilEERuuQM/F1r9lrK/tljf7X6KP+BvTlmUCmW20W+uMbzsqIjXs+r
-	6rBKIUTg==;
+	bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=; b=T6BiCfAjmpM7CN7aUhRP5+23fB
+	kMH5bb2i+dtULdb4TqtkQoDz4Ph4f7M/RkyMrzt+BsgdujDohbVk98SWxEZwceTtKKMPVLTxx5ano
+	q2maZZaObVhrl33G3Uf4X0X5eACGYhbctwiADgVSdLmBZsykqpO3bEeXlrDPsfJwSXaAYImOWYSCf
+	a7nY43W9dxzbiRC8YN6fgO/qyUyRpXXXa1ooIExZ/RUMs/lYiJQO68yngycHPOY0cXEjM0dTKggaV
+	lH8nhaTcKJKisipzuWe6waGdUypQO7WyB5K9fqtIFe3xGs4DjWdKfH9oVGB6cWYTsiHVdC/XGFlgI
+	T/SoV5UA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3x9-00000005Dzj-3hsD;
-	Mon, 30 Nov 2026 16:10:09 +0000
-Received: from mgamail.intel.com ([192.198.163.9])
+	id 1xY3xC-00000005E0G-0zei;
+	Mon, 30 Nov 2026 16:10:10 +0000
+Received: from mail-ej1-x646.google.com ([2a00:1450:4864:20::646])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3rr-00000005B49-1Ig9
+	id 1xY3wE-00000005DtB-1GDY
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 16:04:41 +0000
+	Mon, 30 Nov 2026 16:09:11 +0000
+Received: by mail-ej1-x646.google.com with SMTP id a640c23a62f3a-c505ee61160so996062066b.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 08:09:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796054679; x=1827590679;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=KcKzVnz70p4P1A5puDuD1ROQz5Utf5Gd4ANiXs0QCXM=;
-  b=QXJCXvQr7biGzp542W5zfg0J11KH7J0CdDOJg8uvaZ8otv95mzp7yMxz
-   znuUijLytn+CDWJoKy46izbb1jAApgnrP530X6VTZjmHUGio35/wHj1/2
-   VgVX3j4jzmdeizQ2F08ks7g58Ja4TLTPea2SMF6Z+r847sFkCmnnKnxAK
-   tuVI7HktbXpnz2xyCGKoRDFgFMuQGt3A1zOiM0SFCcFmv+6RpM+f/C0yu
-   BF5k3ExDM2L50x2bYe94u3ZZ09sDNOR2BeCUroegnj+nT/OyvCq+qkxjN
-   lNNg7vhmwGdZioUN/BMu4JibnJHn3lxYH4eOswNahXQyYDPdLdKPHsPqD
-   A==;
-X-CSE-ConnectionGUID: o5F/vr7LQ/SpQiSwHwM2cA==
-X-CSE-MsgGUID: qAF5WzIkQla4R++zKMb0aA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4743277"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4743277"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:04:37 -0800
-X-CSE-ConnectionGUID: 0Y6/ya1RQZidXXTepRSW2w==
-X-CSE-MsgGUID: 0B16iPhOSRuUYWL8TaLnKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13479248"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:04:34 -0800
-Date: Mon, 30 Nov 2026 18:04:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: "Nagavarapu, Dileep Kumar" <dnagavar@amd.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Conall O'Griofa <conall.ogriofa@amd.com>, linux-iio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	git@amd.com, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-Subject: Re: [PATCH v5 14/16] iio: adc: xilinx-xadc: Split driver into core
- and platform files
-Message-ID: <aw2ekBzaSYsI7ZZW@ashevche-desk.local>
-References: <20261110050201.1850399-1-dileepkumar.nagavarapu@amd.com>
- <20261110050201.1850399-15-dileepkumar.nagavarapu@amd.com>
- <avNGcpcemoeE3J7O@ashevche-desk.local>
- <42949fe9-b336-40e7-8a8e-43f6d24da9bc@amd.com>
- <awVzDqxuwsOjoFCi@ashevche-desk.local>
- <f7273b47-0835-4afb-9e45-ddf729f05b8e@amd.com>
- <awXDzR6tSPHh64SZ@ashevche-desk.local>
- <20261129000410.40db836b@jic23-hlaptop>
+        d=google.com; s=20260707; t=1796054948; x=1796659748; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+        b=b3rtoADWuDzJjWcVVEjjpbhXPpgEa5OCEUNhsJv+dQLazIV5/sdwDISuXALjWaXB8h
+         8gA7TJY1UAJAOrQpDWnGR168RL5NFaT8a3V0oq6qIBhtM+Yz5IuzFaeejl8Mys57oedJ
+         elo7HYfKleDlmKHAwRELZZWKSjRausitPbNo16uJYWlvmaOyZL25Ksw4g9izll/6Hp9U
+         CszZB3lOx8pmX4sJi3C50z8vLDJVhX9NVlWCnoVCotpNbBmIXJgM7HF2CxgeEJrrvzXS
+         zIkaRvnFep5A3oLY7CLe51yvUrUtay/Y64Zkmx7pd1u6ed9MsNc6Y+7kXPHfynvRZ9T4
+         UFAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054948; x=1796659748;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ng7JKT+d7LhusyfuKZG7g7vIxpAUFYCcvWTENnG9jvA=;
+        b=nwZX52ogVflkSnHhu9tsb9EI4keVaGmXUcv3ZhUVrQLiQcxz+zzU5pVa7RpzXvl3b6
+         P8drdA/XztwGvMRp8AAsFizafthwx6ld/F9nPeSBssRD+PuawKKaKEe/PIzuKkUqh6K4
+         +0vVsqD5QvA4r9igN/wbQQ2dRlPm50HAQZyUIh26qzu+Cg3bt2gw6/ywQXRr1CuVNEk5
+         b9VYiyOCXN96Hv1ywTNdNQjZm4JmyRybY0G2J40mQGPtzU4qpCODpsAp1NarqWFn9Uei
+         /PxJPVHLigWKmRHwLEjFm8qRmNeDWQkmJGo5fn1p5PUY/fRIy7akffi2sVM8F7vZmpjo
+         VzGQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhu1YVZG7/jPQxn/CbRo8nHrzQipJ/5UychoMYAvEhqIUAUB1cECdysaS0ugnDfrWaf1yipY/d95uuiV4bujEk@lists.infradead.org
+X-Gm-Message-State: APuU4Z+6eEvzBYRxaPvXoGWgTv17QoodBN2zN2INfAI0yQJID+oyV1Pd
+	qB58wOdcr8FanpAhOav7KHIJ5NlMEQAEwW8T0YCCoEF4OWuSijy1wIdp4stHRn3JcZGdYRn34Wr
+	Gpa8+WpRMvAg8ck9LcQ==
+X-Received: from ejzr19.prod.google.com ([2002:a17:906:c293:b0:c3f:8199:7182])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2165728166b.31.1796054947137;
+ Mon, 30 Nov 2026 08:09:07 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:09:06 +0000
+In-Reply-To: <2vxzh5h3wjv8.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129000410.40db836b@jic23-hlaptop>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-8-tarunsahu@google.com>
+ <2vxzh5h3wjv8.fsf@kernel.org>
+Message-ID: <9huzpkvmmhct.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 07/19] kho: vmalloc: Add the feature header
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_080439_509910_5BED0F00 
-X-CRM114-Status: GOOD (  17.12  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261130_080910_394692_4559AABB 
+X-CRM114-Status: GOOD (  28.56  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,43 +100,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 12:04:10AM +0000, Jonathan Cameron wrote:
-> On Tue, 24 Nov 2026 19:05:17 +0200
-> Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
-> > On Tue, Nov 24, 2026 at 10:23:29PM +0530, Nagavarapu, Dileep Kumar wrote:
-> > > On 11/24/2026 4:50 PM, Andy Shevchenko wrote:  
-> > > > On Tue, Nov 24, 2026 at 04:33:59PM +0530, Nagavarapu, Dileep Kumar wrote:  
-> > > > > On 11/10/2026 9:59 PM, Andy Shevchenko wrote:  
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-...
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+>
+>> Register struct kho_vmalloc with the KHO serialization feature header
+>> mechanism to allow future additive fields or feature extensions without
+>> breaking live update ABI compatibility.
+>>
+>> Add DECLARE_KHO_SER(kho_vmalloc, 16, 0, 0) to register the 16-byte
+>> structure with 0 required and 0 optional features. Update function
+>> prototypes in include/linux/kexec_handover.h to take
+>> DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr) parameters, documenting which
+>> registered structure the feature header belongs to while enforcing
+>> compile-time type verification.
+>>
+>> In kho_preserve_vmalloc(), initialize the feature header with
+>> kho_ser_init() and access the payload fields via kho_ser_payload().
+>> In kho_restore_vmalloc(), validate incoming required features with
+>> kho_ser_validate() and access payload fields via kho_ser_payload().
+>> In kho_unpreserve_vmalloc(), access payload fields via kho_ser_payload().
+>> The chunk page format and traversal remain unchanged.
+>>
+>> Update memfd_luo and test_kho to pass typed feature header pointers
+>> and use kho_ser_size() for allocation sizing.
+>>
+>> Signed-off-by: Tarun Sahu <tarunsahu@google.com>
+> [...]
+>> diff --git a/include/linux/kho/abi/memfd.h b/include/linux/kho/abi/memfd.h
+>> index 7b49dd6d7e2a..b0597c438973 100644
+>> --- a/include/linux/kho/abi/memfd.h
+>> +++ b/include/linux/kho/abi/memfd.h
+>> @@ -80,9 +80,9 @@ static_assert(!IS_ENABLED(CONFIG_64BIT) ||
+>>   * @seals:     The seals present on the memfd. The seals are uABI so it is safe
+>>   *             to directly use them in the ABI.
+>>   * @flags:     Flags for the file. Unused flag bits must be set to 0.
+>> - * @nr_folios: Number of folios in the folios array.
+>> - * @folios:    Pointer to KHO vmalloc descriptor for the array of
+>> - *             struct memfd_luo_folio_ser.
+>> + * @nr_folios:   Number of folios in the folios array.
+>> + * @folios_fhdr: Pointer to KHO vmalloc descriptor for the array of
+>> + *               struct memfd_luo_folio_ser.
+>>   */
+>>  struct memfd_luo_ser {
+>>  	u64 pos;
+>> @@ -90,7 +90,7 @@ struct memfd_luo_ser {
+>>  	u32 seals;
+>>  	u32 flags;
+>>  	u64 nr_folios;
+>> -	DECLARE_KHOSER_PTR(folios, struct kho_vmalloc *);
+>> +	DECLARE_KHOSER_PTR(folios_fhdr, DECLARE_KHO_SER_HDR(kho_vmalloc, *));
+>
+> This doesn't _only_ point to the feature header. It points to the
+> vmalloc buffer of of folios, conceptually. So it should be called
+> "folios". Reading folios_fhdr everywhere is super confusing and hard to
+> read. Users of KHO vmalloc should be pointing to the KHO malloc
+> serialization structure, not to its headers or so on.
+>
+> The feature header is an implementation detail of kho_vmalloc (same for
+> others). It should not be visible to its callers.
 
-> > > > > If I remove the 10% similarity threshold from the command,  
-> > > > 
-> > > > 10% is way too low threshold!  
-> > > 
-> > > Is it OK to use `-M -C --histogram` (default thresholds) instead?  
-> > 
-> > Yes.
-> 
-> No.  This makes it very difficult to see what is actually moving.
-> 
-> I found the result to be near unreviewable in patch form. I want to
-> see stuff disappear from one file and appear in another and -C destroys that.
-> So please don't use -C. 
 
-Hmm... My assumption was that -C with the default threshold in this case won't
-show anything as copied.
+Sounds good to me.
+>
+>>  };
+>>  
+>>  static_assert(sizeof(struct memfd_luo_ser) == 40);
+>> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+>> index 641a3b4c88fb..6e428df717cc 100644
+>> --- a/kernel/liveupdate/kexec_handover.c
+>> +++ b/kernel/liveupdate/kexec_handover.c
+>> @@ -1378,20 +1378,20 @@ static void kho_vmalloc_unpreserve_chunk(struct kho_vmalloc_chunk *chunk,
+>>  /**
+>>   * kho_preserve_vmalloc - preserve memory allocated with vmalloc() across kexec
+>>   * @ptr: pointer to the area in vmalloc address space
+>> - * @preservation: placeholder for preservation metadata
+>> + * @fhdr:         placeholder for preservation metadata
+>>   *
+>>   * Instructs KHO to preserve the area in vmalloc address space at @ptr. The
+>>   * physical pages mapped at @ptr will be preserved and on successful return
+>> - * @preservation will hold the physical address of a structure that describes
+>> - * the preservation.
+>> + * @fhdr will hold the preservation metadata.
+>>   *
+>>   * NOTE: The memory allocated with vmalloc_node() variants cannot be reliably
+>>   * restored on the same node
+>>   *
+>>   * Return: 0 on success, error code on failure
+>>   */
+>> -int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
+>> +int kho_preserve_vmalloc(void *ptr, DECLARE_KHO_SER_HDR(kho_vmalloc, *fhdr))
+>>  {
+>> +	struct kho_vmalloc *vmalloc_ser;
+>>  	struct kho_vmalloc_chunk *chunk;
+>>  	struct vm_struct *vm = find_vm_area(ptr);
+>>  	unsigned int order, flags, nr_contig_pages;
+>> @@ -1404,13 +1404,18 @@ int kho_preserve_vmalloc(void *ptr, struct kho_vmalloc *preservation)
+>>  	if (vm->flags & ~KHO_VMALLOC_SUPPORTED_FLAGS)
+>>  		return -EOPNOTSUPP;
+>>  
+>> +	kho_ser_init(fhdr, kho_vmalloc);
+>> +
+>> +	vmalloc_ser = kho_ser_payload(fhdr, kho_vmalloc);
+>> +
+>>  	flags = vmalloc_flags_to_kho(vm->flags);
+>>  	order = get_vm_area_page_order(vm);
+>> +	vmalloc_ser->order = order;
+>
+> Nit: Why is this moving around? Seems like a stray change.
+>
+> Also, renaming preservation to vmalloc_ser adds a lot of noise to your
+> diff. Perhaps keep it as-is for now?
 
--- 
-With Best Regards,
-Andy Shevchenko
+I tried to make it clear that each structure is serialized individually.
+like every *_ser comes with a hdr.
 
-
+>>  
+>>  	chunk = new_vmalloc_chunk(NULL);
+>>  	if (!chunk)
+>>  		return -ENOMEM;
+>> -	KHOSER_STORE_PTR(preservation->first, chunk);
+>> +	KHOSER_STORE_PTR(vmalloc_ser->first, chunk);
+>>  
+>>  	nr_contig_pages = (1 << order);
+>>  	for (int i = 0; i < vm->nr_pages; i += nr_contig_pages) {
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
 
