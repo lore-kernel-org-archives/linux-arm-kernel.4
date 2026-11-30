@@ -2,131 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266E9606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23356606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UzxLafdK;
-	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=DMtfTfC1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X/uYawMT;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gCTBL70T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9y8crK7Eron6p8ZUjsb1tRHoWGfj6ni9mdFOl4Xxik0=; b=UzxLafdKzhj/hxVrHP5bsk3gtZ
-	AoFaODBg+3jSzO6JzNivmRn/FiN4anAKTdZOI6c5E8w1RyuCLYqaQZ0vBIcmnZpqVkveSJQp6uJPS
-	FWrSxax/m9Xtw+HbIG2Rd6w4htHUcY/mSRvpvhMj9xA2ydY5s/HJprVXb53BMtQX2FW/2fUxzb+6V
-	GKPxkHp3I+nFvycuQiE2IFFKJ+B+St0CEIWwjZGcMlj8Q2pEipGt676+bgVlKXOJbM0/+6Cf2WXtn
-	cNI8t3xhdEOsu1yTMIiu1cdUZ0LD15Ruhny9cYATJPjf04DVf59XMv/z9Bka7n8TkgiAYsGLciDvA
-	e6G9G2ug==;
+	bh=If16dFkWs4SCc2HeigqHU5n3Yr/lJou/ylqgH330dfQ=; b=X/uYawMTw4EdVntvOR9+ny8Cpo
+	5NN5Q5O5idLfNhYECK08Uq0zuxHUanFa+lhlWuTab5LH2ALixwTIrSp5TWrs1JtgUUt31zL0qIW/x
+	igZtKCxxyKnrDDSllVzlwYMf/k0xNBUp6pEwlQ8mWI0VS0Rqu7qjNU1iJJEKg2mdgCLp6s20PhPXz
+	LniC9lddefGBnNfG9JHCocuPXGl9KPU4pSVOXWdaqtjK8xWNGoijpUSs+UVcOEofKMmqujyzi5wGy
+	IhBtsrOf+iJI56F148GXDZaPnbPeCarztZRGfg9xY8ZgEmF3OgXCtaRAu/uHB/CASWtJ98FAhM8t0
+	b1C6igRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2Wz-00000004vTQ-2jVY;
-	Mon, 30 Nov 2026 14:39:01 +0000
-Received: from mail-westeuropeazon11010021.outbound.protection.outlook.com ([52.101.69.21] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xY2EO-00000004qkR-3ozG;
+	Mon, 30 Nov 2026 14:19:48 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2Wo-00000004vPT-3FHe
+	id 1xY2EI-00000004qhD-3yjx
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:38:52 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BfRhcCpcVqU/R08lWsqet6t2j7xoGrZvwf5vr9H2F4lENCwHDnnpSQhtfER69OJkHrM6Kn5dJRfOTTt9CIh4tR1IiGyHNH0X42+/jPkN1I2bH+P/QlUkItrcmnC4mCWKo4pX+qdzo/Ilfmvk3D0JmcO3nquIEwsGMB92coVicRKNm24h8B/rbYZ29nASqWtn1XBa259kDPyMX0bKaIn1g5yGnaPUqGcUSKbt6iXP3R8onX3+aUs2dGGxw9xk8RfO969vlDsLk3f0PLOLJPjIsvfGqjLGjBDEIpt/odvFiaYNV/+aIGEhMcYvptB/QrWFSdlmapiTlWmDCOXL94zV+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9y8crK7Eron6p8ZUjsb1tRHoWGfj6ni9mdFOl4Xxik0=;
- b=isSkrVYmVtYXgPJ7aUnWAGQUlROASlYVuOaYrNDhDD3KpKdm8ZnCgi8Hh+ACn9tl+b7eG8DIKN62gPItEnFZABfSWC/nTyErOur3NavNy7MnEcbL2nCKirloKZjEN+iVgt1Ds3Uitvr1/CT0lTAVPOxsrGn2fFbKDAedzWFoF43saDCSn+FgPRtzW6BD7H190Ko3u7Udf4LaDuv22KRCHRkDmIgmbbFyu4VG4vH2HuLd5+odwuyq62r99NqrblSkITQuFHMMu4oZl1p1zL0A25EZ0zD439dDgZTI/5wv34mghUqgIU/rvjJBopXG2zHXFEuxEH+0GuPHCixnJ6//zg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=axis.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9y8crK7Eron6p8ZUjsb1tRHoWGfj6ni9mdFOl4Xxik0=;
- b=DMtfTfC11e/aOdW6HdSb/QHjWNo30IG4QH9pXrdHJnYGUUWjJe41ZmqslM2RJ3o8qNZ4c5mTkKV1kD5AurVtJCn4mTHRHpGZ9CTGWuEzyIp60PYyE4kMjmIAMq7boH/9lXNTNJnpJlU0IrVGiasYwHyEC2DFga37ztoUXL6ANEI=
-Received: from AS9PR05CA0075.eurprd05.prod.outlook.com (2603:10a6:20b:499::35)
- by PAXPR02MB7358.eurprd02.prod.outlook.com (2603:10a6:102:1cd::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 14:38:44 +0000
-Received: from AM1PEPF000C1ADB.eurprd02.prod.outlook.com
- (2603:10a6:20b:499:cafe::8e) by AS9PR05CA0075.outlook.office365.com
- (2603:10a6:20b:499::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 14:38:44 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- AM1PEPF000C1ADB.mail.protection.outlook.com (10.167.242.106) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 14:38:44 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Mon, 30 Nov
- 2026 15:38:43 +0100
-Received: from se-mail11w.axis.com (10.20.40.11) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Mon, 30 Nov
- 2026 15:38:43 +0100
-Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 30 Nov 2026 15:38:43 +0100
-Received: from pc55637-2337.se.axis.com (pc55637-2337.se.axis.com [10.88.4.11])
-	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 9FF34F02;
-	Mon, 30 Nov 2026 15:38:43 +0100 (CET)
-Received: by pc55637-2337.se.axis.com (Postfix, from userid 363)
-	id 98C346035BDE; Mon, 30 Nov 2026 15:38:43 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:38:43 +0100
-From: Jesper Nilsson <jesper.nilsson@axis.com>
-To: Lee Jones <lee@kernel.org>
-CC: Jesper Nilsson <jesper.nilsson@axis.com>, Lars Persson
-	<lars.persson@axis.com>, Krzysztof Kozlowski <krzk@kernel.org>, "Sylwester
- Nawrocki" <s.nawrocki@samsung.com>, Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
-	<bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, "GyoungBo
- Min" <mingyoungbo@coasia.com>, Ravi Patel <ravi.patel@samsung.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>,
-	<linux-arm-kernel@axis.com>, <linux-clk@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH 04/12] clk: samsung: artpec9: Terminate PLL rate tables
- with sentinels
-Message-ID: <aw2Kc0LnBw-99bH4@axis.com>
-References: <20261127180416.3277544-1-lee@kernel.org>
- <20261127180416.3277544-5-lee@kernel.org>
+	Mon, 30 Nov 2026 14:19:48 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so46835115e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 06:19:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796048381; x=1796653181; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=If16dFkWs4SCc2HeigqHU5n3Yr/lJou/ylqgH330dfQ=;
+        b=gCTBL70Tk452FpzhODfBMzSZAXITxdy2v+Qku9J6FzeBlQIKbgbJ3B4HH4fYm+Gxal
+         2Lmnv8uvQzwpoSmuKS8Ty9PBNB9UCjSqMMpF1P4BiSzI1oaYkzLTDrDoTFlid6JnY4ea
+         4DwQn1KLdLTYqrgSOIjYiU7Z3e0NJbBn1RCQe/UPHjfse9Zhw0kA0/9adb9JXn53l8S4
+         lPQrExeRksd/0w2au4QrUMU5lvuWJMcM/tj9eVZy8qqu4+aHuryUZCshOyWJaUBHcdlq
+         meRIlzvtdGi+MrXBNbb0COTKDLinE3vhYjxiIuZtHH9uKmcnQlMEaoEdJ8IAfpEXyXJH
+         YmXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048381; x=1796653181;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=If16dFkWs4SCc2HeigqHU5n3Yr/lJou/ylqgH330dfQ=;
+        b=aHhxMRw1W11sE9wdft9HYnnyPItUeuHeQCpPJFAYSDh3J+nkwwjgEc/T+umKuiMPF2
+         tUi/v9lKCnpEQCi80IxSJ6n5TW7Rb2kvYDKNTaM4qe9PNM+OcuSfLkcT8V3LtZzz7Cfg
+         ZHle036v4zo3yZ0pL2eBSIqLapQNhYD+SatNr6WtRFSo4BC7ZFU3+SCV8cLPi4yCiH0K
+         Matk27K0PBnz0CbGuR80OHFU4UPmFjZ+dQfOnsqiPV2wlvV9IoqXabn1ZW0IAZLbT9LZ
+         lvkAnQl3ofVTrqGYA2aDoFC0dDTAakdPJhOKrSBaXmV45o3jwj5C4SNWU2uTH2s0UVEz
+         Ahvw==
+X-Forwarded-Encrypted: i=1; AL+hErGg2AKLKSZexwPwzACUn27scpGi7ypkvOe412R4znQhb1FpXGogUdvw4NKXTKLsdZ9Fs/A1F7U+MYH0vTUVORFt@lists.infradead.org
+X-Gm-Message-State: APuU4Z/oWgfal64HS8ZaHd85cnSfvxfoxdM1Pa4vFVTc7pULrlZljda2
+	oAzAdxRZTW1pGE+r+3IQ9shcUfmNCUkQu0OJhwR1bs3xVkHZD7/Dw+VNfX8yE2Lsmho=
+X-Gm-Gg: AZFdTZf0LPI9gG/86zt9GziSd6nxE8/yumYy/u9HI4uRrM8uMNTdgDCYdqKC+kd4oNj
+	YwA3KlVUjaEP60ERIa/sIwqzkUwADM9DZJVDPF0m6jAjw9D44L+XsOHzgAR3nV0BKcOfqWRTd4r
+	Fdmg6Wg+gZYWKXKDh5Qi6rJjdWR/i0sWbNFX8e2yX5+aj3wT9ONtJZEqYCbHWF4lgpRdclvdJU7
+	tq5XqDIY7AEJqlBhAlhs0ZeH6Fq5/GF9kzvQdSy/ikNaH+9j71Tur/9tyd++lrvYACSyFmvD3uW
+	bk0i6/RFk3IsMnEfgIY2ALIIprwig5RK4Y4Z3tbJMvjtZ4KxRYUNVer2M/9hhbX8xT3L9Afo6La
+	oNYZJ8/wCv6ecW1lbmqlINQf7nWGs+tFzeZvNSvEVN4mnWNAYxlyq6U3zuvMrr+mkbc/jtgoarT
+	4VvOIGEKvOs6sHgDYzAmR+bdou45DyXL2Wh106ICO2Z7cVYvnTyekc/BmzllsoQngcgK4B/1S+n
+	KctcFP1u/e79fipItlSx4qX/PkRvPAqGEcgswK4IZyB/n/D7jCp1ARnvtskKj1nRO8YhFy+iDt0
+	tKCgwjouMJjbdOG/gAa7zPUPGq6StRHpEjOx9AxvsAE8n6vSM3EYwKlZ
+X-Received: by 2002:a05:600c:5303:b0:4a2:1655:87db with SMTP id 5b1f17b1804b1-4bb88785d2fmr652202725e9.0.1796048380687;
+        Mon, 30 Nov 2026 06:19:40 -0800 (PST)
+Received: from [127.0.1.1] (82-230-44-19.subs.proxad.net. [82.230.44.19])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm624295435e9.2.2026.11.30.06.19.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:19:40 -0800 (PST)
+From: Alexandre Mergnat <amergnat@baylibre.com>
+Subject: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+Date: Mon, 30 Nov 2026 14:19:30 +0000
+Message-Id: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261127180416.3277544-5-lee@kernel.org>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM1PEPF000C1ADB:EE_|PAXPR02MB7358:EE_
-X-MS-Office365-Filtering-Correlation-Id: 71b41921-2a52-4497-147a-08df4eefa2c4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|23010399003|30052699003|82310400026|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|13003099007;
-X-Microsoft-Antispam-Message-Info: T/79Ut4kWUKccCMRAbez+Qf3/Lxmenvf+KMYgsBj7hOtHEKeTw0gg9EobGrb2jMHxUSwboTkaCzwSaU2XJaZo+Lxfm1klPmrOzlSJA65Qc0bswQOmt1bod4lXFOHK/GZV37eD97eJQZcMUtCfIKb3e7OZVBdaJcyHv77MEUvhX45QTA+DVQ/eBCA8dkRZVBf1B3NE9T0kGYnn7z2ZNDrsQzN4S1WsvrJx1N7xvjTxYjow55vPsMjJh6m+Os4NAku1RTkBW7fa3h7AeplNRlwdU+114KMZq0N9ExOv1KHTHhQ56eKTGIiy+lFRr74fAidnSYQGRZeAPBKvSTr5lM7GnHYJ33Ijh5CeWJ2sRj4123VwVcwW6x9giwliqnV+uNVDFymlbRE2XFU+l9SvnMqYsWrz/WyDL54pMTiY1Ib/sybmB7oTIqawiMHGTn8mkp8fjAmw3Ke5uTRSbNBgvggTlvvEGpZl+8egF71aZ8haEn6ELJP7eyJ+uw4GexwVtcoKYdijvwIVpZ8QDu3JT5YuzAJITubI/G6jmnzPzvb7N8G7HGGmlPJ0mT9pUWn5VH/KIOzal3EFotOeYRdVIe2n3wsZA2gEDdy9HnOANStx2ENNfCf83sMlouG1nKXqKb232OS4paqjF4ZBhdr4t+H+f8A96oh2VtXrWvep0OwgCp9ol9BWfVJCxHMmXdVZOwmajWFQRAhFUulPgqTpQeKbw==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(30052699003)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: TIUw4Va26mcp/zDQuQp/kkTP5i/9Y2sW2CA/FAXYF6TuzFo1p2+bksnNJWoTX3ApMwGd5vHciAGLVbAfKZuG2EsEJhtQAgTT4F52VuZZRIclu2G3uI6vmsckwaxKrKd6BH8ENiHtvxlTN34/JlruBVwgM7D5OjV45pUfxeClmmZnlg69H3AiB54WKd5dVuaRIwGj/ZcaWLH/nH4wXwgZQvYHj6deqppmRvxRkPTRgsmkF9btSDHxLXIwMvnJTzfL76oIS2uOsCv2vRAbA5KG07CONjcZaLYmuXu5/ecLfyverXs5wOsPXU/kqAnW7ZW7IVGmwmyTviOQCM1iZTP+p36PsUZ3wNiYFsKjAHgwZgvk0uL4VSh89jcetoZREua+hPVK29cZhj+TUKC9OY0RluXmY/brALqJrR5cpS3F1kewdHJl/NejnOjrYrzxXZQZ
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:38:44.4387
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 71b41921-2a52-4497-147a-08df4eefa2c4
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: AM1PEPF000C1ADB.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR02MB7358
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPKFDWsC/y2Nyw7CIBQFf6VhLQkgD/FXTBc8Li0qrQI1Jk3/X
+ bQuJ5kzZ0UFcoSCzt2KMrxiifPUgB465EYzDYCjb4wYYZJSKnCqN5zCgOsIOZk71oEb5Zw6SQO
+ orR4ZQnz/ipd+57LYK7j6zfyNDM+lXdVdQ9YUwG5OKdZzF6TkUnutibBH7ZljkhgqvPLSWy5I4
+ N5K5Sjqt+0DautZvb8AAAA=
+X-Change-ID: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>, 
+ Moudy Ho <moudy.ho@mediatek.com>
+X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_063850_818814_24315764 
-X-CRM114-Status: GOOD (  11.94  )
+X-CRM114-CacheID: sfid-20261130_061943_004882_5A6558DC 
+X-CRM114-Status: GOOD (  13.60  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,32 +113,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 06:03:12PM +0000, Lee Jones wrote
-> [Some people who received this message don't often get email from lee@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> _samsung_clk_register_pll() sizes each PLL rate table by scanning until
-> it encounters an entry with .rate == 0, then copies the counted entries
-> into pll->rate_table.  However, artpec9_pll_audio_rates,
-> artpec9_pll_cpucl_rates, and artpec9_pll_fsys1_rates all omit a
-> terminating zero sentinel, causing out-of-bounds reads into adjacent
-> read-only data and populating pll->rate_table with bogus entries.
-> 
-> Append a sentinel entry to each of the 3 PLL rate tables.
-> 
-> Fixes: 85cc5be65b82 ("clk: samsung: artpec-9: Add initial clock support for ARTPEC-9 SoC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+No mainline driver reports the temperature of the MT8196 GPU, so a
+thermal zone cannot throttle the GPU when it heats up. This series
+takes the temperature that the GPUEB, the microcontroller managing
+the GPU power and frequency, reports to the kernel, and makes it a
+thermal sensor that a device tree thermal zone can use.
 
-Acked-by: Jesper Nilsson <jesper.nilsson@axis.com>
+The usual way to get this temperature would be to extend the driver of
+the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+the value that the GPU firmware reports instead, because the firmware
+already reads these sensors. Any read clears the flag that marks a new
+measurement, so this flag cannot be shared by two readers: a read by
+one makes the other miss that a new measurement is there. A prototype
+Linux reader of these sensors often found the flag already cleared
+without having read it. On the test board, the value that the firmware
+reported stayed within one degree of the average of these sensors.
 
-/^JN - Jesper Nilsson
--- 
-               Jesper Nilsson -- jesper.nilsson@axis.com
+Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
+---
+Alexandre Mergnat (2):
+      pmdomain: mediatek: mfg: Expose GPU temperature
+      thermal/drivers/mediatek: Add GPUEB thermal driver
+
+Moudy Ho (1):
+      dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
+
+ .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+ drivers/pmdomain/mediatek/Kconfig                  |  1 +
+ drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+ drivers/thermal/mediatek/Kconfig                   |  9 ++++
+ drivers/thermal/mediatek/Makefile                  |  1 +
+ drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
+ include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+ 7 files changed, 109 insertions(+)
+---
+base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+
+Best regards,
+--  
+Alexandre Mergnat <amergnat@baylibre.com>
+
 
