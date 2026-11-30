@@ -2,71 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E1B606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2DD606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dlQ6PmLC;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X54iGbuT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ua9kVseQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=piuTZn98
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
-	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Kk8OeprNegg++zdMhi0c9O16nNE6Bs8hq0vVZOH3Fx8=; b=dlQ6PmLCPEE9w2
-	SFDSxV07M+Yktca/LfHXcbtxGIzVwSOigTxglLGmnfvfX/o1UqMUbLNgwdjSPb2Amu3gdRGotp6VR
-	y1Yx0LnD/0qhbzp0iBMG7yR5nryJDlN9+yAXoLLvv/dp8vxEVIXcBL0c+kZi154Jg50dnAIlTVJ3X
-	Msw4Cj3jx2cWyL5hkQ5RK+nGPX6O/b/V50OLRFkUTQ7i+bngtUIoWrolj033SG/hi4wybdOrNr3GZ
-	OqdPASEoTtbB375O6RqyFSx4hQ2QF/sVj/IGq6G1t6wY+oai7bQRGjm+tqhpS3oxP5wh9ei6DCoph
-	3hYnvNXRvFk0d++qbCbA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=; b=Ua9kVseQnnmhVK
+	j1M3Hlj4SggS+lgMSckv0vlbGDIHKSrih8zEDPU+dgciNApAEOwMvfNMIUNqEuDB4aMvx3N3r44v4
+	wHitVu9/ajjlXzZCvWREMCmLLhyHV/xXzuseV4nxcNBkfnOZzHVwbt78FRAGN0gAS3kCaXkwVro9G
+	6m3hAAqgU8veml8yn8O3p8DW4idK3UFEACsLveQSXLzChEUhTai73pnrByj9Zs3GCQZWZ4ZfyXxpc
+	wdPKTYDQn/AoNhIDZswS+mDFnarf4HPZDgaeHrjxzpY1BH1IVhXFb/6GNAZs1sAa0g88C0du59ejm
+	PihDGhbzsDaLryMcj69A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzSX-00000004JSK-1GNj;
-	Mon, 30 Nov 2026 11:22:13 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzSU-00000004JRR-2xEo;
-	Mon, 30 Nov 2026 11:22:12 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB1AD1570;
-	Mon, 30 Nov 2026 03:22:04 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8DFC03F86F;
-	Mon, 30 Nov 2026 03:22:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796037727; bh=Avw1C5I1RNIiemuyfRPtBk21BwOX2dvBBC/LN9XzEYc=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=X54iGbuT66MroN8qA6Gq5z8OuD9Nu2Cpx0ykoynumuKlESDlBQsMZx5G2o5lHPWxu
-	 osKvf5NU9NF6dsFmkmUD/FySD/gwUDh0n+N6BrD4TMQQErAN90o5DZ+Ptpvkp2Oo8E
-	 PYiZsJmVhbB9QptMd3A5QxruCVVMwLHlqtpVLFqE=
-Message-ID: <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-Date: Mon, 30 Nov 2026 11:22:03 +0000
+	id 1xXzUl-00000004K1q-16lq;
+	Mon, 30 Nov 2026 11:24:31 +0000
+Received: from mail-vk1-xa34.google.com ([2607:f8b0:4864:20::a34])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXzUi-00000004K0t-0AOG
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 11:24:30 +0000
+Received: by mail-vk1-xa34.google.com with SMTP id 71dfb90a1353d-5ec20398b05so8547808e0c.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 03:24:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796037867; x=1796642667; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
+        b=piuTZn98l9vHVKLnH1vA+FQ087GHbyloLDkXpU5+vkSkw6AJ185Z2WZ2TJol3ZduPO
+         hiUbW8JthtkgzIMCmsaib8vkrOzi1t8NS+zK6SGp0KOh/Zxy64zxMhX/nXtMkAcjiqvy
+         vtQnpx6FGuIflW1/JD/x4fsyKnfahdnmRVfqUBcUr25ImC/p5Bu0i6ywk5e//m6s62t/
+         KsKAvMAb1Lu2jUirAhxFu7lx8t7qXNp4Zb2lRu7n6qf0RVi56Qzdn8/oEZ6ZoPyjnXeu
+         oTbU8LzG8/OrqysCosxZodMtJQj+dDhWSRa16wMbDcuqBI+ZLUcJX1H0az8Ky9Geqm5G
+         sAHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796037867; x=1796642667;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fSvJ7KdxPr6nPTC/bIls//fMG3XO6M37mDpgYsdV2U4=;
+        b=TT+ZIEBBJohN3KLAhuno3avS2fOnb05iv6B0h+zMAFGBSmLf87OKTIlCXhe6FUPaDM
+         Sv7E/sF8urU8JAutlUc4Qn1zP+JLgqvXlBxBsYVPycfCp1eI7E9YUPilokHflCXOw154
+         HzzAKdLtRj4Ll/VnOvyJgw5TkUk7EgyLq6QUq28qHsHBJyoRd/h1nR6QLK3nByURB+WN
+         Rjd8/Z3kIBbDA55meBduvaajV27rSJ0n8bjEjSr7Icv/f3+1jCsA0/lkRzzd94l3P3/E
+         5h96JsD6XCKUNYqlZIkp35nKu/D84yvOAlxhsPnE++gOBZ4udm23FEy/Oddp0xp5p1uZ
+         PCKA==
+X-Forwarded-Encrypted: i=1; AL+hErE3+B2w+9uOfz6jkYHaBTud9KieGNCvMk5CO8XIXP0MyYH4DsPSovieTwRO6JCsCOxlHFeE96+f3I5aZ61Kz8Df@lists.infradead.org
+X-Gm-Message-State: APuU4Z9mU1fPp5nbfCRMboQootd8zoybZaSEqyEZQ7xVmSqUkb4IuEMy
+	f+iM0QGJCLZJZfQI7xGP79q7ZaiIY+UFsGg5kGDOB/C8nXYL7vxTahTd
+X-Gm-Gg: AZFdTZdzPs94n/sWU10NbZlUTN0vzrVomSeSoAo/ILsw9RNIgfN+kfVrdcuc88vAtXv
+	Xbk0FNPcNlXTlEgdRJoxMuOTghzJlU0ppMqmUh9XkudKqZ5JtWS736qNtq3VvxJxcmBr8JcloSS
+	TPzClYPC82+qYD0Auxvt96iFsMjA30s/Kfq3z+006E1D4+hHDY2oUtKWaXdFaKkMmfzMeVI/He8
+	GAVm9HWf4mWKiVKMm/FuDAGrwNEAHcGblzik76V2tTeHqwC4wV+kE6+q+cSykGum177r9N8gWHx
+	XWpzslkRMll688CDQhW94jzQjpuBOYib8cCgXu7Nk7FCNN4nrt8Pk9ExOK17s+LJ3uFlppcM+I7
+	dG+ZtWKDsnfgUiSa25xI4g3u+BbM2OsmgQRLw6K/MEjUt5jTTUZxH5Ovzpe2wG0b68uj+RAhSRC
+	h1n8WnSJlWo73HsR7617UR/MpCItqHcZoM3RXG/b6jRs7d5Gh8TxlXr4iJ0zdQynEw1m5Yge63x
+	47AHQeLnK6EHoC5d7PLexjadAsbzGbM+D9Vml8v/2kViEzPt59ULipf2+ok3HE0+2vR8v7QDn8l
+	+GJE1p8y3W9Pjv8TjTOgf0Nq5OY4aPTAeitMrCmUQQ58CmmVDDLr4FsOZzh9Uo/VXD2UmUmED1M
+	/lfp6GCS8lwDkpn7uNF2OPuqVwNdYuqgn6hWOIn8dgvedndhdTotr5Q9nqoeYse3Y5aku0A==
+X-Received: by 2002:a05:6122:4d08:b0:5ea:a1ad:6376 with SMTP id 71dfb90a1353d-5ee8adf13e9mr21512136e0c.1.1796037866718;
+        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:ea7b:56e6:1aaf:485f])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b6641d6sm32480880e0c.17.2026.11.30.03.24.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 03:24:26 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy: Add Allwinner A733
+Date: Mon, 30 Nov 2026 08:24:08 -0300
+Message-ID: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130011623.3475209-2-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-2-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/13] resctrl: Introduce a framework for logical
- control IDs
-To: Jinjie Ruan <ruanjinjie@huawei.com>, Yunhui Cui
- <cuiyunhui@bytedance.com>, tony.luck@intel.com, reinette.chatre@intel.com,
- Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
- linux-doc@vger.kernel.org
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_032210_841068_25DFAE32 
-X-CRM114-Status: GOOD (  36.21  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261130_032428_805793_711F493E 
+X-CRM114-Status: GOOD (  12.38  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,185 +119,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jinjie, Yunhui,
+Hi Alastair,
 
-On 30/11/2026 06:15, Jinjie Ruan wrote:
-> 
-> 
-> 在 2026/11/30 10:29, Yunhui Cui 写道:
->> Some resource controllers can accept a wider request-ID namespace than
->> the number of configuration entries they provide. Arm MPAM PARTID
->> narrowing is one example: requests carry a PARTID, while an MSC maps it
->> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
-> 
-> We have been working on narrow partid  for a long time. Could you please
-> drop the patches related to MPAM narrow partid?
-> > Link:
-> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
+On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.org> wrote:
+> The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addition
+> to the two PHY reference clocks.
 
-As I see it, there are 3 different options for the use of PARTID narrowing:
+My A733 PHY binding v2 [1] already adds this compatible with the D1
+fallback, and Krzysztof acked it. Your patch adds the same compatible
+without the fallback and requires a third clock.
 
-Static mapping.
+On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
+specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
+left enabled by firmware, so this doesn't establish that the clock
+is unnecessary.
 
-A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowing series [1], is the latest
-posting on this. This is an internal mechanism to the MPAM driver to provide more RMIDs to resctrl.
-The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. This works, without
-altering the user interface, resctrl itself or the interface between resctrl and the MPAM driver.
-James also has a prototype branch [2] which has some known problems but demonstrates that only the
-MPAM driver needs to change.
+Is there a manual reference or a test showing that the PHY needs
+this clock explicitly? Could we keep the D1 fallback when combining
+the binding changes, if it's still appropriate?
 
-At components without PARTID narrowing non-aliasing controls have to be hidden, e.g. any MIN or MAX
-controls. The number of controls needs to be sanitized to the smallest number of intPARTID in any MSC.
-
-The static mapping is useful for existing systems without many PMG in hardware and that don't have
-important non-aliasing controls on the MSC without PARTID narrowing. If monitors just match on PMG
-rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the static mapping doesn't give
-us anything over the default MPAM driver policy of a 1-1 static mapping.
-
-Dynamic mapping.
-
-A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqPARTID, PMG) for RMID and
-intPARTID for CLOSID but it changes the mapping at monitor group creation to allow more flexible
-placement of monitor groups.
-
-This was prototyped here [3]. Similar to the static mapping in that it provides PMG constrained
-MPAMv1 systems a way of having more monitor groups. resctrl would need to have an arch hook to call
-into the architecture on monitor group creating so that the MPAM driver can create the mapping.
-Similar to the static mapping, the non-aliasing controls at MSC without narrowing must be hidden,
-the same intPARTID sanitization is needed and is only relevant for MPAMv1.
-
-User-controlled mapping.
-
-The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the mapping.
-
-To make full use of MPAM PARTID narrowing the mapping of the request control ID (reqPARTID) to the
-internal control configuration (intPARTID) would need to be made visible to the user. For each
-resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal configuration, e.g. for L2:
-red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: wolf, dog, fox... The
-internal configuration would determine the actual hardware values, e.g. red could be the cache
-bitmap L2=0xff00. And in the schemata file you would specify the internal configurations, e.g.
-L2:0=red;1=blue
-L3:0=owl;1=nightingale
-MB_NODE:32=wolf;64=fox
-
-*L3 and MB will need the same mapping if they are backed by the same MPAM class.
-
-With a user-controlled mapping there is no need to sanitize to the smallest number of intPARTID as
-each resource/mpam component can have a separate mapping. This allows having a heteregeneous number
-of controls at different points int the system. Non-aliasing controls, on MSC without PARTID
-narrowing, don't need to be hidden.
-
-The user-controlled mapping still makes sense when RMID is not scoped to CLOSID and so the only one
-of these proposals than is potentially useful across architectures. It is however a big change to
-the resctrl interface and would need some good justification.
-
-From an MPAM driver point of view the static mapping makes sense to concentrate on first. Any
-changes here can be fully within the MPAM driver. After this we can consider whether a dynamic
-mapping would be useful or if a user-controlled option supersedes this. The MPAM policy for when we
-make use of the static mapping and if we need any flags will need to be carefully considered so that
-we don't make future options harder.
-
-Yunhui, does your series fall into one of these categories? I haven't looked in any detail but it
-looks to me to be a constrained version of the user controlled mapping. What's are the motivating
-usecases for this series?
-
-[1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-(Same link as in Jinjie's message)
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?h=mpam/narrowing/v0
-[3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
+[1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pedrosa@gmail.com
 
 Thanks,
-
-Ben
-
-> 
-> 
->> expected to need a similar mapping from request RCIDs to controller-local
->> entries. Resctrl currently uses one ID both to identify a control group
->> and to select its hardware entry, so the smallest table limits the number
->> of groups exposed to user space.
->>
->> The framework uses a logical control ID in generic resctrl while each
->> architecture selects a hardware entry according to its own model:
->>
->>                          generic resctrl
->>                         logical control ID
->>                                 |
->>              +------------------+------------------+
->>              |                  |                  |
->>             x86             arm64 MPAM       RISC-V CBQRI
->>         direct index        MSC mapping     mapping (proposed)
->>              |                  |                  |
->>        hardware entry     internal PARTID    controller entry
->>
->> Without controller-local request-ID mapping, the same request ID directly
->> indexes every controller. If g1 configures only A and g2 only B, g1
->> cannot select its private entry in A and B's root entry while g2 makes
->> the opposite selection. Each group therefore consumes an entry in both
->> controllers. Controller-local mapping makes these selections independent,
->> so A needs entries only for the root group and g1 while B needs only the
->> root group and g2.
->>
->> This series gives control groups logical IDs. A new group initially
->> selects the root policy and consumes no private entry on a narrowing
->> controller. Its first explicit policy write allocates and programs an
->> entry only on the affected controllers, then publishes the
->> request-to-internal ID mapping. Controllers that have not been configured
->> continue to follow the root policy. A same-value write still creates a
->> private policy, so a later root update does not change it.
->>
->> Entry reservation is completed before a multi-controller policy update
->> and mapping changes are published only after the entries are programmed.
->> Group removal maps requests back to the root entry before an internal
->> entry or logical ID can be reused. CDP keeps separate data and code root
->> entries so the default policies remain distinct.
->>
->> Identity-mapped architectures retain their current behavior, and I/O
->> allocation continues to address a hardware entry directly. The generic
->> framework supports both direct-index and mapped controllers. The RISC-V
->> backend itself is outside this series.
->>
->> Base: next-20261127
->>
->> Yunhui Cui (13):
->>   resctrl: Introduce interfaces for logical control IDs
->>   resctrl: Add prepare, commit and abort hooks for control updates
->>   resctrl: Add a release hook before logical control ID reuse
->>   arm_mpam: Record PARTID narrowing capacity per MSC
->>   arm_mpam: Select PARTID narrowing per component
->>   arm_mpam: Add an internal PARTID allocator
->>   arm_mpam: Add request-to-internal PARTID mapping
->>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>   arm_mpam: Separate request and internal PARTID limits
->>   arm_mpam: Map CDP data and code defaults separately
->>   arm_mpam: Add kunit tests for PARTID narrowing
->>   selftests/resctrl: Add a test for control ID allocation and reuse
->>   docs/resctrl: Document logical control IDs and hardware entries
->>
->>  Documentation/filesystems/resctrl.rst         |  88 ++
->>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>  drivers/resctrl/mpam_internal.h               |  25 +-
->>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>  fs/resctrl/rdtgroup.c                         |  18 +-
->>  include/linux/resctrl.h                       |  17 +-
->>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>
-> 
-
+Vinicius
 
