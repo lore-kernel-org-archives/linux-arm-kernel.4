@@ -2,108 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF05606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81F0606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xwQTNtIq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xZxiGr+2;
+	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=UxTofGzY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=40ymAHpYLnTBn6ng8ImezszqahH2ijm3glJoXGKSbyM=; b=xwQTNtIq4Cge3g53EODaU69xwa
-	nYChLFhi8WZRV6xMCr5lnAu76GK3kC6QAfPPlZieLTlO3qQRRv//2l9BFJgQQN/hPXIm0Omnv5bf3
-	d872yor3hgXtoWNkl2LZIVGMIMym2JFZsC3pICrjET8Q1cspuQawjGdIqqgl1tvfh3YvJ1K4daLNu
-	DIgqii0u25bwuHQo3OqHJZ2kEEhZ1vCMB8WHrSA529eq5HZNfY8vw66hknDRqxREy7lA5u+ABWQeN
-	HSx119SKlw9lAuqBhX9S7qV3j0FvFulmxs1t8xKdw+8GpSzWWO6pbpdwdOzVD6YpI3fyb3HnaYIO+
-	9sFhe1YA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=; b=xZxiGr+2R9xecx
+	14OVBTo182XCx7rxUxKxrLKyJ2DmP6VdTY5cl6NWA6Ax6UdbatwXuJuw5KY5MLyqI3MP6ovC0GN5c
+	0ke5G/4JkwEKErfxizRRvdpaqBV/KJnyYxp9NgbhZcd1FcDMG5GvrapGt3KEbsUihtPttu+SVnu9E
+	v7AJsvi/lzX3OhnHCZfeik8oKPrwqq37ARbUbZbJpnYBSWPmh/pzy+N8MheZ+h+AHbcHMNovXUzAz
+	9JpqsdFpMwEbhm/z3h6rh7gudPkZCCfpl1mssYuAvpVATWMtUShahRFK8OAotlSOE9CF2ck1Ir2hO
+	8+FZpsx+xSA/K9V+jOpA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXruG-000000034IL-1qal;
-	Mon, 30 Nov 2026 03:18:20 +0000
-Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+	id 1xXrun-000000034Rn-34GN;
+	Mon, 30 Nov 2026 03:18:53 +0000
+Received: from mail-dl1-x1231.google.com ([2607:f8b0:4864:20::1231])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXru4-000000034FK-0vjg
+	id 1xXruR-000000034L8-3msE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:18:09 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vgIwXEPjpk7j5HnBvRYe/Yes9ADxe+gGHSMjHxVOypdU7bwPQWsAszf3qe1C2bp4ahEhDersCDJNYAPHNqFPCRk2cRIbjrqXYzBkNkhX3NYMw5IB5oFCWtXKbOZhM5Kdju/uWVUkIkOCUIx+AOhJaRs4VHrIXTwCl8ShyzMOxUIMDuZGmFGdHTJTp9OMoGcf04ixtt6jgc/SYFDPbgZS9DucR8v1BM8iGbAVmD61YrvwwwGp+bUpU4mqSchBXREq7NEed4qeN+sNOmmy/uZ9Zr8IUwsYlV6Kwz80ABpjL40pn0vLpcjaKIdD1N/qZPHot2y6qschNW4HQaF94hIRGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=40ymAHpYLnTBn6ng8ImezszqahH2ijm3glJoXGKSbyM=;
- b=iHTXrKUtxmsrKg9iXlZtPEEg3JGF+92cJPN1ZQcHe3Wf6Wj4CktlVNF0b/WdnoteUfnUQhb2rtztiihTeCHa7OCZqWGv3A6f8gdPdfbaqtV1VTp9/bq9VXh6sy9sawoULikXbuDq8c87NRd0fBjIV6p2CFpMMG/drYQ0OyXa5DZacUZpJMajgtjBiL2FkMjFnd6ErBekeZyd9xrQDxKdVkR7+9SWeYrv4Dj+p6nZN1dv6+mwSEmL0cG7NmHeNbu5SHq8MJ7aJa9PY/LktFbRstfMlqBr27MvQmfUxIIMD7YFYGNg+ZksPVMmdOwcoduPcgEuuo6/VyZ45g3jAYXl3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SGAP274CA0012.SGPP274.PROD.OUTLOOK.COM (2603:1096:4:b6::24) by
- SEZPR06MB6762.apcprd06.prod.outlook.com (2603:1096:101:17a::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
- 2026 03:18:04 +0000
-Received: from SG1PEPF000082E2.apcprd02.prod.outlook.com
- (2603:1096:4:b6:cafe::2a) by SGAP274CA0012.outlook.office365.com
- (2603:1096:4:b6::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 03:18:04 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG1PEPF000082E2.mail.protection.outlook.com (10.167.240.11) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 03:18:04 +0000
-Received: from ubuntu (unknown [172.20.64.99])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 8898940920E2;
-	Mon, 30 Nov 2026 11:18:02 +0800 (CST)
-Date: Mon, 30 Nov 2026 11:18:01 +0800
-From: Jelly Jia <Jelly.Jia@cixtech.com>
-To: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com
-Cc: devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Mon, 30 Nov 2026 03:18:33 +0000
+Received: by mail-dl1-x1231.google.com with SMTP id a92af1059eb24-1b5adf7eacdso968993c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 19:18:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=archive.org; s=google; t=1796008707; x=1796613507; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
+        b=UxTofGzYIVik6yKcVGJADUeiGqlSdV+D/lLOzqxXBNeKGHN70E7O113vQ6GjO4i4MP
+         3UU0Ea2tMdDUc/yjpiM2dExIlqk5CUjpECnDimr1JPThV/4sXMWbOYXJGAypdmzOTXoo
+         0dTsG8MF53Vrwgfv/g/onpopfwi9LKkIhF9wCrTzqQTkk9VQGaQ01Il/MFOVjO4AIZQZ
+         GrCAWgE3ff0NtOsH2K2OWnXEQ/62IQ6GMGb6mG8h5w1afoPVuaz2+8UOVvRCuJRw69uG
+         UqdIF1pC6QtM932X26/XTmTFuSPydh650pggguyTJkl8iIA+Jv9gROZGGG5Ot+Dk2XXs
+         t37A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796008707; x=1796613507;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
+        b=QByE8xV1WH1IqDtZe75kjAoBvO8uItINLh5T39TsLMqin1sLE0bgKX2KLqauwbFk3b
+         uKlLg3jSzxI7GJeCzQlOZx/xod+ThLQOALni04Q1zuJWVzGtu8nEekgYhAU1p6Uyc1+Q
+         GoXeOclBZIAPyfeHWwb/q1Y+QJm49kqYloPivN2RiI4DGvwMGg3roXDgWpAvgAYiCCKs
+         kXi7j9qgUdns0vaNOVXPryRMsjYs2A9IPJNZCgOFzhEMCedBJN8CZLkqGF4McVEwwMfR
+         +X33PzMAjwxskGDL2Qkt/GeszD3OsXjC9b2YgXO6tIopEYLYjTwpllgUmSv/2DRyCTZX
+         iDVA==
+X-Forwarded-Encrypted: i=1; AL+hErFOqlq0fk8o6DIF4rmZ+5rqYq4KlNmo3spoaeTXK8pNt0RLUG1guGKHuvJs/yDDTUcqWk9I8hACYTRCeK4WC3/W@lists.infradead.org
+X-Gm-Message-State: APuU4Z+qSvHDn5qZ8ZMotu6V0H0xUr7yz3XFgRlZDYshfLXpbKQRpZN0
+	btXcmpPv7Ei/A7Vzc4md3gvVcbc2FR/JPNWYq4ebDruWA9N9jYsQ6e1mikb8lLSKlTHoPX6t4k8
+	jFdlKiIg=
+X-Gm-Gg: AZFdTZeB+ldl6RPtwyL+6b47qehx7kd4Rm3Ci8cPY0pvisrRROFr6JeRKDOnz0ijIah
+	KJNWcw/y7ckS1sWlIWRWc4/2j4kS/a3Fg+ujfIg+Clzc2c0lQq0gBonas9d7RvhWNTabfsL4ucV
+	EEGOeuwIJBDucObUBBz88+xCLSYPi5UzCJPoL7Z4oYlg28jAYDWp+qYE18MtQMqwUiZOed7d1BV
+	DBY1YM6x62Qj3pE7YQ/IXbguG3x7FopdjeGcziYeuVlQXJWe9vqDzxrS4iJFsGJH6r91fls6vo5
+	SfhQatXyeniNIfDTsECeIK5xylLJAQ7GAzlNxGqHPGUBsumjf4+XpZGxcJ8scePexX8oa4uobR+
+	rWUfns1nj01YtjAQ6LN+uA8/csTJ5TwAM6QaQuHMzXFwXHKtben3uTWvhbGU1gzkNAhDstG6szf
+	v7DqReVqEcKJJ+RO8qyTarjObf24F9nHE1HOwcp7CzxxhlMsMiI9VcYyoG6WRkyKGonmrAImy8T
+	Rm3hEiskSyQgO1VvzFLOMFu7p+mg6SHDaxD/CB1ErO0do3v+XN54YhrSHhQPWpnWblK6VrbWpGX
+	GKHOh2pCr+WjSU2L/rib5fg4
+X-Received: by 2002:a05:701b:4555:20b0:190:8f72:445e with SMTP id a92af1059eb24-1b556877915mr35091178c88.11.1796008707137;
+        Sun, 29 Nov 2026 19:18:27 -0800 (PST)
+Received: from omarchy ([98.47.114.6])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm86058760c88.6.2026.11.29.19.18.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:18:26 -0800 (PST)
+From: Raymond Berger <ray.berger@archive.org>
+To: dev@deq.rocks
+Cc: Sven Peter <sven@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 00/10] dmaengine: arm-dma350: Add slave support and
- Sky1 integration
-Message-ID: <awzq6WmY2Kx4ppHD@ubuntu>
-References: <20261117094335.1393735-1-Jelly.Jia@cixtech.com>
+Subject: Re: [PATCH v3 1/3] Bluetooth: hci_bcm4377: check hci_register_dev() for a negative return
+Date: Sun, 29 Nov 2026 19:17:50 -0800
+Message-ID: <20261130031750.26239-1-ray.berger@archive.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127132501.262651-2-dev@deq.rocks>
+References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-2-dev@deq.rocks>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261117094335.1393735-1-Jelly.Jia@cixtech.com>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG1PEPF000082E2:EE_|SEZPR06MB6762:EE_
-X-MS-Office365-Filtering-Correlation-Id: cd6ddbba-619d-471c-2041-08df4e908c23
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|7416014|376014|23010399003|1800799024|82310400026|10067099003|56012099006|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: kILCqGn6zpLYN1uOS9QPr1I+kLdl+iegZlOH2PpDCcVJMO0E9AsBBAa5cDfBug5w2iEN67MIIlDlRJSshyOSH6figXlvUw6/vxqazmTR44WQpxMuVH9NpLlvGOpl3DJyjbPILmO4YThBYZS2KgBek6ujypw22IKgKNz39tX2NnK6bwEo1eitnyZCBgol3hBms/yWskbOiK4jH9r7uEOHDlqOojHgX6VTjNz6gCrWcpFnpfd9GRRRNukzmSFi8ATbey8+Y9QFAXh4RSa1brx2K0Auys62bP+nAdfDDz05SZzFUmjOZn1sdLFpelLI28BeQp2iNhN/+i8Tvqw80G6J0hpBpw0iKiDG/61k8xvwXbGpREICB5WrRr+F86WKfLlEOKWivOI2okC88MNnrK0R3gelnBKBCXzYYGuL7pWRM+D4qQ6WK5LUf4TqOwIJqLzsMm2GDz7uR1rb0CKXIU6QVCu5j1SjwqNeFmUw7jSXvJ1sKrbDaIfCD6bMF57haVkYZm4GbLrh4hVJgEO8HJiu/0FKi3Ev9kiYWho3KycUYhpCMAJ9xE3wpeFYWKkLyJQeWvupFTfE5xIqfOb0MZFlMFDrtfkc2tbzEqZk69CTNxMDwPVQdD2o9kS5nMsa6Vfrfd0MOR01SFaQp7H+4PRL6mZ4344pSDsKgIZjcWRs0iuzDY/dyEX4XIbgPVjzkdSzgVcs2e2B6KEKeSEzl4piQQ==
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(7416014)(376014)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(18002099003)(22082099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: VMi6cN09qOUrDli2Ibwk9my07n8jo/AjQZoyHooTeQlfZTMUXPpblJ0gSJ3JO04xOMlIst5J2JufU/64IukvCOJHtahOKsel9X0oENGk3qXDetr7E00XSPhc+vm4acAuHVX3VOsdxNlQAN0HIgmzMJ+KDeo79fYDg+uzrlnxAmeZZs0jgn9wlX3G0YrKsNRnjt1F3gs6moGXSnPMjW1CCS2Ay738AzRfHnM55AK9nEch6fEwOeTs9MgV+1ef+U/Jqy8lLwyHc+fmp3HlqlZzEzTBiKWBf+WLDhhPDrOn7I2F6VVAqS9gLpsacjDL48cQO4Tu1DcYJint967u8inE8uVCZOtySqkWs1E4fLR8nciDiMM7kSazBH4qUm1RfkscBqAyyyBcB1muha9/pHwakXAWJ2jN7HTyX0uxbUdyYYuRGhIMsUlMbVW6TmIsf+sa
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:18:04.1005
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd6ddbba-619d-471c-2041-08df4e908c23
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: SG1PEPF000082E2.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6762
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_191808_259831_557ED9A7 
-X-CRM114-Status: UNSURE (   6.03  )
+X-CRM114-CacheID: sfid-20261129_191831_992629_E1E75CA5 
+X-CRM114-Status: UNSURE (   9.30  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,17 +108,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+This is my first time replying on the kernel lists, so please do tell
+me if I'm doing anything wrong.
 
-Gentle ping on this series.
+Tested on a MacBookAir9,1 (BCM4377) with an out-of-tree re-probe on
+resume (linux-t2-patches PR 87 [1]). Without this patch, both resumes
+I tried with A2DP audio streaming at suspend hit this bug: the
+re-probe registered the controller as hci1, the PCI core logged
+"Driver probe function unexpectedly returned 1", and BR/EDR stayed
+dead (page timeouts) until reboot. Reloading the driver then oopsed in
+bcm4377_enqueue() from hci1's hci_cmd_work, which looks like the stale
+registration your commit message describes.
 
-Thanks,
-Jelly
+With this patch on top of PR 87, 11 of 11 such resumes worked, with
+two different speakers; with the whole v3 series, 3 of 3 did.
+
+[1] https://github.com/t2linux/linux-t2-patches/pull/87
+
+Tested-by: Raymond Berger <ray.berger@archive.org>
+
+I used Claude Opus 5.5 to help run these tests and go through the
+logs.
 
