@@ -2,122 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1ED606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 09:06:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5A6606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 09:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CLfHZTL1;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RKnaQO4G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TyDt+uv/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=; b=CLfHZTL1JjmaUDUT7C1d6AxLIX
-	s3mK6bUYtPnvQu1LdgX7cbfF6VvOfnLmkCewWBnkx4uOmnwgoy3ETdncV5LTU552dm89qqfMhPYlt
-	YJKJ0kIhFeRXd6I9h+PfRQUyA1wC+deRHJVZ2q0yDqdxdN/8EWINEGf6aJklxf9xdZrGwgcTGtRvu
-	HSo9zxeixPcTqjDUme/0fmEb+s2RhwjFJlAutx8VschHYfE3quaPJg+4dMtSmlFQ0xZXX2tWH7AgX
-	pf216b0/vSYyavJORlzJECUIKXYdZoxA4hplE2QzZQ3KWW1ye3cMplK6WYKrXH0I77Q+2IpP7tfdh
-	hO+Q/yMg==;
+	bh=1xwgZtqRs9m+BOw3F+fgvhPK6lLbzITPFTE/Bs/o10s=; b=TyDt+uv/+1tI7NMrlS3X4tBOXX
+	SqyAiZbNU+ABrTEUYPSvfrxRrvyUQXtlJrnxdb8wLfm/uAjYLMEOPBoY76pVwttiGNf3CJRVq5GVn
+	kl0dHKmj0phwg+sM9aP1Y3aMoFMEiDPU9aCxsai6brkvN2HZDvfYN8AvCUdhBgsQw6WHnj/dAUOP/
+	O3dN1w06d5G/vUi5NMRYbpGICoZNP+yVZ2b6Ify6z/HfDqYfraNhoRCtA7WOpGgH8+4doXlLp5EK3
+	sR4uV2zLTHm0jjGLvmIyPMNILnd3veyK1R6uoegFpK6U37oIp8iUSDi6lp0SxwLJHZKYdxDBb7UN0
+	1QPh+TVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxKt-00000003tUM-001m;
-	Mon, 30 Nov 2026 09:06:11 +0000
-Received: from mail-lf1-x12b.google.com ([2a00:1450:4864:20::12b])
+	id 1xXwKy-00000003g8s-2jnE;
+	Mon, 30 Nov 2026 08:02:12 +0000
+Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef21.compal.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxKp-00000003tTw-1oaf
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 09:06:09 +0000
-Received: by mail-lf1-x12b.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso8167e87.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 01:06:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796029565; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TtHUZU+ZcRzaJwMMGfOcqsCDCgwlbyQ4U7z5Lr/LI0S4pxG6JCouw41dM8rDu6jmsN
-         tRO61cdHHsBceRRvGFy2d+l6yIaG8lmAUdsGPmMe5ak+NPDuEkRLAl0KI0xM3Qhshpx1
-         r3MdNLqH2TRMly7fidTPn/TS7PFcE3vu9XGX5wCrChQ9AuRBbqE5b4rBtnP/7T9LBZnp
-         pH325zW8Rz7f6L1YalbfUSW5MJdS44MSJ62YRzVL/mETbBy1Ww0c5qHp1CkBdB6WAsC7
-         6N5MBFvIlJmz4TrZjKgEubwrlqTaWeAgy2651ZqYOCz64+ZfGVspKX5RfssShlQPwLd8
-         qfgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-        fh=NE9Auxmqy4/AUN0ZGJpIfODE1k8GV13CI4GeYoxlUBM=;
-        b=rc/xC6DKAFo/nikDtmZk+1D8IC+xv7f/+K9HOw88aYMT2Wi4Ubx8Dgidc0fSI2N/4b
-         lViUWy8wJ89NRLC22qC6qWkUvvB+5cS5RCM+IzdLK7mNNbQDCAcQkIZsjNLUET6ak7tG
-         EelEt+fq9zLjA74OKG5Envwss7IuZt7JkAvecvebZ07bAc3ODwwvxexxtdGfyNazEY0A
-         eu7siCndTsfgnI2upfar+GtHGB7w/L4QtcyaTX2s5WmBIn8MGtfiX+OYwfZSF/f/G6Ip
-         +3bHubFgLuvDybXHHX1T9zliBLuducbiJOQyP+/XO7pK0lBFBI6fZkzITzW/WDpAoNVF
-         nYdQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796029565; x=1796634365; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-        b=RKnaQO4GCwm9nD4Ui8tOb2IeIP3DiI9PwWe15agEYk7VbkOr7wErPFBZSAtnKs6GGl
-         2xuZqmpO2Y3TVE1u+uveY0XoauylIIh5yUBCwB+ViZin1fNafzUrru65gsWU5Bz8IkYm
-         yCBr+VFGL8p6UjfbpnqW69O9fGFX0dtitmEb2pf9/788Bvk48UvOdWQAMetPLE3SHr/9
-         1XqYP2ouGRaO+h+3Sc67B4GgSbsAH5GF/nhIVeN/FlIzM9f/V+jEA1pIDJO6PNc9DJ0C
-         m/uGxx0bMbMsz+0sCJdD9miaPcaNC0hrE3MuhtZFvKz8/UfBxGxDCLLV+xR2/RLTsqK3
-         NRoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796029565; x=1796634365;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-        b=cfGibTex3h+zF5fPXwfTwc1gaOwyOILliYOYqNXE7q8e2sIg8bx0Q+6Huyy6XdS26N
-         zFUyOjAB4OKWW/sOLKq6Zotc27cjOkUC6MByTgDbG6LHjVgrH3xvku7/l5gGLH7B66cB
-         XHWQFCk3beYVmAfIPnX6gb0A1mjgqNL5gWKPQJl+MAY7FoQl7UjIni3KPxEaZqgHf7cz
-         XVI7qOQpUty+hmfMZzLLLHRziwu/M0teWrUlSUJIVMp4MOjvwPCDJCUkym39+gvV5rEs
-         zshsAR8ePw/rlLDS7TqG+2itc3NXBZFAb0nTskKDZYabKIgF6kdTj+zXQsEwDeicfTy8
-         4Sww==
-X-Forwarded-Encrypted: i=1; AL+hErH+LgG2u1GiemWjpW5kqpfKJ/jZXjSkLLgM9FhfoJ+GEambPbwbKBXDwckHFoWk3AAb4vIoVrbsTWfX6RXVADyF@lists.infradead.org
-X-Gm-Message-State: APuU4Z8bdjwwvYV3/xaKT/Xwrn+LyMmqlhtIwMqBcArFAkj+hp/bOqaj
-	RLkFWpTy+5KMnqwFRmm5cxUpsGvA/VFRah+xulpAAdoqHqvru5CuaJsickqrYedDZoA8zlFlchD
-	HKPmsP8avp+5S7mUQyuvcNMCdylu+4sgvR2r0C0lt
-X-Gm-Gg: AZFdTZdZVBFQBan3+KpLzo1vDo6AJyUCAoh0uDT0eOPMVfpvNt0kqHpk6luphrtAfxa
-	vIXfZMhv/kV+tynVKQIzmoMjBmCkgnZ5l79TfVoDYt0fkKNWYmPOtPm0Sw7BJScmcpCoUMz0V5+
-	WUMwPMY5V/RzHQpWysj3UswiZzqO8+nV0oL/m0VYwVyCFjIqxGErZG6OjO9WzTmKx9H+QWpLiLg
-	SeXw2K+QV2TbeTEU+ocEH1xO+vnPbGDm9BdpLxfVa5VjIvrXXugMtOVkJWrNh9Pc3t0AmMxyBQ7
-	zk3OSYjPk+GPahlDur17fMQ3uDMCZBEGhhI1Jml4WKa05L+JeYWzx31SYW/+wHOFvhKGL5AMi+N
-	zUXZ1LLfhsDrJphXt8kaWdqY5DLGKvTdEPuSfTqiPjMK22vk2L5G7uTkCvZwsplfBdoE32cO5s8
-	PTy1VaSwXzvBGOIp1qZhJwp00SWw==
-X-Received: by 2002:a05:6512:3ca7:b0:5bf:f060:c0f3 with SMTP id
- 2adb3069b0e04-5c21a26fab2mr922211e87.12.1796029564703; Mon, 30 Nov 2026
- 01:06:04 -0800 (PST)
+	id 1xXwKv-00000003g7Q-1NIN;
+	Mon, 30 Nov 2026 08:02:11 +0000
+X-UUID: 5399bebcec9411f1b2470fb4f881575f-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:f6e557b2-f2a2-4bd5-a383-8e5ff2a693fa,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:197eb725-20ba-402f-956e-d53cbd0833b3,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 5399bebcec9411f1b2470fb4f881575f-20261130
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 524029198; Mon, 30 Nov 2026 16:02:02 +0800
+X-UUID: 4f8b5ad8ec9411f1907ca11d1ee29896-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:93ba3a0f-819c-488c-be3d-b1729e5c65f1,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:ecb395d8-526f-4472-8b47-b2f1c5118699,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|836|865|888|
+	898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS
+	:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,A
+	RC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 4f8b5ad8ec9411f1907ca11d1ee29896-20261130
+Received: from sdbmbx13.tpe.compalcomm.com [(10.113.2.137)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
+	with ESMTP id 658368001; Mon, 30 Nov 2026 16:01:55 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX13.tpe.compalcomm.com (10.113.2.137) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.56;
+ Mon, 30 Nov 2026 16:01:53 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28%11]) with mapi id
+ 15.02.2562.056; Mon, 30 Nov 2026 16:01:53 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "loic.poulain@oss.qualcomm.com" <loic.poulain@oss.qualcomm.com>,
+	"ryazanov.s.a@gmail.com" <ryazanov.s.a@gmail.com>,
+	"johannes@sipsolutions.net" <johannes@sipsolutions.net>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "wen-zhi.huang@mediatek.com"
+	<wen-zhi.huang@mediatek.com>, "shi-wei.yeh@mediatek.com"
+	<shi-wei.yeh@mediatek.com>, "Minano.tseng@mediatek.com"
+	<Minano.tseng@mediatek.com>, "matthias.bgg@gmail.com"
+	<matthias.bgg@gmail.com>, "angelogioacchino.delregno@collabora.com"
+	<angelogioacchino.delregno@collabora.com>, "horms@kernel.org"
+	<horms@kernel.org>, "corbet@lwn.net" <corbet@lwn.net>,
+	"skhan@linuxfoundation.org" <skhan@linuxfoundation.org>, "Yu. Robert (GSM)"
+	<robert_yu@compal.com>, "Chang. Jeff (GSM)" <Jeff_Chang@compal.com>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Topic: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Index: AQHdgKEPvTnQWGcnQ0u6BBS1DUBWbA==
+Date: Mon, 30 Nov 2026 08:01:53 +0000
+Message-ID: <4cd612a5ec1b4cb1a56184797f0fbcc1@compal.com>
+References: <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>,<179593796434.3146.14992460300155341559@kernel.org>
+In-Reply-To: <179593796434.3146.14992460300155341559@kernel.org>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30352.005
+x-tm-as-result: No-10--18.327800-8.000000
+x-tmase-matchedrid: VzWbzwVZbiMuv++HU7VXryRFbfQbCufdN0X64jGy2dZJTOxleK2tZuZd
+	NI5cmL7EsdzeBfTA9wKaQZgzvMO2wgyeroDP4V8LPOditvCgkRONdSExv6VPE5WAIXEVYFIFpjc
+	SxoT2j0JquddKrBg8avuOTumROp9ytpnBqQhaVk9sBBK+dj8Axb6JFLmgip31mtG3YKrbuYTi9H
+	T6D+1p8YXnlizSj8lsB8319zW9MLOMoy+mylJsXQqidEWyd2292csKV1BjjcpkC87hBskso3LF2
+	VaOJmfSlBTNygpk1+HJRn4GVcUE3CIer1MNh6eCsZIjJc0QK/Y7GoGr6+PiiXzYDyH36bnPyN/9
+	xESzQGPqWTuGiOCQcPi0FMzy3AJ6kk4O3vUa1X4XS7bM7P8iGLVMRAgt1dnszlzdPgwPz4TBQLH
+	KxR/bpxDIgHX1xVotJIk9iqtio0+ln4u7V0HdkLAdecdWQCzFvZc1RlmploCNYN8w7dbL+Q+CPt
+	kLZ6dFoli4ZoiOHT/uW6lJEClulnxICyjuOwjnizfBJLTC23Ah4WWPHpPFyuZthPndzMLcjzi6f
+	3SsF0NPt9L69SGjTps/x/hisyhaftwZ3X11IV0=
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--18.327800-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30352.005
+x-tm-snts-smtp: 787E159D5FABE221FDA524E0398EC20BBF5EC839F994EB280FF38D274C30DD532000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261123104233.95710-1-steven.price@arm.com> <20261123104233.95710-9-steven.price@arm.com>
-In-Reply-To: <20261123104233.95710-9-steven.price@arm.com>
-From: Fuad Tabba <tabba@google.com>
-Date: Mon, 30 Nov 2026 09:05:00 +0000
-X-Gm-Features: Aa3M54qUB40ZHe_xbI62ZChc_Uagnw9CCD0nyRdW-bTVp1qSTG-2TNI8cKgQNfU
-Message-ID: <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
-Subject: Re: [PATCH v4 08/11] KVM: Allow architectures to reject memslot
- changes before invalidation
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
-Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_010607_748742_C678EFEC 
-X-CRM114-Status: GOOD (  10.32  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261130_000209_812839_F3F74192 
+X-CRM114-Status: GOOD (  23.69  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,31 +140,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Suzuki,
-
-On Mon, 23 Nov 2026 10:42:28 +0000, Steven Price <steven.price@arm.com> wrote:
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
->
-> The next patch needs to reject changes to a realm guest_memfd memslot
-> before invalidation. KVM currently invalidates the slot and calls
-[...]
-> Move arm64's existing pVM checks into the new hook as part of early
-> validation. pVM invalidation uses no_stage2_unmap_range(), so the realm
-> case motivates this hook. Keep resource preparation after invalidation,
-
-With the Realm memslot restrictions in patch 9 being dropped in the
-next version, is this hook still needed? pVM invalidation doesn't
-touch stage-2, so the pVM checks could stay in
-kvm_arch_prepare_memory_region().
-
-Cheers,
-/fuad
+VGhhbmtzIGZvciB0aGUgcmV2aWV3Lg0KDQo+IFRoZSBjb21tZW50cyBpbiBtdGtfY2xkbWFfaHdf
+cmVjb3ZlcnkoKSBhbmQgbXRrX2NsZG1hX2Rydl9pbml0KCkgc2F5IHRoZQ0KPiBkZXZpY2UgY2Fu
+IHN3aXRjaCB0aGUgQ0xETUEgYmxvY2sncyBwb3dlciBkb21haW4gb2ZmIGJ5IGl0c2VsZi4gSXMN
+Cj4gYW55dGhpbmcgaG9sZGluZyB0aGUgZG9tYWluIG9uIGZvciB0aGlzIHNlcXVlbmNlPw0KPg0K
+PiBtdGtfY2xkbWFfc3RhcnRfeGZlcigpDQo+ICAgICBtdGtfY2xkbWFfZ2V0X3R4X3N0YXJ0X2Fk
+ZHIoKSAgICAgIDwtIHJlYWRzIGEgbm9uLXplcm8gYWRkcmVzcw0KPiAgICAgW2RldmljZSBnYXRl
+cyB0aGUgcG93ZXIgZG9tYWluIGhlcmVdDQo+ICAgICBtdGtfY2xkbWFfcmVzdW1lX3F1ZXVlKCkg
+LyBtdGtfY2xkbWFfc3RhcnRfcXVldWUoKSAgIDwtIHdyaXRlIGxvc3QNCj4NCj4gcmVhcm1fbG9j
+ayBhbmQgcmluZ19sb2NrIG9ubHkgc2VyaWFsaXplIHRoZSBob3N0IHNpZGUuIEFzIGZhciBhcyBJ
+IGNhbg0KPiB0ZWxsLCBub3RoaW5nIHN0b3BzIHRoZSBkZXZpY2UgZnJvbSBnYXRpbmcgdGhlIGRv
+bWFpbiBiZXR3ZWVuIHRoZSBhZGRyZXNzDQo+IGNoZWNrIGFuZCB0aGUgZG9vcmJlbGwgd3JpdGUu
+DQo+DQo+IElmIHRoZSB3cml0ZSBpcyBsb3N0LCB0aGUgZGVzY3JpcHRvciBzdGF5cyBhdCBIV089
+MSwgbm8gWEZFUl9ET05FIGNvbWVzDQo+IGluIGFuZCB0eF9kb25lX3dvcmsgbmV2ZXIgcnVucy4g
+VGhlIHF1ZXVlIHRoZW4gc2VlbXMgdG8gc3RheSBzdHVjayB1bnRpbA0KPiBhIGxhdGVyIFRYIHN1
+Ym1pc3Npb24gcmVhZHMgdGhlIHplcm8gc3RhcnQgYWRkcmVzcyBhbmQgcmVjb3ZlcnMuIEluIGEN
+Cj4gcmVxdWVzdC9yZXNwb25zZSBjb250cm9sIGV4Y2hhbmdlIHRoYXQgaXMgd2FpdGluZyBmb3Ig
+dGhlIHJlcGx5IHRvIHRoZQ0KPiBzdHVjayBtZXNzYWdlLCB0aGF0IGxhdGVyIHN1Ym1pc3Npb24g
+bWF5IG5ldmVyIGhhcHBlbi4NCj4NCj4gVGhlIHNhbWUgYXBwbGllcyBpZiB0aGUgZG9tYWluIGlz
+IHN0aWxsIG9mZiB3aGVuIG10a19jbGRtYV9od19yZWNvdmVyeSgpDQo+IHJ1bnMuIFRoZSByZWdp
+c3RlciByZXdyaXRlcyBpbiBtdGtfY2xkbWFfcmVhcm1fcXVldWVzKCkgd291bGQgYmUgbG9zdCBh
+bmQNCj4gdGhlIHJlYWQtYmFjayB3b3VsZCBiZSB6ZXJvLiBUaGUgVFggdGhlbiBmYWlscyB3aXRo
+IC1FSU8gYW5kIGdldHMgZmx1c2hlZCwNCj4gYW5kIHRoZSBkZXZpY2UgaXMgbmV2ZXIgd29rZW4u
+DQo+DQo+IEkgY291bGRuJ3QgZmluZCBhIGRldmljZSBzbGVlcCBsb2NrLCBhIHdha2UgaGFuZHNo
+YWtlIG9yIGFueSBwbV9ydW50aW1lDQo+IHVzZSBpbiB0aGUgdDl4eCB0cmVlLCBpbmNsdWRpbmcg
+aW4gdGhlIGxhdGVyIHBhdGNoZXMgb2YgdGhlIHNlcmllcy4gRm9yDQo+IGNvbXBhcmlzb24sIHRo
+ZSB0N3h4IENMRE1BIHNlbmQgcGF0aCBjYWxscyB0N3h4X3BjaV9kaXNhYmxlX3NsZWVwKCkgYW5k
+DQo+IHdhaXRzIGZvciB0N3h4X3BjaV9zbGVlcF9kaXNhYmxlX2NvbXBsZXRlKCkgYmVmb3JlIGl0
+IHRvdWNoZXMgQ0xETUENCj4gcmVnaXN0ZXJzLiBEb2VzIHRoaXMgZHJpdmVyIG5lZWQgYSBzaW1p
+bGFyIGhhbmRzaGFrZT8NCg0KV2lsbCBmaXggaW4gdjE0OiBwcm9iZSBob2xkcyB0aGUgZGV2aWNl
+J3MgbG93LXBvd2VyIHN0YXRlIG9mZiwgd2l0aCB0aGUNCnNhbWUgRElTQUJMRV9BU1BNX0xPV1BX
+UiB3cml0ZSB0N3h4IGRvZXMgaW4gdDd4eF9wY2lfcG1faW5pdCgpLCB3YWl0cw0KZm9yIHRoZSBk
+ZXZpY2UgdG8gcmVwb3J0IGl0cyByZXNvdXJjZXMgYWN0aXZlLCBhbmQgdGhpcyBzZXJpZXMgbmV2
+ZXINCnJlbGVhc2VzIGl0LCBzbyB0aGUgYmxvY2sgaXMgbm90IGdhdGVkIHdoaWxlIHRoZSBkcml2
+ZXIgaXMgYm91bmQuICBUaGUNCmNvbW1lbnRzIGluIG10a19jbGRtYV9od19yZWNvdmVyeSgpIGFu
+ZCBtdGtfY2xkbWFfZHJ2X2luaXQoKSBhcmUNCnJld29yZGVkIHRvIG1hdGNoLg0KDQo+IFRoaXMg
+aXNuJ3QgYSBidWcsIGJ1dCB0aGUgY29tbWl0IG1lc3NhZ2UgZG9lc24ndCBtZW50aW9uIHRoYXQg
+dGhlc2Ugd3JpdGVzDQo+IHR1cm4gSUxMRUdBTF9NRU1PUllfQ0hFQ0sgb2ZmIGZvciBib3RoIFRY
+IGFuZCBSWC4gV2l0aCB0aGUgY2hlY2sgb2ZmLCB0aGUNCj4gZW5naW5lIG5vIGxvbmdlciBmbGFn
+cyBhIHplcm8gR1BEL0JEL2RhdGEgcG9pbnRlci4NCj4NCj4gVGhlIGNvbW1pdCBtZXNzYWdlIGFs
+c28gZG9lc24ndCBtZW50aW9uIHRoYXQgYW55IFRYIGtpY2sgY2FuDQo+IHJlLWluaXRpYWxpemUg
+dGhlIHdob2xlIGluc3RhbmNlOg0KPg0KPiBtdGtfY2xkbWFfc3RhcnRfeGZlcigpDQo+ICAgICBp
+ZiAodW5saWtlbHkoIXZhbCkpDQo+ICAgICAgICAgbXRrX2NsZG1hX2h3X3JlY292ZXJ5KCkNCj4g
+ICAgICAgICAgICAgbXRrX2NsZG1hX3JlYXJtX3F1ZXVlcygpDQo+ICAgICAgICAgICAgICAgICBt
+dGtfY2xkbWFfZHJ2X2luaXQoKQ0KPiAgICAgICAgICAgICAgICAgcmVwcm9ncmFtcyBldmVyeSBw
+dWJsaXNoZWQgVFggcXVldWUNCj4gICAgICAgICAgICAgICAgIHNldHMgbmVlZF9yZXN0YXJ0IG9u
+IGV2ZXJ5IFJYIHF1ZXVlDQo+DQo+IFRoZSBvbmx5IHJlc2V0IGJlaGF2aW91ciB0aGUgY2hhbmdl
+bG9nIGRlc2NyaWJlcyBpcyB0aGUgZXNjYWxhdGlvbiB3aGVuIGENCj4gcXVldWUgc3RvcCB0aW1l
+cyBvdXQ6DQo+DQo+ICAgQSBxdWV1ZSB0aGF0IGRvZXMgbm90IHN0b3Agd2l0aGluIHRoZSBwb2xs
+IGVzY2FsYXRlcyB0byBhIHJlc2V0IG9mDQo+ICAgaXRzIENMRE1BIGluc3RhbmNlLCB3aGljaCBh
+bHNvIGN1dHMgdGhlIGluc3RhbmNlJ3Mgb3RoZXIgcXVldWVzLg0KPg0KPiBDb3VsZCBib3RoIG9m
+IHRoZXNlIGNoYW5nZXMgYmUgZGVzY3JpYmVkIGluIHRoZSBjb21taXQgbWVzc2FnZT8gTm9uZSBv
+Zg0KPiB0aGUgbGF0ZXIgcGF0Y2hlcyBpbiB0aGUgc2VyaWVzIGRlc2NyaWJlIHRoZW0gZWl0aGVy
+Lg0KDQpXaWxsIGZpeCBpbiB2MTQ6IHRoZSBjb21taXQgbWVzc2FnZSBzYXlzIHRoYXQgbXRrX2Ns
+ZG1hX2Rydl9pbml0KCkgdHVybnMNCnRoZSBpbGxlZ2FsIG1lbW9yeSBjaGVjayBvZmYgZm9yIFRY
+IGFuZCBSWCwgYW5kIHRoYXQgdGhlIGNoZWNrIG9ubHkNCmZsYWdzIGEgemVybyBHUEQsIEJEIG9y
+IGRhdGEgcG9pbnRlciB0aHJvdWdoIGFuIEwzIGludGVycnVwdCB0aGUgZHJpdmVyDQpkb2VzIG5v
+dCBzZXJ2aWNlLiAgSXQgYWxzbyBkZXNjcmliZXMgdGhlIHNlY29uZCB3YXkgaW50byB0aGUgcmUt
+YXJtOiBhDQpUWCBzdWJtaXNzaW9uIHRoYXQgcmVhZHMgYSB6ZXJvIHN0YXJ0IGFkZHJlc3MgcmV3
+cml0ZXMgdGhlIGNvbmZpZ3VyYXRpb24NCmFuZCByZS1hcm1zIGV2ZXJ5IG9wZW4gcXVldWUgb2Yg
+dGhlIGluc3RhbmNlLCBsaWtlIHRoZSByZXNldCBhZnRlciBhDQpzdG9wIHRpbWVvdXQuDQoNClRo
+YW5rcywNCkphY2sNCi0tDQpwdy1ib3Q6IGNy
 
