@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F898606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1A9606A31C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fs5EdCyf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSCe0KRD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxI/2hxS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fKQcX4/O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UrTpw0y1ZcFjO3qdXPCypsCSMYt32uatJb5od5lxQLg=; b=Fs5EdCyf/ERZVF
-	oRcxw14H3ByUirlZfB7DbIvDIU1P8MVfLgTVmRy6GsmapNEA2s0EGQjMaqFYd2e6wlLXHr3do44Cg
-	YOS/y+BAZSwBg2tTIJkKk5G/WoxxWTk2n6hJ/aJb6QgIJDry9SREaxvhu32A6Vce3iEmCvCuQ70EZ
-	5La28P+EbnLOBgvAGTZJ/WqlsK296sz6Ug8nceqrrhBEGF7M2CXsLSZnh2n3SaOFhzti1j7xefZ81
-	iTqnKkaqQXAmXm28KLQQOPcEFTA1GAMi/kebHGX72t0nRhUiwH29QnEZOK+oc3ch0rQbbf+F4YZ3r
-	eAbBhGojkG0G/jQSRBMw==;
+	List-Owner; bh=47ymNFHbn//o1Zj/Wlg5mWC4SdAK74c4vrG2sw0ld5s=; b=zxI/2hxSL+N1h6
+	zjYq7M3mlEd0E/z7H+3ltem0STVvHIxIijoWxhl9UeTulUdfuX7VHmOBcQIYORUEFvY6FpTe1Jbpf
+	xuFQqbmbeZoBg9HIpbrkrWBSBzqYEQuT3VrD69w18ZsaJ0F1JanEbJfGxKrWJYqtnTpZ37Ezf7aZR
+	C6XRu7tLV2atfkZ6Ujc6DFK6MVi0sSqidP4jchjAYwImi2y7GfJWbox6PVGO6lTrM/CnSEXzAE3rF
+	gjQpkG4yHQPPMhrPTsPgyy6z1neuly/JRjZldFyIbFXlFjjtF2aoEU1wON58ftY/dErsF1vhnmJ9H
+	sGCzwCSxkMHM5wiAgJ9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxBK-00000003rY7-48zw;
-	Mon, 30 Nov 2026 08:56:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xXxBL-00000003rYl-1RAn;
+	Mon, 30 Nov 2026 08:56:19 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXxAU-00000003r6W-0FL6
+	id 1xXxAk-00000003rJD-1Bot
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 08:55:26 +0000
+	Mon, 30 Nov 2026 08:55:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8087F60F34;
-	Mon, 30 Nov 2026 08:55:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E881F0089B;
-	Mon, 30 Nov 2026 08:55:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EEDFA40A27;
+	Mon, 30 Nov 2026 08:55:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFBCE1F00897;
+	Mon, 30 Nov 2026 08:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796028925;
-	bh=UrTpw0y1ZcFjO3qdXPCypsCSMYt32uatJb5od5lxQLg=;
+	s=k20260515; t=1796028941;
+	bh=47ymNFHbn//o1Zj/Wlg5mWC4SdAK74c4vrG2sw0ld5s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YSCe0KRDpBduldmXgd/PRlexm+mujvAYYcXu4RgAtSJYQvWBVAUISXcbSqveY+xxR
-	 h4/4z7o3RH/roRHE7xXHh6IwhEBZn82lSZ3Gve6AgXLWWevZZlODKNz1hFBN68bWfY
-	 MAQeNp6K8zQVJxqW6nac+g6TRQCOGqjV7fhZ2RG0ByrtOxM4Cc42Eptt/Uo1yAFFZS
-	 V/iCnrMvwgyNRJR4YzTObNYFE1fMAY4NRX4s35BB9oAE+iWBFbtOSN1zd7A3KAVC26
-	 cMhMK4YDRbopfDtlv6FfECD1mLLITxlzYW3TCcSXey5FZDRYi1peNKMEX4BnTWdPbj
-	 kFD7p6Yc18xuA==
+	b=fKQcX4/O+WChDNhYpyf4eAHYH80j31rWjE9agCq55coi1VT2V08PSoevhXg7uo08+
+	 UE0r4UGU/6SinvPtJwKJMnBRDFmHOX7eyypvEaAMEp1/1eB0f1tnSGv0re4NPhGC3F
+	 HSeFEwBV1D5MvSYdI4fsZqfni5Db6b4zCYhzaVvRjc/E8w+PliqI0VjNtmzOErkZqK
+	 Xgaq9QUeMNyQuXumaeIwsHA0cusdHjwRc7NvFRgFoMl0Gns1EEVSKQuRzfpOatr1HX
+	 Jinmoqo4zXxUg5qvihzgLyJDIzI27MSQnMvPS5zD4I96eNbcpZ8Ic2SrhUsLjVHtoe
+	 SeBtfrAnf15Bw==
 From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Date: Mon, 30 Nov 2026 09:54:36 +0100
-Subject: [PATCH RFC v2 4/9] clocksource/drivers/arm_arch_timer_mmio:
- Dispose IRQ mappings on probe failure
+Date: Mon, 30 Nov 2026 09:54:39 +0100
+Subject: [PATCH RFC v2 7/9] iommu/arm-smmu: Add arm-smmu IRQ mapping
+ -EPROBE_DEFER handling
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-acpi-static-table-irq-probe-defer-v2-4-7e854fe7aecd@kernel.org>
+Message-Id: <20261130-acpi-static-table-irq-probe-defer-v2-7-7e854fe7aecd@kernel.org>
 References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
 In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -87,90 +87,33 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On probe failure the driver does not dispose the IRQ mappings that
-were carried out before the probe function hit an error condition.
+With the advent of GICv5, IRQs mapping can fail if the interrupt
+controller the wired SMMU interrupts are routed to has not probed
+yet when the SMMU driver probes.
 
-Add code to dispose the IRQ mappings on driver probe failure.
+Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
 
 Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 ---
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>
 ---
- drivers/clocksource/arm_arch_timer_mmio.c | 45 ++++++++++++++++++++++++++-----
- 1 file changed, 38 insertions(+), 7 deletions(-)
+ drivers/iommu/arm/arm-smmu/arm-smmu.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/clocksource/arm_arch_timer_mmio.c b/drivers/clocksource/arm_arch_timer_mmio.c
-index d678f764d3bb..825f236d0c52 100644
---- a/drivers/clocksource/arm_arch_timer_mmio.c
-+++ b/drivers/clocksource/arm_arch_timer_mmio.c
-@@ -191,6 +191,33 @@ static irqreturn_t arch_timer_mmio_handler(int irq, void *dev_id)
- 	return IRQ_NONE;
- }
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index 889a0966d36c..fe85c3e17eeb 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -2154,6 +2154,8 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+ 		return PTR_ERR(smmu);
  
-+static void arch_timer_mmio_unmap_irq(int *irq)
-+{
-+	if (!(*irq))
-+		return;
-+
-+	irq_dispose_mapping(*irq);
-+	*irq = 0;
-+}
-+
-+static void arch_timer_mmio_unmap_frame_irqs(struct arch_timer_mem_frame *frame)
-+{
-+	arch_timer_mmio_unmap_irq(&frame->phys_irq);
-+	arch_timer_mmio_unmap_irq(&frame->virt_irq);
-+}
-+
-+static void arch_timer_mmio_unmap_irqs(struct arch_timer_mem *gt_block)
-+{
-+	for (unsigned int i = 0; i < ARCH_TIMER_MEM_MAX_FRAMES; i++) {
-+		struct arch_timer_mem_frame *frame = &gt_block->frame[i];
-+
-+		if (!frame->valid)
-+			continue;
-+
-+		arch_timer_mmio_unmap_frame_irqs(frame);
-+	}
-+}
-+
- static struct arch_timer_mem_frame *find_best_frame(struct platform_device *pdev)
- {
- 	struct arch_timer_mem_frame *frame, *best_frame = NULL;
-@@ -398,6 +425,7 @@ static int arch_timer_mmio_probe(struct platform_device *pdev)
+ 	num_irqs = platform_irq_count(pdev);
++	if (num_irqs < 0)
++		return dev_err_probe(dev, num_irqs, "IRQ count failed\n");
  
- 	frame = find_best_frame(pdev);
- 	if (!frame) {
-+		arch_timer_mmio_unmap_irqs(at->gt_block);
- 		dev_err(&pdev->dev,
- 			"Unable to find a suitable frame in timer @ %pa\n",
- 			&at->gt_block->cntctlbase);
-@@ -405,14 +433,17 @@ static int arch_timer_mmio_probe(struct platform_device *pdev)
- 	}
- 
- 	ret = arch_timer_mmio_frame_register(pdev, frame);
--	if (!ret)
--		dev_info(&pdev->dev,
--			 "mmio timer running at %lu.%02luMHz (%s)\n",
--			 (unsigned long)at->rate / 1000000,
--			 (unsigned long)(at->rate / 10000) % 100,
--			 at->access == VIRT_ACCESS ? "virt" : "phys");
-+	if (ret) {
-+		arch_timer_mmio_unmap_irqs(at->gt_block);
-+		return ret;
-+	}
- 
--	return ret;
-+	dev_info(&pdev->dev, "mmio timer running at %lu.%02luMHz (%s)\n",
-+			     (unsigned long)at->rate / 1000000,
-+			     (unsigned long)(at->rate / 10000) % 100,
-+			     at->access == VIRT_ACCESS ? "virt" : "phys");
-+
-+	return 0;
- }
- 
- static const struct of_device_id arch_timer_mmio_of_table[] = {
+ 	smmu->num_context_irqs = num_irqs - global_irqs - pmu_irqs;
+ 	if (smmu->num_context_irqs <= 0)
 
 -- 
 2.53.0
