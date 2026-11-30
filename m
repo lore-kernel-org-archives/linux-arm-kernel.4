@@ -2,115 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F7F606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E867606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YmbLMTzF;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=M3m8zo7o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cieCpyBf;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=AoRlvyCG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=; b=YmbLMTzF6CLa6b
-	6/8QS+ESM4f63qUZbA1LEC0boiA6i3Nc768KyV63duv+n4nh+YLZZHk3rBCzKA8utu9oidQcKA5LR
-	4ZiwGzCZ6gjrJX6yQWB4PlRo3afjD/wVtNXMn1RWwXzIfJsROGv+0cXjBJmsIfueYmOkhIEngTxNN
-	1S1JTRQt2UxJsj8fbFLxQM1xTAqxa1XrZDUzMbvq8crjWkNtTloBzjkvg+Uc18XfwhQTCSdE2XlaU
-	K+9yEqcJiKH6tUZFHWmM49w8hXphVGgKud1SjRVc07jjqnYVir56+hAfMxUyrBtK5a9pM6aezty1t
-	R5YX6cWdPj9qXSvZDcig==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=up5eAUQBU0eJDsIY2wXlK0zOtuHR3FOKiSdMkylfkFo=; b=cieCpyBfv2NxKbGSQaW+wpqoi4
+	pMhcxTHluzkFBOSxgiTQDGDen8DKzWAuJ2T2t5H30tJI0RFlc/QqOAEd1dnMNm7kz3xBC6cwSSiDh
+	qDprysYzNWPwArMbqNNEzYGbY3D/6gsaNgll1KHcP+b63j0fAOWPRpAOoFOhTemLOnVswvEEIlgza
+	NzGiyxfI4BEo564RauN0kB2RsnjONPhHVwvmlbln5qWXm7vrKV3q++lqsxRxIUaXmbCBQqvPmHr/+
+	Otfhp4MU6PYBm3qe4O0ShilOPm+xjKbiWMha1Lz8m3PHWdk0BB/0Z/9kOzDIzNVuPrAzTXW2VwrRO
+	Zub4KlFA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrCN-00000002zq1-1TEr;
-	Mon, 30 Nov 2026 02:32:59 +0000
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f])
+	id 1xXrId-000000030ws-01g4;
+	Mon, 30 Nov 2026 02:39:27 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrBR-00000002ytQ-1cAK
+	id 1xXrIa-000000030wI-2T3j
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:32:03 +0000
-Received: by mail-pj1-x102f.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso4753341a91.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005920; x=1796610720; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=M3m8zo7oUmE19UMhjKRRKb5BEGW0EdJKDxTiSntnpWHRKsANAYnkvc5mULEFFyQLMX
-         RK0PLSarseXCNBFNmmyrttNm52ernNOB4d+th1VJuKg64TH/krCX/ejcjwbHCgi6wLgs
-         qx5TTXNQLzoBfu07o3MfCEh7KfuZNxVmv7MASg75eSZxgKfuAahD5ljQHBNH3YcC3Uls
-         dLZhbjifnOoV/iZBf+9eBTLE1ka1VGgVRlWbw2eBpZe+CUL9nEVosEzTtGf8Qb7eH4Y2
-         GW/7KbKk8ZBVxiB7PNQ0n4yZ17yzDXQVJbd6XAGRAIg7PBqS/HGBYENFXTUxan3XGYxx
-         F5Zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005920; x=1796610720;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQAlFM3lxUIhGhp2fWYLmP7HN7Xc2F3DC33/eAcdLnE=;
-        b=RnMep5qdgxZDGRhG+fVEvTLmweoSlXO8FfgdBCs/UIaWqSfz3+sv3uP/Fu6hAEwy6s
-         /cbmQVKCadXCOvOF6cGB/q2zzz4Rea8RLeGDxiRd2NV2ZDoY1SyxSjXZbW5KNqD/qmxG
-         F+z9PJN/dz69i3IGZUjep1ajiiQDRjN5BS0AuzqnuP/KTrQRUJKhEiK8Sf+7vMULqYl6
-         H7SU/2HduY19Hb4zm/tqlfnyvglP3mBKhY/8EsaVdOIq69wTI9p4uflKFXOVkt3nwvjR
-         qsMrAwbZSt9ajh0DtsExwB7deg7961ii950jAI9aU6hfmbmHNGL3mOyUOaTAQyr2yEQM
-         L3Pg==
-X-Forwarded-Encrypted: i=1; AL+hErHyvuvwoMk+Z+MF/PBP3DEWsYs0fjh9O5xWM63nXpqyLVn80czSeFtTNpqsy97DJmxwf5/ebl7T6eRkAOZgPmwA@lists.infradead.org
-X-Gm-Message-State: APuU4Z+17WK82cmDBDK2knokKc5GA4N645G3sDFPTg9rXBTTfZhCCOaP
-	S5alQagy2tQnpt1z6hnDakwl+CAMUG0qabdnVX78Bq9J2/jSC2MY8h390RR2J0yb4Eg=
-X-Gm-Gg: AZFdTZco9xhsbqIj1M1JBKcO+4c7vdDTOHekh5QGJ3No5I9tRM1H1xf3u8iUs0EG9vI
-	0u+m703T/ulODBU06v/qeH9FRMYSPqFCHXwVkfQY1JFGV3vXNCr3IS7zrJJoZr7jvKgvGprQFvL
-	PXXq1BBD9T0TunWXvYNebEeH8+w7+dOIFgOyI74srilSDw03+sHRmQ60USHDKhRs/Q/Y61BbipO
-	cT8PNkkEFWye0ji4pp5xQpFAt9eCzAYr4Jc5CHCnGqesRW3B6DICMifBgAvG8hBJaGjWmm5HR8d
-	NdPMjF0ubl7i4opkfhCk9qg3uK3oIJ+Nc0sR91Jnep7g/OhfhyTimclBW5JvBPctT0p+8fFvVTD
-	zOaqalrdSmmj0rxXDoWhQYXY36RqlpaYZTGKpo7L2HluIW3FG5T/gl9Ib6MTfqg+mW74mNTzYNP
-	SQ+PByi6PhqNx6+hGh9gtYW/bcxpYqyCsXQYuivwcgxIl6nrhciJ5uh3IMopYw5Wrq0t5c9Grsz
-	84CDjUiFtmBF4spvUyRHdApHUD/LpCK2Ec+1NLwGJIW/by1B9wdbiBDzmuK71jM3hWdnPHipvNo
-	gkgppCwWttxTJEmdz7rzAImmqbSykFtOAKMRlhWA+cbQvf1QH75LZvHY1MetoighrCrLeQ==
-X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31687756a91.32.1796005920236;
-        Sun, 29 Nov 2026 18:32:00 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.52
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:31:59 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 13/13] docs/resctrl: Document logical control IDs and hardware entries
-Date: Mon, 30 Nov 2026 10:29:29 +0800
-Message-Id: <20261130022929.71748-14-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+	Mon, 30 Nov 2026 02:39:25 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wdipP0Fs2eVHQvNtBym7ATVSTrfwLBHUgC2Vh1Z3EEA2/5E7vQwdbTHhBGYdYQzLZhDS07sx6XUSmuj0x8ALlITeOMgr+Iw30IhuWc+nqOdv8yHZ3TJM0ugaJOeCkYycXN8OEs/ucad4bLB2os7ndrTTVm47SM+oC6pN9oZB+jxC8CyqLh5B2npieA/5yqde3hYC7ZV3YoNVZWZINvMC+qLveuqHAMWsPC04DRwKNcQ0D1HMTJreMf4dTs75uyPKuLvom+RUW/oB6fXRrn1xp+QE7TAjUDBn+4PJvIulO0TQotDjZQFoRStT57IBAyNOzKfYsXZVIh6NK/Rpxj/Pnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=up5eAUQBU0eJDsIY2wXlK0zOtuHR3FOKiSdMkylfkFo=;
+ b=fQ7KkbmwZAAcOydr3EoldLx0MXZYjD+JxDlh8+FUFctKznWvgrUbmpLJejj+NjZHAsPtmet6D6LuW1s1xOEJ+gxd14K+iciAEUnqOPoP3+BzaImdicg2OJv9EE6deq8ykRMY215aFb/mEieHGYfYr+U69x08lrXcI7M7a88XPup3alH4dQmED8a/vxu3pUGWUlNg1sw+PwueW6FXX6tS3TwyhzMUaWxSxHB+tqpprByrTx+iR57q2ogJyIXh6DU3wvP9meAdY0JChF7QgilbZzEgz1JSKhhly5vn2qTzF5qh6AP1OUNQjVIS5Er6/VcwMoBkOQIDeocYusMTRWWXOA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=up5eAUQBU0eJDsIY2wXlK0zOtuHR3FOKiSdMkylfkFo=;
+ b=AoRlvyCGOmrG6/UU/VbNYY5tdTM5lrY/DeMkPsE1nLQsoS9NMPnukPVJzz0sud+BpCxisoVKARptewKahwevIKXBzrRmOnAMwGjDIC6Vhsu+yLeit5M3j66akDI6p7aLdrIwSb7Eih9rLIQ3HRAws2OdIxW61bIHTn0CEJ2tnQXZUAY7EVEuidJgMTxeT36d6eJy8nvIQGJq6sO/Y12/drVPDA1o8Ltlh9ZgmRmv+YX6tWPNw/OFNDwJh2v5auIqv0AjiVMDz9H9adSQnRen17NurarAolcvWYv8h24L2cS4BPq8IC9ZAMZiEeq1worh3YByLiQuN4hUn+VT59ZmDg==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by DB9PR04MB8431.eurprd04.prod.outlook.com (2603:10a6:10:24e::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 02:39:16 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 02:39:15 +0000
+From: Wei Fang <wei.fang@nxp.com>
+To: Paolo Abeni <pabeni@redhat.com>
+CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linuxppc-dev@lists.ozlabs.org"
+	<linuxppc-dev@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "Wei Fang (OSS)"
+	<wei.fang@oss.nxp.com>, Clark Wang <xiaoning.wang@nxp.com>, "andrew@lunn.ch"
+	<andrew@lunn.ch>, "olteanv@gmail.com" <olteanv@gmail.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "davem@davemloft.net"
+	<davem@davemloft.net>, "edumazet@google.com" <edumazet@google.com>,
+	"kuba@kernel.org" <kuba@kernel.org>, "horms@kernel.org" <horms@kernel.org>,
+	"richardcochran@gmail.com" <richardcochran@gmail.com>, "linusw@kernel.org"
+	<linusw@kernel.org>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>
+Subject: RE: [PATCH v8 net-next 8/9] net: dsa: netc: add PTP two-step
+ timestamping support
+Thread-Topic: [PATCH v8 net-next 8/9] net: dsa: netc: add PTP two-step
+ timestamping support
+Thread-Index: AQHdd9JFrual8XbhpkqJwtDHKU1MD7dBzqMAgAQpGNA=
+Date: Mon, 30 Nov 2026 02:39:15 +0000
+Message-ID: <AS4PR04MB9338C9ACFAE21ABE06E8FE06884E2@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261119030534.1892935-1-wei.fang@oss.nxp.com>
+ <20261119030534.1892935-9-wei.fang@oss.nxp.com>
+ <fa61e083-d6c0-40d2-b25a-f83cad368397@redhat.com>
+In-Reply-To: <fa61e083-d6c0-40d2-b25a-f83cad368397@redhat.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|DB9PR04MB8431:EE_
+x-ms-office365-filtering-correlation-id: ed70fdad-b070-4e3b-520c-08df4e8b2043
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|19092799006|366016|1800799024|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|38070700021;
+x-microsoft-antispam-message-info: XBPMgJpGBOq4HiuX/CQK24QGCf1UyCM5FskzrPwZKB8qa2xCsw1g48DjiRTW3+gRuTw5dq1bH5TMqom+q5B0SNN9B3MwiJusGAm6sr3yaS6olyTVHSYLb5NojqXMAUw+Y8MMWvKNjQIBegiYj6ek3CZHlZjIHxMntlp5jc7UOWZDV/BRoiTbxsVF6Cm9oPo4NL4jHrdnYEDfbBtWONM57Kfim7+SCc8mDB9wbY1O9h17rQ5/y0HkGfBdqbK1/Lo6GGXkfM7Lsr7V3kF7WMinC4wdUMalbThgLlVdaZJBOaDKf9fRBL7FkvjRVWeRtk2BzVTDA7+egptmnCuP4cKBGtAeQCW4/OgTbExz8jOk37S+G70kERksYEycChvKMPYxp7uKxD2Fcyet9BFJflWLTVOwyhJufFnMXj3aAqa+Jmdej4YKXdpoXxUYFaHZdiuctTNVA4tEhGYZREKmYfS3td515y5w6tj8ZxNvlAgulQqR5tIFRYIPchf1N+Wh1LAIbuzGip5HRVhl+fJ62pfbvytE0ZkHSjFZBq80X37nqfeC085itpEBe00Pq7xyZMGbJQ6BzDXP9Rya7IxMrfw6QjPisbrCYtxbFAaygVGk7CoWbrGprwZ5k3E8lAcNb0l6vtbGIpIxbyV73F7EnOYlK8aLy+pnDyzouX28fJsthcQZK2vzwbe/AiSiolwPU3QR1Cm9kjVJUhZmc7ZHnFH+5xuaSZipcMG+H4gaMXsnm00=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS4PR04MB9338.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?L1AxMGd0bC83dnlSTFdvM1dNc01pTDgzSHlRMjZlSmVVc3Y1V1ZqZ1ZRU2h4?=
+ =?utf-8?B?cElndjJWYnFZb2t4SkV4Y00wWC84TGhBNkJLM3ZHZ0RQd1dDNzAzSHpzTU5i?=
+ =?utf-8?B?dmFrSmJCb0xOVzV5YVFlVTlwYXdTYzB1VzlZN0Nkblc5cVpiVTllTEVwbCtJ?=
+ =?utf-8?B?TDl5TG8zTzh6dU93dVFQYlArUHFBWHZ3bFg0UENnSkNoT2c3ZS85YnUzU05E?=
+ =?utf-8?B?SVZRTlVkeEtsMUhiWHNiT0NKV3ZjVDRPT2FVUkJzSGJoZUszWUtoVEIwQnU5?=
+ =?utf-8?B?T1crSy85aE1Idlhwa3FXSy9DKzk3RHJ3dEZadkp1U1kvOFhRcVlQL2hLT0Ir?=
+ =?utf-8?B?aDIvV0pFeE5OVy8ranNRYVlxSzBaYkp3a0NzandCVGJ0YVkrckFVMnFBUks4?=
+ =?utf-8?B?MWYrQk1NbmtNZlMvbTlzSDZTZWxYbXliYmZGNnV2dGtkaVprZXlJOC84M1F0?=
+ =?utf-8?B?SFZ0R1ZJaUM3M08rdXdFV0dIVDFBY0wzRVU3cTY2QVo2T25iZ1BIYWtFWHM1?=
+ =?utf-8?B?ZEZGSFd1S0NYUjkzVisvSTdjQU5zekhLdW9PVXpEUktwdnc0OWdXVWtabDZT?=
+ =?utf-8?B?VVRhRkFRb3N2Tmtha0VTUkN0NTFmSysyblJZVlFZcjhwTWNhWEt1cmxRbHBJ?=
+ =?utf-8?B?TCt0Z201NThuQlRaa3lhNC8xaWdhS3phRCtoNjhtREJKdHQwRk5Md0J4ZnJx?=
+ =?utf-8?B?ZUJkYTBpTFFZRzFFYytPbWM1a2FUcDFPRWVNVW45aUp0ako5VzFtWlIwQ1Fu?=
+ =?utf-8?B?dnIwM01lU2hwQVJlODRBdkIwR2JyTWdaTHQ4TjRON29UVjVJMVIxa0VQeXVQ?=
+ =?utf-8?B?ZG5XanBjTFJHYVlndUI5N2NlR3puZExkSnV6M0FjdVlITVlxWGNLSnNJc05V?=
+ =?utf-8?B?Mmo3MGdNRGQxVHBXdWlrcDFPZGdlS2JFNzE0QzFCVk9uKzJtb0I5czFoUDA1?=
+ =?utf-8?B?QkpCRnAvenE2NXVvb05WUjFZMjR6cFMxajVXSFl0aXNaQ2lxSkZ4UXJFRWRj?=
+ =?utf-8?B?c1dUTDk3WHNhOHduRy9jMG1qNFVtdDR1TEdOM0d1bEdpZ0Rjb252MzBOZDdX?=
+ =?utf-8?B?bmJWYm9Cai9SOWRGaHhnNnZsTjRXMTNnQ2UyNm9hTmZUN3RFaHpsbU5GdndR?=
+ =?utf-8?B?TlVUWFZUVFQyNUE3TkR3c0tXYzhFQ0VFTVdrRXlhcmIveGlIQzBxMEhpTWhZ?=
+ =?utf-8?B?SEZ1YWo1TWRvbmQyZWlMa05CQzJWMVFqT2FWdXdmOHZRNUJJNXRvQ1ZwcGxM?=
+ =?utf-8?B?Ri93VU9MQW0xRFQ0bHl0YU5INVplcEg4NG92c0dFRFZWNGxSYlJFandPdG1l?=
+ =?utf-8?B?KzhlSGd1M3l5RmgwMUNQTGdmTEhaRGpXOWN0YzdSK3MwTFhSdWVtUHJZRnlk?=
+ =?utf-8?B?RWF4R01kZnlsYktxL0haUUZINS83NGJ4NkQ5bFExeENGay80VDR0dXcrSzRz?=
+ =?utf-8?B?MGl1Q0Z3MlBjYkRobTkwcUViS3NmRCtqMisyS1Z2SC9JUlBSZVhlMzl6Q1lx?=
+ =?utf-8?B?QVJES0xkdDBIMFFsZjlxOHp6dmc5QlhNYzM4U0MvODVVSlFBbEpQUUhRMjZK?=
+ =?utf-8?B?T3BqdXlEa3ZjSWxkSGdPVHNFL1VVTktOeGFZK2RnWWlyOGs0Z3NwRk9YM2Vz?=
+ =?utf-8?B?Zk5UekVrcVFReTIwVmw3Q2tLMFhiZlhhbTJ0b1Uwd1NDd0RiTng0NWNZaEhC?=
+ =?utf-8?B?V1ZNbks2UGNHbWFTb2p6WWxlUk5jaFk0Z0pqTlZIZVRqZ0hhdS9pVHp6Qy9i?=
+ =?utf-8?B?NEZZU2MyVXpzUDRnY3VkbkVIMGdsSTVXWkx3UHZFVnlpSW05aGQzbG9uV3Ru?=
+ =?utf-8?B?cU1qR29tWGorRkdGWDFzUzBtV0t6WHRYSm5oV3gzR1YzQ21VNVNUOWRaYVJl?=
+ =?utf-8?B?T1lHR0x2bXR6TXNtRmZMT3ZFWTNybmNOa3BrTTZONXNycDluUE5DTDBvd0Y5?=
+ =?utf-8?B?OGxVVW1wRm11RUxEOFJHMkduS2IxWEMxWWtucC9odEc5dm5FTFB6L2ZSOHJN?=
+ =?utf-8?B?L1paMi90RTE2QmY0VEJFdVdvMEtsVVQ4M2hicHgvbnlMMUhWOC94cXFTNVVF?=
+ =?utf-8?B?RDY2ZFpyOGdaOEszWW1yWi82NlRjOERTQmZ2SWxSZGpHZjh1YXd5VDFkRldG?=
+ =?utf-8?B?RHlZaEszb1VZVzQ2eElDQkJPaXpXcTMxUGdVOE9iRTgvMjJIdHgxblMza1JP?=
+ =?utf-8?B?RXVScmRvZnMrTTRIYVBLbXMvV2VhMzFWZVRveVRTanhHUEJ3QmZVUlF3VzFJ?=
+ =?utf-8?B?cGwxbFBUc0RzZlUza2QzUEYvRlFzY3BoOTU2VDQvUzNtZDlHNStIVU1LTUls?=
+ =?utf-8?Q?4zyNkyIpPIXeLMP82X?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed70fdad-b070-4e3b-520c-08df4e8b2043
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 02:39:15.8406
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: eBQDU+6ZgJGBf+iZHN4KQ9RpDqPPJf/oiosgdvVFksRN+bv5CbNGo+Xonb7sXJZNGneVSdI+/y6AXM9fxh4Ycg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8431
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_183201_482337_8CDF77EA 
-X-CRM114-Status: GOOD (  13.77  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_183924_653956_639A662D 
+X-CRM114-Status: GOOD (  13.28  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,121 +161,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document how logical control IDs map to controller-local hardware entries.
-
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- Documentation/filesystems/resctrl.rst | 88 +++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
-
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 2750f2eabf70e..64c207d17e214 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -541,6 +541,94 @@ conveyed in the error returns from file operations. E.g.
- 	# cat info/last_cmd_status
- 	mask f7 has non-consecutive 1-bits
- 
-+Logical control IDs and hardware entries
-+========================================
-+
-+With direct indexing, a control group's CLOSID also selects its hardware
-+allocation entry. The smallest controller table therefore limits the number
-+of groups, even when most groups only need a private policy on another
-+resource.
-+
-+Controllers with request-ID mapping can accept more identifiers than they
-+have hardware entries. Separating the logical control ID from these entries
-+allows one group to have a private policy in one mapping table while sharing
-+the root policy in another. Each independent mapping table allocates its
-+entries separately::
-+
-+                         generic resctrl
-+                        logical control ID
-+                                |
-+             +------------------+------------------+
-+             |                  |                  |
-+            x86             arm64 MPAM       RISC-V CBQRI
-+        direct index        MSC mapping     mapping (proposed)
-+             |                  |                  |
-+       hardware entry     internal PARTID    controller entry
-+
-+Direct-index controllers retain their existing behavior. For MPAM, all RIS
-+in an MSC share one PARTID mapping table. A component uses narrowing only if
-+every MSC serving it supports PARTID narrowing. Components that
-+share an MSC cannot mix narrowing and direct indexing; if one requires direct
-+indexing, all components connected to that MSC retain direct indexing and its
-+safe limits. The proposed CBQRI mapping extension can use the same model, but
-+its RISC-V backend is outside this patchset.
-+
-+The logical ID range remains bounded by the identifiers that all requesters
-+and controllers can accept. ``num_closids`` does not guarantee enough
-+hardware entries for every group to have a private policy in every mapping
-+table.
-+
-+Group policy lifetime
-+---------------------
-+
-+Creating a group assigns a logical control ID but does not allocate private
-+entries in mapped controllers. Until a policy using a mapping table is
-+written, the group's requests use that table's root entry and follow the root
-+policy.
-+
-+The first policy written for a mapped controller allocates a private entry in
-+its mapping table, even if the policy equals the root policy. resctrl
-+initializes the entry for every controller sharing that table, then maps the
-+logical control ID to it. The configured controller receives the group's
-+policy; the others are initialized from their corresponding root policies.
-+Controllers backed by other mapping tables continue using their root entries.
-+
-+For example, if controllers A and B use independent mapping tables, ``g1`` may
-+configure only A while ``g2`` configures only B. A maps ``g1`` to a private
-+entry and ``g2`` to its root entry; B maps ``g2`` to a private entry and
-+``g1`` to its root entry. A therefore needs entries only for the root group
-+and ``g1``, while B needs entries only for the root group and ``g2``.
-+
-+This arrangement requires hardware support for controller-local request-ID
-+mapping. Without it, a request ID directly selects the same-numbered entry in
-+A and B, so ``g1`` cannot select its private entry in A and B's root entry,
-+nor can ``g2`` make the opposite selection. Both groups then require private
-+entries in both controllers.
-+
-+Direct-index controllers retain their existing group initialization; later
-+root updates do not change those groups' policies. A mapped controller that
-+shares a newly allocated entry with a configured controller also stops
-+following later root updates because both use the same mapping table.
-+
-+If an entry is unavailable, the write returns ``ENOSPC``. The group keeps its
-+logical ID, and the write can be retried after another group releases an
-+entry. Exhausting logical IDs instead causes group creation to fail.
-+
-+Mappings are published only after their entries have been configured. Tasks
-+and CPUs return to the default group before entries are retired and logical
-+IDs become reusable. A failed removal retains the group and ID for retry;
-+entries whose state cannot be recovered must remain unavailable.
-+
-+CDP uses separate request PARTIDs and default entries for data and code. An
-+explicitly configured data or code policy consumes its own entry on a mapped
-+controller. Monitoring ID limits are unchanged; RMID exhaustion can also
-+prevent group creation.
-+
-+Updates across controllers are not globally atomic. In-place updates to
-+existing entries do not guarantee rollback of all controls on a hardware
-+failure.
-+
-+
- Resource alloc and monitor groups
- =================================
- 
--- 
-2.39.2 (Apple Git-143)
-
+PiBPbiAxMS8xOS8yNiAwNDowNSwgd2VpLmZhbmdAb3NzLm54cC5jb20gd3JvdGU6DQo+ID4gK3N0
+YXRpYyB2b2lkIG5ldGNfcG9ydF90c3RhbXBfdGltZW91dF93b3JrKHN0cnVjdCB3b3JrX3N0cnVj
+dCAqd29yaykNCj4gPiArew0KPiA+ICsJc3RydWN0IG5ldGNfcG9ydCAqbnAgPSBjb250YWluZXJf
+b2Yod29yaywgc3RydWN0IG5ldGNfcG9ydCwNCj4gPiArCQkJCQkgICAgdHN0YW1wX3RpbWVvdXRf
+d29yay53b3JrKTsNCj4gPiArCXN0cnVjdCBza19idWZmX2hlYWQgZnJlZV9saXN0Ow0KPiA+ICsJ
+c3RydWN0IHNrX2J1ZmYgKnNrYiwgKnNrYl90bXA7DQo+ID4gKw0KPiA+ICsJX19za2JfcXVldWVf
+aGVhZF9pbml0KCZmcmVlX2xpc3QpOw0KPiA+ICsNCj4gPiArCXNwaW5fbG9ja19iaCgmbnAtPnRz
+dGFtcF9sb2NrKTsNCj4gPiArCXNrYl9xdWV1ZV93YWxrX3NhZmUoJm5wLT50c3RhbXBfcXVldWUs
+IHNrYiwgc2tiX3RtcCkgew0KPiA+ICsJCWlmICh0aW1lX2lzX2FmdGVyX2ppZmZpZXM2NChORVRD
+X1NLQl9DQihza2IpLT5wdHBfdHhfdGltZSArDQo+ID4gKwkJCQkJICAgIE5FVENfVFNUQU1QX1RJ
+TUVPVVQpKQ0KPiA+ICsJCQljb250aW51ZTsNCj4gDQo+IE5vdCBhIGJsb2NrZXIsIGJ1dCBJIHRo
+aW5rIHRoYXQgc3RhcnRpbmcgZnJvbSB0aGUgdGFpbCB3b3VsZCBiZSBiZXR0ZXI6DQo+IHRoZSBs
+b29wIGNhbiBiZSBzdG9wIGFzIHNvb24gYXMgbm9uIGV4cGlyZWQgc2tiIGlzIHNlZW4uDQo+IA0K
+PiBJbiB0aGUgaG9wZWZ1bGx5IGNvbW1vbiBzY2VuYXJpbyBvZiBubyB0aW1lb3V0cywgdGhlIHdv
+cmtlciB3aWxsIHBlZWsNCj4gYSBzaW5nbGUgc2tiLCBpbnN0ZWFkIG9mIHRyYXZlcnNpbmcgYSBw
+b3NzaWJseSBsb25nIGxpc3QuDQo+IA0KPiBDYW4gYmUgYSBmb2xsb3ctdXAuDQoNClRoYW5rcywg
+SSB3aWxsIHByZXBhcmUgYSBzZXBhcmF0ZSBwYXRjaCB0byBpbXByb3ZlIHRoZSBsb2dpYy4NCg0K
 
