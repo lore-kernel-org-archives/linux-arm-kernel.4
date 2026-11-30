@@ -2,59 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43636606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073BA606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=43F6RScD;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=sQEuFuYf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i2BGTSXz;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=gXqsThUd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XVI6ew7DEsy5Z8LMNKcbg3oyniePWT9S+qScMOTzoV0=; b=43F6RScDcxtPRrrWpkm6kmbSLe
-	b94Qc5NRJqq2korxvtpWJBcqWZ9T33+21MLubBGHKdDY+n/bUpjvgxNt+tQMW9wMS1Zzc8DtB181O
-	BaSY/6yx0rsdEAn7xJByh58yoSWB2vZCKJN6l/aBjFPAVhKlr8/JSwoYJjP6xC9ngFojtVjqvesfy
-	RbOMMFVkwgCmhuiHroVk6FrvMawtkKpDRhA0b2QWc1vkCtNp8RJn4eVnDs2P0Go3RfeZAUrtKuwu9
-	p6N2uqpKuwprk1rn/Fr5XtyhbNJWGNRypT0dSScXIYYvFnOzp88yQXodN5Y0GxxEaywqph1x6RYYr
-	mP7EhTpA==;
+	bh=VBTF2W9pPzjw10zOzS7dHTxuRGxLvSu4sJjvOS08hm8=; b=i2BGTSXzXkZBA2NvDEwvlaaI7Y
+	mpqVN+kaSPPQATZg4zHhjL7hZNL8txsAfRGh7VWgvxBAAkNiLPEUE8j+fRnjSvqkKFgpLhvN+6aUB
+	1DUUZ6XjG5V8mWPzvXdjWLq0LwrrfI3LgHYfheP3SEdzEhf66Cupx0lvAribvyudFHScsn/9IXLtb
+	BsC5Dz1UymN4mAcE/zu+wsEd5MCRmbGtw8vDPxoy7HEwDpeGO1DwQw7FU7tWFjkp0LtvpD7oc/cm+
+	imp0VXW8iolGM11LLOQACtSHDIxzD9M2An/w3KbKjAklTgD1ZWfYNgEI91pnx/QNJGUMmARJu4zQ2
+	eUIAKVCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvxT-00000003ayr-2UkV;
-	Mon, 30 Nov 2026 07:37:55 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xXvxg-00000003b2W-01nD;
+	Mon, 30 Nov 2026 07:38:08 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvxP-00000003ay4-3zma;
-	Mon, 30 Nov 2026 07:37:54 +0000
+	id 1xXvxd-00000003b0o-1vRw;
+	Mon, 30 Nov 2026 07:38:06 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796024271; x=1827560271;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=hzXI4agBqWdLs8Q6WnIOpM/8EwH5S6t6ZkMuc78Tjjw=;
-  b=sQEuFuYfbyuFudzKX20gd60Hgh7HFUL8dj6MCB9bEAWHEh/oLPe2a0ji
-   g5Kc1dG6MFesehhCZttOAxTgn/D0rKVQQOLgziD9PlVhu3MpPJ0o/+ViR
-   EofnYzTH0ZsIAOGoROE3MeSGI0cqvLGmogxG4iJyN4vjibVu3Xar9xfB8
-   796yXceCuDyoA/GpTVmAxyxbA77kqWyA3+VTS7XWNnUb4Hr8LV9I19qY9
-   gp4vf5+jb+MvWhiBNclKTMttuITZkDewDlo+/UIKSRXsXxRncnKOwBPSK
-   L18VELDtQDqW0XKr8toN6bE9jw55FOYh+0XzP6uIhINjjhjk0lg2gIElQ
-   g==;
-X-CSE-ConnectionGUID: SOOZMd2PS7a4yKmXN8KHRw==
-X-CSE-MsgGUID: 8p5329T6TDi/tq5Zv6mbTQ==
+  t=1796024285; x=1827560285;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ZbNAFzSIw3R2cm7Wm2v5oyHJUBSuXKlXSqen3A0swWY=;
+  b=gXqsThUdwoa0aIrkMMv3c79QK0q5QYCzmMigW4G/6mtwYPaLUXnLcKhP
+   ML34GrSqV8kqbsFF3yPGSO/oJ5jPC4slcYLAX5n5ELYfY/rsD/sZ9DKYp
+   YODCGoemQJVDFHbAHNl21upT06w7EeGlDC4ZiDPH0n7y5VXjZ9JiqLFan
+   ZWR9Vt06SqcYz7uJgA2pREoNg5Wzcf7UTK/LP7jEk7af7u1ymTKjfj0TI
+   RdM54x5+sKLfRc1Lu161mkwTbifvyBtYHmx1tu5kfe2srhwD+KlYG6/r/
+   SF/1oYYpwgE8ESJRZE1nGBScjikN3f+6P1LEZR7Y/9qHWCtegu9tZeGYW
+   w==;
+X-CSE-ConnectionGUID: 450i/v6XRiepx8PwVwZA+w==
+X-CSE-MsgGUID: fjk5BxZQQXKs2+E+TFJgPQ==
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="234244428"
+   d="scan'208";a="78054975"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:37:49 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 00:38:04 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:37:48 -0700
+ 15.1.2507.58; Mon, 30 Nov 2026 00:38:03 -0700
 Received: from che-ll-i67131.microchip.com (10.10.85.11) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:37:36 -0700
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:37:49 -0700
 From: Manikandan Muralidharan <manikandan.m@microchip.com>
 To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
@@ -69,17 +69,20 @@ To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<netdev@vger.kernel.org>
 CC: <manikandan.m@microchip.com>
-Subject: [PATCH v11 0/8] Read MAC address from SST vendor specific SFDP region
-Date: Mon, 30 Nov 2026 13:07:23 +0530
-Message-ID: <cover.1796023049.git.manikandan.m@microchip.com>
+Subject: [PATCH v11 1/8] dt-bindings: mtd: jedec,spi-nor: allow the SFDP to be exposed via NVMEM
+Date: Mon, 30 Nov 2026 13:07:24 +0530
+Message-ID: <cf05e62b89ccbcfe08183224fb79c4756bcbd4dc.1796023049.git.manikandan.m@microchip.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
+References: <cover.1796023049.git.manikandan.m@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_233752_263049_657B594F 
-X-CRM114-Status: GOOD (  21.09  )
+X-CRM114-CacheID: sfid-20261129_233805_527867_88647B56 
+X-CRM114-Status: UNSURE (   8.89  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,139 +102,55 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some Microchip/SST QSPI flashes (e.g. the SST26VF064BEUI) are factory
-programmed with globally unique, write-protected EUI-48 and EUI-64
-identifiers stored in a vendor-specific SFDP parameter table. On boards
-that have no on-board EEPROM (sama5d27_wlsom1, sama5d29 curiosity,
-sam9x75 curiosity) this is a reliable source for an Ethernet MAC address,
-instead of relying on a U-Boot-provided or random address.
+Add an optional "sfdp" child node (compatible "jedec,sfdp") that
+describes the SFDP as a read-only NVMEM provider via nvmem.yaml, so its
+contents (e.g. a vendor EUI-48/EUI-64) can be read through NVMEM cells.
 
-The series exposes the SFDP as a generic NVMEM framework with no vendor
-code in the SPI NOR core:
- - The SPI NOR core exposes the entire SFDP as a generic read-only NVMEM
-   device, rooted at a new "sfdp" child node of the flash.
- - A new NVMEM layout driver (drivers/nvmem/layouts/) locates the
-   Microchip vendor parameter table at runtime and presents the EUI-48 as
-   a "mac-address" cell.
- - Arbitrary parameters can be read with a standard fixed-layout
-   (known offset) or with an nvmem-layout parser (location discovered at runtime).
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+---
+ .../bindings/mtd/jedec,spi-nor.yaml           | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Changes in v11:
- - Rebased on v7.4-rc5.
- - 3/8 - Add Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node").
- - 4/8 - Look up the "jedec,sfdp" child under spi_nor_get_flash_node()
-         instead of the device's node.
-         Set ignore_wp.
-
-Changes in v10:
- - Rebased on v7.4-rc1 merge window.
- - 3/8 - Rebased on the nvmem SRCU rework; of_node_put() moves into the
-         reworked nvmem_release(). No functional change.
- - 4/8 - Commit message wording only;
- - 5/8 - Drop the read_post_process() callback: the EUI-48 is already
-         stored in canonical MAC order (24-bit OUI followed by the 24-bit
-         extension identifier), so the cell is exposed as-is.
-
-Changes in v9:
- - 3/8 - Add Reviewed-by: Miquel Raynal, Reviewed-by: Michael Walle.
- - 4/8 - Add Reviewed-by: Miquel Raynal, Reviewed-by: Michael Walle.
-         Drop the early return after of_get_compatible_child(). Updated the
-		 comments and commit message to match.
- - 5/8 - Move the Makefile entry for sst26vf-sfdp-eui.o to the end.
-         Move the ETH_ALEN check to the top of sfdp_eui_read_post_process()
-		 and bail out early.
-		 Compute nph as hdr.nph+1 and loop for the 0-based parameter-header count.
-         Cosmetic fixes.
-
-Changes in v8:
- - New 3/8 - nvmem: core: take a reference on dev.of_node in
-             nvmem_register(). v7's 3/8 (now 4/8) called of_node_put() right
-			 after devm_nvmem_register(), which left nvmem->dev.of_node backed by
-			 no reference at all once the caller's own reference was dropped.
-			 Fixing it at the nvmem_register() by taking  its own of_node_get()
-			 when assigning nvmem->dev.of_node and released in nvmem_release().
- - 6/8 - drop the #address-cells/#size-cells from the qspi1_flash node.
-
-Changes in v7:
- - 1/7 - Add blank lines in the "sfdp" schema per review;
- 		 Add Reviewed-by: Rob Herring.
- - 2/7 - Add Reviewed-by: Rob Herring.
- - 3/7 - Drop the spi_nor_sfdp_nvmem_put_np() helper and
- 		 call of_node_put() right after devm_nvmem_register().
- - 6/7 - Note in the commit message that the sama5d27_wlsom1 SoM ships the
-         factory-programmed SST26VF064BEUI, so the EUI-48 "mac-address"
-         cell is always present.
-
-Changes in v6:
- - 3/7 - Move the SFDP NVMEM registration from sfdp.c into core.c, since
-         sfdp.c is only for parsing the tables;use of_get_compatible_child()
-		 instead of the open-coded child-node lookup.
- - 2/7, 6/7, 7/7 - Add Reviewed-by: Linus Walleij.
-
-Changes in v5:
- - 1/7 and 5/7 - Add R-b tags
- - 3/7- Rework the comments, function name and commit message.Check all the nodes
-        (for_each_available_child) for the right compatible "jedec,sfdp" instead
-		of node name.
-
-Changes in v4:
- - Rework per v3 review: remove the vendor-specific SFDP handling from the
-   SPI NOR core; expose the whole SFDP as a generic read-only NVMEM device
-   and move the EUI extraction into an nvmem-layout driver.
- - Introduce a new nvmem-layout driver to discover the vendor-table location
-   at runtime; no offset hardcoded in the device tree.
- - Describe the SFDP via a dedicated "sfdp" subnode (compatible
-   "jedec,sfdp"), which also resolves the v3 dtbs_check "Unevaluated
-   properties ('nvmem-layout')" warning.
- - Reverse the stored EUI bytes into canonical MAC order.
- - Enable the layout in sama5_defconfig.
-
-Changes in v3:
- - 2/3 - add support to update the QSPI partition into 'fixed-partition'
-   binding in sama5d27_wlsom1
- - 3/3 - add nvmem-layout in qspi node for EUI48 MAC Address and nvmem cell
-   properties for macb node in sama5d27_wlsom1
-
-Changes in v2:
- - 1/3 - parse the SST vendor table, read and store the addresses
-  into a resource - managed space. Register the addresses
-  into NVMEM framework
- - 2/3 - add support to update the QSPI partition into 'fixed-partition'
-  binding
-
-v10: https://lore.kernel.org/all/cover.1794391660.git.manikandan.m@microchip.com/
-v9: https://lore.kernel.org/all/cover.1792145382.git.manikandan.m@microchip.com/
-
-Manikandan Muralidharan (8):
-  dt-bindings: mtd: jedec,spi-nor: allow the SFDP to be exposed via
-    NVMEM
-  dt-bindings: nvmem: layouts: add Microchip/SST SFDP EUI layout
-  nvmem: core: take a reference on dev.of_node in nvmem_register()
-  mtd: spi-nor: sfdp: expose the SFDP as a read-only NVMEM device
-  nvmem: layouts: add Microchip/SST SFDP EUI layout driver
-  ARM: dts: microchip: sama5d27_wlsom1: use fixed-partitions for QSPI
-    flash
-  ARM: dts: microchip: sama5d27_wlsom1: read MAC address from QSPI SFDP
-  ARM: configs: sama5: enable Microchip/SST SFDP EUI NVMEM layout
-
- .../bindings/mtd/jedec,spi-nor.yaml           |  20 +++
- .../layouts/microchip,sst26vf-sfdp-eui.yaml   |  60 +++++++
- .../bindings/nvmem/layouts/nvmem-layout.yaml  |   1 +
- MAINTAINERS                                   |   6 +
- .../dts/microchip/at91-sama5d27_wlsom1.dtsi   |  63 ++++---
- .../dts/microchip/at91-sama5d27_wlsom1_ek.dts |   2 +
- arch/arm/configs/sama5_defconfig              |   1 +
- drivers/mtd/spi-nor/core.c                    |  76 +++++++++
- drivers/nvmem/core.c                          |   5 +-
- drivers/nvmem/layouts/Kconfig                 |  10 ++
- drivers/nvmem/layouts/Makefile                |   1 +
- drivers/nvmem/layouts/sst26vf-sfdp-eui.c      | 158 ++++++++++++++++++
- 12 files changed, 377 insertions(+), 26 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/nvmem/layouts/microchip,sst26vf-sfdp-eui.yaml
- create mode 100644 drivers/nvmem/layouts/sst26vf-sfdp-eui.c
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/Documentation/devicetree/bindings/mtd/jedec,spi-nor.yaml b/Documentation/devicetree/bindings/mtd/jedec,spi-nor.yaml
+index 587af4968255..d7e659912b4a 100644
+--- a/Documentation/devicetree/bindings/mtd/jedec,spi-nor.yaml
++++ b/Documentation/devicetree/bindings/mtd/jedec,spi-nor.yaml
+@@ -103,6 +103,22 @@ properties:
+   spi-cpol: true
+   spi-cpha: true
+ 
++  sfdp:
++    $ref: /schemas/nvmem/nvmem.yaml#
++    unevaluatedProperties: false
++    description:
++      The Serial Flash Discoverable Parameters (SFDP) tables exposed as a
++      read-only NVMEM device. This allows standard or vendor-specific SFDP
++      data (for example a factory-programmed EUI-48/EUI-64 identifier) to be
++      consumed through NVMEM cells.
++
++    properties:
++      compatible:
++        const: jedec,sfdp
++
++    required:
++      - compatible
++
+ dependencies:
+   spi-cpol: [ spi-cpha ]
+   spi-cpha: [ spi-cpol ]
+@@ -122,6 +138,10 @@ examples:
+             spi-max-frequency = <40000000>;
+             m25p,fast-read;
+             reset-gpios = <&gpio 12 GPIO_ACTIVE_LOW>;
++
++            sfdp {
++                compatible = "jedec,sfdp";
++            };
+         };
+     };
+ ...
 -- 
 2.43.0
 
