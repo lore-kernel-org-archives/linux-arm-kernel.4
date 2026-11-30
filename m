@@ -2,165 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D2F606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:32:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2771F606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 11:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DBvtXOPh;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oCoMVM3m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jWHUT5up;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIaaovRg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w8gvmTGAf6qJnWyiqdi7JmdEbXY2xb/CKClGFLK7qng=; b=DBvtXOPhCGGIrHGDs76QRnO3AX
-	e+YTxdo30At1WdQwFA0DqLmbB6iOnuUE97Bvca5LLfe4vysvXO9mJu6EcnSCc4FwWOBu37T0Yn89h
-	ANeHHMFk4QdM2h+k/ksXtr7HO7numuyXFuVK++eF7sbM/7l+TvJss/gS+dTaW77IJ/qL78zlgGLJ4
-	Bf4o2VMiryfigXsIf0JYKwA6k6B/NPDXu6/AI7KorI5Nx7+HgtYpsQ2IjIXI2jb6/T7F1Yif0lbUl
-	JxZ1jrpo0fQRdwap8EUgfG0C5NzYpmlKH+4McRIydGKrxXkCc+fKpcdMVDB0oHUy91dJmUZWzKaPR
-	Qo5xtF8w==;
+	bh=2FXkl450FoxaXr9fywTKTBcG/j3o6I53H16vJcnubeE=; b=jWHUT5upzIeyqniylB5bgwOuP3
+	iXNa02mjSY09a/mZf6FASQdvc7/TeKrb+b32SGNms8wWZpyWD5f+Bv7u9Kr9wbxeMlOSA9PEj/CiE
+	I2RJmElhtk0JBJVMJNwhn4lXHhAnCgbQh0M+PYYbvSqDCy5vZjVdbuCtZtf5CxM/E0/CMKc8q052o
+	6ZE9ZHR+pJQPiDsJEVY2Zn//qKQntZNKtk10GZ9bFy354YAL9HcSAPR2wN2xsOjgUewJ9YezWU+jh
+	aV9Xcn6yunO09n3BhDUCPFD+onwJrX05sUQ5pYQDsuJYbZi9F30BYrSUybwi2oaiTs7vl+A4do1JH
+	P9qCXIUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzcQ-00000004LP8-0p2a;
-	Mon, 30 Nov 2026 11:32:26 +0000
-Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	id 1xXzkW-00000004MWF-2kRN;
+	Mon, 30 Nov 2026 11:40:48 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXzcN-00000004LO4-0FqI;
-	Mon, 30 Nov 2026 11:32:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Fb7xdKWYZGUZxd9k/ncD+2XRSCN/QgF5F0hR9BC4wtBLpCnBNjFnwUYpXDQxSw9RUbD0cK79ktyzOsUFkKTtZVrZNoAQunNeO1eelv1JE1lrZozEHZqGDNMyo+3iM1lOiPTcltsuXrJUE/Sb+PgrrjLrkgyVv/kCVlFdqTO3AJRXNfRTBAwURNU+bnagLw7+BMkX3g4LUT720RMT27WTaUU+A8BXYNO7k1qSsLFpU2Vk0gCVSMT7sq2F5z0caOJLcBdmPFrQZt4hYm/k11rvQXKHdfBfpBON+7EV8pgGv9hYmRv2FAg6+AFcPdJJ2q5wE24g8maQNAZ112msvYQ4jA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w8gvmTGAf6qJnWyiqdi7JmdEbXY2xb/CKClGFLK7qng=;
- b=FlAzvou1sm+YlSkWcYl0GYJ4ko0nR+8lLpQ3AhqThjZcgXEV+IRT8oWOVff9xrUwVmS2E/io/72mYddPaPaOU0yOur5znMrm4fX97lr9DSTmBQ355c/m1aiCUjMgS+TUICoa5vTOVbOlXojfWmJWiEfb456S6LL8urzsYtW539iTCDCtaH7/34etc3AKjgHX7YAwbWKmCSJUu3OoajzWUiCSi6LaYCrQLiY4pfU8movnti6nPOYk+Y4uyliNq/wz5Htl9wauxAa7R/DQgNZtrM05mE62ULr/pBOjpql+S3a8t9chBykyrFacietRyAZW0iczMptVnvUeLDfenPJimg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w8gvmTGAf6qJnWyiqdi7JmdEbXY2xb/CKClGFLK7qng=;
- b=oCoMVM3mqw0aE4khtjmxp28a5fRNr1VLaLbDxeROlv4MAnCbAVwcP0iMxgRB2FTu3SfxdzHDj9C1u65y7Sv9lTD4Tx4XwdVQ9qJEOWaRFKgyxkNlhUKue5EV7wwsV4L7dDBc8U/fzEADREWwUb2OzIrha71Di2o9SsINGVZir2KFfmusIoPcbrQMGtQ2trIAo3FOH9JlB9C3ZOnJaK8HtQtJdOad+i4W1SEBOR20ptLzwIkIwtT/wwOkn9m7vKq8YPedFcARtZ/khWS99chLPCNewgoXut2UKQQ51ptfXuR9UGTS52+fFvV3JrRETJ+OKgrFKwGAG0EuJBDmAaRJMQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by MMZPR04MB084377.eurprd04.prod.outlook.com
- (2603:10a6:190:52::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 11:32:16 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 11:32:16 +0000
-Date: Mon, 30 Nov 2026 19:37:25 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 20/35] spi: nxp-xspi: Consume dummy cycles directly
-Message-ID: <20261130113725.ocyjmnlwc3wdvfvo@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-20-5c93f5e5d630@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-20-5c93f5e5d630@bootlin.com>
-X-ClientProxiedBy: SI1PR02CA0032.apcprd02.prod.outlook.com
- (2603:1096:4:1f6::12) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	id 1xXzkT-00000004MVw-2PLr
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 11:40:47 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CF9B16192D;
+	Mon, 30 Nov 2026 11:40:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5081F000C1;
+	Mon, 30 Nov 2026 11:40:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796038844;
+	bh=2FXkl450FoxaXr9fywTKTBcG/j3o6I53H16vJcnubeE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VIaaovRgmv1PNfSp7qOX7MoaK7u4lUrelg/28op4tVPj8cqJHEivobwKWlnILsdd/
+	 4cWpHnZz9ZT/T9qCITx01ACxiPKqQdL2Oo6D+O1w3B0VVXZOBAxt452WINrKzqF4JN
+	 PZdUOdydR+hUEsrdgUTBVe4JEpCUq+HsBdd8uJa7aZL5FtWLN6CV0b2ktDW0ATXoKF
+	 ZEx2a6aFTgwHGZHe3gpn+v6XkerKcKH3ATVp8U6uR6UANt90B5OmVzAhf0vd9XFz8C
+	 iM3BU01VZpYHizcMbW7hT/QoiXgtJlfIzcYmFjhAP3+PyOWODjTb4GAzjD0Hb+9cVx
+	 zja+/e27meVqg==
+Date: Mon, 30 Nov 2026 19:20:19 +0800
+From: Jisheng Zhang <jszhang@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v2 05/13] dt-bindings: soc: synaptics: add SL2610 system
+ controllers
+Message-ID: <aw1b89eGJuccud6Y@xhacker>
+References: <20261115102401.3520-1-jszhang@kernel.org>
+ <20261115102401.3520-6-jszhang@kernel.org>
+ <20261123-bold-neat-albatross-e92a2b@quoll>
+ <awQ2ipCw1mEx-wxu@xhacker>
+ <7171e726-60e3-4ee2-8d63-b2decbf74856@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|MMZPR04MB084377:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0810a5d0-ca2a-4da2-677c-08df4ed5960d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|19092799006|7416014|376014|1800799024|366016|11063799006|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: TT8uvrAEQi41+Hf041MCG+xYR4x1fm7TiXx4Ait7sA3nZN9on22RixwP3ks1iFn1LzKj8tGAJbmpNh0yHUBlABVakRnn3HcEF95XX5ZUkswSsBgSwgQg0PxEXrwiw6dRlhOzUWCVTPcau6eYvbfQrsHjwUnbQS9os5Fir2pfEJt7fWTq4gu1f3qN81IG90lOZIpEYwoPuPofes5G9jO4U7YwQG0bVSMeFAutdzVNYlTIzbKZNQnEWzStOAVigMCkfDUU203TnFospOTIO0Q3XELcIIzdrQvZRYDIw8HnUACWyLSsSyID79E5u7tS5y1YEnYR1ukTdIh9bVbOjt9cCfoi8sJ0RTghJhugtDE2PgjFPAGNweFn4orDsLKNVVlcR9OoxuicD7TjsjbJXSt9xUZXnht0sUy0XDPUquW2OeZMV64UpJvJzIn2KUvF8UVhDEKEteMTv+ppMfXoP3+TRe2ygsfBmBBZ9dSOacJCLsflwAR4gdrq3eocFXjBCf46oqd7z1DbN7NGBuyrEfl5F44tUH1cczCb1lQPtqDyXV1xH1/Ok5hOYRwk5Oz/y+pv2nzGU8MU0xogXBtdo0lM8OunkkLxLuOMJn8aTGrJCkQh4cRTbd4wgu9CeyA5mbgRRqNptfwR11bc/FocOaFWrF8IM8O0+g+0KMbofgNvyDs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(7416014)(376014)(1800799024)(366016)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BjXvR9Eq1/iaIwFpLdbZVdlWa4Ke0TL8V6GDraIyjJcFap904PxVtp3hv4FI?=
- =?us-ascii?Q?NOcCfh7p3myGzeBd5RvR6e8+GnFYqcV5272zv3khVzTtnPurdiALG9ilX9id?=
- =?us-ascii?Q?vVxlw6FAaaAPpKaNaDxI43di+LMmMsojNTbwoEYUcI19IXDLkABC1mklMIx3?=
- =?us-ascii?Q?K6azzM6xjDwkELTT35/3QAuy3PBCRWHZR+Qd4kEjmuJMRu9jIi28bElAbH3F?=
- =?us-ascii?Q?PVLTPwgTtP/KB5fvZIu/7De5PnIp6lq8lDX+EonPJQ/vctJxliacgpfx1IHs?=
- =?us-ascii?Q?lyVXCiUo0+7yPFkz6N+RlxN14V06HiScXcMbTCPFPVmeB0IkgylpKyHLQQPg?=
- =?us-ascii?Q?WMeYQhwq2NgzTeczX/7uMDArXlwQgvGY+S3KSDkNX48WtLK/MocQFDcT6Y5Y?=
- =?us-ascii?Q?YiS3VoT5ZY1KJJtgmNZe6breXs7qQTtmnw3c1k83ZEkYmMc9YYpri1sFRodn?=
- =?us-ascii?Q?GMSEeaP5gUjoZBXKfOVUV5bsPXoeg6O8YgdYTAd8kKdGSQyfXPKkqbN4L9YI?=
- =?us-ascii?Q?2s5VuvD5fd7OoyEUPZ9kPzMrDVTv3qYLs/pAXCDSIuJJ6rcwWh/g6NgmxrBy?=
- =?us-ascii?Q?i7NN43X8aGOJ6AWCafjTe/aJCTBOu2y2eZVXhmRU7UVSQ8+O75Nkp40BMWbx?=
- =?us-ascii?Q?ZQBEJxB0ExthkuDS8KkCiux/S+a8L/7gKnU17stYhBfwZFIb4reeB0YOgykF?=
- =?us-ascii?Q?X+yYc80kgFs1dADkFNMDG9yQQ+9S6mt+2l85Tei+3X9JxnNGz6M5Ogp55Jxl?=
- =?us-ascii?Q?raydpB26Vnqu0vWzqF2dhbNrK7GRo33kJ4DO28KPYXK2OkHUOHaPAnYTXyJI?=
- =?us-ascii?Q?K3cqPauIfwtoz5HjGmaE5RgxOAHmq89IaKuqx80TXfzJ/XncF6GErYCN8ZVX?=
- =?us-ascii?Q?HF0lvudx18vXdqNl0bi87AZhpr+NBGYKPLUNQVcZdHi/giCkpwMc4jKbUFq1?=
- =?us-ascii?Q?Em9MbWXznJ5hezzOcWJ4DT+WJ/2/q9C/rXoUEvJu/9Q95jMo4U5ZEMYkdAdc?=
- =?us-ascii?Q?t3E2j9obAmdjV9XunZB5lMuJT/v7xigOS51fmG10nPc6lKEiJN3TzwWk+8Yn?=
- =?us-ascii?Q?AC7+N3dTqb0dFNZrFBEMSanZgNoGaZoWkLgfiHHLLW6MsRx6WdRVDv6etjZ1?=
- =?us-ascii?Q?BRRVSGjnKi0xZ/0vbcmvTveSVzOsfsLmDvecZ55plJGQ2KxM6siLVPD4BuiC?=
- =?us-ascii?Q?3noI2hRP+jFYO2US5mF534+Y4pJxupb2RgTZJ5EDppzdpa6GMLyHEiRzl2el?=
- =?us-ascii?Q?di8Gv5qmgeQTNR+f8QglJ1MH0HR0Y7NMqdT6qaJfHaBincTFLc6PAqyl4Cus?=
- =?us-ascii?Q?LIenlORiiXwjIdNfIcK/3mE9alSGeHXeBTLK7crtNDY22q1nO9wBbWUZ1Yx5?=
- =?us-ascii?Q?Rme2xiaDdpCd5svxsI5wf2LqdkvakaJHPPKbhBB+xQkw9UZ6BiA4T0fkW088?=
- =?us-ascii?Q?j3v6I48t3HjxbprU1Dx6Or3FAE24XEjkDt7PfwI6s6RujrFKQiacWno1sq71?=
- =?us-ascii?Q?w2NAOH1DIL2AjXezsGOlt3bIFL86DBDe5BmZvrQox3JBPXBUBLEZxuphGwjB?=
- =?us-ascii?Q?GoaA//IaFPtyJgvrrVCNBVQ0GX2Plkof15odWOL7jZkw6oJAK3T+IAvRW4of?=
- =?us-ascii?Q?27TsRfjFg1E5oRXdkwUgHUmRjfkKGAHPGHqvK8SsAgHhXm4RHnnB3fnNYA9f?=
- =?us-ascii?Q?hltkIjMyxD4QblDgv2eXi7iUPhIKH/ebM/DVCokaNp0+8+kFYYPDdtFXhJSr?=
- =?us-ascii?Q?dbrPobrg6Axzm8qdRNfrEPjSn5kURFN0egEbExcZLLOU2MyKX89r?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0810a5d0-ca2a-4da2-677c-08df4ed5960d
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:32:16.4892
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FwLZEm6SqchIEVxvaUau/8tC0eni6Q4UQJ4i2omDPm+UFXbpqHr/Y/dJ2JlTiVnmrT364IXqYUQCrhC9v/mXz74y9X/yltmBHPWCeDE4xEywP+0Lt/TyrO0YxllSCxuV
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR04MB084377
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_033223_126093_506E509B 
-X-CRM114-Status: GOOD (  18.41  )
-X-Spam-Score: 0.0 (/)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <7171e726-60e3-4ee2-8d63-b2decbf74856@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -171,78 +82,104 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 03:22:42PM +0100, Miquel Raynal wrote:
-> The controller programs the dummy phase in clock cycles, but the driver
-> converts the legacy dummy byte count into cycles. Advertise the
-> dummy_cycles capability and use op->dummy.ncycles directly.
+On Tue, Nov 24, 2026 at 11:00:00AM +0100, Krzysztof Kozlowski wrote:
+> On 23/11/2026 13:50, Jisheng Zhang wrote:
+> > On Mon, Nov 23, 2026 at 11:28:23AM +0100, Krzysztof Kozlowski wrote:
+> >> On Sun, Nov 15, 2026 at 06:23:44PM +0800, Jisheng Zhang wrote:
+> >>> Describe the SoC, MCU, AVIO and CPU system control blocks, including their
+> >>> clock inputs, clock and reset providers, and pin configuration subnodes.
+> >>> The clock and reset providers share each register block node.
+> >>>
+> >>> Add the clock and reset identifiers used by consumers of these blocks.
+> >>>
+> >>> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> >>> ---
+> >>>  .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 178 ++++++++++++++++++
+> >>>  MAINTAINERS                                   |   3 +
+> >>>  include/dt-bindings/clock/syna,sl2610.h       | 131 +++++++++++++
+> >>>  include/dt-bindings/reset/syna,sl2610-reset.h |  80 ++++++++
+> >>>  4 files changed, 392 insertions(+)
+> >>>  create mode 100644 Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
+> >>>  create mode 100644 include/dt-bindings/clock/syna,sl2610.h
+> >>>  create mode 100644 include/dt-bindings/reset/syna,sl2610-reset.h
+> >>>
+> >>> diff --git a/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
+> >>> new file mode 100644
+> >>> index 000000000000..cdf947cb3e0f
+> >>> --- /dev/null
+> >>> +++ b/Documentation/devicetree/bindings/soc/synaptics/syna,sl2610-soc-syscon.yaml
+> >>> @@ -0,0 +1,178 @@
+> >>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> >>> +%YAML 1.2
+> >>> +---
+> >>> +$id: http://devicetree.org/schemas/soc/synaptics/syna,sl2610-soc-syscon.yaml#
+> >>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> >>> +
+> >>> +title: Synaptics SL2610 system control registers
+> >>> +
+> >>> +maintainers:
+> >>> +  - Jisheng Zhang <jszhang@kernel.org>
+> >>> +
+> >>> +description: |
+> >>> +  The SL2610 family has separate SoC, MCU, AVIO, and CPU system control
+> >>> +  register blocks. The SoC and MCU blocks provide clocks, resets, and pin
+> >>> +  control. The CPU block provides clocks. The AVIO block contains audio PLLs.
+> >>> +
+> >>> +  Clock and reset specifiers refer directly to the system control node.
+> >>> +  Pin group configurations are direct children of the SoC or MCU node.
+> >>> +  There are no separate clock, reset, or pin controller child nodes.
+> >>> +
+> >>> +properties:
+> >>> +  compatible:
+> >>> +    items:
+> >>> +      - enum:
+> >>> +          - syna,sl2610-soc-syscon
+> >>> +          - syna,sl2610-mcu-syscon
+> >>> +          - syna,sl2610-avio-syscon
+> >>> +          - syna,sl2610-cpu-syscon
+> >>> +      - const: syscon
+> >>
+> >> Split the binding file, you combined multiple different devices.
+> > 
+> > sure, will do in next version
+> > 
+> >>
+> >> Also, bindings should be placed in respective directories, not soc.
+> > 
+> > I try to follow existing examples:
+> > Documentation/devicetree/bindings/soc/ti/ti,j721e-system-controller.yaml
+> > Documentation/devicetree/bindings/soc/sophgo/sophgo,sg2044-top-syscon.yaml
+> > Documentation/devicetree/bindings/soc/starfive/starfive,jh7110-syscon.yaml
+> > and so on.
+> > 
+> > Especially, the 2nd and the last one also document the bindings of a mfd
+> > for clk. It seems upstream accepts both soc and mfd. TBH, I have no
+> > preference, but these are recent examples, so I follow their style. So if
+> > you still prefer putting the bindings in mfd directory, kindly comment.
 > 
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> I do not suggest mfd, because there is no such function. Tricky to say,
+> binding is a mess, but first glance suggested devices here have specific
+> functions.
+> 
 
-Tested on imx943-evk board, no issue find.
+Hi Krzysztof,
 
-Reviewed-and-Tested-by: Haibo Chen <haibo.chen@nxp.com>
+the mcu and soc syscon mainly contain reset, pinctrl and clk, plus some
+misc registers;
+the avio syscon contains clk, mipi dphy and other misc registers.
+the cpu syscon also contain misc registers.
 
-Regards
-Haibo Chen
-> ---
->  drivers/spi/spi-nxp-xspi.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/spi/spi-nxp-xspi.c b/drivers/spi/spi-nxp-xspi.c
-> index 38c8d6269aad..8b836662a5da 100644
-> --- a/drivers/spi/spi-nxp-xspi.c
-> +++ b/drivers/spi/spi-nxp-xspi.c
-> @@ -392,7 +392,7 @@ static bool nxp_xspi_supports_op(struct spi_mem *mem,
->  	if (op->addr.nbytes)
->  		ret |= nxp_xspi_check_buswidth(xspi, op->addr.buswidth);
->  
-> -	if (op->dummy.nbytes)
-> +	if (op->dummy.ncycles)
->  		ret |= nxp_xspi_check_buswidth(xspi, op->dummy.buswidth);
->  
->  	if (op->data.nbytes)
-> @@ -408,8 +408,7 @@ static bool nxp_xspi_supports_op(struct spi_mem *mem,
->  		return false;
->  
->  	/* Max 32 dummy clock cycles supported */
-> -	if (op->dummy.buswidth &&
-> -	    (op->dummy.nbytes * 8 / op->dummy.buswidth > 64))
-> +	if (op->dummy.ncycles > 64)
->  		return false;
->  
->  	if (needs_ip_only(xspi) && op->data.dir == SPI_MEM_DATA_IN &&
-> @@ -453,12 +452,10 @@ static void nxp_xspi_prepare_lut(struct nxp_xspi *xspi,
->  	}
->  
->  	/* Dummy bytes, if needed */
-> -	if (op->dummy.nbytes) {
-> +	if (op->dummy.ncycles) {
->  		lutval[lutidx / 2] |= LUT_DEF(lutidx, LUT_DUMMY,
->  					      LUT_PAD(op->data.buswidth),
-> -					      op->dummy.nbytes * 8 /
-> -						/* need distinguish ddr mode */
-> -					      op->dummy.buswidth / (op->dummy.dtr ? 2 : 1));
-> +					      op->dummy.ncycles);
->  		lutidx++;
->  	}
->  
-> @@ -1307,6 +1304,7 @@ static const struct spi_controller_mem_caps nxp_xspi_mem_caps = {
->  	.dtr = true,
->  	.per_op_freq = true,
->  	.swap16 = true,
-> +	.dummy_cycles = true,
->  };
->  
->  static void nxp_xspi_cleanup(void *data)
-> 
-> -- 
-> 2.56.0
-> 
+Given above facts, I think putting the bindings doc in soc/synaptics is
+better. If you have a better specific place, kindly point out where
+is your preference.
+
+Thanks
 
