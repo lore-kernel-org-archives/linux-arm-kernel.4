@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE65606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1341E606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QlhI/Nuy;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=aZPIDNAP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OOFdQyf3;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Dq7FMujv;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IxHafpxT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +15,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w/0DulOzDfl44s3PMtsLyf43kihh0gb7aFMbSUcczVw=; b=QlhI/NuyZyvk9a6+OJtJSlmM6g
-	ba4E5zG33Mj5419Hid17/JTzZ+pm2j3cof0HQPRpXZ7foYNhwM1Z2Jdns3X7nwU/4xMQlcfcsNRe3
-	o8cGlKBoPcp1tv/yorLKCBrLs6sZh3yLe5jsZaOc2VPutR2v8KFpYv7BDtqrdq6x8bROWAqo5Rc1g
-	0sx6WUH+yhqRA1L35jqZ/FEv6JX5TlJOd2/dp09StNDSvwLdcNIAtpLuRzPZ4daZOpnA9sM3SldZz
-	cYK2Ck33uDq0imaJTXboK4jJlLWEzbC1GCRzTxBZzH3zxTIE584+ux5T9Njc8UV67E67zlL4UyjiA
-	vGwdCz3Q==;
+	bh=sCedepWH+aqpImEqcqEKfU+5BNDbT5X0tPyQxcxC8z8=; b=OOFdQyf309qZ7lRtxISR2Ddvcu
+	A/STwaEeruWZqRtZcBMd5cfMdeY7LWD5i25vJpVJg+rpzlhAXUEouzrlfz/Evd4KEmRrlQ2o8nW6C
+	zHsrvZpc4TGLenYSo1WyhW2xiQOD+Cp5MW+V6MDMzr4OZWJe4nmJP/Vt1FB48uq0akl5khKFYlPrr
+	bCEJyH/YfuH8O0FEAKWpHtGvxUTeYYxL2qIFVq0v6IflqT6PyJSXPB/oPgBk9nqpyYNWxi0Wqmfet
+	+1gcz4umfxsAYJWdR3YzMwCBqitD6apF7ftyoZzKgRm8vJdp+zBtiDRg5iPRdFbD0wxV/PyNQiwGV
+	dY7zp6tA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs1U-000000036Ig-31Rq;
-	Mon, 30 Nov 2026 03:25:48 +0000
-Received: from [113.46.200.226] (helo=canpmsgout11.his.huawei.com)
+	id 1xXs2N-000000036pV-1SgD;
+	Mon, 30 Nov 2026 03:26:43 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs0y-000000035wq-0KIr
+	id 1xXs2B-000000036mp-3eUi
+	for linux-arm-kernel@bombadil.infradead.org;
+	Mon, 30 Nov 2026 03:26:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=sCedepWH+aqpImEqcqEKfU+5BNDbT5X0tPyQxcxC8z8=; b=Dq7FMujv2+jVBTgksZRIXMOMF7
+	1WupliJPXvPKcLOCQJKQwV0QNIzFubMFtvBpzM5IKa1gTu4es+mtSll+3ASf9tynkDs8hhXSw/+z0
+	uPK1/gEFJqBi92dC2AjoFlhk6VqYoT/1fPeGrka+15dbSRRWujZkbVGg+nN9BOrsmM3IipDpZwp12
+	dNwmE3NRXg09lFNTFOmgwwG2XA/BlcKu6KbquYddXlW9Fmq8TuNbjPjSO6ySnBVMJ5LtZ88GqMDHE
+	9HvkbnMa2f4Rw+jqbmRxPbeAA/44FMh0XdRZOETvljO6RSmspgoFbSQEe01U79ZMF8vQderjB48fq
+	YwAGIDNA==;
+Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXs1A-00000005OhO-2CJ6
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:25:19 +0000
+	Mon, 30 Nov 2026 03:26:29 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=w/0DulOzDfl44s3PMtsLyf43kihh0gb7aFMbSUcczVw=;
-	b=aZPIDNAP6BTxdv/9O72I+SEaQ/tsPuqiHujo62cj1lg0LpYvBqvMRiUYMqDfAzH599XoXVwZS
-	0jJjZcv06oOq3TKTVW48fFnlzxcuBP9ycICH9U4CWYZ6kWyKFtQS1fGcaUoo21oKbeM7EwSB6J/
-	JGfZ4NYlWL3sku/E3SYcwLs=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jd8XC5XJKzKm65;
-	Mon, 30 Nov 2026 11:24:43 +0800 (CST)
+	bh=sCedepWH+aqpImEqcqEKfU+5BNDbT5X0tPyQxcxC8z8=;
+	b=IxHafpxT8p2A7p4avTAtFDxNZsDca39JeJPUHjRN9zGDlwL0G5px6nsqCDiY0ixnVhZqH3vaa
+	hZ4Y2tMe4V5k6/+FbRh/bamdW1n9G1Yz7CvTdGtMZkANp7X+tmWQWZbjJWT6ILVXyYad00pz5ey
+	yk16a+Szy8QH5Y7LiDmTu6E=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jd8Ws1zSDz12Lk1;
+	Mon, 30 Nov 2026 11:24:25 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6828C4056C;
-	Mon, 30 Nov 2026 11:25:05 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id A8B264057D;
+	Mon, 30 Nov 2026 11:25:10 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 11:25:04 +0800
+ 2026 11:25:09 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
@@ -56,9 +72,9 @@ To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
 	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
 	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 07/12] arm_mpam: resctrl: Support the default counter assignment mode
-Date: Mon, 30 Nov 2026 11:24:42 +0800
-Message-ID: <20261130032447.3400694-8-ruanjinjie@huawei.com>
+Subject: [PATCH 11/12] fs/resctrl: Allow mba_MBps with assignable MBM counters
+Date: Mon, 30 Nov 2026 11:24:46 +0800
+Message-ID: <20261130032447.3400694-12-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130032447.3400694-1-ruanjinjie@huawei.com>
 References: <20261130032447.3400694-1-ruanjinjie@huawei.com>
@@ -69,9 +85,9 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_192516_481663_0B7EE221 
-X-CRM114-Status: GOOD (  26.87  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261130_032538_356532_553D1605 
+X-CRM114-Status: GOOD (  23.15  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,318 +106,190 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MPAM's bandwidth counters are a shared pool: the "mbm_event" assignment
-mode takes a counter from the pool when a monitoring group is created,
-and reads fail with -ENOENT once the pool is empty, which resctrl
-reports as "Unavailable".
+The controller needs a counter for the event selected by mba_MBps_event
+in every monitoring group, so mba_MBps is refused when MBM counters are
+assignable. On MPAM the counters are always assignable, so mba_MBps
+cannot be used.
 
-resctrl also has a default assignment mode, where every monitoring group
-is expected to have a counter, as x86 systems without assignable
-counters always provide. x86 systems with assignable counters can
-switch between the modes with the mbm_assign_mode file.
+Allow the controller when the counter assignment mode can be switched:
+mounting then switches to the default assignment mode, where the
+architecture gives every monitoring group a counter, and restores the
+mode the user selected when resctrl is unmounted. set_mba_sc() switches
+the mode before the number of CLOSIDs is read, so the reset of the
+bandwidth targets covers the CLOSIDs the controller may use. The reset
+is skipped when the controller is disabled: the targets are not read
+while it is off, and a domain that came online while it was enabled may
+have allocated mbps_val for the capped, smaller number of CLOSIDs.
 
-Let MPAM switch too: the driver reports the mode as configurable and
-implements resctrl_arch_mbm_cntr_assign_set(). Switching to the default
-mode gives every group one of the counters allocated at init: the
-CLOSIDs and the RMIDs per CLOSID are capped to the number of counters,
-shrinking the RMIDs first and keeping one per CLOSID for the default
-monitor group, so that every group in the space has a monitor. The map
-the reads and resets go through is filled for the whole capped space,
-and cleared when the mode changes, as the "mbm_event" mode fills it
-when a counter is assigned.
+The mode cannot be switched back to "mbm_event" while the controller is
+enabled, as the groups it measures would lose their counters.
 
-While the default mode is used, resctrl_arch_get_num_closid() and the
-RMID count report the capped values, and resctrl_arch_rmid_valid()
-refuses the RMIDs above the cap.
+The assignment interfaces are only usable in the "mbm_event" mode,
+which the mount leaves, so there is no need to force automatic
+assignment on or to keep the controller's counter assigned. The files
+that manage the counters are still present, as they are when mbm_event
+mode is off, and fail with -EINVAL and an explanation in
+last_cmd_status. Document the mount option, and the lower num_closids
+and num_rmids until resctrl is unmounted.
 
-resctrl_arch_rmid_read() and resctrl_arch_reset_rmid() read and reset
-the bandwidth counter of the (closid, rmid) pair through the map,
-instead of only the occupancy counters.
+On x86 nothing changes: the only systems with assignable counters
+refuse the controller, as their MBA is not linear.
 
-Groups that exist when the mode is switched and are beyond the cap
-cannot be read until the mode is switched back. Everything else is
-unchanged: the mode at boot is still "mbm_event", and the assignment
-interfaces only work there.
-
-A single bandwidth counter leaves the default group as the only one
-that can be measured, which the driver warns about when the mode is
-switched.
-
-Document the mode and its lower numbers in the resctrl documentation.
-
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- Documentation/filesystems/resctrl.rst |   7 ++
- drivers/resctrl/mpam_resctrl.c        | 154 +++++++++++++++++++++++---
- include/linux/arm_mpam.h              |   6 +-
- 3 files changed, 144 insertions(+), 23 deletions(-)
+ Documentation/filesystems/resctrl.rst |  9 ++++-
+ fs/resctrl/monitor.c                  |  9 +++++
+ fs/resctrl/rdtgroup.c                 | 52 +++++++++++++++++++++------
+ 3 files changed, 59 insertions(+), 11 deletions(-)
 
 diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 2750f2eabf70..5bec3d2197ac 100644
+index 5bec3d2197ac..8b1523b2e1de 100644
 --- a/Documentation/filesystems/resctrl.rst
 +++ b/Documentation/filesystems/resctrl.rst
-@@ -385,6 +385,13 @@ with the following files:
- 	In default mode, resctrl assumes there is a hardware counter for each
- 	event within every CTRL_MON and MON group.
+@@ -47,7 +47,12 @@ mount options are:
+ 	Enable code/data prioritization in L2 cache allocations.
+ "mba_MBps":
+ 	Enable the MBA Software Controller(mba_sc) to specify MBA
+-	bandwidth in MiBps
++	bandwidth in MiBps. On architectures that assign MBM counters to
++	monitoring groups the default counter assignment mode is used
++	while the controller is enabled. The number of CLOSIDs and of
++	RMIDs may then be limited to the number of counters, and
++	"num_closids" and "num_rmids" report the limited numbers until
++	resctrl is unmounted, when the mode the user selected is restored.
+ "debug":
+ 	Make debug files accessible. Available debug files are annotated with
+ 	"Available only with debug option".
+@@ -391,6 +396,8 @@ with the following files:
+ 	limited to the number of counters: "num_rmids" reports the limited
+ 	number, "num_closids" keeps the value from the mount, and monitoring
+ 	groups beyond them cannot be read until the mode is switched back.
++	While the MBA software controller is enabled the mode cannot be
++	switched back, as the controller measures every monitoring group.
  
-+	On an architecture that assigns the counters from a shared pool, such
-+	as MPAM, switching to the default mode gives every monitoring group
-+	one of the counters. The number of CLOSIDs and of RMIDs is then
-+	limited to the number of counters: "num_rmids" reports the limited
-+	number, "num_closids" keeps the value from the mount, and monitoring
-+	groups beyond them cannot be read until the mode is switched back.
-+
  	* To enable "mbm_event" counter assignment mode:
  	  ::
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 8ca9477ed825..7edd5458f1aa 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -1588,6 +1588,13 @@ int resctrl_mbm_assign_mode_set(struct rdt_resource *r, bool enable)
+ 	struct rdt_l3_mon_domain *d;
+ 	int ret;
  
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index dd5927a16b24..3ae3e9253a02 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -62,6 +62,20 @@ static DEFINE_MUTEX(domain_list_lock);
-  */
- static bool cdp_enabled;
- 
-+/*
-+ * The CLOSIDs and the RMIDs per CLOSID resctrl can use while
-+ * the default counter assignment mode is used.
-+ */
-+static u32 mpam_capped_num_closid;
-+static u32 mpam_capped_num_rmid;
++	/*
++	 * The MBA software controller measures every group, which would
++	 * lose its counter.
++	 */
++	if (enable && resctrl_arch_get_resource(RDT_RESOURCE_MBA)->membw.mba_sc)
++		return -EBUSY;
 +
+ 	if (enable == resctrl_arch_mbm_cntr_assign_enabled(r))
+ 		return 0;
+ 
+@@ -1665,6 +1672,8 @@ ssize_t resctrl_mbm_assign_mode_write(struct kernfs_open_file *of, char *buf,
+ 		}
+ 
+ 		ret = resctrl_mbm_assign_mode_set(r, enable);
++		if (ret == -EBUSY)
++			rdt_last_cmd_puts("mbm_assign_mode: mba_MBps needs the default mode\n");
+ 		if (ret)
+ 			goto out_unlock;
+ 
+diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+index ac674f830c58..2d7237ba2bfb 100644
+--- a/fs/resctrl/rdtgroup.c
++++ b/fs/resctrl/rdtgroup.c
+@@ -2610,10 +2610,10 @@ static void mba_sc_domain_destroy(struct rdt_resource *r,
+  * The MBA software controller is supported only if MBM is supported and MBA is
+  * in linear scale, and the MBM monitor scope is the same as MBA control scope.
+  *
+- * The software controller cannot be supported when the MBM counters are
+- * assignable.  There is no guarantee that MBM counters are assigned to the
+- * event backing the software controller in all monitoring domains of all
+- * monitoring groups.
++ * The controller measures every monitoring group, so every group needs
++ * a counter for the event selected by mba_MBps_event. Counters that
++ * are not assignable always provide one, and mounting switches
++ * assignable counters to the default mode, which has to be switchable.
+  *
+  * The maximum control must also be a hard limit, see max_is_soft_limit.
+  */
+@@ -2626,36 +2626,68 @@ static bool supports_mba_mbps(void)
+ 		r->alloc_capable && is_mba_linear() &&
+ 		r->ctrl_scope == rmbm->mon_scope &&
+ 		!r->membw.max_is_soft_limit &&
+-		!rmbm->mon.mbm_cntr_assignable);
++		(!rmbm->mon.mbm_cntr_assignable ||
++		 !rmbm->mon.mbm_cntr_assign_fixed));
+ }
+ 
 +/*
-+ * True while the L3 resource uses the "mbm_event" counter assignment mode.
-+ * The mode at boot is "mbm_event"; on a system without the counters the
-+ * hook is gated by mbm_cntr_assignable instead.
++ * Set while the MBA software controller is enabled and its mount switched
++ * the counter assignment mode, which is restored when it is disabled.
 + */
-+static bool mbm_cntr_assign_enabled = true;
++static bool mba_sc_switched_mode;
 +
  /*
-  * We use cacheinfo to discover the size of the caches and their id. cacheinfo
-  * populates this from a device_initcall(). mpam_resctrl_setup() must wait.
-@@ -114,19 +128,10 @@ void resctrl_arch_reset_rmid_all(struct rdt_resource *r, struct rdt_l3_mon_domai
- {
- }
- 
--void resctrl_arch_reset_rmid(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
--			     u32 closid, u32 rmid, enum resctrl_event_id eventid)
--{
--}
--
- bool resctrl_arch_mbm_cntr_assign_enabled(struct rdt_resource *r)
- {
--	return (r == &mpam_resctrl_controls[RDT_RESOURCE_L3].resctrl_res);
--}
--
--int resctrl_arch_mbm_cntr_assign_set(struct rdt_resource *r, bool enable)
--{
--	return -EINVAL;
-+	return mbm_cntr_assign_enabled && r->mon.mbm_cntr_assignable &&
-+	       (r == &mpam_resctrl_controls[RDT_RESOURCE_L3].resctrl_res);
- }
- 
- int resctrl_arch_io_alloc_enable(struct rdt_resource *r, bool enable)
-@@ -191,6 +196,22 @@ static void mpam_resctrl_monitor_sync_abmc_vals(struct rdt_resource *l3)
- 	 */
- }
- 
-+/* CDP halves the CLOSIDs, and the default assignment mode caps both. */
-+static void mpam_resctrl_set_num_rmid(void)
-+{
-+	struct rdt_resource *l3 = &mpam_resctrl_controls[RDT_RESOURCE_L3].resctrl_res;
-+	u32 num_rmid = mbm_cntr_assign_enabled ? mpam_pmg_max + 1 : mpam_capped_num_rmid;
-+	u32 num_closid = 1;
-+
-+	if (resctrl_arch_alloc_capable()) {
-+		num_closid = resctrl_arch_get_num_closid(NULL);
-+		if (cdp_enabled)
-+			num_closid /= 2;
-+	}
-+
-+	l3->mon.num_rmid = num_rmid * num_closid;
-+}
-+
- int resctrl_arch_set_cdp_enabled(enum resctrl_res_level rid, bool enable)
- {
- 	u32 partid_i = RESCTRL_RESERVED_CLOSID, partid_d = RESCTRL_RESERVED_CLOSID;
-@@ -271,7 +292,7 @@ static bool mpam_resctrl_hide_cdp(enum resctrl_res_level rid)
+  * Enable or disable the MBA software controller
+  * which helps user specify bandwidth in MBps.
   */
- u32 resctrl_arch_get_num_closid(struct rdt_resource *ignored)
+ static int set_mba_sc(bool mba_sc)
  {
--	return mpam_partid_max + 1;
-+	return mbm_cntr_assign_enabled ? mpam_partid_max + 1 : mpam_capped_num_closid;
- }
++	struct rdt_resource *rmbm = resctrl_arch_get_resource(RDT_RESOURCE_L3);
+ 	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_MBA);
+-	u32 num_closid = resctrl_arch_get_num_closid(r);
+ 	struct rdt_ctrl_domain *d;
+ 	unsigned long fflags;
+-	int i;
++	int i, ret;
  
- u32 resctrl_arch_system_num_rmid_idx(void)
-@@ -290,6 +311,15 @@ void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid)
- 	*rmid = idx % (mpam_pmg_max + 1);
- }
+ 	if (!supports_mba_mbps() || mba_sc == is_mba_sc(r))
+ 		return -EINVAL;
  
-+/*
-+ * The CLOSIDs are capped by resctrl_arch_get_num_closid(), and every CLOSID
-+ * has the same RMIDs, so @closid does not matter.
-+ */
-+bool resctrl_arch_rmid_valid(u32 closid, u32 rmid)
-+{
-+	return mbm_cntr_assign_enabled || rmid < mpam_capped_num_rmid;
-+}
-+
- void resctrl_arch_sched_in(struct task_struct *tsk)
- {
- 	lockdep_assert_preemption_disabled();
-@@ -510,7 +540,10 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
- 			  CDP_NONE, closid, rmid, val);
- }
- 
--/* MBWU when not in ABMC mode (not supported), and CSU counters. */
-+/*
-+ * CSU counters, and MBWU counters through the per-group mapping while the
-+ * default assignment mode is used.
-+ */
- int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
- 			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
- 			   void *arch_priv, u64 *val, void *arch_mon_ctx)
-@@ -532,10 +565,10 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
- 	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
- 	mon_comp = l3_dom->mon_comp[eventid];
- 
--	if (eventid != QOS_L3_OCCUP_EVENT_ID)
--		return -EINVAL;
--
--	mon_type = mpam_feat_msmon_csu;
-+	if (eventid == QOS_L3_OCCUP_EVENT_ID)
-+		mon_type = mpam_feat_msmon_csu;
-+	else
-+		mon_type = mpam_feat_msmon_mbwu;
- 
- 	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
- 				 closid, rmid, val);
-@@ -598,6 +631,25 @@ static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_compone
- 	}
- }
- 
-+void resctrl_arch_reset_rmid(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
-+			     u32 closid, u32 rmid, enum resctrl_event_id eventid)
-+{
-+	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
-+	struct mpam_resctrl_dom *l3_dom;
-+	struct mpam_component *mon_comp;
-+
-+	if (!mpam_is_enabled())
-+		return;
-+
-+	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
-+		return;
-+
-+	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
-+	mon_comp = l3_dom->mon_comp[eventid];
-+
-+	__reset_mon(mon, mon_comp, USE_PRE_ALLOCATED, CDP_NONE, closid, rmid);
-+}
-+
- /* Reset an assigned counter */
- void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
- 			     u32 closid, u32 rmid, int cntr_id,
-@@ -1229,6 +1281,72 @@ static void mpam_resctrl_pick_counters(void)
- 	}
- }
- 
-+static void mpam_resctrl_map_mbwu_mons(bool default_mode)
-+{
-+	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[QOS_L3_MBM_TOTAL_EVENT_ID];
-+	u32 num_grp = mpam_capped_num_closid * mpam_capped_num_rmid;
-+	u32 num_idx = resctrl_arch_system_num_rmid_idx();
-+
-+	if (!mon->mbwu_idx_to_mon || !mon->assigned_counters)
-+		return;
-+
-+	memset(mon->mbwu_idx_to_mon, -1, num_idx * sizeof(*mon->mbwu_idx_to_mon));
-+
-+	if (!default_mode)
-+		return;
-+
-+	for (u32 i = 0; i < num_grp; i++) {
-+		u32 closid = i / mpam_capped_num_rmid;
-+		u32 rmid = i % mpam_capped_num_rmid;
-+		int mbwu_idx = resctrl_arch_rmid_idx_encode(closid, rmid);
-+
-+		mon->mbwu_idx_to_mon[mbwu_idx] = mon->assigned_counters[i];
-+	}
-+}
-+
-+static void mpam_resctrl_cap_closid_rmid(u32 num_mon, u32 *num_closid,
-+					 u32 *num_rmid)
-+{
-+	*num_closid = min(*num_closid, num_mon);
-+	*num_rmid = clamp(num_mon / *num_closid, 1U, *num_rmid);
-+}
-+
-+int resctrl_arch_mbm_cntr_assign_set(struct rdt_resource *r, bool enable)
-+{
-+	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[QOS_L3_MBM_TOTAL_EVENT_ID];
-+	struct rdt_resource *l3 = &mpam_resctrl_controls[RDT_RESOURCE_L3].resctrl_res;
-+	u32 num_closid = mpam_partid_max + 1;
-+	u32 num_rmid = mpam_pmg_max + 1;
-+
-+	lockdep_assert_cpus_held();
-+
-+	if (r != l3 || !r->mon.mbm_cntr_assignable)
-+		return -EINVAL;
-+
-+	if (enable == mbm_cntr_assign_enabled)
-+		return 0;
-+
-+	if (!enable) {
-+		if (mon->class) {
-+			mpam_resctrl_cap_closid_rmid(mon->class->props.num_mbwu_mon,
-+						     &num_closid, &num_rmid);
-+
-+			if (mon->class->props.num_mbwu_mon < 2)
-+				pr_warn("MPAM: only %u bandwidth counter, so only the default group can be measured\n",
-+					mon->class->props.num_mbwu_mon);
++	if (mba_sc) {
++		/*
++		 * The controller measures every monitoring group, so every
++		 * group needs a counter. Switch before the number of CLOSIDs
++		 * is read below, as the switch caps it.
++		 */
++		mba_sc_switched_mode = resctrl_arch_mbm_cntr_assign_enabled(rmbm);
++		ret = resctrl_mbm_assign_mode_set(rmbm, false);
++		if (ret) {
++			mba_sc_switched_mode = false;
++			rdt_last_cmd_puts("mba_MBps: cannot switch the assignment mode\n");
++			return ret;
 +		}
-+
-+		mpam_capped_num_closid = num_closid;
-+		mpam_capped_num_rmid = num_rmid;
 +	}
 +
-+	mpam_resctrl_map_mbwu_mons(!enable);
-+	mbm_cntr_assign_enabled = enable;
-+	mpam_resctrl_set_num_rmid();
+ 	r->membw.mba_sc = mba_sc;
+ 
+ 	rdtgroup_default.mba_mbps_event = mba_mbps_default_event;
+ 
+-	list_for_each_entry_rcu(d, &r->ctrl_domains, hdr.list, lockdep_is_cpus_held()) {
+-		for (i = 0; i < num_closid; i++)
+-			d->mbps_val[i] = MBA_MAX_MBPS;
++	if (mba_sc) {
++		u32 num_closid = resctrl_arch_get_num_closid(r);
 +
-+	return 0;
-+}
++		list_for_each_entry_rcu(d, &r->ctrl_domains, hdr.list, lockdep_is_cpus_held()) {
++			for (i = 0; i < num_closid; i++)
++				d->mbps_val[i] = MBA_MAX_MBPS;
++		}
+ 	}
+ 
+ 	fflags = mba_sc ? RFTYPE_CTRL_BASE | RFTYPE_MON_BASE : 0;
+ 	resctrl_file_fflags_init("mba_MBps_event", fflags);
+ 
++	if (!mba_sc && mba_sc_switched_mode) {
++		mba_sc_switched_mode = false;
++		if (resctrl_mbm_assign_mode_set(rmbm, true))
++			pr_warn("Failed to restore the counter assignment mode\n");
++	}
 +
- static void __config_cntr(struct mpam_resctrl_mon *mon, u32 cntr_id,
- 			  enum resctrl_conf_type cdp_type, u32 closid, u32 rmid,
- 			  bool assign)
-@@ -1383,7 +1501,7 @@ static int mpam_resctrl_monitor_init_abmc(struct mpam_resctrl_mon *mon)
- 	l3->mon.mbm_cntr_assignable = true;
- 	l3->mon.mbm_assign_on_mkdir = true;
- 	l3->mon.mbm_cntr_configurable = false;
--	l3->mon.mbm_cntr_assign_fixed = true;
-+	l3->mon.mbm_cntr_assign_fixed = false;
+ 	return 0;
+ }
  
- 	mpam_resctrl_monitor_sync_abmc_vals(l3);
- 
-diff --git a/include/linux/arm_mpam.h b/include/linux/arm_mpam.h
-index 76c192302bc6..eb535bb8c104 100644
---- a/include/linux/arm_mpam.h
-+++ b/include/linux/arm_mpam.h
-@@ -63,11 +63,7 @@ u32 resctrl_arch_rmid_idx_encode(u32 closid, u32 rmid);
- void resctrl_arch_rmid_idx_decode(u32 idx, u32 *closid, u32 *rmid);
- u32 resctrl_arch_system_num_rmid_idx(void);
- 
--/* MPAM does not limit the RMIDs yet. */
--static inline bool resctrl_arch_rmid_valid(u32 closid, u32 rmid)
--{
--	return true;
--}
-+bool resctrl_arch_rmid_valid(u32 closid, u32 rmid);
- 
- struct rdt_resource;
- void *resctrl_arch_mon_ctx_alloc(struct rdt_resource *r, enum resctrl_event_id evtid);
 -- 
 2.34.1
 
