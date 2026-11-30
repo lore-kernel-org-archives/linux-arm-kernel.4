@@ -2,102 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E7E606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65399606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 08:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=blbwuf9g;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=azMTGA92
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ln8KlWJ4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJwUZCC8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=q52lyEcwZ5QbollFaTfON3RSizEKj9u+GeA7gWca1+w=; b=blbwuf9gfcfNIv
-	DOYBJGQSs/xsyon1kqWZ62saolrWS5MvfSGEftmlDARnwZpLeQy+9KSZJvndrCdcwD9/B3adA1YfA
-	isCmdetrsRJatDHUxG2XPGcnOP9PqtPWGpjOZaC37RJJ/56L8LK8QQaTb9CcblNoIWmtQTvFed/W6
-	goCw/ilc/HLOtcm8HsGhYPT/L4/W7E56ZJAcEB9lC3rg/6uZDzViTC3hAD4V2d9hs+5FyR42MV/fT
-	MJxIbaVxrX2xqpi71bXgV6Ea+SBzugZyfrCIm0aa9CREHTYISAavI3OMAMGKVRUeO1F4ygmvPuCZE
-	CoMKf8XjpPjJibfn5WNQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2pUglxqN0jOk49+B1nBueaQaK5yq9t+MXp5MHiEsHnI=; b=Ln8KlWJ4UM8NvLrbLjdAs8xpGf
+	kxmgtOvLIO1mt0I9KPWSTfrKk/+ztqVa62/gGYJaoMN7TvWJAbn6yEj1bvsfsPoge4NsuTyHr2FVy
+	d3zbleByqtVnBXihPSEBKRMA4DGoffHBcn1XRV0ma0IAXOQkdhaNDLg7CYdT5+OW/hjVVH9GERaEA
+	BCeU0naqY9s5BPrO5XVjKXgagCOd2Z4MWUFHFwwoVp8s9Dv2DHPN4qXKpZsqFfXJMXJ96PYiGwcw3
+	3hQ2BHYuArDQZ9b+6jDTN+0Plh0x3EoxspccjXkNdtfrSDiYc30UOggneP9VG7lWAWLactbTlkhTR
+	LYVKFCxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwuV-00000003n6x-3NmK;
-	Mon, 30 Nov 2026 08:38:55 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xXwv4-00000003nM8-3zoK;
+	Mon, 30 Nov 2026 08:39:31 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwuS-00000003n5f-0QCq
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 08:38:54 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so546507a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 00:38:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796027931; x=1796632731; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q52lyEcwZ5QbollFaTfON3RSizEKj9u+GeA7gWca1+w=;
-        b=azMTGA92iQ5YJovdqpTXCx9Qm2rdUOVqMkgE/S3YHFRJ79DtHfgPeFt4rLT0uNNq5f
-         v0FL5qrjEO2gvJ8HQihzssAwvpePNPPENyPQuXfzWnQqIjMqY4UL5Q2Rds1os3YBSKSk
-         ULe6ugIjTRM/3WYtWvbbn7zTQwoSIuT00rI5w=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027931; x=1796632731;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q52lyEcwZ5QbollFaTfON3RSizEKj9u+GeA7gWca1+w=;
-        b=B/QK9ZF+rp+U+gHJqO8pYzgJnL38R9dZlg4t3u8GaGOS/MPHijUV4tK7VMNNzxtBCA
-         JLbH+ww1lc1hj0HIc0zC1XYTtcwjZJh+RDSZJJKZqur2ysHySQlaTgIR3bC5PFdp4c26
-         RNgwl+gZhTStX3J2OrHS9X6b5b54TO16DYVQoPgJ8rseVBNnEm7d4p2cvRej1KloaEqE
-         sMZaq9+yA1s8KmI4ePPvAn3D9E/u50/0U1mGHoblLWE0J8dXWnS0VU27ByDe1HgnHkDv
-         LYHgP5dYSsEnoQEVqcwwqxE23HKsj78SCKEWhLGIRYSrDFtXLLMCMQ+rA7vz1DDcEw++
-         bs3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGm3tLgDh2l6PIDelRcvlCkeKFfsSMphpLtqzkHyENtatv5MA07NO5ERydk43m3cXgefbSyRyCQYUlmBX6N8YfT@lists.infradead.org
-X-Gm-Message-State: APuU4Z90j8jPFo1mT0TD3Hj4ruP0dwpg5rsskFekRBr7H1cYrwaOKjmI
-	WiSCcUyuOap4sd/L0oDqB7vkTANO5Mgparhgjwq6I/KIi3nxRgyP7RkO0XKLRnEmUw==
-X-Gm-Gg: AZFdTZcmWfc5POY/XckATbjaInxVy/yTR6Q0XmBuuKRGDeIXWm/TTIalpUP5sRBr5w9
-	PmyFKDJYJ+87jYkGiy3GLkwgK1LmwvmjpGodFCupV1obF3neRrxsJk57/p10ro8bcNquKlU/7TJ
-	HLSaowC9mR36d+z4y1CWwHcuy77erUNi1GotToXvxF+jlWICGIjeV1IRMMwoKNlJP7T+S5UIqqO
-	LnImYotZPS+YIDiwPshTZpY2fEAghcdpWOiWXBAK36guybINxpr29PqikNsER17lZBu1nJt9Q9m
-	8BbZkIolUL4mXua1UhjY0a1VOSoj3FTpTxNQKaAmhZ17rdxqYh/nOsF1w6QhqxYZ38RtPgvp+c8
-	HpmqohEoWTRHxcDmcTAdb+oZjXb58ZOssWMdEcXv1vlBPJnqJes7r1ips7xzYVGSwQViMK0HEw+
-	O2iAGTJwaaclGoj7hFwXke6V3HHDLomKUlPEkhxfiGKGDcJk9HoGaGvFcxAyjzZ8YhBd09doQ96
-	3fs1+tvw04bHvRDDzybblSy3cFww7/q5TguHkFUV6ENdItc7chFqYGRydTP1Pd/smU7WQAxNhNQ
-	9QLGYUngBHNy1vj9f/A4af+3BrWwos57ysoUghc65UnoS22rL/QogLMtvck=
-X-Received: by 2002:a17:90b:3d92:b0:3ac:7842:bd50 with SMTP id 98e67ed59e1d1-3b41c8dd1a2mr32187751a91.15.1796027931344;
-        Mon, 30 Nov 2026 00:38:51 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:243f:5342:2e7:954e])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-cde6cea770asm17852585a12.3.2026.11.30.00.38.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 00:38:51 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Liu Ying <victor.liu@nxp.com>, 
- Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>, 
- Lucas Stach <l.stach@pengutronix.de>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Chen-Yu Tsai <wenst@chromium.org>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- linux-sunxi@lists.linux.dev, imx@lists.linux.dev, 
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261126071314.253890-1-wenst@chromium.org>
-References: <20261126071314.253890-1-wenst@chromium.org>
-Subject: Re: (subset) [PATCH RFT v4 0/5] drm: Add and use
- drm_fb_dma_get_gem_clipped_addr() helper
-Message-Id: <179602792598.2912928.2659530476666190290.b4-ty@chromium.org>
-Date: Mon, 30 Nov 2026 16:38:45 +0800
+	id 1xXwud-00000003nAl-45Ko;
+	Mon, 30 Nov 2026 08:39:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 6205E4326C;
+	Mon, 30 Nov 2026 08:39:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55AB01F00897;
+	Mon, 30 Nov 2026 08:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796027942;
+	bh=2pUglxqN0jOk49+B1nBueaQaK5yq9t+MXp5MHiEsHnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GJwUZCC8gkpCgaefCMmiabWGSGSBx3eCY9HVnJHorMZOTrKiJOIpM2P78Ip2ZYA2g
+	 aEkwwFYYA8LD/eFO6Iu2zOSBvxN/pDJ5dZTAiuWI4FkY0jcPgOo6Ky97rhJcBOSkOX
+	 xxMh68ylYN51qkHh2ucioqa9oD3bypHFeG9r3Q6Q1bmG8oPp+wY1SmEnTBhw+18WN+
+	 4eHpg7jpn4HszQ3aq0CV5OG8eX2MgbqCXoTNw5J3h11rCsJ/0aRIYEpZV/AmI3edTf
+	 eLg9Op2SKNekwndH5DX8IrRZirNckxv8MRRH3FeZeCFF+msqQrV6mmBxCLf95Gca51
+	 3Xj1cb8OEXOCw==
+Date: Mon, 30 Nov 2026 09:39:00 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: xianwei.zhao@amlogic.com
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH v4 2/4] pwm: meson: add the PWM count driver data
+Message-ID: <aw01OAIy4gGjXvDI@monoceros>
+References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
+ <20260827-s6-s7-pwm-v4-2-d28a2015177d@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_003852_460062_6A4CDB2F 
-X-CRM114-Status: UNSURE (   9.15  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ejs77byl64nwz5xc"
+Content-Disposition: inline
+In-Reply-To: <20260827-s6-s7-pwm-v4-2-d28a2015177d@amlogic.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,37 +73,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 26 Nov 2026 15:12:48 +0800, Chen-Yu Tsai wrote:
-> This is v4 of my drm_fb_dma_get_gem_clipped_addr() series.
-> 
-> Changes since v3:
-> - Expanded drm_fb_dma_get_gem_clipped_addr() kernel-doc to explain clipping
->   and added an inline comment highlighting the clipped source coordinates
->   (Thomas)
-> - Collected Reviewed-by tags on patches 1-3 and Tested-by on patch 3
->   (Thomas, Jernej)
-> - Link to v3: https://lore.kernel.org/all/20261124074041.115251-1-wenst@chromium.org/
-> 
-> [...]
 
-Applied to drm-misc-next in drm-misc, thanks!
+--ejs77byl64nwz5xc
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 2/4] pwm: meson: add the PWM count driver data
+MIME-Version: 1.0
 
-[1/5] drm: Split framebuffer pixel offset calculation from drm_fb_dma_get_gem_addr()
-      commit: cb35769bb8a68c360f4d4be4055410f44321066e
-[2/5] drm/fb-dma-helper: Add drm_fb_dma_get_gem_clipped_addr()
-      commit: bd97c3c02f8255ae8fa8383228da8804240bfa2e
-[3/5] drm/sun4i: layers: Fix VI buffer address for clipped offsets
-      commit: a3146757147e62a0385ec22d3b9006a46f9d888a
+Hello,
 
-Best regards,
--- 
-Chen-Yu Tsai <wenst@chromium.org>
+On Thu, Aug 27, 2026 at 08:40:11AM +0000, Xianwei Zhao via B4 Relay wrote:
+> From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+>=20
+> Add .npwm fill the  existing entries, use it in probe, and switch the loop
+> in meson_pwm_init_clocks_meson8b() and meson_pwm_init_channels_s4() to
+> chip->npwm. No functional change.
 
+I'd write:
+
+	To prepare adding support for XYZ which doesn't have 2 but 17
+	PWM outputs, make the various loops iterater using chip->npwm
+	instead of the constant MESON_NUM_PWMS.
+
+I would expect that MESON_NUM_PWMS can be dropped in this commit?
+
+Otherwise looks fine.
+
+--ejs77byl64nwz5xc
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNNiIACgkQj4D7WH0S
+/k4q2gf/U7dpqPXwHZ6GX6akAVt6+rlrhO7rq5sS+xno595KwSRhenrvb8kraZGW
+ihiw9A/mUGJAnV1WnxRyXmaG0+c3luGFcruRhm8D7mJTpwmKzLKcLWisGyc1copu
+H2eNhUNwL7icndp8Htojtd/xLz7eTtkk8Fk/aIeo0jofoxr0pUNJ+94Q21eConD4
+z8phZjuPAZcoNblj5wR5DgVlRqb2og8BfBghOCiu/s0vIy0b5TGf4ijbQ60a1KXd
+BRQgBxJyEavUagcBPgigzANs/cnla12sAvtKciDL9IxZo159/Cp6Ya1OSfg/yrYQ
+l5kG7/qbjOPZ+gae56C2WNAtld8plg==
+=o67Z
+-----END PGP SIGNATURE-----
+
+--ejs77byl64nwz5xc--
 
