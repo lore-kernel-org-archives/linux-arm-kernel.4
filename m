@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5001606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9FE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0k0eYeh5;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=xSGsCkIh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PFfaZs63;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=NEepFVUV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yFl6IArxMugKXVVdy8vBvCiI3GBuRmi+OMm6I2W+dhE=; b=0k0eYeh5qrWlA/
-	Mc34UECQmFMmiuDkJO5KzVN3izEEbnJhiA3d/C53+g+OkJQGZk5he/QfyqnMsljJPsQbLJG+Xo4V4
-	//N8c/jPMo/u6pjlvPWit7/IfUHZ/e3TKargj+VcYfaZg4J9p5zUw9LpneirzHUS9XOYgq8FuWztE
-	MtAzyiw8VgHFOYV/pfhKHrlCJF3XKcmJJoCALjcH2XIkNAJst2Vdgv/sdIgU1qHZjg9pwfDi3mZTm
-	LzwejlXMaRFIk9huML3KNO2o72rfmR01pZY5lueAby3JAezpDmlu2aj7aRbJvKihoLUjcQ0C2lLis
-	EDc3gdH4l2foyF6Nm/nQ==;
+	List-Owner; bh=H1To/lK32nSJQIv7MtDIhzGQIxn3cpBlDKH1xuIG2B4=; b=PFfaZs63g9zSnC
+	VEEyv5R0QYoqJ+sxkjnyHeSpGN85E5gsgW58tkiK+tG2MBbvMkjRlaUHuF+R0H3KzQHVhrPCCP3DK
+	xN58LHj8ZC0Oi4HD6Z+3ZDHeUuncVtJ6K0Vcx/zOBZ59R2EKvEvUSZIu6uLZrazTUpKb2DaO4cbtE
+	9HQUJfcm/sT7/KjghvM4CNmNtZ38kbrKehtxS0Iywv1pF+kiW3eweSikeDEKl/IWr7XDqlANMdTZL
+	kbHXUc5owva0o0FBbRyvOVR/b6TtCE/0YvvSD4qxqXJIcA5Ml7apUIINuqla2mHQObc1Mn8+EEWxX
+	/U+7ISyGrIX8058q+OOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqol-00000002tou-1TLz;
-	Mon, 30 Nov 2026 02:08:35 +0000
+	id 1xXqp5-00000002tyr-2fWp;
+	Mon, 30 Nov 2026 02:08:55 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqoa-00000002tmQ-2EQ8
+	id 1xXqoo-00000002tqO-2pbd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:08:28 +0000
+	Mon, 30 Nov 2026 02:08:40 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 0790645857;
-	Mon, 30 Nov 2026 13:08:14 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 1FDDA411A9;
+	Mon, 30 Nov 2026 13:08:31 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004494;
+	t=1796004511;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yFl6IArxMugKXVVdy8vBvCiI3GBuRmi+OMm6I2W+dhE=;
-	b=xSGsCkIhZmpcX/pvpmi7CdYfVmG2XVd/3uehkYKUwba7DLTjHaZLZFwLXXcy4UVamSrOPd
-	cLWSRZbWhAwCac3nb9qnP6oTuEjNkwFP6HpDU7uQUJ1DZCM3MYJA0ufDrf1TWyY5H7a437
-	8/8Iuxn6sMPkaixXuhMs4afSWGzAzwssJ35sl7C/2hEs66oR6dYPI3KbEGkfBdxBUgXZTc
-	cBOXQY8QESioZLGtPCrczEvBZ1VU0XtWF32k0sXwNbrL6QikYh0ICgUse30D0hWr1WOI4o
-	aKXv0ctKgQGP1VydCX13UY0zwszeCX9Eb9GQA334rFluGRUq+LHergqUfce4LQ==
-X-GPT-Reason: This is a legitimate personal/professional technical
-	communication. The email is a standard Linux kernel patch (RFC
-	PATCH) sent from the sender's own domain (alastair@d-silva.org)
-	to a personal mailbox (alastair@d-silva.org), showing perfect alignment
-	between the sender identity and the recipient mailbox. There are
-	no phishing indicators, no external URLs, and the content is highly
-	specific technical documentation regarding a "sun4i" display pipeline
-	which matches a professional development context.
+	bh=H1To/lK32nSJQIv7MtDIhzGQIxn3cpBlDKH1xuIG2B4=;
+	b=NEepFVUV9LMRufHvabHAOAffpUzkKrqYgIV8+jdhZOA7cCSCDfGLuj3vPw2G2vhaS1WLlI
+	P4InS5KQhctT4pB0fhjU+hpmpJTmewpx2MtyBk+UVC0rq+sjfG6J2E3vEPtsvRi6ZNDcvt
+	pofxxreyvhZDISiKx4U/R+fMSdvbhC2hAdJKPSWx1ZFJMdePsAneF2JjaTM1T1IZ6ZlCI2
+	4v3EK+DKdOge4i2ySrDB0OVy1oQvXL2XWbTgGUYePoW1N1+XzZ/+8PbeUUQq+nQYDYyiGv
+	4qYtEqhFucqHAzL+GVFx/DOLXn3z9WttQFVxiIf23VQ6vyP5Y86XAJXUoTCDcQ==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+	correspondence. The sender (alastair@d-silva.org) perfectly matches
+	the intended recipient mailbox (alastair@d-silva.org), and the
+	content is a technical "RFC PATCH" regarding "soc: sunxi: sram" which
+	is consistent with software engineering or kernel development.
+	There are no phishing red flags, no urgency tactics, no suspicious
+	links, and the From/Return-Path domains align perfectly with the
+	mailbox's known identity.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -76,9 +76,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [RFC PATCH 02/13] dt-bindings: display: sun4i: Document A733 DE3.5 display pipeline
-Date: Mon, 30 Nov 2026 13:07:47 +1100
-Message-ID: <20261130020758.3593663-3-alastair@d-silva.org>
+Subject: [RFC PATCH 04/13] soc: sunxi: sram: Add A733 system-control RESCAL support
+Date: Mon, 30 Nov 2026 13:07:49 +1100
+Message-ID: <20261130020758.3593663-5-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
 References: <20261130020758.3593663-1-alastair@d-silva.org>
@@ -86,8 +86,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_180827_275562_C95D8761 
-X-CRM114-Status: GOOD (  10.42  )
+X-CRM114-CacheID: sfid-20261129_180838_866691_F735CBDB 
+X-CRM114-Status: GOOD (  14.44  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,161 +107,82 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Allwinner A733 DE3.5 display engine, planes, and mixer
-bindings. DE3.5 adds AHB and MBUS clocks, two reset lines, and a power
-domain.
+Register a syscon regmap for the Allwinner A733 system control block so
+consumers such as the HDMI TOP PHY can access the RESCAL calibration
+register.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../allwinner,sun4i-a10-display-engine.yaml   |  1 +
- .../allwinner,sun50i-h616-de33-planes.yaml    | 13 +++++-
- .../allwinner,sun8i-a83t-de2-mixer.yaml       | 46 ++++++++++++++++++-
- 3 files changed, 57 insertions(+), 3 deletions(-)
+ drivers/soc/sunxi/sunxi_sram.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-display-engine.yaml b/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-display-engine.yaml
-index e6088f379f70..e5102cc58728 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-display-engine.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun4i-a10-display-engine.yaml
-@@ -65,6 +65,7 @@ properties:
-       - allwinner,sun20i-d1-display-engine
-       - allwinner,sun50i-a64-display-engine
-       - allwinner,sun50i-h6-display-engine
-+      - allwinner,sun60i-a733-display-engine
+diff --git a/drivers/soc/sunxi/sunxi_sram.c b/drivers/soc/sunxi/sunxi_sram.c
+index 2ccaeacf8c70..9651ed5c5c6c 100644
+--- a/drivers/soc/sunxi/sunxi_sram.c
++++ b/drivers/soc/sunxi/sunxi_sram.c
+@@ -328,6 +328,7 @@ EXPORT_SYMBOL(sunxi_sram_release);
+ struct sunxi_sramc_variant {
+ 	int num_emac_clocks;
+ 	bool has_ldo_ctrl;
++	bool has_rescal_ctrl;
+ 	bool has_ths_offset;
+ };
  
-   allwinner,pipelines:
-     $ref: /schemas/types.yaml#/definitions/phandle-array
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun50i-h616-de33-planes.yaml b/Documentation/devicetree/bindings/display/allwinner,sun50i-h616-de33-planes.yaml
-index 0a07cb8a5f79..0a713096bd44 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun50i-h616-de33-planes.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun50i-h616-de33-planes.yaml
-@@ -18,6 +18,7 @@ properties:
-   compatible:
-     enum:
-       - allwinner,sun50i-h616-de33-planes
-+      - allwinner,sun60i-a733-de35-planes
+@@ -357,9 +358,15 @@ static const struct sunxi_sramc_variant sun55i_a523_sramc_variant = {
+ 	.num_emac_clocks = 2,
+ };
  
-   reg:
-     maxItems: 1
-@@ -31,7 +32,17 @@ properties:
- required:
-   - compatible
-   - reg
--  - allwinner,plane-mapping
++static const struct sunxi_sramc_variant sun60i_a733_sramc_variant = {
++	.num_emac_clocks = 2,
++	.has_rescal_ctrl = true,
++};
 +
-+if:
-+  properties:
-+    compatible:
-+      const: allwinner,sun50i-h616-de33-planes
-+then:
-+  required:
-+    - allwinner,plane-mapping
-+else:
-+  properties:
-+    allwinner,plane-mapping: false
+ #define SUNXI_SRAM_THS_OFFSET_REG	0x0
+ #define SUNXI_SRAM_EMAC_CLOCK_REG	0x30
+ #define SUNXI_SYS_LDO_CTRL_REG		0x150
++#define SUNXI_SYS_RESCAL_CTRL_REG	0x160
  
- additionalProperties: false
+ static bool sunxi_sram_regmap_accessible_reg(struct device *dev,
+ 					     unsigned int reg)
+@@ -373,6 +380,8 @@ static bool sunxi_sram_regmap_accessible_reg(struct device *dev,
+ 		return true;
+ 	if (reg == SUNXI_SYS_LDO_CTRL_REG && variant->has_ldo_ctrl)
+ 		return true;
++	if (reg == SUNXI_SYS_RESCAL_CTRL_REG && variant->has_rescal_ctrl)
++		return true;
  
-diff --git a/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-de2-mixer.yaml b/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-de2-mixer.yaml
-index 064e4ca7e419..aa7161e86db9 100644
---- a/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-de2-mixer.yaml
-+++ b/Documentation/devicetree/bindings/display/allwinner,sun8i-a83t-de2-mixer.yaml
-@@ -25,30 +25,43 @@ properties:
-       - allwinner,sun50i-a64-de2-mixer-1
-       - allwinner,sun50i-h6-de3-mixer-0
-       - allwinner,sun50i-h616-de33-mixer-0
-+      - allwinner,sun60i-a733-de35-mixer-0
+ 	return false;
+ }
+@@ -396,7 +405,7 @@ static const struct regmap_config sunxi_sram_regmap_config = {
+ 	.val_bits       = 32,
+ 	.reg_stride     = 4,
+ 	/* last defined register */
+-	.max_register   = SUNXI_SYS_LDO_CTRL_REG,
++	.max_register   = SUNXI_SYS_RESCAL_CTRL_REG,
+ 	/* other devices have no business accessing other registers */
+ 	.readable_reg	= sunxi_sram_regmap_accessible_reg,
+ 	.writeable_reg	= sunxi_sram_regmap_accessible_reg,
+@@ -424,7 +433,8 @@ static int __init sunxi_sram_probe(struct platform_device *pdev)
+ 	if (IS_ERR(base))
+ 		return PTR_ERR(base);
  
-   reg: true
- 
-   reg-names: true
- 
-   clocks:
-+    minItems: 2
-     items:
-       - description: The mixer interface clock
-       - description: The mixer module clock
-+      - description: The mixer AHB clock
-+      - description: The mixer MBUS clock
- 
-   clock-names:
-+    minItems: 2
-     items:
-       - const: bus
-       - const: mod
-+      - const: ahb
-+      - const: mbus
- 
-   iommus:
-     maxItems: 1
- 
--  resets:
-+  power-domains:
-     maxItems: 1
- 
-+  resets:
-+    minItems: 1
-+    items:
-+      - description: The mixer interface reset
-+      - description: The display engine subsystem reset
-+
-   allwinner,planes:
-     $ref: /schemas/types.yaml#/definitions/phandle
--    description: Phandle of Display Engine 3.3 planes node
-+    description: Phandle of Display Engine 3.3 or 3.5 planes node
- 
-   ports:
-     $ref: /schemas/graph.yaml#/properties/ports
-@@ -74,12 +87,14 @@ allOf:
-           contains:
-             enum:
-               - allwinner,sun50i-h616-de33-mixer-0
-+              - allwinner,sun60i-a733-de35-mixer-0
-     then:
-       properties:
-         reg:
-           description: |
-             Registers for display blending control (display) and global
-             control (top). Names are from Allwinner BSP kernel.
-+          minItems: 2
-           maxItems: 2
-         reg-names:
-           items:
-@@ -93,8 +108,35 @@ allOf:
-       properties:
-         reg:
-           maxItems: 1
-+        reg-names: false
-         allwinner,planes: false
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: allwinner,sun60i-a733-de35-mixer-0
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+        clock-names:
-+          minItems: 4
-+        resets:
-+          minItems: 2
-+      required:
-+        - power-domains
-+
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 2
-+        clock-names:
-+          maxItems: 2
-+        resets:
-+          maxItems: 1
-+        power-domains: false
-+
- required:
-   - compatible
-   - reg
+-	if (variant->num_emac_clocks || variant->has_ldo_ctrl) {
++	if (variant->num_emac_clocks || variant->has_ldo_ctrl ||
++	    variant->has_rescal_ctrl) {
+ 		regmap = devm_regmap_init_mmio(dev, base, &sunxi_sram_regmap_config);
+ 		if (IS_ERR(regmap))
+ 			return PTR_ERR(regmap);
+@@ -486,6 +496,10 @@ static const struct of_device_id sunxi_sram_dt_match[] = {
+ 		.compatible = "allwinner,sun55i-a523-system-control",
+ 		.data = &sun55i_a523_sramc_variant,
+ 	},
++	{
++		.compatible = "allwinner,sun60i-a733-system-control",
++		.data = &sun60i_a733_sramc_variant,
++	},
+ 	{ },
+ };
+ MODULE_DEVICE_TABLE(of, sunxi_sram_dt_match);
 -- 
 2.53.0
 
