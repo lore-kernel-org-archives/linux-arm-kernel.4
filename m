@@ -2,85 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E19F606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAF0606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Il42JIns;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=v0uJV3HH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wBvoTVOK;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xifclxMu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a68BKKMglH5TP8+wBNHRgJpynwPwheEsP6Bdfvk9QC8=; b=Il42JInsRAe0ji
-	nL7Q9G/o7ida3BN2pI3wYVA5aPkXP6Pjzx4DAXjim0pe7V3OGyukZnfZ0EwsSh5rg+QyEdjOwA/ll
-	auySfm9oHinVUVoSu0FJw1Bka4lpBBXq8pyavbWjFHc+PcRpGRCOIbVxrB/ze9tX+mAu1HZ4N1TBX
-	DAlMYJUYnB14mKF1UtcMmWkPydaniu0OH5VfB8vRWgAjVDpQmgu7RFuA9p3umra0mU4FL/9xC9y2X
-	yUOVbjnMOt2ROweMUTa3siSl7o22Vu1WjNne/OpdpWS+5yQK6A/uF1FGY4sWbvGIuUOLKCYmJr7oA
-	5LI7G2NQ+xE0hXXNUWFg==;
+	List-Owner; bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=; b=wBvoTVOKnWbx/A
+	SlNsVdSDXftCo9UCUh2DSWWwOi0hjZGzJhzLRGY0FYbkcWBnnMPo2CDDDffz3m8VrokpKnTFNK3Z4
+	rD0TZfOByFDQ/hDYGw5mftfAGnk3kTLRcp/tZFZbFuj4bUZIlxV8AbAuZMjig0U6yHkanIvSpkPvJ
+	msWbSnZllb62GtiHsidKCCSbbZw/mN/JnyKGv17Jm9+EsRc6GipJAfwpUSItJQKk09oJndrG562hS
+	+CSX6TTGI2S8e6MSNoNDlC5goXG+BixiP6pQMDt9qS2BTciT9L/TqHbYhhJ4DCamr2yHhEB1m6CUZ
+	DRrYdku2mhX1IL5iEF0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0w0-00000004ZCO-0xmk;
+	id 1xY0w0-00000004ZD2-3Iro;
 	Mon, 30 Nov 2026 12:56:44 +0000
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0vZ-00000004Ytz-0Pkt
+	id 1xY0vc-00000004Yw5-3SOI
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 12:56:19 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso829831f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:16 -0800 (PST)
+	Mon, 30 Nov 2026 12:56:25 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so75227005e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 04:56:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796043375; x=1796648175; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796043379; x=1796648179; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a68BKKMglH5TP8+wBNHRgJpynwPwheEsP6Bdfvk9QC8=;
-        b=v0uJV3HHKQK95BSC18EJiD8mF018DE3XvWjTMFfVZqTmfD/d0fdeUaKjgohf9tiar0
-         lHl58aH5GckH1BtfynVhSUGPCOtnEPIMzWSr/rNb1VnsgMmOKa83ZYcWXGZxUq2kALdx
-         VlRYtrwyicnQud06vGVwQVbDABuOdUBi6K3FqDu+hOwSR7hUcsIXNibzzTqLBGSQ6HUQ
-         dxOT1QmXbGuW+tyfPt8uZtViph/l44M1DgXYaeqKO+kyVaIeN6yyPTZ7+8YBtYZQ+x0h
-         iDBl/EDd4ARkWK6UxYYYPJhfS4w+dCekMR0Zft2FIU1bmaR+NVt5XGxmh52a4V+CxmYL
-         IaoA==
+        bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
+        b=xifclxMuy1Qgo/CQtmchHObrwETpIskAW2qu0ELxEcboYhHc74uRhCSPZU6Oe7t0lU
+         prEXruy6gNbW0qII2FeXyPHmfnoZvr7R3T7ZB+7uB6UjgMljjTYNu34yMPRzVLq4z6W+
+         iGzde5oFZjniRPSz6Cjc2ROhg3ZzVRobmxBadFIRVXcjAjvIkCSiaGLS79JwZgS60+I1
+         W1JJXWFRr9D+Qs+OXw69obY07kD7rpndKFZ3xoNmPAggIUaB0Xa06o2qR6P/cTXsVO1w
+         a6TdNEZvZPMK63OzurHqWRVpeJoQF660secKS559m1+DSBqhYVpCvLkYZfarBc0fROPq
+         /7ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043375; x=1796648175;
+        d=1e100.net; s=20260707; t=1796043379; x=1796648179;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a68BKKMglH5TP8+wBNHRgJpynwPwheEsP6Bdfvk9QC8=;
-        b=xS3vPM90pUVedzBZ7mFaTpozIelvVn6FOG5xKs1Ld2UJkqU+OWoKKmH72P535/Pa7s
-         Ig378awIl5iTTGKPxKyMEJ6ZrOv3N3CoC8202ApLufMYbdaWm0xOM1FiiBIWfxk09fAm
-         j0drlJKEaGw0a8DCuWYS4+hkbtyOkIl9jc1sRbfYNAbFYYlaUK1ynYRDn9XPQFwR/9W0
-         pmRM4Fob99WGX/1YPIwCKk1KPAWS2SOtqk2TqpzpEfBslRZLmsWZKS9w0MMRzFd56Vyk
-         OQAp7lwRpCbO4gwaRKASyw7b5e5DYIiO1K8iNT4oqnKOuJjn2FOK6UxjztPdQYRScnLv
-         1KGg==
-X-Forwarded-Encrypted: i=1; AL+hErHQijUgp97yb1H7YCDb9CmKYQ3urBb2Y2Kmwq5pOY9IbDIwk40jU3uInIg61xP/5f0R9AvU86I+2X8Jx08+ikX6@lists.infradead.org
-X-Gm-Message-State: APuU4Z9HLKG8kcvjkn4v2U+RT28eRGJPm8uieSnYujTwkksDjFylLyck
-	QnS+EVsa+GSIrJaywiJhyNUrix4vahauYTfF+HMCgz3koC6NSNPv9kOYpAII3c8oO80=
-X-Gm-Gg: AZFdTZfJhU7PArEAaB9ypXq9pWT9A45fEZSOTmtT8LVbw8QwwDTvpncAbztkwoZzhj3
-	Hqee73BrihNvH788BLkbUJWrrOTJLc+hbNSejU6962WPe3Wf+QYZVXD6NuI7V4nucI8y6FOoX6G
-	ulku3knL3VbLovftX8US0PlTwXgg1hbkJUnHuaF6IeqJMEK7V2LcRV0GkUih7gD0XU5n9e3S3I9
-	hvwJ3XtIuFSB0AgYlcH4mu0UD/YzlDQBWbw7CGzCetPCaY/GtoW8sGPdEYqIwLdCmgoIqNncbY4
-	HL5IKoz7wu4fUho01UOX53X8AujVhCeKuY2kn9dmKNckv1qyMuMMBTP5Ias4I7DpR9pEP7GEeZN
-	igyS/kGXKB3xsTY4EUM4+AC+QGxrrlR9zYuRQkOrvOHyTZzpyL09W794fH2HsQxwxvHKQfQlkAr
-	MKH4N3cLF4QDWidMXxaIIDJS77z0EOwb3wl/86JjRHqfsyI9mRGzPccaeAA/YAXaPcQXfTmhMfQ
-	Db8IwAY3WJ6J8lkbqxx2qgsU2B00BUow1YcZ2cSSC90Fkiw8Ze5a2B4oSFo6z5ed3KrwnWwx6MT
-	MVDcIDgwwDKI/j9+QDShnxZwUCL91Foy
-X-Received: by 2002:a05:600c:8b83:b0:4bb:60da:56af with SMTP id 5b1f17b1804b1-4bb8893053dmr603673155e9.25.1796043375096;
-        Mon, 30 Nov 2026 04:56:15 -0800 (PST)
+        bh=whbTqgs97oDae/l8VN3rZCe46dPMEQghZjYTdzWQA1Y=;
+        b=TqKSLMUSk4qXuuz2sw/h5paHHhfEh2c1rI62sJGEYy4dUbhNXKaYGpk9o5jiN46+g0
+         uN9wsKmAfNhPmExEwk3I4a731Dlyz25kWA53Vx2fiTvsDi2h3YJ5M6zo2plmOoqAzZJY
+         pHp+c2C7gLhj5A3RvoKVawZudqz8YgFTnP7m2busZoiDanU4WplHTXxdD2p5Svyl2G1L
+         GgeN+8d45MxmNVESi5TcjJSEwRx/ve+tgKfzqYN7Jp+MtULLNArbhwLkxVXgBvFEMT7N
+         cipKyDxXHBidyJb01pSHq927upWp2DOx+flhpaPXvhXwutrYoTZRr9s3ynNoEa5HHf6j
+         wwvw==
+X-Forwarded-Encrypted: i=1; AL+hErFnV7vGf5fFcq0nQe21v5azbqBqMXq/EeSlVRlUbAhfUzdfXLgpl5RiQUpoX5L+zEuFD/ETXxeOwEnhKe3X8s/y@lists.infradead.org
+X-Gm-Message-State: APuU4Z/7pFb1nIuLhhHTFvdpJAVyO8kQce8kWOtJBbGbKJVChOZbzEwH
+	F3TMduU0pXhw0pux6T+gL2crcQEj+IJC4QwBLeNI0lOhNLZhrUqEEkEQT90G+1p1G0Y=
+X-Gm-Gg: AZFdTZcFTeXSywDVkRlsk3I4XrJ1Z6CP/9vL1/gwGpPepz9/9W1Q5zFxB+zkj8DpPYt
+	qVh33/rpOh7iVJXDOCaj/rUZJih6hHusectdBQDSB+9NJwrJQ5WZoD1XrmfHtyCAsK/N9Gsm1FH
+	8amILVfxduPzPcifQc5/oTeGu4TT+eUN5gmVCXQ+a+eeucW1Fj5s/pAjSwdCJQsFNGbJkyDI7E0
+	bU717PGxvtmS187wQXQcXr7dybuerLtBjZeZUHUXYSidDtghHjBCsaqKsPcIpRL0eik0+xKSHys
+	Db/fFRiF5nHksza4MK5LKhHUH+AkYs4NGRWY+ol/mMHqfNJsF+h76ndsCOJfSjAQCMepIPbAhVh
+	gvnSnl1WnuSDp8plmkjHyIXnYKZ1DO0c7wjzsTDyTTaT6Ol4qXIguRCOgcfJveQeAW+5cU0bBir
+	45btWtQXjDBjObnFndbjyPprKT0yX/9kJi2s0PKhq3lsamJDvTYD//qvpe1N3uTyxoIWdR2JSW1
+	dz6VuI8TjnqnaXHHSl9QKoR8SD8hbRzA2xKv16ZVvIh1lv79JzKiEbKApad1bzmOVPCI3iOxQjJ
+	yndVAZ8lu5a54E7m+MJEVKKBamU3sX1r
+X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr656669725e9.3.1796043378957;
+        Mon, 30 Nov 2026 04:56:18 -0800 (PST)
 Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1458014745e9.14.2026.11.30.04.56.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:56:14 -0800 (PST)
+        Mon, 30 Nov 2026 04:56:18 -0800 (PST)
 From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 12:55:25 +0000
-Subject: [PATCH v5 13/19] perf cs-etm: Queue partial AUX records
+Date: Mon, 30 Nov 2026 12:55:28 +0000
+Subject: [PATCH v5 16/19] perf test: Allow infinite named_thread loops
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-13-f1bcc4d18c9b@linaro.org>
+Message-Id: <20261130-james-cs-unformatted-per-thread-fix-v5-16-f1bcc4d18c9b@linaro.org>
 References: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 In-Reply-To: <20261130-james-cs-unformatted-per-thread-fix-v5-0-f1bcc4d18c9b@linaro.org>
 To: Leo Yan <leo.yan@linux.dev>, Adrian Hunter <adrian.hunter@intel.com>
@@ -100,8 +100,8 @@ Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
  James Clark <james.clark@linaro.org>, John Garry <john.garry@linux.dev>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_045617_945151_F402D40B 
-X-CRM114-Status: GOOD (  21.64  )
+X-CRM114-CacheID: sfid-20261130_045621_184957_CBA0CA72 
+X-CRM114-Status: GOOD (  14.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,134 +121,64 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In snapshot mode AUX records may straddle the boundary of multiple trace
-buffers. Currently we only queue AUX records whose range is contained
-wholly within a single buffer.
+The following test will want this to run forever, so add support by
+treating 0 loops as infinite.
 
-Fix it by queuing any partial AUX range that overlaps any buffer.
+Convert i and named_threads_work to be unsigned to avoid undefined
+signed overflow behavior in infinite loop mode.
 
-Reviewed-by: Leo Yan <leo.yan@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
 Signed-off-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/util/cs-etm.c | 54 +++++++++++++++++++++++++++---------------------
- 1 file changed, 30 insertions(+), 24 deletions(-)
+ tools/perf/Documentation/perf-test.txt     | 2 +-
+ tools/perf/tests/workloads/named_threads.c | 7 ++++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
-index 1045960cb126..66a2dbc856ac 100644
---- a/tools/perf/util/cs-etm.c
-+++ b/tools/perf/util/cs-etm.c
-@@ -3257,7 +3257,8 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
- 	union perf_event *auxtrace_event_union;
- 	struct perf_record_auxtrace *auxtrace_event;
- 	union perf_event auxtrace_fragment;
--	__u64 aux_offset, aux_size;
-+	__u64 aux_start, aux_end, auxtrace_start, auxtrace_end;
-+	__u64 frag_start, frag_end, frag_size;
- 	enum cs_etm_format format;
+diff --git a/tools/perf/Documentation/perf-test.txt b/tools/perf/Documentation/perf-test.txt
+index ca58f8d6298f..b5ad77873807 100644
+--- a/tools/perf/Documentation/perf-test.txt
++++ b/tools/perf/Documentation/perf-test.txt
+@@ -108,7 +108,7 @@ OPTIONS
+ 		nrloops: brstack, context_switch_loop
  
- 	struct cs_etm_auxtrace *etm = container_of(session->auxtrace,
-@@ -3305,25 +3306,23 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
- 	}
+ 	'named_threads' accepts the number of threads and the number of loops to
+-	do in each thread.
++	do in each thread. Use 0 for an infinite loop.
  
- 	if (aux_event->flags & PERF_AUX_FLAG_OVERWRITE) {
--		/*
--		 * Clamp size in snapshot mode. The buffer size is clamped in
--		 * __auxtrace_mmap__read() for snapshots, so the aux record size doesn't reflect
--		 * the buffer size.
--		 */
--		aux_size = min(aux_event->aux_size, auxtrace_event->size);
--
- 		/*
- 		 * In this mode, the head also points to the end of the buffer so aux_offset
- 		 * needs to have the size subtracted so it points to the beginning as in normal mode
- 		 */
--		aux_offset = aux_event->aux_offset - aux_size;
-+		aux_start = aux_event->aux_offset - aux_event->aux_size;
-+		aux_end = aux_event->aux_offset;
- 	} else {
--		aux_size = aux_event->aux_size;
--		aux_offset = aux_event->aux_offset;
-+		aux_start = aux_event->aux_offset;
-+		aux_end = aux_event->aux_offset + aux_event->aux_size;
- 	}
+ 	The datasym, landlock, deterministic and callchain workloads don't accept
+ 	any.
+diff --git a/tools/perf/tests/workloads/named_threads.c b/tools/perf/tests/workloads/named_threads.c
+index d051d41a3cfe..6672c2f77684 100644
+--- a/tools/perf/tests/workloads/named_threads.c
++++ b/tools/perf/tests/workloads/named_threads.c
+@@ -11,7 +11,7 @@
+ #define MAX_THREADS 25
  
--	if (aux_offset >= auxtrace_event->offset &&
--	    aux_offset + aux_size <= auxtrace_event->offset + auxtrace_event->size) {
-+	auxtrace_start = auxtrace_event->offset;
-+	auxtrace_end = auxtrace_start + auxtrace_event->size;
-+	frag_start = max(aux_start, auxtrace_start);
-+	frag_end = min(aux_end, auxtrace_end);
-+
-+	if (frag_start < frag_end) {
- 		/* Old per-thread files have no CPU (before v6.4) */
- 		int queue_idx = sample->cpu == (u32)-1 ? 0 : sample->cpu;
- 		struct cs_etm_queue *etmq = cs_etm__get_queue(etm, queue_idx);
-@@ -3332,18 +3331,19 @@ static int cs_etm__queue_aux_fragment(struct perf_session *session, off_t file_o
- 			return -EINVAL;
+ static int iterations = 500;
+-int named_threads_work = 1234;
++unsigned int named_threads_work = 1234;
  
- 		/*
--		 * If this AUX event was inside this buffer somewhere, create a new auxtrace event
--		 * based on the sizes of the aux event, and queue that fragment.
-+		 * If this AUX event overlaps this buffer, create a new auxtrace event
-+		 * for the overlapping range and queue that fragment.
- 		 */
-+		frag_size = frag_end - frag_start;
- 		auxtrace_fragment.auxtrace = *auxtrace_event;
--		auxtrace_fragment.auxtrace.size = aux_size;
--		auxtrace_fragment.auxtrace.offset = aux_offset;
-+		auxtrace_fragment.auxtrace.size = frag_size;
-+		auxtrace_fragment.auxtrace.offset = frag_start;
- 		auxtrace_fragment.auxtrace.idx = etmq->queue_nr;
- 		auxtrace_fragment.auxtrace.cpu = etmq->queue_nr;
--		file_offset += aux_offset - auxtrace_event->offset + auxtrace_event->header.size;
-+		file_offset += frag_start - auxtrace_start + auxtrace_event->header.size;
+ typedef void *(*thread_fn_t)(void *);
  
- 		pr_debug3("CS ETM: Queue buffer size: %#"PRI_lx64" offset: %#"PRI_lx64
--			  " tid: %d cpu: %d\n", aux_size, aux_offset, sample->tid, sample->cpu);
-+			  " tid: %d cpu: %d\n", frag_size, frag_start, sample->tid, sample->cpu);
- 		err = auxtrace_queues__add_event(&etm->queues, session, &auxtrace_fragment,
- 						 file_offset, NULL);
- 		if (err)
-@@ -3383,6 +3383,7 @@ static int cs_etm__queue_aux_records_cb(struct perf_session *session, union perf
- 	struct auxtrace_index *auxtrace_index;
- 	struct evsel *evsel;
- 	size_t i;
-+	bool found = false;
+@@ -19,7 +19,8 @@ typedef void *(*thread_fn_t)(void *);
+ noinline void *named_threads_thread##n(void *arg __maybe_unused)	\
+ {									\
+ 	pthread_setname_np(pthread_self(), "thread" #n);		\
+-	for (int i = 0; i < iterations; i++)				\
++	for (unsigned int i = 0;					\
++	     i < (unsigned int) iterations || iterations == 0; i++)	\
+ 		named_threads_work += 3;				\
+ 									\
+ 	return NULL;							\
+@@ -65,7 +66,7 @@ static thread_fn_t thread_fns[MAX_THREADS] = {
  
- 	/* Don't care about any other events, we're only queuing buffers for AUX events */
- 	if (event->header.type != PERF_RECORD_AUX)
-@@ -3416,11 +3417,14 @@ static int cs_etm__queue_aux_records_cb(struct perf_session *session, union perf
- 			ret = cs_etm__queue_aux_fragment(session, ent->file_offset,
- 							 ent->sz, &event->aux, &sample);
- 			/*
--			 * Stop search on error or successful values. Continue search on
--			 * 1 ('not found')
-+			 * Stop search on error values. Continue search on
-+			 * 1 ('not found') or 0 ('queued')
- 			 */
--			if (ret != 1)
-+			if (ret < 0)
- 				goto out;
-+
-+			if (!ret)
-+				found = true;
- 		}
- 	}
- 
-@@ -3428,8 +3432,10 @@ static int cs_etm__queue_aux_records_cb(struct perf_session *session, union perf
- 	 * Couldn't find the buffer corresponding to this aux record, something went wrong. Warn but
- 	 * don't exit with an error because it will still be possible to decode other aux records.
- 	 */
--	pr_err("CS ETM: Couldn't find auxtrace buffer for aux_offset: %#"PRI_lx64
--	       " tid: %d cpu: %d\n", event->aux.aux_offset, sample.tid, sample.cpu);
-+	if (!found) {
-+		pr_err("CS ETM: Couldn't find auxtrace buffer for aux_offset: %#"PRI_lx64
-+		       " tid: %d cpu: %d\n", event->aux.aux_offset, sample.tid, sample.cpu);
-+	}
- 	ret = 0;
- out:
- 	perf_sample__exit(&sample);
+ /*
+  * Creates argv[0] threads that run a unique function named "thread[x]" which performs
+- * a multiplication in a loop for argv[1] loops.
++ * a multiplication in a loop for argv[1] loops (use 0 for infinite loop).
+  */
+ static int named_threads(int argc, const char **argv)
+ {
 
 -- 
 2.43.0
