@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29131606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3799A606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m6Npz5oU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xhkd5wof
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x529xg6S;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvbNt4Qi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WvyugfaDUnXvNYRJMSJQGpnuG8gjB/DQdBmhmj25EDw=; b=m6Npz5oUrozEHT
-	ozaGa7DQHynrMVusT14wYuJV3zxBuf6Qust3ZbUSQq389/ysKPNtKT558hOLP0XXCXso7xZamBSF6
-	mPfuk0AA4mKZsV85cWqU6MeRgKSTwd+zKxo+63BYQVIMSXWsPlTlHsfl6zn6Nf7lgiS5Xmysfd4iY
-	BIh5XeraeRSOJ7vrzcirgR9KvjpR9i4OU4f5OPlHvoa/RDgoIzOfHKk4MehHSUCvTCLu0r4ftzU7y
-	8UHcXsJtC8CCQekjOIELsyIjYTcHlzlSXiaHxF8H+uCKA9VPhswxKMg52zJCbGTYQWwrOpmEcf7Wi
-	OQ+eeAmdZIqOdgyDShbw==;
+	List-Owner; bh=RdVtfB8HstwnQoTXWx9Nw4bJXs4VTS4lHkEcmvEqw20=; b=x529xg6Sl+G8DZ
+	wvpwKOc3EWpz1uZ1fY3j63wuLVdbuHU+jP2cYbkGmOIlXNvF+hiaW1fDX1wFx3TFwgwLy7/lz38L8
+	yhyyBnz2wZTa5Xhn2H7zt57DEKyy/aAaQzrznbioLF3mJDqsDiKS9+S2aE9gebDXrY4nApmqun5HI
+	Isu6dz4nXRmafNJ/v2V1LnZNCZpEdK3iajjsYQIJz1V4UIlCw4N6Jb/oo5/mrt8w5yHVNLSf5T7Nk
+	VessYhM+bqN075Yr6/C1+9k0LwKfFQ1oMwDwQqISYYk0xS1EtNc2ZZTQtIn+UlWtVOxLaP6+HQFUO
+	C/wcNy7M3/NjcT7HnSYA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1CU-00000004eEa-3V7n;
-	Mon, 30 Nov 2026 13:13:46 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xY1CV-00000004eFF-0wuZ;
+	Mon, 30 Nov 2026 13:13:47 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1C8-00000004e2g-0nYQ
+	id 1xY1CP-00000004eBp-3oUN
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 13:13:24 +0000
+	Mon, 30 Nov 2026 13:13:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FAE662042;
-	Mon, 30 Nov 2026 13:13:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 112F71F00A1A;
-	Mon, 30 Nov 2026 13:13:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A788F42E46;
+	Mon, 30 Nov 2026 13:13:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B59D1F00930;
+	Mon, 30 Nov 2026 13:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044403;
-	bh=WvyugfaDUnXvNYRJMSJQGpnuG8gjB/DQdBmhmj25EDw=;
+	s=k20260515; t=1796044421;
+	bh=RdVtfB8HstwnQoTXWx9Nw4bJXs4VTS4lHkEcmvEqw20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xhkd5wofdzZw6G2C22R3b7IF3LV/fyyFhBdsDmdwjcOTUAhLwTeSLfwvza69oNUME
-	 rl+zHAJ13/1ncGphWv4KHdhu4kZvD/9ie3HSSyBTPdGTbUwWifrexQG4OufjWqjOoa
-	 w9ozJMxSFLPm4x8s2vVvtwxBt62ThM6MjUpz4wZxEJedSu+1TWlkjUXs3Fv8btdOa9
-	 /ZTLApW+zUq5XwouoeCJPTwgWOE2G6STHeOlZt3HIZe3lTfymLpFovaR/sHztuxNQv
-	 Kxhi/7z0lL1xhRzC3jUXelKg59aD7mPoej2/02gigDHLuxq3P3yzOsbLXlXYSQ/8Zf
-	 gNQF+4boQWJ6g==
+	b=UvbNt4Qi7UtUjd1S1c33+1jZTdP1B8WdETlJOIJTguESSzvPAYnhQxZPjslacLj2L
+	 g9rn8QfIAQvTaAY7ml2EJCkc/T4MMfiYlq3rlr7JO9XwX0uOAgLOFFA4r7KSnlQu2/
+	 6DPLlWJcNPVn2OPiRSGEhIIluW05ec/O10Uw3wP1BU25LTSnLmisQED9od5dowpKgy
+	 8NnHRiveWRt+Fikn9iIwfsPb3FpEBnBCFRrM8PV+4JO9T4iMTDbGjVXIc64Bbz32bG
+	 HFkfQ8jdQY35Ptks4JBIXiqva09m0JuDGpQUSpkE1/IKOePWJomZaKXh5nGgA7koKC
+	 iyDX6npYU0Cig==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -72,9 +72,9 @@ Cc: devicetree@vger.kernel.org,
 	arm-scmi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v7 04/14] clk: renesas: r8a78000: Add clk_hw to clk_map
-Date: Mon, 30 Nov 2026 14:12:35 +0100
-Message-ID: <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
+Subject: [PATCH v7 07/14] reset: Add reset_control_get_from_provider_exclusive()
+Date: Mon, 30 Nov 2026 14:12:38 +0100
+Message-ID: <3dee6e7c649eb299ca2dbe539820b2d43bcb9b27.1796043912.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
 References: <cover.1796043912.git.geert+renesas@glider.be>
@@ -101,210 +101,150 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Prepare for mapping to other than fixed-rate clocks by adding an array
-of clk_hw pointers, indexed by the clock map entry index, and populating
-it up-front.
+When stacking two reset controllers, the upper one should go through the
+proper channels: request exclusive reset controls and use them via the
+reset_control_*() APIs.  However, unlike the clock subsystem, which has
+of_clk_get_from_provider(), the reset subsystem does not offer a way to
+lookup and obtain a reset from a reset provider.
 
-Move r8a78000_cpg_priv.fixed_hws into get_hws(), as it is no longer
-needed afterwards, and drop NUM_FIXED_CLKS.
+Hence add a public helper reset_control_get_from_provider_exclusive()
+to lookup and obtain an exclusive reference to a reset controller, based
+on the recently introduced __reset_control_get_from_provider() helper.
+This will be used by the R-Car X5H Module Controller driver.
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 ---
 v7:
   - No changes,
 
 v6:
-  - Add Reviewed-by,
-  - Move local variables to loop scope where possible,
+  - Rebase,
 
 v5:
-  - Add Tested-by,
-  - Rebase,
-  - Use kzalloc_objs() and __free() instead of devm_k{calloc,free}() for
-    the temporary array of fixed clocks,
-  - Replace devm_kcalloc() by devm_kzalloc_objs(),
-  - Replace unified clk_map by keeping the original clk_id_map and
-    adding a separate array of clk_hw pointers,
-  - Let clk_id_map_find() return an index,
-  - Replace fill_clk_map() by get_hws(),
+  - Add Tested-by, Reviewed-by,
+  - Move of_node_get() after for-loop that may fail to fix device node
+    reference leak on failure,
 
 v4:
-  - No changes,
+  - Check for overflow when converting (u64) fwnode args to (uint32_t)
+    OF args,
+  - Document that reset_control_get_from_provider_exclusive() must not
+    be given a reference to a GPIO provider,
+
+  - Let the dummy return ERR_PTR(-ENOTSUPP) instead of NULL,
 
 v3:
-  - New.
----
- drivers/clk/renesas/r8a78000-cpg.c | 79 ++++++++++++++++++++----------
- 1 file changed, 52 insertions(+), 27 deletions(-)
+  - Replace reset_controller_get_provider() by
+    reset_control_get_from_provider_exclusive(),
+  - Add kerneldoc,
 
-diff --git a/drivers/clk/renesas/r8a78000-cpg.c b/drivers/clk/renesas/r8a78000-cpg.c
-index 236c638834703f95..b68fd7cd89c994df 100644
---- a/drivers/clk/renesas/r8a78000-cpg.c
-+++ b/drivers/clk/renesas/r8a78000-cpg.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2026 Glider bv
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/dev_printk.h>
-@@ -35,10 +36,9 @@ enum fixed_clk {
- 	FIXED_CLK_66M,
- 	FIXED_CLK_133M,
- 	FIXED_CLK_266M,
--	NUM_FIXED_CLKS
- };
- 
--static const unsigned long fixed_clk_rates[NUM_FIXED_CLKS] = {
-+static const unsigned long fixed_clk_rates[] = {
- 	[FIXED_CLK_66M] = 66666000,
- 	[FIXED_CLK_133M] = 133330000,
- 	[FIXED_CLK_266M] = 266660000,
-@@ -51,31 +51,30 @@ static const unsigned long fixed_clk_rates[NUM_FIXED_CLKS] = {
-  *
-  * @dev: CPG device
-  * @map: Mapping from DT clock IDs to fixed-rate clock IDs
-- * @fixed_hws: Fixed rate clocks
-+ * @hws: Clocks, indexed by @map entry index
-  */
- struct r8a78000_cpg_priv {
- 	struct device *dev;
- 	const struct clk_id_map *map;
--	struct clk_hw *fixed_hws[NUM_FIXED_CLKS];
-+	struct clk_hw **hws;
- };
- 
--static const struct clk_id_map_entry *clk_id_map_find(const struct clk_id_map *map,
--						u32 dt_id)
-+static int clk_id_map_find(const struct clk_id_map *map, u32 dt_id)
+v2:
+  - No changes.
+---
+ drivers/reset/core.c  | 40 +++++++++++++++++++++++++++++++++++-----
+ include/linux/reset.h |  8 ++++++++
+ 2 files changed, 43 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+index 7679480644e7ecda..649c1dab543805d6 100644
+--- a/drivers/reset/core.c
++++ b/drivers/reset/core.c
+@@ -1233,6 +1233,7 @@ __reset_control_get_from_provider(const struct fwnode_reference_args *args,
+ 				  bool gpio_fallback,
+ 				  enum reset_control_flags flags)
  {
- 	for (unsigned int i = 0; i < map->size; i++) {
- 		if (map->entries[i].dt_id == dt_id)
--			return &map->entries[i];
-+			return i;
- 	}
++	struct fwnode_handle *fwnode = consumer ?: args->fwnode;
+ 	struct reset_controller_dev *rcdev;
+ 	int rstc_id = -EINVAL;
  
--	return NULL;
-+	return -1;
+@@ -1245,18 +1246,29 @@ __reset_control_get_from_provider(const struct fwnode_reference_args *args,
+ 	if (WARN_ON(args->nargs != rcdev->fwnode_reset_n_cells))
+ 		return ERR_PTR(-EINVAL);
+ 
+-	if (rcdev->of_xlate && is_of_node(consumer)) {
+-		struct device_node *np = to_of_node(consumer);
++	if (rcdev->of_xlate && is_of_node(fwnode)) {
++		struct device_node *np = to_of_node(fwnode);
+ 		struct of_phandle_args of_args;
+ 		int ret;
+ 
+-		ret = of_parse_phandle_with_args(np,
++		if (consumer) {
++			ret = of_parse_phandle_with_args(np,
+ 					 gpio_fallback ? "reset-gpios" : "resets",
+ 					 gpio_fallback ? "#gpio-cells" : "#reset-cells",
+ 					 gpio_fallback ? 0 : index,
+ 					 &of_args);
+-		if (ret)
+-			return ERR_PTR(ret);
++			if (ret)
++				return ERR_PTR(ret);
++		} else {
++			for (unsigned int i = 0; i < args->nargs; i++) {
++				if (args->args[i] > U32_MAX)
++					return ERR_PTR(-EINVAL);
++
++				of_args.args[i] = args->args[i];
++			}
++			of_args.np = of_node_get(np);
++			of_args.args_count = args->nargs;
++		}
+ 
+ 		rstc_id = rcdev->of_xlate(rcdev, &of_args);
+ 		of_node_put(of_args.np);
+@@ -1348,6 +1360,24 @@ struct reset_control *__reset_control_get(struct device *dev, const char *id,
+ }
+ EXPORT_SYMBOL_GPL(__reset_control_get);
+ 
++/**
++ * reset_control_get_from_provider_exclusive - Lookup and obtain an exclusive
++ *					       reference to a reset controller.
++ * @args: Reference to the reset controller provider with all the args like
++ *	  reset number.  This must not be a reference to a GPIO provider.
++ *
++ * Returns a struct reset_control or IS_ERR() condition containing errno.
++ * If this function is called more than once for the same reset control it will
++ * return -EBUSY.
++ */
++struct reset_control *
++reset_control_get_from_provider_exclusive(const struct fwnode_reference_args *args)
++{
++	return __reset_control_get_from_provider(args, NULL, 0, false,
++						 RESET_CONTROL_EXCLUSIVE);
++}
++EXPORT_SYMBOL_GPL(reset_control_get_from_provider_exclusive);
++
+ int __reset_control_bulk_get(struct device *dev, int num_rstcs,
+ 			     struct reset_control_bulk_data *rstcs,
+ 			     enum reset_control_flags flags)
+diff --git a/include/linux/reset.h b/include/linux/reset.h
+index 9c391cf0c82298a0..384273ec0c7cbef7 100644
+--- a/include/linux/reset.h
++++ b/include/linux/reset.h
+@@ -90,6 +90,8 @@ struct reset_control *__fwnode_reset_control_get(struct fwnode_handle *fwnode,
+ 				     const char *id, int index, enum reset_control_flags flags);
+ struct reset_control *__reset_control_get(struct device *dev, const char *id,
+ 					  int index, enum reset_control_flags flags);
++struct reset_control *reset_control_get_from_provider_exclusive(
++				const struct fwnode_reference_args *args);
+ void reset_control_put(struct reset_control *rstc);
+ int __reset_control_bulk_get(struct device *dev, int num_rstcs,
+ 			     struct reset_control_bulk_data *rstcs,
+@@ -173,6 +175,12 @@ static inline struct reset_control *__reset_control_get(
+ 	return optional ? NULL : ERR_PTR(-ENOTSUPP);
  }
  
- static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec, void *data)
- {
- 	struct r8a78000_cpg_priv *priv = data;
--	const struct clk_id_map_entry *entry;
- 	struct device *dev = priv->dev;
- 	struct clk_hw *hw;
-+	int idx;
- 	u32 id;
- 
- 	if (spec->args_count != 1)
-@@ -83,13 +82,13 @@ static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec, void *data)
- 
- 	id = spec->args[0];
- 
--	entry = clk_id_map_find(priv->map, id);
--	if (!entry) {
-+	idx = clk_id_map_find(priv->map, id);
-+	if (idx < 0) {
- 		dev_err(dev, "Unknown clock %u\n", id);
- 		return ERR_PTR(-ENOENT);
- 	}
- 
--	hw = priv->fixed_hws[entry->fw_id];
-+	hw = priv->hws[idx];
- 
- 	dev_dbg(dev, "Mapping DT clock %u to %s at %lu Hz\n", id,
- 		clk_hw_get_name(hw), clk_hw_get_rate(hw));
-@@ -97,27 +96,54 @@ static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec, void *data)
- 	return hw;
- }
- 
--static int register_fixed_clks(struct r8a78000_cpg_priv *priv)
-+static struct clk_hw **register_fixed_clks(struct device *dev)
- {
--	struct device *dev = priv->dev;
--	unsigned long rate;
--	struct clk_hw *hw;
--	const char *name;
-+	unsigned int n = ARRAY_SIZE(fixed_clk_rates);
-+	struct clk_hw **hws __free(kfree) = kzalloc_objs(*hws, n);
-+
-+	if (!hws)
-+		return ERR_PTR(-ENOMEM);
-+
-+	for (unsigned int i = 0; i < n; i++) {
-+		unsigned long rate = fixed_clk_rates[i];
-+		struct clk_hw *hw;
-+		const char *name;
- 
--	for (unsigned int i = 0; i < ARRAY_SIZE(fixed_clk_rates); i++) {
--		rate = fixed_clk_rates[i];
- 		name = devm_kasprintf(dev, GFP_KERNEL, "cpg-%lu", rate);
- 		if (!name)
--			return -ENOMEM;
-+			return ERR_PTR(-ENOMEM);
- 
- 		hw = devm_clk_hw_register_fixed_rate(dev, name, NULL, 0, rate);
- 		if (IS_ERR(hw))
--			return PTR_ERR(hw);
-+			return ERR_CAST(hw);
-+
-+		hws[i] = hw;
-+	}
-+
-+	return_ptr(hws);
++static inline struct reset_control *reset_control_get_from_provider_exclusive(
++				const struct fwnode_reference_args *args)
++{
++	return ERR_PTR(-ENOTSUPP);
 +}
 +
-+static struct clk_hw **get_hws(struct r8a78000_cpg_priv *priv)
-+{
-+	const struct clk_id_map *map = priv->map;
-+	struct device *dev = priv->dev;
-+	struct clk_hw **hws;
-+
-+	struct clk_hw **fixed_hws __free(kfree) = register_fixed_clks(dev);
-+	if (IS_ERR(fixed_hws))
-+		return ERR_CAST(fixed_hws);
-+
-+	hws = devm_kzalloc_objs(dev, *hws, map->size);
-+	if (!hws)
-+		return ERR_PTR(-ENOMEM);
-+
-+	for (unsigned int i = 0; i < map->size; i++) {
-+		u16 fw_id = map->entries[i].fw_id;
- 
--		priv->fixed_hws[i] = hw;
-+		hws[i] = fixed_hws[fw_id];
- 	}
- 
--	return 0;
-+	return hws;
- }
- 
- static int r8a78000_cpg_probe(struct platform_device *pdev)
-@@ -125,7 +151,6 @@ static int r8a78000_cpg_probe(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	struct r8a78000_cpg_priv *priv;
- 	const struct clk_id_map *map;
--	int ret;
- 
- 	map = of_device_get_match_data(dev);
- 	if (!map)
-@@ -138,9 +163,9 @@ static int r8a78000_cpg_probe(struct platform_device *pdev)
- 	priv->dev = dev;
- 	priv->map = map;
- 
--	ret = register_fixed_clks(priv);
--	if (ret)
--		return ret;
-+	priv->hws = get_hws(priv);
-+	if (IS_ERR(priv->hws))
-+		return PTR_ERR(priv->hws);
- 
- 	return devm_of_clk_add_hw_provider(dev, r8a78000_clk_get, priv);
- }
+ static inline int
+ reset_control_bulk_reset(int num_rstcs, struct reset_control_bulk_data *rstcs)
+ {
 -- 
 2.43.0
 
