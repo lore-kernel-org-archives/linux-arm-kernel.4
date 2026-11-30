@@ -2,78 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7941606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:34:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A36B9606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 17:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ONvDgSDo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JhZHuSCV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yPzfYnYL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6RJb/8y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=O+Lz181Zp5wxzBHu6mQfPZ4aEHM4lwd8x8ab1ON17cQ=; b=ONvDgSDo+H4W2X
-	lK1jDMoCYMbdKkiPlvKpisCmXaWf+n72SSWa4NSJUv1vDwdMMZyScbWvuRZEM+QbIxOVcSCl3E0pc
-	CjL/7+p/tJy2HUCKJARd8yYrouLCHfPRO6l3P4q7pga4s/G8D5d/6XYVs2YUSKPtsdsUKlwX1bKTE
-	5bil3fskXDRCS74VzriOiLsdhREoiGYI/dUAwH3nnsx+hUWoBmXwSxsH8lPrnFV7YwkGNs0yPnyur
-	luQvscLTN1dIpduMG/QlkP7hv7HLzkxN1XhR9KsX3mSuxgV0d4UAwiQ4HdJxtRwL4DH0KtjPn3hjq
-	vH1kYq6B1plQS8TtsHHg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=; b=yPzfYnYLHm1QuGL/HPxqPKh4Q5
+	O+r8x3/AA2D41fsyZ7mVFxRGo1LBxGn2M5TJc8auyJoNUF8nJq7uHZLFDaVkIUVUUV6aSd1lUMcxT
+	ivMQgQtrQu12VMfRtpnuWuc8cYQVhrXIMZbqqZq/iqzGBlX6obdbzCvYnkZpiogKxqqFqs1W1utNe
+	VUrdirit1lX+4fPNwetTcqW8FdD/zVzlGDJPJ48sOLYITHrZRSi9fTIOPvgI5jEDXM9Douf5MRH2b
+	8ci2LXUr/5HpoZUzSP20krF1omJh1fX3evWW2AaoJfGRBRu2f61YE2Zr2QgQBl9HQCjsIVCSxPr8K
+	oq2XCPvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4TC-00000005I6e-2dlS;
-	Mon, 30 Nov 2026 16:43:14 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY5Gh-00000005TkC-2g3S;
+	Mon, 30 Nov 2026 17:34:23 +0000
+Received: from mail-oo1-xc44.google.com ([2607:f8b0:4864:20::c44])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4T4-00000005I48-2FNV
+	id 1xY5Gd-00000005Tgh-0RVy
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 16:43:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A5E1B620B4;
-	Mon, 30 Nov 2026 16:43:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC431F00898;
-	Mon, 30 Nov 2026 16:43:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056985;
-	bh=O+Lz181Zp5wxzBHu6mQfPZ4aEHM4lwd8x8ab1ON17cQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JhZHuSCVT1lwfC2ArdiQGryNKUd2hB3ZRP5NRn9lQWgrKearrM97SA9SraX3ZVgTu
-	 RsA0B8tYVqvPgoUuMBNrEzZQFjTInbn5nGkkogBSdAKtrqPatF37yOdbReKGr+bziD
-	 N6zsIgaK/7f/4kkITmDphTDTaDj48hzWuB522xKtOTRAxCb0G7B2/KGhIkIATOTSDH
-	 rZEYydCFagd+ZWiRDSP9d8QsCbw3lGChsKiWVgd63mdG1BqZjDRr79Bq4SzW5osACE
-	 HYrT0lA0nd5nMb1UONH09ENbtRjpnD4nFtQ1irxAC4QREqihyERHUPdEKd7X7oIs+e
-	 mFbYV+TGx+pEA==
-From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:42 +0000
-Subject: [PATCH v22 01/16] arm64/gcs: Ensure FGTs for EL1 GCS instructions
- are disabled
+	Mon, 30 Nov 2026 17:34:22 +0000
+Received: by mail-oo1-xc44.google.com with SMTP id 006d021491bc7-71b0d330acfso7801349eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 09:34:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796060058; x=1796664858; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
+        b=J6RJb/8y4e01xsrlKn78BXVzbqtY6/woFtw6NOhdLL/ekPObCoe6i+zM+y7rP+iu11
+         qcSaptn6dvXh+L6hfhCF//hgeArnGkpnGMjy3sgIfJEP3kBcxYPNQnhJOkgzOn6e+JSK
+         8TqPoiPxhuSbwCeb6VxmOPhwMAKs5U46xFIglqRvoodlM1Z8fTKzCzlQSuJYB8XpcpeQ
+         aj9c63Fo1CaiT5Nv0z3P9JNAS/fht03mBz8yyMlklfTsVUc7E2+WZfc50S5b1pTYs1bT
+         afAEYZ7uFewK9579Ca7/4eqHFmY2cH4gbs8WLlvi1B+4Cz+vapAXchLcUfgN0xGHbM0u
+         sHwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060058; x=1796664858;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
+        b=07OE/duLWl7GSWNDpA9OdtzWSWaOa55pnq4pbU3rxZbOUAAHsgNLnfoTqFuYJnFufP
+         iWdBvbY3r4pcZpvJBQZZmPwTt9/Ie2CjNpjAW8XyT+tOG9up7Z/BY1UbNkFbhU4e12Xt
+         LWteXJK1xmkNlfvLBGtUBvJjtfGG4kYO8/JfYLVyvro+z/w0sIzW17n8RoVk0iets4hb
+         0KycFh+KUOyCBHdW+OQXXWgPqSghJB7aP50qwsed0XxhIuGBZX6vY880tASLxPCPzV1y
+         DxM6jBkHQWtAiBgbpFe3UMA/Oah4EVgu512QiV12fOE1cBZY44IU5W3uu+qzi/DV+gr5
+         BJbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHEO76RguNe+VEmTdsc+p3YI8OIt0t1PO7XiN+putJ1/pqU8r5HwBZ1fU85eiqK/fSmfwqFUzOAoAlDI+Qb4YsR@lists.infradead.org
+X-Gm-Message-State: APuU4Z8txEDV08D7bX4mOnhhUSP+WKvLPgBMyafOI2MELyv8htl3YZtT
+	ws8mA00WzLl+wUbQC+PKpiWX5yENa5AdSpgTdsujJFpNO2cp5CW256Vu
+X-Gm-Gg: AZFdTZetYsuVw7zjsOE5EwXCnvQIqPakdJj37pJutCsFibzoYNL2ZD/iN7b/rnmcDZb
+	iH5NFCn0Fq0JDwZysqIvboIfqEHkX2HRlED5Iz7wUy0HMiSZx+bS+xyfbwjWRhmjqAabZGI4zcF
+	cbddMj8HleyUjsO1HV9yyBVg6QHh6Xbe0MyOewfiQ6mmqidEUqds/wpeMd9qWP7K/12DGqwWA+J
+	oaazE0fGdBV54wFdHjxIqVJkmIHukTqkwvGda50q8vJkjg2U4az/g0eTb3vvLLQqCpcAnhO0dPk
+	iN62roTYLqYoS6AU6VBvMkzUZE+KVH9XetWNDMbC2CitDA2j+GCLOZ7s0NgLsec2hXrQUV5GKZp
+	YQyOOOn4uqM1OjNaVRWdVBY+jJ3ymJr63oaObfb5egc6J4Nuz5h4wA0OYGKZ1iFsWz7HUuPqK2y
+	0hN9NlZiRrZzD1yAMNDV2EnfJGOSyQ/tE3TRkxm6rQ1CfXeUVjbAVPDP2pxS0UN8JS9M3whIFxG
+	pwOqIJZRSLEYtjzZocDA9pJymBY/b5sbo3rR4f4DB0x+3Z58sqpNONRZwIDcvN2HoxTIwNROELP
+	LlwaLQ04cgl56afQUgB9VeGS+dBH9EvlcYjoiSd6aHxUHm/GWceW8FLrzGGwch06Mb2zz/Q1cGn
+	arBnC5/r/6P+ao/MrtLk=
+X-Received: by 2002:a05:6820:7083:10b0:71b:7a73:de5d with SMTP id 006d021491bc7-71b7a73e5d1mr8953048eaf.17.1796060057886;
+        Mon, 30 Nov 2026 09:34:17 -0800 (PST)
+Received: from [10.10.18.223] (wsip-64-207-253-118.tu.ok.cox.net. [64.207.253.118])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm26121126a34.8.2026.11.30.09.34.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:34:17 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Subject: [PATCH 0/4] wifi: mt76: mt7663s: less work on an idle link
+Date: Mon, 30 Nov 2026 11:34:12 -0600
+Message-Id: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-1-80454edf47ea@kernel.org>
-References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
-In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>, 
- Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Shuah Khan <shuah@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Peter Maydell <peter.maydell@linaro.org>, 
- Leonardo Bras <leo.bras@arm.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
- Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, 
- linux-doc@vger.kernel.org, kvmarm@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Mark Brown <broonie@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1006; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ZD7V3+h3JH717VCxhup1bRYNNV1b52cEdPkdhqqVbUE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7cHrhQxVo05lCmZ8/7sdfsW9z1eP85cUc/iXbMj7
- y7/loDTHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhI0SGGP9x87ClhWzqOvry4
- 0NUkevqS3HTBv87iXwxtl1zds8w/yZCRocEmL9UxsVlORYf9a8cLpgt/QgNuhRnlzc6NjCkvWSL
- BBAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBtoO1DsVcSPzmQa0FYSlYF49
+ 8HeBd4NxipskNwNypeY1ALJhcbBtOQyMwpBchB9bEMIHepbT0ZbeKVa8NztUM6blBm3o2vRSCo
+ KrYwT++ipp1efMzQOduWPfP/VMD7PD4ocXDh6AAAA
+X-Change-ID: 20261117-rbrue-sheldon-upstreaming-mt76-sdio-idle-ce020d9d39aa
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060056; l=3185;
+ i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
+ bh=w6npckWZH/Sbhi9xll6eK9zEiyPAbiuyDPuj1udbaaI=;
+ b=87MZKPmR+WL8aqB+oXPIJiCcbvz9O3lOq8yEWRE4Ctki9JUQ8hDmpqY71ZXa9H5t/nd+93vF/
+ jRQUOADCf27AntA3VXJzY8tEvCjVrUWSS07QsvHloy6cauiAkQAldHR
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_093419_144426_1620A50F 
+X-CRM114-Status: GOOD (  16.35  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,43 +116,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The initial EL2 setup for GCS did not include disabling of EL1 usage of
-GCS instructions, also disable these traps.
+On an MT7663 SDIO module (mt7663s, an Amazon Fire TV Stick 3rd gen,
+MT8695) associated to a 2.4 GHz access point and otherwise idle, the
+SDIO host took about 6200 interrupts a second, and the CPU frequency
+changed about 90 times a second as the FIFO txrx worker kept waking.
+I found two causes, patches 2 and 3:
 
-Fixes: ff5181d8a2a8 ("arm64/gcs: Provide basic EL2 setup to allow GCS usage at EL0 and EL1")
-Reviewed-by: Leonardo Bras <leo.bras@arm.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Mark Brown <broonie@kernel.org>
+2. The other-BSS beacon drop that mt7615_mac_set_beacon_filter() turns
+   on at association is undone by the next configure_filter call, so
+   every beacon on the channel reached mac80211 (about 300 a second
+   here). With the bit kept, it is now set only while associated and
+   cleared while mac80211 asks for other BSSs' frames (monitor). This
+   one affects the PCIe parts as well.
+3. The SDIO status worker was woken on every queue pass, with or
+   without completed entries. mt7921s shares this code; I could only
+   test it on mt7663s.
+
+With both, the interrupt rate falls to about 3600 a second (and the
+status worker's wakeups from about 1100 to 200); association, ping and
+a 40 MB download behave as before.
+
+Patch 1 comes first because patch 2 makes the beacon drop stick: the
+count of AP/mesh/IBSS interfaces that should turn it off has stayed 0
+since 2021, so without patch 1 an AP brought up on the same phy would
+keep dropping other BSSs' beacons. Tested with a NetworkManager hotspot:
+MT_WF_RFCR bit 11 clear with the AP up, set again after reassociating as
+a station, and debugfs refuses runtime PM while the AP is up. I could
+not check the AP's beaconing from here (no 2.4 GHz receiver at hand,
+and the world regulatory domain doesn't allow a 5 GHz AP).
+
+Patch 4 came up while trying runtime PM: switching it off through
+debugfs left mac_work stopped. A related question, without a patch:
+with runtime PM on, mt76_connac_power_save_sched() cancels the pending
+mac_work on every activity while the chip is awake, and on this idle
+link mac_work then never ran (0 times in 20 s), so the survey, MIB
+counters, SCS and the tx status timeout stop. Is that intended, or
+should mac_work be cancelled only when the chip goes to sleep? mt7921
+and mt7925 have the same pattern as patch 4 in their pm_set debugfs
+handlers; I have no hardware to test them on, so I didn't edit them.
+
+These patches were written with the help of an LLM.
+
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- arch/arm64/include/asm/el2_setup.h | 5 +++++
- 1 file changed, 5 insertions(+)
+Ryan Brue (4):
+      wifi: mt76: mt7615: count beaconing interfaces again
+      wifi: mt76: mt7615: keep the other-BSS beacon drop in rxfilter
+      wifi: mt76: sdio: wake the status worker only for completed entries
+      wifi: mt76: mt7615: restart mac_work when runtime PM is disabled
 
-diff --git a/arch/arm64/include/asm/el2_setup.h b/arch/arm64/include/asm/el2_setup.h
-index 12a500181291..93ad6913ac80 100644
---- a/arch/arm64/include/asm/el2_setup.h
-+++ b/arch/arm64/include/asm/el2_setup.h
-@@ -393,6 +393,11 @@
- 	orr	x0, x0, #HFGRTR_EL2_nGCS_EL1_MASK
- 	orr	x0, x0, #HFGRTR_EL2_nGCS_EL0_MASK
- 
-+	/* Disable traps of GCS instructions at EL1 */
-+	orr	x2, x2, #HFGITR_EL2_nGCSEPP_MASK
-+	orr	x2, x2, #HFGITR_EL2_nGCSSTR_EL1_MASK
-+	orr	x2, x2, #HFGITR_EL2_nGCSPUSHM_EL1_MASK
-+
- .Lskip_gce_fgt_\@:
- 
- .Lset_fgt_\@:
+ .../net/wireless/mediatek/mt76/mt7615/debugfs.c    |  7 +++++
+ drivers/net/wireless/mediatek/mt76/mt7615/mac.c    | 32 +++++++++-------------
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c   | 28 ++++++++++++++++++-
+ drivers/net/wireless/mediatek/mt76/sdio_txrx.c     | 14 ++++++----
+ 4 files changed, 56 insertions(+), 25 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261117-rbrue-sheldon-upstreaming-mt76-sdio-idle-ce020d9d39aa
 
+Best regards,
 -- 
-2.47.3
+Ryan Brue <ryanbrue.dev@gmail.com>
 
 
