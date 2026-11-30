@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA0A606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEF1606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SPT4wn5w;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihuj4GJf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uKFTyM4Q;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYghqT6Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,53 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=eSPDGHYpFNwdmQ36Eq9PfVBtuUCaUFES9HKKrHdBePk=; b=SPT4wn5wBOWzWHHGhS5uaXnObG
-	3ETed6JV3pAAip0+sdeZn68CIVsWHidMttZkWmdn9QA9QAEbE3+bB0hf6t2ueuqHktfuyIAZKNe43
-	u4w15yYEJx25uTPUI1HsihRAHpQCROG17mBIrzE0QYQGtWS5FzhFcU4dFhLJP+8IBHevBmqbFEqEM
-	6YA/eQPsKmj/nBnrsS8xLFJxmtdhfZaDB+45Ev+TeqwtYW/mjTdh6QtFXwh/N6iOI5Q5pz35c/bl5
-	nKvbWSAwsTK1NXQJuT4FLVUZFjX+mqMuAtaB2qSeMzHfLO43bY9jJzmaHfOZasith7cMQkuJOWX4U
-	ZzlOShtA==;
+	bh=Ib2lTFi4LUSEevGjw/TS1u+yBADd1kSAdqk10rllzys=; b=uKFTyM4Q1rWl7MWMGQMrGLxSfh
+	Bo7bBPoL0u4vXuQndKmcUQ1+aUYo1ggfQxDevTFIsC6K3StA/4MIx3t7jtgsLgcUCG10aLEyjgWQt
+	p5x9XEzWGnpmeKb287QVTW9T52BSPGz1iy77IEjvo+csZ+i7Bqw7qTacWNloO+vGwI2PnY8daCkQt
+	hW0cw5cR3K1C8jHKftwKJ0Hyjxq/Z4DoNZBM3s6nzyOhjm1hBDtO/miiRzUBmnhdkyW5U5JQKHMNp
+	a627kUYzowsZYy5P/VUNZoxll5NO5iTmrqGeKxxd5fhxJg4whF52V3PHTlADPp9bE1OHcqiBJoLtl
+	PFDf2uMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrx-00000002vBU-3Vpi;
+	id 1xXqrx-00000002vBe-3sMa;
 	Mon, 30 Nov 2026 02:11:53 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrw-00000002vAF-2eyx
+	id 1xXqrw-00000002vAI-3LDM
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 30 Nov 2026 02:11:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1734E444EF;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8DF42444B7;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D1E1F0089B;
-	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9ED1F008A0;
+	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796004712;
-	bh=eSPDGHYpFNwdmQ36Eq9PfVBtuUCaUFES9HKKrHdBePk=;
+	bh=Ib2lTFi4LUSEevGjw/TS1u+yBADd1kSAdqk10rllzys=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ihuj4GJfywn0n9Jg3+48tdxBPDuh6twY4gTc2HaAT/1yfuXfBb+t3jezMaO0AiDEw
-	 KlwaoMQc6+BO0VLiouF+EgABmLODbU/c9CGRnfwKICfyOhtWIKT5o81Ygfj+B5MhIz
-	 qcOIfPYvmOn83hNyfH9PqQJFo7PKJNb6lN0RCHdwMKmti2q0GzUpyoONOkvAH6dqdd
-	 KJk1O7Dl/kFytXOudajsnaojCfgOKqqt646YM85N6HyM76GbhKt5d8/wrhhfiP/c+n
-	 FQJ+3oJGaDtGxqhGRhGJpAHBVO0h1628BcUknFYSmm5ua6/c4A5ErIvJ2cJ/l7Bnmy
-	 3c5yhiVrPyGCQ==
-Date: Mon, 30 Nov 2026 03:11:48 +0100
+	b=aYghqT6QFLG2VOHGbf0JSDt3OnF6jC5YvAaEdn7e/oibQt0pPSfVOHbWKel2+csqM
+	 IVjvoRoRwW6sYuMean6air9nZQEIi6/ieFWeSJVm9T3UdKzbnN+p+CUyR09S7Ilp2D
+	 G0QDcvgj8fV9AypPbwAJjX9Vaq8vQEi7s9t5q4DgOR3CD+1NQDpoeBdnfZnVywXJAX
+	 GrvfyzDpdja6DYF3vfqv5jtTZddGuGpGMHtgdzUOOgwmSuZDXT7YRfiRlrUoDe1YaD
+	 k15tV2F5zaKqOnC0dmMcSaWSbaTckQFdlTqj9V+x08kAs5KQPdrGBetzz2Lx0q3Z/D
+	 Sd3FQuFW0v/IQ==
+Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>, linux-clk@vger.kernel.org, 
-	Stephen Boyd <sboyd@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-samsung-soc@vger.kernel.org, 
-	Chanwoo Choi <cw00.choi@samsung.com>, Brian Masney <bmasney+clk@redhat.com>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Peter Griffin <peter.griffin@linaro.org>
-Subject: Re: [PATCH] clk: samsung: exynos-arm64: Propagate CMU resume clock
- errors
-Message-ID: <20261130-little-succinct-herring-73c2dc@quoll>
-References: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
+Cc: linux-clk@vger.kernel.org, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	linux-arm-kernel@lists.infradead.org, Stephen Boyd <sboyd@kernel.org>, 
+	Michal Simek <michal.simek@amd.com>, Brian Masney <bmasney+clk@redhat.com>
+Subject: Re: [PATCH] clk: zynq: Check CPU_2X gate registration before
+ enabling it
+Message-ID: <20261130-crafty-alpaca-of-storm-ae052e@quoll>
+References: <179598033627.2.16472253499057832801.pattern-ext-064.6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
+In-Reply-To: <179598033627.2.16472253499057832801.pattern-ext-064.6@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,27 +79,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> When runtime PM resumes a suspended Exynos5433 audio CMU, enabling
-> fout_aud_pll can return -ETIMEDOUT if the PLL fails to lock. The
-> resume callback ignores the error and can restore registers without
-> the required clock. It then reports success to runtime PM, allowing
-> a later suspend to release a clock reference that resume never acquired.
+> During early Zynq boot, of_clk_init() invokes zynq_clk_setup() for the
+> enabled xlnx,ps7-clkc node. If CPU_2X gate registration fails, for
+> example on allocation failure, clk_register_gate() returns an error
+> pointer. clk_prepare_enable() passes it to clk_prepare(), which
+> dereferences it before the driver's registration check can report the
+> failure.
 > 
-> Return the error from clk_prepare_enable() before enabling temporary
-> parent clocks or restoring registers. The clock framework rolls back
-> preparation if enable fails. On success, the callback keeps its clock
-> reference until suspend.
+> Check the CPU_2X registration result before enabling the gate. Keep
+> the early enable for a valid gate and let the existing registration
+> check report a failed gate before the clock provider is published.
 > 
-> Verification included static
-> review of the clock and PM paths, ARM64 builds of the Exynos clock
-> objects with and without CONFIG_PM_SLEEP, and the kernel patch style
-> check. Runtime and hardware reproduction were not performed.
+> Static control-flow review, an
+> ARM multi_v7_defconfig build of drivers/clk/zynq/, git diff --check,
+> and checkpatch.pl passed. Runtime and hardware reproduction were not
+> performed.
 > 
-> Fixes: 523d3de41f02 ("clk: samsung: exynos5433: Add support for runtime PM")
+> Fixes: 3dccfecdb867 ("clk: zynq: Force CPU_2X clock to be ungated")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/clk/samsung/clk-exynos-arm64.c | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
+>  drivers/clk/zynq/clkc.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
