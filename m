@@ -2,73 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB10606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3DD606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 14:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gSmsZVQs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyL6f7nB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SWq0URT3;
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=G3mdRImk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
-	Cc:Subject:To:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+IkUXVOTlOTK8P3WWCyrN5S8JwWLMnTFxn9BXBFXsto=; b=gSmsZVQs76v/SDFqfzgBRxudxj
-	LIBkIs+S+YQ6ny1STkupOqG7AjrRVvayj7Xw+ovXeDu7KYwYdy4dP73442Wfzn4qumsxTu8AkDL3M
-	Kf/Y0ogy4tkpebsBkUAeEgEXKE+R8Z12Gp6ExTTs14fIdJnZj+mwxUkzV5crbgREk74XELpCeAYlJ
-	hjKqiacQKL9S28SpG9BsN1iARG91L3JXE2wUMo5Gv59shInS1USoZy6LN/YFcj9qZNSToY1uzi7kp
-	DDo+USyn+nBP8CVLo/4miSoOb+JAcaUUUZ1acgCJwemM861DY9m0MWYmPU0wcHraEOiEpGHcHQqec
-	77sXit+g==;
+	bh=rk+EaGLEcPv2dcBxrMnprSgUn5q5bdDrbAU60IDLzVc=; b=SWq0URT3aJgDeN8pHEruu9H2Js
+	6503JCzdx2WjfOcQG6v9Qw5t8VVNXxl+lhADOYo1Gqx9VbA0Dv0MtBlS3wLZsWzOF4sJYQoAxEjKh
+	SGxKjwHvZ4Iwn9BC7wgSWyYd8XE1sh1z/C1v8nmdZBQPW1Gl12AohKBldP7hHvxQJD/tA7PvZjWyQ
+	eCYvPaVaenMhzLjEaEye0ABGvvndBazan6myXzWRB6n9swEBRbbPsI9fe/OiUel3IDHQazBv1r+7U
+	C6Oe1CRaJZ0pEn0BWxC10EYQNAurOI1knHpAy6WdFF8C5sZIkuMR8xaImDFMtsjkBFUqTBfpwAGKW
+	mzUQ1qIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2Vd-00000004v5G-0Xyc;
-	Mon, 30 Nov 2026 14:37:37 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY2Wk-00000004vNw-2Fy7;
+	Mon, 30 Nov 2026 14:38:46 +0000
+Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2VO-00000004uyj-1QzR
+	id 1xY2Wg-00000004vLy-0d53
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 14:37:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 6386361F97;
-	Mon, 30 Nov 2026 14:37:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A89D21F008A0;
-	Mon, 30 Nov 2026 14:37:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049441;
-	bh=+IkUXVOTlOTK8P3WWCyrN5S8JwWLMnTFxn9BXBFXsto=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=OyL6f7nB5Bmslvrr9Iwcd26/AL7kPv4r8mDlES6NMhmAbxpDdlUhE3GSPt+cSwMp6
-	 pt2oU6bUssEbGeqkwMLoOVOXGM6FafGcI6fcX5YXbURwmPAMRw9Y1Dag7g+O0a6dKW
-	 r30IYTUq8VnCSpUXE0LEg4BZUn9iLeEzWRt9zMDbXb8zr8bzxpCSFfk2RB5Q2ZFZz+
-	 dro97pc5O6XzWGpRPilwmwNpGzT0lPT/T8Qd1YsFbbRGadKI8gL65xyJD2GoyckGcZ
-	 Yqf8AKQERmUqxYB+DA3xHY7Y5wN2+KYXh/tmV488ClGcxfQIAzKD/ndIaBMeD5djhU
-	 bQ1W7XkIPqu9A==
+	Mon, 30 Nov 2026 14:38:44 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eULQaodNBz/2M3iPL7R6WAmbFrK5ZMNZ1OMkycyZ5ihhvlW7AaDxKWx9XIv34tm3pi3h3xbXiGRQUQ1ULcl/zVN0EHRLERqNJBMU/8asN7dt7HWGL1qCieKQIRtq9sKggaibKUh69xLRVBvVQ7GMlj9XEbkYOWPINstTv7e05EtTbVKwOyd5c0QU5Y+hrZXl9N2F+t9p+4kSlJ3C8dG5Q0Ua3YAVbDcleEpuIi7Rb1W54/MpdhsyRO1/rLnsb1Cm9NYMzDak6O3r155qqYugi8CW8qFndLG4mrqD52DZm/HJ0J4OfGfFeghtlP1u6IzLVlr+ISju1WpeYLxH3qwL4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rk+EaGLEcPv2dcBxrMnprSgUn5q5bdDrbAU60IDLzVc=;
+ b=sLcTsyoU4SV3RqiXOaFE3J2BpiB7A4vRMN4XgeRvFQrLRTkD1cShz/k9YNlzXpGgUkfmpfIwA1uCmzQ1mb+ZHc8dgxJvLlur8TGv5KKD+SwsUdJqtrkzXIE8FWOrJE194ELKHIl6dslWxrnQGMa9drrjBKR1O34e255ZI0dc5EuldyYY9XJTCN0wyLoHtibyk6asOSyMGPv1pcpViJXM9E189dleQfsvo8fhaybYQAEwcrJQ5bz0AQrKC6H9yJCctOnAKH6kAn6wrDzehy7j3wYgQtSgOwoMh7YVSow4QJzPCqHjKvDn1rH5dXxxVRXDQrljtcDMYI/tHaYcm1ARhw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=baylibre.com smtp.mailfrom=axis.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=axis.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rk+EaGLEcPv2dcBxrMnprSgUn5q5bdDrbAU60IDLzVc=;
+ b=G3mdRImk4P9OHCIKbLRs6Q6cl2k6K8lfxgSbQXj3l3OF9lVcMzx8maF/y6copEgtd+KaDb+bV5MKG51cd7dewnhxwDXBxU51qiRgiieFEtrLD/3S/kGyIpM1eiuDCiZYtqKiXQdT5uQBvU3DVcumoY/HHPmLRZBNu/uMhCB0RFc=
+Received: from AS4P251CA0013.EURP251.PROD.OUTLOOK.COM (2603:10a6:20b:5d2::18)
+ by AS8PR02MB9091.eurprd02.prod.outlook.com (2603:10a6:20b:5b7::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Mon, 30 Nov
+ 2026 14:38:34 +0000
+Received: from AM1PEPF000C1AD9.eurprd02.prod.outlook.com
+ (2603:10a6:20b:5d2:cafe::73) by AS4P251CA0013.outlook.office365.com
+ (2603:10a6:20b:5d2::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 14:38:33 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ AM1PEPF000C1AD9.mail.protection.outlook.com (10.167.242.104) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 14:38:33 +0000
+Received: from se-mail10w.axis.com (10.20.40.10) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
+ 2026 15:38:32 +0100
+Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 30 Nov 2026 15:38:32 +0100
+Received: from pc55637-2337.se.axis.com (pc55637-2337.se.axis.com [10.88.4.11])
+	by se-intmail01x.se.axis.com (Postfix) with ESMTP id B9A7312D9;
+	Mon, 30 Nov 2026 15:38:32 +0100 (CET)
+Received: by pc55637-2337.se.axis.com (Postfix, from userid 363)
+	id B4B286035BDE; Mon, 30 Nov 2026 15:38:32 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:38:32 +0100
+From: Jesper Nilsson <jesper.nilsson@axis.com>
+To: Lee Jones <lee@kernel.org>
+CC: Jesper Nilsson <jesper.nilsson@axis.com>, Lars Persson
+	<lars.persson@axis.com>, Krzysztof Kozlowski <krzk@kernel.org>, "Sylwester
+ Nawrocki" <s.nawrocki@samsung.com>, Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
+	<alim.akhtar@samsung.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
+	<bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, "SeonGu
+ Kang" <ksk4725@coasia.com>, Ravi Patel <ravi.patel@samsung.com>, Varada
+ Pavani <v.pavani@samsung.com>, Hakyeong Kim <hgkim05@coasia.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>,
+	<linux-arm-kernel@axis.com>, <linux-clk@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH 03/12] clk: samsung: artpec8: Terminate PLL rate table
+ with sentinel
+Message-ID: <aw2KaLEpGqxEpBzb@axis.com>
+References: <20261127180416.3277544-1-lee@kernel.org>
+ <20261127180416.3277544-4-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 15:37:17 +0100
-Message-Id: <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
-To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>
-Subject: Re: [RFT PATCH v2 04/14] gpio: rtd1625: create the IRQ domain from
- the gpio-regmap callback
-Cc: "William Breathitt Gray" <wbg@kernel.org>, "Linus Walleij"
- <linusw@kernel.org>, "Bartosz Golaszewski" <brgl@kernel.org>, "Petar
- Stepanovic" <pstepanovic@axiado.com>, "SriNavmani A"
- <srinavmani@axiado.com>, "Prasad Bolisetty" <pbolisetty@axiado.com>,
- "Tzu-Hao Wei" <twei@axiado.com>, "Karthikeyan Mitran" <kmitran@axiado.com>,
- "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>, "Lee Jones"
- <lee@kernel.org>, "Long Zhao" <longzhao@ambarella.com>, "Joseph Telaak"
- <joseph@telaak.dev>, <linux-gpio@vger.kernel.org>,
- <linux-arm-kernel@lists.infradead.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127145232.814492-1-mwalle@kernel.org>
- <20261127145232.814492-5-mwalle@kernel.org>
- <awnMYpXTtH7scMet@ashevche-desk.local>
-In-Reply-To: <awnMYpXTtH7scMet@ashevche-desk.local>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261127180416.3277544-4-lee@kernel.org>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM1PEPF000C1AD9:EE_|AS8PR02MB9091:EE_
+X-MS-Office365-Filtering-Correlation-Id: 99b93c5e-b871-466a-a6b3-08df4eef9c7b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|7416014|30052699003|23010399003|36860700016|82310400026|10067099003|11063799006|4143699003|261026121527099003|56012099006|261009223027099003|261028144727099003|261022105027099003|261026140227099003|22082099003|18002099003|13003099007;
+X-Microsoft-Antispam-Message-Info: 9sT604wTq9MlRfEHd4YTTUk7gIcONTv7v8AUjXu3LfwnqjTxjB1UEhoTO4sr5gx6hPkav8CEFnui+xGA8LdTysu/zaAhGHGrv00ndXOEZk/5+BCHzKyBcTY4d5sgLiMkTFn8tPnPvOP0cpzta43yuG4d6I2jZ1brjI8uma4wpGeh3sp07GXf8X8ncPYznWtkGXNZgy9syvHTwoPdl2Xdbl11R1HZiwHoVHHp/TgD7g0qqVRGebr65B7EDkLluNVocNKWkGfin57yJ7WPmKMInLQF0Ia8rvfedyTMTR3jytc9anTLtiXJ9h9ja/ByAz/RncNItsrsHZ1RuuyfanVEvz9nCqbkRW7v5YZ4Eyq4rWtDz8psRn3kQPPXEqkuI2zNmWZaF/khFDuHf9N6RAO7bMu1eiGXuRHXlsOBVQ0jA/wOhoCVMA5O4oNYIqzwWy9SZ8TI04yc/TiaBdgFHzeuRihtcTKfle5lQBb4RRt6IZ7WCsP6SJ/uLbzyVajPraEbPENnY21p6zUdXNf1ZoowEVF0Vkr2SLxrNR9Q9SlhsLsCwn68MNYctJAoCkAzvMe/4D2WKTz0n4Uw6VIjih3oq3pHQ8L0qAZpYSBJHpuYV0u/WE6DqD4qzNT6eG2p0U2BLi6rGGmR/fnd1G2yfisDwcYmwTq8sb5VFOSUKrH6XQXMTXhTPF9nLRRR87E3aKJ4WU80BAiM1kIigqSYHyWHEw==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(30052699003)(23010399003)(36860700016)(82310400026)(10067099003)(11063799006)(4143699003)(261026121527099003)(56012099006)(261009223027099003)(261028144727099003)(261022105027099003)(261026140227099003)(22082099003)(18002099003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: LD3uQqkWhlL6L0xcibIe9c+tUg3HOAaquqvQBQec/wabQyzvVOzZ4sRSzJfp5CUjmZq9ywg83oBVwbP9IzsnzhAVAKvbXVv5a3N26zUYGE9V1uE+QqcHmAMCwm2M+ev6Gh23HYMeKFKyW7rHI1hJ7+yOfJ0nobJTNd3yNQOXqEkQcAaYvabirdyNQhlAkmZdg7cXPtkko8rdu2K328wGmu3u/Q3IzxFgP5kbcUW6RW3ecokqpe85Dqsn2oFXDOjAk0phory85adsjimLJ5LuVf/i651nRPVE6Y7Mx2dF9idgRZ53NJOrtJz6YLGM3u//SmkVg/l71eqDTv36l0Mmz9j8m49KTVdQ8ggSyNRnOpJ9VMYYn3TrkIU6ilxLwsmJ7Ty8TuL7eBNvUJhmaHXKXCLYhdUREDHaqB7OlH+8ViLI2NsR9ULdyEu1VZmJ/dEK
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 14:38:33.8998
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99b93c5e-b871-466a-a6b3-08df4eef9c7b
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: AM1PEPF000C1AD9.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR02MB9091
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_063843_031255_C4C65B09 
+X-CRM114-Status: GOOD (  11.71  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,107 +135,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Fri, Nov 27, 2026 at 06:03:11PM +0000, Lee Jones wrote
+> [Some people who received this message don't often get email from lee@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> _samsung_clk_register_pll() sizes each PLL rate table by scanning until
+> it encounters an entry with .rate == 0, then copies the counted entries
+> into pll->rate_table.  However, artpec8_pll_audio_rates omits a
+> terminating zero sentinel, causing out-of-bounds reads into adjacent
+> read-only data and populating pll->rate_table with bogus entries.
+> 
+> Append a sentinel entry to artpec8_pll_audio_rates.
+> 
+> Fixes: bd5336e3f704 ("clk: samsung: artpec-8: Add initial clock support for ARTPEC-8 SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Hi,
+Acked-by: Jesper Nilsson <jesper.nilsson@axis.com>
 
->> +static struct irq_domain *rtd1625_gpio_create_irq_domain(struct gpio_re=
-gmap *gpio_reg)
->> +{
->> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
->> +	struct device *dev =3D regmap_get_device(data->regmap);
->> +	struct irq_domain_info d_info =3D {};
->> +
->> +	d_info.fwnode =3D dev_fwnode(dev);
->> +	d_info.size =3D data->info->num_gpios;
->> +	d_info.hwirq_max =3D data->info->num_gpios;
->> +	d_info.ops =3D &rtd1625_gpio_irq_domain_ops;
->> +	d_info.host_data =3D gpio_reg;
->> +
->> +	data->domain =3D irq_domain_instantiate(&d_info);
->> +	if (IS_ERR(data->domain))
->> +		return data->domain;
->
-> This is open coded irq_domain_create_linear(). The only difference is tha=
-t we
-> propagate the underneath error code instead of decoding NULL as ENOMEM or
-> EINVAL or something like that. If this is the case, add a comment explain=
-ing
-> why, otherwise somebody will change that in the future w/o much thinking.
-
-Yes! I'm going to use irq_domain_create_linear().
-
->
-> Note, it was open coded since there is no devm_*() helper for that.
->
->> +	for (unsigned int i =3D 0; i < RTD1625_MAX_IRQS; i++) {
->> +		if (data->irqs[i])
->> +			irq_set_chained_handler_and_data(data->irqs[i],
->> +							 rtd1625_gpio_irq_handle,
->> +							 data);
->> +	}
->> +
->> +	return data->domain;
->> +}
->
-> ...
->
->> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_reg=
-)
->> +{
->> +	struct rtd1625_gpio *data =3D gpio_regmap_get_drvdata(gpio_reg);
->> +
->> +	for (unsigned int i =3D 0; i < RTD1625_MAX_IRQS; i++) {
->
->> +		if (data->irqs[i])
->
-> Do you need this? It seems to me that irq_to_desc() returns NULL
-> and scoped_irqdesc_get_and_buslock() does nothing. Yes, I know
-> it's a tricky code.
-
-Maybe, but I couldn't find any code already relying on that. So do
-we really want to do that here?
-
-Alternatively, we could add num_irqs to struct rtd1625_gpio and just
-end the for loop at that boundary. But I'm not sure that's worth it.
-
-I don't care too much. I'm fine either way, but I haven't looked too
-closely if passing 0 as irq is fine.
-
--michael
-
->
->> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
->> +	}
->> +
->> +	for (irq_hw_number_t hwirq =3D 0; hwirq < data->info->num_gpios; hwirq=
-++)
->> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
->> +
->> +	irq_domain_remove(data->domain);
->> +}
-
-
---aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw2KHRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/g8FgF/QzLPRw1QNsHPvZAN/fnnf6ijRoGKKvrk
-D9KrNn+5B8qI/Q7JDDrNd/UsCsT54LiqAX0cOjVN3MHMpHInVcSDqaZcFMj5eU1j
-dEhXT0wdynTwNIqS5a6x9R8jdgtxvdgKcJ8=
-=qZL/
------END PGP SIGNATURE-----
-
---aa8b0377918ea9b8b1966762bfc063f1d2e4ac536766a5e13b0e48b69d7d--
+/^JN - Jesper Nilsson
+-- 
+               Jesper Nilsson -- jesper.nilsson@axis.com
 
