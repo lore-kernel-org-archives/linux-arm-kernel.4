@@ -2,73 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA73C606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C6E606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MKV0WbEz;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jreVhSLh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jD9NF4Gs;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=g/K9mWy4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0PCtIfV1JzyP/BM0lNFTo9sM6xqE4F3RGzzr8SkErMk=; b=MKV0WbEzbSRPMV
-	Ufj+NGB+cMd3qQJbHsWbjxsFjXwfTjNCkwWTAT9/SmPd2RmaaQuIN9tePWHNqvR5piWUKGqqxC97E
-	UtbbM4EcsjNCdYD89Iap1xhebxhVSUA4w8bp2I/y0JEwpTD2YWICFh90t/o9UbhclkLGZ719/KH2N
-	lpCKTC2Sqme8QKad9Z8l985T/Hfjg/IxlkdzoA5tl+zZPBZOiiDN1lfCNjxYnQZixDMC5PEsmjzK8
-	jsnUlrBmZY7S1n6ql9gDdQy3BFYvKWq3M+HYI5VWHPvchiKC1pNuBpx1dLoCiL9Eoigi8BXEaGd+U
-	Mbd3X9NlxLDd8rZEHgAA==;
+	List-Owner; bh=nF6jQ6UO4hKJ5Z4kDMHrHBSnZfGG9LleWQBVTLh072o=; b=jD9NF4Gs49RKnP
+	FUcC0F3Bzrur/kfJODKl/Un6desqY3BEdgvoO5rbw//82h03YeeSxj6yltcDcsMuN29EGkm5KD/tz
+	W6gbMARBb4rjNrHzTLkihVVUSoFtbYBX5resfj7A50flrD5hS+zrZ+feLIgRZF2Po8JVOiq+fWtzE
+	C8JyqVgz0ahKk3CxUkAhHv3XP+iOEKWUNOStfJq969r0XIEEaZ8KkczHtA6NFOiSNoly/HvTqYmkm
+	rZvLeNFULab+hg/x+D74Li9KbzmD7AQd9LAedYPUWcbJN4iVIsbhPo3FLqfMmPdtIp8iFnvlPJYRQ
+	jbp1NYgJNEMNNY9lmUww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6A8-00000005d6j-2w9G;
-	Mon, 30 Nov 2026 18:31:40 +0000
+	id 1xY6AV-00000005dLs-48VC;
+	Mon, 30 Nov 2026 18:32:04 +0000
 Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY697-00000005cOZ-38Sx;
-	Mon, 30 Nov 2026 18:30:38 +0000
+	id 1xY69N-00000005cXF-0ZDx
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 18:30:56 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063435;
-	bh=KadujsNWnn4c+zy5mSVVgS0tM/LiJzg9Y18AaWSsN/U=;
+	s=mail; t=1796063451;
+	bh=3Sf8q8WjJmO/7t6kUU4tGkQNP4+gqwl0AdUxLehtFbU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jreVhSLhFVqZSatrh6pLujkFfacWiYgNZW/7yLirAMvxJVJEUjtvkEA59rG+4fquI
-	 PPv25XNTFybOCmWVvisywdFfxw0UNocCTgFmyT04Yf5s08fbWvV3joiG/oxVvkNUby
-	 hGjgqRIdFAX9exW5UzmWz7eV/VtDtrveqcIpjwNHi++EsskoW91YMjOtCJ1w5+X08W
-	 3+pVMOrxo65nJBcGS8T2cYH5nR2Jnxk2Z6Wj5EBtEYGHULa76UG5zwZBd9GhdbSB8+
-	 O5V3IQF+USYY4PUUyIqdxCxWBrPcohe/i+Kv7rKbkfXidX+mFHUJSDXPkxU23ZcciD
-	 5GalLI0KdW3rA==
+	b=g/K9mWy482KTS2TEDv0hUJ7BxYJo6KbEtEjh6aKVGnnwbIdxYpp2ejvgSGWsFoBAG
+	 fh0CFEdTJo6YlSMc8//tvNh3p1aazQtFpFOHBWbXy/pGag/eG6gq5r2ZR2YbJTGsQz
+	 +yaylYvaymnIPDJ1MBJRt8oxIcL1bz4J/XNsOiKr3PimrBJNoIalFddRMOsrOLsFdl
+	 PvlQJ8/XEgbqQoKFOxnSIGYM+TvJqMpKokxkrQOypGZraOfkaswrp7vplEcL9xwITd
+	 3AdRRP5NYMY3iYUzRw4dNJii+0eD64sjssSQP0PYnukTmNNh5XdtTX+A8ut/rHEYL6
+	 vSBsmBkkBDMXQ==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id DDD4617E0A61;
-	Mon, 30 Nov 2026 19:30:33 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 8F26317E0048;
+	Mon, 30 Nov 2026 19:30:49 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: p.zabel@pengutronix.de,
-	mchehab@kernel.org,
-	heiko@sntech.de,
-	hverkuil@kernel.org,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	linux-kernel@vger.kernel.org,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	kernel@collabora.com
-Subject: Re: [PATCH v9 0/4] media: verisilicon: Create AV1 helper library
-Date: Mon, 30 Nov 2026 13:29:31 -0500
-Message-ID: <179606297704.348956.8235403491770813728.b4-ty@collabora.com>
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: sun8i-di: Don't sleep while waiting for coefficient access
+Date: Mon, 30 Nov 2026 13:29:39 -0500
+Message-ID: <179606297702.348956.2582925171852177076.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261125122825.236422-1-benjamin.gaignard@collabora.com>
-References: <20261125122825.236422-1-benjamin.gaignard@collabora.com>
+In-Reply-To: <20261104185930.885203-1-jernej.skrabec@gmail.com>
+References: <20261104185930.885203-1-jernej.skrabec@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_103037_957485_754E8350 
-X-CRM114-Status: UNSURE (   9.50  )
+X-CRM114-CacheID: sfid-20261130_103053_378823_6DB7C87A 
+X-CRM114-Status: UNSURE (   8.58  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -89,30 +90,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 25 Nov 2026 13:28:21 +0100, Benjamin Gaignard wrote:
-> Regroup all none hardware related AV1 functions into a helper library.
-> The goal is to avoid code duplication for future AV1 codecs.
+On Wed, 04 Nov 2026 19:59:30 +0100, Jernej Skrabec wrote:
+> deinterlace_irq() calls deinterlace_device_run() to start processing
+> the second field, so it runs in hard interrupt context. However,
+> deinterlace_device_run() waits for coefficient access with
+> readl_poll_timeout(), which may sleep.
 > 
-> Tested on rock 5b board Fluster score remains the same 204/241.
-> 
-> changes in v9:
-> - Split core changes and drivers changes
-> - Add V4L2_AV1_REF_FRAME_INVALID
-> - Rework checks in validate_av1_reference_index() to be sure that
->   all values of ref_frame_idx[] are in the correct range.
+> Use readl_poll_timeout_atomic() instead.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/4] media: v4l2-ctrls: validate AV1 reference frame index
-      commit: fe3cf051968eb8b1f7bcd21d01184dd1ddc538cb
-[2/4] media: verisilicon: Use V4L2_AV1_PRIMARY_REF_NONE and V4L2_AV1_REF_FRAME_INVALID
-      commit: d15afc1af346f69c84864980c2325f5bc5735a19
-[3/4] media: verisilicon: AV1: Fix luma size
-      commit: 7459c0b007fe21cdbaa0b293fa7f984b6c6e220b
-[4/4] media: verisilicon: Create AV1 helper library
-      commit: 615f958f949398b4d209ab0e6046b169d70fb87a
+[1/1] media: sun8i-di: Don't sleep while waiting for coefficient access
+      commit: f478c1d4f2d00e539a15ddc6e435d5e49411f014
 
 Best regards,
 -- 
