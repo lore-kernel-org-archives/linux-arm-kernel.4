@@ -2,57 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF97606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:04:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 470B5606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 10:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RHTuKe98
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s82TQ8An;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=u7cjnA2f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HPfEfLAm2aw/5+WB82TOcJ9DaVMY06lYZwWigAhenVg=; b=RHTuKe98sGvxsJGtv2/KkAOVrG
-	o6B2aKk14UdWSff25QvdmlO6hzqeb37OKMJFsa5fKTmSCjeHfsYB2afmMKUe2MG7ov5JjY5wtkD8d
-	40xOT9KVIcLUqyZBQ6fsgLEQd71gsuX6GxbjUCuoSrsPhWmSaJnU7HdGmj2tzkL6g6ux0w0n+E8LK
-	CQ6Rg6BuSOKHOzLLMEherSfsygaYubsiMYw7OFzNDm813tm4OU11DjQXLQMly0qBt/IYDANTrhhqJ
-	cHwIzyke8CsoK7Iw2fAH63WUmMgOgTXprO3m6l/MU1sMPeWoShFs1SKdD2f0Fee2jIZPvPX6O+fNA
-	VWVeFLhA==;
+	bh=oVvuKig6bTyVxUTqjGJK3Nt+ugJPlQ0Xx+7/GgjnQMQ=; b=s82TQ8An2gH+zERtTTFeqtCPKh
+	GgxIrHg+q5wcExw2cHWnqNipdiaM5mC+uOA5XJlzCoFQXBPzy+IxivBqUh+nvIMFcTdzbgy3PYIfo
+	QB9sUJ4Ni9u9ELtg8UHoyNL4/atPwGZvbRJc7Y4iWk5cmawVSMPG9vAU3W2tgQGnWvfq1rJh5xegg
+	QLWNHo9sW+w7/wMlBxHOnZS//D1Q2XOkFS/i79oq4oPClnMksSxHjM7RIg30FJObWOORFdHY3JjUY
+	3REkMTFTA5RPAj2s737f5hnQUR2POkxjyts8EnBMFbIdC91gaX73vNhCsoCpPrC4TN2ccXEaqzHjj
+	S2XbY9GQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyFG-000000042r4-47j6;
-	Mon, 30 Nov 2026 10:04:26 +0000
-Received: from mail.8bytes.org ([2a01:238:42d9:3f00:e505:6202:4f0c:f051])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXyFD-000000042oA-2KPD
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 10:04:25 +0000
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 6DDB42454FB;
-	Mon, 30 Nov 2026 11:04:20 +0100 (CET)
-Date: Mon, 30 Nov 2026 11:04:19 +0100
-From: Joerg Roedel <joro@8bytes.org>
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Sven Peter <sven@kernel.org>, Will Deacon <will@kernel.org>, 
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Robin Murphy <robin.murphy@arm.com>, 
-	iommu@lists.linux.dev, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] iommu/apple-dart: Properly check the error
-Message-ID: <aw1J154jrrktf0P_@8bytes.org>
-References: <20261127095119.1342988-1-a.s.protopopov@gmail.com>
+	id 1xXyHU-0000000434k-0ymI;
+	Mon, 30 Nov 2026 10:06:44 +0000
+Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXyHR-0000000434K-2m6w;
+	Mon, 30 Nov 2026 10:06:43 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gbfQdfOHK98raxzWsoUB2I1Xm6Rug5/njC/yRzOgfFu9fTNN0Gz5f5enMR9IwLzGT4G7mO4os5UbJ8TThoIHZy9XwMn9xcmh+NKSWu0KHyhkHF4V5iJ/P6PQnVC2fTUEr4+0cC3MOnMHLZqpfQn2FeISCLUc2BEP4HTsc6Fb1ukCZn2K0avIVNqF1CY9pC10htlWiiivORXDP/lQHO1ITTvEd6GMG1r+d1gPU+PDnfPfTnkh0k45mbnokc1mL6E+0FLzM6KlFt4Qi8OGiIVDTg9urWZXCuGKN4oMtP+wzaFLnhIAm3WQoEzUeYx+tVTVWALONEvaBFIZ1Jo9RObzqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oVvuKig6bTyVxUTqjGJK3Nt+ugJPlQ0Xx+7/GgjnQMQ=;
+ b=BaQ2cZazoYDmy9rU3opfVjRx+H91JyQWm66tbz0TUF/vERD0PCRoy5VeCwwd1AaUhzlZ2xJe0ID/l7SvOdS8a9OySloY48hBa5Fxkfv4XArJoQZTM1ZH8dF1ysUiKwbZmZ21isIcA3Fbs0FHKUZx/iZd5tsUrhhZnClFlPzCLLGxUdcS7z4AgR636I3STyXBXPcbSBGvVZTTDY9j1UGzR+WJHdGRHRnrd01dpOwI0uB4tXnWRB2/QQxtY2jCJ11ZCMpJsDYko1Equmwl3+yfHCI36azJYtuaLmEmCtegXUbvWjIbRTYbRqHpXxaXldIHUv5rc62MFzEwhN2YX4yQ2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oVvuKig6bTyVxUTqjGJK3Nt+ugJPlQ0Xx+7/GgjnQMQ=;
+ b=u7cjnA2fOkKdyAfsy4XZFrTXgmGEywQmV1M+/PnG3zEWBpP0pJShTBOAJP4AziANXrvQOjkHeJtu6XqLLpl1MMg4m9lloIUVNLbcMUCRrjt8AFbGwKLVEgWQjjp3C+HD6wDU6nu0fmfcSJaP07YR9xgDD7IAmqZLMzJUY83RGtajYkCoTNsfSx6OfYiBykKoMABofrzaaUFjMv/Wl99ZDIMGul8PmKSj5v85iTwT7iMMxok4bYXqolnDj+xoTDtbwt+/3pV4WutWLg87qBBsuLQf3z0tzWv9tXgHAoO4ywIZZIrEaGzj8XwqYCw80W+DM94m1Es3VQjel+tJvrcNYA==
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
+ by OSQPR03MB8794.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 30 Nov
+ 2026 10:06:34 +0000
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:06:34 +0000
+Message-ID: <941538a9-9e79-4275-8892-3d93c050663e@amlogic.com>
+Date: Mon, 30 Nov 2026 18:06:29 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/4] pwm: meson: add the PWM count driver data
+Content-Language: en-US
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org
+References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
+ <20260827-s6-s7-pwm-v4-2-d28a2015177d@amlogic.com>
+ <aw01OAIy4gGjXvDI@monoceros>
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+In-Reply-To: <aw01OAIy4gGjXvDI@monoceros>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI2PR02CA0019.apcprd02.prod.outlook.com
+ (2603:1096:4:195::13) To TYZPR03MB6896.apcprd03.prod.outlook.com
+ (2603:1096:400:289::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127095119.1342988-1-a.s.protopopov@gmail.com>
+X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|OSQPR03MB8794:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 9bec1779-0ca6-4c1e-b122-2e70090bc315
+request-id: b6fbb878-408b-4f62-e5c1-08df4ec99d17
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|5023799004|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: yUt/3VN4hej3LmCn83SR+7QnsjJmxStK06s4L8ucdtK822VcKd9aUITHYGhsvjb1pFzfZbwX9qlIQpkzexv63gb9NmouZAB6hq4BD/m/RsVpkK5jk8s0rhaQ20HQRjavu4lrM1kUTp8AV6we4g3KuPSUNhU0QpjhsuOAJS4PUa6Wch8177HUHmEAtHA+dC4X13OYnSsVMm2zES+mXTf4kH2X7RaaVTgL/MQNQgAgNbMDbVuFoztfzpJZhE/B+LLcA/9CS2zF/CvcUSQg9dqOTyOybLKUPD1LwEZJ0MUyOPGsMGdcoR+MVfxcmU9b98nKzM2oKv7XJJ3BmUltGIeuC3QkjWXEUGGT9dMn5KXqTpIJ0iuNCOMc14h55GQ3G48PtEl08vkneW+bcOvIP+xDAdmizg4STTR4CUxxWE9iq0VhvZgl1SRT9urrp6qNgv+ciuHK48jwrlzztM075LyLLF1PBn7anEkitkw7MhxpRftnKXDX0HpsWgJgd28KkwKW/qjSFwMcniARfQkK3pQ0EKBzrZQ0jhzoNNBDR7EMTyzLBBJo9J8X9tiAGyXl4nWlLyMMXxbwwf8ZNu5aEz7I6rKlZs+u7FqEGdiZcKMol/cqxzy5glu5VXmI5C/2dVbyEU1eMB78PJMBZT1Uq4dQhpkxaDS1tj/b8TZnEEl2i80=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(5023799004)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SWtpWFo2Y2RjcWcyYUs3MW9Hcml6dFhucEpxQzVXWVNzNktmMHJPUmhXMWd6?=
+ =?utf-8?B?UW9OSDM5N1RQdjMvSkNVRjhvMERWSzJlWlJqQktLNFJxdld5SlFiUWM3Ni9M?=
+ =?utf-8?B?ZG9SNE5TZEt4dS85UEN3QkhMdHM5NHQ4SEJyVzh3RHlYR2dqdEdyc1hEcWla?=
+ =?utf-8?B?RVlZTGFndUdLOWlzRXMxcU9Ub0lsbjRwVUJZM1J1SThRZmZELzd6UlBlN3VO?=
+ =?utf-8?B?c1NHWmo0RGtXMWtZM1AyV3JsQUNLOEViMS81UjEyRjJYWmk4UEdiZ0NZWXV3?=
+ =?utf-8?B?aW9XU1JSQXR0TXFUaXBiNWhaZWJaY2FxQ0UrUEJ5blRpRHoxVVNpOVVkd044?=
+ =?utf-8?B?aXg2bjZhM2x3SEpGUkkwT3Z1VjFvamt3TlMyMzlnK3pVdmVWOEVYZmFrM0Vn?=
+ =?utf-8?B?ZEpBTFB5ekcxTHZFMDlqODM0OHlRY1VHbDhvOU55NHlXclR1RXNSZ0VvVXhW?=
+ =?utf-8?B?azRBTEZNc1dRa05ONnhsN05TZGt4K2QwalBhb29jL3ZvN1pTSnMwRitWZFcw?=
+ =?utf-8?B?UC9heWtlVGVhSHNOdTcyK20wcjJuN01ud3NGUTV2QkI4b3BzdndKWnFzRWNk?=
+ =?utf-8?B?bUZGeVNnMkhJUkQ1NzdIMkZzU1Njc053MjdnRGJDZ2Jyakg3dEdqeTIvenVs?=
+ =?utf-8?B?dXBoRGZvN2FPOVpXdmZzb0ZDdTJnMEwwaSs1K0lNenh4L2NUOHhUckZnKzdi?=
+ =?utf-8?B?MUF3SFNkWkpjUVBMbCtRZ3lReWpUNUE0Qnd0S1ZYN1A2T3Mvaml0Rmk1WDNh?=
+ =?utf-8?B?anBsemk1NVFYdmJjcFF1U1drYXBMa2Iya3dXd09aNkRZQ2RocEZ5M0hDSkhY?=
+ =?utf-8?B?a1o0MjlaT0gvVk1leENBRzl4TnBjSm91TVhkT1J5UXplVmZ3RzI2c0d2WndZ?=
+ =?utf-8?B?N2hGdGJzLzlsNUJMMDh1c25Eazl6TDE3VkxDdGRQOUFQS0lqdEJhNFlaWGQx?=
+ =?utf-8?B?N0F5UVI3U2pubDJDMUw0YlVXTEQ4RmtBeGhHcW5wczgxUnhVd0hGSUI3Zlgv?=
+ =?utf-8?B?bytuVi9WcVZLeDNpdjgzS3VKRmtLVmFaQjBIQmxjSlR3MWc4WUpNV2IrVCs1?=
+ =?utf-8?B?M1M1SUJhbkw3MnR2NnJVajl0YThpU3l1YW4zc21iY2hWdlppREdCTUdNVEdj?=
+ =?utf-8?B?TVZ2MVNZVlV1a2F6OVV0S0xuVENMcEtzMHd6L0xOYVR4L3ppczd5MHFhdy9E?=
+ =?utf-8?B?NkQzREN3Ry9YNUV0R3QzVm9JWjgxNTlnRmVHa3NFRnB3b0MyR3ZhZS83UjhE?=
+ =?utf-8?B?eGtYNHRTK2pydVhBeElwVjFTMjNsbStMWWlMYWVVZVNiMDRjcHR5UVZKck9n?=
+ =?utf-8?B?dHYrTWZTOVFLSFhDNXFLZnR5ZDgvdzZmNlFBV3R4UTZNYnRoMDZ2ekpuMk12?=
+ =?utf-8?B?TDUyMC9UZ0hEaDcvSlhkSzA3ejU0c29rUVZISCtMYS9VR3RIaUZHcFFuYm1z?=
+ =?utf-8?B?ZTE4UitXWVVoZUVIZU1hSjhCY3BLbi9HZjB0NnlBQnNGc3pRUHB0M09zTHZ3?=
+ =?utf-8?B?S2wrREpFU0NkM2w5S2k3MmFsUVZuNkdnMnZKbDFIeHlud1RmaVpMWVM1cnlW?=
+ =?utf-8?B?YTNpMHQrdGhsSjJjdXZPWk9PY05jTWhiSDdiUFhScXZmSlJQeFc0Slc3RHFo?=
+ =?utf-8?B?NTdIVHJmaXkxTkk1WVRPK2V3ZXdmdzhwT3pJT1lFcHoyVmNCZjJ1TmZadFdw?=
+ =?utf-8?B?dkx4NFVuODBEbDJQelBhbEJMa2tCUDlySWdQckUvNlVyNDRjaEwwUEt2K3oy?=
+ =?utf-8?B?OThvR0lOTGV3VmFyR2sxczJSandZaUhYOTcxczVRb2k4VVRYR3BVbkY5aWV6?=
+ =?utf-8?B?aWRuVWFNT1lmTTJKYVd5VlV4N3NWSFhjMkpDN0c2MDdtVDdmcnRrN0hiK1kz?=
+ =?utf-8?B?ekFOZ3FucHZCcjh3ZkVXNDc0WjkvYThwelFNOUdIbEkyWWFJOERkZFgzNy9t?=
+ =?utf-8?B?SXhLb1c4eXp4dXRENjdCLzlKNnl3RjVaeGIrUTcwaUhpMUNMTElBOWpzV1ph?=
+ =?utf-8?B?YUMwZFNpajNJdWJ2THJBdE5qcWRGRC9IbVVpQmloMjFocWs4b0V6ZnUvTlky?=
+ =?utf-8?B?TjV2QTNZMWxoWVBjMlR2c2t6N05LUzc0ZklUS3lNUFBFVzhJaUR0ZzIvWTJw?=
+ =?utf-8?B?Mlg0eHYvS0NkQzBHWHFla2Jqc0I4NE0vY2FUUDhSemoxR1hLM1YrOVhjS2dI?=
+ =?utf-8?B?NWNjVW9RNE1JR0hMUVZUd1g2K3hBdkN0WmNudDF1TzgvM1ZmYml2aFRJQlJz?=
+ =?utf-8?B?Rlc0c0YxdjVuaXN3V2xHSU14dG9sL3BzYUszWkQxT0hzWjRsRmNjdVdBblJm?=
+ =?utf-8?B?aFFWT0RPd2k4bWdWbnkrRThTUVFhQzR2b0VadHBsTzNoYnEyTjNXdz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b6fbb878-408b-4f62-e5c1-08df4ec99d17
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:06:34.2534
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OqT+46greawaJOIInrnKE3Dl32ZZCRt9vLeOwneUdbqwIZ8Wl2l4rg0l6kxmJtEax3nIfQiDZbhMjAd29ce990bnYT8ycVZ6LB2QHyMFfz0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSQPR03MB8794
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_020423_897668_0138691B 
-X-CRM114-Status: GOOD (  19.07  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261130_020641_701131_86CAC4A7 
+X-CRM114-Status: GOOD (  11.02  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,55 +150,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 09:51:18AM +0000, Anton Protopopov wrote:
-> The apple_dart_device_group() function expects pci_device_group()
-> (or generic_device_group() for a non-PCI device) to return NULL on
-> failure. However, both of them return an error pointer instead of
-> NULL. The error pointer then is immediately dereferenced by the
-> iommu_group_get_iommudata() function.
-> 
-> Check for an error pointer instead of NULL and return the error.
-> 
-> Fixes: f0b636804c7c ("iommu/dart: Clear sid2group entry when a group is freed")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> ---
-> 
-> (Found accidentally, while working on BPF stuff.)
-> 
->  drivers/iommu/apple-dart.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
-> index d8302128b465..36ce5ac39b7b 100644
-> --- a/drivers/iommu/apple-dart.c
-> +++ b/drivers/iommu/apple-dart.c
-> @@ -981,8 +981,8 @@ static struct iommu_group *apple_dart_device_group(struct device *dev)
->  #endif
->  		group = generic_device_group(dev);
->  
-> -	res = ERR_PTR(-ENOMEM);
-> -	if (!group)
-> +	res = group;
-> +	if (IS_ERR(group))
->  		goto out;
+Hi Uwe,
+    Thanks for your review.
 
-Assigning `group` to `res` seems problematic, here is what AI found:
+On 2026/11/30 16:39, Uwe Kleine-König wrote:
+> 
+> Hello,
+> 
+> On Thu, Aug 27, 2026 at 08:40:11AM +0000, Xianwei Zhao via B4 Relay wrote:
+>> From: Xianwei Zhao<xianwei.zhao@amlogic.com>
+>>
+>> Add .npwm fill the  existing entries, use it in probe, and switch the loop
+>> in meson_pwm_init_clocks_meson8b() and meson_pwm_init_channels_s4() to
+>> chip->npwm. No functional change.
+> I'd write:
+> 
+> 	To prepare adding support for XYZ which doesn't have 2 but 17
+> 	PWM outputs, make the various loops iterater using chip->npwm
+> 	instead of the constant MESON_NUM_PWMS.
+> 
+> I would expect that MESON_NUM_PWMS can be dropped in this commit?
+> 
 
-	Return -ENOMEM when copying the DART group configuration fails —
-	/home/joro/src/iommu/linux/drivers/iommu/apple-dart.c:984-984 If kmemdup()
-	fails in apple_dart_device_group(), the error path drops the group reference
-	with iommu_group_put() but returns res, which now holds the group pointer.
-	iommu_init_device() treats that pointer as success and stores it in
-	dev->iommu_group, so the probe can use a freed group. Preserve ERR_PTR(-ENOMEM)
-	on the copy-failure path while still propagating errors from the group
-	lookup.
+I will follow your log when writing the commit message.
 
--Joerg
+> Otherwise looks fine.
 
