@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507BB606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D96BD606A31C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CfF+e07P;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDFIOSZa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oVtb75Dl;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mnftt4HV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JmEJXve1saF5+sn9yUrodIYKDn0qgMURSlfK58D2ud8=; b=CfF+e07PMUCOeD
-	Id3GMFJptb/zi6t2aEGUmb/oXKmPUvH/fkUOYTRSeJl82HL/VJImYm6y7R7t2sFjKGpdvGNBjW2z5
-	qkZsESHY3fyoZt4CqEUbtaWWOOKu8ILI2KxUxD5Cy2b1aMvXmUI6SoSVVX+RP565P/8Sczd6ru03S
-	2tNQAzz9WqXXY+C6myMN0iX4B0ZYU3QZj0jlpHwjXK8TRQdREU/GLTEA6qaCWzDXD1ThzM4R0nGc6
-	DPjaCamgZzRiZBvKnSMzhzZuBHEe34tke8fxw/oZEC8dCU3wF0hNNvXPCn+yAHJzf8vC+7adcau7q
-	furET3CRhFaVsEEd8ULQ==;
+	List-Owner; bh=d3+0+Uq2eTriRrvEvpbY7pNHoGi7zrlEpLOVvh8zYds=; b=oVtb75DlJGKx4Y
+	mluZTi4NE4ogqnL5f5kfLylyJZoot/woUbH34XEcX7v5EQ1HmUkYAWed5lBbGWd74OEh2yMSkXVHD
+	seQRYXwTqvXmYpLYptqenSejqDfSJ9DslbR1mIcWH9wjhTgfDhnuxv0GoEnXhNaPX3OW2/7H94e+L
+	Q4yIVcfnvNfQKBHTM9Iemq/5yenfSn5fSIbu0ut09NtJzfZYyKTB6UhlR/4HEhVLt2NfLBvPK6Mdo
+	MrVuq3Ec2AOobOFqQwmUdpG2LaQN8Pp1kFje9qY/A7V2xdW9+ShYYkc5UBP+iQ84PpYNrme2khx47
+	k4ZjYtw8xPJDnL/9uuyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3lG-000000057wR-2shZ;
-	Mon, 30 Nov 2026 15:57:50 +0000
+	id 1xY3lL-0000000588b-33L8;
+	Mon, 30 Nov 2026 15:57:55 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kU-000000056to-3Ces
+	id 1xY3ka-000000056sc-2kPy
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:57:09 +0000
+	Mon, 30 Nov 2026 15:57:16 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6A7581655;
-	Mon, 30 Nov 2026 07:56:59 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 60E39169C;
+	Mon, 30 Nov 2026 07:57:05 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B1C733F86F;
-	Mon, 30 Nov 2026 07:57:00 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8E5A33F86F;
+	Mon, 30 Nov 2026 07:57:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054222; bh=CzXSVHS6ze1lLe8aXH74zn2qpFuWe528KKbDB1bbONQ=;
+	t=1796054228; bh=8PkTu81iYHmDXg+cXWxKV8w6EMZBWjqPDKKWIeFGw98=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=tDFIOSZaJzbK7wtHBZw3Pez8CgNDXoyddnmYVmAJozHqh5Of9BezwVb+KsKQrY+yV
-	 0bLH+S4WTGc+kmz5H29gyzdZ7IPX5aQ1PG5BJ+iPocYoNK+q9FIRPWYMUjnoih6yFC
-	 Ctdz5gHCQBZygLWtT62efBMIz5J1VtiHq+gcQA/Q=
+	b=Mnftt4HVHZbtSfHwRlfR6pTn4PO4OwtPPOwWOihKOYqDTU4Xc8kx+0q0/FhwKGhRY
+	 wp3YRrc8ZQrnhG6Iq5u3TSFtGGVCZXY9DAug8I7XTw9J3CGKtnHrirNFdr7oqn/oiS
+	 pgTujOm1c/PJcPFPwBZ3iZ1glViHclNwoDqnwMKs=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 40/44] arm64: smp: Add NMI support for LPI-backed IPIs
-Date: Mon, 30 Nov 2026 15:55:02 +0000
-Message-Id: <20261130155506.118408-41-vladimir.murzin@arm.com>
+Subject: [PATCH v3 43/44] irqchip/gic-v5: Rename gicv5_hwirq_init() to gicv5_hwirq_set_priority()
+Date: Mon, 30 Nov 2026 15:55:05 +0000
+Message-Id: <20261130155506.118408-44-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075702_933478_38C310F3 
-X-CRM114-Status: GOOD (  13.66  )
+X-CRM114-CacheID: sfid-20261130_075708_750703_4FCDFEBA 
+X-CRM114-Status: GOOD (  10.72  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,86 +82,62 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-LPI-backed IPIs are currently always requested and managed as regular
-IRQs. Allow IPIs selected by ipi_should_be_nmi() to be requested as
-NMIs, falling back to regular IRQs when the NMI request fails.
-
-Track which IPIs were successfully requested as NMIs so that the
-per-CPU enable and disable paths use the appropriate NMI helpers.
+Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
+IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
+priority. Rename it to reflect its actual functionality.
 
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/kernel/smp.c | 38 +++++++++++++++++++++++++++++++++-----
- 1 file changed, 33 insertions(+), 5 deletions(-)
+ drivers/irqchip/irq-gic-v5.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
-index d78a441dcb5f..350d353ff603 100644
---- a/arch/arm64/kernel/smp.c
-+++ b/arch/arm64/kernel/smp.c
-@@ -1193,16 +1193,28 @@ static const struct ipi_irq_ops ipi_sgi_ops = {
- 
- static void ipi_lpi_enable(int cpu, int ipi)
- {
--	enable_irq(irq_desc_get_irq(get_ipi_desc(cpu, ipi)));
-+	int irq = irq_desc_get_irq(get_ipi_desc(cpu, ipi));
-+
-+	if (ipi_is_nmi(cpu, ipi))
-+		enable_nmi(irq);
-+	else
-+		enable_irq(irq);
+diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
+index 8c0303af71e7..14ed0c384f72 100644
+--- a/drivers/irqchip/irq-gic-v5.c
++++ b/drivers/irqchip/irq-gic-v5.c
+@@ -85,16 +85,18 @@ static void gicv5_ppi_priority_init(void)
+ 	isb();
  }
  
- static void ipi_lpi_disable(int cpu, int ipi)
+-static void gicv5_hwirq_init(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
++static void gicv5_hwirq_set_priority(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
  {
--	disable_irq_nosync(irq_desc_get_irq(get_ipi_desc(cpu, ipi)));
-+	int irq = irq_desc_get_irq(get_ipi_desc(cpu, ipi));
+ 	u64 cdpri;
+ 
+-	if (hwirq_type == GICV5_HWIRQ_TYPE_LPI || hwirq_type == GICV5_HWIRQ_TYPE_SPI) {
+-		cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
+-			FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
+-			FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
+-		gic_insn(cdpri, CDPRI);
+-	}
++	if (WARN_ON(hwirq_type != GICV5_HWIRQ_TYPE_LPI && hwirq_type != GICV5_HWIRQ_TYPE_SPI))
++		return;
 +
-+	if (ipi_is_nmi(cpu, ipi))
-+		disable_nmi_nosync(irq);
-+	else
-+		disable_irq_nosync(irq);
++	cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
++		FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
++		FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
++
++	gic_insn(cdpri, CDPRI);
  }
  
- static void ipi_lpi_setup(int ipi, int ncpus)
- {
-+	bool is_nmi = ipi_should_be_nmi(ipi);
-+
- 	for (int cpu = 0; cpu < ncpus; cpu++) {
- 		int err, irq;
+ static void gicv5_ppi_irq_mask(struct irq_data *d)
+@@ -733,7 +735,7 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *domain, unsigned int vi
+ 	irq_set_probe(virq);
+ 	irqd_set_single_target(irqd);
  
-@@ -1211,13 +1223,29 @@ static void ipi_lpi_setup(int ipi, int ncpus)
- 		err = irq_force_affinity(irq, cpumask_of(cpu));
- 		WARN(err, "Could not force affinity IRQ %d, err=%d\n", irq, err);
+-	gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
++	gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
  
--		err = request_irq(irq, ipi_handler, IRQF_NO_AUTOEN, "IPI",
--				  NULL);
--		WARN(err, "Could not request IRQ %d, err=%d\n", irq, err);
-+		/*
-+		 * Try to request NMI if it should be
-+		 */
-+		if (is_nmi && request_nmi(irq, ipi_handler, IRQF_PERCPU | IRQF_NO_AUTOEN, "IPI", NULL)) {
-+			/*
-+			 * Fallback to regular IRQ
-+			 */
-+			is_nmi = false;
-+		}
-+		/*
-+		 * Otherwise regular IRQ
-+		 */
-+		if (!is_nmi) {
-+			err = request_irq(irq, ipi_handler, IRQF_NO_AUTOEN, "IPI", NULL);
-+			WARN(err, "Could not request IRQ %d, err=%d\n", irq, err);
-+		}
+ 	return 0;
+ }
+@@ -824,7 +826,7 @@ static int gicv5_irq_lpi_domain_alloc(struct irq_domain *domain, unsigned int vi
+ 				    NULL, handle_fasteoi_irq, NULL, NULL);
+ 		irqd_set_single_target(irqd);
  
- 		irq_set_status_flags(irq, (IRQ_HIDDEN | IRQ_NO_BALANCING_MASK));
- 
- 		get_ipi_desc(cpu, ipi) = irq_to_desc(irq);
-+
-+		if (is_nmi)
-+			set_bit(ipi, get_ipi_nmi_bitmap(cpu));
+-		gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
++		gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
+ 		gicv5_lpi_config_reset(irqd);
  	}
- }
  
 -- 
 2.34.1
