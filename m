@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A090E606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2C0606A331
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IIu/2K51;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDV6FhDS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kl6TaDoS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cixj/HHs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KXzLLcSqTdMfprzzs1srJCVXrRwN1qBPSxzvH1QsW7o=; b=IIu/2K51JHkTw+
-	dY6dLYMTLZcepYlgZLJhfcECKb2EFzHa7nlg9brVL+mrniau4W0NQxQP2zxAqqmxUAy7bxHNREpFj
-	3a16DDrvY8yNr5h7oV6hp5mIUeGP2FxUtnJCSWPEIhTqft7SQee5ZCYrvVWuedrRTDbltozLxxmzJ
-	J8wWJUF88X8kAiURzz7RFNa8lcvhhNPKUfWol6qWiWZQkn/eHAtu2mjInIKQojlbuyxQ7qzGtE4RO
-	svJSRNO/wlRimY3wtnV1zZcdnsdtsnKvZXalTs6EjFtSnJxSq9WQ5o0mgQsOaSoxt4+kisl98aVxG
-	8ewIggs+FeuMNW/sfFAw==;
+	List-Owner; bh=TK7/0AKMv+OJOumlM5cxc/hZR0MuLVgxa/VQzfysvBg=; b=Kl6TaDoS2dbtDN
+	MMOwFcHj5+q6Q2BsAH0Ifa3WadffdGxrzIFghBxT4IzYzCmUyD0LMGBTCq5RzJdDs+o+bezE0/7xa
+	IFJ7Knc0OOE1K63QX8HmqliCohiDhnKSluGoiMTWfhOPhjPT6DsvfpHrB82a3andq6npwrrqCGbu/
+	T6PJ7Y9hljeYr5l9/nouAbM++uvGdzQY/fko1iGSKq9zPU9SqB7+Y/9exFImFMwsbweR6XS67nz13
+	WoeUhYe0Z616Ka6XGDU9uXIOd66bOh06vXwfgDeNhui3ZAZZYSQ26uRrWq1AJDUyinYzdlEHw8TxF
+	jSLAqLSJLvIsBpSTMhAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4TY-00000005IGc-21z7;
-	Mon, 30 Nov 2026 16:43:36 +0000
+	id 1xY4TZ-00000005IHw-1Geu;
+	Mon, 30 Nov 2026 16:43:37 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY4TH-00000005I8h-0cO5
+	id 1xY4TU-00000005IED-1JLE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 16:43:19 +0000
+	Mon, 30 Nov 2026 16:43:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9673A61AE2;
-	Mon, 30 Nov 2026 16:43:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 464251F00927;
-	Mon, 30 Nov 2026 16:43:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C0850621E1;
+	Mon, 30 Nov 2026 16:43:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBDD51F00925;
+	Mon, 30 Nov 2026 16:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056998;
-	bh=KXzLLcSqTdMfprzzs1srJCVXrRwN1qBPSxzvH1QsW7o=;
+	s=k20260515; t=1796057011;
+	bh=TK7/0AKMv+OJOumlM5cxc/hZR0MuLVgxa/VQzfysvBg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MDV6FhDS9X/8pmlbE2n1GHix+eNN9TqKlrnU2nC8e3E1sDbli8GO75o2kSve7CPhi
-	 xuTcgIS/U2lsZaXGSm6UmvNujroLW6ONsEXOsr6RKMMdpGCAjlRBxTTDnkKCom5W8O
-	 KH3fG0Z3qvndwtim4i7E6+KgO03TeGBIu092w2Zs6yPoaOcWpcECIwlQbkrNw9Uhzd
-	 heK/6fBdxWvGAWVl9Uuw4MLWgE0zjIS8U0Nz3+FdvXsfHv7tqQxtX9uMIdJQKcTNmr
-	 YCEzDVswON6cj1jseyhzJ9D7kq0aZEOoy4dSjwNLziAVyQTsKd6p5/l+T+9Q0eWRzi
-	 UZabBWNsHqRfA==
+	b=cixj/HHsBnRdWL44ROjXXMiZZg4s1Ar8rPcvVzz5AUzvEwk0AaTPQBIVi9lTghGYT
+	 0I2OdX3pNLd/fle+h9JfAYCQD4hQOYwIVR9hwn0LecDFneIqMbiYrDt3R4laXSO7i4
+	 17jIC8rI+5ahMv8LgZgj/c4IvyY7yg45B3P940S5WN8KkRr6nUsqviUQS1Afmwjt2D
+	 ZEGikCWpZy6skf+OWga6sz1N4UOAVjuOtXj81RSDAXEgU87ThC4z5vuBd3uh6vRLdx
+	 Z8A+F8iuu42PqCPFPiqoV8pKkMpnPfDhWoKuxzQplGLroKtAaALqAka3OajBDMsqXX
+	 lA1y2t5wH/3Rg==
 From: Mark Brown <broonie@kernel.org>
-Date: Mon, 30 Nov 2026 16:35:45 +0000
-Subject: [PATCH v22 04/16] KVM: arm64: Ensure GCS memory effects are
- visible
+Date: Mon, 30 Nov 2026 16:35:48 +0000
+Subject: [PATCH v22 07/16] KVM: arm64: Forward GCS exceptions to nested
+ guests
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-arm64-gcs-v22-4-80454edf47ea@kernel.org>
+Message-Id: <20261130-arm64-gcs-v22-7-80454edf47ea@kernel.org>
 References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 In-Reply-To: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 To: Catalin Marinas <catalin.marinas@arm.com>, 
@@ -66,12 +66,12 @@ Cc: Peter Maydell <peter.maydell@linaro.org>,
  linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Mark Brown <broonie@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2451; i=broonie@kernel.org;
- h=from:subject:message-id; bh=qjNwgiA2CIv8zDLdTWpmgXi8vH1ed1QQSxKeVaIVHoQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7fHLU7+ENj3/Ojmn24djF1mp//WnJ88I/vppv2XH
- M32Hvo8qaOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQAT+fSN4b//FfmZF8MzF937
- aqN1vcPv1Azl8suTcieePXrgRkfv0rpwRoYbZxLfVGqGKwnxvo9RPvEnqtri3aIjXLcZmbrKj5f
- 0dzIBAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1386; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=kGJh3PnAcY54QkkflUim1sffnscxvfFHBN4ngZ3xrM8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7f/f7lqlmj2k2XKMrfm2GlO8pf/IDBHKHhzbMehQ
+ uujCS1zOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjARs1uMDHt1cs7lveT073j8
+ UmqFisbxOzm5v7YUKW9fN6tt4Wb5FE6GPxwBE4o0JPZtm7H6zOOoxXMe/rl8vCfJTOWExKcHRZm
+ zfzMDAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -92,77 +92,48 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In order to allow efficient implementation of GCS implementations are
-permitted to do GCS specific caching, with barriers implicit in stack
-switch operations and GCSB DSYNC as an explicit barrier.  Since we do
-not use GCS in the hypervisor or host kernel the hypervisor cannot rely
-on any barriers being present in vCPU context switches other than those
-it explicitly inserts.  Add explicit barriers when saving vCPU state,
-unless we're doing it due to a nested EL transition in which case there
-is no need since the guest will not change.
+For nested guests where HFGITR_EL2.nGCSSTR_EL1 is clear or when there are
+L2 GCS data check exceptions we need to forward the exception to the guest.
+Add handling to do so.
 
-Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
 Reviewed-by: Leonardo Bras <leo.bras@arm.com>
 Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
 ---
- arch/arm64/kvm/arm.c               | 18 ++++++++++++++++++
- arch/arm64/kvm/hyp/nvhe/hyp-main.c |  7 +++++++
- 2 files changed, 25 insertions(+)
+ arch/arm64/kvm/handle_exit.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index a148e80d0aef..2064cff8e92a 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -826,6 +826,16 @@ static void vhe_vcpu_put(struct kvm_vcpu *vcpu)
- 	if (vcpu_has_nv(vcpu))
- 		kvm_vcpu_put_hw_mmu(vcpu);
- 
-+	/*
-+	 * Ensure any GCS memory effects from the outgoing vCPU are
-+	 * visible elsewhere, nested guests transitioning ELs do not
-+	 * need this.
-+	 */
-+	if (kvm_has_gcs(vcpu->kvm) &&
-+	    !vcpu_get_flag(vcpu, IN_NESTED_ERET) &&
-+	    !vcpu_get_flag(vcpu, IN_NESTED_EXCEPTION))
-+		gcsb_dsync();
-+
- 	vcpu_put_mmu(vcpu);
+diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
+index 9931192735d4..acd97a435910 100644
+--- a/arch/arm64/kvm/handle_exit.c
++++ b/arch/arm64/kvm/handle_exit.c
+@@ -304,12 +304,24 @@ static int handle_svc(struct kvm_vcpu *vcpu)
+ 	return 1;
  }
  
-@@ -836,6 +846,14 @@ static void nvhe_vcpu_put(struct kvm_vcpu *vcpu)
- 	kvm_timer_vcpu_put(vcpu);
- 	kvm_vgic_put(vcpu);
- 	kvm_vcpu_pmu_restore_host(vcpu);
-+
-+	/*
-+	 * Ensure any GCS memory effects from the outgoing vCPU are
-+	 * visible elsewhere.
-+	 */
-+	if (kvm_has_gcs(vcpu->kvm))
-+		gcsb_dsync();
-+
- 	vcpu_put_mmu(vcpu);
- }
++/*
++ * We might get GCS exceptions that need to be forwarded to the
++ * hypervisor when a nested guest has HFGITR_EL2.nGCSSTR_EL1 clear, or
++ * for a GCS data check exception for a L2 guest.
++ */
+ static int kvm_handle_gcs(struct kvm_vcpu *vcpu)
+ {
+-	/* We don't expect GCS, so treat it with contempt */
+-	if (kvm_has_feat(vcpu->kvm, ID_AA64PFR1_EL1, GCS, IMP))
+-		WARN_ON_ONCE(1);
++	if (!kvm_has_gcs(vcpu->kvm)) {
++		kvm_inject_undefined(vcpu);
++		return 1;
++	}
  
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-index 0c023ee0cf42..18030dd0dc0a 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-@@ -871,6 +871,13 @@ DEFINE_KVM_HOST_HCALL0(void, __pkvm_vcpu_put)
- 			sync_hyp_vcpu_state(hyp_vcpu);
- 		}
- 
-+		/*
-+		 * Ensure any GCS memory effects from the outgoing vCPU are
-+		 * visible elsewhere even if the host skips syncing.
-+		 */
-+		if (kvm_has_gcs(hyp_vcpu->vcpu.kvm))
-+			gcsb_dsync();
++	if (vcpu_has_nv(vcpu)) {
++		kvm_inject_nested_sync(vcpu, kvm_vcpu_get_esr(vcpu));
++		return 1;
++	}
 +
- 		pkvm_put_hyp_vcpu(hyp_vcpu);
- 	}
++	WARN_ON_ONCE(1);
+ 	kvm_inject_undefined(vcpu);
+ 	return 1;
  }
 
 -- 
