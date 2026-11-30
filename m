@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B08606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870E9606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YNiYklHe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQfPSrVb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=th2NFhTw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0KPCcgi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cZI1edigzgiN7ah2XbAqo8ySBx79Ob0wR7Q5nC1wmQk=; b=YNiYklHeqVc7VX
-	5/B2u8jxoHikGiV9kMcIB/37W3mZFGmNajjGqO/ezZdwLZzyo+suiFxMSa2xNmhuYq2B08EgS0lKD
-	pefcL1V49kK3d/4JEqLKSRo4T8W3xBnuvBfNgrRYEB2x0xvintSUXrs3PxSURk7zQWQk/ZT8SYnLw
-	bSBLY+tp6WBSj06SwwbBwpecadWPxA5qAfgDevK9K09rkV0LJBTFsmQiwWnctYsOkT523ex0k7fyh
-	0bCDoD2EWoAWtYLPXREICHXmpM8UoaUFdz8TGXRaXgiSu9VoVADa3Pwx62SqCgdmZJ66eNfwRqqpz
-	mu4BLYIW9w+RmYRShBOg==;
+	List-Owner; bh=bso15GDc0Tc9ov2hf7xDq9ZErvojClp/T7DCfOfjSrU=; b=th2NFhTw0ucDBB
+	zvGgHw/Wvl+ZbVaNTWs8GIHgFjcgJOADsG+xjIvjE31+W1frxuDL+l+TbYQ2fZSwnYsDHCzhwYOUq
+	N5iqQl+zY37GkZ1LdLd73zqSd8fGX9ubuUKLPPxlgJvp2gALqOneWwAJl/I6pU82ChhFv5vXhu10o
+	frMMz2ITvfIZKHZq4Bd5n8TTRQmNCMdv7pq+fKOOXb7SDumCuqL9FkVxPJhbyqFB3P1HmJhRjkS6+
+	sQyl/vWfqcKmuys+OAdP6hBRHs2E6NtHFTWOyoQSEPgLHTKfx7mOQ1NCHS+S7HzFuXNLaOjGdYE1w
+	OPwU4A+/VSThyFnQyfFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1Di-00000004eyP-1ubs;
+	id 1xY1Di-00000004ey4-0so2;
 	Mon, 30 Nov 2026 13:15:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1D5-00000004eht-25i1
+	id 1xY1Ct-00000004ecG-3zLr
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 13:14:26 +0000
+	Mon, 30 Nov 2026 13:14:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 436334135A;
-	Mon, 30 Nov 2026 13:14:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164FC1F00933;
-	Mon, 30 Nov 2026 13:14:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 66A3862069;
+	Mon, 30 Nov 2026 13:14:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C01E1F00A02;
+	Mon, 30 Nov 2026 13:14:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044463;
-	bh=cZI1edigzgiN7ah2XbAqo8ySBx79Ob0wR7Q5nC1wmQk=;
+	s=k20260515; t=1796044451;
+	bh=bso15GDc0Tc9ov2hf7xDq9ZErvojClp/T7DCfOfjSrU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQfPSrVb/rhIJZaTQKZHosTSfKSBdBOwUU0Vs+gqK94q0BxQ7GWfmMl6iUxeaOekA
-	 oCh8TbhC9Utlc7VGSzLGT2tGjEg2/AalCleFl7E92tO5BPHc/WqU5hdFZQr+4RJ8f4
-	 vK2fWq+HZu2h50EpGcwtiy9ZvZEVfNXsvT0255rcOzu9CHL5ewcIdvGhlCK75fjSks
-	 nIVYiFaj/epKee8zJMcDP+iZQchd/W+RxXb6AUOFmPhyEhj/rQ+G3nD7mutkww+g0l
-	 JuHxONeURjEBbZ+1SahqfLy4ikbFyYmovCvnuiFL34xOT/Zt33jkxqd4M2UjkzfiIH
-	 l34uLWo4S+6JA==
+	b=P0KPCcgiVHzQWp4NhQgqk2fGwqkhyb1Sg9XOXndXWBAA/Wn+FehSVbd+vYzB3Syq6
+	 Xm+lsVDIm9D/Cdigyj54ZZPvCafg2C6XVMVOOCMeo44i39ZelUyqjf4E/kh5PeVa6Y
+	 I2QP8ZczUMpvIsv/2KHwCi501b4oysBpn2kTortVZIO1C5kte1bOkmowJdMYs7Ww7n
+	 VG0O10z9n/ku6o10xIZGpRZtAcIK+NvMgfVuv4a8Yij4gpigsh8mAzZo7pAUKHnlwJ
+	 kRt8S2sJXvk7kRSepjyz1q0m4HiiMMRq8Q7xtG1A1KIa6tlA0l3D+MON4tfYNTV8vx
+	 4eybnxlIXeD2Q==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -72,9 +72,9 @@ Cc: devicetree@vger.kernel.org,
 	arm-scmi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v7 14/14] arm64: dts: renesas: ironhide: Enable SCMI devpd, sys, clock, and reset
-Date: Mon, 30 Nov 2026 14:12:45 +0100
-Message-ID: <f4ea7fc63505c35c0ce34408163f9838ab015119.1796043912.git.geert+renesas@glider.be>
+Subject: [PATCH v7 12/14] pmdomain: renesas: r8a78000: Shrink IDs to 16 bits
+Date: Mon, 30 Nov 2026 14:12:43 +0100
+Message-ID: <ee34f3e1714fb4f7759d07e33a9433db6f9b44a2.1796043912.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
 References: <cover.1796043912.git.geert+renesas@glider.be>
@@ -101,68 +101,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-SCP FW SDKv4.28.0 and later for Renesas R-Car X5H Ironhide not only
-implement the SCMI base protocol, but also the SCMI power domain, system
-power, clock, and reset domain management protocols.
+Reduce table size by shrinking hardware module IDs from 32 to 16 bits,
+which is still plenty.
 
-Enable support for the latter by adding the corresponding SCMI protocol
-subnodes.
+While at it, use u32 to store of_phandle_args.args[1] in
+r8a78000_mdlc_attach_dev().
 
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
 ---
 v7:
   - No changes,
 
 v6:
-  - No changes,
+  - Add Reviewed-by,
 
 v5:
-  - Add Tested-by,
-
-v4:
-  - No changes,
-
-v3:
-  - No changes,
-
-v2:
-  - Fix misindentations,
-  - Add scmi_clk node, as it is no longer added in earlier commits.
+  - New.
 ---
- .../boot/dts/renesas/r8a78000-ironhide.dts    | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/pmdomain/renesas/r8a78000-mdlc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts b/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts
-index b2d6b06c63881896..ade8bcd3a0e5ee8b 100644
---- a/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts
-+++ b/arch/arm64/boot/dts/renesas/r8a78000-ironhide.dts
-@@ -31,6 +31,25 @@ scmi: scmi {
- 			arm,no-completion-irq;
- 			#address-cells = <1>;
- 			#size-cells = <0>;
-+
-+			scmi_devpd: protocol@11 {
-+				reg = <0x11>;
-+				#power-domain-cells = <1>;
-+			};
-+
-+			scmi_sys: protocol@12 {
-+				reg = <0x12>;
-+			};
-+
-+			scmi_clk: protocol@14 {
-+				reg = <0x14>;
-+				#clock-cells = <1>;
-+			};
-+
-+			scmi_reset: protocol@16 {
-+				reg = <0x16>;
-+				#reset-cells = <1>;
-+			};
- 		};
- 	};
+diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+index 6477abe64511e880..733bf68dab2ce6dc 100644
+--- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
++++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+@@ -17,7 +17,7 @@
+ #include <dt-bindings/power/renesas,r8a78000-mdlc.h>
  
+ struct mod_id_map_entry {
+-	u32 hw_id;		/* Hardware module ID */
++	u16 hw_id;		/* Hardware module ID */
+ };
+ 
+ struct mod_id_map {
+@@ -148,8 +148,8 @@ static int r8a78000_mdlc_attach_dev(struct generic_pm_domain *domain,
+ 	struct device_node *np = dev->of_node;
+ 	struct r8a78000_mdlc_priv *priv;
+ 	struct of_phandle_args pd_spec;
+-	unsigned int id;
+ 	int ret, idx;
++	u32 id;
+ 
+ 	ret = of_parse_phandle_with_args(np, "power-domains",
+ 					 "#power-domain-cells", 0, &pd_spec);
 -- 
 2.43.0
 
