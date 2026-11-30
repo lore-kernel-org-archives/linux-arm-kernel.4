@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 211A5606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:05:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F9E606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:05:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wmh8jWyr;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ODvCDs9j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xVyS8VRh;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dHh7n/Sp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,74 +14,81 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=up2DxEwZAlH99lxIZFyaBqpHlqkiW/E/IUb44eVQ7FM=; b=wmh8jWyr9ds34GGSQWtAayQ3Iz
-	/ChgbQPAKwe7TnhQHeDM2eANgoanU0k8m5RcA1YS0eFSMUaMWNzaGEVridAjQGpumcrO6hRzps4ut
-	ratQLsrR4q0ZO3CQ6xadwd18dQeDn3QVRTDjan2KwZC/PHyDBApmV6EAgqtN/L5eW08d8AddG3ETE
-	gKtjjoNHyHl+4AlVJn1iASZHazQ2on7YcZ3uWCkUhQGowLXaobcR6K8gO3ca+erR/My71E7XrGJT7
-	pph1ij7elrrsr0dH6SV1GXwj3lDKpNekk/WuCxu2s7E5qqSgL1C6X6DT4/8Fi2GdVJEthVDhKJ1KJ
-	X8HwUqHQ==;
+	bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=; b=xVyS8VRh6LzyX+Ed+SDAKvmua2
+	5XblR/6SAuxbyF94KleLQlqDO5zxkx00rHr73jEvIRpb8TFQydX4mDBA1eS3oxnXKHk3bRRLudtxc
+	g/9TgxYQF5ANzr0W02h2dTtgVLMiqQfJ7ruqdMiM3es8Emn6zf/Xi7q4jtR8lxHk8HcvgB0ocgkm3
+	QDw7OQiUkDdA3rXNLatVc+1eQGSNugn7kdBalsnvtrbk9ydX36NDU2ZsdIEgW7uyvBkYLRZGFBqUE
+	+bzpEc5oyB647KfPiAG259aDgYoGsUq8KC9XiDfHA5ja180g/wP7nrdsy46tgQVk8qdQkaP3zmW3H
+	vbdc9WLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3rs-00000005B9P-3G1T;
-	Mon, 30 Nov 2026 16:04:40 +0000
-Received: from mail-wm1-x347.google.com ([2a00:1450:4864:20::347])
+	id 1xY3sB-00000005BpN-455F;
+	Mon, 30 Nov 2026 16:04:59 +0000
+Received: from mail-ej1-x647.google.com ([2a00:1450:4864:20::647])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3lM-0000000586N-3t6d
+	id 1xY3pY-00000005AT8-2GR2
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:58:17 +0000
-Received: by mail-wm1-x347.google.com with SMTP id 5b1f17b1804b1-4bb680f0ac4so75857835e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:57:55 -0800 (PST)
+	Mon, 30 Nov 2026 16:02:23 +0000
+Received: by mail-ej1-x647.google.com with SMTP id a640c23a62f3a-c40bbd26f74so897383366b.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 08:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054274; x=1796659074; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796054534; x=1796659334; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=up2DxEwZAlH99lxIZFyaBqpHlqkiW/E/IUb44eVQ7FM=;
-        b=ODvCDs9jyZ6wQGYX8Orm3N1UQfHwLnI6oXO90jYzySA7tnJd2TbM4xj5aL2MxfitHC
-         GqnmMhCj1dFQ0m0jRJheX/wUW4hwr+qNJEjjrmF2ELwT2MxPFCJcQUNQwWIj3nqjbQuM
-         o7JVVnsL4jkfx8d71HD5mdK+YhxUtNgXu4JhCem80z8rXS/oW4VhpgbG68igumt5auer
-         hXIFrXgQBQ2VX5ys9sszEajozc5FXRAMff1lz5n5r0Dwt7Xq2SkA3uKungJ9rxRzAY+o
-         GDbFbNyxyqzwVTtpwwSFTDV79h3DFtEU5G+xd2F8a1ccJgLiPMvZIoVwPMsTOQuWv/HZ
-         ydjQ==
+        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+        b=dHh7n/Sp7UelqL+y3VKrbL/PMGkyLaoeOwUzjTzerudr3MOlDC8VwV5dt0yf9GhD1e
+         GySgLqViyovnagO+plQZyQ/1lGOkYyLpT4LSRDlfKmFGbVQuyuloaWS9ChpLd07BEQpp
+         w+QuShGNIsjkbqNUIDLEhnobk0hiom3/IHwxcChCDup9wKsRY1o8oIlwZPd2rBjSy5BD
+         F7EOlPqGX6Sx0T5Ol/CG6l6KTt8xRxMiCT1rALLxaO0UH98stzzpgUvrL4sZdf0sWRtJ
+         86kaT0x+L3jeRkbVmf4XRRPQUQZJzZIzSxMAw1blN9HWYjkzfn0eNHiYGPkffP+oBZ3N
+         L9AQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054274; x=1796659074;
+        d=1e100.net; s=20260707; t=1796054534; x=1796659334;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=up2DxEwZAlH99lxIZFyaBqpHlqkiW/E/IUb44eVQ7FM=;
-        b=RoxKA56BOlyFbGdNtU+L71MPzBcx9nyM3igkQpANK6i0PxVqh4n4hg1PD3hif79G2k
-         X/PIQdtYp8nHmbLv492cZt+1gcU+f0E8F57wHgDutRb+98NCxZsi8fShP1nD4gVLreWu
-         U3dgxj4eDlfMQBiVK7JPY3xeacP6Wu2S52qM4dhGD/e7CFBTNzahyx9Wpj5HtoKH4rOZ
-         hk2uHIFOr5bwSaA/ThzruKWcqACalxuZBepFCxLzyanTkQGdtCsdlzAOolgVGBcuYJKr
-         hUfevS/gYgS6SoT4tAkJpv26qbKxwB5qDrS9li3mY5czDeLFu7do1EgDCJqKFL1/6A9V
-         vsSA==
-X-Forwarded-Encrypted: i=1; AL+hErEyFi04Q2yY04xfdc6wCV2PQenWy+NrlfzFHXi9D4akIt074cbbnJ4r0ltlyaHoPbFb9IgjJfiFbYtDrJoC+coV@lists.infradead.org
-X-Gm-Message-State: APuU4Z9YBLpmos19eh0fLXtPxe+uF9ceFRXv7hAZxOsYFgH8X1uuooWj
-	acuBoDLKcmuMczeLUpIObuTZzfnD3F2J1FX7m8Xc/Y03wHvpNtJPIRELUIuD+SQ5NZTVHDak5Gw
-	8RtwfvzuLYbOaZBL/7k1mCA==
-X-Received: from wmbjt12.prod.google.com ([2002:a05:600c:568c:b0:4a1:b721:2a42])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:468b:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bb8881b511mr699984985e9.18.1796054273763;
- Mon, 30 Nov 2026 07:57:53 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:57:09 +0000
-In-Reply-To: <20261130155710.2371874-1-vdonnefort@google.com>
+        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+        b=1OTQXpfu2XaG48CJOPpOzeIn1GZRhXx9lzTJylZjSk8hQ2VkISw9dsbX99NY5XqjRb
+         cymCNlvOQ3zztyumkLubgeM90YsA7hYL8djF8op6Xiol2FDRXbGhjYRaHO7kZkZvP7K6
+         kUKezZ4hrXfsjz63biQYUnsSrbtyZeLunzzoZTKg9CRUOVYXYANyBQl0DcS3WAD0JsQD
+         RpaGgJ9VevFhEiYWaFcrdilwzUnzn94kwq+PZSCGxNPH4mj45v6w2rhuHGxj6XOxz+TJ
+         Exxpm8tsitEofGxl9ONVKgaLZNw07DZtaFz2qEt99tSm7GJYJSGJn5sWEcjb7LaPHp88
+         GRRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHp/OWpZrjwAwm25evTlTI5Jq3JhTWzTPcR26vwHOa1oFk4o5WSD9L6WAn0NZD5TQpZmIJSyRJZjo+GNMRNQbNf@lists.infradead.org
+X-Gm-Message-State: APuU4Z8G4yK5cW1WX5iQvua9hHQMrr37b2SuUaKIfMgg9tLNkoDnRU6d
+	96C1LTt+pU9VUB/l3Wrr8W6V9ahriNtTeWdNeFdRkCp2LMsHj/XMuUJSllToWzbg8AJoFXQXSYs
+	ZaCvEH3FEWgH/k7FZSw==
+X-Received: from ejdf22.prod.google.com ([2002:a17:906:856:b0:c3f:75a:4837])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:c491:b0:c25:91bc:ff55 with SMTP id a640c23a62f3a-c513ab0c6b4mr2651944366b.23.1796054533462;
+ Mon, 30 Nov 2026 08:02:13 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:02:12 +0000
+In-Reply-To: <2vxzo6bbwlqv.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261130155710.2371874-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130155710.2371874-26-vdonnefort@google.com>
-Subject: [PATCH v5 25/25] KVM: arm64: Stage-2 huge mappings for protected VMs
-From: Vincent Donnefort <vdonnefort@google.com>
-To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, 
-	kernel-team@android.com, fuad.tabba@linux.dev, qperret@google.com, 
-	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-6-tarunsahu@google.com>
+ <2vxzo6bbwlqv.fsf@kernel.org>
+Message-ID: <9huzse0imhob.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI compatibility
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075757_426616_8B1DD913 
-X-CRM114-Status: GOOD (  22.52  )
+X-CRM114-CacheID: sfid-20261130_080216_740792_D0C65665 
+X-CRM114-Status: GOOD (  43.44  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,276 +100,465 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable PMD-sized stage-2 block mappings for protected VMs. This is
-possible whenever the stage-1 mapping allows it, that is, if it is
-itself backed by THPs.
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-When a THP is found, an entire PMD_SIZE mapping is donated to the guest,
-unless it overlaps an existing mapping. The new PMD_SIZE mapping can
-only be broken down via the HVC __pkvm_host_split_guest() which the
-hypervisor can request with PKVM_HYP_REQ_SPLIT.
+> Hi,
+>
+> Other than the general discussion around how we should lay out the bits,
+> here's some quick code review.
+>
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+> [...]
+>> ---
+>>  include/linux/kho/abi/feature.h | 372 ++++++++++++++++++++++++++++++++
+>>  1 file changed, 372 insertions(+)
+>>  create mode 100644 include/linux/kho/abi/feature.h
+>>
+>> diff --git a/include/linux/kho/abi/feature.h b/include/linux/kho/abi/feature.h
+>> new file mode 100644
+>> index 000000000000..55ff1b9e9b73
+>> --- /dev/null
+>> +++ b/include/linux/kho/abi/feature.h
+>> @@ -0,0 +1,372 @@
+>> +/* SPDX-License-Identifier: GPL-2.0 */
+>> +
+>> +/**
+>> + * DOC: KHO Serialization Feature Header ABI
+>> + *
+>> + * Generic feature header for serialized binary data structures preserved
+>> + * across kexec via KHO or Live Update Orchestrator (LUO).
+>> + *
+>> + * Serialized structures start with an 8-byte base header (struct kho_ser_hdr)
+>> + * containing the total structure size (size, including header, flags, and
+>> + * payload) in bytes, the number of required features (nr_required), and the
+>> + * number of optional features (nr_optional). Following the header is a
+>> + * flexible array of 64-bit flags entries (flags[]) containing one bit per
+>> + * feature.
+>> + *
+>> + * Feature bits:
+>> + *   - Required feature N is at bit N of flags[].
+>> + *   - Optional feature N is at bit (nr_required + N) of flags[].
+>> + *   - The number of __u64 entries in flags[] is
+>> + *     DIV_ROUND_UP(nr_required + nr_optional, 64).
+>> + *   - When nr_required == 0 and nr_optional == 0, flags[] has zero entries
+>> + *     and the header is exactly 8 bytes.
+>> + *
+>> + * A set bit indicates that the feature is present in the payload.
+>> + *
+>> + * Deserialization truth table:
+>> + *
+>> + *   Source bit       Target            Action
+>> + *   ----------       ------            ------
+>> + *   Not set          -                 Accept: feature absent
+>> + *   Optional set     unknown or known  Accept: ignore or use the data
+>> + *   Required set     known             Accept: use the feature data
+>> + *   Required set     unknown           Reject: -EOPNOTSUPP
+>> + *
+>> + * Validation trusts the incoming header: only set required feature bits at or
+>> + * beyond the target's known required feature count are rejected (-EOPNOTSUPP).
+>> + * Optional feature bits are never validated.
+>
+> I don't understand what this paragraph is supposed to mean.
+>
+>> + *
+>> + * Defining features:
+>> + *
+>> + * A serialized structure defines its features using enums and registers with
+>> + * DECLARE_KHO_SER()::
+>> + *
+>> + *   enum foo_ser_required {
+>> + *           FOO_SER_REQ_BAR,
+>> + *           __FOO_SER_NR_REQUIRED,
+>> + *   };
+>> + *
+>> + *   enum foo_ser_optional {
+>> + *           FOO_SER_OPT_BAZ,
+>> + *           __FOO_SER_NR_OPTIONAL,
+>> + *   };
+>> + *
+>> + *   struct foo_ser {
+>> + *           __u64 base;     // base fields, always present
+>> + *           __u64 bar;      // FOO_SER_REQ_BAR
+>> + *           __u64 baz;      // FOO_SER_OPT_BAZ
+>> + *   };
+>> + *
+>> + *   DECLARE_KHO_SER(foo_ser, 24,
+>> + *                   __FOO_SER_NR_REQUIRED, __FOO_SER_NR_OPTIONAL);
+>> + *
+>> + *   // Serialize
+>> + *   kho_ser_init(fhdr, foo_ser);
+>> + *   ser = kho_ser_payload(fhdr, foo_ser);
+>> + *   ser->bar = ...;
+>> + *   kho_ser_set_required(fhdr, FOO_SER_REQ_BAR);
+>> + *   ser->baz = ...;
+>> + *   kho_ser_set_optional(fhdr, FOO_SER_OPT_BAZ);
+>> + *
+>> + *   // Restore
+>> + *   err = kho_ser_validate(fhdr, foo_ser);
+>> + *   ser = kho_ser_payload(fhdr, foo_ser);
+>> + *   if (kho_ser_has_required(fhdr, FOO_SER_REQ_BAR))
+>> + *           use ser->bar;
+>> + *   if (kho_ser_has_optional(fhdr, FOO_SER_OPT_BAZ))
+>> + *           use ser->baz;
+>> + *
+>> + * Rules:
+>> + *   - Required and optional features each have their own enum, numbered
+>> + *     independently from 0.
+>> + *   - New features are only appended at the end of their enum, never
+>> + *     reordered or reused.
+>> + *   - The last entry of each enum (e.g. __FOO_SER_NR_REQUIRED) is the
+>> + *     feature count passed to DECLARE_KHO_SER and stays last.
+>
+> Why are these rules? They read more like design patterns to me. Is there
+> a reason for only using enums, and only using them in this form?
+>
+>> + *   - The fields of a new feature are appended at the end of the payload.
+>> + *   - A reader accesses the fields of a feature only when its bit is set in
+>> + *     the incoming header (kho_ser_has_required() or
+>> + *     kho_ser_has_optional()), because an older source kernel does not
+>> + *     serialize them.
+>
+> Nit: newer source kernel might also not serialize them. No point in
+> saying that. It is enough to say that the field should not be used.
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
----
- arch/arm64/kvm/mmu.c  | 128 +++++++++++++++++++++++++++---------------
- arch/arm64/kvm/pkvm.c |  34 +++++++----
- 2 files changed, 104 insertions(+), 58 deletions(-)
+Right, Will update it. Thanks
 
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..df8ec7c798dd 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1489,11 +1489,9 @@ static bool fault_supports_stage2_huge_mapping(const struct kvm_s2_fault_desc *s
- 	if (map_size == PAGE_SIZE)
- 		return true;
- 
--	/* pKVM only supports PMD_SIZE huge-mappings for non-protected VMs */
--	if (is_protected_kvm_enabled()) {
--		if (vcpu_is_protected(s2fd->vcpu) || map_size != PMD_SIZE)
--			return false;
--	}
-+	/* pKVM only supports PMD_SIZE huge-mappings */
-+	if (is_protected_kvm_enabled() && map_size != PMD_SIZE)
-+		return false;
- 
- 	size = memslot->npages * PAGE_SIZE;
- 
-@@ -1843,42 +1841,23 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
- 	return ret;
- }
- 
--static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+static int pkvm_pin_user_pages(const struct kvm_s2_fault_desc *s2fd,
-+			       struct kvm_s2_fault_vma_info *s2vi)
- {
- 	unsigned int flags = FOLL_HWPOISON | FOLL_LONGTERM | FOLL_WRITE;
--	struct kvm_s2_fault_vma_info s2vi = {};
--	struct kvm_vcpu *vcpu = s2fd->vcpu;
--	struct kvm_pgtable *pgt = s2fd->mmu->pgt;
--	struct mm_struct *mm = current->mm;
--	struct kvm *kvm = vcpu->kvm;
--	void *hyp_memcache;
--	int ret;
-+	long ret;
- 
--	hyp_memcache = get_mmu_memcache(vcpu);
--	ret = topup_mmu_memcache(s2fd->mmu, hyp_memcache);
--	if (ret)
--		return -ENOMEM;
--
--	ret = kvm_s2_fault_get_vma_info(s2fd, &s2vi);
-+	ret = kvm_s2_fault_get_vma_info(s2fd, s2vi);
- 	if (ret)
- 		return ret;
- 
--	ret = account_locked_vm(mm, 1, true);
--	if (ret)
--		return ret;
--
--	mmap_read_lock(mm);
--	ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
--	mmap_read_unlock(mm);
--
-+	ret = pin_user_pages_unlocked(s2fd->hva, 1, &s2vi->page, flags);
- 	if (ret == -EHWPOISON) {
- 		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
--		ret = 0;
--		goto dec_account;
-+		return ret;
- 	} else if (ret != 1) {
--		ret = -EFAULT;
--		goto dec_account;
--	} else if (!folio_test_swapbacked(page_folio(s2vi.page))) {
-+		return -EFAULT;
-+	} else if (!folio_test_swapbacked(page_folio(s2vi->page))) {
- 		/*
- 		 * We really can't deal with page-cache pages returned by GUP
- 		 * because (a) we may trigger writeback of a page for which we
-@@ -1893,26 +1872,83 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		 * pages backed by swap in the knowledge that the GUP pin will
- 		 * prevent try_to_unmap() from succeeding.
- 		 */
--		ret = -EIO;
--		goto unpin;
-+		unpin_user_page(s2vi->page);
-+		return -EIO;
- 	}
- 
--	write_lock(&kvm->mmu_lock);
--	ret = pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), PAGE_SIZE,
--				      page_to_phys(s2vi.page), KVM_PGTABLE_PROT_RWX,
--				      hyp_memcache, 0);
--	write_unlock(&kvm->mmu_lock);
--	if (ret) {
--		if (ret == -EAGAIN)
--			ret = 0;
--		goto unpin;
-+	s2vi->pfn = page_to_pfn(s2vi->page);
-+
-+	ret = transparent_hugepage_adjust(s2fd, &s2vi->pfn, &s2vi->gfn);
-+	if (ret < 0) {
-+		unpin_user_page(s2vi->page);
-+		return ret;
- 	}
- 
-+	s2vi->vma_pagesize = ret;
-+
- 	return 0;
-+}
-+
-+static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+{
-+	struct kvm_s2_fault_vma_info s2vi = {};
-+	struct kvm_vcpu *vcpu = s2fd->vcpu;
-+	struct kvm_pgtable *pgt = s2fd->mmu->pgt;
-+	struct mm_struct *mm = current->mm;
-+	struct kvm *kvm = vcpu->kvm;
-+	unsigned long unaccount;
-+	void *hyp_memcache;
-+	u64 size;
-+	int ret;
-+
-+	hyp_memcache = get_mmu_memcache(vcpu);
-+	ret = topup_mmu_memcache(s2fd->mmu, hyp_memcache);
-+	if (ret)
-+		return -ENOMEM;
-+
-+	ret = pkvm_pin_user_pages(s2fd, &s2vi);
-+	if (ret == -EHWPOISON || ret == -EAGAIN)
-+		return 0;
-+	else if (ret)
-+		return ret;
-+
-+	size = s2vi.vma_pagesize;
-+
-+	ret = account_locked_vm(mm, size / PAGE_SIZE, true);
-+	if (ret)
-+		goto unpin;
-+
-+	kvm_fault_lock(kvm);
-+	if (mmu_invalidate_retry(kvm, s2vi.mmu_seq)) {
-+		ret = -EAGAIN;
-+	} else {
-+		ret = pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), size,
-+					      __pfn_to_phys(s2vi.pfn), KVM_PGTABLE_PROT_RWX,
-+					      hyp_memcache, 0);
-+
-+		/* undo transparent_hugepage_adjust() and try again */
-+		if (ret == -E2BIG) {
-+			u64 ipa = ALIGN_DOWN(s2fd->fault_ipa, PAGE_SIZE);
-+
-+			size = PAGE_SIZE;
-+			ret = pkvm_pgtable_stage2_map(pgt, ipa, size,
-+						      page_to_phys(s2vi.page),
-+						      KVM_PGTABLE_PROT_RWX,
-+						      hyp_memcache, 0);
-+		}
-+	}
-+	kvm_fault_unlock(kvm);
-+
-+	unaccount = (ret ? s2vi.vma_pagesize : s2vi.vma_pagesize - size) / PAGE_SIZE;
-+	account_locked_vm(mm, unaccount, false);
-+
- unpin:
--	unpin_user_page(s2vi.page);
--dec_account:
--	account_locked_vm(mm, 1, false);
-+	if (ret) {
-+		unpin_user_page(s2vi.page);
-+		if (ret == -EAGAIN)
-+			ret = 0;
-+	}
-+
- 	return ret;
- }
- 
-diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
-index edc5416bbd8a..0342f8e93b6d 100644
---- a/arch/arm64/kvm/pkvm.c
-+++ b/arch/arm64/kvm/pkvm.c
-@@ -577,9 +577,8 @@ static int __pkvm_pgtable_stage2_reclaim(struct kvm_pgtable *pgt, u64 start, u64
- 			continue;
- 
- 		page = pfn_to_page(mapping->pfn);
--		WARN_ON_ONCE(mapping->nr_pages != 1);
- 		unpin_user_pages_dirty_lock(&page, 1, true);
--		account_locked_vm(kvm->mm, 1, false);
-+		account_locked_vm(kvm->mm, mapping->nr_pages, false);
- 		pkvm_mapping_remove(mapping, &pgt->pkvm_mappings);
- 		kfree(mapping);
- 	}
-@@ -632,9 +631,17 @@ void pkvm_pgtable_stage2_destroy_pgd(struct kvm_pgtable *pgt)
- 	WARN_ON_ONCE(!RB_EMPTY_ROOT(&pgt->pkvm_mappings.rb_root));
- }
- 
-+/*
-+ * Return:
-+ *  0		- Mapping successfully installed.
-+ *  -EAGAIN	- Mapping already exists due to a concurrent vCPU fault race.
-+ *  -E2BIG	- Mapping overlaps an existing smaller one.
-+ *  -EFAULT	- Mapping overlaps an existing poisoned address.
-+ *  < 0		- Other negative error code on invalid arguments or HVC failure.
-+ */
- int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
--			   u64 phys, enum kvm_pgtable_prot prot,
--			   void *mc, enum kvm_pgtable_walk_flags flags)
-+			    u64 phys, enum kvm_pgtable_prot prot,
-+			    void *mc, enum kvm_pgtable_walk_flags flags)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
- 	struct pkvm_mapping *mapping = NULL;
-@@ -644,20 +651,22 @@ int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
- 	u64 end = addr + size;
- 	int ret;
- 
--	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr | size)))
-+	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-+		return -EINVAL;
-+
-+	if (WARN_ON_ONCE(size != PAGE_SIZE && size != PMD_SIZE))
- 		return -EINVAL;
- 
- 	lockdep_assert_held_write(&kvm->mmu_lock);
- 	mapping = pkvm_mapping_iter_first(&pgt->pkvm_mappings, addr, end - 1);
- 
- 	if (kvm_vm_is_protected(kvm)) {
--		/* Protected VMs are mapped using RWX page-granular mappings */
--		if (WARN_ON_ONCE(size != PAGE_SIZE))
--			return -EINVAL;
--
- 		if (WARN_ON_ONCE(prot != KVM_PGTABLE_PROT_RWX))
- 			return -EINVAL;
- 
-+		if (mapping && mapping->nr_pages == 1 && size > PAGE_SIZE)
-+			return -E2BIG;
-+
- 		/*
- 		 * We either raced with another vCPU or the guest PTE
- 		 * has been poisoned by an erroneous host access.
-@@ -667,10 +676,11 @@ int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
- 			return ret ? -EFAULT : -EAGAIN;
- 		}
- 
--		ret = kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, 1);
-+		ret = kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, size / PAGE_SIZE);
-+
-+		/* Warn if -E2BIG is overloaded */
-+		WARN_ON_ONCE(ret == -E2BIG);
- 	} else {
--		if (WARN_ON_ONCE(size != PAGE_SIZE && size != PMD_SIZE))
--			return -EINVAL;
- 
- 		/*
- 		 * We either raced with another vCPU or we're changing between
--- 
-2.56.1.839.g22a8290db9-goog
+>
+>> + *   - Use required for data the target must understand to restore
+>> + *     correctly, and optional for data it can safely ignore.
+>> + *   - Variable length data that follows the payload, such as an array of
+>> + *     entries, starts at fhdr->size, the size recorded by the source kernel,
+>> + *     so it stays correct when a later feature appends fields to the
+>> + *     payload.
+>
+> I don't understand this line.
 
+This is for the fields in the serialized structure like kho_vmalloc in
+memfd_luo_ser which also has feature header, So its length is variable.
+Hence it should be added as a pointer and should be allocated in the
+same area just after the parent ser structure which will be of
+fhdr->size size and this size is preserved across kexec which will be
+used during deserialization.
+
+
+
+>
+>> + *
+>> + * Writing and reading:
+>> + *
+>> + * kho_ser_size(), kho_ser_init(), kho_ser_set_required() and
+>> + * kho_ser_set_optional() (and the clear variants) use the values this
+>> + * kernel registered with DECLARE_KHO_SER(), so they describe this
+>> + * kernel's layout and are used when serializing.
+>> + *
+>> + * A reader of handed-over data uses only the incoming header:
+>> + * kho_ser_validate(), kho_ser_hdr_size(), kho_ser_payload(),
+>> + * kho_ser_has_required(), kho_ser_has_optional() and fhdr->size, so
+>> + * it follows the layout of the kernel that wrote the data. On data
+>> + * this kernel serialized, these give the same result.
+>> + *
+>> + * Use DECLARE_KHO_SER_HDR(name, *fhdr) (or const
+>> + * DECLARE_KHO_SER_HDR(name, *fhdr)) to document which registered
+>> + * structure a feature header pointer belongs to while verifying at
+>> + * compile time that the structure is registered with DECLARE_KHO_SER().
+>> + */
+>> +
+>> +#ifndef _LINUX_KHO_ABI_FEATURE_H
+>> +#define _LINUX_KHO_ABI_FEATURE_H
+>> +
+>> +#include <linux/build_bug.h>
+>> +#include <linux/err.h>
+>> +#include <linux/errno.h>
+>> +#include <linux/math.h>
+>> +#include <linux/string.h>
+>> +#include <linux/types.h>
+>> +
+>> +/**
+>> + * struct kho_ser_hdr - Header for serialized data structures in KHO.
+>> + * @size:        Total size in bytes (header + flags + payload).
+>> + * @nr_required: Number of required features known to the source kernel.
+>> + * @nr_optional: Number of optional features known to the source kernel.
+>> + * @flags:       Bitmask of present features (required, then optional).
+>> + */
+>> +struct kho_ser_hdr {
+>> +	__u32 size;
+>> +	__u16 nr_required;
+>> +	__u16 nr_optional;
+>> +	__aligned_u64 flags[];
+>> +};
+>
+> Nit: why __u32 and so on? This isn't a uAPI header.
+
+Yes, Received the same feedback by Pasha. I will update it. Thanks
+
+>
+>> +
+>> +static_assert(sizeof(struct kho_ser_hdr) == 8);
+>> +static_assert(__alignof__(struct kho_ser_hdr) == 8);
+>> +
+>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
+>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+>
+> That's not number of flags, that the number of bits in the bitmap.
+> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
+> + nr_optional.
+
+I could think three name
+
+KHO_SER_FLAGS_SIZE
+KHO_SER_FLAGS_LEN
+KHO_SER_FLAGS_WORDS
+
+which one is more clearer?
+
+>
+>> +
+>> +/**
+>> + * kho_ser_hdr_size - Calculate header size in bytes including flags.
+>> + * @fhdr: Pointer to the serialization header.
+>> + *
+>> + * Return: Size of the header and flags array in bytes.
+>> + */
+>> +static inline size_t kho_ser_hdr_size(const struct kho_ser_hdr *fhdr)
+>> +{
+>> +	return sizeof(*fhdr) + sizeof(__u64) *
+>> +		KHO_SER_NR_FLAGS(fhdr->nr_required, fhdr->nr_optional);
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_set_required - Mark a required feature present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to set.
+>> + */
+>> +static inline void kho_ser_set_required(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_required)
+>> +		fhdr->flags[feat / 64] |= 1ULL << (feat % 64);
+>
+> fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
+>
+> Is way more readable.
+>
+> Also,
+>
+> using the below avoids repeating this incantation multiple times.
+>
+> static inline void __kho_ser_set_bit(struct kho_ser_hdr *fhdr, unsigned int bit)
+> {
+> 	fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
+> }
+>
+> static inline bool __kho_ser_test_bit(const struct kho_ser_hdr *fhdr, unsigned int bit)
+> {
+> 	return fhdr->flags[BIT_ULL_WORD(bit)] & BIT_ULL_MASK(bit);
+> }
+>
+
+Yes it is more clean, Will update it thanks.
+
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_clear_required - Clear a required feature in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to clear.
+>> + */
+>> +static inline void kho_ser_clear_required(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_required)
+>> +		fhdr->flags[feat / 64] &= ~(1ULL << (feat % 64));
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_set_optional - Mark an optional feature present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to set.
+>> + */
+>> +static inline void kho_ser_set_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_optional) {
+>> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
+>> +
+>> +		fhdr->flags[bit / 64] |= 1ULL << (bit % 64);
+>> +	}
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_clear_optional - Clear an optional feature in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to clear.
+>> + */
+>> +static inline void kho_ser_clear_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_optional) {
+>> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
+>> +
+>> +		fhdr->flags[bit / 64] &= ~(1ULL << (bit % 64));
+>> +	}
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_has_required - Check if a required feature is present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to check.
+>> + *
+>> + * Return: True if the feature is present, false otherwise or if the index
+>> + *         exceeds the header's known required feature count.
+>> + */
+>> +static inline bool kho_ser_has_required(const struct kho_ser_hdr *fhdr,
+>> +					unsigned int feat)
+>> +{
+>> +	if (feat >= fhdr->nr_required)
+>> +		return false;
+>> +	return !!(fhdr->flags[feat / 64] & (1ULL << (feat % 64)));
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_has_optional - Check if an optional feature is present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to check.
+>> + *
+>> + * Return: True if the feature is present, false otherwise or if the index
+>> + *         exceeds the header's known optional feature count.
+>> + */
+>> +static inline bool kho_ser_has_optional(const struct kho_ser_hdr *fhdr,
+>> +					unsigned int feat)
+>> +{
+>> +	unsigned int bit;
+>> +
+>> +	if (feat >= fhdr->nr_optional)
+>> +		return false;
+>> +	bit = (unsigned int)fhdr->nr_required + feat;
+>> +	return !!(fhdr->flags[bit / 64] & (1ULL << (bit % 64)));
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_init - Initialize a serialization header and flags.
+>> + * @fhdr:          Pointer to the memory for the serialization header.
+>> + * @payload_size: Size of the payload structure in bytes.
+>> + * @nr_required:  Number of required features known by the caller.
+>> + * @nr_optional:  Number of optional features known by the caller.
+>> + */
+>> +static inline void __kho_ser_init(struct kho_ser_hdr *fhdr, __u32 payload_size,
+>> +				  __u16 nr_required, __u16 nr_optional)
+>
+> I really dislike all the __u32, __u16 and so on. This isn't uAPI code,
+> so should use plain u32, u16 and so on.
+
+Agreed and will update it.
+
+>
+>> +{
+>> +	__u32 nr_flags = KHO_SER_NR_FLAGS(nr_required, nr_optional);
+>
+> flags_size or something like that. nr_flags reads like number of
+> _actual_ flags.
+
+Yes, as mentioned above, I could think of flags_size, flags_len or
+flags_words.
+
+which one looks more clear?
+
+>
+>> +
+>> +	fhdr->size = sizeof(*fhdr) + sizeof(__u64) * nr_flags + payload_size;
+>> +	fhdr->nr_required = nr_required;
+>> +	fhdr->nr_optional = nr_optional;
+>> +	memset(fhdr->flags, 0, sizeof(__u64) * nr_flags);
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_payload - Return pointer to the payload following the header.
+>> + * @fhdr: Pointer to the serialization header.
+>> + *
+>> + * Return: Pointer to payload memory immediately after the flags array.
+>> + */
+>> +static inline void *__kho_ser_payload(const struct kho_ser_hdr *fhdr)
+>> +{
+>> +	return (void *)((const char *)fhdr + kho_ser_hdr_size(fhdr));
+>
+> return (void *)fhdr + kho_ser_hdr_size();
+>
+> does the same thing and is simpler.
+Yeah, Will update it.
+
+>
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_validate - Validate an incoming header against target capabilities.
+>> + * @fhdr:                Pointer to the serialization header.
+>> + * @target_nr_required: Number of required features supported by the target.
+>> + *
+>> + * Checks that the source did not set any required feature bits that the target
+>> + * kernel does not support (index >= @target_nr_required).
+>> + *
+>> + * Return: 0 if all required features are supported, or -EOPNOTSUPP on failure.
+>> + */
+>> +static inline int __kho_ser_validate(const struct kho_ser_hdr *fhdr,
+>> +				     __u16 target_nr_required)
+>> +{
+>> +	unsigned int i;
+>> +
+>> +	for (i = target_nr_required; i < fhdr->nr_required; i++) {
+>> +		if (fhdr->flags[i / 64] & (1ULL << (i % 64)))
+>
+> Same here, this incantation should go away.
+
+Yes, Agreed above. Thanks
+
+>
+>> +			return -EOPNOTSUPP;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/**
+>> + * DECLARE_KHO_SER - Register a serialized payload structure with KHO.
+>> + * @name:         Structure tag name (e.g. luo_ser).
+>> + * @payload_size: Compile-time expected size of struct @name in bytes.
+>> + * @nr_required:  Total number of defined required features.
+>> + * @nr_optional:  Total number of defined optional features.
+>> + *
+>> + * Size and 8-byte alignment are asserted under CONFIG_64BIT: KHO and LUO are
+>> + * 64-bit only, while !CONFIG_KEXEC_HANDOVER stubs pull ABI headers into
+>> + * 32-bit builds where u64 has 4-byte or 2-byte alignment.
+>> + */
+>> +#define DECLARE_KHO_SER(name, payload_size, nr_required, nr_optional)	\
+>> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
+>> +		      sizeof(struct name) == (payload_size),		\
+>> +		      "struct " #name " size mismatch");		\
+>> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
+>> +		      __alignof__(struct name) == 8,			\
+>> +		      "struct " #name " must be 8-byte aligned");	\
+>> +	extern struct kho_ser_hdr __kho_ser_hdr_##name;			\
+>> +	enum {								\
+>> +		__KHO_SER_SIZE_##name = (payload_size),			\
+>> +		__KHO_SER_NR_REQUIRED_##name = (nr_required),		\
+>> +		__KHO_SER_NR_OPTIONAL_##name = (nr_optional),		\
+>> +	}
+>
+> Yeah, I agree with Pasha and Chris. Plain types are much better.
+>
+Yes, agreed. Will remove it and use a proper variable name with a
+comment instead.
+
+
+Thanks for reviewing it.
+~Tarun
+
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
 
