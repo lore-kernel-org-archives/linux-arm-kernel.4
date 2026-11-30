@@ -2,105 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FA5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB60E606A337
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JFcZ4vPy;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i0Z7KHvv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OFwrTVod
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qnpSuRrx;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EmZ0FOxd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Esb+aIun
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wE0cjCaoJeoKN8nucdqk7pt1P3BRnsa3aMNrrh67tyg=; b=JFcZ4vPy9WPrDB
-	/kz31yFJG6GX3XSUA9fynGR1qYOniTf3kIGig0riGZ35XvnxnaV/Ooe7R0Qh6hB6XL7YLUCkm5vUK
-	L4NCn6bDKBrUKORSQalrcKa+kMEeDodE0lBXCj9bcWsdcUKTFU/tNTg9rBE0YLCacB38GeRgvISR8
-	E3N5YU7EksaxSQjz6j9j8gBkkV136TAP05xL3PVxrz57z2ovo2j6hSJTj68xQT1WX/V5zfDnA5aHg
-	SfXwuBHcCX6bxzyisGzvCpAIPNigQYBQ8dDiKjH+Mh18I/eVv4Ew5Y7noruDDRiZT6SdCe4RpChF0
-	pJ8IUZXwaBjUppJ0Ub5w==;
+	List-Owner; bh=u7hVwe+r/HGX+UD5SVGXnQFEioLS6KccyQC9HU/kw5g=; b=qnpSuRrxDqifXm
+	6Ayt9E89KfSSvXaHgNToGMAfykJ+TRzdTxVtA51pGI/5Zw8wAVpL271mW/h9YUonao9R2+yJWNFNO
+	SrJHimCk9yDPHMeMrt8YokItyxvnczC1t0+kbCmwBfTXwLCGiVRxsdHv4w/Dv/YzutUb+8eoe8JW5
+	RqlAKYlKrlDzWZ9FFG+g1FIV0uODF5Q8N3r5XA+utRnUhvFFproA/RD1rkcTXNYWq91IpF1WRZvyF
+	+p1jKWOZBOXS2DSupgNgNnDrfXvOqFI3gWFcOUfPKpiI/SAh41ZDtQly+6Icu4zeJceovDrG4XSlS
+	3OMcBxHXSQpnvxZVAR6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvZu-00000003Wym-3Pnx;
+	id 1xXvZu-00000003WyE-27eI;
 	Mon, 30 Nov 2026 07:13:34 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvZO-00000003Wra-0ZOL
+	id 1xXvZC-00000003WoY-2htQ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 07:13:09 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GQec1713908
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:13:01 GMT
+	Mon, 30 Nov 2026 07:12:54 +0000
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Garq1152387
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wE0cjCaoJeoKN8nucdqk7pt1P3BRnsa3aMNrrh67tyg=; b=i0Z7KHvvaKMlHwT1
-	m9LKiwAAelHsA6mSRERCsB9SOORGLiD5nuf12hmKMsGVzcpbNrtP8L5gYu5bSJV6
-	TaCYaQccCmPaY12Tf9cCQzPzLfJLgULTBzWqB1GUJjq6e2r75eZVJFnW2lSMDDd+
-	Z1ld5F5CATc4aPB20JOZSVqfwzeVw9VtLqKwky3TnUQMrdBMij3TcwL3Zv2DGkaC
-	7bZ+6fUEaWurDMmNz1PwVnFX+dtwnmpxbCDCg81XtPxd5EK/Mp4NWoo32Gs8lojd
-	xvqQTTZlGNLWXrRvX2F8hEm1bleUZ5uMacVnWiYmsBdstrsbhW1J+SPNXq23HlJm
-	ivHKeg==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q63547g-1
+	u7hVwe+r/HGX+UD5SVGXnQFEioLS6KccyQC9HU/kw5g=; b=EmZ0FOxdxvI9u5oa
+	Q/Mz0WLL6yo/73RUiKCwduSfvVjtm1iUH/T3JyF/Xcm5oAjiJTQpKrS/bxE5p7os
+	qTf86y6FyjhhvgND6Cl3mWn3fBdCZMYH30SDqs1jIS2/o2jyBIGj02zG77IZ76ml
+	etRS1dfzvxSbtRr43nwTDUf0YF1IjtR3nrmJjW1ZN8YvvoDxVcF7Y5uuO3WlWDNp
+	YhtAgtKWHdNEHhxtW1QW4k44HJlOcYM7VElCikt6UJLX7L8j/mZBRE8XhG4fnEmG
+	/PEzDpDv4XQ9df2gtIAWA3DdBg6g1f/xsS8UoN7xzYrwmpHXMGkr1ocYPji6AUvQ
+	zpm4ww==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qqen2sq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:13:01 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-89f84753b43so7820317b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 23:13:01 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:49 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd4dafdcf3so3999648a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 23:12:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796022781; x=1796627581; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1796022769; x=1796627569; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wE0cjCaoJeoKN8nucdqk7pt1P3BRnsa3aMNrrh67tyg=;
-        b=OFwrTVod2zMj0/2SWKl0x7qMAwz0uUb+5GORobg6MzUG3E60gTZRb1dsiy/9g67wUq
-         njQrjYvZmiqEfqmvcKVn1i419i9QNF+Ao2Yzy/T7p3anKggyi1FY64k6q9x7im6oW4e2
-         3gYfMtTtm8cHzyymxeO7xzNxMDttXMRGKLkpkT8q+kUZH+NK5CSeUHCTAQgov4SxKq+n
-         gkuih8RRxU2s6293+zFevnOewKdWmwFTkQDq/Ffah9DCVwNpCWQ30snFbP5aKghvxba3
-         75R97h6UKqNDluOp9yZHUfoBM+fsKw8qFmXCeFjngEO7EuS8pJpudIXHEMOWwGMGcVCB
-         qHeg==
+        bh=u7hVwe+r/HGX+UD5SVGXnQFEioLS6KccyQC9HU/kw5g=;
+        b=Esb+aIunUeBxjSvYDb4Cr5nJW2TUx/Y4CMKgRntqgLSgCKdyy4Cy0RwUceqnmUi94u
+         J4KOU9AAaFNrMSNb1rT56tW9U8lfy4+Iks2Yg9U6sP++cEWa1r1lxqNZA6nRx/WpTd8m
+         b7u2L084r4C3ZtZawKHo88zneak98tRvCkIJ9czhDb2qTf5R+w7Joozbm6/dwdlWS6xg
+         V6sECBWHA5VjZlVaz0OK/5I3MYIsp3UjgNsupZAbZ36yTxJDHWsggUzl9wSIOqzRc/yD
+         LDktKwTeFPxJTYHDeMnDvOWBk0Qgjdw+jRRxAJAbO7up47KQGtUL/wcrvbtMQTX2G0+r
+         0jnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022781; x=1796627581;
+        d=1e100.net; s=20260707; t=1796022769; x=1796627569;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wE0cjCaoJeoKN8nucdqk7pt1P3BRnsa3aMNrrh67tyg=;
-        b=KmZ+RBAmt3JmHBfjhRvdoEkFH5vUoHA7JU8xHOoDoardC6713+YtiKIdAPL/vn7QDS
-         QbyOzz0AoqUvCy0X7xlpXt5YDAZb1K0z0pEgxLVeLQ7Jao/a3YCxfCw4n3vb9AT5Ks+0
-         oubwdSpKKR8iCsyTaZ8rJKTi0+URPMbxQt5QmkfWzWVBwS7yHX2ykR0/wMD2or+mve46
-         eold6d3YTg3N1eG98g3Est+QZON1ZGjDfncYe4a8QXMUW/4bPnF1oazJCiqv5V1QUuTe
-         AiBjH/jLzyCTXJ/3J1qlhkSFvIWWGHc1bixX5o8soT802GWagMoi5sguv0tohK+Ua9xn
-         069A==
-X-Forwarded-Encrypted: i=1; AL+hErHGnTtD3v2Zs6S/MeAy10pMAdRPWzLpL9RpswIP8l7tA8Wvdu9ZqoZMkPrTNX3RFb7qzUwkS5YcBHEkrePMQI/m@lists.infradead.org
-X-Gm-Message-State: APuU4Z+NAOOmiSzbkLsCMChsTA04XN6rdDt+1dKwUCFCLBsOKXpdX7Vf
-	Fs3ci+/5d66gkC655Djs7P1YbTBRxpG1l2XcRo2wGHU+0Ge2/nh2nooii9wEqx+7qjRtSEzKisT
-	WU/pPPg7wrk8VhcRLVh2M/cRrvgIjt5Gd29QRSXDSSH3BhBkYXhg+IyuX/h6uY797axpiP72nxN
-	L9Nw==
-X-Gm-Gg: AZFdTZdeox1IaCe4d+NSdgzv9CuD/d79tdqR1kX4kwlNo+YRvBTzIR/dTbKhLgCjFa+
-	irBn1MV8uM1q5wuP7bM51Ye4ipfuanKCNjgCrTvIwd42/C15rjHbKxxCCjhvmntR8Sgj8zqTLSC
-	eFNYEHdbkKFfU1XGMsHJvZhlflzTSMNal8jN2r+MSlU13qrgcyxWYbuNPQRQTZLiO8jx5LO18wX
-	nbDnpzqbgoHTPlcBhTeTVuG7PcsjFlHToaYkKkJmqnBlq9csUexcJepqGfOvv8Md8T7RHW1Se59
-	pgyV2VfO5uPNW6c9a2A3/lq+f+qH32ljoBpkofIF6d9ra1wcO+shKGleofA650FgQMvyux485nm
-	1TIsnU1FfAvspfgRC1RSFGz8sPUWewOQ/IEeg2IiiG1guIi03tjfMHGkyCSmHgEAzaoie32iCmG
-	NJvVLOzfbkskCCbx+ntZcx7dt7q6+V6NIoio8=
-X-Received: by 2002:a05:6a00:2ea9:b0:8a0:3685:239d with SMTP id d2e1a72fcca58-8c8793b8cf9mr31768034b3a.1.1796022780388;
-        Sun, 29 Nov 2026 23:13:00 -0800 (PST)
-X-Received: by 2002:a05:6a00:2ea9:b0:8a0:3685:239d with SMTP id d2e1a72fcca58-8c8793b8cf9mr31767997b3a.1.1796022779725;
-        Sun, 29 Nov 2026 23:12:59 -0800 (PST)
+        bh=u7hVwe+r/HGX+UD5SVGXnQFEioLS6KccyQC9HU/kw5g=;
+        b=hHblPDvzaMN4INdZgwiMdtqgokD+Dd3vdx7R8P1rw0eww3oQS8fXRzP57YfzVZ+fcf
+         DP83ut7rG4SdqO0gdbC3B270lcdYoOm0xK1kvGjCapsQlu2cjOFBsgyfNovDCibB5w5k
+         lMleKmLO9JZ/ydrm0hwzfbT8NbMgImkBvxAoxuXGzjd+DUQHQbN356rITl0NkP5uTD5T
+         d+CApk0fLevu8hbZ5LFsMeEp9+kz9V3ciJI6/lbNy/CZEiWGdi9TDTu+ygH4JiX9MufZ
+         xkfUFqhvdoQY7QYT97nF1lZsld3MTy/hfJjsGJZ871akqiEMBGysLQ0T0z5zaRk6XPNz
+         yukA==
+X-Forwarded-Encrypted: i=1; AL+hErEQDWUz5NE52hqeP7OCf6Ru5jzCstJnyq+bHaM+K75M2kcE7wh9rtvm33gKCTCaLqhqPS23G9KJN9jB5roweiyz@lists.infradead.org
+X-Gm-Message-State: APuU4Z/gxSP3QexpbaT1ynTuOFF24USJK6cvM2OgOTcHc170qr1mYQoD
+	Nq4o7a46ziph7vGcVUk9qqiVbehvMCMVq+ipOzAHUhkMJ3/jzqBm9Pr4zGdbN0CQQuLrfcpMkHE
+	cU1/JLkjWaqKNJEJ1j4dGHRpLdAPkvQFxkf/pYJOdoETOrX6acd/kWxYMFv4HpNtnOX3uFTEA7F
+	Qehw==
+X-Gm-Gg: AZFdTZdwmwzPhAM20KWm0leMf7wHvhw7BaWGQfdgvTNJBwWEp6OkjsxpRHgCtV1/n8O
+	ll8L/H4R5X0y9Dsaa+8Em49PclUAtf2SYKXlPA6+nr0ETUABy1Baif6HNYPcs7LX7QSnlZ8jo+7
+	fRmeoUfyaT5N46l2gro/JgNJB/9aMIuCwi1GBusI+BSZFKJRfM4MFtMlzEcjz6rhpSfZo09Tsru
+	2AmuSfrKl/gUyY4rL5wlHC1125og7nX8YHw7FYIhWD9gtLEDL3x4/jMqFXjGM0nrR1yzYpp2Iba
+	Tzor5Kn1orJWf3U/Taf8HqMMQWefjRDmkfll5cz6LV8WlELgpdXofrKiuVOb+Ohd+BgJkp7aZmR
+	yyEUZPQFRy0gjwAaXuOOHTQ+WDlhtnNjHel3SkKPYYd+PFdHyixyAoBSSeaHCumEayqCPVquuO8
+	fz679b/WVYg7OVCcNzpkiyT0X9mJdvZxYUIDc=
+X-Received: by 2002:a05:6a20:e593:b0:3cd:3e77:1dcd with SMTP id adf61e73a8af0-4014a271f38mr34975536637.1.1796022768813;
+        Sun, 29 Nov 2026 23:12:48 -0800 (PST)
+X-Received: by 2002:a05:6a20:e593:b0:3cd:3e77:1dcd with SMTP id adf61e73a8af0-4014a271f38mr34975493637.1.1796022768243;
+        Sun, 29 Nov 2026 23:12:48 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.54
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:12:59 -0800 (PST)
+        Sun, 29 Nov 2026 23:12:47 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 15:11:36 +0800
-Subject: [PATCH v2 8/8] coresight: tmc: add QECP owned TMC driver
+Date: Mon, 30 Nov 2026 15:11:34 +0800
+Subject: [PATCH v2 6/8] coresight: qcom: add QECP owned STM driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-introduce-qcom-qecp-feature-v2-8-dff9ae87327b@oss.qualcomm.com>
+Message-Id: <20261130-introduce-qcom-qecp-feature-v2-6-dff9ae87327b@oss.qualcomm.com>
 References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -121,44 +121,44 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022726; l=30090;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022726; l=22166;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=mG2YzuPEt00zo1FxnNDxhCMB6xGPUjWegKHGrnF/SCQ=;
- b=ESeT8b3oAainKhkOjFEGXJ3YCczcROdwY69fjQIssuYLFjEizq9MKLO0WOAckp/4fsZ/1WleW
- +MeSRO69D4VBk6qrBe1g4S0cOgLJlsfJg8/0odtVZOh6xDZwtfV24T+
+ bh=X0gdyClSNsAD+2FW0pZGBZ3JjLm0v+bDBXu+cBSTvq4=;
+ b=hCbjZHUJUKV9LQDf5i5qpSjP7HghWVqS7d4oWUJReapqzWK/pJB7ygKgGsDvUoSsDCSXorrMD
+ bpGlTmna7WYCLKXH7sBrvlBy0EobCdrk82v0wJmUONHO1QPOeNTWFod
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfXyrLAdqwjV5fg
- gU0oQ3T6GlYXmSZq611+v7s8U57H/qtO22h1sJ6pmQJHHJn8EEkVALFiFAvA5maLJBc3qZ8zDbP
- fIQlTynTbmPPJwgDRIo7aArVEbUIqxA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX6Qf+oczlIOz1
- 5iWMGFptVmI+MoTMQ3sli4Otf9f30+1kiaAtIxY6dOVA0x2dvXn+TBOusGIoRcP7q5DploepqSK
- gwryaCBUevC15/bX0eAuIescXtWXuomGJkNKIVrSnWssQzGzjnrzcpyzoC57Xo6WtCQMZ/oDwLw
- D4J0JO5mivMlN0aDB1Qpn0bKO8gzV7GCHHzeAEXxc4VStEFfrji56qXETFgKkdo5ExXUdRvFolu
- AQPhx9v/DSKNMYfC1LT6kB11YJZwUmN0pD11JzvbRoShM6niaLKKSAUeJ2AquWlAAvRX5Uku7TF
- wpPfUwhbiWt2ko4WnRWCwuV6IHVfWCSScSJIWUweVK22LdDjdZp4ce1c3g9C/uWEpwA68IB3iSh
- 25JeYaBTGDRFFEkFl4t+Ba0Wy6kseF3NJVet6+7rAaczj2In1l4CyxxqznG5zYdvLfvJLYzvqrm
- c0LjXkCBoXbWBZjfaYw==
-X-Proofpoint-ORIG-GUID: ZPr7ynbfMERttN7AfFCKcEACPAposg40
-X-Authority-Analysis: v=2.4 cv=WtO+otfv c=1 sm=1 tr=0 ts=6b0d21fd cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-GUID: ZEpwmOh_ZpJUBCBaLLB3y--38-63kmil
+X-Authority-Analysis: v=2.4 cv=Uv/2pOwB c=1 sm=1 tr=0 ts=6b0d21f1 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=wBzArN-benLP8tGurE8A:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-GUID: ZPr7ynbfMERttN7AfFCKcEACPAposg40
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=hWSllNC0E8almZlFYYIA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-ORIG-GUID: ZEpwmOh_ZpJUBCBaLLB3y--38-63kmil
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX5LT5Zo4lNKYv
+ MyT/TtF1TY7XyI2pr8CIUx5cCUTxRBlFxblcReR3EacvSFc5pEC9jLBoDaLlAa8TyFV/gT+OgtP
+ 8j/IcO3tEFYy+mBO8oSdg8CCKVBEIPZ/sflphCKW4U1haImNcnZopRM554cmNo+kUZqtTf1k2xr
+ XmedVCN/LqEf7V2cBCiBbHXZDCfnIQjc+GUT67FefSlQwa64R2fkCHc7xRWP8v48pEbJM3DsSu/
+ +LPhEPy8B8yPHBzvgZjBZh6gMDl/etiill3rsnmk4a3WWbsEQpBPltm0dh9tHKvaKx1LvO5STr5
+ zBaDq01lcEcxWsssuBVl5uVoRY3zQ2wuv2Mdv/pfOlZPLd1ibfzjGqWQGpY0IGt93KwlSQm8MTz
+ E+gDrccLI+GL13ZqJobHwMyOkbE0TPJmDJSSb7bWvaJ9CVt7q3WSvxAIXEBOzyjiKAixfFp8bS5
+ 9z9mNhmwgX1nAxq+EfA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfXxVu3sloprGj/
+ QMwh0G7Jj/vJd9dquPDMbWjt2QcNFEH+fkmw2l03AxWnIKJWIPIK4k207Sf7oeRzSsFQjcg/Lbp
+ OCBb9c76O2R6VLQTZEpgQl+ZLXQM/e8=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ adultscore=0 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2611300028
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_231305_065290_386745BB 
-X-CRM114-Status: GOOD (  29.09  )
+X-CRM114-CacheID: sfid-20261129_231250_753310_21233001 
+X-CRM114-Status: GOOD (  30.08  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -178,793 +178,507 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the Qualcomm Hawi and Maili SoCs, a CoreSight TMC is owned by the
-Qualcomm Embedded Co-Processor (QECP). Its registers are not accessible
-from the application processor; the QECP firmware configures, enables
-and disables the TMC on request over the Qualcomm Debug Control Protocol
-(QDCP).
+On the Qualcomm Hawi and Maili SoCs, a CoreSight STM is owned by the
+Qualcomm Embedded Co-Processor (QECP). Its control registers are not
+accessible from the application processor; the QECP firmware enables
+and disables the STM on request over the Qualcomm Debug Control
+Protocol (QDCP). The stimulus ports remain accessible for writing trace
+data.
 
-Add a driver for this TMC, as a separate module using the QDCP client
-library. The TMC configuration is read from DEVID through the firmware,
-and only the ETR configuration is supported, in sysfs mode. The trace
-buffer is allocated by the kernel, handed to the firmware, and read
-through the TMC device node with the generic ETR sysfs buffer handling.
-The firmware identifies the TMC by the base address of its register
-region, which is not mapped. The trigger_cntr attribute is not exposed,
-as the driver does not program TMC_TRG.
+Add a driver for this STM using the QDCP client library. Trace data is
+written to the stimulus ports through the generic STM framework, once
+the firmware has confirmed the STM is enabled, as the firmware owns its
+clocks and power. The number of stimulus ports and the fundamental data
+size are read from STMDEVID and STMSPFEAT2R through the firmware. The
+firmware identifies the STM by the base address of its control register
+region, which is not mapped.
 
-Export the sysfs buffer helpers, the common ETR probe initialisation and
-the ETR and TMC attribute groups of the TMC driver for the new driver,
-and add tmc_etr_get_ffcr() for the FFCR value programmed when enabling
-an ETR.
-
-The firmware may write into the trace buffer until it confirms a stop,
-so the buffer is only released once the stop is confirmed, and the ETR
-is also stopped on shutdown.
+If the firmware does not confirm a stop, the trace ID is kept allocated
+on removal, so that no other source reuses an ID the firmware may still
+apply.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/Kconfig              |  17 +
- drivers/hwtracing/coresight/Makefile             |   1 +
- drivers/hwtracing/coresight/coresight-tmc-core.c |   8 +-
- drivers/hwtracing/coresight/coresight-tmc-etr.c  |  32 +-
- drivers/hwtracing/coresight/coresight-tmc-qdcp.c | 734 +++++++++++++++++++++++
- drivers/hwtracing/coresight/coresight-tmc.h      |   8 +
- 6 files changed, 787 insertions(+), 13 deletions(-)
+ drivers/hwtracing/coresight/Kconfig                |  17 +
+ drivers/hwtracing/coresight/Makefile               |   2 +
+ .../hwtracing/coresight/coresight-qcom-qdcp-stm.c  | 614 +++++++++++++++++++++
+ 3 files changed, 633 insertions(+)
 
 diff --git a/drivers/hwtracing/coresight/Kconfig b/drivers/hwtracing/coresight/Kconfig
-index 0f47b7da37f4..48ebc4b93d43 100644
+index 6a4239ebb582..0f47b7da37f4 100644
 --- a/drivers/hwtracing/coresight/Kconfig
 +++ b/drivers/hwtracing/coresight/Kconfig
-@@ -59,6 +59,23 @@ config CORESIGHT_CATU
- 	   To compile this driver as a module, choose M here: the
- 	   module will be called coresight-catu.
+@@ -119,6 +119,23 @@ config ETM4X_IMPDEF_FEATURE
+ 	  ETM 4.x tracer module that can't reduce commit rate automatically.
+ 	  This avoids overflow between the ETM tracer module and the cpu core.
  
-+config CORESIGHT_TMC_QDCP
-+	tristate "Qualcomm QECP owned TMC driver"
-+	depends on CORESIGHT_LINK_AND_SINK_TMC
++config CORESIGHT_QCOM_QDCP_STM
++	tristate "Qualcomm QECP owned CoreSight STM driver"
 +	depends on ARCH_QCOM || COMPILE_TEST
 +	depends on NET
++	select CORESIGHT_LINKS_AND_SINKS
 +	select QCOM_QDCP
++	select STM
 +	help
-+	  This driver supports the CoreSight TMC owned by the Qualcomm
-+	  Embedded Co-Processor (QECP) on some Qualcomm SoCs. The TMC is
-+	  configured, enabled and disabled by the QECP firmware over the
-+	  Qualcomm Debug Control Protocol (QDCP). Only a TMC configured as an
-+	  ETR is supported, in sysfs mode, with its trace buffer allocated by
-+	  the kernel.
++	  This driver supports the CoreSight System Trace Macrocell (STM) owned
++	  by the Qualcomm Embedded Co-Processor (QECP) on some Qualcomm SoCs.
++	  Trace data is written to the STM stimulus ports directly, while the
++	  STM is enabled and disabled by the QECP firmware over the Qualcomm
++	  Debug Control Protocol (QDCP).
 +
 +	  To compile this driver as a module, choose M here: the module will
-+	  be called coresight-tmc-qdcp.
++	  be called coresight-qcom-qdcp-stm.
 +
- config CORESIGHT_SINK_TPIU
- 	tristate "Coresight generic TPIU driver"
- 	depends on CORESIGHT_LINKS_AND_SINKS
+ config CORESIGHT_STM
+ 	tristate "CoreSight System Trace Macrocell driver"
+ 	depends on (ARM && !(CPU_32v3 || CPU_32v4 || CPU_32v4T)) || ARM64
 diff --git a/drivers/hwtracing/coresight/Makefile b/drivers/hwtracing/coresight/Makefile
-index d97e334fe1fc..1bc462e965a6 100644
+index ab16d06783a5..d97e334fe1fc 100644
 --- a/drivers/hwtracing/coresight/Makefile
 +++ b/drivers/hwtracing/coresight/Makefile
-@@ -48,6 +48,7 @@ obj-$(CONFIG_CORESIGHT_QCOM_QDCP_STM) += coresight-qcom-qdcp-stm.o
+@@ -23,6 +23,7 @@ condflags := \
+ subdir-ccflags-y += $(condflags)
+ 
+ CFLAGS_coresight-stm.o := -D__DISABLE_TRACE_MMIO__
++CFLAGS_coresight-qcom-qdcp-stm.o := -D__DISABLE_TRACE_MMIO__
+ 
+ obj-$(CONFIG_CORESIGHT) += coresight.o
+ coresight-y := coresight-core.o  coresight-etm-perf.o coresight-platform.o \
+@@ -43,6 +44,7 @@ coresight-etm3x-y := coresight-etm3x-core.o coresight-etm-cp14.o \
+ obj-$(CONFIG_CORESIGHT_SOURCE_ETM4X) += coresight-etm4x.o
+ coresight-etm4x-y := coresight-etm4x-core.o coresight-etm4x-sysfs.o \
+ 			coresight-etm4x-cfg.o
++obj-$(CONFIG_CORESIGHT_QCOM_QDCP_STM) += coresight-qcom-qdcp-stm.o
  obj-$(CONFIG_CORESIGHT_STM) += coresight-stm.o
  obj-$(CONFIG_CORESIGHT_CPU_DEBUG) += coresight-cpu-debug.o
  obj-$(CONFIG_CORESIGHT_CATU) += coresight-catu.o
-+obj-$(CONFIG_CORESIGHT_TMC_QDCP) += coresight-tmc-qdcp.o
- obj-$(CONFIG_CORESIGHT_CTI) += coresight-cti.o
- obj-$(CONFIG_CORESIGHT_TRBE) += coresight-trbe.o
- obj-$(CONFIG_CORESIGHT_TPDM) += coresight-tpdm.o
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-core.c b/drivers/hwtracing/coresight/coresight-tmc-core.c
-index 2361bb3d652f..27be21f6bc95 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-core.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-core.c
-@@ -564,9 +564,10 @@ static struct attribute *coresight_tmc_attrs[] = {
- 	NULL,
- };
- 
--static const struct attribute_group coresight_tmc_group = {
-+const struct attribute_group coresight_tmc_group = {
- 	.attrs = coresight_tmc_attrs,
- };
-+EXPORT_SYMBOL_GPL(coresight_tmc_group);
- 
- /* trigger_cntr is programmed directly into the TMC_TRG register */
- static struct attribute *coresight_tmc_trg_attrs[] = {
-@@ -737,8 +738,8 @@ static u32 tmc_etr_get_max_burst_size(struct device *dev)
-  * support and DMA mask. The unadvertised capabilities must already be
-  * set with tmc_etr_init_caps().
-  */
--static int tmc_etr_probe_common(struct device *dev,
--				struct tmc_drvdata *drvdata, u32 devid)
-+int tmc_etr_probe_common(struct device *dev, struct tmc_drvdata *drvdata,
-+			 u32 devid)
- {
- 	int rc;
- 	u32 dma_mask = 0;
-@@ -780,6 +781,7 @@ static int tmc_etr_probe_common(struct device *dev,
- 	mutex_init(&drvdata->idr_mutex);
- 	return 0;
- }
-+EXPORT_SYMBOL_GPL(tmc_etr_probe_common);
- 
- static void register_crash_dev_interface(struct tmc_drvdata *drvdata,
- 					 const char *name)
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-index 3f1b4f5b011c..a247edeafc0a 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-@@ -1070,6 +1070,18 @@ static void tmc_sync_etr_buf(struct tmc_drvdata *drvdata)
- 	tmc_etr_sync_buf_from_state(drvdata, &state);
- }
- 
-+/* FFCR value to program when enabling the ETR */
-+u32 tmc_etr_get_ffcr(struct tmc_drvdata *drvdata)
-+{
-+	u32 ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
-+		   TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
-+
-+	if (drvdata->stop_on_flush)
-+		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
-+	return ffcr;
-+}
-+EXPORT_SYMBOL_GPL(tmc_etr_get_ffcr);
-+
- static int __tmc_etr_enable_hw(struct tmc_drvdata *drvdata)
- {
- 	u32 axictl, sts, ffcr;
-@@ -1118,10 +1130,7 @@ static int __tmc_etr_enable_hw(struct tmc_drvdata *drvdata)
- 		writel_relaxed(sts, drvdata->base + TMC_STS);
- 	}
- 
--	ffcr = TMC_FFCR_EN_FMT | TMC_FFCR_EN_TI | TMC_FFCR_FON_FLIN |
--		TMC_FFCR_FON_TRIG_EVT | TMC_FFCR_TRIGON_TRIGIN;
--	if (drvdata->stop_on_flush)
--		ffcr |= TMC_FFCR_STOP_ON_FLUSH;
-+	ffcr = tmc_etr_get_ffcr(drvdata);
- 	writel_relaxed(ffcr, drvdata->base + TMC_FFCR);
- 
- 	writel_relaxed(drvdata->trigger_cntr, drvdata->base + TMC_TRG);
-@@ -1188,6 +1197,7 @@ ssize_t tmc_etr_get_sysfs_trace(struct tmc_drvdata *drvdata,
- 		offset -= etr_buf->size;
- 	return tmc_etr_buf_get_data(etr_buf, offset, actual, bufpp);
- }
-+EXPORT_SYMBOL_GPL(tmc_etr_get_sysfs_trace);
- 
- static struct etr_buf *
- tmc_etr_setup_sysfs_buf(struct tmc_drvdata *drvdata)
-@@ -1196,16 +1206,15 @@ tmc_etr_setup_sysfs_buf(struct tmc_drvdata *drvdata)
- 				 0, cpu_to_node(0), NULL);
- }
- 
--static void
--tmc_etr_free_sysfs_buf(struct etr_buf *buf)
-+void tmc_etr_free_sysfs_buf(struct etr_buf *buf)
- {
- 	if (buf)
- 		tmc_free_etr_buf(buf);
- }
-+EXPORT_SYMBOL_GPL(tmc_etr_free_sysfs_buf);
- 
--static void
--tmc_etr_sync_sysfs_buf_from_state(struct tmc_drvdata *drvdata,
--				  const struct tmc_etr_hw_state *state)
-+void tmc_etr_sync_sysfs_buf_from_state(struct tmc_drvdata *drvdata,
-+				       const struct tmc_etr_hw_state *state)
- {
- 	struct etr_buf *etr_buf = drvdata->etr_buf;
- 
-@@ -1223,6 +1232,7 @@ tmc_etr_sync_sysfs_buf_from_state(struct tmc_drvdata *drvdata,
- 							  etr_buf->offset);
- 	}
- }
-+EXPORT_SYMBOL_GPL(tmc_etr_sync_sysfs_buf_from_state);
- 
- static void tmc_etr_sync_sysfs_buf(struct tmc_drvdata *drvdata)
- {
-@@ -1258,7 +1268,7 @@ void tmc_etr_disable_hw(struct tmc_drvdata *drvdata)
- 	drvdata->etr_buf = NULL;
- }
- 
--static struct etr_buf *tmc_etr_get_sysfs_buffer(struct coresight_device *csdev)
-+struct etr_buf *tmc_etr_get_sysfs_buffer(struct coresight_device *csdev)
- {
- 	int ret = 0;
- 	unsigned long flags;
-@@ -1317,6 +1327,7 @@ static struct etr_buf *tmc_etr_get_sysfs_buffer(struct coresight_device *csdev)
- 		tmc_etr_free_sysfs_buf(free_buf);
- 	return ret ? ERR_PTR(ret) : drvdata->sysfs_buf;
- }
-+EXPORT_SYMBOL_GPL(tmc_etr_get_sysfs_buffer);
- 
- static int tmc_enable_etr_sink_sysfs(struct coresight_device *csdev)
- {
-@@ -2110,3 +2121,4 @@ static struct attribute *coresight_etr_attrs[] = {
- const struct attribute_group coresight_etr_group = {
- 	.attrs = coresight_etr_attrs,
- };
-+EXPORT_SYMBOL_GPL(coresight_etr_group);
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-qdcp.c b/drivers/hwtracing/coresight/coresight-tmc-qdcp.c
+diff --git a/drivers/hwtracing/coresight/coresight-qcom-qdcp-stm.c b/drivers/hwtracing/coresight/coresight-qcom-qdcp-stm.c
 new file mode 100644
-index 000000000000..0c73d2834be2
+index 000000000000..f8539bffb291
 --- /dev/null
-+++ b/drivers/hwtracing/coresight/coresight-tmc-qdcp.c
-@@ -0,0 +1,734 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/drivers/hwtracing/coresight/coresight-qcom-qdcp-stm.c
+@@ -0,0 +1,614 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + *
-+ * Qualcomm QECP owned CoreSight TMC driver. The TMC registers are owned by
-+ * the QECP firmware, which configures, enables and disables the TMC over
-+ * QDCP. Only the ETR configuration is supported, its trace buffer is
-+ * allocated and read through the generic TMC ETR sysfs buffer handling.
++ * Qualcomm QECP owned CoreSight STM driver. The STM control registers are
++ * owned by the QECP firmware, which enables and disables the STM over QDCP.
++ * The stimulus ports are written directly.
 + */
 +
++#include <linux/bitmap.h>
 +#include <linux/coresight.h>
-+#include <linux/fs.h>
-+#include <linux/iommu.h>
-+#include <linux/miscdevice.h>
++#include <linux/coresight-stm.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/log2.h>
++#include <linux/mm.h>
 +#include <linux/module.h>
 +#include <linux/mutex.h>
 +#include <linux/of.h>
++#include <linux/perf_event.h>
 +#include <linux/platform_device.h>
 +#include <linux/property.h>
-+#include <linux/soc/qcom/qdcp.h>
-+#include <linux/uaccess.h>
++#include <linux/stm.h>
++#include <linux/string.h>
 +
 +#include "coresight-priv.h"
-+#include "coresight-tmc.h"
++#include <linux/soc/qcom/qdcp.h>
++#include "coresight-trace-id.h"
 +
-+#define TMC_QDCP_SERVICE_TIMEOUT_MS	10000
++#define QDCP_STM_BYTES_PER_CHANNEL	256
++#define QDCP_STM_SERVICE_TIMEOUT_MS	10000
++#define QDCP_STM_PKT_TYPE_DATA		0x98
++#define QDCP_STM_PKT_TYPE_FLAG		0xe8
++
++#define qdcp_stm_channel_addr(drvdata, channel) \
++	((drvdata)->stimulus_base + \
++	 ((channel) * QDCP_STM_BYTES_PER_CHANNEL))
++#define qdcp_stm_channel_off(type, options)	((type) & ~(options))
 +
 +/**
-+ * struct tmc_qdcp_match_data - SoC specific QECP TMC description
-+ * @svc:	QDCP service controlling the TMC.
++ * struct qdcp_stm_match_data - SoC specific QECP STM description
++ * @svc:	QDCP service controlling the STM.
 + */
-+struct tmc_qdcp_match_data {
++struct qdcp_stm_match_data {
 +	struct qdcp_service	svc;
 +};
 +
 +/**
-+ * struct tmc_qdcp_drvdata - QECP owned TMC data
-+ * @tmc:	generic TMC data, used by the shared TMC helpers.
-+ * @client:	QDCP client used to control the TMC.
-+ * @tmc_id:	firmware identifier of the TMC, the base address of its
-+ *		registers.
-+ * @lock:	serializes the firmware requests with the sink state.
-+ * @fw_started:	ETR only: firmware confirmed the ETR was enabled with
-+ *		@tmc.etr_buf, so its read and write pointers describe the
-+ *		trace data.
-+ *
-+ * For an ETR, @tmc.etr_buf is the buffer the firmware may be writing into.
-+ * It is only cleared once the firmware confirmed the ETR is stopped, so a
-+ * non NULL @tmc.etr_buf with the sink disabled means a stop is pending and
-+ * the buffer must not be freed or replaced.
++ * struct qcom_qdcp_stm_drvdata - QDCP STM source data.
++ * @stm: generic STM interface handle.
++ * @csdev: CoreSight source device.
++ * @stimulus_base: mapped AP-visible STM stimulus aperture.
++ * @stimulus_phys: physical base of the STM stimulus aperture.
++ * @guaranteed: per-channel guaranteed/invariant delivery bitmap.
++ * @client: QDCP client used to control the STM.
++ * @source_id: firmware identifier of the STM, the base address of its
++ *	control registers.
++ * @lock: serializes the firmware requests and @fw_stop_failed.
++ * @fw_enabled: firmware confirmed the STM is enabled, so the stimulus ports
++ *	can be written.
++ * @traceid: CoreSight ATID assigned to this source.
++ * @fw_stop_failed: the last firmware stop was not confirmed, so firmware may
++ *	still be tagging trace with @traceid.
++ * @numsp: number of stimulus ports.
++ * @write_bytes: maximum naturally aligned stimulus write size.
++ * @port_mask: stimulus port enable mask sent to firmware. Like the STMSPER
++ *	register it mirrors, this is a 32-bit mask applied per 32-port group,
++ *	so enabling every bit covers all ports regardless of @numsp.
 + */
-+struct tmc_qdcp_drvdata {
-+	struct tmc_drvdata	tmc;
++struct qcom_qdcp_stm_drvdata {
++	struct stm_data		stm;
++	struct coresight_device	*csdev;
++	void __iomem		*stimulus_base;
++	phys_addr_t		stimulus_phys;
++	unsigned long		*guaranteed;
 +	struct qdcp_client	*client;
-+	u64			tmc_id;
-+	/* Serializes the firmware requests with the sink state */
++	u64			source_id;
++	/* Serializes the firmware requests and @fw_stop_failed */
 +	struct mutex		lock;
-+	bool			fw_started;
++	bool			fw_enabled;
++	u8			traceid;
++	bool			fw_stop_failed;
++	u32			numsp;
++	u32			write_bytes;
++	u32			port_mask;
 +};
 +
-+static struct tmc_qdcp_drvdata *to_tmc_qdcp(struct tmc_drvdata *drvdata)
++static bool qdcp_stm_addr_unaligned(const void *addr, u8 write_bytes)
 +{
-+	return container_of(drvdata, struct tmc_qdcp_drvdata, tmc);
++	return (unsigned long)addr & (write_bytes - 1);
 +}
 +
-+/*
-+ * The TMC registers are only accessible from the QECP, nothing may access
-+ * them through csdev->access.
-+ */
-+static u64 tmc_qdcp_access_read(u32 offset, bool relaxed, bool _64bit)
++static void qdcp_stm_send(void __iomem *addr, const void *data,
++			  u32 size, u8 write_bytes)
 +{
-+	WARN_ONCE(1, "QDCP TMC register 0x%x is not accessible\n", offset);
++	u8 payload[8];
++
++	if (qdcp_stm_addr_unaligned(data, write_bytes)) {
++		memcpy(payload, data, size);
++		data = payload;
++	}
++
++	switch (size) {
++#ifdef CONFIG_64BIT
++	case 8:
++		writeq_relaxed(*(u64 *)data, addr);
++		break;
++#endif
++	case 4:
++		writel_relaxed(*(u32 *)data, addr);
++		break;
++	case 2:
++		writew_relaxed(*(u16 *)data, addr);
++		break;
++	case 1:
++		writeb_relaxed(*(u8 *)data, addr);
++		break;
++	default:
++		break;
++	}
++}
++
++static ssize_t notrace qdcp_stm_packet(struct stm_data *stm_data,
++				       unsigned int master, unsigned int channel,
++				       unsigned int packet, unsigned int flags,
++				       unsigned int size,
++				       const unsigned char *payload)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++	void __iomem *channel_addr;
++	unsigned int stm_flags;
++
++	drvdata = container_of(stm_data, struct qcom_qdcp_stm_drvdata, stm);
++	/*
++	 * The firmware owns the STM clocks and power, only write to the
++	 * stimulus ports once it has confirmed the STM is enabled.
++	 */
++	if (!READ_ONCE(drvdata->fw_enabled))
++		return -EACCES;
++
++	if (channel >= drvdata->numsp)
++		return -EINVAL;
++
++	channel_addr = qdcp_stm_channel_addr(drvdata, channel);
++	stm_flags = flags & STP_PACKET_TIMESTAMPED ? STM_FLAG_TIMESTAMPED : 0;
++	stm_flags |= test_bit(channel, drvdata->guaranteed) ?
++		     STM_FLAG_GUARANTEED : 0;
++
++	switch (packet) {
++	case STP_PACKET_FLAG:
++		channel_addr += qdcp_stm_channel_off(QDCP_STM_PKT_TYPE_FLAG,
++							 stm_flags);
++		qdcp_stm_send(channel_addr, payload, 1, drvdata->write_bytes);
++		return 1;
++	case STP_PACKET_DATA:
++		if (!size)
++			return 0;
++		if (size > drvdata->write_bytes)
++			size = drvdata->write_bytes;
++		else
++			size = rounddown_pow_of_two(size);
++
++		stm_flags |= flags & STP_PACKET_MARKED ? STM_FLAG_MARKED : 0;
++		channel_addr += qdcp_stm_channel_off(QDCP_STM_PKT_TYPE_DATA,
++							 stm_flags);
++		qdcp_stm_send(channel_addr, payload, size, drvdata->write_bytes);
++		return size;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static phys_addr_t qdcp_stm_mmio_addr(struct stm_data *stm_data,
++				      unsigned int master, unsigned int channel,
++				      unsigned int nr_chans)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++	phys_addr_t addr;
++
++	drvdata = container_of(stm_data, struct qcom_qdcp_stm_drvdata, stm);
++	addr = drvdata->stimulus_phys +
++	       channel * QDCP_STM_BYTES_PER_CHANNEL;
++
++	if (offset_in_page(addr) ||
++	    offset_in_page(nr_chans * QDCP_STM_BYTES_PER_CHANNEL))
++		return 0;
++
++	return addr;
++}
++
++static int qdcp_stm_link(struct stm_data *stm_data, unsigned int master,
++			 unsigned int channel)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++
++	drvdata = container_of(stm_data, struct qcom_qdcp_stm_drvdata, stm);
++	if (!drvdata->csdev)
++		return -EINVAL;
++
++	return coresight_enable_sysfs(drvdata->csdev);
++}
++
++static void qdcp_stm_unlink(struct stm_data *stm_data, unsigned int master,
++			    unsigned int channel)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++
++	drvdata = container_of(stm_data, struct qcom_qdcp_stm_drvdata, stm);
++	if (drvdata->csdev)
++		coresight_disable_sysfs(drvdata->csdev);
++}
++
++static long qdcp_stm_set_options(struct stm_data *stm_data,
++				 unsigned int master, unsigned int channel,
++				 unsigned int nr_chans, unsigned long options)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++
++	drvdata = container_of(stm_data, struct qcom_qdcp_stm_drvdata, stm);
++	if (!coresight_get_mode(drvdata->csdev))
++		return -EINVAL;
++
++	if (channel >= drvdata->numsp)
++		return -EINVAL;
++
++	switch (options) {
++	case STM_OPTION_GUARANTEED:
++		set_bit(channel, drvdata->guaranteed);
++		break;
++	case STM_OPTION_INVARIANT:
++		clear_bit(channel, drvdata->guaranteed);
++		break;
++	default:
++		return -EINVAL;
++	}
++
 +	return 0;
 +}
 +
-+static void tmc_qdcp_access_write(u64 val, u32 offset, bool relaxed,
-+				  bool _64bit)
++/*
++ * Stop the STM in the reverse order of qdcp_stm_enable(): disable the
++ * stimulus ports, the STM and clear its trace ID. Every step is attempted,
++ * the result tells whether the firmware confirmed the STM no longer uses
++ * the trace ID. Called with drvdata->lock held.
++ */
++static int qdcp_stm_fw_stop(struct qcom_qdcp_stm_drvdata *drvdata)
 +{
-+	WARN_ONCE(1, "QDCP TMC register 0x%x is not accessible\n", offset);
++	int ret, err;
++
++	qdcp_stm_set_port_mask(drvdata->client, drvdata->source_id, 0);
++	ret = qdcp_source_disable(drvdata->client, QDCP_SOURCE_STM,
++				  drvdata->source_id);
++	err = qdcp_source_set_atid(drvdata->client, QDCP_SOURCE_STM,
++				   drvdata->source_id, 0);
++
++	return ret ?: err;
 +}
 +
-+/* ETR configuration */
++static int qdcp_stm_enable(struct coresight_device *csdev,
++			   struct perf_event *event, enum cs_mode mode,
++			   struct coresight_path *path)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++	int ret;
 +
-+static const struct attribute_group *tmc_qdcp_etr_groups[] = {
-+	&coresight_etr_group,
-+	&coresight_tmc_group,
++	if (mode != CS_MODE_SYSFS)
++		return -EINVAL;
++
++	if (!coresight_take_mode(csdev, mode))
++		return -EBUSY;
++
++	drvdata = dev_get_drvdata(csdev->dev.parent);
++
++	mutex_lock(&drvdata->lock);
++	ret = qdcp_source_set_atid(drvdata->client, QDCP_SOURCE_STM,
++				   drvdata->source_id, drvdata->traceid);
++	if (!ret)
++		ret = qdcp_stm_set_port_mask(drvdata->client,
++					     drvdata->source_id,
++					     drvdata->port_mask);
++	if (!ret)
++		ret = qdcp_source_enable(drvdata->client, QDCP_SOURCE_STM,
++					 drvdata->source_id);
++	if (ret) {
++		/*
++		 * A failed or timed out request may still have been executed
++		 * by firmware, make sure the STM is stopped.
++		 */
++		drvdata->fw_stop_failed = !!qdcp_stm_fw_stop(drvdata);
++	} else {
++		drvdata->fw_stop_failed = false;
++		WRITE_ONCE(drvdata->fw_enabled, true);
++	}
++	mutex_unlock(&drvdata->lock);
++
++	if (ret) {
++		coresight_set_mode(csdev, CS_MODE_DISABLED);
++		return ret;
++	}
++
++	dev_dbg(&csdev->dev, "QDCP STM tracing enabled\n");
++	return 0;
++}
++
++static void qdcp_stm_disable(struct coresight_device *csdev,
++			     struct perf_event *event)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++	int ret;
++
++	if (coresight_get_mode(csdev) != CS_MODE_SYSFS)
++		return;
++
++	drvdata = dev_get_drvdata(csdev->dev.parent);
++	WRITE_ONCE(drvdata->fw_enabled, false);
++
++	mutex_lock(&drvdata->lock);
++	ret = qdcp_stm_fw_stop(drvdata);
++	drvdata->fw_stop_failed = !!ret;
++	mutex_unlock(&drvdata->lock);
++
++	/*
++	 * The source disable operation cannot fail, the source is disabled
++	 * from the kernel point of view either way.
++	 */
++	coresight_set_mode(csdev, CS_MODE_DISABLED);
++	if (ret)
++		dev_warn(&csdev->dev,
++			 "firmware did not confirm QDCP STM disable: %d\n", ret);
++	else
++		dev_dbg(&csdev->dev, "QDCP STM tracing disabled\n");
++}
++
++static int qdcp_stm_trace_id(struct coresight_device *csdev,
++			     enum cs_mode mode, struct coresight_device *sink)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata;
++
++	drvdata = dev_get_drvdata(csdev->dev.parent);
++	return drvdata->traceid;
++}
++
++static const struct coresight_ops_source qdcp_stm_source_ops = {
++	.enable		= qdcp_stm_enable,
++	.disable	= qdcp_stm_disable,
++};
++
++static const struct coresight_ops qdcp_stm_cs_ops = {
++	.trace_id	= qdcp_stm_trace_id,
++	.source_ops	= &qdcp_stm_source_ops,
++};
++
++static ssize_t traceid_show(struct device *dev,
++			    struct device_attribute *attr, char *buf)
++{
++	struct qcom_qdcp_stm_drvdata *drvdata = dev_get_drvdata(dev->parent);
++
++	return sysfs_emit(buf, "%#x\n", drvdata->traceid);
++}
++static DEVICE_ATTR_RO(traceid);
++
++static struct attribute *qdcp_stm_attrs[] = {
++	&dev_attr_traceid.attr,
 +	NULL,
 +};
 +
-+static void tmc_qdcp_etr_invalidate_buf(struct etr_buf *etr_buf)
-+{
-+	etr_buf->offset = 0;
-+	etr_buf->len = 0;
-+	etr_buf->full = false;
-+}
++static const struct attribute_group qdcp_stm_group = {
++	.attrs = qdcp_stm_attrs,
++};
 +
-+static int tmc_qdcp_etr_read_hw_state(struct tmc_qdcp_drvdata *qdata,
-+				      struct tmc_etr_hw_state *state)
-+{
-+	u64 sts;
-+	int ret;
-+
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_RRP, &state->rrp);
-+	if (ret)
-+		return ret;
-+
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_RWP, &state->rwp);
-+	if (ret)
-+		return ret;
-+
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_STS, &sts);
-+	if (ret)
-+		return ret;
-+
-+	state->sts = sts;
-+	return 0;
-+}
++static const struct attribute_group *qdcp_stm_groups[] = {
++	&qdcp_stm_group,
++	NULL,
++};
 +
 +/*
-+ * The pointers come from the firmware, make sure they are inside a flat
-+ * buffer before using them as offsets. The scatter-gather sync already
-+ * rejects pointers outside of its table.
++ * The STM control registers are only accessible from the QECP, nothing may
++ * access them through csdev->access.
 + */
-+static bool tmc_qdcp_etr_hw_state_valid(struct etr_buf *etr_buf,
-+					const struct tmc_etr_hw_state *state)
++static u64 qdcp_stm_access_read(u32 offset, bool relaxed, bool _64bit)
 +{
-+	u64 start = etr_buf->hwaddr, end = etr_buf->hwaddr + etr_buf->size;
-+
-+	if (etr_buf->mode != ETR_MODE_FLAT)
-+		return true;
-+
-+	return state->rrp >= start && state->rrp < end &&
-+	       state->rwp >= start && state->rwp < end;
-+}
-+
-+static void tmc_qdcp_etr_get_buffer_addr(struct tmc_drvdata *drvdata,
-+					 struct etr_buf *etr_buf,
-+					 phys_addr_t *paddr, dma_addr_t *iaddr)
-+{
-+	struct device *dev = drvdata->csdev->dev.parent;
-+	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
-+
-+	/*
-+	 * etr_buf->hwaddr is the address used by the ETR, an IOVA when an
-+	 * IOMMU translates its accesses. The firmware also needs the
-+	 * physical address of the buffer.
-+	 */
-+	*iaddr = etr_buf->hwaddr;
-+	if (domain)
-+		*paddr = iommu_iova_to_phys(domain, etr_buf->hwaddr);
-+	else
-+		*paddr = etr_buf->hwaddr;
-+}
-+
-+static int tmc_qdcp_etr_enable_hw(struct tmc_qdcp_drvdata *qdata,
-+				  struct etr_buf *etr_buf)
-+{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	struct qdcp_tmc_cfg cfg = {
-+		.size = etr_buf->size,
-+		.sg_mode = etr_buf->mode == ETR_MODE_ETR_SG,
-+		.ffcr = tmc_etr_get_ffcr(drvdata),
-+	};
-+	u64 ffcr, sts;
-+	int ret;
-+
-+	if (WARN_ON(drvdata->etr_buf))
-+		return -EBUSY;
-+
-+	/*
-+	 * Don't enable on top of a flush still in progress from the previous
-+	 * session: the read and write pointers could be inconsistent and, in
-+	 * scatter-gather mode, the ETR could access memory outside of the
-+	 * buffer.
-+	 */
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_FFCR, &ffcr);
-+	if (ret)
-+		return ret;
-+	if (ffcr & BIT(TMC_FFCR_FLUSHMAN_BIT)) {
-+		dev_err(&drvdata->csdev->dev,
-+			"QDCP ETR flush still pending, FFCR %#llx\n", ffcr);
-+		return -EBUSY;
-+	}
-+
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_STS, &sts);
-+	if (ret)
-+		return ret;
-+	if (sts & TMC_STS_MEMERR) {
-+		dev_err(&drvdata->csdev->dev, "QDCP ETR memory error detected\n");
-+		return -EINVAL;
-+	}
-+
-+	tmc_qdcp_etr_get_buffer_addr(drvdata, etr_buf, &cfg.paddr, &cfg.iaddr);
-+
-+	drvdata->etr_buf = etr_buf;
-+	ret = qdcp_tmc_etr_configure(qdata->client, qdata->tmc_id, &cfg);
-+	if (!ret)
-+		ret = qdcp_sink_enable(qdata->client, QDCP_SINK_ETR,
-+				       qdata->tmc_id);
-+	if (!ret) {
-+		qdata->fw_started = true;
-+		return 0;
-+	}
-+
-+	/*
-+	 * A failed or timed out request may still have been executed, so the
-+	 * firmware may be writing into the buffer. Only release it once the
-+	 * stop is confirmed, otherwise keep it pinned for a later retry.
-+	 */
-+	if (!qdcp_sink_disable(qdata->client, QDCP_SINK_ETR, qdata->tmc_id)) {
-+		tmc_qdcp_etr_invalidate_buf(etr_buf);
-+		drvdata->etr_buf = NULL;
-+	}
-+	return ret;
-+}
-+
-+/* Sync the trace buffer with the pointers of the flushed and stopped ETR */
-+static int tmc_qdcp_etr_sync_buf(struct tmc_qdcp_drvdata *qdata)
-+{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	struct device *dev = &drvdata->csdev->dev;
-+	struct tmc_etr_hw_state state;
-+	int ret;
-+
-+	ret = tmc_qdcp_etr_read_hw_state(qdata, &state);
-+	if (ret) {
-+		dev_err(dev, "failed to read QDCP ETR state: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (!tmc_qdcp_etr_hw_state_valid(drvdata->etr_buf, &state)) {
-+		dev_err(dev, "invalid QDCP ETR pointers RRP %#llx RWP %#llx\n",
-+			state.rrp, state.rwp);
-+		return -EINVAL;
-+	}
-+
-+	tmc_etr_sync_sysfs_buf_from_state(drvdata, &state);
++	WARN_ONCE(1, "QDCP STM register 0x%x is not accessible\n", offset);
 +	return 0;
 +}
 +
-+static int tmc_qdcp_etr_disable_hw(struct tmc_qdcp_drvdata *qdata)
++static void qdcp_stm_access_write(u64 val, u32 offset, bool relaxed,
++				  bool _64bit)
 +{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	struct etr_buf *etr_buf = drvdata->etr_buf;
-+	struct device *dev = &drvdata->csdev->dev;
-+	int ret;
-+
-+	if (!etr_buf)
-+		return 0;
-+
-+	/*
-+	 * Flush and stop the ETR first, so that its read and write pointers
-+	 * describe the trace data, then disable it. The buffer is reported
-+	 * empty if the ETR never ran with it or its state can't be trusted.
-+	 */
-+	ret = qdcp_tmc_begin_read(qdata->client, qdata->tmc_id);
-+	if (ret)
-+		dev_err(dev, "failed to flush QDCP ETR: %d\n", ret);
-+	else if (qdata->fw_started)
-+		ret = tmc_qdcp_etr_sync_buf(qdata);
-+	if (ret || !qdata->fw_started)
-+		tmc_qdcp_etr_invalidate_buf(etr_buf);
-+
-+	ret = qdcp_sink_disable(qdata->client, QDCP_SINK_ETR, qdata->tmc_id);
-+	if (ret) {
-+		dev_err(dev, "failed to stop QDCP ETR: %d\n", ret);
-+		return ret;
-+	}
-+
-+	drvdata->etr_buf = NULL;
-+	qdata->fw_started = false;
-+	return 0;
++	WARN_ONCE(1, "QDCP STM register 0x%x is not accessible\n", offset);
 +}
 +
-+static int tmc_qdcp_etr_enable_sink_sysfs(struct coresight_device *csdev)
++static void qdcp_stm_init_stm_data(struct qcom_qdcp_stm_drvdata *drvdata,
++				   const char *name)
 +{
-+	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-+	struct tmc_qdcp_drvdata *qdata = to_tmc_qdcp(drvdata);
-+	struct etr_buf *sysfs_buf;
-+	int ret = 0;
++	struct stm_data *stm = &drvdata->stm;
 +
-+	mutex_lock(&qdata->lock);
-+
-+	/* Retry a pending stop before the buffer can be replaced */
-+	if (coresight_get_mode(csdev) == CS_MODE_DISABLED) {
-+		ret = tmc_qdcp_etr_disable_hw(qdata);
-+		if (ret)
-+			goto out;
-+	}
-+
-+	sysfs_buf = tmc_etr_get_sysfs_buffer(csdev);
-+	if (IS_ERR(sysfs_buf)) {
-+		ret = PTR_ERR(sysfs_buf);
-+		goto out;
-+	}
-+
-+	if (coresight_get_mode(csdev) == CS_MODE_SYSFS) {
-+		csdev->refcnt++;
-+		goto out;
-+	}
-+
-+	ret = tmc_qdcp_etr_enable_hw(qdata, sysfs_buf);
-+	if (!ret) {
-+		coresight_set_mode(csdev, CS_MODE_SYSFS);
-+		csdev->refcnt++;
-+	}
-+
-+out:
-+	mutex_unlock(&qdata->lock);
-+	if (!ret)
-+		dev_dbg(&csdev->dev, "TMC-ETR enabled\n");
-+	return ret;
++	stm->name = name;
++	stm->sw_start = 1;
++	stm->sw_end = 1;
++	stm->hw_override = true;
++	stm->sw_nchannels = drvdata->numsp;
++	stm->sw_mmiosz = QDCP_STM_BYTES_PER_CHANNEL;
++	stm->packet = qdcp_stm_packet;
++	stm->mmio_addr = qdcp_stm_mmio_addr;
++	stm->link = qdcp_stm_link;
++	stm->unlink = qdcp_stm_unlink;
++	stm->set_options = qdcp_stm_set_options;
 +}
 +
-+static int tmc_qdcp_etr_enable_sink(struct coresight_device *csdev,
-+				    enum cs_mode mode,
-+				    struct coresight_path *path)
++static int qdcp_stm_probe(struct platform_device *pdev)
 +{
-+	if (mode != CS_MODE_SYSFS)
-+		return -EOPNOTSUPP;
-+
-+	return tmc_qdcp_etr_enable_sink_sysfs(csdev);
-+}
-+
-+static int tmc_qdcp_etr_disable_sink(struct coresight_device *csdev)
-+{
-+	struct tmc_drvdata *drvdata = dev_get_drvdata(csdev->dev.parent);
-+	struct tmc_qdcp_drvdata *qdata = to_tmc_qdcp(drvdata);
-+	int ret;
-+
-+	mutex_lock(&qdata->lock);
-+	if (drvdata->reading) {
-+		mutex_unlock(&qdata->lock);
-+		return -EBUSY;
-+	}
-+
-+	csdev->refcnt--;
-+	if (csdev->refcnt) {
-+		mutex_unlock(&qdata->lock);
-+		return -EBUSY;
-+	}
-+
-+	/*
-+	 * The path is torn down whatever is returned here. If the stop is not
-+	 * confirmed, the buffer stays pinned and the stop is retried on the
-+	 * next enable, read or removal.
-+	 */
-+	ret = tmc_qdcp_etr_disable_hw(qdata);
-+	drvdata->pid = -1;
-+	coresight_set_mode(csdev, CS_MODE_DISABLED);
-+	mutex_unlock(&qdata->lock);
-+
-+	if (!ret)
-+		dev_dbg(&csdev->dev, "TMC-ETR disabled\n");
-+	return ret;
-+}
-+
-+static const struct coresight_ops_sink tmc_qdcp_etr_sink_ops = {
-+	.enable		= tmc_qdcp_etr_enable_sink,
-+	.disable	= tmc_qdcp_etr_disable_sink,
-+};
-+
-+static const struct coresight_ops tmc_qdcp_etr_cs_ops = {
-+	.sink_ops	= &tmc_qdcp_etr_sink_ops,
-+};
-+
-+static int tmc_qdcp_etr_read_prepare(struct tmc_qdcp_drvdata *qdata)
-+{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	int ret;
-+
-+	mutex_lock(&qdata->lock);
-+	if (drvdata->reading) {
-+		ret = -EBUSY;
-+		goto out;
-+	}
-+
-+	/* If drvdata->sysfs_buf is NULL the trace data has been read already */
-+	if (!drvdata->sysfs_buf) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	/* Stop a running session, or retry a pending stop */
-+	ret = tmc_qdcp_etr_disable_hw(qdata);
-+	if (ret)
-+		goto out;
-+
-+	drvdata->reading = true;
-+out:
-+	mutex_unlock(&qdata->lock);
-+	return ret;
-+}
-+
-+static int tmc_qdcp_etr_read_unprepare(struct tmc_qdcp_drvdata *qdata)
-+{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	struct etr_buf *sysfs_buf = NULL;
-+	int ret = 0;
-+
-+	mutex_lock(&qdata->lock);
-+	if (coresight_get_mode(drvdata->csdev) == CS_MODE_SYSFS) {
-+		/*
-+		 * Resume the session with the same buffer. If that fails the
-+		 * sink stays enabled, its final disable drops the reference.
-+		 */
-+		ret = qdcp_tmc_end_read(qdata->client, qdata->tmc_id);
-+		if (!ret)
-+			ret = tmc_qdcp_etr_enable_hw(qdata, drvdata->sysfs_buf);
-+		if (ret)
-+			dev_err(&drvdata->csdev->dev,
-+				"failed to resume QDCP ETR: %d\n", ret);
-+	} else {
-+		/* The buffer was read and is no longer used, free it */
-+		sysfs_buf = drvdata->sysfs_buf;
-+		drvdata->sysfs_buf = NULL;
-+	}
-+	drvdata->reading = false;
-+	mutex_unlock(&qdata->lock);
-+
-+	tmc_etr_free_sysfs_buf(sysfs_buf);
-+	return ret;
-+}
-+
-+/*
-+ * An enabled trace path and an open device both hold a reference on this
-+ * module, and unbinding through sysfs is not allowed, so the sink is
-+ * disabled when the driver is removed. Only a pending stop may be left.
-+ */
-+static void tmc_qdcp_etr_remove(struct tmc_qdcp_drvdata *qdata)
-+{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	struct etr_buf *sysfs_buf = NULL;
-+
-+	mutex_lock(&qdata->lock);
-+	if (tmc_qdcp_etr_disable_hw(qdata)) {
-+		dev_warn(&drvdata->csdev->dev,
-+			 "QDCP ETR not confirmed stopped, leaking trace buffer\n");
-+	} else {
-+		sysfs_buf = drvdata->sysfs_buf;
-+		drvdata->sysfs_buf = NULL;
-+	}
-+	mutex_unlock(&qdata->lock);
-+
-+	tmc_etr_free_sysfs_buf(sysfs_buf);
-+}
-+
-+/* Make sure the firmware stops writing into the trace buffer */
-+static void tmc_qdcp_etr_shutdown(struct tmc_qdcp_drvdata *qdata)
-+{
-+	mutex_lock(&qdata->lock);
-+	if (tmc_qdcp_etr_disable_hw(qdata))
-+		dev_warn(&qdata->tmc.csdev->dev,
-+			 "QDCP ETR not confirmed stopped\n");
-+	mutex_unlock(&qdata->lock);
-+}
-+
-+static int tmc_qdcp_etr_setup(struct device *dev,
-+			      struct tmc_qdcp_drvdata *qdata, u32 devid,
-+			      struct coresight_desc *desc)
-+{
-+	struct tmc_drvdata *drvdata = &qdata->tmc;
-+	u64 auth;
-+	int ret;
-+
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_AUTHSTATUS, &auth);
-+	if (ret)
-+		return ret;
-+	if ((auth & TMC_AUTH_NSID_MASK) != 0x3)
-+		return -EACCES;
-+
-+	drvdata->etr_mode = ETR_MODE_AUTO;
-+	tmc_etr_init_caps(drvdata, 0);
-+
-+	desc->type = CORESIGHT_DEV_TYPE_SINK;
-+	desc->subtype.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM;
-+	desc->ops = &tmc_qdcp_etr_cs_ops;
-+	desc->groups = tmc_qdcp_etr_groups;
-+
-+	return tmc_etr_probe_common(dev, drvdata, devid);
-+}
-+
-+static int tmc_qdcp_read_prepare(struct tmc_qdcp_drvdata *qdata)
-+{
-+	switch (qdata->tmc.config_type) {
-+	case TMC_CONFIG_TYPE_ETR:
-+		return tmc_qdcp_etr_read_prepare(qdata);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int tmc_qdcp_read_unprepare(struct tmc_qdcp_drvdata *qdata)
-+{
-+	switch (qdata->tmc.config_type) {
-+	case TMC_CONFIG_TYPE_ETR:
-+		return tmc_qdcp_etr_read_unprepare(qdata);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static ssize_t tmc_qdcp_get_sysfs_trace(struct tmc_drvdata *drvdata,
-+					loff_t pos, size_t len, char **bufpp)
-+{
-+	switch (drvdata->config_type) {
-+	case TMC_CONFIG_TYPE_ETR:
-+		return tmc_etr_get_sysfs_trace(drvdata, pos, len, bufpp);
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int tmc_qdcp_open(struct inode *inode, struct file *file)
-+{
-+	struct tmc_drvdata *drvdata = container_of(file->private_data,
-+						   struct tmc_drvdata, miscdev);
-+	int ret;
-+
-+	ret = tmc_qdcp_read_prepare(to_tmc_qdcp(drvdata));
-+	if (ret)
-+		return ret;
-+
-+	nonseekable_open(inode, file);
-+	return 0;
-+}
-+
-+static ssize_t tmc_qdcp_read(struct file *file, char __user *data,
-+			     size_t len, loff_t *ppos)
-+{
-+	struct tmc_drvdata *drvdata = container_of(file->private_data,
-+						   struct tmc_drvdata, miscdev);
-+	ssize_t actual;
-+	char *bufp;
-+
-+	actual = tmc_qdcp_get_sysfs_trace(drvdata, *ppos, len, &bufp);
-+	if (actual <= 0)
-+		return 0;
-+
-+	if (copy_to_user(data, bufp, actual))
-+		return -EFAULT;
-+
-+	*ppos += actual;
-+	return actual;
-+}
-+
-+static int tmc_qdcp_release(struct inode *inode, struct file *file)
-+{
-+	struct tmc_drvdata *drvdata = container_of(file->private_data,
-+						   struct tmc_drvdata, miscdev);
-+
-+	return tmc_qdcp_read_unprepare(to_tmc_qdcp(drvdata));
-+}
-+
-+static const struct file_operations tmc_qdcp_fops = {
-+	.owner		= THIS_MODULE,
-+	.open		= tmc_qdcp_open,
-+	.read		= tmc_qdcp_read,
-+	.release	= tmc_qdcp_release,
-+};
-+
-+static int tmc_qdcp_probe(struct platform_device *pdev)
-+{
-+	const struct tmc_qdcp_match_data *data;
++	const struct qdcp_stm_match_data *data;
++	struct qcom_qdcp_stm_drvdata *drvdata;
 +	struct coresight_platform_data *pdata;
 +	struct coresight_desc desc = { 0 };
 +	struct device *dev = &pdev->dev;
-+	struct tmc_qdcp_drvdata *qdata;
-+	struct tmc_drvdata *drvdata;
-+	const char *dev_list;
-+	struct resource *res;
-+	u64 devid;
++	struct resource *ctrl, *res;
++	u32 devid, spfeat2r;
++	const char *name;
++	u32 numsp;
++	int trace_id;
 +	int ret;
 +
 +	data = device_get_match_data(dev);
@@ -972,127 +686,164 @@ index 000000000000..0c73d2834be2
 +		return -EINVAL;
 +
 +	/*
-+	 * The firmware identifies the TMC by the base address of its
++	 * The firmware identifies the STM by the base address of its control
 +	 * registers. They are only accessible from the QECP, so the region is
 +	 * not mapped.
 +	 */
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res)
-+		return dev_err_probe(dev, -EINVAL, "missing TMC register region\n");
++	ctrl = platform_get_resource_byname(pdev, IORESOURCE_MEM, "stm-base");
++	if (!ctrl)
++		return dev_err_probe(dev, -EINVAL, "missing STM control region\n");
 +
-+	qdata = devm_kzalloc(dev, sizeof(*qdata), GFP_KERNEL);
-+	if (!qdata)
++	res = platform_get_resource_byname(pdev, IORESOURCE_MEM,
++					   "stm-stimulus-base");
++	if (!res)
++		return dev_err_probe(dev, -EINVAL, "missing stimulus port region\n");
++
++	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
++	if (!drvdata)
 +		return -ENOMEM;
 +
-+	drvdata = &qdata->tmc;
-+	dev_set_drvdata(dev, drvdata);
++	platform_set_drvdata(pdev, drvdata);
 +
 +	/*
 +	 * Get the client first, so that it is released last and can still be
-+	 * used from tmc_qdcp_remove().
++	 * used from qdcp_stm_remove().
 +	 */
-+	qdata->client = devm_qdcp_client_get(dev, &data->svc);
-+	if (IS_ERR(qdata->client))
-+		return dev_err_probe(dev, PTR_ERR(qdata->client),
++	drvdata->client = devm_qdcp_client_get(dev, &data->svc);
++	if (IS_ERR(drvdata->client))
++		return dev_err_probe(dev, PTR_ERR(drvdata->client),
 +				     "failed to create QDCP client\n");
-+	qdata->tmc_id = res->start;
++	drvdata->source_id = ctrl->start;
 +
-+	ret = devm_mutex_init(dev, &qdata->lock);
-+	if (ret)
-+		return ret;
++	drvdata->stimulus_base = devm_ioremap_resource(dev, res);
++	if (IS_ERR(drvdata->stimulus_base))
++		return PTR_ERR(drvdata->stimulus_base);
++	drvdata->stimulus_phys = res->start;
 +
-+	raw_spin_lock_init(&drvdata->spinlock);
-+
-+	/* DEVID describes the TMC configuration, it is needed to probe */
-+	ret = qdcp_client_wait_for_service(qdata->client,
-+					   TMC_QDCP_SERVICE_TIMEOUT_MS);
++	/* The STM configuration is read from its registers through firmware */
++	ret = qdcp_client_wait_for_service(drvdata->client,
++					   QDCP_STM_SERVICE_TIMEOUT_MS);
 +	if (ret)
 +		return dev_err_probe(dev, -EPROBE_DEFER,
 +				     "QDCP service not available\n");
 +
-+	ret = qdcp_tmc_get_param(qdata->client, qdata->tmc_id,
-+				 QDCP_TMC_PARAM_DEVID, &devid);
++	ret = qdcp_stm_get_param(drvdata->client, drvdata->source_id,
++				 QDCP_STM_PARAM_DEVID, &devid);
 +	if (ret)
-+		return dev_err_probe(dev, ret, "failed to read QDCP TMC DEVID\n");
++		return dev_err_probe(dev, ret, "failed to read QDCP STM DEVID\n");
 +
-+	drvdata->config_type = BMVAL(devid, 6, 7);
-+	/* This device is not associated with a session */
-+	drvdata->pid = -1;
-+
-+	switch (drvdata->config_type) {
-+	case TMC_CONFIG_TYPE_ETR:
-+		ret = tmc_qdcp_etr_setup(dev, qdata, devid, &desc);
-+		dev_list = "tmc_etr";
-+		break;
-+	default:
-+		return dev_err_probe(dev, -ENODEV,
-+				     "unsupported QDCP TMC configuration %u\n",
-+				     drvdata->config_type);
-+	}
++	ret = qdcp_stm_get_param(drvdata->client, drvdata->source_id,
++				 QDCP_STM_PARAM_SPFEAT2R, &spfeat2r);
 +	if (ret)
-+		return ret;
++		return dev_err_probe(dev, ret,
++				     "failed to read QDCP STM SPFEAT2R\n");
 +
-+	desc.name = coresight_alloc_device_name(dev_list, dev);
-+	if (!desc.name)
++	/* NUMSP is 17 bits wide, 0 means 32 stimulus ports */
++	numsp = devid & GENMASK(16, 0);
++	if (!numsp)
++		numsp = 32;
++	if ((u64)numsp * QDCP_STM_BYTES_PER_CHANNEL > resource_size(res))
++		return dev_err_probe(dev, -EINVAL,
++				     "%u stimulus ports do not fit in %pR\n",
++				     numsp, res);
++
++	drvdata->numsp = numsp;
++	/* SPFEAT2R[15:12] is the fundamental data size, 0 for 32 bits */
++	drvdata->write_bytes = IS_ENABLED(CONFIG_64BIT) &&
++			       BMVAL(spfeat2r, 12, 15) ? 8 : 4;
++	/*
++	 * STMSPER-style mask: enable all ports in every 32-port group. The
++	 * firmware applies it to whichever group is active, so this covers
++	 * all ports irrespective of numsp.
++	 */
++	drvdata->port_mask = U32_MAX;
++	drvdata->guaranteed = devm_bitmap_zalloc(dev, numsp, GFP_KERNEL);
++	if (!drvdata->guaranteed)
 +		return -ENOMEM;
 +
++	ret = devm_mutex_init(dev, &drvdata->lock);
++	if (ret)
++		return ret;
++
++	name = coresight_alloc_device_name("qdcp_stm", dev);
++	if (!name)
++		return -ENOMEM;
++
++	trace_id = coresight_trace_id_get_system_id();
++	if (trace_id < 0)
++		return trace_id;
++	drvdata->traceid = trace_id;
++
 +	pdata = coresight_get_platform_data(dev);
-+	if (IS_ERR(pdata))
-+		return PTR_ERR(pdata);
++	if (IS_ERR(pdata)) {
++		ret = PTR_ERR(pdata);
++		goto err_trace_id_put;
++	}
 +	dev->platform_data = pdata;
 +
++	desc.name = name;
++	desc.type = CORESIGHT_DEV_TYPE_SOURCE;
++	desc.subtype.source_subtype = CORESIGHT_DEV_SUBTYPE_SOURCE_SOFTWARE;
++	desc.ops = &qdcp_stm_cs_ops;
 +	desc.pdata = pdata;
 +	desc.dev = dev;
-+	desc.access.read = tmc_qdcp_access_read;
-+	desc.access.write = tmc_qdcp_access_write;
++	desc.groups = qdcp_stm_groups;
++	desc.access.read = qdcp_stm_access_read;
++	desc.access.write = qdcp_stm_access_write;
 +	drvdata->csdev = coresight_register(&desc);
-+	if (IS_ERR(drvdata->csdev))
-+		return PTR_ERR(drvdata->csdev);
++	if (IS_ERR(drvdata->csdev)) {
++		ret = PTR_ERR(drvdata->csdev);
++		goto err_trace_id_put;
++	}
 +
-+	drvdata->miscdev.name = desc.name;
-+	drvdata->miscdev.minor = MISC_DYNAMIC_MINOR;
-+	drvdata->miscdev.fops = &tmc_qdcp_fops;
-+	ret = misc_register(&drvdata->miscdev);
++	/*
++	 * The STM callbacks use drvdata->csdev and drvdata->traceid and are
++	 * reachable as soon as the STM device is registered.
++	 */
++	qdcp_stm_init_stm_data(drvdata, name);
++	ret = stm_register_device(dev, &drvdata->stm, THIS_MODULE);
 +	if (ret) {
-+		coresight_unregister(drvdata->csdev);
-+		return ret;
++		dev_err(dev, "failed to register STM: %d\n", ret);
++		goto err_coresight_unregister;
 +	}
 +
 +	return 0;
-+}
 +
-+static void tmc_qdcp_remove(struct platform_device *pdev)
-+{
-+	struct tmc_drvdata *drvdata = platform_get_drvdata(pdev);
-+	struct tmc_qdcp_drvdata *qdata = to_tmc_qdcp(drvdata);
-+
-+	misc_deregister(&drvdata->miscdev);
-+
-+	switch (drvdata->config_type) {
-+	case TMC_CONFIG_TYPE_ETR:
-+		tmc_qdcp_etr_remove(qdata);
-+		break;
-+	default:
-+		break;
-+	}
-+
++err_coresight_unregister:
 +	coresight_unregister(drvdata->csdev);
++err_trace_id_put:
++	coresight_trace_id_put_system_id(drvdata->traceid);
++	return ret;
 +}
 +
-+static void tmc_qdcp_shutdown(struct platform_device *pdev)
++static void qdcp_stm_remove(struct platform_device *pdev)
 +{
-+	struct tmc_drvdata *drvdata = platform_get_drvdata(pdev);
++	struct qcom_qdcp_stm_drvdata *drvdata = platform_get_drvdata(pdev);
 +
-+	switch (drvdata->config_type) {
-+	case TMC_CONFIG_TYPE_ETR:
-+		tmc_qdcp_etr_shutdown(to_tmc_qdcp(drvdata));
-+		break;
-+	default:
-+		break;
-+	}
++	/*
++	 * An enabled trace path and an open STM device both hold a reference
++	 * on this module, and unbinding through sysfs is not allowed, so the
++	 * STM is already disabled here.
++	 */
++	WARN_ON_ONCE(coresight_get_mode(drvdata->csdev) != CS_MODE_DISABLED);
++
++	stm_unregister_device(&drvdata->stm);
++	coresight_unregister(drvdata->csdev);
++
++	/*
++	 * If the last stop was not confirmed, the firmware may still tag
++	 * trace with this ID. Keep it allocated rather than let another
++	 * source reuse it.
++	 */
++	if (drvdata->fw_stop_failed)
++		dev_warn(&pdev->dev,
++			 "QDCP STM not confirmed stopped, leaking trace ID %u\n",
++			 drvdata->traceid);
++	else
++		coresight_trace_id_put_system_id(drvdata->traceid);
 +}
 +
-+static const struct tmc_qdcp_match_data hawi_tmc_qdcp_data = {
++static const struct qdcp_stm_match_data hawi_qdcp_stm_data = {
 +	.svc = {
 +		.service_id	= 0x453,
 +		.version	= 1,
@@ -1100,46 +851,27 @@ index 000000000000..0c73d2834be2
 +	},
 +};
 +
-+static const struct of_device_id tmc_qdcp_match[] = {
-+	{ .compatible = "qcom,hawi-qecp-tmc", .data = &hawi_tmc_qdcp_data },
++static const struct of_device_id qdcp_stm_match[] = {
++	{ .compatible = "qcom,hawi-qecp-stm", .data = &hawi_qdcp_stm_data },
 +	{}
 +};
-+MODULE_DEVICE_TABLE(of, tmc_qdcp_match);
++MODULE_DEVICE_TABLE(of, qdcp_stm_match);
 +
-+static struct platform_driver tmc_qdcp_driver = {
-+	.probe		= tmc_qdcp_probe,
-+	.remove		= tmc_qdcp_remove,
-+	.shutdown	= tmc_qdcp_shutdown,
++static struct platform_driver qdcp_stm_driver = {
++	.probe = qdcp_stm_probe,
++	.remove = qdcp_stm_remove,
 +	.driver = {
-+		.name			= "coresight-tmc-qdcp",
-+		.of_match_table		= tmc_qdcp_match,
-+		.probe_type		= PROBE_PREFER_ASYNCHRONOUS,
-+		.suppress_bind_attrs	= true,
++		.name = "coresight-qcom-qdcp-stm",
++		.of_match_table = qdcp_stm_match,
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++		.suppress_bind_attrs = true,
 +	},
 +};
-+module_platform_driver(tmc_qdcp_driver);
++module_platform_driver(qdcp_stm_driver);
 +
-+MODULE_DESCRIPTION("Qualcomm QECP owned CoreSight TMC driver");
++MODULE_DESCRIPTION("Qualcomm QDCP CoreSight STM source driver");
++MODULE_AUTHOR("Jie Gan <jie.gan@oss.qualcomm.com>");
 +MODULE_LICENSE("GPL");
-diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index c3eec5e75fd0..065702454ee1 100644
---- a/drivers/hwtracing/coresight/coresight-tmc.h
-+++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -353,6 +353,14 @@ void tmc_etr_disable_hw(struct tmc_drvdata *drvdata);
- extern const struct coresight_ops tmc_etr_cs_ops;
- ssize_t tmc_etr_get_sysfs_trace(struct tmc_drvdata *drvdata,
- 				loff_t pos, size_t len, char **bufpp);
-+struct etr_buf *tmc_etr_get_sysfs_buffer(struct coresight_device *csdev);
-+void tmc_etr_free_sysfs_buf(struct etr_buf *buf);
-+void tmc_etr_sync_sysfs_buf_from_state(struct tmc_drvdata *drvdata,
-+				       const struct tmc_etr_hw_state *state);
-+u32 tmc_etr_get_ffcr(struct tmc_drvdata *drvdata);
-+int tmc_etr_probe_common(struct device *dev, struct tmc_drvdata *drvdata,
-+			 u32 devid);
-+extern const struct attribute_group coresight_tmc_group;
- 
- 
- #define TMC_REG_PAIR(name, lo_off, hi_off)				\
 
 -- 
 2.34.1
