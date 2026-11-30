@@ -2,84 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF93606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7BD606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:41:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vBTypCXO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d1oQGCzA;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VqLg+oj5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=zBY7Lw7z+1xjInserW5a9LKU1qdqOWC5Tb1SgAlvCuc=; b=vBTypCXON9kXSX/Z4FpgGV1mSm
-	HKAn13UfE2ZTXfqt6XTKcUrdesQUTjvJZ43dOgWg/qKKnoriJ+TUtDu3MtBnt9ilPCei+dUwOnidx
-	es1mo+u3UzxdPHOdrG1+jYXtL5nInczJHSJNGkFqkaM/PMTX6TH7R/TksmqeQh5g0PWvOEV5s0+5d
-	6P6AdWTuaCqDNXQ3/ireCBzVhlLPfZ1dKOwvS+Mlrr52wS92Z4AO5fEiBFfe7TWpDLlwVR0NUV45B
-	kPhqMk0zffHL8XytTPZWAfkJ0zOBF8LiLLzw6/u17r+6XOt1LrNTSQKqWhuYA0PFftGGaQmOBbvEW
-	p5yBcLgQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Ri4GWoNYeQ0vMkc+iOcRLmuu94DIZAFFMxmUf3DBX8k=; b=d1oQGCzA7HwjDZ
+	8cLJkJyDHZ7k9w5VewppNKEk9is1GkcrBpDz2yd+LBkqIBi/YHoDrEgm+iiWNiH4ZA/+3c35s8Ao0
+	V8eRj2RbkWXDoX1WWc2EZUpJO5GaeZ8bHOQmBc4ysW4AaN8zx7WN00wJfZD+Texq22lY2DhKVy3fm
+	oFWTcUraCaPCWI02ys+Swug338ZQxQkCJYI9Nzq2JP6ddWstQLF5UfJYAXvl4v/MSmLJhAXmyictM
+	8CFyGJw0pV+92J5FffMKiVyZJPKbdq+/g4fJ9vJNyNFWHp1BfVSSdwMnEqOnNnrjHW/0o3g9FWJEJ
+	CStH2lpSc1Fz7Jz1NGpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3Nl-000000053HD-1hUn;
-	Mon, 30 Nov 2026 15:33:33 +0000
-Received: from smtp21.cstnet.cn ([159.226.251.21] helo=cstnet.cn)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3N7-0000000531K-1Gyj;
-	Mon, 30 Nov 2026 15:32:58 +0000
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-01 (Coremail) with SMTP id qwCowADXA_4Nlw1rTCwHAg--.12502S2;
-	Mon, 30 Nov 2026 23:32:31 +0800 (CST)
-Message-ID: <f18cf9cee3d2a4bc106bf0f9b0623e7fd0568c4e.camel@iscas.ac.cn>
-Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
- hcomponent lbcc
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
- <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
- Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
- <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
- <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
- Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 23:32:29 +0800
-In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
-References: <20261101143031.880389-1-romain.tisserand@gmail.com>
-	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
-	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
-	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	id 1xY3V2-00000005433-1Y16;
+	Mon, 30 Nov 2026 15:41:04 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY3V0-0000000542i-0xyl
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 15:41:03 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2AB121595;
+	Mon, 30 Nov 2026 07:40:58 -0800 (PST)
+Received: from [10.57.35.136] (unknown [10.57.35.136])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CC3313F86F;
+	Mon, 30 Nov 2026 07:40:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796053261; bh=MUlhsBvW0FvccsONe3yo5FxFxsIucCLTsQFGpgzlnWk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VqLg+oj5jm07un5qv49B8ME2kPJehkuHsmxHXhv4XurqOaRWQlU/PWzaxAEDh2tZb
+	 KyxEOrYaRteW7Bd6M16xLnIBoxJH9JwiZtgZ6LK+c/kihEARTBN1O32tHorB4sCTAI
+	 ZmT/PIDhFdfEiHQ2J3fSVOs1z1ytDPG4IwE8oWSc=
+Message-ID: <1570aaaa-87e4-4673-9cda-b2781c3b8d31@arm.com>
+Date: Mon, 30 Nov 2026 15:40:55 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: qwCowADXA_4Nlw1rTCwHAg--.12502S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurX_u3
-	W5ZasFyw18WanrJF4fKF1rZrWfKFWDur1xZw1rWryUC3s5CFs8tFykXayxZFySyrWfZFyY
-	9F4Ygrs7K3sFgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbs8YjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF
-	7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI
-	8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AK
-	xVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI
-	8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280
-	aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43
-	ZEXa7IUYsSdPUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement
+ for memslots
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>, Ackerley Tng <ackerleytng@google.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-2-steven.price@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261130142534.219108-2-steven.price@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_073253_818533_58FD1AAA 
-X-CRM114-Status: GOOD (  15.44  )
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261130_074102_355405_98C51FDA 
+X-CRM114-Status: GOOD (  18.19  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,47 +84,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=E5=9C=A8 2026-11-28=E5=85=AD=E7=9A=84 17:29 +0100=EF=BC=8CRomain TISSERAND=
-=E5=86=99=E9=81=93=EF=BC=9A
-> Hi Icenowy,
->=20
-> > I have to copy the ugly extra lane bandwidth logic from the rockchip
-> > glue to make my panel work.
->=20
-> Then the callback should help you too: with it, the TH1520 glue can
-> return its own lbcc from its lane rate instead of the core guessing it
-> from the pixel clock. If you try it on the Lichee Console 4A, a
-> Tested-by or a comment on whether the hook fits your glue would be very
-> welcome.
->=20
-> On the GPD XD panel burst mode is not an option: the ILI9881C on it
-> gives a black screen in burst mode, it has to run non-burst with sync
-> pulses, which is where the lbcc mismatch shows up.
+Hi Steven
 
-I wonder where is the panel driver available now.
+On 30/11/2026 14:25, Steven Price wrote:
+> Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
+> them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
+> set for mmap-capable guest_memfd files, reflecting the original arm64
+> requirement for userspace-mappable backing.
+> 
+> Realm VMs also need to bind private-only guest_memfd files, which do
+> not support mmap. Their fault path obtains PFNs directly from
 
-I only found Miyoo/PocketGo things when filtering your name on dri-devel.
+We don't want to support private-only guest-memfd for Realms. When we
+enable inplace conversion support, all guest-memfd slots become
+implicitly GMEM_ONLY, implying if a VMM creates a guest-memfd slot
+with a userspace address for shared pages, KVM ignores it and
+VMM would be shooting on its foot.
 
-Thanks,
-Icenowy
+This is true for all architectures with in-place conversion and in
+our case CCA is simply turning the switch on. So, please drop this
+patch.
 
->=20
-> > BTW is it worth to get a GPD XD for $50-?
->=20
-> For mainline hacking, I'd say yes: RK3288, 2 GB, 5" 1280x720 ILI9881C
-> DSI panel, RT5631 codec, ESP8089 Wi-Fi. Display, sound, pad, Wi-Fi,
-> touch, accelerometer, LEDs and suspend work on a mainline-based kernel
-> (6.18 + a few patches); headphones and HDMI are still open. Boot is
-> from SD with the vendor RK loader.
->=20
-> Thanks,
-> Romain
+Cheers
+Suzuki
+
+
+> guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
+> Remove the memslot restriction so these files can be used by Realms.
+> Userspace remains responsible for supplying backing for shared IPAs.
+> 
+> Suggested-by: Ackerley Tng <ackerleytng@google.com>
+> Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> 
+> ---
+> Changes since v4:
+> - Remove the arm64 memslot check that requires mmap-capable guest_memfd;
+>    Realms can use private-only guest_memfd backing.
+> ---
+>   arch/arm64/kvm/mmu.c | 7 -------
+>   1 file changed, 7 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 1db10d8d6db7..40e6159f4aed 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2838,13 +2838,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+>   	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
+>   		return -EFAULT;
+>   
+> -	/*
+> -	 * Only support guest_memfd backed memslots with mappable memory, since
+> -	 * there aren't any CoCo VMs that support only private memory on arm64.
+> -	 */
+> -	if (kvm_slot_has_gmem(new) && !kvm_memslot_is_gmem_only(new))
+> -		return -EINVAL;
+> -
+>   	/* guest_memfd is incompatible with MTE. */
+>   	if (kvm_slot_has_gmem(new) && kvm_has_mte(kvm))
+>   		return -EINVAL;
 
 
