@@ -2,124 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243B0606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A843606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 20:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FNVZpF/7;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JevkI6Gq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QOiSwyzr;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k3WNbJ3Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NsAva94wJvL3j5qqBJgzmiQ/qim48uVaDMO2a1USYmI=; b=FNVZpF/7l0gx54
-	RHUGiwn+KRexxtb5dFw+hhhRx3rGO4Xy4SC/e6WpAFvy3x0mG0Iy1lXYieBUu5SbvtbM7Puwq//Gc
-	F/RKrtD/ZhbrO5R9TwOkNRrLwfd1Qoe//jQqmGq0ITjlNGajUf/5TJ2VWJhcljGw+oAlcgVieK5kJ
-	/9/+8gYtjR+zkFI1GjhCZv0vF4FikPfQfuXKcsrWcYrFJcCzJbi12guxJ8oezJFR0rXHdSOXxoIqa
-	FAzOkwNc3CyEP/qmfFElR4nyETv8LvkayPQYqQmJgjc6G8ZMNudTCFlHhorYuJS5SYTAJ6wlrL9/p
-	Q0CknMuEFqKSm7m/ltag==;
+	List-Owner; bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=; b=QOiSwyzrFcQr0J
+	3cThJt6bAeEqZOuzDT8ke2C+OHQEPDMYRdg5uWc8Uj3CvjHZ0REc2YxcbYPS8LJf+2Nqdkgs7JoxB
+	fQ84H8AT/vhVIkP7bluoo3u/RnipNldPiJe/ZKryGFidCmHKK7IzJJ4aVx2BEHELZcq1BSs/4cDY/
+	VcjCcFi/eFBF8/9BhcYkjDS3yDauPfszOLO9uE0C9mt7XpeTTz6bO/5pOpwqIOmSX+Z7II365/xSp
+	JHsa6WnT/NAARiPdk50figz3ENcRfrdvgud2VlXzKrQuizBU3fKlNgcyvGiGvbVFzy/6D0XyC4uwc
+	5bpSZiod1ke8hEU7l2kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY84W-00000005o5M-2c19;
-	Mon, 30 Nov 2026 20:34:00 +0000
-Received: from mail-ej1-x62f.google.com ([2a00:1450:4864:20::62f])
+	id 1xY850-00000005oB8-39yJ;
+	Mon, 30 Nov 2026 20:34:30 +0000
+Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY84U-00000005o4M-1nVU
+	id 1xY84n-00000005o88-0KMg
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 20:33:59 +0000
-Received: by mail-ej1-x62f.google.com with SMTP id a640c23a62f3a-c4395d31228so1897268966b.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 12:33:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796070835; cv=none;
+	Mon, 30 Nov 2026 20:34:19 +0000
+Received: by mail-yx1-xb134.google.com with SMTP id 956f58d0204a3-67df3b1ca06so12293830d50.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 12:34:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796070856; cv=none;
         d=google.com; s=arc-20260327;
-        b=VYdvOinhDReT+8/M6JI0iuAbtD/l9Esskt8JerfUuxAArewVJFJCnKWQUua1NXQiQT
-         Klq6kUbY4jMhSZz2UIZFYMbbssGTzetq6J0fFQ4YAOHeesUb1cyNnKE0O+Qp0PdAHMtM
-         ZcLuHyX7bBsZYuSppzYMiyZrjFVqHcBEk/DOtKTR2BWxm+ecruXMKeUmX8hRUZhx5IVL
-         yz1MMsOZts/Zw1xgGspVHNhuLFbg/hOcEJd1njr0lTdgdm3mM413IV8dUntUv6orAOR9
-         JKjuDpuDdQ104JmETKMS2IUK+NtBjfeYGFGL8qsZbgPTbn4YpD23ceyEI5ehIfJ7XQxP
-         U9TA==
+        b=rMZ9QCV2UHwIs5kkABkTnzWAfwkhYM+8B1ZeOZq4nYt3U0D4J+YCRE7V5vvRNToFwY
+         yO1z7SNwYWYMfBo5AVvqAymP+R/2V19RtGsKQ8r/YywX6ejxyOvka8OBvf6vffHXmmfD
+         OTM6FW+yH0zvN+DGJg0gCM0kneJKV64U3r+L2NvdzYqjqs4fechmvBUsN1T6KJ4dtTJk
+         pP5lkdwxSDgbQJuB1HGGSmDNys5Q559YMv+fWnfDKZMZEXzZaXHiZZWhDDhpFUkTl/d3
+         WdvJm5fVDrDDpi73Kpw72m9FU245/RpW36DVhHIbQyNcwaP16ExCWlsJkboJ3pD6mQTT
+         08iw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=NsAva94wJvL3j5qqBJgzmiQ/qim48uVaDMO2a1USYmI=;
-        fh=ZQKX5M70XQRA5AnZa16wwRFOOVxOFKrdxJBBA3dUoFA=;
-        b=DPC4dZ7X0VnP+/91JR6fjofyIoKNF3GMkpkLMW3pQvYOg+7iZYOl/cBiSXH0pRyKcc
-         9f8x8uDOKkZ/2dxVb+bgYlXmf3YRw1gMWMrvSCPwqG5pxs1V9T1uFH9KqBZuJQDqpvTi
-         +80RuAvmoZchxUqhDnzSWgw7gYLU55dws15Zgnn5sC3XjaTTLQIXwGD0nAV3QdPJflJd
-         Xz8XvO9IQh99qwjj505jSihYbT3cgFY56nt8JGj0djG9CWlP73OnIJY5rkQ/YgHxiNHP
-         Phe4u2oHoqDngxrYPN8zj+F+HmJiJHBcEmrFTrZpZE6h45HxqTGkeCjdMz1S4VVpnIki
-         NeYg==;
+        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+        fh=pjrbIlUFOs2QzV4j4rd+1aYbWev4qmTbkj3xa/Xs9r8=;
+        b=J3poQEucc3AxnyVy8ghwgDzHBxTuUpiwWVsNOSYHTEb5+9PAye0m8eEFq8nvvqMxWw
+         FkcX66QGC61WiCWzuDzUyobIQeXipQYekt0qpyMt1OUIqDug6qom8kpY0xrRtA6gQo+X
+         RplSQJCjikO2bACfJVGvHKdTtFOburI+fNDOp8wYGYRLu4XtUVk9PNkB5KMHzuCbJyWB
+         144UopyI3dJe3mOX8j1ehPClDllNbyqZtVaa0jiAbix52o5UAy1/86rvCzYZzylrSd47
+         aJJrJKX78chl74gzlLElUTpEF85Hh1YLnv9ZW+Q97QoksIqt83/i4qGgHzDuKMv2At1o
+         yX/Q==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796070835; x=1796675635; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796070856; x=1796675656; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=NsAva94wJvL3j5qqBJgzmiQ/qim48uVaDMO2a1USYmI=;
-        b=JevkI6Gqotjtxcu72ozWwzz8MD3E6nIz3D5UqytarkvPkQicIISoythi5ZtJ7glIzT
-         PV89yqXWHg63Ao9EGnyQI8im221uPs5jkXs+pDQnbYV4DsBHwqzjZBuJuyUOF+YVLgjO
-         YSxZY0s36TtHfSL7kr8GiGLmRceWiSs2cE2QG8RGrt0Z8fmmW215s+ghjJ2WqaRvLdBB
-         /0t1sawhpeDkYOeFfu2JmNNFG0hhQVdFqc6cRokA2S+OA6c6vT50cH5KI6JligckM8pJ
-         UjjOdwJTyYOVYii8fWeoasX0Kab2utIEcsPPx1PPKGhu4fEM4+gVU2PPIlHf70HbPdCa
-         tKVw==
+        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+        b=k3WNbJ3Yrxae7OOW/C54keOX0GeweefJFKUv+UyhJqaXHfkDtMHUd2eNnuFFHXvxHw
+         4wazSfxSd8l1kXRFSFCkEvdM6Wfa0PFFRaMAQBEJQPWsnMk34LhWXhxqc9pNJ8C1mDag
+         2q+jz+v+Q8W4qrlS/qtONIHTSM5xjMhuKsgfJdYCNiTXZ7JmVlMxQviV9EsR7862/zRa
+         Wj5+kar3WeeC+wGKTbSZXdHRwYTTtlQQ51CwRm+izA7Nbgq7fw50K51amk1LJ3kXtKLm
+         /j/9toFOOuvaSAK/C8f5GRBhc6V0A+6uc79m/DZBuXGv/7h1Yrmsp6W4Lh74vZTCK89x
+         /Unw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796070835; x=1796675635;
+        d=1e100.net; s=20260707; t=1796070856; x=1796675656;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NsAva94wJvL3j5qqBJgzmiQ/qim48uVaDMO2a1USYmI=;
-        b=KQuedVHpIkqmQy4aKiBxDgBFYMGpJ7ZFUttrvJu7svqvQ2RzPTG0n0A1kWrnjHpUxK
-         UiHfAs4OTyLCR20udaUa5IC5WOf6wSboU28YDa/AaM5tge8UIojiqRVS/9GfgNYp0Kqb
-         hVapYVucK97Uiac3MxRiEM5cCZmS7p37U2WJHRtrm9jJ2G/MSWj1tCczEdRL2oYWUe+u
-         v2Fl1WGl2oOkNwA4yxv8+f2OnIpXnP52C+KzfOfnOIyifpeykXUvaY1CkEVEIITDtslV
-         M5+yLAeGjiXTgUshwtIOue3Fbi8dRt5dWrYs0mwoqBqsPGCGbCW2RhZZiqVqdyZprgq6
-         uI1A==
-X-Forwarded-Encrypted: i=1; AL+hErFjRVMgX2JlcT2JLhqCd2W9+4Utl+LLJoInZg9yN7EAKgVa6fcwPUN/WHHsPThuZWmUYs9o6GULM81KcTXjGyTd@lists.infradead.org
-X-Gm-Message-State: APuU4Z8WGI5WgQ07oCs60c8EaIfNELJCOt8qTiI/PBhkwyJtHXOzE3EL
-	V2SmkkEhfWbYRRkPDYF40xGxshTxjnXP2zpThedrNKp/BoVC2Mii9Nj8rfK3Oa1ymmOMIFkBZSV
-	81xvbEMa7Is9r4VVcqBof6Lp1kQpWtvc/QLKmr2B4
-X-Gm-Gg: AZFdTZcKeioMAK3TR91zYo+/G6+JkLxuwGFA4UErUZhdnJdIy9DCc6HYH+vZhJWsdGc
-	ZaO7dSEgqlx7xl/YUs3gE9INIlrEPXD2NPnFCpp1xWsUH/n/M1djwDvwyqfL647vDnPljwYF3sf
-	0DB0TZyjLAiAP6hA5qwHAgmUtOpxurfcBHQIfEtwzdkGBEYmfZ45irYpJO6h+KOrqe5KiDBHavA
-	CIrpJaxMfUBxhTr0vMd5UkX/ItFzlIbiTBEPywz9oLTkjFmeoGy8jUbcBK5fobRlP1vdHNt+lNz
-	GV2Dyooln2rjgi3E47L0gBVFDQ9cHkZmFR3q6Rq0UR5/ml/QNbyXnXE2HYl0pUHeX+32v9ZsDWs
-	XXcs5LdTpRSZpvMRYixz7cdYczWPiZ+5Lnxd5sIipXW3T9nDNtBkBT5iRfnZFzDNbe7b6//MQdF
-	2y9Lkq9iQD69A+6zzxxY7r9yfoDtWqHsLCY9Uw/EF+jpCcTaCRx0ebbwcRFogZwT4wYWJyvydUU
-	KoiPb+7
-X-Received: by 2002:a17:906:b091:b0:c51:24a7:deb7 with SMTP id
- a640c23a62f3a-c513a39f14bmr2128079566b.3.1796070834498; Mon, 30 Nov 2026
- 12:33:54 -0800 (PST)
+        bh=Npdb+awPj/E7wopvo/A2y7wvWzGDpA479SeOyg+yUeU=;
+        b=tbSBKwsYGxXB+Gwdlul8cnDZSAABABZbk8z0rhm4F2XRX+c2/Woar+IFNF2sHTvjKh
+         wRxZfGSpVTRFIRTUJFf2ZgMHr24JH8+YD/acw20+jZ2z1xT3VMJGt6MR/DJOr90CGmNP
+         75I7rUES/8EzOJsheO3DCzHWavNSEc3Fm9NvFKSM5K7yf68USUaEuB9rIcJtMYnaMUFk
+         0rEXCX4g0yQF1YqLva6QR3o1eqx6kJIaet0+dWb69xPs4MjFoLMbv2B/CY+HVAPZQwAv
+         A6kMT+h8wXtZ+dxCyYVLYnYbxbo92QQySn6J65j+zHV4tRseMXF//Zn4+OUHz2GFTXpo
+         gCNQ==
+X-Forwarded-Encrypted: i=1; AL+hErGAd8HRx/dYHD5iyBKXFXz7q1mFIWXUOjj9cKI34K111IhMuhLXTOvo49dmdSzG/mLMeUgCV7kIBkJ1+k1HU2xa@lists.infradead.org
+X-Gm-Message-State: APuU4Z8IrEYNFttEXfdjMLEw15iNhjg7AsADjDVmf0vw20pP4W4WpgeD
+	AbNqoYS0ZSJ6fEPBfYtb+MAfqDCdTrvS8stIwgK/+QG6HVqlTHRTv6wO6WR9hHSJxyx/6Do9dwt
+	lHCTbzXkNMwCZJjNcfdhQdP8f8SSbw/Y=
+X-Gm-Gg: AZFdTZdDPAnUAysFACy6zyEb++dIeJ0/BvhVdkDaYWukkXZK9NibheCtdcFN26LPHGL
+	NGZqD5rEVY8Dvvw9Cy2REWkC6r2bJpP0RhugXwaytZlzXFUdz/Y0bN2idUPsa7L+KQVHM37MDt1
+	gWRVud9UwUTmSMWlI56c9LpCjPFm5mCp/LQgS7E7Qbbigy5xo7xH3pdzizvl2vsARRwCkKip831
+	QoKvUqhfwIGf+TIR4E46dofYOHif+b5XUFHrVC6rI257AzLncTYYQ2Itxo8OC74n/esnN+JLLlY
+	7fMdJu3tiv54+pXGa2bJkysbdBrWqwzw1Mt7M5XG2mGj5j0EK56WLs82yodH77LENBo+zVH69vr
+	7BW5aWMQhMxCEWpB8DGlw5j50qWU0skFN3QfoE9YdjiQhYV8lb6vjVJP4Dk1kEr4p6Fs=
+X-Received: by 2002:a05:690e:4511:20b0:671:26c4:3ac6 with SMTP id
+ 956f58d0204a3-67df43fbb7fmr10043610d50.37.1796070855473; Mon, 30 Nov 2026
+ 12:34:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261122184453.2668189-1-jthoughton@google.com>
- <20261122184453.2668189-9-jthoughton@google.com> <9487E341-5F59-4245-BE0E-EFDD413E45D2@linux.dev>
- <CADrL8HXPKfUhRaVhVyV6CPoQ2apZx1FCpyqyPMr=p=Q_kF3HBA@mail.gmail.com>
- <0EFB24F3-D3F2-4B28-9684-68CCCC1E80B8@linux.dev> <CADrL8HXM6Or4_7LM+D0XP9++4eENFt0J4ssShuXQxcmX8mAkoA@mail.gmail.com>
- <84A17A08-7A1B-4057-9BBB-BE9959A3B74D@linux.dev>
-In-Reply-To: <84A17A08-7A1B-4057-9BBB-BE9959A3B74D@linux.dev>
-From: James Houghton <jthoughton@google.com>
-Date: Mon, 30 Nov 2026 15:33:16 -0500
-X-Gm-Features: Aa3M54pvzFkesr-mSb6hdakn3nFoQs7ZyVylBHfiBsnBu8EfDe930WhKIHBkXCY
-Message-ID: <CADrL8HUuZ_nGmpSQtyLCUr-=b6cfez_SQhXmeqfo3Q82-fwsmA@mail.gmail.com>
-Subject: Re: [PATCH v3 08/19] hugetlb_vmemmap: Expose whether HVO is enabled
- to architecture code
-To: Muchun Song <muchun.song@linux.dev>
-Cc: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
-	Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@arm.com>, 
-	Linu Cherian <linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
-	David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Nanyong Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, 
-	Frank van der Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
+References: <20261127101915.1348807-1-a.s.protopopov@gmail.com> <20261130195911.GA249424@bhelgaas>
+In-Reply-To: <20261130195911.GA249424@bhelgaas>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Mon, 30 Nov 2026 21:34:00 +0100
+X-Gm-Features: Aa3M54oRN6C0kjcWE1hHFLcYho2QDWANRvgyKxHbUdUEY51_KpbVLyyjtURDuAY
+Message-ID: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
+Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
+	Ye Zhang <ye.zhang@rock-chips.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_123358_513617_B9248FD2 
-X-CRM114-Status: GOOD (  38.86  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261130_123418_303714_69AD1E14 
+X-CRM114-Status: GOOD (  27.46  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,98 +122,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 8:24=E2=80=AFPM Muchun Song <muchun.song@linux.dev>=
- wrote:
+On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org> =
+wrote:
 >
+> [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
 >
+> On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
+> > The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+> > only when the property is missing (-ENODEV). On other errors it returns
+> > an error pointer. The j721e_pcie_ctrl_init() function checks only for
+> > NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+> > which uses it as a regmap. Propagate the error instead.
 >
-> > On Nov 26, 2026, at 00:26, James Houghton <jthoughton@google.com> wrote=
-:
-> >
-> > On Wed, Nov 25, 2026 at 6:24=E2=80=AFAM Muchun Song <muchun.song@linux.=
-dev> wrote:
-> >>
-> >> I checked the command-line parsing paths, and having more than one
-> >> handler observe the same command-line option is supported. In
-> >> particular, it is not restricted to handlers of different types.
-> >>
-> >> do_early_param() walks the entire .init.setup table and invokes every
-> >> matching early_param() entry; it does not stop after the first match.
-> >> There are several existing examples:
-> >>
-> >> - "kfence.sample_interval=3D" is parsed early by the arm64 and powerpc
-> >>  MM code and is parsed again by the generic KFENCE module_param_cb().
-> >>
-> >> - "pci=3D" is registered with early_param() in both
-> >>  arch/x86/kernel/acpi/boot.c and drivers/pci/pci.c.
-> >>
-> >> - "console=3D" is handled by an early_param() in
-> >>  drivers/tty/serial/earlycon.c and by __setup() in
-> >>  kernel/printk/printk.c.
-> >>
-> >> I agree that duplicate parsing should be used carefully, but these
-> >> handlers would not be competing to own the same state. The generic HVO
-> >> code does not need to expose its internal policy state solely for arm6=
-4
-> >> capability detection. Arm64 only needs a local snapshot of whether HVO
-> >> was requested at boot in order to decide whether the BBM-through-AF CP=
-U
-> >> capability is needed.
-> >
-> > How HVO is requested could change in the future, right? Like if a new
-> > command line option is added, for example. I (strongly) feel like it's
->
-> I don't think so. The command line is part of the user interface, and it
-> doesn't change over time. Ever since HVO was introduced five years ago,
-> it has remained unchanged.
->
-> > better to provide arm64 a way to properly determine if HVO has been
-> > requested, rather than parsing the "hugetlb_free_vmemmap" option
-> > itself and trying to keep mm and arm64's parsing logic in sync. Even
->
-> Sync? They don't need to sync with each other. For ARM64, it only needs
-> to know one thing: whether HVO was enabled by the user at system startup.
-> And the only way for the user to enable it is via the command line, which
-> cannot change along with the code. Command line is the only source of tru=
-th.
->
-> > today, although the parsing logic is simple, duplicating is really not
-> > ideal.
-> >
-> > I feel like Will and Catalin will be opposed to having
-> > `early_param(hugetlb_free_vmemmap)` in arm64 code, too.
->
-> If that's really the case, how do they view "kfence.sample_interval"?
+> "Properly" in the subject is a noise word that takes up space without
+> adding much value.
 
-I'm not sure. :/
+Yes, thanks, not needed.
 
->
-> >
-> > Also, doing it this way, if an invalid value is set, we would see
-> > "Malformed early option" twice instead of just once.
->
-> Yeah, but it is not a common situation, nor is it a major issue.
->
-> >
-> > So let's just add that helper to expose whether or not HVO was
-> > requested; I don't see anything wrong with that. Do you agree with
-> > that?
->
-> I'm not convinced we need a separate helper for this. A helper typically
-> reflects runtime state, whereas arm64 only cares about the initial
-> boot-time configuration. That is literally what the command line is for=
-=E2=80=94it
-> already acts as that source of truth, just requiring a simple parse.
+> IIUC this avoids issues like a kernel oops when using an error pointer
+> (-EINVAL, etc) as a regmap pointer.
 
-Okay, I'll post v4 (tomorrow?) with the duplicate command line parsing
-unless someone tells me otherwise. Again, I suspect Catalin's and
-Will's preference will be the approach I have now in this v3.
+I will add this to the commit description.
+
+> There are only five callers of syscon_regmap_lookup_by_phandle_optional()
+> in the tree.  wpcm_fiu_probe() looks right
+
+Actually, I think it also stores an error and later dereferences it in
+similar way. Probably should be something like
+
+fiu->shm_regmap =3D
+syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm");
++          if (IS_ERR(fiu->shm_regmap))
++                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap),
++                                       "Failed to look up the SHM syscon\n=
+");
+
+> and you're fixing this one.
+>
+> The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
+> kind of suspicious, or at least too complicated to verify at a glance.
+
+Yes, 2 of 3 look buggy. Should I send fixes for all of them?
+
+> These were added by:
+>
+>   63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
+>   dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+>
+> > Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-a=
+cspcie-proxy-ctrl" exists")
+> > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+> > ---
+> >
+> > (Accidentally bumped into this while working on BPF stuff.)
+> >
+> >  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/c=
+ontroller/cadence/pci-j721e.c
+> > index 822602836b12..fdae51e368e0 100644
+> > --- a/drivers/pci/controller/cadence/pci-j721e.c
+> > +++ b/drivers/pci/controller/cadence/pci-j721e.c
+> > @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *=
+pcie)
+> >                                               "ti,syscon-acspcie-proxy-=
+ctrl");
+> >       if (!syscon)
+> >               return 0;
+> > +     if (IS_ERR(syscon))
+> > +             return PTR_ERR(syscon);
+> >
+> >       return j721e_enable_acspcie_refclk(pcie, syscon);
+> >  }
 
