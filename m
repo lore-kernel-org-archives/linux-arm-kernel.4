@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3DD606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925C2606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:58:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LC4KWI9F;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KXwe1mh+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BAimxyez;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XNQD29fd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+DG7shdGRAsVUE2BSl0IslX2qAKr12rbAQfEH1b6h8A=; b=LC4KWI9FoC33hF
-	dMOg1K1KlQF2wZmnHbJ7iACoitXx6UkwQ0EibPYEjtcRRh9TMxSnO/gkEsA+gww93Q+XDQy24/KdN
-	QqSozGImj993cUH0gnO4d1jeme5pz1F7rnZFpeEd16PnfnPnFE6prPoBOgx7rUwvpRH2nOLfZO+fk
-	dywdJTw0ZGTFYHel7RRMvTqKWiVbh+D2hJzv+R7boiWJyk8a1tCXD0zy4WxPzqQg/h1FSamiV5iWt
-	8r/XveQh0GlbYdXZPVOVLm0/xt0PWIY+33niH5KQneH/fGuTAAPlgjzLknWyZ+btANeH5NS8/jXrx
-	FyJXppAtSwWd4p3mSpeA==;
+	List-Owner; bh=r26WQ59IqfWku6my78Fvj1TQoD8mcQLm6t708jMQ8v0=; b=BAimxyezJnbBdk
+	FPggvyFbwy+dh/rAMfoOgHTMZBijXsqP1qshKQITufYopBw/cBPFtDbFX2mxZX3l5Vlr1zO9FZAwr
+	LhISPHxaKRxmC/1L1j5uIYQ45xM4iuHpPUHKAeIpO0JezgxLRhqSy7uCSWcjDr36qkChTK15QpsNI
+	LoHdN3WAmIeKaQC3IbvqKyCxiGpp097r3IcsTpAx603twhE25CRZFtl/Bsno+Uf1VuYriuMZsQovu
+	XZy5/Nwjy1nJ1QIW9clxIO3SXE+09aXOmRt5/CXxAgdKu6onmGuH39OhbxhQkTQEcajfEiKFfa7QQ
+	EwUoPpTw6lI9du/vm3tA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kr-0000000578C-3Ms0;
-	Mon, 30 Nov 2026 15:57:25 +0000
+	id 1xY3lI-000000057zh-0DHn;
+	Mon, 30 Nov 2026 15:57:53 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3jy-000000056Wy-16gV
+	id 1xY3kW-000000056v2-2n6g
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:56:40 +0000
+	Mon, 30 Nov 2026 15:57:15 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C784A169C;
-	Mon, 30 Nov 2026 07:56:26 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5A19C1650;
+	Mon, 30 Nov 2026 07:57:01 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id E84B03F86F;
-	Mon, 30 Nov 2026 07:56:27 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 91DDD3F86F;
+	Mon, 30 Nov 2026 07:57:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054189; bh=au8zqnd7i3Q1c4ahZBVGs5G0drcFtMQZEI2PhpYG7d4=;
+	t=1796054224; bh=NZ65FEkLnuSD6i4OVP2Dn+Wm6TtMIqU1yk3rhV/TBto=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=KXwe1mh+IK6c3wtf0GfVBdOuyr6uI6ZGy8/nI8ZN9uFW5ysmqwjIKxOjZlsLl7F74
-	 Lu35JLa7pSyH3RXErFe1CZqJoJg0Ipc4OBRLQYRvtstVQ9coSzfySjx2odCmiVdCt8
-	 5LmmX0fP/KwywW5/4Z9fm3W96YBg53JqiU3V2OfY=
+	b=XNQD29fdZzcoUg/PueYgowIidvq2YYrBe+cnmxYdQAbpxnOouHbJ9PfJPMz26dOUN
+	 xalIn3nfaBKE41Q8FB8AZTYRlk2+O8Keyo1n8gNsY0QxZBAGB25Or1TBb6ldcTLfiY
+	 BO/E8TJfAO3jSTFpHxNjRY7kpddTsgF5aDbWMAo8=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 24/44] arm64: sysreg: Add definitions for immediate versions of MSR ALLINT
-Date: Mon, 30 Nov 2026 15:54:46 +0000
-Message-Id: <20261130155506.118408-25-vladimir.murzin@arm.com>
+Subject: [PATCH v3 41/44] genirq: Trust local irqchip when considering IRQ for NMI
+Date: Mon, 30 Nov 2026 15:55:03 +0000
+Message-Id: <20261130155506.118408-42-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,9 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075630_346570_726C6195 
-X-CRM114-Status: UNSURE (   8.59  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261130_075705_959341_ACC24BE1 
+X-CRM114-Status: GOOD (  12.10  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,68 +82,58 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mark Brown <broonie@kernel.org>
+Generic IRQ code sanitises whether an IRQ can be considered for NMI
+use. Currently, it only considers IRQs managed by the root irqchip.
 
-Encodings are provided for ALLINT which allow setting of ALLINT.ALLINT
-using an immediate rather than requiring that a register be loaded with
-the value to write. Since these don't currently fit within the scheme we
-have for sysreg generation add manual encodings like we currently do for
-other similar registers such as SVCR.
+GICv5 IPIs belong to a logical domain built on top of the LPI domain.
+Consequently, generic IRQ code rejects these IPIs for NMI use, even
+though their hardware state is managed by the root LPI domain.
 
-Since it is required that these immediate versions be encoded with xzr
-as the source register, provide asm wrappers which ensure this is the
-case.
+One way to allow GICv5 IPIs to be used as NMIs would be to adjust the
+sanitisation logic to account for this domain hierarchy. However, the
+generic IRQ code can instead trust the local irqchip.
 
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
+Remove the root irqchip check and use the local irqchip when
+considering an IRQ for NMI use.
+
+Suggested-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/include/asm/interrupts/common_flags.h | 16 ++++++++++++++++
- arch/arm64/include/asm/sysreg.h                  |  2 ++
- 2 files changed, 18 insertions(+)
+ include/linux/irq.h | 2 +-
+ kernel/irq/manage.c | 5 -----
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/arch/arm64/include/asm/interrupts/common_flags.h b/arch/arm64/include/asm/interrupts/common_flags.h
-index b5cf3b6d0774..a4e53c51dfe8 100644
---- a/arch/arm64/include/asm/interrupts/common_flags.h
-+++ b/arch/arm64/include/asm/interrupts/common_flags.h
-@@ -44,6 +44,22 @@ typedef enum arm64_exc_context {
- 	CRITICAL_CONTEXT,
- } arm64_exc_context_t;
- 
-+
-+#ifdef CONFIG_ARM64_NMI
-+static __always_inline void _allint_clear(void)
-+{
-+	asm volatile(__msr_s(SYS_ALLINT_CLR, "xzr"));
-+}
-+
-+static __always_inline void _allint_set(void)
-+{
-+	asm volatile(__msr_s(SYS_ALLINT_SET, "xzr"));
-+}
-+#else
-+static __always_inline void _allint_clear(void) {}
-+static __always_inline void _allint_set(void) {}
-+#endif /* CONFIG_ARM64_NMI */
-+
- static __always_inline
- arm64_exc_hwstate_t __arm64_exc_hwstate_of_process_context(void)
+diff --git a/include/linux/irq.h b/include/linux/irq.h
+index f485369b1b4f..92d3ad639ae8 100644
+--- a/include/linux/irq.h
++++ b/include/linux/irq.h
+@@ -563,7 +563,7 @@ struct irq_chip {
+  * IRQCHIP_ONESHOT_SAFE:              One shot does not require mask/unmask
+  * IRQCHIP_EOI_THREADED:              Chip requires eoi() on unmask in threaded mode
+  * IRQCHIP_SUPPORTS_LEVEL_MSI:        Chip can provide two doorbells for Level MSIs
+- * IRQCHIP_SUPPORTS_NMI:              Chip can deliver NMIs, only for root irqchips
++ * IRQCHIP_SUPPORTS_NMI:              Chip can deliver NMIs
+  * IRQCHIP_ENABLE_WAKEUP_ON_SUSPEND:  Invokes __enable_irq()/__disable_irq() for wake irqs
+  *                                    in the suspend path if they are in disabled state
+  * IRQCHIP_AFFINITY_PRE_STARTUP:      Default affinity update before startup
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index ec3ecb0e48ce..9c32607f1ac3 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -1377,11 +1377,6 @@ static bool irq_supports_nmi(struct irq_desc *desc)
  {
-diff --git a/arch/arm64/include/asm/sysreg.h b/arch/arm64/include/asm/sysreg.h
-index 7cba1216efd2..862e5bf38e33 100644
---- a/arch/arm64/include/asm/sysreg.h
-+++ b/arch/arm64/include/asm/sysreg.h
-@@ -176,6 +176,8 @@
-  * System registers, organised loosely by encoding but grouped together
-  * where the architected name contains an index. e.g. ID_MMFR<n>_EL1.
-  */
-+#define SYS_ALLINT_CLR			sys_reg(0, 1, 4, 0, 0)
-+#define SYS_ALLINT_SET			sys_reg(0, 1, 4, 1, 0)
- #define SYS_SVCR_SMSTOP_SM_EL0		sys_reg(0, 3, 4, 2, 3)
- #define SYS_SVCR_SMSTART_SM_EL0		sys_reg(0, 3, 4, 3, 3)
- #define SYS_SVCR_SMSTOP_SMZA_EL0	sys_reg(0, 3, 4, 6, 3)
+ 	struct irq_data *d = irq_desc_get_irq_data(desc);
+ 
+-#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+-	/* Only IRQs directly managed by the root irqchip can be set as NMI */
+-	if (d->parent_data)
+-		return false;
+-#endif
+ 	/* Don't support NMIs for chips behind a slow bus */
+ 	if (d->chip->irq_bus_lock || d->chip->irq_bus_sync_unlock)
+ 		return false;
 -- 
 2.34.1
 
