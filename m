@@ -2,68 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54626606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12B2606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:43:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GFde5NKL;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vi+5UMI8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rtqyzrnx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLvHS0Xe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VwPD3/h33EepB+T3FxcN/MyK71d48AN98A8wvQvLPv0=; b=GFde5NKLmW3GOd
-	c8fNxDDOXMUklnZBQ6yrow7Ig+TG3dSbHRMWVZUOIjr5VfF8SMTLjEaZD/QwflEO/mWI6X2ums8Tw
-	GNa2R75iwaoqbuK63SDE6tUbzaze96750Z4EWNnQwBR3sY4ZausKX0aTjbpZRtkVVzsxgDSr4iiDi
-	m60Pzim7L8c6+M58UU6F9SO+BPlNNonyb1CugZwvVv4XuGL06Nv9new1XsaZQBxITVpy7imlJ/d6t
-	mv2haP4c4QUqAGKFOwmk5LUeRq4g4W9JIXmLPh2ZKu9DXzzX2p+iX9mYvHztqKiHWaETvIm/ticBE
-	/l3KEPZVA3URpNJk/VEg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=R4k40Dg2Xlr9yzdtq27VYxGtVvLsE6sGPUZRWvJXUXg=; b=RtqyzrnxbRmP9y+KKvMbZCpwPe
+	anOPbb5mkoFLoGPZdGY7lk6+u5QzNvtNkXPqpBDcjIygdeMXWToLLkjvLqzhaMJbNVJDvkYAZauTm
+	UtX53aj4ei1J/4jayzPTz/T6PjITnokK5U1/w3sUmnYUDEr3GZ+cxL6iHtcVypqyRN7CYUkljM9ZG
+	vI0gZv0Hx7m9EVPthE2s8kbuuUjoIZHL8kn38fVXjuOc4IMTWo8yEvRMvxdsnRwhwpE2AZgI8m07c
+	60J/XcDTsZfAXQEoY5LJcIa4BlokqBjfD6+0w09QPJV8MlY+H3/P2FdKv9a4DXnP2AzVtFah2756t
+	uYsHueAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3l6-000000057kE-2X3H;
-	Mon, 30 Nov 2026 15:57:40 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kS-000000056sc-3oeQ
+	id 1xY4T1-00000005I37-28QL;
+	Mon, 30 Nov 2026 16:43:03 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY4Sz-00000005I2y-2siE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:57:07 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9063C16F2;
-	Mon, 30 Nov 2026 07:56:57 -0800 (PST)
-Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id C60D63F86F;
-	Mon, 30 Nov 2026 07:56:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054220; bh=kEwx0WYe9iW85numXgE6czVPaGcjtqDHZI2wW5p7pzg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vi+5UMI83A1kXedszVIIG++uW7VPmKpi3nxhQcwcXG9afvDXCBinSlwhejxzQbmPr
-	 kX7Qk19R+pwv/X9AB2vI8bgPUDYomKl/0HeSPpRHbdJKx7rdir8CFv0N4QtvO/V+O5
-	 MQOth+P4A7ZAG1z0bcROxBK3uVybQesmAlstmt48=
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	lpieralisi@kernel.org,
-	ruanjinjie@huawei.com,
-	liaochang1@huawei.com,
-	ashok.raj@oss.qualcomm.com,
-	maz@kernel.org,
-	kas@kernel.org
-Subject: [PATCH v3 39/44] irqchip/gic-v3: Implement FEAT_GICv3_NMI support
-Date: Mon, 30 Nov 2026 15:55:01 +0000
-Message-Id: <20261130155506.118408-40-vladimir.murzin@arm.com>
-X-Mailer: git-send-email 2.24.0
-In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
+	Mon, 30 Nov 2026 16:43:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 21BF243DFA;
+	Mon, 30 Nov 2026 16:43:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1CA1F00896;
+	Mon, 30 Nov 2026 16:42:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796056981;
+	bh=R4k40Dg2Xlr9yzdtq27VYxGtVvLsE6sGPUZRWvJXUXg=;
+	h=From:Subject:Date:To:Cc;
+	b=KLvHS0XeyajSkh8bf/Ih6+ZxSKwbiYgkQNfL+MEdvndyDmmW1ynK9HhV/mExZKPqX
+	 EW2RSqh7CflBwOuw7Lkii4elYTishUUS/Jy/MESpSBDUVeorWw07v0A6tIHQVCKGlp
+	 h9/pcSifAGMN9mFXK5IHLGw6CyO4jdn4378uJ+eUC41r1Q2cEfAc2ffhOyMQJR0C54
+	 7sPpwuEJpvROCc1M3EEs44tHI62zU92DAaYaSJkJToDEZVMkLZrImid6zCnU2DlQnp
+	 ngrG6e7Lp2u82HDpufWjpuczB5tCvwMRwTfN28QrN9WwTYkqplzTZqZzfHAS+06aCd
+	 P+tOHCPVdWwDw==
+From: Mark Brown <broonie@kernel.org>
+Subject: [PATCH v22 00/16] KVM: arm64: Provide guest support for GCS
+Date: Mon, 30 Nov 2026 16:35:41 +0000
+Message-Id: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075701_041332_479180DD 
-X-CRM114-Status: GOOD (  21.71  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAN+lDWsC/23US27bMBAG4KsEWlfFzPA5XfUeRRd82kIbO5ACo
+ UXgu5dMUIsMDa1E6CM5w596m7a0Lmmbvj29TWval225XsoL0ZenKZzd5ZTmJZaBiYAElGd267O
+ W8ylscxKIzkO0hngq33u3pdmv7hLOVbw+v9TRlzXl5c/7Ej9+lvfzsr1e17/vK+5YRz/mNqibu
+ XecYfZZaZNZeO/0919pvaTfX6/raarT7NRQki2lQmOggFHKQMkPVDRUYEtFoSHGzJktRLYDlQe
+ 1YFoqC9U2ZCfKlkHzQFVDiVqqCuWU0WKMWpAcqL5TBOCW6kKNTUrF5JyMcaDmoNivagolwCCt8
+ NEYNVD7n0qg7uB3W9vEOQVjtBEpD5QPqkm1lAuFrIWUmr3NMFCEw1roTgeh9pg5kY+EDOPJIja
+ 4LxdroiR6iyxNCn6sF6nFXZuxZkpSqbhgKbQb8T1UspxRv+2aKiLyxpa7klIasWxx1y+suVIlU
+ BCiBqYHNd+Dpcq2ocM1WSoJIaND6+2YLNQHZuwbVrOlpVBJpSBMfLDyPVz680VC87EyBwfoUT6
+ o2R7Y9vHCmq8cbZCQlYt2vIbIDf607ZowRlCuzEDWhfHPAQfm/qioJiwLNAp8zO5BzYQNFl23q
+ SZMKKV1+e9EJtPh2+32D7wgYOduBQAA
+X-Change-ID: 20230303-arm64-gcs-e311ab0d8729
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>, 
+ Joey Gouly <joey.gouly@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Shuah Khan <shuah@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Peter Maydell <peter.maydell@linaro.org>, 
+ Leonardo Bras <leo.bras@arm.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
+ Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, 
+ linux-doc@vger.kernel.org, kvmarm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Mark Brown <broonie@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Thiago Jung Bauermann <thiago.bauermann@linaro.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13025; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ectSnUJUJdYpU2ZgY/kWW0tMEnSntzAJKanVS2kzeXE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ5l7f93nbpxJoJhb9868MW3F/+UC9zVhxHq2U0a7bKg
+ +KrFndiO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR5BqG/+kxFzYoHvjFIr11
+ 2dWYeM3PJlJl3yaErptxIPoSo5yMfiwjw/Pq/YbbPl1j/iFTtF9XRf7dSV/+uaHmZjZ71e8IFJy
+ T5gcA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,324 +94,287 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+The arm64 Guarded Control Stack (GCS) feature provides support for
+hardware protected stacks of return addresses, intended to provide
+hardening against return oriented programming (ROP) attacks and to make
+it easier to gather call stacks for applications such as profiling.
 
-The FEAT_GICv3_NMI GIC feature coupled with the CPU FEAT_NMI enables
-handling NMI interrupts in HW on aarch64, by adding a superpriority
-interrupt to the existing GIC priority scheme.
+When GCS is active a secondary stack called the Guarded Control Stack is
+maintained, protected with a memory attribute which means that it can
+only be written with specific GCS operations.  The current GCS pointer
+can not be directly written to by userspace.  When a BL is executed the
+value stored in LR is also pushed onto the GCS, and when a RET is
+executed the top of the GCS is popped and compared to LR with a fault
+being raised if the values do not match.  GCS operations may only be
+performed on GCS pages, a data abort is generated if they are not.
 
-Implement GIC driver support for the FEAT_GICv3_NMI feature.
+The combination of hardware enforcement and lack of extra instructions
+in the function entry and exit paths should result in something which
+has less overhead and is more difficult to attack than a purely software
+implementation like clang's shadow stacks.
 
-Check, through the ARM64 capabilitity infrastructure, if support
-for FEAT_NMI was detected on the core and the system has not overridden
-the detection and forced pseudo-NMIs enablement.
+This series implements support for managing GCS for KVM guests.
 
-If FEAT_NMI is detected, it was not overridden (check embedded in the
-system_uses_nmi() call) and the GIC supports the FEAT_GICv3_NMI
-feature, initialize NMIs related HW GIC registers and route irq to NMI
-handling logic.
-
-Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 ---
- drivers/irqchip/irq-gic-v3.c       | 128 +++++++++++++++++++++++++++--
- include/linux/irqchip/arm-gic-v3.h |   4 +
- 2 files changed, 125 insertions(+), 7 deletions(-)
+Changes in v22:
+- Rebase onto v7.4-rc5, there are dependencies on several fixes merged
+  in this -rc.
+- Drop handling of EXLOCK for SPSR_EL1 and ELR_EL1, this could only be
+  reached with guest HCR_EL2.NV1 set but as of 0f1bdabb82be ("KVM:
+  arm64: Force HCR_EL2.NV1 to RES0 unconditionally") that can never
+  happen.  Instead drop the unreachable accessors.
+- Add GCS specific handling to the stage 1 walker.
+- Handle ISS2.GCS for memory faults.
+- Don't be quite so enthusiastic about issuing GCSB DSYNC.
+- Ensure we don't inherit a bad EXLOCK configuration from other guests.
+- Further simplify the EXLOCK emulation code to a minimal set.
+- Cover more cases in the EXLOCK test case, using HVC to force handling
+  through the hypervisor and covering more host injected cases.
+- Run the guest before injecting exceptions in gcs_exceptions.c.
+- Refresh the esr.h sync.
+- Clarifications and corrections to commit logs.
+- Link to v21: https://patch.msgid.link/20260930-arm64-gcs-v21-0-3556644cd927@kernel.org
 
-diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-index d9049c0679ff..f42639c67151 100644
---- a/drivers/irqchip/irq-gic-v3.c
-+++ b/drivers/irqchip/irq-gic-v3.c
-@@ -64,6 +64,7 @@ struct gic_chip_data {
- 	u32			nr_redist_regions;
- 	u64			flags;
- 	bool			has_rss;
-+	bool			has_nmi;
- 	unsigned int		ppi_nr;
- 	struct partition_affinity *parts;
- 	unsigned int		nr_parts;
-@@ -86,9 +87,13 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
- #define GIC_ID_NR	(1U << GICD_TYPER_ID_BITS(gic_data.rdists.gicd_typer))
- #define GIC_LINE_NR	min(GICD_TYPER_SPIS(gic_data.rdists.gicd_typer), 1020U)
- #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
-+#define GIC_HAS_NMI	!!(gic_data.rdists.gicd_typer & GICD_TYPER_NMI)
- 
- static bool pseudo_nmi_support_forbidden;
- 
-+static DEFINE_RAW_SPINLOCK(gic_nmi_lock);
-+
-+
- /*
-  * There are 16 SGIs, though we only actually use 8 in Linux. The other 8 SGIs
-  * are potentially stolen by the secure side. Some code, especially code dealing
-@@ -254,6 +259,37 @@ enum gic_intid_range {
- 	__INVALID_RANGE__
- };
- 
-+#ifdef CONFIG_ARM64
-+#include <asm/cpufeature.h>
-+
-+static inline bool gic_supports_v3_3_nmi(void)
-+{
-+	return gic_data.has_nmi && system_uses_nmi();
-+}
-+
-+static inline u64 gic_read_nmiar(void)
-+{
-+	u64 irqstat;
-+
-+	irqstat = read_sysreg_s(SYS_ICC_NMIAR1_EL1);
-+
-+	dsb(sy);
-+
-+	return irqstat;
-+}
-+
-+#else
-+static inline bool gic_supports_v3_3_nmi(void)
-+{
-+	return false;
-+}
-+
-+static inline u64 gic_read_nmiar(void)
-+{
-+	BUG();
-+}
-+#endif
-+
- static enum gic_intid_range __get_intid_range(irq_hw_number_t hwirq)
- {
- 	switch (hwirq) {
-@@ -440,6 +476,8 @@ static u32 convert_offset_index(struct irq_data *d, u32 offset, u32 *index)
- 			return GICD_ICFGRnE;
- 		case GICD_IROUTER:
- 			return GICD_IROUTERnE;
-+		case GICD_INMIR:
-+			return GICD_INMIRnE;
- 		default:
- 			break;
- 		}
-@@ -469,6 +507,42 @@ static int gic_peek_irq(struct irq_data *d, u32 offset)
- 	return !!(readl_relaxed(base + offset + (index / 32) * 4) & mask);
- }
- 
-+static void gic_irq_configure_nmi(struct irq_data *d, bool enable)
-+{
-+	void __iomem *base, *addr;
-+	unsigned long val;
-+	u32 offset, index;
-+
-+	offset = convert_offset_index(d, GICD_INMIR, &index);
-+
-+	if (gic_irq_in_rdist(d))
-+		base = gic_data_rdist_sgi_base();
-+	else
-+		base = gic_dist_base_alias(d);
-+
-+	addr = base + offset + (index / 32) * 4;
-+
-+	raw_spin_lock(&gic_nmi_lock);
-+
-+	val = readl_relaxed(addr);
-+
-+	__assign_bit(index % 32, &val, enable);
-+
-+	writel_relaxed(val, addr);
-+
-+	raw_spin_unlock(&gic_nmi_lock);
-+}
-+
-+static void gic_irq_enable_nmi(struct irq_data *d)
-+{
-+	gic_irq_configure_nmi(d, true);
-+}
-+
-+static void gic_irq_disable_nmi(struct irq_data *d)
-+{
-+	gic_irq_configure_nmi(d, false);
-+}
-+
- static void gic_poke_irq(struct irq_data *d, u32 offset)
- {
- 	void __iomem *base;
-@@ -600,7 +674,7 @@ static int gic_irq_nmi_setup(struct irq_data *d)
- {
- 	struct irq_desc *desc = irq_to_desc(d->irq);
- 
--	if (!gic_supports_pseudo_nmi())
-+	if (!gic_supports_pseudo_nmi() && !gic_supports_v3_3_nmi())
- 		return -EINVAL;
- 
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -619,7 +693,10 @@ static int gic_irq_nmi_setup(struct irq_data *d)
- 	if (!gic_irq_in_rdist(d))
- 		desc->handle_irq = handle_fasteoi_nmi;
- 
--	gic_irq_set_prio(d, dist_prio_nmi);
-+	if (gic_supports_v3_3_nmi())
-+		gic_irq_enable_nmi(d);
-+	else
-+		gic_irq_set_prio(d, dist_prio_nmi);
- 
- 	return 0;
- }
-@@ -628,7 +705,7 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
- {
- 	struct irq_desc *desc = irq_to_desc(d->irq);
- 
--	if (WARN_ON(!gic_supports_pseudo_nmi()))
-+	if (WARN_ON(!gic_supports_pseudo_nmi() && !gic_supports_v3_3_nmi()))
- 		return;
- 
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -647,7 +724,10 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
- 	if (!gic_irq_in_rdist(d))
- 		desc->handle_irq = handle_fasteoi_irq;
- 
--	gic_irq_set_prio(d, dist_prio_irq);
-+	if (gic_supports_v3_3_nmi())
-+		gic_irq_disable_nmi(d);
-+	else
-+		gic_irq_set_prio(d, dist_prio_irq);
- }
- 
- static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
-@@ -838,7 +918,8 @@ static void __gic_handle_nmi(u32 irqnr, struct pt_regs *regs)
- 	gic_complete_ack(irqnr);
- 
- 	if (generic_handle_domain_nmi(gic_data.domain, irqnr)) {
--		WARN_ONCE(true, "Unexpected pseudo-NMI (irqnr %u)\n", irqnr);
-+		WARN_ONCE(true, "Unexpected %sNMI (irqnr %u)\n",
-+			  gic_supports_pseudo_nmi() ? "pseudo-" : "", irqnr);
- 		gic_deactivate_unhandled(irqnr);
- 	}
- }
-@@ -913,7 +994,11 @@ static void __gic_handle_irq_from_irqsoff(struct pt_regs *regs)
- 
- static void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
- {
--	if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
-+	if (gic_supports_v3_3_nmi() && in_nmi()) {
-+		u32 irqnr = gic_read_nmiar();
-+
-+		__gic_handle_nmi(irqnr, regs);
-+	} else if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
- 		__gic_handle_irq_from_irqsoff(regs);
- 	else
- 		__gic_handle_irq_from_irqson(regs);
-@@ -955,6 +1040,14 @@ static void __init gic_dist_init(void)
- 		writel_relaxed(REPEAT_BYTE_U32(dist_prio_irq),
- 			       base + GICD_IPRIORITYRnE + i);
- 
-+	if (gic_data.has_nmi) {
-+		for (i = 0; i < GIC_LINE_NR; i += 32)
-+			writel_relaxed(0, base +  GICD_INMIR + i / 8);
-+
-+		for (i = 0; i < GIC_ESPI_NR; i += 32)
-+			writel_relaxed(0, base +  GICD_INMIRnE + i / 8);
-+	}
-+
- 	/* Now do the common stuff */
- 	gic_dist_config(base, GIC_LINE_NR, dist_prio_irq);
- 
-@@ -1292,6 +1385,11 @@ static void gic_cpu_init(void)
- 	for (i = 0; i < gic_data.ppi_nr + SGI_NR; i += 32)
- 		writel_relaxed(~0, rbase + GICR_IGROUPR0 + i / 8);
- 
-+	if (gic_data.has_nmi) {
-+		for (i = 0; i < gic_data.ppi_nr + SGI_NR; i += 32)
-+			writel_relaxed(0, rbase + GICR_INMIR0 + i / 8);
-+	}
-+
- 	gic_cpu_config(rbase, gic_data.ppi_nr + SGI_NR, dist_prio_irq);
- 	gic_redist_wait_for_rwp();
- 
-@@ -1967,6 +2065,19 @@ static void gic_enable_pseudo_nmi(void)
- 		gic_has_relaxed_pmr_sync() ? "relaxed" : "forced");
- 
- 	static_branch_enable(&supports_pseudo_nmi);
-+}
-+
-+static void gic_enable_nmi_support(void)
-+{
-+	if ((!gic_prio_masking_enabled() || pseudo_nmi_support_forbidden) && !gic_supports_v3_3_nmi())
-+		return;
-+
-+	/*
-+	 * Initialize pseudo-NMIs only if GIC driver cannot take advantage
-+	 * of core (FEAT_NMI) and GIC (FEAT_GICv3_NMI) in HW
-+	 */
-+	if (!gic_supports_v3_3_nmi())
-+		gic_enable_pseudo_nmi();
- 
- 	if (static_branch_likely(&supports_deactivate_key))
- 		gic_eoimode1_chip.flags |= IRQCHIP_SUPPORTS_NMI;
-@@ -2035,6 +2146,9 @@ static int __init gic_init_bases(phys_addr_t dist_phys_base,
- 	irq_domain_update_bus_token(gic_data.domain, DOMAIN_BUS_WIRED);
- 
- 	gic_data.has_rss = !!(typer & GICD_TYPER_RSS);
-+	gic_data.has_nmi = GIC_HAS_NMI;
-+
-+	pr_info("Non-maskable interrupt property %s supported\n", gic_data.has_nmi ? "is" : "not");
- 
- 	if (typer & GICD_TYPER_MBIS) {
- 		err = mbi_init(handle, gic_data.domain);
-@@ -2050,7 +2164,7 @@ static int __init gic_init_bases(phys_addr_t dist_phys_base,
- 	gic_prio_init();
- 	gic_dist_init();
- 	gic_cpu_init();
--	gic_enable_pseudo_nmi();
-+	gic_enable_nmi_support();
- 	gic_smp_init();
- 	gic_cpu_pm_init();
- 
-diff --git a/include/linux/irqchip/arm-gic-v3.h b/include/linux/irqchip/arm-gic-v3.h
-index ea5fd2374ebe..ebccd76cadda 100644
---- a/include/linux/irqchip/arm-gic-v3.h
-+++ b/include/linux/irqchip/arm-gic-v3.h
-@@ -30,6 +30,7 @@
- #define GICD_ICFGR			0x0C00
- #define GICD_IGRPMODR			0x0D00
- #define GICD_NSACR			0x0E00
-+#define GICD_INMIR			0x0F80
- #define GICD_IGROUPRnE			0x1000
- #define GICD_ISENABLERnE		0x1200
- #define GICD_ICENABLERnE		0x1400
-@@ -39,6 +40,7 @@
- #define GICD_ICACTIVERnE		0x1C00
- #define GICD_IPRIORITYRnE		0x2000
- #define GICD_ICFGRnE			0x3000
-+#define GICD_INMIRnE			0x3B00
- #define GICD_IROUTER			0x6000
- #define GICD_IROUTERnE			0x8000
- #define GICD_IDREGS			0xFFD0
-@@ -83,6 +85,7 @@
- #define GICD_TYPER_LPIS			(1U << 17)
- #define GICD_TYPER_MBIS			(1U << 16)
- #define GICD_TYPER_ESPI			(1U << 8)
-+#define GICD_TYPER_NMI			(1U << 9)
- 
- #define GICD_TYPER_ID_BITS(typer)	((((typer) >> 19) & 0x1f) + 1)
- #define GICD_TYPER_NUM_LPIS(typer)	((((typer) >> 11) & 0x1f) + 1)
-@@ -238,6 +241,7 @@
- #define GICR_ICFGR0			GICD_ICFGR
- #define GICR_IGRPMODR0			GICD_IGRPMODR
- #define GICR_NSACR			GICD_NSACR
-+#define GICR_INMIR0			GICD_INMIR
- 
- #define GICR_TYPER_PLPIS		(1U << 0)
- #define GICR_TYPER_VLPIS		(1U << 1)
--- 
-2.34.1
+Changes in v21:
+- Drop "KVM: arm64: Fix FGT mapping for HFGITR_EL2.nGCSEPP" which was
+  applied as 089e4f3c4862.
+- Reject creation of guests with GCS without S1PIE, or S1PIE/S1POE
+  without TCR2.  Add selftest coverage for this.
+- Flip order of GCSPR_EL2 and GCSCR_EL2 in el2_reg in get-reg-list.
+- Remove ineffective selftest cases with HFGITR_EL2.ERET set.
+- Formatting and clarity tweaks.
+- Link to v20: https://patch.msgid.link/20260901-arm64-gcs-v20-0-f31750bdfadb@kernel.org
+
+Changes in v20:
+- Rebase onto v7.3-rc1.
+- Relax GCSB DSYNCs, remove them when loading the vCPU and move them to
+  vcpu_put() on the outgoing path.
+- Make kvm_check_illegal_exlock_returns() mode change checks more
+  similar to compute_exlock().
+- Use kvm_has_gcs() in ctxt_has_gcs().
+- Move some EL2 register saves under S1PIE checks.
+- Link to v19: https://patch.msgid.link/20260812-arm64-gcs-v19-0-9105afd828ac@kernel.org
+
+Changes in v19:
+- Fix accessor for GCSCR_EL2 in emulation.
+- Correct locate_direct_register() for EL0 registers.
+- Don't check for GCS without S1PIE when restoring vEL2.
+- Move barriers to align better with nearby dsbs.
+- Link to v18: https://patch.msgid.link/20260803-arm64-gcs-v18-0-fd8c40f5ad88@kernel.org
+
+Changes in v18:
+- Reinject all GCS exceptions from nested guests.
+- Include GCSCRE0_EL1 and GCSPR_EL0 in the live CPU register accessors.
+- Sort el2_regs in get-reg-list.
+- Link to v17: https://patch.msgid.link/20260731-arm64-gcs-v17-0-5e39ca01b14e@kernel.org
+
+Changes in v17:
+- Rebase onto v7.2-rc4.
+- Fix mapping of HFGITR_EL2.nGCSEPP.
+- Implement a test for NV emulation around EXLOCK.
+- Fix NV exception emulation issues.
+- Add GCS[PC]R_EL1 to locate_direct_register().
+- Add barriers.
+- Add ID_AA64PFR1_EL1.GCS to set_id_regs.
+- Comment updates.
+- Link to v16: https://lore.kernel.org/r/20250912-arm64-gcs-v16-0-6435e5ec37db@kernel.org
+
+Changes in v16:
+- Rebase onto v6.17-rc3.
+- Also expose the feature to nested guests.
+- Implement emulation of EXLOCK when returning from nested guests.
+- Rename enter_exception_gcs() to compute_exlock().
+- Move all ID_AA64PFR1_EL1 handling to the final kernel patch.
+- Drop unneeded forwarding of GCS exceptions.
+- Commit and cover message updates.
+- Link to v15: https://lore.kernel.org/r/20250820-arm64-gcs-v15-0-5e334da18b84@kernel.org
+
+Changes in v15:
+- Rebase onto v6.17-rc1.
+- Link to v14: https://lore.kernel.org/r/20241005-arm64-gcs-v14-0-59060cd6092b@kernel.org
+
+Changes in v14:
+- Rebase onto arm64/for-next/gcs which includes all the non-KVM support.
+- Manage the fine grained traps for GCS instructions.
+- Manage PSTATE.EXLOCK when delivering exceptions to KVM guests.
+- Link to v13: https://lore.kernel.org/r/20241001-arm64-gcs-v13-0-222b78d87eee@kernel.org
+
+Changes in v13:
+- Rebase onto v6.12-rc1.
+- Allocate VM_HIGH_ARCH_6 since protection keys used all the existing
+  bits.
+- Implement mm_release() and free transparently allocated GCSs there.
+- Use bit 32 of AT_HWCAP for GCS due to AT_HWCAP2 being filled.
+- Since we now only set GCSCRE0_EL1 on change ensure that it is
+  initialised with GCSPR_EL0 accessible to EL0.
+- Fix OOM handling on thread copy.
+- Link to v12: https://lore.kernel.org/r/20240829-arm64-gcs-v12-0-42fec947436a@kernel.org
+
+Changes in v12:
+- Clarify and simplify the signal handling code so we work with the
+  register state.
+- When checking for write aborts to shadow stack pages ensure the fault
+  is a data abort.
+- Depend on !UPROBES.
+- Comment cleanups.
+- Link to v11: https://lore.kernel.org/r/20240822-arm64-gcs-v11-0-41b81947ecb5@kernel.org
+
+Changes in v11:
+- Remove the dependency on the addition of clone3() support for shadow
+  stacks, rebasing onto v6.11-rc3.
+- Make ID_AA64PFR1_EL1.GCS writeable in KVM.
+- Hide GCS registers when GCS is not enabled for KVM guests.
+- Require HCRX_EL2.GCSEn if booting at EL1.
+- Require that GCSCR_EL1 and GCSCRE0_EL1 be initialised regardless of
+  if we boot at EL2 or EL1.
+- Remove some stray use of bit 63 in signal cap tokens.
+- Warn if we see a GCS with VM_SHARED.
+- Remove rdundant check for VM_WRITE in fault handling.
+- Cleanups and clarifications in the ABI document.
+- Clean up and improve documentation of some sync placement.
+- Only set the EL0 GCS mode if it's actually changed.
+- Various minor fixes and tweaks.
+- Link to v10: https://lore.kernel.org/r/20240801-arm64-gcs-v10-0-699e2bd2190b@kernel.org
+
+Changes in v10:
+- Fix issues with THP.
+- Tighten up requirements for initialising GCSCR*.
+- Only generate GCS signal frames for threads using GCS.
+- Only context switch EL1 GCS registers if S1PIE is enabled.
+- Move context switch of GCSCRE0_EL1 to EL0 context switch.
+- Make GCS registers unconditionally visible to userspace.
+- Use FHU infrastructure.
+- Don't change writability of ID_AA64PFR1_EL1 for KVM.
+- Remove unused arguments from alloc_gcs().
+- Typo fixes.
+- Link to v9: https://lore.kernel.org/r/20240625-arm64-gcs-v9-0-0f634469b8f0@kernel.org
+
+Changes in v9:
+- Rebase onto v6.10-rc3.
+- Restructure and clarify memory management fault handling.
+- Fix up basic-gcs for the latest clone3() changes.
+- Convert to newly merged KVM ID register based feature configuration.
+- Fixes for NV traps.
+- Link to v8: https://lore.kernel.org/r/20240203-arm64-gcs-v8-0-c9fec77673ef@kernel.org
+
+Changes in v8:
+- Invalidate signal cap token on stack when consuming.
+- Typo and other trivial fixes.
+- Don't try to use process_vm_write() on GCS, it intentionally does not
+  work.
+- Fix leak of thread GCSs.
+- Rebase onto latest clone3() series.
+- Link to v7: https://lore.kernel.org/r/20231122-arm64-gcs-v7-0-201c483bd775@kernel.org
+
+Changes in v7:
+- Rebase onto v6.7-rc2 via the clone3() patch series.
+- Change the token used to cap the stack during signal handling to be
+  compatible with GCSPOPM.
+- Fix flags for new page types.
+- Fold in support for clone3().
+- Replace copy_to_user_gcs() with put_user_gcs().
+- Link to v6: https://lore.kernel.org/r/20231009-arm64-gcs-v6-0-78e55deaa4dd@kernel.org
+
+Changes in v6:
+- Rebase onto v6.6-rc3.
+- Add some more gcsb_dsync() barriers following spec clarifications.
+- Due to ongoing discussion around clone()/clone3() I've not updated
+  anything there, the behaviour is the same as on previous versions.
+- Link to v5: https://lore.kernel.org/r/20230822-arm64-gcs-v5-0-9ef181dd6324@kernel.org
+
+Changes in v5:
+- Don't map any permissions for user GCSs, we always use EL0 accessors
+  or use a separate mapping of the page.
+- Reduce the standard size of the GCS to RLIMIT_STACK/2.
+- Enforce a PAGE_SIZE alignment requirement on map_shadow_stack().
+- Clarifications and fixes to documentation.
+- More tests.
+- Link to v4: https://lore.kernel.org/r/20230807-arm64-gcs-v4-0-68cfa37f9069@kernel.org
+
+Changes in v4:
+- Implement flags for map_shadow_stack() allowing the cap and end of
+  stack marker to be enabled independently or not at all.
+- Relax size and alignment requirements for map_shadow_stack().
+- Add more blurb explaining the advantages of hardware enforcement.
+- Link to v3: https://lore.kernel.org/r/20230731-arm64-gcs-v3-0-cddf9f980d98@kernel.org
+
+Changes in v3:
+- Rebase onto v6.5-rc4.
+- Add a GCS barrier on context switch.
+- Add a GCS stress test.
+- Link to v2: https://lore.kernel.org/r/20230724-arm64-gcs-v2-0-dc2c1d44c2eb@kernel.org
+
+Changes in v2:
+- Rebase onto v6.5-rc3.
+- Rework prctl() interface to allow each bit to be locked independently.
+- map_shadow_stack() now places the cap token based on the size
+  requested by the caller not the actual space allocated.
+- Mode changes other than enable via ptrace are now supported.
+- Expand test coverage.
+- Various smaller fixes and adjustments.
+- Link to v1: https://lore.kernel.org/r/20230716-arm64-gcs-v1-0-bf567f93bba6@kernel.org
+
+---
+Mark Brown (16):
+      arm64/gcs: Ensure FGTs for EL1 GCS instructions are disabled
+      KVM: arm64: Drop the SPSR_EL1 and ELR_EL1 trap accessors
+      KVM: arm64: Manage GCS access and registers for guests
+      KVM: arm64: Ensure GCS memory effects are visible
+      KVM: arm64: Set PSTATE.EXLOCK when entering an exception
+      KVM: arm64: Validate GCS exception lock when emulating ERET
+      KVM: arm64: Forward GCS exceptions to nested guests
+      KVM: arm64: Preserve ISS2.GCS when injecting a Data Abort
+      KVM: arm64: Fully implement GCS in the stage-1 walker
+      KVM: arm64: Allow GCS to be enabled for guests
+      KVM: selftests: arm64: Check invalid feature combination handling
+      KVM: selftests: arm64: Add GCS registers to get-reg-list
+      KVM: selftests: arm64: Add GCS to set_id_regs
+      KVM: selftests: arm64: Only restore SPSR_EL1 and ELR_EL1 if they change
+      tools: Synchronise the kernel esr.h
+      KVM: selftests: arm64: Add GCS EXLOCK exception emulation test
+
+ arch/arm64/include/asm/el2_setup.h                 |   5 +
+ arch/arm64/include/asm/kvm_emulate.h               |  13 +
+ arch/arm64/include/asm/kvm_host.h                  |  14 +
+ arch/arm64/include/asm/kvm_nested.h                |  32 ++
+ arch/arm64/include/asm/vncr_mapping.h              |   2 +
+ arch/arm64/include/uapi/asm/ptrace.h               |   1 +
+ arch/arm64/kvm/arm.c                               |  18 +
+ arch/arm64/kvm/at.c                                |   4 +-
+ arch/arm64/kvm/config.c                            |  14 +
+ arch/arm64/kvm/emulate-nested.c                    |  11 +-
+ arch/arm64/kvm/handle_exit.c                       |  18 +-
+ arch/arm64/kvm/hyp/exception.c                     |  40 +-
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h         |  39 ++
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c                 |   7 +
+ arch/arm64/kvm/hyp/vhe/switch.c                    |   4 +
+ arch/arm64/kvm/hyp/vhe/sysreg-sr.c                 |  20 +
+ arch/arm64/kvm/inject_fault.c                      |   6 +-
+ arch/arm64/kvm/nested.c                            |   6 +-
+ arch/arm64/kvm/sys_regs.c                          |  72 +--
+ tools/arch/arm64/include/asm/esr.h                 | 146 +++++-
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ tools/testing/selftests/kvm/arm64/gcs_exceptions.c | 500 +++++++++++++++++++++
+ tools/testing/selftests/kvm/arm64/get-reg-list.c   |  12 +
+ tools/testing/selftests/kvm/arm64/set_id_regs.c    | 105 +++++
+ tools/testing/selftests/kvm/lib/arm64/handlers.S   |  10 +
+ 25 files changed, 1048 insertions(+), 52 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git fs-current
+change-id: 20230303-arm64-gcs-e311ab0d8729
+
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
 
 
