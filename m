@@ -2,92 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1341E606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EC4606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OOFdQyf3;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Dq7FMujv;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IxHafpxT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jy0lSkSn;
+	dkim=pass (2048-bit key) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=b3FkolcK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=sCedepWH+aqpImEqcqEKfU+5BNDbT5X0tPyQxcxC8z8=; b=OOFdQyf309qZ7lRtxISR2Ddvcu
-	A/STwaEeruWZqRtZcBMd5cfMdeY7LWD5i25vJpVJg+rpzlhAXUEouzrlfz/Evd4KEmRrlQ2o8nW6C
-	zHsrvZpc4TGLenYSo1WyhW2xiQOD+Cp5MW+V6MDMzr4OZWJe4nmJP/Vt1FB48uq0akl5khKFYlPrr
-	bCEJyH/YfuH8O0FEAKWpHtGvxUTeYYxL2qIFVq0v6IflqT6PyJSXPB/oPgBk9nqpyYNWxi0Wqmfet
-	+1gcz4umfxsAYJWdR3YzMwCBqitD6apF7ftyoZzKgRm8vJdp+zBtiDRg5iPRdFbD0wxV/PyNQiwGV
-	dY7zp6tA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=; b=Jy0lSkSnDr5V0G
+	T9GvIos/xapkxuvGW460fITqd1kwPIIJQKtbWA/PfRnNqroklqawlqNkf4gqDMRxEaouythch+3tS
+	LtQ4nZuxkcmHA9Z6ZwG93b8knlhxxZdSXwrkS2NlwXmBkW9720llgq/jrhjBRfdE82fdxo/l/ggVl
+	WoWyI7WKZjYwa1QoANZVUYA9v8XWcwH1DA1CbPrFxqOncs0M03go8aIdv7b8dPqeg0la2G30fOnJS
+	D3sNb0ZKbVbNJ2cAOqJu3I1Z5W9GWrG7tYcuZ6KCvyC2v7B2hVqiFoHQ6IoiVNoMYPNDqUH5OxcaX
+	oFdSl/DTj4erB6RdL5/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs2N-000000036pV-1SgD;
+	id 1xXs2N-000000036p1-0Az0;
 	Mon, 30 Nov 2026 03:26:43 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+Received: from mail-dy1-x132b.google.com ([2607:f8b0:4864:20::132b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs2B-000000036mp-3eUi
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 30 Nov 2026 03:26:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=sCedepWH+aqpImEqcqEKfU+5BNDbT5X0tPyQxcxC8z8=; b=Dq7FMujv2+jVBTgksZRIXMOMF7
-	1WupliJPXvPKcLOCQJKQwV0QNIzFubMFtvBpzM5IKa1gTu4es+mtSll+3ASf9tynkDs8hhXSw/+z0
-	uPK1/gEFJqBi92dC2AjoFlhk6VqYoT/1fPeGrka+15dbSRRWujZkbVGg+nN9BOrsmM3IipDpZwp12
-	dNwmE3NRXg09lFNTFOmgwwG2XA/BlcKu6KbquYddXlW9Fmq8TuNbjPjSO6ySnBVMJ5LtZ88GqMDHE
-	9HvkbnMa2f4Rw+jqbmRxPbeAA/44FMh0XdRZOETvljO6RSmspgoFbSQEe01U79ZMF8vQderjB48fq
-	YwAGIDNA==;
-Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXs1A-00000005OhO-2CJ6
+	id 1xXs1v-000000036fH-0gK3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:26:29 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=sCedepWH+aqpImEqcqEKfU+5BNDbT5X0tPyQxcxC8z8=;
-	b=IxHafpxT8p2A7p4avTAtFDxNZsDca39JeJPUHjRN9zGDlwL0G5px6nsqCDiY0ixnVhZqH3vaa
-	hZ4Y2tMe4V5k6/+FbRh/bamdW1n9G1Yz7CvTdGtMZkANp7X+tmWQWZbjJWT6ILVXyYad00pz5ey
-	yk16a+Szy8QH5Y7LiDmTu6E=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jd8Ws1zSDz12Lk1;
-	Mon, 30 Nov 2026 11:24:25 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id A8B264057D;
-	Mon, 30 Nov 2026 11:25:10 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 11:25:09 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>,
-	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <tan.shaopeng@fujitsu.com>, <quic_jiles@quicinc.com>,
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 11/12] fs/resctrl: Allow mba_MBps with assignable MBM counters
-Date: Mon, 30 Nov 2026 11:24:46 +0800
-Message-ID: <20261130032447.3400694-12-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130032447.3400694-1-ruanjinjie@huawei.com>
-References: <20261130032447.3400694-1-ruanjinjie@huawei.com>
+	Mon, 30 Nov 2026 03:26:18 +0000
+Received: by mail-dy1-x132b.google.com with SMTP id 5a478bee46e88-380c28f9e35so10911033eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 19:26:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=archive.org; s=google; t=1796009174; x=1796613974; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
+        b=b3FkolcK4T9N29GGTNi3r7tNz5ZaECkIzSINlj/C/IVENh+t6Y3pTSX+XQGKTnNA9K
+         uHeEfeNJWRSkQx1ucPFFnZXUzLqV66RzvdoRabPjJaQEepZj5czniNJE7L0arC8rNaiJ
+         ArpGqHLYlY/702jg6wqVgxRzhyu3B+2/eBXrWAgdQJUC1hvDFeDajGGu573LRQ5ZX3/H
+         WktvsXcVH7wjbYqiHDNfgJZdXUQz1YCKCEe9kKly5qAyVFN618FjAhIm3HvkP631nikH
+         ON/p3mQSO1xWPBLpppE8nNbnGB4VuJxqhkXKJMtwZzr4wooGwRP20Yq/u5vWguvc1xN/
+         WkRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796009174; x=1796613974;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1EzjSRhkqZmD792a/JryL2FUwDstHJ+iFZg9MAcqPsY=;
+        b=IOsYYspZwWMKmyaZto9EYrhPc6DRk/Byg4b1zEOjyKEjJsMP6zd5z/n7eHwhZnOqNm
+         aNXTq0E6Mj/qRZk9LBq/79KfnspY9tiZp3aIUN2D1gv8fJFbwN6Yu8Uj6REhqKjOXVlQ
+         X4Jx1oKFjTN5UdXUp0ALLiXnKMBnzkgY/BKFjG1iuUL0DMwp/MXcQLLZKAMpINrUoKLF
+         5iJYYjQw2TZIQEOVAkHtR/g/THahLqu2Pxtl3LEHwWm/5QgsnyYeZPspp1tLmqJ5N0XN
+         Mv+JKZ0ab1kWVOiy/dvxVGGNSrWjkw3CRtF1ZFv7u8RC461yxRAEK59zBiXjypfdGjQ2
+         L0kQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNnyZTA+kd9fTxHYAVeIt6bCJRisPMbcHLJrlue/3JAXXFRBsmFDGC98vxZZP5xkpYHWWePFYXegeSrEnqHiMS@lists.infradead.org
+X-Gm-Message-State: APuU4Z92OgjAcofu0HDXNpC5dHY9FfFxgqJFj8YLeSrEVKsOS65OdBZE
+	h2eMEoSShD8goIIEzD/w52Wqfmkql2UmMLAFj0O+93T+Vttkf3Y3C7ZZfLLyU6R6QCI=
+X-Gm-Gg: AZFdTZcGD+KxJeyeMqUE31oDYBnuNUTI0NFcRFPlKlLsBGjwHIljYAD3zRjptCJoy5g
+	7uWGJV0SUpywI16Tv8vsFG77KHWKADiU17F8PXRPZg8dKSjKza2w/lLL5kEwzJHOb6W27gYUDon
+	8Biap1t/bZ5olH9NE5gqwOqKxufa5twBoZURn5sy5OkIOitahe59RUpVB9XfnKAzwkcgJFi8GxH
+	JAZ5UYBpkwYEGqc1eM/k/upeo/6cXl5IIzvWXyrgvrcKMREBxSRw7B7ClfmxOBRoxWfYT4xz3KF
+	LHpT+3VxOB8tMt6KGqCA2FYYMmPK7An0Sq+HyVSxg4TW05QHetRurqeNME0sx18aiTGGZR8XhRR
+	y+u15Jb78hx66oCwSs+nm4zuNfyBLaBciaOaVEs1Scf4tNq1D8nzNA6Nn3c9H8czZLT1AVCyyWp
+	s8COpNTN3SgwDHTKvnprSPa6Io6/edOV785aDzHaHW/D2xAtLLgYYWM7MtwBEaaQcheLOj8wH1o
+	jIvVZQqPiTFQ2CHqcDF4Xxm175Vjq8TM8J72dfE7PxL3Ocses5z/2ARdHIylfk4R/dblnnK+Pnd
+	Pt0mlQyyXYwalyPPdgQF2wix
+X-Received: by 2002:a05:7022:4181:b0:14a:a6dc:9cbf with SMTP id a92af1059eb24-1b5568abf0bmr43579250c88.4.1796009174316;
+        Sun, 29 Nov 2026 19:26:14 -0800 (PST)
+Received: from omarchy ([98.47.114.6])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm66048806c88.11.2026.11.29.19.26.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:26:13 -0800 (PST)
+From: Raymond Berger <ray.berger@archive.org>
+To: dev@deq.rocks
+Cc: Sven Peter <sven@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 3/3] Bluetooth: hci_bcm4377: keep ASPM off only while the firmware boots
+Date: Sun, 29 Nov 2026 19:25:06 -0800
+Message-ID: <20261130032506.27039-1-ray.berger@archive.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127132501.262651-4-dev@deq.rocks>
+References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-4-dev@deq.rocks>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_032538_356532_553D1605 
-X-CRM114-Status: GOOD (  23.15  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261129_192615_220871_9BD511F1 
+X-CRM114-Status: GOOD (  16.02  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,191 +114,68 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The controller needs a counter for the event selected by mba_MBps_event
-in every monitoring group, so mba_MBps is refused when MBM counters are
-assignable. On MPAM the counters are always assignable, so mba_MBps
-cannot be used.
+On Fri, Nov 27, 2026 at 02:25:01PM +0100, Andre Eikmeyer wrote:
+>  static void bcm4377_disable_aspm(struct bcm4377_data *bcm4377)
+>  {
+[...]
+> +	pcie_capability_read_word(bcm4377->pdev, PCI_EXP_LNKCTL,
+> +				  &bcm4377->link_ctl);
+>  	pcie_capability_clear_word(bcm4377->pdev, PCI_EXP_LNKCTL,
+>  				   PCI_EXP_LNKCTL_ASPMC);
+>  }
+[...]
+> @@ -2425,6 +2436,9 @@ static int bcm4377_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>  	if (ret)
+>  		return ret;
+>
+> +	if (bcm4377->hw->disable_aspm)
+> +		bcm4377_restore_aspm(bcm4377);
+> +
 
-Allow the controller when the counter assignment mode can be switched:
-mounting then switches to the default assignment mode, where the
-architecture gives every monitoring group a counter, and restores the
-mode the user selected when resctrl is unmounted. set_mba_sc() switches
-the mode before the number of CLOSIDs is read, so the reset of the
-bandwidth targets covers the CLOSIDs the controller may use. The reset
-is skipped when the controller is disabled: the targets are not read
-while it is off, and a domain that came online while it was enabled may
-have allocated mbps_val for the capped, smaller number of CLOSIDs.
+I think ASPM can end up off for good when a probe fails between these
+two. Any error return between bcm4377_disable_aspm() and
+bcm4377_restore_aspm() (enabling the device, BAR mapping, OTP read,
+IRQ setup, firmware boot, RTI setup) leaves ASPM cleared in LNKCTL.
+The next probe, after a rebind or a reload, saves that cleared value
+and later "restores" it, so ASPM stays off until reboot. Restoring the
+saved value on the error paths, for example with a devm action
+registered right after bcm4377_disable_aspm(), would avoid that. I
+haven't written or tested such a change.
 
-The mode cannot be switched back to "mbm_event" while the controller is
-enabled, as the groups it measures would lose their counters.
+Failed probes do happen on this MacBookAir9,1. With all three patches,
+Bluetooth hung during setup on most boots, and on the rebinds that
+followed, probes often failed with -110 (firmware boot timeout) before
+one succeeded. On those boots lspci showed ASPM disabled on the
+Bluetooth function afterwards; after a clean probe it shows L1
+enabled. The timeouts themselves came from outside this series:
+brcmfmac's probe reset the whole chip while hci_bcm4377 was still
+starting, because my distribution loads hci_bcm4377 first. Loading it
+after Wi-Fi is up fixed that (50 of 50 clean boots, 10 of them with
+all three patches).
 
-The assignment interfaces are only usable in the "mbm_event" mode,
-which the mount leaves, so there is no need to force automatic
-assignment on or to keep the controller's counter assigned. The files
-that manage the counters are still present, as they are when mbm_event
-mode is off, and fail with -EINVAL and an explanation in
-last_cmd_status. Document the mount option, and the lower num_closids
-and num_rmids until resctrl is unmounted.
+ASPM on the Bluetooth function is what moves the package C-state here.
+Idle, with its ASPM bits cleared by hand (setpci) and then restored to
+what 3/3 leaves, each pair measured back to back in one boot:
 
-On x86 nothing changes: the only systems with assignable counters
-refuse the controller, as their MBA is not linear.
+  AC, screen on:       PC3 28%, 2.49 W  ->  PC6 22%, 1.97 W  (package)
+  AC, screen off:      PC3 55%, 1.51 W  ->  PC6 54%, 0.90 W  (package)
+  battery, screen off: PC3 54%, 1.45 W  ->  PC6 53%, 0.93 W  (package)
+                       3.35 W  ->  2.67 W  (whole system, discharge)
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
- Documentation/filesystems/resctrl.rst |  9 ++++-
- fs/resctrl/monitor.c                  |  9 +++++
- fs/resctrl/rdtgroup.c                 | 52 +++++++++++++++++++++------
- 3 files changed, 59 insertions(+), 11 deletions(-)
+Your commit message says this model reaches PC8; here it stops at PC6
+(PC7 to PC10 stayed at 0 where I logged them). Did your PC8 run
+include other changes?
 
-diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-index 5bec3d2197ac..8b1523b2e1de 100644
---- a/Documentation/filesystems/resctrl.rst
-+++ b/Documentation/filesystems/resctrl.rst
-@@ -47,7 +47,12 @@ mount options are:
- 	Enable code/data prioritization in L2 cache allocations.
- "mba_MBps":
- 	Enable the MBA Software Controller(mba_sc) to specify MBA
--	bandwidth in MiBps
-+	bandwidth in MiBps. On architectures that assign MBM counters to
-+	monitoring groups the default counter assignment mode is used
-+	while the controller is enabled. The number of CLOSIDs and of
-+	RMIDs may then be limited to the number of counters, and
-+	"num_closids" and "num_rmids" report the limited numbers until
-+	resctrl is unmounted, when the mode the user selected is restored.
- "debug":
- 	Make debug files accessible. Available debug files are annotated with
- 	"Available only with debug option".
-@@ -391,6 +396,8 @@ with the following files:
- 	limited to the number of counters: "num_rmids" reports the limited
- 	number, "num_closids" keeps the value from the mount, and monitoring
- 	groups beyond them cannot be read until the mode is switched back.
-+	While the MBA software controller is enabled the mode cannot be
-+	switched back, as the controller measures every monitoring group.
- 
- 	* To enable "mbm_event" counter assignment mode:
- 	  ::
-diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index 8ca9477ed825..7edd5458f1aa 100644
---- a/fs/resctrl/monitor.c
-+++ b/fs/resctrl/monitor.c
-@@ -1588,6 +1588,13 @@ int resctrl_mbm_assign_mode_set(struct rdt_resource *r, bool enable)
- 	struct rdt_l3_mon_domain *d;
- 	int ret;
- 
-+	/*
-+	 * The MBA software controller measures every group, which would
-+	 * lose its counter.
-+	 */
-+	if (enable && resctrl_arch_get_resource(RDT_RESOURCE_MBA)->membw.mba_sc)
-+		return -EBUSY;
-+
- 	if (enable == resctrl_arch_mbm_cntr_assign_enabled(r))
- 		return 0;
- 
-@@ -1665,6 +1672,8 @@ ssize_t resctrl_mbm_assign_mode_write(struct kernfs_open_file *of, char *buf,
- 		}
- 
- 		ret = resctrl_mbm_assign_mode_set(r, enable);
-+		if (ret == -EBUSY)
-+			rdt_last_cmd_puts("mbm_assign_mode: mba_MBps needs the default mode\n");
- 		if (ret)
- 			goto out_unlock;
- 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index ac674f830c58..2d7237ba2bfb 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -2610,10 +2610,10 @@ static void mba_sc_domain_destroy(struct rdt_resource *r,
-  * The MBA software controller is supported only if MBM is supported and MBA is
-  * in linear scale, and the MBM monitor scope is the same as MBA control scope.
-  *
-- * The software controller cannot be supported when the MBM counters are
-- * assignable.  There is no guarantee that MBM counters are assigned to the
-- * event backing the software controller in all monitoring domains of all
-- * monitoring groups.
-+ * The controller measures every monitoring group, so every group needs
-+ * a counter for the event selected by mba_MBps_event. Counters that
-+ * are not assignable always provide one, and mounting switches
-+ * assignable counters to the default mode, which has to be switchable.
-  *
-  * The maximum control must also be a hard limit, see max_is_soft_limit.
-  */
-@@ -2626,36 +2626,68 @@ static bool supports_mba_mbps(void)
- 		r->alloc_capable && is_mba_linear() &&
- 		r->ctrl_scope == rmbm->mon_scope &&
- 		!r->membw.max_is_soft_limit &&
--		!rmbm->mon.mbm_cntr_assignable);
-+		(!rmbm->mon.mbm_cntr_assignable ||
-+		 !rmbm->mon.mbm_cntr_assign_fixed));
- }
- 
-+/*
-+ * Set while the MBA software controller is enabled and its mount switched
-+ * the counter assignment mode, which is restored when it is disabled.
-+ */
-+static bool mba_sc_switched_mode;
-+
- /*
-  * Enable or disable the MBA software controller
-  * which helps user specify bandwidth in MBps.
-  */
- static int set_mba_sc(bool mba_sc)
- {
-+	struct rdt_resource *rmbm = resctrl_arch_get_resource(RDT_RESOURCE_L3);
- 	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_MBA);
--	u32 num_closid = resctrl_arch_get_num_closid(r);
- 	struct rdt_ctrl_domain *d;
- 	unsigned long fflags;
--	int i;
-+	int i, ret;
- 
- 	if (!supports_mba_mbps() || mba_sc == is_mba_sc(r))
- 		return -EINVAL;
- 
-+	if (mba_sc) {
-+		/*
-+		 * The controller measures every monitoring group, so every
-+		 * group needs a counter. Switch before the number of CLOSIDs
-+		 * is read below, as the switch caps it.
-+		 */
-+		mba_sc_switched_mode = resctrl_arch_mbm_cntr_assign_enabled(rmbm);
-+		ret = resctrl_mbm_assign_mode_set(rmbm, false);
-+		if (ret) {
-+			mba_sc_switched_mode = false;
-+			rdt_last_cmd_puts("mba_MBps: cannot switch the assignment mode\n");
-+			return ret;
-+		}
-+	}
-+
- 	r->membw.mba_sc = mba_sc;
- 
- 	rdtgroup_default.mba_mbps_event = mba_mbps_default_event;
- 
--	list_for_each_entry_rcu(d, &r->ctrl_domains, hdr.list, lockdep_is_cpus_held()) {
--		for (i = 0; i < num_closid; i++)
--			d->mbps_val[i] = MBA_MAX_MBPS;
-+	if (mba_sc) {
-+		u32 num_closid = resctrl_arch_get_num_closid(r);
-+
-+		list_for_each_entry_rcu(d, &r->ctrl_domains, hdr.list, lockdep_is_cpus_held()) {
-+			for (i = 0; i < num_closid; i++)
-+				d->mbps_val[i] = MBA_MAX_MBPS;
-+		}
- 	}
- 
- 	fflags = mba_sc ? RFTYPE_CTRL_BASE | RFTYPE_MON_BASE : 0;
- 	resctrl_file_fflags_init("mba_MBps_event", fflags);
- 
-+	if (!mba_sc && mba_sc_switched_mode) {
-+		mba_sc_switched_mode = false;
-+		if (resctrl_mbm_assign_mode_set(rmbm, true))
-+			pr_warn("Failed to restore the counter assignment mode\n");
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.34.1
+With ASPM actually on (after a clean probe; in my earlier runs failed
+probes had left it off), resumes with all three patches were fine
+apart from the rtcwake one in my 2/3 reply: 7 of 7 with Bluetooth
+unbound around suspend from userspace (ASPM on again after each), and
+8 of 8 that went through the re-probe from 2/3, alternating ASPM on
+and off before suspend. That's too few to rule ASPM out, but it
+doesn't seem to trigger that failure by itself.
 
+Tested-by: Raymond Berger <ray.berger@archive.org>
+
+I used Claude Opus 5.5 to help run these tests. It spotted this issue
+while going through the code.
 
