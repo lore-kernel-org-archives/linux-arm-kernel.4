@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EBE606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A1F606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:57:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nTP5mD+U;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QAkct6Ym
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GrOBocns;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kjOmaWCA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1WvgEoViALpfLI7OJM/d+JkW5eFepSDcmFxNu/FXUP4=; b=nTP5mD+UnETKN+
-	VCxOdQH7eKPhFLPVWiGe8ZPXV9Eyaw8tVyOhKxjKy+p94IW/2x5ZsjjdWkG8g/cAJWCUUGLxDpNdI
-	xoLp8C1xJD2sbOSbNWxQoFQg+JR6KMxvuYSLqTFeZgY4OihWaCVPKlRDxZe1XIMxJmAbC8p4znA1s
-	lDxDxk9DwCtllhm0MTY6liC5fc+dLilBoY1WATCejQJ8nd8q3vz+z+yb4MOJ2OV5nhgGf1tbCSkVb
-	sUSjM0LY382AuQIcm8kiQwVT/Q6Rpfmb/jKbQYmzsTlkclTFwNKZNoDFAt/BMCWEcGr7gAyC+z1HU
-	yQymejrmA1eW30nhPeRA==;
+	List-Owner; bh=snbN6wwWxp8KiqTYepVg4YFROMqk3vMZ6YX6mKu3+ik=; b=GrOBocnsH5qzx5
+	9Qz1iZfM2h1KAVTsYCwSKEHWj+jOaqnE2K/3uBe02/by1wVMSJ+jqWkYpgAhz+P3UDak+SJPduZY5
+	9gqU2hb2VGbOB2gCZR5Z5hMGWu/Zg6rgcKOroWYqUsP3/1CILyxcEYaEyE1B0MXOHA0dhH+nFLib/
+	zIzfKLSWgPxhRIvVonxclexC1vkGxbE5wA9o0yOqkFc8I1wfmjvy3y6XyajqKxvaIzHoyW61MSUCV
+	DsqbqgAJJremIgFYtGG6pd+RPx4vrs2HxixdFCwiTxNKI/bGMumalQdKXcGBxFePtdi2/qyyklG6z
+	p6ngAMqZHP76uAZxiW4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3kt-000000057Da-44zP;
-	Mon, 30 Nov 2026 15:57:27 +0000
+	id 1xY3ku-000000057El-1CnL;
+	Mon, 30 Nov 2026 15:57:28 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3k2-000000056fM-3MuU
+	id 1xY3k8-000000056hb-1vhY
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:56:46 +0000
+	Mon, 30 Nov 2026 15:56:48 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2CF0C1595;
-	Mon, 30 Nov 2026 07:56:31 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2714319F6;
+	Mon, 30 Nov 2026 07:56:37 -0800 (PST)
 Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 0ECD53F86F;
-	Mon, 30 Nov 2026 07:56:31 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 546E53F86F;
+	Mon, 30 Nov 2026 07:56:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796054194; bh=TIgcKQyr96RhuCIrJXK3tBYkBWE48ayxp0JVfQj9xEI=;
+	t=1796054200; bh=3mU2B7ny8dmB6NepT84ReRCge8tWaP805sTMdGAy280=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=QAkct6Ym0L79rG19RlEznV7/TpO/DBh5G356ZhWu8nn4B6WRUh0XlWVIfuPDMZiSc
-	 CsrXmI2a2W6NtQzgtmtS19jpqTRvcTJ5hFErzzbIVg5OODwvoqIlLFsswqEEmiDgEq
-	 HAijuJrUflLn5TDlpzk80Aqr7sSMEBepG7hjHuTQ=
+	b=kjOmaWCAkyacDiMHNcWLR8vS0LgpcEYVhTgZT57JWe2YH2BJdaT84mBQrqpdFxj2Y
+	 NlxBFVY9klEw4n1F4ju4k3XQfjXTzSbvRZmzEEdIRatkQG3fUOtyOg7q8vbTTrVTVZ
+	 I/YBPPWbpsqHz6kAIwgjuNkTCOSptXVvg956NShU=
 From: Vladimir Murzin <vladimir.murzin@arm.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: catalin.marinas@arm.com,
@@ -51,9 +51,9 @@ Cc: catalin.marinas@arm.com,
 	ashok.raj@oss.qualcomm.com,
 	maz@kernel.org,
 	kas@kernel.org
-Subject: [PATCH v3 26/44] arm64: ptrace: Add PSR_ALLINT_BIT
-Date: Mon, 30 Nov 2026 15:54:48 +0000
-Message-Id: <20261130155506.118408-27-vladimir.murzin@arm.com>
+Subject: [PATCH v3 29/44] arm64: nmi: Manage masking for superpriority interrupts
+Date: Mon, 30 Nov 2026 15:54:51 +0000
+Message-Id: <20261130155506.118408-30-vladimir.murzin@arm.com>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
 References: <20261130155506.118408-1-vladimir.murzin@arm.com>
@@ -61,8 +61,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075637_844287_59CDE512 
-X-CRM114-Status: GOOD (  10.59  )
+X-CRM114-CacheID: sfid-20261130_075640_599736_399630F5 
+X-CRM114-Status: GOOD (  19.81  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,58 +84,295 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 
-When FEAT_NMI is implemented, ALLINT is part of PSTATE and will be saved
-to SPSR on exception entry.
-As it can mask interrupts, depending on configuration, we will need to
-check its value in interruted tasks, so add the corresponding bit
-to ptrace.h.
+Extend logic to handle and debug exception context/state with knowlage
+of FEAT_NMI.
 
-Given its impact on interrupt and NMI masking, use it to update
-`print_pstate()` so that it displays ALLINT state.
-Display it after DAIF so that interrupt masking fields are together.
+Take care to order writes to ALLINT relative to DAIF, as clearing
+ALLINT before DAIF could result in taking an NMI while DAIF is fully
+masked, as could setting it after DAIF.
 
+Since superpriority interrupts are not masked through DAIF like pseduo
+NMIs are, we also need to modify the assembler macros for managing
+DAIF to ensure that the masking is done in the assembly code.
+
+Note that save_and_disable_irq/restore_irq and
+save_and_disable_daif/restore_irq pairs are used in distinct
+contextes:
+
+- former is used in context of SW PAN to quickly disable/enable
+  preemption
+
+- latter is used to completely mask all exceptions.
+
+For that reason split save_and_disable_daif/restore_irq into more
+generic exception save restore pair and plumb with FEAT_NMI logic.
+
+Co-developed-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
 Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/arm64/include/uapi/asm/ptrace.h | 1 +
- arch/arm64/kernel/process.c          | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ arch/arm64/include/asm/assembler.h            | 20 +++++++++--
+ .../include/asm/interrupts/common_flags.h     | 35 +++++++++++++++++++
+ arch/arm64/include/asm/interrupts/entry.h     |  6 ++--
+ arch/arm64/include/asm/interrupts/masking.h   |  3 +-
+ arch/arm64/include/asm/irqflags.h             |  3 +-
+ arch/arm64/kernel/entry.S                     | 12 +++----
+ 6 files changed, 67 insertions(+), 12 deletions(-)
 
-diff --git a/arch/arm64/include/uapi/asm/ptrace.h b/arch/arm64/include/uapi/asm/ptrace.h
-index 0c8c6a126c3b..f43023d561c7 100644
---- a/arch/arm64/include/uapi/asm/ptrace.h
-+++ b/arch/arm64/include/uapi/asm/ptrace.h
-@@ -48,6 +48,7 @@
- #define PSR_D_BIT	0x00000200
- #define PSR_BTYPE_MASK	0x00000c00
- #define PSR_SSBS_BIT	0x00001000
-+#define PSR_ALLINT_BIT	0x00002000
- #define PSR_PAN_BIT	0x00400000
- #define PSR_UAO_BIT	0x00800000
- #define PSR_DIT_BIT	0x01000000
-diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
-index 1013343de671..860bfabea04a 100644
---- a/arch/arm64/kernel/process.c
-+++ b/arch/arm64/kernel/process.c
-@@ -183,7 +183,7 @@ static void print_pstate(struct pt_regs *regs)
- 		const char *btype_str = btypes[(pstate & PSR_BTYPE_MASK) >>
- 					       PSR_BTYPE_SHIFT];
+diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
+index 020670814bda..68f700014304 100644
+--- a/arch/arm64/include/asm/assembler.h
++++ b/arch/arm64/include/asm/assembler.h
+@@ -37,11 +37,27 @@
+ /*
+  * Save/restore interrupts.
+  */
+-	.macro save_and_disable_daif, flags
+-	mrs	\flags, daif
++	.macro save_and_disable_exceptions, flags, tmp
++	mrs     \flags, daif		// updates flags[9:6] with DAIF
++#ifdef CONFIG_ARM64_NMI
++alternative_if ARM64_NMI
++	mrs_s	\tmp, SYS_ALLINT	// updates tmp[13] with AllInt
++	msr_s	SYS_ALLINT_SET, xzr
++	orr	\flags, \flags, \tmp	// now flags[13,9:6] carry pair of AllInt,DAIF
++alternative_else_nop_endif
++#endif
+ 	msr	daifset, #0xf
+ 	.endm
  
--		printk("pstate: %08llx (%c%c%c%c %c%c%c%c %cPAN %cUAO %cTCO %cDIT %cSSBS BTYPE=%s)\n",
-+		printk("pstate: %08llx (%c%c%c%c %c%c%c%c %cALLINT %cPAN %cUAO %cTCO %cDIT %cSSBS BTYPE=%s)\n",
- 			pstate,
- 			pstate & PSR_N_BIT ? 'N' : 'n',
- 			pstate & PSR_Z_BIT ? 'Z' : 'z',
-@@ -193,6 +193,7 @@ static void print_pstate(struct pt_regs *regs)
- 			pstate & PSR_A_BIT ? 'A' : 'a',
- 			pstate & PSR_I_BIT ? 'I' : 'i',
- 			pstate & PSR_F_BIT ? 'F' : 'f',
-+			pstate & PSR_ALLINT_BIT ? '+' : '-',
- 			pstate & PSR_PAN_BIT ? '+' : '-',
- 			pstate & PSR_UAO_BIT ? '+' : '-',
- 			pstate & PSR_TCO_BIT ? '+' : '-',
++	.macro  restore_exceptions, flags
++	msr     daif, \flags		// bits other than flags[9:6] are ignored
++#ifdef CONFIG_ARM64_NMI
++alternative_if ARM64_NMI
++	msr_s	SYS_ALLINT, \flags	// bits other than flags[13] are ignored
++alternative_else_nop_endif
++#endif
++	.endm
++
+ 	.macro	save_and_disable_irq, flags
+ 	mrs	\flags, daif
+ 	msr	daifset, #3
+diff --git a/arch/arm64/include/asm/interrupts/common_flags.h b/arch/arm64/include/asm/interrupts/common_flags.h
+index a4e53c51dfe8..1055cfc8a2c4 100644
+--- a/arch/arm64/include/asm/interrupts/common_flags.h
++++ b/arch/arm64/include/asm/interrupts/common_flags.h
+@@ -20,6 +20,14 @@
+ /*
+  * Exception context mapping
+  *
++ * FEAT_NMI
++ *
++ * CRITICAL -> DAIF + AllInt (corresponds to the state on exception entry)
++ * ERROR    ->  AIF + AllInt
++ * NONMI    ->   IF + AllInt
++ * NOIRQ    ->   IF
++ * PROCESS  ->    0
++ *
+  * pseudo-NMI
+  *
+  * CRITICAL -> DAIF + IRQON  (corresponds to the state on exception entry)
+@@ -84,6 +92,9 @@ arm64_exc_hwstate_t __arm64_exc_hwstate_of_nonmi_context(void)
+ 	if (system_uses_irq_prio_masking())
+ 		return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ, .pmr=GIC_PRIO_IRQON};
+ 
++	if (system_uses_nmi())
++               return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ, .allint=ALLINT_ALLINT};
++
+ 	return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ};
+ }
+ 
+@@ -93,6 +104,9 @@ arm64_exc_hwstate_t __arm64_exc_hwstate_of_error_context(void)
+ 	if (system_uses_irq_prio_masking())
+ 		return (arm64_exc_hwstate_t){.daif=DAIF_ERRCTX, .pmr=GIC_PRIO_IRQON};
+ 
++	if (system_uses_nmi())
++		return (arm64_exc_hwstate_t){.daif=DAIF_ERRCTX, .allint=ALLINT_ALLINT};
++
+ 	return (arm64_exc_hwstate_t){.daif=DAIF_ERRCTX};
+ }
+ 
+@@ -102,6 +116,9 @@ arm64_exc_hwstate_t __arm64_exc_hwstate_of_critical_context(void)
+ 	if (system_uses_irq_prio_masking())
+ 		return (arm64_exc_hwstate_t){.daif=DAIF_MASK, .pmr=GIC_PRIO_IRQON};
+ 
++	if (system_uses_nmi())
++		return (arm64_exc_hwstate_t){.daif=DAIF_MASK, .allint=ALLINT_ALLINT};
++
+ 	return (arm64_exc_hwstate_t){.daif=DAIF_MASK};
+ }
+ 
+@@ -131,6 +148,9 @@ arm64_exc_hwstate_t arm64_exc_hwstate_of_regs(struct pt_regs *regs)
+ 	if (system_uses_irq_prio_masking())
+ 		state.pmr = regs->pmr;
+ 
++	if (system_uses_nmi())
++		state.allint = regs->pstate & PSR_ALLINT_BIT;
++
+ 	return state;
+ }
+ 
+@@ -150,6 +170,9 @@ void arm64_debug_exc_hwstate(arm64_exc_hwstate_t expected)
+ 	if (system_uses_irq_prio_masking()) {
+ 		WARN_ONCE(1, "Unexpected DAIF+PMR: 0x%x + 0x%x (expected 0x%x + 0x%x)\n",
+ 			  actual.daif, actual.pmr, expected.daif, expected.pmr);
++	} else if (system_uses_nmi()) {
++		WARN_ONCE(1, "Unexpected DAIF+ALLINT: 0x%x + 0x%x (expected 0x%x + 0x%x)\n",
++			  actual.daif, actual.allint, expected.daif, expected.allint);
+ 	} else {
+ 		WARN_ONCE(1, "Unexpected DAIF: 0x%x (expected 0x%x)\n",
+ 			  actual.daif, expected.daif);
+@@ -168,6 +191,7 @@ static __always_inline
+ void __arm64_update_exc_hwstate(arm64_exc_hwstate_t hwstate, bool force)
+ {
+ 	bool pseudo_nmi = system_uses_irq_prio_masking();
++	bool nmi = system_uses_nmi();
+ 
+ 	barrier();
+ 
+@@ -194,8 +218,19 @@ void __arm64_update_exc_hwstate(arm64_exc_hwstate_t hwstate, bool force)
+ 		write_sysreg_s(hwstate.pmr, SYS_ICC_PMR_EL1);
+ 	}
+ 
++	/*
++	 * Try to order ALLINT writes to be consistent with the DAIF state :
++	 * we don't want to take an NMI with DAIF masked or when it should
++	 * be masked but isn't yet.
++	 */
++	if (nmi && (hwstate.allint & ALLINT_ALLINT) && force)
++		_allint_set();
++
+ 	write_sysreg(hwstate.daif, daif);
+ 
++	if (nmi && !(hwstate.allint & ALLINT_ALLINT) && force)
++		_allint_clear();
++
+ 	if (pseudo_nmi && hwstate.pmr == GIC_PRIO_IRQON && force) {
+ 		write_sysreg_s(hwstate.pmr, SYS_ICC_PMR_EL1);
+ 		pmr_sync();
+diff --git a/arch/arm64/include/asm/interrupts/entry.h b/arch/arm64/include/asm/interrupts/entry.h
+index e34c198f4ac1..d30a14925af8 100644
+--- a/arch/arm64/include/asm/interrupts/entry.h
++++ b/arch/arm64/include/asm/interrupts/entry.h
+@@ -10,7 +10,6 @@
+ #include <asm/cpufeature.h>
+ #include <asm/interrupts/common_flags.h>
+ 
+-
+ static __always_inline
+ arm64_exc_hwstate_t __arm64_switch_exc_hwstate_to(arm64_exc_hwstate_t prev,
+ 						  arm64_exc_hwstate_t next)
+@@ -26,7 +25,8 @@ arm64_exc_hwstate_t __arm64_switch_exc_hwstate_to(arm64_exc_hwstate_t prev,
+ 	if (!irqs_disabled)
+ 		trace_hardirqs_on();
+ 
+-	force = system_uses_irq_prio_masking() && prev.pmr != next.pmr;
++	force = (system_uses_irq_prio_masking() && prev.pmr != next.pmr) ||
++		(system_uses_nmi() && prev.allint != next.allint);
+ 
+ 	__arm64_update_exc_hwstate(next, force);
+ 
+@@ -58,6 +58,7 @@ arm64_exc_hwstate_t arm64_drop_exc_context(arm64_exc_hwstate_t prev, arm64_exc_c
+ 			 * GIC_PRIO_IRQON is larger that GIC_PRIO_IRQOFF so larger PMR value is weaker
+ 			 */
+ 			WARN_ON_ONCE(system_uses_irq_prio_masking() && prev.pmr > next.pmr);
++			WARN_ON_ONCE(system_uses_nmi() && prev.allint < next.allint);
+ 		}
+ 	}
+ 
+@@ -77,6 +78,7 @@ arm64_exc_hwstate_t arm64_lift_exc_context(arm64_exc_hwstate_t prev, arm64_exc_c
+ 			 * GIC_PRIO_IRQON is larger that GIC_PRIO_IRQOFF so smaller PMR value is stronger
+ 			 */
+ 			WARN_ON_ONCE(system_uses_irq_prio_masking() && prev.pmr < next.pmr);
++			WARN_ON_ONCE(system_uses_nmi() && prev.allint > next.allint);
+ 		}
+ 	}
+ 
+diff --git a/arch/arm64/include/asm/interrupts/masking.h b/arch/arm64/include/asm/interrupts/masking.h
+index 18b64d5c7f75..4313b44a3001 100644
+--- a/arch/arm64/include/asm/interrupts/masking.h
++++ b/arch/arm64/include/asm/interrupts/masking.h
+@@ -28,7 +28,8 @@ arm64_exc_hwstates_t local_exceptions_save_mask(arm64_exc_context_t new)
+ 	 * We've just got actual HW state so we can rely on that to
+ 	 * optimize some unnecessary updates.
+ 	 */
+-	force = system_uses_irq_prio_masking() && actual.pmr != state.pmr;
++	force = (system_uses_irq_prio_masking() && actual.pmr != state.pmr) ||
++		(system_uses_nmi() && actual.allint != state.allint);
+ 
+ 	if (!irqs_disabled)
+ 		trace_hardirqs_on();
+diff --git a/arch/arm64/include/asm/irqflags.h b/arch/arm64/include/asm/irqflags.h
+index eedbdf7358e6..31b8f4e99532 100644
+--- a/arch/arm64/include/asm/irqflags.h
++++ b/arch/arm64/include/asm/irqflags.h
+@@ -31,9 +31,10 @@
+ typedef union arm64_exc_hwstate {
+ 	struct {
+ 		u16 daif;
++		u16 allint;
+ 		u8 pmr;
+ 		u8 __pad0;
+-		u32 __pad1;
++		u16 __pad1;
+ 	};
+ 	unsigned long flags;
+ } arm64_exc_hwstate_t;
+diff --git a/arch/arm64/kernel/entry.S b/arch/arm64/kernel/entry.S
+index 024b740512b0..405ef84d14c7 100644
+--- a/arch/arm64/kernel/entry.S
++++ b/arch/arm64/kernel/entry.S
+@@ -831,7 +831,7 @@ SYM_CODE_END(__bp_harden_el1_vectors)
+  *
+  */
+ SYM_FUNC_START(cpu_switch_to)
+-	save_and_disable_daif x11
++	save_and_disable_exceptions x11, x12
+ 	mov	x10, #THREAD_CPU_CONTEXT
+ 	add	x8, x0, x10
+ 	mov	x9, sp
+@@ -855,7 +855,7 @@ SYM_FUNC_START(cpu_switch_to)
+ 	ptrauth_keys_install_kernel x1, x8, x9, x10
+ 	scs_save x0
+ 	scs_load_current
+-	restore_irq x11
++	restore_exceptions x11
+ 	ret
+ SYM_FUNC_END(cpu_switch_to)
+ NOKPROBE(cpu_switch_to)
+@@ -882,7 +882,7 @@ NOKPROBE(ret_from_fork)
+  * Calls func(regs) using this CPU's irq stack and shadow irq stack.
+  */
+ SYM_FUNC_START(call_on_irq_stack)
+-	save_and_disable_daif x9
++	save_and_disable_exceptions x9, x10
+ #ifdef CONFIG_SHADOW_CALL_STACK
+ 	get_current_task x16
+ 	scs_save x16
+@@ -897,10 +897,10 @@ SYM_FUNC_START(call_on_irq_stack)
+ 
+ 	/* Move to the new stack and call the function there */
+ 	add	sp, x16, #IRQ_STACK_SIZE
+-	restore_irq x9
++	restore_exceptions x9
+ 	blr	x1
+ 
+-	save_and_disable_daif x9
++	save_and_disable_exceptions x9, x10
+ 	/*
+ 	 * Restore the SP from the FP, and restore the FP and LR from the frame
+ 	 * record.
+@@ -908,7 +908,7 @@ SYM_FUNC_START(call_on_irq_stack)
+ 	mov	sp, x29
+ 	ldp	x29, x30, [sp], #16
+ 	scs_load_current
+-	restore_irq x9
++	restore_exceptions x9
+ 	ret
+ SYM_FUNC_END(call_on_irq_stack)
+ NOKPROBE(call_on_irq_stack)
 -- 
 2.34.1
 
