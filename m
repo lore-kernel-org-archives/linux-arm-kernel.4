@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B537606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23C4606A31C
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ts09RGwu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZllbxH/A
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=42yjmRyf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGliyvz9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8nVYNqWkX9B8q1VXFmAqMBglKtn7e9sgPnXzNcnQxKk=; b=ts09RGwuWR4WIT
-	lojatrlohGegp9F2615s0Vag+8sPFblggRLbTYGi/LsviH7tTPCHYj6qDTVbecG7zna5N2u9SDJ8U
-	PPpRlZGlPtNVQn9xAMMn1SFChFDz762TKksOknSawNaVqul9WRCtHfekzPl9OQ6aNMi+2+2jL1hdW
-	lhoAtwLhdjdsoXcpNXy78zKux2Lr+8G2I/Ce6IYtkWzlcARInJ84xXlbYIL25arxbEXkjuRzopH1s
-	dOfLFssXMvozUKDcpC/2Yoz3LATPwaoKerQCpdl1K00szuk9Ykg6nJFePjDJh3rqo3Tqzl2ZZdy3C
-	Yv4UBjtASHnihArU/iRA==;
+	List-Owner; bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=; b=42yjmRyfXi7ZMV
+	OHy88sR2zW5xh9JxJns+p7kIJThVafolGdUxmCnMM68QLLa+sjji8cavzq4DdW+EzGH4vASKTxf7T
+	S8SH+jYtQrh2aIe2lmnbnZ8X/uPaY0OKrwBNL5TiUAYMnDdvELkbNkWUCdXtL6pBme6lJbCrNDtOc
+	hTJ34MIpkGplow1cyRbhpJIrtBMPbUwYOnPwdViAitXeHjKTjD1jz58mKQvWYe7OnYaerYGvKV0aX
+	UeEFM6RnkwmT39/DSZiBd/oC80Wg3EjcN7Z8wZOIkMMcUG0nw4meSDvWMFNquqKqqNH/wyHd5OrIQ
+	XYv6k0+9wl7SgdmTtEDQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXv1W-00000003SA3-3jdt;
-	Mon, 30 Nov 2026 06:38:02 +0000
-Received: from mail-pf1-x436.google.com ([2607:f8b0:4864:20::436])
+	id 1xXv1X-00000003SAF-04aG;
+	Mon, 30 Nov 2026 06:38:03 +0000
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXv0N-00000003RWx-1UE1
+	id 1xXv0V-00000003Rf4-0Z6Q
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 06:36:52 +0000
-Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8ca6a12efd9so3703045b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 22:36:51 -0800 (PST)
+	Mon, 30 Nov 2026 06:37:00 +0000
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso1447323a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 22:36:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020610; x=1796625410; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796020618; x=1796625418; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8nVYNqWkX9B8q1VXFmAqMBglKtn7e9sgPnXzNcnQxKk=;
-        b=ZllbxH/AC3hr342FRP/VgA33rSn0hj665k1xD70EUUiFBfzqLCosm2BbM1X/SGV1/K
-         8+kyz5N28OTi1LF+kKn+KHtQg3yNAONwUByUkiDtrJIuDDb1ZyP9jMKXko++/MlUhCpT
-         Cz5aK+1X0HFGw76GgTKAxf/G9HsDE5oknCBZCXwiKlI7y34zKjsL4DZ8Cu7WoUtPMO6k
-         qMXx1qQaMoEeJAN09iHqlZ0bsjyHxabNQQbjzjYtkI732kReSE2q5G5eMf6IrwqV7Lpu
-         pbWZkhbMzaXhkUYW6gOTEjEs+lOBj8UfZQ/yIP19IN0l0UWq/DtaZ5ZIiCaafjYRu7f1
-         NxSQ==
+        bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
+        b=GGliyvz9u4rzU4AQGK96tmD8zVm8UVLaxB6r7Izn2SveZ7qTH2OVUjX/su5H5xnSbg
+         mZuu/qZbxJ+4eO0jc/GrEa60nwGlQ0BinqT4/izzp+zWeThpB+d++gcYJ9ZKbsa1/aob
+         M4ZMZETu1JJbL3W7SkTXC61M4AVOWVnnJ1vpj3dGHFULWEpfvG214GBeuNQ8b5w9qdUC
+         sT0zhD+zrLPhX2upmO+tM0yxmrF3pR7VR6jgwoM4rVg9KWTJyba9cSemiA6GzgXLu4y8
+         E7XpSrZaCoXC93Y4XEYl+oKye+MFLvGQJk1bIDZzJuT7rCQ++yzxLphmAzEXIsYauH4A
+         jbkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020610; x=1796625410;
+        d=1e100.net; s=20260707; t=1796020618; x=1796625418;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8nVYNqWkX9B8q1VXFmAqMBglKtn7e9sgPnXzNcnQxKk=;
-        b=1La1lx29WX3524AE3APK5Qq/bTAMu1gTXvo6SeYxxux9xzhjDk1Mz6UJP/vxdQTBF3
-         8SXY8UPuK4u+NFS8OBJmTKpIpU0kKAPmoRGuJzJ7eeXbhh5J7ZQpm5xv36UWhczFYLbe
-         vLBivln+ub84PdwPtQcQoq5TSbDvOQWJUjEtOxKqRo4Qe2XiHtmJ8TkKLodXIei4yNxB
-         LjST8Unhs7E5B70bWaTmevvc24A9ukxsaAyAAfEVOjXgiVyWCqvabUYQYsLkYhVkvj2i
-         uV0Cy6XxQSJtBddvj11W+KlUjUEvLy2BLxcmiATpwnN5IMthsDA0Y+ZINXjYJMwMRGBu
-         2/cA==
-X-Forwarded-Encrypted: i=1; AL+hErFb6a0Bkk5GHW5QKsUiEYK0eiMq7E5Y/gA3406BFZ/LU7oFOwOGMOdrylFlo3ErT6H0Irfmj2A185LAjJaKpdTs@lists.infradead.org
-X-Gm-Message-State: APuU4Z+qugTSJK/Z2fibgISiWsxX6hqHv63igs2mHBfPWStYd/DmNgNP
-	vXyn0NSiwWLeyhd9/1BKIptIcYwK3zW4NvbyUktsP8AZx9QU7nBrH1bA
-X-Gm-Gg: AZFdTZfteZ/sCDHmiP/DDphWmh5NhZlTdtmy/rXwYoPh2oHFZzlgt6vAI4uhhbDiKZS
-	xILfhUc7nrYI/iAoCwLyUvYFK2YUFEbAgXKDuuSo6+Qfifi1D6f+pLH6UgUxkc/ovrnpOdkB7MB
-	iUGB3I0YTfPhIhoJoaHiwsTj8ZIIIuCMlDcJev45/bM0wAWvLyhBNvpUI35Qq3OWKblz/fdAmU4
-	cP6CAHQG0rU9SPpuyxUq5L7OM+BarDjC+2RiMXnZKpK4C2AiD+RNVNBfl3ZJP7hKUPF9Bcq2vmO
-	Hb2BI87JA4NeGoISLXPGx/X/HV3tD+LD4A9roYvawXRGi/55Rfp1ibrXn4NoQ/P9TM/p0YujCn7
-	z7Yy4vU6B4T1pqTmn0sRbx2LAyeLhh98VexlD38dbwndSZ9gRtP3mMZEznGV7YpYIECiD+bVAcE
-	GMkYDIg6Q18CBaYdk3AsNiw6rQUH248mc4MONqD8Wi+SfSOOPuPGi4YgcEeQTTPc83iDq/0Egy+
-	xFPUNMdytICncWk/Uo6OD8zlgXkWsnPGTYEwmYNqbIxwR5ULwnFlGmDvPrJAiJqye/JduoNpxo5
-	61VUN2l334eKO/JLWNNFu7SqUik=
-X-Received: by 2002:a05:6a00:f8a:b0:8a0:20e0:b11f with SMTP id d2e1a72fcca58-8c87bac549fmr26142333b3a.20.1796020610400;
-        Sun, 29 Nov 2026 22:36:50 -0800 (PST)
+        bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
+        b=KxZ92EU7ZVJB/FyyVCgWV1ynztjgWROmb8KSKtISRFuy8IicLBQebEREKILkMie5NY
+         TzomXN3UQXCEXD0Ng6NDwYR3orHwhWWlU4GGYTuwnifQBLPGYFI+ib/rKEgIzgoRfqjT
+         06EmyVZlpm45Om96Y2RkySGjFdyjw0ol+UlWrbG3sDqYECnNBLkrSTDYE3fqbdgw8b3O
+         Lc9CWA3EOPszlR/pkrbo1jOkSUozllN0LHtObK3dY0Xx4cexC98LN3/iV62sWfU42qqh
+         uRRm6jBAguNXhcwhydkJw+9KAVUxiHvYpcxb1ZffT1L8XNNVFujpGMnrcLn5sURFJJpW
+         o60A==
+X-Forwarded-Encrypted: i=1; AL+hErFMg0WgIGe/cmZ0scu1Bfi/MYDSZLsWzeFJrKAH3vwf1jK1ntQBVdb909fuPjTQnK/ppChfaQN2W2hsObO6ML1y@lists.infradead.org
+X-Gm-Message-State: APuU4Z/vUefS8AlbYsxOWtmICMb6yVL4wDVl52rWNnMhRenZ4J0t87XL
+	EjUfzHoZApCosvR52/AU1xMS/fCsZcaU6268sfOL2QiED0trY0hNPjlG
+X-Gm-Gg: AZFdTZcX+kSEgN3rC4Px0MUlVqf4YHFeXQ8o+dHOgCh0/kCtctwT7BvfESRs1l9djqg
+	MamYRLd9cV97j8l6I7iaB67qn7FjBd0fg1J9RSblkSzzhUGC91SnffTdy0JjSkeHUHWsc2QbDlT
+	9irq1ve60TlNbuBDLKRhBUT2qqG5fnUdF34n6T3e1E7ogYFx/QcrISn2XB3BSuBx4m/tO/zlVkS
+	j/OS5QqT5iKHW3LbWXhayaCeV5BbJiuVJ0KRA5NluVbFuXVIOZ9TdVnSVtB9gQBaqTfE3pWTwGZ
+	Px51zr/oWM/QqR+5mcP2N3tlmQcG9GSC35a87UcGBiMVrW9Ef9RU7zl4ca4I07ojR9bw/ZkXR82
+	p6Vv9XCUALX8k/gl2CEBy0sWzsx5MpEsZkPQivtjvI8mQQ4hNYdz31zh9l5JOQwHe2OsXPxLdje
+	jHWdBY17GS8pnHXJdHqgWs1RuTb0mtC3OFw4mcfwHhBxU/RE4Jm6AGwfJJGmlyIKJiJZvQTzKUX
+	wPVRpCDcqBddoEf9AVzXufXtgxEkQiCQKni54oyQ6IXh3Cx6FEPeY+rf1ZCFyO2qgA8kKnWXXSo
+	aMEJIvm8hB4+YiRNcczByDUkVpI=
+X-Received: by 2002:a17:90b:5109:b0:39e:6a7e:ee18 with SMTP id 98e67ed59e1d1-3b41c9157acmr31814233a91.36.1796020618200;
+        Sun, 29 Nov 2026 22:36:58 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d3ba36fb92sm4371208b3a.46.2026.11.29.22.36.49
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm50581729a91.9.2026.11.29.22.36.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:50 -0800 (PST)
+        Sun, 29 Nov 2026 22:36:57 -0800 (PST)
 From: Inochi Amaoto <inochiama@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jonathan Corbet <corbet@lwn.net>,
@@ -108,9 +108,9 @@ Cc: linux-doc@vger.kernel.org,
 	linux-phy@lists.infradead.org,
 	Yixun Lan <dlan@gentoo.org>,
 	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 6/8] doc: phy: Document some bulk helper functions
-Date: Mon, 30 Nov 2026 14:36:05 +0800
-Message-ID: <20261130063607.294823-7-inochiama@gmail.com>
+Subject: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration PHYs
+Date: Mon, 30 Nov 2026 14:36:07 +0800
+Message-ID: <20261130063607.294823-9-inochiama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
 References: <20261130063607.294823-1-inochiama@gmail.com>
@@ -118,8 +118,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_223651_411640_997FD741 
-X-CRM114-Status: GOOD (  21.38  )
+X-CRM114-CacheID: sfid-20261129_223659_199005_49821501 
+X-CRM114-Status: GOOD (  17.90  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,92 +139,135 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document all newly added bulk helper function, it can be used to manage
-a set of PHYs automatically. This is useful when the driver want to
-simplify the management of multiple PHYs.
+Currently the i.MX8QM SATA PHY relies on the first two HSIO lanes
+for shared impedance calibration. Store these calibration PHYs in
+a bulk array and acquire them by name with devm_phy_bulk_get().
+Then process it in the lane id order in the imx8_sata_enable().
+
+The document of this controller shows that the PHY will enter
+calibration mode only after it is deasserted. And this deassert
+is performed in the PHYs' power_on() callback. As the init()
+callback only enabled the clocks of the calibration PHY. It
+should be safe to use bulk api to init all the calibration PHYs
+before powering on them, as the bulk api can preserve the power
+on order.
 
 Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
 Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
 ---
- Documentation/driver-api/phy/phy.rst | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ drivers/ata/ahci_imx.c | 54 +++++++++++++-----------------------------
+ 1 file changed, 17 insertions(+), 37 deletions(-)
 
-diff --git a/Documentation/driver-api/phy/phy.rst b/Documentation/driver-api/phy/phy.rst
-index 0865c2e94eec..512bf8bc7471 100644
---- a/Documentation/driver-api/phy/phy.rst
-+++ b/Documentation/driver-api/phy/phy.rst
-@@ -114,6 +114,12 @@ it. This framework provides the following APIs to get a reference to the PHY.
- 	struct phy *devm_of_phy_get_by_index(struct device *dev,
- 					     struct device_node *np,
- 					     int index);
-+	int devm_phy_bulk_get(struct device *dev, int num_phys,
-+			      struct phy_bulk_data *phys);
-+	int devm_phy_bulk_get_all(struct device *dev,
-+				  struct phy_bulk_data **phys);
-+	int devm_of_phy_bulk_get_all(struct device *dev, struct device_node *np,
-+				     struct phy_bulk_data **phys);
+diff --git a/drivers/ata/ahci_imx.c b/drivers/ata/ahci_imx.c
+index 6aaa18e29abc..3f7856eb4f08 100644
+--- a/drivers/ata/ahci_imx.c
++++ b/drivers/ata/ahci_imx.c
+@@ -25,6 +25,8 @@
  
- phy_get, devm_phy_get and devm_phy_optional_get can be used to get the PHY.
- In the case of dt boot, the string arguments
-@@ -129,6 +135,21 @@ Some generic drivers, such as ehci, may use multiple phys. In this case,
- devm_of_phy_get or devm_of_phy_get_by_index can be used to get a phy
- reference based on name or index.
+ #define DRV_NAME "ahci-imx"
  
-+The bulk helpers are useful when a controller operates several PHYs together,
-+for example the lanes of a single PCIe port. To get a set of PHYs by name,
-+the driver supplies an array of ``struct phy_bulk_data`` with the ``id`` of
-+each entry set to the corresponding PHY name. devm_phy_bulk_get() returns
-+zero if it obtains all the requested PHYs or a negative error code on failure.
-+The driver owns the array and keeps it valid until driver detach, when the
-+PHY references are released.
++#define NUM_CALIPHY		2
 +
-+When a controller needs every PHY listed in a device node's ``phys`` property,
-+devm_phy_bulk_get_all() obtains them from the controller's device node.
-+devm_of_phy_bulk_get_all() does the same for an explicitly supplied device
-+node. These functions return the number of PHYs listed in the node, which may
-+be zero, or a negative error code on failure. They store the allocated array
-+in ``*phys`` only when the return value is positive.
-+
- It should be noted that NULL is a valid phy reference. All phy
- consumer calls on the NULL phy become NOPs. That is the release calls,
- the phy_init() and phy_exit() calls, and phy_power_on() and
-@@ -149,6 +170,14 @@ The general order of calls should be::
-     phy_exit()
-     [[of_]phy_put()]
+ enum {
+ 	/* Timer 1-ms Register */
+ 	IMX_TIMER1MS				= 0x00e0,
+@@ -66,8 +68,7 @@ struct imx_ahci_priv {
+ 	struct clk *ahb_clk;
+ 	struct regmap *gpr;
+ 	struct phy *sata_phy;
+-	struct phy *cali_phy0;
+-	struct phy *cali_phy1;
++	struct phy_bulk_data cali_phys[NUM_CALIPHY];
+ 	bool no_device;
+ 	bool first_time;
+ 	u32 phy_params;
+@@ -428,30 +429,20 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+ 	 * Initialize the first two lane PHYs here, although only the
+ 	 * third lane PHY is used by SATA.
+ 	 */
+-	ret = phy_init(imxpriv->cali_phy0);
++	ret = phy_bulk_init(NUM_CALIPHY, imxpriv->cali_phys);
+ 	if (ret) {
+ 		dev_err(dev, "cali PHY init failed\n");
+ 		return ret;
+ 	}
+-	ret = phy_power_on(imxpriv->cali_phy0);
++	ret = phy_bulk_power_on(NUM_CALIPHY, imxpriv->cali_phys);
+ 	if (ret) {
+ 		dev_err(dev, "cali PHY power on failed\n");
+-		goto err_cali_phy0_exit;
+-	}
+-	ret = phy_init(imxpriv->cali_phy1);
+-	if (ret) {
+-		dev_err(dev, "cali PHY1 init failed\n");
+-		goto err_cali_phy0_off;
+-	}
+-	ret = phy_power_on(imxpriv->cali_phy1);
+-	if (ret) {
+-		dev_err(dev, "cali PHY1 power on failed\n");
+-		goto err_cali_phy1_exit;
++		goto err_cali_phy_exit;
+ 	}
+ 	ret = phy_init(imxpriv->sata_phy);
+ 	if (ret) {
+ 		dev_err(dev, "sata PHY init failed\n");
+-		goto err_cali_phy1_off;
++		goto err_cali_phy_off;
+ 	}
+ 	ret = phy_set_mode(imxpriv->sata_phy, PHY_MODE_SATA);
+ 	if (ret) {
+@@ -465,10 +456,8 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+ 	}
  
-+After acquiring a set of PHYs with a bulk helper, the order is::
-+
-+    phy_bulk_init()
-+    phy_bulk_power_on()
-+    ...
-+    phy_bulk_power_off()
-+    phy_bulk_exit()
-+
- Some PHY drivers may not implement :c:func:`phy_init` or :c:func:`phy_power_on`,
- but controllers should always call these functions to be compatible with other
- PHYs. Some PHYs may require :c:func:`phy_set_mode <phy_set_mode_ext>`, while
-@@ -172,6 +201,12 @@ PHY framework provides 2 APIs to release a reference to the PHY.
- Both these APIs are used to release a reference to the PHY and devm_phy_put
- destroys the devres associated with this PHY.
+ 	/* The cali_phy# can be turned off after SATA PHY is initialized. */
+-	phy_power_off(imxpriv->cali_phy1);
+-	phy_exit(imxpriv->cali_phy1);
+-	phy_power_off(imxpriv->cali_phy0);
+-	phy_exit(imxpriv->cali_phy0);
++	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
++	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
  
-+For devm_phy_bulk_get_all() and devm_of_phy_bulk_get_all(), driver detach
-+releases both the PHY references and the allocated array. To release them
-+earlier, use::
-+
-+	void devm_phy_bulk_put_all(struct device *dev, struct phy_bulk_data *phy);
-+
- Destroying the PHY
- ==================
+ 	/* RxWaterMark setting */
+ 	val = readl(hpriv->mmio + IMX8QM_SATA_AHCI_PTC);
+@@ -480,14 +469,10 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
  
-@@ -221,3 +256,8 @@ DeviceTree Binding
+ err_sata_phy_exit:
+ 	phy_exit(imxpriv->sata_phy);
+-err_cali_phy1_off:
+-	phy_power_off(imxpriv->cali_phy1);
+-err_cali_phy1_exit:
+-	phy_exit(imxpriv->cali_phy1);
+-err_cali_phy0_off:
+-	phy_power_off(imxpriv->cali_phy0);
+-err_cali_phy0_exit:
+-	phy_exit(imxpriv->cali_phy0);
++err_cali_phy_off:
++	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
++err_cali_phy_exit:
++	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
  
- The documentation for PHY dt binding can be found @
- Documentation/devicetree/bindings/phy/phy-bindings.txt
+ 	return ret;
+ }
+@@ -844,15 +829,10 @@ static int imx8_sata_probe(struct device *dev, struct imx_ahci_priv *imxpriv)
+ 		return dev_err_probe(dev, PTR_ERR(imxpriv->sata_phy),
+ 				     "Failed to get sata_phy\n");
+ 
+-	imxpriv->cali_phy0 = devm_phy_get(dev, "cali-phy0");
+-	if (IS_ERR(imxpriv->cali_phy0))
+-		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy0),
+-				     "Failed to get cali_phy0\n");
+-	imxpriv->cali_phy1 = devm_phy_get(dev, "cali-phy1");
+-	if (IS_ERR(imxpriv->cali_phy1))
+-		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy1),
+-				     "Failed to get cali_phy1\n");
+-	return 0;
++	imxpriv->cali_phys[0].id = "cali-phy0";
++	imxpriv->cali_phys[1].id = "cali-phy1";
 +
-+Missing Bulk Helpers
-+====================
-+Currently, only a few bulk helper functions are added as they have users.
-+Functions not upstreamed can be found at https://lore.kernel.org/linux-phy/20260904083709.425893-1-inochiama@gmail.com/
++	return devm_phy_bulk_get(dev, NUM_CALIPHY, imxpriv->cali_phys);
+ }
+ 
+ static int imx_ahci_probe(struct platform_device *pdev)
 -- 
 2.56.1
 
