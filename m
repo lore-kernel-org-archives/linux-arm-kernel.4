@@ -2,111 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56C7606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1A6606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WXOrkK86;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gy/eOwq1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MjlVwyM0;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f7u5I/WI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Zhy0RQu4e7L8bJ5axmeZlodByRjlfSEVPeIG3vfShME=; b=WXOrkK86PYa6DY
-	e16vOFQ0pKrnNtMwM0hHIVcGXkfgU4OtRB5cmE0LyiH6DtBuuuXEADxOOX+f2RRi8ULNJo2dkTjuO
-	4jr7dxoBVdQPvPFEnHQOiVqQlRkQfIS79Fxiqn7ir8+mDbW3D2Z0+U418DmTFEJ7R/RKl6b8YXICt
-	OEAl9nbwDIGUJM7/K4mWhKA2hiCivwDgx2AhniRnVq8472959kW3pFQRYI9x4OjcgFAqO95fq6ESu
-	R9YM5VEYlHwtpO1BDB7T32jWhbgiSf9h+smkJqTjvYMQwzlzs5xXdYU00dL2T7wc9sXJWP14Tysfk
-	nWFpB5LrqHFwR886tDjA==;
+	List-Owner; bh=P8Uch3UUKZNP2ZR03JoAzxNXQmMXACKE0caY7c1XRoU=; b=MjlVwyM0SEHek3
+	Kd1fAurVGN1k3hEnmNR0FKj0wMpU9A+GZOdgYD1wDYlWcTNTLnRY4yzH57VPLPRuJ6ezoCyuSZBns
+	pzaXZWTT/tnGLYzMRWshBQLCZ58sQRqyGWLV2/CqrJ/R67rcDYO5ofoRY7Ny2YAn4gupgS/oQJRXn
+	H46ssR5aP4PBxDGf8X+5QniZoMojP/JogGRd/OQJrKChsCr7f05zB8nOhtthRf9P/MbsjAaEYlr+X
+	CAS0xRkjZt8PVHfinCEAIEBgBfl+qnP4C0V5buqPu+jolfhpuGcfTynRH71dXmkRuJ0oZmrdBfYhp
+	ba3fhuQnZnmP3I86Uckg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqha-00000002sUU-3F09;
-	Mon, 30 Nov 2026 02:01:10 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXqiU-00000002sbz-04ic;
+	Mon, 30 Nov 2026 02:02:06 +0000
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqhY-00000002sU8-2ANm
+	id 1xXqiR-00000002sbC-1slh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:01:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0566E41824;
-	Mon, 30 Nov 2026 02:01:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386F31F00896;
-	Mon, 30 Nov 2026 02:01:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004067;
-	bh=Zhy0RQu4e7L8bJ5axmeZlodByRjlfSEVPeIG3vfShME=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gy/eOwq1yRnqPtymWWyXjhhkPviHSUBlgflWPtrUfYZok7fYlTVzqVJgwHg/2sqPl
-	 RgA1qllBZpImuNK/81VLoQY0uIXTlA/wPuXgvMUka8qzF9nhRkrtLi8yWARjkcMKif
-	 sxhygNmaerW27LfaKu2YRPalxUo034Lx1ml2n6k1pZx/asABJq94UY3VXhaTKfAPDd
-	 hRaAo9znzZAGLnR4as8EUGMSFkXsmVDEYKo9xzoY6YPwHZD4/UPkKY9YLR/Uipq+xh
-	 n8ApWJUFvHVkIULED8UcmkArybHpRQIYKwa1xGloevNrT2Z8lfj/2XWMSjV04gx8Q2
-	 jb70b/fKGx5YA==
-Message-ID: <a1f981eb-9ca3-4adc-82bc-96a82548a85d@kernel.org>
-Date: Mon, 30 Nov 2026 03:01:00 +0100
+	Mon, 30 Nov 2026 02:02:04 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so3126034a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:02:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796004122; x=1796608922; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P8Uch3UUKZNP2ZR03JoAzxNXQmMXACKE0caY7c1XRoU=;
+        b=f7u5I/WIgmpbjKDz93LQ1wAW5O8Djsu8W0kC4DvCQYG4jDBBLjFvcjsJ+loHaJlEhD
+         eHA0ZGqmenCMM7w5dr4VKtwg3lD2lofw8ffp5GtO/5mk2iYl6nWe97dpJ4jVsGmq8MDh
+         fEezj3ZUVTu4zY1cYlANYC7uukHKFxqnc+2QPbUqlR3456ZK1AahdQMwf1DS1xVgSG10
+         BtiD48IloBsm5aamB34/fugSe14fCPZW1zyyFxzj/bKKQmxXDjzLtrzRbwCuPOz3IJBu
+         CEJe+opgSmUKhxD5cph5l+e0m3/JZNWGTRC0THOAQ/VsgY9izn1l+uOcXSkJqhlVD2k8
+         csEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796004122; x=1796608922;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P8Uch3UUKZNP2ZR03JoAzxNXQmMXACKE0caY7c1XRoU=;
+        b=Cg9xehFhLnSWO1ZeW+ysVaSY46z8zb3on1/s/J3wHbe3MmXQCsJtlJhY6jkj7VWBlI
+         KLt1p492jdIx7uacNExTUleppG7YcL+DJzLVJAnvB2EDXfh2Gs7JE1b+gI9oqs14sQ16
+         dE1UjZeLjww0F4tjczkdMvYqttGqYFNML6imkpXzRY2bavBvUqBv5aUJFjwEbI+73k+c
+         rKajTuHiU5CquI67Fxkc/jhJWJdiN6EXvmvKafvu4DhVyMGKOVxaQi5IFNz9CoZd9yh9
+         Zx/4mZk4toOZGnOErAjAxTxDOhY/3sRZ921zmMbyMErcwnZD7xQ93y9Tr3/xK0J+cCsg
+         /PLA==
+X-Forwarded-Encrypted: i=1; AL+hErE1uGQb1IpYTgaxcOGeZwDS0qsjD7hc3wQ/0KUZhZIbUKTZEWWHUSvLjeMHAHjBnocwJAVwA/2qA/KytjIvmH9i@lists.infradead.org
+X-Gm-Message-State: APuU4Z8WnO2mgdwchBjgsCJMq8OjAuvdnplwdbE6rFB3AOQ5j5Er1dHn
+	tXnRQH3aJAurx4gUlqEhkmSqsAZ7IyoBB6h1VMymdv+llH8u/R6QY7Kc
+X-Gm-Gg: AZFdTZc9EA/N2+HKJslpBAMEjI1a5hhBFjd/gi2CY+XUHVJ7nrD8PKER+DhLH3waZoP
+	U1eoDrtcg6H+UYDSoV3nKSeJ8MYqKQRkIPkvHtbpLLPXpWKr2/ZVjKglHJVW7ZHDLfdu4a2zQxT
+	ZiWE6/VRO92yTlaKhOjp1tLuf5P5/6PTmjvdU7Y0BFlxYi1EYO4eab1QJr1s9aL+mAPBaFj2s/m
+	LwXVFdR/LOMrzaPK4cUJqhnmHYfOhBWffNJfaHRqvzW2K1336GBL+JNi0rEnVqSJ0OkvLsrm4GM
+	W0jt2zPSOiWAy36fF+uFb1sHyCe7kQuFJvov+a4ESF7Rj1BuoCXknVS+whRdLBGuw2nSQnBvVQq
+	QezN6UAghm/fhTEOo2B/GmpPmHx6LaEH0p864RSF8TidSdyy+0PfQvLi4HsuWNmxf2eRayf3WMl
+	fUAEkO/w8aJQLiHsy0HthbeKVht7MRSzjdiXTaESWFZSfJCdww6/lhX/Sc4tmWM1BGf9pjUriZA
+	bBm2szqalihzhXcZHVaKmQwvAIStVpHJEjwqFemqz8tZ3aDhh1J7aAuAF7B5duTl0UH9BahuCW0
+	bMp9gzeQiHbApV4DTMFB937GByL5ZPF1wwGlTrTB2NxE1VPkDDxsWz5dn6i2n1fTe5wMOzet7z8
+	HYCu10Y9pJA==
+X-Received: by 2002:a17:90b:5109:b0:3b4:1621:ba5d with SMTP id 98e67ed59e1d1-3b41c95afa2mr32574007a91.38.1796004121933;
+        Sun, 29 Nov 2026 18:02:01 -0800 (PST)
+Received: from [192.168.0.100] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d639fdsm53107495a91.10.2026.11.29.18.01.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 18:02:00 -0800 (PST)
+Message-ID: <fc0f61f4-cad1-464b-9bea-b520e9cf7e2c@gmail.com>
+Date: Mon, 30 Nov 2026 10:01:56 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] clk: samsung: exynos-arm64: Propagate CMU resume clock
- errors
-To: Jiawen Liu <liu1298662399@gmail.com>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, linux-samsung-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-References: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v9 4/4] phy: nuvoton: phy-ma35d1-usb2: extend to dual-port
+ with OTG support
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Jacky Huang
+ <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Hui-Ping Chen <hpchen0nvt@gmail.com>, Joey Lu <yclu4@nuvoton.com>,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261111073137.381966-1-a0987203069@gmail.com>
+ <20261111073137.381966-5-a0987203069@gmail.com>
+ <179578192017.13164.17032072234431650540.b4-reply@b4>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <179598033933.2.16274950563244133260.pattern-ext-106.14@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: Joey Lu <a0987203069@gmail.com>
+In-Reply-To: <179578192017.13164.17032072234431650540.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261129_180203_494218_0CA50CEB 
+X-CRM114-Status: GOOD (  34.97  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,35 +114,305 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 29/11/2026 20:25, Jiawen Liu wrote:
-> When runtime PM resumes a suspended Exynos5433 audio CMU, enabling
-> fout_aud_pll can return -ETIMEDOUT if the PLL fails to lock. The
-> resume callback ignores the error and can restore registers without
-> the required clock. It then reports success to runtime PM, allowing
-> a later suspend to release a clock reference that resume never acquired.
-> 
-> Return the error from clk_prepare_enable() before enabling temporary
-> parent clocks or restoring registers. The clock framework rolls back
-> preparation if enable fails. On success, the callback keeps its clock
-> reference until suspend.
-> 
-> Verification included static
-> review of the clock and PM paths, ARM64 builds of the Exynos clock
-> objects with and without CONFIG_PM_SLEEP, and the kernel patch style
-> check. Runtime and hardware reproduction were not performed.
 
-Unfortunately "kernel patch style check" is not a step of verification
-whether code is correct or not. Do not use LLM to write commit msgs,
-they are pretty pointless.
-
-Best regards,
-Krzysztof
+On 11/27/2026 8:18 PM, Manivannan Sadhasivam wrote:
+> On 2026-11-11 15:31 +0800, Joey Lu wrote:
+>> PHY0 and PHY1 use the same power-on/reset sequence in USBPMISCR, with
+>> PHY1 control bits shifted 16 positions relative to PHY0.  A separate
+>> driver for PHY1 would duplicate this logic, so the existing driver is
+>> extended to manage both ports.
+>>
+>> The original driver polled only DEVCKSTB after releasing PHY0 from
+>> reset.  When USB0 operates in host mode (USB ID pin floating or tied
+>> high) only HSTCKSTB and CK12MSTB assert; DEVCKSTB never sets.  Polling
+>> exclusively for DEVCKSTB in host mode causes a 1 ms timeout on every
+>> phy_init() call from the EHCI driver.  The init callback is changed to
+>> accept either host-mode or device-mode clock stability, whichever
+>> asserts first.
+>>
+>> The init callback handles PHY reset and clock-stable polling.  The
+>> power_on and power_off callbacks only gate the HUSBH0_GATE clock shared
+>> by both ports, so it stays off when neither port is in use.  If a PHY
+>> already in operation mode does not report stable clocks, it is reset
+>> before failing.
+>>
+>> A read-only USB role switch is registered for PHY0 to expose the USB0
+>> role to userspace via the standard role-switch sysfs interface.  The
+>> .set callback returns -EOPNOTSUPP because the hardware mux is fully
+>> automatic with no software override path.  When CONFIG_USB_ROLE_SWITCH
+>> is not enabled, the registration returns -ENODEV and the driver skips
+>> the role switch gracefully without failing probe.
+>>
+>> Two new optional device-tree properties are implemented:
+>>    - nuvoton,rcalcode: writes per-port 4-bit resistor calibration trim
+>>      codes to the RCALCODE field in USBPMISCR.
+>>    - nuvoton,oc-active-high: sets the UHOVRCURH bit in MISCFCR0 to treat
+>>      the over-current detect input as active-high.  When absent, the bit
+>>      is cleared (active-low) regardless of the bootloader setting.
+>>
+>> Signed-off-by: Joey Lu <a0987203069@gmail.com>
+>> ---
+>>   drivers/phy/nuvoton/Kconfig           |   2 +
+>>   drivers/phy/nuvoton/phy-ma35d1-usb2.c | 312 ++++++++++++++++++++------
+>>   2 files changed, 241 insertions(+), 73 deletions(-)
+>>
+>> diff --git a/drivers/phy/nuvoton/Kconfig b/drivers/phy/nuvoton/Kconfig
+>> index d02cae2db315..573acd03e6c5 100644
+>> --- a/drivers/phy/nuvoton/Kconfig
+>> +++ b/drivers/phy/nuvoton/Kconfig
+>> @@ -6,7 +6,9 @@ config PHY_MA35_USB
+>>   	tristate "Nuvoton MA35 USB2.0 PHY driver"
+>>   	depends on ARCH_MA35 || COMPILE_TEST
+>>   	depends on OF
+>> +	depends on USB_ROLE_SWITCH || !USB_ROLE_SWITCH
+>>   	select GENERIC_PHY
+>> +	select MFD_SYSCON
+>>   	help
+>>   	  Enable this to support the USB2.0 PHY on the Nuvoton MA35
+>>   	  series SoCs.
+>> diff --git a/drivers/phy/nuvoton/phy-ma35d1-usb2.c b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
+>> index 0b9976fb15c1..bc706356c434 100644
+>> --- a/drivers/phy/nuvoton/phy-ma35d1-usb2.c
+>> +++ b/drivers/phy/nuvoton/phy-ma35d1-usb2.c
+>> @@ -1,6 +1,12 @@
+>>   // SPDX-License-Identifier: GPL-2.0
+>>   /*
+>> - * Copyright (C) 2024 Nuvoton Technology Corp.
+>> + * Nuvoton MA35D1 USB 2.0 PHY driver
+>> + *
+>> + * Supports PHY0 (USB0 OTG port, shared between DWC2 gadget and EHCI0/OHCI0)
+>> + * and PHY1 (USB1 host-only port, used by EHCI1/OHCI1). The hardware mux on
+>> + * PHY0 switches automatically via the USB ID pin.
+>> + *
+>> + * Copyright (C) 2024-2026 Nuvoton Technology Corp.
+> Are you affiliated with Nuvoton? Your email doesn't say so. So you do not have
+> the authority to change the copyright (not even extend it).
+Sorry about that. I'll restore the original line and keep it unchanged.
+>>    */
+>>   #include <linux/bitfield.h>
+>>   #include <linux/clk.h>
+>> @@ -12,131 +18,291 @@
+>>   #include <linux/phy/phy.h>
+>>   #include <linux/platform_device.h>
+>>   #include <linux/regmap.h>
+>> +#include <linux/usb/role.h>
+>>   
+>> -/* USB PHY Miscellaneous Control Register */
+>> -#define MA35_SYS_REG_USBPMISCR	0x60
+>> -#define PHY0POR			BIT(0)  /* PHY Power-On Reset Control Bit */
+>> -#define PHY0SUSPEND			BIT(1)  /* PHY Suspend; 0: suspend, 1: operaion */
+>> -#define PHY0COMN			BIT(2)  /* PHY Common Block Power-Down Control */
+>> -#define PHY0DEVCKSTB			BIT(10) /* PHY 60 MHz UTMI clock stable bit */
+>> +#define MA35_SYS_PWRONOTP		0x04
+>> +#define PWRONOTP_USBP0ID		BIT(16)
+>> +
+>> +#define MA35_SYS_USBPMISCR		0x60
+>> +#define USBPMISCR_PHY_POR(n)		BIT(0  + (n) * 16)
+>> +#define USBPMISCR_PHY_SUSPEND(n)	BIT(1  + (n) * 16)
+>> +#define USBPMISCR_PHY_COMN(n)		BIT(2  + (n) * 16)
+>> +#define USBPMISCR_PHY_HSTCKSTB(n)	BIT(8  + (n) * 16)
+>> +#define USBPMISCR_PHY_CK12MSTB(n)	BIT(9  + (n) * 16)
+>> +#define USBPMISCR_PHY_DEVCKSTB(n)	BIT(10 + (n) * 16)
+>> +/* Mask for control bits (POR, SUSPEND, COMN) */
+>> +#define USBPMISCR_PHY_CTL_MASK(n)	(0x7u << ((n) * 16))
+>> +/* Host-mode ready */
+>> +#define USBPMISCR_PHY_HOST_READY(n)	(USBPMISCR_PHY_SUSPEND(n)  | \
+>> +					 USBPMISCR_PHY_HSTCKSTB(n) | \
+>> +					 USBPMISCR_PHY_CK12MSTB(n))
+>> +/* Device-mode ready */
+>> +#define USBPMISCR_PHY_DEV_READY(n)	(USBPMISCR_PHY_SUSPEND(n)  | \
+>> +					 USBPMISCR_PHY_DEVCKSTB(n))
+>> +/* RCALCODE: 4-bit resistor trim */
+>> +#define USBPMISCR_RCAL_SHIFT(n)		(12 + (n) * 16)
+>> +#define USBPMISCR_RCAL_MASK(n)		GENMASK(USBPMISCR_RCAL_SHIFT(n) + 3, \
+>> +						USBPMISCR_RCAL_SHIFT(n))
+>> +
+>> +#define MA35_SYS_MISCFCR0		0x70
+>> +/* USB host over-current detect polarity (shared, both ports) */
+>> +#define MISCFCR0_UHOVRCURH		BIT(12)
+>> +
+>> +#define MA35_PHY_NUM			2
+>> +
+>> +struct ma35_phy_port {
+>> +	struct phy *phy;
+>> +	unsigned int idx;
+> u32
+I'll change it to u32.
+>> +};
+>>   
+>>   struct ma35_usb_phy {
+>> -	struct clk *clk;
+>>   	struct device *dev;
+>>   	struct regmap *sysreg;
+>> +	struct clk *clk;
+>> +	struct ma35_phy_port port[MA35_PHY_NUM];
+>> +	struct usb_role_switch *role_sw;
+>>   };
+>>   
+>> -static int ma35_usb_phy_power_on(struct phy *phy)
+>> +static int ma35_usb_phy_wait_ready(struct ma35_usb_phy *p, unsigned int n,
+>> +				   unsigned int *val)
+> u32 instead of 'unsigned int' wherever applicable.
+I'll convert all of them to u32.
+>>   {
+>> -	struct ma35_usb_phy *p_phy = phy_get_drvdata(phy);
+>> +	if (n == 0)
+>> +		return regmap_read_poll_timeout(p->sysreg, MA35_SYS_USBPMISCR,
+>> +						*val,
+>> +						((*val & USBPMISCR_PHY_HOST_READY(0)) ==
+>> +						 USBPMISCR_PHY_HOST_READY(0)) ||
+>> +						((*val & USBPMISCR_PHY_DEV_READY(0)) ==
+>> +						 USBPMISCR_PHY_DEV_READY(0)),
+>> +						10, 1000);
+>> +
+>> +	return regmap_read_poll_timeout(p->sysreg, MA35_SYS_USBPMISCR, *val,
+>> +					(*val & USBPMISCR_PHY_HOST_READY(n)) ==
+>> +					USBPMISCR_PHY_HOST_READY(n),
+>> +					10, 1000);
+>> +}
+>> +
+>> +static int ma35_usb_phy_init(struct phy *phy)
+>> +{
+>> +	struct ma35_phy_port *port = phy_get_drvdata(phy);
+>> +	struct ma35_usb_phy *p = container_of(port - port->idx,
+>> +					      struct ma35_usb_phy, port[0]);
+>> +	unsigned int n = port->idx;
+>>   	unsigned int val;
+>>   	int ret;
+>>   
+>> -	ret = clk_prepare_enable(p_phy->clk);
+>> -	if (ret < 0) {
+>> -		dev_err(p_phy->dev, "Failed to enable PHY clock: %d\n", ret);
+>> -		return ret;
+>> -	}
+>> +	ret = clk_prepare_enable(p->clk);
+>> +	if (ret)
+>> +		return dev_err_probe(p->dev, ret, "failed to enable clock\n");
+> Please do not use dev_err_probe() outside of probe(). It is meant to be used in
+> probe() where the driver probe can fail with probe deferrals.
+I'll use plain dev_err() with the error code and return ret in init().
+>>   
+>> -	regmap_read(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, &val);
+>> -	if (val & PHY0SUSPEND) {
+>> -		/*
+>> -		 * USB PHY0 is in operation mode already
+>> -		 * make sure USB PHY 60 MHz UTMI Interface Clock ready
+>> -		 */
+>> -		ret = regmap_read_poll_timeout(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, val,
+>> -						val & PHY0DEVCKSTB, 10, 1000);
+>> -		if (ret == 0)
+>> -			return 0;
+>> -	}
+>> +	regmap_read(p->sysreg, MA35_SYS_USBPMISCR, &val);
+>>   
+>> -	/*
+>> -	 * reset USB PHY0.
+>> -	 * wait until USB PHY0 60 MHz UTMI Interface Clock ready
+>> -	 */
+>> -	regmap_update_bits(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, 0x7, (PHY0POR | PHY0SUSPEND));
+>> +	if ((val & USBPMISCR_PHY_SUSPEND(n)) &&
+>> +	    !ma35_usb_phy_wait_ready(p, n, &val))
+>> +		goto out;
+>> +
+>> +	regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
+>> +			   USBPMISCR_PHY_CTL_MASK(n),
+>> +			   USBPMISCR_PHY_POR(n) | USBPMISCR_PHY_SUSPEND(n));
+>>   	udelay(20);
+>>   
+>> -	/* make USB PHY0 enter operation mode */
+>> -	regmap_update_bits(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, 0x7, PHY0SUSPEND);
+>> +	regmap_update_bits(p->sysreg, MA35_SYS_USBPMISCR,
+>> +			   USBPMISCR_PHY_CTL_MASK(n),
+>> +			   USBPMISCR_PHY_SUSPEND(n));
+>>   
+>> -	/* make sure USB PHY 60 MHz UTMI Interface Clock ready */
+>> -	ret = regmap_read_poll_timeout(p_phy->sysreg, MA35_SYS_REG_USBPMISCR, val,
+>> -					val & PHY0DEVCKSTB, 10, 1000);
+>> -	if (ret == -ETIMEDOUT) {
+>> -		dev_err(p_phy->dev, "Check PHY clock, Timeout: %d\n", ret);
+>> -		clk_disable_unprepare(p_phy->clk);
+>> -		return ret;
+>> -	}
+>> +	ret = ma35_usb_phy_wait_ready(p, n, &val);
+>> +	if (ret)
+>> +		dev_err(p->dev, "USB PHY%u clock not stable (USBPMISCR=0x%08x)\n",
+>> +			n, val);
+>> +out:
+>> +	clk_disable_unprepare(p->clk);
+>> +	return ret;
+>> +}
+>>   
+>> -	return 0;
+>> +static int ma35_usb_phy_power_on(struct phy *phy)
+>> +{
+>> +	struct ma35_phy_port *port = phy_get_drvdata(phy);
+>> +	struct ma35_usb_phy *p = container_of(port - port->idx,
+>> +					      struct ma35_usb_phy, port[0]);
+>> +
+>> +	return clk_prepare_enable(p->clk);
+>>   }
+>>   
+>>   static int ma35_usb_phy_power_off(struct phy *phy)
+>>   {
+>> -	struct ma35_usb_phy *p_phy = phy_get_drvdata(phy);
+>> +	struct ma35_phy_port *port = phy_get_drvdata(phy);
+>> +	struct ma35_usb_phy *p = container_of(port - port->idx,
+>> +					      struct ma35_usb_phy, port[0]);
+>>   
+>> -	clk_disable_unprepare(p_phy->clk);
+>> +	clk_disable_unprepare(p->clk);
+>>   	return 0;
+>>   }
+>>   
+>>   static const struct phy_ops ma35_usb_phy_ops = {
+>> -	.power_on = ma35_usb_phy_power_on,
+>> -	.power_off = ma35_usb_phy_power_off,
+>> -	.owner = THIS_MODULE,
+>> +	.init		= ma35_usb_phy_init,
+>> +	.power_on	= ma35_usb_phy_power_on,
+>> +	.power_off	= ma35_usb_phy_power_off,
+>> +	.owner		= THIS_MODULE,
+> Just keep a single space before =
+I'll use a single space before = .
+>>   };
+>>   
+> [...]
+>
+>> +static void ma35_usb_phy_remove(struct platform_device *pdev)
+>> +{
+>> +	struct ma35_usb_phy *p = platform_get_drvdata(pdev);
+>> +
+>> +	ma35_role_switch_exit(p);
+>> +}
+>> +
+>>   static const struct of_device_id ma35_usb_phy_of_match[] = {
+>> -	{ .compatible = "nuvoton,ma35d1-usb2-phy", },
+>> -	{ },
+>> +	{ .compatible = "nuvoton,ma35d1-usb2-phy" },
+>> +	{ /* sentinel */ }
+> Not necessary.
+I'll drop it.
+>>   };
+>>   MODULE_DEVICE_TABLE(of, ma35_usb_phy_of_match);
+>>   
+>>   static struct platform_driver ma35_usb_phy_driver = {
+>>   	.probe		= ma35_usb_phy_probe,
+>> -	.driver	= {
+>> -		.name	= "ma35d1-usb2-phy",
+>> -		.of_match_table = ma35_usb_phy_of_match,
+>> +	.remove		= ma35_usb_phy_remove,
+>> +	.driver		= {
+> I'd argue that you should just leave a single space before =.
+I'll use a single space before =
+Thanks.
+> - Mani
 
