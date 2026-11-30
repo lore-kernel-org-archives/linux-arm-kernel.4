@@ -2,97 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D70B606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54626606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Kvc+jVLa;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NVLziy8j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GFde5NKL;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vi+5UMI8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KInWaPgj74VGIlCu6ParKJ+Mt3mlrhJ4kX/aXhu5OKo=; b=Kvc+jVLafE6W//
-	Dy8DDm/iIVRehriHOFsw9iO71Sn0r1nLZ+RUBxwTXbg0EP3ZRYRH1aKtxmE3QAPxn0r1/y0S8oAsT
-	RStdFrr1TDGyoHK1KBy/toLkLRa40ZIOxN9x5h3CnubdMhLo9OPMdcmBlBC+iw1K0+spdusXQRJfE
-	awwI8SwZF9717WD0BOI+5Sss/u2KoNwadzbQA323t0zfgFTVc4ZZtE+ND0cZwE+ffV7czDOnKcQMq
-	erbybNQVaQ7+cou1KTV8e4VPCh4s2akO9MkWykF0+HFgTyPDNz0Al3SpyGFmo2KXCPb1qIqZCPkvi
-	3S4KB8ZsD0Robt+/GrmA==;
+	List-Owner; bh=VwPD3/h33EepB+T3FxcN/MyK71d48AN98A8wvQvLPv0=; b=GFde5NKLmW3GOd
+	c8fNxDDOXMUklnZBQ6yrow7Ig+TG3dSbHRMWVZUOIjr5VfF8SMTLjEaZD/QwflEO/mWI6X2ums8Tw
+	GNa2R75iwaoqbuK63SDE6tUbzaze96750Z4EWNnQwBR3sY4ZausKX0aTjbpZRtkVVzsxgDSr4iiDi
+	m60Pzim7L8c6+M58UU6F9SO+BPlNNonyb1CugZwvVv4XuGL06Nv9new1XsaZQBxITVpy7imlJ/d6t
+	mv2haP4c4QUqAGKFOwmk5LUeRq4g4W9JIXmLPh2ZKu9DXzzX2p+iX9mYvHztqKiHWaETvIm/ticBE
+	/l3KEPZVA3URpNJk/VEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY47r-00000005FLh-06JG;
-	Mon, 30 Nov 2026 16:21:11 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY47d-00000005FI1-3xWo
+	id 1xY3l6-000000057kE-2X3H;
+	Mon, 30 Nov 2026 15:57:40 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY3kS-000000056sc-3oeQ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 16:21:00 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-48e3b22e971so5536875f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 08:20:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796055656; x=1796660456; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KInWaPgj74VGIlCu6ParKJ+Mt3mlrhJ4kX/aXhu5OKo=;
-        b=NVLziy8jkEHVqnFoEoYlUwtCucC3rqYs4kO+u876nE3pzZsfuo50Nl0gTo8sfFz2Uf
-         kgeHxZkhCv8D+V2C/SsehxJuMIZ7JWoOzcXyMLmpF3JH74E+a/0N3xEwflbtNsO7fd7d
-         yS7oMqIG3yOAwK8ZRqjpK+FWaMDSw6sVHZ6vWojnDMgU/wk8/1jNqyIlM+R/Ech7Mq4q
-         wm24FWAkWG7LknpUBoIfA4bK3TeEVeBKug75lmtWqKcKHhBE6N146lRVsYebXRcmHdqc
-         VkwXIYS1WgkMBNSW0oCxi+0FCRHNtTblKClmZ4gW9NIZ76023vmJOENNT6t7XrMzcKkS
-         n4Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796055656; x=1796660456;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KInWaPgj74VGIlCu6ParKJ+Mt3mlrhJ4kX/aXhu5OKo=;
-        b=TNBOjwvcLYlkRj15yt66giRBaE9iRqe0GIROgGnf/71WiCLSbey2S7SI/vYm5KHytT
-         Lw+Pil87+mjQ0CM18Eagk+ERxJHTzNqtkJj4TDPuGIA/OlZOWHwpvki0NcQ1Vty5a4pE
-         EuKRYBlj3c843C9Kdk/Olv0Bs7SrW72GmNq110tvpqnEpirAmYXQp82/HCHEkKGc3SGT
-         gTXsLY9ArF/1g6Skin+RPYJz7lv1TILnRdA+GjVibGI4CCLjlhq5uqNYR+AZrXEAxaCm
-         lnVMmtHoG2f1TeXb1K38PrTN+sm4PxvBNJT8T0SRFKhrNCU1QkwiXh9E6CjodNdh4Dfj
-         V3gg==
-X-Gm-Message-State: APuU4Z/MPBh0FK2ATRibunm0+iTPkSOZOF4pLZvhIcsUTYTbvk6djXad
-	uUA2fB7lJz3aPy9kHd+9dpeDy++SVSvJ6snfA1h7LbeU73RhtiGgjDpbyohiFsDVwSY=
-X-Gm-Gg: AZFdTZeWlMkA4TWpHx9KN9zv3/VWEUpjXqeCT/0VdgQzJyEmKffQyFbqnNWOk4cMY7j
-	kzWc7KHviM+tkYKbMhQZo3M5FK5GvABpu+jH41saKn9z/poOgof9L4BpgDpCPfQocaLjTkSab+O
-	s9eSrPryWUW+B4HV0K94xlgrbkPRrazbWhi67YZYkHiMrYi/u4PPCaHDBc/9GM2lmC19cgPj30t
-	MTbXChcW6cJIsjg+G1bN7zZhmemfB8TkjTsXDl+NRcsDoVhS/AkvrAEzZXWiz71jc4+AedQGLci
-	fHHezn31odPq5aqG71g7ePelRy3sO6i6cgcv/vaF51/GO1WcEnXgZ53sdZg4MlRpCB9+I62Umwr
-	i1oMVxmHkXc9boT7RTbblMhb9QnCXcVAD0pwlkPNRe11mI9fLpwxycIXbX277ymFTTQXKxhfw1H
-	N7+CuUlUp8uIMvzBYVQojyrOkuAuPEed8nAnhyi5YftX12HyQJKxvnIOxTLrD9QnxeQ1f19PWCx
-	B0mnRCleC8ooFMgyCExVqHfD/qBpYQSgg5dY3AEdFGBhRZSdr4//d7GMI0sQJK9lIsl2eyxvGio
-	A82G56qKnCetl8/pUUNxyLTigJ9fWvI0
-X-Received: by 2002:a05:6000:25ca:b0:4ac:7595:6f67 with SMTP id ffacd0b85a97d-4ac7595721cmr62241219f8f.40.1796055655913;
-        Mon, 30 Nov 2026 08:20:55 -0800 (PST)
-Received: from pop-os.local ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm66295253f8f.48.2026.11.30.08.20.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:20:55 -0800 (PST)
-From: James Clark <james.clark@linaro.org>
-Date: Mon, 30 Nov 2026 16:18:24 +0000
-Subject: [PATCH v2 1/3] perf: arm_spe: Factor aux output and flags out of
- buffer fault handler
+	Mon, 30 Nov 2026 15:57:07 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9063C16F2;
+	Mon, 30 Nov 2026 07:56:57 -0800 (PST)
+Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id C60D63F86F;
+	Mon, 30 Nov 2026 07:56:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796054220; bh=kEwx0WYe9iW85numXgE6czVPaGcjtqDHZI2wW5p7pzg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=vi+5UMI83A1kXedszVIIG++uW7VPmKpi3nxhQcwcXG9afvDXCBinSlwhejxzQbmPr
+	 kX7Qk19R+pwv/X9AB2vI8bgPUDYomKl/0HeSPpRHbdJKx7rdir8CFv0N4QtvO/V+O5
+	 MQOth+P4A7ZAG1z0bcROxBK3uVybQesmAlstmt48=
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	lpieralisi@kernel.org,
+	ruanjinjie@huawei.com,
+	liaochang1@huawei.com,
+	ashok.raj@oss.qualcomm.com,
+	maz@kernel.org,
+	kas@kernel.org
+Subject: [PATCH v3 39/44] irqchip/gic-v3: Implement FEAT_GICv3_NMI support
+Date: Mon, 30 Nov 2026 15:55:01 +0000
+Message-Id: <20261130155506.118408-40-vladimir.murzin@arm.com>
+X-Mailer: git-send-email 2.24.0
+In-Reply-To: <20261130155506.118408-1-vladimir.murzin@arm.com>
+References: <20261130155506.118408-1-vladimir.murzin@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-james-spe-software-discard-v2-1-0d30ead79c6d@linaro.org>
-References: <20261130-james-spe-software-discard-v2-0-0d30ead79c6d@linaro.org>
-In-Reply-To: <20261130-james-spe-software-discard-v2-0-0d30ead79c6d@linaro.org>
-To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Leo Yan <leo.yan@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, 
- Al Grant <Al.Grant@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, James Clark <james.clark@linaro.org>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_082058_012661_AE9985C7 
-X-CRM114-Status: GOOD (  21.18  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_075701_041332_479180DD 
+X-CRM114-Status: GOOD (  21.71  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,127 +82,316 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Software discard mode will still want to handle buffer faults, but
-doesn't have a real aux buffer to set flags or call
-perf_aux_output_end() on. Factor the aux buffer parts out of
-arm_spe_pmu_buf_get_fault_act() so it only decodes the fault, which
-better matches the name and can be used by the new mode later.
+From: Lorenzo Pieralisi <lpieralisi@kernel.org>
 
-This makes the arm_spe_pmu_stop() handling a bit simpler because it
-doesn't need to conditionally call arm_spe_perf_aux_output_end() anymore
-to handle the case when the fault handler didn't do it.
+The FEAT_GICv3_NMI GIC feature coupled with the CPU FEAT_NMI enables
+handling NMI interrupts in HW on aarch64, by adding a superpriority
+interrupt to the existing GIC priority scheme.
 
-No functional changes intended.
+Implement GIC driver support for the FEAT_GICv3_NMI feature.
 
-Signed-off-by: James Clark <james.clark@linaro.org>
+Check, through the ARM64 capabilitity infrastructure, if support
+for FEAT_NMI was detected on the core and the system has not overridden
+the detection and forced pseudo-NMIs enablement.
+
+If FEAT_NMI is detected, it was not overridden (check embedded in the
+system_uses_nmi() call) and the GIC supports the FEAT_GICv3_NMI
+feature, initialize NMIs related HW GIC registers and route irq to NMI
+handling logic.
+
+Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
+Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
 ---
- drivers/perf/arm_spe_pmu.c | 36 +++++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+ drivers/irqchip/irq-gic-v3.c       | 128 +++++++++++++++++++++++++++--
+ include/linux/irqchip/arm-gic-v3.h |   4 +
+ 2 files changed, 125 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
-index 707778c67dab..159cd02bc69f 100644
---- a/drivers/perf/arm_spe_pmu.c
-+++ b/drivers/perf/arm_spe_pmu.c
-@@ -677,11 +677,12 @@ static void arm_spe_pmu_disable_and_drain_local(void)
+diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+index d9049c0679ff..f42639c67151 100644
+--- a/drivers/irqchip/irq-gic-v3.c
++++ b/drivers/irqchip/irq-gic-v3.c
+@@ -64,6 +64,7 @@ struct gic_chip_data {
+ 	u32			nr_redist_regions;
+ 	u64			flags;
+ 	bool			has_rss;
++	bool			has_nmi;
+ 	unsigned int		ppi_nr;
+ 	struct partition_affinity *parts;
+ 	unsigned int		nr_parts;
+@@ -86,9 +87,13 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
+ #define GIC_ID_NR	(1U << GICD_TYPER_ID_BITS(gic_data.rdists.gicd_typer))
+ #define GIC_LINE_NR	min(GICD_TYPER_SPIS(gic_data.rdists.gicd_typer), 1020U)
+ #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
++#define GIC_HAS_NMI	!!(gic_data.rdists.gicd_typer & GICD_TYPER_NMI)
  
- /* IRQ handling */
- static enum arm_spe_pmu_buf_fault_action
--arm_spe_pmu_buf_get_fault_act(struct perf_output_handle *handle)
-+arm_spe_pmu_buf_get_fault_act(u64 *aux_flags)
- {
- 	const char *err_str;
- 	u64 pmbsr;
--	enum arm_spe_pmu_buf_fault_action ret;
+ static bool pseudo_nmi_support_forbidden;
+ 
++static DEFINE_RAW_SPINLOCK(gic_nmi_lock);
 +
-+	*aux_flags = 0;
++
+ /*
+  * There are 16 SGIs, though we only actually use 8 in Linux. The other 8 SGIs
+  * are potentially stolen by the secure side. Some code, especially code dealing
+@@ -254,6 +259,37 @@ enum gic_intid_range {
+ 	__INVALID_RANGE__
+ };
  
- 	/*
- 	 * Ensure new profiling data is visible to the CPU and any external
-@@ -703,12 +704,11 @@ arm_spe_pmu_buf_get_fault_act(struct perf_output_handle *handle)
- 	 * flag to indicate that the last record is corrupted.
- 	 */
- 	if (FIELD_GET(PMBSR_EL1_DL, pmbsr))
--		perf_aux_output_flag(handle, PERF_AUX_FLAG_TRUNCATED |
--					     PERF_AUX_FLAG_PARTIAL);
-+		*aux_flags |= PERF_AUX_FLAG_TRUNCATED | PERF_AUX_FLAG_PARTIAL;
- 
- 	/* Report collisions to userspace so that it can up the period */
- 	if (FIELD_GET(PMBSR_EL1_COLL, pmbsr))
--		perf_aux_output_flag(handle, PERF_AUX_FLAG_COLLISION);
-+		*aux_flags |= PERF_AUX_FLAG_COLLISION;
- 
- 	/* We only expect buffer management events */
- 	switch (FIELD_GET(PMBSR_EL1_EC, pmbsr)) {
-@@ -727,8 +727,7 @@ arm_spe_pmu_buf_get_fault_act(struct perf_output_handle *handle)
- 	/* Buffer management event */
- 	switch (FIELD_GET(PMBSR_EL1_BUF_BSC_MASK, pmbsr)) {
- 	case PMBSR_EL1_BUF_BSC_FULL:
--		ret = SPE_PMU_BUF_FAULT_ACT_OK;
--		goto out_stop;
-+		return SPE_PMU_BUF_FAULT_ACT_OK;
- 	default:
- 		err_str = "Unknown buffer status code";
- 	}
-@@ -738,11 +737,7 @@ arm_spe_pmu_buf_get_fault_act(struct perf_output_handle *handle)
- 			   err_str, smp_processor_id(), pmbsr,
- 			   read_sysreg_s(SYS_PMBPTR_EL1),
- 			   read_sysreg_s(SYS_PMBLIMITR_EL1));
--	ret = SPE_PMU_BUF_FAULT_ACT_FATAL;
--
--out_stop:
--	arm_spe_perf_aux_output_end(handle);
--	return ret;
-+	return SPE_PMU_BUF_FAULT_ACT_FATAL;
++#ifdef CONFIG_ARM64
++#include <asm/cpufeature.h>
++
++static inline bool gic_supports_v3_3_nmi(void)
++{
++	return gic_data.has_nmi && system_uses_nmi();
++}
++
++static inline u64 gic_read_nmiar(void)
++{
++	u64 irqstat;
++
++	irqstat = read_sysreg_s(SYS_ICC_NMIAR1_EL1);
++
++	dsb(sy);
++
++	return irqstat;
++}
++
++#else
++static inline bool gic_supports_v3_3_nmi(void)
++{
++	return false;
++}
++
++static inline u64 gic_read_nmiar(void)
++{
++	BUG();
++}
++#endif
++
+ static enum gic_intid_range __get_intid_range(irq_hw_number_t hwirq)
+ {
+ 	switch (hwirq) {
+@@ -440,6 +476,8 @@ static u32 convert_offset_index(struct irq_data *d, u32 offset, u32 *index)
+ 			return GICD_ICFGRnE;
+ 		case GICD_IROUTER:
+ 			return GICD_IROUTERnE;
++		case GICD_INMIR:
++			return GICD_INMIRnE;
+ 		default:
+ 			break;
+ 		}
+@@ -469,6 +507,42 @@ static int gic_peek_irq(struct irq_data *d, u32 offset)
+ 	return !!(readl_relaxed(base + offset + (index / 32) * 4) & mask);
  }
  
- static irqreturn_t arm_spe_pmu_irq_handler(int irq, void *dev)
-@@ -750,14 +745,18 @@ static irqreturn_t arm_spe_pmu_irq_handler(int irq, void *dev)
- 	struct perf_output_handle *handle = dev;
- 	struct perf_event *event = handle->event;
- 	enum arm_spe_pmu_buf_fault_action act;
-+	u64 aux_flags;
- 
- 	if (!perf_get_aux(handle))
- 		return IRQ_NONE;
- 
--	act = arm_spe_pmu_buf_get_fault_act(handle);
-+	act = arm_spe_pmu_buf_get_fault_act(&aux_flags);
- 	if (act == SPE_PMU_BUF_FAULT_ACT_SPURIOUS)
- 		return IRQ_NONE;
- 
-+	perf_aux_output_flag(handle, aux_flags);
-+	arm_spe_perf_aux_output_end(handle);
++static void gic_irq_configure_nmi(struct irq_data *d, bool enable)
++{
++	void __iomem *base, *addr;
++	unsigned long val;
++	u32 offset, index;
 +
- 	/*
- 	 * Ensure perf callbacks have completed, which may disable the
- 	 * profiling buffer in response to a TRUNCATION flag.
-@@ -929,6 +928,7 @@ static void arm_spe_pmu_stop(struct perf_event *event, int flags)
- 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
- 	struct hw_perf_event *hwc = &event->hw;
- 	struct perf_output_handle *handle = this_cpu_ptr(spe_pmu->handle);
-+	u64 aux_flags;
- 
- 	/* If we're already stopped, then nothing to do */
- 	if (hwc->state & PERF_HES_STOPPED)
-@@ -946,10 +946,12 @@ static void arm_spe_pmu_stop(struct perf_event *event, int flags)
- 		if (perf_get_aux(handle)) {
- 			enum arm_spe_pmu_buf_fault_action act;
- 
--			act = arm_spe_pmu_buf_get_fault_act(handle);
--			if (act == SPE_PMU_BUF_FAULT_ACT_SPURIOUS)
--				arm_spe_perf_aux_output_end(handle);
--			else
-+			act = arm_spe_pmu_buf_get_fault_act(&aux_flags);
-+			perf_aux_output_flag(handle, aux_flags);
-+			arm_spe_perf_aux_output_end(handle);
++	offset = convert_offset_index(d, GICD_INMIR, &index);
 +
-+			/* Assume PMBSR only needs clearing for real faults */
-+			if (act != SPE_PMU_BUF_FAULT_ACT_SPURIOUS)
- 				write_sysreg_s(0, SYS_PMBSR_EL1);
- 		}
++	if (gic_irq_in_rdist(d))
++		base = gic_data_rdist_sgi_base();
++	else
++		base = gic_dist_base_alias(d);
++
++	addr = base + offset + (index / 32) * 4;
++
++	raw_spin_lock(&gic_nmi_lock);
++
++	val = readl_relaxed(addr);
++
++	__assign_bit(index % 32, &val, enable);
++
++	writel_relaxed(val, addr);
++
++	raw_spin_unlock(&gic_nmi_lock);
++}
++
++static void gic_irq_enable_nmi(struct irq_data *d)
++{
++	gic_irq_configure_nmi(d, true);
++}
++
++static void gic_irq_disable_nmi(struct irq_data *d)
++{
++	gic_irq_configure_nmi(d, false);
++}
++
+ static void gic_poke_irq(struct irq_data *d, u32 offset)
+ {
+ 	void __iomem *base;
+@@ -600,7 +674,7 @@ static int gic_irq_nmi_setup(struct irq_data *d)
+ {
+ 	struct irq_desc *desc = irq_to_desc(d->irq);
  
-
+-	if (!gic_supports_pseudo_nmi())
++	if (!gic_supports_pseudo_nmi() && !gic_supports_v3_3_nmi())
+ 		return -EINVAL;
+ 
+ 	if (gic_peek_irq(d, GICD_ISENABLER)) {
+@@ -619,7 +693,10 @@ static int gic_irq_nmi_setup(struct irq_data *d)
+ 	if (!gic_irq_in_rdist(d))
+ 		desc->handle_irq = handle_fasteoi_nmi;
+ 
+-	gic_irq_set_prio(d, dist_prio_nmi);
++	if (gic_supports_v3_3_nmi())
++		gic_irq_enable_nmi(d);
++	else
++		gic_irq_set_prio(d, dist_prio_nmi);
+ 
+ 	return 0;
+ }
+@@ -628,7 +705,7 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
+ {
+ 	struct irq_desc *desc = irq_to_desc(d->irq);
+ 
+-	if (WARN_ON(!gic_supports_pseudo_nmi()))
++	if (WARN_ON(!gic_supports_pseudo_nmi() && !gic_supports_v3_3_nmi()))
+ 		return;
+ 
+ 	if (gic_peek_irq(d, GICD_ISENABLER)) {
+@@ -647,7 +724,10 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
+ 	if (!gic_irq_in_rdist(d))
+ 		desc->handle_irq = handle_fasteoi_irq;
+ 
+-	gic_irq_set_prio(d, dist_prio_irq);
++	if (gic_supports_v3_3_nmi())
++		gic_irq_disable_nmi(d);
++	else
++		gic_irq_set_prio(d, dist_prio_irq);
+ }
+ 
+ static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
+@@ -838,7 +918,8 @@ static void __gic_handle_nmi(u32 irqnr, struct pt_regs *regs)
+ 	gic_complete_ack(irqnr);
+ 
+ 	if (generic_handle_domain_nmi(gic_data.domain, irqnr)) {
+-		WARN_ONCE(true, "Unexpected pseudo-NMI (irqnr %u)\n", irqnr);
++		WARN_ONCE(true, "Unexpected %sNMI (irqnr %u)\n",
++			  gic_supports_pseudo_nmi() ? "pseudo-" : "", irqnr);
+ 		gic_deactivate_unhandled(irqnr);
+ 	}
+ }
+@@ -913,7 +994,11 @@ static void __gic_handle_irq_from_irqsoff(struct pt_regs *regs)
+ 
+ static void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
+ {
+-	if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
++	if (gic_supports_v3_3_nmi() && in_nmi()) {
++		u32 irqnr = gic_read_nmiar();
++
++		__gic_handle_nmi(irqnr, regs);
++	} else if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
+ 		__gic_handle_irq_from_irqsoff(regs);
+ 	else
+ 		__gic_handle_irq_from_irqson(regs);
+@@ -955,6 +1040,14 @@ static void __init gic_dist_init(void)
+ 		writel_relaxed(REPEAT_BYTE_U32(dist_prio_irq),
+ 			       base + GICD_IPRIORITYRnE + i);
+ 
++	if (gic_data.has_nmi) {
++		for (i = 0; i < GIC_LINE_NR; i += 32)
++			writel_relaxed(0, base +  GICD_INMIR + i / 8);
++
++		for (i = 0; i < GIC_ESPI_NR; i += 32)
++			writel_relaxed(0, base +  GICD_INMIRnE + i / 8);
++	}
++
+ 	/* Now do the common stuff */
+ 	gic_dist_config(base, GIC_LINE_NR, dist_prio_irq);
+ 
+@@ -1292,6 +1385,11 @@ static void gic_cpu_init(void)
+ 	for (i = 0; i < gic_data.ppi_nr + SGI_NR; i += 32)
+ 		writel_relaxed(~0, rbase + GICR_IGROUPR0 + i / 8);
+ 
++	if (gic_data.has_nmi) {
++		for (i = 0; i < gic_data.ppi_nr + SGI_NR; i += 32)
++			writel_relaxed(0, rbase + GICR_INMIR0 + i / 8);
++	}
++
+ 	gic_cpu_config(rbase, gic_data.ppi_nr + SGI_NR, dist_prio_irq);
+ 	gic_redist_wait_for_rwp();
+ 
+@@ -1967,6 +2065,19 @@ static void gic_enable_pseudo_nmi(void)
+ 		gic_has_relaxed_pmr_sync() ? "relaxed" : "forced");
+ 
+ 	static_branch_enable(&supports_pseudo_nmi);
++}
++
++static void gic_enable_nmi_support(void)
++{
++	if ((!gic_prio_masking_enabled() || pseudo_nmi_support_forbidden) && !gic_supports_v3_3_nmi())
++		return;
++
++	/*
++	 * Initialize pseudo-NMIs only if GIC driver cannot take advantage
++	 * of core (FEAT_NMI) and GIC (FEAT_GICv3_NMI) in HW
++	 */
++	if (!gic_supports_v3_3_nmi())
++		gic_enable_pseudo_nmi();
+ 
+ 	if (static_branch_likely(&supports_deactivate_key))
+ 		gic_eoimode1_chip.flags |= IRQCHIP_SUPPORTS_NMI;
+@@ -2035,6 +2146,9 @@ static int __init gic_init_bases(phys_addr_t dist_phys_base,
+ 	irq_domain_update_bus_token(gic_data.domain, DOMAIN_BUS_WIRED);
+ 
+ 	gic_data.has_rss = !!(typer & GICD_TYPER_RSS);
++	gic_data.has_nmi = GIC_HAS_NMI;
++
++	pr_info("Non-maskable interrupt property %s supported\n", gic_data.has_nmi ? "is" : "not");
+ 
+ 	if (typer & GICD_TYPER_MBIS) {
+ 		err = mbi_init(handle, gic_data.domain);
+@@ -2050,7 +2164,7 @@ static int __init gic_init_bases(phys_addr_t dist_phys_base,
+ 	gic_prio_init();
+ 	gic_dist_init();
+ 	gic_cpu_init();
+-	gic_enable_pseudo_nmi();
++	gic_enable_nmi_support();
+ 	gic_smp_init();
+ 	gic_cpu_pm_init();
+ 
+diff --git a/include/linux/irqchip/arm-gic-v3.h b/include/linux/irqchip/arm-gic-v3.h
+index ea5fd2374ebe..ebccd76cadda 100644
+--- a/include/linux/irqchip/arm-gic-v3.h
++++ b/include/linux/irqchip/arm-gic-v3.h
+@@ -30,6 +30,7 @@
+ #define GICD_ICFGR			0x0C00
+ #define GICD_IGRPMODR			0x0D00
+ #define GICD_NSACR			0x0E00
++#define GICD_INMIR			0x0F80
+ #define GICD_IGROUPRnE			0x1000
+ #define GICD_ISENABLERnE		0x1200
+ #define GICD_ICENABLERnE		0x1400
+@@ -39,6 +40,7 @@
+ #define GICD_ICACTIVERnE		0x1C00
+ #define GICD_IPRIORITYRnE		0x2000
+ #define GICD_ICFGRnE			0x3000
++#define GICD_INMIRnE			0x3B00
+ #define GICD_IROUTER			0x6000
+ #define GICD_IROUTERnE			0x8000
+ #define GICD_IDREGS			0xFFD0
+@@ -83,6 +85,7 @@
+ #define GICD_TYPER_LPIS			(1U << 17)
+ #define GICD_TYPER_MBIS			(1U << 16)
+ #define GICD_TYPER_ESPI			(1U << 8)
++#define GICD_TYPER_NMI			(1U << 9)
+ 
+ #define GICD_TYPER_ID_BITS(typer)	((((typer) >> 19) & 0x1f) + 1)
+ #define GICD_TYPER_NUM_LPIS(typer)	((((typer) >> 11) & 0x1f) + 1)
+@@ -238,6 +241,7 @@
+ #define GICR_ICFGR0			GICD_ICFGR
+ #define GICR_IGRPMODR0			GICD_IGRPMODR
+ #define GICR_NSACR			GICD_NSACR
++#define GICR_INMIR0			GICD_INMIR
+ 
+ #define GICR_TYPER_PLPIS		(1U << 0)
+ #define GICR_TYPER_VLPIS		(1U << 1)
 -- 
-2.43.0
+2.34.1
 
 
