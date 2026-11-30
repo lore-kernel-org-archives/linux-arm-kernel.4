@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E90606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A70606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 13:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r9mTJ9Cm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5GQhHOD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i1LNOM7y;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvdFeyWx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g4htx1GLmLkIFjIKi/grtAUDR5yWaeqauD/EOTv5t1s=; b=r9mTJ9CmXakFFD
-	vKxU3fNLOtERKRYqfYex+TJRx0b3rqqZvmoZKankiGxOyUtLKvssEYqG1KIsn30ayDC5wabA1dFbx
-	hh6K1Eqj3oR5BYIizxOs8+hfD8LFeRhYlxDIwEfWecHsD/bzsqBqCYQdLbpC31mfzo1ysnl6tOzcu
-	Mo8cisyyfdnsfKbvYunUH+8TOZZ0ir5FQQNcUjEXL+KpUNnZH9du2xKtumRjFdoSyP2FX42T9GxDz
-	cSTiAlCAWtj0RXWWbqVG2Soj4pJNT121saobEXSUx4lCIwFfAmm7lB4lWwqkkDQqA1FZ/4IokfilS
-	mFybwAZlLRmubP7WJW3w==;
+	List-Owner; bh=vddqn4NgCgWlTqRlDR164hX7Z39HZLvYUWNHyI6O1JY=; b=i1LNOM7yxnALjn
+	xjOze1OzIYw6KnoG8jXFHhrz9G3JV5PHvihY98TjUNzfQMkacfCx0waIwU0I9vEYoS91s1kqlVnj/
+	TgLPQmHY0A64YeUQdMYFHZQSTTnqwcquls4CrF/tCzAtvCbDF9aZD41OqV+lim7jtlQE0mvkQnKSM
+	G2CECd4N8jJIl8HwdUKBzHfZcj72V7Xa6VlcN77AymbntlEEml3eZKPNjmW+XaJivk7LIH2AyrcKu
+	+MFzizOWa8qnQdDkhPIquMx12NwKbaMbSJRus+yYAstHeJFNFLVZ4nVeFwNM56JN4NROtLvjou0H7
+	OAYxNfGtNcd/0Zho46rQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1Bw-00000004dwt-1Fnu;
-	Mon, 30 Nov 2026 13:13:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY1C6-00000004e1X-2WoK;
+	Mon, 30 Nov 2026 13:13:22 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1Bq-00000004dvu-2dBJ
+	id 1xY1Bw-00000004dwm-2mVm
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 13:13:07 +0000
+	Mon, 30 Nov 2026 13:13:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E7B6861E6F;
+	by tor.source.kernel.org (Postfix) with ESMTP id E308561FF8;
+	Mon, 30 Nov 2026 13:13:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15AE01F000C1;
 	Mon, 30 Nov 2026 13:13:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07671F000C1;
-	Mon, 30 Nov 2026 13:12:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044385;
-	bh=g4htx1GLmLkIFjIKi/grtAUDR5yWaeqauD/EOTv5t1s=;
+	s=k20260515; t=1796044391;
+	bh=vddqn4NgCgWlTqRlDR164hX7Z39HZLvYUWNHyI6O1JY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m5GQhHODOVl93XyoUGKG1daC10aTdfL67uyQlTgiUVeIOcHHZBBvG0v0PGNXkSEoj
-	 A+dNBZ4zLZTpvch+yGC7dU92R0RqCU61WDVrEU9Nue3gDYGOSE2DDKzxbbbIJJblhQ
-	 lO7tndgCsTPOYQnUhtCFZDe4dFNX6MwCWdbRcfs/HQ9EoLDBOHADUKCwsMjtdsqMk0
-	 jxzLzMCdw036O5SMouiMjAmGwOyByibXFfSrMh7ti9xMcoBpG1gdWg9f/iG3l3DdNA
-	 WCjZjd3xm/wbH+EZHY26FhkSiIOTK5x+uIhnlNC45uT0MfuaGos+CFAfdX5TPqaKes
-	 RAgl2BRumFasA==
+	b=jvdFeyWxNxTRL15kQRHCS5uFeGaC6rVupBBOgIJv8bYWL/8ogdUsyzqJuiRkBskuO
+	 bT6hJFfhtK1DujFuEOOdHVAoofturIKEz7uP+ZVzldjsjP0yGgqGTIQrxSRH34zwR8
+	 CK9nlw85H7MYHoUOf4CsEG0F9EYd06zBuha3phDMAT0Uy45E2Y7apm1WRDR5aJqgI6
+	 lT/Enm3P3nFwKX0lcvJE7hGpsPGI3niVYNv/RlCg23mU2SoFXAugkVvr5TkZriAeRJ
+	 3bHM5gnyUaHe72n47SKs+m5D2IBIFSh07nylEjH/t17Q5d+2UpTEGkeP0Pv9He9VP7
+	 4o4XyVskHIJBg==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -71,10 +71,11 @@ Cc: devicetree@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org,
 	arm-scmi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v7 01/14] clk: renesas: r8a78000: Merge debug prints in r8a78000_clk_get()
-Date: Mon, 30 Nov 2026 14:12:32 +0100
-Message-ID: <375192b6f64eb102ccf2a3d57e9a3de314d57fae.1796043912.git.geert+renesas@glider.be>
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: [PATCH v7 02/14] clk: renesas: r8a78000: Replace sentinel by explicit ID map size
+Date: Mon, 30 Nov 2026 14:12:33 +0100
+Message-ID: <1949584a3244023110420b107aca495387b99e8f.1796043912.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
 References: <cover.1796043912.git.geert+renesas@glider.be>
@@ -101,62 +102,147 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-The two debug prints in r8a78000_clk_get() are very similar.
-Merge them into a single debug print.
+The use of a sentinel in the clock ID mapping array will become
+cumbersome when the need arises to find out the actual number of
+elements in the array.  Rework the mapping data structure to fix this,
+also improving naming.  Add a CLK_ID_MAP() initialization macro for
+brevity.
 
-Note that the clock's name is still printed, but its ID no longer is, as
-that is purely internal.  The printing of real firmware IDs will be
-readded when their handling is added.
+While at it, drop the check for "!map" in clk_id_map_find(), as that
+pointer can never be NULL.
 
-While at it, unwrap the (wrongly-indented) continuation of the
-r8a78000_clk_get() function header, as it fits on a single line.
-
+Suggested-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
 Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Reviewed-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
 ---
 v7:
-  - Add Reviewed-by,
+  - No changes,
 
 v6:
   - Add Reviewed-by,
-  - Clarify that fw_id printing will be readded later,
 
 v5:
   - New.
 ---
- drivers/clk/renesas/r8a78000-cpg.c | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ drivers/clk/renesas/r8a78000-cpg.c | 45 +++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/clk/renesas/r8a78000-cpg.c b/drivers/clk/renesas/r8a78000-cpg.c
-index 6fee05a899f47bf4..0e11ae139fbffd80 100644
+index 0e11ae139fbffd80..03fcd128d4293cfc 100644
 --- a/drivers/clk/renesas/r8a78000-cpg.c
 +++ b/drivers/clk/renesas/r8a78000-cpg.c
-@@ -62,8 +62,7 @@ static const struct clk_map *clk_map_find(const struct clk_map *map, u32 id)
- 	return NULL;
- }
+@@ -16,11 +16,21 @@
  
--static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec,
--				      void *data)
-+static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec, void *data)
+ #include <dt-bindings/clock/renesas,r8a78000-cpg.h>
+ 
+-struct clk_map {
+-	int dt_id;		/* DT binding clock ID or -1 sentinel */
++struct clk_id_map_entry {
++	u32 dt_id;		/* DT binding clock ID */
+ 	u32 fw_id;		/* FIXED_CLK() ID */
+ };
+ 
++struct clk_id_map {
++	const struct clk_id_map_entry *entries;
++	unsigned int size;
++};
++
++#define CLK_ID_MAP(_entries) &(struct clk_id_map) {	\
++	.entries = _entries,				\
++	.size = ARRAY_SIZE(_entries),			\
++}
++
+ enum fixed_clk {
+ 	FIXED_CLK_66M,
+ 	FIXED_CLK_133M,
+@@ -40,23 +50,21 @@ static const unsigned long fixed_clk_rates[NUM_FIXED_CLKS] = {
+  * struct r8a78000_cpg_priv - Clock Pulse Generator Private Data
+  *
+  * @dev: CPG device
+- * @map: Mapping from DT clock IDs to fixed-rate clocks
++ * @map: Mapping from DT clock IDs to fixed-rate clock IDs
+  * @fixed_hws: Fixed rate clocks
+  */
+ struct r8a78000_cpg_priv {
+ 	struct device *dev;
+-	const struct clk_map *map;
++	const struct clk_id_map *map;
+ 	struct clk_hw *fixed_hws[NUM_FIXED_CLKS];
+ };
+ 
+-static const struct clk_map *clk_map_find(const struct clk_map *map, u32 id)
++static const struct clk_id_map_entry *clk_id_map_find(const struct clk_id_map *map,
++						u32 dt_id)
+ {
+-	if (!map)
+-		return NULL;
+-
+-	for (; map->dt_id >= 0; map++) {
+-		if (map->dt_id == id)
+-			return map;
++	for (unsigned int i = 0; i < map->size; i++) {
++		if (map->entries[i].dt_id == dt_id)
++			return &map->entries[i];
+ 	}
+ 
+ 	return NULL;
+@@ -65,8 +73,8 @@ static const struct clk_map *clk_map_find(const struct clk_map *map, u32 id)
+ static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec, void *data)
  {
  	struct r8a78000_cpg_priv *priv = data;
++	const struct clk_id_map_entry *entry;
  	struct device *dev = priv->dev;
-@@ -82,12 +81,10 @@ static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec,
+-	const struct clk_map *map;
+ 	struct clk_hw *hw;
+ 	u32 id;
+ 
+@@ -75,13 +83,13 @@ static struct clk_hw *r8a78000_clk_get(struct of_phandle_args *spec, void *data)
+ 
+ 	id = spec->args[0];
+ 
+-	map = clk_map_find(priv->map, id);
+-	if (!map) {
++	entry = clk_id_map_find(priv->map, id);
++	if (!entry) {
+ 		dev_err(dev, "Unknown clock %u\n", id);
  		return ERR_PTR(-ENOENT);
  	}
  
--	dev_dbg(dev, "Mapping DT clock %u to fixed clock %u\n", id, map->fw_id);
--
- 	hw = priv->fixed_hws[map->fw_id];
+-	hw = priv->fixed_hws[map->fw_id];
++	hw = priv->fixed_hws[entry->fw_id];
  
--	dev_dbg(dev, "clock %u is %s at %lu Hz\n", id, clk_hw_get_name(hw),
--		clk_hw_get_rate(hw));
-+	dev_dbg(dev, "Mapping DT clock %u to %s at %lu Hz\n", id,
-+		clk_hw_get_name(hw), clk_hw_get_rate(hw));
+ 	dev_dbg(dev, "Mapping DT clock %u to %s at %lu Hz\n", id,
+ 		clk_hw_get_name(hw), clk_hw_get_rate(hw));
+@@ -116,7 +124,7 @@ static int r8a78000_cpg_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct r8a78000_cpg_priv *priv;
+-	const struct clk_map *map;
++	const struct clk_id_map *map;
+ 	int ret;
  
- 	return hw;
+ 	map = of_device_get_match_data(dev);
+@@ -137,17 +145,16 @@ static int r8a78000_cpg_probe(struct platform_device *pdev)
+ 	return devm_of_clk_add_hw_provider(dev, r8a78000_clk_get, priv);
  }
+ 
+-static const struct clk_map r8a78000_cpg_default[] = {
++static const struct clk_id_map_entry r8a78000_cpg_default[] = {
+ 	{ R8A78000_CPG_SGASYNCD4_PERW_BUS,	FIXED_CLK(266M) },
+ 	{ R8A78000_CPG_SGASYNCD8_PERW_BUS,	FIXED_CLK(133M) },
+ 	{ R8A78000_CPG_SGASYNCD16_PERW_BUS,	FIXED_CLK(66M) },
+-	{ -1 }
+ };
+ 
+ static const struct of_device_id r8a78000_cpg_match[] = {
+ 	{
+ 		.compatible = "renesas,r8a78000-cpg",
+-		.data = &r8a78000_cpg_default,
++		.data = CLK_ID_MAP(r8a78000_cpg_default),
+ 	},
+ 	{ /* sentinel */ }
+ };
 -- 
 2.43.0
 
