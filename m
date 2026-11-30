@@ -2,108 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557B9606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 153B4606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 07:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D8eYuSyx;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UXphdW/L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EFfEbyTW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HVxDdq76;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dRBRs5Mt;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HV5evyzM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bbF1dcR/rbO7rSfp3RKkcqZf2zvVcI+63A34I7DYYsE=; b=D8eYuSyxByuEaV
-	qAwDXWok5Ivsi1Iq8en7HDzo97BAfCGSXVJqi80HVOozzQ1g/Yifw/MwKkurKKzNzHVZsjEXzYJFy
-	uqQM4eUwN+FDz0EVuCMEvnne/AOREgdOzXE/R/vH0ut0K/2K7BS5JE+DfyrcS8+ypinSV/YY9gTMp
-	xga1n6CCIQQhDxx1agVXDB09GTjTgZJh3YBsjFYHvP9esHQfmfy0pyhhM0hfgORINWr2Osg5NmyUi
-	3ClnMpiDYMacFYa5Nb/yzMhEqcoTEoBY1aWx7ELWPa5YAYwxb6M78T+PHEb0f/odOHTpUTC4DSYXU
-	KD+jegT2OKgNYT6chgCg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=sygLDfbn3XoeRqVArjqpRfIgExTY3+or7ZHgT1I5u+I=; b=HVxDdq76+pi8fuYYyfLdsFFxa0
+	WNYKXpdkIFVq1yJCmrIBSB6EKObWT3EozsKYmrDCxkASA05HR8za9KSaDxKYtmdISm5LxTTmSa35e
+	FXXQvTaFQ9i8++Il1hO1wpQaBRP12C8WAJE+2jk2/ZjgYDi1uQ2huricp8qYstgog8wbCzPmlQI1+
+	YQwxVP/j4FPm+8OxM//CjoY98UM6SC8bGfcPxyESstybvqRO4Wj+C7GEW/CRjOqarQhkPB+1WdXBE
+	zfXNchedJhFrHmBYkfcAmdhp20yDGjsYnufQ9qnSt8BV85oIUgjMenJbxjllmtTrXXvGN5p4Ralnv
+	waEf+SSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvZt-00000003Wwh-3fXW;
+	id 1xXvZs-00000003WwH-1vEh;
 	Mon, 30 Nov 2026 07:13:33 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXvYo-00000003WhJ-3Ogl
+	id 1xXvYf-00000003We2-1zUI
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 07:12:28 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GUfE008263
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:26 GMT
+	Mon, 30 Nov 2026 07:12:19 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GFaZ2039594
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:14 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	bbF1dcR/rbO7rSfp3RKkcqZf2zvVcI+63A34I7DYYsE=; b=UXphdW/LHgPgkYn5
-	7dzBzGunVkmqE9GQewbdzqnQdMVEVG3Z15vuk4ULoDhK2ej9CQ457i0ZRkjb5Lmu
-	GDXo480eG3/wRohsZVFQGaohf+CtME2jQ1bAPU2ZlcidpFQWX2pAYf53gMxn7kPw
-	Zwbum2HPZ5I1pYss1zmYnlt6gZYnDNju4GkcDPZ83mL0WywgaXaUdwA8zJf3Dyqt
-	7Gc1Ps4D69NXWJbcU29Yv8X6NQIviGbY5GA1KsDIwLr67Af3GOrnqT7mL1NahfBS
-	XIgplzfxGT7/vQopCtxaLf6i3OMY/uzixoFI5UQuxAyLwVO4ayXcVDb3ulIPt5qH
-	v+CyIA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r4jd06s-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=sygLDfbn3XoeRqVArjqpRf
+	IgExTY3+or7ZHgT1I5u+I=; b=dRBRs5MtpKczx11mfXvBZ1a/FdHGTQFBQ89F6v
+	PFWsE1eaSrFifQ4NCJx4qxj8msoV++JZL8Agi9zjKMdoWVwolyFijGs8RCehLzLX
+	Z96EyqOxZDPpF/BigRFVKme9/xwRnPHv/eB1jtgAkTatJYu3wV5cs7W6GuZX0ohq
+	+ImDRYYZu3EukVJ3mLjM5bIEqFw4oyE90463wu9HwEs3NXYBAgq2fOhuj+0N8rjx
+	jbMH1KrpehlFBVHLzATIp+bWG9JLVduOWqjR+qcuYncVluSZOoP6q7aBETpEzoaw
+	+nUb3rO/RTcNhGZJQtEwyw+GJztfHieaEq+5Db4bsV7uhdhw==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qurd9k-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:26 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8b647bbf8a9so8972391b3a.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 23:12:26 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:12:14 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb96533adfso6026753a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 23:12:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796022746; x=1796627546; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bbF1dcR/rbO7rSfp3RKkcqZf2zvVcI+63A34I7DYYsE=;
-        b=EFfEbyTWzd53XVuLO60ZQ5Fe4Lotn2JViEwSa2RL5foRRA33Plo65EftiF/dk1AIRX
-         Yd2C+e2VGesWwZsDUhAyqz50q+0Hrw0V0ziKuRvKoAwbVvG/biKEEQlc7WAUgGQ0aZ+P
-         fk+CSqy3fATYXIbGz0i5eupeh09SpgYn9dbm6YTLMhjW5t5Vbl05xLBSmv4/GVsWMovW
-         w7bSfRy0ic1+MXzVH+BfX/AAi42pnCBqQz+DyCWhZeXa/vdCCt8Wh7T4ugZqbNpeSsRi
-         Ygj4k30o7hwKdui8OYRj0A+EPI9oP1nYk37MSsI453Ds475RghHfcvm8yFJ73emyDp8a
-         //Gw==
+        d=oss.qualcomm.com; s=google; t=1796022733; x=1796627533; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=sygLDfbn3XoeRqVArjqpRfIgExTY3+or7ZHgT1I5u+I=;
+        b=HV5evyzMaZi26tSk96+BVj4n8pBA9gVbi0evBal43N3i8qSP2x5BYKuguHa2CXs0St
+         7SSK7HHXkmpiSxH857c8MMRzr5kzjF60QcleXkKaSibk1Yak2NSzf+BrndGHREe23iNI
+         HD/+z7OIPuh3So8etEP6pZ6inXzocBkA1jW1FcEXGgWw4dhOLjTwEZS3MIsX/f8CZA76
+         maT+YCXn/hL1uW2+GSjmyk9nH9R6vcfiVcOymAL+1/MC7M8ynsRztvWQjCLKedM2ySE+
+         apls80MTA5RVkzOdqaqHL/ZaRlR1sufoovpbhu3wtp//Vs/5qYceoWiyBU3AurbXWv/f
+         ZFyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796022746; x=1796627546;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bbF1dcR/rbO7rSfp3RKkcqZf2zvVcI+63A34I7DYYsE=;
-        b=MnMHlXHi8QZe1TiKSwYaEYgynD53WIM4SFRx3jnu20QsCgTVs9yA8wRzvD2bDrPoO8
-         vRNIhK9wJpJxP4drH2LE3xzcvkSbfq9RdzMBi9eUojCASYoBwquzQNbrj/ASz3e4z64w
-         76YDkNiavbZYP6ErO4b5vXNB6erN/J7HUR/UmoXWcbC226pPeNsKlonXWxwCnYxqk9Bi
-         HxNXpz/1vlx7ZBr2uXBF27juAJZPfuUR3h8KYwXiOUfwE+Ghgye4PihOplb62SsRgJ4x
-         NBWnzu08RfUdYwpS3FS/NKJAWm25Xg+Y3EIamvneuJEJwTDKvMhjBp5srf4sNtl5vzC6
-         aUbw==
-X-Forwarded-Encrypted: i=1; AL+hErFuF+tunu4WXHpxufExywu3B3zVHhWjZjTkKrCfzp94NRFi5vwmytQpWxXLlWjHjmDGNaVS6Qo5S0mVg/nhcc4Y@lists.infradead.org
-X-Gm-Message-State: APuU4Z95nbt2CgauiK+wX7W5pZ98AZrIri0qcocP6shRq5vdfc+5LTxE
-	fVfvyY6eSJGd6iy4z1eCTTDUa+H14qinublELzdZltqyaWwsmm9HYfpuurks1tLKQFs8IsRW90y
-	FZ9xWtfyE6uvwWJh4hs2wf0wT0Z4ZCB7d8/9wvxHaKgYPz424Zh2GAHj1EsJyKFJP7M03EJj4iO
-	Kxgw==
-X-Gm-Gg: AZFdTZfUpOIu8Y0Y3Rz+HTPV6hAPHCBaw+3TE9XNmY4DH9DauO5d/iKeuOW0QlO8GM/
-	6cypD4JiRXkTV++N7rGGxXKLOEgCi8wv1uVDogz6qxHhjDQQ+gRBcV1+ae8ilcY68ueMCP7LnZP
-	oOIRpIEx0d4+kMtxkNmdID4RSxsCyF+Az6H6Iu44kEMQ1h4svTG0uNPHQTkobR/eFSvzTR7Ve4g
-	zKGSMF/5ws699etBOY4zsIouT82EvCvrfHlTWom3F0E1s0Px10ykwzktczE42LOWeblad7xPEit
-	30HIBvgjIV/ZRz4naa8AWs+WVXNYCmt1+/0AJQOMtn1kQPGAO+qoRoW0QgQqYx7A7Q0p0/06wjp
-	Yg40fW9+jXPwsAdFlT5/zC5pRB6v9TFM2SpjThnIAMHtsrBZhC1DOenqXg256tAAYdq+BSp5hMe
-	ZhgB+iRxzg5mEuo9EnW/8CXZ05Gx4LzoimqBE=
-X-Received: by 2002:a05:6a00:2d06:b0:878:34d7:697c with SMTP id d2e1a72fcca58-8c87c8602cemr31415039b3a.42.1796022745599;
-        Sun, 29 Nov 2026 23:12:25 -0800 (PST)
-X-Received: by 2002:a05:6a00:2d06:b0:878:34d7:697c with SMTP id d2e1a72fcca58-8c87c8602cemr31415003b3a.42.1796022745069;
-        Sun, 29 Nov 2026 23:12:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796022733; x=1796627533;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sygLDfbn3XoeRqVArjqpRfIgExTY3+or7ZHgT1I5u+I=;
+        b=Pkpw/9n8jhrahhfijMiDFunewfOvFA7L6ermZKHtWJrCwtArn8VDdd+N3FBwELC7ZD
+         6ET0DZSWN2xCWMc8RlTVaB/AEPyOOsnKPmj4PzUlkHIodENFJkne2V5FmdMrHva2Hdka
+         bY35aypyfWjX6Dln3oj/5yLSa2JW4KmgfdQLV8bFGUvZ+ea4DSkSb/vvXShNq4NtXS9U
+         N/OJT2Fdt+8+Cn3HsUkb9BbYqzTSEWKF+sHLEeXtyD5xmWYyG0zVRFfHvNjhxmK8NZCa
+         uImWwFbQ8gQ2q8OX8zaLvK+oMCpb6gHf1jdUaSdVLmP0GyERb6043KN1TxBI2GJPtr2C
+         6LHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLl1xRT1w6jEO+Dmq6bSHMVxOCcn0MwGGLiEFolNkVWH1oOlI+ywRi4PD9WS2AVyFz2KiNyFWp2OzIzfIM9dia@lists.infradead.org
+X-Gm-Message-State: APuU4Z+JqEmCPJOvx1S21vM+qUGZ0OGkMfn/fPgY+AoMDTkMfB5I5OWL
+	HaS423YblaKgZuVsCKybAm/X+lkAs1eFL/oSxHIlKGq4mZZTK5rzqDx0bbKiKn91FbKFLImwHrE
+	GmD3rlu672NgffzL4TKb8IGz8rGlORyNBxQAXC6X0HqwowxTZ3jY5z4RAHbtSWs3/WgSdGRX3DQ
+	jW9w==
+X-Gm-Gg: AZFdTZf8OpJpl2eOdoCkUHYRla/ynrrpoM5hHNdxfMtiUJjIhiCm4HSP3lwdAf7jxVk
+	G5jTv5EyLoQGEvkDBfSjzRGG6Q2kYXN9RArcYSyxH/fDZsFA12ELce58H/eEGA9OOkKJwAHu/at
+	dJEFVDuvKb2JBcBDExH4V9OVrDzEqMaw7mAM8NfhRQv7/MX6KuUh94NYs2SuyCqOVqHKFt9G4mM
+	ADk2AH1JtlPLLW6FEwp4oFnqL+lTLnn/xIk3rb29W62zjGnXZg+V0AqR2gWTTVWe8t+hCeS5PCy
+	N+1b+GxOCZOUs67sVkYyFgcSZJT0aMF3hsguOYeu8M3a/7IYaSp/BR0wz3tu3XP3mjLQ7ixckeb
+	0wFFTaPKe/kDOsnv2lYdJXCtwKZmdTKtug21mnzBh7V83scBxbcqiaVe5q3FYno6sxk2/HpXOEh
+	WvkJYT3oUiciBd8gCovowB+7KRlWJg97GppGs=
+X-Received: by 2002:a05:6a20:258f:b0:400:ecc1:7454 with SMTP id adf61e73a8af0-4014da59faemr36040332637.59.1796022733205;
+        Sun, 29 Nov 2026 23:12:13 -0800 (PST)
+X-Received: by 2002:a05:6a20:258f:b0:400:ecc1:7454 with SMTP id adf61e73a8af0-4014da59faemr36040283637.59.1796022732529;
+        Sun, 29 Nov 2026 23:12:12 -0800 (PST)
 Received: from jiegan-gv.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.19
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm17842394b3a.36.2026.11.29.23.12.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 23:12:24 -0800 (PST)
+        Sun, 29 Nov 2026 23:12:11 -0800 (PST)
 From: Jie Gan <jie.gan@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 15:11:30 +0800
-Subject: [PATCH v2 2/8] coresight: tmc: split ETR buffer sync from hardware
- state readback
+Subject: [PATCH v2 0/8] Coresight: Introduce Qualcomm QDCP support for
+ QECP-owned trace blocks
+Date: Mon, 30 Nov 2026 15:11:28 +0800
+Message-Id: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-introduce-qcom-qecp-feature-v2-2-dff9ae87327b@oss.qualcomm.com>
-References: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
-In-Reply-To: <20261130-introduce-qcom-qecp-feature-v2-0-dff9ae87327b@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAKIhDWsC/42NQQqDMBBFryKz7kgmxQa76j2KizSOdaAaTYy0i
+ Hdv6gm6+fA+n/c3iByEI1yLDQKvEsWPGfSpANfb8ckobWbQSl+IqEYZl+Db5Bhn5wec2U3YsV1
+ SYOyq2qnKaiJTQzZMgTt5H/Z7k7mXuPjwOc5W+rX/eVdChQ+y5qxa7Spjbz7Gck72ladDmQOaf
+ d+/dA9i4s0AAAA=
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>,
@@ -122,43 +123,43 @@ Cc: linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
         Jie Gan <jie.gan@oss.qualcomm.com>
 X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022725; l=5302;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796022725; l=19256;
  i=jie.gan@oss.qualcomm.com; s=20250909; h=from:subject:message-id;
- bh=gRoZQLdGrEPdQWPfGGZ2dU5uB7hEiy52AUV21C/YpNk=;
- b=pWFBQskRJ2Z4dShdQA1LKbuT6C4m4kNWW7QdKcI/ZXDEFXGJQd9/OiCQKOt62kmHB8yEQU93e
- r7Itterdb2JAhZzSpsKzl+ApsFBA+RmVJq0VOE9HQswcAl9Z1X7Zscq
+ bh=ojHQMKbNiA88WcV6zTwrXPNrxeRGCFEHh7eVvtAEcJQ=;
+ b=IuxgGylt4iDdRmYRtMMfnBu9Ib5I3L46yM6fBE7Y7WsyhsCLtg7D5zg8Et3m2WC5SdMonsPW2
+ 4sD3ZbO499RAwzTVYJ2A926oTrbtkIQ+HO3qbhDPogFpNHdy6LHpJPK
 X-Developer-Key: i=jie.gan@oss.qualcomm.com; a=ed25519;
  pk=3LxxUZRPCNkvPDlWOvXfJNqNO4SfGdy3eghMb8puHuk=
-X-Proofpoint-ORIG-GUID: LXxq-oq22rtjKL5Xb9h2Elcygslk5Ixw
-X-Proofpoint-GUID: LXxq-oq22rtjKL5Xb9h2Elcygslk5Ixw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX40Oi0wW1WRox
- bWHFNY7E99iaaY9V2Y3glpmwoA+S11QMUgJEPwUqAHgt4NMb085nX1YvNFjs/g89LxnpOCB/WKp
- T4Eh2rXJLiZGa5TRqDl2HZrmAEXEM3UcDPxTptJWN+bVN8ea/kv/CWf92CF2/Vzg9IbnNNX0Yav
- jiEUscYRrT8lwENQwLJj8RSABe3K9wevrtjwlabj0cBA1xk4hvQfMuDTNxGZN8ejodluSxJSMfy
- NIrkvOxyJPmbrxpY8H7JyMD6bEZn+N4buGc9x0RtRIEIKmJRM/N0c5bYw14dtig7HWkQVS1mx6T
- mjcZCiS85M77dOUf8IC148dp2S/bIBYbyrEa4oU/UTKeriGsn25IuDjY1LKB5DNCRttYLzPj17E
- /5e83oQiSgjI/S4g38O0P0YEQ83oJe2stDKBRxbRZ/hwKuRl+aQu336Tbk2pctyeT/SXT/rSsiH
- ujDYM4NAkzPDgApozqw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX6PQekBscN/T9
- vWfFmv1s6kjSX2cFAfPHRRiIxWdtSWK+funchG+li195nygMWDPWr4SFuKvoCEu5Oz6GJsOJXPr
- PyIkHMi3WplQVRT49VZpj2YwDjPz8Ys=
-X-Authority-Analysis: v=2.4 cv=Mdr5KJ/f c=1 sm=1 tr=0 ts=6b0d21da cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-GUID: eaRNaIDCJ0M9h4Ij2ndlkS4mskLc0snH
+X-Authority-Analysis: v=2.4 cv=C4d8WgP+ c=1 sm=1 tr=0 ts=6b0d21ce cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=Bdb5H6vzMyk8F2SUJDQA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=imvR-yks2cB7LR-dPo8A:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX1MVPL0b4utyi
+ qjC4qplpKVFJx3JedmfIdbWT6iVxGHvXVuh/oXqixO+mTB6l5yZh+M/WXI8SYuAc8jd6OzHz2b0
+ FUbopXVXZajIRXRIWTAbzFEhP/kSGVxJgaJQZvz0hcIUVCDS/7V7oEjeo5Q+5380buFO4R7OM9X
+ ArJ/btOV0Bl0zq8f77DPAc+xvejMIoSB6bH+puCoztvXf4J5G1ObUpjs/xI/mOZSMzNTWSVoV9z
+ J4ArxQTCWFP3cs0VcpdhCuJ2FMsQx8/voWhtb62s3a9pxV0O5wzwFPYvJIVqTFlsdbYQXpmnpBL
+ K1WGKF4iII7GN2oRKSShJ2quwuZdRFpHNc8QBW46unFszqzqBLSPfVrNJW6Q+8kxuJQJe68PJil
+ 2ovUuQFPHDUUdFfBfOXzi92lF0G7BdxJ91dCHrbMbFyfhXAZxwE1jpN0c5ITqx4f1rV+syrGirV
+ B68Z2iG8QtgB5nFlXxQ==
+X-Proofpoint-ORIG-GUID: eaRNaIDCJ0M9h4Ij2ndlkS4mskLc0snH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyOCBTYWx0ZWRfX9FUmmpIsY9XB
+ qU0j/FGwpzyjhY1dCf+6KueX8/IjSaFggK+c8Lld+MNXKWxWqOm3kECYceN6YAsttwbS8f7S9vM
+ 1qEANHvmAujAakQd7aHDQhiRA/EyMJI=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 adultscore=0 phishscore=0
+ spamscore=0 suspectscore=0 clxscore=1015 bulkscore=0 lowpriorityscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300028
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_231226_870738_7AA96AF0 
-X-CRM114-Status: GOOD (  22.90  )
+X-CRM114-CacheID: sfid-20261129_231217_609309_F5DA1BC5 
+X-CRM114-Status: GOOD (  21.89  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -178,159 +179,368 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-tmc_sync_etr_buf() reads RRP, RWP and STS from the TMC registers and
-uses them to update the ETR buffer offset, length and full flag. The
-register reads and the buffer update are independent steps.
+On Qualcomm Hawi/Maili SoCs, part of the CoreSight trace hardware is
+owned by the Qualcomm Embedded Co-Processor (QECP), a separate on-die
+processor running its own firmware: an STM (System Trace Macrocell)
+source, a TMC (Trace Memory Controller) configured as an ETR (Embedded
+Trace Router) sink, and the internal funnels/replicators that connect
+them. Their control registers are protected by hardware access control
+and cannot be accessed from the AP (application processor, the cores
+running Linux).
 
-Add struct tmc_etr_hw_state for the RRP/RWP/STS triple and split the
-sync into tmc_etr_read_hw_state(), which reads the registers, and
-tmc_etr_sync_buf_from_state(), which updates the buffer from a given
-state. Do the same for the sysfs buffer sync. tmc_sync_etr_buf() and
-tmc_etr_sync_sysfs_buf() keep their behaviour by reading the registers
-and calling the new helpers.
+Linux asks the QECP firmware to configure, enable and disable these
+blocks over the Qualcomm Debug Control Protocol (QDCP), a QMI service
+carried over QRTR like other Qualcomm firmware services. What stays with
+Linux is what it can access directly: the STM stimulus ports, written
+for trace data, and the ETR trace buffer, allocated in system memory and
+read through the TMC device node as for any other ETR.
 
-This allows an ETR whose RRP/RWP/STS are obtained by other means to
-reuse the buffer sync logic.
+This series adds a QDCP client library, a driver for the QECP-owned STM
+and a driver for the QECP-owned TMC, so that a QECP-owned STM -> ETR
+session works through the existing CoreSight sysfs interface.
 
-No functional change intended.
+Design
+------
+
+Control path (QDCP, QMI over QRTR) and data path (hardware):
+
+  AP (Linux)                                 QECP
+  ----------                                 ----
+
+  sysfs / char dev
+        |
+  +-----v------------+  typed   +-----------+  QMI/QRTR  +-------------+
+  | QDCP STM source  |--------->| QDCP      |            |             |
+  | QDCP TMC (ETR)   |  API     | client    |<---------->| QECP        |
+  +------------------+          | library   |            | firmware    |
+                                | (soc/qcom)|            |             |
+                                +-----------+            +------+------+
+                                                                |
+                                       programs STM/TMC ctl regs,
+                                       ATID filter, internal routing
+                                                                |
+  Data path                                                     v
+  ---------
+  STM stimulus   +-----+   (QECP-private funnels/    +---------------+
+  aperture ----->| STM |----- replicators, no DT ---->| TMC (ETR)     |
+  (AP writes)    +-----+      node, not visible)      +-------+-------+
+                                                              | DMA
+                                                      +-------v-------+
+                                                      | etr_buf       |
+                                                      | (Linux memory)|
+                                                      +-------+-------+
+                                                              |
+                                       AP reads via /dev/<tmc> (sysfs)
+
+ - QDCP is a client library under drivers/soc/qcom/, next to the other
+   Qualcomm QMI helpers, selected by the drivers that use it. Each device
+   creates its own QMI client with devm_qdcp_client_get(); the client is
+   released after the driver's remove callback, so a driver can still
+   stop its block from there. The library is not a CoreSight device and
+   has no devicetree node.
+
+ - The library API follows the protocol. Requests shared by every source
+   or sink take its type: qdcp_source_set_atid(),
+   qdcp_source_{enable,disable}() and qdcp_sink_{enable,disable}().
+   Configuration specific to a block type has typed requests:
+   qdcp_stm_set_port_mask(), qdcp_stm_get_param(),
+   qdcp_tmc_etr_configure(), qdcp_tmc_get_param() and
+   qdcp_tmc_{begin,end}_read().
+
+ - The QECP-owned STM has its own driver, coresight-stm.c is untouched.
+   It reads STMDEVID and STMSPFEAT2R through the firmware for its number
+   of stimulus ports and fundamental data size, and writes trace data to
+   the stimulus ports through the generic STM framework.
+
+ - The QECP-owned TMC driver is a separate module, coresight-tmc-qdcp,
+   built on a small set of TMC helpers exported for it, the same way
+   CATU builds on the TMC driver. The generic TMC code only gains three
+   preparation patches with no functional change. The driver reads DEVID
+   through the firmware and selects the configuration specific handling
+   from its configuration type, as the TMC driver does; only the ETR
+   configuration is implemented, other configurations fail to probe.
+
+ - QECP-internal topology is not modelled in DT: there is no node for
+   the funnels/replicators between the STM and the ETR, since CoreSight
+   only needs a logical source-to-sink path to build a session.
+
+Devicetree and firmware identifiers
+-----------------------------------
+
+ - Each device has a SoC specific compatible, qcom,hawi-qecp-stm and
+   qcom,hawi-qecp-tmc, Maili using the Hawi compatibles as fallback.
+   One TMC compatible covers every TMC configuration, which is read from
+   DEVID, as for arm,coresight-tmc.
+
+ - reg describes the real register regions: the STM control registers
+   ("stm-base") and stimulus ports ("stm-stimulus-base"), and the TMC
+   registers. The firmware identifies each block by the base address of
+   its registers, so the STM source ID and the TMC ID are taken from reg
+   and no identifier property is needed. The access-controlled regions
+   are never mapped; only the stimulus ports are.
+
+ - The QMI service, version and instance used to reach the firmware are
+   fixed for a SoC and the same for every QECP-owned block, so they are
+   part of the driver match data (service 0x453, version 1, instance 32
+   on Hawi). They are only used to look up the server.
+
+ - Because firmware controls the blocks' clocks and power, the bindings
+   describe no clocks, clock-names or power-domains, and the drivers do
+   no clock handling or runtime PM. The TMC binding keeps the usual ETR
+   properties (iommus, arm,buffer-size, arm,scatter-gather).
+
+Register ownership
+------------------
+
+                            AP (Linux)          QECP firmware
+                            ----------          -------------
+  STM stimulus aperture     owned, mapped,
+                            written directly
+  STM control registers     read over QDCP      owned, access-
+  (DEVID, SPFEAT2R)                             controlled from AP
+  Funnel/replicator                             owned, private, not
+  routing                                       visible to Linux
+  TMC-ETR control registers read over QDCP      owned, access-
+  (DEVID, AUTHSTATUS, FFCR)                     controlled from AP
+  TMC-ETR trace buffer      owned, allocated,
+                            read via sysfs
+  TMC-ETR RRP/RWP/STS       read over QDCP      owned, returned over
+                                                QDCP on request
+  Block clocks and power                        owned, controlled by
+                                                firmware only
+
+QDCP is the only channel to the firmware-owned state; there is no direct
+path and no fallback.
+
+Sequences
+---------
+
+Enable, a trace session start (CoreSight enables sink first, then source):
+
+  CoreSight   QDCP TMC     QDCP STM      QDCP          QECP
+  core        (patch 8)    (patch 6)     library       firmware
+     |            |            |            |             |
+     |--enable--->|            |            |             |
+     |  sink      | alloc/reuse etr_buf,    |             |
+     |            | compute paddr + IOVA    |             |
+     |            |--qdcp_tmc_get_param---->|--FFCR, STS->|
+     |            |  (no pending flush, no  |<---values---|
+     |            |   memory error)         |             |
+     |            |--qdcp_tmc_etr_configure>|--SG mode--->|
+     |            |            |            |--buffer---->|
+     |            |            |            |--FFCR------>|
+     |            |--qdcp_sink_enable------>|--start TMC->|
+     |            |            |            |<---ok-------|
+     |<--ok-------|            |            |             |
+     |--enable------------>    |            |             |
+     |  source                 |            |             |
+     |            |            |--qdcp_source_set_atid()  |
+     |            |            |  qdcp_stm_set_port_mask()|
+     |            |            |  qdcp_source_enable()    |
+     |            |            |            |--set ATID-->|
+     |            |            |            |--ports on-->|
+     |            |            |            |--start STM->|
+     |            |            |            |<---ok-------|
+     |<--ok------------------- |            |             |
+     |            |            |            |             |
+     |   trace flows STM -> (QECP-private routing) -> ETR -> etr_buf
+
+  (SG: scatter-gather, FFCR: formatter and flush control register,
+  IOVA: I/O virtual address, ATID: ATB trace ID.)
+
+Disable and readback (source first, then sink):
+
+  CoreSight   QDCP TMC     QDCP STM      QDCP          QECP
+  core        (patch 8)    (patch 6)     library       firmware
+     |            |            |            |             |
+     |--disable--------------> |            |             |
+     |  source                 |            |             |
+     |            |            |--qdcp_stm_set_port_mask()|
+     |            |            |  qdcp_source_disable()   |
+     |            |            |  qdcp_source_set_atid(0) |
+     |            |            |            |--ports off->|
+     |            |            |            |--stop STM-->|
+     |            |            |            |--clear ATID>|
+     |--disable-->|            |            |             |
+     |  sink      |--qdcp_tmc_begin_read--->|--flush and->|
+     |            |            |            |  stop TMC   |
+     |            |--qdcp_tmc_get_param(RRP/RWP/STS)----->|
+     |            |<--values------------------------------|
+     |            | validate, sync etr_buf  |             |
+     |            |--qdcp_sink_disable----->|--disable--->|
+     |            |            |            |<---ok-------|
+     |            | stop confirmed? no -> keep etr_buf pinned and retry
+     |            |   on the next enable, open() of /dev/<tmc> or removal
+     |            | yes: release etr_buf    |             |
+     |            |            |            |             |
+  userspace reads trace from etr_buf through /dev/<tmc>, as for any ETR;
+  closing it ends the read (qdcp_tmc_end_read) before a running session
+  is resumed.
+
+Lifecycle and safety rules
+--------------------------
+
+ - Firmware DMA into etr_buf is the main hazard. etr_buf is the buffer
+   firmware may be writing into, and Linux clears it only after
+   firmware has confirmed the TMC stop. If a stop is not confirmed,
+   including a failed or timed-out enable request that firmware may
+   still have executed, the buffer stays pinned: it is not freed or
+   replaced, and the stop is retried on the next enable, the next open
+   of /dev/<tmc>, or device removal. If firmware never confirms, the
+   buffer is left allocated at removal rather than freed under possible
+   DMA. The ETR is also stopped on shutdown, so that firmware does not
+   keep writing into memory after a reboot or kexec.
+ - The ETR is not enabled while a flush from the previous session is
+   still pending or a memory error is reported, and it is flushed and
+   stopped before its pointers are read.
+ - The read/write pointers returned by firmware are only used if the
+   ETR was enabled with the buffer and they lie inside it; otherwise
+   the buffer is reported empty instead of leaving the previous capture
+   readable.
+ - The STM stimulus ports are only written once firmware has confirmed
+   the STM is enabled, since firmware controls its clocks and power.
+ - If firmware does not confirm an STM stop, Linux still marks the
+   source disabled (the CoreSight source disable op cannot fail) and
+   logs a warning. The trace ID is then kept allocated on removal, so
+   that no other source reuses an ID firmware may still be applying.
+ - Unbinding through sysfs is not supported. An enabled trace path and
+   an open device node both hold a reference on the driver module, so
+   the devices are always idle when a driver is removed.
+ - No lock is held across a QMI transaction wait. A QMI reply that
+   omits its result TLV, or the value TLV of a parameter read, is
+   treated as a failure.
+
+Sysfs ABI
+---------
+
+No new CoreSight-wide sysfs ABI. A QDCP TMC exposes the generic ETR/TMC
+attributes for buffer sizing and sysfs mode enable/disable, except
+trigger_cntr, as the driver does not program TMC_TRG through the
+firmware. The QDCP STM exposes a read-only "traceid" attribute, like
+other CoreSight sources. Userspace reads trace data through the same
+/dev/<tmc> interface as for every other ETR.
+
+Known limitations and scope
+---------------------------
+
+ - If QECP firmware resets while a session is active, Linux is not
+   notified and does not reprogram the STM or ETR; trace stops until the
+   session is disabled and enabled again.
+ - The STM stimulus write path checks the firmware enable state without
+   a lock, like coresight-stm.c checks the mode, as the packet callback
+   is notrace and can run in atomic context.
+ - QDCP-owned ETRs have no panic handler: the control registers are not
+   accessible from the panic path.
+ - Not included, and deferred until a platform needs it: the TMC ETF/ETB
+   configurations (the TMC driver is structured for them), perf mode,
+   STM hardware events, other QDCP sources such as TPDM and OCLA, and the
+   TMC READ firmware data-copy command (the AP reads the ETR buffer
+   directly).
+ - The enable/disable requests are not modelled as a power domain: they
+   start and stop the blocks' trace function rather than changing a
+   power state, carry data (trace ID, port mask, buffer addresses, FFCR)
+   and read state back, and follow the CoreSight path lifecycle rather
+   than runtime PM.
 
 Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
 ---
- drivers/hwtracing/coresight/coresight-tmc-etr.c | 52 ++++++++++++++++++-------
- drivers/hwtracing/coresight/coresight-tmc.h     | 12 ++++++
- 2 files changed, 51 insertions(+), 13 deletions(-)
+Changes in v2:
+ - Dropped RFC prefix.
 
-diff --git a/drivers/hwtracing/coresight/coresight-tmc-etr.c b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-index 361a433e6f0c..3f1b4f5b011c 100644
---- a/drivers/hwtracing/coresight/coresight-tmc-etr.c
-+++ b/drivers/hwtracing/coresight/coresight-tmc-etr.c
-@@ -1019,27 +1019,31 @@ tmc_etr_buf_insert_barrier_packet(struct etr_buf *etr_buf, u64 offset)
- 	return offset + CORESIGHT_BARRIER_PKT_SIZE;
- }
- 
-+static void tmc_etr_read_hw_state(struct tmc_drvdata *drvdata,
-+				  struct tmc_etr_hw_state *state)
-+{
-+	state->rrp = tmc_read_rrp(drvdata);
-+	state->rwp = tmc_read_rwp(drvdata);
-+	state->sts = readl_relaxed(drvdata->base + TMC_STS);
-+}
-+
- /*
-- * tmc_sync_etr_buf: Sync the trace buffer availability with drvdata.
-+ * tmc_etr_sync_buf_from_state: Sync the trace buffer availability with
-+ * the ETR hardware state in @state.
-  * Makes sure the trace data is synced to the memory for consumption.
-  * @etr_buf->offset will hold the offset to the beginning of the trace data
-  * within the buffer, with @etr_buf->len bytes to consume.
-  */
--static void tmc_sync_etr_buf(struct tmc_drvdata *drvdata)
-+static void tmc_etr_sync_buf_from_state(struct tmc_drvdata *drvdata,
-+					const struct tmc_etr_hw_state *state)
- {
- 	struct etr_buf *etr_buf = drvdata->etr_buf;
--	u64 rrp, rwp;
--	u32 status;
--
--	rrp = tmc_read_rrp(drvdata);
--	rwp = tmc_read_rwp(drvdata);
--	status = readl_relaxed(drvdata->base + TMC_STS);
- 
- 	/*
- 	 * If there were memory errors in the session, truncate the
- 	 * buffer.
- 	 */
--	if (WARN_ON_ONCE(status & TMC_STS_MEMERR)) {
-+	if (WARN_ON_ONCE(state->sts & TMC_STS_MEMERR)) {
- 		dev_dbg(&drvdata->csdev->dev,
- 			"tmc memory error detected, truncating buffer\n");
- 		etr_buf->len = 0;
-@@ -1047,11 +1051,23 @@ static void tmc_sync_etr_buf(struct tmc_drvdata *drvdata)
- 		return;
- 	}
- 
--	etr_buf->full = !!(status & TMC_STS_FULL);
-+	etr_buf->full = !!(state->sts & TMC_STS_FULL);
- 
- 	WARN_ON(!etr_buf->ops || !etr_buf->ops->sync);
- 
--	etr_buf->ops->sync(etr_buf, rrp, rwp);
-+	etr_buf->ops->sync(etr_buf, state->rrp, state->rwp);
-+}
-+
-+/*
-+ * tmc_sync_etr_buf: Sync the trace buffer availability with drvdata,
-+ * reading the ETR hardware state from the TMC registers.
-+ */
-+static void tmc_sync_etr_buf(struct tmc_drvdata *drvdata)
-+{
-+	struct tmc_etr_hw_state state;
-+
-+	tmc_etr_read_hw_state(drvdata, &state);
-+	tmc_etr_sync_buf_from_state(drvdata, &state);
- }
- 
- static int __tmc_etr_enable_hw(struct tmc_drvdata *drvdata)
-@@ -1187,7 +1203,9 @@ tmc_etr_free_sysfs_buf(struct etr_buf *buf)
- 		tmc_free_etr_buf(buf);
- }
- 
--static void tmc_etr_sync_sysfs_buf(struct tmc_drvdata *drvdata)
-+static void
-+tmc_etr_sync_sysfs_buf_from_state(struct tmc_drvdata *drvdata,
-+				  const struct tmc_etr_hw_state *state)
- {
- 	struct etr_buf *etr_buf = drvdata->etr_buf;
- 
-@@ -1195,7 +1213,7 @@ static void tmc_etr_sync_sysfs_buf(struct tmc_drvdata *drvdata)
- 		tmc_etr_free_sysfs_buf(drvdata->sysfs_buf);
- 		drvdata->sysfs_buf = NULL;
- 	} else {
--		tmc_sync_etr_buf(drvdata);
-+		tmc_etr_sync_buf_from_state(drvdata, state);
- 		/*
- 		 * Insert barrier packets at the beginning, if there was
- 		 * an overflow.
-@@ -1206,6 +1224,14 @@ static void tmc_etr_sync_sysfs_buf(struct tmc_drvdata *drvdata)
- 	}
- }
- 
-+static void tmc_etr_sync_sysfs_buf(struct tmc_drvdata *drvdata)
-+{
-+	struct tmc_etr_hw_state state;
-+
-+	tmc_etr_read_hw_state(drvdata, &state);
-+	tmc_etr_sync_sysfs_buf_from_state(drvdata, &state);
-+}
-+
- static void __tmc_etr_disable_hw(struct tmc_drvdata *drvdata)
- {
- 	CS_UNLOCK(drvdata->base);
-diff --git a/drivers/hwtracing/coresight/coresight-tmc.h b/drivers/hwtracing/coresight/coresight-tmc.h
-index 319a354ede9f..c3eec5e75fd0 100644
---- a/drivers/hwtracing/coresight/coresight-tmc.h
-+++ b/drivers/hwtracing/coresight/coresight-tmc.h
-@@ -167,6 +167,18 @@ enum etr_mode {
- 
- struct etr_buf_operations;
- 
-+/**
-+ * struct tmc_etr_hw_state - ETR hardware state needed to sync a trace buffer
-+ * @rrp	: RAM read pointer.
-+ * @rwp	: RAM write pointer.
-+ * @sts	: TMC status.
-+ */
-+struct tmc_etr_hw_state {
-+	u64	rrp;
-+	u64	rwp;
-+	u32	sts;
-+};
-+
- /**
-  * struct etr_buf - Details of the buffer used by ETR
-  * refcount	; Number of sources currently using this etr_buf.
+ - QDCP provider replaced by a client library (Krzysztof): v1 had a
+   "qcom,qdcp" platform device with QMI connection child nodes, and
+   consumers referenced a connection through a qcom,qdcp phandle. The
+   provider has no resources of its own and QDCP is part of each device,
+   so the qcom,qdcp binding, the phandle, the provider list and the
+   device links are gone. This also removes the race between
+   devm_qdcp_get() and provider unbind, and the use after free on an
+   open STM device after a forced unbind through the device link
+   (sashiko).
 
+ - No firmware identifiers in DT (Krzysztof): qcom,service-id,
+   qcom,instance-id, qcom,version, qcom,qdcp-source-id and
+   qcom,qdcp-tmc-id are dropped. The QMI connection values are taken
+   from the driver match data; the block IDs are the base addresses of
+   the register regions described in reg, which the firmware uses as
+   identifiers.
+
+ - SoC specific compatibles (Krzysztof): qcom,coresight-stm-qdcp and
+   qcom,coresight-tmc-qdcp are replaced with qcom,hawi-qecp-stm and
+   qcom,hawi-qecp-tmc, Maili using them as fallback. The $nodename
+   pattern and qcom,num-stimulus-ports are dropped.
+
+ - QMI request lengths fixed (sashiko): v1 passed sizeof() of the
+   request structure as the encoded length, which is shorter than the
+   encoded message as each TLV adds a 3 byte header, so most requests
+   would have failed with -ETOOSMALL.
+
+ - TMC patch split (Suzuki): three preparation patches with no
+   functional change, then the QDCP TMC driver as a separate module, so
+   that the generic TMC code has no QDCP branches and does not depend on
+   the Qualcomm QMI stack. The shared helpers are exported in the patch
+   that first uses them.
+
+ - csdev_access (Suzuki): both drivers provide csdev_access methods that
+   warn and return 0 instead of leaving desc.access zeroed, so no
+   generic helper has to be skipped. A firmware backed accessor does not
+   fit the current callbacks, which take no device context, cannot
+   report a failed request and are called under spinlocks, while a
+   firmware request sleeps.
+
+ - ETR: flushed and stopped (TMC BEGIN_READ) before its pointers are
+   read, resumed after a read with TMC END_READ, not enabled while a
+   flush is pending or a memory error is reported, buffer configured in
+   the order buffer mode, buffer, FFCR, and AUTHSTATUS checked at probe.
+   The pointers are not used after a failed enable and are checked
+   against the buffer, the buffer is reported empty instead of keeping
+   stale metadata, freed on removal once the stop is confirmed, and the
+   ETR is stopped on shutdown (sashiko).
+
+ - STM: trace ID set before the stimulus ports are enabled and the STM
+   started, and cleared last when it is stopped; number of stimulus
+   ports and data size read through the firmware; unused hardware event
+   support removed. The stimulus ports are only written once the
+   firmware confirmed the STM is enabled, a failed enable is followed by
+   a stop, removal no longer disables the source behind the CoreSight
+   core, and the trace ID is released after the device is unregistered
+   (sashiko).
+
+ - The TMC driver is generic over the TMC configuration, with only the
+   ETR configuration implemented, so that an ETF can be added later.
+
+- Link to RFC: https://lore.kernel.org/r/20261119-introduce-qcom-qecp-feature-v1-0-b1a730d2c57a@oss.qualcomm.com
+
+---
+Jie Gan (8):
+      soc: qcom: add QDCP client library
+      coresight: tmc: split ETR buffer sync from hardware state readback
+      coresight: tmc: factor out common ETR probe initialisation
+      coresight: tmc: move trigger_cntr into its own attribute group
+      dt-bindings: arm: qcom: add QECP owned CoreSight STM
+      coresight: qcom: add QECP owned STM driver
+      dt-bindings: arm: qcom: add QECP owned CoreSight TMC
+      coresight: tmc: add QECP owned TMC driver
+
+ .../bindings/arm/qcom,coresight-qecp-stm.yaml      |   76 ++
+ .../bindings/arm/qcom,coresight-qecp-tmc.yaml      |   83 ++
+ drivers/hwtracing/coresight/Kconfig                |   34 +
+ drivers/hwtracing/coresight/Makefile               |    3 +
+ .../hwtracing/coresight/coresight-qcom-qdcp-stm.c  |  614 +++++++++++
+ drivers/hwtracing/coresight/coresight-tmc-core.c   |  118 ++-
+ drivers/hwtracing/coresight/coresight-tmc-etr.c    |   78 +-
+ drivers/hwtracing/coresight/coresight-tmc-qdcp.c   |  734 +++++++++++++
+ drivers/hwtracing/coresight/coresight-tmc.h        |   20 +
+ drivers/soc/qcom/Kconfig                           |   10 +
+ drivers/soc/qcom/Makefile                          |    1 +
+ drivers/soc/qcom/qcom_qdcp.c                       | 1118 ++++++++++++++++++++
+ include/linux/soc/qcom/qdcp.h                      |  120 +++
+ 13 files changed, 2946 insertions(+), 63 deletions(-)
+---
+base-commit: e8017d29067fd1310a65c3494ce1a1b492adbac6
+change-id: 20261119-introduce-qcom-qecp-feature-f59c05a21179
+
+Best regards,
 -- 
-2.34.1
+Jie Gan <jie.gan@oss.qualcomm.com>
 
 
