@@ -2,91 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A795606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:31:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F68606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 06:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rITyaq3a;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2No1KhaA;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jv360HAD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=; b=rITyaq3aa1DldO
-	WeflsAaXq/7iDLDjd2Ja/dq8LdOcr8M3L5ZBx36GyCY0ZMitT2QL48IukIlx5XR2v5lDD1/54AmiU
-	6KgXD9aDXF4VlZsijKyBitr872gUOOe0mWr00tNV+11U7OGbEYEgnh9xINQ15fXf3mi9Q3UfcEPRY
-	CuUT43qpkcYLmH0C9y7Y6mAas4WORjDrg86+t0eLSXWDogWLSJULNvI4yDKRbT3OA5DOO49gFCR6s
-	GnjOUPSs2McOVzl9vo+ft3/fqBdMq/znN3ynl1ZudhNnozNhmdHv3F0KJ8C7lUYRmNPn0BYJOAmBC
-	4GbYPfF5IYFnn/Bcz5ow==;
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=E/n9xGCGUGk8UhxLkiQoWLYvf+k3wmIrA/iECmANpZE=; b=2No1KhaA+HISnQ6ZMGaW/JvCGV
+	paoCQu3qfFIPrBszU5clJ/Dn7deB4sT+xOosgXPxKOT499AlbLVsvA0z1l5JwWRjuq02q7mrjcn1n
+	Lyvsf0xJiKla7mb+M4VEFzvS1NFnnDJiEhigsuhee6Y+5KN5nMEw4TCIkuMTq1tb5Y+xWCTZ5ndjx
+	bmYRohexieM53eaE3Xu6wQ2BryFDZk1smd5q87CElwnhfkkYanpW04zY8iF57sZirT0VbrLgC6QqB
+	j1cvJNoEXQ4V3+tAx4RZJ8LSgLkMSBfO0uxgCyJ4TgSdz8dPyACTV91L+60BTp+6mTj1q1BHWL7U8
+	pcfn9hbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXtuf-00000003HDe-2FqF;
-	Mon, 30 Nov 2026 05:26:53 +0000
-Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
+	id 1xXuuj-00000003QcB-2bBm;
+	Mon, 30 Nov 2026 06:31:01 +0000
+Received: from out203-205-221-231.mail.qq.com ([203.205.221.231])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXttp-00000003Gop-0eOF;
-	Mon, 30 Nov 2026 05:26:04 +0000
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 2221745861;
-	Mon, 30 Nov 2026 16:25:53 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016353;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
-	b=n+BohfTryMwWYx8pwFeg8SHzdvYyrzfg4G4ph9c2+KzhOxwo5VedufmybulZIMo9Emjbx9
-	4zCxlzh0JVpnAK0W7GgNcFkpYs+zE1DWbZb7C88U7/tVC2F9OHQ/BvLahWo7LLaPKpCB+z
-	wKuKE/7e180DW8ZdAREB2MGgkQpF4dutWJENQ8T1p96xQONaqy9xr5l/FXz64aKn/DWHyC
-	gyd3ickvymcEk263mxYPMNIxlpjj1xYELToVOaqX24EK0P+ipR7hlTa7DlSjGAlXawE3qD
-	/4JTvB9+3y5qecfFC5Fj/hlfV1ykCdkPUAe0ABpKVy+z2nqRdmkCJOrz7Mdehg==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The sender identity (alastair@d-silva.org) perfectly
-	matches the intended mailbox (alastair@d-silva.org), and the content
-	describes a specific technical patch for hardware drivers (arm64/allwinner).
-	There are no indicators of phishing, no suspicious links, no urgency
-	or fear tactics, and the "Signed-off-by" line confirms a standard
-	developer workflow for open-source software.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	mfd@lists.linux.dev,
+	id 1xXuuf-00000003QbB-3uz4
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 06:31:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796020248; bh=E/n9xGCGUGk8UhxLkiQoWLYvf+k3wmIrA/iECmANpZE=;
+	h=From:To:Cc:Subject:Date;
+	b=jv360HADkDpNE0AlxquOdNSSLr8q7DKN2+yMWwsgWOF7lQmHWwCGrOwvcKXtpEEeR
+	 zUetwYSM7aJh8KQIbq2MKgengtaGVif1aU9f1y6MbX0EDRodXW6AFFuFDydgOYzRVh
+	 c4G/RMf8zreehQFd1B0QGeTXhVMdiqSFMynPWtvo=
+Received: from LAPTOP-A8STVENV ([117.147.100.214])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 7AC8FEAC; Mon, 30 Nov 2026 14:30:44 +0800
+X-QQ-mid: xmsmtpt1796020244tmy8bd4dl
+Message-ID: <tencent_55867AD52D9B24FAAC80724D9756142A8506@qq.com>
+X-QQ-XMAILINFO: MeukCuWaRbQllprsC+r45/ThaO+C1AdkazR8kJyfpvEc4AFaJnwgIQw5jPGtIG
+	 it5hXHCdVtZXGDa+H+jBr0DfQJaqJxDCI8kytgPrAvgbixcLxUBIAzKfRxDZm3VWBsWIDvIdRr9V
+	 Xil2sr3pPzNmYBd+G105ksxot705Tn0CHja0AweaerL3NIfm5haOD99LfuLu1cCJV7mOhhnvL9dn
+	 YkWwLWNZS/2vmcpnSJ5ZImaI3uWXqSu9s1XDI2USFXCjTe5bHo39PEyaA+rK5+CBSfFmvtGy7/eA
+	 zccKDWj4lgfkwX35IaPaAAt/yAS0Qts9J+PC8TVHd7RwY17fZ1H8suKDp5fV80DjDtSuqRxovA1O
+	 LQOAPCo9KniqRgk5r9CB18AAXOP5GnfY9Cl+bKsCafpfjYXwtYCddVGlKV0WQUM24WQDMwhle1Ue
+	 InnXR1+0SmL1bQ9AtE80h8PrLB0+R8YvyaTXlfxt/5M3lz+MKHJl5+ttQnoX8AxqevKVuG2HYEXg
+	 bw2NTT+EY2Rb4TGJy129Rd0AwS8qT7/YLUnJ79VpyydSnwE1QYbROWknsQDawrbrFb1nvPWNtiUG
+	 RNw4CYhjG8xrLMev6VFEdIrbteDWrnXothxnCaQ4svEFka/zFM9nSeNfF0XIiQkXHmmKAupPksN9
+	 mwCXdkD21RIW3eFoviEKhSNFOy2Og2GQLE6LpubPGVAMmeUsiuEJDNwc85il0Q/lW2hUhAZ5C0gF
+	 +rH86EPqCrBZuMPO6jRq6dylb+mJfpBnkYMn5HSECHpH4DBkh60E6/+yjGhXXv9AplT1E/WeJev2
+	 LONfvDZWjA3kFdm4Q7mFcywaIn/8phHmpt2Qt/FFxj6oTC8XHH3HUru9a+IauFPRVZLIgG1xmBcp
+	 p9zkiHEx5RfgRBNPtRUEOxrv556biNfR38dpgcIKtZ5mjE2rDaYv6U4wsFlRBbCMAAYx1kwHx6Ov
+	 TSyRAYYsR74iCT6qQZ6NsaovgQXAScGjUSnxGlJDfqKaAPQqGgU8en3PuLd8IJc7Vi+/1cvxDpD+
+	 txRuz2KsZYeP62ey8n
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Yuwei Chen <2522445001@qq.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Garlic Tseng <garlic.tseng@mediatek.com>,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 9/9] arm64: dts: allwinner: cubie-a7z: Enable PCIe
-Date: Mon, 30 Nov 2026 16:24:50 +1100
-Message-ID: <20261130052450.177136-10-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
-References: <20261130052450.177136-1-alastair@d-silva.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: mediatek: mt2701-cs42448: fix device node leak in probe
+Date: Mon, 30 Nov 2026 14:30:45 +0800
+X-OQ-MSGID: <20261130063045.321-1-2522445001@qq.com>
+X-Mailer: git-send-email 2.53.0.windows.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_212601_847409_3D214260 
-X-CRM114-Status: GOOD (  10.17  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_223058_598614_9242A3B9 
+X-CRM114-Status: GOOD (  12.18  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,72 +90,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the Cadence Combo PHY and PCIe Root Complex for the 16-pin FPC
-PCIe connector on the Radxa Cubie A7Z.
+mt2701_cs42448_machine_probe() takes three of_parse_phandle()
+references, for "mediatek,platform", "mediatek,audio-codec" and
+"mediatek,audio-codec-bt-mrg", and stores them in the DAI links. Later
+failures in routing, GPIO lookup or card registration return with those
+references still held, and the success path never drops them either.
 
-Use CLDO5 for the 1.8V PHY supply, PD20 for PCIe power enable, and PD22
-for PERST# per the v1.10, v1.11, and v2.00 schematics.
+Register a devres action for each parsed node. It runs when probe
+fails and, on unbind, only after snd_soc_unregister_card().
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Fixes: 1f458d53f76c ("ASoC: mediatek: Add mt2701-cs42448 driver and config option.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuwei Chen <2522445001@qq.com>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ sound/soc/mediatek/mt2701/mt2701-cs42448.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..48c09a00d126 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -60,6 +60,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
- 
-+	reg_vcc3v3_pcie: regulator-vcc3v3-pcie {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vcc3v3-pcie";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +80,11 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
+diff --git a/sound/soc/mediatek/mt2701/mt2701-cs42448.c b/sound/soc/mediatek/mt2701/mt2701-cs42448.c
+index ff7a1bac848c..2490e764107b 100644
+--- a/sound/soc/mediatek/mt2701/mt2701-cs42448.c
++++ b/sound/soc/mediatek/mt2701/mt2701-cs42448.c
+@@ -313,6 +313,11 @@ static struct snd_soc_card mt2701_cs42448_soc_card = {
+ 	.num_dapm_widgets = ARRAY_SIZE(mt2701_cs42448_asoc_card_dapm_widgets),
  };
  
-+&combophy1 {
-+	phy-supply = <&reg_cldo5>;
-+	status = "okay";
-+};
++static void mt2701_cs42448_of_node_put(void *np)
++{
++	of_node_put(np);
++}
 +
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -117,6 +132,12 @@ &mmc0 {
- 	status = "okay";
- };
+ static int mt2701_cs42448_machine_probe(struct platform_device *pdev)
+ {
+ 	struct snd_soc_card *card = &mt2701_cs42448_soc_card;
+@@ -333,6 +338,10 @@ static int mt2701_cs42448_machine_probe(struct platform_device *pdev)
+ 		dev_err(dev, "Property 'platform' missing or invalid\n");
+ 		return -EINVAL;
+ 	}
++	ret = devm_add_action_or_reset(dev, mt2701_cs42448_of_node_put,
++				       platform_node);
++	if (ret)
++		return ret;
+ 	for_each_card_prelinks(card, i, dai_link) {
+ 		if (dai_link->platforms->name)
+ 			continue;
+@@ -348,6 +357,10 @@ static int mt2701_cs42448_machine_probe(struct platform_device *pdev)
+ 			"Property 'audio-codec' missing or invalid\n");
+ 		return -EINVAL;
+ 	}
++	ret = devm_add_action_or_reset(dev, mt2701_cs42448_of_node_put,
++				       codec_node);
++	if (ret)
++		return ret;
+ 	for_each_card_prelinks(card, i, dai_link) {
+ 		if (dai_link->codecs->name)
+ 			continue;
+@@ -361,6 +374,10 @@ static int mt2701_cs42448_machine_probe(struct platform_device *pdev)
+ 			"Property 'audio-codec-bt-mrg' missing or invalid\n");
+ 		return -EINVAL;
+ 	}
++	ret = devm_add_action_or_reset(dev, mt2701_cs42448_of_node_put,
++				       codec_node_bt_mrg);
++	if (ret)
++		return ret;
+ 	mt2701_cs42448_dai_links[DAI_LINK_BE_MRG_BT].codecs->of_node
+ 							= codec_node_bt_mrg;
  
-+&pcie {
-+	reset-gpios = <&pio 3 22 GPIO_ACTIVE_LOW>; /* PD22 */
-+	vpcie3v3-supply = <&reg_vcc3v3_pcie>;
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
+base-commit: 3dbdc13bd4b313b3d94c0f719378a4641a39db46
 -- 
-2.53.0
+2.53.0.windows.2
 
 
