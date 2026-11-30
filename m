@@ -2,85 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DC1606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C398606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qCiZNYie;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1c9Q030
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3oQa34iU;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Al8WkNAO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=If45xZ1mmNfgVHW6XdzdNx1QQrTSiam4R9lZlccAcxQ=; b=qCiZNYie1TIJRZ
-	3X+7BE45f6UQRPnT90lXfNNNTPgWQIhwqWkVoqhudY7wdp4Tk5uNRDA0OmZyIxY2LyUhy5UplA56l
-	8TgBWFz6LZcvXaDFaf9wIxq500NSdDNFQYEktoSc+cr4Tc0yG0G3c/4lSSWzRxcRAfodqaZ7meXsw
-	pYU4SwsHvBo5YYJDYTFtmN2zeGw81O20WO/dbj29zJk/hmuH4/a1qN9zdAOBOP+UAM6CeElUjTkqn
-	60YXURKB+q8xK1V5wEN7pmdPg1Na+UwNeMT5rxWrVZBHNVPKUS4XS4TXRY9qNCkm5j7oANu9sDMTA
-	JGby8bE6KWKD8jejQRpw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=oBWY7HVNsQFT9Lq1k0Ck8dvjhcvwbeaBnT8TDqIxGUM=; b=3oQa34iUmFdIW0UYgfIg9+iutP
+	3vm5Drgpo3Wtajaz0xEVn6/WEGfaK2W1BtTcL7QWnvp3iII5nnRL6FB5Q/jO2UJgmQs0EW7xlVFmx
+	oxXXUcha6Z+ElInfxyLqVtI94R8N3JjZSlSWDPaFJvGoElLSRLqb6wxlevfp35Dz3B78oqTEFyFN5
+	Fl+H+IIJoKflZ9LMjriOMRtOi9h7T6daWV3GPjZfP1O/XaqEJkKGnNJ+GLXJxQXSRxaFwDdNIVYMM
+	XGUcr837ysfUGEMKELiviOQ3aH1hMemYlXEz7p375HmvQgeMapaAR22ja24/UTdDmnCNpXDXz9pgu
+	tMtpBWhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqmU-00000002tax-00t6;
-	Mon, 30 Nov 2026 02:06:14 +0000
+	id 1xXqoO-00000002tkA-1I1r;
+	Mon, 30 Nov 2026 02:08:12 +0000
 Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqmQ-00000002taO-0gPp
+	id 1xXqoL-00000002tjn-2Czu
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:06:12 +0000
+	Mon, 30 Nov 2026 02:08:11 +0000
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D240844BB3;
-	Mon, 30 Nov 2026 13:06:01 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id CBC9B411A9;
+	Mon, 30 Nov 2026 13:07:58 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004361;
+	t=1796004478;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=If45xZ1mmNfgVHW6XdzdNx1QQrTSiam4R9lZlccAcxQ=;
-	b=k1c9Q030ve5cypiVwmwtpgaU89/q9c5xkusawcHZfd1o5msXPv9WZ38pr879F3bHV5ljF9
-	76zOo8h6GCNzKetZxU1Ls9sbi0VBSjk8PAk8q9o5z5hq7Sg7qcgFrDsAogfRvqG69t6+1j
-	Nuu4EoLDoQZexnrpH0nPS1YyAURWV2sn4CgBnt67A3qcPU1mjZMnKAMTD1unYe4fFop4j2
-	wAP7UwkVlZZas9c1hhopYju4GTSCuHKkqp30uqjUCz09i7z2eY+XoWvLOHCrDClxEYkdqv
-	AhR5vbkGdwcOJ+XvmNuGjwN5+kS/On2RtoglVGZw5npmAnkf0yPsSt0WWcFqsQ==
-X-GPT-Reason: legitimate_personal_communication. The email is
-	a technical follow-up regarding a Linux kernel patch, which aligns
-	perfectly with the sender's identity (alastair@d-silva.org) and
-	the personal mailbox (alastair@d-silva.org). The content refers
-	to a specific technical change (arm64: dts: allwinner) and provides
-	a valid link to lore.kernel.org, which is the standard repository
-	for kernel mailing lists. There are no signs of marketing, phishing,
-	or urgency, and the interaction is consistent with developer workflow.
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=oBWY7HVNsQFT9Lq1k0Ck8dvjhcvwbeaBnT8TDqIxGUM=;
+	b=Al8WkNAOlqyX2HMuSc8MWab+9/paljscCHNNuhI41JFKQ5uMClYhfbVT9cQi+nNRbfFqqF
+	V1ADY6vCQ8/oTWrdJMLzypYhVinqAlQsc6qLcsCIjEFw9sBqtSUeXQrsQ0f0KqkuT4skxu
+	Lv7b+37qQVUYY2HLU35+/KnyWpVi1uPiJ/yc0zzPNX0Pa6HqwI9ADUzUQJF1eIQ+QLlBJT
+	M+stUpzCQBazVrvhFZmkhByf01rtOt3m+etDdK/xQq30JHrS2ykwnDXRYb6hp4u2xj4s+H
+	4jtf5k/JQVgCVUcYYI3xxHwR7T3jfJOnsXB/WjSkK44n0kKwCTfuZMrvwwLLgQ==
+X-GPT-Reason: legitimate; the email is a technical software development
+	update (Linux kernel RFC) that perfectly aligns with the sender's
+	domain (alastair@d-silva.org) and the recipient's context; it contains
+	no marketing, urgency, or suspicious links, instead providing specific
+	technical patch details, file diffs, and references to the official
+	kernel.org mailing list; authentication is consistent as the sender
+	identity matches the content and the URL domains (kernel.org)
+	are well-known and relevant to the technical subject matter.
 From: Alastair D'Silva <alastair@d-silva.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Olivia Mackall <olivia@selenic.com>,
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	linux-crypto@vger.kernel.org,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable Crypto Engine
-Date: Mon, 30 Nov 2026 13:06:01 +1100
-Message-ID: <20261130020601.3588372-1-alastair@d-silva.org>
+Subject: [RFC PATCH 00/13] drm/sun4i: Add Allwinner A733 DE3.5 and DW-HDMI 2.0 support
+Date: Mon, 30 Nov 2026 13:07:45 +1100
+Message-ID: <20261130020758.3593663-1-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130020253.3574516-6-alastair@d-silva.org>
-References: <20261130020253.3574516-1-alastair@d-silva.org> <20261130020253.3574516-6-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_180610_535049_9D375C85 
-X-CRM114-Status: UNSURE (   7.42  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261129_180809_979591_E0B3D7F2 
+X-CRM114-Status: GOOD (  15.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,16 +97,108 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Please disregard this stale duplicate 4/4 patch.
+This RFC series adds Allwinner A733 (sun60i-a733) HDMI display support:
+- DE3.5 RCQ DMA commit helper, planes, and mixer support
+- TCON TOP1 and TCON TV0 support with runtime PM
+- DW-HDMI 2.0 and TOP PHY support with system-control RESCAL calibration
+- Device tree bindings, SoC pipeline, and board HDMI enablement for
+  Xunlong OrangePi 4 Pro, Radxa Cubie A7A, and Radxa Cubie A7Z
 
-The intended 4/4 patch for v2 is:
-  [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
-  https://lore.kernel.org/r/20261130020253.3574516-5-alastair@d-silva.org
+I am posting this early as an RFC because Daniel Golle expressed
+interest in collaborating on A733 display support, and we want to do
+that work in the open. There is no rush for maintainer review while the
+existing A733 patch queue clears.
+
+Tested on Xunlong OrangePi 4 Pro:
+- Cold-boot HDMI console (1920x1080)
+- X11 modesetting driver (/dev/dri/card0)
+- 60 Hz VSync page-flipping (modetest -v)
+- Multi-plane hardware overlays, alpha, zpos, and 10-bit RGB (AR30)
+- Dynamic mode switching (1920x1080, 1280x720, 1024x768)
+
+Radxa Cubie A7A and Cubie A7Z HDMI enablement is schema- and
+compile-tested only.
+
+Prerequisites (not yet merged in linux-next):
+  [PATCH 0/3] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+  https://lore.kernel.org/r/20261125124407.4098345-1-alastair@d-silva.org
+
+  [PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe
+  https://lore.kernel.org/r/20261127080625.1982574-1-alastair@d-silva.org
+
+  [PATCH v2] arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
+  https://lore.kernel.org/r/20261130005242.3366676-1-alastair@d-silva.org
+
+Alastair D'Silva (13):
+  dt-bindings: sram: sunxi: Add A733 system-control compatible
+  dt-bindings: display: sun4i: Document A733 DE3.5 display pipeline
+  dt-bindings: display: sun4i: Document A733 TCON TOP, TCON TV, and HDMI
+  soc: sunxi: sram: Add A733 system-control RESCAL support
+  drm/sun4i: Add A733 TCON TOP1 and TCON TV0 support
+  drm/bridge: dw-hdmi: Export dw_hdmi_phy_enable_svsret()
+  drm/sun4i: Add A733 DW-HDMI 2.0 and TOP PHY support
+  drm/sun4i: Add A733 DE3.5 RCQ helper
+  drm/sun4i: Add A733 DE3.5 planes and mixer support
+  arm64: dts: allwinner: sun60i-a733: Add DE3.5 and HDMI display
+    pipeline
+  arm64: dts: allwinner: orangepi-4-pro: Enable HDMI output
+  arm64: dts: allwinner: cubie-a7a: Enable HDMI output
+  arm64: dts: allwinner: cubie-a7z: Enable HDMI output
+
+ .../allwinner,sun4i-a10-display-engine.yaml   |   1 +
+ .../display/allwinner,sun4i-a10-tcon.yaml     |  19 +
+ .../allwinner,sun50i-h616-de33-planes.yaml    |  13 +-
+ .../allwinner,sun8i-a83t-de2-mixer.yaml       |  46 ++-
+ .../display/allwinner,sun8i-a83t-dw-hdmi.yaml | 142 +++++---
+ .../allwinner,sun8i-a83t-hdmi-phy.yaml        | 148 +++++---
+ .../display/allwinner,sun8i-r40-tcon-top.yaml |  44 ++-
+ .../allwinner,sun4i-a10-system-control.yaml   |   1 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |  26 ++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |  26 ++
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  |  32 ++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 186 ++++++++++
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi.c     |   3 +-
+ drivers/gpu/drm/sun4i/Makefile                |   2 +-
+ drivers/gpu/drm/sun4i/sun4i_drv.c             |  10 +-
+ drivers/gpu/drm/sun4i/sun4i_tcon.c            |  74 +++-
+ drivers/gpu/drm/sun4i/sun4i_tcon.h            |   8 +
+ drivers/gpu/drm/sun4i/sun50i_planes.c         |  98 ++++--
+ drivers/gpu/drm/sun4i/sun50i_planes.h         |   5 +
+ drivers/gpu/drm/sun4i/sun60i_de35_rcq.c       | 220 ++++++++++++
+ drivers/gpu/drm/sun4i/sun60i_de35_rcq.h       |  44 +++
+ drivers/gpu/drm/sun4i/sun8i_csc.c             |   3 +-
+ drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c         | 114 +++++-
+ drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h         |   7 +
+ drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c        | 333 ++++++++++++++++++
+ drivers/gpu/drm/sun4i/sun8i_mixer.c           | 200 +++++++++--
+ drivers/gpu/drm/sun4i/sun8i_mixer.h           |  31 +-
+ drivers/gpu/drm/sun4i/sun8i_tcon_top.c        |  61 +++-
+ drivers/gpu/drm/sun4i/sun8i_tcon_top.h        |   3 +
+ drivers/gpu/drm/sun4i/sun8i_ui_layer.c        |  12 +-
+ drivers/gpu/drm/sun4i/sun8i_vi_layer.c        |   6 +
+ drivers/gpu/drm/sun4i/sun8i_vi_layer.h        |   2 +
+ drivers/gpu/drm/sun4i/sun8i_vi_scaler.c       |   3 +-
+ drivers/soc/sunxi/sunxi_sram.c                |  18 +-
+ include/drm/bridge/dw_hdmi.h                  |   2 +
+ 35 files changed, 1736 insertions(+), 207 deletions(-)
+ create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.c
+ create mode 100644 drivers/gpu/drm/sun4i/sun60i_de35_rcq.h
+
+
+base-commit: 3ce19e522a53b81f208b340b30534515f7f12b9c
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+prerequisite-patch-id: 4a4aed175e3d69b1962a9225cd0eb47cdad600fc
+prerequisite-patch-id: b302709123a938272f5ddc8f88e269c0ef3e7cf3
+-- 
+2.53.0
+
 
