@@ -2,80 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A8B606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86438606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MBS3iD+a;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=scXP8BDP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qe7gZQSO;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Csq82v2E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=s24QVB7qXncpXg+DDKWDbZ3KNq0jw7OEU2tcfRFtblQ=; b=MBS3iD+aS0LGiA
-	nW5Tc3vgY4SG8mKuRoVk2m71jOyro+3nMA0Jn9dEPfLmn8PPSvduvJaoLy/u4qozhe86/0ZmPj2j0
-	C1wzbdtzYawveUE0LJpWuMZMq3nEAX4nD0wuX7Rl+xO+a93G18n25XjOpzVaJntsMmDtFs5GGItFI
-	9TtQCSY5DaNDWB8lg0q2RxB6MqfTsOnmiFoHJbf9CJ+cGGv318JC0lUDNshpTPbvOIsnUWxsIsr9K
-	pj9RtihRYR0rj6zsWLsaXt1J2xuyWMOfw70PkgoqvkM2UtnVCQOtBp7OYFoBwPC/mmJgKd9nyqzzf
-	y3mJ08U7qPBZJhPUlTxw==;
+	List-Owner; bh=G4UXG0VMAMxfKCSEZOPnu6np5FADZFqaO1RD+JYLONw=; b=Qe7gZQSO/C0jOq
+	/AigyB67Eo01jA3cQ7TKhi5n0NRiiaNOeYLNdnxtSRTMLZKo3P/VFc3OBOywTAd27YW39MjShwZMO
+	8tlJh+zLuLzE3160RrxPrwPaYdNtpjmuh8XI1r2AcOVyFkI0ZHOA8slbEK0ROP350LgAgQJra8cAa
+	FYiFJ36R7d9Yzs4QQXncjWavZ7BIzpPt51HIdwch9Q3eUA9X480yFR8e9ji0CnbVLXT92REyZ+Ezf
+	oxD01KREmh29As1eJ4UmZhXx1MOvsVZGK4/LEV3csNEqPMfU9uaLpj+fjlNe/1TXLtEiIAA8/UR/l
+	2a+tSXjJZ5hXv08VEc0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsAn-000000038HZ-3dEm;
-	Mon, 30 Nov 2026 03:35:25 +0000
-Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
+	id 1xXrBH-00000002yj5-2QYU;
+	Mon, 30 Nov 2026 02:31:51 +0000
+Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsAj-000000038GI-1bbV
+	id 1xXrAt-00000002yHn-06bx
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 03:35:23 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=s24QVB7qXncpXg+DDKWDbZ3KNq0jw7OEU2tcfRFtblQ=;
-	b=scXP8BDPqlu/SpLg2RNbJjpiWlfX9FnbS1f1veAHkc5jm5N5GArOX9oVGshDJWWhte/iUQTEb
-	Gd2RADqxpcmWOSWkC+c+SFyuOKxsM15hXBE405Pdi2ABhYLXMHDaf+1so9n4ec1dAd9VgGZQ6mg
-	6ZAdpp5BdTRUD83HxPrx4Ms=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jd8lw2crJzRhsR;
-	Mon, 30 Nov 2026 11:34:52 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id D1D7740561;
-	Mon, 30 Nov 2026 11:35:13 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 11:35:12 +0800
-Message-ID: <a10363a6-a5a5-4ba6-b0f1-0ef641f83518@huawei.com>
-Date: Mon, 30 Nov 2026 11:35:12 +0800
+	Mon, 30 Nov 2026 02:31:30 +0000
+Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so402168a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:31:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796005886; x=1796610686; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G4UXG0VMAMxfKCSEZOPnu6np5FADZFqaO1RD+JYLONw=;
+        b=Csq82v2E25Wy/lwE/IjpmFyV+NhPIUWxqsOUGi7Uau5ifUWvrLcnyRbUMSvrCr+W31
+         LxzY4wq6ucf3OFgF/ajlstGEzrEZxeyNrsgcaXOoITD3w2Y/sps4c27/588zlvPWWRe1
+         6jwzdSVxA+eSWPUgPA4vHCo61H9yZwT4ZPbubblUNflL7prIli2xbr5h79i970wDSEC6
+         RzZFtiEtNo+gzeMJEuqOpqcntgF7xUr3GNCXu4WxzXvKk2vbUo5Eb3Jrj1EnvXbPUy/L
+         YUTCOXYMXaLwaxt9csY3BbNcQQQUNhtz/yow2w0mfEl+az7YGEg46A7ac/vXHrl0BxQO
+         KlNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005886; x=1796610686;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G4UXG0VMAMxfKCSEZOPnu6np5FADZFqaO1RD+JYLONw=;
+        b=RjKMk5vOXoV7VjMudSzNtXS1CD+e2lobtTRRPqzcQuUus6Rk2QDKzLVe+a3TdbsIXx
+         vtesL6qennQ4DYX2dQQIFuMFjncnLrDJmExniCSQjEQG0+zJo32mVhIjctfzpB+vbUly
+         dY0qA5vGN0Y9VbCgQtnKw6dkYGmViYrYzQImYHW+287FNcMkMj+PaGVBlRR2x5Wa9Nym
+         ZfjQWBiq1LQxKY9/UnazzPrJbt7/FD9c+NolcKDo5HlbkdlQee1J77+LhFIclDB7YP/O
+         iwGiA2MiCBuLyVckNNZ8f/soCDLxjrjlXkbSauKOAZ4gqm8dXHZEM7NExKUIs2b1KYyE
+         p2tg==
+X-Forwarded-Encrypted: i=1; AL+hErEUPP4LtNXrhXbQX9L26IDLXBbCdGtKu4fv6AgwuIvSdHyiB44bDDwr92c0uaUFElLLE5j6IYBh3E9HkOLTwPIf@lists.infradead.org
+X-Gm-Message-State: APuU4Z/vWQLhY0eCAeJDpqOnA6EUmCQ8e57Ef8Klkc205CekcdAJKNjm
+	I23LN7nVMnWoKExZ+2GwCZa6Eaoy6E0yzQMcezI1J2cTBQQWmnXV4nDef22XZkaaAjY=
+X-Gm-Gg: AZFdTZewG4nE9YS58hGpweqkzwGxcPLISdR+Rkr2Ys2aiH8OpYOycpIgYPij8fwleiC
+	6tUqKlwTxP/G2J6AKZ2K9MUuyzpvsK65BkKxK57Fb4YiUExT6pUGpcu9uhhjytQpqJNebbQemMh
+	r6P4WibBab+H3viPwSD4V5gmueKmzP6uYyVL3KcRrir1/znCin8Ck53Yi42k0h4BLKBIcplNTm1
+	es8bVf4bVdTqKPSUXmJypmZAEEVfpYjFxekrDyTzDBDcBoy9Xcdr2AzcKjDksPJG0PxPjRyLhx2
+	GAjhCLE7SEZEnUMACymuQldy3nr+VOuy3l8qbh7N+YtDfyBRFnBoZF7uM0xk9oGIS+7x9t+XmzT
+	QiuNLgNrQbNrcujKuKLG4vv9Uq9m4dQ0B17ALTzbUyoaz/LMPVOYaCNcH1iOVckqtb/EdsIh37e
+	RWG5nrfYlTCWnGLUDJ7m6wjvV1FwDfTIxgmJ1y1Mm8lRNaArxAZDHgerReahZJtDxQWzfmnb4tt
+	PwTpqrIeogK9W1UKYMdUHhG4AVQAMr3o7WE0l9CUq5vn+MUZUZrDAfU6SkLtASpJaMTD2xDG2py
+	SP4/hORjlhoGR2uc7aP7IWYmxSze/VzR5TDHJm+F8ReOPhooXUyizD24k6gHfT0EyqaIWAT4MiW
+	azJetPKvgPGxYiQ==
+X-Received: by 2002:a17:90b:5289:b0:3b3:8094:321d with SMTP id 98e67ed59e1d1-3b41c9080bamr31686562a91.32.1796005885831;
+        Sun, 29 Nov 2026 18:31:25 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.31.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 18:31:25 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	Dave.Martin@arm.com,
+	james.morse@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Cc: Yunhui Cui <cuiyunhui@bytedance.com>
+Subject: [RFC PATCH 09/13] arm_mpam: Separate request and internal PARTID limits
+Date: Mon, 30 Nov 2026 10:29:25 +0800
+Message-Id: <20261130022929.71748-10-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] arm64: entry: sdei: save and restore PMR for
- pseudo-NMI
-To: Ada Couprie Diaz <ada.coupriediaz@arm.com>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>, Vladimir Murzin
-	<vladimir.murzin@arm.com>, James Morse <james.morse@arm.com>, Usama Arif
-	<usama.arif@linux.dev>, Marc Zyngier <maz@kernel.org>, Kiryl Shutsemau
-	<kas@kernel.org>, Breno Leitao <leitao@debian.org>, Doug Anderson
-	<dianders@chromium.org>, Linus Walleij <linusw@kernel.org>, Peter Zijlstra
-	<peterz@infradead.org>, Thomas Huth <thuth@redhat.com>, Dawei Li
-	<dawei.li@linux.dev>, mrigendrachaubey <mrigendra.chaubey@gmail.com>,
-	<kernel-team@meta.com>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261123171557.140944-1-ada.coupriediaz@arm.com>
- <20261123171557.140944-3-ada.coupriediaz@arm.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261123171557.140944-3-ada.coupriediaz@arm.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_193522_227755_DA035EEC 
-X-CRM114-Status: GOOD (  23.14  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261129_183127_985755_09288C48 
+X-CRM114-Status: GOOD (  16.00  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,73 +122,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+PARTID narrowing allows an MSC to accept more request PARTIDs than it
+has internal configuration entries. Treat the request and internal
+PARTID limits separately: use the full request PARTID range for
+components using narrowing, while direct-index components remain limited
+by their internal entry count because the request PARTID directly
+selects the configuration entry.
 
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ drivers/resctrl/mpam_devices.c | 46 ++++++++++++++++++++++++++--------
+ 1 file changed, 36 insertions(+), 10 deletions(-)
 
-在 2026/11/24 1:15, Ada Couprie Diaz 写道:
-> When using pseudo-NMIs, the PMR affects if IRQs are disabled
-> and is not updated by the CPU on exception entry/exit. It must be saved
-> and restored to/from pt_regs, as the DAIF bits are, so that
-> `regs_irqs_disabled()` can reliably work with pseudo-NMIs.
-> 
-> We do so in the regular entry path, and set it to a known value
-> reflecting that DAIF is masking all interrupts.
-> Do the same for SDEI, as it can interrupt the kernel at any point
-> and does not mandate firmware to touch PMR, but does mandate masking DAIF.
-> 
-> This makes `regs_irqs_disabled()` reliable in the SDEI handler with
-> pseudo-NMIs enabled, which is critical as the return path to the kernel
-> depends on if the interrupted task had IRQs disabled or not.
-> This also avoids returning to the interrupted task with a different PMR
-> and a possible DAIF/PMR mismatch, as expected by the rest of the kernel.
-> 
-> Fixes: 133d05186325 ("arm64: Make PMR part of task context")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-> ---
->  arch/arm64/kernel/entry-common.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
-> 
-> diff --git a/arch/arm64/kernel/entry-common.c b/arch/arm64/kernel/entry-common.c
-> index cb122163a68d..91afd1a36ec6 100644
-> --- a/arch/arm64/kernel/entry-common.c
-> +++ b/arch/arm64/kernel/entry-common.c
-> @@ -1067,6 +1067,16 @@ __sdei_handler(struct pt_regs *regs, struct sdei_registered_event *arg)
->  	else if (cpu_has_pan())
->  		set_pstate_pan(0);
->  
-> +	/*
-> +	 * Regular kernel entry saves and resets the PMR to align with DAIF,
-> +	 * but __sdei_asm_handler() does not ; do it now.
-> +	 */
-> +	if (system_uses_irq_prio_masking()) {
-> +		regs->pmr = read_sysreg_s(SYS_ICC_PMR_EL1);
-> +		write_sysreg_s(GIC_PRIO_IRQON | GIC_PRIO_PSR_I_SET,
-> +				SYS_ICC_PMR_EL1);
-> +	}
-
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-
-> +
->  	/*
->  	 * Nothing saved the interrupted context's exception registers on the
->  	 * way in, and it may be in the middle of exception entry or return
-> @@ -1110,6 +1120,9 @@ __sdei_handler(struct pt_regs *regs, struct sdei_registered_event *arg)
->  	write_sysreg(far, far_el1);
->  	write_sysreg(vbar, vbar_el1);
->  
-> +	if (system_uses_irq_prio_masking())
-> +		write_sysreg_s(regs->pmr, SYS_ICC_PMR_EL1);
-> +
->  	return ret;
->  }
->  #endif /* CONFIG_ARM_SDE_INTERFACE */
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index d0b8f4c3f0c2c..4925b61be162c 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -1149,8 +1149,6 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+ 					  nrwidr) + 1;
+ 		}
+ 		mpam_set_feature(mpam_feat_partid_nrw, props);
+-		msc->partid_max = min_t(u32, msc->partid_max,
+-					msc->nr_intpartids - 1);
+ 	}
+ 
+ 	return 0;
+@@ -2952,6 +2950,24 @@ static bool mpam_component_all_mscs_narrow(struct mpam_component *comp)
+ 	return found;
+ }
+ 
++static u16 mpam_component_safe_partid_max(struct mpam_component *comp,
++					  u16 partid_max)
++{
++	struct mpam_vmsc *vmsc;
++
++	if (comp->uses_partid_narrowing)
++		return partid_max;
++
++	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
++		struct mpam_msc *msc = vmsc->msc;
++
++		if (msc->nr_intpartids)
++			partid_max = min_t(u32, partid_max, msc->nr_intpartids - 1);
++	}
++
++	return partid_max;
++}
++
+ bool mpam_component_uses_partid_narrowing(struct mpam_component *comp)
+ {
+ 	return comp->uses_partid_narrowing;
+@@ -3300,9 +3316,12 @@ static void mpam_enable_set_partid_narrowing(struct list_head *classes)
+ {
+ 	struct mpam_component *comp;
+ 	struct mpam_class *class;
++	u16 partid_max;
+ 	bool changed;
+ 
+ 	lockdep_assert_held(&mpam_list_lock);
++	guard(spinlock)(&partid_max_lock);
++	partid_max = mpam_partid_max;
+ 	partid_narrowing_enabled = false;
+ 
+ 	list_for_each_entry(class, classes, classes_list) {
+@@ -3334,6 +3353,16 @@ static void mpam_enable_set_partid_narrowing(struct list_head *classes)
+ 		list_for_each_entry(comp, &class->components, class_list)
+ 			partid_narrowing_enabled |= comp->uses_partid_narrowing;
+ 	}
++
++	list_for_each_entry(class, classes, classes_list) {
++		if (class->type == MPAM_CLASS_UNKNOWN)
++			continue;
++		list_for_each_entry(comp, &class->components, class_list)
++			partid_max = mpam_component_safe_partid_max(comp,
++								    partid_max);
++	}
++
++	mpam_partid_max = partid_max;
+ }
+ 
+ static int mpam_init_msc_partid_mappings(struct mpam_msc *msc)
+@@ -3783,14 +3812,6 @@ static void mpam_enable_once(void)
+ {
+ 	int err;
+ 
+-	/*
+-	 * Once the cpuhp callbacks have been changed, mpam_partid_max can no
+-	 * longer change.
+-	 */
+-	spin_lock(&partid_max_lock);
+-	partid_max_published = true;
+-	spin_unlock(&partid_max_lock);
+-
+ 	/*
+ 	 * If all the MSC have been probed, enabling the IRQs happens next.
+ 	 * That involves cross-calling to a CPU that can reach the MSC, and
+@@ -3802,6 +3823,11 @@ static void mpam_enable_once(void)
+ 		mpam_enable_merge_features(&mpam_classes);
+ 		mpam_enable_set_partid_narrowing(&mpam_classes);
+ 
++		/* All request and internal PARTID limits are now known. */
++		spin_lock(&partid_max_lock);
++		partid_max_published = true;
++		spin_unlock(&partid_max_lock);
++
+ 		err = mpam_register_irqs();
+ 		if (err) {
+ 			pr_warn("Failed to register irqs: %d\n", err);
+-- 
+2.39.2 (Apple Git-143)
 
 
