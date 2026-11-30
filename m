@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ABC606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A77606A33B
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xz1IPKfT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBAJwgWo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2FLhNJe1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nkzk2jez
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,54 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=L79MHChIfh/3AU8Mv31RE5HUu2ZaeZBErlKHhXDrKn4=; b=Xz1IPKfTTvqtSiERxdR9O7SdtR
-	InmVgtQXX+aIj1T5N/ey0HRb+ersrgrLW3Cup7yx4faHjOXkcvOUum7Y8XrkvNVO3ExE/DOtgHzHT
-	muMG3HjoSyewDImqx9OBrKUTI1ZTZeJ2eYUYke/h+ovFs+0QlTtPqoUJGeQrnNIPVhW8ArFGgLhAs
-	kJwXoNPR5Ps3dE6f3UhZJ3EZj2Fp/D+ilvhydXDWQEdA877gHZ5aSCyOMC3ByXdzFPwGTOJMrUUcs
-	EV3gNjL0ZRUYu5cGp0VwD0R0Bhtmv7tbNrDDhOA8ZAluafYd60/KAPyyeS8BoB/NsFQjYesIiPO7u
-	yIY++EZg==;
+	bh=kWMknUWfl1plmf6q31/O/DY0f0jatTQSS5eoMrBBw1E=; b=2FLhNJe113pF7oI3g6ya3cU9hm
+	kaTimQRkTxXjGTDlVX2HUI0sDxVeMaK/3nKOhUl1gpJJOZeT4Vw4RUn1CTCxnyoSMWV3eEzy8NuYt
+	mrdLPl9hA/twEbTupP0qSlaUCoJsWfRQybD5Igb0aAoS6wAHZQVyqmjZGm46B+46nhPhFodbiIpVz
+	D/wZP6R2rTI5EQKpgOuzW23EmcT29Yk4zYjA5x44oX1YZeUl4wSggKGduuEO2nBfLYh09v9R72Iwa
+	rVx9/p6m2QhpO+ocuQsY7HRsF5/GiD8Gnp4VWp8G5NJiPfxMm8hwI1H4qWnDqiuhb6F7U8S+Gu/Qy
+	NYgzNR9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqsg-00000002vTt-3x2R;
-	Mon, 30 Nov 2026 02:12:38 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xXqsh-00000002vU6-081d;
+	Mon, 30 Nov 2026 02:12:39 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqrx-00000002vAh-2BeG
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xXqrx-00000002vAQ-02Wi;
 	Mon, 30 Nov 2026 02:11:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3505D44973;
-	Mon, 30 Nov 2026 02:11:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435731F00929;
+	by sea.source.kernel.org (Postfix) with ESMTP id C17724494E;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6B81F00924;
+	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004713;
-	bh=L79MHChIfh/3AU8Mv31RE5HUu2ZaeZBErlKHhXDrKn4=;
+	s=k20260515; t=1796004712;
+	bh=kWMknUWfl1plmf6q31/O/DY0f0jatTQSS5eoMrBBw1E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WBAJwgWomFCiKd0o3V2eCA3B3Gc3O0U6kwPMBHDIJO7I3PTSqxCzp5S2VPWoMCHhk
-	 h+msJm/varyGRBqFq4nfQdPsP7LDscXzIRGdA6d0wnl8L11rnItGp3Utyi0p9xsW2L
-	 tMtVkzXhNgzMRGR+H0OZgMsGqMph/odDGkhMiSZS3QAJ6cFMvszEFHyOK6YbT9xoCo
-	 V2U/TlWtVUgTaWCxEGdkgIj6aMrjmOojz5xFGmWDMnViNG/5uRdaoGhhe/voc6tWvU
-	 NXSmJS9qYH9ZaFYSm4GvrM0+QJ4mGUI2+4V3sROkR3tK1DGB4ygY/wUcVsFdabD0fY
-	 rJCBZy4X29ELw==
+	b=Nkzk2jezQRyjziLp9cOmDQCq1JiFt01OCZR9sW7g0joQiR0fC+pqYCmX71ypCJTwa
+	 snhpi8QzRXD2ubbmBe0GB16EfwBJYy8GA/D4m8HhbADdqhJHk33EcmGxFt0GvwY7RR
+	 H2FSeOC1CSISTksuNe68Rose0d9386jETWiLsxxgapU8o50s5L7P0iCsbZli5qFAKF
+	 hTN9Dt6Xu0xvNef1ZA2yUhiSEcoLvlASMk0soLpIvSZvuMvITyPqr8D8bJLO8PQUHL
+	 F5FqIzei1T4hz0MR/BxUniETd/ypchJbbVCpSSkOUlovJmn/V7yl9cIkQ3Je1rVl1F
+	 Bjh7mGyNuaRTw==
 Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Fabio Estevam <festevam@gmail.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-arm-kernel@lists.infradead.org, 
-	Peng Fan <peng.fan@nxp.com>, linux-clk@vger.kernel.org, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Brian Masney <bmasney+clk@redhat.com>, imx@lists.linux.dev, 
-	Stephen Boyd <sboyd@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Frank Li <Frank.Li@nxp.com>, Russell King <linux@armlinux.org.uk>
-Subject: Re: [PATCH] clk: imx: Check the i.MX51 IIM clock before reading the
- revision
-Message-ID: <20261130-degu-of-utter-courtesy-5a00a3@quoll>
-References: <179598033589.2.9243721461155150068.pattern-ext-063.5@gmail.com>
+Cc: Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
+	Manivannan Sadhasivam <mani@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	Frank Li <Frank.Li@kernel.org>, linux-actions@lists.infradead.org, dmaengine@vger.kernel.org, 
+	Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH] dmaengine: owl-dma: Handle clock enable failure in probe
+Message-ID: <20261130-purple-woodlouse-of-freedom-cbecca@quoll>
+References: <179598034012.2.15395740333230434940.pattern-ext-109.16@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598033589.2.9243721461155150068.pattern-ext-063.5@gmail.com>
+In-Reply-To: <179598034012.2.15395740333230434940.pattern-ext-109.16@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,30 +78,28 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> During i.MX51 device-tree boot, mx51_clocks_init() enables the IIM
-> clock to read the silicon revision. If IIM gate registration fails,
-> clk_prepare() dereferences the error pointer and can fault during boot.
-> If preparing or enabling a valid clock fails, the code still reads the
-> IIM register and releases a clock reference it never acquired.
+> On S900, with firmware device links disabled, the CMU driver can unbind
+> after owl_dma_probe() gets the DMA clock and before it prepares it. The
+> clock framework can then return -ENXIO when preparing the retained clock.
 > 
-> Check the clock handle and cache the revision only after a successful
-> enable. Release the clock after the read. On clock failure, leave the
-> revision unknown and continue CCM and UART initialization. Make the late
-> NEON fixup use the cached revision and disable NEON when the revision
-> is unknown.
+> Ignoring that error can expose DMA channels without the required clock.
+> A later registration failure or device removal can also attempt an
+> unmatched clock disable and unprepare, which can trigger clock warnings.
 > 
-> Verification included source and
-> ARM object inspection, targeted ARM builds with CONFIG_NEON enabled
-> and disabled, git diff --check, and checkpatch. Runtime and hardware
-> reproduction were not performed.
+> Check clk_prepare_enable() and return its error after freeing the
+> descriptor pool. Keep clock teardown on the registration error paths,
+> where clock setup has succeeded.
 > 
-> Fixes: b8d4176fa59e ("ARM i.MX5: implement clocks using common clock framework")
+> Verification covered
+> the probe and remove paths by source inspection, git diff --check,
+> checkpatch, and an arm64 defconfig build of drivers/dma/owl-dma.o with
+> CONFIG_OWL_DMA=y. Runtime and hardware reproduction were not performed.
+> 
+> Fixes: 47e20577c24d ("dmaengine: Add Actions Semi Owl family S900 DMA driver")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  arch/arm/mach-imx/cpu-imx5.c | 41 ++++++++++++++++++++++++++----------
->  drivers/clk/imx/clk-imx5.c   |  3 +--
->  include/soc/imx/revision.h   |  3 +++
->  3 files changed, 34 insertions(+), 13 deletions(-)
+>  drivers/dma/owl-dma.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
