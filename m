@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AA3606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10A7606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 15:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EyZ6mLcM;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j2qwUt6F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NHRGtMlK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsOt3zUG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kN2q5lG4fYoEkkpoLyM64I55Iun1WcXjH/Ze6dv7kbU=; b=EyZ6mLcMDAn+VVJEU+HZtd8KWt
-	WOMFJu1TfJWNJlbHmSuOZyzmLQz/tiU1N3OoJ4mDN3CgfGdQV+Hf9xTZIOk6JvcNole2apwdp5yCd
-	66fisYpxX4Xpl6HoT/WeDwp93qLhpqNSgk9fxeY9yljgXm7FFZwtYIjANtXeRqC60bf3nufg854f2
-	nwocj6OqebKY6OOiGigzQL3zKHMl8dBfeg7VVmaJ7E5uWvW6DwzEhmfrfiUOadbJzDtxta0Ec/J0k
-	AYShjMv61BD4tAg+TV86Db7yaIQblcTP7/qE+P+Ol4bK49ikrfsxHCTr8CGZUyttaWXn1/4D1V/Ft
-	CywKUleQ==;
+	bh=lVXyBUEqfm0b6ef8AFn9HGcB/Ppx7bMsaoZqoccxTjc=; b=NHRGtMlKzs2gxLAcFsIz6ygrzu
+	iGNtHhQq9lHnjIrMDXb0ynJbZbqMMp9z7EfMHbvxd85qTa73JEkszMdh8Zt7WAcKRnFooV26d7Bjz
+	p9ZeTEfQoh4Pck0Owo8QA0Rsf3ZVIxVI25y+vr9PbL1Q7B5M9d7FAyyoxSIqai7//7OLtt5xRUOkw
+	k/iXrkG8b2SmFihwUtd/bktZU2Go1TjEqEdaWVigTvtZTCifDs5JSdBFml95zyG+P7MibVQbBTLCq
+	4/KCGjA/y9dtIDyL35hW3Mla5OoBmLxM0tj8mxa81R2lr99PmjHxAvUTDNfsvuLJXP9JQsp53ZtPw
+	6s+ULI4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY33e-00000004zzT-1PNg;
-	Mon, 30 Nov 2026 15:12:46 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xY34B-0000000503q-1tAk;
+	Mon, 30 Nov 2026 15:13:19 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY33Y-00000004zyw-0ZVB
+	id 1xY33i-00000004zzz-1RNq
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:12:45 +0000
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3B7014B0;
-	Mon, 30 Nov 2026 16:09:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796051400;
-	bh=gB13Q6mHLSFvZMXpRliOnKjXgK1eqxwEfRGk+90BWcQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=j2qwUt6FBe5sGo3p8tya/N6BwESmJWqjgg0CpHHF0GPJzTIJQ4GR0Pn8RWYB8Cc7x
-	 inB/sQxCJWDHS9sv8AYn4Q2tx5x5mXMXxNtMtj7nZ4XAxUccGDBxQayLfFUeutOzYb
-	 gVsYvbdW1qG5GaNOxPEPrC04ybmNC2Sr4QD7/fJU=
-Date: Tue, 1 Dec 2026 00:12:32 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 07/11] media: imx8-isi: Select MSB-aligned RAW input
- from pixel link on i.MX95
-Message-ID: <20261130151232.GC57763@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-7-46de1d24efd4@oss.nxp.com>
+	Mon, 30 Nov 2026 15:12:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 6760E61B0F;
+	Mon, 30 Nov 2026 15:12:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DD6C81F0092A;
+	Mon, 30 Nov 2026 15:12:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796051568;
+	bh=lVXyBUEqfm0b6ef8AFn9HGcB/Ppx7bMsaoZqoccxTjc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AsOt3zUGDnvVC9BvoBPxQpesXS/1ct/wQ5ZvWI814Ir1LZ0cPslQIOu+ny2haaECX
+	 Ux1+QN/tHHcn0GPXNhfvrsyS0B9dxwdNP193Trss+FPmkgeQinT01I8gtZnV9bO8pU
+	 ljQNXp3ifJrVoS6MBr/20/xWTuv2OaqFhGAstzi4XGHc80glKMfSuHx7ryv9GFSxIo
+	 U0mLayEc/bxb5yI6WGAT3F1WMaymyVnBrkTMOqgolMiZnAV9bwlhwwQQFe+70NYNDN
+	 bS1kUhMPg0oU2ySJRh4LcBISUOTsf4DjnZ/X/gUlOLEvWEIn5QmCCzWz8HNhF0ytzh
+	 fv/ogJpx1VL7Q==
+Date: Mon, 30 Nov 2026 16:12:44 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, 
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Christoph Niedermaier <cniedermaier@dh-electronics.com>, Marek Vasut <marex@nabladev.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Linus Walleij <linusw@kernel.org>, 
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, kernel@dh-electronics.com, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] gpio: tc358762: fix reset gpio handling
+Message-ID: <2j5ril5llrx63zfukensa44s6cc6hstuerswkmjce2jj7zl5lc@67pjm6ykyvbb>
+References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+ <20261125-tc3-reset-v2-1-32eefcaf1460@kemnade.info>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-7-46de1d24efd4@oss.nxp.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_071240_347355_A5B263CB 
-X-CRM114-Status: GOOD (  26.61  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261125-tc3-reset-v2-1-32eefcaf1460@kemnade.info>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,107 +78,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 16, 2026 at 11:28:25AM +0800, Guoniu Zhou wrote:
-> The ISI receives RAW data from the Pixel Link, whose alignment is
-> determined by the SoC integration. Before i.MX93, the Pixel Link
-> provides LSB-aligned RAW data to the ISI. Starting with i.MX93, both
-> LSB and MSB alignment are supported and can be selected via
-> CHNL_CTRL_RAW_IN_MSB_ALIGN, with the default keeping LSB alignment
-> for backward compatibility. From i.MX95 onwards, the CSI formatter
-> replaces the gasket and only provides MSB-aligned RAW data.
+On Wed, Nov 25, 2026 at 12:37:20PM +0100, Andreas Kemnade wrote:
+> Reset gpio is asserted when the chip should be active, deasserted when
+> the chip is enabled. That is the wrong way. Apparently users are working
+> around this by using GPIO_ACTIVE_HIGH to compensate for that bug but that
+> is not correcly describing the hardware.
+> Since this chip is used in a RPi Touchscreen hat, apparently with
+> devicetree overlays floating around, add a gpio quirk.
+> Also prepare for using the reset-gpio driver.
 > 
-> Set CHNL_CTRL_RAW_IN_MSB_ALIGN on i.MX95 so the ISI selects RAW
-> samples from the high bits of the Pixel Link bus.
-> 
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-
-I think this patch should go after 08/11.
-
+> Fixes: 3355f4ee561d ("drm/bridge: tc358762: Add reset GPIO support")
+> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 > ---
-> Changes in v4:
-> - New patch
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c   | 20 ++++++++++++++++++++
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  1 +
->  2 files changed, 21 insertions(+)
-> 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> index cc52a90c2477..b3f32b9796d5 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> @@ -303,6 +303,22 @@ static void mxc_isi_channel_set_panic_threshold(struct mxc_isi_pipe *pipe)
->  	mxc_isi_write(pipe, CHNL_OUT_BUF_CTRL, val);
->  }
->  
-> +/*
-> + * The ISI receives RAW data from the Pixel Link, whose alignment is
-> + * determined by the SoC integration. It originally selected RAW samples
-> + * from the low bits of the Pixel Link bus. Starting with i.MX93,
-> + * CHNL_CTRL_RAW_IN_MSB_ALIGN was introduced to allow the ISI to select
-> + * RAW samples from either the high or low bits, as both LSB and MSB
-> + * alignment can be selected in the gasket.
-> + *
-> + * On i.MX95, the CSI formatter provides MSB-aligned RAW data, so the ISI
-> + * must select RAW samples from the high bits of the Pixel Link bus.
 
-This comment is too verbose. It copies most of the information from the
-commit messages while that's not useful for the reader here. See below
-for a shortened message.
+I don't expect any major conflicts so let's queue this through the DRM
+tree.
 
-> + */
-> +static bool isi_raw_in_msb(const struct mxc_isi_plat_data *pdata)
-> +{
-> +	return pdata->model == MXC_ISI_IMX95;
-> +}
-> +
->  static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
->  					enum mxc_isi_input_id input,
->  					unsigned int vc,
-> @@ -357,6 +373,10 @@ static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
->  			val |= CHNL_CTRL_VC_ID_1(vc >> 2);
->  	}
->  
-> +	/* Select MSB-aligned RAW data from the Pixel Link when needed. */
-> +	if (isi_raw_in_msb(pipe->isi->pdata))
-> +		val |= CHNL_CTRL_RAW_IN_MSB_ALIGN;
-
-The helper function is used here only, you can just inline it.
-
-	/*
-	 * Starting on i.MX95, the ISI gasket is replaced by a Pixel Formatter
-	 * that unconditionally aligns data to the MSB. Configure the ISI to
-	 * select MSB-aligned data.
-	 */
-	if (isi->pdata->model == MXC_ISI_IMX95)
-		val |= CHNL_CTRL_RAW_IN_MSB_ALIGN;
-
-> +
->  	mxc_isi_write(pipe, CHNL_CTRL, val);
->  
->  	mutex_unlock(&pipe->lock);
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> index 5f66b7c9cd1c..35438abf3172 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> @@ -20,6 +20,7 @@
->  #define CHNL_CTRL_CHAIN_BUF_NO_CHAIN				0
->  #define CHNL_CTRL_CHAIN_BUF_2_CHAIN				1
->  #define CHNL_CTRL_SW_RST					BIT(24)
-> +#define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
->  /*
->   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
->   * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
-
--- 
-Regards,
-
-Laurent Pinchart
+Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
