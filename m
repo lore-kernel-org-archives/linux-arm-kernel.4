@@ -2,79 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9FA606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D774E606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 04:13:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bJvK9flo;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=puFU+uSj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WxlL1XUm;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AAiYRGlZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u4BuZTp9PWmlUD3dO39CPQerUyHF/WVhBN0vIaV8Ilk=; b=bJvK9flohUjsLTZ6WpuOdF4/rv
-	OjKI3hn8d2xbmiIzJYdvyY/hpJTYBy4kDYDSIhVnILdzn/KeQtT9RVlqrFylJGlCiP8LPevSls/Bg
-	1GG5fzZn1SQWRzZ6m8e4Gu94BPcKtB0F1/jrsYXpgycGg6oznmsXcDiY4qYIfImJ8EJ1SPxunGCDm
-	a/KWRcSl12KUuU8kt2DkyOiMetEh+FeB45ecAdC/+blN+LfaQBTBzXXoVA5Uu6bXhvzQkp+AyqofN
-	xD5HZMWQGVezDsTAYBBPyPoMWGPHJwXWkizn543bDrvD7cb7HsZAq7X7xU236Bo0FPm/Dcsvc3o4L
-	k7VfxVow==;
+	bh=Ud5jaW6/p6/GirLiV3/nLyaaIVFde0Vf873lrmvz1Vw=; b=WxlL1XUmdfqJZLabP3rZ3hIfXe
+	KP5uOXzkD4KxPtUdTPq+cXHtCOEIthnQu245v6/sk8MENg5Pp/WmBuAKHP0506eWVTPMkxeX3Zgap
+	bVF/+vaKSoV8YD0PMmL0s/UXOqdETKtM8oWVVcPvcHBosjsi0KczQCWy4tZsHKT9UVWIUnJmxgGgf
+	YSP4ECNSpgJ46+q9YOTnczygZEKVYI1FknR/x5SwFLItrv0LNa02JHvqn3DwNmzjQs4VAItAZFM63
+	4QZCcnX61AwhfuTwPmRtQ0rFw4deeuHrOifRCAUhqUz5oHfMAb81Kwdi0R2evKEhMUIhORJlM4/Hh
+	xjrvdebw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsGX-0000000395S-3r4o;
-	Mon, 30 Nov 2026 03:41:21 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xXslI-00000003BGx-1pSp;
+	Mon, 30 Nov 2026 04:13:08 +0000
+Received: from mail-dl1-x1236.google.com ([2607:f8b0:4864:20::1236])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXsGU-0000000393K-3yxq;
-	Mon, 30 Nov 2026 03:41:20 +0000
-X-UUID: e3d0845eec6f11f1a170bf5142e12a73-20261129
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=u4BuZTp9PWmlUD3dO39CPQerUyHF/WVhBN0vIaV8Ilk=;
-	b=puFU+uSjGNQi+yj/3i3n2oB5Fg+RASHCWdaqo3d5BwpOzmQBfk0C0xSa0z90oKS6d7ML/vcdNAUVzhyZhis8zGFVPkreyeAzHR6vanSBQFfsHmSBx/Sne+LwOb++9BRr/g6DXf8uMGUYSc8vsuP+3+HXUwXmsYt0kxRcgo0hlBE=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:ae37f8aa-1d4d-4f67-ab10-d7de648b6e0e,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:b0318ac,CLOUDID:e6f7f666-4b51-4c95-bb1b-80ac6aad9c96,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e3d0845eec6f11f1a170bf5142e12a73-20261129
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <faliang.wang@airoha.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1826655983; Sun, 29 Nov 2026 20:41:13 -0700
-Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 11:41:10 +0800
-Received: from mediatek.com (172.18.153.129) by mtkmbs13n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Mon, 30 Nov 2026 11:41:10 +0800
-From: Faliang Wang <faliang.wang@airoha.com>
-To: <netdev@vger.kernel.org>
-CC: <lorenzo@kernel.org>, <andrew+netdev@lunn.ch>, <davem@davemloft.net>,
-	<edumazet@kernel.org>, <kuba@kernel.org>, <pabeni@redhat.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	Faliang Wang <faliang.wang@airoha.com>
-Subject: [PATCH net 0/2] net: airoha: fix NPU mailbox and WLAN initialization
-Date: Mon, 30 Nov 2026 11:41:04 +0800
-Message-ID: <20261130034106.869059-1-faliang.wang@airoha.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xXslF-00000003BGY-0U0G
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 30 Nov 2026 04:13:07 +0000
+Received: by mail-dl1-x1236.google.com with SMTP id a92af1059eb24-15ea896ddc8so16395660c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 20:13:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796011984; x=1796616784; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ud5jaW6/p6/GirLiV3/nLyaaIVFde0Vf873lrmvz1Vw=;
+        b=AAiYRGlZ3Lm2Wbf3kxDeYrwJ3pxbjjOlLjf9HUDgWywcGOHRJwYhKCGZmHZzx8M3fp
+         HTG05wD4ltecDuAZK5/TUd7ZRF+lJ9kDs8qfrnsOs+sg+7FAm/zp6jIB4rH4OkAb0KiM
+         PWOwkBF9unDDypjI/xdBKZ1uiPIv2g0EtN07JBrOI3rrTUoUUi2zfXHg6O1p7e0MoWTG
+         kJiQ4W+7DI4QFXIbWysRTrFRCoIRQ/NkIp2tpOI8N+yd1puA3WWH+H0WgLUON7uMKfyM
+         wleS/A7fPIOLdeyl1NC+4XO0EsycpA8AHjUc3ObdNAbfGqL6M+Z/aKS+E/YIyHYRcGEF
+         0H6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796011984; x=1796616784;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ud5jaW6/p6/GirLiV3/nLyaaIVFde0Vf873lrmvz1Vw=;
+        b=RAbIhamXW7RCPwKdlYjbf+KgQ8r9WfdVCeujNkt8Yl45nUYzvi+dHGw2rWAvrWKUkW
+         hZKKR/z8X1vgIxUw1sxiYt/rOovP/97DdO0L16LWodZRjar6Wp5k0eeWQL9qoYBUfxRw
+         l7NXKQN+uJIvyD8/d2bZ1qx+y3ePc/V7LThhlRvyWKPpSEJCMPbi8df6l6ruY/Hkr/lZ
+         cVbt0Xr01JH7uYfQtmYFb6ZGw8ohRSn4f78dqVGakvMwKs+ga1Gfoayf515vPha4GlOm
+         2yxqQbOp2oxYc03YtToq5EfoCmHNaFOdWYONgK5lKl7iYMe6K5KJyE7eRsYZKswFb/ge
+         zHBg==
+X-Forwarded-Encrypted: i=1; AL+hErHaE3sQSN6Pkkc5itwHJfy+IvvA3dBw+dQJDpIqZPk5CoGjW8jiybo5I5ZeyBHtJ7rl5/+Kh+mGAUEzTv5TL3t/@lists.infradead.org
+X-Gm-Message-State: APuU4Z+tAB/kHb85B0Hx40gLEaj+uz3DCSP/eDHS0k1cxQrB9dIQtJu4
+	OECDubZVioAVem0WBMdQuS9eJ9LPg18TgycWMMbN9nt8tYFUIXxb8pEF
+X-Gm-Gg: AZFdTZe9mY5fKM5uAmuLqADekGtFA/BiAnWAqujFwJHVjMUotjX92WAKRAYYwPr3Vqj
+	QR8V6cQGmQviVQyWu5ppGM53KjL9iT3CM8mWkBeTv15As/X+hOVb57EaiHxiDQ1rFU9zczdMzr5
+	caEXVZjEvGzSqVXpABemrKl+M0bSqhVbdpBbS4lIgPLWKDRUA2yRzYZ3G4c0JIlphyzafbSFNZC
+	/mnmFq4OvCTObxarjmlNUOXrVwP1Xn60HcRrJlBfaqnT+B1iQLIdXWthd14wYW9iWOvLaKromvi
+	Oqug+RpnJIK6/XWiYJIonc7PjFEM8YPiTp5FPuxRvUYorSVis5Fmd1SerMB57Q0jGWrmKcULCzW
+	kMg9S17ATvYCXyPWdpVlV7rSFKgxzfT5m7baCVLH2V/aOxVe+p5EnVKKVRo6rn7ss+NyZ42V/2P
+	8YLiNgE+K0xfbTipF+Jd+hxhSofL2BzkNHK8EFqvsEq+XrZzLoYytGllU/l6evcq2lcJsR3FmT6
+	57trhQ4AfgAfFAFcyrqRDe4FmZsIWio7MjdR1MgcLMVe8d+XI5taIV+cScvg+dNjX8nrJmK401N
+	2yD9+N43Ei+Vh95y2FA3UqaodPGK+buNixvfS0Ex5AGFwL0TrOCcrBL1MM202JVdq2bzwg==
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:aa92:b183 with SMTP id a92af1059eb24-1b556898c1bmr32085936c88.15.1796011983660;
+        Sun, 29 Nov 2026 20:13:03 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm72090659c88.15.2026.11.29.20.13.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:13:03 -0800 (PST)
+Date: Sun, 29 Nov 2026 20:12:59 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Lukas Timmermann <foss@timmermann.space>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andi Shyti <andi.shyti@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	=?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
+Message-ID: <awz3XATT4k0l4T0Z@google.com>
+References: <20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+ <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_194118_996887_9AE450FE 
-X-CRM114-Status: UNSURE (   7.57  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261129_201305_158408_55E091A4 
+X-CRM114-Status: GOOD (  10.33  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,37 +107,26 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During automated reboot testing, NPU mailbox communication can fail
-intermittently and prevent Wi-Fi from coming up.
+Hi Lukas,
 
-This series contains two changes:
+On Sat, Nov 28, 2026 at 02:51:29PM +0100, Lukas Timmermann wrote:
+>  struct s6sy761_data {
+> -	struct i2c_client *client;
+> +	struct device *dev;
+> +	const struct s6sy761_bus_ops *bus_ops;
 
-Write the function information to CTRL(3) before updating the message
-counter in CTRL(2). This ensures that the function information is
-written before the NPU is notified of a new message.
+Would the driver benefit from using regmap instead of
+hand-rolled transport accessors?
 
-Retry WLAN initialization commands up to three total attempts, with
-a 10-11 ms sleep between failed attempts. Apply the same retry handling
-to the optional BA memory-region initialization command.
+Thanks.
 
-Faliang Wang (2):
-  net: airoha: fix NPU mailbox notification ordering
-  net: airoha: retry WLAN initialization commands
-
- drivers/net/ethernet/airoha/airoha_npu.c | 45 +++++++++++++++++-------
- 1 file changed, 33 insertions(+), 12 deletions(-)
-
-
-base-commit: e6474ead54b8acecb8b0462dde2d77f46d2b7dc1
 -- 
-2.43.0
-
+Dmitry
 
