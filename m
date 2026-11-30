@@ -2,78 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBC1606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35B5606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 18:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vv7I5RPe;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KD3z5Xa5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hgH6W+6I;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W9tvgmOP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TgaFMloBuPSjNF85thzFEhzl5fjy71xGMnMfj1+YwAI=; b=vv7I5RPeomqCDulJsdhgB/a2PT
-	jB8J/JcBjQKGf3oH+h2+eCHfaEyQVJnYC5Rgu25p350MzwcrLjO6M6pd84rWsCqWQcPSsnkZoBS7S
-	FkgP6E6QshewjU5j6EowJaTaqVgD1R6+DmepzF94nm0pCb5Q/ZvccKlL/JTH17rZZqjdeokL1b/Wy
-	1D/WL1CpEXCSSLh3JUGZwZWh6m+nYZpQ7297V9HdoIFyp0d/LJU0Y1Z3Ku69OO4lcft6r9ENExhVd
-	/oiv+XnRtmvoscBBKaCDMTOAjzEsHZZjOWEPRzHIRgAqIFR/p1VRDETt7hBhIrnOHFnnD3IIzjTgm
-	oFqP00Tw==;
+	bh=C8ue8zOfS3Vyhx+sgV6tOcKLVltdRWMuzLuedLKtw4U=; b=hgH6W+6I5dUZ/0pC7SgctsJqHY
+	7z2JERWrhDDrdfsJuduqGfs5vBI4UyziCzmS2WlishwtYjor4YDpGxHWOxbsHs3WozXXDhs7W3TVJ
+	NDxjithsfa4/lBtoFpijuPX1IrbIhD+KQHzN+90IoojuMNKnVNvVzL8n6GBJNx1yx98rnxMCnQLMB
+	0BYfE+qIU2jLBfb/u1evlHhcPHRQyY+aDKkxIyR/pkLywsFrqYMnolf0PVB41h++1WBNeStfAwXsI
+	gPuPg9T/OxuxM8fjQXulCACsI0Z7F0Km1piGA4ZRlCVUGBNGCiEE7sn/JzktP5J4i/SN+mnrAvIfH
+	J3jG99XA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6Ut-00000005hY3-2Pu5;
-	Mon, 30 Nov 2026 18:53:07 +0000
-Received: from out-121.mta1.migadu.com ([2001:41d0:203:375::79] helo=mta1.migadu.com)
+	id 1xY6LD-00000005gQb-0DeY;
+	Mon, 30 Nov 2026 18:43:07 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY6Uo-00000005hXa-3p43
+	id 1xY6KK-00000005gMf-35Nh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 18:53:06 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=7oY9m/3c+3q8hqeL6SJJlEn7rsv6yaxXfNSj/3yZEsI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796064777; v=1; x=1796669577;
- b=KD3z5Xa5Asv6lllHuRZ+Pn3ron7TmQ3GyPeE25/X4rF7vARY63x9M+qoK0V2XseyvvBZ0MG6
- c+2zHikIqGgH00/QfQJNKDiFhgn/EN6vsWtPegg9+5ahZnAGA/qzR30N0ssffIpozMBlNvrCvao
- 1bj/k+7qt/7QzOp7iFBY2A4A=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id f3cb28084c4e3d7a;
-	Mon, 30 Nov 2026 18:52:57 +0000
-X-Mizu-Trace-ID: f3cb28084c4e3d7a
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso61623e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 10:52:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEepKRCB/4aJdkkOP0PdhY0t9+qsnrqK41UQLIib3ZAsStSUQF7VBH3zKluc4m9lDB3GTra9FeP4wiWRd5DK5nz@lists.infradead.org
-X-Gm-Message-State: APuU4Z9f8S8AijjQx27uMAKiBFMby64OI3XuxcIwqGxUx93RuODyK0oe
-	Am3Ke0wbBqC5P6NeLtHVSAdiktua3LOtZGnbFeSbRGRIqJjJDg/kq39psjdjw45XaGI948XTo51
-	ONY2RuEZSODW+EpcaR6N0Hyv2Y6UGEkRiU6hpZDoR
-X-Received: by 2002:a05:6512:3d1d:b0:5bf:f0fb:2c9c with SMTP id
- 2adb3069b0e04-5c1c8256cebmr1133154e87.5.1796064771048; Mon, 30 Nov 2026
- 10:52:51 -0800 (PST)
+	Mon, 30 Nov 2026 18:42:15 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso100200125e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 10:42:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796064131; x=1796668931; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C8ue8zOfS3Vyhx+sgV6tOcKLVltdRWMuzLuedLKtw4U=;
+        b=W9tvgmOPE4R7Tdr2lLs4CAQ4+Wbw9bQ/C+TwJ4szWFCa4WH8GjvrbNdIYuH5WvpZMS
+         rRLh13r80EYLXDF+Wwci1TSRkjHLVJhgW8dPKD+1UlCc/oLXw5hvkq7FR7GyPAHlQem5
+         /Z2K0eZBu7tbydtsN7mHYWS8o733Q2yzOOO6EoOgozumTvnUsqGpQPZ1VGg3I5S4IDJI
+         zs6iJS91Pek7zdSmEhf7WuvbkxicVEfQIxKq2y4JMsKKovANB/10mv4C1w+CzqyVJA8a
+         DTnT6+IvukrttO3OR7mJvwe7PWLhbWutS4m9j7aGL8bNa4aXHO1HXFzkCpdB+bL5rcz4
+         zGSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796064131; x=1796668931;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C8ue8zOfS3Vyhx+sgV6tOcKLVltdRWMuzLuedLKtw4U=;
+        b=SH4+A3f1Eq4KqKqCFO+URQ7/axVAEGLXdaH/GGueqtvIlkgBavED1Z6uNHHyYacqPO
+         m4kNwnnUsXlPrQl8zFZq9V+2dWOrhbfAktP+nVuWJsDsCJbKT6rlERxx6MYf/hBB2MJl
+         rqlY47jD3CUzNKA5XudeVuEvC84cqHkkMweghGSdxSiVZO7HlGUCwV8xF3GNnTzduRrt
+         Mfu+k73JuMdhv4jocbaoHdvrYSf/KYo+8ME1007xKDliZqSNxeoVaQLYaxdKBFY6S/yD
+         x8hp3MycAo4t11KureNR6Fym8+WvMHKFyLBANaPkRi2rVhbx9AuuYzz2W4fM33/dzdyb
+         tSCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHVF0kREddx/Zb1laudmr1yZU/xPGrA6Kmh57XpwqljAn6hni6UbsG1MXHts/bMvEwf1VL54DTAlu1KwQbTSTm8@lists.infradead.org
+X-Gm-Message-State: APuU4Z9RF8Q+wIrokP5dOaTSSYnTeX8Pw7a+a8VJ04w/VNuIer70Gzk+
+	kjLlviuatIkziyjFUYn1Lhp9KWVwPWUWqafmVgKHrTnG8so4XjiR/e8VAzAzswYFVg==
+X-Gm-Gg: AZFdTZcsS4SpyfivIKjm25j8XG1OhQ502hO2gFf9fwDlkoJFy45MAS+/dfjzX65SL+s
+	NCDOjHkv/YgnlrO05JptNxnhT8gaZxei8EFpgByGFSHbqUWAQTnUni91P5nl0T2JON3Lj1j+4CV
+	bqyBCm0pgHjntlBdjTaNOftTbYMou6YssV8Ng30JfoYGWfppeOobyDE/DhfszpIypAM0c+MrPb8
+	7+iwvUMG0Yqpg/hQaPlKinx9nX5ubZC633cK5IWWXrxcvbAsvgZP7ZjPoJC3Inv5zUkeOPJMcTV
+	iaWiPh150zStKL6J/fufrk7F+wjabfK8mmeX32kTi9vBzxC/FLIFTxzFBuEv5dYaDeGUOKjcscX
+	L13Y8/8X+rO+H2NA0KKTJQGnDlIGg6vYAgwY2yUZtuz7NyeQH+99/dOWCJ6KAX1BFVimmGNm7eu
+	Iev5WoOJtolP2yjlBwTY5aJzRJQdEP7HmQ4CaBUupV3wNUsTFD2cef+teNcK+hlx30m1KTVMIrP
+	KP/GhD9yqqaS835bt+3hDcPVxOqV/Bf4YNG9aQ9iutrD/SBrjTcoz5P6a/Tjzrv4TqGR7ENS12y
+	WENRzLG95uUr3jENuLEV2e4Xi0BEzS1kTAPJaQVnoMR782pSgjQwgO1tqGh6RNu78jRNgX7B+g7
+	7hPDGS5+gKvP9vASH2U+fx8gYRmI2XwCRqHDDEQqX2FQ=
+X-Received: by 2002:a05:600c:848a:b0:4bb:6626:5a25 with SMTP id 5b1f17b1804b1-4bb88813462mr581782765e9.20.1796064130411;
+        Mon, 30 Nov 2026 10:42:10 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm650143205e9.0.2026.11.30.10.42.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:42:09 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:42:06 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Will Deacon <will@kernel.org>
+Cc: catalin.marinas@arm.com, rafael@kernel.org, mark.rutland@arm.com,
+	lenb@kernel.org, pavel@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, thierry.reding@kernel.org,
+	rppt@kernel.org
+Subject: Re: [PATCH v1 3/4] arm64: mm: Introduce linear_map_needs_set() helper
+Message-ID: <aw3Dfu7zspuXgVIC@google.com>
+References: <20260918131656.3710047-1-vdonnefort@google.com>
+ <20260918131656.3710047-4-vdonnefort@google.com>
+ <awmfdBx229aZCn9Y@willie-the-truck>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130155710.2371874-1-vdonnefort@google.com> <20261130155710.2371874-2-vdonnefort@google.com>
-In-Reply-To: <20261130155710.2371874-2-vdonnefort@google.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Mon, 30 Nov 2026 18:52:14 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTyLhgRx_akZHdDTbxbF5xPwR24nZhEUW4Dyegttf7haHg@mail.gmail.com>
-X-Gm-Features: Aa3M54qXJu_3xh_ZxCyCWV4-8BAPfclXqiPiugi84dBrGAzRnC8LeaXWn0sm6us
-Message-ID: <CA+EHjTyLhgRx_akZHdDTbxbF5xPwR24nZhEUW4Dyegttf7haHg@mail.gmail.com>
-Subject: Re: [PATCH v5 01/25] KVM: arm64: Prefault host stage-2 entries on
- block split
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com, 
-	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, 
-	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com, 
-	qperret@google.com, weilin.chang@arm.com, Keir Fraser <keirf@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awmfdBx229aZCn9Y@willie-the-truck>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_105305_144357_DC14DDF1 
-X-CRM114-Status: UNSURE (   8.92  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_104212_939995_212F7956 
+X-CRM114-Status: GOOD (  23.45  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,34 +107,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vincent,
-
-On Mon, 30 Nov 2026 15:56:45 +0000, Vincent Donnefort
-<vdonnefort@google.com> wrote:
 [...]
-> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-[...]
-> +static void stage2_map_prefault_idmap(const struct kvm_pgtable_visit_ctx *ctx, kvm_pte_t *ptep)
-> +{
-[...]
-> +        /*
-> +         * Shared walks not supported: cannot rollback refcounts on break
-> +         * failure.
-> +         */
-> +        if (counted && WARN_ON_ONCE(kvm_pgtable_walk_shared(ctx)))
-> +                return;
 
-Could this return an error, rather than WARN_ON_ONCE()?
-stage2_map_walk_leaf() already frees the new table when the break
-fails, and could do the same here.
+> > +/*
+> > + * True if the linear map needs to be modified for one of the following
+> > + * features:
+> > + *
+> > + * rodata_full and DEBUG_PAGEALLOC need to protect/unprotect pages in
+> > + * the linear map.
+> > + *
+> > + * KFENCE pool needs to protect/unprotect pages in the linear map if
+> > + * initialized late.
+> > + *
+> > + * Realms need to mark pages shared/protected in the linear map.
+> > + */
+> > +bool linear_map_needs_set(void)
+> > +{
+> 
+> nit: I'm not a big fan of this function name, but see below.
+> 
+> > +	return rodata_full || debug_pagealloc_enabled() ||
+> > +	       arm64_kfence_can_set_direct_map() || is_realm_world();
+> > +}
+> > +
+> >  static inline bool force_pte_mapping(void)
+> >  {
+> >  	const bool bbml3 = system_capabilities_finalized() ?
+> > @@ -785,7 +803,7 @@ static inline bool force_pte_mapping(void)
+> >  		return true;
+> 
+> This 'return true' above is part of a check for debug_pagealloc_enabled(),
+> which is now redundant because you've added that to linear_map_needs_set().
 
-Cheers,
-/fuad
+The redundant debug_pagealloc_enabled() is the one in linear_map_needs_set(). I
+believe this one is necessary because we must force PTE regardless of bbml3.
+
+> 
+> >  	if (bbml3)
+> >  		return false;
+> > -	return rodata_full || arm64_kfence_can_set_direct_map() || is_realm_world();
+> > +	return linear_map_needs_set();
+> >  }
+> >  
+> >  static DEFINE_MUTEX(pgtable_split_lock);
+> > @@ -1203,7 +1221,7 @@ static void __init map_mem(void)
+> >  
+> >  	arm64_kfence_map_pool();
+> >  
+> > -	linear_map_requires_bbml3 = !force_pte_mapping() && can_set_direct_map();
+> > +	linear_map_requires_bbml3 = !force_pte_mapping() && linear_map_needs_set();
+> 
+> That looks pretty odd now that force_pte_mapping() calls
+> linear_map_needs_set() under the hood.
+> 
+> I wonder if you should avoid introducing the new function and just put
+> the logic in force_pte_mapping() instead? You could rename it to
+> linear_map_force_pte_mapping().
+> 
+> Then map_mem() just needs to check force_pte_mapping() whereas
+> can_set_direct_map() is force_pte_mapping() || has_bbml3().
+> 
+> Will
+
+I am not sure we can get by with just linear_map_force_pte_mapping(). When
+false, we still need to distinguish if this is because we have no feature that
+requires PTE level mappings or if it is because we might be BBML3.
+
+How about something like:
+
+  static inline bool linear_map_needs_split_or_ptes(void)
+  {
+  	return rodata_full || arm64_kfence_can_set_direct_map() || is_realm_world();
+  }
+
+  bool linear_map_force_pte_mapping(void)
+  {
+  	...
+  	return linear_map_needs_split_or_pte();
+  }
+
+And then perhaps this map_mem() snippet is easier to reason about?
+
+  void map_mem()
+  {
+  	...
+
+	if (linear_map_force_pte_mapping())
+		flags = NO_BLOCK_MAPPINGS | NO_CONT_MAPPINGS;
+	else if (linear_map_needs_split_or_pte())
+		linear_map_requires_bbml3 = true;
+  
+	...
+  }
+
+-- 
+Vincent
 
