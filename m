@@ -2,115 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD63606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2600A606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 03:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r76Re5BH;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=hW21y+pR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jniWj6B4;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=s0Mbg8WO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=; b=r76Re5BHNpvW2f
-	2/XA/qzS1J9tcgYjo0VN285Nhm4SkpD8SETErNZ97tL/YJpZgEhAvFkjmvazvX4Z0aMoCXgxZnh0r
-	e7m9GH6tn2qx3t/Rj2jg3m49tDSMxanCiKkKSt0KzBEquz59COe9rbcZ12Iso/Z6bUi3v/R/xif6C
-	Y11WngiDli5PH40U7/vSXOkTSsFsJk8wTOiauB2YKy0NKwUj+qwXK90tNcYSYYHAdGrGyPsb+deRh
-	83763UAJsoYEjWvRfPtNvAJweZ0fjAZHssyXTHAx52u67VzheHWO/BuDykp+zvXs+hTtNWvOOhvfB
-	Lz7KWQ3dz+2o/foMIV9Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=08yWwLtGo/doVXBOyJcr+delXW+Se4fpsIs2e/HCD1g=; b=jniWj6B4xqC09lBqFqlAx+vqFQ
+	XkoFdQRbMFA7hjqMADj9f6u72cktBKSh7iN9GJLO/jN2ok1wYO7OR1NejrN2pIZwnApw/XRJd5EJ1
+	K/2lttio/2MYpsTXz0F0pjep7EV06voybKtOruCWb2TIC1vxLGtPNdD71RATh167tYMyclLzT+sOX
+	6+kcFCU6Y76/tN/7mhlCdn1bnJrt5dfflpuaNvawRlKS4fTVxgEqqemyCrCvTviA1dK5kkMMbAVnX
+	quA1C8EGmsZhO/k/Zwc/L/PuOEpyojK/FJUcPT9RH4Y3Wo9SYK4gxCbdReDgs/A8X66EzekC4cMKH
+	616AZl/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrAR-00000002xmg-2egg;
-	Mon, 30 Nov 2026 02:30:59 +0000
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+	id 1xXs1U-000000036IS-2DQs;
+	Mon, 30 Nov 2026 03:25:48 +0000
+Received: from [113.46.200.217] (helo=canpmsgout02.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXrA0-00000002xRg-3Etf
+	id 1xXs0x-000000035vL-3wBy
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:30:35 +0000
-Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so6329371b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 29 Nov 2026 18:30:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796005832; x=1796610632; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-        b=hW21y+pRsfsDV/6i/V+n3bcVTXoDbj720fB74VXK1Lc2K9PPs8Uh1hmJyHoqyHeiJV
-         l7ujQ1+JlxhoX55+FVhrZsHuxiF8TJFLYm1hkfd6y6QzhRk09xPitnrWHQb81SJK+nYl
-         c90VjrJJC9F5ek39CO6C4xPqI929K9XSBCNmUnjQQMuNXlHurpFYB3jqqCEuX6DG8bPT
-         2QuVaAphjQVTywM43hIyBAkirdAnDsr7FGKLRF/Ff/IoY6zTw3Gy8AE1GKCz5oqKzQBb
-         M/vpDaa6tdHoXW0CNkt+XRXkT7PV3WfpU9bbDUNTxcW5DcEPadZ/HYd61sh/fpqja1Q/
-         V3VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005832; x=1796610632;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=csoNd3S5tn8gGsHcMOkvk1N3Xrdx6Zc1j9E2v+QAfEs=;
-        b=f2YquPLwWS5DCiXfFqqxNIer6e+5YESSd5mIYn3aUHWEzYmORTnb7SmBNALBXy1c/l
-         /YcK1EmcqhoNgoq6cNakQ/bP4cWE9sDzKmXiTnM3aJ2BcqlrvbRXnafOJMEgHOPpkapR
-         q6D6fbLzApajhNX4sJdq07D2kH9WlKIV8K/nuCm0U58eK323mDlW8e2akkUfnRW5L4M5
-         WhZkp1wZRnt6TySci1o9OTRG4lKj+YwWcHawPoHEz2IRBhL/a1WQOJSHnPETTW/SapGg
-         9WuR9qyaY3FKcBZKzfbBzps/rsn7BprHU6vzeRFhE9NtHfXpJXC99YmBd0/uwlFqabk5
-         EjAg==
-X-Forwarded-Encrypted: i=1; AL+hErGspyrOLqUCkDXqMOoRWZ/1p51/nq30cg6ZbusDTSqRC5owaUeSXB9bFcdeui8xlhDXXDcBrC9rRWa6/I28e5Qe@lists.infradead.org
-X-Gm-Message-State: APuU4Z/CKjd+IMZzxFEKgiSpCIXMWpDjZxxFXZh5X5kbtDboZmdcQAAm
-	QnPas/0LgQtHqFUzmqJPNJwSpfO9QcKVdAMmgEBWZmjFT9KuN3oGqt5rkN0U2/5NBZM=
-X-Gm-Gg: AZFdTZcNmuNeB9Olt7lkvRn7oLnlkgtmiwnTwevtN9LoqfS7eUbic11QwxYBlPebAnG
-	PJM7V1hCuMS7FYdecrWxA3dCJajVIyF5i4uFW/tA+Ipl312iO5rwNy59XieY7AqtYNBNL+Okd/k
-	Yd3KSTc4NcN1ALRLCj5G/gqV9tmZWLO1EZdhejUSKYtQhMG7w7LfMDGVoT/PKtL9IjvatOLCQr+
-	paqJlEZC5Ev4fWGDHpLgRJ+a/BQH8/QmQ6hnNFrQRevZA6dmOrtXTvw2Tjd6/QE2anyfXIfuttb
-	LwePxtQ/H90CBYipOlUNJ06O+0GZkFaUrnR8G306ZzghcaLqNtgdDb3afO0Iy/uBx8ExhLOo8/G
-	RPnoQZaTUGqaWedLhQnsTGMByYApU7h9oUkrwSA4aZBAO98aQ1yYYnQeGhUWZCDksceRPzX8RZ8
-	JcEBfEbMwHuqSVEn3rZ6X9bEtnRdYzDEVaPS6Eb8tf7bj35Kg0mDtAtamHzl6W3N00ucsqNbTop
-	RJbcPK0GH1ocmfEwj6W9bACx7LZUBmgyKS7phZnoAUYP6Rn2bhBqUXTfvPBXZMGeDbGzIyWuHtE
-	3pG5C8aaKWs/v7uRzOWEIX3lbjvx4pN3UlzbZcYoF+Hby+DkJLX3Tu3R3KIeU/1Cqxxs
-X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr34025499a91.11.1796005831567;
-        Sun, 29 Nov 2026 18:30:31 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b495035339sm37055744a91.0.2026.11.29.18.30.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 18:30:31 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	Dave.Martin@arm.com,
-	james.morse@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Cc: Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [RFC PATCH 03/13] resctrl: Add a release hook before logical control ID reuse
-Date: Mon, 30 Nov 2026 10:29:19 +0800
-Message-Id: <20261130022929.71748-4-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261130022929.71748-1-cuiyunhui@bytedance.com>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
+	Mon, 30 Nov 2026 03:25:19 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=08yWwLtGo/doVXBOyJcr+delXW+Se4fpsIs2e/HCD1g=;
+	b=s0Mbg8WOFWApn5C0xablrbqNKRpnz5NlTfM/DXlINqgYp63mtY+UgYHxg+31GI3xiIGAdJAHu
+	0HCWtCdYC3j4hyorpFNtsSh4I4IgQl1amfktrCRWjSolA2IjqW6eKIepXrTgp/R1rWdz2YLlDvK
+	bDTTiDBnaLo8qgGFyjrN4gc=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jd8W56GvJzcZxm;
+	Mon, 30 Nov 2026 11:23:45 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1A20B4056E;
+	Mon, 30 Nov 2026 11:25:00 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 11:24:59 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<Dave.Martin@arm.com>, <james.morse@arm.com>, <babu.moger@amd.com>,
+	<fustini@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <tglx@kernel.org>, <mingo@redhat.com>,
+	<bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <tan.shaopeng@fujitsu.com>, <quic_jiles@quicinc.com>,
+	<x86@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [PATCH 00/12] fs/resctrl: Support mba_MBps on MPAM
+Date: Mon, 30 Nov 2026 11:24:35 +0800
+Message-ID: <20261130032447.3400694-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_183034_320737_22CBB7F9 
-X-CRM114-Status: GOOD (  16.64  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261129_192516_368100_C130ABC6 
+X-CRM114-Status: GOOD (  22.20  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,117 +80,190 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A logical control ID may be reused after its group is removed, but any
-remaining controller mapping would make the new group select the old
-policy. Add a release hook after tasks and CPUs leave the group and
-before the logical ID is freed. If release fails, keep the group and ID
-for retry; apply the same rule to failed group creation by quarantining
-an ID whose entries cannot be released.
+Resctrl offers two ways to describe an MBA policy:
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/x86/kernel/cpu/resctrl/ctrlmondata.c |  5 +++++
- drivers/resctrl/mpam_resctrl.c            |  5 +++++
- fs/resctrl/rdtgroup.c                     | 16 ++++++++++++++--
- include/linux/resctrl.h                   |  3 +++
- 4 files changed, 27 insertions(+), 2 deletions(-)
+- The percentage interface writes a fraction of the maximum bandwidth
+  into the hardware control register.
 
-diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-index f6ecbf10ca700..4635069df6174 100644
---- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-+++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
-@@ -118,6 +118,11 @@ void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
- {
- }
- 
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
- u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 			    u32 closid, enum resctrl_conf_type type)
- {
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 9d34b1c214d32..72b4f2b2e4b6e 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1562,6 +1562,11 @@ void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id)
- {
- }
- 
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id)
-+{
-+	return 0;
-+}
-+
- void resctrl_arch_reset_all_ctrls(struct rdt_resource *r)
- {
- 	struct mpam_resctrl_res *res;
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index caa9fe68308e5..30dfdc1edbf00 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -4125,7 +4125,11 @@ static int rdtgroup_mkdir_ctrl_mon(struct kernfs_node *parent_kn,
- out_rmid_free:
- 	mkdir_rdt_prepare_rmid_free(rdtgrp);
- out_closid_free:
--	closid_free(closid);
-+	if (resctrl_arch_release_ctrl_entries(closid))
-+		rdt_last_cmd_printf("Control ID %u quarantined after failed creation\n",
-+				    closid);
-+	else
-+		closid_free(closid);
- out_common_fail:
- 	mkdir_rdt_prepare_clean(rdtgrp);
- out_unlock:
-@@ -4209,7 +4213,7 @@ static int rdtgroup_ctrl_remove(struct rdtgroup *rdtgrp)
- static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
- {
- 	u32 closid, rmid;
--	int cpu;
-+	int cpu, ret;
- 
- 	/* Give any tasks back to the default group */
- 	rdt_move_group_tasks(rdtgrp, &rdtgroup_default, tmpmask);
-@@ -4231,6 +4235,14 @@ static int rdtgroup_rmdir_ctrl(struct rdtgroup *rdtgrp, cpumask_var_t tmpmask)
- 	cpumask_or(tmpmask, tmpmask, &rdtgrp->cpu_mask);
- 	update_closid_rmid(tmpmask, NULL);
- 
-+	ret = resctrl_arch_release_ctrl_entries(rdtgrp->closid);
-+	cpumask_clear(&rdtgrp->cpu_mask);
-+	if (ret) {
-+		rdt_last_cmd_printf("Failed to release control ID %u: %d\n",
-+				    rdtgrp->closid, ret);
-+		return ret;
-+	}
-+
- 	rdtgroup_unassign_cntrs(rdtgrp);
- 
- 	free_rmid(rdtgrp->closid, rdtgrp->mon.rmid);
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index db6558a8f47eb..495acf2f83ce6 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -424,6 +424,9 @@ int resctrl_arch_commit_ctrl_update(u32 logical_ctrl_id);
- 
- void resctrl_arch_abort_ctrl_update(u32 logical_ctrl_id);
- 
-+/* Retire entries before ID reuse; partial cleanup must be retryable. */
-+int resctrl_arch_release_ctrl_entries(u32 logical_ctrl_id);
-+
- bool resctrl_enable_mon_event(enum resctrl_event_id eventid, bool any_cpu,
- 			      unsigned int binary_bits, void *arch_priv);
- 
+- The MBA software controller (mounted with -o mba_MBps) takes an
+  absolute target in MiB/s and adjusts that percentage based on the
+  MBM counters sampled once per second.
+
+A percentage alone is not enough for an absolute budget. The bandwidth
+it corresponds to depends on the memory frequency, the channel count,
+the number of threads generating traffic, the access pattern and the
+traffic of other groups, and neither MPAM nor x86 reports the maximum
+bandwidth in MiB/s. x86 has had the software controller since 2018;
+MPAM has never been able to use it. This series makes mba_MBps work on
+MPAM.
+
+What this series does
+=====================
+
+MPAM refuses mba_MBps in two places:
+
+- Its MBM counters are assignable, and supports_mba_mbps() refuses the
+  option when they are.
+- Its maximum bandwidth control is a soft limit by default, which can't
+  hold a single requester down to the target.
+
+MPAM also makes three generic defects in the controller reachable:
+- With a 16-bit fraction min_bw rounds to 0%, so the estimate oscillates
+  and can divide by zero.
+- A failed counter read is turned into a huge bandwidth.
+- writing the control register sleeps while the worker holds the RCU
+  read lock.
+
+The patch organization is as follows:
+
+- Patch 1-4: Fix 3 bugs related to MPAM MBps.
+
+- Patch   5: Fix MPAM so that adopting a configuration feature with its
+             reset value is programmed into the  hardware.
+
+- Patch   6: Add resctrl_arch_rmid_valid(), so that an architecture can
+             refuse the RMIDs resctrl would otherwise allocate, without
+             changing the rmid_idx space.
+
+- Patch   7: Make the default counter assignment mode generally
+             available. (Ben)
+
+- Patch 8-9: Refuse mba_MBps where only the soft limit is implemented.
+             And uses that to set MBW_MAX.HARDLIM while the controller
+             is enabled.
+
+- Patch  10: Extract the counter assignment mode switch from the
+             mbm_assign_mode write path into a helper of its own.
+
+- Patch  11: Allow mba_MBps with assignable counters: mounting switches
+             to default mode, and restores the mode when the umount. The
+	     mode cannot be switched back while the controller is enabled.
+
+- Patch   12: Add KUnit tests for the cap and the hard-limit merge.
+
+On x86 the new hook is a no-op, and nothing else changes: the only
+systems with assignable counters refuse the controller, as their MBA
+is not linear.
+
+Testing
+=======
+
+With the MPAM MSC model in QEMU:
+
+- From a ~9600 MiB/s baseline, a 7000 MiB/s target converges to
+  ~6945 MiB/s, and a 9000 MiB/s target to 8630-8770 MiB/s.
+  mbm_assign_mode shows [default] while the controller is enabled.
+
+- Writing "default" to mbm_assign_mode on a plain mount caps the
+  groups: with 8 counters and 32 PARTIDs the numbers go from 32/32 to
+  8/8 CLOSIDs/RMIDs, and writing "mbm_event" restores 32/32. While the
+  software controller is enabled, writing "mbm_event" is refused, with
+  an explanation in last_cmd_status.
+
+- A modelled MSC that implements only the soft limit refuses the
+  mba_MBps mount, while a plain mount succeeds.
+
+- With 8 counters and 32 PARTIDs, an mba_MBps mount reports 8 CLOSIDs
+  and 8 RMIDs, 7 groups can be created, the 8th mkdir fails, and a
+  group with a 5000 MiB/s target is throttled.
+
+- With 8 counters and 32 PARTIDs, a plain mount, an mba_MBps mount
+  and a plain mount again report 32/32, 8/8 and 32/32 CLOSIDs/RMIDs.
+  During the mba_MBps mount, mbm_assign_on_mkdir, available_mbm_cntrs
+  and mbm_L3_assignments fail with -EINVAL and an explanation in
+  last_cmd_status.
+
+- With 4 PMGs and 64 counters, a plain mount reports 32 CLOSIDs and
+  128 RMIDs, an mba_MBps mount reports 32 and 64 and allows one
+  monitoring group per control group, and a plain mount after it
+  reports 32 and 128 again.
+
+- The MPAM KUnit tests pass (including the new ones).
+
+Kunpeng HIP12(32 CLOSIDs and 4 PMGs, 128 RMIDs):
+
+- Baseline with no limit is ~82 GB/s:
+  - A 49 GB/s target converges to ~40 GB/s.
+  - MBW_MAX is written with HARDLIM (bit 31) set throughout.
+
+- On a plain mount resctrl starts in mbm_event mode.
+
+- With the software controller enabled the mode is pinned:
+  - An mba_MBps mount shows `[default]`.
+  - Writing `mbm_event` is refused, `last_cmd_status` reads
+    `Unsupported assign mode`.
+  - Writing `default` succeeds as already the current mode.
+  - `event_filter` under `info/L3_MON/event_configs` returns -EINVAL
+    with an explanation in `last_cmd_status`.
+  - `num_rmids` reports 128 in both modes, which is 4 PMGs x 32 CLOSIDs
+    either way.
+
+Changes in v1:
+- Drup RFC tag as the discussion has been quite clear.
+- Make the default counter assignment mode generally available (Ben).
+- Refuse switching to "mbm_event" while software controller is enabled.
+- Switch the assignment mode from set_mba_sc() through the same path
+  as the mbm_assign_mode file, so that the policy lives in resctrl.
+- Treat adopting a config feature as a change.
+- Record only whether the hard limit is implemented.
+- Make resctrl_find_cleanest_closid() skip a CLOSID whose allowed RMIDs
+  are all in limbo, and take a CLOSID with no RMID in limbo without
+  scanning the free list.
+- Warn when there is only one bandwidth counter.
+- Document default mode and capped num_closids/rmids during mba_MBps mount.
+- Add KUnit tests.
+- Reorder the patches to make it more cleaer.
+- Rebase on v7.4-rc3.
+- Link to RFC v2: https://lore.kernel.org/all/20261112131255.4043381-1-ruanjinjie@huawei.com/
+
+Changes in RFC v2
+- Extract the step decision into a helper, with no behaviour change
+- Use bw_gran instead of min_bw in the estimate
+- Drop the warning when a monitor group gets no counter, as
+  the new cap makes it unreachable (Ben)
+- While the controller is enabled, cap the CLOSID/RMID space to the
+  number of bandwidth counters (Ben)
+- Link to RFC v1:
+ - https://lore.kernel.org/all/20261109132621.3862497-1-ruanjinjie01@gmail.com/
+ - https://lore.kernel.org/all/dc1398f4-b81c-4ad8-b706-df89a1622e6c@arm.com/
+
+Jinjie Ruan (12):
+  fs/resctrl: Do not update bandwidth from a failed counter read
+  fs/resctrl: Extract the software controller's step decision
+  fs/resctrl: Fix the step-up estimate of the MBA software controller
+  fs/resctrl: Take the CPU hotplug lock for software controller updates
+  arm_mpam: Treat adopting a config feature as a change
+  x86,fs/resctrl: Let the architecture refuse RMIDs
+  arm_mpam: resctrl: Support the default counter assignment mode
+  fs/resctrl: Reject mba_MBps when the maximum is only a soft limit
+  arm_mpam: Program the hard limit for the software controller
+  fs/resctrl: Extract the counter assignment mode switch
+  fs/resctrl: Allow mba_MBps with assignable MBM counters
+  arm_mpam: kunit: Test the capped groups and the hard limit
+
+ Documentation/filesystems/resctrl.rst |  16 ++-
+ arch/x86/include/asm/resctrl.h        |   6 +
+ drivers/resctrl/mpam_devices.c        |  53 ++++++--
+ drivers/resctrl/mpam_internal.h       |   4 +
+ drivers/resctrl/mpam_resctrl.c        | 157 ++++++++++++++++++---
+ drivers/resctrl/test_mpam_devices.c   |  45 ++++++
+ drivers/resctrl/test_mpam_resctrl.c   |  54 ++++++++
+ fs/resctrl/internal.h                 |   2 +
+ fs/resctrl/monitor.c                  | 188 ++++++++++++++++++--------
+ fs/resctrl/rdtgroup.c                 |  65 +++++++--
+ include/linux/arm_mpam.h              |   2 +
+ include/linux/resctrl.h               |   3 +
+ 12 files changed, 490 insertions(+), 105 deletions(-)
+
 -- 
-2.39.2 (Apple Git-143)
+2.34.1
 
 
