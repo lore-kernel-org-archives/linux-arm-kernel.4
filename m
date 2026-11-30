@@ -2,140 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FA2606A31C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B54606A31C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 02:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W1+AKXGy;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wrA5fhYw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yGo3Jl1X;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=T3yR2sob
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/LDjXokdrMwlSIWuFWVAkcc8ojI4VD1tiUlXIa/u7iA=; b=W1+AKXGyufVhw9
-	bFHTzSUsxjPXF290ll+CyPgkqVDDhaGcU1CyxXH0OpJucAbUGhS1tsl9C59eTUX3kGwdzdSa4cUdc
-	IKB2PjyYhufSDYNptg2aEzjNU1mlJqploXHLhWVp8Iwb6q5srfT1z0n2lzqSBJFTU21gx2HlOMBlR
-	NzIW9JpMDLXAZgauUmz+BlDbir+oCsvxLzRsZvK7eCzkicSuVTxjV5xvfdt52sj5jNQYxDZ89eGrT
-	7AoTeglIuE3uSJCZ3qKqfP8WYv1X8tf93HlYWhC6ZKUN6qIqDSrWKOZ89LpV5L3JI3CvBS2UgLxnE
-	R/qjpW9Qp7all/iMmQTQ==;
+	List-Owner; bh=q6+dQv4oMmsUaz+ts/IlkpTQdIjGasFP+zNK6JStrq8=; b=yGo3Jl1Xe/r3J8
+	5obmCJOa6RiTRGkUW0a8Wp22Y5En9OMlMTdZ96hJ/zKEYmlCH9BrM1CmJfyEohF7I7/AaHgNB1Ltn
+	R3qkF8nfchSl97C6I6+eY5EmiWgzGaB6XS0+qNEQF6qYzc3L5zJ9TpHqqIsHNxrsbaQAE02HgqAVU
+	A1wbf1X0iSQiiFLHAt/iLBj1CYbk8k0ihAyPMxIedcqwKAO+rnpnuR1rwFc3Gs2YcH8a1czirbkJ3
+	km0CVSaw1R+gjfSnz1GLtY/vAxmeS7HscJs+1xCo2pxNj0Bp5pIxHJxCVjc/bhecNPuSIqFEbw8pC
+	hz8CZSSVk6DL/Ce1kiCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqwJ-00000002wNr-22kV;
-	Mon, 30 Nov 2026 02:16:23 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xXqpb-00000002uIf-3Mfk;
+	Mon, 30 Nov 2026 02:09:27 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXqwG-00000002wNL-2yF1
+	id 1xXqp8-00000002u0D-3aBl
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 02:16:22 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FBmd8PUJfDaxVyElM+GdYWd+9PRDXC4o4R7+0Dbu6/hhVTXcm3WF34TIJJQA/JTny8Aic9l6XRgxfGbBB+KAvN3eOCbmhzgovajvsydXZCceJfr20VEtEIm6BAX2FGpYvNRku8h58+AcRbIF2DCFN5w1sFTIoxJyMg3lUIu2qn/8WI8AixFSlHfQPHz21u0BIAC6NhCjKwFjzEOyuW93m/sLtuRxaoNcSs5pkGN8Iq1668Drqqw/XV5IS19ssgvGNlkhC3NfZ5r9bni6H3JX3pOdKqx70kMB2K/7fAzzRNPX7BaDGzPjF4eMYpkjJhAlPIsKImPBdbcUcyMy+mH1JQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/LDjXokdrMwlSIWuFWVAkcc8ojI4VD1tiUlXIa/u7iA=;
- b=pS2psz2+8eCvlZ55KJiopcxPdCLX0ENkIgyMduW7/yS4bORZExtYITZcF4zMlkNaFLnJ0i5lKyTZMe93FcE2RgfhEJLt3sXhIxn3UEnL++FQvVmUI0BFeAa6wMWP6hbb33OsNinMgPsc0qy9NNNVZFzM+PnLW+vtF5PoSB1TG4Wy8fHpLe/lRRUcLRc9DmyxktDbM/BbYIomprlCbGp/z2CYcLVXig5rEmmxl0AtrVsio4slnLERPZwddQvQPFggmib+FyvlqAHgemCtByTK6LICU/82OqofQuftnQiBP6UNcaLEvmDxpLeESt1iaOdnAxa1cCap20s8XishEs0hwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/LDjXokdrMwlSIWuFWVAkcc8ojI4VD1tiUlXIa/u7iA=;
- b=wrA5fhYwkAAqUSHTCbUTlueRZhxxVdj/2r5VGuYrCI6rcwUvUf9mkj0lwqn/p11bGAxkdF9sssKn3/fThwLu91vSQ+qrCveh5QRJqDluWITnkX2YfkQ3CmUfxPKX/HAONihoQBXpo6IH6bu/81XnDQgkktOZGlxLsLo5UvAf84Ytwo1BksLhPwhTCO20MFN/VB9RhLneFqFBDmhD18smkqxT87Bs1gxQuJgJQIajs9jqyn/FUbCYXHovsGnQfZxbkcnRdb/ZRjzJhEOMy6wAETG+R3UOItNDuuPBpPCYnF21TdoUbGe5QH/WBnd79Fs+g+afOFeQT3NyvU2HleVf5A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by BESPR04MB272827.eurprd04.prod.outlook.com (2603:10a6:b10:12f::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 02:16:15 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 02:16:15 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] clk: imx31: Skip EMI enable if clock registration fails
-Date: Mon, 30 Nov 2026 10:13:04 +0800
-Message-ID: <20261130021305.109117-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <179598034123.2.11447790855133926836.pattern-ext-122.19@gmail.com>
-References: 
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR02CA0013.apcprd02.prod.outlook.com
- (2603:1096:4:194::21) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
+	Mon, 30 Nov 2026 02:09:00 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 8A56C44BB3;
+	Mon, 30 Nov 2026 13:08:50 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796004530;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=q6+dQv4oMmsUaz+ts/IlkpTQdIjGasFP+zNK6JStrq8=;
+	b=T3yR2sobIOR+/PzpUXtJg3NiKK/bYIO/1qv9CgJ2HTAiVeYpi2hQ+NISoGR/Fvaz6lGSwD
+	Kaw9D5TaTkpF+/i9wx9xJUfKkECt1u3usJ6dfAqNjCusqKRPXThfTQW1LddUbpMTgJQfxg
+	LrQV8CzyxbPlcxKbqZj9bOP86WN8UrymHSgOO1n+g8RpVaIR+jOy+6P9gaX6pRYqNnwjEu
+	vNgqgkyqPTKz9Z6L1TqOSZDLTwfr/tBO4QCR1w+wgYiaZSvFjfXWRXMu5R2J4kzw1qlJCh
+	xbx3SUohNvaHfOC95J5t4a7AMLsbQyfHjkyU3kBYjJG1Nmhq9KHIVWxKKPBjMQ==
+X-GPT-Reason: This is a legitimate personal/technical communication.
+	The sender domain (d-silva.org) perfectly matches the recipient's
+	domain (alastair@d-silva.org), and the content is a standard technical
+	patch notice for a Linux kernel/driver project (drm/sun4i). There
+	are no phishing indicators, no suspicious links, and the message
+	body is professional and consistent with the "Signed-off-by" signature
+	and the specific mailbox purpose.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [RFC PATCH 07/13] drm/sun4i: Add A733 DW-HDMI 2.0 and TOP PHY support
+Date: Mon, 30 Nov 2026 13:07:52 +1100
+Message-ID: <20261130020758.3593663-8-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130020758.3593663-1-alastair@d-silva.org>
+References: <20261130020758.3593663-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|BESPR04MB272827:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8f739d2e-22f9-4494-13c1-08df4e87e956
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|18002099003|22082099003|260925022911599003|260925021911599003|260925021311599003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: qQzkwGR80MvKgCs5P+67wCgjhsTvPG8+H+Df1qmjGKunppDx4RrgZ6aW3sxBOT2ZIwYZb+MfJpJF5WoohK5MrUKBfJ28Pv+cyPkwHClHA6Zl5aKzSGE6wBJ4QsFj26Ba8WS/PaoMWDtGu1G1991kM1UJPmmgj5RjYsvbAm/hrm5983oTYt0ZGpoXAT7Ts7i2mjU1ryTU1uBSeH8MoosdmPL6V6en9zD5HnFFSEsY3H/9za7tyUHzPk0PH1uPt+RdjgNxnEbvnyDYzyhD5lR8bmtRcMxlikG6PAJbtsYgSmcNJXqCZI6ckQZkW1K3Vc8PQO0svoawEGyImkjccd4G5kBJlEfgPm35hDFxf/nKNmaWd+kPt/021olAs1tYs64Hqq47an1fOShIcSVH6W8qzzkTBvpdNDyv6j0hu9ypC2EihD/7Jdf3s7REDqet5+aFk5JdKQ+PNflktLse59GwXOhNtH78fLCwPkhCV9/gh/sLYtlh4MdlEC0M+kWsEEL1Cx0FJb6hRWdVMPOd6f+EiAYU5QoIQLGLfsh+rk4MXzPoluGJReNQMIJ+1RJWxh0YUTjaaDYPpfaFkXZComk3JTtqdofbMf86q/KURlxuIh4LazfMdvgo0rdKIPO5rQK5cRNj0zhzvYl+xZ5YzFC1RumD/RZTPJCKhEDmOxeGLV0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?lUNkXA5cIINIVz4pPvK2+XFYjnmpZV8m+HBDpbDIOMuhC2lth+cW7+A3h+R9?=
- =?us-ascii?Q?zOIYkEDt3O1f0lku/DqVHwibdTdBVsU/8vn3CRtYcl5s2zh2tHwcDz+y1iAQ?=
- =?us-ascii?Q?lW4IFkOXtka8c2J6n0sRACMRrDs7kW9Qz8nZa0p7cq1j/gLv0ivophR61SbO?=
- =?us-ascii?Q?KM6Efsi0JMvPtTW40heI2LULR8q7X2sHfDD9miUAUWspX+RRyTXM2qB9IHe5?=
- =?us-ascii?Q?Co29EcIqFBFZhCpS+m3tfUB9gJ/zuEOHrxaNdnV51LCKeQm9+I8q0xCaVMOM?=
- =?us-ascii?Q?62L066IY/71PdeOVm/EeVHS9BTZ4+DrFkW4sPHcQavuOw7QnnC70WBlo8nWR?=
- =?us-ascii?Q?cH77pun0g2zLGaEyjQ7g/k27r0lrp12DuO7SRQhtT1ThIM5JAIzoCDBNUeGN?=
- =?us-ascii?Q?+wh1GgIqKQUXeJPOLLGFmHVfGMOSLO8qY7wFb3XHFEuzuiXTpi0noLuMi/9U?=
- =?us-ascii?Q?9PX3lWDs5tUJeOv/Rp0z4arBxBxMO835/yzNasm2IkSOkMDqFM1QwaBHigNI?=
- =?us-ascii?Q?o2sLqRVKqhMpLTs5ValUF7XhYd9UkhfRJFkHeGbyH1CrNzjMgjOdg7E0E6Q8?=
- =?us-ascii?Q?ueolBLV/7WwT1N1LyISGFszm87q4Y0T3uMC/VlGPORVRXf5nXEciWfIHS7lF?=
- =?us-ascii?Q?DVmUEyhCY+axTSOZBjVrutAshnyVn6ogfnJHVHdKZI1pKGoEPCOq6SwK/RAn?=
- =?us-ascii?Q?8tdNmJeyW7KscJVsY2yn9aOdX5TQt15Mxf6Kl6kXjK33qT/HS54/uJPUn7/h?=
- =?us-ascii?Q?djxLm92MkGums7qCb81sycRUasY64YvkfrCI061zqp4zF9QCY5SbyGVd7h+c?=
- =?us-ascii?Q?RKynW9TYoHN/CNGUV8LYezysLsSISImsjpz0X1v3bNdm2eWB8+0chHtGW1Fo?=
- =?us-ascii?Q?seO4eWFxVmcZ7gacfxQhFIfRHd04pEy3BmZOCAd3yA2LmSUaR06/iKdocavt?=
- =?us-ascii?Q?xNiSVj69OTaKiu2siOuleol3XtKxeNvuZRaKXdmabCDXzJ9miWcMMwZv10tm?=
- =?us-ascii?Q?qzY9H1byaPKHb2dmLAjxeLoBrrsHUs8rRt8gb2QgrdmzzuOydZa/WRb16iNU?=
- =?us-ascii?Q?uWo+HAsZsTww03HhmWbKm/xoARWUQJo5nWPnhJavzmTyaQnOJPGm84QzrDO/?=
- =?us-ascii?Q?kodUlTcXol2FhoWPzHpNpWu73vRZPtp19moqKweN4Od14Xl6ok42PuutMc9S?=
- =?us-ascii?Q?hmxUnWSGh4jmQbn0EkQZfKEweJOs047u24FQEV+ssH4RxaU2ZomLTjBMbgDw?=
- =?us-ascii?Q?TVaQXjzHEsgJD0k9EChDvxYfguCiCCS/jdHELoa6IXXUNiADnBG4bWG3JB7N?=
- =?us-ascii?Q?ncyOa7znOn2XYJyhq2nk71UiebRnoZ8jq+85coR/1XghpDd0UO3CMYA2/PHc?=
- =?us-ascii?Q?V99NcG9YEqCjl+P96mSdqmqBGp40BlboUO20jNH0xX9Rh0qapKokih35VPmf?=
- =?us-ascii?Q?699GqhWsCimlxfGSQIiDSu9hgs31G6+zSxg0ewxRbK2PjwUdNu2bxhDaqGyz?=
- =?us-ascii?Q?yWdfS25+qK3L9niQqJetdMJFtPlv1ikF/3VDZM02qarYH42uyXk6FKPcldH0?=
- =?us-ascii?Q?SXLevvOJcPFQkzx+wxNwZ7PG1PDg5ra89Zq6UGlMTBBNiMeBQXpx0CMa6eZg?=
- =?us-ascii?Q?QadFvi+k+3TE6AnP7/XXj3EyKN318YlxRCPhnsfOacTJyFBaK4sCl5RdU1si?=
- =?us-ascii?Q?46bPq9nyptclH+TSwaeQaeHGzI28nyU6QI1XZHBknsDEx8kI7YwP+//6dHcq?=
- =?us-ascii?Q?0JbPfMK1MXj5hzxc9RfsLEJl7XW4g8vPPZ2y6vuaECR3+yhUHBqm?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f739d2e-22f9-4494-13c1-08df4e87e956
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:16:15.4217
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1xTEYPKVEJrfw2nkoAgkeNPkZFdY+9cgMQyj7USQohx1HgkClwYWcbcQGqHGO8i+B7zAy/iBu1U8+O/b4/DJ7xhVl9FNEJc71GbHmwqj68XZ2vFgbSGLUnBJcC2uyHqH
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR04MB272827
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261129_181621_621716_666E0DAE 
-X-CRM114-Status: GOOD (  16.80  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261129_180859_426060_1513EE5C 
+X-CRM114-Status: GOOD (  22.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,52 +98,656 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 29 Nov 2026 19:25:33 +0000 Jiawen Liu <liu1298662399@gmail.com> wrote:
+Add Allwinner A733 DW-HDMI 2.0 controller and TOP PHY support.
+Configure RESCAL calibration, the TOP PHY PLL, and the C422-0 PHY.
 
-> EMI gate registration can return an error pointer during early i.MX31
-> device-tree clock initialization. imx_check_clocks() logs the failure,
-> then _mx31_clocks_init() passes the error pointer to clk_prepare_enable().
-> clk_prepare() dereferences the pointer, which can fault before the
-> clock provider is published.
-> 
-> Check the EMI slot with IS_ERR() before enabling it. Keep the
-> registration error in the onecell table for provider lookups and retain
-> the boot-time enable reference when registration succeeds.
-> 
-> Statically traced both registration
-> paths and built clk-imx31.o with LLVM 19 using ARM imx_v6_v7_defconfig
-> with SMP disabled and i.MX31 enabled. git diff --check and checkpatch
-> passed. No runtime or hardware reproduction was performed.
-> 
-> Fixes: 95878cbed895 ("ARM i.MX31: implement clocks using common clock framework")
-> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
-> ---
->  drivers/clk/imx/clk-imx31.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/clk/imx/clk-imx31.c b/drivers/clk/imx/clk-imx31.c
-> index 962eccac63cea..4511abc2bf7d8 100644
-> --- a/drivers/clk/imx/clk-imx31.c
-> +++ b/drivers/clk/imx/clk-imx31.c
-> @@ -115,7 +115,8 @@ static void __init _mx31_clocks_init(void __iomem *base, unsigned long fref)
->  	imx_check_clocks(clk, ARRAY_SIZE(clk));
->  
->  	clk_set_parent(clk[csi], clk[upll]);
-> -	clk_prepare_enable(clk[emi_gate]);
-> +	if (!IS_ERR(clk[emi_gate]))
-> +		clk_prepare_enable(clk[emi_gate]);
->  	clk_prepare_enable(clk[iim_gate]);
->  	mx31_revision();
->  	clk_disable_unprepare(clk[iim_gate]);
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+---
+ drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c  | 114 +++++++--
+ drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h  |   7 +
+ drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c | 333 +++++++++++++++++++++++++
+ 3 files changed, 437 insertions(+), 17 deletions(-)
 
-Seems generated by LLM tool and wrong patch.
+diff --git a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
+index e554cd577af9..424659791198 100644
+--- a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
++++ b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
+ 
+ #include <drm/drm_modeset_helper_vtables.h>
+ #include <drm/drm_encoder.h>
+@@ -133,56 +134,108 @@ static int sun8i_dw_hdmi_bind(struct device *dev, struct device *master,
+ 	if (encoder->possible_crtcs == 0)
+ 		return -EPROBE_DEFER;
+ 
+-	hdmi->rst_ctrl = devm_reset_control_get(dev, "ctrl");
++	hdmi->rst_ctrl = devm_reset_control_array_get_exclusive(dev);
+ 	if (IS_ERR(hdmi->rst_ctrl))
+ 		return dev_err_probe(dev, PTR_ERR(hdmi->rst_ctrl),
+-				     "Could not get ctrl reset control\n");
++				     "Could not get reset controls\n");
+ 
+ 	hdmi->clk_tmds = devm_clk_get(dev, "tmds");
+ 	if (IS_ERR(hdmi->clk_tmds))
+ 		return dev_err_probe(dev, PTR_ERR(hdmi->clk_tmds),
+ 				     "Couldn't get the tmds clock\n");
+ 
+-	hdmi->regulator = devm_regulator_get(dev, "hvcc");
+-	if (IS_ERR(hdmi->regulator))
+-		return dev_err_probe(dev, PTR_ERR(hdmi->regulator),
+-				     "Couldn't get regulator\n");
++	hdmi->clk_ahb = devm_clk_get_optional(dev, "ahb");
++	if (IS_ERR(hdmi->clk_ahb))
++		return dev_err_probe(dev, PTR_ERR(hdmi->clk_ahb),
++				     "Couldn't get the ahb clock\n");
+ 
+-	ret = regulator_enable(hdmi->regulator);
+-	if (ret) {
+-		dev_err(dev, "Failed to enable regulator\n");
+-		return ret;
++	/*
++	 * Enable iahb/isfr before sun8i_hdmi_phy_init(), as A733 TOP PHY
++	 * registers are accessed before dw_hdmi_bind() enables them.
++	 */
++	hdmi->clk_iahb = devm_clk_get(dev, "iahb");
++	if (IS_ERR(hdmi->clk_iahb))
++		return dev_err_probe(dev, PTR_ERR(hdmi->clk_iahb),
++				     "Couldn't get the iahb clock\n");
++
++	hdmi->clk_isfr = devm_clk_get(dev, "isfr");
++	if (IS_ERR(hdmi->clk_isfr))
++		return dev_err_probe(dev, PTR_ERR(hdmi->clk_isfr),
++				     "Couldn't get the isfr clock\n");
++
++	if (hdmi->quirks->optional_hvcc)
++		hdmi->regulator = devm_regulator_get_optional(dev, "hvcc");
++	else
++		hdmi->regulator = devm_regulator_get(dev, "hvcc");
++	if (IS_ERR(hdmi->regulator)) {
++		if (hdmi->quirks->optional_hvcc &&
++		    PTR_ERR(hdmi->regulator) == -ENODEV)
++			hdmi->regulator = NULL;
++		else
++			return dev_err_probe(dev, PTR_ERR(hdmi->regulator),
++					     "Couldn't get regulator\n");
++	}
++
++	pm_runtime_enable(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0)
++		goto err_pm_disable;
++
++	if (hdmi->regulator) {
++		ret = regulator_enable(hdmi->regulator);
++		if (ret) {
++			dev_err(dev, "Failed to enable regulator\n");
++			goto err_pm_put;
++		}
+ 	}
+ 
+ 	ret = reset_control_deassert(hdmi->rst_ctrl);
+ 	if (ret) {
+-		dev_err(dev, "Could not deassert ctrl reset control\n");
++		dev_err(dev, "Could not deassert reset controls\n");
+ 		goto err_disable_regulator;
+ 	}
+ 
++	ret = clk_prepare_enable(hdmi->clk_ahb);
++	if (ret) {
++		dev_err(dev, "Could not enable ahb clock\n");
++		goto err_assert_ctrl_reset;
++	}
++
+ 	ret = clk_prepare_enable(hdmi->clk_tmds);
+ 	if (ret) {
+ 		dev_err(dev, "Could not enable tmds clock\n");
+-		goto err_assert_ctrl_reset;
++		goto err_disable_clk_ahb;
++	}
++
++	ret = clk_prepare_enable(hdmi->clk_iahb);
++	if (ret) {
++		dev_err(dev, "Could not enable iahb clock\n");
++		goto err_disable_clk_tmds;
++	}
++
++	ret = clk_prepare_enable(hdmi->clk_isfr);
++	if (ret) {
++		dev_err(dev, "Could not enable isfr clock\n");
++		goto err_disable_clk_iahb;
+ 	}
+ 
+ 	phy_node = of_parse_phandle(dev->of_node, "phys", 0);
+ 	if (!phy_node) {
+ 		dev_err(dev, "Can't found PHY phandle\n");
+ 		ret = -EINVAL;
+-		goto err_disable_clk_tmds;
++		goto err_disable_clk_isfr;
+ 	}
+ 
+ 	ret = sun8i_hdmi_phy_get(hdmi, phy_node);
+ 	of_node_put(phy_node);
+ 	if (ret) {
+ 		dev_err(dev, "Couldn't get the HDMI PHY\n");
+-		goto err_disable_clk_tmds;
++		goto err_disable_clk_isfr;
+ 	}
+ 
+ 	ret = sun8i_hdmi_phy_init(hdmi->phy);
+ 	if (ret)
+-		goto err_disable_clk_tmds;
++		goto err_disable_clk_isfr;
+ 
+ 	drm_encoder_helper_add(encoder, &sun8i_dw_hdmi_encoder_helper_funcs);
+ 	drm_encoder_init(drm, encoder, &sun8i_dw_hdmi_encoder_funcs,
+@@ -210,12 +263,23 @@ static int sun8i_dw_hdmi_bind(struct device *dev, struct device *master,
+ cleanup_encoder:
+ 	drm_encoder_cleanup(encoder);
+ 	sun8i_hdmi_phy_deinit(hdmi->phy);
++err_disable_clk_isfr:
++	clk_disable_unprepare(hdmi->clk_isfr);
++err_disable_clk_iahb:
++	clk_disable_unprepare(hdmi->clk_iahb);
+ err_disable_clk_tmds:
+ 	clk_disable_unprepare(hdmi->clk_tmds);
++err_disable_clk_ahb:
++	clk_disable_unprepare(hdmi->clk_ahb);
+ err_assert_ctrl_reset:
+ 	reset_control_assert(hdmi->rst_ctrl);
+ err_disable_regulator:
+-	regulator_disable(hdmi->regulator);
++	if (hdmi->regulator)
++		regulator_disable(hdmi->regulator);
++err_pm_put:
++	pm_runtime_put_sync(dev);
++err_pm_disable:
++	pm_runtime_disable(dev);
+ 
+ 	return ret;
+ }
+@@ -227,9 +291,15 @@ static void sun8i_dw_hdmi_unbind(struct device *dev, struct device *master,
+ 
+ 	dw_hdmi_unbind(hdmi->hdmi);
+ 	sun8i_hdmi_phy_deinit(hdmi->phy);
++	clk_disable_unprepare(hdmi->clk_isfr);
++	clk_disable_unprepare(hdmi->clk_iahb);
+ 	clk_disable_unprepare(hdmi->clk_tmds);
++	clk_disable_unprepare(hdmi->clk_ahb);
+ 	reset_control_assert(hdmi->rst_ctrl);
+-	regulator_disable(hdmi->regulator);
++	if (hdmi->regulator)
++		regulator_disable(hdmi->regulator);
++	pm_runtime_put_sync(dev);
++	pm_runtime_disable(dev);
+ }
+ 
+ static const struct component_ops sun8i_dw_hdmi_ops = {
+@@ -256,6 +326,12 @@ static const struct sun8i_dw_hdmi_quirks sun50i_h6_quirks = {
+ 	.use_drm_infoframe = true,
+ };
+ 
++static const struct sun8i_dw_hdmi_quirks sun60i_a733_quirks = {
++	.mode_valid = sun8i_dw_hdmi_mode_valid_h6,
++	.use_drm_infoframe = true,
++	.optional_hvcc = true,
++};
++
+ static const struct of_device_id sun8i_dw_hdmi_dt_ids[] = {
+ 	{
+ 		.compatible = "allwinner,sun8i-a83t-dw-hdmi",
+@@ -265,6 +341,10 @@ static const struct of_device_id sun8i_dw_hdmi_dt_ids[] = {
+ 		.compatible = "allwinner,sun50i-h6-dw-hdmi",
+ 		.data = &sun50i_h6_quirks,
+ 	},
++	{
++		.compatible = "allwinner,sun60i-a733-dw-hdmi",
++		.data = &sun60i_a733_quirks,
++	},
+ 	{ /* sentinel */ },
+ };
+ MODULE_DEVICE_TABLE(of, sun8i_dw_hdmi_dt_ids);
+diff --git a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h
+index ab80d52a70bb..e15e8a59a63e 100644
+--- a/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h
++++ b/drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h
+@@ -150,6 +150,7 @@ struct sun8i_hdmi_phy;
+ struct sun8i_hdmi_phy_variant {
+ 	bool has_phy_clk;
+ 	bool has_second_pll;
++	bool is_top_phy;
+ 	const struct dw_hdmi_curr_ctrl *cur_ctr;
+ 	const struct dw_hdmi_mpll_config *mpll_cfg;
+ 	const struct dw_hdmi_phy_config *phy_cfg;
+@@ -163,9 +164,11 @@ struct sun8i_hdmi_phy {
+ 	struct clk			*clk_phy;
+ 	struct clk			*clk_pll0;
+ 	struct clk			*clk_pll1;
++	struct clk			*clk_ref;
+ 	struct device			*dev;
+ 	unsigned int			rcal;
+ 	struct regmap			*regs;
++	struct regmap			*rescal;
+ 	struct reset_control		*rst_phy;
+ 	const struct sun8i_hdmi_phy_variant *variant;
+ };
+@@ -175,10 +178,14 @@ struct sun8i_dw_hdmi_quirks {
+ 					   const struct drm_display_info *info,
+ 					   const struct drm_display_mode *mode);
+ 	unsigned int use_drm_infoframe : 1;
++	unsigned int optional_hvcc : 1;
+ };
+ 
+ struct sun8i_dw_hdmi {
+ 	struct clk			*clk_tmds;
++	struct clk			*clk_ahb;
++	struct clk			*clk_iahb;
++	struct clk			*clk_isfr;
+ 	struct device			*dev;
+ 	struct dw_hdmi			*hdmi;
+ 	struct drm_encoder		encoder;
+diff --git a/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c b/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
+index 0d284804e11f..0cae47704fdc 100644
+--- a/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
++++ b/drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c
+@@ -4,12 +4,49 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/math.h>
++#include <linux/mfd/syscon.h>
+ #include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ 
+ #include "sun8i_dw_hdmi.h"
+ 
++#define SUN60I_RESCAL_CTRL_OFF		0x0160
++#define SUN60I_RESCAL_EN		BIT(0)
++#define SUN60I_RESCAL_ANA_EN		BIT(1)
++#define SUN60I_RESCAL_HDMI_SEL		BIT(12)
++
++#define SUN60I_TOP_PHY_CTRL		0x0000
++#define SUN60I_TOP_PHY_CTRL_RESET	BIT(0)
++#define SUN60I_TOP_PHY_CTRL_PDDQ	BIT(1)
++#define SUN60I_TOP_PHY_CTRL_TXPWRON	BIT(2)
++#define SUN60I_TOP_PHY_CTRL_ENHPDRXSENSE BIT(4)
++#define SUN60I_TOP_PHY_PLL_CTRL		0x0020
++#define SUN60I_TOP_PHY_PLL_MASK		0x007fffe2
++#define SUN60I_TOP_PHY_PLL_OUTPUT_GATE	BIT(27)
++#define SUN60I_TOP_PHY_PLL_LOCK_EN	BIT(29)
++#define SUN60I_TOP_PHY_PLL_LDO_EN	BIT(30)
++#define SUN60I_TOP_PHY_PLL_EN		BIT(31)
++#define SUN60I_TOP_PHY_PLL_STATUS	0x0024
++#define SUN60I_TOP_PHY_PLL_LVL_SHIFT_GATE BIT(7)
++#define SUN60I_TOP_PHY_PLL_CLK_SEL_CCU	BIT(8)
++#define SUN60I_TOP_PHY_PLL_LDO		0x0028
++#define SUN60I_TOP_PHY_PLL_LDO_VAL	0x00035000
++#define SUN60I_TOP_PHY_PLL_PAT0		0x002c
++#define SUN60I_TOP_PHY_PLL_PAT1		0x0030
++#define SUN60I_TOP_PHY_PLL_PAT1_VAL	0x30000000
++#define SUN60I_TOP_PHY_PLL_LOCK_STATUS	0x0040
++#define SUN60I_TOP_PHY_PLL_LOCK		BIT(0)
++
++#define SUN60I_C422_PHY_OPMODE_PLLCFG	0x06
++#define SUN60I_C422_PHY_CKSYMTXCTRL	0x09
++#define SUN60I_C422_PHY_VLEVCTRL	0x0e
++#define SUN60I_C422_PHY_PLLCURRCTRL	0x10
++#define SUN60I_C422_PHY_PLLDIVCTRL	0x11
++#define SUN60I_C422_PHY_TXTERM		0x19
++#define SUN60I_C422_PHY_I2C_SLAVE_ADDR	0x69
++
+ /*
+  * Address can be actually any value. Here is set to same value as
+  * it is set in BSP driver.
+@@ -519,6 +556,11 @@ int sun8i_hdmi_phy_init(struct sun8i_hdmi_phy *phy)
+ {
+ 	int ret;
+ 
++	if (phy->variant->is_top_phy) {
++		phy->variant->phy_init(phy);
++		return 0;
++	}
++
+ 	ret = reset_control_deassert(phy->rst_phy);
+ 	if (ret) {
+ 		dev_err(phy->dev, "Cannot deassert phy reset control: %d\n", ret);
+@@ -564,6 +606,9 @@ int sun8i_hdmi_phy_init(struct sun8i_hdmi_phy *phy)
+ 
+ void sun8i_hdmi_phy_deinit(struct sun8i_hdmi_phy *phy)
+ {
++	if (phy->variant->is_top_phy)
++		return;
++
+ 	clk_disable_unprepare(phy->clk_mod);
+ 	clk_disable_unprepare(phy->clk_bus);
+ 	clk_disable_unprepare(phy->clk_phy);
+@@ -619,6 +664,272 @@ static const struct sun8i_hdmi_phy_variant sun50i_a64_hdmi_phy = {
+ 	.phy_init = &sun8i_hdmi_phy_init_h3,
+ };
+ 
++static const struct regmap_config sun60i_hdmi_phy_regmap_config = {
++	.reg_bits	= 32,
++	.val_bits	= 32,
++	.reg_stride	= 4,
++	.max_register	= SUN60I_TOP_PHY_PLL_LOCK_STATUS,
++	.name		= "phy"
++};
++
++struct sun60i_top_phy_pll_cfg {
++	u32 ref_khz;
++	u32 pll_val;
++	u32 pat0;
++};
++
++static const struct sun60i_top_phy_pll_cfg sun60i_top_pll_24m[] = {
++	{  13500, 0x005f3500, 0x00000000 },
++	{  27000, 0x00576200, 0x80000000 },
++	{  54000, 0x002b6200, 0x80000000 },
++	{  65000, 0x00246200, 0x80000000 },
++	{  74250, 0x001f6200, 0x80000000 },
++	{ 148500, 0x000f6200, 0x80000000 },
++	{ 185625, 0x000f6200, 0x80000000 },
++	{ 297000, 0x00076200, 0x00000000 },
++	{ 371250, 0x00076200, 0x00000000 },
++	{ 594000, 0x00036200, 0x00000000 },
++};
++
++static const struct sun60i_top_phy_pll_cfg sun60i_top_pll_26m[] = {
++	{  13500, 0x00673500, 0x00000000 },
++	{  27000, 0x00595c00, 0x80000000 },
++	{  54000, 0x000c1a00, 0x80000000 },
++	{  65000, 0x00235a00, 0x80000000 },
++	{  74250, 0x001f5a00, 0x80000000 },
++	{ 108000, 0x000c3500, 0x00000000 },
++	{ 148500, 0x000f5a00, 0x80000000 },
++	{ 185625, 0x000f5a00, 0x80000000 },
++	{ 297000, 0x0007b602, 0x00000000 },
++	{ 371250, 0x0007b602, 0x00000000 },
++	{ 594000, 0x0003b602, 0x00000000 },
++};
++
++struct sun60i_c422_mpll_cfg {
++	u32 khz;
++	u16 opmode;
++	u16 curr;
++	u16 div;
++};
++
++static const struct sun60i_c422_mpll_cfg sun60i_mpll_8bit[] = {
++	{  25175, 0x0003, 0x0283, 0x0628 },
++	{  27000, 0x0003, 0x0283, 0x0628 },
++	{  33750, 0x0003, 0x0283, 0x0628 },
++	{  35500, 0x0003, 0x0283, 0x0628 },
++	{  36000, 0x0003, 0x0285, 0x0228 },
++	{  40000, 0x0003, 0x0285, 0x0228 },
++	{  44900, 0x0003, 0x0285, 0x0228 },
++	{  49500, 0x0002, 0x1183, 0x0614 },
++	{  50000, 0x0002, 0x1183, 0x0614 },
++	{  50350, 0x0002, 0x1183, 0x0614 },
++	{  54000, 0x0002, 0x1183, 0x0694 },
++	{  56250, 0x0002, 0x1183, 0x0614 },
++	{  59400, 0x0002, 0x1183, 0x0614 },
++	{  65000, 0x0002, 0x1183, 0x0614 },
++	{  68250, 0x0002, 0x1183, 0x0614 },
++	{  71000, 0x0002, 0x1183, 0x0614 },
++	{  72000, 0x0002, 0x1142, 0x0214 },
++	{  73250, 0x0002, 0x1142, 0x0214 },
++	{  74250, 0x0002, 0x1142, 0x0214 },
++	{  82500, 0x0002, 0x1142, 0x0214 },
++	{  90000, 0x0002, 0x1142, 0x0214 },
++	{  99000, 0x0001, 0x20c0, 0x060a },
++	{ 100700, 0x0001, 0x20c0, 0x060a },
++	{ 108000, 0x0001, 0x20c0, 0x060a },
++	{ 118000, 0x0001, 0x20c0, 0x060a },
++	{ 144000, 0x0001, 0x2080, 0x020a },
++	{ 148500, 0x0001, 0x2080, 0x020a },
++	{ 165000, 0x0001, 0x2080, 0x020a },
++	{ 180000, 0x0001, 0x2080, 0x020a },
++	{ 185625, 0x0000, 0x3040, 0x0605 },
++	{ 198000, 0x0000, 0x3040, 0x0605 },
++	{ 216000, 0x0000, 0x3040, 0x0605 },
++	{ 237600, 0x0000, 0x3040, 0x0605 },
++	{ 288000, 0x0000, 0x3041, 0x0205 },
++	{ 297000, 0x0000, 0x3041, 0x0205 },
++	{ 330000, 0x0000, 0x3041, 0x0205 },
++	{ 360000, 0x0640, 0x3041, 0x0205 },
++	{ 371250, 0x0640, 0x3041, 0x0205 },
++	{ 396000, 0x0640, 0x3041, 0x0205 },
++	{ 432000, 0x0640, 0x3041, 0x0205 },
++	{ 495000, 0x0640, 0x3080, 0x0005 },
++	{ 505250, 0x0640, 0x3080, 0x0005 },
++	{ 552750, 0x0640, 0x3080, 0x0005 },
++	{ 594000, 0x0640, 0x3080, 0x0005 },
++};
++
++struct sun60i_c422_drive_cfg {
++	u32 min_khz;
++	u32 max_khz;
++	u16 txterm;
++	u16 vlev;
++	u16 cksym;
++};
++
++static const struct sun60i_c422_drive_cfg sun60i_drive[] = {
++	{  25000, 165000, 0x0007, 0x8160, 0x8188 },
++	{ 165000, 340000, 0x0004, 0x8040, 0x8e85 },
++	{ 340000, 600000, 0x0000, 0x80c0, 0x82f6 },
++};
++
++static void sun60i_hdmi_phy_init_a733(struct sun8i_hdmi_phy *phy)
++{
++	regmap_clear_bits(phy->rescal, SUN60I_RESCAL_CTRL_OFF,
++			  SUN60I_RESCAL_EN | SUN60I_RESCAL_HDMI_SEL);
++	regmap_set_bits(phy->rescal, SUN60I_RESCAL_CTRL_OFF,
++			SUN60I_RESCAL_ANA_EN | SUN60I_RESCAL_EN);
++	usleep_range(200, 250);
++	regmap_clear_bits(phy->rescal, SUN60I_RESCAL_CTRL_OFF,
++			  SUN60I_RESCAL_ANA_EN | SUN60I_RESCAL_EN);
++
++	regmap_set_bits(phy->regs, SUN60I_TOP_PHY_CTRL,
++			SUN60I_TOP_PHY_CTRL_RESET |
++			SUN60I_TOP_PHY_CTRL_PDDQ |
++			SUN60I_TOP_PHY_CTRL_TXPWRON |
++			SUN60I_TOP_PHY_CTRL_ENHPDRXSENSE);
++	regmap_clear_bits(phy->regs, SUN60I_TOP_PHY_PLL_CTRL,
++			  SUN60I_TOP_PHY_PLL_OUTPUT_GATE);
++	regmap_clear_bits(phy->regs, SUN60I_TOP_PHY_PLL_STATUS,
++			  SUN60I_TOP_PHY_PLL_CLK_SEL_CCU);
++}
++
++static int sun60i_top_phy_pll_set(struct sun8i_hdmi_phy *phy, u32 clk_khz)
++{
++	const struct sun60i_top_phy_pll_cfg *table = sun60i_top_pll_24m;
++	unsigned int table_size = ARRAY_SIZE(sun60i_top_pll_24m);
++	const struct sun60i_top_phy_pll_cfg *cfg;
++	u32 val, best_diff = ~0U;
++	int i, ret;
++
++	if (phy->clk_ref && clk_get_rate(phy->clk_ref) == 26000000) {
++		table = sun60i_top_pll_26m;
++		table_size = ARRAY_SIZE(sun60i_top_pll_26m);
++	}
++
++	cfg = &table[0];
++	for (i = 0; i < table_size; i++) {
++		u32 diff = abs_diff(clk_khz, table[i].ref_khz);
++
++		if (diff < best_diff) {
++			best_diff = diff;
++			cfg = &table[i];
++		}
++	}
++
++	regmap_clear_bits(phy->regs, SUN60I_TOP_PHY_PLL_CTRL,
++			  SUN60I_TOP_PHY_PLL_OUTPUT_GATE);
++	regmap_update_bits(phy->regs, SUN60I_TOP_PHY_PLL_CTRL,
++			   SUN60I_TOP_PHY_PLL_MASK, cfg->pll_val);
++	regmap_write(phy->regs, SUN60I_TOP_PHY_PLL_LDO,
++		     SUN60I_TOP_PHY_PLL_LDO_VAL);
++	regmap_write(phy->regs, SUN60I_TOP_PHY_PLL_PAT0, cfg->pat0);
++	regmap_write(phy->regs, SUN60I_TOP_PHY_PLL_PAT1,
++		     SUN60I_TOP_PHY_PLL_PAT1_VAL);
++	regmap_set_bits(phy->regs, SUN60I_TOP_PHY_PLL_CTRL,
++			SUN60I_TOP_PHY_PLL_EN | SUN60I_TOP_PHY_PLL_LDO_EN |
++			SUN60I_TOP_PHY_PLL_LOCK_EN);
++	regmap_set_bits(phy->regs, SUN60I_TOP_PHY_PLL_STATUS,
++			SUN60I_TOP_PHY_PLL_LVL_SHIFT_GATE);
++
++	ret = regmap_read_poll_timeout(phy->regs,
++				       SUN60I_TOP_PHY_PLL_LOCK_STATUS, val,
++				       val & SUN60I_TOP_PHY_PLL_LOCK,
++				       10, 20000);
++	if (ret) {
++		dev_err(phy->dev, "TOP PHY PLL lock timeout\n");
++		return ret;
++	}
++
++	usleep_range(20, 40);
++	regmap_set_bits(phy->regs, SUN60I_TOP_PHY_PLL_CTRL,
++			SUN60I_TOP_PHY_PLL_OUTPUT_GATE);
++
++	return 0;
++}
++
++static int sun60i_hdmi_phy_config(struct dw_hdmi *hdmi, void *data,
++				  const struct drm_display_info *display,
++				  const struct drm_display_mode *mode)
++{
++	struct sun8i_hdmi_phy *phy = data;
++	u32 clk_khz = mode->crtc_clock;
++	const struct sun60i_c422_mpll_cfg *mpll = &sun60i_mpll_8bit[0];
++	const struct sun60i_c422_drive_cfg *drv =
++		&sun60i_drive[ARRAY_SIZE(sun60i_drive) - 1];
++	u32 best_diff = ~0U;
++	int i, ret;
++
++	ret = sun60i_top_phy_pll_set(phy, clk_khz);
++	if (ret)
++		return ret;
++
++	for (i = 0; i < ARRAY_SIZE(sun60i_mpll_8bit); i++) {
++		u32 diff = abs_diff(clk_khz, sun60i_mpll_8bit[i].khz);
++
++		if (diff < best_diff) {
++			best_diff = diff;
++			mpll = &sun60i_mpll_8bit[i];
++		}
++	}
++
++	for (i = 0; i < ARRAY_SIZE(sun60i_drive); i++) {
++		if (clk_khz >= sun60i_drive[i].min_khz &&
++		    clk_khz < sun60i_drive[i].max_khz) {
++			drv = &sun60i_drive[i];
++			break;
++		}
++	}
++
++	dw_hdmi_phy_gen2_txpwron(hdmi, 0);
++	dw_hdmi_phy_gen2_pddq(hdmi, 1);
++	dw_hdmi_set_high_tmds_clock_ratio(hdmi, display);
++	dw_hdmi_phy_enable_svsret(hdmi, 0);
++	usleep_range(5, 10);
++	dw_hdmi_phy_enable_svsret(hdmi, 1);
++	dw_hdmi_phy_gen2_reset(hdmi);
++
++	dw_hdmi_phy_i2c_set_addr(hdmi, SUN60I_C422_PHY_I2C_SLAVE_ADDR);
++	dw_hdmi_phy_i2c_write(hdmi, mpll->opmode, SUN60I_C422_PHY_OPMODE_PLLCFG);
++	dw_hdmi_phy_i2c_write(hdmi, mpll->curr, SUN60I_C422_PHY_PLLCURRCTRL);
++	dw_hdmi_phy_i2c_write(hdmi, mpll->div, SUN60I_C422_PHY_PLLDIVCTRL);
++	dw_hdmi_phy_i2c_write(hdmi, drv->txterm, SUN60I_C422_PHY_TXTERM);
++	dw_hdmi_phy_i2c_write(hdmi, drv->vlev, SUN60I_C422_PHY_VLEVCTRL);
++	dw_hdmi_phy_i2c_write(hdmi, drv->cksym, SUN60I_C422_PHY_CKSYMTXCTRL);
++
++	dw_hdmi_phy_gen2_txpwron(hdmi, 1);
++	dw_hdmi_phy_gen2_pddq(hdmi, 0);
++
++	return 0;
++}
++
++static void sun60i_hdmi_phy_disable(struct dw_hdmi *hdmi, void *data)
++{
++	struct sun8i_hdmi_phy *phy = data;
++
++	dw_hdmi_phy_gen2_txpwron(hdmi, 0);
++	dw_hdmi_phy_gen2_pddq(hdmi, 1);
++
++	regmap_clear_bits(phy->regs, SUN60I_TOP_PHY_PLL_CTRL,
++			  SUN60I_TOP_PHY_PLL_OUTPUT_GATE |
++			  SUN60I_TOP_PHY_PLL_EN | SUN60I_TOP_PHY_PLL_LDO_EN |
++			  SUN60I_TOP_PHY_PLL_LOCK_EN);
++}
++
++static const struct dw_hdmi_phy_ops sun60i_a733_hdmi_phy_ops = {
++	.init		= sun60i_hdmi_phy_config,
++	.disable	= sun60i_hdmi_phy_disable,
++	.read_hpd	= dw_hdmi_phy_read_hpd,
++	.update_hpd	= dw_hdmi_phy_update_hpd,
++	.setup_hpd	= dw_hdmi_phy_setup_hpd,
++};
++
++static const struct sun8i_hdmi_phy_variant sun60i_a733_hdmi_phy = {
++	.is_top_phy = true,
++	.phy_ops    = &sun60i_a733_hdmi_phy_ops,
++	.phy_init   = &sun60i_hdmi_phy_init_a733,
++};
++
+ static const struct sun8i_hdmi_phy_variant sun50i_h6_hdmi_phy = {
+ 	.cur_ctr  = sun50i_h6_cur_ctr,
+ 	.mpll_cfg = sun50i_h6_mpll_cfg,
+@@ -647,6 +958,10 @@ static const struct of_device_id sun8i_hdmi_phy_of_table[] = {
+ 		.compatible = "allwinner,sun50i-h6-hdmi-phy",
+ 		.data = &sun50i_h6_hdmi_phy,
+ 	},
++	{
++		.compatible = "allwinner,sun60i-a733-hdmi-phy",
++		.data = &sun60i_a733_hdmi_phy,
++	},
+ 	{ /* sentinel */ }
+ };
+ 
+@@ -690,11 +1005,29 @@ static int sun8i_hdmi_phy_probe(struct platform_device *pdev)
+ 				     "Couldn't map the HDMI PHY registers\n");
+ 
+ 	phy->regs = devm_regmap_init_mmio(dev, regs,
++					  phy->variant->is_top_phy ?
++					  &sun60i_hdmi_phy_regmap_config :
+ 					  &sun8i_hdmi_phy_regmap_config);
+ 	if (IS_ERR(phy->regs))
+ 		return dev_err_probe(dev, PTR_ERR(phy->regs),
+ 				     "Couldn't create the HDMI PHY regmap\n");
+ 
++	if (phy->variant->is_top_phy) {
++		phy->rescal = syscon_regmap_lookup_by_phandle(dev->of_node,
++							      "allwinner,rescal");
++		if (IS_ERR(phy->rescal))
++			return dev_err_probe(dev, PTR_ERR(phy->rescal),
++					     "Could not get rescal syscon\n");
++
++		phy->clk_ref = devm_clk_get_optional_enabled(dev, "ref");
++		if (IS_ERR(phy->clk_ref))
++			return dev_err_probe(dev, PTR_ERR(phy->clk_ref),
++					     "Could not get ref clock\n");
++
++		platform_set_drvdata(pdev, phy);
++		return 0;
++	}
++
+ 	phy->clk_bus = devm_clk_get(dev, "bus");
+ 	if (IS_ERR(phy->clk_bus))
+ 		return dev_err_probe(dev, PTR_ERR(phy->clk_bus),
+-- 
+2.53.0
 
-NAK!
 
