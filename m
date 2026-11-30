@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0AF606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05539606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 30 Nov 2026 16:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gBwrXTNJ;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gq/9KcV0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eH7g5rTC;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=alOh2At4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KlTsLKz38uYoVj4+ILFE54MsVUSQGrSmrEnONRpbzeQ=; b=gBwrXTNJB/dsQM5CWxgrDUzozr
-	717V+P8rJ+gTkJ+kICMVCrzFuQFQSCwFWqzXB1iCkkylij+aPzcs4Kuc7BLadBBHaD1AJMs9fDNLV
-	ZGtyaEiXEE6Omg0/vfh0E8sqz0lnM38nH2AeWeHkZW2zq+ZyTsuAInKnUwMJAxgD+3pXViRsG7ATS
-	G6ORf9y6AZ4Dj1sBOtkaV3gpho0vUn7vxZalj+vamOXt5Q6rHkXZldgf3jGran4VjUcWY8YdmnUBD
-	dRUFqvqN0yS6ZSjdE/OIzXQvNPU9UNbBHbyTEA3/QzJH3JUj6l5zdzC2ge0/GNsK5R63PWJFZXaEg
-	RMxQlBzw==;
+	bh=kkIKrk8Oo4Beub6td8XJ9RRcj1qzz8HM3TSop9Zjggk=; b=eH7g5rTC1tzW9MOkEgWFNnXyiD
+	PelLHNZzo4sXNmEXwM0NxLV5bpEMmOTNznwhsq51FY9A+lsP8ruXm3mdEpPpQCgR/rKBArmOmB1Q4
+	uIYSseW2I7emFlYwcPdYbcQ2PVsC45R/tyzGniYvuhFhq7aEVVP61xzGhLIdjlCoZ4vyy43XyTB9Z
+	qN3vMuEcAmebJujrTaQgwNgDsOcRei8W9dbALXAYGVtXgDY47BL75EM6YKGW4gLjOramsLJB+7+Uf
+	FQwp3W7Hia1t5yACHVdj0LOIb4fKBM5mYoY08ArX4RIG/HldN/lwMpzmBOFlyKbyfmx+LHglx01nk
+	3pW1i+GA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3rd-00000005AmN-3wWc;
-	Mon, 30 Nov 2026 16:04:25 +0000
-Received: from mail-wr1-x447.google.com ([2a00:1450:4864:20::447])
+	id 1xY3rk-00000005Ayr-0rOG;
+	Mon, 30 Nov 2026 16:04:32 +0000
+Received: from mail-wm1-x347.google.com ([2a00:1450:4864:20::347])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY3l4-000000057XN-21Rg
+	id 1xY3lG-000000057kf-19po
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 30 Nov 2026 15:57:41 +0000
-Received: by mail-wr1-x447.google.com with SMTP id ffacd0b85a97d-4a799d93bc3so5055831f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:57:37 -0800 (PST)
+	Mon, 30 Nov 2026 15:57:56 +0000
+Received: by mail-wm1-x347.google.com with SMTP id 5b1f17b1804b1-4a80bd45e1cso58793605e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 07:57:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796054255; x=1796659055; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796054260; x=1796659060; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KlTsLKz38uYoVj4+ILFE54MsVUSQGrSmrEnONRpbzeQ=;
-        b=gq/9KcV05dMUiSbqXVwrHr3JxxyZo4LJ/FeOgSTgMHM4aFzZZO5NBNNehVdpsDKKK+
-         mm+udTRwVtwpVYPWGzvtYZvD89MR6OZG2NL4YEUmjgSLcpYocpEYtwPMUkrJxCTF0oNj
-         e1yyEcWWWx2ykgUT4AjNl1oWNbQDxy+m+BtrjGXB1xh2eKTmQC94mvc32IBPUkqWEqo0
-         lAjABSBTA74a+ANnsbfuLi2i/dIgM1IuGzVdgLxycsQd1MPm3bsZudnmW0yncP+jMRdc
-         zDYnbTr2Uq4jIVv8V4DRStrQEZxH7hW0cEQfl1mPgFwK+YUtR0xT+vkEVsmglQSjcQT7
-         AqEA==
+        bh=kkIKrk8Oo4Beub6td8XJ9RRcj1qzz8HM3TSop9Zjggk=;
+        b=alOh2At4AqPSTf0K6k4Mk1i4tcUmGD4U+OIIDTy9rPDfHhtVjQPATRbw9KJfTQduaa
+         huyIMkYeVIBAJPpqVV45mEZikTQ1B37aVwXOG1WQPkkfNLFUzJy6YKMWs7uL6uMbeE6z
+         eVT37iGLpWF9n22EmEWwVALr76joW2kp4ExU5q3dwXmNscykq/7870E6NY00qyB2uGt/
+         1tVz+Ji60l3Arfotpfd6OpRXSJoX1c5DFLvaUhH6W7+40bVndUvZv8IHz43N67znEbNs
+         Ar5z2ua3eEUya834JNkCZEBval0h++FmoXYvAefDxXC6XjynYMy27P0mZeGXU6Y90Dos
+         De0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054255; x=1796659055;
+        d=1e100.net; s=20260707; t=1796054260; x=1796659060;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KlTsLKz38uYoVj4+ILFE54MsVUSQGrSmrEnONRpbzeQ=;
-        b=nwCuPMbzmKanRrvKj3y2KypUomGyKQaw35N5NvFVRlwG97XZrAXE2l7jw4EBtjUINQ
-         QS6ejTcN+G8ln88XGki30QKa4YxEnAsUv1OTQ+P7LHyceHHqwypAqJNJi7SS9ZHRtvUM
-         u54mmShkFnX3AUMhXy0syZOkob+CNKChh3cQYOQNXs0/G5C6nGt/5Po31WRg0djmQfXG
-         De+FGE4NqYjFRDm5NL3rZuiztnPgW0fnFAVdMvCZ7uTcl55sl6bVVu2AyoXr5U3D+c90
-         QAViLEDUWHz2dmT7FreUSCMJYGzTHwXIN3XMsR/wMpySmmq0MgDe6axRQUapj0KowL0M
-         KFrw==
-X-Forwarded-Encrypted: i=1; AL+hErF3My6XGqMXUBXMSFNv2MK5teSVKEs7pVK/7FnkHjf9DS69DBVW01Fe+rbc7oQY7l0OdxasZkZaoY3+QMS6A973@lists.infradead.org
-X-Gm-Message-State: APuU4Z+MGkXcIaeKgFgFrNJoynkAB9lrr9I8leDALYRcySy4ujB42v/4
-	/EgUoDnN/1VcYGVbQf2a4lG2CGI0yBrBYLS0YFM6e0wMBLRdoL18scbY036B3FklpRQu1bNGsyJ
-	2hUAotBpL3Gi2p+57zUE6Kw==
-X-Received: from wmbje17.prod.google.com ([2002:a05:600c:1f91:b0:4bb:5e69:8177])
+        bh=kkIKrk8Oo4Beub6td8XJ9RRcj1qzz8HM3TSop9Zjggk=;
+        b=zgPXIN8dG0fTX1A27/lIxFZcXPYKQiGs4fYMHXAhQ5tcWXpuP9x2klJ/EXfiLg3CSE
+         n1NPApjKZgBrzdmFxGql22CWMkuIEntfHl1X1a+bGbgo8A08hLPpAFRSFMr65Rjk80EI
+         655UM6jozOPJ3BtlRj0ko7qkCtP8NDK7ziSCw9RGtFCYflZUtXYQUsNN3K/y87NPkMzi
+         p73+wt37tgPn05+AQsdSU/x2ce54QkrFL3lWhIENrFdVaHWpULlEvHRpqEpsmo+5ZS0u
+         xVc5Fjy/LwDQSW6WWo5KcYDaQk5nOCFuoa1tvzxPJfomeyErlJEahyVB8vxQQysb1VkQ
+         g3QQ==
+X-Forwarded-Encrypted: i=1; AL+hErGK5dme37F6A436zDUFMgtVPyMpOvmcMt/gaEA5Jq2ESivIY23ew2Wdzm3K6YV/kxXlx7ySvwumuQ6xh7u/HxOh@lists.infradead.org
+X-Gm-Message-State: APuU4Z8lWzd9rhOg9Y3mktXTlzon2W7FfFcvkIG+ulp2b9Sdga8BnCZi
+	jisoOypakpSCuBFSmKmgMfTGPgAlRzLObdr+pHcsglZ9N62LeqrZcAjmgMpFpebPrIRqowmtnJp
+	+QnqC5m7CTQaLA6Rzm/+P6w==
+X-Received: from wmee23.prod.google.com ([2002:a05:600c:2197:b0:4bb:4bbf:7120])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a08b:b0:4a5:87b3:ddc1 with SMTP id 5b1f17b1804b1-4bb88922c52mr632529465e9.13.1796054254955;
- Mon, 30 Nov 2026 07:57:34 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:56:52 +0000
+ 2002:a05:600c:468c:b0:4bb:6d61:af7c with SMTP id 5b1f17b1804b1-4bb88944bf5mr670265575e9.35.1796054259472;
+ Mon, 30 Nov 2026 07:57:39 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:56:56 +0000
 In-Reply-To: <20261130155710.2371874-1-vdonnefort@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261130155710.2371874-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130155710.2371874-9-vdonnefort@google.com>
-Subject: [PATCH v5 08/25] KVM: arm64: Add a range to __pkvm_host_donate_guest()
+Message-ID: <20261130155710.2371874-13-vdonnefort@google.com>
+Subject: [PATCH v5 12/25] KVM: arm64: Add a range to __pkvm_guest_unshare_host()
 From: Vincent Donnefort <vdonnefort@google.com>
 To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org
@@ -80,8 +80,8 @@ Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
 	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_075738_683253_B9C560F1 
-X-CRM114-Status: GOOD (  16.41  )
+X-CRM114-CacheID: sfid-20261130_075750_515110_108E65F6 
+X-CRM114-Status: GOOD (  14.37  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,121 +102,67 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In preparation for supporting stage-2 huge mappings for protected VMs,
-add a nr_pages argument to the __pkvm_host_donate_guest() hypercall.
-This range supports only two values: 1 or PMD_SIZE / PAGE_SIZE (that is
-512 on a 4K-pages system).
+add a nr_pages argument to __pkvm_guest_unshare_host(). This range
+supports only two values: 1 or PMD_SIZE / PAGE_SIZE (that is 512 on a
+4K-pages system).
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- arch/arm64/include/asm/kvm_hcall.h            |  2 +-
  arch/arm64/kvm/hyp/include/nvhe/mem_protect.h |  2 +-
- arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  4 +-
- arch/arm64/kvm/hyp/nvhe/mem_protect.c         | 54 +++++++++++--------
- arch/arm64/kvm/pkvm.c                         |  2 +-
- 5 files changed, 36 insertions(+), 28 deletions(-)
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c         | 22 +++++++++++--------
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                |  2 +-
+ 3 files changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_hcall.h b/arch/arm64/include/asm/kvm_hcall.h
-index 64d18b7f2392..c47ee2653110 100644
---- a/arch/arm64/include/asm/kvm_hcall.h
-+++ b/arch/arm64/include/asm/kvm_hcall.h
-@@ -221,7 +221,7 @@ DECLARE_KVM_HOST_HCALL(int, __pkvm_host_share_hyp,
- DECLARE_KVM_HOST_HCALL(int, __pkvm_host_unshare_hyp,
- 	u64, pfn)
- DECLARE_KVM_HOST_HCALL(int, __pkvm_host_donate_guest,
--	u64, pfn, u64, gfn)
-+	u64, pfn, u64, gfn, u64, nr_pages)
- DECLARE_KVM_HOST_HCALL(int, __pkvm_host_share_guest,
- 	u64, pfn, u64, gfn, u64, nr_pages, u64, prot)
- DECLARE_KVM_HOST_HCALL(int, __pkvm_host_unshare_guest,
 diff --git a/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h b/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h
-index ec0bf9dff899..b04cedaf4ec6 100644
+index 6741c9ecb879..3fb55899be6b 100644
 --- a/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h
 +++ b/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h
-@@ -39,7 +39,7 @@ int __pkvm_host_donate_hyp(u64 pfn, u64 nr_pages);
+@@ -33,7 +33,7 @@ enum pkvm_component_id {
+ int __pkvm_prot_finalize(void);
+ int __pkvm_host_share_hyp(u64 pfn, u64 nr_pages);
+ int __pkvm_guest_share_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages);
+-int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn);
++int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages);
+ int __pkvm_host_unshare_hyp(u64 pfn, u64 nr_pages);
+ int __pkvm_host_donate_hyp(u64 pfn, u64 nr_pages);
  int __pkvm_hyp_donate_host(u64 pfn, u64 nr_pages);
- int __pkvm_host_share_ffa(u64 pfn, u64 nr_pages);
- int __pkvm_host_unshare_ffa(u64 pfn, u64 nr_pages);
--int __pkvm_host_donate_guest(u64 pfn, u64 gfn, struct pkvm_hyp_vcpu *vcpu);
-+int __pkvm_host_donate_guest(u64 pfn, u64 gfn, u64 nr_pages, struct pkvm_hyp_vcpu *vcpu);
- int __pkvm_vcpu_in_poison_fault(struct pkvm_hyp_vcpu *hyp_vcpu);
- int __pkvm_host_force_reclaim_page_guest(phys_addr_t phys);
- int __pkvm_host_reclaim_page_guest(u64 gfn, struct pkvm_hyp_vm *vm);
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-index 853dad542597..4f420718ca6a 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-@@ -965,7 +965,7 @@ static int pkvm_refill_memcache(struct pkvm_hyp_vcpu *hyp_vcpu)
- }
- 
- DEFINE_KVM_HOST_HCALL(int, __pkvm_host_donate_guest,
--	u64, pfn, u64, gfn)
-+	u64, pfn, u64, gfn, u64, nr_pages)
- {
- 	struct pkvm_hyp_vcpu *hyp_vcpu;
- 	int ret;
-@@ -978,7 +978,7 @@ DEFINE_KVM_HOST_HCALL(int, __pkvm_host_donate_guest,
- 	if (ret)
- 		return ret;
- 
--	return __pkvm_host_donate_guest(pfn, gfn, hyp_vcpu);
-+	return __pkvm_host_donate_guest(pfn, gfn, nr_pages, hyp_vcpu);
- }
- 
- DEFINE_KVM_HOST_HCALL(int, __pkvm_host_share_guest,
 diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-index f7d249d35f50..f14bcc1b0de9 100644
+index 4aa00aa09526..d9b67b4ca581 100644
 --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
 +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-@@ -1438,9 +1438,9 @@ int __pkvm_host_reclaim_page_guest(u64 gfn, struct pkvm_hyp_vm *vm)
- 
- /*
-  * share/donate install at most one stage-2 leaf (PAGE_SIZE, or one
-- * KVM_PGTABLE_LAST_LEVEL - 1 block for share). kvm_mmu_cache_min_pages()
-- * bounds the worst-case allocation: exact for the PAGE_SIZE leaf,
-- * conservative by one for the block.
-+ * KVM_PGTABLE_LAST_LEVEL - 1 block). kvm_mmu_cache_min_pages() bounds the
-+ * worst-case allocation: exact for the PAGE_SIZE leaf, conservative by one
-+ * for the block.
-  */
- static int __guest_check_pgtable_memcache(struct pkvm_hyp_vcpu *vcpu)
- {
-@@ -1452,22 +1452,30 @@ static int __guest_check_pgtable_memcache(struct pkvm_hyp_vcpu *vcpu)
- 	return 0;
+@@ -1072,31 +1072,35 @@ int __pkvm_guest_share_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages)
+ 	return ret;
  }
  
--int __pkvm_host_donate_guest(u64 pfn, u64 gfn, struct pkvm_hyp_vcpu *vcpu)
-+int __pkvm_host_donate_guest(u64 pfn, u64 gfn, u64 nr_pages, struct pkvm_hyp_vcpu *vcpu)
+-int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn)
++int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages)
  {
  	struct pkvm_hyp_vm *vm = pkvm_hyp_vcpu_to_hyp_vm(vcpu);
- 	u64 phys = hyp_pfn_to_phys(pfn);
- 	u64 ipa = hyp_pfn_to_phys(gfn);
-+	u64 size;
- 	u64 meta;
+-	u64 meta, phys, ipa = hyp_pfn_to_phys(gfn);
++	u64 size, meta, phys, ipa = hyp_pfn_to_phys(gfn);
+ 	kvm_pte_t pte;
  	int ret;
  
-+	if (!pfn_range_is_valid(pfn, nr_pages))
-+		return -EINVAL;
-+
-+	ret = __guest_check_transition_size(phys, ipa, nr_pages, &size);
++	ret = __guest_check_transition_size(0, ipa, nr_pages, &size);
 +	if (ret)
 +		return ret;
 +
  	host_lock_component();
  	guest_lock_component(vm);
  
--	ret = __host_check_page_state_range(phys, PAGE_SIZE, PKVM_PAGE_OWNED);
-+	ret = __host_check_page_state_range(phys, size, PKVM_PAGE_OWNED);
+-	ret = get_valid_guest_pte(vm, ipa, PAGE_SIZE, &pte, &phys);
++	ret = get_valid_guest_pte(vm, ipa, size, &pte, &phys);
  	if (ret)
  		goto unlock;
  
--	ret = __guest_check_page_state_range(vm, ipa, PAGE_SIZE, PKVM_NOPAGE);
-+	ret = __guest_check_page_state_range(vm, ipa, size, PKVM_NOPAGE);
- 	if (ret)
+ 	ret = -EPERM;
+ 	if (pkvm_getstate(kvm_pgtable_stage2_pte_prot(pte)) != PKVM_PAGE_SHARED_OWNED)
+ 		goto unlock;
+-	if (__host_check_page_state_range(phys, PAGE_SIZE, PKVM_PAGE_SHARED_BORROWED))
++	if (__host_check_page_state_range(phys, size, PKVM_PAGE_SHARED_BORROWED))
  		goto unlock;
  
-@@ -1476,9 +1484,9 @@ int __pkvm_host_donate_guest(u64 pfn, u64 gfn, struct pkvm_hyp_vcpu *vcpu)
- 		goto unlock;
- 
+ 	ret = 0;
  	meta = host_stage2_encode_gfn_meta(vm, gfn);
 -	WARN_ON(host_stage2_set_owner_metadata_locked(phys, PAGE_SIZE,
 +	WARN_ON(host_stage2_set_owner_metadata_locked(phys, size,
@@ -225,123 +171,40 @@ index f7d249d35f50..f14bcc1b0de9 100644
 +	WARN_ON(kvm_pgtable_stage2_map(&vm->pgt, ipa, size, phys,
  				       pkvm_mkstate(KVM_PGTABLE_PROT_RWX, PKVM_PAGE_OWNED),
  				       &vcpu->vcpu.arch.stage2_mc, 0));
- 
-@@ -1820,7 +1828,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	assert_transition_res(-EPERM,	hyp_pin_shared_mem, virt, virt + size);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-ENOENT,	__pkvm_host_unshare_guest, gfn, 1, vm);
--	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 
- 	selftest_state.host = PKVM_PAGE_OWNED;
- 	selftest_state.hyp = PKVM_NOPAGE;
-@@ -1840,7 +1848,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	assert_transition_res(-EPERM,	__pkvm_hyp_donate_host, pfn, 1);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-ENOENT,	__pkvm_host_unshare_guest, gfn, 1, vm);
--	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 
- 	assert_transition_res(0,	hyp_pin_shared_mem, virt, virt + size);
- 	assert_transition_res(0,	hyp_pin_shared_mem, virt, virt + size);
-@@ -1853,7 +1861,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	assert_transition_res(-EPERM,	__pkvm_hyp_donate_host, pfn, 1);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-ENOENT,	__pkvm_host_unshare_guest, gfn, 1, vm);
--	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 
- 	hyp_unpin_shared_mem(virt, virt + size);
- 	assert_page_state();
-@@ -1873,7 +1881,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	assert_transition_res(-EPERM,	__pkvm_hyp_donate_host, pfn, 1);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-ENOENT,	__pkvm_host_unshare_guest, gfn, 1, vm);
--	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 	assert_transition_res(-EPERM,	hyp_pin_shared_mem, virt, virt + size);
- 
- 	selftest_state.host = PKVM_PAGE_OWNED;
-@@ -1890,7 +1898,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	assert_transition_res(-EPERM,	__pkvm_host_share_hyp, pfn, 1);
- 	assert_transition_res(-EPERM,	__pkvm_host_unshare_hyp, pfn, 1);
- 	assert_transition_res(-EPERM,	__pkvm_hyp_donate_host, pfn, 1);
--	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,   __pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 	assert_transition_res(-EPERM,	hyp_pin_shared_mem, virt, virt + size);
- 
- 	selftest_state.guest[1] = PKVM_PAGE_SHARED_BORROWED;
-@@ -1906,9 +1914,9 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
+ unlock:
+@@ -1961,8 +1965,8 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
  
  	selftest_state.host = PKVM_NOPAGE;
  	selftest_state.guest[0] = PKVM_PAGE_OWNED;
--	assert_transition_res(0,	__pkvm_host_donate_guest, pfn, gfn, vcpu);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, vcpu);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, vcpu);
-+	assert_transition_res(0,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, 1, vcpu);
+-	assert_transition_res(0,	__pkvm_guest_unshare_host, vcpu, gfn);
+-	assert_transition_res(-EPERM,	__pkvm_guest_unshare_host, vcpu, gfn);
++	assert_transition_res(0,	__pkvm_guest_unshare_host, vcpu, gfn, 1);
++	assert_transition_res(-EPERM,	__pkvm_guest_unshare_host, vcpu, gfn, 1);
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, 1, vcpu);
  	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn + 1, 1, vcpu, prot);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_ffa, pfn, 1);
-@@ -1921,8 +1929,8 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	selftest_state.guest[0] = PKVM_PAGE_SHARED_OWNED;
- 	assert_transition_res(0,	__pkvm_guest_share_host, vcpu, gfn);
- 	assert_transition_res(-EPERM,	__pkvm_guest_share_host, vcpu, gfn);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, vcpu);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, 1, vcpu);
+@@ -1979,7 +1983,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
  	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn + 1, 1, vcpu, prot);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_ffa, pfn, 1);
-@@ -1935,8 +1943,8 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	selftest_state.guest[0] = PKVM_PAGE_OWNED;
- 	assert_transition_res(0,	__pkvm_guest_unshare_host, vcpu, gfn);
- 	assert_transition_res(-EPERM,	__pkvm_guest_unshare_host, vcpu, gfn);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, vcpu);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, 1, vcpu);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn + 1, 1, vcpu, prot);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_ffa, pfn, 1);
-@@ -1948,19 +1956,19 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
- 	selftest_state.host = PKVM_PAGE_OWNED;
- 	selftest_state.guest[0] = PKVM_POISON;
- 	assert_transition_res(0,	__pkvm_host_force_reclaim_page_guest, phys);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
- 	assert_transition_res(-EHWPOISON, __pkvm_guest_share_host, vcpu, gfn);
- 	assert_transition_res(-EHWPOISON, __pkvm_guest_unshare_host, vcpu, gfn);
+ 	assert_transition_res(-EHWPOISON, __pkvm_guest_share_host, vcpu, gfn, 1);
+-	assert_transition_res(-EHWPOISON, __pkvm_guest_unshare_host, vcpu, gfn);
++	assert_transition_res(-EHWPOISON, __pkvm_guest_unshare_host, vcpu, gfn, 1);
  
  	selftest_state.host = PKVM_NOPAGE;
  	selftest_state.guest[1] = PKVM_PAGE_OWNED;
--	assert_transition_res(0,	__pkvm_host_donate_guest, pfn, gfn + 1, vcpu);
-+	assert_transition_res(0,	__pkvm_host_donate_guest, pfn, gfn + 1, 1, vcpu);
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index 66d7493a6549..d92f4da1c180 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -1206,7 +1206,7 @@ static void pkvm_memunshare_call(u64 *ret, struct kvm_vcpu *vcpu)
+ 		return;
  
- 	selftest_state.host = PKVM_PAGE_OWNED;
- 	selftest_state.guest[1] = PKVM_NOPAGE;
- 	assert_transition_res(0,	__pkvm_host_reclaim_page_guest, gfn + 1, vm);
--	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, vcpu);
-+	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
- 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
+ 	hyp_vcpu = container_of(vcpu, struct pkvm_hyp_vcpu, vcpu);
+-	if (!__pkvm_guest_unshare_host(hyp_vcpu, hyp_phys_to_pfn(ipa)))
++	if (!__pkvm_guest_unshare_host(hyp_vcpu, hyp_phys_to_pfn(ipa), 1))
+ 		ret[0] = SMCCC_RET_SUCCESS;
+ }
  
- 	selftest_state.host = PKVM_NOPAGE;
-diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
-index 29e7a51a1c03..d1acdca0254f 100644
---- a/arch/arm64/kvm/pkvm.c
-+++ b/arch/arm64/kvm/pkvm.c
-@@ -594,7 +594,7 @@ int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
- 			return ret ? -EFAULT : -EAGAIN;
- 		}
- 
--		ret = kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn);
-+		ret = kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, 1);
- 	} else {
- 		if (WARN_ON_ONCE(size != PAGE_SIZE && size != PMD_SIZE))
- 			return -EINVAL;
 -- 
 2.56.1.839.g22a8290db9-goog
 
