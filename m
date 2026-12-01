@@ -2,64 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7A8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0ED606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=afX/EUAx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ac+ApwsN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cK+TUStU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LBx1ei3j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mizxMracGmStkxn78hFoH2Qo0ftl9rikJRv5qqulYks=; b=afX/EUAxVhdCk6Vr+po7X1aJP+
-	kkTCHqY9vBuejwoAPvkyM67lPt6l3/wv+td+XEg7C5L6iuoB7VqB3XCC7iGNcZKO5qe1oMivLCRU7
-	vuuXIcfEiPm2Kf7PEljgCkV6xZpMEqFuQStA29ryKRwKbSbTSw7Bb4hWdPGUrrXVXTWyR6alGJoDv
-	rHZ9bWzwEcJQq+sJJcXNb/MaxIh1bdJ3zRmk4QoIwbA2LPDKDBzQfZb1J2s8Bd3qT8g3qtx4xmdvO
-	HOLfX7krd4C5QV6us+leWpldIKxgRLCaO2LACGF51PjSLlIttp1MNIA+ZU/xcJMhGZanaKB+qxFam
-	yzjKNUtQ==;
+	bh=6yQMNMqU/HEJBCXudA8w+syuHSn99EP/MV7YyObH1g4=; b=cK+TUStUE8qNqb0Rydom/uB52D
+	mJjhNqStySEajCFsRJHjrGGQ0OSy9NrwSBoaMmcW8AkvEXCuRwThLNFSK9RxzY1h0WQ1FHCfjv5B3
+	Jwo7XIN5LBxUfs8rcJDLci3x6XYSjSVYzwCJi6n+XYvlv5DlSh2FnfJCJDz87a1x79ak2S4EKzZqa
+	WHdIFf1p8e3eVBZ8o4vHOlMjkxTGb2N8bcTFZwUYMiMC0NqwuabYAeLUJ8jAyLhi0o6ZqehBMpbEC
+	d+Rv44BO2XgfwNL5JI3aifc3eLtTIdarXo1ab++d00UPqTBnl9/zcwXuWKSmf/iOXUpbnJy5YkOmI
+	0RxbrELQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQ8V-00000008ciL-2T05;
-	Tue, 01 Dec 2026 15:51:20 +0000
+	id 1xYQB9-00000008cyv-2k80;
+	Tue, 01 Dec 2026 15:54:03 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQ8S-00000008ci2-2qDg
+	id 1xYQB7-00000008cyU-3TfL
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 15:51:18 +0000
+	Tue, 01 Dec 2026 15:54:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 15DC641850;
-	Tue,  1 Dec 2026 15:51:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285181F00893;
-	Tue,  1 Dec 2026 15:51:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7D16241A6E;
+	Tue,  1 Dec 2026 15:54:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0411F000C1;
+	Tue,  1 Dec 2026 15:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796140276;
-	bh=mizxMracGmStkxn78hFoH2Qo0ftl9rikJRv5qqulYks=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ac+ApwsNwTHPpLrHUPFs3gtYku/fsTVgEQMQFP2KxBgt3+FB2dX8xyTqFHHsOM+/x
-	 VgABSH1sPYNTp48jL56YrjLRkeCPri6OeU+dN7GuA9CNbYqw9L+/zn+X0+IXpp93uJ
-	 5oXhvWJG7k9We1/dHJGfYovstZ5P+zVovqFfxhzrbIZfRNqp18Gg6Jxp/MJue+jdLh
-	 maVwjUklmUV/sBhIhO+1NQAAuGxsRgandjh0w791nfxG2ix5nSnINSEwdAJiiGl4mM
-	 Vny4sYPXfDIgefyY4O+S4Jcl6GwU7fJuN8InyFiumCXvYrb65M1e72AHpQddJzBgOR
-	 4vVUstGCevhGg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>,
- Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Fil Dunsky <filipp.dunsky@gmail.com>
-Subject: Re: [PATCH v4 2/2] irqchip: Add Cortina Systems CS75xx peripheral
- interrupt controller
-In-Reply-To: <20261117-cs75xx-intc-v4-2-0a678f35e5f3@gmail.com>
-References: <20261117-cs75xx-intc-v4-0-0a678f35e5f3@gmail.com>
- <20261117-cs75xx-intc-v4-2-0a678f35e5f3@gmail.com>
-Date: Tue, 01 Dec 2026 16:51:12 +0100
-Message-ID: <87mrqpov7z.ffs@fw13>
+	s=k20260515; t=1796140441;
+	bh=6yQMNMqU/HEJBCXudA8w+syuHSn99EP/MV7YyObH1g4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LBx1ei3jnyfc+Hx4u0xMoJoxCgnuRssXjcYPEJxZnxX96yxKBvhniHEuKNrDXDrI+
+	 eM9nASvKcwzZH28ha/90gNFHNXuComRl/BlPyNo3Z5wMSboowf/oWYqd8CVHUO2AzK
+	 CYm0R1PPEQF1cew/aUoXvmObp0/fTv3eOBZxK9muscPkzIczSTvxIXNFm++xCqjA9o
+	 XndlupjUPK2skk2syOLGtDLeTvSg2oPZWgBwQ7wEmz1Tkr/kl+5f/980YTSjsJL+9K
+	 LXy9qE0PRlqvXIYW0WRoEWOt7YmwJRRwxtHaVAhaftfItBVb7SBVv0WWZ09uwvUR/e
+	 raWxPuZfAlG8g==
+Date: Tue, 1 Dec 2026 15:53:53 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Christoffer Dall <christoffer.dall@linaro.org>, Jintack Lim <jintack.lim@linaro.org>, 
+	Wei-Lin Chang <weilin.chang@arm.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>, stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
+Message-ID: <aw7rJOsiwosVoKse@gremlin>
+References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org>
+ <awlwTGHVjoO72YFw@LeoBrasDK>
+ <awl76RV-OOU7i0xm@gremlin>
+ <aw1mDe8J1w3C6EE2@LeoBrasDK>
+ <aw2plpf6T34llnBK@gremlin>
+ <aw7aBZ-WHK6VY0bl@LeoBrasDK>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw7aBZ-WHK6VY0bl@LeoBrasDK>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,78 +85,25 @@ X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 17 2026 at 23:29, Fil Dunsky via wrote:
-> +static void cs75xx_intc_handler(struct irq_desc *desc)
-> +{
-> +	struct irq_domain *domain = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct irq_chip_generic *gc;
-> +	unsigned long pending;
-> +	unsigned int hwirq;
-> +
-> +	gc = irq_get_domain_generic_chip(domain, 0);
-> +	chained_irq_enter(chip, desc);
+On Tue, Dec 01, 2026 at 02:30:29PM +0000, Leonardo Bras wrote:
+> Sure, an even better idea, as it simplifies things :)
 
-        guard_chained_irq()
+Thanks :)
 
-> +	pending = readl(gc->reg_base + CS75XX_INTC_STATUS) & gc->mask_cache;
-> +	for_each_set_bit(hwirq, &pending, CS75XX_INTC_NR_IRQS)
-> +		generic_handle_domain_irq(domain, hwirq);
-> +
-> +	chained_irq_exit(chip, desc);
-> +}
-> +
-> +static int __init cs75xx_intc_init(struct device_node *np, struct device_node *parent)
-> +{
-> +	struct irq_chip_generic *gc;
-> +	struct irq_domain *domain;
-> +	void __iomem *base;
-> +	int parent_irq;
-> +	int ret;
+> I suppose it won't negatively impact throughput, but it would be nice to
+> see some numbers. (it can be even faster :))
 
-        int ret, parent_irq;
+I think in general we're fairly safe in terms of any perf impact since the topup
+only tops up if you need to, and assuming further page table mapping that is
+going to happen at some point in any case.
 
-> +	base = of_io_request_and_map(np, 0, of_node_full_name(np));
-> +	if (IS_ERR(base)) {
-> +		pr_err("%pOF: unable to map registers\n", np);
-> +		return PTR_ERR(base);
-> +	}
-> +
-> +	/* Mask everything before the chained handler is installed */
-> +	writel(0, base + CS75XX_INTC_ENABLE);
-> +
-> +	parent_irq = irq_of_parse_and_map(np, 0);
-> +	if (!parent_irq) {
-> +		pr_err("%pOF: unable to map parent interrupt\n", np);
-> +		ret = -EINVAL;
-> +		goto err_unmap;
-> +	}
-> +
-> +	domain = irq_domain_create_linear(of_fwnode_handle(np), CS75XX_INTC_NR_IRQS,
-> +					  &irq_generic_chip_ops, NULL);
-> +	if (!domain) {
-> +		ret = -ENOMEM;
-> +		goto err_dispose;
-> +	}
-> +
-> +	ret = irq_alloc_domain_generic_chips(domain, CS75XX_INTC_NR_IRQS, 1, "cs75xx-intc",
-> +					     handle_level_irq, IRQ_NOREQUEST | IRQ_NOPROBE, 0,
-> +					     IRQ_GC_INIT_MASK_CACHE);
-> +	if (ret)
-> +		goto err_domain;
-> +
-> +	gc = irq_get_domain_generic_chip(domain, 0);
-> +	gc->reg_base = base;
-> +	gc->chip_types[0].regs.mask = CS75XX_INTC_ENABLE;
-> +	gc->chip_types[0].chip.irq_mask = irq_gc_mask_clr_bit;
-> +	gc->chip_types[0].chip.irq_unmask = irq_gc_mask_set_bit;
+And in any case, the conditional is now wrong (it was hidden in the 40 magic
+number before), and I'm not sure it's possible to reasonably add another
+expression to the if().
 
-This sequence is racy because the interrupt domain becomes visible
-_before_ the chip has been allocated and initialized.
+I will try to get some numbers though regardless and see if there's anything
+impactful there!
 
-See lan966x_oic_probe() how this can be avoided.
-
-Thanks,
-
-        tglx
+--
+Cheers, Lorenzo
 
