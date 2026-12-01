@@ -2,57 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70488606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4nKi5eQ+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NBoVuCul;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5tWDsbt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lHuXjtnGIwA8Zzr3bT7RPQh03xIe4TvMRJ0gk9Qtcas=; b=4nKi5eQ+N8eENRiiYqIn8sPyfd
-	mC9rswG/7F4P1rx2LTY9KJBsqAPwrEfADGl36l9hEs013r+WYJ+DoWsdr9UnApi+1czhoDksfLuzx
-	LReT+10cO61xVYot7sv9hEjQ7QsI0KAougukqULnWR+MbiCalg3WiYX4D9Jz8irx76pSNKW406UmN
-	Cyu3jiBOPxvjyC/i9PSVHFfPFBdNcCXC+Xd+oMaBpKPlps0BBWrO+qke6m2piJFGiFpFJUpEKCtkv
-	R5glV3yeCRAscKYX4gMwSMtNys/6h0N5YxaRz0p+IRwB6VvEIlRsf/A04gs4XDHEBFhNrDgM4zFGZ
-	CspmDWQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:Cc
+	:References:In-Reply-To:Subject:To:From:Date:Message-ID:Reply-To:MIME-Version
+	:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0uu9cbH0nmH+hxltPIWr8SnMtnfsHDuCD+OnWB40IPQ=; b=NBoVuCulqZ85t2
+	GrYO2VKKPlvSyYQT9zP/HHVRYYfFYdD7kcFOB4WwUM1fFQdMb3x1Cye0wtFREhmp7tvtEPK/1mwGP
+	/sGPTJUzZFLqP+GBMIsj4qQXnUSEz54y0NfiEbHnQlzWhCuxh9nXN0XGH8wSMJGs3eZQuiV1mMZE0
+	ulXa/SazMt804O//XRbPsE9W4DIg6b5WflQg4WiuT/GAVtcHNIIHS/DCfZzURSBJ9Q29UfynlCutQ
+	AoC1FYRg+cyKxR+yw8j8YV5Nq2u/NZFnCRBpl46Xri+E0QpeWuk/w9aTu67CL1pqsQU6qd3cvkxEb
+	NnqrS+tfYk0Bm6+vt2bg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLHg-00000007Qwq-0qXD;
-	Tue, 01 Dec 2026 10:40:28 +0000
-Received: from mail.8bytes.org ([85.214.250.239])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLHc-00000007Qvb-2LFk
+	id 1xYLIR-00000007R6K-1Oc7;
+	Tue, 01 Dec 2026 10:41:16 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYLIQ-00000007R66-0gTE
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 10:40:26 +0000
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 04A22240D1F;
-	Tue,  1 Dec 2026 11:40:23 +0100 (CET)
-Date: Tue, 1 Dec 2026 11:40:21 +0100
-From: Joerg Roedel <joro@8bytes.org>
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Sven Peter <sven@kernel.org>, Will Deacon <will@kernel.org>, 
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Robin Murphy <robin.murphy@arm.com>, 
-	iommu@lists.linux.dev, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] iommu/apple-dart: Properly check the error
-Message-ID: <aw6kDAbGb2lVIDQo@8bytes.org>
-References: <20261130110418.3531-1-a.s.protopopov@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130110418.3531-1-a.s.protopopov@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_024025_406113_BCA8C610 
-X-CRM114-Status: UNSURE (   4.84  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+	Tue, 01 Dec 2026 10:41:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 84E3460CB1;
+	Tue,  1 Dec 2026 10:41:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE101F000C1;
+	Tue,  1 Dec 2026 10:41:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796121673;
+	bh=0uu9cbH0nmH+hxltPIWr8SnMtnfsHDuCD+OnWB40IPQ=;
+	h=Date:From:To:Subject:In-Reply-To:References:Cc;
+	b=P5tWDsbtqX+HX5W8LnicObMiFdetlCgBHLIANRBJULgaoCE494BuVI9tDSFg8LcrB
+	 6dEOOoM9Nj6Kr1ogZ8yONPGf5+JwTMtGKs7o2DL79ZCvkLC8tU2cmCSz+0nL3QG2lH
+	 xs1bHqJTf6m3wyqk3cAv2QRJ9ko2GJ21Okzbte5sTBxqnRC/qN8nzb5Pukqqojk2Mp
+	 y55HXdPb5OGiveeXtiEkaMtQpxnmiWJODYb/CvKrRuGLtHyIfmOXz1CLJLLKo1TNlr
+	 J7BvDf60GbXTICDoAhKfvZVxqoI5DJP4ZHqjRQTFigtRx25S3TqrbaFhFCrGwpq5UH
+	 U5fuBSDiS2t/w==
+Message-ID: <e0354267d60dc8b557593945300f8f3f@kernel.org>
+Date: Tue, 01 Dec 2026 10:41:10 +0000
+From: "Maxime Ripard" <mripard@kernel.org>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 22/32] drm/bridge: display-connector: implement
+ .get_next_bridge
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-22-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-22-822722850492@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
+ Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
+ Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
+ Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
+ Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
+ Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
+ Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
+ Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,12 +76,22 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Applied, thanks.
+On Wed, 25 Nov 2026 18:50:35 +0100, Luca Ceresoli wrote:
+> This bridge never has a next bridge. Add get_next_callback func to expose
+> this.
+>=20
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+
+Acked-by: Maxime Ripard <mripard@kernel.org>
+
+Thanks!
+Maxime
 
