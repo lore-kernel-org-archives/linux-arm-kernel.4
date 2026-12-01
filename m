@@ -2,74 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A12606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDDE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PIGrCN//;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf9Qmsn9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iRnhb66x;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9g3GAjB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8gBclBiM0huaVIia5OJqcYvLIy3LuJDP43jmxsYFmtE=; b=PIGrCN//76Cy3y
-	FE4JwqW2WY59Wfm/D/X1G/tIm1HXXolXd+VCwvzu4jfESvHGzAifwP/3p83SDRe3tJ86iUpgLBAIR
-	15MnfYbTq5CLzkNtec+FZLGp93OUZQ1zdu6EYuCeo+7cdqQ5PVAKbvBQWERwgdVvN5o9lLu7CZYD5
-	RKukITXlPMKarU3Uwz2xWL1KHvBktUEQfOqrbwzDFm8WYve//LbPy6B4yhzf7F3lvAq0ieXPM8Wix
-	iJ86pCJmF5w1BMOLEukCJ+M0TqQfSfr68ZYpnMCLflLGkWdhrDlJzTwlG3vqsGMRAl4EWK8v6wWzU
-	oU+PCNuGimWYtHPs8t5w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=; b=iRnhb66xvvMZ24E/BrEroyQXKN
+	AjM7TDRmufsVHMSyDJRQZN17IPkT+OFbX+sVNCQBuko4wHQvAKKTJ3afd43N+Xr2tupwYzJ0L5q/E
+	QOTegNBU76oEt9Mxilig7TMpHqtZar82Xu4ueMgzwnqC4Oyy+rIyGNw4dbLlFZ6bWN+kC692svPRM
+	7xn8eErm9cvHDXv9YOkNIsFA3Oc8m0OR2jjirET7a2X+gb8Ewk89Rwiv0+2dIwhG1sWqkK+jWwvfQ
+	4MwGvMjyID2Yydmdxe3Ro654mGJAy4XBt4OO7exLt7Qfgb6DDW++1YFyfbnGujEjCdAaCN2dcQKqt
+	RPQd0wBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLIb-00000007RBf-26pD;
-	Tue, 01 Dec 2026 10:41:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYLJV-00000007RSn-0fIy;
+	Tue, 01 Dec 2026 10:42:21 +0000
+Received: from mgamail.intel.com ([192.198.163.10])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLIa-00000007RAm-1YF2
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 10:41:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A88A760CB1
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 10:41:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513031F00932
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 10:41:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121683;
-	bh=8gBclBiM0huaVIia5OJqcYvLIy3LuJDP43jmxsYFmtE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jf9Qmsn9JKS6j1vJEXeHYp901EMJuAr4kurqdih8ngG8yXxTVhlG4UNl2c6OMImC2
-	 ETXfTlFAFdL+38qP5T2VNcfsoj8tX1N2TNgk/Uf+CzSLoooYVpHLyMgq41+2pdILz2
-	 JMPGFluZ0MkmUdl8iDgfibWsY9+s8YDbB8MZc6lAtBpzXIQ3L0fWz911NIBlT0VLUw
-	 wo84qtc3jeM5r8INeLj+3AB6fI4tpSSj+BaYCzy1mgXdEu2sfAl0FebSWb74CX/38U
-	 SrnyRM+E2D5aawmi9AUYX20sLm/Yia0U/AjzNrfT9zv2tVd1WxeJGrNnnxWP4ENq2i
-	 mR2OyCmBuziew==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5be3d5927ceso1063301e87.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 02:41:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEsY5e4KfX0cxxcGjQsDXih14GKFw5+QGLiDmkEjcKinLOYMhE9/dc+rUwXPGl+RYQoxMyeT5XZdA0Sb8UOD8Q1@lists.infradead.org
-X-Gm-Message-State: APuU4Z8U9S4RFcGl6/RNdztGLdivCsp2jxzWwhVGfE7N5Ch15x69FqVp
-	6Cjm/dGv2IbEF9cd19TtrP+KNsVsAjCD+rhqHnsFd2Rl5ypJBFka4z1r0Oi8SLsf6ZoN/WXqUVC
-	7k+nwLs/WCfl0sP4xB0SqQxZz/xGNdDw=
-X-Received: by 2002:a05:6512:33cb:b0:5bf:d60a:5c60 with SMTP id
- 2adb3069b0e04-5c1bc872b01mr12121265e87.55.1796121682059; Tue, 01 Dec 2026
- 02:41:22 -0800 (PST)
+	id 1xYLJT-00000007RSA-163I;
+	Tue, 01 Dec 2026 10:42:20 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796121739; x=1827657739;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=OxJ6xvU91wTruVn7ZLmgZqRbi5KtzW6tNHpMNxSewbA=;
+  b=b9g3GAjBRlwylQ3UYsWuEHoNsvwAF5rLv18vyFDfNsdiCWIEbW43M+e5
+   s8lsN8cf23WkO3iLrTBiKfiFAg5euwOTLoVk9UHGvK20b5zvW3cgqDZU9
+   f/kIFazBKp2ABpjfzDQMwcUuhLghZp8x9H3dDvdxda9F1aEN/HYDbank5
+   6NC42PoH35blEaAQL34aEqmSFwRRHBYxuNnqBwCfuA44HVHw8kAFybdHZ
+   ejK1ordUtVvg0USRpZBWWCwPWa9H0XLCxb/QlS+kCyxazIARbUGIiu49j
+   cTMyksjC97/vswD/exjRFeHySYRsMfvejp7KxNJdQGTRmjf17rqyzoNIR
+   w==;
+X-CSE-ConnectionGUID: C35nvaESTh+EBHT610+mpg==
+X-CSE-MsgGUID: n76IV0dPQ5Cmrdckm55bvg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4876710"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4876710"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 02:42:18 -0800
+X-CSE-ConnectionGUID: xphT8zp9So6P4TLoh0FvtQ==
+X-CSE-MsgGUID: bU1KtF4eTi+N/qq1uDka+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13498452"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa006.fm.intel.com with ESMTP; 01 Dec 2026 02:42:16 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id EC9DF98; Tue, 01 Dec 2026 11:42:14 +0100 (CET)
+Date: Tue, 1 Dec 2026 11:42:14 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Shubham Paralikar <shubham.paralikar@mediatek.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sean Wang <sean.wang@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Arnab.Layek@mediatek.com, Fred-WY.Chen@mediatek.com
+Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+Message-ID: <20261201104214.GX953667@black.igk.intel.com>
+References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
+ <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120173530.3924083-1-liguangshuo@mail.sdu.edu.cn>
-In-Reply-To: <20261120173530.3924083-1-liguangshuo@mail.sdu.edu.cn>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 11:41:09 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=u_s5pKhK1doYS_0KAnoTYRNXm7PqTgk2aEeZPC5J8yA@mail.gmail.com>
-X-Gm-Features: Aa3M54o6lrvMLoVA3TsiKgIMiz5w1M7of1lbisH9z8NMVT7m5i51oLgNs8KseIU
-Message-ID: <CAD++jL=u_s5pKhK1doYS_0KAnoTYRNXm7PqTgk2aEeZPC5J8yA@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: at91: Fix potential use-after-free on manual unbind
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Ludovic Desroches <ludovic.desroches@microchip.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_024219_348838_9DB8BCEA 
+X-CRM114-Status: GOOD (  26.91  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,36 +93,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 6:35=E2=80=AFPM Guangshuo Li
-<liguangshuo@mail.sdu.edu.cn> wrote:
+Hi,
 
-> The built-in GPIO and pinctrl drivers share GPIO ranges and global bank
-> pointers but provide no teardown for those relationships. Manually
-> unbinding a GPIO bank frees its private data while pinctrl still holds
-> its embedded range, which is accessed during pinctrl cleanup.
->
-> Suppress the bind attributes for these non-removable SoC controllers
-> so userspace cannot trigger this unsupported teardown.
->
-> This issue was found by our static analysis tool under development.
->
-> Fixes: 6732ae5cb47c ("ARM: at91: add pinctrl support")
-> Cc: stable@vger.kernel.org
+On Mon, Nov 30, 2026 at 10:52:11PM +0100, Linus Walleij wrote:
+> Hi Shubham,
+> 
+> thanks for your patch!
+> 
+> On Fri, Nov 20, 2026 at 5:59 PM Shubham Paralikar
+> <shubham.paralikar@mediatek.com> wrote:
+> 
+> > MT8901 and MT8971 boot with ACPI firmware and both describe their
+> > GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
+> > MediaTek Paris pinctrl drivers only probe from devicetree, so neither
+> > SoC gets pin control, GPIOs or EINT interrupts.
+> >
+> > This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
+> > pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
+> > pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
+> > data to the helper, which reads the "ChipId" from the controller's
+> > vendor _DSD and returns -ENODEV when the device belongs to the other
+> > SoC, so the matching driver binds.
+> >
+> > It also extends the shared Paris, common-v2 and EINT code for ACPI and
+> > for these SoCs: resources mapped by index, ACPI _AEI event interrupts,
+> > fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
+> > PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias.
+> >
+> > v4 reworks the driver structure following AngeloGioacchino's review of
+> > v3 and fixes the problems reported by the Sashiko AI review of v3. The
+> > full changelog is in the patch.
+> >
+> > Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
+> > firmware) is still under investigation.
+> >
+> > Build tested on arm64 with both drivers as modules and built-in, with
+> > W=1 for drivers/pinctrl/mediatek/.
+> >
+> > Shubham Paralikar (1):
+> >   pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
+> 
+> Interesting. It would be great if the ACPI experts (Andy, Mika) could
+> have a quick look at it at least.
 
-No way. It's not that serious. I'm dropping this tag.
-
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-
-Patch applied as Nicolas confirms no sane person would
-unbind this driver and that is what is being suppressed.
-
-Yours,
-Linus Walleij
+I looked at the pinctrl-mtk-acpi.c parts and one thing that stands out is
+the custom _DSD parsing. MediaTek really should be using the device
+property UUID but if that's not possible (e.g the systems are shipped out
+there already to customers) then you should add them to
+drivers/acpi/property.c::prp_guids[] table (as a separate patch) and then
+use the regular device property functions to parse it. Then you may
+possibly get rid of the pinctrl-mtk-acpi.c completely.
 
