@@ -2,88 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E80B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1C4606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s0kegzJq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+tF5Poq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0MD0DTmR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ic9sAlrz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c6vaYD2h9DTGXUqXipyG8kUW6ARKwz8hLJmhey3paE0=; b=s0kegzJqTppuBKnCz0Dg0Sk8Bp
-	aB93Qarj3BmWKpk9rG+HX4bZPyEwdQUnL5PYdPy+xUWKxaEVUCFYaoL1CB83NhkUvhV7PzK/ZnLm6
-	BqqTQzyTgUXOFjneKm58Ago93sgQwsgs7gAPX3xuIneA82Z6TihW8GkhDuTa6TmswsgHO/vCaYfSE
-	SMH4R1/M0EByMpIZAho6xPzbIxB7+Uxwj8OV2kb2kMd1KTSOPJZq43F7WC9bsCjakVQ3ZKdpdj0mT
-	eqk2BPJ/4NY1HlZ6HMzuS7qBBzLvAU3SEK9Bn3pvdSrrwwKO6W3HmG4MFaV1M0Js2F5HrNk+MOVtn
-	z7vpH8+w==;
+	bh=DbChb1Q5fzW1rI0XeSHfWQ1fhkFfqzLsKy8726xQg7U=; b=0MD0DTmR5CHKL2uP+JbOEN4aVl
+	ioTpblVlFvjwkkM5tjXZG4YaqcF/0/Pj63uP9Nat3TzoBuPu7MgWeZNy0xLWKg79FG4lxumSsjWct
+	OPywHezy2sUcNLCWaYPiX9PkYKUS/5J0J+e5dl0nBXDmtRKlXbq6fg25Su4vyDK7EzuB9I0Z23kVf
+	KBhivPINtCDTL9QURIJuxAhUMYo370u44sPcRQzZfga5VMYHEJLPdPXS3MKJHmURki7rWixNm11yw
+	i9w2kh122RepoQi7GCAglJeIix6CeERo2U/efRkm42H/2G2bSbRGMXPMLYVqM4dxBdjykwtgGNsWW
+	LbNmG0sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSA-00000009CfF-143o;
+	id 1xYTSA-00000009CfV-1rzz;
 	Tue, 01 Dec 2026 19:23:50 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTS9-00000009CeX-0n7D;
+	id 1xYTS9-00000009Cee-2pA6;
 	Tue, 01 Dec 2026 19:23:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D960F450EC;
-	Tue,  1 Dec 2026 19:23:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0FFE660CC4;
+	Tue,  1 Dec 2026 19:23:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796153028;
-	b=ldqA6FhEW9UqWTO/9kgcKoGmEa0qxeoTSzUXYfWq15AgbLzwbKrEMHMzbM8wzxkYVKlo
-	 fT99SFAt6YTzUsLJngPJ4hKor6FkpTSW+U2spOSk5buwvm0v8gtYl1uB+MCNjFMdXQBwz
-	 bhG+4vde6V84BYiEWHAMS5hDo2KpOoc39AV1izULIH8rxndpQOLTPd0WqkjL8ezQ32p7Y
-	 j6njRo6A2ZFgbe5ZW8kW4JnnMNGZdhku6cOa5KiDp/9/9U4cjxmrdJG5ke65uwOzRTLhC
-	 Vwhyi1bujmNk9Bwd93fBo8QQsrQXGYg2dd7kpyu/CWm+rTJeeU6rL7vCignYYfI/mFg==
+	b=XekRitLKbY0FJV0p+xRCoAK6owqXsGynwRyPwfuciyADnn+QWwqmVjgMueSdIn2jL5Jj
+	 hq19Xc8nW9Xq7ZFuoASXgp3yBF8ZCAPCHaKgNQyQVgmIppPlsNnnE5LAY4DSXC4D03dYD
+	 Oq7lqsCxyHdGsdgd0c1B4sPFLbRN4MAUJyioriMZ8lFSBI2hHP0RppI2RGO/PGltSoem/
+	 LXH0xyTspRKYNKm+0UHYhBdug/3dTEvgihWa2eq81Zyfp2xehwMJx+YKgHDcRMLPfBXg7
+	 EA34HIQSXJCFHg1tMfCvKluOxewfPxWQJnHJnQm+C91lWSQVheslxzJ9Qdx6MbA/IYQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796153028;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=c6vaYD2h9DTGXUqXipyG8kUW6ARKwz8hLJmhey3paE0=;
-	b=mom5lSzQxkfhgFDWcwem2JMiHCTKziHrSDlfCKL4iZrKP7dwiu3jx6sp1eTAzlunO0zZ
-	 qQlAnZbJcKZjpAqgrXNXY5IKjW2rZwxqlEV6yPZ1vfL0+kcj0UVPrtkR0rMWqfymjcIe7
-	 W5zuS+FNEvWdin7y6fN52YWIYoRrHij6rHWlAem5AP7pMo3rfWHNJEEPxW1sZpwQRUYor
-	 fIYZJ2iCRdHeT2HAvXaIqpGXkqHsqKwD/mDHPlbxUiJjpJjJZARcXEpcRM2RmWAwBc81R
-	 KetDugApJghEKFD3D2HytQ/f1gILJTTQEWF5Y4cBsgaTVHcee/0MRTiB+S80OLvfYFQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DbChb1Q5fzW1rI0XeSHfWQ1fhkFfqzLsKy8726xQg7U=;
+	b=n1W7HVXaO9SgYm6PI7KD097E63XuUQYvhok2TNHM5vSFornRjqUuC+orcqZqbggTnhQU
+	 E5pCMxwy0Yb+hLsvV280devX+iNbgj0PWAGJwdYCNnRGOAPkJ7F4B9Qk6MSwC+E3b+Z6l
+	 fs5Q2IQSZIwm94FJJi6YMcT7UL/H5Nfad9+25/xARTe0sKyWBf5QsScAAFeRAz7hFIQZq
+	 y6R2F1ZiAvMd4zDthi/zZEYO7DbRQ8VisEnMYH558Z5CBLJHlzAuv2K3Pad2NrycvOLAh
+	 iQJL2FfI3Vbb1ZXB0Kjr18jjGXh/aaSbmOmvxx1AcjIn8LoGRIhrt3p9WQ2XNYFbOZQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9A0F21F00925;
+	by smtp.kernel.org (Postfix) with ESMTPS id E84DD1F00924;
 	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796153028;
-	bh=c6vaYD2h9DTGXUqXipyG8kUW6ARKwz8hLJmhey3paE0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=V+tF5PoqUHXiIKFah0SeXYkUq3IRchJwRe5Qnd90xIfWb/SF5Va1tMv3OPv3cpDKc
-	 VceNgmLrKjKPqL72Rq4eCttX20j+sWY/IX76+MxXHuYIb0VUK2yF0x5wAhPTqzMtGP
-	 34EzV/7FtLhZVC8y82OUiQcT4SARvoz5NKDBuYgonPZJDxteLP76Bbf9zqS3nm5A6Q
-	 Vcz2gPN+t2DKSfpdIdtZiDLfjP+5QcviUGB2UueMn5ARNqJXMJDBUz1V5SWZ1conge
-	 xKOkMVWlAwwuAgJEdv4D7z42PJEmDCVPllA3j5bsEKlY/CG7rHKylMjUaZ/6cK13Ze
-	 EguMOphcQdirQ==
+	bh=DbChb1Q5fzW1rI0XeSHfWQ1fhkFfqzLsKy8726xQg7U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ic9sAlrz/tJ6+lWmouUbKYj4Z/K3zSo0hwQpBfRPJFtE3RnIGg7heSIDHQ6WFqSer
+	 zzW/mXX2uQcePdql/v+AUxRiWI2Pvf1E83lEIqB0e6KmbNsF2Zbjhr9fMysyopTUN9
+	 5kt42DglbsDNjWVwbESXaCETju9MhhnN0LrVZCjM6HOiSqYNmu1nBGXfERnxRcfDtX
+	 GpHbmBTjoG9Hk6oiQcf75UhNnbRume2LIgV9wJ6KISNYcGKEt17y1XrYr1EF1+EPdH
+	 UsaWnL98FJOkJGaCEDo3yNNu5igAlnulHGwwLoHxYs6KoDnHTZpq54tNwE1KK+sLPO
+	 JYYCpLr3ZWeug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 289B54EFCD;
+	by lkml.kernel.org (Postfix) with ESMTP id 794244EFDE;
 	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Subject: [PATCH 0/6] ASoC: fix error and remove paths in several drivers
-Date: Tue, 01 Dec 2026 23:23:31 +0400
-Message-Id: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
+Date: Tue, 01 Dec 2026 23:23:33 +0400
+Subject: [PATCH 2/6] ASoC: wm8903: Use devm_gpiochip_add_data() to add the
+ GPIO chip
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcpORtoI27oq4iHNss0A7fSbCKUv
- btVj9/h/yuYFBWDi6tQ5KWmy9wQDg74Eee7oA7NQJ66QD6gUcZoC+NTjfHIJ5F0DgP3EVqTi4z
- 6/v2ut79tS5Pw+p3Avn8ADpRaFXEAAAA=
-X-Change-ID: 20261201-s2p-asoc-misc-3c5eeb91dc7a
+Message-Id: <20261201-s2p-asoc-misc-v1-2-eda774714731@mbzuai.ac.ae>
+References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
  Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
  Sascha Hauer <s.hauer@pengutronix.de>, 
@@ -99,16 +97,17 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  Wentao Liang <vulab@iscas.ac.cn>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1832;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=2051;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=pnJuP26eUbWWNOka+6Fq006lImXrvr0woEfaV2frx4s=;
- b=/C/T3ga2pejREnuE2ipkH+lPhpI+VGF9NcG04o8DtdSWeWthNFASxgb00RaIRYnBO6iaI+q/T
- 35kZlYzWAnQBo8O4gtYk0GAEC/bpWqyfLHIVNflk7lGAv3Fi/BWaPZm
+ bh=pw6+rM+4Yl9PHXZdHAYqC0ueuexL6mDYqQNgpllMBP8=;
+ b=k6M2pzTHhnSPgbV5PCRlZjcHOXtWe/SEIetpJd9E3vq5L85VvkWKChpcSI/Sk33OHUlh/ByWR
+ Bml0+f/QPGHAhpWVhFbto7y9qly3SiZZ58mcCOlf9Y6lTRTXWJVtgCW
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
  with auth_id=1625
 X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,54 +119,76 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fixes for resources that are freed twice, left registered or not
-released on probe failure and unbind, in bcm63xx-pcm-whistler,
-wm8903, mxs-saif, rockchip_pdm and tegra210_ahub.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-I found this with spec2patch. I model-checked the probe and remove paths
-of the driver with CBMC against formal specifications of the kernel APIs
-it calls. The specifications are checked against the kernel source, and
-some of them are proved in Rocq against a transcription of the kernel
-code. I also checked lock usage separately. With the help of an AI
-coding assistant (Claude); I reviewed the analysis and the fix.
-Compile-tested only, not tested on hardware.
+wm8903_i2c_probe() adds the GPIO chip and can still fail after that,
+when the interrupt cannot be requested or the component cannot be
+registered. The error path only disables the regulators, so the chip
+stays registered while devres frees the wm8903_priv structure that
+contains it.
 
-The mxs-saif patch also covers the error path fixed by Wentao
-Liang's patch; only one of the two is needed:
-https://lore.kernel.org/all/20261104024048.1508618-1-vulab@iscas.ac.cn/
+wm8903_init_gpio() also only logs a failure of gpiochip_add_data(), and
+wm8903_i2c_remove() calls gpiochip_remove() regardless.
 
-To: Liam Girdwood <lgirdwood@gmail.com>
+Add the chip with devm_gpiochip_add_data(). It is then removed on probe
+failure and on unbind, before the regmap and the driver data are
+released, and only if it was added.
 
+Fixes: 0bf79ef2c303 ("ASoC: wm8903: init GPIOs during I2C probe not codec probe")
+Fixes: 7cfe56172ac1 ("ASoC: wm8903: Expose GPIOs through gpiolib")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
-Arina Kharlamova (6):
-      ASoC: bcm: bcm63xx-pcm-whistler: Fix dma_desc leak and double free
-      ASoC: wm8903: Use devm_gpiochip_add_data() to add the GPIO chip
-      ASoC: wm8903: Free the IRQ when component registration fails
-      ASoC: mxs-saif: Use devm helpers to register mclk
-      ASoC: rockchip: rockchip_pdm: Fix unbalanced clk disable in remove
-      ASoC: tegra: tegra210_ahub: Depopulate child devices on remove
+ sound/soc/codecs/wm8903.c | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
- sound/soc/bcm/bcm63xx-pcm-whistler.c |  5 +++++
- sound/soc/codecs/wm8903.c            | 17 +++++------------
- sound/soc/mxs/mxs-saif.c             | 21 ++++++++++-----------
- sound/soc/rockchip/rockchip_pdm.c    |  1 -
- sound/soc/tegra/tegra210_ahub.c      |  1 +
- 5 files changed, 21 insertions(+), 24 deletions(-)
----
-base-commit: 20ee6031645dbed8ddf8f4833edf415f3760607f
-change-id: 20261201-s2p-asoc-misc-3c5eeb91dc7a
+diff --git a/sound/soc/codecs/wm8903.c b/sound/soc/codecs/wm8903.c
+index 065499f33d21..d47799209727 100644
+--- a/sound/soc/codecs/wm8903.c
++++ b/sound/soc/codecs/wm8903.c
+@@ -1891,23 +1891,14 @@ static void wm8903_init_gpio(struct wm8903_priv *wm8903)
+ 	else
+ 		wm8903->gpio_chip.base = -1;
+ 
+-	ret = gpiochip_add_data(&wm8903->gpio_chip, wm8903);
++	ret = devm_gpiochip_add_data(wm8903->dev, &wm8903->gpio_chip, wm8903);
+ 	if (ret != 0)
+ 		dev_err(wm8903->dev, "Failed to add GPIOs: %d\n", ret);
+ }
+-
+-static void wm8903_free_gpio(struct wm8903_priv *wm8903)
+-{
+-	gpiochip_remove(&wm8903->gpio_chip);
+-}
+ #else
+ static void wm8903_init_gpio(struct wm8903_priv *wm8903)
+ {
+ }
+-
+-static void wm8903_free_gpio(struct wm8903_priv *wm8903)
+-{
+-}
+ #endif
+ 
+ static const struct snd_soc_component_driver soc_component_dev_wm8903 = {
+@@ -2221,7 +2212,6 @@ static void wm8903_i2c_remove(struct i2c_client *client)
+ 			       wm8903->supplies);
+ 	if (client->irq)
+ 		free_irq(client->irq, wm8903);
+-	wm8903_free_gpio(wm8903);
+ }
+ 
+ static const struct of_device_id wm8903_of_match[] = {
 
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+-- 
+Git-157)
 
 
 
