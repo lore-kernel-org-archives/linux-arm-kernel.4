@@ -2,92 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD4B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:54:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB07606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a4NvJ/Bw;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNe/5p9f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OFpzjb75;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=gzg7x1Th;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SDnjkpQw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pmXwNInIwHCtxv7bMlWMAzicejrWnjoX2ivjbAlxQIc=; b=a4NvJ/BwzOBQRW
-	iV4k1Xr2ZVi82pYty0prNHmgNY2zMU8FZG7CDFB6+fba7btlB/QRXASHQOmlcIp80M8MVeW6b41Jz
-	QUoc1bMcSyqmwhKbzbc0hnUJvt+DFb1xr43YW/OdSUXL2PgapFxX/WqIUCCk4FqqFBjhdQgiV9igH
-	yUb4J5A0eeRm7z2eXz8P/g7OUTArRBE9IQyuMuhTA3yDMG5TEyxx4kL0l1jL3TuDHzQ2Db9BlF1RS
-	E0ZTb0gENOjBtHY1hfLnLKgkzpKv3nk+G5S2uQmn86S7a6Nx/bYA8tTIrVeF9nssu6JNhgxVF7uLu
-	e9uQBlWtxsOIxiMdWApA==;
+	List-Owner; bh=fOFcp9Zt3c4qHP0DrFujoZxFYsgdnHsJVoxLIAczb0I=; b=OFpzjb75ufKaWI
+	uTveP+pkAP0CHPbONw5DPWwMjz7ZxRc1lpxYIIcnEuqvU6vTz92lv44+gJ6EYxbD7xT2O35/KqFbr
+	c1n6sfK5FR7sMxoLsdf4yxJkr0/ldxaV3pnPTsKprn24QAO/BFLCMM9kjVy7IyrHfkiZcjyvG9JgA
+	R4fMZzNOBdyJo5hEGknccBmleWpOdXth6v/HLlAQI0ycM7h6rvElOc2Xn/jiHiUsmjCUrU8lt9goz
+	RjWFPhsLmDSeniWnnBFo0p321Gk0PwRkDEXKeeFl7Y2wLqesTA2csLnlgDRse88Tjl2cyt+ktYPXt
+	aMEfiv5DIyPE3cRoNSkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD4H-00000006EKo-0sas;
-	Tue, 01 Dec 2026 01:54:05 +0000
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
+	id 1xYD4R-00000006EiJ-243r;
+	Tue, 01 Dec 2026 01:54:15 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD3d-00000006Dkv-4C4G
+	id 1xYD3v-00000006Dw2-1QSH
+	for linux-arm-kernel@bombadil.infradead.org;
+	Tue, 01 Dec 2026 01:53:49 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=fOFcp9Zt3c4qHP0DrFujoZxFYsgdnHsJVoxLIAczb0I=; b=gzg7x1The7BbAo6udYNsNz24O9
+	t1POsn6QLUrgExteqBLiSXXA8t73NDRXS42EL8aTpb/e2a4GOWuJqrxxg0tU7ggDqMI3XT3Tc30gj
+	rbHwbJYvZ3MWdxS26lSIRCiVo2lXj4sLfe23qBS5jM/bN1OCUG/z7zbc0Bc2A14VaarUtCJx8ztUn
+	p6GLwEQGLzjmZ4mX/iH1CFVw1OtlGGcHAVmB0cW3HXqIFSb+VxavOn2Z4mtSV/iy4i7mz4MSPzAQd
+	jmMrvVT+WDpZiBgFbuJWXhsm8ZVV3N1nDdbh7QxWRBecyhfkooMontFwSnmyTyNnx7HAaKrKu9C6H
+	1rfbGmAA==;
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYD3n-0000000Du2W-3Ujc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 01:53:34 +0000
-Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so77935875e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:25 -0800 (PST)
+	Tue, 01 Dec 2026 01:53:37 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so142491925e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090004; x=1796694804; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796090008; x=1796694808; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pmXwNInIwHCtxv7bMlWMAzicejrWnjoX2ivjbAlxQIc=;
-        b=SNe/5p9fgJwns7iHa25VhiH1BKIaPLkY8N/jeFL7VoLJvQZzEDl2B4W3CcN3ngTNyc
-         jFvHK3wGrYJsUfWU1Hln9PCP+CBz0vGTJgGTDurhCZcz2z0YKPjYUXMRTuRJFfPp2D7c
-         BvZuP2Ho6n0Mp0FlTt9gjnlTwpkygb09HdN6nFwl90t+vz/QYjf3p5v/imcr8eP3obuO
-         Qp3Wa2N5XfqZvfn9Va40TuwZdE0Qsk4bfm50i097p9J5rZ1caHmwnAEktpPDrbOGSRdb
-         YJ7yr7spFnNu4r9GBOm/k49XxBpStJSQK/0eJhIXtMC1QSgd5LXviQEdtbwuhSFAieSF
-         etvQ==
+        bh=fOFcp9Zt3c4qHP0DrFujoZxFYsgdnHsJVoxLIAczb0I=;
+        b=SDnjkpQwOffPNHl76N8O9lNkEaKLX64Dhw2ubo67PwbOy3ZYHGpotVwGZlfycAEYet
+         NFUtLtGeneWOD9vJArx/uv9RiqV4k8na99hU5Wt72soNLhrbPoKjEnaErgfxTiYyx3/e
+         bSuKiAkNgLZWFL9xmeoixiFSHY3R8eNAbwpnvzYc8xOAyPkAenbpMPlmA39OWsk68k4r
+         jDV/rzz6M7nJgmxpcfVYa/C3euVPYiUqwGXevbOiXswhr9Z51DkC0KYJ/FT/jWMh7rcn
+         uLkNS8wRmLkmcNc1Z9UOgY/pSFthivRQv9zFUoz693C2u4IxWso2mpdsG7gr1JoMd4zx
+         Mv4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090004; x=1796694804;
+        d=1e100.net; s=20260707; t=1796090008; x=1796694808;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pmXwNInIwHCtxv7bMlWMAzicejrWnjoX2ivjbAlxQIc=;
-        b=UPAMrxMKd/4cCwUzYm1hZqYVleKhqSU9PZAFEgIeAV+OjZZzVExmPpSJAurZW/3FCZ
-         zkH+K3r1VHsFZV0aQP9G2wD2WuU+GFtPEODNOrpGIdxxDMHv625rfw61ovoYg/FyVJnO
-         A4N55sQqZiJjIZ7WLIXzxE0uOblazN99t4DkV1dNzc5W9jb0eyFDL0jp+/bkJehKiQwU
-         R8/9KUKpBAfz6RyYmdrVMVFYzhU+WNT4s0myppB4WV5FdlYJ+DlRx26PvGRaE2YCVxQk
-         8jStgOVLe17tV1xcpG5LLGcS/zdmsMgwtlSr9WRLB3wD6ExzDkW2H6BVdn86ioHKFK9v
-         uOSA==
-X-Gm-Message-State: APuU4Z8aM0OgxGhlwfCkBLBiawfIRBGLNOsuqW9ZujgcAxe1glKWj6ak
-	mXRqDHVdl3HSNdwUnWV1UN98CR/Xy2KCXXegNV6pbfEzZz8V9Rx58SyUtc8x7AQbiLI2g4ic
-X-Gm-Gg: AZFdTZfmmpNSgSaXXTrkc3cog+8xO3rrNW+oE9mxPFQ9lCD5wGEbAwpLssPYzX/31Tq
-	Lgftx/tI9iiF+UUuusTrHcLEf/lWAVVQGfrdrKzEwb3DB9R5QOxdfQToxve2iDOae9DOvH6ix7Z
-	Wl4ic4ijPvN9ZxGbg7reerjcW/pEfd/BmDJei47q6wH1mdlZoGVCZNOm+owZvZR6MDIjPMfBSj6
-	hmXKpjlYbhIkSQQFv8nLLoFKSCzW9MCXbeYBZkhqdJT7jtMEWL4XU2mLaXMmD1K6mBYN0FxFvNA
-	55iqxSb4DAMKpUXZoE/P58XbopSUoCT+/Ho6VI9A7sqg0XnHVEcwNp1lreqVKowOhcnv8CeciME
-	xTZTeTeC7qrRomDBx1DNhY8hwdJ2wPMLfp4QBH6SIGK0Gk1X0swoHfpU2p+zYnFEvytt7yFu0+R
-	Vg9TmX81xn6M1f9GhegtFuyf9wekoAOTg2Oox1C6n2dwpnP6PFvzTg5t0SkLl8m0khiD3ReCirg
-	4iRap9e716o487UrDkKRulFz5AQOveaOGp2A8jHpuDWKCQ/wSgYtb/yVn9iO6mTIwxK6J1keGUl
-	NHbKwUse9qLtxCFe8IwzknE3z7f1spFQu9uL9uI=
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bbca9a47f9mr55998795e9.0.1796090004067;
-        Mon, 30 Nov 2026 17:53:24 -0800 (PST)
+        bh=fOFcp9Zt3c4qHP0DrFujoZxFYsgdnHsJVoxLIAczb0I=;
+        b=z9cty3SyyPDLt9h/eEmDFxw1x0MBElWY6MV4YtNbf33hInDYEg3o0NG6psTyKgBnMc
+         KcK/UGK7kyBqLcxzUJIs/RYRET5/E5C6bke1OdoB7vrsXj+oZvQ8vwH1rXuXGkGDNmU7
+         /o6HK1JngZAzptwfjEXk1XTxGXnLZO7Baq2ywNFuxxl9qog+/wEPEblHIKAWRhQ9ji9n
+         jHDIoSh/jqk61AQDCoiQoN/PChL6zWz2u1lIxNmRZsPC1A6Uvqrx/J0k+MUs62/SURuC
+         DpmoQo+CYh7dSeplbmUtVdwAMnABSk3+I5nbHidpkLc+skq1sGzQ0FjovLEEKoKZ22cV
+         cQgg==
+X-Gm-Message-State: APuU4Z+Mv1h5KdqNVk8cglkobh1B0UeJKeevgtXcOhCO6astpeLAchbe
+	dzmiAcoOum/Fp0JW447JG3gPz8/TLkVao8hGtsB2sfhHuGv27dk/QGOtc322LgZERt6DevWw
+X-Gm-Gg: AZFdTZfRuCzYgKk0ABTuiVjBExJs00MNwUYWp3kV0lkbiD+kOeAG4R4U04u9t0G+E7w
+	a7dYJOC0xDWZOcdyCnARciHXfccO2bU/9lhhbiej85ncgewUUaZ/bgnOrZAccR1zOwApMNltoMw
+	ksDYEg8SS9+Z0z9CyFzDXzEr7H3CZWqnxBRa5O1WNb4CR/bFGxeCD1TXsXENhoEYlAIRHjam2yX
+	yhweTXhPMdqY89yKDlyhGFuwX2+j3xDoA1mAvy3FLfnuKtv3/WJcEH+YbQTJalAuCIq2sCIoGCM
+	lxU+VqTp+Jx27AJGnsliTbpPvOs64a923RC65tQ5tB9OrjHujW+IH/GjaZAkV5XuVlBIMVJ5+aP
+	b4Plk2aY1Cb5TOcn/zuxx9JWTbWFRfn13r8zinRS0VTdxPPymGtLcETSQ4H0+bfw73hsy/xfyo/
+	6ySN8YGPEkZ7z5fgO5I0rPr0UQ7LvUzqDxFxb8WLt1FVLhMh7kQRX45S679TfhSHXzyzbiUn8oc
+	aL6OGauucHmD7A/iQiN4b8QlA5zrblQRAMeRZ/7knF8pOrkkMz/Cz/40OwjjtdKWyriYbn1BhSq
+	DqY3MoMWhtHYSXfZkbs57hdp98JQT46vKSotIW/kNZGy3RuYR1T0vwSUgtM=
+X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bb888160c2mr753067695e9.15.1796090008135;
+        Mon, 30 Nov 2026 17:53:28 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:23 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:27 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	kvmarm@lists.linux.dev
-Subject: [RFC PATCH v2 22/43] arm64: Align image sections to PAGE_SIZE_MAX
-Date: Tue,  1 Dec 2026 01:51:54 +0000
-Message-ID: <20261201015240.1017259-23-ericcurtin17@gmail.com>
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Subject: [RFC PATCH v2 25/43] arm64: Size and align the zero page and FDT ptes for PAGE_SIZE_MAX
+Date: Tue,  1 Dec 2026 01:51:57 +0000
+Message-ID: <20261201015240.1017259-26-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -95,9 +110,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_175326_105780_02639285 
-X-CRM114-Status: GOOD (  21.38  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261201_015335_924133_2B05CA80 
+X-CRM114-Status: GOOD (  14.11  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,299 +127,68 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-With boot-time page size selection the sections that are mapped with
-page granularity, such as the hyp sections, the vDSO images, the page
-table directories and the data and BSS regions, must be aligned for the
-largest page size that may be selected. PAGE_SIZE is not a constant in
-the linker script or assembly, so use PAGE_SIZE_MAX instead.
+The zero page and the page table buffer used to map the FDT during early
+boot have to be big enough and aligned for whichever page size is
+selected at boot, so declare them for PAGE_SIZE_MAX instead of
+PAGE_SIZE. This affects empty_zero_page and its declaration in
+linux/pgtable.h, and the ptes array in map_fdt().
 
-Switch ALIGN(), RO_DATA(), RW_DATA(), BSS_SECTION(), the reserved,
-swapper and trampoline directory offsets, the hyp.lds.S percpu section
-and the vDSO .balign directives from PAGE_SIZE to PAGE_SIZE_MAX. The
-vDSO data mapping length in vdso.c is changed to match. The
-trampoline text, which has to fit the smallest page, keeps a limit
-based on PAGE_SIZE_MIN in the "HYP init code too big" and "Entry
-trampoline text too big" assertions, and the alignment that followed the
-trampoline text is moved to after __entry_tramp_text_end.
-
-For a compile-time page size PAGE_SIZE_MAX equals PAGE_SIZE and the
-image is unchanged. For a boot-time page size build the image is
-comparable in size to one built for 64K pages.
+For a compile-time page size PAGE_SIZE_MAX equals PAGE_SIZE and there is
+no functional change. For a boot-time page size, unused memory could be
+freed once the page size is known, but that is not done here.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit f2ff15f09dae013f6c02715972759154ae9a000c)
+(cherry picked from commit 5394b3c8ab37b41a0e4943c2b0f8220fc63a07a6)
 ---
- arch/arm64/include/asm/memory.h   |  4 +--
- arch/arm64/kernel/vdso-wrap.S     |  4 +--
- arch/arm64/kernel/vdso.c          |  4 +--
- arch/arm64/kernel/vdso32-wrap.S   |  4 +--
- arch/arm64/kernel/vmlinux.lds.S   | 46 +++++++++++++++----------------
- arch/arm64/kvm/hyp/nvhe/hyp.lds.S |  2 +-
- 6 files changed, 32 insertions(+), 32 deletions(-)
+ arch/arm64/kernel/pi/map_kernel.c | 2 +-
+ include/linux/pgtable.h           | 2 +-
+ mm/mm_init.c                      | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
-index a6df911206ff..05a8efc6810d 100644
---- a/arch/arm64/include/asm/memory.h
-+++ b/arch/arm64/include/asm/memory.h
-@@ -201,13 +201,13 @@
-  *  Open-coded (swapper_pg_dir - reserved_pg_dir) as this cannot be calculated
-  *  until link time.
-  */
--#define RESERVED_SWAPPER_OFFSET	(PAGE_SIZE)
-+#define RESERVED_SWAPPER_OFFSET	(PAGE_SIZE_MAX)
+diff --git a/arch/arm64/kernel/pi/map_kernel.c b/arch/arm64/kernel/pi/map_kernel.c
+index fa3549701927..16f12fa8c890 100644
+--- a/arch/arm64/kernel/pi/map_kernel.c
++++ b/arch/arm64/kernel/pi/map_kernel.c
+@@ -213,7 +213,7 @@ static void __init remap_idmap(bool use_lpa2, int page_shift)
  
- /*
-  *  Open-coded (swapper_pg_dir - tramp_pg_dir) as this cannot be calculated
-  *  until link time.
-  */
--#define TRAMP_SWAPPER_OFFSET	(2 * PAGE_SIZE)
-+#define TRAMP_SWAPPER_OFFSET	(2 * PAGE_SIZE_MAX)
+ static void *__init map_fdt(phys_addr_t fdt, int page_shift)
+ {
+-	static u8 ptes[INIT_IDMAP_FDT_SIZE_MAX] __initdata __aligned(PAGE_SIZE);
++	static u8 ptes[INIT_IDMAP_FDT_SIZE_MAX] __initdata __aligned(PAGE_SIZE_MAX);
+ 	static bool first_time __initdata = true;
+ 	u64 limit = (u64)&ptes[INIT_IDMAP_FDT_SIZE_MAX];
+ 	phys_addr_t efdt = fdt + MAX_FDT_SIZE;
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index 66d369870a74..e3544dd7871d 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -2075,7 +2075,7 @@ static inline unsigned long zero_pfn(unsigned long addr)
+ 	return zero_page_pfn;
+ }
  
- #ifndef __ASSEMBLER__
+-extern const uint8_t empty_zero_page[PAGE_SIZE];
++extern const uint8_t empty_zero_page[PAGE_SIZE_MAX];
+ extern struct page *__zero_page;
  
-diff --git a/arch/arm64/kernel/vdso-wrap.S b/arch/arm64/kernel/vdso-wrap.S
-index c4b1990bf2be..79fa77628199 100644
---- a/arch/arm64/kernel/vdso-wrap.S
-+++ b/arch/arm64/kernel/vdso-wrap.S
-@@ -13,10 +13,10 @@
+ static inline struct page *_zero_page(unsigned long addr)
+diff --git a/mm/mm_init.c b/mm/mm_init.c
+index d99af80ec752..0abbe36f5667 100644
+--- a/mm/mm_init.c
++++ b/mm/mm_init.c
+@@ -62,7 +62,7 @@ unsigned long zero_page_pfn __ro_after_init;
+ EXPORT_SYMBOL(zero_page_pfn);
  
- 	.globl vdso_start, vdso_end
- 	.section .rodata
--	.balign PAGE_SIZE
-+	.balign PAGE_SIZE_MAX
- vdso_start:
- 	.incbin "arch/arm64/kernel/vdso/vdso.so"
--	.balign PAGE_SIZE
-+	.balign PAGE_SIZE_MAX
- vdso_end:
+ #ifndef __HAVE_COLOR_ZERO_PAGE
+-const uint8_t empty_zero_page[PAGE_SIZE] __aligned(PAGE_SIZE);
++const uint8_t empty_zero_page[PAGE_SIZE_MAX] __aligned(PAGE_SIZE_MAX);
+ EXPORT_SYMBOL(empty_zero_page);
  
- 	.previous
-diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
-index 50596dab23f9..8459ac3288cf 100644
---- a/arch/arm64/kernel/vdso.c
-+++ b/arch/arm64/kernel/vdso.c
-@@ -108,7 +108,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
- 
- 	vdso_text_len = vdso_info[abi].vdso_pages << PAGE_SHIFT;
- 	/* Be sure to map the data page */
--	vdso_mapping_len = vdso_text_len + VDSO_NR_PAGES * PAGE_SIZE;
-+	vdso_mapping_len = vdso_text_len + VDSO_NR_PAGES * PAGE_SIZE_MAX;
- 
- 	vdso_base = get_unmapped_area(NULL, 0, vdso_mapping_len, 0, 0);
- 	if (IS_ERR_VALUE(vdso_base)) {
-@@ -123,7 +123,7 @@ static int __setup_additional_pages(enum vdso_abi abi,
- 	if (system_supports_bti_kernel())
- 		gp_flags = VM_ARM64_BTI;
- 
--	vdso_base += VDSO_NR_PAGES * PAGE_SIZE;
-+	vdso_base += VDSO_NR_PAGES * PAGE_SIZE_MAX;
- 	mm->context.vdso = (void *)vdso_base;
- 	ret = _install_special_mapping(mm, vdso_base, vdso_text_len,
- 				       VM_READ|VM_EXEC|gp_flags|
-diff --git a/arch/arm64/kernel/vdso32-wrap.S b/arch/arm64/kernel/vdso32-wrap.S
-index e72ac7bc4c04..1c6069d6c457 100644
---- a/arch/arm64/kernel/vdso32-wrap.S
-+++ b/arch/arm64/kernel/vdso32-wrap.S
-@@ -10,10 +10,10 @@
- 
- 	.globl vdso32_start, vdso32_end
- 	.section .rodata
--	.balign PAGE_SIZE
-+	.balign PAGE_SIZE_MAX
- vdso32_start:
- 	.incbin "arch/arm64/kernel/vdso32/vdso.so"
--	.balign PAGE_SIZE
-+	.balign PAGE_SIZE_MAX
- vdso32_end:
- 
- 	.previous
-diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
-index ca3016f284d5..eb253341711c 100644
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -25,26 +25,26 @@
- 
- #define HYPERVISOR_RODATA_SECTIONS				\
- 	HYP_SECTION_NAME(.rodata) : {				\
--		. = ALIGN(PAGE_SIZE);				\
-+		. = ALIGN(PAGE_SIZE_MAX);			\
- 		__hyp_rodata_start = .;				\
- 		*(HYP_SECTION_NAME(.data..ro_after_init))	\
- 		*(HYP_SECTION_NAME(.rodata))			\
- 		HYPERVISOR_EVENT_IDS				\
--		. = ALIGN(PAGE_SIZE);				\
-+		. = ALIGN(PAGE_SIZE_MAX);			\
- 		__hyp_rodata_end = .;				\
- 	}
- 
- #define HYPERVISOR_DATA_SECTION					\
- 	HYP_SECTION_NAME(.data) : {				\
--		. = ALIGN(PAGE_SIZE);				\
-+		. = ALIGN(PAGE_SIZE_MAX);			\
- 		__hyp_data_start = .;				\
- 		*(HYP_SECTION_NAME(.data))			\
--		. = ALIGN(PAGE_SIZE);				\
-+		. = ALIGN(PAGE_SIZE_MAX);			\
- 		__hyp_data_end = .;				\
- 	}
- 
- #define HYPERVISOR_PERCPU_SECTION				\
--	. = ALIGN(PAGE_SIZE);					\
-+	. = ALIGN(PAGE_SIZE_MAX);				\
- 	HYP_SECTION_NAME(.data..percpu) : {			\
- 		*(HYP_SECTION_NAME(.data..percpu))		\
- 	}
-@@ -59,7 +59,7 @@
- #define BSS_FIRST_SECTIONS					\
- 	__hyp_bss_start = .;					\
- 	*(HYP_SECTION_NAME(.bss))				\
--	. = ALIGN(PAGE_SIZE);					\
-+	. = ALIGN(PAGE_SIZE_MAX);				\
- 	__hyp_bss_end = .;
- 
- /*
-@@ -68,7 +68,7 @@
-  * between them, which can in some cases cause the linker to misalign them. To
-  * work around the issue, force a page alignment for __bss_start.
-  */
--#define SBSS_ALIGN			PAGE_SIZE
-+#define SBSS_ALIGN			PAGE_SIZE_MAX
- #else /* CONFIG_KVM */
- #define HYPERVISOR_EXTABLE
- #define HYPERVISOR_RODATA_SECTIONS
-@@ -96,14 +96,14 @@ ENTRY(_text)
- jiffies = jiffies_64;
- 
- #define HYPERVISOR_TEXT					\
--	. = ALIGN(PAGE_SIZE);				\
-+	. = ALIGN(PAGE_SIZE_MAX);			\
- 	__hyp_idmap_text_start = .;			\
- 	*(.hyp.idmap.text)				\
- 	__hyp_idmap_text_end = .;			\
- 	__hyp_text_start = .;				\
- 	*(.hyp.text)					\
- 	HYPERVISOR_EXTABLE				\
--	. = ALIGN(PAGE_SIZE);				\
-+	. = ALIGN(PAGE_SIZE_MAX);			\
- 	__hyp_text_end = .;
- 
- #define IDMAP_TEXT					\
-@@ -134,11 +134,11 @@ jiffies = jiffies_64;
- 
- #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
- #define TRAMP_TEXT					\
--	. = ALIGN(PAGE_SIZE);				\
-+	. = ALIGN(PAGE_SIZE_MAX);			\
- 	__entry_tramp_text_start = .;			\
- 	*(.entry.tramp.text)				\
--	. = ALIGN(PAGE_SIZE);				\
- 	__entry_tramp_text_end = .;			\
-+	. = ALIGN(PAGE_SIZE_MAX);			\
- 	*(.entry.tramp.rodata)
- #else
- #define TRAMP_TEXT
-@@ -210,7 +210,7 @@ SECTIONS
- 	_etext = .;			/* End of text section */
- 
- 	/* everything from this point to __init_begin will be marked RO NX */
--	RO_DATA(PAGE_SIZE)
-+	RO_DATA(PAGE_SIZE_MAX)
- 
- 	HYPERVISOR_RODATA_SECTIONS
- 
-@@ -237,22 +237,22 @@ SECTIONS
- 		HIBERNATE_TEXT
- 		KEXEC_TEXT
- 		IDMAP_TEXT
--		. = ALIGN(PAGE_SIZE);
-+		. = ALIGN(PAGE_SIZE_MAX);
- 	}
- 
- 	idmap_pg_dir = .;
--	. += PAGE_SIZE;
-+	. += PAGE_SIZE_MAX;
- 
- #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
- 	tramp_pg_dir = .;
--	. += PAGE_SIZE;
-+	. += PAGE_SIZE_MAX;
- #endif
- 
- 	reserved_pg_dir = .;
--	. += PAGE_SIZE;
-+	. += PAGE_SIZE_MAX;
- 
- 	swapper_pg_dir = .;
--	. += PAGE_SIZE;
-+	. += PAGE_SIZE_MAX;
- 
- 	. = ALIGN(SEGMENT_ALIGN);
- 	__init_begin = .;
-@@ -323,7 +323,7 @@ SECTIONS
- 
- 	_data = .;
- 	_sdata = .;
--	RW_DATA(L1_CACHE_BYTES, PAGE_SIZE, THREAD_ALIGN)
-+	RW_DATA(L1_CACHE_BYTES, PAGE_SIZE_MAX, THREAD_ALIGN)
- 
- 	HYPERVISOR_DATA_SECTION
- 
-@@ -357,16 +357,16 @@ SECTIONS
- 	_edata = .;
- 
- 	/* start of zero-init region */
--	BSS_SECTION(SBSS_ALIGN, 0, PAGE_SIZE)
-+	BSS_SECTION(SBSS_ALIGN, 0, PAGE_SIZE_MAX)
- 	__pi___bss_start = __bss_start;
- 
- 	/* page table BSS starts here - preceding data/BSS is omitted from the linear map */
--	.pgtbl : ALIGN(PAGE_SIZE) {
-+	.pgtbl : ALIGN(PAGE_SIZE_MAX) {
- 		*(.bss..pgtbl)
- 	}
- 	ASSERT(ADDR(.pgtbl) == __bss_stop, ".pgtbl must follow BSS")
- 
--	. = ALIGN(PAGE_SIZE);
-+	. = ALIGN(PAGE_SIZE_MAX);
- 	__pi_init_pg_dir = .;
- 	. += INIT_DIR_SIZE_MAX;
- 	__pi_init_pg_end = .;
-@@ -405,7 +405,7 @@ SECTIONS
-  * former is page-aligned, but the latter may not be with 16K or 64K pages, so
-  * it should also not cross a page boundary.
-  */
--ASSERT(__hyp_idmap_text_end - __hyp_idmap_text_start <= PAGE_SIZE,
-+ASSERT(__hyp_idmap_text_end - __hyp_idmap_text_start <= PAGE_SIZE_MIN,
- 	"HYP init code too big")
- ASSERT(__idmap_text_end - (__idmap_text_start & ~(SZ_4K - 1)) <= SZ_4K,
- 	"ID map text too big or misaligned")
-@@ -416,7 +416,7 @@ ASSERT(__hibernate_exit_text_start == swsusp_arch_suspend_exit,
-        "Hibernate exit text does not start with swsusp_arch_suspend_exit")
- #endif
- #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
--ASSERT((__entry_tramp_text_end - __entry_tramp_text_start) <= 3*PAGE_SIZE,
-+ASSERT((__entry_tramp_text_end - __entry_tramp_text_start) <= 3 * PAGE_SIZE_MIN,
- 	"Entry trampoline text too big")
- #endif
- #ifdef CONFIG_KVM
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp.lds.S b/arch/arm64/kvm/hyp/nvhe/hyp.lds.S
-index 89222425359a..69b8fdbc977e 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp.lds.S
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp.lds.S
-@@ -26,7 +26,7 @@ SECTIONS {
- 	 * .hyp..data..percpu needs to be page aligned to maintain the same
- 	 * alignment for when linking into vmlinux.
- 	 */
--	. = ALIGN(PAGE_SIZE);
-+	. = ALIGN(PAGE_SIZE_MAX);
- 	BEGIN_HYP_SECTION(.data..percpu)
- 		PERCPU_INPUT(L1_CACHE_BYTES)
- 	END_HYP_SECTION
+ struct page *__zero_page __ro_after_init;
 
