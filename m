@@ -2,105 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1427606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32408606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kt/2TrrM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ty94UTjX
+	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PQhnTRMp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VX8RtEe/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pS7I08KTqb385ZK+YEjLkID3U2/NkZ25e7bhLUC0b+8=; b=kt/2TrrMsFju9O6aFwoXxzRm4R
-	esNXa49dziYYPQheskqJUvPxINC64QxNL3O54aohZSOYHhg+TyjRcpFGuHMDIn4vqDX4D5YUDFtXl
-	tfTRX34lLxehSJktH+6k74cdOkdWun//MpsXCYWv4eVmQcT65V7a95XRRQSBSMuJJ3HwAnP6gKHmV
-	lQvbD05sDyw+puwL1Yq7LNSQumpRkVs9Xzd8v+/2TBwpQ2x9vxVKwF98+3sHbvGK95yFNtYgXkB0k
-	m6bMrqYiSQloH1M6TaCXLJJyEYKCcASE4S5HHA/rSWTTN7BhWK5HjGvgoXoJzGDAQh9jVYxA2ewLa
-	5XBhwwsg==;
+	bh=iITTCpCmZQ4KXSSm44QulAaAd5qcIpjs1amakTEbMIc=; b=PQhnTRMpD4t02azlCq/b/OGzFE
+	lRFS43241W2z4z+DsXkox0CEMvoFvhOTq0yE5MwyPuA8kaUt5S/2UqKf+lkm34f1ArOdvjOdvvU+D
+	3/f6iwHlSKSsQBjsZ9MvG+r6sMmG1WwivUt1ckC7BuTvuwOfTf9UbN5aBXSvIQMPyl/ZmIQ/Ck/01
+	pf+yC6iYBCWQOLxl0mNa9WUUaP2Sv7yJbIM8mdUFRHIqVEDpS1oDExXrRBrjyxadTltW1iNzjSNNG
+	GKWrh8e5wxzH9lB4l64X/9rxb1LD5IL43h95mZMyNpr7Czh5EtQoGRhtPV2/tOH5XO4DSSasr+otF
+	/8ObJ9wA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLdX-00000007UcS-3W90;
-	Tue, 01 Dec 2026 11:03:03 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYLee-00000007V31-0TJc;
+	Tue, 01 Dec 2026 11:04:17 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLdW-00000007UbE-3AyA;
-	Tue, 01 Dec 2026 11:03:02 +0000
+	id 1xYLe6-00000007Ux9-2uiH;
+	Tue, 01 Dec 2026 11:03:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 837BC43E03;
-	Tue,  1 Dec 2026 11:03:02 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796122982;
-	b=gX2C1wMzXZ0RNPIwDB1vGyzRZBcts0jEILa+9PQfen13kN20EcaNEN64/Z1hl4uyaUeW
-	 +3nh0knEnNRLP9Qg9TJS/bxF6Z4rH176tl7tP0BiyxQMVlUwkWJysWiYooWA07a/ekSSV
-	 uokX6XgP+/XqRPI5k0mJSRBwPylx08BqZV0M3Vpe8bLN8ddvSuwZS+eVSXS1bcTAp8mEK
-	 OSvmCIJSd077id1J7jMpM9uMrEm2xbmuTKvi6cssFacgTQRkVO80cwIHnvRO37bbiYXL+
-	 6MJ21lrH/GcQpA2mFunneojcB0lT/mImxfdKREd/dBxFyYapxt9k/uy8BgON2oeZo1w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796122982;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pS7I08KTqb385ZK+YEjLkID3U2/NkZ25e7bhLUC0b+8=;
-	b=zEGrUi52BeMomXkOu7Hp8H4I02Jz/UAHQDoeamKuSQyhpq8gdupHTSlB+/2y3jYY9o9j
-	 mJrzmJxUbKSRZkq9R47DzHsEYQ58tlW18k6YmJ70tiWYjaJtsu9Ph9nHJ2l8dqpgFL64H
-	 gaW0D1ASlb9jEyuUcGNtIZdinTsR472ad6hEOiGL4jEU+z58Si5GAi5nk4JtDRaFH8bgL
-	 qL7rCHG6NIIc+6J64/WCvgSJT9sDkthmyo3rqR98ANXdzL5jqferJJZzmbvMQv7yR72x3
-	 314ZB/fTfi1/c2W5LOGkJxfPrhVNM3Ps9S2E9HCkpqfFVcthRPPskchHAouJAK6wqhQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1C1BD1F00898;
-	Tue,  1 Dec 2026 11:03:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F06966248F;
+	Tue,  1 Dec 2026 11:03:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42A81F000C1;
+	Tue,  1 Dec 2026 11:03:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122982;
-	bh=pS7I08KTqb385ZK+YEjLkID3U2/NkZ25e7bhLUC0b+8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ty94UTjXeK+agtd9lyw0TdfcLciXgkuIaXxk12nmKztnT9X0buQOljsgDvP/0pfWN
-	 TKgDNzevwPESsr1m3/VoHaEbw0UtR3i43Bgj7+pXFIiaa1tWlA6j9sfxBMaqIF65lS
-	 PtbOO7JnVKAOs8OG02HzintGlp+W03v+hcsHR6qDaPbRKkeAa3453qqXC9Schh6OB0
-	 Hy1+3uwk1/egWh+93D71DAjdjN6QbIZKE/PoMIuJF+tsWAdZeQaB24o7FG1P1wXw7B
-	 xiQW3Z9euZkU+jxSlXFtw8pGQ5u5k3QN1A4gRyo3YPNefIFIuuwkxXJE8XtE0rkUXq
-	 WJbdt0+o+Gwmg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 99E0C4ED42;
-	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 11:03:00 +0000
-Subject: [PATCH v2 2/2] media: rkvdec: vdpu381: Compress the co-located
- motion vectors of HEVC
+	s=k20260515; t=1796123017;
+	bh=iITTCpCmZQ4KXSSm44QulAaAd5qcIpjs1amakTEbMIc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VX8RtEe/8Hro/wjyORqWgfwcIUdOPqQhpfREnSP75Kzh/uqvc31C5tdWOkvF9IdxQ
+	 wLLjb2nITRRE/ZsvcBaW2TO+BG9+hRMgcYhGj4xvQqXo/gXves0EYxEG/gocNiAeIm
+	 DAVwZ2RCOROSkTjf9GN/WWRZH705QLxM9J8qGJKQIOy1aArfaAXzw8UJfddpq+YTxA
+	 aMkT94H3Kc8DJB3AveKZKmtKXRRWn8HTo3PXUJSVAzvRpsi1OW1RZ01RnbQmJPYUKs
+	 WEUSNoqAhObwDiH5E3Qi6RyOQ/We6X8ODY7UdZ+6Vkbgl6ruO/kE6CYGwGBSFo1tj2
+	 KljeR84qdMQow==
+Date: Tue, 1 Dec 2026 11:03:29 +0000
+From: Lee Jones <lee@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Andreas =?iso-8859-1?Q?F=E4rber?= <afaerber@suse.com>,
+	Andrew Gaylard <ag@ffroot.co.za>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Dvorkin Dmitry <dvorkin@tibbo.com>,
+	Haojian Zhuang <haojian.zhuang@linaro.org>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	James Tai <james.tai@realtek.com>, jordan_hargrave@dell.com,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-realtek-soc@lists.infradead.org,
+	Maulik Shah <maulik.shah@oss.qualcomm.com>,
+	Nancy Yuen <yuenn@google.com>, openbmc@lists.ozlabs.org,
+	Patrick Venture <venture@google.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>, tomer.maimon@nuvoton.com,
+	Tony Lindgren <tony@atomide.com>, Tzuyi Chang <tychang@realtek.com>,
+	Wells Lu <wellslutw@gmail.com>,
+	Yang Yingliang <yangyingliang@huawei.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>
+Subject: Re: [PATCH v3 00/12] pinctrl: Fix memory leaks, OOB writes, and
+ resource handling bugs
+Message-ID: <20261201110329.GJ90630@joneslee-mac.roam.internal>
+References: <20261127140602.2790001-1-lee@kernel.org>
+ <CAD++jL=54Gmiq_Tyh7qcMJXPWDVTDPWtDMqpXXTQQeEGtA-5yA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-rkvdec-colmv-v2-2-8ba3e18eab46@gmail.com>
-References: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
-In-Reply-To: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122980; l=974;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=1SarRPguWP1kaTLusWt/h5KBvyHhxP9oMhVk5ut6MU8=;
- b=LN6xlUcmgdqe2vn6fuukEigk/O70HZa1RSZsmoSFfU1LwhxGbU0ZPOnQJgPR9RmXblSEmxK31
- wmu2sOe42kVCgS2SGY0hAofCu5ZPvjAbmBLRWGnAyId+zKV5j7XwlKb
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jL=54Gmiq_Tyh7qcMJXPWDVTDPWtDMqpXXTQQeEGtA-5yA@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,42 +91,32 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Mon, 30 Nov 2026, Linus Walleij wrote:
 
-Store the co-located motion vectors of HEVC frames compressed, as the
-vendor code (MPP, hal_h265d_vdpu34x.c) always does.
+> Hi Lee,
+> 
+> no point in holding these back because Greg has said
+> we must fix these and so we should, so I just applied all except one:
+> 
+> On Fri, Nov 27, 2026 at 3:06 PM Lee Jones <lee@kernel.org> wrote:
+> 
+> >   pinctrl: single: Free pinconf settings array with
+> >     pinctrl_utils_free_map()
+> 
+> This one has a nontrivial merge conflict and needs rebasing
+> on my "devel" branch or linux-next
+> whatever you prefer.
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c
-index e1936e87f45b..f2c3138af032 100644
---- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c
-+++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c
-@@ -404,6 +404,8 @@ static void config_registers(struct rkvdec_ctx *ctx,
- 	/* Set HEVC mode */
- 	regs->common.reg009_dec_mode.dec_mode = VDPU381_MODE_HEVC;
- 
-+	regs->common.reg012_secondary_en.colmv_compress_en = 1;
-+
- 	/* Set config */
- 	regs->common.reg011_important_en.buf_empty_en = 1;
- 	regs->common.reg011_important_en.dec_clkgate_e = 1;
+Wilco.  Thank you.
 
 -- 
-2.55.0
-
-
+Lee Jones
 
