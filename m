@@ -2,57 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54F7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C36606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pbl04vtz;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=U2R+Bu5S;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=FSb8T/sy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eIFjJQim;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=FVmBSOcE;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=lBQQcqi1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-ID:Subject:References:In-Reply-To:CC:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dDiBSRH/KWnsG504Cwvsjt02p6fnBNU9VxR6R9EtGqk=; b=pbl04vtzHdT0qW
-	BfaP390zyvEfn1w2yyG4sUnrNA8ZP+ee2cFXZHUFfqxPN9aXujWVi9wF7yr1F0vGoZtE1YNTfTHte
-	RY8fysR59B6UDOm3dqBd4lDQnSTPcZnZIIXkqxR1pnQwPU3caSzSLj8vIFduhGTT5+C4nhwZ+0z+I
-	mYAxL1tYIUVq+O8YDqMofUQi0XYnwzjI5eZETUyRl+ZbQAsTaq0/Iw3tuRG74MxtJgEFkjYHaLfeC
-	NcO2QUDfzSfWlum9ogHuCmnqkKwVvm+ABmpewJ4rypE36hHLPRsbMXjRe5p5nlgIoaWN5G+buWtL0
-	SWLm/fMAybia+emy87iw==;
+	List-Owner; bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEAMg=; b=eIFjJQimvDDAQb
+	ARvGUhc+FPib5OXrXB7wMH/7mDadewXbnYYmEsx0i9j0rEd3oYukHFZDTBpoEGvCpP/ZhcitAsS3h
+	3W7uDFrm65GrJiFqhFFtfzKAihaiHumVcfRQzFGr/WHaQANI4LVjht+PwLSYWi0HTOXaQ2yECLoXQ
+	X+K2+cKZZz2m2S5WwhhRVhE77EKD3aEibajgZ2cjnViiaO3XYVUTqjXYUu2puaW9+iB7Sn3AQqCab
+	yLIKqkIjBCNwhfQUZya9kkABofxcc+TyalXNOw4bJeZokk63XgWITjWnITuKV0R1+UgQ2H0NknfoT
+	KFGu71nPIGFX+XtIfTEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRus-00000008yfi-02gw;
-	Tue, 01 Dec 2026 17:45:22 +0000
+	id 1xYRwi-00000008yvJ-1G3Y;
+	Tue, 01 Dec 2026 17:47:16 +0000
 Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRup-00000008yek-0qhj
+	id 1xYRwg-00000008yuk-0zob
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 17:45:20 +0000
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1G6Wpq666547;
-	Tue, 1 Dec 2026 11:45:00 -0600
+	Tue, 01 Dec 2026 17:47:15 +0000
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1G6ZVu270525;
+	Tue, 1 Dec 2026 11:46:59 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=dDiBSRH/KWnsG504Cwvsjt02p6fnBNU9VxR6R9EtG
-	qk=; b=U2R+Bu5S2IvXMjSthsnDe0pGgaw2ZBVQdkuZhDttF/YArLF2A1QuVMHPl
-	2t2/2xg5dGNW44b/7hBW0nDfNCzJiReOJs1yZfdccq0aBY4WqSJm66VEVDRtQd1Z
-	JmTBPtu/SJzEgWn/lKjAosDvF0R4K8lpviJll0pblKzd9qVzbuwEQlVOyljFCz5I
-	fAVwqMzQxOhLqQKAt1HacbQDfGf0FtRWe4raTCI+0yvcnQmNG1oaDVsEQ0cNZ0ae
-	DT39ub7zbk1mwMnlI6lhEHHzVedOwiLtuZOBsGE+EqvVHTOipZSlBtozKMaBXNyo
-	hgBgWRTyk1WDE1oZw9sB9T3586AIQ==
-Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11013034.outbound.protection.outlook.com [40.93.196.34])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4j9tcvk61j-1
+	proofpoint-05-2026; bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEA
+	Mg=; b=FVmBSOcE9v8JrqrF9xv08Sxd9fK7yhlTMeMIqdK1loG74Xo7J7Mj8QMPr
+	yuHG4vfPSBXTj4IEefzK6wIAa2QNNugFXap3mJutRXh1gLw6ASF0Ih0tKUAJfWp4
+	D0CgIzBjg5h7dAeAYmn88Qa4mF3TMKQwh5jufm/2eZdPg+WXbeqV7DrEftJ1QUJS
+	7P/0hzN4lyE2yTtN6E3hbVE56NCOMAYu4yvdNYIvODzKQ/Hs0Xmeq4uSwYPUbG4K
+	GJ8kXKFy7kdZ56WUTK70TX7teWVHa/4p0zW8FFPXrZEcBQPIDPNgobfdLF0J8Avi
+	wvhW0WqP8ST3truLm6+pY8zMY/Gpw==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010065.outbound.protection.outlook.com [52.101.56.65])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4j9wfma9hx-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 11:44:59 -0600 (CST)
+	Tue, 01 Dec 2026 11:46:59 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KDfIOiWsagr+xEoNC+iUZlxfLyJ4UGECNK0hrDCAXRIdFpeUN34kmvlmdf2JkDaDX8JcAGxVc8lRA4cPEH8bDx1vV3anVyvT3ZZQ3sQ/oCOvMeoii9FgFLHQiEzbcQ+iOa6ZRntseKOApnQLmMK+3bKh+IP3uoAyFYxkPx+oyou3pvk+gDFg5XoBxm7r5ur3GO+oC1OKeTcmD8Ns84x4Fkp5VDlxg2VaaPxI6ia5LnBii1UYRuGdAYTuDhhS4QGmxxEXE0pTP3Xb3U4tsN7XKgzTltc9K3BbGkRYsgiyrW6rtwFjEIPG1peyRpSqawtDGFGj+IchfYWbrMACP8qUTA==
+ b=czpRKoLs5VS9c5PkTVuwfxMc5rCCfTkzgbRI4pRU1wN6djxMadp4Qs5MHJ24CGvcKODQsXw8Ui5ZkpUgQGNYFhdqfxPnobaclXEH8lKS8NNzE+9ccE0eFVfiXoFJ6wX9b6VY5oRHI0nrFlewE9Oncpv2Ol4BzoJ1JhSNxcnbqTDq63I+bdz7uDqOqwP8VlhoGtkagzmsI6wElQ8n5DCr8syYr6VE1zuHFlGvYE05slS9RR5QNXr8Qnem+4p0Hq2dfHN7QatKICiY6jARs30oT8nh99a/RO/M1VL7Xp7TtPzI6e6R7I1HreeDeTWNeTPi94HZPuFMp5SCWNtcsjB+4g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dDiBSRH/KWnsG504Cwvsjt02p6fnBNU9VxR6R9EtGqk=;
- b=vlMi4ind2uWs+KRC7raExWQdSKOcB6honyN1UyUap3s6L9GEzGeHvO/xbvE/9JWFP834pMn/1f0PywmHd1BVMn6ohgiMmqt1DJf5oy4ZfNnhx7JnJxsiJFAfwhB4tpDQOyMNfgyPaLtu5dy04EO6HJGH16v0owpo2HqlCybuyfVYaFpiOgIaMbozGAhUBNPiGnAnYS2AHJL8IMBhfPHmoqRnpyO6mQDeaY47Iydm5t9hl3mXLXC+0+6nqT8rwQQTS5UkhwmgD/EkMW1CsaaPVNSr0cXc8FCpM2T8n3yIPO2gIZ1Lo/6xUbw7zz+PK6h+Ej7ZJmwC5gM9z3Bsy+cF1g==
+ bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEAMg=;
+ b=kETPafiQ7PMCVqkreDsReJ/5DJ7XHIni322NeLtQyB7xgBPUp/zEw0VJdYJVAOaLE8CIsYsRu95OizXLRwv8axySg6I4D8YhzhuB4vkr01Qewq5dPydXvqHWm/trxEQQGY4csh8ZdJ2EtSebkCP6uW5IfDiJrDWFXnXhzqMRG9yoeTRvwtTjbY7t0yWDFxnx1FGK7Ts2CRdqT8J+nLOX9b6uEa0J/jI7fzCJUBfUWbSgwNlsTa6Xkg0TZDIEy/5Moj+sErF3npJBDNdsQchokkD2/JXTA3K0sC8ztNa12xB+nudTYRDIXN6QoBo2yNZwKKFmwVINjeHOSzx6ewlN0w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.21.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
@@ -60,18 +60,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dDiBSRH/KWnsG504Cwvsjt02p6fnBNU9VxR6R9EtGqk=;
- b=FSb8T/syLmtQtAv63PDfi6+Btz3ytCDdl2spbxiQy/+LSxP2ldcrAMVVS+PRCAAgd9oA4ed0xXKXTvR2v/mlF99h3IyctbJ+Wmq9VIWpa06zl4jfP/IHBKX3ZVXUgryvRWXRL14zG2gbxEr0QyTZvovmztIA+PAZpolHjl1bXx8=
-Received: from MN0PR02CA0015.namprd02.prod.outlook.com (2603:10b6:208:530::16)
- by DS4PR10MB285239.namprd10.prod.outlook.com (2603:10b6:8:4f1::9) with
+ bh=wgbY8m+8kIFQ6VA0O9bZeIPowYo8yf0t7YrpRCGEAMg=;
+ b=lBQQcqi1rWmoM/5bzhffd8+O/PZnMM05JmWJkRjOt9GEIYgkM8etA7gRsdFfqaDFLrDVH7e9ICloip2pJRlDwllw7CfjhisXDzPB9kbF4jM4Smnws8EFf4iHC9ctR82J5tff6RFyM5NJb3r5iQdp6OeIaIvIQukVvk13eU8sxMc=
+Received: from CH0PR04CA0088.namprd04.prod.outlook.com (2603:10b6:610:74::33)
+ by IA3PR10MB8044.namprd10.prod.outlook.com (2603:10b6:208:515::16) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 17:44:56 +0000
-Received: from BN7PEPF000000A3.namprd04.prod.outlook.com
- (2603:10b6:208:530:cafe::7a) by MN0PR02CA0015.outlook.office365.com
- (2603:10b6:208:530::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 17:44:47 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 17:45:29 +0000
+Received: from BN7PEPF000000A1.namprd04.prod.outlook.com
+ (2603:10b6:610:74:cafe::74) by CH0PR04CA0088.outlook.office365.com
+ (2603:10b6:610:74::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 17:45:28 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -79,43 +79,41 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.21.195 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
 Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- BN7PEPF000000A3.mail.protection.outlook.com (10.167.248.155) with Microsoft
+ BN7PEPF000000A1.mail.protection.outlook.com (10.167.248.153) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:44:43 +0000
-Received: from DFLE207.ent.ti.com (10.64.6.65) by flwvzet201.ext.ti.com
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 17:45:27 +0000
+Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet201.ext.ti.com
  (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
- 2026 11:43:49 -0600
-Received: from DFLE213.ent.ti.com (10.64.6.71) by DFLE207.ent.ti.com
- (10.64.6.65) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 11:44:17 -0600
+Received: from DFLE200.ent.ti.com (10.64.6.58) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 1 Dec
- 2026 11:43:49 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 11:44:16 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE200.ent.ti.com
+ (10.64.6.58) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 1 Dec 2026 11:43:49 -0600
+ Transport; Tue, 1 Dec 2026 11:44:16 -0600
 Received: from [127.0.1.1] (uda0132425.dhcp.ti.com [10.24.50.130])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B1Hhitd3882382;
-	Tue, 1 Dec 2026 11:43:45 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B1HiD9e3882928;
+	Tue, 1 Dec 2026 11:44:14 -0600
 From: Vignesh Raghavendra <vigneshr@ti.com>
-To: <linux-arm-kernel@lists.infradead.org>,
-        Thorsten Lannynd
-	<t-lannynd@ti.com>
-CC: <b-brnich@ti.com>, <praneeth@ti.com>, <r-donadkar@ti.com>,
-        <devarsht@ti.com>, <kieran.bingham@ideasonboard.com>,
-        <jai.luthra@ideasonboard.com>, Nishanth Menon <nm@ti.com>,
-        Tero Kristo
-	<kristo@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski
-	<krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, <devicetree@vger.kernel.org>,
+To: Nishanth Menon <nm@ti.com>, Tero Kristo <kristo@kernel.org>,
+        Rob Herring
+	<robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+	<conor+dt@kernel.org>,
+        Francesco Dolcini <francesco@dolcini.it>
+CC: Francesco Dolcini <francesco.dolcini@toradex.com>,
+        <linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261109180859.4139929-1-t-lannynd@ti.com>
-References: <20261109180859.4139929-1-t-lannynd@ti.com>
-Subject: Re: [PATCH 1/3] arm64: dts: ti: k3-am67a-beagley-ai: Add
- orientation to IMX219 sensors
-Message-ID: <179614700683.894217.14403453350392195106.b4-ty@b4>
-Date: Tue, 1 Dec 2026 23:13:26 +0530
+In-Reply-To: <20261112151317.178959-1-francesco@dolcini.it>
+References: <20261112151317.178959-1-francesco@dolcini.it>
+Subject: Re: [PATCH v1 0/3] arm64: dts: ti: Add SPI aliases to Toradex
+ Verdin and Aquila SoMs
+Message-ID: <179614703821.894217.16707016350894362128.b4-ty@b4>
+Date: Tue, 1 Dec 2026 23:13:58 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -123,56 +121,56 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16-dev
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A3:EE_|DS4PR10MB285239:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1af05de1-87f1-4530-66f8-08df4fd2c886
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A1:EE_|IA3PR10MB8044:EE_
+X-MS-Office365-Filtering-Correlation-Id: 88f9c7b1-28ec-4ffe-5cf7-08df4fd2e2ec
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|18002099003|13003099007;
-X-Microsoft-Antispam-Message-Info: 8EkJK8zqRz/TYK/Zq6CHy8UwIB2EYdxjUgABdNN+Fp4husvc6BuyABUEI5UTgmnTLSmR4/GirNbT206CwyYLOe7L6g7tsVopm0nLreoohAlezNDVgnoJcbrsFhnsQnbY5V5adxNq27Ei5NaVVaDxGvUaG0Fb1OERO46rrU7/G/Ea739LfoXh/3E1Me42U4IbHtUTAmKp2Ebtz4FaZb7U/tNKAdaXoZqSp4x+k70osCFpCILxrENyY2RaF2VpuEFACYQeHDe04nrneaueHPaoPOhtPOXch4UDUXQIiWy9twKgdrL1XAeC0AKuKvBWyb1KkK9WRuFtA7rV8/LwzCrXWYEn2BJLbo/ryRtGgCN9ySa0wTg5JhgIo1bU36dL18AbSwKrTo/j18VkIx1uh0Hp9mlFDQ6iv938ZVhtM6LV+P5HCWymKNeQ+J2lPHdfm9CO0GSGGo4LqcaNhdVVINIPV262eaJiWQl9mEBfWzKOzmiNDc1FBWNUHKk5EuYdgAfnVMIUXMYcsgoh9FABvUGVL/7BVLjICOjIWGlkBivs7EXqgC+QXKzltfryJU/ofNLrqiLhMrmOzdaCRP6XK/vji9itvJP8et1bjt8+d+YaGOg8E5WzXJ33DoN6PArTGJYbJuphbRjlJqlC4rlmQjjHVA==
-X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(13003099007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|261009223027099003|18002099003|22082099003|13003099007|56012099006|261026121527099003|10067099003|261028144727099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: dbMiiOLwVgV8wjox024ecurO6quzXEPtPKr7DEp3/I7gFUtCxSqfbnl3NxCbqO4sqnlZR5BJdwteSonbji5KRw5jvhWwxLV87uzMl/rAV7KwFh0Jp3QsoM8PegC1zuYxs4MKQ/Zb7fkUUexL7clzNsvYA3fen4h0P/rGYX+OBotFCve8Kpz3dF6EZlvYEJLK0caIh7CUi0I2XDrkezD32wj1KmVkFmwWEr8mxUc/6qPUwBlJvHuhtvrM7hHtcKPgEuKehwaIcbIzQGWuutHePas1XFMs82QrO7fFvXNyDkwcYIbywwoZ44CCtxdxp8dCEUuCnjbLQfZNVn6T/H7cvvhOde5PmQBDb41V/zg2h5NI2xu96YcBtgUqiQc5Cb24mZIpgPHbSgjAz7fmVIWOvDcd7aQL/h3KYMN5N93Dz1IIDTniZRdylKxxdLF5IWnoQmhElxOLwEus79t185N9s15Lz1wnK+sUezBX77ux71u6SnQnwbB6qcCUuBdhASx9ZILtrQRy1ZvKyupKjN2BGMgLAgOj6b9beOkvw7LYkbmt0J99BlrH70aUCZs5cfFd7zVxwYq3PpjbtIFiXbyg/QQFFEgMYnB8yRwuagGPOAZthwwC2cQIAaGH4pPpwOZzvPCC8/VMaM+tlc97zIVFyA==
+X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(261009223027099003)(18002099003)(22082099003)(13003099007)(56012099006)(261026121527099003)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: S3h7n+UV2L2meFay75B570inomtg1eGArpghZJDp4h1L1HTE6Kd3+UZ7tYbLtB8sxu1FkxSvG66q4zX8Sq2PPeuxKSb+vj6VROz5q6fc7jf8R6eYrZv/5Qq7FzhfEa2/aLbjAqcl4aN/rgw8JRHwXYu2VlTeq6ARQ3eD3vN4a8ghswcQ1HJZMFzCXd7Kb/TcmlvUnrBzfI7ZsZISEUK+jnjQq5Zj3aHLvgmuX6zdC9I1bcMHzOpvnHrzyeVfedzLxNnhkm2RPO7P6/uf4W7ybax+uVBcqDynobqIUizHGkW3mSKA56lsGXjbXBt8fnr/5WM+zT9oYyY9b37NTOKv3Ay++2NHMMCrdyvNemIIDbtStfHnVz3ZmGXzefjMqnxxEkxQWtSqYLAPOxzmUtOPJCtzXo1TKY2xjCdrnkDz+tsOUJ7c0tu1s+Fow9v3iXSf
-X-Exchange-RoutingPolicyChecked: j5/aUI+YqvkU1e5B2Wx/aSW3ALMnRBf7t1aHsEILzSYgHnhtoNJRfpCXfUjTHOyjLQNrAhvsVUQe5qemm1Gk00e2Hva0uJSR+Cv0CXbU6b0xjujksEYqmVhddJqRj63HgMTQstTf4REiAT8uHwryBrxI+ndJ12wxyoLl9Fl7Te2xlj+ZA9+qcxakJoFN8TBMpOGCoI0FcnIF23SgN1UqEh4oI2f7Hxj6PnP2D+WB8sPayvMJMvUH56F1IVIF7yG4iJlhP8qV/3IyDP6ObWL3FpchZzYuYqPD4lIYl0QRjm4hqI7xTEj0xuDV3fP78MZudD+loKqP5BVXwfZ1B31ILw==
+X-MS-Exchange-AntiSpam-MessageData-0: o1PJ33xWpmyg8u0NbKfUzVA0orcZZmGb97DBELahp2DExUhOXDVaGp11Wsbjrr89h3TxBTPv3egB/U8+E0j4nKXylEwT0bbHmV1fmy/CYBli0epWO3DAX1PibLm95sc82n7Mq2sYJjzpiNzGDaIsPEa+jD/NRw83IKER6/pCZkJjz4QiaGIiZzglgm3mGw66zLDBuRbzHv+YxeX9Dq461b2TWrrbjC7CrImBVZ1RpEGfjCCwbyng5QI3Dky7FmRlyVbixmLGhEjnaevq3n+jKvCYSSVAAvKwLiA1hqy7IwjL/xYiDogs3wBdovLbwEKIc4rQzvdw5eInpuKxmunIXKQRLJGuWSKHaZP32OFVeBZhO87bPubwirIOxeBb5o/poaWdTjZbIT62ABGQnyh7YqcwqKvomsq0L6tKZkM2eVE+TPbuY4I86sy6q/wZ9kGn
+X-Exchange-RoutingPolicyChecked: nEZT+eTp17Pht1tTqaAkD3+u3de47RIeyATeHy0ZXQbonkAZAGMAR2Wy2jlNXQyagj53VVvuCYILncoaUlPu4Eq4D/iw3rVgpqsHpTxKNaW8OGpPP5bdGMUwDA543v0AgmADt5ImxC4KZprSsQ0b3/1p/gFkttDD453zJMbuhU5tfhZq/JCye54sWelnorW06ReFi7BPaC9e4ckiX6lqoTOAVW5y3N4BaB5I0xP/EcEaYonPL7BdKMuSO7mIXDLue3CvTSMx9qOyr7bNeQLWIhmenAAANME2xifIncBStv9C8f43ds/R69eDKN9WfK6kp/LXa8TvbxheGhdviMhEkg==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:44:43.4720
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 17:45:27.7591
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1af05de1-87f1-4530-66f8-08df4fd2c886
+X-MS-Exchange-CrossTenant-Network-Message-Id: 88f9c7b1-28ec-4ffe-5cf7-08df4fd2e2ec
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000A3.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000A1.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR10MB285239
-X-Authority-Analysis: v=2.4 cv=BJAmP1QG c=1 sm=1 tr=0 ts=6b0f079b cx=c_pps
- a=SpR4UuZ//oCsNj7RudjQzw==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB8044
+X-Proofpoint-ORIG-GUID: kEe2VALVhEE1wezcek5UYl3kj8dm2hUl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX8V1Nx1bNSVsg
+ WDlWKctXwgAy+zxU1rAirw+dFoUm+0POWMQWQu5YaPuH03ckgOeK8Sc6xFeYNiVtSYQCR+qVo7X
+ w5F0vlVPBef0boQFeyP0muB6T9mOQdI=
+X-Authority-Analysis: v=2.4 cv=XcccX455 c=1 sm=1 tr=0 ts=6b0f0813 cx=c_pps
+ a=eQn4vQZDn50HuGbH8T6KOA==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=gO1vWkAQAl3rybz1DQOp:22 a=VwQbUJbxAAAA:8 a=_tpUQw9H7d7zjvVkKfQA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfXxqwrygheQl0H
- +Ig1vI62O7ofDt0nCN5mp8U0wKcg41UNcFgTtbkJSaFEnWD5GKx7JXsb7jaYQXkBeucWaMDt08N
- 3SXINNF9WVoyuNrPfloSXy44qazyjp0=
-X-Proofpoint-ORIG-GUID: LwwpGEVt_zWsOTYTY_R7Qv3TJSSZbR8j
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX7tPulZSAKdEE
- 5EnGnapLKhxRdzYYR/yKhH18ALB7sD6xihy2q4pkFl7OC2irUuA+XSMd3puN5MwmKNbnbWrEV5x
- iUTn3p4c3rknZprjSvWrPEs7pVVxARAx30/P7hScWgnH120PefxWpXbVzXfOuTlBGCtWEpPGoJC
- xahcqZNcrhmXgGhr99pNdBfbbFcu7M7vIt9Z0Y38bHJFzBv/jc6PXSteduohtM0Hu6j7IeiLn5L
- 7HmYSAWiwuhgqaGx6OjA9TfDYYAacv/vSbjBgKaHLMbn0jbXKw+sFHuYu/0l9YgL+x++pU2pxUa
- 6uzyxaNH5ZP0R0Spt7HFUmV4W+AuEZwFmOyZMBva/+/ugiKLMs2mIE6HkQQ7sBWqjGopBRkD4WU
- u4sne/qQWL9eYroA8pnJWbmzvfa/TDnzMzfLjY8VgKzSr0ERMr/4LjJHI5pBX6YXPLxBuBObI7M
- kK2eZyzJUkbrY+VFbmg==
-X-Proofpoint-GUID: LwwpGEVt_zWsOTYTY_R7Qv3TJSSZbR8j
+ a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8 a=m8ToADvmAAAA:8
+ a=rKK5nmEsald6e7XP_8oA:9 a=QEXdDO2ut3YA:10 a=kCrBFHLFDAq2jDEeoMj9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX7hRkRPTAN2JJ
+ cfhgWo5KXyqnsH197vbrEGdc1beSsNru/GuRarrfBHB2hwkEt5g2gEU3IaKXnFQ3QbWBRtZ4vzl
+ iAsnoOAfm65dGfE53PJC1cxtrw4YGb+zgu8Xm28MoN+QxlD/ptX6Eawac6/2jOaiMPlSy/RdLwH
+ oBkKrOeNolOGoNZ+leHnkhAqsb8Bp8yDVVwN/fisUUhoiR8kbk7LG7Ie38AUDYcio9Evqli98HG
+ /8kXm0/Czwj7J11yhJf/nfJ1uh0DpekjTyPw334l3PFmMKK9otu3LX0ykKssKs7NpKyvdUHeEKE
+ oAMq3+HZQZk2L01vFhbrq7MZ7FWALbUvpZKaqkRSfjuhovx/XYZzsaNdqr9EdmjYA76gnWvAHad
+ B8RKCWoQ5QVIKTnBFver5nxJkTM2ZW89MMn17ola3CgEKM20k7GTgNULsdOdio6ayoUTmLZYpKt
+ PHV1nPGGkE12haBD0vA==
+X-Proofpoint-GUID: kEe2VALVhEE1wezcek5UYl3kj8dm2hUl
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 clxscore=1011 spamscore=0 adultscore=0
- phishscore=0 impostorscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ adultscore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 priorityscore=1501
+ bulkscore=0 malwarescore=0 impostorscore=0 suspectscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010070
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_094519_248172_3FE25627 
-X-CRM114-Status: UNSURE (   6.87  )
+X-CRM114-CacheID: sfid-20261201_094714_289377_C0A88133 
+X-CRM114-Status: UNSURE (   9.86  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -192,20 +190,31 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Thorsten Lannynd,
+Hi Francesco Dolcini,
 
-On Mon, 09 Nov 2026 12:08:57 -0600, Thorsten Lannynd wrote:
-> arm64: dts: ti: k3-am67a-beagley-ai: Add orientation to IMX219 sensors
+On Thu, 12 Nov 2026 16:13:13 +0100, Francesco Dolcini wrote:
+> arm64: dts: ti: Add SPI aliases to Toradex Verdin and Aquila SoMs
+> 
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> 
+> Toradex SoM families (Verdin, Aquila) define the interfaces available
+> to the carrier board and their numbering, SPI_1, SPI_2 and so on, as
+> part of the family pinout. The Linux SPI bus number is instead assigned
+> dynamically, so the bus number in sysfs and the spidev device name
+> depend on probe order and on which other SPI controllers a given
+> carrier board enables.
+> 
+> [...]
 
 I have applied the following to branch ti-k3-dts-next on [1].
 Thank you!
 
-[1/3] arm64: dts: ti: k3-am67a-beagley-ai: Add orientation to IMX219 sensors
-      commit: 283ce5700aa291993e957d8b6f514c67554c29b5
-[2/3] arm64: dts: ti: k3-j721e-sk: Add orientation to IMX219 sensors
-      commit: d6ac1d3271036c548f47dde763811d75d92e7a5e
-[3/3] arm64: dts: ti: k3-j722s-evm: Add orientation to IMX219 sensors
-      commit: 36fc92e63d265533c14116fcad0ec27828a02fe3
+[1/3] arm64: dts: ti: k3-am62-verdin: Add SPI alias
+      commit: 6988058ec0b976b471dcc155500789c8101d116a
+[2/3] arm64: dts: ti: k3-am62p-verdin: Add SPI alias
+      commit: 2c43ac139385659f8c944037b6788fe60eddd4d6
+[3/3] arm64: dts: ti: k3-am69-aquila: Add SPI aliases
+      commit: f3bec12a5ff337d6cc936bff1090f875cbd8d867
 
 [1] https://git.kernel.org/pub/scm/linux/kernel/git/ti/linux.git
 --
