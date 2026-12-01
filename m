@@ -2,77 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9348606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 23:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B770606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 23:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PKCqgaZH;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Myr5JBc0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jjUTX9VG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgatPSI7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HcW/2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=; b=PKCqgaZHF/NMgx4gi4cRvCfNtQ
-	62m6esgAWibCXXO8yU3v5IKNywAIgjGPcN7n29QZAXDDqcQUIeKCgp72UDFAIwzwVwnffn4ivUBtN
-	DgOXH3VJPo/BAewszF7o0HSIAXYp3ADfGnNkNllMmdh1s4EgJYR7uL+5kfwvs0U7eEQ02jP0C/CJp
-	/LRESauDIlgOmM13D3odfToVFFkd+p/52bx6GPu6brWQXZEQWx9B9FsUC5+MiLKMMIqyBFWfE5YKp
-	i4T1CPKveliyhQDJvpeWN2rqxp237TqzrZO+vktiLkzXWwsPtGwITeNS9WPLNa68WaPxGqG9vQyWR
-	FrJp4cfQ==;
+	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=; b=jjUTX9VG6yaeLG+pyy9703550e
+	gzWWa2qRNx+93+i/To564k1fYAtU8HWG96b8KFWAzrOwJgzNnZZgDrk2ucoFgqZcnrE8xvHD6JkYb
+	k7OfrgUxNeXGevhFaikxoUPVR/N+AYYLy83iOlw4CdMlZVAdVj9uwKK/Q35M2JCKLIXIdZsa59jKi
+	Absd+yst5Pk04sqvLMWI3tCB4vWw19a9+Rv6Wyuhvmf2zBqs4Sw/VMNfZAhNEF7nKfxOtDy/7r+eV
+	zBTdnn2xoAwd6wylixWO/CYaXvI14+oYvHYMUmcFyTjDe435pZa9Df4h4kYlpeKL3wlIjyghbY16l
+	blEkN+/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYWud-00000009c2w-2Yjc;
-	Tue, 01 Dec 2026 23:05:27 +0000
-Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
+	id 1xYX1b-00000009cg1-2sUk;
+	Tue, 01 Dec 2026 23:12:39 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYWua-00000009c17-1Eej
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 23:05:26 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=HcW/
-	2K6kf1Z9SAeL6rJPV7kDwLsjjakNgi9gDupimks=; b=Myr5JBc0Kk/mXD9F8WLA
-	uA/uJAZdFnFNk2WHQ9v6K+iqqT1KLcP+pcc94VM/K/qw3IpI5HF0/uf9PmecKDjf
-	dqRF9vr1MgEAGihg0VYD/cLtwjH5+XdgcOgKQNjjB0bdhDhE5YUp98urro8anPsD
-	3/TNlJy4ErHUaE7MEEYCxND5J0pEgGlqmVmpPaDS4wLg27kjyTQaISo4oDE+5Rzg
-	nyN+d/NGo95luViv1kOF/jt5A6n4vX5FqUPtaheyCGRjpCRTut1HSG0QJZwahVuy
-	OWT+QRcNpXZExaaPiJ2EifJaJqeoVwVGrj2EkG9jSM8vKPgMYfOWasZHAqaetLJR
-	Yg==
-Received: (qmail 486242 invoked from network); 2 Dec 2026 00:05:20 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 00:05:20 +0100
-X-UD-Smtp-Session: l3s3148p1@gel/j5phvqUujnuD
-Date: Wed, 2 Dec 2026 00:05:20 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Chris Brandt <chris.brandt@renesas.com>,
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, imx@lists.linux.dev,
-	linux-renesas-soc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com
-Subject: Re: [PATCH 0/6] i2c: remove redundant
- pm_runtime_dont_use_autosuspend() calls
-Message-ID: <aw9SsF7wLtCAeOHH@shikoro>
-References: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
+	id 1xYX1a-00000009cfb-0DWm;
+	Tue, 01 Dec 2026 23:12:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 89EF64245F;
+	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E9A1F00893;
+	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796166757;
+	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UgatPSI71cF6TQ1FaJaGv+vSj+/4u2i3hbXNLOCbiBBVYhp4SrHU2plSkBsfoGXJ8
+	 SW1hUIKY6o7xWKYLdJWxZ8zJ003JR2nK8OLdaY06WahuKg1F1rDuwfD2O3tvVHSMHi
+	 TX0rpRisrskj5vivD5PV5LhFqgbgOF9oXnpLTiaWTgrp6DRf2EieuB5lJLqoYv+Yo5
+	 QAiT77w3Puzdj+S5iyhrZ7mSdTbvt8iUSMMlACyTY/cK1Ojp9hzJ77llgDCrH0rYzM
+	 hJSMJC59YpqI5s+SMMMSovgHN5WBEQh+EbgpzSVUvJIRurJ6b1TqOt4C24X4aiW3e5
+	 XNA2RBKxzxEXw==
+Date: Tue, 1 Dec 2026 17:12:34 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
+Cc: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	devicetree@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Navid Ghahremani <ghahramani.navid@gmail.com>, mfd@lists.linux.dev,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-phy@lists.infradead.org,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 1/6] dt-bindings: soc: zte: Document zx297520v3 socsys
+ controller
+Message-ID: <179616675409.512727.6767348342744799700.robh@kernel.org>
+References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
+ <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261109-i2c-remove-dont-use-autosuspend-v1-0-49a08b8daf36@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_150525_405286_1438DB31 
-X-CRM114-Status: UNSURE (   9.43  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,27 +78,69 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 09, 2026 at 09:50:01PM +0100, Joshua Crofts wrote:
-> Since commit d1706f9da9f4 ("PM: runtime: call pm_runtime_dont_use_autosuspend() on reinit()"),
-> driver core is now responsible for undoing any
-> pm_runtime_use_autosuspend() calls on driver exit.
-> 
-> Remove the redundant function calls.
-> 
-> NOTE: Some drivers in drivers/i2c/ still keep their calls because they either
-> rely on pm_runtime_dont_use_autosuspend() before pm_runtime_disable() to flush
-> pending autosuspend delays and trigger synchronous runtime suspension,
-> or operate on a parent device rather than the platform device itself.
-> 
-> Signed-off-by: Joshua Crofts <crofts@kernel.org>
 
-Applied to my for-andi branch, thanks!
+On Fri, 20 Nov 2026 22:20:50 +0300, Stefan Dösinger wrote:
+> The best way to sum up this controller is probably "misc". ZTE probably
+> put everything they didn't bother to put in its own mmio area here.
+> Documentation in ZTE's sources is very sparse and even the blobs only
+> touch a handful of registers.
+> 
+> The controller contains power controls, resets, DMA multiplexing,
+> auxiliary USB phy controls, i2s controls, the proprietary DSP boot
+> address and many others.
+> 
+> For power controls I could confirm that the USB/HSIC and a GSM-related
+> controls work. There are 5 bits mentioned in ZTE's kernel though and
+> there is a second register that is used in a very similar fashion by the
+> LTE blob.
+> 
+> For the Ethernet PHY reset register there are 5 settable bits,
+> but only one of them produces an understood effect. I am using
+> reset-cells=1 because it is likely some of the other bits have an actual
+> meaning.
+> 
+> Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
+> 
+> ---
+> 
+> ZTE uses the name "SOC_SYS" in their downstream kernel. I am not
+> particularly thrilled by that name, but couldn't come up with a better
+> one yet. I am open to suggestions
+> 
+> I do not want to commit to exposing the GSM related bits as power
+> domains just yet, so no handle for them is defined in this binding. They
+> are inside the RST/ISO/PWR registers just like their USB counterpart,
+> but the PWR bit does nothing and the client driver will have to assert
+> and deassert the reset to wake up the hardware. This is easier to do
+> with a reset controller than a power domain. The ISO bit kinda works
+> though, so I can't just pretend they are standalone resets.
+> 
+> The hardware behind the GSM bits has a self-arming watchdog. After
+> 2.5ms it puts itself into a broken state and can only be recovered by
+> asserting and deasserting the reset in socsys. Like almost everything on
+> this board it is enabled on boot, so the client driver needs to assert
+> and deassert the reset before touching it.
+> 
+> How much documentation is appropriate in the binding .yaml? I want to
+> document the identified registers *somewhere*, and since the yaml lives
+> in Documentation/ I put it there. I do understand though if the Linux
+> kernel doesn't want to be a backup SoC datasheet.
+> ---
+>  .../bindings/soc/zte/zte,zx297520v3-socsys.yaml    | 100 +++++++++++++++++++++
+>  MAINTAINERS                                        |   1 +
+>  include/dt-bindings/power/zte,zx297520v3-socsys.h  |  11 +++
+>  include/dt-bindings/reset/zte,zx297520v3-reset.h   |   2 +
+>  4 files changed, 114 insertions(+)
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
