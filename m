@@ -2,108 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F08D606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 07:28:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702EC606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 07:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UvYWpbBb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+s732Wn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d5yLa4OK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcXzGeZU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hcoyVrKQ2fOzEMro+Q1fH0qI7QcPm+iXpwYawBb34L4=; b=UvYWpbBbwKQSnRV4g946TH7e3u
-	1PiATp6lDlLGw1NJzVPHwrp66UJI5x15e99DvyS1ceQpE6vOBLCz2A8JeO0w61P4znv6qcpMZt4P2
-	+CUABs1rFlU2OUvWNCincSCXbFtfE3i0Tgqc8YJo1Z50ypZrPGRS5Xq2QlFPtyxdOmkjhCFSKPTar
-	BrVcwPuUSynWcQoQP+Qi8MMHmJDJGTmuLYmMHPNtlfHFSwr1PHE3WECqbtT7CKvKwuB8y/kTMWmIS
-	N/2wQJDBElBQIyQvQyTd3AE1S9x2gHicKtZTpjPR/r8RVE2DzWILPzDLREC99ZUu6t7tAPLK9KFzh
-	1QjovslQ==;
+	bh=IwVqEuINVfOqpL03PQCZOhxmJcqXxTk/2k9LaEK7xhA=; b=d5yLa4OKPepLKAbRPLtZwWSsl3
+	3RDPWliXzZ2t1Q4hFXKb0aI3sHcpdvBHM+sqbzRgfKkuSvWVAwV3tpCmHoBWiQz60MhAOEd8JQi3d
+	TOTTX1+k9IUJmsoW5EpPn9UhtEyD7tuWOOrFJQ1Gij5eb/tDxcONouTyEsn36NzuT6/LhQYFhGVVZ
+	HJyK3zcdA/+MMsI+5Bk0DJBx2CJ74r/BVTVcTqDYt9k4lrOW1Qv2WAJ/Kd9y1/5QZV9ZxkyIYt8eO
+	H3ypiN9Guj3wGLSDZJcBsaFUEXMO0nnLDBd+ksuXZ8Kz+Vu7OaSNb3yD59p0r80tLDRQJaZ84XSic
+	/ljQvN8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYIHn-00000006trM-2Ygx;
-	Tue, 01 Dec 2026 07:28:23 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYIKA-00000006uL2-1JFv;
+	Tue, 01 Dec 2026 07:30:50 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYIHf-00000006tor-0WQe;
-	Tue, 01 Dec 2026 07:28:21 +0000
+	id 1xYIK8-00000006uKt-2J8S;
+	Tue, 01 Dec 2026 07:30:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4D53261758;
-	Tue,  1 Dec 2026 07:28:14 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796110094;
-	b=BBOO8xEG14lxCpad4tRdrDpbvCRYuqu+t/LQJJ2UCiq9aRs6RL4twqE2fmd85hJEijSD
-	 AKjqRjAH8N0I4VTLTHFmZAYGJi91lzETtG6FpO97TR8syOeEeHKwY6uNroBMV4Bs8xWkV
-	 0LF5M6PGnyX0Abre4AOiuZG7uNuBLj8tSt7zLyggKJxUiKdlOAY0lFUwP6I7SIHaenaCC
-	 OYMCFLvt//JmH+Li56E3tsowXmYkKo/RSJdYsz7gWF5WrVp3XDlooLcQlKRF0HRI7k07X
-	 hJEUyMJSuEgWovdul01NB9/0o5b/3Uv1f24dvucIL8Xwz/JsYzT/NDrYzWXD5O9g6AA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796110094;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hcoyVrKQ2fOzEMro+Q1fH0qI7QcPm+iXpwYawBb34L4=;
-	b=d7C6zosCkDLVf0nQWLwqLnonqNgbhGSOKyq0m3rGFp2U8an50biGGVKJ050i3WKtGOla
-	 1tIl5XYtqTqWFqwovWUtU5FM3LRkZTtPzyck9im5WvCLjxdCIbrtRirc9+lhb2aqz6n7p
-	 YsG8oYb693r4O5IKr/GwS0R6bbpnpcQ/DcdgetuH9e6yO53KkJLvpIcQ9kAxlwgGlVG6i
-	 CuBVtQh6Oa1lWGdBWdV7b6yujYwbSfe3lfTedo2GLvvKvUC+oCc7HSdWkh9FQ5Iuyq8vF
-	 9elPxEOWrsc06OZoiHgevzpO1g52CM3J84aawrx8/mIQ9z3jQ565BLWOY86V2KLzrEA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F29041F00893;
-	Tue,  1 Dec 2026 07:28:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2F14F447A9;
+	Tue,  1 Dec 2026 07:30:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5F71F00893;
+	Tue,  1 Dec 2026 07:30:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110094;
-	bh=hcoyVrKQ2fOzEMro+Q1fH0qI7QcPm+iXpwYawBb34L4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=F+s732Wn90ZYTWNQLe29COSHVQm0bdQfxcy9WV/MECd3jNsCzxxP/C5fN44PwRHkN
-	 /Hj35noBK9QbSNMw3WLR4KELPGQeusyYXaqy3KU1bgwRjC2wuHbXvJq04T4ScFVMWx
-	 /YNRq4MHyJuW8369Et/l/lPIO0tBL3YEEbk6lNgjGitQIkd+MUs6KysV9DZ/OTU9fr
-	 uDLjdPVsxey6EF0rlMocUdREOA9zmjl0BCqUtMuEYbvU3VVYcIFCnc9KE93xfnD5s4
-	 XBbWUlktwWYxgsD+l53KZ6mtLJSvLAsYh03MAeq0zHVZBnVST8WmKc+2jqn7MToe9Q
-	 89DOd869+nc3A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FA154EC31;
-	Tue,  1 Dec 2026 07:28:10 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 07:28:10 +0000
-Subject: [PATCH] media: verisilicon: av1: Fix the reference scale register
- order
+	s=k20260515; t=1796110248;
+	bh=IwVqEuINVfOqpL03PQCZOhxmJcqXxTk/2k9LaEK7xhA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EcXzGeZUfRyOJ9MrlSC0LHkduUUHhowiBNrMOIoN3yd73Qs69gUilJFO9nH15SHRl
+	 Pji57s+NeRF/OdAoELKytsx9pc5lyREoIBYhmMG9Xf9A2I+bpTlY8jvfiNcfrfKWvO
+	 cE/lYe3KMvdutqIYS7H2yVFEevfVePm1+CwuAIqGFHA8Cm8sSUypBUMqZ3ArTG57I5
+	 7bEZQZqk1RP2Xa6y9rgK2FYUiIdi5S3sf5gxX3awNtB5aIpuncaIX9ZLDyoQ1X+UL7
+	 BmE8V8ZTCCFOB/ebIr5WwE72hc1/kj3AuqsmC267/nfowH2dzArcjsVw6Bi1SfhQtJ
+	 /pdFhFNPGe6eg==
+Subject: Re: [PATCH net v9 2/5] net: phy: fix three paths that unbalance a
+ postponed PHY interrupt line
+From: netdev-bot+sashiko@kernel.org
+To: iav@iav.lv
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
+ lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
+ niklas.soderlund@ragnatech.se, paul@pbarker.dev,
+ florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
+ shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 07:30:46 +0000
+Message-ID: <179611024612.3146.9721290308822470504@kernel.org>
+In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-2-7b9c3c9ac9f7@iav.lv>
+References: <20261130-b4-phylib-mac-pm-irq-v3-v9-2-7b9c3c9ac9f7@iav.lv>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-av1-ref-scale-v1-1-f0a1002cd279@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwND3cQyQ92i1DTd4uTEnFRd4xQjE4M0A8Mks5QkJaCeAqBUZgXYvOh
- YCL+4NCkrNbkEZIhSbS0A1dTkiHEAAAA=
-X-Change-ID: 20261201-av1-ref-scale-3d240f01b6db
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, Hans Verkuil <hverkuil@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110090; l=4067;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=gYH37YK4hmZ7dxPt0CGlqkYLijUdBBmEV9HQxU5vQdQ=;
- b=X8k8I7K221gjLFwyxZlO3KSXCVihLeA3aVs2xyaSShHc5FvNEyJ0l/K4uzjI/PYIvdH2LdYM6
- Si2s4CdcAMgBz3Rmt39vIoppigeJuxv6bt+z4WTQxpLpRB4ROQEbXM3
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,107 +74,235 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The horizontal scale field is bits 16-31 and the vertical one bits 0-15.
-The driver wrote the width ratio into the vertical field and the height
-ratio into the horizontal one, so references whose width and height
-ratios differ were scaled with the wrong factors.
+Critical: 0 · High: 0 · Medium: 1 (2) · Low: 0
 
-Fixes: 727a400686a2 ("media: verisilicon: Add Rockchip AV1 decoder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Tested on RK3588 with five libaom streams whose references scale
-differently in x and y: bit-exact with libdav1d, wrong before.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-message. I reviewed every change.
----
- .../verisilicon/rockchip_vpu981_hw_av1_dec.c       | 28 +++++++++++-----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+- [Medium] Stale irq_rerun on a shared PHY interrupt line.
 
-diff --git a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-index f143df99cdb5..3dcbd8095938 100644
---- a/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-+++ b/drivers/media/platform/verisilicon/rockchip_vpu981_hw_av1_dec.c
-@@ -86,44 +86,44 @@ rockchip_vpu981_av1_dec_set_ref(struct hantro_ctx *ctx, int ref, int idx,
- 	case 0:
- 		hantro_reg_write(vpu, &av1_ref0_height, height);
- 		hantro_reg_write(vpu, &av1_ref0_width, width);
--		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref0_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref0_ver_scale, scale_height);
- 		break;
- 	case 1:
- 		hantro_reg_write(vpu, &av1_ref1_height, height);
- 		hantro_reg_write(vpu, &av1_ref1_width, width);
--		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref1_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref1_ver_scale, scale_height);
- 		break;
- 	case 2:
- 		hantro_reg_write(vpu, &av1_ref2_height, height);
- 		hantro_reg_write(vpu, &av1_ref2_width, width);
--		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref2_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref2_ver_scale, scale_height);
- 		break;
- 	case 3:
- 		hantro_reg_write(vpu, &av1_ref3_height, height);
- 		hantro_reg_write(vpu, &av1_ref3_width, width);
--		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref3_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref3_ver_scale, scale_height);
- 		break;
- 	case 4:
- 		hantro_reg_write(vpu, &av1_ref4_height, height);
- 		hantro_reg_write(vpu, &av1_ref4_width, width);
--		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref4_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref4_ver_scale, scale_height);
- 		break;
- 	case 5:
- 		hantro_reg_write(vpu, &av1_ref5_height, height);
- 		hantro_reg_write(vpu, &av1_ref5_width, width);
--		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref5_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref5_ver_scale, scale_height);
- 		break;
- 	case 6:
- 		hantro_reg_write(vpu, &av1_ref6_height, height);
- 		hantro_reg_write(vpu, &av1_ref6_width, width);
--		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_width);
--		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_height);
-+		hantro_reg_write(vpu, &av1_ref6_hor_scale, scale_width);
-+		hantro_reg_write(vpu, &av1_ref6_ver_scale, scale_height);
- 		break;
- 	default:
- 		pr_warn("AV1 invalid reference frame index\n");
+Pre-existing issues:
+- [Medium] Concern: in mdio_bus_phy_suspend(), irq_suspended is set and
+  phy_suspend()'s error is returned without undoing the postponing.
+- [Medium] Concern: mdio_bus_phy_resume_irq() replays the postponed
+  interrupt with irq_wake_thread().
 
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261201-av1-ref-scale-3d240f01b6db
+--
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+net: phy: fix three paths that unbalance a postponed PHY interrupt line
 
+With this patch, only the postponed phy_interrupt() run that sets irq_rerun
+disables the line, and the patch records which line that run disabled.
+phy_free_interrupt() and phy_request_interrupt() now clear irq_rerun when
+the line has no users. The patch also adds irq_pm_lock and moves the
+postpone and rerun logic into mdio_bus_phy_suspend_irq() and
+mdio_bus_phy_resume_irq().
 
+> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+> index 9af303d60bd6b..b917238678928 100644
+> --- a/drivers/net/phy/phy.c
+> +++ b/drivers/net/phy/phy.c
+
+[ ... ]
+
+> @@ -1430,8 +1430,12 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+>  				pm_wakeup_dev_event(parent, 0, true);
+>  		}
+>  
+> -		phydev->irq_rerun = true;
+> -		disable_irq_nosync(irq);
+> +		/* Disable the line only once: an edge can rerun the thread. */
+> +		if (!phydev->irq_rerun) {
+> +			phydev->irq_rerun_line = irq;
+> +			phydev->irq_rerun = true;
+> +			disable_irq_nosync(irq);
+> +		}
+>  		return IRQ_HANDLED;
+>  	}
+>  
+> @@ -1480,6 +1484,12 @@ void phy_request_interrupt(struct phy_device *phydev)
+>  {
+>  	int err;
+>  
+> +	/* A line without users restarts at depth 0, so our disable is gone */
+> +	mutex_lock(&phydev->irq_pm_lock);
+> +	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
+> +		phydev->irq_rerun = false;
+> +	mutex_unlock(&phydev->irq_pm_lock);
+> +
+>  	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
+>  				   IRQF_ONESHOT | IRQF_SHARED,
+>  				   phydev_name(phydev), phydev);
+> @@ -1507,7 +1517,15 @@ EXPORT_SYMBOL(phy_request_interrupt);
+>  void phy_free_interrupt(struct phy_device *phydev)
+>  {
+>  	phy_disable_interrupts(phydev);
+> +
+> +	mutex_lock(&phydev->irq_pm_lock);
+>  	free_irq(phydev->irq, phydev);
+> +	/* free_irq() shuts down a line left without users and the next request
+> +	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
+> +	 */
+> +	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
+> +		phydev->irq_rerun = false;
+> +	mutex_unlock(&phydev->irq_pm_lock);
+>  }
+>  EXPORT_SYMBOL(phy_free_interrupt);
+
+[Severity: Medium]
+Can irq_rerun go stale on a shared line?
+
+irq_rerun is a per-PHY bool, but the disable it stands for is counted in
+the depth of the shared irq_desc. Both irq_has_action() checks run under
+the per-PHY irq_pm_lock, and that lock does not serialize against the
+other users of the line.
+
+For example, take PHY A and user B sharing line L. A postpones an
+interrupt, so L is at depth 1:
+
+  A: phy_free_interrupt()
+       free_irq()                   /* B still holds L */
+       irq_has_action() == true     /* irq_rerun kept */
+  B: free_irq()                     /* irq_shutdown() */
+  B: request_irq()                  /* irq_startup(): desc->depth = 0 */
+  A: phy_request_interrupt()
+       irq_has_action() == true     /* irq_rerun kept */
+       request_threaded_irq()
+
+Two windows lead to the same state. One is between free_irq() and the
+irq_has_action() check in phy_free_interrupt(). The other is between the
+irq_has_action() check and request_threaded_irq() in
+phy_request_interrupt().
+
+>From then on, while A is still postponed, the new guard in phy_interrupt()
+skips the disable:
+
+	if (!phydev->irq_rerun) {
+		...
+		disable_irq_nosync(irq);
+	}
+
+Take a level-triggered PHY interrupt whose status cannot be read. The
+handler returns IRQ_HANDLED, the ONESHOT completion unmasks the line, and
+the interrupt fires again right away.
+
+Would the IRQ thread then spin until mdio_bus_phy_resume_irq() runs? Before
+this patch, every postponed run masked the line.
+
+After that, mdio_bus_phy_resume_irq() calls
+enable_irq(phydev->irq_rerun_line) unconditionally. Would that hit the
+"Unbalanced enable for IRQ %d" WARN in __enable_irq(), or cancel a
+disable_irq() that another driver on the line still holds?
+
+The commit message lists these cases:
+
+  "Three cases on a shared line stay unbalanced ... until then a postponed
+  interrupt does not disable the line again, so a level-triggered one keeps
+  firing."
+
+However, the repeated firing of a level-triggered line comes from the new
+guard in phy_interrupt(). The later patches in the series do not change
+this code; they only add irq_requested and irq_wake_enabled handling.
+
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 1791d578f4dde..f2e2370b4be7c 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+
+[ ... ]
+
+> +/* Rerun interrupts which were postponed by phy_interrupt()
+> + * because they occurred during the system sleep transition.
+> + */
+> +static __maybe_unused void mdio_bus_phy_resume_irq(struct phy_device *phydev)
+> +{
+> +	WRITE_ONCE(phydev->irq_suspended, false);
+> +
+> +	mutex_lock(&phydev->irq_pm_lock);
+> +	if (phy_interrupt_is_valid(phydev))
+> +		synchronize_irq(phydev->irq);
+> +	/* The PHY may have fallen back to polling since it disabled the line */
+> +	if (phydev->irq_rerun) {
+> +		phydev->irq_rerun = false;
+> +		enable_irq(phydev->irq_rerun_line);
+> +		if (phydev->irq == phydev->irq_rerun_line)
+> +			irq_wake_thread(phydev->irq, phydev);
+
+[Severity: Medium]
+This is a pre-existing issue, but does irq_wake_thread() do anything on a
+nested-threaded line, such as a PHY interrupt behind an I2C or SPI GPIO
+expander? On such a line action->thread is NULL, so the postponed PHY event
+would be lost. The old mdio_bus_phy_resume() used irq_wake_thread() the
+same way.
+
+This seems to be addressed later in the series by "net: phy: run a
+postponed PHY interrupt handler directly on resume". That patch calls
+phydev->drv->handle_interrupt() under phydev->lock instead.
+
+> +	}
+> +	mutex_unlock(&phydev->irq_pm_lock);
+> +}
+
+[ ... ]
+
+> @@ -393,19 +419,7 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+>  	if (ret < 0)
+>  		return ret;
+>  no_resume:
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the early returns after a
+phy_init_hw() or phy_resume() failure skip mdio_bus_phy_resume_irq(). Would
+irq_suspended then stay set, along with the postponed line, including the
+other users of a shared line, staying disabled?
+
+mdio_bus_phy_suspend() has a similar path at this commit. It sets
+irq_suspended through mdio_bus_phy_suspend_irq() and then returns the
+result of phy_suspend() without undoing the postponing:
+
+	phydev->suspended_by_mdio_bus = 1;
+
+	return phy_suspend(phydev);
+
+The suspend half is addressed later in the series by "net: phy: stop
+postponing PHY interrupts when phy_suspend() fails". That patch calls
+mdio_bus_phy_resume_irq() and phy_start_machine() on failure.
+
+The same later commit keeps the resume error returns on purpose: "Undoing
+the postponing there would run the handler, from the next interrupt on,
+on a PHY that did not resume".
+
+> -	if (phy_interrupt_is_valid(phydev)) {
+> -		phydev->irq_suspended = false;
+> -		synchronize_irq(phydev->irq);
+> -
+> -		/* Rerun interrupts which were postponed by phy_interrupt()
+> -		 * because they occurred during the system sleep transition.
+> -		 */
+> -		if (phydev->irq_rerun) {
+> -			phydev->irq_rerun = false;
+> -			enable_irq(phydev->irq);
+> -			irq_wake_thread(phydev->irq, phydev);
+> -		}
+> -	}
+> +	mdio_bus_phy_resume_irq(phydev);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7%40iav.lv
 
