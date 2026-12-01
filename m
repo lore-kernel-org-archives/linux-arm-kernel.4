@@ -2,95 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53E5C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50598606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xeOlWL+X;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bu38noWp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P3kviEBJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaTJTlFo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=; b=xeOlWL+XYWRUWEjb5Q3gk2+d+w
-	MWzblKdclzPZ0dmlUPefYQw8MaYxWwMK4A/vCwOePmgF1zdHTGyDVhPl7gpea0bO4ILT9NFKkvSY/
-	LLPrgJ6+X0qmYJ1w51KzLbyR8hHz6ITIiNZIV4nTv5iFBbfItZGh97zYLi17bsD1AjbfmNfYwRJfb
-	GhTI+GtUuDbfNbYtoNU9XuiNaCuP1CiM4pVDKDzISWVZSJBkWfq4WW2vka/Xk1GpEZUoRnW3wa4vl
-	iSzqRnovHJFyFuszgHOzd3EQhpUtOE0S9lY/Y+IxgJTIUTB54wBOCUNy31T9C2xk7M3d7eCk51pad
-	5wgemUxA==;
+	bh=jUDoOccod5ajTedt0BJNrig1J+dKGvW3QnF7gaKL7sA=; b=P3kviEBJgMG/a/Dk0v+gnAAKKD
+	CvArADfGO4NxIQo4tuN/thbWHVWKbzdGVPWZYVD3NSLdiOFswLjdiO1JLikBaONtWzOVzoB2Lu6Gk
+	deun6gdWrg79T425TVsZFsw4R6oA4YC6WAB3DTcXYK2rM6hHvgGTQQXKK1jBC01iQnXVKb08d95VF
+	2hhe626h2hg7qGDHoi63veSOQq6LgwUk8hI1xS5WW5nQtCucNQawbQCQFNEy5h1ZwxJeH8KRNIark
+	tCNA4wHA4Wie/p0tonXHPJaZunAq5Q3OkjabhIGRNhtTCRPpW/tfEVwAAa0F3aNJy8rhGKjNk/K71
+	Ezs8uWNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL3T-00000007NKb-1cTM;
-	Tue, 01 Dec 2026 10:25:47 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xYL5o-00000007O02-0LaL;
+	Tue, 01 Dec 2026 10:28:12 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL3J-00000007N9l-0PV8
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 10:25:45 +0000
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4CF1220284E;
-	Tue, 01 Dec 2026 11:25:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120735;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=bu38noWp7zLH0kswKMDsR93VtOs/YMuMRpU3qBfx9olIR0nNQoXRV5V6ylojHt4zOsZgTI
-	Z/sMiHrEkycIt2HbiiyCYVUHoWuFnm5GRWRnOKct+RUxQHhKmqv686Si6+HcXNKq5B/U/m
-	7hnIAXtIqhKI3DE7t6XxH/nJSKuuw3B1XJAOW5Aq3jt5MeBCLl/AOJJVmqSdvLGu6AbsMx
-	CpBl+Gv9cZU7xMPocW6qqTAtcW3edT16E1MWq+79FGYykItIkt/m+PJLwXGi+X+hUORrVN
-	0Df3UKY0uzCTp7oZj4XPbPBRKW3erBFFXreIaqUXDQIpUqQo0o3HjtoXWS+tSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796120735;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rv2Tq0SGew2gYh1G1PnFIc657Mxfp0oHuepHm3mJZdI=;
-	b=fezKAwgNY7FFPUPCXd8R6Wyt3yqqzQaPyAQKVsYBhswKI2slTAdZnt2k3RG120sN1K2+bv
-	6Ac4JRPb1XW1q0IW3Iazm5vFLC0Gi1XtVy9Duo6pGa0I8FAGiA9xFhkwQJo69YT/mxt3ex
-	7Y4h9dX/643ZS8TEwPggJxvw/WqB83TUdCRK2+seTXKPi6EEnVWa1Gbar1YUh3xtD93UkZ
-	GVdksXd5GVVcBp0tQ0XBEvwFF5AJvg7eBX6cx0pqtmjg4Vumuw1yT/Ic9CDtTbTh66u0LI
-	coYdJNPSnp5eXnHhfmcGg5nQmPkwZ7Qva5a59Nz7ES5p+sGz7EfXqmbhRIVPrA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796120735; a=rsa-sha256;
-	cv=none;
-	b=CA6jPkasuNf0Zqgd0IlAe52XKAxkbqiSYO3nYkJ/qnXsMlfues89C/oC6RjeTLjpah0Hjk
-	8uXnpa3bK3qqAD8nBIdTeC7CCRmEwh/04yzXBzyr8rR893YaA+AW1IuMiyJPjRnQTP0rVf
-	llvWRoUk6NG43HCQl8xFkEx7Wct2A7dL9fEhY73IYFI/cNm8H6EqODKweYFamJ3iOoTyBA
-	JQAtR6dlwInBnowgqYL05KVZAYnbI3aSKJUUHJUa2N+N+odN1T6oIh2BBl0G7a4oJM/vPT
-	UYnz1QKa7ZKauFH+Ihl/lnnaHGJPnhEBS3+woSDIWx/i0pnH/ojjj4FkbPVWcA==
-Message-ID: <bfa45b377cccdff79c4d739319c756dcf4b41a31.camel@pengutronix.de>
-Subject: Re: [PATCH RESEND v12 2/3] i2c: ma35d1: Add Nuvoton MA35D1 I2C
- driver support
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Zi-Yu Chen <zychennvt@gmail.com>, Andi Shyti <andi.shyti@kernel.org>, 
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
-  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,  Andrew Jeffery
- <andrew@codeconstruct.com.au>
-Date: Tue, 01 Dec 2026 11:25:35 +0100
-In-Reply-To: <20261130032346.1720769-3-zychennvt@gmail.com>
-References: <20261130032346.1720769-1-zychennvt@gmail.com>
-	 <20261130032346.1720769-3-zychennvt@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xYL5j-00000007NzC-0Nyj;
+	Tue, 01 Dec 2026 10:28:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 887FE62436;
+	Tue,  1 Dec 2026 10:28:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796120886;
+	b=pCdUU+vy3f4BEws1zT8lpgIGHLGs0qJ4SG1N8LqytfIuKgvc0SMJeyTYYPz/t5KauiQM
+	 /wg+iwxxDRLUUDFUD8H0ybjitaBs/19nN7KWO3+z9JZZCKCBd975Mx4RZIIaTSI5Tcui6
+	 OHdoW2Ox85S4Y952ZVCVF7glv95nFoqm10UQdLrsC9DxP1PIQj7JkBBu6BIwYcU7bUJ95
+	 7vcrpRVvia5PXOxxT3wWTyz8k2VaXlyWAmX3QiGjcfMOO1eVBrbGy6Qo0fhMM6vbzbOZo
+	 U7g42j7xBGfVRH/nE8HsD/YRGJejoDWx1cxtI42R6QCAOkt9YpkIbLxS6Ka03EFg/Zw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796120886;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jUDoOccod5ajTedt0BJNrig1J+dKGvW3QnF7gaKL7sA=;
+	b=yk57unG2CwtWwQ9++/vYk54SL5pbs3cQPxPdPLqgbuP+U5BZNSUZICF4grkyWiP8Jjte
+	 4dmGATBw+tnF1JPGQT2x9opvRZxnMlZyVU4K6eOhgnnUFBTlt+wz7zPla3PHV53vdJH6q
+	 xw/ADud6sKskAH2lZVu/SPGOdJzhNO2mYR4QEk3QHW7PuBRgiP+MACh8qY6Ob3ezUurZC
+	 O+SuRNFxY7vDCgzI6AdzedHkjfohd2xmrBds0fRhsF1JPlkceRJwXyhJudtv15UVTONdj
+	 q2mr3BttWkndQnEAzlfV4OSBAiSMEDZ2Jq++RxPVFlPqM9PKuA8EOmCTmyHksq4aMbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A61F61F000C1;
+	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120886;
+	bh=jUDoOccod5ajTedt0BJNrig1J+dKGvW3QnF7gaKL7sA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kaTJTlFoHe1LeMqDSw0XJQOpF0J3PWoABEBKTxlNkmk3chq+aBY6ITfVQezr+Tkkd
+	 Yos6ftNnERdY7Bbpl37fqyFwlwEzxsdC+eRfcMCHXgYPmi7LUvdnH3Os8hYrFKz3xu
+	 dfHO4Fck6hAp4GyFWx2/qLupw6kSnCpxLbmgupGP2l0mn7QX6CqBHPOZtekAInUruV
+	 UWyIzD6TTKLu5ndg2Ziy/5xCfcNLFIlcLe5aSR8uzNQWPT5sKTfDuIu3uGr/op4v0A
+	 bQBp+5e44hdwkZFqtBiCHOMVaII5KU5GqBZYWjUsUliEpfxMPxlgy4StHQ7Ola+Uun
+	 DO3DTg67fDd1A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 333174ED12;
+	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 10:28:05 +0000
+Subject: [PATCH v2 1/2] drm/rockchip: vop2: Clean up after a failed
+ vop2_create_crtcs()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_022541_867479_C1227ECB 
-X-CRM114-Status: GOOD (  14.42  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-vop2-axi-primary-v2-1-e111a8c05883@gmail.com>
+References: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
+In-Reply-To: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+ Damon Ding <damon.ding@rock-chips.com>, 
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=2804;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=mwwzs75YdJIIe/ve/2jMbztqpWsX3k9QKpNuKtbblSc=;
+ b=SRfay5thgNeiuSjvlgB54eCNkopeFdo5RS90ZPHc1Ki1rIA37slicwXhRTL84+VPbCyRBugt1
+ LoRhFLNg4S5DZbfQ51NiFlVmprWvHvvrs9nGDtdVabo2+kc+VRUXkcL
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,52 +116,98 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mo, 2026-11-30 at 11:23 +0800, Zi-Yu Chen wrote:
-> Add I2C support for Nuvoton MA35D1 SoC.
-> The controller supports standard, fast and fast-plus modes,
-> and provides controller/target functionality.
->=20
-> Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
-> ---
->  drivers/i2c/busses/Kconfig      |  13 +
->  drivers/i2c/busses/Makefile     |   1 +
->  drivers/i2c/busses/i2c-ma35d1.c | 800 ++++++++++++++++++++++++++++++++
->  3 files changed, 814 insertions(+)
->  create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
->=20
-[...]
-> diff --git a/drivers/i2c/busses/i2c-ma35d1.c b/drivers/i2c/busses/i2c-ma3=
-5d1.c
-> new file mode 100644
-> index 000000000000..29bed9eb28f6
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-ma35d1.c
-> @@ -0,0 +1,800 @@
-[...]
-> +static int ma35d1_i2c_probe(struct platform_device *pdev)
-> +{
-[...]
-> +	i2c->rst =3D devm_reset_control_get_exclusive(&pdev->dev, NULL);
-> +	if (IS_ERR(i2c->rst))
-> +		return dev_err_probe(dev, PTR_ERR(i2c->rst),
-> +				     "failed to get reset control\n");
-> +
-> +	ret =3D reset_control_deassert(i2c->rst);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to deassert reset line\n");
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-No reset_control_assert() probe errors after this, or in remove().
-Is this on purpose?
+vop2_create_crtcs() returns errors without dropping the port nodes or
+the planes and CRTCs it registered. component_bind() then frees struct
+vop2 and rockchip_drm_bind() unwinds through drm_mode_config_cleanup()
+on the freed planes and CRTCs. The RK3576 interrupt setup after it does
+the same.
 
-regards
-Philipp
+Call vop2_destroy_crtcs() on these errors and drop every port node
+there, not only those of initialised CRTCs.
+
+Fixes: 604be85547ce ("drm/rockchip: Add VOP2 driver")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-226823@kernel.org/
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52b..bbe86aecf9039 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -2757,18 +2757,20 @@ static void vop2_destroy_crtcs(struct vop2 *vop2)
+ 	struct list_head *plane_list = &drm->mode_config.plane_list;
+ 	struct drm_crtc *crtc, *tmpc;
+ 	struct drm_plane *plane, *tmpp;
++	int i;
+ 
+ 	list_for_each_entry_safe(plane, tmpp, plane_list, head)
+ 		drm_plane_cleanup(plane);
+ 
++	for (i = 0; i < vop2->data->nr_vps; i++)
++		of_node_put(vop2->vps[i].crtc.port);
++
+ 	/*
+ 	 * Destroy CRTC after vop2_plane_destroy() since vop2_disable_plane()
+ 	 * references the CRTC.
+ 	 */
+-	list_for_each_entry_safe(crtc, tmpc, crtc_list, head) {
+-		of_node_put(crtc->port);
++	list_for_each_entry_safe(crtc, tmpc, crtc_list, head)
+ 		drm_crtc_cleanup(crtc);
+-	}
+ }
+ 
+ static int vop2_find_rgb_encoder(struct vop2 *vop2)
+@@ -3000,7 +3002,7 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
+ 
+ 	ret = vop2_create_crtcs(vop2);
+ 	if (ret)
+-		return ret;
++		goto err_crtcs;
+ 
+ 	if (vop2->version >= VOP_VERSION_RK3576) {
+ 		struct drm_crtc *crtc;
+@@ -3010,13 +3012,17 @@ static int vop2_bind(struct device *dev, struct device *master, void *data)
+ 			int vp_irq;
+ 			const char *irq_name = devm_kasprintf(dev, GFP_KERNEL, "vp%d", vp->id);
+ 
+-			if (!irq_name)
+-				return -ENOMEM;
++			if (!irq_name) {
++				ret = -ENOMEM;
++				goto err_crtcs;
++			}
+ 
+ 			vp_irq = platform_get_irq_byname(pdev, irq_name);
+-			if (vp_irq < 0)
+-				return dev_err_probe(drm->dev, vp_irq,
+-						     "cannot find irq for vop2 vp%d\n", vp->id);
++			if (vp_irq < 0) {
++				ret = dev_err_probe(drm->dev, vp_irq,
++						    "cannot find irq for vop2 vp%d\n", vp->id);
++				goto err_crtcs;
++			}
+ 
+ 			ret = devm_request_irq(dev, vp_irq, rk3576_vp_isr, IRQF_SHARED, irq_name,
+ 					       vp);
+
+-- 
+2.55.0
+
+
 
