@@ -2,108 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0FA606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 02:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA4F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 02:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MQyM63s8;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5b15ryk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PYjbHHpJ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jOB6Uw82
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=FkAsap3ZSf8A6VaYrWEH7Jlfft1qp3L6LuatG8QF6jE=; b=MQyM63s8Ml/EUwy4go/b8oOhSB
-	NJrWWqImarsg7avW7HoKPRfhXlD0d2wjkWZxN59h1ZaJpYHv2d/77fgvsU2jCBcKGyugLo+sK7Sa+
-	DXZbX8Ki7tgAUNI7WzQTGtzxwTMnBCk1fEVuHwxa9UBliURRdgPlvG7gz7TQvieNSTQKh+eq65Thy
-	mu2FvmLIewJzU+nKHJ7bSRWr7gA1pHXXnMfpMXQWFztyv/lXvrr9VsH3PH9KCuujUgRkhud1NVNZ7
-	FThrLeo/L8JwY6mib5onCGTzdwiLMDrPpJ5CmKFSMeuQde3TyHKzuYaYhS+eFHVjEL1XVFKHA7l/B
-	FLcJiJ1Q==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=T4muj96OKxoDyynstZlFtabHzduGJkU9819DzpNMkSA=; b=PYjbHHpJ3Sh9Kk
+	LaUf5mkh4emU6e2/PTqOAV2Kw8EOHS2fGOqbaKfSL+BxICx+SxgeSX2/BANz1XmfIG57koufjwu58
+	HnEZ9HOIpVugkBRkt9DngkXvHptmuNiksbGj3YHdfyM2IyCuzFN31qZxDS2S29GXTHONr33NRdvSW
+	lbjO7V6xYwqJnNvg3NLBYBPgiGI4lUHgyAfKa/LKww52h+Xdlq02LS0JLlkTNTk25E57XWIqB+nNl
+	Xz16LeA8WBqrjblbX5bya42mJRDd5lVIKWnPAkT42eryLOmaSsl6vs/kXhzsUB0fnJpPMGp+BJi7j
+	ahDVHlAchlWu89PHgzAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDdo-00000006Ks6-4Azd;
-	Tue, 01 Dec 2026 02:30:49 +0000
-Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
+	id 1xYD3E-00000006DJs-1Hqg;
+	Tue, 01 Dec 2026 01:53:00 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDdi-00000006Kqz-17jL
+	id 1xYD38-00000006DF0-1xsk
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 02:30:47 +0000
-Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-38699cf08dfso15429987eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 18:30:41 -0800 (PST)
+	Tue, 01 Dec 2026 01:52:55 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso86127395e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:52:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796092241; x=1796697041; darn=lists.infradead.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FkAsap3ZSf8A6VaYrWEH7Jlfft1qp3L6LuatG8QF6jE=;
-        b=s5b15ryk67/xg8AEbeerKAtmDq6votjxXhh00e8svok11Ia9rRwwymuGos9sZv3Quo
-         wwnJ9DJXIgzDcgTwSFWo/T5HzytFv2vxE0/ppMui0Fx6KvHcO8liX9N7TjtbgACRWCJv
-         njJd/YSFw9tBHolPfI1wsTl5COeTg0HjdJcPDb3s6Oz3LWXA5DwgCv0w1gxr6B6RfGWd
-         jOcU24GCeu1xxlpdIcfQ6pzGDk1LMtr4kycT/JsOuy9Hz+xB5Cu2SXRiRHlyehtNYmYQ
-         wd64DRM3Yq1gntdNj3XEE5nNlp59UghifUHSO3DiPbNJ8qqnpzXvR7X2T/qwYEAiEOJF
-         Ge3g==
+        d=gmail.com; s=20260707; t=1796089971; x=1796694771; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T4muj96OKxoDyynstZlFtabHzduGJkU9819DzpNMkSA=;
+        b=jOB6Uw82QZilMgBYfM3QRrL+P5qxWJ6ucWCbxxkT+WZ+AKqmqPH3vNZsvxjimK8dnJ
+         FhNw/fquSfnX8l5hrn3I3KKBuCZdqvRzrTJ/5D9DloSmQ8Baa5vNh3BkWDb/6OkQDiRf
+         HGhOTPFFmYOHWVIpix0htS+5GOow6fcNivvxRFUx4dWOl1ccYVG1NzVA0tr3P4RjaZL/
+         pF7SQcFeiBwvxqWiuSwBAilE2ipX8t5/Npc0wrGl4WbMWDBsG1wswNaA6RGXkrf3p3KF
+         26blOxQx0vtIVMD/j0rt4wiqnhddRLYTC/4C++XhPkQvxANpxiJPYFdo2XsF1YnZdaYs
+         Vhsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092241; x=1796697041;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FkAsap3ZSf8A6VaYrWEH7Jlfft1qp3L6LuatG8QF6jE=;
-        b=WDEpLrxwSE4dWqBpr5m0cC2aNilw+ubR/zs69mqVyXvcQ1/tRqtGG9GeSqG/90ugaB
-         VZ8wAVxHSRLrGXdTu3xnaTbWSC6wz91RyTecqkqII8qj1joUGwZzYN2m1PRLJkAn3tiQ
-         jFfzlcVbIvAGNlI4KdQuYyVjimmy84+OZM2gJ5YUaWBGXukAybUiYDS2hyyFIO2I3Jna
-         ksvcuSXExncXf5vaSXW92fDj6dP31hXNx18yuqytZDW5ovpLAorUh5X+XJbnecmJlXgt
-         JCqgztQxo0zdVefllQQGBIUvVJdX1WWMs34NvfW3NI/nE3RwcpNOFeM5jLA5YZtTbrGp
-         yAeg==
-X-Forwarded-Encrypted: i=1; AL+hErEnOn2PF64UAzNerHGy6L86RWiUBZhwoIKpKteCAKCcGF9C5AyRibaIMX5+fkXFfZ5CSBwqEpy3HP0JWyR9QNXa@lists.infradead.org
-X-Gm-Message-State: APuU4Z+UWXxu0+0Ijy2UIXLOFM6FYns7DhD/AvE6kaUjAcrBgULNDpOC
-	RQvD9hAYGL7y2ThGCDgshfvtb4pHoee3Bhs05tYwKgJZOb3Vgy0HIclk
-X-Gm-Gg: AZFdTZfd8RDA42d72tx9v4TTCesiS43XiQRYdcq5pJF0l1LM4RmRyUMCVFjRHP7Hh88
-	y91RbLrIQoCKO6u4P6A8mowmq/yVv8WUCBUBmMUda2JFi+PQlKk/GTtALCFuIeUKF5Wt6K4l4uo
-	U7BDUmrrEgBKcVmJUwHK95cJVcyIECq2nmlofotZtbXepd8xXeGKkDTCJE4v02/hn3EBSsHHrGe
-	7sZGYnrp8o5lKSCIlOkzUCEBKCCQZppqsqOSe0C09JIYnvo1QTHntkMxwzmPNvhhR9l8ZUj+4nI
-	3bl6l41w7bX6/LoRVXZ+NSHk0WZI6x/JR0iIgJO9wCRIBmnGqKZUGNtCqO1q3sfIzkY9ddzTeMQ
-	FwjxAwAv2o+3c0Jrrt/PfRrpk0Z9eTAGbRtrjKk4Bb34DpS1yCzbyaS0b6d07coM5fNhBL2Pk6b
-	1+yeVewnDolDZI0LUwVRHbFm1nUYycBaErfH5zlmXfyyvI7fGWo86D75kAjios5GCaiutpbg6Nj
-	O2h5rj1eeueqldFrOM7Mv5WZXZyvbtYpPh9MjU8iK2/ZUyVNpsbpx4nqYXS4RlTwvOyhQ/69Fpi
-	KqugffKnLtnaskWKWoI9XAGwwR0CgMGEKpH70/pdfPUhbRhu244OBMaEGPuXlCOqzv75
-X-Received: by 2002:a05:7300:8807:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3856ff5bb62mr35992877eec.28.1796092241004;
-        Mon, 30 Nov 2026 18:30:41 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm96714881eec.7.2026.11.30.18.30.40
+        d=1e100.net; s=20260707; t=1796089971; x=1796694771;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T4muj96OKxoDyynstZlFtabHzduGJkU9819DzpNMkSA=;
+        b=yd99aqDhf02VHDNVOlOis2dZPH+ky0yjyOdCjXTHnVUrXtSvxt72Sid/gDR+eghzH8
+         8JnoRPfbhv5rJMBx2HLKMD1lfqZcTHI44ldqhf0TsSAUk2pP7Pz2swWOA1kfbumccQqS
+         vmjZZeJd0MnNvGOeYWQtcZU2JtdK70K88wVFj0mWO5hoLBfB+wGJTP6bpVsX1XyPMeIW
+         uU7s4DYT9ufZ6123oVF6+vvoLYjAYWqP7mbpdNkQAZcLxnCu20/xjhVgtxdsBMnWjN+9
+         4qfy8RzJh8MB6W/WJoU8ejlfLL/p+mYiTiwDVluN5QHsdXZCDEMHxnj2AdVA48pG4ySJ
+         jSFg==
+X-Gm-Message-State: APuU4Z8u5oYqOZdJx4j3YJ8yO3hbcSi+L3V0FEHsk4A1DeuuFICLGlSi
+	XsdzGcwpXNPZYFOOHK9oFboV2HSeDd6I0AcA39/GUgy8YDGL/ocz8x4CvuF9kr7fWU5hm2St
+X-Gm-Gg: AZFdTZddbWUxwJ02PIhgcQt8Jos1Rv8/iBfpwK1J1y/Ybx6nvNoNtL/trsr+M/JP/su
+	ZNSxkSa4hKsdAzpSVaZvh5wIhjiplPiHqbvRJxd9QWUaMGz6xkshRfYeQguR+UaH6vJPuUnOwUL
+	wvaMJ+A0vVcjhFjl6OW5UHGgyV76GKr4CqtdaVlnZ2op0SLERk5YUoAOm7x1hckECWrfDMD+BzK
+	9PYt+57hRp0ST/Jj55DDEPG8at8/zxbcE+TDj/0SEasXTDKTSCJjvVkw5ozkLEq1yWGh9jfAECn
+	KDIiQWNCitFdXNcW2jKUvzJDdH7VzVGmPWrqDIb2PSh7oYdayTBGBGAUIS3jB+7+f9epxI5MIi3
+	+zGxa+scO2KL+flO6TY5/COxRV3Yros/UuWTsnhj+0c2LuzRc41x13DK75UtviQ1YnYVWYIGFEH
+	EO7NM6nrhAdlqfFSzUBKV5FdvoWuDlNigUYytL2+8pevIm2OtR5t/abjmk4gmWhASEXr6zArMZk
+	0KD7+//YZc3jTOOtqH19ayfolfcM7N4tog7xfsjnfIBhozGB+Z9juE1oPri8FS4mnQY2TYm4tgo
+	PQSVU21EItRoW+49A++QX1BAhjjRcQvkrliRIw==
+X-Received: by 2002:a05:600c:3113:b0:4a2:267:25b3 with SMTP id 5b1f17b1804b1-4bb8882a4b9mr748148515e9.35.1796089971194;
+        Mon, 30 Nov 2026 17:52:51 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.52.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:30:40 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:30:39 -0800
-Message-ID: <325f9e8691d99808ca84e9b1d30a6718@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Russell King <linux@armlinux.org.uk>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Mark Brown <broonie@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	patches@opensource.cirrus.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] ARM: s3c: crag6410-module: software node conversion and cleanups
-In-Reply-To: <20261027-crag6410-module-swnode-v1-0-2f885799b6ad@gmail.com>
-References: <20261027-crag6410-module-swnode-v1-0-2f885799b6ad@gmail.com>
+        Mon, 30 Nov 2026 17:52:50 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Zi Yan <ziy@nvidia.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org
+Subject: [RFC PATCH v2 04/43] mm: page_frag: Add _MIN/_MAX variants of PAGE_FRAG_CACHE_MAX_SIZE
+Date: Tue,  1 Dec 2026 01:51:36 +0000
+Message-ID: <20261201015240.1017259-5-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_183043_553471_084980B6 
-X-CRM114-Status: GOOD (  13.55  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261130_175254_554051_D8BEC82C 
+X-CRM114-Status: GOOD (  16.05  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,34 +109,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Eric Curtin <eric.curtin@docker.com>
 
-On Tue, Oct 27, 2026 at 02:29:54PM -0700, Dmitry Torokhov wrote:
-> Convert extension module definitions for the Samsung S3C6410 Cragganmore
-> board to use software nodes and property entries instead of GPIO lookup
-> tables. This also fixes GPIO chip label errors, corrects the WM5102 LDO
-> enable GPIO lookup name, and drops the custom WM8958 device name that
-> broke regulator supply matching.
->
-> Additionally, remove the unused CODEC_GPIO_BASE definition and switch
-> codec platform data to dynamic GPIO base allocation, drop the empty
-> wm0010 platform data, and configure the S3C_EINT(4) falling edge trigger
-> type for wm0010 in board setup code in preparation for dropping
-> platform data in the codec driver.
+PAGE_FRAG_CACHE_MAX_SIZE is derived from PAGE_MASK and, with boot-time
+page size selection, is not a compile-time constant. It is needed both
+where a constant is required (struct layout, preprocessor conditionals,
+BUILD_BUG_ON()) and to compute the allocation order at run time.
 
-Gentle ping on this series. It still applies cleanly to next-20261130
-and has no dependencies on other series; please let me know if it needs
-a resend or any changes.
+Make PAGE_FRAG_CACHE_MAX_SIZE, and hence PAGE_FRAG_CACHE_MAX_ORDER,
+follow the runtime PAGE_MASK, and add PAGE_FRAG_CACHE_MAX_SIZE_MIN and
+PAGE_FRAG_CACHE_MAX_SIZE_MAX, computed from PAGE_MASK_MIN and
+PAGE_MASK_MAX. Use the _MAX variant for the struct page_frag_cache
+layout and the _MIN variant for PAGE_FRAG_CACHE_ORDER_MASK and the
+encoded_page_create() order check.
 
-Thanks.
+No functional change for compile-time page sizes.
 
--- 
-Dmitry
+Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+Acked-by: Vlastimil Babka <vbabka@suse.cz>
+Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+(cherry picked from commit ef68b4f691a7bb68097fb285c111ac88caeb107c)
+---
+ include/linux/mm_types_task.h   | 6 ++++--
+ include/linux/page_frag_cache.h | 2 +-
+ mm/page_frag_cache.c            | 2 +-
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/include/linux/mm_types_task.h b/include/linux/mm_types_task.h
+index 704c3c31d11d..2f760f472e19 100644
+--- a/include/linux/mm_types_task.h
++++ b/include/linux/mm_types_task.h
+@@ -44,7 +44,9 @@ struct page_frag {
+ #endif
+ };
+ 
+-#define PAGE_FRAG_CACHE_MAX_SIZE	__ALIGN_MASK(32768, ~PAGE_MASK_MIN)
++#define PAGE_FRAG_CACHE_MAX_SIZE	__ALIGN_MASK(32768, ~PAGE_MASK)
++#define PAGE_FRAG_CACHE_MAX_SIZE_MIN	__ALIGN_MASK(32768, ~PAGE_MASK_MIN)
++#define PAGE_FRAG_CACHE_MAX_SIZE_MAX	__ALIGN_MASK(32768, ~PAGE_MASK_MAX)
+ #define PAGE_FRAG_CACHE_MAX_ORDER	get_order(PAGE_FRAG_CACHE_MAX_SIZE)
+ struct page_frag_cache {
+ 	/* encoded_page consists of the virtual address, pfmemalloc bit and
+@@ -55,7 +57,7 @@ struct page_frag_cache {
+ 	/* we maintain a pagecount bias, so that we dont dirty cache line
+ 	 * containing page->_refcount every time we allocate a fragment.
+ 	 */
+-#if (PAGE_SIZE_MAX < PAGE_FRAG_CACHE_MAX_SIZE) && (BITS_PER_LONG <= 32)
++#if (PAGE_SIZE_MAX < PAGE_FRAG_CACHE_MAX_SIZE_MAX) && (BITS_PER_LONG <= 32)
+ 	__u16 offset;
+ 	__u16 pagecnt_bias;
+ #else
+diff --git a/include/linux/page_frag_cache.h b/include/linux/page_frag_cache.h
+index 49a0b0b51446..5ce206c892f7 100644
+--- a/include/linux/page_frag_cache.h
++++ b/include/linux/page_frag_cache.h
+@@ -8,7 +8,7 @@
+ #include <linux/mm_types_task.h>
+ #include <linux/types.h>
+ 
+-#if (PAGE_SIZE_MIN < PAGE_FRAG_CACHE_MAX_SIZE)
++#if (PAGE_SIZE_MIN < PAGE_FRAG_CACHE_MAX_SIZE_MIN)
+ /* Use a full byte here to enable assembler optimization as the shift
+  * operation is usually expecting a byte.
+  */
+diff --git a/mm/page_frag_cache.c b/mm/page_frag_cache.c
+index d4419caa0c06..7f1eca0b9955 100644
+--- a/mm/page_frag_cache.c
++++ b/mm/page_frag_cache.c
+@@ -23,7 +23,7 @@
+ static unsigned long encoded_page_create(struct page *page, unsigned int order,
+ 					 bool pfmemalloc)
+ {
+-	BUILD_BUG_ON(order_base_2(PAGE_FRAG_CACHE_MAX_SIZE >> PAGE_SHIFT_MIN) >
++	BUILD_BUG_ON(order_base_2(PAGE_FRAG_CACHE_MAX_SIZE_MIN >> PAGE_SHIFT_MIN) >
+ 		     PAGE_FRAG_CACHE_ORDER_MASK);
+ 	BUILD_BUG_ON(PAGE_FRAG_CACHE_PFMEMALLOC_BIT >= PAGE_SIZE_MIN);
+ 
 
