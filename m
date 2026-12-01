@@ -2,48 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68DE606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 14:58:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21829606A695
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 14:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QRxdJb40;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+vl5JER
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cIvOvaLs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcvwXiov
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lgDrBgSqT5BFPBpFuD1e4NlzDYjgDJTINC7KNpU7Mpc=; b=QRxdJb40yju6ZTvB7S7/7V3FzY
-	3ViFYMO7o18/JXhoYNEo4nNy8szefg9c+RmOEfiYLvWhV8VEF/0LVqEMhqu4yjps/TaFYcJ513j6v
-	+fOef7IeLvEAnV8+1+/fIuQQHJthYC73wnAV44JPs4Bnd1MrEKvkN795wAq/AdyA0lJY3RNUDHq3E
-	iEwjuh+ysU+rlVB1KqvLu1bcQ0ZzaKd/Lz8iuRo2imcclr/AFhUWuVhArG2oRCKu/zAGxGeL6Yr65
-	qA/vyL2yL9JUaEF7YQ+Tky6JfYx7x8kbSRDhaGQNSQAIz90ozS1/hDkYd8MSw/n6OTw6tAAb+LPCk
-	TmBBJ5Rg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=qbRfGU1/IvdJnELsdtqB7T76LQCYmWPY1i1mKRuHZ/A=; b=cIvOvaLsHeAsu6
+	Rab3flmrD5+fyyZ7ZZMLrqr8AncF4+y7IczrweWYzZfxUrDN7du6oDnvP0dvfplxM4+WmWjx2eFy1
+	xKcU45s5cUdYq16MOU5wpXjwyVpwM+UW4SNBuji387HicYKEY19yRzmsmShJbcumtF9mWc/uMhQb4
+	aAtonf4rUr/phN5SHz1sf3Zb0RTpq2GU/NMLKnK5/+J0tRl++wGTRHEKdz5h/yiNEkNiSjZUNaBDW
+	j/oGRlztHIdPHgV6aUOoMb1QEJqSe6UX7uXMKeOeBEZv+ZeNWB+qhcz7tKS3aFkZu08zIZa6+/Djq
+	Fj/kepwYKeNZCTGS0xiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPJH-00000008SVb-12H5;
-	Tue, 01 Dec 2026 14:58:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYPJM-00000008SXK-1BKq;
+	Tue, 01 Dec 2026 14:58:28 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPJE-00000008SV0-0lXg
+	id 1xYPJJ-00000008SVw-3PzQ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 14:58:21 +0000
+	Tue, 01 Dec 2026 14:58:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9F1124019A;
+	by tor.source.kernel.org (Postfix) with ESMTP id EB306601C3;
+	Tue,  1 Dec 2026 14:58:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024F41F00919;
 	Tue,  1 Dec 2026 14:58:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3731F00897;
-	Tue,  1 Dec 2026 14:58:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137098;
-	bh=lgDrBgSqT5BFPBpFuD1e4NlzDYjgDJTINC7KNpU7Mpc=;
-	h=From:To:Cc:Subject:Date;
-	b=a+vl5JERAi6D9BW4XExG7SOksOLT9dhil5rjsgie0ZjjrPBv/o6QLcTVaHVTToUSy
-	 czzhiVVIqshQgM8uOJFWx41UfC7mhYxzb/CnygHOghF+r2zzUZGx8/5kQKgXFqo4s+
-	 PkB/bgOY4U71/bp2fAnS5MzJ705Pmc089tQMk6touf2FAZ31aHC2jcgvra74trlJTc
-	 mFNvm05thEPyp4HofhkQkDwXTNz88E1TDShU2i8ybMU9jGWDJfogMC4/XaJhC5cRRv
-	 TnfPYgDlpDZAfIVc/EODEkeIGG0TYRaeOcxurnVDjfd1tS5Oo6zdj9TpXur0kH8ifO
-	 ACZfyJFAuAeLQ==
+	s=k20260515; t=1796137104;
+	bh=qbRfGU1/IvdJnELsdtqB7T76LQCYmWPY1i1mKRuHZ/A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZcvwXiovwc/GuOfoloEZPsoqgQnKP/5swmI1k0J+uqNrEFSMdPcQ+Y1Dyo7M43nlL
+	 dVgjZEeZPLlDalsA1Xy5kJI6OeZ39A0C7myWQ4WMfrs57m+lOKteU3cXoF4pyPKTxE
+	 cH9iGoBxfk4i4ID9ChSCJkAwXpgW695m7goOuxB9ayJ/nQV4/Td9K8tqX7c8DsXb6n
+	 16nnIIrW01RmdcQTPgbWzDfXIYn4AFkgku31Ihc6Mg1RgDaOKjOx5wVh5X7x4uySzj
+	 13D4zfQfLK0cnpDQ+idv+xIVYsOUrj1/TH8B8RHkXR0vkwapSVmgxpv/AGVA7lyzbD
+	 9MEXQ8+dRKRKg==
 From: Jisheng Zhang <jszhang@kernel.org>
 To: Andrew Lunn <andrew@lunn.ch>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
@@ -63,10 +62,12 @@ Cc: netdev@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net-next v3 0/2] net: stmmac: add SL2610 ethernet support
-Date: Tue,  1 Dec 2026 22:37:51 +0800
-Message-ID: <20261201143753.13916-1-jszhang@kernel.org>
+Subject: [PATCH net-next v3 1/2] dt-bindings: net: Add Synaptics SL2610 DWMAC
+Date: Tue,  1 Dec 2026 22:37:52 +0800
+Message-ID: <20261201143753.13916-2-jszhang@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261201143753.13916-1-jszhang@kernel.org>
+References: <20261201143753.13916-1-jszhang@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -80,46 +81,170 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series add Synaptics SL2610 ethernet support.
- 
-since v2:
-  - remove sl2610 clk IDs, reset IDs dependency from dt-binding's example
-  - add mdio owner validation per Andrew suggestion
+Describe the Synaptics SL2610 integration of DWMAC 5.20. The PHY
+interface mode and the routing of the shared MDC/MDIO signals are
+controlled through system-controller registers.
 
-since v1:
-  - switch to one MDIO bus solution instead of MDIO demultiplexer
-  - remove patches to add eth nodes to dtsi and enable eth for rdk. They
-    will be sent separately
-  - add constraints for interrupts, clocks, resets and so on
-  - update dt-bindings example
-  - use .set_phy_intf_sel()
-  - use PHY_INTF_SEL_RGMII and PHY_INTF_SEL_RMII
+Add the compatible to the common DWMAC schema and show a PHY connected
+to MAC1's MDIO bus in the example.
 
-A consolidated MAINTAINERS update will follow once the subsystem series
-have merged, avoiding overlapping changes to the Synaptics entry.
-
-
-Jisheng Zhang (2):
-  dt-bindings: net: Add Synaptics SL2610 DWMAC
-  net: stmmac: Add glue layer for Synaptics SL2610 SoC
-
+Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+---
  .../devicetree/bindings/net/snps,dwmac.yaml   |   1 +
- .../bindings/net/syna,sl2610-dwmac.yaml       | 124 ++++++++++++
- drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 ++
- drivers/net/ethernet/stmicro/stmmac/Makefile  |   1 +
- .../net/ethernet/stmicro/stmmac/dwmac-syna.c  | 183 ++++++++++++++++++
- 5 files changed, 320 insertions(+)
+ .../bindings/net/syna,sl2610-dwmac.yaml       | 124 ++++++++++++++++++
+ 2 files changed, 125 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
- create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-syna.c
 
+diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+index 69d88a9b1925..619c389d8838 100644
+--- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
+@@ -120,6 +120,7 @@ properties:
+         - sophgo,sg2044-dwmac
+         - starfive,jh7100-dwmac
+         - starfive,jh7110-dwmac
++        - syna,sl2610-dwmac
+         - tesla,fsd-ethqos
+         - thead,th1520-gmac
+         - ultrarisc,dp1000-gmac
+diff --git a/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+new file mode 100644
+index 000000000000..37f91fdfddb1
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/syna,sl2610-dwmac.yaml
+@@ -0,0 +1,124 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/syna,sl2610-dwmac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Synaptics SL2610 DesignWare Ethernet MAC
++
++maintainers:
++  - Jisheng Zhang <jszhang@kernel.org>
++
++description: |
++  The Ethernet controllers share one external MDC/MDIO interface. Only
++  one controller may contain an enabled MDIO child node, describing all
++  devices on the shared bus. Other controllers reference those devices
++  through phy-handle and omit or disable their MDIO child nodes.
++
++select:
++  properties:
++    compatible:
++      contains:
++        const: syna,sl2610-dwmac
++  required:
++    - compatible
++
++allOf:
++  - $ref: snps,dwmac.yaml#
++
++properties:
++  compatible:
++    items:
++      - const: syna,sl2610-dwmac
++      - const: snps,dwmac-5.20
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  interrupt-names:
++    const: macirq
++
++  clocks:
++    items:
++      - description: MAC clock
++      - description: Peripheral register interface clock
++      - description: PTP reference clock
++
++  clock-names:
++    items:
++      - const: stmmaceth
++      - const: pclk
++      - const: ptp_ref
++
++  resets:
++    maxItems: 1
++
++  reset-names:
++    const: stmmaceth
++
++  power-domains:
++    maxItems: 1
++
++  syna,syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle-array
++    items:
++      - items:
++          - description: Phandle to the SL2610 system controller.
++          - description: Offset of the Ethernet interface control register.
++    description:
++      Phandle and register offset used to configure the Ethernet PHY
++      interface mode.
++
++  phy-mode:
++    enum:
++      - rmii
++      - rgmii
++      - rgmii-id
++      - rgmii-rxid
++      - rgmii-txid
++
++required:
++  - compatible
++  - clocks
++  - clock-names
++  - syna,syscon
++  - phy-mode
++
++dependencies:
++  resets: [reset-names]
++  reset-names: [resets]
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    ethernet@f7a06000 {
++        compatible = "syna,sl2610-dwmac", "snps,dwmac-5.20";
++        reg = <0xf7a06000 0x2000>;
++        interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
++        interrupt-names = "macirq";
++        clocks = <&clk 13>, <&clk 45>, <&clk 15>;
++        clock-names = "stmmaceth", "pclk", "ptp_ref";
++        resets = <&rst 6>;
++        reset-names = "stmmaceth";
++        phy-mode = "rgmii-id";
++        syna,syscon = <&chip 0xa3c>;
++        phy-handle = <&phy1>;
++
++        mdio {
++            compatible = "snps,dwmac-mdio";
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            phy1: ethernet-phy@2 {
++                reg = <2>;
++            };
++        };
++    };
++...
 -- 
 2.55.0
 
