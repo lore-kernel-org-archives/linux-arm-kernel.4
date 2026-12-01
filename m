@@ -2,85 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B733606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DD4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BXl/MD4Z;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XRfk89zG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GzmiwCVn;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CTjyYmmS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=2GOH8dEQeJKH83sYnDX+7Q1+pESVzatPRzHzpWq6+BU=; b=BXl/MD4ZTD9lJv0tdUpXNMbBUI
-	uTWwp2FzPMrhehhurCvnHsZ+/NEIL25TdhOrK6I4Z3ou4B5YJQFFdZ1+CgkXuDYQwCn/KKPE00qVA
-	MNWYXVXht4tEGPXhBsHo7y34M8yZYCG0zbGne17puaOLCwVxRsTWj7AzCeVsAMlMQUW4YmLmDeiyE
-	us59DxtB24VUTp9U+fYcxIXIcrSKzm83xGJjNL4LUxGx016/RO1L7RZAeuvDUXgMsfWFPQOJuH45V
-	ZHVGmYmwfNTZwCgRyJVFssB6KCtSujDPsCbB/8qxUjSXa5aibm01WAyRsKQx1mhfVey3WhyUyap6m
-	xPWGUEcw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=yLV+NEcYVnZRuowuu3itdQsN2WGc8bsLusxhxGuiZ9M=; b=GzmiwCVnLcSplB
+	XfRGidkDUekyNzL5eL7qsDzpzEg52AvY32GfUwqhOR4fbo3D85JKZN4iaXNsbP+VQ/qwQ25PCDWn5
+	Q8g9LLAHXeYIjfU4xCzg3XMq21RDBZHNOK09eYiw4HwvK2DdUHQQ5vBj6gu+CZZ0GWsIXRhsYJI4B
+	emtnlt5UgZ3/bh7CTZi0J9ke04vnnqV1hZ944LdUfxBJJWtmKBSJ8JMva1B79zElPY3Nzja4gpiUi
+	oZzpqB3EbiUPnuXfqcq8tSRj/0W0vyl0iIBqfx3QPWNH4umNAzRWNA1I9qcBql5lqScNhedhtmRMi
+	E67v2oZDRBTNHIufeKBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM1r-00000007aNG-44hb;
-	Tue, 01 Dec 2026 11:28:12 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xYM2n-00000007alb-3XRr;
+	Tue, 01 Dec 2026 11:29:15 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM0y-00000007Zs5-1qT8;
-	Tue, 01 Dec 2026 11:27:26 +0000
-X-UUID: 261c733aed7a11f1a36277631523a8d6-20261201
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=2GOH8dEQeJKH83sYnDX+7Q1+pESVzatPRzHzpWq6+BU=;
-	b=XRfk89zGbKvVEmzoKKlJrBlRvJPK9WEM3VElpznsmxv/wGxvNRQP9s5Ys1ITriP5FiuF5IkFrmuuaPw036Igrj0ARSO42GvvErTk4l+/0t4oTKqNWObASVOn+jGgDmmZoJYNcaMKSiKW4h3vioP7nbgtGzlp+YFi4sACOqOdi64=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:d8d7f6d9-555c-4731-b1ae-ecec0375697a,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:1,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:1
-X-CID-META: VersionHash:b0318ac,CLOUDID:3aed4f1a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
-	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 261c733aed7a11f1a36277631523a8d6-20261201
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
-	(envelope-from <jason-jh.lin@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 327433663; Tue, 01 Dec 2026 04:27:10 -0700
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 19:27:07 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 19:27:07 +0800
-From: Jason-JH Lin <jason-jh.lin@mediatek.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>, Chun-Kuang Hu
-	<chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>
-CC: Matthias Brugger <matthias.bgg@gmail.com>, Jason-JH Lin
-	<jason-jh.lin@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao
- Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Fei
- Shao <fshao@chromium.org>, Chen-yu Tsai <wenst@chromium.org>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH 2/2] mailbox: mtk-cmdq: Wait for GCE to take the chained jump
-Date: Tue, 1 Dec 2026 19:26:11 +0800
-Message-ID: <20261201112707.644513-3-jason-jh.lin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261201112707.644513-1-jason-jh.lin@mediatek.com>
-References: <20261201112707.644513-1-jason-jh.lin@mediatek.com>
+	id 1xYM29-00000007aSc-2FEt
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 11:28:54 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id DE03C1A188F;
+	Tue,  1 Dec 2026 11:28:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B31C8603CB;
+	Tue,  1 Dec 2026 11:28:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CDBF311EA1543;
+	Tue, 01 Dec 2026 12:28:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796124505; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=yLV+NEcYVnZRuowuu3itdQsN2WGc8bsLusxhxGuiZ9M=;
+	b=CTjyYmmSoHr+E6IgXAlc5FnjAvWD6aIswE1j1F1pHpbuUNHPeo9wO6Ro3sH5lyXap6neFm
+	MJ69HVmKlR8l5YZ8wEieDrsb3TUkYb4D0ATEA8Lo9JEpuZ6fMvoo93LtqkSQxY4QRY8WCc
+	CAcWgduSWrVqwlwnwHCFGjigHt3fyO/vu5TEdwmeNUfCNsPiwTLNTlz4q0eSFJURdwAxpW
+	xzSfVm6jm/qPBf0jPAsDcFkE8GYYtGFSII3SnL9X+1vUy//XDAGkLc9Avs7ailnswWcpCL
+	ungvQyvD5fksB0qrnjjIsKJkEfwVP5rnuAUo73g616QyWFXaZvbWGAxrI1i6sw==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v5 2/2] mailbox: marvell-mhu: add Marvell MHU driver
+Date: Tue,  1 Dec 2026 12:28:04 +0100
+Message-ID: <20261201112804.92793-2-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201112804.92793-1-paul.cercueil@bootlin.com>
+References: <20261201112804.92793-1-paul.cercueil@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_032719_330670_AF0A63A5 
-X-CRM114-Status: GOOD (  18.50  )
+X-CRM114-CacheID: sfid-20261201_032836_492773_5BD74388 
+X-CRM114-Status: GOOD (  30.42  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,104 +84,350 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Olivia Wen <olivia.wen@mediatek.com>
+From: George Cherian <gcherian@marvell.com>
 
-When a client queues a task on a GCE thread that is still running, the
-driver turns the last instruction of the previous task into a jump to
-the new one. On the done interrupt, a task is treated as finished as
-soon as the thread PC reaches that last instruction, before GCE has
-executed the jump.
+Add support for Message Handling Units on Marvell OcteonTx and OcteonTx2
+platforms. The module uses mailbox controller interface to provide
+communication between SCP and AP using SCMI protocol over a single
+shared memory communication channel.
 
-GCE may still be waiting to fetch the jump when the interrupt is
-handled. If the client frees the finished task's buffer in its
-callback, GCE then fetches the jump from an unmapped buffer and stops
-with an SMMU read fault, and the following tasks are reported as done
-although they never ran.
-
-Before completing a task whose PC sits on its trailing jump, poll the
-thread PC for up to 20 us until GCE moves past the jump. On timeout,
-suspend the thread and move the PC to the next task instead of only
-reporting an error. If the task is the last queued one, keep the
-thread suspended until the irq handler disables it.
-
-Signed-off-by: Olivia Wen <olivia.wen@mediatek.com>
-Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 ---
- drivers/mailbox/mtk-cmdq-mailbox.c | 48 ++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
 
-diff --git a/drivers/mailbox/mtk-cmdq-mailbox.c b/drivers/mailbox/mtk-cmdq-mailbox.c
-index 191122b4c94f..bff8386fe5f8 100644
---- a/drivers/mailbox/mtk-cmdq-mailbox.c
-+++ b/drivers/mailbox/mtk-cmdq-mailbox.c
-@@ -305,6 +305,50 @@ static void cmdq_task_handle_error(struct cmdq_task *task)
- 	cmdq_thread_resume(thread);
- }
+v5:
+ - Probe driver using the base compatible string
+
+v4:
+ - Use readq / writeq instead of ioread64 / iowrite64, which aren't
+   available on every arch.
+
+v3:
+ - Request an interrupt vector of exactly 3 interrupts
+ - Pass IRQF_NO_AUTOEN to devm_request_irq()
+ - Invert success condition of mrvl_mhu_last_tx_done()
+
+v2:
+ - Add Kconfig dependency on PCI
+ - Order includes properly
+ - Remove duplicated macros
+ - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
+   of getting it from drvdata. Then we don't even need to set drvdata.
+ - Use devm functions unconditionally. This fixes an issue where
+   pci_free_irq_vectors() was called while IRQs were still in place.
+   It also allows to drop mrvl_mhu_remove().
+ - Use pcim_iomap_region() instead of pcim_request_region() +
+   pcim_iomap().
+ - Enable IRQ in .startup(), disable it in .shutdown().
+ - ACK the IRQ after calling mbox_chan_received_data()
+ - Fix register used for polling TX done
+ - Clean up macros
+---
+ MAINTAINERS                   |   1 +
+ drivers/mailbox/Kconfig       |  11 ++
+ drivers/mailbox/Makefile      |   2 +
+ drivers/mailbox/marvell_mhu.c | 237 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 251 insertions(+)
+ create mode 100644 drivers/mailbox/marvell_mhu.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 8f6f98acc8fc..06c49bef8390 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15830,6 +15830,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
+ M:	George Cherian <gcherian@marvell.com>
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++F:	drivers/mailbox/marvell_mhu.c
  
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+index ab869769e278..62744399cdb8 100644
+--- a/drivers/mailbox/Kconfig
++++ b/drivers/mailbox/Kconfig
+@@ -195,6 +195,17 @@ config MAILBOX_TEST
+ 	  Test client to help with testing new Controller driver
+ 	  implementations.
+ 
++config MARVELL_MHU
++	tristate "Marvell Message Handling Unit"
++	depends on (ARM64 || COMPILE_TEST) && 64BIT
++	depends on PCI && OF
++	help
++	  This driver adds support for Marvell MHU controller.
++	  The MHU mailbox is used by SCMI for OcteonTX and OcteonTX2
++	  to control various aspects of platform operation like cpufreq
++	  or sensors. The controller supports single channel to SCP.
++	  Say Y here to build this module. If unsure say N.
++
+ config POLARFIRE_SOC_MAILBOX
+ 	tristate "PolarFire SoC (MPFS) Mailbox"
+ 	depends on HAS_IOMEM
+diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
+index 45dc59bb3e7f..83b26e7bbd27 100644
+--- a/drivers/mailbox/Makefile
++++ b/drivers/mailbox/Makefile
+@@ -49,6 +49,8 @@ obj-$(CONFIG_BCM_PDC_MBOX)	+= bcm-pdc-mailbox.o
+ 
+ obj-$(CONFIG_BCM_FLEXRM_MBOX)	+= bcm-flexrm-mailbox.o
+ 
++obj-$(CONFIG_MARVELL_MHU)	+= marvell_mhu.o
++
+ obj-$(CONFIG_POLARFIRE_SOC_MAILBOX)	+= mailbox-mpfs.o
+ 
+ obj-$(CONFIG_MCHP_SBI_IPC_MBOX)		+= mailbox-mchp-ipc-sbi.o
+diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
+new file mode 100644
+index 000000000000..8c390c9fcb65
+--- /dev/null
++++ b/drivers/mailbox/marvell_mhu.c
+@@ -0,0 +1,237 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * The thread PC (@gce_addr) sits on the trailing JUMP of @task. GCE may not have fetched
-+ * that JUMP yet, so make sure the PC leaves @task's buffer before the client is allowed
-+ * to free it in its callback.
++ * Marvell Message Handling Unit
++ *
++ * Copyright (c) 2023, 2026 Marvell
 + */
-+static void cmdq_thread_wait_jump(struct cmdq *cmdq, struct cmdq_thread *thread,
-+				  struct cmdq_task *task, u32 gce_addr)
++
++#define DRIVER_NAME	"marvell-mhu"
++
++#define pr_fmt(fmt)	DRIVER_NAME ": " fmt
++
++#include <linux/acpi.h>
++#include <linux/device/devres.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/mailbox_controller.h>
++#include <linux/pci.h>
++
++#define SCP_INDEX	0x0
++#define DEV_AP0		0x2
++#define SCP_TO_AP_INTERRUPT	2
++#define INT_VECS	3
++
++#define XCP_ADDR(offt, xcp_core, device_id) \
++	((offt) | ((uint64_t)(xcp_core) << 36) | ((uint64_t)(device_id) << 4))
++
++#define DEV_TO_XCP_MBOX_LINT(xcp_core, device_id)  \
++	XCP_ADDR(0x000E1C00, xcp_core, device_id)
++
++/* The transmit interrupt status register */
++#define AP0_TO_SCP_MBOX_LINT    DEV_TO_XCP_MBOX_LINT(SCP_INDEX, DEV_AP0)
++
++/*
++ * Doorbell-Register: XCP(0..1)_DEV(0..7)_XCP_MBOX
++ * Communication data from devices to XCP. When written, sets
++ * XCP(0..1)_DEV(0..7)_XCP_MBOX.
++ * PS: it doesn't matter what is written into this register,
++ * Attempting to writing 'anything' would cause an interrupt
++ * to the target!
++ */
++#define DEV_TO_XCP_MBOX(xcp_core, device_id) \
++	XCP_ADDR(0x000E1000, xcp_core, device_id)
++
++/* AP0-to-SCP doorbell */
++#define AP0_TO_SCP_MBOX         DEV_TO_XCP_MBOX(SCP_INDEX, DEV_AP0)
++
++/*  Register offset: Enable interrupt from SCP to AP */
++#define XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(xcp_core, device_id) \
++	XCP_ADDR(0x000D1C40, xcp_core, device_id)
++
++#define SCP_TO_AP0_MBOX_RINT_ENA_W1S XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(SCP_INDEX, DEV_AP0)
++
++/* Rx interrupt from SCP to Non-secure AP (linux kernel) */
++#define XCP_TO_DEV_MBOX_RINT(xcp_core, device_id) \
++	XCP_ADDR(0x000D1C00, xcp_core, device_id)
++
++/* The receive interrupt status register */
++#define SCP_TO_AP0_MBOX_RINT  XCP_TO_DEV_MBOX_RINT(SCP_INDEX, DEV_AP0)
++
++struct mrvl_mhu {
++	/* SCP link information */
++	void __iomem *base; /* tx_reg, rx_reg */
++
++	int irq;
++
++	struct mbox_controller ctrl;
++	struct mbox_chan chan;
++};
++
++static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
 +{
-+	struct cmdq_task *next_task;
-+	u32 pc;
-+	dma_addr_t pa;
++	struct mrvl_mhu *mhu = p;
++	u64 val;
 +
-+	/* A suspended thread (e.g. during shutdown) does not fetch anything */
-+	if (readl(thread->base + CMDQ_THR_CURR_STATUS) & CMDQ_THR_STATUS_SUSPENDED)
-+		return;
++	/* Read interrupt status register */
++	val = readq_relaxed(mhu->base + SCP_TO_AP0_MBOX_RINT);
++	if (val) {
++		/* Poke mbox */
++		mbox_chan_received_data(&mhu->chan, (void *)&val);
 +
-+	if (!readl_poll_timeout_atomic(thread->base + CMDQ_THR_CURR_ADDR,
-+				       pc, pc != gce_addr, 1, 20))
-+		return;
++		/* Clear the interrupt */
++		writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
 +
-+	/* GCE did not take the JUMP in time, stop it and take the JUMP for it */
-+	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
-+	if (readl(thread->base + CMDQ_THR_CURR_ADDR) != gce_addr) {
-+		cmdq_thread_resume(thread);
-+		return;
++		return IRQ_HANDLED;
 +	}
 +
-+	pa = cmdq_revert_gce_addr(pc, cmdq->pdata);
-+	dev_err_ratelimited(cmdq->mbox.dev, "GCE thread 0x%x: PC = %pad not jumping after EOC\n",
-+			    (u32)(thread->base - cmdq->base), &pa);
-+
-+	/*
-+	 * For the last task, keep the thread suspended. It is disabled once
-+	 * the task list becomes empty at the end of the irq handler.
-+	 */
-+	if (list_is_last(&task->list_entry, &thread->task_busy_list))
-+		return;
-+
-+	next_task = list_next_entry(task, list_entry);
-+	writel(cmdq_convert_gce_addr(next_task->pa_base, cmdq->pdata),
-+	       thread->base + CMDQ_THR_CURR_ADDR);
-+	cmdq_thread_resume(thread);
++	return IRQ_NONE;
 +}
 +
- static void cmdq_thread_irq_handler(struct cmdq *cmdq,
- 				    struct cmdq_thread *thread)
- {
-@@ -342,6 +386,10 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
- 			curr_task = task;
- 
- 		if (!curr_task || curr_pa == task_end_pa - CMDQ_INST_SIZE) {
-+			/* PC is on the trailing JUMP of this task */
-+			if (curr_task)
-+				cmdq_thread_wait_jump(cmdq, thread, task, gce_addr);
++static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
++{
++	const u64 doorbell = 0xff;  /* Arbitrary value, SCP requires a value */
++	struct mrvl_mhu *mhu = chan->con_priv;
 +
- 			cmdq_task_exec_done(task, 0);
- 			kfree(task);
- 		} else if (err) {
++	/* signal SCP */
++	writeq(doorbell, mhu->base + AP0_TO_SCP_MBOX);
++
++	return 0;
++}
++
++static bool mrvl_mhu_last_tx_done(struct mbox_chan *chan)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++	u64 status;
++
++	status = readq(mhu->base + AP0_TO_SCP_MBOX_LINT);
++
++	return status == 0;
++}
++
++static int mrvl_mhu_startup(struct mbox_chan *chan)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++
++	/* Enable interrupts only if there is client for data */
++	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
++
++	enable_irq(mhu->irq);
++
++	return 0;
++}
++
++static void mrvl_mhu_shutdown(struct mbox_chan *chan)
++{
++	struct mrvl_mhu *mhu = chan->con_priv;
++
++	/* Could be using SCP_TO_AP0_MBOX_RINT_DIS_W1S if we knew where it was */
++	disable_irq(mhu->irq);
++}
++
++/* Define operations related to mbox */
++static const struct mbox_chan_ops mrvl_mhu_chan_ops = {
++	.startup = mrvl_mhu_startup,
++	.shutdown = mrvl_mhu_shutdown,
++	.send_data = mrvl_mhu_send_data,
++	.last_tx_done = mrvl_mhu_last_tx_done,
++};
++
++static void mrvl_mhu_free_irq_vector(void *pdev)
++{
++	pci_free_irq_vectors(pdev);
++}
++
++static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
++{
++	struct device *dev = &pdev->dev;
++	int ret, nvec;
++
++	nvec = pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
++	if (nvec < 0)
++		return nvec;
++
++	ret = devm_add_action_or_reset(dev, mrvl_mhu_free_irq_vector, pdev);
++	if (ret)
++		return ret;
++
++	mhu->irq = pci_irq_vector(pdev, SCP_TO_AP_INTERRUPT);
++	if (mhu->irq < 0)
++		return mhu->irq;
++
++	return devm_request_irq(dev, mhu->irq, mrvl_mhu_rx_interrupt,
++				IRQF_NO_AUTOEN, "mvl-mhu", mhu);
++}
++
++static const struct of_device_id mrvl_mhu_dt_ids[] = {
++	{ .compatible = "marvell,mhu" },
++	{ },
++};
++MODULE_DEVICE_TABLE(of, mrvl_mhu_dt_ids);
++
++#define PCI_DEVICE_ID_CAVIUM_OCTEON_MHU	0xa067
++static const struct pci_device_id mrvl_mhu_ids[] = {
++	{ PCI_VDEVICE(CAVIUM, PCI_DEVICE_ID_CAVIUM_OCTEON_MHU) },
++	{ 0 },
++};
++MODULE_DEVICE_TABLE(pci, mrvl_mhu_ids);
++
++static int mrvl_mhu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
++{
++	struct device *dev = &pdev->dev;
++	struct mrvl_mhu *mhu;
++	int ret;
++
++	/* Only support PCI devices with a corresponding OF node. */
++	if (!dev->of_node)
++		return -ENODEV;
++	if (!of_match_node(mrvl_mhu_dt_ids, dev->of_node))
++		return -EINVAL;
++
++	mhu = devm_kzalloc(dev, sizeof(*mhu), GFP_KERNEL);
++	if (!mhu)
++		return -ENOMEM;
++
++	mhu->chan = (struct mbox_chan) {
++		.con_priv = mhu,
++	};
++
++	mhu->ctrl = (struct mbox_controller){
++		.chans = &mhu->chan,
++		.num_chans = 1,
++		.txdone_poll = true,
++		.txpoll_period = 100,
++		.ops = &mrvl_mhu_chan_ops,
++		.dev = dev,
++	};
++
++	ret = pcim_enable_device(pdev);
++	if (ret)
++		return ret;
++
++	mhu->base = pcim_iomap_region(pdev, 0, DRIVER_NAME);
++	if (IS_ERR(mhu->base))
++		return PTR_ERR(mhu->base);
++
++	/* Configure IRQ from SCP to AP */
++	ret = mrvl_mhu_setup_irq(mhu, pdev);
++	if (ret)
++		return ret;
++
++	return devm_mbox_controller_register(dev, &mhu->ctrl);
++}
++
++static struct pci_driver mrvl_mhu_driver = {
++	.name = DRIVER_NAME,
++	.id_table = mrvl_mhu_ids,
++	.probe = mrvl_mhu_probe,
++	.driver = {
++		.name = DRIVER_NAME,
++		.of_match_table = mrvl_mhu_dt_ids,
++	},
++};
++module_pci_driver(mrvl_mhu_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Marvell Message Handling Unit");
++MODULE_AUTHOR("Sujeet Baranwal <sbaranwal@marvell.com>");
++MODULE_AUTHOR("George Cherian <gcherian@marvell.com>");
 -- 
-2.43.0
+2.47.3
 
 
