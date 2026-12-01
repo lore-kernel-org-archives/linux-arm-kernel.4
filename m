@@ -2,122 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9A1606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23DF606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2izNtap2;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=CWSkBZFe;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQvWWX62
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZZ+7mdr7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgCUiQWh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:
-	Content-Transfer-Encoding:Cc:Date:In-Reply-To:From:Subject:Mime-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=; b=2izNtap2THR4Vy
-	RBKHoxS4T5OU1441gdQBSk1fn87tUO2bxLOV+odKtk9SeuSx8WCVeL8n4xSVPoHyyN/ckQCOhJzQm
-	t8GIPL4T1p/r6JkJ1hEVwLf4DNb6HCHIx/SH2Bcz2Mrh9vfiMRcJyzv6q7TZGOLGCuXQq2w64E5vm
-	fmKPVYgZq/G0odA2A1uGvok1BQ98gIWh0tq9XJqIlL+5tAdISzP9Mi9CL8VN9jo8bfUVRQPCDzh+b
-	4M4tbQ0L3FhKG8GhEoIKmFzX7xmljRLYX2MefEk4hUCOkbILEVMM4GM9d+TQC4lvZt86naeYk0Q06
-	5RS9akRd2V414MtOMbJw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hP7ElMZLClsMTIrc6tDv1cuHS1fvArJobOtxUQR6gRc=; b=ZZ+7mdr7balmd7f+CD1M/uRzBC
+	B1hxOev0nfpB9BL5SiWyNmbHi6cxQcOrONhk536b2QNSaSnQYlbMrzDetK+m+YPrr58OctpDzcDNa
+	Q1yidjJnKLEthX38xhj4MUQYDsHkTZZxS66v4imeP8nUkjWGZOIDIlNHsaOeF4WgPHzJOv7i9Y/6g
+	p7cFwaeeDOpgVsBEAupsGLQu+uN61skG/9cHqB+srgOyYuAwQV4Xrmb/gFZ0Vods0ksXkgiblCJUz
+	N9vXR5ZDuCHchsRS1JiqlOkpuqluBzBflqeaC8uOtoQMNO/1Lrwvz6ScO++U1EbYbuFQY7YWyY5Pu
+	Kj8Sxphg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRLY-00000008rlC-0516;
-	Tue, 01 Dec 2026 17:08:52 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYRVb-00000008tjF-1PN8;
+	Tue, 01 Dec 2026 17:19:15 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRLV-00000008rgH-0RLy
-	for linux-arm-kernel@bombadil.infradead.org;
-	Tue, 01 Dec 2026 17:08:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=To:References:Message-Id:
-	Content-Transfer-Encoding:Cc:Date:In-Reply-To:From:Subject:Mime-Version:
-	Content-Type:Sender:Reply-To:Content-ID:Content-Description;
-	bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=; b=CWSkBZFeJf/E/j9RfS08nKFv+g
-	a0pqK68BVbnk4cTaJHSAEnHS8R3sMp81lY7mI+JKLq7wWYG6LIqfjVjcUDzQ5kb06z+6Tvqn/wZLC
-	Esi766O3Do5Uwv32ewAZAsBZpbtJ8q/elTGAgSYp5bI7Gi0OjU0QI/JNJ5PPSbCzytrs/GEfmhD4z
-	Lw0ShmWkhRu2CtC8B6g3bpAlmT+fOa9+dVvtbM+QZSBUusjU2Bwd6EpBr7pSH6hn4FMIMRle9qZlQ
-	sI7PDYSgdE2hNErW0gAUcQGLJ7oNnYi0cupkVg0ogN8Dyy6U0/SxZicCS6ZEk8pmddZOkchd+6WU7
-	fQFAe7qw==;
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRLQ-00000009NCf-49H3
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 17:08:48 +0000
-Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso2142443a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 09:08:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796144922; x=1796749722; darn=lists.infradead.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=;
-        b=WQvWWX62PP0lWxP665pR6FZqv9dkHotq+V2IArZ/JT+rC/G67+LJKUTyhwT+o2IjHq
-         lQVPvWCLLCR0Fjpm7EuEsv2s4rcKT6vOKBtHdZZec34tz3l3iBEDcgaXmRYj1ucIY1pB
-         4kvas/aM6T2xh32eX/8PFCsl8KrZpQyYwreSLVcWClsGLbKFfVRXPyLT89LrEGi3d1kH
-         s6KRjV1PIadRZcwy3PA7vZlkt/kWQAZAcHDV2xGqXksSG9qSeA7pX01SnW7y2XY+6ElH
-         S5WcUU+b7/eImchLDat6HVRorCQFaqldBiLUWsKoJ4LYYH7eRrP/MBqut2wsNg9SaRA5
-         qyHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144922; x=1796749722;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vbSUmbWMenn17Z9Ryio7pznJtciW5/RODvym5cq56yk=;
-        b=PZxCUizjDzRYTrR30yH0SJj7D+G/j4FeIlAXoR0zhefuNC1FIbIB9473VLSxSysJhn
-         +Y4YmWXRiTI5a3uUskm21NIMnMu1Yu6h7ccdijkJk1G+GrH6GkBAckMNX/E7idg/pJcB
-         hGodx53HEnUx11014azEky4TNXYXW81qImY+sQSS9530Ztwn5fXg3w18zWl2RkK4dEvm
-         MgEdzPOKdUNa9+isX987M5+xr6bQwQlyWiof9syI5PApnQQRKCP+jXsVRfo2iPxHNgT9
-         QRJrIhcW4HYIIgxVD0/MAjxpXcrdljEp86yq1l9k6f/PyXyClfNFp8kT/1kDZCJGfvuS
-         k2Ow==
-X-Forwarded-Encrypted: i=1; AL+hErGpLXcHU+Phz0LjzuTaGv1FJswh4DE95EWkI9G+X8nqQKrQ7UhbEKV52x66GxCkC1ZWhfXrZTYbYuNiVbM2FO6C@lists.infradead.org
-X-Gm-Message-State: APuU4Z9ySuo2HboWZuyCUKrOk8falkw3ROi9RDQ3BNHisq60H1xfVbl6
-	tWI32EQnjbJO7SPRfqgE+Ju0qEwFgUpbbWChwJsmWGdjTEHcxtVBVrw=
-X-Gm-Gg: AZFdTZe4oHPSA/GVtuJZEsNTklE2hqXC41lBwopQeHYpRMrT+RN2DRgqqSwewQETjl6
-	/dtjWbOY17uIshGDzrjbFjaqZMO+gN3NTkKHcaK6L3m3ox4GtXvMZ2shOPwQRVlkScQoQytsVg4
-	B/lzJLeuZWpqUB/VFIUs+zItZObO4CTCoj1fkdKJI9/IFyf2o7Cd1hca04b0yHSrafrUAOQGm19
-	zUfm6hV70t4pfmfmrxRgTirgNtaJhpbWg7iHi128eBo/I2KSDbC/F/TJmmtBsfG1SoOGgaRj8EW
-	n+36skIX5EM+UqMc+18q50dMCe16bY8uEeOaKbJynWzd0AtQLPOzeyWqd5Va5WBGiFpFGQyz1xT
-	7Axs8rHcIk//At61UQy8HbbJyRjs86gSFbqCO27ntGBwdholeUW+CqYZkTLyQyvvQDOaBSwldvD
-	/0MFiUeM+VrDbeT9MHi5QBItx9wHGImaz2AgPDIyT3NhKknX5o8dZoRlqJ7BtLa0A/Yro4TgwgM
-	fsYkrHs0CyzAw0UTp4vk6VE5n1LUSqbnO46PkY+5CVECMbEqxUhGk1PIGQHYpL14Eeo6H4MJdWp
-	8K5g04Jfd49/gKAy/Cpo8YdWrfuCtghpCISAXLyU8hi4xMryTSRV7I8z27NN
-X-Received: by 2002:a17:90b:2407:b0:3b5:728d:2d30 with SMTP id 98e67ed59e1d1-3b5728d2f81mr7177799a91.40.1796144921868;
-        Tue, 01 Dec 2026 09:08:41 -0800 (PST)
-Received: from smtpclient.apple ([2406:3003:2002:639c:cdc7:5dd9:6daf:e8c9])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde797af60dsm18619969a12.29.2026.12.01.09.08.38
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 09:08:41 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	id 1xYRVZ-00000008tj0-1c1A;
+	Tue, 01 Dec 2026 17:19:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id F09F743AFF;
+	Tue,  1 Dec 2026 17:19:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 323E11F000C1;
+	Tue,  1 Dec 2026 17:19:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796145552;
+	bh=hP7ElMZLClsMTIrc6tDv1cuHS1fvArJobOtxUQR6gRc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GgCUiQWhXYIzu527o49HQYghSTVzs6/fa5B6sLM5fJP88VprWEEWCbAat4iAAFDRs
+	 7C2MvSG0FnIO231qiqVlK7AMIH/qHhvY1YlC3w0oLaGNPUMH2vONht7qIoJbgFrBcc
+	 HzV+5AQVYV/INDjEy8whNJcMgDbUo+5sUDa2N0xQt9H8gJ4UtdWQ+Gyl3SO7FuoKtL
+	 oxi4ZXTraNcdnJLnD9YS7xhHHN0h7rwUg/XmRJaXuT1XA3jdwhYX1V7RZWROIeGbPk
+	 YADJ4EmUt3hYEyOa9WcR82faFK5XaDrYmxrS1E9syEn98IvNiypl3ImHwcIfEGcQFi
+	 wKWD1Aun4UqNA==
+Date: Tue, 1 Dec 2026 12:19:05 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: arm-soc <arm@kernel.org>, soc <soc@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com
+Subject: Re: [GIT PULL] MediaTek clock updates for v7.5
+Message-ID: <aw8BiYpza6qFOMVI@x1g10>
+References: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
+ <20261201100951.13041-3-angelogioacchino.delregno@collabora.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCH] interconnect: imx: Hold a device reference for main NoC
- QoS
-From: Yige Jiang <yigejiang86@gmail.com>
-In-Reply-To: <aw71FFXhTWEVqUm0@SMW015318>
-Date: Wed, 2 Dec 2026 01:08:27 +0800
-Cc: Georgi Djakov <djakov@kernel.org>,
- Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>,
- linux-pm@vger.kernel.org,
- imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <AD91653C-3173-422A-A77B-6A9A0D4FEBE1@gmail.com>
-References: <20261201183829.474c6efd48b8.imx-icc@gmail.com>
- <aw71FFXhTWEVqUm0@SMW015318>
-To: Frank Li <Frank.li@oss.nxp.com>
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_170845_085835_E09C857B 
-X-CRM114-Status: GOOD (  16.34  )
-X-Spam-Score: -1.9 (-)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201100951.13041-3-angelogioacchino.delregno@collabora.com>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,66 +72,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Will send v2, thanks for pointing this out.
+On Tue, Dec 01, 2026 at 11:09:47AM +0100, AngeloGioacchino Del Regno wrote:
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> 
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git tags/mtk-clk-for-v7.5
+> 
+> for you to fetch changes up to 5d53d592261055d6801c2b825116543cccaa5cd5:
+> 
+>   clk: mediatek: mt8173-mfgtop: do not use the clk API from power_on (2026-11-17 12:49:07 +0100)
+> 
+> ----------------------------------------------------------------
+> MediaTek clock drivers updates
+> 
+> This adds support for new SoCs, performs some fixes and also
+> contains the continuation (from community people, to whom goes
+> a big kudos!) of a restructuring of all MediaTek clock drivers
+> that I started way too much time ago.
+> 
+> In particular:
+> - Reordering and grouping of dt-bindings for MT8186/88/92/95
+>   clock drivers
+> - Fixes for the PLL Frequency Hopper Control (FHCTL) masks in
+>   MT6795 Helio X10 and MT8173 SoCs
+> - Fixes for clock identifiers mismatch on MT6797, MT6779, MT8167,
+>   MT8173, MT8516 and MT8196
+> - Clock mux source fix for the MT7981 eMMC/SD clock
+> - Fixes for memory leak on clock module removal for various SoCs
+> - General sanitization
+> 
+> And also:
+> - Addition of support for PLL and CPU-Mux in MediaTek SoC common
+>   probe/remove clock drivers helpers
+> - Migration of MT2701/12, MT6735/79/95/97, MT7622/81/86/88,
+>   MT8135/67, MT8173/83/88 and MT8516 to the common "simple probe"
+>   mechanism, providing a big cleanup and code size reduction for
+>   all of those, as they don't have own probe functions anymore
+>   as they are now fully using just the probe helpers.
+>   Big kudos again to the community!
+> - Addition of MediaTek MT8189 system/main clocks
 
-Yige
+Pulled into clk-next
 
-> On Dec 2, 2026, at 12:25=E2=80=AFAM, Frank Li <Frank.li@oss.nxp.com> =
-wrote:
->=20
-> On Tue, Dec 01, 2026 at 07:22:42PM +0800, Yige Jiang wrote:
->> [You don't often get email from yigejiang86@gmail.com. Learn why this =
-is important at https://aka.ms/LearnAboutSenderIdentification ]
->>=20
->> imx_icc_node_destroy() drops the device reference held in qos_dev. =
-For
->> nodes found by of_find_device_by_node(), the lookup supplies that
->> reference. For the main NoC node, imx_icc_node_init_qos() stores the
->> provider device without taking a reference. Removing the provider =
-then
->> drops a reference belonging to another owner.
->>=20
->> Take a reference to the provider device when assigning it to qos_dev =
-so
->> that both paths own the reference released at teardown.
->=20
-> Move this after ---, needn't log into commit message.
->=20
-> Frank
->=20
->>=20
->> Tool use: Codex helped prepare the commit message and check the diff
->> against the interconnect tree.
->>=20
->> Fixes: f0d8048525d7 ("interconnect: Add imx core driver")
->> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
->> ---
->> drivers/interconnect/imx/imx.c | 2 +-
->> 1 file changed, 1 insertion(+), 1 deletion(-)
->>=20
->> diff --git a/drivers/interconnect/imx/imx.c =
-b/drivers/interconnect/imx/imx.c
->> index 9511f80cf041..f930a947a622 100644
->> --- a/drivers/interconnect/imx/imx.c
->> +++ b/drivers/interconnect/imx/imx.c
->> @@ -124,7 +124,7 @@ static int imx_icc_node_init_qos(struct =
-icc_provider *provider,
->>        struct platform_device *pdev;
->>=20
->>        if (adj->main_noc) {
->> -               node_data->qos_dev =3D dev;
->> +               node_data->qos_dev =3D get_device(dev);
->>                dev_dbg(dev, "icc node %s[%d] is main noc itself\n",
->>                        node->name, node->id);
->>        } else {
->>=20
-
+Brian
 
