@@ -2,103 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843D3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC90606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ArIqmIo+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E766uHpC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AFOWqUuj;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nbZdCQAD;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P4MmHQJK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=aGR2ezp9P4Ja129w/l+m8Ayy/DbyQLAojBQ0FlM8kps=; b=ArIqmIo+cle4SBmZXwmWUhs2i1
-	rDZCDqHju6fRqdKm5MXPkE2M6ibgRLIZJiShkVAKLY7IruHkpYyyAhzybQzBSKhgeQOy7O9+B8OK+
-	7+dnf2iThmf0rd1YnlUCyHB+2xyvdCl9QOoMYVq5W2p5kpu9inew5qOOppy7BCfCVlTjmhqRNCsMe
-	nYysXZcEos+fOFwqhGKCZwzIbm6FNqQ4ceqGaUrO6hf8pxnpHymwtGVFYlHi1sMsB/tl0Z3BAsqT5
-	dXQg0CJgdcwRr4Ygs5tavfMO3rsaT9lkeQiqmyxIQZlGMVuaGQz+pC2DHJd9NYKhW9zCUT1GP9Mze
-	Gjkz/Spw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=; b=AFOWqUujBob7+O
+	2TZ/d5wYfwj4xxj5P1+30g9YpQVVm4Q3ZRgPEsoYlfHHPbOje2gYAwIa62WUaov0QQobs0xy8whCw
+	A44ayFE2aihLNQXHKYDrCibhUZSpO9CATyW7bGXwFbQpw+ntGS5MvUPIBO/99q3jDTCIq335aNmeD
+	ugm/UjC+Uv/aTjT//UT0z6X/ISGeLDjfHf8eFk5+QaMxdaGHEy7Ln2rRUwy8/rihUKu1GwGyHrVpj
+	0M+yxlimZb97WdRYxDpm/+eQrW7hFR0/YTVMWzCjIxMzOSt4L4keQxP85PKjFAMKWXn8UwLSq/1Wt
+	wANS3ptiBRWfDGvBiyQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYGPQ-00000006j0c-140X;
-	Tue, 01 Dec 2026 05:28:08 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYFPF-00000006WxX-1PmT;
+	Tue, 01 Dec 2026 04:23:53 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYGPN-00000006izs-41W8
+	id 1xYFOx-00000006Wiu-3O66
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 05:28:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D92E6416B1;
-	Tue,  1 Dec 2026 05:28:04 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796102884;
-	b=C05IKoHOeN5s6jGjC/UV4kbbcmZzO8mTv+8bJvHVYLzRxEc/x5C7KVepoZAi6bU4+p//
-	 LmcfLXYJXVYjSzBe7n5jvesQ71uGNqDmcM9ae6demFo6q8tZ5TtWM83Dbn2pefdVjusqn
-	 xDRJLpuO5sLOTS3ZK9TVW95ld3M2yfMyQeZ/jhfqI283olnq0WQO/oKMzNhfx1ugt2A/J
-	 Vd2L6/hytsG/uTyhfMRFJ6dJCD/BBiLhC8ZwAb6nKTzuwMhNL6kmcvLqt+JXWcYgwKY0m
-	 6Rk0uA+Pl9gGz+VVk6nUc1nGGA0xM8q9+CMgwFSpSQmjVRxVcBOr4mFHv6LEA3D0ulQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796102884;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aGR2ezp9P4Ja129w/l+m8Ayy/DbyQLAojBQ0FlM8kps=;
-	b=21CI8rKKPT2O2AxdmWvIlhrocFasysvIGpw/GB8s+j734eg7Z/BxG/tMCwmMKu/p20jK
-	 sPYIMes6Zlir0WuGtXvYdUsUNWC1kltRpL8/diubCN2dWqUuqKJQ1ujEg8cO8y2x13HK8
-	 ujq5Rvz75R8+Rnlmd6rYR2t16ubkfAfPWh85gq/87AVCPvl40WV+6X2Z/9xUr4WIdonhT
-	 52idMr3ao9oxJjlTixzBg0NcnoSEjnO3eDKf8qJtRwvOzHokhyisK79nhlp3QboJKRzpe
-	 wVroC0HCMeMyJ1+Y2C2BXVp0A7rBc+yluhE9ZIlzHpVZJbTqboVEq3tPbwr4s+R6Qpw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1B3DC1F00897;
-	Tue,  1 Dec 2026 05:28:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102884;
-	bh=aGR2ezp9P4Ja129w/l+m8Ayy/DbyQLAojBQ0FlM8kps=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E766uHpCL1DJmQbvk41hOQJ9ZUQEjyMFCGHGZ6iHWGJrDDudEQEssClJO3oHn4Lev
-	 ZJQ5imufcfWa4SvCKcqDH4hug3lfqHknmvEaTSC+gbkGwgx1/IuA++fjRdYHQnovwo
-	 Fq2vOn9F0RFfF6qX1hZ+pkTysAvTJHdllBk6UsqAY5LZhYVy7KMh5g9643xloiSnDU
-	 3cc6aLzNl9vzQiAZo2ftddkn4IvQOdye2YG4J9KRVBwD1BjgZlywSkiYfujNFRuF6k
-	 kzKb6nFmfCfBI93b3ydt8nHn32ZIRZHfv68P3U13ZGOkZRvjYtAhQXRbNeG5KtS0SW
-	 g71ReXUG1nj6g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9BD8B4EBCB;
-	Tue,  1 Dec 2026 05:28:03 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 08:27:51 +0300
-Subject: [PATCH v5 1/3] dt-bindings: rtc: Add Cortina Systems CS7542 RTC
+	Tue, 01 Dec 2026 04:23:37 +0000
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L5Yo1239074
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 1 Dec 2026 04:23:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=; b=nbZdCQADtC4mmkRC
+	3ccF0B5/PO6KuBZwee7RQiPkJGkgoKD51FyQvDGcLk3XqkAbbVAOsqlx/y/zFpyt
+	nJUdJlBLtPd1Xee0bWWhOS3UoUl9cZt4uer3DIaP6E19oDRe1OAhMdaKcB5gRwJq
+	qrxNZLWkctEdOeu4/FcHOv3X/qW+jbd4YelN097BlNlKZPSxkzDY/taoEpmuGVSk
+	M1HmTQnaBr7pVVTBXfmrxAvePEGYXeQSPrMs5k/TAhbP7Gr4qaai3xr2QWjvx2g4
+	pxHV9t0H9ZKfsfqkGMd+2QbQCI99Agc9AN4z2Hx0LdgBgSQyZvz+pK1xIEOp46ln
+	J7FDSQ==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb60cds-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 04:23:34 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso844086a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 20:23:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796099014; x=1796703814; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+        b=P4MmHQJK4wz1lrdaNY0FCTHP7DyXOLJK8Ku8fEU8hnEjcjvDDOu3oVqNb9D9bX4V5F
+         qaFRMI0RiAW7HAppla/14iVFJyzNMfVD0oP9YL9sDqcC7iZFYw56rA5xVWwFZb49I0iI
+         JBGu5DMZfpcrdM05ruKVjVhIRl/Qgmkrvoc14x/SuxaLVft+zBYOfcz0vjmV77KSSeyY
+         dCb3ln3nZJ2GNvMauCTfh/Nzpq1fyql/1VBHehlAgtpmifP4oh+nw5CTk7yMHA1R8Mc9
+         9Dpl1dr7xrDB1/rf17LZ0mZGBTIx7KvWdOYMWUMqNTAJEot5Rmlh38Nn7jKX6q4vz5Kq
+         6Xwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796099014; x=1796703814;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0d1Phx/900O2E8aQf660fCkQJWeh0rT/mv9kci4mJqE=;
+        b=LK+6eRZssunOBcUF6Nv5bex8DLTGRdgKq2fw3OmHe073oPTzK9/IalPJSqQbR+c+JT
+         TBrVf3BwU/jlUW0DNDGk8WieFRyTF+fj3P22jkLOvKxWtbNKUCOcs71bBz5bItToJC3/
+         wBulnibnBD3XJyl729N/HeG/ZCNO/8PC/lXcyDpGhQChku2LXwfwqTqnXeQLEqZuDv5m
+         4cfU3gGyfXWlfVDZeR66JjTOQ7hyJHyV5zPWVxcr2iIriC5oAye5HRXft9nNQnPY/Jcd
+         02+Sdc94NY8YH0DZ7KyejeHFj0LuEmXuUkkrcVgR0vEdZvjvVQqKft67bgQKAzK2OVhw
+         Vkdg==
+X-Forwarded-Encrypted: i=1; AL+hErEGsK1j90w86gez+c8U8nTIQ22IZoFdU8lB+6XmSAy55zoHrzasej7XVMirR0PfIwQlV/0/7Xeo+cqeFPCUZ+J9@lists.infradead.org
+X-Gm-Message-State: APuU4Z+dY3NiTQRb6mnwRo+7i+qwyT3UMqBqZFQxfu2I68dAAEZCfV1V
+	mt3lMTU3muuJw+gN9xxEbR3Gbu7qGer1Cd7pc9YvNPXESFJgtIqL5lwa5RVSVTEfozZVocpPobt
+	Kr+viMrIExP8rZ8MgRMZ4g8YNd94Mv4MdXhQzegmip61KitPIoRTS+moLgyYWSYXv97umjLzexA
+	3TNRJ6S98k0Q==
+X-Gm-Gg: AZFdTZeChLgh2ojbH3Bdcj7nVzSoBgH2tTGfaycQw9NEEUi+0TBfAkm2O7nbbp5Q/om
+	5K4aZxif5T4xIw1MkyKSVOV4sG/8lUmLORIzbrGCPuw0yshCecHKFig29okYPapOSyeQ8UeypX7
+	xqT7unFmsx1otnX0x6H9VYUc+FNxNCI+2JJjr5NQBi0FoRKXS44zg1ugQUaueqBAY/uz2KJpEWV
+	MRhLkwK+dc9gApjT3ph2VgsGDnEx3EyrviTDE2AZX83Z1QlZxVHsAx0uki4h11ZA8njQcPqIRjJ
+	QGjK+1QYBExuqXip46s2YN1zwC5LoO1jeC+EthSZPm2mFm4vzGdHG0uIEPwlvhnWkUxwqgUTenq
+	xXCq6xTlJ2iy/R0G1WNxQy0PSRfF/7YJiByg/8ZCC2lFLMPp1PPPznjO9swy6mopdcEsP9y6J42
+	UziJ+PioFs0/D2gfgmmdJ/8pHk4CXBxIGVNWLw/5+ytLVX
+X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207563a91.35.1796099013927;
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+X-Received: by 2002:a17:90b:4ec4:b0:3b4:1926:9e96 with SMTP id 98e67ed59e1d1-3b41c8ff5b6mr34207543a91.35.1796099013462;
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+Received: from ?IPV6:2403:6200:8872:d30d:4166:bb69:f86a:b5e8? ([2403:6200:8872:d30d:4166:bb69:f86a:b5e8])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b457a58d04sm24510906a91.0.2026.11.30.20.23.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 20:23:33 -0800 (PST)
+Message-ID: <4dca2612-b841-49d8-929e-1c76aa46ad15@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 05:23:24 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-b4-cs7542-rtc-v5-1-4a86460e1fb5@gmail.com>
-References: <20261201-b4-cs7542-rtc-v5-0-4a86460e1fb5@gmail.com>
-In-Reply-To: <20261201-b4-cs7542-rtc-v5-0-4a86460e1fb5@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796102882; l=1725;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=zpMLao1XyuPRjMljD/Vh3jkbZiWoCb7Hr28HjaR1ywM=;
- b=lmGHsllhDK/dHad/s+KxsvWyvh3SRrOMuRz8eIMQEc75Fx1c5IL6TduTSki8tlD8fffdQaiw+
- vfGilpUvp2oC2jBTkyIWoHWdMnjqC+FGBI9urw1Qiq9h3OeQiejZRrF
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
+ ethernet ports
+To: netdev-bot+sashiko@kernel.org
+Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+        woojung.huh@microchip.com, UNGLinuxDriver@microchip.com,
+        jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
+        arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
+        sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
+        john@phrozen.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
+ <179545031306.3135.11482802242328622537@kernel.org>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfXwHQchfXcfofn
+ eosnlTuCbj+WufG6z4i52cuBTTk1pQVH88BY3ddzskewY+ERIW3KIF+lEGwTZs4EJqW9t9ToboY
+ 8r2Sb3uqYXj2NJVRBxgzqH5vHJQA62o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAxNyBTYWx0ZWRfX2seWZsJQYRRZ
+ k00OtGwBjV3A4QddGpVNxJWoMuTWxU6jxWr9HE1l0Saxx6ybydJVj8t4XPKiHo+QBGr23ZuZg6X
+ +94ZV/WgIDSQiiA6aFe1VYFrfIdwyiJXKUsoAXBeligP8y0g4QsItVeOsPMesX9gAiDP2aLrHDl
+ 3dl3/vRRCCsJTv0wHUVkAXh/7fLibTV0D2hbJmAErP5bijTMkPC4wR9J864E4YGv2BYHlmT5HeZ
+ 91YrxmuspX+3OoYu8bWJzVhBKm0QIOaTpydkLSjq6Yzu59t53VRwi7vhkl1/h1kFQnairAxGUHO
+ jQ++cUyzprtdEETqszDZ1drRXzYN83XZkm4GeUikY+TWAWnvxyV8sfk18KnzJlXXGaErffCGZwW
+ g3v6H6wXS3o5UJxzu5YHMpiLm08k3uSGlcP/RtNMeuNeLKgCd5QAcKoWr3he8rQ167FpTZUAhBj
+ 115rLbasXBOKuxpSwdw==
+X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0e4bc6 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=yC-0_ovQAAAA:8 a=Pnk15Aihtki_9u04L6cA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: ELy2F7WYjZ1okNtSpFnEXHAs9L6_UxFf
+X-Proofpoint-GUID: ELy2F7WYjZ1okNtSpFnEXHAs9L6_UxFf
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
+ suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010017
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_202335_886873_14444522 
+X-CRM114-Status: GOOD (  19.37  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,84 +159,76 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On 23/11/2026 17:11, netdev-bot+sashiko@kernel.org wrote:
+>>  
+>>          $ref: dsa-port.yaml#
+>>  
+>>          properties:
+>> +          reg:
+>> +            maximum: 6
+> 
+> [Severity: High]
+> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
+> looks like it has the same problem the commit message describes. It
+> references dsa.yaml ports, its ethernet-ports node uses
+> additionalProperties: true, and its port pattern still limits the unit
+> address:
+> 
+> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
 
-Describe the RTC register block and its optional alarm and periodic
-interrupt lines. The initial driver supports the calendar without
-requiring those interrupts.
+This is fixed by Lad's patch:
+https://lore.kernel.org/all/20261120002549.1908299-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- .../bindings/rtc/cortina,cs7542-rtc.yaml           | 48 ++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+> 
+> allOf:
+>   - $ref: dsa.yaml#/$defs/ethernet-ports
+> ...
+>   ethernet-ports:
+>     type: object
+>     additionalProperties: true
+>     patternProperties:
+>       "^(ethernet-)?port@[0-4]$":
+> 
+> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
+> not match this pattern. It does match the generic
+> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
+> dsa-port.yaml checks apply and it passes validation. This hardware only
+> has ports 0-4 (4 ports plus 1 CPU port).
+> 
+> Would the same change used here for qca8k.yaml work for that file too,
+> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
+> 
+> nxp,netc-switch.yaml has a weaker form of the same gap:
+> 
+>   ethernet-ports:
+>     type: object
+>     patternProperties:
+>       "^ethernet-port@[0-9a-f]$":
+>         type: object
+>         $ref: dsa-port.yaml#
+> 
+> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
+> match this pattern. Instead it matches the
+> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
+> reached through $ref: dsa.yaml# and only applies type: object.
+> 
+> Such a node skips the NETC port schema, including dsa-port.yaml and its
+> unevaluatedProperties: false, and passes without a warning.
+> 
+> Should this patch cover nxp,netc-switch.yaml as well?
 
-diff --git a/Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml b/Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml
-new file mode 100644
-index 000000000..8c2cc7ec9
---- /dev/null
-+++ b/Documentation/devicetree/bindings/rtc/cortina,cs7542-rtc.yaml
-@@ -0,0 +1,48 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/rtc/cortina,cs7542-rtc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Cortina Systems CS7542 real-time clock
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+allOf:
-+  - $ref: rtc.yaml#
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-rtc
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    items:
-+      - description: Alarm interrupt
-+      - description: Periodic interrupt
-+
-+  interrupt-names:
-+    items:
-+      - const: alarm
-+      - const: periodic
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    rtc@f4920000 {
-+        compatible = "cortina,cs7542-rtc";
-+        reg = <0xf4920000 0x50>;
-+        interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-names = "alarm", "periodic";
-+    };
-
--- 
-2.53.0
+As Rob explained, that requires a bit more effort than this simple cleanup.
 
 
+Best regards,
+Krzysztof
 
