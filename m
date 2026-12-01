@@ -2,58 +2,153 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A542606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 21:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FB7606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 22:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0VieyLXg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LotOOnFA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L26G7iuh;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Coj0Rbcp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Cc:To:From:Subject:
-	References:In-Reply-To:Message-Id:MIME-Version:Content-Type:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Kx1Vot91SR9+0SvM9ESsju92PXyi67PrY13T2mj08Ms=; b=0VieyLXgX33NgWkf09WAzg9X0V
-	9lMpHWAV9QhqtCdKkGgxSi03cWTdB/OkXMb6ssYMHO9zrkomPbJAcEdMm4lnEUM657ispPXfzXbVS
-	/RHUn7TQjP9WZedvYb3RetiA7sV3jtOYh/UuEsJ97cHV9dViHUuOLNolxo8M+ZBU/6urWJerHAGM0
-	DmRRxEk/ymqyLUY00n3PZGk8mzWOnkhqpqbyoTXBEJm4rr17Qdw/jwCyJqIdRxV8/dTUqsznPCUgi
-	A0B1jNWEAgSskdyKWDIU9DuSIvJ2UEyrWhY9m4oQjqIzNe3MP0DtprJelC/Vg+5X+YtpXusy9oHJs
-	8Lv70EFQ==;
+	bh=4ZLIaINrVfLQQKCypvaSshYOGm0orN8MKFB1pWx4QDs=; b=L26G7iuh+LGY+2EhrOPu2ZtG6z
+	Pbgd3I21mVxbaPab6cDFB51wJIXwHe8JOKyOs3PWf8UilrWvNkHFvUZv5KljlksFO1JnDAQ73zOKA
+	L7pOBm7vKukZbbiSY4I1TTlfqdFUxY8UB8mnwg0+SGGYMxycBFwS5BOaFyz+RsO8f8JNMRBL5V5vW
+	sh9Ly1cJ5jC85frY17dm3TZ+e/2nie1O/7TJci8xMaF8IfER496sMMHggI7ZfnrTgClohHQNTsa1B
+	794kpGKwY6u8XEKyYgAT9+raCLTFEFqv72MyRC70synbkzEQNOssQzv1uoLOkg5fMntmnI6fLc9Ur
+	LkO7ZydQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYVih-00000009UsS-3Zsw;
-	Tue, 01 Dec 2026 21:49:03 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYVwF-00000009WCv-1jPn;
+	Tue, 01 Dec 2026 22:03:03 +0000
+Received: from mail-francesouthazon11011006.outbound.protection.outlook.com ([40.107.130.6] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYVig-00000009UrA-1fA1;
-	Tue, 01 Dec 2026 21:49:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 710406060D;
-	Tue,  1 Dec 2026 21:49:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B2A1F00897;
-	Tue,  1 Dec 2026 21:48:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796161740;
-	bh=Kx1Vot91SR9+0SvM9ESsju92PXyi67PrY13T2mj08Ms=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=LotOOnFAFhGWkIran9NdzX9ivxemwMv9dE9/ZHgxdIKkjGA6IzjtPI6k6+/kt9JSD
-	 ynv57Yu5gSuSWWa0YhRDJ06KcpCgEXhcK2U1LY2u9gXUNEaIAUqC5ZuYmCSPkGMAQz
-	 kVR3NYr6gXns/havmeXq40d6gfQvu8Nhok5UhutI9Iltn1cponPx0vkOdlfHZ8nyo6
-	 aT4dJHaZhO+K4I3/iUMrFMG1g+lk30pukPvFvcjvc/LrmbUeIseJ8boUx9pXXBDF94
-	 tU4nTMZWp9+z6rxF3RQYPEYP6gjMFlGcGUWsFq8NlA9uC//WjmPbZS1gVsxX559hb2
-	 ZtLn7mrY/Wm1Q==
-Content-Type: multipart/mixed; boundary="===============2008535801873605411=="
+	id 1xYVwD-00000009WCa-0Hik
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 22:03:02 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Zcec+hFVt0Qgrs+1NHItCxYkXKnB++VXdiSzf3Wvi00zfcNR6/yMvvpQbbi56I8IPKcUIndwzLph4c6ujcyzCrID8juyg8mh9EncNwYaKLXh1C+kfqGcp1RQg/pf1Lccg+4vRI1ih5xEFAsQeu0McqXoylhf3ENbA9GCRjBFwLo/7WdFJofSSjqkMmOdRQfLT7fxwAdT+eiI4hlw0VU2MMzMuyIeCcCqxWzXW4bbXsBWwP7DZSrNE+RfH6NLSUM1m2SPfu4bsQDchwkoMRHFzn/GCUkkP6TTauiVBTv//Yn+i2ACCcRsDQ7XMj3kW+dI1/fl0cx5pdW6P9+BPWPSlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4ZLIaINrVfLQQKCypvaSshYOGm0orN8MKFB1pWx4QDs=;
+ b=MxplNd3mGW5a/EJnr8YjDW9CE3N44uNNH/yds8a7qPeCaxNqc2AlwYkJEvDv/mpv7RPokaP56bugcIMvJjxw3itXMJXoyNFH2yZv72JljyzjgZdgezfm1FYaaPbniH4VLHuFo/IGKlQfvCijoDMED1fLGiPbcQlfiINingasNlZtTjtWJWBcNsMeoRRrogrd7PDbNRI1l15DCuZCJPiKzVWoi9W99LxUzigS1902Bb63b1MwbU0/RBS42VjtyLUjRDFmSe5TP1zqdXH04ZOHU3VtLkoZwDCmTvOgy2hu+gmWIRGqp5HuwZCsy446kFOE0rY0q2apEJbQwakjW2CGeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4ZLIaINrVfLQQKCypvaSshYOGm0orN8MKFB1pWx4QDs=;
+ b=Coj0RbcpgmuXZpSQm5euTRsU73hz+ewyRUU6bKbxyau38goEe61ITDl0OoU1Ov0fndslFNC0FEKAmmZbEbFi3QvU79o6ThKcKcyofTsdm7dI36dVSckPrAa6m9MTBItvzWX9rQS6dAxwtk+CEW290n8HQ4EUMspGq6TQt4rO5Tx0/7s1CEIGGOjcmpAsW/Gl31bl0K0KXpYo1mmdYBxYlaTWmBiAABelZaCmh6GG5sSLLeYSl7Ts0ekkEjzta0AApS6Vi4X+PF/IqrIPzmS0Tqc6aFfDgzLTbObQqDAzRWaiYr6q48MgCnEP9LyQnw/O1u4UB+bOzLtggg5Vvd1cbg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV2PR04MB11141.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
+ 2026 22:02:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 22:02:53 +0000
+From: Frank.Li@oss.nxp.com
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Ye Li <ye.li@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Jacky Bai <ping.bai@nxp.com>,
+	Joy Zou <joy.zou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 0/3] arm64: dts: freescale: add i.MX937 FRDM board support
+Date: Tue,  1 Dec 2026 17:02:47 -0500
+Message-ID: <179616255915.3222451.5006674592718115923.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261120-b4-imx937-frdm-v2-0-5e27ceec02df@oss.nxp.com>
+References: <20261120-b4-imx937-frdm-v2-0-5e27ceec02df@oss.nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CPCP307CA0006.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::8)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <c62f3fc27856984f9986e1088779275588d1415994f458b14d3590fa186d459f@mail.kernel.org>
-In-Reply-To: <20261201042201.3199928-21-song@kernel.org>
-References: <20261201042201.3199928-21-song@kernel.org>
-Subject: Re: [PATCH v3 20/22] powerpc: Mark helpers called from noinstr code notrace
-From: bot+bpf-ci@kernel.org
-To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 21:48:57 +0000 (UTC)
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB11141:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 8049ec04-33ad-43d6-bc64-447c3bd378af
+request-id: 0bc7bb61-a3ef-4c95-1961-08df4ff6d960
+X-MS-Office365-Filtering-Correlation-Id: 0bc7bb61-a3ef-4c95-1961-08df4ff6d960
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|1800799024|376014|7416014|366016|261022075727099003|261021123027099003|921020|11063799006|56012099006|10067099003|261009223027099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: AjJ0TJx+voVsmqv9fFIsTX2xyUkxJMxiEHcTueXPGpGmgr+TctYceVf0Z8Jnkry2A0U4an11cb1C+YPRee1Fp0ygYBr57UkYqj95SXIBAjkMzyDOLpoLdlRsL7cjRjrzU7Wlgbt9U37wja+CP1FQpLlxTQsCcXVmX1bHaMPyuenEu02Z9T9vzm+h1l3YYc9ttsRW25gHCfi3cqnzW1yXzy83VqNvjxldgiEUeXJf2jqFaRGg3fU/806ZxKD3hM3Tat0vhYujfM0WNid5l2gUU4B6PCfqi9HQrWQgiae77LK9vg9lg3S+dAN7hQKQb/vt9InifyFHzjaxA0PJ+ZjyyVuQGmkHWt876XPeJUSKEDwzBhkYMp145AmXTS+jJqb7GpL3F2kq9vFrmP9GwDAB66tx+SR7er/QmLm/QdO8EOU5TuAHiisiWOSl48SUVdxp0bicPBuH+NEQThGEgSsYPnlYstysItL3NTecneOLlyqioDLpYUrasjI3FVYmpv9o0E7PULmRD4DBAY34MLChx12TcD1ac7bvcbk0REJ9sHJO6xPkHiRUwSWH9VBxLJiF0oOMDKY9r40nJprVCjX33Rbn9NnJJmz+uBnVEDKQTkDeEJv7giCwjj0oD+Y5Ui6jIbPT4TqVBTGXWFMwpX0FM0U3MouoMA/FY8xB4jpSzYfltuw2tWh3dxOvk2KM6wYkqCFDKMhiIiEjanqZRPNr5A==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(376014)(7416014)(366016)(261022075727099003)(261021123027099003)(921020)(11063799006)(56012099006)(10067099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YlYwaFY3bmc4bTN3eXdjRy9PQkNzc3JDN0d1K0FSSk5QbDZ2a1hTNU82YXdu?=
+ =?utf-8?B?cHE3TlZqWHd5c0t0N0hHNkh4emIvajNHVWpyZTdEQnBSZ2RlaXdEQTZpcVJs?=
+ =?utf-8?B?WVRTd01rM0lUVkRiYmlad1lqNW1uTitnUFVwcUpZYjBJMjBGNGI3dEdwcW11?=
+ =?utf-8?B?ZmZrUGVXSG1oZDhHUjlNVzFPYWhub2dBNk1UN1Jyc2dVOHpLUG12ZytnbVJB?=
+ =?utf-8?B?TmRNV3F5ZlBtV2xQZHpXaEl2Zy9UU0tBcURPb1BsVmFaYXA4Mk5ZWnp6Nzhr?=
+ =?utf-8?B?Tk1HVXg5ZnBqakxUT0IwRVlWRHdRd25lazJsMVpwVEFIbkxkbVhRVVN2ZUt2?=
+ =?utf-8?B?WkkvRFNuWHQvYkZNZkJqUmhQK1VDYjZGTlJQakpyUVJ5K2w3N1FHdUNjcHIv?=
+ =?utf-8?B?VUxqRk5qRFlBdTJWbW1HOWFRaHEyaWd2N1VmakpEck5GeGpGSXV2L0lsaEt5?=
+ =?utf-8?B?OWdYQ1MrRFdYTTd6bm5VTGFuTXZVQ1gyR2Y1UFJtM0JKbFpuN204NnhHV1FU?=
+ =?utf-8?B?WHg3em50QzJDTWMyRWhxYWs0b1N1U3BIbll1QjlOZWpUcDJWWU5lZjFiNkhD?=
+ =?utf-8?B?VzlEMHJnaWgwNGVqYkVjcytodkxBWFdmSmFkdGRtT09XckNqSzRWQ2FuMEpR?=
+ =?utf-8?B?RFUybXBHQWVLRVhJSU80RXo2SUp4TFdFbTJtN1pZS2pwd0J2TzVGakUyblpF?=
+ =?utf-8?B?eFd2dko1RnBPYVFkaTB2KzNkWHBDazZIWVdrTXE5REZVSkNGczllbGdwekxY?=
+ =?utf-8?B?NHhscG54V2RaeStrcjBuL3hOS0tjMFBpYmhtYkMraHZZR1JWaXNWS25sMEEr?=
+ =?utf-8?B?Z2oxR0lQUk01UURNdHBDa3lhNVEzL1BMNGxUY1ZlRXA5MWUxaFpnZjBXR01B?=
+ =?utf-8?B?SEhza2tJbUZyTkovUGdKQjIwbHVNYzIxNit4WFpPV2VPaVgwaitOV29ia095?=
+ =?utf-8?B?Snpza0JUSElFM0FZWXhqSDArb1dPTnUxUnlrSVlOODRJQjBRQTdHSjZnVGhJ?=
+ =?utf-8?B?ZXJYQUxUZHkwZjJ4N0tpdTJiSG1WTWhvV3cxR1UzUEJXb3ZLYmsxSEhtTUx4?=
+ =?utf-8?B?cktyb2oyUmRyck1NbHZqTWhLOWNxZ1V1U1U5dWFkRm1iaFpvMW9mZTFuY1cz?=
+ =?utf-8?B?Y1hqTkhDT01tZFc3Q3FNems3UmFEN0V2dk1US09aalZVbkUzL0w4WllxQ0d1?=
+ =?utf-8?B?N2hBUUdmOXA2cEp6UG9WSGVpVjFPMXRZQXpacjV4WWxFeTl5MVF2YUJoMjhZ?=
+ =?utf-8?B?M1RsSFEzN2JtdjU3eW5ENm5XWFpPdjlMdExrL3hWdWNkZFBxenNQYlQvNUIv?=
+ =?utf-8?B?VThkVm1DQmIxN1Q1bU9HenJSR1l0S3M0YUQzNGVRckRhYk1PSVA2UTRqNXlK?=
+ =?utf-8?B?czdzRStmb0ljMWVlSW54SnB1djlJdmZRQXZhd2JJbEExL1hSVHF3UG9saFd2?=
+ =?utf-8?B?eDJ5aWdzTnB4c3JhYWR6STk5R0h0RW5hMnUrMlBGWWV3c1k5Z2doMkZla0xP?=
+ =?utf-8?B?SE5iTFF6clZBZHhxZDNGRGNYRnZyYUpqbFhla21IbjJTU056TlFPeDRlVWRG?=
+ =?utf-8?B?dC9qNUNEbDVja1N2VlVMMGV3UGN4WTVaaXdJVnRhV255NC9RekQ1UHg3QzVx?=
+ =?utf-8?B?djdQYnNjN1k1ajFhRFpubitCTmNXeUdxN1ptalppd2trNWJuLzRsNFIzY1p6?=
+ =?utf-8?B?TnZJZGdLUVBmbFhkaVhSVHNIRHlIS09pWkRXZnQyNmFuUWhTelRSU2tHaXB3?=
+ =?utf-8?B?WTVYVTZWU1FFcWt0UnB4dUhOZ3QwZ09xK0tnWDBESTl2c2N5bGVVTnpYSCtP?=
+ =?utf-8?B?a3BVOEd6NURVYVcrQzMxYmJ2cjJ3RTVVdkRVZDZzSXRNU2ZBb2Q3T0F0ajVp?=
+ =?utf-8?B?N3B6d2pIMXRLQVhuNXBXanlZWHY1MWlqVEY0ekwxOFJmVEM5VHN3VFIxMFdW?=
+ =?utf-8?B?WlNVVnYvYlVJWGJpb1ROaEFnTEk3bHgwSkhYeXdtWncwaEZqMGtnNzdXOWdt?=
+ =?utf-8?B?K1dCeU0vSE9NQ1BvQ0xjRFlZbmpNSVNNQVpHS2lHQ3VyczVja29JZXczZzVP?=
+ =?utf-8?B?NkFxa0tXdzNDWjFpdHhGNjcvTUFXVUhWUkJERGFPQ0c4dXJ1ckZTY3dPWFkv?=
+ =?utf-8?B?SXU5SVlsZ1RZNGpmNmVoeDNLUjJ1QXVwb3c0VnRMNXNGUUZNZWQzdkYrU0U1?=
+ =?utf-8?B?ck9mK2lXamJINWd4ZzFWQVJrSHhFVEtVbHZqZjkraTFyU2c3VVdSNXlmOUw5?=
+ =?utf-8?B?S0JtaC91Ty9qeG1aZTlvUWJxQlVUUTBFeXZYUGFGRGwzTmFzei94ZHM4KzI3?=
+ =?utf-8?B?NTFvcktmcmM1MlhpY2NrWjZYdjhQOStvZStXRVN5akZBVFVGMXM5K2RwK3dC?=
+ =?utf-8?Q?Haho2SReKqDNhB21B/JMdjnL66LNkyMSn+N4K?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0bc7bb61-a3ef-4c95-1961-08df4ff6d960
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 22:02:53.8453
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Trn4/NmBd8adoiJM+8b0HZR/Otr0gXgNrI5cBtHa3O7aWF5/3GORwOwCis06SPpKmQWaLRWfXN5JZSlrajKhtgZtn3XCni19r2MZhmwK06iaVvOaSCMauJtTYl6T5y4S
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11141
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_140301_133840_5D4308C6 
+X-CRM114-Status: UNSURE (   9.50  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,79 +159,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2008535801873605411==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-> powerpc: Mark helpers called from noinstr code notrace
-
-TL;DR:
-- Nit: modified declarations still use __inline__ instead of inline, as
-  requested on v3
-- Question: is notrace on unused poll_pending() needed, since it still hits
-  hcall tracepoints?
-
-> diff --git a/arch/powerpc/include/asm/atomic.h b/arch/powerpc/include/asm/atomic.h
-> index d1ea554c33ed..60af4f955d99 100644
-> --- a/arch/powerpc/include/asm/atomic.h
-> +++ b/arch/powerpc/include/asm/atomic.h
-> @@ -24,7 +24,7 @@
->  #define __atomic_release_fence()					\
->  	__asm__ __volatile__(PPC_RELEASE_BARRIER "" : : : "memory")
->  
-> -static __inline__ int arch_atomic_read(const atomic_t *v)
-> +static __inline__ notrace int arch_atomic_read(const atomic_t *v)
->  {
->  	int t;
->  
-
-Christophe Leroy pointed out on v3 that include/linux/compiler_types.h says
-"New kernel code should only use the inline spelling", and asked for
-__inline__ to be changed to inline on all the lines this patch modifies.
-
-Could the modified declarations here, such as arch_atomic_read() and
-arch_atomic_set(), switch from __inline__ to inline?
-
-[ ... ]
-
-> diff --git a/arch/powerpc/include/asm/plpar_wrappers.h b/arch/powerpc/include/asm/plpar_wrappers.h
-> index f2b6cc4341bb..dd45f632272d 100644
-> --- a/arch/powerpc/include/asm/plpar_wrappers.h
-> +++ b/arch/powerpc/include/asm/plpar_wrappers.h
-> @@ -13,12 +13,12 @@
->  #include <asm/lppaca.h>
->  #include <asm/page.h>
->  
-> -static inline long poll_pending(void)
-> +static inline notrace long poll_pending(void)
->  {
->  	return plpar_hcall_norets(H_POLL_PENDING);
->  }
-
-This isn't a bug, but is the notrace on poll_pending() needed?  It has no
-callers in the tree, and the plpar_hcall_norets() it calls still goes
-through the hcall tracepoints.
-
-By contrast, cede_processor() just below uses plpar_hcall_norets_notrace()
-because tracepoints cannot run inside RCU idle regions, so notrace on
-poll_pending() may suggest it is safe to call from such regions.
-
-[ ... ]
+From: Frank Li <Frank.Li@nxp.com>
 
 
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+On Fri, 20 Nov 2026 19:09:47 +0800, Joy Zou wrote:
+> The i.MX937 is similar to i.MX952 in terms of hardware design, so it
+> reuses the i.MX952 device tree as its base to avoid duplicated dts nodes.
+> 
+> This series adds the DT binding compatible string for the NXP i.MX937
+> FRDM board and the device tree support for the board.
+> 
+> Compared to the i.MX952, the i.MX937 drops the local dimming and ISP
+> blocks and runs its Cortex-A55 cores at a lower maximum frequency. The
+> PCAL6416 GPIO expander is at I2C address 0x21 on i.MX937 FRDM, unlike
+> 0x20 on i.MX952 FRDM.
+> 
+> [...]
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46748297297
---===============2008535801873605411==--
+Applied, thanks!
+
+[1/3] dt-bindings: arm: fsl: add i.MX937 FRDM board
+      commit: 06ee26e4ad9395600f64293b5079a4c7c53d88b6
+[2/3] arm64: dts: imx952-frdm: model CAN/GPIO selector as gpio-mux
+      commit: 69d1f962d7393c09de88f2d2aefe6335b23274bc
+[3/3] arm64: dts: freescale: add i.MX937 FRDM board support
+      commit: 3492dafd09c444461205628602ceed56cb2b6018
+
+Best regards,
+-- 
+Frank Li <Frank.Li@nxp.com>
 
