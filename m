@@ -2,84 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08192606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFA4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U5q1Yzbg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hx+m6UTH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kjRt94IQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lsuHpEDt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1as/dkIbPU4bKMwXiouMrMhxm1U3rIZCb8wZd7c0rN4=; b=U5q1YzbgNRli/F
-	XEPrNqtyF8bu/cDi0RRaM4sEHEkFzXwFQKsqRY3XJfuNQ78t4pHPd6LOxYZ8BUSxZGOARRfOc3I8r
-	9yWWietZKpUJK15NzmMyXgAsPazsbSOyikuDd14CE8e2wMrDr2q0vu7jdf4K19aWR42UruT+h4FsR
-	KUkMJK/EnrFz1T+B8X/u64dHMtkv/HGAYIuUp25p+yYA3Z4Z/LwKpwe/j8fxpPgeU0/RR5ZN0zZ4V
-	Y5alryaBzZQo+ReTZmjYBQJiOzA6UjQOtRIdFrq50NotXN6KTzk6ZNEfaeOdQyQc0AoDo2dumjS6h
-	xl1+beXDj+dVZgNhPFfQ==;
+	List-Owner; bh=9gZUsZMi7XC4A995GRsc1XNFDdgSXUU4PIkIX+r3ABA=; b=kjRt94IQkmDV16
+	KOkbLNPu9INOaGm+Nc/jAE+oEFjyivvL20K8zQ4LlAyBKqeXsc9SJ86boIxRG+hsp70dziieOwgOn
+	v7OLorUodfSLIbcgv7yj9c8o2NIgCXU2t2cbe5Elxj31tqx6vgieQbtfWHPdkTPCP2lNzP2kY9bwp
+	Gr/+ixhNroN/AyieDnRBgve/BwUZbTbcuLMZnri4SIZucPdq1NwAEbLb8xWk64p1DQEiWFYLoFpgS
+	wvkh1QITan2KGCl8jEIDeiP/8oQHKFDmtrrQli6R6kLmq5rh0lwcPWPRyVHQJnrLmGJ9HIYdRb/hb
+	oNqFase6O/b/wc/zCvgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD4E-00000006EFQ-2RkL;
-	Tue, 01 Dec 2026 01:54:02 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+	id 1xYD4F-00000006EH4-3WXx;
+	Tue, 01 Dec 2026 01:54:03 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD3T-00000006Dd9-3x1c
+	id 1xYD3Y-00000006Dh9-14GY
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 01:53:19 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so74756395e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:15 -0800 (PST)
+	Tue, 01 Dec 2026 01:53:30 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso100153195e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796089994; x=1796694794; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796089998; x=1796694798; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1as/dkIbPU4bKMwXiouMrMhxm1U3rIZCb8wZd7c0rN4=;
-        b=hx+m6UTHB+Eo9/dQJfHMP9e7/bNll44RmJaZXzMsMRZNZ/7QbFPvX1C8PzsPNJA+yK
-         BhE7R/esLxg1XiX8phkqBtbMUYkByIlh6XDdTfwbxcLJpuCsXCy/gFvmxsrTd4k/cZ2w
-         pJHgavytcsaXKYbn4v0OiesbDyRxDg2NSbQizHT1SpXK4segUOaaUwH+Ok7i+/MqVNe5
-         C4o4fQqrPF1at+aRTyc5fJqd2iC3WBoGvuhnKBPOKs6TrMlTFBNbe5vXKp5tJmQ6h2Mn
-         cq2rFKtaw4Ib2tuftyjTlk4jGdiwX3gDG2egvLOOCH0gIAeF3Ai4V6Gtwm095ChF9+dz
-         1GHw==
+        bh=9gZUsZMi7XC4A995GRsc1XNFDdgSXUU4PIkIX+r3ABA=;
+        b=lsuHpEDtyog4332vQHVZidQ641u1UXludaZDr25JRbHeU8GgRbGFMnADGJL5TDHklc
+         /3cquLeJSrc+B6bYDkORArBK4toluINP4yPmtc4cWS0bL1Cml6iCHVCquvOAiy1uM5eA
+         gRqS0PpWCED9IJRYg8LFF9fH2UMXuvXDBS4phUF2vQqlb849ik4B9H7p9grKZGtqlJea
+         PGuv+6bsfx7JLJv3smn0EzhehoSLanNrC+DA2jod0/CTGYUm5VcR0DnY3egAna4TCK/W
+         cE4h7VRiK8BiH04+ajIGSacgGr32xtqUJx/yss9VCntuipKUoKzSUgJkgbTMJL44Mjj7
+         KmLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796089994; x=1796694794;
+        d=1e100.net; s=20260707; t=1796089998; x=1796694798;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1as/dkIbPU4bKMwXiouMrMhxm1U3rIZCb8wZd7c0rN4=;
-        b=AsJ+Fjmkn/tTgFyXbR6A+GlWW+oAVbVNlqO5RDLIKEq2ggaPuxV/6KPWFk9HF/Z37j
-         V5h8fGrWKdQOckbaFBZWsgfH/ml3CiNKknlfItELeixQFRV3iV/QKpCdIfF+PAeNZf9L
-         jDwnUVkHMFCcZOfXFq+r1JjxdShlpwWJeOOuKTCS9v0FqIYTYmwyvUguTmYuFA1IR885
-         +89sbQTlLfdR3F0ImGVbAD/Pn7Y0zXrqaRPKleMv5hvnWLdLgTRkgRRrLaXLS7DqtABR
-         Q9Xa/wElSJhkFDpcRloiLwzRt4wov751aHpNeQZubdch4liyn1i/7ZozFonKzMWQ3eKz
-         s/AQ==
-X-Gm-Message-State: APuU4Z+OEKDwU/hrdh9P8HiJo5Rlqf0Czoe/RQgwOBUjCRae1+zr7hWE
-	sfW6opsilU2WL1O/2tRRTyWgqVXnKicEuofxbr1Y8xSw36XV61coSH9NNjHSHWi1EPM6m528
-X-Gm-Gg: AZFdTZc1xs6GyXiPh+RP5iQJhpDOo1m94VRRq5nwjRLA44iLKhCa74VzmnL5ogETLr+
-	FJRF+da6dtlJCvyUAl7FUNHq2clnfByB55TpZYm1FibTjElFEvRiqpvvsrIATrIySpulUBJaPXQ
-	cnWsjRtHlcGjSgF+nf65fK/hXmUi8Ylvu6RddzmQcEK5eaG3CIWQvoqZOO1y61LmQDXUFKUMuNk
-	VPp5VXDQKUrrIBDrY1h4EfXeJgvvyN6IkITKK7U6vlCLYKPA2uu5nUudtAaijX/+sKohEJd3uXO
-	if4TC8G4Tk391NDdbXYb7yIbV/ibi2IzFLCe+v6gfnH9wh0s5RpMMZXizuTM4qWNuwqyyjXU5II
-	s1V1eH5pZpzJrhHoyR9R66Dy0UgKTvlE3Tob8Dk3BudaBdunglO2he1h4pMfUOBDavZzsX7BCSI
-	9z04Vqq4IRQyswxS2YEVAlcxVztisW2hTR0Fe9Te6Er/0EW0NAhBQ3+Qg8XwaqqFUkTkd3jK+rV
-	OtpL15FRliN8m7XpnjzG7fLV11sQJOYrQ17lTid+HWCpHWsdQ3Sn0NQ3TKS0D43G3KGAvW6oG4K
-	A+ci3WWGVAYUe+tYuW2EX+scofW3rj2kgOpvHg==
-X-Received: by 2002:a05:600d:8449:b0:4bb:8e95:8ce1 with SMTP id 5b1f17b1804b1-4bb8e958ce4mr521243055e9.23.1796089994105;
-        Mon, 30 Nov 2026 17:53:14 -0800 (PST)
+        bh=9gZUsZMi7XC4A995GRsc1XNFDdgSXUU4PIkIX+r3ABA=;
+        b=g/eBLGWZYQDU7UPkCdzyOyDjS6Vog53G8K+H/clSrUEG7CJ4aaufItXXKaQVpv4Azr
+         5yPEFtgwDhLCXTSfBuSrh2qQT9ybygWStueclC0VhpZJIEeSCpxzDokpJeqL9qT1Z/WB
+         qnWf6Squf/00cXPGcMdLZ/1TfpZOSJwbPKrwtTCA/EtwJINJzrPKODi7dIrHAIAPYCXI
+         uRvHoUlhCR9hHW19vjlSgbabmWkG/oYgVnThUw58DPN9+U6GIHKGD+k9Ug2ZM7VSY1Iq
+         nP0iYH7Gi54lgWN6nPHG0vbG6QkTaTZJodHZCgH3gJYwg079krOscsvAelOoB7gMN00c
+         xlsw==
+X-Gm-Message-State: APuU4Z/4OqMCn+Z8xnlZWpNlt1i9K3A7u1zFTC5trmR9ZsL6bFnhP7II
+	57x7zSpQVaxVZuZIQBILgyi8acONFyOg7FgaXZv1GrRufEpRbYfV/iHOeFKWPPTlGVk4PKoP
+X-Gm-Gg: AZFdTZfuPYBK0c6MYhv/TaMyFF9Pv79KjIM60xMCn2NvQTaTxlPHso1vuvUIpP9P4Zr
+	TUksQW4HBjNmYNPetbfLLNkGx2jzU6GPc2dM6no31iWqnOCuk0Uu2a8Wmvc3JBdO/zblXU+F/9V
+	tCxC8NZPb7MBlRr/4NvV0gotXeQcoNOd8No8wm4xZk5ouoyjmTckITQjfPuvKyPhVuIlj7b4vkM
+	KmKtaDcJ1ZzuJr8HmmSGiUGHG8d2gvp1oqA3tWkcuTY8I+mSbBeZRH4vU0N3kX9RpGBUotwNXq8
+	qRdTRY7H7p5aXgtWjIxLhr+EziigSYzRgDzXIad/U3LgWYLwNUhGh/HdOujm4dIIp0mN6MBeX1l
+	vqeVDqxZZMFvQA355FLmzOpvMEB4b6rhdE3mhhoEQLH9F3gNYfbaT/MBuYQ9Cfzy9Z2s5JEswPz
+	6O4RCFQ9I/40EAxiV1oMlR/GxzWPxoV0YgpC9WGXCy2VrKlCXUf1/GqDcVJSIyFgzXwkr8mcmxJ
+	lISoY3xnq8BT+oJX79WBB7nfSBd8aYSe0blLbS12bYl7FG29V0s/EdaDcC7lux5e3GqFSum3XEW
+	so4a72Vd23mVhlyJHhN2BJki0s7Bu5wKgGlfBQ==
+X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bb88804d58mr806651915e9.9.1796089998301;
+        Mon, 30 Nov 2026 17:53:18 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:13 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:17 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>
-Subject: [RFC PATCH v2 17/43] arm64: Parameterise early pgtable size macros by page shift
-Date: Tue,  1 Dec 2026 01:51:49 +0000
-Message-ID: <20261201015240.1017259-18-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 19/43] arm64: pi: Select the page size at runtime during early boot
+Date: Tue,  1 Dec 2026 01:51:51 +0000
+Message-ID: <20261201015240.1017259-20-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -87,9 +87,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_175316_197927_F9EFA951 
-X-CRM114-Status: GOOD (  20.20  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261130_175320_538622_2A472A84 
+X-CRM114-Status: GOOD (  30.53  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,360 +110,923 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-The early idmaps and the init/swapper page tables are built in static
-storage that is sized at compile time from the page size. With boot-time
-page size selection that storage has to be big enough for the worst
-case, whichever page size ends up being chosen.
+Make all the early code between the entry point and start_kernel()
+independent of the compile-time page size, so that the page size can be
+chosen at boot. For now the compile-time size is still the only one that
+is allowed, so behaviour does not change, but the range of allowed sizes
+is widened by later patches.
 
-Make the macros in kernel-pgtable.h that determine the storage
-requirement (SWAPPER_BLOCK_SHIFT, INIT_DIR_SIZE, INIT_IDMAP_DIR_SIZE,
-INIT_IDMAP_FDT_SIZE, IDMAP_LEVELS, IDMAP_ROOT_LEVEL and friends) take a
-page_shift argument, backed by new __ARM64_HW_PGTABLE_LEVELS() and
-__ARM64_HW_PGTABLE_LEVEL_SHIFT() helpers. Evaluate them for each of the
-4K, 16K and 64K page sizes within [PAGE_SHIFT_MIN, PAGE_SHIFT_MAX] and
-take the maximum, to give IDMAP_LEVELS_MAX, INIT_DIR_SIZE_MAX,
-INIT_IDMAP_DIR_SIZE_MAX and INIT_IDMAP_FDT_SIZE_MAX. The linker script,
-map_fdt() and the idmap_ptes/kpti_bbml3_ptes arrays use the _MAX values.
+probe_init_idmap_page_shift() picks the initial page size used for
+init_idmap_pg_dir: the largest size supported by the hardware that is
+also within [PAGE_SHIFT_MIN, PAGE_SHIFT_MAX]. Once the MMU is on, the
+command line is read from the device tree and the requested size is
+filtered by the same range. If none was requested, the configured
+default and then the initial size are used. If the final size or LPA2
+differs from the initial setup, remap_idmap() repaints
+init_idmap_pg_dir and the FDT mapping for the new page size.
 
-With a compile-time page size only one size is in range, so the _MAX
-values equal the previous ones and there is no functional change.
+To get there, compile-time decisions become runtime ones. map_range()
+and create_init_idmap() take the page size from tcr_el1.TG0 (or an
+explicit page_shift), and the output address encoding for 52-bit PA is
+chosen accordingly. The TG0, TG1 and DS fields are stashed in
+tcr_boot_fields so that __cpu_setup can program tcr_el1 on the primary
+and secondary CPUs. __enable_mmu, __cpu_secondary_check52bitva,
+offset_ttbr1 and cpu_has_lva()/cpu_has_lpa2() now check the installed
+page size rather than the configuration, and the LPA2 detection in the
+override code covers both the 4K and 16K granules. These checks are not
+in hot paths, so the runtime approach is used even for compile-time
+page size builds.
+
+The static page table storage is still sized for the compile-time page
+size.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 86770c1aec367c208caca554f0be7f3a2f9ab17e)
+(cherry picked from commit 4b79790f74f2492dd8c876af3e9dd935c02195bf)
 ---
- arch/arm64/include/asm/kernel-pgtable.h | 150 +++++++++++++++++-------
- arch/arm64/include/asm/pgtable-hwdef.h  |   9 +-
- arch/arm64/kernel/pi/map_kernel.c       |   6 +-
- arch/arm64/kernel/pi/map_range.c        |   8 +-
- arch/arm64/kernel/vmlinux.lds.S         |   4 +-
- arch/arm64/mm/mmu.c                     |  13 +-
- 6 files changed, 129 insertions(+), 61 deletions(-)
+ arch/arm64/include/asm/assembler.h    |  50 ++++++-
+ arch/arm64/include/asm/cpufeature.h   |  33 +++--
+ arch/arm64/include/asm/pgtable-prot.h |   2 +-
+ arch/arm64/kernel/head.S              |  40 ++++--
+ arch/arm64/kernel/pi/idreg-override.c |  37 ++++--
+ arch/arm64/kernel/pi/map_kernel.c     | 105 +++++++++++----
+ arch/arm64/kernel/pi/map_range.c      | 183 ++++++++++++++++++++++----
+ arch/arm64/kernel/pi/pi.h             |  61 ++++++++-
+ arch/arm64/mm/proc.S                  |  24 ++--
+ 9 files changed, 434 insertions(+), 101 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kernel-pgtable.h b/arch/arm64/include/asm/kernel-pgtable.h
-index 91f3b6691c9f..3f24f2d0829a 100644
---- a/arch/arm64/include/asm/kernel-pgtable.h
-+++ b/arch/arm64/include/asm/kernel-pgtable.h
-@@ -12,27 +12,38 @@
- #include <asm/pgtable-hwdef.h>
- #include <asm/sparsemem.h>
+diff --git a/arch/arm64/include/asm/assembler.h b/arch/arm64/include/asm/assembler.h
+index 020670814bda..fc9659c64848 100644
+--- a/arch/arm64/include/asm/assembler.h
++++ b/arch/arm64/include/asm/assembler.h
+@@ -564,6 +564,14 @@ alternative_else_nop_endif
+ 	mrs	\rd, sp_el0
+ 	.endm
  
-+#define PGTABLE_LEVELS(page_shift, va_bits)				\
-+	__ARM64_HW_PGTABLE_LEVELS(page_shift, va_bits)
-+#define PGTABLE_LEVEL_SHIFT(page_shift, n)				\
-+	__ARM64_HW_PGTABLE_LEVEL_SHIFT(page_shift, n)
-+#define PGTABLE_LEVEL_SIZE(page_shift, n)				\
-+	(UL(1) << PGTABLE_LEVEL_SHIFT(page_shift, n))
++/*
++ * Retrieve and return tcr_el1.tg0 in \tg0.
++ */
++	.macro	get_tg0, tg0
++	mrs	\tg0, tcr_el1
++	and	\tg0, \tg0, #TCR_TG0_MASK
++	.endm
 +
  /*
-  * The physical and virtual addresses of the start of the kernel image are
-  * equal modulo 2 MiB (per the arm64 booting.txt requirements). Hence we can
-  * use section mapping with 4K (section size = 2M) but not with 16K (section
-  * size = 32M) or 64K (section size = 512M).
+  * If the kernel is built for 52-bit virtual addressing but the hardware only
+  * supports 48 bits, we cannot program the pgdir address into TTBR1 directly,
+@@ -580,12 +588,16 @@ alternative_else_nop_endif
+  * 	ttbr: Value of ttbr to set, modified.
   */
--#if defined(PMD_SIZE) && PMD_SIZE <= MIN_KIMG_ALIGN
--#define SWAPPER_BLOCK_SHIFT	PMD_SHIFT
--#define SWAPPER_SKIP_LEVEL	1
+ 	.macro	offset_ttbr1, ttbr, tmp
+-#if defined(CONFIG_ARM64_VA_BITS_52) && !defined(CONFIG_ARM64_LPA2)
++#if defined(CONFIG_ARM64_VA_BITS_52)
++	get_tg0	\tmp
++	cmp	\tmp, #TCR_TG0_64K
++	b.ne	.Ldone\@
+ 	mrs	\tmp, tcr_el1
+ 	and	\tmp, \tmp, #TCR_EL1_T1SZ_MASK
+ 	cmp	\tmp, #TCR_T1SZ(VA_BITS_MIN)
+ 	orr	\tmp, \ttbr, #TTBR1_BADDR_4852_OFFSET
+ 	csel	\ttbr, \tmp, \ttbr, eq
++.Ldone\@:
+ #endif
+ 	.endm
+ 
+@@ -837,4 +849,40 @@ alternative_cb ARM64_ALWAYS_SYSTEM, spectre_bhb_patch_clearbhb
+ alternative_cb_end
+ #endif /* CONFIG_MITIGATE_SPECTRE_BRANCH_HISTORY */
+ 	.endm
++
++/*
++ * Given \tg0, populates \val with one of the 3 passed in values, corresponding
++ * to the page size advertised by \tg0.
++ */
++	.macro	value_for_page_size, val, tg0, val4k, val16k, val64k
++.Lsz_64k\@:
++	cmp	\tg0, #TCR_TG0_64K
++	b.ne	.Lsz_16k\@
++	mov	\val, #\val64k
++	b	.Ldone\@
++.Lsz_16k\@:
++	cmp	\tg0, #TCR_TG0_16K
++	b.ne	.Lsz_4k\@
++	mov	\val, #\val16k
++	b	.Ldone\@
++.Lsz_4k\@:
++	mov	\val, #\val4k
++.Ldone\@:
++	.endm
++
++	.macro	tgran_shift, val, tg0
++	value_for_page_size \val, \tg0, ID_AA64MMFR0_EL1_TGRAN4_SHIFT, ID_AA64MMFR0_EL1_TGRAN16_SHIFT, ID_AA64MMFR0_EL1_TGRAN64_SHIFT
++	.endm
++
++	.macro	tgran_min, val, tg0
++	value_for_page_size \val, \tg0, ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MIN, ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MIN, ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MIN
++	.endm
++
++	.macro	tgran_max, val, tg0
++	value_for_page_size \val, \tg0, ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MAX, ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MAX, ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MAX
++	.endm
++
++	.macro	tgran_lpa2, val, tg0
++	value_for_page_size \val, \tg0, ID_AA64MMFR0_EL1_TGRAN4_52_BIT, ID_AA64MMFR0_EL1_TGRAN16_52_BIT, -1
++	.endm
+ #endif	/* __ASM_ASSEMBLER_H */
+diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
+index 405291491866..35239ea01e77 100644
+--- a/arch/arm64/include/asm/cpufeature.h
++++ b/arch/arm64/include/asm/cpufeature.h
+@@ -26,6 +26,7 @@
+ #include <linux/jump_label.h>
+ #include <linux/kernel.h>
+ #include <linux/cpumask.h>
++#include <linux/sizes.h>
+ 
+ /*
+  * CPU feature register tracking
+@@ -1101,10 +1102,13 @@ static inline bool cpu_has_pac(void)
+ 					    &id_aa64isar2_override);
+ }
+ 
+-static inline bool cpu_has_lva(void)
++static inline bool cpu_has_lva(u64 page_size)
+ {
+ 	u64 mmfr2;
+ 
++	if (page_size != SZ_64K)
++		return false;
++
+ 	mmfr2 = read_sysreg_s(SYS_ID_AA64MMFR2_EL1);
+ 	mmfr2 &= ~id_aa64mmfr2_override.mask;
+ 	mmfr2 |= id_aa64mmfr2_override.val;
+@@ -1112,22 +1116,31 @@ static inline bool cpu_has_lva(void)
+ 						    ID_AA64MMFR2_EL1_VARange_SHIFT);
+ }
+ 
+-static inline bool cpu_has_lpa2(void)
++static inline bool cpu_has_lpa2(u64 page_size)
+ {
+-#ifdef CONFIG_ARM64_LPA2
+ 	u64 mmfr0;
+ 	int feat;
++	int shift;
++	int minval;
++
++	switch (page_size) {
++	case SZ_4K:
++		shift = ID_AA64MMFR0_EL1_TGRAN4_SHIFT;
++		minval = ID_AA64MMFR0_EL1_TGRAN4_52_BIT;
++		break;
++	case SZ_16K:
++		shift = ID_AA64MMFR0_EL1_TGRAN16_SHIFT;
++		minval = ID_AA64MMFR0_EL1_TGRAN16_52_BIT;
++		break;
++	default:
++		return false;
++	}
+ 
+ 	mmfr0 = read_sysreg(id_aa64mmfr0_el1);
+ 	mmfr0 &= ~id_aa64mmfr0_override.mask;
+ 	mmfr0 |= id_aa64mmfr0_override.val;
+-	feat = cpuid_feature_extract_signed_field(mmfr0,
+-						  ID_AA64MMFR0_EL1_TGRAN_SHIFT);
+-
+-	return feat >= ID_AA64MMFR0_EL1_TGRAN_LPA2;
 -#else
--#define SWAPPER_BLOCK_SHIFT	PAGE_SHIFT
--#define SWAPPER_SKIP_LEVEL	0
+-	return false;
 -#endif
--#define SWAPPER_BLOCK_SIZE	(UL(1) << SWAPPER_BLOCK_SHIFT)
--
--#define SWAPPER_PGTABLE_LEVELS		(CONFIG_PGTABLE_LEVELS - SWAPPER_SKIP_LEVEL)
--#define INIT_IDMAP_PGTABLE_LEVELS	(IDMAP_LEVELS - SWAPPER_SKIP_LEVEL)
--
--#define IDMAP_VA_BITS		48
--#define IDMAP_LEVELS		ARM64_HW_PGTABLE_LEVELS(IDMAP_VA_BITS)
--#define IDMAP_ROOT_LEVEL	(4 - IDMAP_LEVELS)
-+#define SWAPPER_BLOCK_SHIFT(page_shift)					\
-+	((PGTABLE_LEVEL_SIZE(page_shift, 2) <= MIN_KIMG_ALIGN) ?	\
-+		PGTABLE_LEVEL_SHIFT(page_shift, 2) : (page_shift))
-+
-+#define SWAPPER_SKIP_LEVEL(page_shift)					\
-+	((PGTABLE_LEVEL_SIZE(page_shift, 2) <= MIN_KIMG_ALIGN) ? 1 : 0)
-+
-+#define SWAPPER_BLOCK_SIZE(page_shift)					\
-+	(UL(1) << SWAPPER_BLOCK_SHIFT(page_shift))
-+
-+#define SWAPPER_PGTABLE_LEVELS(page_shift)				\
-+	(PGTABLE_LEVELS(page_shift, VA_BITS) - SWAPPER_SKIP_LEVEL(page_shift))
-+
-+#define INIT_IDMAP_PGTABLE_LEVELS(page_shift)				\
-+	(IDMAP_LEVELS(page_shift) - SWAPPER_SKIP_LEVEL(page_shift))
-+
-+#define IDMAP_VA_BITS			48
-+#define IDMAP_LEVELS(page_shift)	PGTABLE_LEVELS(page_shift, IDMAP_VA_BITS)
-+#define IDMAP_ROOT_LEVEL(page_shift)	(4 - IDMAP_LEVELS(page_shift))
++	feat = cpuid_feature_extract_signed_field(mmfr0, shift);
++	return feat >= minval;
+ }
  
- #define KIMAGE_VADDR_END	(_AT(u64, _end) - _AT(u64, _text) + KIMAGE_VADDR)
- #define KIMAGE_VADDR_LIMIT	(_AT(u64, kimage_limit) - _AT(u64, _text) + KIMAGE_VADDR)
-@@ -43,52 +54,105 @@
-  * with two adjacent PGDIR entries, which means that an additional page table
-  * may be needed at each subordinate level.
+ #endif /* __ASSEMBLER__ */
+diff --git a/arch/arm64/include/asm/pgtable-prot.h b/arch/arm64/include/asm/pgtable-prot.h
+index 590ef4328f12..da792605ac57 100644
+--- a/arch/arm64/include/asm/pgtable-prot.h
++++ b/arch/arm64/include/asm/pgtable-prot.h
+@@ -78,7 +78,7 @@ extern unsigned long prot_ns_shared;
+ #define PTE_MAYBE_NG		(arm64_use_ng_mappings ? PTE_NG : 0)
+ #define PMD_MAYBE_NG		(arm64_use_ng_mappings ? PMD_SECT_NG : 0)
+ 
+-#ifndef CONFIG_ARM64_LPA2
++#ifndef CONFIG_ARM64_VA_BITS_52
+ #define lpa2_is_enabled()	false
+ #define PTE_MAYBE_SHARED	PTE_SHARED
+ #define PMD_MAYBE_SHARED	PMD_SECT_S
+diff --git a/arch/arm64/kernel/head.S b/arch/arm64/kernel/head.S
+index 2bdae5d0c5ef..3641e638b31e 100644
+--- a/arch/arm64/kernel/head.S
++++ b/arch/arm64/kernel/head.S
+@@ -89,6 +89,8 @@ SYM_CODE_START(primary_entry)
+ 	adrp	x1, early_init_stack
+ 	mov	sp, x1
+ 	mov	x29, xzr
++	bl	__pi_probe_init_idmap_page_shift
++	mov	x3, x0
+ 	adrp	x0, __pi_init_idmap_pg_dir
+ 	adrp	x1, __pi_init_idmap_pg_end
+ 	mov	x2, xzr
+@@ -457,11 +459,16 @@ SYM_FUNC_END(set_cpu_boot_mode_flag)
   */
--#define EXTRA_PAGE	__is_defined(CONFIG_RELOCATABLE)
-+#define EXTRA_PAGE			__is_defined(CONFIG_RELOCATABLE)
+ 	.section ".idmap.text","a"
+ SYM_FUNC_START(__enable_mmu)
++	get_tg0 x3
++	tgran_shift x4, x3
++	tgran_min x5, x3
++	tgran_max x6, x3
+ 	mrs	x3, ID_AA64MMFR0_EL1
+-	ubfx	x3, x3, #ID_AA64MMFR0_EL1_TGRAN_SHIFT, 4
+-	cmp     x3, #ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MIN
++	lsr	x3, x3, x4
++	ubfx	x3, x3, #0, 4
++	cmp     x3, x5
+ 	b.lt    __no_granule_support
+-	cmp     x3, #ID_AA64MMFR0_EL1_TGRAN_SUPPORTED_MAX
++	cmp     x3, x6
+ 	b.gt    __no_granule_support
+ 	phys_to_ttbr x2, x2
+ 	msr	ttbr0_el1, x2			// load TTBR0
+@@ -474,17 +481,32 @@ SYM_FUNC_END(__enable_mmu)
  
--#define SPAN_NR_ENTRIES(vstart, vend, shift) \
-+#define SPAN_NR_ENTRIES(vstart, vend, shift)				\
- 	((((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
- 
--#define EARLY_ENTRIES(lvl, vstart, vend) \
--	SPAN_NR_ENTRIES(vstart, vend, SWAPPER_BLOCK_SHIFT + lvl * PTDESC_TABLE_SHIFT)
--
--#define EARLY_LEVEL(lvl, lvls, vstart, vend, add) \
--	((lvls) > (lvl) ? EARLY_ENTRIES(lvl, vstart, vend) + (add) : 0)
-+#define EARLY_ENTRIES(page_shift, lvl, vstart, vend)			\
-+	SPAN_NR_ENTRIES(vstart, vend,					\
-+		SWAPPER_BLOCK_SHIFT(page_shift) +			\
-+		(lvl) * ((page_shift) - PTDESC_ORDER))
- 
--#define EARLY_PAGES(lvls, vstart, vend, add) (1 	/* PGDIR page */				\
--	+ EARLY_LEVEL(3, (lvls), (vstart), (vend), add) /* each entry needs a next level page table */	\
--	+ EARLY_LEVEL(2, (lvls), (vstart), (vend), add)	/* each entry needs a next level page table */	\
--	+ EARLY_LEVEL(1, (lvls), (vstart), (vend), add))/* each entry needs a next level page table */
--#define INIT_DIR_SIZE (PAGE_SIZE * (EARLY_PAGES(SWAPPER_PGTABLE_LEVELS, KIMAGE_VADDR, KIMAGE_VADDR_END, EXTRA_PAGE) \
--				    + EARLY_SEGMENT_EXTRA_PAGES))
-+#define EARLY_LEVEL(page_shift, lvl, lvls, vstart, vend, add)		\
-+	((lvls) > (lvl) ?						\
-+		EARLY_ENTRIES(page_shift, lvl, vstart, vend) + (add) : 0)
- 
--#define INIT_IDMAP_DIR_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, KIMAGE_VADDR, KIMAGE_VADDR_LIMIT, 1))
--#define INIT_IDMAP_DIR_SIZE	((INIT_IDMAP_DIR_PAGES + EARLY_IDMAP_EXTRA_PAGES) * PAGE_SIZE)
--
--#define INIT_IDMAP_FDT_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, 0UL, UL(MAX_FDT_SIZE), 1) - 1)
--#define INIT_IDMAP_FDT_SIZE	((INIT_IDMAP_FDT_PAGES + EARLY_IDMAP_EXTRA_FDT_PAGES) * PAGE_SIZE)
-+#define EARLY_PAGES(page_shift, lvls, vstart, vend, add) (1 /* PGDIR */	\
-+	+ EARLY_LEVEL((page_shift), 3, (lvls), (vstart), (vend), add)	\
-+	+ EARLY_LEVEL((page_shift), 2, (lvls), (vstart), (vend), add)	\
-+	+ EARLY_LEVEL((page_shift), 1, (lvls), (vstart), (vend), add))
- 
- /* The number of segments in the kernel image (text, rodata, inittext, initdata, data+bss) */
--#define KERNEL_SEGMENT_COUNT	5
-+#define KERNEL_SEGMENT_COUNT		5
- 
--#if SWAPPER_BLOCK_SIZE > SEGMENT_ALIGN
- /*
-  * KERNEL_SEGMENT_COUNT counts the permanent kernel VMAs. The early mapping
-  * has one additional split, [_text, _stext). Reserve one more page for the
-  * SWAPPER_BLOCK_SIZE-unaligned boundaries.
-  */
--#define EARLY_SEGMENT_EXTRA_PAGES (KERNEL_SEGMENT_COUNT + 2)
-+#define EARLY_SEGMENT_EXTRA_PAGES(page_shift)				\
-+	((SWAPPER_BLOCK_SIZE(page_shift) > SEGMENT_ALIGN) ?		\
-+		(KERNEL_SEGMENT_COUNT + 2) : 0)
-+
- /*
-  * The initial ID map consists of the kernel image, mapped as two separate
-  * segments, and may appear misaligned wrt the swapper block size. This means
-  * we need 3 additional pages. The DT could straddle a swapper block boundary,
-  * so it may need 2.
-  */
--#define EARLY_IDMAP_EXTRA_PAGES		3
--#define EARLY_IDMAP_EXTRA_FDT_PAGES	2
+ #ifdef CONFIG_ARM64_VA_BITS_52
+ SYM_FUNC_START(__cpu_secondary_check52bitva)
+-#ifndef CONFIG_ARM64_LPA2
++	/*
++	 * tcr_el1 is not yet loaded (there is a chicken-and-egg problem) so we
++	 * can't figure out LPA2 vs LVA from that. But this is only called for
++	 * secondary cpus so tcr_boot_fields has already been populated by the
++	 * primary cpu. So grab that and rely on the DS bit to tell us if we are
++	 * LPA2 or LVA.
++	 */
++	adr_l	x1, __pi_tcr_boot_fields
++	ldr	x0, [x1]
++	and	x1, x0, #TCR_DS
++	cbnz	x1, .Llpa2
++.Llva:
+ 	mrs_s	x0, SYS_ID_AA64MMFR2_EL1
+ 	and	x0, x0, ID_AA64MMFR2_EL1_VARange_MASK
+ 	cbnz	x0, 2f
 -#else
--#define EARLY_SEGMENT_EXTRA_PAGES	0
--#define EARLY_IDMAP_EXTRA_PAGES		0
--#define EARLY_IDMAP_EXTRA_FDT_PAGES	0
++	b	.Lfail
++.Llpa2:
++	and	x0, x0, #TCR_TG0_MASK
++	tgran_shift x1, x0
++	tgran_lpa2 x2, x0
+ 	mrs	x0, id_aa64mmfr0_el1
+-	sbfx	x0, x0, #ID_AA64MMFR0_EL1_TGRAN_SHIFT, 4
+-	cmp	x0, #ID_AA64MMFR0_EL1_TGRAN_LPA2
++	lsr	x0, x0, x1
++	sbfx	x0, x0, #0, 4
++	cmp	x0, x2
+ 	b.ge	2f
 -#endif
-+#define EARLY_IDMAP_EXTRA_PAGES(page_shift)				\
-+	((SWAPPER_BLOCK_SIZE(page_shift) > SEGMENT_ALIGN) ? 3 : 0)
-+
-+#define EARLY_IDMAP_EXTRA_FDT_PAGES(page_shift)				\
-+	((SWAPPER_BLOCK_SIZE(page_shift) > SEGMENT_ALIGN) ? 2 : 0)
-+
-+#define INIT_DIR_PAGES(page_shift)					\
-+	(EARLY_PAGES((page_shift), SWAPPER_PGTABLE_LEVELS(page_shift),	\
-+		KIMAGE_VADDR, KIMAGE_VADDR_END, EXTRA_PAGE))
-+
-+#define INIT_DIR_SIZE(page_shift)					\
-+	((INIT_DIR_PAGES(page_shift) +					\
-+	EARLY_SEGMENT_EXTRA_PAGES(page_shift)) * (UL(1) << (page_shift)))
-+
-+#define INIT_IDMAP_DIR_PAGES(page_shift)				\
-+	(EARLY_PAGES((page_shift),					\
-+		INIT_IDMAP_PGTABLE_LEVELS(page_shift),			\
-+		KIMAGE_VADDR, KIMAGE_VADDR_LIMIT, 1))
-+
-+#define INIT_IDMAP_DIR_SIZE(page_shift)					\
-+	((INIT_IDMAP_DIR_PAGES(page_shift) +				\
-+	EARLY_IDMAP_EXTRA_PAGES(page_shift)) * (UL(1) << (page_shift)))
-+
-+#define INIT_IDMAP_FDT_PAGES(page_shift)				\
-+	(EARLY_PAGES((page_shift),					\
-+		INIT_IDMAP_PGTABLE_LEVELS(page_shift),			\
-+		UL(0), UL(MAX_FDT_SIZE), 1) - 1)
-+
-+#define INIT_IDMAP_FDT_SIZE(page_shift)					\
-+	((INIT_IDMAP_FDT_PAGES(page_shift) +				\
-+	EARLY_IDMAP_EXTRA_FDT_PAGES(page_shift)) * (UL(1) << (page_shift)))
-+
-+#define VAL_IF_HAVE_PGSZ(val, page_shift)				\
-+	((page_shift) >= PAGE_SHIFT_MIN &&				\
-+	 (page_shift) <= PAGE_SHIFT_MAX ? (val) : 0)
-+
-+#define MAX_IF_HAVE_PGSZ(val4k, val16k, val64k)				\
-+	MAX(VAL_IF_HAVE_PGSZ((val4k), ARM64_PAGE_SHIFT_4K), MAX(	\
-+	    VAL_IF_HAVE_PGSZ((val16k), ARM64_PAGE_SHIFT_16K),		\
-+	    VAL_IF_HAVE_PGSZ((val64k), ARM64_PAGE_SHIFT_64K)))
-+
-+#define IDMAP_LEVELS_MAX						\
-+	MAX_IF_HAVE_PGSZ(IDMAP_LEVELS(ARM64_PAGE_SHIFT_4K),		\
-+			 IDMAP_LEVELS(ARM64_PAGE_SHIFT_16K),		\
-+			 IDMAP_LEVELS(ARM64_PAGE_SHIFT_64K))
-+
-+#define __INIT_DIR_SIZE_MAX						\
-+	MAX_IF_HAVE_PGSZ(INIT_DIR_SIZE(ARM64_PAGE_SHIFT_4K),		\
-+			 INIT_DIR_SIZE(ARM64_PAGE_SHIFT_16K),		\
-+			 INIT_DIR_SIZE(ARM64_PAGE_SHIFT_64K))
-+
-+#define INIT_DIR_SIZE_MAX						\
-+	MAX(__INIT_DIR_SIZE_MAX, INIT_IDMAP_DIR_SIZE_MAX)
-+
-+#define INIT_IDMAP_DIR_SIZE_MAX						\
-+	MAX_IF_HAVE_PGSZ(INIT_IDMAP_DIR_SIZE(ARM64_PAGE_SHIFT_4K),	\
-+			 INIT_IDMAP_DIR_SIZE(ARM64_PAGE_SHIFT_16K),	\
-+			 INIT_IDMAP_DIR_SIZE(ARM64_PAGE_SHIFT_64K))
-+
-+#define INIT_IDMAP_FDT_SIZE_MAX						\
-+	MAX_IF_HAVE_PGSZ(INIT_IDMAP_FDT_SIZE(ARM64_PAGE_SHIFT_4K),	\
-+			 INIT_IDMAP_FDT_SIZE(ARM64_PAGE_SHIFT_16K),	\
-+			 INIT_IDMAP_FDT_SIZE(ARM64_PAGE_SHIFT_64K))
+-
++.Lfail:
+ 	update_early_cpu_boot_status \
+ 		CPU_STUCK_IN_KERNEL | CPU_STUCK_REASON_52_BIT_VA, x0, x1
+ 1:	wfe
+diff --git a/arch/arm64/kernel/pi/idreg-override.c b/arch/arm64/kernel/pi/idreg-override.c
+index f2641106e164..c58f34b24ea7 100644
+--- a/arch/arm64/kernel/pi/idreg-override.c
++++ b/arch/arm64/kernel/pi/idreg-override.c
+@@ -72,19 +72,38 @@ static const struct ftr_set_desc mmfr1 __prel64_initconst = {
  
- #endif	/* __ASM_KERNEL_PGTABLE_H */
-diff --git a/arch/arm64/include/asm/pgtable-hwdef.h b/arch/arm64/include/asm/pgtable-hwdef.h
-index 60e34018d5fa..02373c4ea474 100644
---- a/arch/arm64/include/asm/pgtable-hwdef.h
-+++ b/arch/arm64/include/asm/pgtable-hwdef.h
-@@ -28,8 +28,10 @@
-  *
-  * which gets simplified as :
-  */
-+#define __ARM64_HW_PGTABLE_LEVELS(page_shift, va_bits) \
-+	(((va_bits) - PTDESC_ORDER - 1) / ((page_shift) - PTDESC_ORDER))
- #define ARM64_HW_PGTABLE_LEVELS(va_bits) \
--	(((va_bits) - PTDESC_ORDER - 1) / PTDESC_TABLE_SHIFT)
-+	__ARM64_HW_PGTABLE_LEVELS(PAGE_SHIFT, va_bits)
+ static bool __init mmfr2_varange_filter(u64 val)
+ {
+-	int __maybe_unused feat;
++	u64 mmfr0;
++	int feat;
++	int shift;
++	int minval;
++	bool lpa2_removed = false;
  
- /*
-  * Size mapped by an entry at level n ( -1 <= n <= 3)
-@@ -44,7 +46,10 @@
-  * Rearranging it a bit we get :
-  *   (4 - n) * PTDESC_TABLE_SHIFT + PTDESC_ORDER
-  */
--#define ARM64_HW_PGTABLE_LEVEL_SHIFT(n)	(PTDESC_TABLE_SHIFT * (4 - (n)) + PTDESC_ORDER)
-+#define __ARM64_HW_PGTABLE_LEVEL_SHIFT(page_shift, n) \
-+	(((page_shift) - PTDESC_ORDER) * (4 - (n)) + PTDESC_ORDER)
-+#define ARM64_HW_PGTABLE_LEVEL_SHIFT(n) \
-+	__ARM64_HW_PGTABLE_LEVEL_SHIFT(PAGE_SHIFT, n)
+ 	if (val)
+ 		return false;
  
- #define PTRS_PER_PTE		(1 << PTDESC_TABLE_SHIFT)
- #define MAX_PTRS_PER_PTE	(1 << (PAGE_SHIFT_MAX - PTDESC_ORDER))
+-#ifdef CONFIG_ARM64_LPA2
+-	feat = cpuid_feature_extract_signed_field(read_sysreg(id_aa64mmfr0_el1),
+-						  ID_AA64MMFR0_EL1_TGRAN_SHIFT);
+-	if (feat >= ID_AA64MMFR0_EL1_TGRAN_LPA2) {
+-		id_aa64mmfr0_override.val |=
+-			(ID_AA64MMFR0_EL1_TGRAN_LPA2 - 1) << ID_AA64MMFR0_EL1_TGRAN_SHIFT;
+-		id_aa64mmfr0_override.mask |= 0xfU << ID_AA64MMFR0_EL1_TGRAN_SHIFT;
++	mmfr0 = read_sysreg(id_aa64mmfr0_el1);
++
++	/* Remove LPA2 support for 4K granule. */
++	shift = ID_AA64MMFR0_EL1_TGRAN4_SHIFT;
++	minval = ID_AA64MMFR0_EL1_TGRAN4_52_BIT;
++	feat = cpuid_feature_extract_signed_field(mmfr0, shift);
++	if (feat >= minval) {
++		id_aa64mmfr0_override.val |= (minval - 1) << shift;
++		id_aa64mmfr0_override.mask |= 0xfU << shift;
++		lpa2_removed = true;
++	}
+ 
++	/* Remove LPA2 support for 16K granule. */
++	shift = ID_AA64MMFR0_EL1_TGRAN16_SHIFT;
++	minval = ID_AA64MMFR0_EL1_TGRAN16_52_BIT;
++	feat = cpuid_feature_extract_signed_field(mmfr0, shift);
++	if (feat >= minval) {
++		id_aa64mmfr0_override.val |= (minval - 1) << shift;
++		id_aa64mmfr0_override.mask |= 0xfU << shift;
++		lpa2_removed = true;
++	}
++
++	if (lpa2_removed) {
+ 		/*
+ 		 * Override PARange to 48 bits - the override will just be
+ 		 * ignored if the actual PARange is smaller, but this is
+@@ -94,7 +113,7 @@ static bool __init mmfr2_varange_filter(u64 val)
+ 			ID_AA64MMFR0_EL1_PARANGE_48 << ID_AA64MMFR0_EL1_PARANGE_SHIFT;
+ 		id_aa64mmfr0_override.mask |= 0xfU << ID_AA64MMFR0_EL1_PARANGE_SHIFT;
+ 	}
+-#endif
++
+ 	return true;
+ }
+ 
 diff --git a/arch/arm64/kernel/pi/map_kernel.c b/arch/arm64/kernel/pi/map_kernel.c
-index 88850c98597e..47d5b29cf99c 100644
+index 47d5b29cf99c..357ccb562746 100644
 --- a/arch/arm64/kernel/pi/map_kernel.c
 +++ b/arch/arm64/kernel/pi/map_kernel.c
-@@ -200,8 +200,8 @@ static void __init remap_idmap_for_lpa2(void)
+@@ -139,16 +139,26 @@ static void __init map_kernel(u64 kaslr_offset, u64 va_offset, int root_level)
+ 	idmap_cpu_replace_ttbr1((phys_addr_t)swapper_pg_dir);
+ }
  
- static void *__init map_fdt(phys_addr_t fdt)
+-static void noinline __section(".idmap.text") set_ttbr0_for_lpa2(phys_addr_t ttbr)
++static void noinline __section(".idmap.text") set_ttbr0(phys_addr_t ttbr,
++							bool use_lpa2,
++							int page_shift)
  {
--	static u8 ptes[INIT_IDMAP_FDT_SIZE] __initdata __aligned(PAGE_SIZE);
--	u64 limit = (u64)&ptes[INIT_IDMAP_FDT_SIZE];
-+	static u8 ptes[INIT_IDMAP_FDT_SIZE_MAX] __initdata __aligned(PAGE_SIZE);
-+	u64 limit = (u64)&ptes[INIT_IDMAP_FDT_SIZE_MAX];
+ 	u64 sctlr = read_sysreg(sctlr_el1);
+-	u64 tcr = read_sysreg(tcr_el1) | TCR_EL1_DS;
+-	u64 mmfr0 = read_sysreg(id_aa64mmfr0_el1);
+-	u64 parange = cpuid_feature_extract_unsigned_field(mmfr0,
+-							   ID_AA64MMFR0_EL1_PARANGE_SHIFT);
++	u64 tcr = read_sysreg(tcr_el1);
++	u64 boot_fields = early_page_shift_to_tcr_tgx(page_shift);
+ 
+-	tcr &= ~TCR_EL1_IPS_MASK;
+-	tcr |= parange << TCR_EL1_IPS_SHIFT;
++	if (use_lpa2) {
++		u64 mmfr0 = read_sysreg(id_aa64mmfr0_el1);
++		u64 parange = cpuid_feature_extract_unsigned_field(mmfr0,
++				ID_AA64MMFR0_EL1_PARANGE_SHIFT);
++
++		boot_fields |= TCR_EL1_DS;
++		tcr &= ~TCR_EL1_IPS_MASK;
++		tcr |= parange << TCR_EL1_IPS_SHIFT;
++	}
++
++	tcr &= ~(TCR_EL1_TG0_MASK | TCR_EL1_TG1_MASK | TCR_EL1_DS);
++	tcr |= boot_fields;
+ 
+ 	asm("	msr	sctlr_el1, %0		;"
+ 	    "	isb				;"
+@@ -161,57 +171,66 @@ static void noinline __section(".idmap.text") set_ttbr0_for_lpa2(phys_addr_t ttb
+ 	    "	msr     sctlr_el1, %3		;"
+ 	    "	isb				;"
+ 	    ::	"r"(sctlr & ~SCTLR_ELx_M), "r"(ttbr), "r"(tcr), "r"(sctlr));
++
++	/* Stash this for __cpu_setup to configure secondary cpus' tcr_el1. */
++	set_tcr_boot_fields(boot_fields);
+ }
+ 
+-static void __init remap_idmap_for_lpa2(void)
++static void __init remap_idmap(bool use_lpa2, int page_shift)
+ {
+ 	/* clear the bits that change meaning once LPA2 is turned on */
+-	ptval_t mask = PTE_SHARED;
++	ptval_t mask = use_lpa2 ? PTE_SHARED : 0;
+ 
+ 	/*
+-	 * We have to clear bits [9:8] in all block or page descriptors in the
+-	 * initial ID map, as otherwise they will be (mis)interpreted as
++	 * For LPA2, We have to clear bits [9:8] in all block or page descriptors
++	 * in the initial ID map, as otherwise they will be (mis)interpreted as
+ 	 * physical address bits once we flick the LPA2 switch (TCR.DS). Since
+ 	 * we cannot manipulate live descriptors in that way without creating
+ 	 * potential TLB conflicts, let's create another temporary ID map in a
+ 	 * LPA2 compatible fashion, and update the initial ID map while running
+ 	 * from that.
+ 	 */
+-	create_init_idmap(init_pg_dir, init_pg_end, mask);
++	create_init_idmap(init_pg_dir, init_pg_end, mask, page_shift);
+ 	dsb(ishst);
+-	set_ttbr0_for_lpa2((phys_addr_t)init_pg_dir);
++	set_ttbr0((phys_addr_t)init_pg_dir, use_lpa2, page_shift);
+ 
+ 	/*
+-	 * Recreate the initial ID map with the same granularity as before.
+-	 * Don't bother with the FDT, we no longer need it after this.
++	 * Recreate the initial ID map with new page size and, if LPA2 is in
++	 * use, bits [9:8] cleared.
+ 	 */
+ 	memset(init_idmap_pg_dir, 0,
+ 	       (char *)init_idmap_pg_end - (char *)init_idmap_pg_dir);
+ 
+-	create_init_idmap(init_idmap_pg_dir, init_idmap_pg_end, mask);
++	create_init_idmap(init_idmap_pg_dir, init_idmap_pg_end, mask, page_shift);
+ 	dsb(ishst);
+ 
+ 	/* switch back to the updated initial ID map */
+-	set_ttbr0_for_lpa2((phys_addr_t)init_idmap_pg_dir);
++	set_ttbr0((phys_addr_t)init_idmap_pg_dir, use_lpa2, page_shift);
+ 
+ 	/* wipe the temporary ID map from memory */
+ 	memset(init_pg_dir, 0, (char *)init_pg_end - (char *)init_pg_dir);
+ }
+ 
+-static void *__init map_fdt(phys_addr_t fdt)
++static void *__init map_fdt(phys_addr_t fdt, int page_shift)
+ {
+ 	static u8 ptes[INIT_IDMAP_FDT_SIZE_MAX] __initdata __aligned(PAGE_SIZE);
++	static bool first_time __initdata = true;
+ 	u64 limit = (u64)&ptes[INIT_IDMAP_FDT_SIZE_MAX];
  	phys_addr_t efdt = fdt + MAX_FDT_SIZE;
  	phys_addr_t ptep = (phys_addr_t)ptes; /* We're idmapped when called */
  
-@@ -211,7 +211,7 @@ static void *__init map_fdt(phys_addr_t fdt)
++	if (!first_time) {
++		memset(ptes, 0, sizeof(ptes));
++		first_time = false;
++	}
++
+ 	/*
+ 	 * Map up to MAX_FDT_SIZE bytes, but avoid overlap with
+ 	 * the kernel image.
  	 */
  	map_range(&ptep, limit, fdt,
  		  (u64)_text > fdt ? min((u64)_text, efdt) : efdt,
--		  fdt, PAGE_KERNEL, IDMAP_ROOT_LEVEL,
-+		  fdt, PAGE_KERNEL, IDMAP_ROOT_LEVEL(PAGE_SHIFT),
+-		  fdt, PAGE_KERNEL, IDMAP_ROOT_LEVEL(PAGE_SHIFT),
++		  fdt, PAGE_KERNEL, IDMAP_ROOT_LEVEL(page_shift),
  		  (pte_t *)init_idmap_pg_dir, false, 0);
  	dsb(ishst);
  	isb();
+@@ -245,12 +264,15 @@ static bool __init ng_mappings_allowed(void)
+ asmlinkage void __init early_map_kernel(u64 boot_status, phys_addr_t fdt)
+ {
+ 	static char const chosen_str[] __initconst = "/chosen";
++	u64 early_page_shift = early_tcr_tg0_to_page_shift();
+ 	u64 va_base, pa_base = (u64)&_text;
+ 	u64 kaslr_offset = pa_base % MIN_KIMG_ALIGN;
+-	int root_level = 4 - CONFIG_PGTABLE_LEVELS;
+ 	int va_bits = VA_BITS;
++	bool use_lpa2 = false;
++	int root_level;
++	int page_shift;
+ 	int chosen;
+-	void *fdt_mapped = map_fdt(fdt);
++	void *fdt_mapped = map_fdt(fdt, early_page_shift);
+ 
+ 	/* Clear BSS and the initial page tables */
+ 	memset(__bss_start, 0, (char *)init_pg_end - (char *)__bss_start);
+@@ -259,16 +281,43 @@ asmlinkage void __init early_map_kernel(u64 boot_status, phys_addr_t fdt)
+ 	chosen = fdt_path_offset(fdt_mapped, chosen_str);
+ 	init_feature_override(boot_status, fdt_mapped, chosen);
+ 
+-	if (IS_ENABLED(CONFIG_ARM64_64K_PAGES) && !cpu_has_lva()) {
+-		va_bits = VA_BITS_MIN;
+-	} else if (IS_ENABLED(CONFIG_ARM64_LPA2) && !cpu_has_lpa2()) {
+-		va_bits = VA_BITS_MIN;
+-		root_level++;
++	/*
++	 * Get page_shift from cmdline, falling back to the configured default
++	 * and then to early_page_shift.
++	 */
++	page_shift = arm64_pageshift_cmdline();
++	if (!page_shift && IS_ENABLED(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE) &&
++	    early_page_shift_supported(CONFIG_ARM64_BOOT_TIME_PAGE_SHIFT_DEFAULT))
++		page_shift = CONFIG_ARM64_BOOT_TIME_PAGE_SHIFT_DEFAULT;
++	if (!page_shift)
++		page_shift = early_page_shift;
++
++	if (va_bits > 48) {
++		u64 page_size = early_page_size(page_shift);
++
++		if (page_size == SZ_64K) {
++			if (!cpu_has_lva(page_size))
++				va_bits = VA_BITS_MIN;
++		} else {
++			use_lpa2 = cpu_has_lpa2(page_size);
++			if (!use_lpa2)
++				va_bits = VA_BITS_MIN;
++		}
+ 	}
+ 
+ 	if (va_bits > VA_BITS_MIN)
+ 		sysreg_clear_set(tcr_el1, TCR_EL1_T1SZ_MASK, TCR_T1SZ(va_bits));
+ 
++	/*
++	 * This will update tg0/tg1 in tcr for the final page size. After this,
++	 * PAGE_SIZE and friends can be used safely. kaslr_early_init(), below,
++	 * is the first such user.
++	 */
++	if (use_lpa2 || page_shift != early_page_shift) {
++		remap_idmap(use_lpa2, page_shift);
++		map_fdt(fdt, page_shift);
++	}
++
+ 	/*
+ 	 * The virtual KASLR displacement modulo 2MiB is decided by the
+ 	 * physical placement of the image, as otherwise, we might not be able
+@@ -285,9 +334,7 @@ asmlinkage void __init early_map_kernel(u64 boot_status, phys_addr_t fdt)
+ 		kaslr_offset |= kaslr_seed & ~(MIN_KIMG_ALIGN - 1);
+ 	}
+ 
+-	if (IS_ENABLED(CONFIG_ARM64_LPA2) && va_bits > VA_BITS_MIN)
+-		remap_idmap_for_lpa2();
+-
+ 	va_base = KIMAGE_VADDR + kaslr_offset;
++	root_level = 4 - PGTABLE_LEVELS(page_shift, va_bits);
+ 	map_kernel(kaslr_offset, va_base - pa_base, root_level);
+ }
 diff --git a/arch/arm64/kernel/pi/map_range.c b/arch/arm64/kernel/pi/map_range.c
-index 20289f9683b8..4ca0aaf12e17 100644
+index 4ca0aaf12e17..0dc99cdd38d2 100644
 --- a/arch/arm64/kernel/pi/map_range.c
 +++ b/arch/arm64/kernel/pi/map_range.c
-@@ -132,11 +132,11 @@ asmlinkage phys_addr_t __init create_init_idmap(pgd_t *pg_dir, pgd_t *pg_end,
+@@ -11,6 +11,34 @@
+ 
+ #include "pi.h"
+ 
++static inline u64 __init pte_get_oa(pte_t pte, int page_shift, bool oa52bit)
++{
++	pteval_t pv = pte_val(pte);
++
++#ifdef CONFIG_ARM64_PA_BITS_52
++	if (oa52bit) {
++		if (early_page_size(page_shift) == SZ_64K)
++			return (pv & GENMASK(47, 16)) |
++			       ((pv & GENMASK(15, 12)) << 36);
++		return (pv & GENMASK(49, 12)) | ((pv & GENMASK(9, 8)) << 42);
++	}
++#endif
++	return pv & GENMASK(47, 12);
++}
++
++static inline u64 __init pte_prep_oa(u64 oa, int page_shift, bool oa52bit)
++{
++#ifdef CONFIG_ARM64_PA_BITS_52
++	if (oa52bit) {
++		if (early_page_size(page_shift) == SZ_64K)
++			return (oa & GENMASK(47, 16)) |
++			       ((oa >> 36) & GENMASK(15, 12));
++		return (oa & GENMASK(49, 12)) | ((oa >> 42) & GENMASK(9, 8));
++	}
++#endif
++	return oa;
++}
++
+ static void __init mmuoff_data_clean(void)
+ {
+ 	bool cache_ena = !!(read_sysreg(sctlr_el1) & SCTLR_ELx_C);
+@@ -35,8 +63,19 @@ static void __init __noreturn report_cpu_stuck(long val)
+ 	cpu_park_loop();
+ }
+ 
++u64 __section(".mmuoff.data.read") tcr_boot_fields;
++
++void __init set_tcr_boot_fields(u64 val)
++{
++	WRITE_ONCE(tcr_boot_fields, val);
++
++	/* Ensure the visibility of the new value */
++	dsb(ishst);
++	mmuoff_data_clean();
++}
++
+ /**
+- * map_range - Map a contiguous range of physical pages into virtual memory
++ * __map_range - Map a contiguous range of physical pages into virtual memory
+  *
+  * @pte:		Address of physical pointer to array of pages to
+  *			allocate page tables from
+@@ -50,22 +89,28 @@ static void __init __noreturn report_cpu_stuck(long val)
+  * @may_use_cont:	Whether the use of the contiguous attribute is allowed
+  * @va_offset:		Offset between a physical page and its current mapping
+  * 			in the VA space
++ * @page_shift:		Page size (as a shift) to create page table for
++ * @oa52bit:		Whether to store output addresses in 52-bit format
+  */
+-void __init map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
+-		      phys_addr_t pa,
+-		      pgprot_t prot, int level, pte_t *tbl, bool may_use_cont,
+-		      u64 va_offset)
++static void __init __map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
++			       phys_addr_t pa, pgprot_t prot, int level,
++			       pte_t *tbl, bool may_use_cont, u64 va_offset,
++			       int page_shift, bool oa52bit)
+ {
+-	u64 cmask = (level == 3) ? CONT_PTE_SIZE - 1 : U64_MAX;
++	const u64 page_size = early_page_size(page_shift);
++	const u64 page_mask = early_page_mask(page_shift);
++	const u64 cont_pte_size = early_cont_pte_size(page_shift);
++	const u64 ptrs_per_pte = early_ptrs_per_pte(page_shift);
++	u64 cmask = (level == 3) ? cont_pte_size - 1 : U64_MAX;
+ 	ptval_t protval = pgprot_val(prot) & ~PTE_TYPE_MASK;
+-	int lshift = (3 - level) * PTDESC_TABLE_SHIFT;
+-	u64 lmask = (PAGE_SIZE << lshift) - 1;
++	int lshift = (3 - level) * (page_shift - PTDESC_ORDER);
++	u64 lmask = (page_size << lshift) - 1;
+ 
+-	start	&= PAGE_MASK;
+-	pa	&= PAGE_MASK;
++	start	&= page_mask;
++	pa	&= page_mask;
+ 
+ 	/* Advance tbl to the entry that covers start */
+-	tbl += (start >> (lshift + PAGE_SHIFT)) % PTRS_PER_PTE;
++	tbl += (start >> (lshift + page_shift)) % ptrs_per_pte;
+ 
+ 	/*
+ 	 * Set the right block/page bits for this level unless we are
+@@ -75,7 +120,7 @@ void __init map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
+ 		protval |= (level == 2) ? PMD_TYPE_SECT : PTE_TYPE_PAGE;
+ 
+ 	while (start < end) {
+-		u64 next = min((start | lmask) + 1, PAGE_ALIGN(end));
++		u64 next = min((start | lmask) + 1, ALIGN(end, page_size));
+ 
+ 		if (level < 2 || (level == 2 && (start | next | pa) & lmask)) {
+ 			/*
+@@ -83,19 +128,19 @@ void __init map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
+ 			 * table mapping if necessary and recurse.
+ 			 */
+ 			if (pte_none(*tbl)) {
+-				u64 size = PTRS_PER_PTE * sizeof(pte_t);
++				u64 size = ptrs_per_pte * sizeof(pte_t);
+ 
+ 				if (*pte + size > limit)
+ 					report_cpu_stuck(
+ 						CPU_STUCK_REASON_NO_PGTABLE_MEM);
+ 
+-				*tbl = __pte(__phys_to_pte_val(*pte) |
++				*tbl = __pte(pte_prep_oa(*pte, page_shift, oa52bit) |
+ 					     PMD_TYPE_TABLE | PMD_TABLE_UXN);
+ 				*pte += size;
+ 			}
+-			map_range(pte, limit, start, next, pa, prot, level + 1,
+-				  (pte_t *)(__pte_to_phys(*tbl) + va_offset),
+-				  may_use_cont, va_offset);
++			__map_range(pte, limit, start, next, pa, prot, level + 1,
++				    (pte_t *)(pte_get_oa(*tbl, page_shift, oa52bit) + va_offset),
++				    may_use_cont, va_offset, page_shift, oa52bit);
+ 		} else {
+ 			/*
+ 			 * Start a contiguous range if start and pa are
+@@ -112,7 +157,8 @@ void __init map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
+ 				protval &= ~PTE_CONT;
+ 
+ 			/* Put down a block or page mapping */
+-			*tbl = __pte(__phys_to_pte_val(pa) | protval);
++			*tbl = __pte(pte_prep_oa(pa, page_shift, oa52bit) |
++				     protval);
+ 		}
+ 		pa += next - start;
+ 		start = next;
+@@ -120,10 +166,93 @@ void __init map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
+ 	}
+ }
+ 
++/**
++ * map_range - Map a contiguous range of physical pages into virtual memory
++ *
++ * As per __map_range(), except it uses the page_shift and oa52bit of the
++ * currently tcr-installed granule size instead of passing explicitly.
++ */
++void __init map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
++		      phys_addr_t pa, pgprot_t prot, int level, pte_t *tbl,
++		      bool may_use_cont, u64 va_offset)
++{
++	int page_shift = early_tcr_tg0_to_page_shift();
++	bool oa52bit = false;
++
++#ifdef CONFIG_ARM64_PA_BITS_52
++	/*
++	 * We can safely assume 52bit for 64K pages because if it turns out to
++	 * be 48bit, its still safe to treat [51:48] as address bits because
++	 * they are 0.
++	 */
++	if (early_page_size(page_shift) == SZ_64K)
++		oa52bit = true;
++	/*
++	 * For 4K and 16K, on the other hand, those bits are used for something
++	 * else when LPA2 is not explicitly enabled. Deliberately not using
++	 * read_tcr() since it is marked pure, and at this point, the tcr is not
++	 * yet stable.
++	 */
++	else if (read_sysreg(tcr_el1) & TCR_DS)
++		oa52bit = true;
++#endif
++
++	__map_range(pte, limit, start, end, pa, prot, level, tbl, may_use_cont,
++		    va_offset, page_shift, oa52bit);
++}
++
++/* Whether @page_shift is allowed by the compilation config and the HW. */
++bool __init early_page_shift_supported(int page_shift)
++{
++	u64 mmfr0 = read_sysreg_s(SYS_ID_AA64MMFR0_EL1);
++	u32 tgran64 = SYS_FIELD_GET(ID_AA64MMFR0_EL1, TGRAN64, mmfr0);
++	u32 tgran16 = SYS_FIELD_GET(ID_AA64MMFR0_EL1, TGRAN16, mmfr0);
++	u32 tgran4 = SYS_FIELD_GET(ID_AA64MMFR0_EL1, TGRAN4, mmfr0);
++
++	if (page_shift < PAGE_SHIFT_MIN || page_shift > PAGE_SHIFT_MAX)
++		return false;
++
++	if (page_shift == ARM64_PAGE_SHIFT_64K)
++		return tgran64 >= ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MIN &&
++		       tgran64 <= ID_AA64MMFR0_EL1_TGRAN64_SUPPORTED_MAX;
++
++	if (page_shift == ARM64_PAGE_SHIFT_16K)
++		return tgran16 >= ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MIN &&
++		       tgran16 <= ID_AA64MMFR0_EL1_TGRAN16_SUPPORTED_MAX;
++
++	return page_shift == ARM64_PAGE_SHIFT_4K &&
++	       tgran4 >= ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MIN &&
++	       tgran4 <= ID_AA64MMFR0_EL1_TGRAN4_SUPPORTED_MAX;
++}
++
++asmlinkage u64 __init probe_init_idmap_page_shift(void)
++{
++	u64 page_shift;
++
++	/*
++	 * Select the largest page size supported by the HW, which is also
++	 * allowed by the compilation config.
++	 */
++	if (early_page_shift_supported(ARM64_PAGE_SHIFT_64K))
++		page_shift = ARM64_PAGE_SHIFT_64K;
++	else if (early_page_shift_supported(ARM64_PAGE_SHIFT_16K))
++		page_shift = ARM64_PAGE_SHIFT_16K;
++	else if (early_page_shift_supported(ARM64_PAGE_SHIFT_4K))
++		page_shift = ARM64_PAGE_SHIFT_4K;
++	else
++		report_cpu_stuck(CPU_STUCK_REASON_NO_GRAN);
++
++	/* Stash this for __cpu_setup to configure primary cpu's tcr_el1. */
++	set_tcr_boot_fields(early_page_shift_to_tcr_tgx(page_shift));
++
++	return page_shift;
++}
++
+ asmlinkage phys_addr_t __init create_init_idmap(pgd_t *pg_dir, pgd_t *pg_end,
+-						 ptval_t clrmask)
++						 ptval_t clrmask, int page_shift)
+ {
+-	phys_addr_t ptep = (phys_addr_t)pg_dir + PAGE_SIZE; /* MMU is off */
++	const u64 page_size = early_page_size(page_shift);
++	phys_addr_t ptep = (phys_addr_t)pg_dir + page_size; /* MMU is off */
+ 	pgprot_t text_prot = PAGE_KERNEL_ROX;
+ 	pgprot_t data_prot = PAGE_KERNEL;
+ 
+@@ -131,12 +260,14 @@ asmlinkage phys_addr_t __init create_init_idmap(pgd_t *pg_dir, pgd_t *pg_end,
+ 	pgprot_val(data_prot) &= ~clrmask;
  
  	/* MMU is off; pointer casts to phys_addr_t are safe */
- 	map_range(&ptep, (u64)pg_end, (u64)_stext, (u64)__initdata_begin,
--		  (phys_addr_t)_stext, text_prot, IDMAP_ROOT_LEVEL,
--		  (pte_t *)pg_dir, false, 0);
-+		  (phys_addr_t)_stext, text_prot,
-+		  IDMAP_ROOT_LEVEL(PAGE_SHIFT), (pte_t *)pg_dir, false, 0);
- 	map_range(&ptep, (u64)pg_end, (u64)__initdata_begin, (u64)_end,
--		  (phys_addr_t)__initdata_begin, data_prot, IDMAP_ROOT_LEVEL,
--		  (pte_t *)pg_dir, false, 0);
-+		  (phys_addr_t)__initdata_begin, data_prot,
-+		  IDMAP_ROOT_LEVEL(PAGE_SHIFT), (pte_t *)pg_dir, false, 0);
+-	map_range(&ptep, (u64)pg_end, (u64)_stext, (u64)__initdata_begin,
+-		  (phys_addr_t)_stext, text_prot,
+-		  IDMAP_ROOT_LEVEL(PAGE_SHIFT), (pte_t *)pg_dir, false, 0);
+-	map_range(&ptep, (u64)pg_end, (u64)__initdata_begin, (u64)_end,
+-		  (phys_addr_t)__initdata_begin, data_prot,
+-		  IDMAP_ROOT_LEVEL(PAGE_SHIFT), (pte_t *)pg_dir, false, 0);
++	__map_range(&ptep, (u64)pg_end, (u64)_stext, (u64)__initdata_begin,
++		    (phys_addr_t)_stext, text_prot,
++		    IDMAP_ROOT_LEVEL(page_shift), (pte_t *)pg_dir, false, 0,
++		    page_shift, false);
++	__map_range(&ptep, (u64)pg_end, (u64)__initdata_begin, (u64)_end,
++		    (phys_addr_t)__initdata_begin, data_prot,
++		    IDMAP_ROOT_LEVEL(page_shift), (pte_t *)pg_dir, false, 0,
++		    page_shift, false);
  
  	return ptep;
  }
-diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
-index c95243a8b24e..ca3016f284d5 100644
---- a/arch/arm64/kernel/vmlinux.lds.S
-+++ b/arch/arm64/kernel/vmlinux.lds.S
-@@ -280,7 +280,7 @@ SECTIONS
- 	__initdata_begin = .;
+diff --git a/arch/arm64/kernel/pi/pi.h b/arch/arm64/kernel/pi/pi.h
+index ce07cdc3445d..a92ba38a989d 100644
+--- a/arch/arm64/kernel/pi/pi.h
++++ b/arch/arm64/kernel/pi/pi.h
+@@ -24,6 +24,62 @@ extern bool dynamic_scs_is_enabled;
+ extern pgd_t init_idmap_pg_dir[], init_idmap_pg_end[];
+ extern pgd_t init_pg_dir[], init_pg_end[];
  
- 	__pi_init_idmap_pg_dir = .;
--	. += INIT_IDMAP_DIR_SIZE;
-+	. += INIT_IDMAP_DIR_SIZE_MAX;
- 	__pi_init_idmap_pg_end = .;
++static inline u64 early_page_size(int page_shift)
++{
++	return 1UL << page_shift;
++}
++
++static inline u64 early_page_mask(int page_shift)
++{
++	return ~(early_page_size(page_shift) - 1);
++}
++
++static inline u64 early_cont_pte_size(int page_shift)
++{
++	switch (page_shift) {
++	case 16: /* 64K */
++	case 14: /* 16K */
++		return SZ_2M;
++	default: /* 12 4K */
++		return SZ_64K;
++	}
++}
++
++static inline u64 early_ptrs_per_pte(int page_shift)
++{
++	return 1UL << (page_shift - 3);
++}
++
++static inline int early_tcr_tg0_to_page_shift(void)
++{
++	/*
++	 * Deliberately not using read_tcr() since it is marked pure, and at
++	 * this point, the tcr is not yet stable.
++	 */
++	u64 tg0 = read_sysreg(tcr_el1) & TCR_TG0_MASK;
++
++	switch (tg0) {
++	case TCR_TG0_64K:
++		return 16;
++	case TCR_TG0_16K:
++		return 14;
++	default: /* TCR_TG0_4K */
++		return 12;
++	}
++}
++
++static inline u64 early_page_shift_to_tcr_tgx(int page_shift)
++{
++	switch (early_page_size(page_shift)) {
++	case SZ_64K:
++		return TCR_TG0_64K | TCR_TG1_64K;
++	case SZ_16K:
++		return TCR_TG0_16K | TCR_TG1_16K;
++	default:
++		return TCR_TG0_4K | TCR_TG1_4K;
++	}
++}
++
+ void init_feature_override(u64 boot_status, const void *fdt, int chosen);
+ u64 kaslr_early_init(void *fdt, int chosen);
+ void relocate_kernel(u64 offset);
+@@ -35,5 +91,8 @@ void map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
  
- 	.init.data : {
-@@ -368,7 +368,7 @@ SECTIONS
+ asmlinkage void early_map_kernel(u64 boot_status, phys_addr_t fdt);
  
- 	. = ALIGN(PAGE_SIZE);
- 	__pi_init_pg_dir = .;
--	. += INIT_DIR_SIZE;
-+	. += INIT_DIR_SIZE_MAX;
- 	__pi_init_pg_end = .;
- 	/* end of zero-init region */
++void set_tcr_boot_fields(u64 val);
++bool early_page_shift_supported(int page_shift);
++asmlinkage u64 probe_init_idmap_page_shift(void);
+ asmlinkage phys_addr_t create_init_idmap(pgd_t *pgd, pgd_t *pg_end,
+-					 ptval_t clrmask);
++					 ptval_t clrmask, int page_shift);
+diff --git a/arch/arm64/mm/proc.S b/arch/arm64/mm/proc.S
+index 62e790a2a779..afc9dc20084e 100644
+--- a/arch/arm64/mm/proc.S
++++ b/arch/arm64/mm/proc.S
+@@ -22,17 +22,6 @@
+ #include <asm/smp.h>
+ #include <asm/sysreg.h>
  
-diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
-index 4127db9fb645..1567f76607d9 100644
---- a/arch/arm64/mm/mmu.c
-+++ b/arch/arm64/mm/mmu.c
-@@ -1442,19 +1442,19 @@ void __pi_map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
- 		    pgprot_t prot, int level, pte_t *tbl, bool may_use_cont,
- 		    u64 va_offset);
+-#ifdef CONFIG_ARM64_64K_PAGES
+-#define TCR_TG_FLAGS	((TCR_EL1_TG0_64K << TCR_EL1_TG0_SHIFT) |\
+-			 (TCR_EL1_TG1_64K << TCR_EL1_TG1_SHIFT))
+-#elif defined(CONFIG_ARM64_16K_PAGES)
+-#define TCR_TG_FLAGS	((TCR_EL1_TG0_16K << TCR_EL1_TG0_SHIFT) |\
+-			 (TCR_EL1_TG1_16K << TCR_EL1_TG1_SHIFT))
+-#else /* CONFIG_ARM64_4K_PAGES */
+-#define TCR_TG_FLAGS	((TCR_EL1_TG0_4K << TCR_EL1_TG0_SHIFT) |\
+-			 (TCR_EL1_TG1_4K << TCR_EL1_TG1_SHIFT))
+-#endif
+-
+ #ifdef CONFIG_RANDOMIZE_BASE
+ #define TCR_KASLR_FLAGS	TCR_EL1_NFD1
+ #else
+@@ -535,19 +524,24 @@ SYM_FUNC_START(__cpu_setup)
+ 	tcr2	.req	x15
+ 	mov_q	mair, MAIR_EL1_SET
+ 	mov_q	tcr, TCR_T0SZ(IDMAP_VA_BITS) | TCR_T1SZ(VA_BITS_MIN) | TCR_CACHE_FLAGS | \
+-		     TCR_SHARED | TCR_TG_FLAGS | TCR_KASLR_FLAGS | TCR_EL1_AS | \
++		     TCR_SHARED | TCR_KASLR_FLAGS | TCR_EL1_AS | \
+ 		     TCR_EL1_TBI0 | TCR_EL1_A1 | TCR_KASAN_SW_FLAGS | TCR_MTE_FLAGS
+ 	mov	tcr2, xzr
  
--static u8 idmap_ptes[IDMAP_LEVELS - 1][PAGE_SIZE] __aligned(PAGE_SIZE) __ro_after_init,
--	  kpti_bbml3_ptes[IDMAP_LEVELS - 1][PAGE_SIZE] __aligned(PAGE_SIZE) __ro_after_init;
-+static u8 idmap_ptes[IDMAP_LEVELS_MAX - 1][PAGE_SIZE] __aligned(PAGE_SIZE) __ro_after_init,
-+	  kpti_bbml3_ptes[IDMAP_LEVELS_MAX - 1][PAGE_SIZE] __aligned(PAGE_SIZE) __ro_after_init;
++	/*
++	 * Insert the boot-time determined fields (TG0, TG1 and DS), which are
++	 * cached in the tcr_boot_fields variable.
++	 */
++	adr_l	x2, __pi_tcr_boot_fields
++	ldr	x3, [x2]
++	orr	tcr, tcr, x3
++
+ 	tcr_clear_errata_bits tcr, x9, x5
  
- static void __init create_idmap(void)
- {
- 	phys_addr_t start = __pa_symbol(__idmap_text_start);
- 	phys_addr_t end   = __pa_symbol(__idmap_text_end);
- 	phys_addr_t ptep  = __pa_symbol(idmap_ptes);
--	u64 limit = __pa_symbol(&idmap_ptes[IDMAP_LEVELS - 1][0]);
-+	u64 limit = __pa_symbol(&idmap_ptes[IDMAP_LEVELS_MAX - 1][0]);
+ #ifdef CONFIG_ARM64_VA_BITS_52
+ 	mov		x9, #64 - VA_BITS
+ alternative_if ARM64_HAS_VA52
+ 	tcr_set_t1sz	tcr, x9
+-#ifdef CONFIG_ARM64_LPA2
+-	orr		tcr, tcr, #TCR_EL1_DS
+-#endif
+ alternative_else_nop_endif
+ #endif
  
- 	__pi_map_range(&ptep, limit, start, end, start, PAGE_KERNEL_ROX,
--		       IDMAP_ROOT_LEVEL, (pte_t *)idmap_pg_dir, false,
--		       __phys_to_virt(ptep) - ptep);
-+		       IDMAP_ROOT_LEVEL(PAGE_SHIFT), (pte_t *)idmap_pg_dir,
-+		       false, __phys_to_virt(ptep) - ptep);
- 
- 	if (linear_map_requires_bbml3 ||
- 	    (IS_ENABLED(CONFIG_UNMAP_KERNEL_AT_EL0) && !arm64_use_ng_mappings)) {
-@@ -1467,9 +1467,8 @@ static void __init create_idmap(void)
- 		 * doesn't support bbml3.
- 		 */
- 		ptep = __pa_symbol(kpti_bbml3_ptes);
--		limit = __pa_symbol(&kpti_bbml3_ptes[IDMAP_LEVELS - 1][0]);
- 		__pi_map_range(&ptep, limit, pa, pa + sizeof(u32), pa,
--			       PAGE_KERNEL, IDMAP_ROOT_LEVEL,
-+			       PAGE_KERNEL, IDMAP_ROOT_LEVEL(PAGE_SHIFT),
- 			       (pte_t *)idmap_pg_dir, false,
- 			       __phys_to_virt(ptep) - ptep);
- 	}
 
