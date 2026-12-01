@@ -2,73 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5162F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EFCF606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MPmdIqeV;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IeosE12e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bU1kHFgh;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dhEfweLP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=; b=MPmdIqeVeCIRE5
-	S3tswgxoor6JSFogd+RL21ZcfE03v6m8w6s9j5Sl+afY7RS2pIHxEwgbadwiNjgE7JOpDOu+IjS4J
-	pbCLE/6ctajGAup5plWIJJG72Pj8A9e4GFfGoae+KSxQZUL3SHK2WfV2i8gCULxTBfKMSce/FQlYy
-	w8q+FpyVoXk8za/MOS8YB2Ayw88iFc3tEa4fZz+GpqiB/Q6vuuNc9ZT32nwPM9O4ao1XQ2dMnt4dH
-	pF/8Wf4N85VdE09qfNxcFcHvElSNIGQv4gFqQpyqTM0nK8K/Izu5Kt7UXYNNh1pNIfS6HAXidOhbX
-	eGxrWbIvKWZ1yhopRrXg==;
+	List-Owner; bh=cc4T5n/8LX33z4hKplc8+24xsZKXnIhD0tejrMLfYU4=; b=bU1kHFghQtXU0P
+	CSSV4CePahxmrJqUGHmI3BGvMxFXv8wv+w+D1QjYzIVqL2Sku4SmBhrsUMelL4cEK3jdLS59ZrNTK
+	AVhTvHTTsXhcboR8G1yuI9WoWNdJVR9MdGPvTOqQJiMJmW0BeEe3FE3zl3czbqR9Tn2l4ffmJAb7m
+	ypV5lCVC0y/0hwrX1wOtK4mQ7RPwX2LaRGuoxoFxrWRv5fUj0/mVWWojTbG0K8zvzSY1zh+gJX6Bp
+	+07cGvhtJfsecFDdVVD/lzkRuxMZyHrXVaelEV4I6S0nvXJlvwwF8hXbPMIrzE8hF9os2PIrc1ATa
+	xy2fuDzC1ZBVvTRq5zTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMVn-00000007h3X-0m1I;
-	Tue, 01 Dec 2026 11:59:07 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMVi-00000007h1F-0ubs
+	id 1xYMaR-00000007hdR-3GZL;
+	Tue, 01 Dec 2026 12:03:55 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYMaP-00000007hcW-29X7
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 11:59:05 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=;
-	b=IeosE12eV1D39TmxAQIZnJ+nIBCW4sVVNkb63Et24xTwUdZ6yPe/d9MB5HBN5yH0GHyYTrr30
-	6y8KUfcatJ+FhSbTVh+k4LVcraX8jUpW56IBw/slD7tO65dHa9ExYtRJd23P4rgaUJAAw75aNuV
-	IuH13zP0ZOafxACB8vpvHy4=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdztV28RTz1K9Vq;
-	Tue,  1 Dec 2026 19:58:26 +0800 (CST)
-Received: from kwepemo200010.china.huawei.com (unknown [7.202.195.178])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0DCCF40578;
-	Tue,  1 Dec 2026 19:58:48 +0800 (CST)
-Received: from [10.174.177.203] (10.174.177.203) by
- kwepemo200010.china.huawei.com (7.202.195.178) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Tue, 1 Dec 2026 19:58:47 +0800
-Message-ID: <6de2f988-e6f5-4a25-a51e-d7c4a5e55248@huawei.com>
-Date: Tue, 1 Dec 2026 19:58:46 +0800
+	Tue, 01 Dec 2026 12:03:55 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 682AF497;
+	Tue,  1 Dec 2026 04:03:47 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4F1833F871;
+	Tue,  1 Dec 2026 04:03:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796126630; bh=xgfuvZjvhmRoYG6o8Ln2PoWebmzKrhuzdrQtQlWXN7U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=dhEfweLPAHUqVXQ+eELQUjQbFonAza6/aJcqrIlzNubvmQ7GuJlg0yblHIOJGTl/q
+	 Dn5QTj8u13qoj/5zXvn5jf6fVaCehcMwoL6yTWc8xXjxl2KYoAyiT4oR041A8rDlZk
+	 o2SK1k4Iq9d5Nishy3/c/GRRvCCA5g3z2pwixZEw=
+Message-ID: <363b6dd1-a990-41e5-a207-e6492256656b@arm.com>
+Date: Tue, 1 Dec 2026 13:03:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/2] arm64: speed up __arch_copy_from_user() for large
- copies
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Ben Niu <benniu@meta.com>, Jinjiang Tu
-	<tujinjiang@huawei.com>, <wangkefeng.wang@huawei.com>,
-	<sunnanyong@huawei.com>, Qi Xi <xiqi5703@163.com>
-References: <20261116072512.1323883-1-xiqi5703@163.com>
+Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+To: rajanyadav0307@gmail.com, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ Paul Kocialkowski <paulk@sys-base.io>
+References: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
+ <20261128-k5c-dt-v1-v2-4-eac2647049cd@gmail.com>
 Content-Language: en-GB
-From: Qi Xi <xiqi2@huawei.com>
-In-Reply-To: <20261116072512.1323883-1-xiqi5703@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemo200010.china.huawei.com (7.202.195.178)
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261128-k5c-dt-v1-v2-4-eac2647049cd@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_035903_510884_BF9CE867 
-X-CRM114-Status: GOOD (  19.05  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261201_040353_645380_11136333 
+X-CRM114-Status: GOOD (  34.42  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,80 +77,345 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Kindly ping.  v4 has been up for two weeks now -
-any suggestions?
+Hi,
 
-Qi
+On 11/29/26 00:32, Rajan Yadav via B4 Relay wrote:
+> From: Rajan Yadav <rajanyadav0307@gmail.com>
+> 
+> The KickPi K5C is a Single Board Computer (SBC).
+> It uses an Allwinner A133.
+> Add a device tree for PCB V1.3.
+> 
+> Features:
+> - 2 GB DDR3, 8-bit eMMC (HS200), microSD (card detect on PF6)
+> - the AXP707 PMIC, DCDC2 + DCDC3 in dual phase for CPU
+> - HYM8563 RTC on I2C3 (PH12/PH13)
+> - power input: 12V jack or USB-C (5V)
+> - 2 USB-A ports are behind a USB hub, power switch on PL8
+> - blue status LED on PL10
+> - debug UART on PB9/PB10
+> 
+> The values come from board schematic V1.3.
+> Checked them on the running board; register reads and the tests
+> (eMMC, SD, USB, RTC, LED).
 
-On 16/11/2026 15:25, Qi Xi wrote:
-> From: Qi Xi <xiqi2@huawei.com>
->
-> Based on Ben Niu's "Faster Arm64 __arch_copy_from_user and
-> __arch_copy_to_user" work [1], this series continues the optimization
-> for __arch_copy_from_user() only, following Catalin's review of v3 [2].
->
-> For copies of 4096 bytes or more, __arch_copy_from_user() uses
-> privileged LDP instead of LDTR and toggles PSTATE.PAN for the duration
-> of the copy, together with an offset-addressed 64-byte loop added to
-> copy_template.S.  Smaller copies keep the original code.
->
-> copy_to_user() is deliberately left alone.  Clearing PAN and using
-> privileged STP there puts the PAN update in the middle of the user
-> store stream, which breaks hardware write streaming; on Kunpeng 920
-> the resulting regression outweighs the gain from paired stores.
->
-> Performance improvements measured on Kunpeng 920:
->
-> The ku_copy microbenchmark [3] (a kernel module that measures
-> copy_from_user throughput across various sizes by copying 1GB of
-> data in each test):
-> copy_from_user throughput change (positive = improvement):
-> 8B-2048B: ~0% (not covered by this optimization, no regression)
-> 4KB: +2.0%   8KB: +19.1%  16KB: +29.8%  32KB: +36.5%
-> 64KB: +38.0%  128KB: +57.9%  256KB: +71.2%
->
-> Real-world workloads:
-> - iperf3 over virtio-net/tap in a two-level PVM stack
-> (L1 send to KVM L2 guest):
-> Throughput improved from 38.5 to 50.1 Gbps (+30%).
-> copy_from_user hotspot in the QEMU main-loop thread reduced
-> from 68% to 55%.
-> - meshproxy:
-> 256KB request latency reduced from 0.91 ms to 0.78 ms (-14%)
-> at 16 connections / 16k QPS.
->
-> Changes since v3:
->   - No global PAN disabling.  PAN is toggled only around the
->     new fast path, so LDTR/STTR remain the default for every
->     other copy and keep protecting against user-controlled kernel
->     accesses, as Catalin pointed out.
->   - Fault semantics fixed: every load in the 64-byte loop has its own
->     exception table entry, and the fixup advances dst by the number of
->     16-byte blocks that were actually stored.  A fault in the middle of
->     the loop now returns the number of bytes really not copied instead.
->   - A 4096-byte threshold is added; from there on the new path is
->     used, since toggling PAN also has a cost.
->   - copy_to_user() is deliberately left alone.
->
-> [1] https://lore.kernel.org/all/20251018052237.1368504-2-benniu@meta.com/
-> [2] https://lore.kernel.org/all/20260316123100.82932-1-xiqi2@huawei.com/
-> [3] https://github.com/mcfi/benchmark/tree/main/ku_copy
->
-> Qi Xi (2):
->    arm64: copy_template: add an offset-addressed 64-byte loop
->    arm64: copy_from_user: use privileged LDP/STP for large copies
->
->   arch/arm64/lib/Makefile             |   2 +-
->   arch/arm64/lib/copy_from_user.S     |   8 ++
->   arch/arm64/lib/copy_from_user_opt.S | 114 ++++++++++++++++++++++++++++
->   arch/arm64/lib/copy_template.S      |  35 +++++++++
->   4 files changed, 158 insertions(+), 1 deletion(-)
->   create mode 100644 arch/arm64/lib/copy_from_user_opt.S
->
+Thanks for the changes, compared against the schematic those look 
+correct to me. I checked the power supply rails, voltages and pins used.
+
+So with the empty lines before the status property removed (marked 
+inline), this is:
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+
+> 
+> Not described yet:
+> - Ethernet: V1.3 schematic shows a Realtek RTL8211F PHY;
+>    this board has a Maxio MAE0621A-Q2C (PHY ID 0x7b744411);
+>    so left out for now.
+> - Wi-Fi/BT module on MMC1
+> - USB data on the USB-C port (not yet tested)
+> - RTC alarm interrupt
+
+For those peripherals we have bindings. The RTC int should be very 
+straight-forward to add (PB8 using &pio as the interrupt-parent).
+The USB-OTG looks interesting, we have all OTG-ID, VBUS detect and VBUS 
+driver signals connected, so could describe the proper OTG port.
+The WiFi chip (AW859A) doesn't have a mainline binding, but we could at 
+least describe the MMC port, plus the GPIO used for wake and reset, also 
+the power supply.
+But I guess this should be done in a follow-up patch.
+
+Cheers,
+Andre
+
+> - display, camera, audio, IR, fan, battery
+> 
+> Suggested-by: Andre Przywara <andre.przywara@arm.com>
+> Link: https://lore.kernel.org/all/d4d89cf9-884d-424b-927d-5b6692f50327@arm.com/
+> Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+> ---
+> Changes in v2:
+> - rebased on next-20261127; DTS unchanged
+> - dropped the AXP707/AXP803 explanation (Andre)
+> - corrected Ethernet note: v1 only discussed Maxio PHY,
+>    now it also says schematic's RTL8211F (Andre).
+> - moved AI note below "---" line
+> 
+> Anthropic's Claude Code (Opus 5.5) drafted board file and Makefile in v1
+> from board schematic (V1.3), KickPi's documentation,
+> vendor's device tree (only for reference values), board measurements.
+> For v2 it rebased the patch onto next-20261127;
+> ran dtbs_check, a W=1 build and checkpatch.
+> I reviewed the code line by line, ensuring correctness and purpose
+> of change. I tested it on my K5C board.
+> ---
+>   arch/arm64/boot/dts/allwinner/Makefile             |   1 +
+>   .../boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts  | 228 +++++++++++++++++++++
+>   2 files changed, 229 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+> index da39f02252d4..0176de509fb7 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -25,6 +25,7 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a64-teres-i.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h64-remix-mini-pc.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a100-allwinner-perf1.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-helperboard.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-kickpi-k5c.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-liontron-h-a133l.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-a133-teclast-p80.dtb
+>   dtb-$(CONFIG_ARCH_SUNXI) += sun50i-h5-bananapi-m2-plus.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
+> new file mode 100644
+> index 000000000000..ce977e9edbd2
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-kickpi-k5c.dts
+> @@ -0,0 +1,228 @@
+> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+> +/*
+> + * Copyright (c) 2026 Rajan Yadav <rajanyadav0307@gmail.com>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun50i-a100.dtsi"
+> +#include "sun50i-a100-cpu-opp.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/leds/common.h>
+> +
+> +/{
+> +	model = "KickPi K5C";
+> +	compatible = "kickpi,k5c", "allwinner,sun50i-a133";
+> +
+> +	aliases {
+> +		serial0 = &uart0;
+> +	};
+> +
+> +	chosen {
+> +		stdout-path = "serial0:115200n8";
+> +	};
+> +
+> +	leds {
+> +		compatible = "gpio-leds";
+> +
+> +		led {
+> +			function = LED_FUNCTION_STATUS;
+> +			color = <LED_COLOR_ID_BLUE>;
+> +			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>; /* PL10 */
+> +		};
+> +	};
+> +
+> +	reg_usb1_vbus: regulator-usb1-vbus {
+> +		/* USB-A port power switch, also powers the on-board USB hub */
+> +		compatible = "regulator-fixed";
+> +		enable-active-high;
+> +		gpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; /* PL8 */
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		regulator-name = "usb1-vbus";
+> +		vin-supply = <&reg_vcc5v>;
+> +	};
+> +
+> +	reg_vcc5v: regulator-vcc5v {
+> +		/* 5V rail, powered from the USB-C port or the 12V DC jack */
+> +		compatible = "regulator-fixed";
+> +		regulator-always-on;
+> +		regulator-min-microvolt = <5000000>;
+> +		regulator-max-microvolt = <5000000>;
+> +		regulator-name = "vcc-5v";
+> +	};
+> +};
+> +
+> +&cpu0 {
+> +	cpu-supply = <&reg_dcdc2>;
+> +};
+> +
+> +&ehci1 {
+> +	status = "okay";
+> +};
+> +
+> +&i2c3 {
+> +	pinctrl-0 = <&i2c3_ph_pins>;
+> +	pinctrl-names = "default";
+> +
+
+Please no empty lines in the list of properties.
+
+> +	status = "okay";
+> +
+> +	rtc@51 {
+> +		compatible = "haoyu,hym8563";
+> +		reg = <0x51>;
+> +		#clock-cells = <0>;
+> +	};
+> +};
+> +
+> +&mmc0 {
+> +	bus-width = <4>;
+> +	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>; /* PF6 */
+> +	disable-wp;
+> +	vmmc-supply = <&reg_dcdc1>;
+> +
+
+Same here, drop the empty line.
+
+> +	status = "okay";
+> +};
+> +
+> +&mmc2 {
+> +	bus-width = <8>;
+> +	cap-mmc-hw-reset;
+> +	mmc-ddr-1_8v;
+> +	mmc-hs200-1_8v;
+> +	non-removable;
+> +	vmmc-supply = <&reg_dcdc1>;
+> +	vqmmc-supply = <&reg_eldo1>;
+> +
+
+drop empty line
+
+> +	status = "okay";
+> +};
+> +
+> +&ohci1 {
+> +	status = "okay";
+> +};
+> +
+> +&pio {
+> +	vcc-pb-supply = <&reg_dcdc1>;
+> +	vcc-pc-supply = <&reg_eldo1>;
+> +	vcc-pd-supply = <&reg_dcdc1>;
+> +	vcc-pe-supply = <&reg_dldo2>;
+> +	vcc-pf-supply = <&reg_dcdc1>;
+> +	vcc-pg-supply = <&reg_dldo1>;
+> +	vcc-ph-supply = <&reg_dcdc1>;
+> +};
+> +
+> +&r_i2c0 {
+> +	status = "okay";
+> +
+> +	axp803: pmic@34 {
+> +		compatible = "x-powers,axp803";
+> +		reg = <0x34>;
+> +		interrupt-parent = <&r_intc>;
+> +		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+> +	};
+> +};
+> +
+> +#include "axp803.dtsi"
+> +
+> +&reg_aldo1 {
+> +	/* AVCC, PLL and DRAM 1.8V */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pll-avcc";
+> +};
+> +
+> +/* ALDO2 is for LPDDR and not used with the DDR3 on this board */
+> +
+> +&reg_aldo3 {
+> +	/*
+> +	 * Supply of the PL pin bank. It is not given to r_pio as
+> +	 * vcc-pl-supply: the PMIC is reached through PL0/PL1, so r_pio and
+> +	 * the PMIC would each wait for the other and the boot stops.
+> +	 */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <3300000>;
+> +	regulator-max-microvolt = <3300000>;
+> +	regulator-name = "vcc-pl";
+> +};
+> +
+> +&reg_dcdc1 {
+> +	/* SoC I/O, USB analog, eMMC and SD card */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <3300000>;
+> +	regulator-max-microvolt = <3300000>;
+> +	regulator-name = "vcc-3v3";
+> +};
+> +
+> +&reg_dcdc2 {
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <810000>;
+> +	regulator-max-microvolt = <1200000>;
+> +	regulator-name = "vdd-cpux";
+> +};
+> +
+> +/* DCDC3 runs in dual phase with DCDC2 for VDD-CPUX and has no node */
+> +
+> +&reg_dcdc4 {
+> +	/* VDD-SYS, also used as VDD-USB */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <950000>;
+> +	regulator-max-microvolt = <950000>;
+> +	regulator-name = "vdd-sys";
+> +};
+> +
+> +&reg_dcdc5 {
+> +	/* DDR3 */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <1500000>;
+> +	regulator-max-microvolt = <1500000>;
+> +	regulator-name = "vcc-dram";
+> +};
+> +
+> +/* DCDC6 is not connected */
+> +&reg_dcdc6 {
+> +	status = "disabled";
+> +};
+> +
+> +&reg_dldo1 {
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pg";
+> +};
+> +
+> +&reg_dldo2 {
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pe";
+> +};
+> +
+> +&reg_eldo1 {
+> +	regulator-min-microvolt = <1800000>;
+> +	regulator-max-microvolt = <1800000>;
+> +	regulator-name = "vcc-pc";
+> +};
+> +
+> +&reg_fldo1 {
+> +	/* VDD-CPUS */
+> +	regulator-always-on;
+> +	regulator-min-microvolt = <900000>;
+> +	regulator-max-microvolt = <900000>;
+> +	regulator-name = "vdd-cpus";
+> +};
+> +
+> +&uart0 {
+> +	pinctrl-0 = <&uart0_pb_pins>;
+> +	pinctrl-names = "default";
+> +
+
+no empty line
+> +	status = "okay";
+> +};
+> +
+> +&usb_power_supply {
+> +	status = "okay";
+> +};
+> +
+> +&usbphy {
+> +	usb1_vbus-supply = <&reg_usb1_vbus>;
+> +
+> +	status = "okay";
+> +};
+> 
+
 
