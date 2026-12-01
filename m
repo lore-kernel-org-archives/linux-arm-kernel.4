@@ -2,119 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BCE606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3364B606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pg1GkmfI;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SpeknrrB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bBs4yVk/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6wwfJd4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=; b=pg1GkmfIi/T2fM
-	wjBpM4MksURep6jU5nK2Gst2bP3P0x02P23sOKDuHvvfb3r0AG37SN9w85/FtDGG05OLCBqavkwa1
-	7JGNPCphDvFX6/W4NqgE26rtnGGo/Aa+howYlWkzJrtrpaT5LgMazokNII/Pja8Whq+lSn9tFzIsv
-	jVNABfCM82NLuIXjjOA2XVJMbyCLstM/2HPOeFCSh7j43w3Y2Ts41UbuzqTuHy0+qsYnqcvdjOb+Z
-	EVVymf8HfauNgA0gBjfMsv5hlwjIxHCkU4c+mXLmTB2rBBOFMmqOy9fGbP1WHlNMXDNWHaGug1zA2
-	Ub8/s+b04+G8XQchhDQQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Mn0BVCJqSi1T/8z+BSg3NCjDcaLROMHsG7oJy2qIm4A=; b=bBs4yVk/U29uAC724kqHmqxJ0k
+	QLTNYFCTIto64auQxJtqKoahz7M9U8XFZabpQOXnQqnVQrSoLd4R40lPCqu23dRFFjuVTnNSjWaAp
+	HZtKziYROmWegboso4e0zkHiMP/XFVlOzGM3qp7Rxom+0koQMRB2ly7uEIHL3oar9QmGeg/Q4I8zc
+	NU+GYnUMYfW8tj/iXYbm7Za2T1t+Zm68SlgBmLQylExGNj6yb4ap1AMvumeDgN1ilkWpOkGrmTcsZ
+	eal8SJo/KFMyMx1v4qJUwT6IFwfxxRUimGDZzi8vEFuQiZrd6qeRj6zleaJLayJwveA/aFS9OwGi0
+	MV71QQig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLdX-00000007Ubt-1vIt;
+	id 1xYLdX-00000007UcB-2WYB;
 	Tue, 01 Dec 2026 11:03:03 +0000
-Received: from mail-yx1-xb135.google.com ([2607:f8b0:4864:20::b135])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLdU-00000007UaH-20F8
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xYLdW-00000007Uas-1npo;
 	Tue, 01 Dec 2026 11:03:02 +0000
-Received: by mail-yx1-xb135.google.com with SMTP id 956f58d0204a3-677d35fd1d2so11990365d50.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 03:02:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122978; cv=none;
-        d=google.com; s=arc-20260327;
-        b=krHwsxkpJsqzR/BgQTbHhv2VOZ91eohHBrQSazHoIiIpY7soYSd4q/zeFCLsoO0KzU
-         qlpq9/avxjzc2b2EZLeMQ58dQdc6YhIwmVJmK98NU9GY/otYaB7L7nLnY3M7SUW4Ol2N
-         9STVDbnp1XWRk+MlojGxyS+7fzqToBCuE8PMJikix77Q3Q3ZiDRUju+fwWHtAZBY3uLn
-         7ZPP7xwo5S86cFQf7yeSXnAmTOdYgkg959m9fqffFL0TS1kK8HY8CjIX51h0+tpItkeQ
-         nbn0rjqtmVW0olVlILPVYuabPsYFfVZTTe+jasbicfkrBXhToTuRW7wxcro5A6NXQaoa
-         iSug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-        fh=srM4XFRrHGrbDC+AG0LD3FT9RDuTKcyjBgDqa4Y3zfA=;
-        b=gX9OHG7ZSzUk0Xr3IUl16oa3fybTy0/c7N+KkKZF4CKI53FIIgNkNHyaZDvFD9Kgtx
-         D3pZKrwJU6qpFI7r88odTFZ5PRcv+Zn+upqMATEZDVpoYAW3fBECH2T63TZstafxXS5n
-         USKZl9dqZCckY0GIMay8oGv/1kHD0hpFkSJQ8hNRcwZwO2gs9SvYQQ0AKhuV3DiYN2hI
-         HDTi1H2/tzYlVkhaTONVvrgrsriTurZGmSgy3+5VgbVoXs/oV/qn7P0DjP1h644csYCn
-         wSjFWZp3VNysfIygltnCKLQL8+hXabgKHispMYLTFzym/CKzAXzZR+WGW+T0SmNryDXm
-         1dAA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122978; x=1796727778; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-        b=SpeknrrB/bhiQnVX4VCUmlLVqjjkzkzCYQzZYr7t7uTBD1kfsRxKUzzWzWMpKu6bSO
-         RZiJAXudTsema2joEWIEFGmTxhlHYf+Cx09OfjyiN928lb++aAx/iZgH38sk7FLJLVRQ
-         +d28Bz2zbz8SobDxriV6cWUZ7+YGMaWFtv3B4WfifFhMjB5Q7c6dQcipsoDSVJpQsmyS
-         aO/otRRQegePJRWh2Q+Ramg6IJZOwEvTWLPb+NZkiBHEDFwzZyk+MGUQTvcPJQGSfrsw
-         5zPhNYx9f7HtgWRLRUrOXV4nmLa/+uqt39RAdBc3snrX0xysfWWbFMC5SwfU0QlKZizR
-         027w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122978; x=1796727778;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gp+U2Ox/oWZ/SmnA5uSwtvCCEIuG8XepVNUAdGCwxvI=;
-        b=Cx6JO9Ot2ibDMg8xEZ0Cr+7vKlaVp3D4m7lisqAEcDxgqdH1UE/F16jMd1hejzd1hH
-         +LcwVp5NCY6VUWeJy97iquGXhAdrWXPElVQ7cMzey0QY9K+PsMnhRz0ioIUpIBxfel7E
-         HiEEiO0ONHdg5AATXGUBXmGw1f6J2ObinzbQ/Qj9TTeefsPoTQo6qCz1msKdx8YwG+BG
-         bv5tlm652s0JuQzLO53d3wfN16vkycJ6on/syXPwh+lDnVEDCzaHtLquK6AniQwwTonf
-         AIfXsPcPEEYoQexDtaxqBh7RW02QWRXBBwayD/7c6+nbPVBEa8oktVvbbgZCVku53MK1
-         xmfQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtq4paKP+/9R69NrHG/h6a7WGL8jzk70DJ/IFCoLoTJajdH4Mo31OD9WdBVOCPpSJW3/Fa/wB/cZ+cXkOof0Kb@lists.infradead.org
-X-Gm-Message-State: APuU4Z/C9lEoI+S5kxpOqbKYGhiwO+Rx9yn4XAeNBOKmW+oNWMuLSQf3
-	b6FFO5SpyUOl0zh8N7m0xyOWHIvTOj4Qd5g5L/exxtdE7+axCQ8PykEKDi5t8pk4HmlIbTkwIJD
-	Z3ByCOVgTeZAaUFkJOTmqJzFUnumEQlSLziMm
-X-Gm-Gg: AZFdTZcax0OTUbDn79xSJeiF0F6oTPy2iMwuqJMsG0qmaOnSl3ujrziPXcbFiJwGBz4
-	SOQyrHJqbmTB1NLffAYqENKtiKi/zdlRz92DcnQMzUJ+cGnoE9pTl960piM7/uLSzuX6Fj7XTON
-	u+nj7jyqk2IP4x4E58PIGJqzrCYRFK2ygjxtQjFTjQMeCT3iM1hqT2v4F2XBQ8z/m1QNnvkf8gr
-	vW/yWZPpI78KE0q2UQrY0TEbAB5yA5bXUyQ2oFaMtmTe/s2YoKqWfWphdQNYHrAv4sCA21sKmGC
-	X9PoOCcYxRHUsDiCZSPJ5Ll2Ukl9VXlcqkbqdg6bKr37b6BVGDIjn5frD/57oanS4D3nE8pT29O
-	7ZFTpKI0AmXd4W3KkRrN/VekKYRvnD1Hp4vxo0Gf+Ub/o3EILh4/KGCzd8zx/nKADFevh5dSISc
-	thO/NYONxS+p0CHsuYjwRRmTF5Wulxt4VAtseYMtuXwD0CxXa4QMpS1mxFanix0jtc7Z9/77pHH
-	Gk9pQ5CCRo593q8nTkrDjterTyLsfG4k8yRu2t7L8wihXjWSZ2dS5v9+2pn0A==
-X-Received: by 2002:a05:690e:47c8:10b0:67c:3a93:628d with SMTP id
- 956f58d0204a3-67df442315fmr8213298d50.26.1796122977886; Tue, 01 Dec 2026
- 03:02:57 -0800 (PST)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D520242B45;
+	Tue,  1 Dec 2026 11:03:01 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796122981;
+	b=rnOyJOpiMZmkgLF6gBO6K2BVsOxhgxxFOrvanR2Gd0G9HA7TsRxNKJ03XGpkXDK4MHns
+	 B2cHCntcM3g6DtT06PfspXvX22zkheOTR0BECzOMLeUGyu847Kh6S832IYpjFWx1NJG+l
+	 sWIkWvmuafoytuYU6uLgp6IrmZLeYESUrqb+m04nSZ3ZKGCbi7QXLUVvoZBhxAC5z16nn
+	 QQNtaDRmjgXsJN5YfSm6yMlzt/kj8jK1C+S7S+T/sil9s9/aN8edc7PYxSLbqcBAOSUkb
+	 CDSm1Pa5QaghFNTM1TPv6GqmhRVb5T7PlcsBipK8ACyukRhD3hPW/IGo27MSOj6eliw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796122981;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Mn0BVCJqSi1T/8z+BSg3NCjDcaLROMHsG7oJy2qIm4A=;
+	b=2nkvZHewmqwCusVVYZW/6AviBBBOlDkbE7i1bGOdNCVFqa3XcmW7TG03YYAQFTbfheV3
+	 /sUS+8ErF9zt4dueK81r8rzVj1HZ7y+0FVAFG9Y8aknF5KCVt3aMIR2UT9bzfuiRq2CpD
+	 oKehs0VULSH707j0Iev2eoZ3y/USyxVMX7aYpHa+5YmZdmtx4lTtAM5VAR/tOisOs8vS3
+	 DadafbnxDCCc54JgW4M8JR5g0UnZpBUtLoqYVwsxrGucBKj33sJb/ZUbojYElBuzOH7Mc
+	 bvvJuJXrlzumo8jdcZl/6yqEzwJCQ3yO9qQeHf2Lw/KUwJlJufur3F1fbx5/F/ltRpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EF20F1F00893;
+	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122981;
+	bh=Mn0BVCJqSi1T/8z+BSg3NCjDcaLROMHsG7oJy2qIm4A=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=h6wwfJd47HOXdKjhE4+4+vWZ+edlG31yHwo8y8DijvCuNulZMapK6BvdADcBZ5kcS
+	 SUlqhYaHK2I1A8/vfQGaSo+yzUzKtNJwCcGfuhxAew3WBG6G1nl4F18gNYoU6F0XXL
+	 hKROp7pKTmCDcHypKHnKJIrx+Fl/vbbaB+1HbWsuTIXDGW8G3aRpD3uCcjnrLmt0wk
+	 7b1iUa6umy1ZKkRKXhKFDzhd8Nbf8kc5YjcehiaKv8IBvbgGrDDPilVV58M4QKp95z
+	 rB/HqELBmoqFAwu/lEWqeqTjt+V7CjqUbwn45NGnvAIlO/6XMcOiJpbXAJ2hCq3XYH
+	 OVcTwwiuseAyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4E75A4ED1C;
+	Tue,  1 Dec 2026 11:03:00 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] media: rkvdec: vdpu381: compress the co-located
+ motion vectors
+Date: Tue, 01 Dec 2026 11:02:58 +0000
+Message-Id: <20261201-rkvdec-colmv-v2-0-8ba3e18eab46@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120165908.3204369-1-shubham.paralikar@mediatek.com>
- <CAD++jLn2znz5gRT9DENbzrnwD9ZaB6QaKAH0Zeao7Oe_uSrrJQ@mail.gmail.com> <20261201104214.GX953667@black.igk.intel.com>
-In-Reply-To: <20261201104214.GX953667@black.igk.intel.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Tue, 1 Dec 2026 13:02:20 +0200
-X-Gm-Features: Aa3M54rxH9-yr4vow5s0f03sKz-EcMdlpr6lbnWpUZKs-GT-7K5lK-ZANPwwmF0
-Message-ID: <CAHp75VcuZwh9_VGbX5vaDDARPS+Uwuy3C79PtN9qtW2J5mTYXg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/1] pinctrl: mediatek: Add MT8901/MT8971 ACPI driver
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Linus Walleij <linusw@kernel.org>, Shubham Paralikar <shubham.paralikar@mediatek.com>, 
-	Andy Shevchenko <andy@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Sean Wang <sean.wang@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Arnab.Layek@mediatek.com, 
-	Fred-WY.Chen@mediatek.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_030300_844621_891A9B61 
-X-CRM114-Status: GOOD (  30.60  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBAFf4Xs2Zq2tKKc/A/DAcoCq5SaFhsN4
+ d+lePY4ybx5CwT0hAHKbAGPkQK5aQN5yMAM9dQjo3ZjkFyehBCc+Uds0TDjRhuZ0prrwjT5pVC
+ wTZ4eO3rvuVv14/Bq7mjm1EjGQGF2/rP/RZG8P+koGGdcyOassFZ5V1x7W9N4NM5Cta7rFw52Y
+ me6AAAA
+X-Change-ID: 20261110-rkvdec-colmv-455057cb3974
+To: Detlev Casanova <detlev.casanova@collabora.com>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796122979; l=1629;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=GcdhPxODuxePzDTUIghK8qQQP5t+O27CWdR+L8XePRo=;
+ b=6GfWbg7cSuyu0fxZkP9zXKti73ff98/wXabmiXHKWdSmUWy6Y68SKJv04pR1WIq9yEIBoeZFS
+ ZU9/xVoM2s9CfiA7wPt4aTz3nJXU7Arpxu93oCZP8oVgu9uToD3nhFs
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,66 +113,53 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 12:42=E2=80=AFPM Mika Westerberg
-<mika.westerberg@linux.intel.com> wrote:
-> On Mon, Nov 30, 2026 at 10:52:11PM +0100, Linus Walleij wrote:
-> > On Fri, Nov 20, 2026 at 5:59=E2=80=AFPM Shubham Paralikar
-> > <shubham.paralikar@mediatek.com> wrote:
-> >
-> > > MT8901 and MT8971 boot with ACPI firmware and both describe their
-> > > GPIO/pinctrl controller with the same _HID, NVDA9221. The existing
-> > > MediaTek Paris pinctrl drivers only probe from devicetree, so neither
-> > > SoC gets pin control, GPIOs or EINT interrupts.
-> > >
-> > > This patch adds pinctrl-mtk-acpi, a small ACPI probe helper for Paris
-> > > pin controllers, and two SoC drivers on top of it, pinctrl-mt8901 and
-> > > pinctrl-mt8971. Each driver matches NVDA9221 and passes its own SoC
-> > > data to the helper, which reads the "ChipId" from the controller's
-> > > vendor _DSD and returns -ENODEV when the device belongs to the other
-> > > SoC, so the matching driver binds.
-> > >
-> > > It also extends the shared Paris, common-v2 and EINT code for ACPI an=
-d
-> > > for these SoCs: resources mapped by index, ACPI _AEI event interrupts=
-,
-> > > fixed-stride pin register layouts (MT8971), skip-listed EINTs (MT8971
-> > > PROCHOT), wake-event EINTs, EINT-only virtual GPIOs and bus-hold bias=
-.
-> > >
-> > > v4 reworks the driver structure following AngeloGioacchino's review o=
-f
-> > > v3 and fixes the problems reported by the Sashiko AI review of v3. Th=
-e
-> > > full changelog is in the patch.
-> > >
-> > > Known issue: MT8971 suspend behaviour of EINT215 (PROCHOT, owned by
-> > > firmware) is still under investigation.
-> >
-> > Interesting. It would be great if the ACPI experts (Andy, Mika) could
-> > have a quick look at it at least.
->
-> I looked at the pinctrl-mtk-acpi.c parts and one thing that stands out is
-> the custom _DSD parsing. MediaTek really should be using the device
-> property UUID but if that's not possible (e.g the systems are shipped out
-> there already to customers) then you should add them to
-> drivers/acpi/property.c::prp_guids[] table (as a separate patch) and then
-> use the regular device property functions to parse it. Then you may
-> possibly get rid of the pinctrl-mtk-acpi.c completely.
+The VDPU381 can store the co-located motion vectors of a frame
+compressed. The Rockchip MPP does so for frame-only H.264 and for HEVC;
+mainline never does. The H.264 worst case needs twice the space reserved
+today: 8.3 MB instead of 4.1 MB per 4K CAPTURE buffer.
 
-Thanks, Mika!
-I would urge MediaTek to admit that they made a mistake with that and
-they have to fix it in the next version of firmware / platform.
+Patch 1 enables it for H.264 and reserves the worst case.
+Patch 2 enables it for HEVC.
+
+Tested on an Orange Pi 5 (RK3588S), GStreamer into fakevideosink, 240
+frames, compression off -> on: H.264 4K 65.4 -> 68.4 fps, 1080p 214 ->
+234 fps, HEVC 4K 98.6-102.8 -> 104.6 fps. The frame checksums are the
+same off and on and match FFmpeg's software decoders. Fluster is
+unchanged (JCT-VC-HEVC_V1 146/147, JVT-AVC_V1 129/135, JVT-FR-EXT 65/69).
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages; I reviewed and tested every change.
+
+Changes in v2:
+- Shorter messages and comments. No functional change.
+- Link to v1: https://lore.kernel.org/r/20261110-rkvdec-colmv-v1-0-012b84ea43f7@gmail.com
+
+---
+Arun Iyengar (2):
+      media: rkvdec: vdpu381: Compress the co-located motion vectors of H.264
+      media: rkvdec: vdpu381: Compress the co-located motion vectors of HEVC
+
+ drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-h264.c |  2 ++
+ drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c |  2 ++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c              | 12 +++++++++++-
+ 3 files changed, 15 insertions(+), 1 deletion(-)
+---
+base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
+change-id: 20261110-rkvdec-colmv-455057cb3974
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
 
 
---=20
-With Best Regards,
-Andy Shevchenko
 
