@@ -2,116 +2,165 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6106606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:35:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088E7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WiTmKFzN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUApr8yd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FaMD0lhs;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Yz/Ws7Yq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ux/J8n0WPCps6ZrXLFAA99m6P3p08DhDqUELiC2yA9E=; b=WiTmKFzNucTyZaGUhRQSg1ERYh
-	75N/bwdLqYvdh2Uc4IOg/15NCFFrsH4wYKX4vtbqlbEba7yz59edm4tT67cIZcyFTD2SVxtKCeHgc
-	dIMK3YdEiX9IsDaxqQgXgVLmgE1pDbSFmSELUagO09PZrK7V95kifcffrtqGlVym83JhJtBcFuH+T
-	5WJ5pl/1vQbymb2twr82bM/VwAJLehK1New7OBAN84Z6ywwMB/OOun/cScjWvCa7tmKCejCcXo5mB
-	lDKUPRFGP9wJyqYMzq6vE02Ke8YpYf1dc1YU42CegQbignN32vjFeIFLB1jRQnFpfVdmh8zrlrzn4
-	rjXabODQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:References:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=lKInoQceAh2Nz1KQwQYFw/KwIp+8BOY+17XPrZxQKw8=; b=FaMD0lhsErsaqZ
+	NK54mahcxfU8DD7UI4L6XZO4gFJ0c8xrgmeSYHuGQABuSAkaTFAYkrJEb9OIpo8xt3GcJuD9RCsUU
+	xD56kv6dAwYWr46g2fPejkbMMX97UO0/FcuLmVo/WJ3r0TKWr0KWehIQnkR4uFDIvs/SsO3RvYgTk
+	QWxAg6EDt63CO2A0ykK2ooYwYcPasfjEmkRf8ynZWupg9GNmVIbQFAGGijJyIVlF9UPabOw5rMgZu
+	3rDENArNjCY9aocT7TUEZ8we9JrDr6RcKC7qhWLvArKXnh8kpeskw3g1XTt/upLyDidpVfD7mZpxP
+	/8dntA3sp3mQqCW+x9QA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQp3-00000008k6c-1uim;
-	Tue, 01 Dec 2026 16:35:17 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYQuH-00000008l7I-1aQd;
+	Tue, 01 Dec 2026 16:40:41 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQp2-00000008k5G-09wn;
-	Tue, 01 Dec 2026 16:35:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A386A43C02;
-	Tue,  1 Dec 2026 16:35:15 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796142915;
-	b=jYhxdfBR4+woJQH1IR+JN6QlEvZIuOUqr77PA0Yhlm9abqM0pgHQKnqYlXTntzA4bF4Q
-	 at23RtY10HeL1aLstGpbPMaDhySDiz5B3zSsmjDYHpFSGpf4poIwtRr5z2Tnme4wpjkCf
-	 rMdSgWHPHeh2OW+9kOqDSlnxI5/+kWO4RAMWkb13HDqAfIK0KDrmONCothBwYFP1l+KRK
-	 5OM54yRmpB/UmNCeD1e+PDleNSuyV6iURv9WdjC+dAZjEZ3zW2M5jsY9VO8HxQLoiyiPW
-	 gtoZ+5YI9+wP0j8Ye54KISZ0S0X0GVic4NSBfSE46zpcAk1V4e3CmMa0I8mZIu8pglw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142915;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ux/J8n0WPCps6ZrXLFAA99m6P3p08DhDqUELiC2yA9E=;
-	b=k7DeF/73g1Z20HpqGHk0C+FkAcSlaRnDGsiw/YraGpiqooefHnnXsgvds6sZ1qR+cVct
-	 v42lbtL8da7Tsl2P/Qtd9aYJ/Kswyp2d+b48OCL9uCJat2Xyx6zhwInfNKSoX6gxg+uNd
-	 P8J4zd/vl+AUVCApSwyMo9lpaYtMWRkgb7M6FlPZuITPBfZXt00sA4GEwiRzxi1L9KeOs
-	 C/95Ty5jQnkRnU+Ceo71fgPTd2jciVfsLtxq+Iaq2/ruFVq6CrDUN/B8VydM+dR5b0EE6
-	 qfGgMhggKkMZduyJSHcKLCItoeTLrnKLFuWEpz+NK+rntoR2Hgpx1LvSTnkL5GDujGg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47A9E1F00898;
-	Tue,  1 Dec 2026 16:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142915;
-	bh=ux/J8n0WPCps6ZrXLFAA99m6P3p08DhDqUELiC2yA9E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YUApr8ydiFaXqDjXUKgVbD0+ZjYQDBq6h3KilRsA+pT5nmAuZzc88IHogyWcrVa+S
-	 ffVbH9KePnRielvM8OhBIXWxC1d3xzAEHQ+PfaGCfvxz2jfsG9X9WcSxqwA3J8cTib
-	 Ul19eVZ98Dzb/SdyzCGajl6+KrSFvpnJkqHE+idhl0zwHRYlSa7ZYEKi1rnEG7uE76
-	 2Vfp6kjDHobTmjwiXKBHJ3E8xf1WfXXW71cBFRks+blaXcYjV+MWxeaO/cbgRgCQsq
-	 5fEjEvn25a+SHb5M17MwptX7N10ea20w83qjHafERhAEARqs+OhFhMhmsMmy7ugdRl
-	 n48TcA4suw1fg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C2B8A4EEBB;
-	Tue,  1 Dec 2026 16:35:05 +0000 (UTC)
-From: Joachim Eastwood via B4 Relay <devnull+joachim.eastwood.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 17:34:42 +0100
-Subject: [PATCH v2 2/4] drm/bridge: synopsys: dw-hdmi-qp: Attach the next
- bridge in the chain
+	id 1xYQuE-00000008l6w-2pEV
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 16:40:40 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eItLWzikG6zSzbg3dACZcByl9BBNDRS/iK3ctgEQ4OoucLu6MZI/PAOHdMtfg5NTnOD+FVJU7pQW5+K8ZEmj4Km5Iv0gsZHK88x7oYaf11wRBMYFZc9Nh685sbCUAHHYuyjklTNRMWu0fw45j37yiclKYzWRTrQYY4MTt0cnc5i2LIxNMmQJP5CNRGPW+9KAuhc59b0qWqPdENGVDRFH/eHCNihvx6vNxLME7ogY5HWly59RCIBO0iqm5vlAGrYItq2IxAWH95H1zwse+bbCGk8fMcm9XE7bIFPBSoe3pHg1RVNHaigP9Rp8CdtmDBkCpKPPRpgeJeydmg88qowAWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lKInoQceAh2Nz1KQwQYFw/KwIp+8BOY+17XPrZxQKw8=;
+ b=h9CYzs/SMuyTz9I23gGV7TC0MLIdeWuBFr7N82tfcDvgUdNoDjS3LGP6LYfX+UwRlr8md28c/b3z6vHlzcJgQN+mDUw8c9Ux4argZfsIJ5YVZxrWSQwiw+BXFfUSl/bp4kAf+YLaxhKeXI2nD/yH0HCuihQrat7yZIcCD7zg9RHiMm65oDojLza2II3bNjKXN8PtJ/8KE/DwYZeEaRwZuMsTRnFCOmajpO8MwXpLATe1KarHWez3tnnVtZ6sOBmcTdsQdOzp2TGm6Ttkbi6ir+ZKq5TwCRPsAljLnhidTIkb4ZQiVk+L+fDvJBk2rY5SwcbJ8TFTHrPHXcs8jPfCvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lKInoQceAh2Nz1KQwQYFw/KwIp+8BOY+17XPrZxQKw8=;
+ b=Yz/Ws7Yq5yhCBl0siTfNKjiRLKPLqY5SuG+dl6fTnoKS0kcG4Lh+H9AcC2jsepHNleBsKyMrY27u0ExqiChYL/EBR4yvy+y+mDed4DfIFP/uoADo9zyIXTkmXJpN7ZMP4Xrdi6HUCzVG19Cql3yL1BoINHiqhzn8jzSbxSMHrRTz3rAQrURvkOoMX5X7posuYOZ2L/F+w8/9z5/y8hLv7sLPFKcBJfboDeHcuzGqroDjznWQu8Xk7NVMH+CqnQ7f1kNEwWMWRkz9/z7mTMkLjBK8YCH8NPUOHgMY/mj9uxmjFXpJyX7sAS4Xz2xbV6BqU6qLjF2XTQl/I62fA6m79Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS1PR04MB9455.eurprd04.prod.outlook.com (2603:10a6:20b:4d8::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 16:40:32 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 16:40:31 +0000
+Date: Tue, 1 Dec 2026 10:40:18 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: cleverline1mc@gmail.com
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Genoud <richard.genoud@bootlin.com>,
+	Radu Pirea <radu_nicolae.pirea@upb.ro>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Markus Probst <markus.probst@posteo.de>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Fugang Duan <fugang.duan@nxp.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	Le Ray <erwan.leray@foss.st.com>,
+	Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Matous Hybl <hyblmatous@gmail.com>,
+	Miroslav Ondra <ondra@faster.cz>
+Subject: Re: [PATCH v2] dt-bindings: serial: Move rs485.yaml reference to
+ serial.yaml
+Message-ID: <aw74coFR_UPvmElv@SMW015318>
+References: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201-pl011-rs485-v2-1-35dd1fdf6d97@gmail.com>
+X-ClientProxiedBy: PH8PR21CA0013.namprd21.prod.outlook.com
+ (2603:10b6:510:2ce::22) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-dw-hdmi-qp-bridge_attach-v2-2-a00c3e230898@gmail.com>
-References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
-In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Joachim Eastwood <joachim.eastwood@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142904; l=3093;
- i=joachim.eastwood@gmail.com; s=20260701; h=from:subject:message-id;
- bh=RzNpzFC3wbUjbtHoUt3kGCImkWWiBwsbRwwkKWLFfkg=;
- b=oRsuTim+OU/qClgquu164CQ4ACGPtGgIsghfs8czQHhm/YSqUN8KWsitEYVnM/JnogUydjuB5
- 7LTT0LBaQkkD+u5yTLD9XF5wO7ZLYleNxRk9SeOPC4FxOE1SWx84FOA
-X-Developer-Key: i=joachim.eastwood@gmail.com; a=ed25519;
- pk=ZN/8xWtdYaSd5oEfloYSZ1a+/ri0n0VZqjlEeHlbXFU=
-X-Endpoint-Received: by B4 Relay for joachim.eastwood@gmail.com/20260701
- with auth_id=846
-X-Original-From: Joachim Eastwood <joachim.eastwood@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS1PR04MB9455:EE_
+X-MS-Office365-Filtering-Correlation-Id: 51573776-1ee7-4fb0-d02e-08df4fc9d038
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|7416014|376014|1800799024|23010399003|6133799003|22082099003|18002099003|3023799007|11063799006|260925021911599003|5023799004|56012099006|10067099003|260925021311599003|260925022911599003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: ibFLZYvJQ1GMRomLpll7ifHhZQd0y5/Okm3dP2qz/NA8BwQCjupfxTUfXwVNqVQBEQr5vB/LGBw3Keok5HqqwkzohM8xu4KT9zjcbi2jKIIBf6AdTIym2e6q30HPwc8X5YQ1dereUlOCgLMCHxH7ga4Md4nWRUu6zECytfQJUZTK1z/qfk+kMdJ8s3/IBrfr/mnuUTYLctqGmVPikEabbyVhKYnPMw+y6JCqHSpRTBl6qriKLlOZdAmznbuWplnGu12/935M/TGgWAsoHjUQa8KVzMA7abJE6GvvVTJjjnZWI+dYVTniXbWgxQivJVFLUU7RJuZ8nRVFOx0KrB29/2qeFLQs+4tQrjUyvd2QpapOzHu37n2fE28ZPfySQSj5JmBfIxvWeoSk4MBivsY3AlbsofLSDAh5ioG4aDPlg7kMBBhM2mPqv+Sb99540TSg5dSUb1eVoMFTVEdC7qlGbwoKj4K8gnuUY+uF9lMMVumShGgFZ22sN8bfc5Ek0piERQqwyNzDGa/1JTom04BgRpXQU4yFFBBT709sgmCA5pkE2HYWO90RMvBXvL3oe0c7aRSwjWjtgnXZXg11osbW+l2mwBikw44QZvPhHo4gy7Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(7416014)(376014)(1800799024)(23010399003)(6133799003)(22082099003)(18002099003)(3023799007)(11063799006)(260925021911599003)(5023799004)(56012099006)(10067099003)(260925021311599003)(260925022911599003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YUhGNTI2aDk0a2ovSER6WWFHZjVJZUdVbG51MzhyRlZqK09DMEhmaEE5aU16?=
+ =?utf-8?B?RVBtMUdtMGJ2YlVob0ZVR0c3eE5Hc1lSZTlyd1RGQjlsUmpSbW5sbExWbklp?=
+ =?utf-8?B?ZjBCWkMwdXdMc3V5U1FCWkloeGNZcmY4VXRsZEFSQWtRYk01aUhJWEV2MlI5?=
+ =?utf-8?B?d0txUUxncGVqb3JKR1pPZzBvbWtldGNva1Jia1JpUW5PaTgyUDJKSkZOVHVN?=
+ =?utf-8?B?SlY2ci9ML04wcnp2ZWtIUk1xU2RXd1NxVy8wRW41ZTY3cU5Zb0pmcmgxWjEx?=
+ =?utf-8?B?Y3ZOZVdTMjlVOUJpT2dwaEtiTDRnOXRJWGdXeHFDdU0xYlJHR0MwSnhRMnh5?=
+ =?utf-8?B?SE1rQWRmTFlvVHh6WXp2Vk1KaXRlMFAyRlcwSmtRcFJ2Q1UwRWVOVGdqZWNt?=
+ =?utf-8?B?cFVXVEhpNmtGWlVLZzJGcGE0eEs0UWNHQ0dITUZ4QVNYQkwycVRwK3JQYmkw?=
+ =?utf-8?B?dytEaFlrN1RyUUJxOWlpK0lJRTNDeUplSTNFaDRXckFRajJOaUU1S01kYmdJ?=
+ =?utf-8?B?QzBlNFVKemZyY1MzZnNhQTI2QmZSa29RZzhvVEVjV2k5TW1IS05GcVpVaDds?=
+ =?utf-8?B?VzdBYnc3a2c1RDJiOXV6R1hGV2FjRGxFTjJPaUtCMDdNZTJMSTFkZm54Nm1w?=
+ =?utf-8?B?dkFUK1dnWHZsY1hnV2ZYZWJYMUFPN3NoS3h0ZVJ2aDVKdkN2dFJaK01FUzVo?=
+ =?utf-8?B?cHg0WXIwOVFpTVZlRlhCb0E5V1BnOWRqYTJFdHBPL0VtbC8xTjR1TjF3ZUV5?=
+ =?utf-8?B?Y1d0V2FRWG54ZWJUVDNGZlVqNjhSaUZzV0s2SVlLbUxoQWRxVWtyakN2M01R?=
+ =?utf-8?B?L0EwYW5qdWZCaW5GVHRuTjQ4Y2JBc0EwV3grc1VvNS9Sb2xSVnNWWXRLWWxR?=
+ =?utf-8?B?czJndFJSVHdlK0VuK0l0d255Nk0zVGl6RThVMEZnQTBtb1ZDTWdMZHU0Wkdq?=
+ =?utf-8?B?SmpDTGhlWjNvQWZVcGFnaVlFYkZjOC9qelVMb0NOdkNCTllHVFRWZFZMOXJX?=
+ =?utf-8?B?cnF4OUw2citHOWQyVzlEYmRJL2JOVDRlQjBjeWs3Sm1EZ1hBSkNuOUhZWGZh?=
+ =?utf-8?B?WHlwTGdYZitsanFDbnJEYzVoYWpKalFzY3dqOEZhV25xeVIvdEc5bFp6NFYy?=
+ =?utf-8?B?MDRrL3RlOTI2YXJmdGZtajM5b1BzazhKMFFpTmw4bGUwWkVzQURMSk5CL3dL?=
+ =?utf-8?B?QUcrTkRMUUNqdXRjN2lJVDBPSlQ2UEJaaHNBTDQ1ZmJPTndNd3JPcTRBNFdj?=
+ =?utf-8?B?c000TUU1bFFuSFpRYkZtV0dUdTc2M0pOalhaSTEyTW5xU290Z0E2bVBVNXpJ?=
+ =?utf-8?B?V3BuOUgzMHpvRDZmMUJEdCsxYUNQMTlWZGJsVWpGUXBNZWZNTGFXRUpNbWhQ?=
+ =?utf-8?B?N1kydkJnMWpBa2FmbDluNit4RzRjT2ZsbnllSk9sNVNYemdqVjBCajQ0cWZ5?=
+ =?utf-8?B?T2EwMXhxWkc4YmkwVUV2YW5WdFlJbk5KQWRDMXcyWEpOQmZLcFhnSnpzYkpS?=
+ =?utf-8?B?dGs0ZVExN2lyOGFQZGw2Wm9uRXZoTWdyQUduZ0NRcUlVMDM4dnNUY1VqbG9p?=
+ =?utf-8?B?dTIzWlVOZTAxa2E3RkhXa28zQXFBU1Rxc0poRXdSS1VOa3R4WHcxUkQ2cXRO?=
+ =?utf-8?B?ZzBSWEN6MnBHWHZPWHJET3hPTlZ2cW1BR2E5NXpXTVRmdHNveG91VzZVRnlD?=
+ =?utf-8?B?TVJlM1dVemdPdThFTXp2L3lvSG43Q3p6VEVFcnVPaDdxZFNQMjNjWjFGTkxF?=
+ =?utf-8?B?TVVXYkNrMThvVWJvV1lia0F3a1gvU2ljd3ZJQlN0eThYdHVkS3ZKYmp4REZE?=
+ =?utf-8?B?enowbDRRYmVDQ2k2Y2liOVk5ejE0eFBBd3FjQmtnYW13d3BabURSV2U1K3FU?=
+ =?utf-8?B?bXdEMG5uM2JHbVR5L1VOSmR1VmZzYVI1WnlzalNlMGd0YUpheERzN1VpOWVR?=
+ =?utf-8?B?M0JNdzVyc1NqcWxEUUR6OFNidTN5L1pFVVhjbWZxMnl4WDdkQ09GQ0dWclhn?=
+ =?utf-8?B?M0Z3V2pXZTQ2RHgyTnFGblROYUNhNUdsd3hTUXZ5MjI0WmpJSG53VUlMRDNK?=
+ =?utf-8?B?aTc2QVdRSkZXVFN0bm9XNXlLbGRuSkg5QnRrVHlGNjZSNDlndzRYZWxCM1Fv?=
+ =?utf-8?B?V1dhcFRJNUtHYmVjU3BJWDlTUzVEMEM2S29jcDBPbmYwaGE3YjE3OUhnZSsr?=
+ =?utf-8?B?b3FzdTlGRTM5WWhUQ1lXcjArR0ZBSXRmNzN1eVNvaXN2ZkVkUTVVV29JV25P?=
+ =?utf-8?B?RE1rNXJvOGRwbXBzUUVtSnlwRHZUcy8vcDREZHRHUkd5OS9IMGlrcWhIOXI0?=
+ =?utf-8?B?aFo1dTRUbm02WTRjSmh0R2hGMWVXcGJrWFk4aU5malBnUFZ2M2RLeE1XckJP?=
+ =?utf-8?Q?I9812+pv1fLajiVamsKED7J+80etsdTuPEqca?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51573776-1ee7-4fb0-d02e-08df4fc9d038
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:40:31.2517
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XQh11nIY6rrZLCqnAWdSKNp+4G1G75hr/X6dOhBBav3tZAaii8JtKtbPXPkdvqXgn6XEpSFq9R5QJXK0srBDmC5egEN7z17irG0XGtxMnb8GX9Sb5YimPysNVGsf+zYu
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9455
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_084038_874866_4B6D2C09 
+X-CRM114-Status: GOOD (  22.90  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,103 +170,204 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: joachim.eastwood@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joachim Eastwood <joachim.eastwood@gmail.com>
+On Tue, Dec 01, 2026 at 08:32:29AM +0100, Kryštof Černý via B4 Relay wrote:
+> From: Kryštof Černý <cleverline1mc@gmail.com>
+>
+> RS-485 support is not specific to a particular UART. The rs485.yaml
+> properties describe the transceiver attached to the UART and how it is
+> wired, so a UART binding should not need to opt in to them, whether its
+> driver supports RS-485 or not.
+>
+> Reference rs485.yaml from serial.yaml and drop the now redundant
+> references from the bindings that included it next to serial.yaml.
+> UART bindings that reference only serial.yaml, such as arm,pl011, now
+> accept the RS-485 properties; dtbs_check rejected
+> linux,rs485-enabled-at-boot-time on the PL011 UARTs of a BCM2711 board
+> used for RS-485.
+>
+> Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+> ---
 
-Implement the drm_bridge_funcs attach function so dw-hdmi-qp will attach
-to the next bridge in the chain. This will allow the properties on the
-next bridge be used. In the case of hdmi-connector this will make
-properties like ddc-i2c-bus and hpd-gpios can override the on-chip
-functions in dw-hdmi-qp.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Select DRM_DISPLAY_CONNECTOR to ensure the functionality is present.
-
-Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
----
- drivers/gpu/drm/bridge/synopsys/Kconfig      |  1 +
- drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 30 ++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/Kconfig b/drivers/gpu/drm/bridge/synopsys/Kconfig
-index a46df7583bcf9..16360325c50fb 100644
---- a/drivers/gpu/drm/bridge/synopsys/Kconfig
-+++ b/drivers/gpu/drm/bridge/synopsys/Kconfig
-@@ -55,6 +55,7 @@ config DRM_DW_HDMI_CEC
- 
- config DRM_DW_HDMI_QP
- 	tristate
-+	select DRM_DISPLAY_CONNECTOR
- 	select DRM_DISPLAY_HDMI_HELPER
- 	select DRM_DISPLAY_HDMI_STATE_HELPER
- 	select DRM_DISPLAY_HELPER
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-index eed249aca1e23..200229e5d9afc 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-@@ -16,6 +16,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/of.h>
-+#include <linux/of_graph.h>
- 
- #include <drm/bridge/dw_hdmi_qp.h>
- #include <drm/display/drm_hdmi_helper.h>
-@@ -39,6 +40,9 @@
- #define DDC_CI_ADDR		0x37
- #define DDC_SEGMENT_ADDR	0x30
- 
-+/* OF graph port carrying the output towards the HDMI connector */
-+#define DW_HDMI_QP_OUTPUT_PORT	1
-+
- struct dw_hdmi_qp_i2c {
- 	struct i2c_adapter	adap;
- 
-@@ -1024,7 +1028,33 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
- 		hdmi->phy.ops->disable_hpd(hdmi, hdmi->phy.data);
- }
- 
-+static int dw_hdmi_qp_bridge_attach(struct drm_bridge *bridge,
-+				    struct drm_encoder *encoder,
-+				    enum drm_bridge_attach_flags flags)
-+{
-+	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-+	struct device_node *remote __free(device_node) =
-+		of_graph_get_remote_node(hdmi->dev->of_node,
-+					 DW_HDMI_QP_OUTPUT_PORT, -1);
-+
-+	/*
-+	 * The HDMI connector node is optional. When present, chain its bridge
-+	 * so that properties such as ddc-i2c-bus, hpd-gpios and supplies are
-+	 * honoured by the DRM bridge connector.
-+	 */
-+	if (!remote)
-+		return 0;
-+
-+	struct drm_bridge *next_bridge __free(drm_bridge_put) =
-+		of_drm_find_and_get_bridge(remote);
-+	if (!next_bridge)
-+		return -EPROBE_DEFER;
-+
-+	return drm_bridge_attach(encoder, next_bridge, bridge, flags);
-+}
-+
- static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
-+	.attach = dw_hdmi_qp_bridge_attach,
- 	.atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
- 	.atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-
--- 
-2.56.1
-
-
+> dtbs_check rejects RS-485 properties such as
+> linux,rs485-enabled-at-boot-time on PL011 UARTs, although the driver
+> supports RS-485. As Rob suggested on v1, the properties are not specific
+> to a UART, so reference rs485.yaml from serial.yaml instead of from the
+> individual bindings. Thanks for the suggestion.
+>
+> An AI assistant (Claude) helped write the commit message and this
+> cover letter, following the commit-message, find-fixes and stable-tag
+> skills from Sasha Levin's agents branch
+> (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git agents,
+> d8d07dd58c62).
+> ---
+> Changes in v2:
+> - Reference rs485.yaml from serial.yaml instead of pl011.yaml and drop
+>   the now redundant references from the other serial bindings (Rob)
+> - v1 subject was "dt-bindings: serial: pl011: Reference rs485.yaml"
+> - Drop the Fixes tag
+> - Link to v1: https://patch.msgid.link/20261121-pl011-rs485-v1-1-0d18008f4a12@gmail.com
+> ---
+>  Documentation/devicetree/bindings/serial/8250_omap.yaml        | 1 -
+>  Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml | 1 -
+>  Documentation/devicetree/bindings/serial/cdns,uart.yaml        | 1 -
+>  Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml     | 1 -
+>  Documentation/devicetree/bindings/serial/fsl-lpuart.yaml       | 1 -
+>  Documentation/devicetree/bindings/serial/maxim,max310x.yaml    | 2 --
+>  Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml    | 1 -
+>  Documentation/devicetree/bindings/serial/serial.yaml           | 2 ++
+>  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 -
+>  Documentation/devicetree/bindings/serial/st,stm32-uart.yaml    | 1 -
+>  10 files changed, 2 insertions(+), 10 deletions(-)
+>
+> diff --git a/Documentation/devicetree/bindings/serial/8250_omap.yaml b/Documentation/devicetree/bindings/serial/8250_omap.yaml
+> index aabacca2b2fa6..b3c1596873349 100644
+> --- a/Documentation/devicetree/bindings/serial/8250_omap.yaml
+> +++ b/Documentation/devicetree/bindings/serial/8250_omap.yaml
+> @@ -11,7 +11,6 @@ maintainers:
+>
+>  allOf:
+>    - $ref: /schemas/serial/serial.yaml#
+> -  - $ref: /schemas/serial/rs485.yaml#
+>
+>  properties:
+>    compatible:
+> diff --git a/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml b/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
+> index 375cd50bc5cca..efc9cfc586ae0 100644
+> --- a/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/atmel,at91-usart.yaml
+> @@ -127,7 +127,6 @@ allOf:
+>      else:
+>        allOf:
+>          - $ref: /schemas/serial/serial.yaml#
+> -        - $ref: /schemas/serial/rs485.yaml#
+>
+>  unevaluatedProperties: false
+>
+> diff --git a/Documentation/devicetree/bindings/serial/cdns,uart.yaml b/Documentation/devicetree/bindings/serial/cdns,uart.yaml
+> index 11292de42c67b..3c90c71fdb26f 100644
+> --- a/Documentation/devicetree/bindings/serial/cdns,uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/cdns,uart.yaml
+> @@ -60,7 +60,6 @@ required:
+>
+>  allOf:
+>    - $ref: serial.yaml#
+> -  - $ref: rs485.yaml#
+>    - if:
+>        properties:
+>          compatible:
+> diff --git a/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml b/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
+> index 9c6dc16f88a6f..3d66fd55f645a 100644
+> --- a/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/fsl-imx-uart.yaml
+> @@ -112,7 +112,6 @@ required:
+>
+>  allOf:
+>    - $ref: serial.yaml#
+> -  - $ref: rs485.yaml#
+>
+>    - if:
+>        properties:
+> diff --git a/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml b/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
+> index c42261b5a80a8..6e1cd91ddd015 100644
+> --- a/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/fsl-lpuart.yaml
+> @@ -10,7 +10,6 @@ maintainers:
+>    - Fugang Duan <fugang.duan@nxp.com>
+>
+>  allOf:
+> -  - $ref: rs485.yaml#
+>    - $ref: serial.yaml#
+>
+>  properties:
+> diff --git a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
+> index e598dda4d13f5..efa7127c6e73b 100644
+> --- a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
+> +++ b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
+> @@ -67,7 +67,6 @@ allOf:
+>      then:
+>        allOf:
+>          - $ref: /schemas/serial/serial.yaml#
+> -        - $ref: /schemas/serial/rs485.yaml#
+>
+>    - if:
+>        properties:
+> @@ -88,7 +87,6 @@ allOf:
+>            description: A single UART channel of the chip.
+>            allOf:
+>              - $ref: /schemas/serial/serial.yaml#
+> -            - $ref: /schemas/serial/rs485.yaml#
+>            properties:
+>              reg:
+>                description: UART channel number on the chip.
+> diff --git a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
+> index ab39b95dae402..880f7adefd1aa 100644
+> --- a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
+> +++ b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
+> @@ -82,7 +82,6 @@ required:
+>  allOf:
+>    - $ref: /schemas/spi/spi-peripheral-props.yaml#
+>    - $ref: /schemas/serial/serial.yaml#
+> -  - $ref: /schemas/serial/rs485.yaml#
+>
+>  oneOf:
+>    - required:
+> diff --git a/Documentation/devicetree/bindings/serial/serial.yaml b/Documentation/devicetree/bindings/serial/serial.yaml
+> index 96eb1de8771e9..ca62b3a606ed3 100644
+> --- a/Documentation/devicetree/bindings/serial/serial.yaml
+> +++ b/Documentation/devicetree/bindings/serial/serial.yaml
+> @@ -19,6 +19,8 @@ description:
+>    where N is the port number (non-negative decimal integer) as printed on the
+>    label next to the physical port.
+>
+> +$ref: rs485.yaml#
+> +
+>  properties:
+>    $nodename:
+>      pattern: "^serial(@.*)?$"
+> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> index e2ca126d58ba8..f669262f81521 100644
+> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> @@ -11,7 +11,6 @@ maintainers:
+>
+>  allOf:
+>    - $ref: serial.yaml#
+> -  - $ref: rs485.yaml#
+>
+>    - if:
+>        properties:
+> diff --git a/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml b/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
+> index 2ed526139269c..6f5598d139c77 100644
+> --- a/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/st,stm32-uart.yaml
+> @@ -78,7 +78,6 @@ properties:
+>      maxItems: 2
+>
+>  allOf:
+> -  - $ref: rs485.yaml#
+>    - $ref: serial.yaml#
+>    - if:
+>        required:
+>
+> ---
+> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+> change-id: 20261121-pl011-rs485-6e5113a8faad
+>
+> Best regards,
+> --
+> Kryštof Černý <cleverline1mc@gmail.com>
+>
+>
+>
 
