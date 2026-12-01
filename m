@@ -2,111 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6666F606A68D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03395606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jq5rL9Qf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYjt4Qj+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZyL3u/qy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlGGWe26
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
-	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=; b=jq5rL9QfhyNVeb
-	q0yWToXRBm+PSp7zsN27vQjcAdHCrJVRiruYITWIrcUltMotoZ60e+X+bucEZg8CFU3CDabOxPPwh
-	0noFkA/9yfUBCrlfy+Eu8ZpZxnunAAJ9fmxJ063n1A5TcxHOB8qEgb4rFJpJXef4d5EDxI4qMIGPz
-	ragJBS1sM/D+LVNrtyQYJgfTeSPLqRlwKqBfSazGqRmT2YMX1CDPRuqWZMPZouzov7nXmtpTjBicM
-	EUT9TI9pR7vjfia5spp6ik3odxDqH0Xlp5j7ttCnxpUvNC8tuXyXCxF3lxo76dTV2FyW5qrBWzLXo
-	YhYzj7ocFKRVBNd5EhBA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YjHoPPy2Ya1T0Jou1HzhOOXieyIz1Avqi8MB58HiOwQ=; b=ZyL3u/qy+pBzeXStKj32ALM24X
+	aMl2EyhFo83tRyW73z0uz4+d2TqHXgvTGSl8lGagItPT8bUYL57bGOBRgVTrdQ4aeCvMIaygcP1aX
+	JQ9MIHYnLqHjeFTxAXHFRNzQ8S0oK50ko2Npvk4AfhxmbSfxSWhbBnx5JlqTZ/DrbNUGvMnQ+JaLc
+	5RP3bGTQeBxOrVEm2OjbLQnBwcfWmfbM0LzY9sa92ntJANQsqnKswVzgBZelrwWcKToyNLGKAahIX
+	to1//PP75JoEtKZNX7TImt/6Q1MNZf1pmQ0Gtq1+fbNqetzAijwd5SoJCOM0NGK1AtF8eqeDJQdqo
+	lhxeNmlA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOAB-00000008Isx-3q6N;
-	Tue, 01 Dec 2026 13:44:55 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xYPlB-00000008XX4-3Y9D;
+	Tue, 01 Dec 2026 15:27:13 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOA4-00000008Ig9-3eEb
+	id 1xYPl6-00000008XTv-1aID
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 13:44:54 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7020626f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 05:44:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796132687; x=1796737487; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
-        b=kYjt4Qj+5RWUYscLAiFRUFEnmNzTGfttjCvzlEd1BSjE8tsUkKCa3LIWRa9UpeqoG9
-         axAYIky7aVjTBJA8KcAiuJwS55B6E4CeGvsEMndrx2d65lr4PYYEBqxZbNPJUvcvmXMO
-         4zpkpDoNfPSq1IJx8WQ3LJTS3ByNf6UfjDbx14Rques/stsGqUEInCDpllqSAflFnB4R
-         hf3me1qaWCTgGLL+pJzTEVNvQRKretxePIIJU97IyLewzYRqOestbfbfPoTxXbow1/FT
-         m97+283xjNN71MXZVTCTeBqKvzBWodbeHdhpAm1uxc7ttULcRS8aEd7gZ07FoH80kq9C
-         BwDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132687; x=1796737487;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
-        b=b4x4MwrPwazH96ueJd6zO3LBvFcUzdum2MSXeZSBZUFmfdTwVMTIqCrPIOnm4vJgIK
-         XrVBmAwNX+MGYsydrHdBrqTtiiE6UATaJPe12uG1lzEsnWH3DgemcOODFzSva8aIBthJ
-         HlmHe/ffDyuwuJPNmxX522iv9FjPArif9rQztjeYIvpNvFMDrWxDMc0GzT4113loieCw
-         if6XCYYvaOjuhfIJuXSg8MGizSkFK6Qoi/EsGayzz3yVJg3CMUFycJ8AP1NhYDglf6nw
-         KRkhrBZ9W0W9uOB4Wq5S3J0hsosXFRgbV1Flfkggjl4JC2DEsC/0dOiYK/JnxHwajKaJ
-         E9lw==
-X-Forwarded-Encrypted: i=1; AL+hErEa7ORAUu8EfVxIymtE2v5dtNHyKLpoCvODyoI4OjfiIYiehSAyf/GVny3De2Bll86YndsUkhtvsp5+/2WZYc5X@lists.infradead.org
-X-Gm-Message-State: APuU4Z97nc1z1Xkzcwn+79upWEG/EAVTF/wgtbN/o240ERA4VrxQd/II
-	tFwSY+Qa9PL1Q2ETIpAfW46frrD5rFv6jjHu2NKya/PBpyYkhsNHXrvC
-X-Gm-Gg: AZFdTZdyNgoo1L26lDpBWWv1bVj6kw7DsLAZmhrf2yHgC2qh+I5DAGS8uy8sG3fWUyY
-	wqzmnaVGC86h69PDfqkDIt4OzTLAaWjp3LiVXfB6F0j2vZq74gCl5WYUFPspBHH0VM/OgzPXG2q
-	RT4DRM2EGqe2fc7h0dzZp1W7igb2iZ7oT/x2OQ9UfElX7nP8DNTO+yLxn+TBG1QHyEgVMghTPIl
-	pcdbzi99cMnoC6VNpsPsUz9K3PR8lR4L9l72yJ5336PW7KYqvLKzvg+5bwoy7YJQQxLtomj6pyv
-	50x9FWzz/0PnpbEGjIA789ZIu8i+yH/g3Szt8OF8KfhPP7FZlpJ4ETWue0uo2bpjc6kxpFhCYRw
-	sehm+9Kv4cSyeoJWel6LQ2T9Z+ssugqpwOH13BbveztNDhZ6NB8UA0lh2iVeasiTWVEL0inPca8
-	NxDouQ1y7hBG/cThHXJUi4HDjnmP39zQdlyr9Wp87UPOzNwSwJkpE9FCsiGzHYqy/UJvwJIZ+Rd
-	1L/FU8YC3qkfoA6ZyvUPRfRUjhPgXCReeHVsIhIkTcp4uMU6MqF9Qk8qgL52Wh4Gp6eMIP5maXc
-	kr9Khm+uJ6JlVpOSufdq2ikyqfkcWhBewutzuYjkujCUDA42OI9RiDp61y19Omsk5HLE7T8ZiBU
-	/EFTtOWo41q4VE+R8Pg==
-X-Received: by 2002:a05:6000:4616:b0:4a8:cf12:6f34 with SMTP id ffacd0b85a97d-4abaab6318fmr71336179f8f.4.1796132686847;
-        Tue, 01 Dec 2026 05:44:46 -0800 (PST)
-Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm70195987f8f.4.2026.12.01.05.44.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:44:46 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Ahmed Naseef <naseefkm@gmail.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH net-next v6 6/6] net: phy: mediatek: add calibration logic for AN7583
-Date: Tue,  1 Dec 2026 14:42:07 +0100
-Message-ID: <20261201134415.137116-7-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201134415.137116-1-ansuelsmth@gmail.com>
-References: <20261201134415.137116-1-ansuelsmth@gmail.com>
+	Tue, 01 Dec 2026 15:27:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 258A4437FE;
+	Tue,  1 Dec 2026 15:27:08 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796138828;
+	b=BpYTrNcf2lLNzE3eA8Qkj6/QKUfHf2AYSeLxBLcAY1QyudybXv8oJHsqGTtqqSbIG1Pf
+	 M+UMcXY+vxPRGrdFBUHbhqg8q/hmCEwdcrS1gbWp7OPQqfZunugP3uXgaRmVPCPa8IrPN
+	 r9J97hwjLOm+jxau83j+opFf9YU637T5FnDxAWWAoRL2isguWESoVeVx4HqDM6QkTtfHo
+	 azD+MuHdvR3qTLow7x+OP+gn/VrVMtYlI6T4FgqROnUm0WET9+7mv17ERXtecmK80KyHX
+	 e9zHmWTvY9h6aPU02IRzWWbhjcds/U2tBNOgT5nQO8viXcVZxLefo+v/goR7yxlE3bA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796138828;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YjHoPPy2Ya1T0Jou1HzhOOXieyIz1Avqi8MB58HiOwQ=;
+	b=wlP34KiRphZYapZgQpQTWCA8eMNbJusOGncz9fa6J7PKEHzIjuAMjKhnqxHPmFCVzEup
+	 JpDlZiqtwDuV0SDmZIERmHYs1OsyeuF0/6WMljtXFHDCLC67YCiGL16iWVD7mkuiNIcnT
+	 HjQiExW/SpHuib2j51BkdKNq0n79G988h57g2yEBj8meaRl6rMG5jcLyY9YfLUecxPp7Z
+	 zYIBlMwdc/IJ584uYEmlqE02TK77eWvn7aee4rE6zuwCjvdtDsJCop4TJt7gHjp9LhSGk
+	 3oR165sEAJ49Xrsdq5sX7Z/Z0JWtFU65tDC3WTOWt/EYjOKncf70rpME3mD3Y9o8U7Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D6451F00898;
+	Tue,  1 Dec 2026 15:26:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796138827;
+	bh=YjHoPPy2Ya1T0Jou1HzhOOXieyIz1Avqi8MB58HiOwQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DlGGWe261i9GGmk69nwprkyQsxE9C78ytWr+284TiPdcJK8ObHiuOFHrJHT4EZQDO
+	 1T8YKEUrPrVyYJXqVfWBwSiBswofoSA2ZMZBggsunka6XEI7TDMWfHZR1wGj16fdGE
+	 8PBZ34npMkPmF1CDjgqi45Fp5byEb+qD32ykz3ZDoJOpZ3/F44L0zLUZRJxT9EdJgv
+	 fQuj6Sqg+T2vnXTR6S63AVwZDpcuKXBMF0qjKsQgfFT4Vv0uMOexoW3eiBgk3bkdzY
+	 2PqetMMVt8c9PyDxcZpgUG998xBWYQXLQ8W3By4DJF9ZcLHxnN7goOcSSYjTFha2OF
+	 7WKixI8kVjMkw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A74ED4EE5E;
+	Tue,  1 Dec 2026 15:26:57 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 15:26:58 +0000
+Subject: [PATCH 2/5] media: staging: cedrus: h264: reject a slice header
+ larger than the slice
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_054448_974799_6F04C7A5 
-X-CRM114-Status: GOOD (  19.86  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-b4-cedrus-bitreader-v1-2-678ded51faf1@gmail.com>
+References: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+In-Reply-To: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>, 
+ Paul Kocialkowski <paulk@sys-base.io>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Emmanuel Gil Peyrot <linkmauve@linkmauve.fr>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=963;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=T76nhLvJBZq9g8P1TbaUzzVZJrDUUzRLXIRhekpx50g=;
+ b=3NcuFgycv+B/5Myd5Aj4wAD2buoFk3OcaRD0+pE53iZiPXXztafZxyD8MtK5xXLH0NMhVmWgI
+ DGzeT0h5CfDBWB2tv/A/tAMarZQS4dgOMFnqhqgxHiPqw6qHqs602S1
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,348 +117,45 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Similar to Airoha AN7581 Switch PHY also the Airoha AN7583 SoC
-requires dedicated calibration and tuneup to make EEE correctly work.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Airoha AN7583 differ from AN7581 by having a dedicated table for
-calibration and additional EEE logic tuneup.
+header_bit_size comes from userspace and is not checked; skipping up to
+2^31 bits takes seconds. Fail the job when it is larger than the slice.
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Fixes: 61ad123318c2 ("media: cedrus: Fix decoding for some H264 videos")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/net/phy/mediatek/airoha-ge-soc.c | 252 ++++++++++++++++++++++-
- drivers/net/phy/mediatek/mtk.h           |   1 +
- 2 files changed, 251 insertions(+), 2 deletions(-)
+ drivers/staging/media/sunxi/cedrus/cedrus_h264.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
-index 9a9dc59611d7..ef2e66bd22ec 100644
---- a/drivers/net/phy/mediatek/airoha-ge-soc.c
-+++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
-@@ -160,6 +160,106 @@ static u8 an7581_zcal_to_r45ohm[64] = {
- 	 52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30,  28,  27,  25
- };
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
+index c683f1261da7..5ff13fea9f55 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
+@@ -384,6 +384,9 @@ static int cedrus_set_params(struct cedrus_ctx *ctx,
+ 	u32 reg;
+ 	int ret;
  
-+/*
-+ * 2 chip revision
-+ * TXMR or discrete
-+ * 2 MDI type
-+ * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
-+ * 4 PHY
-+ */
-+static int an7583_tx_amp_compensation_tbl[TRANSFORMER_TYPE_MAX][MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4] = {
-+	[DISCRETE] = {
-+		[MDI_0R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { 4, 4, 4, 4 },
-+			[R50_B] = { 4, 4, 4, 4 },
-+			[R50_C] = { 6, 6, 6, 6 },
-+			[R50_D] = { 4, 4, 4, 4 },
-+		},
-+		[MDI_5R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { 0, 0, 0, 0 },
-+			[R50_B] = { 0, 0, 0, 0 },
-+			[R50_C] = { 0, 0, 0, 0 },
-+			[R50_D] = { 0, 0, 0, 0 },
-+		},
-+	},
-+	[TXMR] = {
-+		[MDI_0R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { 4, 4, 0, 0 },
-+			[R50_B] = { 4, 4, 0, 0 },
-+			[R50_C] = { 5, 5, 3, 4 },
-+			[R50_D] = { 4, 4, 4, 0 },
-+		},
-+		[MDI_5R] = {
-+			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
-+			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
-+			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
-+			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
-+			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
-+			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
-+			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
-+			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
-+			[R50_A] = { -4, -4, -4, -4 },
-+			[R50_B] = { -4, -4, -4, -4 },
-+			[R50_C] = { -2, -2, -2, -2 },
-+			[R50_D] = { -3, -3, -2, -2 },
-+		},
-+	},
-+};
++	if (slice->header_bit_size > slice_bytes * 8)
++		return -EINVAL;
 +
-+static u8 an7583_zcal_to_r50ohm_0R[64] = {
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
-+	127, 127, 127, 122, 118, 114, 110, 106, 102,  98,  96,  92,  88,  85,  82,  80,
-+	 76,  72,  70,  68,  64,  62,  60,  57,  55,  52,  50,  48,  46,  44,  41,  40,
-+	 38,  36,  33,  32,  30,  28,  26,  24,  24,  22,  20,  18,  16,  16,  14,  12,
-+};
-+
-+static u8 an7583_zcal_to_r50ohm_5R[64] = {
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
-+	127, 127, 127, 127, 127, 127, 127, 127, 127, 124, 120, 116, 112, 110, 106, 102,
-+	 99,  96,  93,  90,  88,  84,  81,  79,  76,  73,  71,  68,  66,  64,  61,  59,
-+	 56,  54,  52,  50,  48,  46,  44,  42,  40,  39,  37,  36,  33,  32,  31,  29,
-+};
-+
- /* One calibration cycle consists of:
-  * 1.Set DA_CALIN_FLAG high to start calibration. Keep it high
-  *   until AD_CAL_COMP is ready to output calibration result.
-@@ -894,7 +994,9 @@ static int airoha_rx_offset_cal_sw(struct phy_device *phydev)
- 	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x100, 0x0);
- 	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, 0x1000);
+ 	cedrus_write(dev, VE_H264_VLD_LEN, slice_bytes * 8);
+ 	cedrus_write(dev, VE_H264_VLD_OFFSET, 0);
  
--	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x1);
-+	if (phydev->drv->phy_id == AIROHA_GPHY_ID_AN7581)
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1,
-+			      MTK_PHY_RG_ANA_CAL_RG6, 0x1);
- 
- 	phy_package_unlock(phydev);
- 
-@@ -1012,6 +1114,7 @@ static int airoha_phy_calib(struct phy_device *phydev)
- static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
- {
- 	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	int reg_271, reg_269, reg_26f;
- 	u8 phy_offset;
- 	u16 bmcr_tmp;
- 	int oldpage;
-@@ -1021,6 +1124,18 @@ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
- 
- 	phy_offset = phy_package_offset(phydev);
- 
-+	reg_271 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x271);
-+	if (reg_271 < 0)
-+		return reg_271;
-+
-+	reg_269 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x269);
-+	if (reg_269 < 0)
-+		return reg_269;
-+
-+	reg_26f = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x26f);
-+	if (reg_26f < 0)
-+		return reg_26f;
-+
- 	/* Force 1G full duplex for calibration */
- 	bmcr_tmp = phy_read(phydev, MII_BMCR);
- 	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
-@@ -1134,6 +1249,14 @@ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
- 			FIELD_PREP(GENMASK(7, 2), 0x0));
- 	phy_restore_page(phydev, oldpage, 0);
- 
-+	/* Restore the fields changed for transformer detection. */
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x271, GENMASK(4, 0),
-+		       reg_271 & GENMASK(4, 0));
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x269, GENMASK(15, 12),
-+		       reg_269 & GENMASK(15, 12));
-+	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x26f, GENMASK(14, 12),
-+		       reg_26f & GENMASK(14, 12));
-+
- 	/* Restore BMCR */
- 	phy_write(phydev, MII_BMCR, bmcr_tmp);
- 
-@@ -1687,10 +1810,133 @@ static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
- 			      MTK_PHY_LED_ON_POLARITY, val);
- }
- 
-+static int an7583_phy_package_config_init_once(struct phy_device *phydev)
-+{
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+
-+	/* FIXME: Read SoC MDI Resister Type if available or default to 5R */
-+	shared->mdi_resister_type = MDI_5R;
-+
-+	if (shared->mdi_resister_type == MDI_0R)
-+		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_0R;
-+	if (shared->mdi_resister_type == MDI_5R)
-+		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_5R;
-+	shared->tx_amp_compensation_tbl = &an7583_tx_amp_compensation_tbl;
-+
-+	return 0;
-+}
-+
- static int an7583_phy_config_init(struct phy_device *phydev)
- {
-+	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
-+	u8 phy_offset;
-+	int ret;
-+
- 	/* BMCR_PDOWN is enabled by default */
--	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-+	phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
-+
-+	phy_offset = phy_package_offset(phydev);
-+
-+	if (phy_package_init_once(phydev)) {
-+		ret = an7583_phy_package_config_init_once(phydev);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = airoha_phy_calib(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_phy_auto_select_transformer(phydev);
-+	if (ret)
-+		return ret;
-+
-+	ret = airoha_phy_tx_amp_compensation(phydev);
-+	if (ret)
-+		return ret;
-+
-+	/* Enable Idle Mode Power Setting */
-+	if (phy_offset == 0) {
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07F1);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x703, 0x3111);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x3C24);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x701, 0x1023);
-+	}
-+
-+	if (shared->transformer_type[phy_offset] == TXMR) {
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0881);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0881);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0881);
-+		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0881);
-+
-+		if (shared->mdi_resister_type == MDI_5R)
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-+		else
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0200);
-+	} else {
-+		if (shared->mdi_resister_type == MDI_5R) {
-+			/* RX setting for 5R_TXMR before AN setting */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x6666);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0003);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0006);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
-+			/* 100M sharp */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0c86);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c8);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
-+		} else {
-+			/* 100M sharp */
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0886);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0195);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c3);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0010);
-+			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
-+		}
-+	}
-+
-+	/* RX Setting */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
-+
-+	/* EEE setting */
-+	phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
-+
-+	/* 10M settings */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
-+	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
-+
-+	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_3, 0x14, 0x190);
-+	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_1, 0x14, 0x3a18);
-+
-+	phy_write(phydev, 0x9, 0x0600);
-+
-+	/* EEE keep only Pair A ON */
-+	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x630, 0x006E);
-+
-+	return 0;
- }
- 
- static int en7528_phy_config_init(struct phy_device *phydev)
-@@ -1746,6 +1992,8 @@ static struct phy_driver mtk_socphy_driver[] = {
- 		.led_hw_control_set = mt798x_phy_led_hw_control_set,
- 		.led_hw_control_get = mt798x_phy_led_hw_control_get,
- 		.led_polarity_set = an7581_phy_led_polarity_set,
-+		.read_page	= mtk_phy_read_page,
-+		.write_page	= mtk_phy_write_page,
- 	},
- };
- 
-diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
-index bc46646a95fd..608e5e3d754f 100644
---- a/drivers/net/phy/mediatek/mtk.h
-+++ b/drivers/net/phy/mediatek/mtk.h
-@@ -13,6 +13,7 @@
- 
- #define MTK_EXT_PAGE_ACCESS			0x1f
- #define MTK_PHY_PAGE_EXTENDED_1			0x0001
-+#define MTK_PHY_PAGE_EXTENDED_3			0x0003
- #define MTK_PHY_PAGE_STANDARD			0x0000
- #define MTK_PHY_PAGE_EXTENDED_52B5		0x52b5
- 
+
 -- 
 2.55.0
+
 
 
