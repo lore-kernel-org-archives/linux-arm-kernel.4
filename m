@@ -2,81 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46D4606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE00606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zU+UT75k;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZrQQXgbR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VgL12nf6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTDqsF3T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4Tv0oV5C9m/n9QRfc7H0C1aJjG28CMx86L4citRYnis=; b=zU+UT75khJvF9OuVOZdfrDpOME
-	OBkkVeOAXAQRs24dTOrDUQJIBh8nlnPAzwXk8ne+7KjPz2h3f+IxAv+CePjOvBqRCKJkajI/A4mLR
-	9SOvut3KZxYKfCL3zk94/Dc3pZTeTMmUH+Rvxs6ZdClr/Q0642YDFFuhb5j8OibRq/7kXmUbc67s0
-	8i9acNaqS9QtXAQwpJ8vD00C02CZQh8hCmCoxy42cnShhYUijp2GzYG8i7XMFqyJ3HnWnMpi5pGvM
-	1Y5i2l9KielmaNGHARTrTP6XplwI62VefsPZ8uOdk9zoMJnkoLoLte7t4qfeaBPuk1I5X7/QzCO1b
-	RJnYrn1A==;
+	bh=IarPqamQ3gHeT98gahZhPmlzX37Unmsx83FvZHgFMTM=; b=VgL12nf6i6OefiHegtIggL/EPI
+	u1cw5V1ykKaXCAbeONMoCasd8Az5EVZ6YZwBhrFQ32qImlIVF3JQEGieLnbwLCZiTpqaSaXmqewVG
+	ql3WiATmVRhr/+KifHeJXCBdhX647+2gBOMvhsBe6KYMUvQg3QctE8HR8p1pzGVjxSakXv7/1JsjQ
+	9WDRf9rrTKgFMctGAoTKPebPg2jPHLhbCBRzLspPbilLKBZHMihixfeSfnR7UrYDCAiAMVMmrMrhP
+	srGfWr7PP0DuSYBCdlD6CjjlbDCilcmreYFjSawkX6RRYCb7RNyrrl8KKNd59h7NfO8yOjYUhugxL
+	ckjGzpzA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLRV-00000007SRb-2J1M;
-	Tue, 01 Dec 2026 10:50:37 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xYLSa-00000007SZr-3PEX;
+	Tue, 01 Dec 2026 10:51:44 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLRR-00000007SRD-1BNS
+	id 1xYLSY-00000007SZH-308c
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 10:50:36 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id BE841C2B9CB;
-	Tue,  1 Dec 2026 10:50:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 422B6603CB;
-	Tue,  1 Dec 2026 10:50:31 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C5AAA11EA12F0;
-	Tue, 01 Dec 2026 11:50:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796122226; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=4Tv0oV5C9m/n9QRfc7H0C1aJjG28CMx86L4citRYnis=;
-	b=ZrQQXgbRRoh21M+rubPn68thw/FxDXHiT4ttEVKmsc0/2AF0DIU6wgL5w70/pTWDA/Dci1
-	p47d51DRRcA3pM/gxXpQDdEFxifqhdohcA/k5bkhKEHtZ8pFnnklunOC5OYNoXa9bbYJW1
-	MS0ycPp1igXwWFvRaHiELKf4k1h/e62aeQ2shs0x+oFsisq3poP3W7JsRTlN6gGN5PSLi4
-	T0bREe/VGXq2dR721DjdJKBcLF6bQqp/HmtEbytTIr/jr4A9LOwnMo/UaXSvPtuPdfG1hb
-	UX0fevV8t5j7hw24moWFOyZB8lev0ZXltReSO8CdtXviJYAi2D2dxOI2q3fs4A==
-Message-ID: <4c2839a6fb889d0b66d6b6da03a74bce85849ab6.camel@bootlin.com>
-Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
- reset_lock, pci_rescan_remove_lock and pci_slot_mutex
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: Qiang Yu <qiang.yu@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof Wilczy??ski
- <kwilczynski@kernel.org>, Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Bjorn Helgaas	 <bhelgaas@google.com>, Nirmal
- Patel <nirmal.patel@linux.intel.com>, Jonathan Derrick
- <jonathan.derrick@linux.dev>, Frank Li <Frank.Li@nxp.com>, Manivannan
- Sadhasivam	 <manivannan.sadhasivam@oss.qualcomm.com>,
- linux-pci@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>
-Date: Tue, 01 Dec 2026 11:50:15 +0100
-In-Reply-To: <aw6clF7BdEESiMHc@wunner.de>
-References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
-	 <awyT2eWWL12bLxcH@wunner.de>
-	 <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
-	 <aw6clF7BdEESiMHc@wunner.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	Tue, 01 Dec 2026 10:51:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1685661B35;
+	Tue,  1 Dec 2026 10:51:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ED041F0089A;
+	Tue,  1 Dec 2026 10:51:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122301;
+	bh=IarPqamQ3gHeT98gahZhPmlzX37Unmsx83FvZHgFMTM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OTDqsF3TZWvnB6867bZok3SELcTHTcQYRxsMVaLWWpsf1wFSQuybVxmo2cZxSqRPq
+	 20+3kCL+W5B5D+p3J1Cf2mGvtXiy8jl1n4gcTCmgPiUuzFanhfUpAnIN7kmnQ1rvxK
+	 E1+C56/9Vm7IE5z0L+07ONYZ1Xi1pyHiYY2wTv4MxSAxyNXUMP407ncPjtHUxkuinO
+	 eKKeYoflTzY9WNXrAE1X+AbCoE0ykRkcKP1OGsOtmwjJHP3qNmlD2svfKzmwiX17cx
+	 t7+zo/Armdl6Rj1dd0hpzuFYW+Jc7qfT0zQfCBnmDI2MjgQG7iX0sjWVOwMg1wScQE
+	 AVSmW5myCmNGA==
+Date: Tue, 1 Dec 2026 10:51:30 +0000
+From: Lee Jones <lee@kernel.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	=?iso-8859-1?Q?D=E1vid_Vir=E1g?= <virag.david003@gmail.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Ajay Kumar <ajaykumar.rs@samsung.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Andrew Bresticker <abrestic@chromium.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	GyoungBo Min <mingyoungbo@coasia.com>,
+	Hakyeong Kim <hgkim05@coasia.com>,
+	Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>,
+	Jayati Sahu <jayati.sahu@samsung.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Jesper Nilsson <jesper.nilsson@axis.com>,
+	Lars Persson <lars.persson@axis.com>, linux-arm-kernel@axis.com,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Pankaj Dubey <pankaj.dubey@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Raghav Sharma <raghav.s@samsung.com>,
+	Rahul Sharma <rahul.sharma@samsung.com>,
+	Ravi Patel <ravi.patel@samsung.com>,
+	Sachin Kamat <sachin.kamat@linaro.org>,
+	Sam Protsenko <semen.protsenko@linaro.org>,
+	Sathyakam M <sathya@samsung.com>, SeonGu Kang <ksk4725@coasia.com>,
+	Shin Son <shin.son@samsung.com>,
+	Smitha T Murthy <smitha.t@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Sunyeal Hong <sunyeal.hong@samsung.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Tarek Dakhran <t.dakhran@samsung.com>,
+	Thomas Abraham <thomas.ab@samsung.com>,
+	Tomasz Figa <t.figa@samsung.com>,
+	Varada Pavani <v.pavani@samsung.com>
+Subject: Re: [PATCH 00/12] clk: samsung: Fix power-domain, bus clock, and
+ missing PLL sentinel bugs
+Message-ID: <20261201105130.GH90630@joneslee-mac.roam.internal>
+References: <20261127180416.3277544-1-lee@kernel.org>
+ <179610111308.42450.1278226435216362699.b4-ty@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_025034_937816_687D8BFB 
-X-CRM114-Status: GOOD (  24.63  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179610111308.42450.1278226435216362699.b4-ty@b4>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,75 +106,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Le mardi 01 d=C3=A9cembre 2026 =C3=A0 11:08 +0100, Lukas Wunner a =C3=A9cri=
-t=C2=A0:
-> On Tue, Dec 01, 2026 at 10:08:18AM +0100, Paul Cercueil wrote:
-> > Le dimanche 29 novembre 2026 =C3=A0 22:06 +0100, Lukas Wunner a =C3=A9c=
-rit :
-> > > Why is it necessary to lock rescan/remove for a reset?
-> > > This looks wrong.=C2=A0 I suggest removing pci_lock_rescan_remove()
-> > > from pci_host_reset_root_port().
-> >=20
-> > Manivannan said in the v7's cover letter:
-> > https://lore.kernel.org/linux-pci/20260310-pci-port-reset-v7-0-9dd00ccc=
-25ab@oss.qualcomm.com/
-> >=20
-> > "Added pci_{lock/unlock}_rescan_remove() to guard pci_bus_error_reset()=
- as
-> > the
-> > device could be removed in-between due to Native hotplug interrupt."
-> >=20
-> > On the pciehp side,
-> >=20
-> > pciehp_unconfigure_device()
-> > =C2=A0 pci_lock_rescan_remove()
-> > =C2=A0 pci_stop_and_remove_bus_device()
-> > =C2=A0=C2=A0=C2=A0 pci_remove_bus_device()
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_destroy_dev()
-> >=20
-> > So if you don't get the unscan lock in the reset path, which can happen=
- in
-> > parallel, you risk a use-after-free.
->=20
-> The proper approach to avoid a use after free is to acquire a reference
-> on the pci_dev which is at risk of being removed in parallel.
->=20
-> E.g. in drivers/pci/pcie/aer.c, add_error_device() acquires a reference
-> on the error-reporting device and that reference is released in
-> aer_process_err_devices().
->=20
-> It's unclear to me which device you expect to be removed in parallel:
-> The Root Port?=C2=A0 That can't happen via pciehp.=C2=A0 The Root Port si=
-ts at
-> the top of the hierarchy, there's no hotplug-capable port above it
-> which pciehp could bind to.
->=20
-> I guess the Root Port could be removed if the user exercises the "remove"
-> attribute in sysfs.=C2=A0 But again, the right way to protect against tha=
-t is
-> to acquire a reference on the Root Port.
+On Tue, 01 Dec 2026, Krzysztof Kozlowski wrote:
 
-Yes, I agree. I was just trying to show why the pci_lock_rescan_remove() wa=
-s
-used there, I am not arguing that it was the best solution.
+> 
+> On Fri, 27 Nov 2026 18:03:08 +0000, Lee Jones wrote:
+> > clk: samsung: Fix power-domain, bus clock, and missing PLL sentinel bugs
+> > 
+> > The first two issues were reported by Sashiko; the remaining ten
+> > patches append missing zero sentinels to all remaining Samsung PLL rate
+> > tables, following Krzysztof Kozlowski's request on the Exynos5420 fix.
+> > 
+> > This series is based on krzk/linux next/clk.
+> > 
+> > [...]
+> 
+> Applied, thanks!
+> 
+> [01/12] clk: samsung: exynos5-subcmu: Detach power domain on add failure
+>         https://git.kernel.org/krzk/linux/c/35bcad3721bf4bc8165a1f9346c7f6f28e4ce281
+> [02/12] clk: samsung: exynos-arm64: Do not store ERR_PTR in data->clk
+>         https://git.kernel.org/krzk/linux/c/d809eddb87122780b611a05e3223534198cdd96e
+> [03/12] clk: samsung: artpec8: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/bfdf1f907b6845893448ca0646b2680d234a68fe
+> [04/12] clk: samsung: artpec9: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/df528ec0a5d5e8bb1c8d5a7e2a5342093223b792
+> [05/12] clk: samsung: exynos5250: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/a630e915b1846ddc80938d192750930d351b81b0
+> [06/12] clk: samsung: exynos5260: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/927468d80fde959cf529ff69f1746030eafa1d36
+> [07/12] clk: samsung: exynos5410: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/1515365d0a2d44806c93f3256e73bb94aea6d85b
+> [08/12] clk: samsung: exynos7885: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/2eeb088d46d2958e88b4ba835e9c9ee5bb3a6b9e
+> [09/12] clk: samsung: exynos850: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/32769da72fd47a7a8dfb812c89538bf08b8d0487
+> [10/12] clk: samsung: exynos8895: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/bdf2c06bc5fdd91fbf00b3d4f42ad696fb5d18f8
+> [11/12] clk: samsung: exynosautov920: Terminate PLL rate table with sentinel
+>         https://git.kernel.org/krzk/linux/c/540bbcf0ac8f2c3d167da6d455ea53564749768c
+> [12/12] clk: samsung: fsd: Terminate PLL rate tables with sentinels
+>         https://git.kernel.org/krzk/linux/c/eda1eb4ef988b0bf701c55a7699e868f60f80502
 
-> But maybe I'm missing something and you want to protect a different devic=
-e
-> than the Root Port against removal?
->=20
-> I've gone through the review feedback to v6 of Mani's series and I don't
-> see anyone reporting a use-after-free, so it's unclear to me why the
-> pci_lock_rescan_remove() was added in v7.
+Super.  Thank you Krzysztof.
 
-I'll send a patch to change it to a reference grab.
-
-Cheers,
--Paul
+-- 
+Lee Jones
 
