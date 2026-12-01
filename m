@@ -2,66 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0392D606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E80B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yiYxwnmu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAbVDCvh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s0kegzJq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+tF5Poq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=; b=yiYxwnmuTQpm+3
-	LYUkmNN/VyWqJU4/z0GPRDiRZw7cgs7EgfDYfPiBZbwHNvFApwSW5Jsbw3/Mef29NsDNMXdA7RSfR
-	mg54OVrMmcrqpN+wJN3FE4nxn6gOnPUsw3ayXdeQYuGtkQ79JG2HpychSIdaPTHuUzofck32Jpod3
-	82cGWZLCLNU3uIEShh8zq5ppTX6BvRI0J8z1seKpqNwvlx709ayU2SDRJOxY/yeJZtUoiqT8t2X6E
-	SSiEPelxsaIc4SdQ/+jotA+qyEaOCrDOtZ4FtkmZ1+z0ua/MeyA/prGI4c8UQrf3N9YBEJWZlJpD2
-	VHTLpGO+o7q4nYtRw4jw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=c6vaYD2h9DTGXUqXipyG8kUW6ARKwz8hLJmhey3paE0=; b=s0kegzJqTppuBKnCz0Dg0Sk8Bp
+	aB93Qarj3BmWKpk9rG+HX4bZPyEwdQUnL5PYdPy+xUWKxaEVUCFYaoL1CB83NhkUvhV7PzK/ZnLm6
+	BqqTQzyTgUXOFjneKm58Ago93sgQwsgs7gAPX3xuIneA82Z6TihW8GkhDuTa6TmswsgHO/vCaYfSE
+	SMH4R1/M0EByMpIZAho6xPzbIxB7+Uxwj8OV2kb2kMd1KTSOPJZq43F7WC9bsCjakVQ3ZKdpdj0mT
+	eqk2BPJ/4NY1HlZ6HMzuS7qBBzLvAU3SEK9Bn3pvdSrrwwKO6W3HmG4MFaV1M0Js2F5HrNk+MOVtn
+	z7vpH8+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYR9w-00000008ouk-0K3R;
-	Tue, 01 Dec 2026 16:56:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYTSA-00000009CfF-143o;
+	Tue, 01 Dec 2026 19:23:50 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYR9u-00000008otn-03Jj
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 16:56:50 +0000
+	id 1xYTS9-00000009CeX-0n7D;
+	Tue, 01 Dec 2026 19:23:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5873440178;
-	Tue,  1 Dec 2026 16:56:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2B61F00897;
-	Tue,  1 Dec 2026 16:56:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D960F450EC;
+	Tue,  1 Dec 2026 19:23:48 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796153028;
+	b=ldqA6FhEW9UqWTO/9kgcKoGmEa0qxeoTSzUXYfWq15AgbLzwbKrEMHMzbM8wzxkYVKlo
+	 fT99SFAt6YTzUsLJngPJ4hKor6FkpTSW+U2spOSk5buwvm0v8gtYl1uB+MCNjFMdXQBwz
+	 bhG+4vde6V84BYiEWHAMS5hDo2KpOoc39AV1izULIH8rxndpQOLTPd0WqkjL8ezQ32p7Y
+	 j6njRo6A2ZFgbe5ZW8kW4JnnMNGZdhku6cOa5KiDp/9/9U4cjxmrdJG5ke65uwOzRTLhC
+	 Vwhyi1bujmNk9Bwd93fBo8QQsrQXGYg2dd7kpyu/CWm+rTJeeU6rL7vCignYYfI/mFg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796153028;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=c6vaYD2h9DTGXUqXipyG8kUW6ARKwz8hLJmhey3paE0=;
+	b=mom5lSzQxkfhgFDWcwem2JMiHCTKziHrSDlfCKL4iZrKP7dwiu3jx6sp1eTAzlunO0zZ
+	 qQlAnZbJcKZjpAqgrXNXY5IKjW2rZwxqlEV6yPZ1vfL0+kcj0UVPrtkR0rMWqfymjcIe7
+	 W5zuS+FNEvWdin7y6fN52YWIYoRrHij6rHWlAem5AP7pMo3rfWHNJEEPxW1sZpwQRUYor
+	 fIYZJ2iCRdHeT2HAvXaIqpGXkqHsqKwD/mDHPlbxUiJjpJjJZARcXEpcRM2RmWAwBc81R
+	 KetDugApJghEKFD3D2HytQ/f1gILJTTQEWF5Y4cBsgaTVHcee/0MRTiB+S80OLvfYFQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9A0F21F00925;
+	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796144209;
-	bh=HXxkb13ap4PMRWSceetpsVw6Y2Hdrv47OFoywAJivLE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kAbVDCvhATpioMJnX4lFHH/1enwEanD5AfOnvmjV9itlhrEPql2PKL+mez9fyxKMh
-	 edznH6tqfy330c/XABh4B2FFfLIPsRpuaJVTq+5jc9drSTMzUfFq/aubdjsEDnlqi7
-	 oneELhqxlwiR4YVMgw7IX0U2HBYr6BGOG6W6P+0r3+/dD/phL7TZYU6x3emyQEvgDa
-	 Iji5GWiAdhG+fCjiw5fbD6YiYijedsWT0a35gGQuv2mqa08pRM/m5un6d5OThfLx9c
-	 R/a8qB4W1ljZS/uc3Zd5AVi4THpk3k/NouXWM/52mBsE/e+pmXj1y4K/3MhJCv1Vbu
-	 sSzp98U1zxbSg==
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
-	Sudeep Holla <sudeep.holla@arm.com>,
-	philip.radford@arm.com,
-	tanure@linux.com
-Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
-Date: Tue,  1 Dec 2026 16:56:43 +0000
-Message-ID: <179614406498.2691031.6291895284692435480.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129193702.3730319-1-cristian.marussi@arm.com>
-References: <20261129193702.3730319-1-cristian.marussi@arm.com>
+	s=k20260515; t=1796153028;
+	bh=c6vaYD2h9DTGXUqXipyG8kUW6ARKwz8hLJmhey3paE0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=V+tF5PoqUHXiIKFah0SeXYkUq3IRchJwRe5Qnd90xIfWb/SF5Va1tMv3OPv3cpDKc
+	 VceNgmLrKjKPqL72Rq4eCttX20j+sWY/IX76+MxXHuYIb0VUK2yF0x5wAhPTqzMtGP
+	 34EzV/7FtLhZVC8y82OUiQcT4SARvoz5NKDBuYgonPZJDxteLP76Bbf9zqS3nm5A6Q
+	 Vcz2gPN+t2DKSfpdIdtZiDLfjP+5QcviUGB2UueMn5ARNqJXMJDBUz1V5SWZ1conge
+	 xKOkMVWlAwwuAgJEdv4D7z42PJEmDCVPllA3j5bsEKlY/CG7rHKylMjUaZ/6cK13Ze
+	 EguMOphcQdirQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 289B54EFCD;
+	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Subject: [PATCH 0/6] ASoC: fix error and remove paths in several drivers
+Date: Tue, 01 Dec 2026 23:23:31 +0400
+Message-Id: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcpORtoI27oq4iHNss0A7fSbCKUv
+ btVj9/h/yuYFBWDi6tQ5KWmy9wQDg74Eee7oA7NQJ66QD6gUcZoC+NTjfHIJ5F0DgP3EVqTi4z
+ 6/v2ut79tS5Pw+p3Avn8ADpRaFXEAAAA=
+X-Change-ID: 20261201-s2p-asoc-misc-3c5eeb91dc7a
+To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Sugar Zhang <sugar.zhang@rock-chips.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Sameer Pujar <spujar@nvidia.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>
+Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-tegra@vger.kernel.org, 
+ Wentao Liang <vulab@iscas.ac.cn>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1832;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=pnJuP26eUbWWNOka+6Fq006lImXrvr0woEfaV2frx4s=;
+ b=/C/T3ga2pejREnuE2ipkH+lPhpI+VGF9NcG04o8DtdSWeWthNFASxgb00RaIRYnBO6iaI+q/T
+ 35kZlYzWAnQBo8O4gtYk0GAEC/bpWqyfLHIVNflk7lGAv3Fi/BWaPZm
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,26 +118,56 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sudeep Holla <sudeep.holla@arm.com>
+Fixes for resources that are freed twice, left registered or not
+released on probe failure and unbind, in bcm63xx-pcm-whistler,
+wm8903, mxs-saif, rockchip_pdm and tegra210_ahub.
 
-On Sun, 29 Nov 2026 19:37:02 +0000, Cristian Marussi wrote:
-> Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
+I found this with spec2patch. I model-checked the probe and remove paths
+of the driver with CBMC against formal specifications of the kernel APIs
+it calls. The specifications are checked against the kernel source, and
+some of them are proved in Rocq against a transcription of the kernel
+code. I also checked lock usage separately. With the help of an AI
+coding assistant (Claude); I reviewed the analysis and the fix.
+Compile-tested only, not tested on hardware.
 
-Applied to sudeep.holla/linux (for-next/arm_fw/updates), thanks!
+The mxs-saif patch also covers the error path fixed by Wentao
+Liang's patch; only one of the two is needed:
+https://lore.kernel.org/all/20261104024048.1508618-1-vulab@iscas.ac.cn/
 
-[1/1] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
-      https://git.kernel.org/sudeep.holla/c/37032253839a
--- 
-Regards,
-Sudeep
+To: Liam Girdwood <lgirdwood@gmail.com>
+
+---
+Arina Kharlamova (6):
+      ASoC: bcm: bcm63xx-pcm-whistler: Fix dma_desc leak and double free
+      ASoC: wm8903: Use devm_gpiochip_add_data() to add the GPIO chip
+      ASoC: wm8903: Free the IRQ when component registration fails
+      ASoC: mxs-saif: Use devm helpers to register mclk
+      ASoC: rockchip: rockchip_pdm: Fix unbalanced clk disable in remove
+      ASoC: tegra: tegra210_ahub: Depopulate child devices on remove
+
+ sound/soc/bcm/bcm63xx-pcm-whistler.c |  5 +++++
+ sound/soc/codecs/wm8903.c            | 17 +++++------------
+ sound/soc/mxs/mxs-saif.c             | 21 ++++++++++-----------
+ sound/soc/rockchip/rockchip_pdm.c    |  1 -
+ sound/soc/tegra/tegra210_ahub.c      |  1 +
+ 5 files changed, 21 insertions(+), 24 deletions(-)
+---
+base-commit: 20ee6031645dbed8ddf8f4833edf415f3760607f
+change-id: 20261201-s2p-asoc-misc-3c5eeb91dc7a
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
 
