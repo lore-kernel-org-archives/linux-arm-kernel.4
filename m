@@ -2,91 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B29D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 22:07:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E626606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 22:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nf2Z57a6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjT5iEa+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e3VC1aTx;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=seoypCyh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+Khhqmm/NWbhfxV6lF9cLcfP4+gRnGclZDmUldAgG8k=; b=Nf2Z57a6cn3RXH
-	90rzCSQ4BU8BQ69nEeWWVIZqjhCJkyiREtcezbvIOc4xIgN2GXrJgwlQW5SIOIaSA8OxWesxxp7/3
-	Vs+9EvQWnmB39KqBg7XMVRslGBHx3Ln0LzkDyWjyMAnxwR2xiysAZtz+P4DYdkoPJBNp3Ae0Ah7Cn
-	l1xlXia85GhfR5E9Tll4O0Qk44yx0fOKpY3UlZoGVXSgpSK8fVuOjEJzjVD9xK130aHHx+gPD1DQ5
-	TUeAI7wz2xECPQFd+2tm823RKhIFk3IPzlqFEylAWxyhyLYBbQSkw51BHGfumbqNV/nAgcgXzdLYO
-	E0X9hd5nMcQHKQDLSxTg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=kqizKnkzXASxpDywdp4v0HBpo1LEiS0QuzeIZ+DVXM4=; b=e3VC1aTxSVfw1KJqHTau6Uvh/L
+	QepTNr/kTeoorV+5lAjYhwjvjHnCB7JpB6cERyzolX/WpHZa6uSjbFs23Ly0Ma5WHiNz8VSgo41eP
+	J4HdcnvZ1ofxGsfAI3JsBJkuaeU9gVTpVirapyabwYhurchtkYyWCH228aDq15Z/F1OthdM8HQ86Y
+	Kn8IO9fLO15qBpqbR/+MSxYNiyNwHet6QW1BtcPHS4OLtMVMR2KLAPXlzu02FblTvIkAn8RMYa2Fq
+	8PhrYxL7CvEvoTFif9r6/9QwFrl6ZcvJyK58n88AxhpyrWJZthdHnwAO6yhQ4LOWbowJxfrWe/4wi
+	oTzGkA4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYVzy-00000009WsR-2S25;
-	Tue, 01 Dec 2026 22:06:54 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYW3C-00000009X4V-08Xw;
+	Tue, 01 Dec 2026 22:10:14 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYVzx-00000009Wrx-3Aic
+	id 1xYW38-00000009X43-2loA
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 22:06:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C479E61ED6;
-	Tue,  1 Dec 2026 22:06:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1761F0089F;
-	Tue,  1 Dec 2026 22:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796162812;
-	bh=+Khhqmm/NWbhfxV6lF9cLcfP4+gRnGclZDmUldAgG8k=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=hjT5iEa+ofb38ayXqyFPF1AIjRfpq+oWh+rW1xDPVj4Mh78U7fKGupkH1v2nVEZfB
-	 7h1/6aCfhX2UW8VHKteU2mDbtz1RJsFpj3pz/w/9+AsIRPehuVaECDBs4/MpK5ffyu
-	 rEURT8o5BGfH7eCVLMErNYcrUh1ZAIqgLbCAlYcyOCfQmniG9f7dTvi6JqXatgCseZ
-	 Cq6LsUPNxVmB2Tnxzh0iM6624bRS26Zb0KlI78z0Gy5DyabvZ/XthYZrJA8fTKTrv8
-	 R+DeX71WGfPsHIInCbR5ccIQBxLy3xx2ctG4l55u/Azufsc+Vy2NPgR9ry6F1c4Hub
-	 zADHWwKHDwaeA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id E6B83198003A;
-	Tue,  1 Dec 2026 17:06:49 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 17:06:49 -0500
-X-ME-Sender: <xms:-EQPa2RB9ixOVLY2BPdJFIWkXIY3abobRYqdGOAQO8iP6Hokg3n9gQ>
-    <xme:-EQPa2mDWD9uMRGZvY3PFkvb_b2oKwHo0TRAWkvIJ2AJI8-kjZIHrSaMITMuwHzeN
-    BrlhthN1W_TII6zS93_ETTjblgy27txcEDhHvvtKkG3SSH8DJ3ipnyelA>
-X-ME-Proxy-Cause: dmFkZTEFWvt0x90dLUdvbIBLQX1WjZyjML7xmlU36S0dasGmAfRnVTUOQ4ND4ylhbtiBV7
-    0SuqfJDvpbS2vpkTnTgDp/kBXWUgu8z4liKCTZrWjT0ADIJcLbPteoGxebZKHQbm1X2w1B
-    UzfxJ6RDVN/GKxuG2aXBq0im++GI70wP1/gict8vpN8gNNbnZzMQQQVQrHVJb6JJT24M28
-    DUPvS7i+UEzBGencgi9OvY9/r9ICOBdgCSZSlRfU89TxYqN9CnH31dlYf10c1G74NflBtI
-    pRDBTBahTC8HB8J9P2tgNSV/iOnxnWg4PZCfUZN2z1Ae4QhHukGyr/2MWo7dze9gBIHQBK
-    EeEp5EtAajMdOeAN4ubuf52iq6uCrsrUqtgYEN89ZxCzYBiQ5zm+CXIajkwU9wCs3OLIY1
-    /GAkVBHuwixm8eSwaMqizuTx3sDrAvyumtG8OfCXs0bt3LNftv0E46JfRMel0814Jheggr
-    etD5ORREkB6qhk3EGr9WiJQP2ZMTQbVT55vTed0NjNDZWhAy97sX67emisK61oJudFeXSH
-    mW17vVslmYR2ryXSLaS3CSNTSIUJLAIy00X7z1m5F3KiQOoh2U1hi83HpSTS6v5Y3M9U/7
-    IOEaOWjS6EagZXpqoSGkWS0CH/o5SXvkAfbtkvQv5siYMoCgxA42l0nUtnfg
-X-ME-Proxy: <xmx:-UQPa5AlRZ-fH3kasap_6EBz040rgYxHCcm1nWVREVwz53vNgs94eg>
-    <xmx:-UQPa6E-pKNz-RISY6yHT6tcAIRyu87W5cG-gSJTcnwYmpDaK9J4kw>
-    <xmx:-UQPa4MlvR79McCj6eU0vQc5r8CUSpRiYwGKbb0DovPnW7LVHhuZUw>
-    <xmx:-UQPaz5gjULVECboBsGLIoqDj3Big9HHv4vfe8cmu75lcy2ADxLxNw>
-    <xmx:-UQPazjeUVkLJFqXIVxiyvG_rGOx3F3lawPB6wFtB-QplXqRKxFxdzVi>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0F9DCF80096; Tue,  1 Dec 2026 17:06:48 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Tue, 01 Dec 2026 22:10:12 +0000
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 95BD79A4;
+	Tue,  1 Dec 2026 23:07:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796162849;
+	bh=G0eG31jkgH5/lkatZC93Z7WNceg0Yii1NS4BfvQDY1I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=seoypCyhzIAFOPdtsmNYGSnNkq2prjpQkby6uS2Zkn5ygK9PaGtOS7xZH117g5j9V
+	 YmTvwqGFVJvobdDi2kOMMWpGDRoj4rxWB+6gyoKWB70LL3iZywR6OxGqR/sGQzeYzF
+	 /e7nlPvdGMDfZwPDW8o72dN1btPAsXKrACzGqMuE=
+Date: Wed, 2 Dec 2026 07:10:02 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Anthony McGivern <anthony.mcgivern@arm.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Nayden Kanchev <nayden.kanchev@arm.com>,
+	Konstantin Babin <konstantin.babin@arm.com>,
+	jacopo.mondi@ideasonboard.com, kieran.bingham@ideasonboard.com,
+	dan.scally@ideasonboard.com,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH 13/24] media: mali-c720: Add Mali-C720 ISP driver
+Message-ID: <20261201221002.GA321099@killaraus.ideasonboard.com>
+References: <20261124-b4-initial-upstream-candidate-v1-0-0cb9bde1bd30@arm.com>
+ <20261124-b4-initial-upstream-candidate-v1-13-0cb9bde1bd30@arm.com>
+ <179559694752.14607.4218343265884065337.b4-reply@b4>
+ <1757ee89-1c08-49d6-9a85-e9b516c889df@arm.com>
+ <CAD++jL=3P5C6e8Vrpq5M5OkXawyS8zfxVPzG0=v3KAtte0SnPQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 23:06:27 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Florian Fainelli" <florian.fainelli@broadcom.com>,
- linux-arm-kernel@lists.infradead.org
-Cc: "Broadcom Kernel List" <bcm-kernel-feedback-list@broadcom.com>,
- "Farhad Hussain" <farhad.hussain@broadcom.com>,
- "Russell King" <linux@armlinux.org.uk>,
- "Karl Mehltretter" <kmehltretter@gmail.com>,
- "Sasha Levin" <sashal@kernel.org>, "open list" <linux-kernel@vger.kernel.org>
-Message-Id: <c54d8a08-22be-4ee0-9092-3224a02d0a1b@app.fastmail.com>
-In-Reply-To: <20261201191842.4115983-1-florian.fainelli@broadcom.com>
-References: <20261201191842.4115983-1-florian.fainelli@broadcom.com>
-Subject: Re: [PATCH] ARM: use a register-indirect load for TEXT_OFFSET in head.S
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAD++jL=3P5C6e8Vrpq5M5OkXawyS8zfxVPzG0=v3KAtte0SnPQ@mail.gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_141010_872796_26A4172B 
+X-CRM114-Status: GOOD (  16.34  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,103 +84,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Florian,
-
-On Tue, 1 Dec 2026, at 20:18, Florian Fainelli wrote:
-> From: Farhad Hussain <farhad.hussain@broadcom.com>
->
-> add/sub with #TEXT_OFFSET requires TEXT_OFFSET to fit ARM's 8-bit
-> rotated immediate encoding. Platforms that need to run the kernel
-> from a start address above the default (e.g. to avoid colliding with
-> a firmware-reserved low-memory region) can end up with a TEXT_OFFSET
-> that no longer fits, breaking the build. Load it into a register with
-> ldr =TEXT_OFFSET instead, which works unconditionally and has no
-> effect on normal configurations where the immediate already fit.
->
-> Signed-off-by: Farhad Hussain <farhad.hussain@broadcom.com>
-> [florian: commit message, forward porting]
-> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
-> ---
->  arch/arm/boot/compressed/head.S | 3 ++-
->  arch/arm/kernel/head.S          | 6 ++++--
->  2 files changed, 6 insertions(+), 3 deletions(-)
->
-
-We currently have
-
-arch/arm/Makefile:textofs-y     := 0x00008000
-arch/arm/Makefile:textofs-$(CONFIG_ARCH_REALTEK)  := 0x00108000
-arch/arm/Makefile:textofs-$(CONFIG_SA1111) := 0x00208000
-arch/arm/Makefile:textofs-$(CONFIG_ARCH_QCOM_RESERVE_SMEM) := 0x00208000
-arch/arm/Makefile:textofs-$(CONFIG_ARCH_MESON) := 0x00208000
-arch/arm/Makefile:textofs-$(CONFIG_ARCH_AXXIA) := 0x00308000
-
-none of which appear to need this. So which value of TEXT_OFFSET
-are you using, and is this platform supported upstream?
-
-
-> diff --git a/arch/arm/boot/compressed/head.S b/arch/arm/boot/compressed/head.S
-> index 9f406e9c0ea6..8b54af9b5140 100644
-> --- a/arch/arm/boot/compressed/head.S
-> +++ b/arch/arm/boot/compressed/head.S
-> @@ -309,7 +309,8 @@ not_angel:
->  1:
->  #endif /* CONFIG_USE_OF */
->  		/* Determine final kernel image address. */
-> -		add	r4, r0, #TEXT_OFFSET
-> +		ldr	r3, =TEXT_OFFSET
-> +		add	r4, r0, r3
-
-Would the following work as well?
-
-add	r4, r0, #TEXT_OFFSET & 0x7fffff
-.if   TEXT_OFFSET > 0x7fffff
-add     r4, r4, #TEXT_OFFSET & 0xff800000
-.endif
-
-
->  #else
->  		ldr	r4, =zreladdr
->  #endif
-> diff --git a/arch/arm/kernel/head.S b/arch/arm/kernel/head.S
-> index a22403a629ef..71c15c1f9b52 100644
-> --- a/arch/arm/kernel/head.S
-> +++ b/arch/arm/kernel/head.S
-> @@ -65,7 +65,8 @@ kernel_sec_end:
->  	.popsection
+On Tue, Dec 01, 2026 at 07:40:41PM +0100, Linus Walleij wrote:
+> On Thu, Nov 26, 2026 at 4:54 PM Anthony McGivern wrote:
 > 
->  	.macro	pgtbl, rd, phys
-> -	add	\rd, \phys, #TEXT_OFFSET
-> +	ldr	r3, =TEXT_OFFSET
-> +	add	\rd, \phys, r3
-
-Please don't use R3 like that - it might happen to work but it's
-fragile.
-
->  	sub	\rd, \rd, #PG_DIR_SIZE
->  	.endm
+> > Although the documentation mainly discusses hotpluggable devices,
+> > our device is not hotpluggable, so this is primarily to handle
+> > the case of an explicit unbind, for example via sysfs. This was
+> > added for completeness, but I would welcome guidance on whether
+> > supporting this case is necessary or whether we should simplify.
 > 
-> @@ -120,7 +121,8 @@ ENTRY(stext)
-> 
->  #ifndef CONFIG_XIP_KERNEL
->  	adr_l	r8, _text			@ __pa(_text)
-> -	sub	r8, r8, #TEXT_OFFSET		@ PHYS_OFFSET
-> +	ldr	r3, =TEXT_OFFSET
-> +	sub	r8, r8, r3			@ PHYS_OFFSET
+> I think you could simply set .suppress_bind_attrs on the device driver
+> to make the AI review tools stop complaining about this.
+> It's probably best since unbinding is not intended.
 
-Same as above but with sub
+I don't think that's a good idea. The next logical step would be to drop
+support for unbinding of all platform devices to work around stupid
+fuzzers and review bots. Unbinding is a useful feature during
+development (and even in production in virtualization use cases).
 
->  #else
->  	ldr	r8, =PLAT_PHYS_OFFSET		@ always constant in this case
->  #endif
-> -- 
-> 2.34.1
+-- 
+Regards,
+
+Laurent Pinchart
 
