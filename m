@@ -2,104 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8495606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B07606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bhYOqddC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpTED/02
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N5oItB2l;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DzHF+Qkj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:From:Subject:Message-ID:References:Mime-Version:
+	In-Reply-To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=; b=bhYOqddCThQRs9i3mgyZrIyzTQ
-	Z8uMV3bPTP9uk1Vk5QV0WVshn4dVkZJ6f3SNRSPTm3sif8OS67sue8Go0YLz7cV4wXHTs2L++XqMK
-	0tjEqEJhmcTGG9XFhDvpok8KxLpnidg+l5kmCvBlD7wZiEGFTOGuV36MlGFwaFv8nXZQ0q0819nq4
-	QcIZ8q2Jzlg+R9TtzN0IHim+5pysaj9QLwsz83blmYng4y4JM17VTRzdUNdkcSTAQR35MkOaE5Pnv
-	d8yXwOpvIf815wCXgtRBR07Uy50ATb3bAUDm/WjZCVTzdk/dcyip0LIsVNqs06oEIGg3MIxze7xHE
-	i4Nmyvxw==;
+	bh=7A3xrvBUk+SYpxbw0pyX4x8tZZfeUeczaBQGrRPE04Y=; b=N5oItB2lODIju6ALsbXreleO7H
+	Ooa3KmVdWDC+1DTT88J7ekYqMYumamKwV0gPe1EuAtMRxlYtQwglOL1kzQ0J7b4+sTTfrthTWp5Cg
+	0bW0p/68omS3QccUR+o+wsgW618sPaaEqTIqcin7HXbcnEbQVmV8191CTgkLe6MLZT3/0zoBmv/sD
+	KiLEHq05zDDuNiR/l8btCVoXsdWpjIWQD+e6283a2Ou9QegXaJH0K/MzUmFvMlGnT14y4CY+Hpfo6
+	TqfOpFx0Kas0zqAJR2k5tg6rixcf1qChuSFlAGtvIw6lCQxT50UnILD6IFPYplR56Bpd++tzUyaGT
+	bqfnWjmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQmM-00000008jaA-3zzo;
-	Tue, 01 Dec 2026 16:32:30 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYPBM-00000008Qts-2Iew;
+	Tue, 01 Dec 2026 14:50:12 +0000
+Received: from mail-ej1-x647.google.com ([2a00:1450:4864:20::647])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQmL-00000008jZo-2C9L
+	id 1xYPBJ-00000008QrU-2LoR
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 16:32:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 88049620B4;
-	Tue,  1 Dec 2026 16:32:28 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796142748;
-	b=V0eNzeYP0l0iUckene36ZO4mijz+Uldxou/nZoPfEFfX2057qZVL4ZMt2BAHMixuB1rU
-	 HbKexArMbccIMOn40NjmtqFUQbXJ83KwP18QE4nNhqKe30x8ji5Gru8P6EbqX7RUjjkF1
-	 Z10D8ouxnSTWrpAwi2YNq1gLJsGyFBjglmmEwMPlpfJHyeDD2JIE8ovkKc9xhA1U66RA9
-	 ffn1Tp2R+Up932iZByJ+yDkg2Vvuo+oN/a+wZ2f77faf9x+uIcnxdmKgjCWQDjtvBusux
-	 IeNfhM4exb8A0lv7NHVNUWo19x5yWoblsg9gnYz659+i7I408ChhwrI1gy2VxI75qjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796142748;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	b=hPso1pFuQyZEfuO0sC7+Cf7Xr+QT8h+aBllPbg8W7qwsf2lkbnneyMVj9+O93bnNKkng
-	 OKdTarSnCW/EcYmsn1KI58eWB3+duf2KKrep7I40Shu+RD8dpmY50vQM0S5el3jpp7l0q
-	 LTnFhUNGD92UCmC2EUH+lZMu5Jyoh3Nre7NUN8lFDvWfvpBBDf8ft9z0fJDELGGSapba0
-	 ntRzh4aCKr9p3kNhpNa6UY1e8gpDfOhwyRnOiyney/0ooEkOYpdhG7f6antotbwY1T+TZ
-	 ut9OGoScMrQRqQQYTLhpDdvMitFjnIMweqeYLOh4ClTbfQDK7K2u6YAhTWmM/R/Iyow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C2511F00897;
-	Tue,  1 Dec 2026 16:32:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142748;
-	bh=a0MVAFHUONNqQFaqjp8ysyouGNm+s+7IiasfEGAyj5s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HpTED/02vlROVTgvSgyhNiuSLgvfBWHY++sVUcBWU4n3leUrAWczCkqGYWBg96K90
-	 GPZPO1fGKvz/Ug32ttqiyKia414ZfYUt8DRKAFSkTLHpzqI7RD2jgJDD9IaOGP0pQt
-	 koakZfrnjjMIgvGRhSXQUv7xwpb/hG27Km5/AmqQYuXgf5dgadg94pUG540R+NiFRr
-	 6oas1wSVEnNkrB8m573703TwzMkrQjJbgWJ+QhMu2/v3MvTq12/gUwmRd4Mdyu3Kf5
-	 /eXmfPuMWPphFtXVje88VY4g/i89sUwECGnlKtobEwc5vt+ieBgeWqYNfLby+CObCg
-	 2XGRZurxwT61g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 213E34EEB0;
-	Tue,  1 Dec 2026 16:32:27 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 19:32:26 +0300
-Subject: [PATCH v6 1/2] dt-bindings: interrupt-controller: Add Cortina
- Systems CS7542 peripheral interrupt controller
+	Tue, 01 Dec 2026 14:50:11 +0000
+Received: by mail-ej1-x647.google.com with SMTP id a640c23a62f3a-c41dae9db9dso290465666b.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 06:50:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796136607; x=1796741407; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7A3xrvBUk+SYpxbw0pyX4x8tZZfeUeczaBQGrRPE04Y=;
+        b=DzHF+QkjyeibQvzCk0Q6Gvx5BOnm9gLtp2b/gRzZ+5jxlnUyJCZa+kiU0Mp+Pzx9Q0
+         L+wMx7fyLaxv1jcBKFD1KfUi3gEvlH4jZgU2g4dQ21zLLdYvKp7DELhCqfOG3M9+iSeu
+         +CsrOB5L51xCsXpIgb6setHqU2koKOFCpct2vhzHyYWh259KlxyTKGkvwmKSChBhPfzx
+         fU40QPMaqfRzXvvcbEZMgRARDP3g8yAYj3CPfA3WWTXBhG9IkrrJ7ZRXMSkltqUwep29
+         nogRpk31Ls4AUfHW084YG6kTyHYXksnIUCW0w4B25/kO4NUdgsNEqSxbWQk4Bu7Y/sSU
+         51Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136607; x=1796741407;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7A3xrvBUk+SYpxbw0pyX4x8tZZfeUeczaBQGrRPE04Y=;
+        b=gnH9VBxiP2orONw2oYsYtYHVh5j1DSwXsrn+/OjrkBf1QQH47CO2XLMnb3So1MaV0Z
+         EP+4I6CYQJvj1RJgRmI2OUahCx84sgGjcQoWrXSil6wdeRyGnZ07zQPddMpEPzHoWbKe
+         Nd2HMsM6+/qIJ0WogQ8keFLL/Y51DorlYoCDIK07liKRsgoUApO7bcCoegdZSNHzUpmT
+         EeQK5Yt/nMzga6wNgCgSbpaw5rT7fTR3jDAohXpdbgJ9OnGd394zVMCEn4h30CE7cTvz
+         3dmYmDyxBG40nQdLiTqiiefyxbFhEMR8FO5kYbZZgTAIFxlS2ou8w7u9LCuB9dATQ3HE
+         leLA==
+X-Forwarded-Encrypted: i=1; AL+hErGZzf39WFSLahCazBt0CqcPhRVehrPnHuxwxJlJSq8imJCK/RqnEYfj8B9GjiueS8NdzdArW6/e9E3sut2ltRbJ@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Amf7JbiRci8QMBOAo1eoOMOBgfjG6EqF2W9yKknhmlHY8zv0l
+	ZaV4WfbL6/T+ryDjC3h2FVnFDyZh4joTGLr2RSKjsSf15YY9wNriE89lNzG82c6tuym0geiGp98
+	h6A==
+X-Received: from ejis5.prod.google.com ([2002:a17:906:2ec5:b0:c4d:1fbc:e718])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:9693:b0:c52:1f8a:6597
+ with SMTP id a640c23a62f3a-c521f8a67c1mr321449766b.4.1796136606542; Tue, 01
+ Dec 2026 06:50:06 -0800 (PST)
+Date: Tue, 01 Dec 2026 15:49:20 +0100
+In-Reply-To: <20261201-mte-page-api-v1-0-5e38d19462ea@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-cs75xx-intc-v6-1-bcd0a80afd62@gmail.com>
-References: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
-In-Reply-To: <20261201-cs75xx-intc-v6-0-bcd0a80afd62@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org
+Mime-Version: 1.0
+References: <20261201-mte-page-api-v1-0-5e38d19462ea@google.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796142745; l=2391;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=jD8hrhg8hRRxc3PKTmHsPeFKxEokD4uGAIkAKwH8FAU=;
- b=ovSyoiFpA1eKxWveJJMmQ4fLAe8vvRsx8+oj79jjej26DGUCr3nmGHnNckKYunjlMcL81yC2G
- H7u/IovrhOVCVAB1QZuEvRzF65NXwaXqDLMHGgQ/wpXbYQ+kQTgadnu
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Content-Transfer-Encoding: 7bit
+Message-ID: <20261201-mte-page-api-v1-4-5e38d19462ea@google.com>
+Subject: [PATCH 4/4] arm64: Introduce mte_[tag_]clear_page[s]()
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_065009_652662_53626B19 
+X-CRM114-Status: GOOD (  16.86  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,94 +94,188 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+The MTE ISA provides two fundamental categories of bulk operations:
 
-The low speed peripherals of the Cortina Systems CS75xx SoCs share one
-GIC interrupt. A small controller in the peripheral register block
-reports which of its 15 sources are asserted and allows masking them.
+  1. setting allocation tags (DC GVA, STGM, ST2G) and
+  2. setting allocation tags while zeroing data (DC GZVA, STZGM, STZ2G)
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+such that it is natural to have 2 core C primitives, one for each.
+
+Introduce the latter, with support for arbitrary tags and multi-page
+ranges, implemented through the reworked mte_zero_clear_page_tags() asm
+routine, with a C wrapper for argument prepping.
+
+Provide a single-page variant, mte_tag_clear_page(), for convenience.
+
+Since these functions have the combined effects of mte_tag_page[s]() and
+clear_page[s](), name them mte_tag_clear_page[s](). This aligns with
+the arch-agnostic tag_clear_highpages() and keeps the term "clear" for
+data (instead of "zero"), similarly to common kernel mm APIs such as
+clear_page[s](), clear_highpage(), clear_user_page(), etc.
+
+Provide concise and convenient "clear-all" helpers: mte_clear_page[s]().
+
+In total, this results in the following API and effects:
+
+                      function                 data       tags
+       --------------------------------      ------     ------
+               clear_page[s](p[, n])           0          -
+           mte_clear_page[s](p[, n])           0          0
+       mte_tag_clear_page[s](p[, n], t)        0          t
+             mte_tag_page[s](p[, n], 0)        -          0
+             mte_tag_page[s](p[, n], t)        -          t
+
+Define a temporary compatibility wrapper for mte_zero_clear_page_tags().
+
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 ---
- .../interrupt-controller/cortina,cs7542-intc.yaml  | 57 ++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ arch/arm64/include/asm/mte-tagging.h | 28 ++++++++++++++++++++++++++++
+ arch/arm64/include/asm/mte.h         |  4 ----
+ arch/arm64/lib/mte.S                 | 11 ++++-------
+ arch/arm64/mm/proc.S                 |  8 ++++----
+ 4 files changed, 36 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
-new file mode 100644
-index 0000000000..2963acaf7d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/interrupt-controller/cortina,cs7542-intc.yaml
-@@ -0,0 +1,57 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/interrupt-controller/cortina,cs7542-intc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/arch/arm64/include/asm/mte-tagging.h b/arch/arm64/include/asm/=
+mte-tagging.h
+index f66e606969c8..f491682ba418 100644
+--- a/arch/arm64/include/asm/mte-tagging.h
++++ b/arch/arm64/include/asm/mte-tagging.h
+@@ -24,16 +24,44 @@ static __always_inline void mte_tag_pages(void *addr, u=
+nsigned long npages,
+ 	} while (--npages);
+ }
+=20
++void __mte_tag_clear_page(void *p);
++static __always_inline void mte_tag_clear_pages(void *addr,
++						unsigned long npages, u8 tag)
++{
++	addr =3D mte_tagged(addr, tag);
++	do {
++		__mte_tag_clear_page(addr);
++		addr +=3D PAGE_SIZE;
++	} while (--npages);
++}
 +
-+title: Cortina Systems CS7542 peripheral interrupt controller
+ #else /* CONFIG_ARM64_MTE */
+=20
+ static inline void mte_tag_pages(void *addr, unsigned long n, u8 tag) { }
++static inline void mte_tag_clear_pages(void *addr, unsigned long n, u8 tag=
+) { }
+=20
+ #endif /* CONFIG_ARM64_MTE */
+=20
++static __always_inline void mte_clear_pages(void *addr, unsigned long npag=
+es)
++{
++	mte_tag_clear_pages(addr, npages, 0);
++}
 +
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
+ #define mte_clear_page_tags(p)		mte_tag_page(p, 0)
+ static __always_inline void mte_tag_page(void *addr, u8 tag)
+ {
+ 	mte_tag_pages(addr, 1, tag);
+ }
+=20
++static __always_inline void mte_tag_clear_page(void *addr, u8 tag)
++{
++	mte_tag_clear_pages(addr, 1, tag);
++}
 +
-+description:
-+  The low speed peripherals of the Cortina Systems CS75xx (Goldengate G2)
-+  SoCs (two software interrupts, two timers, the AXI bridge, SPI, the five
-+  GPIO banks, I2C, MDIO, SSP and the random number generator) share one GIC
-+  interrupt. This controller has a status register showing the level of the
-+  15 sources and an enable register to mask them. The sources are cleared in
-+  the peripherals themselves.
++#define mte_zero_clear_page_tags(p)	mte_clear_page(p)
++static __always_inline void mte_clear_page(void *addr)
++{
++	mte_clear_pages(addr, 1);
++}
 +
-+properties:
-+  compatible:
-+    const: cortina,cs7542-intc
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  interrupt-controller: true
-+
-+  "#interrupt-cells":
-+    const: 1
-+    description:
-+      The number of the source, 0 to 14. All sources are active high level
-+      interrupts.
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - interrupt-controller
-+  - "#interrupt-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    interrupt-controller@f0070004 {
-+        compatible = "cortina,cs7542-intc";
-+        reg = <0xf0070004 0x8>;
-+        interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
-+        interrupt-controller;
-+        #interrupt-cells = <1>;
-+    };
+ #endif /* __ASM_MTE_TAGGING_H */
+diff --git a/arch/arm64/include/asm/mte.h b/arch/arm64/include/asm/mte.h
+index 3d98d5b8768f..d84f12f20277 100644
+--- a/arch/arm64/include/asm/mte.h
++++ b/arch/arm64/include/asm/mte.h
+@@ -92,7 +92,6 @@ static inline bool try_page_mte_tagging(struct page *page=
+)
+ 	return false;
+ }
+=20
+-void mte_zero_clear_page_tags(void *addr);
+ void mte_clear_folio_tags(struct folio *folio);
+ void mte_sync_tags(pte_t pte, unsigned int nr_pages);
+ void mte_copy_page_tags(void *kto, const void *kfrom);
+@@ -123,9 +122,6 @@ static inline bool try_page_mte_tagging(struct page *pa=
+ge)
+ {
+ 	return false;
+ }
+-static inline void mte_zero_clear_page_tags(void *addr)
+-{
+-}
+ static inline void mte_clear_folio_tags(struct folio *folio)
+ {
+ }
+diff --git a/arch/arm64/lib/mte.S b/arch/arm64/lib/mte.S
+index 2bd59b877ab6..012577641b6b 100644
+--- a/arch/arm64/lib/mte.S
++++ b/arch/arm64/lib/mte.S
+@@ -38,13 +38,10 @@ SYM_FUNC_START(__mte_tag_page)
+ SYM_FUNC_END(__mte_tag_page)
+=20
+ /*
+- * Zero the page and tags at the same time
+- *
+- * Parameters:
+- *	x0 - address to the beginning of the page
++ * Tag a page and clear its data.
++ *	x0 - page address (pre-tagged)
+  */
+-SYM_FUNC_START(mte_zero_clear_page_tags)
+-	and	x0, x0, #(1 << MTE_TAG_SHIFT) - 1	// clear the tag
++SYM_FUNC_START(__mte_tag_clear_page)
+ 	mrs	x1, dczid_el0
+ 	tbnz	x1, #4, 2f	// Branch if DC GZVA is prohibited
+ 	and	w1, w1, #0xf
+@@ -61,7 +58,7 @@ SYM_FUNC_START(mte_zero_clear_page_tags)
+ 	tst	x0, #(PAGE_SIZE - 1)
+ 	b.ne	2b
+ 	ret
+-SYM_FUNC_END(mte_zero_clear_page_tags)
++SYM_FUNC_END(__mte_tag_clear_page)
+=20
+ /*
+  * Copy the tags from the source page to the destination one
+diff --git a/arch/arm64/mm/proc.S b/arch/arm64/mm/proc.S
+index 12aacc74f764..85b8be719a1e 100644
+--- a/arch/arm64/mm/proc.S
++++ b/arch/arm64/mm/proc.S
+@@ -50,10 +50,10 @@
+=20
+ #ifdef CONFIG_ARM64_MTE
+ /*
+- * The mte_zero_clear_page_tags() implementation uses DC GZVA, which relie=
+s on
+- * TBI being enabled at EL1.  TCMA1 is needed to treat accesses with the
+- * match-all tag (0xF) as Tag Unchecked, irrespective of the SCTLR_EL1.TCF
+- * setting.
++ * MTE tagging routines pass tagged kernel addresses to DC G(Z)VA, which w=
+ould
++ * trigger TTBR1 level 0 translation faults unless we set TBI1. TCMA1 is n=
+eeded
++ * to treat accesses with the match-all tag (0xF) as Tag Unchecked, irresp=
+ective
++ * of the SCTLR_EL1.TCF setting.
+  */
+ #define TCR_MTE_FLAGS TCR_EL1_TCMA1 | TCR_EL1_TBI1 | TCR_EL1_TBID1
+ #else
 
--- 
-2.53.0
-
+--=20
+2.56.1.839.g22a8290db9-goog
 
 
