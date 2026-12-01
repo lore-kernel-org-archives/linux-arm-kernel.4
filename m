@@ -2,69 +2,130 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D55D606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 03:07:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D620606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 03:07:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3j17M8Da;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4W3lSsVX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cZnAn9pZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S6RnP8lsBCrL9iXZ51hOBkxY6vwgDuaD5Nc0JISC3UU=; b=3j17M8DaTfVijR8OEG9rn2KAeT
-	UxGyyUS7EEJ54ESTyx3O7G1ZAvSXa1OStg93VYh36GvjO1x0cjPMT8gzCfYiDGrHMgrbAK7u4S52f
-	AJTQBB3tZSogh/6LYY7W3H+iWSQKHDL5fdU9Heqzs51MoHx1AMOHM5js9pDBt/Sk0oKJEH/E6ptT3
-	nvOugFgqiO3GxV3NtPQ2iQZK5JRCQzbkras5QtzlMSQ77LFri9AQaBP2cEbqdSIrvXaH8aswKRzDv
-	oEpTPjEJv10Zovm2vbxI6kIQSA9o3774JWS0f7y5uztC6D6j2rcM7wt31wilnGV26HVAa+qRL/wZI
-	1FUEtahQ==;
+	bh=arcIQaXUJfyuJrnv0bCMi9KEnOMJH9irg9hvCGvigxs=; b=cZnAn9pZvsok6AK3f5eg0wqBUJ
+	7NsYSIGCiVDbJOjZ+09cpdkzfebBMWEbF96eXE09099XzdKOrq53ZBYAHG61B/DjgFNUFI8YEj8rm
+	x2z70IIi9Ds4KCr8PPT6N0f7RfXZKOjBmlPSHuzgDa+3kedTPxU+j39EGPjX7n1BD7f26sEFiNwbd
+	OUEMLPllyY2IcylKLQDmupaDO56RXUYAZ4eMYthP8J+963lTB70xo2te0gde3a1A0IrgVgDg1drTQ
+	sjPMqO7HzgEM0tm/uv3OQN2GPtS8vm6zQjR8oomFIu2yG82vsqFU4xkzSbqi8+j66BtzSsOeIExF5
+	9mgTomaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDKi-00000006IPO-0xr4;
-	Tue, 01 Dec 2026 02:11:04 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+	id 1xYECu-00000006Ozc-3TuI;
+	Tue, 01 Dec 2026 03:07:04 +0000
+Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef22.compal.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYDKe-00000006INS-1Pop
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 02:11:03 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=S6RnP8lsBCrL9iXZ51hOBkxY6vwgDuaD5Nc0JISC3UU=;
-	b=4W3lSsVXjmiDeDQVhdh0kou7N4y4aPK841G1Y206VJvYhpNuQy2N7FQInsw7mWyc8eLuBbSDM
-	rMu3+a1e6FMiqhLPlHLEPbJ0pXVbJqXctZO5gGjoTJhsqGqYlI5LI2Qu7Y5GuI7DqoIzZFrDIz4
-	JO3sgolaoIE8V5RIBZqqTrA=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdkr55rNQz1K971;
-	Tue,  1 Dec 2026 10:10:29 +0800 (CST)
-Received: from whupemo200006.china.huawei.com (unknown [7.152.185.252])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4D3AB40578;
-	Tue,  1 Dec 2026 10:10:51 +0800 (CST)
-Received: from DESKTOP-8RFUVS3.china.huawei.com (10.174.178.219) by
- whupemo200006.china.huawei.com (7.152.185.252) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 10:10:49 +0800
-From: Zenghui Yu <yuzenghui@huawei.com>
-To: <linux-acpi@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-CC: <lpieralisi@kernel.org>, <guohanjun@huawei.com>,
-	<sudeep.holla@kernel.org>, <catalin.marinas@arm.com>, <will@kernel.org>,
-	<rafael@kernel.org>, <lenb@kernel.org>, <wangzhigang17@huawei.com>
-Subject: [PATCH v2] ACPI/IORT: Use the correct ITS node in iort_pmsi_get_msi_info()
-Date: Tue, 1 Dec 2026 10:10:48 +0800
-Message-ID: <20261201021048.568-1-yuzenghui@huawei.com>
-X-Mailer: git-send-email 2.23.0.windows.1
+	id 1xYECr-00000006Oyd-0tQt;
+	Tue, 01 Dec 2026 03:07:03 +0000
+X-UUID: 4232b890ed3411f1a87c2323a98e90a4-20261201
+X-CID-CACHE: Type:Local,Time:202612011106+08,HitQuantity:3
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:61bbdc37-912a-495c-ae19-46072dd8bdab,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:291e20b,CLOUDID:5f019331-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|836|865|888|898,TC:-5,
+	Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:n
+	il,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 4232b890ed3411f1a87c2323a98e90a4-20261201
+Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2051904881; Tue, 01 Dec 2026 11:06:52 +0800
+X-UUID: 3f8a7bc8ed3411f1ac5ad32317dbfffb-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:0012b2d0-7fa6-4f3b-b068-9624ee8df945,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:e276073,CLOUDID:2c019331-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|836|865|888|
+	898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS
+	:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,A
+	RC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3f8a7bc8ed3411f1ac5ad32317dbfffb-20261201
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg12.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 203202462; Tue, 01 Dec 2026 11:06:48 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.43;
+ Tue, 1 Dec 2026 11:06:47 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::cc21:35af:fde7:7d28%11]) with mapi id
+ 15.02.2562.056; Tue, 1 Dec 2026 11:06:47 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Topic: [PATCH net-next v13 3/6] net: wwan: t9xx: Add control DMA
+ interface
+Thread-Index: AQHdgUEA/rIdbP6yrEmv5wFs+0kV6Q==
+Date: Tue, 1 Dec 2026 03:06:46 +0000
+Message-ID: <2f4312fe48c147b088be88da7c0b0e4d@compal.com>
+References: <20261125-t9xx_driver_v1-v13-0-92d9be5fb51e@compal.com>
+ <20261125-t9xx_driver_v1-v13-3-92d9be5fb51e@compal.com>,<CAFEp6-3grkJ2t=h2TaxvFMgN0OBs0fXUckiH_Yo95G+nAM2XvA@mail.gmail.com>
+In-Reply-To: <CAFEp6-3grkJ2t=h2TaxvFMgN0OBs0fXUckiH_Yo95G+nAM2XvA@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30354.004
+x-tm-as-result: No-10--10.715700-8.000000
+x-tmase-matchedrid: y9IfzGOMTk8uv++HU7VXryRFbfQbCufdN0X64jGy2dZJTOxleK2tZuZd
+	NI5cmL7EjKwI1G5RpVvvFUN+/8IPd9+JF1WYq48KlSaCdwgsOnDSg2Pk7znFqV3WG5Zj0johoEZ
+	DpkkfnHHvojL6DRb5eqJKocXY/5Yw0NWOsICMlp870BtMXRaQwgT5cJzFpV6ACw80CQ95LdD99w
+	lHCt9e+QLoL4NpmWggSWwMBzoWTZ/wKwep2yrWF9D6xLvX4M4Ixh1DwFpXoyS/2tJ3foSBQtCgc
+	FayVUiIB73xunbyKrpX3c1VEV2BJ+aOLqeqLSisbH3XqaINLj94auEaUyptbAHJ8dNVAFXDKQDx
+	FiS+hVWt5zyOWIcSXw==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--10.715700-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30354.004
+x-tm-snts-smtp: C23870F733B25F3BE6A2239A5C318414B2A6797B4237AF7B417C4CA1DAB5FBA32000:8
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemo200006.china.huawei.com (7.152.185.252)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_181100_549740_CC6DDF9E 
-X-CRM114-Status: GOOD (  10.06  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261130_190701_636684_008783CC 
+X-CRM114-Status: UNSURE (   9.01  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,49 +136,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The helper reads the ITS identifier from @node->node_data (the device's own
-IORT node) instead of the ITS node. The value contains random bits, so
-platform MSI setup can fail or program a wrong translate frame.
+Hi Loic,
 
-Use @parent->node_data, as iort_msi_xlate() already does.
+Thanks for taking the time to review this patch.
 
-Fixes: a97efa5ba594 ("irqchip/gic-v5: Add ACPI ITS probing")
-Signed-off-by: Zenghui Yu <yuzenghui@huawei.com>
-Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: stable@vger.kernel.org
----
+On Mon, Nov 30, 2026 at 6:51 PM Loic Poulain <loic.poulain@oss.qualcomm.com=
+> wrote:
+> > +=A0 =A0 =A0 =A0atomic_t req_budget;
+> > +=A0 =A0 =A0 =A0/* ring_lock: serializes the producer (TRB service thre=
+ad) against the
+> > +=A0 =A0 =A0 =A0 * consumer (tx_done_work) over req_budget, wr_idx, fre=
+e_idx and the
+> > +=A0 =A0 =A0 =A0 * tx_req/GPD slots they index.
+> > +=A0 =A0 =A0 =A0 */
+> > +=A0 =A0 =A0 =A0spinlock_t ring_lock;
+>
+> So, If serialized via this lock, is there a reason for having
+> req_budget as an atomic_t rather than a regular integer?
 
-* From v1 [1]:
-  - collect Lorenzo's Acked-by (thanks!)
-  - add Cc: stable@vger.kernel.org
+No, there is none.=A0 Will fix in v14: req_budget becomes a u32, and
+mtk_cldma_get_tx_budget(), its only reader outside the lock, reads it
+under ring_lock.
 
-[1] https://lore.kernel.org/20261130130445.1033-1-yuzenghui@huawei.com
-
- drivers/acpi/arm64/iort.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/acpi/arm64/iort.c b/drivers/acpi/arm64/iort.c
-index 1020ac953e42..a0bc420ef48e 100644
---- a/drivers/acpi/arm64/iort.c
-+++ b/drivers/acpi/arm64/iort.c
-@@ -721,7 +721,7 @@ int iort_pmsi_get_msi_info(struct device *dev, u32 *dev_id, phys_addr_t *pa)
- 	if (pa) {
- 		int ret;
- 
--		its = (struct acpi_iort_its_group *)node->node_data;
-+		its = (struct acpi_iort_its_group *)parent->node_data;
- 		ret = iort_find_its_base(its->identifiers[0], pa);
- 		if (ret)
- 			return ret;
--- 
-2.33.0
+Thanks,
+Jack
 
 
