@@ -2,100 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BDB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 03:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB3C606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 03:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dz7gzbmT;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOlajMDC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IMB+gcVv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVacBgb8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=skyPv72lq4ho2Q8Twt+MVWpVzpTQdpsfNccAd2Riqxo=; b=dz7gzbmTNPAjUm
-	1f1McN2VrRYjUO8DiGhXfunBEnAVJIi6VEXM5+6pmuJYKDE9Me4Rx4cDC5ozEOvUHIoFnklFaor4f
-	1SNBs7jZtPxNS0Nc0WEwsUZmMbsjlLqDc4Ukpe2WdEFT3yxm23Bq9Gig0ND5tYF91j0d2Dxejf3HI
-	O1mLbItelmmYjjAea8DrXhX+fkrVKIwLTVI9Doa5jOqV08w1LgjoCKpS1wIfxv16xWq7ILaYVvdcY
-	LwJSY4n6FjnGRWIhxu4ZwgpXLRETLEe8rEr+PiCa5RRfCYqQPUAJbg0FUMnl/uPl2/cz8jDYVciiu
-	E/MxOR4Z8gDwihh7eYGw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=kgXT4OXPVzZn5ffnSulxmcp1ZihxSCBoC3eA0glvgc0=; b=IMB+gcVv+5GKYrIBDPCaQ1qw4k
+	bO+RxnTysV0xNtViGk1iqyOwusS2M4U0LHDV5qrw5P2gMEp4WE1SMHv1LHjoreo5X3hJXEHA5urb5
+	vFE8wvm+5nHG+0V3ToVs9/Kx8VYe02VmOnQgy5qvv/X0pFNAq9+V9GMLizP3RUbMvqmnM6WMRzo1Q
+	nCyZjKoecoIY/pBrpxluQ24c7a8mtYO9z26x2OalaGmvn293i0dXayHOX85ZTsDfTjfBxo3cbiSJy
+	N3d0AhMvAJU0R1gpAMplfMFLAcv+m1x674kfODt2TegElz7cPnaYX9VJXmvU+dJh8mngEbWSA5hMU
+	USRUguOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEaU-00000006STh-1ZG7;
-	Tue, 01 Dec 2026 03:31:26 +0000
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d])
+	id 1xYEbD-00000006SZa-27TV;
+	Tue, 01 Dec 2026 03:32:11 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEaR-00000006ST2-3PbR
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 03:31:25 +0000
-Received: by mail-pf1-x42d.google.com with SMTP id d2e1a72fcca58-8b6b22be970so4211110b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 19:31:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796095883; x=1796700683; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=skyPv72lq4ho2Q8Twt+MVWpVzpTQdpsfNccAd2Riqxo=;
-        b=OOlajMDC1qGRqXbdhggC2YAGNoczK0csQ879RodxLsMASckwo9iZVvVIvoV08ZGMIk
-         cNtDjRsii7G7bZ6O9xWNiDzWip9p7jrie0hPl1sqRKVVuJzj5VO2Sw3ljmnF82rQw2ll
-         3o8xeYcY9tl/uWo+ka7u711BiAe9RgxUmfUZzXOXvWQ5LU980dj3EfxKHlIwmvA3KmSw
-         Axy5Qm+zyRK0s47w6h3NRhOpThGuSeK8fHoFkjsjrunTJxMzMZJdzPISbYimtc7lYu3Q
-         mmP7fFlMyxPlQBJ2a4TwKsMq9OBstCYFr1IHzWjhfEtWBKKW7+sECSVLwDq2RYn9SHu3
-         vXGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796095883; x=1796700683;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=skyPv72lq4ho2Q8Twt+MVWpVzpTQdpsfNccAd2Riqxo=;
-        b=e3W/hjRVCifSRXdI02+kynigH1PvQn5VBN2QHIpmGj/YhjTs104LUbSMwi3xsk1rhD
-         737x+u3qESHEIPNY4Q6gHCrZZZZD07+gTKlgojNnIVk50fKgUZwAe4LlmPMU/YtcQ2Q+
-         3Fd/jsBLxyby7PNyfRra2XD1rVE7TvjlibiJiEq/ndcEZ0+NULJgRXjx7x+iPv7Pj2dS
-         jpS0vfu2YzPmZVfto9b+ySq/MGlalydsAjTXMcVNV9KZ7FIh+fLlX9TStoF5LDXigx6A
-         2/3WNMTnlzjj6bjOPNa5tW/0GzfBML+U+0g5nBlrKMlUuwmg0OY3sTaMFTPAStBjfJCW
-         WyoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGC9D8XNmbvOvsAs13Zh5NLBRzAEfoxubWieg5L0Pl2BtCWNthxu9hzboXeB1foPt2BgUtPhPHCFGL+U6GArhb7@lists.infradead.org
-X-Gm-Message-State: APuU4Z/0gMZWITdnt5hBTPlArn9k1iEi0TYt4DNcvddOcACFv2WETNRN
-	zQRCxq1ecVSj/0alS0h6ZDoAKIDikCgccNrt8jQiowp+MlhO4l7A4Cbo
-X-Gm-Gg: AZFdTZcKYij6DD2mFZ7OKMzlnjnu1QmsN4P3Iz3owQrjXFhGMKrIz3Pk75Huzl2w5iC
-	AovunYU+HfwzyDa9HMmuqML32zGqB7RKyNDD/u33yCZUcb4fo7xKasU3R06CFYek7vgfxOqriW3
-	7ya1vk+oLyb3ZvAdXLU9Hxbn6OoFJ1ZURLVnv0iyAvDksuEEt98GKMgy89fGezKw70V2H3kqFE9
-	K74XqC5lHF6Up1Nhf/xW8RXIdY6YnMrHyjMtZt7D3610biMaS5IdeJPBIPYDIlHVsazHf8eCW/Z
-	V4OUsIdoseRTmB8E5VLRyx+GLbcgv+/JkmITnuDpKZ3xYgBOCq+RBB9PsZ7GbbvPzT0jsB97l8z
-	nYnn/AoSqQxwOe8spVb9ggZEG+5ppNyVUzy4ahdbVslDtEfmadfvzcmmnCcgc0A3BT6jqoNVrVi
-	46o7WF0YaFspfnyIFxDoO8nJJovBEd0XH1Gu28nOe30V313SGtqZ1JsMYB1nTk2X0cAHtC70swk
-	0/ilqSNxJYviONCY1zI3vmLKuBi0ELqxReE8T+KmgDs1+zW+j6n0ib3cZf0qLKIYdbstxOoYMsa
-	+CuyM+BCkXmTyGtUFtq9PAK1kAl3QuLzuA==
-X-Received: by 2002:a05:6300:614a:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-4014cb3ef9cmr38897832637.24.1796095882785;
-        Mon, 30 Nov 2026 19:31:22 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c29sm18800117a12.1.2026.11.30.19.31.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 19:31:22 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: james.clark@linaro.org
-Cc: leeonion.muyu@gmail.com,
-	leo.yan@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	robh@kernel.org,
+	id 1xYEbC-00000006SZQ-0fKO;
+	Tue, 01 Dec 2026 03:32:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 39906611CF;
+	Tue,  1 Dec 2026 03:32:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FD91F000C1;
+	Tue,  1 Dec 2026 03:32:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796095928;
+	bh=kgXT4OXPVzZn5ffnSulxmcp1ZihxSCBoC3eA0glvgc0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CVacBgb8wwQrlept3AGQv31myM7IAviaA9CrvSmvoWCJIeN8csBH2NAWHhBYcnvuq
+	 XnARaDI5bxjZHkub+mpsCDV8KLDiV3orc8tUnRCKRhbMELO4FFWO8dEoz6JVp8ypFI
+	 WBkrZ39b66uPlZIdL6pyR7RrcjYDptYWkhl1GnXXZkaMtakiVJo+dUWgxbFORCITHI
+	 roFhkyGCgMw3z4m8CjApRQswFVngKo4EeEBul2wGyeSJE1EwoGqT1eoiT2gMO2+oxb
+	 gczCNI7ioqm2QSZwQCRbIHAJI2BmVZ2VkYs/L7eMqvMqQT2zfTS1HQmOXRWhIb73xz
+	 qBPgJpURkMt2g==
+Date: Mon, 30 Nov 2026 21:32:06 -0600
+From: Rob Herring <robh@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: krzysztof.kozlowski@oss.qualcomm.com, hauke@hauke-m.de, andrew@lunn.ch,
+	olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
+	conor+dt@kernel.org, matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com,
+	UNGLinuxDriver@microchip.com,
+	jensemil.schulzostergaard@microchip.com, ansuelsmth@gmail.com,
+	arinc.unal@arinc9.com, Landen.Chao@mediatek.com, dqfext@gmail.com,
+	sean.wang@mediatek.com, daniel@makrotopia.org, marex@denx.de,
+	john@phrozen.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] perf: arm_spe: Validate the data source filter per-bit
-Date: Tue,  1 Dec 2026 11:31:16 +0800
-Message-Id: <20261201033116.2453769-1-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <"3dffa952-9430-4947-b2b9-9a826f1cc938@linaro.org">
-References: <"3dffa952-9430-4947-b2b9-9a826f1cc938@linaro.org">
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next 2/2] dt-bindings: net: dsa: Flag unexpected
+ ethernet ports
+Message-ID: <20261201033206.GA4066057-robh@kernel.org>
+References: <20261122160907.200727-4-krzysztof.kozlowski@oss.qualcomm.com>
+ <179545031306.3135.11482802242328622537@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_193123_857213_8D4B6C7D 
-X-CRM114-Status: UNSURE (   6.06  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <179545031306.3135.11482802242328622537@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,20 +80,118 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: leeonion.muyu@gmail.com
+On Mon, Nov 23, 2026 at 04:11:53PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] The fix is incomplete because it skips a sibling DSA binding
+>   that has the exact defect described in the commit message.
+> 
+> --
+> 
+> dt-bindings: net: dsa: Flag unexpected ethernet ports
+> 
+> Several DSA bindings reference dsa.yaml ports, use "additionalProperties:
+> true", and limit their port node pattern to a subset of unit addresses.
+> Because of that, port nodes with any other unit address pass validation
+> without a warning. The patch drops the unit address from the pattern and
+> limits the port reg value with a maximum instead.
+> 
+> [ ... ]
+> 
+> > diff --git a/Documentation/devicetree/bindings/net/dsa/qca8k.yaml b/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
+> > index 167398ab253aa..3840b336bdb93 100644
+> > --- a/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
+> > +++ b/Documentation/devicetree/bindings/net/dsa/qca8k.yaml
+> > @@ -75,13 +75,15 @@ patternProperties:
+> >      type: object
+> >      additionalProperties: true
+> >      patternProperties:
+> > -      "^(ethernet-)?port@[0-6]$":
+> > +      "^(ethernet-)?port@":
+> >          type: object
+> >          description: Ethernet switch ports
+> >  
+> >          $ref: dsa-port.yaml#
+> >  
+> >          properties:
+> > +          reg:
+> > +            maximum: 6
+> 
+> [Severity: High]
+> Was renesas,rzn1-a5psw.yaml left out of this conversion on purpose? It
+> looks like it has the same problem the commit message describes. It
+> references dsa.yaml ports, its ethernet-ports node uses
+> additionalProperties: true, and its port pattern still limits the unit
+> address:
+> 
+> Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml:
+> 
+> allOf:
+>   - $ref: dsa.yaml#/$defs/ethernet-ports
+> ...
+>   ethernet-ports:
+>     type: object
+>     additionalProperties: true
+>     patternProperties:
+>       "^(ethernet-)?port@[0-4]$":
+> 
+> Under a renesas,rzn1-a5psw switch, a node such as port@5 or port@7 does
+> not match this pattern. It does match the generic
+> "^(ethernet-)?port@[0-9a-f]+$" pattern in dsa.yaml, so only the generic
+> dsa-port.yaml checks apply and it passes validation. This hardware only
+> has ports 0-4 (4 ports plus 1 CPU port).
 
-Hi James,
+Yes.
 
-I agree with your analysis and suggestion. I'll withdraw this patch as well.
+> 
+> Would the same change used here for qca8k.yaml work for that file too,
+> i.e. "^(ethernet-)?port@" plus reg: maximum: 4?
+> 
+> nxp,netc-switch.yaml has a weaker form of the same gap:
+> 
+>   ethernet-ports:
+>     type: object
+>     patternProperties:
+>       "^ethernet-port@[0-9a-f]$":
+>         type: object
+>         $ref: dsa-port.yaml#
+> 
+> A node named port@1 (no ethernet- prefix) or ethernet-port@10 does not
+> match this pattern. Instead it matches the
+> '^(ethernet-)?port@[0-9a-f]+$' pattern in ethernet-switch.yaml, which is
+> reached through $ref: dsa.yaml# and only applies type: object.
+> 
+> Such a node skips the NETC port schema, including dsa-port.yaml and its
+> unevaluatedProperties: false, and passes without a warning.
+> 
+> Should this patch cover nxp,netc-switch.yaml as well?
 
-Thanks,
-Ping
+Yes.
+
+There's a whole other class of schemas here that don't put any 
+restriction on the port numbers. Maybe they should, but doing so 
+requires knowing how many ports there are. But that would be a separate 
+improvement rather than fixing what looks like a constraint on number of 
+ports but in reality isn't doing anything. And that could get messy when 
+you have several variants with different numbers of ports covered by 1 
+schema.
+
+Rob
 
