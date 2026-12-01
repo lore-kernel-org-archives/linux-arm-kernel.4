@@ -2,113 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175D1606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52306606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HyuDpsjX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GboV5+hk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ddTERWbY;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=fkwQUVMd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=neVYGIti0lh5HoGANpaZrV2q1Sm+AunPRgtYP15bj7s=; b=HyuDpsjXJxC5EtylIQuY7FFu0R
-	ZKYiLn70CHZHQhF1gkGPvni304Kfh2kiZs3bE/wghLA3/W9ArEmMxuHvEz13OX2OI980RnxOZdTJd
-	VAvkhe2wo8QyJ/YYb9xkSjvpS99Kwde7YmJr0p+EgyMOj4swWk6B91GMvEn0YHeHQ4E2nA0QAzN41
-	bI9SxDGMDL9+DbeWSr+THAGDh9S+Jgxm0fWnwSnL1NeVHw6L76d+8mHA9i+zOb1czPVEVdnGMzO7L
-	KLLSaboy6nweIkKL0gjiqJlRE6rLSAE9v75Qpyx4r60pmfhmIa3+heoDjfSzEzkmmYeKQqE72sD1N
-	bZPLzcLw==;
+	bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=; b=ddTERWbYOeAbHdmVw2EyPxUMog
+	aj+IEjD7pVUAUHtXdm9R2caivUAT/X9KhJt1AuofHMAPJjCTmFCT5o07JDUrSTG1ZF/74zqbTBeIA
+	cPkXyjA5NwtxWy//9rZiNKOv8qGz1RW7w1ePxvvDLa03J66h5wkiB2juobjpAG1x5aQVtlWhcejds
+	Y7p/pUtlN3ejnmoqqYSD2gin4F52VQBQTXyUoAg0lbxvpXoOm2Gix5n5UMvEvAv7g8g2jttnDv9mG
+	C3QtLTMzYJnZOrCSdqaPyr+EmZ1YD2oPK3PcXPSMq/j+qEuVGpYocPJQet9vL8SjtwPa+HyRfrI6y
+	uzw238rQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTLI-00000009BOb-0ZKS;
-	Tue, 01 Dec 2026 19:16:46 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYTNL-00000009Bd6-2AEe;
+	Tue, 01 Dec 2026 19:18:51 +0000
+Received: from mail-qk1-x764.google.com ([2607:f8b0:4864:20::764])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTKy-00000009BKx-3WCv
+	id 1xYTNI-00000009Bck-42ZI
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 19:16:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3022B600E2;
-	Tue,  1 Dec 2026 19:16:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152583;
-	b=iKR/mPssSpjOUtwPjY1bhVZhsEicGtoNXogbysxckVcxGaY/aIhYFOBHUPdkjBah4h3C
-	 mOt+E0cp/cCM8wCxEUcPYwM9eSj+Uch/kOcqGmr19276AnYJVOp7sLTapYXWdQzik5xLX
-	 4FdjMgaYEJ9GoraN+qpKRxBmyrKC6T3JQgVPPZs/UAKQ0rLCaw2x06vVk6IjI2Awals9R
-	 V4O3oqhARSWe0GJ0YsnLjAlcWXQkqu2v0SOgN8fCJ6iRkg2LpSwsJl8iUk92QUhzcUhc0
-	 h/f4rMdCpoEof4oTTlY6ZFqXCMmpm3rSBRX4DiMtdMygtC8dj/yjznK+qeL2J5tg7Zg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152583;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=neVYGIti0lh5HoGANpaZrV2q1Sm+AunPRgtYP15bj7s=;
-	b=oNi4kKk4Z0DzLQW7ZQMTYsJ6UlibLs6bHuDKxd5n2FRWiMJVvs2aSZHU2S9RyaPiBhxR
-	 97nzju/oWmhImzF9IAIIhbK9/vEElXBz6nNGbuLuOUkvSlPkeeprRdAdMfihof+8VtjLS
-	 NX6ImAQ8vjucLlWPh1ODuY23zdeh1EtpCm+MpFqPMBKlbrnc3FAqnSnAfbJtXxWbphRsH
-	 lYMd2dQkrdWNjsrW6w0yAQvzfpSmPCOltePFseKL7+pi1olcuCUaDlA7kO1EJNaNW8m1T
-	 EWOiaZFDzRe0bghqzhZ9cmnXl3GhrtDhhNKo3Eov14VenpKO4TerptvBJGbxKUeS4JA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 545A21F00893;
-	Tue,  1 Dec 2026 19:16:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152583;
-	bh=neVYGIti0lh5HoGANpaZrV2q1Sm+AunPRgtYP15bj7s=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GboV5+hkAaQ/aFxRVUWo1hfE1pKCZ6Le1Jt5/ubM5bdQoi99WGx4O9Fa0T+XiIp/g
-	 U9FRZmjvZ3d/5T7kVebqxEHfmWQdtR2vJxg7v65Z8VaDccecqxzFghYsqEh0ni4Klq
-	 8WCbgCcDrgCIQXAT/xBsonM6IJYOq5GnsMZXveDbBfxT1R/ONK8BGXTv05FIx2KJIj
-	 rkS25g0oPhsJYNy9YP5nWEb0ar8gTceAv2Iz2PEqGih58KNgW0VQrMT/eN1kEoiS39
-	 8ikNF3WtY6qoCeZqJw8BgAVN1hcSqhCDqa4pKcmLMf1raSYZrWpA5mpuVMYzB9OAAN
-	 y8WS34U7YAUaQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B2CFB4EF5B;
-	Tue,  1 Dec 2026 19:16:22 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:14:13 +0400
-Subject: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
- on resume
+	Tue, 01 Dec 2026 19:18:50 +0000
+Received: by mail-qk1-x764.google.com with SMTP id af79cd13be357-93f2f2edb19so999973785a.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 11:18:48 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796152727; x=1796757527;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
+        b=zbL9K1llMUbve2DVpcY7lxs56c7B8+epxGevUJJrO77dwsuylH4hDv09RsroRaq4OA
+         XrodRT5CkNb0qupMg0jjOzJ/48QW7axGYT++s9mRcUgtT/J9S9v9bVajMDp6ejH7AULi
+         Uk6KyX6ARKPgcPMuJpOa7hnguvMnJ4HsjRPqCzmx8mi4twgLyB0CRNWs1dLLD/qXP469
+         NYkSzmUIuyzczzEwFEwXNrbic/uqPpHj2gq7OWoD4FSE2y1nf/sNo1cqmeKV4X4C9yZT
+         NsHqcyIzQXEUPmnKtynkHjHQS2uWNj5vU095vaAf4zqiToU7qMpz7eU0xBygSuZh3iWg
+         GwDw==
+X-Gm-Message-State: APuU4Z953rNQo1UR5TEfMtzpC00ffCCvNk6PgB3A22t6BqlLHd+Q2NQN
+	dSOJ29V6cDmG2IeFPNokWJnut+ytjucF4e9DAdUSsd2XGVRo9JShWFLHcIUCxb4QwQlOwBhEjkn
+	hhLvfKwlq7T5hp5MMk+hb80ve++rislT48aVtYqTyksFTvm9HYO+Rn3e4xk0/Dg4OuU/a1vc6M1
+	TYv8yqgVF0dJ2OTBJPg/G+fPE2DFGY9VAtTlRXmvxD/zUtBI+udtulsVYeASdLbpf/tgF+baaN2
+	tlJnkTdS6/zs+Wz4CEv/gbvIRsXxzJbbjE=
+X-Gm-Gg: AZFdTZe0bSZC8onZ7l7Twy6FH9clbD0RzAB0d4iar1SU6fvvK1CVYXkX9PTo/5Wwyv3
+	tI99tvBDRXgbdjnWYQlJo538IEHy2lEoeUhCJKkdIt8ghr6MmtLSI4YXiAOVarcHc3Qm8PHS3Mx
+	voKiitEBSi228EkysAl/zbyIoDVxSlWShwtJoMZZlL0OYsmgV0LVxVBFF8ROA1M+1CVrDluCk+t
+	xZCcnfnQ+T/Xi1lu3sJhwYVAV7qMDM8A+h1KcQS1WTPGyDYULoIdI7yZDmJsh9NQfhYLBIccVSS
+	FViYtPy2bgTDd2NRuN2WxNFd4ALPNNv2qbypNQ6nnC1GNroSRcasqsRWHIrWhbIHqbFhMpOCKms
+	XriN7D3ZYDW5yaLtraEkJ8qvLLMufjWjS5tItjdsSd9lz255zt4mZbhiIh0AZVU9Do0PMU1LD0j
+	46lyabQpJb6BqriAorqtqmxX2EUalS3y/XLzNoxVIn6+o=
+X-Received: by 2002:a05:620a:8005:b0:949:3066:5569 with SMTP id af79cd13be357-949bab2f113mr7270488585a.46.1796152727531;
+        Tue, 01 Dec 2026 11:18:47 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb22480asm320677885a.5.2026.12.01.11.18.47
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 01 Dec 2026 11:18:47 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a37bdbae0so432993985a.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 11:18:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796152727; x=1796757527; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
+        b=fkwQUVMdbCVM+jXhr86EXs2/hGlJBtSlkembpZD90MQu4kR0t9IFRdo+QZqmeLfYNs
+         lmB4eu2HA6HjTj3f7FmMlISVVCWjACUycuIxLpYm9wfeTao8d7HvVOzE6X6ZntjjUjO1
+         5026h6WY8j/ucMvKpgLq07d46cxNmu9PLSMW0=
+X-Received: by 2002:a05:620a:29c8:b0:949:7270:b95 with SMTP id af79cd13be357-949baa0b256mr6766387685a.32.1796152726685;
+        Tue, 01 Dec 2026 11:18:46 -0800 (PST)
+X-Received: by 2002:a05:620a:29c8:b0:949:7270:b95 with SMTP id af79cd13be357-949baa0b256mr6766383085a.32.1796152726047;
+        Tue, 01 Dec 2026 11:18:46 -0800 (PST)
+Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm2889857085a.36.2026.12.01.11.18.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:18:45 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	Farhad Hussain <farhad.hussain@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH] ARM: use a register-indirect load for TEXT_OFFSET in head.S
+Date: Tue,  1 Dec 2026 11:18:41 -0800
+Message-Id: <20261201191842.4115983-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UCSihivUrqI5qvfRZR8lULw7
- k3rcoZhMoQSk6CrMhKdLLzGAuZRYZh9nEhxKAyrbWOsNkrspoLRT1Vr713t2t61ASXfEo38+a9
- eiLTjfUs5+oWG/TfBdX0BchpjWnEAAAA=
-X-Change-ID: 20261201-s2p-d103-40aa9498b98d
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Philipp Stanner <phasta@kernel.org>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152581; l=2145;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=rFvvbm+G/C1TFRCWgLXbVSwvaHvzktYa44u7OeGvpRE=;
- b=bWXn+vizcWOQjMhOIiiMTzKwMozEJL32rbICRLDFZa5w8K5l9+A5dvU3GL8C4h9+8wZkpH6yC
- fGfR0TN0dvlDTLYlxw90E9Zl4Q9jFZhHb4qxfojbL9CauHWEeNgKkmD
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_111849_034192_78DACAB1 
+X-CRM114-Status: GOOD (  14.37  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,7 +113,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -128,64 +122,63 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+From: Farhad Hussain <farhad.hussain@broadcom.com>
 
-intel_eth_pci_resume() calls pcim_enable_device() although the device
-is enabled in probe and intel_eth_pci_suspend() does not disable it.
-Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
-status bit") each call raises the enable count. Since commit
-f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
-a pcim_disable_device() devres action. Both pile up with every
-suspend and resume until the device is unbound. The call does not
-touch the hardware, because the enable count is already above zero
-there.
+add/sub with #TEXT_OFFSET requires TEXT_OFFSET to fit ARM's 8-bit
+rotated immediate encoding. Platforms that need to run the kernel
+from a start address above the default (e.g. to avoid colliding with
+a firmware-reserved low-memory region) can end up with a TEXT_OFFSET
+that no longer fits, breaking the build. Load it into a register with
+ldr =TEXT_OFFSET instead, which works unconditionally and has no
+effect on normal configurations where the immediate already fit.
 
-The device stays enabled across suspend, so drop the call.
-
-Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
-Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Signed-off-by: Farhad Hussain <farhad.hussain@broadcom.com>
+[florian: commit message, forward porting]
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
-I found this while checking the other drivers that call
-pcim_enable_device() again on resume, after the discussion of the t7xx
-fix:
-https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
+ arch/arm/boot/compressed/head.S | 3 ++-
+ arch/arm/kernel/head.S          | 6 ++++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-With the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix. Not triggered at runtime. Compile-tested only,
-not tested on hardware.
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-index fcd8008545c2..d624f61a35d9 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
-@@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
- static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
--	int ret;
+diff --git a/arch/arm/boot/compressed/head.S b/arch/arm/boot/compressed/head.S
+index 9f406e9c0ea6..8b54af9b5140 100644
+--- a/arch/arm/boot/compressed/head.S
++++ b/arch/arm/boot/compressed/head.S
+@@ -309,7 +309,8 @@ not_angel:
+ 1:
+ #endif /* CONFIG_USE_OF */
+ 		/* Determine final kernel image address. */
+-		add	r4, r0, #TEXT_OFFSET
++		ldr	r3, =TEXT_OFFSET
++		add	r4, r0, r3
+ #else
+ 		ldr	r4, =zreladdr
+ #endif
+diff --git a/arch/arm/kernel/head.S b/arch/arm/kernel/head.S
+index a22403a629ef..71c15c1f9b52 100644
+--- a/arch/arm/kernel/head.S
++++ b/arch/arm/kernel/head.S
+@@ -65,7 +65,8 @@ kernel_sec_end:
+ 	.popsection
  
- 	pci_restore_state(pdev);
- 	pci_set_power_state(pdev, PCI_D0);
--
--	ret = pcim_enable_device(pdev);
--	if (ret)
--		return ret;
--
- 	pci_set_master(pdev);
+ 	.macro	pgtbl, rd, phys
+-	add	\rd, \phys, #TEXT_OFFSET
++	ldr	r3, =TEXT_OFFSET
++	add	\rd, \phys, r3
+ 	sub	\rd, \rd, #PG_DIR_SIZE
+ 	.endm
  
- 	return 0;
-
----
-base-commit: c712df600d056cc35ef7621e43c8e12513bae886
-change-id: 20261201-s2p-d103-40aa9498b98d
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
+@@ -120,7 +121,8 @@ ENTRY(stext)
+ 
+ #ifndef CONFIG_XIP_KERNEL
+ 	adr_l	r8, _text			@ __pa(_text)
+-	sub	r8, r8, #TEXT_OFFSET		@ PHYS_OFFSET
++	ldr	r3, =TEXT_OFFSET
++	sub	r8, r8, r3			@ PHYS_OFFSET
+ #else
+ 	ldr	r8, =PLAT_PHYS_OFFSET		@ always constant in this case
+ #endif
+-- 
+2.34.1
 
 
