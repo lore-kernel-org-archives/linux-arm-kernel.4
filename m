@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EE8606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDB2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ivF9EUBi;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9BYVEkd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4BFhkq1X;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yewKP1+o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,90 +14,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=viEgZcXaRsC7SDKlfzxPQjCqHj30r4od4ysMtLEa6yA=; b=ivF9EUBicldVYNe1eRHmgK/DKV
-	X9KTqKDds9IEzgQKGzgtMgHEWsPsgWnuUEaLJfGTZs4UwuUorq/UtYffUFVHTjtpd3haqEydOLLin
-	efFnH7Mjf2ECR/JS1dVNSUmnQYYrMh7igjBa9+FoEjgZaWJJIcQHGMO7+v+3sRpX/93LWwzRX4MEo
-	bq99KqJ3dWfsWIhQi8Nxnn87R7QIDAm9A6wio2xif7v24RRcLIj1LV6SFYmqiEMcV/QxVc1b7duzn
-	Vj0BOcT9Vylr4UYhLecjocymgC6uM2yiWEx6kpx+R4R0lMAAvTTrBxRrIBIEwCf6JvXtTil6VC87w
-	IpLRLZlw==;
+	bh=BY8G9j0e7aD+Mg1FQG7+SqCAdOcXZYWPgrtPsADdaHE=; b=4BFhkq1XGf67EU6dDy5rvnkqSE
+	zs2MfKDmyOkXvYvdLgAeKFM3fimzqTuCkapzCAgqDF+uOFnI/rhsTGM2D5OtYkHsz44bAAIOK3TBh
+	6XGZqH1BI5i+0Z1k9Isbdfg2jicPhHH94Jw/3LAturCfiWnKJ+2aG7VQa6wXMWxQ5tJpNxOdZLDR7
+	fkri9qxGL8H6WVXT1VS04g5yY6GJRet0SJlr4ESM99enhn9GIyhcmEGiF7XdRYL+WWPq9WtcbxgHa
+	fJ9Ay/BRcizI3dZwz8o5Zd1aKhoCQGBeoZmglMKFt7ioO+AW5uAxj3LorBpyhH30jniwwy4kIxveo
+	Q4MgU79Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYG7b-00000006h2r-0N78;
-	Tue, 01 Dec 2026 05:09:43 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xYGE5-00000006hOZ-1jo7;
+	Tue, 01 Dec 2026 05:16:25 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYG7W-00000006gz3-42GS
+	id 1xYGE0-00000006hNV-2EXC
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 05:09:41 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso80018705e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 21:09:38 -0800 (PST)
+	Tue, 01 Dec 2026 05:16:23 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6901006f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 21:16:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796101777; x=1796706577; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796102178; x=1796706978; darn=lists.infradead.org;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=viEgZcXaRsC7SDKlfzxPQjCqHj30r4od4ysMtLEa6yA=;
-        b=f9BYVEkdE0y+BDUInH7q/Grqxulvqxlg+OqijoUeHDkpKu/e3vA5OcrdkTZE5cAX2D
-         UQ0JIb4icLBX8S81IPVBr+IgUO3J0Vdw08xJRmAoLb6yRv6VkmsbIi4irkwh4dsLOWcp
-         vyXRVvcmeJUsyCDX1fVkzwF+Pokdid7xjBFyFu979NEVarCdRRIDsZ8/T9nJa06GBdty
-         ITfSYZui8k0mluRwxHqQXWX6dwXU/AKBz2cfTr1AdDFYy266DgthtbShPR1s+PLaFIG8
-         VN7a0w+feOluDwhA+d/fCCfY7gDY7TwwznTZDWXUZIEdgtajT7/sWSYdYbymXmL9g8se
-         PdTg==
+        bh=BY8G9j0e7aD+Mg1FQG7+SqCAdOcXZYWPgrtPsADdaHE=;
+        b=yewKP1+og6OXzVMFbjDLN/+cdbfyV1wUR9Cyg8HHHz2JxTXcCJwjY9zrPZEFP1ADKI
+         YQticYyuUxPsRPYSgb0UHnNjcmH7ScDnO8yxtKQGotdRdrW/d/WZJnCUqXLyoQEZMpJ5
+         XAGVp2eamZLTXcIkGd23PSxNGlpXflSYd7Y4zrrJfxs0i2f/ROelYhQoKzCnH2Z4raMy
+         Xkwb9NxwAJ5ub3mUxSkXwFDjAs84gNkBUt9TDXjAAOhtmhesgM62l2Usfrk2kpDLN8mn
+         hwXIHmjNAvfNIXO63ewHdNlPLD/LaOyXCNskwkQTjO4cvAiqRV7CqlKKBlWik7IMaX1G
+         fnng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796101777; x=1796706577;
+        d=1e100.net; s=20260707; t=1796102178; x=1796706978;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=viEgZcXaRsC7SDKlfzxPQjCqHj30r4od4ysMtLEa6yA=;
-        b=1PA9Nn0Y5AfdnUe+XggaJY6Gg1eSPhRVVUc2xq9j4AnvDTpw4BIy4WnpNgwgYyFE+N
-         XjyqUrN/gDPAFejFpxv/4m8mBstRoGIUbBDQqALQino2xZemAHeULLjhIqHIv7zvyMIx
-         PsXLqXvMnCEjD2mkDofYfBlGYFyAgS5AMOTzAHD4ayhWGKeIWYts58hPoFwWVe0uoMld
-         z9wut3gOJFvrype66ZaL6cY7iCaBduKYjWr3W3qiiZ0a2L3LGHG+KMMpELTsqVDRQ6Re
-         ky9DcixGP8/saP/+BG5xZ8N/b6cAhzuOkH41/6z7i2ri3CC/Mp0p3BnSOc2p+x32ZoPD
-         dFiA==
-X-Forwarded-Encrypted: i=1; AL+hErGHus5LRkqEfj6SQaBG6kgQK7wMa31FOoaxMhyC5YWhpLhCD/xLc3eRDNUNtwToC2cqZUgR78OOSPK/TJn/I1Nn@lists.infradead.org
-X-Gm-Message-State: APuU4Z8meMHr2pv5knFot6mn2DL5FlxIvbHIAAAl8tF/2jyI9uUo5Jl8
-	iv/X5cjm4JTzxB/H09dB1pKGxzNAXCyxy7MgOAu8yFCxnkhR0N6/nG9q
-X-Gm-Gg: AZFdTZf+zONEv4LGSRj6YLHAV8BoUkYNQied2l3LZl8V9x1HYxDNK6rXAcpMJlnOOSi
-	UJsO0td1F6tB17+6bQaT3pril28ARts6twgRIw+BAgTmhNlxWkyKSRUe5gqeF8DCOtbhWA8VZnk
-	MuWDCTIoc4jzZI7h2SBEfSp8GZTv6z5PL1RhP38+EkaiX6kTHjwJEfpBD/iedp0PP0Ym7sVU+sE
-	6J0eg/hUhixjGPLQSzUWEieKfkcIjiNgOc6wSIbPBiEHfJQInvy8fnUeRJklWXj8zlEUINm5DwG
-	Rek9+WcZkJWnsfJ/4tJpLrCJjB5JWkaDLJUrekfw85iQKFBcjADe5p1k6qGd1zSjkwgc8+iJLQw
-	db1OP+S8Y0/ZcKxYxzUEFoU62gFQzOQeN2rsW1Z6zp4JD3fFE+7CoDTEYGpKOGC1FiR6yOzkmGc
-	ljN0yMXmPBS7s1tPEVPkwHHcZNrP+hcmEXfkFOUsYTz91hrGz+vwe9JKUfCdyUK0kynK1aYm9gc
-	lsGDtQCx6JMK9TYesZ+CPwEDzloCMmcQ7ZL59xlEzviYQmAgi/dxl6CMoT5CnyzEolweGMG/URz
-	J6M/6rfRSB4sNpRwy0cQa48GLBdLQ+7mJ99omAsoXVxwiqX6lRFKVuFTBzjVEY2tUVZQnCUMwgI
-	r3d5XraNC/o/GWPMRUbkTP25Gm3MmvRCq0MLA9LN2pIu2i8sOXzx6Ek2UXEasduDnOKlUHcsJ4S
-	Jo7TFXDdOzYNpw48v6LLXX2qUH6wJkuckNO3khdPkyovj1dhk3/vL9ukNB6PB4TFgTiEB0yXtVe
-	M+1znoLmXULHw+bjjrZoAj6gYML1VMDz+vmEPb0MeuzbmUUDjZT/ch6ZEdRz2Hq
-X-Received: by 2002:a05:600c:6749:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bb8881b52dmr654243365e9.23.1796101776843;
-        Mon, 30 Nov 2026 21:09:36 -0800 (PST)
+        bh=BY8G9j0e7aD+Mg1FQG7+SqCAdOcXZYWPgrtPsADdaHE=;
+        b=bdLKMayQrs1Htd1BHZXP0mziH7riNAh1YQteko6Jknem19/ZBljtw7sECBivwz4FVO
+         zc8bXsq0Mf1QHzFvHjcDF3/RhjE7+8Vpo1CwPFBUatPdHvyjlpW6THF2CuiXG+kVxOsT
+         hK/0zneqgRtv1wfvOFCm65Mwu6ZHiXOkveTp3qebT8j3/v4orDXiWy9iRFyR2LcU52C+
+         rf4WlM70gd4NWeK5/HPDAYt+DUv/nsmkAO2xHCC6nD8VccKVu0LFP0QYiJjI5pfaO9rG
+         RWeo1HT+UvdGgDYHk530eWaDPYgOJk1TsicPa3nE9TitPs+uxoE4GxVs/tkdKZOxyfr3
+         N/pw==
+X-Forwarded-Encrypted: i=1; AL+hErGhhzfYqx0PmsreJEnGDf5Y660fXFU4n4T7ne1vs7CAIHGtmCD6sQxIpoHknVgyfHt3VmGOQQw9CAzmH1DizQiF@lists.infradead.org
+X-Gm-Message-State: APuU4Z9wueuYa/tAOj4oQpcNDEJBV+dqwoUvR9XPDSBPYrPXJsw4B7Sd
+	82CxCt0/Y+9k0NuHSpImqJbL7zH794kTUVN2J132WTjQkOcjr4fMOAlA
+X-Gm-Gg: AZFdTZfyleIbK2KMvRU3aR7ZURzhuvXVF1bjdHxCv8f00ssQpJSQ9J7vEjMQygSHepi
+	Vav0WMJ4C6HezCA0fX8cC/IksBSYuy0DY4rSp0zQtpAq0cez3sxWvFOrVAq+P2e+d9++Vb3LFf3
+	B0qDV1UWv4yuSKB16Kk1+1CKdxIzgJ61w5dcdfBQUkF5SG6pIjrtW3Dh3R0PVNk7ItKYo4QcSRn
+	RQEeVoHnLy62ZzvmeAGQCMnYVxVqhRayYAEJjFKVsB8ow2gomPfBh6grh90pTFsQ2efcuvzXSY4
+	XXbhYjXrb8aQNXSRhv57WFCERbBYVbBAf0Oz+jatF6FfEhQZzQtefcpFcAdgJv2P9WVNeB1E5ka
+	zMoNLvAUBNeHf2hcF3oJ1GAUftYtPhQa5wwJ0svA2bZ139nk/a9CqzNowKI0B2UQBlY/SMm7zhd
+	lU97zl8Mzqi6kQvJ9zjOOSvNPqh3QbKJFO6IsKwJRek6v4r9ugF6cMPwnTtLi8m8ilnLA1+3GQb
+	rqAG+uVDcanBGk/ALHNpMR1DNbJ69no8A1Q3bqyYGy48YWDVbEwrbxhr/jqyEHSsyoez4I6rbCn
+	Dovaqn+GymdxIJOHx9p+EBmkWmqlqd0J6gJZ44PGP6aI+w/87PYrvC+lUl/V4P7g2wS/Rb6yilH
+	StLXsAZ2LzhkpEzc3+QhmqTZ7JtNreUWmg+uQppir3xM6rMqPZIrAGPC7TqXMQI9ogp8ipr70b0
+	W/dmsO8aRfBtX8psoTtFQHmFJhErUqC/W5715GLEAwIl3dKKU9dLDDAixCH0g5B7RTsvGdDbcnc
+	oDaxx8z71gNT/VSVL6TvbDbidC3laSl1QYeCiGXdisyEB7xxaHtwWFTa2kpuaI=
+X-Received: by 2002:a05:600c:c086:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbab2c6d69mr251198815e9.8.1796102178454;
+        Mon, 30 Nov 2026 21:16:18 -0800 (PST)
 Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1547481935e9.14.2026.11.30.21.09.35
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1094824835e9.3.2026.11.30.21.16.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:09:36 -0800 (PST)
+        Mon, 30 Nov 2026 21:16:18 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Samuel Holland <samuel@sholland.org>,
- Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <u.kleine-koenig@baylibre.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH] drm/sun4i: Don't include <linux/mod_devicetable.h>
-Date: Tue, 01 Dec 2026 06:09:35 +0100
-Message-ID: <WMLtCK3qTbqqTj2rfLl4QQ@gmail.com>
-In-Reply-To: <ca82e40c0da8aeb4ca8cbd5f9fe0fb8a8724c4c4.1796073822.git.u.kleine-koenig@baylibre.com>
-References: <ca82e40c0da8aeb4ca8cbd5f9fe0fb8a8724c4c4.1796073822.git.u.kleine-koenig@baylibre.com>
+To: Vinod Koul <vkoul@kernel.org>, Ian Rogers <irogers@google.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Ian Rogers <irogers@google.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Paul Kocialkowski <paul.kocialkowski@bootlin.com>,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH 01/10] phy: allwinner: phy-sun6i-mipi-dphy: Set .owner =
+ THIS_MODULE
+Date: Tue, 01 Dec 2026 06:16:16 +0100
+Message-ID: <sPybf0hCTDqm7P1-tlu10w@gmail.com>
+In-Reply-To: <20261130225428.99361-2-irogers@google.com>
+References: <20261130225428.99361-1-irogers@google.com>
+ <20261130225428.99361-2-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_210939_015507_4BF299AF 
-X-CRM114-Status: GOOD (  14.88  )
+X-CRM114-CacheID: sfid-20261130_211621_870801_DC8A4EC7 
+X-CRM114-Status: GOOD (  13.42  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,35 +120,20 @@ X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dne ponedeljek, 30. november 2026 ob 22:24:29 Srednjeevropski standardni =
-=C4=8Das je Uwe Kleine-K=C3=B6nig napisal(a):
-> <linux/mod_devicetable.h> provides many *_device_id structs, the sun4i
-> drm driver only uses struct of_device_id. (See
+Dne ponedeljek, 30. november 2026 ob 23:54:17 Srednjeevropski standardni =
+=C4=8Das je Ian Rogers napisal(a):
+> phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+> the PHY provider module while the PHY is in use, and of_phy_put() calls
+> module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
+> phy_create() cannot populate ops->owner at runtime, and
+> try_module_get(NULL) returns true without incrementing the module
+> reference count.
 >=20
-> 	git grep -oE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxil=
-iary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_i=
-d|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_=
-device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_=
-device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_=
-id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device=
-_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf=
-_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_de=
-vice_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_d=
-evice_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_servi=
-ce_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vch=
-iq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_=
-id|zorro_device_id|cpu_feature)\>" drivers/gpu/drm/sun4i/
+> Set .owner =3D THIS_MODULE in sun6i_dphy_ops, found with Clang's
+> require_explicit_initialization attribute.
 >=20
-> .)
->=20
-> So only include <linux/device-id/of.h> which is enough to provide
-> struct of_device_id and doesn't introduce all the other structs and thus
-> reduces the build dependencies.
->=20
-> With the goal to remove <linux/mod_devicetable.h> this brings us one
-> step further.
->=20
-> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+> Fixes: bb3b6fcb6849 ("sun6i: dsi: Convert to generic phy handling")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
 Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
@@ -153,40 +141,22 @@ Best regards,
 Jernej
 
 > ---
->  drivers/gpu/drm/sun4i/sun4i_frontend.h | 2 +-
->  drivers/gpu/drm/sun4i/sun4i_tcon.h     | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
+>  drivers/phy/allwinner/phy-sun6i-mipi-dphy.c | 1 +
+>  1 file changed, 1 insertion(+)
 >=20
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_frontend.h b/drivers/gpu/drm/sun=
-4i/sun4i_frontend.h
-> index 61c24088772c..760590f67862 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_frontend.h
-> +++ b/drivers/gpu/drm/sun4i/sun4i_frontend.h
-> @@ -8,7 +8,7 @@
->  #define _SUN4I_FRONTEND_H_
+> diff --git a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c b/drivers/phy/al=
+lwinner/phy-sun6i-mipi-dphy.c
+> index e5a9aa3f4aac..663b3d4d295b 100644
+> --- a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
+> +++ b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
+> @@ -535,6 +535,7 @@ static const struct phy_ops sun6i_dphy_ops =3D {
+>  	.power_off	=3D sun6i_dphy_power_off,
+>  	.init		=3D sun6i_dphy_init,
+>  	.exit		=3D sun6i_dphy_exit,
+> +	.owner		=3D THIS_MODULE,
+>  };
 > =20
->  #include <linux/list.h>
-> -#include <linux/mod_devicetable.h>
-> +#include <linux/device-id/of.h>
-> =20
->  #define SUN4I_FRONTEND_EN_REG			0x000
->  #define SUN4I_FRONTEND_EN_EN				BIT(0)
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_tcon.h b/drivers/gpu/drm/sun4i/s=
-un4i_tcon.h
-> index fa23aa23fe4a..ee2c9927a941 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_tcon.h
-> +++ b/drivers/gpu/drm/sun4i/sun4i_tcon.h
-> @@ -14,7 +14,7 @@
-> =20
->  #include <linux/kernel.h>
->  #include <linux/list.h>
-> -#include <linux/mod_devicetable.h>
-> +#include <linux/device-id/of.h>
->  #include <linux/reset.h>
-> =20
->  #define SUN4I_TCON_GCTL_REG			0x0
->=20
-> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+>  static const struct regmap_config sun6i_dphy_regmap_config =3D {
 >=20
 
 
