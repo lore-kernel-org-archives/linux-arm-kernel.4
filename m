@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89076606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6B9606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WWjmd9OP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtNeQ88y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PcrTTIBP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1AcdiCg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Cc:To:From:Subject:
@@ -14,46 +14,46 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UZjrTA2szc22XkRJv3AQZ4GbPeRFWFT2cX6k3NPhDUw=; b=WWjmd9OPwkmooMufTOv+TgCUdC
-	lSzQn9C/NQsPikxoMuVnWDjj1l/EzKF5GGVo8e9totEDiIyP3EE1xpLRe5P8dyHwJ9AKLXmoH5W4g
-	Y+gYiQOO8zh68OEQgNIBLvZyoenRlXrVL83Ie1T88O0fLAzHA1WQcPxzWO0cvCUsJ2xrER5XqV6PB
-	Vn1EGGa1VXFzHk8hWcycgP6u9G2KolCEmsblBbhMuA9QSY2J23Z75WynosxhgnIH8avi/5zuahyLl
-	OPeHRODNaYMGkVN9YngdIDuMsDH3h1MhAnqwa2eL2qgBPCEyBs29ntl+GtzlpAAOaGcRdOqLFubBa
-	OFBsHGsQ==;
+	bh=TEWBLNcda2ayhDx9vRg7cYwkBzpabkVYGurnYgxVhKg=; b=PcrTTIBPvQ6O0y9ibyf8OmX95l
+	SeRlGIS2n9gQZsMCOgy3THG8RlPDfK9p/diVZs0o2gW4jzmBVePvzXG/KFmSZ3UJRaA2DGDv5QW0w
+	/k8uPiCp0Z2PuOXeKbzkF+V+G/6P+xrJZJnWismJHIyKyN6YiYNAvSasr0VuUuy17RH9oBMUjbIcO
+	m+mfmlbM35FX7FVpK+j8f6jCoG/zQnKk84INOvjbDEcu19dgNPCv29Q+M3cJFIU8qFvnE9V4Im7++
+	xDpxB5y8KOaopS8gDm393kfrL7M7Boy7T/QaofxrEWrdCP74Rezyp/JtPW9+xFQun54ibD/+x8nSn
+	4cSQOAUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFu0-00000006euJ-12OP;
-	Tue, 01 Dec 2026 04:55:40 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYFuC-00000006ey7-0rpA;
+	Tue, 01 Dec 2026 04:55:52 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFty-00000006eu9-405n;
-	Tue, 01 Dec 2026 04:55:39 +0000
+	id 1xYFu3-00000006ev1-3onu;
+	Tue, 01 Dec 2026 04:55:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 117EB60A78;
-	Tue,  1 Dec 2026 04:55:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AAE1F000C1;
-	Tue,  1 Dec 2026 04:55:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 47BA74504D;
+	Tue,  1 Dec 2026 04:55:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D798B1F00893;
+	Tue,  1 Dec 2026 04:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796100937;
-	bh=UZjrTA2szc22XkRJv3AQZ4GbPeRFWFT2cX6k3NPhDUw=;
+	s=k20260515; t=1796100943;
+	bh=TEWBLNcda2ayhDx9vRg7cYwkBzpabkVYGurnYgxVhKg=;
 	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=WtNeQ88yqO9lwp6aQBLXG1bLg3IrWy4o9zFSlqMiMfJTiZXGWGRvwO3jQA41Ut1Gg
-	 SGu9EhTf3KrHPyPOs3w9KHA8Ad0Y/xmlFX0bY/5+uRA0iBHP0H36cWrmmgj3CCFYjg
-	 m2gORZFy1EcFclFJE165c6CX9S28zilmolW9NfAH1O0vgUUbO+/byF6JOxN9LR9mm8
-	 mnQgg6z5hPJBYr0S00K53X0eg0MyRk3C9dyXWtiQC/qA692ekCsxVGz5psTtE4eDl5
-	 prDgvXKd7ynflekk9Toueb6nUKgYleOWTjCS8JUPEwPmrnTqREt+4EAT7qqmI2cxBa
-	 OatJ1w87Od1+Q==
-Content-Type: multipart/mixed; boundary="===============8179807642073132361=="
+	b=k1AcdiCgSnUTKA+DzmoygZZFJ3dbGuUyeypmlADD2rKRIdKprIYNtybjRE/iGAjYl
+	 HnnZzCdjZJhnRvpqiahlSX3FIQY3PZNU00UUuD9UIeYwYjAnGchAv/oSS2ZaU2Frlr
+	 zmXzFZLs+FZom+18cGEk2yBktmqrf6JRCX7XKe4Twd93HW/D05bgLGmSWQfsrih9TO
+	 xdso2ma4ecppBMKigGEZd9L0n66VJD/totZ5aQAjytNxB32YdFrHHc/bYnVKww8zcs
+	 j2uTS1gLIF+m29UCtjByCVcJRFR+QFGkNljk4LP8ZulpXmXteeJlCaut2GwDbzx3sK
+	 H0tKeK5fY5eCQ==
+Content-Type: multipart/mixed; boundary="===============8360390418620704777=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <25bede665ab4f21aca96aa43bd8aa85d6f8e8af925dc3e232ed19433f0433418@mail.kernel.org>
-In-Reply-To: <20261201042201.3199928-7-song@kernel.org>
-References: <20261201042201.3199928-7-song@kernel.org>
-Subject: Re: [PATCH v3 06/22] u64_stats: Mark the update helpers used by BPF notrace
+Message-Id: <e329490ffb6be11c7bb9714de7b478abb0671b1d368e921644e2ab2133f9b76d@mail.kernel.org>
+In-Reply-To: <20261201042201.3199928-4-song@kernel.org>
+References: <20261201042201.3199928-4-song@kernel.org>
+Subject: Re: [PATCH v3 03/22] bpf: Mark bpf_spin_lock helpers notrace
 From: bot+bpf-ci@kernel.org
 To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
 Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  1 Dec 2026 04:55:34 +0000 (UTC)
+Date: Tue,  1 Dec 2026 04:55:39 +0000 (UTC)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,62 +66,66 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8179807642073132361==
+--===============8360390418620704777==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-> u64_stats: Mark the update helpers used by BPF notrace
+> bpf: Mark bpf_spin_lock helpers notrace
 
-TL;DR: The seqcount helpers called by the u64_stats helpers
-(32-bit/PREEMPT_RT) aren't marked notrace, so once plain inline stops implying
-notrace, an fentry program may possibly recurse from BPF stats updates.
+TL;DR: Commit message only: the claim that nothing called by
+bpf_spin_lock()/unlock() is traceable looks inaccurate, since out-of-line
+callees like queued_spin_release_traced() and the qspinlock slowpath remain
+traceable; narrow it or cover them.
 
-> diff --git a/include/linux/u64_stats_sync.h b/include/linux/u64_stats_sync.h
-> --- a/include/linux/u64_stats_sync.h
-> +++ b/include/linux/u64_stats_sync.h
+>     bpf: Mark bpf_spin_lock helpers notrace
+>
+>     [ ... ]
+>     __bpf_spin_unlock_irqrestore(), __bpf_spin_unlock()
+>     and queued_spin_unlock() run with the lock held, so an fentry program
+>     attached to an out-of-line copy of one of them can hit the same
+>     deadlock. These copies are untraced today only because inline implies
+>     notrace.
+>     Mark all of these helpers notrace explicitly, so that nothing called by
+>     bpf_spin_lock() and bpf_spin_unlock() is traceable. No functional
+>     change.
+>     [ ... ]
+>     Signed-off-by: Song Liu <song@kernel.org>
 
-[ ... ]
+Is the claim that "nothing called by bpf_spin_lock() and bpf_spin_unlock()
+is traceable" accurate?
 
-> @@ -166,19 +166,19 @@ static inline void u64_stats_inc(u64_stats_t *p)
->  		seqcount_init(&__s->seq);		\
->  	} while (0)
->  
-> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
-> +static inline void notrace __u64_stats_update_begin(struct u64_stats_sync *syncp)
->  {
->  	preempt_disable_nested();
->  	write_seqcount_begin(&syncp->seq);
->  }
->  
-> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
-> +static inline void notrace __u64_stats_update_end(struct u64_stats_sync *syncp)
->  {
->  	write_seqcount_end(&syncp->seq);
->  	preempt_enable_nested();
->  }
+The patch only covers the inline helpers, and btf_id_deny in
+kernel/bpf/verifier.c has no lock entries.  Some out-of-line callees
+remain traceable.
 
-On 32-bit and PREEMPT_RT, these helpers call write_seqcount_begin() and
-write_seqcount_end(), which expand to do_write_seqcount_begin() and
-do_write_seqcount_end() in include/linux/seqlock.h, and then to the
-do_raw_write_seqcount_*() helpers.
+With CONFIG_QUEUED_SPINLOCKS_TRACE_CONTENDED_RELEASE and no x86
+PARAVIRT_SPINLOCKS, the generic queued_spin_unlock() calls the extern
+queued_spin_release_traced():
 
-Those are plain static inline without notrace.  Once the last patch in this
-series removes notrace from plain inline, can an out-of-line copy of them
-be traced?
+  kernel/locking/qspinlock.c:queued_spin_release_traced()
 
-If so, could an fentry program attached there and run from
-bpf_prog_inc_misses_counter() or __update_prog_stats() recurse, which is
-what this patch is meant to prevent?
+It runs with the lock still held, which is the same deadlock the message
+describes, and it is not marked notrace (qspinlock.o is not built without
+-pg).
 
-Should the seqcount helpers be marked notrace as well, or is the
-commit message claim that the helpers they call are covered too broad?
+queued_spin_lock_slowpath() / native_queued_spin_lock_slowpath() in
+qspinlock.c is also a traceable out-of-line function called from the
+bpf_spin_lock() path.
+
+The x86 "static inline queued_spin_lock_slowpath" wrapper and
+native_queued_spin_unlock() in paravirt-spinlock.h are plain inline and
+are not marked.  The end of this series (a833438864c3) removes notrace from
+inline, so an out-of-line copy of that wrapper in helpers.c would then
+become traceable.
+
+Could the sentence be narrowed, or should these callees be covered as well?
 
 
 ---
@@ -129,5 +133,5 @@ AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
 See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
 CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
---===============8179807642073132361==--
+--===============8360390418620704777==--
 
