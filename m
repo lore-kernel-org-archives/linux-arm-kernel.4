@@ -2,63 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4BA606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F2A606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZeBMwvs6;
-	dkim=pass (2048-bit key) header.d=merkens.bayern header.i=@merkens.bayern header.a=rsa-sha256 header.s=dkim header.b=ozrs0B/Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jKkfN637;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D18me52e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:In-Reply-To:Cc:References
-	:Message-Id:Date:Subject:Mime-Version:From:Content-Transfer-Encoding:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=; b=ZeBMwvs6EMuI+5
-	jf8uUPbI8Z+yoNIgDDgY0yZ+Md7f+Y5lXTvWxjSX/aZXGv+FO2IGjjDb7bp/51msBXKyRoDORyQLs
-	umKOrQbP4uFXnWxs2dS9c5fzxaqr/tvuO8HPlGbmBise0D8mroBYDIBqAO8RV/Jhd9mf+C0AzNY8G
-	a31gkn3Tl27o9jon54GnSwPjdz77BGxN/Yxt5C6zUVfchMvZU6dIFYodc3dfgkw0Bui/ihmg9Wa7r
-	WbrnURP1W2Ie3mBYYSs4ZE+XQi+Q8qELl8uOn2X+zybuoK37GL4/IKX3+AZofkAKzCE09M+KbfNqm
-	5H2+j0H/M/X7y0kFn09w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=k500jxZ/IJBI++3s9q/TxRrVUhvlb1c8y50G9KoBv4Y=; b=jKkfN637nBN0kjAr2rTqi883dC
+	vtri3H20lTcefJOIyqEMr1gOOgmzedVNrNZhsoQtiqZ6eDNZCitnsleCoOo8BNK1oIUHzfo0IWusP
+	M+Rd3v89aQ4Gowm3Hpw/6n91fsl363YDH0M3mgyGk3+eusU037HKnplsjnegfMqkBB+37byJXVDn7
+	Dbtcw3bzc6N7cZj7IZIQzApWUBxURDBBU6s4KvtyeTby2cD0fdU+ch5jTN+z3e1KNjWouhwkLy3e9
+	OTFNfgQAPvQ/7XaUSSKwbOof4+DhwtuldStscEspJ3ct9RXyuJfdk4WtJlUcu9YCq+inxcbo0VueY
+	Y6Kczg5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWg-00000007TKE-0EN4;
-	Tue, 01 Dec 2026 10:55:58 +0000
-Received: from mx.kappa-family.de ([2a02:c206:3015:147::1])
+	id 1xYLcV-00000007USP-40F5;
+	Tue, 01 Dec 2026 11:02:00 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLWd-00000007T8p-0ljh;
-	Tue, 01 Dec 2026 10:55:57 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C9CC1894613;
-	Tue, 01 Dec 2026 11:55:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=merkens.bayern;
-	s=dkim; t=1796122544;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=g+dTPLNHdIjlDH74AzR4OlO/JZ5Z0euXuDjtRcZBfME=;
-	b=ozrs0B/Yjh9ZmV2CUop9aay9bCLllODburWoQLPG7HvYv27c/VWG7+XkH571mcl5DhCSjf
-	RpWIpkF8Sr6kB/LpaUhRRzrJZ+g8KLkkEIIeIf2yElyh7xtCW7IKqo5VjtwaxVCKfedASZ
-	cqNp0BDkk1NanSjjUj5Psjz8FcjS1pE/EQNn/f+nG7OwVZWwduLgHcjrOcxf1OGx5iLzex
-	JConk+NEHexvwK9tLSDFQlIQ0d8hqnhDMJYZeyLGwnmHRfu6Zhq8Btq24YhyiVRrvlrWDe
-	T1tD9FBawCt8EIZVVfybtKpkRhdhRQyPf98d1QVtIIqpkHbGY3jiUr5LWf1+Mg==
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Tobias Merkens <tobias@merkens.bayern>
+	id 1xYLcP-00000007URA-0rN4
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 11:01:54 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 52B174E41799;
+	Tue,  1 Dec 2026 11:01:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 25D44603CB;
+	Tue,  1 Dec 2026 11:01:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5E1111EA11F6;
+	Tue, 01 Dec 2026 12:01:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796122909; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=k500jxZ/IJBI++3s9q/TxRrVUhvlb1c8y50G9KoBv4Y=;
+	b=D18me52eOU2qhXjzKCW86dOrdNxCQ0Fq3/BiEKQjGSVvcPfAvA8wNpoZR5NKbbvvk+2y5X
+	ify2PY7h/hTlashCtViQyxN3BKhBYW4IKkB6QTkL3zwgWcF3rZxIDWAKwMPIlg7xBJU+Fq
+	OgBxqSZ4wstQlETRLf1hGRUtiNb2LYKRicefVk4c4U4y1PhAVyBi6asSCQKJ+q07Omc22P
+	CjB2IlSpgukKXXZisD7G6iJ+5A07H3NDkbneuMKUR2oR6quAtooymNR4PObqX05DJxOgBW
+	QD2vckUS/PjVOei5i61ie6iykNzNBNQPSIbdWBXeWG+bTerScBy/pGE2y2ZiVQ==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Will Deacon <will@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] PCI: Fix root port reset lock ordering issue
+Date: Tue,  1 Dec 2026 12:01:30 +0100
+Message-ID: <20261201110130.87336-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 1/1] arm64: dts: rockchip: Wait after SD card power-off on NanoPi R2S
-Date: Tue, 1 Dec 2026 11:55:29 +0100
-Message-Id: <2998B5ED-59E8-4EA5-967A-027526B1ADCD@merkens.bayern>
-References: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
-Cc: linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org
-In-Reply-To: <y4l6ZwP_SdyhgbQK0CfbMQ@sntech.de>
-To: =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
-X-Mailer: iPhone Mail (24B156)
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_025555_658333_1F86DAF3 
-X-CRM114-Status: GOOD (  20.68  )
+X-CRM114-CacheID: sfid-20261201_030153_379196_9F1ED3D4 
+X-CRM114-Status: GOOD (  11.86  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -70,93 +82,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_DEVICE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey Heiko,
+Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
+to protect pci_bus_error_reset() racing against
+pciehp_unconfigure_device().
 
-Thanks for the quick response.
-I have a look at my mailer and also trying to get a shorter commit Message b=
-y my self.=20
-Then i would submit a patch again but for the rk3328.dtsi=20
+The reset function then calls pci_reset_bridge(), then pci_slot_reset(),
+pci_reset_hotplug_slot(), which will call the .reset_slot callback.
+For a pciehp root port, this calls the pciehp_reset_slot() function,
+which will grab the 'reset_lock'.
 
-sorry for the inconvenience, first time getting all thinks together.
+On the other hand, the pciehp IRQ handler pciehp_ist() gets the
+'reset_lock' first, then calls pciehp_handle_presence_or_link_change(),
+which will call pciehp_enable_slot(), __pciehp_enable_slot(),
+board_added(), then finally pciehp_configure_device(), which will call
+pci_lock_rescan_remove().
 
-Tobias
+This is a typical ABBA locking issue. However, the rescan lock is used
+in pci_host_reset_root_port() only to protect against the PCI device
+disappearing. We can keep this protection while fixing this locking
+issue by getting a reference to the PCI device instead.
 
+Fixes: 4c99bace4f4e ("PCI: host-common: Add link down handling for Root Ports")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-> Am 01.12.2026 um 10:49 schrieb Heiko St=C3=BCbner <heiko@sntech.de>:
->=20
-> =EF=BB=BFHi Tobias,
->=20
-> Am Montag, 30. November 2026, 18:46:20 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Tobias Merkens:
->> On a NanoPi R2S with a UHS-I SD card in SDR104 mode, the board hangs
->> after a reboot until the power is removed. After the reboot only the SYS
->> LED lights up, and the board does not answer on the network.
->>=20
->> The cause is not confirmed, but the likely explanation is that the card
->> is still in 1.8V signalling when the SoC is reset. The boot ROM and
->> U-Boot then cannot read the card, because they communicate with it at
->> 3.3V.
->>=20
->> Commit 3c6f98b6e64e ("mmc: core: Add power-off-delay-us support") makes
->> the delay after switching off the card supply configurable, and its
->> default is 1 ms. Set the delay to 10 ms so that the card has time to
->> discharge before the SoC is reset. This keeps the UHS modes of the card
->> enabled.
->>=20
->> On one board with one card, every reboot hangs with the default delay,
->> but every tested reboot succeeds with a delay of 1.5 ms or longer. The
->> 10 ms is about seven times the shortest setting that worked.
->>=20
->> The devicetree change and this changelog were written with an AI
->> assistant (Claude, claude-sonnet-5-5). The submitter reviewed both.
->>=20
->> Signed-off-by: Tobias Merkens <tobias@merkens.bayern>
->=20
-> For that bit of changeset, this commit message is way too long.
-> Please try to write this yourself - way much shorter.
->=20
-> Also your mailer mangles message-ids, breaking threading and one-patch
-> messages don't need a cover-letter.
->=20
->> ---
->> arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi | 4 ++++
->> 1 file changed, 4 insertions(+)
->>=20
->> diff --git a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi b/arch/a=
-rm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
->> index 308e526..cc53a3f 100644
->> --- a/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
->> +++ b/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dtsi
->> @@ -27,3 +27,7 @@
->>        };
->>    };
->> };
->> +
->> +&sdmmc {
->> +    power-off-delay-us =3D <10000>;
->> +};
->>=20
->=20
-> if this is needed to discharge cards to survive reboots, somehow part of
-> me things if that is more a property for the rk3328.dtsi, instead of later=
+Changelog:
 
-> having dozens of of patches for each board, after more people actually
-> discover the issue and possible fix.
->=20
-> Afterall most boards follow the reference design and 10ms on reboot
-> (probably) don't really matter that much.
->=20
->=20
-> Heiko
->=20
->=20
+v2:
+- Grab a reference to the PCI device in pci_host_reset_root_port()
+  instead of grabbing the rescan lock. This makes the ABBA locking issue
+  disappear.
+---
+ drivers/pci/controller/pci-host-common.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/pci/controller/pci-host-common.c b/drivers/pci/controller/pci-host-common.c
+index 35ee51cf9d06..157328f393f4 100644
+--- a/drivers/pci/controller/pci-host-common.c
++++ b/drivers/pci/controller/pci-host-common.c
+@@ -327,11 +327,10 @@ EXPORT_SYMBOL_GPL(pci_host_common_d3cold_possible);
+ 
+ static pci_ers_result_t pci_host_reset_root_port(struct pci_dev *dev)
+ {
++	struct pci_dev *pdev __free(pci_dev_put) = pci_dev_get(dev);
+ 	int ret;
+ 
+-	pci_lock_rescan_remove();
+ 	ret = pci_bus_error_reset(dev);
+-	pci_unlock_rescan_remove();
+ 	if (ret) {
+ 		pci_err(dev, "Failed to reset Root Port: %d\n", ret);
+ 		return PCI_ERS_RESULT_DISCONNECT;
+-- 
+2.47.3
 
 
