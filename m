@@ -2,76 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BF6606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C10B606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E9RBsEIK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuwvGSIg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m88/mY2X;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GE96qB3g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F1bvk5d5aHU5UcjEjuMeVq+cIed2GCl6ulVZtbaYHyA=; b=E9RBsEIKcsxf5iWRoUCf9RWkYg
-	VQ1Qd8dS8+uaSszkRd/UcwvTxNRP+iMmQGpMPigtr8lSokeTwLe4XRl1Ng5YdEC7ABLLN0zLecw7M
-	HBaJTfLQYanz5a0nIY47KzXOWHaIqF4DyRcxrw3GmnSCIaJx82MLSl+nkvBqDxaMUxa845c25dnRI
-	C3n6dHr0s7yD0c+siMNoYuNnge7eoChb6V6AeIfqyTo2ny/BAozhw5cpu6OMzA0ywkbQOXtQPJXCU
-	06G7i9qH5+5JZCOz/aWyf8/BgxNjKUdVnWevqDbb50dzSF/9SYlOUmJJAtDV0GaMuF7zUy4u7FUTH
-	BFYYAFig==;
+	bh=Ukj3uQ4YYgZpkBsrHCV1Y1x61Rr1Ay5Gc6347MucVME=; b=m88/mY2Xud8zv01iTvvb77MQFM
+	gXe5xKHF0ArLhYffgmFEfW1JLx22RdUo1fF97rt8rigiBsdaqNW5UHCJbeAe31/aTAFNcBTHO8AyV
+	az3uL7q+Ce9vhQmp226kRkSsaqemLzBaQyRCKMH2NLfKobKocBqe8Nxa6zWQlvivr3/65o7y3gfdX
+	DkdBMbOVUQO9mHCs75siSIKoT2nPzlYL61QBMnDUe//2sIVgoi27Nkvs3ZVr8xZhrqzGfjV2KoC1U
+	Hlh4xeo/QRcdGYNu2CmrLn2gJDIKJbFf+Obl12oNjIEhDIYx/kD1R7kdlUU78uYhL+XCsRB08wes6
+	DBLf57DA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPe7-00000008WCt-0EiT;
-	Tue, 01 Dec 2026 15:19:55 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYPgJ-00000008WR5-47az;
+	Tue, 01 Dec 2026 15:22:11 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPe5-00000008WCe-3frC
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 15:19:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EFDBD60054;
-	Tue,  1 Dec 2026 15:19:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD611F000C1;
-	Tue,  1 Dec 2026 15:19:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138392;
-	bh=F1bvk5d5aHU5UcjEjuMeVq+cIed2GCl6ulVZtbaYHyA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EuwvGSIgaqwgP67OqRYtreq1PBKiZXWVl44GbNnFlerD8xH6TlXCTXp5Ru+8QknOi
-	 a7qpPy47Vph7Er1tXmX05z2CLAcrpbFQNIANxtrNJSmPkrx3Si50HFDSuwRZdRnb/h
-	 cnkAt6YTuGqVC/+oA7Wn4DWLdOU5IbK2yYYMIX9k32D6v13yWOrtMmeibNndRg2aWr
-	 en7GA2AmO9/IW9fwyYgKpheR1WOsvC+3cd4jfJsk5f8nUWJmTWsq5XioDA2cmZ4uSi
-	 2euam1q3pwVssbkzQ4EcYfEfZgJ3Ld1E947z0EsvGc1TP/hq6W5pim+idvi6/oEn29
-	 J1TezNbb/dbkA==
-Date: Tue, 1 Dec 2026 16:19:49 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
-	Jagan Teki <jagan@amarulasolutions.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Douglas Anderson <dianders@chromium.org>, 
-	Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Javier Martinez Canillas <javierm@redhat.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Hui Pu <Hui.Pu@gehealthcare.com>, 
-	Ian Ray <ian.ray@gehealthcare.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
-Message-ID: <aw7kBGM8u2XJX_qg@houat>
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
+	id 1xYPgH-00000008WPu-2SM1;
+	Tue, 01 Dec 2026 15:22:10 +0000
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2B8FD200033;
+	Tue, 01 Dec 2026 16:22:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796138523;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ukj3uQ4YYgZpkBsrHCV1Y1x61Rr1Ay5Gc6347MucVME=;
+	b=GE96qB3gmRDkHdIBaYe3W+Ovq/9jYebGR0SEEt79XM1IZlTK2TN+BibRw0bsSFW6mv1mok
+	W7pcfNHAIsrOBE+QEwMKXzV2dwyLS+r5LAKjpHF/UwFNK+z9gQBsP9vhttzmfpM0IgiBki
+	O8PYBB/ISsy/qVQLMmPYFg25nIQzWEOeMO41c6tzOC7pv/hq2ihMtKWSbXoZyePLLgCGFZ
+	7Nw+64eyvOs2su8Wz+7RTkYsc7kv+H/coXl9YsTiFn1pRjhLK7fpQCJIWimasBVoIz37Y9
+	ru9WuWSKWRAvC/cEZahApAqFFdxnZvQ0qK8U/38Zx1bxzIX3zB2yWL4k7ZMDnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796138523;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ukj3uQ4YYgZpkBsrHCV1Y1x61Rr1Ay5Gc6347MucVME=;
+	b=Nm3bY9jsIuzJrbuCF/1PEoFL/JHrHbfhXtulWTilo7hyZnF4p16H4QkoykFhPM7Tx8mqMx
+	wr6AsSqdj4L5PyU8uTtmq76cqJCQ+2W5aiTENyTM5aKbpKayRrnXC38CsnsndrfbEgqCZn
+	ENmxBDpovOBC32D48PHXuHDDecpHBHkTmuPMtAE7ng7gPcBCeVNRqH1g81O+tLkZJTuNEf
+	iPkRaI1hwlU69svHlxbm0XZ60/QwgqeNvu/oFjL5tfpPaVfBBf2KlQGSK4dUDGmz6IVCbk
+	KwIGRyI3+wd8lxGW9mtp+cu0CKXm7h4pqes60HzRRhZRud2pi/wMI/8tMlYXGA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796138523; a=rsa-sha256;
+	cv=none;
+	b=JQDD9PhEFs18fSPk4YxqjVi1oXB2XDjkwM1Lquu+lS6BWG75e3QBGRo7PLHPndqHzS7cvt
+	Nqz0PQhi22aiZGdwe5aacWcY4VI9K/XhKJ8f21tYwMb8U+NKNAccCMV1sTC95ntnWjHHDb
+	wi1m8R6zrl0ScaVvxRZAEFr5IivIXRko4EahvJ+cF+/NTJhF9iH2pXV+OG1bKumgoRfnVo
+	+/STcM3XtMNb/lXbylEUyF/eq4P0p1fQN5NezlGYYj/55BzuB5n/uou4NzcVv3zU5Ftqbp
+	EtDyv5pfwYjLk3bmbUtwJv8HXP0n7KcTSzvapXq2+qVP+maJklsfaqDpyh6cFA==
+Message-ID: <1edc1d929eef012db0ef006b693a027fcf3883fc.camel@pengutronix.de>
+Subject: Re: [PATCH v2] reset: Remove ARCH_HAS_RESET_CONTROLLER Kconfig
+ symbol
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Andrew Davis <afd@ti.com>, Russell King <linux@armlinux.org.uk>, Catalin
+ Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark
+ Rutland	 <mark.rutland@arm.com>, Thomas Bogendoerfer
+ <tsbogend@alpha.franken.de>,  Paul Walmsley	 <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou	 <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, Arnd Bergmann	 <arnd@arndb.de>
+Cc: linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 16:22:03 +0100
+In-Reply-To: <20261120174751.49247-1-afd@ti.com>
+References: <20261120174751.49247-1-afd@ti.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="6hr3j24bno7jixcw"
-Content-Disposition: inline
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-27-822722850492@bootlin.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_072209_777764_B6E31E93 
+X-CRM114-Status: GOOD (  14.52  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,156 +100,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---6hr3j24bno7jixcw
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 27/32] drm/atomic: add drm_atomic_shutdown_encoder()
-MIME-Version: 1.0
-
-On Wed, Nov 25, 2026 at 06:50:40PM +0100, Luca Ceresoli wrote:
-> To support bridge hotplug we need to stop the components of a card that a=
-re
-> affected by the removal of a bridge: the connector, the encoder and
-> possibly the CRTC (unless it is still in use after the removal due to
-> cloning).
+On Fr, 2026-11-20 at 11:47 -0600, Andrew Davis wrote:
+> Many ARCH_HAS_* symbols change some behavior based on what an ARCH
+> supports, but ARCH_HAS_RESET_CONTROLLER is used only to set a default
+> for RESET_CONTROLLER. Those ARCH symbols that select this can skip the
+> middleman and directly select RESET_CONTROLLER, and many already do.
 >=20
-> drm_atomic_helper_shutdown() does it, but it disables the entire card,
-> including unrelated CRTCs for multi-CRTC cards. Moreover it is in the
-> drm_kms_helper module, which makes it unaccessible from the core code whe=
-re
-> we need this.
->=20
-> Add drm_atomic_shutdown_encoder() to drm_atomic code, doing what we need.
->=20
-> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->=20
-> ---
->=20
-> New patch in v3
-> ---
->  drivers/gpu/drm/drm_atomic.c | 145 +++++++++++++++++++++++++++++++++++++=
-++++++
->  include/drm/drm_atomic.h     |   1 +
->  2 files changed, 146 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-> index 096f85419b36..536813562f6f 100644
-> --- a/drivers/gpu/drm/drm_atomic.c
-> +++ b/drivers/gpu/drm/drm_atomic.c
-> @@ -2207,6 +2207,151 @@ int __drm_atomic_helper_set_config(struct drm_mod=
-e_set *set,
->  }
->  EXPORT_SYMBOL(__drm_atomic_helper_set_config);
-> =20
-> +static int drm_atomic_disable_encoder(struct drm_device *drm,
-> +				      struct drm_encoder *encoder,
-> +				      struct drm_modeset_acquire_ctx *ctx)
-> +{
-> +	struct drm_connector_list_iter conn_iter;
-> +	struct drm_connector *connector;
-> +	struct drm_crtc *crtc =3D NULL;
-> +	struct drm_atomic_commit *commit;
-> +	struct drm_crtc_state *crtc_state;
-> +	bool crtc_still_used =3D false;
-> +	int ret;
-> +
-> +	drm_connector_list_iter_begin(drm, &conn_iter);
-> +	drm_for_each_connector_iter(connector, &conn_iter) {
-> +		if (!connector->state ||
-> +		    connector->state->best_encoder !=3D encoder ||
-> +		    !connector->state->crtc)
-> +			continue;
-> +
-> +		crtc =3D connector->state->crtc;
-> +		break;
-> +	}
-> +	drm_connector_list_iter_end(&conn_iter);
+> Replace all selection of this symbol with a direct selection of
+> RESET_CONTROLLER when it is not already in the selection list.
 
-You should use drm_atomic_get_connector_for_encoder.
+This part is what makes the "minimal builds without reset support"
+(mentioned further below) impossible on those ARCHes. I'm not sure if
+that is an issue for anyone or not.
 
-> +	if (!crtc)
-> +		return 0;
-> +
-> +	commit =3D drm_atomic_commit_alloc(drm);
-> +	if (!commit)
-> +		return -ENOMEM;
-> +
-> +	commit->acquire_ctx =3D ctx;
-> +
-> +	crtc_state =3D drm_atomic_get_crtc_state(commit, crtc);
-> +	if (IS_ERR(crtc_state)) {
-> +		ret =3D PTR_ERR(crtc_state);
-> +		goto free;
-> +	}
-> +
-> +	drm_connector_list_iter_begin(drm, &conn_iter);
-> +	drm_for_each_connector_iter(connector, &conn_iter) {
-> +		struct drm_connector_state *conn_state;
-> +
-> +		if (!connector->state || connector->state->crtc !=3D crtc)
-> +			continue;
-> +
-> +		if (connector->state->best_encoder !=3D encoder) {
-> +			crtc_still_used =3D true;
-> +			continue;
-> +		}
+> When
+> RESET_CONTROLLER is also already selected we can simply remove the
+> ARCH_HAS_RESET_CONTROLLER without changing existing behavior.
 
-To access connector->state, you need to hold
-drm_mode_config.connection_mutex, how is it enforced here?
+Ack.
 
-> +
-> +		conn_state =3D drm_atomic_get_connector_state(commit, connector);
-> +		if (IS_ERR(conn_state)) {
-> +			ret =3D PTR_ERR(conn_state);
-> +			drm_connector_list_iter_end(&conn_iter);
-> +			goto free;
-> +		}
-> +	}
-> +	drm_connector_list_iter_end(&conn_iter);
-> +
-> +	if (crtc_still_used) {
-> +		struct drm_connector_state *conn_state;
-> +		int i;
-> +
-> +		/* Some connector still uses @crtc, keep it and its planes enabled */
-> +		for_each_new_connector_in_state(commit, connector, conn_state, i) {
-> +			ret =3D drm_atomic_set_crtc_for_connector(conn_state, NULL);
-> +			if (ret < 0)
-> +				goto free;
-> +		}
-> +	} else {
-> +		struct drm_connector_state *conn_state;
-> +		struct drm_plane_state *plane_state;
-> +		struct drm_plane *plane;
-> +		int i;
-> +
-> +		crtc_state->active =3D false;
+> Some ARCHs "select" this symbol when they actually "depend on" the
+> RESET_CONTROLLER framework to build, in those cases the indirect select
+> could lead to broken randconfig builds.
 
-Same story here.
+How so?
 
-Maxime
+RESET_CONTROLLER is boolean and has no dependencies, so selecting it
+instead of depending on it should not make any difference.
 
---6hr3j24bno7jixcw
-Content-Type: application/pgp-signature; name="signature.asc"
+> In cases when it is not needed
+> for building the ARCH code, these selections can be removed to allow for
+> minimal builds without reset support.
 
------BEGIN PGP SIGNATURE-----
+"... again."
 
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaw7ljgAKCRAnX84Zoj2+
-dpOUAYDtx+UADiKLRhhAhBDuivmhs9XWUm+nFaBineu5F5LyF41fL56K9kYu7/qU
-FPsez1gBgJHPDxnDMw9Jm8P9sMd2+HirLsBwwTEy/i5LeJbkY4/5ECm39u3JJSg/
-VKqyWhYPWQ==
-=S3TG
------END PGP SIGNATURE-----
 
---6hr3j24bno7jixcw--
+regards
+Philipp
 
