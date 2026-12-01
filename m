@@ -2,68 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704A3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 09:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4F3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 09:10:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JKDpJpQy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L42L3xRK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=si1YOGMX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3T+pm0U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=NA6YzAhhIO0WB2bOlA0a59DT9w430WmZW0ou63rjyuw=; b=JKDpJpQy3YNET8IIrzHhgCYg3Y
-	aprUDyETCDaYMzh5k2yz1d2ZO/Zzs9bCUcDNKX6CJmwQqOKU73vLgxkADjqK4XDuzJIXUgWutpIb9
-	L6IVLVtMwzpbOB1X3A/pIxFILipm1GINQyiSq0CBTj4Fbg2Tf/oTO4BdM4pjkjFptg7Rm9vYKFyIV
-	R2bg+Ri8+K505QHYuHRmkWfs/D30M0Eu5ayk7ElwEXQ7oj9hYvNHsUbC1/Ocd3iXiRCtkFGCXEjc/
-	NjZ7NTC9sCJ9niQYTJEY9WBEq02PS/VSMJ+TDujB3QEpN7jEEAsqF9kAV4vsRdIEa9XsaTwjcsHyx
-	5oq+yaSw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=LrYnkFkKhmyJQ+asJG2el+BwgquRze5wGPo4pOIG8wE=; b=si1YOGMXa24DXZ
+	ZSFAbr8/51/TIt72Sya57TV+ldBb2Iz0x7YM9Xywp/szQ/6+i+v8lAK2fLOHqEjf5MZg0z522peLT
+	ESszuH1DbQdI+Ev6L0DeXuEpEgkyeryDQzxmOd0KXBn5J2deVlESpUyczXVXKWeaN91tXAit9tJlG
+	wsiC12b0QjOZqcNnGUSo/DYttMCBqMR5CTlANWnpEkSs0JNnXbv97py7bCALDazzPUXSGJpzILl9B
+	ZrofzgEZ6jNUtLfvFXeHmLVozxfxGhL0fDrHx9LO84RpF/dnl931GtVvIK0MnC36jhGTNDIJHgh27
+	vJdjtnIyBzXlb8S6LBIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJrW-000000079Ip-298t;
-	Tue, 01 Dec 2026 09:09:22 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYJsG-000000079aP-3QIl;
+	Tue, 01 Dec 2026 09:10:08 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJrO-000000079Fx-3dyR
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 09:09:19 +0000
+	id 1xYJsF-000000079Zc-1XJu;
+	Tue, 01 Dec 2026 09:10:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0348F60600;
-	Tue,  1 Dec 2026 09:09:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51421F00899;
-	Tue,  1 Dec 2026 09:09:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5474560E78;
+	Tue,  1 Dec 2026 09:10:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 033DC1F00893;
+	Tue,  1 Dec 2026 09:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116153;
-	bh=NA6YzAhhIO0WB2bOlA0a59DT9w430WmZW0ou63rjyuw=;
-	h=From:To:Cc:Subject:Date;
-	b=L42L3xRKyBbKaY42TuApMt5tbev2Q48mSF3XmncmigEeUdwjErrznsYQmpHHRKHQV
-	 l2JRVu4FjSrRupjMcPxP/x+P5KdDDYPnX1dxVkPC1K+Gd6i+WikYU18pucS37R9AMy
-	 M5m0/rTPhYwT4XeDD1D9WEL2/d9xNz0+Olgu+yJKYlry0th86cthyfF96ABRkFq3yo
-	 Ekxb0Ujp+VcwwrI6KVW/KsL9Ix/JSo7fOJecahiRTVMrc2p0PteFblRgg0uixU2TKP
-	 O0bveOJThOyk4bRkf6oRA0OMhDw75JPocI/3AH8GFR0QiAfAcOc3VtCJymfHbfWn2N
-	 94IiSWvlcKqdg==
-From: Arnd Bergmann <arnd@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Mark Brown <broonie@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	llvm@lists.linux.dev
-Subject: [PATCH] arm64: signal: reduce stack usage in rt_sigreturn
-Date: Tue,  1 Dec 2026 10:08:58 +0100
-Message-ID: <20261201090907.718820-1-arnd@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1796116206;
+	bh=LrYnkFkKhmyJQ+asJG2el+BwgquRze5wGPo4pOIG8wE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=b3T+pm0U85rg6zbCB7IfnQwib77dbDDSsmd2LzUcuHNmZrodsQzsVVKkU/nrvcBod
+	 ZXx8oZvJwmwSH51nzFgcUMURdp0R3prqAibY2IAQZEUskYQlJVeSEPTbQystQUHd6z
+	 QvYBt19BTrqNbsNVNyI8MFjFqmO/RYzw5wu9gg1LnivpAINLZO5OxVDTkbflELPDer
+	 VjUW5vCs0BLg42JW4BRx36ZXVQYQ9Tk4G/sYROtPOPHl971X00h/ceOoaFB6+R6+DI
+	 sBwtDVVawkIv6f9sx40tFoemlrPoFdYjIjB6qnolLLj1eJDcu0iYrdV13i+0BAxsRc
+	 kR2SjER5sRWXw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB97338068C0;
+	Tue,  1 Dec 2026 09:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 1/2] dt-bindings: net: dsa: nxp,sja1105: Properly
+ apply ports up to 11th port
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179611620475.128433.13077092628742204551.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 09:10:04 +0000
+References: <20261122160907.200727-3-krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261122160907.200727-3-krzysztof.kozlowski@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: hauke@hauke-m.de, andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, woojung.huh@microchip.com,
+ UNGLinuxDriver@microchip.com, jensemil.schulzostergaard@microchip.com,
+ ansuelsmth@gmail.com, arinc.unal@arinc9.com, Landen.Chao@mediatek.com,
+ dqfext@gmail.com, sean.wang@mediatek.com, daniel@makrotopia.org,
+ marex@denx.de, john@phrozen.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,58 +77,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arnd Bergmann <arnd@arndb.de>
+Hello:
 
-The floating point register state is rather large, and clang may end up
-putting both the fpsimd and sve version on the same stack, which ends
-up larger than most functions:
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-arch/arm64/kernel/signal.c:1112:1: error: stack frame size (1376) exceeds limit (1280) in '__arm64_sys_rt_sigreturn' [-Werror,-Wframe-larger-than]
- 1112 | SYSCALL_DEFINE0(rt_sigreturn)
-      | ^
+On Sun, 22 Nov 2026 17:09:08 +0100 you wrote:
+> nxp,sja1110 devices have up to 11 ports in DTS (highest port@a), so the
+> pattern was missing applying schema to the last one.  Fix this by
+> dropping the unit address from the pattern completely and adding proper
+> constrain on the 'reg' property, so child nodes beyond port@a will be
+> properly flagged as incorrect.
+> 
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> [...]
 
-Since only ever one of the two functions is called here, mark them
-both noinline to ensure that the stack usage stays as low as possible.
-There is no risk of actually overflowing the kernel stack here, but
-addressing the warning helps find real bugs elsewhere if we can reduce
-the warning limit.
+Here is the summary with links:
+  - [net-next,1/2] dt-bindings: net: dsa: nxp,sja1105: Properly apply ports up to 11th port
+    https://git.kernel.org/netdev/net-next/c/82ad65aa0a66
+  - [net-next,2/2] dt-bindings: net: dsa: Flag unexpected ethernet ports
+    https://git.kernel.org/netdev/net-next/c/2164c096a98e
 
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
----
- arch/arm64/kernel/signal.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
-index 80398ac83c3b..38774fcd0033 100644
---- a/arch/arm64/kernel/signal.c
-+++ b/arch/arm64/kernel/signal.c
-@@ -313,7 +313,7 @@ static int read_fpsimd_context(struct user_fpsimd_state *fpsimd,
- 	return err ? -EFAULT : 0;
- }
- 
--static int restore_fpsimd_context(struct user_ctxs *user)
-+static noinline_for_stack int restore_fpsimd_context(struct user_ctxs *user)
- {
- 	struct user_fpsimd_state fpsimd;
- 	int err;
-@@ -427,7 +427,7 @@ static int preserve_sve_context(struct sve_context __user *ctx)
- 	return err ? -EFAULT : 0;
- }
- 
--static int restore_sve_fpsimd_context(struct user_ctxs *user)
-+static noinline_for_stack int restore_sve_fpsimd_context(struct user_ctxs *user)
- {
- 	int err = 0;
- 	unsigned int vl, vq;
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
 
