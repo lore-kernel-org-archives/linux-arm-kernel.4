@@ -2,67 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE1F606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:24:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FCC606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3/D+b+qP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqDYWeA6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ylalNspJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PX+US10u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=YOLGBf8c6mZCd5NgSjqyE5GNfzApBLgG1LsIXVyjVm4=; b=3/D+b+qP5Z6g/e3b6JWtlj2syp
-	ethUq9cZ/MDsoOMObtGIU0Xrt6wnBrQWQSci1PpF/mssv65dso9dKRAFAn9KL9SEoFVeISzcCUbCh
-	1jwwcYjHkGg3ed8XO7WFHDLUNjtav9o0YWaE9EXy70Ey7KF7G8pdPJ0vSUzVbOWOKT2di+ngQcdko
-	jR3VmViLReYYsEYZWnbe9qS9lVW7IypOj+nI96spsl+7RqFk8psxkGvZGr9QWCKdKIeyhYNdNFBRf
-	TXC+VdywrW4Qe9Btyz/vLmUpglRsry34MnsApDvbq5MvBImlHgVhaXa716cIig7coEjy1Ien/paaN
-	ZLcF92qA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:Cc
+	:References:In-Reply-To:Subject:To:From:Date:Message-ID:Reply-To:MIME-Version
+	:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=A+fouN+FHirPfyMrqTTIlukNNg1m3Ghlh9esiRb/pH0=; b=ylalNspJqZ+652
+	RA5TnItw+JoVGb7Gl/ej5y80YnA5E2jcNDB++aeVqJqy0r9nmHeFu3Y4rXCFBiPt38mH/5F9Qa33N
+	4BaLwmRtsKDHplzXdKFIWxx0FFVfKJhLbN5om4Msz88yiHoRaRplnIvgTxNtOsbyOsTRu1UIjELW3
+	xNjlfnHlj/L2v/EalNkp12ToHrZh75Q/Bo7+x9oM4ue+MxhKfR2r+Ysb5kAF6FeWA3i1d3ictRieg
+	wo9quGxlWGBgJ+7GI4B65ros4MZlzch+CrKrV/qRVZSAQPSjl3ylJh1GSjivJIItolsmVWXn0sUEu
+	bHQUk6Tvd4S3jxktIJ9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPiN-00000008X0V-3IkQ;
-	Tue, 01 Dec 2026 15:24:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYPih-00000008X3f-43HJ;
+	Tue, 01 Dec 2026 15:24:39 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPiM-00000008X09-2LLD
+	id 1xYPiX-00000008X2S-23XF
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 15:24:18 +0000
+	Tue, 01 Dec 2026 15:24:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B2135605D9;
-	Tue,  1 Dec 2026 15:24:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351331F008A0;
-	Tue,  1 Dec 2026 15:24:15 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2EBD7439EF;
+	Tue,  1 Dec 2026 15:24:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6721E1F00899;
+	Tue,  1 Dec 2026 15:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138656;
-	bh=YOLGBf8c6mZCd5NgSjqyE5GNfzApBLgG1LsIXVyjVm4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=eqDYWeA6RGNfvAxWTVCvrliI7W1Kqd7lYH58ynnjpwXtnmV97cWhh8YUWHiJZeCTm
-	 bwc0qCK8Vdj485yTTh9cdBZjVyX7WoycZVUWdt51R1aHswMi8miUi5r/5+PojOiejp
-	 k9pMRatE18hF7EX5r6z9CvF2Mjhv/lS6NnH/1Iip3xFskfhbE1BpGct4UR5B3y1WK8
-	 PmilL1SYKxM9tJSGiJleH0zk+PVpYALsPr1C22CnAP74c7xYjAg5q7uZ+lW9pfsxr8
-	 DyjpKWc0o/BbfPy0DfbhTeXhF3Jd1YRH2fjf7RqQUmS/cydx3HAVA1+B1wY0g4mWPw
-	 cHXCAQOEhY3rw==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Jelly Jia <Jelly.Jia@cixtech.com>, vkoul@kernel.org,
- Frank.Li@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, robin.murphy@arm.com, sboyd@kernel.org,
- bmasney+clk@redhat.com, jbrunet+clk@baylibre.com
-Cc: devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
- dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Jelly.Jia@cixtech.com,
- linux-clk@vger.kernel.org, joakim.zhang@cixtech.com, radu@rendec.net
-Subject: Re: [PATCH v4 2/5] irqchip: Add the Sky1 AUDSS auxiliary interrupt
- controller
-In-Reply-To: <20261117094408.1393837-3-Jelly.Jia@cixtech.com>
-References: <20261117094408.1393837-1-Jelly.Jia@cixtech.com>
- <20261117094408.1393837-3-Jelly.Jia@cixtech.com>
-Date: Tue, 01 Dec 2026 16:24:13 +0100
-Message-ID: <87v75dowgy.ffs@fw13>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+	s=k20260515; t=1796138668;
+	bh=A+fouN+FHirPfyMrqTTIlukNNg1m3Ghlh9esiRb/pH0=;
+	h=Date:From:To:Subject:In-Reply-To:References:Cc;
+	b=PX+US10udgsBS5Jh2S7Ck/RghUfGWzE2xgHkIYoL8Vm50nue3bxnB3QGONBjDsoMc
+	 cixbsu1GvzGwf39MV8UWvt/N4rHiHNVY+EVZNdRmP27h75RyOQgCtdIvkzJu7DaA7d
+	 MU2BHZFRMz6Acx1+ZBt31/z0ljts1gP+zzXSnzja43Uc4NeMs67OVjGngCBoxApHHl
+	 1nON5MC2eGmWk6AUfjmX25K5X8I8eEunHv8kfxgE/NE8kR2dz1eMYky39ZjYODxcGN
+	 M7OB4a6zP5WNqZr6DXbP1tLzWFk9vVLMFEGwlgsX2rUAmPALa5MteF6RmTHrXjgVzK
+	 Lk5sx2q0SOLYg==
+Message-ID: <e060b62979964ff9432a75c2daf1172f@kernel.org>
+Date: Tue, 01 Dec 2026 15:24:26 +0000
+From: "Maxime Ripard" <mripard@kernel.org>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 29/32] drm/bridge: clear bridge->encoder on detach
+In-Reply-To: <20261125-drm-bridge-hotplug-v4-29-822722850492@bootlin.com>
+References: <20261125-drm-bridge-hotplug-v4-29-822722850492@bootlin.com>
+Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
+ Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
+ Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
+ Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
+ Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
+ Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
+ Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
+ Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
+ Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
+ Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
+ Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,135 +75,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Tue, Nov 17 2026 at 17:44, Jelly Jia wrote:
-> +#define INFO_AP_IRQC		0x54
-> +#define INFO_AP_IRQC_DMAC_MASK	GENMASK(7, 0)
-> +#define SKY1_AUDSS_DMAC_IRQS	8
-> +
-> +struct sky1_audss_irq {
-> +	struct regmap *regmap;
-> +	struct irq_domain *domain;
-> +	int parent_irq;
-> +};
+On Wed, 25 Nov 2026 18:50:42 +0100, Luca Ceresoli wrote:
+> Attaching a bridge to an encoder rightfully sets bridge->encoder to point
+> to the encoder. It also sets it to NULL in the error management path.
+>=20
+> However drm_bridge_detach() does not set bridge->encoder to NULL.
+>=20
+>=20
+> [ ... ]
 
-Please use tabular layout for the defines and struct declaration.
+Acked-by: Maxime Ripard <mripard@kernel.org>
 
-   https://docs.kernel.org/process/maintainer-tip.html
-
-> +
-> +static void sky1_audss_irq_mask(struct irq_data *d)
-> +{
-> +	struct sky1_audss_irq *priv = irq_data_get_irq_chip_data(d);
-> +
-> +	regmap_update_bits(priv->regmap, INFO_AP_IRQC, BIT(d->hwirq), 0);
-> +}
-> +
-> +static void sky1_audss_irq_unmask(struct irq_data *d)
-> +{
-> +	struct sky1_audss_irq *priv = irq_data_get_irq_chip_data(d);
-> +
-> +	regmap_update_bits(priv->regmap, INFO_AP_IRQC,
-> +			   BIT(d->hwirq), BIT(d->hwirq));
-
-No line break requied you have 100 characters.
-
-> +}
-> +
-> +static int sky1_audss_irq_request_resources(struct irq_data *d)
-> +{
-> +	return try_module_get(THIS_MODULE) ? 0 : -ENODEV;
-> +}
-> +
-> +static void sky1_audss_irq_release_resources(struct irq_data *d)
-> +{
-> +	module_put(THIS_MODULE);
-> +}
-
-What's the point of this exercise?
-
-> +
-> +static struct irq_chip sky1_audss_irq_chip = {
-> +	.name			= "sky1-audss-dmac",
-> +	.irq_mask		= sky1_audss_irq_mask,
-> +	.irq_unmask		= sky1_audss_irq_unmask,
-> +	.irq_disable		= sky1_audss_irq_mask,
-> +	.irq_request_resources	= sky1_audss_irq_request_resources,
-> +	.irq_release_resources	= sky1_audss_irq_release_resources,
-> +	.flags			= IRQCHIP_SKIP_SET_WAKE,
-> +};
-> +
-> +static int sky1_audss_irq_map(struct irq_domain *d, unsigned int irq,
-> +			      irq_hw_number_t hwirq)
-> +{
-> +	if (hwirq >= SKY1_AUDSS_DMAC_IRQS)
-> +		return -EINVAL;
-> +
-> +	irq_set_chip_data(irq, d->host_data);
-> +	irq_set_chip_and_handler(irq, &sky1_audss_irq_chip, handle_level_irq);
-> +	/*
-> +	 * There is no per-channel pending status in the CRU. Poll enabled
-> +	 * children without spurious-IRQ accounting, but retain level flow
-> +	 * control so disabled and oneshot-threaded children stay masked.
-> +	 */
-> +	irq_set_status_flags(irq, IRQ_LEVEL | IRQ_IS_POLLED);
-
-Huch? The chained handler below ...
-
-> +	irq_set_noprobe(irq);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct irq_domain_ops sky1_audss_irq_ops = {
-> +	.map	= sky1_audss_irq_map,
-> +	.xlate	= irq_domain_xlate_onecell,
-> +};
-> +
-> +static void sky1_audss_irq_handler(struct irq_desc *desc)
-> +{
-> +	struct sky1_audss_irq *priv = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	unsigned long enabled;
-> +	unsigned int hwirq;
-> +	u32 val;
-> +
-> +	chained_irq_enter(chip, desc);
-> +
-> +	if (!regmap_read(priv->regmap, INFO_AP_IRQC, &val)) {
-
-.. clearly reads the pending bits, no?
-
-> +		enabled = val & INFO_AP_IRQC_DMAC_MASK;
-
-
-> +		for_each_set_bit(hwirq, &enabled, SKY1_AUDSS_DMAC_IRQS)
-> +			generic_handle_domain_irq(priv->domain, hwirq);
-> +	}
-> +
-> +	chained_irq_exit(chip, desc);
-> +}
-> +
-> +static int sky1_audss_irq_runtime_suspend(struct device *dev)
-> +{
-> +	struct sky1_audss_irq *priv = dev_get_drvdata(dev);
-> +
-> +	/* The parent CRU may turn its clocks off after the child suspends. */
-> +	disable_irq(priv->parent_irq);
-
-This operates on the interrupt which runs the chained handler, which
-means disable_irq() is _not_ synchronizing against a handler in flight
-on a different CPU because chained handlers do not set/clear INPROGRESS.
-
-Please explain how this is supposed to be correct under all circumstances.
-
-Thanks,
-
-        tglx
+Thanks!
+Maxime
 
