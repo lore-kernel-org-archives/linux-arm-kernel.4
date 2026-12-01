@@ -2,64 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CF4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36FD606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f4L4xYIb;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bw9rE5VP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q0/vGwqx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApYIXSvR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f7Jv3uPPkmhlwjP1c/MF7Q/r7wFx3PPub9LctEC7jjg=; b=f4L4xYIbIOzhxQx0dLR4nGXsvK
-	iWpkEcKpfa6RpF5rm/HZZn+xGnlWaAoziQTXOFE1oYNsrz3QhVpHM0zn6t/R3LFSDx04gN9ahykJ5
-	wOv/Xg55pTbEqbLqt1Re8E7dCWw/JdVveIt5h467BZcHEieqmdA5WiV9aCBu6giNWfGiGIYYI/KN9
-	+n2l8bVNZt9axTdMQ3+E3arweJkLSJO/XxDDTJL9SdakqW9nSo5pUrdI2U5cYRqCIRuF9dYY8mJdX
-	h4Pac+WIjiHtHxi4BiIpMMqSh0LzAFf+FBvVqN4o/Pl7anveJdsL1gz6tc39LKpvoB0l1iViImKN6
-	/+JFPGDA==;
+	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=; b=Q0/vGwqxfvAkaf9fZe9qnt6noz
+	aZn9cnB8v5nPotYoQenJAdpAUD1Tn7Xj9i49em2CQcOlR6W5TKTzQ9MuzJLEdQhbIh98Re9VYl2LR
+	qMYJRi33Ijn7X+5J9hCbRIUh9eH+n3dFn6A7W/svG1JWWVNyVq7WBam+CvBbHQVsVuVeJ0GTGfxNf
+	68AwEwYY+llkNrW9CD+20/HBXzAjQ77fzcIYQPz3nNakiTiDeoIXRbqsEY+92h3qMR9UBPAFRVymy
+	kcZR2cqzhpEZPcn1wJpwxAip82g+HEpzz/bNx9py/xH/AqWdvamh9AuOH5lbj1JMDvX9NtLxddfSI
+	evVZXB6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNjV-00000008DMC-0IHb;
-	Tue, 01 Dec 2026 13:17:21 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNjS-00000008DKl-3QQB
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 13:17:20 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B5CE5152B;
-	Tue,  1 Dec 2026 05:17:12 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5ED203F7D8;
-	Tue,  1 Dec 2026 05:17:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796131035; bh=6j7fk2Uvx7iVa/IO+e7d8IQavY44xl9jMHl+KapcDlI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bw9rE5VPQABYdSD2HeikaajvsEgTRVd2FpW0mvRDvTP1Y1fZuLdQFpyi50/PCyGGr
-	 /2IJS61pQlZCYWSjqgpqJUrtK7PF4JZsqXyWqwkW0dvr72L2snbb85bKZyMfloWASt
-	 dl3mW80y06FdGrQglG34XmOpYCjdkVvrQ91FMZ+o=
-Date: Tue, 1 Dec 2026 13:17:03 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Ard Biesheuvel <ardb+git@google.com>
-Cc: linux-arm-kernel@lists.infradead.org, will@kernel.org,
-	llvm@lists.linux.dev, arnd@arndb.de,
-	Ard Biesheuvel <ardb@kernel.org>, kernel test robot <lkp@intel.com>
-Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the
- linker
-Message-ID: <aw7IrcvlNbqt9Lem@arm.com>
-References: <20261130175121.1358891-2-ardb+git@google.com>
+	id 1xYNlq-00000008DfB-1xSD;
+	Tue, 01 Dec 2026 13:19:46 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYNlp-00000008Df1-0U9Q;
+	Tue, 01 Dec 2026 13:19:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 939244095C;
+	Tue,  1 Dec 2026 13:19:44 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796131184;
+	b=QI0iIBmuHosur7iaeRpSVLvdRCdE5wF2m6KQQVAUfs9N6yrbMdnhLdAQ9D2VWx2uYam0
+	 XNNvVqxhsH2q9QTEqefeJSBf9YMmcCIUhUnJ9tTEQUxyTrH6QZhHgX/7W+O/tw+v48NAy
+	 dY7dvkKKpI1u8zpIwCdqZla8Zi2bu1Ss1zsNEawCmQZWMmcrtoqFjEEmI1lgZwXIIfm4t
+	 wcUM+qBJXGMj3x/MogzmOJB7D1bxbEi/wEZTLXiLsMxeydiYvCjvUv++5KhoCo1+siPWn
+	 6Ym3KCwwXce4SaJ0GymfgxWFz5PQKMbbscxvDotJ17EiSljLWyH8wYlMQyc6rHIgQmA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796131184;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
+	b=rEwqmmMPPw9ctzn4855ttQfg7m+USvHEvWGaWtgGAn3v51Tvi+cP9HQXXzwGDmC101xH
+	 6i71KL/cXV8Kngk3kWVfS1hv+n21Ly5cGFg1WK/c42pzywOKHgycopEEjsWaZU0pjD6Bj
+	 23B7B3DMIwfse/1EzbSKcutqGGUxBxEMubWKkL98N+XTltuO/dHMbMHPScML15SRPnA+i
+	 /yNQO2bHMeWAwCvjP8jeREKf/1w2Sf9uK9Es60X4zyl3HXVlAkNIy+JJu9hS6YYoVDeeJ
+	 X0cAl+TlHDwkWFEdP+p4TQ9S1Q/z3IPzB5uLN8dtiU3Bjw5equGghjj/7iI0HNE01Rw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0B1901F0089C;
+	Tue,  1 Dec 2026 13:19:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796131184;
+	bh=5hF9sL4TfezINr/4ryU3/crnrVlHg5NRa8ERB8ziUjw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ApYIXSvRITyVjcQboaxFz+Tz79y0xdBaJok1ExXd3JXj8yy7AjMPoxRd9mS8K8QX0
+	 Mm/Lqqos3excz1CtQ7XSoMMZLJbOp4DcrcB/LtJn7nh5RMo5VRQTZHn5Ic5dqzqB3A
+	 DbCyxZkvlb13FiLRJ6bgPHupYPagnk1OxVOSxsaaCz7S/PNYYE4gZebazgY11XJMm5
+	 A8trgoe0dxJEjDF/hqm8WRNqf/6qW9nflqYyYhQ1/AjHqrMMEF4T8ySMWPf/wPNI28
+	 FCCiZmWkl0kefsmBNLLXhtju7u5tJZoo3e6gvo2bi9mg7/g8bdqEcqs27NuIyRulWk
+	 VVGJfXslJipxA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 876A84EDCD;
+	Tue,  1 Dec 2026 13:19:36 +0000 (UTC)
+From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
+Date: Tue, 01 Dec 2026 14:18:54 +0100
+Subject: [PATCH 1/2] dt-bindings: arm: rockchip: Add Seeed Studio
+ reComputer RK3576 Dev Kit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130175121.1358891-2-ardb+git@google.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_051718_948809_6967FBD1 
-X-CRM114-Status: GOOD (  25.23  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-rk3576-recomputer-devkit-v1-1-afd8fb9d7d4d@pardini.net>
+References: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
+In-Reply-To: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1003;
+ i=ricardo@pardini.net; h=from:subject:message-id;
+ bh=cFgv5d2r8WC1J0/sB1273VvTgO3lOmzQAs1/bhhbRdw=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrDslnUWTEJptL+bm4cMCDSzAhW+HbxSFuHnXVy
+ CD3FlsWO6qJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaw7JZwAKCRA7Xj/jnsft
+ 6T+4CACGTZnDsqoYwUqR+qHqq4la2xPZRLsE0wGqdq9wVQz+T1bLhS7TkLs5WkEA0mneK549s2k
+ oIRiZWSKvJm5vNksT2IuF8qwiZRq8Cf8rHhTnnF6g8KJZ2f1LADX2jKehM6WNtWiS3wtnKyRko9
+ gKgvRUoz2N0akeV0AkkVNYuPf7yHI1Z4P+BUjLsEOHS/3HBGnAJVgUiHuqdJo2BQMBmKGTGzCDN
+ W/olxCbeDSbwDBBIgqQ+wB2eP/lII/SgKf0jVjDLtkjPgCU9E2A0cKrSalIKvrujojoz8BTIZps
+ u/S1KrstX7VK/Ea731nGg4O1NA6KT4MDfGWyDUYisBO9YO08
+X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
+ fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
+X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
+ auth_id=588
+X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,101 +113,45 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ricardo@pardini.net
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ard,
+From: Ricardo Pardini <ricardo@pardini.net>
 
-On Mon, Nov 30, 2026 at 06:51:22PM +0100, Ard Biesheuvel wrote:
-> From: Ard Biesheuvel <ardb@kernel.org>
-> 
-> LLD occasionally errors out with a mysterious 'assignment to symbol foo
-> does not converge', usually with a 16k page size kernel config.
-> 
-> This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
-> macro using a preliminary value for _end that is below KIMAGE_VADDR,
-> resulting in the difference to become negative. Subsequent passes
-> usually recover from this, but not always, hence the config-dependent
-> error.
-> 
-> So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
-> address is smaller than or equal to the start address. This never
-> occurs on the linker passes that matter, but prevents the iterative
-> algorithm that LLD implements from diverging.
-> 
-> This reverts commit dc0a08394804 ("arm64: Work around convergence
-> issue with LLD linker"), which is superseded by this change.
-> 
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
+Add the board compatible for the Seeed Studio reComputer RK3576 Dev Kit,
+a development kit based on the Rockchip RK3576 SoC.
 
-Is this happening with your efi-zboot-elf branch only or mainline as
-well? If the latter, we'd need a Fixes tag and cc stable. I'm not sure
-what Arnd tested on.
+Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+---
+ Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Your branch moves the INIT_IDMAP_DIR_SIZE and INIT_DIR_SIZE reservations
-inside the sections and they depend on _end. IIUC, they become part of
-the section size and moving '.' backwards is an error. I found another
-report on your branch, not sure it's related but it looks like it's
-caused by wrapped values:
-
-https://lore.kernel.org/all/20261120005637.8iy6yHZU-lkp@intel.com/
-
-> diff --git a/arch/arm64/include/asm/kernel-pgtable.h b/arch/arm64/include/asm/kernel-pgtable.h
-> index 229ee7976f69..929b5ac39981 100644
-> --- a/arch/arm64/include/asm/kernel-pgtable.h
-> +++ b/arch/arm64/include/asm/kernel-pgtable.h
-> @@ -42,8 +42,17 @@
->   */
->  #define EXTRA_PAGE	__is_defined(CONFIG_RELOCATABLE)
->  
-> +/*
-> + * LLD may evaluate SPAN_NR_ENTRIES() before _end has assumed its final value,
-> + * and if the chosen preliminary value happens to be below KIMAGE_VADDR, the
-> + * linker may go off into the weeds due to the negative result, ultimately
-> + * leading to a 'assignment to symbol foo does not converge' error.
-
-Nit: it's probably implied but the negative result is actually a very
-big uint64_t number. Not sure it needs any clarification.
-
-> + *
-> + * Work around this by ensuring that SPAN_NR_ENTRIES() returns '1' in such
-> + * transient cases. The final pass will observe the correct result.
-> + */
->  #define SPAN_NR_ENTRIES(vstart, vend, shift) \
-> -	((((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
-> +	((vend) <= (vstart) ? 1 : (((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
-
-This looks correct.
-
-> diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
-> index 19d602e45523..7fc1417aab14 100644
-> --- a/arch/arm64/kernel/image-vars.h
-> +++ b/arch/arm64/kernel/image-vars.h
-> @@ -154,17 +154,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
->  _kernel_codesize = ABSOLUTE(__inittext_end - _text);
->  #endif
->  
-> -/*
-> - * LLD will occasionally error out with a '__init_end does not converge' error
-> - * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in a
-> - * circular dependency. Counter this by dimensioning the initial IDMAP page
-> - * tables based on kimage_limit, which is defined such that its value should
-> - * not change as a result of the initdata segment being pushed over a 64k
-> - * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that its
-> - * value doesn't change by more than 2M between linker passes.
-> - */
-> -kimage_limit = ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
-
-dc0a08394804 ("arm64: Work around convergence issue with LLD linker")
-was about the circular dependency (_end -> INIT_IDMAP_DIR_SIZE -> _end).
-Does that earlier problem go away with your patch here?
+diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
+index 887b0ca640af..124819b94263 100644
+--- a/Documentation/devicetree/bindings/arm/rockchip.yaml
++++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
+@@ -1332,6 +1332,11 @@ properties:
+           - const: sakurapi,rk3308-sakurapi-rk3308b
+           - const: rockchip,rk3308
+ 
++      - description: Seeed Studio reComputer RK3576 Dev Kit
++        items:
++          - const: seeed,recomputer-rk3576-devkit
++          - const: rockchip,rk3576
++
+       - description: Sinovoip RK3308 Banana Pi P2 Pro
+         items:
+           - const: sinovoip,rk3308-bpi-p2pro
 
 -- 
-Catalin
+2.47.3
+
+
 
