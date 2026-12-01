@@ -2,129 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDCF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 09:08:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A378606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 09:08:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WZ5ShVhA;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=fcHRY8VQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bQCW3zHC;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iSXIv0La
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:CC:To:Subject:From:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bzqakWhOjhTCYVd2Qi7XdlsBI02FXcofW9FNYCW46x0=; b=WZ5ShVhATUzqQ7
-	rHxIEZrQ2OWf3RE/WzrTvRDMZXlIwITaMERvzuZpwJjlVFzviA8+JNUqd+JBHng1lFXEfI/Srg6mE
-	BAKo+UYQ8BKICbLJqff197XMIHy9AzgL1NxeaSIxvXcv+GVzOE/ul/+rv+ZhhLbPRLyaTu+Jac4eY
-	Upl4YMHoyhv9L5VZ4duK+m+QZ7yW0g5HUSKKps0FMEHTrprbE54WLbQjjAE+tcGXkfTxdvpLlMAsC
-	cBYXfcvXdJwSSo85Q/O/Dc5NHx5nydzXgDokH8wwJuKJxbk6T6v/VSBR/jibq1NC252focH1JJF1B
-	wIDLULBb3KYt8eN2h2uw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/wSDl5Ec379F6JOmnq89IotCj89o0SXFLy+kS51INwY=; b=bQCW3zHC2uREMVJMOZC1ctbwEv
+	EaaGI+GyaGpVDQgngXzl4Ydi+B0tH8w0GXx/VIw5UqN3dZ6t61AzFAwwZS8VXmoMyo6J+1SBcWUUb
+	d1fkY+g0S1dA0ewx2B/LWUsU5BAwwZNMtX3QZOEIYvzvddBF1z+MYJAf/wFzLVf5Madib9boe5F/i
+	gYhXfhOyes4z2zUqf2R+TFEo6AfUIhRh5QUrOFs9EjAzCXmUuGXpk/cU4mK++j5F5kxfXN1OkjyxN
+	IFWr9goWUgn8MvrEhV1w4FLeATiRJ0rsWOR6D7EC2QEnZIbUcF703Fl2lejjoxp0jK0kqRCeiGPTK
+	m6Gjyywg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJq4-000000078dD-2dCr;
-	Tue, 01 Dec 2026 09:07:52 +0000
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xYJqo-000000078yj-1p3J;
+	Tue, 01 Dec 2026 09:08:38 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJpz-000000078ZI-11E8
+	id 1xYJqk-000000078vv-0Bxg
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 09:07:49 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BI6SRFwKoBpvIfK8qyUQ0JV9kiHK0O2iSx4tMDwzCkW6sU3YdkiktTcrV6PizALkVwioX8Ph/ssxVeiRBt2GkM+YpePXnrevHPAOkfcMLd19TNlXiHIi8/5HF/gR81htUjjhkl656TsGTIBDa6ehisgVXj7tG1ViPAuAIGbSu9lqyWsgHBvfckKcjUYn+cIIWW7KDz3Cm1Cg7zzx/jLrSmxuudMmKz1l8nV1A3dmBJgF4BeycWkoT7cZeZ2sfeyX13pGvjq3H2EWGYe2mQNF4fuvvhncUmGiHRO3TnLuq2buOKCNTvXRVfBhhBoZYaYm3ICeCQeHtNhFYMnLDJtbmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bzqakWhOjhTCYVd2Qi7XdlsBI02FXcofW9FNYCW46x0=;
- b=Z8GroOheyUaM6QHmkxIYCENeYMQpSJW2gjc5wXFGYDExwUCo1i9G2fDqO/YhbZr9FeIlMaHCi6Et3/5gv85ZqFpzs7BXvpG3qm9WdzP1rNNHcO7TgncWWSHJkFnvVU2E4hehF+HJhDRXcA4YgtQ2VuM2P9iowdX+//0HmekVgSdhoOtF2P/zTE7WEkL7qyMaLhuDn6t2B4YDPQnxoLXXF6AYmUBy1uecYq38qj8yrtf8kYekauFJp9UdgF2a3aGlIylrvZ9sXi4UpeWSdiY/oAGLbfYlxTJfp3OZbJAyphO8+TWKMVDwKzdIf71bcw15fuIdAPD6W3WI1jq750JMCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=amarulasolutions.com
- smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
- header.from=foss.st.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bzqakWhOjhTCYVd2Qi7XdlsBI02FXcofW9FNYCW46x0=;
- b=fcHRY8VQwJVlgArGxu2QCltlpqHdKA+VWBjOvRP1EHNEDNuff0XAPxoDw7Dh0N/gUyC57kbYhUgFU4hh8o1X6LgHWpWF22WUVz6w19OvFodszT6jPKVXTljXPnWjnR9KjIWfpXnnAxiNCgywCD1i5lV6wF4TsbVpsfjxDoh4uP6baee86r/l9JjmzJuyx8EnwMbFXpZH47PLQM0XmsmpciOuqeGvOgpDYsaw6eGdLW5L6NqWOO5iQZf1mzcjrJqV21Y5zZiR/6OGbhAl67cT2R4E2Qq1NmCIPaT07d3IIJssFnKHAMGwuVV98fpQwUfIzVGvESt8dtDNZJrcJQ0eCw==
-Received: from DU6P191CA0005.EURP191.PROD.OUTLOOK.COM (2603:10a6:10:540::18)
- by DU0PR10MB5725.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:310::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 09:07:39 +0000
-Received: from MAD0EPF000008AB.eurprd04.prod.outlook.com
- (2603:10a6:10:540:cafe::5f) by DU6P191CA0005.outlook.office365.com
- (2603:10a6:10:540::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 09:07:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MAD0EPF000008AB.mail.protection.outlook.com (10.167.241.183) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Tue, 1 Dec 2026 09:07:38 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 10:08:50 +0100
-Received: from [10.48.87.178] (10.48.87.178) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 1 Dec
- 2026 10:07:30 +0100
-Message-ID: <943381b1-d8b7-4eed-befc-a4b93fcd3622@foss.st.com>
-Date: Tue, 1 Dec 2026 10:07:30 +0100
+	Tue, 01 Dec 2026 09:08:36 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id BC43C4E417C0;
+	Tue,  1 Dec 2026 09:08:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8293D603CB;
+	Tue,  1 Dec 2026 09:08:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 351AE11EA0AF0;
+	Tue, 01 Dec 2026 10:08:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796116108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/wSDl5Ec379F6JOmnq89IotCj89o0SXFLy+kS51INwY=;
+	b=iSXIv0Lar3OVRWfTa4tpzYLh0QcuOUSRiqyifAQMYjqH/RNVrwBYq61FNVDpVw4uiitCky
+	9WSO0eT0/AISdJVY5fQv3gR2ZXC76pKvBQoiVFQ5VUOiXqq7JhbFVStjZkFVevMJHdYoJL
+	5JcHpoy4bmhlGjVFVUz3SCILrWMJTI3r6q9KYlBwV1cYGIx/8ce3rrhYSsxXdcdZV/BM4f
+	7kFg8VzspdjGqZywFMWZNiXPxH5uqno/xrukj894dM/zUYRxK2+DzgqSSRV6j2VeUAaq73
+	aUtlqaL6wA+Uq1b7HaZfCoNh+tzXOMxw22akWWUjgHaPoBJDOkfbgBwWiLTx6g==
+Message-ID: <237a9b5170ecbda43074cfb07b3eb04458dc1b9d.camel@bootlin.com>
+Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
+ reset_lock, pci_rescan_remove_lock and pci_slot_mutex
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Lukas Wunner <lukas@wunner.de>, Qiang Yu <qiang.yu@oss.qualcomm.com>
+Cc: Will Deacon <will@kernel.org>, Lorenzo Pieralisi
+ <lpieralisi@kernel.org>,  Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	
+ <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
+ Herring	 <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Nirmal
+ Patel	 <nirmal.patel@linux.intel.com>, Jonathan Derrick
+ <jonathan.derrick@linux.dev>,  Frank Li <Frank.Li@nxp.com>, Manivannan
+ Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>
+Date: Tue, 01 Dec 2026 10:08:18 +0100
+In-Reply-To: <awyT2eWWL12bLxcH@wunner.de>
+References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
+	 <awyT2eWWL12bLxcH@wunner.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Yannick FERTRE <yannick.fertre@foss.st.com>
-Subject: Re: [PATCH] drm/stm: ltdc: create blend mode property
-To: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, Dario Binacchi
-	<dario.binacchi@amarulasolutions.com>, Philippe Cornu
-	<philippe.cornu@foss.st.com>
-CC: <michael@amarulasolutions.com>, <linux-amarula@amarulasolutions.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Daniel Stone
-	<daniels@collabora.com>, David Airlie <airlied@gmail.com>, Leandro Ribeiro
-	<leandro.ribeiro@collabora.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Maxime Ripard <mripard@kernel.org>, "Pekka
- Paalanen" <pekka.paalanen@collabora.com>, Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>, <dri-devel@lists.freedesktop.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>
-References: <20261028131823.2649142-1-dario.binacchi@amarulasolutions.com>
- <5dd92812-f44c-47aa-a8e5-94b0c1fd018a@foss.st.com>
-Content-Language: en-US
-In-Reply-To: <5dd92812-f44c-47aa-a8e5-94b0c1fd018a@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008AB:EE_|DU0PR10MB5725:EE_
-X-MS-Office365-Filtering-Correlation-Id: e8bde30f-f7da-4391-e372-08df4f8a8c0f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|36860700016|376014|7416014|1800799024|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|11063799006|261026140227099003|261028144727099003|261021135927099003|261021121427099003|261022105027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: ImIdfVcllONQV8iZeJ0RZxtcoOjrgRlNoVJgdT6pGOH4ftdrWNQ5EZo8GECM0fBgg+bCf8ktrMk4AgfKCO2UP68c8ZK8tx/7+6wseRi2qzoQZlw/EyBLsIa1yCJDoMnzZXhGk2unzynQI57zMrOv8wb+IsmmsqrfAib38byDFRKWU8H5FmxFZdz8Supfji2Uu82tumDKny2T/FT6ERjeBZnSoTwKWzVtUj3fmKOgik9e2wIRWn8sxs9kidmBLr+oCKFktNLF+v2hvrolPkNo4JaTGJBExrvubsOd4zH6AlXr1oHj5p39Puzw20J4+MbZjaDC6b4EL4vMtiylKD5X82NznyZkqwjbCz3dDHYOdO98/5IfT3BL6uwhSKjqtwmXXfQvA2dtmVMbl1Yw1akXvbPzfeYUNJTxLHVIvU9vSBY5bQPo+/RsFu0SsRqhBxX843p7D7zmYQZ32yYxc47g0mGUzYNSW5ogSQoHdzIUo1vEbLGeZU4X6OBKSZPnRtlKvw46MxeVQ0VEyPlNYHHlphoPaAoRemIeSi37Po2Quc0bxNFzOvIQPHQhpietJtFlp9uN4TM7n0E3BjHq5QypMPSoLGprkwYlaZONHISxY4A4gw4IQa+4/qB7YVw9FQWSI8MF8ZgP6hotMQZQpePJQAfbxiwO29Cv3cJUSgrafsp2C0ejLq/Xkee+OJNorjsnbU/aSejQ10N5ytfBRHViJg==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(376014)(7416014)(1800799024)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261026140227099003)(261028144727099003)(261021135927099003)(261021121427099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 3aYIsM6cWv0Pcf3bTB76LHJ3U02pEX6cJt+UC3RTLe9ULgx3elwXR4DIwIc0vq03fD2DHZNtRVUPblv7XP9GtmuOsIa3MKmP2QbZJFeiRGVHbRlD6gUzwMh9/mVQc6lVASHhPO6vSTc727WMriQHJOsWlLtJFFN4q7i0ZjMBqxdr0za1d3LtWNqPkVNDBd8sass/mXXZtwFc8d+AztWU7XhTAUdQwJYPReRb18HesTz1/R4lwtAwPbwlGSGF07AOyCoHq4Nf+w5f8teHPs/b2lF2YBUcsOPm60moQf/ngWVADbPxoW2OTfFRmSQYfX/8PlBnFUg6YxT8SKEKut9U3cESWHTkJFMtdZfWjSlHT1stog49k6mE/vlHDuTzfj3lAKemgn9YeM+Uzi2jKSPghJTjwznvMJf4uiEddAaABwWYVMOHZEvukaQnhL/snyk/
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:07:38.2630
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e8bde30f-f7da-4391-e372-08df4f8a8c0f
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008AB.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB5725
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_010748_097148_01F29427 
-X-CRM114-Status: UNSURE (   5.99  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261201_010834_224627_0163A63D 
+X-CRM114-Status: GOOD (  13.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,43 +85,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dario,
+Hi Lukas,
 
-thanks for this patch.
+Le dimanche 29 novembre 2026 =C3=A0 22:06 +0100, Lukas Wunner a =C3=A9crit=
+=C2=A0:
+> On Thu, Nov 26, 2026 at 12:26:45AM -0800, Qiang Yu wrote:
+> > Commit 5b3f7b7d062b ("PCI: pciehp: Avoid slot access during reset")
+> > introduced ctrl->reset_lock to serialize a Secondary Bus Reset (SBR)
+> > with the pciehp code paths that read the Link Active and Presence
+> > Detect bits, both of which flap during an SBR.
+> >=20
+> > pciehp_ist() holds reset_lock across the whole event handling,
+> > including enumerating or de-enumerating the hotplugged devices. That
+> > nests two PCI core locks inside reset_lock, each taken in the opposite
+> > order by a concurrent SBR, causing two AB-BA deadlocks.
+>=20
+> It looks like you're trying to fix two separate deadlocks in a single
+> patch.=C2=A0 Can this be split in two patches?
+>=20
+> > A Root Port reset from link-down recovery takes them the other way
+> > round, pci_rescan_remove_lock -> reset_lock (the boot path, via
+> > pci_host_probe(), takes the same reverse order):
+> >=20
+> > =C2=A0 qcom_pcie_global_irq_thread()
+> > =C2=A0=C2=A0=C2=A0 pci_host_handle_link_down()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_host_reset_root_port()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_lock_rescan_remove()=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 # pci_rescan_remove_lock
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_bus_error_reset()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_reset_bridge=
+()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_=
+slot_reset()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 pci_reset_hotplug_slot()
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 pciehp_reset_slot()=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # down_write(reset_lock)
+>=20
+> Why is it necessary to lock rescan/remove for a reset?
+> This looks wrong.=C2=A0 I suggest removing pci_lock_rescan_remove()
+> from pci_host_reset_root_port().
 
-Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
-Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Manivannan said in the v7's cover letter [1]:
 
-Best regards
+"Added pci_{lock/unlock}_rescan_remove() to guard pci_bus_error_reset() as =
+the
+device could be removed in-between due to Native hotplug interrupt."
 
-On 11/20/26 12:27, Raphael Gallais-Pou wrote:
-> On 10/28/26 14:18, Dario Binacchi wrote:
->> After commit 860e748bddcc ("drm: ensure blend mode supported if pixel
->> format with alpha exposed") we get warnings at boot:
->>
->> stm32-display 48010000.display-controller: [drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend mode not setup. Please fix.
->>
->> The LTDC blends the pixel formats with alpha by straight alpha, the
->> only mode implemented in the driver. Create the blend mode property
->> with DRM_MODE_BLEND_COVERAGE only.
->>
->> Fixes: 860e748bddcc ("drm: ensure blend mode supported if pixel format with alpha exposed")
->> Signed-off-by: Dario Binacchi<dario.binacchi@amarulasolutions.com>
->>
->> ---
->>
-> Hi Dario,
->
-> Reviewed-by: Raphaël Gallais-Pou<raphael.gallais-pou@foss.st.com>
->
-> Best regards,
-> Raphaël
+On the pciehp side,
+
+pciehp_unconfigure_device()
+  pci_lock_rescan_remove()
+  pci_stop_and_remove_bus_device()
+    pci_remove_bus_device()
+      pci_destroy_dev()
+
+So if you don't get the unscan lock in the reset path, which can happen in
+parallel, you risk a use-after-free.
+
+Cheers,
+-Paul   =20
+
+[1]:
+https://lore.kernel.org/linux-pci/20260310-pci-port-reset-v7-0-9dd00ccc25ab=
+@oss.qualcomm.com/
 
