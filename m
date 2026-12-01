@@ -2,116 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38EBD606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367E5606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 15:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RUJ5RVaq;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SH7PSlgR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VeAUnRuR;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GcJmrzsJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=; b=RUJ5RVaq4s6/iNar1/r3J3/fsk
-	ltN7isNnjKy8nZESikDoI5HiYpm1VuLyhBFoZg2EXugAcvbmvreVL3elqLjHgQgwVjVLjeaI9vc6u
-	AafCt3H4gITYyk4f7q9KrvFzuuAuQoyd/gSGwn1EoFwy0+otq6h2XFtuAkPIpzJzUBWf31o3tajQb
-	jA5grGHjOy+DJfSpAklknv8WzkTzu9Vw7uHplaQJ0HqzsA61NPHyWOqLMsJDo3gDHs6oc9Ujz7w2n
-	YLLLq6rqUiO7t/2rqkec4SpjU23lqFwbUUWQHZ1ouUq67KLGrSJ6X14oTnbNpDdKu4va/uQoMjhWD
-	+ptNGGYw==;
+	bh=e6YV/4uyJhth/kaV168gXeOYv+nCUks1qHs2WojToZg=; b=VeAUnRuRpIn0r9y+PbG6cMCY6W
+	qm1wUf54pk6XpUw+7Nom0r2F9JA1lrUGk1i5NeHIzUMi8Mc3CxUmJIhR7vcxhe75RnYuc2r9XjbU9
+	eatSFj2QKoHx1oHvgwbxg1tncBI9LpmHkPSyImOEItm92IMBXkSLp7dFN3c0xHqu13HAEOV9yRV3t
+	z1T72xWhR+qOvCZ/svfanLe2aOzK3MKA2u77rL8+ua7clZsEVmXjewA4d2N+MiFIN+lCKf3qdVwwI
+	YzHMXUmPSCWZCaKSJJKiG89PmIeeFDRRuBTlRoJYE8WeS4Wmoy3kXUbzmb5JV7FExifxCIzBg95Xc
+	SCcOYtOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQ6I-00000008cRF-0nIv;
-	Tue, 01 Dec 2026 15:49:02 +0000
-Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a])
+	id 1xYPT6-00000008UNO-0m3r;
+	Tue, 01 Dec 2026 15:08:32 +0000
+Received: from mail-pl1-x647.google.com ([2607:f8b0:4864:20::647])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQ6F-00000008cQA-4Blb
+	id 1xYPSr-00000008U6v-49zm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 15:49:01 +0000
-Received: by mail-ed1-x52a.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso2693495a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 07:48:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796140137; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mMU3J+/XmPkBNu8kFZgvrEE+txcyr/4qzsCZbzZ9s8BS/ek/GTcT4It+vGxP30n06P
-         k8gyoPr490F5sR7woZEr9a5AHBiYvJQEwTsJuw17yjVSZyqjqyWpdwlndI5kDURPYBGG
-         yYPwAzVMxrYVM1wEsxOphgrZbMseWgAbgrjp8Nf6AlH8mXa/2XyLYwnfh0SPEqE6xC+y
-         iAIlVwSgQT/2FO8q1d7IbXB9+rVx6sFIfzmaoIUiB1ItAQNPzIdwo23iCOzGr6HlY9Cs
-         3/US6gvYoeS2nvbkx8oSHQ0D9oDWNU2jQhrw9jJMZaVh5LKAnCFEKyOgk6lGC5biksk7
-         TRDA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        fh=MMbUBUPQazvAaflVN4uunoaLV6+h0XcSluc1GLOGn/4=;
-        b=gvN4E6Tk9y9jDTCP0G/j0+ht0TN9hpKEzX51UzAI+PVC8S2B71th4g9HFQcGEDdOHw
-         j6T8QzwZUavntQoRHJeXrTPv68gbRJqFuvPYveX+lv5236zr+vqwdyVvBWn11OY2sfUu
-         TMJ7D7KvMo0+XfzVAq1PfI5Djgslw1hA6FesGBegxkNA0v5yQlhfF09F2YBiMTK4mLNW
-         aRodD6K7M+VttnIeeFCwm+KtuIKeawW7OTJUCPAGtFHE/qpE+vh7S6UbH9MAnKrR6DaW
-         R/KaX2yLEptlOMdekU/fyZvZC3KCRKI4xj4ZkmI9zeqJVJTAhpxM7pVLwj5AXVaXb/J5
-         hg5A==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Tue, 01 Dec 2026 15:08:29 +0000
+Received: by mail-pl1-x647.google.com with SMTP id d9443c01a7336-2f1426c0ee8so32306575ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 07:08:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796140137; x=1796744937; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796137696; x=1796742496; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        b=SH7PSlgRH48TdLv0nvVx38YDaXF0tVyC3nfXr0VCRvtwwboK09jg4z/RCPHmBSkc0j
-         E8qCgPk0EScSkDXu9voHv2tMofcQCF/OIRwsPbPInheTaBZNUmXPkvuWewhC8+XZ0aLG
-         oN15eVvYdmBTEHwcTb4fbzvXRlhZq9VJhOBJm6+ozjbuegH6AjkY4Uq3GaZXBEK2EQKY
-         DKRvjw3R4ueriJVj7wEorY+B2Ynx2jFjVazeIdeNl3bQvAyvu9OavCqhZ7/8Z8oJwk8H
-         TVhr8Ar7k1pJ389X5NT1sGTGeMevmQ7U5hxdFLh9tBvvyr3ojZZEIf4fsI5Y9JwJEsWz
-         PrbA==
+        bh=e6YV/4uyJhth/kaV168gXeOYv+nCUks1qHs2WojToZg=;
+        b=GcJmrzsJ+g2dAo2kyX2SioZk+8PpNbCoGP3tO5JBJMvGeBs52sKqg35F2tsHO4HO/i
+         kDvUDGR7/fjiU7Kno/Uu6WmGt6RyDCGou2FKTnoLIWeNktpnQfIQgvreRAVNEX7+j8hi
+         xYueI0RYdhx7cri7pXc2YdeTJPj6Bti15QxdIapoIKFAiRH/aLFmkYji9gIjSx0d3StK
+         Ukyi77FICoZSs6sPErs0M+wuEMgffTngZk3l19NWX/MUxVsVkU+N+6Cu/1gJiVnrorR2
+         Tmo08tEU/6wh+C1nlw3j+gBd6+24H4o+H1z2DmRmX58WIilErPQVVnSw32/+JWc3C58a
+         UDaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796140137; x=1796744937;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=R7SC3lWJ9wuu3H+d2K55/FDy6GovIHQl2s6O8ASQvOk=;
-        b=QfASvLSv7rcloRwRz6pAa9zhsLtV/xg8g4YT6ivXS7VujNF6j57mnmkWL0ADArdm1f
-         srVcaPcPfn8R+TG8uUvCLqPFkAIH1sK2NGCY5F9E6ve+GpyFAOMxMyIHeBF++386i/yh
-         blySW6U9+lqRPipb/xTxkJY0MnFLkgDj5kySoZqQXgh1BnKcCmxWloxSE4Mip+Rv0Wof
-         F8hI71+tT373G5zVI7ABKHcNNshsyTzsSfKQDlViQH2CO5Zpdxa4+QvjGu21VhSUoT+w
-         D6dumVvirgm08XtC7/1Ct3Mp+NJTP0fbGUnnzIpspvcBib+VPB3OkWoAtwwD0SrcabFe
-         ebhA==
-X-Forwarded-Encrypted: i=1; AL+hErFPhHUF1UpQFpdHjXPlKgbm8CkMX4nRydXoagrz6tKGGAKX9+UazKZg6yZZs7bDui31pz25oXQENCszF0/J/X9s@lists.infradead.org
-X-Gm-Message-State: APuU4Z9nNO92UodfjTAMOkL7stSmT+8CdoetCUrM/ow40kGiisQRGGa9
-	WUFIinfXQGkf93tFH9Qd5g9dEluHjbutUUt3ZgzTZainwwodxIMpy1WOwaHD0HY2SiJoYr0PE1X
-	xGQS0TqpK2WtRK28epXs4vQj43vKLpP8=
-X-Gm-Gg: AZFdTZekJ+xfSnKk84/QLjp66ZN1UI4EKW6UnlYXfLAMibPTyWpHwZx2dTz1VmVHsig
-	ohBD3UHHAfI9A2GhDTV50w0sn/rvqhh5JxS5IEelueTeHBl0n6M4PyyFpNVETJBjS+UMWwNhQjg
-	b/OGwpPnb3qdrnVuPB67AKBWt6NIxTsweCFWZo9ct5qHil7y6eOBmpTAwSXz+09QMdRiaEJSjQ2
-	8CcXNJvWWn2Ck6Ru+DTQMNbgSzwwmwadxrorNbiMK7mhPzKuqd3E/xgpfvXqzk/h+Cd7Wb24Bxn
-	jr8bx8dYWky3Gp4hHIkrpyDx4QmcPIdCwu6B9wV2WqPEbn5LYj+hxxbt3B9n5BWxXv8hCNNC60h
-	MW8wdP0vAmknQh2pBuqxRHSjgNwP/8iXAFX9BYanh0+P3vKv+sEFKsaat
-X-Received: by 2002:aa7:db4b:0:b0:6b3:c089:5806 with SMTP id
- 4fb4d7f45d1cf-6ba37c7bea7mr18823509a12.4.1796140137370; Tue, 01 Dec 2026
- 07:48:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796137696; x=1796742496;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e6YV/4uyJhth/kaV168gXeOYv+nCUks1qHs2WojToZg=;
+        b=Ae/RZW484qbStmZ9BSpFrNxxEtq6Ad5kZ5enqJSSowO77I2Cw3Dcmco7WfKC/EY0gd
+         YiNmROohINqH3RYrNgLz1DS8RKd5BEHQiFG4qt9IG5IEWgUZ+lqiavwZz+citio5gSrg
+         ToWYIScp7spAPOp5lPc91knv+mn8xhtZMzTy4y3qqd+hZWEh+uzM0VX4NiwSr9ZcrEL0
+         wUc49xMCVTzDt3wDppsbTyNHgZVdkLkOR9zYpKKSQ48pzrYBVbHWA0mjWMnHLUtPkjds
+         kRR4Ny3ytFlYHrHHcHKT7x24dVwwRnKHtfajA3lGLwkGh2vxJQ8eOxJQ8oLsGsvXBGbS
+         tlzA==
+X-Forwarded-Encrypted: i=1; AL+hErFBor4II4f5Y91fbhuTE4T5Xx88aVanubsSqWYvMzjf13EGoB6C6A3axBdW9UPpcijqdU88cEH5Qv7RRqgRdqIq@lists.infradead.org
+X-Gm-Message-State: APuU4Z+DGbwYecinz1kwX5PJNC/tMI1TsK2ZD+j3KsHvl00OXxxPvxMy
+	2Yfr/P+stmNq2TkZ5H1hZVYWnCKO5tH2anc4LqZ5QImB5hIN8WdqovXlxZhhUVZGl929EVdHW6T
+	OcfTQsylpZnXZZ6DKuE8c+A==
+X-Received: from plge8.prod.google.com ([2002:a17:902:cf48:b0:2e9:5b68:4b7d])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:f683:b0:2f1:1e93:9f23 with SMTP id d9443c01a7336-2f11e939fd7mr141170995ad.49.1796137696242;
+ Tue, 01 Dec 2026 07:08:16 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:07:52 +0000
+In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv>
- <CANAwSgRaHubdh8o5Zd3k5Sa_jf5fWuEuCXqbQu7gGL71MwC+8g@mail.gmail.com>
- <20261119-re-anand-rockchip-hib-rails@iav.lv> <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
-In-Reply-To: <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com>
-From: Anand Moon <linux.amoon@gmail.com>
-Date: Tue, 1 Dec 2026 21:18:39 +0530
-X-Gm-Features: Aa3M54r5Fj_kTFXof30h4-4Olweua9OHWb47UKVSSb3Cx0_If3yCoWgWm9WOlzg
-Message-ID: <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
-Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints in D0
-To: Igor Velkov <iav@iav.lv>
-Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-	Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>
+Mime-Version: 1.0
+References: <20261201150801.2239894-1-jthoughton@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201150801.2239894-11-jthoughton@google.com>
+Subject: [PATCH v4 10/18] arm64/mm: Align vmemmap to maximal folio size
+From: James Houghton <jthoughton@google.com>
+To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@arm.com>, 
+	Linu Cherian <linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
+	David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Nanyong Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, 
+	Frank van der Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>, 
+	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_074900_060589_1E221D5F 
-X-CRM114-Status: GOOD (  27.07  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261201_070818_056805_7CE1556B 
+X-CRM114-Status: GOOD (  15.50  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,128 +97,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Igor.
+With CONFIG_VMEMMAP_OPTIMIZATION, compound_head() derives a tail page's
+head by masking its address. This requires the head struct page of every
+folio to be naturally aligned to the folio's vmemmap size, up to
+MAX_FOLIO_VMEMMAP_ALIGN.
 
-On Thu, 19 Nov 2026 at 13:33, Anand Moon <linux.amoon@gmail.com> wrote:
->
-> Hi Igor,
->
-> On Thu, 19 Nov 2026 at 11:54, Igor Velkov <iav@iav.lv> wrote:
-> >
-> > On Thu, 19 Nov 2026, Anand Moon wrote:
-> > > It looks like we aren't disabling all the PCIe regulators (0.9V, 1.8V,
-> > > 3.3V, and 12V)
-> > > during suspend and re-enabling them during resume.
-> > > Shouldn't we power down all of them on suspend and bring them back up on resume?
-> >
-> > This patch keeps the rails as they are: suspend_noirq() already turns
-> > off only vpcie0v9, and the other rails stay on from probe to remove.
-> > The 3.3 V and 12 V rails power the endpoint; cutting them in suspend
-> > loses the state that the PCI core and the endpoint driver expect to
-> > keep in D3hot. Doing that would be a separate change.
-> >
-> Makes sense. Thanks
-> I will check the disable and enable regulators to help with this issue
-> and will update you.
-> > --
-Since we tear down the clocks and PHY on suspend, we should also assert PERST#
-before cutting endpoint power and clocks, and disable all PCIe
-regulators to keep
-their enable reference counts balanced across suspend/resume.
+On arm64, the vmemmap is offset by memstart_addr, which is only aligned
+to ARM64_MEMSTART_ALIGN: as little as 512M with 64K pages, where 16G
+CONT_PMD hugetlb folios exist. VMEMMAP_START itself is sufficiently
+aligned for all supported page sizes and VA sizes.
 
-Could you give this patch a try? My RK3399 dev board is currently broken,
-so I can't test it myself.
+Raise ARM64_MEMSTART_ALIGN to cover MAX_FOLIO_VMEMMAP_ALIGN, and assert
+at build time that VMEMMAP_START is suitably aligned. This is a no-op
+until arm64 enables HVO, which selects CONFIG_VMEMMAP_OPTIMIZATION.
 
-$ git diff drivers/pci/controller/pcie-rockchip-host.c
-diff --git a/drivers/pci/controller/pcie-rockchip-host.c
-b/drivers/pci/controller/pcie-rockchip-host.c
-index 5b071bdc4f90..ef5626c145d6 100644
---- a/drivers/pci/controller/pcie-rockchip-host.c
-+++ b/drivers/pci/controller/pcie-rockchip-host.c
-@@ -841,6 +841,16 @@ static int rockchip_pcie_wait_l2(struct
-rockchip_pcie *rockchip)
-        return 0;
- }
+Signed-off-by: James Houghton <jthoughton@google.com>
+---
+ arch/arm64/mm/init.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-+static void rockchip_pcie_put_vpcie(struct rockchip_pcie *rockchip)
-+{
-+       regulator_disable(rockchip->vpcie0v9);
-+       regulator_disable(rockchip->vpcie1v8);
-+       if (!IS_ERR(rockchip->vpcie3v3))
-+               regulator_disable(rockchip->vpcie3v3);
-+       if (!IS_ERR(rockchip->vpcie12v))
-+               regulator_disable(rockchip->vpcie12v);
-+}
+diff --git a/arch/arm64/mm/init.c b/arch/arm64/mm/init.c
+index 4e7682dfe366..c3e937b842aa 100644
+--- a/arch/arm64/mm/init.c
++++ b/arch/arm64/mm/init.c
+@@ -35,6 +35,7 @@
+ #include <linux/kmemleak.h>
+ #include <linux/execmem.h>
+ #include <linux/arm-rsi-cmds.h>
++#include <linux/vmemmap-optimization.h>
+ 
+ 
+ #include <asm/boot.h>
+@@ -92,11 +93,22 @@ phys_addr_t __ro_after_init arm64_dma_phys_limit;
+  * in the virtual address space.
+  */
+ #if ARM64_MEMSTART_SHIFT < SECTION_SIZE_BITS
+-#define ARM64_MEMSTART_ALIGN	(1UL << SECTION_SIZE_BITS)
++#define ARM64_MEMSTART_BASE_ALIGN	(1UL << SECTION_SIZE_BITS)
+ #else
+-#define ARM64_MEMSTART_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
++#define ARM64_MEMSTART_BASE_ALIGN	(1UL << ARM64_MEMSTART_SHIFT)
+ #endif
+ 
++/*
++ * With CONFIG_VMEMMAP_OPTIMIZATION, compound_head() masks the address of a
++ * tail page to find its head, so the head struct page of every folio must be
++ * naturally aligned to the folio's vmemmap size. The vmemmap is offset by
++ * memstart_addr, so memstart_addr must be aligned to the largest folio size.
++ */
++#define ARM64_VMEMMAP_OPT_ALIGN						\
++	PFN_PHYS(MAX_FOLIO_VMEMMAP_ALIGN / sizeof(struct page))
++#define ARM64_MEMSTART_ALIGN						\
++	max_t(phys_addr_t, ARM64_MEMSTART_BASE_ALIGN, ARM64_VMEMMAP_OPT_ALIGN)
 +
- static int rockchip_pcie_suspend_noirq(struct device *dev)
+ static void __init arch_reserve_crashkernel(void)
  {
-        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-@@ -857,13 +867,17 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
-                return ret;
-        }
+ 	unsigned long long crash_base, crash_size, cma_size = 0;
+@@ -218,6 +230,8 @@ void __init arm64_memblock_init(void)
+ 	/*
+ 	 * Select a suitable value for the base of physical memory.
+ 	 */
++	BUILD_BUG_ON(compound_info_has_mask() &&
++		     !IS_ALIGNED(VMEMMAP_START, MAX_FOLIO_VMEMMAP_ALIGN));
+ 	memstart_addr = round_down(memblock_start_of_DRAM(),
+ 				   ARM64_MEMSTART_ALIGN);
+ 
+-- 
+2.56.1.839.g22a8290db9-goog
 
-+       /* Assert PERST# before cutting endpoint power and clocks */
-+       gpiod_set_value_cansleep(rockchip->ep_gpio, 0);
-+
-        rockchip_pcie_deinit_phys(rockchip);
-
-        rockchip_pcie_disable_clocks(rockchip);
-
--       regulator_disable(rockchip->vpcie0v9);
-+       /* Disable ALL PCIe regulators (0.9V, 1.8V, 3.3V, 12V) */
-+       rockchip_pcie_put_vpcie(rockchip);
-
--       return ret;
-+       return 0;
- }
-
- static int rockchip_pcie_resume_noirq(struct device *dev)
-@@ -871,16 +885,18 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
-        struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-        int err;
-
--       err = regulator_enable(rockchip->vpcie0v9);
-+       /* Re-enable ALL PCIe regulators first (12V -> 3.3V -> 1.8V -> 0.9V) */
-+       err = rockchip_pcie_set_vpcie(rockchip);
-        if (err) {
--               dev_err(dev, "fail to enable vpcie0v9 regulator\n");
-+               dev_err(dev, "failed to set vpcie regulator\n");
-                return err;
-        }
-
-        err = rockchip_pcie_enable_clocks(rockchip);
-        if (err)
--               goto err_disable_0v9;
-+               goto err_disable_vpcie;
-
-+       /* Re-initialize PHY, release PERST#, and train PCIe link */
-        err = rockchip_pcie_host_init_port(rockchip);
-        if (err)
-                goto err_pcie_resume;
-@@ -899,8 +915,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
-        rockchip_pcie_deinit_phys(rockchip);
- err_pcie_resume:
-        rockchip_pcie_disable_clocks(rockchip);
--err_disable_0v9:
--       regulator_disable(rockchip->vpcie0v9);
-+err_disable_vpcie:
-+       rockchip_pcie_put_vpcie(rockchip);
-        return err;
- }
-
-> > Igor Velkov <iav@iav.lv>
->
-> Thanks
-> -Anand
-
-Thanks
--Anand-
 
