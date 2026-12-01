@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D01606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 08:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361C8606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 08:30:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PoE5JZkE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCGXWjtZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z1Oa6p+m;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZV/Ev+3E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7m1vvHcDDhI0gmauJJxt/i3+h6Km1K1H0906QkCwAzk=; b=PoE5JZkEj2I/lb0u8NiGGQAubg
-	XIm2z4AY71ANBlWh5sA4ATUF0sZykBWh5tzDMt0SBlWslEVlG/8ea4EPVsO65IBNn84hyVr6GgnWK
-	jzdlPVoV+2ZMuqxTYTz5CkrYZo2KyDq8kFxFUBa30zdOrf2qYnS5V+drTXzw2qSy0CXzldvHv5T0W
-	kQdhoJENABn7Ro02Bs/Zzsdwl+mbwDNFbzyGMvL4JJZH7p/pzhW3IiDBjuxPVNVy/lvR5zUeAyLGm
-	2bdN6W1UURhRX2lVzhoSjWejngpDL8Cz75qWb+/jybC/tAewBOM1KqHqBEljSS/xtYTYpraGKRYfl
-	X9XHKugQ==;
+	bh=Q1YSOcyPav8YpaHePMalUSx1OWVXI+ju2RyUSccIXWw=; b=Z1Oa6p+mP9+bd5qqpUNOp+0uVg
+	TJUnjoSSRzQVWZ82ZQBnKEzLQzW2eJzntSp/TtbrgpgPDuurMmWWspryY/R3iYUbaLh843mksBnoY
+	rsKRJnbabjq1yZYtgsOUe1UtW3Ua6FUeOTdsohNoLCbv/BWW9CtQ29cStGAKQAqLDgQ1/1k3UslcW
+	6n4ctlYWrIUYQCElfNkaKGiY2OYjQ7wBf9blOKhxOkv8E9FfosecZwQtZgX4I2btVmeuAkKmbkkk+
+	tihfaMSR4vzcOUQCYtPJIplqafOzFsTGCmKnud60GdYL9GSXk1Fpfli//8cnvu4b+yfGSKWmrBOaF
+	OcRpqM2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJFl-000000070wb-3yet;
-	Tue, 01 Dec 2026 08:30:21 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYJFt-000000070zJ-0LR2;
+	Tue, 01 Dec 2026 08:30:29 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJFl-000000070vz-13kQ
+	id 1xYJFp-000000070yP-1rx7
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 08:30:21 +0000
+	Tue, 01 Dec 2026 08:30:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E027440762;
-	Tue,  1 Dec 2026 08:30:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0C98E442C0;
+	Tue,  1 Dec 2026 08:30:25 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796113820;
-	b=O/SKciyihZ4IahDZgRfp0ENtHO9f2x+xvsMsi8A9Mbo3LG1rIIXDWb7JxQ+bxCiSPSAs
-	 Z+rbuz+XC52HBmhRJkH3EfWJ2ou0ryYMDXVfIXThmSUqowd1hsSWXpWhpeGXy0y57MGt1
-	 NB2yJHLOVfGL94iamn3LB/38bUgdzbFAh/hipywxRA2P6iar9JV4Xf3QPktGTpFIzcTVY
-	 5V1PFeKoYCQZ/owPaAZxu+NYBb2eg8TwXc0qrywmf3BC/zsc8tuh2zYa32OhuDIdBJ5mz
-	 +6wicRGI2F7NVde3ldD+kdEu7Y5I8tonV1W1tpULhrC4WymAUI357WeFNw9F18a9hnA==
+	t=1796113824;
+	b=xa5EgIywq/x7RxAHD/f9lcrEgDx7fVM+jVFHjCgUHLIMw5nv2Z6Z3MPE4QlH+/tASaMG
+	 aUTxBM6qNFFzqbCpSHDei33qxekC0UAQDSNoAFSOy/3sHt+7zwkXdxqbhrpjSPQo+RADo
+	 LXVlg/7IEsKn39byFERSn5efq24wNAMAd99RXzdp0UjI7jHgWZ9Jx2wxC0oIZpIIcABbJ
+	 3wvcKB8Zr5s3ZnlpLiXHnARAZEZQZC5ZP1J/RmdLzB1bEezX5CVVZ0FETMG3KBuGUc1m/
+	 T9z+DSP10O31dU/MAYZtI55D3cVxeXCF/go6TCH4HvFpl3oaZCuQGI++wd/uCYTaQow==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796113820;
+	c=relaxed/relaxed; t=1796113824;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7m1vvHcDDhI0gmauJJxt/i3+h6Km1K1H0906QkCwAzk=;
-	b=hDIyl/MkVIMCtfrQFNlaxY73NyhKSJeTbIvKhpJdgLYJOBQNmqy74xWcQsWzngulbK0L
-	 +inoHNn1aqbasi/K57sDvetyShu4zGYrl98p9ZNcKXECmxTgGABi2r62whkFpwj8s3mLN
-	 NvU068bAs1pDcoRZgeeN5UapQEjp0PbKob7fJqfwcW0qIAL3/tPCscL+sN6p8V3wrI2Bg
-	 GnygRqCnZc+s7Yl4wnZ4CW3znkojTAFtfdIyojXKPXC0j8hrVg/6wavuF/24yRtUyUzM7
-	 vBybDStd2qP9G9UQJqAov18PKqqPDNgsssO7ATTB8QRi9DvKI6bIR1jhT9olxmODFzQ==
+	bh=Q1YSOcyPav8YpaHePMalUSx1OWVXI+ju2RyUSccIXWw=;
+	b=YHSsqOt7ss/Dj6cVu+owvrjihJ2q3DjNVyJTb209wHnGzNxUM+t4hJ/yrY4F9l00qKeM
+	 15IXt+Gh3KDixP/O+AOllMcF5SckAkSDCmdI+3OxKBrhCvhVpq8PP0tY8Ognc3d+6gPKn
+	 Azufy6FJxt5Tmnlc+zmIioWFjH0TQKpdJJvBtZphF+9d+pn6V7wzFsovcfj6KqpqCVu9Q
+	 gK2qnD6r+uQye7Lbn3KqUEUyhygAi1eB62YjChWX/9fooFVFOLJe+g4oMJwhFLq9BGiiU
+	 WrNRsPRX2HVbx6Oz5Uumk7tTsKPS0DrepSwRMLaWRF3fia7hEIvYTJJT6EafwoMaIew==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6717B1F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id 81E0A1F00898;
 	Tue,  1 Dec 2026 08:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113820;
-	bh=7m1vvHcDDhI0gmauJJxt/i3+h6Km1K1H0906QkCwAzk=;
+	s=k20260515; t=1796113824;
+	bh=Q1YSOcyPav8YpaHePMalUSx1OWVXI+ju2RyUSccIXWw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fCGXWjtZJB2fMuSoMDqxOVOfGCjYRu/2Lq926MhNNFK7rDkRFaMceYVb+53Y8v2NU
-	 pAfvb76CUzSeQsxkOP7DlyLEHYpmTyDEupVFGnEJJ9x91punzSBnzLs93ZFMMPeOqP
-	 SmlcjHFQE2/EwwPv6xrVEDlhzuEeGh+hZ30I6ZT9x4RA3qFg9k7/6FbR71DriAU39X
-	 4UP8Ve1Hse92ezPrgWIUONekxQGdYlvfojfmpTonw0J8N/r/Ywcj4rX28z5kIkB16Y
-	 NXEbr0BDuovsGf0UAL6dbLayfbganYdqua1S4sGSeCTzIt+XIPS2jUUhs9PXrosHC6
-	 U6IOL2iJ1Ft4Q==
+	b=ZV/Ev+3EBfn5rbQYkEvR4d40422SRDq3AW77TKgSU5YJRoH6IjTTwrd3M/hyekHyC
+	 aEBKUNQgPrspwPCUYWVl2GRlJaVj4O4STJhN/2BV+eUfdgVNKZCpXtg2/9dfZ8yX7q
+	 Uni96NEpyRqt5xb7a9ZY/3C+8dsf9kQ6QNd5iFfVprB7IF+hs9EZoBaNSTQKuFKpc3
+	 80JIF5oQYbD2zBmnrthQko7+xkgAIFTikn3fP4ja8tX+LsPnTo/U8SKWWRvINQXa0W
+	 QRpX3cW8yPKg9DNkPFnFNdKe9QIVNddEWjT0IEjB9QpW0JMde3EOQvRfvR91Ycf4S9
+	 nWBBPhAC+OuiQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DD5284EC69;
-	Tue,  1 Dec 2026 08:30:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0DC034EC6F;
+	Tue,  1 Dec 2026 08:30:14 +0000 (UTC)
 From: Raffaele Tranfaglia via B4 Relay <devnull+raffaele.tranfaglia.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 08:30:10 +0000
-Subject: [PATCH 1/2] KVM: arm64: vgic-v3: Don't truncate the redistributor
- region index
+Date: Tue, 01 Dec 2026 08:30:11 +0000
+Subject: [PATCH 2/2] KVM: arm64: selftests: Test redistributor region
+ indices above 255
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-vgic-rdist-index-v1-1-1a2264239600@gmail.com>
+Message-Id: <20261201-vgic-rdist-index-v1-2-1a2264239600@gmail.com>
 References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
 In-Reply-To: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -98,11 +98,11 @@ Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
  linux-kselftest@vger.kernel.org, 
  Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113813; l=1492;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113813; l=2104;
  i=raffaele.tranfaglia@gmail.com; s=20261011; h=from:subject:message-id;
- bh=8lf+55TZIm4mW5j3m/ztJlxjqgiOO1p5JvNQ+39uXz0=;
- b=QDiadISJNiFz6M6ieHWJQI5UbZDANcUOu3vkWP4egUOlgya8Hm1uSDJjnzsU8ZfIHwgK9XAV3
- 5xHPKG91hW8AwSzj7HxYq4PBOn+mOAfvmt7TBZ8eYgQwr1APLGPEKJd
+ bh=be5TfSDZpCG7mo6o9M/ZFcgh3pZYxjgqFpaD4tyos18=;
+ b=mRD2NOdvGGo0GEIoV5ogmRZeAG2QRY90F06IylhY2+gtD1mfC5TLV9e+Ld20ryXxDCN6Zxn1S
+ B8UWsiAV/MjA0ZOsAUw4kZ/jYCciNk2FWfzOVLi3JHOyYb3msEnr6Yi
 X-Developer-Key: i=raffaele.tranfaglia@gmail.com; a=ed25519;
  pk=mweuSGNM6vguCTdqa+aiHwMXdgk70suj2wolzCp6XGM=
 X-Endpoint-Received: by B4 Relay for raffaele.tranfaglia@gmail.com/20261011
@@ -130,41 +130,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 
-Keep the index of a KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION attribute in a
-u32 instead of a u8.
+Check that KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION uses the whole 12-bit
+index field: registering the first region with index 256 must fail with
+-EINVAL, and reading the characteristics of the non-existent region 256
+must fail with -ENOENT. Before the fix, index 256 aliased index 0 in
+both cases.
 
-The index field of the attribute is 12 bits wide, and the redistributor
-region helpers take a u32 index, but kvm_vgic_addr() stores it in a u8.
-Indices from 256 upwards therefore alias indices 0 to 255:
-
-- reading the characteristics of region 256 returns those of region 0
-  instead of failing with -ENOENT;
-- the first region can be registered with index 256, and is then
-  recorded as region 0, although the first region must use index 0;
-- region 256 can never be registered, as its index is checked as 0.
-
-This was found by an AI coding assistant during a review of the
-KVM/arm64 ioctl paths.
-
-Fixes: 04c110932225 ("KVM: arm/arm64: Implement KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION")
 Signed-off-by: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
 ---
- arch/arm64/kvm/vgic/vgic-kvm-device.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/kvm/arm64/vgic_init.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-kvm-device.c b/arch/arm64/kvm/vgic/vgic-kvm-device.c
-index 1c205cb1361f..8bb9508b7a64 100644
---- a/arch/arm64/kvm/vgic/vgic-kvm-device.c
-+++ b/arch/arm64/kvm/vgic/vgic-kvm-device.c
-@@ -149,7 +149,7 @@ static int kvm_vgic_addr(struct kvm *kvm, struct kvm_device_attr *attr, bool wri
- 	case KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION:
- 	{
- 		struct vgic_redist_region *rdreg;
--		u8 index;
-+		u32 index;
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_init.c b/tools/testing/selftests/kvm/arm64/vgic_init.c
+index 5a30f3cb039b..5752ddedbaf8 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_init.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_init.c
+@@ -274,6 +274,13 @@ static void subtest_v3_redist_regions(struct vm_gic *v)
+ 	TEST_ASSERT(ret && errno == EINVAL,
+ 		    "attempt to register the first rdist region with index != 0");
  
- 		r = vgic_check_type(kvm, KVM_DEV_TYPE_ARM_VGIC_V3);
- 		if (r)
++	/* The index field is 12 bits wide: 256 must not alias index 0. */
++	addr = REDIST_REGION_ATTR_ADDR(2, 0x200000, 0, 256);
++	ret = __kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
++				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
++	TEST_ASSERT(ret && errno == EINVAL,
++		    "attempt to register the first rdist region with index 256");
++
+ 	addr = REDIST_REGION_ATTR_ADDR(2, 0x201000, 0, 1);
+ 	ret = __kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
+ 				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
+@@ -346,6 +353,12 @@ static void subtest_v3_redist_regions(struct vm_gic *v)
+ 				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
+ 	TEST_ASSERT(ret && errno == ENOENT, "read characteristics of non existing region");
+ 
++	addr = REDIST_REGION_ATTR_ADDR(0, 0, 0, 256);
++	ret = __kvm_device_attr_get(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
++				    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
++	TEST_ASSERT(ret && errno == ENOENT,
++		    "read characteristics of non existing region #256");
++
+ 	addr = 0x260000;
+ 	kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
+ 			    KVM_VGIC_V3_ADDR_TYPE_DIST, &addr);
 
 -- 
 2.56.0
