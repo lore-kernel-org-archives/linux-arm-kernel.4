@@ -2,79 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A8C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:02:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC1F606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=glWx6E5z;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bpKhh3nS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vWGioSxB;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PN/J+ZIO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iTbtF7KLTIao5yl/vGCaKQT2LL0t2rTSXud3CdYgX0M=; b=glWx6E5z1iSOVv
-	QZD7gzq1WTCoAU4zkqI6gBsCsrlAqIioyGAD6/JDEIiG9scPJaKjGs3s6ltg3+qxkL0Zs9n6QXpKt
-	La89Y66dzAi8QMbjbN3p53+98KVXumNG5BqAPzqnr7PYJdWRwU8SKKQ6rsRLXG35xtlVhLYUnN5gp
-	FSZTXHLaQ/Enzw6gd++VoU5iAxYvGOgyydutanUcKuk5tSl/XL3z7fY/CC7xgGFErzFKKaoZn/dul
-	3xdZ9Nj8a01JzzNjPYnmFIWUyHXCAONPdDgoMnmOtsfC9QH2VuksYKZD3VI1PIn6fra4q9yq1yDbq
-	3tolZW6taHIdB2nHAKsQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=q9V+nqafQ+B8ing4yDjICkT8sunuLD8OCx8w9VjxgAU=; b=vWGioSxB4u50SYauqS6wAEndbP
+	C5cAv+8kaofFUluHxDXtjLVA7xfLxJ5NHPb6LlA/05P02wBjV05HOm84SfpIi7mupn759eEoCGcT6
+	5sn1POqTiRA0KE+CQnB21E7gahRWgFUUfEJMKDk+pKZvOmyoQexGn8+XRV5Sn5M3608mavybeuPJk
+	cQc2FQx7ZqJFc/6J7Td7LMip1Y1wzABvgJY+b8/FbxrkYVi2jRyuHQorNmIlgIshImhaf1opAZW32
+	O9RvCjxbePAMruwuznFSUQYZUnJ90Iy92kNgunPfeOZZVRJ1HnI4A6YQH6xjsCBbXD0WN0iyl76Hw
+	z5c73XQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQJB-00000008e6k-2KmE;
-	Tue, 01 Dec 2026 16:02:21 +0000
+	id 1xYQJe-00000008eE1-0UO2;
+	Tue, 01 Dec 2026 16:03:02 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQJ8-00000008e5a-3Wxk
+	id 1xYQJb-00000008eD8-3oJT
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 16:02:21 +0000
+	Tue, 01 Dec 2026 16:02:49 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8302C152B;
-	Tue,  1 Dec 2026 08:02:09 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C5AD03F7D8;
-	Tue,  1 Dec 2026 08:02:09 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2607D1516;
+	Tue,  1 Dec 2026 08:02:44 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D20043F7D8;
+	Tue,  1 Dec 2026 08:02:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796140932; bh=09tyU7qE/4te+b/nCD9jox49VqxOBj2ZJBa8vMX4eWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bpKhh3nS0tlINSnK6pT5TC66JLpJCKva2wSUn8WHaBfT1SIiL19EoJRA+qSb/7FNy
-	 Xwow+G0G49sMeQB05kerQkBJUp57jdrK0WRh0+cpgY5i+Mj6nvXLdr7D8TJ987VaQH
-	 GeZB4ZG9Q06ZL76HeGBx1ZdA00kwlrBe3WmfEDRM=
-From: Leonardo Bras <leo.bras@arm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
+	t=1796140966; bh=zPk3QhBrBjZaRItuI1xlOAUBzHpX9dVTv2s0k5w4r10=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=PN/J+ZIONUzyTGhsAkll53nDXY/1CbIfjiAi27olSvgUubRNnTv2t4YyZxmXs1cY7
+	 1bAbYaQSUFIuxK82YOjfwJWwIhXf5kjf3hQdOnHXrVXCDaBxsWLDQTrB3b/eFggBrF
+	 OlIjkc77UkSpFUZRQb/cVAFod1DFnQOyi5guf1TE=
+Date: Tue, 1 Dec 2026 16:02:40 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: jai.menon@datadoghq.com
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
-Date: Tue,  1 Dec 2026 16:02:07 +0000
-Message-ID: <aw7vT-B0rd2Uslu2@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <aw7rJOsiwosVoKse@gremlin>
-References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin> <aw1mDe8J1w3C6EE2@LeoBrasDK> <aw2plpf6T34llnBK@gremlin> <aw7aBZ-WHK6VY0bl@LeoBrasDK> <aw7rJOsiwosVoKse@gremlin>
+	Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [PATCH] arm64: csum: Fix carry loss in ip_fast_csum()
+Message-ID: <aw7voDqXAXD-PMpA@arm.com>
+References: <20261130-arm64-ip-fast-csum-carry-v1-1-009f6a39adad@datadoghq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-arm64-ip-fast-csum-carry-v1-1-009f6a39adad@datadoghq.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_080219_698803_DB93FE57 
-X-CRM114-Status: GOOD (  17.01  )
+X-CRM114-CacheID: sfid-20261201_080248_011857_4E18F17B 
+X-CRM114-Status: GOOD (  19.85  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,36 +69,80 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:53:53PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 01, 2026 at 02:30:29PM +0000, Leonardo Bras wrote:
-> > Sure, an even better idea, as it simplifies things :)
+On Mon, Nov 30, 2026 at 03:32:57PM +0000, Jai Menon via B4 Relay wrote:
+> From: Jai Menon <jai.menon@datadoghq.com>
 > 
-> Thanks :)
-> 
-> > I suppose it won't negatively impact throughput, but it would be nice to
-> > see some numbers. (it can be even faster :))
-> 
-> I think in general we're fairly safe in terms of any perf impact since the topup
-> only tops up if you need to, and assuming further page table mapping that is
-> going to happen at some point in any case.
-> 
-> And in any case, the conditional is now wrong (it was hidden in the 40 magic
-> number before), and I'm not sure it's possible to reasonably add another
-> expression to the if().
-> 
-> I will try to get some numbers though regardless and see if there's anything
-> impactful there!
+> ip_fast_csum() accumulates the trailing 32-bit header words without
+> end-around carry. Overflow of the 64-bit accumulator produces
+> incorrect IPv4 header checksums on TX and false checksum failures on RX.
 
-Since it will be testing for less stuff, I suppose it will be actually 
-faster :P
+Thanks for this. The bug is real and we should fix it, but it's probably
+not urgent for -rc. I think it's really hard to hit in practice based on
+my analysis with an LLM: it needs the high 32 bits of the first 16-byte
+sum to be all ones, which for an unfragmented header means e.g. a source
+address ending in .191.255 (DF) or .255.255 (no DF), together with one
+specific IP ID. Linux recently started sending DF packets with ID 0,
+which never triggers it for a unicast source.
 
-Thanks!
-Leo
+When it does hit, it's a packet drop, not some permanent communication
+failure.
+
+> All five arm64 checksum KUnit tests passed with GCC 15.2 and Clang 22.
+> Reference checks covered all valid IPv4 header lengths, all byte
+> alignments modulo 16, and both byte orders.
+
+Could we have (as a separate patch) a KUnit test that exercises this
+carry loss? Just to show its status before and after this patch.
+
+> diff --git a/arch/arm64/include/asm/checksum.h b/arch/arm64/include/asm/checksum.h
+> index dc52b7336..d32969b16 100644
+> --- a/arch/arm64/include/asm/checksum.h
+> +++ b/arch/arm64/include/asm/checksum.h
+> @@ -23,18 +23,25 @@ static inline __sum16 csum_fold(__wsum csum)
+>  static inline __sum16 ip_fast_csum(const void *iph, unsigned int ihl)
+>  {
+>  	__uint128_t tmp;
+> -	u64 sum;
+> +	u64 sum, tail;
+>  	int n = ihl; /* we want it signed */
+>  
+>  	tmp = *(const __uint128_t *)iph;
+> -	iph += 16;
+> +	tail = *(const u32 *)(iph + 16);
+> +	iph += 20;
+>  	n -= 4;
+> -	tmp += ((tmp >> 64) | (tmp << 64));
+> -	sum = tmp >> 64;
+> -	do {
+> -		sum += *(const u32 *)iph;
+> +	while (--n > 0) {
+> +		tail += *(const u32 *)iph;
+>  		iph += 4;
+> -	} while (--n > 0);
+> +	}
+> +
+> +	/* Feed the pair's carry into the tail addition, then fold its carry. */
+> +	asm("adds\t%0, %1, %2\n\t"
+> +	    "adcs\t%0, %0, %3\n\t"
+> +	    "adc\t%0, %0, xzr"
+> +	    : "=&r" (sum)
+> +	    : "r" ((u64)tmp), "r" ((u64)(tmp >> 64)), "r" (tail)
+> +	    : "cc");
+>  
+>  	sum += ((sum >> 32) | (sum << 32));
+>  	return csum_fold((__force __wsum)(sum >> 32));
+
+I'm not keen on inline asm if we can avoid it. I think we can use
+__builtin_add_overflow() or something like accumulate() in
+arch/arm64/lib/csum.c.
+
+-- 
+Catalin
 
