@@ -2,46 +2,46 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA48606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:38:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B434606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qm0cH20B;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdETD80f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DGtokTu4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQIIbLtt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dasx14zow8fTlua03EdSW1uWI4cYJlhPWAbHnG8oxSs=; b=qm0cH20Bz40Tbb
-	x7A4ottvLnT9uvuJHfoI1++rgpLB1dDMWs5MPd4dJW+vTgB+kLAsvf8YK378MYbJhN7Tfsx7Qww9N
-	rP3uWW3fQSYJzPKXXQPslVJRXnUkUPzf9t/YRMiVeg6P2l7OsveOnb7YHORRnzhwigfkdN205Q/CQ
-	sguiRsra3fIHc1qYauYQFvvP/5Q7+Gj4004QPNBBhY005OroNIy6Tm1fuUDnqn0ZN4YqPixfzjVUI
-	FdFAsZPMJgqg5rRAeKC/DLsWUuXov7GB+0nZAyLQsNIhZxZw6IBhXYK53L9OxRCpTxRi/urV5w2h5
-	ct4ezgKUE4z07+eEYSfw==;
+	List-Owner; bh=CaAvHZ9puYYh1ckbjdN/xQ1/2KEkg1kycF3NkZ34JWU=; b=DGtokTu41MAdRF
+	7Plsa3cGmVHMr5owzhJlWnv9vsZ2c/htfevVIzCnH9u43XPRvVY262SfwAVoIGknHho4IyEyizFjE
+	IXdimaF9LsHZUxjZ5EWN7zkVZwEAeAipFaH+G75hjkFcW64IyQQ8XTFdcs+m8K7jqxVisDKElzknz
+	YAXTe69pnanye12tyDFXCy+6H66+lTbPC8DwnwOuIzSZ0Caw3DZS7L2Fm722ub/rUqL5qhehZTp0B
+	FeqdTpFUAtOgSAu1r9SIrfZbemHd9PPteLFSCgIBIvagtiljF+NW/7A+fZEvQMqmqRvlfQDXRO/aG
+	AAZLH5k4b0eeMdC4QT9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFTr-00000006au6-3arM;
-	Tue, 01 Dec 2026 04:28:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYFOf-00000006WUA-1Had;
+	Tue, 01 Dec 2026 04:23:17 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFTF-00000006abh-47fL;
-	Tue, 01 Dec 2026 04:28:02 +0000
+	id 1xYFOd-00000006WSk-3uZz;
+	Tue, 01 Dec 2026 04:23:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B3CC143317;
-	Tue,  1 Dec 2026 04:28:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599151F0089A;
-	Tue,  1 Dec 2026 04:27:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 09F706191F;
+	Tue,  1 Dec 2026 04:23:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319701F00925;
+	Tue,  1 Dec 2026 04:23:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099281;
-	bh=dasx14zow8fTlua03EdSW1uWI4cYJlhPWAbHnG8oxSs=;
+	s=k20260515; t=1796098994;
+	bh=CaAvHZ9puYYh1ckbjdN/xQ1/2KEkg1kycF3NkZ34JWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GdETD80fH51iR07FUcwy5SB1KIlQf0IhxIsLzcF+pOlDyfRU59J5IgDRsNKkJXHFc
-	 GPGrHNZkJpxVgEAs6ajjC9xSa9y/D4/dMUQ4He61U4DTtqgofjtQcxg3XOrCNttV+R
-	 o044VUNhp20FjZtrZILnMWNYK2SY0nbF4O1mVKULaKQerRLXfo9agXwI3zNluKlfWJ
-	 5Wzir7iviUnSh8P9I0cJV3x15LhG8VCUxHobBbm6UGil98n/Tj/6VjxIk1DI0jABtz
-	 qaGGjA61rZEqBEehn3eDx+cooWkZOuuLeoL9TUrLX34nlEqoWqcyTnMPMFRt+m8N76
-	 mxp7cpRjNihMw==
+	b=gQIIbLtt5lRVN7Oa+z4+7RhsKVYtLUYBL8zWxy1wxFFvalUSR8sw52iZ0PDoux0hC
+	 Y05rWhto+BksDlAhHaDvb7HPbd7vEhsZiy9zn2tq4IhhXXFh5cEoqyj3LzxaxZV80d
+	 zEHah8Z1z3mM+i78cDckPBJnYy//oPbpQuJ8lNiJGUGjSJcreXvURUmA89K3SY1fZj
+	 gRxuwwaaCAPdyWe3iNClfLiVaMk//44UPzhUdYhXrW9us50BF7v6J6+4XxNKsuel6x
+	 utumUIyD+rIGB/kAaOqY/iAItaBBzq/QFksVtTFmZdAsoE68hYOmyiE/tB9mY9NG6h
+	 ryFP/F2nXbXCg==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -74,9 +74,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 19/22] arm64: Mark the stack unwinder helpers notrace
-Date: Mon, 30 Nov 2026 20:21:58 -0800
-Message-ID: <20261201042201.3199928-20-song@kernel.org>
+Subject: [PATCH v3 03/22] bpf: Mark bpf_spin_lock helpers notrace
+Date: Mon, 30 Nov 2026 20:21:42 -0800
+Message-ID: <20261201042201.3199928-4-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -101,150 +101,102 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 0fbcd8abf337 ("arm64: Prohibit instrumentation on
-arch_stack_walk()") made arch_stack_walk() noinstr, and made the inline
-functions it calls __always_inline, so that it cannot be instrumented:
-lockdep calls it through return_address(), and a kprobe on it crashed
-the kernel. The helpers in <asm/stacktrace.h> and
-<asm/stacktrace/common.h>, such as stackinfo_get_irq(), on_task_stack()
-and unwind_consume_stack(), are still plain inline functions. With
-clang, an arm64 defconfig build has out-of-line copies of several of
-them, called from arch_stack_walk(), arch_stack_walk_reliable() and
-arch_bpf_stack_walk(). The copies are untraced only because inline
-implies notrace.
+Commit 178c54666f9c ("bpf: Mark bpf_spin_{lock,unlock}() helpers with
+notrace correctly") made bpf_spin_lock() and bpf_spin_unlock()
+untraceable, so that an fentry program that also takes the lock cannot
+deadlock. These helpers call the static inline functions
+__bpf_spin_lock_irqsave(), __bpf_spin_unlock_irqrestore(),
+__bpf_spin_lock() and __bpf_spin_unlock(). __bpf_spin_unlock() releases
+the lock with queued_spin_unlock(), which is a plain inline function on
+x86 with CONFIG_PARAVIRT_SPINLOCKS. The generic version is
+__always_inline. __bpf_spin_unlock_irqrestore(), __bpf_spin_unlock()
+and queued_spin_unlock() run with the lock held, so an fentry program
+attached to an out-of-line copy of one of them can hit the same
+deadlock. These copies are untraced today only because inline implies
+notrace.
 
-Mark these helpers notrace explicitly. No functional change.
+Mark all of these helpers notrace explicitly, so that nothing called by
+bpf_spin_lock() and bpf_spin_unlock() is traceable. No functional
+change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/arm64/include/asm/stacktrace.h        | 16 ++++++++--------
- arch/arm64/include/asm/stacktrace/common.h | 10 +++++-----
- 2 files changed, 13 insertions(+), 13 deletions(-)
+ arch/x86/include/asm/paravirt-spinlock.h |  2 +-
+ kernel/bpf/helpers.c                     | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/arm64/include/asm/stacktrace.h b/arch/arm64/include/asm/stacktrace.h
-index 6d3280932bf5..56d49234402d 100644
---- a/arch/arm64/include/asm/stacktrace.h
-+++ b/arch/arm64/include/asm/stacktrace.h
-@@ -22,7 +22,7 @@ extern void dump_backtrace(struct pt_regs *regs, struct task_struct *tsk,
- 
- DECLARE_PER_CPU(unsigned long *, irq_stack_ptr);
- 
--static inline struct stack_info stackinfo_get_irq(void)
-+static inline struct stack_info notrace stackinfo_get_irq(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_read(irq_stack_ptr);
- 	unsigned long high = low + IRQ_STACK_SIZE;
-@@ -33,13 +33,13 @@ static inline struct stack_info stackinfo_get_irq(void)
- 	};
+diff --git a/arch/x86/include/asm/paravirt-spinlock.h b/arch/x86/include/asm/paravirt-spinlock.h
+index 302bc2ba3a75..e064307b39bc 100644
+--- a/arch/x86/include/asm/paravirt-spinlock.h
++++ b/arch/x86/include/asm/paravirt-spinlock.h
+@@ -71,7 +71,7 @@ static inline void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
+ 	pv_queued_spin_lock_slowpath(lock, val);
  }
  
--static inline bool on_irq_stack(unsigned long sp, unsigned long size)
-+static inline bool notrace on_irq_stack(unsigned long sp, unsigned long size)
+-static inline void queued_spin_unlock(struct qspinlock *lock)
++static inline void notrace queued_spin_unlock(struct qspinlock *lock)
  {
- 	struct stack_info info = stackinfo_get_irq();
- 	return stackinfo_on_stack(&info, sp, size);
+ 	kcsan_release();
+ 	pv_queued_spin_unlock(lock);
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index cebf9d8dfe36..5a48308f9fa2 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -284,7 +284,7 @@ const struct bpf_func_proto bpf_get_current_comm_proto = {
+ 
+ #if defined(CONFIG_QUEUED_SPINLOCKS) || defined(CONFIG_BPF_ARCH_SPINLOCK)
+ 
+-static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
++static inline void notrace __bpf_spin_lock(struct bpf_spin_lock *lock)
+ {
+ 	arch_spinlock_t *l = (void *)lock;
+ 	union {
+@@ -299,7 +299,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
+ 	arch_spin_lock(l);
  }
  
--static inline struct stack_info stackinfo_get_task(const struct task_struct *tsk)
-+static inline struct stack_info notrace stackinfo_get_task(const struct task_struct *tsk)
+-static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
++static inline void notrace __bpf_spin_unlock(struct bpf_spin_lock *lock)
  {
- 	unsigned long low = (unsigned long)task_stack_page(tsk);
- 	unsigned long high = low + THREAD_SIZE;
-@@ -50,7 +50,7 @@ static inline struct stack_info stackinfo_get_task(const struct task_struct *tsk
- 	};
+ 	arch_spinlock_t *l = (void *)lock;
+ 
+@@ -309,7 +309,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
+ 
+ #else
+ 
+-static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
++static inline void notrace __bpf_spin_lock(struct bpf_spin_lock *lock)
+ {
+ 	atomic_t *l = (void *)lock;
+ 
+@@ -319,7 +319,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
+ 	} while (atomic_xchg(l, 1));
  }
  
--static inline bool on_task_stack(const struct task_struct *tsk,
-+static inline bool notrace on_task_stack(const struct task_struct *tsk,
- 				 unsigned long sp, unsigned long size)
+-static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
++static inline void notrace __bpf_spin_unlock(struct bpf_spin_lock *lock)
  {
- 	struct stack_info info = stackinfo_get_task(tsk);
-@@ -61,7 +61,7 @@ static inline bool on_task_stack(const struct task_struct *tsk,
+ 	atomic_t *l = (void *)lock;
  
- DECLARE_PER_CPU(unsigned long [OVERFLOW_STACK_SIZE/sizeof(long)], overflow_stack);
+@@ -330,7 +330,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
  
--static inline struct stack_info stackinfo_get_overflow(void)
-+static inline struct stack_info notrace stackinfo_get_overflow(void)
+ static DEFINE_PER_CPU(unsigned long, irqsave_flags);
+ 
+-static inline void __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
++static inline void notrace __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
  {
- 	unsigned long low = (unsigned long)raw_cpu_ptr(overflow_stack);
- 	unsigned long high = low + OVERFLOW_STACK_SIZE;
-@@ -76,7 +76,7 @@ static inline struct stack_info stackinfo_get_overflow(void)
- DECLARE_PER_CPU(unsigned long *, sdei_stack_normal_ptr);
- DECLARE_PER_CPU(unsigned long *, sdei_stack_critical_ptr);
+ 	unsigned long flags;
  
--static inline struct stack_info stackinfo_get_sdei_normal(void)
-+static inline struct stack_info notrace stackinfo_get_sdei_normal(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_read(sdei_stack_normal_ptr);
- 	unsigned long high = low + SDEI_STACK_SIZE;
-@@ -87,7 +87,7 @@ static inline struct stack_info stackinfo_get_sdei_normal(void)
- 	};
- }
- 
--static inline struct stack_info stackinfo_get_sdei_critical(void)
-+static inline struct stack_info notrace stackinfo_get_sdei_critical(void)
- {
- 	unsigned long low = (unsigned long)raw_cpu_read(sdei_stack_critical_ptr);
- 	unsigned long high = low + SDEI_STACK_SIZE;
-@@ -105,7 +105,7 @@ static inline struct stack_info stackinfo_get_sdei_critical(void)
- #ifdef CONFIG_EFI
- extern u64 *efi_rt_stack_top;
- 
--static inline struct stack_info stackinfo_get_efi(void)
-+static inline struct stack_info notrace stackinfo_get_efi(void)
- {
- 	unsigned long high = (u64)efi_rt_stack_top;
- 	unsigned long low = high - THREAD_SIZE;
-diff --git a/arch/arm64/include/asm/stacktrace/common.h b/arch/arm64/include/asm/stacktrace/common.h
-index 821a8fdd31af..d592e65db321 100644
---- a/arch/arm64/include/asm/stacktrace/common.h
-+++ b/arch/arm64/include/asm/stacktrace/common.h
-@@ -35,7 +35,7 @@ struct unwind_state {
- 	int nr_stacks;
+@@ -353,7 +353,7 @@ const struct bpf_func_proto bpf_spin_lock_proto = {
+ 	.arg1_btf_id    = BPF_PTR_POISON,
  };
  
--static inline struct stack_info stackinfo_get_unknown(void)
-+static inline struct stack_info notrace stackinfo_get_unknown(void)
+-static inline void __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
++static inline void notrace __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
  {
- 	return (struct stack_info) {
- 		.low = 0,
-@@ -43,7 +43,7 @@ static inline struct stack_info stackinfo_get_unknown(void)
- 	};
- }
+ 	unsigned long flags;
  
--static inline bool stackinfo_on_stack(const struct stack_info *info,
-+static inline bool notrace stackinfo_on_stack(const struct stack_info *info,
- 				      unsigned long sp, unsigned long size)
- {
- 	if (!info->low)
-@@ -55,7 +55,7 @@ static inline bool stackinfo_on_stack(const struct stack_info *info,
- 	return true;
- }
- 
--static inline void unwind_init_common(struct unwind_state *state)
-+static inline void notrace unwind_init_common(struct unwind_state *state)
- {
- 	state->stack = stackinfo_get_unknown();
- }
-@@ -99,7 +99,7 @@ static struct stack_info *unwind_find_stack(struct unwind_state *state,
-  *
-  * Return: 0 upon success, an error code otherwise.
-  */
--static inline void unwind_consume_stack(struct unwind_state *state,
-+static inline void notrace unwind_consume_stack(struct unwind_state *state,
- 					struct stack_info *info,
- 					unsigned long sp,
- 					unsigned long size)
-@@ -142,7 +142,7 @@ static inline void unwind_consume_stack(struct unwind_state *state,
-  *
-  * Return: 0 upon success, an error code otherwise.
-  */
--static inline int
-+static inline int notrace
- unwind_next_frame_record(struct unwind_state *state)
- {
- 	struct stack_info *info;
 -- 
 2.53.1-Meta
 
