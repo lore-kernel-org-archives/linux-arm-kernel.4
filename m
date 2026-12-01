@@ -2,74 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C670C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2150606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IyQqbw97;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtSEliFZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aKJ3rUN9;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eVP3drrg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Bgz2yv6viPJ42J38OXDkcpImcx+LlpbRkIFRFVq7Wlg=; b=IyQqbw976nw7Up
-	LlCR7HicBf2JiU/JokKREm/gAnQDgGU7pD2/gzvPA7gnLpCPQ14KJhLCIwu8vw+QdnUq+rU0WEozh
-	Ax41FnTobARI3jbu3JzO5mpn+nkSK7wWUmBh/xXl2Ajh8LZonhPGtQOVECDnA6ppnSPgTa3xYZjI6
-	6axrnv98+Mh93TUkRapCzLWccD2pwY+PPGD4hVwlNpDSzR21V86X8HAiWssOCbL/YkWA8DYTte0Jw
-	w9fwJ1CtBrnVjXunhflJ7Pp5QlYKuRxuPkwqJ99CBehaF7KSnDy8ZPq04PcqBLzl2GTENIz0nzaYB
-	Oi6ELXhPpYB5mryhgEEg==;
+	Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mLkTvcd7RMyelBFgdS+Ay6X1UkWZhqonaPEtQfmBfBs=; b=aKJ3rUN9k0LfYZiRAKhoR5Wvn0
+	zpmBwUs0ZD2VtQhUBU1uqulcvAocc+AKjZRBKeQB86EF1orWSEdbZzDc8cXgpk6hKs5iOxhpGlI50
+	IpbEquITKpluYTT6GEM9Ukts5iKo++aAc6+vGadgO2LSRBuEDmkammq8Q1mFwTdOP3aRyQH/LKDi/
+	0W9e776II5IB6aShkO7OZZ9vjDH5TBAqZTGbgRoT4AdDNDRucAQyGjUS7lU7mWDomPA0jSDMGeXWp
+	jIG9ZUSWcs4TbdSDo1YXAPNihaapHCJ1Q/0dzTpesLG99HG3WMrbqJ+xxUQPRSZuiZl63BtTjP74Y
+	ACvAkiTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMgI-00000007iXT-1Nqn;
-	Tue, 01 Dec 2026 12:09:58 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYMir-00000007j7H-2rcR;
+	Tue, 01 Dec 2026 12:12:37 +0000
+Received: from mail-ed1-x547.google.com ([2a00:1450:4864:20::547])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMd5-00000007i7R-39sJ
+	id 1xYMio-00000007j6A-2ZhU
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 12:06:39 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6FF4F453C0;
-	Tue,  1 Dec 2026 12:06:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E5D1F00925;
-	Tue,  1 Dec 2026 12:06:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126799;
-	bh=Bgz2yv6viPJ42J38OXDkcpImcx+LlpbRkIFRFVq7Wlg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=AtSEliFZhHPQ4uQMtZzc6bGQQaTf/P0hIXLASuR6osx15rN5DxTDZKtJ/uVE9tSyW
-	 EOfTk1eiSX1V0UZXMGUorGqvYbMQpyZplJiMUaCj7KjPCgzbMz2BzVO30nvpc+JWoj
-	 IX0VrGstt3kIF4WYgBKaPxZ9bMsBjAq4uKb1gEsLbKfPHNqJXrjsqRamHk5EPwXvtw
-	 sUod5VsfmdPcva9Fq/ZL21sSc3amywtsf2zfWWWJGH8ln15pjWmuZOT5/pk9YNj+aT
-	 9j6h6UFTBjKV9yxpE2FYq3zV4FSzI3SzS3cNbezoy6Y9Cwi9AciUKdmc2Oo0L9sIOY
-	 uekt230z2p0ng==
-From: Mark Brown <broonie@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Andrei Simion <andrei.simion@microchip.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, phucduc.bui@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261120094354.6814-1-phucduc.bui@gmail.com>
-References: <20261120094354.6814-1-phucduc.bui@gmail.com>
-Subject: Re: [PATCH 0/3] ASoC: atmel: mchp-spdiftx: Improve probe and PM
- handling
-Message-Id: <179606136223.253439.8176552535849064996.b4-ty@b4>
-Date: Mon, 30 Nov 2026 17:56:02 +0000
+	Tue, 01 Dec 2026 12:12:36 +0000
+Received: by mail-ed1-x547.google.com with SMTP id 4fb4d7f45d1cf-6a5d57a8d51so5358208a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 04:12:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796127150; x=1796731950; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mLkTvcd7RMyelBFgdS+Ay6X1UkWZhqonaPEtQfmBfBs=;
+        b=eVP3drrg6T2z4+f+ehYIQHgf5xSRtTPXrbImZ7qCEPZy7WffpDhLFvYFYi2DqZ8Iiy
+         rpgFHf/kB23ioglzUZh5x2PFjRsts7iGCiIMbMsDLi7ikUpAthg4pFBeX2iQxtz7bKUh
+         /wADFCknEvYLHGCjUN1jSkGlU3qHpUsdahqEc8PEdeT4GDNDBfGLuXki11r77u69+au1
+         S6yIXQtg2e5UCq2ZCgKHnWhEyMRBDk8vTUrd455rclNkS3hapkqzD9gcYcujhSenKRap
+         j9icNixhSCTz+WbXECjiVis95YbkfNH1sbCkfrVcGoFPtVOoWFYMbOzVwbH1bV//H8Mx
+         Xxlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796127150; x=1796731950;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mLkTvcd7RMyelBFgdS+Ay6X1UkWZhqonaPEtQfmBfBs=;
+        b=WewxDjQ1pqRUz9rGItQPlC4BpPzyCxVvbGHAboLDryBH3I/fo/ak3Glnp/V1JhHHoO
+         P6l9AsL4tsDds+rP2OcxTBRBP/IfenhzxkRJgDw694plYK4BYhhcmGSj8aqjpdRTRU/R
+         0nAxDK20F0akFHiJ+DSwsyhlBn0KSP5Sgjj8lHLKP6w0v7z2rGj7JWVYslsT4AY9RDgG
+         yBxWyntsjlCgg9kfmXabTtPtkiDR6iaka/rBbFjmQvEIhoX7vEziuudW0XqvtD6n1CcY
+         yxNm3L0Vf+PXL1AtWCxh1n7uOlaw5qOoktuagfnXPYADhXke98uAnEeL8qi1nme7O6ms
+         bO8Q==
+X-Forwarded-Encrypted: i=1; AL+hErGVx2nmqhe6oIMG8O55zkfW64+zQs4M+0hBZIt0y6wdbyEzkTaEpzQ1ibdmkhWuwgjENzwiRgBocA1NPdzZPTNs@lists.infradead.org
+X-Gm-Message-State: APuU4Z/th8rd4yjdUej3icYhfpv37xAXpw3YD0baVqDyWnFt9n3j5I8a
+	ugZDILM+GWibGyhZmb1+ENIlVDZu9yPuNMp7MIWf0Cs8Eh0tCAaFcLdDTuGx8qMtRIayBETVhZv
+	gZw==
+X-Received: from ejgy9.prod.google.com ([2002:a17:906:bc9:b0:c2e:8823:1722])
+ (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a17:906:2445:b0:c51:257b:6c3e
+ with SMTP id a640c23a62f3a-c513a84d6dbmr2352026666b.10.1796127149957; Tue, 01
+ Dec 2026 04:12:29 -0800 (PST)
+Date: Tue, 01 Dec 2026 13:11:49 +0100
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIAIW5DmsC/x3MMQqAMAxA0atIZgNtB0WvIg61JppBW1IRQXp3i
+ +Mb/n8hkwplGJsXlG7JEs8K2zYQdn9uhLJWgzOus85YTKSMSeOFx0VomBceluC491CbpMTy/L9 pLuUDUXrbNl8AAAA=
+X-Change-Id: 20261201-perf-prot-mte-0ffbf9bc2f7a
+X-Mailer: b4 0.14.3
+Message-ID: <20261201-perf-prot-mte-v1-0-4dc4e1da7460@google.com>
+Subject: [PATCH 0/4] perf bench mem: Add support for PROT_MTE
+From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Ian Rogers <irogers@google.com>, James Clark <james.clark@linaro.org>
+Cc: Ankur Arora <ankur.a.arora@oracle.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1649; i=broonie@kernel.org;
- h=from:subject:message-id; bh=2nw5HtLW3b3dP6F1gvf2ngvz3hqw8JsG/+kgKie4bOo=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dnh//RXbOF9VYudzyc8FFhHGT9KP2JTu//9P6OHNo
- PWu2pw7O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR82UM/2y+sYkKTLfZd2XV
- 9k+OB19Nsl3dkzJ17XrvC16yTz96mzxgZJik+33n9Gv8j+aoKdbKhq1nmsaeOOejV2PN/TvHA7i
- aWPgB
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_041234_666102_63D7C548 
+X-CRM114-Status: GOOD (  10.03  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,57 +95,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 20 Nov 2026 16:43:51 +0700, phucduc.bui@gmail.com wrote:
-> ASoC: atmel: mchp-spdiftx: Improve probe and PM handling
-> 
-> From: bui duc phuc <phucduc.bui@gmail.com>
-> 
-> Hi all,
-> 
-> This series improves probe error handling and simplifies runtime PM
-> management in the mchp-spdiftx driver. It also moves IRQ registration
-> after runtime PM setup.
-> 
-> [...]
+This series extend 'perf bench' to measure the overhead of mapping MTE
+Tagged Memory to userspace, which is useful when evaluating the impact
+of a change to page data and tag clearing within the kernel. It adds a
+new --prot flag enabling callers to pass PROT_MTE during mmap().
 
-Applied to
+Note that memcpy/memset are also taught about --prot as a side-effect.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+As a result, users can reliably measure page tagging through e.g.
 
-Thanks!
+  perf bench mem mmap -f populate --prot write,mte -s 128MB
 
-[1/3] ASoC: atmel: mchp-spdiftx: Improve probe error handling
-      https://git.kernel.org/broonie/sound/c/9d4bfe077aea
-[2/3] ASoC: atmel: mchp-spdiftx: Use devm helpers for runtime PM
-      https://git.kernel.org/broonie/sound/c/582d2686d230
-[3/3] ASoC: atmel: mchp-spdiftx: Move IRQ request after runtime PM setup
-      https://git.kernel.org/broonie/sound/c/fdec9546b1d3
+Tested with arm64 (GCC) and x86-64 (GCC and Clang) builds.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+(Applies cleanly to perf-tools-next at commit 4a7008f739a3)
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+---
+Pierre-Cl=C3=A9ment Tosi (4):
+      perf bench mem: Report why mmap() failed
+      perf bench mem: Pass bench_params to bench_mmap()
+      perf bench mem: Add --prot option
+      perf bench mem: Support PROT_MTE on arm64
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+ tools/perf/Documentation/perf-bench.txt |  21 +++++
+ tools/perf/bench/mem-functions.c        | 135 ++++++++++++++++++++++++----=
+----
+ 2 files changed, 123 insertions(+), 33 deletions(-)
+---
+base-commit: 4a7008f739a30ee4c22d9f21af362a5128f2628d
+change-id: 20261201-perf-prot-mte-0ffbf9bc2f7a
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+Best regards,
+--=20
+Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
 
 
