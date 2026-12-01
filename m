@@ -2,89 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1116606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3E4606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQKzlosN;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=JfAZ0b03
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LUm6WmC9;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dchswWOY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6GRx1Qgt5RNN24LrAxu/X91zNw7PTD3VJ2Z9OZK1vME=; b=uQKzlosNTQMioJX7psm+gjm6Tq
-	3ucgNGRqlHeJbCt8vyd35Vtrs2b8ahFez/PYVub5oxN5+RcoEnm3t7hsH+00vu/O1PyscxgGGt1XT
-	2cd+Rb/3YeevrIMyeBZQg5GWRo7Ng7WAobJ3N8jBn8Tmihm9SIiCqzRELtXs1jM7AL+TuLpp1u7JR
-	5BQJK9m8+BQrzpTq7HOy1b6vR7G7boy+jzwdOM6rg1M2sJrRRjQvgBg9mKI+xeYb/TeMqawEIPXqG
-	LRBmBEKp/rJWk2YkdWpCFQjxa7LpfX4Q5XCLUBTOztgWunGSVy9iE5G5GgxchbwGWzDN2hFINH2Pl
-	RYJF94XA==;
+	bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=; b=LUm6WmC9EqUmOy1pXYGwHIIWEr
+	mUSn7w9GlsquGF4uavM18ZjOIU7b2QZlAYK+R6RwkwFpPQVmy2NGBi8tK/jo03kmAMrIKSVGDM7jD
+	88oTtjr7q9ft2SMHKEojRboJ6I0Tewa9uNrYBnViS8p0xajeH/a2yKvIeIu3sxV5ilZ3bcJrn24gM
+	m7eHuUbdhMUyapsfK//07W0xGRsLJAObuH4uIGcfaGMMVLwsnIBKdkHy9pKpRsawc0kglI/zzNdT/
+	fCr1l4jgTDOBra3xADE6By1VIeyw0JT4WxSsK2tetP/xwYMhzTvKKtrfP+gv+/CiHtorpeoBtpO31
+	sX7It/lQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTXe-00000009EBD-0tYw;
-	Tue, 01 Dec 2026 19:29:30 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xYTei-00000009Ewg-3v4g;
+	Tue, 01 Dec 2026 19:36:48 +0000
+Received: from mgamail.intel.com ([198.175.65.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTXc-00000009EAI-1jcN
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 19:29:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796153365;
-	bh=6GRx1Qgt5RNN24LrAxu/X91zNw7PTD3VJ2Z9OZK1vME=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=JfAZ0b03J+82P8PpwXpQQ1xevxgJIEYox0gJmAmEeqXxK2mm+WmAR/hW/uZTxSWIo
-	 iwbPT6GO+azFa2UDthKk0nFMWvg5y2PykgrCxWCp17Tid9o0r5GFuBSWGgX3+ePbWS
-	 pZYHa8RZs+BjQbi5tOuBG677NFDW2MOya3dbDh0CoJSAbNiTSjrMR7Yp7v0zejGG/n
-	 ReUqvin3XVOMu7G6rWO7w5BL7XY4iK5CXlAHPTUUdG2dBQpq6JBu8a4AaSQOgjZPQG
-	 zaipN9e0SugEKAqUd/7h5exZe0G896TausGIOcvgORsNsk20BQNbjBC6VY8dhEObgM
-	 j/FRxDMk5OR1w==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4F6CC17E0883;
-	Tue, 01 Dec 2026 20:29:24 +0100 (CET)
-Message-ID: <e09d4f47a10f9e94b9d01b4afad5336dd57e6316.camel@collabora.com>
-Subject: Re: [PATCH 1/3] media: v4l2: Add V4L2_EVENT_BUF_PROGRESS to report
- progress of capture
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Siddharth Vadapalli <s-vadapalli@ti.com>
-Cc: mchehab@kernel.org, jai.luthra@linux.dev, detlev.casanova@collabora.com,
- 	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com, 
-	richard.leitner@linux.dev, jackson.lee@chipsnmedia.com, 
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	devarsht@ti.com, vigneshr@ti.com, srk@ti.com
-Date: Tue, 01 Dec 2026 14:29:22 -0500
-In-Reply-To: <265be1d1-317c-4831-b5c5-d59ffdd5630f@ti.com>
-References: <20261129132825.4031308-1-s-vadapalli@ti.com>
-	 <20261129132825.4031308-2-s-vadapalli@ti.com>
-	 <a531bccd7b36304f150d3c25cfc6f4fa74f2ccd9.camel@collabora.com>
-	 <265be1d1-317c-4831-b5c5-d59ffdd5630f@ti.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-vX25pJeH2EFUd/jqTLVc"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	id 1xYTee-00000009EwE-0zdI;
+	Tue, 01 Dec 2026 19:36:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796153804; x=1827689804;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=omn53Vu7VOFMH865Lv8+8JT5Fg/Q08DZ1IXOmh2xbhY=;
+  b=dchswWOY0JdqpOWZkF3ONRdQzQgCbot1g8TENeDy3jxww9ngNXlSSXb6
+   h8hKYGT4NcHVBQ5oNJ8PlZErwDU3AYMZFKd4zvmu07xuZC+DBHZfOzhSd
+   5DpqMUYiQKi3vHk6QjOffew3ne1Rm1onZG4hA7aCOHPW0abHtsyCyjesO
+   0phiNwlo7IP6Kl+bpdZREKoaRCXEVTzJlUAYeEG7vlcYu87gbPJaqFgPt
+   xgZ/gTj+/4XA+MVp61EhXyK9p04d+PUPxUjzB4t9vmRgwroSi+xQdKeWi
+   ZCr2Mcl6JiO7klrdUsUJ8KUY/XVKmV8nJheguCuEBbf+kh5LkUXaoO2Vu
+   w==;
+X-CSE-ConnectionGUID: GzZnZqf4SiyASLAAmxSBjQ==
+X-CSE-MsgGUID: 45ZTB6fcSgSKDhKSmheDDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4944737"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4944737"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 11:36:43 -0800
+X-CSE-ConnectionGUID: QfXIuWg7Rf6iB8D/7RLJSA==
+X-CSE-MsgGUID: DTDYLRjPShqxDi43RW7bOg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13305407"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa002.jf.intel.com with ESMTP; 01 Dec 2026 11:36:37 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYTeT-00000001djR-38CQ;
+	Tue, 01 Dec 2026 19:36:33 +0000
+Date: Wed, 2 Dec 2026 03:36:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+	bpf@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, rostedt@goodmis.org, mhiramat@kernel.org,
+	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org,
+	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com,
+	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au,
+	npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
+	ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 22/22] compiler_types: Move notrace from inline to
+ __always_inline
+Message-ID: <20261202033105.e8mULFe5-lkp@intel.com>
+References: <20261201042201.3199928-23-song@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201042201.3199928-23-song@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_112928_821575_214858AE 
-X-CRM114-Status: GOOD (  17.22  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_113644_355091_0BC01F20 
+X-CRM114-Status: GOOD (  11.07  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,94 +97,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-vX25pJeH2EFUd/jqTLVc
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi Song,
 
-Hi Siddharth,
+kernel test robot noticed the following build errors:
 
-Le mardi 01 d=C3=A9cembre 2026 =C3=A0 10:56 +0530, Siddharth Vadapalli a =
-=C3=A9crit=C2=A0:
-> > device caches can spawn a worker that will signal the fence when the me=
-mory is
-> > actually ready. On top of which, you can deliver the fence once the tra=
-nsfer is
-> > proven to have started, rather then when its complet. Sub-frame, unless=
- you only
-> > care about really slow devices, introduce very tight timing which only =
-dma
-> > fences will really cover.
-> On platforms where sub-frames work without DMA Fences (Hardware-Managed=
-=20
-> Coherence or ARM64 pgprot_dmacoherent mapping), I assume that the latency=
-=20
-> advantage is noticeable (as documented in the cover-letter). The usage of=
-=20
-> DMA Fences will cover other platforms as well, but that would defeat the=
-=20
-> purpose of sub-frames due to higher latency. Hence, a limited support for=
-=20
-> sub-frames looks better despite not being supported on all platforms.
->=20
-> Kindly let me know what you think regarding this and please correct me in=
-=20
-> case I have misunderstood your proposition for the usage of DMA Fences. I=
-=20
-> look forward to your feedback.
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-I really don't see your logic how DMA fence has **much higher latency**
-then polling for a V4L2 event. But let's me describe from a video receiver
-point of view what I had in mind:
+url:    https://github.com/intel-lab-lkp/linux/commits/Song-Liu/x86-paravirt-Mark-native-pv_ops-helpers-notrace/20261130-202140
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261201042201.3199928-23-song%40kernel.org
+patch subject: [PATCH v3 22/22] compiler_types: Move notrace from inline to __always_inline
+config: powerpc-randconfig-1000-20261201 (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202033105.e8mULFe5-lkp@intel.com/reproduce)
 
-- HW signals the start frame
-- As needed, update the sub-frame signalling (e.g. if it changed)
-- Emit one V4L2 event with an array of fences for each sync point
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202033105.e8mULFe5-lkp@intel.com/
 
-At this point, the buffer is empty, but userspace software can already
-start programming the lower half of the ultra-low latency pipeline.
+All error/warnings (new ones prefixed by >>):
 
-Software component would simply poll on the fence, like they would do for
-the V4L2 event. With the benefit that each thread can have its own poll, so
-you can wake directly in the thread doing the processing.
+   In file included from arch/powerpc/boot/../../../lib/decompress_unxz.c:242,
+                    from arch/powerpc/boot/decompress.c:37:
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:511:24: error: expected ';' before 'void'
+     511 | static __always_inline void rc_normalize(struct rc_dec *rc)
+         |                        ^~~~
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:530:24: error: expected ';' before 'int'
+     530 | static __always_inline int rc_bit(struct rc_dec *rc, uint16_t *prob)
+         |                        ^~~
+   In file included from <command-line>:
+>> include/linux/compiler_attributes.h:59:83: error: unknown type name 'notrace'
+      59 | #define __always_inline                 inline __attribute__((__always_inline__)) notrace
+         |                                                                                   ^~~~~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:8: note: in expansion of macro '__always_inline'
+     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
+         |        ^~~~~~~~~~~~~~~
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:552:33: error: expected '=', ',', ';', 'asm' or '__attribute__' before 'rc_bittree'
+     552 | static __always_inline uint32_t rc_bittree(struct rc_dec *rc,
+         |                                 ^~~~~~~~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:568:24: error: expected ';' before 'void'
+     568 | static __always_inline void rc_bittree_reverse(struct rc_dec *rc,
+         |                        ^~~~
+   arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c: In function 'lzma_literal':
+>> arch/powerpc/boot/../../../lib/xz/xz_dec_lzma2.c:626:26: warning: implicit declaration of function 'rc_bittree'; did you mean 'rc_bit'? [-Wimplicit-function-declaration]
+     626 |                 symbol = rc_bittree(&s->rc, probs, 0x100);
+         |                          ^~~~~~~~~~
+         |                          rc_bit
 
-For hardware component, ideally they handle fences in the kernel. This is
-true for all the GPU and NPU driver today, V4L2 is lagging behind. This
-way, driver can go as far as using dma_fence_add_callback(), and trigger
-the next block with the smallest possible latency really.
 
-To continue the video reveiver:
+vim +/notrace +59 include/linux/compiler_attributes.h
 
-- HW signal sync point 0 (irq), fence 0 is signalled
-- ...
-- HW signal sync point N, fence N is signalled
+    45	
+    46	/*
+    47	 * Note: users of __always_inline currently do not write "inline" themselves,
+    48	 * which seems to be required by gcc to apply the attribute according
+    49	 * to its docs (and also "warning: always_inline function might not be
+    50	 * inlinable [-Wattributes]" is emitted).
+    51	 *
+    52	 * The compiler still emits an out-of-line copy of an __always_inline function
+    53	 * when its address is taken or when it has external linkage. These functions
+    54	 * are often used by code that must not be traced, so mark them notrace.
+    55	 *
+    56	 *   gcc: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-always_005finline-function-attribute
+    57	 * clang: mentioned
+    58	 */
+  > 59	#define __always_inline                 inline __attribute__((__always_inline__)) notrace
+    60	
 
-You cannot really achieve all this with just the V4L2 event alone. Remember
-that this is how video games maximize their use of GPU hardware, its really
-mean to achieve the best. Another aspect is that fences can be safely
-shared accross process, where if you share you v4l2 device, you also give
-control over it, its unsafe.
-
-Nicolas
-
---=-vX25pJeH2EFUd/jqTLVc
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaw8gEgAKCRDZQZRRKWBy
-9OP9AQD0dMYY3Ve++zxTygl40OyeDAmYVPeRJ5uuzn5BzfjS6gD/X6M4sk+EbLg8
-vcEIDtEHD4j5GcrrM9F7zkZ0KTykfQo=
-=Mc0O
------END PGP SIGNATURE-----
-
---=-vX25pJeH2EFUd/jqTLVc--
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
