@@ -2,111 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1CF606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E433606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QU5MyOeW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kn8XxSY2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WvyXJv4U;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Eu9mI2vS;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=H9R4VJvc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=; b=QU5MyOeWLpnaId1rFCe7PfvdC1
-	uoJTf4+7gqKfybIu/EIPxly3Vbmw72iSuEXr6UA2nhZnIwejPIWSwfUmzf7MqDHLW/XmbT67QvC4y
-	5ZiXrGx+dCEnFINFy/ZrZTdCNc8qx8zrDl9j+lEAUxzk+3uaGzi25aZT5WCWzEUpvFFCl8hwo6A5o
-	HFNoKgJluF/CNyIhNh/zAd3C4m+raUTftl7aU2KTc8nNKjsQXYZNafLVmVtKPxGk1FdYB0sTMbUUT
-	2cR6K3johV2ZhKAHeqDpKjraGB3XnOnSY8GxZH5V7jHy3xa57ljLas8JYcMYPdSOPdc5QD+vXTyXe
-	yuIXB1wQ==;
+	bh=taIqHeJHjC2B3QTdCEDH3fM48eFodqtAWZBqv/xmAAQ=; b=WvyXJv4UrPkPKMhhxoRRJ9xJZl
+	91wAztF49lzXl4WXt64Ozsm2iAcrVoy07eOtiA2kwXI7KxySg/2UvY7F4YRFVuQar8G49ks72agQ6
+	e+fHqQHzF1SZkRcMcoWme8AdOdwgy9LKzmgigP76RDkc2/alVKxH2IHwxfNOpchrhhJgSv/i4eLEE
+	X4VqtKyE3+spy4R1+ILB+tQDhBSrQk1YnydJ5zblViZBLnIxFH1Dq2HoZJ8XJVvqg/5pE63lJWXhZ
+	zVy7h3oK+OudzJuwJWqmQjbybOi5klEDd038B4xSnaI1ZpS1s4WG6W346GYnWymOcxDUwURWYTOB1
+	nay1KLZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL5l-00000007Nzl-3j65;
-	Tue, 01 Dec 2026 10:28:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYL6y-00000007OXc-2VcM;
+	Tue, 01 Dec 2026 10:29:24 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL5j-00000007NzD-0NhK;
-	Tue, 01 Dec 2026 10:28:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B89DD44100;
-	Tue,  1 Dec 2026 10:28:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796120886;
-	b=ZsxAKUwPcUKlTSnj2EPko0bS3oW0oZyCKEUYMDixEMzNTCokLmnsUNVMm+LmG5abwXIa
-	 3Yb/d6e+z3iscxxd0QE2j3idn3xDjpcSjwlBFXntUiAp2bW61V5WJ7wh1jO8/qYY84Q0h
-	 fuZ74r9o/7AyjWbK9/mJdVDIqce0zq9IQmt3N4JTOVnc75oH5Tl2IhWSKV+eDoi3MjxDX
-	 R7JxhMt0BdwPC+zaR30ZjS3DzYDBzfbTife8f/YeWaxJqsmQ2WB9ae0BLvtICOol+0XFv
-	 Rs/MACE1onKAEwew9/V/XPYsThyKnMvy4fbsG2LmLSMCjwjSAr7e+RPS+GkUhL+pyJQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796120886;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
-	b=0XLbU3ZLmZhuy62XkU+M1AWWbbm+EOpZfodmxH1FTaR49pXlko1Vc4JsZh6a0B2c6dYt
-	 ERloEaSMxQGpmD6VP+KHLHxHAOPOFFvin+sKQ3V20cHS2B+kmnsjr8sNxWPyE761h4BqJ
-	 MYYiNQMyz63DQrXAww0yU6ED/+KsycvsevUl3Kv/ymF3614y0Kf1t+1kYzTJyAzAB4zcs
-	 JMIc5vG/utN25vI8Yv2/zBC8vtc8dQZEhCucs3a5mohiOQT6gkFj5as89DR6NvZjKBERP
-	 d19ApEhFJ0+7oAvQs7HEnNDJiGVybq8bXktqkNTZoIs1P9E976d3yX7NOpvsgrzuKIw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C95441F00897;
-	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120886;
-	bh=6cLkmBL3Hhnfx7r5kG5Y/lAoAZ4NdR+cRHV+8TgW6vQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kn8XxSY2znYpNgyre9OcInup6FtFAoDrhRjd6M/fQszl1C5cKSCtxpnqdhSeqXeDg
-	 BFEmft/2Zy60BYP+PC8Xiv9oF4jrPlzrPbdoQdhj9qLO4McsvyV/E2BTGCc0gpdcqA
-	 Ud+p7mxOZQqWkE5pSrUsmhFYZOt4sGJZJ6VxR/mNv7ubkorivyv/ypS2b3tnw8bA78
-	 U3YebtotV+0L6LvrdwiAsHYdkv/KFmZIYkObJzb3O3zcDgWpsTab2K9P+Vw87o80F0
-	 w4+tcktzXZszGvrBuLYcWpF5EBgNrrzdPQmjsUn5jStAVGLBl0/nbbtqzSmjVtMsMI
-	 P8ubT+fGNTr+w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 56B5D4ED14;
-	Tue,  1 Dec 2026 10:28:05 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:28:06 +0000
-Subject: [PATCH v2 2/2] drm/rockchip: vop2: Give each RK3588 video port its
- own cluster
+	id 1xYL6u-00000007OUb-3dLc
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 10:29:23 +0000
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQAK73856967
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 1 Dec 2026 10:29:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=taIqHeJHjC2B3QTdCEDH3fM4
+	8eFodqtAWZBqv/xmAAQ=; b=Eu9mI2vSksTsFkLA4p56wkbvuCB2WU2M+M/bjNUj
+	8cRiNeVLQLG4pvPhjyo6Z/OSHYRNtRXCAVfPuvIWkdd5S8hDvURbPZ157BfkHmJB
+	XzGMYkRQ7oLj8jJr6Ow8Qn9bg6DAAntwz3lUQ4yuLyoFYXktykfaBfRhMerWqgwU
+	8ixWS1k+RX2O6qy/b0PSXIZz3J15ssYQgq0oPPkwaJUcONlkDJFFDG721Dgr9uI5
+	hGNhmduQlfx1zOtJHuKWS4Gf1z1Bo7bY7w7t8vnjlgKuw1U8b6q7IDIftdrtoYW0
+	4t1Rj1wb4bpXi5ezFYlqM1Rwig6PG3hhuFU1G3H0friGRA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9tng0k54-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 10:29:19 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386a0f79047so12834252eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 02:29:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796120959; x=1796725759; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=taIqHeJHjC2B3QTdCEDH3fM48eFodqtAWZBqv/xmAAQ=;
+        b=H9R4VJvc76zxd4sQ9200cwNMxXbkpSWg51ng5Yo47if75TXKvM5NjHd8yxZM6I7Hjp
+         S1xyuPiXskhumidqGz+axVnOV1AGSy2MxZ3ov//nLOh6mi4gZ0E8BZXUVStv2iOcRrEy
+         BuqRP3MMgdnaC2cojzoJlETWtStGsOafJHaYWptfEiUiWl5nz8RQYba6NFzsBbLG7xz5
+         9mfpLPBWapgSSbFiXApQiiF6+eQpDeD5fuHhU9qu1zMA7kNNXZLpwdjX9HCIDeYoCrjb
+         4agn8/VWDqHU128GkkTeVJ4dRg5zajEfg1cg7inNlMrVlFp55lw85LS0vGwP06ZLiZEm
+         yaRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796120959; x=1796725759;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=taIqHeJHjC2B3QTdCEDH3fM48eFodqtAWZBqv/xmAAQ=;
+        b=hrV+7gX3vgLo3OgLCJkeAC9/A3mCXuCrhqQoW37ziEF8ow1ZqfozcVsdxYiPbETlKX
+         +Kn4xBNWIl+ztCg+LOlaJwt9Wt7i9mmQvKWEXwG2mLO4yCv95USbg4RoD5/zK8V5m7mC
+         P+/cwCq+/zpMOSs/k7QKD5vxb826KULIiD9dJgd4Ln1JxT552GuEjbsmPxpd36GSzw6e
+         GEoysCUnXLlhmdmJKZRrli8CU0jcMGutFz/nlFU+krk5EAozNyTsJG6sSeoWhtvHLZek
+         SbowEw8kziN1qFEQgF0dQ8s5cjvxIFod1HDmay9tQ/eC5BnOLfmAlCoDf/oo1JPN2JVn
+         7kJw==
+X-Forwarded-Encrypted: i=1; AL+hErGr1EH66jKj5U4CL/MQtDoKYfUtaT0OibZesRirnDSJwfdvTNdFq4reyIa1zKNtF/iEAehVJPGZZnioxE5EB7tU@lists.infradead.org
+X-Gm-Message-State: APuU4Z+OWCaSo9scsPaTu3VWAH+Vref2JcWJwztw8VqIR7M5o40jJaIq
+	gagtZILqNHr7s3sHHg/tvnMcbWD+3oZOrQGCeAPMq7HRGymZtK9BIQGRa+m52aPAVaD+JsT+iGW
+	UC8CuEFZMU06qgoeT6VvtfH5x2GJ4CJyLzaGL/oSlXAfWlTzth3783w/Udox/s1ADFApr2xQV7o
+	fFXA==
+X-Gm-Gg: AZFdTZdM69w9mkOrLWrO6bVuAi2Luup3BepBqxkfJaGAqEsJupTWh2DI1eXebs7TZ0d
+	gIO62e/pqMSVmpF8Cw2fKyR0TcKi6oKe0yo8zxNd+gUrKqwnCcyoqr5eJq6GQMu2uhBnphFxOkv
+	/6pVQhUNx3PE1e4y2dpfv7uphS58TCP3SA3m28W2wHQ02f1a05QKyka9+HVKtL30niMY2JvuNof
+	j0nCwZcL4HfCjZWpdr/0g28KSPbJnHaP4TN6HoZvkNcNGhG2WHao8ldmR2SPYH1+tkv6E0KCJZH
+	NdcSomuMHK98RhpQ/g3hSVMZs3cYhiOvpNcXF/tsrDo8dH45qnCKUb1zlm1kgFk8sx8eHMFVBAO
+	QDn0qTE13lbK2pujbuEYRCmE8saSEqonB85I9LZ4oP6Gzw7nRzu+KW7h6nluXZHVY3LbMkZPlyw
+	gM/L4aEJ9zuSNHg0mUFg==
+X-Received: by 2002:a05:7300:f68e:b0:36d:4560:dd38 with SMTP id 5a478bee46e88-38571807cecmr33020692eec.37.1796120958714;
+        Tue, 01 Dec 2026 02:29:18 -0800 (PST)
+X-Received: by 2002:a05:7300:f68e:b0:36d:4560:dd38 with SMTP id 5a478bee46e88-38571807cecmr33020677eec.37.1796120958224;
+        Tue, 01 Dec 2026 02:29:18 -0800 (PST)
+Received: from hu-qianyu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm95925688eec.8.2026.12.01.02.29.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 02:29:17 -0800 (PST)
+Date: Tue, 1 Dec 2026 02:29:15 -0800
+From: Qiang Yu <qiang.yu@oss.qualcomm.com>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Will Deacon <will@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Nirmal Patel <nirmal.patel@linux.intel.com>,
+        Jonathan Derrick <jonathan.derrick@linux.dev>,
+        Frank Li <Frank.Li@nxp.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v2] PCI: pciehp: Fix AB-BA deadlocks between
+ reset_lock, pci_rescan_remove_lock and pci_slot_mutex
+Message-ID: <aw6he+/Vplrh036p@hu-qianyu-lv.qualcomm.com>
+References: <20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com>
+ <awyT2eWWL12bLxcH@wunner.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-vop2-axi-primary-v2-2-e111a8c05883@gmail.com>
-References: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
-In-Reply-To: <20261201-vop2-axi-primary-v2-0-e111a8c05883@gmail.com>
-To: Sandy Huang <hjc@rock-chips.com>, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Andy Yan <andyshrk@163.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
- Damon Ding <damon.ding@rock-chips.com>, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120884; l=3842;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=hekmvFj47LCwS9rbrlmmO7THAAXaKLtbKlGZRb2aNuk=;
- b=nuPVxb8V6ClN/GkuvsvwCHBXDNIVyv8I99VlpWomzYAngkGFY23jVYV4ZMzzaA3EvBd1ZyzG3
- KEVtpyXvQelD/vRa5CR+ByJ1qtS57P/vxymw9zCEGsWizxwV8mxGK0v
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awyT2eWWL12bLxcH@wunner.de>
+X-Proofpoint-ORIG-GUID: lpIJ740OyWxzAdu3oOKn_gzznI-7Bea9
+X-Proofpoint-GUID: lpIJ740OyWxzAdu3oOKn_gzznI-7Bea9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA0MSBTYWx0ZWRfX303p8esUnVfA
+ /UY4VgvfxMv6RdKVAZJ1Zen34qbfIWqnDijvKu3yTM/dBcIXJZLbehCNkOl0cASHtonEF2sJ2mI
+ OoY5WGvjlJge4HR17wXC94QszP6a8gqZkCW+dZpacrbxSvPbsBRAqY4xv3+6Kbg9TAWihvYhEOx
+ 7hYvHSQmTKoMzlv+p8ABB17eaoMqqA8dPE+cdgcUPey/O1oJwCuzRjnTLiIW06Usb31GLxqCgMD
+ 7jQhr5hewrpY9qn+bkwT2wbefqL0Zt97K/TwS6MzeH43k0K+6zyCXbD6p0tLNC2m6j9m0LbS7sd
+ qutu8w58T+xi8Y4NerviXpVUbjK4ZQwK/WB1fxm2FYXQbGMACNIcAYdIrl4YHndkr96hIKIn6IE
+ 1UNdcyqogibZPp7pXL76+8rEYQ1OywybL7pCjFxOGMN8zsRJuEAntQNIMs97BVLQhApQKEKRw83
+ cJfVExhoKuaOLbftpJg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA0MSBTYWx0ZWRfXxq3PxTryEuDr
+ G3ccaVysls4iqAkS//cr2dqdpT5P9jlH13S2FoUQbqQzcm558zI+HuyBFGZmO07Mkn43thrsD/G
+ /sNDXfp0g1QAKi2wjNry9WlQNoYhlWM=
+X-Authority-Analysis: v=2.4 cv=O5ysLx9W c=1 sm=1 tr=0 ts=6b0ea17f cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=LjTsM69vYG4bKIzwk6QA:9 a=CjuIK1q_8ugA:10 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 impostorscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010041
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_022920_919717_964F41D0 
+X-CRM114-Status: GOOD (  22.09  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,119 +155,64 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: aiyengar1990@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Sun, Nov 29, 2026 at 10:06:33PM +0100, Lukas Wunner wrote:
+> On Thu, Nov 26, 2026 at 12:26:45AM -0800, Qiang Yu wrote:
+> > Commit 5b3f7b7d062b ("PCI: pciehp: Avoid slot access during reset")
+> > introduced ctrl->reset_lock to serialize a Secondary Bus Reset (SBR)
+> > with the pciehp code paths that read the Link Active and Presence
+> > Detect bits, both of which flap during an SBR.
+> > 
+> > pciehp_ist() holds reset_lock across the whole event handling,
+> > including enumerating or de-enumerating the hotplugged devices. That
+> > nests two PCI core locks inside reset_lock, each taken in the opposite
+> > order by a concurrent SBR, causing two AB-BA deadlocks.
+> 
+> It looks like you're trying to fix two separate deadlocks in a single
+> patch.  Can this be split in two patches?
+>
 
-Damon Ding asked for POST_BUF_EMPTY to be fixed in the layer setup. On
-RK3588 Cluster0/1 fetch through AXI0 and Cluster2/3 through AXI1. Each
-video port takes the first free primary window, so VP0 and VP2 get
-Cluster0 and Cluster1, both on AXI0. A 4K120 and a 4K60 XR24 primary
-need about 6 GB/s there, one port delivers about 4.5 GB/s, and VP0
-underflows in every frame. aclk_vop at 750 or 850 MHz is the same.
+Both deadlocks are fixed by the same hunk: in pciehp_configure_device()
+and pciehp_unconfigure_device(), the up_read() / down_read_nested() pair
+is moved so that it wraps the whole pci_lock_rescan_remove() section.
+reset_lock then no longer nests pci_rescan_remove_lock or
+pci_slot_mutex, which breaks both AB-BA chains at once.
 
-On RK3588 give VP N Cluster N as primary plane. Boards that skip a lower
-video port get a different primary: without VP1, VP2 gets Cluster2
-instead of Cluster1. VP0 and VP1 still share AXI0, and overlay planes
-can still go on any video port. RK3568 and RK3576 are unchanged.
+What that hunk gives up is the serialization between a bridge reset and
+bus scanning, which reset_lock used to provide.  The pci.c changes add
+it back via pci_rescan_remove_lock, so they belong with the same hunk --
+hence one patch.
 
-A skipped cluster would default below VP2's primary, so give primary
-planes the lowest default zpos.
+> > A Root Port reset from link-down recovery takes them the other way
+> > round, pci_rescan_remove_lock -> reset_lock (the boot path, via
+> > pci_host_probe(), takes the same reverse order):
+> > 
+> >   qcom_pcie_global_irq_thread()
+> >     pci_host_handle_link_down()
+> >       pci_host_reset_root_port()
+> >         pci_lock_rescan_remove()               # pci_rescan_remove_lock
+> >         pci_bus_error_reset()
+> >           pci_reset_bridge()
+> >             pci_slot_reset()
+> >               pci_reset_hotplug_slot()
+> >                 pciehp_reset_slot()            # down_write(reset_lock)
+> 
+> Why is it necessary to lock rescan/remove for a reset?
+> This looks wrong.  I suggest removing pci_lock_rescan_remove()
+> from pci_host_reset_root_port().
+>
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+It's needed because on qcom the reset goes through host->reset_root_port()
+-> qcom_pcie_reset_root_port() which powers down the PHY, disables clocks
+and regulators before re-training. So a concurrent bus scan would access
+config space and lead to NOC error in that window.
 
-diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-index bbe86aecf9039..4d054c41baca1 100644
---- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-+++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-@@ -2526,7 +2526,7 @@ static irqreturn_t vop2_isr(int irq, void *data)
- }
- 
- static int vop2_plane_init(struct vop2 *vop2, struct vop2_win *win,
--			   unsigned long possible_crtcs)
-+			   unsigned long possible_crtcs, unsigned int zpos)
- {
- 	const struct vop2_win_data *win_data = win->data;
- 	unsigned int blend_caps = BIT(DRM_MODE_BLEND_PIXEL_NONE) |
-@@ -2552,7 +2552,7 @@ static int vop2_plane_init(struct vop2 *vop2, struct vop2_win *win,
- 						   win->data->supported_rotations);
- 	drm_plane_create_alpha_property(&win->base);
- 	drm_plane_create_blend_mode_property(&win->base, blend_caps);
--	drm_plane_create_zpos_property(&win->base, win->win_id, 0,
-+	drm_plane_create_zpos_property(&win->base, zpos, 0,
- 				       vop2->registered_num_wins - 1);
- 
- 	return 0;
-@@ -2583,6 +2583,11 @@ static bool vop2_is_mirror_win(struct vop2_win *win)
- 	}
- }
- 
-+static const u8 rk3588_vp_primary[] = {
-+	ROCKCHIP_VOP2_CLUSTER0, ROCKCHIP_VOP2_CLUSTER1,
-+	ROCKCHIP_VOP2_CLUSTER2, ROCKCHIP_VOP2_CLUSTER3,
-+};
-+
- static int vop2_create_crtcs(struct vop2 *vop2)
- {
- 	const struct vop2_data *vop2_data = vop2->data;
-@@ -2594,6 +2599,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 	struct vop2_win *win;
- 	u32 possible_crtcs;
- 	int i, j, nvp, nvps = 0;
-+	unsigned int zpos;
- 	int ret;
- 
- 	for (i = 0; i < vop2_data->nr_vps; i++) {
-@@ -2655,13 +2661,17 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 			if (!(win->data->possible_vp_mask & BIT(vp->id)))
- 				continue;
- 
-+			if (vop2->version == VOP_VERSION_RK3588 &&
-+			    win->data->phys_id != rk3588_vp_primary[vp->id])
-+				continue;
-+
- 			if (vop2_is_mirror_win(win))
- 				continue;
- 
- 			if (win->type == DRM_PLANE_TYPE_PRIMARY) {
- 				possible_crtcs = BIT(nvp);
- 				vp->primary_plane = win;
--				ret = vop2_plane_init(vop2, win, possible_crtcs);
-+				ret = vop2_plane_init(vop2, win, possible_crtcs, nvp);
- 				if (ret)
- 					return dev_err_probe(drm->dev, ret,
- 							     "failed to init primary plane %s\n",
-@@ -2677,6 +2687,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 	}
- 
- 	/* Register all unused window as overlay plane */
-+	zpos = nvp;
- 	for (i = 0; i < vop2->registered_num_wins; i++) {
- 		win = &vop2->win[i];
- 
-@@ -2702,7 +2713,7 @@ static int vop2_create_crtcs(struct vop2 *vop2)
- 			nvp++;
- 		}
- 
--		ret = vop2_plane_init(vop2, win, possible_crtcs);
-+		ret = vop2_plane_init(vop2, win, possible_crtcs, zpos++);
- 		if (ret)
- 			return dev_err_probe(drm->dev, ret, "failed to init overlay plane %s\n",
- 					     win->data->name);
-
--- 
-2.55.0
-
-
+- Qiang Yu
 
