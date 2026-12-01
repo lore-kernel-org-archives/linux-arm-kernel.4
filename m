@@ -2,85 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C432B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C0A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a5ykmK5W;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O7pVT84I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NnSjsQ1r;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zm5yyC3+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4vWf09/4CL7GBplk3tVX2ZZ56BDOnx7T79MLnGfJ/jk=; b=a5ykmK5WEone+A
-	EoCeEBBIDIw3LOXGt/yX9xpcFQfho7ps+K36i493T5Z5YOfnQcfw2vx+2Y8y6uUYo9QAvu8e9k1Tb
-	CpXwpGypv9hyeji8rIyTqnV5MSAMkHa+Cy8mk35Udk/J9CbwL+18G8ODm9vBDEHB8kq+KsaEGhaRU
-	ZOywBzYpMPAl3FDxcSEy7+qZ1tYSwI74RuHxuYu/TYavADvOgyFJvu4AbcQ/pIicU/OM5kQibD69b
-	GhSYK8Q4bARjDpPjoLfxqDQT9Ay6AmzoUEYUwYr+HX8ucJqZ6Cdb3S0ySnkiE/ffE1BsF6+piGAjV
-	YuFaWLeT715iuDUp7n4w==;
+	List-Owner; bh=tL2+5Gl5KHsYA7qmZRu1S6sEvI/t6tEmoVKsptZLft8=; b=NnSjsQ1r3kCaJ3
+	0LFEJrhSPdIM1RrjuKpabEfIC4of+j+fhhWddusr9ANmpLraFTv1j7YTnp46hRM70G4mg6pdFDseC
+	Xaa/P08enjAW1fc8EpfHlRYyWGBoZ5JpDYYtp4xn3QrqvrJtsM33m3H4ZUx1IxaDvO7QUnc+RUCNz
+	XyaYb7IMI+gZzFGd4p23Z4OJf96b6dd07M9Eaiapoz82PYsUaGMCLQjHAxkr4W+8hG4zRoN/Z2UWY
+	3kkCMjKCqVQSSt3hoDRi0BfnHu50qd/QdfSicGvDlsxYHtkrOP1cdwlvnODuxL8WdCTnkhSV/p02s
+	dH9+o5shSEgl77P5iSig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD5g-00000006GGf-1jrj;
-	Tue, 01 Dec 2026 01:55:32 +0000
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+	id 1xYD5j-00000006GJj-0QDi;
+	Tue, 01 Dec 2026 01:55:35 +0000
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD41-00000006E2U-1xLa
+	id 1xYD44-00000006E4V-0yKS
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 01:53:59 +0000
-Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so445362f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:48 -0800 (PST)
+	Tue, 01 Dec 2026 01:54:02 +0000
+Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso102937745e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090027; x=1796694827; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796090030; x=1796694830; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4vWf09/4CL7GBplk3tVX2ZZ56BDOnx7T79MLnGfJ/jk=;
-        b=O7pVT84I1sKdAzfpho+vMfR39vfbaLehBYPo+xV8/R7Hr8Waw9ZoUJTe+S54/RpYWr
-         KNwVMzArkYWhxiXkySTwB4+pRzobCLzViMRUCCExH2rGKPIAnrVP1DXGCVdXjwoDwB0A
-         qSSdXMzoHVX1DsUBax60X9pRH6lsOnY6MzsrNuxD5ygjgd9cl9rhF35Zwn/OeODjnrl9
-         BxJXkz84MrDR3mHGaKvKro6/3tGGZvDeGJCOBX6GdXKDmqX92VzvUJB4vUMNabaIHDUm
-         uvSgSSvd7k6NYR2dxMqtC2OK3fgebfbQIPFRpD+8SnDgIYEoHj/WMu54M6ppIdxReFis
-         4nnQ==
+        bh=tL2+5Gl5KHsYA7qmZRu1S6sEvI/t6tEmoVKsptZLft8=;
+        b=zm5yyC3+cHqEPIMNcT93WE4WB+piv0TTA3+exHFlMNMoQgTpOtRSOw+NZbNrQxxX5I
+         HPw8btFw9wO6BtCAh5EI1rPPa3rgykUs6JrgnNkDQymLrcK+t2fBlHPoEQb9i8E1r34b
+         3nK2b3+RFaelgGzOtR5Tj5NdHFJaboBQt+82+ysWGORRqpM7wuZwCcYfsoj529m/COAB
+         ZHJxmj9YvCCVV5752lqH9kvhD5P4OAwhmOAfYMyqT0wkWe4IPDnSy0Vl+95q219lXBsH
+         Xmwr3vb5ekoSAwgChIqDXixOXvowN5XVwKZXzIHcjTS/HBTioOQ/0FThg3vVlhRbE2RJ
+         L7sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090027; x=1796694827;
+        d=1e100.net; s=20260707; t=1796090030; x=1796694830;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4vWf09/4CL7GBplk3tVX2ZZ56BDOnx7T79MLnGfJ/jk=;
-        b=Xm/RMGiKA1/lEO2T26Fv5vsCMOpnkvQEO7XKBskooolaPv7iOiQqq/hniPa54LqDZ3
-         N+cKq3Qr7qMtiHuWoojnfGHFD+P2Pm0zcnkfaoXjJAjWpQu5Qdaey2LVTaAzwlIVTuYD
-         od7AEkJ1xCfpxHJyWdGyscuwX9ZJr2PxQKjz9b25204jwfBjceiqXDCWHNuBvjPfhqBb
-         k1qRVIRZqbXfhpbAwkU67OkV9pQmXQhwh+b7evrwxfn+4kEx/oROpu2CGEyGtQTvbA3u
-         8185MNWFghy92t5Cq4jxlDwnTPat7tFVIHMXFawLoHcO7NBqIM0sVhWxdoG+4fgrq0WZ
-         7bJQ==
-X-Gm-Message-State: APuU4Z/0sSlstgGyP7RfqT1Mp1bpgWMMciqG/XMTC/aGQnQDb4oIEos7
-	tQrRTXpXiPQhzVWLq1pjQsHRL4d1a4pBT+r2oRf9hsYFEf5Qw/HE7DFAKB3Rglg537ayihHH
-X-Gm-Gg: AZFdTZetQwuRr6cGCb+Y9z8crGKGAnHQ+IWa/7YXbDzibMLaZ4iU5LMoeImKnHSMYef
-	L0Ck8aPNb25cGDXN7Pe0AMmdfAQJgn4QbivDYGpM7x6GU2CPAA0Oyc8hAFCU24juD/aH6dI8ev8
-	c740idBS8SUOgyUkdw9pvPMV4XtxebVzj97Rl3jNs8ZX76Z6ocoQvJmtRW0xVjAK+h9/DbaY2rJ
-	hkRiop89PphlLZktAq14jikXEDPL+J7pKUeRL/hwSRCeMCJ3OKJtZpzuCFLtb1ilo4eAEiq5CtG
-	T1RCUzAVUdKECnsO/MJs6C6FRts00LPW4VkG4Gk4Ep21moLhevJ//2heI7QT7ro+KjVfgfJaNT3
-	t45/QwXAeUgmyS6bUyFMl+I52L7QP++nNs86Ef7c20HsK4DjXzeAkT+QOAZkjWkXJ9Ia/x5/Cz5
-	YRPDa9o3mNVKXkP6pbBYGPAWPhBuQbO0jMwHmpsaJbs8ijA5LmbwWZVPFNAB3gF8gmHgvzXZWye
-	8SFdhW9vK79pb1iqby2Mbd9hxdZWgfYyGhZSFW7kTqK73LMrFdjYcuM+6WOQYetH70pMtPv9GXS
-	XAOPSqMyrt9m86Jh7qsIIHrgr7h1gVsGKV8F2g==
-X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr694373655e9.25.1796090027055;
-        Mon, 30 Nov 2026 17:53:47 -0800 (PST)
+        bh=tL2+5Gl5KHsYA7qmZRu1S6sEvI/t6tEmoVKsptZLft8=;
+        b=js8tEZaGAWDelNfJGHsS42iQYuxYapPVno23nb3D+zsrt5ws51zFLi7BYA0YUIuKzy
+         UFukaN5RxFnIQNn2B1yRp3StHdVg71VJUr5PhbZTZuPkXkn6oIuKgxdYpUhEUnqhXzGY
+         mSu73Q6z4ovBisq3kW4Ebgk87vg5c3JDxjz7kS8rfk6bYgf6a8BnRPrJ7lZSgrtwMqU8
+         qkOF4qTetEEzEW1PZ4zns16RkNBx3wkL5guu1Cmj66bmAiULqop6qOSJ8iAUM0ysBoMd
+         N2K26yBl6pPMxxT06Oz3JhxFcHeuZcC8sHaykONYDnjHvaauumrflWSCwUGOkAmlejSF
+         X2kw==
+X-Gm-Message-State: APuU4Z/rDcCOWxAMaRNLViGYGVQNoKiT06tDwOKBBsfs5pGCuVU7c2NZ
+	Vd8Xw8vcLzgVRwEJ+VLia2rFWx54mCkIkO/r7fUCWOJxZxwWbcXUpih2NvJG7BLhbL2/qxm5
+X-Gm-Gg: AZFdTZfbmDc5GhI4mZGyce/5dBMmw2WkBDzMuP+CJIn0v4qSqccVHre4pBjxw//e1zA
+	PS/LDQeZKWyEMvEC0Gou2n40FBU9UiAZiaQB7kSfofLwX1qo2wx6d/pTV9SkQJ2Oqdyl6AWb1VV
+	2cqXmOuJyUf44ta6BfdypuwzWbbCmTJirICVeoWfYlcSD39gpAyVW6KhBuq+1Y/CuToj0N5qWzR
+	ZLqYGY6+qNkfY6HG5So1yjT5GnHp5OxME2wChUsSVNsvJdMS/m5D0AmTec50yHGo+jmPiJYM1s9
+	ufrlE4pbKPf36Q8S7mIW0SoXEGzwmyGG/+dSAur0s5oHb0O9uCDMFYfUWp7ILeVAFS40ngmIQQx
+	dRuoHxDTasjVUXI+8FQcvJbg7EVhsbFvu5D75dETIAUKHtdw96IIt5PBambSFMKwIdT9jPAL/Z4
+	Sifr4Ld+M4FCDB2GZKDT+h3Am8irjamFIcynQbABKpmdtAfHutjZE4LZSA0v0ijrPrJ/sGTAZst
+	EU4OhLtydujfY7+B5OdH2/p4QrZl9AS88k1ZUxVhf8tt6I4PAbjTE7VVM74YBxSG9VwIsDwWrlx
+	t/66CSyQLxYs7PXrAVzz3WfFfu0fZrYeQKZgmQ==
+X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr806111625e9.31.1796090030499;
+        Mon, 30 Nov 2026 17:53:50 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:46 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:49 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 37/43] vdso: Lay out the data pages in VDSO_PAGE_SIZE units
-Date: Tue,  1 Dec 2026 01:52:09 +0000
-Message-ID: <20261201015240.1017259-38-ericcurtin17@gmail.com>
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org
+Subject: [RFC PATCH v2 39/43] crash: Size the vmcoreinfo page array for the smallest page size
+Date: Tue,  1 Dec 2026 01:52:11 +0000
+Message-ID: <20261201015240.1017259-40-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -88,8 +91,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_175349_753273_89CBFFFD 
-X-CRM114-Status: GOOD (  23.70  )
+X-CRM114-CacheID: sfid-20261130_175352_292296_1D3002B6 
+X-CRM114-Status: GOOD (  13.69  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,215 +108,50 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-The vDSO is built with CONFIG_PAGE_SHIFT, so the data page layout it
-uses can differ from the runtime PAGE_SIZE when the page size is chosen
-at boot. The kernel side must lay out and map the data pages exactly as
-the vDSO code expects.
+kimage_crash_copy_vmcoreinfo() keeps the vmcoreinfo pages in an on-stack
+array whose length is computed from VMCOREINFO_BYTES and PAGE_SIZE, both
+of which are runtime values with arm64 boot-time page size selection.
 
-Add VDSO_PAGE_SHIFT and VDSO_PAGE_SIZE, defined from CONFIG_PAGE_SHIFT,
-and use them for the vDSO data layout: the VDSO_ARCH_DATA_* sizes, the
-vdso_u_* symbol offsets, vdso_initdata, the vvar mapping length, and the
-timens page offsets in gettimeofday.c. Indexes of the vDSO data pages
-are converted to PAGE_SIZE page offsets with the new VDSO_PGOFF() macro
-when addressing vdso_data_pages, and vvar_fault() shifts the faulting
-page offset back to a vDSO data page index. The static assertions on
-the size of struct vdso_time_data and struct vdso_rng_data use
-PAGE_SIZE_MIN.
-
-For a compile-time page size VDSO_PAGE_SIZE equals PAGE_SIZE and the
-layout does not change.
+Add VMCOREINFO_BYTES_MAX, defined as PAGE_SIZE_MAX, and size the array
+as DIV_ROUND_UP(VMCOREINFO_BYTES_MAX, PAGE_SIZE_MIN), which is the
+largest number of pages the buffer can span.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit a870d11aaf0fbcb9e4c7d19f8169832cc676b685)
+(cherry picked from commit 08a51916386a159aeb15a6e51605740a895b7bb5)
 ---
- include/vdso/datapage.h | 10 +++++-----
- include/vdso/page.h     |  4 ++++
- lib/vdso/datastore.c    | 34 +++++++++++++++++++---------------
- lib/vdso/gettimeofday.c |  4 ++--
- 4 files changed, 30 insertions(+), 22 deletions(-)
+ include/linux/vmcore_info.h | 1 +
+ kernel/crash_core.c         | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/include/vdso/datapage.h b/include/vdso/datapage.h
-index 09897f76ae07..d999f10032b6 100644
---- a/include/vdso/datapage.h
-+++ b/include/vdso/datapage.h
-@@ -164,8 +164,8 @@ extern struct vdso_time_data *vdso_k_time_data;
- extern struct vdso_rng_data *vdso_k_rng_data;
- extern struct vdso_arch_data *vdso_k_arch_data;
+diff --git a/include/linux/vmcore_info.h b/include/linux/vmcore_info.h
+index e71518caacdf..f5d49e71ac7b 100644
+--- a/include/linux/vmcore_info.h
++++ b/include/linux/vmcore_info.h
+@@ -21,6 +21,7 @@
+ 				     CRASH_CORE_NOTE_DESC_BYTES)
  
--#define VDSO_ARCH_DATA_SIZE ALIGN(sizeof(struct vdso_arch_data), PAGE_SIZE)
--#define VDSO_ARCH_DATA_PAGES (VDSO_ARCH_DATA_SIZE >> PAGE_SHIFT)
-+#define VDSO_ARCH_DATA_SIZE ALIGN(sizeof(struct vdso_arch_data), VDSO_PAGE_SIZE)
-+#define VDSO_ARCH_DATA_PAGES (VDSO_ARCH_DATA_SIZE >> VDSO_PAGE_SHIFT)
- 
- enum vdso_pages {
- 	VDSO_TIME_PAGE_OFFSET,
-@@ -179,19 +179,19 @@ enum vdso_pages {
- #else /* !__ASSEMBLER__ */
- 
- #ifdef CONFIG_VDSO_GETRANDOM
--#define __vdso_u_rng_data	PROVIDE(vdso_u_rng_data = vdso_u_data + 2 * PAGE_SIZE);
-+#define __vdso_u_rng_data	PROVIDE(vdso_u_rng_data = vdso_u_data + 2 * VDSO_PAGE_SIZE);
- #else
- #define __vdso_u_rng_data
- #endif
- 
- #ifdef CONFIG_ARCH_HAS_VDSO_ARCH_DATA
--#define __vdso_u_arch_data	PROVIDE(vdso_u_arch_data = vdso_u_data + 3 * PAGE_SIZE);
-+#define __vdso_u_arch_data	PROVIDE(vdso_u_arch_data = vdso_u_data + 3 * VDSO_PAGE_SIZE);
- #else
- #define __vdso_u_arch_data
- #endif
- 
- #define VDSO_VVAR_SYMS						\
--	PROVIDE(vdso_u_data = . - __VDSO_PAGES * PAGE_SIZE);	\
-+	PROVIDE(vdso_u_data = . - __VDSO_PAGES * VDSO_PAGE_SIZE);\
- 	PROVIDE(vdso_u_time_data = vdso_u_data);		\
- 	__vdso_u_rng_data					\
- 	__vdso_u_arch_data					\
-diff --git a/include/vdso/page.h b/include/vdso/page.h
-index bc47186c07fc..b79e1c8c8363 100644
---- a/include/vdso/page.h
-+++ b/include/vdso/page.h
-@@ -14,6 +14,10 @@
- 
- #define PAGE_SIZE	(_AC(1,UL) << CONFIG_PAGE_SHIFT)
- 
-+/* Granule of the vDSO data layout; constant even with boot-time PAGE_SIZE. */
-+#define VDSO_PAGE_SHIFT	CONFIG_PAGE_SHIFT
-+#define VDSO_PAGE_SIZE	(_AC(1,UL) << VDSO_PAGE_SHIFT)
-+
- #if !defined(CONFIG_64BIT)
- /*
-  * Applies only to 32-bit architectures.
-diff --git a/lib/vdso/datastore.c b/lib/vdso/datastore.c
-index 1426bf4e0c12..74ad8d71f6c8 100644
---- a/lib/vdso/datastore.c
-+++ b/lib/vdso/datastore.c
-@@ -8,32 +8,35 @@
- #include <linux/vdso_datastore.h>
- #include <vdso/datapage.h>
- 
--static u8 vdso_initdata[VDSO_NR_PAGES * PAGE_SIZE] __aligned(PAGE_SIZE) __initdata = {};
-+/* Convert a vDSO data page index to a PAGE_SIZE page offset. */
-+#define VDSO_PGOFF(i)	((unsigned long)(i) << (VDSO_PAGE_SHIFT - PAGE_SHIFT))
-+
-+static u8 vdso_initdata[VDSO_NR_PAGES * VDSO_PAGE_SIZE] __aligned(VDSO_PAGE_SIZE) __initdata = {};
- 
- #ifdef CONFIG_GENERIC_GETTIMEOFDAY
- struct vdso_time_data *vdso_k_time_data __ro_after_init =
--	(void *)&vdso_initdata[VDSO_TIME_PAGE_OFFSET * PAGE_SIZE];
-+	(void *)&vdso_initdata[VDSO_TIME_PAGE_OFFSET * VDSO_PAGE_SIZE];
- 
--static_assert(sizeof(struct vdso_time_data) <= PAGE_SIZE);
-+static_assert(sizeof(struct vdso_time_data) <= PAGE_SIZE_MIN);
- #endif /* CONFIG_GENERIC_GETTIMEOFDAY */
- 
- #ifdef CONFIG_VDSO_GETRANDOM
- struct vdso_rng_data *vdso_k_rng_data __ro_after_init =
--	(void *)&vdso_initdata[VDSO_RNG_PAGE_OFFSET * PAGE_SIZE];
-+	(void *)&vdso_initdata[VDSO_RNG_PAGE_OFFSET * VDSO_PAGE_SIZE];
- 
--static_assert(sizeof(struct vdso_rng_data) <= PAGE_SIZE);
-+static_assert(sizeof(struct vdso_rng_data) <= PAGE_SIZE_MIN);
- #endif /* CONFIG_VDSO_GETRANDOM */
- 
- #ifdef CONFIG_ARCH_HAS_VDSO_ARCH_DATA
- struct vdso_arch_data *vdso_k_arch_data __ro_after_init =
--	(void *)&vdso_initdata[VDSO_ARCH_PAGES_START * PAGE_SIZE];
-+	(void *)&vdso_initdata[VDSO_ARCH_PAGES_START * VDSO_PAGE_SIZE];
- #endif /* CONFIG_ARCH_HAS_VDSO_ARCH_DATA */
- 
- static struct page *vdso_data_pages __ro_after_init;
- 
- void __init vdso_setup_data_pages(void)
+ #define VMCOREINFO_BYTES	   PAGE_SIZE
++#define VMCOREINFO_BYTES_MAX	   PAGE_SIZE_MAX
+ #define VMCOREINFO_NOTE_NAME	   "VMCOREINFO"
+ #define VMCOREINFO_NOTE_NAME_BYTES ALIGN(sizeof(VMCOREINFO_NOTE_NAME), 4)
+ #define VMCOREINFO_NOTE_SIZE	   ((CRASH_CORE_NOTE_HEAD_BYTES * 2) +	\
+diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+index c7eb72748fee..ca7252fda848 100644
+--- a/kernel/crash_core.c
++++ b/kernel/crash_core.c
+@@ -43,7 +43,7 @@ note_buf_t __percpu *crash_notes;
+ int kimage_crash_copy_vmcoreinfo(struct kimage *image)
  {
--	unsigned int order = get_order(VDSO_NR_PAGES * PAGE_SIZE);
-+	unsigned int order = get_order(VDSO_NR_PAGES * VDSO_PAGE_SIZE);
- 
- 	/*
- 	 * Allocate the data pages dynamically. SPARC does not support mapping
-@@ -51,16 +54,16 @@ void __init vdso_setup_data_pages(void)
- 	split_page(vdso_data_pages, order);
- 
- 	/* Move the data already written by other subsystems to the new pages */
--	memcpy(page_address(vdso_data_pages), vdso_initdata, VDSO_NR_PAGES * PAGE_SIZE);
-+	memcpy(page_address(vdso_data_pages), vdso_initdata, VDSO_NR_PAGES * VDSO_PAGE_SIZE);
- 
- 	if (IS_ENABLED(CONFIG_GENERIC_GETTIMEOFDAY))
--		vdso_k_time_data = page_address(vdso_data_pages + VDSO_TIME_PAGE_OFFSET);
-+		vdso_k_time_data = page_address(vdso_data_pages + VDSO_PGOFF(VDSO_TIME_PAGE_OFFSET));
- 
- 	if (IS_ENABLED(CONFIG_VDSO_GETRANDOM))
--		vdso_k_rng_data = page_address(vdso_data_pages + VDSO_RNG_PAGE_OFFSET);
-+		vdso_k_rng_data = page_address(vdso_data_pages + VDSO_PGOFF(VDSO_RNG_PAGE_OFFSET));
- 
- 	if (IS_ENABLED(CONFIG_ARCH_HAS_VDSO_ARCH_DATA))
--		vdso_k_arch_data = page_address(vdso_data_pages + VDSO_ARCH_PAGES_START);
-+		vdso_k_arch_data = page_address(vdso_data_pages + VDSO_PGOFF(VDSO_ARCH_PAGES_START));
- }
- 
- static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
-@@ -74,7 +77,8 @@ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
- 	page = vdso_data_pages + vmf->pgoff;
- 	timens_page = find_timens_vvar_page(vma);
- 
--	switch (vmf->pgoff) {
-+	/* Only the first page of each vDSO data page holds data. */
-+	switch (vmf->pgoff >> (VDSO_PAGE_SHIFT - PAGE_SHIFT)) {
- 	case VDSO_TIME_PAGE_OFFSET:
- 		if (!IS_ENABLED(CONFIG_GENERIC_GETTIMEOFDAY) || !timens_page)
- 			break;
-@@ -85,7 +89,7 @@ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
- 		unsigned long addr;
- 		vm_fault_t err;
- 
--		addr = vmf->address + VDSO_TIMENS_PAGE_OFFSET * PAGE_SIZE;
-+		addr = vmf->address + VDSO_TIMENS_PAGE_OFFSET * VDSO_PAGE_SIZE;
- 		err = vmf_insert_page(vma, addr, page);
- 		if (unlikely(err & VM_FAULT_ERROR))
- 			return err;
-@@ -101,7 +105,7 @@ static vm_fault_t vvar_fault(const struct vm_special_mapping *sm,
- 		 */
- 		if (!IS_ENABLED(CONFIG_TIME_NS) || !timens_page)
- 			break;
--		page = vdso_data_pages + VDSO_TIME_PAGE_OFFSET;
-+		page = vdso_data_pages + VDSO_PGOFF(VDSO_TIME_PAGE_OFFSET);
- 		break;
- 	case VDSO_RNG_PAGE_OFFSET:
- 	case VDSO_ARCH_PAGES_START ... VDSO_ARCH_PAGES_END:
-@@ -122,7 +126,7 @@ const struct vm_special_mapping vdso_vvar_mapping = {
- 
- struct vm_area_struct *vdso_install_vvar_mapping(struct mm_struct *mm, unsigned long addr)
- {
--	return _install_special_mapping(mm, addr, VDSO_NR_PAGES * PAGE_SIZE,
-+	return _install_special_mapping(mm, addr, VDSO_NR_PAGES * VDSO_PAGE_SIZE,
- 					VM_READ | VM_MAYREAD | VM_DONTDUMP |
- 					VM_MIXEDMAP | VM_SEALED_SYSMAP,
- 					&vdso_vvar_mapping);
-diff --git a/lib/vdso/gettimeofday.c b/lib/vdso/gettimeofday.c
-index a324b2f2ec6c..e3ea7df41fe4 100644
---- a/lib/vdso/gettimeofday.c
-+++ b/lib/vdso/gettimeofday.c
-@@ -136,13 +136,13 @@ bool vdso_get_timestamp(const struct vdso_time_data *vd, const struct vdso_clock
- static __always_inline
- const struct vdso_time_data *vdso_timens_data(const struct vdso_time_data *vd)
- {
--	return (void *)vd + PAGE_SIZE;
-+	return (void *)vd + VDSO_PAGE_SIZE;
- }
- 
- static __always_inline
- const struct vdso_clock *vdso_timens_clock(const struct vdso_clock *vc)
- {
--	return (void *)vc + PAGE_SIZE;
-+	return (void *)vc + VDSO_PAGE_SIZE;
- }
- 
- static __always_inline
+ 	struct page *vmcoreinfo_base;
+-	struct page *vmcoreinfo_pages[DIV_ROUND_UP(VMCOREINFO_BYTES, PAGE_SIZE)];
++	struct page *vmcoreinfo_pages[DIV_ROUND_UP(VMCOREINFO_BYTES_MAX, PAGE_SIZE_MIN)];
+ 	unsigned int order, nr_pages;
+ 	int i;
+ 	void *safecopy;
 
