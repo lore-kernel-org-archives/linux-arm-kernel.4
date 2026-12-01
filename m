@@ -2,115 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC6B606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 23:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64B8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 23:34:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yHsPHDLt;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jv4NMO5n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FcIXsy1s;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jvNbW3dt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=; b=yHsPHDLtaTAzfA
-	k2lwaVrN8wJaXweLQLVnRBdnJzNiVjMXNR2ZXwlYclFDU1yD+klEuRcakQF8T2Pv9UVGDyf5INyn7
-	NDo9YxgbEZqPW4v+WwXceW1zR5nouibkR2sg7e63+1C7CsBSeMHRz4t3JDpSZ1IeLGjl74hhg98iB
-	xl0dScu+S20cq6EtBq1YE1EXQlu/1Vpyeofb+0r1gJhtjEdygZYWDJ4HSsRvCigxItIO2OC9KxTdr
-	jzjXq2Yj5odYBc1ZQqc8Un0qaV6+DqF1Q6WB8YcZ/7H5KjaLnhe3Xoi1+j4qmXNwe09Xksah1W1/T
-	rhDuis9Ko97l/1W/iaWQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=KhLVuayPqElJkLzd6EhQ5nnpXMUjYmO0jMkHrCUCwp8=; b=FcIXsy1sNlByDo0c2B0LYeCkqt
+	hvN087fwuhaYBGJDWY4rD3Vreetu+ZmA5PmYoRV9RrZWtoKDGHU2UI+43IH5tnWYrUUOv4tlIYNFh
+	Vq2PMepqRw+hEPl+mxnTQIDk4anQt1EuHBur5nucOOfSgPUElbZA0E92aGRmAsfPYTTc9Lh7tR8Fk
+	+zKaCNUsB9zR7RvO9BxzURvozwxLSUYe4bFRhcPYgPioRO85DlkihnbywvpLF/9JklGIBFIL4MkzC
+	lVKYnOjtyrsLVBkunyjF5IXeH7RjhAdJiwxY34DbaFElVr/Z89ZKdR8ntymfGkqfMgV+fXT1pHv03
+	1BucjLAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXMO-00000009foD-0pMQ;
-	Tue, 01 Dec 2026 23:34:08 +0000
-Received: from mail-oa1-x2a.google.com ([2001:4860:4864:20::2a])
+	id 1xYXMi-00000009fuG-26UU;
+	Tue, 01 Dec 2026 23:34:28 +0000
+Received: from omta038.useast.a.cloudfilter.net ([44.202.169.37])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXMJ-00000009fn5-0On6
+	id 1xYXMg-00000009fpt-29x2
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 23:34:06 +0000
-Received: by mail-oa1-x2a.google.com with SMTP id 586e51a60fabf-451a49abd8aso11572828fac.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 15:34:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796168041; cv=none;
-        d=google.com; s=arc-20260327;
-        b=APjPAynNzJCpgbViEHLGEPN1qn1X56aBkBAS4Tkmls+lk82lrghc0OqgduJVWn9s5z
-         0fQ8z+7rmSgR4I+kFC3uucYjI7UGFa2/0wP+yHlC1aGYhIucDnu+IfzOcN6IyIS8rT+5
-         l41ssjw6Xw1YMe9TbXhq7N7M1bB3GyuodflgLeVOJovC+Us6AWE0Qb90Bo+L1KNemOwa
-         VvTYApUibSyGdwMK7nG4iqKV+EyWxjv0iH6HQOE04N3x2SLGU7KAPA80rkRdpOovPvor
-         6h5ilNkOsAU8niLJ9M7giAnb0ArycFRzpZwzIhN5NrNHb0AsYY2LwjcVB2k+XKwR76f6
-         CQ+g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=;
-        fh=nkdGNgYkvM+cIEQYNT6dKu+g0BMpey7il7g1CJqZ2a8=;
-        b=KC08iWY/f3AoSB6kSQW8Rk5JcsFbvXJUMvDV0n+kae7dbbQnv/YjeegzxZZbfG0aTV
-         d/JdUO911sGudhFE3eeet8+Hrx+MV5Z5fQ6q4C922oEURemCh/sTe6fUsWEHyaVjAsXX
-         3Z316a0AwNOSPsN6I1Jq+5iWHiscJYu7Po9m6Wu1PPk0cHTpMsENZ2vcMzeFSSpZTxiP
-         YVJ+Si3MYgS1fPCGTBfjRGuq8fsmq9Z+LSYR8OgoO+yzgUlESYttwtcBIVP8otuPO9fu
-         vEbKZ/6Rer54wy2YDCQ4s75UHR8Ult7lyFbPDpSiBagZw+EjHc4yaNlq9ZCbOLxNB88p
-         gRtA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796168041; x=1796772841; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=;
-        b=Jv4NMO5njJRx4nepSG0j1v0IVfTZhctEjygfC+llbKdHVLCMKIFTgCE2A6IRPN8Pbm
-         RhBr9GZ78AGobBdL456vDsrtogfBvXTXIpmnavZSPYWMvPyfTxzXBgQ3LeJfBn/vicxf
-         Bc/awJ61mQI6g3Zjji5ooYRYfg+GUoGWCNwXxA8cYb1fpS3LE5yMNA0Enp6fEPk791VJ
-         eVqh8Kyfpj0zTujgzHhC6jYLSinqFRKOOH9dZ57lDo0UVlUiYyfl5awG2zYGDM474T7e
-         dAmzg1kUD9IatiKV97yf9Vf1bBsMgUI+s6cBgIE64XW11QXkUqnlWj1B6uuR1SmFG18N
-         ZlIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796168041; x=1796772841;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6hrPZZBxl/YVciIXNF/KPkD6gFAfm+weOZalND6IwBU=;
-        b=TlBbmkVSupz21zEbCUtYZ+rFKt46mEse4kdxqXIhT5K6elH6U3QUdf9ru9Yhlvd+HQ
-         Clb7AZnfL8hQY6H8KZCVEmC2eTKVWb26W9oMLj1ovvHlEDZxCRzONXvG3fkmzPDfljJg
-         OaHnw8Y3lsu7nlMHaOmdFGIpWolPwwgLlEPHFZEsAJANrv5qOG52ElQQALH9J/08yQV8
-         u4OFkWuryfjy6iwjGFJdtymoxzQmL6RiT2c1v6E/Lbwu8Zegk85JZkYyvkuZbS5SKslx
-         BT6N/8PEYOgtaYu0gD6LEjwzTYYnW9opo00TGC4sUq46qSnQcIoPvMM2MYpSUUHisVlI
-         ih6A==
-X-Forwarded-Encrypted: i=1; AL+hErHHL1pvtw696Cdl60pr0xijsBmoi2lW6/MYOWoW0gRKQrPEu//Rz/k22fY0qbYBqsNxD1IVLLsllbxGqU2V+MHr@lists.infradead.org
-X-Gm-Message-State: APuU4Z9gxD3xkA+BYKQWllHe7YAaP005gNiOctI0LOk1emfoWw+bZw6S
-	skVQD1ofbIvfiGOSjjw30CbrcrXoBb2NBQm1yY1TpbZgde07k34Svo56Jxj7iuknjZ0ugLp31+5
-	L20lkdv49PGVqbMgaXmvkhVNteiOB9UX9d8lot1bG
-X-Gm-Gg: AZFdTZeKv9d2UTuJ/K34ZUvS8QHDvXBTf/Up9wpGjpXhZduE0VqaLlV7zatizUoDTs9
-	vyeqM1w66k7eUiAhNF8rIs2XdqE4Ofyun6B7qSL2kkcWxf4po89Glk7fKlTCLIiJUuteg2PNAv0
-	SEcs/uQL1ECTeUGA5zF+MuL/+TYHRiHjk8izO2E548z1lyjDglmQEGNs8pzXyvySfmNqXsjvrZa
-	JVgt36DxXVE9flkOdg1pWjbK6qFi6e1Q8BzR2kB/9xmBo2wOpbcZxq8lGjYFIy1QZMJ2b4an9bc
-	aAgpmO3iRLF6wBBBGOU39d2ElIxEWbSVMYjHXycJHbRXV7v30Wo4D1wLAA482ZeIwJLBNEPPAUI
-	3hZaTKAzceue95HzeT1SrKSv4hOyYs/CMzjqXqwVqeQGGbX1Y5qZXxAu9Sm+gnFBOWqw=
-X-Received: by 2002:a05:6808:23ca:b0:4b5:5bfd:518f with SMTP id
- 5614622812f47-57a08917887mr46974403b6e.21.1796168040508; Tue, 01 Dec 2026
- 15:34:00 -0800 (PST)
+	Tue, 01 Dec 2026 23:34:27 +0000
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id YSUHxXaWXV16IYXMUx0zfb; Tue, 01 Dec 2026 23:34:14 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YXMTxyc9s8cn4YXMTxNb5O; Tue, 01 Dec 2026 23:34:13 +0000
+X-Authority-Analysis: v=2.4 cv=Qrde3Uyd c=1 sm=1 tr=0 ts=6b0f5975
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VVlED5B4AAAA:8
+ a=pGLkceISAAAA:8 a=_jlGtV7tAAAA:8 a=qVoiNCW14dbGUCm32G0A:9 a=CjuIK1q_8ugA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=KhLVuayPqElJkLzd6EhQ5nnpXMUjYmO0jMkHrCUCwp8=; b=jvNbW3dtEm6QON/3w0w4RXJs4f
+	TGkkOEcLzWkcm9U+trMaFHLwPkdsJc9aPc9YuOj5elcd0a3PvK5/VtpnmVRxjKEjJgnhGbeRYz38l
+	jjwcDYkyoxwpjX/YbGpZYUij0nZPbcZ4zR7CGMrHDbfxvKVfY4yLq2bEF1DO0uTFmr67atau/IBV/
+	PwDB4oGKD5IaTJH+5F8fNpsiTA+da1bnumwZafgHJfhqI88ACEkSMDT8i56pGFbjVErlecTlPbFq6
+	FJtfwPRpr9gdE//5lnP+w+o7S9ZmPZ5OFJ3Zq0gVex6N2pz+V6r7FqgZW54cQKZ9+jGSZ+NGwl8rz
+	XWtjXKYw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41194 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYXMS-000000032ks-3NC7;
+	Wed, 02 Dec 2026 05:04:12 +0530
+Date: Tue, 1 Dec 2026 15:34:11 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Sander Speetjens <sander.speetjens@gmail.com>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Stefan Wahren <wahrenst@gmx.net>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+Subject: Re: [PATCH v7 3/3] hwmon: add Raspberry Pi PMIC driver
+Message-ID: <509a19ea-9e78-4c5e-85ef-cbbaeb3b44aa@roeck-us.net>
+References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+ <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-In-Reply-To: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-From: RD Babiera <rdbabiera@google.com>
-Date: Tue, 1 Dec 2026 15:33:49 -0800
-X-Gm-Features: Aa3M54phvAhw7Hz9EPNNPnAG8f_2vQUdjbx-tIDsNoMUu7biJ3JOVsh2pA-OSvY
-Message-ID: <CALzBnUFxSotjhZSFc2y===DuvAusxiq_Ft6dSNW6rzmbbD5pQg@mail.gmail.com>
-Subject: Re: [PATCH] phy: phy-google-usb: reset USB3 PHY before init
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Neill Kapron <nkapron@google.com>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-phy@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-hwmon-da9091-v7-3-cfe7a426f645@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.infradead.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYXMS-000000032ks-3NC7
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:41194
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 27
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGNgV1EKhUroDPgxNLo/HF85W+x7RLyBxZPIMemlDEMw9gbfiDruNyD69+A6ROb6cTTetujsVAjhBnmO/pDakFwkFaWMf81EUs7OgS43Bje/LiriyjdQ
+ mW554Gvx9sIkmTaXFex9r3z766qfT70f7W2SD8bWYQdehitdIzLGnVsAjDw1LGefjiFhhmrof3bNjxDeG9fwrsAOUSwDbbvegfCUQhD42R5h13pv58Xlg+G7
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_153403_153611_75BBD16B 
-X-CRM114-Status: GOOD (  26.85  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261201_153426_608202_1CBFC1B3 
+X-CRM114-Status: UNSURE (   8.18  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.1 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,105 +113,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andr=C3=A9,
+On Tue, Dec 01, 2026 at 08:40:53PM +0100, Sander Speetjens wrote:
+> Add a hwmon driver for the PMIC found on the Raspberry Pi 5.
+> The PMIC exposes voltages, currents and temperatures exclusively
+> through the VideoCore firmware mailbox interface (property
+> 0x0003009f).
+> 
+> Requires a sufficiently recent Raspberry Pi firmware that
+> implements the structured PMIC ADC property.
+> 
+> The driver:
+> - is instantiated at runtime by the raspberrypi-firmware driver
+>   (same pattern as the Pi 5 RTC driver)
+> - reads all channels in a single batch mailbox call
+> - uses a short refresh-on-read cache
+> - exposes the sensors via the standard hwmon sysfs interface
+> 
+> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
 
-Thanks for taking the time to track and test this issue.
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
-Adding my observations below:
-
-On Thu, Nov 19, 2026 at 2:47=E2=80=AFAM Andr=C3=A9 Draszik <andre.draszik@l=
-inaro.org> wrote:
->
-> google_usb3_phy_init() assumes that the PHY is in reset and that the
-> Type-C Assist (TCA) block is in its power-on state. Neither is the
-> case when the driver probes for the first time on Pixel 10, where the
-> boot loader has used USB before: the PHY is out of reset and
-> operational (lane0 phystatus is low right away, whereas it takes about
-> 12ms for a PHY that really was in reset), and the TCA has been
-> switched to USB already (TCA_TCPC reads 0x1).
->
-> When the PHY is initialised in that state, the soft reset of the DWC3
-> controller hangs in about one out of four boots on blazer (Pixel 10
-> Pro, 12 of 50 boots), with DCTL.CSFTRST still set seconds later:
->
->     dwc3-google c400000.usb: DWC3 controller soft reset failed.
->     dwc3-google c400000.usb: error -ETIMEDOUT: failed to initialize core
->
-> In addition, google_usb3_phy_power_on() waits for the TCA to report
-> that the transition to 'no connection' has completed. The TCA starts
-> that transition by itself after a power-on reset (TCA_TCPC resets to a
-> request for it). Without a power-on reset there is no such transition,
-> and the wait only succeeds as long as the event is still pending from
-> earlier. Just asserting the PHY resets before initialising the PHY is
-> therefore not enough: the event was gone in 8 of 32 boots then, and
-> powering on the PHY failed with "PoR->NC transition timeout".
->
-> So, before initialising the PHY:
-> * assert its resets and drop the reference clock request, which is the
->   state google_usb3_phy_exit() leaves the PHY in
-> * clear the TCA's events and request the transition to 'no
->   connection', so that google_usb3_phy_power_on() waits for a
->   transition that this initialisation has caused
->
-> The resets are kept asserted for 1ms. That is the duration that has
-> been tested, not a documented requirement.
->
-> With this, USB came up in 20 of 20 boots on blazer, and in 25 of 25
-> re-probes of the controller (unbind and bind of dwc3-google).
->
-> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB =
-PHY driver")
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-
-Reviewed-by: RD Babiera <rdbabiera@google.com>
-Tested-by: RD Babiera <rdbabiera@google.com>
-
-> +
-> +       /*
-> +        * Request the transition to 'no connection' the TCA does by itse=
-lf
-> +        * after a power-on reset, and clear the events of what happened
-> +        * before: google_usb3_phy_power_on() waits for it to complete.
-> +        */
-> +       reg =3D readl(gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-> +       writel(reg, gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-> +       writel(TCA_TCPC_VALID, gphy->usb3_tca_base + TCA_TCPC_OFFSET);
-
-There is a workaround for warm boot where if TCA_TCPC is not
-its reset value (TCA_TCPC_VALID), then it would be fine to skip
-the first wait_tca_xa_ack in google_usb3_phy_power_on.
-
-But, since the register value isn't propagated until reset is lifted,
-the DBG_ registers in usb3_tca_base are identical to cold boot
-during phy_init() and phy_power_on() with this change.
-
-I tested this on your same test cases=E2=80=94validating bootloader into
-fastboot as well as unbinding and rebinding dwc3-google with the
-power domain held on, and superspeed enumeration recovered in
-all cases.
-
->         reg =3D readl(gphy->usb3_tca_base + TCA_CTRLSYNCMODE_CFG1_OFFSET)=
-;
->         reg &=3D ~TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL;
->         reg |=3D FIELD_PREP(TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL,
->
-> ---
-> base-commit: 749a4de370409464cf8501ec5b2451df45c84eb4
-> change-id: 20261119-lga-usbphy-init-a624836eff26
->
-> Best regards,
-> --
-> Andr=C3=A9 Draszik <andre.draszik@linaro.org>
->
-
-Best,
-RD
+Thanks,
+Guenter
 
