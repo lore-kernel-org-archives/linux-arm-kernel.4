@@ -2,71 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E04606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 14:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD09606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 14:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zXtww7du;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hgpr83j9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WRfSgcCA;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Zb0r6zue
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nfxGgJOMFCMAODlOnYgMCtevgeAkmDQ50FPPjN7H4S0=; b=zXtww7du+O28WG
-	U2lTrKQRtT4L+gdpCW3jdx0uKf5O+Syj/SEG5apqZ/R3iF8lFk2KIpGYop5WqK706TLS9XCYngfHN
-	GcGdf2QW+TnemCiL1AFUvjXE07RdV0y+efZvEYC218J7AsdENFNtrvKut9XumVN/C3T9KbgPmfQKC
-	kMCtyHkwNr/soJQW+cvfDGbVJO9HhT5RG0Y88xlZ6qhtNuvbGhgLTtF8cvB424vTKKG/hGBAbChMK
-	rgFt5QYc3+9X3PVg6F3125jaSo5OSJ+fC2Soezwpf1HC4DztQRMhfCubknTs2OnTl3LUr375tmdR/
-	3FEv/g9FnvHymQiRT6CA==;
+	List-Owner; bh=TPl/knaFi4644LB6Gjx30pLUxyJQv1gGfs1BVpPM2K8=; b=WRfSgcCAZYJHKP
+	d0P1a9IYdvLCN/9sLIWTB11GTgtk7pa2WN00jipKMEfLaVYHtD0dciNb2cnMfpAA4SQZj5UzWteCh
+	LTY5diTsY1RT79OCNwo1EF660R4dH7d7u8rzxqvJQNA6GDwtuZTk4j9thv6KPszVtzEKugzMUhZB2
+	FmK26jxecF0WXHvNjd77+4vrpWYxy/rqpNoOWqIvxcJj8pSCwwuo7vjDLNKKWc5QLK8cOIWNpQws1
+	8uVXH1u0Cq000LJUAUzrp2j6Qky8dAZmnsbvSptJ0ERV5uZVy4MZCy0sOKPbWhpVakHz7xIwh/w6p
+	QjCn84uniZfK69UnUc8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYP4S-00000008PUr-48Oi;
-	Tue, 01 Dec 2026 14:43:05 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYP4Q-00000008PT7-0EyI
+	id 1xYP6l-00000008Q7A-3NVj;
+	Tue, 01 Dec 2026 14:45:27 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYP6i-00000008Q49-1HUs
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 14:43:03 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 32C0A152B;
-	Tue,  1 Dec 2026 06:42:57 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABB1D3F86F;
-	Tue,  1 Dec 2026 06:42:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796136180; bh=PAVbh4ju9O3mn/vDAk3WAxqjdFRCOGe5Xhs+fXQuv5k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=hgpr83j9zRVvvYG3+ln2FnN0tvz/c+1B5JNiBHSQz0n/e7x45V6QRuBVRSG2RvZYC
-	 qGCzZ+xPr09yYvp70wtD0A7VBn4WfjcB0l7i2LLvz8z9GQfA0ciAk5TbANo38D2zGE
-	 ovzQq7GoAM9qIzghmgXaQpZ3F7jhAEdAOBXC+DFY=
-Message-ID: <afa809f9-d849-405e-9fd2-e017a82a374b@arm.com>
-Date: Tue, 1 Dec 2026 15:42:56 +0100
+	Tue, 01 Dec 2026 14:45:27 +0000
+Received: from dude05.red.stw.pengutronix.de (dude05.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::54])
+	(Authenticated sender: relay-from-dude05.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8AEE22024B9;
+	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796136318;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TPl/knaFi4644LB6Gjx30pLUxyJQv1gGfs1BVpPM2K8=;
+	b=Zb0r6zue2xWuWorb7xvyJCs96W9nKv3SG1gJVSaDRO4mkSLtQzQ4wrHzd+NkluMhZr4vHu
+	nAtTpItVR21ckl0PBKWnsUiNn4cJaG8J6N7ZdfEbPJF/Keilt3rtdQf37mi6yFtzC2t7Gk
+	QDbD9NlyP6nkPaJ4qFNjlMXM0cPDwg34S85oRwWiVNW5YYHoPdq28CxTZWP1ziQlcCnrGy
+	wivsyhIIwz0/biIMRVGr4XBlCdmS+2NA+hKEfilZkRMFRfq8COAH2tBwTpzcweJ/XS2yv9
+	cnt+n8x4xn0fOgCE0s+BRpqc8L7ATIKMEkEr2JVEdws6irv2rou3vBVGdRkUbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796136318;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TPl/knaFi4644LB6Gjx30pLUxyJQv1gGfs1BVpPM2K8=;
+	b=XhuJYSJ/SRjq8ssG6v7xpbzJnly6/QeP2lJEzFUSiwGNwan8dNbkVAtEDO9cOHV8GNz9ho
+	/5rI98JeWTEjxaGqKHXFn+nufocEmODcpAhpIHyzPMnSDd35zIXkiYh6npXG5cZ1SkOICl
+	++pE46k7BmqgkDwl8wYVGT6bvuVbpQKZRsx3qPVhVNhHZHCgCxzxzRob1o9c7UPdN9RDOl
+	xCqBBbtP+0aeXvup0cEtSsaVvKSk0SU6zbhiOd38SEmPDh5WvBWu4FMKHR9eM+5PSwGJrX
+	ogl91Vhm/ITVjgBcmKTr7A2g4xvKjpQzIxvZ8hsn7i2kUco0T3VZDKS4gaa6Zw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude05.red.stw.pengutronix.de smtp.mailfrom=a.fatoum@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136318; a=rsa-sha256;
+	cv=none;
+	b=RaSD2cKTUfO7nqb8DmjllH4MdAL0NaoOQDpRu5kPt2XX4vgUclYlxSLsPGNKjDD+byBgfV
+	c5DXHGShog09j4frgJ6UbrEO8fYdqna9bPa9xnESXwyTR5ajKTiL5KO7OFUPv1vaY2LZJJ
+	wN6k8mgpE75qq2+ObK6FbsK6FRj8M7KqPr+tVEJGvz7tcKVUTEevzTRJdwXZUZGWdjkPJ/
+	HBH1rgdo2XueHDpWHbgGO6AhqnH2jKz/iVikfTDhdYPkytSK+Ql7Lzr68SKMx5m1Pq/DFw
+	TDuCl6sQGMLIGrMaNkg0mwJuOBopf1PF+TweABfmyMhDHijwHQU2yk3Q6jZnJg==
+Received: from dude05.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude05.red.stw.pengutronix.de (Postfix) with ESMTP id 73B12740C96;
+	Tue, 01 Dec 2026 15:45:18 +0100 (CET)
+From: Ahmad Fatoum <a.fatoum@pengutronix.de>
+Date: Tue, 01 Dec 2026 15:45:18 +0100
+Subject: [PATCH 1/3] dt-bindings: soc: ti: add AM62 DEVSTAT syscon
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Linus Walleij <linusw@kernel.org>, Pablo Mazzini <pmazzini@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-References: <20261124215048.42074-1-pmazzini@gmail.com>
- <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
- <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
- <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-am62x-devstat-v1-1-f4ad99454fa2@pengutronix.de>
+References: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
+In-Reply-To: <20261201-am62x-devstat-v1-0-f4ad99454fa2@pengutronix.de>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Ahmad Fatoum <a.fatoum@pengutronix.de>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ kernel@pengutronix.de, f.diener@pengutronix.de, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_064302_140952_352AA79D 
-X-CRM114-Status: GOOD (  12.57  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261201_064525_456353_05E5C4B1 
+X-CRM114-Status: GOOD (  14.22  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,46 +101,98 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+The DEVSTAT register in the WKUP_CTRL_MMR0 module, at 0x43000030 on
+the AM62x [1] and at 0x43010030 on the AM62L [2], holds the boot mode
+configuration that the mask ROM evaluates to select the boot medium.
+Software can rewrite it prior to a warm reset to boot from a
+different medium next time, e.g. SD or USB DFU.
 
-On 12/1/26 14:25, Linus Walleij wrote:
-> On Tue, Dec 1, 2026 at 11:48 AM Linus Walleij <linusw@kernel.org> wrote:
->> On Tue, Dec 1, 2026 at 11:47 AM Linus Walleij <linusw@kernel.org> wrote:
->>> On Tue, Nov 24, 2026 at 10:51 PM Pablo Mazzini <pmazzini@gmail.com> wrote:
->>>
->>>> The DT pinctrl helper numbers the IRQ banks from PA, even when PA has
->>>> none. The A523 got a DT interrupt for its unimplemented PA bank to work
->>>> around that, the A733 would need the same, and on both PK is written
->>>> past the end of irq_array.
->>>>
->>>> Number the IRQ banks like the static drivers do, with irq_bank_map for
->>>> the A523 and A733, and drop the PA interrupt from the binding and the
->>>> A523 DT. The B288 (IRQ banks on PB, PD, PF and PG) then needs no
->>>> made-up interrupt.
->>>
->>> Patches 1+2 applied for pinctrl fixes.
->>
->> Uh rather this goes for-next because it doesn't apply for fixes.
->> I guess depends on stuff merged for -next.
-> 
-> André tells me these need to go into fixes so I'm awaiting a series
-> based on my "fixes" branch:
-> https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=fixes
+This readily matches syscon-reboot-mode, but lacks a binding for
+its parent syscon.
 
-Ah yeah, that one irq_read_needs_mux patch trivially conflicts, I think.
+Add a dedicated binding for the register with an optional reboot-mode
+child. syscon.yaml isn't extended instead, because it allows neither
+simple-mfd nor child nodes. The AM62L gets its own compatible, because
+its ROM supports a different set of boot devices.
 
-Pablo, can you wait for a bit with the rebase? I have some comment on 
-the IRQ banking patch, I will reply there shortly.
+[1] https://www.ti.com/lit/pdf/spruiv7
+[2] https://www.ti.com/lit/pdf/sprujb4
 
-Cheers,
-Andre
+Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
+---
+ .../bindings/soc/ti/ti,am62-devstat.yaml           | 54 ++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+new file mode 100644
+index 000000000000..1a9b5d2fc68e
+--- /dev/null
++++ b/Documentation/devicetree/bindings/soc/ti/ti,am62-devstat.yaml
+@@ -0,0 +1,54 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/soc/ti/ti,am62-devstat.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Texas Instruments AM62 DEVSTAT Syscon
++
++maintainers:
++  - Ahmad Fatoum <a.fatoum@pengutronix.de>
++
++description:
++  The DEVSTAT register in the AM62x and AM62L WKUP_CTRL_MMR0 holds the
++  boot mode configuration that the mask ROM evaluates to select the boot
++  medium. Software can rewrite it prior to a warm reset to boot from a
++  different medium next time.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - ti,am62-devstat
++          - ti,am62l-devstat
++      - const: syscon
++      - const: simple-mfd
++
++  reg:
++    maxItems: 1
++
++  reboot-mode:
++    $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
++    description:
++      Reboot modes selecting the boot medium for the next warm boot
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    syscon@30 {
++        compatible = "ti,am62-devstat", "syscon", "simple-mfd";
++        reg = <0x30 0x4>;
++
++        reboot-mode {
++            compatible = "syscon-reboot-mode";
++            offset = <0x0>;
++            mask = <0x3f8>;
++            mode-emmc = <0x48>;
++            mode-usbdfu = <0x250>;
++        };
++    };
+
+-- 
+2.47.3
 
 
