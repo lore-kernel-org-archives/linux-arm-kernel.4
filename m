@@ -2,104 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71CC606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:56:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5162F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IWulpJvW;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=huFzdrlU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MPmdIqeV;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IeosE12e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3Bc7yHk/SZY+dZp0I9gVoi99iyPmfGw9EyQKeEuk8X4=; b=IWulpJvWfklUla
-	tWZtxeMNHy1pwAYoJsy2a9udi0mtCDyQuoO7x3VhOogu/pM8XbEcZ7KqZomrvg7Lhy+Ee1zfGP9VK
-	KoaMUa0uLKzK+Yk7Z6A6gOZPIS3fhK7iMsK/1EtSjDPlWRjTbe1P/XjXX6X03o54S1n9ZdJu89T++
-	OW8ofUvZd098O0PgmJHiWZp6RHLFyq4waoIzQIj0mrGUg/y1kB+M04fqm606acX7IYf55juf6H4Eq
-	P664k51dUnMY6TH0reDCxolcfkiUoIG7K2x6au8r9IVp+Faixp9csv462MvG2sNOipU5qBOBffjcK
-	2CceVfBTJq5nXH0dG13Q==;
+	List-Owner; bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=; b=MPmdIqeVeCIRE5
+	S3tswgxoor6JSFogd+RL21ZcfE03v6m8w6s9j5Sl+afY7RS2pIHxEwgbadwiNjgE7JOpDOu+IjS4J
+	pbCLE/6ctajGAup5plWIJJG72Pj8A9e4GFfGoae+KSxQZUL3SHK2WfV2i8gCULxTBfKMSce/FQlYy
+	w8q+FpyVoXk8za/MOS8YB2Ayw88iFc3tEa4fZz+GpqiB/Q6vuuNc9ZT32nwPM9O4ao1XQ2dMnt4dH
+	pF/8Wf4N85VdE09qfNxcFcHvElSNIGQv4gFqQpyqTM0nK8K/Izu5Kt7UXYNNh1pNIfS6HAXidOhbX
+	eGxrWbIvKWZ1yhopRrXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMTP-00000007gTn-3TuF;
-	Tue, 01 Dec 2026 11:56:47 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xYMVn-00000007h3X-0m1I;
+	Tue, 01 Dec 2026 11:59:07 +0000
+Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMTM-00000007gP2-1fb6
+	id 1xYMVi-00000007h1F-0ubs
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 11:56:38 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so6940422f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 03:56:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796126194; x=1796730994; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Bc7yHk/SZY+dZp0I9gVoi99iyPmfGw9EyQKeEuk8X4=;
-        b=huFzdrlULe25y4pJtU1hiLAE8GsuK8Q6Jr/pNVMgTiqC614EE4Ua6muXdCerrKMEpM
-         3lDLBOLKqnAQudHkCgBijcbw1V2rrSDUpuEwmgh8KKdRUdLtmqVzx0mkBjbRIbt1jCtx
-         eqsnp0S+NWJjKN67LklRrjOT1CC7Kn4m5KCnCw5drBIVWqSQPVTbDforebtRlOoaPOHe
-         WJX3IbgUlDTpxDVAOz9weDYWu0R+RNdNq24xGyR4Q8dScmg410r9j2TwqRBHAwXIDG6o
-         VkdDruMG76vPxuv6TJJujpRm590vD5QAAdvHutYeuKZOyLCdqnqICu8ohYxIE0r1Lg8n
-         0T1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126194; x=1796730994;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3Bc7yHk/SZY+dZp0I9gVoi99iyPmfGw9EyQKeEuk8X4=;
-        b=XJQVmv5SHu8rLXx5KpCjNKxOrvgaSY4SyZMyDBFBVZBpzqz+3q4jT3Fhgkt/owji6V
-         JdD0ZNNHKQ0pResxo3YE2l5ebwgKgP2jNmi4gQzPLSZxZTn5h3qTOy5tMVEitpW6ZIHs
-         7H5x1mHnTAtW3PUkxEfYQWi/mqvNHCKvqdr0IgZExA9/qwlsevlX2+FQSTp+2tEK5pxa
-         hjAwFFlAIVdxwzjeZUALTww2yVJW3zP6NDMJgLwUeD4HO9XRFUlmylsg156XED2993qf
-         ZuWyoNVIMvSwp2Gy/OjHlr0zq7ENZENevNYZJjSHo+7SbHdHEkTHqed9kL1T6x8UC9cK
-         NDLg==
-X-Forwarded-Encrypted: i=1; AL+hErHYi8FJeF9arpMNbclWPamebhWVNeB7yCq4b3rkwc/97/ULeSOpxAOm+1opmTlM9u4HcrUiny3HI+aionGAxFeq@lists.infradead.org
-X-Gm-Message-State: APuU4Z9SegOeGJwk2F6cZc2WbSeDTmliM0YJNbLzx0DxGwAVEHojiQSz
-	5hehuj55gYR82OooxHmfx3zqHZlvLYx+kqjZHWpEOuLqsX8cFdBd16QjRmMRO7AW+hw=
-X-Gm-Gg: AZFdTZfgSv66HO6WzAxqur4hjPNVikD51e2o/r09q/q17tueBZ55Hd5/4NWkx2m57mL
-	EWtTWYdvMNPEgMIhDm2sftbG5gF/ePLjpUM1ll/oB/L5ww1O3vNgKcJAweHk+wWRSd9eySYaRCI
-	cinP+NHWau+mVdIrYceprUC359D4cIPjlZub1DJuGrICS0PSVXYVBns6DWLyYZ0QLD4c1XxOe+6
-	9b00wmNL177UpSF+aPeQ42yHqobvdmqWbB4e57kaUsyK+uxjx9GFA576QjcatDLgITUfxgyt/1o
-	Nic/8ASxh1QocEOBsl7iBfHq6qRl/Udbq9GjiF85cFGpUqOyzVbmK+So9oURnjmLdr2EsS3N9sJ
-	k7Gjey3NaFxYr1dx5gBauY2f7VCXMe9wrGx2Du1Np6DXOZvki8MwQBR3k0OoV/bHj4q0q/zbZN9
-	utu9hOqjE/IJqDLb4ODpluVUf+ln7FGb8+E8gczChDgrGoljwpdCcEsz04CGQf1hi657SPZnxuI
-	Iu7o2em3QwWFnLk3yqjVgoY9O6qt5Y5qIY5MrIxbZz+ARx6VS3JR9QsHMq6FzXlqlnXH8zXQBcp
-	oCoHgbMl1Z0bWRLDU/EO6p1VUwlInd4k
-X-Received: by 2002:a05:600c:5303:b0:4a2:1a:a11d with SMTP id 5b1f17b1804b1-4bb88785d24mr715711485e9.0.1796126193691;
-        Tue, 01 Dec 2026 03:56:33 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm68772830f8f.30.2026.12.01.03.56.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 03:56:33 -0800 (PST)
-Message-ID: <640ec2fc-12a8-4ea2-9332-4c8285204db1@linaro.org>
-Date: Tue, 1 Dec 2026 11:56:31 +0000
+	Tue, 01 Dec 2026 11:59:05 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=9m22XaIRZvN65Kw3fpqPJ0VbPLZOO/8BbynEc6IXq98=;
+	b=IeosE12eV1D39TmxAQIZnJ+nIBCW4sVVNkb63Et24xTwUdZ6yPe/d9MB5HBN5yH0GHyYTrr30
+	6y8KUfcatJ+FhSbTVh+k4LVcraX8jUpW56IBw/slD7tO65dHa9ExYtRJd23P4rgaUJAAw75aNuV
+	IuH13zP0ZOafxACB8vpvHy4=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jdztV28RTz1K9Vq;
+	Tue,  1 Dec 2026 19:58:26 +0800 (CST)
+Received: from kwepemo200010.china.huawei.com (unknown [7.202.195.178])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0DCCF40578;
+	Tue,  1 Dec 2026 19:58:48 +0800 (CST)
+Received: from [10.174.177.203] (10.174.177.203) by
+ kwepemo200010.china.huawei.com (7.202.195.178) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Tue, 1 Dec 2026 19:58:47 +0800
+Message-ID: <6de2f988-e6f5-4a25-a51e-d7c4a5e55248@huawei.com>
+Date: Tue, 1 Dec 2026 19:58:46 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing
- samples
-To: Jan Bernloehr <jbernloehr@nvidia.com>
-Cc: Leo Yan <leo.yan@linux.dev>, Will Deacon <will@kernel.org>,
- Mike Leach <mike.leach@arm.com>, John Garry <john.garry@linux.dev>,
- Namhyung Kim <namhyung@kernel.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Matt Ochs <mochs@nvidia.com>, linux-perf-users@vger.kernel.org
-References: <f1cd9130-76d3-4828-9cd0-aebb43e51de2@linaro.org>
- <20261129092936.44711-1-jbernloehr@nvidia.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261129092936.44711-1-jbernloehr@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 0/2] arm64: speed up __arch_copy_from_user() for large
+ copies
+To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+CC: <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Ben Niu <benniu@meta.com>, Jinjiang Tu
+	<tujinjiang@huawei.com>, <wangkefeng.wang@huawei.com>,
+	<sunnanyong@huawei.com>, Qi Xi <xiqi5703@163.com>
+References: <20261116072512.1323883-1-xiqi5703@163.com>
+Content-Language: en-GB
+From: Qi Xi <xiqi2@huawei.com>
+In-Reply-To: <20261116072512.1323883-1-xiqi5703@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemo200010.china.huawei.com (7.202.195.178)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_035636_482422_E2496499 
-X-CRM114-Status: GOOD (  19.91  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_035903_510884_BF9CE867 
+X-CRM114-Status: GOOD (  19.05  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,55 +79,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Kindly ping.  v4 has been up for two weeks now -
+any suggestions?
 
+Qi
 
-On 29/11/2026 09:29, Jan Bernloehr wrote:
-> On 27/11/2026 13:07, James Clark wrote:
->> Do you care that timestamps don't always increase? Seems like it would
->> be acceptable to stop after the first timestamp that you see outside of
->> the range, even if there are some edge cases where there may be an
->> earlier one later.
->>
->> Also can you elaborate why they don't always increase? I would have
->> thought that they would always generally increase in SPE data, if not
->> for some allowance for instruction re-ordering or something like that.
->> But that would be tiny and not really relevant for this feature.
-> 
-> Hi James,
-> 
-> Thanks for the review. You're right, real timestamps do increase, and
-> the commit message is wrong there.
-> 
-> What I actually hit: on some CPUs the first SPE record in the trace
-> carries a stale timestamp from before the session started (0, or days
-> old). tsc_to_perf_time() wraps it, so the sample lands about 2^61 ns
-
-A zero timestamp could be V2 erratum 2813408, but "days old" would be 
-something new wouldn't it? It says that timestamps could only be "zero 
-or off by one tick in some cases".
-
-> in the future. With the early stop, that one record ended the CPU's
-> whole queue, which cut a fifth of the in-range samples on one trace.
-> 
-> For v2 I'd bring the early stop back, skip records timestamped before
-> time_cycles, and fix the commit message. Does that sound OK?
-> 
-> Thanks,
-> Jan
-
-I think we should dig into what the root cause is before coming up with 
-anything. Can you share a perf.data file that has the issue? Maybe one 
-file with the 0 timestamp and one with the days old timestamp.
-
-0 would be easy to workaround because it can easily ignored or treated 
-as invalid, but the other issue needs more investigation.
-
+On 16/11/2026 15:25, Qi Xi wrote:
+> From: Qi Xi <xiqi2@huawei.com>
+>
+> Based on Ben Niu's "Faster Arm64 __arch_copy_from_user and
+> __arch_copy_to_user" work [1], this series continues the optimization
+> for __arch_copy_from_user() only, following Catalin's review of v3 [2].
+>
+> For copies of 4096 bytes or more, __arch_copy_from_user() uses
+> privileged LDP instead of LDTR and toggles PSTATE.PAN for the duration
+> of the copy, together with an offset-addressed 64-byte loop added to
+> copy_template.S.  Smaller copies keep the original code.
+>
+> copy_to_user() is deliberately left alone.  Clearing PAN and using
+> privileged STP there puts the PAN update in the middle of the user
+> store stream, which breaks hardware write streaming; on Kunpeng 920
+> the resulting regression outweighs the gain from paired stores.
+>
+> Performance improvements measured on Kunpeng 920:
+>
+> The ku_copy microbenchmark [3] (a kernel module that measures
+> copy_from_user throughput across various sizes by copying 1GB of
+> data in each test):
+> copy_from_user throughput change (positive = improvement):
+> 8B-2048B: ~0% (not covered by this optimization, no regression)
+> 4KB: +2.0%   8KB: +19.1%  16KB: +29.8%  32KB: +36.5%
+> 64KB: +38.0%  128KB: +57.9%  256KB: +71.2%
+>
+> Real-world workloads:
+> - iperf3 over virtio-net/tap in a two-level PVM stack
+> (L1 send to KVM L2 guest):
+> Throughput improved from 38.5 to 50.1 Gbps (+30%).
+> copy_from_user hotspot in the QEMU main-loop thread reduced
+> from 68% to 55%.
+> - meshproxy:
+> 256KB request latency reduced from 0.91 ms to 0.78 ms (-14%)
+> at 16 connections / 16k QPS.
+>
+> Changes since v3:
+>   - No global PAN disabling.  PAN is toggled only around the
+>     new fast path, so LDTR/STTR remain the default for every
+>     other copy and keep protecting against user-controlled kernel
+>     accesses, as Catalin pointed out.
+>   - Fault semantics fixed: every load in the 64-byte loop has its own
+>     exception table entry, and the fixup advances dst by the number of
+>     16-byte blocks that were actually stored.  A fault in the middle of
+>     the loop now returns the number of bytes really not copied instead.
+>   - A 4096-byte threshold is added; from there on the new path is
+>     used, since toggling PAN also has a cost.
+>   - copy_to_user() is deliberately left alone.
+>
+> [1] https://lore.kernel.org/all/20251018052237.1368504-2-benniu@meta.com/
+> [2] https://lore.kernel.org/all/20260316123100.82932-1-xiqi2@huawei.com/
+> [3] https://github.com/mcfi/benchmark/tree/main/ku_copy
+>
+> Qi Xi (2):
+>    arm64: copy_template: add an offset-addressed 64-byte loop
+>    arm64: copy_from_user: use privileged LDP/STP for large copies
+>
+>   arch/arm64/lib/Makefile             |   2 +-
+>   arch/arm64/lib/copy_from_user.S     |   8 ++
+>   arch/arm64/lib/copy_from_user_opt.S | 114 ++++++++++++++++++++++++++++
+>   arch/arm64/lib/copy_template.S      |  35 +++++++++
+>   4 files changed, 158 insertions(+), 1 deletion(-)
+>   create mode 100644 arch/arm64/lib/copy_from_user_opt.S
+>
 
