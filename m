@@ -2,73 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371B4606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 02:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E91606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 02:57:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yjB975hi;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQTjxL09
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N+8Uv9y+;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZDKvQwK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=1RaKE8e2Ob08sKCioqzKPlyCkJ9To1j7CgoQWxL0H6g=; b=yjB975hiStwcxJCXvTkUfVuopr
-	E+VjfAjdYVnXwqWzG8PlHOvj+u03C3BOLxwsMKw7Sv119jK9xznSzjERUNLFV0LY4iKkFB7ph6+e/
-	UlMC/AuKJqtTaBIN4LiEwdKXl7A/NH9Z85eBGcUMgBBARxb6L0f2AccjFqCZhbhJKxxpwKTH2WUot
-	D5C/N0+6tW8cF0ruAmrE8ILUbgGlDcjJvxOVIjkKNXRvJ8zvVu4OK1s39D2uIysIFzT3AChaQ/K9Q
-	aIYSV/8QDVYJCdU+ayUChLvxAvnonFwUPU8LN7EbZSbTNP5dW3q6aZGhgEq5aBoCC29ff08JisMNL
-	X+afcbFQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1cAtktuhZa+6L6ypEHOJxuJQRUmiEkGqS7fZbOX6rtE=; b=N+8Uv9y+Rt9Bpt
+	f1ghdQNqIHMzWF5ODXFk35M+kdUBWLE+QBAF2dcYkys1q9afYCfcCpWZI8KDazmoa6v8tHsIyiFUs
+	HdonhUHsMeuJbhV2MqR3Y9atFb8KDa0OPGfJl7QTvLeBtO9XwFWeqFRGkpwcNa0tU41q1eyhbiIAd
+	ppMzPsMnc+zhjrojgG09VYUJ3AugkliRLoiZtX8eevRo84a1Hg87kPBLMieT/so5yN8BYQ7+htHkK
+	7xPMxb24D4cTM9xvofUunMX7o3ofFwrB9E2lu78Iv+apJP/+CZJgR30CJN3j7+RSaC6xjG8zwB/4p
+	xVBCJhwjgo26y+HY8EvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYE2r-00000006NPe-0aDG;
-	Tue, 01 Dec 2026 02:56:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYE3b-00000006NdB-2f7H;
+	Tue, 01 Dec 2026 02:57:27 +0000
+Received: from mail-pi2-x07.google.com ([2607:f8b0:4864:3a::7])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYE2p-00000006NPI-3Lfp;
-	Tue, 01 Dec 2026 02:56:39 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4CA0744380;
-	Tue,  1 Dec 2026 02:56:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E83421F00898;
-	Tue,  1 Dec 2026 02:56:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796093799;
-	bh=1RaKE8e2Ob08sKCioqzKPlyCkJ9To1j7CgoQWxL0H6g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eQTjxL09dWFtaDbMCMBtflFm6MyfWChC4F835nnpZq5L17pfwrnGuhpWtZuqtsyVj
-	 YuVe5V/BM6v5xfD5RcMedFvOGnRD9uz9AHsuB1A08ei7p+OE+bf4uxfzLjLGYXHi+m
-	 kUWrrwFmvy0nTvOiMqTSscBAwbDaVOymc9pWeEm2xOHlkzHKH9JNOFUQXmdhnxlukZ
-	 G7ZTaU7DlEw30zc3y9JuTgNJ+oMC9dBHnvowJsJBxHVjLDb1YGQOaiX3wZl+kaOlj8
-	 HijIwjuC0UvaH9SRmKA9PyJyLGOql52A7SadMlTnv2Tensxp1RhzFB09OrsdNwUGbP
-	 iy6GvJ0OzWyGw==
-Date: Mon, 30 Nov 2026 20:56:37 -0600
-From: Rob Herring <robh@kernel.org>
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Miles Chen <miles.chen@mediatek.com>,
-	"open list:MEDIATEK CLOCK DRIVERS" <linux-clk@vger.kernel.org>,
-	"moderated list:MEDIATEK CLOCK DRIVERS" <linux-mediatek@lists.infradead.org>,
-	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>,
-	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>,
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>
-Subject: Re: [PATCH linux-next 00/33] clk: mediatek: Fix regressions and
- pre-existing bugs
-Message-ID: <20261201025637.GA4018279-robh@kernel.org>
-References: <20261129014745.3375923-1-akkun11.open@gmail.com>
+	id 1xYE3X-00000006Nav-3mYi
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 02:57:26 +0000
+Received: by mail-pi2-x07.google.com with SMTP id 41be03b00d2f7-cd66d7e32baso2479124a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 18:57:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796093843; x=1796698643; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1cAtktuhZa+6L6ypEHOJxuJQRUmiEkGqS7fZbOX6rtE=;
+        b=yZDKvQwK3zNCTG+8TlMJdEo8mz1zoM9leOgoGO29VIRkb9iBRwfKalpfvmsJL3Vook
+         VHSZrG2T7av3D+GXtrUnY3E+LbzIYCvU/EDGMDdRCkpQWMNOATuTEziE/AecmmYG13lz
+         X6Nmm/HR+pv/jzlEgBrkQbcVEvEfswQ2pzj68LSB862BayavBKN5SeQIZe2wRB8rx/pq
+         vIC8SccvN89T+7VmoiJtsoGNYQ+aGmsz29NelnO9sA0rhcPnG3NS/lnR8f18Ryuq1Ecs
+         CT2f2qMhwRIoFVct6lOrNlLKrgK9ucWd4nDWtwODDs4OESULdGfgs94ROU8+IfjKBUIM
+         8XNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796093843; x=1796698643;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1cAtktuhZa+6L6ypEHOJxuJQRUmiEkGqS7fZbOX6rtE=;
+        b=pWQNCLK3ZliOmgv1cRebe0gAhQhev7Mfki/sX9d7gH4ardrd5jLRnAJVieEHcoo905
+         guINvP5cVMooDiZbMtr9lzDvQ8hG4JAmglubZNlBRA6dkohdcSntzZAih8srXe4qZuRF
+         ACpSmy9OgKXv52T+jaQ0qgAcE1D5XfZrG+hTxf1ifr/Mk1I2+kok5lzJdbRyFjCioFMT
+         jwUHI+pdazzGg0/FubOPhb7iP6GfYkAHQ0QnsfyTOpgqSIX8FPDnkU2lr9PM2GWLT7bE
+         MApmZcLDSUh2JcrKRX2gSfVlXNh2VUjwLqlnLJ1/Ic0sO2YCRFpvuMsnsveFDrxwn3QB
+         hihw==
+X-Forwarded-Encrypted: i=1; AL+hErFl9OLtqzbKPBiJ6jihkga3jK8vdGdo6wGDQKOsuorGXyUwliIZhDjvfy2sK3LIAAt4+J5AAfE3+rt/mUdQ9PIV@lists.infradead.org
+X-Gm-Message-State: APuU4Z9IlHlVVFzolpjuC8fLcy1tTbTtnGUQYM7IJm8sa92sbBbOdoyn
+	BK7SuKfYVKf6lYdjadimrbELwsufgWDdsmawS4LXGMv5b+sLOboGThjT
+X-Gm-Gg: AZFdTZcPTpUaYtzvbwp8gXAKDBkKRtQk6c4g6BcpjnReo1ehA6Eb85/km0FQCEisa4t
+	OHcbSNrGUvF6nIuTLGZch9PBLSKr3lyhc3kZ2i8YfIqR3/AYBLzAs/04rjD8s7a+KbusMe/8Shj
+	9t58It6Yy8/y8PoOkRTeRgwxxWZcwWxjBtJ82oBjugVGGq1nz7bfQcxdK3YTobfi/RUl/5rITd5
+	J72QxZmRh4Z0/1N7nmGiGqXMPrJnx1Qsk0anzFu/BewlUuSzus06vdJU679UAg2338mmRjZ0XOF
+	xjIkX1U8NZCIvd7F3HIwd2rBN30uLCyrdw+h8nXBP21PN931HZgwXiKxok0eR0eYuIELnJc8ZMx
+	52vFfusyq3YlXfhgGk+wt3yYuzMdY+8bF9+gsSuf9He3JazY+G6ASbufCbkbCht/0dlnn5XCfQX
+	L9mLbh1qeUU3YObqCWMV4ZdhBk+sTscan7IMfAZd3RRaRBt6A/EqmSbVaq1VNQhQ64nixZ5C57+
+	1cBRo4qyuFnwHWAV4Qpk/ebj56jpphRPGPbcWABI+/Eo3kSLnVYvxU/2bV1C+A7WvNcaZwj1Ic+
+	5hla2H+mx2Fnj4u3sPXMshHuxMJEAwRmJeg=
+X-Received: by 2002:a05:6a20:ef1b:b0:3e1:482c:77ca with SMTP id adf61e73a8af0-4014a2765a6mr35016241637.5.1796093842785;
+        Mon, 30 Nov 2026 18:57:22 -0800 (PST)
+Received: from [10.125.112.22] ([122.11.210.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfc613csm18819966a12.5.2026.11.30.18.57.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 18:57:22 -0800 (PST)
+Message-ID: <a7eb5b67-1e32-4b34-852b-11bdbbade550@gmail.com>
+Date: Tue, 1 Dec 2026 10:57:06 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129014745.3375923-1-akkun11.open@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 2/8] crash_core: fold duplicated memblock arch hooks
+ into the weak default
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+ chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
+ bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
+ pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org, kexec@lists.infradead.org, linux-mm@kvack.org,
+ iommu@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
+ rppt@kernel.org, m.szyprowski@samsung.com
+References: <20261127090723.741253-1-chenwandun1@gmail.com>
+ <20261127090723.741253-3-chenwandun1@gmail.com>
+ <6339810b-1666-441c-a8b8-17bfb885fc8f@huawei.com>
+Content-Language: en-US
+From: Wandun <chenwandun1@gmail.com>
+In-Reply-To: <6339810b-1666-441c-a8b8-17bfb885fc8f@huawei.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_185723_983811_A1D2572E 
+X-CRM114-Status: GOOD (  21.83  )
+X-Spam-Score: -1.7 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,87 +115,227 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 29, 2026 at 10:47:12AM +0900, Akari Tsuyukusa wrote:
-> Thank you for merging my previous series migrating MediaTek clock
-> drivers to the common probe/remove helpers [1].
 
-Drop 'linux-next' from the patch subject prefix.
- 
-> When converting from _NR macros to ARRAY_SIZE(), my oversight caused
-> clock ID mismatches (similar to [2]) and premature descriptor frees in
-> several drivers. In addition, sashiko-bot reported pre-existing bugs in
-> the common helpers and SoC drivers. This series fixes both.
-> 
-> This series splits the work into bug fixes (PATCH 1-14) and cleanup of
-> now-unused _NR definitions (PATCH 15-33):
-> 
-> PATCH 1,4: Fix my mistakes in common helpers
-> PATCH 2,3,5: Fix pre-existing bugs in common helpers
-> PATCH 6-14: Fix clock ID and descriptor lifetime bugs in SoC drivers
-> PATCH 15-33: Drop unused _NR macros from dt-bindings
-> 
-> PATCH 9 and PATCH 10 are separated to ease backporting:
-> PATCH 9 fixes pre-existing missing MT2701 audsys clock IDs,
-> and PATCH 10 fixes the new regressions introduced by the migration.
-> 
-> Based on linux-next 20261127.
-> 
-> Part of this series was assisted by LLM.
-> 
-> PS: The unmerged pllfh support in common helpers and per-SoC migration
-> from [1] will be improved and sent in a separated series,
-> including fixes for several bugs found in the drivers.
-> 
-> [1] [PATCH v2 00/35] clk: mediatek: Migrate to common probe/remove helpers and fix memory leaks
-> https://lore.kernel.org/all/20261013151734.3177690-1-akkun11.open@gmail.com/T/
-> [2] [PATCH 0/6] clk: mediatek: Fix descriptor clock ID allocation
-> https://lore.kernel.org/all/20260921102522.1640072-1-akkun11.open@gmail.com/T/
-> 
-> Akari Tsuyukusa (33):
->   clk: mediatek: Skip common MMIO mapping for PLL-only controllers
->   clk: mediatek: Fix NULL pointer dereference in pdev remove
->   clk: mediatek: Drop unused shared_io flag
->   clk: mediatek: Pass node to of_platform_populate() in common probe
->   clk: mediatek: Fix MFG mux notifier use-after-free
->   clk: mediatek: mt2701: Keep CPU mux descriptors alive
->   clk: mediatek: mt8167: Keep muxes descriptors alive
->   clk: mediatek: mt8516: Keep clock descriptors alive
->   clk: mediatek: Reserve missing MT2701 audsys clock IDs
->   clk: mediatek: Fix MT2701 onecell IDs after common probe migration
->   clk: mediatek: Fix MT6779 onecell IDs after common probe migration
->   clk: mediatek: Fix MT6797 onecell IDs after common probe migration
->   clk: mediatek: Fix MT8135 onecell IDs after common probe migration
->   clk: mediatek: Fix MT8173 onecell IDs after common probe migration
 
->   dt-bindings: clock: mt2701: Drop unused _NR macros
->   dt-bindings: clock: mt2712: Drop unused _NR macros
->   dt-bindings: clock: mt6765: Drop unused _NR macros
->   dt-bindings: clock: mt6779: Drop unused _NR macros
->   dt-bindings: clock: mt6795: Drop unused _NR macros
->   dt-bindings: clock: mt6797: Drop unused _NR macros
->   dt-bindings: clock: mt7622: Drop unused _NR macros
->   dt-bindings: clock: mt7629: Drop unused _NR macros
->   dt-bindings: clock: mt7988: Drop unused _NR macros
->   dt-bindings: clock: mt8135: Drop unused _NR macros
->   dt-bindings: clock: mt8167: Drop unused _NR macros
->   dt-bindings: clock: mt8173: Drop unused _NR macros
->   dt-bindings: clock: mt8183: Drop unused _NR macros
->   dt-bindings: clock: mt8186: Drop unused _NR macros
->   dt-bindings: clock: mt8188: Drop unused _NR macros
->   dt-bindings: clock: mt8192: Drop unused _NR macros
->   dt-bindings: clock: mt8195: Drop unused _NR macros
->   dt-bindings: clock: mt8365: Drop unused _NR macros
->   dt-bindings: clock: mt8516: Drop unused _NR macros
+On 11/28/26 10:19, Jinjie Ruan wrote:
+> 
+> 
+> 在 2026/11/27 17:07, Wandun Chen 写道:
+>> From: Wandun Chen <chenwandun@lixiang.com>
+>>
+>> arm64, loongarch and riscv open-code the same memblock walk in
+>> arch_get_system_nr_ranges() and arch_crash_populate_cmem(). Move it into
+>> the __weak defaults in kernel/crash_core.c and delete the arch copies.
+> 
+> The code looks good, but shouldn't the commit message also mention x86
+> and loongarch? Loongarch does not implement crash CMA reservation, so
+> crashk_cma_cnt is 0. x86 has its own arch hook implementation, so the
+> __weak implementation will be overridden by the arch implementation.
 
-All these can be 1 patch. It's all the same change and for the same 
-maintainers (clk and mediatek), so no need to split them.
+Will update commit message in next version.
 
-Rob
+Thanks,
+Wandun
+
+
+> 
+> otherwise, LGTM
+> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> 
+> Best regards,
+> Jinjie
+> 
+>>
+>> No functional change.
+>>
+>> Signed-off-by: Wandun Chen <chenwandun@lixiang.com>
+>> Tested-by: Meijing Zhao <zhaomeijing@lixiang.com>
+>> Acked-by: Baoquan He <baoquan.he@linux.dev>
+>> ---
+>>  arch/arm64/kernel/machine_kexec_file.c     | 29 ----------------------
+>>  arch/loongarch/kernel/machine_kexec_file.c | 27 --------------------
+>>  arch/riscv/kernel/machine_kexec_file.c     | 26 -------------------
+>>  kernel/crash_core.c                        | 27 ++++++++++++++++++++
+>>  4 files changed, 27 insertions(+), 82 deletions(-)
+>>
+>> diff --git a/arch/arm64/kernel/machine_kexec_file.c b/arch/arm64/kernel/machine_kexec_file.c
+>> index 14f453dd0946..18695f01043c 100644
+>> --- a/arch/arm64/kernel/machine_kexec_file.c
+>> +++ b/arch/arm64/kernel/machine_kexec_file.c
+>> @@ -14,7 +14,6 @@
+>>  #include <linux/kernel.h>
+>>  #include <linux/kexec.h>
+>>  #include <linux/libfdt.h>
+>> -#include <linux/memblock.h>
+>>  #include <linux/of.h>
+>>  #include <linux/of_fdt.h>
+>>  #include <linux/slab.h>
+>> @@ -39,34 +38,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
+>>  	return kexec_image_post_load_cleanup_default(image);
+>>  }
+>>  
+>> -#ifdef CONFIG_CRASH_DUMP
+>> -unsigned int arch_get_system_nr_ranges(void)
+>> -{
+>> -	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* for exclusion of crashkernel region */
+>> -	phys_addr_t start, end;
+>> -	u64 i;
+>> -
+>> -	for_each_mem_range(i, &start, &end)
+>> -		nr_ranges++;
+>> -
+>> -	return nr_ranges;
+>> -}
+>> -
+>> -int arch_crash_populate_cmem(struct crash_mem *cmem)
+>> -{
+>> -	phys_addr_t start, end;
+>> -	u64 i;
+>> -
+>> -	for_each_mem_range(i, &start, &end) {
+>> -		cmem->ranges[cmem->nr_ranges].start = start;
+>> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
+>> -		cmem->nr_ranges++;
+>> -	}
+>> -
+>> -	return 0;
+>> -}
+>> -#endif
+>> -
+>>  /*
+>>   * Tries to add the initrd and DTB to the image. If it is not possible to find
+>>   * valid locations, this function will undo changes to the image and return non
+>> diff --git a/arch/loongarch/kernel/machine_kexec_file.c b/arch/loongarch/kernel/machine_kexec_file.c
+>> index 0fe60907b97f..bef459287683 100644
+>> --- a/arch/loongarch/kernel/machine_kexec_file.c
+>> +++ b/arch/loongarch/kernel/machine_kexec_file.c
+>> @@ -13,7 +13,6 @@
+>>  #include <linux/ioport.h>
+>>  #include <linux/kernel.h>
+>>  #include <linux/kexec.h>
+>> -#include <linux/memblock.h>
+>>  #include <linux/slab.h>
+>>  #include <linux/string.h>
+>>  #include <linux/types.h>
+>> @@ -56,32 +55,6 @@ static void cmdline_add_initrd(struct kimage *image, unsigned long *cmdline_tmpl
+>>  }
+>>  
+>>  #ifdef CONFIG_CRASH_DUMP
+>> -unsigned int arch_get_system_nr_ranges(void)
+>> -{
+>> -	int nr_ranges = 2; /* for exclusion of crashkernel region */
+>> -	phys_addr_t start, end;
+>> -	uint64_t i;
+>> -
+>> -	for_each_mem_range(i, &start, &end)
+>> -		nr_ranges++;
+>> -
+>> -	return nr_ranges;
+>> -}
+>> -
+>> -int arch_crash_populate_cmem(struct crash_mem *cmem)
+>> -{
+>> -	phys_addr_t start, end;
+>> -	uint64_t i;
+>> -
+>> -	for_each_mem_range(i, &start, &end) {
+>> -		cmem->ranges[cmem->nr_ranges].start = start;
+>> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
+>> -		cmem->nr_ranges++;
+>> -	}
+>> -
+>> -	return 0;
+>> -}
+>> -
+>>  /*
+>>   * Add the "mem=size@start" command line parameter to command line, indicating the
+>>   * memory region the new kernel can use to boot into.
+>> diff --git a/arch/riscv/kernel/machine_kexec_file.c b/arch/riscv/kernel/machine_kexec_file.c
+>> index dad7f02365d3..fdc6695e8588 100644
+>> --- a/arch/riscv/kernel/machine_kexec_file.c
+>> +++ b/arch/riscv/kernel/machine_kexec_file.c
+>> @@ -37,32 +37,6 @@ int arch_kimage_file_post_load_cleanup(struct kimage *image)
+>>  }
+>>  
+>>  #ifdef CONFIG_CRASH_DUMP
+>> -unsigned int arch_get_system_nr_ranges(void)
+>> -{
+>> -	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* For exclusion of crashkernel region */
+>> -	phys_addr_t start, end;
+>> -	u64 i;
+>> -
+>> -	for_each_mem_range(i, &start, &end)
+>> -		nr_ranges++;
+>> -
+>> -	return nr_ranges;
+>> -}
+>> -
+>> -int arch_crash_populate_cmem(struct crash_mem *cmem)
+>> -{
+>> -	phys_addr_t start, end;
+>> -	u64 i;
+>> -
+>> -	for_each_mem_range(i, &start, &end) {
+>> -		cmem->ranges[cmem->nr_ranges].start = start;
+>> -		cmem->ranges[cmem->nr_ranges].end = end - 1;
+>> -		cmem->nr_ranges++;
+>> -	}
+>> -
+>> -	return 0;
+>> -}
+>> -
+>>  static char *setup_kdump_cmdline(struct kimage *image, char *cmdline,
+>>  				 unsigned long cmdline_len)
+>>  {
+>> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+>> index d0bd2d0cf899..faa0f22dbb41 100644
+>> --- a/kernel/crash_core.c
+>> +++ b/kernel/crash_core.c
+>> @@ -281,8 +281,35 @@ static struct crash_mem *alloc_cmem(unsigned int nr_ranges)
+>>  	return cmem;
+>>  }
+>>  
+>> +#ifdef CONFIG_ARCH_KEEP_MEMBLOCK
+>> +unsigned int __weak arch_get_system_nr_ranges(void)
+>> +{
+>> +	unsigned int nr_ranges = 2 + crashk_cma_cnt; /* crashk_res + crashk_low_res, +CMA splits */
+>> +	phys_addr_t start, end;
+>> +	u64 i;
+>> +
+>> +	for_each_mem_range(i, &start, &end)
+>> +		nr_ranges++;
+>> +	return nr_ranges;
+>> +}
+>> +
+>> +int __weak arch_crash_populate_cmem(struct crash_mem *cmem)
+>> +{
+>> +	phys_addr_t start, end;
+>> +	u64 i;
+>> +
+>> +	for_each_mem_range(i, &start, &end) {
+>> +		cmem->ranges[cmem->nr_ranges].start = start;
+>> +		cmem->ranges[cmem->nr_ranges].end = end - 1;
+>> +		cmem->nr_ranges++;
+>> +	}
+>> +	return 0;
+>> +}
+>> +#else
+>>  unsigned int __weak arch_get_system_nr_ranges(void) { return 0; }
+>>  int __weak arch_crash_populate_cmem(struct crash_mem *cmem) { return -1; }
+>> +#endif
+>> +
+>>  int __weak arch_crash_exclude_ranges(struct crash_mem *cmem) { return 0; }
+>>  
+>>  int __weak arch_crash_exclude_mem_range(struct crash_mem **mem,
+> 
+
 
