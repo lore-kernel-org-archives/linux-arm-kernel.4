@@ -2,77 +2,174 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0F0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:06:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751C8606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PKcd4w1V;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGZfCbQi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AubYBjG4;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oy7XLKRm;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OlMq6tk1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=vBoVBvZ9cdNHzoAsxjIynw8nLbbE1uw/MX8mUMebHgA=; b=PKcd4w1Vsqid2n5N4uIvBAbGNG
-	dohz6qDtZu9xc2zwppVnK6XFbS0HO/ySd14q84Ah99l0ONnQidD6MwHjz3ibm54IcCagncfVA8fFJ
-	uJDCqLp8KwIK3Psbv9xMGFm8MoIDgJXj6svVrnuHlnHpOqOnFDyU3pb/1HWAvtn3fbNHtNnSEjf9e
-	xVccFSPqa2Dq2JWXvzDG6dSN8MacTC9XrVnNmpV4MVw9wHpEQIoHTj/N7vtL+MLU4NBVLU0dcn6SC
-	8q33uEwYu5GOqLRoHSM/xdW3Num/O7WWnoS2qL1qSBtJKzDKG5uTvLuwwAa3dkd5BnliliwUcSG6s
-	qBOlLhsQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=; b=AubYBjG4WT6Whk
+	r4dr4G6dI+AD2R/VT5w2LH306vTy4g+BLwI8ElgBRxOjg96NIpRFZg83VKWq2mlIuA3oZJKcuIiCy
+	xZ6tQKTmfZlJNsQ8a6W0Or1ZOw2sykcAeFLYqyYDVfYfkAbI3TGwiP6Y/6L/YKxJlEJkQSj4m5bLK
+	SZJRtVl4xZFFLTgKJT4/jPVV3ZKjk0JZ7ZRJNxwDP4HLSZEka3mbUSfPG4y5kyH0DXVNhRIs6WGlt
+	ELJ7tSSHAJJPsJaPtGF1Z94JRTy0iivZ7rQM7IR/zGyXbyM7Jy3fIhVI8231sOUqdLTdaU7U0fpN/
+	ujqDprx2wpfSFm9Q2rMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQMr-00000008eqs-17l7;
-	Tue, 01 Dec 2026 16:06:09 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYQNq-00000008ezL-2H6U;
+	Tue, 01 Dec 2026 16:07:10 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYQMm-00000008eqA-45vl
+	id 1xYQNn-00000008exj-0zeH
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 16:06:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ED285611DD;
-	Tue,  1 Dec 2026 16:06:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02E341F000C1;
-	Tue,  1 Dec 2026 16:06:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141163;
-	bh=vBoVBvZ9cdNHzoAsxjIynw8nLbbE1uw/MX8mUMebHgA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oGZfCbQiDwS7G6cGHsP9wY/6sSFg+5ckb/ZrFDboRafFrpek+S7azLA5wmi+oCDqh
-	 tnkIZwGfecnOVnAPrX9WwbMsnjJ3yeqDISkFFEjAigPsqDaFOVojbZPRO3QH2nO2Go
-	 JiMejKPX+i1Vf7r9ezzCP48K88A656xuzbh2dSamkDlV3ax/gDJ7jhpZOaSEchjIEw
-	 oSVfIzJixWP1S1cSIVJ0KDq/P0PnHvscpQCIpmy8oVXNhz+CeqY2U1tADP222VHL3p
-	 abzVqgF+TH2V1OU7Wfxdjzd/IOHxBI9EguENqt6t4sVxwqCVt9el6DFOTOkL3AXHll
-	 a49nPJmNiQY4A==
-Date: Tue, 1 Dec 2026 17:06:00 +0100
-From: Maxime Ripard <mripard@kernel.org>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Andrzej Hajda <andrzej.hajda@intel.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Inki Dae <inki.dae@samsung.com>, 
-	Jagan Teki <jagan@amarulasolutions.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Douglas Anderson <dianders@chromium.org>, 
-	Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Javier Martinez Canillas <javierm@redhat.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Hui Pu <Hui.Pu@gehealthcare.com>, 
-	Ian Ray <ian.ray@gehealthcare.com>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
- implement bridge hotplug
-Message-ID: <aw7m_cP9NsaKr2Vq@houat>
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
+	Tue, 01 Dec 2026 16:07:08 +0000
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F6fqP2347375
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 1 Dec 2026 16:07:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=; b=oy7XLKRmft7gdYoA
+	1DlaZBmj12IMJHna8egdhewKTl/zDKnaGImVgKb1c0VKr1bh1+bJkSuxbQ4L5ipH
+	Lwos5dYQ0C8jdmfaCy791lOB+V+BadJoi2VbTg03UkcuhCvhGPYzKxtPwemgMnQa
+	h6LzWwHq780WrljlROjrlUA8Af2TGy3dHX34P83O3/KCLRqikJr6Qh98NcRT1e/L
+	PEEEi57ZLMA41/WTeXo66+r6fuJxC9ttdXht1Oqf3zLG7o3uaFZenHaZFnOFNYjK
+	ER2FluviibOIIUfOzFYeHpKhGBO/6Tcp1wBfW8WAhqHAGRIKwmQqk0J68D5izudT
+	y6VMsg==
+Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com [74.125.224.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9sadja9h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:07:06 +0000 (GMT)
+Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67e653b3a70so5066053d50.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 08:07:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796141226; x=1796746026; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=;
+        b=OlMq6tk1ArX8659u74NDakgvFbeRfpiX16tkialKCs6QO4HA8pnA53DlA2GowrdgFZ
+         ycQ31xjbhffFb+em1dvBnQVH17Q6BYG0vJGZssMv0CyaLs8+TAbptAs8b07ytOjOTqDL
+         PuY5sKU9OXXhOPKllY+yguGXY8snniyUz71CnYV/dJM02VZSg4rsnHDdzvF03iGgXQOO
+         YTLbmBLd2HxSOQvAQPptDMF4/tf3PTlxDljUO1lzA2b8HcOGmxr5QmF5YT3zX69qJzu2
+         1RVwsuZwYtwJ/0IrWQqZBP1g8k1CMuG0refS7gmpHp/3gWUAdLwLqKXybNu42VbRYdzA
+         jhuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796141226; x=1796746026;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UWnqrXiUPvQZ3XkzfSK92GVYAfBrsMcirTVU5SNj9P8=;
+        b=m/L6pWXsegH79zR7IU3oM24OZsnDhKZx++jYVh/4o4NVqhZL45CrtzOlCc/FIY1fvk
+         ggmrYYX5XzdxHbMmbj75an3JrAjGqOKnLMnZFm98Y3qIRN1YYfIo0B3DIIcuZDbje2b9
+         pnjly4oQjmgfTQgDwpudM8WUIfnSRg0LMeUZSstgordpAM2d3OITNtyyyibL15dPq3SO
+         N21jDujsGSIw0LZFGUZxHP1GSe2d6FcVOLt8JBNs4Gbd2DPIpekNk6lb23jLGjMCeJu9
+         V+mpaODnZhLEchU3kMdkgpS0Eem7/Nya65/K9HAicaI0D+o33kLsyyKyFGiCnH6Xrhqx
+         j6pg==
+X-Forwarded-Encrypted: i=1; AL+hErGGPTDxYNkI9n4xYTQjNDkiGZFbjTlFOhn0ngRm822Kvbe1r3TTZfp68iUncycXYegWlkxbhnwxr4orOqvFMH6E@lists.infradead.org
+X-Gm-Message-State: APuU4Z+fZEM4gd6OXX1A4GFJREVWqDqHn33eMApGyA8sutJ5Ydl7N0vZ
+	lNnmw9byzWFTVvakPNqsSONIzt1Oi/2wvKzIB0/1j9g+P4jU41jgt14Y6LZejnDUNmwUf/0Bq9Z
+	xQcRtm/v97l4DmW0hECnM3zr62MJRlG36IwZq8dTw3r/bZmizPDqQZ3czwLSwNKCT0UhP2Kt0Fb
+	u8Xw==
+X-Gm-Gg: AZFdTZcA6VETRhm8nRYJs5UcbSDii/xlvpIxWPD66nOSnSc26V30Y0Osq+zOLGLjkVZ
+	ggvOav8h3mdQYL+a0N6iJbIi7ICvpr5srv5OZNPp0fFE63enZOzMXnH9CWioj6dSK9wBu/HPUl2
+	NbKm4RC/8EopEjAjBuWZy9rIKHXrzqgZLJGlmw+qCmDybSzWc77kzHQZaWG7/BF6RyRDsQjKp1j
+	ELAsHqQcxlblE1Gyc1EZLqcq+UPAyhMpy4wcVKgKMSZSNpgWNmAXJWCuYNpRTEsHGYwIFjdtsbW
+	Vw045Q5xo2DdhRojfwVRBx/q7iYIMhSW3+adtuRo7rF02CtZQDPbUrX2UD6YcL1kjSzbbB9RTHq
+	cBJRq8XScRc4gEf/fFhcBd4JWbzN4CgPqWI2MSYRgM9ItUzU3R872XhP2Bw9EEadFFVVoIWBGgi
+	RDugT81RCN894T53MkX92iUr6cZ3JSyOcGBt0/E1/u1r2/T5PdL7d1G/7XZHFhSOI=
+X-Received: by 2002:a05:690e:4813:b0:67d:ea5e:e504 with SMTP id 956f58d0204a3-67df45054ffmr10096539d50.103.1796141225841;
+        Tue, 01 Dec 2026 08:07:05 -0800 (PST)
+X-Received: by 2002:a05:690e:4813:b0:67d:ea5e:e504 with SMTP id 956f58d0204a3-67df45054ffmr10096508d50.103.1796141225354;
+        Tue, 01 Dec 2026 08:07:05 -0800 (PST)
+Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm846888285e9.0.2026.12.01.08.07.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:07:04 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 17:06:58 +0100
+Subject: [PATCH v14 1/2] crypto: qce - keep the device resumed until the
+ request completes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha384;
-	protocol="application/pgp-signature"; boundary="fvzkhm22ano67jzd"
-Content-Disposition: inline
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-qce-fix-self-tests-v14-1-7323f051aa50@oss.qualcomm.com>
+References: <20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com>
+In-Reply-To: <20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com>
+To: Thara Gopinath <thara.gopinath@gmail.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        Stanimir Varbanov <svarbanov@mm-sol.com>,
+        Eneas U de Queiroz <cotequeiroz@gmail.com>,
+        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+        Eric Biggers <ebiggers@kernel.org>,
+        Demi Marie Obenour <demiobenour@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Russell King <linux@armlinux.org.uk>, Abel Vesa <abelvesa@kernel.org>,
+        Udit Tiwari <udit.tiwari@oss.qualcomm.com>
+Cc: linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, brgl@kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        stable@vger.kernel.org, Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2329;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=30DV3TatmaJGzEBckzy+MzOTswpOTB/KBoBu5D3va4g=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrDvClXA/ipZG5Z666aBlJnVp5h5cSVB6fbUvXz
+ Lg46w+qc8aJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaw7wpQAKCRAFnS7L/zaE
+ w5NMD/9b65C8lyBOBg2Z/RrIaqLilMinE8dEWeIaOm+4ygYFUm9+ELJEKR8nyxfsN2W8Lnephb5
+ WEemObd19168W7cg0hhz1uaEWpBQJskNKQn0CeNuW0fqRboZlWxIXzg0df2kHor2tPEEa80SaTi
+ AoTjOSZImDfWbp0N1am+25KZ7OCtx+fIwaYClE8SDz9KyUb/aM/qlqPkKU+PMU7wa5FumTPW/Hu
+ v6coC1yuajGrlxW1627LWTkjMmT2Avd/UTCHMQo1zXS/opO9p23KZ2wFkWlhlmeCTr8qJ67BYwB
+ 3QCL1b4P+p4zdkDGN66nFoLWixFevMIc4PWxBtPyBpK2mIQykFUl/cRzy78hCveLFd+vZpR2jBr
+ ju40ZltHRhI9611Kgg1QPw9r7DhiSqb5/7y2O/vV7chjyBNEKpw2mzVq60i0s9+AaraxYTCA6gP
+ nmJ7lHsL1u0WPZ65CcF4cLz79BfLwv0eg/UcGiVLymClp3a26LcLCAvDgiPTtlq2W+X3toqq05b
+ xK1DYQXChjrlojCzJF7Cn5Jk+Jx1wg+kpdwLqXScxy4lsGqqNvcydvGi/1BBH84i/4yY4RS3IsB
+ 5jKuaHGEznARsP2vmu6yPvadEUFZLpYJJIe0IreCbogqzLWbDL5dAI2c/xc7+VnkhSUn1irLrA/
+ k1I5i6ffNekw0+g==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-GUID: RxqgkAfPhu_L8wtHw4PFqH_3lUiqSg8Z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA2NCBTYWx0ZWRfX57ttHUoT64KS
+ 1sXxo+EgfXKFkacqzbhy/7sa+2xxOgr1lEiFFT9eITEWHkKl9Pe68BCNktNsglzl2jYqDLyjKPz
+ kjDGccrnlXGtUP29e+2lIUB6hlRs35IgQdqpzifFfCx50LLXb9Q7x0QMSqEhkhpT8pkgDCAb+wI
+ kFqpBW8zdkZApfweAH+k+4lhjuldGQgIYZ5y1vwI/QhEvA+uLOEvrb07V40Re5NcpjR/w0MiY5I
+ Ckoh3ySsDO6nuqQQ8C9KFy41TzID7f0HJ70/GZYKtRj0KB50gofLpIj5MVJN8QoKO6u/wVyg8CQ
+ 0i1Z1bfPwDZ6nG1pa59vm9vQQ2DJzAQfqYnxoQTMqp5T/VtVywVnBcWXkRaD1OqBnMr0V9QHUMU
+ zyG8d8mW1HWTBGh4qu+nzXB7uuO2vjFAQvec3NlGx5aVYOps5/WMcvc8PTLbRRPaw5dz5znKh65
+ KjkPPaMqS60WAktCu6w==
+X-Proofpoint-ORIG-GUID: RxqgkAfPhu_L8wtHw4PFqH_3lUiqSg8Z
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA2NCBTYWx0ZWRfX81ZV2JVZqkmG
+ 1SmjMiPPAmlQ3+YNMaXQgP8/nukF8foki/UKFkBrBRUtViU8H13ibnvVlRvn2FIl/kXeR/nnuQg
+ t6xbL5aI4V4172nkIH8DEqx0qJmuRqI=
+X-Authority-Analysis: v=2.4 cv=SpUFe/O0 c=1 sm=1 tr=0 ts=6b0ef0aa cx=c_pps
+ a=VEzVgl358Dq0xwHDEbsOzA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=TP9iFuVVejLwt_J5TtEA:9 a=QEXdDO2ut3YA:10
+ a=uujmmnXaIg8lM0-o0HFK:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 clxscore=1015 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010064
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_080707_977266_0AFBAB02 
+X-CRM114-Status: GOOD (  18.75  )
+X-Spam-Score: -1.5 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,370 +180,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+qce_handle_queue() only holds a runtime PM reference until it returns but
+the request completes later from the DMA callback. Autosuspend can then
+turn off the clocks and drop the interconnect vote while the transfer is
+still in flight.
 
---fvzkhm22ano67jzd
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
- implement bridge hotplug
-MIME-Version: 1.0
+Take the reference before dispatching the request and release it in
+qce_async_request_done() or on dispatch failure.
 
-On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
-> Add a new helper to support cards implementing hotpluggable drm_bridges.
->=20
-> drmm_hotplug_helper_init() registers to get notified of relevant events a=
-nd
-> react by creating a bridge (if the pipeline is complete in the hardware)
-> and destroying it on bridge removal.
->=20
-> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->=20
-> ---
->=20
-> Changes in v3:
-> - Do not require the first bridge is non-hotpluggable
-> - Support non-DSI bridges too
-> - Add callback to report connector add/remove
-> - Do not store the drm_device pointer, get it from the encoder
-> - use new v3 notifier API name
->=20
-> Changes in v2:
-> - Add callback to report connector addition/removal
-> - Sanity-check drmm_hotplug_helper_init() parameters
-> - Reformat kdoc comment
-> ---
->  MAINTAINERS                                  |   8 +
->  drivers/gpu/drm/display/Kconfig              |   7 +
->  drivers/gpu/drm/display/Makefile             |   2 +
->  drivers/gpu/drm/display/drm_hotplug_helper.c | 325 +++++++++++++++++++++=
-++++++
->  include/drm/drm_hotplug_helper.h             |  30 +++
->  5 files changed, 372 insertions(+)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index a5e2bf15e59f..18ecb7bb39f4 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchip,=
-rk3588-rknn-core.yaml
->  F:	drivers/accel/rocket/
->  F:	include/uapi/drm/rocket_accel.h
-> =20
-> +DRM BRIDGE HOTPLUG HELPER
-> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
-> +S:	Maintained
-> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
-> +F:	Documentation/devicetree/bindings/display/bridge/
-> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
-> +F:	include/drm/drm_hotplug_helper.h
-> +
+Cc: stable@vger.kernel.org
+Fixes: 6f5569203bb6 ("crypto: qce - Add runtime PM and interconnect bandwidth scaling support")
+Tested-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Tested-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+ drivers/crypto/qce/core.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-I don't think we want to add a new maintainer entry for each new file we
-create under drivers/gpu/drm.
+diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
+index ddb4df3d227f801e566422491b488c5fcb777717..204e330f530946988b831201c2165b8420f73ee1 100644
+--- a/drivers/crypto/qce/core.c
++++ b/drivers/crypto/qce/core.c
+@@ -92,12 +92,7 @@ static int qce_handle_queue(struct qce_device *qce,
+ 			    struct crypto_async_request *req)
+ {
+ 	struct crypto_async_request *async_req, *backlog;
+-	int ret, err;
+-
+-	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(qce->dev, pm);
+-	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
+-	if (ret)
+-		return ret;
++	int ret = 0, err;
+ 
+ 	scoped_guard(mutex, &qce->lock) {
+ 		if (req)
+@@ -121,8 +116,21 @@ static int qce_handle_queue(struct qce_device *qce,
+ 			crypto_request_complete(backlog, -EINPROGRESS);
+ 	}
+ 
++	/*
++	 * The request completes asynchronously in qce_async_request_done().
++	 * Keep the device resumed until then, or autosuspend could gate the
++	 * engine clocks while the DMA is still in flight.
++	 */
++	err = pm_runtime_resume_and_get(qce->dev);
++	if (err) {
++		qce->result = err;
++		schedule_work(&qce->done_work);
++		return ret;
++	}
++
+ 	err = qce_handle_request(async_req);
+ 	if (err) {
++		pm_runtime_put_autosuspend(qce->dev);
+ 		qce->result = err;
+ 		schedule_work(&qce->done_work);
+ 	}
+@@ -155,6 +163,7 @@ static int qce_async_request_enqueue(struct qce_device *qce,
+ 
+ static void qce_async_request_done(struct qce_device *qce, int ret)
+ {
++	pm_runtime_put_autosuspend(qce->dev);
+ 	qce->result = ret;
+ 	schedule_work(&qce->done_work);
+ }
 
->  DRM COMPUTE ACCELERATORS DRIVERS AND FRAMEWORK
->  M:	Oded Gabbay <ogabbay@kernel.org>
->  L:	dri-devel@lists.freedesktop.org
-> diff --git a/drivers/gpu/drm/display/Kconfig b/drivers/gpu/drm/display/Kc=
-onfig
-> index df09cf9a8ca1..e086e2fd08a4 100644
-> --- a/drivers/gpu/drm/display/Kconfig
-> +++ b/drivers/gpu/drm/display/Kconfig
-> @@ -22,6 +22,13 @@ config DRM_BRIDGE_CONNECTOR
->  	help
->  	  DRM connector implementation terminating DRM bridge chains.
-> =20
-> +config DRM_HOTPLUG_HELPER
-> +	bool
-> +	depends on OF
-> +	select DRM_BRIDGE_CONNECTOR
-> +	help
-> +	  Helper code to implement a card supporting hotpluggable bridges.
-> +
->  config DRM_DISPLAY_DP_AUX_CEC
->  	bool "Enable DisplayPort CEC-Tunneling-over-AUX HDMI support"
->  	select DRM_DISPLAY_DP_HELPER
-> diff --git a/drivers/gpu/drm/display/Makefile b/drivers/gpu/drm/display/M=
-akefile
-> index 0ff4a1ad0222..ce6dbd65833b 100644
-> --- a/drivers/gpu/drm/display/Makefile
-> +++ b/drivers/gpu/drm/display/Makefile
-> @@ -5,6 +5,8 @@ obj-$(CONFIG_DRM_DISPLAY_DP_AUX_BUS) +=3D drm_dp_aux_bus.o
->  drm_display_helper-y :=3D drm_display_helper_mod.o
->  drm_display_helper-$(CONFIG_DRM_BRIDGE_CONNECTOR) +=3D \
->  	drm_bridge_connector.o
-> +drm_display_helper-$(CONFIG_DRM_HOTPLUG_HELPER) +=3D \
-> +	drm_hotplug_helper.o
->  drm_display_helper-$(CONFIG_DRM_DISPLAY_DP_HELPER) +=3D \
->  	drm_dp_dual_mode_helper.o \
->  	drm_dp_helper.o \
-> diff --git a/drivers/gpu/drm/display/drm_hotplug_helper.c b/drivers/gpu/d=
-rm/display/drm_hotplug_helper.c
-> new file mode 100644
-> index 000000000000..ea32bdb0af8f
-> --- /dev/null
-> +++ b/drivers/gpu/drm/display/drm_hotplug_helper.c
-> @@ -0,0 +1,325 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Copyright (C) 2026 GE HealthCare
-> + * Author: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> + */
-> +
-> +#include <linux/of.h>
-> +#include <linux/of_graph.h>
-> +
-> +#include <drm/drm_bridge.h>
-> +#include <drm/drm_bridge_connector.h>
-> +#include <drm/drm_hotplug_event_notifier.h>
-> +#include <drm/drm_hotplug_helper.h>
-> +#include <drm/drm_managed.h>
-> +#include <drm/drm_print.h>
-> +
-> +struct drm_hotplug_helper {
-> +	/**
-> +	 * @encoder: The encoder at the start of the bridges chain
-> +	 */
-> +	struct drm_encoder *encoder;
-> +	/**
-> +	 * @event_cb: Callback to report connector addition/removal
-> +	 */
-> +	drm_hotplug_helper_event_cb event_cb;
-> +	/**
-> +	 * @drm_event_nb: Notifier to receive DRM hotplug-related events
-> +	 */
-> +	struct notifier_block drm_event_nb;
-> +	/**
-> +	 * @connector: The drm_connector added/removed on plug/unplug
-> +	 */
-> +	struct drm_connector *connector;
-> +	/**
-> +	 * @event_mutex: Protect entry points (init, fini, event notifier)
-> +	 * from concurrent attach and connector creation or destruction
-> +	 */
-> +	struct mutex event_mutex;
-> +	/**
-> +	 * @first_bridge_ep: Device tree node of the encoder endpoint
-> +	 * connected to the first bridge
-> +	 */
-> +	struct device_node *first_bridge_ep;
-> +};
-> +
-> +/*
-> + * True if the encoder bridge chain is complete, i.e. the last bridge in
-> + * the chain is the last bridge expected in the hardware (e.g. a panel).
-> + */
-> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hotpl=
-ug_helper *hotplug_helper)
-> +{
-> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
-> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
-> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
-> +
-> +	/* We expect at least one bridge */
-> +	if (!last_bridge) {
-> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
-> +		return false;
-> +	}
-> +
-> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
-> +		drm_bridge_get_next(last_bridge);
-> +
-> +	/* No next bridge expected, pipeline is complete */
-> +	if (!next_bridge) {
-> +		drm_dbg_driver(drm, "pipeline complete\n");
-> +		return true;
-> +	}
-> +
-> +	/* Next bridge expected but not there now, pipeline incomplete */
-> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
-> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
-> +		return false;
-> +	}
+-- 
+2.47.3
 
-I'd drop these yet. We don't know if it ever will be here, so I think
-it's more confusing than anything.
-
-> +	/* Unexpected error */
-> +	if (IS_ERR(next_bridge))
-> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
-> +
-> +	/* next_bridge is valid, but not (yet|anymore) in chain */
-> +	return false;
-> +}
-> +
-> +/**
-> + * drm_hotplug_helper_connector_add - add the drm_connector
-> + * @hotplug_helper: drm_hotplug_helper to add the drm_connector to
-> + *
-> + * Returns 0 on success or a negative error otherwise.
-> + */
-> +static int drm_hotplug_helper_connector_add(struct drm_hotplug_helper *h=
-otplug_helper)
-> +{
-> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
-> +	struct drm_connector *connector;
-> +
-> +	if (drm_WARN_ON(drm, hotplug_helper->connector))
-> +		return -EBUSY;
-> +
-> +	connector =3D drm_bridge_connector_dynamic_add(drm, hotplug_helper->enc=
-oder);
-> +	if (IS_ERR(connector))
-> +		return PTR_ERR(connector);
-> +
-> +	hotplug_helper->connector =3D connector;
-> +	hotplug_helper->event_cb(DRM_HOTPLUG_HELPER_CONNECTOR_ADDED, connector);
-> +
-> +	dev_dbg(drm->dev, "added bridge connector\n");
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Removes the connector, which must be present.
-> + *
-> + * Must be called with the hotplug_helper->event_mutex locked.
-> + */
-> +static void drm_hotplug_helper_connector_remove(struct drm_hotplug_helpe=
-r *hotplug_helper)
-> +{
-> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
-> +
-> +	if (drm_WARN_ON(drm, !hotplug_helper->connector))
-> +		return;
-> +
-> +	dev_dbg(drm->dev, "removing bridge connector\n");
-> +
-> +	hotplug_helper->event_cb(DRM_HOTPLUG_HELPER_CONNECTOR_REMOVING, hotplug=
-_helper->connector);
-> +	drm_bridge_connector_dynamic_remove(hotplug_helper->connector);
-> +	hotplug_helper->connector =3D NULL;
-> +}
-> +
-> +/*
-> + * Propagate the attach chain and possibly add a drm_bridge_connector af=
-ter
-> + * a new drm_bridge is hot-plugged.
-> + *
-> + * The connector is added only if the pipeline is now complete. This cou=
-ld
-> + * not be the case for various reasons:
-> + *
-> + * - the new bridge is just unrelated to our encoder
-> + * - the new bridge is not the next one in the pipeline
-> + * - the new bridge is the next in the pipeline but the pipeline is not =
-yet
-> + *   complete
-> + *
-> + * All these cases are normal, not an error.
-> + *
-> + * Must be called with the hotplug_helper->event_mutex locked.
-> + */
-> +static void drm_hotplug_helper_try_complete(struct drm_hotplug_helper *h=
-otplug_helper)
-> +{
-> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
-> +	int err;
-> +
-> +	WARN_ON(!mutex_is_locked(&hotplug_helper->event_mutex));
-> +
-> +	/*
-> +	 * drm_connector already present, the new bridge must be for
-> +	 * another card
-> +	 */
-> +	if (hotplug_helper->connector)
-> +		return;
-> +
-> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
-> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
-> +
-> +	if (last_bridge) {
-> +		/*
-> +		 * Some bridge(s) already in the chain, propagate the
-> +		 * attach call chain from the current chain tail to newly
-> +		 * hotplugged bridge(s)
-> +		 */
-> +		dev_dbg(dev, "propagate attach after %ps\n", last_bridge->funcs);
-> +
-> +		err =3D last_bridge->funcs->attach(last_bridge, hotplug_helper->encode=
-r,
-> +						 DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-> +		if (err)
-> +			return;
-> +	} else {
-> +		/* Bridge chain still empty, find first bridge and attach */
-> +
-> +		const struct device_node *first_bridge_node __free(device_node) =3D
-> +			of_graph_get_remote_port_parent(hotplug_helper->first_bridge_ep);
-> +		if (!of_device_is_available(first_bridge_node))
-> +			return;
-> +
-> +		struct drm_bridge *first_bridge __free(drm_bridge_put) =3D
-> +			of_drm_find_and_get_bridge(first_bridge_node);
-> +		if (!first_bridge)
-> +			return;
-> +
-> +		dev_dbg(dev, "attach chain starting at %ps\n", first_bridge->funcs);
-> +
-> +		err =3D drm_bridge_attach(hotplug_helper->encoder, first_bridge, NULL,
-> +					DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-> +		if (err)
-> +			return;
-> +	}
-> +
-> +	/* Add the connector if the encoder chain is now complete */
-> +	if (drm_hotplug_helper_bridge_chain_is_complete(hotplug_helper))
-> +		drm_hotplug_helper_connector_add(hotplug_helper);
-> +}
-> +
-> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
-> +					   unsigned long event, void *data)
-> +{
-> +	struct drm_hotplug_helper *hotplug_helper =3D
-> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
-> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
-> +
-> +	guard(mutex)(&hotplug_helper->event_mutex);
-> +
-> +	dev_dbg(dev, "received event %lu\n", event);
-> +
-> +	switch (event) {
-> +	case DRM_BRIDGE_ADDED:
-> +	case DRM_MIPI_DSI_ATTACHED:
-> +		/*
-> +		 * A bridges hot-plugged, try adding the
-> +		 * drm_bridge_connector
-> +		 */
-> +		drm_hotplug_helper_try_complete(hotplug_helper);
-> +		break;
-
-I'm still not quite sure why we need to special-case MIPI-DSI here. If
-the bridge is added, then who cares about the bus it's using?
-
-Maxime
->=20
-
---fvzkhm22ano67jzd
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCaw7wWwAKCRAnX84Zoj2+
-dh5rAYCnvOPqvOUOrP7MDEVSAzge/5cQgFiNaCSB4iq4rQnSOUyQp6KxH9OR8VKq
-nRQScMoBgKGdeLUXFhA5TkZ7U4tcDPtAXR0Lj3Dr4RaXwFdU9AZqpjCz0AGNOl/U
-JU1xN6mSaw==
-=9YyX
------END PGP SIGNATURE-----
-
---fvzkhm22ano67jzd--
 
