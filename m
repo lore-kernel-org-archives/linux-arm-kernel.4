@@ -2,87 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B434606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89076606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DGtokTu4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQIIbLtt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WWjmd9OP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtNeQ88y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CaAvHZ9puYYh1ckbjdN/xQ1/2KEkg1kycF3NkZ34JWU=; b=DGtokTu41MAdRF
-	7Plsa3cGmVHMr5owzhJlWnv9vsZ2c/htfevVIzCnH9u43XPRvVY262SfwAVoIGknHho4IyEyizFjE
-	IXdimaF9LsHZUxjZ5EWN7zkVZwEAeAipFaH+G75hjkFcW64IyQQ8XTFdcs+m8K7jqxVisDKElzknz
-	YAXTe69pnanye12tyDFXCy+6H66+lTbPC8DwnwOuIzSZ0Caw3DZS7L2Fm722ub/rUqL5qhehZTp0B
-	FeqdTpFUAtOgSAu1r9SIrfZbemHd9PPteLFSCgIBIvagtiljF+NW/7A+fZEvQMqmqRvlfQDXRO/aG
-	AAZLH5k4b0eeMdC4QT9Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Cc:To:From:Subject:
+	References:In-Reply-To:Message-Id:MIME-Version:Content-Type:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=UZjrTA2szc22XkRJv3AQZ4GbPeRFWFT2cX6k3NPhDUw=; b=WWjmd9OPwkmooMufTOv+TgCUdC
+	lSzQn9C/NQsPikxoMuVnWDjj1l/EzKF5GGVo8e9totEDiIyP3EE1xpLRe5P8dyHwJ9AKLXmoH5W4g
+	Y+gYiQOO8zh68OEQgNIBLvZyoenRlXrVL83Ie1T88O0fLAzHA1WQcPxzWO0cvCUsJ2xrER5XqV6PB
+	Vn1EGGa1VXFzHk8hWcycgP6u9G2KolCEmsblBbhMuA9QSY2J23Z75WynosxhgnIH8avi/5zuahyLl
+	OPeHRODNaYMGkVN9YngdIDuMsDH3h1MhAnqwa2eL2qgBPCEyBs29ntl+GtzlpAAOaGcRdOqLFubBa
+	OFBsHGsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFOf-00000006WUA-1Had;
-	Tue, 01 Dec 2026 04:23:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYFu0-00000006euJ-12OP;
+	Tue, 01 Dec 2026 04:55:40 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFOd-00000006WSk-3uZz;
-	Tue, 01 Dec 2026 04:23:16 +0000
+	id 1xYFty-00000006eu9-405n;
+	Tue, 01 Dec 2026 04:55:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 09F706191F;
-	Tue,  1 Dec 2026 04:23:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319701F00925;
-	Tue,  1 Dec 2026 04:23:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 117EB60A78;
+	Tue,  1 Dec 2026 04:55:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AAE1F000C1;
+	Tue,  1 Dec 2026 04:55:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098994;
-	bh=CaAvHZ9puYYh1ckbjdN/xQ1/2KEkg1kycF3NkZ34JWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQIIbLtt5lRVN7Oa+z4+7RhsKVYtLUYBL8zWxy1wxFFvalUSR8sw52iZ0PDoux0hC
-	 Y05rWhto+BksDlAhHaDvb7HPbd7vEhsZiy9zn2tq4IhhXXFh5cEoqyj3LzxaxZV80d
-	 zEHah8Z1z3mM+i78cDckPBJnYy//oPbpQuJ8lNiJGUGjSJcreXvURUmA89K3SY1fZj
-	 gRxuwwaaCAPdyWe3iNClfLiVaMk//44UPzhUdYhXrW9us50BF7v6J6+4XxNKsuel6x
-	 utumUIyD+rIGB/kAaOqY/iAItaBBzq/QFksVtTFmZdAsoE68hYOmyiE/tB9mY9NG6h
-	 ryFP/F2nXbXCg==
-From: Song Liu <song@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	live-patching@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-riscv@lists.infradead.org,
-	bpf@vger.kernel.org
-Cc: rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mark.rutland@arm.com,
-	peterz@infradead.org,
-	tglx@kernel.org,
-	frederic@kernel.org,
-	paulmck@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	ojeda@kernel.org,
-	kernel-team@meta.com,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v3 03/22] bpf: Mark bpf_spin_lock helpers notrace
-Date: Mon, 30 Nov 2026 20:21:42 -0800
-Message-ID: <20261201042201.3199928-4-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
-References: <20261201042201.3199928-1-song@kernel.org>
+	s=k20260515; t=1796100937;
+	bh=UZjrTA2szc22XkRJv3AQZ4GbPeRFWFT2cX6k3NPhDUw=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=WtNeQ88yqO9lwp6aQBLXG1bLg3IrWy4o9zFSlqMiMfJTiZXGWGRvwO3jQA41Ut1Gg
+	 SGu9EhTf3KrHPyPOs3w9KHA8Ad0Y/xmlFX0bY/5+uRA0iBHP0H36cWrmmgj3CCFYjg
+	 m2gORZFy1EcFclFJE165c6CX9S28zilmolW9NfAH1O0vgUUbO+/byF6JOxN9LR9mm8
+	 mnQgg6z5hPJBYr0S00K53X0eg0MyRk3C9dyXWtiQC/qA692ekCsxVGz5psTtE4eDl5
+	 prDgvXKd7ynflekk9Toueb6nUKgYleOWTjCS8JUPEwPmrnTqREt+4EAT7qqmI2cxBa
+	 OatJ1w87Od1+Q==
+Content-Type: multipart/mixed; boundary="===============8179807642073132361=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-Id: <25bede665ab4f21aca96aa43bd8aa85d6f8e8af925dc3e232ed19433f0433418@mail.kernel.org>
+In-Reply-To: <20261201042201.3199928-7-song@kernel.org>
+References: <20261201042201.3199928-7-song@kernel.org>
+Subject: Re: [PATCH v3 06/22] u64_stats: Mark the update helpers used by BPF notrace
+From: bot+bpf-ci@kernel.org
+To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  1 Dec 2026 04:55:34 +0000 (UTC)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,111 +64,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 178c54666f9c ("bpf: Mark bpf_spin_{lock,unlock}() helpers with
-notrace correctly") made bpf_spin_lock() and bpf_spin_unlock()
-untraceable, so that an fentry program that also takes the lock cannot
-deadlock. These helpers call the static inline functions
-__bpf_spin_lock_irqsave(), __bpf_spin_unlock_irqrestore(),
-__bpf_spin_lock() and __bpf_spin_unlock(). __bpf_spin_unlock() releases
-the lock with queued_spin_unlock(), which is a plain inline function on
-x86 with CONFIG_PARAVIRT_SPINLOCKS. The generic version is
-__always_inline. __bpf_spin_unlock_irqrestore(), __bpf_spin_unlock()
-and queued_spin_unlock() run with the lock held, so an fentry program
-attached to an out-of-line copy of one of them can hit the same
-deadlock. These copies are untraced today only because inline implies
-notrace.
+--===============8179807642073132361==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Mark all of these helpers notrace explicitly, so that nothing called by
-bpf_spin_lock() and bpf_spin_unlock() is traceable. No functional
-change.
+> u64_stats: Mark the update helpers used by BPF notrace
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Song Liu <song@kernel.org>
+TL;DR: The seqcount helpers called by the u64_stats helpers
+(32-bit/PREEMPT_RT) aren't marked notrace, so once plain inline stops implying
+notrace, an fentry program may possibly recurse from BPF stats updates.
+
+> diff --git a/include/linux/u64_stats_sync.h b/include/linux/u64_stats_sync.h
+> --- a/include/linux/u64_stats_sync.h
+> +++ b/include/linux/u64_stats_sync.h
+
+[ ... ]
+
+> @@ -166,19 +166,19 @@ static inline void u64_stats_inc(u64_stats_t *p)
+>  		seqcount_init(&__s->seq);		\
+>  	} while (0)
+>  
+> -static inline void __u64_stats_update_begin(struct u64_stats_sync *syncp)
+> +static inline void notrace __u64_stats_update_begin(struct u64_stats_sync *syncp)
+>  {
+>  	preempt_disable_nested();
+>  	write_seqcount_begin(&syncp->seq);
+>  }
+>  
+> -static inline void __u64_stats_update_end(struct u64_stats_sync *syncp)
+> +static inline void notrace __u64_stats_update_end(struct u64_stats_sync *syncp)
+>  {
+>  	write_seqcount_end(&syncp->seq);
+>  	preempt_enable_nested();
+>  }
+
+On 32-bit and PREEMPT_RT, these helpers call write_seqcount_begin() and
+write_seqcount_end(), which expand to do_write_seqcount_begin() and
+do_write_seqcount_end() in include/linux/seqlock.h, and then to the
+do_raw_write_seqcount_*() helpers.
+
+Those are plain static inline without notrace.  Once the last patch in this
+series removes notrace from plain inline, can an out-of-line copy of them
+be traced?
+
+If so, could an fentry program attached there and run from
+bpf_prog_inc_misses_counter() or __update_prog_stats() recurse, which is
+what this patch is meant to prevent?
+
+Should the seqcount helpers be marked notrace as well, or is the
+commit message claim that the helpers they call are covered too broad?
+
+
 ---
- arch/x86/include/asm/paravirt-spinlock.h |  2 +-
- kernel/bpf/helpers.c                     | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
 
-diff --git a/arch/x86/include/asm/paravirt-spinlock.h b/arch/x86/include/asm/paravirt-spinlock.h
-index 302bc2ba3a75..e064307b39bc 100644
---- a/arch/x86/include/asm/paravirt-spinlock.h
-+++ b/arch/x86/include/asm/paravirt-spinlock.h
-@@ -71,7 +71,7 @@ static inline void queued_spin_lock_slowpath(struct qspinlock *lock, u32 val)
- 	pv_queued_spin_lock_slowpath(lock, val);
- }
- 
--static inline void queued_spin_unlock(struct qspinlock *lock)
-+static inline void notrace queued_spin_unlock(struct qspinlock *lock)
- {
- 	kcsan_release();
- 	pv_queued_spin_unlock(lock);
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index cebf9d8dfe36..5a48308f9fa2 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -284,7 +284,7 @@ const struct bpf_func_proto bpf_get_current_comm_proto = {
- 
- #if defined(CONFIG_QUEUED_SPINLOCKS) || defined(CONFIG_BPF_ARCH_SPINLOCK)
- 
--static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_lock(struct bpf_spin_lock *lock)
- {
- 	arch_spinlock_t *l = (void *)lock;
- 	union {
-@@ -299,7 +299,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
- 	arch_spin_lock(l);
- }
- 
--static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_unlock(struct bpf_spin_lock *lock)
- {
- 	arch_spinlock_t *l = (void *)lock;
- 
-@@ -309,7 +309,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
- 
- #else
- 
--static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_lock(struct bpf_spin_lock *lock)
- {
- 	atomic_t *l = (void *)lock;
- 
-@@ -319,7 +319,7 @@ static inline void __bpf_spin_lock(struct bpf_spin_lock *lock)
- 	} while (atomic_xchg(l, 1));
- }
- 
--static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_unlock(struct bpf_spin_lock *lock)
- {
- 	atomic_t *l = (void *)lock;
- 
-@@ -330,7 +330,7 @@ static inline void __bpf_spin_unlock(struct bpf_spin_lock *lock)
- 
- static DEFINE_PER_CPU(unsigned long, irqsave_flags);
- 
--static inline void __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_lock_irqsave(struct bpf_spin_lock *lock)
- {
- 	unsigned long flags;
- 
-@@ -353,7 +353,7 @@ const struct bpf_func_proto bpf_spin_lock_proto = {
- 	.arg1_btf_id    = BPF_PTR_POISON,
- };
- 
--static inline void __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
-+static inline void notrace __bpf_spin_unlock_irqrestore(struct bpf_spin_lock *lock)
- {
- 	unsigned long flags;
- 
--- 
-2.53.1-Meta
-
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
+--===============8179807642073132361==--
 
