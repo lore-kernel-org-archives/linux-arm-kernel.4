@@ -2,120 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F01606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 06:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4ABF606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 06:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NUAYomEK;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lLgI+wGa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S597zbil;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkLPPUCa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dSSsW/l452gwftOh5Mx1zn8T69+7CRz2oa1+rLSz/Yc=; b=NUAYomEKq6KMCy7Oy0SG5KBx87
-	AVSSA7GCq3AEz99ztAnqYTqm9h3xuYcsz3GNi2Sf/4pJxSZEY8rWViIKMWgu8X3qAkT28/p8UVX0k
-	jzICxcs3cdlyZDMcKj3ykagx8TbGLR+xJuntZ91l8vkTkkQWGF+Jz6r2pTZnpszPPj4bfa+g3OKNg
-	Tfh7Ybok4XrwjXV4HnwNLJ5Qa5BUGLQVwFn7X+h3gfI5J6KUsoi+jmUsTtuzelMP0nJyq3u06bO6/
-	nuDxdwHKoxN1D1EG5Z3bI67hLRLbN++HYgLHzkSKkWPYtbwY+rzPuCag6+e0XwkZGnrAdvQJwfk2U
-	O4vKzNhg==;
+	bh=2NiLNiDbb6GIT9FE/ASh9VIFDqRSAUDidd3oynvuPls=; b=S597zbilCAts+HG0SLh1BrXuiJ
+	bLXYcvx+JRw58Pt1V1ILdP02v46OeBas7EBCXl7oMGq6gbrPDs9bFdkzJLm9UZcGCe+QOdU2G7VwI
+	tXAABP9G17n6Ojtx8iQZ5KFhmMgNAf9D++I0IY8TV30JwMNGSg+5OfL6T2YvYPIuzcbMubJwJi0kA
+	g6hV6cTO56zPOY0gWbu4eX9oZGyoAZelbFCWVDQLfCFFcC9TO0XAjMoRVMLc1qB3SLRD4t6Vq+40g
+	XD2anXKvnJs38n1nd3QYsC9LQ6/6lF/0WmSEhJotq4bnIs2sqmL/J8KyOh8oWTyX1SQ/+LLSaB95x
+	X9YHl+3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYHbF-00000006pJs-0Rr5;
-	Tue, 01 Dec 2026 06:44:25 +0000
-Received: from mail-eastusazon11011025.outbound.protection.outlook.com ([52.101.52.25] helo=BL2PR02CU003.outbound.protection.outlook.com)
+	id 1xYHmx-00000006qU8-0U7o;
+	Tue, 01 Dec 2026 06:56:31 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYHb8-00000006pHc-3qti
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 06:44:20 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Mjac32P3nI7wsRH4ctQCQUG7ybJDOEKvAWPBZpBef7YYA6lXgS8/+CmYTmnMqbdbz/O7rOPOT/+juf8Q18JL0WNGen5WfuT2e5NyL3qMt5arr8bXkaAO9xgP1Bp4zaLl0et+IEXj4FCCFEaTmALZW0F9UnsrjEB/rmj9NhPL5RZT0OPTolrqLTz2yPHLiNiKwT574PfWXT6rIhT3+2gA+RE77ULozQ2g+F8V4YmK1m4RUsMHjHPipXM7Zw4JYtKpEqzcUrnUbyWM5hJwDUF+U2B/VEVN2QADwNFwGtGzYeHW/BYY1U17zArVfRHgpev8ICBbNaWwwCRoEOHPs59pQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dSSsW/l452gwftOh5Mx1zn8T69+7CRz2oa1+rLSz/Yc=;
- b=EZsCDgX6ALHIXV//NPL6SpFNwXZMxyFdnkZzN5s9ksg2NQlroWa2xIm9ovGTL36PrCYokJwdfkJ9G2VkqBR7kijLphgczNLyacPITPWMKn1z11C5bG270qtLfcFX7IsPjMLHWLyZTkfb9mm/8IVas2raaiRJaT6d7FZxrMOZbEs2i9CPxzJlIUTilOtiMKhSdKNus/H8Afj+U8x+pLh4V6keMPJShDNolPEU+/Ya48ky4AJpPFaHEr22Biw285+PgO3H/c953n3eKMyb3EOdFECD/geCXljGBeQKK1uVgJw9hlruDaEBrlZWDuGBB8xyGTbeOtwvS9VN1lLMkBesmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dSSsW/l452gwftOh5Mx1zn8T69+7CRz2oa1+rLSz/Yc=;
- b=lLgI+wGaj83b/g0A8PbxPgaN627b8KpqRTMQLafaXRvHwGVaAHSy/dm5qDEyjRyh8WDzUesii9qlEltEFEn/cKpOaerlN9QQ6jAw7vAVHO5gJDTnrY8gfcr0eColBYm0geOQhamYqlQmYufBZRHg30o+DmoaIpptW6YeFa5EHKY=
-Received: from CH0PR03CA0402.namprd03.prod.outlook.com (2603:10b6:610:11b::23)
- by PH7PR12MB7188.namprd12.prod.outlook.com (2603:10b6:510:204::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 06:44:09 +0000
-Received: from CH2PEPF000166BB.namprd04.prod.outlook.com
- (2603:10b6:610:11b:cafe::29) by CH0PR03CA0402.outlook.office365.com
- (2603:10b6:610:11b::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
- Dec 2026 06:44:09 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CH2PEPF000166BB.mail.protection.outlook.com (10.167.252.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 06:44:08 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:44:08 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:44:07 -0600
-Received: from xhdradheys41.xilinx.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 1 Dec 2026 00:44:05 -0600
-From: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-To: <sboyd@kernel.org>, <bmasney+clk@redhat.com>, <jbrunet+clk@baylibre.com>,
-	<michal.simek@amd.com>, <shubhrajyoti.datta@amd.com>
-CC: <linux-clk@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<git@amd.com>, Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>, "Radhey
- Shyam Pandey" <radhey.shyam.pandey@amd.com>
-Subject: [PATCH 2/3] clk: zynqmp: Fix unbounded parent array overflow in clock parent lookup
-Date: Tue, 1 Dec 2026 12:13:52 +0530
-Message-ID: <20261201064353.238312-3-radhey.shyam.pandey@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
-References: <20261201064353.238312-1-radhey.shyam.pandey@amd.com>
+	id 1xYHmv-00000006qTp-2a5I;
+	Tue, 01 Dec 2026 06:56:29 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id B825660126;
+	Tue,  1 Dec 2026 06:56:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BDB71F00893;
+	Tue,  1 Dec 2026 06:56:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796108188;
+	bh=2NiLNiDbb6GIT9FE/ASh9VIFDqRSAUDidd3oynvuPls=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DkLPPUCay/fbp4+t0KTrF0NU5LHJmE7RPpBS1K+nAeA3Nl5WScmapmrNdt+RyMWsE
+	 +1sWXyzSj6/Clu7dqAMuodxpUGiXwaFte64WjVCHVw39q6jlsNrx1oTMiPoP68xOO3
+	 03fJtfeKS57DVMUnCAu6g7to8SExe7ssomsm8tiXQLuX0KpNP5hERzWuynQ9uCOzIa
+	 ca2wHF183poBf3cYThsEqlHTS58GsBMzIXbpLFL6M3NlzbnvA1bTcn1j3gZk1wt83S
+	 cx2py8RgrQVcWtFL7DmBArsdTAb7qNVhhbd0/ZxY7onCyAX7RTeRYhNGgu+aI+hDVS
+	 fc64QzF22S9Ug==
+Date: Tue, 1 Dec 2026 07:56:24 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ilia Snezhkov <iasnezhkov@gmail.com>
+Cc: broonie@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+	leilk.liu@mediatek.com, me@adomerle.pw, Roman Vivchar <rva333@protonmail.com>, 
+	devicetree@vger.kernel.org, linux-spi@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] spi: dt-bindings: mediatek,spi-mt65xx: Add compatible
+ for MT6789
+Message-ID: <20261201-futuristic-complex-koel-37ee1e@quoll>
+References: <20261127030542.11696-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BB:EE_|PH7PR12MB7188:EE_
-X-MS-Office365-Filtering-Correlation-Id: cfd4a85c-1b48-443a-2f39-08df4f76807f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|22082099003|18002099003|11063799006|261009223027099003;
-X-Microsoft-Antispam-Message-Info: DjPR0z4ou52VevqAz+0ygpvejACSo2oae7dMOqIwbYdoaj456KVXyAVjEcgZdaoaexolQ2kqxo9YR++UWhJiJI970KR+dKE4i87rZb+Im0PR0OnGB0ggqErGNMijKwdPljMPutCpp4jN1i7shVdCGENN4ny9l6A4JhpchryNBfllLoWVFpwiFT3ib8L2kto9HEckHRCc41+545SLKZXozorFJc6oImDQoTJyyoAkiAand4kzykuHflcY+250qKgcgL9Q/viXd1EKwcDzBWtIk49o3Gi4QisaYCQ6fx8n1iFADcOezpNHeZ0ynckVHrCYSdzMaeDq4NO1+bdNpt5WuxSxBD+o4gOavJAvT170YNimhwTrGKnjSBqKt3cH3KVK7uaQtHR1B8whuLeWQDcd1oapkW2rx9aA+qdi29LOdQmbv6kHrNsr/Dy+mcE4q/wuOzppvy6JETXmv0Z+/01EmbS5j0+RTJc4NQ2EwJNkyAHekR3VzkwJNrjux5ell3mbCK+x17f1bCNMxIT2mXEtsT6m/vxgNrGrNWyEwwjUIX42XxZc63YC0bm8jRq8UrT6KPUukeVlblzL9w60fuLX6BGieTSfrqYPH0Ybz1HFB+kRaB2MXxVT6aWJCp3V3ZI8kSAg5O9I5reMReKhFvPMZhw8svKfkr2V6bosEnKTz/IB8EMnyT1pKvU8wpZEaKB5U8/eqDxdZs3AxKvif2KwdQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(22082099003)(18002099003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: KuL40sCVokziZUx2Z0aRSgSJF4Yv1cqYix0fWfR2p5rsLwClG88mVHuBMfW679zsG4P/wCnlT3Eg/a8hXxfXI748OL0TSlNS5A77TH+W4c1jWg138aY8rP5m8XavcyJkRxaNTUG3/0eyCguEdn0Qw81KT3F/hlc89B/9yOk1B8MoVyL0ikVZgYk2y3E3MTy/Si2fIwQFwp1pVnCXDYNlOge5kkZeJca/Sd+5iSE3RzPM6BZWp2uTgTBZ1ZxN6FIsJeaDsaRfNt3KfXXBkCLAc1grEEhEsKLK5j6rHwEl49Z5MoNNzQ9Hidt676O0VmCavD4YuWetPuo19lIkPSzxMhUTz+soxPOvvyzgjfYxGHKi5QpmiNO1RCu9PiLV6IhMQHeHHYkCdU3Waa8rHLM+6sJOiPqzee4OdXx9emcfxYfgcIM/3DfqkFca+0JKkHV1
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:44:08.9885
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cfd4a85c-1b48-443a-2f39-08df4f76807f
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF000166BB.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7188
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_224418_966628_4C9EEED3 
-X-CRM114-Status: GOOD (  15.43  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261127030542.11696-1-iasnezhkov@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,89 +70,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
+On Fri, Nov 27, 2026 at 03:05:42AM +0000, Ilia Snezhkov wrote:
+> From: Arseniy Velikanov <me@adomerle.pw>
+> 
+> Add the SPI controller compatible for the MediaTek MT6789 SoC using
+> mediatek,mt6893-spi as its fallback compatible, as MT6789 SPI is
+> programming-model compatible with MT6893 and needs no driver change.
+> 
+> Signed-off-by: Arseniy Velikanov <me@adomerle.pw>
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+> ---
+> Changes in v4:
 
-zynqmp_clock_get_parents() used a do/while loop keyed off *num_parents,
-which counts only successfully resolved parents and can lag behind the
-write index j. This allowed __zynqmp_clock_get_parents() to keep
-writing into parents[] beyond MAX_PARENT entries. Bound the write
-index directly against MAX_PARENT and pass the remaining capacity into
-__zynqmp_clock_get_parents() so it never writes past the caller's
-buffer.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Fixes: 3fde0e16d016 ("drivers: clk: Add ZynqMP clock driver")
-Signed-off-by: Beesam Sridhar Sagar <sagar.beesamsridhar@amd.com>
-Signed-off-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
----
- drivers/clk/zynqmp/clkc.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-index 9650c67336e6..5d827b2bb0ad 100644
---- a/drivers/clk/zynqmp/clkc.c
-+++ b/drivers/clk/zynqmp/clkc.c
-@@ -469,18 +469,20 @@ static int zynqmp_clock_get_topology(u32 clk_id,
-  *				   response data
-  * @parents:		Clock parents
-  * @response:		Clock parents data received from firmware
-+ * @max_write:		Maximum number of entries that may be written to @parents
-  * @nparent:		Number of parent
-  *
-  * Return: 0 on success else error+reason
-  */
- static int __zynqmp_clock_get_parents(struct clock_parent *parents,
- 				      struct parents_resp *response,
--				      u32 *nparent)
-+				      u32 max_write, u32 *nparent)
- {
- 	int i;
- 	struct clock_parent *parent;
- 
--	for (i = 0; i < ARRAY_SIZE(response->parents); i++) {
-+	/* Never write past the caller-provided capacity of the parents[] array */
-+	for (i = 0; i < ARRAY_SIZE(response->parents) && i < max_write; i++) {
- 		if (response->parents[i] == NA_PARENT)
- 			return END_OF_PARENTS;
- 
-@@ -512,11 +514,13 @@ static int __zynqmp_clock_get_parents(struct clock_parent *parents,
- static int zynqmp_clock_get_parents(u32 clk_id, struct clock_parent *parents,
- 				    u32 *num_parents)
- {
--	int j = 0, ret;
- 	struct parents_resp response = { };
-+	u32 j = 0;
-+	int ret;
- 
- 	*num_parents = 0;
--	do {
-+	/* Bound the loop by the write index so parents[] is never overrun */
-+	while (j < MAX_PARENT) {
- 		/* Get parents from firmware */
- 		ret = zynqmp_pm_clock_get_parents(clock[clk_id].clk_id, j,
- 						  &response);
-@@ -524,11 +528,11 @@ static int zynqmp_clock_get_parents(u32 clk_id, struct clock_parent *parents,
- 			return ret;
- 
- 		ret = __zynqmp_clock_get_parents(&parents[j], &response,
--						 num_parents);
-+						 MAX_PARENT - j, num_parents);
- 		if (ret == END_OF_PARENTS)
- 			return 0;
- 		j += ARRAY_SIZE(response.parents);
--	} while (*num_parents <= MAX_PARENT);
-+	}
- 
- 	return 0;
- }
--- 
-2.43.0
+Best regards,
+Krzysztof
 
 
