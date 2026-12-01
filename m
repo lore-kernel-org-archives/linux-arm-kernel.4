@@ -2,103 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F8C606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCEE606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vCG+4wXz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUWh7lIj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oO612bmy;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qmSeBuY8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RwwbsdSFWbFOTFNdc9Y4EwH5/Oh9VCjA2eDe7EQo3Kw=; b=vCG+4wXzTHstS5
-	9w4rG280AhMRfedMG4B2OiuG6F9GTNLDcGc0Pz+BSSWAHsqYb0mdsfSIngL0HGlDrCEBq+iIzRFIb
-	uD/R33FZ9mSec+hA/IiAV8/6Qon1/cwh98VCqiFs4YcuIifQ7FzzPUnTd5IwATxs20Ry113fOIU2Q
-	Hc0+/6pLxbYWS1CSku/sTu4w8tqniuCWJVazJp4AVP1HKoGT+lh4qxVGYzcp9xod5zT8TQNXCKUbV
-	Z9E7nCLIZFm6QNRSCo3T+Kmu8HzanRAuScCw81tbFwWA8Dh3MUGSj5BJKgmNvPOjn2F1CszjwtbX3
-	PPkqJLI+a6zxR5cbeMrQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2IXumSL88Sx8RdmDvBpFU97S/hecCuCd+0Ag3o/KSBU=; b=oO612bmyToVJ8ycHFcvh++DTXr
+	7aMpGbEx5P9KaR1J8YT5ncclGiXXYnkhkDSsmeGg6OzpYmEorBfkIxhplni3j0Ny3fgJGgQN/fy8v
+	6Fn9KPU9CNbb5rfA8+wO9synPbDeTAxBFbIkBgpGQO2QJBsgh/8AWTbuNvg2u7kK3fUCfeue41cR1
+	tN8OAGRCwzY9NIaRNJWzo/QcDsh8VQrCEpxEhEfPUxlZN7rRE1w1TuZ/iQLwCJbqNGkX8mTjmKUpG
+	rSwwa8kaWv9n9KrHwL9LLFz9NLcUAhT3p20IR3ICirR54kJb8wGnt59taNb/dNUjTFpo/3nXwnZRR
+	jUXwowng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLwf-00000007Y3p-2mwP;
-	Tue, 01 Dec 2026 11:22:49 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xYLwj-00000007Y7c-3CHJ;
+	Tue, 01 Dec 2026 11:22:53 +0000
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLwb-00000007Y1g-3n5l
+	id 1xYLwg-00000007Y43-3BjU
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 11:22:49 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so98661875e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 03:22:45 -0800 (PST)
+	Tue, 01 Dec 2026 11:22:52 +0000
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so8461634b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 03:22:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796124164; x=1796728964; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RwwbsdSFWbFOTFNdc9Y4EwH5/Oh9VCjA2eDe7EQo3Kw=;
-        b=tUWh7lIjbh/XYf716ilws89R6uerSrGDnVqSWzZWDXQRwtF2wbpFLYGmt8O4dd2578
-         TXohqcwxKNuQ2z8t1Xayu/cUUatOg89sawlTp0zOab1irDara1Fgnoxk8UZ/lVeesXyG
-         RjH71S6jIdeTVdG8NMSYePu3EtrMvXwhMGQa+vvDdI98xH8cY/iC+zywmnhOy++iTvEw
-         amADtKr4hjRVaTzD9g46dl5TnCPT+0MtNKeoEQJWvWn/KiOBVjHf/BFHsqSQImcjxNE6
-         B2mSl8C5eRT38OeE58S26WjrhyNgBXigpb7lTZzbOfIUonCI58GTAwhHw0DtjzMniK5s
-         Sh+A==
+        d=gmail.com; s=20260707; t=1796124169; x=1796728969; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2IXumSL88Sx8RdmDvBpFU97S/hecCuCd+0Ag3o/KSBU=;
+        b=qmSeBuY8kfsuRW01HLljq/PWp0bRyMn9OzRy0CUB8hIatAot/ZgkqQRXLHbxx6y6jT
+         mX1CJbEqlpDr6K0oaY9JSWHS06viwDP9djLzwbT5Jh4vW7ju5cPdzLwvxysq0feIdb6j
+         mrQol4McluFsNPX9d1Gbx+6LhT+JoCBKUuzAlek8OntqT/vwy4q+QRaDJ/kqUBJZkyWE
+         QJGkKEgff9qKd5iFit7mNoJMQeSMsTw74qO7SXb73Kptt5SGwO5z9B+t0TMB34JTrpTu
+         6rojj0penFtn/BJiOWh2Ue6tFm0J+uho6F8cDFcPLlFLRoWlG02WYFu5hPzrq51+Maq5
+         PpiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796124164; x=1796728964;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RwwbsdSFWbFOTFNdc9Y4EwH5/Oh9VCjA2eDe7EQo3Kw=;
-        b=hqGPSzrsrZMfxPpzowASOsQIiSSEIIP5OUpvQEwcMTbQ2pC8BiK5s1ENIqfGoCcCbl
-         f96rLHVQ9yyJ8X1f9W0lBsVnavPJKcBDfRSI/9oCjvBZ+t5nbHo+kEhUvH2Ti/MX1Q+C
-         NT165D7XgRPupPkHMkYanEZIT1tNC/eTPuFlutnUDTuPwdfKLyVPvPDutdkS5aaHPE8h
-         0rTGq0z256J1QLmDVsxEF6wJMnFj/N5G78DE4SO+nGETlzPjADi59rIUP+t+QFzaKmEi
-         3p8iiPHeL4fZAj/QvnKh9p5FVHI8Lo6K3ozngJAJ1WOfKsfUCLnlsT+fri/Q0tnqhVGf
-         NZ6w==
-X-Forwarded-Encrypted: i=1; AL+hErH5cURa774CFzUSFxj53JoDuKTjdlvFzCxRm9SDyLHBjSLkEJj9MVAc1qkgiI5vw9kTUBkPgLIJWdm6hARRhWHc@lists.infradead.org
-X-Gm-Message-State: APuU4Z+xGQlNKA9OfNbQxns4M02FG/V09fLCRUl1/X3JRT1qp0Qbt9rB
-	2G7gcEwjxq4uLfMt2Yr95KICvaoBt2JVS3B8aGx58NsBxiQW9rOTvwI8
-X-Gm-Gg: AZFdTZfLZZV7Uod3ltZjVK2utPwM1F4ix/meIk4J+uwX1kla/P3WlG/WhKvpJN0qW1f
-	zIX2P74QKyTwiU+gU2Q8W7JS6e7oBSMHbWhWQetq+IKQz/xXtlMJjz+qrl57W5I+IUkHwXVaEzt
-	4y6nPLAt/0iDopFumB+PwdUGknvHRnu2eiQT2gQ1v8haXgzezDTWIEllaATJt9M9wtWnG1GBqAJ
-	x/nCgMfHySDhq+5kiK16Q/tGKCXpFqzLsT2Ey/8DuGivSgTY7d2WP9RSnmqYrbLwZl/Mc2DDkAT
-	8Ny2Xpyel3jLopuK74pPJC8qpY5CiQsn1Ij8V6KdjBVIYUdpyPdnAD1UvRUQsqRO3EeCXUX7feN
-	9K3xqJNuudWiGN/+heDTmkis8qKVUkm/CgZx713ZS5Ck4Axf4bKI6002/z9lDNdNXZJyB5WrRBy
-	O/mfPEab2R+07K6ZABmnPNveRUbntysHx5tGsSoatuKuw6SQ9kQxVzn9wSCezpE2ArOYrjADscI
-	vnd6L3wso02eXCATWBkQ4KSmELEEOorEyY9uh9czEhIIF/oG3JVes5EnREucm8kmzXuGvQJfopk
-	FcaUfi2F9oQqR9SnxXNW4mOHCSdXCAD68q2NYR4XNgsaQZn5
-X-Received: by 2002:a05:600d:82d0:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bb88818955mr909723635e9.23.1796124164214;
-        Tue, 01 Dec 2026 03:22:44 -0800 (PST)
-Received: from localhost.localdomain ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm110261205e9.7.2026.12.01.03.22.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:22:42 -0800 (PST)
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Aksh Garg <a-garg7@ti.com>,
-	linux-pci@vger.kernel.org,
-	linux-omap@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1796124169; x=1796728969;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2IXumSL88Sx8RdmDvBpFU97S/hecCuCd+0Ag3o/KSBU=;
+        b=Dj6IXS5fb5Hpj9oZZmDr/UcEwUm40Xou01W87Y5MEIsB3mU+kw9dSdp2VESpawRAqQ
+         gJZdJHrTGGDRI/UcNx4N/QELs+ynLcCcjBLaU8lhy+lRqX+94R1ADkvNygV9Q/vidwk0
+         +Y6URLfMaWr1x6ffT1JcFtF0k/JuXWU+As9oPp17XCewE7q12nHuOaQpChrCkaM3huN1
+         50xSTeIhtpvQxvyXlYYcQ9ltyy2uShFilZp3StwnBzp3W2zpA3ytqosJoOuaBWRyFMBY
+         BVbLqnhKGfCN9SR8uv3l/CtmimQhrvvT8OO6hIL5qDIBKW1JX3P2GJuy/fHZbwR7Ln5t
+         khqQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6QX1CuomAmLDo0yswCjolK4qASuJtNyQ23K12nRWury1eSO03wwV/fkWlopayN+SZhluGrgya4Izlif+n+NoX@lists.infradead.org
+X-Gm-Message-State: APuU4Z/TYl95X8HSv771LDKg9LG20cDkaTWr92GBtKrsx9tGs2c35/9m
+	Ng2ZvW+pHRu78s10FkyK5qJA3xyjJVHL7ScbFhs2IWoZ3wexz2EAGaI=
+X-Gm-Gg: AZFdTZe9sG+ItM5EUVmlb+HNUqQEA1BODkWaadWmrNQIZnkppdjXpKido8bUgiCXj5i
+	FPyyz4RxHhqbJOqBcCEIxznYWDssI/ansySAIDRy7b9bgT8fJ0LO3ubVO4TfA/mm3ljEZh0Lcu7
+	bvNZ3CnC5i4H9v+fYdOFgwMwnlwifyP791f77hubV5WHF+W9Mv8962lWCBhOsA/UMosVSkSFnGk
+	qpcAG4zXPZbOagko0m1huwCGNDL0HtZLAE6sIzkFWFrNPvm9J6jDvIiEClB3AAyazKVsH98rHk7
+	fkbE4pkaU61pZQxuva4JbI1V91JgcxVhHwmKU5mSiR+k71ZMDNXy61y/1L5bV9rc1TjEnPdmndg
+	7X0y1DfQPcU5cLRbP78yIR8MOGDadwmDDbm8cEynaGyC8R4zjooTLZAEWlOA7zn6iQ/hcLnjIAX
+	CEVNXiY+2CNnJgFavHEaVvkZv0lcp8RgXaXEtZU/ZxP2FEg8kOLjhAEvriMVQz6x72Ngscr1swy
+	7ZLHAZtlDYQoprYKNxDef1sbgwU8JfNiKmYVab77ypJl+alQy9T40MmBl3vfCGrjhyzhSZCKbpW
+	KhvuRNQ7n8bYwy2NBgx7kfdpK+g9ZWfwQyGcrvm7fe1wlCQ659LkgH31vxHHpKnSCEzb
+X-Received: by 2002:a05:6a00:2e14:b0:8b5:a10a:a3ef with SMTP id d2e1a72fcca58-8c87cf2acefmr38855169b3a.51.1796124169415;
+        Tue, 01 Dec 2026 03:22:49 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:cdc7:5dd9:6daf:e8c9])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285b60csm19739721b3a.9.2026.12.01.03.22.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 03:22:49 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Georgi Djakov <djakov@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Anton Protopopov <a.s.protopopov@gmail.com>
-Subject: [PATCH v2 2/2] PCI: j721e: Put the syscon nodes after parsing their arguments
-Date: Tue,  1 Dec 2026 11:34:24 +0000
-Message-ID: <20261201113427.342670-2-a.s.protopopov@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201113427.342670-1-a.s.protopopov@gmail.com>
-References: <20261201113427.342670-1-a.s.protopopov@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] interconnect: imx: Hold a device reference for main NoC QoS
+Date: Tue,  1 Dec 2026 19:22:42 +0800
+Message-ID: <20261201183829.474c6efd48b8.imx-icc@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_032247_914213_6E44F459 
-X-CRM114-Status: GOOD (  14.69  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_032250_799015_2266D4D5 
+X-CRM114-Status: GOOD (  13.61  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,43 +113,35 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The of_parse_phandle_with_fixed_args() function returns the node in
-args.np with a reference. The j721e_pcie_ctrl_init() and
-j721e_enable_acspcie_refclk() functions use only the argument and
-never put the node. The j721e_pcie_ctrl_init() function runs on each
-attempt to probe and on each resume, so every system resume leaks
-one or two node references. Put the nodes after reading the
-arguments.
+imx_icc_node_destroy() drops the device reference held in qos_dev. For
+nodes found by of_find_device_by_node(), the lookup supplies that
+reference. For the main NoC node, imx_icc_node_init_qos() stores the
+provider device without taking a reference. Removing the provider then
+drops a reference belonging to another owner.
 
-Fixes: 7aa256234c4c ("PCI: j721e: Get offset within "syscon" from "ti,syscon-pcie-ctrl" phandle arg")
-Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
-Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+Take a reference to the provider device when assigning it to qos_dev so
+that both paths own the reference released at teardown.
+
+Tool use: Codex helped prepare the commit message and check the diff
+against the interconnect tree.
+
+Fixes: f0d8048525d7 ("interconnect: Add imx core driver")
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
- drivers/pci/controller/cadence/pci-j721e.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/interconnect/imx/imx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index fdae51e368e0..a82e208cb6bc 100644
---- a/drivers/pci/controller/cadence/pci-j721e.c
-+++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -256,6 +256,7 @@ static int j721e_enable_acspcie_refclk(struct j721e_pcie *pcie,
+diff --git a/drivers/interconnect/imx/imx.c b/drivers/interconnect/imx/imx.c
+index 9511f80cf041..f930a947a622 100644
+--- a/drivers/interconnect/imx/imx.c
++++ b/drivers/interconnect/imx/imx.c
+@@ -124,7 +124,7 @@ static int imx_icc_node_init_qos(struct icc_provider *provider,
+ 	struct platform_device *pdev;
  
- 	/* Clear PAD IO disable bits to enable refclk output */
- 	val = ~(args.args[0]);
-+	of_node_put(args.np);
- 	ret = regmap_update_bits(syscon, 0, mask, val);
- 	if (ret) {
- 		dev_err(dev, "failed to enable ACSPCIE refclk: %d\n", ret);
-@@ -283,8 +284,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 	/* Do not error out to maintain old DT compatibility */
- 	ret = of_parse_phandle_with_fixed_args(node, "ti,syscon-pcie-ctrl", 1,
- 					       0, &args);
--	if (!ret)
-+	if (!ret) {
- 		offset = args.args[0];
-+		of_node_put(args.np);
-+	}
- 
- 	/*
- 	 * The PCIe Controller's registers have different "reset-values"
+ 	if (adj->main_noc) {
+-		node_data->qos_dev = dev;
++		node_data->qos_dev = get_device(dev);
+ 		dev_dbg(dev, "icc node %s[%d] is main noc itself\n",
+ 			node->name, node->id);
+ 	} else {
 
