@@ -2,72 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6B4606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 18:32:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE2E606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 18:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cKSM2hl0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GylihoyE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DiPlpv85
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=75lFa/4fMKCWBZ6s5hE9e5wEBd3CUcQoCASonfGXRSs=; b=cKSM2hl08/8EiPyWlunpWIehCz
-	rGGH2J0P32HtqvjJ2ZpzbLrbctdicjMLPWUSxM6uys+IcMbRvIr3kIPcT0sgpe8feeR+WB1YL8b0V
-	NWKz48NkX1rBnAhOcGCXtb9i63PfFUK/3QD/MbA2MxHBYgLuldZU/s8UFCYt274yrERxQ4siqlAYo
-	ZTB2hbYvSpCEU2P6GBDegX7PXl0Gsebce7eS7ko4O4DV8Y/ZivXjIoKzZHDc7XmvaEtjbbI1/cL6Y
-	EtXYKJ7rg4fHZ36mAr6SH7LoeFjFVpXOcxxiRQAPjAyVO00zVPWVxqByjrcxlS9992kUzSE7Ov/Se
-	g/bfgcFA==;
+	bh=0DXA9duMsqt57viBD9aIVrkw5hkSqdReYyJuZ9eLowA=; b=DiPlpv85PtddRagpI41qayeDFG
+	tNX2JeiMwCLIGEGjQqFtB+ztmShxSUCmZOcGA++N+EJuQu04Mu8wMHyKdcnvb5TLHn7+gTx+kVpkZ
+	Vfuz5d2eWsyZyn4dxIWRFYo1O3fp2syefSuhv+w88NoRVuqmWXm8GbGM8eYy/rMh9Y4YlYMu4Y6xL
+	Xe2bEFaSnOKhsChS/OC+OSfdFq9bWucoM7AnnMgpGtjgg4+bGorHLLmx/s5UZs4BsQvQBdYhTkO5U
+	z1XQ+dzLnMFFjHqONoqfLrYwTfLGJpD1zMyd4bQhkXvwbtBgwsJ2keO9rY3Ofk6mDUgjfskMTUiBi
+	nMO+oQXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSe2-000000094kB-0hEZ;
-	Tue, 01 Dec 2026 18:32:02 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYSeB-000000094o0-17Ew;
+	Tue, 01 Dec 2026 18:32:11 +0000
+Received: from nbd.name ([46.4.11.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSe0-000000094jU-2QY3
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 18:32:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3F1454109D;
-	Tue,  1 Dec 2026 18:32:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A861F00893;
-	Tue,  1 Dec 2026 18:31:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149919;
-	bh=75lFa/4fMKCWBZ6s5hE9e5wEBd3CUcQoCASonfGXRSs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=GylihoyEQodI8ndS0y9SHTS9T+XKWQpdI0SzTqqmB0grRmFJpxl89v4QGeQhbcesz
-	 5wnFfxg9Ya6Yoc61YnjwK4Qpl1BmNuxKrGGAiYQTCIwGTeBNG9thCzskMdroTsNnRf
-	 P8lRD2POQMOiZbS9anpd3GIawJjUC7zBAndGUsT9HTm/e9gMByOWptrn85RuqInOo5
-	 BFDzoquadQfY8AG2T0MSxAkMzwTFu7e1lpEDv4bxzxuzvZX5hyKyNHUGkYksEwFART
-	 dtgsCb/8EoJJtjrFrdc/oDQFnh9Obn34rBPZ7sH3A/8o6B7jcHF4MDbSocS9aDUuVN
-	 4NLG9NlSZrJMQ==
-From: Thomas Gleixner <tglx@kernel.org>
-To: yogo.0917.sabu@gmail.com, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Radu Rendec <radu@rendec.net>, Daniel
- Lezcano <daniel.lezcano@kernel.org>, Dmitry Torokhov
- <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>, Adrian Hunter
- <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Russell
- King <linux@armlinux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Alexandre
- Belloni <alexandre.belloni@bootlin.com>, Linus Walleij
- <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>,
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
- linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev
-Subject: Re: [PATCH RFC v2 04/13] irqchip: add SiRF AT550 interrupt
- controller driver
-In-Reply-To: <20261121-at550-rfc-v1-v2-4-b0309d0789b2@gmail.com>
-References: <20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com>
- <20261121-at550-rfc-v1-v2-4-b0309d0789b2@gmail.com>
-Date: Tue, 01 Dec 2026 19:31:56 +0100
-Message-ID: <877bhsq2cj.ffs@fw13>
+	id 1xYSe7-000000094lc-2jkE;
+	Tue, 01 Dec 2026 18:32:09 +0000
+Received: from [2a04:4540:1405:15fc:bd72:1c73:6cc3:2cda] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYSdr-00Aqwn-1M;
+	Tue, 01 Dec 2026 19:31:51 +0100
+From: John Crispin <john@phrozen.org>
+To: Stefan Roese <sr@denx.de>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v4 0/3] i2c: mt7621: add Airoha AN7589 support
+Date: Tue,  1 Dec 2026 19:31:42 +0100
+Message-Id: <20261201183145.2953089-1-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_103207_698143_ABD53740 
+X-CRM114-Status: UNSURE (   9.88  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,23 +76,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 21 2026 at 21:43, Yuugo Yoneda via wrote:
-> From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
->
-> Add an irqchip driver for the SiRF AT550 interrupt controller using
-> IRQCHIP_DECLARE and a linear IRQ domain.
->
-> Validate the chip ID register before touching mask/level registers, mask
-> both 32-source banks during setup, route sources to IRQ while leaving
-> DSP mask registers untouched, set IRQ_LEVEL on mapped descriptors, and
-> bound the dispatch loop.
+The Airoha AN7589 carries the MT7621 I2C controller with a second
+control register that holds a 16 bit clock divider. It runs without
+SCL stretching.
 
-Most of my comments on v1 still apply.
+Patch 1 resets the controller with reset_control_assert() and
+reset_control_deassert() instead of device_reset(), as the EN7581 and
+AN7589 reset controller has no .reset operation. Patch 2 adds the
+compatible, with mediatek,mt7621-i2c as the fallback. Patch 3
+describes the variants as match data and uses the wider divider for
+bus rates down to about 3 kHz.
+
+The series applies to next-20261123 and has no dependencies.
+
+Changes in v4:
+- Patch 3: read the clock rate after the declarations, fail the probe
+  for a clock rate of 0 and round the AN7589 divider up (Andi).
+- Patches 1 and 2 are unchanged.
+- Link to v3: https://lore.kernel.org/r/20261116175343.344425-1-john@phrozen.org
+
+Changes in v3:
+- Patch 1: add the Reviewed-by of Philipp.
+- Patch 2: add the Acked-by of Conor.
+- Patch 3: compute the AN7589 divider with constant limits, so a clock
+  rate below 1 MHz cannot wrap it (kernel test robot, sashiko).
+- Link to v2: https://lore.kernel.org/r/20261112185820.1315718-1-john@phrozen.org
+
+Changes in v2:
+- Add patch 1. It replaces "clk: en7523: add a reset operation" from
+  the clk series, as Philipp suggested.
+- Patch 2: add mediatek,mt7621-i2c as the fallback compatible (Conor).
+- Patch 3: the extended divider supports bus rates down to about 3 kHz.
+  Set it up before the controller is enabled.
+- Link to v1: https://lore.kernel.org/r/20261111093941.691801-1-john@phrozen.org
+
+John Crispin (3):
+  i2c: mt7621: assert and deassert the reset line
+  dt-bindings: i2c: mt7621: add Airoha AN7589
+  i2c: mt7621: add support for Airoha AN7589
+
+ .../bindings/i2c/mediatek,mt7621-i2c.yaml     | 10 ++-
+ drivers/i2c/busses/i2c-mt7621.c               | 82 ++++++++++++++++---
+ 2 files changed, 80 insertions(+), 12 deletions(-)
+
+
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+-- 
+2.34.1
+
 
