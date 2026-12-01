@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D42606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2466A606A69B
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 20:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VcX2wZil;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgSMhbmo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQ1Avwjg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUofdeXa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5Bpp1vGQ+ro1+4BngZ0jruaFtkqZQkp2nVQYn1E2KFQ=; b=VcX2wZillcCWCJ1ECqCDAOkuRE
-	EvogbbfG7VR2LNtoB0Qf/DFOrS8J3Y90Yy0TlRDbwHzurvwgApqVXDtYqzrLh1R9sonvlHyNxnhMx
-	CA5fbczZ6sEZL11Md101s7bJi813AAop6jgDeD9ikZshTVsOTNxBJAUvlMLkt8WfH3vWsNW3+T8Lf
-	WHYwC2g6zW8ALxnosLpW+0mkYgwphWk6cKlL0V8itHBbokqYd4oUjyjlpLIKdvKL8J0rY5YKYYxaT
-	AnW1VFu2zRY2Zgxp+t5MoTOzzq8jQGwoaArN1VZLcqEzlbP2Bo70KEqkV0ps82zOnjF6vd5nLYz81
-	0INysK+w==;
+	bh=y8B3yYureNWw/gPn5TmCorzbaVWuAnwa7i0qf1DFZYY=; b=uQ1AvwjgdQ06RTHiMOp6qb0t+F
+	aiczA4CpVQWHwSN+LmcTi3yaAMyd4rpDu0eML+qsjHNkZuFsTxzVHB01wug6yLFZDkbadBePzyt8z
+	m56pWxFJw7WGXzYuzAgACbrZnUg6f5325eLFWdv4t0hXtZqCispeYXeQduNJAR6KdfHHkSlG2OJpA
+	bl7IHRkoLemUNDVOQhj0Wi95z7/qjg2j17OWB7ieyW6EOunXSsaPQJAbPcQ1/ohCT16IxGy2sDIhk
+	nqItYe4XH8uZzqSRtuBlsVqFYDxaEndqetQpQZr2nPD2c8FGbcmseJJFW2Ubt6E165NlarNzsogt1
+	UKWgJNdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUEa-00000009Jls-3JLK;
-	Tue, 01 Dec 2026 20:13:52 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYUEi-00000009Jvw-0El3;
+	Tue, 01 Dec 2026 20:14:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUEZ-00000009JkB-1vty;
-	Tue, 01 Dec 2026 20:13:51 +0000
+	id 1xYUEg-00000009Jtl-2TMR;
+	Tue, 01 Dec 2026 20:13:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0EF0740B9C;
-	Tue,  1 Dec 2026 20:13:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E76DA60A81;
+	Tue,  1 Dec 2026 20:13:57 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156030;
-	b=M2ZEBNeeuTsZGDhSE9e6jiWby6M+bZgsJl+jVOfBlKt7BifWK/a+/QQXwQVBHh/Lm1+l
-	 0EnbgS1GIbq55b1TjDhVSUYy3t7HksYGypMqwGthujo5E4kJTG2W3KkGdribtOH43Aqly
-	 FERLSCl9ulLfPP2NUTnl8Si+8KRImzusRdzgBYho78iNdX6MVVKxlaBXOza5vd1WKLg4t
-	 iArYGmqzhWmL4SMbA1qSlWLhD8tcrTOE6axQVmC/dd8+85DsyBDKvrVFxkVvIbFqlTeWp
-	 vMEWUcRgXbu02s8ZTfusaWSapMi5z2e7dglo7sgE7tciIINhip1BhPTeKbsXeDhu/Zw==
+	t=1796156037;
+	b=gLv0vkc7THaHteXvCBPg3/geerjR6cmnRh3VDbQWOe/FuBxeI7/7/N2xb7xCwxLOtK83
+	 LVLvzc7QTlm7muXV8659r4LS8t+FvCngC89HgiYulT6c18rqKAFNSahQS1DN51Sgzqg5x
+	 VnvyoeK0J8wjMzdAyOv+NShxXgSM/Vi4sm8x/ECdEWGi4B7KuFY7pOQCW/b0Gsx1vzIql
+	 8sPx5XKUXgrkP6L3gLDpjFF+TkYAPwLfSBEYZBBnyBN8LulyTgr7GiBmVWEL6OtL4DRs5
+	 sncyUif/WSPPzHZaxzk4FDHal+ra1fntHYWfInXkFqXxZ+1IfXn5bvSEwYhlYQmFyHQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156030;
+	c=relaxed/relaxed; t=1796156037;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5Bpp1vGQ+ro1+4BngZ0jruaFtkqZQkp2nVQYn1E2KFQ=;
-	b=FeptRON0xb9ngfNZKk5tSJn46OB+7d+00hAUg53rUM/9rMxLOcDr31L2yGhOTi2BAIO5
-	 IH1ozG/OsNEtFe389nSvCl89zoO3wGZ+Nwg/BJZUik4TLwDqtjMwXxZ9cnJyYPExkBCDF
-	 F5y84L26b6FQPXsFopN69/9+4TCnu6mZUsq0LjM36PwXSZJprEMRVuNPIVhj5nxwQAjCD
-	 85veNenInfr4rv9UcxgMNOqKv2BfzaYyBHL/0MQkh9J/PA4WgLLM+eW8OeB52EfWV2zW6
-	 8UkkVGbkwP2tV9xgW9wPADOIGuVxqfebBeYWUk+rxDxUqYrsWjslFd25MlFSYye+Fgg==
+	bh=y8B3yYureNWw/gPn5TmCorzbaVWuAnwa7i0qf1DFZYY=;
+	b=y34jTzJzjR2LK1IDiQk9xFhWZli3t+8rH6Y3d2HLj6FmieJVZ2Cq0APJCZazHtMFA7Zt
+	 QeocK2NfvWCBuTbV3UcUk6qzV8zvuc/Llj6XY2VeOv18aie1WYPdgIt/wE3Z5c9hnqoYW
+	 MB59EqPw3SoOmZbOPAHFACKXfPFCO6H9m4JHxLzHOHS40iMGDp7rD4Lib9IzPmPmmNieA
+	 Yr+bGDpsuXxFcGGTKzLqDph9zUUWIF3FQl4XUk9TL7RsPZpHphndFTNab1rFefxmWTPQE
+	 N+Dc+HHwmQkiyWCcvV95Cip2FgQzNPUlToQOTWduTiJwTvmnmtYaQi9kO2fQJ6jGCsw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A43AA1F000C1;
-	Tue,  1 Dec 2026 20:13:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A46531F0089C;
+	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156030;
-	bh=5Bpp1vGQ+ro1+4BngZ0jruaFtkqZQkp2nVQYn1E2KFQ=;
+	s=k20260515; t=1796156037;
+	bh=y8B3yYureNWw/gPn5TmCorzbaVWuAnwa7i0qf1DFZYY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RgSMhbmo1N3OWerbHqwMA3FGSs7ACfYYhR3C05bCdu3Lc8IrL1BW3tB0fgXIqH7qe
-	 vVpZmwWCoOngAvJPk25/FwiKStpD3zCfpgK5emcIK1p/Phkl5d06wjK6AqQvus0ZR+
-	 695Sr9DEhTFxQ10/05LAh3aTU2/OyHJyQn3VIykmgDO4bMaq0HxqEgA5Q2G+5G2WEU
-	 C+2WuMqAghmYV49/NHL5GQng7u1Gdy6xuhQyEE+exRpweQJf4R00/tMXTiBUv+hn/n
-	 vAiHKH1QCENSX0xmmdjO8ca1EoSmsolXDSGcUgnjigjzD0MUbtGFmEAcnSWsWH/5P0
-	 VK8BYpYtf+DSQ==
+	b=fUofdeXawgHmbjAiZtlTYu/vwHOv6IGkj20ExkVGywNU7jif7qsFDuDz+xRigULxm
+	 6DqbTC/HEcQj3IZ+OJwP93q4vzrggHRwYwMbVZfwYSDClGfEld7ej5IWSoNVgx1yn6
+	 /s1tS6DWBtOUu8abJ0y0ArahnndH0MkqApfyW1CeOfmnOS/y1Nt1sm1iSBbPhhR8E7
+	 /OPAOjRUwKyFu9ksXAWlNLj3X2mPgeO+X802u32K3U0X5SY+cbvJEl4FCKF8f0rzY7
+	 qvfAxnzq9pAeXMdeMP3Yy6eVpn1G4pOFpXB2CH01jKAVkmhJqq676c2ESSzbWGZmW5
+	 st/69yl3x8Keg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 25A504F070;
-	Tue,  1 Dec 2026 20:13:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1663B4F080;
+	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 01 Dec 2026 21:12:50 +0100
-Subject: [PATCH v6 02/13] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
- Add #phy-cells
+Date: Tue, 01 Dec 2026 21:12:54 +0100
+Subject: [PATCH v6 06/13] dt-bindings: display: amlogic,meson-dw-hdmi: Add
+ phys
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
+Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-6-5ccdf57a6cf5@aliel.fr>
 References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -97,13 +97,13 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
  Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3421;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1278;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=nVF1waO1nRvzJFKOFtlVufKw7dggmoqdppaYYXGr2dE=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/VtydEul3l7Uj00RfMGicNZXukne+bV92rYHrrLRIR
- /Sk5oaOUhYGMS4GWTFFlv65lifeXT565use9RSYOaxMIEMYuDgFYCIvNzEy3Jrol2aQeOvp1s+r
- uw1lApdOusBRF2FdePz9sUUJ5Tkypgz/lOWPKhVzdlitfBj0a9PcxZcWlGlf27yVVfV4TDbHnG+
- L2AE=
+ bh=gEM9bIkhQe1Q+n5KKc7w/RzPzlM5UABBv5gf7bLSb8c=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/VvKB7XwCQfyHzSZ7LGIUWnlDQ+dnb0/aS+e5akc+y
+ uW3rJLqKGVhEONikBVTZOmfa3ni3eWjZ77uUU+BmcPKBDKEgYtTACZif4mR4cvpyIYS2wC+dxX1
+ 711/1Pwwi/15/5CjlsDsum1KttbXfzH8rzAJu/14v0vixWPK7/9zf3jLwrvniF0Qx4zJV42Vr2/
+ T5AIA
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -131,101 +131,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
-through registers of the HHI system controller and has no resources of
-its own. Instead of describing it as a child node, let the HHI system
-controller act as the PHY provider, so that the HDMI TX controller can
-reference it with "phys = <&sysctrl>". The PHY itself is instantiated
-by the meson-gx-hhi-sysctrl driver as an auxiliary device.
+The HDMI TX PHY now has its own binding and driver. Describe the link
+between the HDMI TX controller and its PHY with a "phys" property
+holding a single phandle, and update the example accordingly.
 
-Add the "#phy-cells" property (const 0) and forbid it for the other
-system controller variants. Add it to the example.
-
-The HDMI TX PHY registers differ between SoC families, so the driver
-needs to know which family it is running on. Add SoC-specific
-compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
-amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+The property is optional so that existing DT, which do not describe
+the PHY, keep validating; the driver falls back to creating the PHY
+itself in that case.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-index 285edac4c082..f277e22a98ff 100644
---- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-+++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-@@ -14,6 +14,9 @@ properties:
-     items:
-       - enum:
-           - amlogic,meson-hhi-sysctrl
-+          - amlogic,meson-g12a-hhi-sysctrl
-+          - amlogic,meson-gxl-hhi-sysctrl
-+          - amlogic,meson-gxbb-hhi-sysctrl
-           - amlogic,meson-gx-hhi-sysctrl
-           - amlogic,meson-gx-ao-sysctrl
-           - amlogic,meson-axg-hhi-sysctrl
-@@ -36,6 +39,12 @@ properties:
-   phy:
-     type: object
+diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+index 416fe263ac92..7ece4ea262bd 100644
+--- a/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
++++ b/Documentation/devicetree/bindings/display/amlogic,meson-dw-hdmi.yaml
+@@ -108,6 +108,9 @@ properties:
  
-+  "#phy-cells":
-+    const: 0
-+    description:
-+      Present on SoCs where the HDMI TX PHY is controlled through the
-+      HHI registers. The system controller acts as the PHY provider.
+   sound-name-prefix: true
+ 
++  phys:
++    maxItems: 1
 +
- allOf:
-   - if:
-       properties:
-@@ -50,12 +59,16 @@ allOf:
- 
-         pinctrl: false
-         phy: false
-+        "#phy-cells": false
- 
-   - if:
-       properties:
-         compatible:
-           contains:
-             enum:
-+              - amlogic,meson-g12a-hhi-sysctrl
-+              - amlogic,meson-gxl-hhi-sysctrl
-+              - amlogic,meson-gxbb-hhi-sysctrl
-               - amlogic,meson-gx-hhi-sysctrl
-               - amlogic,meson-axg-hhi-sysctrl
-     then:
-@@ -80,12 +93,14 @@ allOf:
- 
-         power-controller: false
-         phy: false
-+        "#phy-cells": false
- 
-   - if:
-       properties:
-         compatible:
-           contains:
-             enum:
-+              - amlogic,meson-g12a-hhi-sysctrl
-               - amlogic,meson-gx-hhi-sysctrl
-     then:
-       properties:
-@@ -104,6 +119,7 @@ allOf:
-           oneOf:
-             - $ref: /schemas/phy/amlogic,g12a-mipi-dphy-analog.yaml
-             - $ref: /schemas/phy/amlogic,meson-axg-mipi-pcie-analog.yaml
-+        "#phy-cells": false
- 
  required:
    - compatible
-@@ -124,6 +140,7 @@ examples:
-         sysctrl: system-controller@0 {
-             compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
-             reg = <0 0x400>;
-+            #phy-cells = <0>;
+   - reg
+@@ -136,6 +139,7 @@ examples:
+         power-domains = <&pd_vpu>;
+         #address-cells = <1>;
+         #size-cells = <0>;
++        phys = <&hdmi_tx_phy>;
  
-             clock-controller {
-                 compatible = "amlogic,gxbb-clkc";
+         /* VPU VENC Input */
+         hdmi_tx_venc_port: port@0 {
 
 -- 
 2.56.1
