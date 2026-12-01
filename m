@@ -2,69 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF1D606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B79606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=edBmxYmb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyAcNghZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iIbz8TGj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2tk3GSF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=W952jAAA1mdGisEsKZUvmXPagDHxDZZoXIheGoBiamw=; b=edBmxYmb1RLx0I
-	DiRHA9qfkKrvCDBO5VJwDL0FXxpOKJ96MfhGD93s3TrF/pj8c9FaC0vVaSTZC2HLMjOcBcJ4Etmz2
-	sSTrf29wWQI1WIXE6fC+ghME+tpQJyYVQQXBycHMJxmC+HHt7qStrzTudGSauGB3ROBdP/6sCjptr
-	wGirlBSV5wXljYk+YarhonjpHc10NB67ucb4J+9RQLCq2tPDF8saCrFna4saVapvpB+Y398ZgFgnW
-	d4yQzQQPaIDxtngvq6OXmzoQ9I1I6SCj4vRNUGGJJrTTQfo7hs96Bnq8PTSkAUBDngsO6g0wuiSjW
-	woUOthG1vNWhHyQ9KcQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:Cc:To:From:Subject:
+	References:In-Reply-To:Message-Id:MIME-Version:Content-Type:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=fe/PCCGRv1HmD0PFjrAZXTDg3TWdqAD3CqFVeF3gD9w=; b=iIbz8TGjg3jx8Shmg1eEhwTbvv
+	Or5lZUq5XNrU46EsHgReSoBKJt2wu2aSTjUgqaAEqpXO8A0XgcCXwbjp3OccYUBCWtVg08VUPha1t
+	cPfF2IwmRiBvGaWdHcnkbtbijCEJ90C5poQkyVRt5jz/ZjuDdDl/oTTrcR1HLNvVSLHRhkP7G7Xxi
+	eH6WcgoOEhysyWo7x1Ub8jt7EN1WI3Cv5uuKXZo9NWEPq3EAd4gsvtgR9B+o3FaOVI5nlIo0Joqk7
+	zgxj+WyrFa4u3F0rV5R8UttWYeGKDyDTranJVrO4hLbl0MyPBm7oL4YHSDUQg+waZUka/KEI8PJyE
+	5uqmqNoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFyX-00000006fye-1OWE;
-	Tue, 01 Dec 2026 05:00:21 +0000
+	id 1xYG6E-00000006gJJ-0ODl;
+	Tue, 01 Dec 2026 05:08:18 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFyU-00000006fyR-0KQl
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 05:00:20 +0000
+	id 1xYG6C-00000006gJ9-27dA;
+	Tue, 01 Dec 2026 05:08:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 241C860D83;
-	Tue,  1 Dec 2026 05:00:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECAFB1F000C1;
-	Tue,  1 Dec 2026 05:00:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8B931613FD;
+	Tue,  1 Dec 2026 05:08:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7B41F000C1;
+	Tue,  1 Dec 2026 05:08:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796101216;
-	bh=W952jAAA1mdGisEsKZUvmXPagDHxDZZoXIheGoBiamw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FyAcNghZugYjwLtqZTkB/9mGVN8qgn4J7HOzlPRtIT9qJpLNyBDrrofoPrIyDIg5H
-	 ybJYr3URUw66Tq7wB9UG53uLTNkpmg9rfYQiUxCzyUtFxvspCMbqR8fhlAMlp23MRI
-	 PtATsnb9HGYByoBciKVyPynF86n2iEe5UbRu5kIBQjj4pGKgbhNiKSEczAFZQFSRm0
-	 0KtT2gYBaRAQWxGD7RDpZHmrdz58Z4GaXo7b1XM6m0Bt27dSPjhAUDWTO8q8JUP9Tu
-	 51aLRe5ZV4YUt2jRaAjknvrHXkV3YslvWo/BQuzenLxKKyYp2uPyPOKmF3Z/EGMn/J
-	 X6W6hmMXTcziA==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-References: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
-Subject: Re: [PATCH v2] pinctrl: samsung: keep bus clock enabled
-Message-Id: <179610121199.59657.2239886737034593176.b4-ty@b4>
-Date: Tue, 01 Dec 2026 06:00:11 +0100
+	s=k20260515; t=1796101695;
+	bh=fe/PCCGRv1HmD0PFjrAZXTDg3TWdqAD3CqFVeF3gD9w=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=h2tk3GSFmPBwe31po8j5FqLVG9u8jb+UGJG9eHlS77BmR0iW2IIs3rg35WJLIn8Nl
+	 ROTH7I48kKsHlMYY6iCtYyQmm9hdmFjniLf02Gj0M86QTITCB22GE5zZCLpQbi3BTw
+	 3Ic2PUBNXcDoSb+RsG9a8vSket8XIlv0r6EUg5gpkgukEBtKrh9JNMvzJ5/hZ3wbNt
+	 wHA1bu3J8XpMDm7x5r9jyBCli+9HkA9dwnP+HEvizkhDcUET1IpQZyFBumspu2dNku
+	 XU9O7X9FiBVJR7NRCnhdgA8bvo3h+dG2JTwJht31/8eK1afKGMV7cyEN6taG68ODcz
+	 kD6RTOPGx9RZw==
+Content-Type: multipart/mixed; boundary="===============6543000562624551542=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev
+Message-Id: <df58688b80602d9a0bec24b41712d781c3673607217bb750fe9f13adbc94f756@mail.kernel.org>
+In-Reply-To: <20261201042201.3199928-11-song@kernel.org>
+References: <20261201042201.3199928-11-song@kernel.org>
+Subject: Re: [PATCH v3 10/22] powerpc, csky, mips, sh: Mark the accessors behind current notrace
+From: bot+bpf-ci@kernel.org
+To: song@kernel.org,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,live-patching@vger.kernel.org,linux-arch@vger.kernel.org,linux-arm-kernel@lists.infradead.org,linuxppc-dev@lists.ozlabs.org,linux-riscv@lists.infradead.org,bpf@vger.kernel.org
+Cc: rostedt@goodmis.org,mhiramat@kernel.org,mark.rutland@arm.com,peterz@infradead.org,tglx@kernel.org,frederic@kernel.org,paulmck@kernel.org,catalin.marinas@arm.com,will@kernel.org,maddy@linux.ibm.com,mpe@ellerman.id.au,npiggin@gmail.com,chleroy@kernel.org,pjw@kernel.org,palmer@dabbelt.com,aou@eecs.berkeley.edu,alex@ghiti.fr,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,ojeda@kernel.org,kernel-team@meta.com,song@kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Tue,  1 Dec 2026 05:08:11 +0000 (UTC)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,25 +64,96 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--===============6543000562624551542==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-On Mon, 30 Nov 2026 16:31:31 +0000, André Draszik wrote:
-> pinctrl: samsung: keep bus clock enabled
+> powerpc, csky, mips, sh: Mark the accessors behind current notrace
 
-Applied, thanks!
+TL;DR: Microblaze's current_thread_info() is not marked notrace; once inline
+stops implying notrace, ftrace may possibly recurse without bound before the
+recursion bit is set. Should it get the same annotation?
 
-[1/1] pinctrl: samsung: keep bus clock enabled
-      https://git.kernel.org/pinctrl/samsung/c/d795f062a8d693600b8bda45ad820ac39ef2b9e9
+> diff --git a/arch/csky/include/asm/thread_info.h b/arch/csky/include/asm/thread_info.h
+> --- a/arch/csky/include/asm/thread_info.h
+> +++ b/arch/csky/include/asm/thread_info.h
+> @@ -42,7 +42,7 @@ struct thread_info {
+>  #define thread_saved_lr(tsk) \
+>  	((unsigned long)(((struct switch_stack *)(tsk->thread.sp))->r15))
+>  
+> -static inline struct thread_info *current_thread_info(void)
+> +static inline notrace struct thread_info *current_thread_info(void)
+>  {
+>  	unsigned long sp;
+>  
 
-Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+[ ... ]
 
+Microblaze also selects HAVE_FUNCTION_TRACER and does not select
+THREAD_INFO_IN_TASK, and its current_thread_info() is still a plain inline:
+
+arch/microblaze/include/asm/thread_info.h:
+    static inline struct thread_info *current_thread_info(void)
+    {
+        register unsigned long sp asm("r1");
+
+        return (struct thread_info *)(sp & ~(THREAD_SIZE-1));
+    }
+
+On microblaze, current is the r31 register variable, so this helper is not
+behind current.  It is behind preempt_count() though, because microblaze
+uses the generic include/asm-generic/preempt.h:
+
+    static __always_inline int preempt_count(void)
+    {
+        return READ_ONCE(current_thread_info()->preempt_count);
+    }
+
+The recursion protection reaches it before the recursion bit is set:
+
+function_trace_call()
+  ftrace_test_recursion_trylock()
+    trace_test_and_set_recursion()
+      trace_get_context_bit()
+        interrupt_context_level()
+          preempt_count()
+            current_thread_info()
+
+preempt_disable_notrace() at the end of trace_test_and_set_recursion() also
+reaches it through preempt_count_ptr().
+
+Right now the helper is still notrace because inline implies notrace.  Once
+a833438864c3 ("compiler_types: Move notrace from inline to __always_inline")
+removes that, can an out-of-line copy of microblaze's current_thread_info()
+get an mcount call, so that tracing it re-enters the callback before the
+recursion bit is set and recurses without bound?
+
+This is the same condition the patch handles on csky, mips and sh, where
+current_thread_info() is behind both current and the generic
+preempt_count().  The arm64 patch 4a65f9d5e118 says the generic preempt count
+helpers are __always_inline, but they depend on the arch's
+current_thread_info().
+
+No commit in this series touches arch/microblaze.  m68k, nios2 and arc keep
+a plain inline current_thread_info() but do not select HAVE_FUNCTION_TRACER.
+
+Should arch/microblaze/include/asm/thread_info.h get the same notrace
+annotation, here or in the preempt count patch?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46577721107
+--===============6543000562624551542==--
 
