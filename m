@@ -2,83 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C07606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A09606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AfKGFOHB;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=mAHmM+Ch
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z28jpgkO;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=f+4JCeBZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=YL3JuPRtXUJ4oRpjX7K3CnFu3PGNpKjXCQgUOWO1Btk=; b=AfKGFOHBQJP6fSaBoUlEMOy73B
-	NvPNfQHI2xmR1jtByVCdRVh/yseaacM9dLY3J6caBMArwdF0vHhpzzf6PJ7eJNUiM93gXDc3fq2AJ
-	oYMB4XWchQHjSFcusRIi2EoJtzOsCzypalGQ6JofDG2ZYKQW+zu6+1YXL768KmOH+/fubo2zbVjNT
-	moJqcfTP9EBehj21JhYjc7qUcZ2FUYO7cPH3grMe7kMFAnpC8nAOA5V+vId9ERttwbArIDj73nSLF
-	iHpls5rwBX8xcDbqv8h0Rhs/lgVNOFgTH3zM8Un53rg0dBPiDYT2reLhiB4uWkiAa8BK7J4TvMRnz
-	FtZrurGg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=CncEZOMd1IS9Joyp3jDRwuhZgX6LS5z4iP2Uy40AwcA=; b=z28jpgkOpMwrXP
+	ZE5ll9BodFDfv8xegzVLVPpEYlNQgvtvSyJ4M39taJeE4XWV/ph884oLyikNc7izcfgQYDv7T3hbU
+	+ayw892BqNxU0B6gFbKrNciVPwfwE7OgqKagKxZ2sMMqggDYmnh0FP72bVGf+C3EaZ8PJ+Joo8Qi6
+	DKK9vr39ZmjHI3RDMJAiY7z2xpCWOd/SlmQ9nI0tJmuESKqfXFIYkSNqe0Nc+5BJVuh+SASdq9Qh2
+	Gdtqc5b5x9yayiHYKqWWn5aL4buevToTMKwdqy23MIpC1HE6FLo+EB0d74sWNbD4Hj511gHEzSH+c
+	Nx2QIY+StPDgLuwdEZdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLzP-00000007Z0n-3NFf;
-	Tue, 01 Dec 2026 11:25:39 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xYM05-00000007ZIZ-2gxp;
+	Tue, 01 Dec 2026 11:26:21 +0000
+Received: from mail-m81145.netease.com ([47.88.81.145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLzL-00000007YxS-3rO6;
-	Tue, 01 Dec 2026 11:25:37 +0000
-X-UUID: e8ae179ced7911f1a170bf5142e12a73-20261201
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=YL3JuPRtXUJ4oRpjX7K3CnFu3PGNpKjXCQgUOWO1Btk=;
-	b=mAHmM+ChrqiZQFYyu4iUAAAuMfZ9R4rpQm4sbAci7O7qonIIgqDA+9ps628OzR4t7XfXj0pTkgdT6wAwsavKzQ/tIuCGVIsOlSUMdlJZl/J63BRzX0dSlCmD8kdc7UzQseRLTEHSeXGh4Ln8qZyt2vrI0UhVEdY0qmw4BSqXSL0=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:2d67e520-fffb-4f40-9903-55027b9e55e8,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:b0318ac,CLOUDID:7d730967-4b51-4c95-bb1b-80ac6aad9c96,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e8ae179ced7911f1a170bf5142e12a73-20261201
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
-	(envelope-from <jason-jh.lin@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1777947272; Tue, 01 Dec 2026 04:25:27 -0700
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 19:25:24 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 19:25:24 +0800
-From: Jason-JH Lin <jason-jh.lin@mediatek.com>
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Matthias Brugger
-	<matthias.bgg@gmail.com>
-CC: Jassi Brar <jassisinghbrar@gmail.com>, Jason-JH Lin
-	<jason-jh.lin@mediatek.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao
- Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Fei
- Shao <fshao@chromium.org>, Chen-yu Tsai <wenst@chromium.org>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <stable@vger.kernel.org>
-Subject: [PATCH 1/1] soc: mediatek: mtk-cmdq: Fold the PA low half in write_pa helpers
-Date: Tue, 1 Dec 2026 19:23:23 +0800
-Message-ID: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	id 1xYM00-00000007ZEg-03yl;
+	Tue, 01 Dec 2026 11:26:19 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56ad7847d;
+	Tue, 1 Dec 2026 19:26:10 +0800 (GMT+08:00)
+Message-ID: <829289b6-a94d-43f5-85df-565f36a61166@rock-chips.com>
+Date: Tue, 1 Dec 2026 19:25:54 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND 1/2] drm/rockchip: vop2: Reject double clocked
+ modes on RK3588
+To: aiyengar1990@gmail.com
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Dmitry Baryshkov <lumag@kernel.org>,
+ Damon Ding <damon.ding@rock-chips.com>, dri-devel@lists.freedesktop.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+References: <20261201-rk3588-interlace-v1-0-53b9a9153499@gmail.com>
+ <20261201-rk3588-interlace-v1-1-53b9a9153499@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261201-rk3588-interlace-v1-1-53b9a9153499@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2315ae64003a7kunma65f3cbe14fd746
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSR4fVkhPQk8YQkkeGExNTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=f+4JCeBZX+troVS93lsXYQqv+rXAFYXMA4nFkcaDQctd/Hapt0edVjNywsIS6kEEpxjtCPB5JIatfoABjU5kHLA75Fyy2tBqCVzsFRmodBW6aw/V8efhSjzxHLBTO+mQu/Hj6uZ7IIdxtd91apNE38ewyjEFT8A8rOkXAAnXWNs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=CncEZOMd1IS9Joyp3jDRwuhZgX6LS5z4iP2Uy40AwcA=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_032536_040863_A55AF8F1 
-X-CRM114-Status: GOOD (  11.16  )
+X-CRM114-CacheID: sfid-20261201_032617_083994_96B8D99D 
+X-CRM114-Status: GOOD (  13.83  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,69 +84,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jason-jh Lin <jason-jh.lin@mediatek.com>
+On 12/1/2026 6:25 PM, Arun Iyengar via B4 Relay wrote:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+> 
+> Pixel repeated modes (DRM_MODE_FLAG_DBLCLK, e.g. 720(1440)x480i) need
+> each pixel sent twice. RK3588 cannot do that: DSP_CTRL.CORE_DCLK_DIV is
+> reserved, dclk_core already runs at dclk/4 and the HDMI QP TX has no
+> pixel repetition. The doubled dclk then sends a timing that does not
+> match the VIC. Reject such modes on RK3588.
 
-cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() build the WRITE_S
-target address as SPR << 16 | (arg & ~BIT(1)), but only load the SPR
-with CMDQ_ADDR_HIGH(pa_base) and pass only the register offset as the
-WRITE_S argument. When pa_base is not 64K aligned, its low 16 bits are
-lost and the write lands at (pa_base & ~0xffff) + offset, while the
-packet still runs to EOC without error.
+How did you confirm this? This is completely wrong.
 
-Fold pa_base + offset into both halves, so the SPR gets
-CMDQ_ADDR_HIGH(pa_base + offset) and the WRITE_S argument gets
-CMDQ_ADDR_LOW(pa_base + offset).
 
-Fixes: 40dc5bbad63b ("soc: mediatek: mtk-cmdq: Extend cmdq_pkt_write API for SoCs without subsys ID")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
----
- drivers/soc/mediatek/mtk-cmdq-helper.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> 
+> Fixes: 5a028e8f062f ("drm/rockchip: vop2: Add support for rk3588")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> index 76d151b8bc52..1458d8ae79d6 100644
+> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> @@ -1581,6 +1581,11 @@ static enum drm_mode_status vop2_crtc_mode_valid(struct drm_crtc *crtc,
+>  	if (mode->hdisplay > vp->data->max_output.width)
+>  		return MODE_BAD_HVALUE;
+>  
+> +	/* RK3588 cannot repeat pixels: no CORE_DCLK_DIV, dclk_core at dclk/4 */
+> +	if (mode->flags & DRM_MODE_FLAG_DBLCLK &&
+> +	    vp->vop2->version == VOP_VERSION_RK3588)
+> +		return MODE_H_ILLEGAL;
+> +
+>  	return MODE_OK;
+>  }
+>  
+> 
 
-diff --git a/drivers/soc/mediatek/mtk-cmdq-helper.c b/drivers/soc/mediatek/mtk-cmdq-helper.c
-index fb82f2a85a21..99d5750b6dc4 100644
---- a/drivers/soc/mediatek/mtk-cmdq-helper.c
-+++ b/drivers/soc/mediatek/mtk-cmdq-helper.c
-@@ -247,11 +247,12 @@ int cmdq_pkt_write_pa(struct cmdq_pkt *pkt, u8 subsys /*unused*/, u32 pa_base,
- {
- 	int err;
- 
--	err = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base));
-+	err = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base + offset));
- 	if (err < 0)
- 		return err;
- 
--	return cmdq_pkt_write_s_value(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_LOW(offset), value);
-+	return cmdq_pkt_write_s_value(pkt, CMDQ_THR_SPR_IDX0,
-+				      CMDQ_ADDR_LOW(pa_base + offset), value);
- }
- EXPORT_SYMBOL(cmdq_pkt_write_pa);
- 
-@@ -284,12 +285,12 @@ int cmdq_pkt_write_mask_pa(struct cmdq_pkt *pkt, u8 subsys /*unused*/, u32 pa_ba
- {
- 	int err;
- 
--	err = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base));
-+	err = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base + offset));
- 	if (err < 0)
- 		return err;
- 
- 	return cmdq_pkt_write_s_mask_value(pkt, CMDQ_THR_SPR_IDX0,
--					   CMDQ_ADDR_LOW(offset), value, mask);
-+					   CMDQ_ADDR_LOW(pa_base + offset), value, mask);
- }
- EXPORT_SYMBOL(cmdq_pkt_write_mask_pa);
- 
 -- 
-2.43.0
+Best, 
+Chaoyi
 
 
