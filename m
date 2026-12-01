@@ -2,70 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5E3606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D4E606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 05:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kgx+eMza;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JV424t96
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rMmS/cLV;
+	dkim=pass (2048-bit key, unprotected) header.d=mail.toshiba header.i=nobuhiro.iwamatsu.x90@mail.toshiba header.a=rsa-sha256 header.s=key2.smx header.b=xcqF0f/7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:Subject:Cc:
+	To:From:Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DtQ9frrCLWAGPrCQ5FEhKWs2XsvCcKqxPHD03KPnQ/0=; b=kgx+eMzaox2RDls1VA8I+LewAt
-	nR2ksvXhb9o8zmAdeYEnZqk+/N6LPOXK+vxLdSH0xScWcVmRJ4IWKPCcvvRASuQ4SIlnUsq16aSEm
-	2ajtrBwbtt49YF/z4TAMQYoZ/KouM7HqVXtTMo2y02/Mlf9BFZ38TCrDl1Pbx3D8CwttVdWvgG92L
-	xOL7RkfjhBd/zSJbYxGZk7/+8/7kP8mtWpwdK6L1+uP+n2y6/mJvTZikE0t0WfTRGSbyJK6612c/w
-	sn6ybCfY2CASu3Z/+50hxghmuThiZnJG9otIVhFSU/VTSKs5pn0S888ruKbhqT9S3OTEvXXO4cmno
-	Yd5NXoUg==;
+	bh=EAoEsztsg8fJi9qHua9DH8cSzZYLBtVHW8U2VXyyh+w=; b=rMmS/cLVB05/hh+iX+5dDPZXsO
+	dqWrYXfg3NDFPse3WKcYjZ/FABCUWOc8bJnqk3JUbi4LWiZK5XrbnMZwBmRkvvSq5SOV/XTSSfKPF
+	teIAXe9VvaMDK0SUXXBTBsGfnMuLkQTo0/aVVvE98KHLWaqFpYkgFRzWXGsqgQwvi0AEOy1bjsECt
+	kjThC96aoecx9zpEuRMsZXg01JV3nQOfhJUd3Sg2ZzYk3Ac4erbbyvySP/Ztmx2gvCkd+UBYitj9g
+	WotgGGhjLFOBbqal9OienWvcXAID1VuXJhMfpIwR0knLs1hgiDg2ZfvIPmMSlXIcLuLfqkTo13Hk+
+	OS6t4I7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYGGS-00000006htp-1cI0;
-	Tue, 01 Dec 2026 05:18:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYGHE-00000006i1B-2av1;
+	Tue, 01 Dec 2026 05:19:40 +0000
+Received: from mo-csw1802.securemx.jp ([210.130.202.152] helo=mo-csw.securemx.jp)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYGGR-00000006htY-2thn
+	id 1xYGHA-00000006i0N-43H5
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 05:18:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 252D541746;
-	Tue,  1 Dec 2026 05:18:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F211F00893;
-	Tue,  1 Dec 2026 05:18:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796102331;
-	bh=DtQ9frrCLWAGPrCQ5FEhKWs2XsvCcKqxPHD03KPnQ/0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JV424t96XHB1N6cpxi8hq1XUjOhQsSdsjlTFhQMwwlwdd91EGZFV2WWn3Gr3qyYs8
-	 YCbkFrdHL8tRCsAObQpw/hniVAkNoAAKu92IAnU1wIr1psN94FfitC99jBomsf+xVi
-	 +owm6xhwLipWmAq+OtCmkEXu8vbZgW5OmhRv4o9+7slqefQihzVpwX2woDK8mdzJY+
-	 vGqbb+aRyz0H1HxxRzRpxotvPuyI+80njudwX3e4HrLzQG2N36ebSOqZVAjfn4CPLV
-	 x5e01JSwHXxNiLiOIyztR6tvlWBni7Fnxd2sqBBysv6xsVlpI1hQi7Gbr0Ap0kHZVX
-	 +LDCNhe17UU0w==
-Date: Tue, 1 Dec 2026 06:18:47 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Junhui Liu <junhui.liu@pigmoral.tech>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Pablo Mazzini <pmazzini@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
-	Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>, 
-	Lukas Schmid <lukas.schmid@netcube.li>, Cristian Filipescu <filipescu.cristian@gmail.com>, 
-	Norman Herms <dockseed@proton.me>
-Subject: Re: [PATCH v6 1/5] dt-bindings: arm: sunxi: document Radxa Cubie
- A7A, A7S and A7Z
-Message-ID: <20261201-primitive-augmented-oryx-10b18c@quoll>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
- <20261126-a733-cubie-a7s-dt-v6-1@gmail.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-1@gmail.com>
+	Tue, 01 Dec 2026 05:19:39 +0000
+DKIM-Signature: v=1;a=rsa-sha256;c=relaxed/simple;d=mail.toshiba;h=From:To:Cc:
+	Subject:Date:Message-Id;i=nobuhiro.iwamatsu.x90@mail.toshiba;s=key2.smx;t=
+	1796102364;x=1797311964;bh=o5frGZ9vaT8C5duzd3ZUuNVmJ5OKLUANMU6+urZQWD4=;b=xcq
+	F0f/7p3WPgFbVtBk9cPmoVY/uTZanS8/yLXX0+tUx+KWtAdxEhirkl0UJn527uyTu+OPHAZDbcc4y
+	VxJ23mojYos2wzaZ9P4N6e6PMXAerFpzarUlgc8lFjA9LvrSSLU4ktT5oxbdWzGJiv+EBFb88py7V
+	aYtvyZquOh9gZ8JnCDdgClIkzl/Yi13ozxMWx5lXhhGpMzmyxmXfapZBkjNnwQ6eb7yO6tffegAqv
+	SkgvvRVOBKPITVC7XTn45yzJtpUNVODdh+st6c6TqyoCSthj6U8iPRU7qUsapQGF09fopeGRXzb1/
+	HK8/vs72zVUyKHLc79KuiFB8p7YLE4w==;
+Received: by mo-csw.securemx.jp (mx-mo-csw1802) id 6B15JOPU3513146; Tue, 1 Dec 2026 14:19:24 +0900
+X-Iguazu-Qid: 2yAb6Z6JvyPrOFyqIC
+X-Iguazu-QSIG: v=2; s=1; t=1796102364; q=2yAb6Z6JvyPrOFyqIC; m=ACqs8XUi4eQB022DL1QKFSIfg8tLyLIjK/zTMYip7TI=
+Received: from imx12-a.toshiba.co.jp (unknown [38.106.60.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	 id 4jdq234sMLz1xnh; Tue,  1 Dec 2026 14:19:23 +0900 (JST)
+From: Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>
+To: soc@kernel.org
+Cc: yuji.ishikawa.x51@mail.toshiba, linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] Visconti5 SoC Changes for v7.5
+Date: Tue,  1 Dec 2026 14:19:16 +0900
+X-TSB-HOP2: ON
+Message-Id: <1796102356-17768-1-git-send-email-nobuhiro.iwamatsu.x90@mail.toshiba>
+X-Mailer: git-send-email 2.7.4
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_211937_755134_A6252962 
+X-CRM114-Status: UNSURE (   5.77  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,63 +68,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Thu, Nov 26, 2026 at 03:35:33PM -0500, Enzo Adriano wrote:
-> Document the Radxa Cubie A7A, A7S and A7Z with their Allwinner A733
-> SoC compatible. The initial device trees for all three boards are
-> ready to use these entries. Radxa's Linux 5.15 A7A DTS already uses
-> the same compatible pair.
-> 
-> Link: https://github.com/radxa/allwinner-device/blob/6d911d1582dcccdb5a4c38be8d3c1ee851019795/configs/cubie_a7a/linux-5.15/board.dts#L5-L9
-> Link: https://lore.kernel.org/r/20261111134919.90264-2-vinicius.eduardo.pedrosa@gmail.com
-> Co-developed-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
-> ---
-> Changes since v5:
-> - Fold in the A7Z compatible from Vinicius's binding patch.
-> - Drop Alexander's Reviewed-by, which covered the A7S entry alone.
->   Krzysztof acked the A7S and A7Z entries separately. Leave the Acked-by
->   off the combined patch since it also includes the A7A entry.
-> 
->  Documentation/devicetree/bindings/arm/sunxi.yaml | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> index 7da84e2de748..7a7f96f21f57 100644
-> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> @@ -857,6 +857,21 @@ properties:
->            - const: radxa,cubie-a5e
->            - const: allwinner,sun55i-a527
->  
-> +      - description: Radxa Cubie A7A
-> +        items:
-> +          - const: radxa,cubie-a7a
-> +          - const: allwinner,sun60i-a733
-> +
-> +      - description: Radxa Cubie A7S
-> +        items:
-> +          - const: radxa,cubie-a7s
-> +          - const: allwinner,sun60i-a733
-> +
-> +      - description: Radxa Cubie A7Z
-> +        items:
-> +          - const: radxa,cubie-a7z
-> +          - const: allwinner,sun60i-a733
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-So when patch is combined into one you can spot the redundancy. This
-should be just one list (items) with enum, because you have same
-fallback.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Best regards,
-Krzysztof
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/iwamatsu/linux-visconti.git tags/visconti-soc-7.5
+
+for you to fetch changes up to e48f3be8dfd425fa431439758bc32b5145e2d9db:
+
+  MAINTAINERS: Change ARM Visconti5 architecture maintenance status to Orphan (2026-12-01 13:59:38 +0900)
+
+----------------------------------------------------------------
+Visconti SoC Changes for v7.5
+
+- Change ARM Visconti5 architecture maintenance status to Orphan
+
+----------------------------------------------------------------
+Nobuhiro Iwamatsu (1):
+      MAINTAINERS: Change ARM Visconti5 architecture maintenance status to Orphan
+
+ MAINTAINERS | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 
