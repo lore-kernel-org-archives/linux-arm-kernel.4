@@ -2,66 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E054606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 14:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FAB6606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 14:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DikhJUeI;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=aiXaryYX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VMcGy92W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+1UmoS2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; b=DikhJUeI2MtMlc
-	aXclXwvaMf1T9rhzWfmPENSVjPB/dC6ECRO8McNV96Ni0L8OLG4nD+SgtyVwYcIwEurfg9iu96pE0
-	uyCeemOF3gbb/7qE2xzmEg3MMiuQrduak/mTOdNQQ78D69mwrslgS/5Z59Q5QUe4h9zyYlvM91dfI
-	aogBmckHWt7t2+ZltOoAi1pB2QWafkIQ10JycsZWM7jdtHeDWq3hZDdVA1xB7H2L8Lm9EZy1yld1W
-	iFQjutYUgdr8gbWl+hWOX3Uur3wuA81EWtLsgEZ6FHmOX99PMlHu+UuWau6SYVJSSQynRAy9LF8+Q
-	AT8ImptdrhoCIUaInHNQ==;
+	List-Owner; bh=ZBBKUTu1C3iJG2nOLPJRkabS5u7Ug8wM/FnmbD2eFS4=; b=VMcGy92Wo3Vn9f
+	FMhE7VzkpGMdLM/N+4tRHmpePNwpcCYxB3zW01YBiNojrefifMDhPnOfyuTbd+vsZTiIA/R3lGXM/
+	STmcM05/uuPwjWe1VZ7rctjg3wOz0zWIecn21uMIBiqKFUgms1dvCTFM1WuIIXZfWt6WdWSiErkHj
+	2tHZsjkjpADJPMtzIc6+xle3xdBQRn2PvlHzo85YLLCqxVHknNsjZpZyweOnyhBNXWQk6WxMlLS05
+	KseSuAXe0xXC7bcMD5IweuuDRtxRbRIoPNtu06ROkEhjMx7HOqMOhz5BoGUEHYlrY8lvzw7KpduHG
+	GGZUnuEwWOcWLXymzjHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOk6-00000008NZS-0El4;
-	Tue, 01 Dec 2026 14:22:02 +0000
-Received: from sender6-pp-f112.zoho.com ([165.173.180.112])
+	id 1xYOou-00000008Nxs-3KmJ;
+	Tue, 01 Dec 2026 14:27:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOk3-00000008NYV-3s7G;
-	Tue, 01 Dec 2026 14:22:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1796134906; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=eULF8TfWCcwAAY00EZwyhDZnUOqb33kUpbZH9iiseylJb7KuXzF/SXwf9c7pblyW+AhEuAkmc8GX4MDVn3/XC2KXGMGYNG/r2wvORbJWoeIOAoT8lXlDa1twFl9fjua0UWGMMLVK/vkm9yjnlWhUEAz4l1gJT7PIoWbEw70vk5U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796134906; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; 
-	b=hTwznx5jrmmk31xlegS0JISX8sjVBMtibjfPzInu3spGB8Wl0NGOubkFPgirtNKVC1cKO/enVtBOYIidNwqFF51bnNlvWcvLadxFNI5q3er13+tR6rRjvuR1Q2hjHpAn1ZAlW8a5fGDCm48G9fCoiGnT2zjnVwVal6Rs9mFuP6I=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
-	dmarc=pass header.from=<michael.riesch@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=aiXaryYXedDgwexJneUayA/EqjVFdFgpMw3UR8vNtxJNONJSwTY+h8ogz2ew///FUXkguMlIYNtm1XurZDX2YmyyPIP2pbZ0ejmOlKUSMO8ih5T9YkMCobvXJC9Vr6HEcIH4Sajad/FPesKiTwynRhDvaQqBoDeH+tE4Z4RHEGk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=fJ6jGHftAgA9xNmRAzy5I3UZR4C4uNKwuDyMU2Mmld8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796134903460646.647221506776;
-	Tue, 1 Dec 2026 06:21:43 -0800 (PST)
-Message-ID: <11bf1e03-1856-4fd6-8378-4423d2ad4337@collabora.com>
-Date: Tue, 1 Dec 2026 15:21:39 +0100
+	id 1xYOot-00000008Nxf-17DY
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 14:26:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 393C6611F2;
+	Tue,  1 Dec 2026 14:26:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DCAC1F00924;
+	Tue,  1 Dec 2026 14:26:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135217;
+	bh=ZBBKUTu1C3iJG2nOLPJRkabS5u7Ug8wM/FnmbD2eFS4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=U+1UmoS26xdd7cfTJmrHV11rwN86uV3BTUeqBNsI6lxI3cX6VRLohmFLsgvQH9A4c
+	 EGvEG4SReF7K2oclVD/NG6JvVDBPKfO3btv6qkRxXJbIm5hIcho/rDr45m5+L+SKFw
+	 42wki1oyDVK/c+icOb/1zeJWiELZvifdw8ZhpCUlg+AfBfZJ3b3gqEafmYTchUXDk1
+	 f51SM2vvkSnbEpijWGpKriOy3092EVg4vFV1GdtOVGxgw2TQnX2+mfM/ZC/9BIb1fJ
+	 WkSpjmgWqVGfpUbVX2crDJNndGi9X3oYRFzWBwOBBkFdstb1VXvKjnOLhRl2+ihgte
+	 096do04HL4kZw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 656CE198003A;
+	Tue,  1 Dec 2026 09:26:55 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 09:26:55 -0500
+X-ME-Sender: <xms:LdkOa-_eUAG3m-39vNY-D5V9tR3HVX_EkMBwFqA1OI80B3Wj95tLaw>
+    <xme:LdkOa5h5nNma6NloPo3Eml6_w5NSWhuQYuhkBUrVfQ-gwH13m90RDjq1Ev5I9-zsB
+    7_Cjy8TsbGrPStkdCtw5oh82eHjD3MK-zF-0h3s2PgcI9PfCwqdWayc>
+X-ME-Proxy-Cause: dmFkZTE1+siiXAiGTwhD0s3st9CmZWEPEr0L+yaBEVUJrZZ+4s40viPbuU0c4pdaxtv73/
+    p0RbGDKqKnE+gmaLN58PwF5C3DTgpXKZXVoqnfad+rFNSriH7Ky9jmLXyVyfCeNC5x7p4H
+    UPv2+0wKrez/YgXHU6jJk3gNxQ/e57ijJfh69AwEXQsDG99CRp3eaOUWGOQPfuP7O0Nwr1
+    pi6CIJDGjDke1hNF6d/gm4Uc7t94G3wzk9kGLdSE4Z7GiGfKfGiodmhuyUgrBlGgkMB6wr
+    c1Yn6qFjbElajoaVDg/AkAtmvBv657DS2WP+CtqljI4zAQqpMMZu5gTohaIXNPSltslNY4
+    rEvDxCAPHeqd0W7YfM1hWcDpIYHp1Oh13Xs+kwT45mEIoeIuji9AUSkYY/7gb9fzxRq8FT
+    q8Liy8MlHYEeLj65cJLwPnKIOQAHwGy6evnvlubYgGvhOIV0dutaWLGj6Ex+om/L4h39Xd
+    vCtLPg/0+6+GTUkKO2nYVliXk6tRfrN7NJ+r+ohh61h84mqK9yT7FxCI5FujthKGkVYOBJ
+    cvEw3dZ92cIM3OZZvfa+yQRphG9bOiudpv4LRSWH1qKlkGGKRGoubeyh0J83rm+aJG9uVd
+    kfVYm7g/Ga02VST0ZSI219BibiEUr3nOPVIIY1mHQvLKUu+rvNjKS9Kk5KSg
+X-ME-Proxy: <xmx:L9kOa4k-w1O_4l0K_ldgmU_jsnlZPpBTaovKkfLg8g1_M5NktJL1Pg>
+    <xmx:L9kOax4W6tq5sGiBp8RHnEX-Os9a-QqNCcX12G1b9DUMwzqYXajr2w>
+    <xmx:L9kOa2i6DGEK5umjXe-rAinHKMIl5ZlMuW_J2Vdyl5jyN3wBUX3gww>
+    <xmx:L9kOa2HJLVimaFOkUdEdjHW00L-ezJAIz9gz9ft5GpgNs0y5B_JCiQ>
+    <xmx:L9kOa0SiZAW-Cefdwrzd-JS-hVkDvGZ2QB6kB9Ia0_l0hCad_NIFD97g>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 22B86F80096; Tue,  1 Dec 2026 09:26:53 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
-To: Pengpeng Hou <hppiscas@163.com>, vkoul@kernel.org
-Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
- linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261130131402.81012-1-hppiscas@163.com>
-Content-Language: en-US
-From: Michael Riesch <michael.riesch@collabora.com>
-In-Reply-To: <20261130131402.81012-1-hppiscas@163.com>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: ANiK-aqZcWyV
+Date: Tue, 01 Dec 2026 15:26:31 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Catalin Marinas" <catalin.marinas@arm.com>
+Cc: "Ard Biesheuvel" <ardb+git@google.com>,
+ linux-arm-kernel@lists.infradead.org, "Will Deacon" <will@kernel.org>,
+ llvm@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
+ "kernel test robot" <lkp@intel.com>
+Message-Id: <852b0c1d-957c-4b93-b9e2-d07959d34dd6@app.fastmail.com>
+In-Reply-To: <aw7WXAhAp7cbUTJu@arm.com>
+References: <20261130175121.1358891-2-ardb+git@google.com>
+ <aw7IrcvlNbqt9Lem@arm.com>
+ <7ef4ec68-6fee-477c-a270-a3a0eae7bf50@app.fastmail.com>
+ <638a6732-47e1-4efd-868d-53e13eaec4ec@app.fastmail.com>
+ <aw7WXAhAp7cbUTJu@arm.com>
+Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the linker
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_062200_022082_BE8C6E72 
-X-CRM114-Status: GOOD (  16.01  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,68 +100,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pengpeng,
 
-Thanks for your patch.
 
-On 11/30/26 14:14, Pengpeng Hou wrote:
-> phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
-> select REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
+On Tue, 1 Dec 2026, at 15:14, Catalin Marinas wrote:
+> On Tue, Dec 01, 2026 at 02:50:15PM +0100, Ard Biesheuvel wrote:
+>> On Tue, 1 Dec 2026, at 14:29, Ard Biesheuvel wrote:
+>> > On Tue, 1 Dec 2026, at 14:17, Catalin Marinas wrote:
+>> >> On Mon, Nov 30, 2026 at 06:51:22PM +0100, Ard Biesheuvel wrote:
+>> >>> This reverts commit dc0a08394804 ("arm64: Work around convergence
+>> >>> issue with LLD linker"), which is superseded by this change.
+>> >>> 
+>> >>> Reported-by: kernel test robot <lkp@intel.com>
+>> >>> Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
+>> >>
+>> >> Is this happening with your efi-zboot-elf branch only or mainline as
+>> >> well? If the latter, we'd need a Fixes tag and cc stable. I'm not sure
+>> >> what Arnd tested on.
+>> >>
+>> >> Your branch moves the INIT_IDMAP_DIR_SIZE and INIT_DIR_SIZE reservations
+>> >> inside the sections and they depend on _end. IIUC, they become part of
+>> >> the section size and moving '.' backwards is an error. I found another
+>> >> report on your branch, not sure it's related but it looks like it's
+>> >> caused by wrapped values:
+>> >>
+>> >> https://lore.kernel.org/all/20261120005637.8iy6yHZU-lkp@intel.com/
+>> >
+>> > That just happens to be the branch where it was found this time, but
+>> > it is not related to any of those changes.
+>> >
+>> > Arnd's testing should be entirely unrelated to any of this.
+>> 
+>> I double checked: the randconfig from the linked report fails in a
+>> similar way with v7.4-rc1 (but on a different symbol)
+>> 
+>> ld.lld-22: error: address (0xfffffff882fb4000) of section '.init.data' does not converge
+>> ld.lld-22: error: assignment to symbol __init_end does not converge
+>
+> Thanks for confirming. Happy to pick it up as a fix but do we need a cc
+> stable and Fixes? There's the early 0370b31e4845 ("arm64: Extend early
+> page table code to allow for larger kernels") which added this linker
+> script dependency on _end. I guess we could also add dc0a08394804
+> ("arm64: Work around convergence issue with LLD linker") as we are
+> practically reverting it (or just mention it in the commit log, as you
+> did).
+>
 
-Please add
-Cc: stable@vger.kernel.org
-here and make sure that you send the patch to the stable address :-)
+Maybe Fixes:dc0a08394804 so it gets taken back into v6.18, where it should
+apply unmodified? We can always backport it further if there is a need,
+but that seems unlikely to me.
 
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-
-Best regards,
-Michael
-
-> ---
-> AI assistance: gpt 5 (patch preparation and review).
-> 
->  drivers/phy/rockchip/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
-> index 39759bb..0b9be5a 100644
-> --- a/drivers/phy/rockchip/Kconfig
-> +++ b/drivers/phy/rockchip/Kconfig
-> @@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
->  	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
->  	select GENERIC_PHY
->  	select GENERIC_PHY_MIPI_DPHY
-> +	select REGMAP_MMIO
->  	help
->  	  Enable this to support the Rockchip MIPI DCPHY with
->  	  Samsung IP block.
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> 
-> 
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
 
