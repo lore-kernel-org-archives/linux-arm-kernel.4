@@ -2,85 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5423F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B48606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yDeZFyEd;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/k8BH3I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KwjYNq3O;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yyso/0rd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1PdM5SvsoA0R1C7WxmmJeY2guA3mXk2fN9R1nfp9HDg=; b=yDeZFyEdS6JnlI
-	3Dw6R/1qBGIznEvDe7CUSClyUEXsDmsbK8NV5jiDmKKPkdA1jO4VnIu5qsy33tDfshhP18K/45OQ2
-	2XSiWRVSBUex7HqOv9he3Wt3UnJvNBA+ER5nz4TMuaFJJ7qLOW7rs2xpxxvTP8c/wN2XxOtYWI/2H
-	i4XCFFJlhIPHX10Ri4itZyXxPpjVmxM+gNQi+A7GKJcSCJov8IpUQCNtBLYZEb3SEEM+Yi3L0rKzN
-	Fp+/NqKECy0jSPnKdfyGMshDUu37uA1D0bIgksv264VEoVgJLJwOn4Iz+O4Hpl1vrioMpGBK2vUnb
-	5gavQargZ7qwI8h0Em9Q==;
+	List-Owner; bh=ViN+9BdKAaTePfX33ImIT9iNy1zcNGVXTX4BeO+X0zA=; b=KwjYNq3OtD8ZE4
+	ipmF/ISN94YUz/8BbenTjvNoaVCujMmW8Q1GxQe9XqC3HwKV0wgZDfaqohHyGKJr31X5As7fWwwMY
+	Yb1hg+NJacqJKOVOwREYgeGv4ueS5eAI6VwPcx0eiAqncjfMMgY+lZDyp2AU/PDg2Ik8tZosA7Dg5
+	b5pMvBoJETvIDM1ZkUo3kWtErWlYE+sipyiWg9RAQ6h547wxJnPvf0fbaV7LfSCVLUdwh8c/LlVQF
+	Diqw6VZan3jDRQA+yKxku48wJjtJLgnPQ+rslbZekTPrRMmDgGO6+YqSWQwvAcGgUf9JQmTaGcd/2
+	BjBMg7L/Nc2jx0IXuo+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD5i-00000006GHb-0EkC;
-	Tue, 01 Dec 2026 01:55:34 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xYD5j-00000006GKR-1AHV;
+	Tue, 01 Dec 2026 01:55:35 +0000
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD3x-00000006E0Z-2SZy
+	id 1xYD46-00000006E5P-1tta
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 01:54:00 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so118107825e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:45 -0800 (PST)
+	Tue, 01 Dec 2026 01:54:05 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso104720645e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796090024; x=1796694824; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796090032; x=1796694832; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1PdM5SvsoA0R1C7WxmmJeY2guA3mXk2fN9R1nfp9HDg=;
-        b=T/k8BH3IbKx8v/EDlXzR+SbH9v3dYxI8rck6qeCnL5ca+3UF2LVfZx5ZLglQmDemeV
-         /r5w/XZTS9CK0fL582nQQD2E9b59CI67lZG8Cw0D0vtDtsAVxo+OU4d6GHaGAOypkC1S
-         zbR4eRzDtJmRC1yYoM4K3aDZk00txfDQzMqM9KZIpeH1MryeYc7xFN5iaqRyWZa6Wu/E
-         FX5qfA0RKB6pkNNyPhavM9/RSeomRBo5hGdsSvoSLtg2Zy/cfuUhRfobwNUjm2dARRCv
-         EPwBKy9DJaeV1cNKDiJPFn3pwu6ydGAYQyl0Nw1i/bniJisLDpv+2A+kYTNH+EcKmR+E
-         doKg==
+        bh=ViN+9BdKAaTePfX33ImIT9iNy1zcNGVXTX4BeO+X0zA=;
+        b=yyso/0rdZ4joXzRICU92/XklYaE7yj2irdPmUv8qc8SrZ6MIQwlCqNqS8k+6np05Xg
+         411BUrz5wpaIES/OgtE74taLUb7lVZ5fxQvFQNBPeoRrBS8wuaxgS89pEB8cQhDFeCy/
+         rrP5R6z8WDLq4VqYRak1xvt9OqQyiPFQ5xx/zqqPc2PLWJ18vr1QPm/DL/EkE3ohCjcs
+         RM6ZtEJHPm9cwe5dHei0k2g78LHYvYKiSOKyUR6uPajQFtRgSb74yYqmjZq7i4Y6vW1X
+         VhB5lDP2QxErs4gKt5oLAzmPT428n0G3lHKgCFPaELbkQOKsFQ8X2weR8XfC0uryrIV7
+         oMVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796090024; x=1796694824;
+        d=1e100.net; s=20260707; t=1796090032; x=1796694832;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1PdM5SvsoA0R1C7WxmmJeY2guA3mXk2fN9R1nfp9HDg=;
-        b=uPS2nXpsrdkFCtykN2bDRFQieOGtQo4UKK8dtyigtvY2FyjOUUzGHsPxyG33lEH6d7
-         vnES2NyH1cVK/NpryRD5BzTNwnHqe7o3e9Zo3zzvJ62JkM3XAyUo2+Eq35ExS4j25QV6
-         ESurwmZn3LK29dyqpHsxS+oH8XoOL/Lk3uRXMfgIHXp5uev9e9umL/Jb90N6DQBsbiYS
-         UanPqJQXgqUQUs6Rb/1usCCz4i7kNRaJ1ogzCKCFECEBXu2N/vQ3sYvQtm0XTJMO4v5n
-         NncFBxRVpE5g1iBpV/gNL0FVLrXhL6znKjjdp8GVPmyjxAmR2ANxvqRapNFNKOEYsuCS
-         fxHQ==
-X-Gm-Message-State: APuU4Z9aVsW1ClTbaO1FC9l+BUUS6LD8TF6buNbYFt/FRRQWdz9AqVTS
-	60LotxRxUpDfN7A8AK6xs86QkglTF+ls0uTAwe16PMKA7yIDURutiVvQ+XQxwYAc8ZK6RT5r
-X-Gm-Gg: AZFdTZcj2+mbatkB2sGiN4RwHsADvIFjlL0gQ16Aw+WRq8q4ft2uk+liEMwh05jaBOh
-	3Ml+3NbI/5j0NyhAHFXF00S16BCyIto0hM64auFqIOnpcNqY1mUqmr8ruL+g/28t+YcyJowxdVw
-	GDeKNwHo33yJqu0euwQ1XIYQsCPetgWSO8uWUTATmzj5W3VrB4d5NBgiR6N1Ac97adCogFh4VdS
-	wRvtC+S1VhYlzQN5fjOtthLbNdki4xLRx59aq4iqr6urIt3ZKCkCFpOAHrTO45wZp+iGBp4AaCr
-	weVLJQFg7o7GehaUbd/EYwHflTnQ8/cW1y+whh/aYCgLtO7o9RdFKwZEESqTqZV976TdCOZDn70
-	HBDbM3H6HwkajSHzFLGaCYQ/77SpxnzGz7PgCDvoacOmDM+M43wIXdbpCz9hEGzWD1fT/gaBChF
-	mPFAluKCHg6fCP5of7tMCIgm4eBS0aVO5bdyy+WO6OTZzirr7xdODDY2zHo/4cLAY2A8hxP7aq7
-	AH68+QgRwUmH/pMUOiEDQanveQebOx+MeIi573tCIzSgbp2WSbBA7q9WijSPYzRflIL98jtK/w9
-	BST9HtZWuZeF0/6IkhycogYgK/wnN+AXKInahg==
-X-Received: by 2002:a05:600c:1d08:b0:4a2:392:9de2 with SMTP id 5b1f17b1804b1-4bb8882bd7bmr683856035e9.28.1796090023672;
-        Mon, 30 Nov 2026 17:53:43 -0800 (PST)
+        bh=ViN+9BdKAaTePfX33ImIT9iNy1zcNGVXTX4BeO+X0zA=;
+        b=1IwyOxQdoJuMuera5jMkoRlJAMgCkoc/yPBLjtOENFSNvi38RcXU9TW+5Sycq3/zjZ
+         iIyhfCcS+PdNtflWyLLNBkKb80FUCz6tx3qeFxJfxWVf95yI0rlJAutqvIhHZOLWXKmg
+         ZXZ9WDzQbgfxDslC2wbwolKcl1jwSw2C8GnDfMudVZ67RpASxejYCcITGZjPFhhtsvns
+         BhnNFNeRRZW/CG81F1exdFeLvSXPfGrNxAKkFXyxDAX/Vc+JDp3k0Tq/0vlIn3ZgWucS
+         AEKvttHJrhfy/Dwx6FRYyY6vKmv701kJIkgAs2vzl2BfRxiEw9bjRt8NIIyN68TLYSls
+         v25w==
+X-Gm-Message-State: APuU4Z9PgsqjqvULm5aqDthKBUcRA8D5asO5DzlkxODMB7FwcjGcLFF3
+	VeZNsHPXEg8EsVVM2hhYwpUU9OzsZ39dEtXzKc82Cec3ITzMlPzKJY8XbNtv8P8eRckZQhHj
+X-Gm-Gg: AZFdTZdcZTLih/Uur2ckuYDPTb/uMa6w2RwxWLZjeZia/Qi2YPX2ClwE0XdozSo+yTV
+	H/1DBmTkqtuNqwolnDqfbQ3F89gf7kNQ7xGb5RC7BFMy4ohlpjfWKq95uZgJplAoU5XI2WuySnX
+	haLVB6dKLXhMP96+wCNoYcw8lkyhdE87iQp/BInvYZhVtkvwiQF5vsfqxGmgM3l0lM2cDG6jJyP
+	CseqVV8SXuxvAmqONGX4MwVf8zuz3OtQRyx05EJnuTyUQfV6pWpt9gpS1nCpRJlfoVAbJDh/km2
+	+ZJim0/ZN21QgVOOhZu1d48JSVo1DAyVZSgnHBQRmLyz4fSMFjTPgoFP09eTPMiI9nNHjKVtniN
+	b1urcRVsYd2ALdkkt7kD3E3ZdGsKXpH74oLntd0y8662hoXWqU+Wuxps2dyM/B4HSXOwVMilRNw
+	lOlxF3d6N0FWifKiRFDmpA3cNOofLSx2giMQy6pJxuetPOanjQWO9L5Qapvaa47nhJck2ZS8hIQ
+	yaBpERwKbWZwsbWCJ3rJurXcvMtfTHXcw6jF6RSBLnj/5u7Ysww5eeATr7G4EElWUUkulQ7I0Fb
+	T5NlerxlF1arXtC6KhuO2c3XZS2JF1mR3T547NglCcZsw7cgbTfAI3ZzvB35
+X-Received: by 2002:a05:600c:1d09:b0:4bb:66fd:ad68 with SMTP id 5b1f17b1804b1-4bb888160cdmr760082695e9.14.1796090032395;
+        Mon, 30 Nov 2026 17:53:52 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:53:43 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:51 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Subject: [RFC PATCH v2 35/43] mm/zsmalloc: Size static limits for the worst-case page size
-Date: Tue,  1 Dec 2026 01:52:07 +0000
-Message-ID: <20261201015240.1017259-36-ericcurtin17@gmail.com>
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Dmitry Vyukov <dvyukov@google.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	kvmarm@lists.linux.dev,
+	kasan-dev@googlegroups.com
+Subject: [RFC PATCH v2 40/43] arm64: Size kasan and pKVM stacktrace arrays for PAGE_SIZE_MAX
+Date: Tue,  1 Dec 2026 01:52:12 +0000
+Message-ID: <20261201015240.1017259-41-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -88,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_175346_782840_4A4393B8 
-X-CRM114-Status: GOOD (  17.21  )
+X-CRM114-CacheID: sfid-20261130_175356_384360_3C23FA7B 
+X-CRM114-Status: GOOD (  18.66  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,98 +118,154 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+From: Eric Curtin <eric.curtin@docker.com>
 
-zsmalloc uses PAGE_SIZE and PAGE_SHIFT in constants and in the size of
-an array in struct zs_pool, none of which are compile-time constants
-with arm64 boot-time page size selection.
+With boot-time page size selection, PAGE_SIZE and the page table
+geometry derived from it are not compile-time constants, so they cannot
+size static objects or appear in preprocessor conditionals.
 
-Take the worst case where a constant is needed: _PFN_BITS uses
-PAGE_SHIFT_MIN, since the smallest page gives the most PFN bits,
-ZS_OBJS_PER_PAGE_BITS uses PAGE_SHIFT_MAX, and the 24-bit first object
-offset check in set_first_obj_offset() uses PAGE_SIZE_MAX.
-ZS_SIZE_CLASSES now depends on the runtime page size, so the size_class
-array in struct zs_pool becomes a pointer that zs_create_pool()
-allocates with kcalloc() and zs_destroy_pool() frees.
+Size the static page tables used by KASAN early init (tmp_pg_dir, the
+early pte table and pud[2]) with the MAX_PTRS_PER_*() limits and align
+them to PAGE_SIZE_MAX. Size the pKVM stacktrace per-CPU buffer from the
+new NVHE_STACK_SIZE_MAX and NVHE_STACKTRACE_SIZE_MAX, which are based on
+PAGE_SHIFT_MAX; the old NVHE_STACKTRACE_SIZE has no remaining user and
+is replaced. The BUILD_BUG_ON()s in kasan_early_init() that depend on
+the page size become BUILD_BUG_ON_FIXED_PAGE_SIZE(), which stays a
+build-time check when the page size is fixed and is a run-time check
+otherwise.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+Also build arm64 with -Werror=undef when boot-time page size selection
+is enabled. A page size that is a variable and is used in #if silently
+evaluates to 0, so turn such uses into build errors.
+
+No functional change for compile-time page sizes.
+
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit dca1629b5374efd825c6a5bc6d4f210dae3b861f)
+(cherry picked from commit 262118da104c7ff1a670fc0f51e7e37237cdaa75)
 ---
- mm/zsmalloc.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ arch/arm64/Makefile                      |  5 +++++
+ arch/arm64/include/asm/memory.h          |  4 +++-
+ arch/arm64/include/asm/stacktrace/nvhe.h |  2 +-
+ arch/arm64/kvm/hyp/nvhe/stacktrace.c     |  3 ++-
+ arch/arm64/mm/kasan_init.c               | 17 +++++++++++------
+ 5 files changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
-index 7ef80e0da626..09d131da22ac 100644
---- a/mm/zsmalloc.c
-+++ b/mm/zsmalloc.c
-@@ -72,13 +72,13 @@
- #else
- /*
-  * If this definition of MAX_PHYSMEM_BITS is used, ZS_OBJ_PFN_SHIFT will
-- * just be PAGE_SHIFT
-+ * just be PAGE_SHIFT_MIN
-  */
- #define MAX_POSSIBLE_PHYSMEM_BITS BITS_PER_LONG
- #endif
- #endif
+diff --git a/arch/arm64/Makefile b/arch/arm64/Makefile
+index ed28f94be428..d1be87f08fbd 100644
+--- a/arch/arm64/Makefile
++++ b/arch/arm64/Makefile
+@@ -57,6 +57,11 @@ endif
+ KBUILD_CFLAGS	+= $(call cc-option,-mabi=lp64)
+ KBUILD_AFLAGS	+= $(call cc-option,-mabi=lp64)
  
--#define _PFN_BITS		(MAX_POSSIBLE_PHYSMEM_BITS - PAGE_SHIFT)
-+#define _PFN_BITS		(MAX_POSSIBLE_PHYSMEM_BITS - PAGE_SHIFT_MIN)
- 
- /*
-  * Head in allocated object should have OBJ_ALLOCATED_TAG
-@@ -137,7 +137,7 @@
-  * possible object size: log2(PAGE_SIZE / 32) = PAGE_SHIFT - 5.
-  * 32 is the hard floor of ZS_MIN_ALLOC_SIZE.
-  */
--#define ZS_OBJS_PER_PAGE_BITS	(PAGE_SHIFT - 5)
-+#define ZS_OBJS_PER_PAGE_BITS	(PAGE_SHIFT_MAX - 5)
- 
- /*
-  * Bits to index any object in the densest possible zspage.  Below this,
-@@ -270,7 +270,7 @@ static struct kmem_cache *zspage_cachep;
- struct zs_pool {
- 	const char *name;
- 
--	struct size_class *size_class[ZS_SIZE_CLASSES];
-+	struct size_class **size_class;
- 
- 	atomic_long_t pages_allocated;
- 
-@@ -502,7 +502,7 @@ static inline unsigned int get_first_obj_offset(struct zpdesc *zpdesc)
- static inline void set_first_obj_offset(struct zpdesc *zpdesc, unsigned int offset)
- {
- 	/* With 24 bits available, we can support offsets into 16 MiB pages. */
--	BUILD_BUG_ON(PAGE_SIZE > SZ_16M);
-+	BUILD_BUG_ON(PAGE_SIZE_MAX > SZ_16M);
- 	VM_WARN_ON_ONCE(!PageZsmalloc(zpdesc_page(zpdesc)));
- 	VM_WARN_ON_ONCE(offset & ~FIRST_OBJ_PAGE_TYPE_MASK);
- 	zpdesc->first_obj_offset &= ~FIRST_OBJ_PAGE_TYPE_MASK;
-@@ -2151,6 +2151,13 @@ struct zs_pool *zs_create_pool(const char *name)
- 	rwlock_init(&pool->lock);
- 	atomic_set(&pool->compaction_in_progress, 0);
- 
-+	pool->size_class = kcalloc(ZS_SIZE_CLASSES,
-+					sizeof(*pool->size_class), GFP_KERNEL);
-+	if (!pool->size_class) {
-+		kfree(pool);
-+		return NULL;
-+	}
++# PAGE_SIZE and friends are variables; in #if they would silently evaluate to 0
++ifeq ($(CONFIG_ARM64_BOOT_TIME_PAGE_SIZE),y)
++KBUILD_CFLAGS	+= -Werror=undef
++endif
 +
- 	pool->name = kstrdup(name, GFP_KERNEL);
- 	if (!pool->name)
- 		goto err;
-@@ -2276,6 +2283,7 @@ void zs_destroy_pool(struct zs_pool *pool)
- 		kfree(class);
- 	}
+ # Avoid generating .eh_frame* sections.
+ ifneq ($(CONFIG_UNWIND_TABLES),y)
+ KBUILD_CFLAGS	+= -fno-asynchronous-unwind-tables -fno-unwind-tables
+diff --git a/arch/arm64/include/asm/memory.h b/arch/arm64/include/asm/memory.h
+index 716f346bd618..476ee4addfc2 100644
+--- a/arch/arm64/include/asm/memory.h
++++ b/arch/arm64/include/asm/memory.h
+@@ -167,6 +167,7 @@
  
-+	kfree(pool->size_class);
- 	kfree(pool->name);
- 	kfree(pool);
+ #define NVHE_STACK_SHIFT       PAGE_SHIFT
+ #define NVHE_STACK_SIZE        (UL(1) << NVHE_STACK_SHIFT)
++#define NVHE_STACK_SIZE_MAX    (UL(1) << PAGE_SHIFT_MAX)
+ 
+ /*
+  * With the minimum frame size of [x29, x30], exactly half the combined
+@@ -174,7 +175,8 @@
+  * save the unwinded stacktrace; plus an additional entry to delimit the
+  * end.
+  */
+-#define NVHE_STACKTRACE_SIZE	((OVERFLOW_STACK_SIZE + NVHE_STACK_SIZE) / 2 + sizeof(long))
++#define NVHE_STACKTRACE_SIZE_MAX \
++	((OVERFLOW_STACK_SIZE + NVHE_STACK_SIZE_MAX) / 2 + sizeof(long))
+ 
+ /*
+  * Alignment of kernel segments (e.g. .text, .data).
+diff --git a/arch/arm64/include/asm/stacktrace/nvhe.h b/arch/arm64/include/asm/stacktrace/nvhe.h
+index a631a577cbe5..5aa035707481 100644
+--- a/arch/arm64/include/asm/stacktrace/nvhe.h
++++ b/arch/arm64/include/asm/stacktrace/nvhe.h
+@@ -41,7 +41,7 @@ DECLARE_KVM_NVHE_PER_CPU(unsigned long [OVERFLOW_STACK_SIZE/sizeof(long)], overf
+ DECLARE_KVM_NVHE_PER_CPU(struct kvm_nvhe_stacktrace_info, kvm_stacktrace_info);
+ 
+ #ifdef CONFIG_PKVM_STACKTRACE
+-DECLARE_KVM_NVHE_PER_CPU(unsigned long [NVHE_STACKTRACE_SIZE/sizeof(long)],
++DECLARE_KVM_NVHE_PER_CPU(unsigned long [NVHE_STACKTRACE_SIZE_MAX/sizeof(long)],
+ 			 pkvm_stacktrace);
+ #endif
+ 
+diff --git a/arch/arm64/kvm/hyp/nvhe/stacktrace.c b/arch/arm64/kvm/hyp/nvhe/stacktrace.c
+index 11fadbebbf1d..dff23678e48c 100644
+--- a/arch/arm64/kvm/hyp/nvhe/stacktrace.c
++++ b/arch/arm64/kvm/hyp/nvhe/stacktrace.c
+@@ -36,7 +36,8 @@ static void hyp_prepare_backtrace(unsigned long fp, unsigned long pc)
  }
+ 
+ #ifdef CONFIG_PKVM_STACKTRACE
+-DEFINE_PER_CPU(unsigned long [NVHE_STACKTRACE_SIZE/sizeof(long)], pkvm_stacktrace);
++DEFINE_PER_CPU(unsigned long [NVHE_STACKTRACE_SIZE_MAX/sizeof(long)],
++	       pkvm_stacktrace);
+ 
+ static struct stack_info stackinfo_get_overflow(void)
+ {
+diff --git a/arch/arm64/mm/kasan_init.c b/arch/arm64/mm/kasan_init.c
+index 638882f90ad5..1390884c71bf 100644
+--- a/arch/arm64/mm/kasan_init.c
++++ b/arch/arm64/mm/kasan_init.c
+@@ -23,7 +23,8 @@
+ 
+ #if defined(CONFIG_KASAN_GENERIC) || defined(CONFIG_KASAN_SW_TAGS)
+ 
+-static pgd_t tmp_pg_dir[PTRS_PER_PTE] __initdata __aligned(PAGE_SIZE);
++static pgd_t tmp_pg_dir[MAX_PTRS_PER_PTE] __initdata
++	__aligned(PAGE_SIZE_MAX);
+ 
+ /*
+  * The p*d_populate functions call virt_to_phys implicitly so they can't be used
+@@ -200,9 +201,12 @@ asmlinkage void __init kasan_early_init(void)
+ {
+ 	BUILD_BUG_ON(KASAN_SHADOW_OFFSET !=
+ 		KASAN_SHADOW_END - (1UL << (64 - KASAN_SHADOW_SCALE_SHIFT)));
+-	BUILD_BUG_ON(!IS_ALIGNED(_KASAN_SHADOW_START(VA_BITS), SHADOW_ALIGN));
+-	BUILD_BUG_ON(!IS_ALIGNED(_KASAN_SHADOW_START(VA_BITS_MIN), SHADOW_ALIGN));
+-	BUILD_BUG_ON(!IS_ALIGNED(KASAN_SHADOW_END, SHADOW_ALIGN));
++	BUILD_BUG_ON_FIXED_PAGE_SIZE(
++		!IS_ALIGNED(_KASAN_SHADOW_START(VA_BITS), SHADOW_ALIGN));
++	BUILD_BUG_ON_FIXED_PAGE_SIZE(
++		!IS_ALIGNED(_KASAN_SHADOW_START(VA_BITS_MIN), SHADOW_ALIGN));
++	BUILD_BUG_ON_FIXED_PAGE_SIZE(
++		!IS_ALIGNED(KASAN_SHADOW_END, SHADOW_ALIGN));
+ 
+ 	if (!root_level_aligned(KASAN_SHADOW_START)) {
+ 		/*
+@@ -214,7 +218,7 @@ asmlinkage void __init kasan_early_init(void)
+ 		 * shadow pud_t[]/p4d_t[], which could end up getting corrupted
+ 		 * when the linear region is mapped.
+ 		 */
+-		static pte_t tbl[PTRS_PER_PTE] __bss_pgtbl;
++		static pte_t tbl[MAX_PTRS_PER_PTE] __bss_pgtbl;
+ 		pgd_t *pgdp = pgd_offset_k(KASAN_SHADOW_START);
+ 
+ 		set_pgd(pgdp, __pgd(__pa_symbol(tbl) | PGD_TYPE_TABLE));
+@@ -299,7 +303,8 @@ static void __init clear_shadow(u64 start, u64 end)
+ 
+ static void __init kasan_init_shadow(void)
+ {
+-	static pud_t pud[2][PTRS_PER_PUD] __initdata __aligned(PAGE_SIZE);
++	static pud_t pud[2][MAX_PTRS_PER_PUD] __initdata
++		__aligned(PAGE_SIZE_MAX);
+ 	u64 kimg_shadow_start, kimg_shadow_end;
+ 	u64 mod_shadow_start;
+ 	u64 vmalloc_shadow_end;
 
