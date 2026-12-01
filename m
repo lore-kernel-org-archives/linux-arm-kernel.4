@@ -2,77 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AA9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF401606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jjd2ah3X;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqsXWxe2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TfLHhnDi;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GboVyo0Q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T1ZPo20SiKkOmSyOQeqRHAtN8wQca1ClKiyh9zb3ix8=; b=Jjd2ah3Xtu6mgE
-	DjmKJqWI03J/VBtSytEAMSkuvBWkuHlD1dPK6+WuzrzwCpcs6ZK1scqeyvEx/Q38L9HxbtsYCrKnY
-	XjfSrzRIsVTt9UpG8qUvC7upSc/ZgcuB5wmoewp8O0Zir3ax5RCeEkGtNRNVNHUQjwlgj5wQtRIGZ
-	7bbClyIs4sMgSkVTtoJh8LlDyJXCOLlLrlAgPFC9wPs8a1rKfzJnFeYz5CTQZuD19bVPOk0bUt1ta
-	sLk0iczl0fwNVDxrPEEeiINytBZVkHS7WQpzAA6y1me8Vfh4eoYxZTUqliZhcClCw20suZBng2FNs
-	D73Pnf2qAWRWP6Zqp1fw==;
+	List-Owner; bh=Pgy/LqViivjz+vBeamFRAxJjrlPLa2NnrUA8TY0Ipuo=; b=TfLHhnDiEvlaW/
+	SwBXC6vhNq56tFMAKp64xEoz4aicre72M4nxY8vnaLknzLG/dB0NmfyIjm7nAWAbFEnoqreh1Xrdj
+	SOfiqu1+TQxKVduPP0TXDm4K/zvmM9bvtzOWea+DlCyIQVhOPBTTWzW1VYH6Ls+wLFks4eS0p+GAr
+	3m5/t38KLhCee8BtgDODZU6UDu9/IYejnpgb8rIrH0ZG0Xe4PkfZCd+iQqfb3nOzZFG1g5liKK+68
+	IoeaxCOUkW1oNosY1WVfUOuKzbmwmttxeeqvJLoqVB90/0Mc3MfeW51960YtKtQLr/tum99ia2ktU
+	KpQf98j9YhSDKnAAmd1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOEC-00000008Jft-2Pew;
-	Tue, 01 Dec 2026 13:49:04 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYOFQ-00000008JqS-3v7g;
+	Tue, 01 Dec 2026 13:50:20 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOEB-00000008Jfn-0Ei9
+	id 1xYOFL-00000008Jme-1ory
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 13:49:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6940B44731
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 13:49:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444CC1F0089C
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 13:49:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796132942;
-	bh=T1ZPo20SiKkOmSyOQeqRHAtN8wQca1ClKiyh9zb3ix8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DqsXWxe2IQHj6iYxxgPgPSCBVh3H708c8SfaKO8Vp+E2J7xu2ilAsLnvGKS8yo65S
-	 +3Tqd2b21KO4sbFhepRwL4SuHJpLihILINNps1xYw5ipYIQTNsPIhFiXvXZngJZt24
-	 1hOs8ZFGV0NpZuNP/bBV2NrprCg2XG0cPPn5ArOmyuYhun9uU66B2vyHViU1hhU2aK
-	 9x+Oe9ADifdLcSlekcY1wRbg68vH2lQZ0QlhpA6e9/C7Tkog/JenndEv+jeKrSrYV9
-	 j26NbllAJcRmHpKucdyecOZVCkxDMbqtM7eZOVEdFZZTdkBx8557Zoa4bnZh5/+F2n
-	 3y7aPVfIyvigA==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso98120751fa.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 05:49:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGIXCdQRKIMIHlfsHkEFGxDLIR1sbSJ6I3n5lZgEPPPEvz0aSfGAb04Y1OdtMRtEA31mmwVyjCV8iAtEMx0fHj1@lists.infradead.org
-X-Gm-Message-State: APuU4Z9AE1Mzg218tNTZSIGucxGuiMxhyH7VhbONjvwyiQtpLgO1FMta
-	piyp839vydQXq29Zbvr/sleYm4cVrEvTeNcGlMPSqrPYB7fQIEiRHDTWV2qL0uHgif30HFGkb+T
-	Ao5njvb4UNrHfnW2fu/38SmZOxLFjpz0=
-X-Received: by 2002:a05:6512:6083:b0:5bf:b708:efc1 with SMTP id
- 2adb3069b0e04-5c1bc7dfd2emr9336609e87.35.1796132940974; Tue, 01 Dec 2026
- 05:49:00 -0800 (PST)
+	Tue, 01 Dec 2026 13:50:18 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so82535565e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 05:50:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796133013; x=1796737813; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pgy/LqViivjz+vBeamFRAxJjrlPLa2NnrUA8TY0Ipuo=;
+        b=GboVyo0QmKHuQT5D6YD8R8eyXjkKGOQdSPhwkAGN6XgOMo/xoXNsAKBzox+Ayn9eee
+         NFTrqhKLE4U8vvg5HrROITzVqpI8uYCh1aSF+dT7YFRBMm2jwA547TMn3XFcRYLNlnEl
+         Lcus58Bd+VRf2tVLGqbV7rNu5evWl+aK7qzG9nlM2w+ZCkNURcfAvETuPK4MVX0Jo4hQ
+         jT7a/ksxPY9kOp2o+cOeMvgOKAXJjrQ+3DWH73HtNqLLzT+Lw9SE4T/wt4uqZubu98Kn
+         NieNRtxNFd2WATeWtW1NmHSB3H8l/V/AQOTxh7QXQZIe0wzHrdfSMy0AisX6VkrCNu6G
+         LBAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796133013; x=1796737813;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pgy/LqViivjz+vBeamFRAxJjrlPLa2NnrUA8TY0Ipuo=;
+        b=fxXrUJ5kUFe/gM2zHvUB5iyBU/fiPFCClPTXZjSWmdLZ0YQ8WQwEuMSuUh128/St17
+         J87aN/aFZitAklK6cK98OGALH9jQdtog2/Rhxluy9TCVWzg86fggl6N0W9DOmT+j9XR2
+         N7WmDh/2zFMmnuGR1+XRiUgEdKqAHuDOGuiL0zQfDTiqng6DOcgPjOs5x7uwQxcPBFjd
+         KbYDaQEJ6v3PAtTr/cN5cWgMPEpFjUl3AM2O1S27ZHRmqfp+p7us3q1gTmHy8PKv0HdI
+         HvVmJ+PfpJNPCTed04J9mpjdLOMoh5U9GqOoiP4fwHKWZD22LKhlp/YtqapDRq+YVr1N
+         a7oA==
+X-Forwarded-Encrypted: i=1; AL+hErHA4Oa+2bnNvWycg5OAYe7JB8KhCgEVNJZ3hQ0udQiL0huz5J5/rI24rdLlq5iFt16AYnxeAglHsy9sYEQLk3tv@lists.infradead.org
+X-Gm-Message-State: APuU4Z97aUi9BA8PM8f+ZWc8lyqcb/EvLefaLgp61GLzKD0f0xeXm9dL
+	2GGiZs3k6IXZrTtRmJXgLOOQqeCDEO3SJog5QXawZCc6afqlReYzFU9N
+X-Gm-Gg: AZFdTZfcgYUsX+XdM3IGqlQj13dpdvTslICyWrOobJhw71OiJA+2sNOz0CfsF8MMeg+
+	w1TfYGf5MAUtRHAIpRKBH5gKiYwi6jivUJSdqf0Uco14wNojOCFDKmrPL3LO75H8BoCnI1bIJYT
+	UMtlSoKnRFfXzizJQDpACiNpq1mMyVZxUs9G//MhibPjg/iY0JoUMds8sCA1CQnGrSkk3GHCf/0
+	vWM/gcnXcJjNP0lbsrOCIvICkdVoGWHaYpyFSjaSxYZgAzlc1RG8jwYizNWV0QNrM5hrh++67PH
+	sEC0nHSFVaKF2oY9S3gGcaNw26yDRwPEvUSwzcI9rxO1ik5Kf6CST0IVcCIUtPjcQ2dU2F/jcPw
+	lXHBgELqhGD+AJiwrZWprDiNpNWhIh+BojsvI8dRgclZRHngsel1ELvbW5bYrsDt3UjbyhRt6mg
+	ClmD0KzVuX3+g/HorrSBH4TjnXl5sBIG1bYZ4bXkc5kt6DOUlmtkzOU6j03ypxJpcPdeaI8Drzp
+	z0ROaQiRYcMr4bZBeeASe6wVKSgz2lYJD17uBCi/q0I59WHhkCEvXe8CONKkCzpySUPXmRRS3mt
+	4E0l8UuJqDtVHIuuj4U/wyDupm2XRGKSmaBgal+Q2vv3j+ZvjFtSqwqnl84ThrCd9akIP3n1xhN
+	D9Mk2LEy+Q1QqwCQ=
+X-Received: by 2002:a05:600c:3b8c:b0:4b7:6c16:7b43 with SMTP id 5b1f17b1804b1-4bb8881d019mr725763685e9.10.1796133013112;
+        Tue, 01 Dec 2026 05:50:13 -0800 (PST)
+Received: from zeus.unificl3slsbnxe8mz.com (212.71.14.70.adsl.dyn.edpnet.net. [212.71.14.70])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm861351085e9.2.2026.12.01.05.50.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:50:12 -0800 (PST)
+From: Sander Speetjens <sander.speetjens@gmail.com>
+Date: Tue, 01 Dec 2026 14:49:42 +0100
+Subject: [PATCH v6 1/3] soc: bcm2835: raspberrypi-firmware: Add PMIC ADC
+ property tag
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261123142203.3860616-1-hjf3108@gmail.com> <20261123142203.3860616-3-hjf3108@gmail.com>
- <CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com> <CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com>
-In-Reply-To: <CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 14:48:47 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnfgAk3=G1vwZfGshs=89akrwrMEPAqy=PJOOG8gH168w@mail.gmail.com>
-X-Gm-Features: Aa3M54pKVlj6t7QpoSObzlS9KYDVUQnBoYoHdLSqrIXbGYAaSGeyT_m4zvaWavo
-Message-ID: <CAD++jLnfgAk3=G1vwZfGshs=89akrwrMEPAqy=PJOOG8gH168w@mail.gmail.com>
-Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
-To: Jie Feng <hjf3108@gmail.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
-	Scott Branden <sbranden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, William Zhang <william.zhang@broadcom.com>, 
-	Anand Gore <anand.gore@broadcom.com>, Kursad Oney <kursad.oney@broadcom.com>, 
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-hwmon-da9091-v6-1-3e08054ea066@gmail.com>
+References: <20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com>
+In-Reply-To: <20261201-hwmon-da9091-v6-0-3e08054ea066@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, Guenter Roeck <linux@roeck-us.net>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>, 
+ Sander Speetjens <sander.speetjens@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1334;
+ i=sander.speetjens@gmail.com; h=from:subject:message-id;
+ bh=/iUxca9FTu0bgiQQeq8SBVCAGFP6lu621MvCErbuE0Y=;
+ b=owEBbQKS/ZANAwAKAXjNeEUMBchnAcsmYgBrDtCTjuXQYkrdHQI/p22EFTBWgGKTDftpUYN2T
+ OQxMafNrjSJAjMEAAEKAB0WIQRWUkqLABoRw+7JUQF4zXhFDAXIZwUCaw7QkwAKCRB4zXhFDAXI
+ Z+m0D/4tbCj4pqAWfTiX2/MYZZaqJyG8C+LcHy5by8e8ny2DFVuRh+DlKfZ00dUhM7GBd5iGMeH
+ vW0sv0w2VIhWcL00vryyULTkGvm5P+3Ck1KoFSkYugUZBFaLvG+w9YIGZzAgc14tQz0cPbXLufV
+ xWGLtXE5Geo34Q35ryTNAfd2W7Y0RR+fMtL0xcxDbOhTfvdrYCI0OM4Kx6IjUpu4jlq7Imq3kuj
+ 2V/UXJEx3fTM7KGPK8z8uEHEmdYib69ZWr+uHmbyk+k4cOJ37aDf6AelxpGaQNe5jJyV9Rtq3CF
+ 4mbBIxcED3iZTUzP9uapH4gUGVvCrQdht9UzgmtK7+hEWbc72NfZ01OYwCEDVoIdT0Uf9QTmvSS
+ txGANtkgN3BfASintJmkZg0W6He1UzUqOsHk4MQahk7UPrHeNm44LqpAD7MPDnx1ltIyMPF0PCf
+ TYtYGPYKcuKEn7YrEWr6I4wnZt6oKn+YShZNi2MMOG+7qPOtotkThY1dov+M8pxcBee9iwiTC5m
+ UXgBbrhZJdwUIASiNBNxMY2mFOLq2pPqGn1+ddRjDhPTDGTXYe3zwniPVUSwdN0R5JK/XQXalPS
+ na5/sKmIg3tKQCZHxm7uoqYY/1FVe03go0y9ZEaJdlIUMZmHIPxHrPFKipKUGf3/ujPKqXyvPsF
+ 53UjEB+NXf4uxPQ==
+X-Developer-Key: i=sander.speetjens@gmail.com; a=openpgp;
+ fpr=56524A8B001A11C3EEC9510178CD78450C05C867
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_055015_512970_DD7F57CA 
+X-CRM114-Status: GOOD (  10.41  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,64 +126,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jie,
+Add RPI_FIRMWARE_GET_PMIC_ADC (0x0003009f) to the firmware property
+tag enum.
 
-On Thu, Nov 26, 2026 at 4:06=E2=80=AFAM Jie Feng <hjf3108@gmail.com> wrote:
+Recent Raspberry Pi firmware exposes a structured mailbox property
+that returns PMIC ADC readings (voltages, currents and temperatures)
+in binary form[1]. This is required by the upcoming hwmon driver for the
+DA9091 PMIC on Raspberry Pi 5.
 
-> This is obtained from the vendor source code where there is also a holdin=
-g pen:
-> https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/src=
--rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/platsmp.c
-> https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/src=
--rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/plat-ca9mp-heads=
-mp.S
-(...)
-> > > @@ -58,17 +76,27 @@ static int bcmbca_boot_secondary(unsigned int cpu=
-, struct task_struct *idle)
-> > >         /*
-> > >          * The CFE stub reads GPIO GeneralPurpose after an interrupt =
-and
-> > >          * branches to it in ARM state. Clear any Thumb function poin=
-ter
-> > > -        * tag and complete the MMIO write before sending the wakeup =
-IPI.
-> > > +        * tag and complete the MMIO write before opening the pen and
-> > > +        * sending the wakeup IPI.
-> > >          */
-> > > -       writel(__pa_symbol(secondary_startup_arm) & ~1, mailbox);
-> > > +       writel(__pa_symbol(bcmbca_secondary_startup) & ~1, mailbox);
-> > >         dsb(sy);
-> > > -       arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-> >
-> > Have you actually tested *not* changing this code and see if
-> > all CPUs just come up? It should just send each CPU in order to
-> > secondary_startup_arm like we want?
-> I traced the code to drivers/irqchip/irq-gic.c, since
-> arch_send_wakeup_ipi_mask will eventually end up there.
+[1] https://forums.raspberrypi.com/viewtopic.php?p=2391319
+Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
+---
+ include/soc/bcm2835/raspberrypi-firmware.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-Yes? And it wakes up the secondary core targeted by that IPI,
-right?
+diff --git a/include/soc/bcm2835/raspberrypi-firmware.h b/include/soc/bcm2835/raspberrypi-firmware.h
+index 20141eb2cb67..90d7b66b96e3 100644
+--- a/include/soc/bcm2835/raspberrypi-firmware.h
++++ b/include/soc/bcm2835/raspberrypi-firmware.h
+@@ -84,6 +84,7 @@ enum rpi_firmware_property_tag {
+ 	RPI_FIRMWARE_GET_REBOOT_FLAGS =                       0x00030064,
+ 	RPI_FIRMWARE_NOTIFY_DISPLAY_DONE =                    0x00030066,
+ 	RPI_FIRMWARE_GET_RTC_REG =                            0x00030087,
++	RPI_FIRMWARE_GET_PMIC_ADC =                           0x0003009f,
+ 	RPI_FIRMWARE_SET_CLOCK_STATE =                        0x00038001,
+ 	RPI_FIRMWARE_SET_CLOCK_RATE =                         0x00038002,
+ 	RPI_FIRMWARE_SET_VOLTAGE =                            0x00038003,
 
-> Since this platform is booted by the CFE and not using PSCI, I decided
-> to use the vendor source code since it looks like the safest option.
+-- 
+2.56.1
 
-Don't trust the vendor code. The vendor code has signs of cargo-cult
-programming, and you are carrying it further.
-https://en.wikipedia.org/wiki/Cargo_cult_programming
-
-Try my approach instead.
-
-If you don't understand what I want you to try I can send
-a patch for you to test.
-
-Yours,
-Linus Walleij
 
