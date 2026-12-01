@@ -2,157 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0297606A32A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F32606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FSRrYDs0;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e1yRDC3x;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K2yBM+Dr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CQeI2OQW;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=a8cn6KFR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3zHLy1baubF3+QRYNQ7ilEoneTwNgvred9CIF16kuOM=; b=FSRrYDs0BzMNWs
-	AGtqQugR4Gn58+cnNssgMu1OGqj7MsWBC3TaCTBiwnRkTzsV4DPyma5eZ9xs1Etb5pLgmortOYiLI
-	DVAQshWV7sAAUNRpnE2HaXThx3Q67TEB+IAt7Un4uwv/JwxgBSt52hir9S2lZCikRbIkHqZZ7NhGJ
-	OIVZHp5b1xTbIKj3EvjUyrBK6o/otmMvZAQEwsTQZ54iRhmbOpYwXNQrSJw8ZcLMktlyGkgjIIJmw
-	ff5cMH/KR/wlG3q0cFF6/Uim+glB0x9xdXi/nSt52WjwUk0hF7gSRva4BQtwwVD/IQb1tO7vEWk18
-	O4U17Ivsn3Cv/3+WQS3Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; b=CQeI2OQWNz4WGDU8s7SGLS58rc
+	QlqxlIyytLj+H1qEuJ5XcEw1verjCZy/hWZK1TjFD65bm+VtAbI06mp3H4tZm0Tguw8rCnUemj9EN
+	ZlY+hABJlwSSlyfo3a3BcFpjDwMjmC05PwmEk3YmN6HnrjXMYtI2DC8NQhCWPssQGweY53ozNrptL
+	xcVsulMm2w9qkXrBTIBI/fkLk5umuHqTBcKlSs9af/HDdFUQh0RsXD+7xyzXuH9HT6OflJLFiNpun
+	i5XnvHfDgwWKZ2+KZGTRQR2P1CwihpTCov0ak2KFYqY8BBTmZBH5lCuskrYRw8YBkzrYh6QIiHyFh
+	GG4P669g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNDS-00000007ozJ-3mPF;
-	Tue, 01 Dec 2026 12:44:14 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xYNdB-00000008BNS-31c2;
+	Tue, 01 Dec 2026 13:10:49 +0000
+Received: from sender5-pp-f112.zoho.com ([165.173.182.112])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNDP-00000007oyB-2RIq
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 12:44:13 +0000
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AQfZ61379257
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 1 Dec 2026 12:44:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	3zHLy1baubF3+QRYNQ7ilEoneTwNgvred9CIF16kuOM=; b=e1yRDC3xupgUAdIu
-	hhrX/suJRPwlS5o8viTqnRaVPSbtvsqDf0Z4LdUJj/B2VsUvoZVUBVgSLTP/cjM5
-	VBQ+VkIhYUtKG9gT7XIIspRTXulXuLG7gRdt9ek1WPEw6+pefFi0lUi3iiOdlxxB
-	h57Jpohobwf57LDHloizk+P9xRGawioM1J1gflzQfG40PzBAM+fQSzD5okKrdoPK
-	vB9366nbPnO4W7DWp3cITi3UB9jPp6P2b6LanxVQWubDAu+jo/0S6foYqJBKe4wf
-	AvErFFe6C/C0fwR49NLhroZQvOnr51rlvfbgkYC57HlTskgoZDweyvGfTOZ9Fhb+
-	U3N93A==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9gnbkb2f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 12:44:10 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7cc0ae52207so410949137.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 04:44:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129050; x=1796733850; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3zHLy1baubF3+QRYNQ7ilEoneTwNgvred9CIF16kuOM=;
-        b=K2yBM+Dr9rJwLcfYbY0hKAddemQomKDoUrrJrmWVHgiP2Kc3uuuJ4whjl3nzi6Jcfn
-         GwyV7TVrG+SNjNaMdMrlcabfU3rL7DglxjpH50d34WUJwohXSEofyPjYnmlqGdJdSHKy
-         zyVaPdwjpOTTWkhyi07dHlo+llIIj5yQYt0fcWdN36eAZo8cKQeuVgV28Hgv7KIcIl2I
-         guBE8LI+dbSh+KGAPHCPAofDkCstET4NPbEsH/XF3yi6kRZy+KaAXIV6hjvh8vAeAmNw
-         BqNuOKhQyU8J9g7ZlX3uwztNfqYj/vMNqVIJ8QAMEOpG/RXnYOQtg6h0ZqTblIjTT0lo
-         Tx3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129050; x=1796733850;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3zHLy1baubF3+QRYNQ7ilEoneTwNgvred9CIF16kuOM=;
-        b=GDqbMSeWdASfe7RYa2ONCroL15GdAtK4pkTFzo/VWg0JoaTT6Idf2lPUkIy/ZL/moL
-         EiOr0Q+oTMAl74NaXOjWtzwmSeALCg5ND4gFpMrknCLzRmxO83rlA1t8dArHlM1q1XWU
-         WbCUVMaHHn0IbqENX9WMAFcQ/0Iaq7QYsaBsykPt4Yuc/q3xePxjhnJYKt0sVz69sHzG
-         HUN4qW33pEw15TLnh8JD91g3A8ZeM9DjvGRMCSqJgix27d6/gAoL9qJe2ULDplxf/muJ
-         1a5L0lODGMpdFdkNyOuHmOMGS31rWA7kiNuOYKS0QAbqEjVv5HBauIUuwcJcWrn2SZl0
-         ma/g==
-X-Forwarded-Encrypted: i=1; AL+hErH83KZnJHyJIVCkXXyyMLQ9oaspDg896ug1i8MrS8DDgpx9fFblfj1bIiYVU97Kzg3CuJBgCNP2aqrV5IenKH7x@lists.infradead.org
-X-Gm-Message-State: APuU4Z8P+H7h8GIu6+YSKHsT3vQTmaxOo6Z0YzqI3Ba0F3EfWJG51mux
-	zBaYPpFdw6QooOfe1GyQY50IC6ALgxz7TG00P+hDHHu85w0F+PErYgO4QrRRzsbeh38onV3Ebwv
-	UBVr/h0GkRBGQncTcMXW8q9zDgdx7hdPBzBcv+jhYOoB78a/6a8eolDcpzVvs46ubKdnUE0CRxB
-	0Y1w==
-X-Gm-Gg: AZFdTZelyEBDbArB3Xiiuow/LE1vW0aVy7d1Fp92K0M9RiSUJnB31ztZVLv97F6R/Fv
-	ctoWeguDx8GnwrOcuOF/T4JWkXBdtWzkRb7wtWxY4rRXbQeA1BEZ10cWsYdRDT/HadFKfpOCoGQ
-	3luTznzaJC3L/3joPNOymOdKofbRvqcnqHHtGx6mrJDa1tTQGtbHHHdXoU/DCe8jlEzSti9AA8G
-	f8SLRp/+51fXyWfrmRcCFxCBrgJs0TwBCk58NPndb0vULLtyDSUYJQQWIYSyS2/y+eG1FBqTQno
-	nBXvT/rwKcOPTXW0OZE7kkh1NvWGYZ2oKgiE45qwvqUojVW2wlTOW9JMOvsn3KmG55QXOG1+nJT
-	UTFuRcQ99gVOTALFxdyVZQdoIVEORx1FH/D4wnyqQao7YTRuyY6kuYhRoQxHCmi7qhEDPsg==
-X-Received: by 2002:a05:6123:424b:20b0:5c9:91ba:5d7a with SMTP id 71dfb90a1353d-5ee8adf2d02mr25505687e0c.1.1796129049632;
-        Tue, 01 Dec 2026 04:44:09 -0800 (PST)
-X-Received: by 2002:a05:6123:424b:20b0:5c9:91ba:5d7a with SMTP id 71dfb90a1353d-5ee8adf2d02mr25505656e0c.1.1796129049190;
-        Tue, 01 Dec 2026 04:44:09 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc5396sm1242375766b.58.2026.12.01.04.44.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 04:44:08 -0800 (PST)
-Message-ID: <3ab7abcd-c8c0-4284-91ac-73983d938a82@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 13:44:05 +0100
+	id 1xYNcy-00000008B77-437e;
+	Tue, 01 Dec 2026 13:10:45 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796130632; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TqHS0Nzg5e9LISW6WvR6JE41TFmbvQUUqeIzOWUo8uVKEeRW8tKKNMYlo6EZ8p6wKwyXDGBREp+XhvBn2ZAPXc3F5/xL/h5rRI5Bl8HVwN+5Rlty4/e4kttsCy/N8tTkDpXcDmyPTPK66LJRZG8B5Sc49VkMXiXFPuXay8gU1Tk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796130632; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; 
+	b=WEWQiUa97mPrzGy0bKQdKyMm6XJ0NK4XBeTh2jqbNEVMKIhryfSgs3MqvQFXgR3xmM0QSCBB05BmspIdcOWi/5RvGfbxitBPSe8YTOgf3U/jMxj1vSUpIVtmbEkonj0XWgB1d5TwuNsa+ap9hzMTI1vXGARSuLlrAWs13r3LILg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=a8cn6KFRMF9L7Jqs805BFRXhlCIUWKoP4Q/xiNudedbJCL2iml8dJwviIaUJZt2lYlybIFTlfSkUmvbLBewh+Hz9HFNcBQ9/QqInHueSi1Amz9Ah0+IkTaFkTqWaBdAZbaDUNco0ZCAutWWMdgSCviurqS0rWOFF6LQlgAMW1lU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=CcSwom3LBpMU47HXagE29hU7O/MOw6RhHRQSprNZzVU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17961306303421005.939790372208;
+	Tue, 1 Dec 2026 05:10:30 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexandre Mergnat <amergnat@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-pm@vger.kernel.org, Alexandre Mergnat <amergnat@baylibre.com>,
+ Moudy Ho <moudy.ho@mediatek.com>
+Subject: Re: [PATCH 0/3] Add the MT8196 GPU temperature sensor
+Date: Tue, 01 Dec 2026 14:10:25 +0100
+Message-ID: <Vrdt09nZT2iMW5lPBHQhyQ@collabora.com>
+In-Reply-To: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
+References: <20261130-mtk-mfg-thermal-v1-0-e0617e26f902@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/7] leds: qcom-lpg: Add PM7550 PWM compatible
-To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-        Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Florian Fainelli <florian.fainelli@broadcom.com>,
-        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
-        linux-rpi-kernel@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, venkata.valluru@oss.qualcomm.com,
-        Jessica Zhang <jesszhan0024@gmail.com>
-References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
- <20261127-eliza_disp_all-v1-4-a18be7f65fd4@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261127-eliza_disp_all-v1-4-a18be7f65fd4@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Y9BtIReN c=1 sm=1 tr=0 ts=6b0ec11a cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=cXa7m5GcArKUln-XBakA:9 a=QEXdDO2ut3YA:10
- a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfXzG76f9ghcPcR
- tG3WBRXEhcjb5BkfgoZdklwLAnr2Yxrpxpv0pE2V+JsJl/Qivrje9g9VvysdtMn+L/92lCX+rEb
- 1WhGr/E76MdeG7F3n4ZXd/Hkhe+p1tU=
-X-Proofpoint-GUID: B6mpjXTYb3URxUunA2aB9NHAh3uZDyb1
-X-Proofpoint-ORIG-GUID: B6mpjXTYb3URxUunA2aB9NHAh3uZDyb1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX5p5rZzqZxoTo
- BytPyABpjb5Yple6wf592xBzWM+of2nFTqB7JVlj7N9CF+nQOFkRq5LMt3UHKlvjxaaaCA958SB
- I5Tnj+dtxcT1D1TJycJp47VUbUlRsbxYOAQdX5F3gcVRXn6+Eocf0HoRGNLhZ0/LmZAGGWa9hyS
- WjxAw+RJzOSp9Uir5lSu2WPU2ljkf5oxRKFAU+ePKSv4YaRnSC5MnIFwKgQ4TYki1467kBOzGaQ
- C2G49tDhiS6u8aMGRVv00jLPhEeetRrY/Gw9/+YOT//rc5AL2Om6yHe3FimGB8lBoO4N0YtGwC9
- Uwz4O0TNiwsbkbr1EwRPghiHSrvhm0kZlnjBG1Ye6fqXY27THC2GMndmAUONb47kg3t+7CdUU0g
- w/tX9hI8Eq3E2sL5iW4M+kwJcuvhwDOcH+bp3ti8HhHinPeJAabWvZb3Rv+JV1CeAvZvEPb1+ak
- apcSDjS8KKOBGYZT8CA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 impostorscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010050
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_044411_626204_047BEFE3 
-X-CRM114-Status: GOOD (  17.43  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261201_051040_526708_7D353C5B 
+X-CRM114-Status: GOOD (  26.94  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -163,43 +77,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 9:49 AM, Vishnu Saini wrote:
-> PM7550 provides an LPG block compatible with the PM8350C PWM programming
-> model.
+Commenting as someone with some experience with the hardware
+
+On Monday, 30 November 2026 15:19:30 Central European Standard Time Alexandre Mergnat wrote:
+> No mainline driver reports the temperature of the MT8196 GPU, so a
+> thermal zone cannot throttle the GPU when it heats up. This series
+> takes the temperature that the GPUEB, the microcontroller managing
+> the GPU power and frequency, reports to the kernel, and makes it a
+> thermal sensor that a device tree thermal zone can use.
 > 
-> Add the PM7550 PWM compatible to the LPG OF match table and reuse the
-> existing PM8350C PWM data.
+> The usual way to get this temperature would be to extend the driver of
+> the SoC thermal controller (LVTS) to its GPU sensors. This series uses
+> the value that the GPU firmware reports instead, because the firmware
+> already reads these sensors.
+
+Makes sense. We also have to do this for clocks here iirc, and the
+shader-present efuse of course. While it would've been nice to have
+the "real" source of that info, proxying it through the GPUEB firmware
+is the most reliable path since we don't know what other clocks and
+things it uses to get those ready, much less the addresses.
+
+> Any read clears the flag that marks a new
+> measurement, so this flag cannot be shared by two readers: a read by
+> one makes the other miss that a new measurement is there. A prototype
+> Linux reader of these sensors often found the flag already cleared
+> without having read it.
+
+Okay yeah that's extra lovely then and reinforces the need to do this
+through the firmware.
+
+> On the test board, the value that the firmware
+> reported stayed within one degree of the average of these sensors.
+
+Is any sensor compensation already done as part of the GPUEB firmware?
+Usually hardware has some factory calibration fused into OTP registers,
+though I don't know whether that's the case specifically for MT8196.
+
 > 
-> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+> Signed-off-by: Alexandre Mergnat <amergnat@baylibre.com>
 > ---
->  drivers/leds/rgb/leds-qcom-lpg.c | 1 +
->  1 file changed, 1 insertion(+)
+> Alexandre Mergnat (2):
+>       pmdomain: mediatek: mfg: Expose GPU temperature
+>       thermal/drivers/mediatek: Add GPUEB thermal driver
 > 
-> diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
-> index 98e39e03b9a1..6c9cbc75bbfb 100644
-> --- a/drivers/leds/rgb/leds-qcom-lpg.c
-> +++ b/drivers/leds/rgb/leds-qcom-lpg.c
-> @@ -1827,6 +1827,7 @@ static const struct of_device_id lpg_of_table[] = {
->  	{ .compatible = "qcom,pm660l-lpg", .data = &pm660l_lpg_data },
->  	{ .compatible = "qcom,pm8150b-lpg", .data = &pm8150b_lpg_data },
->  	{ .compatible = "qcom,pm8150l-lpg", .data = &pm8150l_lpg_data },
-> +	{ .compatible = "qcom,pm7550-pwm", .data = &pm8350c_pwm_data },
-
-This is out of sorting order. Are the PM7550 and PM8350C blocks
-1:1 identical? In that case, you could use a fallback compatible
-
-Konrad
-
->  	{ .compatible = "qcom,pm8350c-pwm", .data = &pm8350c_pwm_data },
->  	{ .compatible = "qcom,pm8916-pwm", .data = &pm8916_pwm_data },
->  	{ .compatible = "qcom,pm8941-lpg", .data = &pm8941_lpg_data },
+> Moudy Ho (1):
+>       dt-bindings: power: mt8196-gpufreq: Add #thermal-sensor-cells
 > 
+>  .../bindings/power/mediatek,mt8196-gpufreq.yaml    |  4 ++
+>  drivers/pmdomain/mediatek/Kconfig                  |  1 +
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c       | 29 ++++++++++++
+>  drivers/thermal/mediatek/Kconfig                   |  9 ++++
+>  drivers/thermal/mediatek/Makefile                  |  1 +
+>  drivers/thermal/mediatek/gpueb_thermal.c           | 52 ++++++++++++++++++++++
+>  include/linux/soc/mediatek/mtk-mfg.h               | 13 ++++++
+>  7 files changed, 109 insertions(+)
+> ---
+> base-commit: f66469d9905b39d2c260a15d7d6db450f4db67c1
+> change-id: 20261115-mtk-mfg-thermal-9f4a7cc786ae
+> 
+> Best regards,
+> --  
+> Alexandre Mergnat <amergnat@baylibre.com>
+> 
+> 
+
+ACK from me for the general approach, as for implementation I haven't
+looked too closely at it but am wondering whether this also means I messed
+up when making the mtk-mfg-pmdomain.c driver a clock provider, instead of
+having a clock provider driver suckling on an auxiliary bus there. Any
+thoughts on whether that should be refactored, i.e. if there's a benefit?
+
+Kind regards,
+Nicolas Frattaroli
+
+
 
