@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CC0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2339606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XswOgbjY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O26JfjAc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XiQ305ho;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bi1ZgMsp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v1ngHaRctd4xAEU6IDOTnuLKMUnWoBN1kJbLv1Cyj3w=; b=XswOgbjYofs7XCTcpODLcWdLI8
-	71ELGCflzONOrC1ejrrem340K+j8+45NNTSiBGvu4P+pi+yWb3uhdo/Mkp8jtFhei5rQAchugs9N0
-	ZzZ140PNnkb7kVKNJbGVRtiVUhDGW3TlCtJXsal16wfCu6/BrZN1wBSIRBWaxVo4Ew6ehyeTe/67C
-	Fjt6fR0SmwF1wddIcyX4cyCD3DXilMlN//Tx/Xw7cYk5cnwSvbd8kN+D+ngELGf3+z2W3XLYluvK6
-	VBYwX5yQUw651jNBs3FOUZI6PefIK7YkkYenB46TiUncDboShDcJfEUtpbij7xNlxv2Zy47x2fEYd
-	X6iO5q0w==;
+	bh=UMRKiRNBvD4nLwtUeBAtTMTJqHSfQP5w1NsZlQ0wfxo=; b=XiQ305ho2f41xMw7UnE0gq2CBi
+	QqxmIS3y4NLkInwM2kgW4UZ0WHAoGkmYgIMGqnT4Iokogxnxp7a6/RzZ5GqLKfkVLaW3LhiSlMteD
+	7rTvmpiK9zILT3ZGTu6Xc4t6k7D65uAUnU1h/i/r/E7p9C5AdkrJP4MXJbL20Q/3j2O168LvmqBj2
+	tAN1V/TuaBLwQj77tZIdnwdUIBKFHnYCfYrY7rYLaRaF3qdBSyp9Ocn10n2Lj+uxIZmR4XeUZswZH
+	aCbO+i/r3z5pAtSFAjHlBosHbzYABC8AwBZ4D93eryuaQioJVheJbC4VEc7/v5A0RPet0V91KLQIm
+	20V6EJTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTIj-00000009AML-2Ibf;
-	Tue, 01 Dec 2026 19:14:05 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYTIk-00000009ANI-3HQ0;
+	Tue, 01 Dec 2026 19:14:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTIR-00000009AGm-2fQg
+	id 1xYTIX-00000009AK4-3fe9
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 19:13:47 +0000
+	Tue, 01 Dec 2026 19:14:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1706F620CE;
-	Tue,  1 Dec 2026 19:13:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9FF95419F8;
+	Tue,  1 Dec 2026 19:13:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152426;
-	b=mRZqYD0+BOZnIBsKnjJ1KII0KE+IbzSitsNaoDz4pwtz0twRXqwMUH+6b3dsnJSVV9M2
-	 UwdfVIbrXnzfjjYQybKH9nflXBuiEOQvTdRClZ+JJACt1OFyDdEOm1vL+aEHJoo5syvap
-	 EX3lyTBVgJeU7zdy3Sk3YPeVGNugnzraBmK7NfLXCfX8SUQNdJM3Wap4PDG1P14cGTdFX
-	 ptQm14gNn2geljieNxeUnW/6pKRTAG+o7loToMBTYSqT93porLauqsHpgGOebAwvbgxwJ
-	 ssB9aeR6A8s2suLlEOMWXOO5jrx1NQTTUK3NQL6cVDF/RKurj/lnt6For8Hfze/eNOw==
+	t=1796152433;
+	b=int0h6aZZtGikQjl7HuWKlKyOXucAB3DioEmxxL8HWuTvXI+Geti9HjxJBhC2WqPm2l2
+	 PxBBqlS/CXpLfbvrfSMB0XDNk/cqRMBUeyvx5sWVkeRxuH3AUkINud0B3ZwZy/q+L57HN
+	 KdmfP/pFOh2fkE10rS423k1ezmKhtVrhRjJam2eluzoX5e/10/jisVcU8OfeKXhUPw00L
+	 Q5JCkuOdcaLLIC+4BZQ+HWrdJL4QiVn1B0afYY3/SuQ4+bXXTA/gk84LJ7HU3VaRrJ573
+	 TQWn68OP/L4akFgt2gJavWDRAtCFZlYMtitIADdGZk5gREAtJUSYUu9lt3trSAy7blA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152426;
+	c=relaxed/relaxed; t=1796152433;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=v1ngHaRctd4xAEU6IDOTnuLKMUnWoBN1kJbLv1Cyj3w=;
-	b=f7dQwgkYWZ7g0ug22hYEyo8vqPs0tlYfqSF5PY55DhthOrD0PmtWwAqqIipATUyg2+tZ
-	 2YhHGsT1uLPZJVotUqlNwsgTxV/GLMw5ylTr4jHnxHAMwP/vFGLKD/7CENGp0sJMPIHza
-	 DKR5Y8LhOkWgLtM9mOK+gtym9BCW+lbGwR9KtAna9oIZREZ611zC2WMCcdhl9CdVTBFaB
-	 mBX6JUcxN3+KrA8RA/3UC+q4l6QeTV3Il6DUkAFa/EXn7RrImH1/xVG4lbG39r6rm2hJV
-	 KClHs68QZZBqoavTTcHhsvV9yt+BtEePHqAs9c6Mk4qwTv2BsP4CqDY/IkzDVQePVkg==
+	bh=UMRKiRNBvD4nLwtUeBAtTMTJqHSfQP5w1NsZlQ0wfxo=;
+	b=LCCFfSZCckIaLwfbfJObpfpXiuf1ZYEzYu8dAASNTYDEQr6HmiOrDhnnL3y6mZo3bLQq
+	 M8xlE97Lhpitopkq6cCdq/G2nNAeLuHPrxgE3kuh/oh1cJRyX6NAH6/HsZkhIuO2audXo
+	 bq+sUkIJbtuFMo0mgnQ1CSYu6/eORwl4X71KSpFS7DmRR76nkzX6X4P2Q2kd7BVQTQcwf
+	 6Cdw/SLcRm2TiGPUrutwPAX5uYveKAXVzTnMbqhXow8JYiVsDPpSqGXjfQK5Uhmytb6dS
+	 jq6+3UF6h4BX3a2CXjPGuilPXq56KNBv9OrELAm3HHwX0JofdlaZG3wqkjpeXY8Bpjw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 294761F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9B5DE1F0089A;
 	Tue,  1 Dec 2026 19:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152426;
-	bh=v1ngHaRctd4xAEU6IDOTnuLKMUnWoBN1kJbLv1Cyj3w=;
+	s=k20260515; t=1796152433;
+	bh=UMRKiRNBvD4nLwtUeBAtTMTJqHSfQP5w1NsZlQ0wfxo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O26JfjAcCAPt2Fp/y93yX+jFRB2qfTY7bnXVwlwuHOKNGQBfhDo53fcVJi4IEvOfU
-	 jOzs6ro6DHZV5RM+d6cgNRCdzmOxKT/plMZPfOrTx+TjaJwkXB7A9APczCTfvwebSw
-	 PxQJ+aVa9XNzs654QlQBEErFFkUCsvzXmbRbS3Y7GjPTKErorRneGYOJ8sKbU4lxuh
-	 6hw3tBLyZvKZX1hO1eRTWt7WKP8i5RzKAG3XLvTOspW+DS95hEBtZsRvF4ZxxhvI+/
-	 oc3zQk8+ub69vcB367GO1AgY5pardZ+4eaH+xcwlztyGdTMQhx73+STp1JeoBslvuS
-	 rkgIRhnmHZ0ug==
+	b=Bi1ZgMspDOZX9sMForHGh6WmC4wBGYuLUqDN2JxbUPfT/YRjVWsmiELXXhwf/Hoqg
+	 miz6hD6pmhgfNYbYZV5VUDmCijVN/gDOKgwFqt/7j+ftxaW2DrxC+5in74Iyu6kUoQ
+	 6MRNRexHVxFCtj5xdOXhJghSEDZtlWvRgK/WwtzSGW3xuY566bWRED/dW5bM130Z2N
+	 GTWZS7lu02KJLFM3MLKe71PO+uZ2U0S73kPsHuo4qGSfuwholOuORY0RdNiZ73Yzc7
+	 +cBLJ85Uo7GOdmuAJaZ6SIJC5w4dt2Y7WItDp77M/wlAGQSqROXVGyp+C50KWsjR9k
+	 OOuBAL3DMRdkA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AD88E4EF9C;
-	Tue,  1 Dec 2026 19:13:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2BBAF4EFA4;
+	Tue,  1 Dec 2026 19:13:41 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:13:37 +0400
-Subject: [PATCH net 1/5] net: rtsn: fix irq name leak in rtsn_request_irq()
+Date: Tue, 01 Dec 2026 23:13:40 +0400
+Subject: [PATCH net 4/5] net: ll_temac: fix rx_skb leak in
+ temac_dma_bd_init()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-net-v1-1-6d9279b0f3f1@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-lpr-net-v1-4-6d9279b0f3f1@mbzuai.ac.ae>
 References: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -97,11 +98,11 @@ Cc: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
  oe-linux-nfc@lists.linux.dev, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152419; l=1924;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152419; l=1871;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=mjrdTwGn/Iae55JwHRw3xlYp0But9ej+P6ekKPtGbCs=;
- b=QhRS3lJIluzrxNx6j/vRlz0iFSZqhPXFceXfpkboiQ14DjlaPB4P4YiMSISWg7bDE2anPmedA
- H9du9gAV1dVAiSgGZ66zUprn28QftzTZVqaJmSG2v+y4FONkhtj1CFr
+ bh=CGpG72bzkVc4Mmt6f+BhsAqEQ6yiANXaaAdiQWg7KgM=;
+ b=q3U+y4FH/VoDhTCo1ioN8WO7zVpQHQV+SCewWZGQUfjUZ9VWOqRFn5UqRZgQf6xkuus944FKs
+ KOMFcev1dW1DvHc6PmX/pka5wpQTfhid3ZHWM0YJs8SBHFIfALZnmlA
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -129,62 +130,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-rtsn_request_irq() runs on every ndo_open and allocates the irq name
-with devm_kasprintf() on the platform device. rtsn_free_irqs() only
-calls free_irq(), so every open leaves two names allocated until the
-driver is unbound.
+temac_dma_bd_init() runs on every ndo_open and allocates the rx_skb
+array with devm on the net device. temac_dma_bd_release() does not
+free it, so every open leaves one array allocated until the device is
+removed.
 
-Allocate the name with kasprintf() and free the pointer that
-free_irq() returns. Also free it when request_irq() fails.
+Allocate the array once in temac_probe(), sized for RX_BD_NUM_MAX, the
+largest ring that set_ringparam accepts, and clear the entries in use
+in temac_dma_bd_init(). temac_dma_bd_release() stops at the first NULL
+entry, so stale pointers from the previous open must not remain.
 
-Fixes: b0d3969d2b4d ("net: ethernet: rtsn: Add support for Renesas Ethernet-TSN")
+Fixes: a63625d2a0e7 ("net: ll_temac: Fix and simplify error handling by using devres functions")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- drivers/net/ethernet/renesas/rtsn.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/xilinx/ll_temac_main.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/renesas/rtsn.c b/drivers/net/ethernet/renesas/rtsn.c
-index f7beeb73eb16..4e4d356f6466 100644
---- a/drivers/net/ethernet/renesas/rtsn.c
-+++ b/drivers/net/ethernet/renesas/rtsn.c
-@@ -514,22 +514,23 @@ static int rtsn_request_irq(unsigned int irq, irq_handler_t handler,
- 	char *name;
- 	int ret;
+diff --git a/drivers/net/ethernet/xilinx/ll_temac_main.c b/drivers/net/ethernet/xilinx/ll_temac_main.c
+index 45d16464c2e8..2ce4f8e944df 100644
+--- a/drivers/net/ethernet/xilinx/ll_temac_main.c
++++ b/drivers/net/ethernet/xilinx/ll_temac_main.c
+@@ -329,9 +329,7 @@ static int temac_dma_bd_init(struct net_device *ndev)
+ 	dma_addr_t skb_dma_addr;
+ 	int i;
  
--	name = devm_kasprintf(&priv->pdev->dev, GFP_KERNEL, "%s:%s",
--			      priv->ndev->name, ch);
-+	name = kasprintf(GFP_KERNEL, "%s:%s", priv->ndev->name, ch);
- 	if (!name)
- 		return -ENOMEM;
+-	lp->rx_skb = devm_kzalloc_objs(&ndev->dev, *lp->rx_skb, lp->rx_bd_num);
+-	if (!lp->rx_skb)
+-		goto out;
++	memset(lp->rx_skb, 0, sizeof(*lp->rx_skb) * lp->rx_bd_num);
  
- 	ret = request_irq(irq, handler, flags, name, priv);
--	if (ret)
-+	if (ret) {
- 		netdev_err(priv->ndev, "Cannot request IRQ %s\n", name);
-+		kfree(name);
-+	}
+ 	/* allocate the tx and rx ring buffer descriptors. */
+ 	/* returns a virtual address and a physical address. */
+@@ -1424,6 +1422,10 @@ static int temac_probe(struct platform_device *pdev)
+ 	spin_lock_init(&lp->rx_lock);
+ 	INIT_DELAYED_WORK(&lp->restart_work, ll_temac_restart_work_func);
  
- 	return ret;
- }
- 
- static void rtsn_free_irqs(struct rtsn_private *priv)
- {
--	free_irq(priv->tx_data_irq, priv);
--	free_irq(priv->rx_data_irq, priv);
-+	kfree(free_irq(priv->tx_data_irq, priv));
-+	kfree(free_irq(priv->rx_data_irq, priv));
- }
- 
- static int rtsn_request_irqs(struct rtsn_private *priv)
-@@ -550,7 +551,7 @@ static int rtsn_request_irqs(struct rtsn_private *priv)
- 
- 	ret = rtsn_request_irq(priv->rx_data_irq, rtsn_irq, 0, priv, "rx");
- 	if (ret) {
--		free_irq(priv->tx_data_irq, priv);
-+		kfree(free_irq(priv->tx_data_irq, priv));
- 		return ret;
- 	}
- 
++	lp->rx_skb = devm_kzalloc_objs(&pdev->dev, *lp->rx_skb, RX_BD_NUM_MAX);
++	if (!lp->rx_skb)
++		return -ENOMEM;
++
+ 	/* Setup mutex for synchronization of indirect register access */
+ 	if (pdata) {
+ 		if (!pdata->indirect_lock) {
 
 -- 
 Git-157)
