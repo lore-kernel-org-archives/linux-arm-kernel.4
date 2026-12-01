@@ -2,98 +2,152 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6513C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 09:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC89606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 09:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TX7L017L;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Mw4Rsa/w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tju/VbH1;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CkwVKZz4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S/iW0UGi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=; b=TX7L017LK263WlnM7o3o9QESd3
-	O1WlH3QKtoYI8Eq3TYYSbn7/bAhxDXvoht5msSpqvvbsgasHua8qPK9/6hH2iT7/jKjhD2veufVay
-	9/nSCCrFQ4zP6ORzfcpLBmCwGInQwJpg6z+aoiUbQ5t302YMdZi4DIFLEKVv9gmrXsSjEXfdnj1ko
-	hvGSEQylAK8hdcbQXkuOsSxO6BuJxORvvho1U4bpIgCTUJiGLNw6Yy/Wm0OZbsdyvYh/Rcdwhm0Ji
-	tQxn+NTvoVVVWe7lZpTqgzXX6OzaBSKcK5j+KdFgXJ27c0dd9XyHugcrmFft1+dL51uJ8LZNqz1Tz
-	WBWLZemg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=kxbgaat70hPuqDFMx7YXYMOCjpoTMBga+BNhgoo86iE=; b=Tju/VbH1twoix1
+	zYC12AEQOcA5aAVCXbr+TKTdKQdiQCH0ycAGmxNISsNU/pEkPWgwZQPSv2KUDL/OzTrz7Y6IEdBZ1
+	mEeSgpMMK9B253JdYgLdEndey9DJF+2DFryVN26jn1cJ6SErV8MJoURFqUNzc55HnoM1J9u6xZHoS
+	6VKoNJhWHY1ZBTZACag1CB5ab0agpsqm2K4CzULTd/TMMrRbeIsBrmNUO+4QLhMkF6R48YF6wfjYi
+	oJ8rAhps4ix4rotIiyM8NDhxXd7ATIELa0fvQDR18RTO2Oes5+d5gHDpGmXBlISu1lHTPkJCSI5CF
+	nRUI5ZdyTCSiba4iLwUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKGu-00000007DNR-0hvL;
-	Tue, 01 Dec 2026 09:35:37 +0000
-Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
+	id 1xYKJc-00000007DwD-1AiP;
+	Tue, 01 Dec 2026 09:38:24 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKGn-00000007DKO-2FzF;
-	Tue, 01 Dec 2026 09:35:35 +0000
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6D4B9201B44;
-	Tue, 01 Dec 2026 10:35:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117727;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=Mw4Rsa/wvzicmdTSyyO2UzKJQCjOPBTyv3cbFn41hVogEEwlg4tpIatqMS4pDDqxcadm0l
-	QuovS+HUqLYKScKj7fLZb9QQ2LGKikS+gJ1/IyC/DtMufKcg4Jj4QFj0UCoFw7fP5ugG1X
-	WmNcWvZAKgu4k+qBeXE8w6AUgOWFFFw43o1FMVnaWZa5Pg0asZm9FEoFsDg+RBj1TwIkup
-	GK17RyOEjiexHQulNOdbDY8hZgLgkHNkFYv+EPqZFiqs6/wD2AFo3WzrLbUvlGupaUaGyH
-	fGrgwCHMvhVmyIiUIeJ1qdqXZPhY8H4DnCNib8RBNxlr+EAGjjwYHuBFA73uUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796117727;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WVFcmYGAAKOUD/GLx5oGIHt1sfn2T9eROV/ocu7eXuk=;
-	b=cI6l3LC43fN9ZQlmh4RHhpB6lOJjruskeIrXcRdHa8JPC6FwvLaa7DDspn8Rn47TMxbRHK
-	5PERB2/dEVXh22eocCXiFPQ2FZhpFuJXZtDuP4mMqvSi4CrESdqFr3L6YMCfspdfkTXUB7
-	wIff0cr4/ophO6otuntI/xM614w2EOjsYPQC4DUqfI3k+sAUdG2sNvoEnhY/J2IpfZtyAS
-	lFlInJRNmCgaJCTTaQem3Rg09dGesefIfVbOfMyGa9kCH9ZAiDGelekB0sajbvEfVIWvg6
-	vtTFso58swEsAspq44UfPlLt3AkSdDzcpBSpfKZHYJbspaaT4sQ4Gkks260c/g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796117727; a=rsa-sha256;
-	cv=none;
-	b=SqeVlprvAe95edQoPu58mpxIRBZj4K5Hm+nEFATZt2lwgSkDIypiXwmlVkH8etLRHgPBsf
-	FOhiyNMYIGJx2Od6J8slNRPtHLw8dH9Nn1IP66vRkuQpK4oHaJxTiha7vSLNc1yPchNZBe
-	K61dGeCVoZsXlD+Ikv9FTUcRkIK2o0KTWUAstaOip92an/wSaUQKVMemGNETsoFTSE5gfm
-	lU/BDSnAe5zYW7IteubN0zv201z9yZRrtrb9Jv8U2lqntrHRnb8IHQQlqa5xUMzIcEvY2N
-	RDbrSfsGoSFFQg3yKrfMlYjeG7fC6eR66+3qyb+qYGI7umAp3UfQrljTgBQnmg==
-Message-ID: <2207b7c56435ea79eef57fb2b2152cd5cbbabf3e.camel@pengutronix.de>
-Subject: Re: [PATCH v8 6/9] phy: rockchip-samsung-dcphy: Name the
- transmitter helpers and ops
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jason Yang <jason98166@gmail.com>, Vinod Koul <vkoul@kernel.org>, Neil
- Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring	 <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley	 <conor+dt@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Guochun Huang	 <hero.huang@rock-chips.com>
-Cc: Michael Riesch <michael.riesch@collabora.com>, Sebastian Reichel	
- <sebastian.reichel@collabora.com>, Bryan O'Donoghue
- <bryan.odonoghue@linaro.org>,  Quentin Schulz <quentin.schulz@cherry.de>,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 10:35:27 +0100
-In-Reply-To: <20261127-dcphy-rx-v1-v8-6-9ddfef99221d@gmail.com>
-References: <20261127-dcphy-rx-v1-v8-0-9ddfef99221d@gmail.com>
-	 <20261127-dcphy-rx-v1-v8-6-9ddfef99221d@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xYKJX-00000007Ds2-0nPn
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 09:38:22 +0000
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B19N8gb4156881
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 1 Dec 2026 09:38:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	kxbgaat70hPuqDFMx7YXYMOCjpoTMBga+BNhgoo86iE=; b=CkwVKZz4+iSLr1jP
+	t77zjiHEjlQwIw09U+2UG/PQTw2PSZSDG5IOlep2hgxBjWzT8+EGKS0JlRhz4i2U
+	/7nTGMUwhae+ni68kqF7OVEytcbHs3xZNg8jTiIkBAQ/TpCo9VJifKxFjWdJYKD6
+	1b1DpOzwK+G9CxTYQR2HvzKSfkbFuDg6XeCUwLnExqkm8BhCGBnNqgt68QqezOPM
+	g8gVrwUUD4fajQSMg2DrXIUWmdaCjoL3K0L0YZ0VhOO3V5SZfh2yKBwOCI7VDiL/
+	ecg2ZGeh0CM5CkDJZf5VApavsPwUbABRQXMU+Z0bWis7+aU0Nb05rQyNuW99ubTG
+	CGCzCw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts1auy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 09:38:18 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b5a5c05993so357806a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 01:38:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796117898; x=1796722698; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kxbgaat70hPuqDFMx7YXYMOCjpoTMBga+BNhgoo86iE=;
+        b=S/iW0UGilir0060TeKatZtZbTpDDxeoEFgxhBGhm9hKpWpeDaoGpdYVo75L55OXF8e
+         rEy4Ft3vuCptEmahN+RqCp3sLSCuPGDeJMZZw8QZ+q4HD2pKbGkP6xRCZd0V1wCqLymd
+         cwLIuJK/qvp7gCwDBBFOcjdafFdB7viObzbr6kQLcCfNKM87g2frtiF9DuLSObydugfV
+         Kfi9FQ++zTfMAeOQ/VN4lxsbcxWKhqYh3eAnGztvfixbizuOLQ2lDUShxFYHyvbZ4bH7
+         gDphgRthMxGTAD1SiyhPypXVfJBnKaRvHTjrdHaOqDumOUJwtIoiBLUL14z5glGGrZVr
+         ftAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796117898; x=1796722698;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kxbgaat70hPuqDFMx7YXYMOCjpoTMBga+BNhgoo86iE=;
+        b=tkl5KKhYLfdy9TsIZNrIkTcUxCnM5NwtROb9XNcl97PPFAXXPh3ydQOma9DAA8v+3H
+         I3qlIP51D04IktYnpx99/SpATtmlvkRv3oO1MwtaqVS6zMnJOaKEwL+XkeN8JBDtXwQF
+         KF5cXIbO1o8WdAuZGkzOBJyUeUeVBTVy8hvo4Tn9o0AzQcaUdv7X3PCQf3EPTnoE3BHa
+         v47u14gumVi2sn3uj5LaGqxTCBISdqhCf/DkPKENNNfCUqVnbWlU7sJymvoXQ0ZsFzKX
+         n1n17fmEeWAgH/xS0GkqooPr3oRiZNpbSbUkIhsIN7jjWYIoGMnQcloNLk743EeKu/G4
+         9Lvg==
+X-Forwarded-Encrypted: i=1; AL+hErF1Ax/HAvPru78naYk8fhoiu2nwtyPuquQvjfvIv3EMFRLxyg2y9menrmmoAxrHo6Nsoqtd5G91uB/G1hljnArF@lists.infradead.org
+X-Gm-Message-State: APuU4Z+75IuwndZFqwD7+GPLQjb3R0OoXsXUXy1YZ7K0iba0dRvY6vBm
+	BQZ4rDCxfJzIvQlVuqHMDvoU4lUn+erC4LIi1A4Loz7x/So50pLsn6N4Udn+Xd7X7KGsjQA+tck
+	CT+vNGVH3NFIAJs6VheN4nnZKx2ZfNXqBhrC5T8LbwDjN3j5+8Khux+65nF/wyHvEVr6rPL8Oic
+	c2ClkWZ+aK6g==
+X-Gm-Gg: AZFdTZd+LyuN5hzOaxwFGxTeBBdZpJxU0pEhDmt409w3Yq+fS/Cs+SKC0yH6q/9f+3p
+	A1yUfOtJodJFK55VpWOEk421KiTQgd79YcKKnTKgMBDGNMgpBI0WM353y0mYCV0WLWtjczxmL5J
+	8qfjPC7zGScG7rL256CDFoDaMIZUdKYoYneJQTtquVFXKtnHtk8OIk9CCQbs9rebtPUfZw3lomL
+	939oBOZuvQX70kvcObX+/PHZ/v6PjC4NGQUEfnDoY5JhsoFEZwI5Ezq0VF/7g8gSBbAdpyyo+Xi
+	UUCPjXIrdZ35Fh5va1nm4pjnHfMm1KgTC5AYgM48+tTHU5VgRqlsx5QFmO+6THswt6dsKWaS97g
+	mTLhiAOKAsdgfuseDEsHq+yoTvOTR9zT7JAps16D6OKK+ov0jkDrgLeBUTjThyEmvrawxcsBEXW
+	2kVif+Szc=
+X-Received: by 2002:a17:90b:1d03:b0:3ae:898e:a123 with SMTP id 98e67ed59e1d1-3b41c8ff729mr37621192a91.14.1796117897962;
+        Tue, 01 Dec 2026 01:38:17 -0800 (PST)
+X-Received: by 2002:a17:90b:1d03:b0:3ae:898e:a123 with SMTP id 98e67ed59e1d1-3b41c8ff729mr37621171a91.14.1796117897499;
+        Tue, 01 Dec 2026 01:38:17 -0800 (PST)
+Received: from hu-vjitta-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7c6513sm28361475a91.4.2026.12.01.01.38.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:38:17 -0800 (PST)
+From: Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 15:07:13 +0530
+Subject: [PATCH v6 3/3] iommu/arm-smmu-v3: Enable contiguous hints for LPAE
+ page tables
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-iommu_contig_hint-v6-3-674811c372d5@oss.qualcomm.com>
+References: <20261201-iommu_contig_hint-v6-0-674811c372d5@oss.qualcomm.com>
+In-Reply-To: <20261201-iommu_contig_hint-v6-0-674811c372d5@oss.qualcomm.com>
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+        Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796117884; l=1056;
+ i=vijayanand.jitta@oss.qualcomm.com; s=20260301; h=from:subject:message-id;
+ bh=swQyxh9Z1tLhZzHTiZ70b5IMu0koRMw/89ymn/Kr+10=;
+ b=hzpB6uu4vKf8cqnkqE6AbcaWCch1VdduyhC2pKqiEBg0+dQcEK84GzLL3XQp9RZGfPvPWdEqY
+ CIA60YByqTIBzOd9ynB4C0MH4sc8LSt06WVCvzqfvvnIrYY6+6GRQUF
+X-Developer-Key: i=vijayanand.jitta@oss.qualcomm.com; a=ed25519;
+ pk=Lpi7Cs3wHe8KZtqvyci7FTOLzsKpEHKGCaPNZw+1zRI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX25JrNEscAXtG
+ X39lUfOY7gyFN7IvkaTo5P3lbcNuPhR4fL5BklmxmLq3xwakVrfnbyaYC0+AaSb6rM5MakVPQiB
+ OdjETQd+OF7imdTKKqsesyjfnT7gK/8GamHNPZHmeoTXz6E4x4Cp5G5gH9raT23LK/OoJN32Fk2
+ u5kuE+Nwgo+XfZ5w1yec/6U9+TDr4pkQWrCGX9tLWqEU1QzM5yztaHqh34vTg8pJMm8tsMyqlAb
+ iqpOfyema9jnUzzWRAebnR3usGgnRnWkQuveVu51I1sCgQYxfMTTG64U8DNhYbfcnktEaqYcR41
+ CYOnMoFWQuwbmHgtdc1d1h8OfaOBCiQ/pVO9FL+2AIDc5Bc5qEd36BSLrbrmz9pncVDnwc9YA0p
+ IX7dpeFxIHDGrUdBAML8urwQFglTYE8rWUXAzYiUGIxUutGCGiiIowEPshOGnwxeACQoiPsA+37
+ HJsyBI5m8twNBBns5Tw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX3z5Q+JImb2+G
+ s7NPiAa4kVo6SMX6K0BpyMZXQ8oLs6Qh2xLVmTD/xfKJtEpqeXCGzaLnpc0HkiVQ5zOroTlYFyJ
+ ylgvHQ4vc4zjfhwL9RWh7CaR6oHLb00=
+X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0e958a cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=683lo2W1wTzxAyp6ci4A:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: owTV8rR0aZW_PdhPTEwCt-xZr0oBrQsY
+X-Proofpoint-GUID: owTV8rR0aZW_PdhPTEwCt-xZr0oBrQsY
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010038
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_013533_366695_79C0BDF8 
-X-CRM114-Status: GOOD (  13.81  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_013820_223264_40D6446D 
+X-CRM114-Status: GOOD (  13.94  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,56 +158,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fr, 2026-11-27 at 15:47 +0800, Jason Yang wrote:
-> The block is a combo PHY: it exposes a transmitter and a receiver, and a
-> later change registers one struct phy for each. Prepare for that. Give
-> every helper that programs the master lanes a tx_ prefix, and move the
-> phy pointer, the lane count, the master reset and the PLL state, which
-> only the transmitter uses, into a struct samsung_mipi_phy that the
-> receiver can have one of too.
->=20
-> Name the phy_ops and its callbacks after the transmitter as well, so
-> that the receiver can bring its own rather than share these.
->=20
-> No functional change intended.
->=20
-> Signed-off-by: Jason Yang <jason98166@gmail.com>
-> Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
-> Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 =
-2-lane IMX219, CSI0 2-lane OV5675+DSI
-> ---
->  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 193 ++++++++++++----=
-------
->  1 file changed, 103 insertions(+), 90 deletions(-)
->=20
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/=
-phy/rockchip/phy-rockchip-samsung-dcphy.c
-> index d6acc3e2d448..7a62db810d4b 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-[...]
-> @@ -1596,9 +1608,9 @@ static int samsung_mipi_dcphy_probe(struct platform=
-_device *pdev)
->  	if (IS_ERR(samsung->pclk))
->  		return dev_err_probe(dev, PTR_ERR(samsung->pclk), "Failed to get pclk\=
-n");
-> =20
-> -	samsung->m_phy_rst =3D devm_reset_control_get(dev, "m_phy");
-> -	if (IS_ERR(samsung->m_phy_rst))
-> -		return dev_err_probe(dev, PTR_ERR(samsung->m_phy_rst),
-> +	samsung->tx.phy_rst =3D devm_reset_control_get(dev, "m_phy");
+Enable the ARM LPAE contiguous hint for SMMUv3 stage-1 and stage-2
+page tables. The LPAE allocator derives the effective CONT mapping sizes
+and publishes them in the domain page-size bitmap.
 
-Please don't use devm_reset_control_get() anymore. Use
-devm_reset_control_get_exclusive() directly.
+Dirty-tracking stage-1 domains also request the feature, but the LPAE
+allocator gives ARM_HD precedence and disables contiguous hints there.
 
-regards
-Philipp
+Signed-off-by: Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>
+---
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+index 5732f3ba0122d..2126e91244e8b 100644
+--- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
++++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+@@ -2928,6 +2928,8 @@ static int arm_smmu_domain_finalise(struct arm_smmu_domain *smmu_domain,
+ 		return -EINVAL;
+ 	}
+ 
++	pgtbl_cfg.quirks |= IO_PGTABLE_QUIRK_ARM_CONT_HINT;
++
+ 	pgtbl_ops = alloc_io_pgtable_ops(fmt, &pgtbl_cfg, smmu_domain);
+ 	if (!pgtbl_ops)
+ 		return -ENOMEM;
+
+-- 
+2.34.1
+
 
