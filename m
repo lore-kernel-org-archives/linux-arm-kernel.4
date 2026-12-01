@@ -2,46 +2,46 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312A4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B447606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LmUk72Fw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ojH5vv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y3d6o5uG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FXNqXvo/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3Kbsad6WZYW/MRQMkgcC40veuOWfbNrTDdNbCl362cY=; b=LmUk72FwsS5nj9
-	3oKQ3zY2ZVZTNvP9+j1Xk+FkCgs1gUU7fdfJY/JWVRoqfcpxApuP+3mGWrffHetsYbA3JO60GNprz
-	RQa1JnSGEHyN1qut+uG6hPtfR4QX/WRSFBDGzxBlxsYX2cSuMTnzjYLW4ppd53W2cwacF/xkj6akv
-	P/yBK17y/74LE3bXG8VD/c+5dugkCN/L+bS9OxiHxKhy6w59witIwHy1dvwyO0X45YiovcMJq9oMH
-	zPavwZY9VkHdKEhNZCULAmgzQEHtAL8C8LEr+MKin2Y8idRijWEJJJWacff9+ceh7yqdWDMYz2h3Q
-	7eHtg48zxWkhoA+h+sgQ==;
+	List-Owner; bh=02EoNYzm02/bgARBBVzIhOL2s122D3CcCKO90ckJYg4=; b=Y3d6o5uGMhmis2
+	/1JBb8G7DLdUK0zTKQp3mbXK65J6AV3Mjz6dayb1b/VGA0ZuRsNworFPQAgv3iZYbGi9EC1PksMWX
+	T8sYN07k3+y2kcwkTYGn9i80K2pcFKrXHVRUQaV0u9/TJhA7vNoMWagsBR1onmddBWyq/oR7T+5Mv
+	6WO5WktZkIPwAxML1m7Ehlvs6QhHPDWrtiSYSXBZjUg7dMIvFmZ+Qzh8WpW+SLiVNY3xXYyw/VZZ6
+	3X0iSUE7I4SM1FyaLtNljnO61i01t94K9EPyOkHhT6bN2KC5jtr0tGsATsA1U44R7dzanfbssShXO
+	VBUKNsPaRCopEQbvqqZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFQA-00000006Xok-1AIj;
-	Tue, 01 Dec 2026 04:24:50 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYFQN-00000006Y5P-3FGs;
+	Tue, 01 Dec 2026 04:25:03 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFQ0-00000006Xdm-2Ydj;
-	Tue, 01 Dec 2026 04:24:41 +0000
+	id 1xYFQI-00000006XzF-199W;
+	Tue, 01 Dec 2026 04:24:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5E4C140BAE;
-	Tue,  1 Dec 2026 04:24:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A871F1F00897;
-	Tue,  1 Dec 2026 04:24:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AE569611F6;
+	Tue,  1 Dec 2026 04:24:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E9C1F00927;
+	Tue,  1 Dec 2026 04:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796099080;
-	bh=3Kbsad6WZYW/MRQMkgcC40veuOWfbNrTDdNbCl362cY=;
+	s=k20260515; t=1796099097;
+	bh=02EoNYzm02/bgARBBVzIhOL2s122D3CcCKO90ckJYg4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T+ojH5vv7kLcUewA8HWNuvCY54cKtEfTTQqlgE/Uk1Y5nBrJdVlggjg/rWYX29nat
-	 Ln93mbMc7WNcDT2NW00oOJGfCUfVOQKjZXZn5n3L8nTR/LC0IIDgb/E9ekTHYTiJ5E
-	 7dazJerWUmoAX0dSpBcrfK8Ly+CF5mNRzjeGFmsngEQIOOvbQ5LwVuEFYmjTBMypbn
-	 TR1hzHG2F4Jn8esKohKm2ltzLAe5gax3hU1SBVK09Tq3eEvns+ehurBWstJnsA5LJo
-	 kiA2MbhLCA/59n1JblvvkDWGbai5OHkQvAam1cqaRXMPxVY00U2ASqOxjKpZh2t1Zv
-	 Rq11cV+dGX38w==
+	b=FXNqXvo/sakV6sB/viRSH4HiRzimUgzet5eqUcgFPr4W1NurDzbfCsqXzsutIQTH+
+	 cljn26KVD4RmJS5dy4klPzOGJT2Tui6ggC0NAQTRwfI35neCh2iqvdO2uOFx8o1/Wq
+	 xhEPB4TJnhaitZDcfTGF/GQ7T9K4W0t5QoWJoYMdB9sohxS20DSO153BUJ661FFqvZ
+	 5vmXAuXwMUnraYp1jGTYjGHce7eGwG2UUcm3WQ8M6D1VxrTRKRoprQnTPkNEzvxrzY
+	 co/IhiAMQR0NwZiuRnyQ1mU4b3HkSJj65rrdCgpwQwfHu7BShoxuVlL8GvL4+k1UVr
+	 XhoqCuHVDcJCw==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -74,9 +74,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 08/22] srcu: Mark the fast notrace read-side helpers notrace
-Date: Mon, 30 Nov 2026 20:21:47 -0800
-Message-ID: <20261201042201.3199928-9-song@kernel.org>
+Subject: [PATCH v3 09/22] arm64: Mark the preempt count helpers notrace
+Date: Mon, 30 Nov 2026 20:21:48 -0800
+Message-ID: <20261201042201.3199928-10-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -101,85 +101,76 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-srcu_read_lock_fast_notrace() and srcu_read_unlock_fast_notrace() are
-used by tracepoints, and their comments say they cannot be traced. They
-are plain inline functions, as are srcu_check_read_flavor() and the
-Tiny SRCU versions of __srcu_read_lock_fast() and
-__srcu_read_unlock_fast() that they call. An out-of-line copy of any of
-them is untraced only because inline implies notrace.
+ftrace_test_recursion_trylock() reads preempt_count() to find the
+current context, and preempt_disable_notrace() and
+preempt_enable_notrace() use __preempt_count_add(),
+__preempt_count_sub(), __preempt_count_dec_and_test() and
+should_resched(). On arm64 these are plain inline functions. If the
+compiler emits one of them out of line, that copy is untraced only
+because inline implies notrace, and tracing it would recurse before the
+recursion check takes effect.
 
-Mark them notrace explicitly, as srcu_read_lock_notrace() and the Tree
-SRCU __srcu_read_lock_fast() and __srcu_read_unlock_fast() already are.
-No functional change.
+Mark them, and preempt_count_set(), notrace explicitly. The x86 and
+generic versions are __always_inline. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- include/linux/srcu.h     | 8 +++++---
- include/linux/srcutiny.h | 5 +++--
- include/linux/srcutree.h | 2 +-
- 3 files changed, 9 insertions(+), 6 deletions(-)
+ arch/arm64/include/asm/preempt.h | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/srcu.h b/include/linux/srcu.h
-index 36f4c6445642..fab834f2d870 100644
---- a/include/linux/srcu.h
-+++ b/include/linux/srcu.h
-@@ -487,7 +487,8 @@ static inline struct srcu_ctr __percpu *srcu_read_lock_fast_updown(struct srcu_s
-  * Used by tracing, cannot be traced and cannot call lockdep.
-  * See srcu_read_lock_fast() for more information.
-  */
--static inline struct srcu_ctr __percpu *srcu_read_lock_fast_notrace(struct srcu_struct *ssp)
-+static inline struct srcu_ctr __percpu notrace *
-+srcu_read_lock_fast_notrace(struct srcu_struct *ssp)
- 	__acquires_shared(ssp)
+diff --git a/arch/arm64/include/asm/preempt.h b/arch/arm64/include/asm/preempt.h
+index 75a592b7f47f..d371e09c1521 100644
+--- a/arch/arm64/include/asm/preempt.h
++++ b/arch/arm64/include/asm/preempt.h
+@@ -7,12 +7,12 @@
+ #define PREEMPT_NEED_RESCHED	BIT(32)
+ #define PREEMPT_ENABLED	(PREEMPT_NEED_RESCHED)
+ 
+-static inline int preempt_count(void)
++static inline int notrace preempt_count(void)
  {
- 	struct srcu_ctr __percpu *retval;
-@@ -651,8 +652,9 @@ srcu_read_unlock_fast_updown(struct srcu_struct *ssp, struct srcu_ctr __percpu *
-  * Used by tracing, cannot be traced and cannot call lockdep.
-  * See srcu_read_unlock_fast() for more information.
-  */
--static inline void srcu_read_unlock_fast_notrace(struct srcu_struct *ssp,
--						 struct srcu_ctr __percpu *scp) __releases_shared(ssp)
-+static inline void notrace
-+srcu_read_unlock_fast_notrace(struct srcu_struct *ssp,
-+			      struct srcu_ctr __percpu *scp) __releases_shared(ssp)
- {
- 	srcu_check_read_flavor(ssp, SRCU_READ_FLAVOR_FAST);
- 	__srcu_read_unlock_fast(ssp, scp);
-diff --git a/include/linux/srcutiny.h b/include/linux/srcutiny.h
-index 47a368f945e3..c6f9ff9e1557 100644
---- a/include/linux/srcutiny.h
-+++ b/include/linux/srcutiny.h
-@@ -114,13 +114,14 @@ static inline struct srcu_ctr __percpu *__srcu_ctr_to_ptr(struct srcu_struct *ss
- 	return (struct srcu_ctr __percpu *)(intptr_t)idx;
+ 	return READ_ONCE(current_thread_info()->preempt.count);
  }
  
--static inline struct srcu_ctr __percpu *__srcu_read_lock_fast(struct srcu_struct *ssp)
-+static inline struct srcu_ctr __percpu notrace *__srcu_read_lock_fast(struct srcu_struct *ssp)
- 	__acquires_shared(ssp)
+-static inline void preempt_count_set(u64 pc)
++static inline void notrace preempt_count_set(u64 pc)
  {
- 	return __srcu_ctr_to_ptr(ssp, __srcu_read_lock(ssp));
+ 	/* Preserve existing value of PREEMPT_NEED_RESCHED */
+ 	WRITE_ONCE(current_thread_info()->preempt.count, pc);
+@@ -41,14 +41,14 @@ static inline bool test_preempt_need_resched(void)
+ 	return !current_thread_info()->preempt.need_resched;
  }
  
--static inline void __srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percpu *scp)
-+static inline void notrace
-+__srcu_read_unlock_fast(struct srcu_struct *ssp, struct srcu_ctr __percpu *scp)
- 	__releases_shared(ssp)
+-static inline void __preempt_count_add(int val)
++static inline void notrace __preempt_count_add(int val)
  {
- 	__srcu_read_unlock(ssp, __srcu_ptr_to_ctr(ssp, scp));
-diff --git a/include/linux/srcutree.h b/include/linux/srcutree.h
-index 93b76e543894..8ca6ae6a74ad 100644
---- a/include/linux/srcutree.h
-+++ b/include/linux/srcutree.h
-@@ -381,7 +381,7 @@ __srcu_read_unlock_fast_updown(struct srcu_struct *ssp, struct srcu_ctr __percpu
- void __srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor);
+ 	u32 pc = READ_ONCE(current_thread_info()->preempt.count);
+ 	pc += val;
+ 	WRITE_ONCE(current_thread_info()->preempt.count, pc);
+ }
  
- // Record SRCU-reader usage type only for CONFIG_PROVE_RCU=y kernels.
--static inline void srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor)
-+static inline void notrace srcu_check_read_flavor(struct srcu_struct *ssp, int read_flavor)
+-static inline void __preempt_count_sub(int val)
++static inline void notrace __preempt_count_sub(int val)
  {
- 	if (IS_ENABLED(CONFIG_PROVE_RCU))
- 		__srcu_check_read_flavor(ssp, read_flavor);
+ 	u32 pc = READ_ONCE(current_thread_info()->preempt.count);
+ 	pc -= val;
+@@ -75,13 +75,13 @@ static inline int __preempt_count_sub_return(int val)
+ 	return pc;
+ }
+ 
+-static inline bool should_resched(int preempt_offset)
++static inline bool notrace should_resched(int preempt_offset)
+ {
+ 	u64 pc = READ_ONCE(current_thread_info()->preempt_count);
+ 	return unlikely(pc == preempt_offset);
+ }
+ 
+-static inline bool __preempt_count_dec_and_test(void)
++static inline bool notrace __preempt_count_dec_and_test(void)
+ {
+ 	/*
+ 	 * We must load the combined 'preempt_count' after decrementing
 -- 
 2.53.1-Meta
 
