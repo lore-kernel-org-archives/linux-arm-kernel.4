@@ -2,91 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A57606A68F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6666F606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SDOdvaWM;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ovn44VHC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jq5rL9Qf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kYjt4Qj+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=L80cFBmwg1c3A1WoD5qFzXotf/qlD1t/FF9rRRBu4Ag=; b=SDOdvaWMOywgiwtgKYP+2s5px8
-	2r8gw9ATHuNTC1Hey7zZkJfwEDt2lL/cBzJUIwqQ0rrGnSCHbl+VS8fwQv/1WnHg6YngEygrfOxmD
-	KVVBCG2J/vHJ1BlEjONHmUXPg6u+XHrT/CvbuEnPb6Vlv23YbJgnfNtCSCLk8/7qdgJE6bUbpfr1S
-	cV+eswUgCliDN3RFXbVhXWkbV0WmlChWZemRIh+1f22sSyxlPoU7AUAlgSf15I0Z4iuYb3DVKPjSX
-	QdowtKAa4QCiCNOUoQjXKZZIa930pLlFRzOBHUFGHoM8uWvux7hgUQfMjH1d41sSrJtVMrKQiINEk
-	U9v2WRHg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From:Reply-To:
+	Cc:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=; b=jq5rL9QfhyNVeb
+	q0yWToXRBm+PSp7zsN27vQjcAdHCrJVRiruYITWIrcUltMotoZ60e+X+bucEZg8CFU3CDabOxPPwh
+	0noFkA/9yfUBCrlfy+Eu8ZpZxnunAAJ9fmxJ063n1A5TcxHOB8qEgb4rFJpJXef4d5EDxI4qMIGPz
+	ragJBS1sM/D+LVNrtyQYJgfTeSPLqRlwKqBfSazGqRmT2YMX1CDPRuqWZMPZouzov7nXmtpTjBicM
+	EUT9TI9pR7vjfia5spp6ik3odxDqH0Xlp5j7ttCnxpUvNC8tuXyXCxF3lxo76dTV2FyW5qrBWzLXo
+	YhYzj7ocFKRVBNd5EhBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPSx-00000008UDo-3Tsi;
-	Tue, 01 Dec 2026 15:08:23 +0000
-Received: from mail-pl1-x645.google.com ([2607:f8b0:4864:20::645])
+	id 1xYOAB-00000008Isx-3q6N;
+	Tue, 01 Dec 2026 13:44:55 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYPSq-00000008U5D-1UjW
+	id 1xYOA4-00000008Ig9-3eEb
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 15:08:17 +0000
-Received: by mail-pl1-x645.google.com with SMTP id d9443c01a7336-2f03a137f6aso101648525ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 07:08:15 -0800 (PST)
+	Tue, 01 Dec 2026 13:44:54 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7020626f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 05:44:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796137695; x=1796742495; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L80cFBmwg1c3A1WoD5qFzXotf/qlD1t/FF9rRRBu4Ag=;
-        b=ovn44VHCWZSZxYI2TJiVWc8Jp8QwS3AEasCXK0IwMNpkvarHppvbbkO7wuzkKeDuZk
-         KJtgRXsAnflr4Ol6ivU7CHNzzUFP8e9VLIBzG3tQY3l+9sgUcCGXt9X2Sa5xgNwiwMfU
-         e5TKJrchKpMupPz0FERVjZmfO6t9nsTtkAXjqqUFKg+f+MZTpR6jJAuG4REoEVDWdHVo
-         dPC3ZCFlx4EeWw69Z6T8u80MgEwvGjS5ADeMxu+WpKBp67tDaHxFcztWfnJgtsXPxuXj
-         /2lU9PcLxxP/Zl9OVCnhVN0xn/wP082FKfbTl0DFxdMma04Q/S5dnLYK4aJYMCBneyNr
-         cBog==
+        d=gmail.com; s=20260707; t=1796132687; x=1796737487; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
+        b=kYjt4Qj+5RWUYscLAiFRUFEnmNzTGfttjCvzlEd1BSjE8tsUkKCa3LIWRa9UpeqoG9
+         axAYIky7aVjTBJA8KcAiuJwS55B6E4CeGvsEMndrx2d65lr4PYYEBqxZbNPJUvcvmXMO
+         4zpkpDoNfPSq1IJx8WQ3LJTS3ByNf6UfjDbx14Rques/stsGqUEInCDpllqSAflFnB4R
+         hf3me1qaWCTgGLL+pJzTEVNvQRKretxePIIJU97IyLewzYRqOestbfbfPoTxXbow1/FT
+         m97+283xjNN71MXZVTCTeBqKvzBWodbeHdhpAm1uxc7ttULcRS8aEd7gZ07FoH80kq9C
+         BwDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137695; x=1796742495;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L80cFBmwg1c3A1WoD5qFzXotf/qlD1t/FF9rRRBu4Ag=;
-        b=gkKhvbJUPt17LxWn2eeIRm4ZH4EhIGEvaIUO3Ll17+ZZ4xKxONwAI6Osa6y/Qy7oY2
-         6ZQlFYUeQefD/sQz/dA7b83A1QdieQBibzRZMZAY74Za9xIdutdcxHofxw9Sid8ZQJGc
-         HmXhgB9512YMUPqsexMYnVq2S4W6n1jCn67cTEphmc7FxoP29XxGzPEppY9ycx4jhKTH
-         oObzEu+ivDqm13WYUAYDIyajenk3qf6LzApJKIVM2FDG5syTzPRgRCShGlzyrw+GQ/8g
-         0zyHw3/I3kd3CAik48bW70LNnM9/jpdzyeFWwQa+Z6ErqVHENCvQ5CAJaYjmWfUuefXQ
-         349g==
-X-Forwarded-Encrypted: i=1; AL+hErEjd7LW0WZ+Tx+N0KBH1Ueu+g8DF6BzWDoTA0KpaNFnl3BUuPbRz0B2hgG27UWC3w6tRkT7yLal3LB7JkOhI0YW@lists.infradead.org
-X-Gm-Message-State: APuU4Z+bQfh72RUA4ZoZ4O6G1Ji2hCLqbzyTUJI5znn6UNYGj4LflxFb
-	Y3doVSmV0hkySwTwsw44eERDl87o/Yri7mx3pOQj5ele58BndE/rY9/wouKuZcwmNg+ZgwpF36I
-	zmNUEULYMDqrQnlUaLh+R6g==
-X-Received: from plbmb6.prod.google.com ([2002:a17:903:986:b0:2e9:84f0:65ba])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:d2cf:b0:2ef:dd60:39d1 with SMTP id d9443c01a7336-2f03ede9407mr416551445ad.0.1796137694637;
- Tue, 01 Dec 2026 07:08:14 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:07:50 +0000
-In-Reply-To: <20261201150801.2239894-1-jthoughton@google.com>
+        d=1e100.net; s=20260707; t=1796132687; x=1796737487;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=a3qc/G/RDLU98Xe7ZrCYviL6/Yx/Bun/ETjqxqUw170=;
+        b=b4x4MwrPwazH96ueJd6zO3LBvFcUzdum2MSXeZSBZUFmfdTwVMTIqCrPIOnm4vJgIK
+         XrVBmAwNX+MGYsydrHdBrqTtiiE6UATaJPe12uG1lzEsnWH3DgemcOODFzSva8aIBthJ
+         HlmHe/ffDyuwuJPNmxX522iv9FjPArif9rQztjeYIvpNvFMDrWxDMc0GzT4113loieCw
+         if6XCYYvaOjuhfIJuXSg8MGizSkFK6Qoi/EsGayzz3yVJg3CMUFycJ8AP1NhYDglf6nw
+         KRkhrBZ9W0W9uOB4Wq5S3J0hsosXFRgbV1Flfkggjl4JC2DEsC/0dOiYK/JnxHwajKaJ
+         E9lw==
+X-Forwarded-Encrypted: i=1; AL+hErEa7ORAUu8EfVxIymtE2v5dtNHyKLpoCvODyoI4OjfiIYiehSAyf/GVny3De2Bll86YndsUkhtvsp5+/2WZYc5X@lists.infradead.org
+X-Gm-Message-State: APuU4Z97nc1z1Xkzcwn+79upWEG/EAVTF/wgtbN/o240ERA4VrxQd/II
+	tFwSY+Qa9PL1Q2ETIpAfW46frrD5rFv6jjHu2NKya/PBpyYkhsNHXrvC
+X-Gm-Gg: AZFdTZdyNgoo1L26lDpBWWv1bVj6kw7DsLAZmhrf2yHgC2qh+I5DAGS8uy8sG3fWUyY
+	wqzmnaVGC86h69PDfqkDIt4OzTLAaWjp3LiVXfB6F0j2vZq74gCl5WYUFPspBHH0VM/OgzPXG2q
+	RT4DRM2EGqe2fc7h0dzZp1W7igb2iZ7oT/x2OQ9UfElX7nP8DNTO+yLxn+TBG1QHyEgVMghTPIl
+	pcdbzi99cMnoC6VNpsPsUz9K3PR8lR4L9l72yJ5336PW7KYqvLKzvg+5bwoy7YJQQxLtomj6pyv
+	50x9FWzz/0PnpbEGjIA789ZIu8i+yH/g3Szt8OF8KfhPP7FZlpJ4ETWue0uo2bpjc6kxpFhCYRw
+	sehm+9Kv4cSyeoJWel6LQ2T9Z+ssugqpwOH13BbveztNDhZ6NB8UA0lh2iVeasiTWVEL0inPca8
+	NxDouQ1y7hBG/cThHXJUi4HDjnmP39zQdlyr9Wp87UPOzNwSwJkpE9FCsiGzHYqy/UJvwJIZ+Rd
+	1L/FU8YC3qkfoA6ZyvUPRfRUjhPgXCReeHVsIhIkTcp4uMU6MqF9Qk8qgL52Wh4Gp6eMIP5maXc
+	kr9Khm+uJ6JlVpOSufdq2ikyqfkcWhBewutzuYjkujCUDA42OI9RiDp61y19Omsk5HLE7T8ZiBU
+	/EFTtOWo41q4VE+R8Pg==
+X-Received: by 2002:a05:6000:4616:b0:4a8:cf12:6f34 with SMTP id ffacd0b85a97d-4abaab6318fmr71336179f8f.4.1796132686847;
+        Tue, 01 Dec 2026 05:44:46 -0800 (PST)
+Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm70195987f8f.4.2026.12.01.05.44.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:44:46 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ahmed Naseef <naseefkm@gmail.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH net-next v6 6/6] net: phy: mediatek: add calibration logic for AN7583
+Date: Tue,  1 Dec 2026 14:42:07 +0100
+Message-ID: <20261201134415.137116-7-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261201134415.137116-1-ansuelsmth@gmail.com>
+References: <20261201134415.137116-1-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261201150801.2239894-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201150801.2239894-9-jthoughton@google.com>
-Subject: [PATCH v4 08/18] arm64: Add bbm_through_af capability
-From: James Houghton <jthoughton@google.com>
-To: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Kefeng Wang <wangkefeng.wang@huawei.com>, Nikos Nikoleris <nikos.nikoleris@arm.com>, 
-	Linu Cherian <linu.cherian@arm.com>, Mark Rutland <mark.rutland@arm.com>, 
-	David Hildenbrand <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Nanyong Sun <sunnanyong@huawei.com>, Yu Zhao <yuzhao@google.com>, 
-	Frank van der Linden <fvdl@google.com>, David Rientjes <rientjes@google.com>, 
-	James Houghton <jthoughton@google.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_070816_413743_3B19F2EC 
-X-CRM114-Status: GOOD (  22.81  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261201_054448_974799_6F04C7A5 
+X-CRM114-Status: GOOD (  19.86  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,157 +117,347 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-HVO requires BBM Level 3 for the block -> table transitions when
-optimizing the vmemmap, and it requires hardware AF management to avoid
-taking page faults on the !AF translation that is installed as part of
-the RW table -> RO + new OA table transitions.
+Similar to Airoha AN7581 Switch PHY also the Airoha AN7583 SoC
+requires dedicated calibration and tuneup to make EEE correctly work.
 
-Call this requirement "BBM through AF"; i.e., all CPUs support BBM-less,
-in-place TTD updates. All CPUs must support it for the kernel to use it,
-and BBML3 support may only be known from a CPU's MIDR, so model this as
-an early local CPU feature: it is checked on every early CPU, and if it
-is enabled, late CPUs that lack it are rejected.
+Airoha AN7583 differ from AN7581 by having a dedicated table for
+calibration and additional EEE logic tuneup.
 
-It may seem odd to check for HVO support directly in bbm_through_af().
-If this weren't done, any system with mismatched HW AF will no longer be
-able to start late CPUs that are missing HW AF if all early CPUs have HW
-AF (and BBML3).
-
-This depends on HVO enablement not changing after boot, so select
-ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO.
-
-To know whether HVO has been requested, parse hugetlb_free_vmemmap= here
-as well. Early parameters are parsed in setup_arch(), before the boot
-CPU's features are detected, and all early parameter handlers with a
-matching name are called, so this does not interfere with HugeTLB's own
-handling of the parameter.
-
-Signed-off-by: James Houghton <jthoughton@google.com>
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- arch/arm64/Kconfig                  |  1 +
- arch/arm64/include/asm/cpufeature.h |  5 +++
- arch/arm64/kernel/cpufeature.c      | 50 +++++++++++++++++++++++++++++
- arch/arm64/tools/cpucaps            |  1 +
- 4 files changed, 57 insertions(+)
+ drivers/net/phy/mediatek/airoha-ge-soc.c | 252 ++++++++++++++++++++++-
+ drivers/net/phy/mediatek/mtk.h           |   1 +
+ 2 files changed, 251 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..4cce60c2de66 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -61,6 +61,7 @@ config ARM64
- 	select ARCH_HAVE_ELF_PROT
- 	select ARCH_HAVE_NMI_SAFE_CMPXCHG
- 	select ARCH_HAVE_TRACE_MMIO_ACCESS
-+	select ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO
- 	select ARCH_KEEP_MEMBLOCK
- 	select ARCH_MHP_MEMMAP_ON_MEMORY_ENABLE
- 	select ARCH_USE_CMPXCHG_LOCKREF
-diff --git a/arch/arm64/include/asm/cpufeature.h b/arch/arm64/include/asm/cpufeature.h
-index 7d7b8eb7f72f..4434bec2cbd5 100644
---- a/arch/arm64/include/asm/cpufeature.h
-+++ b/arch/arm64/include/asm/cpufeature.h
-@@ -914,6 +914,11 @@ static inline bool system_supports_bbml3(void)
- 	return alternative_has_cap_unlikely(ARM64_HAS_BBML3);
- }
- 
-+static inline bool system_supports_bbm_through_af(void)
-+{
-+	return alternative_has_cap_unlikely(ARM64_HAS_BBM_THROUGH_AF);
-+}
-+
- int do_emulate_mrs(struct pt_regs *regs, u32 sys_reg, u32 rt);
- bool try_emulate_mrs(struct pt_regs *regs, u32 isn);
- 
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index 866385b490eb..5259c620c0ac 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2041,6 +2041,49 @@ static bool has_bbml3(const struct arm64_cpu_capabilities *caps, int scope)
- 	return cpu_supports_bbml3();
- }
+diff --git a/drivers/net/phy/mediatek/airoha-ge-soc.c b/drivers/net/phy/mediatek/airoha-ge-soc.c
+index 9a9dc59611d7..ef2e66bd22ec 100644
+--- a/drivers/net/phy/mediatek/airoha-ge-soc.c
++++ b/drivers/net/phy/mediatek/airoha-ge-soc.c
+@@ -160,6 +160,106 @@ static u8 an7581_zcal_to_r45ohm[64] = {
+ 	 52,  50,  48,  46,  44,  42,  40,  39,  36,  35,  32,  32,  30,  28,  27,  25
+ };
  
 +/*
-+ * Whether HVO has been requested with hugetlb_free_vmemmap=. This duplicates
-+ * the parsing in mm/hugetlb_vmemmap.c, and the two must be kept in sync.
-+ * Early parameters are parsed before the boot CPU's features are detected,
-+ * and the HVO sysctl is read-only on arm64, so this reflects whether HVO is
-+ * enabled for the lifetime of the system.
++ * 2 chip revision
++ * TXMR or discrete
++ * 2 MDI type
++ * TX AMP test/TX AMP 1G/TX AMP 100M/TX AMP 10M/R50
++ * 4 PHY
 + */
-+static bool hvo_requested __ro_after_init =
-+	IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
++static int an7583_tx_amp_compensation_tbl[TRANSFORMER_TYPE_MAX][MDI_TYPE_MAX][CALIB_CONST_TYPE_MAX][4] = {
++	[DISCRETE] = {
++		[MDI_0R] = {
++			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
++			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
++			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
++			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
++			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
++			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
++			[R50_A] = { 4, 4, 4, 4 },
++			[R50_B] = { 4, 4, 4, 4 },
++			[R50_C] = { 6, 6, 6, 6 },
++			[R50_D] = { 4, 4, 4, 4 },
++		},
++		[MDI_5R] = {
++			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
++			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
++			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
++			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
++			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
++			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
++			[R50_A] = { 0, 0, 0, 0 },
++			[R50_B] = { 0, 0, 0, 0 },
++			[R50_C] = { 0, 0, 0, 0 },
++			[R50_D] = { 0, 0, 0, 0 },
++		},
++	},
++	[TXMR] = {
++		[MDI_0R] = {
++			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
++			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
++			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
++			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
++			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
++			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
++			[R50_A] = { 4, 4, 0, 0 },
++			[R50_B] = { 4, 4, 0, 0 },
++			[R50_C] = { 5, 5, 3, 4 },
++			[R50_D] = { 4, 4, 4, 0 },
++		},
++		[MDI_5R] = {
++			[TX_AMP_TEST_A] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_B] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_C] = { -3, -3, -3, -3 },
++			[TX_AMP_TEST_D] = { -3, -3, -3, -3 },
++			[TX_AMP_1G_A] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_B] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_C] = { 0, 0, 0, 0 },
++			[TX_AMP_1G_D] = { 0, 0, 0, 0 },
++			[TX_AMP_100M_A] = { 4, 4, 4, 4 },
++			[TX_AMP_100M_B] = { 4, 4, 4, 4 },
++			[TX_AMP_10M_A] = { 0, 0, 0, 0 },
++			[TX_AMP_10M_B] = { 0, 0, 0, 0 },
++			[R50_A] = { -4, -4, -4, -4 },
++			[R50_B] = { -4, -4, -4, -4 },
++			[R50_C] = { -2, -2, -2, -2 },
++			[R50_D] = { -3, -3, -2, -2 },
++		},
++	},
++};
 +
-+#ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
-+static int __init hvo_requested_param(char *buf)
++static u8 an7583_zcal_to_r50ohm_0R[64] = {
++	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
++	127, 127, 127, 122, 118, 114, 110, 106, 102,  98,  96,  92,  88,  85,  82,  80,
++	 76,  72,  70,  68,  64,  62,  60,  57,  55,  52,  50,  48,  46,  44,  41,  40,
++	 38,  36,  33,  32,  30,  28,  26,  24,  24,  22,  20,  18,  16,  16,  14,  12,
++};
++
++static u8 an7583_zcal_to_r50ohm_5R[64] = {
++	127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
++	127, 127, 127, 127, 127, 127, 127, 127, 127, 124, 120, 116, 112, 110, 106, 102,
++	 99,  96,  93,  90,  88,  84,  81,  79,  76,  73,  71,  68,  66,  64,  61,  59,
++	 56,  54,  52,  50,  48,  46,  44,  42,  40,  39,  37,  36,  33,  32,  31,  29,
++};
++
+ /* One calibration cycle consists of:
+  * 1.Set DA_CALIN_FLAG high to start calibration. Keep it high
+  *   until AD_CAL_COMP is ready to output calibration result.
+@@ -894,7 +994,9 @@ static int airoha_rx_offset_cal_sw(struct phy_device *phydev)
+ 	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x100, 0x0);
+ 	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x145, 0x1000);
+ 
+-	phy_write_mmd(phydev, MDIO_MMD_VEND1, MTK_PHY_RG_ANA_CAL_RG6, 0x1);
++	if (phydev->drv->phy_id == AIROHA_GPHY_ID_AN7581)
++		phy_write_mmd(phydev, MDIO_MMD_VEND1,
++			      MTK_PHY_RG_ANA_CAL_RG6, 0x1);
+ 
+ 	phy_package_unlock(phydev);
+ 
+@@ -1012,6 +1114,7 @@ static int airoha_phy_calib(struct phy_device *phydev)
+ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
+ {
+ 	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
++	int reg_271, reg_269, reg_26f;
+ 	u8 phy_offset;
+ 	u16 bmcr_tmp;
+ 	int oldpage;
+@@ -1021,6 +1124,18 @@ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
+ 
+ 	phy_offset = phy_package_offset(phydev);
+ 
++	reg_271 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x271);
++	if (reg_271 < 0)
++		return reg_271;
++
++	reg_269 = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x269);
++	if (reg_269 < 0)
++		return reg_269;
++
++	reg_26f = phy_read_mmd(phydev, MDIO_MMD_VEND2, 0x26f);
++	if (reg_26f < 0)
++		return reg_26f;
++
+ 	/* Force 1G full duplex for calibration */
+ 	bmcr_tmp = phy_read(phydev, MII_BMCR);
+ 	phy_write(phydev, MII_BMCR, BMCR_FULLDPLX | BMCR_SPEED1000);
+@@ -1134,6 +1249,14 @@ static int airoha_phy_auto_select_transformer(struct phy_device *phydev)
+ 			FIELD_PREP(GENMASK(7, 2), 0x0));
+ 	phy_restore_page(phydev, oldpage, 0);
+ 
++	/* Restore the fields changed for transformer detection. */
++	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x271, GENMASK(4, 0),
++		       reg_271 & GENMASK(4, 0));
++	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x269, GENMASK(15, 12),
++		       reg_269 & GENMASK(15, 12));
++	phy_modify_mmd(phydev, MDIO_MMD_VEND2, 0x26f, GENMASK(14, 12),
++		       reg_26f & GENMASK(14, 12));
++
+ 	/* Restore BMCR */
+ 	phy_write(phydev, MII_BMCR, bmcr_tmp);
+ 
+@@ -1687,10 +1810,133 @@ static int an7581_phy_led_polarity_set(struct phy_device *phydev, int index,
+ 			      MTK_PHY_LED_ON_POLARITY, val);
+ }
+ 
++static int an7583_phy_package_config_init_once(struct phy_device *phydev)
 +{
-+	return kstrtobool(buf, &hvo_requested);
++	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
++
++	/* FIXME: Read SoC MDI Resister Type if available or default to 5R */
++	shared->mdi_resister_type = MDI_5R;
++
++	if (shared->mdi_resister_type == MDI_0R)
++		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_0R;
++	if (shared->mdi_resister_type == MDI_5R)
++		shared->r50_cal_tbl = an7583_zcal_to_r50ohm_5R;
++	shared->tx_amp_compensation_tbl = &an7583_tx_amp_compensation_tbl;
++
++	return 0;
 +}
-+early_param("hugetlb_free_vmemmap", hvo_requested_param);
-+#endif
 +
-+static bool has_bbm_through_af(const struct arm64_cpu_capabilities *caps, int scope)
-+{
-+	/* The kernel only enables HW AF updates with CONFIG_ARM64_HW_AFDBM. */
-+	if (!IS_ENABLED(CONFIG_ARM64_HW_AFDBM))
-+		return false;
+ static int an7583_phy_config_init(struct phy_device *phydev)
+ {
++	struct airoha_socphy_shared *shared = phy_package_get_priv(phydev);
++	u8 phy_offset;
++	int ret;
 +
-+	/*
-+	 * BBM-through-AF is only needed for HVO. If HVO is not in use, don't
-+	 * penalize systems with mismatched support.
-+	 */
-+	if (!hvo_requested) {
-+		/* Only valid if HVO cannot be enabled later via the sysctl. */
-+		BUILD_BUG_ON(!IS_ENABLED(CONFIG_ARCH_HUGETLB_VMEMMAP_OPTIMIZATION_SYSCTL_RO));
-+		return false;
+ 	/* BMCR_PDOWN is enabled by default */
+-	return phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
++	phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
++
++	phy_offset = phy_package_offset(phydev);
++
++	if (phy_package_init_once(phydev)) {
++		ret = an7583_phy_package_config_init_once(phydev);
++		if (ret)
++			return ret;
 +	}
 +
-+	/*
-+	 * We need BBML3 to support Block -> Table transitions without taking
-+	 * faults, and we need HW AF support to support changing the OA without
-+	 * taking faults. Both are properties of the local CPU (BBML3 support
-+	 * may only be known from its MIDR), so this is checked on every CPU.
-+	 */
-+	return cpu_supports_bbml3() && has_cpuid_feature(caps, scope);
-+}
++	ret = airoha_phy_calib(phydev);
++	if (ret)
++		return ret;
 +
- static void cpu_enable_pan(const struct arm64_cpu_capabilities *__unused)
- {
- 	/*
-@@ -2962,6 +3005,13 @@ static const struct arm64_cpu_capabilities arm64_features[] = {
- 		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
- 		.matches = has_bbml3,
++	ret = airoha_phy_auto_select_transformer(phydev);
++	if (ret)
++		return ret;
++
++	ret = airoha_phy_tx_amp_compensation(phydev);
++	if (ret)
++		return ret;
++
++	/* Enable Idle Mode Power Setting */
++	if (phy_offset == 0) {
++		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x268, 0x07F1);
++		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x703, 0x3111);
++		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x271, 0x3C24);
++		phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x701, 0x1023);
++	}
++
++	if (shared->transformer_type[phy_offset] == TXMR) {
++		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0881);
++		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0881);
++		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0881);
++		phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0881);
++
++		if (shared->mdi_resister_type == MDI_5R)
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
++		else
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0200);
++	} else {
++		if (shared->mdi_resister_type == MDI_5R) {
++			/* RX setting for 5R_TXMR before AN setting */
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe7, 0x6666);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe9, 0x0003);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xfe, 0x0006);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0xe6, 0x1111);
++			/* 100M sharp */
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0c86);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0c86);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0c86);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0c86);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c8);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
++		} else {
++			/* 100M sharp */
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x23, 0x0886);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x24, 0x0886);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x25, 0x0886);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x26, 0x0886);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x00, 0x0195);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x01, 0x01cb);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x02, 0x01c2);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x03, 0x0108);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x04, 0x0211);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x05, 0x0205);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x06, 0x0387);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x07, 0x03ce);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x08, 0x03c3);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0a, 0x0010);
++			phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x0b, 0x0005);
++		}
++	}
++
++	/* RX Setting */
++	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3c, 0xc000);
++	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3d, 0x0000);
++	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x3e, 0xc000);
++
++	/* EEE setting */
++	phy_write_mmd(phydev, MDIO_MMD_AN, 0x3c, 0x0000);
++
++	/* 10M settings */
++	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a3, 0x00d2);
++	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x1a4, 0x010e);
++	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27b, 0x1177);
++	phy_write_mmd(phydev, MDIO_MMD_VEND2, 0x27c, 0x0808);
++
++	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_3, 0x14, 0x190);
++	phy_write_paged(phydev, MTK_PHY_PAGE_EXTENDED_1, 0x14, 0x3a18);
++
++	phy_write(phydev, 0x9, 0x0600);
++
++	/* EEE keep only Pair A ON */
++	phy_write_mmd(phydev, MDIO_MMD_VEND1, 0x630, 0x006E);
++
++	return 0;
+ }
+ 
+ static int en7528_phy_config_init(struct phy_device *phydev)
+@@ -1746,6 +1992,8 @@ static struct phy_driver mtk_socphy_driver[] = {
+ 		.led_hw_control_set = mt798x_phy_led_hw_control_set,
+ 		.led_hw_control_get = mt798x_phy_led_hw_control_get,
+ 		.led_polarity_set = an7581_phy_led_polarity_set,
++		.read_page	= mtk_phy_read_page,
++		.write_page	= mtk_phy_write_page,
  	},
-+	{
-+		.desc = "BBM-less TTD updates via Access Flag",
-+		.capability = ARM64_HAS_BBM_THROUGH_AF,
-+		.type = ARM64_CPUCAP_EARLY_LOCAL_CPU_FEATURE,
-+		.matches = has_bbm_through_af,
-+		ARM64_CPUID_FIELDS(ID_AA64MMFR1_EL1, HAFDBS, AF)
-+	},
- 	{
- 		.desc = "52-bit Virtual-Physical Addressing for S1 and S2 (LPA2)",
- 		.capability = ARM64_HAS_LPA2,
-diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
-index a0a0ee33fd09..d7d4ab9d07dd 100644
---- a/arch/arm64/tools/cpucaps
-+++ b/arch/arm64/tools/cpucaps
-@@ -15,6 +15,7 @@ HAS_ADDRESS_AUTH_IMP_DEF
- HAS_AMU_EXTN
- HAS_ARMv8_4_TTL
- HAS_BBML3
-+HAS_BBM_THROUGH_AF
- HAS_CACHE_DIC
- HAS_CACHE_IDC
- HAS_CNP
+ };
+ 
+diff --git a/drivers/net/phy/mediatek/mtk.h b/drivers/net/phy/mediatek/mtk.h
+index bc46646a95fd..608e5e3d754f 100644
+--- a/drivers/net/phy/mediatek/mtk.h
++++ b/drivers/net/phy/mediatek/mtk.h
+@@ -13,6 +13,7 @@
+ 
+ #define MTK_EXT_PAGE_ACCESS			0x1f
+ #define MTK_PHY_PAGE_EXTENDED_1			0x0001
++#define MTK_PHY_PAGE_EXTENDED_3			0x0003
+ #define MTK_PHY_PAGE_STANDARD			0x0000
+ #define MTK_PHY_PAGE_EXTENDED_52B5		0x52b5
+ 
 -- 
-2.56.1.839.g22a8290db9-goog
+2.55.0
 
 
