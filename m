@@ -2,102 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAED8606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:14:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175D1606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fuRE5ST8;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nbJ3Q056
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HyuDpsjX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GboV5+hk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zV2TRCcjZmx0x4WldVm6NgDc+TLeWkOYXgttEenGW4s=; b=fuRE5ST8eiGZS9O+3Sk8ubQomq
-	VQUc0T+gz2c3VUiKp5J1GhIPfGdiXOf3ll0lJ3gu7s55pXtmPSSijfyr5WsQLJZYZUWIlO91CoIf5
-	7tLuyQf+tLDKgAsJKaXJYAyi68SYIMjupQEiJb3zO0ZHnUEaDy8KDssiRoPuP6uom7MwnsR119XwK
-	o1PdKDyMyzhBS7B1VmXIyu22JGagISZEKnssjseZ4EN6LzYj4OdBgDDNoQYN8IAMAlbSA32aWwoQ8
-	q+WclfoOMAbLn3ZM/2Gaa8zZnNIf2J4UZW2GvN2NvcMDZSv+v54QV5rujTBmVH7H/6flKDiXDXrJs
-	XIhaSHpA==;
+	bh=neVYGIti0lh5HoGANpaZrV2q1Sm+AunPRgtYP15bj7s=; b=HyuDpsjXJxC5EtylIQuY7FFu0R
+	ZKYiLn70CHZHQhF1gkGPvni304Kfh2kiZs3bE/wghLA3/W9ArEmMxuHvEz13OX2OI980RnxOZdTJd
+	VAvkhe2wo8QyJ/YYb9xkSjvpS99Kwde7YmJr0p+EgyMOj4swWk6B91GMvEn0YHeHQ4E2nA0QAzN41
+	bI9SxDGMDL9+DbeWSr+THAGDh9S+Jgxm0fWnwSnL1NeVHw6L76d+8mHA9i+zOb1czPVEVdnGMzO7L
+	KLLSaboy6nweIkKL0gjiqJlRE6rLSAE9v75Qpyx4r60pmfhmIa3+heoDjfSzEzkmmYeKQqE72sD1N
+	bZPLzcLw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTJD-00000009Ah4-3NXd;
-	Tue, 01 Dec 2026 19:14:35 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xYTLI-00000009BOb-0ZKS;
+	Tue, 01 Dec 2026 19:16:46 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTJ2-00000009AT1-0uRJ
+	id 1xYTKy-00000009BKx-3WCv
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 19:14:34 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796152461;
-	bh=zV2TRCcjZmx0x4WldVm6NgDc+TLeWkOYXgttEenGW4s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=nbJ3Q056Am3A+IpPd9eJRuqU9NfVe7gteix27XtMWdEMSm21cafr+vNfYI39umv95
-	 Sa+jEzNPmsu5Ij5bq4GFK01zHKLYJe4E16JZbWC0osE4XVYUKcf1t1WYOWi3qjNLIn
-	 Wgk3AMeJpcqHTJ/HtW4nI5BQ75tinA8dFI216z5SK4VP9OqQSO7EcCC96rPM20qo2f
-	 JxKG/Gp1xF3I0p/Yma87d5pVeBBxpRqF3e5XIb1MEc/avYkhCXagkUp3PSixWTUyJt
-	 Hv7vzjkDt5aHkJJegCJscN0nfIXU16OPjRYGDfP/P6JHYnFJthTb91pWmfuD7N/8hV
-	 c/dIVJHRUaHBw==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
+	Tue, 01 Dec 2026 19:16:28 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3022B600E2;
+	Tue,  1 Dec 2026 19:16:24 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796152583;
+	b=iKR/mPssSpjOUtwPjY1bhVZhsEicGtoNXogbysxckVcxGaY/aIhYFOBHUPdkjBah4h3C
+	 mOt+E0cp/cCM8wCxEUcPYwM9eSj+Uch/kOcqGmr19276AnYJVOp7sLTapYXWdQzik5xLX
+	 4FdjMgaYEJ9GoraN+qpKRxBmyrKC6T3JQgVPPZs/UAKQ0rLCaw2x06vVk6IjI2Awals9R
+	 V4O3oqhARSWe0GJ0YsnLjAlcWXQkqu2v0SOgN8fCJ6iRkg2LpSwsJl8iUk92QUhzcUhc0
+	 h/f4rMdCpoEof4oTTlY6ZFqXCMmpm3rSBRX4DiMtdMygtC8dj/yjznK+qeL2J5tg7Zg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796152583;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=neVYGIti0lh5HoGANpaZrV2q1Sm+AunPRgtYP15bj7s=;
+	b=oNi4kKk4Z0DzLQW7ZQMTYsJ6UlibLs6bHuDKxd5n2FRWiMJVvs2aSZHU2S9RyaPiBhxR
+	 97nzju/oWmhImzF9IAIIhbK9/vEElXBz6nNGbuLuOUkvSlPkeeprRdAdMfihof+8VtjLS
+	 NX6ImAQ8vjucLlWPh1ODuY23zdeh1EtpCm+MpFqPMBKlbrnc3FAqnSnAfbJtXxWbphRsH
+	 lYMd2dQkrdWNjsrW6w0yAQvzfpSmPCOltePFseKL7+pi1olcuCUaDlA7kO1EJNaNW8m1T
+	 EWOiaZFDzRe0bghqzhZ9cmnXl3GhrtDhhNKo3Eov14VenpKO4TerptvBJGbxKUeS4JA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D0E6617E0E04;
-	Tue, 01 Dec 2026 20:14:18 +0100 (CET)
-Message-ID: <3e19a76855cb5a005558043318fc8b1bcc597eb5.camel@collabora.com>
-Subject: Re: [PATCH 00/14] media: Add V4L2 H.264 stateless encode and
- VC8000E support
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Daniel Golle <daniel@makrotopia.org>, Paul Kocialkowski
- <paulk@sys-base.io>
-Cc: Michael Nazzareno Trimarchi <michael@amarulasolutions.com>, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Shawn
- Guo	 <shawnguo@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>, Benjamin Gaignard
- <benjamin.gaignard@collabora.com>, Philipp Zabel	 <p.zabel@pengutronix.de>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil
- <hverkuil@kernel.org>, Marco Felsch <m.felsch@pengutronix.de>, Michael
- Tretter	 <m.tretter@pengutronix.de>, Detlev Casanova
- <detlev.casanova@collabora.com>
-Date: Tue, 01 Dec 2026 14:14:17 -0500
-In-Reply-To: <aw7atQdQEvg-I5Zc@makrotopia.org>
-References: <20260522101653.2565125-1-paulk@sys-base.io>
-	 <ad9788bba0851dcb86c22f40c2562f2a57ac8e6c.camel@collabora.com>
-	 <CAOf5uwktfp0a3Vi5Jd8Zw5knGMHd_FH=iusRX1NgHYC4VSuzBA@mail.gmail.com>
-	 <arQxC3DmDyVIGdqq@collins>
-	 <CAOf5uw=SeHZSnYjPOptAGYwPkQc7L7gDpOrDWJH3UF0r1qdrtg@mail.gmail.com>
-	 <arVnQmik-CveaAkY@collins>
-	 <CAOf5uw=K5tWiodM0SEP_nFn0vBv3=YRFWrY1Bd-1jPmZtM7G4A@mail.gmail.com>
-	 <48271d518bb25f552309de12758e9a9995905f0c.camel@collabora.com>
-	 <arWIcrSFkEA4GMTY@collins> <aw7atQdQEvg-I5Zc@makrotopia.org>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-FhNAOyQ+5wdA74gMmLzA"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	by smtp.kernel.org (Postfix) with ESMTPS id 545A21F00893;
+	Tue,  1 Dec 2026 19:16:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796152583;
+	bh=neVYGIti0lh5HoGANpaZrV2q1Sm+AunPRgtYP15bj7s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=GboV5+hkAaQ/aFxRVUWo1hfE1pKCZ6Le1Jt5/ubM5bdQoi99WGx4O9Fa0T+XiIp/g
+	 U9FRZmjvZ3d/5T7kVebqxEHfmWQdtR2vJxg7v65Z8VaDccecqxzFghYsqEh0ni4Klq
+	 8WCbgCcDrgCIQXAT/xBsonM6IJYOq5GnsMZXveDbBfxT1R/ONK8BGXTv05FIx2KJIj
+	 rkS25g0oPhsJYNy9YP5nWEb0ar8gTceAv2Iz2PEqGih58KNgW0VQrMT/eN1kEoiS39
+	 8ikNF3WtY6qoCeZqJw8BgAVN1hcSqhCDqa4pKcmLMf1raSYZrWpA5mpuVMYzB9OAAN
+	 y8WS34U7YAUaQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2CFB4EF5B;
+	Tue,  1 Dec 2026 19:16:22 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 23:14:13 +0400
+Subject: [PATCH net] net: stmmac: intel: Do not call pcim_enable_device()
+ on resume
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_111424_492705_1018E174 
-X-CRM114-Status: GOOD (  21.82  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-d103-v1-1-4304d05f8af8@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBQFryJv3UCSihivUrqI5qvfRZR8lULw7
+ k3rcoZhMoQSk6CrMhKdLLzGAuZRYZh9nEhxKAyrbWOsNkrspoLRT1Vr713t2t61ASXfEo38+a9
+ eiLTjfUs5+oWG/TfBdX0BchpjWnEAAAA=
+X-Change-ID: 20261201-s2p-d103-40aa9498b98d
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Philipp Stanner <phasta@kernel.org>
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152581; l=2145;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=rFvvbm+G/C1TFRCWgLXbVSwvaHvzktYa44u7OeGvpRE=;
+ b=bWXn+vizcWOQjMhOIiiMTzKwMozEJL32rbICRLDFZa5w8K5l9+A5dvU3GL8C4h9+8wZkpH6yC
+ fGfR0TN0dvlDTLYlxw90E9Zl4Q9jFZhHb4qxfojbL9CauHWEeNgKkmD
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,82 +118,74 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-FhNAOyQ+5wdA74gMmLzA
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Hi Daniel,
+intel_eth_pci_resume() calls pcim_enable_device() although the device
+is enabled in probe and intel_eth_pci_suspend() does not disable it.
+Since commit 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled
+status bit") each call raises the enable count. Since commit
+f748a07a0b64 ("PCI: Remove legacy pcim_release()") each call also adds
+a pcim_disable_device() devres action. Both pile up with every
+suspend and resume until the device is unbound. The call does not
+touch the hardware, because the enable count is already above zero
+there.
 
-Le mardi 01 d=C3=A9cembre 2026 =C3=A0 14:33 +0000, Daniel Golle a =C3=A9cri=
-t=C2=A0:
-> One open point outside our two series: in the VEPU510 thread Nicolas
-> explained that encoders which can protect memory through an IOMMU,
-> like this one, are meant for the DRM-style driver with Vulkan Video
-> in userspace. I am asking him and Detlev in my RFC thread [1] whether
-> RKVENC v1 is in scope for that work. If it is not, the V4L2 stateless
-> driver would be the interface for this block, and the port is worth
-> starting.
+The device stays enabled across suspend, so drop the call.
 
-Thanks for you work. I'll speak for my part here. Due to the high amount of
-media patches, its been a little hard for me to keep-up with the V4L2 side
-of stateless encoders. From a top level maintainer perspective, of course a
-second implementation is needed, along with the missing V4L2 Stateless
-Decoder specification. Though, I have no intention to block any direction,
-as long as contributors are also ready to support and maintain the new
-interface. I will defer to Paul reviewing and commenting on the a second
-implementation, and possibly handling the maintenance from there. I
-understand you went for a fully stateful implementation. Unlike decoders,
-this has always been an option, I think Paul wanted to introduce an hybrid
-to reduce the kernel complexity and maintain some of the flexibility
-stateless provides. Either way, there is so much these driver can share,
-that its totally worth having the discussion. And if you adopt Paul's
-stateless approach, then the better.
+Fixes: 77f79ac8de0f ("PCI: Remove struct pci_devres.enabled status bit")
+Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+I found this while checking the other drivers that call
+pcim_enable_device() again on resume, after the discussion of the t7xx
+fix:
+https://lore.kernel.org/all/20261201-s2p-d64-v1-1-c9147b2eedb0@mbzuai.ac.ae/
 
-Though, Detlev and I are entirely focus on something more future proof in
-our opinion when comes to sateless encoders (and eventually decoders). We
-want to make drivers for Vulkan Video standard, removing V4L2 standard, and
-do this without having to do a large amount of compromises. We have early
-version of this driver working on our target, RK3588. We are polishing the
-kernel API, and Mesa side, as we are following the upstream GPU driver
-model. I know it sends a mix signal, and people will endup debating V4L2 vs
-DRM here, but this is our conviction for future of embedded CODECs on
-Linux. We are very happy if anyone wants to jump on the boat with us, but
-getting upstream with that is not just a matter of having code. There is a
-lot of things to rediscover, safety, memory management, fencing, etc. And
-we also have to work with Khronos, since Vulkan Video only driver is not
-yet officially supported.
+With the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix. Not triggered at runtime. Compile-tested only,
+not tested on hardware.
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-Though, I do engage in maintaining rkvdec and hantro as long as people care
-about it. The DRM drivers can always expose a mail box API internally, so
-if we want to, we can eventually make the V4L2 and DRM drivers cooperate,
-its just not really the priority right now for us. We want to do this
-right, and upstream. Detlev will soon reply on your other emails with more
-details on the other project and how you can help there.
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+index fcd8008545c2..d624f61a35d9 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel.c
+@@ -1269,15 +1269,9 @@ static int intel_eth_pci_suspend(struct device *dev, void *bsp_priv)
+ static int intel_eth_pci_resume(struct device *dev, void *bsp_priv)
+ {
+ 	struct pci_dev *pdev = to_pci_dev(dev);
+-	int ret;
+ 
+ 	pci_restore_state(pdev);
+ 	pci_set_power_state(pdev, PCI_D0);
+-
+-	ret = pcim_enable_device(pdev);
+-	if (ret)
+-		return ret;
+-
+ 	pci_set_master(pdev);
+ 
+ 	return 0;
 
-regards,
-Nicolas
+---
+base-commit: c712df600d056cc35ef7621e43c8e12513bae886
+change-id: 20261201-s2p-d103-40aa9498b98d
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
 
---=-FhNAOyQ+5wdA74gMmLzA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaw8ciQAKCRDZQZRRKWBy
-9PC6AP9vOLTqWPBOuD/oiduCUX0nV6nDbADPU2tIQIuwp5cQpgD/ZIsotmmh/1PF
-amvybE6pB0PdacUnnFPVlsXsax8Gfg0=
-=HpUT
------END PGP SIGNATURE-----
-
---=-FhNAOyQ+5wdA74gMmLzA--
 
