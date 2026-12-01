@@ -2,111 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58505606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 02:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5854606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 02:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aT+Fz3R4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=agxUtYs9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dqp6hPMKNC32KWxSyshwWnlFct1Wy8yjPe7qoXhl6AI=; b=aT+Fz3R4pitJc1ypECHh5B+0KV
-	dfWLMWHrD47lDEKkwhJPtjZOuYN1v8PF9Wihb10oLycFHSkyXp4hUcGX5qhVT3v6ICjkZn4v42mQL
-	STrw9k2/bZVQT8NHZVZN7BTWVc7U+zWu3vmNdLcw1gk3BjFSWf8N9wJeMoOBCjJrVhc0qsR7k6kXS
-	rtB5uEKmVzQoaJhqqV4nJQMESEry1P1xhepm2xPKuTmnPRkRzAYmWm4TN+TI73rzkJta82IFJBa68
-	Ie0OKrukLiRD8WQzYJTS5R+q+Wddl3aIPxNoz6QgP5A5fOHK+DGR3RnfnCvgjfRxe9Wo+W57btWB+
-	sVXWX+vw==;
+	bh=T3op7Tog9qvlmYSJHXnyR5QMPB0GS18TtuJfE1+UgJw=; b=agxUtYs9kS6Fkj9R/9cTb9pIZe
+	PiSeLu8dIsqfY5TxkznuCPle/kj0G8ELFrxfLsl61qm92oyDnB98J5SCNzvD3G11f2JPPP3z3b+Ir
+	buMIkztnHQEMHDkhNvRqy/XV/fLgnXZoN4BbipMhhRIL3aW3MOjsE+JS5HJBW7WAPUQrxTHaFVXqH
+	TQiiewsfFEe1RMWUbnhEG5dPWjVqXGE2z+GoViyUUfbPMM7+yz8RnGWdKDVC7MzdYOce3cyaS5Q9e
+	ieTYIGHiqUuGUbjDDEBPlH3n8cFJWcK+EbJdqHaNK81mWTf9DvdNb9lDIym0debIB62IOPAN9BY+W
+	pOklN5jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCs5-00000006CBw-3nOw;
-	Tue, 01 Dec 2026 01:41:29 +0000
-Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+	id 1xYDm0-00000006Lc1-0dJ3;
+	Tue, 01 Dec 2026 02:39:16 +0000
+Received: from mail.alien8.de ([2a01:4f9:3051:3f93::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCrq-00000006C9D-11Ve;
-	Tue, 01 Dec 2026 01:41:21 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aIWfLYnDaKHCjxjsMiy7RycVui3ZGrjAAxq1n4bC7I8mj095w8O3ZAF+cO/vUaXyeFhVvqb+iI+VLfYNE0ezuvoh4vC7Bt4Ufz0cBptqkJmMpNFrK/kvc8Puu74EdOpCxSBJJaLLNVJlUuLKfPPhas6rpYGxIne4MlSUt9gBVW2RsqM9QHzuX5fIICM5TOEu77k7DXkD47jA7LBDm68QKfMRM3BuNQhNiOYAQSrfloDsdSI1vrpBCcAo/tP7En6EVk1PJhEGOdaoHn49LfSTuPX4zpDyWhFjkjgGqMy2DyQFWt/UYBzsycaH2bcv9YjNaxXb/CSMwwDbIeVX6PG+EQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dqp6hPMKNC32KWxSyshwWnlFct1Wy8yjPe7qoXhl6AI=;
- b=vy1rXuy7ehePqln7EjO8oAb+Pgxz6nsBcTC++2sqEOPYH5J1pkXB+QtpZXGDmWoVastxu3XtZ5MZ7x6sX6i00JyhB8O0CSx4GV0MPhrhBKQfa9JEuL5+4+zsSScPdiS94mJMwH4LEwm9kFtLUmPGTYoBtMMMHl8XbglE6S6Kmd8k8PYJrz0bYUbJzlV9jv7Ke2oNDggSLLnLabXMTXuDZZjqZrwsavxh6XBUJylRci2Bgl9YIJjsfMzQDC2Lv4dwzIebGpo5PmtVMEtTlx8XmOAEpjLUff7fTAwBzrmgbgpYrFBlEkTlMJDMyu6vZWL5OZf3fdmLNYhkg/GOc90yWg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from PSBPR02CA0005.apcprd02.prod.outlook.com (2603:1096:301::15) by
- TYNPR06MB8452.apcprd06.prod.outlook.com (2603:1096:405:3b4::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Tue, 1 Dec 2026 01:41:01 +0000
-Received: from OSA0EPF000000C6.apcprd02.prod.outlook.com
- (2603:1096:301:0:cafe::66) by PSBPR02CA0005.outlook.office365.com
- (2603:1096:301::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 01:41:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- OSA0EPF000000C6.mail.protection.outlook.com (10.167.240.52) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 01:41:00 +0000
-Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id C8C4740920E2;
-	Tue,  1 Dec 2026 09:40:59 +0800 (CST)
-From: Gary Yang <gary.yang@cixtech.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	id 1xYDlw-00000006LbV-1QD8
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 02:39:14 +0000
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id ACC3A40E01E1;
+	Tue,  1 Dec 2026 02:39:07 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id IfQ4HqojRNlv; Tue,  1 Dec 2026 02:39:04 +0000 (UTC)
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DA05240E0140;
+	Tue,  1 Dec 2026 02:38:49 +0000 (UTC)
+Date: Mon, 30 Nov 2026 18:38:46 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fugang Duan <fugang.duan@cixtech.com>
-Cc: Gary Yang <gary.yang@cixtech.com>,
-	Luo Liu <Luo.Liu@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 0/2] phy: cix: add Sky1 USB/DP combo PHY support
-Date: Tue,  1 Dec 2026 09:40:57 +0800
-Message-ID: <20261201014059.3811728-1-gary.yang@cixtech.com>
-X-Mailer: git-send-email 2.50.1
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Tony Luck <tony.luck@intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
+Subject: Re: [PATCH v7 01/10] EDAC/aspeed: Stop keeping driver state in
+ global variables
+Message-ID: <20261201023846.GAaw4zNheOnmaP9Y4T@fat_crate.local>
+References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
+ <20261130-edac-v7-1-3aaf6d243f07@aspeedtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSA0EPF000000C6:EE_|TYNPR06MB8452:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ac625a09-56cd-4f50-4810-08df4f4c2784
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|6133799003|261009223027099003|18002099003|3023799007|56012099006|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|10067099003|261102123227099003|261026140227099003|261022075727099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info: 23UCJJO2XMtlB2eniJzecUl2CG85fAeL1fzDNqaaXdGLNG8e1pJ3et6dzBlAqW41kzmMMgW5DE36naycAtOEYtwu5PYaHlJnooBGSbA9bTlHWBm0zp5K7jSdyi5Jgq4JBlN1Sp8q4srvp5qvbY7MJbicL++NeDDnZwVwrGO9R5h6BygEjkjJXf1MOIu2HJ5JdiYdp2CT1g/7mHX5FUbNzvJpcotpGCTy5o9LtKJYmZdUHCE9cbacCnifg+5QUFGBao0+HSccyb/m6cKpvITdSbwa0zy4nKBY2f53rwI+BXxgxNrv9PbHs6imMNdo/V1FoTbK61HkK5rgnwEX7B1RQyfHDKrsQsgfRa5EA54t0lMiQau3Doj+lkqE47xshUGJsT25C0jK+vE0/KIU5S9XAqtvyUTFdvWl78mRhuNbGolrAbus3727aY0iEp9POQO/hY0UzijhXPDkTxSIi7+ABwscZ1iKWqVwu9dANpxK1uLn6SP58gbP7g8p1ThNs/gx5CNN3sXFLnSx0ettzuQHJjFBWPJVycHITnwc+lXJqwzyhKWigs5klXsFbFvaXPN3uyqWQrZWI75RYfleGrgQwZuXnGZx35Ur/Ks/eMeGnCBydNXu2VxDdHqbfHfW6DRzhn8cQ3deYTSPioUogILHhW2rEyGPCf9UWEhizSd9XVE=
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(6133799003)(261009223027099003)(18002099003)(3023799007)(56012099006)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(10067099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022113327099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: mzltTuaCRlP7fhUnuLHQMSW80fsH3Jhnh2mQHWEKvZ5ehjov48INmVZFg5ymxXgr3UCUwNy069Ap66xA5zhVoP+GSFEF3fIs0yVoSyyhivNOztaQ+jVfVH0Tsy0rWqObvvGAPCnB+1QtRJtQpUy7M5qi1WH9j+TFYPVHDmvlIkF2CeyR9eqZCpt/pTBhU+t8cvfVBHkx205ctf7AfxU1WDiV60nIR5S7/vGaha8HaOkrmOswqp/wf21SrkYn1jtm2fyfLUBsKLy61AT2dj2wQTybpFfAoXgZxaro/nPpj2UejsiJDcGikobHZSQ9cxQaSMZBPBND+ke+USxDIbt+d6eonnLElNKB/QzRrdqQK8ltUNsz0Q4FnzmK/kITLVpRfpqk34DDYy/VX9fHojS4tVIVIw1sAGJhdRWmoLJG+8MYpT4revVXg64u8iGeo585
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:41:00.5822
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac625a09-56cd-4f50-4810-08df4f4c2784
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: OSA0EPF000000C6.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR06MB8452
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130-edac-v7-1-3aaf6d243f07@aspeedtech.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_174119_313758_0B56C503 
-X-CRM114-Status: GOOD (  30.24  )
+X-CRM114-CacheID: sfid-20261130_183912_555416_34001603 
+X-CRM114-Status: GOOD (  10.50  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,154 +76,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for the USB/DP combo PHY of the CIX Sky1 SoC.
-Each PHY instance drives one SuperSpeedPlus USB lane and up to four
-DisplayPort lanes of a USB Type-C port. The USB and the DP controller get
-their own PHY through the PHY_TYPE_USB3 and PHY_TYPE_DP cells. Plug
-orientation and the USB/DP mode decision are taken by the Type-C connector
-driver; the PHY consumes them through the Type-C switch and mux API.
+On Mon, Nov 30, 2026 at 03:24:28PM +0800, Ryan Chen wrote:
+> The register map and the interrupt number are global variables. The
+> following changes need to keep more state for the device, such as a
+> lock and the chip type, and adding more globals for that is not the
+> right way.
 
-The USB and the DisplayPort controllers and the Type-C connector are not
-yet described in the CIX device trees. The graph links and the consumers
-will be added together with them.
+Change that commit text to:
 
-Patch 1 adds the binding and patch 2 the driver. The MAINTAINERS update
-is part of patch 2, so that patch 2 can be applied without patch 1. The
-SoC and board nodes are sent separately as a follow-up, since they go
-through the SoC tree.
+"EDAC/aspeed: Add a driver private struct
 
-Patch 2 builds on Luo Liu's "Add Sky1 DisplayPort PHY support" series:
+Collect all driver-specific variables in a private driver structure, like it
+is usually done for EDAC drivers."
 
-https://lore.kernel.org/linux-phy/20261102030425.1957585-1-Luo.Liu@cixtech.com
+This is much clearer.
 
-That series creates drivers/phy/cix/ together with the PHY_CIX_DP Kconfig
-symbol and the CIX SKY1 DISPLAYPORT PHY DRIVER MAINTAINERS entry. This
-series adds the PHY_CIX_USBDP symbol and the new binding, and renames the
-entry to CIX SKY1 PHY DRIVERS. It should be applied on top of Luo's series
-to avoid conflicts in drivers/phy/cix/{Kconfig,Makefile} and MAINTAINERS.
+Also, what is "struct aspeed_edac"'s name telling me?
 
-Changes in v5:
-- Attempt the USB restore on every mux event whose requested mode
-  contains USB, instead of only on the plain USB state, so that a
-  configuration change or a disconnect after a 4-lane DP session no
-  longer leaves the initialized USB3 controller attached to a powered
-  down PHY.
-- Do not run the power-on sequence when the DP PHY releases the lanes:
-  the PHY is still powered at that point, so restoring the USB mode
-  there would enable the APB clock a second time and leak a
-  prepare/enable reference. Account the USB mode again instead and only
-  apply a deferred reprogramming.
-- Drop the USB mode bit and power the PHY down when the mux switches to a
-  DP-only configuration while USB3 is the only user, instead of keeping
-  the PHY powered with a USB bit that the DP-only register table has
-  already disconnected. The DP PHY powers the block up again when it is
-  powered on.
-- Apply a deferred mode or plug orientation reprogramming when the DP
-  link parameters are configured, before the link training starts,
-  instead of leaving it pending while the DP PHY is powered. A mode
-  change that arrives after the DP PHY has been powered on with the
-  previous table cannot be applied from the mux notification, and the
-  link would otherwise be trained against the previous lane mapping.
+Your struct names should be descriptive and say what they are. For example:
 
-Changes in v4:
-- Map the safe and USB states signalled by the DP altmode driver to the
-  USB+DP mode instead of the USB-only mode, so that a DP PHY power-on
-  request that races with the altmode notification no longer leaves the
-  PHY unpowered and silently drops the link training writes. Handle the
-  deprecated pin assignments A and B the same way as C and D instead of
-  mapping them to USB only.
-- Apply a deferred mode table or plug orientation reprogramming as soon as
-  the DP PHY stops using the lanes, instead of waiting for a USB3 power-on
-  that is not guaranteed while the PHY stays initialized.
-- Drop the USB mode bit when a 4-lane DP configuration takes over all the
-  lanes, so that releasing the DP PHY powers the combo PHY down instead
-  of leaving it and its apb clock enabled. Remember whether the USB3
-  controller still holds the PHY initialized and power the PHY back up
-  to USB once the last DP user releases the lanes, including when the DP
-  altmode driver switches the sink back to USB before the DP PHY is
-  powered off, so that the controller does not end up driving an
-  unpowered PHY.
+struct driver_priv or so.
 
-Patch 1 is unchanged from v4.
+And then declarations like:
 
-Changes in v3:
-- Drop the inline keyword from the register access helpers, drop the
-  udphy_write() wrapper and use writel() directly.
-- Return the actual clk_prepare_enable() error instead of initialising
-  the return value to -EBUSY, and reflow the retry comment to use the
-  full 80 columns.
-- Initialise the PHY mutex with devm_mutex_init().
+	struct driver_priv *priv = mci->pvt_info;
 
-Changes in v2:
-- Replace the hand-written regmap backend over the PHY registers with
-  direct writel()/readl() access.
-- Take the DP link rate in Mb/s, as defined by struct
-  phy_configure_opts_dp, and select the register table from the link
-  configuration entry instead of repeating it per case.
-- Protect the PHY state with guard(mutex) and drop the goto-based unlock
-  paths.
-- Use dev_err_probe() consistently in probe().
-- Fix local variable ordering in probe() and sky1_udphy_init(), and
-  drop the unused register read.
-- Lowercase hex constants, fix overlong lines, add the missing copyright
-  header and a missing newline before return.
-- Move the driver out of ARM/CIX SOC SUPPORT into the CIX SKY1 PHY DRIVERS
-  entry, and drop the commit message claim about the bootloader handing
-  over an initialized port.
-- Validate the DP link rate before the PLL is touched, so that an
-  unsupported rate no longer leaves PLL1 disabled.
-- Honour set_rate, set_lanes and set_voltages independently, and keep the
-  negotiated lane count in the driver, so that a caller that only updates
-  the voltage swing and pre-emphasis levels, as dw-dp does, works with an
-  uninitialised lanes field. Validate all of the options before any of
-  them is applied.
-- Program the TX voltage swing and pre-emphasis levels per lane instead
-  of applying the settings of lane 0 to all lanes.
-- Add .init to the USB3 PHY ops and only touch the PHY registers while
-  the PHY is powered.
-- Track the active and the requested mode separately and reprogram the
-  PHY on the next power-on only when the alt mode or the plug orientation
-  has changed, instead of enabling the APB clock a second time.
-- Reset the PHY when it is reprogrammed, and only reprogram it when the
-  register table actually changes, so that an active USB link is left
-  alone when the mode changes between USB and USB+DisplayPort.
-- Handle the deprecated DisplayPort pin assignment F as a USB+DP state,
-  like the other Type-C mux drivers do.
-- Report the DisplayPort lane count only after the PHY has been powered
-  on.
-- Ignore Type-C mux states of alt modes other than DisplayPort, which
-  used to be mistaken for a DisplayPort state because the state numbers
-  overlap.
-- Describe the two PHYs with #phy-cells = <1> instead of child nodes,
-  reference the common USB switch binding, describe the Type-C graph
-  connection, and drop the cix,default-conf property.
-- Keep the binding example limited to the PHY node and its graph ports,
-  and drop the stubbed USB and DisplayPort consumers.
+make perfect sense.
 
-Patch 1 is unchanged from v2.
+Same with:
 
-Gary Yang (2):
-  dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-  phy: cix: add Sky1 USB/DP combo PHY driver
+struct aspeed_edac_chip
 
- .../bindings/phy/cix,sky1-usbdp-phy.yaml      |  150 ++
- MAINTAINERS                                   |    4 +-
- drivers/phy/cix/Kconfig                       |   16 +
- drivers/phy/cix/Makefile                      |    1 +
- drivers/phy/cix/phy-cix-usbdp.c               | 1570 +++++++++++++++++
- drivers/phy/cix/phy-cix-usbdp.h               |  257 +++
- 6 files changed, 1997 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.c
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.h
+which appears later.
 
---
-2.50.1
+This is not an "EDAC chip" but an aspeed memory controller chip, AFAICT.
+Right?
+
+So "struct aspeed_mc" perhaps?
+
+Naming is sooo important.
+
+And so on.
+
+Other than that, I cannot spot any more nasties.
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
 
