@@ -2,75 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD22E606A327
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D9E606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aQDOPFD0;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=u2hbhX/p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JeYYxlax;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkk7AQJO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=n4cGy74uDEPF1mNyOUzBtZJoc7lVN3QRIA8qrDALLx4=; b=aQDOPFD03xwkSd
-	7zO7Y0zdUhxYDWNjDIvZnp1JZIkNGIAK4Y1jT6wfwTe1IwW/jQpZLr1cVaSv9ufCmpmq4cvzkuESG
-	dmyBWE+PIZHsLXpVo2/Y/RHeE67w73rha8iOVCWJfWunK9vcR4qv5Kpb0WnOBPaT3/FtKau4ijSa6
-	3EVjADMqv3st6HpJrbrkKuuK4/LF8KrPyNsy+Bwtg1zkpcyQ0rwsud1hT0J0nWOR9t++XZVSOd2Ey
-	lesay++WuKcI8auBvkt2tz7pHBRjXcn20/YO1PIG8iA7dPtmax2OZ3uF4dXdgeBw49CG1gOdMzZ1Y
-	mf6gbFc87S13vOciuI9w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=a5ScZQ9UmMcB4Q1GQFANn2QD8IasoD3LyQb5K5YA5v4=; b=JeYYxlaxgcHHwi5/IfB++GHFzk
+	MbX1SLzlyOhtJQUN2ZQ6IPZc/2vd2Uc+0R7b+AO91TAFrdLTZuJ0fZL7qs46tClRa8GHgYxbFFOTZ
+	FEDs8VKBYIZWHLhGkEKjTLh3xQOyRpz2gh6x/+EkUImqod2L12YjhJvuUOB6SV3hQkW1amrgzNxEi
+	9xvN6oii17dL6nyTm+iFVZ4e0p1OlJwchvZFxCikSLE0qyz8tPlaXxW3Qz+7O4sE6IlS3cnFGQolR
+	USMU6xp7Ivc78gB+PwrRsRpeabAoeMf759i2p2llXL/4ZtD1JRSCZzEU7+DdyxTsKpzXL4NIHRZRD
+	MFl21aXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKwI-00000007L0Y-1hJ1;
+	id 1xYKwO-00000007L2k-49Ja;
+	Tue, 01 Dec 2026 10:18:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYKwL-00000007L0f-20ph
+	for linux-arm-kernel@lists.infradead.org;
 	Tue, 01 Dec 2026 10:18:27 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKwF-00000007L08-2Wca;
-	Tue, 01 Dec 2026 10:18:21 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 058D61570;
-	Tue,  1 Dec 2026 02:18:15 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.91.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CAE303F86F;
-	Tue,  1 Dec 2026 02:18:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796120297; bh=UhbFThh4nKSVrGRXbuPTuGZ03YCf6qkaP9T8KQUHIMY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=u2hbhX/p48/ERgL/G6VAhGa2fTiiM9xlImkWYY4pYb9YoM5Uc5lxwhiL/kSvL5vzG
-	 +skD8reId1GLYpg3ZGWSG7l9TIO1stf+NV2yrLCtDekfeqRZWEOintU9Afd/ozcCf9
-	 AuuJn1I/WCIayhd2QX9H0jqj7hWFGp8NZWokRYJo=
-Message-ID: <e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com>
-Date: Tue, 1 Dec 2026 10:18:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0067544E58;
+	Tue,  1 Dec 2026 10:18:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34F81F00924;
+	Tue,  1 Dec 2026 10:18:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120304;
+	bh=a5ScZQ9UmMcB4Q1GQFANn2QD8IasoD3LyQb5K5YA5v4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bkk7AQJOo3l0roSdFgJ0j48ohriyfoXUevDUaykuHF74C43iDiqY8gRhCMkjTJMr5
+	 gQDXTSOCAZEorrvbuqIAuq3QkaSGRCwWrQdHq+ymz/UK+MSRITi1phxEHceuUguZm4
+	 s6mZVbcCR707aSui+gRUpbcv5TiqbWoz8TEAzAszv47k8LMWb8si1nd6xdrvTcCbae
+	 tCI0h33ib0QYr9AjeRfR7DXnvoZF3bcwM+l0PpF9PZSebHWIibT4MpWh7DFoXhqWs4
+	 6azxxa/JoISAHdRuP6dFhp7YBHr5jAsCABXI9IF5EThUHh/Vtyiqeaj3oTG9/RDCvO
+	 hx4oo0ajTq84w==
+Subject: Re: [PATCH net-next v3 2/2] net: stmmac: dwmac-motorcomm: support
+ Wake-on-LAN from S5
+From: netdev-bot+sashiko@kernel.org
+To: magnusleatti@kernelriot.com
+Cc: me@ziyao.cc, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ saikrishnag@marvell.com, g.nespolino@gmail.com, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:18:23 +0000
+Message-ID: <179612030337.3146.5561100766700468211@kernel.org>
+In-Reply-To: <20261130101700.1715598-3-magnusleatti@kernelriot.com>
+References: <20261130101700.1715598-3-magnusleatti@kernelriot.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: yunhui cui <cuiyunhui@bytedance.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, Dave.Martin@arm.com, james.morse@arm.com,
- babu.moger@amd.com, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
- fenghuay@nvidia.com, shuah@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, x86@kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kselftest@vger.kernel.org,
- kunit-dev@googlegroups.com, linux-doc@vger.kernel.org
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
- <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
- <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
- <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com>
- <CAEEQ3wkp387dd2wzaYcKCF5i5LgVGBUHBCUs9uV8u1jmiVNeUA@mail.gmail.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <CAEEQ3wkp387dd2wzaYcKCF5i5LgVGBUHBCUs9uV8u1jmiVNeUA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_021819_907394_9CFF4D9D 
-X-CRM114-Status: GOOD (  57.16  )
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,355 +73,205 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yunhui,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On 01/12/2026 06:28, yunhui cui wrote:
-> Hi Ben,
-> 
-> On Mon, Nov 30, 2026 at 11:23 PM Ben Horgan <ben.horgan@arm.com> wrote:
->>
->> Hi Yunhui,
->>
->> On 30/11/2026 14:09, yunhui cui wrote:
->>> Hi Ben,
->>>
->>> On Mon, Nov 30, 2026 at 7:22 PM Ben Horgan <ben.horgan@arm.com> wrote:
->>>>
->>>> Hi Jinjie, Yunhui,
->>>>
->>>> On 30/11/2026 06:15, Jinjie Ruan wrote:
->>>>>
->>>>>
->>>>> 在 2026/11/30 10:29, Yunhui Cui 写道:
->>>>>> Some resource controllers can accept a wider request-ID namespace than
->>>>>> the number of configuration entries they provide. Arm MPAM PARTID
->>>>>> narrowing is one example: requests carry a PARTID, while an MSC maps it
->>>>>> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
->>>>>
->>>>> We have been working on narrow partid  for a long time. Could you please
->>>>> drop the patches related to MPAM narrow partid?
->>>>>> Link:
->>>>> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
->>>>
->>>> As I see it, there are 3 different options for the use of PARTID narrowing:
->>>>
->>>> Static mapping.
->>>>
->>>> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowing series [1], is the latest
->>>> posting on this. This is an internal mechanism to the MPAM driver to provide more RMIDs to resctrl.
->>>> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. This works, without
->>>> altering the user interface, resctrl itself or the interface between resctrl and the MPAM driver.
->>>> James also has a prototype branch [2] which has some known problems but demonstrates that only the
->>>> MPAM driver needs to change.
->>>>
->>>> At components without PARTID narrowing non-aliasing controls have to be hidden, e.g. any MIN or MAX
->>>> controls. The number of controls needs to be sanitized to the smallest number of intPARTID in any MSC.
->>>>
->>>> The static mapping is useful for existing systems without many PMG in hardware and that don't have
->>>> important non-aliasing controls on the MSC without PARTID narrowing. If monitors just match on PMG
->>>> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the static mapping doesn't give
->>>> us anything over the default MPAM driver policy of a 1-1 static mapping.
->>>>
->>>> Dynamic mapping.
->>>>
->>>> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqPARTID, PMG) for RMID and
->>>> intPARTID for CLOSID but it changes the mapping at monitor group creation to allow more flexible
->>>> placement of monitor groups.
->>>>
->>>> This was prototyped here [3]. Similar to the static mapping in that it provides PMG constrained
->>>> MPAMv1 systems a way of having more monitor groups. resctrl would need to have an arch hook to call
->>>> into the architecture on monitor group creating so that the MPAM driver can create the mapping.
->>>> Similar to the static mapping, the non-aliasing controls at MSC without narrowing must be hidden,
->>>> the same intPARTID sanitization is needed and is only relevant for MPAMv1.
->>>>
->>>> User-controlled mapping.
->>>>
->>>> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the mapping.
->>>>
->>>> To make full use of MPAM PARTID narrowing the mapping of the request control ID (reqPARTID) to the
->>>> internal control configuration (intPARTID) would need to be made visible to the user. For each
->>>> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal configuration, e.g. for L2:
->>>> red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: wolf, dog, fox... The
->>>> internal configuration would determine the actual hardware values, e.g. red could be the cache
->>>> bitmap L2=0xff00. And in the schemata file you would specify the internal configurations, e.g.
->>>> L2:0=red;1=blue
->>>> L3:0=owl;1=nightingale
->>>> MB_NODE:32=wolf;64=fox
->>>>
->>>> *L3 and MB will need the same mapping if they are backed by the same MPAM class.
->>>>
->>>> With a user-controlled mapping there is no need to sanitize to the smallest number of intPARTID as
->>>> each resource/mpam component can have a separate mapping. This allows having a heteregeneous number
->>>> of controls at different points int the system. Non-aliasing controls, on MSC without PARTID
->>>> narrowing, don't need to be hidden.
->>>>
->>>> The user-controlled mapping still makes sense when RMID is not scoped to CLOSID and so the only one
->>>> of these proposals than is potentially useful across architectures. It is however a big change to
->>>> the resctrl interface and would need some good justification.
->>>>
->>>> From an MPAM driver point of view the static mapping makes sense to concentrate on first. Any
->>>> changes here can be fully within the MPAM driver. After this we can consider whether a dynamic
->>>> mapping would be useful or if a user-controlled option supersedes this. The MPAM policy for when we
->>>> make use of the static mapping and if we need any flags will need to be carefully considered so that
->>>> we don't make future options harder.
->>>>
->>>> Yunhui, does your series fall into one of these categories? I haven't looked in any detail but it
->>>> looks to me to be a constrained version of the user controlled mapping. What's are the motivating
->>>> usecases for this series?
->>>
->>> Thank you for laying out the three options in detail.
->>>
->>> As I understand it, the existing Narrow-PARTID work primarily uses
->>> additional request PARTIDs to expand the monitoring-group namespace.
->>> Please correct me if I have misunderstood or missed anything.
->>>
->>> The use case I am trying to address is the control-group limit imposed
->>> by the smallest internal PARTID table. Consider a simple example where
->>> the request PARTID range is 0..31, and both A and B support
->>> controller-local mapping but have different internal table sizes:
->>>
->>> Controller A: 32 internal entries
->>> Controller B:  8 internal entries
->>>
->>> The control-group ID is currently tied to the hardware entry number,
->>> so the whole system is limited by the smaller table:
->>>
->>> num_closids = min(32, 8) = 8
->>>
->>> This allows only the root group and g1..g7 to be created.
->>>
->>> Under the current model, g8, which uses ID 8, would need to select
->>> entry 8 in both A and B. A has that entry, but B does not, so simply
->>> increasing num_closids to
->>> 32 would not be sufficient.
->>>
->>> Similarly, if only B is configured for g1, the desired result would be:
->>>
->>> A: g1 -> root entry 0
->>> B: g1 -> private entry 1
->>>
->>> The current ID 1 instead selects entry 1 in both A and B. Although A's
->>> entry 1 can be initialized with the same value as the root entry, it
->>> remains a separate
->>> entry and consumes capacity.
->>>
->>> The approach in this RFC is to treat the resctrl control ID as a
->>> logical ID. On controllers that support mapping, all logical IDs
->>> initially map to root entry 0.
->>> Creating a control group allocates only a logical ID, and a private
->>> entry is allocated on a controller only when that controller is first
->>> explicitly configured through schemata.
->>>
->>> This would allow g1..g7 to configure only B and g8..g31 to configure only A:
->>>
->>> Controller A:
->>> g1..g7   -> root entry 0
->>> g8..g31  -> private entries 1..24
->>>
->>> Controller B:
->>> g1..g7   -> private entries 1..7
->>> g8..g31  -> root entry 0
->>>
->>> In this case:
->>>
->>> A uses the root entry plus 24 private entries: 25 entries in total
->>> B uses the root entry plus 7 private entries:   8 entries in total
->>>
->>> Neither controller exceeds its local capacity, so all 32 logical
->>> control IDs could be provided:
->>>
->>> Current:  num_closids = 8
->>> This RFC: num_closids = 32
->>>
->>> My intention is not to expose internal configurations to users. The
->>> existing control-group and schemata interfaces remain unchanged, and
->>> the kernel establishes the mappings in response to policy writes.
->>>
->>> Controllers without mapping support would retain their existing
->>> limits. The intended change is only that the internal-table size of a
->>> mapped controller would no longer impose a global limit on the whole
->>> system.
->>
->> Thanks for the explanation. If I've understood correctly, please correct me if not, you're always
->> creating 1-1 mappings between reqPARTID and intPARTID except for when you are mapping to the default
->> intPARTID. At control group creation the mapping is reqPARTID to 'default intPARTID' and the mapping
->> for a resource is changed to reqPARTID->'private intPARTID' when the schemata is written. Once
->> you've exhausted the intPARTID for one control then that control can't be configured away from the
->> intPARTID. Assuming that is the case, this breaks the user expectations of resctrl of always being
->> able to write to and configure the schemata file when its there. I would consider this an ABI break.
->>
->> I do see value in supporting different number of controls for different MPAM components or resctrl
->> resources but I think we need to be very careful not to break the ABI here and to create a good
->> interface.
-> 
-> Yes, that is how the current RFC behaves. At control group creation,
-> the request PARTID maps to the default internal PARTID. When a policy
-> is first written for a controller, a private internal PARTID is
-> allocated for that group. Once the controller's internal entries are
-> exhausted, the first private-policy write from another group returns
-> -ENOSPC.
-> 
-> I think your ABI concern is fair. Although this behavior is introduced
-> only when exposing additional logical groups beyond the previous
-> global limit, changing the default meaning of num_closids and schemata
-> could still be surprising to existing users.
-> 
-> One possibility would be to preserve the existing behavior by default.
-> num_closids would continue to reflect the number of control groups
-> that all relevant controllers can guarantee, without introducing a new
-> failure caused by controller-local entry exhaustion.
-> 
-> The allocation of controller-local entries only when a policy is first
-> written could then be enabled explicitly through a mount option. In
-> that mode:
-> 
-> - num_closids would describe the logical/request-ID namespace;
-> - a new group would initially select the root entry on mapped controllers;
-> - the first private-policy write for a controller would allocate an
-> internal entry;
-> - if the controller's entry pool were full, the write would return
-> -ENOSPC, and last_cmd_status would identify the affected
-> resource/domain.
-> 
-> The default mount would therefore retain the existing behavior, while
-> users who explicitly select the new mode would also accept
-> controller-local capacity limits and the corresponding -ENOSPC
-> behavior.
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
-I'm still not a fan of this. I think the abi issue still stands and you only support one-to-one mappings rather than
-many-to-one.it is not a full solution for supporting PARTID Narrowing or mapping schemes in other architectures. Having
-an incomplete solution makes it harder to add a more complete solution later.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 
-> Would this seem like a reasonable way to address the ABI concern? Do
-> you have any suggestions for a better interface?
+- [Medium] In drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c,
+  motorcomm_shutdown() arms S5 wake on a board whose eFuse holds no MAC…
+- [Medium] motorcomm_shutdown() takes a snapshot of netif_running(ndev),
+  spriv->wolopts and device_may_wakeup() under rtnl_lock() and stores it…
+- [Medium] motorcomm_shutdown() starts the chip's self-arm sequence by
+  toggling SYS_RESET.
+- [Low] motorcomm_shutdown() releases SYS_RESET and, with no settle delay
+  and no read-back, runs a read-modify-write on WOL_CTRL to set…
 
-To make full use of PARTID Narrowing on a system with varying number of intPARTID at different resources I think the
-mapping would have to under user control. You need some way of configuring the internal controls (perhaps a new set of
-schemata files) and some way of making the mapping to them from the existing schemata files. There is lots more to think
-about but that's where I'd start.
+--
 
-Thanks,
+net: stmmac: dwmac-motorcomm: support Wake-on-LAN from S5
 
-Ben
+This adds a separate .shutdown callback to the YT6801 glue driver. On
+power-off with magic packet WoL enabled, it removes the stmmac device and
+resets the chip so that it re-arms OOB WoL by itself using the eFuse MAC.
+It then sets WOL_CTRL_PKT_EN again, enables PME and puts the function in
+D3hot.
 
-> 
-> Thanks,
-> Yunhui
-> 
->>
->> Thanks,
->>
->> Ben
->>
->>>
->>> I hope this clarifies the use case I am trying to address. I would
->>> appreciate your thoughts on whether this distinction makes sense.
->>>
->>> Thanks,
->>> Yunhui
->>>
->>>>
->>>> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
->>>> (Same link as in Jinjie's message)
->>>> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?h=mpam/narrowing/v0
->>>> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
->>>>
->>>> Thanks,
->>>>
->>>> Ben
->>>>
->>>>>
->>>>>
->>>>>> expected to need a similar mapping from request RCIDs to controller-local
->>>>>> entries. Resctrl currently uses one ID both to identify a control group
->>>>>> and to select its hardware entry, so the smallest table limits the number
->>>>>> of groups exposed to user space.
->>>>>>
->>>>>> The framework uses a logical control ID in generic resctrl while each
->>>>>> architecture selects a hardware entry according to its own model:
->>>>>>
->>>>>>                          generic resctrl
->>>>>>                         logical control ID
->>>>>>                                 |
->>>>>>              +------------------+------------------+
->>>>>>              |                  |                  |
->>>>>>             x86             arm64 MPAM       RISC-V CBQRI
->>>>>>         direct index        MSC mapping     mapping (proposed)
->>>>>>              |                  |                  |
->>>>>>        hardware entry     internal PARTID    controller entry
->>>>>>
->>>>>> Without controller-local request-ID mapping, the same request ID directly
->>>>>> indexes every controller. If g1 configures only A and g2 only B, g1
->>>>>> cannot select its private entry in A and B's root entry while g2 makes
->>>>>> the opposite selection. Each group therefore consumes an entry in both
->>>>>> controllers. Controller-local mapping makes these selections independent,
->>>>>> so A needs entries only for the root group and g1 while B needs only the
->>>>>> root group and g2.
->>>>>>
->>>>>> This series gives control groups logical IDs. A new group initially
->>>>>> selects the root policy and consumes no private entry on a narrowing
->>>>>> controller. Its first explicit policy write allocates and programs an
->>>>>> entry only on the affected controllers, then publishes the
->>>>>> request-to-internal ID mapping. Controllers that have not been configured
->>>>>> continue to follow the root policy. A same-value write still creates a
->>>>>> private policy, so a later root update does not change it.
->>>>>>
->>>>>> Entry reservation is completed before a multi-controller policy update
->>>>>> and mapping changes are published only after the entries are programmed.
->>>>>> Group removal maps requests back to the root entry before an internal
->>>>>> entry or logical ID can be reused. CDP keeps separate data and code root
->>>>>> entries so the default policies remain distinct.
->>>>>>
->>>>>> Identity-mapped architectures retain their current behavior, and I/O
->>>>>> allocation continues to address a hardware entry directly. The generic
->>>>>> framework supports both direct-index and mapped controllers. The RISC-V
->>>>>> backend itself is outside this series.
->>>>>>
->>>>>> Base: next-20261127
->>>>>>
->>>>>> Yunhui Cui (13):
->>>>>>   resctrl: Introduce interfaces for logical control IDs
->>>>>>   resctrl: Add prepare, commit and abort hooks for control updates
->>>>>>   resctrl: Add a release hook before logical control ID reuse
->>>>>>   arm_mpam: Record PARTID narrowing capacity per MSC
->>>>>>   arm_mpam: Select PARTID narrowing per component
->>>>>>   arm_mpam: Add an internal PARTID allocator
->>>>>>   arm_mpam: Add request-to-internal PARTID mapping
->>>>>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>>>>>   arm_mpam: Separate request and internal PARTID limits
->>>>>>   arm_mpam: Map CDP data and code defaults separately
->>>>>>   arm_mpam: Add kunit tests for PARTID narrowing
->>>>>>   selftests/resctrl: Add a test for control ID allocation and reuse
->>>>>>   docs/resctrl: Document logical control IDs and hardware entries
->>>>>>
->>>>>>  Documentation/filesystems/resctrl.rst         |  88 ++
->>>>>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>>>>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>>>>>  drivers/resctrl/mpam_internal.h               |  25 +-
->>>>>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>>>>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>>>>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>>>>>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>>>>>  fs/resctrl/rdtgroup.c                         |  18 +-
->>>>>>  include/linux/resctrl.h                       |  17 +-
->>>>>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>>>>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>>>>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>>>>>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>>>>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>>>>>
->>>>>
->>>>
->>>>
->>
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+> index 63ce2301a0f69..41e440ed141e3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
 
+[ ... ]
+
+> @@ -363,6 +367,36 @@ static void motorcomm_remove(struct pci_dev *pdev)
+>  	stmmac_dvr_remove(&pdev->dev);
+>  }
+>  
+> +static void motorcomm_shutdown(struct pci_dev *pdev)
+> +{
+> +	struct net_device *ndev = dev_get_drvdata(&pdev->dev);
+> +	struct stmmac_priv *spriv = netdev_priv(ndev);
+> +	struct dwmac_motorcomm_priv *priv = spriv->plat->bsp_priv;
+> +	bool wake;
+> +	u32 reg;
+> +
+> +	/* Userspace is still running and may close the interface */
+> +	rtnl_lock();
+> +	wake = system_state == SYSTEM_POWER_OFF && netif_running(ndev) &&
+> +	       (spriv->wolopts & WAKE_MAGIC) && device_may_wakeup(&pdev->dev);
+> +	rtnl_unlock();
+> +
+> +	stmmac_dvr_remove(&pdev->dev);
+
+[Severity: Medium]
+Can the value of wake go stale between rtnl_unlock() and the netdev
+teardown?
+
+Userspace is still running during device_shutdown(). A request that was
+blocked on rtnl can take it right after this rtnl_unlock() and complete
+successfully. Examples are "ethtool -s <dev> wol d" or
+"ip link set <dev> down":
+
+  phylink_ethtool_set_wol()
+    stmmac_mac_wol_set()
+      device_set_wakeup_enable(priv->device, !!wolopts);
+      ...
+      priv->wolopts = wolopts;
+
+After that, stmmac_dvr_remove()->unregister_netdev() runs. The old value
+of wake is still used to reset the chip, set WOL_CTRL_PKT_EN, enable PME
+and enter D3hot.
+
+Could the machine then wake from S5 on a magic packet after WoL was
+disabled or the interface was brought down? That would go against the
+commit message note that "reboot, kexec and interface down stop at the
+remove". The reverse case, enabling WoL in that window, would leave the
+device unarmed.
+
+Would it help to call netif_device_detach(ndev) in the same rtnl section
+as the snapshot? Another option is to keep the wake decision and the
+netdev teardown in one exclusion region.
+
+> +
+> +	if (!wake)
+> +		return;
+> +
+> +	/* Reset re-enables OOB WoL; left alone, chip arms itself (eFuse MAC) */
+> +	motorcomm_reset(priv);
+
+[Severity: Medium]
+What happens here on boards whose eFuse holds no MAC address?
+
+motorcomm_probe() already handles that case by falling back to a random
+address:
+
+	ret = motorcomm_efuse_read_mac(&pdev->dev, priv, res.mac);
+	if (ret == -ENOENT) {
+		dev_warn(&pdev->dev, "eFuse contains no valid MAC address\n");
+		dev_warn(&pdev->dev, "fallback to random MAC address\n");
+
+		eth_random_addr(res.mac);
+
+The commit message says the chip arms itself with "the eFuse address
+loaded into the first MAC filter". It also says "It wakes on the eFuse
+address, not the software one".
+
+On such a board the random MAC is the only address the network knows.
+The wake decision above only checks system_state, netif_running(),
+WAKE_MAGIC and device_may_wakeup(). Nothing records whether probe found
+an eFuse MAC.
+
+With "wol g" set, would this path silently arm the chip with an address
+that a magic packet sent to the interface can never match? Should arming
+be skipped, or at least warned about, when probe fell back to a random
+MAC? Alternatively, should the commit message state this limitation?
+
+> +
+> +	reg = readl(priv->base + WOL_CTRL);
+> +	reg |= WOL_CTRL_PKT_EN;
+> +	writel(reg, priv->base + WOL_CTRL);
+
+[Severity: Low]
+Is it safe to do this read-modify-write right after the reset is
+released?
+
+motorcomm_probe() follows the same motorcomm_reset() with a settle delay,
+because the eFuse controller is still loading internal data:
+
+	motorcomm_reset(priv);
+
+	/*
+	 * After system reset, the eFuse controller needs time to load
+	 * its internal data. Without this delay, eFuse reads return
+	 * all zeros, causing MAC address detection to fail.
+	 */
+	usleep_range(2000, 5000);
+
+The commit message also describes the chip running its own arming
+sequence for about 2-3 s after the reset.
+
+If the eFuse autoload or the self-arm sequence writes WOL_CTRL after this
+RMW, PKT_EN would be lost. Nothing reads the register back, so the driver
+would still enter D3hot as if wake were armed.
+
+On the other hand, the EPHY_CTRL RMW in motorcomm_reset() takes effect
+immediately after the reset, and the patch was tested successfully. So
+this depends on undocumented hardware behaviour.
+
+Would a short delay or a read-back check here be worth adding?
+
+> +
+> +	pci_wake_from_d3(pdev, true);
+> +	pci_set_power_state(pdev, PCI_D3hot);
+> +}
+
+[Severity: Medium]
+Does the self-arm sequence started by motorcomm_reset() have time to
+finish before power is removed?
+
+The commit message says it takes "about 2-3 s" for the chip to bring the
+PHY up, start the receiver, load the eFuse MAC into the first MAC filter
+and get PMT ready. That was timed from userspace with no driver bound,
+not across an S5 transition.
+
+Here the function moves the device to D3hot and returns at once. Nothing
+in the rest of kernel_power_off() waits for that window:
+
+kernel/reboot.c:kernel_power_off() {
+	kernel_shutdown_prepare(SYSTEM_POWER_OFF);
+	do_kernel_power_off_prepare();
+	migrate_to_reboot_cpu();
+	syscore_shutdown();
+	pr_emerg("Power down\n");
+	pr_flush(1000, true);
+	kmsg_dump(KMSG_DUMP_SHUTDOWN);
+	machine_power_off();
+}
+
+The commit message also notes that after a power loss the chip doesn't
+arm itself again until the next clean shutdown.
+
+Suppose PERST# assertion or main-power removal interrupts the sequence.
+Could the device be left with OOB WoL and PME enabled but no programmed
+MAC filter or PMT, so that "wol g" fails silently?
+
+Is there a completion indication that could be polled here? Or does the
+hardware guarantee that the sequence survives the power transition?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130101700.1715598-1-magnusleatti%40kernelriot.com
 
