@@ -2,114 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DE9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 20:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70120606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 20:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Rkg3dE3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMhWTITS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3bSKgsHp;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=L27np150
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rAgcqIqOw6zcaQD0GaowJvtaNg3/b1Y5Y23WzFleRQ4=; b=3Rkg3dE33Sg0jGmEVsDNr/b8o9
-	OWiscY9KcR8B7PI2at5y+W9jn3u+D29L2SQRhRbD2IHuTmuXKuJZfjb60vbtB5Fp7gYbsx8VAmRE0
-	JB/1aT8zJVUZrQl2Y9T5HTPclRKIEBsrNDQVllNGB6aAYbXwEczi0MYaaRHbJPa4hueJmO9CxdIHc
-	sAiKP3QP8oC5tf7W34JCuZL7I0GI3dBQeZH7HNqN3fro7ihPGohGXSiKF05OK1KMYLmkXcN4XpHsj
-	avyfC1PIZDUhvyTnyPhBIgKfDV5v7pGH0TqmqfYyeLe49nQZ+3V+39FhFwUF1tiOCpUoDFmA74kpX
-	7fKURU8A==;
+	bh=rfVkWQcxHBSrFW7eo2RpJ7lvswb1j0S2xygc5cc7KiY=; b=3bSKgsHprizNNn/VZeswbUUBoW
+	FfhVBW2Jn3UVQ8kYrZxPUf1iUYiuLHEEFMyE0jD4F37I5/ksu6Gat4w99eDFHynGqp3H9uTKLmoJP
+	YI9GTtVyrPaMqY9zVn5zmSLXt/vCBsslaGckUjMM+chn92mZLjQjRHS94DBAbDOybaUXNgzDR0Ax6
+	17pfchG8QDgNHD0V+cEoa/nsHOSqFHa5sq0eTN4XTVqp5oQad1qxjN6PpIw5HPKKDv82730uVTPB3
+	/jEIeAaUWjMXtMr6ycAl0oj+Ow56XkmpTSxjL095m4EGncXLzVfLlgvLlKVo1ARX/D+r3rbxZ8LkT
+	M54qlVbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUEw-00000009KTD-2OUB;
-	Tue, 01 Dec 2026 20:14:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYUIh-00000009LYm-3yN5;
+	Tue, 01 Dec 2026 20:18:07 +0000
+Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUEs-00000009KHk-1wXL;
-	Tue, 01 Dec 2026 20:14:10 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B441C40FE4;
-	Tue,  1 Dec 2026 20:14:09 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796156049;
-	b=ofFAL1qQ5i5kjkyEO8nWdrvLK3iKzGTdJec3HMogfLgJFy6l6Up4mwhPVMn8mwbzITyX
-	 kuk/vL0Cgy1XLJYLU8X7vqno5c70jESTtwTAV0M6L+osG7Cta2fxD4G4mUsH6p3mJmmtp
-	 +O1ZwpCWC7kBC9NEtoeBSHFBLIpkw5IS43dqlaxnV7iHkbDK/n9fJpXlONBBC9Wi8WN/I
-	 YaGhOAncr5/YXZWt/MyFIdujtbuaLAu+DXXF7LrtfucOzMFMfkuA5iz/fPAHfxB/jn6/c
-	 rwyy9R/ouhAhKIfq4wL7f1XoISrewcXRmD+Bm1LP4mkLy7c+ZkaVKGTmJrsRBPtyugw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796156049;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rAgcqIqOw6zcaQD0GaowJvtaNg3/b1Y5Y23WzFleRQ4=;
-	b=hEvkltGj+JjxmZBqObOpqs4X48+ULlbu2d/VpfTVToSQ506IEOPyQ0WAzSu5FQt1EHDm
-	 J0iT10IPYffLHMNALtkRnzWn259GVhn2QpFJ+OghFW+wkXUNljDPeCNvPA/SECIe3fP6u
-	 nr5XeKIY0HWH5aiP7QcaAvX1pI4k5ZcczZGYR2uFlefxm6hDRs8jwhwd4V3bcjjpLWB2X
-	 rAvJdVRUQGWKWrezdaXrUdzI0Kvk+oAVF/JWdjCUocKADgwWiStp3ZeR6Hd+TR2xDTdOW
-	 VeEwmaFBJGekkQMnPmEn/akr253/KlcE1ZQBcnfwxTK5W18TReurnvKQh88Tz6ZDHJA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D39F41F00893;
-	Tue,  1 Dec 2026 20:13:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796156049;
-	bh=rAgcqIqOw6zcaQD0GaowJvtaNg3/b1Y5Y23WzFleRQ4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GMhWTITSY1kSrWcyITb9+rJDXx2T/ZCiX3I5/m2S/MyfTVudbKXDqrRoHBWZD6ZkK
-	 aDW2lWVynHc9Q8o6/0joz8ZCVF1GXOjl+9ovUuBLr3wLOm/r12P7bWWMCFZylZvR4k
-	 EtLUFL9eqcpX47KzXuyvtymp47oMtzE+9KwRUAAsEPJf4TuobcA3dVRtoNc2odtr/n
-	 GdFfHvckTI2eOH559x9LnRtZxE1N/LI8BBkYxXPFMf3CSPJHhH0oFEUYwR57waLefV
-	 ZrxPogx6FAM3mdC4C1VsWDMbmnIagK7jAUC0h2+WNj3hTBFMRPLReeAPNWvkuP01Tc
-	 hkoDKb6NZBjzA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3D0E34F084;
-	Tue,  1 Dec 2026 20:13:42 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 01 Dec 2026 21:12:55 +0100
-Subject: [PATCH v6 07/13] pmdomain: amlogic: meson-ee-pwrc: power up
- memories for boot-enabled domains
+	id 1xYUIf-00000009LYN-0WWj;
+	Tue, 01 Dec 2026 20:18:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WlFSmlRp7PONEmChkr2JGOykQN7vDDkHEnECtFv2ct4/PYh36GlxkwD4SPX/ysTjhfgk0APDi4tmRohcIjefobAQqAOqC/dNzFesdoRoIF1hN2MXB664ZHAzwMa8x+fIey6GSaYi7xob/pk7H3euxjTmfAB18xZ5h0pMshuI9v97QXmJH3iIbrvv+1qRfEpIxa1qLB+KdVokvBUVPd/U5VauGrKezYgqtgdaxOypR/WKnJY1m/CwxstnOSkS859XnZFUDqY+Ed9CQ4qbNT/qQSiM4fy5tlKh++S6k/2fXBR1H6yP7tOmnTD4tfRvzRNDDxfHDbJryoZQyLXLOfa9pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rfVkWQcxHBSrFW7eo2RpJ7lvswb1j0S2xygc5cc7KiY=;
+ b=eZ6slg8/EvlmATQpoq7rVy4U1JUjk+5Up5n82QVca6h0FdgY66ZFndNWSjKJ1DPfv487155ZJedadL//m5GYcASLNOzQGP1pIMkfEkmXabAk4jJIdQZ9bC+aGEU0HcA6M0dB4I5LpjoZBkiLNBnJvqmur8yqw/k37thZ+sUFkjM8Lbc/Uw3Xo7C9dyQfCQCFrawFIhrstExoDdDFMQAuklV0Ebwr0cBprzET41Igs9l9JKuwfNPRIvd0+PC8GMsmVvWjLffK1y3GZltkH9FbnRWwkq7i42td6o7bqkxRZ+VFYz7pFIgz5GiagIUdx/KlmoFCUYtzYKKYYZ1SM9a13A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rfVkWQcxHBSrFW7eo2RpJ7lvswb1j0S2xygc5cc7KiY=;
+ b=L27np1505VrAVBcVgU8Em3tYbV+SNjFM4k111VrmE5e6flDjxAnuPzHo5Ep0Nc3rm2PeKlAU6eAhNwnfJE61WSRiDVUnJURCCKOtQML+P2GJVOTCO1XN0LjmvJFqyhOmIjxqCXAj0AS+0jBTupSEmVKdZ+y3UEKc74n3c4oA/KEnH27jMv5O3+soMw4iAuUkDbF7XNT9rm8ju3Mm8jMN7XCyZ8CbPPTSzZK+CK38i1E2Izn4Ce4XbWHldwn2CP4N5pwUEjU14XQql39A5f5OzRoMnYipUDs2MSnuvhvi3bXkcJzrreAi2jBYcVeW0WQPPGxG1My3fK4RCyW9ERYTkA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS5PR04MB11322.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec
+ 2026 20:17:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 20:17:53 +0000
+Date: Tue, 1 Dec 2026 14:17:44 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] dmaengine: mediatek: mtk-cqdma: fix list entry type,
+ channel check, and locking in tx_status
+Message-ID: <aw8raE-BcEerThlO@SMW015318>
+References: <20261130134245.1412154-1-zihengw03@163.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130134245.1412154-1-zihengw03@163.com>
+X-ClientProxiedBy: PH8P221CA0032.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:346::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>, linux-pm@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2681;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=2pSroicxmn87L6WpeMI1TQ71NJdXRXfygd9gmAxHGRQ=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQza/VqrHvycu/NFbDr6NKBa8wS/kW6d/L2sdS2pI37n9M
- 1z2z1/fUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAEykM4Dhf1aAj+uckN26R05s
- 3tvlLqJ4TiTI9e9EVbsJ5e+O/jm/LZyR4XW5gWqKNqdL9165SUpeii478xcmFZ+ITebYZDhN9ak
- gMwA=
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS5PR04MB11322:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 51ae6855-a6ae-42a3-8d2e-1d43d7672115
+request-id: b7780b85-44cf-47e3-8b99-08df4fe82e3d
+X-MS-Office365-Filtering-Correlation-Id: b7780b85-44cf-47e3-8b99-08df4fe82e3d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|19092799006|7416014|376014|56012099006|10067099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: mz5qKY4+BLE9k4jVq+9MnUwJCsJNOXGlsaj1oTGORqJIshvcd+byKTmZMV+nXI44EKNWCqJ3KLnwSEQhFkIXCLfRRq3kZ9pq96Y5xLaxB8jrO4KrP+EHwq2IQaCELbIVfT6yGvRnuWoejw+f7omIXpqhnLOHQw99ghFuQYl+nTjYP44gJoSzXsiOwzhWZiwPIH5GJUxdnghAB+DYo7YJCD1o1UwHYPjk4ywJxUrG78KAQQdw+CCo8hKv9R5JLJNTRjpGQGkLesSYqxwGoGHOVG/cmUQHZN/L62pYgMXJ4qstHpeH5iqWTs5TBP9bnNUmXUtCU4raBhGV77gRDdeB8oErkbTaMLsPR0vUEhKlMm2DXWNnwtiifkY2k9WNVnxQVeFzrAg2+f8bOHpMskhdvQ29OGzrZEF47uODH77bVBzUvFdN2AkR7opPLgdlZDqQTXghQzYa74XADjCKPhNDjsNel9PoitveZ26iKtyR/RIl1pQ0tBVfkN+7xzdWiCNHhcLsQZmbGrpyZNQh+6QW5Q/ksWgY9mvSPrkIrS/IwzPgj/CvAeugbYB99WB+onJyZd8lqTFZLw975alZsaz8Ri8d47tFKO0JwXvXx6QoOdV/vX22rULYcBn1EabJJxIoAQWied4XhjdIBcnLob1ZIMIydCI9LSqI3MLSCt0mvmA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(19092799006)(7416014)(376014)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2DbEwtm301FYjqcXYGNyfh0+kYL2DY8YZWoRbdmuJ6SR9WOOlLtjA0Rk8yOO?=
+ =?us-ascii?Q?gVrpIRDBSzekyXPwdTpX3XXsmjmbE/J16yQQ4d84CghE8CNYbjkH/5ECB/oc?=
+ =?us-ascii?Q?4vx+Axb27Yx87GUwzxkJxLy1wIYEcN4dzAsVy1dohcojobEZTHwrAuNZzO3R?=
+ =?us-ascii?Q?WwAAlo3IpaXpyrdBIXS4yYRTlBMmIXpgb+y/x2ivBfGZUMPgi7pmOd4GSUBE?=
+ =?us-ascii?Q?nYdzLFuw2JoxrvMChFuJbTpsUr+8PK0XqeVIoZdDCvPsULEpZUnAiEdwJtpH?=
+ =?us-ascii?Q?EwxyUQoHah07nl2LwcKrr9HNUWrf/tOzg9XRiVJYi+mLJ47e/psxHf5TaTFI?=
+ =?us-ascii?Q?nLnlVhMHFULPtVETFdXDEuwPBIOvw+RXopAGOfgx0nb7XSsvr/np7ObZpvat?=
+ =?us-ascii?Q?Hmld49IuNdGdFje12OGC5D7E2KOObc+/hvuA9tCCvZSe9Jv9C3zi3ZgIvM4b?=
+ =?us-ascii?Q?jwnPjClGoxq1av+yRenoZlKhbIWF6oSwmmyNB/vnxqEe52OnkZGy6cPaOG+n?=
+ =?us-ascii?Q?MjULBl3AhhZs5a6SzuYtgGkVDbBsQEjcIBAhOGuGCOJyCQuhyZsm8HeiI1l8?=
+ =?us-ascii?Q?48F5JyWmrsrK9ylejZHdGVVq2lkVqpMlvH+km00zJFdfKL5aD5/o5zguMaz8?=
+ =?us-ascii?Q?THo6XK8MNVcfw+l6OvAdgzlQwH2g922i9OxQ8F0w8ZsZL5k1pq5uuqabFPV1?=
+ =?us-ascii?Q?T4VVA2Ba12QGI85218dKi6wUAa8yt/KsCnqK3j35ihLWcOC0A+/WrhoxOSgY?=
+ =?us-ascii?Q?Mn8PfqLJVVJlMk4zFGxuDduo+flr5qBnXtXXraPNVAvW2rMZzLBDmR5DiJUN?=
+ =?us-ascii?Q?+77M9aSQjFnXqNV7aTyVx/TW82lf/hF6JSx2GMvZxkw7Z6cKw3OXxwNpXg7m?=
+ =?us-ascii?Q?slVlyI15HTQOgQP8pmorWCwelLt4TSQQPHSsssUzTGBdDycI53lujS0Sn2rM?=
+ =?us-ascii?Q?/oazKEsBDFNrQj36U4INdisiSbXuyH0olAtfnp94vkI38jEPtYBoo9QEcLdb?=
+ =?us-ascii?Q?2Lu1XrEwSHXYIIMbZzaGxPwxmmk+rPtnh5JIA8zXauTGtWmyAAyCw6Pqr767?=
+ =?us-ascii?Q?hSnIqVJseSWwg4tMCR1BQt0DUWtewa5mZXNiKaeXKqYXAg2TO+zGUqy4nJeg?=
+ =?us-ascii?Q?Zu027VNn6l+jA8sMGLJvYI6QowcBREmcCsqXoLHRh8VJy/fdW9ztIo4BCBbX?=
+ =?us-ascii?Q?9pxE7RIZ1Z1PHwoEznMuGmFERgst0pENM1qxLNTDilx3sYWtaS5c0J1Jw1LW?=
+ =?us-ascii?Q?UJFP+sRvI9pyHOgvkJNHEpzn5QMXjSThfVjLF1SJarjMqdslW+4z+eRUZprI?=
+ =?us-ascii?Q?ET/jfRGoVQ9XqWjNcvorYq14O25xmYTRhtT41OsUV8IvZBfr07K0OdIpUbch?=
+ =?us-ascii?Q?JS+QCoHIXVJsK5sH8ILT1jWh5jtUMu93NeZcFdRULMKxf/CBBcbRDRdTHk5L?=
+ =?us-ascii?Q?fIhVVFhaO03xK6mai9LTFxiCvyR84V6eOzS5ny/Q/HLIjOjxJwBoZBoI+Jtp?=
+ =?us-ascii?Q?DHol7qDDjN5V0djwdq57vWb++5406sQvuh8JrFzBZ0gdFlY1IVwd7n5rkEFd?=
+ =?us-ascii?Q?gKsRfhMxkFXGVrX2rOGMsmSl2mCSvmw7lVl41DNSgW7/Q8v0XFdyiCUEbz9T?=
+ =?us-ascii?Q?uhCfinccdKMYSvv6KqZia/VOVJJvBAyMHDuWBI3DfGgQ9OFQpxJip23i4i03?=
+ =?us-ascii?Q?n+nzCqUJxEAylmmxMc/hfH5EY46sMOO649XoO99/rDGm1sMFpwsxE1TPnBsg?=
+ =?us-ascii?Q?1t3CK1Ic5cLnIaYVXIR8d5/sfsHW86bRgeK3JbDKzUivY2/VrGj+?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7780b85-44cf-47e3-8b99-08df4fe82e3d
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:17:53.8798
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LN15iKTvJz7UFRtQiIm1kXPIOZAtUESkPU7tXatJmbE+A7GVUGc0clI4G/dORUD4WjS/HHqugQHbGEGT4qdy0I++mCrX1OBPjI1vgzwwaM86XhnrD9vReIFJqvNsjBWo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR04MB11322
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_121805_197506_C9FE2195 
+X-CRM114-Status: GOOD (  16.74  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,90 +139,89 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: linux-kernel-dev@aliel.fr
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+On Mon, Nov 30, 2026 at 09:42:45PM +0800, Ziheng Wei wrote:
+> mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue via
+> struct mtk_cqdma_vdesc::node, but mtk_cqdma_find_active_desc() walks
+> pc->queue using struct virt_dma_desc::node. This shifts each recovered
+> descriptor pointer so vd->tx.cookie reads the wrong field; if it matches
+> cookie, to_cqdma_vdesc(vd)->residue reads past the end of the allocation,
+> and otherwise active transfers falsely report zero residue.
 
-When a power domain is found already powered on at probe time (typically
-the VPU domain left enabled by the bootloader), the driver registers the
-genpd in the ON state with GENPD_FLAG_ALWAYS_ON and never calls
-meson_ee_pwrc_on(). As a result, the memory power-down bits of the domain
-are not touched.
+how it work previously?
 
-pwrc_ee_is_powered_off() only checks the top-level sleep bit, so a
-bootloader that enabled the VPU without waking every memory block
-leaves those memories powered down, and nothing in the genpd framework
-will wake them since pm_runtime_resume_and_get() is a no-op for an
-always-on domain.
+>
+> Because multiple virtual channels share pc->queue and maintain independent
+> per-channel cookies, matching pc->queue without checking cvd->ch == c can
+> also match another virtual channel's descriptor. Finally,
+> mtk_cqdma_tx_status() reads cvd->residue after dropping vc.lock and
+> pc->lock, racing with tasklet completion and descriptor free.
+>
+> Walk pc->queue as struct mtk_cqdma_vdesc, check cvd->ch == c, and read
+> cvd->residue while holding vc.lock and pc->lock.
+>
+> Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
+> (slab-out-of-bounds before the fix; 0 KASAN findings after).
+>
+> Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+> v1 -> v2:
+> - Also check cvd->ch == c when scanning the shared pc->queue so active
+>   descriptors from other virtual channels with the same cookie are not
+>   matched (thanks to Sashiko AI review).
+> - Add Cc: stable@vger.kernel.org.
+>
+> diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+> --- a/drivers/dma/mediatek/mtk-cqdma.c
+> +++ b/drivers/dma/mediatek/mtk-cqdma.c
+> @@ -419,12 +419,12 @@
+>  							dma_cookie_t cookie)
+>  {
+>  	struct mtk_cqdma_vchan *cvc = to_cqdma_vchan(c);
+> +	struct mtk_cqdma_vdesc *cvd;
+>  	struct virt_dma_desc *vd;
+>
+> -	list_for_each_entry(vd, &cvc->pc->queue, node)
+> -		if (vd->tx.cookie == cookie) {
+> -			return vd;
+> -		}
+> +	list_for_each_entry(cvd, &cvc->pc->queue, node)
+> +		if (cvd->ch == c && cvd->vd.tx.cookie == cookie)
+> +			return &cvd->vd;
+>
+>  	list_for_each_entry(vd, &cvc->vc.desc_issued, node)
+>  		if (vd->tx.cookie == cookie)
+> @@ -451,13 +451,12 @@
+>  	spin_lock_irqsave(&cvc->pc->lock, flags);
+>  	spin_lock(&cvc->vc.lock);
+>  	vd = mtk_cqdma_find_active_desc(c, cookie);
+> -	spin_unlock(&cvc->vc.lock);
+> -	spin_unlock_irqrestore(&cvc->pc->lock, flags);
+> -
+>  	if (vd) {
+>  		cvd = to_cqdma_vdesc(vd);
+>  		bytes = cvd->residue;
+>  	}
+> +	spin_unlock(&cvc->vc.lock);
+> +	spin_unlock_irqrestore(&cvc->pc->lock, flags);
 
-This is a preparatory change: a following patch drops the explicit
-HHI_MEM_PD_REG0 write from the meson_dw_hdmi driver, which relies on the
-power domain to power the HDMITX memory.
+Use two patches to fix it. one patch only fix one problem.
 
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- drivers/pmdomain/amlogic/meson-ee-pwrc.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+Frank
 
-diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-index 338f70d77bf0..b3ae5cd7bea8 100644
---- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-+++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-@@ -392,11 +392,21 @@ static int meson_ee_pwrc_off(struct generic_pm_domain *domain)
- 	return 0;
- }
- 
-+static void meson_ee_pwrc_mem_power_up(struct meson_ee_pwrc_domain *dom)
-+{
-+	int i;
-+
-+	for (i = 0; i < dom->desc.mem_pd_count; i++)
-+		regmap_update_bits(dom->pwrc->regmap_hhi,
-+				   dom->desc.mem_pd[i].reg,
-+				   dom->desc.mem_pd[i].mask, 0);
-+}
-+
- static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
- {
- 	struct meson_ee_pwrc_domain *pwrc_domain =
- 		container_of(domain, struct meson_ee_pwrc_domain, base);
--	int i, ret;
-+	int ret;
- 
- 	if (pwrc_domain->desc.top_pd)
- 		regmap_update_bits(pwrc_domain->pwrc->regmap_ao,
-@@ -404,10 +414,7 @@ static int meson_ee_pwrc_on(struct generic_pm_domain *domain)
- 				   pwrc_domain->desc.top_pd->sleep_mask, 0);
- 	udelay(20);
- 
--	for (i = 0 ; i < pwrc_domain->desc.mem_pd_count ; ++i)
--		regmap_update_bits(pwrc_domain->pwrc->regmap_hhi,
--				   pwrc_domain->desc.mem_pd[i].reg,
--				   pwrc_domain->desc.mem_pd[i].mask, 0);
-+	meson_ee_pwrc_mem_power_up(pwrc_domain);
- 
- 	udelay(20);
- 
-@@ -478,6 +485,8 @@ static int meson_ee_pwrc_init_domain(struct platform_device *pdev,
-          * prepare/enable counters won't be in sync.
-          */
- 	if (dom->num_clks && dom->desc.is_powered_off && !dom->desc.is_powered_off(dom)) {
-+		meson_ee_pwrc_mem_power_up(dom);
-+
- 		ret = clk_bulk_prepare_enable(dom->num_clks, dom->clks);
- 		if (ret)
- 			return ret;
-
--- 
-2.56.1
-
-
+>
+>  	dma_set_residue(txstate, bytes);
+>
+>
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+>
 
