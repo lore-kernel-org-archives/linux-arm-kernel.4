@@ -2,102 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829E2606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF8E606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=puwkIFOn;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GKuRV5S6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XUsxVDsT;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=RBWjps48
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=; b=puwkIFOnicEZ0zdbSVIdBF1c7d
-	Yx5eVJkyR+omE9lvFixF2+inPJeAttTG6Vit5QB/NVcpA2FLRXeiWbFAjPBMwhTT1gwofRFZiSVob
-	XhdcWbBxcH9ZnQJatzKbPIIil2MOn7GBgBKlmC4XTp3lEJpoykmo77fv51H9lzs0kmAwwXMWxKG/5
-	jkO+EZaSDY1b948dRFBMFHw0ZtcQv853TNwPizzUFvh8QppV8hIim24vJDM8I3TsPq6QaVKhSZTUM
-	Ja2hwkxFI1rY4ukTa1wgC11P+gHRYeEYlfMBcINTmvJFrALt87j5vXMzFqfumQXm9gqzGRU2C07xP
-	LKG/UyFg==;
+	bh=w6q1Jj2L30qvF8MEi98ANxTAquXQ+zsfzxL/ZHhm9/A=; b=XUsxVDsTAGVb0nlca8mvVYQLSG
+	KXPlESRpnd2ub6JYXBQM+iQpoUNRdQX0z5TXrnOOcCJs+Nk9b1T1BpRVsI/5RBY24ABJBfrZ/+7dR
+	r1sjFt9qcfEAdHgrQibB2NwYjU8xQU7xs7DJnMLAJXabYfJtw5EDjuCUbq8/qSquTvRTuhsVkSvrg
+	ojAXSUn2pAdZIZUvQNG6tEgdHjK5hWRvKww+s6vHnVMnPBthkgwvA7CwnBvXd4suqTfGWKxeTruag
+	L2ZCRV5hXj4haepU4dh9fAc/Fz95lnpJgGGWHuIa8ggVgyjhNFzy3ZVcLU7JgEex+qCsjNP1ctdBn
+	nmcik+ZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKnX-00000007JDq-2eCK;
-	Tue, 01 Dec 2026 10:09:19 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xYKoB-00000007JNc-3Lb3;
+	Tue, 01 Dec 2026 10:09:59 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKnV-00000007JCe-0T0D;
-	Tue, 01 Dec 2026 10:09:18 +0000
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 185E7200EA6;
-	Tue, 01 Dec 2026 11:09:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119755;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
-	b=GKuRV5S6Zvkk6KuZquCY3grintWIDiAdhTadTtFW3tzx2BLCcU0skaWEaWQrX01ihLGfQ1
-	CXr5MCe6ZLUjk9l4OSPOiaPEc8ruMUbyfsJknbDFnCPknAUaE6eQCe2U9wFklUbc31R+Wr
-	Rb0GztU+AiG9wiZVVMz4KIWW35FgrWNSNOMn4xDOYZEGftzFmdZ8kat1gWF8Oiyn9ZbBR0
-	JNZVasQiZEi0aQ6D7Io24wWl2S5qwqoJZpEg52T9Ij7deak2obg3m8I8SMM10A5ZTRGCUU
-	NZN9FxP5JpUSo9aYxfMKa38GQ8FsEZDSX+n3G2jj4YI+B3LSfJI4tObIYjOHyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119755;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=udgMrJCTw6s/Yi+kWOhHQ2DfhEMQFIdzoKDbcrKeQIM=;
-	b=Wrg2kmW2w9GTM0YSp4pGAEMZnRsjSMUDNuwp+Id5Hiqw4CeSkJ1+5CcEzJs2GaIxhK705b
-	sZ33pqdnQyrIz5guWu++tHoeQGeMzvIkymhznauMrHdK1/1Yo1n0vtflhwE7umU/hIrP9i
-	HyL7ne7V4v+WjPD2792hNYLLh7IB3WMsi31iE9NRbQlOFmcn7dvS6Oark6IYEHyA3PlZtZ
-	22pCSNun8qVVXPt2gEfCYLOGEDuQoSTD5jeEUOLCzl4HoDTMDVD8lk6T1FY1JMlkrF8SeX
-	ibZGFcotXOgbtPBtQOsCX1RlA3IxxjfxDTQcwk33BZK4ewvr+XfItjY6qqseHQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119755; a=rsa-sha256;
-	cv=none;
-	b=NCgahtfpJVYA3NU26ltMGB2RoMwCA5NMxfQuDERMKtv+AWKA6lYEtLptjf6v0aOCwS31iY
-	DpYwgZQGWHMPf6nZ2NV/eV0eUg86BT9dKaae0uTdObKbBCF2oSemrreNCZwr19jaGAnErn
-	zGZoeeuPK1z+l7kR05eonh+GJW9Zq4sJ1+jRTlViIJhustyGcU/5KJGHLSm8aWpnPGSsv/
-	YontjTXBM2tkzLF9fa3LkBDgoUi6Y9cD+eNSjtKKptRjy1mLIXyGgMbPIH3Yemd5Mhd0gJ
-	Emv55BqIBg9+7QjrKI/rOjgR6hSNTKoNhtbI4Z4spIK24n+8b1XugqlQjlvg0A==
-Message-ID: <dc8e2ba48d182c8ff9654611d61a97299b7a5856.camel@pengutronix.de>
-Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY
- driver
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Alastair D'Silva <alastair@d-silva.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring <robh@kernel.org>,  Krzysztof Kozlowski	
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
- <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
- Holland	 <samuel@sholland.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Stephen Boyd <sboyd@kernel.org>, Brian
- Masney <bmasney+clk@redhat.com>, Jerome Brunet	 <jbrunet+clk@baylibre.com>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>,  Mathias Nyman
- <mathias.nyman@intel.com>
-Cc: Andre Przywara <andre.przywara@arm.com>, Enzo Adriano
-	 <enzo.adriano.code@gmail.com>, Vinicius Pedrosa
-	 <vinicius.eduardo.pedrosa@gmail.com>, linux-phy@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 11:09:14 +0100
-In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
-	 <20261130053428.253765-7-alastair@d-silva.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	id 1xYKo9-00000007JM2-2JOo;
+	Tue, 01 Dec 2026 10:09:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796119794;
+	bh=XIqrpseK5OmsxGos+S9iDIoh52gGgOQN6DgcW+gPFqI=;
+	h=From:To:Cc:Subject:Date:From;
+	b=RBWjps48q2eTeThKqpj/nJQG6z2XcTWty2j8AbY6vahoaHNLG/gbRokjUBEL3FKt7
+	 glmlV47OK02ryMdHjgNK5g/2gv7XHZBEHnsxv/tPkreVpOjeOvL8wyt47YxoKzVj0k
+	 DZqzMox7RD8yFB/9CQOrdgxZARzSrJttyN+dcq3BSlA+ZL6sjWFGEfMC6GrtqPKf4c
+	 LhJElJ8eJmkqbdvV9P8PZb8vVL+es+ICjAt34tojqXUf6aBllyOmNQeHMhsv0zdjMf
+	 ZnhdiIP13yzjKOOxwzSnv9wSBMlQ16rm2LVJBNi4yIjUWWezdfcIpqqFWwLDqKzAWb
+	 Uqvr31gCGoVfw==
+Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A408A17E03C7;
+	Tue, 01 Dec 2026 11:09:54 +0100 (CET)
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: arm-soc <arm@kernel.org>,
+	soc <soc@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	matthias.bgg@gmail.com
+Subject: [GIT,PULL,1/2] MediaTek ARM64 Device Tree updates for v7.5
+Date: Tue,  1 Dec 2026 11:09:45 +0100
+Message-ID: <20261201100951.13041-1-angelogioacchino.delregno@collabora.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_020917_296117_D147AD83 
-X-CRM114-Status: GOOD (  12.02  )
+X-CRM114-CacheID: sfid-20261201_020957_770349_91B095A4 
+X-CRM114-Status: GOOD (  13.96  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,44 +73,112 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mo, 2026-11-30 at 16:34 +1100, Alastair D'Silva wrote:
-> Add USB 2.0 PHY driver for the Allwinner A733 DWC3 controller.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  drivers/phy/allwinner/Kconfig            |  12 ++
->  drivers/phy/allwinner/Makefile           |   1 +
->  drivers/phy/allwinner/phy-sun60i-u2phy.c | 232 +++++++++++++++++++++++
->  3 files changed, 245 insertions(+)
->  create mode 100644 drivers/phy/allwinner/phy-sun60i-u2phy.c
->=20
-> diff --git a/drivers/phy/allwinner/Kconfig b/drivers/phy/allwinner/Kconfi=
-g
-> index 7518c4b5c379..f8dc4931378b 100644
-> --- a/drivers/phy/allwinner/Kconfig
-> +++ b/drivers/phy/allwinner/Kconfig
-> @@ -68,3 +68,15 @@ config PHY_SUN60I_COMBOPHY
->  	help
->  	  Enable this to support the SerDes ComboPHY controller on
->  	  Allwinner A733 SoCs.
-> +
-> +config PHY_SUN60I_U2PHY
-> +	tristate "Allwinner A733 USB 2.0 PHY driver"
-> +	depends on ARCH_SUNXI || COMPILE_TEST
-> +	depends on HAS_IOMEM && COMMON_CLK && OF
-> +	depends on RESET_CONTROLLER
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Drop the dependency on RESET_CONTROLLER, this is only needed for reset
-controller drivers. The consumer API functions have stubs.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-regards
-Philipp
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git tags/mtk-dts64-for-v7.5
+
+for you to fetch changes up to c9b3683042200620c60d4b89c4a95628f676d9c4:
+
+  arm64: dts: mediatek: Move watchdog disable external reset to chromebooks (2026-11-24 15:28:36 +0100)
+
+----------------------------------------------------------------
+MediaTek ARM64 DeviceTree updates
+
+This mainly fixes a couple of issues in the currently supported
+MediaTek SoC and device(s) devicetrees, and starts adding some
+support for one new machine; in particular:
+
+- MediaTek MT8173 SoC
+  - New machine compatible for the MT8173 Amazon Fire HD 10 2017
+  - Addition of keypad controller node in MT8173 (to be used in
+    tablet form factor devices, such as the Suez Fire HD 2017)
+  - Fixes for the DA9212 and MT6397 regulator nodes found on the
+    MT8173 Google Elm Chromebook
+- MT8186, MT8192, MT8195 SoCs
+  - Regulators related fixes for MT8186 Google Corsola Voltorb,
+    MT8192 Google Asurada, MT8195 Google Cherry
+- MediaTek Genio boards
+  - Type C port mode/connection, and on-board USB Hub related
+    fixes for all of the MT8390 (and MT8395) Genio EVK boards
+  - Fixes for the DSI panel power supplies on MT8390/95
+  - Important fix for the MT8370 (variant of MT8390) SoC changing
+    the CPU map for the last two cores, moved from being number
+    6-7 to 4-5, fixing scheduling issues and computation of CPU
+    capacity parameters
+- General fixes
+  - Moved watchdog external reset disablement to Chromebooks as
+    only those are handling reset through EC, fixing issues with
+    board reboot on Genio and other IoT, smartphone and tablet
+    form factor boards
+
+----------------------------------------------------------------
+Chen-Yu Tsai (11):
+      arm64: dts: mediatek: mt8173-elm: Fix DA9212 compatible, node names and labels
+      arm64: dts: mediatek: mt8173-elm: Fix DA9212 regulator names
+      arm64: dts: mediatek: mt8173-elm: Tighten MT6397 regulator voltage ranges
+      arm64: dts: mediatek: mt8173-elm: Tighten DA9212 regulator voltage ranges
+      arm64: dts: mediatek: mt8390-genio-common: Fix type C port mode and connection
+      arm64: dts: mediatek: mt8390-genio-common: Split out USB hub enable pin mux
+      arm64: dts: mediatek: mt8390-genio-common: Fix swapped USB hub labels
+      arm64: dts: mediatek: mt8192-asurada: Add ramp-delay for MT6315 regulators
+      arm64: dts: mediatek: mt8195-cherry: Fix ramp-delay for Vgpu
+      arm64: dts: mediatek: mt8186-corsola-voltorb: Add MT6319 ramp-delay
+      arm64: dts: mediatek: mt8192-asurada: Fix swapped regulator ramp delays
+
+David Lechner (2):
+      arm64: dts: mediatek: mt8390-genio-common: add the panel vddp-supply
+      arm64: dts: mediatek: mt8395-genio-common: fix the panel supplies
+
+Louis-Alexis Eyraud (1):
+      arm64: dts: mediatek: mt8370: fix CPU map core ordering
+
+Luca Leonardo Scorcia (1):
+      arm64: dts: mediatek: mt8516: remove cpu3 armpll clock-name
+
+Marc Zyngier (1):
+      arm64: dts: mediatek: Add EL2 virtual timer interrupt
+
+Nícolas F. R. A. Prado (1):
+      arm64: dts: mediatek: Move watchdog disable external reset to chromebooks
+
+Ryan Brue (2):
+      dt-bindings: arm: mediatek: Add MT8173 Amazon suez
+      arm64: dts: mediatek: mt8173: Add the keypad controller
+
+StarField Xu (1):
+      arm64: dts: mediatek: Fix malformed SRAM ranges property
+
+ Documentation/devicetree/bindings/arm/mediatek.yaml      |  1 +
+ arch/arm64/boot/dts/mediatek/mt6779.dtsi                 |  3 ++-
+ arch/arm64/boot/dts/mediatek/mt7981b.dtsi                |  2 +-
+ arch/arm64/boot/dts/mediatek/mt7986a.dtsi                |  2 +-
+ arch/arm64/boot/dts/mediatek/mt7988a.dtsi                |  2 +-
+ arch/arm64/boot/dts/mediatek/mt8173-elm.dtsi             | 52 ++++++++++++++++++++++-----------------------
+ arch/arm64/boot/dts/mediatek/mt8173.dtsi                 | 10 +++++++++
+ arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dtsi |  1 +
+ arch/arm64/boot/dts/mediatek/mt8186.dtsi                 |  3 ++-
+ arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi          |  4 ++++
+ arch/arm64/boot/dts/mediatek/mt8188.dtsi                 |  4 ++--
+ arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi         |  3 +++
+ arch/arm64/boot/dts/mediatek/mt8192.dtsi                 |  3 ++-
+ arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi          |  6 +++++-
+ arch/arm64/boot/dts/mediatek/mt8195.dtsi                 |  4 ++--
+ arch/arm64/boot/dts/mediatek/mt8370.dtsi                 | 12 +++++++++--
+ arch/arm64/boot/dts/mediatek/mt8390-genio-common.dtsi    | 77 ++++++++++++++++++++++++++++++++++++++-----------------------------
+ arch/arm64/boot/dts/mediatek/mt8395-genio-common.dtsi    | 21 +++++++------------
+ arch/arm64/boot/dts/mediatek/mt8516.dtsi                 |  2 +-
+ 19 files changed, 126 insertions(+), 86 deletions(-)
+
 
