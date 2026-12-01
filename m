@@ -2,46 +2,46 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655AF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA62606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 04:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j4Ucyb0Q;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwzlzvoR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pxi8bvDi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaGpBszl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=k5Z8b2Zo3lDccwCgvLU5ZEALrOI8k28M68WCJC2y5fU=; b=j4Ucyb0QjhYY38
-	JRPvzbQUV6FSpILyGlYm5j2oge9fQ0h1hyJ7HkMa+96hXGFEDD3lHJefP9fkMVZw4Ud933iyr1Ypl
-	nn2ebnKES/2hYVCdRrQOodkgD89K3aI8E9tAWNQhjP7ihu6j9gWwi+3i3ZE8fTROyrGHzIgoFYwLu
-	Lt4Igawa+Kkr/Tv5Sjt/J1bV4LGniPX8ktlpN0adEhK9dZay3KISo08ame1xqP+gtzUbl/6D2DIK7
-	+1WKox62r1O8B/xlEnez6gKOFWRDCeodBlGX+8zcpbwN7A1Jn3H4olXdnTWvZqtcK/fW6pfmeZVPK
-	M+kAvsSUER01+rMrBOvw==;
+	List-Owner; bh=gMmpCTplOoC0BBrL1mJyDsaJ//CpSacdQiDFiPAwQpc=; b=pxi8bvDiFtdsqR
+	z+E88LSaMp1qHKGBcFOTlNlEbOUYi2q4IdAhUA0A71mHWHMoRFKxGxzGiJ1PSbU3iMl72+JEUc64j
+	lCGFGqtujFZzT55DafshYiIZ9Qf2ZHrZ2lHBHG/gYPjlYNI4ARH4w92NQupWaHjphP/4rDq7AcH4A
+	bQj1lbIaccIA7SVHdRmsd32kY9qLbwVaNovJYlYV6NAiKerWg5JYSlBYkuVmgeGP0bu9lpx6poBBj
+	Q/DlRGjDH09A1Z1VNWnlMU0PyPM2wjQVQdIFLceu2H2bygnqOhRUGhyjHwkQua0AJsatevEASPMmV
+	qr29B2qd42gj1JbD5vtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFON-00000006WJr-3qT4;
-	Tue, 01 Dec 2026 04:22:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYFOx-00000006Wiy-2E1k;
+	Tue, 01 Dec 2026 04:23:35 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYFOM-00000006WJ8-2f4E;
-	Tue, 01 Dec 2026 04:22:58 +0000
+	id 1xYFOu-00000006WgI-1QbO;
+	Tue, 01 Dec 2026 04:23:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5424C43B4F;
-	Tue,  1 Dec 2026 04:22:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9051F00927;
-	Tue,  1 Dec 2026 04:22:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C1BAA41124;
+	Tue,  1 Dec 2026 04:23:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2641F00A16;
+	Tue,  1 Dec 2026 04:23:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098978;
-	bh=k5Z8b2Zo3lDccwCgvLU5ZEALrOI8k28M68WCJC2y5fU=;
+	s=k20260515; t=1796099011;
+	bh=gMmpCTplOoC0BBrL1mJyDsaJ//CpSacdQiDFiPAwQpc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hwzlzvoRU9g6Ic5soWTDYXz1UjHP/BvSeyRhEIUISi5m0FLPjk4HSsJPJGAncuHz0
-	 PH08SDIs6yDNegZZqb0IohVlInRHEelkt9wJKEsoNzEhHi0yZk2YSx45cSCv2I9qiU
-	 XA68qHyIqi1AD9ZiA6iLK56JTqK2F/BSaW2nLiQyahPXCTxBE2NUBhSBsiF516BfcM
-	 PbauJqOkHuaL+FowOpsG0l6FMhVzVrHvMZ1NN2B/ghSdxj4JxkhCkI3IGaxaRffU2O
-	 uC6O3/w5VL2HiZ+7ZrrYB8x+Le3neh4CjMrFsAQxa6jg5+JoMYSHCddExhIYc4d7gS
-	 CEPR6W2BmHBaA==
+	b=aaGpBszlBl05AX7jADnO6ZG9u7dvCz8O97UtMUdN2tGsEbuewXpl14KEi4oqNjIpt
+	 wGgMgcdpsRwhnWb4CSwA/f9CAPiSQKLMiJq9XA+chtP0nSwkPyAH9G/nvdiZs309ly
+	 2Df6VYGeeZ6ba+NhIYRpEnFF3p/yRS1ddJ3q8OLisNhlUYpLrUT5MTwMwW5feNVbMr
+	 sRS3osoSrmzmSwUtQRjeX3ay6fMTAHoIBTs/jVUd9IcJG5zai+kKf3g6yG1T6+Aa0V
+	 IFDTZnDqI3cZTQ1tEWUE5HPT3JZojzi/NDaN0e5qhDW/kxRzksDejgHxbpUNxHfy1V
+	 NHAUkLGOz8ZiQ==
 From: Song Liu <song@kernel.org>
 To: linux-kernel@vger.kernel.org,
 	linux-trace-kernel@vger.kernel.org,
@@ -74,9 +74,9 @@ Cc: rostedt@goodmis.org,
 	ojeda@kernel.org,
 	kernel-team@meta.com,
 	Song Liu <song@kernel.org>
-Subject: [PATCH v3 02/22] x86: Mark CPU state helpers used by resume and kexec notrace
-Date: Mon, 30 Nov 2026 20:21:41 -0800
-Message-ID: <20261201042201.3199928-3-song@kernel.org>
+Subject: [PATCH v3 04/22] bpf: Mark the BPF trampoline helpers notrace
+Date: Mon, 30 Nov 2026 20:21:43 -0800
+Message-ID: <20261201042201.3199928-5-song@kernel.org>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
 References: <20261201042201.3199928-1-song@kernel.org>
@@ -101,198 +101,288 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-__restore_processor_state() is notrace because it starts running before
-%gs and the IDT are restored, when the function tracer cannot run yet.
-Before it restores MSR_GS_BASE, it calls wrmsrq(), __write_cr4(),
-write_cr3(), write_cr0(), load_idt() and loadsegment(), and after that
-it calls load_gs_index(). With CONFIG_PARAVIRT_XXL, wrmsrq() calls
-paravirt_write_msr(). machine_kexec() calls virt_to_phys() after
-load_segments() has reset %gs. All of these are plain inline functions.
-If the compiler emits one of them out of line, that copy is untraced
-only because inline implies notrace.
+The BPF trampoline calls __bpf_prog_enter*() before each program and
+__bpf_prog_exit*() after it, and calls __bpf_tramp_enter() and
+__bpf_tramp_exit() around the traced function. These functions are
+notrace: if anything they call could run a BPF program, attaching a
+program there would recurse without bound. The recursion check in
+__bpf_prog_enter_recur() does not prevent this, because the trampoline
+calls the enter and exit functions even for a program it then skips.
+For the same reason, btf_id_deny already rejects attaching to the
+out-of-line migrate_disable() and migrate_enable(), and, with
+CONFIG_PREEMPT_RCU, to __rcu_read_lock() and __rcu_read_unlock().
 
-Mark them notrace explicitly, together with the other paravirt MSR
-accessors, so they stay consistent with paravirt_write_msr(). No
-functional change.
+Many of the helpers they call are plain inline functions:
+
+ - bpf_set_run_ctx(), bpf_reset_run_ctx(),
+   bpf_prog_get_recursion_context() and
+   bpf_prog_put_recursion_context();
+ - __migrate_disable() and __migrate_enable();
+ - the !CONFIG_PREEMPT_RCU __rcu_read_lock() and __rcu_read_unlock(),
+   rcu_read_unlock() and rcu_read_unlock_migrate(), and the lockdep
+   annotations rcu_lock_acquire(), rcu_try_lock_acquire() and
+   rcu_lock_release();
+ - rcu_read_lock_trace(), rcu_read_unlock_trace() and
+   srcu_lock_release();
+ - percpu_ref_get(), percpu_ref_put(), percpu_ref_get_many(),
+   percpu_ref_put_many() and __ref_is_percpu();
+ - local_inc() and local_add() on x86, called through u64_stats_inc()
+   and u64_stats_add() from bpf_prog_inc_misses_counter() and
+   __update_prog_stats().
+
+An out-of-line copy of any of them is untraced only because inline
+implies notrace. Mark them notrace explicitly. No functional change.
 
 Assisted-by: Claude:claude-opus-5
 Signed-off-by: Song Liu <song@kernel.org>
 ---
- arch/x86/include/asm/gsseg.h         |  2 +-
- arch/x86/include/asm/io.h            |  2 +-
- arch/x86/include/asm/msr.h           |  2 +-
- arch/x86/include/asm/paravirt.h      | 20 ++++++++++----------
- arch/x86/include/asm/segment.h       |  4 ++--
- arch/x86/include/asm/special_insns.h |  6 +++---
- 6 files changed, 18 insertions(+), 18 deletions(-)
+ arch/x86/include/asm/local.h    |  4 ++--
+ include/linux/bpf.h             |  8 ++++----
+ include/linux/percpu-refcount.h | 12 ++++++------
+ include/linux/rcupdate.h        | 14 +++++++-------
+ include/linux/rcupdate_trace.h  |  4 ++--
+ include/linux/sched.h           |  8 ++++----
+ include/linux/srcu.h            |  2 +-
+ 7 files changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/arch/x86/include/asm/gsseg.h b/arch/x86/include/asm/gsseg.h
-index 14596425f36a..d46d6effb631 100644
---- a/arch/x86/include/asm/gsseg.h
-+++ b/arch/x86/include/asm/gsseg.h
-@@ -52,7 +52,7 @@ static inline void __init lkgs_init(void)
+diff --git a/arch/x86/include/asm/local.h b/arch/x86/include/asm/local.h
+index 68af7b74450a..07b1d52e9ab4 100644
+--- a/arch/x86/include/asm/local.h
++++ b/arch/x86/include/asm/local.h
+@@ -16,7 +16,7 @@ typedef struct {
+ #define local_read(l)	atomic_long_read(&(l)->a)
+ #define local_set(l, i)	atomic_long_set(&(l)->a, (i))
  
- #ifndef CONFIG_PARAVIRT_XXL
- 
--static inline void load_gs_index(unsigned int selector)
-+static inline void notrace load_gs_index(unsigned int selector)
+-static inline void local_inc(local_t *l)
++static inline void notrace local_inc(local_t *l)
  {
- #ifdef CONFIG_X86_64
- 	native_load_gs_index(selector);
-diff --git a/arch/x86/include/asm/io.h b/arch/x86/include/asm/io.h
-index 7f4847b2b904..721ce7878966 100644
---- a/arch/x86/include/asm/io.h
-+++ b/arch/x86/include/asm/io.h
-@@ -126,7 +126,7 @@ extern int valid_mmap_phys_addr_range(unsigned long pfn, size_t size);
-  *	this function
+ 	asm volatile(_ASM_INC "%0"
+ 		     : "+m" (l->a.counter));
+@@ -28,7 +28,7 @@ static inline void local_dec(local_t *l)
+ 		     : "+m" (l->a.counter));
+ }
+ 
+-static inline void local_add(long i, local_t *l)
++static inline void notrace local_add(long i, local_t *l)
+ {
+ 	asm volatile(_ASM_ADD "%1,%0"
+ 		     : "+m" (l->a.counter)
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index a6976776e90b..62714645aa2b 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2330,7 +2330,7 @@ struct bpf_struct_ops_common_value {
+ 	enum bpf_struct_ops_state state;
+ };
+ 
+-static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
++static inline bool notrace bpf_prog_get_recursion_context(struct bpf_prog *prog)
+ {
+ #ifdef CONFIG_ARM64
+ 	u8 rctx = interrupt_context_level();
+@@ -2350,7 +2350,7 @@ static inline bool bpf_prog_get_recursion_context(struct bpf_prog *prog)
+ #endif
+ }
+ 
+-static inline void bpf_prog_put_recursion_context(struct bpf_prog *prog)
++static inline void notrace bpf_prog_put_recursion_context(struct bpf_prog *prog)
+ {
+ #ifdef CONFIG_ARM64
+ 	u8 rctx = interrupt_context_level();
+@@ -2769,7 +2769,7 @@ struct bpf_tramp_run_ctx {
+ 	struct bpf_run_ctx *saved_run_ctx;
+ };
+ 
+-static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
++static inline notrace struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+ {
+ 	struct bpf_run_ctx *old_ctx = NULL;
+ 
+@@ -2780,7 +2780,7 @@ static inline struct bpf_run_ctx *bpf_set_run_ctx(struct bpf_run_ctx *new_ctx)
+ 	return old_ctx;
+ }
+ 
+-static inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
++static inline void notrace bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
+ {
+ #ifdef CONFIG_BPF_SYSCALL
+ 	current->bpf_ctx = old_ctx;
+diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
+index 1e3212e2c827..ebfcbf668a7e 100644
+--- a/include/linux/percpu-refcount.h
++++ b/include/linux/percpu-refcount.h
+@@ -155,8 +155,8 @@ static inline void percpu_ref_kill(struct percpu_ref *ref)
+  * because doing so forces the compiler to generate two conditional
+  * branches as it can't assume that @ref->percpu_count is not NULL.
   */
+-static inline bool __ref_is_percpu(struct percpu_ref *ref,
+-					  unsigned long __percpu **percpu_countp)
++static inline bool notrace __ref_is_percpu(struct percpu_ref *ref,
++					   unsigned long __percpu **percpu_countp)
+ {
+ 	unsigned long percpu_ptr;
  
--static inline phys_addr_t virt_to_phys(volatile void *address)
-+static inline phys_addr_t notrace virt_to_phys(volatile void *address)
- {
- 	return __pa(address);
- }
-diff --git a/arch/x86/include/asm/msr.h b/arch/x86/include/asm/msr.h
-index ca138498a00b..7c311dbcd0bf 100644
---- a/arch/x86/include/asm/msr.h
-+++ b/arch/x86/include/asm/msr.h
-@@ -194,7 +194,7 @@ static inline void wrmsr(u32 msr, u32 low, u32 high)
- #define rdmsrq(msr, val)			\
- 	((val) = native_read_msr((msr)))
- 
--static inline void wrmsrq(u32 msr, u64 val)
-+static inline void notrace wrmsrq(u32 msr, u64 val)
- {
- 	native_write_msr(msr, val);
- }
-diff --git a/arch/x86/include/asm/paravirt.h b/arch/x86/include/asm/paravirt.h
-index 0591aa38fd85..c30af937103b 100644
---- a/arch/x86/include/asm/paravirt.h
-+++ b/arch/x86/include/asm/paravirt.h
-@@ -98,7 +98,7 @@ static inline unsigned long read_cr0(void)
- 	return PVOP_CALL0(unsigned long, pv_ops, cpu.read_cr0);
- }
- 
--static inline void write_cr0(unsigned long x)
-+static inline void notrace write_cr0(unsigned long x)
- {
- 	PVOP_VCALL1(pv_ops, cpu.write_cr0, x);
- }
-@@ -120,32 +120,32 @@ static inline unsigned long __read_cr3(void)
- 			      "mov %%cr3, %%rax", ALT_NOT_XEN);
- }
- 
--static inline void write_cr3(unsigned long x)
-+static inline void notrace write_cr3(unsigned long x)
- {
- 	PVOP_ALT_VCALL1(pv_ops, mmu.write_cr3, x, "mov %%rdi, %%cr3", ALT_NOT_XEN);
- }
- 
--static inline void __write_cr4(unsigned long x)
-+static inline void notrace __write_cr4(unsigned long x)
- {
- 	PVOP_VCALL1(pv_ops, cpu.write_cr4, x);
- }
- 
--static inline u64 paravirt_read_msr(u32 msr)
-+static inline u64 notrace paravirt_read_msr(u32 msr)
- {
- 	return PVOP_CALL1(u64, pv_ops, cpu.read_msr, msr);
- }
- 
--static inline void paravirt_write_msr(u32 msr, u64 val)
-+static inline void notrace paravirt_write_msr(u32 msr, u64 val)
- {
- 	PVOP_VCALL2(pv_ops, cpu.write_msr, msr, val);
- }
- 
--static inline int paravirt_read_msr_safe(u32 msr, u64 *val)
-+static inline int notrace paravirt_read_msr_safe(u32 msr, u64 *val)
- {
- 	return PVOP_CALL2(int, pv_ops, cpu.read_msr_safe, msr, val);
- }
- 
--static inline int paravirt_write_msr_safe(u32 msr, u64 val)
-+static inline int notrace paravirt_write_msr_safe(u32 msr, u64 val)
- {
- 	return PVOP_CALL2(int, pv_ops, cpu.write_msr_safe, msr, val);
- }
-@@ -167,7 +167,7 @@ do {						\
- 	val = paravirt_read_msr(msr);		\
- } while (0)
- 
--static inline void wrmsrq(u32 msr, u64 val)
-+static inline void notrace wrmsrq(u32 msr, u64 val)
- {
- 	paravirt_write_msr(msr, val);
- }
-@@ -215,7 +215,7 @@ static inline void load_gdt(const struct desc_ptr *dtr)
- {
- 	PVOP_VCALL1(pv_ops, cpu.load_gdt, dtr);
- }
--static inline void load_idt(const struct desc_ptr *dtr)
-+static inline void notrace load_idt(const struct desc_ptr *dtr)
- {
- 	PVOP_VCALL1(pv_ops, cpu.load_idt, dtr);
- }
-@@ -234,7 +234,7 @@ static inline void load_TLS(struct thread_struct *t, unsigned cpu)
- 	PVOP_VCALL2(pv_ops, cpu.load_tls, t, cpu);
- }
- 
--static inline void load_gs_index(unsigned int gs)
-+static inline void notrace load_gs_index(unsigned int gs)
- {
- 	PVOP_VCALL1(pv_ops, cpu.load_gs_index, gs);
- }
-diff --git a/arch/x86/include/asm/segment.h b/arch/x86/include/asm/segment.h
-index dbd90fede5e7..01ed6f1f7952 100644
---- a/arch/x86/include/asm/segment.h
-+++ b/arch/x86/include/asm/segment.h
-@@ -303,7 +303,7 @@ extern const char xen_early_idt_handler_array[NUM_EXCEPTION_VECTORS][XEN_EARLY_I
-  * FS and GS.
+@@ -195,7 +195,7 @@ static inline bool __ref_is_percpu(struct percpu_ref *ref,
+  *
+  * This function is safe to call as long as @ref is between init and exit.
   */
- #define LOAD_SEGMENT(seg)						\
--static inline void __loadsegment_##seg(u16 value)			\
-+static inline void notrace __loadsegment_##seg(u16 value)		\
- {									\
- 	asm volatile("1:	movl %k0,%%" #seg "\n"			\
- 		     _ASM_EXTABLE_TYPE_REG(1b, 1b, EX_TYPE_ZERO_REG, %k0)\
-@@ -325,7 +325,7 @@ LOAD_SEGMENT(gs)
- 
- #else
- 
--static inline void __loadsegment_fs(u16 value)
-+static inline void notrace __loadsegment_fs(u16 value)
+-static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
++static inline void notrace percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
  {
- 	asm volatile("1:	movw %0, %%fs\n"
- 		     "2:\n"
-diff --git a/arch/x86/include/asm/special_insns.h b/arch/x86/include/asm/special_insns.h
-index f39891c94e7b..10c30ae70798 100644
---- a/arch/x86/include/asm/special_insns.h
-+++ b/arch/x86/include/asm/special_insns.h
-@@ -134,7 +134,7 @@ static inline unsigned long read_cr0(void)
- 	return native_read_cr0();
+ 	unsigned long __percpu *percpu_count;
+ 
+@@ -217,7 +217,7 @@ static inline void percpu_ref_get_many(struct percpu_ref *ref, unsigned long nr)
+  *
+  * This function is safe to call as long as @ref is between init and exit.
+  */
+-static inline void percpu_ref_get(struct percpu_ref *ref)
++static inline void notrace percpu_ref_get(struct percpu_ref *ref)
+ {
+ 	percpu_ref_get_many(ref, 1);
+ }
+@@ -324,7 +324,7 @@ static inline bool percpu_ref_tryget_live(struct percpu_ref *ref)
+  *
+  * This function is safe to call as long as @ref is between init and exit.
+  */
+-static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
++static inline void notrace percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+ {
+ 	unsigned long __percpu *percpu_count;
+ 
+@@ -347,7 +347,7 @@ static inline void percpu_ref_put_many(struct percpu_ref *ref, unsigned long nr)
+  *
+  * This function is safe to call as long as @ref is between init and exit.
+  */
+-static inline void percpu_ref_put(struct percpu_ref *ref)
++static inline void notrace percpu_ref_put(struct percpu_ref *ref)
+ {
+ 	percpu_ref_put_many(ref, 1);
+ }
+diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+index 3f74ae6d6e1f..5ac08bebc17b 100644
+--- a/include/linux/rcupdate.h
++++ b/include/linux/rcupdate.h
+@@ -107,12 +107,12 @@ void __rcu_read_unlock(void);
+ void rcu_read_unlock_strict(void);
+ #endif
+ 
+-static inline void __rcu_read_lock(void)
++static inline void notrace __rcu_read_lock(void)
+ {
+ 	preempt_disable();
  }
  
--static inline void write_cr0(unsigned long x)
-+static inline void notrace write_cr0(unsigned long x)
+-static inline void __rcu_read_unlock(void)
++static inline void notrace __rcu_read_unlock(void)
  {
- 	native_write_cr0(x);
- }
-@@ -158,12 +158,12 @@ static inline unsigned long __read_cr3(void)
- 	return __native_read_cr3();
+ 	if (IS_ENABLED(CONFIG_RCU_STRICT_GRACE_PERIOD))
+ 		rcu_read_unlock_strict();
+@@ -304,17 +304,17 @@ extern struct lockdep_map rcu_callback_map;
+ 
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
+ 
+-static inline void rcu_lock_acquire(struct lockdep_map *map)
++static inline void notrace rcu_lock_acquire(struct lockdep_map *map)
+ {
+ 	lock_acquire(map, 0, 0, 2, 0, NULL, _THIS_IP_);
  }
  
--static inline void write_cr3(unsigned long x)
-+static inline void notrace write_cr3(unsigned long x)
+-static inline void rcu_try_lock_acquire(struct lockdep_map *map)
++static inline void notrace rcu_try_lock_acquire(struct lockdep_map *map)
  {
- 	native_write_cr3(x);
+ 	lock_acquire(map, 0, 1, 2, 0, NULL, _THIS_IP_);
  }
  
--static inline void __write_cr4(unsigned long x)
-+static inline void notrace __write_cr4(unsigned long x)
+-static inline void rcu_lock_release(struct lockdep_map *map)
++static inline void notrace rcu_lock_release(struct lockdep_map *map)
  {
- 	native_write_cr4(x);
+ 	lock_release(map, _THIS_IP_);
+ }
+@@ -872,7 +872,7 @@ static __always_inline void rcu_read_lock(void)
+  *
+  * See rcu_read_lock() for more information.
+  */
+-static inline void rcu_read_unlock(void)
++static inline void notrace rcu_read_unlock(void)
+ 	__releases_shared(RCU)
+ {
+ 	RCU_LOCKDEP_WARN(!rcu_is_watching(),
+@@ -991,7 +991,7 @@ static __always_inline void rcu_read_lock_dont_migrate(void)
+ 	rcu_read_lock();
+ }
+ 
+-static inline void rcu_read_unlock_migrate(void)
++static inline void notrace rcu_read_unlock_migrate(void)
+ 	__releases_shared(RCU)
+ {
+ 	rcu_read_unlock();
+diff --git a/include/linux/rcupdate_trace.h b/include/linux/rcupdate_trace.h
+index 273c59a03251..aa1ad9433d36 100644
+--- a/include/linux/rcupdate_trace.h
++++ b/include/linux/rcupdate_trace.h
+@@ -93,7 +93,7 @@ static inline void rcu_read_unlock_tasks_trace(struct srcu_ctr __percpu *scp)
+  *
+  * For more details, please see the documentation for rcu_read_lock().
+  */
+-static inline void rcu_read_lock_trace(void)
++static inline void notrace rcu_read_lock_trace(void)
+ {
+ 	int n;
+ 	struct task_struct *t = current;
+@@ -120,7 +120,7 @@ static inline void rcu_read_lock_trace(void)
+  *
+  * For more details, please see the documentation for rcu_read_unlock().
+  */
+-static inline void rcu_read_unlock_trace(void)
++static inline void notrace rcu_read_unlock_trace(void)
+ {
+ 	int n;
+ 	struct srcu_ctr __percpu *scp;
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index e4f6323d7855..f3f0def6da0d 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2441,7 +2441,7 @@ DECLARE_PER_CPU_SHARED_ALIGNED(struct rq, runqueues);
+ #endif
+ #define this_rq_pinned() (*(unsigned int *)((void *)this_rq_raw() + RQ_nr_pinned))
+ 
+-static inline void __migrate_enable(void)
++static inline void notrace __migrate_enable(void)
+ {
+ 	struct task_struct *p = current;
+ 
+@@ -2476,7 +2476,7 @@ static inline void __migrate_enable(void)
+ 	this_rq_pinned()--;
+ }
+ 
+-static inline void __migrate_disable(void)
++static inline void notrace __migrate_disable(void)
+ {
+ 	struct task_struct *p = current;
+ 
+@@ -2496,8 +2496,8 @@ static inline void __migrate_disable(void)
+ 	p->migration_disabled = 1;
+ }
+ #else /* !COMPILE_OFFSETS */
+-static inline void __migrate_disable(void) { }
+-static inline void __migrate_enable(void) { }
++static inline void notrace __migrate_disable(void) { }
++static inline void notrace __migrate_enable(void) { }
+ #endif /* !COMPILE_OFFSETS */
+ 
+ /*
+diff --git a/include/linux/srcu.h b/include/linux/srcu.h
+index 380b5964fcb4..36f4c6445642 100644
+--- a/include/linux/srcu.h
++++ b/include/linux/srcu.h
+@@ -250,7 +250,7 @@ static inline void srcu_lock_acquire(struct lockdep_map *map)
+ }
+ 
+ /* Annotates a srcu_read_lock() */
+-static inline void srcu_lock_release(struct lockdep_map *map)
++static inline void notrace srcu_lock_release(struct lockdep_map *map)
+ {
+ 	lock_map_release(map);
  }
 -- 
 2.53.1-Meta
