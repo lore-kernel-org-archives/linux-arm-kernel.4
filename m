@@ -2,70 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA22606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:15:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE80606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nl0njqFi;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=urPOwkuu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=soNkg6hE;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IyJk/qqX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rs3hsrpfWkSmb32oSFj6p28KjcKHRiA7Vw2TjNAB4dI=; b=nl0njqFi7JN4oU
-	kGbLAyYreihPL0vSQOmQapLPpGxwpslY2G9wfwn3OtDrj1PFilQHmbIjobqJpjgnp35WIBO5vAfLm
-	eQ3mYII4QP741Tmedxpm6oncW8ZA2V8SBBXo5qi7A2dcFMd33oQi5RFBl8sOZGCQYKALAq5b2FqQp
-	jgIXPtijIreoPpJUqX1zGKJAG4eki13D30Wjjx+w/Hziw67LiyY99JueSDTBxMunHDZlcLcIOnHui
-	0hKHp1Kf/BfN5FSQ2/DKIx2khR+wYgNI5X+IAtaMnDTawB5rnnyjZybyU8QeI4/o5vhtaYs0ORJD9
-	JvsT5Ld/SsSSy+fkYMtg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=H1XMxRBodbiZST7E/kxrbtUNEvZYZ0i+XfeCKc1UeeY=; b=soNkg6hEs5OFoofQdCAFE1hMXP
+	Ho4satoWvl2IOnqzbpjzsFga/x6QpgHEyCnIOgQTwYiI+v86YXlrT3Q8pAIbNtsrAqKj22cnsymK2
+	hDjr5p7Qy3NRtgr5faYHQwlPiqy4VzCqe3NjSJ2WQY8eDPBI1jvCI63Xl73zXF04GUiXINdow5CZM
+	wAB0cm5Gbo6WCa8kHFc3WB3xwVmzBF3Azvr8j48y8KAHB8o0Pb5btt78dKr597+XcXMom4JUhQDr0
+	QfpOutpU60p0GMaGrlLC9kkWhWIKiHUFlENIecuWptnIoIYDrFtapyhJ6zv2dPYdPpU0j0LIT/3AE
+	QIPeoDTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMl5-00000007jYj-255g;
-	Tue, 01 Dec 2026 12:14:55 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMkz-00000007jXQ-0rvV
+	id 1xYMmD-00000007joT-3TEB;
+	Tue, 01 Dec 2026 12:16:05 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYMm7-00000007jmL-3Cok
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 12:14:54 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B701C1477;
-	Tue,  1 Dec 2026 04:14:44 -0800 (PST)
-Received: from [10.2.197.99] (ewhatever.cambridge.arm.com [10.2.197.99])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0A21C3F86F;
-	Tue,  1 Dec 2026 04:14:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796127287; bh=VftzzO7pZ7QVqUAU0aMkfUz+7GTceXTfYSTwOlVB6Ss=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=urPOwkuuvfUK4aDqTaJ4HCCgdC0DRtODhXMeUd2cs7gdHHnHpgxZHpmFeIEerZDWQ
-	 tyPl8e4y1AkGiTAOdeZwOG9dV/kdO7Uq+BMMsUIuVKVpmCK3c8mCK9rRhQm+gFwbYl
-	 zvOg+kMF960yZCCZk7yr0zdxT/S6L07t9sYBaXJo=
-Message-ID: <257ac5b4-f996-45d6-8d7b-3fbc989c1e86@arm.com>
-Date: Tue, 1 Dec 2026 12:14:44 +0000
+	Tue, 01 Dec 2026 12:16:02 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 32E7AC2B9C7;
+	Tue,  1 Dec 2026 12:16:08 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9BFF2603CB;
+	Tue,  1 Dec 2026 12:15:57 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EB69011EA240A;
+	Tue, 01 Dec 2026 13:15:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796127356; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=H1XMxRBodbiZST7E/kxrbtUNEvZYZ0i+XfeCKc1UeeY=;
+	b=IyJk/qqX9l0ZZiUpp9AndCXXNbov3/Lxkk2n8AYoLJwHeR2zHr7nHmUqIBYk8N/lAdP3TQ
+	a/Znx9MtWPiwTMXnZtE1lkskBsgzdG2RM8+gEHLgLV02cVRxUvDC/Ey4IyhrBBwzQxUQDo
+	0ALabhPCUBcrYoFZJTKMuNEPsvnNztibr+P9ygeXw7VvstHmG1Ah7kOquZNtmBEkuvKb0h
+	kkapn0n1f9CxJhlc6o4KcJSmKnmhTTvmfAVLAOMajEwC+d86KWyt3LN0gTU77f0XBNDYF6
+	htemVQfZv9v6IEwcqBy+sjTQczn85XpkxvCnP5BCFSLQHHseOsTMjQg+GnpW6g==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v7 1/2] ACPI: Add basic support for ACPI 6.5 fixed clock resources
+Date: Tue,  1 Dec 2026 13:15:30 +0100
+Message-ID: <20261201121531.111633-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 22/23] coresight: trbe: Restart trace source for
- stopped buffers
-To: Leo Yan <leo.yan@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Tamas Petz <tamas.petz@arm.com>, Tamas Zsoldos <tamas.zsoldos@arm.com>,
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- coresight@lists.linaro.org
-References: <20261016-trbe_enable_disable_irq_handle_refactor-v2-0-3f57cf3199b1@arm.com>
- <20261016-trbe_enable_disable_irq_handle_refactor-v2-22-3f57cf3199b1@arm.com>
-Content-Language: en-US
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261016-trbe_enable_disable_irq_handle_refactor-v2-22-3f57cf3199b1@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_041453_102004_7860BDBC 
-X-CRM114-Status: GOOD (  11.14  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261201_041600_107180_7201878B 
+X-CRM114-Status: GOOD (  32.14  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,34 +78,291 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/10/2026 17:55, Leo Yan wrote:
-> When TRBSR reports a stopped buffer, the IRQ handler closes the current
-> AUX buffer and programs TRBE for the next run. This creates a trace
-> discontinuity. User tool has to reset the decoder when moving to the
-> next AUX data block, which can reduce decoded trace coverage.
-> 
-> Stop and restart the trace source around TRBE reprogramming for stopped
-> buffers. This emits ASYNC packets, allowing the decoder to recognize
-> discontinuity without a full reset.
-> 
-> This duplicates part of the trace source enable/disable code in the
-> ETMv4 driver. Reusing that code would require splitting the ETMv4
-> callbacks into finer-grained helpers that TRBE can call, which would
-> make the change much larger. Keep the TRBE change self-contained for
-> now.
+ACPI 6.5 introduced a clock input resource descriptor, which allows to
+specify in the ACPI tables what clocks are connected to a given device.
 
-This is risky. There are implementations of ETE that use MMIO access
-and this will break such systems. I would rather do it properly with
-the etmv4 driver code refactoring.
+This patch adds support for the most basic clock resource, which is the
+one that represents a fixed clock. The new code will then create a
+clk_hw for each fixed clock resource, which is then made available to
+the device drivers, that can obtain it through a regular call to
+clk_get(NULL).
 
-Suzuki
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
+
+v7:
+- Prevent clocks from being added twice, by only calling
+  acpi_dev_init_clocks() if the clock list is empty.
+
+v6:
+- Return -EFAULT instead of -EINVAL on bad firmware data
+- Invert condition "res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT"
+- Rename acpi_platform_init_clocks() to acpi_dev_init_clocks(), and move
+  it to drivers/acpi/resource.c
+- Make sure clock index is incremented even for non-fixed clocks
+- Use non-devm variants of the clk/clkdev APIs
+- Keep a list of the acpi_device's clk/clkdev data so that they can be
+  unregistered on device removal
+- acpi_dev_init_clocks() is now called from acpi_bus_attach()
+- Add function acpi_dev_remove_clocks() to unregister the ACPI clocks,
+  called on ACPI device removal
+- Add documentation for these two functions
+- Use acpi_handle_info() instead of dev_warn()
+
+v5: Register fixed clock as "<ACPI_ID>-clkX" because we need a
+    system-wide identifier there, and we don't have the 16-characters
+    limit.
+    Register the first clock to clkdev without a name, so that
+    clk_get(NULL) will obtain it.
+    Register every other clock for that ACPI device with a "acpi-clkX"
+    name.
+
+v4: Change clock names to "acpi-clkX", because ACPI devices names can be
+    up to 17 characters long, and our clock name must be 16 characters
+    max.
+
+v3: No change
+
+v2:
+- Use the calculated clock name in devm_clk_hw_register_fixed_rate()
+  instead of the device name
+- Make sure clkres->scale is <= 2. The field is 2 bits but the value
+  clkres->scale == 3 is not defined in the spec.
+- Compute the fraction numerator using 64-bit math, to make sure it
+  won't overflow on 32-bit systems.
+- Initialize clocks only when the device_type matches
+  ACPI_BUS_TYPE_DEVICE.
+- Use a shorter name for clocks as the hard limit is 16 characters
+  including the terminator.
+---
+ drivers/acpi/resource.c | 132 ++++++++++++++++++++++++++++++++++++++++
+ drivers/acpi/scan.c     |   8 +++
+ include/acpi/acpi_bus.h |   1 +
+ include/linux/acpi.h    |   3 +
+ 4 files changed, 144 insertions(+)
+
+diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
+index 56df4599d360..45c056990ff7 100644
+--- a/drivers/acpi/resource.c
++++ b/drivers/acpi/resource.c
+@@ -11,13 +11,29 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/clk-provider.h>
++#include <linux/clkdev.h>
+ #include <linux/device.h>
+ #include <linux/export.h>
+ #include <linux/ioport.h>
++#include <linux/kconfig.h>
++#include <linux/list.h>
+ #include <linux/slab.h>
+ #include <linux/irq.h>
+ #include <linux/dmi.h>
+ #include <linux/string_choices.h>
++#include <linux/units.h>
++
++struct acpi_clk_data {
++	struct acpi_device *adev;
++	unsigned int idx;
++};
++
++struct acpi_clk {
++	struct list_head list;
++	struct clk_lookup *lookup;
++	struct clk_hw *clk;
++};
+ 
+ #ifdef CONFIG_X86
+ #define valid_IRQ(i) (((i) != 0) && ((i) != 2))
+@@ -1172,3 +1188,119 @@ struct acpi_device *acpi_resource_consumer(struct resource *res)
+ 	acpi_get_devices(NULL, acpi_res_consumer_cb, res, (void **) &consumer);
+ 	return consumer;
+ }
++
++static int acpi_add_fixed_clock(struct acpi_resource *res, void *d)
++{
++	static const unsigned long clk_scale[] = { 1, HZ_PER_KHZ, HZ_PER_MHZ };
++	struct acpi_resource_clock_input *clkres;
++	struct acpi_clk_data *data = d;
++	struct acpi_device *adev = data->adev;
++	struct device *dev = &adev->dev;
++	struct clk_lookup *lookup;
++	const char *name = NULL;
++	struct acpi_clk *aclk;
++	struct clk_hw *clk;
++	unsigned long rate;
++	unsigned int idx;
++	char buf[64];
++
++	if (res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT)
++		return 1;
++
++	clkres = &res->data.clock_input;
++	idx = data->idx++;
++
++	if (clkres->mode) {
++		acpi_handle_info(adev->handle, "Only fixed rate clocks supported for now.\n");
++		return 1; /* keep going */
++	}
++
++	if (clkres->frequency_divisor == 0 || clkres->scale > 2)
++		return -EFAULT;
++
++	rate = DIV_ROUND_UP_ULL((u64)clkres->frequency_numerator * clk_scale[clkres->scale],
++				clkres->frequency_divisor);
++
++	/* When registering a clk_hw the name must be unique across all devs */
++	snprintf(buf, sizeof(buf), "%s-clk%u", dev_name(dev), idx);
++
++	clk = clk_hw_register_fixed_rate(dev, buf, NULL, 0, rate);
++	if (IS_ERR(clk))
++		return PTR_ERR(clk);
++
++	if (idx > 0) {
++		/* When registering a clkdev the name must be <= 16 characters */
++		snprintf(buf, sizeof(buf), "acpi-clk%u", idx);
++		name = buf;
++	}
++
++	lookup = clkdev_hw_create(clk, name, "%s", dev_name(dev));
++	if (!lookup)
++		goto err_unregister_clk_hw;
++
++	aclk = kzalloc_obj(*aclk);
++	if (!aclk)
++		goto err_unregister_clkdev;
++
++	INIT_LIST_HEAD(&aclk->list);
++	aclk->lookup = lookup;
++	aclk->clk = clk;
++
++	list_add_tail(&aclk->list, &adev->clk_list);
++
++	return 1;
++
++err_unregister_clkdev:
++	clkdev_drop(lookup);
++err_unregister_clk_hw:
++	clk_hw_unregister_fixed_rate(clk);
++	return -ENOMEM;
++}
++
++/**
++ * acpi_dev_init_clocks - Register ACPI clocks of a device
++ * @adev: ACPI device node.
++ *
++ * This function will register the clock resources of the ACPI device against
++ * the common clock framework.
++ *
++ * Returns a negative errno code on error, zero on success.
++ */
++int acpi_dev_init_clocks(struct acpi_device *adev)
++{
++	struct acpi_clk_data data = { .adev = adev };
++	LIST_HEAD(list);
++	int err = 0;
++
++	if (IS_ENABLED(CONFIG_COMMON_CLK)) {
++		err = acpi_dev_get_resources(adev, &list, acpi_add_fixed_clock, &data);
++		if (err)
++			acpi_dev_remove_clocks(adev);
++	}
++
++	return err;
++}
++
++/**
++ * acpi_dev_remove_clocks - Unregister ACPI clocks of a device
++ * @adev: ACPI device node.
++ *
++ * This function will unregister any ACPI clock previously registered against
++ * the common clock framework by acpi_dev_init_clocks().
++ */
++void acpi_dev_remove_clocks(struct acpi_device *adev)
++{
++	struct list_head *list, *tmp;
++	struct acpi_clk *aclk;
++
++	if (IS_ENABLED(CONFIG_COMMON_CLK)) {
++		list_for_each_safe(list, tmp, &adev->clk_list) {
++			aclk = container_of(list, struct acpi_clk, list);
++
++			list_del(&aclk->list);
++			clkdev_drop(aclk->lookup);
++			clk_hw_unregister_fixed_rate(aclk->clk);
++			kfree(aclk);
++		}
++	}
++}
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+index 9218264f8da1..34f6172c2f81 100644
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -621,6 +621,8 @@ static void acpi_device_del(struct acpi_device *device)
+ 	if (device->remove)
+ 		device->remove(device);
+ 
++	acpi_dev_remove_clocks(device);
++
+ 	device_del(&device->dev);
+ }
+ 
+@@ -816,6 +818,7 @@ int acpi_device_add(struct acpi_device *device)
+ 	INIT_LIST_HEAD(&device->wakeup_list);
+ 	INIT_LIST_HEAD(&device->physical_node_list);
+ 	INIT_LIST_HEAD(&device->del_list);
++	INIT_LIST_HEAD(&device->clk_list);
+ 	mutex_init(&device->physical_node_lock);
+ 
+ 	mutex_lock(&acpi_device_lock);
+@@ -2444,6 +2447,11 @@ static int acpi_bus_attach(struct acpi_device *device, void *first_pass)
+ 		return 0;
+ 	}
+ 
++	if (!device->flags.visited &&
++	    device->device_type == ACPI_BUS_TYPE_DEVICE &&
++	    list_empty(&device->clk_list))
++		acpi_dev_init_clocks(device);
++
+ 	if (device->handler)
+ 		goto ok;
+ 
+diff --git a/include/acpi/acpi_bus.h b/include/acpi/acpi_bus.h
+index fad52a96d613..5b0710057465 100644
+--- a/include/acpi/acpi_bus.h
++++ b/include/acpi/acpi_bus.h
+@@ -466,6 +466,7 @@ struct acpi_device {
+ 	struct list_head physical_node_list;
+ 	struct mutex physical_node_lock;
+ 	void (*remove)(struct acpi_device *);
++	struct list_head clk_list;
+ };
+ 
+ /* Non-device subnode */
+diff --git a/include/linux/acpi.h b/include/linux/acpi.h
+index 9d3f039ebd94..7c05a119388b 100644
+--- a/include/linux/acpi.h
++++ b/include/linux/acpi.h
+@@ -571,6 +571,9 @@ int acpi_check_region(resource_size_t start, resource_size_t n,
+ 
+ int acpi_resources_are_enforced(void);
+ 
++int acpi_dev_init_clocks(struct acpi_device *adev);
++void acpi_dev_remove_clocks(struct acpi_device *adev);
++
+ #ifdef CONFIG_HIBERNATION
+ extern int acpi_check_s4_hw_signature;
+ #endif
+-- 
+2.47.3
 
 
