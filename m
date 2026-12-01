@@ -2,68 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0E5606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:55:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C5D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 17:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oV+FMY1m;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4HSW8t3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i5ienh1E;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcXnduiD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CrgSDyVhiAy071Mu12pZjbbIkvF+2a7B1XJbGkrdqfE=; b=oV+FMY1mNJ6hRN
-	nlhLtpwZ/tArLlA2p9MUXuj5TnELAAZSBzuNTq84a37+irTRLDQcAdCrF2S60R08btKlcn8d7lTUC
-	oosi5LIUpVrKKqCcTRRcUdMkLKZcrXqw+B1S8VParaN8j0f2T8uLU7LRc1njUY+q6JY1GGZNEJuPq
-	e3j+o7hUAqzs3ZVp218qZUXvP0wJvdrHAxSgpcTDqkfYvNZdBV55IxYWTyph42UuKqsIGTaZx2FZT
-	+CVzSBcusDyxAEAC7snZ+aOBxBdqoyEuBPxELAcdNgBl3d6OnXzMCGme5EWVESjGM0BP/5c7MoSih
-	ba6J5Hie4QARH5Xu2xbQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Date:Message-Id:
+	References:In-Reply-To:From:Subject:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mpQXxJ6ZSmaDFxMZuJLqJTKDXK8PVgpcqUigngs5ilk=; b=i5ienh1EbIJEd2BzV/zizHbPvn
+	0abPenDw8C6HkqvH6Fc30Z8gni/CDqd/kXXQNvk6xrj0I6+8/VWsUiAT4LgKGPKSxtP7kTLC3BZDe
+	x0c9N/MXJWXrT8pz0uFeTCewN2MC/cdw9tpLDC0A/DlFZeB9cXzWFfdYTquOibAk115ZaIxQjsCeH
+	DAnLQmPENV4efGFU14PBhm/59qT5zlFnWyP5hnZCcjhDf6xN+HhU/ElWFIhqKaKsYzrLn9Twf4+Nh
+	ovtHHpqHWZ7lEjzjDV+YQm3As0Fn4u4yPqsLpgjoifxDfInsKUBVdfuzVQAf1YF3jSvX15/VQLsfL
+	+P2wGfLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOdv-00000008Mrn-0IDn;
-	Tue, 01 Dec 2026 14:15:40 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYS86-000000090QM-0kXg;
+	Tue, 01 Dec 2026 17:59:02 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOdt-00000008MrR-397E
+	id 1xYS84-000000090QD-3Hke
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 14:15:37 +0000
+	Tue, 01 Dec 2026 17:59:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2FFBA42D73;
-	Tue,  1 Dec 2026 14:15:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F69F1F0089B;
-	Tue,  1 Dec 2026 14:15:34 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5DA5A4108A;
+	Tue,  1 Dec 2026 17:59:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4128C1F000C1;
+	Tue,  1 Dec 2026 17:59:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134536;
-	bh=CrgSDyVhiAy071Mu12pZjbbIkvF+2a7B1XJbGkrdqfE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=P4HSW8t3mFD8aCDv41iCsb8/oFcDwFU1Wqwq2qRoXffeJNGwH9Z2sDxTRGsFdM9TU
-	 w228DscTdkzouYPaTHm3J/NmEckH+QioGnPLUhewQA+9lQ1ysuRqQBoiBV9WGuOblq
-	 RQ8DwhIoey2zr17F7O+tHuJ7VUzkeyAbJtvCt30Qfa15Ti8uJfa4Qf+0Mfs2Tdt6yZ
-	 l2fZFiTErFckZzuRu5/Y1oBDQ+aqiWevI4pCWLluRGX/RZL1ywGYpLLhKm8BVKnbEW
-	 DFDI8055xk5YvadxGi5/OtDlYfrKl7R4qPvDxSEgtbQaW9OTA+4EbFQJNy3Z/VyXCi
-	 Pv26u9GTnBbcw==
-From: Srinivas Kandagatla <srini@kernel.org>
-To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Cc: Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Andre Przywara <andre.przywara@arm.com>, 
- Enzo Adriano <enzo.adriano.code@gmail.com>
-In-Reply-To: <20261129162136.4157306-1-tien.nguyenminh@embeddedlinux.blog>
-References: <20261129162136.4157306-1-tien.nguyenminh@embeddedlinux.blog>
-Subject: Re: [PATCH] dt-bindings: nvmem: SID: Add binding for A733 SID
- controller
-Message-Id: <179613453407.216793.14988051423669498855.b4-ty@kernel.org>
-Date: Tue, 01 Dec 2026 14:15:34 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+	s=k20260515; t=1796147940;
+	bh=mpQXxJ6ZSmaDFxMZuJLqJTKDXK8PVgpcqUigngs5ilk=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=FcXnduiD/BExYmccYX7hIyU3eBhc66U4fC52wT6imsKXpuhO/n5opfu4M/2gBxRTB
+	 +P/hgGyEs9kXLFLZWlCGmpFImFX9q2fXhRzBF2sLGJGrkb+nkh6zNNUILFAa30LIqv
+	 km27CNeFmheCxZrRDZgmEipuqceYf42mGwvmogPdMLDPTUfEmSmRCrUykoFcgIxQaf
+	 KXTHFSK8WSR4r4oPPEdlC8qytvNhkR29AjsBkvX+kMrhBOQeAYbqV+ZXnePnc91RAd
+	 uheXSGcdmPit3sA1+U+kJ8rU2feXJYjsgJKzHaw+W4cN6iVg5RZUATRRWmqHv4G+m2
+	 amMjE5Bu+5JDQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 348EE380821E;
+	Tue,  1 Dec 2026 17:59:00 +0000 (UTC)
+Subject: Re: [GIT PULL] pmdomain/cpuidle-psci fixes for v7.4-rc6
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <CAPx+jO9_jWqFA3nnA++faQQL2Aer1K9QmiTgU-8moZptdDLU2Q@mail.gmail.com>
+References: <CAPx+jO9_jWqFA3nnA++faQQL2Aer1K9QmiTgU-8moZptdDLU2Q@mail.gmail.com>
+X-PR-Tracked-List-Id: <linux-arm-kernel.lists.infradead.org>
+X-PR-Tracked-Message-Id: <CAPx+jO9_jWqFA3nnA++faQQL2Aer1K9QmiTgU-8moZptdDLU2Q@mail.gmail.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm.git tags/pmdomain-v7.4-rc2
+X-PR-Tracked-Commit-Id: 249b101e717607a60904d46101916133997e3ceb
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 1ec0c4729b0d5827e0f1049295333cd07d8bf968
+Message-Id: <179614793874.911788.2206104062620692078.pr-tracker-bot@kernel.org>
+Date: Tue, 01 Dec 2026 17:58:58 +0000
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Linus <torvalds@linux-foundation.org>, Linux PM <linux-pm@vger.kernel.org>, "open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, Ulf Hansson <ulf.hansson@oss.qualcomm.com>, "moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,31 +72,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+The pull request you sent on Tue, 1 Dec 2026 16:48:22 +0100:
 
-On Sun, 29 Nov 2026 23:21:36 +0700, Nguyen Minh Tien wrote:
-> The SID controller of the Allwinner A733 is compatible with the A64 one:
-> the eFuse values start at offset 0x200, and the fields in use (the chip
-> ID, the CPU speed bin and the UFS calibration words) all lie within the
-> 256 bytes the A64 variant exposes.
-> 
-> Add the A733 to the SoCs that use allwinner,sun50i-a64-sid as a fallback.
-> 
-> [...]
+> git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm.git tags/pmdomain-v7.4-rc2
 
-Applied, thanks!
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/1ec0c4729b0d5827e0f1049295333cd07d8bf968
 
-[1/1] dt-bindings: nvmem: SID: Add binding for A733 SID controller
-      commit: c61fd1874f0b7a8bd4eb7045f1ec028aad61f4e7
+Thank you!
 
-Best regards,
 -- 
-Srinivas Kandagatla <srini@kernel.org>
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
 
