@@ -2,88 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA20606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C265606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SBK4IzB+;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wGbM8VS0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YDtPVDtV;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xhYF01yI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hzcNdq+LKjA/8TIdvw1XlDMPlFi4AXtfe4yhVP04TEI=; b=SBK4IzB+xJnpMI
-	Q7yJWUTrCdP/YsUVaEqqIbkEeKUlVv2jpOCIvkMQHm6aadSxXxMhmJruKrHzRVanXmBrdn3PVzs0D
-	nB9qKMUol+m+2mwCftPWdQ4UBe5oSkGmMwtXnDTFwY4ThfFOg8d98Uzj6J2DgxEGC1rJuAhP1bBN3
-	OdJqI3GeKMNpmGq4vMYd+A5BSNDHB2Wq6v5ntaUbaWmZ0MXX5/GXKjHsP3JIvOupWnEeDueXOdorm
-	g6oCqHO+eQmfI0CbF4KyxILAscwbnbDZoRjvLQd5uNUmLPQsGDwYAdkcGc8uJ+pvgitkNp8iGzwhZ
-	tCbViSJdzfQIH3+iPlOA==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tyu6vGbYhHiZaZ5Cxgq8uJaaby8f83LERQBlaK4Le+I=; b=YDtPVDtVcAr7km2rv7tF6cDgnU
+	2okslSy91MvR6zaQzWPYgefR2URWkAzoMA7DEebJ2n1yqaNNLZ7ZcK03zub78J4hXeSVqeKRst4Jr
+	dgePUrfCdaVgY1IAKzKlurOTYdzqKQuvT7kuG0uIrDMqRw5M1ebwzpMws9rpFyG8VpTFMM9v8bLZP
+	+PlwAahikMeGFb/SL00wseXU1YVDaePx09ZSiXdcYCjpK+AKQz46iWgMosuqM9yOTCCEjTGozH8kB
+	EKzbp8d52Brerwvpz9cHvTA5UDNpHd58Wb+COYLetYCbj5QR1m91XhEGXx8xXJb5UwUhYo85Kg2Ge
+	iei+BEIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNlx-00000008DnP-1U9h;
+	id 1xYNlx-00000008Dmo-0fO3;
 	Tue, 01 Dec 2026 13:19:53 +0000
-Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630])
+Received: from mail-ej1-x62c.google.com ([2a00:1450:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNlt-00000008DfU-2JmI
+	id 1xYNlt-00000008DfQ-1uVD
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 01 Dec 2026 13:19:51 +0000
-Received: by mail-ej1-x630.google.com with SMTP id a640c23a62f3a-c513a854320so937429166b.0
+Received: by mail-ej1-x62c.google.com with SMTP id a640c23a62f3a-c4d581da0aaso1589580366b.2
         for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 05:19:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=linaro.org; s=google; t=1796131187; x=1796735987; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hzcNdq+LKjA/8TIdvw1XlDMPlFi4AXtfe4yhVP04TEI=;
-        b=wGbM8VS0fFIXx+3myd7r+dPZf2AzQa2p0v1kr4WLqkp5iVsGsR+oom49TjbAX6H3ja
-         k4CuJTfaj7J4EUDZRNgg7WtLTf9tbcAHYNb0fArGfw1Kw61eENuiIHL1IQ8kO9FLMiYb
-         KFL9O89GahhCI9kErK/lylwzzTiI/3RQmmMPI2/Hx7dc8EUGRCEzEQP14L0Ro64Kl69F
-         KDIkAS7mIe5xKaNcvp9+gHM8YRiSwQzxpaodaLlp6sajWoTh0vL8vpJAkjyuMclX42k0
-         67u0bsuVKXkLbLpg7azTRDG1sUj4iIgydjsbTG8RHccR9Y88XnpwWI5kQAEHgGe4+D3Q
-         uW/w==
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tyu6vGbYhHiZaZ5Cxgq8uJaaby8f83LERQBlaK4Le+I=;
+        b=xhYF01yIZN537Deq/tstvRSSDEfG/7afdOAQN1GAuda06mQLK8yQKS2k7lKXqwnBCF
+         2q1hF+U3Jju+mOiekJr0NimPnewjrgQ/8E068dzxV9APFx5g1rWch7SORH9Q8Z0scNAy
+         Iy5eRHryawqF1yM1AGoU+EiIXyUcTMLxiAcWxx/2t/fOkO093IAGD+CStIk7CvSNrkaw
+         Ne5agH5x+cQRuuL8XFfX4Uljs1Cv0Oaad73bmq1rbEhd3C8PJn4xUfchzdK2O0BsFO4f
+         w8/ZHE0Wb5MAaLO1FfyzbJUQiHRxKrnG4eW9hDhrdLIDtTS2INKOgALXkpwieaWkbsoN
+         hFlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796131187; x=1796735987;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hzcNdq+LKjA/8TIdvw1XlDMPlFi4AXtfe4yhVP04TEI=;
-        b=pBaGLk3xw8TbXpJGqMtrp8xj/PzNVi+3mc6g3Yw9JpSENNWrUYLIJtruHT/CUQrF8P
-         95VdCvYaZNbzmK7tnG8Yf4WTPkol+FtyxkwtBZc9GjQaMQ2jGPZEbBedFtCbA6EUbLxy
-         jeG4sHMWeJGgDqrIn65LtzRjc0N+Ap/UNezYIl1a/WUWHRfbyiX/1946km6kd9ukjUB5
-         0pCALOvbX6IDV2Gkl/YBD2T7LhrYwOBwO9K0AB0OKdiGXnkcZYUxeRX1r1oF18SGLu8X
-         8Bzim6sy1AL2lUkpd702N8oSMnAgGu7ue1maVQYnVFeqHuZMmXmYkGXiUGDMUqVA2Zrj
-         N/og==
-X-Forwarded-Encrypted: i=1; AL+hErFZo7zyBm5ry6X+jdVhY5clVlNi61Sh60jBrjk9zGf0fROpRAANDWRDQHcHFiwFagmQFli8TLMKjgGuNwDcI3Ur@lists.infradead.org
-X-Gm-Message-State: APuU4Z8SVNIvTvSPNN/8t8+Y3jNI1mUP68eLArvMD11WPmcyDcBxrp7C
-	TELSdjLOT4olIWHlQ0IjvkSgMrFMEKp3J1beNOwRMjvU6h30iTSN90/T31NV06YWNys=
-X-Gm-Gg: AZFdTZciRhdpe1CAhEW5usY/hzo89ohiMT76YqfU0GRw2b4Ogt2OtIiDsa3KHNYQG2J
-	XgMuB+kJtb10tmf1Az6krHvNLDtTNCJ3N16T2DU0Qpams16BZlUgNMoU7cpI/SA4rB2j9FEYkW0
-	Rp5WYQXSDGHNXEAONUPtyGnYgnpOV1GH3jB0v/TVhYIHG2DNp9nOKjkrJOy8WAm5Go2Z35NiBAc
-	PkcHxXRrZxMsHMDo9+wRDjOhpvgbxinrSMY5hWVfQFCh0DyiICL+/+FUFbeMwfjWFDsQeHu5Ia6
-	bXpGHGjzJAEt2H4Rd09p5WUrqZb64cysEKr5Y1RZxSeN0y8ZnK7w10XJyRnw3XrTfbflV0TGkWj
-	w/KU6XfP4cEkUkxQkyk7/eOgWn+uIhp23Tr4E8Z4smr85WLuZbgabyfzlxnZDoS7pLULG3Z1rCd
-	53mtjmLYHLMacpF14f0VBkBgQr05MEoGLFhBBlULJ1i5/fhCegXmABb70nIunP0vOkspALNxcaf
-	kwYy+5LwkztMwLevoJRdWW1onw+n8tTy6CUx/4FlIpYCxoGjTsXFSApGAdJYQiDKupSRACIyVa1
-	7yOVXPH977L7RIKq3U7FgbyLrP0kq+1CWoMFEgXyRpgcTXyWOzKzw0K8cxZJAAU1xwCqLFGHJ1E
-	f/poGqb0vTG0v4IMbuAEII0k6m+dqYJ3nfBKqdxw=
-X-Received: by 2002:a17:906:2445:b0:c51:257b:6c3e with SMTP id a640c23a62f3a-c513a84d6dbmr2365707766b.10.1796131187585;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tyu6vGbYhHiZaZ5Cxgq8uJaaby8f83LERQBlaK4Le+I=;
+        b=IL6UN6ZIvqIOOvU4ua2+fJ+sBNem9G3WVpy/YCYVyFBcKhnPKecn9u9XRD/xemWBjZ
+         T2QJe+EfeKhP2fxyBgmN8KNrtdTLAZElGZlOITgITZCMtvMG7D9yGTiBhhMRu8Q947oj
+         v9qVIgIHBDESG97CgAkKOGLEwP6S1ff6UdhtQNhsUVBKx/pmwpjZUqThXCBoL44vMsAh
+         avebijC8j2Dcbw8wYFcLLUVGV1Uanh1Vv2nuPPdzYWmFNJA2IEFaI3Junz4i9C1sVGoV
+         G9EPrTh1r0kRG/HIB5EnV5eScBv6WhUIyIfry+YWMMdB+glehEhHli0g1CbgNZHx7Ip2
+         1Vsg==
+X-Forwarded-Encrypted: i=1; AL+hErEKhqh6pbpJVLdKHqVyVpvRD0CQ4OAaHWtDIn6USufGI6EuWCyzQnHwf5uxuEWzfcXPFzbedcFWyNNPGBt2oVuY@lists.infradead.org
+X-Gm-Message-State: APuU4Z/Zybr8qs6Ip2Fk+nparNh4Jx/ZGazkt+ho8MmvYSGL4RpGiZ6Z
+	q0ZH6Pt+lueSCO92dmlDKuxm3df539qPWW0YaUVHbDvjp5N/wngv403716e/H08yowo=
+X-Gm-Gg: AZFdTZcl4pXctTLuYmZKc8AwuFuZiGOzJVwMAyYO7flEodzcTgphX4KE7UQZudE8/XP
+	+oJAOuRRR+HyXY/ARhwLESe9fw/gb93hhpk9N9jb0bIJ3a6AgYPq/IED3/cywy31vyFvRpU7IIM
+	wJPGr6uzmHgnnKfIE12ZgX2/Vo10+m2OPixgJBCg2tSjHzw+o4JQqvANHYdVFN8QYlZi6pIDnYq
+	Q5kSISEXVN7lYx1GZtn8sazOV94bq9MGLoi0LHHALtyRZcRfNK/V1GYKGwE8/BCA9xOvhhB04rU
+	ZLDgisWhlfbBJ6N0UV1/doYjCzhjmZBGcSK7aLTOXexbwM7vq9l/RtKL6swZ0pTPU4gN/1WU9eS
+	PrS9vSdkzQvPJ5ih7oZkLNC3ZWsj9hukilBo6PQd8HO0vTo9p5dwndXHNKoC61rwgJbcyu6LBut
+	dCuExSMJTOeRq4YiOC+jF+IfN2p93sFxWStKWdfAVYA8l7xtfwDrLIo6dbkHc026L3o/7bh6X86
+	OZku+lg9GlWFo0jZAoJDka+SHsIs2SXAXJD2EAovRxQIuV39uPgcAECCKWpODBcvLf2tMLjlvXC
+	Fl+zY+EEtGIbnNAyxDR2kIug9r3PxuJG3asFsxVUuO0ep6kuc1vMaMFQVgAREwVpQGF1VYeh2W/
+	+JyR7IuplrnKQY/qr8g==
+X-Received: by 2002:a17:907:3d10:b0:c46:cf73:bdf9 with SMTP id a640c23a62f3a-c513aacef81mr2939470066b.21.1796131187055;
         Tue, 01 Dec 2026 05:19:47 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1243292966b.62.2026.12.01.05.19.47
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1243292966b.62.2026.12.01.05.19.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:19:47 -0800 (PST)
+        Tue, 01 Dec 2026 05:19:46 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Tue, 01 Dec 2026 13:19:45 +0000
-Subject: [PATCH 1/4] arm64: dts: exynos: gs101: raise critical trips
+Subject: [PATCH 0/4] thermal/drivers/samsung: acpm-tmu: fix IRQ storm and
+ tune GS101 DT
+Date: Tue, 01 Dec 2026 13:19:44 +0000
+Message-Id: <20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-b4-acpm-tmu-irq-storm-v1-1-265039ee23d5@linaro.org>
-References: <20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org>
-In-Reply-To: <20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAHDJDmsC/y2O227DIBBEf8XiuWuxxoBtRVX/I8oDl6VGCnYCJ
+ KoU5d9Lkz6ekebMPFihHKmwpXuwTPdY4r41wI+OudVs3wTRN2YDHxTioMGOYNwlQU03iPkKpe4
+ 5gXc8GGsliUmz1r1kCvHn5T2e3pzpemv6+g6ZNYXA7SnFunQCZ+RKqHH2NmjHPbdaTYRBKClpd
+ DI4Rd7KP3WiUszr19Id/m9J1GKWcz/gPCEqQHBrjqVGs/XnndYzfZmc+jb3yU7P5y+tCztr9gA
+ AAA==
+X-Change-ID: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
 To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
  Krzysztof Kozlowski <krzk@kernel.org>, 
  Peter Griffin <peter.griffin@linaro.org>, 
@@ -101,8 +106,8 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_051949_611312_11E8ADD8 
-X-CRM114-Status: GOOD (  12.30  )
+X-CRM114-CacheID: sfid-20261201_051949_552889_C2A08C18 
+X-CRM114-Status: GOOD (  16.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,59 +127,144 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The critical trips of the three GS101 CPU thermal zones are at 105 °C,
-only 5 K above their hot trips at 100 °C.
+Hi,
 
-The acpm-tmu driver programs the hot trip into the TMU as the
-temperature at which the hardware throttles the CPUs, so a loaded
-cluster is expected to reach 100 °C and to exceed it briefly. On Pixel 6
-with all eight cores loaded under step_wise, the big cluster zone
-reaches 101-102 °C within 22 s in four of four test runs (two boots,
-sampled every 100 ms, load stopped at 101 °C), leaving only 3 K of
-margin before emergency shutdown.
+The acpm-tmu driver wakes the thermal core in a storm of interrupts
+whenever a GS101 CPU thermal zone is inside its trip window or at its
+hot trip: on Pixel 6 that is up to 330 interrupts per second while
+power_allocator throttles the two Cortex-X1 cores. This series stops
+the storm and adjusts the thermal zones in gs101-tmu.dtsi.
 
-Raise the critical trips to 115 °C, matching the temperature of the
-final trip of these zones in the vendor kernel's gs101.dtsi.
+- Raise the critical trips from 105 °C to 115 °C; today a loaded phone
+  comes within 3 K of an emergency shutdown.
+- Poll the CPU zones every 10 ms while throttling, give them
+  sustainable-power, and align switch-on and little-mitigate with the
+  vendor DT.
+- Add the ACPM TMU set_hysteresis op, which the driver fix needs.
+- Stop the interrupt storm, and report the trend of a zone relative to
+  its trip so that step_wise does not depend on the storm.
 
-Fixes: c916d3263609 ("arm64: dts: exynos: gs101: Add thermal management unit")
+Pixel 6, non-debug kernel. Columns are TMU interrupts, peak temperature
+of the big cluster zone and the throughput of a busy loop on the two
+Cortex-X1 cores in million iterations per second. "base" is
+next-20261123 with the prerequisite below applied, as ranges over
+several boots ("patches 1-2" and "patches 3-4" are from a single boot
+each).
+
+Both Cortex-X1 cores loaded for 8 s:
+
+                 step_wise                   power_allocator
+  base           49-694  99-100 °C 1.02-1.23 0-2650  58-85 °C 0.23-0.72
+  patches 1-2    187-223 99-100 °C 1.14-1.22 125-142 88 °C    1.05
+  patches 3-4    3-5     96-99 °C  1.07-1.18 28      81-83 °C 0.49-0.52
+  patches 1,3-4  2-6     96-99 °C  1.01-1.12 29-30   81-89 °C 0.48-0.52
+  patches 1-4    3-4     93-95 °C  1.08-1.18 4-6     89-91 °C 1.03-1.14
+
+(In one base power_allocator run the big cluster stayed at 500 MHz and
+58 °C for all 8 s, below the 80 °C switch-on trip, with 0 interrupts.)
+
+All eight cores loaded for 60 s, step_wise:
+
+  base           101-102 °C within 22 s; the test stops the load there
+  patches 1-2    598-793 99 °C      0.84-0.89
+  patches 3-4    8       98 °C      0.81 (run 0); 101-102 °C in 0.9 s*
+  patches 1,3-4  11-75   100-101 °C 0.68-0.74
+  patches 1-4    5       91-93 °C   0.70-0.79
+
+* Two warm back-to-back runs stopped at the 101 °C safety limit (32
+  and 30 interrupts), 3 K below the unpatched 105 °C critical trip.
+
+All eight cores loaded for 60 s, power_allocator:
+
+  base           165**   75 °C    0.46
+  patches 1-2    44      92 °C    0.75
+  patches 3-4    272     82 °C    0.44
+  patches 1,3-4  368     84 °C    0.42
+  patches 1-4    4-5     91-92 °C 0.69-0.77
+
+** Single base run: the big cluster stayed at 984 MHz (<=75 °C, below
+   the 80 °C switch-on trip) for 59.98 s and the mid cluster only hit
+   80 °C for ~6 s before staying at 799 MHz (67-71 °C). On patches 3-4
+   and 1,3-4, the 272 and 368 interrupts are repeated 80 °C crossings
+   without sustainable-power (~4.5-6/s), not a comparator storm.
+
+The vendor kernel polls these zones every 50 ms; 50 ms suffices for
+step_wise, but power_allocator oscillates at 50 ms and 20 ms with its
+default gains (see patch 2 for numbers).
+
+Merging (suggested split across maintainer trees):
+The series is ordered by tree so that patches 1-2 (DT) and patches 3-4
+(firmware + thermal) can be merged independently in parallel now,
+rather than holding patch 2 for a later cycle:
+
+- Patches 1-2 via the Samsung SoC DT tree: no build dependency on
+  patches 3-4. gs101-tmu.dtsi is in linux-next only so far (not in
+  v7.4-rc1), so both halves target the same merge window. Even without
+  patches 3-4, patches 1-2 match or improve on base across all three
+  tables above. In separate measurements outside the tables, boot saw
+  35 TMU interrupts (at 120 s uptime) vs 91 (110 s) and 113 (62 s) on
+  base; the only observed trade-off while waiting for patches 3-4 is
+  noisier moderate load in 70-79 °C because switch-on drops from 80 °C
+  to 70 °C (30 s mid-cluster load peaking at 75 °C: 91 interrupts and
+  259 ms kworker time vs 26 interrupts and 7 ms on base).
+- Patches 3-4 together via the thermal tree (with an Ack on patch 3
+  from the Samsung/ACPM maintainers, or via an immutable branch):
+  patch 4 does not build without patch 3, so they must travel
+  together. Tested alone on the unmodified base DT, patches 3-4 stop
+  the storm (see tables above; separately, 3 boot interrupts at 105 s
+  uptime and 0 during 30 s mid-cluster load), while power_allocator
+  stays throttled hard until patch 2 lands.
+- Patches 1,3-4 (if patch 2 were held): step_wise is no worse than
+  base with the 115 °C critical margin, and power_allocator keeps
+  throttling hard until patch 2 lands.
+
+Prerequisites:
+- thermal/drivers/samsung/acpm-tmu: Fix spurious CPU throttling (v3)
+  https://lore.kernel.org/r/20261125173959.2198116-1-christian.loehle@arm.com
+  Patch 4 builds on its slot 7 handling.
+
+Tested on Pixel 6 (Oriole) with the step_wise and power_allocator
+governors and with load on two and on all eight cores, on a non-debug
+kernel and on a debug kernel with KASAN and lockdep. The debug kernel
+had these pending series applied on top:
+- usb: typec: tcpm/tcpci_maxim: lockdep, wakeup and vbus regulator
+  fixes (v3)
+  https://lore.kernel.org/r/20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org
+- pinctrl: samsung: keep bus clock enabled (v2)
+  https://lore.kernel.org/r/20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org
+- phy: samsung-ufs: fix gs101 OOB read and use counted config tables
+  https://lore.kernel.org/r/20261127-gs101-ufs-phy-oob-v1-0-144b0e04c3a8@linaro.org
+Without them, a lockdep report in tcpci_maxim or a KASAN report in the
+UFS PHY driver switches lock debugging off during boot.
+Not tested: suspend/resume, Pixel 6 Pro (Raven) and probes colder than
+about 10 °C.
+
+Cheers
+Andre'
+
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+André Draszik (4):
+      arm64: dts: exynos: gs101: raise critical trips
+      arm64: dts: exynos: gs101: tune CPU thermal zones
+      firmware: samsung: acpm: add TMU set_hysteresis op
+      thermal/drivers/samsung: acpm-tmu: fix IRQ storm
 
-diff --git a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
-index 5ca8360ee97e..b81c332e6c42 100644
---- a/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
-+++ b/arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi
-@@ -46,7 +46,7 @@ little_hot: little-hot {
- 				};
- 
- 				little_critical: little-critical {
--					temperature = <105000>;
-+					temperature = <115000>;
- 					hysteresis = <2000>;
- 					type = "critical";
- 				};
-@@ -86,7 +86,7 @@ mid_hot: mid-hot {
- 				};
- 
- 				mid_critical: mid-critical {
--					temperature = <105000>;
-+					temperature = <115000>;
- 					hysteresis = <2000>;
- 					type = "critical";
- 				};
-@@ -126,7 +126,7 @@ big_hot: big-hot {
- 				};
- 
- 				big_critical: big-critical {
--					temperature = <105000>;
-+					temperature = <115000>;
- 					hysteresis = <2000>;
- 					type = "critical";
- 				};
+ arch/arm64/boot/dts/exynos/google/gs101-tmu.dtsi   |  23 ++--
+ drivers/firmware/samsung/exynos-acpm-tmu.c         |  29 ++++-
+ drivers/firmware/samsung/exynos-acpm-tmu.h         |   3 +
+ drivers/firmware/samsung/exynos-acpm.c             |   1 +
+ drivers/thermal/samsung/acpm-tmu.c                 | 138 +++++++++++++++------
+ .../linux/firmware/samsung/exynos-acpm-protocol.h  |   3 +
+ 6 files changed, 140 insertions(+), 57 deletions(-)
+---
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+change-id: 20261127-b4-acpm-tmu-irq-storm-dc0fabb5e387
+prerequisite-message-id: <20261125173959.2198116-1-christian.loehle@arm.com>
+prerequisite-patch-id: e76cca78612886c74f766e2724c499e67208fcae
 
+Best regards,
 -- 
-2.56.1.839.g22a8290db9-goog
+André Draszik <andre.draszik@linaro.org>
 
 
