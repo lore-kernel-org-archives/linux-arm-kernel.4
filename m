@@ -2,60 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 807BC606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C6F606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LADL82hf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lqwZFK0i;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pl5vbPk/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rikiXOxjo071jglqOsPcClYQ5qajacuZDSxkrKyMn1E=; b=LADL82hfqphkw0yLNPOri/9T9U
-	tIobv5SJL5Cs1kqrIdLSE5xlI2YLR3nOnjk0UNBCCsZGltf4VpRnnFtK1hQpLhu0JpNHKRtZxezyg
-	3rF6NGsVB79SaziffL6fIVW+RcqpXTEwa1viI0L0TTjqI//OUOke5SfLqTxHg+7FXXUDdZGIYjxw4
-	gLsCQa9x9fzIXEVkTFN5sqy3dJup7SJXR0+J6UQ1SH6qfcalYny3MYGpArAxFNgEOs9kvEbM4mCyt
-	xYvF8OlIsS3cNd4Oj16UYTl5Y2zR+b0ZgQQW7O2yxeImX5jUBy02LeOtGST0Qjzn8L9V2WSVadIqD
-	AImMtCKQ==;
+	bh=dZxqesNEMV7e0p8e4urkWf5fmYPn567HRDBnv/Cmikw=; b=lqwZFK0iwMOtIytbXFb6yewc+A
+	CcRikjPVhG3RFKyqjKqnwFDSFqSaA8Ql55k8H5JHv+5f/bGvK8CH6Wwpwcw73BGUiHJxOmz/Y/21i
+	cOfPdUuteB3OWMPeNRumOjvNxwWdn0SZNV8hw237EjpEiZaUcKFAx8qw+7IqaTvhmLJA1hC9RGX/4
+	KDGSma4+137MF1Uw1FPEk3CB1eGEFro/rfr6Aioxezdpshr0muvbYWHB4gFUrl3WxYYXXn33kwRSS
+	kYuS3d5O5T+kZ9SXOW9Sw2JaGEbJwHlUGgwWs2IsEjOMrLrabaNi9V+yYofcbh5g4TB1wPiRLmXRj
+	+wNcLDtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKep-00000007Hrr-3Odx;
-	Tue, 01 Dec 2026 10:00:19 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xYKha-00000007IB0-1KVw;
+	Tue, 01 Dec 2026 10:03:11 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKek-00000007Hr4-2TRr;
-	Tue, 01 Dec 2026 10:00:18 +0000
-Received: from Vostro-3710.. (unknown [14.220.232.40])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56aa8ee44;
-	Tue, 1 Dec 2026 18:00:07 +0800 (GMT+08:00)
-From: Chukun Pan <amadeus@jmu.edu.cn>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Chukun Pan <amadeus@jmu.edu.cn>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH 1/1] arm64: dts: rockchip: enable Type-C for 100ASK DshanPi A1
-Date: Tue,  1 Dec 2026 18:00:00 +0800
-Message-Id: <20261201100000.249569-1-amadeus@jmu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	id 1xYKhZ-00000007IAn-0HCE
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 10:03:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 22631623E4;
+	Tue,  1 Dec 2026 10:03:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CF71F00898;
+	Tue,  1 Dec 2026 10:03:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119387;
+	bh=dZxqesNEMV7e0p8e4urkWf5fmYPn567HRDBnv/Cmikw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Pl5vbPk/uDjAhcn+0+TJd0ErW2UkL0+46/nhgTWqojgGGP0t8BHCalaHZ4ATg8wqn
+	 4eW2zzH9hGkkVNAtmqys/Z5OXtI06N1Q1/d6f+cDshyGMQ/qsT9Umj25DOfPJ+etUV
+	 OrAW4IjReEd+W1i9NlecIyOh3oHFqPo4dUbUnc5mY480/XZX4YdH9ynIAWZaPLssdy
+	 zcUIeU4wNRSzhPvCnjIgaLjWhNksec156l4kNFMZtmM+cKcgheG85n0+03wdgTXwu7
+	 G2lF9Q9+CVjgpvxjsdpymw6xTUjOL5iQTHRSqg6o7z73tuoCX68a18/jk0AkyDbOS4
+	 ziU4cRiT9Va0Q==
+Date: Tue, 1 Dec 2026 12:02:59 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, David Hildenbrand <david@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+	Yang Shi <yang@os.amperecomputing.com>,
+	Brendan Jackman <jackmanb@google.com>,
+	Ryan Roberts <ryan.roberts@arm.com>
+Subject: Re: [RFC PATCH 6/6] arm64: mm: support PMD page coalescing in the
+ linear map
+Message-ID: <aw6bU8Tt9x9GlTMa@kernel.org>
+References: <20260611130144.1385343-1-abarnas@google.com>
+ <20260611130144.1385343-7-abarnas@google.com>
+ <799181c3-a1a1-4de7-bc6a-576d3282efb0@arm.com>
+ <akuieSDlbYdHnkCV@google.com>
+ <aku8zidRtXPe_Rle@kernel.org>
+ <awQLqYbrrgwUycxP@google.com>
+ <awgbKPpwipkwkXPY@kernel.org>
+ <awk1N98I7daqXHPC@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2310c1eaa03a2kunmebf1a23447ccf6
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHh4eVh1KTR0YGUhPSR0aGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKT1VJSUtVSUhJVU9LWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_020014_849895_91AFAB7E 
-X-CRM114-Status: GOOD (  10.16  )
-X-Spam-Score: -1.9 (-)
+In-Reply-To: <awk1N98I7daqXHPC@google.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,161 +81,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the HUSB311 controller and the corresponding USB nodes on the
-100ASK DshanPi A1. Remove the VBUS regulator from the USB controller
-supply, as it is managed by TCPM. Tested using a USB 3.0 flash drive.
+On Fri, Nov 27, 2026 at 07:45:59AM +0000, Adrian Barnaś wrote:
+> On Thu, Nov 26, 2026 at 01:42:32PM +0200, Mike Rapoport wrote:
+> > > 
+> > > I was wondering if it would be acceptable to create a try_collapse operation
+> > > in set_memory api that would tell the arch code "I will probably not touch
+> > > this anymore for a while, you can collapse if you want". And call it after
+> > > predifined delay from last execmem_cache_restore_rox call.
+> > 
+> > What do you mean by "last execmem_restore_rox"?
+> > How execmem would now that an execmem_restore_rox() is the last one?
+> > 
+> 
+> That was a bit of a shorthand on my part. What I actually meant was
+> scheduling a delayed work and select a reasonable delay that will
+> oportunisticaly trigger after batch module load.
 
-Signed-off-by: Chukun Pan <amadeus@jmu.edu.cn>
----
- .../dts/rockchip/rk3576-100ask-dshanpi-a1.dts | 94 ++++++++++++++++++-
- 1 file changed, 93 insertions(+), 1 deletion(-)
+Thanks for the clarification.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1.dts b/arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1.dts
-index 41c90414e898..e86a8bb8a28e 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1.dts
-@@ -11,6 +11,7 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/pinctrl/rockchip.h>
- #include <dt-bindings/soc/rockchip,vop2.h>
-+#include <dt-bindings/usb/pd.h>
- #include "rk3576.dtsi"
+Yeah, adding a "collapse" API to set_memory family is something to
+consider along with the other options I suggested in my previous reply.
  
- / {
-@@ -683,6 +684,64 @@ es8388: audio-codec@11 {
- 	};
- };
- 
-+&i2c9 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c9m1_xfer>;
-+	status = "okay";
-+
-+	usb-typec@4e {
-+		compatible = "hynetek,husb311", "richtek,rt1711h";
-+		reg = <0x4e>;
-+		interrupt-parent = <&gpio1>;
-+		interrupts = <RK_PC0 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&usbcc_int_l>;
-+		vbus-supply = <&vbus5v0_typec>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C";
-+			data-role = "dual";
-+			pd-revision = /bits/ 8 <0x2 0x0 0x1 0x2>;
-+			power-role = "source";
-+			source-pdos = <PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;
-+
-+			altmodes {
-+				displayport {
-+					svid = /bits/ 16 <0xff01>;
-+					vdo = <0xffffffff>;
-+				};
-+			};
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+					usbc0_hs_ep: endpoint {
-+						remote-endpoint = <&usb_drd0_hs_ep>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+					usbc0_ss_ep: endpoint {
-+						remote-endpoint = <&usb_drd0_ss_ep>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+					usbc0_dp_ep: endpoint {
-+						remote-endpoint = <&usbdp_phy_ep>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &mdio0 {
- 	rgmii_phy0: phy@0 {
- 		compatible = "ethernet-phy-ieee802.3-c22";
-@@ -748,6 +807,10 @@ usb {
- 		typec5v_pwren_h: typec5v-pwren-h {
- 			rockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;
- 		};
-+
-+		usbcc_int_l: usbcc-int-l {
-+			rockchip,pins = <1 RK_PC0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
- 	};
- };
- 
-@@ -791,7 +854,6 @@ &u2phy0 {
- };
- 
- &u2phy0_otg {
--	phy-supply = <&vbus5v0_typec>;
- 	status = "okay";
- };
- 
-@@ -811,11 +873,41 @@ &uart0 {
- };
- 
- &usbdp_phy {
-+	mode-switch;
-+	orientation-switch;
-+	sbu1-dc-gpios = <&gpio4 RK_PC4 GPIO_ACTIVE_HIGH>;
-+	sbu2-dc-gpios = <&gpio4 RK_PC5 GPIO_ACTIVE_HIGH>;
- 	status = "okay";
-+
-+	port {
-+		usbdp_phy_ep: endpoint {
-+			remote-endpoint = <&usbc0_dp_ep>;
-+		};
-+	};
- };
- 
- &usb_drd0_dwc3 {
-+	usb-role-switch;
- 	status = "okay";
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+			usb_drd0_hs_ep: endpoint {
-+				remote-endpoint = <&usbc0_hs_ep>;
-+			};
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+			usb_drd0_ss_ep: endpoint {
-+				remote-endpoint = <&usbc0_ss_ep>;
-+			};
-+		};
-+	};
- };
- 
- &usb_drd1_dwc3 {
+> Thanks,
+> Adrian.
+
 -- 
-2.34.1
-
+Sincerely yours,
+Mike.
 
