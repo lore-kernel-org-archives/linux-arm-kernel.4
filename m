@@ -2,69 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D4CD606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20834606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aNJlUb99;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAKE3AXn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F1heXGP0;
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bR8UBId8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6XfyXnyNDuIGYa8306uK1qoTp6uxgf0H9wOk8JjGh40=; b=aNJlUb995rAjDO
-	KCg04LhpustCP4OzPt5eUI+QBldDL6zpftjNCOmP5ZUlpUPpZt9QRRxXkL7TaAAjNqH3KrgoAYgHQ
-	BPJY2tXlWk4sew3ZEwBV4Ybpde8aUeV5TAouE3hR6q8KkAbze3bn2R1FXdgLvUCZvKWXsKBSitxpV
-	zvBeqFpPlaZMwa/5fZWhbTQfv28CnDoD5rZgo/yMWvxv+yv73hx1UommX2YgOUh/RYujyw1CvVWax
-	uc1xsmc0ZF5emu1G8N0+vSE3KM9gxDLEsytwnYtOMB1G/7Ru6LQ+oXfxyllcL7jw6C7DjpfgjIDEg
-	m+Vxi9foXWgXnWi9I7/w==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=a2U2IIgRZfpmpUJfW3jTMN9LQeqXKpMjUWENf10pQGA=; b=F1heXGP0GZXi8kK7lMdoicTQ7V
+	UpmMwmSVQRc4wTmuJylRTzALHmAa2SG5VEFNtN576igJ7NT2JB7QcpcDw2Q0iDd1hxPvA7YrC7uYz
+	d6UEfgGPRnwWKZeplRsScIS5Xr8BVO+eef9Osc8o0vo9yTq4g5hdO1NdDxHP4PcGbUG9xWWIAHOm1
+	fNMTZdBlvFzda4cUrR572ihbJN3HDt8z79zPxnYlzwb9HW4sRsxGPjpBs+xm00Vfmxp8Ab3af6AII
+	HtrTlB+gx7VD02WcMHnCVjZynTn3Bfg2H3vn5Ba0L6BMZbEmkvqRbe3njJdU6wqx0hqlzRowfn4l/
+	dNYGG2QA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMus-00000007lFt-1r6g;
-	Tue, 01 Dec 2026 12:25:02 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYMzs-00000007m17-287B;
+	Tue, 01 Dec 2026 12:30:12 +0000
+Received: from mail-m155101.qiye.163.com ([101.71.155.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMuq-00000007lEp-1Vzt;
-	Tue, 01 Dec 2026 12:25:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 61F8161259;
-	Tue,  1 Dec 2026 12:24:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416081F0089C;
-	Tue,  1 Dec 2026 12:24:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127898;
-	bh=6XfyXnyNDuIGYa8306uK1qoTp6uxgf0H9wOk8JjGh40=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BAKE3AXnMocvij2NS8xRoSjtWQo4BCOEmMkn3JKxYkTmVOCGyFy1hhcoK3ossRqOL
-	 w23EbV8g0jD5qr/4qyT0T/ePDS17IalM3M8oMYbuIFZmFal6MurQIU8B7XucWccOWt
-	 rl/1/F10vP4ti+HAECP8oipTpNGgcruKAw/OR5UolTzjIBWltdw/H4wpjVe2XMFBdQ
-	 T78A6r40pE0gWi9C+nRzYfeDtdBiLEXS8icYZYtIvsH7mDJZNseeTBkjz/+aDs79st
-	 3yFxakLKXYGy1z9lUuor0BsC3wS2FwWvneKCezibRFLs2asHjYe7oOg9rdS4DU2Y2S
-	 RDkHnhIZ9FPlA==
-From: Mark Brown <broonie@kernel.org>
-To: Artem Novak <artem122novak@gmail.com>
-Cc: florian.fainelli@broadcom.com, bcm-kernel-feedback-list@broadcom.com, 
- linux-spi@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261122082302.170387-1-artem122novak@gmail.com>
-References: <20261122082302.170387-1-artem122novak@gmail.com>
-Subject: Re: [PATCH] spi: bcm2835: clarify native chip-select fallback
-Message-Id: <179606316637.253439.14325294691753894341.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:26:06 +0000
+	id 1xYMzm-00000007lzb-1pEa;
+	Tue, 01 Dec 2026 12:30:09 +0000
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56af0d7a2;
+	Tue, 1 Dec 2026 20:29:50 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	bhelgaas@google.com,
+	heiko@sntech.de
+Cc: robh@kernel.org,
+	maz@kernel.org,
+	pgwipeout@gmail.com,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH] PCI: rockchip-dw: Fix potential stale INTx handler on probe failure
+Date: Tue,  1 Dec 2026 20:29:50 +0800
+Message-ID: <20261201-52610d65e6-pci-rockchip@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=broonie@kernel.org;
- h=from:subject:message-id; bh=fHBwnoNFzyhscosma8D6NxqEOOk1E2SWk5v68eI41gE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL59kx/OzlnwsWWsPTIXzeuNf4/5tv318tCiU/t2b3Aq
- Pi3m/und5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAiR9oZGe4tbJ0v5PYx496j
- qIaGUMljO7MvXD/58MV3wbxPFhurb5sz/Gaz+WcY/WGJi9ad3afCJnXMUdW6qRGseYn94XRVfva
- 031wA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2319531d303a1kunm1181a097530510
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkeVh9JSkIaGBgeQxhCGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=bR8UBId8CAex25aVBVkUPAPrFAxcKvExJFpXbLETd2gCIlJFLbrI88HibfK+drYwJKXbk0nsZR2yLjaKmNHG3EJwTMfYBVGZCSRahv3tupdmS7EpD03v0AwdF/HERJzZY0VdfFA037vNRaplLhkqevbFWL6AsHRUw6/wIkiwJkM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=a2U2IIgRZfpmpUJfW3jTMN9LQeqXKpMjUWENf10pQGA=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_043007_392638_FF930A59 
+X-CRM114-Status: UNSURE (   7.02  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,43 +75,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 22 Nov 2026 02:23:02 -0600, Artem Novak wrote:
-> spi: bcm2835: clarify native chip-select fallback
+If host initialization fails, probe cleanup releases the Rockchip
+controller but leaves the chained INTx handler and its domain
+registered. Both retain pointers to the freed controller.
 
-Applied to
+Clear the chained handler and remove the unused domain before returning
+the host initialization error.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+This issue was found by our static analysis tool under development.
 
-Thanks!
+Fixes: e8aae154df61 ("PCI: rockchip-dwc: Add legacy interrupt support")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[1/1] spi: bcm2835: clarify native chip-select fallback
-      https://git.kernel.org/broonie/spi/c/3eacab835db7
+diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+index ab2e26699409..138f69d0a18c 100644
+--- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
++++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+@@ -736,6 +736,8 @@ static int rockchip_pcie_configure_rc(struct platform_device *pdev,
+ 	ret = dw_pcie_host_init(pp);
+ 	if (ret) {
+ 		dev_err(dev, "failed to initialize host\n");
++		irq_set_chained_handler_and_data(irq, NULL, NULL);
++		irq_domain_remove(rockchip->irq_domain);
+ 		return ret;
+ 	}
+ 
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
