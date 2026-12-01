@@ -2,73 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC014606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AAF606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 12:45:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KBnKCudG;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Z84MTrTl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V6Zc+TSG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHX/PGYF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ROqDglMAm14LZ5zbRvXqRR2yOaFzAkZ/wIwl1bJFU3E=; b=KBnKCudGDIJjdF
-	MgtnBbZkCOeS5T9LApp/Zxmd/pZNM6ojZOL9PzeAANvSvuZE2qN6Wo25HW5k8eBz6WQRSVKCv2gOr
-	mpT4RcNr1YJqUL+goOHC5pyB5dZRW03XF+/brZ8238cQFL7e+QRkFSEKbLsCh2920+TWjw2/hX8Vw
-	YsiR0HzE2jv45wwgsCCmuSJARCIdrgmOoYs/IhlOWXMhulYJqp8j4mSsja/jBJQSGcI2eMBCX+HTF
-	Q7N2rqKuTzW7d+DQQLpL1uOXLP6HuzUEEODmzyphjg+Wv5E1wTQk+j8fh+fcx3rInP61mmcl+8FAI
-	wYjoTFPSfUGvP67hRXqw==;
+	List-Owner; bh=owQhpduaVZp7G1YRzN+ge8Kzkf1uYNZp5Wf8ryHyYjY=; b=V6Zc+TSGQcErxL
+	b/6vZ9aG7J0jCt2sdJqWoxMAx0ogFN4s5oXKFHepM3N9cMMtsiSPNPx5bWoIrJ+9kmAOczPto9Qhj
+	jnnZH+SJotwaK+1LY3YktG1An2ErNxVUYXlCC9otiafcJ8nl1UnGfD5+DvSTzE0WYFFi7UBCcP+nV
+	Dk1IRtEpUNGqQzsYiqk/4VZnQkxnLrlNpaNDqL4PM+IxF0W5idIJPUj2y4aGz1bMsALG4HL4EZHfO
+	gRL+vmOG1/QbTUu8i85d+8f+/ezAT0zsCeGQf2KKTh70R4iPAh+4p4/M94uGeE39gNskEV6Vq9krl
+	9Sidth0L+tALZKBBcjPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMT6-00000007gDd-3bXW;
-	Tue, 01 Dec 2026 11:56:20 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMT2-00000007gB3-2jbg;
-	Tue, 01 Dec 2026 11:56:19 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 98059497;
-	Tue,  1 Dec 2026 03:56:10 -0800 (PST)
-Received: from [10.57.72.26] (unknown [10.57.72.26])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6692E3F7D8;
-	Tue,  1 Dec 2026 03:56:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796126173; bh=+uwdtW3AoBOMS74pjH8JNUI/zWedPWG3/iA+PBQTtmQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Z84MTrTl1wuVAv8OmT2yYc6yN2VGaPtaNQdUTVOj+fbBXpBlk2auFMlhVpHb1A464
-	 8PSwElZ/xIDvQlftItTrvT+JWDZToVDb67wcNZejP4RXY4yomoL+olmzi/CRJIBmMU
-	 JHK5n5MeKmxKNfhEUYpWxmzF/4Ro1/qMMvGuA3BA=
-Message-ID: <2ea06ad1-779d-47fd-aa7a-20aba129d14e@arm.com>
-Date: Tue, 1 Dec 2026 11:56:00 +0000
+	id 1xYN76-00000007nRn-0Ir5;
+	Tue, 01 Dec 2026 12:37:40 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYN72-00000007nRQ-44xF
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 12:37:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4639C407E8;
+	Tue,  1 Dec 2026 12:37:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE7F1F000C1;
+	Tue,  1 Dec 2026 12:37:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128656;
+	bh=owQhpduaVZp7G1YRzN+ge8Kzkf1uYNZp5Wf8ryHyYjY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=AHX/PGYFtgS8GGSM11paNo5jNIn2hSjtCFRmD6lywvUOfPwuR8aBHknVBIBj01sFU
+	 PdN6ujpiyxoGXkb2tdEUNykKI7YThLa4ZtNccXlwfSsQw69gyZ0tSAFEuzp6gW+W0r
+	 iLpxi144VHEIMlvAhs7gvhZvc72cP8yxR+giU2xOwX42Vo2ZL6wKhDYAEMU4wqXklK
+	 7Ily+6IXN8IeEsIZBqi4h+pJAYkerkv22m4KDIGUu3JNnLFYh7rV2J5IHXP1Jw6HRG
+	 VITih3KlmIpI1pIizHSDdw0mrYOkG2PRfvPBXN1Tmhy8x0AQ2qPUHosak8zsC6S/bz
+	 6XqJgHXe8isoQ==
+Message-ID: <22c24d86-6909-432d-af8c-8fe7a5c10b60@kernel.org>
+Date: Tue, 1 Dec 2026 13:37:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: rk3588: VOP IOMMU faults at boot while the firmware window is on
-To: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>, Sandy Huang <hjc@rock-chips.com>,
- Andy Yan <andyshrk@163.com>
-Cc: Damon Ding <damon.ding@rock-chips.com>,
- Jagan Teki <jagan@amarulasolutions.com>, Lucas Tanure <tanure@linux.com>,
- Jiaxing Hu <gahing@gahingwoo.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-References: <16FDB47B-9986-417E-B081-89A381BE9411@gmail.com>
- <d16afa17-f0ce-413c-87c0-bbc88e79def4@arm.com>
- <d8fb719b-c30f-45cb-9f20-4dece304d8ff@rock-chips.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <d8fb719b-c30f-45cb-9f20-4dece304d8ff@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_035616_794671_C78C040B 
-X-CRM114-Status: GOOD (  22.10  )
-X-Spam-Score: -4.4 (----)
+Subject: Re: [PATCH] media: exynos4-is: fimc: Fix reading uninitialized plane
+ sizes
+To: Lin Huiyi <xinghui79@qq.com>, s.nawrocki@samsung.com
+Cc: mchehab@kernel.org, krzk@kernel.org, peter.griffin@linaro.org,
+ alim.akhtar@samsung.com, linux-media@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+References: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+From: Hans Verkuil <hverkuil+cisco@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <tencent_3AEB0A8D1E5C4AA6AE465EFAB4B504E4D606@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,78 +70,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-01 1:47 am, Chaoyi Chen wrote:
-> Hi Robin,
+On 29/11/2026 17:54, Lin Huiyi wrote:
+> fimc_get_sensor_frame_desc() pre-fills the media bus frame descriptor
+> entries from plane_fmt[].sizeimage before invoking the sensor subdev
+> operation. The only call site that sets the frame description
+> (__video_try_or_set_format(), try=true) passes a properly initialized
+> array, but fimc_pipeline_validate() passes a plain uninitialized stack
+> array and only wants to query the sensor with get_frame_desc(). The
+> pre-fill thus reads uninitialized stack memory and passes it to the
+> sensor driver.
 > 
-> On 11/30/2026 7:40 PM, Robin Murphy wrote:
->> On 2026-11-29 9:38 am, Francesco Saverio Pavone wrote:
->>> Hi,
->>>
->>> On a ROCK 5B+ (RK3588) booted from EDK2 with the display on, plain
->>> v7.4-rc4 logs this around the VOP bind:
->>>
->>>    platform fdd90000.vop: Adding to iommu group 7
->>>    ...
->>>    rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00001d
->>>    rk_iommu fdd97e00.iommu: Enable stall request timed out, status: 0x00030b
->>>    rockchip-drm display-subsystem: bound fdd90000.vop (ops vop2_component_ops)
->>>    rk_iommu fdd97e00.iommu: Page fault at 0x00000000e6810000 of type read
->>>
->>> Bank 0 stalls. Bank 1 is paging with a page fault active, bus id 0xc,
->>> and never stalls. The stall lines and a page fault come once more
->>> about 13 s into the boot.
->>>
->>> This looks like what Jagan Teki reported for RK3328 in 2023 [1], where
->>> Robin pointed out that resetting the IOMMU while bootloader framebuffer
->>> traffic is still going through is a problem of its own. Lucas Tanure's
->>> PX30 patch from 14 Nov [2] deals with the same kind of master at reboot.
->>>
->>> What I traced here: the firmware leaves one window enabled (Esmart2 on
->>> VP2) and it keeps reading its framebuffer. Paging is first enabled from
->>> the IOMMU's runtime resume, the read faults because that address is not
->>> mapped, and the stall times out. b10d5920cafa acks the stale fault, but
->>> the window is still running and faults again at once. A 7.2-rc5 tree
->>> without that commit logs the same two lines. Jiaxing Hu's patch from
->>> 23 Nov [3] does not change them either: both banks report paging
->>> enabled, so its check does not trigger.
->>>
->>> As an experiment, on a tree with Collabora's rockchip-devel on top, I
->>> disabled that window, put VP2 in standby and waited for it before
->>> letting the IOMMU enable paging. That took 22 and 31 ms in two boots
->>> and the two lines were gone in both. The hack does it from
->>> rockchip-iommu.c by writing VOP registers, so it is not a patch. I can
->>> post it for reference.
->>>
->>> Where should this be handled? The driver has no get_resv_regions, so
->>> iommu-addresses on a firmware framebuffer node would not help today.
->>> The reset that Collabora's tree does in vop2_bind() comes after the
->>> first paging enable: with it the page fault line is gone, the two stall
->>> lines stay. Or is the firmware expected to turn the display
->>> off?
->>
->> Yes, strictly the boot protocol per Documentation/arch/arm64/booting.rst includes "Quiesce all DMA capable devices [...]". However if you do want to properly support live splash screen handover then someone needs to hook up all the relevant reserved region handling in the IOMMU driver. The difference since 2023 is that we do now have common DT bindings and core infrastructure to allow for doing that in a standard and fairly straightforward way.
+> Only fill the descriptor entries when the caller is going to set the
+> frame description.
 > 
-> I think you mean this series? Thank you, that's very helpful.
+> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+> ---
+>  .../media/platform/samsung/exynos4-is/fimc-capture.c   | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
 > 
-> https://lore.kernel.org/all/20230120174251.4004100-3-thierry.reding@gmail.com/
+> diff --git a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+> index 8d7e7b1905..ecfff86f9c 100644
+> --- a/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+> +++ b/drivers/media/platform/samsung/exynos4-is/fimc-capture.c
+> @@ -858,8 +858,14 @@ static int fimc_get_sensor_frame_desc(struct v4l2_subdev *sensor,
+>  	int i, ret;
+>  	int pad;
+>  
+> -	for (i = 0; i < num_planes; i++)
+> -		fd.entry[i].length = plane_fmt[i].sizeimage;
+> +	/*
+> +	 * Pre-fill the frame descriptor with the caller provided plane
+> +	 * sizes. Callers which only query the sensor pass an uninitialized
+> +	 * array here, so only do this when setting the frame description.
+> +	 */
+> +	if (try)
+> +		for (i = 0; i < num_planes; i++)
+> +			fd.entry[i].length = plane_fmt[i].sizeimage;
+>  
+>  	pad = sensor->entity.num_pads - 1;
+>  	if (try)
 
-Yup, that's the one. The common get_resv_regions helper should handle 
-that side of things; what needs a bit of care is the IOMMU driver's own 
-initial probe and reset to make sure that it doesn't inadvertently block 
-reserved region in the period before we get to the default domain setup 
-in iommu_device_register() or a subsequent device_add notifier. With RPM 
-we might also need to do something to prevent suspending the IOMMU until 
-we're properly linked to the RPM state of a reserved-region consumer - 
-I've not thought about that aspect before...
+I'm not sure this code is right, and it may have been wrong in the first place.
 
-Thanks,
-Robin.
+It calls set_frame_desc if try == true, but when called from fimc_cap_s_fmt_mplane()
+the 'try' argument is false, and in that case fimc_get_sensor_frame_desc actually
+calls get_frame_desc. That doesn't feel right.
+
+I wonder if anyone from Samsung has a board to test with, since I think the current
+code is just wrong. Not helped by poor naming.
+
+I think that:
+
+1) Make a fimc_set_sensor_frame_desc function that calls set_frame_desc, and the
+   existing fimc_get_sensor_frame_desc just calls get_frame_desc. Both functions
+   can drop the 'bool try'. For the 'set' variant initialize fd.entry[i].length
+   as per your current patch.
+2) Call the correct function elsewhere in the code.
+
+Regards,
+
+	Hans
 
