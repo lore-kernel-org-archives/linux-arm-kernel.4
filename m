@@ -2,108 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52306606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1457C606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ddTERWbY;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=fkwQUVMd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1SJyk4K4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmXVk9vw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=; b=ddTERWbYOeAbHdmVw2EyPxUMog
-	aj+IEjD7pVUAUHtXdm9R2caivUAT/X9KhJt1AuofHMAPJjCTmFCT5o07JDUrSTG1ZF/74zqbTBeIA
-	cPkXyjA5NwtxWy//9rZiNKOv8qGz1RW7w1ePxvvDLa03J66h5wkiB2juobjpAG1x5aQVtlWhcejds
-	Y7p/pUtlN3ejnmoqqYSD2gin4F52VQBQTXyUoAg0lbxvpXoOm2Gix5n5UMvEvAv7g8g2jttnDv9mG
-	C3QtLTMzYJnZOrCSdqaPyr+EmZ1YD2oPK3PcXPSMq/j+qEuVGpYocPJQet9vL8SjtwPa+HyRfrI6y
-	uzw238rQ==;
+	bh=wiQcH3eNoVaakl3S26slt27VMAjbERLEXD41tD8brrM=; b=1SJyk4K4iVaZI0G5G4pdocemwG
+	Gd/RWozztWNcK9TsXVxQrXfvaAagZFUgNyqyreW/MPWh6NNGF96dmMDUffI4cS3+Nciq0p+YEf/nj
+	gmrWIsy9PuFcZ97ZPFW8332wOHP4nPTHKKKsl/Xs6O/cRHySzeNy+PbbPyY/0BkxP7A+Pec3IOS69
+	v5N131qq1Szf17nXCNYUuOqG63stko0YijjsycwpRLwCbMZko1o2+XDy+s8CsS8OiBUuqopihn4H6
+	zKU55yBzry6jYUkHF8nSQpYEBE+MY3RZ03SY1pJVqHzCOJkM6zDlc1txOM8xu6gf/6KQpBP136bOr
+	tOIKzT5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTNL-00000009Bd6-2AEe;
-	Tue, 01 Dec 2026 19:18:51 +0000
-Received: from mail-qk1-x764.google.com ([2607:f8b0:4864:20::764])
+	id 1xYTNU-00000009BfM-0Irp;
+	Tue, 01 Dec 2026 19:19:00 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTNI-00000009Bck-42ZI
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 19:18:50 +0000
-Received: by mail-qk1-x764.google.com with SMTP id af79cd13be357-93f2f2edb19so999973785a.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 11:18:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796152727; x=1796757527;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
-        b=zbL9K1llMUbve2DVpcY7lxs56c7B8+epxGevUJJrO77dwsuylH4hDv09RsroRaq4OA
-         XrodRT5CkNb0qupMg0jjOzJ/48QW7axGYT++s9mRcUgtT/J9S9v9bVajMDp6ejH7AULi
-         Uk6KyX6ARKPgcPMuJpOa7hnguvMnJ4HsjRPqCzmx8mi4twgLyB0CRNWs1dLLD/qXP469
-         NYkSzmUIuyzczzEwFEwXNrbic/uqPpHj2gq7OWoD4FSE2y1nf/sNo1cqmeKV4X4C9yZT
-         NsHqcyIzQXEUPmnKtynkHjHQS2uWNj5vU095vaAf4zqiToU7qMpz7eU0xBygSuZh3iWg
-         GwDw==
-X-Gm-Message-State: APuU4Z953rNQo1UR5TEfMtzpC00ffCCvNk6PgB3A22t6BqlLHd+Q2NQN
-	dSOJ29V6cDmG2IeFPNokWJnut+ytjucF4e9DAdUSsd2XGVRo9JShWFLHcIUCxb4QwQlOwBhEjkn
-	hhLvfKwlq7T5hp5MMk+hb80ve++rislT48aVtYqTyksFTvm9HYO+Rn3e4xk0/Dg4OuU/a1vc6M1
-	TYv8yqgVF0dJ2OTBJPg/G+fPE2DFGY9VAtTlRXmvxD/zUtBI+udtulsVYeASdLbpf/tgF+baaN2
-	tlJnkTdS6/zs+Wz4CEv/gbvIRsXxzJbbjE=
-X-Gm-Gg: AZFdTZe0bSZC8onZ7l7Twy6FH9clbD0RzAB0d4iar1SU6fvvK1CVYXkX9PTo/5Wwyv3
-	tI99tvBDRXgbdjnWYQlJo538IEHy2lEoeUhCJKkdIt8ghr6MmtLSI4YXiAOVarcHc3Qm8PHS3Mx
-	voKiitEBSi228EkysAl/zbyIoDVxSlWShwtJoMZZlL0OYsmgV0LVxVBFF8ROA1M+1CVrDluCk+t
-	xZCcnfnQ+T/Xi1lu3sJhwYVAV7qMDM8A+h1KcQS1WTPGyDYULoIdI7yZDmJsh9NQfhYLBIccVSS
-	FViYtPy2bgTDd2NRuN2WxNFd4ALPNNv2qbypNQ6nnC1GNroSRcasqsRWHIrWhbIHqbFhMpOCKms
-	XriN7D3ZYDW5yaLtraEkJ8qvLLMufjWjS5tItjdsSd9lz255zt4mZbhiIh0AZVU9Do0PMU1LD0j
-	46lyabQpJb6BqriAorqtqmxX2EUalS3y/XLzNoxVIn6+o=
-X-Received: by 2002:a05:620a:8005:b0:949:3066:5569 with SMTP id af79cd13be357-949bab2f113mr7270488585a.46.1796152727531;
-        Tue, 01 Dec 2026 11:18:47 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb22480asm320677885a.5.2026.12.01.11.18.47
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 11:18:47 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a37bdbae0so432993985a.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 11:18:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796152727; x=1796757527; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OrW+6vzvR0MI/5pRWv0I6eJbXZSsY+0Qeki7X0ZdAwY=;
-        b=fkwQUVMdbCVM+jXhr86EXs2/hGlJBtSlkembpZD90MQu4kR0t9IFRdo+QZqmeLfYNs
-         lmB4eu2HA6HjTj3f7FmMlISVVCWjACUycuIxLpYm9wfeTao8d7HvVOzE6X6ZntjjUjO1
-         5026h6WY8j/ucMvKpgLq07d46cxNmu9PLSMW0=
-X-Received: by 2002:a05:620a:29c8:b0:949:7270:b95 with SMTP id af79cd13be357-949baa0b256mr6766387685a.32.1796152726685;
-        Tue, 01 Dec 2026 11:18:46 -0800 (PST)
-X-Received: by 2002:a05:620a:29c8:b0:949:7270:b95 with SMTP id af79cd13be357-949baa0b256mr6766383085a.32.1796152726047;
-        Tue, 01 Dec 2026 11:18:46 -0800 (PST)
-Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm2889857085a.36.2026.12.01.11.18.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:18:45 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: bcm-kernel-feedback-list@broadcom.com,
-	Farhad Hussain <farhad.hussain@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH] ARM: use a register-indirect load for TEXT_OFFSET in head.S
-Date: Tue,  1 Dec 2026 11:18:41 -0800
-Message-Id: <20261201191842.4115983-1-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.34.1
+	id 1xYTNS-00000009Bf1-3qWn;
+	Tue, 01 Dec 2026 19:18:59 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 4558861177;
+	Tue,  1 Dec 2026 19:18:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796152737;
+	b=zdiK3TaNtCMvIt++jXxWnY81UMlMo4rrk+mq9hTlCavKguP0ZPtC/Qb/Uo3LV+wfuvhW
+	 UJ1GidXaIyj+iIrJuRnIn7ZzLiEw3R34ipHBge3k2s+H2wEuckiEiapEP0QLOMdF1m7sr
+	 OAH5YFI9D1VdR3Q/6E058G6Ul2PHjVcXhC0029dQTbde1qYmMlrLhm6yfs1f+9FX2DQ2l
+	 N++trlbu0cOD1PzyQiMrConyEic4ORfFWwyUzbTLz4PyrCGzLTre7fGZIA7zm/71sHsmY
+	 p/hMQemh/R9Szvj/LqhNhMsEqsjTH2CJJyzqmehK+/574fF76iAVOCgoLoxygmgrgsw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796152737;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=wiQcH3eNoVaakl3S26slt27VMAjbERLEXD41tD8brrM=;
+	b=jXO1XwrRiHYU+d8EMFMi5MTKXGNlx/xNyszL6Uxc3CfBC/giigBNKV3FP8YXeGErtZCO
+	 y1EI3y5EasfcFQCtttU6lg3pw6vzRYUdNmqkkEULUmqrSi7HB1XOrJl3GEuWPVSTmP22W
+	 OZmDW0woQnDDxZM1ts6i/riU0XJ+h7Nldw6mp0yxYAZi8om95bF8ymEJhA3KAfVHryFt9
+	 dyc7pEWYiej+VZSxS0cBzpAO8nxGxHkGurCK47aW2OrzZyHNqRZ7J6+lcs/Xy45eP2mjj
+	 PLRXQe6xHF5FaRv+DBlZ4IatR+SZeyDirmPSBd4zV6O3jwKo7KqbIobFvSv5I0UsROw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC9551F0092B;
+	Tue,  1 Dec 2026 19:18:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796152737;
+	bh=wiQcH3eNoVaakl3S26slt27VMAjbERLEXD41tD8brrM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HmXVk9vwYoNfrmnb9VSB1SmMWrLPNAPx9vAazGyPc1EHvqGMxxgX7uYRj7PquPci/
+	 P5ln+V0EnDDl0rVhMy+di6d2GYYGyr9PEY7ITxn+rPWNyV2xG193Go9eN8M8XibPdU
+	 aUc1QnHezlLIek8cVT/jtOVszbheX4rADYWdZoMLcg9PKKTHhuZz3hE+8dJnLmACG2
+	 HJU6uLdzwl1PdJHz6iy781E6yK7y8Nddl29ZqF7cd4fw5fmQel6cUOawV2PANUbaZ1
+	 790dlftFdOwX9VC7sEEbiRo6On9/Vqkf7Kpbun358OUwCD8//fO6YZ5lbzrCODXcMm
+	 w28ftgALI3xOQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B59754EF3F;
+	Tue,  1 Dec 2026 19:18:51 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Subject: [PATCH 0/2] serial: owl, uartlite: undo clock setup on probe
+ failure
+Date: Tue, 01 Dec 2026 23:17:50 +0400
+Message-Id: <20261201-s2p-tty1-v1-0-731a5142143c@mbzuai.ac.ae>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_111849_034192_78DACAB1 
-X-CRM114-Status: GOOD (  14.37  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSwqAMAxF0a1IxhbagApuRRz4STUOammqKOLer
+ To8cN+7QCgwCdTZBYF2Fl5dgskzGObOTaR4TAbUWBrURgl6FeNpFBHqXltbFlUHKfeBLB/fVdP
+ +lq1faIjvHu77AdEPtRVsAAAA
+X-Change-ID: 20261201-s2p-tty1-ee20b0ff657a
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Amit Singh Tomar <amittomer25@gmail.com>, 
+ Peter Korsgaard <jacmet@sunsite.dk>, 
+ Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-actions@lists.infradead.org, 
+ kernel test robot <lkp@intel.com>, Dan Carpenter <error27@gmail.com>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152730; l=1090;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=DLxifTmAAGKi2fBcm7TXInnm6bU4yzThQR4SO4onmyk=;
+ b=e/9ICmByHHXXMsSF5APpMoyWlaUrpfwig65AxzzB+7svsEqyF4jGsmBJYsVoVum6Oh44uGSG/
+ B3Ag7GRKMVDBwI4FUXAiFbTp9FeAC6+OVNO3zenRdrQvx3jOdDjZ1Hr
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,72 +116,42 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Farhad Hussain <farhad.hussain@broadcom.com>
+Two serial drivers leave the port clock enabled when probe fails
+after enabling it. uartlite also leaves runtime PM enabled.
 
-add/sub with #TEXT_OFFSET requires TEXT_OFFSET to fit ARM's 8-bit
-rotated immediate encoding. Platforms that need to run the kernel
-from a start address above the default (e.g. to avoid colliding with
-a firmware-reserved low-memory region) can end up with a TEXT_OFFSET
-that no longer fits, breaking the build. Load it into a register with
-ldr =TEXT_OFFSET instead, which works unconditionally and has no
-effect on normal configurations where the immediate already fit.
+I found these with spec2patch. I model-checked the probe and remove
+paths of each driver with CBMC against formal specifications of the
+kernel APIs they call. The specifications are checked against the kernel
+source, and some of them are proved in Rocq against a transcription of
+the kernel code. I also checked lock usage separately. With the help of
+an AI coding assistant (Claude); I reviewed the analysis and the fix.
+Compile-tested only, not tested on hardware.
 
-Signed-off-by: Farhad Hussain <farhad.hussain@broadcom.com>
-[florian: commit message, forward porting]
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
- arch/arm/boot/compressed/head.S | 3 ++-
- arch/arm/kernel/head.S          | 6 ++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+Arina Kharlamova (2):
+      serial: owl: Disable the clock when uart_add_one_port() fails
+      serial: uartlite: Undo clock and runtime PM setup on probe failure
 
-diff --git a/arch/arm/boot/compressed/head.S b/arch/arm/boot/compressed/head.S
-index 9f406e9c0ea6..8b54af9b5140 100644
---- a/arch/arm/boot/compressed/head.S
-+++ b/arch/arm/boot/compressed/head.S
-@@ -309,7 +309,8 @@ not_angel:
- 1:
- #endif /* CONFIG_USE_OF */
- 		/* Determine final kernel image address. */
--		add	r4, r0, #TEXT_OFFSET
-+		ldr	r3, =TEXT_OFFSET
-+		add	r4, r0, r3
- #else
- 		ldr	r4, =zreladdr
- #endif
-diff --git a/arch/arm/kernel/head.S b/arch/arm/kernel/head.S
-index a22403a629ef..71c15c1f9b52 100644
---- a/arch/arm/kernel/head.S
-+++ b/arch/arm/kernel/head.S
-@@ -65,7 +65,8 @@ kernel_sec_end:
- 	.popsection
- 
- 	.macro	pgtbl, rd, phys
--	add	\rd, \phys, #TEXT_OFFSET
-+	ldr	r3, =TEXT_OFFSET
-+	add	\rd, \phys, r3
- 	sub	\rd, \rd, #PG_DIR_SIZE
- 	.endm
- 
-@@ -120,7 +121,8 @@ ENTRY(stext)
- 
- #ifndef CONFIG_XIP_KERNEL
- 	adr_l	r8, _text			@ __pa(_text)
--	sub	r8, r8, #TEXT_OFFSET		@ PHYS_OFFSET
-+	ldr	r3, =TEXT_OFFSET
-+	sub	r8, r8, r3			@ PHYS_OFFSET
- #else
- 	ldr	r8, =PLAT_PHYS_OFFSET		@ always constant in this case
- #endif
--- 
-2.34.1
+ drivers/tty/serial/owl-uart.c | 4 +++-
+ drivers/tty/serial/uartlite.c | 7 +++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-s2p-tty1-ee20b0ff657a
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
 
