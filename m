@@ -2,79 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B648606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:31:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A355606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:32:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xXhwZAwt;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=vqa8KEHu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0QjDKhuy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ysj25MAK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Qy+aeIUCI0vPhlJGUHV0Us4EgxL6CbURoIKOEbFdro0=; b=xXhwZAwtBL4Ahy2CE9XoAINfDk
-	BCc8DO+AOpj9TrHXkk3ocVYKtgzPA3c3nBj0MasIaR0q/sd9z9u19AcC2VdtPXZYVHsLalUsOUopz
-	siQYA1mMkSwxIB3PLpNhcg71AjeSKqv/4HzEOdbF8UjS7XFUbk2A+irqeR9kxaJHOWPTI+NCjY2hZ
-	prd0jGDQkaArrCJwDqQdBgewcNbqRpl2EFsAsxOOfavnF4n/st2iXu52IdYf3MEkezoaby/Q0Bsf3
-	NbOnXGqBDnbGklc494gq9naZwuGInrU8sEQ0OYYVQ3VYHY9AKReCOQocW2Gx0NFTRVF/u3xbPUrG2
-	/csJJmRQ==;
+	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=; b=0QjDKhuyI0BnS9dmnCM1lFYA2r
+	7gtvV2QWVIoj9abeCdWROdJJ2/3KLj6Nu8zOonRW04Ix0U+zjIF0Hidw/9Q+VcYMO6Wk4iqq//Hql
+	HOG7XZJpwdkeWdPxpjWtyMlo1dUlFbK24/XvqKm1NaUuZnWHnvsXFirlZ7fQq4lmoskHvfPGVtVid
+	5tP0ADJQQksMe7Uz/+9uifrrVN8A7GnkgB0cTHWLV++WzGAUFATGDO+aUTE91nK6r/iRkXJ/4j+qS
+	QH2k7sntOhCXokk0E6NlIt8lBrlrqKsfgMJKUMfHW1626T40Ho4w1JRtUDawTdTLo+iWXURmnwMpU
+	n473FiFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCiF-00000006BTg-3qJI;
-	Tue, 01 Dec 2026 01:31:19 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xYCji-00000006BkW-162r;
+	Tue, 01 Dec 2026 01:32:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYCi7-00000006BTF-1JzH;
-	Tue, 01 Dec 2026 01:31:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=Qy+aeIUCI0vPhlJGUHV0Us4EgxL6CbURoIKOEbFdro0=; b=vqa8KEHu1SInrrAFVHThLvhMAG
-	j5kRCLZdT4qEA/AAD8aFoGi+NEigZ0gUcNvUrj5fA9o+fm6IbmsMFA3Gqi2JSTs7Rq8UDs5D5VDIA
-	4P2hqiCpzGxLKhuOi42I5mImYWTjwQ1sYQChwMRDjxEaBEND2zTNnT8M7tt4yJ/BSd8k=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xYChp-002U2c-Rb; Tue, 01 Dec 2026 02:30:53 +0100
-Date: Tue, 1 Dec 2026 02:30:53 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Ryan Leung <untilscour@protonmail.com>,
-	Ricardo Pardini <ricardo@pardini.net>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 3/5] net: of_net: Derive MAC addresses from a unique
- device ID
-Message-ID: <0a48577d-32e1-4f59-8b3d-4274174bfaf1@lunn.ch>
-References: <20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net>
- <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
+	id 1xYCjf-00000006BjZ-0KnD
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 01:32:47 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8640361121;
+	Tue,  1 Dec 2026 01:32:46 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796088766;
+	b=LULPmq89uHEUilLOeXq8X6j3zTf/eyJg61qcoE4n6TS+lIjlspF/0ebIw9BzaE66H5UD
+	 AmJBu6+d6EporLzswwYZxAc18r7ob5J+aQut6X2jTCgp8ngYQfzgT4YEghoAa4ERzG4gw
+	 fnkV5UW1Ljoa93tQHOW9u/IWZsG1OhVvXnWbDhF+Dbc5G0JvuBrimgI3o/VCb3ZjB5k2H
+	 ILJ+Cs0ikxDtPYZYgpq6puLBkwRtk7pTRZyJfEa2rsW22liuDMFT+kd6vFnxdGELqwTyR
+	 a9rYi7VR4v3mL6QKitCRADNLJXjVRhDGBidKSBsAkwuC7NacZQAZ3AXVH18sFmA1NRA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796088766;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
+	b=Z3BRw43kLQoQI5zbmrQpPkgGy3ZJ/fm3YolFklcNuqHg3GdNRbHEr0lfs1ou7JPlmD/t
+	 p4l+9PUwG+KHJej90JkAjY5m9Xw8I6ulDmxcNerQcXnKh1+nXmUiySff13EiAEgaS7xGz
+	 nasVf8OaoBwTiG4kzNbgpoNk1dV05xkE2NuwrebXYG781olQ9afKdGnuXRFTZdKPT6B64
+	 F/rzKKSdD4BizwI1OaICAejbomsBndIYdJC0j1eS+jNdLOLfORtWhKiOBF6ZqSxVt7iqf
+	 6FtEF40yKHUNu90NYHICDb+295ZJuiXPBMIujRRWobOxkOpQbNAq1D7Sj2SE0SaBSBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A76E71F00897;
+	Tue,  1 Dec 2026 01:32:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796088766;
+	bh=Asz0Jgs/NNDa77BQtoRb4h3BkCxq/5XyblYbYwZePkg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ysj25MAKq8XA3OoFDlZyP63kevuNUU2ZpWVOUA/b3J41ku02OCuRkLSC3GDIszgSO
+	 hheXPjwpmdUSjqzo44kGPyCGnETUX1jHwLngc6bB1KKQ3sViv5I+cbs8lxJG/H2sGn
+	 SetfjnaROUgLS1RyOQcqpBEBt176kMAdDXqUSgnP7vJCa26hxxMWGmglOXSABkh0NF
+	 wSCfJXyFYkcOvRV/Ny0d/Hxpd71UpoGrEIF+hGbxVRsvmUhIcC2aaHaGCepIWtKt56
+	 ar3rGxO28EtDe5xdkiMkHpW22PSsp0kXsO5yAiPnnGfwC7adgRmQXsM+w2JCey+RCA
+	 7880Y2LDMWFxw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06E264EB3D;
+	Tue,  1 Dec 2026 01:32:45 +0000 (UTC)
+From: Shigeaki Asai via B4 Relay <devnull+y-asai.0816.docomonet.jp@kernel.org>
+Date: Tue, 01 Dec 2026 10:32:28 +0900
+Subject: [PATCH] ARM: dts: exynos: Increase minimal ACLK400_DISP1 frequency
+ on Odroid XU3/XU4
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-rk3576-otp-cpuid-mac-v5-3-b3125c9a5fc8@flipper.net>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_173111_353963_B83B33C5 
-X-CRM114-Status: UNSURE (   8.56  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-odroid-aclk400-disp1-v1-1-bb2e79570996@docomonet.jp>
+X-B4-Tracking: v=1; b=H4sIAKsjDmsC/yXMwQ6CMAyA4VchPdtkXYiAr2I8zLVo0TCyqiEhv
+ DsTjt/h/xcwySoGl2qBLD81TWMBnSqIzzA+BJWLwTt/Ju8IE+ekjCG+X7VzyGoTYd02Dbcd9SF
+ 6KOmUpdd5315vh+17HyR+/i9Y1w0leJh6eAAAAA==
+X-Change-ID: 20261201-odroid-aclk400-disp1-4877d891fac2
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Shigeaki Asai <y-asai.0816@docomonet.jp>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796088764; l=2677;
+ i=y-asai.0816@docomonet.jp; s=20261004; h=from:subject:message-id;
+ bh=ygWOzhM6DezHQArYbEN9wXaaC8geZZ2g0J3XCGzyhi0=;
+ b=9bnrB8C23OI8vl7XHX0xYXSDLACipxV8mLZiiF6K7WapU/hhZB1QtZN++D/4TbWc/bR4xSfGX
+ bfT0umjGrdYClQNQJif9Mu+3ljMecwEcv8ExrfeRL5Q6k89QhLbxUeY
+X-Developer-Key: i=y-asai.0816@docomonet.jp; a=ed25519;
+ pk=jkd95ViSn8i/X3oPMHYG1A8mae8IOwOKGE64kzLqC5c=
+X-Endpoint-Received: by B4 Relay for y-asai.0816@docomonet.jp/20261004 with
+ auth_id=1110
+X-Original-From: Shigeaki Asai <y-asai.0816@docomonet.jp>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,32 +114,82 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: y-asai.0816@docomonet.jp
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> @@ -142,7 +239,11 @@ int of_get_mac_address(struct device_node *np, u8 *addr)
->  	if (!ret)
->  		return 0;
->  
-> -	return of_get_mac_address_nvmem(np, addr);
-> +	ret = of_get_mac_address_nvmem(np, addr);
-> +	if (!ret || ret == -EPROBE_DEFER)
-> +		return ret;
+From: Shigeaki Asai <y-asai.0816@docomonet.jp>
 
-You need to be careful here. There might be devices which currently
-work because they return EPROBE_DEFER here and try again later.
+ACLK400_DISP1 feeds internal buses of the display subsystem, including
+the Mixer. When it is set to 120MHz, the Mixer cannot handle two XRGB
+planes at FullHD 60Hz: DMA underruns make it read past the configured
+buffer, which causes an IOMMU page fault and a kernel panic:
 
-Also, none of the other sources of the MAC address in this function
-special case it.
+  exynos-sysmmu 14650000.sysmmu: 14450000.mixer: [READ] PAGE FAULT occurred at 0x22fe9000
+  Kernel panic - not syncing: Unrecoverable System MMU Fault!
 
+devfreq lowers the bus to 120MHz because the Mixer traffic is not
+visible in the PPMU events.
 
-    Andrew
+The same change was proposed for exynos5420.dtsi in 2019, and Krzysztof
+agreed to this workaround if a TODO comment explains it, but it was not
+resent. The bus OPP tables are now in exynos5422-odroid-core.dtsi, so
+use 150MHz, derived from the 600MHz DPLL, as the lowest OPP of bus_disp1
+there and add the TODO comment. This affects all boards using that file
+(XU3, XU3 Lite, XU4 and HC1).
+
+Tested on an ODROID-XU4 (Exynos5422) with Kodi on a 7.3.4 kernel
+(LibreELEC), showing the GUI and a video as two FullHD XRGB planes.
+At 120MHz the page fault happened within a minute (within 10 seconds
+with bus_disp1 fixed to 120MHz). At 150MHz it did not happen in about
+10 minutes.
+
+The problem was investigated and this patch was prepared with the help
+of Claude (AI).
+
+Link: https://lore.kernel.org/all/20190319132601.3589-1-m.szyprowski@samsung.com/
+Suggested-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+---
+ arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi b/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
+index 2f5b8602e020..a74d07ac264c 100644
+--- a/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos5422-odroid-core.dtsi
+@@ -248,9 +248,15 @@ opp01 {
+ 	bus_disp1_opp_table: opp-table-14 {
+ 		compatible = "operating-points-v2";
+ 
+-		/* derived from 600MHz DPLL */
++		/*
++		 * derived from 600MHz DPLL
++		 * TODO: below 150MHz the Mixer cannot handle two XRGB FullHD
++		 * planes at 60Hz, because devfreq does not see the Mixer
++		 * traffic. Remove this once the Mixer requests its bandwidth
++		 * via the interconnect framework.
++		 */
+ 		opp00 {
+-			opp-hz = /bits/ 64 <120000000>;
++			opp-hz = /bits/ 64 <150000000>;
+ 		};
+ 		opp01 {
+ 			opp-hz = /bits/ 64 <200000000>;
 
 ---
-pw-bot: cr
+base-commit: e8ea0df3106d95bc48a14a275e49946510351cba
+change-id: 20261201-odroid-aclk400-disp1-4877d891fac2
+
+Best regards,
+--  
+Shigeaki Asai <y-asai.0816@docomonet.jp>
+
+
 
