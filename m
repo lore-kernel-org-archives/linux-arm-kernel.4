@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B509606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF092606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k7kn6uK7;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ondMKyWn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eelGYQOh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IViqPG6d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SCyKBM+7D2rzBBzQvMa8M/UcIAEQ/MoqJAGSBE3V8lg=; b=k7kn6uK7UfySlLGYsCbLhw7LqS
-	LeGaisEK21lyTT9JqAqDIFTSpN9YViimMOz4cc8Q+T6ba0Hyr3jR5dFhHgjUq1CdHkJK4OggA2VGz
-	QLLuEY6aSDgMXZMe5zd9YHzySKnYKL+76jX+BB6vwKVxXKMxhDMrRmxBoI0F+fcUFxEN4fJGTSmGC
-	yhLIHUVM4i5p+EVEVq9K3rVKlS1ebQNjolxlGWA+438MO+uIQOtwwEBD4C9lGaQCQOJR5L3nsG3H3
-	WtXxIT7nPqs9Mt/ffygNPuVZqYp4osdK+4E9WCXv6oxckiOTh+x6GYyBApItBeWVdCwGOak1WeQ1j
-	AVYIdd+Q==;
+	bh=39FX7h65ZT4Ae0XUZrTm9+VRnGEYFqssx6HRruaaf40=; b=eelGYQOhqxWBwfEwKaI44z8S/D
+	L8DdEBMusGb1L0dt+bTuXyvk5kYFsd993H/h04BZWwO9EXcx0qMLdDOLLPdFc1LsYllh/GTm9cfKA
+	1/2KTIh7OvUn9zlVFQcCE0bPHM897A4n6ZcCyi8ie63B+SPCpDayaju9r2zf3Tyr5h1E0Z+NUN2zz
+	Pdw+X0iPFTiDbH7qUGM/Rvs0394yW4iJuh1oHxls+IIFtcGFMz9mSkZZBjDT5W5hX4T0aZEuJ7G9x
+	S562uDK5ONPD6ccTUnI6UDUeQcVbHzWwX+IlgqlkzRxIz/rJGcNPEv2L/Sk9t6pf54m2mpUqhWhUp
+	UwBhPgdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSD-00000009Cjq-3PcW;
+	id 1xYTSD-00000009CiZ-1Fyc;
 	Tue, 01 Dec 2026 19:23:53 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTSB-00000009Cge-3NWg;
-	Tue, 01 Dec 2026 19:23:51 +0000
+	id 1xYTSA-00000009Cf8-1wtw;
+	Tue, 01 Dec 2026 19:23:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3CF27615A3;
-	Tue,  1 Dec 2026 19:23:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E20BF61B78;
+	Tue,  1 Dec 2026 19:23:49 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153030;
-	b=kWsGKpORc4LJoDdio35F00IXeBL5NK4v+xgVwA/ivO8uf8zQO/4AvkUGG01l1TudKv1X
-	 MWhMyHCvnUD4VgmRIINKGq5z8/I8ItJorTuskSbKJFwP17Ad4l9Xz0fPSyWiW0nBrh/hE
-	 HQiAarxVwt1VDqlyXxzv5tIP9c/ebL4oFRkiUMVeeNmy01+EtIX1MVCtao39SgZc3dCTo
-	 5lGodFTUuMcsAlmuFogm4BTXECWdV6SUliHf1p/+Zvws4qGSqrh9Zz48DwUUo+pdYf2ws
-	 4ZVtsKfjMHmXEeRCzzCfd7wb/w5Fd/g/XsBzh4naUa3REURpMjseg+sQlJt7BjpxP2w==
+	t=1796153029;
+	b=0qBgujk3AGTapz1YXB550YwZjUT7i0KzhYc8KYLt4rGo928yweMwamTF9uopW2CvtvIw
+	 +vz4nhXqCoq7Xrm2il5PXdIyJwt2U/maDJTcxMOt8mGseuY3Lnvuc4eozXMhu3YKW2vus
+	 +5dapIkSlCoLblMy2OCgucrwdcdanxzZu/wEhC7LTc5Lj6MNzGY1cvKr/t+tlUQyPWy0h
+	 ytO+5vIWxOhW78/9YTrtmW9hPG4Amjrg4GAFLmoFSLc7N30AyKHsROFKCxsrqDvgkoatp
+	 eyOoaT9xmtlkJDWHG+CGZ6drJZLLCvrE1Rck1S/4cUOvLk+W6rJCO4UnXGEtIFQcSlQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153030;
+	c=relaxed/relaxed; t=1796153029;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SCyKBM+7D2rzBBzQvMa8M/UcIAEQ/MoqJAGSBE3V8lg=;
-	b=KRLnqwDP5+hp8AMxBbnMQdAG76WyDBM7m63VQT09IK1o8qt+WNE126LkLeV8TizJ0q3A
-	 bGKJ6wIp+q7w4giyUjUYgFHAfNr8um+kuAKRs/mHJoMwRZhnhqkBHMB/KURl5vBJPGCb8
-	 KnXYq9gaIn7EqOZZf9+P6ZBDrWfFizCK1USzjrgfgxvQV0UUel2cVOPYURRuq4PlMFYi7
-	 fIvg4j/y4bpXeUggO8aTTieX9NIJpYuZO+EzVtJq+MYFu6YuB9kEBPZ09L+G/2brzbSEz
-	 mcyk3eYINKfOgNzlx9XjZGRjTG03ZVYXPYchGTqIgpeDKimPAYNEDRvAdM0NhXNRkqQ==
+	bh=39FX7h65ZT4Ae0XUZrTm9+VRnGEYFqssx6HRruaaf40=;
+	b=00E4hmve5Mm10fOVphFDUNaoZ9lMLqqKiEg9TvL09RdNOtA2btxrXnxG4y6J8iV7EqmI
+	 GaYrfufyRgwGtiihpXlbRzQ5bTlYddna+ZpuVfs/FmL+deXFDpfMrl23uyNHMHhLibLP8
+	 YVOnuLnK1LLkEehs0+MOc8lypU1ntT6bSYsrmW07ydzM488PrQeAUEv2THQ7CWQ6XeTN7
+	 8YpoXcLbQW/PCu16EZ5U2YkDVSkDsYer+ws+Ens4oI5V2/l3DOMV5nsu1WLi9/tTwDAD6
+	 Am+OPlQVxSp515QAXj2MGrckjsZt5Bj41Wt8/VqpsHlbs4CuqTMN8UaDO1rkYShLCfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 19C211F008A0;
+	by smtp.kernel.org (Postfix) with ESMTPS id 45DED1F00929;
 	Tue,  1 Dec 2026 19:23:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153030;
-	bh=SCyKBM+7D2rzBBzQvMa8M/UcIAEQ/MoqJAGSBE3V8lg=;
+	s=k20260515; t=1796153029;
+	bh=39FX7h65ZT4Ae0XUZrTm9+VRnGEYFqssx6HRruaaf40=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ondMKyWnQgSDUrkQbi998yAhH9b2/4Zm2+r7r+r5R078eflkHxQWzLvQJg9GrN8um
-	 APINuqFA/Hj6LYXBa4dFWEsTTK0ITI1ts81lFG2r5HIg3CxYMmqR+7AlqLFnG7c7sj
-	 9310pzgpZklAGAF3MmX73eJCUZ9ThAMbC55LwNbwnM+A93LuQDlZmhmenC0kUgFw9Z
-	 yV0Qi/ggo+8VYhnLAfeCMbswDrAEJBbkJCfa0rJJDqTlRtpqzeU4kN0jIEvIp1RPtH
-	 NHoB1DFzwi05jaioVHQP7Z4vWf13pxE5TdSW98AwAy1Cifa8OpwlNagllkej6ai7rC
-	 pDFb3M7r3Nbwg==
+	b=IViqPG6dvzpJRGYdh3z+dF7R5trYKWOwCQ2xkPXNg2PVaXHiizUZJucpgdhKqPH5c
+	 14lebrhDINNx4edx5Ik6lacdGzSYBINk1bwMsaex6TwcuVjKtQyMpduNxKCds6zcuk
+	 Jw1EgCn198OAfIJJghqCPNEXQdNGyfjHm3ReNzHCnV8mL+rrn5VocJgs7gEJOUZp/Q
+	 T0o/zHpgjtxcOvI0fDVcykLLkpqKcOM2b3NIiwuPJ/kuoBH4Q4vA/6HEcGE0hKGd/f
+	 IhiSLTnyJzjhJDAY8RfxecOGfCyk3nbtWGxak95Fi92mO38iWszqI/xvz2i1Oteb4D
+	 R1ZtTNZD1YOXQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FC774EFE2;
+	by lkml.kernel.org (Postfix) with ESMTP id C5A224EFE6;
 	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:23:34 +0400
-Subject: [PATCH 3/6] ASoC: wm8903: Free the IRQ when component registration
- fails
+Date: Tue, 01 Dec 2026 23:23:35 +0400
+Subject: [PATCH 4/6] ASoC: mxs-saif: Use devm helpers to register mclk
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-misc-v1-3-eda774714731@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-misc-v1-4-eda774714731@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
@@ -97,11 +96,11 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  Wentao Liang <vulab@iscas.ac.cn>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1137;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=2522;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=Y8fH/0RzDjcl08iiXX+DpX2qLYdz0FeuDl9HxlDk3Cg=;
- b=4gJz9KD6DFufvVz5KLsO/Pw+8J3efd3W9+EVhMGoHLG0NUobOKUevGUtEDOXrSe4hloAVwvYR
- yd0yGb/B1k4B+KkAd4+8h02Q5tQjPgQQVJobKBzZA2ejACYfvfdK3VJ
+ bh=cs4qeJ3fLUjPfEm1VNMrbw1MOMyT0L+RFPyDXv2u2GM=;
+ b=b78eXggQ/E483ebF+SHfjRZE/lVW7S2av/4S/H1dhbhk/5m7R3lLVoXogueoApLAk9olMg5Ow
+ yolIO6zwzU2AoaqBP+sBKGl6xBpumqvsC++bHW/Bm3onVpGYhkD8GUB
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -129,37 +128,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-wm8903_i2c_probe() requests the interrupt with wm8903 as dev_id before
-it registers the component. If devm_snd_soc_register_component()
-fails, the error path only disables the regulators. The interrupt
-stays requested while wm8903, which is devm allocated, is freed.
+mxs_saif_mclk_init() registers the "mxs_saif_mclk" divider and an OF
+clock provider for it, and nothing unregisters them. The divider uses
+saif->base + SAIF_CTRL as its register and saif->base is mapped with
+devm_platform_ioremap_resource(). When probe fails later, for example
+with -EPROBE_DEFER from the DMA PCM registration, or the driver is
+unbound, the clock stays registered and points into a mapping that is
+gone.
 
-Free the interrupt on that error path.
+On the next probe clk_register_divider() returns -EEXIST, which
+mxs_saif_mclk_init() treats as success, so the clock keeps the old
+register address.
 
-Fixes: b7c95d9146c8 ("ASoC: wm8903: Move interrupt request to I2C probe")
+Register the divider with devm_clk_hw_register_divider() and the
+provider with devm_of_clk_add_hw_provider(). Both are then removed
+before the register mapping when the driver is unbound or probe fails.
+
+Fixes: 7c9e6150f2e7 ("ASoC: mxs: register saif mclk to clock framework")
+---
+This also covers the error path fixed by Wentao Liang's patch; only one
+of the two is needed:
+https://lore.kernel.org/all/20261104024048.1508618-1-vulab@iscas.ac.cn/
+
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/codecs/wm8903.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ sound/soc/mxs/mxs-saif.c | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/sound/soc/codecs/wm8903.c b/sound/soc/codecs/wm8903.c
-index d47799209727..9f988e217bbf 100644
---- a/sound/soc/codecs/wm8903.c
-+++ b/sound/soc/codecs/wm8903.c
-@@ -2195,9 +2195,12 @@ static int wm8903_i2c_probe(struct i2c_client *i2c)
- 	ret = devm_snd_soc_register_component(&i2c->dev,
- 			&soc_component_dev_wm8903, &wm8903_dai, 1);
- 	if (ret != 0)
--		goto err;
-+		goto err_irq;
+diff --git a/sound/soc/mxs/mxs-saif.c b/sound/soc/mxs/mxs-saif.c
+index abdead349a4d..d6aaf200c9aa 100644
+--- a/sound/soc/mxs/mxs-saif.c
++++ b/sound/soc/mxs/mxs-saif.c
+@@ -765,24 +765,23 @@ static irqreturn_t mxs_saif_irq(int irq, void *dev_id)
+ static int mxs_saif_mclk_init(struct platform_device *pdev)
+ {
+ 	struct mxs_saif *saif = platform_get_drvdata(pdev);
+-	struct device_node *np = pdev->dev.of_node;
+-	struct clk *clk;
++	struct clk_hw *hw;
+ 	int ret;
  
- 	return 0;
-+err_irq:
-+	if (i2c->irq)
-+		free_irq(i2c->irq, wm8903);
- err:
- 	regulator_bulk_disable(ARRAY_SIZE(wm8903->supplies),
- 			       wm8903->supplies);
+-	clk = clk_register_divider(&pdev->dev, "mxs_saif_mclk",
+-				   __clk_get_name(saif->clk), 0,
+-				   saif->base + SAIF_CTRL,
+-				   BP_SAIF_CTRL_BITCLK_MULT_RATE, 3,
+-				   0, NULL);
+-	if (IS_ERR(clk)) {
+-		ret = PTR_ERR(clk);
++	hw = devm_clk_hw_register_divider(&pdev->dev, "mxs_saif_mclk",
++					  __clk_get_name(saif->clk), 0,
++					  saif->base + SAIF_CTRL,
++					  BP_SAIF_CTRL_BITCLK_MULT_RATE, 3,
++					  0, NULL);
++	if (IS_ERR(hw)) {
++		ret = PTR_ERR(hw);
+ 		if (ret == -EEXIST)
+ 			return 0;
+ 		dev_err(&pdev->dev, "failed to register mclk: %d\n", ret);
+-		return PTR_ERR(clk);
++		return PTR_ERR(hw);
+ 	}
+ 
+-	ret = of_clk_add_provider(np, of_clk_src_simple_get, clk);
++	ret = devm_of_clk_add_hw_provider(&pdev->dev, of_clk_hw_simple_get, hw);
+ 	if (ret)
+ 		return ret;
+ 
 
 -- 
 Git-157)
