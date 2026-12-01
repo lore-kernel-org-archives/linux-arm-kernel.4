@@ -2,90 +2,184 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337D9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:29:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCB8606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Aa9H6e+o;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iW3RCXw0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RT3jjphW;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kQmP7ekX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TWbCt1GyS7jbV/+pSSnQQUw2fn6Oz2WuyN9/1nEuFjk=; b=Aa9H6e+oqzr2s9
-	CoAy9JYMLHnPRc+hise/D/KkjwNWsy6XrpmtxOPD9BpBOaLowmdN8FN0ePjeLCLxSBUhbcAv04Fe3
-	ZIGNvdj+97strZljTD/bbfRIWa8Fnezoiauc9a14c1AW2De3Ym6XoJN3A8iUVOfWQRPW71GTm5oQX
-	f2otuK7KLaXWlRa6l7lxI6JHQSkadfTx6VpAYjHQBeEPLrMGaJFYL5VOb0SWdpBLSlUxIajNReg9b
-	30oyTDlUr7ClBXyoFAHlNCrHXVjfGiddfBTF67QvTWXuMDWOiBd/hZi+wvyLkeWYLXnS1IpmhMf8j
-	b/PdwBNe5cJryLCxkBLw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QO4lybTkq/9BXUfkEhAqX6WX39Qx/MbTTKFYpbcelPI=; b=RT3jjphWJqCdAvotUS5nPhqqop
+	xPtuOoMxbhrMf81d/6aOj553nLrF3y1c/FDAqVEIqgdW6GYiMeTY6SgTikKovG6+u5ALTJbTEai19
+	xOPLKXG9ykmY9NucsV7XaGgmFi3qRUoJttpc4g/5ddKBJi05A+WRpS+EfMJqtqAt5kHSyAWqPAZ3X
+	lP5k/ytb2+WmAdkG0H2o/OZCnUyzZwYjJ8/YN8aKBNR/yK9NBXdQei6kaSaDVmfWyx/dzEd6cEw2v
+	5hZBTSoliP5NNLEDBnqIkFaKJVT7iZTo3pbQnyDLG1w+Rp+VKk56AME6mKKklr90GBPwf838+fX/B
+	flvYVJmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNvE-00000008FzB-1TKZ;
-	Tue, 01 Dec 2026 13:29:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYNvV-00000008G8y-45cc;
+	Tue, 01 Dec 2026 13:29:46 +0000
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNvC-00000008Fz1-3pZ3
+	id 1xYNvT-00000008G4z-0MB1
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 13:29:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F13F3601F1;
-	Tue,  1 Dec 2026 13:29:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C62DB1F00898;
-	Tue,  1 Dec 2026 13:29:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131765;
-	bh=TWbCt1GyS7jbV/+pSSnQQUw2fn6Oz2WuyN9/1nEuFjk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=iW3RCXw0dB0f/Eiu2OKIX2vZ4AWPDYX0dEGqPhmiqyfUMWbgOytA90tEiut/WYg79
-	 m4rBOgmWaiQKhGIHBD67CaMFGr4D7zgRE3ZB70rUkLR0uXMtp9r81c4iBSCyPPuFrl
-	 IDSWXXKQJMz9dMdI5uJ3my7WLLElUBuMNThAMIyQ+Xu1W4ia88c6VLXrQ3IKSjX10h
-	 p/31Gta2UXQE374inTgBgz1BdpmLwoG2S3pd+IwQxXLWC0wHVx/EB+kHaLlXbAAIV7
-	 BhIwZGu3ygB2jyODs9fqrFzZkI7MB9eSOox05K0TvrzI8YK4eUI35Ie3NsY2HGHFY9
-	 tii7xpUrC4drg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id E637B198003A;
-	Tue,  1 Dec 2026 08:29:22 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Tue, 01 Dec 2026 08:29:22 -0500
-X-ME-Sender: <xms:scsOa7n6J_-NRlbtAfndmX6TwrmN07Gjez93DMn4l4vhPWk6yfVV0A>
-    <xme:scsOa5rKYvtLmkP7_cprK5MilLYUcMxo0xU45zkuk1lFcdyWjG5t99IW1ytBaJ-TU
-    dmpWCk4T37TVgmYTAb_GKSlJ74XDZMn6G45HYKNCVasD3YH4c7Ze89F>
-X-ME-Proxy-Cause: dmFkZTE+KJnhYrUZWMa6wu0my1ZZVj2EnHnP8ziaHMfHtZsk9Y3cc4+nweV7zC78uIMCCg
-    MB5uvzqylT7VqEfmD01hR+7rMQm3Gtdtqfgv58AMDgO1Jtf6XeySizuFY17BqDaJCgSltK
-    1dJatL4ss9aZWKCiFVrvyiSg/hAMnyxT6pRRTMBkXML5rAHWDGfSwmmxXSdiblMbdfgTuB
-    yXysg5Q7z8FHuXmJsVKlTTrZ62Dn20pyaYOUUdAv0CMLV2dSSZTiVRt5OydkIlXUtJk+Vv
-    GLgyXr9efYf23zQBegRhHnflZOJR7q7hI6aN7BNnEWVasMEgFbbA9+I+LxHvFc3msCMGZJ
-    T0nnt5OmO/qh1JFBupCzyb+49zddLh8uYNLzAJRLA8eLClRVGwUM9cyilnJPOKn5u0J0s8
-    mOB/ecnKwtWc0O2zCHHop7F3vJc5CibrN8Y4JDu3qCL0dJSNdkIBl69oRrRD1UOm/Bk+gi
-    53jgU8Rw+nkRczpP0OM5sY4GSogQysI0FrtLnn1yoR0OwFdy3yoTfnDkLnfi9Qvu3cde8W
-    Z+NG76oqYWxSfj+4fnx6pdCcHtV0Jd6Z9mAC62Tak0Kv0Cay5DscIXDKWG5ApSBC5Kj6cp
-    Ml1TVjvKPZ35Glznv5tJiQ5g/7a7GxFShq7QSsGH4QnIWbg03ANi2PQJIo6A
-X-ME-Proxy: <xmx:sssOa9PNIW86tfdZXd021ydAwHtRnnLmMJogJyVc8hHX16RiCmL3DA>
-    <xmx:sssOa6CUIbs8wmknNNoAkzWJ3RlxE2etJtPpPZDe6zx7R9ZavJm60w>
-    <xmx:sssOa8JjLhBRh5OwPaLU3F4e4IdeGsllt1eOGnN-x7ehqgLyHPeCbg>
-    <xmx:sssOa7PAoVKEGFFJor9hhLV3_EU8ICrW-F2yrJYrvOnjDPWpp0KGaA>
-    <xmx:sssOay6ckPS2r98Tf7hNl-J8F-wJ4PubsDmKX64uQtBlpVY38yooM6lD>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 181A4F80093; Tue,  1 Dec 2026 08:29:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Tue, 01 Dec 2026 13:29:44 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=m8/zileeVDKLi5g2jvRkbYTDYQldHU4gdGYBS78rlrxV/gJjDqxdYw1LrkzuLoSKOYOx4wdB4qkW3NMTmlAxeXAa895LOeRuTVocGc73QvxBFJLs1xH5Vp3aHSThKJPNO6cPAef8OdCrV51GIWRtyTRXwlbNFqQe0CFBA2B8Fk/QjWtxIgwou7MWJ7sUFNJnu4Z1qDc0jc607Sr6DAtFJGeulKBmioJ9H370QTgMV3o844uegLqZfRjMyEdZ6W64+bnmDx4nvCzBMsbQnFXow8FHmqRu4+OhhEW7+1mLpFqCBmpzLIkQf0ULvTqYRUYafPxN9g1aXOHgDUcpFtBRkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QO4lybTkq/9BXUfkEhAqX6WX39Qx/MbTTKFYpbcelPI=;
+ b=jIN0PEzwH5h6nNLszIa5Ei2WNzU4X1WL8XVagFmEpLDhvH/5Tg+FU0onxlMN7qmq/edrGzleaX9d7m1yITevEtRAK0NgCxwnj+ga8Vis4QJQFbfWqgz2MnCKvFcWea0lUh+GKD9s89VWTpB5wrWRXkTK6/nNkq/cw+4qRLv0LYYXdkw7AqDRFYY3bGygwMp3bOps+geX7dDw7Ukm6bwZO9+bqMlJcbyECk6Y7k83JpKuU+FlwbbK/C51xufc9Gc8bKCPxWVyO/TaEEleG+M//KzoQu2sPOrEJdnN8CusB/BoiZXZbfNupZjxpA4arucMmXX1y8Ct8ZWOfa9Kvr8vrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QO4lybTkq/9BXUfkEhAqX6WX39Qx/MbTTKFYpbcelPI=;
+ b=kQmP7ekXV8XyzkIQhfqLLB9tl0FoOLJN5Af6i/Wi7GiOEuSF6labiP6q3mOKNBjrCsXm7VhaoJxpCH5IMWibzfj8Nu43KUAX/ljMvL9y8oENOsZU1h+bhOSP7QtrFMKdJVAUGOuHJ2teig74SFOxGwqEgxV9t4R4rUxlQ1XX8LM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from IA4PR12MB996427.namprd12.prod.outlook.com
+ (2603:10b6:207:12a::5) by CH2PR12MB4327.namprd12.prod.outlook.com
+ (2603:10b6:610:7d::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 13:29:36 +0000
+Received: from IA4PR12MB996427.namprd12.prod.outlook.com
+ ([fe80::9da7:3603:64b:337f]) by IA4PR12MB996427.namprd12.prod.outlook.com
+ ([fe80::9da7:3603:64b:337f%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 13:29:36 +0000
+Message-ID: <dd84e55c-72ae-4d52-b12f-8e6843898a80@amd.com>
+Date: Tue, 1 Dec 2026 14:29:26 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] irqchip/xilinx: Fix potential stale domain on
+ initialization failure
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org
+Cc: radu@rendec.net, maz@kernel.org, Zubair.Kakakhel@imgtec.com,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261201-52610d65e6-irqchip-xilinx@mail.sdu.edu.cn>
+Content-Language: en-US
+From: Michal Simek <michal.simek@amd.com>
+Autocrypt: addr=michal.simek@amd.com; keydata=
+ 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
+ mpwx1d8=
+In-Reply-To: <20261201-52610d65e6-irqchip-xilinx@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: VI4PEPF00000161.AUTP296.PROD.OUTLOOK.COM
+ (2603:10a6:808:1::86e) To DS5PR12MB052986.namprd12.prod.outlook.com
+ (2603:10b6:8:47e::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 01 Dec 2026 14:29:00 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Ard Biesheuvel" <ardb+git@google.com>
-Cc: linux-arm-kernel@lists.infradead.org, "Will Deacon" <will@kernel.org>,
- llvm@lists.linux.dev, "Arnd Bergmann" <arnd@arndb.de>,
- "kernel test robot" <lkp@intel.com>
-Message-Id: <7ef4ec68-6fee-477c-a270-a3a0eae7bf50@app.fastmail.com>
-In-Reply-To: <aw7IrcvlNbqt9Lem@arm.com>
-References: <20261130175121.1358891-2-ardb+git@google.com>
- <aw7IrcvlNbqt9Lem@arm.com>
-Subject: Re: [PATCH] arm64: Fix transient negative image size observed by the linker
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA4PR12MB996427:EE_|CH2PR12MB4327:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4b9ede22-59ba-4d31-0286-08df4faf244b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|6133799003|22082099003|18002099003|56012099006|11063799006|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: b2xnqqu5HtyBgpdCcdHVfzu/Mk5S+/ceu2Nizt0I68JuLDvY/gUhuACm+CKnamPrzRNQenN6klZnSM2rW6U1HY32VYL/O4mQHDO61PaMeVIzFaMVb9TRzt/bZOK8k+/R5LVeF6MYqYjG17RrL/txrVzZX5IRglPt4rNr9gHRc2vbTDisbbUogXPe6GMXMRKxXnTxn5elMObhtSedyQChl4l+SmtBTqqGiVZN70GIKUgpoM8sJhsCNOzvZAGiOPiJjh5EMFFKY68VyiWjgihxbk1+QymeUbOJnAGvIQKfqKJKPABryd2cA8aBMtXryvBcGQXp1cH/DGxNBIHDHQ8A1VXPYLHdfDdmrpNA8OaHMIfzgSf6xtUTMw6I99c6gZ/5jofpKNFxmMg90Et04a8etSuuGSivLRv4gbJqVClvEM4j/Ke2h5GyZyfFQDO16Q6djKHmcms9776UcHP4d9KB/pjPk/9L1r/hYV3DyN612qm5Y5pXFkvI4kDN7/7y9+XeuhfMfIN1HY51H6ompyP70HhIWjithv3j5SXTTyGYq0iZPtpLoROa+MtjCCV8Lwp+Qn2AGjFCX2KV4SeHl9jn9OTyLmrddmOQ0b9noG8dv2FtZusXyEo7oLL+Cos50v/o+dwmkG9r3kb4wYwyIRKY1eCkTlHMsvpqu5IFm0Tbvl0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB996427.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(6133799003)(22082099003)(18002099003)(56012099006)(11063799006)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?end2V0lRK25jS0J0M1kxUW9VdEN2cG1JNzI1cDNleHRsOWo1TWtTRXUxd2JE?=
+ =?utf-8?B?MDVpbWhFSTJ6ZmxxUjF6TDhTNklZZEpTcnd2Q3hJdnVwSTQyTGtreFhVRWJa?=
+ =?utf-8?B?cCt6dWhYMHJUemY0MkFoSzRLRm9DRUtlTlIyMzgwQm9sbEZqRE9maE9wVSsw?=
+ =?utf-8?B?ay9VL1pvUFlPa1pVWEQxeE9YdXo0UlVaWHBlK0phU1c1ZnN6OS9kOU9rVGVM?=
+ =?utf-8?B?VUNUaFRtQTdkUy9MelNIN2IzaVN4UlBXUnJWMmJjRHptVWlKancwbkpDOVVK?=
+ =?utf-8?B?d1hKR0xVVzRSSnZCSStsd2hPckhhSGVlSmh6VFl0U0dWYlN4SW56YVg2Zlg3?=
+ =?utf-8?B?QkUyaUdwdWUwS2VOQzZ6YWxPd3d5MDY3R3R0dXlhRUZNZEJlZGg0QytzRlo5?=
+ =?utf-8?B?K01yekZ3RG5Vakl3d0JhdXdMdVlMbUJrWUFXMW1UaHNEQXVWbGpqZ1Q4UWNZ?=
+ =?utf-8?B?dURtVTlOMEFDa2tsQ0lHUHNJejFlbjl5dEZIQkxCaTI1V1doTjgzZDhzNGVw?=
+ =?utf-8?B?Zmt0djhyMGZzcHNnUVpNVmV2SFpjcGR1MVVKTGJJZlFYT3Yxc0E1RlJERUJw?=
+ =?utf-8?B?WlZ0ZGZQZ0s0U0xsSTlMNlZUSEZZemxTUFhHbVZZWFA5RTltck1wdVN5ZGpC?=
+ =?utf-8?B?alorN0oxc0tVRENmeXJrTHVPTXpueExkZEwxNEh1aWN2aTFSNmp4b3A2cFhw?=
+ =?utf-8?B?YjV0SEYrdEYyQjNZUmY2QzhDeVFMTmFXRFZabkdJTWxZU2YwYjVaMzFzVmIy?=
+ =?utf-8?B?cFhTVE1oT0o1Qm9uRXhsQWUycG9xcDdPZ0ZieXRocHZoOGhqYmtFYlArdnJN?=
+ =?utf-8?B?L3FLb0NoMU5ubmFCcE9vaCt5WkdaTDZTNkUyRGhQekF3aW5Lcy9wTTRPcFpt?=
+ =?utf-8?B?OXc4TkJwSEQ2Tzg3THZpb0dSTDE2STJ1aFIyZk50dEFCNVJDOFB5WlRTejR4?=
+ =?utf-8?B?eFhmd3RvSWdCOExJT1g1UUxER3ZBM2tLMHdXUStyN2JWYjIxbVh6dFBkUjIy?=
+ =?utf-8?B?Z3ljVkNnaW9vdzNKSzRSclVRQUd6WVgzVVR1L1YySldUaFE4Y0lBcEVxNWMv?=
+ =?utf-8?B?NVQ2T2JzNFkrWFl1c0JzOWkwTFZ1Q3RLcTE4eC9WU0FTNEcxRkNxaHp5SmdL?=
+ =?utf-8?B?SHYzangvUlBMbk00czZ5ZVN2S1dqeGZSamlDanUvYlJMQ0JNMHFwQlh6ZGdp?=
+ =?utf-8?B?YzBFZ3ltRUtSSjJsYVk3SS9MQmthL2IyTkErSlZtRnpSRDJnbWowOUI3K0Mx?=
+ =?utf-8?B?ZzN2WkRBaXFDbm4zZVA2ekZrWExlOWxHMVFIamN0Nm55WXVyZGt0ZEFGVmlF?=
+ =?utf-8?B?a3RDd2JaZnN4alptQjJDTXBpWnlOOUcyRUtVWXlLUEZyeXlPOUU0SVJwYmJ1?=
+ =?utf-8?B?TFdTNXk1Q3dkZ0JzSkVSOXZTZ1VueGlvK1RzWVlZSkJxejdMQVZydU5PaEcz?=
+ =?utf-8?B?c2U5aDV2b0tCU3dMNHVhM1U1UFdEc05pcWJwdXZSZlA4U1N2ZDE2dXBJTzlC?=
+ =?utf-8?B?OGlrYTVUaEhnby9zQnFPWGVUNEVLcTcweVF0Z3dJY3NNdE1wWndhWlFUUDRp?=
+ =?utf-8?B?YWd3bUduZ3ZqOVZ2bnFUZDd5MTNWVjYyVVhBU1dRbnRKc2xqbXUxWVRLZTB4?=
+ =?utf-8?B?RnJEQ0owaVgwdWp1ZlZRRGFORnBQMlp5MXdwamhMajIrdXdyVE9haUVDbmJH?=
+ =?utf-8?B?RElmZUhHcHd3ZWlzK0xlTURpSzRnSlNBS3VsaEF1dHBQdmNzVXB4OU1PWFRI?=
+ =?utf-8?B?cnNVcmIyY1hYcnlJMzREUE5DcC84YjZmU05GRlpRaUZBN3lOUjQyMmFXRjU3?=
+ =?utf-8?B?a0l2VnhNQVVhU2djSlg5T2pkK0YwTWhvVWlndXh3VHRSb1M3UXQvQkM3bm5Q?=
+ =?utf-8?B?bWV0NjVKZ2lERm1qZFlyUFRtTXFhNnZJV3JYOWtLRldtclpaUjVQeUZTUHFH?=
+ =?utf-8?B?U0lvUkdkN3ZXNUdJOWFzSk04T2huOHEwSW1jYllRRW1DbzhwVyszOVU1clEy?=
+ =?utf-8?B?RmRpQjlXM29IWVVBa1NYY1Fxb05KZ2gzTks4TWh2MGYzYUhCazA4SFFMTWhx?=
+ =?utf-8?B?bkZOTVlrZzNwb3FhQUEveVpzdzhhMm5oT2VNb3RtbFZ2eVM4VWxibEtqQjNs?=
+ =?utf-8?B?Y3VUMmpOSnd3NDhxZmZISFd2ZHN2cmgraU5Ic1IzbnJJZzZJK3E1SS9jYzBm?=
+ =?utf-8?B?dlBnbGwzY1htTXgyVWFMVlhXNG9zOWFBUVFNMlhOT254UnpDYkhwQTlGZFc2?=
+ =?utf-8?B?RkhwNGdyd2s4TnlMWUorNFZ0N1liR3hMZU95SXVvRG1rWGo1emI3eGNGTHpq?=
+ =?utf-8?Q?wmrifONePaHwqgkydP?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4b9ede22-59ba-4d31-0286-08df4faf244b
+X-MS-Exchange-CrossTenant-AuthSource: DS5PR12MB052986.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:29:36.6148
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DJ1Q4Yg177rwd4EYHzYCebJw6tT9MMBzRGZ8Qzug/SXVG/h69abQXjKWP3MDjlVQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4327
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_052943_148030_C3339B5B 
+X-CRM114-Status: GOOD (  18.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,117 +190,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 1 Dec 2026, at 14:17, Catalin Marinas wrote:
-> Hi Ard,
->
-> On Mon, Nov 30, 2026 at 06:51:22PM +0100, Ard Biesheuvel wrote:
->> From: Ard Biesheuvel <ardb@kernel.org>
->> 
->> LLD occasionally errors out with a mysterious 'assignment to symbol foo
->> does not converge', usually with a 16k page size kernel config.
->> 
->> This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
->> macro using a preliminary value for _end that is below KIMAGE_VADDR,
->> resulting in the difference to become negative. Subsequent passes
->> usually recover from this, but not always, hence the config-dependent
->> error.
->> 
->> So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
->> address is smaller than or equal to the start address. This never
->> occurs on the linker passes that matter, but prevents the iterative
->> algorithm that LLD implements from diverging.
->> 
->> This reverts commit dc0a08394804 ("arm64: Work around convergence
->> issue with LLD linker"), which is superseded by this change.
->> 
->> Reported-by: kernel test robot <lkp@intel.com>
->> Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
->
-> Is this happening with your efi-zboot-elf branch only or mainline as
-> well? If the latter, we'd need a Fixes tag and cc stable. I'm not sure
-> what Arnd tested on.
->
-> Your branch moves the INIT_IDMAP_DIR_SIZE and INIT_DIR_SIZE reservations
-> inside the sections and they depend on _end. IIUC, they become part of
-> the section size and moving '.' backwards is an error. I found another
-> report on your branch, not sure it's related but it looks like it's
-> caused by wrapped values:
->
-> https://lore.kernel.org/all/20261120005637.8iy6yHZU-lkp@intel.com/
->
 
-That just happens to be the branch where it was found this time, but
-it is not related to any of those changes.
-
-Arnd's testing should be entirely unrelated to any of this.
-
->> diff --git a/arch/arm64/include/asm/kernel-pgtable.h b/arch/arm64/include/asm/kernel-pgtable.h
->> index 229ee7976f69..929b5ac39981 100644
->> --- a/arch/arm64/include/asm/kernel-pgtable.h
->> +++ b/arch/arm64/include/asm/kernel-pgtable.h
->> @@ -42,8 +42,17 @@
->>   */
->>  #define EXTRA_PAGE	__is_defined(CONFIG_RELOCATABLE)
->>  
->> +/*
->> + * LLD may evaluate SPAN_NR_ENTRIES() before _end has assumed its final value,
->> + * and if the chosen preliminary value happens to be below KIMAGE_VADDR, the
->> + * linker may go off into the weeds due to the negative result, ultimately
->> + * leading to a 'assignment to symbol foo does not converge' error.
->
-> Nit: it's probably implied but the negative result is actually a very
-> big uint64_t number. Not sure it needs any clarification.
->
-
-Essentially, yes.
-
->> + *
->> + * Work around this by ensuring that SPAN_NR_ENTRIES() returns '1' in such
->> + * transient cases. The final pass will observe the correct result.
->> + */
->>  #define SPAN_NR_ENTRIES(vstart, vend, shift) \
->> -	((((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
->> +	((vend) <= (vstart) ? 1 : (((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
->
-> This looks correct.
->
->> diff --git a/arch/arm64/kernel/image-vars.h b/arch/arm64/kernel/image-vars.h
->> index 19d602e45523..7fc1417aab14 100644
->> --- a/arch/arm64/kernel/image-vars.h
->> +++ b/arch/arm64/kernel/image-vars.h
->> @@ -154,17 +154,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initialized);
->>  _kernel_codesize = ABSOLUTE(__inittext_end - _text);
->>  #endif
->>  
->> -/*
->> - * LLD will occasionally error out with a '__init_end does not converge' error
->> - * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in a
->> - * circular dependency. Counter this by dimensioning the initial IDMAP page
->> - * tables based on kimage_limit, which is defined such that its value should
->> - * not change as a result of the initdata segment being pushed over a 64k
->> - * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that its
->> - * value doesn't change by more than 2M between linker passes.
->> - */
->> -kimage_limit = ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
->
-> dc0a08394804 ("arm64: Work around convergence issue with LLD linker")
-> was about the circular dependency (_end -> INIT_IDMAP_DIR_SIZE -> _end).
-> Does that earlier problem go away with your patch here?
->
-
-Yes. The earlier problem was not as well understood as it is today :-)
-
-dc0a08394804 failed to update both occurrences of _end (it missed INIT_DIR_SIZE)
-or the issue wouldn't have happened again, as far as I can tell. But simply
-avoiding the wraparound in SPAN_NR_ENTRIES() is sufficient.
+On 12/1/26 13:30, Guangshuo Li wrote:
+> If mapping the parent interrupt fails, initialization frees the
+> controller but leaves its IRQ domain registered with the freed
+> controller as host data.
+> 
+> Remove the unused domain before releasing the controller.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 9689c99e4950 ("irqchip/xilinx: Add support for parent intc")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>   drivers/irqchip/irq-xilinx-intc.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/irqchip/irq-xilinx-intc.c b/drivers/irqchip/irq-xilinx-intc.c
+> index bba6f6dc405e..6f37383122c4 100644
+> --- a/drivers/irqchip/irq-xilinx-intc.c
+> +++ b/drivers/irqchip/irq-xilinx-intc.c
+> @@ -229,7 +229,7 @@ static int __init xilinx_intc_of_init(struct device_node *intc,
+>   		} else {
+>   			pr_err("irq-xilinx: interrupts property not in DT\n");
+>   			ret = -EINVAL;
+> -			goto error;
+> +			goto remove_domain;
+>   		}
+>   	} else {
+>   		primary_intc = irqc;
+> @@ -239,6 +239,8 @@ static int __init xilinx_intc_of_init(struct device_node *intc,
+>   
+>   	return 0;
+>   
+> +remove_domain:
+> +	irq_domain_remove(irqc->root_domain);
+>   error:
+>   	iounmap(irqc->base);
+>   	kfree(irqc);
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
 
+Yes the issue is there. We also found it some weeks ago but didn't send it out.
+
+Reviewed-by: Michal Simek <michal.simek@amd.com>
+
+Thanks,
+Michal
 
