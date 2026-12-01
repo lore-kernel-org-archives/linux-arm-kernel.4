@@ -2,115 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE8B2606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E9D606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 16:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jaue9yMk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baSnEI2b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MV8cpGzQ;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=dLoQezXC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=A2/1UtylqyQyBcGyGjwjHUC4m4bpZZplqA8ebSIBGQI=; b=Jaue9yMkplDmv4kZ+bl50Y+lG1
-	ktQGNnoe37NuYKqoHFn391cmYRjiMOVy84v3H7pvyQFpvD73e01B3rn9jBoyip51l6VxtzMbgcaqQ
-	JkSLx2oYyLY6bQtpna8m3Su+dHoi4gS3jfxID2cAR99VuhrAeR1ia8xmMgK6kEmmEgHSbFS53C6If
-	FTc2ZA7SNu2Zl7GRKNUThzxnqGDCL1Fdr+preSUiEnHdyAG/5iMlYUZt3p1BdULhmuDcvX5Q0la5c
-	3uQSNExSZSzoTJkVA0Tnm8Qj3ZkeNetuFHqBYR/qy3cH2k242xyqr+bDgCHIT3J9IS+xLZpie3qDP
-	REUdJvEA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=RvI6PUn01DsFVT7AfZ3zKv2MG+GPEfDg1dxk9ajuNYk=; b=MV8cpGzQXeiDWk
+	dGNNAnyd+p5rvqMG1wnI4s3o736VQJSF8VobmSr3pHloQLJM5o4+Sk5ZiM6jeDQTHFl5t8OQz3ubR
+	t8ZB6AnA1pt6xWg3r+ejkze8ja6O327ekgX2g9IhlQ59Gme2+0JObgyDOJpePSwSDMpXHBq1QRGwJ
+	Vx/x0znqzcwsGsTiZRRDEIazx5aIcXWAyW+FqMQq0+sWUN5tgtQiGC0n0jFI7h6WRXa+xNbYZSHnT
+	EEZHH/0jnKXbEVKGTmzA1eybNvr+2aAcq86Eufl/PiwRiFw1367HWr1zGDKjMq5RLO6rqPYIyBSVY
+	BgA6+Dv25NkZlk5PTnNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOzx-00000008P5l-3DGU;
-	Tue, 01 Dec 2026 14:38:25 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYR83-00000008nx9-1uwh;
+	Tue, 01 Dec 2026 16:54:55 +0000
+Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYOzw-00000008P5c-16Dn
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 14:38:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AEAE041967;
-	Tue,  1 Dec 2026 14:38:23 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796135903;
-	b=TE8VJmyQAzcy7i0Z1BMH6/zYHL3Gqmav4ELTl3Ga5cEyA+gqF9xnWmEpGkuBBFrPRqas
-	 8zWurc0oiQqOOm0M+t9vfGefMpIXYGAuZsOSVxXXBiw/yuYUiqq3rDp0aZF7+z8BpHEHb
-	 qBBEtb9tqAFfDYE3Qr+Wurv2yfwqopvlky70+mHq4UloBcEjJpBghziWol3o+P7dsUJ1L
-	 sjirccnT0uG7/zEneIOIFYK2ky2FjAHBqlchBMwET1Gm3t/TD4jCMOi0kfHRUHW8GG70r
-	 9LTIAG7hdojoyfUw7ivBiY6ax9YGjzd1mLFhw694diWd4x/DXIKPsEAXAQRkwXmvAZw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796135903;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=A2/1UtylqyQyBcGyGjwjHUC4m4bpZZplqA8ebSIBGQI=;
-	b=SMQKB1ibfLJ6dngxyXnRc4qX4iAkrZX4CeewwbRPqSR3+Voy/U4XeUUe5sxomNpQNSw4
-	 hDFEEr3NkaQK0b/tAnCwiKTbuQv/ilbN/aoaInN+576vo3WyZVq3DFmfCAwTSi+jTh1wo
-	 ecilt6sPw/AnKQadvhlxUBReh1y53mtb6uOJ8skMwdXZ8eN9XyGpvebUczinpxwNodOjK
-	 hR9MTf1Ad/Yb4W9X3QqmtScRkSjSyqf+RNAtuqzGmTIGFFRu2IMIfXU/bRD2yjKJUrq2f
-	 m3NVQyA9ti89L5DzQBvZGt0k+ifMeuUqJOaCVBIJyL8ka7aoaYvxVKgnvex6/CvXKyg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xYR7z-00000008nrT-2wIj;
+	Tue, 01 Dec 2026 16:54:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796144089;
+	bh=CjEB0sUp+qSSqUnfq1FR3uRkHgz+31Fja48NaK3RINE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=dLoQezXCl6Lab2OLXaIjRbrQ/aRwrkkINf+l636Bv/EcgPA31vYvmK9Bxk0IwwzGI
+	 5SQ96bctRnBFdO0V47AGjFz13QJgkOR8piKLefoiGp4KxIVVN6u8y10jDro9l1CBKD
+	 ececcXDmn/cETjd5ogR3M3nL2qmwQd31f0P0p+vCdlK3ZLzvEe6SuknW46q3uJSU6+
+	 TzqH6QXTxI8TK6CHCEPyGWQjpsETsvfpFzffRJeG40K1B+25i8zy4YQHT4ATuhtBBL
+	 4KJpaX5WEpeKnVC3v+j8Lp3ALkglJxEEfmurxkt5QRoawINXDV0wY4majGr7ZfxF2e
+	 pA4Lox9qjg04g==
+Received: from benjamin-XPS-13-9310.home (unknown [100.64.1.43])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 590A41F0089B;
-	Tue,  1 Dec 2026 14:38:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796135903;
-	bh=A2/1UtylqyQyBcGyGjwjHUC4m4bpZZplqA8ebSIBGQI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=baSnEI2bb+7DyKXLrAjC3dYh0uUfVmULDKC1JjicG6+RJl+JhqbsSsCei/rdkKIof
-	 IGrRRGSfS9fMgvnPcRCfJ5j5ZvbROMz1Wm2pn9LclR//NpeYwyJ2SvzCvQobM4E9yM
-	 vWLk2+sdR4Xp9hQQRJQLNz795V50v+j+rNt2oVyDXwMOcHbl6WxxTaNpl2tleftZ/U
-	 NmorClz9G40TXvj4BEMMa9ZbAfc/LElVz7s060IkhzBw8mB/A9xCHEmazyqt4rRWn8
-	 0PQ2D79g+ZeJAeM9BOWDfC1hcgxFBBkQvKUG1xY84d+EA5I2RiWqoaIvKG8AcVo6In
-	 Z94AxxqIprH7A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A54504EE3A;
-	Tue,  1 Dec 2026 14:38:12 +0000 (UTC)
-From: Jens Taprogge via B4 Relay <devnull+jens.taprogge.molex.com@kernel.org>
-Date: Tue, 01 Dec 2026 15:37:51 +0100
-Subject: [PATCH] ARM: patch: flush the I-cache before releasing patch_lock
+	(Authenticated sender: benjamin.gaignard)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id D45EE17E0390;
+	Tue, 01 Dec 2026 17:54:48 +0100 (CET)
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+To: nicolas.dufresne@collabora.com,
+	p.zabel@pengutronix.de,
+	mchehab@kernel.org,
+	heiko@sntech.de
+Cc: linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kernel@collabora.com,
+	Benjamin Gaignard <benjamin.gaignard@collabora.com>
+Subject: [PATCH v1 2/2] media: verisilicon: Get ride of hantro_vp9_decoded_buffer_info structure
+Date: Tue,  1 Dec 2026 17:54:42 +0100
+Message-ID: <20261201165442.235578-3-benjamin.gaignard@collabora.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
+References: <20261201165442.235578-1-benjamin.gaignard@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-arm-patch-icache-v1-1-07fac14f3f98@molex.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqEMAxA0atI1gbaSgW9yuCixmgj6EirIhTvP
- h1dvsX/CSIH4QhtkSDwKVG+a4YuCyDv1olRhmwwytTaKI0uLLi5nTwKOfKMVFtFQ1PZxo6Qsy3
- wKNez/HSv49HPTPv/A/f9A/8Zs4F0AAAA
-X-Change-ID: 20261201-arm-patch-icache-c650cd93595f
-To: Nicolas Pitre <nico@fluxnic.net>, Rabin Vincent <rabin@rab.in>, 
- Russell King <linux@armlinux.org.uk>
-Cc: linux-arm-kernel@lists.infradead.org, 
- Robert Nelson <robertcnelson@gmail.com>, linux-kernel@vger.kernel.org, 
- Peter Zijlstra <peterz@infradead.org>, Kees Cook <kees@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4813;
- i=jens.taprogge@molex.com; h=from:subject:message-id;
- bh=v5QgiveRlJYVnuRHhcC8SEhBqvEMDyYZiBmzNx0/xCk=;
- b=owEBiQJ2/ZANAwAIAbR25DuIDAGhAcsmYgBrDtvS3exeNIYw8UDts52n8CxXLlWDbP0IC+1H9
- QN9+ziBgpWJAk8EAAEIADkWIQSQpsttUfvLrbH2hOa0duQ7iAwBoQUCaw7b0hsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDMACgkQtHbkO4gMAaF0VQ//ZLjTrksXoR/QvaZoBMqfkecu8NOGYXJ
- vJ8YO7NT3j2nW85ypspMafl1REVcerRYFep69b4xTzZd4rQIiYY9T8OHkhhKWWAsdKjnqCNOc2s
- RfusyiGUsqeFPSHFEdWhUAw+BI8E/tTxYDgCHfXEUA76P8l9Fxcafu/pb9w+x6fnRmdAnzNwLbk
- vZfLj5UksYfoH5yZP9lpe+hCTjpQ+k7Y7Xr3PmpqmxcAbsbRAsCw3abGsV/Um/VlhbvfFYoM8ro
- U1MLGtOJQj9iRRW8Vl+JmMl0E/qnKbjZeSRivJraaTHQHIQSYFpFkjAXOb+t4c0MGEFegxYNOv7
- ZdVRP59CfyxSLuGabkY53oocf2u79rYgF3QzIp8dCY8Y47iTPnrPwqIb4JLjOvyraVe2XnQnax0
- 5OaZnuiiDDSx8jjis+XBYr/hLhCe1nFk4mUfFVGNXUG4UZ5hBUlhlTb5Poo6yOB52ErSbmPKaxA
- F4uYHwQZy7z1WCFMXq7aXwWwQ59lOG3L6a/ov+EkKYEIXRuTFnvKG9J/+HveNMgIR1n2Iz4siAT
- ZotG3m4Jz+R8Jxu6dmdaP4GgSeleHXMAHMfn+WDqUYRKIvanFhDioacFf5wjP2/6jCUV0vC1Yjp
- 1m+yUvf/TtDqgWGNMWJr9zBSqqqh36stm5UM0JxDzopxEeX48woM=
-X-Developer-Key: i=jens.taprogge@molex.com; a=openpgp;
- fpr=90A6CB6D51FBCBADB1F684E6B476E43B880C01A1
-X-Endpoint-Received: by B4 Relay for jens.taprogge@molex.com/default with
- auth_id=1711
-X-Original-From: Jens Taprogge <jens.taprogge@molex.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_085451_963539_AE8FFC62 
+X-CRM114-Status: GOOD (  13.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,7 +77,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jens.taprogge@molex.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -130,123 +86,190 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jens Taprogge <jens.taprogge@molex.com>
+Remove hantro_vp9_decoded_buffer_info structure to simplify driver code.
+Only compute once luma, chroma and motion vectors buffer addresses.
 
-__patch_text_real() releases patch_lock in patch_unmap() before it
-flushes the I-cache for the new instruction. The unlock runs
-_raw_spin_unlock_irqrestore(), which may be the very function being
-patched: ftrace turns the profiling calls of all functions into NOPs
-at boot, including the one in _raw_spin_unlock_irqrestore().
-
-With a Thumb-2 kernel, the 32-bit instruction can cross an I-cache
-line. The CPU may then execute the first half from memory and the
-second half from the stale line. On an AM335x this combined the first
-half of the NOP (add.w sp, sp, #4) with the second half of the former
-bl __gnu_mcount_nc into a bl into the kernel's BSS, and the kernel
-panicked in ftrace_init() before the console was up:
-
-  Unable to handle kernel execution of memory at virtual address c1b4f7b8 when execute
-  Internal error: Oops: 8000000d [#1] SMP THUMB2
-  PC is at __log_buf+0x79cc/0x20000
-  LR is at _raw_spin_unlock_irqrestore+0x7/0x34
-  Kernel panic - not syncing: Attempted to kill the idle task!
-
-Whether it happens depends only on the code layout: the call site
-in _raw_spin_unlock_irqrestore() was at offset 62 of a 64 byte cache
-line here, and a build where unrelated changes moved it to offset 30
-booted fine.
-
-The order dates back to the introduction of the fixmap, when only
-kprobes, jump labels and kgdb patched text this way. Commit
-5a735583b764 ("arm/ftrace: Use __patch_text()") in v5.6 made ftrace
-use it for the NOPs it writes at every boot.
-
-Flush the I-cache first, and only then unmap the fixmaps and release
-the lock. Between the write and the flush only the inline and
-assembler cache maintenance functions run.
-
-Fixes: ab0615e2d6fb ("arm: use fixmap for text patching when text is RO")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jens Taprogge <jens.taprogge@molex.com>
+Signed-off-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 ---
-How the bug was found and the fix verified:
-- An AM335x board (Cortex-A8, Thumb-2 kernel based on 7.3.5) hung right
-  after "Starting kernel ..." and was reset by the watchdog in a loop.
-  earlycon printed nothing. The oops quoted above was read from __log_buf
-  in RAM with U-Boot after the watchdog reset.
-- The torn instruction matches the oops exactly: the first halfword of
-  the new NOP (f10d) followed by the second halfword of the old
-  bl __gnu_mcount_nc (d6fb) decodes as a bl to 0xc1b4f7b8, the faulting
-  address.
-- With this patch applied, a kernel with the call site at the same
-  offset (62) in a cache line boots normally on the same board.
-- Tested on the 7.3.5 based kernel only. On v7.4-rc5 the patch is build
-  tested (W=1, sparse, no new warnings), but not runtime tested.
+ drivers/media/platform/verisilicon/hantro.h   | 15 +----
+ .../platform/verisilicon/hantro_g2_vp9_dec.c  | 63 ++++++++-----------
+ 2 files changed, 29 insertions(+), 49 deletions(-)
 
-Tool use: an AI coding assistant (Claude Code) helped to analyse the
-crash, wrote the fix and drafted this changelog. I have verified the
-testing. The changes are outside my area of expertise. They do appear
-plausible.
----
- arch/arm/kernel/patch.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm/kernel/patch.c b/arch/arm/kernel/patch.c
-index 4d45e60cd46d..e2b55e73b7f1 100644
---- a/arch/arm/kernel/patch.c
-+++ b/arch/arm/kernel/patch.c
-@@ -60,6 +60,7 @@ void __kprobes __patch_text_real(void *addr, unsigned int insn, bool remap)
- 	bool thumb2 = IS_ENABLED(CONFIG_THUMB2_KERNEL);
- 	unsigned int uintaddr = (uintptr_t) addr;
- 	bool twopage = false;
-+	bool unmap_poke1 = false;
- 	unsigned long flags;
- 	void *waddr = addr;
- 	int size;
-@@ -85,7 +86,7 @@ void __kprobes __patch_text_real(void *addr, unsigned int insn, bool remap)
+diff --git a/drivers/media/platform/verisilicon/hantro.h b/drivers/media/platform/verisilicon/hantro.h
+index bf99187ba7c6..08c85053cebe 100644
+--- a/drivers/media/platform/verisilicon/hantro.h
++++ b/drivers/media/platform/verisilicon/hantro.h
+@@ -323,24 +323,15 @@ struct hantro_postproc_regs {
+ 	struct hantro_reg input_height_ext;
+ };
  
- 		if (twopage && addrh1 != addr + 2) {
- 			flush_kernel_vmap_range(addrh1, 2);
--			patch_unmap(FIX_TEXT_POKE1, NULL);
-+			unmap_poke1 = true;
- 		}
+-struct hantro_vp9_decoded_buffer_info {
+-	/* Info needed when the decoded frame serves as a reference frame. */
+-	unsigned short width;
+-	unsigned short height;
+-	size_t chroma_offset;
+-	size_t mv_offset;
+-	u32 bit_depth : 4;
+-};
+-
+ struct hantro_decoded_buffer {
+ 	/* Must be the first field in this struct. */
+ 	struct v4l2_m2m_buffer base;
++	unsigned short width;
++	unsigned short height;
+ 	dma_addr_t luma_addr;
+ 	dma_addr_t chroma_addr;
+ 	dma_addr_t mv_addr;
+-	union {
+-		struct hantro_vp9_decoded_buffer_info vp9;
+-	};
++	int bit_depth;
+ };
  
- 		size = sizeof(u32);
-@@ -99,13 +100,23 @@ void __kprobes __patch_text_real(void *addr, unsigned int insn, bool remap)
- 		size = sizeof(u32);
- 	}
- 
--	if (waddr != addr) {
-+	if (waddr != addr)
- 		flush_kernel_vmap_range(waddr, twopage ? size / 2 : size);
--		patch_unmap(FIX_TEXT_POKE0, &flags);
--	}
- 
-+	/*
-+	 * Make the new instruction visible before calling any function:
-+	 * patch_unmap() releases patch_lock, and the instruction may be in
-+	 * _raw_spin_unlock_irqrestore() itself, e.g. when ftrace turns its
-+	 * profiling call into a NOP. A Thumb-2 instruction crossing an
-+	 * I-cache line could then be executed half old and half new.
-+	 */
- 	flush_icache_range((uintptr_t)(addr),
- 			   (uintptr_t)(addr) + size);
-+
-+	if (unmap_poke1)
-+		patch_unmap(FIX_TEXT_POKE1, NULL);
-+	if (waddr != addr)
-+		patch_unmap(FIX_TEXT_POKE0, &flags);
+ /* Logging helpers */
+diff --git a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
+index 78100d1c7e85..8de51e94997b 100644
+--- a/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
++++ b/drivers/media/platform/verisilicon/hantro_g2_vp9_dec.c
+@@ -109,9 +109,9 @@ get_ref_buf(struct hantro_ctx *ctx, struct vb2_v4l2_buffer *dst, u64 timestamp)
+ static void update_dec_buf_info(struct hantro_decoded_buffer *buf,
+ 				const struct v4l2_ctrl_vp9_frame *dec_params)
+ {
+-	buf->vp9.width = dec_params->frame_width_minus_1 + 1;
+-	buf->vp9.height = dec_params->frame_height_minus_1 + 1;
+-	buf->vp9.bit_depth = dec_params->bit_depth;
++	buf->width = dec_params->frame_width_minus_1 + 1;
++	buf->height = dec_params->frame_height_minus_1 + 1;
++	buf->bit_depth = dec_params->bit_depth;
  }
  
- static int __kprobes patch_text_stop_machine(void *data)
-
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-arm-patch-icache-c650cd93595f
-
-Best regards,
---  
-Jens Taprogge <jens.taprogge@molex.com>
-
+ static void update_ctx_cur_info(struct hantro_vp9_dec_hw_ctx *vp9_ctx,
+@@ -129,22 +129,18 @@ static void config_output(struct hantro_ctx *ctx,
+ 			  struct hantro_decoded_buffer *dst,
+ 			  const struct v4l2_ctrl_vp9_frame *dec_params)
+ {
+-	dma_addr_t luma_addr, chroma_addr, mv_addr;
+-
+ 	hantro_reg_write(ctx->dev, &g2_out_dis, 0);
+ 	if (!ctx->dev->variant->legacy_regs)
+ 		hantro_reg_write(ctx->dev, &g2_output_format, 0);
+ 
+-	luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
+-	hantro_write_addr(ctx->dev, G2_OUT_LUMA_ADDR, luma_addr);
++	dst->luma_addr = hantro_get_dec_buf_addr(ctx, &dst->base.vb.vb2_buf);
++	hantro_write_addr(ctx->dev, G2_OUT_LUMA_ADDR, dst->luma_addr);
+ 
+-	chroma_addr = luma_addr + hantro_g2_chroma_offset(ctx);
+-	hantro_write_addr(ctx->dev, G2_OUT_CHROMA_ADDR, chroma_addr);
+-	dst->vp9.chroma_offset = hantro_g2_chroma_offset(ctx);
++	dst->chroma_addr = dst->luma_addr + hantro_g2_chroma_offset(ctx);
++	hantro_write_addr(ctx->dev, G2_OUT_CHROMA_ADDR, dst->chroma_addr);
+ 
+-	mv_addr = luma_addr + hantro_g2_motion_vectors_offset(ctx);
+-	hantro_write_addr(ctx->dev, G2_OUT_MV_ADDR, mv_addr);
+-	dst->vp9.mv_offset = hantro_g2_motion_vectors_offset(ctx);
++	dst->mv_addr = dst->luma_addr + hantro_g2_motion_vectors_offset(ctx);
++	hantro_write_addr(ctx->dev, G2_OUT_MV_ADDR, dst->mv_addr);
+ }
+ 
+ struct hantro_vp9_ref_reg {
+@@ -163,24 +159,20 @@ static void config_ref(struct hantro_ctx *ctx,
+ 		       u64 ref_ts)
+ {
+ 	struct hantro_decoded_buffer *buf;
+-	dma_addr_t luma_addr, chroma_addr;
+ 	u32 refw, refh;
+ 
+ 	buf = get_ref_buf(ctx, &dst->base.vb, ref_ts);
+-	refw = buf->vp9.width;
+-	refh = buf->vp9.height;
++	refw = buf->width;
++	refh = buf->height;
+ 
+ 	hantro_reg_write(ctx->dev, &ref_reg->width, refw);
+ 	hantro_reg_write(ctx->dev, &ref_reg->height, refh);
+ 
+-	hantro_reg_write(ctx->dev, &ref_reg->hor_scale, (refw << 14) / dst->vp9.width);
+-	hantro_reg_write(ctx->dev, &ref_reg->ver_scale, (refh << 14) / dst->vp9.height);
+-
+-	luma_addr = hantro_get_dec_buf_addr(ctx, &buf->base.vb.vb2_buf);
+-	hantro_write_addr(ctx->dev, ref_reg->y_base, luma_addr);
++	hantro_reg_write(ctx->dev, &ref_reg->hor_scale, (refw << 14) / dst->width);
++	hantro_reg_write(ctx->dev, &ref_reg->ver_scale, (refh << 14) / dst->height);
+ 
+-	chroma_addr = luma_addr + buf->vp9.chroma_offset;
+-	hantro_write_addr(ctx->dev, ref_reg->c_base, chroma_addr);
++	hantro_write_addr(ctx->dev, ref_reg->y_base, buf->luma_addr);
++	hantro_write_addr(ctx->dev, ref_reg->c_base, buf->chroma_addr);
+ }
+ 
+ static void config_ref_registers(struct hantro_ctx *ctx,
+@@ -215,15 +207,12 @@ static void config_ref_registers(struct hantro_ctx *ctx,
+ 			.c_base = G2_REF_CHROMA_ADDR(5),
+ 		},
+ 	};
+-	dma_addr_t mv_addr;
+ 
+ 	config_ref(ctx, dst, &ref_regs[0], dec_params, dec_params->last_frame_ts);
+ 	config_ref(ctx, dst, &ref_regs[1], dec_params, dec_params->golden_frame_ts);
+ 	config_ref(ctx, dst, &ref_regs[2], dec_params, dec_params->alt_frame_ts);
+ 
+-	mv_addr = hantro_get_dec_buf_addr(ctx, &mv_ref->base.vb.vb2_buf) +
+-		  mv_ref->vp9.mv_offset;
+-	hantro_write_addr(ctx->dev, G2_REF_MV_ADDR(0), mv_addr);
++	hantro_write_addr(ctx->dev, G2_REF_MV_ADDR(0), mv_ref->mv_addr);
+ 
+ 	hantro_reg_write(ctx->dev, &vp9_last_sign_bias,
+ 			 dec_params->ref_frame_sign_bias & V4L2_VP9_SIGN_BIAS_LAST ? 1 : 0);
+@@ -321,8 +310,8 @@ config_tiles(struct hantro_ctx *ctx,
+ 	if (dec_params->tile_cols_log2 || dec_params->tile_rows_log2) {
+ 		unsigned int tile_r = (1 << dec_params->tile_rows_log2);
+ 		unsigned int tile_c = (1 << dec_params->tile_cols_log2);
+-		unsigned int sbs_r = hantro_vp9_num_sbs(dst->vp9.height);
+-		unsigned int sbs_c = hantro_vp9_num_sbs(dst->vp9.width);
++		unsigned int sbs_r = hantro_vp9_num_sbs(dst->height);
++		unsigned int sbs_c = hantro_vp9_num_sbs(dst->width);
+ 
+ 		if (tile_r != vp9_ctx->last_tile_r || tile_c != vp9_ctx->last_tile_c ||
+ 		    sbs_r != vp9_ctx->last_sbs_r || sbs_c != vp9_ctx->last_sbs_c)
+@@ -334,8 +323,8 @@ config_tiles(struct hantro_ctx *ctx,
+ 		rows = tile_r;
+ 		hantro_reg_write(ctx->dev, &g2_tile_e, 1);
+ 	} else {
+-		tile_mem[0] = hantro_vp9_num_sbs(dst->vp9.width);
+-		tile_mem[1] = hantro_vp9_num_sbs(dst->vp9.height);
++		tile_mem[0] = hantro_vp9_num_sbs(dst->width);
++		tile_mem[1] = hantro_vp9_num_sbs(dst->height);
+ 
+ 		cols = 1;
+ 		rows = 1;
+@@ -487,10 +476,10 @@ static void config_picture_dimensions(struct hantro_ctx *ctx, struct hantro_deco
+ {
+ 	u32 pic_w_4x4, pic_h_4x4;
+ 
+-	hantro_reg_write(ctx->dev, &g2_pic_width_in_cbs, (dst->vp9.width + 7) / 8);
+-	hantro_reg_write(ctx->dev, &g2_pic_height_in_cbs, (dst->vp9.height + 7) / 8);
+-	pic_w_4x4 = roundup(dst->vp9.width, 8) >> 2;
+-	pic_h_4x4 = roundup(dst->vp9.height, 8) >> 2;
++	hantro_reg_write(ctx->dev, &g2_pic_width_in_cbs, (dst->width + 7) / 8);
++	hantro_reg_write(ctx->dev, &g2_pic_height_in_cbs, (dst->height + 7) / 8);
++	pic_w_4x4 = roundup(dst->width, 8) >> 2;
++	pic_h_4x4 = roundup(dst->height, 8) >> 2;
+ 	hantro_reg_write(ctx->dev, &g2_pic_width_4x4, pic_w_4x4);
+ 	hantro_reg_write(ctx->dev, &g2_pic_height_4x4, pic_h_4x4);
+ }
+@@ -837,8 +826,8 @@ config_registers(struct hantro_ctx *ctx, const struct v4l2_ctrl_vp9_frame *dec_p
+ 	else
+ 		mv_ref = dst;
+ 
+-	resolution_change = dst->vp9.width != last->vp9.width ||
+-			    dst->vp9.height != last->vp9.height;
++	resolution_change = dst->width != last->width ||
++			    dst->height != last->height;
+ 
+ 	/* configure basic registers */
+ 	hantro_reg_write(ctx->dev, &g2_mode, VP9_DEC_MODE);
+-- 
+2.53.0
 
 
