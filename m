@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF88E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 20:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227BC606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 20:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I4IX8H0p;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jg5qZLH3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2P8HpNNQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cbu4AUF3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,66 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BkvvfYWdztbDEZ34MSWmJEN7wqNHBUq9DlCTmbbI7m8=; b=I4IX8H0paMX0M2No0mlRIv6FCn
-	dRQFzH9DZjPxHGsRLrAQx9eclbdHIN8CZAV3tcELBl+h+/QP/j9oruFpiGgLBgdAm+1U9Tzvhqf2K
-	ky2n6UDx+H7RSD9P4xNO5Nn4gei/uTD2ZLKjJMLz/NdH9HXKJKioeW5wI4y7DsyAvoqX/bFacslTm
-	iBhTVpiQFPPEyimiEd40zartSlpJ6jPpHxBqIKgybCye/HNfxJcdS9bTJtfdkcDQWRy59cbEMOeef
-	e9EjTjRW37gCCptWlo6FV63/s1zmHm5uQNT4dEenKafAsG6NoQteF4f62oz+M+CGS97m9ovWOQ2tG
-	3RsfPlDw==;
+	bh=eYl5d2Kn1SUYF1xr9uijrku4tu23zEJu91WmGnmtB4o=; b=2P8HpNNQKuXN5fKUBwG3uaCShJ
+	aDc9AVOb18NKG/Npo3cnmjZS7rHffvRmUc/zWhngJvPmwLTISgQFGstA3JR+jpY/VVUXBniEJfR1e
+	LLPWiP0qHBnzOJ/VosbknLlXZB45fVXUBnGQv1szuvHTxuVrI72I4QcC5ryjreb2rIltM5MZVI/Ph
+	39qIIdapfUEukKAfnP2trMk13TvsRgkHEv24HVYXt5VgzgtwTL5/XSEP70p12JoaZ9JkI/gfAHh86
+	lCoAS2MbQwDb4ElJlocdOm5VZ/JXyscTvHVjTUXdf0/LgN7GItrTWTgTskJFEENyb5f+6TbYbTuTe
+	uMmhSjAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUWk-00000009NNL-2IQM;
-	Tue, 01 Dec 2026 20:32:38 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYUdQ-00000009NmD-22SS;
+	Tue, 01 Dec 2026 20:39:32 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYUWi-00000009NND-3IuI
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 20:32:36 +0000
+	id 1xYUdP-00000009Nlv-1JgE;
+	Tue, 01 Dec 2026 20:39:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 36BCC444B6;
-	Tue,  1 Dec 2026 20:32:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CAA1F0089A;
-	Tue,  1 Dec 2026 20:32:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7940F60222;
+	Tue,  1 Dec 2026 20:39:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0E31F000C1;
+	Tue,  1 Dec 2026 20:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157155;
-	bh=BkvvfYWdztbDEZ34MSWmJEN7wqNHBUq9DlCTmbbI7m8=;
+	s=k20260515; t=1796157570;
+	bh=eYl5d2Kn1SUYF1xr9uijrku4tu23zEJu91WmGnmtB4o=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jg5qZLH3pqywPg5rEDSX0kb8v/LjrT3NIacwJHPXu+VH31nUz5MOntk8FJwR4CPlQ
-	 aNh/Z4rM7mawkYBbPJHvyK4kz0cAIGLpWsZlQbue8kBafrTa5ltjUXsB2+oHliTRtl
-	 nTFsB66m3yIDaBfkIUronLLclVlu54SeRnWZeA5TCKaGNCBjN1lhJRhyiUpbocHQDK
-	 BXizA+9qTBm6aaRwTVvZ/NAJqLnHzIPM8GSwML0FCDSZh4Y9qG1muHoV/2I7XAhOOq
-	 sr1DVD4vxjsDvllrv4QRjcS5R+FE8/qcWzg11CiVwHSPvDkVJrfo93PgXqurQUkkEk
-	 SejBL3bm582WA==
-Date: Tue, 1 Dec 2026 14:32:33 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: James Clark <jjc@jclark.com>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	Robert Nelson <robertcnelson@gmail.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	devicetree@vger.kernel.org, Nishanth Menon <nm@ti.com>,
-	Rahul Sharma <r-sharma3@ti.com>, netdev@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	linux-arm-kernel@lists.infradead.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Roger Quadros <rogerq@kernel.org>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Vignesh Raghavendra <vigneshr@ti.com>, linux-kernel@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net-next v2 1/2] dt-bindings: net: ti,k3-am654-cpts: add
- ti,gtc-push
-Message-ID: <179615715270.3754409.2517844007230404686.robh@kernel.org>
-References: <cover.1795143925.git.jjc@jclark.com>
- <753a575720fa88245d12b19081741687271f6c2c.1795143925.git.jjc@jclark.com>
+	b=Cbu4AUF3orVOAhhqWXLT/DH/M5WsanOpS7+c4he4QdsFlt0UU6CRF57XDWnJxE/FU
+	 pSyLXyPDtoH4O1P6s5qCbU4okPTc42ECojjZPLlXavQBjS26iYHGMIIcOjOy8f8odK
+	 HsRXuvpfheIx4xJEnC1zABziUtgktnqfwxOMxECxroRYGxILR2I5pvzZ4MI5xGhJYj
+	 iA7V3vykUQIhD6SFc+fDigazHsj0BVPyVJ46zvqCRQOjXaXUg+mpExjn5fd5QbOvlw
+	 o5HzMMe2JloIs1L1tzyOfv9lFbOVzFdwKPHTIPSGGtUIZ6Gk3KfFCSyo4ojwHlUrU/
+	 PiTVQplWEzKGw==
+Date: Tue, 1 Dec 2026 14:39:24 -0600
+From: Rob Herring <robh@kernel.org>
+To: zelong dong <zelong.dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-can@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: net: can: add Amlogic A9 CAN controller
+Message-ID: <20261201203924.GA3845315-robh@kernel.org>
+References: <20261120080820.3340646-1-zelong.dong@amlogic.com>
+ <20261120080820.3340646-2-zelong.dong@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <753a575720fa88245d12b19081741687271f6c2c.1795143925.git.jjc@jclark.com>
+In-Reply-To: <20261120080820.3340646-2-zelong.dong@amlogic.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,27 +82,93 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Fri, 20 Nov 2026 10:47:00 +0700, James Clark wrote:
-> The Global Timebase Counter (GTC) of TI K3 SoCs is the system counter,
-> the one the Arm cores read as the architected counter. It can export one
-> of its counter bits, selected by GTC_CFG0_PUSHEVT, as a push event
-> output, and the Time Sync Router can route that output to one of the
-> CPTS hardware timestamp push inputs (HWx_TS_PUSH). The CPTS then
-> timestamps edges that fall at known counter values, which gives pairs of
-> CPTS and system counter values.
+On Fri, Nov 20, 2026 at 04:08:18PM +0800, zelong dong wrote:
+> From: Zelong Dong <zelong.dong@amlogic.com>
 > 
-> Add an optional ti,gtc-push property giving the GTC CFG0 syscon and the
-> HWx_TS_PUSH input the push event is routed to. The CPTS driver uses this
-> to write GTC_CFG0_PUSHEVT. The router itself is configured separately, as
-> it is for ti,pps.
+> Add device tree bindings for the CAN-FD controller found on the
+> Amlogic A9 SoC family.
 > 
-> Signed-off-by: James Clark <jjc@jclark.com>
+> Signed-off-by: Zelong Dong <zelong.dong@amlogic.com>
 > ---
->  .../bindings/net/ti,k3-am654-cpts.yaml          | 17 +++++++++++++++++
->  1 file changed, 17 insertions(+)
+>  .../bindings/net/can/amlogic,a9-can.yaml      | 65 +++++++++++++++++++
+>  1 file changed, 65 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml
 > 
+> diff --git a/Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml b/Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml
+> new file mode 100644
+> index 000000000000..dd4ad6147f2e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml
+> @@ -0,0 +1,65 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# # Copyright (C) 2026 Amlogic, Inc. All rights reserved
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/can/amlogic,a9-can.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic A9 SoC CANBus Controller
+> +
+> +maintainers:
+> +  - Zelong Dong <zelong.dong@amlogic.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: amlogic,a9-can
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: CAN protocol engine clock
+> +      - description: CAN filter clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: can_pe
+> +      - const: can_filter
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Drop 'can_'. It's redundant.
 
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +
+> +allOf:
+> +  - $ref: can-controller.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    bus {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+> +
+> +        can@3a8000 {
+> +            compatible = "amlogic,a9-can";
+> +            reg = <0x0 0x3a8000 0x0 0x383c>;
+> +            interrupts = <GIC_SPI 82 IRQ_TYPE_EDGE_RISING>;
+> +            clocks = <&clkc_periphs 0>,
+> +                     <&clkc_periphs 1>;
+> +            clock-names = "can_pe", "can_filter";
+> +            power-domains = <&pwrc 2>;
+> +        };
+> +    };
+> -- 
+> 2.47.1
+> 
 
