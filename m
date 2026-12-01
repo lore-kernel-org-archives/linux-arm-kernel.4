@@ -2,75 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C6F606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4D1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lqwZFK0i;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pl5vbPk/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TLYotSku;
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=V5FziVAJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dZxqesNEMV7e0p8e4urkWf5fmYPn567HRDBnv/Cmikw=; b=lqwZFK0iwMOtIytbXFb6yewc+A
-	CcRikjPVhG3RFKyqjKqnwFDSFqSaA8Ql55k8H5JHv+5f/bGvK8CH6Wwpwcw73BGUiHJxOmz/Y/21i
-	cOfPdUuteB3OWMPeNRumOjvNxwWdn0SZNV8hw237EjpEiZaUcKFAx8qw+7IqaTvhmLJA1hC9RGX/4
-	KDGSma4+137MF1Uw1FPEk3CB1eGEFro/rfr6Aioxezdpshr0muvbYWHB4gFUrl3WxYYXXn33kwRSS
-	kYuS3d5O5T+kZ9SXOW9Sw2JaGEbJwHlUGgwWs2IsEjOMrLrabaNi9V+yYofcbh5g4TB1wPiRLmXRj
-	+wNcLDtw==;
+	bh=2MO5Zl0hO6erX5v9brSbklXvrGgt7OAONyfDqzv69SI=; b=TLYotSkueisvUSCrVkUk+GlgFW
+	/fn91M8NijdKSDV4QLVnd0qbLqOv42HqljrBcC2VxtyPp9UyFlWaGrbPP305/NeGCgzgFOd3QDe7w
+	JVUuYb6+bsKwGc9dxm9AFpLU+7XKjzzqfbmMdaA/WZ4dMYPDs4NJKuIuSE7VafMN20ElI+b3i9rxe
+	uufSZipSFl4tfnIIyVKcxiSrx24qKcw6iok7FypEW8TJAeQXu+UEiv4ZB2sX40BretSCmwub5iQau
+	pn98Sjlw2PWa0LlmlOxUTw5A96kneXJT07OV3Lc7iXJbb0KOp+HusVVJy/nHjAYbx+ZyRWDdvy4PE
+	roum15Zg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKha-00000007IB0-1KVw;
-	Tue, 01 Dec 2026 10:03:11 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYKhp-00000007IDq-3NqB;
+	Tue, 01 Dec 2026 10:03:25 +0000
+Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKhZ-00000007IAn-0HCE
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 10:03:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 22631623E4;
-	Tue,  1 Dec 2026 10:03:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CF71F00898;
-	Tue,  1 Dec 2026 10:03:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119387;
-	bh=dZxqesNEMV7e0p8e4urkWf5fmYPn567HRDBnv/Cmikw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Pl5vbPk/uDjAhcn+0+TJd0ErW2UkL0+46/nhgTWqojgGGP0t8BHCalaHZ4ATg8wqn
-	 4eW2zzH9hGkkVNAtmqys/Z5OXtI06N1Q1/d6f+cDshyGMQ/qsT9Umj25DOfPJ+etUV
-	 OrAW4IjReEd+W1i9NlecIyOh3oHFqPo4dUbUnc5mY480/XZX4YdH9ynIAWZaPLssdy
-	 zcUIeU4wNRSzhPvCnjIgaLjWhNksec156l4kNFMZtmM+cKcgheG85n0+03wdgTXwu7
-	 G2lF9Q9+CVjgpvxjsdpymw6xTUjOL5iQTHRSqg6o7z73tuoCX68a18/jk0AkyDbOS4
-	 ziU4cRiT9Va0Q==
-Date: Tue, 1 Dec 2026 12:02:59 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, David Hildenbrand <david@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>, Christoph Lameter <cl@gentwo.org>,
-	Yang Shi <yang@os.amperecomputing.com>,
-	Brendan Jackman <jackmanb@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>
-Subject: Re: [RFC PATCH 6/6] arm64: mm: support PMD page coalescing in the
- linear map
-Message-ID: <aw6bU8Tt9x9GlTMa@kernel.org>
-References: <20260611130144.1385343-1-abarnas@google.com>
- <20260611130144.1385343-7-abarnas@google.com>
- <799181c3-a1a1-4de7-bc6a-576d3282efb0@arm.com>
- <akuieSDlbYdHnkCV@google.com>
- <aku8zidRtXPe_Rle@kernel.org>
- <awQLqYbrrgwUycxP@google.com>
- <awgbKPpwipkwkXPY@kernel.org>
- <awk1N98I7daqXHPC@google.com>
+	id 1xYKhm-00000007ICi-49eE;
+	Tue, 01 Dec 2026 10:03:24 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lDTJVxKXdk47VEUQn54F/eNF/AoBK2OeBIMq1yhXqpIeSL++Fi0UbqaulhNeOiQzR9oMlNvmgkZ/K2vibfXNJb01JaBKMNtUDln7k5KNebTV7cPVIj7R2aJYqBah/mP44JUKYsoKcu+meooSnQvsPwk1AXKBgCKBn0a0XcMiQY/bIkKH2NbDgCb6Ld8k5JO/OKOScO42NpLqT8Q7u2D1JifdKxRPa2C6JrLB8pQjOt5Wj55OGpLqoEICRielswuGILEpioJkOn+TDg4eq/KtJHU58FSwiJHqnjcjqYOpojktRD2EQOzWY8Y7r+bz5GpOXxbFCslqQlGQ3eHNyXrefA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2MO5Zl0hO6erX5v9brSbklXvrGgt7OAONyfDqzv69SI=;
+ b=Y3rQlUlUHCsfsP8ziWr2F1yDG4lagCEtKNNbX3cdgOUOAweKwCdXbcbSMqA//00M7SQjP3e1wb5fp38MMudapIVsqu9nhBgilSHHKcHQ0FaCxJz1FpZpB+iKDjXKPC4+A2Juj4ktfktKp4/OWnIJ8QWy4JLCxbWWAKv7pdbLnGbxZlVQOKAMU0mm7S38hBUZK3VxYYKZh+SBiR4kymSmO1MnkU7b1sqekTgiTH20AHPfqwuS/QjDODdsBgFrCqN0uz4SMWzm3+mzyij4FhuPgi/w0Rz0qf7WWwXptTan1x1/vbd3kUvLUYI7pcU3N+Q+KJcFHN+2XLJEvoF4kIYUlQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2MO5Zl0hO6erX5v9brSbklXvrGgt7OAONyfDqzv69SI=;
+ b=V5FziVAJfnNvoPa2DErs6zDiIlpgyjJXLHk7iWB3k7jRfIePTyb+rtNGGt/h0CcKt6QO33/uG8BQPzBw9kni0ANthaUKmV07QH9gfB5KLkP5cwgV+PgOrdjmh2IFwuRtldnZ/+tKZHX5xo2oI6iySvbAP7u+aJSiXCba30IR/GZL/LsvZ8VmniLvtczbfQX/1wgmj+a1iFr15EGZ3uTcETWK1felSGxD0I7uR/NwWavReou/OlPQYMSMoDX58neLaTWTiYAEiMDjvMJ5I/D8iIUtb8aEJg3ZZhsWhSGhW9RD9MoczYONUovUK2d7iZQUlNM5sPDHTcuhIaK2L64A5Q==
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
+ by OSNPR03MB9582.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
+ 10:03:19 +0000
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4%7]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 10:03:19 +0000
+Message-ID: <49f483f0-9fa7-4807-941d-9948204cd409@amlogic.com>
+Date: Tue, 1 Dec 2026 18:03:14 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] pwm: meson: use bulk API for per-channel clocks
+Content-Language: en-US
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, Alexandre Mergnat <amergnat@baylibre.com>
+References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
+ <20260827-s6-s7-pwm-v4-3-d28a2015177d@amlogic.com>
+ <aw04uiBecd2apFgW@monoceros>
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+In-Reply-To: <aw04uiBecd2apFgW@monoceros>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0038.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::15) To TYZPR03MB6896.apcprd03.prod.outlook.com
+ (2603:1096:400:289::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <awk1N98I7daqXHPC@google.com>
+X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|OSNPR03MB9582:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 120c45b3-235b-4c2b-bf47-9353b9facaf6
+request-id: 491d8097-6457-4707-b892-08df4f925345
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|22082099003;
+X-Microsoft-Antispam-Message-Info: 1lhjTqSEjTktpfDk7R8zFslncvi76VfXzVJRv8aUid8gIigbeJ0X4SYU+SD4/qXnVACiq9PKMgsOMysdCJp2LM7/xiu8aG5g0nzKV+7ab/sBkj7DiIeAVoQM+g3PIgzsaYwnGqxk9Q35y9YuUYkEQPE0b7+ZYKRuwxMRFvobTIHH9Qv/RK4+LPIA/TgdGevTUiR2+WsiLOj0gJ3xEsC9ObYgZX1JLKJw0iC5XXRH0Qh5/Timoo1nTiDcQBeISzcG87Hgyh0L/fFHXTAxTfxTt/2X38Dnr1ZBV7j0aglt0z44sjoIxRc4uAOQXblaU5G99y2RDXEh8vc7Uy5S8FrbMEwNzm3sX1vut7ZF7PrfxKyFcfztuCfUvnv/87TwsxJ+72dVcafqmvGt8MdxkunyvQwjNiJ3hcjlFvlCzMsWl5aQcDRuhabTKWC1kwCzfQ3hGBhyQY7ZoMcZ8MfFlaNCLAVTO5Tg9w+2TvDC0TIbSzfzoeaa9zxtlJwcBHQ+NlfKjn1lk1AeUYThyZ5tVJ96InVhGncuJHRfb5S40sEJQZ6CC1rnmH8u4OV6iSO/T3LM1rJuy7XWL76t4QTFKlU8gzb2u1MSmv0Dw1pek690gBOyG3NOYwHpJVpiHxEtRp2r
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(22082099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VmVRZ3RSRnZFZ0hqMUxZK00zYVUrUDNCaVRBbjZscStMT05DSytHazVOSm4r?=
+ =?utf-8?B?ZEVlZHZMVjVUQThxR3hTTGNPQUU1Y2RNUjNJdTRNbUdnRkZ4dG9PWDVaaDVM?=
+ =?utf-8?B?M2ZxRlhySldBdEhmYW9oWDZ0THNZUVJWOElaWGdPd3hiL1pjYkQ0Z05HMmZH?=
+ =?utf-8?B?SFhZT1pyOUNkdk16eDdySlNCcnVMQmhJa2U1R0RmWEZ5UjhldDVGQ2tLZFp3?=
+ =?utf-8?B?M2NrNDdMMXhxTWo5ZFFDMU5kRFYvK1ByQ1o5NTAxU0VPblBSMUNDZUVmNTlR?=
+ =?utf-8?B?ZCs0S3ZzczlSdUkxdnZEREJrQXJSN1diZFFTYy9pd1dUMEljcWt2N2RKVWl3?=
+ =?utf-8?B?cktRVTRkZkh4Y29iUTBwdnNNK0dXVXJIenJDeTdRVnVJOU9jMGtURVg3anQ5?=
+ =?utf-8?B?YURuYi84bjc5YkllY0xJU1RUQndGOFlTOUNPRUtYbW1tTjZ3bXd3SWtTK3N6?=
+ =?utf-8?B?WFMvQ2JObHE4S0p5djNDdHgwRjY1YnlPS2JuZitEdlgvM2N5NGY0a0V5c3c3?=
+ =?utf-8?B?Tm42dDFpQTN0RXhpYVVPOHVCZWp6TXlldW9KZ2l5dmlYYzRzcUx4TUtXdkUy?=
+ =?utf-8?B?d05LNi9LQmNacjYzc0phRWlZa0JPZklwcFBWK25qVUQ2N09DV2o5TnpZaDVw?=
+ =?utf-8?B?RG1SMnUzdHpjQ0lXTmR4T2IyN05CWHQ4eEJPU0VmSE9EYjZ4S3pnaVQyQWd3?=
+ =?utf-8?B?MUNHV0EyZmhjZDJpRzZ4akVlUkQxSWlZMUZhYzNiMjI1OEEyV28wbUREQjc4?=
+ =?utf-8?B?OUNJWERKNDJId0V4V1NiZ3pxMTVwNEJ3eGowaG80MTdqeTdIWmh6R3lPVXp3?=
+ =?utf-8?B?YTBUeEVzU0lBczdPZGx3U1lqOHA0N3pzMEpYendSMUlGbThpT240V3d3VW9i?=
+ =?utf-8?B?Y1ZLNi92L0JKaStzT2J3eFJYVTQ5ZExaMzE4aDBheldxNHZpMHV1OFlPRzlR?=
+ =?utf-8?B?OGRSZmVFMXZySU51eGdiNVRvOEk0UXVsbU85OVViK3BiZDYrUjNOV0w3c3o0?=
+ =?utf-8?B?cnhPL21WMmk1b2FSMlg3clFVd0F3NjdOMFVpMmxFWVJWeXlhRERZcjB5eS9l?=
+ =?utf-8?B?Tm5HMG9NV0RwVjlPWEJFUHJUV1hINDBpWkFXcGUrVkFVRnZxQktFaG9ITWtP?=
+ =?utf-8?B?eFA4eTU1WWtoVTBub2xCZUdOQkx6ZmFGZEQ0U3BoQ25DVnlQNFBINWVYLzN5?=
+ =?utf-8?B?MDhEcHd1dUg4QklKWHpJZWo5cm1rZXJhRlEwZ3Fkci9kbkNDTXZ4R0hodlly?=
+ =?utf-8?B?ZUhZU1VLd3JHZW10Uk9sRGRGeGVwcGhoNHJ4TzFqcDNxS0lSSG5wZUkydlAx?=
+ =?utf-8?B?SXoxMit6ZjlwZUhwWDAwaHNhUnJkQ3Rkc2xiVkpibUhWWnFZN0Rrang2ck9I?=
+ =?utf-8?B?ZE5udG8xd1hQM1lFQlFYQnR4eVhiYitrVnMxVFNTQkJJdlNEZjMxcGpsa3ZP?=
+ =?utf-8?B?MnBqUzBwYy84em4zdVF3ZGM1RHl0cWhKT1dVd0d6VlMzSWZHUFUvZFZSNngr?=
+ =?utf-8?B?cWtQY3MvTVJZK0FhbWR6TDNPRWwzby9PUDk5L3VMYXpyNFpxK3BPSmFnb3d6?=
+ =?utf-8?B?cWo4YjJpNU1EWEo5VXBkY3ZGbFRERWNxZTlpOVRvRGV5RnVnamtDMG1aU2tj?=
+ =?utf-8?B?Qm9jU2RxbVVNS2tvUW1QQjFmN2hPUFkxK2pLUmFJd2Q4Z3psMzNMQnNobEx5?=
+ =?utf-8?B?UjYvSkZlYm1yYjZuaTVxTEpVc2xUVGJtTitVajNJYVdrQ243eHkrQmQ3NmNT?=
+ =?utf-8?B?RmVlaXRibGdEZm9hRmI4SmZlU2p6Y1pjT1dXY0tCUTVmVWNoS1FtRU45ak1k?=
+ =?utf-8?B?TlNMT1hkZkIvOTY5QWY2RitoYmxhQVhsUlhwT3Fwb2NZV1hNdjk0aGlSd1RU?=
+ =?utf-8?B?T2ZpczlYakF3UmNydkVNY2NFVDdQWlJLTmRPZmM5YXhUTmx6VXN1dGFGaHFw?=
+ =?utf-8?B?UlZIUFR5ZkNMTGNvbDZzY3Fidmhqa0VLczFiN1kzTjhqOVhzNlVxTmMzWlBy?=
+ =?utf-8?B?UHNpeXVDTTMwYUdRTDdZZmlBY2pWV2dmNzEyMlRBY1hjcFhRWlQ0blA3THQ0?=
+ =?utf-8?B?T3N5ZVRtbVl0eDRMcmFJV21SRERXeHdWby9qTXVNbG5lY08wZ3FDeDluU3Fi?=
+ =?utf-8?B?TGpLazI4RWUyRW92ck81cXhHeEdoeXVPWldHSlhMQUgzSkJHeVZYeWozajd2?=
+ =?utf-8?B?NEFFZ044OGp2elBpR0doYmV3M29sUTF5YmN0NTI4VkNrSXdlRHF2QUhvbHFK?=
+ =?utf-8?B?eXZPcDJSWUdiVEFBdTRLOHIvd3FUNUloS2VlL09RYk5MVUgzRGhqdHB0QVV5?=
+ =?utf-8?B?M1lzZ2dvSk82OUNkSUpMR2tHcmkzSFRTRXRKdEdQSTNRNHB3Q09yUT09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 491d8097-6457-4707-b892-08df4f925345
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 10:03:19.2444
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xXzcxsGgoBd6PooIlqfIh4594BUG81BS6D5TPN7JA+gyrsb4Woxn/hRCzK7NH+ufgF2xtPjfzPc3PaQMS7NbZ+EbBUjiPrgiXptC1Y7izGA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR03MB9582
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_020323_038313_C3D0DBFE 
+X-CRM114-Status: GOOD (  10.94  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,38 +150,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 07:45:59AM +0000, Adrian Barnaś wrote:
-> On Thu, Nov 26, 2026 at 01:42:32PM +0200, Mike Rapoport wrote:
-> > > 
-> > > I was wondering if it would be acceptable to create a try_collapse operation
-> > > in set_memory api that would tell the arch code "I will probably not touch
-> > > this anymore for a while, you can collapse if you want". And call it after
-> > > predifined delay from last execmem_cache_restore_rox call.
-> > 
-> > What do you mean by "last execmem_restore_rox"?
-> > How execmem would now that an execmem_restore_rox() is the last one?
-> > 
+Hi Uwe,
+
+On 2026/11/30 16:53, Uwe Kleine-König wrote:
+> Hello,
 > 
-> That was a bit of a shorthand on my part. What I actually meant was
-> scheduling a delayed work and select a reasonable delay that will
-> oportunisticaly trigger after batch module load.
+> On Thu, Aug 27, 2026 at 08:40:12AM +0000, Xianwei Zhao via B4 Relay wrote:
+>> From: Xianwei Zhao<xianwei.zhao@amlogic.com>
+>>
+>> The S4 PWM driver currently gets each channel clock individually with
+>> of_clk_get() and uses a custom cleanup action to release the clocks.
+>>
+>> Use devm_clk_bulk_get_all() instead to retrieve all per-channel clocks
+>> at once. Verify that the number of clocks matches the number of PWM
+>> channels and assign each clock to its corresponding channel.
+>>
+>> This also allows the per-channel clock initialization code to be shared
+>> by Meson PWM variants using one clock per channel.
+>>
+>> Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
+> I applied this patch (after some trivial conflict resulution due to not
+> having the 2nd patch yet) with the indention fix that Alex pointed out
+> and his Review-by: tag to
+> 
+> 	https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git  pwm/for-next
+> 
+> When you respin the series, please make sure your base contains that
+> commit already.
 
-Thanks for the clarification.
-
-Yeah, adding a "collapse" API to set_memory family is something to
-consider along with the other options I suggested in my previous reply.
- 
-> Thanks,
-> Adrian.
-
--- 
-Sincerely yours,
-Mike.
+This patch depends on [2/4], otherwise the build will fail.
 
