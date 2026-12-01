@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 652BE606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B310606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 19:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=33Zba1qB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYUREPh8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vywtAUzX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYknBTKy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lKiHH+Yf0z894le7CeUbaAex8WcVnNpzV7FnxvCv9+8=; b=33Zba1qBZShaqOZtv5Ueon0T7A
-	zX6rW8Lpj9mFLV1Ieg3DWWIJ3pseuPsQvdCvq321xBCyKrFREj0SDEz+PlwMmcl7VENm15oZ0E8a3
-	8MPoHMiPbdRBZW3cEvp9KkvfLarSroeuUSfQm48NTVOUVMZCNcCibclTIzWqCml9DJce5fGt4GH5N
-	hAlXt0tdQLSS1wQbjAKseFIhU+3KeC+c1WaBldzELOYHW8FybHvlCH/fruLvnvq3ELjhM49fq18pF
-	ZiVj5kG0rq27IqYu8yg8jQJCACs+1jhPjFA1Hb4bnGjEgvmr29ZHCJBQhZfUmfEEWJaIDYedsJqNA
-	ZyD3JQSQ==;
+	bh=8VxzNIOmg1H/4ABd9y1qvAp3LMj9QmCg15GKeeIJw2Q=; b=vywtAUzXfP9Fx17b3o3vCsENuG
+	QQXkVA7fxq1cxZ6XAiF5adfuklVG6cXaBqhinn2MM1yUynZgpubv1/Ufp67LBtILsXXEwcHcvWtQ2
+	thOBPSgKH3qYQB5Xmf86NrUSBz9CDjG+GTqTSGetZF+cN7YkFzkI3btV23c9PcHBKPkrUgkNuRDp8
+	alnFY/WSvlORewaaXIUAL7SG3Tvsy6zMcMHZTud194hlZAf0DPSBCCkOH0A7x15YyJ1F2rIZ9U8x/
+	D8oXbOGo0a9v7iQE+h88lR44hYcxzxHvw75JeMYaVc9DpFdix/oUB8jWH05KbqpHXfQDLAp5vQip0
+	5Ky5oLkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTNa-00000009Bih-0iq8;
+	id 1xYTNa-00000009Bir-1AWS;
 	Tue, 01 Dec 2026 19:19:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYTNV-00000009Bfm-0LHo;
-	Tue, 01 Dec 2026 19:19:01 +0000
+	id 1xYTNX-00000009BgR-3jTO;
+	Tue, 01 Dec 2026 19:19:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BCCDF4164B;
-	Tue,  1 Dec 2026 19:19:00 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 83BED44D3C;
+	Tue,  1 Dec 2026 19:19:03 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152740;
-	b=mO96IdqCJSZIT7jGRtQPilFViiNHelc+MXsLHzHnWyWXuRaG2INcxKvQ4jWPzZgADWQy
-	 Fy7gwlTtZPjlVyPAuuSVBn+3VEOrxMq7+pAkKDP4x/KNQfm2PQDBb1QxpaJiPrTYaOXnQ
-	 sBUSrwUYUPOoXmJm0+FZix5QZSbLYMsRHMu8TurFmbdWGy7vLciN1PGeZy6JjHIA8xDiM
-	 1pheiSb2BmAZ/2SfaURcBC0K0X2bBzVNgto1zG5vqFtzL/Rao3OaS8fhjgW6tZV7zxgSN
-	 a9s+FhsFPVAfCvQhLm2EFsNK+87h+6ITURXIPnOqwyGMBNX7FyAX4//YdfmpnalW2Vg==
+	t=1796152743;
+	b=P0df4q2U661K0wKgB8lrjsUInHgExzlP21nLCQno5rd74vBs3RcV8TULCw5i8CwacZZl
+	 h8jfLm9NkebiVLc+kCMIkzMTStvk4aLDbX0B94DZcuIKVGL7fChVjw+zfJjr26sAEFs10
+	 br8KILt5fvyCNeXtaxQjbHFIfqRJIllN/SG/OkV5GP3x/UTtgytl9U90VVBqgmAJYRloJ
+	 muhw+KhEcaU/Tu4cjBz0QmWUtQA2AlBN5CpWxy8M8ZzuO0zqVe7nKkq+tPT6WzRWoxZA5
+	 sW99jYw84zwaSk0eiO2DEnMWTqWw5zW9heSmFjuOzL9rsBK+A26AADpRf/9egbYR2uA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152740;
+	c=relaxed/relaxed; t=1796152743;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lKiHH+Yf0z894le7CeUbaAex8WcVnNpzV7FnxvCv9+8=;
-	b=D8m8zG1h7/ed3qduAVHj2Y2uS65E6twJaJ3DwF3MxfpGb/tZ5G8RRKIlUM8ocG0VqmEi
-	 EzL8TZhm9O5QLvYZ4J2E0vwCmlvtSx07p8S/pK8T9A3wKHcGW3fILmNSTIwVjFM0fwEJf
-	 JBEkx+D1TtUZRLPeFcmyQDyDHVrnwF2stC7Ik+7Iub7N8cXojpkvG6g6ksKGbvhzwh6mv
-	 QGfnAaKJHyiQ+zhONN3mFzt0fA6P0Lfd/hT5Rz7rsTUS5FZ4f8kXlTk7iQwR43DRe0ihT
-	 uA0C+LHdK82ZWti4JdhpSaTjxatHi5SC/fw/GCx8gzEL7nRVbq8uidXfhSyilarr2RQ==
+	bh=8VxzNIOmg1H/4ABd9y1qvAp3LMj9QmCg15GKeeIJw2Q=;
+	b=d+7RmQOn/OJRFS3RvS5PQyUBL9RAWho2rn05Dcge7WMtMhHIgosJt+T/7r8lbDg0mGqK
+	 7DMcG64yOCbApePo/KBoW5rVsbdWQOZIIjvD/+uimek5XCZrDpbagCD05toIhoh/gE55/
+	 cW8mPnUMiNw4sgFfVxQb66FRb7iM5XYkv42FOdTi9vGh8rTloFxyuE5iIi7sEXQPzWdoV
+	 SCHhdm32p6IlsVqCR1Gktn38ZS+AsSAWLeTwB6wohOdviKxG+I1QOHPCEcxZkNKfgkegB
+	 pJzJG2vOJTvmSqMokpEKA58VYogZyS5mRc9m5gEy1raMuKJzIFc75UX4q60+xsI6DYQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EC99B1F00929;
+	by smtp.kernel.org (Postfix) with ESMTPS id EC93C1F0092A;
 	Tue,  1 Dec 2026 19:18:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152740;
-	bh=lKiHH+Yf0z894le7CeUbaAex8WcVnNpzV7FnxvCv9+8=;
+	s=k20260515; t=1796152743;
+	bh=8VxzNIOmg1H/4ABd9y1qvAp3LMj9QmCg15GKeeIJw2Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dYUREPh8Ul5E5HO+wgptNbEni/vY2LFhXeD5/ZPqQiudYi0Ae2m0pLNTSucbec2u2
-	 tKSPmBtqWyGCSPD/0Vr3P2+ByaqbLfNHqv6sXzDasgfv/kvWXDWKbmXPzSFGTo6I+8
-	 fEfOV+CprWLyM8YBjvGpnfDPI6Fh9ao5fLL0UZIKar+Nu+c02vZfkBiKmx2wjhCJ1J
-	 fyHMEEz2l8NF98gPkS5n0ZLqMd0+l+KCZ+ZBY1G9L95ZbMX3pSuEZwrORgpvJ5/GQ4
-	 55XuLZG96QZaB72TDSjDGmoqyZXDRlwtb4pIQxYfPorvqhsS8XInlg706h5yOtchtX
-	 7l5kz1QB56vOQ==
+	b=QYknBTKyEPX0mybVqe9548dkUQAWb3dD7grSlcF+2Ob+BsadT6syUcLk0oi1w3Zxv
+	 fsse79CUahW6vyjupzkrAvtrMOp6mVzKSMK9Mm1/yTAMSmZK3gd0tjZ9cds38jKQv9
+	 RDeEQmNBKWEBAhBhzKJ753+550Zq8S9VQskreO2Rx3YHmuKsVmKrvwzdAw14/dBlK2
+	 ZBpUrlttKidqiHmdkD98N/NQHCCo3IVvd+VGDf6ZgzNNW0c2vQ+CfymGMuRpMthGzH
+	 d+pTNH3VRzM5q/b/xyxJNRr6smHDnHkRUlxgYE1nFL2tVF//Yd695fwuu+oEwgBS7a
+	 ZL1FEsINK0aNA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 129AE4EFB5;
-	Tue,  1 Dec 2026 19:18:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E1DC24EFB2;
+	Tue,  1 Dec 2026 19:18:51 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:17:52 +0400
-Subject: [PATCH 2/2] serial: uartlite: Undo clock and runtime PM setup on
- probe failure
+Date: Tue, 01 Dec 2026 23:17:51 +0400
+Subject: [PATCH 1/2] serial: owl: Disable the clock when
+ uart_add_one_port() fails
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-tty1-v1-2-731a5142143c@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-tty1-v1-1-731a5142143c@mbzuai.ac.ae>
 References: <20261201-s2p-tty1-v1-0-731a5142143c@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-tty1-v1-0-731a5142143c@mbzuai.ac.ae>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -91,13 +91,14 @@ To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-actions@lists.infradead.org, 
+ kernel test robot <lkp@intel.com>, Dan Carpenter <error27@gmail.com>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152730; l=1505;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152730; l=1353;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=il1JU13uXy1vUPLh32L9ZKbTzqXyF4LjMeGxZVV9cHo=;
- b=bPJVms0LpLUmZQIHwsxY1d9BjXkMy9ZdJ1pMZd2DN4McIkoWbmT5mA7xbpmnocqfFkjbFSLv8
- 7znyBV3ZuHSBKXuKxL104WY3ZoNyO6VSMGWHQtNN/NPJ86QeYpwDRZg
+ bh=1S1Qn3f702TwQppKkg0HqL12lsbCFbfO+E8SW0uAPsQ=;
+ b=Hu8QvalKAZZlAKMpP2eKok+7NtZ64TXX/T7oq7OHLURo05P1tFId8vjs7gpi+4/CJ4qPd0AIP
+ xt1IFaKBUOODiN3HBdFYQ8aCRKj9CreoYXshZOQDEaIuZoHKUdgT3sO
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -125,42 +126,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-ulite_probe() enables the clock with clk_prepare_enable() and enables
-runtime PM before it calls ulite_assign(). If ulite_assign() fails,
-for example because the port number is not below ULITE_NR_UARTS, probe
-only drops its usage count and returns the error. The clock is left
-prepared and enabled and runtime PM is left enabled. A later probe of
-the same device then calls pm_runtime_enable() again and gets the
-"Unbalanced pm_runtime_enable!" warning.
+owl_uart_probe() enables the port clock with clk_prepare_enable()
+before it registers the port. If uart_add_one_port() fails, probe
+clears the owl_uart_ports[] slot and returns the error, but the clock
+is left prepared and enabled. owl_uart_remove() is not called after a
+failed probe, so nothing disables it.
 
-When ulite_assign() fails, disable runtime PM, drop the usage count
-without idling the device and disable and unprepare the clock.
+Call clk_disable_unprepare() on this path too, as is already done when
+the clock rate is zero.
 
-Fixes: 14288befeb57 ("tty: serial: uartlite: Add clock adaptation")
-Fixes: 5bbe10a6942d ("tty: serial: uartlite: Add runtime pm support")
+Fixes: abf42d2f333b ("tty: serial: owl: add "much needed" clk_prepare_enable()")
+Reported-by: kernel test robot <lkp@intel.com>
+Reported-by: Dan Carpenter <error27@gmail.com>
+Closes: https://lore.kernel.org/r/202609160937.OilPQS0m-lkp@intel.com/
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- drivers/tty/serial/uartlite.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/tty/serial/owl-uart.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/tty/serial/uartlite.c b/drivers/tty/serial/uartlite.c
-index b9a14dc2f2fd..d2dfdfde72a2 100644
---- a/drivers/tty/serial/uartlite.c
-+++ b/drivers/tty/serial/uartlite.c
-@@ -881,6 +881,13 @@ of_err:
- 	pm_runtime_enable(&pdev->dev);
+diff --git a/drivers/tty/serial/owl-uart.c b/drivers/tty/serial/owl-uart.c
+index 863363ddad00..98e6c1fec66f 100644
+--- a/drivers/tty/serial/owl-uart.c
++++ b/drivers/tty/serial/owl-uart.c
+@@ -713,8 +713,10 @@ static int owl_uart_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, owl_port);
  
- 	ret = ulite_assign(&pdev->dev, id, res->start, irq, pdata);
+ 	ret = uart_add_one_port(&owl_uart_driver, &owl_port->port);
+-	if (ret)
 +	if (ret) {
-+		pm_runtime_disable(&pdev->dev);
-+		pm_runtime_set_suspended(&pdev->dev);
-+		pm_runtime_put_noidle(&pdev->dev);
-+		clk_disable_unprepare(pdata->clk);
-+		return ret;
+ 		owl_uart_ports[pdev->id] = NULL;
++		clk_disable_unprepare(owl_port->clk);
 +	}
  
- 	pm_runtime_mark_last_busy(&pdev->dev);
- 	pm_runtime_put_autosuspend(&pdev->dev);
+ 	return ret;
+ }
 
 -- 
 Git-157)
