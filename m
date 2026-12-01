@@ -2,70 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70488606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3DA606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 10:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NBoVuCul;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5tWDsbt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4f4XdO7p;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctz0jk0T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:Cc
-	:References:In-Reply-To:Subject:To:From:Date:Message-ID:Reply-To:MIME-Version
-	:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0uu9cbH0nmH+hxltPIWr8SnMtnfsHDuCD+OnWB40IPQ=; b=NBoVuCulqZ85t2
-	GrYO2VKKPlvSyYQT9zP/HHVRYYfFYdD7kcFOB4WwUM1fFQdMb3x1Cye0wtFREhmp7tvtEPK/1mwGP
-	/sGPTJUzZFLqP+GBMIsj4qQXnUSEz54y0NfiEbHnQlzWhCuxh9nXN0XGH8wSMJGs3eZQuiV1mMZE0
-	ulXa/SazMt804O//XRbPsE9W4DIg6b5WflQg4WiuT/GAVtcHNIIHS/DCfZzURSBJ9Q29UfynlCutQ
-	AoC1FYRg+cyKxR+yw8j8YV5Nq2u/NZFnCRBpl46Xri+E0QpeWuk/w9aTu67CL1pqsQU6qd3cvkxEb
-	NnqrS+tfYk0Bm6+vt2bg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TMls2m4mDQnGj4UbhrZ8Mr2W79PlZFYdhqdPZmSw8gg=; b=4f4XdO7p2YB20FGe1wkRydW4qu
+	Au6mW29vAAgxJw7r9VKZ2Q17JRmZUnlHIhfjFNNVHZxLGUeLBbjvc854Hq2RBg+Fup0Le7HYenN3z
+	FOTNOuvAwWCU/bw39gHAiD05tIaxYxq9/sbOVx6XzCNJO9EpsKC5D7leGGE0iEvI6ahcdUYLGGmSG
+	BMF/OxOWfyz8icKT+ZHPSNbsyN15jBhR2M1g/n18vsVrqb+TLKMPdjzVtZ25BL04vlKiPz1KuS303
+	e8ftIOKB5t3B7CjICth3N0H05HG6Nygmd8U9J75U+GoU8YToQ2NHSRSpmBEt63SGn/ys9wMuq5Bey
+	7Sw9Z/OA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLIR-00000007R6K-1Oc7;
-	Tue, 01 Dec 2026 10:41:16 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYLIT-00000007R6z-0eFU;
+	Tue, 01 Dec 2026 10:41:17 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYLIQ-00000007R66-0gTE
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 10:41:14 +0000
+	id 1xYLIS-00000007R6L-0ZJG;
+	Tue, 01 Dec 2026 10:41:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 84E3460CB1;
-	Tue,  1 Dec 2026 10:41:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE101F000C1;
-	Tue,  1 Dec 2026 10:41:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 83FB142A1A;
+	Tue,  1 Dec 2026 10:41:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C0971F00893;
+	Tue,  1 Dec 2026 10:41:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121673;
-	bh=0uu9cbH0nmH+hxltPIWr8SnMtnfsHDuCD+OnWB40IPQ=;
-	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=P5tWDsbtqX+HX5W8LnicObMiFdetlCgBHLIANRBJULgaoCE494BuVI9tDSFg8LcrB
-	 6dEOOoM9Nj6Kr1ogZ8yONPGf5+JwTMtGKs7o2DL79ZCvkLC8tU2cmCSz+0nL3QG2lH
-	 xs1bHqJTf6m3wyqk3cAv2QRJ9ko2GJ21Okzbte5sTBxqnRC/qN8nzb5Pukqqojk2Mp
-	 y55HXdPb5OGiveeXtiEkaMtQpxnmiWJODYb/CvKrRuGLtHyIfmOXz1CLJLLKo1TNlr
-	 J7BvDf60GbXTICDoAhKfvZVxqoI5DJP4ZHqjRQTFigtRx25S3TqrbaFhFCrGwpq5UH
-	 U5fuBSDiS2t/w==
-Message-ID: <e0354267d60dc8b557593945300f8f3f@kernel.org>
-Date: Tue, 01 Dec 2026 10:41:10 +0000
-From: "Maxime Ripard" <mripard@kernel.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 22/32] drm/bridge: display-connector: implement
- .get_next_bridge
-In-Reply-To: <20261125-drm-bridge-hotplug-v4-22-822722850492@bootlin.com>
-References: <20261125-drm-bridge-hotplug-v4-22-822722850492@bootlin.com>
-Cc: dri-devel@lists.freedesktop.org, imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, "Andrzej
- Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Dmitry
- Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson" <dianders@chromium.org>, "Fabio
- Estevam" <festevam@gmail.com>, "Frank Li" <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian
- Ray" <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan
- Teki" <jagan@amarulasolutions.com>, "Javier Martinez Canillas" <javierm@redhat.com>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Jessica Zhang" <jesszhan0024@gmail.com>, "Jonas
- Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Marek
- Vasut" <marex@denx.de>, "Maxime Ripard" <mripard@kernel.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Robert
- Foss" <rfoss@kernel.org>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Simona
- Vetter" <simona@ffwll.ch>, "Stefan Agner" <stefan@agner.ch>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Thomas Zimmermann" <tzimmermann@suse.de>
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796121675;
+	bh=TMls2m4mDQnGj4UbhrZ8Mr2W79PlZFYdhqdPZmSw8gg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ctz0jk0TRoxPXX3wW2I60S1/PmXNKte7fTEzfxKEuZ3BTJtrV2++Dw29suwc4Hile
+	 iPnCHC8I7iz6PrqSshhh/calQWYHoEHpeZb7npMdxXVY6Hmb2DyocRlajoRnBcLy1W
+	 HoApnDcR07rmLLbOYeFZrOIcgCfDwd/MPDaEe3tDgADljrXd3mXSxTJRKoplasszks
+	 U7xARdOr0uD54busmwepNxUmQiW6RCKYOEMfufQK+UVdCFDKMr6X5N6m2fbRZuCG5b
+	 50j86ZKorxEQzue69laA+mJkkBcHd8WAsV4cIwZY/BMNSFpYPOl1NlS49+G76Tx0u2
+	 apE9JTB5eT5xA==
+Date: Tue, 1 Dec 2026 10:41:04 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Eric Curtin <eric.curtin@docker.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Anshuman Khandual <anshuman.khandual@arm.com>, 
+	Ard Biesheuvel <ardb@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, Greg Marsden <greg.marsden@oracle.com>, 
+	Ivan Ivanov <ivan.ivanov@suse.com>, Kalesh Singh <kaleshsingh@google.com>, 
+	Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Matthias Brugger <mbrugger@suse.com>, Miroslav Benes <mbenes@suse.cz>, Will Deacon <will@kernel.org>, 
+	Vlastimil Babka <vbabka@suse.cz>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Guo Ren <guoren@kernel.org>, 
+	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, linux-csky@vger.kernel.org
+Subject: Re: [RFC PATCH v2 00/43] Boot-time page size selection for arm64
+ (core)
+Message-ID: <aw6dC1gQL9qK9LDK@gremlin>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,22 +77,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-On Wed, 25 Nov 2026 18:50:35 +0100, Luca Ceresoli wrote:
-> This bridge never has a next bridge. Add get_next_callback func to expose
-> this.
->=20
-> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+(Please always refresh emails, David for instance has not been at redhat
+for a while now, updated that one at least :)
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+On Tue, Dec 01, 2026 at 01:51:32AM +0000, Eric Curtin wrote:
+> From: Eric Curtin <eric.curtin@docker.com>
+>
+> This is a continuation of Ryan Roberts's boot-time page size selection
+> series [1]. I have rebased it onto v7.4-rc5, folded in the feedback from
+> the v1 thread and Ryan's v2 work-in-progress branches [2], and split it
+> up as Ryan proposed. This posting is the core: the PAGE_SIZE_MIN/MAX
+> infrastructure, the mm and kernel changes it needs and the arm64
+> implementation. The conversions of individual subsystems and drivers
+> (fs, net, sound, drm, block, ...) follow as separate series to the
+> relevant maintainers; they only depend on patch 1. Ryan, I hope you are
+> happy for me to carry this forward; shout if you would rather post it
+> yourself.
 
-Thanks!
-Maxime
+Thanks.
+
+Speaking generally, in mm we expect people to gradually build their way
+towards larger changes before we'd consider more invasive changes.
+
+I therefore wouldn't recommend taking a previously sent RFC and re-sending
+it yourself :) This is obviously even moreso the case given that LLM
+tooling now makes this kind of task fairly trivial.
+
+This work previously got stalled, as I gather (Ryan can correct me :),
+because drivers also need updating to reflect the change.
+
+So it moving forward would require a concerted community-wide effort, which
+given on-list volume in mm and more generally I can't imagine is likely to
+happen any time soon.
+
+Finally, mm is in 'firefighting mode' [0] so we're not taking major changes
+currently.
+
+--
+Cheers, Lorenzo
+
+[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
 
