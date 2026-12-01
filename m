@@ -2,72 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B770606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 23:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0271D606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 23:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jjUTX9VG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgatPSI7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QSsQ8w0I;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GHl12WPn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=; b=jjUTX9VG6yaeLG+pyy9703550e
-	gzWWa2qRNx+93+i/To564k1fYAtU8HWG96b8KFWAzrOwJgzNnZZgDrk2ucoFgqZcnrE8xvHD6JkYb
-	k7OfrgUxNeXGevhFaikxoUPVR/N+AYYLy83iOlw4CdMlZVAdVj9uwKK/Q35M2JCKLIXIdZsa59jKi
-	Absd+yst5Pk04sqvLMWI3tCB4vWw19a9+Rv6Wyuhvmf2zBqs4Sw/VMNfZAhNEF7nKfxOtDy/7r+eV
-	zBTdnn2xoAwd6wylixWO/CYaXvI14+oYvHYMUmcFyTjDe435pZa9Df4h4kYlpeKL3wlIjyghbY16l
-	blEkN+/w==;
+	bh=b4qANDqHnQUbN4HxlJf+UgbacVjRCMOAJLQBlogjlqk=; b=QSsQ8w0I3apYP/QWvXf+vImi/s
+	03rslLC2H94M3vW4Pm8LOTpvpOgYBkVP54KVRwJKMUPmOqAa470d6ERJaiGEPS2MhDe1J5/FCL98S
+	qWcQt4icRZGP1y5z68PtxAyh6Oxtourr4bfpU+GEqRUBNKFFhzTChmjA/ObBzJaSddmYXayPtFaf6
+	uff3p+xGWCAAmLSbhy/Ru54Rtl56773YOL8S7KI2JCs7FtMlUgCJxtzBYFP5XgGIBMdLXo177RL8m
+	NinpzFE4rl0QLPvh5v4oA5k3OjyhFYsNV7W8v062pivuydgtwfDaje40KpshzX0L7mVOoHSmR9+s/
+	/N1m/DPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYX1b-00000009cg1-2sUk;
-	Tue, 01 Dec 2026 23:12:39 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYX4O-00000009d20-0vkL;
+	Tue, 01 Dec 2026 23:15:32 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYX1a-00000009cfb-0DWm;
-	Tue, 01 Dec 2026 23:12:38 +0000
+	id 1xYX4M-00000009d1o-3BH5
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 23:15:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 89EF64245F;
-	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E9A1F00893;
-	Tue,  1 Dec 2026 23:12:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E7C35611FF;
+	Tue,  1 Dec 2026 23:15:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5AAB1F000C1;
+	Tue,  1 Dec 2026 23:15:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796166757;
-	bh=w7pi+9rKtOkgho6pQSlRPJTDxmfUJFeC6HV7ugGsZzY=;
+	s=k20260515; t=1796166929;
+	bh=b4qANDqHnQUbN4HxlJf+UgbacVjRCMOAJLQBlogjlqk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UgatPSI71cF6TQ1FaJaGv+vSj+/4u2i3hbXNLOCbiBBVYhp4SrHU2plSkBsfoGXJ8
-	 SW1hUIKY6o7xWKYLdJWxZ8zJ003JR2nK8OLdaY06WahuKg1F1rDuwfD2O3tvVHSMHi
-	 TX0rpRisrskj5vivD5PV5LhFqgbgOF9oXnpLTiaWTgrp6DRf2EieuB5lJLqoYv+Yo5
-	 QAiT77w3Puzdj+S5iyhrZ7mSdTbvt8iUSMMlACyTY/cK1Ojp9hzJ77llgDCrH0rYzM
-	 hJSMJC59YpqI5s+SMMMSovgHN5WBEQh+EbgpzSVUvJIRurJ6b1TqOt4C24X4aiW3e5
-	 XNA2RBKxzxEXw==
-Date: Tue, 1 Dec 2026 17:12:34 -0600
+	b=GHl12WPnUkco4O9hRrEMVPfNzIb573RhRAq2wI+tYZB/vteiXA0YNv0fAGnmaYxlf
+	 2XeUpy+JTXBTqkz5piurcrmIIR6IbtixMMVGVKvFwNDQsurWRMRlvBrTdBFDt2ECr0
+	 ESDlGQgYnKWQznrnRa5fL8c7WUPdFyz1kngvRK84aZVFQCtzS9m180Zl5X8OOJmuha
+	 ciqGSHH6DrldfR9F5XBNV8yDxSCA59lx3IVxNa262QMOJ5a9wTpcjoxTg2xPCqOuSh
+	 tNrE6VVm7iepBIkcipc8ESpSpBjmMpd4iUP6BMYhfC9E7pzU/qPWujFQyf1DT3IEmC
+	 xdSUIFxk/RYog==
+Date: Tue, 1 Dec 2026 17:15:21 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
-Cc: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+To: Michael Reeves <michael.reeves077@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, Sven Peter <sven@kernel.org>,
+	linux-kernel@vger.kernel.org, Stephen Boyd <sboyd@kernel.org>,
+	Neal Gompa <neal@gompa.dev>, Lee Jones <lee@kernel.org>,
+	mfd@lists.linux.dev, Sasha Finkelstein <k@chaosmail.tech>,
+	Conor Dooley <conor+dt@kernel.org>, asahi@lists.linux.dev,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, Lee Jones <lee@kernel.org>,
-	linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Navid Ghahremani <ghahramani.navid@gmail.com>, mfd@lists.linux.dev,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-phy@lists.infradead.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/6] dt-bindings: soc: zte: Document zx297520v3 socsys
- controller
-Message-ID: <179616675409.512727.6767348342744799700.robh@kernel.org>
-References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
- <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
+	Janne Grunau <j@jannau.net>, Abel Vesa <abelvesa@kernel.org>,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: mfd: apple,smc: Add t8122-smc compatible
+Message-ID: <179616692071.526034.6276712327130238682.robh@kernel.org>
+References: <20261121-t8122-smc-dt-v1-0-898f3f5d6228@gmail.com>
+ <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261120-zx29usb-v1-1-b0433258e51b@gmail.com>
+In-Reply-To: <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,58 +83,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 20 Nov 2026 22:20:50 +0300, Stefan Dösinger wrote:
-> The best way to sum up this controller is probably "misc". ZTE probably
-> put everything they didn't bother to put in its own mmio area here.
-> Documentation in ZTE's sources is very sparse and even the blobs only
-> touch a handful of registers.
+On Sat, 21 Nov 2026 08:34:16 +0000, Michael Reeves wrote:
+> From: Janne Grunau <j@jannau.net>
 > 
-> The controller contains power controls, resets, DMA multiplexing,
-> auxiliary USB phy controls, i2s controls, the proprietary DSP boot
-> address and many others.
+> Add the apple,t8122-smc compatible for the System Management Controller
+> on the Apple M3 (T8122) SoC, which is compatible with apple,t8103-smc.
 > 
-> For power controls I could confirm that the USB/HSIC and a GSM-related
-> controls work. There are 5 bits mentioned in ZTE's kernel though and
-> there is a second register that is used in a very similar fashion by the
-> LTE blob.
-> 
-> For the Ethernet PHY reset register there are 5 settable bits,
-> but only one of them produces an understood effect. I am using
-> reset-cells=1 because it is likely some of the other bits have an actual
-> meaning.
-> 
-> Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
-> 
+> Signed-off-by: Janne Grunau <j@jannau.net>
+> Signed-off-by: Michael Reeves <michael.reeves077@gmail.com>
 > ---
-> 
-> ZTE uses the name "SOC_SYS" in their downstream kernel. I am not
-> particularly thrilled by that name, but couldn't come up with a better
-> one yet. I am open to suggestions
-> 
-> I do not want to commit to exposing the GSM related bits as power
-> domains just yet, so no handle for them is defined in this binding. They
-> are inside the RST/ISO/PWR registers just like their USB counterpart,
-> but the PWR bit does nothing and the client driver will have to assert
-> and deassert the reset to wake up the hardware. This is easier to do
-> with a reset controller than a power domain. The ISO bit kinda works
-> though, so I can't just pretend they are standalone resets.
-> 
-> The hardware behind the GSM bits has a self-arming watchdog. After
-> 2.5ms it puts itself into a broken state and can only be recovered by
-> asserting and deasserting the reset in socsys. Like almost everything on
-> this board it is enabled on boot, so the client driver needs to assert
-> and deassert the reset before touching it.
-> 
-> How much documentation is appropriate in the binding .yaml? I want to
-> document the identified registers *somewhere*, and since the yaml lives
-> in Documentation/ I put it there. I do understand though if the Linux
-> kernel doesn't want to be a backup SoC datasheet.
-> ---
->  .../bindings/soc/zte/zte,zx297520v3-socsys.yaml    | 100 +++++++++++++++++++++
->  MAINTAINERS                                        |   1 +
->  include/dt-bindings/power/zte,zx297520v3-socsys.h  |  11 +++
->  include/dt-bindings/reset/zte,zx297520v3-reset.h   |   2 +
->  4 files changed, 114 insertions(+)
+>  Documentation/devicetree/bindings/mfd/apple,smc.yaml | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
