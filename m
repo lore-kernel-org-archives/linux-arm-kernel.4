@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DD4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:29:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CDEF606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 11:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GzmiwCVn;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CTjyYmmS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lux9pNKd;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2TWdUgl9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yLV+NEcYVnZRuowuu3itdQsN2WGc8bsLusxhxGuiZ9M=; b=GzmiwCVnLcSplB
-	XfRGidkDUekyNzL5eL7qsDzpzEg52AvY32GfUwqhOR4fbo3D85JKZN4iaXNsbP+VQ/qwQ25PCDWn5
-	Q8g9LLAHXeYIjfU4xCzg3XMq21RDBZHNOK09eYiw4HwvK2DdUHQQ5vBj6gu+CZZ0GWsIXRhsYJI4B
-	emtnlt5UgZ3/bh7CTZi0J9ke04vnnqV1hZ944LdUfxBJJWtmKBSJ8JMva1B79zElPY3Nzja4gpiUi
-	oZzpqB3EbiUPnuXfqcq8tSRj/0W0vyl0iIBqfx3QPWNH4umNAzRWNA1I9qcBql5lqScNhedhtmRMi
-	E67v2oZDRBTNHIufeKBg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mWRAdzdvsnkbHngy4ZVJd7BrD/5giMelKXKIlfXP2N4=; b=lux9pNKds50bGc+ekQIB7OrAC3
+	m5KrjOXsH4WAJeVV3p4lADTRrH61wZUK7vy7DnT82ZQs2afTEjTWDcVduZYva6CJwkgLEw3tu6dpr
+	2r33eUVyIM7OocDTP4DRANbboXAnV9hfwH7lzFwuU1oT1UnI/nURfmSU7xOn2ENmkMVXq9CPUPNok
+	4dBsLUdPyFc3qa6Ool9txezhaLtJx54JeFW91ldsbIBZMT8TV1x8ghqT0hXzbcDAbMjGb1A0XwJYI
+	P/gurV+P1gr7tp5ck0gYqhQHKaRjNXKVCQQVGm5C96HDSr9WI20zXR8alMLvoJVMMvwAYiHuVH20M
+	8HhJgyKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM2n-00000007alb-3XRr;
-	Tue, 01 Dec 2026 11:29:15 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xYM32-00000007arV-2ppK;
+	Tue, 01 Dec 2026 11:29:25 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYM29-00000007aSc-2FEt
+	id 1xYM27-00000007aSS-1bbv
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 01 Dec 2026 11:28:54 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id DE03C1A188F;
-	Tue,  1 Dec 2026 11:28:26 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D1288C2B9C6;
+	Tue,  1 Dec 2026 11:28:34 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B31C8603CB;
-	Tue,  1 Dec 2026 11:28:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CDBF311EA1543;
-	Tue, 01 Dec 2026 12:28:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 367F0603CB;
+	Tue,  1 Dec 2026 11:28:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1552911EA13F4;
+	Tue, 01 Dec 2026 12:28:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796124505; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=yLV+NEcYVnZRuowuu3itdQsN2WGc8bsLusxhxGuiZ9M=;
-	b=CTjyYmmSoHr+E6IgXAlc5FnjAvWD6aIswE1j1F1pHpbuUNHPeo9wO6Ro3sH5lyXap6neFm
-	MJ69HVmKlR8l5YZ8wEieDrsb3TUkYb4D0ATEA8Lo9JEpuZ6fMvoo93LtqkSQxY4QRY8WCc
-	CAcWgduSWrVqwlwnwHCFGjigHt3fyO/vu5TEdwmeNUfCNsPiwTLNTlz4q0eSFJURdwAxpW
-	xzSfVm6jm/qPBf0jPAsDcFkE8GYYtGFSII3SnL9X+1vUy//XDAGkLc9Avs7ailnswWcpCL
-	ungvQyvD5fksB0qrnjjIsKJkEfwVP5rnuAUo73g616QyWFXaZvbWGAxrI1i6sw==
+	t=1796124499; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=mWRAdzdvsnkbHngy4ZVJd7BrD/5giMelKXKIlfXP2N4=;
+	b=2TWdUgl9wd5T4jBwFL131op9G3Eq9GKDPacrSH2fkybUQGoO6/e4xlQ6RLR9YND1RTnFMZ
+	8rXnAwuAA4nL2+4ysYV8YW9XXm/LfK44FdbjDpOVqf4BcKfqhLdLsotwSa2zoxULSI3XVo
+	QpvH97bjPHuXiSOBvzoLLuk2mGzzLpNxUzgA8hdmnzhmt+R7/rCLEpyF4biBeLB5DjxUtq
+	3V/ZHmMwXKcrQchSplV8dNvvCZCoXUzr1mEMyvFt3kvFPVQNRZ10wkF6fGja5YMntVLZIC
+	luHabai0aZHEroCTCBDg9sS4C3O0H3uuyXUw5M+hCQU+bn6TlnKN5mxxbAT0gg==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>
 Cc: Rob Herring <robh@kernel.org>,
@@ -57,19 +57,17 @@ Cc: Rob Herring <robh@kernel.org>,
 	George Cherian <gcherian@marvell.com>,
 	Sujeet Baranwal <sbaranwal@marvell.com>,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v5 2/2] mailbox: marvell-mhu: add Marvell MHU driver
-Date: Tue,  1 Dec 2026 12:28:04 +0100
-Message-ID: <20261201112804.92793-2-paul.cercueil@bootlin.com>
+Subject: [PATCH v5 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Tue,  1 Dec 2026 12:28:03 +0100
+Message-ID: <20261201112804.92793-1-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201112804.92793-1-paul.cercueil@bootlin.com>
-References: <20261201112804.92793-1-paul.cercueil@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_032836_492773_5BD74388 
-X-CRM114-Status: GOOD (  30.42  )
+X-CRM114-CacheID: sfid-20261201_032836_415634_8543E97D 
+X-CRM114-Status: GOOD (  16.40  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,10 +89,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: George Cherian <gcherian@marvell.com>
 
-Add support for Message Handling Units on Marvell OcteonTx and OcteonTx2
-platforms. The module uses mailbox controller interface to provide
-communication between SCP and AP using SCMI protocol over a single
-shared memory communication channel.
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
 Signed-off-by: George Cherian <gcherian@marvell.com>
 Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
@@ -102,331 +98,108 @@ Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
 Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 ---
 
-v5:
- - Probe driver using the base compatible string
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
 
-v4:
- - Use readq / writeq instead of ioread64 / iowrite64, which aren't
-   available on every arch.
-
-v3:
- - Request an interrupt vector of exactly 3 interrupts
- - Pass IRQF_NO_AUTOEN to devm_request_irq()
- - Invert success condition of mrvl_mhu_last_tx_done()
+v3-v4: No change
 
 v2:
- - Add Kconfig dependency on PCI
- - Order includes properly
- - Remove duplicated macros
- - Pass a pointer to the "mhu" variable to mrvl_mhu_setup_irq(), instead
-   of getting it from drvdata. Then we don't even need to set drvdata.
- - Use devm functions unconditionally. This fixes an issue where
-   pci_free_irq_vectors() was called while IRQs were still in place.
-   It also allows to drop mrvl_mhu_remove().
- - Use pcim_iomap_region() instead of pcim_request_region() +
-   pcim_iomap().
- - Enable IRQ in .startup(), disable it in .shutdown().
- - ACK the IRQ after calling mbox_chan_received_data()
- - Fix register used for polling TX done
- - Clean up macros
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
 ---
- MAINTAINERS                   |   1 +
- drivers/mailbox/Kconfig       |  11 ++
- drivers/mailbox/Makefile      |   2 +
- drivers/mailbox/marvell_mhu.c | 237 ++++++++++++++++++++++++++++++++++
- 4 files changed, 251 insertions(+)
- create mode 100644 drivers/mailbox/marvell_mhu.c
+ .../bindings/mailbox/marvell,mhu.yaml         | 63 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
 
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..43f1d5fa5b4c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Message Handling Unit
++
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  This driver exposes AP-SCP Message Handling Unit to the system, providing
++  the mailbox communication mechanism to the system, with the intention
++  of plugging into the SCMI framework. It is designed to work with Marvell
++  OcteonTX and OcteonTX2-based platforms.
++  The mailbox has no other usage than SCMI communication. In case of
++  configurations running without SCMI support it should be disabled.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - marvell,octeontx-mhu
++          - marvell,octeontx2-mhu
++          - marvell,cn10-mhu
++      - const: marvell,mhu
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    ecam {
++        #address-cells = <3>;
++        #size-cells = <2>;
++
++        mailbox@1c,0 {
++            compatible = "marvell,octeontx2-mhu", "marvell,mhu";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 8f6f98acc8fc..06c49bef8390 100644
+index 65e8a4b5c90b..8f6f98acc8fc 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -15830,6 +15830,7 @@ M:	Sujeet Baranwal <sbaranwal@marvell.com>
- M:	George Cherian <gcherian@marvell.com>
+@@ -15825,6 +15825,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
  S:	Maintained
- F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-+F:	drivers/mailbox/marvell_mhu.c
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
  
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
  MARVELL MV643XX ETHERNET DRIVER
  M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
-index ab869769e278..62744399cdb8 100644
---- a/drivers/mailbox/Kconfig
-+++ b/drivers/mailbox/Kconfig
-@@ -195,6 +195,17 @@ config MAILBOX_TEST
- 	  Test client to help with testing new Controller driver
- 	  implementations.
- 
-+config MARVELL_MHU
-+	tristate "Marvell Message Handling Unit"
-+	depends on (ARM64 || COMPILE_TEST) && 64BIT
-+	depends on PCI && OF
-+	help
-+	  This driver adds support for Marvell MHU controller.
-+	  The MHU mailbox is used by SCMI for OcteonTX and OcteonTX2
-+	  to control various aspects of platform operation like cpufreq
-+	  or sensors. The controller supports single channel to SCP.
-+	  Say Y here to build this module. If unsure say N.
-+
- config POLARFIRE_SOC_MAILBOX
- 	tristate "PolarFire SoC (MPFS) Mailbox"
- 	depends on HAS_IOMEM
-diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
-index 45dc59bb3e7f..83b26e7bbd27 100644
---- a/drivers/mailbox/Makefile
-+++ b/drivers/mailbox/Makefile
-@@ -49,6 +49,8 @@ obj-$(CONFIG_BCM_PDC_MBOX)	+= bcm-pdc-mailbox.o
- 
- obj-$(CONFIG_BCM_FLEXRM_MBOX)	+= bcm-flexrm-mailbox.o
- 
-+obj-$(CONFIG_MARVELL_MHU)	+= marvell_mhu.o
-+
- obj-$(CONFIG_POLARFIRE_SOC_MAILBOX)	+= mailbox-mpfs.o
- 
- obj-$(CONFIG_MCHP_SBI_IPC_MBOX)		+= mailbox-mchp-ipc-sbi.o
-diff --git a/drivers/mailbox/marvell_mhu.c b/drivers/mailbox/marvell_mhu.c
-new file mode 100644
-index 000000000000..8c390c9fcb65
---- /dev/null
-+++ b/drivers/mailbox/marvell_mhu.c
-@@ -0,0 +1,237 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Marvell Message Handling Unit
-+ *
-+ * Copyright (c) 2023, 2026 Marvell
-+ */
-+
-+#define DRIVER_NAME	"marvell-mhu"
-+
-+#define pr_fmt(fmt)	DRIVER_NAME ": " fmt
-+
-+#include <linux/acpi.h>
-+#include <linux/device/devres.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/mailbox_controller.h>
-+#include <linux/pci.h>
-+
-+#define SCP_INDEX	0x0
-+#define DEV_AP0		0x2
-+#define SCP_TO_AP_INTERRUPT	2
-+#define INT_VECS	3
-+
-+#define XCP_ADDR(offt, xcp_core, device_id) \
-+	((offt) | ((uint64_t)(xcp_core) << 36) | ((uint64_t)(device_id) << 4))
-+
-+#define DEV_TO_XCP_MBOX_LINT(xcp_core, device_id)  \
-+	XCP_ADDR(0x000E1C00, xcp_core, device_id)
-+
-+/* The transmit interrupt status register */
-+#define AP0_TO_SCP_MBOX_LINT    DEV_TO_XCP_MBOX_LINT(SCP_INDEX, DEV_AP0)
-+
-+/*
-+ * Doorbell-Register: XCP(0..1)_DEV(0..7)_XCP_MBOX
-+ * Communication data from devices to XCP. When written, sets
-+ * XCP(0..1)_DEV(0..7)_XCP_MBOX.
-+ * PS: it doesn't matter what is written into this register,
-+ * Attempting to writing 'anything' would cause an interrupt
-+ * to the target!
-+ */
-+#define DEV_TO_XCP_MBOX(xcp_core, device_id) \
-+	XCP_ADDR(0x000E1000, xcp_core, device_id)
-+
-+/* AP0-to-SCP doorbell */
-+#define AP0_TO_SCP_MBOX         DEV_TO_XCP_MBOX(SCP_INDEX, DEV_AP0)
-+
-+/*  Register offset: Enable interrupt from SCP to AP */
-+#define XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(xcp_core, device_id) \
-+	XCP_ADDR(0x000D1C40, xcp_core, device_id)
-+
-+#define SCP_TO_AP0_MBOX_RINT_ENA_W1S XCP_TO_DEV_XCP_MBOX_RINT_ENA_W1S(SCP_INDEX, DEV_AP0)
-+
-+/* Rx interrupt from SCP to Non-secure AP (linux kernel) */
-+#define XCP_TO_DEV_MBOX_RINT(xcp_core, device_id) \
-+	XCP_ADDR(0x000D1C00, xcp_core, device_id)
-+
-+/* The receive interrupt status register */
-+#define SCP_TO_AP0_MBOX_RINT  XCP_TO_DEV_MBOX_RINT(SCP_INDEX, DEV_AP0)
-+
-+struct mrvl_mhu {
-+	/* SCP link information */
-+	void __iomem *base; /* tx_reg, rx_reg */
-+
-+	int irq;
-+
-+	struct mbox_controller ctrl;
-+	struct mbox_chan chan;
-+};
-+
-+static irqreturn_t mrvl_mhu_rx_interrupt(int irq, void *p)
-+{
-+	struct mrvl_mhu *mhu = p;
-+	u64 val;
-+
-+	/* Read interrupt status register */
-+	val = readq_relaxed(mhu->base + SCP_TO_AP0_MBOX_RINT);
-+	if (val) {
-+		/* Poke mbox */
-+		mbox_chan_received_data(&mhu->chan, (void *)&val);
-+
-+		/* Clear the interrupt */
-+		writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT);
-+
-+		return IRQ_HANDLED;
-+	}
-+
-+	return IRQ_NONE;
-+}
-+
-+static int mrvl_mhu_send_data(struct mbox_chan *chan, void *data)
-+{
-+	const u64 doorbell = 0xff;  /* Arbitrary value, SCP requires a value */
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* signal SCP */
-+	writeq(doorbell, mhu->base + AP0_TO_SCP_MBOX);
-+
-+	return 0;
-+}
-+
-+static bool mrvl_mhu_last_tx_done(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+	u64 status;
-+
-+	status = readq(mhu->base + AP0_TO_SCP_MBOX_LINT);
-+
-+	return status == 0;
-+}
-+
-+static int mrvl_mhu_startup(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* Enable interrupts only if there is client for data */
-+	writeq_relaxed(1ul, mhu->base + SCP_TO_AP0_MBOX_RINT_ENA_W1S);
-+
-+	enable_irq(mhu->irq);
-+
-+	return 0;
-+}
-+
-+static void mrvl_mhu_shutdown(struct mbox_chan *chan)
-+{
-+	struct mrvl_mhu *mhu = chan->con_priv;
-+
-+	/* Could be using SCP_TO_AP0_MBOX_RINT_DIS_W1S if we knew where it was */
-+	disable_irq(mhu->irq);
-+}
-+
-+/* Define operations related to mbox */
-+static const struct mbox_chan_ops mrvl_mhu_chan_ops = {
-+	.startup = mrvl_mhu_startup,
-+	.shutdown = mrvl_mhu_shutdown,
-+	.send_data = mrvl_mhu_send_data,
-+	.last_tx_done = mrvl_mhu_last_tx_done,
-+};
-+
-+static void mrvl_mhu_free_irq_vector(void *pdev)
-+{
-+	pci_free_irq_vectors(pdev);
-+}
-+
-+static int mrvl_mhu_setup_irq(struct mrvl_mhu *mhu, struct pci_dev *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	int ret, nvec;
-+
-+	nvec = pci_alloc_irq_vectors(pdev, INT_VECS, INT_VECS, PCI_IRQ_MSIX);
-+	if (nvec < 0)
-+		return nvec;
-+
-+	ret = devm_add_action_or_reset(dev, mrvl_mhu_free_irq_vector, pdev);
-+	if (ret)
-+		return ret;
-+
-+	mhu->irq = pci_irq_vector(pdev, SCP_TO_AP_INTERRUPT);
-+	if (mhu->irq < 0)
-+		return mhu->irq;
-+
-+	return devm_request_irq(dev, mhu->irq, mrvl_mhu_rx_interrupt,
-+				IRQF_NO_AUTOEN, "mvl-mhu", mhu);
-+}
-+
-+static const struct of_device_id mrvl_mhu_dt_ids[] = {
-+	{ .compatible = "marvell,mhu" },
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(of, mrvl_mhu_dt_ids);
-+
-+#define PCI_DEVICE_ID_CAVIUM_OCTEON_MHU	0xa067
-+static const struct pci_device_id mrvl_mhu_ids[] = {
-+	{ PCI_VDEVICE(CAVIUM, PCI_DEVICE_ID_CAVIUM_OCTEON_MHU) },
-+	{ 0 },
-+};
-+MODULE_DEVICE_TABLE(pci, mrvl_mhu_ids);
-+
-+static int mrvl_mhu_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mrvl_mhu *mhu;
-+	int ret;
-+
-+	/* Only support PCI devices with a corresponding OF node. */
-+	if (!dev->of_node)
-+		return -ENODEV;
-+	if (!of_match_node(mrvl_mhu_dt_ids, dev->of_node))
-+		return -EINVAL;
-+
-+	mhu = devm_kzalloc(dev, sizeof(*mhu), GFP_KERNEL);
-+	if (!mhu)
-+		return -ENOMEM;
-+
-+	mhu->chan = (struct mbox_chan) {
-+		.con_priv = mhu,
-+	};
-+
-+	mhu->ctrl = (struct mbox_controller){
-+		.chans = &mhu->chan,
-+		.num_chans = 1,
-+		.txdone_poll = true,
-+		.txpoll_period = 100,
-+		.ops = &mrvl_mhu_chan_ops,
-+		.dev = dev,
-+	};
-+
-+	ret = pcim_enable_device(pdev);
-+	if (ret)
-+		return ret;
-+
-+	mhu->base = pcim_iomap_region(pdev, 0, DRIVER_NAME);
-+	if (IS_ERR(mhu->base))
-+		return PTR_ERR(mhu->base);
-+
-+	/* Configure IRQ from SCP to AP */
-+	ret = mrvl_mhu_setup_irq(mhu, pdev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_mbox_controller_register(dev, &mhu->ctrl);
-+}
-+
-+static struct pci_driver mrvl_mhu_driver = {
-+	.name = DRIVER_NAME,
-+	.id_table = mrvl_mhu_ids,
-+	.probe = mrvl_mhu_probe,
-+	.driver = {
-+		.name = DRIVER_NAME,
-+		.of_match_table = mrvl_mhu_dt_ids,
-+	},
-+};
-+module_pci_driver(mrvl_mhu_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Marvell Message Handling Unit");
-+MODULE_AUTHOR("Sujeet Baranwal <sbaranwal@marvell.com>");
-+MODULE_AUTHOR("George Cherian <gcherian@marvell.com>");
+ L:	netdev@vger.kernel.org
 -- 
 2.47.3
 
