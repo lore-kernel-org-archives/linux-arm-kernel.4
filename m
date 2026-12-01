@@ -2,110 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F61606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:20:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43521606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 13:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2NZ9+a8c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9FRwb3e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hsCh0ZCx;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tg0sz1W3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=MqbLvGjSKTSSjPHXW4iW6pK3Fb33BfGnjUt9cFqQ8Qo=; b=2NZ9+a8c3BXcLHcKCofzBPPqwF
-	r2IA1ZhElQWtsU7F7Myd/Uzo/sy6jOxOxB877tk+zkI5dbVSbrHAoDZu1SiNDMSqmtYtlMc372JqD
-	P/lhhcw0HftEEU8UHrEZk8nAE/MCRrqxQ9SRGkym/Bf/kiYF0Bm8SD3F+1viF6UekKnav1qxadZz1
-	lT9YcfkUgVAAEVg5/HJRCGALihFmV4KPjY6J4GzXFsYGG1HRA0ZMhp+pRffWY1iQY/JagzQMW6kH/
-	ivzK81jceBx+soi9ln6ptqpdep3s84CRFPW2TGzl+qyeB0PR15h2gxN2lcddVYkaW1VQ4LNRSP2wu
-	793eUmsQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=KDTnj7+Aw2W2F6tnDXtAGfUU0KSZQ9Oy9xwJ/nArbck=; b=hsCh0ZCxLyP6JS
+	p3CR2eEsaZdCbRwA0BbL9WRXAh07DbQ9mhy2z9DQRdSW6cDdAqLEdH+fsMqNisGY69RTXVgt+iM0w
+	/5bsk0W6hB0E4+Vz25zNBm5p9IDUBXXoKvp7sLqS8yFNtUwPjTrVqSWmglCCu0dho7w4MCX5r10d7
+	sH8h4dOiMNCGTMtihFrYzSplXjpjeJ95PD3Z1A1590uL92Ktmbzrq9bEPo45ljRwLxn0LLYefbdoi
+	CR2lacLB6KXRcjmSXHUHp4MQAvV1b6GZepUNTCehUm1uBrwmc6MVoC75c22nFjlZwB4f/eRSe4Hmh
+	FsoFemq9y21+cl70jJKA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNlt-00000008DhV-2eBH;
-	Tue, 01 Dec 2026 13:19:49 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYNm0-00000008Dsc-32Dt;
+	Tue, 01 Dec 2026 13:19:56 +0000
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYNlr-00000008DfP-1HAv;
-	Tue, 01 Dec 2026 13:19:48 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 13F72403C2;
-	Tue,  1 Dec 2026 13:19:47 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796131186;
-	b=lo1BK1y1ZevOt4ASZDtthpX2INpYii4vpawTcg1r/iYyPWengCAhy+ibkZHMdIDH/Yz9
-	 oydpL7frl+Kq8VmoKYQtgtcuLcbdqNd9x8TvNJc0vbD72v+FigSc9SjtCn1qeamoGfk43
-	 lKPSYAXNGqYPw/w0qTgDHwkoQNvMK3ZSHXyL1JiOLXFVXJFhZ6YeaGHTvUAaN5aBzzr2y
-	 iLoQpdhOeIu69QGL+aRcep+gyP7D6ohmw2eOW/AYfxQyeWnTSmdaV13DMQAONO19V/vur
-	 T0mBrDQieEFnjCWNh1kq4xjyqH8g14xUJUms3FQGSgIdKSCFJIyzvzDd03BB66+QlRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796131186;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MqbLvGjSKTSSjPHXW4iW6pK3Fb33BfGnjUt9cFqQ8Qo=;
-	b=pI8W3qJc5Gllhl33Gs7PxAzWEt0gF9hi2ZAfFEhCP7+tUx4sSF7hOq3BXlai+PL8vhOZ
-	 9+pYEfCGWLump79EY46KhwwAyQ0kohKhDBKtfJlLy1R102SYAhLNyQ+86oRD9oMaIyrp7
-	 H4DZCmNsxySsgK/P4mTf3c5NmPUVfAfjqf8hpMoi1C7wWbC/b8s507A93qwRMbnw9MabS
-	 2HIjjpWlwStRYxG/GvHRFhaEjK73irqBTdx2p2XA9itRM7S1lJJcWuUhToms02ypte8je
-	 vh4LZ2txCU/gQP4qyGa97StlbkoyiYf9PUhdXH/6cjSsQfLXv8Pyv3FRvhytCiLs4RA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B4871F00919;
-	Tue,  1 Dec 2026 13:19:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796131186;
-	bh=MqbLvGjSKTSSjPHXW4iW6pK3Fb33BfGnjUt9cFqQ8Qo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c9FRwb3e6HekSJywmUv7VgXAwE3HIb1ELyoHC85ALolY1GToOvsjsP+izyhWfEQj7
-	 68mAG8+cTnxJSxcivWrA4EwGoEYZou1zqefvh2dyGdM2Lz6g+vOJxXxDjbfpLnyfb6
-	 jOsN/USdINl22zBBgn0NHsVFF4SFjVhKiRshLPhgEh6B+awjQXRJ5D3/D80TNeAPVe
-	 Oa7dOHgEwljNvZQMngRDFVBNWcih0WHTGY+2s5GRSsCzihcZUG1195P6EKhBel8dmq
-	 7B/sz7oFh+wH0kXms3HTYvzGOw7B6JgwPVc9Dj4yrk/6ssAor45Y0Op4bnwGsOKtHM
-	 FacfZNIwqIlEg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B0B24EDCE;
-	Tue,  1 Dec 2026 13:19:36 +0000 (UTC)
-From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Subject: [PATCH 0/2] arm64: dts: rockchip: Add Seeed Studio reComputer
- RK3576 Dev Kit
-Date: Tue, 01 Dec 2026 14:18:53 +0100
-Message-Id: <20261201-rk3576-recomputer-devkit-v1-0-afd8fb9d7d4d@pardini.net>
+	id 1xYNlu-00000008Dgy-3JY3
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 01 Dec 2026 13:19:52 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c51d158acc6so675140266b.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 05:19:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796131189; x=1796735989; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KDTnj7+Aw2W2F6tnDXtAGfUU0KSZQ9Oy9xwJ/nArbck=;
+        b=tg0sz1W3RsuSgl4ohClxrZ8g6ekgtMMrNpBAg16NaPPRw0gTT1cq3nLePT/FMQK1Qs
+         kVh80OQANr21HqldH+fr+Xp3Z8Xw49ZLAQLtYBZ4/9PbjEzUbl+HNuWP2fOjClz0hgJ6
+         zcv1ZTTe98CMbluFkFwO2YHT3AcrS/09fym/OJ76XvxBEcDDZgzTAzTsRGLzW9vQNaoi
+         YvBZrplvygrif9QHtGqSCf6Zl1gR/ZHTb8KqMXReksS8at9QXsnjEKxTM94/4fj308hA
+         cbKymf6jN/Cf31AE/ehoQ+3z16NNmpw5BXIWOsX4EUbXkRieUV2OZyhDhN37CUqtTE8P
+         utUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796131189; x=1796735989;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KDTnj7+Aw2W2F6tnDXtAGfUU0KSZQ9Oy9xwJ/nArbck=;
+        b=1XUr0fCwNMq+j1SovL1uX0YgndrXEASY0jLxiiBOv+QzEPonod6c5cpPvCxVECMK8T
+         HiNQZ5teGR02sBBGA4WjkpT95SbX4YWcwNJhX+rfKct+P1T/h7NepLo2voNEi3hxIygq
+         SR+XfMs3PqpElme3L8Mck2/nI2bNqLNQ6OSSEsey/xgGxpXv+yOJrxGAUJcBAVF3+p+a
+         E5jMjkr2/edRTtmwF8wDm9AdqEdkw6mkrsPZnUaHHSurJgBk+2NmLNgp0TI/AlHa0yb0
+         NNtR4u1txcwwB/T6B12CixOkQ6z4GVcSPSaGSRzU/0JAonQwPuXoBzEJA47izqmjSuIb
+         k75w==
+X-Forwarded-Encrypted: i=1; AL+hErG1pQZruQoOBca8SoXNeZINxKswTZmL1WF9K/8TbEQB3LwMkoaEPMMHQnIfUZhDHHhL7i0ghSTeZ2jTNKWe3W3c@lists.infradead.org
+X-Gm-Message-State: APuU4Z8wQtf8OCxKD9hcmuhGvGlN+7VsLZE+TK0IWY2KHbllJM9tniwS
+	8BbVcGrwjsgvWJz7oyQzt1IBhYzSCh5O2uTaMFQkDnjmDrfzrp+jGEo8aQSlBSC3N+8=
+X-Gm-Gg: AZFdTZeGra64J5aKlwl8/y2/+Or76NCphP89EhUrt8jO32/3+7jsKgZDKfKmC0pZcJz
+	9XrB34arsWUXEkcAyUhySud86bxOgRQET/ruMzxJulcj7H3yWbh2b1xpMv1vzrG21uTRq6LmcjM
+	em4AfiBv50SZ8M5l+9IUy7ThkJopHz35hri2uj3PbfB6zx8WD5nx9x7u8V0CSHeTt4uQtNSVIRu
+	wsBnn0kQfH25r/FvWkFdmjasInQw/yUBRh0g3aSKAvkWw125+ZfqRF6uML4byBOX/wnX9eVqjH3
+	bkHTxsP7xZ3t9Jp1Y6lJEbxOvyit6s9gI+ZlnuH9jBQzE8dF7qRCaILw9vn1Jmf6nG8M17mxNVC
+	HKZIiwxtu87iCt83mCTcHDCJQW0RZCpM1dvpLkW0pFkPO85Evrkz19HSBqnLybqFeNUmk8eyzTX
+	J+RO1uccwteDMcI31anHtIM/EM/OUzzBJdaY3Q0vNoTuuHbdhirM7Z/Ncfk0/Yj2IIteZmr9C4M
+	ltKxXAMT4EbyFhsXTqDwZJDLowc5bZIl2wG2e9tjH9bbzqNatwNTozyX7PtfWWzbKs+MfayBFmr
+	CQ/IBnbXoJ2ah/kSb0fzz3DMT0ubwp7Kb2ol8P4Rl2lqT2AKM6+NMd8hVCIZJ0P44potAEOSTY0
+	EDnu4W/bWOAV+lH6kbZlwx8CDNqS2cf1+EGGo+6s=
+X-Received: by 2002:a17:906:640d:b0:c50:6bfa:3235 with SMTP id a640c23a62f3a-c513aade1d2mr2430377966b.45.1796131188747;
+        Tue, 01 Dec 2026 05:19:48 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1243292966b.62.2026.12.01.05.19.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:19:48 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Tue, 01 Dec 2026 13:19:47 +0000
+Subject: [PATCH 3/4] firmware: samsung: acpm: add TMU set_hysteresis op
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAD3JDmsC/yXMwQqDMAyA4VeRnBcwlXbgq4wdZky3KFNJqwjiu
- 6/bjt/h/w9IYioJ2uoAk02TzlMBXSrg12N6CmpfDK52gcg1aGPjrwFNeH4vaxbDXrZRMwYfIkf
- uqPYEJV9Mou6/9e3+d1q7QTh/f3CeH8whbCt8AAAA
-X-Change-ID: 20261123-rk3576-recomputer-devkit-656fcfcb1051
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Zhangqun Ming <north_sea@qq.com>, Ricardo Pardini <ricardo@pardini.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2369;
- i=ricardo@pardini.net; h=from:subject:message-id;
- bh=zUWG5HF3/wqivUFE19YlFwjxcBIOElSfyCp5ovoVRXg=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrDslmFsYiOWJKD3gEQBhGu+/48Kvi7/cukzFHA
- SP+96udu+SJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCaw7JZgAKCRA7Xj/jnsft
- 6bDWB/92gwf5NnUlRRcRsoWd45ZJr9fUgJa/cslw/ZaDItSeKLidKEKuW6tEIUBnM62W3Gs011C
- v+R2NXD2XNA41BVcDimKsdGo7Ne20TFPEchlDGSA1SWkA1WbeO9LWQBBBbSsBIax1Fdbk4u8wFb
- QPlWdGjoEqSO9DXxa2UIi+MCSDiu6Kje+byz/3Ept+uK/vSl7vuFkB9Gna8NAEaK9qUDhtA5Dwc
- v2vc1cJDzaY63/SJMLSKJMslCaBBst7dNU5nfItfY++3yz3dLrqEclvvNGmLC3UZmw3fEy5F7ha
- rUp2RqY7BEMrt+0aA3bajMIiWT7DmnhxwdZmT2aqpnMxlIWv
-X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
- fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
-X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
- auth_id=588
-X-Original-From: Ricardo Pardini <ricardo@pardini.net>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261201-b4-acpm-tmu-irq-storm-v1-3-265039ee23d5@linaro.org>
+References: <20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org>
+In-Reply-To: <20261201-b4-acpm-tmu-irq-storm-v1-0-265039ee23d5@linaro.org>
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, 
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_051950_882986_6F471669 
+X-CRM114-Status: GOOD (  14.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,7 +113,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: ricardo@pardini.net
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -125,56 +122,129 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Seeed Studio reComputer RK3576 Dev Kit is a single board computer
-built around the Rockchip RK3576.
+The ACPM TMU protocol has no helper for the ACPM_TMU_HYSTERESIS (0x16)
+command, so all eight threshold slots of a zone keep the firmware's
+default hysteresis of 5 K.
 
-The DT follows Seeed's public schematic [1].
+When a zone is enabled, the firmware programs the falling comparator of
+each slot to threshold - hysteresis. A client enabling a slot's
+interrupt therefore always gets a falling interrupt 5 K below its
+threshold and cannot adjust it.
 
-The USB-C CC controller is an Awinic AW35615, a FUSB302-compatible part,
-described as fcs,fusb302 (as in the vendor DT). The port is source only.
-The USB-C port uses the same graph as the RK3576 EVB1: usbdp_phy with
-mode-switch/orientation-switch, DP0 on VP1. DP alt mode was tested with
-an Apple USB-C to HDMI adapter in both orientations, including hot
-flips, with USB 3.0 on the adapter at the same time, and together with
-HDMI. That needs Sebastian's pending dwc3 glue [2], usbdp part3 [3] and
-dw-dp [4] series.
+Add acpm_tmu_set_hysteresis() and expose it through struct acpm_tmu_ops.
 
-scripts/dtc/dt-check-style --mode=strict reports only the usual Rockchip
-exceptions.
-
-Tested on the board: boot from NVMe through U-Boot in SPI NOR, both
-Gigabit Ethernet ports, HDMI with audio, USB 3.0 and USB 2.0 Type-A,
-USB 3.0 on the Type-C port in both orientations, DP alt mode as above,
-microSD, headphone audio with jack detection, RTC, EEPROM, keys, LEDs,
-GPU (Panfrost) and the 40-pin header I2C.
-
-The series is based on linux-next (next-20261130) for pd_gpu.
-
-Cleanups, ordering and naming were done with Claude's help, based on
-review feedback on recent series.
-
-[1] https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3576/RECOMPUTER%20RK3576_V1.0_SCH_2026.pdf
-[2] https://lore.kernel.org/all/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
-[3] https://lore.kernel.org/all/20261119-b4-rockchip-usbdp-cleanup-part3-v18-0-fb325e336494@collabora.com/
-[4] https://lore.kernel.org/all/20261114-synopsys-dw-dp-improvements-v12-0-d42d3dc5bdd4@collabora.com/
-
-Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Ricardo Pardini (2):
-      dt-bindings: arm: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
-      arm64: dts: rockchip: Add Seeed Studio reComputer RK3576 Dev Kit
+ drivers/firmware/samsung/exynos-acpm-tmu.c         | 29 +++++++++++++++++-----
+ drivers/firmware/samsung/exynos-acpm-tmu.h         |  3 +++
+ drivers/firmware/samsung/exynos-acpm.c             |  1 +
+ .../linux/firmware/samsung/exynos-acpm-protocol.h  |  3 +++
+ 4 files changed, 30 insertions(+), 6 deletions(-)
 
- .../devicetree/bindings/arm/rockchip.yaml          |    5 +
- arch/arm64/boot/dts/rockchip/Makefile              |    1 +
- .../boot/dts/rockchip/rk3576-recomputer-devkit.dts | 1180 ++++++++++++++++++++
- 3 files changed, 1186 insertions(+)
----
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-change-id: 20261123-rk3576-recomputer-devkit-656fcfcb1051
+diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.c b/drivers/firmware/samsung/exynos-acpm-tmu.c
+index c68d60b4c0b3..c92ab9a00e2a 100644
+--- a/drivers/firmware/samsung/exynos-acpm-tmu.c
++++ b/drivers/firmware/samsung/exynos-acpm-tmu.c
+@@ -26,6 +26,7 @@
+ #define ACPM_TMU_INTEN		0x12
+ #define ACPM_TMU_CONTROL	0x13
+ #define ACPM_TMU_IRQ_CLEAR	0x14
++#define ACPM_TMU_HYSTERESIS	0x16
+ 
+ #define ACPM_TMU_TX_DATA_LEN	8
+ #define ACPM_TMU_RX_DATA_LEN	7
+@@ -115,20 +116,20 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
+ 	return 0;
+ }
+ 
+-int acpm_tmu_set_threshold(struct acpm_handle *handle,
+-			   unsigned int acpm_chan_id, u8 tz,
+-			   const u8 temperature[8], size_t tlen)
++static int acpm_tmu_set_data(struct acpm_handle *handle,
++			     unsigned int acpm_chan_id, u8 type, u8 tz,
++			     const u8 *data, size_t len)
+ {
+ 	union acpm_tmu_msg msg = {0};
+ 	struct acpm_xfer xfer;
+ 	int ret;
+ 
+-	if (tlen > ACPM_TMU_TX_DATA_LEN)
++	if (len > ACPM_TMU_TX_DATA_LEN)
+ 		return -EINVAL;
+ 
+-	msg.tx.type = ACPM_TMU_THRESHOLD;
++	msg.tx.type = type;
+ 	msg.tx.tzid = tz;
+-	memcpy(msg.tx.data, temperature, tlen);
++	memcpy(msg.tx.data, data, len);
+ 
+ 	acpm_set_xfer(&xfer, msg.data, ARRAY_SIZE(msg.data), acpm_chan_id,
+ 		      true);
+@@ -140,6 +141,22 @@ int acpm_tmu_set_threshold(struct acpm_handle *handle,
+ 	return acpm_tmu_to_linux_err(msg.rx.ret);
+ }
+ 
++int acpm_tmu_set_threshold(struct acpm_handle *handle,
++			   unsigned int acpm_chan_id, u8 tz,
++			   const u8 temperature[8], size_t tlen)
++{
++	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_THRESHOLD,
++				 tz, temperature, tlen);
++}
++
++int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
++			    unsigned int acpm_chan_id, u8 tz,
++			    const u8 hysteresis[8], size_t hlen)
++{
++	return acpm_tmu_set_data(handle, acpm_chan_id, ACPM_TMU_HYSTERESIS,
++				 tz, hysteresis, hlen);
++}
++
+ int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
+ 				  unsigned int acpm_chan_id, u8 tz, u8 inten)
+ {
+diff --git a/drivers/firmware/samsung/exynos-acpm-tmu.h b/drivers/firmware/samsung/exynos-acpm-tmu.h
+index 8b89f29fda67..960bbc86afc8 100644
+--- a/drivers/firmware/samsung/exynos-acpm-tmu.h
++++ b/drivers/firmware/samsung/exynos-acpm-tmu.h
+@@ -17,6 +17,9 @@ int acpm_tmu_read_temp(struct acpm_handle *handle, unsigned int acpm_chan_id,
+ int acpm_tmu_set_threshold(struct acpm_handle *handle,
+ 			   unsigned int acpm_chan_id, u8 tz,
+ 			   const u8 temperature[8], size_t tlen);
++int acpm_tmu_set_hysteresis(struct acpm_handle *handle,
++			    unsigned int acpm_chan_id, u8 tz,
++			    const u8 hysteresis[8], size_t hlen);
+ int acpm_tmu_set_interrupt_enable(struct acpm_handle *handle,
+ 				  unsigned int acpm_chan_id, u8 tz, u8 inten);
+ int acpm_tmu_tz_control(struct acpm_handle *handle, unsigned int acpm_chan_id,
+diff --git a/drivers/firmware/samsung/exynos-acpm.c b/drivers/firmware/samsung/exynos-acpm.c
+index a575caf871b9..2080f0267061 100644
+--- a/drivers/firmware/samsung/exynos-acpm.c
++++ b/drivers/firmware/samsung/exynos-acpm.c
+@@ -689,6 +689,7 @@ static const struct acpm_ops exynos_acpm_driver_ops = {
+ 		.init = acpm_tmu_init,
+ 		.read_temp = acpm_tmu_read_temp,
+ 		.set_threshold = acpm_tmu_set_threshold,
++		.set_hysteresis = acpm_tmu_set_hysteresis,
+ 		.set_interrupt_enable = acpm_tmu_set_interrupt_enable,
+ 		.tz_control = acpm_tmu_tz_control,
+ 		.clear_tz_irq = acpm_tmu_clear_tz_irq,
+diff --git a/include/linux/firmware/samsung/exynos-acpm-protocol.h b/include/linux/firmware/samsung/exynos-acpm-protocol.h
+index c6b35c0ff300..8d4d3f5a33a8 100644
+--- a/include/linux/firmware/samsung/exynos-acpm-protocol.h
++++ b/include/linux/firmware/samsung/exynos-acpm-protocol.h
+@@ -41,6 +41,9 @@ struct acpm_tmu_ops {
+ 	int (*set_threshold)(struct acpm_handle *handle,
+ 			     unsigned int acpm_chan_id, u8 tz,
+ 			     const u8 temperature[8], size_t tlen);
++	int (*set_hysteresis)(struct acpm_handle *handle,
++			      unsigned int acpm_chan_id, u8 tz,
++			      const u8 hysteresis[8], size_t hlen);
+ 	int (*set_interrupt_enable)(struct acpm_handle *handle,
+ 				    unsigned int acpm_chan_id, u8 tz, u8 inten);
+ 	int (*tz_control)(struct acpm_handle *handle, unsigned int acpm_chan_id,
 
-Best regards,
---  
-Ricardo Pardini <ricardo@pardini.net>
-
+-- 
+2.56.1.839.g22a8290db9-goog
 
 
