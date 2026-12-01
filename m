@@ -2,85 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2557606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736A3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 01:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rdr5WWUx;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmemATXp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u4VFfPGQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ztW0ppuS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=efIrByk7hVkQpPW21t2WgZXcVBMWY+aGTb/Tz+E4oMM=; b=rdr5WWUxhct24c
-	JER9cg4+ZNZTpTiYuCBQNUAora03suBuezl5C5BNf8bzCtoVRGSX82o8knqIpsC4qeU5SNlMyzFr5
-	HKYIMUwuA4xnDCVgtazd/0BvIljEnciozqs6n2zheDNRT9U8biiv69gQ5/7rMkAc3VdN/7OqZ2mEU
-	PCm5keCmr9RPNHCrk7dey2I/QkmlAg6xiMrTUv4Bjnoa8N63hBPWXdzls3QRJ9YdYHqfZn6su5yAa
-	hPFDySTZfOJ8+TLo/BloKGauVgau+IumS92kwwZEmzr+ZHnAs3QTZy5JLZd338uis9sltUn7E3QbI
-	r7I0OybUEBhX1TNKx1ww==;
+	List-Owner; bh=Lx9f2CleS/7v5Rk3MLc675DLdTd+cbTCOy4fgU+zgmw=; b=u4VFfPGQhfTfxD
+	0m91N11OVFcrm19tav2adWLrSDb1MfRdHus3XgcZH9Ws4pcD9sSI1QOZhblptWUQ/ek+kmwS5dcJq
+	Hk6DJK2vpQXPloafE+JkAxuLstQaiFGokvsmDjhPIw7grPZvXDe45gNCnoa1r1hJ8+EE4tmG7pgOg
+	blwugMKh9TQeUiP/3oNCrAHZeUGZ89779y3Pokg+yUuX6EF7q6uudkS2m/1Lsai2uCTyfdERxAX54
+	SHyXXw5/SdtaFB/Y/uWH+guOU62G6zLmn4WgG8QcY7IRXCN6JouEnlRBDMy+EDv/bGAl5Ac9fwCPL
+	9xUosLnp+7xT+6u7UmJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD3D-00000006DIl-3nYc;
-	Tue, 01 Dec 2026 01:52:59 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xYD4I-00000006ENs-1OET;
+	Tue, 01 Dec 2026 01:54:06 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYD33-00000006DDO-059p
+	id 1xYD3f-00000006DmS-20N6
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 01:52:50 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso80083645e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:52:48 -0800 (PST)
+	Tue, 01 Dec 2026 01:53:36 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4ac95761c85so86912455e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 30 Nov 2026 17:53:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796089967; x=1796694767; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796090005; x=1796694805; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=efIrByk7hVkQpPW21t2WgZXcVBMWY+aGTb/Tz+E4oMM=;
-        b=EmemATXpQivNKlzRSJuNeKptV2/OVYz3P9Gtz/+ynC+zcDQL6q994ClSQhLlyKhBPP
-         mSXd32yepbPNblsQCD+0i+gXT8XLTuvmJOPBwIajdhF7kQCuDrMvIMuOivFsnuW/dh2T
-         KuapMte1OBB0ICs3ZDUHI2cq5h1vKnP7UIeTfnh8+0IXMDDzTEJ9r/jTn7dZBKjVip6i
-         ewQ1Vz5qtFXUxN1rHVhfj4wekdEV98m6tnDwY4MJI4U69H5m41qMIJfFTA5O2fMdD3cy
-         dV7YqED3nahmQBjjX7qrUy5KHPLNM3J5dQ6PF6wTocQdc0Rrtk1WlyO0+Akw05WlLa3c
-         6X6Q==
+        bh=Lx9f2CleS/7v5Rk3MLc675DLdTd+cbTCOy4fgU+zgmw=;
+        b=ztW0ppuSzK03Sacsi8q0uUwnH6Ot2ThfEGU1AWqRuATWV9GyuePY8wTg1v9vLyGDAN
+         JbAzv48J6lsnFjuFM1mSkOGHXTXfHGq3zNzxxyX5GeVgBKPv0Z1o/VObK6psxFUfWdKX
+         yOzRbvgH2t2BMBgZig4YlxVT9e027E98WwTniabeyYzK7IWowD3uRghkcIVi6PpfX52f
+         ru26xhUpmvCUHx9Vq1nIV6NiD1A2+cGdjw8ICdWKAosgIcJPV++O1GAQmzl6N+ePIdrs
+         qzxejN/hO+mdgEiGPKRDRPqtgOMwX5uIxU22jdGzz7TQiqxc2K2xgg/PqZobMwM2UAMN
+         VeFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796089967; x=1796694767;
+        d=1e100.net; s=20260707; t=1796090005; x=1796694805;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=efIrByk7hVkQpPW21t2WgZXcVBMWY+aGTb/Tz+E4oMM=;
-        b=CcUNekUaMUYfHg+act21Zq7N9VYV4caRgedmoxi0x7zVZvTcMGjNWiboDwQKmc8Z8x
-         SuQtx/848/U1pgHhjoSNnUuh08al4k5JXt/iBeDd82BNUlicAVaPqbQ589di6kg+pdqb
-         TVc7aAyb6NGN0qKKeMULnChIXy+bQXIW6x1XsD6ke5d164DeuxT/Z9P6hY3lGShwZwuW
-         Ydds084J8n/z3/UMweyaYcpCSv/6vAHwdPudKBZ77H9Zn9a2gKld5m96SamnWGsXQpnV
-         lZ0X+zZSigRFvHnXQou4fXW7RjUbTB4u4bIStntEsyzmNUg41EwfGYUp21yjFfhQiGH9
-         inDA==
-X-Gm-Message-State: APuU4Z/bvzpXnZFxYot2iGtRenKFg2w3Q5KBk1SgpGy2uf9RRssMtZ4C
-	aEiztt6fYGAiWuE+dfgbzOvOhCHsUfvgrWQVEwoKPUjQ8YoTFZ13xYSfmAYkKeUG0tUYLYKu
-X-Gm-Gg: AZFdTZcu/z6kTgfPWPJsYndtxYnHqMFhaKAoRi9J6m0zv6lWymQm4PL+I9Wqi67MIg6
-	Pnc2r/tRZklxkNUDtTHdTyaqa8a2QYyts6vaLNYWqCIP3xYGgjV7XxVR1elF7sjt71FFyAKRPeF
-	JbZ9t0DzYVA1nRR/8jm2H1M9ECFIZpsUKncePx0ObfjassU4vtyjlBZhkw/fhOUvaXd+Yhe2yPy
-	GPEGsYafRtf/5wlREuVmjxsxbmkCVQduJjrKiPH+WNUGHCziCXJuhq1XJMRKxLWLsHLc7nhhgOk
-	4fdlJ2Ey+kpVVjZjOkcPWj0mDPrd0zPa3LXkW7kGRlsOyd+N+RSZSwZHVzZhHEuDC8BaI7XwhZ7
-	oGjju8YAG+sIEDHmiT0mCumF9TIawJ0BEeGZXZOAKBs/9QRPpHxGFHyC1jW4cC31WxP9lAhP+Ok
-	gI6LvfxlADja7I6iyw01oRDOkDfN0ykop2trTlxWGfuIMPzP0IdLqyROOFBDGPXosBxiK/NivlF
-	07wLcrLOI3s6EAHpwhGuJzeipKIPkYv1GqNxiGY0t/TfiCZ83xrmopUZYM9tXJ9sgA5C1EobYqv
-	q3wndTus7UqKP60MVrNjfT39HO3DQTlD6DjETA==
-X-Received: by 2002:a05:600d:1c:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bb9de0d5ffmr429905535e9.25.1796089966590;
-        Mon, 30 Nov 2026 17:52:46 -0800 (PST)
+        bh=Lx9f2CleS/7v5Rk3MLc675DLdTd+cbTCOy4fgU+zgmw=;
+        b=atV7Y91+Rvv9sPDXexUxoz+qKZ+bSwP11JJoNnmTFG2y3sb9IUw2dDdZqrvzXJOsAx
+         LtFZ7oygVJ58oB1jSwJWpaXi9ZDNiuF0s4APFb+/tJkYZJvVvchUeG5m2NP/TMBesSbb
+         NeC6TFbTudEl5c6ZKfpWks3viHARw7I6I/PjnFW5vjHTbr1O1b+3UrXmEuvtSh039SHm
+         TtnWphSjvFvps3QEPKZY40XT6BziokMBNfdzuAiNGx/0XgYc9j44f5vRLrQ0utBRFbFV
+         cphqw2qGCmgZdQm5BIegwK/MjrhZJZs1BjpHcPZrqmnOQJwCcg5WPMcidPIkxjqf7wzT
+         IuKw==
+X-Gm-Message-State: APuU4Z/alP3pT1sok57s0GeSv6MAhubzHY6Y+YI4FROd+ndHAKTtGGOE
+	qULWIxiS6sj8TDXXCH9+Ide5t2ZwKAvbQ42McK0XtiF+dDG6vbNZI6WHaZxsY3oDOSR3JnQe
+X-Gm-Gg: AZFdTZc/HCllba8+HQidaO2EgkWBb0foGDt7RzX9Ms76tGyLqgEkytutYLtIRfqQcNA
+	CIXPXlwnrOcrBif05SgQs4OGvQ+pkKkezg9NXcj4PNmnXVK6jK8hpERkKQeg/co5YvCUBByzHMZ
+	+awEjViPCN+5C9M98qoI9K3KDBPlTUHFSBFqe4BDxXjjcZZJvsZjlS1sm33ex30kdTkzQ3pq1pa
+	f2UQ/UJd8zvLRCcJdK7KnU0eIGKkpUswpxRQMi1mPM+bNzBQXuid2csqnr8buxS0WqnWpgHiNhF
+	xSmjUqZBzFR6x+JfcRgsThFhFNhPebEM/CNnpr5Bh76b3prVkz/Fh5s7shKu0Ybo/MaVPO6sPx4
+	xYpU3zA5Dfo4NYtktTkoEjpROrjyR3hQ/HV5lnMMGAFxpfukF81zCYcx4wBQ+A3KF60j/Qhra0v
+	dmvX6Q7kN0saiN6iqJY9uc1mTSow3gZBVutOL+iCUSg3VMPk4krvqAlPLIgz4feAL+wIiXwLbh6
+	U4T+IpkCjNNgbnSetib/bQmMZZWvjg2rTX+KDXdP9SHy8WR3HYXLfYmy4j+xhn8Syr0lAK14RLo
+	Iz+lAi+iCv1/RfXj+swSRNjiwbgF/iN18JHA7Q==
+X-Received: by 2002:a05:600c:1115:b0:4bb:abcd:4233 with SMTP id 5b1f17b1804b1-4bbabcd428bmr242053645e9.19.1796090005440;
+        Mon, 30 Nov 2026 17:53:25 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.52.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1199037055e9.6.2026.11.30.17.53.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 17:52:45 -0800 (PST)
+        Mon, 30 Nov 2026 17:53:25 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-arm-kernel@lists.infradead.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org
-Subject: [RFC PATCH v2 01/43] mm: Add macros ahead of supporting boot-time page size selection
-Date: Tue,  1 Dec 2026 01:51:33 +0000
-Message-ID: <20261201015240.1017259-2-ericcurtin17@gmail.com>
+	Mark Rutland <mark.rutland@arm.com>
+Subject: [RFC PATCH v2 23/43] arm64: Map the trampoline rodata at its aligned offset
+Date: Tue,  1 Dec 2026 01:51:55 +0000
+Message-ID: <20261201015240.1017259-24-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201015240.1017259-1-ericcurtin17@gmail.com>
 References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
@@ -88,8 +87,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_175249_222486_AFC318B1 
-X-CRM114-Status: GOOD (  24.67  )
+X-CRM114-CacheID: sfid-20261130_175327_558497_8A00876B 
+X-CRM114-Status: GOOD (  20.90  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,443 +110,142 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-arm64 can support several base page sizes. To let the page size be
-chosen on the kernel command line instead of at build time, PAGE_SHIFT,
-PAGE_SIZE and PAGE_MASK can no longer be compile-time constants, and
-code that needs a constant has to be converted.
+The trampoline rodata is now aligned to the next PAGE_SIZE_MAX boundary
+after the trampoline text. map_entry_trampoline() still assumed that it
+sits in the page immediately following the text, which only holds while
+PAGE_SIZE equals PAGE_SIZE_MAX. With a smaller boot-time page size the
+rodata would be mapped in the wrong fixmap slot.
 
-Introduce PAGE_{SHIFT,SIZE,MASK}_{MIN,MAX}, which bound the range of
-possible page sizes and are always compile-time constants. An arch must
-define all of them or none. When it defines none, they are set equal to
-PAGE_SHIFT, PAGE_SIZE and PAGE_MASK, so existing behaviour is unchanged.
+Reserve enough fixmap slots to cover the text, the data page and the
+alignment padding in the worst case (PAGE_SIZE equal to PAGE_SIZE_MIN),
+replacing the FIX_ENTRY_TRAMP_TEXT1..4 slots with FIX_ENTRY_TRAMP_BEGIN
+and FIX_ENTRY_TRAMP_END. Export __entry_tramp_rodata_start/end from the
+linker script, and have map_entry_trampoline() compute the slot of the
+rodata from the physical distance between the end of the text and the
+start of the rodata. idmap_ptes and kpti_bbml3_ptes are sized and
+aligned for PAGE_SIZE_MAX at the same time.
 
-Introduce DEFINE_GLOBAL_PAGE_SIZE_VAR(), _CONST() and _ATTR() to wrap
-definitions of globals whose initialiser depends on PAGE_SIZE. With a
-fixed page size they expand to a plain definition. With a boot-time page
-size the variable is assigned by a function marked with the constructor
-attribute. Constructors are used rather than initcalls because a module
-is limited to one initcall but may have any number of constructors.
-
-To make this work, call do_ctors() early in start_kernel() instead of
-from do_basic_setup(), and run module constructors before module
-parameters are parsed so that the parameters can override the defaults.
-An arch enabling boot-time page size must select CONFIG_CONSTRUCTORS.
-
-Also add BUILD_BUG_ON_FIXED_PAGE_SIZE(), which is BUILD_BUG_ON() when
-PAGE_SIZE_MIN equals PAGE_SIZE_MAX and VM_BUG_ON() otherwise.
-
-The macros live in a new asm-generic/pgtable-geometry.h, included from
-each arch's page header next to PAGE_SHIFT, as there is no common header
-to hook into.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-(cherry picked from commit 2e4f93099407da931c07e4bd7aec9ff5696207fa)
+(cherry picked from commit 073b8743136dc4a2b2fbe13673437eb0b065134d)
 ---
- arch/alpha/include/asm/page.h          |  1 +
- arch/arc/include/asm/page.h            |  1 +
- arch/arm/include/asm/page.h            |  1 +
- arch/arm64/include/asm/page-def.h      |  2 +
- arch/csky/include/asm/page.h           |  3 +
- arch/hexagon/include/asm/page.h        |  2 +
- arch/loongarch/include/asm/page.h      |  2 +
- arch/m68k/include/asm/page.h           |  1 +
- arch/microblaze/include/asm/page.h     |  1 +
- arch/mips/include/asm/page.h           |  1 +
- arch/nios2/include/asm/page.h          |  2 +
- arch/openrisc/include/asm/page.h       |  1 +
- arch/parisc/include/asm/page.h         |  1 +
- arch/powerpc/include/asm/page.h        |  2 +
- arch/riscv/include/asm/page.h          |  1 +
- arch/s390/include/asm/page.h           |  1 +
- arch/sh/include/asm/page.h             |  1 +
- arch/sparc/include/asm/page.h          |  3 +
- arch/um/include/asm/page.h             |  2 +
- arch/x86/include/asm/page_types.h      |  2 +
- arch/xtensa/include/asm/page.h         |  1 +
- include/asm-generic/pgtable-geometry.h | 86 ++++++++++++++++++++++++++
- init/main.c                            |  5 +-
- kernel/module/main.c                   |  4 +-
- 24 files changed, 125 insertions(+), 2 deletions(-)
- create mode 100644 include/asm-generic/pgtable-geometry.h
+ arch/arm64/include/asm/fixmap.h   | 16 +++++++++++-----
+ arch/arm64/include/asm/sections.h |  1 +
+ arch/arm64/kernel/vmlinux.lds.S   |  4 +++-
+ arch/arm64/mm/mmu.c               | 26 ++++++++++++++++----------
+ 4 files changed, 31 insertions(+), 16 deletions(-)
 
-diff --git a/arch/alpha/include/asm/page.h b/arch/alpha/include/asm/page.h
-index 67053c52953f..f5468f52b281 100644
---- a/arch/alpha/include/asm/page.h
-+++ b/arch/alpha/include/asm/page.h
-@@ -96,5 +96,6 @@ typedef struct page *pgtable_t;
+diff --git a/arch/arm64/include/asm/fixmap.h b/arch/arm64/include/asm/fixmap.h
+index 170c3502d723..5ec75d6daf36 100644
+--- a/arch/arm64/include/asm/fixmap.h
++++ b/arch/arm64/include/asm/fixmap.h
+@@ -65,13 +65,19 @@ enum fixed_addresses {
+ #endif /* CONFIG_ACPI_APEI_GHES */
  
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* _ALPHA_PAGE_H */
-diff --git a/arch/arc/include/asm/page.h b/arch/arc/include/asm/page.h
-index facc7a03b250..844ade515d4d 100644
---- a/arch/arc/include/asm/page.h
-+++ b/arch/arc/include/asm/page.h
-@@ -6,6 +6,7 @@
- #define __ASM_ARC_PAGE_H
- 
- #include <uapi/asm/page.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #ifdef CONFIG_ARC_HAS_PAE40
- 
-diff --git a/arch/arm/include/asm/page.h b/arch/arm/include/asm/page.h
-index fa4c1225dde5..fab78b35823f 100644
---- a/arch/arm/include/asm/page.h
-+++ b/arch/arm/include/asm/page.h
-@@ -188,5 +188,6 @@ extern int pfn_valid(unsigned long);
- 
- #include <asm-generic/getorder.h>
- #include <asm-generic/memory_model.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
+ #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
++#define TRAMP_TEXT_SIZE	(PAGE_SIZE_MIN * 3)
+ #ifdef CONFIG_RELOCATABLE
+-	FIX_ENTRY_TRAMP_TEXT4,	/* one extra slot for the data page */
++#define TRAMP_DATA_SIZE	PAGE_SIZE_MIN
++#define TRAMP_PAD_SIZE	(PAGE_SIZE_MAX - PAGE_SIZE_MIN)
++#else
++#define TRAMP_DATA_SIZE	0
++#define TRAMP_PAD_SIZE	0
  #endif
-diff --git a/arch/arm64/include/asm/page-def.h b/arch/arm64/include/asm/page-def.h
-index d402e08442ee..e0ef167519e6 100644
---- a/arch/arm64/include/asm/page-def.h
-+++ b/arch/arm64/include/asm/page-def.h
-@@ -12,4 +12,6 @@
+-	FIX_ENTRY_TRAMP_TEXT3,
+-	FIX_ENTRY_TRAMP_TEXT2,
+-	FIX_ENTRY_TRAMP_TEXT1,
+-#define TRAMP_VALIAS		(__fix_to_virt(FIX_ENTRY_TRAMP_TEXT1))
++#define TRAMP_SIZE	(TRAMP_TEXT_SIZE + TRAMP_DATA_SIZE + TRAMP_PAD_SIZE)
++	FIX_ENTRY_TRAMP_END,
++	FIX_ENTRY_TRAMP_BEGIN = FIX_ENTRY_TRAMP_END +
++				DIV_ROUND_UP(TRAMP_SIZE, PAGE_SIZE_MIN) - 1,
++#define TRAMP_VALIAS		(__fix_to_virt(FIX_ENTRY_TRAMP_BEGIN))
+ #endif /* CONFIG_UNMAP_KERNEL_AT_EL0 */
+ 	__end_of_permanent_fixed_addresses,
  
- #include <vdso/page.h>
+diff --git a/arch/arm64/include/asm/sections.h b/arch/arm64/include/asm/sections.h
+index 51b0d594239e..f61cd8d9d4b1 100644
+--- a/arch/arm64/include/asm/sections.h
++++ b/arch/arm64/include/asm/sections.h
+@@ -22,6 +22,7 @@ extern char __exittext_begin[], __exittext_end[];
+ extern char __irqentry_text_start[], __irqentry_text_end[];
+ extern char __mmuoff_data_start[], __mmuoff_data_end[];
+ extern char __entry_tramp_text_start[], __entry_tramp_text_end[];
++extern char __entry_tramp_rodata_start[], __entry_tramp_rodata_end[];
+ extern char __relocate_new_kernel_start[], __relocate_new_kernel_end[];
  
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif /* __ASM_PAGE_DEF_H */
-diff --git a/arch/csky/include/asm/page.h b/arch/csky/include/asm/page.h
-index 76774dbce869..cc223a7c25b2 100644
---- a/arch/csky/include/asm/page.h
-+++ b/arch/csky/include/asm/page.h
-@@ -85,4 +85,7 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
- #include <asm-generic/getorder.h>
- 
- #endif /* !__ASSEMBLER__ */
-+
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif /* __ASM_CSKY_PAGE_H */
-diff --git a/arch/hexagon/include/asm/page.h b/arch/hexagon/include/asm/page.h
-index 6d82572a7f21..b2e38f1132b9 100644
---- a/arch/hexagon/include/asm/page.h
-+++ b/arch/hexagon/include/asm/page.h
-@@ -130,4 +130,6 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
- #endif /* ifdef __ASSEMBLY__ */
- #endif /* ifdef __KERNEL__ */
- 
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif
-diff --git a/arch/loongarch/include/asm/page.h b/arch/loongarch/include/asm/page.h
-index b9d61f7c032c..c446799933a0 100644
---- a/arch/loongarch/include/asm/page.h
-+++ b/arch/loongarch/include/asm/page.h
-@@ -107,4 +107,6 @@ extern int __virt_addr_valid(volatile void *kaddr);
- 
- #endif /* !__ASSEMBLER__ */
- 
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif /* _ASM_PAGE_H */
-diff --git a/arch/m68k/include/asm/page.h b/arch/m68k/include/asm/page.h
-index d30f8b2f1592..d4dc0147e47c 100644
---- a/arch/m68k/include/asm/page.h
-+++ b/arch/m68k/include/asm/page.h
-@@ -58,5 +58,6 @@ extern unsigned long _ramend;
- 
- #include <asm-generic/getorder.h>
- #include <asm-generic/memory_model.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* _M68K_PAGE_H */
-diff --git a/arch/microblaze/include/asm/page.h b/arch/microblaze/include/asm/page.h
-index e1e396367ba7..4d3c1cc0073c 100644
---- a/arch/microblaze/include/asm/page.h
-+++ b/arch/microblaze/include/asm/page.h
-@@ -137,5 +137,6 @@ static inline const void *pfn_to_virt(unsigned long pfn)
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* _ASM_MICROBLAZE_PAGE_H */
-diff --git a/arch/mips/include/asm/page.h b/arch/mips/include/asm/page.h
-index 50a382a0d8f6..9cdc0b8cb966 100644
---- a/arch/mips/include/asm/page.h
-+++ b/arch/mips/include/asm/page.h
-@@ -223,5 +223,6 @@ static inline unsigned long kaslr_offset(void)
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* _ASM_PAGE_H */
-diff --git a/arch/nios2/include/asm/page.h b/arch/nios2/include/asm/page.h
-index 71eb7c1b67d4..27c4c68e8aea 100644
---- a/arch/nios2/include/asm/page.h
-+++ b/arch/nios2/include/asm/page.h
-@@ -93,4 +93,6 @@ extern struct page *mem_map;
- 
- #endif /* !__ASSEMBLER__ */
- 
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif /* _ASM_NIOS2_PAGE_H */
-diff --git a/arch/openrisc/include/asm/page.h b/arch/openrisc/include/asm/page.h
-index d2cdbf3579bb..ce3a6d921d8d 100644
---- a/arch/openrisc/include/asm/page.h
-+++ b/arch/openrisc/include/asm/page.h
-@@ -76,5 +76,6 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* __ASM_OPENRISC_PAGE_H */
-diff --git a/arch/parisc/include/asm/page.h b/arch/parisc/include/asm/page.h
-index 3630b36d07da..4dffa850d30a 100644
---- a/arch/parisc/include/asm/page.h
-+++ b/arch/parisc/include/asm/page.h
-@@ -169,6 +169,7 @@ extern int npmem_ranges;
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- #include <asm/pdc.h>
- 
- #define PAGE0   ((struct zeropage *)absolute_pointer(__PAGE_OFFSET))
-diff --git a/arch/powerpc/include/asm/page.h b/arch/powerpc/include/asm/page.h
-index 281f25e071a3..e5c01c11f26b 100644
---- a/arch/powerpc/include/asm/page.h
-+++ b/arch/powerpc/include/asm/page.h
-@@ -293,4 +293,6 @@ static inline unsigned long kaslr_offset(void)
- #include <asm-generic/memory_model.h>
- #endif /* __ASSEMBLER__ */
- 
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif /* _ASM_POWERPC_PAGE_H */
-diff --git a/arch/riscv/include/asm/page.h b/arch/riscv/include/asm/page.h
-index b4bbae55e931..2e68929ac15c 100644
---- a/arch/riscv/include/asm/page.h
-+++ b/arch/riscv/include/asm/page.h
-@@ -176,5 +176,6 @@ static __always_inline void *pfn_to_kaddr(unsigned long pfn)
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* _ASM_RISCV_PAGE_H */
-diff --git a/arch/s390/include/asm/page.h b/arch/s390/include/asm/page.h
-index 56da819a79e6..46f340d25b74 100644
---- a/arch/s390/include/asm/page.h
-+++ b/arch/s390/include/asm/page.h
-@@ -283,6 +283,7 @@ static inline unsigned long virt_to_pfn(const void *kaddr)
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #define AMODE31_SIZE		(3 * PAGE_SIZE)
- 
-diff --git a/arch/sh/include/asm/page.h b/arch/sh/include/asm/page.h
-index def4205491ec..13e13e900586 100644
---- a/arch/sh/include/asm/page.h
-+++ b/arch/sh/include/asm/page.h
-@@ -159,5 +159,6 @@ typedef struct page *pgtable_t;
- 
- #include <asm-generic/memory_model.h>
- #include <asm-generic/getorder.h>
-+#include <asm-generic/pgtable-geometry.h>
- 
- #endif /* __ASM_SH_PAGE_H */
-diff --git a/arch/sparc/include/asm/page.h b/arch/sparc/include/asm/page.h
-index 1a00cc0a1893..8f46b7a38ccd 100644
---- a/arch/sparc/include/asm/page.h
-+++ b/arch/sparc/include/asm/page.h
-@@ -7,4 +7,7 @@
+ static inline size_t entry_tramp_text_size(void)
+diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
+index eb253341711c..31e398bdc983 100644
+--- a/arch/arm64/kernel/vmlinux.lds.S
++++ b/arch/arm64/kernel/vmlinux.lds.S
+@@ -139,7 +139,9 @@ jiffies = jiffies_64;
+ 	*(.entry.tramp.text)				\
+ 	__entry_tramp_text_end = .;			\
+ 	. = ALIGN(PAGE_SIZE_MAX);			\
+-	*(.entry.tramp.rodata)
++	__entry_tramp_rodata_start = .;			\
++	*(.entry.tramp.rodata)				\
++	__entry_tramp_rodata_end = .;
  #else
- #include <asm/page_32.h>
+ #define TRAMP_TEXT
  #endif
-+
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif
-diff --git a/arch/um/include/asm/page.h b/arch/um/include/asm/page.h
-index e348ff489b89..6eb5a5cdbcf0 100644
---- a/arch/um/include/asm/page.h
-+++ b/arch/um/include/asm/page.h
-@@ -95,4 +95,6 @@ extern unsigned long uml_physmem;
+diff --git a/arch/arm64/mm/mmu.c b/arch/arm64/mm/mmu.c
+index 8cb8234cc24a..96fc6d843d34 100644
+--- a/arch/arm64/mm/mmu.c
++++ b/arch/arm64/mm/mmu.c
+@@ -1398,25 +1398,31 @@ static int __init map_entry_trampoline(void)
+ 		return 0;
  
- #endif	/* __ASSEMBLER__ */
+ 	pgprot_t prot = kernel_exec_prot();
+-	phys_addr_t pa_start = __pa_symbol(__entry_tramp_text_start);
++	phys_addr_t pa_text = __pa_symbol(__entry_tramp_text_start);
++	phys_addr_t pa_data = __pa_symbol(__entry_tramp_rodata_start);
++	int slot = FIX_ENTRY_TRAMP_BEGIN;
  
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif	/* __UM_PAGE_H */
-diff --git a/arch/x86/include/asm/page_types.h b/arch/x86/include/asm/page_types.h
-index 3e0801a0f782..99145b56714c 100644
---- a/arch/x86/include/asm/page_types.h
-+++ b/arch/x86/include/asm/page_types.h
-@@ -66,4 +66,6 @@ extern void initmem_init(void);
+ 	/* The trampoline is always mapped and can therefore be global */
+ 	pgprot_val(prot) &= ~PTE_NG;
  
- #endif	/* !__ASSEMBLER__ */
+ 	/* Map only the text into the trampoline page table */
+ 	memset(tramp_pg_dir, 0, PGD_SIZE);
+-	early_create_pgd_mapping(tramp_pg_dir, pa_start, TRAMP_VALIAS,
++	early_create_pgd_mapping(tramp_pg_dir, pa_text, TRAMP_VALIAS,
+ 				 entry_tramp_text_size(), prot,
+ 				 pgd_pgtable_alloc_init_mm, NO_BLOCK_MAPPINGS);
  
-+#include <asm-generic/pgtable-geometry.h>
-+
- #endif	/* _ASM_X86_PAGE_DEFS_H */
-diff --git a/arch/xtensa/include/asm/page.h b/arch/xtensa/include/asm/page.h
-index 059493256765..6fb8bfbd0f45 100644
---- a/arch/xtensa/include/asm/page.h
-+++ b/arch/xtensa/include/asm/page.h
-@@ -174,4 +174,5 @@ static inline unsigned long ___pa(unsigned long va)
- #endif /* __ASSEMBLER__ */
- 
- #include <asm-generic/memory_model.h>
-+#include <asm-generic/pgtable-geometry.h>
- #endif /* _XTENSA_PAGE_H */
-diff --git a/include/asm-generic/pgtable-geometry.h b/include/asm-generic/pgtable-geometry.h
-new file mode 100644
-index 000000000000..89609cab425f
---- /dev/null
-+++ b/include/asm-generic/pgtable-geometry.h
-@@ -0,0 +1,86 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef ASM_GENERIC_PGTABLE_GEOMETRY_H
-+#define ASM_GENERIC_PGTABLE_GEOMETRY_H
-+
-+#if   defined(PAGE_SHIFT_MAX) && defined(PAGE_SIZE_MAX) && defined(PAGE_MASK_MAX) && \
-+      defined(PAGE_SHIFT_MIN) && defined(PAGE_SIZE_MIN) && defined(PAGE_MASK_MIN)
-+/* Arch supports boot-time page size selection. */
-+#elif defined(PAGE_SHIFT_MAX) || defined(PAGE_SIZE_MAX) || defined(PAGE_MASK_MAX) || \
-+      defined(PAGE_SHIFT_MIN) || defined(PAGE_SIZE_MIN) || defined(PAGE_MASK_MIN)
-+#error Arch must define all or none of the boot-time page size macros
-+#else
-+/* Arch does not support boot-time page size selection. */
-+#define PAGE_SHIFT_MIN	PAGE_SHIFT
-+#define PAGE_SIZE_MIN	PAGE_SIZE
-+#define PAGE_MASK_MIN	PAGE_MASK
-+#define PAGE_SHIFT_MAX	PAGE_SHIFT
-+#define PAGE_SIZE_MAX	PAGE_SIZE
-+#define PAGE_MASK_MAX	PAGE_MASK
-+#endif
-+
-+/*
-+ * Define a global variable (scalar or struct), whose value is derived from
-+ * PAGE_SIZE and friends. When PAGE_SIZE is a compile-time constant, the global
-+ * variable is simply defined with the static value. When PAGE_SIZE is
-+ * determined at boot-time, a constructor is registered and run before any
-+ * initcalls or module params are parsed to initialize the variable.
-+ *
-+ * @type: Unqualified type. Do not include "const"; implied by macro variant.
-+ * @name: Variable name.
-+ * @attrib: Variable attributes (DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR only).
-+ * @...:  Initialization value. May be scalar or initializer.
-+ *
-+ * "static" is declared by placing "static" before the macro.
-+ *
-+ * Example:
-+ *
-+ * struct my_struct {
-+ *         int a;
-+ *         char b;
-+ * };
-+ *
-+ * static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct my_struct, my_variable, {
-+ *         .a = 10,
-+ *         .b = 'e',
-+ * });
-+ */
-+#if PAGE_SIZE_MIN != PAGE_SIZE_MAX
-+#define __DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, attrib, ...)		\
-+	type name attrib;						\
-+	static void __init __attribute__((constructor)) __##name##_init(void)	\
-+	{								\
-+		name = (type)__VA_ARGS__;				\
+ 	/* Map both the text and data into the kernel page table */
+-	for (i = 0; i < DIV_ROUND_UP(entry_tramp_text_size(), PAGE_SIZE); i++)
+-		__set_fixmap(FIX_ENTRY_TRAMP_TEXT1 - i,
+-			     pa_start + i * PAGE_SIZE, prot);
++	for (i = 0; i < DIV_ROUND_UP(entry_tramp_text_size(), PAGE_SIZE); i++) {
++		__set_fixmap(slot, pa_text, prot);
++		pa_text += PAGE_SIZE;
++		slot--;
 +	}
-+
-+#define DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, ...)			\
-+	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, , __VA_ARGS__)
-+
-+#define DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(type, name, ...)		\
-+	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, __ro_after_init, __VA_ARGS__)
-+#else /* PAGE_SIZE_MIN == PAGE_SIZE_MAX */
-+#define __DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, attrib, ...)		\
-+	type name attrib = __VA_ARGS__;					\
-+
-+#define DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, ...)			\
-+	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, , __VA_ARGS__)
-+
-+#define DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(type, name, ...)		\
-+	__DEFINE_GLOBAL_PAGE_SIZE_VAR(const type, name, , __VA_ARGS__)
-+#endif
-+
-+#define DEFINE_GLOBAL_PAGE_SIZE_VAR_ATTR(type, name, attrib, ...)	\
-+	__DEFINE_GLOBAL_PAGE_SIZE_VAR(type, name, attrib, __VA_ARGS__)
-+
-+#ifndef __ASSEMBLY__
-+/*
-+ * Compile-time check when the page size is fixed. With boot-time page size
-+ * the condition is only known at boot, so check it at run-time instead.
-+ */
-+#if PAGE_SIZE_MIN == PAGE_SIZE_MAX
-+#define BUILD_BUG_ON_FIXED_PAGE_SIZE(cond)	BUILD_BUG_ON(cond)
-+#else
-+#define BUILD_BUG_ON_FIXED_PAGE_SIZE(cond)	VM_BUG_ON(cond)
-+#endif
-+#endif /* __ASSEMBLY__ */
-+
-+#endif /* ASM_GENERIC_PGTABLE_GEOMETRY_H */
-diff --git a/init/main.c b/init/main.c
-index f14780345051..3d619be281aa 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -1053,6 +1053,8 @@ static void __init print_kernel_cmdline(const char *cmdline)
- 		pr_notice("%s%s\n", KERNEL_CMDLINE_PREFIX, cmdline);
- }
  
-+static __init void do_ctors(void);
-+
- asmlinkage __visible __init __no_sanitize_address __noreturn __no_stack_protector
- void start_kernel(void)
+-	if (IS_ENABLED(CONFIG_RELOCATABLE))
+-		__set_fixmap(FIX_ENTRY_TRAMP_TEXT1 - i,
+-			     pa_start + i * PAGE_SIZE, PAGE_KERNEL_RO);
++	if (IS_ENABLED(CONFIG_RELOCATABLE)) {
++		slot -= (pa_data - pa_text) / PAGE_SIZE;
++		VM_BUG_ON(slot < FIX_ENTRY_TRAMP_END);
++		__set_fixmap(slot, pa_data, PAGE_KERNEL_RO);
++	}
+ 
+ 	return 0;
+ }
+@@ -1442,8 +1448,8 @@ void __pi_map_range(phys_addr_t *pte, u64 limit, u64 start, u64 end,
+ 		    pgprot_t prot, int level, pte_t *tbl, bool may_use_cont,
+ 		    u64 va_offset);
+ 
+-static u8 idmap_ptes[IDMAP_LEVELS_MAX - 1][PAGE_SIZE] __aligned(PAGE_SIZE) __ro_after_init,
+-	  kpti_bbml3_ptes[IDMAP_LEVELS_MAX - 1][PAGE_SIZE] __aligned(PAGE_SIZE) __ro_after_init;
++static u8 idmap_ptes[IDMAP_LEVELS_MAX - 1][PAGE_SIZE_MAX] __aligned(PAGE_SIZE_MAX) __ro_after_init,
++	  kpti_bbml3_ptes[IDMAP_LEVELS_MAX - 1][PAGE_SIZE_MAX] __aligned(PAGE_SIZE_MAX) __ro_after_init;
+ 
+ static void __init create_idmap(void)
  {
-@@ -1064,6 +1066,8 @@ void start_kernel(void)
- 	debug_objects_early_init();
- 	init_vmlinux_build_id();
- 
-+	do_ctors();
-+
- 	cgroup_init_early();
- 
- 	local_irq_disable();
-@@ -1526,7 +1530,6 @@ static void __init do_basic_setup(void)
- 	ksysfs_init();
- 	driver_init();
- 	init_irq_proc();
--	do_ctors();
- 	do_initcalls();
- }
- 
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 34e0204ea37c..17145dc9c009 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -3127,7 +3127,6 @@ static noinline int do_init_module(struct module *mod)
- 	freeinit->init_data = mod->mem[MOD_INIT_DATA].base;
- 	freeinit->init_rodata = mod->mem[MOD_INIT_RODATA].base;
- 
--	do_mod_ctors(mod);
- 	/* Start the module */
- 	if (mod->init != NULL)
- 		ret = do_one_initcall(mod->init);
-@@ -3575,6 +3574,9 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 
- 	mod->async_probe_requested = async_probe;
- 
-+	/* Constructors may set defaults that module params must override. */
-+	do_mod_ctors(mod);
-+
- 	/* Module is ready to execute: parsing args may do that. */
- 	after_dashes = parse_args(mod->name, args, mod->kp, mod->num_kp,
- 				  -32768, 32767, mod,
 
