@@ -2,78 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F454606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 18:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9DEB606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Tue,  1 Dec 2026 18:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=31fwFZXR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUcfxxmn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BHNCgmkb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuMgTnTa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=x5uQ8bGIYBLx739OkBnlISPdVijwdC4yvOqtUaCI0eE=; b=31fwFZXRFWtGiH
-	2GUsBFQI1uFiFyBsZY6le2ooHXUoFPortXT9coE/M18ftM+YT1iOp4YSUjOWsrS9LSz36i+oaVC7d
-	1mS75wtcN0g4cvAgNi/gqNXXVw5OQwmzVKf/zV5DRVoti91ErcA3LX0VrzAufB2C3Xm3sDT4ntIf0
-	/8/xUVBuCFEZadpYsUryfd0a3a4NxV/JbNxwCVWGI1K/fV03YVAxz4DVCkHts8AMyLN/bhAm7br2j
-	yXvjjBd0JtxPhDf4CsjIKTCuFo/5rNXT1IGXVQgTdF5xv1MAAFf0uA6A4+tmCPp1BAMqhLlbbNdgR
-	X0XE3PfAAw41xRbCTVHA==;
+	List-Owner; bh=EhK7ASQ+tYIuo5QD52XImOUJxDXEo3hsHYQ6jca4+Bc=; b=BHNCgmkbJ2wDAb
+	tVLJ5sEwkmWK5w+99JJeeGVfcyWdivxLCEA1vZZaAHORIIboaYstVWDLAYl10xMA9VQCmI9aDmxro
+	9UVrdnSonWdofalSbLyceYl+DyjpaiYSZKLPZVY6/15xJxg53lO68flqtoBFuTC7d1wcLrT8eILy0
+	TMsJFqXXhE104WrYA7ENCObSICVx9L4h5LZMhn2tVLGpAJytMCuHk0c3s6+kvsdCpss2TINjyAse1
+	Wp0chNkW7l014nREv4xVNRLFpR2H/xU5bL9Vl6RovsAjrF2uwFzi5o9bRzX3TExklbzleHP/nJn9X
+	OdCPzH7Rgf5yFNIxI0XQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSmh-000000096Kt-0sk2;
-	Tue, 01 Dec 2026 18:40:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYSzS-000000097hP-1CWy;
+	Tue, 01 Dec 2026 18:54:10 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYSmf-000000096Kn-1XUn
+	id 1xYSzQ-000000097h9-2mFm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 01 Dec 2026 18:40:57 +0000
+	Tue, 01 Dec 2026 18:54:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B8A5345346
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 18:40:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B30F1F0092A
-	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 18:40:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2E69D446FA
+	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 18:54:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 111621F00925
+	for <linux-arm-kernel@lists.infradead.org>; Tue,  1 Dec 2026 18:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150456;
-	bh=x5uQ8bGIYBLx739OkBnlISPdVijwdC4yvOqtUaCI0eE=;
+	s=k20260515; t=1796151248;
+	bh=EhK7ASQ+tYIuo5QD52XImOUJxDXEo3hsHYQ6jca4+Bc=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BUcfxxmnoHE+Ox9l1efcSxVtQ2BDFFKsM19f8EoAeZVKjDr76hTjNhtfnPjfle/p3
-	 2RBh4ECdEJ97krW4lMrA0MZtQ7QQTXtlRT6R2BpWbr2SkO8DQSWubnuOcpglsm4l+z
-	 3x5elbGDkuhRQHTnps/WMKYDHLbluU56wDXo4KwY4SDS4/hVEKZPTJmWhgf6IJsxVl
-	 zrPZWiv7eLqa4DxthSOAktMIDxZrjBOFBeVIXgNWy1LzKqyLFd9/kIM9NDiHPYX/pl
-	 rhNu2FPmlXwDEV7Zsqdrs8hrTgjhNrzV+rbdxl9AeAS3OQNf5GB+fcaxSjP/JJMsk1
-	 fgzuZZ6g3PzwA==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c31369ae36so5024577e87.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 10:40:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEjx/olft9+IW3Z6jq9wlX3WdXBuTk65QsPqJkzSyg0JCItj9AwqKUB1U007x1uyoAAF6eKU8CBeKpRcPKGLCjP@lists.infradead.org
-X-Gm-Message-State: APuU4Z/UgfDQFeY78sCiB9CAt5v8lPjUJ2qEstpZDmf+/xD6vvMSoDUw
-	Y1RWaMWqiAaofiFwZ0PDb85dpsPbm92nUkUevxiImAhoHqJV8mM0wTBz1P27b40ffZ/sjFCFfAk
-	Ihgyfzbk3KIuZTvOUZJZtkFUbY8tcgFM=
-X-Received: by 2002:a05:6512:2c06:b0:5c3:5bd9:4b70 with SMTP id
- 2adb3069b0e04-5c35bd94fb4mr2261828e87.62.1796150455382; Tue, 01 Dec 2026
- 10:40:55 -0800 (PST)
+	b=JuMgTnTagHY3V4g7PIlgiJxeWDlaroYJHwLMglZJSWBlJL8AWw3P8X51C8SWnYDlE
+	 plR5/DZpiFZS0dpiCxdZJK8qFPYton0miHSyt51cWnbZBjBj701r7hxT0kIMFKM6ao
+	 gZ6+lsipdQaAaBvhksvAoKgHhfBix/xfzV3iI2u87O8Vy8H+SdsVQZus5c8kAa4LOK
+	 3qe4qphhP1rzJt+zxyO+SwMgWnKs5L1lCUiApAAU8aYomL2eB9ish3YymA0NW48wnQ
+	 mDjt7KO2xKHRgNMxLKim68N6ka28jiNDw5dMvx5hT/bVLXERVPT1uEDYmMvcu7b8uO
+	 A1L4X/ooa/eAA==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3ae1fd4252fso121089711fa.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 10:54:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFM3mLQcbM4o+1zQCEcP8qsv1xWN/9ZRm0u6ZV7jvQMEdo5ocU66UzWUfEnvUyPmLO8IPWrhTvIZYASKBwssdvH@lists.infradead.org
+X-Gm-Message-State: APuU4Z+n1OcrmfWHnwGi4fdKJgcTrL5eJ8rJwqW8Gv9vAylWORCvl/Ay
+	mjamqyaSnjL4DakVpT1WK4OafeRUh3GvR0KQoT9GVneL6WgSufj1Uon/hFqpr7a/pMB35slwQgS
+	2gwUwYtq5pkeAcW1KS3pQWbG2fsKByGM=
+X-Received: by 2002:a05:6512:1042:b0:5c1:4c4a:f026 with SMTP id
+ 2adb3069b0e04-5c1bc6f633dmr11764395e87.4.1796151246812; Tue, 01 Dec 2026
+ 10:54:06 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261124-b4-initial-upstream-candidate-v1-0-0cb9bde1bd30@arm.com>
- <20261124-b4-initial-upstream-candidate-v1-13-0cb9bde1bd30@arm.com>
- <179559694752.14607.4218343265884065337.b4-reply@b4> <1757ee89-1c08-49d6-9a85-e9b516c889df@arm.com>
-In-Reply-To: <1757ee89-1c08-49d6-9a85-e9b516c889df@arm.com>
+References: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
+In-Reply-To: <ecbd05cf-9dca-4901-b38a-897c1fc3dbb2@web.de>
 From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 19:40:41 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=3P5C6e8Vrpq5M5OkXawyS8zfxVPzG0=v3KAtte0SnPQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pQAUKAqKhxOmFuER_3IKbB2j3GdrTs_kxYSE_kZ0reCIvua2YvAo1Ps_8
-Message-ID: <CAD++jL=3P5C6e8Vrpq5M5OkXawyS8zfxVPzG0=v3KAtte0SnPQ@mail.gmail.com>
-Subject: Re: [PATCH 13/24] media: mali-c720: Add Mali-C720 ISP driver
-To: Anthony McGivern <anthony.mcgivern@arm.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Nayden Kanchev <nayden.kanchev@arm.com>, 
-	Konstantin Babin <konstantin.babin@arm.com>, jacopo.mondi@ideasonboard.com, 
-	kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, 
-	dan.scally@ideasonboard.com, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Rob Herring <robh@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Date: Tue, 1 Dec 2026 19:53:53 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnmg2bTG9hYbNmJwfJA9VZo_4EbAgAO1ZwRqyF-NGGiHA@mail.gmail.com>
+X-Gm-Features: Aa3M54pV1IkYxtctTNZTdHi6lnMY3y-vV4bJAiAjEbEdWydPKSMO1mh99EV35EI
+Message-ID: <CAD++jLnmg2bTG9hYbNmJwfJA9VZo_4EbAgAO1ZwRqyF-NGGiHA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2] net: ethernet: cortina: Use
+ devm_clk_get_enabled() in gemini_ethernet_port_probe()
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
+	Dan Carpenter <error27@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Julia Lawall <julia.lawall@inria.fr>, 
+	=?UTF-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, 
+	Paolo Abeni <pabeni@redhat.com>, LKML <linux-kernel@vger.kernel.org>, 
+	kernel-janitors@vger.kernel.org, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Fabio Estevam <festevam@gmail.com>, 
+	Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
+	Tobias Waldvogel <tobias.waldvogel@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -86,25 +87,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 4:54=E2=80=AFPM Anthony McGivern
-<anthony.mcgivern@arm.com> wrote:
+Hi Markus,
 
-> Although the documentation mainly discusses hotpluggable devices,
-> our device is not hotpluggable, so this is primarily to handle
-> the case of an explicit unbind, for example via sysfs. This was
-> added for completeness, but I would welcome guidance on whether
-> supporting this case is necessary or whether we should simplify.
+whoa! Your patches are improving and much more
+interesting!
 
-I think you could simply set .suppress_bind_attrs on the device driver
-to make the AI review tools stop complaining about this.
-It's probably best since unbinding is not intended.
+On Sun, Nov 29, 2026 at 10:34=E2=80=AFAM Markus Elfring <Markus.Elfring@web=
+.de> wrote:
+
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Sun, 29 Nov 2026 09:42:18 +0100
+>
+> Replace the combination of devm_clk_get() and clk_prepare_enable()
+> by a devm_clk_get_enabled() call.
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function =E2=80=9Cgemini_port_remove=E2=
+=80=9D.
+> Drop the label =E2=80=9Cunprepare=E2=80=9D.
+>
+> This issue was detected by using the Coccinelle software.
+>
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
 Linus Walleij
