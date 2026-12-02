@@ -2,104 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CB3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2554A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EeENcBfi;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gzgAwcye
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XyLDNBl/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=SEuSpzVb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2WfkqifdLm1DORBeEQZJeTsav7u8aZ9ngJbAjTovy0U=; b=EeENcBfiRZnkil
-	d/f7gaMtksVFpokKHDf03gzv66n23XRDavRNdUt50TyFRt3ZNGn4IVhSskZ4rlKzNdePXfcD8SIVT
-	8oNG8utUbTbs3SaTr87ApU6fV9Yvi4LqrBONqbWFTIfOOMKC0EFSyEq+YdYzaxJ2YQv8BSxSijUEM
-	wWZOxHZmBMSZ2m9ykK2PucgR2EAzBZUmpVtqNq7ZGy1fTTiB3T86SDr1YGb1jsrhJdMPSZTWjXwKl
-	UH+pR87t8JeLVARAaldm14l55IMwoDp5YxcgkwSouLi20DaiMqrefRfXsopXJG5wTbdXMytbamiyF
-	LFfhb4A05K3A49pJeicw==;
+	List-Owner; bh=UMB8/K97wPn40BrzBEjzIuriVbvqCo85QPUfcS5BYbE=; b=XyLDNBl/jHpcuH
+	0HAjabmcJKy7ttVvKHouvZtvzvSdIiiW4FY4iZbAzPzeUPXrAyLIlNDpqA6NhBkUlwaLy30Wt6KPL
+	3a1GXa/2S725uNNvC/UvxwzFJsOXVWqrvaivG9AoA9Lp07cfqUcnTZY0RbsD5PI1ue8jTVlVMFKlV
+	mTmyKaeEJXvbSHHFLoqW6uUmOLE6zQGPSeS0Wm1hk2wvZG//a5ksq9QkO2jLwjhggRN/5ifXPJQjH
+	O06Ek8x+i6GgF4r1VgVoMee4AWdM8QIH17q0GhPEIKN53FxBoob4LD8jp997dAT2H+MJeNLghxZhh
+	UqDUKZ7OzRZ7/di+p7Jg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgUy-0000000AnaH-0kOx;
-	Wed, 02 Dec 2026 09:19:36 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xYgXI-0000000Anz0-2rHE;
+	Wed, 02 Dec 2026 09:22:00 +0000
+Received: from fr5000-r.dnsiaas.com ([92.42.104.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgUu-0000000AnZg-3qwc
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:19:34 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so18225785e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 01:19:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796203170; x=1796807970; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2WfkqifdLm1DORBeEQZJeTsav7u8aZ9ngJbAjTovy0U=;
-        b=gzgAwcyey/EVaMjnCuuz9oBRNAVE+ZXjxPleyjxR8aDt3bKSE70CqVrjXo8In2dyc9
-         k2q8P7/4NwAJ+mb4Vys4goadhxjZzcVB3QiARR3N50X8S8iq98BBvh6xiNmEwVZRmLhD
-         siRmhFUnQNJgekQgbK/3F4sT+0mrZNzeoPdbiqYngNVa2of/Or5iSCJEMFwEGGroaKNx
-         02+DnyILSjS/91V3CpMK2CjKmHdNXu58rLS3/JBTl/if+0JRHKJhgpJAyaGJ6alzAvni
-         eXHlFZEycLkBFujA0hmyAPxhxOx1g4tZnYkzW0cf+EWMvM3jwS2cZsDqj2i+L00oKj1w
-         7Mcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203170; x=1796807970;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2WfkqifdLm1DORBeEQZJeTsav7u8aZ9ngJbAjTovy0U=;
-        b=cyHFD7Da34vEmS6f3hC+rd4ol+4bbEoxBAhvGrqIGbAWcejd7LCg/Vui+6mnA9y4K1
-         GzKkatTM2uOG0n7yZfdTMlV02Z5Fzj5ad97cyP2SrDbFD/EYxzq3Ikj8fcbDfrkXv3yh
-         M5xI5i29lnEh169zH9ZvyH3kr2xNESYJFQGYt+At3K0hKymrm5NLnKLuzdQIMDBAtDm8
-         gsSEzbKOJY8AcWcS3X1NOssuVAAQhiwNxELGCV59PzGpnWAY4rYuZZu6rap5d5sleJo5
-         hOng4Iza+6NmenNkBcIzvWAdIp5JH2lCsv4bpb2a0RoYoyfEzZCP5COgj6+9YfctOm7x
-         83fw==
-X-Forwarded-Encrypted: i=1; AL+hErEpRqoe/GwbnkDfss7s78X+9Y7HVFGQu3z7hBdctHdBlPimx9t9cVZhZfWWzYXFgz2NdIfLPasoUU4sNetjJoE4@lists.infradead.org
-X-Gm-Message-State: APuU4Z/77QkMs6DaxzKDy8TcuMDTUgFSrYokazRIFqwUnm1hY1VfTu7y
-	YOH5FNrV0leUzcO053thXoj5Mw6NiYD90hWDgU1cOIGhkFVOcthl/XdhrWx5dA==
-X-Gm-Gg: AZFdTZefPXr9RtD+uGEk/l1uhqpIdK8L2T5w2IboEaTV/07J5rpVNdvv0kZUvHP9ZRb
-	p83dg5PKl2I9vghV5yXKjOaoj3fYIrvSyJLsTVAr+214iVg9ymiKuSfBKRe2FDZ9hTpTaRnLGHM
-	0zYkQIbZqAwhvFeyvphgQ/l5WMI1XrFatA7zdK0xA7Ojla+oNpEEkMf+RQYx+G5n+fOaDekBo1/
-	D0hKKMPyyTJp/LpwtQ7VR2xN3qNxhFTNXKtXrU+mKg2Fa8+rRZ+jrMr7rue0WGaiIVuxQLgcTLT
-	xEUcey5hEM6EDQludFh87vENWmbvHJwGhiZx5ScgxLDV8beY8ZuZq6/2qTm5YZWgewCK4TuwSc7
-	UCmG6CgX+SIE8zjjGuSrxqN1Xu43kuRXTlhikgWNlhZ4CB1tchVPST29vHqkcr6RuKd5g54ENG1
-	Gop73+4ICDYdhNrw1RKVuLj+1OzElKBI/jUHl3/76qTIiEMRdhHfCR3BbB9eI7wg6Ny/EOPvBH6
-	yHcCZvBkXJBwXX1b46uuLZCuW90guez0xMO5Ed5Fv8BQNg9TAt4qshGqiPj54oJZ/HpSD/K/rrn
-	2FtHVG6gsivjrUQbmW/ujdBaNNGXnqUPX7EuItDZz+zxdMdvfDIgJxMr4xVS7YPtXyMN/06R7nC
-	Eox0Y+HQOwMjdC6U=
-X-Received: by 2002:a05:600c:16c9:b0:4bb:7ad9:311d with SMTP id 5b1f17b1804b1-4bb861692a1mr587923005e9.19.1796203170468;
-        Wed, 02 Dec 2026 01:19:30 -0800 (PST)
-Received: from [192.168.15.3] (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b5f6sm71168029f8f.34.2026.12.02.01.19.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:19:30 -0800 (PST)
-Message-ID: <8680adbd-59ec-4c43-8336-971923ef1f4b@gmail.com>
-Date: Wed, 2 Dec 2026 10:19:28 +0100
+	id 1xYgXF-0000000AntQ-1QtX;
+	Wed, 02 Dec 2026 09:21:59 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=superkali.me; s=default; h=Cc:To:In-Reply-To:References:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=UMB8/K97wPn40BrzBEjzIuriVbvqCo85QPUfcS5BYbE=; b=SEuSpzVb8Vtd0Tw2ZyiYhpgWpb
+	SZxzIzSIJtlMMfexu59XndAYruOKrYwi8IpvVsZH+X//n/oxD1Yys6qi4kWa9A/7BWpW+A5xoJHDF
+	SBuPSKFY755n0D3Jc7Q13tOrFolXLbybvxsseIJ3VYoQXATwt9NcOO+SIXHoS0/dlphvxoJe6Z/wh
+	Nvkpca4UE8p8zlXTqVUJHc5zrz6hzOCflj5XN1Mr7bP0+lyF/HIsd2fjBIORMHy1yMU+DWrHkGvVh
+	ZKmhB/75CPL88k8alSm7WMNjziHPu15kLA3YtB6VTw7AdGHDv4EOGpLHuduNqCy6DoL7eNckVqU1D
+	qqfjTbpg==;
+Received: from [81.57.40.39] (port=57552 helo=vscode.iliadbox.lan)
+	by fr5000-r.dnsiaas.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <hello@superkali.me>)
+	id 1xYgWU-00000001LgX-32lL;
+	Wed, 02 Dec 2026 10:21:10 +0100
+From: Daniele Briguglio <hello@superkali.me>
+Date: Wed, 02 Dec 2026 10:21:09 +0100
+Subject: [PATCH 1/3] arm64: dts: rockchip: fix LED colors on yy3588
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/22] ARM: dts: BCM5301X: phicomm-k3: specify switch
-To: Rosen Penev <rosenp@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261121002603.25254-1-rosenp@gmail.com>
- <20261121002603.25254-9-rosenp@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
-In-Reply-To: <20261121002603.25254-9-rosenp@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me>
+References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
+In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Daniele Briguglio <hello@superkali.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1436;
+ i=hello@superkali.me; h=from:subject:message-id;
+ bh=AKAhjA/Cob1RwLnkon3NwtypuHL+80SGbVPEwp0+TaI=;
+ b=o3rWIVYIov8wnQnWNy4Z21aG2X9QPukhrzbyuWPNjPWDDcigz9S9DeSjv7w77Qkz5x4CYqoHH
+ io6EqarnAi6AR13NSgBuTU/tD6spC3nypajsROtcb8cvqdLvV9nerzx
+X-Developer-Key: i=hello@superkali.me; a=ed25519;
+ pk=5tynRWQdL93CDcapJ73FkcCRY2PeBOJOIAoIhRig53U=
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - fr5000-r.dnsiaas.com
+X-AntiAbuse: Original Domain - lists.infradead.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - superkali.me
+X-Get-Message-Sender-Via: fr5000-r.dnsiaas.com: authenticated_id: hello@superkali.me
+X-Authenticated-Sender: fr5000-r.dnsiaas.com: hello@superkali.me
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_011932_980304_5CE1C7B2 
-X-CRM114-Status: GOOD (  16.56  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_012157_564705_BB680C14 
+X-CRM114-Status: UNSURE (   7.66  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,78 +93,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
-> bcm-ns.dtsi specifies a default layout that is not correct for the
-> K3, which has three LAN ports and a WAN port on switch ports 0-3.
+The two user LEDs are a red/green pair. The schematic is misleading
+here: it names the status LED net LED_BLUE, but the fitted part has no
+blue LED, and that label is where the blue color came from. The
+heartbeat LED had no color at all.
 
-bcm-ns.dtsi doesn't say anything about amount of LAN/WAN ports. I don't what part of bcm-ns.dtsi switch description is incorrect for K3.
+On the board, the heartbeat LED on GPIO1_D7 is red and the status LED
+on GPIO1_D6 is green, so describe them that way. This changes their
+sysfs names from blue:status and :heartbeat to green:status and
+red:heartbeat.
 
+Fixes: 66f407e2c3b9 ("arm64: dts: rockchip: Add Youyeetoo YY3588")
+Signed-off-by: Daniele Briguglio <hello@superkali.me>
+---
+ arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- > Port 4> is unused, so disable it. Also allows setting the WAN MAC address
-> properly.
-> 
-> The port mapping is taken from OpenWrt.
-> 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> ---
->   .../boot/dts/broadcom/bcm47094-phicomm-k3.dts | 37 +++++++++++++++++++
->   1 file changed, 37 insertions(+)
-> 
-> diff --git a/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts b/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
-> index 5b9250976f13..018faf90fd4d 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
-> +++ b/arch/arm/boot/dts/broadcom/bcm47094-phicomm-k3.dts
-> @@ -52,6 +52,43 @@ &gmac2 {
->   	nvmem-cell-names = "mac-address";
->   };
->   
-> +&srab {
-> +	status = "okay";
-> +
-> +	ports {
-> +		port@0 {
-> +			label = "lan1";
-> +		};
-> +
-> +		port@1 {
-> +			label = "lan2";
-> +		};
-> +
-> +		port@2 {
-> +			label = "lan3";
-> +		};
-> +
-> +		port@3 {
-> +			label = "wan";
-> +
-> +			nvmem-cells = <&et0macaddr 1>;
-> +			nvmem-cell-names = "mac-address";
-> +		};
-> +
-> +		port@4 {
-> +			status = "disabled";
-> +		};
-> +
-> +		port@5 {
-> +			status = "disabled";
-> +		};
-> +
-> +		port@7 {
-> +			status = "disabled";
-> +		};
-> +	};
-> +};
-> +
->   &nandcs {
->   	partitions {
->   		compatible = "fixed-partitions";
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
+index 3f20fa08e1bd..dd1f78a4a3e7 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
+@@ -97,12 +97,13 @@ leds {
+ 		pinctrl-0 = <&led_pins>;
+ 
+ 		led-0 {
+-			color = <LED_COLOR_ID_BLUE>;
++			color = <LED_COLOR_ID_GREEN>;
+ 			function = LED_FUNCTION_STATUS;
+ 			gpios = <&gpio1 RK_PD6 GPIO_ACTIVE_HIGH>;
+ 		};
+ 
+ 		led-1 {
++			color = <LED_COLOR_ID_RED>;
+ 			function = LED_FUNCTION_HEARTBEAT;
+ 			gpios = <&gpio1 RK_PD7 GPIO_ACTIVE_HIGH>;
+ 			linux,default-trigger = "heartbeat";
+
+-- 
+2.47.3
 
 
