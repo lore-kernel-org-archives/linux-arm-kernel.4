@@ -2,123 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF70C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121A9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FqSoyRbp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=MC7Y8FLz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z/5M4CTJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wN7SehWn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XfZ+5qDH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mdXidXcjT2g8UVT3rG0W43dTmf/xvuav0oMuJ0bDWfw=; b=FqSoyRbpzzgfTk
-	MSro9Am5p5R2kx39QVOC3rzAYSXvq2CwDoPJpMgHzPEUthHb3SrRVSFXIifTqoTzXqTz01KPcy9Qy
-	E7ylIU07m8nBuNUW4S8/pvboyoYMIGsIP79OUe7E/XllhVt6QzacO4xAqznmqV0WeKULF1kvoZ94w
-	DX2LDA6OpOGm8OUanl0KArcxpH5e6s06pkAQAUrByTmUfRL7bT7LcwcqTiGT6SlRm3B7yiJorAiOA
-	ROS67wBxTDAzGsjb2wQg+Dim4UUReKH/W5zKTyhTLwHpb2crbGoVNLocyx83pJJJQWtt+0CytMksG
-	sXAS9UYN9TUHN8qXqkUg==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=uhba0ZajJK+9SGqGfUeXS9qGxbcCm0YeI8JyTFgQNv4=; b=wN7SehWnN3K5bfnRMHUv6yDtND
+	sB/B8NkMhbBV1W5/21bdCMORWPI1LT+GgJ/4qpkMUWEMzoEJnALDAR4jbNYZCPFx0gNZa/CHAi9Ag
+	HSDQZFIxrYucJGbt+RWoXYYmPHbs8/rREyzhAauB/oQEUnRClFJR7fLLq3v87geJtfTYQ1IFIvaMq
+	TaAlAO0w0u9o2xhuJg6PAM0Uwm/he6b+a9aLLvJWDs79UeaETb8e2ny7nja+ndcT7AkkQYN2gKxLd
+	oMU8XrWvXHhoWWkX749xEc5dcrZtmNSmOupeSZMQDbawY1mTR9r1GjffvBipjDTTRKg3KziILceRl
+	tYPFi7CQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFk-0000000B1Lq-2191;
-	Wed, 02 Dec 2026 10:07:56 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYhTa-0000000B8nb-0ADS;
+	Wed, 02 Dec 2026 10:22:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFi-0000000B1F7-1BnA
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 10:07:54 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=mdXidXcjT2g8UVT3rG0W43dTmf/xvuav0oMuJ0bDWfw=; b=MC7Y8FLzDVQDb+e+exclC8pc5b
-	VzXhoAxb6wgbcv4mALzq2OEWSGr3s2/hObrIhaMb/oeP/ZudWT8olCokG9P79Pa9+qEPRt116FfYi
-	gi0IW/IyHmG228ZC3FWJQKJmdo8qlds6afsgVnCs6/LUDiVkyq0WWLJQiX2K2GmlkefxooEnrbd7A
-	OeYYcN/+YWhiM2IHsyFUy/wlctNJ/KeQE+ih5oFHQhpwXW5VBo8nZNR8m1xdf5xbPC73yA+xe1I5f
-	DGngNiRmNeIGdgCljFZI5a/3eR8GpO38I97bYmToZi9nNwW9GWFdzUNt3vNt2+gYy4WkmnydinKep
-	xmJDQv+w==;
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFb-00000006S98-06xB
+	id 1xYhTY-0000000B8nJ-3Jr1
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:07:53 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1452238f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:07:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206064; x=1796810864; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mdXidXcjT2g8UVT3rG0W43dTmf/xvuav0oMuJ0bDWfw=;
-        b=z/5M4CTJwa3QMtgLjNr8FVeaKi7K6grGpHa0wYQcS0SSiSehpK4Eg8GjjHZda3dULD
-         5msXSXm9FyuTlU+uv72Z1RBkKJ7z+S9o6bVwYfzcnTw761eOpjyHVq6UAJTECvmns2FY
-         Hc40Q8wjv7KFZJiIagxp+45ZSzTGBLSHQpJ9XY8QMKogd1ovgTRsXjmjzOUxBTHHc7nr
-         oPvahlkyDQ6O4o6pBEmyKxq4N1EChejj/Ma7/GoUg0Yv52Dj7561yZz0+Rs32DvjT0vC
-         bRS+MHLP/28TEP7JXzmXjioQsBwoXJign42EAp0GBtgoc/ecwA7B3GGGqhwnh5CjQK6A
-         IEIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206064; x=1796810864;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mdXidXcjT2g8UVT3rG0W43dTmf/xvuav0oMuJ0bDWfw=;
-        b=d9LxqA16I8Z/ZtqFVP8UDZ6pXms4xffFVRmLZJ/0PKzpMwLN3oZk/jg3zcCrwwjwJ4
-         tCP30lrnTjC0K0ipEdCBIjuUuPQ5Ppn/fBA3GnWeptnvC33EjOAHFXB1HEJNiYJxE21g
-         +4i5PDiXABl+/jQsuS8ATLtH60ZOP2uOrL61qT/42BZYAdtdzWP8qf3+7bVpFxRDv2eX
-         pkpuxoG31URTn+37V8DfvRnJcco3mZkIN8SJhSSJVJWmrdc9TSyVVT6i3iKf2FytebZK
-         nQZPr440cxHfMQPfZIhETpYVnabCmUhk91GSiOV06qkAbWvIWRLh6cSvkHa7EpMg9Dum
-         pmuw==
-X-Forwarded-Encrypted: i=1; AL+hErGXTXv1eLnGn+iwc11vo33TKZI7ioCPWXm8/lJWuxT5Qw22dHBEa6ul7SHxfhjchG358GkYY4MOwVtJKJTP/3t0@lists.infradead.org
-X-Gm-Message-State: APuU4Z+MCxhm4itPL42WhiUCASsTqnjl6hpkqdSS8Fx/EGtqgJa2ObVl
-	9cQoCoPZcWZXFl5lOnSTYLrOw/JtamIplHyOVvl0sTA5kiq5wB5EULtR
-X-Gm-Gg: AZFdTZdq4l5Ri6OXcBTBSzmbeN41d7LG4m9uf8vINWABCtL+4QGaoXE30dgCdvIbwUB
-	imYWtsFPk039G2oWyr+15VwQ996Ks/y80c6X07VNORD48tKaLzI2+etir9BlUFcX6j7d0axH95C
-	JNd211pAHITsZADX8uqC1Mgats+rT+phqw6YDaEsczDCASq5XkXc8niSX6YWs9XNQQvofcwsTY4
-	9ZVlIr5r9Wsf0IPhyHuCSrred4sTxIEi1K1RYL/K9NJw4eA0GU48F2OpPXEVFp74H4T5xlGzeR6
-	0Ko4CxRrGECUUkfjVQ/O6q27xAALCImME9PQrbrJAVoD44zVwonFDjMZdaRayqX3mxd59P8K3+6
-	9YzJRNRLcUhx+zZ/Zqtnz7U7byc2eeWCskBTUpGgPVYNjH5FdkEEIBWDcC0Ezh15k/iTjG9LD54
-	ikgtjpPntFIRTGpSZSA1kweVQBAn8izv2uqT+tOxU6t1GV8rpsPxa270ZUN29M0eUu5y0jfK9Ag
-	tmacBKYqD1ALV+93bwIOquh3F9AQb58lF78zfF3GKogNecmJwJ/BMBlQl3sqvdcfX4YlnG9Vyqq
-	Yu0GE9so8VPXgy6b9rwlvGnEQM5IYroNv4O9EtvgeM34EA==
-X-Received: by 2002:a05:6000:288c:b0:4b4:2ce4:6dc1 with SMTP id ffacd0b85a97d-4b42ce46e7cmr60731416f8f.44.1796206063970;
-        Wed, 02 Dec 2026 02:07:43 -0800 (PST)
-Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:43 -0800 (PST)
-From: Jose Nieto <jnieto.alaber@gmail.com>
-To: Corentin Labbe <clabbe@baylibre.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexey Romanov <romanov.alexey2000@gmail.com>,
-	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 12/35] crypto: amlogic - Avoid kzalloc in engine thread
-Date: Wed,  2 Dec 2026 11:06:51 +0100
-Message-ID: <20261202100714.115460-13-jnieto.alaber@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
-References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+	Wed, 02 Dec 2026 10:22:12 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3F6E640BCD
+	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 10:22:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E138C1F00893;
+	Wed,  2 Dec 2026 10:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206931;
+	bh=uhba0ZajJK+9SGqGfUeXS9qGxbcCm0YeI8JyTFgQNv4=;
+	h=From:To:Cc:Subject:Date;
+	b=XfZ+5qDHM2gEMNl/+Q46hGVcNIbuErZdcvJIm//ivstCpCuvQka5DOx9h5LsCI9pQ
+	 /I+P63h9siHP07DCvFq8nUOdZ6ciRpwFv8/1eDHIY9jwVVeQRO1AB21VphtfY9qyEC
+	 1wz3py6hcAkYaRn7cRmXlmRxa6e4R7fDeqS2/Z/04CbIl/UIBPQHDSMeFerpTj+F/Z
+	 J/MyB1QwSiSaMx7is+GweyElFn1dzSbZXIXPWHj1UEtKHj/iTZkEqVnl+tlvIvhPNa
+	 7ZcxEA14Yo/IrNUSI6ZMkHhGSze1js3CrtT3rKhpHKcaGwfDpYHdn5b7EuV2qcwAkc
+	 e3SGCz10uDOVg==
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: SoC Team <soc@lists.linux.dev>,
+	arm-scmi@vger.kernel.org,
+	ALKML <linux-arm-kernel@lists.infradead.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Arnd Bergmann <arnd@kernel.org>
+Subject: [GIT PULL] firmware: arm: Updates for v7.5
+Date: Wed,  2 Dec 2026 10:21:28 +0000
+Message-ID: <20261202102136.2959764-1-sudeep.holla@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100747_079016_18F809ED 
-X-CRM114-Status: GOOD (  19.07  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,263 +68,239 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alexey Romanov <romanov.alexey2000@gmail.com>
+Hi ARM SoC Team,
 
-It makes no sense to allocate memory via kzalloc, we
-can use static buffer, speedup data processing and
-don't think about kfree() calls.
+Please pull !
 
-Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
----
- drivers/crypto/amlogic/amlogic-gxl-cipher.c | 60 ++++++++++-----------
- drivers/crypto/amlogic/amlogic-gxl.h        |  4 +-
- 2 files changed, 32 insertions(+), 32 deletions(-)
+Regards,
+Sudeep
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-index cb6b959bb1f9..df42940f1112 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-@@ -59,7 +59,7 @@ static bool meson_cipher_need_fallback(struct skcipher_request *areq)
- static int meson_cipher_do_fallback(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
- 	int err;
- #ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
-@@ -91,7 +91,6 @@ struct cipher_ctx {
- 	struct skcipher_request *areq;
- 	struct scatterlist *src_sg;
- 	struct scatterlist *dst_sg;
--	void *bkeyiv;
- 
- 	unsigned int src_offset;
- 	unsigned int dst_offset;
-@@ -147,7 +146,7 @@ static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
- 	struct meson_alg_template *algt = container_of(alg,
- 		struct meson_alg_template, alg.skcipher.base);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct meson_dev *mc = op->mc;
- 	unsigned int ivsize = crypto_skcipher_ivsize(tfm);
- 	unsigned int blockmode = algt->blockmode;
-@@ -157,7 +156,7 @@ static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
- 		return;
- 
- 	if (blockmode == DESC_OPMODE_CBC) {
--		memcpy(ctx->bkeyiv + AES_MAX_KEY_SIZE, ctx->areq->iv, ivsize);
-+		memcpy(op->keyiv + AES_MAX_KEY_SIZE, ctx->areq->iv, ivsize);
- 		dma_sync_single_for_device(mc->dev, ctx->keyiv.addr,
- 					   ctx->keyiv.len, DMA_TO_DEVICE);
- 	}
-@@ -179,7 +178,7 @@ static bool meson_setup_data_descs(struct cipher_ctx *ctx)
- {
- 	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
- 	struct meson_alg_template *algt = container_of(alg,
- 						       struct meson_alg_template,
-@@ -222,7 +221,7 @@ static int meson_kick_hardware(struct cipher_ctx *ctx)
- {
- 	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
- 	struct meson_alg_template *algt = container_of(alg,
- 						       struct meson_alg_template,
-@@ -292,7 +291,7 @@ static int meson_kick_hardware(struct cipher_ctx *ctx)
- static int meson_cipher(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
- 	struct meson_dev *mc = op->mc;
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-@@ -305,6 +304,7 @@ static int meson_cipher(struct skcipher_request *areq)
- 		.dst_sg = areq->dst,
- 		.cryptlen = areq->cryptlen,
- 	};
-+	unsigned int ivsize = crypto_skcipher_ivsize(tfm);
- 	int err;
- 
- 	dev_dbg(mc->dev, "%s %s %u %x IV(%u) key=%u ctx.flow=%d\n", __func__,
-@@ -320,21 +320,21 @@ static int meson_cipher(struct skcipher_request *areq)
- 	mc->chanlist[rctx->flow].stat_req++;
- #endif
- 
--	ctx.bkeyiv = kzalloc(48, GFP_KERNEL | GFP_DMA);
--	if (!ctx.bkeyiv)
--		return -ENOMEM;
--
--	memcpy(ctx.bkeyiv, op->key, op->keylen);
- 	ctx.keyiv.len = op->keylen;
- 	if (ctx.keyiv.len == AES_KEYSIZE_192)
- 		ctx.keyiv.len = AES_MAX_KEY_SIZE;
- 
--	ctx.keyiv.addr = dma_map_single(mc->dev, ctx.bkeyiv, ctx.keyiv.len,
-+	if (algt->blockmode == DESC_OPMODE_CBC) {
-+		memcpy(op->keyiv + AES_MAX_KEY_SIZE, areq->iv, ivsize);
-+		ctx.keyiv.len = AES_MAX_KEY_SIZE + ivsize;
-+	}
-+
-+	ctx.keyiv.addr = dma_map_single(mc->dev, op->keyiv, ctx.keyiv.len,
- 					DMA_TO_DEVICE);
- 	err = dma_mapping_error(mc->dev, ctx.keyiv.addr);
- 	if (err) {
- 		dev_err(mc->dev, "Cannot DMA MAP KEY IV\n");
--		goto free_keyiv;
-+		return err;
- 	}
- 
- 	err = meson_map_scatterlist(areq, mc);
-@@ -368,9 +368,6 @@ static int meson_cipher(struct skcipher_request *areq)
- unmap_keyiv:
- 	dma_unmap_single(mc->dev, ctx.keyiv.addr, ctx.keyiv.len, DMA_TO_DEVICE);
- 
--free_keyiv:
--	kfree_sensitive(ctx.bkeyiv);
--
- 	return err;
- }
- 
-@@ -390,7 +387,7 @@ int meson_handle_cipher_request(struct crypto_engine *engine, void *areq)
- static int meson_skdecrypt(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
- 	struct crypto_engine *engine;
- 	int e;
-@@ -408,7 +405,7 @@ static int meson_skdecrypt(struct skcipher_request *areq)
- static int meson_skencrypt(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(areq);
- 	struct crypto_engine *engine;
- 	int e;
-@@ -425,7 +422,7 @@ static int meson_skencrypt(struct skcipher_request *areq)
- 
- static int meson_cipher_init(struct crypto_tfm *tfm)
- {
--	struct meson_cipher_tfm_ctx *op = crypto_tfm_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_tfm_ctx_dma(tfm);
- 	struct meson_alg_template *algt;
- 	const char *name = crypto_tfm_alg_name(tfm);
- 	struct crypto_skcipher *sktfm = __crypto_skcipher_cast(tfm);
-@@ -443,7 +440,7 @@ static int meson_cipher_init(struct crypto_tfm *tfm)
- 		return PTR_ERR(op->fallback_tfm);
- 	}
- 
--	crypto_skcipher_set_reqsize(sktfm, sizeof(struct meson_cipher_req_ctx) +
-+	crypto_skcipher_set_reqsize_dma(sktfm, sizeof(struct meson_cipher_req_ctx) +
- 				    crypto_skcipher_reqsize(op->fallback_tfm));
- 
- 	return 0;
-@@ -451,16 +448,15 @@ static int meson_cipher_init(struct crypto_tfm *tfm)
- 
- static void meson_cipher_exit(struct crypto_tfm *tfm)
- {
--	struct meson_cipher_tfm_ctx *op = crypto_tfm_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_tfm_ctx_dma(tfm);
- 
--	kfree_sensitive(op->key);
- 	crypto_free_skcipher(op->fallback_tfm);
- }
- 
- static int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
- 			    unsigned int keylen)
- {
--	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx_dma(tfm);
- 	struct meson_dev *mc = op->mc;
- 
- 	switch (keylen) {
-@@ -477,11 +473,9 @@ static int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
- 		dev_dbg(mc->dev, "ERROR: Invalid keylen %u\n", keylen);
- 		return -EINVAL;
- 	}
--	kfree_sensitive(op->key);
-+
-+	memcpy(op->keyiv, key, keylen);
- 	op->keylen = keylen;
--	op->key = kmemdup(key, keylen, GFP_KERNEL | GFP_DMA);
--	if (!op->key)
--		return -ENOMEM;
- 
- 	return crypto_skcipher_setkey(op->fallback_tfm, key, keylen);
- }
-@@ -499,7 +493,6 @@ static struct meson_alg_template algs[] = {
- 			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
- 				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
- 				CRYPTO_ALG_NEED_FALLBACK,
--			.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx),
- 			.cra_module = THIS_MODULE,
- 			.cra_alignmask = 0xf,
- 			.cra_init = meson_cipher_init,
-@@ -528,7 +521,6 @@ static struct meson_alg_template algs[] = {
- 			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
- 				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
- 				CRYPTO_ALG_NEED_FALLBACK,
--			.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx),
- 			.cra_module = THIS_MODULE,
- 			.cra_alignmask = 0xf,
- 			.cra_init = meson_cipher_init,
-@@ -548,6 +540,14 @@ static struct meson_alg_template algs[] = {
- 
- int meson_cipher_register(struct meson_dev *mc)
- {
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(algs); i++) {
-+		struct skcipher_alg *alg = &algs[i].alg.skcipher.base;
-+
-+		alg->base.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx) + crypto_dma_padding();
-+	}
-+
- 	return meson_register_algs(mc, algs, ARRAY_SIZE(algs));
- }
- 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
-index 6797b44905d3..c401cbbadaa3 100644
---- a/drivers/crypto/amlogic/amlogic-gxl.h
-+++ b/drivers/crypto/amlogic/amlogic-gxl.h
-@@ -125,14 +125,14 @@ struct meson_cipher_req_ctx {
- 
- /*
-  * struct meson_cipher_tfm_ctx - context for a skcipher TFM
-- * @key:		pointer to key data
-+ * @keyiv:		key data
-  * @keylen:		len of the key
-  * @keymode:		The keymode(type and size of key) associated with this TFM
-  * @mc:			pointer to the private data of driver handling this TFM
-  * @fallback_tfm:	pointer to the fallback TFM
-  */
- struct meson_cipher_tfm_ctx {
--	u32 *key;
-+	u8 keyiv[AES_MAX_KEY_SIZE + AES_BLOCK_SIZE];
- 	u32 keylen;
- 	u32 keymode;
- 	struct meson_dev *mc;
--- 
-2.47.3
+-->8
+The following changes since commit 09fd63fe687ffa2d6594cd31d6fcf5fa7740a63c:
 
+  Merge branches 'for-next/smccc/fixes', 'for-next/scmi/fixes', 'for-next/ffa/fixes' and 'for-next/juno/fixes' of git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux (2026-11-02 11:33:33 +0000)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git tags/arm-fw-updates-7.5
+
+for you to fetch changes up to 37032253839ac81fbb28555688a5b8ed7e94585f:
+
+  firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency (2026-12-01 10:56:59 +0000)
+
+----------------------------------------------------------------
+firmware: arm: Updates and fixes for v7.5 
+
+First and foremost, this consolidates all Arm firmware interface drivers
+under drivers/firmware/arm/, moving FF-A, PSCI, RMM, SCMI, SCPI, SDEI,
+and SMCCC, while updating build, maintainer, and documentation paths.
+
+SCMI: 
+ - Add the SCMI v4.0 Telemetry protocol binding and new error code
+   definitions, moving SCMI errors into a dedicated header. These are
+   preparatory patches; actual support will follow later.
+ - Improve SCMI reply and iterator handling: detect truncated replies,
+   validate multipart responses, and match clock reply sizing to the
+   protocol version.
+ - Extend SCMI notifications to support events whose sizes are known
+   only at runtime, and refactor event-handler registration.
+ - Fix SCMI initialisation and driver issues, including cleanup after
+   setup failures, missing ID tables, shared-memory I/O defaults, pinctrl
+   short-name fallback, and OPP turbo marking when firmware reports no
+   sustained frequency.
+ - Improves SCMI pin control by adding single-pin function assignment,
+   reporting pin-only and GPIO-capable function flags, and preventing
+ - Quirk/handle firmware replies that omit latency information in clock
+   driver.
+
+FF-A: 
+ - Add ACPI FFH support for FF-A direct request 2 calls, and share FF-A
+   register field definitions between FFH and the transport driver.
+
+Misc:
+ - Fix PSCI and SMCCC compiler warnings.
+
+----------------------------------------------------------------
+Clément Le Goffic (3):
+      firmware: arm: scmi: Stop reading past PINCTRL_LIST_ASSOCIATIONS replies
+      firmware: arm: scmi: Report the pin-only and GPIO flags of functions
+      firmware: arm: scmi: Add an operation to set the function of a single pin
+
+Cristian Marussi (12):
+      firmware: arm: scmi: Invoke proper protocol cleanup on failure
+      firmware: arm: scmi: Refactor protocol allocation
+      firmware: arm: scmi: Harden iterators state parsing
+      firmware: arm: scmi: Additional iterators consistency checks
+      firmware: arm: scmi: Make Clock attributes size deterministic
+      firmware: arm: scmi: Add centralized detection of truncated replies
+      firmware: arm: scmi: Introduce a dedicated SCMI Errors header
+      firmware: arm: scmi: Add new SCMIv4.0 error codes definitions
+      firmware: arm: scmi: Allow registration of unknown-size events/reports
+      firmware: arm: scmi: Refactor __scmi_event_handler_get_ops helper
+      dt-bindings: firmware: arm,scmi: Add support for telemetry protocol
+      firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
+
+Dale Whinham (1):
+      firmware: arm: scmi: Don't mark OPPs as turbo without a sustained frequency
+
+Philip Radford (2):
+      firmware: arm: scmi: Default shared memory I/O ops
+      firmware: arm: scmi: Reject drivers without an ID table
+
+Sudeep Holla (7):
+      firmware: arm: Group interface drivers under arm/
+      firmware: arm: scmi: Fix fallback to short name in scmi_pinctrl_attributes()
+      firmware: arm: psci: Fix unused variable warning
+      firmware: arm: smccc: Mark smccc_soc_id_{version,revision} as static
+      firmware: arm: ffa: Share FF-A register field definitions
+      ACPI: FFH: Support FF-A direct request 2 calls
+      Merge tag 'scmi-pinmux-updates-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux
+
+ .../devicetree/bindings/firmware/arm,scmi.yaml     |   8 +
+ Documentation/tee/ts-tee.rst                       |   2 +-
+ MAINTAINERS                                        |  18 +-
+ drivers/acpi/arm64/ffh.c                           | 235 +++++++++++++++++++++
+ drivers/firmware/Kconfig                           |  55 +----
+ drivers/firmware/Makefile                          |   9 +-
+ drivers/firmware/arm/Kconfig                       |  56 +++++
+ drivers/firmware/arm/Makefile                      |  11 +
+ drivers/firmware/{arm_ffa => arm/ffa}/Kconfig      |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/Makefile     |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/bus.c        |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/common.h     |   0
+ drivers/firmware/{arm_ffa => arm/ffa}/driver.c     |  48 ++---
+ drivers/firmware/{arm_ffa => arm/ffa}/smccc.c      |   0
+ drivers/firmware/{ => arm}/psci/Kconfig            |   0
+ drivers/firmware/{ => arm}/psci/Makefile           |   0
+ drivers/firmware/{ => arm}/psci/psci.c             |   2 +-
+ drivers/firmware/{ => arm}/psci/psci_checker.c     |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/Kconfig      |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/Makefile     |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/rmi.c        |   0
+ drivers/firmware/{arm_rmm => arm/rmm}/rsi.c        |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/Kconfig    |   4 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/Makefile   |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/base.c     |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/bus.c      |   6 +
+ drivers/firmware/{arm_scmi => arm/scmi}/clock.c    |  32 ++-
+ drivers/firmware/{arm_scmi => arm/scmi}/common.h   |  39 +---
+ drivers/firmware/{arm_scmi => arm/scmi}/driver.c   | 114 +++++++---
+ drivers/firmware/arm/scmi/errors.h                 |  56 +++++
+ drivers/firmware/{arm_scmi => arm/scmi}/msg.c      |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/notify.c   | 102 ++++++---
+ drivers/firmware/{arm_scmi => arm/scmi}/notify.h   |   8 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/perf.c     |  10 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/pinctrl.c  |  59 +++++-
+ drivers/firmware/{arm_scmi => arm/scmi}/power.c    |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/powercap.c |   0
+ .../firmware/{arm_scmi => arm/scmi}/protocols.h    |  15 ++
+ drivers/firmware/{arm_scmi => arm/scmi}/quirks.c   |   2 +
+ drivers/firmware/{arm_scmi => arm/scmi}/quirks.h   |   1 +
+ drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.c |   1 +
+ drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.h |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/reset.c    |   0
+ .../{arm_scmi => arm/scmi}/scmi_power_control.c    |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/sensors.c  |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/shmem.c    |  11 +-
+ drivers/firmware/{arm_scmi => arm/scmi}/system.c   |   0
+ .../{arm_scmi => arm/scmi}/transports/Kconfig      |   0
+ .../{arm_scmi => arm/scmi}/transports/Makefile     |   0
+ .../{arm_scmi => arm/scmi}/transports/mailbox.c    |   0
+ .../{arm_scmi => arm/scmi}/transports/optee.c      |   0
+ .../{arm_scmi => arm/scmi}/transports/pcc.c        |   0
+ .../{arm_scmi => arm/scmi}/transports/smc.c        |   0
+ .../{arm_scmi => arm/scmi}/transports/virtio.c     |   0
+ .../{arm_scmi => arm/scmi}/vendors/imx/Kconfig     |   0
+ .../{arm_scmi => arm/scmi}/vendors/imx/Makefile    |   0
+ .../scmi}/vendors/imx/imx-sm-bbm.c                 |   0
+ .../scmi}/vendors/imx/imx-sm-cpu.c                 |   0
+ .../scmi}/vendors/imx/imx-sm-lmm.c                 |   0
+ .../scmi}/vendors/imx/imx-sm-misc.c                |   0
+ .../{arm_scmi => arm/scmi}/vendors/imx/imx95.rst   |   0
+ drivers/firmware/{arm_scmi => arm/scmi}/voltage.c  |   0
+ drivers/firmware/{arm_scpi.c => arm/scpi.c}        |   0
+ drivers/firmware/{arm_sdei.c => arm/sdei.c}        |   0
+ .../firmware/{arm_sdei_nmi.c => arm/sdei_nmi.c}    |   0
+ drivers/firmware/{ => arm}/smccc/Kconfig           |   0
+ drivers/firmware/{ => arm}/smccc/Makefile          |   0
+ drivers/firmware/{ => arm}/smccc/bus.c             |   0
+ drivers/firmware/{ => arm}/smccc/kvm_guest.c       |   0
+ drivers/firmware/{ => arm}/smccc/smccc.c           |   4 +-
+ drivers/firmware/{ => arm}/smccc/soc_id.c          |   0
+ include/linux/arm_ffa.h                            |  19 ++
+ include/linux/scmi_protocol.h                      |   8 +-
+ 73 files changed, 698 insertions(+), 237 deletions(-)
+ create mode 100644 drivers/firmware/arm/Kconfig
+ create mode 100644 drivers/firmware/arm/Makefile
+ rename drivers/firmware/{arm_ffa => arm/ffa}/Kconfig (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/Makefile (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/bus.c (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/common.h (100%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/driver.c (97%)
+ rename drivers/firmware/{arm_ffa => arm/ffa}/smccc.c (100%)
+ rename drivers/firmware/{ => arm}/psci/Kconfig (100%)
+ rename drivers/firmware/{ => arm}/psci/Makefile (100%)
+ rename drivers/firmware/{ => arm}/psci/psci.c (99%)
+ rename drivers/firmware/{ => arm}/psci/psci_checker.c (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/Kconfig (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/Makefile (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/rmi.c (100%)
+ rename drivers/firmware/{arm_rmm => arm/rmm}/rsi.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/Kconfig (97%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/Makefile (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/base.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/bus.c (99%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/clock.c (97%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/common.h (95%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/driver.c (97%)
+ create mode 100644 drivers/firmware/arm/scmi/errors.h
+ rename drivers/firmware/{arm_scmi => arm/scmi}/msg.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/notify.c (96%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/notify.h (93%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/perf.c (98%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/pinctrl.c (93%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/power.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/powercap.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/protocols.h (95%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/quirks.c (98%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/quirks.h (95%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.c (99%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/raw_mode.h (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/reset.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/scmi_power_control.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/sensors.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/shmem.c (97%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/system.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/Kconfig (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/Makefile (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/mailbox.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/optee.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/pcc.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/smc.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/transports/virtio.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/Kconfig (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/Makefile (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-bbm.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-cpu.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-lmm.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx-sm-misc.c (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/vendors/imx/imx95.rst (100%)
+ rename drivers/firmware/{arm_scmi => arm/scmi}/voltage.c (100%)
+ rename drivers/firmware/{arm_scpi.c => arm/scpi.c} (100%)
+ rename drivers/firmware/{arm_sdei.c => arm/sdei.c} (100%)
+ rename drivers/firmware/{arm_sdei_nmi.c => arm/sdei_nmi.c} (100%)
+ rename drivers/firmware/{ => arm}/smccc/Kconfig (100%)
+ rename drivers/firmware/{ => arm}/smccc/Makefile (100%)
+ rename drivers/firmware/{ => arm}/smccc/bus.c (100%)
+ rename drivers/firmware/{ => arm}/smccc/kvm_guest.c (100%)
+ rename drivers/firmware/{ => arm}/smccc/smccc.c (95%)
+ rename drivers/firmware/{ => arm}/smccc/soc_id.c (100%)
 
