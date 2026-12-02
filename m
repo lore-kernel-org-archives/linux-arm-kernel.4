@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5263C606A688
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 05:46:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86DA606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 05:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r7jOuqrf;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Vu+79KR2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IE2JrHwy;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ODtzhAOC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,63 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ol7plAJcLpx2WU+aiAzKlUaEwPewFagX4EfGvfhfYWs=; b=r7jOuqrfPQGPJMRLAkTcsFQ43P
-	78cZtE4hsIqh/IyhtRMLwFLzrZQFLnTbC1AsjeP9VWBPUr8qBTbo/fl7/2g34nkaTdKQVm6CNPPRj
-	xiIpJiFtKTRthHHavw/ZZukqsd0f0Fer3Ey/oTZBEnjtr7wwLgnjN1nTV20ufylqcfLieBj3a7Muu
-	1VG07u93IwutsG+bty+YVClbcI8h0mmU6sNQ8bTTtT4uXwGkl0F9cRUaY0bmQUlMH2+mWrx2cLCi7
-	tpPNMEqiNDHD5/3GWeyWBYCHq11PVQVNPKnNg9LlClwGN+BdpXCrPcNNfu6xKJ0ZQO6kWfzEJrc27
-	Tuy7HiJg==;
+	bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; b=IE2JrHwy8GQPkAaz6WsVksRizA
+	NLaMMj4vVWRbLmKs0OAtNXNqHKtaff8I2+UEL+IVI1X3571P2pIi3oH6Wkb/lRgpDxIPgCyN4lzwD
+	a9MV663UjFeCCGYDC9pPsCfx5Pzd9kC3r5bk4pvXwARBxSNY+nkwB+gCEndwg7UrO6xQOYQGsRuTL
+	Q6hDkxVNvrQxZT9swBGwAcgRQA0OSJ7LmTKAeS/gzbRNyWHl6isU3pMGOob5CcZo62mImF/h/1dwh
+	a8nX1g1aldtI9kf9GhFJHGYhMADXJrfFx5GvwFKkaXA1mPwtm54n6kaeTQAx9wYygqPT32skoAFEC
+	hLbnnlrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdAI-0000000AJuZ-3mln;
-	Wed, 02 Dec 2026 05:46:02 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
+	id 1xYdAW-0000000AJyz-0k1X;
+	Wed, 02 Dec 2026 05:46:16 +0000
+Received: from sender5-op-o11.zoho.com ([165.173.182.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdAG-0000000AJtj-110U;
-	Wed, 02 Dec 2026 05:46:01 +0000
+	id 1xYdAT-0000000AJxv-1E0B;
+	Wed, 02 Dec 2026 05:46:14 +0000
 ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=HGRc7d8VoiT7OrEHE2pPWgGbovDwfa/X+qAH8JJj4dkIpj0FKwM6P2kKd441U81ajBw2j73UeSSA+w7kfUzMFhdPF3pseW+mhWvkxpQ7M87Kbb4P/2pErC2hDQl5UqgPAmmTkihATwIVJFSph3x8ZUgPtY7SKV6ZLI4OQmE0XOU=
+	b=AYdHg9vtzb9oVK7px9g/bF7w1/bZ1umiRSLseYgdWKBwU/L6r8Wb50FFCBqCpAQ5UKI3YkzVgGIU+9keL5sH7hSvxhXEyDEACMItZVGVtmYLftsM/YHvuYsLGHfrX0n+Ufb85/+kF17rvmlmDzn4jw4XzUss0e5v0zASx4w7GIo=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
 	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ol7plAJcLpx2WU+aiAzKlUaEwPewFagX4EfGvfhfYWs=; 
-	b=bnv8doDVh4ejR5mxXaE66tc2uXAavkT95JjfUBwL1ivThn10b7tzFpUm8XqVC/3OuwrQtr2twUwNHLGzcAO8tfAgX4tEKOIW/Y5UQTtSZ5xtuRwfx2qx0y5671swmSWY3r/xvnCbfZgOp/T75WFaWT0vokR6IG4zRGwbtLK0QGo=
+	bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; 
+	b=N45BWqpbyR8Dh+FeRyd5BukxAw7ft8RgPh1NkvoXPOsc2s86i7Po9XZ5UGV+SopH5ihVNcCCX0l3d4d0BhaQX/7DvPap9Mdlg/7JLUg1x0fkZSGvEkINy/xxgbPArR1YPLyydIdLnyUW0vGn7UOi0T+7/wTmDitHaIydXH7Fnhc=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=collabora.com;
 	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
 	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Vu+79KR2Us9cNh8AglrMdU1m2RTOK87z3tNCoALHcJxkx0G32smyI7nEBYlUukKoL0MpIJHSVD9f4dvFHPOjyGg0LZivOE9of9LB4dI+P5H7wFxeWAhq35tHVE/5SGKZxhHdqXBHKeHbVRkyq5aKyuxcPNgUKe5+c1bXYJiGmrU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ol7plAJcLpx2WU+aiAzKlUaEwPewFagX4EfGvfhfYWs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796190345936512.5197017390485;
+DKIM-Signature: a=rsa-sha256; b=ODtzhAOCNV9YjlH7jO8pm1PNuaUaRece5AhCwGKi056auRBydLcDAknXLMhR44BFFLQfeSVKnN0uxveHuQblW0dnEWxA0ufnjbgRgRnsez5n6WMkieEhI0sLjkjGHunTEhKHL45NznqjmRjGSuZguPVQGHwXyRllM8RN558Xduw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179619034585223.546286848357;
 	Tue, 1 Dec 2026 21:45:45 -0800 (PST)
 Received: by venus (Postfix, from userid 1000)
-	id 01517182056; Tue, 01 Dec 2026 23:16:09 +0100 (CET)
-Date: Tue, 1 Dec 2026 23:16:09 +0100
+	id 2AB64182057; Wed, 02 Dec 2026 01:28:05 +0100 (CET)
+Date: Wed, 2 Dec 2026 01:28:05 +0100
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: aiyengar1990@gmail.com
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Subject: Re: [PATCH v2] phy: rockchip: samsung-hdptx: Power down the lanes on
- phy_power_off()
-Message-ID: <aw9GDlh41wzRAzso@venus>
-References: <20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com>
+To: Xia Yan <yanxia@cmss.chinamobile.com>
+Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, 
+	neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de, p.zabel@pengutronix.de, 
+	ayaka@soulik.info, kishon@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, yana06070@163.com
+Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
+Message-ID: <aw9loPglDzKaZI6u@venus>
+References: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hxklnkn365du6mz5"
+	protocol="application/pgp-signature"; boundary="qcj7qd5d2mbkynpt"
 Content-Disposition: inline
-In-Reply-To: <20261130-hdptx-lanes-pwroff-v2-1-fee377304ef6@gmail.com>
+In-Reply-To: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
 X-Zoho-Virus-Status: 1
 X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_214600_343723_9C9FA10E 
-X-CRM114-Status: GOOD (  25.41  )
-X-Spam-Score: -0.6 (/)
+X-CRM114-CacheID: sfid-20261201_214613_374888_87AE4B8A 
+X-CRM114-Status: GOOD (  22.82  )
+X-Spam-Score: -0.5 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,7 +77,7 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_03_06,
 	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
@@ -90,121 +86,121 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---hxklnkn365du6mz5
+--qcj7qd5d2mbkynpt
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2] phy: rockchip: samsung-hdptx: Power down the lanes on
- phy_power_off()
+Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
 MIME-Version: 1.0
 
 Hi,
 
-On Mon, Nov 30, 2026 at 10:10:06PM +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
+On Tue, Dec 01, 2026 at 04:28:05PM +0800, Xia Yan wrote:
+> rockchip_usb_phy_init() acquires a reset control from each PHY child
+> node but never releases it on probe failure or driver detach.
 >=20
-> Since the PHY became a clock provider, rk_hdptx_phy_power_off() only
-> drops the usage count, which the consumers of the PHY PLL clock hold
-> too. On RK3588 the VOP holds it while runtime active, so with another
-> output in use the HDMI lanes keep driving the link after HDMI is
-> switched off.
+> The leaked exclusive control prevents a later probe from acquiring
+> the same reset. Since lookup errors are converted to NULL, subsequent
+> PHY reset calls silently skip the hardware reset.
 >=20
-> Disable the lanes directly in rk_hdptx_phy_power_off() and keep the PLL
-> running for the clock consumers. DP mode is unchanged.
+> Move the lookup after devm_phy_create() and use devm_reset_control_get()
+> with the PHY device. Its firmware node is the original PHY child node,
+> so this keeps the lookup on the same node and releases the control
+> when the PHY device is released. Keep the existing handling of lookup
+> errors.
+>=20
+> Found during review of reset-control lifetimes.
+>=20
+> Build-tested the driver object directly on x86_64 with W=3D1 and reset
+> support enabled. No ARM or hardware testing.
+>=20
+> Fixes: 0f74ab59ce87 ("phy: rockchip-usb: use rockchip_usb_phy_reset to re=
+set phy during wakeup")
+> Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
 
-Is there any gain from the DP check? It seems sensible to me to just
-always disable the lane in the power_off hook to have simpler code.
+devm_reset_control_get() is deprecated in favor of
+devm_reset_control_get_exclusive(), so it makes sense to directly
+use the second one.
 
 Greetings,
 
 -- Sebastian
 
-> Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider=
- support")
-> Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
-> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.co=
-m>
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
-> Tested on an Orange Pi 5 (RK3588S): 102 HDMI off/on transitions over a
-> range of TMDS modes, picture back every time, lanes off (LNTOP_REG0207
-> =3D 0) while off; three suspend-to-idle cycles resumed normally.
 >=20
-> Developed with Claude (Anthropic) as a coding assistant; I reviewed and
-> tested it.
 > ---
-> Changes in v2:
-> - Shorter commit message (Damon); no code change
-> - Collected Reviewed-by tags
-> - Link to v1: https://patch.msgid.link/20261110-hdptx-lanes-pwroff-v1-1-c=
-2f85b7e06a4@gmail.com
-> ---
->  drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
 >=20
-> diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/=
-phy/rockchip/phy-rockchip-samsung-hdptx.c
-> index 6879eecc5a9f..751bb503dcfe 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-> @@ -1768,10 +1768,25 @@ static int rk_hdptx_phy_power_on(struct phy *phy)
->  	return ret;
->  }
+> Notes (rockchip-v2-20261201):
+>     Changes in v2:
+>     - Drop the stable Cc as requested by Manivannan Sadhasivam.
+>     - Use devm_reset_control_get() on the PHY device after devm_phy_creat=
+e(),
+>       replacing the custom reset_control_put() action from v1.
+>    =20
+>     v1: https://lore.kernel.org/linux-phy/20261115042640.426517-1-yanxia@=
+cmss.chinamobile.com/
+>     Review: https://patchwork.kernel.org/comment/27414254/
+>=20
+>  drivers/phy/rockchip/phy-rockchip-usb.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/phy/rockchip/phy-rockchip-usb.c b/drivers/phy/rockch=
+ip/phy-rockchip-usb.c
+> index c5a2853a63d3..a3adb0a01b85 100644
+> --- a/drivers/phy/rockchip/phy-rockchip-usb.c
+> +++ b/drivers/phy/rockchip/phy-rockchip-usb.c
+> @@ -218,10 +218,6 @@ static int rockchip_usb_phy_init(struct rockchip_usb=
+_phy_base *base,
+>  		return -EINVAL;
+>  	}
 > =20
-> +static void rk_hdptx_lane_disable(struct rk_hdptx_phy *hdptx)
-> +{
-> +	regmap_update_bits(hdptx->regmap, LNTOP_REG(0207), LANE_EN_MASK,
-> +			   FIELD_PREP(LANE_EN_MASK, 0));
-> +	reset_control_assert(hdptx->rsts[RST_LANE].rstc);
-> +}
+> -	rk_phy->reset =3D of_reset_control_get(child, "phy-reset");
+> -	if (IS_ERR(rk_phy->reset))
+> -		rk_phy->reset =3D NULL;
+> -
+>  	rk_phy->reg_offset =3D reg_offset;
+> =20
+>  	rk_phy->clk =3D of_clk_get_by_name(child, "phyclk");
+> @@ -285,6 +281,10 @@ static int rockchip_usb_phy_init(struct rockchip_usb=
+_phy_base *base,
+>  	}
+>  	phy_set_drvdata(rk_phy->phy, rk_phy);
+> =20
+> +	rk_phy->reset =3D devm_reset_control_get(&rk_phy->phy->dev, "phy-reset"=
+);
+> +	if (IS_ERR(rk_phy->reset))
+> +		rk_phy->reset =3D NULL;
 > +
->  static int rk_hdptx_phy_power_off(struct phy *phy)
->  {
->  	struct rk_hdptx_phy *hdptx =3D phy_get_drvdata(phy);
-> =20
-> +	/*
-> +	 * The lanes are owned by the PHY consumer alone, hence shut them
-> +	 * down right away.  The PLL is shared with the clock consumers, so
-> +	 * leave its fate to the usage count.
-> +	 */
-> +	if (phy_get_mode(phy) !=3D PHY_MODE_DP)
-> +		rk_hdptx_lane_disable(hdptx);
-> +
->  	return rk_hdptx_phy_consumer_put(hdptx, false);
->  }
-> =20
+>  	rk_phy->vbus =3D devm_regulator_get_optional(&rk_phy->phy->dev, "vbus");
+>  	if (IS_ERR(rk_phy->vbus)) {
+>  		if (PTR_ERR(rk_phy->vbus) =3D=3D -EPROBE_DEFER)
 >=20
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261110-hdptx-lanes-pwroff-5ddc6e3fabb2
+> base-commit: 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3
+> --=20
+> 2.43.0
 >=20
-> Best regards,
-> -- =20
-> Arun Iyengar <aiyengar1990@gmail.com>
 >=20
 >=20
 >=20
 
---hxklnkn365du6mz5
+--qcj7qd5d2mbkynpt
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPRyYACgkQ2O7X88g7
-+prIvA/+MvChOQLwtdD9ERZuCCAeSd/uI2B6FkiiqqKnMTaqGBDIW70yS8ZPeSQ7
-bJQ57jr/xhdS4YJ2L4MozVqkqEaB1U2PepkbASfLlpFGlWtTFg2Xaoshz4Kp77Oh
-asxprOFpb3XwP+QZfAeyZ7Hv7LG4vRRXYQf2ZaE5X6KlkBsu83R/1i727pACfN9k
-8GWstz3SOWMoizcmRaz8VD3Tyxd24KByZa/0bfuCTKOnBqKS61KvOZQDRhb1gb3T
-8eqx1PoDwkTkRhsyD9027DbGA7gk3M1wTmvBMh4bss5meR9tVrF2nZvLbGQyQfHu
-zTtwt5uALYYkePOwWPf3WyzHRWNFoStYGhSOzW7M4pHOj/yaYheoJ9Un6swFZcGC
-oOP9bhU7B6apynHZSYb5X4bc8TKUDAuqCYyStgkMUEvWb6lKA2+4QHb7X9WAtwfd
-h/iyWiZW9VXIUFJmfP0bNERJX9viQBiijGaT68gZRFJffE+7EQBaKvUGV2Mpv1b+
-yEcKQeAlFkXB8z4o17Mq+t6YbQETkWwwA3LoxtyQ9H90RL3rKBlqKWX1wxX2sdPr
-pfJYc5ICD0Tod57q7LW0CXStG8CzCuUPrUTawn0SluedV4k/aKPeDm1GYfGIkFEb
-4OnqAGhlWa11F1ht6ETuUiDIB0m+ah4ZJT/FenUlB6XDoW/f1kM=
-=xT3l
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPZhEACgkQ2O7X88g7
++pp6BBAAiZ6c7Zou1j/3Ydx/PTjA9Sp0Dp2q+U5UuJ+0JyqgcLCUHC9gpfhQR0C+
+3UU1l57voUUYr6VVFdhW7owqBlYez5kba01JJVVOWFt7V5wi6g4UPxtcOgf+tUlB
+j6cbu2mw+DQM0wtDcRC8JvODmS8/UUVrNcleljYVozIkb84hxtlfvkAW3sMukty2
+z3r5NWtBe9BXEsgevrCmVqgXFA6xXCSHV43J4VaITJk3+8u9bmt2D/UQHJaI7vfc
+x3xqPLLy6uaS9XavAlYw8uDwIYdou9xozXAJHLfCZ13138XTWmyp0QU8ONzECBiW
+50WSBL6QOSO0Uhfjz3PoUutD5ltPVPlAjCOTGC5PJ/X7qwXs6bHyW1HehCDXULNV
+kr7ll6vn1hFvijhMycnZ3nNA4czRWQC3DfuDDmKzbVKkAC6dbSfXCFwAC7NfzS1A
+F+Y/RyZmsl1X/ueDMXymPCQxTEsNFvzsnfL8x6D298Te5CyN69UbV1LYuLve7bgZ
+H6gWNUt9TmrzQZTMDK1y/3UNGSXOrW2K1hqhlDtKqkh1hBra/6Vq0oSq97G/tnnY
+TOIxltTAERxj2xc+2A+FIo9sJj2kTqwUTSu07WfQVjqugA9O0aZmwCxm1G/Qd7Bj
+Y3myxftvpJa9IoVFWna+WOZbpmYozfCqtcaEOTk8JGMpNZbjzIA=
+=316v
 -----END PGP SIGNATURE-----
 
---hxklnkn365du6mz5--
+--qcj7qd5d2mbkynpt--
 
