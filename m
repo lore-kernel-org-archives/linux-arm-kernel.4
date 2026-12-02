@@ -2,97 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59B7606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:08:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F344F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:16:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2W3rOhEn;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IXWsai46
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mx3UjAhe;
+	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YDt6A8H5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9vM9mKLSUrYAJKt9WhQBH7RnUOPSMuuzLzJ1fZIHnjQ=; b=2W3rOhEndQRfW/5xvTFx17toSd
-	u0Tax28aOrkzl82wMxux9PH/zrE7po2DpD0y2kEYKTopr/Z4PEneFFQltyILgi+JW+rRXDo3VxJLL
-	jgzQ1hECfpJetfedmY7+yCfhKN5HxMbrFXuq4dx8mMPxe8fOVeYoMDxhv5npRE7X1rtiZYJeIS8ji
-	Edno3lpGovhg8fniZUGs0/LvguIflReeTjy/g/mZI2rLanY8U80/nm8fSwJ7LzlS/CCDsyQVw9fnT
-	kSAJv9m3o538TbwXvaB2H0FPZIh2hnXlAkvniF0Ji3DTIhlW8qnAxXvYSwX2Tjk67CeZplYN/K4nx
-	y0euAKRA==;
+	bh=mV7fSEphoPnN/zsOh8PK5rZcaDdeY4J4GpIgw0aiA5s=; b=mx3UjAhe7N/KCHyvRUUvZStNQC
+	v3Z6Q9/hpoO6vnQ0Mb79KcwdlFNK04PhHPPO4QJcsjMvjVgacH4WH7sGCZilSnCRODSOrspn//E+/
+	IfvblsR2FgekChe1EwcM2EBT53N+jSd2nV9i/mqmhq5OvTkurB6C6nUjLo2wM7HU73Hc/+izArzwj
+	T5Mq7mnuE5nNcjdFX7o8YR4UL5bg2FaxeKei+jzDXXaVhPY0FFdgFuwWFy4fX7baSXi8ZqsryBOqO
+	qMQfptwkAt5yuqwQM2oG4Ox/ZDAwal82Nkpnx3nVkcMNxlI7nzZsqY0pVy0uk8JX4Eg8mHyCmWM5p
+	uDmO7uxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeRj-0000000AUBR-0fpQ;
-	Wed, 02 Dec 2026 07:08:07 +0000
-Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeRg-0000000AUAt-42nS
+	id 1xYeZE-0000000AUTM-3Sx8;
+	Wed, 02 Dec 2026 07:15:52 +0000
+Received: from azure-sdnproxy.icoremail.net ([52.187.6.220])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYeZ8-0000000AUT1-0V5Q
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 07:08:06 +0000
-Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso2688564c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 23:08:04 -0800 (PST)
+	Wed, 02 Dec 2026 07:15:51 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796195284; x=1796800084; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9vM9mKLSUrYAJKt9WhQBH7RnUOPSMuuzLzJ1fZIHnjQ=;
-        b=IXWsai465qFc5ubzi5AMxNnbXUgbiFXrLWsuiTz1FRHCtKAGptXBC81QjMJl+ei918
-         5wMPQASUZ0eJ84VADd3KLhVh0e2f1LenfssFz7qVz4yT5ISuLNE38IVS18Uei4fzvL6e
-         7Ve7hb99ZB+YvLp8JlXoyqqLu70fKESRkUhb2ZFAKSuD6bfGKvxSViZOhjd1wWYaTajD
-         otE/MHrkBrjy+MD+V4cWeB56BP/vP//C5nvP0b4N0B9U5AB5EfBRFffjW7b9AoICyntP
-         N4zep1xnRzzxgbBP3W2Na9yz2gNEqgea5IM1LDm+GahME1MIz8OM007SyBXWfilykbHH
-         eZ/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195284; x=1796800084;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9vM9mKLSUrYAJKt9WhQBH7RnUOPSMuuzLzJ1fZIHnjQ=;
-        b=0K48jlGHJwF9mJwt4cfNSKK44qz54J3BiP2Bg923wxphZ4vK1EMDIVf0ISv+j7rRGw
-         yUjnYt0XAtPHrjcJ+zj44LPvfg+EKFCLXWOrgX6yTcm4NPp8q4KugUbLf06Go1Qrqhj3
-         jEqmt7ncLAmC4HarHAQRDIPkz9evh1xchCx3Xs7CFQaafpd35w2JME9Td7I8olzdL+ea
-         ew//RtNuq8ku0vhH+aPpzFOK6LF0knco1uQxBB4VZPS8j+8sznxVHwQJVeXasystc9ME
-         LWXPbMES/lRWOCWrm5Qg0VwCJ/CPWbKD4d3waLypP8+T9/xezk0G3YS9CtI9qnXxDgGH
-         FFcA==
-X-Forwarded-Encrypted: i=1; AL+hErEP3EOcETE+rSgVYwGW0sUz360ORycJwcA8bRtIiGmKHRtTjEdqIBv2JsQd7I1FeZQXlkElbnuHvuwMFfCyPPMG@lists.infradead.org
-X-Gm-Message-State: APuU4Z+toKqtcgR06xTddaKerlfgEvgWOmOQJxrQ3eFhTXJXvU+Co93w
-	u5RwQ9bv5FG+UvwRtBhWzUvM73RqYN5jglA1vONxrIil6GddBgmzv5YU00Sgiskl4ic=
-X-Gm-Gg: AZFdTZdMBQtYN51l0UX6vGddwEdKKAkB4ZkXKf6oc6kGRluQSLyClFXFB4jUTVGLdRU
-	iapVzmQdw6u+Ls7tcWZCQ47CHXXTnekehUlVS6ElWOLfrKkkitkg7NRo1/bxnlxT0B2rBPDBHq5
-	jvWCNFIrk+Iuf1x6m8V7gXy7Yy1q6wIJaQ6axwqqeGVS2oouJ39zK3+mYgsfV0tia/rSXySbktB
-	PVtjRMjSkHmBAVOu6TXJK0NBnEqhox++Q4tq+MBshnB+oSUfZz0E8/3rDcjEWY3F8U3OuIBAPEU
-	9WKTtbStvO5a9jn6SXjLRTfBu1MyTnYC8CbOmTdmgp/azQLO/600nXh+Rn4D9E20u0y/WcwM0hK
-	WKCHP1ll3R7iltqHgA1Q7LSfIKlaHOcrHznPST6H/meqZckI9IrQgi4HMd1ScMTwogei/Gax5o9
-	D10IqvpCHFoT2c2xQ78rPlumDboOjfr13+6LXgQRpqxzFC7T0ujPK1WtvUwk80rtDGDQ8AMtuq/
-	Uv+tPKaaJggoXafcdXZ9JuI97esNhUTLqje43evU546c5nfqyya0DRNXCQpnuy3CUJayXj21Fwc
-	YD731+rXDD8gNmKhSIa0dyCurECBG8WNQWzpV4EpxlaV5sqz+w==
-X-Received: by 2002:a05:701b:240b:b0:1b5:c45e:5e70 with SMTP id a92af1059eb24-1b5c45e5e75mr1846294c88.22.1796195283313;
-        Tue, 01 Dec 2026 23:08:03 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556847fdasm100850161c88.13.2026.12.01.23.08.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:08:02 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:37:59 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: vireshk@kernel.org, linusw@kernel.org,
-	linux-arm-kernel@lists.infradead.org, soc@lists.linux.dev,
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH] pinctrl: spear: plgpio: Unprepare the clock on probe
- failure
-Message-ID: <aw_Dzwm11Pd-7uwY@vireshk-B250M-D3H>
-References: <20261201132243.3299893-1-202300460064@mail.sdu.edu.cn>
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=mV7fSEphoPnN/zsOh8PK5rZcaDdeY4J4GpIgw0aiA5s=; b=YDt6A8H5q2cjy
+	buuW9jvNk60wYcXeKjRErm8OcC/5DBX18TbKdB4s0YPKdnZXwIBmSp55QIheV1b8
+	Z/mNlLaVzwE8FofTSLFCgL+UfMPUdp2cDuIdtbL473m/WWJFwlR2jTRWo6YFIG9R
+	lydqU4neeXAEc4J9TBYYCNRty9O92w=
+Received: from stmpe_v3_final.eml (unknown [58.206.202.11])
+	by web1 (Coremail) with SMTP id yAQGZQDHPD2VxQ9rAdL+Ag--.33357S2;
+	Wed, 02 Dec 2026 15:15:33 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Lee Jones <lee@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, mfd@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
+Date: Wed, 02 Dec 2026 15:15:28 +0800
+Message-ID: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201132243.3299893-1-202300460064@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: yAQGZQDHPD2VxQ9rAdL+Ag--.33357S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxArW7AFy5Ww4DurWfJw4rGrg_yoWrZFWDpr
+	WDXF90kr18ZFWIkan8Ar4xX3ZagrW8t397CrykW3yfXw15ZF9rJryvkF1YvF1rXrykJa1a
+	yrZrAr1IkF12vFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY
+	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GF4l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07b5-ewUUUUU=
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIGD2sLVtCTdAAEsM
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_230805_018534_0B35CF79 
-X-CRM114-Status: GOOD (  10.58  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_231547_032006_055666C0 
+X-CRM114-Status: GOOD (  14.86  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,27 +81,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01-12-26, 21:22, Tian Xuechen wrote:
-> plgpio_probe() prepares the clock before allocating the parent IRQ
-> array. If the allocation fails, probe returns -ENOMEM without undoing
-> a successful clk_prepare().
-> 
-> Set ret to -ENOMEM and use the existing unprepare_clk path so that
-> the clock preparation is balanced and the allocation error is
-> returned.
-> 
-> Fixes: face7c04b030 ("pinctrl: spear/plgpio: Pass irqchip when adding gpiochip")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+The VCC and VIO supplies are enabled in stmpe_probe() but were never
+disabled if probing failed later, leaking the enabled regulators.
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Register a devm action to disable each supply as soon as it has been
+successfully enabled, and drop the manual regulator_disable() calls
+from stmpe_remove() so the supplies are disabled exactly once via
+devres.
 
--- 
-viresh
+Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+---
+Changes in v3:
+- Register a devm action per regulator as soon as it is enabled, using a
+  stmpe_disable_regulator() callback, instead of tracking the enabled
+  state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
+
+Changes in v2:
+- Track whether each supply was enabled in dedicated flags rather than
+  consulting regulator_is_enabled(), which reports hardware state.
+- Drop the manual regulator_disable() calls from stmpe_remove() so the
+  supplies are disabled exactly once.
+
+ drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/mfd/stmpe.c b/drivers/mfd/stmpe.c
+index fd51ba74275c..e28419263ef5 100644
+--- a/drivers/mfd/stmpe.c
++++ b/drivers/mfd/stmpe.c
+@@ -1362,6 +1362,11 @@ static void stmpe_of_probe(struct stmpe_platform_data *pdata,
+ 	}
+ }
+
++static void stmpe_disable_regulator(void *regulator)
++{
++	regulator_disable(regulator);
++}
++
+ /* Called from client specific probe routines */
+ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
+ {
+@@ -1408,14 +1413,28 @@ int stmpe_probe(struct stmpe_client_info *ci, enum stmpe_partnum partnum)
+ 	stmpe->vcc = devm_regulator_get_optional(ci->dev, "vcc");
+ 	if (!IS_ERR(stmpe->vcc)) {
+ 		ret = regulator_enable(stmpe->vcc);
+-		if (ret)
++		if (ret) {
+ 			dev_warn(ci->dev, "failed to enable VCC supply\n");
++		} else {
++			ret = devm_add_action_or_reset(ci->dev,
++						       stmpe_disable_regulator,
++						       stmpe->vcc);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 	stmpe->vio = devm_regulator_get_optional(ci->dev, "vio");
+ 	if (!IS_ERR(stmpe->vio)) {
+ 		ret = regulator_enable(stmpe->vio);
+-		if (ret)
++		if (ret) {
+ 			dev_warn(ci->dev, "failed to enable VIO supply\n");
++		} else {
++			ret = devm_add_action_or_reset(ci->dev,
++						       stmpe_disable_regulator,
++						       stmpe->vio);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 	dev_set_drvdata(stmpe->dev, stmpe);
+
+@@ -1489,11 +1508,6 @@ void stmpe_remove(struct stmpe *stmpe)
+ 	if (stmpe->domain)
+ 		irq_domain_remove(stmpe->domain);
+
+-	if (!IS_ERR(stmpe->vio) && regulator_is_enabled(stmpe->vio))
+-		regulator_disable(stmpe->vio);
+-	if (!IS_ERR(stmpe->vcc) && regulator_is_enabled(stmpe->vcc))
+-		regulator_disable(stmpe->vcc);
+-
+ 	__stmpe_disable(stmpe, STMPE_BLOCK_ADC);
+
+ 	mfd_remove_devices(stmpe->dev);
+
+---
+
+PoC reproduction (7.4.0-rc2, arm64 QEMU virt, unmodified kernel):
+
+Device tree injection, spliced into the QEMU virt machine DT:
+
+    reg_vcc: regulator-0 { compatible = "regulator-fixed";
+        regulator-name = "stmpe-vcc"; regulator-min-microvolt = <3300000>;
+        regulator-max-microvolt = <3300000>; };
+
+    reg_vio: regulator-1 { compatible = "regulator-fixed";
+        regulator-name = "stmpe-vio"; regulator-min-microvolt = <1800000>;
+        regulator-max-microvolt = <1800000>; };
+
+    i2c@0 { compatible = "i2c-gpio";
+        sda-gpios = <&gpio0 0 0>; scl-gpios = <&gpio0 1 0>;
+        i2c-gpio,delay-us = <2>; #address-cells = <1>; #size-cells = <0>;
+        stmpe811@41 { compatible = "st,stmpe811"; reg = <0x41>;
+            vcc-supply = <&reg_vcc>; vio-supply = <&reg_vio>; }; };
+
+The stmpe811 node has no interrupts property, so the probe enables both
+rails and then returns -ENODEV on the no-irq check.
+
+Trigger:
+
+    modprobe i2c-gpio
+    modprobe stmpe-i2c
+
+Result:
+
+    stmpe-i2c 0-0041: stmpe811 configured in no-irq mode by platform data
+    stmpe-i2c 0-0041: stmpe811 does not support no-irq mode!
+    WARNING: drivers/regulator/core.c:2678 at _regulator_put
+    WARNING: drivers/regulator/core.c:2678 at _regulator_put
+
+Two warnings, one per leaked rail, and the regulator use counts go from
+1 to 2 after the failed probe.
+
+Note: the PoC was generated with AI assistance and the vulnerability was
+found by static analysis. The device tree is trusted input (a bad DT
+requires root or physical access), so this is not a security fix, but it
+prevents a potential resource leak or system failure on a failed probe or
+an old or malformed DT.
+
 
