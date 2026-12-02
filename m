@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25FD606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB41606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0AR4AbK0;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HV79R3Z5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=egHQO3L3;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=TQiARmpW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pTVHhCTF3ZpyOjew8s4LoS3DCsk1XfqAgnOV2GmkVMU=; b=0AR4AbK0LvjcZ3NlrOaZpnqfV5
-	LV44kxrqCGWYfPHrJlmMLtvGB1elzEhyq8IUouifW5XQyUoavgTKZ86gWoDFy9Tnn95bvz5EMoLHB
-	brhCDTo7u6YNEW+wd3RqSCrWrMC1xibP5sNLqy7PsLlGqKVEv08Y+PSDZNhIvXOwMs5FHODpmzazn
-	qwFUiIlMSY0Xk9GFLP92s+JoNZ7aeFKE8HV5rVhcKKcAl6i0owS3rwCw6p+dDScbFVJutlUz7iNli
-	Wzu0Y+UiPfdSwR6M5JWFJ339L+GrFlNm6kdSfixY/5CDGiAjDYa4ElUUbOjnlVec9EcJSMwxJgPhc
-	ZGdj+dIA==;
+	bh=v6e57ECdP9wyB5ve6OuT60pDrY6WDWqcEMpyADM9/No=; b=egHQO3L3JGD+Nbz30kJPNgyEHe
+	wBFacUFnECwTPy7xHRxIj9Ep25kpsZpsGwE8rsOnznOD54ZZuUm5NqXDTdI8kogCVAxe6YAnH1+1S
+	kxk9fIx5LbYIy5luVb/IhbCj9UTHSj6mlrGNjggsu0gIMcUpH4s0m3LUZWbrD2nR7NAxx/kcXTfP0
+	880SjxAg4lFFmgsdV7USyceMSx77cU++blb0IeVasN6YJkuFARUINzmZ6W4oG9lf/ZZ006ow4nNES
+	traUDU/9iLToXjDEnr5tQv4s4HLaJJUeCfYwTy1Qz+vRAA8s7Y8jM3EO1OfvsmJJ8PypZz1JzPq/m
+	CQFqRWGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqE-0000000AWVF-3YwG;
-	Wed, 02 Dec 2026 07:33:26 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xYerX-0000000AXzF-3hOe;
+	Wed, 02 Dec 2026 07:34:47 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqB-0000000AWU2-2rgX
+	id 1xYerN-0000000AXaw-1Abm
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 07:33:26 +0000
+	Wed, 02 Dec 2026 07:34:46 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796196803; x=1827732803;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=9aZThIxtnUWW5p+BlOcV9xRwQhbR+J6n0DRCH43yHGI=;
-  b=HV79R3Z5OOmrl4anV7bAezWUNqAsfo5RyMXO6Ra5rrlno8KW+hgse2h9
-   eEAgmhgNsLgctzh9SwIQCLq+AKIxDnZ3V9RMKv/AfFxYG10p48MdanWzH
-   mswdSRobrOGG83RUbzAiTnGN7XsmrHcZQ8m1iJibN2ahxaATRa0fODxp/
-   801nQtbRj3VXmLdikUg0zJTocQD8Z1rCnuKKercT01aPLRiCiRakI0grI
-   mGxiz3eqnjImwZ5+bWecdDq/QLGjPJCHbQkHNphecHxBAs2l9GMBkM8mb
-   dU09I9jiJ2PB5ejxmQ6iM9Rt5Hu3GEnjQzj4bLsdB2mGcpjo7Y9WtDo7F
-   g==;
-X-CSE-ConnectionGUID: b7aqdNhIQRqaOHWP8HMBww==
-X-CSE-MsgGUID: miWd+INpQS+oMWB5H5m04g==
+  t=1796196876; x=1827732876;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=rEgrNwZhH+uG3tWoI629rCf9DG+KLWYFQND1pFxM764=;
+  b=TQiARmpWgpJQRknXhilmfSikRJCQuvxM4gi/TtU4ZuOW6cdgVY19maA2
+   Y3n+zBavwLY2q4iLu5YabO2g2lzJuJhHNQLRlhMdy5rhkPPhqGtItBcFL
+   wNkjRU30Vo6WPoDKWI4Iu+krzC5O+rofsOirwLCzh15Lq7G8leMUm3yj9
+   U4ZwGWXw+9mOG4rKcS0oP2fuQSbBmbQdRUZ07hrtp6ID4yZygik+NUVqp
+   Kq4hm2kBx5G5vv5PpIVtI/EwzVmGH/Vdf+wHqxw61O88AgyLFMvBt816Q
+   FNi31DjyR6RBrcFUE6rtbqgG594gN+eVCMqzrmlRXVIrLqZRiSYYVTMJs
+   w==;
+X-CSE-ConnectionGUID: J9JDmC0VQIO8WCwIZJe78w==
+X-CSE-MsgGUID: S5feMVO2QsamknskPXn0ig==
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="66350566"
+   d="scan'208";a="298746859"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:05:05 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 00:06:19 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:05:05 -0700
+ 15.1.2507.58; Wed, 2 Dec 2026 00:06:18 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:00 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:06:13 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
 	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
@@ -67,17 +67,19 @@ CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
 	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
-Subject: [PATCH v7 00/18] Add thermal management support for sama7d65
-Date: Wed, 2 Dec 2026 12:34:38 +0530
-Message-ID: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+Subject: [PATCH v7 13/18] ARM: dts: microchip: sama7d65: Add ADC node
+Date: Wed, 2 Dec 2026 12:34:51 +0530
+Message-ID: <20261202070458.87970-14-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_233324_002049_93CAA43F 
-X-CRM114-Status: GOOD (  25.13  )
+X-CRM114-CacheID: sfid-20261201_233437_431145_4B93A747 
+X-CRM114-Status: GOOD (  10.63  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,166 +91,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thermal management system of sama7d65 includes:
+Add node for the ADC controller in sama7d65 SoC. Add the vddout25 fixed
+regulator node which provides the 2.5V reference voltage for the ADC.
 
-- Temperature sensor as a part of ADC channel
-- Temperature calibration data retrieved from the OTP memory for
-  improved accuracy of the readings
-- DVFS implementation
-- Thermal system with DVFS as cooling cell.
+Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+---
+ arch/arm/boot/dts/microchip/sama7d65.dtsi | 28 +++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-This patch series adds support for the following:
-
-- Tag-based packet lookup for the NVMEM OTPC driver while preserving
-  backward compatibility with existing ID-based access
-- Temperature calibration layout handling in the ADC driver to support
-  different SoC-specific calibration data formats
-- ADC driver adaptation for sama7d65
-- DT nodes for OTP, ADC, temperature sensor, and thermal zones for
-  sama7d65
-
-Changes in v7:
-
-	- Rebased on v7.4-rc5
-	- dt-bindings: iio: kept the compatible list in alphabetical order
-	- Move AT91_TEMP_CALIB_TAG_ACST in the patch that first uses it
-	- Dropped the unused .temp_chan for sama7d65
-	- New patch to document nvmem-cells and nvmem-cell-names (fixes
-	  dtbs_check on sama7g5 and sama7d65)
-	- Inline the tag read in mchp_otpc_init_packets_list()
-	  without reloading the packet; drop the redundant else
-	- Use unsigned int and sizeof(tag) in the FourCC check
-	- Fixed duplicated "nvmem: microchip-otpc:" subject prefixes
-	- ARM: dts: sama7d65: dropped the unused otpc header include
-	- Collected tags
-
-Link to v6: https://lore.kernel.org/lkml/20260806074024.531259-1-varshini.rajendran@microchip.com/
-
-Changes in v6:
-	- Moved DEFINE_FREE helper outside the CONFIG_NVMEM conditional
-	  #if / #else block
-
-Link to v5: https://lore.kernel.org/lkml/20260804113338.261782-1-varshini.rajendran@microchip.com/
-
-Changes in v5:
-	- Placed the DEFINE_FREE helper in the header file and added it as a
-	  new commit
-	- Added IS_ERR_OR_NULL(_T) condition to the DEFINE_FREE of nvmem_cell_put
-	- Reorder signing tags alphabetically in Patch 1
-	- Kept the changes minimal by retaining ret variable
-	- Collected the Rb tags
-
-Link to v4: https://lore.kernel.org/lkml/20260727122633.117435-1-varshini.rajendran@microchip.com/
-
-Changes in v4:
-	- Reworked cleanup.h usage: define and assign __free() variables at point
-	  of use after early returns, add DEFINE_FREE(nvmem_cell_put, ...) for
-	  nvmem_cell cleanup
-	- Split patch 3/13 into two: refactoring (layout struct) and tag validation
-	- Used struct u32_fract for p1 scaling factors
-	- Return -ENODEV instead of -EINVAL when layout is missing
-	- New precursor patch to remove unnecessary casts in of_device_id
-	- Removed trailing comma from single-line initializer array
-	- Moved emulation mode validation into a separate patch
-	- Added FourCC validation for packet tags; invalid tags fall back to ID-only
-	  access
-	- Mentioned FourCC in commit message and comments
-	- Used intermediate variable for off % 4
-	- Rename tmp → mr_val, val→ tag
-	- Addressed style issues: Removed comment blocks, put functions in
-	  one line
-	- Remove blank line after compatible in regulator node
-	- Reorder properties.
-
-Link to v3: https://lore.kernel.org/lkml/20260630093603.38663-1-varshini.rajendran@microchip.com/
-
-Changes in v3:
-    - Updated the commit message with reasoning for a new compatible
-      without a fallback (sama7d65-adc)
-    - Split patch 2/12 into two patches: a patch with cleanup.h changes only
-      and the rework patch
-    - Added comment explaining the TAG ACST
-    - Fixed the holes identified in the at91_adc_platform struct by
-      pahole tool
-    - Dropped labels in the dt document example
-    - Added temp variable in mchp_otpc_resolve_packet() to avoid % and /
-      operations in the same instruction (avoiding compiler optimization)
-    - Added the SoC details in the ADC driver Kconfig help section
-    - Maintained reverse xmas ordering in declarations
-    - Fixed node ordering (alphabetically) in the board dts file
-
-Link to v2: https://lore.kernel.org/lkml/20260623105944.128840-1-varshini.rajendran@microchip.com/
-
-Changes in v2:
-    - Preserved backward compatibility with ID-based packet lookup to
-      avoid breaking existing users
-    - Removed sama7g5 DTS changes (not needed with backward compatible
-      driver - will be sent later to update to the new access method)
-    - Preserved the packet data structure returned not to break the
-      consumers
-    - Reworked ADC driver to use a calibration layout structure instead of
-      hardcoded indexes, for scalability
-    - Fixed kernel-doc Return section
-    - Removed stray blank line in mchp_otpc_read()
-    - Removed unnecessary UL suffix in writel_relaxed()
-    - Dropped unused packet types
-    - Fixed stray spaces before exclamation marks in error messages
-    - Added ASCII representation to TAG macro definition
-    - Removed odd MAX enum with trailing comma and refactored
-    - Moved DTS patches to the end of series
-    - Used cleanup.h helpers for NVMEM data buffer handling in ADC driver
-    - Combined multiple v1 patches into logical units
-    - Used correct subject prefixes for dt-bindings patches
-    - Used fixed-layout NVMEM syntax for sama7d65 DTS and binding
-      instead of deprecated syntax
-    - Added cpu-supply linkage for proper DVFS voltage scaling
-    - Updated stale stride=4 comment in dt-bindings header
-
-Link to v1: https://lore.kernel.org/linux-arm-kernel/20250804100219.63325-1-varshini.rajendran@microchip.com/
-
-
-Varshini Rajendran (18):
-  dt-bindings: iio: adc: at91-sama5d2: document sama7d65
-  dt-bindings: iio: adc: at91-sama5d2: document nvmem-cells
-  nvmem: add DEFINE_FREE for nvmem_cell_put cleanup
-  iio: adc: at91-sama5d2_adc: use cleanup.h for NVMEM buffer
-  iio: adc: at91-sama5d2_adc: rework temp calibration layout handling
-  iio: adc: at91-sama5d2_adc: add condition to validate calibration data
-  iio: adc: at91-sama5d2_adc: remove unnecessary casts in of_device_id
-  iio: adc: at91-sama5d2_adc: adapt the driver for sama7d65
-  dt-bindings: nvmem: microchip,sama7g5-otpc: add sama7d65 and dt node
-    example
-  nvmem: microchip-otpc: add tag-based packet lookup
-  nvmem: microchip-otpc: add emulation mode and OTP access validation
-  ARM: dts: microchip: sama7d65: add cpu opps
-  ARM: dts: microchip: sama7d65: Add ADC node
-  ARM: dts: microchip: sama7d65_curiosity: Enable ADC, DVFS
-  ARM: dts: microchip: sama7d65: add otpc node
-  ARM: dts: microchip: sama7d65: add cells for temperature calibration
-  ARM: dts: microchip: sama7d65: add temperature sensor
-  ARM: dts: microchip: sama7d65: add thermal zones node
-
- .../bindings/iio/adc/atmel,sama5d2-adc.yaml   |  22 +++
- .../nvmem/microchip,sama7g5-otpc.yaml         |  28 +++-
- .../dts/microchip/at91-sama7d65_curiosity.dts |  27 ++++
- arch/arm/boot/dts/microchip/sama7d65.dtsi     | 131 ++++++++++++++++++
- drivers/iio/adc/Kconfig                       |   2 +-
- drivers/iio/adc/at91-sama5d2_adc.c            | 123 +++++++++++-----
- drivers/nvmem/microchip-otpc.c                | 114 +++++++++++++--
- .../nvmem/microchip,sama7g5-otpc.h            |   4 +-
- include/linux/nvmem-consumer.h                |   3 +
- 9 files changed, 404 insertions(+), 50 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/arch/arm/boot/dts/microchip/sama7d65.dtsi b/arch/arm/boot/dts/microchip/sama7d65.dtsi
+index dfac17e34e65..c35f27615bc4 100644
+--- a/arch/arm/boot/dts/microchip/sama7d65.dtsi
++++ b/arch/arm/boot/dts/microchip/sama7d65.dtsi
+@@ -11,6 +11,7 @@
+ #include <dt-bindings/clock/at91.h>
+ #include <dt-bindings/dma/at91.h>
+ #include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/iio/adc/at91-sama5d2_adc.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
+ #include <dt-bindings/mfd/at91-usart.h>
+@@ -95,6 +96,15 @@ slow_xtal: clock-slowxtal {
+ 		};
+ 	};
+ 
++	vddout25: fixed-regulator-vddout25 {
++		compatible = "regulator-fixed";
++		regulator-name = "VDDOUT25";
++		regulator-min-microvolt = <2500000>;
++		regulator-max-microvolt = <2500000>;
++		regulator-boot-on;
++		status = "disabled";
++	};
++
+ 	ns_sram: sram@100000 {
+ 		compatible = "mmio-sram";
+ 		reg = <0x100000 0x20000>;
+@@ -296,6 +306,24 @@ can4: can@e0838000 {
+ 			status = "disabled";
+ 		};
+ 
++		adc: adc@e1000000 {
++			compatible = "microchip,sama7d65-adc";
++			reg = <0xe1000000 0x200>;
++			interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&pmc PMC_TYPE_GCK 25>;
++			clock-names = "adc_clk";
++			assigned-clocks = <&pmc PMC_TYPE_GCK 25>;
++			assigned-clock-rates = <100000000>;
++			dmas = <&dma0 AT91_XDMAC_DT_PERID(0)>;
++			dma-names = "rx";
++			#io-channel-cells = <1>;
++			atmel,min-sample-rate-hz = <200000>;
++			atmel,max-sample-rate-hz = <20000000>;
++			atmel,trigger-edge-type = <IRQ_TYPE_EDGE_RISING>;
++			atmel,startup-time-ms = <4>;
++			status = "disabled";
++		};
++
+ 		dma2: dma-controller@e1200000 {
+ 			compatible = "microchip,sama7d65-dma", "microchip,sama7g5-dma";
+ 			reg = <0xe1200000 0x1000>;
 -- 
 2.43.0
 
