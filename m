@@ -2,100 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C6F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FDF606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wIu72qOC;
-	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=d1anx1FA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UiTygGxJ;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bYDp2hRm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:To:From:Reply-To:Cc:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=; b=wIu72qOCL5b4+DGyA8DmRD8EJJ
-	wBa1mZb91HaMawyo+03IHiDi++56WM9FGLbN9PCc+fr9t5QLMKkihZanucp74/J9DJumZ9H/Y/rq2
-	vhW9hql19bazI6PmSzHJgHiLD8KUA3c8HbV50CUGUZwkgtERbXvKAFKXFVhQld2n1tY75to5da/sw
-	6e39M8zsha8wdH/uSYDQKuptg5TYaPUaLsDShZjx1BIf2YtyzHpytPmjf6h94e8PXGHtAYWR3pP/9
-	vxcqaZoxECKXLoHENZhx/wNiGf7WizifQl5E8C07EG5pZXgkdZJe+lwcMjv3uph/dFuvtm91Sd4if
-	XGvrm32w==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=oIgxacwAGmtWTYCR9qxVcJEMJzcgdvkT+1PEdBZSKaM=; b=UiTygGxJ7Oq5SN
+	X2F3bguFJwWlYfUgfA6lb2fuCIdCgHGYnL/k3nb9IQ2t+836anrYPdI7tBGrdSw0gsK88BoOIJxhr
+	3UnOcO+uQk3V2j84aN7DW+ef45Q28jpW9ulUSdjd8Ac24LkmWlvcDDEJRpjalL2+pkQPBobc+ErwM
+	LB5UC4Lnzomm6VZ4HtElhgMWSLzaeeZ50DTPvsLZWmwVK7ZKtJ8SwTfaHWOdVgBmQlb7BkbPcoJ6r
+	z1dFAYHu9l7Kv94kEWtjetQsWIAsbaotvnmZjqDHYbzVPVKPOZUppst7QtzLYa/OI13tc1pa6lGd4
+	Oh63THJAXC77HoDPHocg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlt8-0000000BqUq-3tDO;
-	Wed, 02 Dec 2026 15:04:54 +0000
-Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
+	id 1xYmjx-0000000C4DL-2v5Y;
+	Wed, 02 Dec 2026 15:59:29 +0000
+Received: from out-84.mta1.migadu.com ([95.215.58.84] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlt6-0000000BqUH-0GNp
+	id 1xYmju-0000000C4CE-2IcZ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:04:53 +0000
-Received: by mail-pg1-x532.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso5428083a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 07:04:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=embeddedlinux.blog; s=google; t=1796223886; x=1796828686; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
-        b=d1anx1FA+7IkRLZYi3fNAOrVKupKlhMdGsBPL3K5pKIi556XKlSqLu9Ww18UKnpd1Z
-         EbvVU5k7NbpKehXx7Yw68NUJmkwEJl7qMfkrsnLhghB81KT5Yrvgp6m54u2iMGxVcyFy
-         s2rw0LoFAnm4m/8JfaYsojgbx4jwq7kmT+8c6evXY4utBDuPJzO9v3tAzeA3gMRTYEuI
-         4ouX6sPkUt3/CfqzTE1CewlVQ+62Q6vtWcGaKcpSHLL9pL5GxZi73IN89Z3pUlyLqXR6
-         tpaiAdE6LRVPdH0VUDCLsxvwz8JRd1kw+eTGqtnqLzQ9D7Utdl54MfUzSLyXQFT7Ei3Z
-         gOvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223886; x=1796828686;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
-        b=iufU3+07WVDnLNMn1PxE1boz8yfideONPkhAvlx2T7Gvv1gPX0LHV0nJo0tjmlNV/1
-         qF3eEMOrGyfi/OjHF2KzktZ/Gmq9uugSyrYQ6Ki7/u/EacDb/uo41qi1LlNMKU/wN0Ww
-         cvpOXaaIfwGjEOzfD+IiUqMw1V9iVAR+hdshZfzVH50J4zNBlxXTcP51h7b2U6h4Uw0z
-         v23LC2hPdIxEUxdqU4Kf/sTk7ptAAGgtx/Ke8WPelkeSzvxSIXyy7Q1ALcCWtaumq036
-         pEDYt5dgLYi8rCN31DpNsYNjwOKAUch9FWPswKP1mobYJ/LabKCLyptWAGd6TNGyMlVo
-         hKAw==
-X-Forwarded-Encrypted: i=1; AL+hErEJcYN9++rU4Jy+IMchSClQ/IgLldhbSUJ4orY4MiD5b4/+ZngGRHInclGMUvZD47Fz6+aBXnIt66kUp4GPnIMw@lists.infradead.org
-X-Gm-Message-State: APuU4Z/2MUkLS9gw4vy/25FHWNL1mId+QPK8zFeeoX5zOiPIqJmASaGC
-	8ITTaMMroYEwE0YNGv1YPLiYUGKuhJZRjSVfSmSn66cnweufRbv0GWHzFSuQklNWiLxb
-X-Gm-Gg: AZFdTZff2mu/1bL9pi7N9MRA7lK74Om/YYzTDGXw4mDCgP2yLnLH03TEW+F+9wWWKcT
-	ZNU68Lim5byb/xwEbzZ5ixl5HFIuZGCnfIzqJ0sbg+87TmiJCVXh9zQxjIiph2sEo9GslE9v7cm
-	QG418oUs9Bxs+M3QoK8QjcjljgBHWLFM5OD7ihLXwSkv+JPuSDZnxyAxfUZh8TkGPtkLbRjdG0U
-	EzTYOSw9IM/VWB6J2VEEOjmYjX+5NRXj8DTuyozcxWRNLas/PEzpECs20HXzgnbeA1wcvYTRoPZ
-	ulXEp9oRf7zCvYaFxqgWCaGM5wexFFTBZEuOSuS7+3rb+n2ocq9N8ixaivB0qxsVXeuBTDfzgS/
-	HXDiBm4G7csOAfzqGQy5XobvP6OtIDfty5JaLpgBrpWeV4brRiAXJuU+Wd5/1VlnYJ0gipICe9+
-	qFNX8e2hAMhOCvaIQK3rAPSzvHohhvBAZJ2GgRICPiHWRIcBqwAYxhuyO8k8/TRfDGmL4Soh9Nu
-	qcwwgY9RJoE+M3v/Q2TL2dnDhhBWMlRx5ip1zgEp3s8rZROqn7/Bwoid8xYSfdEYQ0MDpSF0WtG
-	atQf35euOTorMTKbd2cua83KP27OnOEbYMsXuZg=
-X-Received: by 2002:a17:90b:4490:b0:3ae:a531:4e73 with SMTP id 98e67ed59e1d1-3b41c7b606cmr41838261a91.7.1796223885784;
-        Wed, 02 Dec 2026 07:04:45 -0800 (PST)
-Received: from ltu.. ([171.245.23.133])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b776a14sm29653786a91.2.2026.12.02.07.04.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:04:45 -0800 (PST)
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Wed, 02 Dec 2026 15:59:28 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=80T1LCzR+368Evq5YDbRZzkgPYo+JwYzZyhqN/OzyEg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796227164; v=1; x=1796831964;
+ b=bYDp2hRm7wcKJk1BIuH+JIT/qt4yxTx96Wilek+Jn4M9YbbDZ4jdUCcKq0klpzmHM8KjpSTn
+ lhtrS7clGDalNKhYlf2jNkSOCret3h+kKH7EEyG80Vx2XOroehFIENYHapMW9sWt3G4KZObmst6
+ UcTYlGvB+nuCVMjpaZmJFe6o=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta11.migadu.com with ESMTPS id beed2d20b870ac93;
+	Wed, 02 Dec 2026 15:59:24 +0000
+X-Mizu-Trace-ID: beed2d20b870ac93
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	ljs@kernel.org,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH] dt-bindings: media: sunxi-ir: Add Allwinner A733 compatible
-Date: Wed,  2 Dec 2026 22:04:38 +0700
-Message-Id: <20261202150438.174717-1-tien.nguyenminh@embeddedlinux.blog>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
+Date: Wed,  2 Dec 2026 07:59:06 -0800
+Message-ID: <20261202155915.2539852-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <aw8PvUkTjrYv5dlq@LeoBrasDK>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070452_128673_295333E7 
-X-CRM114-Status: UNSURE (   9.10  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261202_075926_735563_9D53DC0C 
+X-CRM114-Status: GOOD (  24.85  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,38 +87,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The A733 main and always-on IR receivers use the register interface
-already supported by the A31 driver. Add the A733 identifier with the
-A31 fallback so future SoC nodes can describe these receivers.
+On Tue,  1 Dec 2026 18:19:42 +0000 Leonardo Bras <leo.bras@arm.com> wrote:
 
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
----
- .../devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml        | 1 +
- 1 file changed, 1 insertion(+)
+> On Tue, Dec 01, 2026 at 12:46:22PM +0000, Leonardo Bras wrote:
+> > On Mon, Nov 30, 2026 at 08:05:32PM +0000, Usama Arif wrote:
+> [...]
+> > > >> I tried your MULTIPLIER * min_pages version under QEMU with
+> > > >> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
+> > > >> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
+> > > >> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
+> > > >> fails with EIO.
+> > > > 
+> > > > Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
+> > > > 4k-pagesize host?
+> > > 
+> > > 
+> > > QEMU emulates the host. I don't have hardware with FEAT_NV2, so L0 is a
+> > > 4K kernel booted with kvm-arm.mode=nested in qemu-system-aarch64 with
+> > > TCG (-cpu max, virtualization=on). Only the NV tests ran that way,
+> > > the numbers above are from the Grace host.
+> > > 
+> > 
+> > Ah, I see your point.
+> > The issue is that QEMU TCG is not really great for gathering performance 
+> > numbers :(
+> > 
+> > I can try running the tests for you in a NV2-enabled machine, if that's ok 
+> > :)
+> > 
+> 
+> Humm, but again, why do you need NV2? That path is tested on both 
+> user_mem_abort and gmem_abort, it could easily be tested by replacing the 
+> host kernel.
+> 
+> Do you have any limitation replacing the host kernel?
+> 
 
-diff --git a/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml b/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
-index 18b28feac..a93c54ea8 100644
---- a/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
-+++ b/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
-@@ -29,6 +29,7 @@ properties:
-               - allwinner,sun50i-h6-ir
-               - allwinner,sun50i-h616-ir
-               - allwinner,sun55i-a523-ir
-+              - allwinner,sun60i-a733-ir
-           - const: allwinner,sun6i-a31-ir
- 
-   reg:
+(Replying here instead of the previous email for this part of the thread.)
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
--- 
-2.34.1
+Ah no limitation, and all the numbers are from a patched host kernel on
+the Grace host. Only the NV tests ran under TCG, and they only check
+for warnings. None of the performance numbers are from TCG.
 
+It's the same code, but only with NV does the vCPU's memcache also
+feed shadow stage-2s, which can be deeper than the VM's own stage-2.
+That's why a multiple of the VM's kvm_mmu_cache_min_pages() hits the
+WARN_ON_ONCE() with NV. IMO performance numbers are needed
+from NV for this, but if they are, could you help as I dont have
+hardware for it.
+
+Thanks!
+Usama
+
+> Thanks!
+> Leo
+> 
 
