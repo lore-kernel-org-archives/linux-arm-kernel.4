@@ -2,108 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF3606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 17:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595B0606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 17:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oGAi4STe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=SVmp8B0w;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ixiiNXkb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2SPFaByW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=KDf1IBXJ;
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ZJC4YDQx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:Cc:
+	To:In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K5MXHopQ/vB2PDBtBhBBUkxQUYN9nlskTvs+R59Nlo4=; b=oGAi4STe1QOcWE
-	MVhKr7befai4yWDBpbLF34sEGRyMdeiwFcojJ9OIql/WVFfH2LwqGvNlGWI0uXi4LPgOfUFSOKp5e
-	VHbF7mJKldr0z3p3fOyB2Z2YsG3+vDWTuAJAMKzt/HzMZ/WTaYPIe9Et3QJhgwrEOXydt/KEOkRsE
-	4aTx1ObGh4yo8Tw1wTvRRb5wwxRPUrhv0ZPkvSVRcUAbj8dHO8DS1VEHJb+tzepHYIjuNd0qCxi91
-	jnB2+p6ab4Q48UJXbglVm5qs4lrMwNDIWXPEftHeuekGHlaF718gIDpz5XPFbwEioszceXhY6NOon
-	2A1mV5+wkPtVAcAR8TUg==;
+	List-Owner; bh=6MtI0I5ogjm5scLraaIEmMfxNJon5OLKwhFbWzeQRHk=; b=2SPFaByWgomOKP
+	7gFVjNm43GGKIMz7DOwrjhonksoZS7KIQgymPincBMjkB16yQYcDkby2kWl1CxlWcrM69wARGyYie
+	0p9rb2ND2z4pdlHWOSIeO5cex0kG3ecRPzIzw5S1E3AKS3Sfczk8hLiqc/c0P63Y+1Lwc+lu8hlMQ
+	pe0MZ7kQgQYqBhUzi7v8vBH6dAb10SX4AZinTFoc6/tZBrskSQKv9L65eRihHuFMAH2YMU4BtBowQ
+	2lgWxAYdD1q1SPu5PzBXNM4ZGlPKAD85FA4Vxj27Z03bWv0TXmmthjnzB1qZy/pAzNsWbKD00Cjrw
+	gnRA6/+pKZWRFFVsxM/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzv-0000000BtUp-1D8p;
-	Wed, 02 Dec 2026 15:11:55 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYnC4-0000000C9rm-2ZsC;
+	Wed, 02 Dec 2026 16:28:32 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzt-0000000BtRQ-0PVt
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 15:11:53 +0000
+	id 1xYnC2-0000000C9m2-2u1Z;
+	Wed, 02 Dec 2026 16:28:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Cc:To:In-Reply-To:References:Message-Id
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=K5MXHopQ/vB2PDBtBhBBUkxQUYN9nlskTvs+R59Nlo4=; b=SVmp8B0w54DpNz10BCq98qUl41
-	VwoPQHFrzQUq0Cf2UmCfRWSjzOLghFRGPwe/RtfrDbKDW1jF6qrDKrAHAsSSv2/M9cAk5v2Q3ntsX
-	iesVTmu29VcZ2RC5kGnYSbrPPms6xyOleYtOreQdcLYgpv28PsRZGJ8a+waroizk8YTvwgVH6GOH8
-	vAOR6yNtiB6jdkdPWxp0TlrhAw4YdclCL96PP21A0Kl+IoC7pfaEDHZQLQ+vNysAx5T2UO5WrJNE0
-	C2ccVR284xQUJQxk/bz+WwIi3eTIO5ifFRBnNp5cHrZt1P2qfH80ZfWqjJ2hz2/hpIbhqiQ9qLDvl
-	1r9gUhJQ==;
-Received: from smtpout-03.galae.net ([185.246.85.4])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzh-00000001eB2-2OuZ
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:11:49 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 3840F4E4184A;
-	Wed,  2 Dec 2026 15:11:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C3296075F;
-	Wed,  2 Dec 2026 15:11:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 725D311EA05D1;
-	Wed, 02 Dec 2026 16:11:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224297; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=K5MXHopQ/vB2PDBtBhBBUkxQUYN9nlskTvs+R59Nlo4=;
-	b=ixiiNXkbSFr16HFz0uz7Tn6sBbw1VGtD1aC/7+9+q/KufoO/N8q1jO6W+kr8Q3FHGgK7Gn
-	6qFBK8ye2ntHujeBu2cDLKqP1V5dN5gqChiRu8E3LBpt90I1cauoTNcvpNz+z/gb8eD5lG
-	XrTH1AHXoTEbXfzteBMROaNTLPknqNluFDMlwa9xitcad1yArsIrR7MC3unuyii/Ri4JAj
-	FFPsjwcZqnbAK4diLJg3bcTaNOqO7FPM7kUGVsuCDBsfBOYOJWllghB3KMzlH6hbQfiBIu
-	O025IfLOTjZmEnmxgo1oXNZ78iNGtNjbhxQFF4llL4Jp39YbGxRHnmLQdUvYgA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:07 +0100
-Subject: [PATCH v2 22/22] phy: cadence-torrent: support 8 lanes on the
- sd0801 PHY
+	d=infradead.org; s=desiato.20200630; h=References:Content-Type:Cc:To:
+	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=6MtI0I5ogjm5scLraaIEmMfxNJon5OLKwhFbWzeQRHk=; b=KDf1IBXJqtjpCACRFrcKcSBwrf
+	RVZ+VEpsy40/lADzy5Gc+rMrR6nPVZ2Nt2hkjE7VBCsFjdtCI/gV8n83PERXrsfv2D1BjLCBRCzSA
+	QNrjWVlH1i5pwsnFi98aS40+4IYwOUOLklnFgtGQCMDB+6uD7pj6+LuTqnU8nUUnHJ3VyzJB3VeLp
+	h27hLhASSR3BbFo5QwEW9rkEenOWeoSi+mf3AWSjMEq2ExTEKs7uPbL1HJe1Mco13hOixNTkyp/mH
+	fSYFr7j9hIQPpLxhZZ/w+hFo5G1YEGTGqO81elJ6d8Zp5Bk9z4pWTyXdg0v2NdQRV0bN3JCq+mefH
+	4pzoDo/Q==;
+Received: from mailout1.w1.samsung.com ([210.118.77.11])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYnBx-0000000CUEy-0eoo;
+	Wed, 02 Dec 2026 16:28:27 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162824euoutp01492a2d246bd861f2d82b4bcaf643734e~tfKvrldlC0985209852euoutp01D;
+	Wed,  2 Dec 2026 16:28:24 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162824euoutp01492a2d246bd861f2d82b4bcaf643734e~tfKvrldlC0985209852euoutp01D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796228904;
+	bh=6MtI0I5ogjm5scLraaIEmMfxNJon5OLKwhFbWzeQRHk=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=ZJC4YDQxWhXCrCnspNFGNsXfK7K7UNz0lliv3NncWd2/azlIUE3DI6oED9qXAd7IY
+	 gPvXPltAsXISnqlNKG7gmgvtjkEucGENNq4P7x7vDJ+svHkCgEsqZTayFbscZ+Pxba
+	 qPaF+6ci1H6dqucncH+Zs531yAJBimTph3DTzBvY=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162823eucas1p23bffd32acd11c19158cd713c91400a14~tfKvTODWg2902029020eucas1p2o;
+	Wed,  2 Dec 2026 16:28:23 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162821eusmtip20c5126e054ff593c6b697e186d1d06fa~tfKtkTbJK1276312763eusmtip2e;
+	Wed,  2 Dec 2026 16:28:21 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Wed, 02 Dec 2026 17:28:05 +0100
+Subject: [PATCH v9 07/16] drm/bridge: inno-hdmi: Add .disable platform
+ operation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-22-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261202-jh7110-clean-send-v9-7-6e546abf0ee8@samsung.com>
+In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+	Sadhasivam <mani@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
+	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
+	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
+	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
+	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
+	Owen O'Hehir <oo.hehir@gmail.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2093;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=yLSQBXLVuRJ2CZdzGTZUGsBoVKPEdi2esz7G2Z4BoZ0=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvr6J23vKNXPPd98KRvxU5Tt6XPtikOm843a8EJX
+	fdTSif0OkpZGMQ4GGTFFFnObow2kvzH8LT8+ONfMHNYmUCGMHBxCsBEriQzMnxk9Hkb5uUp9eGF
+	p5yC16GklSlZN4XOR53IWb83blb227OMDNM4Gt/NqX+y9Jn3nBuLwtdPUNRWb8/w9X2ste3yL0W
+	NLB4A
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162823eucas1p23bffd32acd11c19158cd713c91400a14
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202162823eucas1p23bffd32acd11c19158cd713c91400a14
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162823eucas1p23bffd32acd11c19158cd713c91400a14
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+	<CGME20261202162823eucas1p23bffd32acd11c19158cd713c91400a14@eucas1p2.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_151142_396243_6A544ABB 
-X-CRM114-Status: GOOD (  11.13  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_162825_332002_7613E113 
+X-CRM114-Status: GOOD (  15.55  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,31 +138,57 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Cadence Torrent PHY (sd0801) supports up to 8 lanes, but the driver
-capped the number of lanes at 4. Raise MAX_NUM_LANES to 8, enlarging the
-links array and the per-lane register base arrays (TX/RX lane CDB and PHY
-PCS lane CDB) accordingly, so the full 8-lane capability can be used.
+The Innosilicon HDMI driver supports platform-specific behavior through
+the `inno_hdmi_plat_ops`. While it provides an `.enable` hook for
+platform-specific power up sequences (like enabling PHYs), it lacks a
+corresponding hook for power down.
 
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+This patch adds a new `.disable` op to the `inno_hdmi_plat_ops` struct
+and calls it at the beginning of `inno_hdmi_bridge_atomic_disable()`.
+
+This allows platform specific drivers, such as the StarFive JH7110,
+to implement their own power down sequence (e.g., calling
+phy_power_off() and clk_disable_unprepare()).
+
+Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Byron Stanoszek <gandalf@winds.org>
+Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/bridge/inno-hdmi.c | 4 ++++
+ include/drm/bridge/inno_hdmi.h     | 1 +
+ 2 files changed, 5 insertions(+)
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 21ad6c30a3f2..5a3e307f6c96 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -22,7 +22,7 @@
- #include <linux/reset.h>
+diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
+index b1087f3e86a6a83335c8f59e0f0ff70498bb481b..556edb5282a780efd88c3fcf79e41d338ab87f64 100644
+--- a/drivers/gpu/drm/bridge/inno-hdmi.c
++++ b/drivers/gpu/drm/bridge/inno-hdmi.c
+@@ -881,6 +881,10 @@ static void inno_hdmi_bridge_atomic_disable(struct drm_bridge *bridge,
+ 					    struct drm_atomic_commit *state)
+ {
+ 	struct inno_hdmi *hdmi = bridge_to_inno_hdmi(bridge);
++	const struct inno_hdmi_plat_ops *plat_ops = hdmi->plat_data->ops;
++
++	if (plat_ops && plat_ops->disable)
++		plat_ops->disable(hdmi->dev);
  
- #define DEFAULT_NUM_LANES	4
--#define MAX_NUM_LANES		4
-+#define MAX_NUM_LANES		8
- #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
+ 	inno_hdmi_standby(hdmi);
+ }
+diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
+index 507d5e999183ca02e7dcbe4ce7568acc21426a89..0864f0d8862a4325821a84db6d04f14011d9aa78 100644
+--- a/include/drm/bridge/inno_hdmi.h
++++ b/include/drm/bridge/inno_hdmi.h
+@@ -16,6 +16,7 @@ struct platform_device;
  
- #define POLL_TIMEOUT_US		5000
+ struct inno_hdmi_plat_ops {
+ 	void (*enable)(struct device *pdev, struct drm_display_mode *mode);
++	void (*disable)(struct device *pdev);
+ };
+ 
+ struct inno_hdmi_phy_config {
 
 -- 
-2.56.1
+2.34.1
 
 
