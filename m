@@ -2,76 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21499606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D92606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kHJVoHkl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iibytONu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UDZLQRaN;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=sf6IV19q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=; b=kHJVoHklWZGD/ScEBmgWwetFlO
-	ZhVJ2XBmhnE1cQL2FPHMi/ZDRd7RvmfgHddy2s2j2DiOAIXVWsxkyKHEUsjqCLoW0bvHb6tGsHmoe
-	52OY9D3OfKvuumsb0WGbRlxkcySn/tIGmyYFKRArrqeWC026lpg3xgAtlat/lDNzr49TqDUsdLEJC
-	u5hHFd7fQ2TM0xGmuMh/pdBtjM+sGEuv3YvB+e2mMk0N5zwOqzM5wKmlwzOU23pj7jeBbDT0JM8Dx
-	+GkII88hgTDPB+4DqsaDUVfx/cUxvWMj3STT+nv78R4fuWmxZRhqHDRXNncEW1Fj649rmeHRJefOf
-	dCeSuswA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=8NjZ3aHe3Vtwze/wKSGEj4cUHHMWuPHhZVi9RHqviLQ=; b=UDZLQRaNL3XjlZ
+	Xo3TmrQ1sxe1ReO3B9oNgvMXE30gKsmEiYp1woesKkrPhFy/I80F8FN/tqR5SHUs1dBet7vwaPZRb
+	V+4yweLYWpkgG6M+hDz8Y/GrNQ06JKwrK/9u5FXBwQYoBxnLEv158jKjiGeHFJY116CfaR4KhDNnS
+	V9mzY2K27tdJmIA1Z7JBfuyw+nIwoSMQfoWOhNMXrCV3+1pVa/9lemmFUCXiahh3T6+cm6NLhFvwv
+	pMcCsXbJiyF9SItrnBKAhKfVjnt5fPBmusnyIkiq180l7nxto/rqgzex6ecnWJcMVDVNObscBlP/N
+	SS3LqGuHZ92c7cv3pqxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYiXV-0000000BJcD-1USS;
-	Wed, 02 Dec 2026 11:30:21 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYhq9-0000000BDkK-1lcB;
+	Wed, 02 Dec 2026 10:45:33 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYiXT-0000000BJbM-3sJo;
-	Wed, 02 Dec 2026 11:30:19 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 54AFA42465;
-	Wed,  2 Dec 2026 11:30:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37DD1F00893;
-	Wed,  2 Dec 2026 11:30:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211018;
-	bh=V+FqVW89saVuc58kFcBHkOWxVgAUpozhPMkpHITF5Mw=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=iibytONuqkcWi1MH99GPwnkAzSgXmGtJ91h6Qq8HbRmYM6XNlPlwoMn6/Tuj6/bj7
-	 w1ZGxDW+kpXolC3uc7gX7hLuApjh35UPZebgsz2L1DVYG8wTYhBM2f0wHTQWtP3Eca
-	 dQ4RIw8vvgcENHqoiQSSDW+T8u1szJ9RWjjBiSNkR71zxmAr2s9bB+kF9kXg8xShYj
-	 m5Tk8KXeTnEgpqYVcut6fWBMkJmmCyqXEKN0pLA7wHSHzahY5E3SPc9mKd1I6QmzVd
-	 h5iXJU/pt6qMc0olHDDasg4oBKUSPHDUAr7i978XE4J4T814YcYv8xlyzamJRJbnw1
-	 H6kT+c6cISVXw==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: tarunsahu@google.com
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
-  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
- <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
-  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
-  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
- Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
-  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
- <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
-  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
-  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
-  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct
- memfd_luo_folio_ser
-In-Reply-To: <9huzpkvk3stu.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Wed, 02 Dec 2026 10:00:45 +0000")
-References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-19-tarunsahu@google.com>
-	<2vxz8q2fwhqj.fsf@kernel.org> <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
-Date: Wed, 02 Dec 2026 11:30:11 +0000
-Message-ID: <2vxzbj73vs1o.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	id 1xYhq6-0000000BDj0-0fV3
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 10:45:32 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 5EAF31A18DA;
+	Wed,  2 Dec 2026 10:45:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2EA746075F;
+	Wed,  2 Dec 2026 10:45:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CEB3611EA2A35;
+	Wed, 02 Dec 2026 11:45:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796208310; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=8NjZ3aHe3Vtwze/wKSGEj4cUHHMWuPHhZVi9RHqviLQ=;
+	b=sf6IV19quq4yVkx/OdcutviOMI/V2409fGwKjtHHbUQev8aecP8rC4nrQunHnQf8JEd6zN
+	wD/qGB342eICuPv1F+Kk88gZD+JfLIiki6HKRY/oA7NOTMxTlJX2DXnyA7YsThepPEsmdE
+	5oEtocMt6a+E75N/m4lK0ktbmIs5U4kJmf5tVO7iHIyLzHGS1B8iaudEMypKHrNLmiFYzY
+	F1J4rgPRytlW3r0X9ELne4RW8GQg9zHq1N1Xr9aK1T1ZAiIRYU7JrQbrhUhQzANVkAkOcn
+	i+HKcTXr4ri26m/Pk2GrE+RxwisTP4PhrvUCBsfgESwgNZAG73EVbU5amxWFtg==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Christoph Niedermaier <cniedermaier@dh-electronics.com>, 
+ Marek Vasut <marex@nabladev.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Andreas Kemnade <andreas@kemnade.info>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ kernel@dh-electronics.com, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org
+In-Reply-To: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+Subject: Re: (subset) [PATCH v2 0/2] drm/bridge: tc358762: fix reset
+ handling
+Message-Id: <179620830136.78550.4139180294964163416.b4-ty@b4>
+Date: Wed, 02 Dec 2026 11:45:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_024530_399350_D0D2B82A 
+X-CRM114-Status: UNSURE (   8.51  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,81 +92,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02 2026, tarunsahu@google.com wrote:
 
-> Pratyush Yadav <pratyush@kernel.org> writes:
->
->> On Tue, Nov 10 2026, Tarun Sahu wrote:
->>
->>> Precede each serialized folio entry in the preserved memfd folio array
->>> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
->>> features can append fields to struct memfd_luo_folio_ser without breaking
->>> compatibility between adjacent kernels.
->>>
->>> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
->>> per entry and initialize each entry feature header in
->>> memfd_luo_preserve_folios(). On the incoming path in
->>> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
->>> entry feature header with kho_ser_validate() and advance between entries
->>> using fhdr->size so entries written with a different feature layout are
->>> traversed accurately.
->>
->> No. The flags in each folio entry is a part of memfd's ABI. These flags
->> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
->> changes, it goes in the memfd_luo_ser flags.
->>
->> Doubling the memory needed to preserve a memfd is not acceptable.
->
-> Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
-> the kho_ser_hdr for collection entries and we will handle any changes to
-> their ABI by their parent structure. So for pci_dev_ser changes will be
-> handled by pci_ser feature header. and similarly memfd_luo_folio_ser
-> changes will be handled by memfd_luo_ser which is aligning with your
-> comment above.
->
-> I want to discuss on this approach, same I raised here [1]
->
-> collection entry that are allocated by kho_block can easily be
-> deserialized as kho block layer has entry_size that is also handed over
-> by previous kernel hence the current kernel can deserialize those
-> entries based on entry_size. There are no problem in this. (even
-> rollback is safe as well)
->
-> Collection entries that are allocated by kho_vmalloc, are part of an
-> array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
-> During time of deserialization, kho_restore_vmalloc will just give the
-> array of pages (a folio) that should be deserialized in array of
-> collection entry which is memfd_luo_folio_ser, direct type cast with +1
-> in loop will not work as the size of memfd_luo_folio_ser might differ
-> across kernel. So, Like I suggested to have collection entry size in the
-> parent structure (folio_ser_entry_size) is acceptable design here?
+On Wed, 25 Nov 2026 12:37:19 +0100, Andreas Kemnade wrote:
+> The bridge driver desserts reset after disable and asserts that
+> upon enbale. That requires users to workaround that by declaring
+> the reset gpio wrongfully active high.
+> 
+> Fix polarity in the one device tree actually declaring
+> a reset line. That patch has to go in after the bridge fix.
+> 
+> [...]
 
-ABI contract should be to _not_ change the size of memfd_luo_folio_ser
-at all. It is always 16 bytes, and if you need more, you need to make a
-breaking ABI change (that is, a required flag).
+Applied, thanks!
 
->
-> struct memfd_luo_ser {
->
->        ...
->        <kho_vmalloc ptr>
->        u64 folio_ser_entry_size;
+[1/2] gpio: tc358762: fix reset gpio handling
+      commit: 4d6d0a4639a335df10598e6a4373299bc3f167c0
 
-No, I'd much rather we do a feature flag as a follow up if we need this.
-All this is going to go away with KHO map [0] anyway, so not really a
-problem worth solving right now.
-
-[0] https://lore.kernel.org/kexec/20261116134013.1636689-6-pratyush@kernel.org/
-
+Best regards,
 -- 
-Regards,
-Pratyush Yadav
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
