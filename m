@@ -2,100 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0058D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3838F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HzirIvjB;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C75Wcs02
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SjTptBed;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BCiLXc5Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hdb7J5XpANZI3Hf577QxYOADMzrX38iyArlFvJgFF60=; b=HzirIvjBEIErW1
-	Wy2nXlEK8mwCheh+WPh0cxY8R2rf04UDmhL4MVME75BchEN8bx37959O86PADxxgk3te0ERCqEu7U
-	xfL7fPzCxjufcMx3NPPAfAD56Rg58UUcb1Pzmknex6jVePX4lv2q54BOPT4EmGru7A/3ZTFwa4Pwk
-	Dk64um/6XC/UcM2qX8fH+wfYfV6R3DoAi0c2IdzcktUCFlP2HsMrvJu1lxNPFvALVOgVmC6sfni04
-	+0lEQru+p7CaibdZnLQJ2CQQYWG5TDPyow2Sf9RaShXudiTZc6axxICe+Y9iAx/7UPJc4uPvCM9GU
-	MOg29NRojnPs4VqjbZ5Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=; b=SjTptBedRxGF/kbE5fOSu6SSRy
+	p10yoxfla4RinU0o+wLPZHabSLti1qX2hu07M/LmBhReGYqpIa9IEetITBZHSHzLO0bWIL6M5HOIt
+	4i6jl+7pLXFa4MSSYycBs2ZmlpmPaDmjlWB2DWf4m79m6HaJLVVe9gtp97oLQjJSwQAxZc2s2Ne+r
+	PMDHIAsYdlP/l+Jks1HCxvOT5aJ3kluHjfWeXyAlBMsGLwM2zU9if84ZrOflVjn7X3hYoJnhQE4Vq
+	zb/cB+gSEaw6emx5Zo7E0NN/1fvQYqvWPm8iM7mj0pBJb9NtD4wRGo9h3I8MC8pQIYYEvG+g9N9N2
+	GPvUO6sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhNr-0000000B7hz-1R1v;
-	Wed, 02 Dec 2026 10:16:19 +0000
-Received: from mail-oa1-x35.google.com ([2001:4860:4864:20::35])
+	id 1xYh90-0000000AyqO-17Fy;
+	Wed, 02 Dec 2026 10:00:58 +0000
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhNo-0000000B7hc-3TZ2
+	id 1xYh8w-0000000Aylh-3Tg2
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:16:18 +0000
-Received: by mail-oa1-x35.google.com with SMTP id 586e51a60fabf-4a76f0cce5fso5837205fac.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:16:16 -0800 (PST)
+	Wed, 02 Dec 2026 10:00:56 +0000
+Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c523e545e45so42826766b.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:00:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206576; x=1796811376; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hdb7J5XpANZI3Hf577QxYOADMzrX38iyArlFvJgFF60=;
-        b=C75Wcs02M19C8FWkYHUqzj42PCH38Q2MIdTAK3pcGu2b2hATwNgKNIpAPPoVf/5o0i
-         wrSaVFagq4/RUmSF7qTOTW9s52sMXZBFsjqEuPt31fBCrS62VrSxLjsXA7eetNsh3Jvp
-         jmizqSNmX7Q2Qfqe+P5CBC2IoCkQtOg7MzF730iGaMOZ4zm4RAgGaVNdk/QvuHTeuzUA
-         lu4x8/UlrgPEYI1hcYOwHVg9SOiRWkMV0VqF7Rem4Cb/7lkiSa0d4gRUdEM5X/oWGW6a
-         ZMc1Ly1wCIbLpGq1sbHQhFwrSAFE+ojX4vYJKXi0l5qLtE0H3ckwkX+RdtZQWYUKSmZK
-         F+5Q==
+        d=google.com; s=20260707; t=1796205653; x=1796810453; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+        b=BCiLXc5YQ5XqahAhPcCbakcrvOTV7Ua08Z8JriGNCLw5iJ9f2jxShfwE5tI8zlK9GO
+         oeHoHxQsQbXqxmpZFFtYHOZH77W/XRdmc61w6hPGPuCjxJSVbQUZFGVhyewRnfjoIrtd
+         JQWL6znUT/L8h2Hj8yIMCzio47LHTGeqPKwLovZwR7vTDZolv/GG5BCM69uy/oIjUQ4n
+         Pp7PjBmE0dTYFKDuD8mz4IYYrcgh5/c7VkhkMjQRkIPbvLTB4k4IpXP3INsxeIfoQhzR
+         4IDlkDz35UghAuj4BLvxPZdVrOKkVdlBn7//Y2YEM9jN8V9ibjzzOl1IgK97UgUrqzLj
+         ahQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206576; x=1796811376;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hdb7J5XpANZI3Hf577QxYOADMzrX38iyArlFvJgFF60=;
-        b=12+BK2siycdEdz85lZm/l0DAW0xdv/34/OBL2oyGhZhbYxy0gqlBf+5IfTXn/gIfw/
-         22LgrLw0zUVnKjbsK/qEBastjLdPkB8S3bAlM4JnxIllAdZMJNWB9+4yqi9dxQ+1avAY
-         o6IX8LgdFW20s94ohxQ6MwWpbCuzlhXHs0zGuCpcLpl8NCYQMEuD4sI3zaDI5UuxC0aG
-         SF0WrEHUrM2y0ziZGZpg3Amx22wqeQiGWkU6z73DurDFAsgqbaazWhkoZwqFfyBpLpsS
-         lF+Ry4ZdrsbHc4Nx4NnE71qk0xcQ5C9nRcfnYNUj8GXhv2AVc2zZ5O7FzS5PT1beLZBN
-         Nahg==
-X-Forwarded-Encrypted: i=1; AL+hErEuWdJ1EEBPom6FuEVV3RdE+dMFye63CbQ1Ccm6eHnpHWk0/I0RcC27l2HTsXX/Xae+k8VpwBmrVApahk7OvlE8@lists.infradead.org
-X-Gm-Message-State: APuU4Z+vMxWzDV6uN4YRA3KFlL2ft7vf+FgEwsmzuG3cOyVrpOtB5WuH
-	1B6B5TceZXg0rdH2aRkH/iFdc8K6RI9DnYxAV2us70CRtpKG4ximEicxLIDv
-X-Gm-Gg: AZFdTZdZblatjs+bkrfbA8ZomsryO1hOE4qXaBmCMPJExD0B7yv8Z0y+OOkW7Mb7+kW
-	Yx+2z7og7EbEP4lhggNtHCuXXXBqpudd2Mq2Tom6fs7zKGdlkIe3JokNKrdRfHoNWgEfGrQ9GOL
-	uMsZLVmYXpY2MokKreqgcCTBhVmbfzf9WBwC1+3GCLFBRb8Ssdns0CIgAuU3YGr0MJF+rNOKeA0
-	rUgc5gbqrWdmhnOtsqUqXFGXOBd0wRCDikIRe+oUiT/NoruYJIkAZ79Xj2VhnNAPO0udjScSUIW
-	S9zboiUQSmF/t9j5+gu+xighy52d8zAvPepG9GgyfNgewtJxPqlcEm7A6803CIk1kg64vagQSzd
-	y0IwpHBlnPDiQTBEPvdlst5zpGf/xyd896pzFR9XfWy8X9nRUeeex3efAyULxlmu61uWkqLKBI2
-	iyv0uGUEwUliHCo1blNoga2KxEWbR6JXS4Rf80HVICSSZUH11T1xoEfoNMpsf9UzajqD7vP4wP/
-	WsFnbuNL18+b+8lYbFkRLxqbsRtVFw9VVpXR8cnIhq84pcA0VeqF3Wyjwj1OmSIc+hsN0uN2Jo8
-	dlIqyKJsW2FELwfx4orwJcCPzqoRAA1cZczz74v6nVKdNrApi+puC3Vxx9AeSoqmeFMNWtNAcjT
-	5GBIvFT+wstzbAg==
-X-Received: by 2002:a05:7300:1899:b0:386:b6e2:9fa1 with SMTP id 5a478bee46e88-386b6e2a02fmr42510463eec.34.1796206168621;
-        Wed, 02 Dec 2026 02:09:28 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:cd04:33e8:ca6f:ad5e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm134764015eec.5.2026.12.02.02.09.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 02:09:28 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Leo Yan <leo.yan@arm.com>,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
+        d=1e100.net; s=20260707; t=1796205653; x=1796810453;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2bVOrgs5Zl4ucRESL16mlRsLil/eixeda0adubL6cMM=;
+        b=aPTx4YC+wSBEb5C4vnKZDOmw/4ZCk59B12SFd+cQb6i8yns1+CD8620AeUFCa2yJwz
+         vKTLVIMLnzOSa7PN6Ape0pBms21CE8wGRZ/IPnwn826YPvZLLz1md4Q6Tma/l2Ad/J37
+         KzPVkqd0HPE4tIpzYFw9gfVXAPZxFWFU1S0o0YfNHJS1mfOdvV6hHGKxgcjFC1M7P1mq
+         j9xDkULFp52mSDxmxeWP51VFab2b3FBD08xBvd/KxYNwETUztIbbccAg4ERs/jwMxPHW
+         mMmB/2Y0lgykrcB3E6F9LZOviTNZZMXnuvbo7bLzkXvIugzyRuQT/hcj2EZeSqhpkY+z
+         PZvQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNs0vn2iZYJpHWyfG294WxybMoexKrrCOPfXDGwpLAxX4lgoYKPB2tulVPIdHuD+eHcFzLHb4o9GgipxMCHgFT@lists.infradead.org
+X-Gm-Message-State: APuU4Z+tx88ZwVzu1FSHnNdkko7c6YiW04Ecf0eSrA26E+/qfNoVrAzP
+	yhUyCXzpZgSbomBeTWm+yPTHlJNTKBZvaY1WIU5Ui0/POsSUtqjqq0DDe+8D9l3OhA==
+X-Gm-Gg: AZFdTZdbXQxHc98GBY42xpcA8owYno628OhYc15ipsvuIZh5ngxMV9xSWqErT9wCL47
+	LLU9o3MVD0ZDx9yuw+ABzDZq+w1/KfpDuFeIM/6L7r5WUYcNMZPm+eY7QkcFryN+/iWoXhl1YZh
+	MFwhgqKLWAmgkE291vIaKceIKWucHFJZTz9puWCBK5LbaCNnmF9oZItf6IGoRxG7UeUgu8bxvn3
+	JztzPzufGTaKuTDMuq3TokBHmVj+GNbBGYkmCfO41OekYJk+Y03W1KCgT1IxdEMvjutwlkGcE8Z
+	GBKOmH35k88H1a2yeOUwPuyHohrhDGvpGlzNRGL8K6GxXSOy6xwwKfhepmWKTSSPm+/X+6XY0EW
+	z/dPE1q/u1mwlWoa2z+YX3ZXXluRlJc1sTyKKPcoq8iDqw6uKOhq+eF7tDYWUGg27mJVYoigoso
+	57UiQwgJobx/xCcHNx73MNCBkwryqTOYY2Hle9MuIo1Xt5y0NqEhGisO11IY8h6jC3b9tjCQgZa
+	d9+puLM/dCK6Xc7z3LR1mcIL646Gx0eZm4dQLuhoPiNhPToar14sqsbGm34C3TA9K60dFmlwbRP
+	VATfsn6mpmU88bBZumQGYeAYk/rMK0kxdVfVSY/tZNjTRJLvJsQEx/Td968lfsE3wcE5KqCPp4q
+	srbK/nf+rtEzDZcW43xV+
+X-Received: by 2002:a17:906:da0e:b0:c46:a72:e0c3 with SMTP id a640c23a62f3a-c513a84dd04mr2658000566b.16.1796205651971;
+        Wed, 02 Dec 2026 02:00:51 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51beef91efsm692933766b.14.2026.12.02.02.00.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:00:51 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:00:47 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: catalin.marinas@arm.com, will@kernel.org, rppt@kernel.org,
+	akpm@linux-foundation.org, m.szyprowski@samsung.com,
+	jenswi@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, mark.rutland@arm.com, robin.murphy@arm.com,
+	hch@lst.de, ryan.roberts@arm.com, sudeep.holla@kernel.org,
+	ardb@kernel.org, thierry.reding@kernel.org, david@kernel.org,
+	danielmentz@google.com, linux-arm-kernel@lists.infradead.org,
+	linux-mm@kvack.org, iommu@lists.linux.dev,
+	op-tee@lists.trustedfirmware.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/3] coresight: tnoc: Fix fwnode reference leak on probe failure
-Date: Wed,  2 Dec 2026 18:09:19 +0800
-Message-ID: <20261202-coresight-fwnode-v3-2-0a96d911fa55@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
-References: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
+Subject: Re: [PATCH v3 8/8] optee: Add support for lendable-dma-pool
+Message-ID: <aw_sT2Za4HvDFBDc@google.com>
+References: <20261111110738.872947-1-vdonnefort@google.com>
+ <20261111110738.872947-9-vdonnefort@google.com>
+ <179578166371.172025.1170602724631713692.b4-review@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179578166371.172025.1170602724631713692.b4-review@b4>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_021616_877789_E4DCCAC1 
-X-CRM114-Status: GOOD (  15.58  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_020054_877635_FA666C85 
+X-CRM114-Status: GOOD (  13.28  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,80 +112,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-_tnoc_probe() parses the output connections before allocating driver
-data, enabling clocks, mapping registers and setting up the trace ID.
-If any of these steps fails, probe returns before coresight_register()
-can take ownership of the destination fwnode references.
+On Fri, Nov 27, 2026 at 05:44:23PM +0530, Sumit Garg wrote:
+> > When memory is lent to secure world, fatal CPU speculative reads can
+> > still occur while it retains a cacheable mapping. Use the
+> > lendable-dma-pool API to unmap pages before lending and restore them
+> > upon reclaim.
+> > 
+> > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> 
+> Thanks for all the rework, the OP-TEE changes looks good to me. FWIW:
+> 
+> Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+> 
+> -Sumit
+> 
+> -- 
+> Sumit Garg <sumit.garg@kernel.org>
 
-Get the platform data after trace ID setup. On either lookup or
-registration failure, return the ID if the AMBA device acquired one.
-The platform-device variant does not allocate a trace ID.
+Thank you for the review, the new approach looks better than what I had in the
+v2.
 
-Fixes: e54a52a28a36 ("coresight: add coresight Trace Network On Chip driver")
-Suggested-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
- drivers/hwtracing/coresight/coresight-tnoc.c | 22 +++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/hwtracing/coresight/coresight-tnoc.c b/drivers/hwtracing/coresight/coresight-tnoc.c
-index ec28b439d73d083ffa0de52ef454a9cd54b88175..2f3e2044676358925233c59ff3977fa36555c2c3 100644
---- a/drivers/hwtracing/coresight/coresight-tnoc.c
-+++ b/drivers/hwtracing/coresight/coresight-tnoc.c
-@@ -191,11 +191,6 @@ static int _tnoc_probe(struct device *dev, struct resource *res)
- 	if (!desc.name)
- 		return -ENOMEM;
- 
--	pdata = coresight_get_platform_data(dev);
--	if (IS_ERR(pdata))
--		return PTR_ERR(pdata);
--	dev->platform_data = pdata;
--
- 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
- 	if (!drvdata)
- 		return -ENOMEM;
-@@ -217,6 +212,13 @@ static int _tnoc_probe(struct device *dev, struct resource *res)
- 	if (ret)
- 		return ret;
- 
-+	pdata = coresight_get_platform_data(dev);
-+	if (IS_ERR(pdata)) {
-+		ret = PTR_ERR(pdata);
-+		goto err_put_id;
-+	}
-+	dev->platform_data = pdata;
-+
- 	desc.ops = &trace_noc_cs_ops;
- 	desc.type = CORESIGHT_DEV_TYPE_LINK;
- 	desc.subtype.link_subtype = CORESIGHT_DEV_SUBTYPE_LINK_MERG;
-@@ -226,12 +228,16 @@ static int _tnoc_probe(struct device *dev, struct resource *res)
- 	desc.groups = coresight_tnoc_groups;
- 	drvdata->csdev = coresight_register(&desc);
- 	if (IS_ERR(drvdata->csdev)) {
--		if (drvdata->atid > 0)
--			coresight_trace_id_put_system_id(drvdata->atid);
--		return PTR_ERR(drvdata->csdev);
-+		ret = PTR_ERR(drvdata->csdev);
-+		goto err_put_id;
- 	}
- 
- 	return 0;
-+
-+err_put_id:
-+	if (drvdata->atid > 0)
-+		coresight_trace_id_put_system_id(drvdata->atid);
-+	return ret;
- }
- 
- static int trace_noc_probe(struct amba_device *adev, const struct amba_id *id)
-
-base-commit: b7d7462c7f973b65de511db6bebb99fb29946ed8
+-- 
+Vincent
 
