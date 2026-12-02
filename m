@@ -2,140 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B30F606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 20:05:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D41606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 20:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MiLInNYG;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=iN83T6yv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2yIwgTzw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XQ2r19Ge
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pADv/2MtjlAkxs3BE4dxepfLtIHdBDjlpdVHK8co7HU=; b=MiLInNYGKzibxWAK0LXeg7JDSu
-	ispus5d6wqiftUckcVJj+qZ0QF1/zQWqOZLkIyAyiqVpKKBMa/MYfry4DNdMocaay+tr8gnIdXM9i
-	L9wYdIMjwlAas6gKhK9JQ4v2AGve+zSeF0UsA9eIZoeFi8UWbiX1zQWd+mQP/4GP6vrhnfuDtKHSh
-	NxvjpuGDu1dPuQ6AnX1gsYJ93Dn3YnxNE0GKHax5qaPGHe8zfnH93NSwoDEB+qb3NWMrJSpm3MYhI
-	PkGTJzX9E11LJkYqMPBIs+ktUHTklSMVcgKjm7ArWNMtYaEh0z0p4IR3S/0aagRub9zIsYN2DdWww
-	xETeXoqA==;
+	bh=FPqKzTGrizueEzjivBIbcOs0FzepCFWpQaEkoAfZm5A=; b=2yIwgTzwSC5yptANANcXRDMeoz
+	LII5GECW4KjMCSabadnAYNL8KY1HXt4Nii2L1nm16PHD01rsdE5ozxxHiTPbnZ+2xnUd0Xt6QSUaW
+	A5otqA3LXGwBaSdScg/zIOblRMGUSfje5BOmJt0F1gplaTQCT8a3w9ig7soeG02WBz0JX2CQl2H5C
+	NmWyaqXAezTuFhby5KTgtz6oZh7HgJMnQ63tXt+AFirNAD6tCkV80yltoewQW40E7ygcwZEOTqMd+
+	a97ixqVYnl/gl1Bvy5Lhcbvm7tYTY2mxFZNNpaAlLrnZ6aPaF9wQANqwzc6rgW1LPnHKrXPuFeW0K
+	zB5JxiMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqZK-0000000Cgaa-0igK;
-	Wed, 02 Dec 2026 20:04:46 +0000
-Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	id 1xYqdJ-0000000Cgqv-3YHD;
+	Wed, 02 Dec 2026 20:08:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqZH-0000000Cga6-0sIb
+	id 1xYqdI-0000000Cgqp-36Qs
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 20:04:45 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eVoOvg/Fue+BCWNOMelVqCIYmrwm+2T0PtOYMOVHT37mAnTf4iBQP01k25LC3QNXAjBdte3K7dTJHdSDnlk16AOtoVNa8e9pY8UMyURy2npllnj7NJJ0n/nu2/wX2gBHL4h+AXG7CuJCQy5QOeXN8r0OefL/SASkyX0ucjvoLv6/mTPzJzxQG2cV6Qja4Qck53qwcVPRUL2irWYJKQFlzm1DjF/VfFlwF03LiyboPebBBv9C8TEz72k+OAvTv1ihD/AkT+14WNga28tqMoIA6I1i/cX+uY94C3HoeQsu2mFKOLKh9Clur3nj83R098SEutS89FpWjnrvTMFXTQpm8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pADv/2MtjlAkxs3BE4dxepfLtIHdBDjlpdVHK8co7HU=;
- b=MWn/mCI+gzz71k9Yjb49auIcdX6F1UK9eNADou66wnLDvYLtaJ/ij836ssr8K84GOhJxFXzMA84xRo3GyoVO1RqNkO9nSzMtDiMzPwHrerYmr3/nbN62EqJOvBoYshIGozg38DUqvbv22Pl90tqwKY7YHMACBhiR29UNOgFsc+pBlt4h6bRTJH8KQX1VsgvaFZ5wefu35KOlWPEDhs7kg+G/zRtieIVoq1SSg9D73veuo36BGUyuRAqC82NR3sco5b3/eDQKl7fU+rRHThfTmQQQgxYqz5TaPPyN9KfuuNUyFbxPmZrHY6sQV2zDxZBbqj/ntnZJu69Qz4rOrzrCFg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pADv/2MtjlAkxs3BE4dxepfLtIHdBDjlpdVHK8co7HU=;
- b=iN83T6yvOF2PWF+JP+cGaFnjO5Oy73RfXasg7cjbXgy3Ku+xGIPtFqHmPf2yGqTneVQRXgiRWJuPmECz1yTMYJNd0ZCQEf6RPc4tyq4Rx8KixaFv4SLTy5N8xatmnOubVsKwqGQzNIfBsU3r3h/kmXbMUzdUOSgdH0nbyZxS4Xe2UGVjZZyNd8uXRk7vM35f3aZ/JiFqoJigdrAGT6aCRZJc7s2DrJEdgG9phYJooPen3ttdCoz5/k7a207p4eW++QX15BJogPducQYLs4gz3Yzz+e5K/kU52glDXZ42H2YyGMgnVuQT9p1grRlaqmhxcRJwWrp9UIL5nigzoESodw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB12349.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec
- 2026 20:04:34 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:04:34 +0000
-Date: Wed, 2 Dec 2026 14:04:22 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Golla Nagendra <nagendra.golla@amd.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Harini Katakam <harini.katakam@amd.com>,
-	Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>, dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, git@amd.com
-Subject: Re: [PATCH v6 4/4] dmaengine: zynqmp_dma: Add per-channel reset
- support
-Message-ID: <axB5xoA5ISFMgyJP@SMW015318>
-References: <20261202-v_6_reset_series-v6-0-935f9338ea1e@amd.com>
- <20261202-v_6_reset_series-v6-4-935f9338ea1e@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-v_6_reset_series-v6-4-935f9338ea1e@amd.com>
-X-ClientProxiedBy: PH7PR17CA0003.namprd17.prod.outlook.com
- (2603:10b6:510:324::23) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Wed, 02 Dec 2026 20:08:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3D08740B9B;
+	Wed,  2 Dec 2026 20:08:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160D61F00893;
+	Wed,  2 Dec 2026 20:08:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242131;
+	bh=FPqKzTGrizueEzjivBIbcOs0FzepCFWpQaEkoAfZm5A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XQ2r19Ge9erPrNlZyyocplfRBefrMfd+rtBM3WEN+KABmHaI0lrHMpIB0UcYp5kMP
+	 tzCXbGOsBkN7dLMmdAv8p0RYrtYqJxaim+M8ZtSfcsnU1ZGSSSIFGT+M+wP3HCfDgZ
+	 sqyd5+t9NZfBFpiqtErl5kQuQpop6eGJgTVOU5prJc+0GY41gpr3lXPUFtCh4gCLXh
+	 vAbnC044/OABCU9RDO0OBdNYnChp0HnJs+CXSCOHhRHXI9TGlR41hJt746/FqmNOka
+	 vZttJGQqhI1CMpE6CMVTTpcj8cAtiMZMhiYKW3aIl83qCQHt83LN+Xzv8N4+n2JomG
+	 cBlD7yQzBK22g==
+Date: Wed, 2 Dec 2026 20:08:44 +0000
+From: Lee Jones <lee@kernel.org>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Haibo Chen <haibo.chen@nxp.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Shawn Guo <shawn.guo@linaro.org>, linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 06/12] pinctrl: imx: Serialise MMIO register updates with
+ a spinlock
+Message-ID: <20261202200844.GE98551@kernel.org>
+References: <cover.1796203691.git.lee@kernel.org>
+ <a73c02be436c1c088b4bf24ee6f9aa15f9ddd55b.1796203691.git.lee@kernel.org>
+ <axBTywUUsbwbDrem@SMW015318>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12349:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: bb2b64b6-8ef0-47c2-b358-a9da43e42b11
-request-id: 3ef40913-ee07-4686-f102-08df50af7c4b
-X-MS-Office365-Filtering-Correlation-Id: 3ef40913-ee07-4686-f102-08df50af7c4b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|261021121427099003|10067099003|56012099006|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: nnw4pjhcAqtwABOMz3IT7jZQdeCDZLbW0LrsjocLDzBPaT/j3LvEN0gNmdrLXGDGa3RY6DkT6k/0HWkgDp50jHo08LMN7FSC7iyNCChqJDCf/qLawX7kaFxyn8mLdcqpjTPmjBKYCF06OG0G7NjjK7V6zvQxTp+TPvBqk7isuORJyMmur5xMmoV1Lds1aleplfgy9qrd9zXO1r3ENsJxvlphL+AMFBTfYKT67J6fsd0CbSv6yE8bu6P+cfgNTCMe3E80EAf4cVkHZsyWZfoa4ZqBVfWj99cCDMb0w0InkuS5s55ElVKbHD2g8Gd2ITFjNh6Dma+d7uZ0iKrTMsg1WstoZKmdkPBr2LHJJFT5c/jOygRf6LRQDSh8MQKLbpq8O+lXVHkAEtGy3H2usRKdnZtHXPEcA5LfZW6h/Zma7vFc/B0Tj6jTfEXdqw7/AzrptbqnLYZrsCKGMKLBFa1+EHpYSH9fK8MuRwUJ0UtBl8iFBNHw+cNrC7tuz/bSQIaNlnnvYjLd4yIVj4itMYn8mS/lLFjtD+OHa6exOrh1xGOEhKsJhGmzwcWGJ3WU2EjyqZyJiSIu7OCCLeAx4kZY1OGpEI3L7V/epUKqH6CUmJ71NZ6PHtlAUre5KNdvoUYZ7qSWpK0NtOLfD5cjPjE2OjS683rdMdvz+UgAe21qTk4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(261021121427099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?CDWsWzyiGkdg+jogsY51vAKUci2AZsxbr908UhF3DttS9198rCQ2evzm+USz?=
- =?us-ascii?Q?i/SKsQtaVX8s4dUQ8/10J6qOUSxznnQHGxUY0M2ZUMefct053TneUuo7mq3I?=
- =?us-ascii?Q?t2GxuojGUCICZ4dR5uERcNbrP4nMWFcnkjmM8KXW8YA0ke1/gxMuSs7BG8rB?=
- =?us-ascii?Q?+g6jcsQlEbDgipUC5Gu0J0seUN/n/cJllriH5wj+1lnD7IJNMYJ2eAKPfnrc?=
- =?us-ascii?Q?F82wqwkTuLg8SJX7i5THCqvxPdALXvRH7OVJNr1ZQveGHAwfEyNPqvl3tdde?=
- =?us-ascii?Q?/CH6N//nXc0PV1szrV9BVmB1aDw1UCvKRNu2k4kitztA2WmiXhenTI8WhjhV?=
- =?us-ascii?Q?Myz/OkorlA2tBFTf4mMPHbWGQjjBRn/O+hu3Jm2nqhnwEpLl03tDF+n6IlKZ?=
- =?us-ascii?Q?EGd9uL0ib9hEyr1GOV7s4yU2VDnNgt5k3DQvIb9e3/e29Feo7zAFhy8rSHo3?=
- =?us-ascii?Q?X6DGb2/09E0ojGj+ePQqAT8G99qbduo+51GtQ+teYKa9wlcdIwR2MywYc+xI?=
- =?us-ascii?Q?IiGgdrQ/LURbyRsAWNQ3egglr8BxpnkvETyDr6JGoj3q8tf9Zh+B/5PA6hC4?=
- =?us-ascii?Q?Jpnk5EYcnbxceRA1i08oDAy8jNg604IDdrzYRJuhXI4pjBNYrDJCQEWmjvJN?=
- =?us-ascii?Q?f+AHBIMB2kVOBGPFpk/sSnkh3ujz+luNFeYP/XwmR5LZcFgnsV3kHGz2RMtz?=
- =?us-ascii?Q?c39lj9wyCatbwtGIey/1fzJL9un3def1wAKXXZmFkzxNNdYuhAIKVwzz1L16?=
- =?us-ascii?Q?i8k0Dv/cphGjRkl+T2Z5N+j6/X5vMouEyLk2qDbRzXVfOnmNj4D99ZHm+Swz?=
- =?us-ascii?Q?SumZPQtNv1Tlfh73jgsnyizXaOtUtf/0kpehtGSd7pGt+3s1iV41n1lndBUG?=
- =?us-ascii?Q?S1FCqV98F0TEQZle07u4h+5NDG67YAuZEPMWqv1Y39Tkzgvq6QnXr2pkmCle?=
- =?us-ascii?Q?pxxWU3S9lEQoXvZ+/4sYuGz8cBZGCOkBDcXegLZJs/1v6Ztaapuue7BwUzVr?=
- =?us-ascii?Q?fAzSMfk+AEiGkdjSQ07ojtpowO/XahSCPRedDxnys4HOxui2nET86dzjDz98?=
- =?us-ascii?Q?ewwSWgnvbV6u8sO2f77nf3/jYX/ihz7x1X/87HmCcIQMKqOpMa+DX04sXcJT?=
- =?us-ascii?Q?DAw8x4vGWAETNI2qRQiJN/uAVnyUH0sv3KvLofMiZjIZQy1vuD2luBJtQzSr?=
- =?us-ascii?Q?RR4lyW9fNnI0MSWoQqpALsPDWx1m8fwiaGgaYx2BI38paQG/e1mynO2xdjF4?=
- =?us-ascii?Q?SjuNupIErSLmI8oVAy7zP/GwyocSXDPpE6VaDXgsyvFhhpjrrhz4ySUjfTAB?=
- =?us-ascii?Q?2MuhOMqbNocwDHCTrPqMhcwPvlb2X5dSCE+F2zHejaQrQyd857Ifwa9kvv7X?=
- =?us-ascii?Q?+Y9YgRBYuRFuUPE9F2B4cHeXN+rOdBAYciIdjQ/s14xCW8oRdgQtLzFekgA2?=
- =?us-ascii?Q?fOLABPHGFh+7gUP9FMdGsUPY0h+iK4lCJMTPwPNx9mVCmKQsfyp5epnpqFM7?=
- =?us-ascii?Q?jceX8f/p5MwD8xV7T+b+nv5bOcFl1cVugeTxwfmuppEEYCAPBn+yIP5GZm0N?=
- =?us-ascii?Q?ZTgzzOJmanpO54IBaIbt+JQu1uJJSzSWQf7ldajaZGsjuakQckZrJeJJgO7L?=
- =?us-ascii?Q?/RduKiyBOBiSumCjkTzwLYvMZLgkiO+p5QmS87vZza8Y9rBNJnptm+wG5ru8?=
- =?us-ascii?Q?/2YZ6N19vYDGoswrJZ77hHfPfGOD/aEl336HCRHUMYqEjTbyVlxHzk5iOGjL?=
- =?us-ascii?Q?qfNtUt2EpOKxADGhuTrvAdi/Ps8JWSSntdA5dBjyCq9KIu+EJEp3?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ef40913-ee07-4686-f102-08df50af7c4b
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:04:34.6723
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KvR9M8KzG6szcRFYCZimK5fZbZd4vP4qLWGuMUcUBlBEexNpWRrLsW5PY7NHR/v7n8gRCWL/ReST/GhzqhjdedU6KjPHZ+JXbpZrfcruMLJK7MvaxVMda08k44HIcrXW
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12349
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_120444_015912_66B4AA27 
-X-CRM114-Status: GOOD (  18.23  )
-X-Spam-Score: 0.0 (/)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axBTywUUsbwbDrem@SMW015318>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,62 +83,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 05:35:56PM +0530, Golla Nagendra wrote:
-> Versal Gen2 and Versal Net expose a dedicated reset line per ZDMA
-> channel. Trigger a reset pulse during probe using
-> device_reset_optional().
->
-> The binding requires resets for Versal Gen2 and Versal Net and forbids
-> them for the legacy xlnx,zynqmp-dma-1.0 compatible. Since the same probe
-> path serves all three, use device_reset_optional() to reset the channel
-> when a reset is described while allowing legacy devices to continue
-> probing.
->
-> The binding's per-compatible reset requirements are validated by
-> dtbs_check, so duplicating the compatible-specific check in the driver
-> is unnecessary.
->
-> Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-> ---
+> On Wed, Dec 02, 2026 at 09:30:00AM +0000, Lee Jones wrote:
+> > The pinctrl core does not serialise .set_mux() and .pin_config_set()
+> > callbacks against one another or against concurrent .set_mux() calls.
+> > On i.MX platforms that share mux and configuration registers via
+> > SHARE_MUX_CONF_REG or share general-purpose select-input registers,
+> > concurrent read-modify-write sequences in imx_pmx_set_one_pin_mmio(),
+> > imx_pinconf_set_mmio(), and the GPIO direction callbacks can race and
+> > overwrite each other's updates.
+> >
+> > Add a raw_spinlock_t to struct imx_pinctrl and hold it across MMIO
+> 
+> why choose raw_spinlock_t instead of spinlock_t?
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Thanks for the interest and the question, Frank.
 
->  drivers/dma/xilinx/zynqmp_dma.c | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-> index dd6679266d3e..1fd6e668604c 100644
-> --- a/drivers/dma/xilinx/zynqmp_dma.c
-> +++ b/drivers/dma/xilinx/zynqmp_dma.c
-> @@ -19,6 +19,7 @@
->  #include <linux/clk.h>
->  #include <linux/io-64-nonatomic-lo-hi.h>
->  #include <linux/pm_runtime.h>
-> +#include <linux/reset.h>
->
->  #include "../dmaengine.h"
->
-> @@ -930,6 +931,11 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
->  	if (IS_ERR(chan->regs))
->  		return PTR_ERR(chan->regs);
->
-> +	err = device_reset_optional(&pdev->dev);
-> +	if (err)
-> +		return dev_err_probe(&pdev->dev, err,
-> +					     "failed to reset channel\n");
-> +
->  	chan->bus_width = ZYNQMP_DMA_BUS_WIDTH_64;
->  	chan->dst_burst_len = ZYNQMP_DMA_MAX_DST_BURST_LEN;
->  	chan->src_burst_len = ZYNQMP_DMA_MAX_SRC_BURST_LEN;
->
-> --
-> 2.43.7
->
+A regular 'spinlock_t' becomes a sleeping rt_mutex under PREEMPT_RT.
+
+Whilst standard pinctrl state transitions like pinctrl_select_state()
+occur in process context, the '.gpio_set_direction' callback is also
+wired into the pinctrl ops and shares this lock.
+
+Moreover, pinctrl state switches can be invoked from low-level PM and
+idle paths where sleeping is not allowed and 'raw_spinlock_t' is the
+standard choice across pinctrl drivers for short MMIO register
+read-modify-write.
+
+If someone can confirm that none of the i.MX call paths can ever be
+reached from atomic or non-sleepable contexts (even under PREEMPT_RT),
+we could downgrade this to 'spinlock_t', otherwise 'raw_spinlock_t' is
+the safer option for a few-instruction MMIO critical section.
+
+-- 
+Lee Jones
 
