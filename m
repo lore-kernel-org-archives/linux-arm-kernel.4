@@ -2,73 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201B9606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C146A606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I9INwn/c;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LsF7b1B7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H+hd+LRh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kpcGQYX6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:References:In-Reply-To
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3KSV/rbNGn+zps0S7zCCviS/T+yCnS+G9mEGMjco66s=; b=I9INwn/cBkEJnJc4s+fw9BhsUk
-	/5Re6TtIMfnrxKth52SfQ09rJAUucltRlj+AFz00AvbWJ4TUjDoup8JTHyNrCc5BkhhBfefmppJ4k
-	pDGSwetEl3SY9QLIA278DPnXuMhHk6Jb3t+Y8bqB+gZNDNoQyJZQYnU1JnPklHifa1roqnJ/maDbd
-	alVA0lOYGZXYvnj+gmrz1lUELIu9Kh9+15M2fkaPyC5SO0zginQx0GJ8ykR6ol/K4hCUBnIvbnpnp
-	/clEB3jR5kCsjgLOV9Ge1X2UmY6J6E6g036Ccb4FRyea8KUUmk52+/bpq9iL12RwdjFuOSgM1nEYZ
-	kopg1q+A==;
+	bh=sLQPdo0iq6FSHAmXfBl4VsMLwxnjqBI0BZBbWtuIu28=; b=H+hd+LRhVQWHFWGLlogS5uuJuD
+	yZdca2k5JlewFuktIGIBiCPmIU+0Q9k651kr7xxzqjl/Ugpj6kzgoHRtdAMeMUJouo25jQABpe3Tl
+	Zv56Rg4+K3Up+yZWFHWxliq8wVI1OBUSyf+nrDa+9dhTQY5ent55gNSjrccRWeQ/5KQJMNrw5ZUOT
+	fHpjIScPgN5hDC1IaOSPrdh8FnopZnIeX8U7hUCrNclg6obZ4GdXNoq/kz2KpigbcfgkpEud1wiVA
+	q+7pHHe7v3WMl0AM/akn54tntIHQ9mdFpeLk3kh+n5XUXbinLf14MoY8W0SLYQnHhqQIJ9RJenODB
+	+orZZMiw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYerM-0000000AXmi-48gl;
-	Wed, 02 Dec 2026 07:34:36 +0000
-Received: from cmccmta6.chinamobile.com ([111.22.67.139])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYer7-0000000AXWe-0sWE;
-	Wed, 02 Dec 2026 07:34:35 +0000
+	id 1xYfjt-0000000Aexo-2MO0;
+	Wed, 02 Dec 2026 08:30:57 +0000
+Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYfjq-0000000Aewn-2oce
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 08:30:56 +0000
+Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso6464071a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 00:30:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=LsF7b1B7D3HsBDeYGd2ADEK1tSouz0al5HKUKixn0JR/LTk20EMPfxPBUW2E9u1Y6Rt2kj8vXUb8W
-	 PZLtWgu5oApitKw0M4Y/G3CDRxd3CdS5xp542xQ+rVuCEjuzECe/55XY9BtyqAOIsmwEhiVOoMfVVl
-	 Fgp1k3SAuOZvNu5E=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b0fc9f7b17-8ad7f;
-	Wed, 02 Dec 2026 15:34:15 +0800 (CST)
-X-RM-TRANSID: 2ee56b0fc9f7b17-8ad7f
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG: 00000000
-Received: from [198.18.0.98] (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b0fc9f6eec-3caf3;
-	Wed, 02 Dec 2026 15:34:15 +0800 (CST)
-X-RM-TRANSID: 2ee66b0fc9f6eec-3caf3
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, neil.armstrong@linaro.org,
- mani@kernel.org, heiko@sntech.de, p.zabel@pengutronix.de, ayaka@soulik.info,
- kishon@kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- yana06070@163.com
-Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
-In-Reply-To: <aw9loPglDzKaZI6u@venus>
-References: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
- <aw9loPglDzKaZI6u@venus>
-Date: Wed, 02 Dec 2026 15:34:14 +0800
-Message-ID: <20261202073414.a9da63275a6d9eff.reply@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        d=gmail.com; s=20260707; t=1796200254; x=1796805054; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sLQPdo0iq6FSHAmXfBl4VsMLwxnjqBI0BZBbWtuIu28=;
+        b=kpcGQYX6WdFjsxNbABs/kj2utpJ+QaJ4F8ILrBoNAlb5/WHxTMtR7z1/zujM5SIDNg
+         lie7WZbhi7KnrP/9/KmHP9aH/F15XZSEK119U5Xl5cNUo5DRJtxTIbAwEvpcv8m5gokG
+         6MHpWVJecXxsFtxf/z8eMg06wxFoJnvrBI5qzkQSZCxCOwlHsTONZBSGi8wDF2L0dsWW
+         DKXokGuW0QQwRh/p1q23L4r8YwssxdYf4pyzDDYaVoNqrmDZcO+KZ0qRRCYc5RsAbLTS
+         vFy7/20EX8m/i7uDUD1In4w7lEDkuehIxc+wUQVFlbln/y900rXBxTNhee4EXbw2EWZF
+         76sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796200254; x=1796805054;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sLQPdo0iq6FSHAmXfBl4VsMLwxnjqBI0BZBbWtuIu28=;
+        b=dU5P8tx8Sr235WcwgjqERdAPjBsCjVuuvjv5f23ZV4ol8W/I31ZPa6yLOchv0lyLKd
+         7sXgN6GbZuzSUgTFHfq+xRrwkZFICu7qdoiF1g4Ap50vYmASXUfabFrWg2u0LJNK1DaT
+         woum/h0pjhZknraZ9RSOnHYB5Ehx7q+dTqzD0rpO7AWKkvZpZXpECiJN9B+vU9VGdtTw
+         0u7Brcq9FwIA+FL/hc0ByqAWfe0JtBkbVZtNG3H2gFMGRhFa396CiNBUdrUeC5KYSji6
+         W+ExIORG4W+zTEMgGinn0ntc43dKUgarPM76sV/EyCncsCqgpivrS/VrotS7F5VsuyOS
+         7Bnw==
+X-Forwarded-Encrypted: i=1; AL+hErHTeEhR9ydJi+LL+9inboM3ACnHuI6XY9XjSv/6nl0H1fgscDlG5tK+EtIx7hCybPJBYhxz4/xUBY2w/3xCJ1yc@lists.infradead.org
+X-Gm-Message-State: APuU4Z/wCuai9JheghIsYeE4mEER0ivHIbpAe2DeqN9cr5RSWy4WEecC
+	L/kgxzOKKm5NnmDrlvcuenaHE70yPjPa1T9Fp/ThB5e7Blgxq80dQVctLXdQUpObgD6PJg==
+X-Gm-Gg: AZFdTZdtTDt2oancAz4Nm9UWw5qphXySNZKLzqFFeujWEbCJhg9Pl1A2Y7UD/ZNTGrA
+	3y/Ri1OyVvW4ndckdAeNlVCmLHh4vvXamilqHOppOeM1rHjAGEHzLlM1Roki8HdkoRJruARI1NX
+	r82YTZg8rP0t8NNhfKjYxzWjhKVIFlYPqVtUZ9PEa2PlxRBFniNXIsGA8OJeuc27gmqwCVHY4nz
+	3wOMHewg3HDcavNCd+G/d6Qn8i7jvGa3k2VHp0avALz3Uf80FdoKsTjtRH0Jp0tvxgZTqEgNY9g
+	rgEuIPrm8wTljn96tpvSOtWrkVE0cuPnwnWoWTo6dzXoy6RmQiaiykQaAVflNwJ2q5QWMevaUMJ
+	lEo5DtUltrar1EiAhh4ELqvItiXZE6ZxJOu2KuuHAgaITK673/2rxlkj9CZSvN5j4JzkOnNPP8t
+	VgvVchOHe1yDNM2OF+rGEpSWWsuHJ1P3g7MWaEO0g4r91W4aK4FzuzhDrNibTVJa+qBEKfuJ9sk
+	TEGXzrcbtThDTMuShu2m8VgXBpKHNEJ0X9NtePLx0B3ZZpqpop3nV6clfG28Eo2ZpEEaSXFQn/L
+	29VMkUSjJuME3qtu03xodzHjik2/n+/e7xbTPA==
+X-Received: by 2002:a17:90b:4ec4:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3b41c8fe148mr34965482a91.20.1796200253607;
+        Wed, 02 Dec 2026 00:30:53 -0800 (PST)
+Received: from m3pro ([36.110.14.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2296822a91.15.2026.12.02.00.30.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 00:30:53 -0800 (PST)
+From: Harry Bit <idleassetsd@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Harry Bit <idleassetsd@gmail.com>
+Subject: [PATCH v2 0/3] Add Phytium vendor prefix and FTC310/FTC664 CPU/PMU support
+Date: Wed,  2 Dec 2026 16:30:43 +0800
+Message-ID: <20261202083046.13304-1-idleassetsd@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_233421_843422_FFC2937F 
-X-CRM114-Status: UNSURE (   4.04  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.4 (--)
+X-CRM114-CacheID: sfid-20261202_003054_715308_5470786A 
+X-CRM114-Status: GOOD (  10.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,26 +106,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+This series adds the Device Tree vendor prefix for Phytium Technology
+Co., Ltd., documents the FTC310 (MIDR 0x700f3034) and FTC664 (MIDR
+0x701f6643) ARMv8 CPU and PMU compatible strings used in Phytium PE220x
+SoCs, and enables ARM PMUv3 driver matching for both cores.
 
-Thanks for pointing this out. I have changed the call to
-devm_reset_control_get_exclusive() in v3:
-https://patchwork.kernel.org/project/linux-phy/patch/20261202073210.a9da63275a6d9eff.patch@cmss.chinamobile.com/
+Patch 1 adds the "phytium" vendor prefix.
+Patch 2 documents the phytium,ftc310 and phytium,ftc664 CPU and PMU
+compatible strings.
+Patch 3 registers the FTC310 and FTC664 PMUv3 entries in arm_pmuv3.
 
-The deprecated wrapper already calls the exclusive helper, so this
-keeps the same exclusive semantics and device-managed lifetime.
-The driver object was rebuilt on x86_64 with W=1 and reset support
-enabled. No ARM or hardware testing.
+Tested on Phytium Pi V2.1 (PE2204, 2x FTC664 + 2x FTC310), where both
+armv8_phytium_ftc310 and armv8_phytium_ftc664 PMUs probe and count
+standard PMUv3 events with perf stat.
 
-Thanks,
-Xia Yan
+This series is the first step in upstreaming Phytium PE2204 (E2000Q)
+SoC and Phytium Pi board support. Follow-up series will introduce:
+1. Core platform support (ARCH_PHYTIUM, cputype/errata, reset, pinctrl,
+   mailbox, GPIO, and base PE2204 / Phytium Pi Device Trees).
+2. Peripheral drivers per subsystem (I2C/SPI/QSPI, DW-MSHC MMC, Cadence
+   GEM Ethernet, USB, CAN-FD, audio, and display).
 
+Changes in v2:
+- Add this cover letter.
+- Fix DCO attribution: use submitter From/Signed-off-by only and credit
+  the vendor reference in commit descriptions.
+- Link to v1: https://lore.kernel.org/r/20261128035504.760778-1-idleassetsd@gmail.com
 
+Harry Bit (3):
+  dt-bindings: vendor-prefixes: add phytium
+  dt-bindings: arm: cpus: add Phytium FTC310 and FTC664
+  perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
+
+ Documentation/devicetree/bindings/arm/cpus.yaml        | 2 ++
+ Documentation/devicetree/bindings/arm/pmu.yaml         | 2 ++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ drivers/perf/arm_pmuv3.c                               | 5 +++++
+ 4 files changed, 11 insertions(+)
+-- 
+2.54.0
 
