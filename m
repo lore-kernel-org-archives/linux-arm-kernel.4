@@ -2,124 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA3A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26430606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:29:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kR47DhZN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=mr5k78oH;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=jow2MdGp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BG3/tg3g;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WLGrX0P5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:Cc:
-	To:In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date
-	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wxVxwW4jdJzT4Te1OnLBfSa/dsaxGf7BeuuwkSIg51g=; b=kR47DhZNlagsLd
-	HpfjBqnClaXdUSEE4hpdxagq3PdHeaQTkTBymZdcjibCCFwd0HIJ7lT3A0ochkNX6qUxoQg7+fb0A
-	peHRn4yr0wWBlaZ8AmHSOksH+fGYHSfsDEPuK0YXsUnDaF9SwXFFZfPGkFJeX0RdBzVI3kb98WecO
-	UH9rCl46NKEBpD8GhQx8WstZ1mObV0Tz/f26DDSkkn3sRTu7e82FBi7QA5Si8NYmf59x6eOt1xTbp
-	IFVsyyrwKLE1XbVKvEz9hFXIvUxzeQvUyDPnVHte2lWIE+Fy+c2X3fJK6reeU5HN/EFKw/rgrFnhC
-	/Nb3Y3My7dgvcUkV69uQ==;
+	List-Owner; bh=NrZ0dpJq9x49XguldGDWcMuf/mam4i6KUdtP9icMKuk=; b=BG3/tg3g8yWnPY
+	P2+U8kENHFG02qQNWnYK+GfBH7vk51I2krdklNkZwZ1UoGc3i9+n1Vx5b8SnJecbaYTCq4RJvH6lU
+	zZLeMhFmEqIMHrxq/LAla7EOTDdVL4vkdLDE2F1Vn+hNbN8Ffemc2Q1onvYbfeiGR9oxDGCN3rYtk
+	HXOAI069HdS4WdK6Mq+wW+SXrEMvXLOW+QG3+b56rmvLToJrKDcTzd2Q66Hzffco8ZFTc3zEFwmf9
+	itzNjTF8SfolXIl7Huo8S89GRD00Um8TW1QuKHzbovOB1nar9gGo9mhMU6wiLeL3yI/WtCwOisR9V
+	lynSfYcjS0T6K8an7GTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCD-0000000CAG7-1yjq;
-	Wed, 02 Dec 2026 16:28:41 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYlyq-0000000BsCA-1Lfd;
+	Wed, 02 Dec 2026 15:10:48 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCA-0000000CA3x-0SLk;
-	Wed, 02 Dec 2026 16:28:38 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=References:Content-Type:Cc:To:
-	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=wxVxwW4jdJzT4Te1OnLBfSa/dsaxGf7BeuuwkSIg51g=; b=mr5k78oHFenfrWZHRcEjYe9o59
-	YKY1jnRvLNWDZ+F8gZ/zCM9C5Lp6dEMFCumU5I0EDQ5M3M9XDLDk4H8HRtM8gigz7bPugTVbz2IzL
-	/rIZwsHET4P9eQ+v5oyRtCUboGCLie+qt6nVG6NgPRLJW1AIlrfvP+S7R/F5m6aCzzGrI3EBWV9UF
-	MDpzSmgcT55keYtVhrCPwO/nTP9tUXHYl86YnF1QYBuThYf7Dz3hLmyMcHrme//txd5JCzTqrhwMY
-	onU9y+YHVKBb8Y54iGbRkS56CRsuAGdEPsI8nubmzBowtnILgJorpf6cYvf1odETQL2LyQT/qyquG
-	AWNiZ1Ew==;
-Received: from mailout1.w1.samsung.com ([210.118.77.11])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnC7-0000000CUIy-0ZdW;
-	Wed, 02 Dec 2026 16:28:36 +0000
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162833euoutp019457d8e9946533000ecbcb89cc43176a~tfK4u6ORn0983709837euoutp017;
-	Wed,  2 Dec 2026 16:28:33 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162833euoutp019457d8e9946533000ecbcb89cc43176a~tfK4u6ORn0983709837euoutp017
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228913;
-	bh=wxVxwW4jdJzT4Te1OnLBfSa/dsaxGf7BeuuwkSIg51g=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=jow2MdGpHL6Iot6xXm35P0uK7/md7vRTK9AjcN+Uxn2z60bAwRexejlNSkbTfjdDp
-	 p9G+MBZLKhH8LLjGZRY6ggJTY8Xfu3WSnhluAshTCvqkKCf1lOGPeZiULeSmUXznRE
-	 8SJv+DXjscEkax2pbe5eBByfMaCadQFyd8zh3mXc=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162833eucas1p23d3248bad3e410fd139cf9986b5fc2b3~tfK4OprdA2681826818eucas1p2x;
-	Wed,  2 Dec 2026 16:28:33 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162831eusmtip2b3b88fdc36c4f510d09b1bd4b84f2ee3~tfK2fZtYB1371413714eusmtip2S;
-	Wed,  2 Dec 2026 16:28:31 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:10 +0100
-Subject: [PATCH v9 12/16] soc: starfive: Add jh7110-hdmi-subsystem driver
+	id 1xYlyl-0000000Bs5Y-3Dgh;
+	Wed, 02 Dec 2026 15:10:45 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0D7CB4E41835;
+	Wed,  2 Dec 2026 15:10:42 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CABB56075F;
+	Wed,  2 Dec 2026 15:10:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A59EC11EA1BFE;
+	Wed, 02 Dec 2026 16:10:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224235; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=NrZ0dpJq9x49XguldGDWcMuf/mam4i6KUdtP9icMKuk=;
+	b=WLGrX0P5g6AkF1cbABCea2+ho9wZMubyQEkptARVfJSom7Knq7+CpSWpc4T0y/IYYuk+4D
+	sv6uhoDiT8e1b4jhXrVfXr1LnHi70ZBo/wUn3zt9Eeh74+3QzRyrFmENLnp5yYIMvqdOl3
+	VyFaQaIb/hw+oTAOl5PkJ0lJlG82Xa00EX5Vr/C2QcfzzzfWSmLZthuMMg0DQDyP0aqQmp
+	YXbC53O6wfkIB0M7K8aA6yPrZzdDEKjZZyZhBLGoYw9ty5+hYm9SytFUoYCszsYVDofNZV
+	xWGbMEeWR0Sf1YQfMw+NDqY8ej0so7q4bmd0cxn5VEYl5lgrtc5WM5q4bzZwIA==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:58 +0100
+Subject: [PATCH v2 13/22] phy: cadence-torrent: rework subnode parsing and
+ lane validation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-12-6e546abf0ee8@samsung.com>
-In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
-	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
-	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
-	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
-	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
-	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
-	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
-	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
-	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
-	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
-	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
-	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
-	Sadhasivam <mani@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
-	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
-	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
-	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
-	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
-	Owen O'Hehir <oo.hehir@gmail.com>,  Conor Dooley
-	<conor.dooley@microchip.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5258;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=Ke3a7wjCklbHNml6Zuxu85Xl5Ets0x2bOrRzbU3YliI=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvPmjBRd+I/Pt29htqvawJ9em8zflgWuV63e/9Rv
-	60XLui6dpSyMIhxMMiKKbKc3RhtJPmP4Wn58ce/YOawMoEMYeDiFICJVC5h+Cv1OG9WxWKF62La
-	1+WDamUcbha+bCsv6XrgdCZv9635dU2MDDtcJZffzNba/ufNw6OTt2zbNb9whv2i2/qmcsrv/m3
-	6P5sHAA==
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162833eucas1p23d3248bad3e410fd139cf9986b5fc2b3
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162833eucas1p23d3248bad3e410fd139cf9986b5fc2b3
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202162833eucas1p23d3248bad3e410fd139cf9986b5fc2b3
-References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162833eucas1p23d3248bad3e410fd139cf9986b5fc2b3@eucas1p2.samsung.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-13-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_162835_264493_F321678A 
-X-CRM114-Status: GOOD (  24.18  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261202_071044_109130_2BD4E266 
+X-CRM114-Status: GOOD (  24.09  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,146 +105,523 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the parent driver for the monolithic JH7110 HDMI IP block.
+Extract the per-subnode handling from the probe function into a new
+tp_add_phy_from_of_subnode() helper that fully sets up a single PHY link:
+it reads the various properties and validates the lane mapping. The probe
+now just iterates over the device-tree children and calls the helper.
 
-This driver binds to the starfive,jh7110-hdmi-subsystem node. It maps the
-shared register block, creates a regmap, and calls
-devm_of_platform_populate() to create its hdmi_phy and hdmi_controller
-child devices, which retrieve the shared regmap from this parent.
+Lane assignment is checked by a new tp_set_used_lanes() helper instead
+of the previous whole-device lane count. It validates the requested
+(mlane, num_lanes) range against the lanes available on the PHY
+(mask_available_lanes) and rejects configurations that overlap with
+lanes already claimed by another link (mask_used_lanes).
 
-The NoC display bus clock and reset that gate access to this region, and
-the PD_VOUT power domain it sits in, are held by the video output
-subsystem parent for as long as this device exists, so there is nothing
-for this driver to bring up itself.
+max_bit_rate moves from struct tp_data to struct tp_link: it is a
+per-link attribute (parsed from the cdns,max-bit-rate property), not a
+Torrent PHY-wide value.
 
-Co-developed-by: Dominique Belhachemi <db@domibel.de>
-Signed-off-by: Dominique Belhachemi <db@domibel.de>
-Tested-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Tested-by: Byron Stanoszek <gandalf@winds.org>
-Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/soc/starfive/Kconfig                 | 18 +++++++
- drivers/soc/starfive/Makefile                |  1 +
- drivers/soc/starfive/jh7110-hdmi-subsystem.c | 72 ++++++++++++++++++++++++++++
- 3 files changed, 91 insertions(+)
+ drivers/phy/cadence/phy-cadence-torrent.c | 363 +++++++++++++++++-------------
+ 1 file changed, 201 insertions(+), 162 deletions(-)
 
-diff --git a/drivers/soc/starfive/Kconfig b/drivers/soc/starfive/Kconfig
-index 04b020083d3eecd7754bb2e2ec1b4fc8f525a344..e19994a212d4af49eaed595bab6fecc19677b2b3 100644
---- a/drivers/soc/starfive/Kconfig
-+++ b/drivers/soc/starfive/Kconfig
-@@ -3,4 +3,22 @@ menu "StarFive SoC (System On Chip) specific Drivers"
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 59b61dd8e54a..69e5323b1d68 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -347,13 +347,13 @@ struct tp_link {
+ 	u8 mlane;
+ 	u8 num_lanes;
+ 	u8 max_lanes;
++	u16 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
+ 	enum cdns_torrent_ssc_mode ssc_mode;
+ };
  
- source "drivers/soc/starfive/socinfo/Kconfig"
+ struct tp_data {
+ 	void __iomem *base; /* DPTX registers base */
+ 	void __iomem *sd_base; /* SD0801 registers base */
+-	u32 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
+ 	u32 dp_pll;
+ 	u32 protocol_bitmask;
+ 	struct reset_control *phy_rst;
+@@ -363,6 +363,8 @@ struct tp_data {
+ 	struct clk *clk1;
+ 	enum cdns_torrent_ref_clk ref_clk_rate;
+ 	enum cdns_torrent_ref_clk ref_clk1_rate;
++	u8 mask_used_lanes;
++
+ 	struct tp_link links[MAX_NUM_LANES];
+ 	int nb_links;
+ 	int already_configured;
+@@ -414,6 +416,7 @@ struct cdns_torrent_vals_table {
+ struct cdns_torrent_data {
+ 	u8 block_offset_shift;
+ 	u8 reg_offset_shift;
++	u8 mask_available_lanes;
+ 	struct cdns_torrent_vals_table link_cmn_vals_tbl;
+ 	struct cdns_torrent_vals_table xcvr_diag_vals_tbl;
+ 	struct cdns_torrent_vals_table pcs_cmn_vals_tbl;
+@@ -1560,20 +1563,13 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
+ 	 * Initialize PHY with max supported link rate, without SSC.
+ 	 */
+ 	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data,
+-							tp_data->max_bit_rate,
+-							false);
++		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, link->max_bit_rate, false);
+ 	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data,
+-						      tp_data->max_bit_rate,
+-						      false);
++		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, link->max_bit_rate, false);
+ 	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data,
+-						       tp_data->max_bit_rate,
+-						       false);
++		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, link->max_bit_rate, false);
  
-+config SOC_STARFIVE_JH7110_HDMI_SUBSYSTEM
-+	tristate "StarFive JH7110 HDMI subsystem driver"
-+	depends on ARCH_STARFIVE || COMPILE_TEST
-+	depends on OF
-+	select REGMAP_MMIO
-+	help
-+	  This option enables the parent driver
-+	  for the monolithic StarFive JH7110 HDMI peripheral.
-+
-+	  The JH7110 HDMI IP block contains both the digital controller
-+	  (DRM bridge) and the analog PHY (clock/phy provider) logic within
-+	  a single shared register space.
-+
-+	  This driver acts as a wrapper. Its only job is to map the
-+	  shared registers and create separate logical child devices
-+	  for the "PHY" and the "controller", which have their own clocks
-+	  and roles but share the register space.
-+
- endmenu
-diff --git a/drivers/soc/starfive/Makefile b/drivers/soc/starfive/Makefile
-index ca1e609b81045f5e11daf249c116b22c8dc0e4d0..36fbb6f984986e4794ffb2c6c1485b6644efc4eb 100644
---- a/drivers/soc/starfive/Makefile
-+++ b/drivers/soc/starfive/Makefile
-@@ -1,2 +1,3 @@
- # SPDX-License-Identifier: GPL-2.0-only
- obj-y += socinfo/
-+obj-$(CONFIG_SOC_STARFIVE_JH7110_HDMI_SUBSYSTEM) += jh7110-hdmi-subsystem.o
-diff --git a/drivers/soc/starfive/jh7110-hdmi-subsystem.c b/drivers/soc/starfive/jh7110-hdmi-subsystem.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..b01dc66450f516599c013df0383e6fde987f390e
---- /dev/null
-+++ b/drivers/soc/starfive/jh7110-hdmi-subsystem.c
-@@ -0,0 +1,72 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Driver for the StarFive JH7110 HDMI subsystem
-+ *
-+ * Copyright (c) 2025 Samsung Electronics Co., Ltd.
-+ * Author: Michal Wilczynski <m.wilczynski@samsung.com>
-+ *
-+ * This driver binds to the monolithic HDMI block and creates separate
-+ * logical platform devices for the HDMI Controller (bridge) and the
-+ * HDMI PHY (clock/phy provider), allowing them to share a single regmap.
-+ */
-+
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+static const struct regmap_config starfive_hdmi_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 8,
-+	.max_register = 0x3fff,
-+};
-+
-+static int starfive_hdmi_subsys_probe(struct platform_device *pdev)
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, tp_data->max_bit_rate,
+-				     link->num_lanes);
++	cdns_torrent_dp_pma_cmn_rate(tp_data, link, link->max_bit_rate, link->num_lanes);
+ 
+ 	/* take out of reset */
+ 	tp_dptx_deassert_phy_reset(tp_data);
+@@ -2509,6 +2505,173 @@ static int cdns_torrent_clk(struct tp_data *tp_data)
+ 	return ret;
+ }
+ 
++static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
 +{
-+	struct device *dev = &pdev->dev;
-+	struct regmap *regmap;
-+	void __iomem *regs;
-+	int ret;
++	u8 mask_available_lanes;
++	u8 mask_lanes;
 +
-+	/*
-+	 * The NoC display bus clock and reset that gate access to this region,
-+	 * and the PD_VOUT power domain it sits in, are held by the video
-+	 * output subsystem parent for as long as this device exists.
-+	 */
-+	regs = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(regs))
-+		return PTR_ERR(regs);
++	if (((mlane + num_lanes) > MAX_NUM_LANES) || num_lanes == 0)
++		goto invalid_lanes;
 +
-+	regmap = devm_regmap_init_mmio(dev, regs,
-+				       &starfive_hdmi_regmap_config);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap),
-+				     "Failed to init shared regmap\n");
++	mask_lanes = GENMASK_U8(mlane + num_lanes - 1, mlane);
++	mask_available_lanes = tp_data->init_data->mask_available_lanes;
 +
-+	ret = devm_of_platform_populate(dev);
++	if ((mask_lanes & mask_available_lanes) != mask_lanes)
++		goto invalid_lanes;
++
++	if (mask_lanes & tp_data->mask_used_lanes)
++		goto invalid_lanes;
++
++	tp_data->mask_used_lanes |= mask_lanes;
++	return 0;
++
++invalid_lanes:
++	dev_err(tp_data->dev, "Invalid lane configuration\n");
++	return -EINVAL;
++}
++
++static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_node *child)
++{
++	enum cdns_torrent_phy_type std_type = TYPE_NONE;
++	u32 ssc_mode = CDNS_SERDES_NO_SSC;
++	u32 num_lanes = DEFAULT_NUM_LANES;
++	struct device *dev = tp_data->dev;
++	struct tp_link *link = NULL;
++	struct reset_control *lnk_rst;
++	u32 phy_type = PHY_NONE;
++	int ret = -EINVAL;
++	struct phy *gphy;
++	u32 mlane = 0;
++
++	/* First check the master lane and the number of lanes */
++	if (of_property_read_u32(child, "reg", &mlane)) {
++		dev_err(dev, "%s: No \"reg\"-property.\n", child->full_name);
++		return -EINVAL;
++	}
++
++	of_property_read_u32(child, "cdns,num-lanes", &num_lanes);
++
++	ret = tp_set_used_lanes(tp_data, mlane, num_lanes);
 +	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to populate child devices\n");
++		return ret;
++
++	/* Then retrieve associated standard */
++	if (of_property_read_u32(child, "cdns,phy-type", &phy_type)) {
++		dev_err(dev, "%s: No \"cdns,phy-type\"-property.\n", child->full_name);
++		return -EINVAL;
++	}
++
++	/* Get SSC mode */
++	of_property_read_u32(child, "cdns,ssc-mode", &ssc_mode);
++
++	switch (phy_type) {
++	case PHY_TYPE_PCIE:
++		std_type = TYPE_PCIE;
++		break;
++	case PHY_TYPE_DP:
++		std_type = TYPE_DP;
++		break;
++	case PHY_TYPE_SGMII:
++		std_type = TYPE_SGMII;
++		break;
++	case PHY_TYPE_QSGMII:
++		std_type = TYPE_QSGMII;
++		break;
++	case PHY_TYPE_USB3:
++		std_type = TYPE_USB;
++		break;
++	case PHY_TYPE_USXGMII:
++		std_type = TYPE_USXGMII;
++		break;
++	case PHY_TYPE_XAUI:
++		std_type = TYPE_XAUI;
++		break;
++	default:
++		dev_err(dev, "Unsupported protocol: %u\n", phy_type);
++		return -EINVAL;
++	}
++
++	if (tp_data->nb_links >= MAX_NUM_LANES)
++		return -EINVAL;
++
++	/* Get the PHY link */
++	link = &tp_data->links[tp_data->nb_links];
++	tp_data->nb_links += 1;
++
++	lnk_rst = of_reset_control_array_get_exclusive(child);
++	if (IS_ERR(lnk_rst)) {
++		dev_err(dev, "%s: failed to get reset\n", child->full_name);
++		return PTR_ERR(lnk_rst);
++	}
++
++	link->ssc_mode = ssc_mode;
++	link->lnk_rst = lnk_rst;
++	link->phy_type = std_type;
++	link->mlane = mlane;
++	link->num_lanes = num_lanes;
++	link->max_lanes = num_lanes;
++
++	gphy = devm_phy_create(dev, child, &cdns_torrent_phy_ops);
++	if (IS_ERR(gphy))
++		return PTR_ERR(gphy);
++
++	if (phy_type == PHY_TYPE_DP) {
++		u32 max_bit_rate = DEFAULT_MAX_BIT_RATE;
++
++		switch (num_lanes) {
++		case 1:
++		case 2:
++		case 4:
++			/* valid number of lanes */
++			break;
++		default:
++			dev_err(dev, "unsupported number of lanes: %u\n", num_lanes);
++			return -EINVAL;
++		}
++
++		of_property_read_u32(child, "cdns,max-bit-rate", &max_bit_rate);
++		if (!tp_dp_is_valid_bit_rate(max_bit_rate)) {
++			dev_err(dev, "unsupported max bit rate: %u Mbps\n", max_bit_rate);
++			return -EINVAL;
++		}
++
++		link->max_bit_rate = max_bit_rate;
++		gphy->attrs.bus_width = num_lanes;
++		gphy->attrs.max_link_rate = max_bit_rate;
++		gphy->attrs.mode = PHY_MODE_DP;
++	}
++
++	link->phy = gphy;
++	phy_set_drvdata(gphy, link);
++	tp_data->protocol_bitmask |= BIT(std_type);
 +
 +	return 0;
 +}
 +
-+static const struct of_device_id starfive_hdmi_subsys_of_match[] = {
-+	{ .compatible = "starfive,jh7110-hdmi-subsystem", },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, starfive_hdmi_subsys_of_match);
++static int tp_dp_reg_base_init(struct platform_device *pdev, struct tp_data *tp_data)
++{
++	bool has_dp = false;
 +
-+static struct platform_driver starfive_hdmi_subsys_driver = {
-+	.probe = starfive_hdmi_subsys_probe,
-+	.driver = {
-+		.name = "starfive-hdmi-subsystem",
-+		.of_match_table = starfive_hdmi_subsys_of_match,
-+	},
-+};
-+module_platform_driver(starfive_hdmi_subsys_driver);
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		if (tp_data->links[i].phy_type == TYPE_DP) {
++			has_dp = true;
++			break;
++		}
++	}
 +
-+MODULE_AUTHOR("Michal Wilczynski <m.wilczynski@samsung.com>");
-+MODULE_DESCRIPTION("StarFive JH7110 HDMI subsystem Driver");
-+MODULE_LICENSE("GPL");
++	if (has_dp) {
++		/* DPTX registers */
++		void __iomem *base = devm_platform_ioremap_resource(pdev, 1);
++
++		if (IS_ERR(base))
++			return PTR_ERR(base);
++
++		tp_data->base = base;
++	}
++
++	return 0;
++}
++
+ static bool tp_is_already_configured(const struct tp_data *tp_data)
+ {
+ 	u16 val = tp_reg_read(&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+@@ -2521,12 +2684,9 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	struct tp_data *tp_data;
+ 	struct device *dev = &pdev->dev;
+ 	struct phy_provider *phy_provider;
+-	u32 num_lanes = DEFAULT_NUM_LANES;
+ 	const struct cdns_torrent_data *data;
+-	struct device_node *child;
+-	int ret, subnodes, node = 0, i;
+-	u32 total_num_lanes = 0;
+-	u32 phy_type;
++	struct device_node *child = NULL;
++	int ret;
+ 
+ 	/* Get init data for this PHY */
+ 	data = of_device_get_match_data(dev);
+@@ -2546,8 +2706,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	if (IS_ERR(tp_data->sd_base))
+ 		return PTR_ERR(tp_data->sd_base);
+ 
+-	subnodes = of_get_available_child_count(dev->of_node);
+-	if (subnodes == 0) {
++	ret = of_get_available_child_count(dev->of_node);
++	if (ret == 0) {
+ 		dev_err(dev, "No available link subnodes found\n");
+ 		return -EINVAL;
+ 	}
+@@ -2561,166 +2721,42 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	ret = tp_of_get_reset(tp_data);
+ 	if (ret)
+-		goto clk_cleanup;
++		return ret;
+ 
+ 	ret = tp_of_get_clk(tp_data);
+ 	if (ret)
+-		goto clk_cleanup;
++		return ret;
+ 
+ 	tp_data->already_configured = tp_is_already_configured(tp_data);
+ 	if (!tp_data->already_configured) {
+ 		ret = cdns_torrent_clk(tp_data);
+ 		if (ret)
+-			goto clk_cleanup;
++			return ret;
+ 
+ 		/* Enable APB */
+ 		reset_control_deassert(tp_data->apb_rst);
+ 	}
+ 
+ 	for_each_available_child_of_node(dev->of_node, child) {
+-		struct phy *gphy;
+-		u32 mlane;
+-
+ 		/* PHY subnode name must be 'phy'. */
+-		if (!(of_node_name_eq(child, "phy")))
++		if (!of_node_name_eq(child, "phy"))
+ 			continue;
+ 
+-		tp_data->links[node].lnk_rst =
+-				of_reset_control_array_get_exclusive(child);
+-		if (IS_ERR(tp_data->links[node].lnk_rst)) {
+-			dev_err(dev, "%s: failed to get reset\n",
+-				child->full_name);
+-			ret = PTR_ERR(tp_data->links[node].lnk_rst);
++		ret = tp_add_phy_from_of_subnode(tp_data, child);
++		if (ret)
+ 			goto put_lnk_rst;
+-		}
+-
+-		if (of_property_read_u32(child, "reg", &mlane)) {
+-			dev_err(dev, "%s: No \"reg\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
+-
+-		tp_data->links[node].mlane = mlane;
+-
+-		if (of_property_read_u32(child, "cdns,phy-type", &phy_type)) {
+-			dev_err(dev, "%s: No \"cdns,phy-type\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
+-
+-		switch (phy_type) {
+-		case PHY_TYPE_PCIE:
+-			tp_data->links[node].phy_type = TYPE_PCIE;
+-			break;
+-		case PHY_TYPE_DP:
+-			tp_data->links[node].phy_type = TYPE_DP;
+-			break;
+-		case PHY_TYPE_SGMII:
+-			tp_data->links[node].phy_type = TYPE_SGMII;
+-			break;
+-		case PHY_TYPE_QSGMII:
+-			tp_data->links[node].phy_type = TYPE_QSGMII;
+-			break;
+-		case PHY_TYPE_USB3:
+-			tp_data->links[node].phy_type = TYPE_USB;
+-			break;
+-		case PHY_TYPE_USXGMII:
+-			tp_data->links[node].phy_type = TYPE_USXGMII;
+-			break;
+-		case PHY_TYPE_XAUI:
+-			tp_data->links[node].phy_type = TYPE_XAUI;
+-			break;
+-		default:
+-			dev_err(dev, "Unsupported protocol\n");
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
+-
+-		of_property_read_u32(child, "cdns,num-lanes", &num_lanes);
+-		tp_data->links[node].num_lanes = num_lanes;
+-		tp_data->links[node].max_lanes = num_lanes;
+-
+-		total_num_lanes += num_lanes;
+-
+-		/* Get SSC mode */
+-		tp_data->links[node].ssc_mode = NO_SSC;
+-		of_property_read_u32(child, "cdns,ssc-mode",
+-				     &tp_data->links[node].ssc_mode);
+-
+-		gphy = devm_phy_create(dev, child, &cdns_torrent_phy_ops);
+-		if (IS_ERR(gphy)) {
+-			ret = PTR_ERR(gphy);
+-			goto put_child;
+-		}
+-
+-		if (tp_data->links[node].phy_type == TYPE_DP) {
+-			switch (tp_data->links[node].num_lanes) {
+-			case 1:
+-			case 2:
+-			case 4:
+-			/* valid number of lanes */
+-				break;
+-			default:
+-				dev_err(dev, "unsupported number of lanes: %d\n",
+-					tp_data->links[node].num_lanes);
+-				ret = -EINVAL;
+-				goto put_child;
+-			}
+-
+-			tp_data->max_bit_rate = DEFAULT_MAX_BIT_RATE;
+-			of_property_read_u32(child, "cdns,max-bit-rate",
+-					     &tp_data->max_bit_rate);
+-
+-			switch (tp_data->max_bit_rate) {
+-			case 1620:
+-			case 2160:
+-			case 2430:
+-			case 2700:
+-			case 3240:
+-			case 4320:
+-			case 5400:
+-			case 8100:
+-			/* valid bit rate */
+-				break;
+-			default:
+-				dev_err(dev, "unsupported max bit rate: %dMbps\n",
+-					tp_data->max_bit_rate);
+-				ret = -EINVAL;
+-				goto put_child;
+-			}
+-
+-			/* DPTX registers */
+-			tp_data->base = devm_platform_ioremap_resource(pdev, 1);
+-			if (IS_ERR(tp_data->base)) {
+-				ret = PTR_ERR(tp_data->base);
+-				goto put_child;
+-			}
+-
+-			dev_dbg(dev, "DP max bit rate %d.%03d Gbps\n",
+-				tp_data->max_bit_rate / 1000,
+-				tp_data->max_bit_rate % 1000);
+-
+-			gphy->attrs.bus_width = tp_data->links[node].num_lanes;
+-			gphy->attrs.max_link_rate = tp_data->max_bit_rate;
+-			gphy->attrs.mode = PHY_MODE_DP;
+-		}
+-
+-		tp_data->links[node].phy = gphy;
+-		tp_data->protocol_bitmask |= BIT(tp_data->links[node].phy_type);
+-		phy_set_drvdata(gphy, &tp_data->links[node]);
+-
+-		node++;
+ 	}
+-	tp_data->nb_links = node;
++	child = NULL;
+ 
+-	if (total_num_lanes > MAX_NUM_LANES) {
+-		dev_err(dev, "Invalid lane configuration\n");
+-		ret = -EINVAL;
++	if (tp_data->nb_links == 0) {
++		ret = -ENODEV;
+ 		goto put_lnk_rst;
+ 	}
+ 
++	ret = tp_dp_reg_base_init(pdev, tp_data);
++	if (ret)
++		goto put_lnk_rst;
++
+ 	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
+ 		ret = cdns_torrent_phy_configure_multilink(tp_data);
+ 		if (ret)
+@@ -2738,23 +2774,23 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	else
+ 		dev_dbg(dev, "Single link configuration:\n");
+ 
+-	for (i = 0; i < tp_data->nb_links; i++)
++	for (u8 i = 0; i < tp_data->nb_links; i++)
+ 		dev_dbg(dev, "%s (%d lanes)",
+ 			cdns_torrent_get_phy_type(tp_data->links[i].phy_type),
+ 			tp_data->links[i].num_lanes);
+ 
+ 	return 0;
+ 
+-put_child:
+-	node++;
+ put_lnk_rst:
+-	for (i = 0; i < node; i++)
++	if (child)
++		of_node_put(child);
++
++	for (u8 i = 0; i < tp_data->nb_links; i++)
+ 		reset_control_put(tp_data->links[i].lnk_rst);
+-	of_node_put(child);
++
+ 	reset_control_assert(tp_data->apb_rst);
+ 	clk_disable_unprepare(tp_data->clk1);
+ 	clk_disable_unprepare(tp_data->clk);
+-clk_cleanup:
+ 	return ret;
+ }
+ 
+@@ -4937,6 +4973,7 @@ static const struct cdns_torrent_vals_entry cdns_rx_ln_vals_entries[] = {
+ static const struct cdns_torrent_data cdns_map_torrent = {
+ 	.block_offset_shift = 0x2,
+ 	.reg_offset_shift = 0x2,
++	.mask_available_lanes = 0x0F,
+ 	.link_cmn_vals_tbl = {
+ 		.entries = link_cmn_vals_entries,
+ 		.num_entries = ARRAY_SIZE(link_cmn_vals_entries),
+@@ -5071,6 +5108,7 @@ static const struct cdns_torrent_vals_entry ti_tx_ln_vals_entries[] = {
+ static const struct cdns_torrent_data ti_j721e_map_torrent = {
+ 	.block_offset_shift = 0x0,
+ 	.reg_offset_shift = 0x1,
++	.mask_available_lanes = 0x0F,
+ 	.link_cmn_vals_tbl = {
+ 		.entries = link_cmn_vals_entries,
+ 		.num_entries = ARRAY_SIZE(link_cmn_vals_entries),
+@@ -5399,6 +5437,7 @@ static const struct cdns_torrent_vals_entry ti_j7200_rx_ln_vals_entries[] = {
+ static const struct cdns_torrent_data ti_j7200_map_torrent = {
+ 	.block_offset_shift = 0x0,
+ 	.reg_offset_shift = 0x1,
++	.mask_available_lanes = 0x0F,
+ 	.link_cmn_vals_tbl = {
+ 		.entries = link_cmn_vals_entries,
+ 		.num_entries = ARRAY_SIZE(link_cmn_vals_entries),
 
 -- 
-2.34.1
+2.56.1
 
 
