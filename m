@@ -2,91 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B91606A6A6
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722E1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7YcLv56;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fj/nU6R+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3M66l8En;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=XrnngUaY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5XgSJg30uvHHwKP1u7hz9RmrHL1cu80tgZYZxZRy7A4=; b=m7YcLv56hISKWp
-	lEUf+2mYame7Ix+yoQ+GKQd4o0a20gZ3e+tMoQrq9sjp8LJTcaDDa6paTMDwn+pQbY4Wg5+1qKs6+
-	Ih3+2JCofhaZAhCEdibW7gG/T5MLs08c2zk9ZDBbeRiq+9kWu+KYTnqttkXnisUPUk0f8mMAncZLl
-	Q+ugo/tUH0uGM4LvwoHqgjcjQrzS77XwptN5JtU8UA91zd2JKlb0REG2iP8DjvjYDiTDRD2f14wLI
-	UvHzoP08tAYgs+rjQdZYe+QkcHqEOW+I9lWMWFLFQW73PJ1Be+1yvIf2xdz/3/T/eONpHElVOlZqg
-	eANn3XDK6TVnovNDjT8A==;
+	List-Owner; bh=huOI54AzGpLJ7v2tef53+MqrTNI2McL3OUofmO4l6IY=; b=3M66l8EnQNtTfb
+	fAijWb0GvsH6yltjusC4V8ix9guEeGx8F5/22lOBuizHbmGAenL4UtQ9ayWPCT3PBwKU+Eod92tlr
+	8gesKi5pgKRWp9TzQ0oqizjlrZdapRKHj+2CUvdOZzVAhMgSb1OnNaZEkUHe9pydgBZGOC/LwKR3t
+	Ex6JVFZo45/iIa1zGabpSr0Ql08nd6s/B4f+s/FVTDKYN5c/C1HvnC/DpFJyQ+TJICSPUX2Houjhe
+	vvyUIvdIoSx/bbxmfbbcddcMWsRWKN5rTf2p5TXvn3eCaeKkVUDx21u/IM4U9boGgCFASXabN2R17
+	NAR/c4aW9nvAB5V9NZgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzG-0000000Bske-3VRK;
-	Wed, 02 Dec 2026 15:11:14 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xYmfu-0000000C2gT-0ptU;
+	Wed, 02 Dec 2026 15:55:18 +0000
+Received: from mail-northeuropeazon11012044.outbound.protection.outlook.com ([52.101.66.44] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlzB-0000000BsbS-0T8x
+	id 1xYmfl-0000000C2ee-3c9D
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:11:13 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 75BD51A18E9;
-	Wed,  2 Dec 2026 15:11:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3EED96075F;
-	Wed,  2 Dec 2026 15:11:07 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3A2511EA05D1;
-	Wed, 02 Dec 2026 16:10:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224264; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=5XgSJg30uvHHwKP1u7hz9RmrHL1cu80tgZYZxZRy7A4=;
-	b=Fj/nU6R+3lqaklF2jTvfLw6aAgsCiDocDnYbFU8mB/2fmJDycR1KnLoc/QD/t8BNxotoOk
-	U4+zkbyCrwD20baKesVFjz/RsMMfJP8O/ak7XEfj7AzYvyrBUdKbNajHMfPyaO99pfxZPu
-	SMCxJQz3NPAli5s0iux6nfPArBCw7JhLOlOQ67pTHexUghQcQUoXSP8YjWu4wqfdal9xpW
-	sqNk8KUutJ5RQsMLNV5oZJbkh5QtMMaarMVaQ3Tj7WYeVaPWwq+V7awxKfdm/8EavZ+fJu
-	P1s4efItLAnLsh7/FSc3jSqGtcfZE1pwfUX0UAOD3NUqTnu4lXRsFgwRU34Gmg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:09:02 +0100
-Subject: [PATCH v2 17/22] phy: cadence-torrent: unify link configuration in
- the probe
+	Wed, 02 Dec 2026 15:55:17 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=S5q2vTlLi+bFdehJxQGlEjIlOmYUX5OaAtQFyHUs/ftbQYDo3TFdJyeBeKvdhYuVYf76y9RqFEg73M0CaOi/zlKq+7rLiBvfZYX+t1UUAP1XJYdFx6jlaCK/SlDqhmDgzXjUiE4kI3UrjHNk9SiIGGoPr33g4tJn0uq0b0x7lomoaMziR1eD5A4VYqx/mCsHJAyeH1nWkM4LVWWGjX8UxOa+fhrfEOSrTWA5JlZM5RvcFvk7bYXqx46Dv3jl9DOTEo2OQSkrLtgcaGOygO48+5ly2QGNRirs2rBFaaE58nXVSfD8C811r9VeidwylPYF5jrD6CKvuSmgmak0Z9kGfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=huOI54AzGpLJ7v2tef53+MqrTNI2McL3OUofmO4l6IY=;
+ b=fs+Kf8axtKQkIqyb63jmhTp8/vpJUom4m9N5JvFsoxJC5KyArOG2BKiGKCRQ8b/bENZEXyyAVbKal0qzKJCdScNIB7rNprb1U8fYjQKDDduEIbrKJKd4tG5Seda6wZFEuTzvuDern0F4UMOb1p73hgWxN7bXYoPzvciOAYBctB53rUzW1RBB5pJfdtCHqDMyI+jjk90NdDnbxFuCZgPu4C7W94h1jNyLWbzUcAIZRvXRxQKH754HFAuPebqfWLK5N9drNhj+v3XDsNfK6sJ/y/8S8XF4+pvEalR3cGlY8ooa6TbikmkeXEgptiQsuNMpXyWr3XFf2jEDEm3Wb7x5og==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=gmail.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=huOI54AzGpLJ7v2tef53+MqrTNI2McL3OUofmO4l6IY=;
+ b=XrnngUaY5luLQu08tvHesgChMgOZS0eDyaDkqYMOJBiQOJEeu75Kz5TrV+x8jAFkfBTn7UIbndNqenC1gjL9nKXJt5XA6oaX8frJ5eV4tHDlAxu40rP3bnCVSRrCKiOPPCQxgNLCDuoBkdQ0YUqnmuzSOC4oZUussrK4z/Jze4yROD1Spxj6O+4LbHrv6g6FobURxso1/N0mmA7sgIAnZCZg8zlajYfwYaeLVY1RiETPo8QxVTDdKhoXGe8I623d0TChqewT+XpbxC6i7yOD3DQAzjUyJVkb5Q29Zk//573PRK7gU5BtvccHeKXdhngcOzj5VXx1xwzJl8eNJUEtPw==
+Received: from AS9PR05CA0320.eurprd05.prod.outlook.com (2603:10a6:20b:491::27)
+ by GV1PR10MB6395.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:87::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:55:02 +0000
+Received: from DB3PEPF00008859.eurprd02.prod.outlook.com
+ (2603:10a6:20b:491:cafe::d) by AS9PR05CA0320.outlook.office365.com
+ (2603:10a6:20b:491::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
+ Dec 2026 15:55:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DB3PEPF00008859.mail.protection.outlook.com (10.167.242.4) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:55:02 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 16:55:50 +0100
+Received: from localhost (10.252.9.7) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 16:54:43 +0100
+From: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+Date: Wed, 2 Dec 2026 16:54:25 +0100
+Subject: [PATCH v2 2/2] clk: stm32mp13: remove LSE from the RNG1 clock
+ sources
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-17-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Message-ID: <20261202-ups_mp13_clk_rng-v2-2-269dd27234c4@foss.st.com>
+References: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
+In-Reply-To: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>
+CC: <linux-clk@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	Gabriel Fernandez <gabriel.fernandez@foss.st.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226881; l=3065;
+ i=gabriel.fernandez@foss.st.com; s=20261013; h=from:subject:message-id;
+ bh=bRv7RAQa22ylsjZ2hkTv7FaiVFVLJu9ywwN3KscrRq8=;
+ b=GMcMr7SYmQAaf3wsJdxyBEqioP5VThKrGUy085rhv2gIdRdA4I2iGN9A5nc6rMz5wC149wVuB
+ hky4UaZq/M0AOJT+kJRPMN88RUk1rJYnfY3q5YiRVrvaQ+G/zgL7NZ+
+X-Developer-Key: i=gabriel.fernandez@foss.st.com; a=ed25519;
+ pk=BVZE1QjIfcrviw9RyyOGQGGsg9CNbaxyjYn9pAlkNyQ=
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB3PEPF00008859:EE_|GV1PR10MB6395:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b2a2738-a8c8-4e38-f45d-08df508ca041
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|10067099003|56012099006|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261009223027099003|22082099003|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: vs0RaQVBtdTLGp8jlOigzre9Bx58zbsUGSywdR1mC+tCe86K1csOwEM/dgiEukIpcHflqFfdsQt7SveEx8UzoDRRSr95TYiQ+2amo5y0VbbaHZxKTLzDKiq5zhardXCFA7Cfn6zk0pW4g/+dUSrXURjDajK0/ASEn13hIQqOXyqpe8SY+aXTFeJQpiJuP4sPnM/+Y2TxBE5SYkJhNIvVwt/oz0lGtPEOrJWbSYLQ0OYX+EZfeRWDxjDEdsxHP5DUwpRlxzQGX4e4gOU0G1Rqf4RcSGcErvVOr6ylcLj7BQun0Of48Hukyz35HKjaUNSTd3PJ1xpzmDhCY+BvpO2ntHOo/gpSJDzxoiFaRJo9E4z66cDfsVyBiGpQwHDL++aBOxtF7kaCTiWpKF8Ix3lZPTCe8n/T6OfgjwXBrYN8Dz/6xHq/Y3qC1H7Wu9gK8WssvEoubU3eOEbj74k5y4KQshn2/GWjsD/YCtE3FtfJDHzJlyVqzfJxAXDZyzNtV+wn/A1QKuuPPUbFvc3YEvdyUgK5hLpTamXk9OWb4Ulgy26TKA5dm8Lgpi6BdzK88xhasrwa656SHT7i67194tNTQ1pqXa0kCMEf6CVbwWyRJsiZ1XR+SrLHAeWBtsHS3WdEZwqw4KghlNmefRpXNcTwFMgho8zOt9TewfG9EQhP1YApWiE+ec14e5k7XGps2BnnZSqa6MPf7ot2x3xFdGsx+Q==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: Cx65ddH1UKQpQfz0PHjYaBsLnAd2JJXwLgvMTsoZDr3tcLFD6yFvN7UnxSmRGc3wzvQQVCC7A3tFHbDU0xefVuYC5iwY7BfOOx9+jGY1OajYE3gz7eMg/BZHxNyBE+LhyPyo7wlH9DEeBHaFV4y0YJuOE71faFyiFfb82G17i6EKH7bxIy7II2P9tn3zKjmPXKir7gRhSv5JEDwZ0zglODIoAdfvcdFnDcgbeLqv4l4D2Oyn/f358Qb3FW8RfCXH8NuSwky1rXMa0lYTtzN6Y1JlQ+vBn3jnyO/QsGOm9jEQJ0J2NvUWa4wvleXfYQwQKnADOlUopROdRRvmP2H3EB/7NWJ2onnbgAiJHaJNFTKPSpKI50OgD6RtxLCu9ZLlNqC/GkZseAQHOCgTjsKtNje+tRBp+FtSZI7qZFk+bxvMsunlOdnKXnYGxdrF/2k9
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:55:02.3049
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b2a2738-a8c8-4e38-f45d-08df508ca041
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: DB3PEPF00008859.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6395
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_071110_750915_03A3A1B2 
-X-CRM114-Status: GOOD (  31.25  )
+X-CRM114-CacheID: sfid-20261202_075512_564905_2D6E0316 
+X-CRM114-Status: GOOD (  12.97  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,747 +142,84 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move the PHY register programming out of the per-phy init path and into
-the probe, and restrict the reset handling to phy_power_on() and
-phy_power_off().
+On STM32MP13 silicon cut 1.1, the value 0b10 of the RNG1SRC field of
+RCC_RNG1CKSELR is reserved: LSE can no longer be selected as the RNG1
+kernel clock source.
 
-Register configuration now happens once in the new tp_configure_links()
-helper, called from the probe (and from resume): it dispatches to
-cdns_torrent_phy_configure_multilink() for multi-link setups and to the
-new tp_configure_single_link() otherwise, and initializes the registers
-of each DP link. The previous special-casing -- single-link PHYs
-configured in phy_init, multi-link PHYs configured in the probe -- is
-therefore removed.
+Simply dropping ck_lse from the parents of rng1_k is not enough: the
+parent index would no longer match the register value, and ck_lsi,
+encoded as 0b11, would be at index 2, so selecting it would write the
+reserved value 0b10. Remove ck_lse and describe the remaining parents
+(ck_csi, pll4_r and ck_lsi) with a mux table { 0, 1, 3 }, so that the
+reserved value is never written to the register.
 
-Reset control is now handled solely from phy_power_on()/phy_power_off():
-the link reset is deasserted on power_on, the global torrent reset only
-when the first link comes up, and phy_power_off() asserts the link reset
-and re-asserts the global reset once the last link is down. Guarded by the
-driver lock, the `nb_phy_on` counter tracks the number of powered-on links,
-telling us when to assert/deassert the torrent reset.
+If the register holds a value that is not in the table, for instance if
+LSE was left selected by an earlier boot stage, rng1_k is reported as an
+orphan instead of being given a wrong parent.
 
-The DisplayPort bring-up is reworked as well: tp_phy_init() only programs
-the per-link DP registers and no longer starts the link. The link is
-actually brought up from phy_power_on() through tp_dp_run(), which
-enables the PLL and drives the power-state sequence (A2/A0). If
-phy_configure() reconfigures a link that is already powered on, the link
-is restarted after the reconfiguration; otherwise the DP PLL is left
-disabled until the link is powered up.
+rng1_k is not registered when RNG1 is secured (RNG1SECF set), so this
+only concerns configurations where Linux owns RNG1.
 
-This relies on the DisplayPort controller driver actually calling
-phy_power_on()/phy_power_off(), which the cdns-mhdp8546 driver previously
-did not; that driver is updated by the series at [1].
-
-[1] https://lore.kernel.org/all/20261124101747.2432344-1-a-kumar2@ti.com/T/
-
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 414 ++++++++++++++----------------
- 1 file changed, 198 insertions(+), 216 deletions(-)
+ drivers/clk/stm32/clk-stm32mp13.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 9a2621fb3ac7..3b4d52ee7a53 100644
---- a/drivers/phy/cadence/phy-cadence-torrent.c
-+++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -354,6 +354,9 @@ struct tp_link {
- struct tp_data {
- 	void __iomem *base; /* DPTX registers base */
- 	void __iomem *sd_base; /* SD0801 registers base */
-+	/* Protect `nb_phy_on` and concurrent register writes */
-+	struct mutex lock;
-+
- 	u32 dp_pll;
- 	u32 protocol_bitmask;
- 	struct reset_control *phy_rst;
-@@ -367,6 +370,7 @@ struct tp_data {
- 	bool already_configured;
- 	bool ref_clks_initialized;
- 	u8 mask_used_lanes;
-+	u8 nb_phy_on;
+diff --git a/drivers/clk/stm32/clk-stm32mp13.c b/drivers/clk/stm32/clk-stm32mp13.c
+index 90c4bfe1b2c4..45ebb8a1bfa8 100644
+--- a/drivers/clk/stm32/clk-stm32mp13.c
++++ b/drivers/clk/stm32/clk-stm32mp13.c
+@@ -352,20 +352,27 @@ enum enum_mux_cfg {
+ 	MUX_NB
+ };
  
- 	struct tp_link links[MAX_NUM_LANES];
- 	int nb_links;
-@@ -994,6 +998,26 @@ static int cdns_torrent_dp_get_pll(struct tp_data *tp_data,
- 	return 0;
- }
- 
-+static int tp_dp_enable_pll(const struct tp_data *tp_data)
-+{
-+	const struct tp_reg_base *reg_base = &tp_data->reg_phy_pma_common_cdb;
-+	u16 pll_mask;
-+	u16 val;
-+
-+	pll_mask = tp_data->dp_pll;
-+
-+	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
-+	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-+
-+	/*
-+	 * Wait for PLL ready assertion.
-+	 * For PLL0 - PHY_PMA_CMN_CTRL2[0] == 1
-+	 * For PLL1 - PHY_PMA_CMN_CTRL2[1] == 1
-+	 */
-+	return read_poll_timeout(tp_reg_read, val, (val & pll_mask) == pll_mask, 0,
-+				 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
-+}
-+
- /*
-  * Enable or disable PLL for selected lanes.
-  */
-@@ -1065,6 +1089,13 @@ static int tp_dptx_set_power_state(const struct tp_data *tp_data, u32 mlane, u32
- 		mask |= PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane + i);
+-#define _CFG_MUX(_id, _offset, _shift, _witdh, _ready, _flags)\
++#define _CFG_MUX(_id, _offset, _shift, _witdh, _ready, _table, _flags)\
+ 	[_id] = {\
+ 		.offset		= (_offset),\
+ 		.shift		= (_shift),\
+ 		.width		= (_witdh),\
+ 		.ready		= (_ready),\
++		.table		= (_table),\
+ 		.flags		= (_flags),\
  	}
  
-+	/* Do not got to power state A3 if already off */
-+	if (powerstate == POWERSTATE_A3) {
-+		read_val = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_ACK);
-+		if ((read_val & mask) == 0)
-+			return 0;
-+	}
+ #define CFG_MUX(_id, _offset, _shift, _witdh)\
+-	_CFG_MUX(_id, _offset, _shift, _witdh, MUX_NO_RDY, 0)
++	_CFG_MUX(_id, _offset, _shift, _witdh, MUX_NO_RDY, NULL, 0)
 +
- 	/* Set power state A<n>. */
- 	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
++#define CFG_MUX_TABLE(_id, _offset, _shift, _witdh, _table)\
++	_CFG_MUX(_id, _offset, _shift, _witdh, MUX_NO_RDY, _table, 0)
  
-@@ -1097,34 +1128,37 @@ static int tp_dptx_wait_pma_cmn_ready(const struct tp_data *tp_data)
- 	return 0;
- }
- 
--static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link)
-+static int tp_dp_run(const struct tp_data *tp_data, const struct tp_link *link)
- {
--	void __iomem *addr;
--	unsigned int read_val;
- 	int ret;
- 
--	/*
--	 * waiting for ACK of pma_xcvr_pllclk_en_ln_*, only for the
--	 * master lane
--	 */
--	addr = tp_data->base + PHY_PMA_XCVR_PLLCLK_EN_ACK;
--	ret = readl_poll_timeout(addr, read_val, read_val & 1, 0, POLL_TIMEOUT_US);
--	if (ret < 0) {
--		dev_err(tp_data->dev, "timeout waiting for link PLL clock enable ack\n");
-+	ret = tp_dp_enable_pll(tp_data);
-+	if (ret)
-+		return ret;
+ #define CFG_MUX_SAFE(_id, _offset, _shift, _witdh)\
+-	_CFG_MUX(_id, _offset, _shift, _witdh, MUX_NO_RDY, MUX_SAFE)
++	_CFG_MUX(_id, _offset, _shift, _witdh, MUX_NO_RDY, NULL, MUX_SAFE)
 +
-+	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
-+	if (ret)
- 		return ret;
--	}
++/* RCC_RNG1CKSELR value 0b10 is reserved */
++static const u32 rng1_mux_table[] = { 0, 1, 3 };
  
- 	ndelay(100);
-+	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->num_lanes, true);
-+	if (ret)
-+		return ret;
+ static const struct stm32_mux_cfg stm32mp13_muxes[] = {
+ 	CFG_MUX(MUX_I2C12,	RCC_I2C12CKSELR,	0, 3),
+@@ -387,7 +394,7 @@ static const struct stm32_mux_cfg stm32mp13_muxes[] = {
+ 	CFG_MUX(MUX_LPTIM3,	RCC_LPTIM23CKSELR,	3, 3),
+ 	CFG_MUX(MUX_MCO1,	RCC_MCO1CFGR,		0, 3),
+ 	CFG_MUX(MUX_MCO2,	RCC_MCO2CFGR,		0, 3),
+-	CFG_MUX(MUX_RNG1,	RCC_RNG1CKSELR,		0, 2),
++	CFG_MUX_TABLE(MUX_RNG1,	RCC_RNG1CKSELR,		0, 2, rng1_mux_table),
+ 	CFG_MUX(MUX_SAES,	RCC_SAESCKSELR,		0, 2),
+ 	CFG_MUX(MUX_SAI1,	RCC_SAI1CKSELR,		0, 3),
+ 	CFG_MUX(MUX_SAI2,	RCC_SAI2CKSELR,		0, 3),
+@@ -586,7 +593,7 @@ static const char * const qspi_src[] = {
+ };
  
-+	ndelay(100);
- 	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
- 	if (ret)
- 		return ret;
+ static const char * const rng1_src[] = {
+-	"ck_csi", "pll4_r", "ck_lse", "ck_lsi"
++	"ck_csi", "pll4_r", "ck_lsi"
+ };
  
- 	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	ndelay(900);
-+	return 0;
- }
- 
-+
- static void cdns_torrent_dp_pma_cmn_rate(struct tp_data *tp_data,
- 					 struct tp_link *link,
- 					 u32 rate, u32 num_lanes)
-@@ -1193,7 +1227,7 @@ static void tp_dp_update_pll_freq(struct tp_data *tp_data, struct tp_link *link,
-  * set and PLL disable request was processed.
-  */
- static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
--				struct phy_configure_opts_dp *dp)
-+				const struct phy_configure_opts_dp *dp)
- {
- 	struct tp_reg_base *reg_base = &tp_data->reg_phy_pma_common_cdb;
- 	u16 pll_mask;
-@@ -1222,17 +1256,7 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
- 
- 	/* Reconfigure registers associated with link rate */
- 	tp_dp_update_pll_freq(tp_data, link, dp->link_rate, dp->ssc);
--
--	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
--	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
--
--	/*
--	 * Wait for PLL ready assertion.
--	 * For PLL0 - PHY_PMA_CMN_CTRL2[0] == 1
--	 * For PLL1 - PHY_PMA_CMN_CTRL2[1] == 1
--	 */
--	return read_poll_timeout(tp_reg_read, val, (val & pll_mask) == pll_mask, 0,
--				 POLL_TIMEOUT_US, false, reg_base, PHY_PMA_CMN_CTRL2);
-+	return 0;
- }
- 
- /*
-@@ -1286,35 +1310,16 @@ static int tp_dp_verify_config(const struct tp_link *link,
- 	return 0;
- }
- 
--/* Set power state A0 and PLL clock enable to 0 on enabled lanes. */
--static void cdns_torrent_dp_set_a0_pll(struct tp_data *tp_data,
--				       struct tp_link *link,
--				       u32 num_lanes)
--{
--	u32 pwr_state = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ);
--	u32 pll_clk_en = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	u32 i;
--
--	for (i = 0; i < num_lanes; i++) {
--		pwr_state &= ~(PMA_XCVR_POWER_STATE_REQ_LN_MASK
--			     << PHY_POWER_STATE_LN(link->mlane + i));
--
--		pll_clk_en &= ~(0x01U << (link->mlane + i));
--	}
--
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, pwr_state);
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, pll_clk_en);
--}
--
- /* Configure lane count as required. */
--static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
-+static void tp_dp_set_lanes(const struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
- {
- 	u32 pma_tx_elec_idle_mask;
- 	u32 used_lane_mask;
- 	u32 all_lane_mask;
-+	u32 pll_clk_en;
-+	u32 pwr_state;
- 	u32 value;
- 	u32 mlane = link->mlane;
--	int ret;
- 
- 	used_lane_mask = ((1U << num_lanes) - 1) << mlane;
- 	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
-@@ -1345,7 +1350,17 @@ static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 nu
- 	value &= ~(1U << mlane);
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
--	cdns_torrent_dp_set_a0_pll(tp_data, link, link->max_lanes);
-+	/* Clear requested power state set PLL clock enable to 0 on all used lanes. */
-+	pwr_state = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ);
-+	pll_clk_en = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
-+
-+	for (u32 i = 0; i < link->max_lanes; ++i)
-+		pwr_state &= ~(PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane + i));
-+
-+	pll_clk_en &= ~all_lane_mask;
-+
-+	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, pwr_state);
-+	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, pll_clk_en);
- 
- 	/* release master lane reset */
- 	value |= 1 << mlane;
-@@ -1353,55 +1368,29 @@ static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 nu
- 
- 	/* update the number of used lanes */
- 	link->num_lanes = num_lanes;
--
--	/* Wait, until PHY gets ready after releasing PHY reset signal. */
--	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
--	if (ret)
--		return ret;
--
--	ndelay(100);
--
--	/* release pma_xcvr_pllclk_en_ln_*, only for the master lane */
--	value = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	value |= 1 << mlane;
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, value);
--
--	ret = tp_dp_run(tp_data, link);
--
--	return ret;
- }
- 
- /* Configure link rate as required. */
- static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
--			  struct phy_configure_opts_dp *dp)
-+			  const struct phy_configure_opts_dp *dp)
- {
- 	int ret;
- 
--	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A3);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->max_lanes, POWERSTATE_A3);
- 	if (ret)
- 		return ret;
-+
- 	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->max_lanes, false);
- 	if (ret)
- 		return ret;
--	ndelay(200);
- 
-+	ndelay(200);
- 	ret = tp_dp_configure_rate(tp_data, link, dp);
- 	if (ret)
- 		return ret;
-+
- 	ndelay(200);
--
--	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->num_lanes, true);
--	if (ret)
--		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
--	if (ret)
--		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
--	if (ret)
--		return ret;
--	ndelay(900);
--
--	return ret;
-+	return 0;
- }
- 
- /* Configure voltage swing and pre-emphasis for all enabled lanes. */
-@@ -1437,38 +1426,46 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
- 
- static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- {
--	struct tp_link *link = phy_get_drvdata(phy);
- 	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
-+	struct tp_link *link = phy_get_drvdata(phy);
-+	bool run_needed = false;
- 	int ret;
- 
-+	guard(mutex)(&tp_data->lock);
-+
- 	if (tp_data->already_configured)
- 		return 0;
- 
-+	if (link->phy_type != TYPE_DP)
-+		return -EINVAL;
-+
- 	ret = tp_dp_verify_config(link, &opts->dp);
- 	if (ret) {
- 		dev_err(&phy->dev, "invalid params for phy configure\n");
- 		return ret;
- 	}
- 
--	if (opts->dp.set_lanes) {
--		ret = tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
--		if (ret) {
--			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
--			return ret;
--		}
-+	if (opts->dp.set_lanes && opts->dp.lanes != link->num_lanes) {
-+		tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
-+		run_needed = true;
- 	}
- 
- 	if (opts->dp.set_rate) {
- 		ret = tp_dp_set_rate(tp_data, link, &opts->dp);
- 		if (ret) {
--			dev_err(&phy->dev, "tp_dp_set_rate failed\n");
-+			dev_err(&phy->dev, "Set rate failed\n");
- 			return ret;
- 		}
-+		run_needed = true;
- 	}
- 
- 	if (opts->dp.set_voltages)
- 		tp_dp_set_voltages(tp_data, link, &opts->dp);
- 
-+	/* Restart the link after reconfiguration if it was already running */
-+	if (phy->power_count && run_needed)
-+		ret = tp_dp_run(tp_data, link);
-+
- 	return ret;
- }
- 
-@@ -1479,46 +1476,65 @@ static int tp_phy_on(struct phy *phy)
- 	u16 val;
- 	int ret;
- 
-+	guard(mutex)(&tp_data->lock);
-+
- 	if (tp_data->already_configured) {
- 		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
- 		usleep_range(5000, 10000);
-+		tp_data->nb_phy_on++;
- 		return 0;
- 	}
- 
--	if (tp_data->nb_links == 1) {
--		/* Take the PHY lane group out of reset */
--		reset_control_deassert(link->lnk_rst);
--
-+	if (tp_data->nb_phy_on == 0) {
- 		/* Take the PHY out of reset */
- 		ret = reset_control_deassert(tp_data->phy_rst);
- 		if (ret)
- 			return ret;
- 	}
- 
-+	/* Take the PHY lane group out of reset */
-+	ret = reset_control_deassert(link->lnk_rst);
-+	if (ret)
-+		goto failed;
-+
- 	/*
- 	 * Wait for cmn_ready assertion
- 	 * PHY_PMA_CMN_CTRL1[0] == 1
- 	 */
- 	ret = read_poll_timeout(tp_reg_read, val, val & 1, 1000, PLL_LOCK_TIMEOUT, false,
- 				&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
--	if (ret) {
-+	if (ret < 0) {
- 		dev_err(tp_data->dev, "Timeout waiting for CMN ready\n");
--		return ret;
-+		goto failed;
- 	}
- 
--	if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
-+	if (link->phy_type == TYPE_DP) {
-+		ret = tp_dp_run(tp_data, link);
-+		if (ret < 0) {
-+			dev_err(tp_data->dev, "Failed to start DisplayPort link\n");
-+			goto failed;
-+		}
-+	} else if (link->phy_type == TYPE_PCIE || link->phy_type == TYPE_USB) {
- 		struct tp_reg_base *reg_base = &tp_data->reg_phy_pcs_lane_cdb[link->mlane];
- 
- 		ret = read_poll_timeout(tp_reg_read, val, (val & 2) == 0, 1000,
- 					PLL_LOCK_TIMEOUT, false, reg_base,
- 					PHY_PCS_ISO_LINK_CTRL);
--		if (ret == -ETIMEDOUT) {
-+		if (ret < 0) {
- 			dev_err(tp_data->dev, "Timeout waiting for PHY status ready\n");
--			return ret;
-+			goto failed;
- 		}
- 	}
- 
-+	tp_data->nb_phy_on++;
- 	return 0;
-+
-+failed:
-+	reset_control_assert(link->lnk_rst);
-+	if (tp_data->nb_phy_on == 0)
-+		reset_control_assert(tp_data->phy_rst);
-+
-+	return ret;
- }
- 
- static int tp_phy_off(struct phy *phy)
-@@ -1527,112 +1543,79 @@ static int tp_phy_off(struct phy *phy)
- 	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
- 	int ret;
- 
--	if (tp_data->nb_links != 1)
--		return 0;
-+	guard(mutex)(&tp_data->lock);
- 
--	ret = reset_control_assert(tp_data->phy_rst);
-+	ret = reset_control_assert(link->lnk_rst);
- 	if (ret)
- 		return ret;
- 
--	return reset_control_assert(link->lnk_rst);
-+	if (tp_data->nb_phy_on == 1) {
-+		ret = reset_control_assert(tp_data->phy_rst);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	tp_data->nb_phy_on--;
-+	return 0;
- }
- 
--static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
--					struct tp_link *link)
-+static int tp_dp_phy_init(struct tp_data *tp_data, struct tp_link *link)
- {
--	unsigned char lane_bits;
--	u32 val;
-+	/* check reference clock */
-+	if (tp_data->nb_links > 1) {
-+		if (tp_data->ref_clk_rate != CLK_100_MHZ) {
-+			dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
-+			return -EINVAL;
-+		}
-+	} else {
-+		switch (tp_data->ref_clk_rate) {
-+		case CLK_19_2_MHZ:
-+		case CLK_25_MHZ:
-+		case CLK_100_MHZ:
-+			/* Valid Ref Clock Rate */
-+			break;
-+		default:
-+			dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
-+			return -EINVAL;
-+		}
-+	}
- 
--	tp_reg_dptx_write(tp_data, PHY_AUX_CTRL, 0x0003); /* enable AUX */
-+	/* enable AUX */
-+	tp_reg_dptx_write(tp_data, PHY_AUX_CTRL, 0x0003);
- 
--	/*
--	 * Set lines power state to A0
--	 * Set lines pll clk enable to 0
--	 */
--	cdns_torrent_dp_set_a0_pll(tp_data, link, link->num_lanes);
--
--	/*
--	 * release phy_l0*_reset_n and pma_tx_elec_idle_ln_* based on
--	 * used lanes
--	 */
--	lane_bits = (1 << link->num_lanes) - 1;
--
--	val = tp_reg_dptx_read(tp_data, PHY_RESET);
--	val |= (0xF & lane_bits);
--	val &= ~(lane_bits << 4);
--	tp_reg_dptx_write(tp_data, PHY_RESET, val);
--
--	/* release pma_xcvr_pllclk_en_ln_*, only for the master lane */
--	val = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	val |= 1;
--	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, val);
--
--	/*
--	 * PHY PMA registers configuration functions
--	 * Initialize PHY with max supported link rate, without SSC.
--	 */
--	tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
-+	/* configure the number of lanes */
-+	tp_dp_set_lanes(tp_data, link, link->num_lanes);
- 
- 	/* take out of reset */
- 	tp_dptx_deassert_phy_reset(tp_data);
--}
--
--static int cdns_torrent_dp_start(struct tp_data *tp_data, struct tp_link *link, struct phy *phy)
--{
--	int ret;
--
--	ret = tp_phy_on(phy);
--	if (ret)
--		return ret;
--
--	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
--	if (ret)
--		return ret;
--
--	ret = tp_dp_run(tp_data, link);
- 
--	return ret;
-+	return 0;
- }
- 
--static int cdns_torrent_dp_init(struct phy *phy)
-+static int tp_phy_init(struct phy *phy)
- {
--	struct tp_link *link = phy_get_drvdata(phy);
- 	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
--	int ret;
-+	struct tp_link *link = phy_get_drvdata(phy);
-+	int ret = 0;
- 
--	switch (tp_data->ref_clk_rate) {
--	case CLK_19_2_MHZ:
--	case CLK_25_MHZ:
--	case CLK_100_MHZ:
--		/* Valid Ref Clock Rate */
--		break;
--	default:
--		dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
--		return -EINVAL;
--	}
-+	guard(mutex)(&tp_data->lock);
- 
--	ret = cdns_torrent_dp_get_pll(tp_data, TYPE_NONE);
--	if (ret)
--		return ret;
-+	if (tp_data->already_configured)
-+		return 0;
- 
--	cdns_torrent_dp_common_init(tp_data, link);
-+	if (link->phy_type == TYPE_DP)
-+		ret = tp_dp_phy_init(tp_data, link);
- 
--	return cdns_torrent_dp_start(tp_data, link, phy);
-+	return ret;
- }
- 
--static int cdns_torrent_dp_multilink_init(struct tp_data *tp_data,
--					  struct tp_link *link,
--					  struct phy *phy)
--{
--	if (tp_data->ref_clk_rate != CLK_100_MHZ) {
--		dev_err(tp_data->dev, "Unsupported Ref Clock Rate\n");
--		return -EINVAL;
--	}
--
--	cdns_torrent_dp_common_init(tp_data, link);
--
--	return cdns_torrent_dp_start(tp_data, link, phy);
--}
-+static const struct phy_ops cdns_torrent_phy_ops = {
-+	.init		= tp_phy_init,
-+	.configure	= tp_phy_configure,
-+	.power_on	= tp_phy_on,
-+	.power_off	= tp_phy_off,
-+	.owner		= THIS_MODULE,
-+};
- 
- static int tp_derived_refclk_enable(struct clk_hw *hw)
- {
-@@ -1930,14 +1913,12 @@ static void tp_reg_bases_init(struct tp_data *tp_data)
- 	tp_reg_base_init(tp_data, block_offset, &tp_data->reg_phy_pma_common_cdb);
- }
- 
--static int tp_phy_init(struct phy *phy)
-+static int tp_configure_single_link(struct tp_data *tp_data, struct tp_link *link)
- {
--	struct tp_data *tp_data = dev_get_drvdata(phy->dev.parent);
- 	const struct cdns_torrent_vals *cmn_vals, *tx_ln_vals, *rx_ln_vals;
- 	const struct cdns_torrent_data *init_data = tp_data->init_data;
- 	const struct cdns_torrent_vals *link_cmn_vals, *xcvr_diag_vals;
- 	enum cdns_torrent_ref_clk ref_clk = tp_data->ref_clk_rate;
--	struct tp_link *link = phy_get_drvdata(phy);
- 	enum cdns_torrent_phy_type phy_type = link->phy_type;
- 	const struct cdns_torrent_vals *phy_pma_cmn_vals;
- 	enum cdns_torrent_ssc_mode ssc = link->ssc_mode;
-@@ -1945,16 +1926,7 @@ static int tp_phy_init(struct phy *phy)
- 	const struct cdns_reg_pairs *reg_pairs;
- 	struct tp_reg_base *reg_base;
- 	u32 num_regs;
--	int i, j;
--
--	if (tp_data->already_configured)
--		return 0;
--
--	if (tp_data->nb_links > 1) {
--		if (phy_type == TYPE_DP)
--			return cdns_torrent_dp_multilink_init(tp_data, link, phy);
--		return 0;
--	}
-+	int i, j, ret;
- 
- 	/**
- 	 * Spread spectrum generation is not required or supported
-@@ -2066,20 +2038,15 @@ static int tp_phy_init(struct phy *phy)
- 		}
- 	}
- 
--	if (phy_type == TYPE_DP)
--		return cdns_torrent_dp_init(phy);
-+	if (phy_type == TYPE_DP) {
-+		ret = cdns_torrent_dp_get_pll(tp_data, TYPE_NONE);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	return 0;
- }
- 
--static const struct phy_ops cdns_torrent_phy_ops = {
--	.init		= tp_phy_init,
--	.configure	= tp_phy_configure,
--	.power_on	= tp_phy_on,
--	.power_off	= tp_phy_off,
--	.owner		= THIS_MODULE,
--};
--
- static
- int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- {
-@@ -2106,7 +2073,6 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 		return -EINVAL;
- 	}
- 
--
- 	/**
- 	 * Get PHY types directly from subnodes if only 2 subnodes exist.
- 	 * It is possible for phy_t1 to be the same as phy_t2 for special
-@@ -2328,8 +2294,6 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 				if (ret)
- 					return ret;
- 			}
--
--			reset_control_deassert(tp_data->links[node].lnk_rst);
- 		}
- 	}
- 
-@@ -2338,12 +2302,31 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
- 		if (tp_data->links[node].phy_type == TYPE_PCIE_ML)
- 			tp_data->links[node].phy_type = TYPE_PCIE;
- 
--	/* Take the PHY out of reset */
--	ret = reset_control_deassert(tp_data->phy_rst);
-+	return 0;
-+}
-+
-+static int tp_configure_links(struct tp_data *tp_data)
-+{
-+	int ret;
-+
-+	if (tp_data->nb_links > 1)
-+		ret = cdns_torrent_phy_configure_multilink(tp_data);
-+	else
-+		ret = tp_configure_single_link(tp_data, &tp_data->links[0]);
-+
- 	if (ret)
- 		return ret;
- 
--	return 0;
-+	/*
-+	 * PHY PMA registers configuration functions
-+	 * Initialize PHY with max supported link rate, without SSC.
-+	 */
-+	for (u8 i = 0; i < tp_data->nb_links; ++i) {
-+		struct tp_link *link = &tp_data->links[i];
-+
-+		if (link->phy_type == TYPE_DP)
-+			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
-+	}
- }
- 
- static int tp_clk_register(struct tp_data *tp_data)
-@@ -2713,6 +2696,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	dev_set_drvdata(dev, tp_data);
-+	mutex_init(&tp_data->lock);
- 	tp_data->dev = dev;
- 	tp_data->init_data = data;
- 	tp_data->protocol_bitmask = 0;
-@@ -2772,8 +2756,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto cleanup;
- 
--	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
--		ret = cdns_torrent_phy_configure_multilink(tp_data);
-+	if (!tp_data->already_configured) {
-+		ret = tp_configure_links(tp_data);
- 		if (ret)
- 			goto cleanup;
- 	}
-@@ -3008,11 +2992,9 @@ static int tp_resume_noirq(struct device *dev)
- 	/* Enable APB */
- 	reset_control_deassert(tp_data->apb_rst);
- 
--	if (tp_data->nb_links > 1) {
--		ret = cdns_torrent_phy_configure_multilink(tp_data);
--		if (ret)
--			goto put_lnk_rst;
--	}
-+	ret = tp_configure_links(tp_data);
-+	if (ret)
-+		goto put_lnk_rst;
- 
- 	return 0;
- 
+ static const char * const saes_src[] = {
 
 -- 
-2.56.1
+2.43.0
 
 
