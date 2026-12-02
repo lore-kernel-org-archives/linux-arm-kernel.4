@@ -2,80 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C224606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C8C606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aJ04vMP+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQP3VuqP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EFT3yM0M;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=fRfaNsbu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=PVXxp8IQ58k6y4+nlwVsYfTXtItdkNQ/r8Jl0h0VwO0=; b=aJ04vMP+PDza0huqPQjuLgpqpe
-	fs+KouvJCHlol3QXKAAPyWQ5FwmjIgDE98CM9t/ypVSkn4nJD1p4YF/KKyx/Cyhe22RGOUXugBUIc
-	GQ6siMvI/kzFKPND5pk7pv/ztNd+4ydzgAwcni59T/cX/0OG7wWUB7fpQH+I81arGE5vGE707x/LO
-	wuxozaD9JW3KBmjcI2m60WQYNw61HEV8pFUFmL1xUeZroUS+0Pk1OFTYIMFeQB6vyMuO+OibQKgju
-	Ocy7otfJaiFQiySzoF3wrnzh375czpEaqBkhOQM8O7KO9IoweTHarI9wx5Pd7I9NiIeRCjVKXj50x
-	p2VSRbwg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=KVIuH0j+U5MruzWUsyT4Ku3W/P377XKHbICOU1JvJls=; b=EFT3yM0MfaEWPm
+	kFgcZP9XRz6O/kj9wwAfJSbJ429vbftgFVZpZf0wYw4UZejhC7kd3dJO3z6PmdBJZMVXT1XbmYuHh
+	GNo4wh40Dkt7xS8JuFzyNq+PdIiD4k6wASTL0OrdiDTY6s+V0Qzz5LWsxE3j4Rks/DXzi44dmowuu
+	vxk2D2oN9Cd9guB+VWINjGU1WmljzVh3zwP7/i4lhhWMfIozNtDk4X4mCDnPWqnzKhU05VZV0Z23B
+	u0rYyw5koeuCSdtarezRVH7oHviEWSha3qMywDoefJSfGJl2RuDBzSMwP2WOasn5PFyPApuHwI625
+	AzF4iCgpxlI1+e0n/DSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbgg-0000000AAmq-2OQt;
-	Wed, 02 Dec 2026 04:11:22 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYblD-0000000AB3Y-0rxf;
+	Wed, 02 Dec 2026 04:16:03 +0000
+Received: from mail-pg1-x529.google.com ([2607:f8b0:4864:20::529])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbgf-0000000AAmg-3AkK
+	id 1xYblA-0000000AB2o-1lmt
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 04:11:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 023B343778;
-	Wed,  2 Dec 2026 04:11:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E351F000C1;
-	Wed,  2 Dec 2026 04:11:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796184672;
-	bh=PVXxp8IQ58k6y4+nlwVsYfTXtItdkNQ/r8Jl0h0VwO0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eQP3VuqPuTjUN5XRfTnF4YsGZB7jPcPCxqBZ9cgq0+eeKvWCcTyhNHu8mvZdA3qbv
-	 hpmTJVyyE4XYJo72oIUgQnMtMpzbk2R60WiDKzVFC2mkpkafoz5KmEKYr4y9Sg0t/D
-	 ly8C5Zt+8lW0CJx3jLgBghaSPz6THJ0BgYdiQbBh/6k9mzHJL5iqLB0d3rVvddaZXx
-	 YN8AwHDNk22XnZeNyueB647IhnbcILUFANEHSGCRZRio5wHLgd6CqW0QhGOmMNqZPl
-	 VcpLUDj05Db18MOuVoytu2NMSfZnJsvnj62zP762fTxhyiH5jwwaAFlEPzsKyIWFTg
-	 p5IWVKLl/vpAA==
-Date: Tue, 1 Dec 2026 20:11:11 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 18/33] KVM: arm64: Enforce PMU event filter at
- vcpu_load()
-Message-ID: <aw-aXyxQlurQrbuM@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-19-coltonlewis@google.com>
+	Wed, 02 Dec 2026 04:16:02 +0000
+Received: by mail-pg1-x529.google.com with SMTP id 41be03b00d2f7-cdd9d0c9bbdso7131826a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:15:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796184959; x=1796789759; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KVIuH0j+U5MruzWUsyT4Ku3W/P377XKHbICOU1JvJls=;
+        b=fRfaNsbu23hkqQbM7RTiD0qqe1DxLzhaL4Kqt4bAyEWm3ucyA1km9F9XeK1zJfw09n
+         0fDgNw6oHM8Asv8KUb3B6szyvtVIKLSG81jScOfEip/Ba3Aak9OTNLHoH+gjP72EFphq
+         D4JT8Qxe49hxfZrV4JXe2/wt2bpy20qkRzFB0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796184959; x=1796789759;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KVIuH0j+U5MruzWUsyT4Ku3W/P377XKHbICOU1JvJls=;
+        b=j6nEu1BmhI2NF37KYDHGHvdy8fSAOBvcpAcfvrHZLf96vq8s3lPICCIjloi/x8NdpI
+         HI+brt+FcM4POVGnG8o8KdeJ872b7XqyA1rn1NVkk3AkjlVPkYkwC+PuDagt3o/W2X7V
+         Y5rwNti9YKM5Wxla9h0PrwtmpRc+LA2P9DTj1WLOWpwBLZqeGtSx549LaoxKp407GQuI
+         PDPnlJ7JncJJH/e9S2frXXOdnUVAgPB9vngJjWfZEgi8vaByekZzpMmu3ALPMdpw+mX8
+         742EaCMheac9D8fsp39YOagaip4E/Isw0HHyaF007mwgzcbjU15ZiEKEXD63qW460XuM
+         PAwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfSSEyuORoStNcOM6QyYDG7MkCZUL42SlKhCK6GQdGtUb/pAynOSAN2ry52tFIMhU2FQb8HJY5WyPEbXr/Prgx@lists.infradead.org
+X-Gm-Message-State: APuU4Z/vpTPgPqwqzicxxoLlRfhUNyvyFHrWGqi/VUNXGTSUCFVvT8Dj
+	k+Et9Fgpi3cJ80Eir7AAPjMJd1Gj9L7DmOJfNh3avia5wSsU5VKsg5sHopNw43a9NaZF23Qlhk8
+	Uh38=
+X-Gm-Gg: AZFdTZdKD7FVnyOdiQCeEvXR9Msjupm2EZs1f1xKazYFUi3ix7T3xcj9QDeGCaJGAT7
+	ppfLRIL9b3I6aAYuNXWILH8aRWzBueZnOnob0phGzmNC5AJY0wAGIfwu7x2LlGPtDIGrTcGBpNK
+	jNjenprtCmki0MFPP/OwAsC2oZT9gWOa4XZRQHeSTpaRqGKIESYO3tk5xs8qExAtdb0UNrZToLw
+	Gx4L/iD4d8OpfgEYkYzz4xbpvlxkRGaI+nvwXsP8XKMMzwetEDff0l47Qo8z2BvIDb38GEkcqXM
+	zg2lI1GN4gCQ62uMbI6kMSMVq+9sDikiNlgjXOjnAGgd0IjQYl8LZhGMTFnShCeTVHbzo2w3mN1
+	99zu+dEthBRLT+xu8rjRHmXc4DWZhwi7GHmRty4vb5a6UJ+VXJ5sfOyJHH19WdMyD0E5t1LcaFd
+	D6fY1nevBwtuBiByyMDPxVStazTc0rfjZxbpMFWlbf776BXhhhvH4I39270Zhj46oa3xcE0+amC
+	Z4+W+BSjw8uvWlNhkCpLWX3YgP0DGPL51PdqHiJXhW7hlWSXMzAg++YPsWlIglDEOx0wbwI0kM3
+	pcZFzz1G25aWg7497Erj1JPLY2VkkusSp7DTbdPPEcfHCVxS+CkOx1br/ZSCv1R6/g==
+X-Received: by 2002:a17:90b:3e81:b0:3b3:ff66:4097 with SMTP id 98e67ed59e1d1-3b41c92a1cdmr36428824a91.26.1796184958914;
+        Tue, 01 Dec 2026 20:15:58 -0800 (PST)
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com. [74.125.82.179])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm63103953a91.17.2026.12.01.20.15.57
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 20:15:57 -0800 (PST)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so339626eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:15:57 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHLQf1OV0rEbzWMQ0492GuLY0KrBWkyfA/iF9X4VTrn27KgN00Av63PCY6u5/1M9K+mjQ8Q27+KMlws1s2Vq4ZY@lists.infradead.org
+X-Received: by 2002:a05:7301:923:b0:36a:1709:458 with SMTP id
+ 5a478bee46e88-3856f859121mr41729196eec.27.1796184956334; Tue, 01 Dec 2026
+ 20:15:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-19-coltonlewis@google.com>
+References: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
+In-Reply-To: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
+From: Fei Shao <fshao@chromium.org>
+Date: Wed, 2 Dec 2026 12:15:18 +0800
+X-Gmail-Original-Message-ID: <CAC=S1njmYg27DqJ3VkhSHUN8gGG+jz0USqqYLfM=X=JKTw0dGA@mail.gmail.com>
+X-Gm-Features: Aa3M54oB3SNvRWXVxMB1wJWw_QSZJdD9KZvUHLWHP-KyCJv0ZbljXelYq5XMSQs
+Message-ID: <CAC=S1njmYg27DqJ3VkhSHUN8gGG+jz0USqqYLfM=X=JKTw0dGA@mail.gmail.com>
+Subject: Re: [PATCH 1/1] soc: mediatek: mtk-cmdq: Fold the PA low half in
+ write_pa helpers
+To: Jason-JH Lin <jason-jh.lin@mediatek.com>
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao Huang <zi-hao.huang@mediatek.com>, 
+	Olivia Wen <olivia.wen@mediatek.com>, Chen-yu Tsai <wenst@chromium.org>, 
+	Project_Global_Chrome_Upstream_Group@mediatek.com, 
+	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_201600_474593_80CA1AFD 
+X-CRM114-Status: GOOD (  15.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,80 +117,34 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 19, 2026 at 06:52:00PM +0000, Colton Lewis wrote:
-> The KVM PMU event filter uAPI requires disallowed events not to count.
-> Because userspace can install or update the event filter independently
-> of guest register writes, re-apply the filter on every vCPU load as well
-> as on trapped PMEVTYPER<n>_EL0 and PMCCFILTR_EL0 writes, excluding all
-> exception levels in hardware whenever the selected event is blocked.
-> 
-> When running in a nested hypervisor context (is_hyp_ctxt(vcpu)), L1
-> vEL2 executes at physical NS-EL1: remap guest ARMV8_PMU_INCLUDE_EL2 onto
-> physical EL1 (clearing ARMV8_PMU_EXCLUDE_NS_EL1 so P == NSK) and honor
-> guest MDCR_EL2.HPMD for event counters 0..HPMN-1 and MDCR_EL2.HCCD for
-> PMCCNTR_EL0.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+On Tue, Dec 1, 2026 at 7:25=E2=80=AFPM Jason-JH Lin <jason-jh.lin@mediatek.=
+com> wrote:
+>
+> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
+>
+> cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() build the WRITE_S
+> target address as SPR << 16 | (arg & ~BIT(1)), but only load the SPR
+> with CMDQ_ADDR_HIGH(pa_base) and pass only the register offset as the
+> WRITE_S argument. When pa_base is not 64K aligned, its low 16 bits are
+> lost and the write lands at (pa_base & ~0xffff) + offset, while the
+> packet still runs to EOC without error.
+>
+> Fold pa_base + offset into both halves, so the SPR gets
+> CMDQ_ADDR_HIGH(pa_base + offset) and the WRITE_S argument gets
+> CMDQ_ADDR_LOW(pa_base + offset).
+>
+> Fixes: 40dc5bbad63b ("soc: mediatek: mtk-cmdq: Extend cmdq_pkt_write API =
+for SoCs without subsys ID")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
 > ---
->  arch/arm64/kvm/pmu-direct.c | 78 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 78 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index 5c8a8c42e353d..ace3e8e781538 100644
-> --- a/arch/arm64/kvm/pmu-direct.c
-> +++ b/arch/arm64/kvm/pmu-direct.c
-> @@ -242,6 +242,67 @@ u64 kvm_pmu_direct_reg_read(struct kvm_vcpu *vcpu, unsigned int reg)
->  	}
->  }
->  
-> +static void kvm_pmu_apply_single_event_filter(struct kvm_vcpu *vcpu, u8 idx)
-> +{
-> +	u64 guest_counters;
-> +	u64 evtyper_set = ARMV8_PMU_EXCLUDE_EL0 |
-> +		ARMV8_PMU_EXCLUDE_EL1;
-> +	u64 evtyper_clr = ARMV8_PMU_INCLUDE_EL2;
-> +	bool guest_include_el2;
-> +	u64 val;
-> +	u64 evsel;
-> +
-> +	guard(preempt)();
-> +
-> +	if (!kvm_pmu_part_on_cpu(vcpu))
-> +		return;
-> +
-> +	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
-> +	if (!test_bit(idx, (unsigned long *)&guest_counters))
-> +		return;
+>  drivers/soc/mediatek/mtk-cmdq-helper.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
 
-That's a KVM bug.
-
-> +	if (idx == ARMV8_PMU_CYCLE_IDX) {
-> +		val = __vcpu_sys_reg(vcpu, PMCCFILTR_EL0);
-> +		val &= kvm_pmu_evtyper_mask(vcpu->kvm) &
-> +		       ~kvm_pmu_event_mask(vcpu->kvm);
-> +		evsel = ARMV8_PMUV3_PERFCTR_CPU_CYCLES;
-> +	} else {
-> +		val = __vcpu_sys_reg(vcpu, PMEVTYPER0_EL0 + idx);
-> +		val &= kvm_pmu_evtyper_mask(vcpu->kvm);
-> +		evsel = val & kvm_pmu_event_mask(vcpu->kvm);
-> +	}
-> +
-> +	guest_include_el2 = (val & ARMV8_PMU_INCLUDE_EL2);
-
-We have the "kvm_pmc_counts_at_elX()" helpers, those seem like they'd be
-useful here.
-
-> +	val &= ~evtyper_clr;
-> +
-> +	if (unlikely(is_hyp_ctxt(vcpu))) {
-
-We can do without the unlikely() here.
-
-Thanks,
-Oliver
+Reviewed-by: Fei Shao <fshao@chromium.org>
 
