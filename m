@@ -2,177 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C20606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 19:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A602606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 19:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yrQVY6NH;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=UtqMwaLM;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=V6aIHKru
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PfqPrB/8;
+	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=AlVp3Jhb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3qiwzwPhajcIbZ+1FSBXxHD/iioey1ZzhFhNm8/Bchc=; b=yrQVY6NHnH3NdRVMXPsjk64K1u
-	Xw6m9SIHoiOKu3illiOquxRFFNhRBcZq+MfYh1K+wHwmGzEiDj4DLENPQMNO2BsEdfNU9fPWbQtkF
-	tsPVKAOjEBR9R3VKShk3uFs0HKCxaWC/ICeT1ivdvX4+ZFFlV6KU8KWw5cJtc7/x3jTMVI41ShSb+
-	C7iZKEN0KproTWtbCgsZXMGc7CaQzcCW/rWipcybnl6WvWJN+wvAif5LRtnWkO+xFjs3taApUcdNl
-	0bVc51vDAIUCBDc2mOUP0S+cy7JEpZ04kZ1Lpa/S7OVGfMXAszae5myrl/+nrZHuDShKvUiFBVIEK
-	4x2EOycA==;
+	bh=SVLSEXnlMw6fv0quU09HIGNeeQ3wLLMag4TurfFjB6I=; b=PfqPrB/8jm0wdYRBJBJLDDVRML
+	KkcMRbv25hPCnxdYtA27+QLe/PkLrb2WmDA5lUC0OLLBJPwZzKm/dkZqABvYUuG+rgRU9lrBP8CbK
+	tpA/mU0VBsjmXmk9r29Q+Z2lRHXFpTjdnS/3wbicz3upy9/jhLi+MHbNbrv3pizqUc746+huSpvc2
+	FFiYVBquLfNmShAvpRR+8OpgD2rSq0SbXoNrQfM+eg/M5CzSehT8wKXZDAbH9WPAITI1YWoPI67I6
+	nj0aVHPG/n1H47WqvroZCoYXldfkBIKNariCJsrgps5yo/8UB+2p1tbW6Ozr/x+JlxBMoa47N8H0i
+	dIFvxh3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYpnU-0000000CcJh-0sbf;
-	Wed, 02 Dec 2026 19:15:20 +0000
-Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
+	id 1xYpOZ-0000000Ca7h-0UlX;
+	Wed, 02 Dec 2026 18:49:35 +0000
+Received: from mail-qt1-x82f.google.com ([2607:f8b0:4864:20::82f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYpnR-0000000CcJ9-3xZC
+	id 1xYpOV-0000000Ca6x-280x
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 19:15:19 +0000
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Ith5F015646;
-	Wed, 2 Dec 2026 13:13:50 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=3qiwzwPhajcIb
-	Z+1FSBXxHD/iioey1ZzhFhNm8/Bchc=; b=UtqMwaLM+LMnOgZzYUuIpJEirGS0m
-	iDLrED2dBe9v8cp2Nydns59tQ4QWXvQU7psjQ3eKKsftUXMfKVBTrBKItslBucrT
-	sWwhLzxG63Jf+veE5w5DqmkKud8goNIZqeZkKf1Pv5Y+7FIXma4IM8iUnOB1f6cX
-	Ah53c3bvEIkSxQZ6iv9iXRiVEiZNXDJ329KLW6iAE4qVtqjs6yhnCNRkHZd8eE7Y
-	eEDpJpdyeCx3chFMmZJZmBLRVM+tODXBTr4G2BQDtIO2v3vzr7jnN7Q/1WpdiRKm
-	+ptnO8xRqrE/OYpbhsMv8/g3PxeOoB9YS3cotFGlro5iVqyDJu7i5EX1Q==
-Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012029.outbound.protection.outlook.com [40.107.200.29])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jansy1dbs-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:13:50 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ynGxYwiz8peAPC8QSsmtzJx08m0SDzQBI3uJwtlWloNcd16FnvfvajulRV1wWjvydUfKZrdo6pQmC93YQ/ySe0nEqSQD0Ovs8GiXV49Pa8qUjrl15zOkFCu6fG6BHi9X6bWt+NwFt8iaqcyQSUWWLMT30UAjizevTEIQh4hpRi5iJfewHpj6ay85mJOtT5UAKjtu39N4icziQB0UaVXzYfHn5U/YYOyrKtAXJgcfa56rzoF4ibFGdZOTwV9BnVIpkXUuPZzsA0Nu5JC7KovSFL84YL32Ec3uIjM8YhbREYjA8qlCAKY7Jw/oIfVhTiZJuF5JViA8IQDfarQKoELaZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3qiwzwPhajcIbZ+1FSBXxHD/iioey1ZzhFhNm8/Bchc=;
- b=BHlNoRRea5ATwkYc04JDUZ6sti2rbQucUNID0f1cA1+QFnIkPU3V+VpAzKxYXArqbsAFAyXlCZlF6fGDJ2xjSz8JapxkU5eCN59/xSkscScJssAj8rE/KQ4mR/7RtIvbiLhqIfZYsNp0FTlccJo3F0zB+NWXZfbmAP+qctwdY/Jgwz7wCBlWVG0TEdyrfI2NflXpHs2katpcN14YVJjdIWAOz/e4B+lVPr52Ubw1cWnG1/lWsHLFtCOeNF5vHWKIYWYuk7l109d7ij0oW9q0GMmoQgV+Ghstmn1VO6v227SZCl7objS8JGoVTpFA6COQssNeEpOBHt0IdGsiKZJX0g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=nvidia.com smtp.mailfrom=ti.com; dmarc=pass
- (p=quarantine sp=none pct=100) action=none header.from=ti.com; dkim=none
- (message not signed); arc=none (0)
+	Wed, 02 Dec 2026 18:49:34 +0000
+Received: by mail-qt1-x82f.google.com with SMTP id d75a77b69052e-55d03bfd477so147710411cf.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 10:49:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3qiwzwPhajcIbZ+1FSBXxHD/iioey1ZzhFhNm8/Bchc=;
- b=V6aIHKruL6R8xPdvMsuXUM712RyNh/TjZaB5Kxxuij98E+cf54HGe9NRdsN2r377fqGf0Xe3pIVnrPELmzu8OiWRmc90BBR/PIiOxzoxbWwW1vkaci/+4zwlD3DKhXypcajsaElmU6HeYBJW1pglyPhU+fAVym5MCB8J2HjbLbw=
-Received: from BN9P222CA0003.NAMP222.PROD.OUTLOOK.COM (2603:10b6:408:10c::8)
- by PH0PR10MB5778.namprd10.prod.outlook.com (2603:10b6:510:12b::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 19:13:39 +0000
-Received: from BN3PEPF00022BCC.namprd03.prod.outlook.com
- (2603:10b6:408:10c:cafe::96) by BN9P222CA0003.outlook.office365.com
- (2603:10b6:408:10c::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 19:13:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- BN3PEPF00022BCC.mail.protection.outlook.com (10.167.248.164) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 19:13:37 +0000
-Received: from DFLE215.ent.ti.com (10.64.6.73) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 13:12:43 -0600
-Received: from DFLE211.ent.ti.com (10.64.6.69) by DFLE215.ent.ti.com
- (10.64.6.73) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 13:12:42 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE211.ent.ti.com
- (10.64.6.69) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 2 Dec 2026 13:12:42 -0600
-Received: from lelv0854.itg.ti.com (lelv0854.itg.ti.com [10.181.64.140])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2JCg8W1059489;
-	Wed, 2 Dec 2026 13:12:42 -0600
-Received: from localhost (meghana.dhcp.ti.com [172.24.231.93] (may be forged))
-	by lelv0854.itg.ti.com (8.14.7/8.14.7) with ESMTP id 6B2JCfBr024406;
-	Wed, 2 Dec 2026 13:12:42 -0600
-From: Meghana Malladi <m-malladi@ti.com>
-To: <icheng@nvidia.com>, <kees+treewide@kernel.org>,
-        <marco.crivellari@suse.com>, <haokexin@gmail.com>,
-        <laixiangwu@cmss.chinamobile.com>, <m-malladi@ti.com>, <arnd@arndb.de>,
-        <afd@ti.com>, <basharath@couthit.com>, <parvathi@couthit.com>,
-        <horms@kernel.org>, <vladimir.oltean@nxp.com>, <rogerq@kernel.org>,
-        <danishanwar@ti.com>, <pabeni@redhat.com>, <kuba@kernel.org>,
-        <edumazet@kernel.org>, <davem@davemloft.net>, <andrew+netdev@lunn.ch>
-CC: <linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <srk@ti.com>,
-        Vignesh Raghavendra
-	<vigneshr@ti.com>
-Subject: [PATCH net-next v10 0/2] Add Frame Preemption MAC Merge support for ICSSG
-Date: Thu, 3 Dec 2026 00:42:35 +0530
-Message-ID: <20261202191238.2221903-1-m-malladi@ti.com>
-X-Mailer: git-send-email 2.43.0
+        d=rowland.harvard.edu; s=google; t=1796237369; x=1796842169; darn=lists.infradead.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SVLSEXnlMw6fv0quU09HIGNeeQ3wLLMag4TurfFjB6I=;
+        b=AlVp3Jhbz8uxpWDFxFMuJ0YmAVRt+IdG64DCHwxP7OO4NH4dmmijsmwtoQn5n0zuW2
+         EA3+brBQG1KkzMx1FHvSSJJRsPw41Z0wvqhHLFTpKENAuCLAODITnHsli2dcij+71c13
+         S7DoPcr7APtES1yWMvMBgeo0plmqVzxzgEbXaxtim+S94hj+ZdFGBe8aqOz09pYU1/D1
+         nmckbgbG7W90OH6u3TUvSHxIJKnoQb0TRxVHVzzxpCzEg2dhae5UYnKrZplkYiPfXjFG
+         ryLFA0vUNcqGF+dEZtuw1AlHhKzO4GkEYkJm/l5IIYD/OHeRfKGq+liJkdilmYP5wuDo
+         YPgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796237369; x=1796842169;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SVLSEXnlMw6fv0quU09HIGNeeQ3wLLMag4TurfFjB6I=;
+        b=Bdd2N5HCzgT8q9syBZYHsrLrsDeGZY/lFx8rgl67+TsPjb5ucp+M9uReyfKro+3BL3
+         ikA0fwK7ErEXKjVF13zGGieeYo2dIlOn/QmPAgH9E15Isaj6Q6dibELzeELEGYaJ3fok
+         TC7k+zxUVF+6UpUePz5G1hVY+2ve4Uqlz1skTt3jaIoiC+tYLyeA5tnLFUFQHDSEPM/Y
+         syD/A7FS/IyUvKFzUdZ4cDXpi2yIVqodh4Y/wM4mMffNZH88Ed3D5v3c9dJ2Xcdi2Od9
+         CEdvQzpdWgVYD2ZfX9OLLncq3IrtqnscNEib3ZZ6LQA3Tg7xhQ9KUXACq5LfU374oEgp
+         ZKaw==
+X-Forwarded-Encrypted: i=1; AL+hErFHQLFEgq6WrmukLr3OVsbvJvLaTLLwr2RK4d1ewlFQXpBxCphhV0sl1kQeJWA2HDaaW3oWtBgbz0vYCqv6v/9c@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ClQwUzU2eDORoM7nB+MdIXcn3Insmw0j5TXscIpdKXPQwWhNf
+	4PJAM9pa4odU4w0H8b9+WQ5CH7KXays/LhHN2ETnUUT04wNIDJOk+6063TcX3WdbKg==
+X-Gm-Gg: AZFdTZd0+CPm1Kc/cTikdyD964yQ6mDfFoI1R4Fy2orfhGIn+otqEQvaRMHGHUih6bs
+	QnyIfaeg3DbdfJYXj+Renr+Wt6ZK84wolbumLZd2aDfi8QZWXNUpXNkJXq/8s0T++X1W8JgBejr
+	03G6o931PjlXspqGQ4yCGiVc3/jNCwkWSk0Toi+p1vCBE+uTHklomv4ebzm096MUwVf5IboJtV8
+	VpiKYXMcQN+UPcT815DCSI2Tzd9z2ii30Tauodgkl4BqAGaS7BGsibjEivDjcDy3UWWsAjxV3kd
+	DJrcO+AyeiJzeJkJaVLPR+ZTAhuFy1DWIOY/cjN7boq4iK3pU9naL+0b/w7/R2SmJisA7BPfffC
+	55854jXHs3Rx6LKToXb0jQvfIdLKzfUuNK2BPyKnWtMGAOT8nwqOS+a1lFHvLBk9o1w2GSPepvR
+	pBxnjG1QKke9I1/FwQkbWkY41kagC0I/Nsw4kFhOhhRGnj8guO7WwNAwxR+xr35LmBeOImeqa9Z
+	3uZDbrplKM1ZiuptK5aDIgPTU8g5wAf2GEBcRsEFM4GVqmwa215BR8uKWYIfym1IsueRD77cbPT
+	r6VViSGS65SHv+5QGpyM+ZU9CY3E+K5NvmJCTLTN9RfQPUKnOe2M2P82AEkccMo1e4Ya+Lc=
+X-Received: by 2002:a05:622a:90c:b0:55c:ec48:199d with SMTP id d75a77b69052e-55d76a904a4mr727550501cf.48.1796237369279;
+        Wed, 02 Dec 2026 10:49:29 -0800 (PST)
+Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78812968sm343829071cf.9.2026.12.02.10.49.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:49:28 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:49:26 -0500
+From: Alan Stern <stern@rowland.harvard.edu>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@kernel.org
+Subject: Re: [PATCH RESEND] usb: mtu3: keep interrupts disabled in gadget
+ completion callbacks
+Message-ID: <4d821b60-cc59-4a17-89fd-d9329c2b9384@rowland.harvard.edu>
+References: <20261130-usb-mtu3-callbacks-irqs-off-v1-1-b3180defb60c@gmail.com>
+ <449e050f-4dab-4403-b507-f20514863b26@rowland.harvard.edu>
+ <8c827a28-e424-4a32-8c16-e8389c5c69ce@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCC:EE_|PH0PR10MB5778:EE_
-X-MS-Office365-Filtering-Correlation-Id: 63fde6d6-ffae-40f0-6ded-08df50a85e72
-X-LD-Processed: e5b49634-450b-4709-8abb-1e2b19b982b7,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|7416014|18002099003|3023799007|13003099007|921020|56012099006|10067099003|261102123227099003|261021121427099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: vHvcDfawggCWUoaHppfB1C2kUgGfCB6Ur8MbCWrj+/jFCkt5stLRstS3dQP2HQTGZJsB7//agBk9+yRYte5B42VfnmegrwrxMxeIr2+PStnShwn1aRO5HzkvoTPK0X0iJBYr1kvDwXdxLlT6soEy2h1nB9QrN7798oZ1s9B4lQtP4HfR66oSXHGvYrEKW1YOSaTUHJlmUDDBahMlzMC2S2flV94IYF33KrPLiK+X1aV0T6HMlGmlQZJ8sLgxYv/tOOSeZEWcXxHRxXev7yf+q+YdbfFTzL+jwQvnHQ8D2nH95BdtH5e7BOV4wO+ncYK8e3fklrqPPCpXjRyXDA5WtdjCgixhqHoK7pTQJMytIDsf+trYxx8dIt/PranRROGwwy+8tTMi2nHfwyYUvRlzIB/p8zjwfpFmus1VuMjH7+qbazGc/BgbegD1vyHBLrS/JECXgtHdo2ujN0FE9FAjKyUjWJeq27nXE9l7Lgk3SI7s8akCNULPSB7tXlDhHtaCbSlq+UyVn+9GwXX36Exw3rK2W0G1YrA0fozLUeUMZ2BQGQQddrSa1Fv5NMtJc3SaL6uDax86rFEG/FORaDT4b5jCARQIA5mbch/gBqEd+Rwk/iN+uN0Fb1O7OZs1M79b0Sg3TqsIQUHgN3IEZT+vPLiOCj+kL7TRjQVqrLnioX7HkBGSePuBdVK+VE86sPMsJp/x+mGehY6SU7jaLGSebQ==
-X-Forefront-Antispam-Report: CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(7416014)(18002099003)(3023799007)(13003099007)(921020)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: prR5pfe7gUsnEovwU4Wyf6Z2FF+GRw3y6VUEWiBsctCyqNd7DqNDdwd07SMqvCLQLfMnawtV+815Mcr1cBKbovUGqfa0BSLVmu3rJzWkaMgx6+NdOredPeFSkH204l9jBBSLp8ychetzMod2/2ohXaSR/1EQPc3gvF3Z8GdM+zt0/XmxoB1RE1qFVIf62GYQ5Mfir0i06LLSSCrousITPtU/gy9sCMDmbzjXHH9ZPii5Dwkp1raZFVuHnfXpJYN4FrH8hzHpCBF28VtdbyXy6ABlhvxh288F2k37f3J7fy2aOOaBM6XH5BI3azh1C925FgHgkgZCy6TUSvQabrxX820oISL+51lUB5ojBCKTVFYqa8aEOWuUJkjpvRZtj4smm2pDR7uInfh/m/Rb/QnGDuqC/BZXra2O2k7KBUf/gQvgTcM0culYKsIswxgsMivs
-X-Exchange-RoutingPolicyChecked: oKCeaFtTPJUL/c0Z/o1AzovpYQ4FLReRbTO8a8g3K0XF3W+W0IR5wX9Jupi0xyJhBrdQrqhf96H6PdZa/jGJJ4P56AqGIdjOhFtYWl+Em/YkHBMgZCKucF5uqPalrYRpv2SZUkeK1zbcyUeNzB0lL1K4NoBAflZrxH4XPNjLThmtxO7f2B4wvH+d7IGtWirlx4QJ6uqOtDj6tJyVok6QCXG/MRvw/nt8d8yyrQYHeU7vNgEvZ6WZTwNWXbcnjUuac9d8luTPxFi0KWqiceOCV7O24xMpF0CITcukOUBZ26aW/hfTKmCEeDaNKsbjxxrZdbCotW+vl0X3x2Ht8VGzYw==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:13:37.7998
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63fde6d6-ffae-40f0-6ded-08df50a85e72
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BCC.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB5778
-X-Proofpoint-GUID: lqbySO9EfrkHw6YgW5zxK5Vmx-a_RgT6
-X-Proofpoint-ORIG-GUID: lqbySO9EfrkHw6YgW5zxK5Vmx-a_RgT6
-X-Authority-Analysis: v=2.4 cv=FaqiV5+6 c=1 sm=1 tr=0 ts=6b106dee cx=c_pps
- a=6BjqzLHNfcmCQygjyc7k5Q==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22
- a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8 a=AlozGp8UGvTbKfocxfAA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NiBTYWx0ZWRfX8Jp+ZwLgaDUN
- cbTitr02l2bTt7hjUflBKlDdLcARt1n3YMyCmsqhNogndKbzK1tWXctAO4z6KIg5OI6AhY+40Vg
- abH4EIF00q1oDWRoeYCVbQe65bzlAC0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NiBTYWx0ZWRfXwvrCsNHjXWHr
- aK+RQKbDtgJ7g93WVMnrvoXszvSAxNlekqEyngtbq0cdBc6Kz9TkNSpP16DELjdJvrzIulQsb8o
- GKzZuZV92c9GrLvmBkmJtxPfdXKknvumCaZ7EopnSgG/9b5MELISLeNxIgs+vTI/TWay9c3ta1W
- 6t6Gt7avo4fM6rYBsd4Y5T/UITmDSzhaPpKx7rL7CaFZsywDkph2OjsKhMiPf0Py7cRwhp686DW
- 55AR/lJGxYGXH/JbSaE8UMdogd3cvh4O0rebm5lKg4IClqs1QvAfY+M08r9eFJPfrCkFBFUaHtq
- hTNy0jfyExjcB7GRtLICDY+y7PY8O8JPXFyLvwk2Up1q8axlL69F/kRM93AKEJ0spSUG4sF3sZz
- B32wxPCI5UqCpoc7uA1rMAkyDIovXOfIC01R/pufbfqoc/Zp0X3A7OvaKiJZvQQi/0/d8MPMiDB
- LxBMmhWUy84uVuOOtSA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_05,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
- impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020076
+In-Reply-To: <8c827a28-e424-4a32-8c16-e8389c5c69ce@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_111518_105997_19D8885C 
-X-CRM114-Status: GOOD (  13.10  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_104931_888585_5BD45FE8 
+X-CRM114-Status: GOOD (  38.15  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -183,48 +108,117 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This patch series adds QoS support to the ICSSG PRUETH driver.
-The first patch implements mqprio qdisc handling and TC offload hooks
-so userspace can request TC mappings and queue counts.
+On Tue, Dec 01, 2026 at 10:44:31PM -0600, Ryan Brue wrote:
+> Hi Alan, thanks for the look.
+> 
+> On 11/30/26 12:18 PM, Alan Stern wrote:
+> > This seems like a strange approach.
+> > 
+> > Yes, interrupts certainly should be disabled when the request's
+> > completion routine is called.  But why explicitly disable bottom halves?
+> > And besides, doesn't spin_lock_irqsave() disable bottom halves already?
+> 
+> Not in the sense that matters here. spin_lock_irqsave() turns interrupts
+> off, but it leaves softirq_count() at zero, and mtu3_irq() is a threaded
+> handler (no primary handler) since 13118959cb1a. So the completion runs in
+> task context with interrupts off and neither hardirq_count() nor
+> softirq_count() set. netif_rx() checks exactly those two counts, and when
+> both are zero it does its own local_bh_disable()/local_bh_enable().
+> local_bh_enable() with interrupts disabled is the WARN that 625dd9076e35
+> intended to fix:
+> 
+>   WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
+>     netif_rx
+>     rx_complete [u_ether]
+>     usb_gadget_giveback_request
+>     mtu3_req_complete
+>     ...
+>     mtu3_irq
+>     irq_thread_fn
 
-It also integrates a driver-side mechanism to program the firmware
-with the IET/FPE preemption mask and to kick the firmware verify state
-machine when frame preemption is enabled. The second patch adds ethtool
-perations for the MAC Merge (Frame Preemption) sublayer, exposing .get_mm,
-.set_mm and .get_mm_stats so admins can view and change MAC Merge
-parameters and retrieve preemption statistics.
+I'm confused.  At the start of __local_bh_enable_ip() in 7.4-rc3 I see:
 
-v9: https://lore.kernel.org/all/20261121144618.180542-1-m-malladi@ti.com/
+	WARN_ON_ONCE(in_hardirq());
 
-Meghana Malladi (2):
-  net: ti: icssg-prueth: Add Frame Preemption MAC Merge support
-  net: ti: icssg-prueth: Add ethtool ops for Frame Preemption MAC Merge
+and preempt.h defines in_hardirq() as:
 
- drivers/net/ethernet/ti/Makefile              |   3 +-
- drivers/net/ethernet/ti/icssg/icssg_config.c  |   2 +
- drivers/net/ethernet/ti/icssg/icssg_config.h  |   9 -
- drivers/net/ethernet/ti/icssg/icssg_ethtool.c | 129 ++++++-
- drivers/net/ethernet/ti/icssg/icssg_prueth.c  |  26 +-
- drivers/net/ethernet/ti/icssg/icssg_prueth.h  |  14 +-
- drivers/net/ethernet/ti/icssg/icssg_qos.c     | 346 ++++++++++++++++++
- drivers/net/ethernet/ti/icssg/icssg_qos.h     |  71 ++++
- drivers/net/ethernet/ti/icssg/icssg_stats.c   |  16 +
- drivers/net/ethernet/ti/icssg/icssg_stats.h   |  86 +++--
- .../net/ethernet/ti/icssg/icssg_switch_map.h  |   9 +-
- 11 files changed, 653 insertions(+), 58 deletions(-)
- create mode 100644 drivers/net/ethernet/ti/icssg/icssg_qos.c
- create mode 100644 drivers/net/ethernet/ti/icssg/icssg_qos.h
+#define in_hardirq()		(hardirq_count())
 
+So the warning shouldn't fire, since hardirq_count() is zero.  Am I 
+looking at the wrong warning?
 
-base-commit: 0a837a30e55bbea2afb01cf0b3ec0c1d789a73ad
--- 
-2.43.0
+(Logically the behavior you describe is inconsistent.  There's nothing 
+wrong with disabling interrupts while in process context, and there's 
+nothing wrong with disabling BHs while in process context with 
+interrupts disabled, but then enabling BHs again provokes a warning?  
+Even though it's merely restoring the state we entered earlier with no 
+indication of a problem?)
 
+Anyway, I see in the kerneldoc for netif_rx() that callers in process 
+context must not disable interrupts.  Since u_ether's rx_complete() will 
+run with interrupts disabled, we need to leave process context somewhere 
+before netif_rx() is called.
+
+> Disabling bottom halves explicitly, outside the irqsave, means netif_rx()
+> sees softirq_count() set and leaves BH alone. The NET_RX softirq it raises
+> then runs at our local_bh_enable(), after interrupts are back on.
+
+> > Also, why should a networking gadget depend on some particular BH
+> > setting when the completion routine runs?  Different UDC drivers will
+> > behave in different ways, and the gadget driver has to work with all of
+> > them.  The only real guarantee is the one stated in the API, namely,
+> > that interrupts will be disabled.  If the gadget wants more, it has to
+> > take the additional actions itself.  The UDC driver isn't responsible.
+> > 
+> > Alan Stern
+> 
+> I agree that the API only promises interrupts disabled, but I don't think
+> u_ether can take those actions itself. Called with interrupts off from task
+> context, it can't call netif_rx(), and it can't wrap the call in its own
+> local_bh_disable()/local_bh_enable() either, because that hits the same
+> assertion. It would have to defer the receive path to a work item or
+> similar.
+
+This seems like a huge oversight.  Or is it perhaps an unstated 
+assumption in the kernel: Disabling interrupts implies that BHs are also 
+disabled?  If that's so then mtu3_irq() shouldn't have to do anything 
+special -- when it disables interrupts, BHs should be disabled right 
+along with them.  Another symptom of an inconsistency?
+
+Would holding an otherwise unused spinlock around the netif_rx() call in 
+rx_complete() avoid the __local_bh_enable_ip() warning?
+
+> The callbacks used to run in hardirq context, where all of this is fine.
+> They stopped doing so when mtu3 moved to a threaded handler. For
+> force-threaded handlers the IRQ core already brackets the handler with
+> local_bh_disable()/local_bh_enable() (irq_forced_thread_fn()) for this
+> reason. mtu3 threads its handler voluntarily, so it doesn't get that. dwc3
+> had the same problem and fixed it the same way in the controller, in
+> 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt handler disable bottom
+> halves."), which this follows.
+> 
+> Also, the BH part is already in mainline: 625dd9076e35 (in v7.4-rc5)
+> switched mtu3_irq() to spin_lock_bh(). That made the callbacks run with
+> interrupts enabled, which breaks the guarantee you quote: u_serial's console
+> callback takes a lock that printk takes with spin_lock_irqsave() on the same
+> CPU. This patch only restores interrupts-off and keeps the BH disabling.
+> 
+> If you'd rather see the gadget side changed instead, I can look at that, but
+> mtu3 would still need this fix, since 625dd9076e35 breaks the
+> interrupts-disabled guarantee on its own (my bad :|).
+
+Yes, I agree some fix is needed.  It seems very odd that _all_ gadget 
+completion handlers should be forced to run with BHs disabled merely 
+because one particular gadget has this requirement.  There ought to be a 
+way to do what we want without affecting other gadgets.  (The same goes 
+for dwc3.)
+
+Alan Stern
 
