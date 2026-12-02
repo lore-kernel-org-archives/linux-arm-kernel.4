@@ -2,71 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E50606A68E
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E2D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Znh7cayh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VU1gIK7f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R1tLoS/v;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWteNeJF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=qUGyWp5o9A2X20xxzA/KCC2OT3fw06RvuaAijO4tv/4=; b=Znh7cayhO/hl6xSOdubh27mFES
-	9+98YbVC/Xqd6aaGRJGGN7l3tVd4pL2U3HAqaWpPm5O669y2scrWFqsg0YA+s4S7D3J8oq6bvTL80
-	GV9PGhbBqmEEth4WWq3b2OUBppRoTbEKxvmauO6mYr7ZNBHGd1GnfF/77PadVT8A91dqQkCYv8yO8
-	PjOXfaJoimGcGB0bi/z6nxHmUFeuFe+pAUJd/2X9hydO/5bq4s3KlT8S1mDnIYfEfUroE79j8kJH8
-	w03Qie174cGkAA3HGQp6cvEbmoSiKoC4YqdY+EzoYH4OEWIuif2++7tTU/k0N1VwYvXD/g19TwabT
-	x1kdRdnA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=aUDIGNso2AzPXD0hnaPTP0bw6YoOYESG1ChshDKC6Z4=; b=R1tLoS/vOQTmYZ
+	gdGLt0i0AZjD3u3U6FlKwxriVgshQWXzX0W3vKn/uLzqvF20lIx2ctQXkRliMVsLP/HvfpvtSI0nX
+	fkd8WhgMfRVBqn7zJMoTmA7MsElHDTiyZMOovMkx5N7xAgabO5y0/VLZol+44ss9LO+h1LzHGmN1x
+	zGtSNmA8L9Lq/U6/bX4k197Ipv7OECHyxZkwqQ7VQ9F/IZ3IKjo5F4Z3y2qksOTJqHK86gW8AXFJQ
+	5u7Ud1cN1JKuv4XIE0S8yyf757ji7+XiNcsW1HOd5Ig/rQcQOhddlYBhn9Vq9xdweuR3MqwDARkuM
+	ByHON0V8a6cxVk0+b8OQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYki5-0000000BdcQ-0sGJ;
-	Wed, 02 Dec 2026 13:49:25 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYkiW-0000000Bdxk-302M;
+	Wed, 02 Dec 2026 13:49:52 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYki3-0000000BdaS-2yO4
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 13:49:23 +0000
+	id 1xYkiV-0000000Bdwk-1g4f;
+	Wed, 02 Dec 2026 13:49:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2C81B62800;
-	Wed,  2 Dec 2026 13:49:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08EE01F00899;
-	Wed,  2 Dec 2026 13:49:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D1EF1627EE;
+	Wed,  2 Dec 2026 13:49:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8731F0089A;
+	Wed,  2 Dec 2026 13:49:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219362;
-	bh=qUGyWp5o9A2X20xxzA/KCC2OT3fw06RvuaAijO4tv/4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VU1gIK7fl+EyRjoGY8HQvfyW6cqZxBFJ/BedBOJ12rMbpikEqjqmOX4AuY/1KtOGa
-	 /zsAKHTmlRJfYzR6vLv0Ik1JzaGXc8NaYd6ZyDHIVLjQJVHxniTY2CRTnK0oGoOmGU
-	 IKjAlUpsZudYQZ5VCKKqZuBkDue1O7nnYtH371XYty5bJuR5yPg+WYCrXDrxW9sLLm
-	 jVpGpX7TzMO3QXssvIHbcFKPzHznZ5BXT9G+e0J6D4P0qoCvRRZQta7PYh5DLRHgmy
-	 sdSA4JfzqSDK4HE02cMwmFbjvza+XGxvs1FisQeVFnOJMAJ90CfqzutyekBCw5kJr2
-	 MtoTX8e/habpg==
-Date: Wed, 2 Dec 2026 14:49:19 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: arm@kernel.org, soc@kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
-	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>, Sarannya S <sarannya.s@oss.qualcomm.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Richard Acayan <mailingradian@gmail.com>, 
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>, 
-	=?utf-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>, Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>, 
-	Ishu Brar <patches@brar.si>, Jason Pettit <jason.pettit@oss.qualcomm.com>, 
-	Kaipeng Zeng <kaipeng94@gmail.com>, Kenneth Kabogo <kennethkabogo2@gmail.com>, 
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>, Pan Chuang <panchuang@vivo.com>, 
-	Tony Truong <tony.truong@oss.qualcomm.com>
-Subject: Re: [GIT PULL] Qualcomm driver updates for v7.5
-Message-ID: <20261202-prudent-strong-mastodon-1be24a@quoll>
-References: <20261126202454.12588-1-andersson@kernel.org>
+	s=k20260515; t=1796219390;
+	bh=aUDIGNso2AzPXD0hnaPTP0bw6YoOYESG1ChshDKC6Z4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mWteNeJF9xG2NcazAgecb3e7s5fHqsROj6oLwlrTCA4uvBUuPmYOGVQ3HurJ8yICU
+	 0s4dbaEYBXQPUCE0Hl07I7wJffs782hRD8UwHCKL9n1gEadvOq7p89v7MeG8OWst1B
+	 0ZMsntMvQxATYG1u4kx4a7ZvjKvqcr63Qdz9nng3yEgbNYKUWYZrUnOq7B9UC75sUA
+	 jiNpQTLzjTWJTCkg2/ZezYM4AoKDYsjM+5q0tBkfgpQIP1YrF9z+hKrjUF3gesxexH
+	 Jw3ZvrgD+ltrVxGZocOE69qSFxlyr9Tnq+7+mFyG/RZxFJdDFsE3/lI6uHn9nv6DUe
+	 zrUJITAWr5UOQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: song@kernel.org
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Date: Wed, 02 Dec 2026 22:49:41 +0900
+Message-ID: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261201042201.3199928-1-song@kernel.org>
+References: <20261201042201.3199928-1-song@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261126202454.12588-1-andersson@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,58 +65,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 09:24:52PM +0100, Bjorn Andersson wrote:
-> 
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-> 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-> 
-> are available in the Git repository at:
-> 
->   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-drivers-for-7.5
-> 
-> for you to fetch changes up to 5389b53f69b93a8c642c81ee08ad6654a6ed10a2:
-> 
->   firmware: qcom: Allow QSEECOM on ASUS Ascent QN10 (2026-11-16 19:46:05 -0600)
-> 
-> ----------------------------------------------------------------
-> Qualcomm driver updates for v7.5
-> 
-> Add protection domain mappings for Shikra and SM6125, CPU frequency
-> support for QCF3211 and IPQ5211, and SoC IDs for the IPQ5210 family.
-> Add IPQ9650 LLCC and SM7250 UBWC configurations, and match the PMIC
-> charger log on SoCCP.
-> 
-> Allow QSEECOM on the ASUS Ascent QN10, Acer Swift Go Pro AI, HP
-> OmniBook Ultra 14-kg0xxx, Surface Laptop 8th Edition and Mahua QCB.
-> 
-> Fix SMP2P bounds checks and IRQ domain removal, APR packet validation
-> and GPR port lifetime, and PMIC GLINK altmode work item lifetime. Fix
-> command DB probe ordering, an MDT segment name overflow and PAS-TEE
-> resource table handling. Validate SMEM private entries and skip
-> unsupported multi-remote-host partitions.
-> 
-> Avoid clobbering SPM control registers and correct the SDM660 silver
-> L2 AVS value. Make PAS metadata retention explicit and streamline GENI
-> transfer mode selection.
-> 
-> Describe the ASUS Zenbook A14 and A16 embedded controllers, add the
-> SDM670 AOSS compatible, and allow sleepstate entries in the SMP2P
-> binding.
-> 
-> ----------------------------------------------------------------
+Hi Song,
 
-Thanks, applied
+On Mon, 30 Nov 2026 20:21:39 -0800
+Song Liu <song@kernel.org> wrote:
 
-Best regards,
-Krzysztof
+> Since commit 45959ee7aa64 ("ftrace: Do not function trace inlined
+> functions"), every function marked inline is also notrace. When the
+> compiler does not inline such a function, the out-of-line copy cannot
+> be traced with ftrace, cannot be a BPF fentry/fexit target, and cannot
+> be livepatched. This series moves notrace from inline to
+> __always_inline, so these copies become traceable. __always_inline
+> functions, which are mostly low-level helpers, stay untraced.
+
+I have fundamental concerns regarding making standard inline functions
+traceable - specifically, the issue of recursion within the function tracer
+and the function graph tracer.
+
+In my view, ftrace operates on the following assumption: it is always
+safe to call a standard `static inline` helper function from within a
+function marked `notrace` (or from within the ftrace recursion-
+protection path in code compiled for instrumentation).
+If the `notrace` designation were removed from an inline function, that
+function - should it be generated as standalone code rather than being
+inlined - would become subject to tracing. This could trigger recursion
+within ftrace or fgraph. If this occurs before the recursion-protection
+flag is set, it could even lead to infinite recursion.
+
+In v3, there are still some problems here:
+
+- Patch 12 marks tracing_gen_ctx() and tracing_gen_ctx_flags() notrace,
+  but arch_local_save_flags() and arch_irqs_disabled_flags() that they
+  call remain plain static inline on arm, csky, loongarch, mips, and
+  parisc.
+- trace_test_and_set_recursion() reads current_thread_info() before
+  setting current->trace_recursion, yet current_thread_info() in
+  arch/microblaze/include/asm/thread_info.h is still plain static inline.
+- Patch 14 marks is_kernel_text() notrace for core_kernel_text() (called
+  by the MIPS function graph tracer), but in_gate_area_no_mm() that it
+  calls remains plain static inline.
+
+More importantly, there is a structural maintainability problem.
+It is impossible to know in advance whether a `static inline` helper
+function will actually be inlined or generated as standalone code.
+Unlike `noinstr` on x86, there is no compile-time check tool
+(such as objtool) detecting - across different architectures -
+calls from a function marked `notrace` to a function that is
+traceable.
+
+So, I am opposed to making global semantic changes before such tools
+are in place.
+
+Thank you,
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
 
