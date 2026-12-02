@@ -2,65 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE190606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7743606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KYE6LMe3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F94WYKmK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WwXxX8LA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Yl0SyUjv;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rnvK5YlD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=; b=KYE6LMe3n2VILxGmZXNbFcuoPF
-	YbO+3sPrijzM6KhxRBIm/8+PXdOFxO1yM/dXNZLo+SQbYd4zlImNEx3dfksaFBO1YE9FrSFviotnQ
-	LnPWVl2zY37QJiW6Zcqiw4Srf0cW82xlxHilo+Z7nT6PXhnaMP9yjsk13idSP7bZwrZv3rDNr48hR
-	+58VG7e6Up+wD7PK3bk3EljclVvJamhuOuHEy6+F3OVVL3TwgH/GME+jVZoN07cI+dn9wjDbHACmr
-	joWReW/nvVMYzhmGxfCC/eJd5qkfj8HuGt/QfGr9k6RkOZD2YniyK5QCI3Iz4slvgfb3z4en6+4RB
-	vs3Z/Q4g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=+Z1a4uIXRplNLyL0VNXn6vBan1zhAYE4Crmb5H12vmU=; b=WwXxX8LAc3gmMo
+	5NJr+HhnrgH4XL+U9afGfeiNxg3nf3TF/nFEc2tF7HzKJOOdnLXCie6yHrv1168mBs6D3CscXx27R
+	sxRt86vLiveoDaOQOxBc2TXoq57JBBVCSh5Adz6gkAQkWZi0vt6CLvO55ZtKpzm1GsLsciJkdUOIe
+	oAuQocFfJ/VFnQUwoyrMBGfdDYDPxE6dm00p8Ln9xPDYUw91rMOVzWm/lTU5+6eUplCF5wV3op5U1
+	RDyfcYX7/JWBiC+IEtuZBWEXcH7x9jrwTYh0EEhlcDfU1oMGAoim7iK33STsBtDgwbQoVicE0ANRF
+	FH2lVGNqfxmoPx6iW9qg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYj9A-0000000BQwJ-1RIn;
-	Wed, 02 Dec 2026 12:09:16 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYjA9-0000000BRF1-3BRw;
+	Wed, 02 Dec 2026 12:10:17 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYj99-0000000BQvO-0QQU
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 12:09:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4BAC662420;
-	Wed,  2 Dec 2026 12:09:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 669BC1F0089F;
-	Wed,  2 Dec 2026 12:09:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213353;
-	bh=cmey/v9f87MlyCYszzshKkGR1apDg2INI2bVktJJuuc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=F94WYKmKo/rLeFLjJw8RDSG6mRcKZB1UUN9JnfbnCN8jHsDqoZA0sRjk/5IVYySqY
-	 Pk+II3UzlJsSA7yxxXZqPdqYgBfCxb8DZDg63oZBsn3covzp0dLEGK9ZuzcI0WX3cE
-	 t1qGeVB54Numn1kpuwrSe5K2sdX0GjfS4xB/ShNDk9yskCIn+wU5gE0F3+vH2Agf8S
-	 Vu2Q2sKaSSPx/F4OSleNf6LCrNABxFkF/4y6Kw6d0TL/CWHIAgyWg/95hC40AiOlGR
-	 2Ce89BeRnu7iLDSOsLIK3XY8EHbK16QsOnHcpL0QUIcTLFdyPSvm7dCZMlmceL6Air
-	 xQZRaFCrfTqrA==
-From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de,
- kernel@pengutronix.de, festevam@gmail.com
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- jun.li@nxp.com
-Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
- flattened model
-In-Reply-To: <20260427082728.3641872-2-xu.yang_2@nxp.com>
-References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
- <20260427082728.3641872-2-xu.yang_2@nxp.com>
-Date: Wed, 02 Dec 2026 13:09:11 +0100
-Message-ID: <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
+	id 1xYjA8-0000000BREC-3W0W;
+	Wed, 02 Dec 2026 12:10:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=+Z1a4uIXRplNLyL0VNXn6vBan1zhAYE4Crmb5H12vmU=; b=Yl0SyUjvmqmiqw2hBDjaD6nSX1
+	+iQErDLugRxy+KGBrFlH3hCUYw1oKyaBvk2n2dk4tV4X3PJ2DunFhz7c+KAPtWidOYeiYwCPlV1CJ
+	+xCbMyJ1V5GFPRocE0+kkWTM/xoMsjtagMzPMbSDb32LVnFMdlyCgNNL1yi//3qDS7ouQF7811ITt
+	oDO22VGBrDTDZ7gTIsjEl82gd0pVdSPx8/k4M6WNzmu4Izb+GHsQz50KUVANR8cj+xQ/ol64rUxJb
+	YIq04Q9L+QWjo6O74FWY5iCa0FC4PTDjPLUI7qKrtWplK0xCUSPbtCjT154PxAF3ZWUNaqrHeXl4M
+	8Yu7tL9Q==;
+Received: from foss.arm.com ([217.140.110.172])
+	by desiato.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYjA4-0000000CFyr-2B3y;
+	Wed, 02 Dec 2026 12:10:15 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7B4721570;
+	Wed,  2 Dec 2026 04:10:07 -0800 (PST)
+Received: from [10.164.148.53] (MacBook-Pro-3.blr.arm.com [10.164.148.53])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E4C483F86F;
+	Wed,  2 Dec 2026 04:10:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796213410; bh=k1zYprFhbp6DIleOhJuNxIi6aaeTIV1qZQG4i3qZeo8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=rnvK5YlDvGhonR8V5AqSRWu3rl+zYkQoOSfKwdHd1khGv39w2vxq8CyoQmrHv1Y91
+	 xp6md2yrMmBIBscWcpAbjFKlu0bMkKln7E80oauz1e00ZsmCPWb5FZvM/rd21bcmn7
+	 ZsZTlRU1S+LGwMSGdjQqalsE0B9AStRc/8gfmD6s=
+Message-ID: <634c3d35-857c-455a-b0aa-3bc14239dff2@arm.com>
+Date: Wed, 2 Dec 2026 17:39:58 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/4] mm/vmalloc: Reduce memory usage and speed up huge
+ vmalloc
+To: Wen Jiang <jiangwenxiaomi@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org
+Cc: Barry Song <baohua@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ David Hildenbrand <david@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Leo Yan <leo.yan@arm.com>, Xueyuan Chen <xueyuan.chen21@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Wen Jiang <jiangwen6@xiaomi.com>
+References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_121013_301424_6C1BB391 
+X-CRM114-Status: GOOD (  31.42  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,112 +93,182 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Xu,
 
-Thank you for the patch.
 
-On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
+On 02/12/26 2:42 pm, Wen Jiang wrote:
+> From: Wen Jiang <jiangwen6@xiaomi.com>
+> 
+> Huge vmalloc (VM_ALLOW_HUGE_VMAP, used by kvmalloc() and vmalloc_huge())
+> has two problems:
+> 
+> 1. The size is rounded up to the mapping size. On arm64 a 2.1MB
+>    kvmalloc() backs 4MB, and an 8.1MB one backs 10MB. Besides the wasted
+>    memory, every extra page has to be zeroed on allocation (with
+>    init_on_alloc or __GFP_ZERO) and freed again by vfree(), so
+>    allocation and vfree() are also slower.
+> 
+> 2. If a huge page allocation fails halfway, e.g. the first 2MB block
+>    succeeds but the second does not, everything obtained so far is
+>    freed and the whole area is allocated again with base pages. The
+>    time spent on the first block is wasted, and smaller block sizes
+>    such as arm64 CONT_PTE are never tried.
+> 
+> This series allocates and maps an area level by level, e.g.
+> PMD -> CONT_PTE -> PAGE on arm64, keeping what was already obtained,
+> and stops rounding the size up, so an area can mix block sizes:
+> 
+>   2.1MB area on arm64 (not to scale):
+> 
+>   baseline, 2MB blocks available: 4MB used, 2 TLB entries
+>   +--------------------------+--------------------------+
+>   |         2MB PMD          |  2MB PMD, 1.9MB unused   |
+>   +--------------------------+--------------------------+
+> 
+>   baseline, 2MB blocks not available: 537 TLB entries
+>   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+>   | | | | | | | | | | | | | | | | | | | | | | | | | | |
+>   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+>                     537 x 4KB PTE
+> 
+>   this series: 2.1MB used, 11 TLB entries
+>   +--------------------------+------+-+-+-+-+-+-+-+-+-+
+>   |         2MB PMD          | 64KB | | | | | | | | | |
+>   +--------------------------+------+-+-+-+-+-+-+-+-+-+
+>                               CONT_PTE  9 x 4KB PTE
+> 
+> Patch 1 extracts the mapping into vmalloc_area_map_range(), so that
+> an area can be mapped in several runs.
+> 
+> Patch 2 adds an internal VM_HAS_HUGE_VMAP flag. A mixed area has a
+> page_order of 0, so vrealloc() and is_vm_area_hugepages() use the flag
+> to tell whether the area has any block mappings.
+> 
+> Patch 3 falls back level by level. Each level takes as many whole
+> blocks as fit the remainder, and since the level only goes down, every
+> run stays aligned for its shift. It builds on the vmalloc batched
+> mapping series [1].
+> 
+> Patch 4 stops rounding the size up, except for VM_REQUIRE_HUGE_VMAP.
 
-> Switch to use flattened model for all USB controllers. To enable USB
-> controllers with restricted DMA access range to work correctly, add a
-> simple-bus to constrain the DMA address.
->
-> Note:
->   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
->   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
->   enabled; otherwise, the new DTB will not be compatible with older one.
->   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
->   i.MX Soc")
->
-> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+Just for your note, I had tried this, but with a different motivation:
 
-I've tested this on linux-next (next-20261130).
-I've applied patch 1/6 and 2/6.
+https://lore.kernel.org/all/20251112110807.69958-2-dev.jain@arm.com/
 
-On my toradex Verdin iMX8M Plus
-(freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
+Now that you are doing this, and with some vmalloc-vfree optimizations
+done in the past months, we may actually revisit "vmalloc-huge by default".
 
-[root@localhost ~]# uname -a
-Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
 
-[root@localhost ~]# lsusb
-Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
-Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
-Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
-Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
+> 
+> Results
+> =======
+> 
+> On RK3588 (Cortex-A76), pinned to one core with the performance
+> governor. vmalloc_huge() and vfree() are timed separately; each number
+> is the median of 2000 calls.
+> 
+> * Memory: a 2.1MB area uses 2.1MB instead of 4MB.
+> * vmalloc_huge() + vfree() is up to 1.9x faster, in proportion to the
+>   pages no longer allocated.
+> * With simulated fragmentation, where the second 2MB block cannot be
+>   obtained, vmalloc_huge() + vfree() is 1.4x-1.7x faster and the area
+>   keeps its PMD and CONT_PTE mappings.
+> 
+> 1. Rounding up the size
+> 
+> Memory backing the area, with the mapping in 4K pages:
+> 
+>   size    baseline            this series
+>   2.1MB   4MB   (PMD 1024)    2.1MB  (PMD 512 + CONT 16 + PTE 9)
+>   3MB     4MB   (PMD 1024)    3MB    (PMD 512 + CONT 256)
+>   8.1MB   10MB  (PMD 2560)    8.1MB  (PMD 2048 + CONT 16 + PTE 9)
+> 
+> Time per call in us with init_on_alloc=1, lower is better. total is
+> vmalloc_huge() plus vfree(), from the same run:
+> 
+>                   baseline              this series
+>   size      alloc  vfree  total    alloc  vfree  total   speedup
+>   2.1MB       143     43    186       76     23     99     1.88x
+>   3MB         145     43    188      110     34    144     1.31x
+>   8.1MB       376    107    483      304     88    392     1.23x
+>   4MB         146     43    189      146     43    189     1.00x
+>   8MB         295     86    381      297     86    383     0.99x
+> 
+> 4MB and 8MB are mapped the same way on both kernels and take the same
+> time, so splitting an area into several runs adds no measurable cost.
+> 
+> Time of vmalloc_huge() alone in us. zeroing is init_on_alloc=1 minus
+> init_on_alloc=0:
+> 
+>               init_on_alloc=1    init_on_alloc=0        zeroing
+>   size      baseline  series   baseline  series   baseline  series
+>   2.1MB        143      76        3.8      3.2       139       73
+>   3MB          145     110        3.8      3.8       141      106
+>   8.1MB        376     304        9.0      8.2       367      296
+>   4MB          146     146        3.8      3.8       142      142
+>   8MB          295     297        7.3      7.3       288      290
+> 
+> Without zeroing, vmalloc_huge() takes 3-9us on both kernels. Zeroing
+> costs about 0.14us per 4K page on both, so the alloc gain comes from
+> zeroing fewer pages. vfree() does not zero; it costs about 0.042us per
+> 4K page on both kernels, so its gain also comes from freeing fewer
+> pages.
+> 
+> 2. Only the first 2MB block succeeds
+> 
+> A test hook lets each vmalloc_huge() call get only one 2MB block: the
+> first order-9 allocation succeeds, and every later order-9 or larger
+> allocation fails without calling the page allocator. The baseline
+> gets the first 2MB block, frees it and allocates the whole area again
+> with base pages. This series keeps the block and continues with
+> CONT_PTE.
+> 
+> Mapping of the area, in 4K pages:
+> 
+>   size   baseline     this series
+>   4MB    PTE 1024     PMD 512 + CONT 512
+>   8MB    PTE 2048     PMD 512 + CONT 1536
+> 
+> Time per call in us with init_on_alloc=1, lower is better:
+> 
+>                   baseline              this series
+>   size      alloc  vfree  total    alloc  vfree  total   speedup
+>   4MB         279     52    331      150     48    198     1.67x
+>   8MB         468    102    570      309     97    406     1.40x
+> 
+> Without the hook, the same sizes take 189us and 381us in total (table
+> above). The baseline fallback costs another 142us and 189us: the first
+> block is allocated, zeroed and thrown away, and the whole area is
+> allocated again from base pages. This series stays close to the
+> no-failure time.
+> 
+> Testing on other machines and with real workloads would be very
+> welcome.
+> 
+> lib/test_vmalloc.ko passes, and a vrealloc() shrink test shows that
+> only areas without block mappings free their tail pages.
+> 
+> This series is based on mm-new.
+> 
+> [1] https://lore.kernel.org/all/20261107134953.748622-1-jiangwenxiaomi@gmail.com/
+> 
+> Wen Jiang (4):
+>   mm/vmalloc: extract vmalloc_area_map_range()
+>   mm/vmalloc: add VM_HAS_HUGE_VMAP
+>   mm/vmalloc: try smaller block sizes before base pages
+>   mm/vmalloc: page align huge vmalloc sizes
+> 
+>  include/linux/vmalloc.h            |   7 +-
+>  kernel/liveupdate/kexec_handover.c |   3 +-
+>  mm/vmalloc.c                       | 124 ++++++++++++++++++-----------
+>  3 files changed, 85 insertions(+), 49 deletions(-)
+> 
 
-We can see that the new flatten driver is used:
-[root@localhost ~]# lsmod   | grep dwc3
-dwc3_imx               20480  1
-dwc3                  221184  1 dwc3_imx
-udc_core               90112  1 dwc3
-
-So:
-Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
-
-Some review questions below:
-
->
-> ---
-> Changes in v2:
->  - add note in the commit message
-> ---
->  arch/arm64/boot/dts/freescale/imx8mp.dtsi | 113 ++++++++++------------
->  1 file changed, 52 insertions(+), 61 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-> index cc0246a9c003..8b3aab14ccf1 100644
-> --- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-> +++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-> @@ -2229,67 +2229,6 @@ hdmi_tx_phy: phy@32fdff00 {
->  			};
->  		};
->  
-
-[...]
-
-> -				phy-names = "usb2-phy", "usb3-phy";
-> -				snps,gfladj-refclk-lpm-sel-quirk;
-> -				snps,parkmode-disable-ss-quirk;
-> -			};
-> -		};
-> -
->  		pcie0: pcie: pcie@33800000 {
->  			compatible = "fsl,imx8mp-pcie";
->  			reg = <0x33800000 0x400000>, <0x1ff00000 0x80000>;
-> @@ -2390,6 +2329,58 @@ gpu2d: gpu@38008000 {
->  			power-domains = <&pgc_gpu2d>;
->  		};
->  
-> +		bus@38100000 {
-
-Why do we need an unit address here (the @38100000 part)?
-For the imx95 equivalent, we don't have this (it's hsio-bus instead)
-
-Looking at the commit history, adding the unit seems to add a warning
-and it was explicitely fixed by Frank via
-commit f49ad4b40070 ("arm64: dts: imx95: rename bus@4c100000 to hsio-bus")
-
-Can we do the same here?
-
-With that fixed:
-
-Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
-
-> +			compatible = "simple-bus";
-> +			#address-cells = <1>;
-> +			#size-cells = <1>;
-> +			dma-ranges = <0x40000000 0x40000000 0xc0000000>;
-> +			ranges;
-> +
-
-[...]
 
