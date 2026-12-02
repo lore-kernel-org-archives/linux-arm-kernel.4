@@ -2,172 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42F3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FF1606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s94C20UR;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=YIS6YudY;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=TEuywZjZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ub8jtf2J;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPW3QjIx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGhX8=; b=s94C20URn5yqG/
-	5bH5AQpM1qR0bpI1JWqZMO5+qkeS2UsSxtu6yx788kYjUvjkOjXz9tlOeXKeyAnEbKoIWuY2Z382Y
-	xrGH3hbfzHt/HUYRgdNpaGGBMNiX2z4izNyVACNtNPeip61h28zGJBkn05TaXJd4wNPR35AXqQwj2
-	masGdkOa9t+AfWf1pEB3yMkBlOuBUKLMfX6/HQ7hHXUno5xwyZi01tC7DG9FYOwenIJEuTBmXXx3o
-	W+DGljDq2ldfGF1pkE0DkP4GThLQSe3TOdBgy3JokG9UxDtH53JvhfkGWjzSyQL2weowU+gRuBDCv
-	wplYAR94ffl5rB+2W7dQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=f5oinfxm7IHXMkGzuPmHAcoQ3eKhTvIvUxXwHx9KPyE=; b=Ub8jtf2JgiXCvkANPgjmJHs0hm
+	vLK8k1GRQAWabA8UWO3KcLB8QH1hfgluJgms3ubBsS1Ead2m/7QSVJpgtyZlgigUSbb+lbwm6FzTe
+	smIY92PRYc51MouwnMcs8+5J3nQUBFa//Yi1+8deWbSyk5ckoz+rja2f+5BIdE/39Kqx9kIoG+npd
+	3TFGPu2E9pGsrK6wkmMaHNkwSkKIFQqKi/DsTxZTNTwzObeealW2qNItahB2MaFTOn1ypsmOgznl7
+	XR0Mb2AMvvU8jqUsDDgiXGd2cnUkdg45Xa8kA5t5b1HYgZd3POyGdc3yYq97TUx8dF8aPXB5PVeKf
+	3+rn17AA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlVv-0000000BmYf-19uK;
-	Wed, 02 Dec 2026 14:40:55 +0000
-Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
+	id 1xYlaY-0000000Bn3r-2ENY;
+	Wed, 02 Dec 2026 14:45:42 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlVr-0000000BmYJ-2Iyi
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 14:40:53 +0000
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERjtc3684269;
-	Wed, 2 Dec 2026 08:40:48 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGh
-	X8=; b=YIS6YudY6BvxOHuBArkHhQcCelwtncaaNwjP53EHFdceMllTDJkgrafZI
-	sgJd3oe6hilgFgLslcKGrDu8SZAJwErNByXdNH70eaXBweZ/MU5pJfjygYllt8Bl
-	0hzCdPp1u9/9kN9agywl8CYS6JJ1fjuaEhKrJm5T/Tk8Z0zvySRQ8NzVwcP2n6t6
-	CuA5MGxcExFa4GiNFh2shC2YvB50WDGSZenZFHt0vZKlYnUG1Ar+IaFboItkh4BX
-	ML9b2QjFTcvPFQWMI7znr0MHWfiFgXqH99bWxTOlpAExpA+wI071OHW9KXZzI1FI
-	VyGUgtGMwTSI4NQ/ekq2REHnY6j1A==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11012000.outbound.protection.outlook.com [52.101.53.0])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jagk31k32-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:40:48 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pz1C6DUFLzz9K0/5cptQCY7KbRRRWM8bNpIlXIggmOxVwStwoqOgDBosBiQFTLN1VWliyEdYv3T7U7cv1ChYm/BnKoH/Rt0v6wx1k7Ue/T1SuXsAXh/Cgcwmofi47mpFMycerMBWieVc0YaT1l6gVoMRUjqX9odCYeg8cB58UWNHJdQzLX5E38l6g57shxa7kDlbBBRldJkICLrerOj43PWKLwIohHhSihmuDzm4u5EXz4uB2jdnwYwXFUlundr8YhPX6K5pNg/5pSI0u0fr6uh7nHJL/g8MTA6s3rW0I1Aop1KAf4uL7WLj16cD6qYIPs79PWUnN16KdMpaG2ovVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGhX8=;
- b=ZaL6yVUSdAbz9JiNlttHe3MUiXiMclojmy1Ff3dRk7UzVVlawS+Ooj2Bg3npqhBlS56St23VonzB504WaKbi7tosIe99abvUpud9ElW0gDEaiV6o3QNDl7VMf7bw8ewrW36YCz8eRuhywxmh87HwKwe4g7TCEogNAMp9KFucWg1NcuGZNSn3aAus76C6qFUQD74R/eEUYR/p2+/DW1x2pj0QFve2x2BBiRHma7n9k7FnzApOu4U6om3KlGN9uRjnze/Q6pTb56/zX8DSSXeVraPdoLlxxJma5xrWa7hZ8z94sBJGZwAwcgg8kdefqK4PsbVFv6/DD3jN3hsH9fsPXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGhX8=;
- b=TEuywZjZNMJh4bgHjPayZOZcPHEsrzR9knaS1C/G3ScZAHE0cG3AzkYgymcyN3xndtrD93IwZk5nreevosnZKjtPiRy5zYPud2xl8uH/w3heFQz3TDzXZmQC/IcqLT6yyrwkrAYfghsvAItV2kwYNRgeSz75lp2dP90nmOxeBKQ=
-Received: from BN0PR02CA0053.namprd02.prod.outlook.com (2603:10b6:408:e5::28)
- by DS7PR10MB5136.namprd10.prod.outlook.com (2603:10b6:5:38d::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:40:44 +0000
-Received: from BN2PEPF0000A990.namprd04.prod.outlook.com
- (2603:10b6:408:e5:cafe::66) by BN0PR02CA0053.outlook.office365.com
- (2603:10b6:408:e5::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 14:40:43 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- BN2PEPF0000A990.mail.protection.outlook.com (10.167.248.137) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:40:43 +0000
-Received: from DLEE200.ent.ti.com (157.170.170.75) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 08:40:11 -0600
-Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE200.ent.ti.com
- (157.170.170.75) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 08:40:10 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE210.ent.ti.com
- (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 2 Dec 2026 08:40:10 -0600
-Received: from [10.24.50.209] (uda0490799.dhcp.ti.com [10.24.50.209])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2Ee7qA1597424;
-	Wed, 2 Dec 2026 08:40:08 -0600
-Message-ID: <1befc3bf-352c-4ef9-bb35-ef7087760297@ti.com>
-Date: Wed, 2 Dec 2026 20:10:07 +0530
+	id 1xYlaW-0000000Bn3c-3EI7;
+	Wed, 02 Dec 2026 14:45:40 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C2EC462348;
+	Wed,  2 Dec 2026 14:45:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F081F008A0;
+	Wed,  2 Dec 2026 14:45:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796222739;
+	bh=f5oinfxm7IHXMkGzuPmHAcoQ3eKhTvIvUxXwHx9KPyE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OPW3QjIxu5eZF0rnDT/Z3y34Gc10SbE3amPZipUBOGOTywolzl+O/wYUp8suvAbUf
+	 6mCs7iXf8BhgljIThphX3u7wr5SfKlFvo3K4HrQuNlItNBG3BnX4x/dQGXbAfXpdDe
+	 uwL2mVV45tsnDGJOJHKioDocXl4i1mvZKxvb2MAY5XuRWk9vUGqbXKyryH57j48M3X
+	 a8Vs54r25M6iuJ+zyzwNdlyRFgNrtAe6dHyEaab7jd4+0tsVaH6qE945VVjs6U9c4Z
+	 Q7YbHubSRUNAyg/qezC26jRUUdWU5mwBEMqB45bu31lhhSgaJqCVfC2G8O4GSvod4r
+	 LFcv17MpKCPKw==
+Date: Wed, 2 Dec 2026 16:45:24 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Suseendran Bhaskaran <suseendranb@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Dan Williams <djbw@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Alexander Graf <graf@amazon.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Changyuan Lyu <changyuanl@google.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	David Rientjes <rientjes@google.com>,
+	Frank van der Linden <fvdl@google.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
+	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	nvdimm@lists.linux.dev, x86@kernel.org
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+Message-ID: <axAvBGwomUIAwRLo@kernel.org>
+References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 19/22] firmware: ti: ti_sci_clock: Move clock ops into
- its own file
-To: Beleswar Padhi <b-padhi@ti.com>, <nm@ti.com>, <kristo@kernel.org>,
-        <ssantosh@kernel.org>, <afd@ti.com>, <vigneshr@ti.com>,
-        <u-kumar1@ti.com>
-CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-References: <20261029181147.266771-1-b-padhi@ti.com>
- <20261029181147.266771-20-b-padhi@ti.com>
-Content-Language: en-US
-From: Sebin Francis <sebin.francis@ti.com>
-In-Reply-To: <20261029181147.266771-20-b-padhi@ti.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A990:EE_|DS7PR10MB5136:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1b01e101-b6d7-4dbe-1cd9-08df50823e57
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261026121527099003|261026140227099003|261022113327099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|4143699003|22082099003|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: aaAf6JCOC/29o614577ZxxkSvKuHvEA2shq+RR6wbT2eoZU/gDawOT0sz5/z5N/FNBhxG6ydaATwP8FIiVoqiuHC+FHZpCgOtJ30kbVUN/XJdzIRrFl2oBUmvJ0i93bM1LA2+K8lWsIVFNjMC+WN8jXc0QVkFDBJM1GPTO4Apkw0jLZVQFbX3oC9IiP5w2POLCaHUJhSk8kLTWY7XWffEK3NFTu3/NCPrCJiRRiegk7H+8YF0X/jnHdLbm5AM46g1iJrNPt3aYyG89kEQRwmm2d6k8BaAmcZcC2biZppnLY4A6Z++phDOtCUSzz4zcUjcae/s64xbG26iQw0Cif+hnn5/XAvASulhIlfAHRMTvXPTBxWq3FxN2h9GHKTk6a+HlD0HSYYOdciZPMj0Od60mRNA1+jBhSshVuwl5PRYFyGHJoRobDAyNAURLzb4g/dIGc5pikZCEvF7rbSX3WYLLHLCTL3u/SeB/Ub3XwfFtocjOJ7e/8vHJG+jrAXLBL48TF+RVNStE+RnAfW/LyIEVUhVbvOoyLJKTU9W45SzdcnCzz3Adc/0lQL9TQBqRSGvBAZBCtFdKOcoUNBWhxdjiGPjD29mWDR3Q+dxWhJ7KQUgrhMUmD3EfitPj3NYn3LRm1ybOV5xyj/eKFfBU5niA==
-X-Forefront-Antispam-Report: CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022113327099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(4143699003)(22082099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: h8oZpKhOx3UrZRha2F5Cl9TN0MNUoKB6VA/ZNeepBSWide+xyheBAfTb+51D7F1Figo6As4e5eHr+uJaFqIy/v5/DUWBCJHQTWLpOCmd1rTDuk+u72pih8utw9OjsV34+Ad44+wJF/Ytd0rWUexBBzUEjnOBzZd591fkrgZEPEN5hh3NyjtMELiUIIMB3XTwcOWhT916cPVNTcH1hM5Ls4ECKRWQwOt6ItoW3Sn0nfgIDzAmyMHNE3ZNQf/LDtavc23VrW5n3f+T+gFbwBDr1HG8Q3qCrJxkViA/ALJ/2N+1FMpObEPU8M+wgoIf9FWrtPBb0OjYBmZVl7cxdNOarm2xzsEppRvaFBcmb7cae65fBrQvj4ebZJhHi2XjDAhwvyiFA7PXU3KKIcCuFBTSUlZaonhyfTYba52XWwt6RZ77mEXymHlJkcy2YoV/3Jpv
-X-Exchange-RoutingPolicyChecked: D7XCu+wM2FaqVQCTzASHD0c610FS5jicsm3U3kYFO8wtxhIDIEvTxW2ax949WMoBHgt/4Usv9OFH+nMGnk3C9w8bJcMH+OAVKE5mR8tORWvWmloJcafM7CVFPkXJHV8Rg5g2e3yRBTMW/EAwgO45Sx+pqHWwcLprzhfiCWwS3YPLmQevE9LHqIoHgI4nqE+P4PM87avx3dmmoxtN2GtH390ubl3/FMTsZk8kYwgNkl78Ua3kuU1/SBAgWn5WiB3wSKNGVH/uukR6bzTX0MiFd1o5nfvMyhieebrJPeG5YDSADvlgNMTPlfxohg5gwKMi7zLJPtOB4E5aAfNWAiFWKw==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:40:43.0594
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1b01e101-b6d7-4dbe-1cd9-08df50823e57
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A990.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR10MB5136
-X-Proofpoint-ORIG-GUID: zHEhZYl-oEl-a2-tz75jTuYwv-tXwbvZ
-X-Proofpoint-GUID: zHEhZYl-oEl-a2-tz75jTuYwv-tXwbvZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX8B9UMp2snfUe
- GukPU0R571iaz+RRtCrPLRkHS+UmywwK9EpEYaaI+nPl0rWecX4y3XL803h/Dtdw52TeN+wRQyL
- CmO723AqL1pxnjU+g8ospyb1emJ3/D47WORbaS3Bh1KisZ7cSe/EKScCiq+ksVk+Gn0alkihFli
- lIth4AokTdGIIllcpQE2kVxTFWeMFM04wgLzwMltWevznuEK5EBu5ZDLL52+pu3k5cmg+s2kIkb
- wHCGHpKiqP/JUGrxGKO5vH8s0s6ELaznP3fqGu64Mk+ryqbwfuUJJcuoZr9gAnjnouPH3vpkFbm
- U4YVFRXrs865vXZ4f75mzteWbToDHhBgCChlrHFjY6Cc/qdL2cL0jgOR9yacBq7RyZiTdf52dPN
- 1aSjc/u6ygNfXdYgPC3DP04euCtTz9ka6ahVyEju87QaEjCWxLQh/LsizTS5HEEJSlAf7YNgA2o
- IAbHlO7CUj/IzKQHVZg==
-X-Authority-Analysis: v=2.4 cv=SugFe/O0 c=1 sm=1 tr=0 ts=6b102df0 cx=c_pps
- a=0Za+SRInewOPUeHoNPGlYA==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=VwQbUJbxAAAA:8
- a=sozttTNsAAAA:8 a=_GXXOyFNdzDQC74iQTQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX5puPZIG1Isf8
- 2IAgSDtVrj5rlL/pwoXDBC/X3Iww5VZ1DLl/J05W4lHpdBPLZcn4EJ1AQ3CbyH8fQifqb4sG/bg
- cgsUmoUbPa0yBJQU7rF885FjT9h8kQY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 impostorscore=0 suspectscore=0 clxscore=1015 phishscore=0
- adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020058
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_064051_714120_00EA3D67 
-X-CRM114-Status: GOOD (  18.16  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -178,92 +93,223 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Beleswar
+Hi Suseendran,
 
-On 29/10/26 23:41, Beleswar Padhi wrote:
-> From: Andrew Davis <afd@ti.com>
+On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
+> Many server workloads need a portable, NUMA-aware way to carve out large
+> aligned regions of DRAM at boot -- keeping only a modest pool of System
+> RAM per NUMA node for the host kernel while handing the rest off to
+> external memory consumers outside the buddy allocator and boot vmemmap.
+> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+> across KHO live updates, /dev/pmemX block devices backing fsdax
+> filesystems, and other driver-managed memory pools.
 > 
-> Extract the clock operations related functions and services from
-> ti_sci_core.c into its own file. This breaks down the single large
-> file into smaller logical files for better readability and maintenance.
+> Today there is no portable way to establish that split at boot across
+> x86_64 and arm64:
 > 
-> Signed-off-by: Andrew Davis <afd@ti.com>
-> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
-> ---
-> v3: Changelog:
-> 1. None to this patch.
+>  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+>    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+>    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+>  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+>    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+>    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+>  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+>    ~16 MiB/GiB of boot struct page arrays upfront and preventing
+>    ZONE_DEVICE or driver-managed attachment.
+>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+>    after early allocations (and boot RAM cannot be offlined on arm64).
 > 
-> Link to v2:
-> https://lore.kernel.org/all/20260930160607.2674980-20-b-padhi@ti.com/
+> Design
+> ------
+> This series adds CONFIG_EXTMEM and a single boot parameter:
+>   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
 > 
-> v2: Changelog:
-> 1. None to this patch.
-> 
-> Link to v1:
-> https://lore.kernel.org/all/20260929201746.4078803-20-b-padhi@ti.com/
-> 
->   drivers/firmware/ti/Makefile       |   1 +
->   drivers/firmware/ti/ti_sci.h       |   1 +
->   drivers/firmware/ti/ti_sci_clock.c | 553 +++++++++++++++++++++++++++++
->   drivers/firmware/ti/ti_sci_core.c  | 535 +---------------------------
->   4 files changed, 556 insertions(+), 534 deletions(-)
->   create mode 100644 drivers/firmware/ti/ti_sci_clock.c
-> 
-> diff --git a/drivers/firmware/ti/Makefile b/drivers/firmware/ti/Makefile
-> index a3a056eedd9a5..c4233542ad57d 100644
-> --- a/drivers/firmware/ti/Makefile
-> +++ b/drivers/firmware/ti/Makefile
-> @@ -1,5 +1,6 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   
->   ti_sci-y			:= ti_sci_core.o
-> +ti_sci-y			+= ti_sci_clock.o
->   ti_sci-y			+= ti_sci_device.o
->   obj-$(CONFIG_TI_SCI_PROTOCOL)	+= ti_sci.o
-> diff --git a/drivers/firmware/ti/ti_sci.h b/drivers/firmware/ti/ti_sci.h
-> index 79f56699faf29..cce59cac35ed6 100644
-> --- a/drivers/firmware/ti/ti_sci.h
-> +++ b/drivers/firmware/ti/ti_sci.h
-> @@ -1566,5 +1566,6 @@ int ti_sci_do_xfer(const struct ti_sci_handle *handle,
->   		   void *rx_message, size_t rx_message_size);
->   
->   void ti_sci_setup_device_ops(struct ti_sci_dev_ops *dops);
-> +void ti_sci_setup_clock_ops(struct ti_sci_clk_ops *cops);
->   
->   #endif /* __TI_SCI_H */
-> diff --git a/drivers/firmware/ti/ti_sci_clock.c b/drivers/firmware/ti/ti_sci_clock.c
-> new file mode 100644
-> index 0000000000000..f266522fb7d08
-> --- /dev/null
-> +++ b/drivers/firmware/ti/ti_sci_clock.c
-> @@ -0,0 +1,553 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Texas Instruments System Control Interface Protocol Driver
-> + *
-> + * Copyright (C) 2015-2026 Texas Instruments Incorporated - https://www.ti.com/
-> + *	Nishanth Menon
-> + */
-> +
-> +#include <linux/errno.h>
+>   <nid>|all    target node, every node with RAM, or any node if omitted
+>   <size|max>   bytes to carve (multiple of <align>), or "max" for all
+>                available aligned RAM above 4 GiB and keep=<size>
+>   <align>      power-of-two alignment >= section size (default: 128M on
+>                4K/16K pages, 512M on 64K pages)
+>   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
 
-is this required as the ti_sci_protocol.h includes linux/err.h?
-> +#include <linux/soc/ti/ti_sci_protocol.h>
+I agree that we need a generic way to define memory carve-outs, but I doubt
+that a command line parameter is the way to go.
+ 
+> The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
+> Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
+> than introducing a workload-specific allocator:
+> 
+>  1. Early boot switches pre-NUMA allocations bottom-up (and prefers
+>     cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
+>     aligned ranges per NUMA node right after SRAT/DT parsing -- before
+>     NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
+>     keep=<size> of System RAM on each node.
+>  2. Before SMP bringup, carved ranges are unmapped from the direct/linear
+>     map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
 
-Also is this required? because ti_sci.h includes this
+That sounds backwards to me. These ranges should not be mapped from the
+start.
 
-Sebin
+>  3. Each carved range is split out of System RAM in /proc/iomem and
+>     published as a neutral "extmem" platform device:
+>     - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
+>       2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
+>       leaves the DAX region unallocated for daxctl reconfiguration).
+>     - Alternatively, unbinding hmem and binding ramdax via driver_override
+>       exposes /dev/pmemX block devices for fsdax filesystems.
+>  4. Across KHO kexec, extmem preserves its region table in a small KHO
+>     subtree and revives the exact same physical ranges before
+>     kho_memory_init_early() marks unpreserved RAM allocatable.
+> 
+> Series layout (11 patches)
+> --------------------------
+>  - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
+>    multi-range CMA search, then factor that range picker into memblock
+>    so CMA and extmem share one implementation (plus memblock tests).
+>  - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
+>    arm64.
+>  - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
+>    and "extmem" platform device registration.
+>  - Patch 6: dax_hmem binding for "extmem" devices with per-region
+>    alignment.
+>  - Patches 7-9: Fix ramdax devres teardown and probe validation, then
+>    support binding "extmem" devices via driver_override.
+>  - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
+>    extmem= is set.
+>  - Patch 11: KHO kexec preservation and revival for carved regions.
+> 
+> Note on staging: patches 1, 7, and 8 are self-contained prerequisite
+> bugfixes included here so the RFC applies and runs cleanly as one series;
+> happy to send them separately for review if that is preferred.
+> 
+> Validation
+> ----------
+> Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
+> warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
+> 768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
+> 
+>  - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
+>    * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
+>      System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
+>    * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
+>  - Direct/linear-map unmap and alignment:
+>    * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
+>      dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
+>      carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
+>      1 GiB DirectMap2M with zero 4 KiB fragmentation.
+>    * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
+>      PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
+>  - Driver handoff and KHO kexec:
+>    * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
+>      and bare-metal KHO kexec byte-for-byte preservation on both
+>      architectures.
+> 
+> Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
+> 
+>   dmesg:
+>     extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
+>     extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
+> 
+>   /proc/iomem (above 4 GiB):
+>     100000000-8bfffffff : System RAM
+>     8c0000000-603fffffff : External Memory
+>       8c0000000-603fffffff : dax0.0
+>     6040000000-6075ffffff : System RAM
+>     6080000000-687fffffff : System RAM
+>     6880000000-c03fffffff : External Memory
+>       6880000000-c03fffffff : dax1.0
+>     c040000000-c077ffffff : System RAM
+> 
+> Things I would like feedback on:
+> --------------------------------
+> 
+>  1. Driver binding: extmem registers neutral "extmem" platform devices
+>     matched by dax_hmem by default and claimable by ramdax via
+>     driver_override (like e820_pmem and pmem-region). Does this match
+>     DAX/nvdimm expectations?
+>  2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
+>     runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
+>     x86 and arm64 maintainers prefer this over teaching runtime hotplug
+>     to split/overwrite boot mappings?
+>  3. Syntax and alignment: any concerns with the extmem= syntax or with
+>     requiring at least sparsemem section alignment (128 MiB on 4K/16K
+>     pages, 512 MiB on 64K pages)?
+>  4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
+>     slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
+>     splitting a node's carved region around a random high kernel
+>     placement. Would x86 maintainers prefer this, or accepting split
+>     extmem regions around high KASLR slots?
+> 
+> Based on akpm/mm-new (872ceec1e3ca).
+> 
+> Suseendran Bhaskaran (11):
+>   mm/cma: clamp multi-range search to 4G and honor memblock flags
+>   mm/memblock: factor out multi-range contiguous reservation helper from
+>     CMA
+>   x86/mm: add early direct-map unmap helpers for boot carveouts
+>   arm64/mm: support unmapping boot carveouts from the linear map
+>   mm/extmem: add architecture-neutral external memory subsystem
+>   dax/hmem: bind extmem platform devices with per-region alignment
+>   nvdimm/ramdax: manage bus and DIMM allocations with devres
+>   nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+>   nvdimm/ramdax: support binding extmem platform devices
+>   x86/kaslr: avoid placing kernel in carvable high memory when extmem=
+>     is set
+>   mm/extmem: preserve carved regions across KHO kexec
+> 
+>  .../admin-guide/kernel-parameters.txt         |  23 +
+>  Documentation/core-api/kho/abi.rst            |   5 +
+>  MAINTAINERS                                   |   8 +
+>  arch/arm64/mm/init.c                          |   3 +
+>  arch/arm64/mm/mmu.c                           |  56 ++-
+>  arch/x86/boot/compressed/kaslr.c              |  30 +-
+>  arch/x86/mm/init_64.c                         |  87 ++++
+>  arch/x86/mm/numa.c                            |   3 +
+>  drivers/dax/Kconfig                           |   2 +-
+>  drivers/dax/hmem/hmem.c                       |  27 +-
+>  drivers/nvdimm/Kconfig                        |  15 +-
+>  drivers/nvdimm/ramdax.c                       | 135 +++---
+>  include/linux/extmem.h                        |  21 +
+>  include/linux/kexec_handover.h                |   6 +
+>  include/linux/kho/abi/extmem.h                |  55 +++
+>  include/linux/memory_hotplug.h                |   4 +
+>  include/linux/memregion.h                     |   1 +
+>  kernel/liveupdate/kexec_handover.c            |  31 ++
+>  mm/Kconfig                                    |  12 +
+>  mm/Makefile                                   |   4 +
+>  mm/arch_numa.c                                |   3 +
+>  mm/cma.c                                      | 102 ++---
+>  mm/extmem.c                                   | 424 ++++++++++++++++++
+>  mm/extmem.h                                   |  29 ++
+>  mm/extmem_kho.c                               | 188 ++++++++
+>  mm/memblock.c                                 | 120 +++++
+>  mm/mm_init.c                                  |   2 +
+>  mm/mm_init.h                                  |  17 +
+>  tools/testing/memblock/Makefile               |   2 +-
+>  tools/testing/memblock/main.c                 |   2 +
+>  tools/testing/memblock/mm_init.h              |  23 +-
+>  .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
+>  .../testing/memblock/tests/alloc_multi_api.h  |   9 +
+>  33 files changed, 1373 insertions(+), 179 deletions(-)
+>  create mode 100644 include/linux/extmem.h
+>  create mode 100644 include/linux/kho/abi/extmem.h
+>  create mode 100644 mm/extmem.c
+>  create mode 100644 mm/extmem.h
+>  create mode 100644 mm/extmem_kho.c
+>  create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+>  create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
+> 
+> 
+> base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
 
-> +
-> +#include "ti_sci.h"
-> +
-> +/**
+-- 
+Sincerely yours,
+Mike.
 
