@@ -2,99 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B1F606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E3060A2609
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kjUY48Qt;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EbWKXkr+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0C8OFiza;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Pm4ma684;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DdxDP7dT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=; b=kjUY48Qt/VU0exxNr+82+KgAtn
-	VNp8U8ODdIVREiI/yTrKpSG8q63hDKig38OZ+ie7gGiH/N6UWMNvRMVXaL0nCqDIcDnPwwty6DF6b
-	+DT8LzSKjhnCw81XC9dBiLSRjfaCjLphTQfrNRXd6RcH7uYIlCosPlXLKUs+2SyBUsg/68iGU8dfp
-	3V4xzNs9GspQ+uCwTwmU50NI1CyYx1SaWmal7Qj/YzpntDFmjlKs1vW33PSnve3FFpmOBgbcnFZd0
-	FlpoMKLT0F4JPRlVOuRewHALOy+at9nYhBVYermEL83j1OifopguhzztJWESRndSCMT9UAOGvDp/L
-	811gMCbw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:Cc:
+	To:In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date
+	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=KOV24W197M/sBtnpp/wt13Wo7ryTvGhGHHru/gcZJnc=; b=0C8OFizawbhH1b
+	uhVbxPtP+YJMxEJPoeVEPYc+GZ/LeGA4LJghZY9TB6dQkfyh3Q4eY42A6+Gyt5qpciS41Ew/8VxgN
+	VQ7T3IFxtWb2XNyAPV+VQbD/M21qYbZPz18b378DSBcv0Ar25Vb61pXiYOgxlTOGCdUUUqhpREvP8
+	TkUvTdzFEc163Wm2kTm3ejkuj3Drx4ySi2/sFYj7l1KMgHNcyFlDLEflfZRwhcIgtxzXPRAZ1uWl6
+	e6LCqxbWxMM+dvFL3Wmx7wdnQOIOmDh1GfXYV87HyGgGijSVwi+vFS3qzmahhaYYVwRWpIG/4MOyf
+	WIQnUBNI6NPYQbXtM3Aw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmQa-0000000C0Mr-1IOV;
-	Wed, 02 Dec 2026 15:39:28 +0000
-Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
+	id 1xYnBw-0000000C9Xc-2GHr;
+	Wed, 02 Dec 2026 16:28:24 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmQT-0000000C0MW-3ySS
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:39:27 +0000
-Received: by mail-pf1-x42a.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so6393368b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 07:39:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796225961; x=1796830761; darn=lists.infradead.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
-        b=EbWKXkr+Ct5rnfurq858Im/yTO2imdapYXwHIKRikoK56dSK/7VzHUqFiu12uYwJHj
-         oowUVkx0YxPI2m5/tjl6hkTQb68U5/ZcfBCrzEtVceTlO/PcmkvaNN5tBlocvGtg8e8l
-         0dOMmnPoPg7j/riYjAwOPH/NX4v+vm9Tl8FVAtY/ET+kcqzxt1aMB2i/5h89fjoEYiwJ
-         7FcT3Ve6icoXjRaJUKdoJHnwOV3ABFERF8/oeCHRfjYizL5NGR3NzNpP9n0BnN9AHDso
-         Bc0q2Y5/e1EAu+OIUqcq9thcOGDFMzQCsn5nEthFMXiBNioEIEAR4LoKNJ1Nxe16MRte
-         jMSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225961; x=1796830761;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
-        b=nzi68PWt2hmXHge1vHTfio3G+tCfsZXoIpX1k/DZMGQLj3DFKzbziGRwhNHWU3PGtS
-         WnEMkaWZbdnwRFawgba5G9G70SbgAKZPTVRXzyA3U42EfCie9MLS12YUCI7docTw9jQ8
-         mpEGE6gHlG1ENf5wW/4g7J+HBCxhz7EgSmbEviZWQFsCQf+za0v1a/PaY5jzWTgh8xRe
-         Q9dmlc0zHRCLfd6/Wzt81oslPhwozGfhSsLU0Yl4z2hiuCQd+Qzomfz7OfOTEXJXwuvT
-         hs3x4Gnm7xMwxnOcoo4ltU0/0A/UWMU94KqgkZSCsXYeohHNPOEIL4eSO41Ac04V6N/U
-         MvtQ==
-X-Forwarded-Encrypted: i=1; AL+hErHU+MejefUPf5KcanwQWeUyNoHx0Kjuzp4iK25/tXq85AjBUUoSym8v2YsWpNOXwCix7IZFdCzQwAMuUCo8loBY@lists.infradead.org
-X-Gm-Message-State: APuU4Z/dXASC1WO6BZL5uN0xkAgjra+ajD17uzSXRe7V13IHqQDLrj2r
-	nA3YrO8yCW9K03inR4vcsxDQOxvoAAbD/KB2K1cIQVc9exdg0zzIS+T/e08nPmjVW5s=
-X-Gm-Gg: AZFdTZe3MKVX2ziCNqARMHScEH62cBSFzuB8WavyMGsXqUI5rr9BOybpgS8YsNxfURo
-	JeP3R9DL4D7z2KmkBsbwQ3D0HRSAUR2UI1pgczB2iB2vDWkOpFus2EOuwzYwsHewrfiPP9WAv1o
-	Oh+8HkdfJy59SvRpdatn4EhQwtJf16w6y8/5MKHU0VFrEAhrjlO8gvUGFlfuZlcmt+OPBq/ouYs
-	0X6uP5MUEwFEuyhHiNfz0fF4Iw+TBjzdkA8WqlRo5b7Tt64Wv27W3zvBiAyS4xOskBOSP2CWz8K
-	3fr0HCKknBkHcMG5xB03Khhw/rTcYGv2/iuB30T+h8eM3RBn+K09J+atXpqGlMnHv28zm5F639b
-	zZx6CUZfM3fXrGUXlIoOZp3wN8gz7JH5MlfRYzNY0YH/CVB2zgqmAlfq8dRfFbZQ735P0Ft3BO3
-	piYhs0xbdmRRzRGJN2/knMoikViwoN2MTuprlrKV35+jeVJ49d70M/8MfY4EvO+cRWqmGUk4fKN
-	CHDPRD7H56cONZJWrF38AYIpM4hQL1uDRrRwyfU7cAcHiaQ/75VvJbYrkiDtD8/c1oHRxqcxqnF
-	B8P6XHN9AvfsH+WRzpwzX4dPzOA=
-X-Received: by 2002:a05:6a20:244f:b0:3e0:c102:33d8 with SMTP id adf61e73a8af0-4014c253b58mr46364770637.56.1796225961088;
-        Wed, 02 Dec 2026 07:39:21 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8c87343fe6csm22501802b3a.37.2026.12.02.07.39.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:39:20 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Andrew Goodbody <andrew.goodbody@linaro.org>, Ettore Chimenti
- <ettore.chimenti@linaro.org>
-Cc: Andreas Kemnade <andreas@kemnade.info>, Christopher Obbard
- <chris.obbard@oss.qualcomm.com>, Roger Quadros <rogerq@kernel.org>, Aaro
- Koskinen <aaro.koskinen@iki.fi>, linux-omap@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 8/9] ARM: dts: omap: dm8168-evm: Correct SD card pinmux
-In-Reply-To: <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
-References: <20261102-patch-ektor5-dm8168-dts-v3-0-9bd6d1d128f2@linaro.org>
- <20261102-patch-ektor5-dm8168-dts-v3-8-9bd6d1d128f2@linaro.org>
- <20261201171619.4193809.khilman-81486b70ebc0@baylibre.com>
- <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
-Date: Wed, 02 Dec 2026 07:39:19 -0800
-Message-ID: <7hpkvjofo8.fsf@baylibre.com>
+	id 1xYnBu-0000000C9SQ-1lbW;
+	Wed, 02 Dec 2026 16:28:22 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=References:Content-Type:Cc:To:
+	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=KOV24W197M/sBtnpp/wt13Wo7ryTvGhGHHru/gcZJnc=; b=Pm4ma684Y6hlDZmlCCnA/ckQzq
+	/m/FjZpwgOg+9E6zgnYDVLE0G/2A0zgqR95S2uXvxUiPV4MYot1WnEC4e69FGM8c72Tidzg6RROCL
+	CePB0R+r8zMkg4BjsGfADacrBEXV9++VzzG5NsCxmS+yfGoHWbBC0EURkEVGWWtl/j2/JZf4o9+0R
+	5LMNflDKO/dVv0R554keMdvhb3r6tHE1iF0oYfj5MHjfkte82eDkGOJyJKQHM0x4xNczL5YJ72mp+
+	+HRc7sGKMlxykFdrd3e8cbJK9zfOhgnE8G1wn3k74YaRB2jZmIcLqmLyP8gzx+jNaLgEtzcqr58fj
+	X7QCF/3A==;
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYnBp-0000000CUDK-2vkK;
+	Wed, 02 Dec 2026 16:28:20 +0000
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162814euoutp023bdeefba9590df9655357d8104b78970~tfKmmLGB_0093900939euoutp02x;
+	Wed,  2 Dec 2026 16:28:14 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162814euoutp023bdeefba9590df9655357d8104b78970~tfKmmLGB_0093900939euoutp02x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796228894;
+	bh=KOV24W197M/sBtnpp/wt13Wo7ryTvGhGHHru/gcZJnc=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=DdxDP7dTN9zuWgYMtIWhTfOCNkGNTPMwhytwzu2vtItJ8gLLgc4HmIqBoDxkZsAMo
+	 nlK/I0NOO2AevwG/uWne5P+oQ20ZAJ5iTER3rJDMEPkDcSyt+vF8M6kAVxSnNhbaJ3
+	 PApoDQAJk/t0TUYawLGU690Df74AjH1Z1LDkfUXc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c~tfKmUkNrE1064410644eucas1p2S;
+	Wed,  2 Dec 2026 16:28:14 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162812eusmtip2eb9dfddb2404511ac85678ca5d99c150~tfKkrEMex1198511985eusmtip2p;
+	Wed,  2 Dec 2026 16:28:12 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Wed, 02 Dec 2026 17:28:00 +0100
+Subject: [PATCH v9 02/16] dt-bindings: display: starfive: Add
+ starfive,jh7110-hdmi-subsystem
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-jh7110-clean-send-v9-2-6e546abf0ee8@samsung.com>
+In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+	Sadhasivam <mani@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
+	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
+	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
+	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
+	<cristian.ciocaltea@collabora.com>,  Conor Dooley
+	<conor.dooley@microchip.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4416;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=0+rVNAPWZBI8Vll/xNQsqA3tN6e8F/Bknl//bFgCCpU=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuItHBjw1E56pmbV/udiSFcqsKx3vd+ga8GcFTNlVy
+	uq0yqWwo5SFQYyDQVZMkeXsxmgjyX8MT8uPP/4FM4eVCWQIAxenAEzEayvDf/94U7t/r4QZv/yu
+	DHJ5lBbx/NHxm5f+zl/VN6+vwDrQfT7DX+k7e4v9rmV8vNS486Ram+jGLRmeK+Q2x0598tfcePv
+	EpRwA
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+	<CGME20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c@eucas1p2.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_073922_277467_D6412AE7 
-X-CRM114-Status: GOOD (  12.48  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_162818_660979_29CBBFF5 
+X-CRM114-Status: GOOD (  15.39  )
+X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,44 +130,140 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Andrew Goodbody <andrew.goodbody@linaro.org> writes:
+Add the dt-binding for the StarFive JH7110 HDMI subsystem.
 
-> On 02/12/2026 01:16, Kevin Hilman (TI) wrote:
->> Ettore Chimenti <ettore.chimenti@linaro.org> writes:
->> 
->>> From: Andrew Goodbody <andrew.goodbody@linaro.org>
->>>
->>> The SD card lines use external pullups and so the internal pullups need
->>> to be disabled so that they do not cause contention on the lines.
->>> This bug was revealed by correcting the effective bit mask of
->>> the pinctrl device. Use the correct macro for DM8168.
->>>
->>> Also fix typo in comment SD_DAT2->SD_DAT3.
->>>
->>> Fixes: 86800ffe84055 ("ARM: dts: omap: dm816x: Correct pinctrl register")
->> 
->> This commit id doesn't exist upstream; it was probably from a local
->> tree. The commit with this title is:
->> 
->>    158ecce9c32a ("ARM: dts: omap: dm816x: Correct pinctrl register")
->> 
->> which was merged for v7.1. I've applied the series with the Fixes: tag
->> updated to point there. Could you confirm that's the commit you meant?
->> 
->> Kevin
->
-> Yes, that is correct. My apologies, I must have taken the the hash from 
-> my working tree.
+The JH7110 HDMI IP is a monolithic block containing both the digital
+controller and analog PHY in a single register space. This binding
+defines the parent device, which holds the shared register map, and its
+two children: the PHY and the controller.
 
-Thanks for confirming.  This series now queued up with that minor fixup.
+The two have separate resources. The PHY takes the 24 MHz reference
+clock and provides both the pixel clock, which the VOUT clock generator
+routes on to the display controller, and the phy the controller uses.
+The controller takes its clocks from the VOUT clock generator. What
+they share is the register space, which the parent maps.
 
-Kevin
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+---
+Depends on the PHY series, which adds starfive,jh7110-inno-hdmi-phy.yaml:
+https://lore.kernel.org/all/20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com/
+---
+ .../starfive/starfive,jh7110-hdmi-subsystem.yaml   | 95 ++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml b/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c5b0b4deb702371ab1ffb40ccdb312dda9940ac
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
+@@ -0,0 +1,95 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/starfive/starfive,jh7110-hdmi-subsystem.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: StarFive JH7110 HDMI subsystem
++
++maintainers:
++  - Michal Wilczynski <m.wilczynski@samsung.com>
++
++description:
++  The StarFive JH7110 HDMI block is a monolithic IP containing both
++  the digital controller logic and the analog PHY logic in a single
++  register space. It sits inside the video output subsystem, which owns
++  the NoC bus clock and reset gating this region and the power domain it
++  belongs to.
++
++properties:
++  compatible:
++    const: starfive,jh7110-hdmi-subsystem
++
++  reg:
++    maxItems: 1
++
++  phy:
++    $ref: /schemas/phy/starfive,jh7110-inno-hdmi-phy.yaml#
++
++  controller:
++    $ref: /schemas/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml#
++
++required:
++  - compatible
++  - reg
++  - phy
++  - controller
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/starfive,jh7110-crg.h>
++    #include <dt-bindings/reset/starfive,jh7110-crg.h>
++
++    soc {
++        #address-cells = <1>;
++        #size-cells = <1>;
++
++        hdmi@29590000 {
++            compatible = "starfive,jh7110-hdmi-subsystem";
++            reg = <0x29590000 0x4000>;
++
++            controller {
++                compatible = "starfive,jh7110-inno-hdmi-controller";
++                clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
++                         <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
++                         <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
++                         <&hdmi_phy>;
++                clock-names = "pclk", "mclk", "bclk", "pixel";
++                interrupts = <99>;
++                phys = <&hdmi_phy>;
++                resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
++                starfive,vout-syscon = <&vout_syscon>;
++
++                ports {
++                    #address-cells = <1>;
++                    #size-cells = <0>;
++
++                    port@0 {
++                        reg = <0>;
++
++                        endpoint {
++                            remote-endpoint = <&dpu_out_dpi0>;
++                        };
++                    };
++
++                    port@1 {
++                        reg = <1>;
++
++                        endpoint {
++                            remote-endpoint = <&hdmi_con_in>;
++                        };
++                    };
++                };
++            };
++
++            hdmi_phy: phy {
++                compatible = "starfive,jh7110-inno-hdmi-phy";
++                #clock-cells = <0>;
++                clocks = <&xin24m>;
++                #phy-cells = <0>;
++            };
++        };
++    };
++...
+
+-- 
+2.34.1
 
 
