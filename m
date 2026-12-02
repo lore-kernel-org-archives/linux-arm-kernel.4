@@ -2,80 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86590606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 03:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D8C606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 03:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tVqvLQd8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOsDFjmF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BdkUkXc2;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=erX4xRSD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=HUulmf2joHlZuynAeSDDYRAyCIrtoU3eBFvUOd8Bc+w=; b=tVqvLQd8wuZR3T1+kA+0J80eEk
-	Q2gXjVYHxwhh5F55V5VNCUKTwQjrPhA2daWo6V/b4WLZ/Hb/4IM5pIuzNM9KYuigLcmbHJXwS5LO8
-	6W+yfgoeX6qQMRHe6hq0Wp+wGADFY7lqhr6UA/Q5IeQnkJ67kpr/z8bYGZ53xXDPvzS1J8Qi56+1A
-	oT64p0+vOXQbHEP6N5irD9M6kmOCB5XfHS1GXKOYIHHCl/7F3/RIhVuNkFIbFVU6P/f/VP/nwWC4T
-	ejbllIuyWYmeVOgTkWEgwzKbzJKzNfgRYI0QKLZO4SbwhTknxVWeJ4QzDewVgTYv2fZKPdEEMYk8y
-	LHxwQNKw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=; b=BdkUkXc2DvAa4i
+	u0ADW+UVL3OIH4hBBCD/JfJksj+y8BGZr7rtdgSjVQKXjSFIyEARtFNfss79tx0NMc3NEfZ7v3Dhk
+	cywNE5RgQf0vmWeWYNG0qsnyZzAiaZrSXaHeg6BwjZ0u9jmRlkFztUSufXEZVTBsKEoOXeKiY7vTy
+	eCQYGPuDqzctkfCbr1Ddjz6r8f7YJGKhQJYngh+Q40QyE1A9l0WiignW2GMRL9C5yVmoDLf6DPHp3
+	3M6A7z2+yEozHaBSit71WJ4pM1fFSds90Eoo2D2VwGbU/rwr9z/OV19gz6Sx+S4LM+QanFk66FU1X
+	m118bWOWwq/MhqHdPcyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbMS-0000000A8gz-49OA;
-	Wed, 02 Dec 2026 03:50:28 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYbSb-0000000A9O8-0h6w;
+	Wed, 02 Dec 2026 03:56:49 +0000
+Received: from mail-southcentralusazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c10d::3] helo=SN4PR0501CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbMR-0000000A8dd-04hm
+	id 1xYbSY-0000000A9Nj-1DJY
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 03:50:27 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 96E414197C;
-	Wed,  2 Dec 2026 03:50:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304141F00893;
-	Wed,  2 Dec 2026 03:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183418;
-	bh=HUulmf2joHlZuynAeSDDYRAyCIrtoU3eBFvUOd8Bc+w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XOsDFjmFOawHRDCl52hsFa8yX2/oe62t1OqwzbuxllrP0Ksb8KFxFxnxXFBCJ3seH
-	 OpT886Bt+Af9vclpY0acqdOrJpxL/zXTMIRaaJb0SChGdw9hKBMtymEnfCpe11/CR3
-	 xZ/4e+x+sEdT2Ha/xMfaVxBGbWBDsgzAaIF4DEz/9DU3EtLGVclo+hnFe41bQazug/
-	 /a0HSpnYoMlTaMoc5EHqUYUprWXAK3g/4QzSnHZaNkBR/bMDCIYussl5E9Vq0cHvg4
-	 j1hJJMm/qrrmPJsQevp9HhfaaksU/7lclrEz5jZdc6bH5WIxsygWJEIdhtSXbJZGsK
-	 MyN0bMk7qdtzw==
-Date: Tue, 1 Dec 2026 19:50:17 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 16/33] KVM: arm64: Set up MDCR_EL2 to handle a
- Partitioned PMU
-Message-ID: <aw-VeT2KvcuBsjHG@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-17-coltonlewis@google.com>
+	Wed, 02 Dec 2026 03:56:47 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gh2zj8ky5rdxAcPkFi0CB3O+9Lh4qVfBkfQOPYffrNdNm/z9Xv2Kek1vk4lLvmh3w/7KbFl+vNuWgH4KX/LOiTmVg3iwHMq9E5L0TB6HMDoa2vsDSqyVFbuwZ5MMhrt7i1oc8ljLghZcD5+QwWtv1iwpAPd0vLIzDFL8QmToz85F8RLNFi9Brk3aDALCB69eq+fksd3uV7kKZAt9uEMGowkGNNgUsuWo4EprJi/HDArJ2Zo0CUZePihrwxHv9WWpXKT7CkaI6BzFzhEoACTkYJTvlME46vU+RALGfb26363VxGXkLbygjGp8/bT5AY8d8VKg2Kogq9w/T0EscX7kQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
+ b=LX7tVBfLaw4iVW3ZpNhepC3QqkqcWBvbp3e2xSFbI6wSYTp3g6Px52i1OhCwQnYpIiIwqxd6J3H2o6NhoyCaGhaqhgSqOJ8Rm5FVSp88wcHYnRlCcQlbiD6W/7fLyG81b5ofbpB9JWKOcgkG6KVxW2VFHqe9TkY2DGDVKjI6bnIGbrleQkMkFU+VtJoY3PhgMQCKuDka4Y++GBQydR536AeMWRfOVW27ZAplQVorVhzZ95B/bo4ga6hA+cF+qExhCKaaY/4JGMVVKx19ze8HTm+AJ1XUFKtrLv67+jz556ZXVR7Q9mXBcA5fXGvl2P7gwS8imqEjisScPAgwUtgRTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
+ b=erX4xRSDhc/H+nNSR0iwpAo4jEUdrvACu6c2ca7UuA7o0E9HueOvmtU8huq7TiK4V2r4UyEuop7F0opNVI3J+VLyleIjCGv5jPP+NJCQ8AJk+QCvZcdAdWqoUG1OLGoQG0KrTJaRQSnH+atAsC4DHGxxABlrEVKoD3DM1SPu76kDLr4XiaRmRzxerduqIslVIaCyttbXB/paplrXYFGrIWiSTXyxO6PNT/2ZV5g+zGBPr7LNq5zZToDzlc3x4x3DxvPzuUFdPcVzP1oCDfAUvKEw9aPGhZ0zb/f0Sw9HbZRED+kz3R5UEKD4PrPMxd2pHGg4bDVtoJOhCHLDNKbCRQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by FT1PR12MB268176.namprd12.prod.outlook.com (2603:10b6:170:3b::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 03:56:40 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 03:56:40 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: Thierry Reding <thierry.reding@kernel.org>, Will Deacon <will@kernel.org>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, llvm@lists.linux.dev
+Cc: Krishna Reddy <vdumpa@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ linux-tegra@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org,
+ Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH] iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
+Date: Wed, 02 Dec 2026 12:56:08 +0900
+Message-ID: <5tkbn5f8TCyEvQByV1C01g@nvidia.com>
+In-Reply-To: <20261125222433.1442338-1-elkin@google.com>
+References: <20261125222433.1442338-1-elkin@google.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: TY4P301CA0049.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:36b::7) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-17-coltonlewis@google.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|FT1PR12MB268176:EE_
+X-MS-Office365-Filtering-Correlation-Id: d55dd611-5f99-4264-681f-08df5028456e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|10070799003|366016|1800799024|376014|7416014|11063799006|18002099003|261009223027099003|22082099003|56012099006|261102123227099003|261021121427099003|261026140227099003|10067099003|261028144727099003|261021123027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: yCPHV8pWdoMniFKXHTBwvwDBJp51txAi88LudeZBi6HMst0BJOxXi09Bj4oZj2kMv0nktszbXOtFjTTjOoR62wOHssAQ1lgv1ypNmmOOpWTJW7JoFgDEpGVWFACs5ZXa472p3usWaSbDLHL3bPFIZjq0qqAflnKwAw0dPqpoNmSJU8R4ti/xiRdNMM2iToeyvo/cVfWwvK8J0pzmlEDd4vgypeJzNggfkyXNEti1oDZ4hm0oW2QtGIUsCyxAAfcXiqX2nccSqfhEi/Xii8Zu0qmdZd+Pwkd2wLUepFRz935AVjMrFi9Cd3k/0l2i1QP5pG8MJxFl2xTMVwO+FMkG1ALgUoCvh7z66RI6PWPP8Mm1BaxfDfAiSJVQ5lAS+kwc7agmJKR/WkpfP0uwv5x2Yu5SYii+sN70YJo28xQfeXE8zvqSnetou2xp6F88DtKr033xx//9o3vsiD37sW9wy9cb2dj/KQvn82wWt7y7/Gcy4ijzrXQAMLkpfkK5U9vb0PNseOJH+6ajUHey+gTqL4oNZ0YtAYbTkPrx7kdxBJgvl9uadvXClmDT7gSbaBpwq/2VKIq4EEpDY8VPPWobghsOUJakoKo9MYoprG5xxrpXaM51cC0bAPZ9BeHKn8tLExiNL5F618jlsh0xB3tDdFgZa+jpNrrxiBpYwhcs6dM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(7416014)(11063799006)(18002099003)(261009223027099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(10067099003)(261028144727099003)(261021123027099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RDk4UGRTalJESSsxcVJma0pJSDVJSjFIeDZFK2VFTWIzMy8ycG9oSElpdVdl?=
+ =?utf-8?B?Ym14VTNoUkZZRFdsZThsd21PRW50T0cyVU8vNTlhNmFNWW82U2RBdk90Z0V0?=
+ =?utf-8?B?UG9NMkJKL1pzWDVqZUpINTEwcW83NzNJUEZHc0NXRVRnVFZHQjdvaklLaS9Q?=
+ =?utf-8?B?ZWVqdFAxN0ExVmhWSm5RU2pzK3FJUkttZ24rWW5WenJvaGlKY3g2RUYrQXF4?=
+ =?utf-8?B?M1NVZ2Q2Y2dBcUxiMmVaV25VdWFtbXVMWkFFbHRmblhDaGt1M0d5b0cycmg1?=
+ =?utf-8?B?ZURMcjkvRktGQjIxVmMvekV0MTIyalorZnpnRXB1TzQrS2dIbEVPSXdMS2VU?=
+ =?utf-8?B?Q2crQm9lU25aZ2tnclR6V0xnazZFM0s0T2xKQTdGMFpycGw1YUJ4ejIwVmxk?=
+ =?utf-8?B?R0J2eENIVEpFclZlTVZxZUNLOE4xaVMrbm1HU3MrV0hpUWNTQ0o4cFJTaXBo?=
+ =?utf-8?B?Q0xLVy9PV2xNTDRBamNUVHZsUVFKRDAzT0VjTkJqUkY2cmQwUkFnTWcxSzUx?=
+ =?utf-8?B?ZEdYRmNPK21TN2VCNkZOQnQ2MVVHcmk2bnA5YURqZUszY3ljR2JvdXQreklx?=
+ =?utf-8?B?cjEvWXVuM0tzMU1mU0tBUHl0VjBxQk1SZldESlhhTnd4ZkcrbWNmOEJLZXFU?=
+ =?utf-8?B?K3pIcnYwQXd0U0p2c2Q5RU9uZ1cyTHNIdW1vc2U0T0UzaUZIK3BPQlpFYkNG?=
+ =?utf-8?B?NWRWL0FscUg0b0NGUVJFSHZwSlBMWnZLNEsvcVR3ZFhhdFZNbXl2NnVBOVJv?=
+ =?utf-8?B?SVpXajV5Q3cvbi9tNHg5UkxzTVQ5aGwrRzkvUWxvWTJVeDJFK2Q3MDdHQ2Zx?=
+ =?utf-8?B?R2I5WlloZyt1dm1jb1JLd3NLdmhseDVnK2xEZ2ZyQ3N2Y21RaU5DWFF5MDFs?=
+ =?utf-8?B?bHdHbllEcERhblp1Qk5DUURoRHhWL2kxOGJNQ0hHTW13M1VyWi9iM1c5K1Vz?=
+ =?utf-8?B?Sm9SK2Y2ZWxBVW9TRUUySFc3RzBVRUU4eGNsSGJHVTFTRThsUElXSXVnNDBo?=
+ =?utf-8?B?ZmhjMzd0OGgvWENHM0ZCcWY5T2IrVmZJMjUwZzZpbkVmWVo5NTZyUG8vQmpz?=
+ =?utf-8?B?MFowTitDQXNmSkIrb0V4aEdJM0tFWEVDR2dNZm9Sc1VYU3VObWlJaDdJTDhY?=
+ =?utf-8?B?TDEySXI0K05vdHM1MHRNdWh3K3BOcGdkZ3RTc3VIMXRLODJqcnA0SGVSeU4r?=
+ =?utf-8?B?dkVkYmxvNlJETmNTVXhaQjJSNWVkejN6SWkyQnlBYzBsN1NZZzEvNVQ4c3dY?=
+ =?utf-8?B?WFZoNFlpanlrckViQ2VySGhxV0hBbWtRcjNPSXI2ZUNNTmZTdlZvbFF2LzVX?=
+ =?utf-8?B?NWpsVUhDK1ZFajdRb0lFWnZHUlduZmdlZVRZQytOM0cxYndiWE04S2RTa1lw?=
+ =?utf-8?B?ZVFwUnBHWGtWbzFCYk1mMmR1Z3F0NGEzOEJ1d3RGc1ROVlVvZ3FCK2VzSi9t?=
+ =?utf-8?B?WTk5c3BJMWNya3R2eUs0WjdZZ2JXNGc0Y3UzaGQ4S1ZlS3NZZys2ZFEyd0lv?=
+ =?utf-8?B?WlNKd0hKdm1FdU56MjNSbXcyWjhTc082aDkxZHFsekY3U2R2dTFsb2g2SXhQ?=
+ =?utf-8?B?cmd6R3lPREpyRGdBaG9xeXhIK0RuQlluSElFMXFGYkJreWx3eEkwc3pYNkVp?=
+ =?utf-8?B?YjJvWFZQdFVabU5IWnpCVmx1MEV1WlVtUnBxcURLSVVZbGU4RDYzR2dPaTNL?=
+ =?utf-8?B?V1BYdmxqekpzTnNYeUVZWUFiOG1Bb1V4ZXF6ODc1akd3M0p5NXkwRjBDQTJi?=
+ =?utf-8?B?OWZYaDNGRXN5d2hlVmRSVUpKS1ViN1BFRVVJNC9UY3ltSEswWnZnVU8raFlY?=
+ =?utf-8?B?ZktWZ1BERjRMeDNXeTJmZUtiZUxLUHRiUUIydXhReEZ4R2d3M0xhUDN1RWxh?=
+ =?utf-8?B?anloSG16aFJFeExVdWlFZFRzKzB3S1Z6MmZpZDlDMWMyZHNPK3daSUJGZExq?=
+ =?utf-8?B?dlZiTlJlZ2Z4aUp3RUhleGk1S3ltM2VTUDE4Zy9BaVNkb2pDcmVnOHcvK1FB?=
+ =?utf-8?B?aGJNbVNKUGh6bjRIeDU1Q3ZJQVZhZGp5eVlxcThmUXcxMGY5MFJGbEZ5NThx?=
+ =?utf-8?B?aWNHeTFTOVlaandUeU04SDdUOFQvOXNmcmhmczM0bEFpOTR3Y2Q3NHBrUk5B?=
+ =?utf-8?B?cEJabDhpSTZzcjZMb2NHZlRyZ0Z4QmdGZUJKNWhaZUk4a0hBdEM5bVpmWCtD?=
+ =?utf-8?B?TEtsYWZOeUpmSUpSLzVYZGdseGUwbFVlak1IQ3pmVVF3RVlCSW1SMUVhYTcx?=
+ =?utf-8?B?Qm5FdWtMb2tHZUd0d2JDR1hRVXRualNYamFOdU5TdHRyeCtMdlR0Z0xkdjJa?=
+ =?utf-8?B?M2IrcVNDeFF3NHpRK0hjcDRRaW1IZmxxTWpnNWJpUU84WTNpTFl6SXdEaHVD?=
+ =?utf-8?Q?CYqm8BWD5Qj8kjkoYI++TO2FLWGMG6zz0U0FhjwMdbHfE?=
+X-MS-Exchange-AntiSpam-MessageData-1: VQB25NVl4RpAww==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d55dd611-5f99-4264-681f-08df5028456e
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:56:40.6533
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sPQdWvu4n+zHU6uet1y3dggdrun+5+w9eXgjUz5hpFcfQTEwJSaKq3+sCYeH8c4iAQDvrxPujAu0YQbtZn6kfQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB268176
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_195646_355044_6C46F5D2 
+X-CRM114-Status: GOOD (  17.13  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,183 +157,61 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 19, 2026 at 06:51:58PM +0000, Colton Lewis wrote:
-> Configure MDCR_EL2 for a Partitioned PMU in kvm_arm_setup_mdcr_el2():
-> set HPME, HPMD, and HCCD (plus HLP on FEAT_PMUv3p5 so host counters
-> retain 64-bit overflow width), program HPMN to the guest's general
-> purpose counter count, and clear coarse-grained TPM and TPMCR traps when
-> FEAT_FGT is available. Protect MDCR_EL2 updates with local_daif_save()
-> so GICv3 pseudo-NMI PMU handlers toggling MDCR_EL2.HPME cannot race with
-> kvm_arm_setup_mdcr_el2().
-> 
-> Update kvm_nested_setup_mdcr_el2() for the two nested execution contexts:
-> - Nested guest context (is_nested_ctxt(vcpu), L2 at vEL1/vEL0):
->   NV_MDCR_GUEST_INCLUDE already propagates L1's virtual TPM and TPMCR.
->   When L1 sub-partitions its counters (vHPMN < nr_pmu_counters, so
->   kvm_pmu_hyp_counter_mask(vcpu) is non-zero), physical MDCR_EL2.HPMN
->   still equals nr_pmu_counters, so hardware alone cannot stop L2 from
->   accessing L1's hypervisor counters (vHPMN..nr_pmu_counters-1) or
->   reading nr_pmu_counters from PMCR_EL0.N. Force TPM and TPMCR so L0
->   emulates 0..vHPMN-1 locally and forwards hypervisor counter traps to
->   L1.
-> - Nested hypervisor context (else branch, L1): under VHE, both L1 vEL2
->   (physical EL1) and VHE host EL0 (physical EL0) run in this context
->   without exiting to L0 across ERET and SVC. When L1's PMUSERENR_EL0 is
->   0, hardware traps EL0 PMU accesses directly to L1 vEL2, allowing TPM
->   and TPMCR to stay clear for untrapped L1 vEL2 access. When L1 enables
->   EL0 access in PMUSERENR_EL0, propagate L1's virtual TPM/TPMCR (and set
->   TPM/TPMCR if L1 sub-partitions counters) so VHE host EL0 cannot bypass
->   L1's traps or vHPMN boundary.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+On Thursday, November 26, 2026 7:24=E2=80=AFAM Elkin Cruz wrote:
+> In nvidia_smmu_impl_init(), smmu is reallocated with devm_krealloc() to
+> embed it within struct nvidia_smmu. When devm_krealloc() moves the
+> allocation, the old smmu pointer is freed, leaving nvidia_smmu->bases[0]
+
+I would add "the assignment to" here, that is:
+
+  leaving the assignment to nvidia_smmu->bases[0] dereferencing the
+  invalid pointer.
+
+Otherwise
+
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+
+> dereferencing the invalid pointer.
+>=20
+> Read base from nvidia_smmu->smmu.base instead of the stale smmu pointer.
+>=20
+> Fixes: af9da91493e5 ("iommu/arm-smmu: Use new devm_krealloc()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
 > ---
->  arch/arm64/kvm/debug.c  | 41 +++++++++++++++++++++++++++++++++++++++--
->  arch/arm64/kvm/nested.c | 35 ++++++++++++++++++++++++-----------
->  2 files changed, 63 insertions(+), 13 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/debug.c b/arch/arm64/kvm/debug.c
-> index 89c9fb0cfeee2..a1cb4c076bdb4 100644
-> --- a/arch/arm64/kvm/debug.c
-> +++ b/arch/arm64/kvm/debug.c
-> @@ -11,6 +11,7 @@
->  #include <linux/hw_breakpoint.h>
->  
->  #include <asm/arm_pmuv3.h>
-> +#include <asm/daifflags.h>
->  #include <asm/debug-monitors.h>
->  #include <asm/kvm_asm.h>
->  #include <asm/kvm_arm.h>
-> @@ -37,9 +38,10 @@ static int cpu_has_spe(u64 dfr0)
->   */
->  static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  {
-> +	unsigned long daif;
->  	u64 mdcr;
->  
-> -	preempt_disable();
-> +	daif = local_daif_save();
->  
->  	/*
->  	 * This also clears MDCR_EL2_E2PB_MASK and MDCR_EL2_E2TB_MASK
-> @@ -53,6 +55,41 @@ static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  		 MDCR_EL2_TDRA |
->  		 MDCR_EL2_TDOSA);
->  
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u8 nr_host_cntr = *host_data_ptr(nr_event_counters);
-> +		u8 nr_guest_cntr = vcpu->kvm->arch.nr_pmu_counters;
-> +
-> +		if (cpumask_test_cpu(smp_processor_id(),
-> +				     vcpu->kvm->arch.supported_cpus) &&
-> +		    nr_guest_cntr < nr_host_cntr &&
-> +		    (cpus_have_final_cap(ARM64_HAS_HPMN0) || nr_guest_cntr > 0)) {
+>=20
+> I am trying out new Clang static analysis checks for kernel bug
+> classes, and they flagged this code as possibly buggy. The findings
+> were triaged/fixed and commit descriptions were drafted with help of AI,
+> then checked against linux-next (not runtime-tested on hardware).
+>=20
+> Thanks,
+> Elkin
+>=20
+>  drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c b/drivers/iommu=
+/arm/arm-smmu/arm-smmu-nvidia.c
+> index 2fce4f6d4e1b..a3884966dc29 100644
+> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+> @@ -319,7 +319,7 @@ struct arm_smmu_device *nvidia_smmu_impl_init(struct =
+arm_smmu_device *smmu)
+>  		return ERR_CAST(nvidia_smmu->mc);
+> =20
+>  	/* Instance 0 is ioremapped by arm-smmu.c. */
+> -	nvidia_smmu->bases[0] =3D smmu->base;
+> +	nvidia_smmu->bases[0] =3D nvidia_smmu->smmu.base;
+>  	nvidia_smmu->num_instances++;
+> =20
+>  	for (i =3D 1; i < MAX_SMMU_INSTANCES; i++) {
+> --=20
+> 2.56.1.839.g22a8290db9-goog
+>=20
+>=20
 
-nr_pmu_counters <= *host_data_ptr(nr_event_counters) should be a
-precondition of running on a supported CPU... IOW, the number of guest
-counters must already be supported by the selected PMU implementation.
 
-> +			u64 hpmn = FIELD_GET(MDCR_EL2_HPMN, read_sysreg(mdcr_el2));
-> +			bool hpme;
-> +
-> +			if (hpmn < nr_host_cntr)
-> +				hpme = !!(read_sysreg(mdcr_el2) & MDCR_EL2_HPME);
-> +			else
-> +				hpme = !!(read_sysreg(pmcr_el0) & ARMV8_PMU_PMCR_E);
 
-This bit is extremely confusing. MDCR_EL2.HPME needs to always follow
-the host enable/disable of the PMU. We already have the PMU driver
-publish information into KVM for percpu state, this might be another
-example of where that makes sense.
 
-It shouldn't ever be the case that on vcpu_load() the canonical bit for
-the host PMU is MDCR_EL2.HPME.
-
-> +			mdcr |= (MDCR_EL2_HPMD | MDCR_EL2_HCCD);
-> +			if (is_pmuv3p5(read_pmuver()))
-
-read_pmuver() reads the ID register for every invocation which will be a
-trap to the L0 hypervisor every time under nested. If you need this sort
-of percpu state, set it up in kvm_init_host_debug_data().
-
-> +				mdcr |= MDCR_EL2_HLP;
-> +			if (hpme)
-> +				mdcr |= MDCR_EL2_HPME;
-> +
-> +			/*
-> +			 * Take out the coarse grain traps if we are using
-> +			 * fine grain traps and enforce counter access with
-> +			 * HPMN.
-> +			 */
-> +			mdcr &= ~MDCR_EL2_HPMN;
-> +			mdcr |= FIELD_PREP(MDCR_EL2_HPMN, nr_guest_cntr);
-> +
-> +			if (cpus_have_final_cap(ARM64_HAS_FGT))
-> +				mdcr &= ~(MDCR_EL2_TPM | MDCR_EL2_TPMCR);
-> +		}
-> +	}
-> +
->  	/* Is the VM being debugged by userspace? */
->  	if (vcpu->guest_debug)
->  		/* Route all software debug exceptions to EL2 */
-> @@ -73,7 +110,7 @@ static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  	if (has_vhe())
->  		write_sysreg(mdcr, mdcr_el2);
->  
-> -	preempt_enable();
-> +	local_daif_restore(daif);
->  }
->  
->  void kvm_init_host_debug_data(void)
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index b80d90ede9004..06a535c54b708 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2241,16 +2241,29 @@ void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr)
->  {
->  	u64 guest_mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
->  
-> -	if (is_nested_ctxt(vcpu))
-> +	if (is_nested_ctxt(vcpu)) {
->  		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
-> -	/*
-> -	 * In yet another example where FEAT_NV2 is fscking broken, accesses
-> -	 * to MDSCR_EL1 are redirected to the VNCR despite having an effect
-> -	 * at EL2. Use a big hammer to apply sanity.
-> -	 *
-> -	 * Unless of course we have FEAT_FGT, in which case we can precisely
-> -	 * trap MDSCR_EL1.
-> -	 */
-> -	else if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> -		*mdcr |= MDCR_EL2_TDA;
-> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-> +		    kvm_pmu_hyp_counter_mask(vcpu))
-> +			*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
-
-This could use a comment, because there's a rather load bearing detail
-here: you're emulating the effects of HPMN because the architecture
-doesn't nest.
-
-> +	} else {
-> +		/*
-> +		 * In yet another example where FEAT_NV2 is fscking broken,
-> +		 * accesses to MDSCR_EL1 are redirected to the VNCR despite
-> +		 * having an effect at EL2. Use a big hammer to apply sanity.
-> +		 *
-> +		 * Unless of course we have FEAT_FGT, in which case we can
-> +		 * precisely trap MDSCR_EL1.
-> +		 */
-> +		if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> +			*mdcr |= MDCR_EL2_TDA;
-> +
-> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-> +		    (__vcpu_sys_reg(vcpu, PMUSERENR_EL0) &
-> +		     ARMV8_PMU_USERENR_MASK)) {
-> +			*mdcr |= guest_mdcr & (MDCR_EL2_TPM | MDCR_EL2_TPMCR);
-> +			if (kvm_pmu_hyp_counter_mask(vcpu))
-> +				*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
-
-Why do we need to do this in a hyp context?
-
-Thanks,
-Oliver
 
