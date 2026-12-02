@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBC5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55099606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PqvlAYMm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a/b59yy5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w3NldFaL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRoR64UP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HNsfQRPLBpsbmSDKdconH0e+sZ6/ZnB+LhgCT2AJfzE=; b=PqvlAYMmMsKwI2
-	k85GIMhFUDixX3Y37IvDo1W2POzUNyd6l6OLMuuS6JX55QNnDbKKlS0t7NVeykDtsfFizw+n5mQuC
-	mEvKqULRoiJvzaUM0CWJqHfic29AYM5lMO47K7WNRqzgR0/HHzRhOt1+0efchKffmLva2T67q/doQ
-	up+JH2MT5X77f9rJpbJP0d7uggS5yBxZxsyXZRmpvmijQLaq2xTWCcVtSp98+15cIpjQlgZG7QUlV
-	87+gz4DIYxENiFE3SusTQJzsCytKjXir6npWZMSCr6a1GQTXkRBxm0EOtBXh3P1Cq0Gorp3w9xT0e
-	WxCvJ1oSHYvqoD36c/Nw==;
+	List-Owner; bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=; b=w3NldFaLJyrIJW
+	sj9VKxZy9t38BJpH6eDAkN+aYtrxPCR80Kfp8stOjoROX4O9VOt9sU9SgzOs2+i+NkH8E6rWF432Z
+	EQhqlt3oW+CWhgnUKSnYm01OAeE4IFbb/afgB1/41hA6zNc3rsrvOIP9MITjZdX2MvyIr9p9OQQdH
+	73t3nw3H0HNL3WYFP9KvkPtkiba4iLhFLxQkI88PAOjnoRSmjXBFhK7VbOwYqz3gUp8WixAjqtvGS
+	UHP4J1KBkFTwNgTPSV/twmYFAMVoNUZ4S7TnDDck9yre9vK179mspYceIipj9UV7Ux/00NFzzSVEF
+	O0fQAevemuX9Z/LXWh1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh3m-0000000AvV9-14Fj;
-	Wed, 02 Dec 2026 09:55:34 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYh4d-0000000Aw4D-01OW;
+	Wed, 02 Dec 2026 09:56:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh3l-0000000AvTt-0SMk
+	id 1xYh4c-0000000Aw3b-1luG
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:55:33 +0000
+	Wed, 02 Dec 2026 09:56:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C53BB434FB;
-	Wed,  2 Dec 2026 09:55:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FB811F00930;
-	Wed,  2 Dec 2026 09:55:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2FA6040DF5;
+	Wed,  2 Dec 2026 09:56:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11CF11F00926;
+	Wed,  2 Dec 2026 09:56:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205332;
-	bh=HNsfQRPLBpsbmSDKdconH0e+sZ6/ZnB+LhgCT2AJfzE=;
+	s=k20260515; t=1796205386;
+	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a/b59yy5JTnXfnCYx52Es1mFJt2FaHhO3yaIS0XVLg8IFpU9BGlVGzt5SXwKVAbXI
-	 is/M8XImzRNCC2r2xZBLja7gcxvE9nv9+Zu22gVm0Jx1p9j2aqvj6ws2s+nVLSfy9F
-	 RwN9b1iIcyO/4HUu94PohAN1pnDqLGQRXSOYig/K5EWDGjRzIT+/Xo3pLoDgu/knc7
-	 dlJOGUSZy/f7aozFLzK54Kt++GZ7/DlvVaTm4qolSIYFstLDooebfLQsaIHiyMYVa/
-	 y85buDwF+XLPMeOMyXb/TKrlzguwt68xjXbnpUZ19H0oKHOZaC6hRMO2QCxiJlVBfp
-	 JxlCNrq6u0VEA==
+	b=FRoR64UP+8nwmNvXjUKwqeRMreGPWfSVpzyMuRWE2a+dctU/urSOVoHpdVebx37eK
+	 5CIaUL81tCdhCAidJfNFG0PSo4gEdYQ3cTQCZhUt7LjVWu4Auwtwj0VnBLHbW+hAzH
+	 D0r+5uzYp01OZuWF9a5KJLEX6RVNxViSO26HR9tOqN9lMnUOhCxR10Quf1jyE4cYbK
+	 L93d6hQoxLInvAy7MuUWXPzR20TdcaQw636zfkgR39o6Nj/JFzJ5vPON+NCHxOXhDd
+	 2b3iBpvxjGPtHF5JYSb07KMyHFLjA3LrXngLjzpq1xOvXBUpb9zwFjrG7Vc6/eadsg
+	 3JI6+Q8kJi6Bg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 02/23] mm: Add an allocator for CoCo shared memory
-Date: Wed,  2 Dec 2026 15:24:25 +0530
-Message-ID: <20261202095446.2029567-3-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 06/23] arm64: Zero memory during private-to-shared transitions
+Date: Wed,  2 Dec 2026 15:24:29 +0530
+Message-ID: <20261202095446.2029567-7-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -109,344 +109,116 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Confidential-computing guests may require shared memory to be aligned
-and transitioned in units larger than PAGE_SIZE. Provide a common
-allocator instead of requiring callers to open-code allocation and state
-changes.
+Zero memory at the point required by each arm64 sharing implementation.
+For pKVM, clear and clean the private contents to the point of coherency
+before the host gains access
 
-Add alloc_cc_shared() and alloc_cc_shared_node(), taking a byte count
-and returning a linear-map address. Round internally to the sharing
-granule and a power-of-two number of pages, and share the entire
-allocation. Its physical base is aligned to the allocation size. Always
-request compound metadata so cc_shared_alloc_size() and free_cc_shared()
-can recover the actual size without a caller-supplied descriptor or
-order.
+For CCA, clear after successful conversion because the RMM can modify
+the contents while returning the pages to the host.
 
-Exclude highmem and movable allocations even without memory encryption:
-the returned address must be in the linear map and there is no migration
-support. Preserve task NUMA policy for NUMA_NO_NODE. Defer requested
-zeroing until after the transition, which may modify memory contents.
-Retain allocations if sharing fails or private state cannot be restored.
+Clear the range on the no-encryption path as well.
 
-Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- MAINTAINERS               |   2 +
- include/linux/cc_shared.h |  25 ++++
- mm/Makefile               |   1 +
- mm/cc_shared.c            | 240 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 268 insertions(+)
- create mode 100644 include/linux/cc_shared.h
- create mode 100644 mm/cc_shared.c
+ arch/arm64/mm/mem_encrypt.c                   |  8 +++++++-
+ drivers/firmware/arm_rmm/rsi.c                |  9 +++++++++
+ drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c | 11 +++++++++++
+ 3 files changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 4cadc468d28d..6e723c6eb31b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6763,7 +6763,9 @@ L:	linux-coco@lists.linux.dev
- L:	linux-mm@kvack.org
- S:	Maintained
- F:	include/linux/cc_platform.h
-+F:	include/linux/cc_shared.h
- F:	include/linux/mem_encrypt.h
-+F:	mm/cc_shared.c
+diff --git a/arch/arm64/mm/mem_encrypt.c b/arch/arm64/mm/mem_encrypt.c
+index ee3c0ab04384..25eb67138b28 100644
+--- a/arch/arm64/mm/mem_encrypt.c
++++ b/arch/arm64/mm/mem_encrypt.c
+@@ -17,6 +17,7 @@
+ #include <linux/compiler.h>
+ #include <linux/err.h>
+ #include <linux/mm.h>
++#include <linux/string.h>
  
- CONFIDENTIAL COMPUTING THREAT MODEL FOR X86 VIRTUALIZATION (SNP/TDX)
- M:	Elena Reshetova <elena.reshetova@intel.com>
-diff --git a/include/linux/cc_shared.h b/include/linux/cc_shared.h
-new file mode 100644
-index 000000000000..23ba457b5f57
---- /dev/null
-+++ b/include/linux/cc_shared.h
-@@ -0,0 +1,25 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _LINUX_CC_SHARED_H
-+#define _LINUX_CC_SHARED_H
-+
-+#include <linux/gfp_types.h>
-+#include <linux/types.h>
-+
-+/*
-+ * Architectures may override this to return the granule used for transitions
-+ * between private and shared memory. The value must be a power of two and no
-+ * smaller than PAGE_SIZE.
-+ */
-+size_t arch_cc_shared_granule_size(void);
-+
-+size_t cc_shared_granule_size(void);
-+int cc_shared_round_size(size_t requested, size_t *size);
-+bool cc_shared_range_valid(phys_addr_t base, size_t size);
-+int cc_make_shared(void *addr, size_t size);
-+int cc_make_private(void *addr, size_t size);
-+void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len);
-+void *alloc_cc_shared(gfp_t gfp, size_t len);
-+size_t cc_shared_alloc_size(void *addr);
-+void free_cc_shared(void *addr);
-+
-+#endif /* _LINUX_CC_SHARED_H */
-diff --git a/mm/Makefile b/mm/Makefile
-index 2a3ec53d62ee..a712656449d1 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -57,6 +57,7 @@ obj-y			:= filemap.o mempool.o oom_kill.o fadvise.o \
- 			   interval_tree.o list_lru.o workingset.o \
- 			   debug.o gup.o mmap_lock.o vma_init.o char-mem.o \
- 			   $(mmu-y)
-+obj-y			+= cc_shared.o
+ #include <asm/mem_encrypt.h>
  
- # Give 'page_alloc' its own module-parameter namespace
- page-alloc-y := page_alloc.o
-diff --git a/mm/cc_shared.c b/mm/cc_shared.c
-new file mode 100644
-index 000000000000..e60e2269adb6
---- /dev/null
-+++ b/mm/cc_shared.c
-@@ -0,0 +1,240 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 ARM Ltd.
-+ */
-+#include <linux/align.h>
-+#include <linux/cc_platform.h>
-+#include <linux/cc_shared.h>
-+#include <linux/errno.h>
-+#include <linux/export.h>
-+#include <linux/gfp.h>
-+#include <linux/kernel.h>
-+#include <linux/log2.h>
-+#include <linux/mm.h>
-+#include <linux/mem_encrypt.h>
-+#include <linux/numa.h>
-+#include <linux/overflow.h>
-+#include <linux/set_memory.h>
+@@ -42,8 +43,13 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+ 
+ int set_memory_decrypted(unsigned long addr, int numpages)
+ {
+-	if (likely(!crypt_ops) || WARN_ON(!PAGE_ALIGNED(addr)))
++	if (likely(!crypt_ops)) {
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 		return 0;
++	}
 +
-+size_t __weak arch_cc_shared_granule_size(void)
-+{
-+	return PAGE_SIZE;
-+}
-+
-+size_t cc_shared_granule_size(void)
-+{
-+	size_t granule = arch_cc_shared_granule_size();
-+
-+	if (WARN_ON_ONCE(granule < PAGE_SIZE || !is_power_of_2(granule)))
-+		return PAGE_SIZE;
-+
-+	return granule;
-+}
-+EXPORT_SYMBOL_GPL(cc_shared_granule_size);
-+
-+/**
-+ * cc_shared_round_size - round a byte count to the sharing granule
-+ * @requested: nonzero number of bytes
-+ * @size: rounded byte count, unchanged on failure
-+ *
-+ * Return: 0 on success, -EINVAL for a zero request, or -EOVERFLOW.
-+ */
-+int cc_shared_round_size(size_t requested, size_t *size)
-+{
-+	size_t granule, rounded;
-+
-+	if (!requested)
++	if (WARN_ON(!PAGE_ALIGNED(addr)))
 +		return -EINVAL;
+ 
+ 	return crypt_ops->decrypt(addr, numpages);
+ }
+diff --git a/drivers/firmware/arm_rmm/rsi.c b/drivers/firmware/arm_rmm/rsi.c
+index 0fcc4e33bd92..2c1591028b0e 100644
+--- a/drivers/firmware/arm_rmm/rsi.c
++++ b/drivers/firmware/arm_rmm/rsi.c
+@@ -6,6 +6,7 @@
+ #include <linux/jump_label.h>
+ #include <linux/memblock.h>
+ #include <linux/psci.h>
++#include <linux/string.h>
+ #include <linux/swiotlb.h>
+ #include <linux/arm-rsi-cmds.h>
+ #include <linux/kobject.h>
+@@ -146,6 +147,14 @@ static int realm_set_memory_decrypted(unsigned long addr, int numpages)
+ {
+ 	int ret = __set_memory_enc_dec(addr, numpages, false);
+ 
++	/*
++	 * The RMM may scrub pages with nonzero values before returning them to
++	 * the host. Zeroing before conversion would not guarantee zeroed shared
++	 * memory, so clear the final shared mapping after the transition.
++	 */
++	if (!ret)
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
 +
-+	granule = cc_shared_granule_size();
-+	if (check_add_overflow(requested, granule - 1, &rounded))
-+		return -EOVERFLOW;
-+
-+	*size = ALIGN_DOWN(rounded, granule);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(cc_shared_round_size);
-+
-+bool cc_shared_range_valid(phys_addr_t base, size_t size)
-+{
-+	size_t granule = cc_shared_granule_size();
-+
-+	if (!size)
-+		return false;
-+
-+	return IS_ALIGNED(base, granule) && IS_ALIGNED(size, granule);
-+}
-+EXPORT_SYMBOL_GPL(cc_shared_range_valid);
-+
-+static int cc_validate_transition(void *addr, size_t size)
-+{
-+	phys_addr_t phys;
-+
-+	if (!addr || !size || !PAGE_ALIGNED(addr) ||
-+	    !virt_addr_valid(addr))
-+		return -EINVAL;
-+
-+	phys = page_to_phys(virt_to_page(addr));
-+	if (!cc_shared_range_valid(phys, size))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+int cc_make_shared(void *addr, size_t size)
-+{
-+	int ret = cc_validate_transition(addr, size);
-+
-+	if (ret)
-+		return ret;
-+
-+	return set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT);
-+}
-+
-+int cc_make_private(void *addr, size_t size)
-+{
-+	int ret = cc_validate_transition(addr, size);
-+
-+	if (ret)
-+		return ret;
-+
-+	return set_memory_encrypted((unsigned long)addr, size >> PAGE_SHIFT);
-+}
-+
-+/**
-+ * alloc_cc_shared_node - allocate a whole block of shared memory
-+ * @nid: NUMA node from which to allocate, or %NUMA_NO_NODE for task policy
-+ * @gfp: allocation flags
-+ * @len: requested number of bytes; must be nonzero
-+ *
-+ * Allocate a physically contiguous block of at least @len bytes.
-+ * The physical base address is aligned to the full allocation size.
-+ * The entire allocation is shared and zeroed.
-+ *
-+ * The allocation is rounded up to satisfy the platform's sharing granule,
-+ * which can make small allocations inefficient. The current implementation
-+ * uses compound pages for higher-order allocations to record their size.
-+ *
-+ * Allocations always have a linear-map address and cannot be migrated.
-+ * __GFP_HIGHMEM and __GFP_MOVABLE are ignored. Callers must not split the
-+ * allocation or free individual pages. Release the entire allocation with
-+ * free_cc_shared().
-+ *
-+ * Must be called from sleepable context.
-+ * Return: The allocation's linear-map address, or NULL on failure.
-+ */
-+void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
-+{
-+	bool encrypted = cc_platform_has(CC_ATTR_MEM_ENCRYPT);
-+	struct page *page;
-+	unsigned int order;
-+	void *addr;
-+	size_t size;
-+
-+	might_sleep();
-+
-+	if (cc_shared_round_size(len, &size))
-+		return NULL;
-+
-+	order = get_order(size);
-+	if (order > MAX_PAGE_ORDER)
-+		return NULL;
+ 	WARN(ret, "Failed to decrypt memory, %d pages will be leaked",
+ 	     numpages);
+ 
+diff --git a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
+index 26fe9c3f22e3..819c26004c99 100644
+--- a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
++++ b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
+@@ -9,10 +9,12 @@
+ 
+ #include <linux/arm-smccc.h>
+ #include <linux/array_size.h>
++#include <linux/cacheflush.h>
+ #include <linux/io.h>
+ #include <linux/mem_encrypt.h>
+ #include <linux/mm.h>
+ #include <linux/pgtable.h>
++#include <linux/string.h>
+ 
+ #include <asm/hypervisor.h>
+ 
+@@ -61,6 +63,15 @@ static int pkvm_set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ static int pkvm_set_memory_decrypted(unsigned long addr, int numpages)
+ {
++	size_t size = numpages * PAGE_SIZE;
 +
 +	/*
-+	 * Returning a linear-map address requires low memory even when memory
-+	 * encryption is inactive. Callers may retain virtual or physical
-+	 * addresses, and this allocator provides no migration support, so the
-+	 * allocation must not be marked movable in either case.
++	 * The host can read the pages as soon as they are shared, possibly
++	 * through a Non-cacheable mapping. Clear them first.
 +	 */
-+	gfp &= ~(__GFP_HIGHMEM | __GFP_MOVABLE);
-+	gfp |= __GFP_COMP;
-+	gfp &= ~__GFP_ZERO;
++	memset((void *)addr, 0, size);
++	dcache_clean_poc(addr, addr + size);
 +
-+	if (nid == NUMA_NO_NODE)
-+		page = alloc_pages(gfp, order);
-+	else
-+		page = alloc_pages_node(nid, gfp, order);
-+	if (!page)
-+		return NULL;
-+
-+	addr = page_address(page);
-+	size = PAGE_SIZE << order;
-+	if (encrypted && cc_make_shared(addr, size)) {
-+		/*
-+		 * A failed transition may leave the range partially shared.
-+		 * Making already-private pages private again is not safe on
-+		 * every architecture. Retain the entire allocation rather than
-+		 * return pages with uncertain state to the page allocator.
-+		 */
-+		pr_warn_ratelimited("leaking %zu bytes with uncertain shared state\n",
-+				    size);
-+		return NULL;
-+	}
-+
-+	memset(addr, 0, size);
-+	return addr;
-+}
-+EXPORT_SYMBOL_GPL(alloc_cc_shared_node);
-+
-+/**
-+ * alloc_cc_shared - allocate a whole block of shared memory
-+ * @gfp: allocation flags
-+ * @len: requested number of bytes; must be nonzero
-+ *
-+ * Equivalent to alloc_cc_shared_node() with %NUMA_NO_NODE.
-+ *
-+ * Return: The allocation's linear-map address, or NULL on failure.
-+ */
-+void *alloc_cc_shared(gfp_t gfp, size_t len)
-+{
-+	return alloc_cc_shared_node(NUMA_NO_NODE, gfp, len);
-+}
-+EXPORT_SYMBOL_GPL(alloc_cc_shared);
-+
-+/**
-+ * cc_shared_alloc_size - get the size of a shared allocation
-+ * @addr: original address returned by alloc_cc_shared_node() or
-+ *        alloc_cc_shared(); must be non-NULL and not yet freed
-+ *
-+ * Return: The full allocation size recorded in compound-page metadata,
-+ * including any rounding performed by the allocator.
-+ */
-+size_t cc_shared_alloc_size(void *addr)
-+{
-+	return page_size(virt_to_page(addr));
-+}
-+EXPORT_SYMBOL_GPL(cc_shared_alloc_size);
-+
-+/**
-+ * free_cc_shared - make an entire shared allocation private and free it
-+ * @addr: original address returned by alloc_cc_shared_node() or
-+ *        alloc_cc_shared(), or NULL
-+ *
-+ * Use the allocation size from compound-page metadata. Partial frees are
-+ * not supported. Retain the allocation if making it private fails.
-+ *
-+ * Must be called from sleepable context.
-+ */
-+void free_cc_shared(void *addr)
-+{
-+	struct page *page;
-+	size_t size;
-+
-+	might_sleep();
-+
-+	if (!addr)
-+		return;
-+
-+	page = virt_to_page(addr);
-+	size = cc_shared_alloc_size(addr);
-+	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT)) {
-+		if (cc_make_private(addr, size)) {
-+			pr_warn_ratelimited("leaking %zu bytes that cannot be made private\n",
-+					    size);
-+			return;
-+		}
-+	}
-+
-+	__free_pages(page, compound_order(page));
-+}
-+EXPORT_SYMBOL_GPL(free_cc_shared);
+ 	return __set_memory_range(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID,
+ 				  addr, numpages);
+ }
 -- 
 2.43.0
 
