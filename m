@@ -2,62 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263F4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F51606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lUxPkmzD;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=D2sRgDk1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d3Y7+tCG;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Djux1iCO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hxs7UYq7FL1Ns93Vx+s6eY2Ct9ExhULWdZifYFDcyHU=; b=lUxPkmzD0Ookls
-	meB2xYTtB4/X5DFS5PacPY0ydS7JX5jdfA6znN6e+FYpayuCnhn0x1s251GMSj8ufq2voBeQnK+mK
-	YjrkjxItVPe/BcsbylwB+j17KJbQD7G7LkGpX9OMtyCiSBo+Q4BkdjMJSyRrT/c2mfAZ8nQxK6JTU
-	Wz64phPjTHPnh8nU/InSEweWgD3NQabNmXwd9c3ygoei8P4F9aLLA+kNFtS5p1BknT91IYaZtJLgS
-	V/sBkJwTbfgvYunM0sWPMv6ui/5PKxD8xIkbLAWz6SY0uZ8Ca9UmDS4eI1emoCAKg0PrrnGV5BiwX
-	z11KF896yo6/wTuwy27A==;
+	List-Owner; bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=; b=d3Y7+tCGF6wosM
+	1Bj9TSJzdfwfM5dPgH6NkXUSf0dcv6ZegSh0WSc7KxZ066ml1KJ1nDBZntXgD4HkLy5VCumo0ZP3D
+	AZmrzowFheqmM3fdgz2tc5CMBVP6zRgz9baKV2yrWySyqvPime/QqX9uu6z+w+o/+A4SVmutU2rAa
+	PTKtM2yvY7ffI/zhMUgYU47InrZCXraEkp0Cph5TLM6IWYtNhq/NOF0Upfm/vddagRmeDRoCx8zY3
+	t/6lduvL3B/F+Upo/EoEPkIMReKYfqjd8ge65/rYSCae1lZGEt1hyh+KcStZ2P1dg8a5mo0giWBRO
+	kbAE87ZGTIXX96ZZkYmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnSe-0000000CFtQ-3NTK;
-	Wed, 02 Dec 2026 16:45:40 +0000
-Received: from mail-10628.protonmail.ch ([79.135.106.28])
+	id 1xYlxe-0000000Br6m-34RF;
+	Wed, 02 Dec 2026 15:09:34 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnSZ-0000000CFrq-3ZRd
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 16:45:39 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796229921; x=1796489121;
-	bh=hxs7UYq7FL1Ns93Vx+s6eY2Ct9ExhULWdZifYFDcyHU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=D2sRgDk1nTr2O9g4QxSlpJ8CQ6gV2FEgdwmzFt6mJaflgpwrUrEehwMI9eYudpXun
-	 mUmPviDq02mtm5GAt33pshgkCB5HV2vl0dE5/0UUD4vsFUvsLD2XEV7tX+rftCDYl8
-	 NDy5+T6dDqF/ou6lPhYrXwreiXYplL6MrTVwvMk1g7xgayu5FlHPy3KxvvjEhRo1go
-	 AapAX1qif27rMBPtMO3zcRCCgDPNz4KuYvtRREBe93FJQuVg1yPcGx0c15vWaCcp+i
-	 XTuBeRkE7uhARFdHsi57JOzSebfwKH7FeFeoDPp3mtUoGJPrJmPWuBCEL/4ZH0JbhC
-	 1g1pAvYDIuWJw==
-Date: Wed, 02 Dec 2026 16:45:13 +0000
-To: Jason-JH Lin <jason-jh.lin@mediatek.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Matthias Brugger <matthias.bgg@gmail.com>, Fei Shao <fshao@chromium.org>, Jassi Brar <jassisinghbrar@gmail.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Chen-yu Tsai <wenst@chromium.org>, Project_Global_Chrome_Upstream_Group@mediatek.com, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] soc: mediatek: mtk-cmdq: Keep the low address in client_reg->offset
-Message-ID: <OHOcNBeqt_gfai_K4MMvFlfBr9SkhkKkQrxrRHuLfVV3av4Rs4yUoiHbSiG0dLlEI6ElouiLa9kaBfkHC2uT2YR_WGIL6X9hw7SJbM2IzwM=@protonmail.com>
-In-Reply-To: <20261202151352.1541964-1-jason-jh.lin@mediatek.com>
-References: <20261202151352.1541964-1-jason-jh.lin@mediatek.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 1490c56bed89da8860ca53c8334c73d78176129f
+	id 1xYlxa-0000000Br0V-0hxn;
+	Wed, 02 Dec 2026 15:09:31 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 787581A18DE;
+	Wed,  2 Dec 2026 15:09:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 49B096075F;
+	Wed,  2 Dec 2026 15:09:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5A60911EA1BF2;
+	Wed, 02 Dec 2026 16:09:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224164; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=mfJ4ppwZtC6bbTdK0pse9T79r+wDlGB8SQeOJHstPXk=;
+	b=Djux1iCOH2edtPqhYWmlQmZJivsl5dgDPG0i7cNFvBtcC6/xJxz6oUb14wIdBOOVnOkwDT
+	Sj5MJ9fcba7HMzb/2vtx92vR+7BqWCcFMle1yNOrtUwhJA6cW1wip8xHW16whIiQyMCE/o
+	YHZ1Za29OrSFFiw1IoYPOP/utmVk1dKSXWL0ieM830k036DJ3GHfznxi2e/C7QuWQlxzmt
+	JxBVjZd+vJDgS+csETNou8FK2I8CTeEq8BkvM8rTJcAAYXBFoBB1qJ2TMCGQ+Zl1S3m2NV
+	i8km2kOkSEWgqNJa6o0SmvdevwoZUwax6cgV814GG3lPESymkt5hNSYqTaCg6w==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:47 +0100
+Subject: [PATCH v2 02/22] drm/bridge: cdns-mhdp8546: Power on/off the PHY
+ in probe/remove
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-2-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_084536_049435_955E04BC 
-X-CRM114-Status: GOOD (  30.84  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261202_070930_395455_3EAC3C6A 
+X-CRM114-Status: GOOD (  12.78  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,172 +98,75 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Abhash Kumar Jha <a-kumar2@ti.com>
 
-On Wednesday, December 2nd, 2026 at 5:14 PM, Jason-JH Lin <jason-jh.lin@med=
-iatek.com> wrote:
+The driver currently calls phy_init()/phy_exit() but never
+phy_power_on()/phy_power_off().
 
-> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
->=20
-> The subsys ID of a GCE client stands for bits [31:16] of its register
-> address, and the write instruction carries the low 16 bits as the
-> offset. cmdq_dev_get_client_reg() parses both from the DT:
-> the subsys ID, and the low 16 bits into client_reg->offset, which
-> clients add their register offset to before they call pkt_write().
->=20
-> cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() work the same way for
-> a client without a subsys ID: pa_base replaces the subsys ID and gives
-> bits [31:16], and offset gives the low 16 bits.
+Follow the PHY API guide's recommendation to call phy_power_on and
+phy_power_off along with phy_init and phy_exit respectively to be
+compatible with different PHYs.
 
-Nit: it might be clearer to mention that under the hood pa_base[31:16]
-is loaded into an SPR and GCE uses that SPR as the high-address source
-in indirect WRITE_S encoding. 'pa_base replaces the subsys ID' is a
-bit incorrect, because subsys ID encoding has only 5 bits.
+Signed-off-by: Abhash Kumar Jha <a-kumar2@ti.com>
+Reviewed-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
->=20
-> But the no-subsys path of cmdq_dev_get_client_reg() leaves
-> client_reg->offset at 0, so a client that passes
-> client_reg->offset + reg_offset like it does with a subsys loses the low
-> 16 bits of its base. When the base isn't 64K aligned, as the OVLSYS
-> display components of some SoCs, the packet writes to
-> (base & ~0xffff) + reg_offset and still runs to EOC without error.
->=20
-> Set client_reg->offset to the low 16 bits of the base there, which is
-> what the DT holds for a subsys, so that clients can use both paths the
-> same way. Document pa_base and offset of the _pa helpers and of struct
-> cmdq_client_reg accordingly.
->=20
-> Fixes: 4bf783d8415c ("soc: mediatek: mtk-cmdq: Add pa_base parsing for ha=
-rdware without subsys ID support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
-> ---
-> Changes in v2:
-> - Drop the fold of pa_base + offset in cmdq_pkt_write_pa() and
->   cmdq_pkt_write_mask_pa(), which would break callers that already pass
->   the low 16 bits of the address in offset. Fix the cause in
->   cmdq_dev_get_client_reg() instead, so the title changes as well.
-> - Drop the Reviewed-by tags of v1, as the patch is different.
->=20
-> v1: https://lore.kernel.org/all/20261201112523.643035-1-jason-jh.lin@medi=
-atek.com/
->=20
->  drivers/soc/mediatek/mtk-cmdq-helper.c |  7 +++++++
->  include/linux/soc/mediatek/mtk-cmdq.h  | 23 +++++++++++++++++++----
->  2 files changed, 26 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/soc/mediatek/mtk-cmdq-helper.c b/drivers/soc/mediate=
-k/mtk-cmdq-helper.c
-> index fb82f2a85a21..22f179b37b6b 100644
-> --- a/drivers/soc/mediatek/mtk-cmdq-helper.c
-> +++ b/drivers/soc/mediatek/mtk-cmdq-helper.c
-> @@ -9,6 +9,7 @@
->  #include <linux/mailbox_controller.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
-> +#include <linux/wordpart.h>
->  #include <linux/soc/mediatek/mtk-cmdq.h>
->=20
->  #define CMDQ_WRITE_ENABLE_MASK=09BIT(0)
-> @@ -104,6 +105,12 @@ int cmdq_dev_get_client_reg(struct device *dev,
->  =09=09client_reg->pkt_write =3D cmdq_pkt_write_pa;
->  =09=09client_reg->pkt_write_mask =3D cmdq_pkt_write_mask_pa;
->=20
-> +=09=09/*
-> +=09=09 * Keep the low 16 bits of the base, as the DT does for a
-> +=09=09 * subsys, because the base isn't always 64K aligned.
-> +=09=09 */
-> +=09=09client_reg->offset =3D lower_16_bits(res.start);
-> +
->  =09=09return 0;
->  =09}
->=20
-> diff --git a/include/linux/soc/mediatek/mtk-cmdq.h b/include/linux/soc/me=
-diatek/mtk-cmdq.h
-> index 03bb85462566..73024fd705bc 100644
-> --- a/include/linux/soc/mediatek/mtk-cmdq.h
-> +++ b/include/linux/soc/mediatek/mtk-cmdq.h
-> @@ -52,6 +52,17 @@ struct cmdq_operand {
->  =09};
->  };
->=20
-> +/**
-> + * struct cmdq_client_reg - GCE client register information from the DT
-> + * @subsys:=09the CMDQ sub system code, CMDQ_SUBSYS_INVALID if there is =
-none
-> + * @pa_base:=09the physical address of the client registers, only its bi=
-ts [31:16]
-> + *=09=09are used, as the subsys ID stands for them
+diff --git a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
+index f47717bd1079..86e850a4752d 100644
+--- a/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
++++ b/drivers/gpu/drm/bridge/cadence/cdns-mhdp8546-core.c
+@@ -2369,6 +2369,12 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+ 		goto plat_fini;
+ 	}
+ 
++	ret = phy_power_on(mhdp->phy);
++	if (ret < 0) {
++		dev_err(mhdp->dev, "Failed to power on PHY: %d\n", ret);
++		goto phy_exit;
++	}
++
+ 	/* Initialize the work for modeset in case of link train failure */
+ 	INIT_WORK(&mhdp->modeset_retry_work, cdns_mhdp_modeset_retry_fn);
+ 	INIT_WORK(&mhdp->hpd_work, cdns_mhdp_hpd_work);
+@@ -2378,7 +2384,7 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+ 
+ 	ret = cdns_mhdp_load_firmware(mhdp);
+ 	if (ret)
+-		goto phy_exit;
++		goto power_off;
+ 
+ 	if (mhdp->hdcp_supported)
+ 		cdns_mhdp_hdcp_init(mhdp);
+@@ -2387,6 +2393,8 @@ static int cdns_mhdp_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ 
++power_off:
++	phy_power_off(mhdp->phy);
+ phy_exit:
+ 	phy_exit(mhdp->phy);
+ plat_fini:
+@@ -2424,6 +2432,7 @@ static void cdns_mhdp_remove(struct platform_device *pdev)
+ 				ERR_PTR(ret));
+ 	}
+ 
++	phy_power_off(mhdp->phy);
+ 	phy_exit(mhdp->phy);
+ 
+ 	if (mhdp->info && mhdp->info->ops && mhdp->info->ops->exit)
 
-I'd also briefly mention that pa_base applies only to GCEv2* and v3.
-Legacy (used in mt65xx and early mt81xx) have no PA writes at all.
+-- 
+2.56.1
 
-* - I believe that mt6595 is GCEv2, which has PA write in the hardware.
-Feel free to correct me if it's only GCEv3, since I'm familiar only with
-the latter.
-
-> + * @offset:=09the low 16 bits of @pa_base. Add the register offset to it=
- to
-> + *=09=09get the offset argument of @pkt_write and @pkt_write_mask
-> + * @size:=09the size of the client registers
-> + * @pkt_write:=09cmdq_pkt_write_subsys() or cmdq_pkt_write_pa()
-> + * @pkt_write_mask: cmdq_pkt_write_mask_subsys() or cmdq_pkt_write_mask_=
-pa()
-> + */
->  struct cmdq_client_reg {
->  =09u8 subsys;
->  =09phys_addr_t pa_base;
-> @@ -139,8 +150,10 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, =
-u16 offset, u32 value);
->   * cmdq_pkt_write_pa() - append write command to the CMDQ packet with pa=
-_base
->   * @pkt:=09the CMDQ packet
->   * @subsys:=09unused parameter
-> - * @pa_base:=09the physical address base of the hardware register
-> - * @offset:=09register offset from CMDQ sub system
-> + * @pa_base:=09the physical address of the hardware register, only its b=
-its
-> + *=09=09[31:16] are used, as the subsys ID stands for them
-
-Nit: this is a bit hard to read. Maybe reword it to make the high/low
-16-bit split explicit? For example: 'the physical address of the hardware
-register, only bits [31:16] are used, while bits [15:0] must be supplied
-in @offset'. This also applies to the change below.
-
-> + * @offset:=09the low 16 bits of the register address, as for the subsys
-> + *=09=09variant
->   * @value:=09the specified target register value
->   *
->   * Return: 0 for success; else the error code is returned
-> @@ -178,8 +191,10 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 sub=
-sys,
->   * cmdq_pkt_write_mask_pa() - append write command with mask to the CMDQ=
- packet with pa
->   * @pkt:=09the CMDQ packet
->   * @subsys:=09unused parameter
-> - * @pa_base:=09the physical address base of the hardware register
-> - * @offset:=09register offset from CMDQ sub system
-> + * @pa_base:=09the physical address of the hardware register, only its b=
-its
-> + *=09=09[31:16] are used, as the subsys ID stands for them
-> + * @offset:=09the low 16 bits of the register address, as for the subsys
-> + *=09=09variant
->   * @value:=09the specified target register value
->   * @mask:=09the specified target register mask
->   *
-
-Other than these doc nits, this looks fine to me.
-
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
-
-Best regards,
-Roman
 
