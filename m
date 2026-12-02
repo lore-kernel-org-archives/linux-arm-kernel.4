@@ -2,116 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542DC606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 03:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6863B606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 03:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hrVO4593
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XgPweN0u;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzJbms5f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BKyUir+RQW6eOt66PNiGpRmlF6Q8ooFweo2c+IR4H9s=; b=hrVO4593ywid19eYpdB48RDznQ
-	elySJs78kIe/07AG6hY5jHpyVY9k7UFQbWISdYmcjAnjDlbGBIAfzyp6pdrZDftV80bVHNmlRfUhH
-	//A4Z3EL2PFYRGf/quWMorVoCNhR6FA+d0yV8avGpQxZgVjqZamKyt/kHja/gPCi2hr9vVrucGE14
-	9s0hzsMJP014DsMGOVbEa/rtlSJ3R8o2djiFu5jQaXSG2nnR9XdwnUyW5S+lPAr/eTKDmbETKrj5q
-	2NWLpSH7A7IabsaI6m1LhvogiqrgkuQ748L4XWIga+uDl8e7EkWzqoJoI6kiKhhrSmRIfPrGLDJlW
-	Y42TTwvA==;
+	bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=; b=XgPweN0umICUvlJ5IvAWtsGyJt
+	Q5pFXvkABiJpb+gFj87d7VtNVqSL1HkLFU3e62rDVIhsuI/okTqrE2NsKVjd7hDIj7DCxkWAQ01Nu
+	02Hh71aQyeE+RII0tam9w3PVoq4mZWVtkwL8sOaVHHh4Gp3Zr+R4wMgUoDsfGA0YpkYpsO4o01FjG
+	1cMWeo9yFCFvwSf6PvnxPPZjwDgqJJCIkpZQvLpoxdbe5s7O4suoulqKgyq53mypVJ/3aN2qARV8D
+	ZHRqAs2XyVWq2Ginmue0Yh1O7OMlpJA24YbcJO15MvoXoHIBKoFwrwqqcE0lvHznxE2bCl6XD/iiv
+	1/wW8e/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYamP-0000000A3yL-1RGy;
-	Wed, 02 Dec 2026 03:13:13 +0000
-Received: from mail-japanwestazon11022114.outbound.protection.outlook.com ([40.107.75.114] helo=OS8PR02CU002.outbound.protection.outlook.com)
+	id 1xYaoo-0000000A44G-2fNH;
+	Wed, 02 Dec 2026 03:15:42 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYamM-0000000A3xc-05RZ
+	id 1xYaol-0000000A43a-2gjS
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 03:13:11 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jthEKWzF9oyR8qgSVx2aRwOq94gUYU90dIomy140HgJUy1EIPhC7oLyeFbtVVyauBlV5glAhJs6viYmOQE1uPaAS5KOtfB4//Npi9Mzb9b7g+OmijmyZm0lCPwgyd4txbNnPE2I2BIuBHoK6IN5jfWXDxyVY4UjSXtKm/Dz8dxp/i55u2CPSm9pwP+s9tZCvU2c0G6cxY7F36w6hTYOBQRjOyxu+7cYas7ckbPRaRjtNm71nENgkb8jqi24UsIDHblrvbhz4LdLm/S3P6w/+hLuGc7duI6g3QT/+PlKsXrKizXMlouT7SMQ/3m3g6E+7OdZqdtDaoLIR8uPUjTek5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BKyUir+RQW6eOt66PNiGpRmlF6Q8ooFweo2c+IR4H9s=;
- b=wTLFAex1OUJQwCmcd1Se6QRMA1rKcUo78CGlGyw+AtjJRZwHUvDxr2mU57U4CQ+UdLpub9oz0M0bGG+pQTtObX/tcEBJuHnfyFTuBFiig18ndgUa4L8VZ05Zhkr/AygnVDXZh3cqs0zr5ndznScGSxlaMvBHn8eQuvkobI8QgPdtY7s0pkCCiy7MBgJPhn14BA3htMS1DffIagR46tgajcFrqorh0Sk1c2MTt9NeTN80RHx2PRbWzH2QmvRzWMkd+rYbhhFHSehnMxO/qkzSMiq/m+dRr1PxV4pcCnpwUAqxIfnal1zXsGn8f2U99R3FmmgKLZYyFwMaikxo4BHx7A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from JH0PR01CA0133.apcprd01.prod.exchangelabs.com
- (2603:1096:990:54::14) by SEZPR06MB6253.apcprd06.prod.outlook.com
- (2603:1096:101:e6::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 03:13:01 +0000
-Received: from SG1PEPF000082E5.apcprd02.prod.outlook.com
- (2603:1096:990:54:cafe::5c) by JH0PR01CA0133.outlook.office365.com
- (2603:1096:990:54::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 03:13:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG1PEPF000082E5.mail.protection.outlook.com (10.167.240.8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 03:13:00 +0000
-Received: from cix (unknown [172.16.64.42])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 8ECA0427EFDC;
-	Wed,  2 Dec 2026 11:12:59 +0800 (CST)
-Date: Wed, 2 Dec 2026 11:12:58 +0800
-From: Cunyuan Liu <cunyuan.liu@cixtech.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>, liviu.dudau@arm.com,
-	daniel@fooishbar.org
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de,
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
-	robin.wang@cixtech.com
-Subject: Re: [PATCH v3 3/7] dt-bindings: gpu: arm,mali-valhall-csf: Add
- system-cache policies
-Message-ID: <aw-MutToRawdkaBX@cix>
-References: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
- <20261119123850.2994625-4-cunyuan.liu@cixtech.com>
- <20261122-greedy-cuddly-hog-06c4ac@quoll>
- <awUr8JIE8GTgxwL4@cix>
+	Wed, 02 Dec 2026 03:15:41 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11963682f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 19:15:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796181337; x=1796786137; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=WzJbms5fkPtqMBVGOEB8k+fxH0FwPoa4jGTJ/4sKdfRbTLQ6u0K5rYcCviWmP+CL5a
+         RuEWr8Cz5e62bhXddSxbBqtR8H3ylVaOaVizcytWjKwjHvNd4QLvIjnIsYhB46z5gE7P
+         CW1qQ0rdGPc2dBxHZ8uify6QCXdCpvgJR0HOTTuBvcx3QhI8pixrfoAK0klQ50z7idXJ
+         2Igarx/aAMX+5z3WqOtGcsKU/HgmAjqkwcfCFftH+KzkEd3gQzeYhukm7mTYzVa6O/Ts
+         vrAfzPiopzg7xe5gjBv2uaqw1Wj4nV+fiVkJbzpKo4YB9PmZY/iGRnez2Swxa8O/uTw5
+         EJgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796181337; x=1796786137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
+        b=Xd+fCsO9rM42UrDm/x8efzX3sMAAeq4EKuBSusmp6jKa6KV9PJ+Vgc14WQnOHDtEjC
+         UxHCVSECEVAuJL80t3Fh7sgNQwR70tPOqRfux+HZTZiiy9IvGNEBzyJ+FNgpTfnJBZEG
+         W093DoNVwQl7S4YVnAtzN5HYX0KvKQz9IXMRLfLrKUYq70eEC/qf3g3fVGcghw9vAmcb
+         FMShQGeig6CA+5teOBTZQB9A21mLgtvRtR3h3KTOoB9oCnl1+2hMCTL+mm704PA+898F
+         U5ueNNYeqoDWzbN308KyWEF6CPSQuNJt0i9jmVujpsHmnAs/dxYU+ksXOUOcXIBdA0NS
+         F3RQ==
+X-Forwarded-Encrypted: i=1; AL+hErGtu+APdEHq534/kHUORx5yoOGqeH5018H/BH595lFm0ESYihMyvaYQu1KECb/0Kvl2apeTmYY/wBQDggKFnGGe@lists.infradead.org
+X-Gm-Message-State: APuU4Z9K8uq1K+pA8I9/ArFvkbjzn8PN/0I84McFBuMQ4b/jluzRE2k5
+	1a+sxcgK5TfREzfJ+UxUDlg41805RndugbGT0Ra5rWyKAIDAFDeq9BV/
+X-Gm-Gg: AZFdTZesh1LVhuRGRL0tvDvANaFea7LGdrGxroEzP1ELCg47mAPEQ0pEkEfe3HSGZ6h
+	gOWthJPg7QjkskZKq/aYLphRy0OU9cObIiCi13QgmP/TcwG8hFvinaMmDkkSZDdU8OCpOxOd4y8
+	iwOT8hGQyeVrBarrhGkldMU/jWUU6kJC9ZH5TrzFshywuTHjBF1+tmi3DsH8HYF0FiVFLuu6RzR
+	dBP+rOTzsYESNzQZlY5t1kbSIo7N9SKKjMuqPWHSOcOoVEaxThVzNso0XwlZ5cdao2ShUVyRJuJ
+	WyMLGYY69uv6R4//TlwKv2jpbY5VSABmwzWpwHWossBDd0YPcjzxvZQhuVjZfvKETIQ+8GIpPSW
+	qXPM0DBPhOO5CRR4S+/seiGEn4YqT8uj1N972g3IwXGIXSNkSdy9ytji1amy8BXxWkgpI1XkC9k
+	0l3WHjq6ULJ1nrQ1mzbIXKhrSFBrJyIJ7Wk7+tkNAej0uRhDULUxKoNF6PKuHrqKYOGdR3xs51u
+	YXJ+cXh4wfsU/Acl+IgFenRj2CTRGl9uUYpO4FasIPu2q5uHiXgKt3XvJXC4oAdyuu6qu2BFEHt
+	qAUuFLAspi3exSbBYWRcBUhNiat0k84En/MIEw==
+X-Received: by 2002:a5d:5888:0:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4abb46bc414mr72657462f8f.46.1796181337234;
+        Tue, 01 Dec 2026 19:15:37 -0800 (PST)
+Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:15:35 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	ceph-devel@vger.kernel.org,
+	ecryptfs@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	gfs2@lists.linux.dev,
+	linux-afs@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-btrfs@vger.kernel.org,
+	linux-erofs@lists.ozlabs.org,
+	linux-ext4@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-nfs@vger.kernel.org
+Subject: [RFC PATCH v2 00/22] fs: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:15:03 +0000
+Message-ID: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awUr8JIE8GTgxwL4@cix>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG1PEPF000082E5:EE_|SEZPR06MB6253:EE_
-X-MS-Office365-Filtering-Correlation-Id: d5f5d525-870b-4793-17a9-08df50222bfc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|376014|23010399003|7416014|1800799024|82310400026|10067099003|56012099006|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info: CpWxSwD3IltNnKazJRFPiEDZhJ3BATnRMU5L1+EEwIZz5rVf6hs2RDugkhShPVVPE7WpqLh4XFcHnvE9ddyBlIdciWEtI/k7wY07ShaYQPOxMYUCQPugp8OPbnFk3K1cgp3EdsmD2f3G1NTdT1qtuZoxe5Eq+0xudzecPYlbgfb2ke1foghiL6DJT5+OriN+Wb7mcfE3OY+MExhJsGOI8Oq3DnqK7y5w4MGPE6NGRIE6gCp9qHIuaIhKtMSnwVJjn72Nxq+DrL0Do7mrga50lSclipjQJkSCgTPJrew65KmSa+MPc6T7zBerJgIMRm4C+HmZn4iZqvcDtl54BXoppdWow5LoknDiY312rSRn4ZRL4CdeerBeuRl28MV2CQTmbikrWXYhXoZHx5gQGRAPBO3cLtfMJa08j3u8Ht78UDGcXSGQvhtJFvcNDV4X3C/IpnD5tKmvMfQIx+VKO+zfH3CBRhAxlmc+QOUbwTjQHtWdPmQdkoZqr+7kJ8/IBFisnFmkH/TpQwIgFSQ5ga/K72ibo3PfckB0TmM+bGFwv4VDBmJCsGIe46ycykRcIdiV3Ek34KFcHCLx6R67/bdHq81fe1VrRXSMjp2Z83HY2gi/Fzw+4h51jZKcHadAabZ5z0f9tpkDfmlXDPOQmmH6YBDa2KETWMilfPRwxQJ4811KqjWxak4TWNtu4MwPUUKbnWU3lsO1ReblKLdFhHS1GA==
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(23010399003)(7416014)(1800799024)(82310400026)(10067099003)(56012099006)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1WObLwEoWxvKKnXtzDYHCxINZI7PkKTCa6/TYitiZ5CSVFxi6P4FZ0tGLMG4MOQ8bwGp/KOAcUyqktx+fUaZV6K7r/NT/R47WbEoBcUC/BEWW9UfjRV9GxvcJ0yLg1dT9cvihsabUJiyEhtpr+r93N1puh9qfs/G4YLN4CYltpCPzIhYPNULLNaBO/bPEboK4VkXFVoxAqphVQLgjoC8h6gDBeRE4rVoQhAEAvQEGXCQ0tjdnuWK+ndpX2klL8uLxUrI59oVT0rF0U1GE9gPkGRUUWBLoHHpPtQQkNrVf/C/I3/r5Qja2e7HEZslqr9jcr1z0KUvDOOPByyaroqxvgzvpkqhfOx73kN588ooSIaX/3vFRmFakBfzPEopdlzII+AKQmoF0TCG2wQYbIHJdMseePL81EmouJ6mBR/+4xwk0qQvu8d5BWA3mAV51KRy
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:13:00.5046
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d5f5d525-870b-4793-17a9-08df50222bfc
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: SG1PEPF000082E5.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6253
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_191310_056535_B988D045 
-X-CRM114-Status: UNSURE (   7.38  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261201_191539_703506_C0EE6041 
+X-CRM114-Status: GOOD (  11.87  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,22 +109,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-24 14:17:21 +0800, Cunyuan Liu wrote:
-> Krzysztof, Liviu, Daniel: should I drop arm,sysc-alloc from DT and
-> derive the policies from "cix,sky1-mali" in the driver, or keep a
-> DT property?
+From: Eric Curtin <eric.curtin@docker.com>
 
-Hi Krzysztof, Liviu, Daniel,
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
-Gentle ping on this question before I prepare v4.
+The patches here convert filesystems. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
-Best regards,
-Cunyuan
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
+
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
+
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
+
+Eric Curtin (17):
+  smb: client: Use PAGE_SIZE_MIN in the lock element build checks
+  fs/resctrl: Define the kernfs_ops as page-size variables
+  ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits
+  ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
+  ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
+  nilfs2: Test PAGE_SIZE at run time in the rec_len conversions
+  jfs: Use PAGE_SIZE_MAX to size the metapage anchor arrays
+  isofs: Use PAGE_SIZE_MAX for zisofs_sink_page
+  ext4: Use PAGE_SIZE_MAX for the inline KUnit test data buffer
+  ext2: Test PAGE_SIZE at run time in the rec_len conversions
+  erofs: Make the decompressor bounce buffers flexible arrays
+  ecryptfs: Resolve the PAGE_SIZE cache sizes at cache creation time
+  dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size build check
+  cramfs: Allocate the read buffers at init time
+  ceph: Use PAGE_SHIFT_MIN in the ceph_fscrypt_blocks() build check
+  btrfs: Use PAGE_SIZE_MAX in a static_assert and min_t() for PAGE_SHIFT
+  afs: Use PAGE_SIZE_MAX to size struct afs_xdr_dir_page
+
+Ryan Roberts (5):
+  fuse: Check CUSE and ioctl buffer sizes against PAGE_SIZE_MIN
+  btrfs: Use PAGE_SIZE_MAX and PAGE_SIZE_MIN for compile-time checks
+  NFSv4: Use PAGE_SIZE_MIN to size ACL and xattr page arrays
+  coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
+  fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
+
 
