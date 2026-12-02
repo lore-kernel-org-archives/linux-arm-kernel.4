@@ -2,103 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9279A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FCC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=le5MG+FA;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PrPy5nid
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xmJQo3Kr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rEdraa+5r0SuVSPt35CK5AhLJ4xkpTpb4qwRVRaazd4=; b=le5MG+FAEhezDJinXn2Jxz8u+5
-	P/tzDx6HuYCgCLND26kFYqv5J1twD7fprV9r4gx1JZ5PsRXvHfeIKCNdW0tPb68LmGYbA9mELGW8e
-	9sI/6ydZEeFXdmPUN+IKe+V/WvLUD2XqhD5/LAIpqSTF8W1x2l1ZVUkOuvdTcxZm3sDIkVUpQuV63
-	g0YOylixfuyrwJ2ZoVwRyVVARgcQI1XCm248ocbECsoqxZfOgqSoM+EIUXCZGWiWiiR/c76OezYch
-	DYsSPA0L7YqIxnyLdmrAVFY7f0ScBm81WTu/QkJ1RchXwom13zSl0dCdvAR2SdeCHFOP5UbxJaqrv
-	uV6uwmkw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=xLAY8hX/X0S0m5l0ACievJZG+PdNT+0j236XvLpenEo=; b=xmJQo3KrpvzU5I
+	3+M1ZdDO0o4MMdcichoL1FfcpuEr/vAbDVeNbz9tbBP3wGDags72PpHtYnXqfHBuvrmDza+eBf7oA
+	GDtFDAhrVKFJ/amCLOW7mGWHXtAJ4zsjvSvm8Pk/oVOOc8gMjX/joZ7kW49kWQmps9mztfkGA4izJ
+	7RK38ot+kKYW027227lnHmRdGnouV48YxAGt6+s0Yfu3BWiab0kzMtiU2noBR6G9m9mGXWUHdsNK1
+	JBsPpeONtfTBHsuwhBmkv3r8Rt3oTEr4MMGilAwq+Knlzp4L25w+MW8OCqSsFGPUj/0IY8H6qZUOc
+	LMcN1cBa7huM7FWAGeBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhaT-0000000BA67-2Ylv;
-	Wed, 02 Dec 2026 10:29:21 +0000
-Received: from mail-ed1-x534.google.com ([2a00:1450:4864:20::534])
+	id 1xYiJR-0000000BHgM-030m;
+	Wed, 02 Dec 2026 11:15:49 +0000
+Received: from mail-ot1-f43.google.com ([209.85.210.43])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhaQ-0000000BA53-0a3D
+	id 1xYiJO-0000000BHf8-08WI
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:29:20 +0000
-Received: by mail-ed1-x534.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so16287907a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:29:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796207356; x=1796812156; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rEdraa+5r0SuVSPt35CK5AhLJ4xkpTpb4qwRVRaazd4=;
-        b=PrPy5nidwWFz53bCN0pRuAjWU1LtehnyhgZxEAzkGnkk+AM8vh+DuDgJtSAp/wAhDM
-         OrRIJdvQYXFL6FT7wRUIAaN1uhvRT57wb/0vaZw5eNZjIUUtUIPek3hqvBIRgEuL3A3d
-         pSQTOF/nH9PkWqCPB+zRW1bTot3gYm289a2XQGnHwqAZqRJSoGbwe/vC+S1FMuPzgura
-         T1O1Js2i7BdfWkTjM8rW4iyc5BRcd5FrL7codN67zZtfE7OruoGj1k167Vd5jBYPmus/
-         MnTWP+E59s7OUaUt7W3Jelq+PhpoZEHcVn/y2+x2iRMGDCMsKlIR6toPsLKZhWawa+Av
-         LAMw==
+	Wed, 02 Dec 2026 11:15:47 +0000
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-862d919fb1cso6326245a34.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 03:15:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207356; x=1796812156;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796210144; x=1796814944;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rEdraa+5r0SuVSPt35CK5AhLJ4xkpTpb4qwRVRaazd4=;
-        b=AcCwBwxz89JOB4ZQjuDAwsODX+4XO/a6mu1HH5GNM0GbYh2+yPejhHWcq5rLcEgOe/
-         wtsy/LMntsfzsjfmJILJT+K4M7cduRXXoE5iFE4p/bKN+NEzrCb8RA6wqlGM0/qbs72l
-         pFAVCjR4KpP4Qo2PtWL31LygTvnH6D/ISu0XxpsLYJU7fxUAHp8eXy+zU6GG+cMgYedm
-         ejuWzNxQDSZMgbd65BbG1vSJefJwY1RI0fzRjJS6VxIAIx698iRLbrTDRIFjYbdsRFB3
-         nEOhZm3O0/zr/54ohBI0+CVnwmgLbR9QKHas+q0r9jTw74mGIlFh8fTHNqApfQRuDOEo
-         LrHA==
-X-Forwarded-Encrypted: i=1; AL+hErFxDgWn4pQi1w//8mbMe6DGKLW92l75a1NrCkHF8XKFGhByso8+8X4LdxemH6uQeuxvmfuDfGRS576u/DpunQJi@lists.infradead.org
-X-Gm-Message-State: APuU4Z/uNznff0gAL++smdMNc2L0M1a9/fueLxaGRjz6ksl3dSMCDXYo
-	xoMDBNvJ1OXEbMX+0Crr2rfbro/7oGS3+iUYyit09sZLR9zEXuhSmHlHFwJQr21x1Q==
-X-Gm-Gg: AZFdTZfxoKeJTo5np60pzvf7igWMrH/I2Gp+VvbJwrG99hy/U0T+tnBDsspcGuCtl0o
-	DtJEDOz1DwOOheM7+QIBIHtxYYWBV/rDsLzegBcvTQzwcgkKVL/wUC20WUMY5udwLsL0uMfuy29
-	MGLe/tf0ytboWH1HCCM0mJCMOcE/7/MCIbLMwe4S6tn6MyosSOXGiMnUq7ylwMKz6QrprgtpT7i
-	BwYUG/JMg7/AInrNvJqZtVFwufbVzlWa09mL24zB0kc9A3A2UG5B6y8FdW9X0dOUrtIjg33LKkm
-	s0zmbbvBx5DjrIhDmPoz805c/ZISV5BNQ3Pq0CozPeOqjce7nhUyZdNmL9Xmaegc1A3jEfYGrHG
-	72O9u4KxvUZ1H7wGDeutBEfzsiCE+7u6xi/ucl71HhJMUHpRafkw4lnKy1CnpizbeNMDm6jhcDK
-	udUFkIjMnYEZda0MNxUX9biUyszBBC/wFEbPQXyDwW/JFo8zAks47c2BcOjekceNybcDgM4wmw3
-	6iR5PQUCJZFLKwqYIbDv8QrqExFwefUBZKkWQRg8LGkN73cWnSWslumP/c5FyyYwFSjI4hekoj9
-	XFKr6XmjBDZ3K/62pq6QBgWvA9I9Vzzz2Ux4xu5DcqzRYUNuJKFqGX89+/al++2T8sjB/nq9t8B
-	67/t7aLOpJqApZPUK59lWYnllWnrt4sc6bko4Uf9vig==
-X-Received: by 2002:a05:6402:617:b0:6bb:7b26:d01a with SMTP id 4fb4d7f45d1cf-6bb7b26d542mr10495679a12.11.1796207355620;
-        Wed, 02 Dec 2026 02:29:15 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e362bdsm16598014a12.5.2026.12.02.02.29.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:29:15 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:29:11 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Oliver Upton <oupton@kernel.org>
-Cc: maz@kernel.org, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
-	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
-	fuad.tabba@linux.dev, qperret@google.com, weilin.chang@arm.com,
-	Keir Fraser <keirf@google.com>
-Subject: Re: [PATCH v5 01/25] KVM: arm64: Prefault host stage-2 entries on
- block split
-Message-ID: <aw_y908RvlnWvitt@google.com>
-References: <20261130155710.2371874-1-vdonnefort@google.com>
- <20261130155710.2371874-2-vdonnefort@google.com>
- <aw54llFXNzDrtnTP@kernel.org>
+        bh=xLAY8hX/X0S0m5l0ACievJZG+PdNT+0j236XvLpenEo=;
+        b=re6EQSc1ZonIzI4KnSjbzhg+qxiedSNAd0gMquvVZxwsbCtsJfk8vYMlJ5tUoBrF3v
+         UDpT5iDBAvJsbGO1mxbyluWyf/wT0GkulqmqJr4/hnY/FIHWox/woHow0sMD718ECr2v
+         jpv6JhK12rOXINfQau4UD0iNlmEJ6QkncbnC8zTrrTAGy34+2kcrF8HHrBnsa5shj9l8
+         AdYN0s0+e7Q0nBcKYp0VpZEMltldEqazvEIjCH1v+ZL52zoC6egK6lQ3BXcCBK/dE8DC
+         QSQm9r6ocf+4fjCRl3i3MDbE6vsW25BQosxvX+sQGYXJMzsc+F3/30gwPnJ0TBkjaaxO
+         /Okw==
+X-Forwarded-Encrypted: i=1; AL+hErEAZwvnmHD36Y/SBcKZHINId4LmNGTiNaVp0TsT/0YyTwZzVi1eSKK/y0EXSkf1Ru51KKXX+v97pvQQmvDOQ7a8@lists.infradead.org
+X-Gm-Message-State: APuU4Z+seSRaMiXtP/3ryFWKErWTwga2wd2cqopgyt03mtCTwtjN9yh2
+	4qXe13O2cEDXoqGR32FtqI7F2YVav6yvneuSF6WzOtZ1Lvdaw5oHEMkyCj70XMw/Hw==
+X-Gm-Gg: AZFdTZfKSBMG2sqR0e+l1C3wjLhhNM6V7YSP/3zL52bCDqEyN1U7ZwOhZOI0EfVUHDQ
+	OQVl25xSKC1y6vqgIg93wOFQqPI38wqd1eHypN6C/D8xfZNaso5/X9881sXJOkpsBEJNeGU9Fgs
+	rQCRl0JlcGt2cs3rgALcw3nX2GaqdrH5gWPYuVQQdkpZ4kV6fFsIPaWtVgJdX6lF062ggjQEJll
+	lLFPQBatVkZ5ePfdvXNCyJzMRed0nPIt/fTuJjh02uXHmhrJ/YjM9dE6wfnG89gbg85N1OB/dCK
+	zV3rjiAAty4PUehiIieStlanisg9NjP9tE2GgEjeM8cb2iYbb/+sbNk0TxEMQodl0DhGCrlmukT
+	5VSSQaELaSoWPgdyqfHDABemzGrLP2Sc/pzSnF3trExjwYFIjL4zVoOqC+juHlRTFhvncAHH7ND
+	jiGebjya6XEJqe6LkZx4uVYTyqMYf0WNPsrKnL+4W2mXKKhy4cKCUO54tDoGl25/BfJJ3Nmi8UW
+	Y41hhdi9pM+sAwU/Qao689TYnsJixCWDPJyfymRc4NaiwrGrMQCXhD5OM4j6KTJ/6p1s4f1bhlr
+	zJ0SYUUWajaTmXdsnUcuclUfce7tMYYJlWrNeIfaGHWWhtYKnOhMptRsCsk2r1m+pMtdkLGBJXX
+	Mk4Uq60JoGJPzYaYcTC3K3P4=
+X-Received: by 2002:a05:6830:25c2:b0:82f:5471:4dd7 with SMTP id 46e09a7af769-863159c9683mr43298526a34.30.1796210139589;
+        Wed, 02 Dec 2026 03:15:39 -0800 (PST)
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com. [209.85.160.54])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8631670c44dsm27994834a34.0.2026.12.02.03.15.38
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:15:38 -0800 (PST)
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4adae3eb4d3so5026393fac.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 03:15:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHnfB7wQ8oz/6HQDFlQY1ogphzI8UkLb7kDgGjVCdEcX3l2f2+XlSzMl+1iOyqMDXxf9ZhUUW2pKbj0LSQ0Eo9e@lists.infradead.org
+X-Received: by 2002:a05:6870:160f:b0:49a:84fb:a67e with SMTP id
+ 586e51a60fabf-4bc81aa22e7mr39413360fac.19.1796210137977; Wed, 02 Dec 2026
+ 03:15:37 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw54llFXNzDrtnTP@kernel.org>
+References: <20260930160629.1822-1-fourdollars@debian.org> <20260930160629.1822-6-fourdollars@debian.org>
+ <20261001041301.GC176164@black.igk.intel.com>
+In-Reply-To: <20261001041301.GC176164@black.igk.intel.com>
+From: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
+Date: Wed, 2 Dec 2026 19:15:25 +0800
+X-Gmail-Original-Message-ID: <CAAT15mPZnOd+kmZv-SuM6QHTqT_s5aDAs8j9Re6PnbuLWtytWg@mail.gmail.com>
+X-Gm-Features: Aa3M54qQo66rodlWvfc49TTXDscE7i_vReiZDtPO5EXoPvyvpBvPD5blLKPr6Es
+Message-ID: <CAAT15mPZnOd+kmZv-SuM6QHTqT_s5aDAs8j9Re6PnbuLWtytWg@mail.gmail.com>
+Subject: Re: [PATCH v17 5/6] spi: pxa2xx-pci: restore LPSS private register
+ state across S3 resume
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Mark Brown <broonie@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Lukas Wunner <lukas@wunner.de>, Daniel Mack <daniel@zonque.org>, 
+	Haojian Zhuang <haojian.zhuang@gmail.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_022918_197207_6ED7AEF4 
-X-CRM114-Status: GOOD (  23.88  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261202_031546_076926_76891471 
+X-CRM114-Status: GOOD (  18.59  )
+X-Spam-Score: -0.7 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,84 +102,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 11:34:46PM -0800, Oliver Upton wrote:
-> Hi Vincent,
-> 
-> On Mon, Nov 30, 2026 at 03:56:45PM +0000, Vincent Donnefort wrote:
-> > +	pa = ALIGN_DOWN(ctx->addr, kvm_granule_size(ctx->level));
-> > +	for (i = 0; i < PTRS_PER_PTE; ++i, ++ptep, pa += kvm_granule_size(ctx->level + 1)) {
-> > +		kvm_pte_t pte = kvm_init_valid_leaf_pte(pa, block_pte, ctx->level + 1);
-> > +
-> > +		/*
-> > +		 * Skip ptes in the range being modified by the caller if we're
-> > +		 * installing last level entries. Otherwise, we need to
-> > +		 * temporarily put in a valid mapping to make sure the
-> > +		 * prefaulting logic is triggered on the next
-> > +		 * stage2_map_walk_leaf(). This adds an unnecessary TLBI as
-> > +		 * we'll presumably re-break the freshly installed block, but
-> > +		 * that should happen very infrequently.
-> > +		 */
-> > +		if ((ctx->level < (KVM_PGTABLE_LAST_LEVEL - 1)) ||
-> > +		    (pa < ctx->addr) || (pa >= ctx->end)) {
-> > +			*ptep = pte;
-> > +			if (counted)
-> > +				ctx->mm_ops->get_page(ptep);
-> > +		}
-> 
-> So the aim of doing a custom split function rather than reusing
-> kvm_pgtable_stage2_split() is eliding the temporary mappings? I'd
-> rather we have a single implementation of "replace block with fully
-> mapped table".
-> 
-> Thanks,
-> Oliver
+Hi Mika,
 
-Alright, let me try something. I should be able to reuse most of
-kvm_pgtable_stage2_split(). 
+On Thu, Oct 1, 2026 at 12:13=E2=80=AFPM Mika Westerberg
+<mika.westerberg@linux.intel.com> wrote:
+>
+> Hi,
+>
+> On Thu, Oct 01, 2026 at 12:06:28AM +0800, Shih-Yuan Lee wrote:
+> > On platforms where Intel LPSS SPI is enumerated as a bare PCI device
+> > (such as the Apple MacBook8,1 on Lynxpoint-LP), the LPSS power island
+> > loses power during system sleep and powers up with the controller held
+> > in reset. Because the device lacks ACPI companion objects or MFD
+> > binding, neither drivers/acpi/x86/lpss.c nor drivers/mfd/intel-lpss.c
+> > restore the private register context across S3 resume.
+>
+> Hmm, how is that possible? The LPSS is a single PCI device that only the
+> the LPSS MFD driver binds to. I don't think it is any different in Apple
+> platforms than any other regular PC platforms in that sense. What does
+> lspci -vv show on this system?
 
--- 
-Vincent
+On MacBook8,1 (Broadwell / Intel Wildcat Point-LP PCH), the Serial IO
+controllers are exposed as separate PCI functions under 00:15.x rather
+than a single multifunction MFD device handled by intel-lpss-pci:
 
-> 
-> > +	}
-> > +}
-> > +
-> >  static int stage2_map_walk_leaf(const struct kvm_pgtable_visit_ctx *ctx,
-> >  				struct stage2_map_data *data)
-> >  {
-> >  	struct kvm_pgtable_mm_ops *mm_ops = ctx->mm_ops;
-> > +	struct kvm_pgtable *pgt = data->mmu->pgt;
-> >  	kvm_pte_t *childp, new;
-> >  	int ret;
-> >  
-> > @@ -1053,6 +1095,9 @@ static int stage2_map_walk_leaf(const struct kvm_pgtable_visit_ctx *ctx,
-> >  	if (!childp)
-> >  		return -ENOMEM;
-> >  
-> > +	if (pgt->flags & KVM_PGTABLE_S2_IDMAP)
-> > +		stage2_map_prefault_idmap(ctx, childp);
-> > +
-> >  	if (!stage2_try_break_pte(ctx, data->mmu)) {
-> >  		mm_ops->put_page(childp);
-> >  		return -EAGAIN;
-> > @@ -1151,6 +1196,7 @@ int kvm_pgtable_stage2_annotate(struct kvm_pgtable *pgt, u64 addr, u64 size,
-> >  		return -EINVAL;
-> >  
-> >  	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
-> > +	dsb(ishst);
-> >  	return ret;
-> >  }
-> >  
-> > -- 
-> > 2.56.1.839.g22a8290db9-goog
-> > 
-> > 
+- 00:15.0 [8086:9ce0]: Wildcat Point-LP Serial IO DMA Controller (dw_dmac_p=
+ci)
+- 00:15.2 [8086:9ce2]: Wildcat Point-LP Serial IO I2C Controller #1
+- 00:15.4 [8086:9ce6]: Wildcat Point-LP Serial IO GSPI Controller #1
+(pxa2xx_spi_pci)
+- 00:15.5 [8086:9ce3]: Wildcat Point-LP Serial IO UART Controller #0 (8250_=
+lpss)
+
+Relevant `lspci -vvnn` excerpt for 00:15.0 and 00:15.4:
+
+00:15.0 DMA controller [0801]: Intel Corporation Wildcat Point-LP
+Serial IO DMA Controller [8086:9ce0] (rev 03) (prog-if 02 [EISA DMA])
+    Subsystem: Intel Corporation Wildcat Point-LP Serial IO DMA
+Controller [8086:9ce0]
+    Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop-
+ParErr- Stepping- SERR- FastB2B- DisINTx-
+    Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=3Dfast >TAbort-
+<TAbort- <MAbort- >SERR- <PERR- INTx-
+    Latency: 0, Cache Line Size: 256 bytes
+    Interrupt: pin B routed to IRQ 20
+    IOMMU group: 3
+    Region 0: Memory at c181c000 (32-bit, non-prefetchable) [size=3D4K]
+    Capabilities: [80] Power Management version 3
+    Flags: PMEClk- DSI- D1- D2- AuxCurrent=3D0mA PME(D0-,D1-,D2-,D3hot-,D3c=
+old-)
+    Status: D0 NoSoftRst+ PME-Enable- DSel=3D0 DScale=3D0 PME-
+    Kernel driver in use: dw_dmac_pci
+    Kernel modules: dw_dmac_pci
+
+00:15.4 Serial bus controller [0c80]: Intel Corporation Wildcat
+Point-LP Serial IO GSPI Controller #1 [8086:9ce6] (rev 03)
+    Subsystem: Intel Corporation Wildcat Point-LP Serial IO GSPI
+Controller #1 [8086:9ce6]
+    Control: I/O- Mem+ BusMaster+ SpecCycle- MemWINV- VGASnoop-
+ParErr- Stepping- SERR- FastB2B- DisINTx-
+    Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=3Dfast >TAbort-
+<TAbort- <MAbort- >SERR- <PERR- INTx-
+    Latency: 0, Cache Line Size: 256 bytes
+    Interrupt: pin C routed to IRQ 21
+    IOMMU group: 3
+    Region 0: Memory at c181a000 (32-bit, non-prefetchable) [size=3D4K]
+    Capabilities: [80] Power Management version 3
+    Flags: PMEClk- DSI- D1- D2- AuxCurrent=3D0mA PME(D0-,D1-,D2-,D3hot-,D3c=
+old-)
+    Status: D0 NoSoftRst+ PME-Enable- DSel=3D0 DScale=3D0 PME-
+    Kernel driver in use: pxa2xx_spi_pci
+    Kernel modules: spi_pxa2xx_pci
+
+The full `lspci -vvnn` output from this system is available at:
+https://raw.githubusercontent.com/fourdollars/MacBook8-1/refs/heads/main/ls=
+pci-vvnn.txt
+
+Best regards,
+Shih-Yuan Lee
 
