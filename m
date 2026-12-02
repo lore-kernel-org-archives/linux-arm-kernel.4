@@ -2,75 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C7B606A6B7
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B07606A6AD
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:44:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PjJL219A;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EYNPC/Vo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GpM+Q9Yp;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=k36U0Yzg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=; b=PjJL219ARqcCzZ
-	ZIZI11IRVC3MZU/NGJzF9gn7siuJwPKtwzDNQqahjTsQkEqhFqbUiayepKLucUNTkv0QmWWCO+ZjC
-	/9SjqMrIzFS/3dfh0w+Ig4wmjbIzntBVaHcm1ubT2iDk+LfxCXULF4D35Zo92WmGSrdJ1h3q4L9xy
-	pgg9ocTJyuCkTWlFqX0wXG5Ipm73VXm4bArFwAWOXkAH3SSrBXC4pVVXSzQNXsYWgEsEjsxpjyhMC
-	VZaxziD+KCc4vpI5PdrDwFV4re12us5fG4xJ7PdaaZYE2B0oS7dcavbXjL/+J2ESxWeZ/snWj9UF5
-	C0ASqixqQJsyS9kqJCKQ==;
+	List-Owner; bh=Nm8CWd7rwGHMWBqA0coxvPZ4wG9YjEuVWhZ1Gz3xLRA=; b=GpM+Q9YpDsIVbE
+	K0v/6adZP7W6OSalaL8v2EVQr0AX6mFhvfNa0GIEMpCZ3B3dGcLltffwX4Rqm6/XZhblYHrGwrdBQ
+	8q9uToNX8gkQfxKZUKjbQ4hVTeozihvfyRmiNsejNoCYINGPL7dOMlkDJ8GOLkMW9Cmplhjm77d1J
+	fZ47NwP6BczKDnKRyDb8fgm+tFaz7Xqg/3VS+auAc4b4t7zXV48cvjWeczW1UAMiHwVORkJtB+N4V
+	gEvIu2Rb3hmZN+wIqGyrmgcOG32q1kC1QiuAzgf2vxjVmAXtiypjTLgtgA3iminGKrk8vaveOE6YS
+	coU7e33RxlbIovp4OEkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYpGA-0000000CZVz-43Wa;
-	Wed, 02 Dec 2026 18:40:54 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xYpIx-0000000CZq2-1sYS;
+	Wed, 02 Dec 2026 18:43:47 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYpG6-0000000CZVb-48qC
+	id 1xYpIv-0000000CZph-2pIm
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 18:40:53 +0000
+	Wed, 02 Dec 2026 18:43:46 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id F2C78C01338;
-	Wed,  2 Dec 2026 18:40:58 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 134D94E4184E;
+	Wed,  2 Dec 2026 18:43:44 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D3BA96075F;
-	Wed,  2 Dec 2026 18:40:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5FE4211EA1CD4;
-	Wed, 02 Dec 2026 19:40:34 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BB2166075F;
+	Wed,  2 Dec 2026 18:43:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B9C7A11EA1D21;
+	Wed, 02 Dec 2026 19:43:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796236842; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796237018; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=;
-	b=EYNPC/VoSGSMUdifmocHs4XDuoCo1HIoMWaNKDc8ticD93/JBz2Cj3hyLkm5TkVk1dXK2N
-	vxvN7BVgM3X1DtXqJlTt9AjtREhTfDtpDgys0VE+XRq9i5mppNs1rmNyW2wF2ElAujx4+k
-	KGybjNQqM9Z+1BEBI0sjB9zHA+K815UyHoI3SYf1QynJ0vzoVDv4yRvjy84i5eoZH1wYVQ
-	mxTsvg4YpddWEcFYhwRmhKI33ksFR4ytjp4rxPfjGRrt0IYVB3wwYIZf2LsQfxtmAPIUsm
-	m4XizxBZ9xTZjJ7UsfC1Cp+x703KJCFGu2RSjzyVwYYXSa9N+e5SXLwKFuNvuA==
-Message-ID: <1d7fd36f-12bc-462e-b363-a390cc8453a5@bootlin.com>
-Date: Wed, 2 Dec 2026 19:40:33 +0100
+	bh=Nm8CWd7rwGHMWBqA0coxvPZ4wG9YjEuVWhZ1Gz3xLRA=;
+	b=k36U0YzgnOblHk3oHkU0q4RP8YWX5dIAuo4uX6s8Ilu3WC4Ab0/lo3f4yyXNFxxeFxPzuj
+	A3o+V163LHKqjGZ0zqmQEkSvGFcr7w6sdANMLqvKH/aqQFVUlSuJSQzhrIWknnd+vSGqSX
+	N7BPaPL5vjHAZ4JiSXCGRsh15pkGnq7AQvWp4bnB+AwMvFb0hPN8OYsYiwZdBRRrvVtGRm
+	93Y9wolEsoeZiCP7WXHRRm+jUQMg0EQ0oZKxByH1uSkYV9PHpOHIqacOwUP+hWAaOf/zom
+	b7xigduRx1Qs1aJf2PyPWtZVIkilpgg77WPgseQOAjOFqnsWH0yJj3wN51GE9A==
+Message-ID: <0418f4e8-47d1-4d18-b9dc-627e098818b3@bootlin.com>
+Date: Wed, 2 Dec 2026 19:43:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
- multi-descriptor frames
-To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, Jose.Abreu@synopsys.com
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
- hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
- sarosh.hasan@oss.qualcomm.com
-References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+Subject: Re: [PATCH net] net: stmmac: hold the MDIO bus lock during the MAC
+ soft reset
+To: Savvas Etairidis <setairidis@gmail.com>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
+ <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, saet@hms.se,
+ Andre Pribil <andpr@hms.se>, Bela Scholtes <besc@hms.se>,
+ Michail Georgios Etairidis <miet@hms.se>
+References: <20261202170439.2911343-1-setairidis@gmail.com>
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+In-Reply-To: <20261202170439.2911343-1-setairidis@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_104051_344636_1F2971E9 
-X-CRM114-Status: GOOD (  27.26  )
+X-CRM114-CacheID: sfid-20261202_104345_887363_D2B725BB 
+X-CRM114-Status: GOOD (  22.22  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -92,93 +93,63 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On 11/25/26 20:25, Sagar Cheluvegowda wrote:
-> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
-> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
-> fields other than bits [31:28], is only valid on the last descriptor
-> (LD set). HL, on the other hand, is only valid on the first descriptor
-> (FD set), and the databook's "Header Length Availability in RDES2"
-> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
-> without any dependency on L34T.
+On 12/2/26 18:04, Savvas Etairidis wrote:
+> From: Savvas Etairidis <saet@hms.se>
 > 
-> A frame spans multiple descriptors when it is larger than the RX buffer
-> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
-> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
-> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
+> The MAC soft reset in stmmac_init_dma_engine() stops the MDIO master.
+> If an MDIO transaction is in flight at that moment, it is cut off in
+> the middle of a frame. On a Realtek switch managed over MDIO (SMI),
+> this was seen to store a value in the wrong register (0x00bb written to
+> 0x08a2) or leave the switch not answering.
 > 
-> For such a frame, the first descriptor has FD set and LD clear, and
-> L34T is not valid there. When it reads as zero, hlen stays 0 and
-> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
-> buffer 1 as a full dma_buf_sz although it only holds the split header.
-> The frame length accounting is then wrong and the skb is built with
-> the wrong data.
+> Take the MDIO bus lock around the reset with stmmac_mdio_lock(), as
+> dwmac-dwc-qos-eth already does for its pad calibration, so that no
+> transaction can be running while the reset happens. Every MDIO
+> transaction holds this lock for the whole frame.
 > 
-> Read HL whenever the first descriptor is not also the last one, and
-> keep the L34T check for single-descriptor frames. Also return early
-> when FD is not set, as HL is not defined there. The caller already
-> ignores the header length for non-first descriptors, so this part
-> does not change the current behaviour.
+> On two boards, forced MAC resets triggered the corruption within 250
+> resets without the lock. With the lock, 36000 forced resets caused
+> none.
 > 
-> Fixes: 96147375d49f ("net: stmmac: xgmac: Only get SPH header len if available")
-> Co-developed-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
-> Signed-off-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
-> Co-developed-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
-> Signed-off-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
-> Signed-off-by: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
+> stmmac_init_dma_engine() is only called from __stmmac_open() and
+> stmmac_resume(), neither of which holds the bus lock.
+> 
+> This patch was developed with the help of an AI coding assistant
+> (Claude Code). It wrote the change and the changelog. I reviewed
+> both and tested the fix on 6.6.162 hardware (36000 forced MAC resets
+> with the lock, none failing).
+> 
+> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+> Signed-off-by: Savvas Etairidis <saet@hms.se>
+
+I've browsed the docs, this seems to be indeed required.
+
+I think this makes sense,
 
 Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Thanks for addressing this,
+(out of curiosity, how did you hit that ? it seems fairly rare no ?)
 
 Maxime
 
 > ---
-> This fix was split out of the net-next L2 split header series after
-> review of v5, where the multi-descriptor case was pointed out to be
-> reachable with the current GPSL setting and to need a separate fix.
-> The net-next patch will be reposted on top of this once it is in
-> net-next.
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> v5 of the net-next patch:
-> https://lore.kernel.org/netdev/20261120005243.3724402-1-sagar.cheluvegowda@oss.qualcomm.com/
-> Review comment:
-> https://lore.kernel.org/netdev/179548403438.3135.1804854034587814346@kernel.org/
-> 
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h       | 1 +
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c | 9 ++++++++-
->  2 files changed, 9 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> index f8ab347f7b5b..0cdc0bc695c2 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -437,6 +437,7 @@
->  #define XGMAC_RDES3_OWN			BIT(31)
->  #define XGMAC_RDES3_CTXT		BIT(30)
->  #define XGMAC_RDES3_IOC			BIT(30)
-> +#define XGMAC_RDES3_FD			BIT(29)
->  #define XGMAC_RDES3_LD			BIT(28)
->  #define XGMAC_RDES3_CDA			BIT(27)
->  #define XGMAC_RDES3_RSV			BIT(26)
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-> index 6719ac6e395b..ed38aa358642 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-> @@ -292,7 +292,14 @@ static int dwxgmac2_get_rx_hash(struct dma_desc *p, u32 *hash,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f6..1011e08f20c8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -3331,7 +3331,10 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
+>  	if (ret)
+>  		return ret;
 >  
->  static void dwxgmac2_get_rx_header_len(struct dma_desc *p, unsigned int *len)
->  {
-> -	if (le32_to_cpu(p->des3) & XGMAC_RDES3_L34T)
-> +	u32 rdes3 = le32_to_cpu(p->des3);
-> +
-> +	/* HL is only defined on the first descriptor */
-> +	if (!(rdes3 & XGMAC_RDES3_FD))
-> +		return;
-> +
-> +	/* L34T is only valid on the last descriptor */
-> +	if (!(rdes3 & XGMAC_RDES3_LD) || (rdes3 & XGMAC_RDES3_L34T))
->  		*len = le32_to_cpu(p->des2) & XGMAC_RDES2_HL;
->  }
->  
+> +	/* The soft reset stops the MDIO master, so keep the bus idle. */
+> +	stmmac_mdio_lock(priv);
+>  	ret = stmmac_reset(priv);
+> +	stmmac_mdio_unlock(priv);
+>  	if (ret) {
+>  		netdev_err(priv->dev, "Failed to reset the dma\n");
+>  		return ret;
 
 
