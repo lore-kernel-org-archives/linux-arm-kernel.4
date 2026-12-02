@@ -2,71 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88847606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 06:46:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B93A606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 06:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WwzljsAP;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gvs8+K4U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mlfh9vdC;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2hfatLm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4VO/+FPeLnHtr+9cm5uqvrJfibWBwIi2D8WiU+YtskU=; b=WwzljsAPuiPHOx
-	A7Y25fTREfGKdPXXNys51gdorDEiO6udif0mKAL4NTtV32vEQ0gZbdwS39C7RHVOKI5O24V5uaZYU
-	2ymlC4sUtWgHKtlR6rbSRBBgksYJGHErE91cEb+Rrno0gN84zFdOsDxbVa8wfZX0A5pCb0at8gUCe
-	Mxx0NDwIO2CS8pIf6wg4XoCOXy6/vIk57hKdGYAwOGrUosihAD8ekpH9mPbUci2RfY3K9QKX+psrv
-	eXkgn4m7n1C4wmHXDT51wLLoJ9a4mYKnfqxzANIz2LE+JuI2O6AsISJu9cIyK/AZGrlTiv+8GNViO
-	xNOBFyiWGzYUDL2IBBNA==;
+	List-Owner; bh=BQAQv9xoXL3i2badA2pK98nw1/tb8msGhkgknH4BVbI=; b=Mlfh9vdCAlizlz
+	Zs4pz28z1K2ae1PaAMrNh3DNdB6fizLx9ggenhPz4MrPCMZWrDypgisR0tFS1+TyXsadbCzoPsbCu
+	Kp8BCvbaEAH6rRdaQh+lrP35t3ilpa/MSDtKdkXW8s7bTUntec57wSYYtGinDn7dEqzpE3trUjfQX
+	4QghvN2HUvnGY5NssXTUK+3LcYIL7G8tizFZaHPjt1eMQb/apNvhCZGEea3NXQNI2p7a33tXuQNhx
+	UgGNg9E0PlnRvXoNQBREvwm4KMC7mk5xGa8jcWY6uCCRRXpKS3cvgwej6b+0tQSHIP3A4OkD/pGeV
+	T96kooZIFN+u6a8qwkNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYe6g-0000000ARHB-02RI;
-	Wed, 02 Dec 2026 06:46:22 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xYdn7-0000000ANuw-263n;
+	Wed, 02 Dec 2026 06:26:09 +0000
+Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYe6c-0000000ARFk-3NPW;
-	Wed, 02 Dec 2026 06:46:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4V
-	O/+FPeLnHtr+9cm5uqvrJfibWBwIi2D8WiU+YtskU=; b=Gvs8+K4USZtf7n108m
-	2Md0G9jqxsaItV1ehWhKb9Tifi+DJS06n2MP/MGnUSHShhUl4ndAZJrzS6G5/s2l
-	F22YdmfDyseVIXDb6983uNfQwIoYo1twNV3dmM71JmwEFlaBlHy+aM/0EOqlsZjZ
-	Alp58SKibPASP77jdEGY5X4WY=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD333umvg9rAA_FIQ--.38876S2;
-	Wed, 02 Dec 2026 14:45:59 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Sean Wang <sean.wang@mediatek.com>,
-	Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Frank Li <Frank.li@oss.nxp.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] dmaengine: mediatek: mtk-cqdma: read residue under locks in tx_status
-Date: Wed,  2 Dec 2026 14:45:37 +0800
-Message-ID: <20261202064537.1605363-2-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202064537.1605363-1-zihengw03@163.com>
-References: <20261202064537.1605363-1-zihengw03@163.com>
+	id 1xYdn4-0000000ANsn-1fe6
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 06:26:07 +0000
+Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-702fd86d674so8580689eaf.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 22:26:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796192765; x=1796797565; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BQAQv9xoXL3i2badA2pK98nw1/tb8msGhkgknH4BVbI=;
+        b=f2hfatLmaZAG0gQ3ZEx1rAUUDX2HHkqs84x9Cripcgt8n/6xMEM+J7IbD3bJ4J0oZC
+         7/slJmO9NLe1tEwLvUIob5SntaCya+DZCSNRFJ2wSIvdYRXaRZnohA5zisoEps5UIcGG
+         x1NthKHcMCfBzsRyRMFm83Xzb9EP4yu62a8IBq4zoQn1x9HlSu+k02a/rKLgAG7lafEm
+         dLsBCkiWnWvLAia6TtwRM9Qk6K6SFyaZAs/eaLrovNV0SBQmq/06/aKfRZp+JI+Edc4s
+         v771GZd0rx1fre54GNp3N7mwSCkwotdxjUOQigtWU68tbJ95KKHkxG9P7B2VXdJiyN7b
+         BdRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796192765; x=1796797565;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BQAQv9xoXL3i2badA2pK98nw1/tb8msGhkgknH4BVbI=;
+        b=o8uF94u1lXLs65FCjMCLl4Eh3SNZqPwYfw11Owj3tHR9wHrT6Yu4N4cxkmzxMX77t0
+         0QKbfftwhPAoW+I1r2UdzoutLPVzXVDqN9tkxrq0iz2DUGFn5xmJ0YGLeVhPsThzk4iV
+         Ysazcp4meVhEBr50Gnlfx6N6toD8/YcttxZZ6sQrLBZU8wOEi4CwHrGIgbzPOBkIdaml
+         LLBA2bIyWrNfGm0hVAKqn+53P5YRBv+Jd8mbtiUXtTiufFRIkldqlLkYXKWqQtLCKEym
+         kx4S3ia1mWaQy/Iy3RWvt8Sju+e3/tc6OYDjaGSmh/xvRXYhFYjyOtX+ZmqpIcV49jhh
+         RFow==
+X-Forwarded-Encrypted: i=1; AL+hErGwYp0y60wbzZLU1cpzVQlFfUKSwqh2a85/hTIy93u+A8DZAmFUoutAFc0+oLRyERW43lNYMlfTnmotCd3Wqe7E@lists.infradead.org
+X-Gm-Message-State: APuU4Z/WvtT/ihvlVkRn2tkxNTy2S5vGyHp0N3udKuW7iGP3n7UAkTa4
+	5Cj4a2f2wG9baKHQV4d6Y00RIHewXJLAcjfsJ/QYsEOueWYPME9wZPv3
+X-Gm-Gg: AZFdTZdfkVgOgLZx/RChh7wOZXO6XCwRY2hIPMiB0hAtarYsule1MwCVDHvuZ5SBaGP
+	FrMuq3FEGiA2VP8UMDwKR7FI8hr4nFVBNJI2hEdlwA19dIWm+C1ijIhotddxkqzqUw/zlePY0h5
+	FNS0lyr/jnMxoDJU4NtQUDMPIL/wvZlhO7uV5HzUEi09ulkHNbIImEsqaVdiuKaz/2zlUOMxVr7
+	xUh+2yt7MMQu1zKtXSllR1zMlqtYUo5uv/10Iw+wG+f021DJTMCzIIu24a0pxIr78QT9UvF0Ifv
+	2qP0lZAjvbt81res0VCEC1TC1vyM0PbL3causeDmiTaG4TKtxgm15ADm3DnNef/mN1KRWaSUtGj
+	U7m9VqumeubvYyrq+Do4EBz5ROp80xSiunijkSnU0lsR+F6ELR9b+N/1Q80UxFopvfiZnhKvcNv
+	w1sGEPYRQI/00qA2zSiB+WWVo9LWHAcMQjAYIIemVDK23eFV8caa0fWIE3A7m0bVom80IzwPg81
+	VBm/4nS8thvN/xCZImWkejV5wKf98a4Elx+fmDSq0D9+6JQON9iHbCrds7Y6spTCqAq6+8O97pi
+	rgK5DI+cw5Ag18kWWwkJ2iPslIhJPBxVg2gBj7WoB9uJ3iG7F/ioqd++y5w7hlLHdrkQUm7WNFH
+	Jd+jQ5TWMnLih6P39BN/HKL/LWWSJ3Op9OkZnIC7f/tgaBv8PHe2rt5SBs7xYXG7NH3STvik0IY
+	RLuNxaeGEXCq5kUIMY3e9iHvjwLT6Al5ZXZt7fq3tIA+lsWiiP/sd1EA==
+X-Received: by 2002:a05:6820:1391:b0:71b:7e03:9d32 with SMTP id 006d021491bc7-71b7e03a160mr19502447eaf.90.1796192765317;
+        Tue, 01 Dec 2026 22:26:05 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d766sm33499846fac.2.2026.12.01.22.26.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:26:04 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 01 Dec 2026 23:25:43 -0700
+Subject: [PATCH net-next v3 2/4] net: stmmac: dwmac-sun8i: align EMAC_RX_MD
+ with tabs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: PCgvCgD333umvg9rAA_FIQ--.38876S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CrW5ZF47GFyUZF4DAFyUGFg_yoW8Aw43p3
-	4UK3y5CryjqF1xXF4kK3WjqFW5A3sagrWY93y3Zwn3Cr45Ary5Zr1Sk3yjgF12y3s2qFyk
-	tF17tF9xCw4jyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGlk3UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qd3x2sPvqd5iQAA3X
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-submit-sun8i-rxall-v1-v3-2-01aa6280e6ae@gmail.com>
+References: <20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com>
+In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com>
+To: netdev@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ LABBE Corentin <clabbe.montjoie@gmail.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_224619_283805_922CFC1A 
-X-CRM114-Status: GOOD (  10.74  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261201_222606_468642_490F6F4E 
+X-CRM114-Status: GOOD (  12.70  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,57 +119,33 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_cqdma_tx_status() looks up the active descriptor while holding
-cvc->pc->lock and cvc->vc.lock, then drops both locks before reading
-to_cqdma_vdesc(vd)->residue.
+Use tabs to align the receive mode bit with the receive error and
+threshold definitions in the same register.
 
-Once the locks are released, mtk_cqdma_tasklet_cb() and vchan_complete()
-(or mtk_cqdma_terminate_all()) can concurrently update residue or free
-the descriptor, causing a use-after-free when reading cvd->residue.
-
-Read cvd->residue before releasing cvc->vc.lock and cvc->pc->lock.
-
-Found by LLM-assisted static analysis and compile-tested on x86_64.
-
-Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-v2 -> v3:
-- Split out from the lookup fix into a separate patch (Frank Li).
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v2: https://lore.kernel.org/r/20261130134245.1412154-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261130103317.1383850-1-zihengw03@163.com
-
- drivers/dma/mediatek/mtk-cqdma.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
-index 758452c5d..1b4fb373f 100644
---- a/drivers/dma/mediatek/mtk-cqdma.c
-+++ b/drivers/dma/mediatek/mtk-cqdma.c
-@@ -451,13 +451,12 @@ static enum dma_status mtk_cqdma_tx_status(struct dma_chan *c,
- 	spin_lock_irqsave(&cvc->pc->lock, flags);
- 	spin_lock(&cvc->vc.lock);
- 	vd = mtk_cqdma_find_active_desc(c, cookie);
--	spin_unlock(&cvc->vc.lock);
--	spin_unlock_irqrestore(&cvc->pc->lock, flags);
--
- 	if (vd) {
- 		cvd = to_cqdma_vdesc(vd);
- 		bytes = cvd->residue;
- 	}
-+	spin_unlock(&cvc->vc.lock);
-+	spin_unlock_irqrestore(&cvc->pc->lock, flags);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index a7e4fca50141..8377dc798537 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -197,7 +197,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
+ #define EMAC_FRM_FLT_MULTICAST          BIT(16)
  
- 	dma_set_residue(txstate, bytes);
- 
+ /* Used in RX_CTL1*/
+-#define EMAC_RX_MD              BIT(1)
++#define EMAC_RX_MD		BIT(1)
+ #define EMAC_RX_ERR_FRM		BIT(3)
+ #define EMAC_RX_TH_MASK		GENMASK(5, 4)
+ #define EMAC_RX_TH_32		0
+
 -- 
-2.43.0
+2.53.0
 
 
