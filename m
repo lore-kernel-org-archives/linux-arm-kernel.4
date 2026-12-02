@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B567A606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D30606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b7LugRFW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0C6ePCi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NSrzrX1z;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Amzt5TGs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6qpyhpyAkXc4t+C5mu2WbmZiL9+Ke6rEys9wm6pJcwA=; b=b7LugRFWJt47UR
-	1T2pIlLAuwZmV29zKetk/hZSxmzQDwpYW7pTrTF1GcpuhGjuWpIao+bgq7QKqGxdeD7rpNIGn7EEO
-	WBXVyxzr1n/K7AdL4qpjUVjJCURQCFQIB1HNuw3niGaXnusj4cIWLFiQDC1lzrPCWbz2dzTigaj9Q
-	R6XGaFG+/M2thBqLRcoNgHpZnuvFaR+ENX1ZN7pfJzwvYh5rdLw1+xteGaxxoCG0OVcvLp/fnHmLJ
-	70cBmFB1PV9FRtQvYOKN2wWy8kVd2WbDM0VsScIurW8QkrR8MZ2KfuX8vlKKjjuBLIOEqOpxcnePx
-	HEiJS/EqorzUmfSu+ctQ==;
+	List-Owner; bh=2ghFFUhGi4LJtpOyiLentf64DCRMrHVc0FgBwcaEQyw=; b=NSrzrX1zgOKJ0l
+	SXaUYa/jknV1qoEIsJcYi9JiMopZnhynVD0n8frXzwsAYzq2iuI0o7wKJ82vqKWEvoYkz5JC2+Voo
+	zJtQR5Uf6nGCbtHj+7151J2DH/WcKyWZvpH9843jPLFTqgrXkmi69ucBlPLbCEYTClcV1XOkcMN8h
+	3HwKbDCPl68yJCakN9mMbP+wVWDjowyMRZazWedRnxSZMQ0qCSRbMFfLHodpvb4FjZWtPkOU15fTY
+	bv9TEnvlvf4wcdiRzSqfsPX3BF2ZWgTsSu7Pbu1agiQyB0L8cRlS6qgpk2JjJiasnuGDdjGyWzQuo
+	exbu07hIdV3kM6abs8zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh5j-0000000Awkc-0WEj;
-	Wed, 02 Dec 2026 09:57:35 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYh5y-0000000AwrK-18tw;
+	Wed, 02 Dec 2026 09:57:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh5i-0000000AwkA-0TiZ
+	id 1xYh5x-0000000Awqu-2fov
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:57:34 +0000
+	Wed, 02 Dec 2026 09:57:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D731245026;
-	Wed,  2 Dec 2026 09:57:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DAE31F000C1;
-	Wed,  2 Dec 2026 09:57:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 187CE626D3;
+	Wed,  2 Dec 2026 09:57:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43E5E1F000C1;
+	Wed,  2 Dec 2026 09:57:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205453;
-	bh=6qpyhpyAkXc4t+C5mu2WbmZiL9+Ke6rEys9wm6pJcwA=;
+	s=k20260515; t=1796205468;
+	bh=2ghFFUhGi4LJtpOyiLentf64DCRMrHVc0FgBwcaEQyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c0C6ePCi6lyGnKYFLc66K/tHcF4ytKlAi/jdeoIumcEoKA5Q2yqdQ0Cvza/Qn9qqy
-	 /xnRq4+/MNrhYZGM1uWl1xoPhrvykUhr9EsYnyp1ItYYlYL2H9ID+KZIX07X0jiZe4
-	 FUL4Tmts+9iyEYVXOmhr1FO0hoVAAaSvzimblMmmrAu1gpcD8z7sjvuxyoj5oOiO80
-	 HfAq8EBEUFrKrZstjSabwNDUHUv0XJwm3uSDs8dlpkDuldZW5FVKYPLf1aW4h9aYM8
-	 FIgOBbZN/+MeJcVTtU1uiMoSc/yFclSl5tU01Q5j82Fr/XWPyjLQ52QOUlAdSDIBFo
-	 MX1ITeJsz/3sg==
+	b=Amzt5TGsdCXMcJZYVMxr5xCWgkdIyftb9ujncmNZDmIwTaKnpdkUgo/S0FKQG0fw0
+	 A/kfy7rRTVkeDH4OpCCsp4Kgb/g4RYoIX2P558z/78FmtXvYJBhAHFsjV5m5Igmfc2
+	 vsXwc7+0eig24xX0HlTQ1bAA2cNrNw78jjB48ja9gMEUP1eyFcYEcV7I29PyOoJb12
+	 MUuoU1nz6NurN7wlteQEO84cTIq+0XtdHlKzxS1F8J+CaB3Ce6sb1KlmT6Rvak0PP5
+	 CocT/FJrDqhvC4mhWyie36qbUsBPdXdRI53JZ5553XtjH1++SIYBJ0fJl0PcQyqTOE
+	 5pehNID3OqB0A==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 11/23] dma-direct: Avoid redundant clearing of shared allocations
-Date: Wed,  2 Dec 2026 15:24:34 +0530
-Message-ID: <20261202095446.2029567-12-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 12/23] mm: Avoid zeroing CoCo shared allocations twice
+Date: Wed,  2 Dec 2026 15:24:35 +0530
+Message-ID: <20261202095446.2029567-13-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -114,92 +114,53 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A successful decryption transition now clears the shared allocation.
-Avoid a second memset() on that path, while retaining explicit zeroing
-for allocations that do not undergo a transition.
+cc_make_shared() now clears memory as part of the private-to-shared
+transition. The subsequent memset() in alloc_cc_shared_node() therefore
+clears the same allocation again.
 
-Keep the explicit clear after remapping for potentially highmem buffers.
+Remove that memset() and leave __GFP_ZERO masked when memory encryption
+is active. When encryption is inactive, set __GFP_ZERO so the page
+allocator supplies zeroed memory.
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/direct.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ mm/cc_shared.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 25e9a86835fd..4d05817d6245 100644
---- a/kernel/dma/direct.c
-+++ b/kernel/dma/direct.c
-@@ -229,7 +229,8 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 	if (force_dma_unencrypted(dev))
- 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
+diff --git a/mm/cc_shared.c b/mm/cc_shared.c
+index e60e2269adb6..7f114ea68ae4 100644
+--- a/mm/cc_shared.c
++++ b/mm/cc_shared.c
+@@ -120,6 +120,9 @@ int cc_make_private(void *addr, size_t size)
+  * allocation or free individual pages. Release the entire allocation with
+  * free_cc_shared().
+  *
++ * When memory encryption is active, making the allocation shared always
++ * zeroes it. Clear __GFP_ZERO before allocating to avoid zeroing it twice.
++ *
+  * Must be called from sleepable context.
+  * Return: The allocation's linear-map address, or NULL on failure.
+  */
+@@ -148,7 +151,10 @@ void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
+ 	 */
+ 	gfp &= ~(__GFP_HIGHMEM | __GFP_MOVABLE);
+ 	gfp |= __GFP_COMP;
+-	gfp &= ~__GFP_ZERO;
++	if (encrypted)
++		gfp &= ~__GFP_ZERO;
++	else
++		gfp |= __GFP_ZERO;
  
--	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED) {
-+	mark_mem_decrypt = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
-+	if (mark_mem_decrypt) {
- 		/*
- 		 * Unencrypted/shared DMA requires a linear-mapped buffer
- 		 * address to look up the PFN and set architecture-required PFN
-@@ -237,7 +238,6 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		 * allocation.
- 		 */
- 		allow_highmem = false;
--		mark_mem_decrypt = true;
- 	}
- 
- 	size = PAGE_ALIGN(size);
-@@ -341,7 +341,9 @@ void *dma_direct_alloc(struct device *dev, size_t size,
- 		cpu_addr = page_address(page);
- 	}
- 
--	memset(cpu_addr, 0, size);
-+	/* Zero after remapping because the page may be in HighMem. */
-+	if (!mark_mem_decrypt)
-+		memset(cpu_addr, 0, size);
- 
- 	if (set_uncached) {
- 		void *uncached_cpu_addr;
-@@ -451,10 +453,13 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
- 	unsigned long attrs = 0;
- 	struct page *page;
- 	void *cpu_addr;
-+	bool mark_mem_decrypt;
- 
- 	if (force_dma_unencrypted(dev))
- 		attrs |= __DMA_ATTR_ALLOC_CC_SHARED;
- 
-+	mark_mem_decrypt = attrs & __DMA_ATTR_ALLOC_CC_SHARED;
-+
- 	if ((attrs & __DMA_ATTR_ALLOC_CC_SHARED) && dma_direct_use_pool(dev, gfp))
- 		return dma_direct_alloc_from_pool(dev, size, dma_handle,
- 						  &cpu_addr, gfp, attrs);
-@@ -465,6 +470,7 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
- 			return NULL;
- 
- 		cpu_addr = page_address(page);
-+		mark_mem_decrypt = false;
- 		goto setup_page;
- 	}
- 
-@@ -473,11 +479,14 @@ struct page *dma_direct_alloc_pages(struct device *dev, size_t size,
+ 	if (nid == NUMA_NO_NODE)
+ 		page = alloc_pages(gfp, order);
+@@ -171,7 +177,6 @@ void *alloc_cc_shared_node(int nid, gfp_t gfp, size_t len)
  		return NULL;
+ 	}
  
- 	cpu_addr = page_address(page);
--	if ((attrs & __DMA_ATTR_ALLOC_CC_SHARED) &&
--	    dma_set_decrypted(dev, cpu_addr, size))
--		goto out_leak_pages;
- setup_page:
--	memset(cpu_addr, 0, size);
-+	if (mark_mem_decrypt) {
-+		if (dma_set_decrypted(dev, cpu_addr, size))
-+			goto out_leak_pages;
-+	} else {
-+		memset(cpu_addr, 0, size);
-+	}
-+
- 	*dma_handle = phys_to_dma_direct(dev, page_to_phys(page),
- 					 attrs & __DMA_ATTR_ALLOC_CC_SHARED);
- 	return page;
+-	memset(addr, 0, size);
+ 	return addr;
+ }
+ EXPORT_SYMBOL_GPL(alloc_cc_shared_node);
 -- 
 2.43.0
 
