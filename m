@@ -2,118 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31040606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D3C8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UI+Dv5v5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=TLWO0Y7B;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oO7YPnMu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yGIRuSKK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Itv8Pc8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=; b=UI+Dv5v5IVdZya
-	gmU6nEbVbKAqQiI+QvcYvmp4YwxQpTqyHvy6q5Cq8stZKniHojCvMo2+CDVQ+WN/co1u2Pc7vcMoF
-	s/c2TwzdSiMJLaRx71fdYA8bFCYZj6lE5Q6KftpU4Qyeg5Xst8oIrlu/oiT47RZdUju/h/wEbnCHI
-	VKnG7Fs6pIk8/y4gBa5cYoSyTgAN+7/nchhQtza8QgiDQqEqUy9CY1sureHYV64UjADQqFZIFRnt6
-	SCfK6DhuzxVIXJA7xZPBvkBxUJwi2ITAinKILV0wb4t5k1tZ/Su7ZJQJ1LVqfNCCKL6I5oktEXel6
-	Ca9aRXMqhyVC/lLs+lqw==;
+	List-Owner; bh=h1zk98mqcUoAw2+sqvpYDcg3iCyW4wuZtoKEL3CGKC8=; b=yGIRuSKKW+8GKa
+	SlnteZwAfwtb3TW5aLaltn/+Zfftb/dGdScEUydME2QhqaIQKWxj7IBvYbvBDj+YPLCd7rkh9LUcC
+	abl1W/iSYHAv8hdKB4G9dkTXZiq2L3eLFP9a5eiTkMqV9eHQL3AH86FdOMSSWBLe4L85lC+SKi6nP
+	tIN4kL7062wHP+1xzdeAjBwaEdxH6Lg4P6DHmQ5gBNZoS9GLEl3Xd2+6gfJyZg+GV8R/RLJNvsGn2
+	bdShtAW+z4lCWPJk0dUqlOpozt1uCbrPfAGP3q2iPpDRdXDt4rnuJeLW8MldLFC2WdpWYSKkblu7x
+	kjVkHM3RGpDx25HpaTeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh8Z-0000000AyPv-0c6X;
-	Wed, 02 Dec 2026 10:00:31 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYhFb-0000000B131-0D4a;
+	Wed, 02 Dec 2026 10:07:47 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh8X-0000000AyMf-3Nk5
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 10:00:29 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=; b=TLWO0Y7B+Ig/LpvWCnxsw4b41C
-	dUHKmfiLM8rA/jbfgKBRrLcpDNdW/jYfbRcoymFHB2fYCgTnKP7kWBNRTMLWNPGwDOdJU9xBn3odz
-	UilEIn9FIp8pqbpNrhFhyAOjQOXe6nybWodAympw0QAkYinX46HA77p+tcPT7CkermS3Gbi3RGItx
-	iGLa4vqroKngpWjv5zcayqvDn0Dfm9DAQLSQMuPe0/LmgiPGeRceixTGnHcAAa+J8K0gmiCnkR8RF
-	YujGCuy0vjyazg43L6yqVp1MRfOyUWU3i/VDrhL/RT2AHTOf6bIRYpHWxEEBmaVmUuezr2vyjZp7W
-	fBEWP+lg==;
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh8H-0000000C7Od-2Qmz
+	id 1xYhFT-0000000B0kZ-2XOE
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:00:26 +0000
-Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so2184792766b.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:00:10 -0800 (PST)
+	Wed, 02 Dec 2026 10:07:44 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5696933f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:07:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205609; x=1796810409; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796206057; x=1796810857; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=;
-        b=oO7YPnMuEV7mWTRXWSa4KSIknci1UcezumVRMrXkf84U2zwlTv5IuQZTQQtmYBY2N3
-         z6x1dnd2LZEdaKaUBpAXfYlKMaqGu5iAtwfsGX6JBZr3LytivX6HjzBFxGEeTTrKrYk8
-         FzY0jBSMd8DRYorx5pAz/pwKiFEiNRdFQJI2VhQwMiM1q/4IuKlVai7eXjm4/5L1JIhC
-         HFfTQGr53AR/BOe/Wc6uSHogkgGiZwNeB8SKj1KXxVqG7jFKxuk4KnSJ+bqNl0gDaOSk
-         wgAN0y8cfbQJqJoxZiS9lz8Z7eW3bUJRIb1DO2KEJZD1kooLrh61oN9SCY1NIavx3QHy
-         70Pw==
+        bh=h1zk98mqcUoAw2+sqvpYDcg3iCyW4wuZtoKEL3CGKC8=;
+        b=0Itv8Pc8F1ZkaLtAWMVneM8kcSUpk1DRqHpF6arBMxrzrBGJLrLb2aq8TVfTuxdkqk
+         vGpea7YVh+6yOuY/NlNrNaIgzv5ANJvY71QoBME/Sa5bEuxH3qlDIHrwJUK2zdeIrYA9
+         zpyoantXlkmCvBX1okGFyrQsEvSD48vVtDJTbL+KCqYVdsSWYjBiShPgY9lxvVyGjTwx
+         hWz+Tzz8ySt/r4cmJOpMXPTJM4r8yXvm5mz3pWGvF5EEUT+wLcVo0QXG4wXyY3ZeAzTv
+         iIzVn3RB2E15o5Ff95+ofRMc/f/Jtd3PxuZEJ+QttXfutmH1Dck9XPafSU8UjbA+CwX7
+         1b0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205609; x=1796810409;
+        d=1e100.net; s=20260707; t=1796206057; x=1796810857;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dQ9kU0gqEE1fgeykehQXnwXkGOv5i1jSPxLaW34hTlA=;
-        b=quSn4KsXAj3vYD76AYYeOcQJd0DZ6npeLgpUE/JR1kpFFVNLH11aBdDKhyKYYGn3lr
-         /6seUYioSDiLk0Jli6zM4PStIBUHSWaHkUnpWGsprCWben9ZehxyOrHlnWShVNCVI0n4
-         gNMOymwHylebJEmvMyI0UTxHWDtFKbArnt5fjFTFExE1LxAGOJ4ByyBKjTAbChlxQSrf
-         8zA82b/oHrGhqKujIMZJ+Y/ejxMD32ZB+XVxQWbqu5KbCxFCdKKPl/lcxhIndctkE7ds
-         I1q9uhxr9gzpTYvTfLA47+sptfQ6AS4veWptgH0EpYYyTkQ0IK0o2yquqxbR1UObarqK
-         tkUA==
-X-Forwarded-Encrypted: i=1; AL+hErHjEMLfCZUKTXnJ0CYeGkyIvc7tKiA1ylsECcTvS7mKOKeqCpqrAAMvvs6p5qc54ke0iPMvNpAnoxOyZDWQFXwU@lists.infradead.org
-X-Gm-Message-State: APuU4Z8iE+VtfwPx74/EYD5FLdFVeAtmetSvWx33MZhahYZe6kRcqPAF
-	znsWR403oI08rPaKUDgmykLYTIig0PIR+K0gc3RWz0Gh7MGnPqcHV4pV
-X-Gm-Gg: AZFdTZf7T/OnTrTaS8KvUaXnkNn7HuPfCAkb7HDJnzjvR86Zac4evTPHJVJfn3xUWBy
-	SwmnoM5y6YCgIcyjWjK8o3DQNt0noP3OV/0wSZp3AHjgYfRa6o5PUVwKUQYZo4CONfdOxc3/I56
-	VLGVE+z6A5u04JNiuSkQ/H+54L60dPQEE4M8Cw4kiKFAyHimtvpUM2eEMTBvhrWmFci6nPl0ggZ
-	SGG+GIPs/QtEineNgQRV5VKfNDf1tdyObX33zp7RfCt9JYe9E53W3Mb0To+cvtNifBoMG51kHXc
-	+0t68JnEGtfsuRMY9mJBLSKIOBy+D5NJkXE5/p5oVhaP/+5EOxdzomgjOwzFbmxRDGCpNy+qjZM
-	EHN1cctpJehw8UoKBTnJygkUO6mEvXyjQQ8unT17chl5rFt4yrCQ7ZYAfIBnwQuYpgiYYOKzq/i
-	r1RGVOc01CaG4/SjneqeQpwdG6XlZIdNGUXUzb6H9Jsf9uNefZvAgCQm6aAp7l/Cy9aoGvmp5yL
-	43o5c5RL0cz0/tFg6swOfDwskpcF1lG2n2kF/gRsAVDvfAUsIHgq4N2cmvBIFns5LyGTs61KBdz
-	5hFK7z6djM7vjyv/kcHFX1iW6JgHgLu2Hnvv+hzG
-X-Received: by 2002:a17:907:d02:b0:c51:558c:7654 with SMTP id a640c23a62f3a-c51558cefc9mr3302207066b.7.1796205609310;
-        Wed, 02 Dec 2026 02:00:09 -0800 (PST)
-Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1313240866b.62.2026.12.02.02.00.08
+        bh=h1zk98mqcUoAw2+sqvpYDcg3iCyW4wuZtoKEL3CGKC8=;
+        b=vEtCFr50vjW9PmnPye/a8gNAFG9lBGnMCB2/tmYl394KOcBo0WMbJbV3/Z4cE9TN3I
+         daK9toriNvN9XyldESXneuPXD/5v5UL/0zagIFOnIey6Wh3PVDM5pYFEThs1fOEckJS7
+         kiS6+nuEGMNVMLTSnp4p1Gymx9pL16r7FvpSe85pknPmnJuzo0fIAmX+Ip7oRutQmujX
+         timdMMuthPk+OkNgnundjz/8fTFUjsmr2JSp8Dd1SWfdQVJarYDOmfVlm0PPt+Kjzxkh
+         KT2QZdtS0Py8be2JEc8BZpe2+JFCn0FSqdsceLBCV4g8iYJM8RWwvqMBvppOsZj8/48q
+         T+nw==
+X-Forwarded-Encrypted: i=1; AL+hErHCKMd9fbl0/NvUE3aml/W+4FF5INFXeNkY8DK8SGZnWQGBZzX1hpQDHS+YnoOsZXiXfuB7BvNirP+Ts5ux1gqK@lists.infradead.org
+X-Gm-Message-State: APuU4Z9talNRbDf162NhZAu6F6gNpCjKYG1Z/qapppjhbPDfrvnYqm71
+	nXwgTzIQmy33bXelPH1Wd06qpdUEeF+1U2bj1B7Ei3e2XcCGV3PtRMYw
+X-Gm-Gg: AZFdTZdyCMDRzT86ifewm93d6napGIhQ57N+f8MOtAevP+FXdAvl3wHWCd+i8EMK1MR
+	Nol72+pHnt1dlKMmmNyNqRUetU1YSbxj06pK9DnQxhjeXINtt/Bw5pzPeOYjonfB7s2H4YUas3G
+	wLps4yc/nZZLH7WAzbi/urGsj5dWLNPSXfMVXumbMBxjYc+IN7eBLhejwIboJsZ+S6eeoTQepJe
+	+nUA56uiJek4pMX82MslUnEXBknrZamYcTQNCCkjpETRjo+/rOw/ugFoXDu8IjhSbm9Y6H6ojhE
+	0H0FhFpDnDoK87KR48fe4G70u/TgwWzOUCG7r9olpOfrIxLHgVyEcyEJRA13ExL7ZaOUo9tRAfK
+	rytRnoFEK1BKPfMvZUL/Iicr4jV8HQBhfTYOOvxKkrE+Kt5kH/SwIrjelZIoWSKptOc4+W6fyVM
+	5VmvWeCZVMw13fDP1P6iqBLkRGmPDtJk32zANCrdVe4UzBqZxq05lpCceI0Dq/iJxunNW+woycw
+	fhIZ96f0c52++xCyeBit9Ej7IqeidXTviu6Hwj7YPBpA+yAEN6/MRZALL0M8IBX34QYd6LATadc
+	f8HFnnr466DB89pnuOaJ7CMPIH9zqVZmG2HC9iYFDsKYqw==
+X-Received: by 2002:a05:6000:2dc5:b0:4b3:71c7:42bb with SMTP id ffacd0b85a97d-4b371c74483mr61839647f8f.19.1796206057424;
+        Wed, 02 Dec 2026 02:07:37 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:00:08 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
+        Wed, 02 Dec 2026 02:07:36 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: arm64: bcmbca: Add TP-Link Archer AX6000 v1 based on BCM4908
-Date: Wed,  2 Dec 2026 11:00:05 +0100
-Message-ID: <20261202100006.157858-2-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202100006.157858-1-kudzo51@gmail.com>
-References: <20261202100006.157858-1-kudzo51@gmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexey Romanov <romanov.alexey2000@gmail.com>,
+	Jose Nieto <jnieto.alaber@gmail.com>
+Subject: [PATCH v15 08/35] crypto: amlogic - Drop status field from meson_flow
+Date: Wed,  2 Dec 2026 11:06:47 +0100
+Message-ID: <20261202100714.115460-9-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100024_865821_35520C81 
-X-CRM114-Status: GOOD (  10.92  )
-X-Spam-Score: 0.1 (/)
+X-CRM114-CacheID: sfid-20261202_020739_685092_549A3605 
+X-CRM114-Status: GOOD (  18.66  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,26 +121,80 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the TP-Link Archer AX6000 v1, a router based on the BCM4908.
+From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+This field is used only to check for timeout. But there is more
+convenient way to achive the same goal.
+
+Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c | 13 +++++++++----
+ drivers/crypto/amlogic/amlogic-gxl-core.c   |  1 -
+ drivers/crypto/amlogic/amlogic-gxl.h        |  2 --
+ 3 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-index 354bb1420cdd..c766c16d8975 100644
---- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-+++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-@@ -45,6 +45,7 @@ properties:
-               - asus,gt-ac5300
-               - brcm,bcm94908
-               - netgear,raxe500
-+              - tplink,archer-ax6000-v1
-           - const: brcm,bcm4908
-           - const: brcm,bcmbca
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+index f6c13d8fcb47..cd94296e4d9a 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+@@ -228,13 +228,18 @@ static int meson_cipher(struct skcipher_request *areq)
+ 	}
  
+ 	reinit_completion(&mc->chanlist[flow].complete);
+-	mc->chanlist[flow].status = 0;
+ 	meson_dma_start(mc, flow);
+-	wait_for_completion_interruptible_timeout(&mc->chanlist[flow].complete,
+-						  msecs_to_jiffies(500));
+-	if (mc->chanlist[flow].status == 0) {
++
++	err = wait_for_completion_interruptible_timeout(&mc->chanlist[flow].complete,
++							msecs_to_jiffies(500));
++	if (err == 0) {
+ 		dev_err(mc->dev, "DMA timeout for flow %d\n", flow);
+ 		err = -EINVAL;
++	} else if (err < 0) {
++		dev_err(mc->dev, "Waiting for DMA completion is failed (%d)\n", err);
++	} else {
++		/* No error */
++		err = 0;
+ 	}
+ 
+ 	dma_unmap_single(mc->dev, phykeyiv, keyivlen, DMA_TO_DEVICE);
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index 58d56f352dd6..81d0e8731ab1 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -53,7 +53,6 @@ static irqreturn_t meson_irq_handler(int irq, void *data)
+ 	for (flow = 0; flow < mc->flow_cnt; flow++) {
+ 		if (mc->chanlist[flow].irq == irq) {
+ 			if (meson_dma_ready(mc, flow)) {
+-				mc->chanlist[flow].status = 1;
+ 				complete(&mc->chanlist[flow].complete);
+ 				return IRQ_HANDLED;
+ 			}
+diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
+index e14cd5021add..cf07c5fbc5bf 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl.h
++++ b/drivers/crypto/amlogic/amlogic-gxl.h
+@@ -59,7 +59,6 @@ struct meson_desc {
+  * @engine:	ptr to the crypto_engine for this flow
+  * @keylen:	keylen for this flow operation
+  * @complete:	completion for the current task on this flow
+- * @status:	set to 1 by interrupt if task is done
+  * @irq:	IRQ number for amlogic-crypto
+  * @t_phy:	Physical address of task
+  * @tl:		pointer to the current ce_task for this flow
+@@ -68,7 +67,6 @@ struct meson_desc {
+ struct meson_flow {
+ 	struct crypto_engine *engine;
+ 	struct completion complete;
+-	int status;
+ 	int irq;
+ 	unsigned int keylen;
+ 	dma_addr_t t_phy;
 -- 
-2.56.1
+2.47.3
 
 
