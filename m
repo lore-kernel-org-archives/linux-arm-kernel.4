@@ -2,115 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50EE606A6A3
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0102B606A68F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M/BnLs8T;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ms0/yNf1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L9dBgxdN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ih4yfaJp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=; b=M/BnLs8Tj0QxD+
-	ETVobklqW6TT8APKkcUNB175Oef7ZOxqTYx0OOoswrAaicGMfxE3CwdYiOcQ69vQT5TOCC7+lItln
-	H41xzNtt5OjcyPrgHweEmWBr4A8ic4aEc5WQY7ClHGXjXLRDV78OfKqLxJUISLUgvBdPhRsvmPofQ
-	kS/dZIFXWUCRvjgGzNaKuvspfwB3FPYyqe9N1PjnNbEu036OdBvHRMNQIAK6nnVOj9jQ+lVZJ+hcA
-	YkfhVODSqeftFWGgn6dZHCy1avpLtwZOJUOO6P1qcVi7HZxOSqZYNCZQAk8Rqoe21UJyAOeQp1xrr
-	GxAowwFlAqAGzDJDuVVA==;
+	List-Owner; bh=KJnprwTNgLM8frs9YbRO9rJVZNNd9J7olyHjpIm6eP4=; b=L9dBgxdNHIZkhG
+	noUDW0Q/DE0O8FcxyK8x50RyUxd72OYwGEvESWRak60PxfEc23j76390wPOiG3OF7dgtGNNilXKtW
+	Oa2B+ca3fOZa2i2PzSZoA9fb98RLf9olhkeD47Uc4DgaBuilTOfSKXaI3xVsgEFq2nnnajDSNw+70
+	uoQg7Ws8YAcwflAS0G3NAxVkjA9YMoI+jnTJuxEre5uQyqT28AoOeZniywXE8DSTlJNMLOwiB3KLD
+	35T7BmJdeCJrC9JuCan7GlytaoXgW32JXi7JZLp73U6OjAfcVgcnC82a0tA21PlDLl/ApUNilHkEu
+	wfsrmPeUhlZnTyGGy0Vw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhoc-0000000BDKU-3WmS;
-	Wed, 02 Dec 2026 10:43:58 +0000
-Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
+	id 1xYh8F-0000000Ay3G-2U5D;
+	Wed, 02 Dec 2026 10:00:11 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhoa-0000000BDJC-0SHR
+	id 1xYh8D-0000000Ay1K-3BqG
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:43:57 +0000
-Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so13097970a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:43:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796208234; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ffza+ABm+T9h/b7Yl0Jv34DfFIgeWbNES+AE73tA53mCyx53GApcrqImDDqSLcVnt4
-         ZUwtv6W4CsdyIj057Pe0CXL3naTKGO4zQKkmxlzUr/VUBaVKsLmKmgc5yf2rZdRn0WRL
-         34CZp7iwDf5+2gjVRb1W/QU8+b3+6uKGCis+Zc87AQRHNZbtzxy/8LKWIr5p/y6MAPgE
-         VWEVQNYwJrYapUfHCA/qkxHc1ospXBxiiRUyh9DHFVD00W3FLDVRAy1vqf3j29N6MuZp
-         jYweBjyVKF2+sBm1c/330fYP1eTE+TA3nVWronEErc+yP9e/75jkNyO6e/5r/byDv87G
-         tEVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-        fh=7TeJlTW4bDwkMWiLcHD4ps1e+3CnxeQ0PcVCwQmCXNQ=;
-        b=Dnkx48xFDYnZ1wp7rcmSo4JZZlK5AT5f5o6ysC5KC1IIRGq7LnJy63v2AAivYFfWy4
-         Fph6PMJP/O6KjRD32M005tTJplaZr4zcMtTQDcjXX5dpCq0fJArEgri1JEEpRX0F6JdT
-         sogNtD/dghZY7+R/ZP4Mjl/AupIWHkFpRscWD+VVKKPIRypP6E9RvofE7nQ8674jw0xf
-         AmYujO9wyG+SIg5oGY5BlWWsZQUo9cKTO0YWoHYmvVXYOuTzKlENNhjn8LfnUpEn9Mnw
-         YweqXtdfE0tvaZwMiXcvvDPUVEN0A26Bd902qZpl+QGCogTTovUacidS1mic12v2boOg
-         6z/w==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796208234; x=1796813034; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-        b=ms0/yNf1JO9hempdD3CtL5urjkg5UEz1c1AMTtOE9QhoJxXFEMCFZJNDBfFU3pVb9z
-         Ql0Q5H32bASVsNINC4P7I+tXsi+xnHSDUY8OfX87OaGmpWtJ4nvwOqYmEzo88uV3C7T+
-         sjuKn16OwpuG4kTabMdGH7AfwnlVjaXBl201c/m2DhHYfk5tFoX0y0C/8x6qmulxjcwX
-         nNKzGZMN7c9adrUCFJOSnU0doTisokLptD1n3348Rho0EZ58OSQNXJE+QuB8Ua6F3/dx
-         tMmZp831KaYO7yHzvBWgzgDqJNLtLNsE2tPXyASOl6cwILKVPZTYHYtKDWJbVFw9RS/L
-         SCHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796208234; x=1796813034;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bLLuTnimCcZ+4iaZx2JhcONnQmOniI5oqdhClJf1nxU=;
-        b=Nat2GQh+Lu5IRpbt914pvw6Y/p97pX/QuCyed1gm/eHEcUZZNUAPTpdDywAhPEHiBL
-         DfwonVGhUL9iJDN3M2TjJFPMC3k0gktH2+4fjKsOMCFhDHxKhDfnvVZQjAn5rSYsoE9E
-         9KTbFxp6ULMF28h0pOdY9jw21/NJsSmOpS9SKwkfARcgaOsFizCQhusvoAMc2oPs8Urs
-         2pam+Lf8CvMPbSVRyHtJ4FhwKt2djzfpxvur3kewHIPjLdwoFkE9WscbxLx1/UI74v9L
-         e/gwhW5uVbL0UwZ9nIb68GtZj1Po2MoFXP6jl14TM8hic1/IZFKpzWR+Dbj05U3NFGzy
-         VKuQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3yBgBFJv8IGzakEhwbZApBEGUN8+bNfvFKwrn5DU4piAjJXmkKPRFRMPRrINMin+JhLHf8NzVkZlZZub3Rhzx@lists.infradead.org
-X-Gm-Message-State: APuU4Z8L3K9f+blNDKuVTearWYVZw+eDKGDT5CF04hFS/aJGeRf7bnm+
-	rOJ13yHG1lNJDzaOO3k5tGa05N/hzoj+UunqXIafS64/GRob0KfsVJG+HAT4kYQmWOKvp4VldgD
-	yDFdG7V+cUj8eCWzqPTrvd7LpOBD9CJcOnlS+9c2uEg==
-X-Gm-Gg: AZFdTZe3RsxnxeFYd5OVzT9euSU+RFh8ScXj8c5RToH3T2uKw7Qp0AffNHn89PWZvb3
-	4I14XkVMgCApk7mKCMZZtlry+sVdzPVozH1JVTeETHTrwmby7EQCYNj1F1MqN3SmM42j0aCkrAG
-	HFxACVqxsF2FLLopj/vxpmLSy3D+x+ggpdyckvgryT7lsqIZjJfhzLkBkMOSspCiC8v/i8xnjb5
-	Ax0uY2csPAbUOb0Si7eFuiA7bh2wnLjaf7v3lwXyfhrjXpoRqiqN5M2F097wQgAkQyeablCnV1U
-	4zMP43caZa7aG2T+pf0h0/Ux/vLsl0ztV4SHPuhYeQw0j5Y3NtUcdIOkNKeG8jMeyqfM9N8rWXo
-	8CR80kNAql8/3XgcEY429GNxp+E1r86tCAFZ+T+R8tyh88vwg998/5Cnez8b05ro60PFntUw=
-X-Received: by 2002:a05:6402:24a3:b0:6bb:3e3f:52ec with SMTP id
- 4fb4d7f45d1cf-6bb3e3f5e7dmr15527341a12.22.1796208234083; Wed, 02 Dec 2026
- 02:43:54 -0800 (PST)
+	Wed, 02 Dec 2026 10:00:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3E8FE4193B;
+	Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8321F00919;
+	Wed,  2 Dec 2026 09:59:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796205609;
+	bh=KJnprwTNgLM8frs9YbRO9rJVZNNd9J7olyHjpIm6eP4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ih4yfaJp5q8zCaUst7PU+pdh281gxolT7Q5/dHQgLWQXXIuLRGf/14roHuWtLRyzy
+	 UfYfiiw33jrj/Z7X142vWsK8bCfDQModdmkEEgah+W7qabRSDllIaLsJOwOUd1LeQ4
+	 TliMDWtETtT15uuccmDTLpKwWwkwHqK2ccjxrYe5/FgS5AyvdlG6fF8Zcky8zOI/hW
+	 6X/01A6WOK9s0CUnmYKKtCTJgexjz8nZmLs8JvSPhvN2/gywLkuIWCeYMOu3IAWDIN
+	 toYtY/ndhPCCbr2tNJlOU1Qcmdz+nuCcdyd47AD/EIXX/6eyZ+vQGVuLre2RVEHOUn
+	 nyqdlqGuGpZbA==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v11 22/23] dma-buf: system_heap: Allocate shared buffers using CoCo shared memory allocator
+Date: Wed,  2 Dec 2026 15:24:45 +0530
+Message-ID: <20261202095446.2029567-23-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-In-Reply-To: <20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Wed, 2 Dec 2026 10:43:40 +0000
-X-Gm-Features: Aa3M54p5Qv6qOQ6oU74Qxaz0LjGu6d2D09uvGvTQO6hcunJTobsX1ahMILiwYMk
-Message-ID: <CADrjBPoYPBB8CZS80xRXHQCfQWPyc1U7wjc9cTx6wqWML6FQeg@mail.gmail.com>
-Subject: Re: [PATCH] phy: phy-google-usb: reset USB3 PHY before init
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, RD Babiera <rdbabiera@google.com>, 
-	Neill Kapron <nkapron@google.com>, Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
-	linux-phy@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_024356_194365_9554DC0E 
-X-CRM114-Status: GOOD (  33.37  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,117 +107,250 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 19 Nov 2026 at 10:47, Andr=C3=A9 Draszik <andre.draszik@linaro.org>=
- wrote:
->
-> google_usb3_phy_init() assumes that the PHY is in reset and that the
-> Type-C Assist (TCA) block is in its power-on state. Neither is the
-> case when the driver probes for the first time on Pixel 10, where the
-> boot loader has used USB before: the PHY is out of reset and
-> operational (lane0 phystatus is low right away, whereas it takes about
-> 12ms for a PHY that really was in reset), and the TCA has been
-> switched to USB already (TCA_TCPC reads 0x1).
->
-> When the PHY is initialised in that state, the soft reset of the DWC3
-> controller hangs in about one out of four boots on blazer (Pixel 10
-> Pro, 12 of 50 boots), with DCTL.CSFTRST still set seconds later:
->
->     dwc3-google c400000.usb: DWC3 controller soft reset failed.
->     dwc3-google c400000.usb: error -ETIMEDOUT: failed to initialize core
->
-> In addition, google_usb3_phy_power_on() waits for the TCA to report
-> that the transition to 'no connection' has completed. The TCA starts
-> that transition by itself after a power-on reset (TCA_TCPC resets to a
-> request for it). Without a power-on reset there is no such transition,
-> and the wait only succeeds as long as the event is still pending from
-> earlier. Just asserting the PHY resets before initialising the PHY is
-> therefore not enough: the event was gone in 8 of 32 boots then, and
-> powering on the PHY failed with "PoR->NC transition timeout".
->
-> So, before initialising the PHY:
-> * assert its resets and drop the reference clock request, which is the
->   state google_usb3_phy_exit() leaves the PHY in
-> * clear the TCA's events and request the transition to 'no
->   connection', so that google_usb3_phy_power_on() waits for a
->   transition that this initialisation has caused
->
-> The resets are kept asserted for 1ms. That is the duration that has
-> been tested, not a documented requirement.
->
-> With this, USB came up in 20 of 20 boots on blazer, and in 25 of 25
-> re-probes of the controller (unbind and bind of dwc3-google).
->
-> Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB =
-PHY driver")
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
+The system_cc_shared heap currently allocates its backing pages using
+the normal system-heap order policy and changes each resulting compound
+page to shared state. This does not accommodate architectures whose
+sharing granule is larger than PAGE_SIZE: smaller allocations do not
+meet the size and alignment requirements for an independent transition.
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Use the common CoCo shared-memory allocator for backing allocation of
+the shared heap. Preserve the existing preferred-order search and its
+GFP policy: each candidate order is passed to the common allocator as a
+byte request, and that allocator rounds it up when the architecture
+shared granule is larger.
 
-> For now, I've not added stable@ as the phy driver only exists since
-> 7.4-rc1. If this patch isn't applied before 7.4 comes out, it'll need
-> the tag.
-> ---
->  drivers/phy/phy-google-usb.c | 20 ++++++++++++++++++++
->  1 file changed, 20 insertions(+)
->
-> diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
-> index 2acdb2b0e534..4d70b2f1cfe3 100644
-> --- a/drivers/phy/phy-google-usb.c
-> +++ b/drivers/phy/phy-google-usb.c
-> @@ -8,6 +8,7 @@
->  #include <linux/bitfield.h>
->  #include <linux/cleanup.h>
->  #include <linux/clk.h>
-> +#include <linux/delay.h>
->  #include <linux/io.h>
->  #include <linux/iopoll.h>
->  #include <linux/kernel.h>
-> @@ -366,6 +367,25 @@ static int google_usb3_phy_init(struct phy *_phy)
->                 return 0;
->         }
->
-> +       /*
-> +        * The PHY might be running already, e.g. because the boot loader=
- has
-> +        * used USB. Start from the state google_usb3_phy_exit() leaves i=
-t in.
-> +        */
-> +       ret =3D reset_control_bulk_assert(inst->num_rsts, inst->rsts);
-> +       if (ret)
-> +               return ret;
-> +       set_pmgt_ref_clk_req_n(gphy, false);
-> +       usleep_range(1000, 2000);
-> +
-> +       /*
-> +        * Request the transition to 'no connection' the TCA does by itse=
-lf
-> +        * after a power-on reset, and clear the events of what happened
-> +        * before: google_usb3_phy_power_on() waits for it to complete.
-> +        */
-> +       reg =3D readl(gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-> +       writel(reg, gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
-> +       writel(TCA_TCPC_VALID, gphy->usb3_tca_base + TCA_TCPC_OFFSET);
-> +
->         reg =3D readl(gphy->usb3_tca_base + TCA_CTRLSYNCMODE_CFG1_OFFSET)=
-;
->         reg &=3D ~TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL;
->         reg |=3D FIELD_PREP(TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL,
->
-> ---
-> base-commit: 749a4de370409464cf8501ec5b2451df45c84eb4
-> change-id: 20261119-lga-usbphy-init-a624836eff26
->
-> Best regards,
-> --
-> Andr=C3=A9 Draszik <andre.draszik@linaro.org>
->
+Calculate a rounded internal backing length but retain the original
+length in dma_buf::size. The preceding scatterlist-length change ensures
+that the rounded tail is not included in DMA mappings or other
+operations. This permits a 4 KiB request on a 64 KiB shared-granule
+system without exposing the extra 60 KiB to an importer.
+
+Cc: Sumit Semwal <sumit.semwal@linaro.org>
+Cc: "T.J. Mercier" <tjmercier@google.com>
+Cc: "Christian König" <christian.koenig@amd.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+---
+ drivers/dma-buf/heaps/system_heap.c | 118 ++++++++++++----------------
+ 1 file changed, 51 insertions(+), 67 deletions(-)
+
+diff --git a/drivers/dma-buf/heaps/system_heap.c b/drivers/dma-buf/heaps/system_heap.c
+index b5b8cdf65f23..db88b36cd1fd 100644
+--- a/drivers/dma-buf/heaps/system_heap.c
++++ b/drivers/dma-buf/heaps/system_heap.c
+@@ -11,14 +11,13 @@
+  */
+ 
+ #include <linux/cc_platform.h>
++#include <linux/cc_shared.h>
+ #include <linux/dma-buf.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dma-heap.h>
+ #include <linux/err.h>
+ #include <linux/highmem.h>
+-#include <linux/mem_encrypt.h>
+ #include <linux/mm.h>
+-#include <linux/set_memory.h>
+ #include <linux/module.h>
+ #include <linux/pgtable.h>
+ #include <linux/scatterlist.h>
+@@ -65,34 +64,6 @@ static gfp_t order_flags[] = {HIGH_ORDER_GFP, HIGH_ORDER_GFP, LOW_ORDER_GFP};
+ static const unsigned int orders[] = {8, 4, 0};
+ #define NUM_ORDERS ARRAY_SIZE(orders)
+ 
+-static int system_heap_set_page_decrypted(struct page *page)
+-{
+-	unsigned long addr = (unsigned long)page_address(page);
+-	unsigned int nr_pages = 1 << compound_order(page);
+-	int ret;
+-
+-	ret = set_memory_decrypted(addr, nr_pages);
+-	if (ret)
+-		pr_warn_ratelimited("dma-buf system heap: failed to decrypt page at %p\n",
+-				    page_address(page));
+-
+-	return ret;
+-}
+-
+-static int system_heap_set_page_encrypted(struct page *page)
+-{
+-	unsigned long addr = (unsigned long)page_address(page);
+-	unsigned int nr_pages = 1 << compound_order(page);
+-	int ret;
+-
+-	ret = set_memory_encrypted(addr, nr_pages);
+-	if (ret)
+-		pr_warn_ratelimited("dma-buf system heap: failed to re-encrypt page at %p, leaking memory\n",
+-				    page_address(page));
+-
+-	return ret;
+-}
+-
+ static int dup_sg_table(struct sg_table *from, struct sg_table *to)
+ {
+ 	struct scatterlist *sg, *new_sg;
+@@ -337,6 +308,14 @@ static void system_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+ 	iosys_map_clear(map);
+ }
+ 
++static void system_heap_free_page(struct page *page, bool cc_shared)
++{
++	if (cc_shared)
++		free_cc_shared(page_address(page));
++	else
++		__free_pages(page, compound_order(page));
++}
++
+ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ {
+ 	struct system_heap_buffer *buffer = dmabuf->priv;
+@@ -345,19 +324,8 @@ static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+ 	int i;
+ 
+ 	table = &buffer->sg_table;
+-	for_each_sgtable_sg(table, sg, i) {
+-		struct page *page = sg_page(sg);
+-
+-		/*
+-		 * Intentionally leak pages that cannot be re-encrypted
+-		 * to prevent shared memory from being reused.
+-		 */
+-		if (cc_shared_buffer(buffer) &&
+-		    system_heap_set_page_encrypted(page))
+-			continue;
+-
+-		__free_pages(page, compound_order(page));
+-	}
++	for_each_sgtable_sg(table, sg, i)
++		system_heap_free_page(sg_page(sg), cc_shared_buffer(buffer));
+ 	sg_free_table(table);
+ 	kfree(buffer);
+ }
+@@ -375,8 +343,23 @@ static const struct dma_buf_ops system_heap_buf_ops = {
+ 	.release = system_heap_dma_buf_release,
+ };
+ 
++static struct page *system_heap_alloc_order(unsigned int order,
++	     gfp_t flags, bool cc_shared)
++{
++	void *addr;
++
++	if (!cc_shared)
++		return alloc_pages(flags, order);
++
++	addr = alloc_cc_shared(flags, PAGE_SIZE << order);
++	if (!addr)
++		return NULL;
++
++	return virt_to_page(addr);
++}
++
+ static struct page *alloc_largest_available(unsigned long size,
+-					    unsigned int max_order)
++		unsigned int max_order, bool cc_shared)
+ {
+ 	struct page *page;
+ 	int i;
+@@ -390,7 +373,14 @@ static struct page *alloc_largest_available(unsigned long size,
+ 		flags = order_flags[i];
+ 		if (mem_accounting)
+ 			flags |= __GFP_ACCOUNT;
+-		page = alloc_pages(flags, orders[i]);
++
++		/*
++		 * Sharing-granule rounding in system_heap_alloc_order() may
++		 * produce the same allocation order as an earlier attempt.
++		 * Still try again: the final fallback allows reclaim and
++		 * does not set __GFP_NORETRY.
++		 */
++		page = system_heap_alloc_order(orders[i], flags, cc_shared);
+ 		if (!page)
+ 			continue;
+ 		return page;
+@@ -405,6 +395,7 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ {
+ 	struct system_heap_buffer *buffer;
+ 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
++	size_t shared_size;
+ 	unsigned long size_remaining = len;
+ 	unsigned long sg_remaining = len;
+ 	unsigned int max_order = orders[0];
+@@ -417,6 +408,16 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 	struct page *page, *tmp_page;
+ 	int i, ret = -ENOMEM;
+ 
++	if (cc_shared) {
++		int err;
++
++		err = cc_shared_round_size(len, &shared_size);
++		if (err)
++			return ERR_PTR(err);
++
++		size_remaining = shared_size;
++	}
++
+ 	buffer = kzalloc_obj(*buffer);
+ 	if (!buffer)
+ 		return ERR_PTR(-ENOMEM);
+@@ -439,7 +440,8 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 			goto free_buffer;
+ 		}
+ 
+-		page = alloc_largest_available(size_remaining, max_order);
++		page = alloc_largest_available(size_remaining, max_order,
++					       cc_shared);
+ 		if (!page)
+ 			goto free_buffer;
+ 
+@@ -464,14 +466,6 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 		list_del(&page->lru);
+ 	}
+ 
+-	if (cc_shared_buffer(buffer)) {
+-		for_each_sgtable_sg(table, sg, i) {
+-			ret = system_heap_set_page_decrypted(sg_page(sg));
+-			if (ret)
+-				goto free_pages;
+-		}
+-	}
+-
+ 	/* create the dmabuf */
+ 	exp_info.exp_name = dma_heap_get_name(heap);
+ 	exp_info.ops = &system_heap_buf_ops;
+@@ -486,22 +480,12 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+ 	return dmabuf;
+ 
+ free_pages:
+-	for_each_sgtable_sg(table, sg, i) {
+-		struct page *p = sg_page(sg);
+-
+-		/*
+-		 * Intentionally leak pages that cannot be re-encrypted
+-		 * to prevent shared memory from being reused.
+-		 */
+-		if (cc_shared_buffer(buffer) &&
+-		    system_heap_set_page_encrypted(p))
+-			continue;
+-		__free_pages(p, compound_order(p));
+-	}
++	for_each_sgtable_sg(table, sg, i)
++		system_heap_free_page(sg_page(sg), cc_shared);
+ 	sg_free_table(table);
+ free_buffer:
+ 	list_for_each_entry_safe(page, tmp_page, &pages, lru)
+-		__free_pages(page, compound_order(page));
++		system_heap_free_page(page, cc_shared);
+ 	kfree(buffer);
+ 
+ 	return ERR_PTR(ret);
+-- 
+2.43.0
+
 
