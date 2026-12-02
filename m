@@ -2,88 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19874606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:13:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CC7606A6A2
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ER2PTR0j;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AG1DOAUa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NHv+6AWT;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=piv+T/65
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Subject:Message-ID:Mime-Version:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OVdZ7nEYSjbmdas8KwAVCG7B+bFdqh6CLGD3hNa2hxA=; b=ER2PTR0jYdYRYiziC8MTUzH0si
-	hqzB7YrJQZ4M6F1OJNS+prA2Npspxht6psBA3KWibVq7siKmsk5hQYpMVUzcPDFw2DSacMvpq9Eyg
-	zZxXNpD8LntO293PJYw+12neGhNjgVHPbwfcXF/TjjhgAO8ylq0Gh//4CKPBxiTray30jGF7+GBgo
-	u/zJzAfljSg9VQ/O8XRw2e3ME1gaQ6yvDqpDShjyUKggGp7Itq9KID24qe0urZk7LWqLHO2QaJa+e
-	1EoRfLFSKbz+ak1IywaFWtAmUoGpl75BgmbIsev1UaAi6OWJHckslQdtihWZCEEMwpXmcLYTry+SE
-	+VSh4Uhg==;
+	bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=; b=NHv+6AWT7d57GhIM+3/HXGPmLE
+	A2oT1s9jqHGHJ6M8WXP72xSpLHNYEL5e0Rg539gmXY7jBTduxoSSZD6modySmu/bTqb6r+SLR/C86
+	HzSWg1tIudfKKNKUchP/V5yqvUqAX7s5X1FN8MoWzkNdYV+kecNpAafjGkwWdUF6PJe4Lqaxw0BkW
+	k/yCzUD9aFABA+Mcf7nXqGl6GtWCzIts+ii6bqLBuVCZrdRT04PE6rS03+KnfXiDfLXpSmXO8TfFn
+	/eu0RnUQ2lZjHfMfOu5e+WZGTtFgBNy42l0Kwz7yhnRnerjIdJJCznC0aCOmHO6L6GiNIiQqOnDcR
+	SDgU/+Gw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXye-00000009iSb-1j6z;
-	Wed, 02 Dec 2026 00:13:40 +0000
-Received: from mail-oi1-x246.google.com ([2607:f8b0:4864:20::246])
+	id 1xYY4q-00000009j62-0lEp;
+	Wed, 02 Dec 2026 00:20:04 +0000
+Received: from mail-pf1-x448.google.com ([2607:f8b0:4864:20::448])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXyb-00000009iQu-3RqC
+	id 1xYY4l-00000009j50-3YZj
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 00:13:39 +0000
-Received: by mail-oi1-x246.google.com with SMTP id 5614622812f47-57489477aabso12072591b6e.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:13:37 -0800 (PST)
+	Wed, 02 Dec 2026 00:20:01 +0000
+Received: by mail-pf1-x448.google.com with SMTP id d2e1a72fcca58-8b930598cf0so23964009b3a.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:19:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170416; x=1796775216; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OVdZ7nEYSjbmdas8KwAVCG7B+bFdqh6CLGD3hNa2hxA=;
-        b=AG1DOAUawu4jVZUqgjaG9kkIN+nQDb/sH36H5PZAOYlJer1HqvRoqYgbsa2G363NY1
-         fFQ0IRsT4VExqcwASz9niwbij4YszeqZy9LRj6ChLmHnQ2X9N+8bnW9zm62ppr2b4TrQ
-         eN8U81VAKYp26aIrH56hifh0ZXWS+RSTuSk060KnGLL6BeNh3pMdu6fKmLJ4c51Kx4pe
-         BN9pB1Qu9Zd2ajvc3UL7JB5TjEGe2ibeoKArkXwHgkoxIg+q6L5JJJwwkA+i1k9pMg3H
-         PHKq8inUOOR9xs7zZ6PnbAfvBxyVeupZ/inLHz+ML5Fr/+RBQgeomm6FYPSxXCAOTUMf
-         hq1g==
+        d=google.com; s=20260707; t=1796170798; x=1796775598; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=piv+T/65VxnvpbJanoGFFo/PZTvxgRxcKbrZvIsiuCY/OLcCSNWJJ9Hw1Z1P1+hD6w
+         B5TcyhdAY2dzJI64gOPucusjSpnW/fnWvXUG3TCOoOKKyB1tgcF/bQ1G539/DmaxuWY1
+         GHow8kua3aZacmBnXr7lrsePESuZUMcZem/0X0i/rK2fo1sSX8xf+uLJ24MUw+9OEPrX
+         SyQ8EEyL1JEyeg7jWY2Nw6Rn0k5zmdtl7JvXgJqymye7xZF6njxZqh765HVBHrnmN3Bn
+         S68gtdajAOhRQKOVWDu2cFkRmQytKWsaJHj51jwdrY9dB5zcfSjY5bhhgWEodsxI5+6w
+         TLjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170416; x=1796775216;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OVdZ7nEYSjbmdas8KwAVCG7B+bFdqh6CLGD3hNa2hxA=;
-        b=Ly5fXJ1mui4iojcRDOkntYG1ONiTSPlf2YE8j0XSnT/RE2Gtzv7vpfL9MScbcHM0kI
-         5q4SU0hMIOi/HVee8K2fOuiFvEKFao+lKeZdnAuW0aY8FCZ0oxv4AvRY/5rxLiIOFpbt
-         sg5iA7pT11xHS1qPgB/LGgCeSn6X2GkqzU5N8/EQf9/uFAamDqukJC17kWArfB9DPBfZ
-         PxOeofnlcp7Cosi90NVBJ/96+kjaU5rgicPFC498Fmt/pzTqF6SEoGZtUOEUjdvbmXPe
-         le6DH+0eJu3GDS4VCl0OyzJVISCjqOJPi5DSXHg2Rid18bkmy3eVCJ0sHr+cU5+bLf1P
-         TG4g==
-X-Forwarded-Encrypted: i=1; AL+hErH/QrVThcWEuUYksnPjvF7RKqJrEVoFb0wh3luB2zDn+d3rekwhJn3c7qm0cbo1E8lEeo5Rl/UWC1UBaegjRhOs@lists.infradead.org
-X-Gm-Message-State: APuU4Z8zbJMBrkgByNa3/wmzcGwp9MURfTmoapWIx7CSkpHMSXwJ4uM/
-	/cp4Wo7Jhy8LgBO1smGYdKpDG/6W6usF2/RwBAAttGK7kPuFK0GESE6UbyOrFJlhSUas+nXISbq
-	9jyP6u0KlPEUpAflkQUYcvBLaVQ==
-X-Received: from ilbel20-n1.prod.google.com ([2002:a05:6e02:5014:10b0:54e:ab26:adde])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c3cb:b0:4f6:a430:1822 with SMTP id 5614622812f47-57a056c86f8mr42311218b6e.7.1796170416338;
- Tue, 01 Dec 2026 16:13:36 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:13:34 +0000
-In-Reply-To: <20261202001335.2306714-1-coltonlewis@google.com>
+        d=1e100.net; s=20260707; t=1796170798; x=1796775598;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=ReKf4QLkMMl122JDRS8zyPMlfOrLx2oy+X69Vi/1REvj+wMjCUWZQA0D+g5raJwFOr
+         4/lWqg/tz94cQBCjfNNF+3cgkpiSad+V2KrHoj5BXRkTSe1kfvWqDOWGbogHKq30PNVi
+         5NxMwJ+y9esNsCqsCg6PGc4nEevn8Qic1k4jGlC75esBcG6cZVvcZORo9PeHS5KmZbrH
+         Njf1BVHamGbMqW8fP7mNISFB/dwL9DsdzwORJIKdYHh0/Fn5blK2jaRu5QqJ7TH0ilg9
+         ai2lkJsBmQnNN7Uneyv/DdnY5BTt82S1MbZKMR6Z5zcJly5ZB0cKXPenpQWEUrTGhYV+
+         9BUA==
+X-Forwarded-Encrypted: i=1; AL+hErENrJ6XXU35BjEf3DhI1SuJN2kEo7s9o4mKtOCS1K1LJ7Mc16GcODqI2iVRg+RhikbT0MrdPi2MJWwADcPnsGx2@lists.infradead.org
+X-Gm-Message-State: APuU4Z9D9LOxK6kK1ritNWIfjlTwRol6YJKkLP578BZGdiPnRgBUdPCG
+	+i5Qu8RBNgTRqsKsdlWfEUxv7+lIDfhfLjtQJkTNzBWon84WfErNranm1meoBr+MFDEiaXHdh40
+	Hi74DhBkSWTvDD8HUE4/5lvc5cg==
+X-Received: from pfob25.prod.google.com ([2002:aa7:8719:0:b0:8a0:91b7:e7b9])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43226017637.22.1796170798131;
+ Tue, 01 Dec 2026 16:19:58 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:35 +0000
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261202001335.2306714-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001335.2306714-2-coltonlewis@google.com>
-Subject: [PATCH v3 1/2] KVM: arm64: nv: Remove unmapped guest stage-2 mapping entries
-From: Colton Lewis <coltonlewis@google.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Wei-Lin Chang <weilin.chang@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Message-ID: <20261202001946.1226273-1-suseendranb@google.com>
+Subject: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org, 
+	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_161337_866479_ACCC2816 
-X-CRM114-Status: GOOD (  17.96  )
+X-CRM114-CacheID: sfid-20261201_161959_904090_56746582 
+X-CRM114-Status: GOOD (  21.20  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,103 +103,210 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-21.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kvm_pgtable_stage2_unmap_tracked() can be called with a size smaller than
-a tracked block mapping (for example, from a TLBI RIPAS2E1IS range or a
-TLBI IPAS2E1IS with a 4kB TTL hint on a 2MB block).
-kvm_pgtable_stage2_unmap() clears the entire block in the shadow stage-2
-page table, but kvm_remove_guest_s2_mappings() only removes tracking
-entries fully enclosed by the unmap range, leaving a stale
-kvm_guest_s2_mapping entry behind in guest_s2_mappings.
+Many server workloads need a portable, NUMA-aware way to carve out large
+aligned regions of DRAM at boot -- keeping only a modest pool of System
+RAM per NUMA node for the host kernel while handing the rest off to
+external memory consumers outside the buddy allocator and boot vmemmap.
+Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+across KHO live updates, /dev/pmemX block devices backing fsdax
+filesystems, and other driver-managed memory pools.
 
-Partially overlapping entries cannot be removed unconditionally, because
-the tracked range may instead contain smaller page mappings in a child
-table (such as under dirty logging) that remain valid outside the
-unmapped range.
+Today there is no portable way to establish that split at boot across
+x86_64 and arm64:
 
-On a partial overlap, look up nested_start in the shadow page table with
-kvm_pgtable_get_leaf() and remove the tracking entry when no valid PTE or
-child table remains at its tracked granule size (!kvm_pte_valid(pte) &&
-kvm_granule_size(level) >= map_size). Since kvm_pgtable_stage2_unmap()
-has already unlinked any empty child tables, a single lookup at
-nested_start is enough to tell whether the entire tracked range is empty.
+ - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+   absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+   dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+ - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+   For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+   node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+ - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+   ~16 MiB/GiB of boot struct page arrays upfront and preventing
+   ZONE_DEVICE or driver-managed attachment.
+ - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+   after early allocations (and boot RAM cannot be offlined on arm64).
 
-Fixes: 5491980c1a41 ("KVM: arm64: nv: Track guest stage-2 mapping removal")
-Signed-off-by: Colton Lewis <coltonlewis@google.com>
----
- arch/arm64/kvm/nested.c | 37 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 32 insertions(+), 5 deletions(-)
+Design
+------
+This series adds CONFIG_EXTMEM and a single boot parameter:
 
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 78d5b18dbd2d6..3dcf2ea54873e 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -928,6 +928,27 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *mmu, gpa_t canonical_ipa,
- 	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappings);
- }
- 
-+/*
-+ * Each tracked range [nested_start, nested_start + map_size - 1] is aligned
-+ * to one host stage-2 granule. After kvm_pgtable_stage2_unmap() unlinks any
-+ * empty child tables, an invalid leaf at or above that granule level means
-+ * neither a block mapping nor a child table remains in the tracked range.
-+ */
-+static bool guest_s2_mapping_unmapped(struct kvm_s2_mmu *mmu,
-+				      gpa_t nested_start, size_t map_size)
-+{
-+	kvm_pte_t pte;
-+	s8 level;
-+
-+	if (!mmu->pgt)
-+		return true;
-+
-+	if (kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0))
-+		return false;
-+
-+	return !kvm_pte_valid(pte) && kvm_granule_size(level) >= map_size;
-+}
-+
- void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
- 				  size_t size)
- {
-@@ -944,18 +965,24 @@ void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu *mmu, gpa_t nipa,
- 
- 	node = interval_tree_iter_first(&mmu->guest_s2_mappings, nipa, nipa_end);
- 	while (node) {
--		unsigned long nested_start;
-+		unsigned long nested_start, nested_end;
-+		size_t map_size;
- 
- 		next = interval_tree_iter_next(node, nipa, nipa_end);
- 		mapping = container_of(node, struct kvm_guest_s2_mapping,
- 				       nested);
- 		/*
--		 * Tracking must be conservative on removal, only remove
--		 * mappings that are within the unmap range.
-+		 * Remove the tracking entry if it is fully enclosed by the
-+		 * unmap range, or if a partial unmap left no shadow mappings
-+		 * anywhere in its tracked range.
- 		 */
- 		nested_start = s2_mapping_to_nested_start(mapping);
--		if (nipa <= nested_start && nipa_end >= mapping->nested.last) {
--			interval_tree_remove(&mapping->nested, &mmu->guest_s2_mappings);
-+		nested_end = mapping->nested.last;
-+		map_size = nested_end - nested_start + 1;
-+		if ((nipa <= nested_start && nipa_end >= nested_end) ||
-+		    guest_s2_mapping_unmapped(mmu, nested_start, map_size)) {
-+			interval_tree_remove(&mapping->nested,
-+					     &mmu->guest_s2_mappings);
- 			interval_tree_remove(&mapping->canonical,
- 					     &kvm->arch.mmu.guest_s2_mappings);
- 			kfree(mapping);
--- 
-2.56.1.911.g883d8bcb20-goog
+  extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
 
+  <nid>|all    target node, every node with RAM, or any node if omitted
+  <size|max>   bytes to carve (multiple of <align>), or "max" for all
+               available aligned RAM above 4 GiB and keep=<size>
+  <align>      power-of-two alignment >= section size (default: 128M on
+               4K/16K pages, 512M on 64K pages)
+  keep=<size>  minimum System RAM to leave uncarved on the target node(s)
+
+The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
+Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
+than introducing a workload-specific allocator:
+
+ 1. Early boot switches pre-NUMA allocations bottom-up (and prefers
+    cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
+    aligned ranges per NUMA node right after SRAT/DT parsing -- before
+    NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
+    keep=<size> of System RAM on each node.
+ 2. Before SMP bringup, carved ranges are unmapped from the direct/linear
+    map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
+ 3. Each carved range is split out of System RAM in /proc/iomem and
+    published as a neutral "extmem" platform device:
+    - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
+      2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
+      leaves the DAX region unallocated for daxctl reconfiguration).
+    - Alternatively, unbinding hmem and binding ramdax via driver_override
+      exposes /dev/pmemX block devices for fsdax filesystems.
+ 4. Across KHO kexec, extmem preserves its region table in a small KHO
+    subtree and revives the exact same physical ranges before
+    kho_memory_init_early() marks unpreserved RAM allocatable.
+
+Series layout (11 patches)
+--------------------------
+ - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
+   multi-range CMA search, then factor that range picker into memblock
+   so CMA and extmem share one implementation (plus memblock tests).
+ - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
+   arm64.
+ - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
+   and "extmem" platform device registration.
+ - Patch 6: dax_hmem binding for "extmem" devices with per-region
+   alignment.
+ - Patches 7-9: Fix ramdax devres teardown and probe validation, then
+   support binding "extmem" devices via driver_override.
+ - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
+   extmem= is set.
+ - Patch 11: KHO kexec preservation and revival for carved regions.
+
+Note on staging: patches 1, 7, and 8 are self-contained prerequisite
+bugfixes included here so the RFC applies and runs cleanly as one series;
+happy to send them separately for review if that is preferred.
+
+Validation
+----------
+Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
+warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
+768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
+
+ - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
+   * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
+     System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
+   * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
+ - Direct/linear-map unmap and alignment:
+   * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
+     dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
+     carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
+     1 GiB DirectMap2M with zero 4 KiB fragmentation.
+   * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
+     PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
+ - Driver handoff and KHO kexec:
+   * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
+     and bare-metal KHO kexec byte-for-byte preservation on both
+     architectures.
+
+Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
+
+  dmesg:
+    extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
+    extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
+
+  /proc/iomem (above 4 GiB):
+    100000000-8bfffffff : System RAM
+    8c0000000-603fffffff : External Memory
+      8c0000000-603fffffff : dax0.0
+    6040000000-6075ffffff : System RAM
+    6080000000-687fffffff : System RAM
+    6880000000-c03fffffff : External Memory
+      6880000000-c03fffffff : dax1.0
+    c040000000-c077ffffff : System RAM
+
+Things I would like feedback on:
+--------------------------------
+
+ 1. Driver binding: extmem registers neutral "extmem" platform devices
+    matched by dax_hmem by default and claimable by ramdax via
+    driver_override (like e820_pmem and pmem-region). Does this match
+    DAX/nvdimm expectations?
+ 2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
+    runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
+    x86 and arm64 maintainers prefer this over teaching runtime hotplug
+    to split/overwrite boot mappings?
+ 3. Syntax and alignment: any concerns with the extmem= syntax or with
+    requiring at least sparsemem section alignment (128 MiB on 4K/16K
+    pages, 512 MiB on 64K pages)?
+ 4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
+    slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
+    splitting a node's carved region around a random high kernel
+    placement. Would x86 maintainers prefer this, or accepting split
+    extmem regions around high KASLR slots?
+
+Based on akpm/mm-new (872ceec1e3ca).
+
+Suseendran Bhaskaran (11):
+  mm/cma: clamp multi-range search to 4G and honor memblock flags
+  mm/memblock: factor out multi-range contiguous reservation helper from
+    CMA
+  x86/mm: add early direct-map unmap helpers for boot carveouts
+  arm64/mm: support unmapping boot carveouts from the linear map
+  mm/extmem: add architecture-neutral external memory subsystem
+  dax/hmem: bind extmem platform devices with per-region alignment
+  nvdimm/ramdax: manage bus and DIMM allocations with devres
+  nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+  nvdimm/ramdax: support binding extmem platform devices
+  x86/kaslr: avoid placing kernel in carvable high memory when extmem=
+    is set
+  mm/extmem: preserve carved regions across KHO kexec
+
+ .../admin-guide/kernel-parameters.txt         |  23 +
+ Documentation/core-api/kho/abi.rst            |   5 +
+ MAINTAINERS                                   |   8 +
+ arch/arm64/mm/init.c                          |   3 +
+ arch/arm64/mm/mmu.c                           |  56 ++-
+ arch/x86/boot/compressed/kaslr.c              |  30 +-
+ arch/x86/mm/init_64.c                         |  87 ++++
+ arch/x86/mm/numa.c                            |   3 +
+ drivers/dax/Kconfig                           |   2 +-
+ drivers/dax/hmem/hmem.c                       |  27 +-
+ drivers/nvdimm/Kconfig                        |  15 +-
+ drivers/nvdimm/ramdax.c                       | 135 +++---
+ include/linux/extmem.h                        |  21 +
+ include/linux/kexec_handover.h                |   6 +
+ include/linux/kho/abi/extmem.h                |  55 +++
+ include/linux/memory_hotplug.h                |   4 +
+ include/linux/memregion.h                     |   1 +
+ kernel/liveupdate/kexec_handover.c            |  31 ++
+ mm/Kconfig                                    |  12 +
+ mm/Makefile                                   |   4 +
+ mm/arch_numa.c                                |   3 +
+ mm/cma.c                                      | 102 ++---
+ mm/extmem.c                                   | 424 ++++++++++++++++++
+ mm/extmem.h                                   |  29 ++
+ mm/extmem_kho.c                               | 188 ++++++++
+ mm/memblock.c                                 | 120 +++++
+ mm/mm_init.c                                  |   2 +
+ mm/mm_init.h                                  |  17 +
+ tools/testing/memblock/Makefile               |   2 +-
+ tools/testing/memblock/main.c                 |   2 +
+ tools/testing/memblock/mm_init.h              |  23 +-
+ .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
+ .../testing/memblock/tests/alloc_multi_api.h  |   9 +
+ 33 files changed, 1373 insertions(+), 179 deletions(-)
+ create mode 100644 include/linux/extmem.h
+ create mode 100644 include/linux/kho/abi/extmem.h
+ create mode 100644 mm/extmem.c
+ create mode 100644 mm/extmem.h
+ create mode 100644 mm/extmem_kho.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
+
+
+base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
 
