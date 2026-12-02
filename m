@@ -2,104 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5040C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A231A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F77gaKID;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdVxk+IC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PNWk6MTm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8ZR9oeQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ZoH6FmiOKs7fEAl3rGiNASO3NT0tgdxjR6YQYtCbb8g=; b=F77gaKIDafvXR2Wob9mWvsSQ8S
-	P01D9JEzUiO+vm7KfBYhq97V3t4CYwg+nhXNU0s3S5m27bVVZ7f6cG1RXYzNDHeNi5IVs3HaPmxew
-	4ju9FwerKGJuKBqC0+JXyHbpE1tvPBM8JTGweMfcd7OOH+26nVF/3K9gQWPlI9KOArPGAa4lOXAoD
-	HcjQp09FL6BKovvWZuiU2+xhSUIllQCmNrAOOOnCots7b/IYIwZ4tlR6olHpNJxrMxcxKlUbdlJDi
-	yQvz2xJWCRZIWvwjbop2PWYBV3OISSiv/IKRphGMO8OEmFYtwuD6jzw5dZBPhNd7IAcrET1QgdaEy
-	aEPuqf4A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=b4NJZaJ917QdS4djUw5QLHfI48NYbk/O3eL333oyKyQ=; b=PNWk6MTmHplNrF
+	Thaa5P3MCuqTPe1SFW3/OuGZ3xX/TaSKhm6JuO/V7Ubv6r3ZuBU3j0p8lIeX7pUxeYII+GWRB9zNF
+	LYrAdxyI0FumlXQYfhL6072DeCr3HB4sYLQ4QundnXNrBuQZnMmYpmiM+VUyavoxcT5XfLeINV2Gu
+	SGtVBjB6rmE17i4lCroA/8G27ODFZtLkVTyGrd3OwrhuUKq3Bn3t6b7c8sgO60vKLKzGJ4aQm3bmD
+	vvyzuAxqDzOiUCCK1oFFN6/0uquYRZ+wksBhnF51TktWdZ7aR/VEwODVQJgtTCVH8mtzSH5M5kySt
+	RgV/LGkQ3LV3zS7qT7tw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoqc-0000000CVN6-0DTG;
-	Wed, 02 Dec 2026 18:14:30 +0000
+	id 1xYnt8-0000000CKEZ-1IKz;
+	Wed, 02 Dec 2026 17:13:02 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoqZ-0000000CVJT-0Ui1;
-	Wed, 02 Dec 2026 18:14:27 +0000
+	id 1xYnt4-0000000CKDS-1WZa
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 17:12:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D94E745275;
-	Wed,  2 Dec 2026 18:14:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796235266;
-	b=AFjWNhLglb282uIOyInmtlxEgF2ISSfdkrAlQuVTYFwLzmUdzQl8QxoRh+OTFlc/hWLN
-	 TC/fZzd/OYGEmmLEdK9Ytbbq/7SWanb7mFfb5MxbmOihXfHQSdjaGjAlApC1tk87uiYiM
-	 y9qWe9yEc9WBbU/zfq8c027DaWjOEW84WXP3NecbkXE6dqZcXH4LDPvsT+TJ9pvMDSWJi
-	 fP6TuOE3cBw87pHmWSBROzOeZyCVbVRewDplSLKxWI8B61/wp0bDEfb4bHc7lQO4EkAEL
-	 DSmmvDUp3wBtlqDddHS0rqqJS/ObQ5E4B8xK3ohZTkfOiz2szT2DDhIVTdKid7NtyNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796235266;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZoH6FmiOKs7fEAl3rGiNASO3NT0tgdxjR6YQYtCbb8g=;
-	b=RG0imNoeWCftnTDXf/oOgp5tYQ0811k0lpQTvx3vxirCQG+s5ti0Oilrvtp129EWcWSW
-	 gDia/lHXR75pxDHu8Bkr9Tu8YAcZjwcE2kyUkwnsbmCzywqkL+Rn9JLPYkUrmWQFE6oQ7
-	 K6RwbGi5vhZzYmJekmMCoqY1TCAbK5JX41xqSCONAXnuWesEPGl5fVMz7NCOdnzwvuucN
-	 bC2X2RlX7vFJg9RoTKUP1f42wtNI4CDZ8yeYt/FzEfjmu33PKAtoKbpcfXPOjk+8yLL+N
-	 Nkyh04qQ/qevVhkx3HKGJLl9fRWG2DkcdKw4dOp3PbSdnKLeXj+rVAHnF19UajZNjMQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ECE581F0089F;
-	Wed,  2 Dec 2026 18:14:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 23E5344E15;
+	Wed,  2 Dec 2026 17:12:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 320171F00893;
+	Wed,  2 Dec 2026 17:12:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235266;
-	bh=ZoH6FmiOKs7fEAl3rGiNASO3NT0tgdxjR6YQYtCbb8g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hdVxk+ICs3XC90ET768EHbTSBgA/DbxeKpcjVSsdtQvGNrFxrWKDUeqkOxj5n56km
-	 kyzZ5Jf490cHnoLyPxg/E96DU3/MGz7qvX9BqSpQPK2xdKa0A01hBQ1ZqL300Fiyxy
-	 jcOM3BGri/78KjtP4u8ZNEVm+Z4hjE89p2PO3F/wQ7XblHn/h06Rwzz+G3NnRIOQZP
-	 uU/i2p9oKhx2Q4sO5bK9v4MUGhhtI2nVA9R5rjSs/0I5lIypGwmEeTmvhLEzctqGA2
-	 K4YGpJgy4/h46zSnckxfc5BGyHzdzCpTVLXSW88BK4UJ+gXRDKtDcBu9gSTH949Epu
-	 oj2509Xuu1/WQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 75DAE4F5D8;
-	Wed,  2 Dec 2026 18:14:13 +0000 (UTC)
-From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 20:11:48 +0200
-Subject: [PATCH 3/3] memory: mtk-smi: add mt6797 SMI common support
+	s=k20260515; t=1796231578;
+	bh=b4NJZaJ917QdS4djUw5QLHfI48NYbk/O3eL333oyKyQ=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=O8ZR9oeQ5EGDvoXoQ9RuCpOnN5EEAfqbqbQD1fB6GbtqJSYpncuKaTrYaVMypo1OZ
+	 wvcjp5TuLHm4x3apwZexHJ2L4whZiaGEw40+UymgfFwL9kHyCj1lDpQ2HbKiW7szUZ
+	 eYhYWNJd/DSYx5vaQqLXt+3DTd+YCys9FfNeDAuKhxJ2l46wFe6It1PIPFrW2GHMDZ
+	 EKDZlKGR5NP30Za+TV3lQpGyh+mYvUDoGVZ1HzKZHhCuN9KH6IytVi+X+YnES9X+h4
+	 PdpW2GLsMrAc6sIxFKeif0hQHVQPmmaRUvFENs79PQqy7jP+lqsJwLHJ4HMD65Q3GP
+	 wdPCJwE3E7zTQ==
+From: Lee Jones <lee@kernel.org>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Stephen Boyd <sboyd@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>, 
+ Lee Jones <lee@kernel.org>, Michael Reeves <michael.reeves077@gmail.com>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ mfd@lists.linux.dev
+In-Reply-To: <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
+References: <20261121-t8122-smc-dt-v1-2-898f3f5d6228@gmail.com>
+Subject: Re: (subset) [PATCH 2/4] dt-bindings: mfd: apple,smc: Add
+ t8122-smc compatible
+Message-Id: <179623157351.167.8704134528197013035.b4-ty@b4>
+Date: Wed, 02 Dec 2026 17:12:53 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-6797-smi-v1-3-993ac3c36b8e@protonmail.com>
-References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
-In-Reply-To: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
-To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Roman Vivchar <rva333@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796235251; l=2102;
- i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=trGCl7G2PHpIcrm7sI4sXEY4xQPXAH5QeCnwNSBjh2k=;
- b=rI0NgqDRNLS+hpQDnqBV9gqSQ3x6I583PNJ9VJTw7B+ak95aIAXSsxtZWAjpBbCxvusNs0fyK
- h51nHJLukS/AlmxgnxngAcJYQCsLxrSver1EfyRXy5e0ZoPEi2uwYk7
-X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
- pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
-X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
- auth_id=777
-X-Original-From: Roman Vivchar <rva333@protonmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,70 +73,25 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: rva333@protonmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Roman Vivchar <rva333@protonmail.com>
+On Sat, 21 Nov 2026 08:34:16 +0000, Michael Reeves wrote:
+> Add the apple,t8122-smc compatible for the System Management Controller
+> on the Apple M3 (T8122) SoC, which is compatible with apple,t8103-smc.
 
-Add platform data and initialization settings for the mt6797 SMI common.
+Applied, thanks!
 
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
----
- drivers/memory/mtk-smi.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+[2/4] dt-bindings: mfd: apple,smc: Add t8122-smc compatible
+      https://git.kernel.org/lee/mfd/c/305ccd9d991c
 
-diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
-index fac6d8c64876..d748c59254fb 100644
---- a/drivers/memory/mtk-smi.c
-+++ b/drivers/memory/mtk-smi.c
-@@ -915,6 +915,14 @@ static const struct mtk_smi_reg_pair mtk_smi_common_mt6795_init[SMI_COMMON_INIT_
- 	{SMI_READ_FIFO_TH, 0x191f},
- };
- 
-+static const struct mtk_smi_reg_pair mtk_smi_common_mt6797_init[SMI_COMMON_INIT_REGS_NR] = {
-+	{SMI_L1LEN, 0xb},
-+	{SMI_READ_FIFO_TH, 0x747f},
-+	{SMI_M4U_TH, 0xf7e19085},
-+	{SMI_FIFO_TH1, 0x43214e8},
-+	{SMI_DCM, 0x403},
-+};
-+
- static const struct mtk_smi_reg_pair mtk_smi_common_mt8195_init[SMI_COMMON_INIT_REGS_NR] = {
- 	{SMI_L1LEN, 0xb},
- 	{SMI_M4U_TH, 0xe100e10},
-@@ -945,6 +953,13 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt6795 = {
- 	.init     = mtk_smi_common_mt6795_init,
- };
- 
-+static const struct mtk_smi_common_plat mtk_smi_common_mt6797 = {
-+	.type     = MTK_SMI_GEN2,
-+	.bus_sel  = F_MMU1_LARB(1) | F_MMU1_LARB(2) | F_MMU1_LARB(3) |
-+		    F_MMU1_LARB(4) | F_MMU1_LARB(5) | F_MMU1_LARB(6),
-+	.init     = mtk_smi_common_mt6797_init,
-+};
-+
- static const struct mtk_smi_common_plat mtk_smi_common_mt6893 = {
- 	.type     = MTK_SMI_GEN2,
- 	.has_gals = true,
-@@ -1030,6 +1045,7 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
- 	{.compatible = "mediatek,mt2712-smi-common", .data = &mtk_smi_common_gen2},
- 	{.compatible = "mediatek,mt6779-smi-common", .data = &mtk_smi_common_mt6779},
- 	{.compatible = "mediatek,mt6795-smi-common", .data = &mtk_smi_common_mt6795},
-+	{.compatible = "mediatek,mt6797-smi-common", .data = &mtk_smi_common_mt6797},
- 	{.compatible = "mediatek,mt6893-smi-common", .data = &mtk_smi_common_mt6893},
- 	{.compatible = "mediatek,mt8167-smi-common", .data = &mtk_smi_common_gen2},
- 	{.compatible = "mediatek,mt8173-smi-common", .data = &mtk_smi_common_gen2},
-
--- 
-2.56.1
-
+--
+Lee Jones [李琼斯]
 
 
