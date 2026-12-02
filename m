@@ -2,100 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3AD606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:58:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E349606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bI/3Sq6U;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMlxMTeV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uttdbTOT;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HDcOdNVi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=; b=bI/3Sq6U9vpAfo
-	2ZQwpbSX2q1NKws9JdBOr8aGWlq4aL3SoFp170TQjzVz5SCWa21VCotJZJ9gBfcsDI5EtPkGN3/Mi
-	Dlsjjev8YIi+N9AcbqRL5F48saZ15HJxX0yQj92OISDgqrmVDKalyH8BONEnKTsTab1MxA8YqjeFe
-	UEF939m7u12APdEUBqGPMiBRZOwWJ4arRQNtFTfcDe6JPD3f25lW8U0HgDUR/9b/1c0CIqftxEhee
-	AaXX81gXo2DZL4dxex0QoksFS5aOY2uwvXUi6mtbQJZR4qn/GyWKwf4DyI6H1TXxOF9ZVEk4cMPgi
-	7zJ6nBqEt4uawhQTLGmw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=dKgppn0U8WgkUU3x9RtM2ogIk/hfHRFl2bwUni+NMm0=; b=uttdbTOTjC5DgjBofQDYCvPjKJ
+	l8lTaDqIIZ4ypN5zn5wCPcjA+bOtuzQ4G4kndBX6em4hVIN/MvNxxelltBPWX8Jo3FnIk+yEwL34k
+	nLoAWIMn+oNe3oD2iDkb3MbGbukYGB37+o+K5iuay75OL5NE9dYsWNSi4QfuyzE2ww4tCz1M2C+nZ
+	6N11/TvyBe0lxXq/RORrgZfLBaXbiY+UxpmgoyAxfDQ38YpYkebAkVRZ4a8eL7kp4khinns/IdbDi
+	K7MYedPqyZNAgBQk35HfNhuSaPhX9odmKjhBbBGYKCvv3his6rZVs0ob0XIVzfKkmOrfFmNnP6yVg
+	sNoggRUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh4Q-0000000AvxL-3El8;
-	Wed, 02 Dec 2026 09:56:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYi33-0000000BFYG-0nNt;
+	Wed, 02 Dec 2026 10:58:53 +0000
+Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh4P-0000000AvwZ-20Dx
+	id 1xYi30-0000000BFXu-1cJ5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:56:14 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3D2E340E20;
-	Wed,  2 Dec 2026 09:56:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD1A1F0089B;
-	Wed,  2 Dec 2026 09:55:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205372;
-	bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZMlxMTeV0a6Vq49rwNTS/gVxmbq8StsSoo+bKBn4eriGu02ltqcPLrhDpxK6Gc954
-	 XWkJBsVgAULzgAvY39qLVYEWdjFIaOqr+X6kAYA4qpk6f0XBqESSfGhHbfGvWWTkb6
-	 sEYhpBfITjq6FhNWyEmstwK+Fn0i+4peQS4HE/+1i+dAMUO2kvKxSsdVQOm5HUF+C1
-	 KUfg2wdJWcgJmU9ey9qh5Ov+YFdUxgclo5LT+pw+8VAdah7vw+TRA0ccilUrVymzzT
-	 1F8hf5RbpbtXWXOV8mgQB9Fa74zclQuoHBWNCeB8mTHQ84a93rxzifFEa7kWFRkioo
-	 3AtkLtmmhro5w==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
+	Wed, 02 Dec 2026 10:58:51 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=dKgp
+	pn0U8WgkUU3x9RtM2ogIk/hfHRFl2bwUni+NMm0=; b=HDcOdNViSj1wNjb0KK+H
+	iol/eqIcRpNRn81ZPidkuDLJ2w4xnbWnfvOXTOu5QvjdeeX+zoiWyNOp0T2H4i4p
+	nGYyXBOForDBKXRV/83RDZEF2S23Vjvr/1dvkGI7CAol3agP98Mz91mF3AemGwDy
+	5b6M3NWxhdmjTW+OM//B7tYKYE72e0GXRp8Q5WEam4mcRVvv1tqPDQmAnXsOT5QX
+	IrQh90pDIf3sy9s9vF3Qw5I2JkqQn+G1KeUh0q/Ze3ZSHZUzAeTJh5jSqyvfBsj6
+	Ecf/CCJSBZ4RPO+jy/FD7PfbFbcFIulQs7CcfjoZHaAx6HkrZnq/xYlh0mn3fEhV
+	iA==
+Received: (qmail 716919 invoked from network); 2 Dec 2026 11:58:48 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:58:48 +0100
+X-UD-Smtp-Session: l3s3148p1@mEkFh6RhMLcujnvT
+Date: Wed, 2 Dec 2026 11:58:48 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 05/23] powerpc/pseries: Clear memory after making it shared
-Date: Wed,  2 Dec 2026 15:24:28 +0530
-Message-ID: <20261202095446.2029567-6-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Cristian Marussi <cristian.marussi@arm.com>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping
+ support
+Message-ID: <aw_55_fD-XbwhzjA@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_025850_716455_06556C63 
+X-CRM114-Status: UNSURE (   9.37  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,60 +92,23 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Clear the final shared mapping after uv_share_page(). Firmware may scrub
-memory with nonzero values during conversion, so clearing before sharing
-would not guarantee a zeroed result. Also clear the range when memory
-encryption is inactive.
 
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- arch/powerpc/platforms/pseries/svm.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+> > Dependencies and merge strategy:
+> >   - A targets the renesas-clk tree,
+> >   - C depends on B, so both target the pmdomain tree,
+> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
+> >     postponed.
+> 
+> Are you happy to take patches 6-13 through the pmdomain tree?
+> Thanks a lot!
 
-diff --git a/arch/powerpc/platforms/pseries/svm.c b/arch/powerpc/platforms/pseries/svm.c
-index 7a403dbd35ee..0970f1fb76d7 100644
---- a/arch/powerpc/platforms/pseries/svm.c
-+++ b/arch/powerpc/platforms/pseries/svm.c
-@@ -9,6 +9,7 @@
- #include <linux/mm.h>
- #include <linux/memblock.h>
- #include <linux/mem_encrypt.h>
-+#include <linux/string.h>
- #include <linux/cc_platform.h>
- #include <asm/machdep.h>
- #include <asm/svm.h>
-@@ -53,13 +54,17 @@ int set_memory_encrypted(unsigned long addr, int numpages)
- 
- int set_memory_decrypted(unsigned long addr, int numpages)
- {
--	if (!cc_platform_has(CC_ATTR_MEM_ENCRYPT))
--		return 0;
--
- 	if (!PAGE_ALIGNED(addr))
- 		return -EINVAL;
- 
--	uv_share_page(PHYS_PFN(__pa(addr)), numpages);
-+	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
-+		uv_share_page(PHYS_PFN(__pa(addr)), numpages);
-+	/*
-+	 * Firmware may scrub pages with nonzero values during
-+	 * private-to-shared conversion. Clear the final shared mapping
-+	 * after the transition so that callers receive zeroed memory.
-+	 */
-+	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
- 
- 	return 0;
- }
--- 
-2.43.0
+Agreed, these patches are good-to-go from my side as well!
 
 
