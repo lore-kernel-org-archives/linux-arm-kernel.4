@@ -2,76 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC39606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 23:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1214D606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 23:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KBR80AzH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkmBBC/o
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mVYcCxTu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvJFuAjR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=; b=KBR80AzHZpg7xy
-	CkanffWIBYajIHBeJxvvevYmemrJ5/Buo3e8aZJkSSdjPYQooqzRszZYnqwnCx5VJRHXBA+Fj+Vpq
-	U3RL3zX7wYNG1LR7OWaoA/qfCkJwLZ8EKCntyGeEvGjZUm6mXBs1WATrD2MBbrDrRpsU75aTKZv6O
-	Gs5oIjzZShCKFUKrqpBoK9ClNBsb0a9uMVsiyeHkHM7tpfnZ6v7j+Bd4A+j14FazRGAoVqBp4LoPv
-	j+i9LmKuJTtGmHT7rVQCEt/hXjt29q/byJvC88ljctVyyXIHCpNzZrfpl7yBj82h+Tx1B5CnyjQi3
-	rRGd46Nfyk9pcXLynZSQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pBOxxnYbXipW7OZZUwaiFqEmpbSA/MtOdsGDBGa4NUY=; b=mVYcCxTu52nlDMUco7Gji4JzwL
+	xvc2cLhBsFFEMPWN0bpom+37qhfMBw2crzz8VQ2UaNNhhwNyhfIY+WZbgnCd+0ljCXpcr0L7/x4JA
+	ufXmpgi4lvH0A5KHAaIeHnChqTWm9pLbM8W4QqYco9OQ4Xj3HqiZ8Rv+ZfmjlHwX/AUUfldFFJvvA
+	Y3XQXUHVahwI1tRJOYwM/cj+WiVNx7GchY8UBpvTnDTqxzvkGYbZfijK8j9OkKvsHYVxBABl1D+sD
+	ABID08mUhGQpLaix6BYolGboRA+YG1WVDkTllebGfQAi7wfzEd76+8TlwnRPTNS7NWJvpHILfgMfZ
+	cDXO+svg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtso-0000000D0cl-0rdZ;
-	Wed, 02 Dec 2026 23:37:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYtw4-0000000D0w4-2rpm;
+	Wed, 02 Dec 2026 23:40:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtsm-0000000D0cU-2rYg
+	id 1xYtw3-0000000D0vy-1i2r
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 23:37:04 +0000
+	Wed, 02 Dec 2026 23:40:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1A1E245699
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 23:37:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F230E1F0089C
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 23:37:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0933340375;
+	Wed,  2 Dec 2026 23:40:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EB31F000C1;
+	Wed,  2 Dec 2026 23:40:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796254624;
-	bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LkmBBC/or+Wz1zXRScwR0MC8hUuSLPAQVynvFgEWYsYHIhnBYk5yn5iMBHqrOkrQC
-	 C0c+EslvAKWPIBbbWFwq3SzVFeX1OgQPe05RNR7MI/ksl7l6lyjTwOHyJ0lipYDLPU
-	 r88y5bdBqLwDX/MfyNkrWjAr2Mr7bocIp2swLqmUf8lut3QdHSmEgMuFrR/NHStkad
-	 EZ03MuwZUrFz2bviLWohj2Qz+ikmqv/1/JcEtvaw27ZXP/9zPykcMwHx68Ty8wRIkY
-	 8rb4E8DOYnThsTddP46JE3n8E3Ur1B8epTzXLmmI8VrYDzQSm25J+zqmjoPskUtQfX
-	 ouwxeVCEof+Fw==
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38431138772so18615153eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 15:37:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFPrEA6+wYtl2DuD6Th5jD0NXL3g89qu/EvMzvSsDOIt3j5HD/4eMG72bf1PN2L61CnZjR/9M4FqRYw9oTJHPFw@lists.infradead.org
-X-Gm-Message-State: APuU4Z8FW/zyKYSl+F+s8rIEQXg+Mlrl5hOi0O6rQ4Z5JsrGPaUefuB7
-	tX8HVi81EiyuU43jBdZwILr+tGxGFVnEduMTLzizMhfNcGtb5kndyx1rkFvW1cUoAcK0ynWSCdF
-	pmP2vORz6F0uTH/328ay9rQBXgRotgA==
-X-Received: by 2002:a05:7300:6782:b0:387:2e08:8085 with SMTP id
- 5a478bee46e88-3872e0883dfmr5705905eec.31.1796254623326; Wed, 02 Dec 2026
- 15:37:03 -0800 (PST)
+	s=k20260515; t=1796254825;
+	bh=pBOxxnYbXipW7OZZUwaiFqEmpbSA/MtOdsGDBGa4NUY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dvJFuAjRbQwTlN221iIErU3S9NYnCE9F5V6a14Lm/Tsuh+Vkf9bEkh6O5aG8WMRhX
+	 /iNDREBqfPOTWhMleF94RKHcEzzhPSyQYJszArenoONPu/zgzNpYCtD2/MYMEChZe2
+	 //8ETQh0EEmhHfpgpyZXXVHH1H4ihPv96EmgL82VyeSi7iuj/PB38YlfyCleecbINL
+	 bSAiM1B6x2pJCoVnKEY9Oba/3pmKTy8zkXnUCVt5Dw5z8Ww+cfL2c1dpnwHzZ8Nh7g
+	 2wztRINEghAd/HVMVraUXuPBr1gNMiIPL6PDSYmF0f3htKMqdHB3wo5SOTWbynJmDW
+	 hF6eiO3IMSkQQ==
+Subject: Re: [PATCH net v2] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+From: netdev-bot+sashiko@kernel.org
+To: daniel.machon@microchip.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
+ UNGLinuxDriver@microchip.com, casper.casan@gmail.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, haoxiang_li2024@163.com
+Date: Wed, 02 Dec 2026 23:40:24 +0000
+Message-ID: <179625482476.3146.10404666530979450675@kernel.org>
+In-Reply-To: <20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d@microchip.com>
+References: <20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
-In-Reply-To: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
-From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Date: Wed, 2 Dec 2026 23:36:50 +0000
-X-Gmail-Original-Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
-X-Gm-Features: Aa3M54qHaUVu3rc7VeltDcyEE7jHLbnIvV5hzSbX77b-Or5-hlfKONvqIdpSvTQ
-Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
-To: zi-hao.huang@mediatek.com
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	shaoming chen <shaoming.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, CK Hu <ck.hu@mediatek.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,62 +71,112 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Zi-Hao Huang via B4 Relay
-<devnull+zi-hao.huang.mediatek.com@kernel.org> =E6=96=BC 2026=E5=B9=B411=E6=
-=9C=8818=E6=97=A5=E9=80=B1=E4=B8=89
-=E4=B8=8A=E5=8D=889:33=E5=AF=AB=E9=81=93=EF=BC=9A
->
-> From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
->
-> mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
-> wait_event_interruptible_timeout(). If it returns early, for example
-> with -ERESTARTSYS when a signal is pending, both callers still treat the
-> command as done, because they only handle a return value of 0 as a
-> failure.
->
-> On an MT8196 board this led to a hard lockup during shutdown. The wait
-> returned before the IRQ arrived, the panel disable sequence went on and
-> restarted video mode, and the late CMD_DONE interrupt was then handled
-> by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
-> clears, but DSI_BUSY stays set while video mode is running, so the CPU
-> never leaves the handler until the watchdog fires. Forcing the wait to
-> return early reproduces the lockup every time, and it no longer
-> happens once the wait cannot return early.
->
-> The wait synchronises the driver with the hardware, and it is bounded by
-> its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
-> the timeout.
->
-> wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
-> switch mtk_dsi_irq() to wake_up(). Without it every wait would last
-> until its timeout.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Applied to mediatek-drm-fixes [1], thanks.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
-log/?h=3Dmediatek-drm-fixes
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Regards,
-Chun-Kuang.
+- [Medium] In sparx5_port_bridge_join(), the patch now passes
+  &sparx5->switchdev_blocking_nb as the blocking_nb argument to…
 
->
-> Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
-> Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
-> Reviewed-by: CK Hu <ck.hu@mediatek.com>
-> ---
-> Changes in v2:
-> - Drop the remark that the wait is not made on behalf of userspace, since
->   a userspace backlight change can reach it (CK)
-> - Collect Reviewed-by
-> - Link to v1: https://lore.kernel.org/r/20261118-mtk-dsi-irq-wait-v1-1-20=
-5f25fac8b2@mediatek.com
-> ---
+--
+
+net: sparx5/lan969x: remove MDB entries on last bridge leave
+
+When the last port leaves the bridge, this patch flushes all MDB entries
+before hw_bridge_dev is cleared. MDB adds and deletes are ignored while no
+bridge is offloaded. To get host groups offloaded again on rejoin, the
+bridge is now asked to replay its objects through the blocking switchdev
+notifier when a port joins.
+
+> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> index dac4dd833127a..e52e6a7fbe64e 100644
+> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+
+[ ... ]
+
+> @@ -193,7 +217,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
+>  
+>  	set_bit(port->portno, sparx5->bridge_mask);
+>  
+> -	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
+> +	err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
+> +					    &sparx5->switchdev_blocking_nb,
+>  					    false, extack);
+
+[Severity: Medium]
+Can this call through a NULL notifier_call during probe?
+
+The bridge replay helpers do not go through the notifier chain. They call
+the nb passed here directly, and they only check that the nb pointer is
+non-NULL:
+
+net/bridge/br_switchdev.c:br_switchdev_vlan_replay_one() {
+    ...
+	err = nb->notifier_call(nb, action, &obj_info);
+	return notifier_to_errno(err);
+}
+
+In sparx5_start(), the port netdevs are registered before the notifier
+blocks are set up:
+
+	err = sparx5_register_netdevs(sparx5);
+	...
+	err = sparx5_register_notifier_blocks(sparx5);
+
+Inside sparx5_register_notifier_blocks(), the netdevice notifier goes live
+before switchdev_blocking_nb.notifier_call is assigned:
+
+	s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
+	err = register_netdevice_notifier(&s5->netdevice_nb);
+	...
+	s5->switchdev_nb.notifier_call = sparx5_switchdev_event;
+	err = register_switchdev_notifier(&s5->switchdev_nb);
+	...
+	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+
+The sparx5 struct is zero-allocated, so notifier_call stays NULL until that
+last assignment. If something like udev or networkd enslaves a port during
+that window, after register_netdevice_notifier() has dropped rtnl, the path
+would be:
+
+br_add_if()
+  sparx5_netdevice_event()  (NETDEV_CHANGEUPPER)
+    sparx5_port_changeupper()
+      sparx5_port_bridge_join()
+        switchdev_bridge_port_offload()
+          nbp_switchdev_sync_objs()
+            br_switchdev_vlan_replay()
+              br_switchdev_vlan_replay_one()
+                nb->notifier_call(...)  <-- NULL
+
+With CONFIG_BRIDGE_VLAN_FILTERING, the bridge always has its default VLAN 1
+entry, so this call is reached for any bridge. It would happen with rtnl
+held.
+
+Before this patch, blocking_nb was NULL and every replay helper returned
+early. Would it make sense to assign the notifier_call fields before
+register_netdevice_notifier(), or to initialize them statically?
+
+>  	if (err)
+>  		goto err_switchdev_offload;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d%40microchip.com
 
