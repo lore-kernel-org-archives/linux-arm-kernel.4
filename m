@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A20B606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FBD606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:35:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c7c1FYaW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEPvEkiD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gU3dyngG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff/KEWwl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2AonrlBEeskPIRmMjlRJibKWGBoKnC3A4r/IWE7ZZas=; b=c7c1FYaWhAtjEE
-	qaHuyHRnf/lWEkziOGw5XIbcwWxf1PVENHGAgkCNj3EP0yZDe5mYq4MX+WJ87v41iPMxXtiwmtsWl
-	Z+kTsJmZtBNmB2PMsulRQSLt7BvtN7SvwpNKM9h/YRTRKI2OP51NOOT6LkcG0C6Dyikdo1qldBmAb
-	tz1eyT2m3RJh8V6hOP87PrW/LpfFOpu/6RbthtXXKRg1AdX5Ny4TdeLvGJ9Noo4iShdTDBMfhBfZW
-	bE4YkvOctoesyMS/iE0XrM6FdGfaj3hCCN8hqO76ySyT8EXQc+hwrNV022yZ5OW3NrJLKep+w+iGe
-	xoSrmFaFDsXa0iXhDJJw==;
+	List-Owner; bh=ZT9RFLoABQQ6n9tj3fxab4ED6DHACTnyGQZ8s54wzVw=; b=gU3dyngGIccdd/
+	ReJvsPl8IWZuEUrCXr+SoKjrSl0mGwxf6adOnpAVW2rrckIsMqWLI7lO5vcVYAPAUcWp0NSyXKe/R
+	4382Tcva+vLgneIFV2lj1kv26CakTHdF2Vz24WrV6YmCVv2trplyBhQAgbN3Bq2/rQUt9fkLjVAEX
+	7SM8MhNUNLOLHrc9NPJKUSwIcr7uejih39EHVL7vrSABmGUKWWqnIJKKGAlYRwuyuG2c/iV0pFHog
+	r+uXGDw8tpGR80hCOY0uMeFVpXwVWtU2uJ3ipUPIQzjcLxGCRSnAgYubiqvDGoHaziwO0kxFOeDjv
+	psJpaaB++oIPytzVyR8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgk6-0000000ArPo-0RU9;
-	Wed, 02 Dec 2026 09:35:14 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYgkB-0000000ArSK-0vxR;
+	Wed, 02 Dec 2026 09:35:19 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgk3-0000000ArOI-3t5K
+	id 1xYgk9-0000000ArRO-1U5y
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:35:12 +0000
+	Wed, 02 Dec 2026 09:35:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DD1AB620EB;
-	Wed,  2 Dec 2026 09:35:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CEC61F008A0;
-	Wed,  2 Dec 2026 09:35:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 17671401AE;
+	Wed,  2 Dec 2026 09:35:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 307B61F00929;
+	Wed,  2 Dec 2026 09:35:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204109;
-	bh=2AonrlBEeskPIRmMjlRJibKWGBoKnC3A4r/IWE7ZZas=;
+	s=k20260515; t=1796204116;
+	bh=ZT9RFLoABQQ6n9tj3fxab4ED6DHACTnyGQZ8s54wzVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UEPvEkiDRGQRj4jD7FkESONEDil/jjoUwzhCrvWcFekD+cp8hCuaP6isUmxBnGoqi
-	 s35z3PCxX0dr6H4XbvQ/Fl8kWE0MB+2q/GGMb49yUZBdPcnO5GhDvly9eYzTHmHorP
-	 4Sq3KE9CR0rChTGIikTk9VGAC2hZbGHre0ovQ8qNfnKF12dud+OY8+B8sB2tBI8+9c
-	 WYESiUulTW0opBix3kvDXCRJWWnd1tvS9vjFnxxAL5Z78O4ipI8vC+xlXAQ7YUba2i
-	 7LgmRcDSeYtT+1EM74a7dOHLqSloKHup2sePKAn3xnKVYGOpf6JSLzLulw+1wgtixI
-	 cLFXKonTcna4g==
+	b=ff/KEWwljCULIwolSjtQ1ASsvcnfV1u76xNnF4gXICtaI8o5VdZcRES9ep/pIE6vN
+	 Htrf7p6UYMbXFISDtnIho3GkjTamgV7LENHAuOSzo81Ydy+dvToSldhXeMOy/gdEWA
+	 r8dQRU8kZ7AuSe2od5xOof9xafqKJ5hxZBQyeY1CN34j/ZVNftGLFYcRd1Bx3ur2w6
+	 MGaX22gXzVHcMU4Kft/awZcQOTSgC7Jij0qFtMbTKiHGindaWAGdbZEvJEgx0DoK9p
+	 0ixwxC3fYcOYE3eTDDyJpzOHTqqyOVpof42tuYTrPZ8gKj1JvqyCnsmiVcO5trCMy+
+	 WC1KBvKctHDvA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Patrice Chotard <patrice.chotard@foss.st.com>,
@@ -54,9 +54,9 @@ To: lee@kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
-Date: Wed,  2 Dec 2026 09:33:51 +0000
-Message-ID: <7fe1628eee5eebf1cd584af822dfd423aadd2083.1796203994.git.lee@kernel.org>
+Subject: [PATCH 5/8] memory: stm32_omm: Avoid division by zero in req2ack calculation
+Date: Wed,  2 Dec 2026 09:33:52 +0000
+Message-ID: <407e9b75952f7c3b59a7ded80a8516da9a58ea2a.1796203994.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796203994.git.lee@kernel.org>
 References: <cover.1796203994.git.lee@kernel.org>
@@ -81,43 +81,54 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-stm32_omm_configure() applies FIELD_PREP(CR_REQ2ACK_MASK, req2ack)
-twice in succession.  The first call shifts the value into bits 23:16
-leaving bits 7:0 zero, so the second FIELD_PREP() always masks and
-writes zero into OMM_CR.  In addition, CR_REQ2ACK_MASK is an 8-bit
-field (maximum value 255), so clamping req2ack to 256 overflows the
-field mask.
+stm32_omm_configure() converts st,omm-req2ack-ns into clock cycles via
+DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1.  If
+clk_rate_max exceeds NSEC_PER_SEC (1 GHz), NSEC_PER_SEC / clk_rate_max
+evaluates to zero and triggers a division by zero.  For lower rates,
+truncating the clock period to an integer number of nanoseconds also
+loses precision.
 
-Drop the redundant FIELD_PREP() call and clamp req2ack against
+Compute the cycle count directly in 64-bit arithmetic using
+mul_u64_u64_div_u64_roundup() before subtracting one and clamping to
 FIELD_MAX(CR_REQ2ACK_MASK).
 
 Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-Closes: https://sashiko.dev/#/bug/linux-92be9e12-b6dd-44b3-8d8a-00635a3c1527
+Closes: https://sashiko.dev/#/bug/linux-18fbeb54-8161-4b1a-a1b9-1556a0bf7999
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/memory/stm32_omm.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/memory/stm32_omm.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-index 5ff63870421f..588e67bb1cc9 100644
+index 588e67bb1cc9..c6f605531239 100644
 --- a/drivers/memory/stm32_omm.c
 +++ b/drivers/memory/stm32_omm.c
-@@ -240,12 +240,10 @@ static int stm32_omm_configure(struct device *dev)
+@@ -8,7 +8,9 @@
+ #include <linux/bus/stm32_firewall_device.h>
+ #include <linux/clk.h>
+ #include <linux/err.h>
++#include <linux/math64.h>
+ #include <linux/mfd/syscon.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/of_address.h>
+ #include <linux/of_platform.h>
+@@ -238,10 +240,11 @@ static int stm32_omm_configure(struct device *dev)
+ 			ret = of_property_read_u32(dev->of_node, "st,omm-req2ack-ns",
+ 						   &req2ack);
  			if (!ret && req2ack) {
- 				req2ack = DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1;
+-				req2ack = DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1;
++				u64 cycles;
  
--				if (req2ack > 256)
--					req2ack = 256;
-+				if (req2ack > FIELD_MAX(CR_REQ2ACK_MASK))
-+					req2ack = FIELD_MAX(CR_REQ2ACK_MASK);
+-				if (req2ack > FIELD_MAX(CR_REQ2ACK_MASK))
+-					req2ack = FIELD_MAX(CR_REQ2ACK_MASK);
++				cycles = mul_u64_u64_div_u64_roundup(req2ack, clk_rate_max,
++								     NSEC_PER_SEC);
++				req2ack = min_t(u64, cycles - 1, FIELD_MAX(CR_REQ2ACK_MASK));
  			}
  
--			req2ack = FIELD_PREP(CR_REQ2ACK_MASK, req2ack);
--
  			omm->cr &= ~CR_REQ2ACK_MASK;
- 			omm->cr |= FIELD_PREP(CR_REQ2ACK_MASK, req2ack);
- 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
