@@ -2,105 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8495E60A2616
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566EE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:35:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cuxWosfh;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q/A/VCda
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w5ejdJod;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMs3+O4U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:From:References:
-	In-Reply-To:Subject:Cc:To:Reply-To:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=; b=cuxWosfhyzvQW+W9+KPzoL2EE+
-	N9VKPLQJnfYiDQZlElCQDPcbF+c6dX3QJiwNQblEoYjKiexb0K3nHE6fwUDCC3ppjMMiHLsw9O3/B
-	GyNN8nWceaARY1w1t6ER9uF2fJMMjkwdB2rRwD7W5CVKc11xcOMNAPfFxMbVSSc7gopVt5GcAygGn
-	aVPuD1jrNO1ebiE0XS/s0ZuV41To99DN37X/O15s0p0RlQiaTgGsH4sCgN4/mNQxSBKBCGKux2URO
-	B6Ke4vrg1FJ6Id4whgYqs/cdJlg2yJxGVIoDDIWIfJFIBgiorNMzy8P4kfmQIqutOmhDDDVqwwnHY
-	5VjX4cAw==;
+	bh=FFmZKSDBL86oaXWLHwsfJr9ZnadT4EItXl+oEvpPVcU=; b=w5ejdJodKX/yaNvQDnJwgS08Fa
+	gNZ6Tu984UtsVEhW6eIVkdwgDrLCcu3lrAzPYil7zsEqiRWixwDU7cKmcwxdW7R9vBbGUQh0K4dWW
+	rBO/pefSrbV41ug+nn31+ur7h+EJdIhxMY6CMXE5/7WY/eoutlbbBGZNxG9Tg6kh945EP6afaookR
+	caOTL+jLTRL4WL1Whp9JeVn8z+TGb4WdkWQdbDfZ93RgW9HhuPtgfSP+ge/hcg2AM1KYwjmx1Dy2Y
+	0PhE9FRnbbnV3XdUTgdXeXarjHpX2R6S8kk9HiCHcN0LsNA+J/hUUVUOgkhPTVxKSfBlwu73KUjqL
+	FR2XrBOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhfZ-0000000BAxb-196Z;
-	Wed, 02 Dec 2026 10:34:37 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+	id 1xYhg3-0000000BB8h-2pr3;
+	Wed, 02 Dec 2026 10:35:07 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhfW-0000000BAwd-3MeL
+	id 1xYhg2-0000000BB7v-27AO
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:34:35 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso100002485e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:34:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796207673; x=1796812473; darn=lists.infradead.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :from:references:in-reply-to:subject:cc:to:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
-        b=Q/A/VCda/mQyCjLjw5+3p+/FOqH5GnTlmm5e7A1TvfjzIEiu5lIR6mCogM/7ZZKC1q
-         5aYEIz83C7mB3fbSG6MsZbdvn++1XZw4k4O6Jd8nfYUOZeCh/gmuFWqdpLye1waFsmuL
-         BtFCGpDc44/FPstUHoZlUZH+rTlF2dKHmKA6OKZ+Z9qW8ymNB1h2XJubfKIpBBAIGPwO
-         dxzzUAg8Ra6FIPWQpE+ap0fZx76161ciFDKQvID2ApfLfIj6VURiMq/NnJO+qJx9aLUh
-         31dOYJx/YtBAgA+wjm9lRK0xOezkf/C+4Ydc8Vpf87dhsSuLNb042CN0KGGVc2ShUKly
-         dO7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207673; x=1796812473;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :from:references:in-reply-to:subject:cc:to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
-        b=isP5mYx7ROaqPCzIV7lY7pGbnR9VdsINa5H/IJaU6bmrdmTgWH+iZg9umdGE8oLPjU
-         VFWfw1S0Vnc/DK7HHBtaeMaxDeUhuQjudh6MTHsKLF0J/HE4zr09+K+Z+N4++UXmL3Hd
-         fGaKP3HjiS4t/+dKVPX4ODTcWHmeRISjrm3mmVc9q7GvrFHcRcNfkBM3lCLqIDZsoHTj
-         fwyLIlJrarmaWz4gYh5MLOoAvKuV5R/cKUsEYhTm8vn77WOEw+aJp7CKnReY+TcVmyKe
-         iasWtCSHUvwW2dyM5lMb/ZZ/ZvU0mrKSrkKqxIFAudnaCEIQXtmzzT/KzWDH9eN+p0JL
-         6JZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHetdrLHjBuTxRXDSPhYC5aNmnNHs5uwDeIaCcVLq4qfGSN1634X9xJhsc2Nw+/xFAidbku5b0DCYyHWfA0BHyH@lists.infradead.org
-X-Gm-Message-State: APuU4Z/6PQm5Xyizdd4fMzYyU++Svk2KbRPHyGbba+hhgc+7HbIGbxh8
-	7uJpDvBJNUu7rRFzWDTJwZg0y8ROkbNBz7JNjNjxv5DIjK6VIcRy1JpO
-X-Gm-Gg: AZFdTZeHeDzQ2O1Aq48tRg3FvGBL/Y4bfIAh626jKBZc6Td/+AnX1QOLorSAN9NGvwN
-	vOh6ZOQVRY8x16RM2/0hWNCtZDTT+cqVg6eKyPMbJuvUWe5Dfl5em5Sp29MlBfhDXWyBdqu2JE2
-	QhLpK/maiKEkldtJUMjcIcZyYlr8DZAjo4WnPYA6emoBq937vGRjidUKP7YRBlc+pxJmiHdKMGW
-	D2mZI/JTl6eF90hsN0JLqpdX3nPiro46JJ8P8ahL2W9Nx3EVlUaJjDH+VRyXyUHIKpwGLPUf9p/
-	XPF4bADhwJ0V22lye2Rh3QPVEo1Iwf2+vKi7chFB9D0+4TqJB6VUvefekI/LuFVxjnkKKOn3RLB
-	CZdzws99B9YYPdA/YrjHaTZn4UZ3xsd7zDDygvmMwE0OovcWrhy8q6WP0Z/9R/qFaDllhKwp++o
-	oM1YHZRqjRbbS3Z6QMG3TlEN0vblv1HmbZ+Yu9OLZ1H+w9BJ2aPWJ6/BKOnsmRxtNjzvODlHuwi
-	qa8GWRSkXhV4KkgeMlvTAJn2pZL/ep/sGzUDLqm2cftkkQODyCXo+1qqQlrPOZxLbq5bpxIod6R
-	/qusSbZht7wHouFbYhRD0gHvRZeArRraeezUM0kJxb17wmHJbGPNROHfrAA5n6f4TbGg53VEFhj
-	BaLjBeduqhg91BCYsIQ==
-X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbdb7730b9mr7156465e9.22.1796207672426;
-        Wed, 02 Dec 2026 02:34:32 -0800 (PST)
-Received: from [192.168.1.86] (93-51-0-189.ip298.fastwebnet.it. [93.51.0.189])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1454688125e9.13.2026.12.02.02.34.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:31 -0800 (PST)
-To: Andreas Haerter <ah@foundata.com>, Gris Ge <cnfourt@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- stable@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
- Devin Wittmayer <lucid_duck@justthetip.ca>,
- Stella Liu <yu-ching.liu@mediatek.com>, Leon Yen <leon.yen@mediatek.com>,
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
-In-Reply-To: <20261106055710.222567-1-ah@foundata.com>
-References: <20261025140123.12056-1-cnfourt@gmail.com>
- <20261106055710.222567-1-ah@foundata.com>
-From: Mattia Rombi <mattyro96@gmail.com>
-Date: Wed, 02 Dec 2026 11:34:30 +0100
-Message-ID: <179620767096.34185.3417221790955648382@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Wed, 02 Dec 2026 10:35:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AFFCF620B1;
+	Wed,  2 Dec 2026 10:35:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B55DB1F00899;
+	Wed,  2 Dec 2026 10:35:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207704;
+	bh=FFmZKSDBL86oaXWLHwsfJr9ZnadT4EItXl+oEvpPVcU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RMs3+O4UcVYRj4cLis1pSkqU9PXZyr6lqrq/5PIhqfA7spwSxOSshk9dWE5ih4Jmm
+	 TOwBqO6khjwW8I+0Gsjv3KGktct/mrO51A5D52XMTOw9rFKtEub+foMJQvzGqZnAon
+	 7IDYPNSoxnkkLxftheh+Msq5j2F93/HKIGCnen/CZbHr83SfpOLEt9lgyqxxUg76Jz
+	 0U7c+2xbFg/dkfSg/kj1i16ghmbNjOzsH/fWbTKnLMFUlxEEi9KUNPdYZRpvkIFZvO
+	 9ipIIh4Mx/bQvFumelI9AAVyZoSKqSOIs38+tOyJ/gUCQuKQTzXeGYNO/SAicpBC/J
+	 9B5Gz+K/YHxYA==
+Date: Wed, 2 Dec 2026 10:34:58 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] Fix Shikra q6apm DAI under KVM/EL2
+Message-ID: <6b7f9e87-2929-4976-b77f-de9fb482409f@sirena.org.uk>
+References: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_023434_865363_69E24EF5 
-X-CRM114-Status: GOOD (  10.59  )
-X-Spam-Score: -1.9 (-)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Izu86IOAzaM5A+N/"
+Content-Disposition: inline
+In-Reply-To: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+X-Cookie: Everything you know is wrong!
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,42 +82,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 06, 2026 at 05:57 UTC, Andreas Haerter wrote:
-> It has happened once. Two earlier channel switches on this machine
-> completed normally, and the log does not show what tore the context
-> down.
 
-I hit the same oops in normal use on a ThinkPad with MT7925 (14c3:7925),
-running Bazzite's 7.3.5-ogc3.1.fc45 kernel (tainted G S OE; its
-mt7925_csa_work() disassembles to the upstream v7.3.5 code):
+--Izu86IOAzaM5A+N/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  Workqueue: phy0 mt7925_csa_work [mt7925_common]
-  RIP: 0010:mt7925_csa_work+0x83/0x160 [mt7925_common]
-  RAX: 0000000000000000 RCX: 0000000000000fa0
+On Wed, Dec 02, 2026 at 01:25:08PM +0530, Mohit Sharma wrote:
+> Shikra's q6apm DAI is hosted on the modem DSP. In the hypervisor
+> configuration its shared memory is assigned directly, but when Linux runs
+> at EL2 it owns the apps SMMU and the audio stream must be described and
+> mapped there. Using the normal translating domain causes context faults
+> because the firmware consumes SID-tagged physical addresses.
 
-In my log a disconnect falls in the middle of a channel switch, and a
-second switch follows the reconnect:
+You already sent a v2, if there are changes you need to send a v3.
 
-  10:27:28.49 CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5500 (80 MHz)
-  10:27:30.08 CTRL-EVENT-DISCONNECTED reason=3 locally_generated=1
-  10:27:32.84 CTRL-EVENT-CONNECTED, same BSS on 5500 MHz
-  10:27:34.12 CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5180 (80 MHz)
-  10:27:34.24 oops
+--Izu86IOAzaM5A+N/
+Content-Type: application/pgp-signature; name="signature.asc"
 
-The aftermath was the same as yours: WiFi never came back, the reboot
-hung on services that ignored SIGKILL, and the machine needed a forced
-power-off.
+-----BEGIN PGP SIGNATURE-----
 
-I have no reproducer and have not run the patch, so no Tested-by.
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsP9FEACgkQJNaLcl1U
+h9Da2wf/eBkXDhH3X4k1nIhLD+d0DhYdw24GxAclwSduZT1XEqARCncZNQ6Enhh9
+icsnOnOGrKu3AaBifUKj8hDHky+7WieCK4V59RWUGMX5lSDYZbM+kpbj5Jr+uacv
+VvAjy266SkKzEfVf8S7Om/YmmEUAC1J72dxtwJo+sWtzfMD+XjRT6u4RClw8VLso
+Mwmp9G2ipa0Mm6Wl4wrcT8g8j5P6wt50rWvv2YAJZb2G4cyOxY56d49ug3Om+D6t
+UdVIb6o2xwo0sjS8Son4qqMQQuimq8FKU9MktrJxEgXDa3v3JgE7+u4YxAVVWj8y
+obQpN8JQ8jx4m38luOvhsgagZzZ4ag==
+=eFl8
+-----END PGP SIGNATURE-----
 
-Thanks,
-Mattia Rombi
+--Izu86IOAzaM5A+N/--
 
