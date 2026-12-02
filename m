@@ -2,69 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39E5606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C7B606A6B7
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MGSH+iJ6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PjJL219A;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EYNPC/Vo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ojb/xJKJtY+wC7twskUDQnOsC/pjqKsEQgHf5uG0G/g=; b=MGSH+iJ6pYv7Sj
-	CY2/l/1MOFeU6mCQpWmttEx4O7Xo1EG246I/qZyxZC7PxRm3tfM5Ewd8yevrBR/rbsfCQ4H5dCUJs
-	ZzGS3xBcaDTPpxRH0ly2OybXkS1tTRBAyAEzQbcrqK4NFisS5dkfsYhU8zscuBx6rCEUpwX3AfGig
-	s4u2qm3jlKRblbGuMcXs8mrFXohb2R9bdBVjn/jMzpR4coaLqZAuytq3oISgMuCEHQha1IsiN8kez
-	e+nnvCZIGG9HDe43/aYBLxPgVtv9D4whu3ibw4T7s5lW+dzanQ6lHiZSz5xqV9sJtqgFmFQZd6NTt
-	2G0NAHFQFOu02bAa4DUg==;
+	List-Owner; bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=; b=PjJL219ARqcCzZ
+	ZIZI11IRVC3MZU/NGJzF9gn7siuJwPKtwzDNQqahjTsQkEqhFqbUiayepKLucUNTkv0QmWWCO+ZjC
+	/9SjqMrIzFS/3dfh0w+Ig4wmjbIzntBVaHcm1ubT2iDk+LfxCXULF4D35Zo92WmGSrdJ1h3q4L9xy
+	pgg9ocTJyuCkTWlFqX0wXG5Ipm73VXm4bArFwAWOXkAH3SSrBXC4pVVXSzQNXsYWgEsEjsxpjyhMC
+	VZaxziD+KCc4vpI5PdrDwFV4re12us5fG4xJ7PdaaZYE2B0oS7dcavbXjL/+J2ESxWeZ/snWj9UF5
+	C0ASqixqQJsyS9kqJCKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYok6-0000000CUYC-3K4E;
-	Wed, 02 Dec 2026 18:07:46 +0000
-Received: from nbd.name ([46.4.11.11])
+	id 1xYpGA-0000000CZVz-43Wa;
+	Wed, 02 Dec 2026 18:40:54 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYok4-0000000CUVt-0iAr
+	id 1xYpG6-0000000CZVb-48qC
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 18:07:45 +0000
-Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYok0-00BMcl-2U;
-	Wed, 02 Dec 2026 19:07:40 +0100
-From: John Crispin <john@phrozen.org>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ray Liu <ray.liu@airoha.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
-Date: Wed,  2 Dec 2026 19:07:34 +0100
-Message-Id: <20261202180735.3591430-2-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202180735.3591430-1-john@phrozen.org>
-References: <20261202180735.3591430-1-john@phrozen.org>
+	Wed, 02 Dec 2026 18:40:53 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id F2C78C01338;
+	Wed,  2 Dec 2026 18:40:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D3BA96075F;
+	Wed,  2 Dec 2026 18:40:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5FE4211EA1CD4;
+	Wed, 02 Dec 2026 19:40:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796236842; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=;
+	b=EYNPC/VoSGSMUdifmocHs4XDuoCo1HIoMWaNKDc8ticD93/JBz2Cj3hyLkm5TkVk1dXK2N
+	vxvN7BVgM3X1DtXqJlTt9AjtREhTfDtpDgys0VE+XRq9i5mppNs1rmNyW2wF2ElAujx4+k
+	KGybjNQqM9Z+1BEBI0sjB9zHA+K815UyHoI3SYf1QynJ0vzoVDv4yRvjy84i5eoZH1wYVQ
+	mxTsvg4YpddWEcFYhwRmhKI33ksFR4ytjp4rxPfjGRrt0IYVB3wwYIZf2LsQfxtmAPIUsm
+	m4XizxBZ9xTZjJ7UsfC1Cp+x703KJCFGu2RSjzyVwYYXSa9N+e5SXLwKFuNvuA==
+Message-ID: <1d7fd36f-12bc-462e-b363-a390cc8453a5@bootlin.com>
+Date: Wed, 2 Dec 2026 19:40:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
+ multi-descriptor frames
+To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, Jose.Abreu@synopsys.com
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
+ hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
+ sarosh.hasan@oss.qualcomm.com
+References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100744_207131_FAEA0F15 
-X-CRM114-Status: UNSURE (   7.81  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_104051_344636_1F2971E9 
+X-CRM114-Status: GOOD (  27.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,37 +82,103 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
-wider than 32 bits. Document its compatible as a fallback pair, like
-the EN7523 one.
+Hi,
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
- Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml | 1 +
- 1 file changed, 1 insertion(+)
+On 11/25/26 20:25, Sagar Cheluvegowda wrote:
+> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
+> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
+> fields other than bits [31:28], is only valid on the last descriptor
+> (LD set). HL, on the other hand, is only valid on the first descriptor
+> (FD set), and the databook's "Header Length Availability in RDES2"
+> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
+> without any dependency on L34T.
+> 
+> A frame spans multiple descriptors when it is larger than the RX buffer
+> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
+> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
+> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
+> 
+> For such a frame, the first descriptor has FD set and LD clear, and
+> L34T is not valid there. When it reads as zero, hlen stays 0 and
+> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
+> buffer 1 as a full dma_buf_sz although it only holds the split header.
+> The frame length accounting is then wrong and the skb is built with
+> the wrong data.
+> 
+> Read HL whenever the first descriptor is not also the last one, and
+> keep the L34T check for single-descriptor frames. Also return early
+> when FD is not set, as HL is not defined there. The caller already
+> ignores the header length for non-first descriptors, so this part
+> does not change the current behaviour.
+> 
+> Fixes: 96147375d49f ("net: stmmac: xgmac: Only get SPH header len if available")
+> Co-developed-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Signed-off-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Co-developed-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
 
-diff --git a/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml b/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml
-index 855aa08995b9..e8f73115e7a4 100644
---- a/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml
-+++ b/Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml
-@@ -18,6 +18,7 @@ properties:
-       - const: airoha,en7581-snand
-       - items:
-           - enum:
-+              - airoha,an7589-snand
-               - airoha,en7523-snand
-           - const: airoha,en7581-snand
- 
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
--- 
-2.34.1
+Thanks for addressing this,
+
+Maxime
+
+> ---
+> This fix was split out of the net-next L2 split header series after
+> review of v5, where the multi-descriptor case was pointed out to be
+> reachable with the current GPSL setting and to need a separate fix.
+> The net-next patch will be reposted on top of this once it is in
+> net-next.
+> 
+> v5 of the net-next patch:
+> https://lore.kernel.org/netdev/20261120005243.3724402-1-sagar.cheluvegowda@oss.qualcomm.com/
+> Review comment:
+> https://lore.kernel.org/netdev/179548403438.3135.1804854034587814346@kernel.org/
+> 
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h       | 1 +
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c | 9 ++++++++-
+>  2 files changed, 9 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b..0cdc0bc695c2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -437,6 +437,7 @@
+>  #define XGMAC_RDES3_OWN			BIT(31)
+>  #define XGMAC_RDES3_CTXT		BIT(30)
+>  #define XGMAC_RDES3_IOC			BIT(30)
+> +#define XGMAC_RDES3_FD			BIT(29)
+>  #define XGMAC_RDES3_LD			BIT(28)
+>  #define XGMAC_RDES3_CDA			BIT(27)
+>  #define XGMAC_RDES3_RSV			BIT(26)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> index 6719ac6e395b..ed38aa358642 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> @@ -292,7 +292,14 @@ static int dwxgmac2_get_rx_hash(struct dma_desc *p, u32 *hash,
+>  
+>  static void dwxgmac2_get_rx_header_len(struct dma_desc *p, unsigned int *len)
+>  {
+> -	if (le32_to_cpu(p->des3) & XGMAC_RDES3_L34T)
+> +	u32 rdes3 = le32_to_cpu(p->des3);
+> +
+> +	/* HL is only defined on the first descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_FD))
+> +		return;
+> +
+> +	/* L34T is only valid on the last descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_LD) || (rdes3 & XGMAC_RDES3_L34T))
+>  		*len = le32_to_cpu(p->des2) & XGMAC_RDES2_HL;
+>  }
+>  
 
 
