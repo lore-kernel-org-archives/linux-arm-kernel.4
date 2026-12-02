@@ -2,89 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF337606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072D7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NYnAK00N;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNsVCOS/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C1/gF4fr;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TLx+gzLj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=J2Xjt9ceGbc1Gx9SgRmd4yunzXMlFEgBnlK+s6GL9h4=; b=NYnAK00N9bjZgAGHV0c7Kgipe2
-	jr3VVHVeoguRS9FZqzHuR+Kmqfv9GUGgVWwDC3MNvX7OkcwseEGsriwKazHUciLCqhXB+U7TSpZ74
-	JeqT3OKR6paw4sqSMmegGALTXfKZhOEE1EJC6E0m85Gaj3PUGsmgYf/255Hic0blJo6SfstEji7sw
-	2gWGV7PlEOH+2pzkSbKSqwLS7EhB3iNbxxoEzZuKHvaFY1VIAN5kn2X9IfnG+NWX1fWlhl9aR83S7
-	IiI9PWyVNlZl7gTsVPznOekoZjs2nSnPSr9efjGyCQ8QfzcUY/7BZQItOYDTBa9yjzEX/mKtKE8hq
-	syl2nahw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ufKoELyG5OJVjqqU3c/Qvt/pb5qRk+F+TxVqt+FkFmg=; b=C1/gF4frDXCHc+
+	Ypu/CUvAI5AA55qXuP1lVC3l27e+b7PhkwcdK8z5WM6fEDHScvoY+eNhtzH8CaYIVmyX4tkKXWMOU
+	WkdvLx6jDDxA9jgWYfOMr2sfWqXD6KVOJPHw4hkZldOnaNC5MHgaYgtp1M4o3t2HsDIpEwySN4A14
+	d3RE5/XO36LgxblXOzerubOh/7WyurGTvGlKr3Wvl1cy5DJtVgjo8oxx7Q6OgcL890Df/2JsDEV18
+	bTzR2al7x2RDOymg9/ABPxnspTvbKhFinpRgLGL+BsW4TXsoDLYSgxc+Erh0VjFUDHpbLGWBWqwPl
+	5Ju3EoH/4KmoawXkHyWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYf8s-0000000AZZe-1Ulz;
-	Wed, 02 Dec 2026 07:52:42 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYfBa-0000000Aa2k-0K32;
+	Wed, 02 Dec 2026 07:55:30 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYf8q-0000000AZXh-2Ko2;
-	Wed, 02 Dec 2026 07:52:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4F845442DD;
-	Wed,  2 Dec 2026 07:52:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143241F00893;
-	Wed,  2 Dec 2026 07:52:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796197960;
-	bh=J2Xjt9ceGbc1Gx9SgRmd4yunzXMlFEgBnlK+s6GL9h4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZNsVCOS/fMX6btbb7jdhV0ZkaVCiLg2zoaysohkKblSFMSO+O7yam334PwUX5K9pN
-	 2Lb97kroOrCA1mMIqJnZdQZZubeCkHNEmtQdVeC1+3mfabjTrHzhN/pbDHVM95Dk7t
-	 Pv1X/7q3ptX4NZp7o9js1tYp3sUmMN+2OhnKQa9DhPkZKWZzkAKxu2a7mTc0KlZERf
-	 YBipdY/60wdQqBvzHnDzXKgNfUbdiyk/hmrwD7T04tKevgxCwfJrRRqcFutCV+KRc6
-	 FSN7cgrzu0FX1q5HjZAW3RuQw/hvcspBF4qZS++5pvpKJ3H6zMN0n2AAdEJfePFk/o
-	 saR7hPeSFKQdw==
-Date: Wed, 2 Dec 2026 09:52:25 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-Message-ID: <aw_OOQY-VhmbsC1n@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+	id 1xYfBY-0000000Aa1o-1HVQ
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 07:55:29 +0000
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p2xW3576119;
+	Wed, 2 Dec 2026 07:55:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=ufKoELyG5OJ
+	VjqqU3c/Qvt/pb5qRk+F+TxVqt+FkFmg=; b=TLx+gzLjyQckCLbWEb/coyUjbEi
+	tusWbTZtV7zobDQ5y9K6yj68kPcW1tFIAFddKfbYmHAdosQNSfI15qBWOQ9fq/nh
+	IuwRnvrzOLN2pb87pe7YGBtrX8hf5GI+RX+XkNQSD2nIWhqlffk/8z3+tUaSE0hF
+	7dJpysXCj/m3K1Yxf5BJ7BEnpaIDUV8UpaLWVjkFyIwMLNfaakC+sMauIJVjPQYx
+	uLeGEbHKZEilIYTyKXj9rbzD0zvv9s8d2AYxvhCkDSi5KnvMBe9ZwPjaQvXKVg1x
+	JbHRkSJqgLUpGLcCuiBOpvITKFbD6fndxgs6vXa8HgsowYC4+pwuab/Bojg==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj2sxc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:55:16 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B27tDwD1879015;
+	Wed, 2 Dec 2026 07:55:13 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B27tDOf1878997
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:55:13 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
+	id 838876AC; Wed,  2 Dec 2026 13:25:12 +0530 (+0530)
+From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mark Brown <broonie@kernel.org>
+Cc: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+        Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        Joerg Roedel <joro@8bytes.org>, Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-kernel@vger.kernel.org,
+        Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+Subject: [PATCH v2 2/4] iommu/arm-smmu-qcom: Use identity domain for Shikra q6apm DAI
+Date: Wed,  2 Dec 2026 13:25:10 +0530
+Message-Id: <20261202075512.3112173-3-mohit.sharma@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
+References: <20261202075512.3112173-1-mohit.sharma@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0fcee4 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8 a=v-17ujD_Twj6ygAmxgMA:9
+X-Proofpoint-GUID: adldxXgM4bQU833iBOtRizTmDAqC8q3v
+X-Proofpoint-ORIG-GUID: adldxXgM4bQU833iBOtRizTmDAqC8q3v
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfX4O0Pc5kNMU4j
+ 0Awz5Kym1G6bD4aIe4KToUxtxApzPnA92x/UVRNXtOD5J0mi80lwDhST+lccIhl6mUVuy4tId8C
+ HfhWofOZZxQS1rBxmUN0KOLgeM0YOpQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfXzj0oWigbDP9Y
+ QIpPTTvaxeV9IjBVdWtD1Grgx6SYvFItYzvfh/UlSbZfyrRKGJTZbp584NQBnWPyjoLLtAcbe6y
+ Ossq5R9MeHHzmcG2MkxilX/bSBJrLbOJrcYzdx1uePzXvqk6vi14Uhlf+BC8YbvWGa2VwAX4lk4
+ w2kJGaciKh9VZ/Q77VhCGV9HXy6FA7Ev7d18cAMJm6n/TKYxArxCu+N2OAl9LEoX5CZwg5KBiuR
+ 5ZNZwt52MZlX6rqXveLPo3DkoVB85K+cJkmfo21nVgliwVm9Zxgt2O5FHilVnuUqbojWeKs7Oyo
+ dK2iJq8OGiQko/woo+IZ3lrg0Sn6wgZhvYq/rASEmlUg1FB8ipgJEp82a5hNxDUrzGsEm4TnyKN
+ IXtKZriPkogO0RPsKdoHHB83hZpfLM+rL3MweA0VGRv6DAdqY8oajD42YHW29TYjOjL1hRUOW46
+ WMcM+zvo5H1mVU8mfaQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1015 spamscore=0
+ phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020031
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_235528_376738_4421C442 
+X-CRM114-Status: GOOD (  12.99  )
+X-Spam-Score: -2.7 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,46 +121,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 04:09:55PM -0800, Dave Hansen wrote:
-> On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
-> > x86's implementation is the most versatile and most battle tested and as
-> > such it is the best base for the generic implementation: it preserves large
-> > mappings when it can, it splits when it must, it handles the direct map
-> > alias, it serializes against itself and it sanity checks the result. The
-> > others are catching up one bug at a time 😉
-> 
-> This is so sad. It's such a mess. :)
-> 
-> To be honest, I wonder if we should just start fresh. Use the x86
-> implementation to build a nice set of comprehensive tests and then try
-> to build a new, generic set_memory from scratch.
- 
-I hesitated a lot about it.
+Shikra's q6apm DAI is hosted on the modem DSP under SMMU stream ID
+0x1cc.  Its firmware consumes the SID-tagged shared-memory addresses as
+physical addresses, so a translating domain leaves those addresses
+unmapped and causes context faults when Linux owns the SMMU under EL2.
 
-I went with pulling x86 implementation into the core, as rfc v1 did it and
-it was easier to continue from there :)
+Add the Shikra q6apm DAI compatible to the Qualcomm SMMU client match
+table.  This selects an identity domain for this stream while retaining
+an SMMU mapping scoped to its own stream ID.
 
-This way we start from something we know already works and in about 40
-small(ish) steps make it into the generic core. 
+Co-developed-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+Signed-off-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+Signed-off-by: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Also it reduces amount of churn, at least in x86, and makes it easier to
-review for the most picky x86 maintainers ;-P
-
-OTOH, there still gaps from where we want set_memory to be, the most
-important is that a set_memory call leaves a range with mixed protections
-if it fails midway. With a fresh core we can deal with it from day 1.
-
-Starting fresh sounds good to me and I surely can make the next version
-that way.
-
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e8fa..09ea293052b2 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -420,6 +420,7 @@ static const struct of_device_id qcom_smmu_client_of_match[] __maybe_unused = {
+ 	{ .compatible = "qcom,sdm670-mdss" },
+ 	{ .compatible = "qcom,sdm845-mdss" },
+ 	{ .compatible = "qcom,sdm845-mss-pil" },
++	{ .compatible = "qcom,shikra-q6apm-dais" },
+ 	{ .compatible = "qcom,sm6115-mdss" },
+ 	{ .compatible = "qcom,sm6350-mdss" },
+ 	{ .compatible = "qcom,sm6375-mdss" },
 -- 
-Sincerely yours,
-Mike.
+2.34.1
+
 
