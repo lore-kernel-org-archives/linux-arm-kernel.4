@@ -2,88 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD61606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474C2606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n5q0lyqn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XjX7b6XM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P1CSltO/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzWSAWeb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=a97qq8GrspIesaBFkLG3CXzBndUsDbOh6ZyQShJe22A=; b=n5q0lyqnB+l2jp/PScugY+w4SY
-	/X//NUX/FsLxuH/4ZTjyThWL2tDYdjXsXCDt8XanZdSwSfvt2Mg4289KwDwqjms5xduteEIr2RgR4
-	gVPRflPvdgv6CotmgC29/34Wrkx/gg64z8fDVQUlPNt3fm4Xd6qWHcQ+ZIZHmcGsn0pRnjzHHHBrT
-	fbvwiKP1RsL+SxgcejUvikfieejuh53qekXyNwmRB+pZpGHhv0kCjFmfeGOO44/nfIJTVicwEJyYY
-	TmTgGfEuXMn0AqnGVM3oR/Q0TY2FR4Jny8qBDlP5gE/GfEI3lIqlZN060FOjiDe+pcmhx6guQ2i3L
-	WR2l8WCg==;
+	bh=l95b3FMo45KNGaYUd+aO0zwbdm8eLO0bbOTZUX6e55Q=; b=P1CSltO/L4O3GdFK8cnGsZhNrt
+	mnlpmAeVM/B0t3RxmycGbu2aAOjWL6zRX0g6Qk+jlwAYmXAlCCsTBXouuENdhH/22JopRCRVVfWBl
+	WdkBNPhIB7gh55beVfGwVzSOScCM1Zyq3BrZXwqwFv22QWTnLCxm0Yfpa6yh/uWvjmkx0IYZN8Bb8
+	0B4kDJKmOpp6Gc9Uc7+GagJDHEIIelnXRYh4dcaJzDuFAOjW8DmiVIfaxv/S4DHKgw3az92AzEiFY
+	4aU7J7XTNk9jRa41mh/INQYM9mOoBZVfphhYLAaAGwmMJ+9I558jk4TdfBGTTovkz+bvrsM0cEuIV
+	Iv2BZ5pA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoqY-0000000CVJ6-2MsI;
+	id 1xYoqY-0000000CVJE-2x6v;
 	Wed, 02 Dec 2026 18:14:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYoqW-0000000CVIP-3pf4;
-	Wed, 02 Dec 2026 18:14:24 +0000
+	id 1xYoqX-0000000CVIR-0mE0;
+	Wed, 02 Dec 2026 18:14:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3E18A436F2;
+	by sea.source.kernel.org (Postfix) with ESMTP id 92B20451FD;
 	Wed,  2 Dec 2026 18:14:24 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796235264;
-	b=rXiSyGOuHU2ES2MLJIDjyJOG5eH5JFFVZ0jWW1iZp3XzOqmmCDYjySX0EPwKH81ycVmf
-	 Tj69dtkH2CcmB9WCvZfTPsGoFYlUMIy4PH8mknOP6Bvk5d3DfIwFRiJDRfEAMXLqIhF2Q
-	 icx/kI6eUM0OwZDxEC6xXQgQjXTh9H+QxnMQxObf0SCo3vvV0TVJUonLTI5HAji5sBx39
-	 tfvOFimeV4gj9QNiFHHKs/c9QgcEPBoEG38Q8LnXp2j05aA72AVL2JeJRjaf/t8FuTqlD
-	 BZm8ck+vrkOpwYtGDnvJih1ZeHR6zRaJqQvZvtKwXqH8p6j+DWxHAZ0xeQGuZ5KMhUw==
+	b=XhZ95VzULyiDRcncRk/VwCfoP/OHUILDDGazQpVR+951jiq72wpZIxZL45WZXK+oSz8e
+	 zQ8Zp+jh7QrTPj7GePEsoZbDH43+wsUDEME0Gce8sdGkcwwsMnAJ9uYAJBe3pyq2QTmPN
+	 Jg+pLl3Ojkj13kEOQsKfmNCW5FF+Z3Fz7/GrgvqfPSrZiGVFuK4GhAXYed0T6pkyNdgb+
+	 Z3TgJYzBKGmbkmSsnPgH1jlYlQNZQc2LOWLWbUcS4ihx3qdQ+UaZQCgQNl7TOCt/Zk0Eu
+	 I5gK61NWm8I+I8fUMomv0P3yu7UfDfBQ8xc6kWeIS4WilPa2AlAMNuhObJM8yu2Uo9g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796235264;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=a97qq8GrspIesaBFkLG3CXzBndUsDbOh6ZyQShJe22A=;
-	b=3ETQjhl46hKVLyYt8OLPWrxxS/U9S5m483JqHOHQmz2quUdzlfb1EGRKpcYtDQH/2V2m
-	 hRNVjojuQUqdnRMFkXZFQJ04nyH+MJhsw+0gffHaL0W78JGchnWV7V4V9/shvkjTqoVa1
-	 k3P71EqCl8fr2SYTLhwTEiV4biHEotgDdn00SUGYaiaHChRpTNuhCW9jEOuysskpapMp2
-	 RDTi1eYtNSvro/wMmx6YRw5L2kfRU6c5rCfPNpPJAb0mbDS1j2Rtzgg93ph4mYQ+NTZs0
-	 f56zwiI2ClKzSZw0jQhCovySHVibCq3eG2ANw1Yrmp0JoA9wE5PdAohq5kfgpyn2GCA==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=l95b3FMo45KNGaYUd+aO0zwbdm8eLO0bbOTZUX6e55Q=;
+	b=FHBmRkHZiI66DrVntXQ3xb/re6Eq7MZLEUOm2cyfNOK8rURR/aAwmj6U0QKysvkQ3QfO
+	 56gUgZKdS1T1r8+5qZgnIiqrJfkUeekrG3fmI1Bq2a2QF45FXyItlRb1mQ3xxGJf4TXSQ
+	 KFeL+k315UyTATVSowL81hX+C5P9iRAwMIH7zxttcAz/p0yLOy8UN8if6oyoNhvMyPtkB
+	 Pb0FPg26Gw5rTwMuN01bjtbkir+1M76kipy9qWcedtGICEL1TBkCwVRJvmeflcjjQmupx
+	 5t9i4pbGMU8boaGfO6cWzlKj1qujf4siNQhRkP2HlkQ6nW1ENQf0hOu/zQmOh10YUBQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 716D61F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id C75201F00897;
 	Wed,  2 Dec 2026 18:14:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796235264;
-	bh=a97qq8GrspIesaBFkLG3CXzBndUsDbOh6ZyQShJe22A=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=XjX7b6XMBMaki9Cce3cgVoW0ZapiAX/MsGBqLTynOzg++qjnt6OKfW3aGOOfRMf6H
-	 Vxxfp6AFB2TKExcKyRajNm1SiKUjgxXouzLl48X/5jnC0fyPI4+8HeR+wCshUctPXv
-	 RA6qHMKtaFkr0eEp/rKO/3k+OnKlq1VdTppy9fkaDOVbbKrBHtw/E/vebNhSd16Nx2
-	 ylgscOx7aczpuXrWCUDqdiWQS5t0UkvAqXY7Xc4dKzRwhRY9Ep8mYI4NutVQiimpYa
-	 nuiDQttGjeIdigh7B8+ygiaLKsiEQm/Ele0AF0Y8Rxzr0uxg5rK/4jRB9H7ATC1XzA
-	 B3hG0ub370vFA==
+	bh=l95b3FMo45KNGaYUd+aO0zwbdm8eLO0bbOTZUX6e55Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CzWSAWebqLBbAoL4uPtod0p4Gb/nSO/o57ZV0KhMulwwogIbYazO8QqLo2EPRmLzW
+	 38hQeVXLe/Ib7A+Y/Nlo8ZPVk0+icysI0fC0ST7pp8jQs7fii6+Fjhb3YNRKtQqUzb
+	 Vs8zHuU7BlRmNVsOwaV7pEUyyfo03Z7siZFuul+RwIg/nH+4cHp1ULhEJRV0RaJ+y+
+	 GxbAjS09d9GXtuw3hMAfGjfjtFGYa3P0HSkLWGy3DJbdqzPXtSAU6Wg2D+dDa9CJpS
+	 DtIdeNK1ZptBvnmu+p6Vhk2GsNfTAPAZbv+CFnlyaJ2PXK9x0AvGWUnzIf+rguhWMW
+	 D3OugdYfPlR1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1A1D4F5D0;
-	Wed,  2 Dec 2026 18:14:12 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 504674F5D4;
+	Wed,  2 Dec 2026 18:14:13 +0000 (UTC)
 From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Subject: [PATCH 0/3] memory: mtk-smi: mt6797 support
-Date: Wed, 02 Dec 2026 20:11:45 +0200
-Message-Id: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
+Date: Wed, 02 Dec 2026 20:11:47 +0200
+Subject: [PATCH 2/3] dt-bindings: memory-controllers: mediatek,smi-common:
+ add mt6797
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKFrZm5prlucm6mbmmSSZGpqmWxqbm6kBFReUJSallkBNio6FsIvLk3
- KSk0uAelXqq0FANLS6sBsAAAA
-X-Change-ID: 20261202-6797-smi-eb4b559c5772
+Message-Id: <20261202-6797-smi-v1-2-993ac3c36b8e@protonmail.com>
+References: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
+In-Reply-To: <20261202-6797-smi-v1-0-993ac3c36b8e@protonmail.com>
 To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
  Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
@@ -92,16 +90,17 @@ Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Roman Vivchar <rva333@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796235251; l=1032;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796235251; l=1873;
  i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=Acuwi95YTt3oFFW0rnI0yQbBLI87E+uAZa1xz7AkU4g=;
- b=4W7gbTErdEaT5AviWpmNdC9nN+sCN27BUycwuq8U6su5BWi+EcQn33QWpeUz3bUUax4hs4H/S
- BZ6pg2+vtMxDuWjCg/9m3sF/+xjE2t9AhFE/TxqkZaHJu4zONAi2oiB
+ bh=vT29FxRb2bruhD8lBC0BZ6ySRlecdDCrcNOpKUzyf5o=;
+ b=ieLWdjc0z2amFxg7CDCpiQH+xMKtuPcLkzDeaiQdtZZgN4scBe+rJXopLsyDBGvOiPuSQn4Ww
+ V9P3kxTV5iyAUWhNmd4cdxgeFcRqg1GxPcsV4YZJqgeZUOSrKfLpKfS
 X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
  pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
 X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
  auth_id=777
 X-Original-From: Roman Vivchar <rva333@protonmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,33 +121,50 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds mt6797 SMI common and SMI LARB support. SMI common
-requires both dt-bindings and driver changes, while SMI LARB only needs
-a dt-bindings update as it falls back to mt8167.
+From: Roman Vivchar <rva333@protonmail.com>
 
-The support was tested on Xiaomi Redmi Note 4 (MTK) with out-of-tree
-DRM support.
+Add compatible string for mt6797 SMI common.
 
-Based on Krzysztof's for-next tree.
+While here, also wrap 'generation 2' list to 80 characters.
 
 Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 ---
-Roman Vivchar (3):
-      dt-bindings: memory-controllers: mediatek,smi-larb: add mt6797
-      dt-bindings: memory-controllers: mediatek,smi-common: add mt6797
-      memory: mtk-smi: add mt6797 SMI common support
+ .../devicetree/bindings/memory-controllers/mediatek,smi-common.yaml  | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- .../bindings/memory-controllers/mediatek,smi-common.yaml |  5 ++++-
- .../bindings/memory-controllers/mediatek,smi-larb.yaml   |  4 ++++
- drivers/memory/mtk-smi.c                                 | 16 ++++++++++++++++
- 3 files changed, 24 insertions(+), 1 deletion(-)
----
-base-commit: 053e91673408465255387720172bce7c2ba20404
-change-id: 20261202-6797-smi-eb4b559c5772
+diff --git a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
+index 65931adcc6fc..a2544f5685fa 100644
+--- a/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
++++ b/Documentation/devicetree/bindings/memory-controllers/mediatek,smi-common.yaml
+@@ -16,7 +16,8 @@ description: |
+   MediaTek SMI have two generations of HW architecture, here is the list
+   which generation the SoCs use:
+   generation 1: mt2701 and mt7623.
+-  generation 2: mt2712, mt6779, mt8167, mt8173, mt8183, mt8186, mt8188, mt8189, mt8192 and mt8195.
++  generation 2: mt2712, mt6779, mt6797, mt8167, mt8173, mt8183, mt8186, mt8188,
++  mt8189, mt8192 and mt8195.
+ 
+   There's slight differences between the two SMI, for generation 2, the
+   register which control the iommu port is at each larb's register base. But
+@@ -48,6 +49,7 @@ properties:
+           - mediatek,mt2712-smi-common
+           - mediatek,mt6779-smi-common
+           - mediatek,mt6795-smi-common
++          - mediatek,mt6797-smi-common
+           - mediatek,mt6893-smi-common
+           - mediatek,mt8167-smi-common
+           - mediatek,mt8173-smi-common
+@@ -175,6 +177,7 @@ allOf:
+           enum:
+             - mediatek,mt2712-smi-common
+             - mediatek,mt6795-smi-common
++            - mediatek,mt6797-smi-common
+             - mediatek,mt8167-smi-common
+             - mediatek,mt8173-smi-common
+             - mediatek,mt8189-smi-common
 
-Best regards,
---  
-Roman Vivchar <rva333@protonmail.com>
+-- 
+2.56.1
 
 
 
