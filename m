@@ -2,70 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB1A9606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18329606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4aHgrf0+;
-	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=FEiYhXoy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cetG8nOt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cviu/P+m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vdwBPX2kh1mPbYQ/HHTI0TEM5KozKd00cEqYZezSo+s=; b=4aHgrf0+N/UfgY
-	4gl6TODnZP0BgdRIPgp6wVSU6RLTy26CKCRY/aH+XLFAIqaaF8nYQ6UUNwI7pJCO4X/zK8KCHU82U
-	P5EOAl167+h+wT2OPQPHPlD0vWe39EYiSpufcolpZKkYfxAObH6TL2b1jb/VEbvfkdU1maAg2T7lK
-	hLPU4LmiZk27YmjFenzqq96IIcP4Zo89va/HfX9y3iIC0R0gw41PfkDVx1dpbnA3QR3ONGfrFwgMM
-	U/xmR/oVIRu4YqnPVZEl5At9/2Ltl2/J5JnhUQyY4icnqFDlt/enjwxXaNkrYBm3xnurlxP6x22NL
-	nUs1OwNErRXNf8Fvlf+Q==;
+	List-Owner; bh=Mvi6mSYfv1ozf8gigh5MFYsjec/Vr6EyXi/KXInHCTg=; b=cetG8nOtspKk8X
+	B9qT9UiHnhA1NoMp64JGQX+omCnHV7ywr2JjqQUqPN7myng4o/h2mRtpl8fIqu1bqQQU0UAM5nvl1
+	hIohFc3LUPfhWZs4KOuS+csosjYZOMTMENt/r1oXp7P2GIRO90sCLW46P8QBuloHP3byomXqJWI/m
+	lVb39+NRY77EUqNg8gZqpRUciodygl9EOZhqRAqRpmTkFQFbR9J21H1hXQpjh3+2ZkUz8FQF3iQWW
+	in5We7SVlAAWlGXJsGQunt/eEx2ELrOtfidj8CLoC1D/MiQJqzmc+uUixy1P0Cy7GABsn++H6360U
+	nPvu2qNiDD/gedgYzvwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhK8-0000000B6bw-0n6E;
-	Wed, 02 Dec 2026 10:12:28 +0000
-Received: from mail.tipi-net.de ([194.13.80.246])
+	id 1xYh40-0000000Avfd-22wu;
+	Wed, 02 Dec 2026 09:55:48 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhJy-0000000B6LN-3Gmy;
-	Wed, 02 Dec 2026 10:12:22 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BCB6FA52F8;
-	Wed, 02 Dec 2026 11:12:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
-	t=1796206332; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=vdwBPX2kh1mPbYQ/HHTI0TEM5KozKd00cEqYZezSo+s=;
-	b=FEiYhXoyyGZoLNeVrE3jd3LAZ51GqRhKoKiKoefrysjN6wxou3vrK9+IdDG2THMZNgWUNq
-	xppZJiVoIT4lpyR+a39akL3dzsYvy4d+JHA6LjPs4biaketGljrXZL5Exs68KyMC+mC22T
-	R9YsdPaG8VfJ4EZnJQkyJmkRj6o6X9hjuslpWx3EPJ8r8hAT9eq/8pO5djh37B1CDWvPDD
-	Gisa/fyRL0sAcXaIEZomzMjtTgOXxVyUWWwoA9pO2d8KDiv/xYZ2FZNNCOiA5RBz5Uqp/W
-	hMl4CherO2+nYBg3GQ5Cp610cAVXDPyoGiI3rSRYK0jePrq3PRQhjAuMgEeYJQ==
-From: Nicolai Buchwitz <nb@tipi-net.de>
-Date: Wed, 02 Dec 2026 11:12:06 +0100
-Subject: [PATCH 3/3] arm64: dts: broadcom: bcm2712: Expose all 20 MIP1
- outputs
+	id 1xYh3y-0000000Ave2-1hpV
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 09:55:46 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 291F243DBD;
+	Wed,  2 Dec 2026 09:55:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565341F00923;
+	Wed,  2 Dec 2026 09:55:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796205346;
+	bh=Mvi6mSYfv1ozf8gigh5MFYsjec/Vr6EyXi/KXInHCTg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=cviu/P+mfOJzmOfquxp7flT1ke+w0p0vevp7/jX1E6cPG2tkaj7GGSTykxgi+JhWT
+	 /mjQo89AnC2BGY/sMA/cw1TvJfty7bO7wlSdGPhanZScPBfNFbfS3WpyoPAb3UnD+S
+	 wNMll2u2OdqiOMIOFDn+4/mwkQmASvwd12GVP9cIgAxtSF6O0Wx+/nzor0JEjRi3q0
+	 hg87PIuvnQ/WE7wed1885lNq0SrGfDNQkNlMkowOgaVUI/6LtuHbEn/L0m0PIhfWKi
+	 42QDF3Ra2ivVGffttRFyfnGI9YVl9IkLR2F6gNBybYXOYzCaOqIrxyp9/ZhESn99tf
+	 /09yuzoGpRC/A==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v11 03/23] x86/mm: Use the non-zeroing decryption helper for VGA mappings
+Date: Wed,  2 Dec 2026 15:24:26 +0530
+Message-ID: <20261202095446.2029567-4-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-nb-bcm2712-mip-msi-ranges-v1-3-eb3db393f2e2@tipi-net.de>
-References: <20261202-nb-bcm2712-mip-msi-ranges-v1-0-eb3db393f2e2@tipi-net.de>
-In-Reply-To: <20261202-nb-bcm2712-mip-msi-ranges-v1-0-eb3db393f2e2@tipi-net.de>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Stanimir Varbanov <svarbanov@suse.de>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Jonathan Bell <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, 
- Nicolai Buchwitz <nb@tipi-net.de>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_021219_055395_C127F2A8 
-X-CRM114-Status: UNSURE (   9.76  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,63 +109,85 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MIP1 serves pcie1, the external PCIe x1 port on Pi 5 and CM5, but only
-8 of its outputs are described. A single multi-queue device can use
-most of them, and further devices get fewer vectors or none.
+Add set_memory_decrypted_nozero() with the existing x86 decryption
+behavior and use it for VGA_MAP_MEM(). Video memory needs a decrypted
+mapping without an explicit memset() of the mapped range.
 
-Raising each MIP output on a CM5 and checking which SPI goes pending
-shows 20 wired outputs. The others have no route. The mapping matches
-the Broadcom documentation for BCM2712. On C1 every rpi-eeprom release
-for Pi 5 sets the bit that enables it. On D0 it is always on.
+This prepares the VGA caller for adding zeroing to
+set_memory_decrypted().
 
-  MIP output    GIC SPI
-   0..1         196..197
-   2..3         200..201
-   4..5         206..207
-   6            240
-   7            246
-   8..15        255..262
-  16            275
-  17            282
-  18            263
-  19            283
-
-Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: x86@kernel.org
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/arm64/boot/dts/broadcom/bcm2712.dtsi | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ arch/x86/include/asm/set_memory.h | 1 +
+ arch/x86/include/asm/vga.h        | 4 ++--
+ arch/x86/mm/pat/set_memory.c      | 7 +++++++
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-index edae2f3584a8..dcbd1e674042 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712.dtsi
-@@ -690,8 +690,17 @@ mip1: msi-controller@1000131000 {
- 			reg = <0x10 0x00131000 0x00 0xc0>,
- 			      <0xff 0xfffff000 0x00 0x1000>;
- 			msi-controller;
--			msi-ranges = <&gicv2 GIC_SPI 247 IRQ_TYPE_EDGE_RISING 8>;
--			brcm,msi-offset = <8>;
-+			/* In MIP output order, the SPIs are not contiguous */
-+			msi-ranges = <&gicv2 GIC_SPI 196 IRQ_TYPE_EDGE_RISING 2>,
-+				     <&gicv2 GIC_SPI 200 IRQ_TYPE_EDGE_RISING 2>,
-+				     <&gicv2 GIC_SPI 206 IRQ_TYPE_EDGE_RISING 2>,
-+				     <&gicv2 GIC_SPI 240 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 246 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 255 IRQ_TYPE_EDGE_RISING 8>,
-+				     <&gicv2 GIC_SPI 275 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 282 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 263 IRQ_TYPE_EDGE_RISING 1>,
-+				     <&gicv2 GIC_SPI 283 IRQ_TYPE_EDGE_RISING 1>;
- 		};
+diff --git a/arch/x86/include/asm/set_memory.h b/arch/x86/include/asm/set_memory.h
+index 39271a5ea925..dfac1dde3714 100644
+--- a/arch/x86/include/asm/set_memory.h
++++ b/arch/x86/include/asm/set_memory.h
+@@ -52,6 +52,7 @@ int set_memory_4k(unsigned long addr, int numpages);
+ bool set_memory_enc_stop_conversion(void);
+ int set_memory_encrypted(unsigned long addr, int numpages);
+ int set_memory_decrypted(unsigned long addr, int numpages);
++int set_memory_decrypted_nozero(unsigned long addr, int numpages);
  
- 		isp: isp@1000880000 {
-
+ int set_memory_np_noalias(unsigned long addr, int numpages);
+ int set_memory_nonglobal(unsigned long addr, int numpages);
+diff --git a/arch/x86/include/asm/vga.h b/arch/x86/include/asm/vga.h
+index 46f9b2deab4d..e1e91dfa399d 100644
+--- a/arch/x86/include/asm/vga.h
++++ b/arch/x86/include/asm/vga.h
+@@ -14,7 +14,7 @@
+  *	On the PC, we can just recalculate addresses and then
+  *	access the videoram directly without any black magic.
+  *	To support memory encryption however, we need to access
+- *	the videoram as decrypted memory.
++ *	the videoram as decrypted memory without clearing its contents.
+  */
+ 
+ #define VGA_MAP_MEM(x, s)					\
+@@ -22,7 +22,7 @@
+ 	unsigned long start = (unsigned long)phys_to_virt(x);	\
+ 								\
+ 	if (IS_ENABLED(CONFIG_AMD_MEM_ENCRYPT))			\
+-		set_memory_decrypted(start, (s) >> PAGE_SHIFT);	\
++		set_memory_decrypted_nozero(start, (s) >> PAGE_SHIFT);	\
+ 								\
+ 	start;							\
+ })
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index b1d5c5a0ffb4..16f3f57f973b 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2549,6 +2549,13 @@ int set_memory_decrypted(unsigned long addr, int numpages)
+ }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
++/* Device memory needs a decrypted mapping without writes to its contents. */
++int set_memory_decrypted_nozero(unsigned long addr, int numpages)
++{
++	return __set_memory_enc_dec(addr, numpages, false);
++}
++EXPORT_SYMBOL_GPL(set_memory_decrypted_nozero);
++
+ int set_pages_uc(struct page *page, int numpages)
+ {
+ 	unsigned long addr = (unsigned long)page_address(page);
 -- 
-2.53.0
+2.43.0
 
 
