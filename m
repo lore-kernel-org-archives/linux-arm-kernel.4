@@ -2,79 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12C5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B21A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 01:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=syy6d/pc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYhzrE7a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzzOkTRL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OC8mjGZ2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VS8F/cNX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=J2UxnGzsHon4L9GLboxJ478UlQu1UXmVkp8ai6i6PVM=; b=syy6d/pcahXPxll5dto3F69wdR
-	CaVmJyh5yG7IO6CnUAGF0ft0XNyzioSMSf3vgpRto93j4o5WllNdYz84/EWEuEblsXJZe/gAA8IuE
-	DnCsFIsKJACxoZMbBAs/yRMCspefa0U0RIqbp1FIp1ZVuGL6K9A7JOfejHYtYipIOxBiLl+y3y1vM
-	U81rwZxCYxtmV6SVousy1XIa7ik/UJFO3WmPbQEMvQV/NYjIJVCpxzg5VGVVh4L2gnYWNiRNiYP9O
-	qcGtxjS48SIrh9ju5mNUlHz7hzr5ZXQW9Y1cD+iQaltBFmeKdbV2YrjGT2Z9WKbVnJ3W5qblKVXGu
-	3M0qEMcw==;
+	bh=Cegj9lxYixC07LpbfJmc9TCNOlYfDOofs64XUuqLeEk=; b=WzzOkTRLYX2cWQhou1yLgn744Q
+	ed4KfZrMFcD1Nj//pat7Zc/lvd18uEMuV0tRRLt5vvvP5cD7Q3gLQrACAZY701mzxy8vHsvyl0/2/
+	VFtbw9EBaOUhkZQy1aZr/c4h1FtZAYsyPpTQNoohitttDkYDt/Vk8tZhNKOkMvAYLQBO/AKSb7GTC
+	bVd/vtIkqKOYBZrEaVyNvM1/+QBq1at3XEZyfn11rcc6vnGPJdmbvP/rz7RUqAgs4lZjXCL94fAr9
+	aGux2HTAMMakk5qMR5aq6TC2x6nql8aWuKDoGPz64oSyv8mqJzlLUKi544OR8I6uBqReIRok2WhYc
+	l5CROl0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYY2-00000009pQ8-3PMm;
-	Wed, 02 Dec 2026 00:50:14 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYYjN-00000009pzE-1lhw;
+	Wed, 02 Dec 2026 01:01:57 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYXz-00000009pQ1-3T69
+	id 1xYYj9-00000009pxN-15PO
+	for linux-arm-kernel@bombadil.infradead.org;
+	Wed, 02 Dec 2026 01:01:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=Cegj9lxYixC07LpbfJmc9TCNOlYfDOofs64XUuqLeEk=; b=OC8mjGZ2xeElK6ju05QPpKBjlH
+	SolL7BWbcGcK0T7spdf0vvHU+w39DyLdCEn5qZ+FVVF/PBx+nWJ+9hElFeDrInwzSQtFXKGZuS0Vf
+	yOXNp5i5gP5SpxfPXVtd97gYItu6gPC80s9A6m4OB9epCYezaNcc1IE98Jhq1jDq5uIxOlgzgavFl
+	Myzj7ymvJziOe8OESbg0ceOP187dfXZ4kigW7TH+AqlA1jT+aYaJzotzHfklEIPbBtNbmfW2n7MKX
+	Qw5X3PmRrXwSKzn1GUQo9lPADu+91ngPaZHph6VNcZIcs+AC94OxVTYVzPdQsa43VkYzaYnrSQkgN
+	WBawq7EQ==;
+Received: from mail-dy1-x1330.google.com ([2607:f8b0:4864:20::1330])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYYj5-0000000BfAT-0lC5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 00:50:13 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 81AE841188;
-	Wed,  2 Dec 2026 00:50:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1380B1F00893;
-	Wed,  2 Dec 2026 00:50:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796172611;
-	bh=J2UxnGzsHon4L9GLboxJ478UlQu1UXmVkp8ai6i6PVM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UYhzrE7abL0mVLbhVx1lfh8Lk2+UACKJGI6cly9y7bvYcf6R31IW75g14padRrqgs
-	 QFJrss6/3pBTvBXlCE19fgeRmuRvQsXxftzAF/Y8AAOiIygPsguRiw8lDDXtnc6Vor
-	 zBNU1WkpprB8SfxjvSXyUAZQaovj2E+gTu0MdxIdLOrcqmvKYFm0SM0fE0AfAd5ezj
-	 RtX563hd3iFK5J/GDC/JBAtSR2ji1BaU3Syg8Ihalo8D6y67iFYnBPc4DI4+hCxuYM
-	 p/tVFq5lnOhe3uqY6LNSGBuAERDqZNAMf3SQAr6GiApkRmZnAFputXAllJPryQ70K/
-	 izx9aiK5VmhrA==
-Date: Tue, 1 Dec 2026 16:50:09 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 12/33] KVM: arm64: Set up FGT for Partitioned PMU
-Message-ID: <aw9rQfH3OEoPPKMg@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-13-coltonlewis@google.com>
+	Wed, 02 Dec 2026 01:01:41 +0000
+Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-386cf1041cdso12910644eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 17:01:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796173296; x=1796778096; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cegj9lxYixC07LpbfJmc9TCNOlYfDOofs64XUuqLeEk=;
+        b=VS8F/cNX4CKNHyFNQwm2CeaB2vh6RUusb/aoO2gSmKz4fJzFpjgWfZY3IA9MtIdeOA
+         mUOxfy/Cs87ad5PNKM6qW73BaiXdyE15fSxP3gURD14GSw7YWKrRQxmU+1iiAK0Z7RU2
+         O5vsdom0DM4XdMOd3fsR7XLUdNKKSmvhhBiyPf4Mh6RfLNMgTRwaDDWx7ZJI4PvVLxlT
+         tymC07ejfGgh6jwMG2VXrzIs9nJk7FpOJ/SKUtGGgHR8w2aI/YXM6Eu3U4OaSHn1ejdK
+         NXPV0XWRjGJHkDclpUIgLp2jCCPUWSV7D1UiHzqO7ZZPNySOfWs++ExBEtJhWS//qy+H
+         I+tQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796173296; x=1796778096;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cegj9lxYixC07LpbfJmc9TCNOlYfDOofs64XUuqLeEk=;
+        b=Y1s3FavIwAP2dN7By8Z46Z65uIK3F/PECsIM04MWjIQYG3HLU0dqkrZHNFkJ2Y4yra
+         xS5VPnFZl9FLSOwcsMeuJyYJcovXhg3OkLD21hFIT2yLG8FDF39xKryqx1Y9MZcJzqSS
+         mwQY0tx5G+iUdeIOdLx2q5CsBAqfBvSWovDN0dXqAJhYcHOHn1PuDpW3mf5XCcMImwAg
+         csQXyzT4Yt/bfffWK4CD1ax53vFxdeZII9lKfbK9/yQLvzXzFpqq6pC4RuumyJulFf36
+         V3F8G/eI3oaLvhp6fi9xSOp5Up2YReND8TfgOvlwMmvgYOr0ERBl7+Tc62OGeZ7wwyGc
+         s3DQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmI8BKsYn5vxPQwdVwXOh6acSrwpg7H9HbnfK374QXMVJHT7wHITAtAbBXT7yMXueuxc2ooMvJ5jLTlASAihmY@lists.infradead.org
+X-Gm-Message-State: APuU4Z8cBjjE2iFD+wbsQL78FyKMmeix0IBQmN16e6Yrpp0P56VfRISJ
+	Q+c+R5JUQzefHevtmSGPtmYUyx8PMQloqmPGIxtTzSJxkCh5NlWD524R
+X-Gm-Gg: AZFdTZc5sFv+qkhRWXZ0rDp0O7GIoT/OJoOX5Y6u4pl7RDEDjlW4i4q1vfbLWYMasc1
+	J1+zm67F9Xp5eNN3s4Ah9jt2/zaUB7nHEysyLmpDpH6I/MFE9GTnqs0D00b+tULTfA9MmpFn50B
+	IBMJ9736tv4mUacSbvL1ktmqCyZ/rhPoaoWOz4+ckN40Weaut+lRC5bpOSbsqV/NecYbjZ8zvb9
+	OsYkyyoaPqtYYI3EJ0jvP/D7ie5cP0ZWJP2JEebfjo72lBZS+VC6BqEyLbSPt+32qItWk5l1kGj
+	wDYwYyPrdOeDWwNIfhBj8hyb2MBQaRclvtsy0tTBOlkOh8k9VWjfRwu8OlNQQWtHEoTp1nGiESt
+	0rXheb7mh+JMzqf12hexWpC2PrCC0HSMplwG9XBP9hk+Y5KK95E+HhuGTdq7g2BIyTCioxq48fo
+	WM8qZocaxb2kBiv9DYXRt+rIsXiZR8OUcMo9uuHY91JB7hfdQM4a6dSRzbDkxD3IGnM86pSZkLB
+	kiZ8cC8itDCUp8v0P7eOQrz9PFK3henT8wrwWJnh2aUbMtZdCUKfvK2+lRFjJdDeVKrqFsca3XM
+	GtQHLzFCIEKsOk8lSXRvjfsDfWvWLPdDXhwR1pSvjSrTSGhPaj3F/A==
+X-Received: by 2002:a05:7300:da13:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-386d0f061famr20486054eec.6.1796173295874;
+        Tue, 01 Dec 2026 17:01:35 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm138917113eec.10.2026.12.01.17.01.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 17:01:35 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-wireless@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76 0/3] wifi: mt76: bound the TXS walk by the head buffer in three drivers
+Date: Wed,  2 Dec 2026 09:01:27 +0800
+Message-Id: <20261202010130.442099-1-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-13-coltonlewis@google.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_010139_535591_CA8DE7B1 
+X-CRM114-Status: GOOD (  11.27  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,104 +120,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 19, 2026 at 06:51:54PM +0000, Colton Lewis wrote:
-> +static void __compute_hdfgrtr(struct kvm_vcpu *vcpu)
-> +{
-> +	__compute_fgt(vcpu, HDFGRTR_EL2);
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u64 set = HDFGRTR_EL2_PMOVS |
-> +			  HDFGRTR_EL2_PMCCFILTR_EL0 |
-> +			  HDFGRTR_EL2_PMEVTYPERn_EL0 |
-> +			  HDFGRTR_EL2_PMCEIDn_EL0 |
-> +			  HDFGRTR_EL2_PMMIR_EL1;
-> +
-> +		if (is_hyp_ctxt(vcpu) &&
-> +		    (__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_TPM))
-> +			set |= HDFGRTR_EL2_PMUSERENR_EL0;
-> +
-> +		*vcpu_fgt(vcpu, HDFGRTR_EL2) |= set & ~hdfgrtr_masks.res0;
+This is the same fix as the mt7921 and mt7925 patches at [1] and [2],
+for mt7603, mt7915 and mt7996.
 
-There's no reason to use the RES0 mask. If one of the FGT bits you set
-depends on a feature that's not present in hardware then it's up to
-*hardware* to ignore the value.
+Found with a CodeQL-based static analysis tool that we are developing.
+Each case was reproduced in a userspace harness under AddressSanitizer.
+Not tested on hardware. Compile-tested with W=1 on the mt76 tree.
 
-Thanks,
-Oliver
+I used an LLM to help write the harnesses and these patches.
 
-> +	}
-> +}
-> +
->  static void __compute_hdfgwtr(struct kvm_vcpu *vcpu)
->  {
->  	__compute_fgt(vcpu, HDFGWTR_EL2);
->  
->  	if (is_hyp_ctxt(vcpu))
->  		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= HDFGWTR_EL2_MDSCR_EL1;
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u64 set = HDFGWTR_EL2_PMOVS |
-> +			  HDFGWTR_EL2_PMCCFILTR_EL0 |
-> +			  HDFGWTR_EL2_PMEVTYPERn_EL0;
-> +
-> +		if (is_hyp_ctxt(vcpu))
-> +			set |= HDFGWTR_EL2_PMUSERENR_EL0;
-> +
-> +		*vcpu_fgt(vcpu, HDFGWTR_EL2) |= set & ~hdfgwtr_masks.res0;
-> +	}
-> +}
-> +
-> +static void __compute_hdfgrtr2(struct kvm_vcpu *vcpu)
-> +{
-> +	__compute_fgt(vcpu, HDFGRTR2_EL2);
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		*vcpu_fgt(vcpu, HDFGRTR2_EL2) &=
-> +			~(HDFGRTR2_EL2_nPMICFILTR_EL0 |
-> +			  HDFGRTR2_EL2_nPMICNTR_EL0) | hdfgrtr2_masks.res1;
-> +	}
-> +}
-> +
-> +static void __compute_hdfgwtr2(struct kvm_vcpu *vcpu)
-> +{
-> +	__compute_fgt(vcpu, HDFGWTR2_EL2);
-> +
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		*vcpu_fgt(vcpu, HDFGWTR2_EL2) &=
-> +			~(HDFGWTR2_EL2_nPMICFILTR_EL0 |
-> +			  HDFGWTR2_EL2_nPMICNTR_EL0) | hdfgwtr2_masks.res1;
-> +	}
->  }
->  
->  static void __compute_ich_hfgrtr(struct kvm_vcpu *vcpu)
-> @@ -1828,7 +1880,7 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
->  	__compute_fgt(vcpu, HFGRTR_EL2);
->  	__compute_hfgwtr(vcpu);
->  	__compute_fgt(vcpu, HFGITR_EL2);
-> -	__compute_fgt(vcpu, HDFGRTR_EL2);
-> +	__compute_hdfgrtr(vcpu);
->  	__compute_hdfgwtr(vcpu);
->  	__compute_fgt(vcpu, HAFGRTR_EL2);
->  
-> @@ -1836,8 +1888,8 @@ void kvm_vcpu_load_fgt(struct kvm_vcpu *vcpu)
->  		__compute_fgt(vcpu, HFGRTR2_EL2);
->  		__compute_fgt(vcpu, HFGWTR2_EL2);
->  		__compute_fgt(vcpu, HFGITR2_EL2);
-> -		__compute_fgt(vcpu, HDFGRTR2_EL2);
-> -		__compute_fgt(vcpu, HDFGWTR2_EL2);
-> +		__compute_hdfgrtr2(vcpu);
-> +		__compute_hdfgwtr2(vcpu);
->  	}
->  
->  	if (cpus_have_final_cap(ARM64_HAS_GICV5_CPUIF)) {
-> -- 
-> 2.56.1.708.g77570a6a1d-goog
-> 
+[1] https://lore.kernel.org/linux-wireless/20261129193131.3367661-17-nbd@nbd.name/
+[2] https://lore.kernel.org/linux-wireless/20261129193131.3367661-18-nbd@nbd.name/
+
+Maoyi Xie (3):
+  wifi: mt76: mt7603: fix out-of-bounds read in mt7603_mac_add_txs
+  wifi: mt76: mt7915: fix out-of-bounds read in mt7915_mac_add_txs
+  wifi: mt76: mt7996: fix out-of-bounds read in mt7996_mac_add_txs
+
+ drivers/net/wireless/mediatek/mt76/mt7603/dma.c | 2 +-
+ drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 2 +-
+ drivers/net/wireless/mediatek/mt76/mt7996/mac.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+-- 
+2.34.1
+
 
