@@ -2,83 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5D1606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF956606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gmKVZlsy;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=T9v0lbie
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ek7DDZKn;
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=SM7BnXn/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+q8N+BQkbTQuLY/z5HitG0AGSpNrmuljZM8vN5LU29g=; b=gmKVZlsyaXA5g3hO4d+jxe/0wO
-	/pYsgfnVTp1R7UWJVfylY4shQFCiyvUwjmiHYq/0IleQ8u7M+1UYU656CDYWcOKPOsXl0BnFoN02T
-	aYVsnkfyyYCd4caPHnCPnEvoHNijkUdkBvyM8hKmVLd9mH4rOUSQqk00iz0d7VztflW7QL596/MJa
-	290YN0hewvfg2qvggf6VMdHqKhiYwNzQunPax3FCypni78hsrJYjs3x/BJ51s7HyWTbgtllO9dnEk
-	HjFT3SXC+Zr9yIFl/RslUrP+j9hQ9q92ZM0rD5PRx95nd0nNn/P+/bLjX9UHbbPMBY1hfyFyLkVV4
-	NMvLZKUg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:Subject:References:Cc:To:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=j0AjBjigJoLZKhfSH4ZIKWRHg1I1qYhnVdAoleNCF1w=; b=Ek7DDZKns5c3Ej
+	4kR3fW3f/NafTd11AyKyLt2L5342nvtFfi2YXbOn+jlCHh96OdSnFgh+0qLeEeWmRBHaS4RIw7wF+
+	ZGhHcOnvETvw/zmPLHPgTo9SKZXU9Dju4B0qNzzCtIwgbPE9Xaq3D+J8GaHEZRut3lW3pHXJvw5VY
+	9XxZBHKnqaVOB/C2cPdrswAALPv+47SCg5f+OF2J55Is9Xloqx1GOF8Zz/uOj0pLpOOrY/MsKmfGv
+	AyshhHT/F3OhNSY/jtwGWrXQedsIIoHwShrMIGyzUBBjm5NdZFIS8FqMmbDtgG0hRzLv2j9aNUEZ9
+	jbTq06smvZi8TADKTwyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm24-0000000BuCa-2exZ;
-	Wed, 02 Dec 2026 15:14:08 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xYmEA-0000000Bxco-1TjO;
+	Wed, 02 Dec 2026 15:26:38 +0000
+Received: from mout.web.de ([212.227.17.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYm20-0000000BuAw-2xoO;
-	Wed, 02 Dec 2026 15:14:06 +0000
-X-UUID: fe39245aee6211f1a170bf5142e12a73-20261202
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=+q8N+BQkbTQuLY/z5HitG0AGSpNrmuljZM8vN5LU29g=;
-	b=T9v0lbieQEzl0e6OOI1s+d8pvsuiJGTAaMjyny2WlzdqwVz3b006o5bB0EsJMfujZvIkK/C7BBHMnKTuWItwEICc/roIyUQUdhUddtsySCn8TCF6qReBP8/PKBP4s4WxoWdWBZsgxaHCgOJn4mmXpRwQUF00VAQmffyiBeWuokI=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:94a2f985-e390-4818-92b5-70126a9d705c,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:346ea631-f289-4656-bb36-27baf4489f11,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:99|1,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: fe39245aee6211f1a170bf5142e12a73-20261202
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
-	(envelope-from <jason-jh.lin@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 854601629; Wed, 02 Dec 2026 08:13:56 -0700
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 23:13:53 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 2 Dec 2026 23:13:53 +0800
-From: Jason-JH Lin <jason-jh.lin@mediatek.com>
-To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Matthias Brugger
-	<matthias.bgg@gmail.com>, Roman Vivchar <rva333@protonmail.com>
-CC: Fei Shao <fshao@chromium.org>, Jassi Brar <jassisinghbrar@gmail.com>,
-	Jason-JH Lin <jason-jh.lin@mediatek.com>, Paul-PL Chen
-	<paul-pl.chen@mediatek.com>, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia
- Wen <olivia.wen@mediatek.com>, Chen-yu Tsai <wenst@chromium.org>,
-	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<linux-arm-kernel@lists.infradead.org>, <stable@vger.kernel.org>
-Subject: [PATCH v2] soc: mediatek: mtk-cmdq: Keep the low address in client_reg->offset
-Date: Wed, 2 Dec 2026 23:11:23 +0800
-Message-ID: <20261202151352.1541964-1-jason-jh.lin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	id 1xYmE7-0000000BxbY-1tHo
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 15:26:36 +0000
+DKIM2-Signature: i=1; m=1; t=1796225193;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:wGS8jr7Oa93bl0fTxFIa4C1hnkc8
+   ZwFoXyXPFqWS2fgQcvDRijDdWn0UMqz/w6CkCWD4gxIVs6oC18cc2KhRLJQZhoeVCyloptUDVGz
+   OCkKfP1rwpugotiWRYPSLWkMammz8j2kSqWPu87cctPe4phDc2VYjFJawitKMpQjbl7XI4EJN9+
+   GNPrFocBO2eEJxw7BqA+eFFGwHPsP7tWCXgfwzAvuug6l/cnN62AgXLGIKTCAFrkiVemryziBON
+   FUAyKPwP9Ffffo68K4fjuehSt422j/NZ3tGsO4tPIztPBFkw4Hbk5mQJShy8P5ge9Jzpj78FtUJ
+   GSUejF2Jj+VGew==;
+Message-Instance: m=1;
+ h=sha256:
+   c3p2vPO71fg3JVHgNzFPrKOBWczXSjxUKI4epYbRt/k=:
+   MSq5FkXYLY/HZM9HHSqGrbzFtLtQNPqsBtPcJUyvIvg=,
+  sha512:
+   Va5gPDkkLf6k7lm+wTX3UvKBKbAvr9Mk99xr2fnmnUe5fB7qpaAEW1hhIZRd3y1B24iKCDA35x2W3d4XvBDlpw==:
+   t8O50bumnojCNBb6GWSdoV/73kwznBKe/yOpCwWrHziNN/2CMiI87VDgJTSxM+WWrKEZ0JCC6vu53lB5i/wtXQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796225184; x=1796829984; i=markus.elfring@web.de;
+	bh=j0AjBjigJoLZKhfSH4ZIKWRHg1I1qYhnVdAoleNCF1w=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=SM7BnXn/P3iWkf8fPDTw/agpwq4ZJO3TaFTWMsi3HhhHENuYLCUlyve+E+7szcE/
+	 mCFAELU/SsrTtFqXPy9gNYIO/Wb1Uejr59yqMZatAAaMy5uX1UFut0zFEI5qfEHLR
+	 mL1twQ553vx4gxwa/YJaHRBC95w8ZLxocLtrqf13knLqJ6HV64B/cFZmrHGnBBuel
+	 NFBB1YSkgFQYIRhPLx2hmdZRuWkBOZNsjZdMBKM9XkYVB+JFzKhTofW1tOljUHeoL
+	 H8mHiJ6PyEMsWYhrtFt5bKTNAtO36azRosJdXPMQl+NYeK9uYbvgQKjx3/UuijRwn
+	 jMOi/PfuOLI2g4R8tw==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MOm0r-1xq9RY3hiZ-00ULPe; Wed, 02
+ Dec 2026 16:26:24 +0100
+Message-ID: <6bc81d48-8995-4dba-8521-f7d783f26d4a@web.de>
+Date: Wed, 2 Dec 2026 16:26:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+User-Agent: Mozilla Thunderbird
+To: Jose Nieto <jnieto.alaber@gmail.com>, linux-crypto@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, Corentin Labbe <clabbe@baylibre.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ Herbert Xu <herbert@gondor.apana.org.au>
+Cc: LKML <linux-kernel@vger.kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>
+References: <20261202101036.116145-15-jnieto.alaber@gmail.com>
+Subject: Re: [PATCH v15 35/35] crypto: amlogic: keep the bus clock enabled
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261202101036.116145-15-jnieto.alaber@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:msW982crjeo+aCt64j5VBLGJonqZCoicdEnoU/bJZ7+Z9h8GVaj
+ x8PPlHhCr9nIgASDDbOn3ImkYlwe4o1zs+lq71RwcX1hAcS5l+IIunX53ylsog7aNzgsgFH
+ 4DRncv8b2r1mLi44gCH13OGUL2WDEBr9LOsckuD2CVsSBapCuIk0lG3SlTU7LC8Zntn5uh6
+ UGVqLKgfuF8H9AG6ed+bA==
+UI-OutboundReport: notjunk:1;M01:P0:gr+EJAFB+98=;Kh8CrpT9eqb6kkyYWaTPLs9C+aM 8lfb/6t4PplqaS7QN4Kc17kodjM0BsZMTzbL4fGNZ0LmbEoBH8myK9KYywuubA6eNbRtuZXxr s5JmdmwdBHpMdGn6BcxHsw1yGsH9lD4eRbED8xiCbRbo5YCTiteyDnZ4DB/ID6gmd7yRNkRNz 1h6ytx11iVXxagiUikW8FGPthPsZH/7XlqJwN63QNtNvari7+5Ja79BcXZRISvETBIItl8D66 4bMT3XznP0pwqkC7NclRRLX5dEsP49z2RqqGsMOLyz3gynj+33N36R288qDmadw9g1tty52fN xumj8v6qaD+GTvtnnPK69j1kd6QyBCXzRKfKkJz3uxYQXzd3nDurbWC/FSWYx1h2uoxNj2rAM BclkDYjhrRK5gB/0WxSdor9UvxzYXWgpU/o4/snFuCP91BSxrTsK769AKgs65tMcoiwmmGnzq CnuW/UIQL93PGhGI2JkEH1Lu3YCay3C9nk3chofGQg8gFohxrV7ih8g61RXMfY5lbOBk7rUcD LUQfGNI87ahYj5qqP2OkYa9ym8RWw+rAemQqWopCHn9OVoJw5fg5j2Ozkzg9ythzrJznFYwoD mi9yqFqUQXFBQtVnX+5qSGdqqr1lZ+YFsfWD42KXiG37nIUufn/Potc0RoiinnQOPOGeSPB+3 758TRvhUVRl7OMzBzLsemUe3Fu1ISeI7cMWdyYozGRH+eEAwYZ9x0fTxCz8KuE4ilGvBnIaUT 3QIuFjjBJH3zWBunxYw9BmFy1fWlfyKc7wuC5/Awgv6cVdhrBEiLAbkjIDgZMdi5l6FFjb0E4 RgSUIA5NbfohyfvIcp5KN+ZFBwE7lyPCon/fiItho4SkJdtLj86Gaj/CuPBxONzLDsBpXL9Vs qmcBocKXJ0mfkPNzxl6Fj3J+i1CrmeOdNamLxb9GhHtXRSzr+9XUKfAzbKFq4UJcmpM/y8g2L i6VE15j9zkjkCJekN+q2fs6yan/t5FPAWrwXXXng0izUAKEerPZHKWmlfUaPG9VMlTq11A2w0 kbcwmFhwRY3imU0S/3G01AQg1/Fa0L8qtUxsSrkSOpkd5nUuKK5BO9wMud5xL3ACSe2SzLNq1 MZUpVCNQLyj3G8kuxwmMkt1d754ce3TFd+vLbxDtJ49gtzbsokp/uJVQX8V8wkrlYwjyYQBrD gtrkkrLI094uDzhfdpcNeWtau8IefsIwGmyEcdq42Wrt6QLeW+FIwmfhkD7+ArssUmGQIUsN2 3Wyn6MBRmxhUms91cV/jbcFrRroqGoeeMkLapav5sU2O2E5+nxljjs7FyQiHU8NYK7R+zvt5I L3KaAZ5N1RJEK0VWjEVSVssrhPg2FCVSchKbHrE0asA2lcY4Qk6Gw6G4Igr+CiOkr1ho6o1Uq 5HRApFemKU27vzsWIYv+ytL6JGA68WrE3ZZOZxJC60GGeDO2xLejBnjHi9NtxhMM6684Cvrzp y/B1b6IAFHgtj6RznJKXmWy8qTBTOVWIHjUuY0MUsGy97A/YWL91m5Zg87MTn4M5cbBpWWmQr 3fMbcAXlt0BnKxv3sUpCLPbkokvYKjefotEnepkERbKtnXgwqItof20kkQDwylGOeXkBz/+p7 ic9kQlqBvI+RC0lyrN4VDfW9x60xMoVzQtXi7O3gHzoDZhC1X2U9Jx0hMPw2j5+I6p1+ACYXj AYVjW7xQdIe3E0q/vsIPa28XbRan+yAQTYM5XnIUSOntLUaTtxsnIOnK4P6CNV4pkjZ/JtA8B sqnJ4ZCJUT2Idjt3SBdfDVFlDcVRH0MBLweJhSCu1Fu2GhfhmvrRjxAHx341JeU9BI+8KdqIa KuTEe4DqLi0R0ySH6mkFUG1uH1P3R3niaqo1UJ7ycVuixhQWORQhcgJKGwjSejjSSVGrLBTbR qNYT2wUQ/nWzdkbiQo4tHYiTPjpo6yB98fINLyAbFpuj+S1lApAntYdq8APBI48eT1ecLvcZS 5vuURO5K2vk+5z8Yqku6N1siYmvyiMUhZ91/8WXiullnN+ys8Sd7X1yA0NHS/echbZIvg1nUB h9K1IVkgp/tygpx3Ugrx7RLVp0wflui5DAu6QGDNdKle2dTsEF28SoAYXIuUtPll+qaDDXz1i mZh8U0id7V7LzwA+zeyPBY6CC/FcvGo58LG7P0WT10D/6UD91BY+tm+oZwnPqMxcxozBLrty3 nDwm9XXI7lJXWfZdM35IeT8WMNQuERiOwJgavJAGsjWaYL13q4rQJkGI92sMd7r1hLL+s8619 0/gFf7wj9lBRy6dUOusWcGHQle/zmy2bkie7BqfpvJXJXwJx0N3qqVQjn0C20KTJD3/Q6PutI QnQ+4Ju6SAqa3GUySnwsC/5vqciAFon00bVlNZ/iEQCxWVQ5pY//P4mMvA8uIhxH+hqJW3Z4F j1X30eCATIbZLvTWc/IbYy+eCKgokvkBoy+TtQnWFlp6mbwg4BwjEqrDyiirZRU97MAGnNK+F WbOiM0ujjMdgA+DiPb+SICkKJsluckXvfQb6QMzmqdLGLVuk+xBv/S2XXVOM6j0LuW5BzRA24 MMJhJqyJNmztg3gSNHH+hQjMyduYr0DL8V0ZG5/8aPVebcOjY9gBUnLk/jhAXbzSN4bVCzkx1 0Sdn4L8Ta5YRn/C6JWWK70n2ITM0/chZyP0euyplN+Vc8jR6sFo7rhXwScdeguwgh4iCb8Wkf 6cJPKS4KmxEKEuwo7tb+z3XO4yrmUKsBS9GJFH/xy2aKQgsXFFy3aNWfU1tvfG+3OSrpCU2Ux Coq8HaaeaSd49Vpkn4yPagGj/Y9Nglva9y4XKHb8LP4ZYayPvEHsiv/YiuqQ35ZZ8y9K6dzqS ScM/Wwv+wXW5odHJT3medgr5cotUe8ZBI1ZuXhPIsYUZLNZv3z5ji4hBwT9rDXzRN1cu7gBB0 3CuvnWdjVOYprFiva5lnhHeu2gkT0+22J+TBNiEkNQM5M4i99Czg6XFwBO+mGvns9YP3ufnGI FDbMu0iu68wibqGGxbGSWDPXczi0Z7YDkVZNPBVGMlK6xq4OMzM0WxO28sM2ZeE9vsucuEYxf 39iuuTGOFjXDmzvOTHlBJkZu24TQ2+x/G8iIaeXfCmXhqa5dP3pX69/WLUEuPnMyYSaR3dLHU A/l9AlkQ1DJvtdXQ2pGCzxwoGtuvp+6S/t1Mh4hnHqm4IIyMcmWmCGK5cUHqFgcQ6MB8O8mEh Ah/0NT2/CHKgetX4+yiXu0Ex7257eU24FMmGUc99ZGmkrCCuLKCGwnvM4AORi5AqRl7nn8Equ NmIbQ8eEk/kz+J3xtOR0ki88x5YRIXvGxIj5ECVdaa+nLPunjr5Pf22Yh0JnKRvpfC16/4C0l amj1YYE6ZlMdJgwCUmLnjCi49fU41CzwHTRUSeimeCMqUCb9bv8DUJVzTUQvB7LPqS43mz4U8 PyPh5lId3d2eLEa3K0qxTFDISud/Cz2ZitzRyLE7bG8sYunHp1PjwTEnKuQTcXvNpPUFgMMup NZarN15LZOV110G+bDu7IA22buhShsmUA0uhGq6/h1/N70ezq+vUYYNDgSiMRF7BDgmyAMjFx pIVADC8oLA6XXkz1xiC7JSPqxC5lxD0ITz8TAMDzCkWxDe2XCWKMZOos0OQdloK/+cnBUaptq SIGVHaIHaDWJNHP+GXoIoN48yzEiRHeESX+PxI45521jhGHyRLb6eCg0SOIspilK1NiP7+YZm PG5cDjEyfnS6NtJLzsPUPXg40pi3DwPWz8Oxp6Irw1kJd5ohkdx8G9TpLR0LflpX27PrB1x+3 y9hzoUiFUs6Q0xP8kJ4+uj0tyjGOsH+BhKHYimaIC2dTMhVosoq+w88+hL4JxpT8FXAydtj2P BsZK5yrRMsnIbfVivCC04tUkR5TeY7eNgQs6KV8nurd+0Kdcjb8XqdfI9fYiKluu8OnURwhx3
+ 9AO5ftC7cMIBqIW/6b7rsUQ2bTJypUR2TPfpRX98qCSrPY+g2PElTtJNJ3s8rFsBZ+RdWLTKY qGkkAu68C0bz7N3StvudgotBOqYMmTpujeFEbhwsJIs/TpTvF5e+wDk614EnqYembVmj0fm3s d+/fpRJTq5tXfP9Px12s4Ak26WzHB8Fq8MgoZRvcL87x9ffwMdlM4X14+QzgoLE4hDdqlszFh PM1zxq0tMfQ+soyLNdw0YAAlcV54mvhROB09fOr16ClpSQlfxx8LGpO3RHNrFtnKFxkMxZ/Sc VTM7rWZhTIiqH5M0l9BNPfRHCWp8cUNNYX6j+/f34BRMMIa8Als08Cp7VzztSBsJ2/GHrWmgT hbh7fHtzPWBETbWfmARNahI8gsg0dXks402SkV1b9M0rVc/m06GpEDrqtHi9v1G1xMn6PrFbX HzSQwt3tuhkPLLypPw+HgJinX8vWibRKnEWJwfIu2rDUUsZbaHWKa69aWzm6+l90YaFubf0Ca QuTaq1SMqcWbygeAKatZLRY9ks88+730XWPa7DtGGIKljgDqj0NKTRiM5gWjZ7BzuRGphDGRD ihfG3hle9EsGZE+uawDXGDDq7gVwSz94UWJPhGFZBn1wofxS9BbjYV0YvIVMiVlkdszj6epcC lcUz12qDVXkEPiR97ptNuzCmnuX3idQCjwbuYUi1rU5dYIYLnd7JRPxEdKRboTL0l/FUScC/y BssVM52QiIGQmWlavulPssVCOuc/Sq0+v1Shg3NtsBiQsu+MPcHvFzNMmw25Q0PdlZb2Y+6JN ECSEzQ6xd7/L052uIVfFOyighEDeZg1e1msliMIkHI6NgbM7qffytFCEPTYaviqSYofzXDVlJ NRl43I2JhssNMidN8f269qL2L1wsOnajpH02PSUYCNDuv6hLRgF4lHGntm1tRV5WahhQLiBCJ BcDSMV6mwlfiRISQFcFbstyq+QIr62w3oiVobAwGwUo0QjlfYibZhAn5JJQVu91Qk203Que1f 0L07SfhwcyHsYssJ0E5nWhxMhCJm2KP5vWSTjj3uwBx1SlQ2+/k16CPzhXY9PDsBswtsSeRGu mwJaURW8bjXwyia2+MLlVq/dW3gy8AHEmHNMCIE2LmMHePYf9TYKw9b2hkmeDqK+q28c4Oy1U dMhlv/LYgUcuEsMo0R6F6RRHqxZf7DA1sXJZzX43CQ3MrtaqRXfoUuXItseVZj56/kFqDlSGO qxrFaZqXpmeM5hIwKzjAnvA6nsv8PWZNOY561b9nbERJytwOLi5agsNd1jTx7i+z6PgI9zie+ sKOEUyFfHRQJaqBSMydxPik6HNCaz9kFJb5SycJShWxXy13QeeeRUMq2ei0HcR5b1wBD6Y7Ve 8u0vCMzH3EUlU3ce8p25tIS25pOV/+WOfFqTIFTwY2iVej63tDN5xsX3z5pvaian0Qlmfm6pB rMy/AGZknPuhLXeRbiVgVsPxN9q+5joQoEMGxP1L2V9NNhG3QR1vZXkKOlzQI6zBiNDpJlRPP G5jEQfKvjj86P9id3O8ocqLzFx3y1g0SmnzwSjbd3fkEgwDTNM1Rlt3+xGxQmCSpAoji5g0Q6 Dv4Ff0XyNh86JC99jpG1Wz5fucC8PqGCelduOAjyw/Kj0OgxZl1a0dvCodnod+pxEDBOzg0tV qN6refxmft2Iy7eD913DyVhEfbPkvG2doWbH68OPEdSxCRO773tUi/yXCOfJQsEVWnh1OLyYH klPWC+bd9x9PvZRLD9vGF3qpqEnO1qfkUUCM2NGB3XnP6+GiYuAM8dLMwCXgZpPKljaC9klBB egUmGz3E7JSXIzs1qgJzFfUlFZ4JYbeAlgJY8mqsNF23JG1s6H7O83zejCLcUhpL6MY/4IidB 9EHf6YxvoCpThhKKHSliMqNGgSxVXHrmmtz50fdZmXJfYzyrgxxsxz6YmZzfcbMX9WSQKljKp I7VIR7d6dkEpTbnBPb1qLnEKdOIEePvyTiEEqvH72ta6bxjkwN40EgIPv+/jsATUwfzBdk0DK aEVRe6S26CrbhFxaDcH4yLtvzngVjvGlDjNkU4iT9rCDLQbacWF4UrAyseNY6exfllL6RSEkV HbTXGzSeMAt6BdVD0bH2KszNAdhEt31rCDCpT+pYtv4PTbe9Ilu8/vnxmq6sy9stf/6tILXhT mGd0GcoVNX66hQ4guJWdq6tZXLw5m53/dAC/a+PA6o4JzQtDQPqvdFb1ar02WlY35XyKtl7eb yYCYhg9T3FETpAEkjbYpmLhQLeuz1P0gv2N6oS/EW6oFf6MxJBPEW2w4kwTTbWbcXTy1jhqlL AVBWFNWVG+ccJZOy6g4O1b92RgQr92l2J0IYIaVg/ryn2BCOrZdw8Zp+3V0Y77EEaG3RSTeG8 QR66IqbWPraDrmGCNytP4BpQNFMizhv3VEC5+Om5rzGMvMSwPG0R/C0hk2kCkIULTfaWjUeQs mvBfUTjYcrbbvw4qi3D0M9f7O4FOFHrkkJFA2baabVBrythVsbABTw+IkUddhdyBrRlIgU9Bx +GsvsggLIDHhxGNjhMaOpM/cTJzQVb3IWvEZz38nLOVQTixaB2KnmF3Jf7/5derKSyL8HHT2j OTjkxaooCmT+/NDOcGBj6F8f5zCTPNvlu7GqOEFTyBDAX7vGhujTItUXr9ABI53gQNnc6wJDi d1UQon8kXXJGDzThpmCjHZbrXR3ztCh3kzuiEM9nXwgKnmiEdcn77sPLE4cCQXNeJTgNo4N26 DLtfyQsfosK3XCkMqTdRHB2hSUuan+45j7aqwEE4KUMOUAbfNpFScN63/dRAlvwbBOftenbwb xU+5mj1ZVMz/U/tz2DRid6NY6LOFtZHkCiVYc/+zQ0Tn66FYTCwr4+hZHCV2b268ra9GeQnx5 SaAj9HdJfS0iaeRDPqtlUnusjlbb33iPvCfjUSbSGoD2xg1txiTPQ306BEaDrj51ynTL0wxKX 1S7SP0ftmohm71D0tui52LkqplKhI/N/BbC3VXh0Q0QRlaVClk4dknNe/CMAr+lsuTqhC64mZ w7JWMzO01MsG3oP3uab8YXg9oAqq0cu1h1mofk3c+MFDhWxNjv89X8Qyoeo8P4c7jKa49rvqP tVzX7dUbybJWUkbDRH75bOC79sjTd0f07K72uEmQ8DzWz8nMfnhjkXrnG7ORy6yt3kRLtoKXo NjDuNhVs4/lj5/Ukr084zshUIHli6HEmtmrbFLVOouDCUNIrs/L
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_071404_756720_F6425F86 
-X-CRM114-Status: GOOD (  21.02  )
+X-CRM114-CacheID: sfid-20261202_072635_785957_F9FFD3EC 
+X-CRM114-Status: GOOD (  10.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,129 +104,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jason-jh Lin <jason-jh.lin@mediatek.com>
+=E2=80=A6
+> +++ b/drivers/crypto/amlogic/amlogic-gxl.h
+=E2=80=A6
+> @@ -113,6 +116,7 @@ struct meson_pdata {
+>   */
+>  struct meson_dev {
+>  	void __iomem *base;
+> +	struct clk *busclk;
+>  	struct device *dev;
+>  	const struct meson_pdata *pdata;
+>  	struct meson_flow *chanlist;
 
-The subsys ID of a GCE client stands for bits [31:16] of its register
-address, and the write instruction carries the low 16 bits as the
-offset. cmdq_dev_get_client_reg() parses both from the DT:
-the subsys ID, and the low 16 bits into client_reg->offset, which
-clients add their register offset to before they call pkt_write().
+Is it still required to store the clock pointer within the data structure?
+https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/crypto/amlogic/am=
+logic-gxl.h#L82-L102
 
-cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() work the same way for
-a client without a subsys ID: pa_base replaces the subsys ID and gives
-bits [31:16], and offset gives the low 16 bits.
 
-But the no-subsys path of cmdq_dev_get_client_reg() leaves
-client_reg->offset at 0, so a client that passes
-client_reg->offset + reg_offset like it does with a subsys loses the low
-16 bits of its base. When the base isn't 64K aligned, as the OVLSYS
-display components of some SoCs, the packet writes to
-(base & ~0xffff) + reg_offset and still runs to EOC without error.
+=E2=80=A6
+> +++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+=E2=80=A6
+> @@ -236,6 +237,13 @@ static int meson_crypto_probe(struct platform_devic=
+e *pdev)
+>  	if (IS_ERR(mc->base))
+>  		return PTR_ERR(mc->base);
+> =20
+> +	mc->busclk =3D devm_clk_get_enabled(&pdev->dev, NULL);
+> +	if (IS_ERR(mc->busclk)) {
+> +		err =3D PTR_ERR(mc->busclk);
+> +		dev_err(&pdev->dev, "Cannot get/enable core clock err=3D%d\n", err);
+> +		return err;
+> +	}
+> +
+>  	err =3D meson_allocate_chanlist(mc);
+=E2=80=A6
 
-Set client_reg->offset to the low 16 bits of the base there, which is
-what the DT holds for a subsys, so that clients can use both paths the
-same way. Document pa_base and offset of the _pa helpers and of struct
-cmdq_client_reg accordingly.
+Would a local variable become sufficient after the proposed source code tr=
+ansformation?
+https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/crypto/amlogic/am=
+logic-gxl-core.c#L246-L251
 
-Fixes: 4bf783d8415c ("soc: mediatek: mtk-cmdq: Add pa_base parsing for hardware without subsys ID support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
----
-Changes in v2:
-- Drop the fold of pa_base + offset in cmdq_pkt_write_pa() and
-  cmdq_pkt_write_mask_pa(), which would break callers that already pass
-  the low 16 bits of the address in offset. Fix the cause in
-  cmdq_dev_get_client_reg() instead, so the title changes as well.
-- Drop the Reviewed-by tags of v1, as the patch is different.
-
-v1: https://lore.kernel.org/all/20261201112523.643035-1-jason-jh.lin@mediatek.com/
-
- drivers/soc/mediatek/mtk-cmdq-helper.c |  7 +++++++
- include/linux/soc/mediatek/mtk-cmdq.h  | 23 +++++++++++++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/soc/mediatek/mtk-cmdq-helper.c b/drivers/soc/mediatek/mtk-cmdq-helper.c
-index fb82f2a85a21..22f179b37b6b 100644
---- a/drivers/soc/mediatek/mtk-cmdq-helper.c
-+++ b/drivers/soc/mediatek/mtk-cmdq-helper.c
-@@ -9,6 +9,7 @@
- #include <linux/mailbox_controller.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/wordpart.h>
- #include <linux/soc/mediatek/mtk-cmdq.h>
- 
- #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
-@@ -104,6 +105,12 @@ int cmdq_dev_get_client_reg(struct device *dev,
- 		client_reg->pkt_write = cmdq_pkt_write_pa;
- 		client_reg->pkt_write_mask = cmdq_pkt_write_mask_pa;
- 
-+		/*
-+		 * Keep the low 16 bits of the base, as the DT does for a
-+		 * subsys, because the base isn't always 64K aligned.
-+		 */
-+		client_reg->offset = lower_16_bits(res.start);
-+
- 		return 0;
- 	}
- 
-diff --git a/include/linux/soc/mediatek/mtk-cmdq.h b/include/linux/soc/mediatek/mtk-cmdq.h
-index 03bb85462566..73024fd705bc 100644
---- a/include/linux/soc/mediatek/mtk-cmdq.h
-+++ b/include/linux/soc/mediatek/mtk-cmdq.h
-@@ -52,6 +52,17 @@ struct cmdq_operand {
- 	};
- };
- 
-+/**
-+ * struct cmdq_client_reg - GCE client register information from the DT
-+ * @subsys:	the CMDQ sub system code, CMDQ_SUBSYS_INVALID if there is none
-+ * @pa_base:	the physical address of the client registers, only its bits [31:16]
-+ *		are used, as the subsys ID stands for them
-+ * @offset:	the low 16 bits of @pa_base. Add the register offset to it to
-+ *		get the offset argument of @pkt_write and @pkt_write_mask
-+ * @size:	the size of the client registers
-+ * @pkt_write:	cmdq_pkt_write_subsys() or cmdq_pkt_write_pa()
-+ * @pkt_write_mask: cmdq_pkt_write_mask_subsys() or cmdq_pkt_write_mask_pa()
-+ */
- struct cmdq_client_reg {
- 	u8 subsys;
- 	phys_addr_t pa_base;
-@@ -139,8 +150,10 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u32 value);
-  * cmdq_pkt_write_pa() - append write command to the CMDQ packet with pa_base
-  * @pkt:	the CMDQ packet
-  * @subsys:	unused parameter
-- * @pa_base:	the physical address base of the hardware register
-- * @offset:	register offset from CMDQ sub system
-+ * @pa_base:	the physical address of the hardware register, only its bits
-+ *		[31:16] are used, as the subsys ID stands for them
-+ * @offset:	the low 16 bits of the register address, as for the subsys
-+ *		variant
-  * @value:	the specified target register value
-  *
-  * Return: 0 for success; else the error code is returned
-@@ -178,8 +191,10 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 subsys,
-  * cmdq_pkt_write_mask_pa() - append write command with mask to the CMDQ packet with pa
-  * @pkt:	the CMDQ packet
-  * @subsys:	unused parameter
-- * @pa_base:	the physical address base of the hardware register
-- * @offset:	register offset from CMDQ sub system
-+ * @pa_base:	the physical address of the hardware register, only its bits
-+ *		[31:16] are used, as the subsys ID stands for them
-+ * @offset:	the low 16 bits of the register address, as for the subsys
-+ *		variant
-  * @value:	the specified target register value
-  * @mask:	the specified target register mask
-  *
--- 
-2.43.0
-
+Regards,
+Markus
 
