@@ -2,81 +2,171 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD03606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:55:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BB4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:56:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gr62FOeu;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XUSIFb1E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4PgawCb0;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Cs5b3ysH;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=H1Oy+S7U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TCEf3nJBK9Lk15plCHN0vdyd2+G0oduJg5ZJtJaYnzY=; b=gr62FOeuHzLT+i
-	8NWAWpAhQJ/KxU/Yv+u7RasAphFn6YelREJQ8unVFgpmtF06NJ5rhG6X/QE6DM2uJex9XSYkoAZO/
-	Gt/NxI3Jd7W+2KzmGNR0kifT2JIx5JB/9pMn6kgMFkR6UBUVjoFqUAbaJ6RXnq9fdJShuVjvqcO8B
-	gtyIykTk1oM+d2W2JEeJr1bMBA8b+PugpY3znOu0tc+N3/8ZHhqaWUW5vH3wuTc1H0GERwXs4WvbT
-	GtpNZuLbrRHwc70FUZWC1De+Od/i1oNKIt5k5yTg2ZOeuVzsZGOc5r3G/M30iemwbjWSSex4JtTd1
-	MKALilphYURtQoGOD+8A==;
+	List-Owner; bh=3DOhR633qOyUeUlTl5mnmL5XZ1mipHnS8XJMJBCGxW8=; b=4PgawCb0OoAPp0
+	SAeT/xOGgRejA52akXvEG147Kv4JXF49Y+1D5t2mUhb40N02qm3LFlHmeOBUJApwP8hJ2xvz+q1or
+	JshGBNOJaNxTfEceQPZ35n2y25z2u3QDSAdEhVSZ5eb/tDxgRvvRsgLUhDQlp1X4vbFoA+Ws/KLJm
+	RI9zRZfSqe2v+9EHycvtpMD5VogFsxqpJ5ZlkLDwnNZWGzaxd3XIvdFUVqtbuqx///bgDNlkL6yH3
+	NJ4+VqS7zg9PXIE3CkAaxt+JfUQnb6+t41sC/VSGtbMM0nOwVsE4LFeBav7ZCK4c1iY9BDHrvsLbO
+	huV34NMBGiPsKb1pYx3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjs2-0000000BWv9-0wJJ;
-	Wed, 02 Dec 2026 12:55:38 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xYjsW-0000000BX8F-2p2p;
+	Wed, 02 Dec 2026 12:56:09 +0000
+Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjrw-0000000BWoi-1gS2;
-	Wed, 02 Dec 2026 12:55:33 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796216129;
-	bh=kk+SHk9mTOjFoTS+9q1+6e38urXhXVPYHD5lA3Fg55o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=XUSIFb1EEvNDRgLqfYjpdPW82cyWaXcDo54TK+i/XPtRL3UwoCnnJr59klQ9IejUt
-	 uBxdfNMdjeHBbp+Y282LK40imzrQwpTQGnLIVVJdg5sUu9TzxMq2mOPVmGeddLhJlu
-	 KgaqHu8ZPeBQawat/iSTMts7fm/0DEQqNwVuN3X+9wQjMzUdrQvT79ItGV0Ci0KFoi
-	 BlxRDwSoHKw3gz9pqiprMFfwBIFaYCwrF6ZZp7+M+pOBUl0e0RzZff6WVstjhlByif
-	 iEOOnN2QK9XNC2x6xp+o/jgy0oEdjPQ9pW6/7oLnFME8ZwqP14dfTLM0KmRGPgct0N
-	 APTdK6TEFcfHw==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EE61817E0A61;
-	Wed, 02 Dec 2026 13:55:28 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Wed, 02 Dec 2026 13:55:08 +0100
-Subject: [PATCH 3/3] usb: xhci-mtk: add MT8189 remote wakeup support
+	id 1xYjsU-0000000BX6l-0Jfk
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 12:56:07 +0000
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B29I6q83074065;
+	Wed, 2 Dec 2026 06:55:48 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=3DOhR633qOyUeUlTl5mnmL5XZ1mipHnS8XJMJBCGx
+	W8=; b=Cs5b3ysHzpO1lTHVp0xrdYM/9zyZZ3nKYEwkyWJZy5sdfOl23TQjIkr5o
+	uQvCWgEIa5vLH7myInEpubX9dVQ/B4LSmsKDmEjnOm4XexsU8QBJ4Zpc2XhHlKpN
+	EP2y1WU6X+R5ZFVKnk3EbGQs3NB0HBPnqU2IPDBxqvz0OAZhEgql/OCUK7fKkL0S
+	3E3lK/kNzHxi8r3S3xA8LM1iNsfSmsx+0bMl8jmh9xWTaxWCGgdg+LzjgstDOzSt
+	MswzhSQjDDVk3qlErpV+cdSBbCbMDLxV0fVe3By8ucdV9G2Hzpl9p75p0K92qGSt
+	dOcyE6vL1gg5dRrDmOXsLkkgclS5A==
+Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012022.outbound.protection.outlook.com [40.107.200.22])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jagk30wmm-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 06:55:48 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nW6KYziljn9jedRHYz+8NqPEykS/+etrWwKfxZYIpRN13G7cB6pctc3P7E9KTcr2amb/ktccQPHqZa1aFTOEYXxM8kXJQHShoLtFpLnvQ/JPcsMjgruhyjAD6Bt/Z6JUxep3FBXdW+veUhwjl7QEGpM5r1YY9hq4dklMem4k/p8kAKlDSdojBoXVogG/5KQSng+v02z5hsyMaJZ9J+y3QcBRVXTUwudWzFCSHx98lasouQuBOuXD9nBJgx7vi4TZcc9a4o9PL95fKkTG7jCD9z5Z+TLnPBfln8OJpC7wlqa57C3+VgbAI3lOlHc7ni1+osjzmNLpr0ZN9jcFgD0POQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3DOhR633qOyUeUlTl5mnmL5XZ1mipHnS8XJMJBCGxW8=;
+ b=vt5NzEq0qq8lPsoQqOcJN+et6CppiSLFTyJJOmYNvGFi/Zj2YkA3cdOLk/HClJ0kk37tHHAdqCCkwGkqki9rgrYXEv5u6VlRuvQIvQh0IG0zvostaDy7myPxuVYP3wiGVD4koGA1oSSo3Wop2/EumyiszvWnaKOf7Os3C8xMMzOWtfkcfuFFa5Ps56quhBX2z7xO+Ttf0We+pDxTOW7Del1Ac6u2ozKGVoLiW3SIKN4RQLulLtuNT0rOz2eR0VBYBiofEBkQG09R/wg8x36I/4iO9k1IhmjVnz2J6F9jhQmHhmGRb0QkfO43xR8UgeuRNKdnqJUla9Fi/9aWZU6lnw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3DOhR633qOyUeUlTl5mnmL5XZ1mipHnS8XJMJBCGxW8=;
+ b=H1Oy+S7U5Jsf0CmhcE/c3VCn3v4dpFs8QGaQt55X5djyGT9W0JzS/Dbogi0trcwD5KNzfBAcbQn9FaHMNVOLtRLP5XbCql7GM+9LqQnOmPXaqzHFCX5xSeSm7KiCRVfUCRQoFEO3j5L4aKPo6Pk1QWvwKq8SBOZtJz8gWSTVIVk=
+Received: from BY3PR05CA0055.namprd05.prod.outlook.com (2603:10b6:a03:39b::30)
+ by IA1PR10MB7488.namprd10.prod.outlook.com (2603:10b6:208:44f::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:55:44 +0000
+Received: from SJ1PEPF00002311.namprd03.prod.outlook.com
+ (2603:10b6:a03:39b:cafe::39) by BY3PR05CA0055.outlook.office365.com
+ (2603:10b6:a03:39b::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 12:55:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
+Received: from lewvzet200.ext.ti.com (198.47.23.194) by
+ SJ1PEPF00002311.mail.protection.outlook.com (10.167.242.165) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 12:55:41 +0000
+Received: from DLEE207.ent.ti.com (157.170.170.95) by lewvzet200.ext.ti.com
+ (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 06:55:29 -0600
+Received: from DLEE212.ent.ti.com (157.170.170.114) by DLEE207.ent.ti.com
+ (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 06:55:29 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE212.ent.ti.com
+ (157.170.170.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Wed, 2 Dec 2026 06:55:29 -0600
+Received: from [10.24.50.209] (uda0490799.dhcp.ti.com [10.24.50.209])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2CtQ3O1434110;
+	Wed, 2 Dec 2026 06:55:26 -0600
+Message-ID: <7191a26a-71b6-4617-8e53-f698a6b46d72@ti.com>
+Date: Wed, 2 Dec 2026 18:25:25 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-mt8189-add-usb-support-v1-3-5749ab20ec84@collabora.com>
-References: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
-In-Reply-To: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
- Mingjin Ge <mingjin.ge@mediatek.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796216126; l=1677;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=brUDzx5RGJLEedSt33UcCGdWZXDTRix4LcANZKteGJI=;
- b=+hfVdEIo0/wqiavQBth+aWC9L01ZHD8LWs1wY4hTgpc3Wvhu9tdPFzuDT8FMaNSSLPMckxV6D
- f0Zbs9tQ2GDAL4dlhr10882zxDM0f8CerHXMpu4WbhTd/TZIz77AM9A
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 15/22] firmware: ti_sci: Use pmops fxn pointers in
+ suspend/resume hooks
+To: Beleswar Padhi <b-padhi@ti.com>, <nm@ti.com>, <kristo@kernel.org>,
+        <ssantosh@kernel.org>, <afd@ti.com>, <vigneshr@ti.com>,
+        <u-kumar1@ti.com>
+CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+References: <20261029181147.266771-1-b-padhi@ti.com>
+ <20261029181147.266771-16-b-padhi@ti.com>
+Content-Language: en-US
+From: Sebin Francis <sebin.francis@ti.com>
+In-Reply-To: <20261029181147.266771-16-b-padhi@ti.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002311:EE_|IA1PR10MB7488:EE_
+X-MS-Office365-Filtering-Correlation-Id: beac79fa-c756-443f-f663-08df5073924a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|261026121527099003|10067099003|5023799004|56012099006|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261009221227099003|261028144727099003|261022105027099003|261026140227099003|261022113327099003|261022075727099003|6133799003|4143699003|18002099003|22082099003|13003099007;
+X-Microsoft-Antispam-Message-Info: egQB/IA8boOz74PUKxMHCZBB0ItshnEzP03RkFQ83Y7kDbcpB/Cr9o2oGXrQKF78KSdgc02aOb/qxPze3NkNaDcPCIwQBaEjtPs/fq3+a6LDj10t2cGi/Y8V0QQRwsf22b2Na0P5M/6yLLiJz5HyG/ajOZDG/Hbk1rDjwrfXve20ss48KYFsf3msFwp3Ef5K68gNRU1GAQ7tKTE6bIFWpNfQxS7BJ96dUUzPzOBOorjzq+pYIcDy+QJAMXo1MZ3wWaG5p5QD/QV1LNVJU0z+Xx7DeTmYe5fv1tjzZpBpcgCD7KX5y4v/YtjCOLUgYK6G2L9Joy7WJ5bG4vm/tW6G0WqU9rZO/X6Bc26wF5j7lIIOvOcR35ZRveWkUtgGTN0Zvarnl8k2gmpEbvZqN5YGBiFlH10ZZOK7NWFLF5kz+0yl9kXFORlSKT8NMNn5CbVguEd3wvrWWmLqvL0yuxKFr68g07g1ouST86ytchA3Y4/tXO2FYZYyIXb+PSe6IUGWRncEac08IGxMheHi8844qxZC5cHbevNXDY+pGXx/Po75sL+Pb/82JdJJutKqjqRx2weuTIgJGI0FITWt5+Thtgchc1bMc0wW/s8xCb5jhilNdtdXmXvI7lKlf93nbs2GsHRWh1DxOKP4AU6eeamyhGjwPlvQj4KydlcnvLi6ioE=
+X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(261026121527099003)(10067099003)(5023799004)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261009221227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261022113327099003)(261022075727099003)(6133799003)(4143699003)(18002099003)(22082099003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: lxsqNAQsVBM7xJE/qMw+WGEfsIe1KHFXHCJiTagt+S+smV3nasVk54qSQU100skPLidkkTzlpMXzgwOv0mjMbFvpiDogeIQiIZDKZv0eMbVnHrHwWA/ZbKNkzLyHdqdkZvDLuTYOqxxhRHK7HQiS7IAKzABEZxtV4ztMX2H3RS/szZ7bVp2h5tz5DEYgS+Y7Icyeqb2Vd+k82/5auTgJq5TOw8pxVpcFyrfXTceGIgTfghFYzTGi3NyKNO8KXrHnalXcMHOu9vFadFU4r8OGRON7W5msYn6wtkt6WVhvsgYYIHnG4Q14xPRtyf3P3j9RyHRMCRpQn4f03jM/8v6HpASb44JoXiiKOCnZk4VVsM85F1diiv6l63Fm7HB9F2ukDDiMCMR0ZaIT4p3qhQloWc3IMBcO6rdN1y/LXou+yJMT6TzO4RYxZhppCycjgg/Z
+X-Exchange-RoutingPolicyChecked: lQr6GQcYNEGUs1xJfw3Lj77UFEglzk+00HIArGVA4tc+48pv4NIRWPhTYJ73Yh3/Ak7i3IbNRKJal24VPVimB4CWAAvTfQQ2lzch9/cVbeuXazd6XABlcEXLMpt0eShuH1e4xzTyjdrIvKhcEwbWNBRwmTgt46GaOuDf0ffdZTdVzhVWYa0N1FBjcPmUza3uy6Md/E7MNTWFjwwoZgcsK8Q7Q7XRU/G8NRAH9BaUUmSTSwJvYa3Wi9uNlko5Nx26sNBu0qXAs/ddZM2sHpgA2qC3y4lDHnd9DMBjb3mv7vdtmKibz3Twa0h/iDSbFu/Uc5GqSUDOnbZSfcAg5QkACg==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:55:41.4520
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: beac79fa-c756-443f-f663-08df5073924a
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF00002311.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR10MB7488
+X-Proofpoint-ORIG-GUID: l6a5YR_7OVfDCdR22guZcNcFJginXpmQ
+X-Proofpoint-GUID: l6a5YR_7OVfDCdR22guZcNcFJginXpmQ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MSBTYWx0ZWRfX52lFnL29u2sp
+ jXCdiTh8wAZRcANH+7ge6IQu2sCKKeEx+AyXMBlnzX9QfnJ5Lo/kii5vhOQmChij/jGg0An56Zo
+ oT7gbrD2VfKCdmX8mXy6vRpJ3dpglJ9m2adNoWhSLO7dMYmjIZoNGXLmYXcp3W8JuEu/AJApo6f
+ 5bPLzJ1AEsubObuTq0eNRp1CQfCNbtD0pxRFxklNIcq3In6RDtkrcexr+fwCEDb3Ir4HdUrVt8O
+ 7KLCx8I7KkcDInNnvBhiaqyJY1mI6+t3e+eDa+qaC7LwmNnJyQdzJc2HNg3TWMN0lkoOrNVX3Mz
+ xOZMYAz9B08wWB9WZKMqzC1fm9DbhT7VV8y4PQ/3PCei3lMxUG7knONIg78DWFUnKKMW9CrlNe6
+ xEZwzjPDF+V0JiUlMDJEu0dAR1d9fEotIqQ0EDXS9hxVbNudMwx1dLsiSoPkvMo71qKpgf9JymE
+ QRjGH6IUuTHshtiCbNQ==
+X-Authority-Analysis: v=2.4 cv=SugFe/O0 c=1 sm=1 tr=0 ts=6b101554 cx=c_pps
+ a=cqrExuG+o96ZXwTaJI9uFg==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=maJC2wlQRvkhB2iUsZQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MSBTYWx0ZWRfX71STiy41TEIZ
+ HGTqQGsXlL+Q6sfZiDKNOVo3qKX6/IeE+PcDrd3eKQzk0wuPgafyZGpBXEBvXhx12OclvV17Ss8
+ IiViW1cxIK4wFnlutiTsD0coPDX2f3E=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 impostorscore=0 suspectscore=0 clxscore=1015 phishscore=0
+ adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020051
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_045532_709263_86309DE7 
-X-CRM114-Status: GOOD (  11.31  )
+X-CRM114-CacheID: sfid-20261202_045606_228097_440238C4 
+X-CRM114-Status: GOOD (  24.28  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,66 +178,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mingjin Ge <mingjin.ge@mediatek.com>
+Hi Beleswar,
 
-Add specific register definitions and handling to support
-remote wakeup for the MT8189 SoC.
+On 29/10/26 23:41, Beleswar Padhi wrote:
+> The suspend/resume hooks invoke ti_sci_cmd_set_latency_constraint() and
+> ti_sci_msg_cmd_lpm_wake_reason() functions directly. These functions are
+> already exposed via pmops function pointers and pmops is available by
+> the time suspend/resume hooks are executed. Therefore, switch to using
+> the pmops function pointers instead of directly invoking the functions.
+> This also helps in a cleanup later.
+> 
+> Since commit 60357991f6b9 ("firmware: ti_sci: Introduce Power Management
+> Ops"), pmops->lpm_wake_reason is only populated when the firmware
+> reports MSG_FLAG_CAPS_LPM_DM_MANAGED, but the resume hook bypassed that
+> by calling ti_sci_msg_cmd_lpm_wake_reason() unconditionally. Guard the
+> call with the same fw_caps check which should be the correct behaviour.
 
-Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Signed-off-by: Mingjin Ge <mingjin.ge@mediatek.com>
-[Louis-Alexis Eyraud: reworded title and description, modified
-SSUSB_UWK_V1_10 value to match MT8189 mediatek,syscon-wakeup
-parameter value from bindings]
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
----
- drivers/usb/host/xhci-mtk.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This assumption is wrong, ti_sci_msg_cmd_lpm_wake_reason message is used
+even both ̌MSG_FLAG_CAPS_LPM_DM_MANAGED and 
+MSG_FLAG_CAPS_LPM_BOARDCFG_MANAGED, I think that's why its kept without 
+guard
 
-diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
-index 122104eea048..45ec1e98c287 100644
---- a/drivers/usb/host/xhci-mtk.c
-+++ b/drivers/usb/host/xhci-mtk.c
-@@ -96,6 +96,10 @@
- #define WC0_IS_P	BIT(12)	/* polarity */
- #define WC0_IS_EN	BIT(6)
- 
-+/* mt8189*/
-+#define PERI_WK_CTRL0_8189	0x0
-+#define WC0_IS_EN_P_89		BIT(18)
-+
- /* mt8192 */
- #define WC0_SSUSB0_CDEN		BIT(6)
- #define WC0_IS_SPM_EN		BIT(1)
-@@ -129,6 +133,7 @@ enum ssusb_uwk_vers {
- 	SSUSB_UWK_V1_4,		/* mt8195 IP1 */
- 	SSUSB_UWK_V1_5,		/* mt8195 IP2 */
- 	SSUSB_UWK_V1_6,		/* mt8195 IP3 */
-+	SSUSB_UWK_V1_10 = 110,	/* mt8189 IP all */
- };
- 
- /*
-@@ -381,6 +386,11 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
- 		msk = WC0_IS_EN_P3_95 | WC0_IS_C_95(0x7) | WC0_IS_P_95;
- 		val = enable ? (WC0_IS_EN_P3_95 | WC0_IS_C_95(0x1)) : 0;
- 		break;
-+	case SSUSB_UWK_V1_10:
-+		reg = mtk->uwk_reg_base + PERI_WK_CTRL0_8189;
-+		msk = WC0_IS_EN_P_89;
-+		val = enable ? msk : 0;
-+		break;
- 	case SSUSB_UWK_V2:
- 		reg = mtk->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
- 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
+Sebin
 
--- 
-2.56.1
-
+> 
+> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
+> Reviewed-by: Kendall Willis <k-willis@ti.com>
+> ---
+> v3: Changelog:
+> 1. Carried R/B tag from Kendall.
+> 
+> Link to v2:
+> https://lore.kernel.org/all/20260930160607.2674980-16-b-padhi@ti.com/
+> 
+> v2: Changelog:
+> 1. None to this patch.
+> 
+> Link to v1:
+> https://lore.kernel.org/all/20260929201746.4078803-16-b-padhi@ti.com/
+> 
+>   drivers/firmware/ti_sci.c | 21 +++++++++++++--------
+>   1 file changed, 13 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/firmware/ti_sci.c b/drivers/firmware/ti_sci.c
+> index d22686f9346ea..5d3151571ac33 100644
+> --- a/drivers/firmware/ti_sci.c
+> +++ b/drivers/firmware/ti_sci.c
+> @@ -3154,6 +3154,7 @@ static int ti_sci_suspend(struct device *dev)
+>   {
+>   	struct ti_sci_info *info = dev_get_drvdata(dev);
+>   	struct device *cpu_dev, *cpu_dev_max = NULL;
+> +	struct ti_sci_pm_ops *pmops = &info->handle.ops.pm_ops;
+>   	s32 val, cpu_lat = 0;
+>   	u16 cpu_lat_ms;
+>   	int i, ret;
+> @@ -3175,9 +3176,9 @@ static int ti_sci_suspend(struct device *dev)
+>   			cpu_lat_ms = cpu_lat / USEC_PER_MSEC;
+>   			dev_dbg(cpu_dev_max, "%s: sending max CPU latency=%u ms\n", __func__,
+>   				cpu_lat_ms);
+> -			ret = ti_sci_cmd_set_latency_constraint(&info->handle,
+> -								cpu_lat_ms,
+> -								TISCI_MSG_CONSTRAINT_SET);
+> +			ret = pmops->set_latency_constraint(&info->handle,
+> +							    cpu_lat_ms,
+> +							    TISCI_MSG_CONSTRAINT_SET);
+>   			if (ret)
+>   				return ret;
+>   		}
+> @@ -3209,6 +3210,7 @@ static int ti_sci_resume_noirq(struct device *dev)
+>   	struct ti_sci_info *info = dev_get_drvdata(dev);
+>   	struct ti_sci_msg_req_manage_irq *irq_desc;
+>   	struct ti_sci_irq *irq;
+> +	struct ti_sci_pm_ops *pmops = &info->handle.ops.pm_ops;
+>   	struct hlist_node *tmp_node;
+>   	int ret = 0, err = 0, i;
+>   	u32 source;
+> @@ -3262,11 +3264,14 @@ static int ti_sci_resume_noirq(struct device *dev)
+>   		break;
+>   	}
+>   
+> -	ret = ti_sci_msg_cmd_lpm_wake_reason(&info->handle, &source, &time, &pin, &mode);
+> -	/* Do not fail to resume on error as the wake reason is not critical */
+> -	if (!ret)
+> -		dev_info(dev, "ti_sci: wakeup source:0x%x, pin:0x%x, mode:0x%x\n",
+> -			 source, pin, mode);
+> +	if (info->fw_caps & MSG_FLAG_CAPS_LPM_DM_MANAGED) {
+> +		ret = pmops->lpm_wake_reason(&info->handle, &source, &time, &pin,
+> +					     &mode);
+> +		/* Do not fail to resume on error as the wake reason is not critical */
+> +		if (!ret)
+> +			dev_info(dev, "ti_sci: wakeup source:0x%x, pin:0x%x, mode:0x%x\n",
+> +				 source, pin, mode);
+> +	}
+>   
+>   	return err;
+>   }
 
