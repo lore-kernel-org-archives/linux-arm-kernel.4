@@ -2,132 +2,148 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5ABE606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95040606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X2i97hD1;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=ONs68GGF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U4AO12Sp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iUzLjNJK;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n/W6zLWX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXNdk9O4NpfWeY=; b=X2i97hD1LyxyvJ
-	4vjq/alStt8sZ2Hs3c3vEkKj0v5048vKUynXmi7d//Yx9MDwbkt9WpXWMcKgxAcuOEMem2x4GIs2C
-	h828gxJOrOzRcYIFQyHxnuk5W1FMPVeqIOz6VavTQ398OesM/PWtPQ57/JHxYJpBqEXWe9XRx5F6Y
-	1bmDj9XxufRCHQXylQ7eWW0QYPgkXbqHXUiWS/Er9aiV1p7nZPcJykuI8JMEts8O6nasEUeKZFyL6
-	17Z+JX599JkMweW3TmuSHjh5zMgjTvWp+3Vx7CZM8YOe8idNpeTkEzTJvoNbmEErrz21QgLrL18Jo
-	P/bL9rcd+GWhNVsy8eaw==;
+	List-Owner; bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=; b=iUzLjNJKp8w1ZD
+	vXMo+OQiHtOHzG9QysL3gWcV7jlZhzEjIHoxRaziPHENhmntBDXUSkKPTA52m1KxQpPG7IgAW9Nqh
+	xTzHQOmrSZpLXYLj4FBfU6H/QS3FJSTQpEb4kslZesRXdgR9dEcKugVa46P1bren8bD9Suw+gVSr+
+	0Ib0que+CteyqLk8ajrla1MrnOf8R0wbEkC0gjCZJRgEQGS9IHcjgN8gZvjoT1Vp13p9Kov+HQaz6
+	EJZMuuD/9csbrwvYdsmcvTQMSgB6/jqADYocKNX0ZOAL3RFQnvSnTW8lF15NEv9+NmC1tNYGUi9W6
+	6J2U0wRwURwRMS33nTkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmU4-0000000C0wW-0eFa;
-	Wed, 02 Dec 2026 15:43:04 +0000
-Received: from fout-a1-smtp.messagingengine.com ([103.168.172.144])
+	id 1xYlv4-0000000Bqiw-2Qfi;
+	Wed, 02 Dec 2026 15:06:54 +0000
+Received: from mgamail.intel.com ([198.175.65.21])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmU1-0000000C0vT-3uuy
+	id 1xYlv2-0000000Bqhw-1UgQ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:43:03 +0000
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 32C40EC114F
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 10:43:01 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 10:43:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796226181; x=1796312581; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXN
-	dk9O4NpfWeY=; b=ONs68GGFEW8JToRl8ICdUulNnKDrqg7BNuqP9EeEOd+jXwt5
-	CYK7QsvKwOyUhqYmO4lV1mz6xmgTQlAuokadechggQFgspig1ZKIhz1RfmGVKpyw
-	B0kXMHxaN5jy+A5lkvSZt8VJ/mIDjjfo/iI0nP1SshSUqB0UGsG4yRQKTH+kBlyo
-	HilZ9JDEAmpTelEajQosnLAKkPrKuy4RxXHfFGhjiY83+z1qvC9T3tGqygFyq7uz
-	4awmnp924aHtdHls2k4NVGorGgvan/QpU59KPFsaPsYkReA5M6UiG7P+a+LxBdKH
-	OQ3BhM/HUGACUx0/7WH7zxxELxrQHD/pKNJr0A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226181; x=
-	1796312581; bh=V8+emnqN0hT+WBVWBCuoQBidqktWNKXNdk9O4NpfWeY=; b=U
-	4AO12Sp7etUR4SKPUAhwmA0mjpT4zPlsId8Q2he+wk71hfFczvfW9dDA38yOa7ec
-	fH7W4MIppx1JgIPkf/FGO7YLF3Ix2MXimo0xUJA9DWzzfGnNgn+5hFnV+JP4CxV5
-	GkdvUvCoQdqYv7dchSYR4Tx+lmD1y8KhzEblKENRm6K4OtiV29GznD0IxMBu1Hi9
-	mUo75V8N7zPhBTeuGRoQEiI2/r0FscWb7omW6U7UEbAYkbxoadBO5tdsKlHdVp54
-	HgxvpivVJII05cZRMeFqQ+mngdGZnW3toaHq/pxWN1gvdiLrwIiqOfygFyfM4uR7
-	gSE1zklqM2S0SjBvqrRNQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796226181; d=matheusmbar.com;
-	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:iyyREk7sMKsVpsbIRPfBEd5O6pC9Rp4yL46dAj89wGmkP9t
-	vPJTkz6lj07Lq1CiS2pRCsd0sKZi1ulSFNdhSB/drP9PDuJbkAF8yNR2TRSaaQAY
-	BnkS2m6SxK0M+BFd//ZYUcbyhHFNhU8MRPkQs3hJkp0lo/vX/3tG2KbGHicj/ySH
-	xaNiw8Ds5HBANu+0iBboU0P+d9iXjlZ0pxsnS0gWvObsqtFBP54jF2LI5tzMoD0s
-	zxgf8VObUiNrqaOOGRCP2ymJ6dc1Ejj7y1EWTaCAEwUYdgRWkLGb0bMWiZTR/JEp
-	zQ6emh0gJ7fvhz1b+LcLXxDZe5SxiGCpjUpiHoA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:niSo+aMMrblukYISofqBAwA3MO8PLrtWSwX3VIOn9Gg=:1sBej5odV0oiEPC164/hTzfa65s1zEuc1arJhxRSUcw=;
-X-ME-Sender: <xms:hDwQa3Dro3wrjFJRBPWG3Z6jRFefuF7rn6TJnmJkSW1bpsmi164Cbg>
-    <xme:hDwQa5axdnmHuL7kSlBQ61N6nnIz77XmHvXcwOFQEpWBV4vaoRaSIPzoZlCXY2MLa
-    -5jbxUUzgz1-yFUUXPqAefgR1hIzZ101MybifviG6jyExjXxB04T_4>
-X-ME-Received: <xmr:hDwQa_l7KfV5f210HSPmM5j5w6ouHJBiDIG2asGbpxwy2yIjqoabUhQpwrIWMts>
-X-ME-Proxy-Cause: dmFkZTE2NmWmSwNF1Klf5caeJy5dfRsAFk6wPkn4gO/4y+v5Ub/W7lTzPVT++shUdrtS2I
-    Tqv3zxjzdKlW/ztdDTnvhqI1jbrVEttpiGn5jigV0cUJhC2v6iZ77iGlERgCgnaqzbLeHL
-    9CRwBYv1wRirs7pnyJLOHcr3Xw35rBdykN/nwntvl8SHq9TNeSNjZFJV47El0+VqcWFnEi
-    uI/AqrScW0KbANQxhVo3k6OJLwKvU0c2vu9+UfiP4P3p3yXGJvIUczouNmeZVvfQGzBI2F
-    ky7DcCvzrFAtxGR2mjHXKxI0E/rYw8JkjvFoeO0KNuuC9UiVESmNZlqmFnGzFvngf9WtYX
-    eqdRAq8+Cake/vDhXqRuJnX8eJfUt5c0wi/xFgJe6HPZ4MWKoH67EznrWIUXrpOmi/R9fA
-    66Pky4T5gB3KNX2dQLrL+xyTUDPDnwBpiD2as9SJpPZYUtCFY3/t16rbPPxpxvjHhvFgzp
-    X8cbNQpOIR2dA/YWAxmIzkVfpBX65PiplppNBF1qud3xzRNsbe9bJnsCx+3rgP38e0DLBa
-    ZlGunFgOIuBE6faeCEyaTddWuwDhThoJ6KgPbPfi04k92dlFlU6LyNdmmqKbEUpPvm285f
-    y1srdIBfZFnZj3cvyW4ue7RiwX8qpbJpiT7pNbtKHXB80UcrtXsLY3vgM6DA
-X-ME-Proxy: <xmx:hDwQa-rpyJxzac74KEpL6yovp--hv8Dg-o-JoqnFu1J6Kp5ww5jrwA>
-    <xmx:hTwQaxAOvZv-nSpdWP1cwTCK7G72PkZnEV-Byc1qPgPOwVO9EhomPw>
-    <xmx:hTwQaxGajzOL38UUWQXfXgQp3ZoRRC9mfRNAQFWYnttDsAvHdKDqDg>
-    <xmx:hTwQa711xgTk6ucLBp9VJJcpdBTNcPYD9orhPWU5HpdFueZ_6qfuKw>
-    <xmx:hTwQa-9Mie8fvweKno6RG_hFfTlaIhasBI5stTSSbbedTIwI59n5UzKG>
-Feedback-ID: i91de4862:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 10:42:54 -0500 (EST)
-From: Matheus Barbosa <code@matheusmbar.com>
-Date: Wed, 02 Dec 2026 12:42:19 -0300
-Subject: [PATCH 2/4] arm64: dts: ti: k3-am69-aquila: Add GPIO pingroups for
- the Lotus Carrier Board
+	Wed, 02 Dec 2026 15:06:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796224013; x=1827760013;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=r3hd9mzSOW30nQaSEc1veQx9FnWAmg6LJviwhdSzUEM=;
+  b=n/W6zLWXpiehiZ4B+07TGm8MiwBPaSn6HE0G149C9GHGfZ2vf0EtSMSa
+   W6YskJmE8syzwFHVCwD02HeSlGQNMIKwhWgYj0UIjyJALEs+yYsknopSL
+   O6HUhap2oI0bv+K+PPZ9cACopJUXn6jyH2xYc2IE8zzaB7TOo7KHp5ZL0
+   nxRYA3yMSSdKHs9Swi9SqP5jV6k5r8UyjznqBo/wn5Fv+Mn4nkA1L9lsu
+   IFF82Q6cWTGhpVsegqQI7xBn9RhyUzEmmGt8fUhhLhqhAycLVN2Ie0Rp/
+   41AyelvO+SLPZFpnoEnTiDFgJc9iOK6t91YBS1n4vimtitvO/9LTOox0g
+   g==;
+X-CSE-ConnectionGUID: 2pga1QfsS16bRJ+PFSSIBw==
+X-CSE-MsgGUID: hcVJXCSuRGaij5t+hGyp0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5257157"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5257157"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:51 -0800
+X-CSE-ConnectionGUID: kEdWp1CAQTiOhwaqvrQCCQ==
+X-CSE-MsgGUID: VL7W0YKGQ5Olsdwi0eH2eA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="15302745"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:06:46 -0800
+Message-ID: <dc5bc322-0967-47d2-b279-464abd706e22@intel.com>
+Date: Wed, 2 Dec 2026 07:06:44 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for
+ host-shared memory
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ xsFNBE6HMP0BEADIMA3XYkQfF3dwHlj58Yjsc4E5y5G67cfbt8dvaUq2fx1lR0K9h1bOI6fC
+ oAiUXvGAOxPDsB/P6UEOISPpLl5IuYsSwAeZGkdQ5g6m1xq7AlDJQZddhr/1DC/nMVa/2BoY
+ 2UnKuZuSBu7lgOE193+7Uks3416N2hTkyKUSNkduyoZ9F5twiBhxPJwPtn/wnch6n5RsoXsb
+ ygOEDxLEsSk/7eyFycjE+btUtAWZtx+HseyaGfqkZK0Z9bT1lsaHecmB203xShwCPT49Blxz
+ VOab8668QpaEOdLGhtvrVYVK7x4skyT3nGWcgDCl5/Vp3TWA4K+IofwvXzX2ON/Mj7aQwf5W
+ iC+3nWC7q0uxKwwsddJ0Nu+dpA/UORQWa1NiAftEoSpk5+nUUi0WE+5DRm0H+TXKBWMGNCFn
+ c6+EKg5zQaa8KqymHcOrSXNPmzJuXvDQ8uj2J8XuzCZfK4uy1+YdIr0yyEMI7mdh4KX50LO1
+ pmowEqDh7dLShTOif/7UtQYrzYq9cPnjU2ZW4qd5Qz2joSGTG9eCXLz5PRe5SqHxv6ljk8mb
+ ApNuY7bOXO/A7T2j5RwXIlcmssqIjBcxsRRoIbpCwWWGjkYjzYCjgsNFL6rt4OL11OUF37wL
+ QcTl7fbCGv53KfKPdYD5hcbguLKi/aCccJK18ZwNjFhqr4MliQARAQABzUVEYXZpZCBDaHJp
+ c3RvcGhlciBIYW5zZW4gKEludGVsIFdvcmsgQWRkcmVzcykgPGRhdmUuaGFuc2VuQGludGVs
+ LmNvbT7CwXgEEwECACIFAlQ+9J0CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEGg1
+ lTBwyZKwLZUP/0dnbhDc229u2u6WtK1s1cSd9WsflGXGagkR6liJ4um3XCfYWDHvIdkHYC1t
+ MNcVHFBwmQkawxsYvgO8kXT3SaFZe4ISfB4K4CL2qp4JO+nJdlFUbZI7cz/Td9z8nHjMcWYF
+ IQuTsWOLs/LBMTs+ANumibtw6UkiGVD3dfHJAOPNApjVr+M0P/lVmTeP8w0uVcd2syiaU5jB
+ aht9CYATn+ytFGWZnBEEQFnqcibIaOrmoBLu2b3fKJEd8Jp7NHDSIdrvrMjYynmc6sZKUqH2
+ I1qOevaa8jUg7wlLJAWGfIqnu85kkqrVOkbNbk4TPub7VOqA6qG5GCNEIv6ZY7HLYd/vAkVY
+ E8Plzq/NwLAuOWxvGrOl7OPuwVeR4hBDfcrNb990MFPpjGgACzAZyjdmYoMu8j3/MAEW4P0z
+ F5+EYJAOZ+z212y1pchNNauehORXgjrNKsZwxwKpPY9qb84E3O9KYpwfATsqOoQ6tTgr+1BR
+ CCwP712H+E9U5HJ0iibN/CDZFVPL1bRerHziuwuQuvE0qWg0+0SChFe9oq0KAwEkVs6ZDMB2
+ P16MieEEQ6StQRlvy2YBv80L1TMl3T90Bo1UUn6ARXEpcbFE0/aORH/jEXcRteb+vuik5UGY
+ 5TsyLYdPur3TXm7XDBdmmyQVJjnJKYK9AQxj95KlXLVO38lczsFNBFRjzmoBEACyAxbvUEhd
+ GDGNg0JhDdezyTdN8C9BFsdxyTLnSH31NRiyp1QtuxvcqGZjb2trDVuCbIzRrgMZLVgo3upr
+ MIOx1CXEgmn23Zhh0EpdVHM8IKx9Z7V0r+rrpRWFE8/wQZngKYVi49PGoZj50ZEifEJ5qn/H
+ Nsp2+Y+bTUjDdgWMATg9DiFMyv8fvoqgNsNyrrZTnSgoLzdxr89FGHZCoSoAK8gfgFHuO54B
+ lI8QOfPDG9WDPJ66HCodjTlBEr/Cwq6GruxS5i2Y33YVqxvFvDa1tUtl+iJ2SWKS9kCai2DR
+ 3BwVONJEYSDQaven/EHMlY1q8Vln3lGPsS11vSUK3QcNJjmrgYxH5KsVsf6PNRj9mp8Z1kIG
+ qjRx08+nnyStWC0gZH6NrYyS9rpqH3j+hA2WcI7De51L4Rv9pFwzp161mvtc6eC/GxaiUGuH
+ BNAVP0PY0fqvIC68p3rLIAW3f97uv4ce2RSQ7LbsPsimOeCo/5vgS6YQsj83E+AipPr09Caj
+ 0hloj+hFoqiticNpmsxdWKoOsV0PftcQvBCCYuhKbZV9s5hjt9qn8CE86A5g5KqDf83Fxqm/
+ vXKgHNFHE5zgXGZnrmaf6resQzbvJHO0Fb0CcIohzrpPaL3YepcLDoCCgElGMGQjdCcSQ+Ci
+ FCRl0Bvyj1YZUql+ZkptgGjikQARAQABwsFfBBgBAgAJBQJUY85qAhsMAAoJEGg1lTBwyZKw
+ l4IQAIKHs/9po4spZDFyfDjunimEhVHqlUt7ggR1Hsl/tkvTSze8pI1P6dGp2XW6AnH1iayn
+ yRcoyT0ZJ+Zmm4xAH1zqKjWplzqdb/dO28qk0bPso8+1oPO8oDhLm1+tY+cOvufXkBTm+whm
+ +AyNTjaCRt6aSMnA/QHVGSJ8grrTJCoACVNhnXg/R0g90g8iV8Q+IBZyDkG0tBThaDdw1B2l
+ asInUTeb9EiVfL/Zjdg5VWiF9LL7iS+9hTeVdR09vThQ/DhVbCNxVk+DtyBHsjOKifrVsYep
+ WpRGBIAu3bK8eXtyvrw1igWTNs2wazJ71+0z2jMzbclKAyRHKU9JdN6Hkkgr2nPb561yjcB8
+ sIq1pFXKyO+nKy6SZYxOvHxCcjk2fkw6UmPU6/j/nQlj2lfOAgNVKuDLothIxzi8pndB8Jju
+ KktE5HJqUUMXePkAYIxEQ0mMc8Po7tuXdejgPMwgP7x65xtfEqI0RuzbUioFltsp1jUaRwQZ
+ MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
+ hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
+ vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-am69-aquila-v1-2-b0cc598db8e1@toradex.com>
-References: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
-In-Reply-To: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>, 
- Leonardo Costa <leonardo.costa@toradex.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=3128;
- i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=l3jqsBuuz2FfelMud/7g54z8AOuYe2YTIUjeMr3PsTU=;
- b=SSAGQKboa2v3ukX5X0LqKi2ACh9MTVE4OdDvX6ZE9HDH2agR4uUo6dQuecdg1GVnhr2VEKsBH
- yXlGlWmXUe7CmWtL5FP4ukQkGl+jgBtSeDoj/dmuxKUfy3WPEj0h0OU
-X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
- pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_074302_050149_85F10472 
-X-CRM114-Status: GOOD (  10.05  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_070652_439668_784DAE11 
+X-CRM114-Status: UNSURE (   8.41  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -138,106 +154,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matheus Barbosa <matheus.barbosa@toradex.com>
+On 12/2/26 01:54, Aneesh Kumar K.V (Arm) wrote:
+> This series tightens the alignment requirements for buffers that are shared
+> between confidential-computing guests and the host, and adds a common
+> allocator for host-shared memory.
 
-The PWM_4_DP and I2S_1_* signal pins, except for I2S_1_BCLK, are used as
-GPIOs for SFP+ low-speed signals on boards which contain an SFP+ cage.
+Thanks for splitting things out. So, serious question here: Have you,
+Aneesh, the human, gone and looked through this series?
 
-The I2S_1_BCLK pin (AQUILA_B20) is used as an Isolated Digital IO readback
-on the Lotus Carrier Board.
+Because, I suspect that you want me, Dave, the human to go through
+these.
 
-Add pingroups muxing those pins to their GPIO functions.
-
-Co-developed-by: Leonardo Costa <leonardo.costa@toradex.com>
-Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
-Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
----
- arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi | 42 ++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi b/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
-index caedff90365d..c2410fa3d23e 100644
---- a/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am69-aquila.dtsi
-@@ -278,6 +278,13 @@ J784S4_IOPAD(0x034, PIN_INPUT, 7) /* (AJ34) PMIC_WAKE0n.GPIO0_13 */ /* AQUILA B4
- 		>;
- 	};
- 
-+	/* Aquila PWM_4_DP as GPIO */
-+	pinctrl_pwm4_dp_gpio: main-gpio0-16-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x040, PIN_INPUT, 7) /* (AF37) MCASP0_AXR0.GPIO0_16 */ /* AQUILA B58 */
-+		>;
-+	};
-+
- 	/* Aquila GPIO_02 */
- 	pinctrl_gpio_02: main-gpio0-17-default-pins {
- 		pinctrl-single,pins = <
-@@ -299,6 +306,20 @@ J784S4_IOPAD(0x054, PIN_INPUT, 7) /* (AD37) MCASP2_ACLKX.GPIO0_21 */ /* AQUILA B
- 		>;
- 	};
- 
-+	/* Aquila I2S_1_D_OUT as GPIO */
-+	pinctrl_i2s1_d_out_gpio: main-gpio0-26-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x068, PIN_INPUT, 7) /* (AE38) MCAN0_RX.GPIO0_26 */ /* AQUILA B22 */
-+		>;
-+	};
-+
-+	/* Aquila I2S_1_SYNC as GPIO */
-+	pinctrl_i2s1_sync_gpio: main-gpio0-27-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x06c, PIN_INPUT, 7) /* (AJ37) MCAN1_TX.GPIO0_27 */ /* AQUILA B21 */
-+		>;
-+	};
-+
- 	/* Aquila USB_1_INT# */
- 	pinctrl_usb1_int: main-gpio0-28-default-pins {
- 		pinctrl-single,pins = <
-@@ -313,6 +334,13 @@ J784S4_IOPAD(0x074, PIN_INPUT, 7) /* (AC33) MCAN2_TX.GPIO0_29 */ /* AQUILA D25 *
- 		>;
- 	};
- 
-+	/* Aquila I2S_1_MCLK as GPIO */
-+	pinctrl_i2s1_mclk_gpio: main-gpio0-30-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x078, PIN_INPUT, 7) /* (AH37) MCAN2_RX.GPIO0_30 */ /* AQUILA B24 */
-+		>;
-+	};
-+
- 	/* Aquila GPIO_18_DSI_1 */
- 	pinctrl_gpio_18_dsi_1: main-gpio0-31-default-pins {
- 		pinctrl-single,pins = <
-@@ -369,6 +397,20 @@ J784S4_IOPAD(0x0c0, PIN_INPUT, 7) /* (AD38) MCASP1_AXR0.GPIO0_48 */ /* AQUILA B1
- 		>;
- 	};
- 
-+	/* Aquila I2S_1_D_IN as GPIO */
-+	pinctrl_i2s1_d_in_gpio: main-gpio0-49-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x0c4, PIN_INPUT, 7) /* (AD36) ECAP0_IN_APWM_OUT.GPIO0_49 */ /* AQUILA B23 */
-+		>;
-+	};
-+
-+	/* Aquila I2S_1_BCLK as GPIO */
-+	pinctrl_i2s1_bclk_gpio: main-gpio0-50-default-pins {
-+		pinctrl-single,pins = <
-+			J784S4_IOPAD(0x0c8, PIN_INPUT, 7) /* (AJ32) EXT_REFCLK1.GPIO0_50 */ /* AQUILA B20 */
-+		>;
-+	};
-+
- 	/* Aquila SD_1_PWR_EN */
- 	pinctrl_sd1_pwr_en: main-gpio0-52-default-pins {
- 		pinctrl-single,pins = <
-
--- 
-2.53.0
-
+There's already quite an asymmetry between submitter bandwidth and
+reviewer bandwidth. If you're not looking at these, in detail, before
+they go out the door but you expect me to do so, I'm not sure wor that
+could possible work.
 
