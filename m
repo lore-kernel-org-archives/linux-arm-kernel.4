@@ -2,73 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 174FD606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15702606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yD5VO7u9;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=M0U4xx+J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NvMP2nsu;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=laiSpp36
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GsmGbmJPew5SecC63k+DoEhazxiWTuecyCYXXRWIJEw=; b=yD5VO7u9cTNLYgR1g7arvESozL
-	rm8G5ph7xty+PHLWLME0hLpmo0/OusPKKxDy8N+KrWMA6mMR/euF7fhoQXOYY8g6JzfKs3YCcz0sp
-	chjVe9+POhaTmyNW/E1nA8durQCZTOBbdpfXNEXBxruSCGt7fliXRiDw6pyXbV41ZSHCMmrgt+Gj/
-	drgzt5/zCN677eXTm0n2CVpJWWB7daEuWYAOyRZMqA6WAC2a2CiMhHMnBNkuFT/5cCao/NCqpfrYx
-	Rr4dzH6lMNKAi3jNkpFA9SaP5b/nE/menhxcJfr9WTDq33wtFO5b8VnmwmTecuY8/HXP/RmA3ks20
-	OgQhKluA==;
+	bh=bEo3kcAWzlAKWeBEAPwlNf1bkblze1XQyAYQ+sKfNCc=; b=NvMP2nsuhSxRRgaj41iENFTfHX
+	NGtVM3+TiHro5Mj4bjx8AYSSx8IxPYrci99oVnRXwQCurtbexz8e4i2KZZCQs7ffl0zBnRnpEN/wf
+	PCDNQikziIYXO54aeIb3SsFkvNcY2DKgW6qhPoU8ExArWjUvu5uwu3IjhNkQtTBdhQnNpShpNggk2
+	+JGZmzxCIUkiGhCZSXtdGFARGn4aplDCujuAnnn15UjmRWT0IcQudHMwACOrDL+5nGlStjxlmZ8Ph
+	VefEAsiaT/TDvELa2LLuGdTlcYR912XZMyr1mv9y6PTkmrI9jFF07h9XVh0bJ82xUIvMk8EtsacqU
+	3AAp5m0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsBJ-0000000Cs0w-0bLF;
-	Wed, 02 Dec 2026 21:48:05 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xYrB5-0000000ClnH-1cPf;
+	Wed, 02 Dec 2026 20:43:47 +0000
+Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsBG-0000000CrzT-1dQX;
-	Wed, 02 Dec 2026 21:48:03 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 969DDC01339;
-	Wed,  2 Dec 2026 21:48:11 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 75BA86075F;
-	Wed,  2 Dec 2026 21:48:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D57BB11EA1DEC;
-	Wed, 02 Dec 2026 22:47:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796248075; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=GsmGbmJPew5SecC63k+DoEhazxiWTuecyCYXXRWIJEw=;
-	b=M0U4xx+J122TH745fo5vm5opP95wZhm2//41kr56dW/Px5O4zAfansimRHArsxaY9W9f9A
-	h4Fih9DIkZjHVc8wHRzlWslxUlDlIUZNx4Rvwaodt2rFSBIFBZ+E1JuacVP/IN30L1bQdB
-	Di8LPXqY9rkvfd88SgXdoxz2Wd2agLQdJYwxiVxTEWs/Um/2EpxEJuJzl9fHbsZlz6gASU
-	ery/R1syk0TpY789C86tPdlVP04i9hoBf5tixygRbIfxqJpiBGf79JCp6PRQDz3951LJQB
-	zD/9yMoHwYwS7397HDLqDf0PXbeu+Q1kUkXaWjHl+3WuIVMDp/XfPMwc9uAMcQ==
-Date: Wed, 2 Dec 2026 22:47:53 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.Li@nxp.com>, Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Defa Li <defa.li@mediatek.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, wsd_upstream@mediatek.com,
-	mingchang.jia@mediatek.com, yuhan.wei@mediatek.com,
-	hao.lin@mediatek.com
-Subject: Re: [PATCH] i3c: master: Set I2C client for dynamically attached
- devices
-Message-ID: <179624804544.682275.3226740713159217907.b4-ty@b4>
-References: <20261106055637.563626-1-defa.li@mediatek.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+	id 1xYrB2-0000000Cllm-0loQ;
+	Wed, 02 Dec 2026 20:43:45 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g9D2jgrUod+xlmlt9W75920lSyKTZiGv7c8xaUtOVPmF5lCEu2ttK1hya9CPwzbzmJVKa14MWKp4Orzl1vHP2qfUU8ew0LWrXc4d94V2ykrSj6xw/cWmZyChLAUUIxsRyl22YsaqPGwIMU0kOiW/MYt/BXgdrDYD4ouo75K2GRjB/u6q8Fjv0taDQRBGdsH5LgEx169cveoaYL4r+CiIKcyW9q8nGTNdVUJUTHkgR/dn7CpEV/IFalX29CsQ7wLCjsZhxOoT7Yt4S9X0Gv1llAghNkwP3Y3PbNmgG3YkdZjqhUQ9lE3+anU0aVVMHha8Wrp9opRC3QCuhvygh5sXsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bEo3kcAWzlAKWeBEAPwlNf1bkblze1XQyAYQ+sKfNCc=;
+ b=BqtfPKyA2eYD0ykRap2Ktzlp3ZApkW8zyq3x3NXqcKSCdYK9RUlrn2jJBRPtAuGwP0BX1KS3YQWYB/RVdiUFKh7m+gM4MI/cxjewB/iPK5DG4u8dyEENHZwyLpaCfC5MrmbEP/hDL1xCDciKR1z+JUvUzKDwryyUAVDRgc34qtBwunHXiGdUejRHx5eGln1tu6ryviITl4aHn21szTqcrFn265NVepHDrxRP7ctq7z/lb2wqEjDSXtW23kB02j34esC9KIVJh4to9oL8rvZC6mRVhJiQm8yuQG8Fsc5NL7XYaKABvrY+TUlu4Kcg+jC0AIajoc+4tFAoQUn/ScLWeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bEo3kcAWzlAKWeBEAPwlNf1bkblze1XQyAYQ+sKfNCc=;
+ b=laiSpp36jWhc/Fxn0GSCM8H/mtAVjoRhwTxH0uLh9BbSrKKCAn6LfnW2+VgJoZ6uQZkvc3GJrbWgPyw7AOzJrh5oBK4NSDSouc5PLk45VmlGW1lhGVx0DHYItwCO1iFkqrYysNK/sulg8dh++DQwqnbdxr1egPB2co1Xu4u13rJ3mEXs4fJVbXwk6rrOSvWuvR73w0rFnKmzoR9Xo5B2WszZmlDeyaj8RWwdV8XTu0wZIpYumnwvpGEFikPCogyDFvjfXzfsz1ZwGVZlOXEjVTQi1Ke3d3+lZs+ukVy4Q7e7N3z7U54m4LN/h4j12o3ITfRhqEt0ybfrj5L5ObfAmg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10284.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec
+ 2026 20:43:37 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:43:37 +0000
+Date: Wed, 2 Dec 2026 14:43:28 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 02/28] dt-bindings: dma: brcm,bcm2835-dma: Document
+ the flags of the DREQ cell
+Message-ID: <axCC8IA5o39w1Xej@SMW015318>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-3-andrea.porta@suse.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261106055637.563626-1-defa.li@mediatek.com>
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <20261127122236.4976-3-andrea.porta@suse.com>
+X-ClientProxiedBy: CPAP307CA0012.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10284:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fa20f62b-f3f9-4708-a6df-5a82a2d238fb
+request-id: 88c395b0-ec55-4de9-d2cc-08df50b4f0e5
+X-MS-Office365-Filtering-Correlation-Id: 88c395b0-ec55-4de9-d2cc-08df50b4f0e5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|376014|1800799024|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261021123027099003|261028144727099003|261021135927099003|261026121527099003|261022105027099003|261026140227099003|261022113327099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: J7ywJNsrzWUtapGNodHr0MhvHRkTaFyYF6WFXa0XpQhQG5+G6u3JZlV4/l9dCXt22hy7RfPcvBfxFs/3SlRktNCC4GuwEbOIA4uYSyYgkn4vsDC+TslMh/MvBxfiDM8m5psKFI2RkGhGEmtLTw0tb1SGLYkx78uRd6ynjc2vftKPNtosdVa9axEzEoo5Fjs+/7jFjaevBs9QgBx1wKiTLFD0DyA1M/kn2z0rmsdx9vSwqYPSJ5jXg9/ru8tU6UU/A2WxjCgdQWiPNHyyR4L0X90XMBfH7wRfra8cDAhOqvekxxEvMPaD6qqmE0YysOIFJl3dpDJ+vqlzON9yQvXsWrVrJoVLR7D5sWlH1MRmeeoWR6RLhbyjAWfUM8cOIXxNx0C/pQdVueC25KCAHXHgYZ6vtvi61UT0Phb5u5zkvfTcBDE65g3ZuyKuOU7hE2a+2jRObwY178+z3ozTD0Ww9Wrxk5O/6FelR1GzMe6KfczAaKT4URhaZWJvyJLl3sOtqKtCMVUG3EbZyQU83JROPY4vMgsEwCyPRjXsUq+j5wHeJsMbQ8dIx4L5qJfkr0LZEHQs9NJOQ6PKAgc3ULoyxjVQPcd6SS5fi52eCw3z6CxIB/vjHCWcPhQ+JkOqHxsPRT9WrJ+SGYNL4IcjVpIk26ZOwju6r1vuVcgRC4AL0VE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(376014)(1800799024)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261021123027099003)(261028144727099003)(261021135927099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3YXN9ip3HsEYxOZhwZ6vBAmKMV785Pw15i0+BKf+ec0vd5dEy+bVQbU7Wnkf?=
+ =?us-ascii?Q?+iiAve/DS0CApqIYrzMQrg5khRhs//ch9+7R5FR5Q62J/pPBMjCAmFteBwbZ?=
+ =?us-ascii?Q?s6XB0JXvvVEJvVGk7cRP0f4Yyfce+C6hf+i+g+R8nAf1pMhQ3h1vzzWGpStm?=
+ =?us-ascii?Q?G7Za2dwXmAK1ftTNX6wkveABv1j2dRBbWHdksOpgoMKXwPHKtEtJEATCjWQP?=
+ =?us-ascii?Q?QERbpUZPjHok8yYjQ1y15pe1p0ibABO8cgoiPcSSj6Cn+qPYoxRwcFxOej7D?=
+ =?us-ascii?Q?i+95Fg/0nTai/PwN3dwofmwx6XVZ1jWE6Tms+xgDmzQ3BVZnY0KgH8ZL5D2D?=
+ =?us-ascii?Q?69tz4ETnsM927/e/bLQiL3T/Epj1B2G5DMoqm4MjZ0QBPlarzsutqWei6Pvt?=
+ =?us-ascii?Q?UnQYhWN3yHWfAnMGOSRmU7ENLxQpczG1z8L8j6oJ62WrwNBBJC6AdvDAr3iP?=
+ =?us-ascii?Q?n+cfF1UH9Q/ofSeYs14pe+Qnv/wXKaBwFD8lAi6lj6XWtqxpbazkzFH4XI+n?=
+ =?us-ascii?Q?cX1fseuBAJyI5rgUEwCQOxM9TfnQh88kdErEMnKhr8+RJSsVUW9aLXsxZEOH?=
+ =?us-ascii?Q?qU4otYJdIUfgG/hbCNJ1iNRoecofXMUaaXPlxjjZQOCiXO9zGlHr2z5ElFam?=
+ =?us-ascii?Q?pAp4qa8f8LPcsLI3ZJrOXn31eYAp2mlQ/BICipYTEPs7jZ1ZXtxwYdpY4Wbh?=
+ =?us-ascii?Q?IijXUpLT0EEPz2G6qrkC5iudOidurg9vXjJbeTH0/AE0gxQ8YqloSXf6LMmw?=
+ =?us-ascii?Q?H65A+QDmuCEeqHFiuPoDn0tuKL9l6xF16eQFy0zsXLj7UdRBoh5oClD7tEZe?=
+ =?us-ascii?Q?zdHMzmc9cn9GfmqNCew0f1CL1PPUmHRmM3Fqx5fxfTEvQ/dVGulcibmnG+mA?=
+ =?us-ascii?Q?4KxW3N5d4jEFou7yo1LFsYCJ/s22DLYxvoP9YAtgwmpKwvwcMiDf5I3fVCm7?=
+ =?us-ascii?Q?/9371FnG7NODgFDq2D9JN4Wpu6Mc+F6xCuIZo49O/Q/BTdp77lmgveatW+WT?=
+ =?us-ascii?Q?tUbJGuRAPuMTJI/3BY0xuntJbN3nj49/kLuox+xaWVV6NvMawEbS68p+Al5P?=
+ =?us-ascii?Q?1E0s5k8Fl1gK05bY24Fb7wpsAT2WRbsCCz9CSW3PAHXpqf+2U7z+WSjr+fAH?=
+ =?us-ascii?Q?lTGJInrkTi26BQi2iyNnqEjIdNwwySSxXtrlv7zVs7dMOH563ROtrHjCq0GN?=
+ =?us-ascii?Q?xNn8ZEvGdetANc2i6rH5MG2+EKGDBYtjyKcfp3sjz6ECP0Gjq+hXzE2GYCXT?=
+ =?us-ascii?Q?Y5nV4Ap/GDMmrqq9SaJU32JPy2XXcSGz70ckVVIQjqOQUfvceYG+Trafmg9e?=
+ =?us-ascii?Q?eA//wCi0iE4qB8sFnLs+azIX0xCbQeqdb47z9xoHD6icSNocqMVdnE9SmcCA?=
+ =?us-ascii?Q?srup7A58IcRyxY3Ejek975Hc4P7KL2tnTgkSAoNDJDUJi/vCZT5rnPR5qsrb?=
+ =?us-ascii?Q?kW+z+gqWobI8wiSuGu4oIPR8enStJ0Yu23kRCGeyP7Pk7gcLxFuER7sNdbrn?=
+ =?us-ascii?Q?t3nOImOlBMzWJzcwCvCRv/rEyT/+GeuJn3DdBxMSIjE2Wz5cP5ijs4HGgFg2?=
+ =?us-ascii?Q?FW3v9WR+52eDxJNC9ItXzCn10Tqw/LhQ0TU+qDQKTaA9iFRDYi7tqctwiKTV?=
+ =?us-ascii?Q?TTXmDXJYPuZ+Z+ch+HpWSJiAx4+npBAQ/JfvAxaSfJNGg3j9rukzB0OFcYPK?=
+ =?us-ascii?Q?Dy+daDs7zSpy07G37ktQZzxX8iuov6mhljSb0EnrY1GD1KjV2JhkKns+hadw?=
+ =?us-ascii?Q?GCVtOR+kLH69NwOWSV9XJW8eQ34sEi8W9o/xyeJORaHGDbScDpW7?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 88c395b0-ec55-4de9-d2cc-08df50b4f0e5
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:43:37.8083
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eMKUhT3rNr0YCi+CFtunhOdF+1/yS58W1cGWwSce1MDippPN5qb1YojU9tnr+bzMoMBHt2y4KnkD8mqAq3NnnIr4wKD0H98vbytDVI3YYft8iZKLqOM2LXDts8CwB8tG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10284
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_134802_570577_45B51836 
-X-CRM114-Status: UNSURE (   7.66  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_124344_229159_99623E68 
+X-CRM114-Status: GOOD (  22.47  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,28 +150,90 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 06 Nov 2026 13:56:10 +0800, Defa Li wrote:
-> The I2C attach callback allocates a descriptor for clients added after
-> the adapter is registered. Store the client in the descriptor after
-> attaching it, matching the setup used for board-info devices.
+On Fri, Nov 27, 2026 at 01:21:52PM +0100, Andrea della Porta wrote:
+> The single specifier cell is not limited to the DREQ number: the upper
+> bits carry per-channel flags (AXI priorities, wide accesses, burst and
+> write-response handling), which the downstream Raspberry Pi device trees
+> have been using for years and which the driver is going to support.
+>
+> Document the meaning of those bits and add a header defining them, so
+> that device trees do not need to open code them.
+>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
 
-Applied, thanks!
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-[1/1] i3c: master: Set I2C client for dynamically attached devices
-      https://git.kernel.org/i3c/c/467157f2f5ba
-
-Best regards,
-
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+>  .../bindings/dma/brcm,bcm2835-dma.yaml        | 13 ++++++++-
+>  include/dt-bindings/dma/brcm,bcm2835-dma.h    | 27 +++++++++++++++++++
+>  2 files changed, 39 insertions(+), 1 deletion(-)
+>  create mode 100644 include/dt-bindings/dma/brcm,bcm2835-dma.h
+>
+> diff --git a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> index c9b9a5490826..f81740e49301 100644
+> --- a/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> +++ b/Documentation/devicetree/bindings/dma/brcm,bcm2835-dma.yaml
+> @@ -37,7 +37,18 @@ properties:
+>      maxItems: 16
+>
+>    '#dma-cells':
+> -    description: The single cell represents the DREQ number.
+> +    description: |
+> +      The single cell contains the DREQ number in bits 0-4, optionally
+> +      combined with the following per-channel flags, which are defined in
+> +      include/dt-bindings/dma/brcm,bcm2835-dma.h:
+> +        bits 16-19: AXI priority
+> +        bits 20-23: AXI panic priority
+> +        bit 24: use wide (128-bit) source reads
+> +        bit 25: use wide (128-bit) destination writes
+> +        bit 27: do not wait for AXI write responses
+> +        bit 28: wait for outstanding writes before signalling completion
+> +        bit 29: do not pause the channel when the debug signal is asserted
+> +        bit 30: use multi-beat bursts
+>      const: 1
+>
+>    brcm,dma-channel-mask:
+> diff --git a/include/dt-bindings/dma/brcm,bcm2835-dma.h b/include/dt-bindings/dma/brcm,bcm2835-dma.h
+> new file mode 100644
+> index 000000000000..ace34c32a860
+> --- /dev/null
+> +++ b/include/dt-bindings/dma/brcm,bcm2835-dma.h
+> @@ -0,0 +1,27 @@
+> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
+> +/*
+> + * Flags of the DMA specifier of the BCM2835 DMA controller. They are ORed
+> + * with the DREQ number in the single cell of the specifier.
+> + */
+> +
+> +#ifndef _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H
+> +#define _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H
+> +
+> +/* AXI priority (0-15) of the channel */
+> +#define BCM2835_DMA_FLAG_PRIORITY(x)		(((x) & 0xf) << 16)
+> +/* AXI panic priority (0-15) of the channel */
+> +#define BCM2835_DMA_FLAG_PANIC_PRIORITY(x)	(((x) & 0xf) << 20)
+> +/* Use wide (128-bit) source reads */
+> +#define BCM2835_DMA_FLAG_WIDE_SOURCE		(1 << 24)
+> +/* Use wide (128-bit) destination writes */
+> +#define BCM2835_DMA_FLAG_WIDE_DEST		(1 << 25)
+> +/* Do not wait for the AXI write responses */
+> +#define BCM2835_DMA_FLAG_NO_WAIT_RESP		(1 << 27)
+> +/* Wait for the outstanding writes before signalling completion */
+> +#define BCM2835_DMA_FLAG_WAIT_FOR_WRITES	(1 << 28)
+> +/* Do not pause the channel when the debug signal is asserted */
+> +#define BCM2835_DMA_FLAG_DIS_DEBUG		(1 << 29)
+> +/* Use multi-beat bursts */
+> +#define BCM2835_DMA_FLAG_BURST			(1 << 30)
+> +
+> +#endif /* _DT_BINDINGS_DMA_BRCM_BCM2835_DMA_H */
+> --
+> 2.51.0
+>
 
