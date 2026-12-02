@@ -2,78 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13089606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 22:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815DF606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 22:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RaNPpBWX;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=cB1EMXMT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=clGnkVWz;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=D5wmVgiE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8Y23Ntx67Lfr1EZD2WV7zfkq25DZ3xRsJCGa168nP7U=; b=RaNPpBWXMn09M0
-	4k4VlAKBncCYXs6lJiI6aJZ9ZUoFFjS2v1ExEwxzYbBVKqYxrrXJnweCnGRDb9eurJKCSGnpHDMis
-	Xos4sWHtHVvUIFfawR9+0EWoQnnq8w8BYn0KcQ2uAlY81xZlXvZA9YJLa2GarKzgnEuB3qt/74Pzl
-	2SceumUMC4b24OhnMl++Lp0zbH5LoSv3ay6geyFb9g47IQMh9vUFlRyRQ9gdoRg/Fqn9gay/kERml
-	M1X/Z3E02crRLzgfK5RSHBeNwSJqlcu+/Qb8HCWM6xRzaeytlHv+gIFfMSCkQpasp6BTAbkxrewMZ
-	RQHagMJ0wgyvTz0fLTGw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2QNFiXdooplfj/MiWxLc1NkqCqKQ8WQH+kCNIQI+UNU=; b=clGnkVWzvO2evGt9Q0WbXZptTi
+	GgcvvrqmxKc5FpR4+Orzot0MXidWueg9ymcCEKsW0E/5fSupv3aMr8dkD0o3RvFL/gebaAuOXbzJS
+	vEHwN4LGTIxzE27fXc3VPKiVMdeRG1wTcjuQScct39D/Z+gx5qAbgWdCqaSk6WUpZq3x4Fait5vv3
+	MHW0EwT0GZSjfSN1EzACnHhh3rGVLxGJZqGftjgOsfPrfVyj6rZKRN5QRAiyXV0nKWvyA7BETcxUm
+	hhwbDxB57q9XIgZlIVXUoMk8CiAg5/4WA/25u2+NXrAcc5JH7kaWGlrzAE+AQ0S54nAHU5ZgmIKsC
+	SBoIXl4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsic-0000000CvNS-0kfF;
-	Wed, 02 Dec 2026 22:22:30 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xYsoU-0000000Cvl4-3l64;
+	Wed, 02 Dec 2026 22:28:34 +0000
+Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsiY-0000000CvMZ-20W5;
-	Wed, 02 Dec 2026 22:22:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796250143;
-	bh=FWzIy7Cm/yIoqfX8OFaMuKNHl9X5wLMiXD1jLpWbn3o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cB1EMXMTk7C0xT205IveJ6DwaRXk9tJMkaw8amGMs1IE3yOahXVIJ3gqCO6fvrSHw
-	 n789ZHanvp0J9NnNBUAuwF+Ru5H1KClw0Rc32/TJu83+bUcx37D00iYKFcNGQ9BCrB
-	 53Vxcz07pqpubeDB6QBhQyG2X1MxYA7IEAwbGM6rEapeeXzwBT3CXrgl3RhONaWJgN
-	 SQ56Fq7hnmE/daZciStutm+XprbpwuHmErjuLa73iqzExjGd2LgwPYYzRIcA9m/2Bh
-	 yP3Loz9j+11VDGHoXoScwVsqjAOwryLeKXRPzi+FtpMCtDndFn7tseGEnSIMxGHG2v
-	 yGjYE0GvNOm6w==
-Received: from [100.64.0.241] (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3153D17E03F1;
-	Wed, 02 Dec 2026 23:22:23 +0100 (CET)
-Message-ID: <0dd82ce5-5b0a-45a9-aff5-cee64b31429d@collabora.com>
-Date: Thu, 3 Dec 2026 00:22:22 +0200
+	id 1xYsoS-0000000Cvki-3fDg
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 22:28:33 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lu3YqeC8hjMOkXefNVXKDKij5DSUJjpNjjE1vlyMlh+O7ANaklb05EZyfhbY5R0HkVDQ+HiLKvV4s+IRdLMvkYwlGGZBbLKZeH+4dzLJYaHZy9BejBFXPHuiU/xipNw/CfVPui3AjrrD4MK/86LtaJSUJjZHAXG/y9ScGn4pBcgHytPG6UW2B6EREh94p6mfx53m/T48OiNHpPAep+R3md8umNDhtogDq0x6b3EqDcCFsidJIQ961UQbVCldFFiR8Hf7/A4HeKpkbnJtyjcHC1S57K8c9OFI/Zhrr2uXFLo+gWaRpr+yt3q0YUwGcg6jHoZevL2tU+URfKkXyDl+HQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2QNFiXdooplfj/MiWxLc1NkqCqKQ8WQH+kCNIQI+UNU=;
+ b=OpTefOcOH+YNR2TTQL25KoEGlCHFLB1fWmRkh0/aWCubYVL4f08cDyd0G0coAS2Dtr4QYpliSAWlpRXEfOcxXMECWmAsX9cW9bz+AIOLVYDY0qbkqdiSpGByXyaPK8IhBq+uKq6jfrO+M30JY7/Lioca0ub+QSoVRQwcB4PY8nUnRA5tmt9X4Nn3fmIhkJO6bTsWa+yE0Z4HJa6etGKcp4lqNa2mpVn3mtx/OfXrvfMH/QWbggIR3YMKxxk/oD6xBLTiqs5L+gCrQdSWXopC+vsy8sANAaE4l++mPLqq04q2u7r+hGCsFK1YyOJGjU6Qz48KqMBnVFC4j+5wUzf3xQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2QNFiXdooplfj/MiWxLc1NkqCqKQ8WQH+kCNIQI+UNU=;
+ b=D5wmVgiEwvj/Pv4Hgzvoz4psitNZi8LZ6kKe3xKR5f9Wxvuq5u7WlhSy74Kl9kemuHWu04iAAHnORN9YD1IzQ0xFlpnIX9TDlTBe5MEU3YjUwO+ukU7s8rH+E/uwVGxOKd0BoTajeEaLfT4n2783SKKYxqzt1iJRQrqzIZB1NySkqNMGeQS0SAn+hQepAo6zawQxxPiLw4LxvLBfBiwJ/V771+Eu1WIK4zHyREhb5Ves096hS00TjGYKbD/9kR4c+qjHD3zP9ieFH5ibfe16XE0QWhbPlB1O4l8wpBpvXN25uwXDidvb/k/4x3Z+XSFt/9JT/KfXHmzRkdnM+oajfA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DBAPR04MB7384.eurprd04.prod.outlook.com (2603:10a6:10:1b1::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 22:28:27 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 22:28:27 +0000
+Date: Wed, 2 Dec 2026 17:28:21 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Waldemar Rymarkiewicz <external.Waldemar.Rymarkiewicz@bshg.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>,
+	Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	Michael Trimarchi <michael@amarulasolutions.com>
+Subject: Re: [PATCH 2/2] arm64: dts: imx8mn-bsh-smm-s2/pro: keep SDIO Wi-Fi
+ powered during suspend
+Message-ID: <axCbhSlXJ04DENvP@lizhi-Precision-Tower-5810>
+References: <20261125094825.3873696-1-external.Waldemar.Rymarkiewicz@bshg.com>
+ <20261125094825.3873696-3-external.Waldemar.Rymarkiewicz@bshg.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125094825.3873696-3-external.Waldemar.Rymarkiewicz@bshg.com>
+X-ClientProxiedBy: CPCP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Tim Surber <me@timsurber.de>, Heiko Stuebner <heiko@sntech.de>
-Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Sandy Huang
- <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
- Andy Yan <andy.yan@rock-chips.com>,
- Sebastian Reichel <sebastian.reichel@collabora.com>,
- Daniel Stone <daniel@fooishbar.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- kernel@collabora.com, dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261202200037.309413-1-me@timsurber.de>
-Content-Language: en-US
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-In-Reply-To: <20261202200037.309413-1-me@timsurber.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DBAPR04MB7384:EE_
+X-MS-Office365-Filtering-Correlation-Id: 92e032e6-72dd-4fa7-4f79-08df50c395c1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|261102123227099003|56012099006|261028144727099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|18002099003|22082099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: cKWvPV/92krwE5ALmrsHWUTLXwLVeNDb1qBuAjxjtNfKk8V2JBev4mvFu5KvRWFB6S+irFo13L1tcTj6jw8gCcHtduTdFSRdGRrv5LfwB63HBTNOAk5SLWosqr9dhJ6V60vy7V2Io3JW9hwp1HWW+nmqYT5VFptP3KARY5G33OSZG6J5DdS2koND29+zJESiSARpKIYYiGzWPvpMIEcYEn2tiIy9hJcxTuLtJxRwwtcwFdnhQ/vZu9DzuEFHD9qPYBNdsrB2sjC0kCX59xnt9NSnyx3pEnjtZAWr4fn7280G+5cphX7+sBif/LGDEfJ1L9bNc7BIbOyRCG66Zutw7HbNm4PNbISyBWj1ZPBsM5K6hX8y11x06dnCXePh6kBctfs0MKDMKjzuEkuobJyYfn4ODCKyol81DiUK+HwxH+hrwGRdrO0NQRV2CB8T3tItvcgTgKIcixAkvj61Ji2Vd2ERk6isxP7LQ2poizAgT2+g1GbsKt9v6jVxCxtv2BMfCZPT7ddWHpLKwg10ZEilL3KRKw6zBT9Ep8voGQQbGlmctaZIRHfV9RhkfwE20hkGCfJxrUkq/vOfPeboRXT4YCwfhFrkeHQB2/rkFtoONI0JEhcxVLh8xNsHtXbgEgppdI5Co0CXLSS6Qr7gWfLeC402AotDA5pzhPr94MWVf6o=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(261102123227099003)(56012099006)(261028144727099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?T3aTeNx8POJHRRKZaCglBjivAgdFSKtS53Aeld7uKLUEC5l/NezEbqNMNYNT?=
+ =?us-ascii?Q?8iEFVng+LcG07K1ySa7PBCPvbiE9GvPiec1ddnoTsemvyws+bXmAgHayQwqh?=
+ =?us-ascii?Q?DACKrycHtdMd6yg+fXvVjMKRCjt+tSKWl/RDx4n5/7yhFzXyrsa7p0cbR8pA?=
+ =?us-ascii?Q?XyNG3H7g9DlS9dHJ0z8xb+wlj8jaqN53nm13TIKhD/cv0T1p28vS1LI872Ci?=
+ =?us-ascii?Q?f5wQOlWGhkfv6QVP4ZsvFLCUxmVltQBXvPnx6aQpKXvwfGfODgk2q5B3mctk?=
+ =?us-ascii?Q?2BYXY93W60fjhbDrHtK1QpZqdUtfpwAIhE4CskWUSLDuSUtxtATDPTfPU+ny?=
+ =?us-ascii?Q?CdFfpYE5tcerW/PP2CpIwDjx5BjdaJf/GlwjZ3qNU1UPk9aP0zvuS6Czg7Gk?=
+ =?us-ascii?Q?9aJoCucAwsDMPp4KiIJH5Ob3MgwuVyuKo8JmwaVckyp9GUgzcRDJfwfHhUgo?=
+ =?us-ascii?Q?+iRPTba7gcPXGVAY9r2dWhEPjtLSBB0c82ogmjfj3XrldlZmCWJq0vEbVgVJ?=
+ =?us-ascii?Q?dnK+XRCpKqBkBYBqa4dYM3fqCJD7Pxokg2k46jauDHnXVKeWjVGp2MMTs9RL?=
+ =?us-ascii?Q?J82IsNHEDgxyhjcmEF+1QI51qA8ZDE49633GxpM2Nhp6etoBxdEF819zPV7g?=
+ =?us-ascii?Q?YMcs7DE9hHDJLTzSEnG/6ZzwbnJt01yfxQYgvJ35YXR8OsuApwEXyIml36Hi?=
+ =?us-ascii?Q?kRw/Ho1TR5arWTeu/p9zj3oAUnF2k/YgOY1cznJ9QfgM6sFtZOZHvooYeogk?=
+ =?us-ascii?Q?HIJdFg4KIhOekFpAzu9xK4lVH8L47ZnbIX3j5nPtqX/TS69u/x+yui7QQ46L?=
+ =?us-ascii?Q?kHL2mB2ib/uBNT70tbgbh7BSijWDlyuPnEpReKvIyIYEpNUHoACvDf/z+uA9?=
+ =?us-ascii?Q?Fx+xrS9lomUCfdPkPAYm6AP+4PCqyYcA0XEgkxhka/2LJ88fAlq5Y7ftjSEm?=
+ =?us-ascii?Q?ifToxvBbCb49dHJC7BqRaW1gAlgxG9ICqZemCDGWDdAULfgBr0MZ6CLtQV9h?=
+ =?us-ascii?Q?cT49YYKZH3vhAjSO6qmeRnVJghMMR5kRDRPTFmgZZOfKdkVR6WD0jSxvL67S?=
+ =?us-ascii?Q?jmzspfCOohUatvBGq2l7nzFa3v1AqvlpkDoVK6q2OybiLn0tAdjv/O4zS17A?=
+ =?us-ascii?Q?R7OWIEAh9m5eUVPLY6M/oQ7Q/z2So0RQhhuPcp+Optl+RBKwjV+P+YMFkS9r?=
+ =?us-ascii?Q?a7P2BD2/81t6wEMlho8cCq1/WaNWZWv6pRPMYziILrLUSVv5eS+qq1hGSXeV?=
+ =?us-ascii?Q?ZD2WxCA2s0STkIqblW2USEjJVZXp8CXQlVfGo1O201tk3FIB5Dt7H4tBJlgC?=
+ =?us-ascii?Q?L2ZlXVxMUmgs5/rn/ESmNTnTXBGnH8kP+HmzUCiMfHEGA8SwUzGDdrF7bXCC?=
+ =?us-ascii?Q?qaL8OwjI1vvF8Hov1AAw8rnBqBiHTT76l6pF/xv5P99M6eoBikD1rU5UwK1C?=
+ =?us-ascii?Q?AnYUzDyNxWDVfX7DxmeTshW6QmuBXGrFWKf2PELDu+zxaFx3usFC45K04rgw?=
+ =?us-ascii?Q?D4TFEHPYYOKbV6TCRNxPlwDG7An+ZLR1XEt1JyhXCewOY9GcZTkDzLxhbI2V?=
+ =?us-ascii?Q?1ywJe+oG43IQTN0xrXwSwPjRe94s5pE7l7GqVj/b1JYdgQ0hziLpIwb/m6YN?=
+ =?us-ascii?Q?4bsGcQ6o753807mkmbadB59nb8QWf5fQ0DkRUevwa5m4Fn8zWN71O4jcIuFi?=
+ =?us-ascii?Q?7bZM07CABMA4ld9q2PWSui0LLsEtPLH79L+wM0hcVgydnVRbeDHaDo2QtSXO?=
+ =?us-ascii?Q?7ZppLdiFGSLlbZoSb/yyjrNxSNMokK9FttnqZysOeP640R5nAp94?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 92e032e6-72dd-4fa7-4f79-08df50c395c1
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:28:27.2068
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PzFKw8kfTeAsc0mvmQkmIRfv52eADhljNODc2xGqoz4upNXN1LjIsdEOxtqm7bs5rgt9qeWE85/Kpg2jwC5LSQUfbPn+Z4bzh5Y/zI1vO4mWQpAFpPde6X7wwlIXJxTy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7384
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_142226_681581_0F29BDE3 
-X-CRM114-Status: GOOD (  13.81  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_142832_940909_9EEB7683 
+X-CRM114-Status: GOOD (  15.70  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,44 +142,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 10:00 PM, Tim Surber wrote:
-> Asserting the AXI reset in vop2_disable(), while the IOMMU is still
-> attached, can hang RK3588 hard when buffers are mapped into or unmapped
-> from the VOP's IOMMU domain at the same time, e.g. when a KMS client
-> exits and fbcon takes the display back.
-> 
-> Assert the reset after the IOMMU is detached instead. Mapping and
-> unmapping buffers then no longer goes through the VOP's IOMMU, so it
-> cannot race with the reset.
-> 
-> Fixes: 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+On Wed, Nov 25, 2026 at 10:48:25AM +0100, Waldemar Rymarkiewicz wrote:
+> From: Michael Trimarchi <michael@amarulasolutions.com>
+>
+> Add the keep-power-in-suspend property to the usdhc2 node so the onboard
+> SDIO Wi-Fi module retains power across system suspend instead of
+> being powered down and re-initialized on resume.
 
-We should also add:
+Does it conflict with previous patch to add cap-power-off-card, which
+allow power during runtime suspend. You set keep-power-in-suspend to keep
+power.
 
-Suggested-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Frank
 
-> Signed-off-by: Tim Surber <me@timsurber.de>
+>
+> Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
+> Signed-off-by: Waldemar Rymarkiewicz <waldemar.rymarkiewicz@gmail.com>
 > ---
-> Changes in v2:
-> - Keep the reset in vop2_disable(), after the IOMMU is detached, instead
->   of moving it to vop2_enable() (Chaoyi Chen)
-> - Link to v1: https://lore.kernel.org/linux-rockchip/20261125204511.2867433-1-me@timsurber.de/
-> 
-
-[...]
-
-As previously discussed, I confirm that this solves the problem, and I also
-didn't notice any regressions during manual testing.  In the meantime, I
-verified again on my ROCK 5B board with over 1K cycles of the reproducer script.
-
-Reviewed-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Tested-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+>  arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
+> index 67c4f3e364eb..dee126fbf4e2 100644
+> --- a/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
+> +++ b/arch/arm64/boot/dts/freescale/imx8mn-bsh-smm-s2-common.dtsi
+> @@ -264,6 +264,7 @@ &usdhc2 {
+>  	bus-width = <4>;
+>  	non-removable;
+>  	cap-power-off-card;
+> +	keep-power-in-suspend;
+>  	status = "okay";
+>
+>  	brcmf: wifi@1 {
+> --
+> 2.43.0
+>
 
