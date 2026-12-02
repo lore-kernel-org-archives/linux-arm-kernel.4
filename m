@@ -2,120 +2,142 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F306606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E88606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 11:04:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gbYgomxc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=aF0iX4fU;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RYjTF2bq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g4xRCuiO;
+	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=dktwbMox
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:In-Reply-To:References:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0LC/j2lGOGRmTmckAu4Trd/cFPBtOtT6tP8+W/allS8=; b=gbYgomxckd3ffI
-	Smqh/jMWYmQcULlrouvLB0g5fvcCJ/fFCPi5SgY6cm56XSMp/eYpWFijBxOJ4cCNFCA3TRaf9Eoy6
-	36yBrJ2Mdo7a7qG8Fe+vHfm2SINGfTTqpwaOjrvLsL0Bd2sZhqP2DHg65du8yuZbjrvpYW5iAEz0a
-	cG6W87J+Z1msUD6WWa5ULMkv52MYZEuAlGd+9NrHoT5NzJJbwae6TNETNu9677aW2ALu2v8yAVjnr
-	n8asMf+c9ydtU1V/lIER9CMvwFByNgkm7mYvMNEPx6Pb8/6t30G4BEEcOuw5q7s6BHxcs6TD7l1SX
-	l6tacHuVrKg+uwwkMskg==;
+	List-Owner; bh=a/sRm77Qt9KESM/YXAnNgT3DLpGs6dM235bB64iTYVw=; b=g4xRCuiOG4YPof
+	okztG+6G9mNnFlmqCZcYuvTHh1P8oaxrA3T21RKIPgLhYlr7FqQuTFTLB69WVxeto4vtG202Ifiqc
+	EwtrGsaLQ3G6w6jsgNoXHQEwNBw1C853j1bjMLZL0NiRydpU6izzqE1bbqxNBYH+S3I3zsYiGsvhv
+	OYJi7ge64XpLl4IhPmT+7flAUNtdy/Pgu/ehvXzBU0qPyh/VdBR8P2VBax5/bEWQcxHv1/k75bGtG
+	r8r4UB+Ei+jp3oIpQiEkyPHV/8vHX1kTq7XWcVM78fFiRSfwbhwkDo1D5CMKxWQCPCorv8wbeodMe
+	CdyAOU2zdYygOK8Uz2AQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYi7U-0000000BG0p-1sR2;
-	Wed, 02 Dec 2026 11:03:28 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYi8g-0000000BGCt-4ANR;
+	Wed, 02 Dec 2026 11:04:42 +0000
+Received: from de-smtp-delivery-113.mimecast.com ([194.104.111.113])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYi7S-0000000BG0g-40bq
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 11:03:26 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=0LC/j2lGOGRmTmckAu4Trd/cFPBtOtT6tP8+W/allS8=; b=aF0iX4fUL5pY7NGoaptl3Lcgrx
-	ERG4JOweBXutOftz1GmXvx+RbvEt0Pok88NQS8DmwbLsCSpH/1O7LxMpW1d2sosCY/8iYOM45wGk5
-	4/bMkJgaarThiFlmekLkYjwgHQhW7cPlFhmqlYugZfVhVyBnzIrTIvaK8Fdp5+V6wrODSBZjpBQK+
-	KtpwgUJyi8DfsoUM+vfVCV9dOHfj2DOABwW9rw8hYkRVar+sDohqDmtm5ex2csjo/HffJt0TCvdzK
-	g+3JPoRg6dTeyUSgd+ecOERlCpkBB2P4vaccXmsn27SObMgvUNwXWWusg5xiJiT15GX59pipxC4Hl
-	8Ah664WQ==;
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYi7M-0000000CCko-3TUC
+	id 1xYi8e-0000000BGBw-2cjw
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 11:03:22 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bb606491faso66382415e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 03:03:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796209398; x=1796814198; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0LC/j2lGOGRmTmckAu4Trd/cFPBtOtT6tP8+W/allS8=;
-        b=RYjTF2bqi+2yreav3HpeHEAhGxjskQLP24+Z+U/Qh6H65yiIVT1Ki2I3WIyLCwbQfV
-         tKZzkENf88gRmuznBv1iWGtKlQVnvjGmktRXR6P3l1pqzRSpYrNkiRg2HRvIw4PvPzsF
-         9BbB6TQEpKcu5qI1Y728ECh2o74//cBctci2ZMg1hJghhW3prYfHbHUryIzoMyC/qjb1
-         1HALeI9BHziOPyzUskbba03c5Xed14vadzeMfOGe6otpmP7j3XE8Rj2+Sz5PFZFsZcTS
-         onLcSw5IrW2VLvfFzElkaeF8nwtfVGfFVXJQmH3RnUDKk3k3ENVbyXIKShQWdZO62O2M
-         YYWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209398; x=1796814198;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0LC/j2lGOGRmTmckAu4Trd/cFPBtOtT6tP8+W/allS8=;
-        b=2cTEyMWaUG+0fBuqp54XI4PbtCk6ocNdRJKDgS08nHDhplXH/Qzedmdrktmqbme1DN
-         cI1memt4KV7GBM0QGf32D5wV35zztzpp98dF8zAMsOC+JY/GIZV2f5H6jAvNOtYEt6YP
-         Vn2za3T6hue2+zTU6Hh7MZNcRK3IraGtnPF466wOQrbqn8DQDp2ZjUL8+hinm68owkz5
-         PBU9hn6GLQjh2VTLKs2F2HgusXgEOzv3mnVtJ1hy24ByyHs94WwuQ/PxxgfU+hfrMMrg
-         Y7GYeXybWtBeZwNONLnyL4fRcQfSZamxwtrKCh1+C+ujc8k2A8GIcJDD9NfUOzmbTvB/
-         Udig==
-X-Forwarded-Encrypted: i=1; AL+hErHrFV+GB2iqfr8TvEO15QLbzEnLm7y60YuYxJdFGdUQD/zdk2YlA9s5+l6TQKXik074UE6Z96YAsr7EXfdmNgIC@lists.infradead.org
-X-Gm-Message-State: APuU4Z8ZSLfUjMf9+WD/wsVIWaqf4Fect1q4vige4dOb0YhEDZxdnIgY
-	ezXHirQOZ17Zl57ecEBAR8Se4XMtlJNZIJB0RWeubS2b6w2VmBjyi0I+qvB9YAmMIyM=
-X-Gm-Gg: AZFdTZcLakQqfKCiB4m2bg5IlcrvVwmbeDDSen9T/AKR5AN/FJyYdcyP74NZGvQUZPf
-	MbpCt0Hghqvhm+bNotVuPoj3YCfKjtyrVc5ALxI1vQbu5DKTZDiSN+lRoH5D4POkY8tdHAYuA0D
-	lW57QuE7nX71SS6V7aBELTrwXJaQ8AeCx3DndrN2PQCzGlEmP9pG7HK1vQbr1opEiMj2cFPJVnT
-	P9ia6jG/iJPXyJxUDmygKlXXk+k3VtVoVXWExkbykBh8dAqQ/h6k5bi3LeAjR520tth8jw7PtMo
-	z1OXkUt04EKrQVS05rsZdW2E70tgFUDG8lkgit7c4SIQTu0/KKUGzfjVL9fRq44mMnSkKKegHXh
-	i5ER51wsOenFkeZl9slMAC6wRoNKbsqlCS7CzumeTBOeDb9HfIK2bd05GF24wqXc9CAHJvBp3BN
-	b7NqHOHxFzb+AjJQnJJbvQUGO9tx9r11ksfIOJ0NgIqr9pCpCjWTOc4pRbkGNsZHhxORA2TeeT/
-	FvfTVBlaD07LL4rzE6kncpnqsH8hWWSKT1utM44sRnthXFVPRwQ6YAj3i3Cl03CBhFrxcyYJ4Pj
-	Qs9EZQj4N2F2Erif/02guOZjdhrY6lAd6CA8+8m6AuhZMlTr8+RJ1PQOk24XODx4OKi/1mUSgnw
-	yYnLw+g==
-X-Received: by 2002:a05:600c:e549:10b0:4bb:a60a:fc8 with SMTP id 5b1f17b1804b1-4bba60a11d2mr303884845e9.35.1796209397736;
-        Wed, 02 Dec 2026 03:03:17 -0800 (PST)
-Received: from ?IPV6:2a0a:ef40:ee3:3401:1397:4c5f:e4a1:9cb6? ([2a0a:ef40:ee3:3401:1397:4c5f:e4a1:9cb6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm774948435e9.1.2026.12.02.03.03.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:03:17 -0800 (PST)
-Message-ID: <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
-Date: Wed, 2 Dec 2026 11:03:16 +0000
+	Wed, 02 Dec 2026 11:04:42 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
+	t=1796209476;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a/sRm77Qt9KESM/YXAnNgT3DLpGs6dM235bB64iTYVw=;
+	b=dktwbMoxR+zbv+8t5E5HvLElvLZV3lzh6Zr5tDm4bAaC2Wt/yLiIWrZ+ZcUuSySV9bi3fN
+	4RBaZ7DHI0s3iRxYrXdzjCWFBa9N8tot+IvjQL/oLhPrzUcIeuWcUEuRLtJlfvXTmXYYyz
+	3GFgFShmBBt7Fr5JVENonNT9U7FXfes=
+X-MC-Rep: binary re single
+Received: from ZRAP278CU002.outbound.protection.outlook.com
+ (mail-switzerlandnorthazon11020093.outbound.protection.outlook.com
+ [52.101.186.93]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ de-mta-41-RFyM5zCbONWaK4vX5EpZrA-1; Wed, 2 Dec 2026 11:03:22 +0000
+X-MC-Unique: RFyM5zCbONWaK4vX5EpZrA-1
+X-Mimecast-MFC-AGG-ID: RFyM5zCbONWaK4vX5EpZrA_1796209402
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
+ GV0P278MB0003.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:27::13) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.10; Wed, 2 Dec 2026 11:03:21 +0000
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 11:03:21 +0000
+Date: Wed, 2 Dec 2026 12:03:19 +0100
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Leonardo Costa <leoreis.costa@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-bsp@toradex.com,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Leonardo Costa <leonardo.costa@toradex.com>
+Subject: Re: [PATCH] arm64: dts: imx95-aquila-lotus: Add internal voltage
+ monitoring
+Message-ID: <aw_698pxeyT1SzWy@francesco-nb>
+References: <20261127-v1-aquila-imx95-lotus-add-missing-nodes-v1-1-162c7ad8c302@toradex.com>
+ <aw8MZ5D_DAGE-k3r@SMW015318>
+In-Reply-To: <aw8MZ5D_DAGE-k3r@SMW015318>
+X-ClientProxiedBy: FR2P281CA0162.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:99::12) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:2e::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 8/9] ARM: dts: omap: dm8168-evm: Correct SD card pinmux
-To: "Kevin Hilman (TI)" <khilman@baylibre.com>,
- Ettore Chimenti <ettore.chimenti@linaro.org>
-Cc: Andreas Kemnade <andreas@kemnade.info>,
- Christopher Obbard <chris.obbard@oss.qualcomm.com>,
- Roger Quadros <rogerq@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>,
- linux-omap@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-References: <20261102-patch-ektor5-dm8168-dts-v3-0-9bd6d1d128f2@linaro.org>
- <20261102-patch-ektor5-dm8168-dts-v3-8-9bd6d1d128f2@linaro.org>
- <20261201171619.4193809.khilman-81486b70ebc0@baylibre.com>
-Content-Language: en-GB
-From: Andrew Goodbody <andrew.goodbody@linaro.org>
-In-Reply-To: <20261201171619.4193809.khilman-81486b70ebc0@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GV0P278MB0003:EE_
+X-MS-Office365-Filtering-Correlation-Id: c5891cc2-a7e0-4fc4-917c-08df5063e0bb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|56012099006|10067099003|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|4143699003
+X-Microsoft-Antispam-Message-Info: tR64lLXydOPsICckQ8w5lpKlbfo/JD0zucXVj7w3ss3eho/5Ufwp5XNjdQC4Wll5L0D3/Dg7ZZtZKGAVmZSP0DmqRIhbPRi01TMmgVFO+1L6bwswu7DCykAtmc0YYT9gXVxEDWX7qN5oNwYlKf9SFYTJVyERmqmY6Mcvno7fDPC88XyQPYRiDlKEVruUYtYH2Cy+9AdJnNt3uHG4Tb7DQt+9Lx0hx4MPd1uf6ELQlFwAyr6wmpqpi523ikcVBF4oNj4pTsAkHbSJC+zC+mJnA6mH+uRepk0RbsGReb0lKk4eyMKnZBEFyzM5LsmGMS0bJB5LGKkukqA7IAeWDmeXiGOyUh2HJ0dVRbMslipDD2QYnQNxrrKJi78qepu3obBr9izNCJtQYygV+aO8Z9xgM65ycBavuhjvqxSa1cAzOuOTghCuRJ7T6jISKbhBjKwW7z78iBj/tcLF45OLDQ6xVBmhNXp9G+v4Mk2Xgl+uEptnCgwIU9HHYxEArOQNEHJS5HN09Pu6eiy2DAuXcB0Jz7xl6j7MzriH/S2meL+uRoZWTPmtdMT86BBa5fO+NOMB8YEQUW39BMv3Jr4FSHjBc1Trzc6vrhQYw5c1ZKiCk7ZjvpAI/4GskF7BgTzPtpqP9O7asZL7+l5dA3pi1ErAOX9BnzT9a+x9O6zkPY1Iisg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(56012099006)(10067099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Bp6JM7obL+bnKCXw+Y57DcTvZ5yvJ8xytJc3m5BxqRR1k1QlXeibcOjL7XeY?=
+ =?us-ascii?Q?3MllkhAN1Cfcb7gV+3pv/6xe8IpBsABlPdiTdOCFOYqJeNQjK8zVMYJjFrbU?=
+ =?us-ascii?Q?NqM0IvsR1mzTOewJ1fjNnZtWttP26swFZlGeofo2ZRh82pcnk5ztM/HHfi2W?=
+ =?us-ascii?Q?PBPlGOX+v1jW5swpj/LsJePsb8aKXVKei42KLdzJzYybSQTJwgwEgmbvI4rB?=
+ =?us-ascii?Q?AdGfDTIud7q+IBtF0sw9Oop6VBMLhxkn2Y857CuKbJl8b/EFaLoVZbIVyAtm?=
+ =?us-ascii?Q?OLkdRPnDYpqHLxX26qL/8LrX1J79xwIXpiCnYeUaKhx2hh2nQDtpGxd5CM8v?=
+ =?us-ascii?Q?DLOqP4pELWBhg6euRqXPkCIm7yPbytnNUPbOeS3PFjqO4mJEBOJ7zh1BnHaB?=
+ =?us-ascii?Q?zR0EgZPDZ9VHW0kqSFfezyv59H2a63DsAtQ1ib6X2uGw/bxWfbSHLpAAz7Mz?=
+ =?us-ascii?Q?vUHBULmji3k2mwd/6PyHs199WTiWygMjPvzpu6VxRL2redU9pSsiOdjrc4GF?=
+ =?us-ascii?Q?aguWyOlc+IhThfE566FEcfIxH//gw7Idy4pib0eBaYE3X4xoqyZRhYz1wy0Z?=
+ =?us-ascii?Q?IKjyWJXSIr3+dz5nXlD8NGbpZw+OzpFvIMPUhy8Nh7dHb5kQprDw3yHUCO/a?=
+ =?us-ascii?Q?S1L2Du7ASNDuka1TL1kHW8EC5qThxbpleyB5Pj8+Ka0fMdTHTyZhWMI1y4Ab?=
+ =?us-ascii?Q?q1MSq05bwfdiIzdYL4k04CCAtbTArT4NuNLHXCcGtnC1xVTY4UuJZJp2sGmm?=
+ =?us-ascii?Q?+8VxAVKHCVbC+rKJl7DawrG5BL7u700pPTVAYJBxJ/fA0/JdfTQFmIBksFFX?=
+ =?us-ascii?Q?BEBtqo9O2DhxJYb3/XPGFEHSCMNwNdE2WaiyuLCdxkoPtqEkSI/5AjghqtHC?=
+ =?us-ascii?Q?HNmnlEsBB03zxxHbBAAb7OoAXCybUT3gOIz/2epFffkZLZQAiL8ieysOTGZE?=
+ =?us-ascii?Q?b/HktjsglZCDENoV8DN7wVJfFZOkvelIgXEeZ9FPAL5nfasKGL8jM0fJq8Oj?=
+ =?us-ascii?Q?GNGKzA9EpSuwGnDnhXgH8FISsBGCrpQAQyiCchPWRZpdW25TaeOOL9iT5O9d?=
+ =?us-ascii?Q?CDJTtmEGuIooNaqXKcP09eaCEGoyM6NZQCwkBIMs1Qupj12KvhmPIKeFx0W+?=
+ =?us-ascii?Q?XP9VA/seuv+wtvKdoeLyXT7Q+9Dca2+z3q1IfLF1pAvy/TITtv5mt7c4czGh?=
+ =?us-ascii?Q?tyfB1MhmgFxxdJIyWsP2HbD9HdLnsKarWIpUtjpYHNTJ5U805vEgDVrEzE3p?=
+ =?us-ascii?Q?Pxhq3RB9JBgjBiv/6ee8defIfBZMzmtJPAB1IBd36KUc5cz5Zk2NtPfiS7tn?=
+ =?us-ascii?Q?dZKT/p0qISLp/3LCQiNu2cF/USTev/Uy1pRJi4Z1iRq2Ea/JfC5LrqyxREMQ?=
+ =?us-ascii?Q?5raQZsLLK+P67kKMsd+bNXSl0sDhNM/uTe2qN0taOocX2C/3dX7EHfB9d12V?=
+ =?us-ascii?Q?4Qv9MHJZ2YiuMhptNxL1eNMnbiPDT5gRJPTNqFV9JnY4Ft6pmjA8wg1dzSP5?=
+ =?us-ascii?Q?yr+LE2sLDvMpo/7rjgXBK8OWY47oIKqQm2lTDuNLnwKoplte4YCN6m6otsY8?=
+ =?us-ascii?Q?tDrE0JxSfVl/F444JSlF8KqGLJpwepiFGRzYQAZ38w+KntR7ej0u/5mmpf2k?=
+ =?us-ascii?Q?hIUIpZhjBatK87qYDWGcpib6QHXm7q47zvWOiHOCzINmGm4vYi8rzJqVR8/4?=
+ =?us-ascii?Q?tu0edaURd1pVmClW4qBHD/UYCrCgEE09/PfLH3I2TM8F/v9wwf49+olgp7vI?=
+ =?us-ascii?Q?OZHmwwXCIvowezQyHKoxXXxb5sWNJ/I=3D?=
+X-Exchange-RoutingPolicyChecked: XFhdZU9JAyuq+fZayrJABkIsSzSQosK8ARJFmzKWNK4b6+3V+juiVSSZn5vl68s7Rezv4SJbaZBmza/dPHNbDIEKaiaLmloFyQxidmSvt/4ne/fysbJWsLvBCg9a3IpzD5uQGBLkHJ/TCCuCunTm4Qs0lIz3zw8M4kcFhx4ysrqdON51sO8QIS8JI6XAV+Ehq6BhWn4Ay9p6QWSPGUDxNAhtFGTA/ES2wUtBEIMbI8ViGvdB1niMpuk6swDUAonRXLSt5DX8pmHq4tas1YsB64h5l/YF49kvytFkDiz0gb/nzz9EzlvU8hRveIv9x1QaJa9JxNCbP4p7HIwy8gdwYA==
+X-OriginatorOrg: toradex.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c5891cc2-a7e0-4fc4-917c-08df5063e0bb
+X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:03:21.3298
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: pJ0jUK/3ymNPJSEeqWviKSfjrNlR7xe1+Hnd2t7z5XP9CtXYYbyjpaf4ABVslCt1q1ZqlrtQ4xbPbIIJLNN7xvUkyRXNiVzVlcZX0DFYHMk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV0P278MB0003
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: H-HAqXXcPxu3OiKuZxnmrOIMz6U_MhvVIeKJZUAZjKs_1796209402
+X-Mimecast-Originator: toradex.com
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_110320_917870_E446DE86 
-X-CRM114-Status: GOOD (  14.04  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261202_030440_807607_536911B1 
+X-CRM114-Status: GOOD (  18.25  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,40 +148,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02/12/2026 01:16, Kevin Hilman (TI) wrote:
-> Ettore Chimenti <ettore.chimenti@linaro.org> writes:
-> 
->> From: Andrew Goodbody <andrew.goodbody@linaro.org>
->>
->> The SD card lines use external pullups and so the internal pullups need
->> to be disabled so that they do not cause contention on the lines.
->> This bug was revealed by correcting the effective bit mask of
->> the pinctrl device. Use the correct macro for DM8168.
->>
->> Also fix typo in comment SD_DAT2->SD_DAT3.
->>
->> Fixes: 86800ffe84055 ("ARM: dts: omap: dm816x: Correct pinctrl register")
-> 
-> This commit id doesn't exist upstream; it was probably from a local
-> tree. The commit with this title is:
-> 
->    158ecce9c32a ("ARM: dts: omap: dm816x: Correct pinctrl register")
-> 
-> which was merged for v7.1. I've applied the series with the Fixes: tag
-> updated to point there. Could you confirm that's the commit you meant?
-> 
-> Kevin
+On Tue, Dec 01, 2026 at 12:05:27PM -0600, Frank Li wrote:
+> On Fri, Nov 27, 2026 at 02:34:52PM -0300, Leonardo Costa wrote:
+> > From: Leonardo Costa <leonardo.costa@toradex.com>
+> >
+> > The Lotus Carrier board routes its 5V, 3.3V and 1.8V internal voltages
+> > through resistor dividers to ADC_[123]. Add the voltage dividers so tha=
+t
+> > the internal voltages can be monitored.
+> >
+> > Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
+> > ---
+> >  .../boot/dts/freescale/imx95-aquila-lotus.dts      | 24 ++++++++++++++=
+++++++++
+> >  1 file changed, 24 insertions(+)
+> >
+> > diff --git a/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts b/arc=
+h/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
+> > index 4ae600636106b..7c20df249eb20 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
+> > @@ -34,6 +34,30 @@ dp_1_connector_in: endpoint {
+> >  =09=09};
+> >  =09};
+> >
+> > +=09lotus-1v8-voltage {
+>=20
+> I grep voltage-divider in kernel tree, mix use *-voltage and voltage-divi=
+ver*
+>=20
+> But I think voltage-diviver* is little bit better.
+>=20
+> can you rename node name to voltage-diviver-1v8?
 
-Yes, that is correct. My apologies, I must have taken the the hash from 
-my working tree.
+The name here is also the one that the user see, when reading it from
+the IIO subsystem. I think having a name that is generic, but matches
+what this is really measuring is better.
 
-Andrew
+This is a measure of the lotus board 1v8 rail.
+
+IMO the current name is generic enough, and help the users more than
+your proposal.
+
+Francesco
+
+
+
 
