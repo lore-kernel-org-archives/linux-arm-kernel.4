@@ -2,138 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFC9606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5163606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FJpyv0sb;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nNowLZjl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0muU0xLO;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=0HcMqiCR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mwoMKG7rDIjijwLYyg6as3fJITlCQS938rxPdMIDaa4=; b=FJpyv0sb3UwG3oXVJDxw0mmh7p
-	XJKXEe05MVAquhaCd9cER8YrqYim38ckVJ6XxtCiaLNwrNx0cAzDkLrubWOmYreAROQCiARcwE7eQ
-	wViLfKJDfeHY6svGvrzSoBEVr7Jh4IqGMXSBboTHatIIij7iG8DNIkkDH+S61w0xtSWWyOgHm3t7V
-	IRm3sqsNvx2m5bDI6QiXR0OPbnQknkclOHsewkS4t6o79J9ehV55GE6YoahhTh0fgmJyOOGg5xCzQ
-	kTWOJh02cykwR7LG8ptg1RokFZjFAXWOM5q6ugApVj5XYFYckkwDsb37rc7D2Lvd1SaIz2IjuNglV
-	ucPLE+KA==;
+	bh=9vm55VvP4o8omsbfoIDbf5Y8VjSLg92VSzv9phOTcKY=; b=0muU0xLO6s7pbtgU+AXU3dVylY
+	i54BUnJ26FFq+zE3lN+ZocFbB1r6zV/JJCyk+D1ZYcYwUJIDdsa1TVE1/OFfiuRz5FUBdWweOTV5C
+	K49oW6pb2TIFZYnWK0S5Wx9D9Pqjqam+fjl+SY/Ma1F1f6AjqxNw9A2WrGvqBSwxUC1MJ9wm37MGp
+	jddJNss3pCisxntgkGsIOg3fGpUpMcEBvsXUj7I1GFaJor5pBdLF8c/vncGM/yCFv4v7PInwOf6ew
+	KJGQoZ/CTO4ocpuAtmR3v8TZeKptih74VmCZBSEwSIsqNzLRBbnDo0SQ76wH9k0BKQ+3xgSr/Prm3
+	eRxMDaSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnMT-0000000CEb3-38Cr;
-	Wed, 02 Dec 2026 16:39:17 +0000
-Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
+	id 1xYlxT-0000000Bqvd-0oq9;
+	Wed, 02 Dec 2026 15:09:23 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnMS-0000000CEZ7-0Evh
+	id 1xYlxO-0000000Bqtf-2kmd
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 16:39:17 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z9xTfm6GEQA6kuBbe1LLcLTWmPLAoWRhJSAPhLOBbJhsK1WP+66EbAGk4ve1mthqWyafsPqRNmbe/LnPWuYgIxnxZhR6/oeGksC2/KjlTvdm+fBTLRTJtgcY/PsmSwp4i9zIK7f0IBzVYvaOrDVZA/pRxriuMipOjup/orjnbwn3QpHnNUSj8MrNY0dl3VVE7iK0DhnYl+jC7zY08kO7bsdbVz/JBS4YyciJTBgscntnLTttDNO9fjIvhzGWWcpzi2CBN6A/tYpY3E+v69ZFm4ocjI8kH1sa1UXEG1ZE0J2h54vd5OQl7pGfN4wDGoy2/loW6gs+8l5Id3h1klsRVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mwoMKG7rDIjijwLYyg6as3fJITlCQS938rxPdMIDaa4=;
- b=be2KrLv0III3vwTPwF1FLqkKoIIPdYjDw6VVjWmMtZkAokOsnlxjlLN4wA8+wYdJlG4jl3llUtoiS/xsxZe23m1Jh+FxmwlndWSqR9Pp/tYzzI0/5A58QAGUTEz+NR9BN99QbQyaUVyYJznD6GP9L03WfFkHnfsQ7tuYHjT3R8NSjWHwIWeiS26ib08kOmdswX990BTMC6jGFn7wmtIPckegL4DlboaUK4sk3eRFQ9Law9eAVo13avEViaTclgzD1jIudIng81pit1UD6AL32aB2JlDTQnxQVBCmLfVIIvAqxbf2zQtImYrqYVdJiooTyo+FyCI9OovgLspoHBTsSQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mwoMKG7rDIjijwLYyg6as3fJITlCQS938rxPdMIDaa4=;
- b=nNowLZjlCY1QocVqw3cxov27OdztckdwhXmlmxfPOSFe/y309uBS22M3lOjdM2iZrcoA7CdiKXCAD6RoHnh9Du6hExS5p7qpWicnBlBrUcxMxOsynBxn50oyEO1zGOFDLXOkWdiL3l/b8DtrgBbZg0SlQmQ0XoGwnOsE/IZomhldcvnEnsDJySwFuvjvV4NQafR+p9YgXtgNkBY8ECqokS9/6FU3Uwas8UOmRdBlr/u55PWdQkzYSGpKeBvlS1dEwadBU/sPyb8fb3b8WYk3JYdTusGUa8splOhc4jRlQ/wyKmhFoPWER5o+m+nnt+WAY7Yjn0Huc5clKiuAJqkUXg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV4PR04MB407964.eurprd04.prod.outlook.com (2603:10a6:150:418::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 16:39:09 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 16:39:09 +0000
-Date: Wed, 2 Dec 2026 10:39:01 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Ioana Ciornei <ioana.ciornei@nxp.com>
-Cc: Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev,
-	Frank Li <Frank.Li@nxp.com>, kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexander Stein <alexander.stein@ew.tq-group.com>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	Vladimir Oltean <vladimir.oltean@nxp.com>
-Subject: Re: (subset) [PATCH 0/5] ARM/arm64: dts: layerscape: describe the
- DCFG_DCSR region in the guts node
-Message-ID: <axBJpScYsyU025Iy@SMW015318>
-References: <20261126150632.1560355-1-ioana.ciornei@nxp.com>
- <179614690048.3036901.9644747364774654511.b4-ty@b4>
- <u7vt2kjj7iwgfgrdfhisdt2jd45jbbdbzqxc4fmn7bamhtxdoe@2cb6643kance>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <u7vt2kjj7iwgfgrdfhisdt2jd45jbbdbzqxc4fmn7bamhtxdoe@2cb6643kance>
-X-ClientProxiedBy: CPAP307CA0009.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::15) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Wed, 02 Dec 2026 15:09:21 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0B54A4E4184A;
+	Wed,  2 Dec 2026 15:09:15 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C42FD6075F;
+	Wed,  2 Dec 2026 15:09:14 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9AD8D11EA1BEC;
+	Wed, 02 Dec 2026 16:08:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224148; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=9vm55VvP4o8omsbfoIDbf5Y8VjSLg92VSzv9phOTcKY=;
+	b=0HcMqiCR2rGLRlbOG9A+rcw6ABZO/9hxX7UTRjyACFFaPMNwSzQbqGQe3OlTyRHICgSIuF
+	ekZXsrPBZzbklGLjewR9x/dSMY25mABCYEeV/W5GIwzWSkiHoi6YQIn2AwqtjG4V45wtR9
+	ccwoBef6Bmh9agQqEKdx+1EeWxSBl+AStWm1/TmHzcpIxs59DgPyD2cRPrru7VZQxzbhkQ
+	y5J6jqRXMF46H3hl3aN1nkW62fduSxvSu2OHSDtloOKDfcmPLIahHz/5bbzDV7absOiJQa
+	Fjg5eLM8cfkXnF58LAm0or7Utw0xusvuX6XwW1t7DIH76sQrmPaLjhT7YnwoPg==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Subject: [PATCH v2 00/22] phy: cadence-torrent: rewrite Torrent PHY driver
+Date: Wed, 02 Dec 2026 16:08:45 +0100
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB407964:EE_
-X-MS-Office365-Filtering-Correlation-Id: ce2a2f32-6d7f-475d-7069-08df5092c9a6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|3023799007|56012099006|10067099003|261022105027099003|261028144727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: wBpzGa1VtqaUWlI+Qrk/PnDeOLXJ5A395BqKs6cGK/ts2JWlej0FVGAhQAAfVkGKUabR/B0pIs7kKb+b4za7zhJqTvTt9zw+9crPptACVde7wjNGiVlYkITprCk6Iock/TQ+ELfdaHy1v3hHCKhW5EzurpVcyD6Iv+aDZfV/Y9Z+fmH24JFsok01JwdESnVJtffVN9ym7nGiwdmUj8IcR2VBnlr+a9cojd47UKjTHz7wteoVIN63jKHTNJ+qkmT8/DAyfehWj9M7HtgENnQ9r5wj9lYGcRLMx/8EoC4+itmm9+SYGo3V6zY6YaMJozZeNd/p96HCWNGfzZHkGicoRGLBNth9XJIJvM/LEnr8sOKvQgRGlDwM01xTBlfLkUCK2fnKlOkmvhY3UVPa77enm76eB4SHcxlkA6yRbFTdSE+E06YvXtDhGLyUwS+mChYyWsdgX3NqB1VRpH+fputk6src43Rqp6BItwSD7zXuC0EkXiId2jhzh/MOEzxT/Ba1eHzzwq1/D5YUMJBOX7HHCmZZnoAPn/cpRQsAfK9Guwel7aIEoOmQx75Yddgj797vFEU2nITTBkM65E73s2M5BC6Dq4If3K/MfSSqerar3mov+VihS4RfdsoC8TF6fF2uul8RG9dBvKAByo3hpeLkK4pbs4HcdMkIJJqSCDxCBOM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Tv2JjUklqpjIXUh9Z+zRxs8BGIRkxqP7TTCtgmhh+FhqXhMZsHRN3NP8v4jb?=
- =?us-ascii?Q?XxtiSUSoQxON43rEGInbyBx7FCdUzY3KP6VMWt/2bVa1Y5vASvRWfQQUXOhv?=
- =?us-ascii?Q?dVgZ4IH021O3kjDbHfcvgtAfbwyAoXFqDMUjFuhbpnL0a0DxgXrTYygx+lJe?=
- =?us-ascii?Q?49DRcdIecKAj6br3lQiJVCJ+ydGEgweIbQ4TOb1lR0FF5lsKzU70NABm+uV6?=
- =?us-ascii?Q?Aet4FMVKxjqEC2XYyM/3KLmF7fM4jcJ6eisglHB9xHa+rtdaXVzhsNBEnf1Y?=
- =?us-ascii?Q?l/z4meMIEabk6XMjQQmm3dw5SU2IfBDjhfm6VoD0iTydqXdB5spnrIpps5Fq?=
- =?us-ascii?Q?vW7WyGL4FXSwKcPvV0hs/htoRMQJQTo87AfYEMY+qq68u3dVG28wtfoJkLyi?=
- =?us-ascii?Q?1l/gysZKHsMbNNywQjoIL0WgOan6M1SK7vINpN50UMLhzun9FifGY5hIvOnx?=
- =?us-ascii?Q?NJwXaNSpOV21guuNWGz9UapY1JAzpjDL1wPXr2FPlfBDkKsJV/WerIc3cj6J?=
- =?us-ascii?Q?CG2aTx1RFRNLgAutQ+7JvMJuTuwsS8Ny3fmpK0TcbvLIMUpX+oMoQLTPn2vk?=
- =?us-ascii?Q?UBXUSEYiBdDZ4SnpQeSu/t62VRYr8FgsDIo2KFDlYdOGPRSsKux7UFgpbsWL?=
- =?us-ascii?Q?kaGwUeCHCsrq3gwlPKBrzyLZbIlGzSGYJOmmVEJ7APul7qVwPSS7jgkR9QLs?=
- =?us-ascii?Q?kg/Jsd3b8+qg70raA/j88ABXA0R3gF6dNJYNJwK5eNQ8yDU/8EFV9jG1tjJq?=
- =?us-ascii?Q?9xJdveMk20lINijkG34XxRliAjByyNaOxtw+0KqtEd/ObrzsmoMc0mJDqA25?=
- =?us-ascii?Q?Bo07ogfxBGyk1r5umQtYg3kw/UEKt4tC2ViuHJCPl2JS/wsY8GwKgn/rY6NP?=
- =?us-ascii?Q?d5v1WSaGvPcmr2OE47Cc7zI53GkpDrNxAo9ARkRXVe+LNilizU7EVn5YT8D+?=
- =?us-ascii?Q?5+3rvD5vwuDAdp4Wt03yFsURhb2VDzhu2ydYCZzmr5V3eBN2HApTOpR6ORri?=
- =?us-ascii?Q?1eJfQQjmjUqe2Qhcta2DuSrnIU7yDe5efAxoOdssCLf4++tHcq7PvJxR0iwC?=
- =?us-ascii?Q?yBf+kWY7extpxOB3n4I1NpxiBa/BkyhuHmdwMiQKf2/nUvnopDnxq5LtE19Q?=
- =?us-ascii?Q?9yu7gDUuN15FVThAq6vyfIIZh9pl+ffAenbutJ1npgdpBXxWL9C7sdhBq/N+?=
- =?us-ascii?Q?/l5pPh8M6iTbs00Oxvpy+YRlpz8/8/443iWoHzTtvgGQ3zuWn5f5AZRa9Htg?=
- =?us-ascii?Q?yDgD2hSdaoK3Dh+FWaRwb6S7s42wxC+nBjRazHDGwL6IvvPa8vZRSUMBrdc6?=
- =?us-ascii?Q?hVIukaU52yRiezg/OjTn0t/PJZkXXGAnj7w60H4gdRRcj2tcIq7to0RIlFPc?=
- =?us-ascii?Q?b9Dq4p28eRVkjtUw+ERTqqM82fTtx6A9AlzRsneundbHiydCF0zL8YVk+Y20?=
- =?us-ascii?Q?+zg8q6xXYodKQoj5Vo1HAB/6lSSwvU+ck/O82ylGnmKrqkUb8yID8vk2L2tv?=
- =?us-ascii?Q?Zuuljj3l0vEUu49esTBR17kZzvy3Pobvek3MPQh/J0tCAEYBsSo73EaAFNTS?=
- =?us-ascii?Q?PU0RtqghdoCtq7KtNJiZ4nsvyLnEA3fBiI5Ot8Z2jLCqTFQzpUs0MgzosG7d?=
- =?us-ascii?Q?cN5lU0EJ5nh8cBK5IApGh2goWL+bEI9rpO5ueB+I+oBLw5LXR0yYQ1yYfOGF?=
- =?us-ascii?Q?2xT+6sb7X1f0qpTHQxKBlzCCdD+KP+jzBxlZLOMFaUN6k1blLlfkvDO3gW4F?=
- =?us-ascii?Q?f1yq00GOdTTcG7Vwd53nURZi76msMITAqaO0leEY7zyrKyPELmpx?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce2a2f32-6d7f-475d-7069-08df5092c9a6
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:39:09.0905
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: F9QbvanfBDkKsI5uCGsnPqySabkCv7ORT9uH30y17Y8Rg9DslUGWN/MGDjFCTJUlNka7ifRpt1G1BBe06vqtbIMnlkxA1pQwetjZE3eDY7imjBErPH56xdno9SlKN2lN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB407964
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3WNwQ6CMBAFf4X07Jq2giAn/8NwoO0Ca7QlbSUSw
+ r9b0KvHSd6bWVhATxhYnS3M40SBnE0gDxnTQ2t7BDKJmeTyLAQ/wTjMoFuDViNE5z3aCLaHyuS
+ XUhledHnF0nn02NF7F9+aL4eXuqOOm21bDBTSf97Lk9h2v4jk/yKTAA6mlUaVQhbalFflXHyQP
+ Wr3ZM26rh+Deorn0AAAAA==
+X-Change-ID: 20261103-phy-cadence-torrent-ng-8d497bd05f48
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, stable@vger.kernel.org, 
+ Dmitry Guzman <Dmitry.Guzman@mobileye.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_083916_110885_38C42694 
-X-CRM114-Status: GOOD (  20.31  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261202_070919_019923_92F9A3B0 
+X-CRM114-Status: GOOD (  24.36  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -144,55 +102,177 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 05:08:57PM +0200, Ioana Ciornei wrote:
-> On Tue, Dec 01, 2026 at 12:41:48PM -0500, Frank.Li@oss.nxp.com wrote:
-> > From: Frank Li <Frank.Li@nxp.com>
-> >
-> >
-> > On Thu, 26 Nov 2026 17:06:27 +0200, Ioana Ciornei wrote:
-> > > On Layerscape SoCs, some RCW fields can be overridden at runtime through
-> > > the RCWCRn registers in the DCSR space of the DCFG block. The dcfg DT
-> > > nodes currently describe only the CCSR space.
-> > >
-> > > The fsl,layerscape-dcfg binding now accepts an optional second "reg"
-> > > entry, named "dcfg_dcsr", for this region. The fsl-guts driver uses it
-> > > to apply RCW overrides, for example when the Lynx 10G SerDes PHY driver
-> > > changes a lane's protocol. If the region is missing, the driver keeps
-> > > working but RCW override is not available.
-> > >
-> > > [...]
-> >
-> > Applied, thanks!
-> >
-> > [1/5] arm64: dts: ls1046a: describe the DCFG_DCSR space in the guts DT node
-> >       commit: 9302bd768e0fe298c01358afffa2894dd1e7f0f6
-> > [2/5] arm64: dts: ls1088a: describe the DCFG_DCSR space in the guts DT node
-> >       commit: b6ac32bdec09e88bd8c9f076d6d74404e1759143
-> > [3/5] arm64: dts: ls208xa: describe the DCFG_DCSR space in the guts DT node
-> >       commit: bd7988d339bb6f92805d6cf665f4ac9d1ff9aabe
-> > [4/5] arm64: dts: ls1043a: describe the DCFG_DCSR space in the guts DT node
-> >       commit: e5548abba85c15d4bba4e692af80103055c27896
-> >
->
-> Thanks for picking these up.
->
-> What is the status with 5/5? Will that be taken through a different
-> branch or why wasn't it applied at the same time?
+This series rewrites the driver for the Cadence Torrent multi-protocol
+PHY (sd0801).
 
-Patch 5/5 is for ARM. It will go though imx/dt branch. I already sent PR
-for it. Not sure if there are chance to send part 2 for ARM32 dts.
+Motivation
+----------
+The existing phy-cadence-torrent driver hard-codes, for each supported
+configuration, the register values to program. The configuration space
+is large: protocol and associated PLL frequency, DisplayPort bit rate,
+reference clock frequency, spread-spectrum clocking (SSC), number of
+lanes, PHY revision and technology. As a result, every new board or
+standard combination requires a full extra table of opaque register
+values, which is inflexible and hard to maintain.
 
-I plan send imx/dt64 part2 PR in this week.
+The rewrite aims to:
 
-Frank
+  - simplify the addition of support for a new board;
+  - support every reference clock frequencies supported by the Cadence
+    Torrent PHY;
+  - support multiple links per standard without restriction (the previous
+    driver, for instance, was limited to two PCIe links);
+  - allow, in the future, the dynamic reconfiguration of the SerDes link
+    rate (for example, to switch between SGMII and 2500BASE-X).
 
->
-> Ioana
+Because this is a complete rewrite, the diff is large and not well suited
+to a line-by-line review. The rewritten driver can be fetched from the
+`phy-cadence-torrent` branch at https://github.com/benjarobin/linux
+
+Design
+------
+The new driver computes the register values instead of hard-coding them:
+
+  - registers that depend on the reference clock frequency or on a PLL
+    frequency are computed at run time, from the reference clock
+    obtained through the clock framework and from the PLL frequency
+    derived from the selected standard;
+  - the remaining registers, which only depend on the standard type, the
+    PHY revision and the technology, are written through one function per
+    register, with an internal table selected by a
+    standard/revision/technology key.
+
+The PHY revision and technology are detected from the PHY identification
+registers, and the DisplayPort link initialization and rate-change
+sequence were rewritten.
+
+Validation
+----------
+Because the rewritten driver computes register values instead of
+hard-coding them, its output was validated against two independent
+references:
+
+  - The Cadence "Torrent Programmers Guide" spreadsheet, for the
+    registers that depend on the reference clock and on the PLL
+    frequencies. The spreadsheet generates (as a CSV) the expected value
+    of every register to write; the values computed by the driver were
+    compared with these expected values over a large number of
+    combinations of reference clock, PLL frequency.
+    To make this comparison feasible, the reference-clock and PLL
+    computation code was extracted into small userspace harnesses,
+    so that many combinations can be swept without booting the hardware,
+    and the results are fed to a comparison tool that checks them against
+    the spreadsheet CSV.
+
+  - The existing driver, for the complete set of programmed registers.
+    Every supported configuration of the old driver was extracted as a
+    test case. Two userspace harnesses were generated:
+     - tp-full-old, mirroring the old cdns_torrent_phy_init() /
+       cdns_torrent_phy_configure_multilink() path;
+     - tp-full-new, mirroring the new tp_configure_links() path.
+    These 2 userspace harnesses run the same test cases (single
+    standards, standard pairs, PCIe-Multilink and internal-SSC variants)
+    and then compare, register by register, the writes performed by each
+    driver for the same configuration. The registers written by both
+    drivers match, with a small number of remaining differences that are
+    all explained (for example, values that were fixed in a later
+    revision of the spreadsheet, or obsolete/unused registers);
+
+The last patch of the series adds a debug trace on every register read
+or write, so the same comparison can also be performed on real hardware
+by capturing the driver logs.
+
+The tooling used for the validation described above is available at:
+https://github.com/benjarobin/cadence-torrent-phy-tooling
+
+Status / testing
+----------------
+The driver has so far been validated on two TI boards:
+
+  - J784S4XEVM: two PCIe links (x2, x4), one DisplayPort link (display
+    output working) and one USB-C port (configured as host);
+  - J721EXCPXEVM: two PCIe links (x2, x1) and a J721EXENETXPANEVM
+    daughter card exposing four Ethernet ports over a single QSGMII
+    link (~1 Gbps per port).
+
+Comments on the overall approach are welcome, as is testing on additional
+hardware, for which Tested-by tags would be appreciated.
+
+Dependency
+----------
+This series should be applied on top of v7.4-rc3. This was done this way
+since the commit "treewide: Convert devm_kmalloc() family to the
+devm_kmalloc_obj() family" introduced conflicts.
+
+To be able to test this driver, it depends on the following series:
+
+  - [1]: needed since the driver requires the consumers to call
+    phy_power_on() and phy_power_off();
+  - [2]: needed otherwise the QSGMII SerDes link is never powered ON.
+
+Both series [1] and [2] are included in this one.
+
+[1] https://lore.kernel.org/all/20261124101747.2432344-1-a-kumar2@ti.com/
+[2] https://lore.kernel.org/all/20260326134929.1696750-1-c-vankar@ti.com/
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+Changes in v2:
+- Split the series into a series of "smaller" patches
+- Addressed the sashiko comments
+- Link to v1: https://patch.msgid.link/20261120-phy-cadence-torrent-ng-v1-0-da2db7125cd7@bootlin.com
+
+---
+Abhash Kumar Jha (1):
+      drm/bridge: cdns-mhdp8546: Power on/off the PHY in probe/remove
+
+Benjamin Robin (19):
+      dt-bindings: phy: cadence-torrent: make cdns,num-lanes optional again
+      dt-bindings: phy: cadence-torrent: add phy-mode constants
+      phy: cadence-torrent: make cdns,num-lanes optional again
+      phy: cadence-torrent: rename symbols to prepare for rewrite
+      phy: cadence-torrent: replace regmap with readw/writew
+      phy: cadence-torrent: move refclk clk_init_data to the stack
+      phy: cadence-torrent: drop diag_tx_drv from DP voltage coeff
+      phy: cadence-torrent: use link lane count and mlane for DP config
+      phy: cadence-torrent: use devm_of_clk_add_hw_provider()
+      phy: cadence-torrent: rework subnode parsing and lane validation
+      phy: cadence-torrent: rework ref clock init and probe cleanup
+      phy: cadence-torrent: factor out DP PLL frequency update
+      phy: cadence-torrent: store clock and reset handles only on success
+      phy: cadence-torrent: unify link configuration in the probe
+      phy: cadence-torrent: allow config on an already-configured DP link
+      phy: cadence-torrent: track current DP link bit rate
+      phy: cadence-torrent: rework suspend/resume to restore link config
+      phy: cadence-torrent: rewrite Torrent PHY driver
+      phy: cadence-torrent: support 8 lanes on the sd0801 PHY
+
+Chintan Vankar (1):
+      arm64: dts: ti: k3-j7200: Fix QSGMII overlay by adding SERDES PHY
+
+Dmitry Guzman (1):
+      phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
+
+ .../bindings/phy/phy-cadence-torrent.yaml          |    9 +-
+ .../dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso     |    3 +-
+ .../gpu/drm/bridge/cadence/cdns-mhdp8546-core.c    |   11 +-
+ drivers/phy/cadence/phy-cadence-torrent.c          | 9411 +++++++++-----------
+ include/dt-bindings/phy/phy-cadence.h              |    7 +
+ 5 files changed, 4438 insertions(+), 5003 deletions(-)
+---
+base-commit: 6515d69692fb374d01e3dc95eef53047ca8f947c
+change-id: 20261103-phy-cadence-torrent-ng-8d497bd05f48
+
+Best regards,
+--  
+Benjamin Robin <benjamin.robin@bootlin.com>
+
 
