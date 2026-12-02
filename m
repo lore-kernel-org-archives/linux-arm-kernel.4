@@ -2,81 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D5D606A68D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A94606A693
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:59:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G2djrcnc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6PauUJu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Nmjo8sU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lShJdac5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EzyHOVH5bpBLDKEhidLyWwRB6dGjvAWsPFXGpOkPP1Q=; b=G2djrcncUcgTsl
-	9Oi1eG1BdRVYeojl2JvclYAbquSjnHfvT1+hgPGfaH9V4jfbk/kS5obHplaeLVSYdREr6E3b7hMSY
-	/bQv1tZ+E/aMoH62RN6ZwWi1QhfvRx1rapg2IUeuGingYeH6d8R/6PqtgrLqvHjjB3ww7JL4FLKlG
-	/1fZSVz2+kswaPLdttHQWB1EheSW6wmtk7ksFsG6M/Za8QQ8obr89VJkiIoW9fP8F5EMXgTKz6I8k
-	F/+uL6AD2TIyYnLyYiCqjHIDtWP5fw9GAIuGt7nHj1/MtzvVb+259XMxBk6AIJdE0L92NG1320Rnl
-	ql/RkBJT78Ucm8DWfouw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=; b=3Nmjo8sUUZVoMTgQHLA8znhhGh
+	gEYbIhQyE17WIZFQfXNsS2OmnOMbFDIB2HEYDN7FhRx10VTxYRcriRrySf9dVUQJWr9GUUb7LXu06
+	cbe1D+ktyVOBkBu5d9WO5jwX0cV1TY88yIgi2s73ZhwBGAwA74nuwEfI0OoNVEBONzUm6G5wjMExu
+	tOnmqOLJXco+uBooin579CHx0jnnHyOXN7w678kaEjzMnFMEk10Z7D3+jvHevGy2EKJo/Rb5dKGxM
+	AVH6zcRA3nVqRpM74JAc3StRyZUc63S3gpTma+R4XPl1mNmuSINMmssO2eS3+K3inmmW4CecoEAG+
+	dos5xZbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3S-0000000AiCE-41f5;
-	Wed, 02 Dec 2026 08:51:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYgBM-0000000AjZ1-1nwj;
+	Wed, 02 Dec 2026 08:59:20 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYg3R-0000000Ai9x-1wc5;
-	Wed, 02 Dec 2026 08:51:09 +0000
+	id 1xYgBL-0000000AjXX-1SPO;
+	Wed, 02 Dec 2026 08:59:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7B92362672;
-	Wed,  2 Dec 2026 08:51:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FE21F00A18;
-	Wed,  2 Dec 2026 08:51:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7D4EA6267F;
+	Wed,  2 Dec 2026 08:59:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796201958;
+	b=jpJpHmfQf2WadLJPaOqVIfa+0GKhtuNlp65z80qOgVCrlh7gSsJ74HqX5UGZSa5arrR/
+	 1TN+tg7/0VMDV++neXwJKu2NijO7N8fkZgKzMXCKWuCyQXr2ImZEtul0EK1D+ca9PUfSe
+	 VhWmL6aYHL9XuDKKzcp4hY3LClTIi09dhbPCeYkeBNvUdCWu6wnh8NAHPTYbXf9Nn1vHf
+	 ByYCylulF1N3GfWBmia2Q/L5EtgvHTJn1pheuHtLazj7I7J+bVE52SyrSBqKsKsBVl19S
+	 vfYwpnN27Mjw0qujQ6UVqz/HkYalFwkvx2Hy66Wcngx2ejtsGfJGIGIjXCcoynz1PMQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796201958;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	b=eminXpQSpwsnmK+hyeQhApGKGfcu7KLozth7YdmrwpvkZ8CWlSSAtWNsaB4kSLsV4I2i
+	 uUu8rouJdHSBHQERCb18WbsEAanwUETdk+NOsApZCrx8uSpjdGVWGnkIgc02yV4ryRwJ3
+	 t5e754khCwOpq5vuTfY/wD7sF8A89Mspm4AiN2zff9hI8leucSZ8L3YZN1fXQDnUYk0xx
+	 NBRurYLsWpFshhwlyiErm2c8J7JuCooEA8UQ9x5BqkZrLAI2DkNfurkEg+GOLWHO+Ilk/
+	 teKiKG5Wnv9wBb+nNyn8K7pN5583rHOI5SjGFmNiRT81vsEcFfoTS2o4/NggbxXhJuw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C75F21F0089C;
+	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201468;
-	bh=EzyHOVH5bpBLDKEhidLyWwRB6dGjvAWsPFXGpOkPP1Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P6PauUJuvunsllbCdhSgi1D3ZLZnU60cROVgghN0yZKnrdUfY9nVIbUBWQJwoepUA
-	 6MDiS6L3JR8fBtFxTh5gXxXxfpib7SsdcPGvkOVgu30OeKPD7ltZ1sycuKbe32M8ID
-	 xX6qna8zIfNkjRGsFXX+o64pbBMFxpy4y3IdEWbJ9EZAv/wTD7MiHOgkTzT5AJonFo
-	 3eVUXGxE3+21wQd4/j2PyTFGQ94vaqe6jS24or2OgbDyNhIJime8EF2xGNB3/svYK5
-	 h1ExNxU+xvviw2cSTrAD/TcUxjkom3bSvqaase0PaUGe7q7c1AtVXLoR4QKTcYCp3U
-	 HhfsAD+pj6Lcg==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Paul Walmsley <paul@pwsan.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: linux-clk@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
-	linux-pm@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH v2 6/6] [RFC] pmdomain: renesas: r8a78000: Convert to of_dev_clk_get_from_provider()
-Date: Wed,  2 Dec 2026 09:50:15 +0100
-Message-ID: <189a3a467ed0aaaf8671afc7fddc9a165b49af8d.1796200822.git.geert+renesas@glider.be>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796200822.git.geert+renesas@glider.be>
-References: <cover.1796200822.git.geert+renesas@glider.be>
+	s=k20260515; t=1796201958;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lShJdac5RZ1GJYf12GusZ1kATtkUXYhvl1lDIcvnRKfjCPYnZ2KVC5bV0cZEooIGi
+	 T23mkxFHit5w45p1tdZB2b3x3iL4XvgbWTy19a5D1VL+guH4w8Vey/MtBFspcVugzF
+	 a0YfHu8dD+OkF5AfzbSqdPDNgGv9NTLjmTT8PjANbepbO5TpZ2UBc4NodwNFRqcGG6
+	 wVWHmLQq0BeH5N5mqJvq4XMQkfrqBi72h9D1xWglEjm69txWROdNuzBpcQMriqvxgp
+	 1+BOfXgDVKCpZmJgSDgb3M0UJy4GAs29r0iktGvZJOPtpz6xGcnBBHbmmo2saYo3hg
+	 dmNztSy0AAIyQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 553644F338;
+	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
+From: Jack Wu via B4 Relay <devnull+jackbb_wu.compal.com@kernel.org>
+Date: Wed, 02 Dec 2026 16:59:01 +0800
+Subject: [PATCH net-next v14 2/6] net: wwan: t9xx: Add control plane
+ transaction layer framework
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-t9xx_driver_v1-v14-2-08ebc870ea94@compal.com>
+References: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
+In-Reply-To: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Jack Wu <jackbb_wu@compal.com>, 
+ Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, 
+ Shi-Wei Yeh <shi-wei.yeh@mediatek.com>, 
+ Minano Tseng <Minano.tseng@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Robert Yu <robert_yu@compal.com>, 
+ Jeff Chang <Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>, 
+ Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201942; l=4384;
+ i=jackbb_wu@compal.com; s=20260526; h=from:subject:message-id;
+ bh=shY3kDnZtaEvc4BMt0zSFQSsD5CeUMBH2ILvOLLuGwo=;
+ b=nbvTAmwlbUZ80klkrPkjkOMA6DOtLO/3qUFtJ1MONiy8X8hiH8bdCbyfRbzvEEbqD4mEL2BnY
+ CBs3ecu1jwNBlpmUWju0Dh+iVL5F0KOc1r8QRDv+m5bhiUzdeW7DBIc
+X-Developer-Key: i=jackbb_wu@compal.com; a=ed25519;
+ pk=VH1prTWixNl8OEUPPSfII3p46MzJpQN8J3+ecE1tZXg=
+X-Endpoint-Received: by B4 Relay for jackbb_wu@compal.com/20260526 with
+ auth_id=793
+X-Original-From: Jack Wu <jackbb_wu@compal.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,59 +121,172 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jackbb_wu@compal.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+From: Jack Wu <jackbb_wu@compal.com>
 
-The R-Car X5H clock domain callback uses of_clk_get_from_provider() to
-obtain clocks used for power management, so the latter show up as
-"deviceless" in the consumer column of the clk_summary file in debugfs.
+Introduce the control plane and transaction layer framework
+for the T9XX WWAN driver. This patch adds the core data
+structures (mtk_ctrl_blk, mtk_ctrl_trans) and initialization
+entry points that subsequent patches build upon.
 
-Fix this by using of_dev_clk_get_from_provider() instead, letting us
-pass the consumer device, too.
+The control plane block (ctrl_blk) starts out with only the
+device back-pointer and an opaque pointer to the transport
+context; later patches add the port layer and FSM hooks to
+it. The actual DMA engine and TX/RX service
+implementations are added in subsequent patches, and
+mtk_ctrl_init() and mtk_ctrl_exit() get their first callers
+there, in pcie/mtk_trans_ctrl.c.
 
-Sample clk_summary change snippet on R-Car X5H Ironhide:
-    - hscif0 1 1 0 0 0 0 50000 Y deviceless      of_clk_get_from_provider
-    + hscif0 1 1 0 0 0 0 50000 Y c0710000.serial of_dev_clk_get_from_provider
-
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Jack Wu <jackbb_wu@compal.com>
 ---
-This depends on "[PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI
-remapping support"
-https://lore.kernel.org/080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be/
-
-v2:
-  - Add Reviewed-by, Tested-by,
-  - Add "of_"-prefix,
-  - Fix clk_summary change snippet,
-  - Update dependency.
+v14:
+  - No change
 ---
- drivers/pmdomain/renesas/r8a78000-mdlc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wwan/t9xx/Makefile              |  1 +
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.c      | 45 +++++++++++++++++++++++++++++
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.h      | 19 ++++++++++++
+ drivers/net/wwan/t9xx/mtk_dev.h             |  3 ++
+ drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h | 15 ++++++++++
+ 5 files changed, 83 insertions(+)
 
-diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
-index 66192afb627d4ee0..8f65b9511d4bf044 100644
---- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
-+++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
-@@ -232,7 +232,7 @@ static struct clk *scmi_get_clk(struct device *dev, struct device_node *np,
- 	if (fw_id < 0)
- 		return NULL;
+diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makefile
+index 0eb5fb1be0e2..65b3c1f70c36 100644
+--- a/drivers/net/wwan/t9xx/Makefile
++++ b/drivers/net/wwan/t9xx/Makefile
+@@ -3,4 +3,5 @@
+ obj-$(CONFIG_MTK_T9XX) += mtk_t9xx.o
  
--	clk = of_clk_get_from_provider(&scmi_spec);
-+	clk = of_dev_clk_get_from_provider(dev, &scmi_spec);
- 	if (IS_ERR(clk))
- 		dev_err(dev, "Cannot get SCMI clock %d: %pe\n", fw_id, clk);
- 	else
+ mtk_t9xx-y := \
++	mtk_ctrl_plane.o \
+ 	pcie/mtk_pci.o
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+new file mode 100644
+index 000000000000..b755b6f03a72
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#include <linux/device.h>
++
++#include "mtk_ctrl_plane.h"
++
++/**
++ * mtk_ctrl_init() - Initialize the control plane block.
++ * @mdev: Pointer to the MTK modem device.
++ *
++ * Allocates and initializes the control plane block
++ * associated with @mdev.  Runs once per bind; the allocation is
++ * devres managed and is released at unbind, not by
++ * mtk_ctrl_exit().
++ *
++ * Return: 0 on success, -ENOMEM on allocation failure.
++ */
++int mtk_ctrl_init(struct mtk_md_dev *mdev)
++{
++	struct mtk_ctrl_blk *ctrl_blk;
++
++	ctrl_blk = devm_kzalloc_obj(mdev->dev, *ctrl_blk);
++	if (!ctrl_blk)
++		return -ENOMEM;
++
++	ctrl_blk->mdev = mdev;
++	mdev->ctrl_blk = ctrl_blk;
++
++	return 0;
++}
++
++/**
++ * mtk_ctrl_exit() - Clean up the control plane block.
++ * @mdev: Pointer to the MTK modem device.
++ *
++ * Clears the control plane block pointer. The allocation
++ * itself is managed by devres and freed on driver detach.
++ */
++void mtk_ctrl_exit(struct mtk_md_dev *mdev)
++{
++	mdev->ctrl_blk = NULL;
++}
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+new file mode 100644
+index 000000000000..16b60eeb0aaf
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#ifndef __MTK_CTRL_PLANE_H__
++#define __MTK_CTRL_PLANE_H__
++
++#include "mtk_dev.h"
++
++struct mtk_ctrl_blk {
++	struct mtk_md_dev *mdev;
++	void *ctrl_hw_priv;
++};
++
++int mtk_ctrl_init(struct mtk_md_dev *mdev);
++void mtk_ctrl_exit(struct mtk_md_dev *mdev);
++
++#endif /* __MTK_CTRL_PLANE_H__ */
+diff --git a/drivers/net/wwan/t9xx/mtk_dev.h b/drivers/net/wwan/t9xx/mtk_dev.h
+index d969a04d4413..fe2cd8c95719 100644
+--- a/drivers/net/wwan/t9xx/mtk_dev.h
++++ b/drivers/net/wwan/t9xx/mtk_dev.h
+@@ -26,11 +26,14 @@ enum mtk_dev_evt_d2h {
+ 	DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD	= BIT(6),
+ };
+ 
++struct mtk_ctrl_blk;
++
+ /* mtk_md_dev defines the structure of MTK modem device */
+ struct mtk_md_dev {
+ 	struct device *dev;
+ 	void *hw_priv;
+ 	u32 hw_ver;
++	struct mtk_ctrl_blk *ctrl_blk;
+ };
+ 
+ #endif /* __MTK_DEV_H__ */
+diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+new file mode 100644
+index 000000000000..1827cb1d4959
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#ifndef __MTK_TRANS_CTRL_H__
++#define __MTK_TRANS_CTRL_H__
++
++#include "../mtk_dev.h"
++
++struct mtk_ctrl_trans {
++	struct mtk_md_dev *mdev;
++};
++
++#endif
+
 -- 
-2.43.0
+2.34.1
+
 
 
