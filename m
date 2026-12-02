@@ -2,127 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C762C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:13:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155DE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bC6+kNGl;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ksbDO9ue
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S+d6U1rP;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=DuafKe2X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vX8O1z/wCsK0a/QkbFQbFW/W6xGdJHLpiEg+LyQ27h0=; b=bC6+kNGlAIp1ZZ
-	ZhhKa7I0Na+Hc6d6ImNDkX6/bD5vjzCjfVZtxXaCLSkwW41xPn/9lVdiuEOjv2Ahz6EqYmqswMrLv
-	HU05C27OknblTLzOpGEXY73nR8LWS8t/moJhXQeJXpdxu08/GUtbRTh1Ff+Stu3AE0d8YDNoxeO0y
-	X/9RHj5yBbShixD1jCZHgPQb5w9H/2wfPQ3fyp3pSh0I0b72YY2l/dZRuBIQIrbTWyXRdo5ajxhnr
-	Sy2+5DQ+v4EDRoYhofRsFxkVxPrBuRWvk7Io6GYffW84PnSlqYQgmJSlQEWo2gjxfmm7wXgWHMQPv
-	JmauHK6rYrBs8lqjMYEg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pYikvEN+VeuLgr6NtAUo1UF7LPe9+L8T7qdDY184u+E=; b=S+d6U1rPnxRRo5bUTaooJwQR0L
+	pYv7DkVIaNdGeQLxdXUGSGnaMdPJkfeeIWCAzm6vThy7ClmiWVIsG9l90TQDwEsN5U4g+3q0Ci0pK
+	VmF5mba/KTa/b+KuiPvtcWNm8WRvoIuFpCqQax9mWacPh4kEH9xQr4iauu0fxQIehKWtiYEUeaWTc
+	IELAJkTnd629oM91mxtS7x7+jC7gVbCLbIbvPDzgAP+Aoio9MhCSAjWJGHL//tKep1UuUAaQDJ8Wf
+	vt4dY39hzpTaLl/mIv4P6eKMloAXCYLM3jQWOptr2VPv7gW/czMUtsBLI8A8Rf0t/JS0zKf4LkRX+
+	wiGeG1kg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmfr-0000000C2fa-1nWJ;
-	Wed, 02 Dec 2026 15:55:16 +0000
-Received: from mail-norwayeastazon11013022.outbound.protection.outlook.com ([40.107.159.22] helo=OSPPR02CU001.outbound.protection.outlook.com)
+	id 1xYmyA-0000000C7Im-0IMC;
+	Wed, 02 Dec 2026 16:14:10 +0000
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmfh-0000000C2eM-45o6
+	id 1xYmy3-0000000C7Go-3ZUc
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:55:07 +0000
+	Wed, 02 Dec 2026 16:14:09 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iP1PsNWDMqC6y2vjs9QVneOHzlhjuOHND8rSOjKUEhRxiRfc1aC9RwKP88OXfWtylgzZ8oaZa66TzvYgdbeVQahGzdbfK25EYO6JYcCqV5PXnQKtVdYeAXKbWrvepSHZCn5eeVRF0VfboVz7QYns/zf9ZtxeAWqzQeOSkg2PC+OMcmdZ6ajKvxbupvD7m5vgW/mn8NBZO8nbKgldevOgQKd4G457SU3ix15u1PH+IP62Q1NFingh7rJosD/af7O3xotgK+oGfEc8JYZgOHbqB+UR15bpVR2lCtLBJBziAvOFeb/EK3nxaDPf8CavNjV66rFT4vsBWWO/WhEWV1SpVg==
+ b=C8byVRu4yvf7t/OjfD3os57NSnSbe2fu2zy3KmkHT3glmLnVFRzjPEbs/vXIxJM2XJT1a4SgozfvOfY0QYni3wKHNAUenWjjkszZ2kEqqUY1yPmWrDcgOkKD7OHXutE2Z4uxKSlLT4YCqarou/nimwN/KldCF11WhD95EMqAW4Rz1PPYXtSX/bO51FAQjcCE0WhRTvk3BbnaL+Ex8eWrXxwC9UQwjkY4R+SOXTgxB5TB9KeqOC74/iqIONhsIg/eAD4kmZwTiWf2rxwe0WAYm+nQpjRxIBSLv/uvV711tPyIWvcyw6qq6Li6qsBdkdc/UhH2TTv/I+7PWTtVw66mKA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vX8O1z/wCsK0a/QkbFQbFW/W6xGdJHLpiEg+LyQ27h0=;
- b=YO6bTdne+LD3jL2gwCk+PwwKFKs22hwuPoZjHoJVhJ0SO6e1FkwbEem+GN+7x+cz/g2oju0BETSDkLH9jm59J91c+wr/T0WaX/+wKf1vUu4+SSI6wjU3oz5oaUqZVf4QxdhRt4Z0oUPyyon30BAsxQNO7Lx4uj5FBzRlE54ggNMEDfHOl7sZKZXOCj1US2URitXOImeVx5X59rOZNFpFzhqFzjpT3w9x+MDvu9WNdIIMGPPC9cKLrZpvGgiamgjF4kxX+hxSF6gws/En5oy62HysAi6rVcwlGz4dn2QTW5YOLX45Z1WHTF56K2ImFO1gG0FUTUa3CCYx1zNyDYfxnQ==
+ bh=pYikvEN+VeuLgr6NtAUo1UF7LPe9+L8T7qdDY184u+E=;
+ b=NKjcVpiylFlD/tnPv7Z4UV8jr9Q4u1hftvhJRAs9BpLqXOlrbadY3rHbE3/HbRLpP136810wrRU6VCuOCuCPaqOia//zM65g82FkdP9onn8ZCwYVo5QyMJC2324IT9N6axqunpQp8O6XZYuE/W8F5c9fd9ExuD6EaL+3bHCubESrI35/BxIahdx+jDeFM5KoiQNDv3TDLMoex0nqQTWvr8g3E3MtCk88BjMGwSBh+r+rnjdaDdeQB3Ow/4sFzXBM588Hob6sflRuULdzM6AADINTew+7I+kDEVQCG5Cl6v7NR1JsWVdbUiOy2WnnM02Z9ibhitMeM/s+8NYwH4cbNw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=gmail.com smtp.mailfrom=foss.st.com;
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vX8O1z/wCsK0a/QkbFQbFW/W6xGdJHLpiEg+LyQ27h0=;
- b=ksbDO9ueYy7sDQfj1PcG64jX4MO57n7RtEzV3+PYIvgXl6GcO0H+i88wtL0LSq9273B1ZJ2Lep6re/wl9UYlM/ntIDajxxRV9R4ERNS5T49ptQ7g8sLyddbMF/lmcdc6KHC2gDpyHU9x55EN7Sj1C4O899WrNnYvVuuuvw0g00/tLvGcvmUtIY7v6u/H+BmBsLCwrHlv92APBBUVGriDBW1wfg1C7dwydTord+4YoTFBna3N7hhP/vxVZUGWFT5KVjA47KCv6IMf+hqjswKf3+MGsnGMYYpYyK+SA2oOuOuyB/4FnpabErzMztbul0gg5e4sVN4p8/mEJmMSX38DrA==
-Received: from AS9PR05CA0279.eurprd05.prod.outlook.com (2603:10a6:20b:492::11)
- by VI1PR10MB7877.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:1bc::19) with
+ bh=pYikvEN+VeuLgr6NtAUo1UF7LPe9+L8T7qdDY184u+E=;
+ b=DuafKe2XyvkXZk5d6rpkUIsLwgKpiC5DVF4XpMvN8+l4WGDWlIulVmUqWkqHO+L+QUe187khvlgM5/mRhxEXYnK4PHuUMwWwp30Uc4nyeWWp5p2kT7Ag5nWaIzAD9mDmtgSgxQpOV3mQOE5WCElR05A1mMne6gqaTX9FaQ7cQu3ofY9s+5jycZIJgSeJOQa1eCzYiw8+03zjYhVwIpJHhBdQDSIfx52zQYa0plGz63p+V+5XW+jt1IQkyjuwrL9BgcqkZtgHmjctvhaCQbKjrF3jXhwIMsWeB2scfmzIRLdew6z0R93OKSRAp1vDTuS4kgRXTWx2HME3M94etau7YA==
+Received: from GV3P280CA0043.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:9::7) by
+ AS8PR10MB6867.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5b6::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:54:57 +0000
-Received: from CPH1EPF00000523.eurprd05.prod.outlook.com
- (2603:10a6:20b:492:cafe::61) by AS9PR05CA0279.outlook.office365.com
- (2603:10a6:20b:492::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Wed, 2 Dec 2026
+ 16:13:55 +0000
+Received: from WA1PEPF000099D2.eurprd04.prod.outlook.com
+ (2603:10a6:150:9:cafe::aa) by GV3P280CA0043.outlook.office365.com
+ (2603:10a6:150:9::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 15:54:57 +0000
+ Dec 2026 16:13:54 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- CPH1EPF00000523.mail.protection.outlook.com (10.167.241.134) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ WA1PEPF000099D2.mail.protection.outlook.com (10.167.242.26) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:54:56 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 16:13:54 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 16:56:02 +0100
-Received: from localhost (10.252.9.7) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
+ 2026 17:14:59 +0100
+Received: from [192.168.8.15] (10.48.87.124) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 16:54:43 +0100
-From: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-Date: Wed, 2 Dec 2026 16:54:24 +0100
-Subject: [PATCH v2 1/2] clk: stm32: add support for a parent table in the
- muxes
+ 2026 17:13:52 +0100
+Message-ID: <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
+Subject: Re: [PATCH 01/12] pinctrl: stm32: Validate npins against
+ STM32_GPIO_PINS_PER_BANK
+From: Antonio Borneo <antonio.borneo@foss.st.com>
+To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>, Fabien Dessenne
+	<fabien.dessenne@foss.st.com>, <linux-gpio@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+CC: <stable@vger.kernel.org>
+Date: Wed, 2 Dec 2026 17:13:52 +0100
+In-Reply-To: <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
+References: <cover.1796203691.git.lee@kernel.org>
+	 <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+User-Agent: Evolution 3.48.4 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-ups_mp13_clk_rng-v2-1-269dd27234c4@foss.st.com>
-References: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
-In-Reply-To: <20261202-ups_mp13_clk_rng-v2-0-269dd27234c4@foss.st.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>
-CC: <linux-clk@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	Gabriel Fernandez <gabriel.fernandez@foss.st.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226881; l=3148;
- i=gabriel.fernandez@foss.st.com; s=20261013; h=from:subject:message-id;
- bh=sjsy0hbz2BlMItXTUHiuEVEtyDwFxUPydn45rxx9fVA=;
- b=2/vU2xUAmrjp6bzqgZmGN/4gOgaaeP6CoNSkv7Z+Rtp3Ct9P+XLimjSWlvvM5mVCX9YE2XCUi
- 5VHu5ucnAYnDnMDBNCM8HDPZ2C1n04no9UHKTeMyT6A9VlyIrkeTehz
-X-Developer-Key: i=gabriel.fernandez@foss.st.com; a=ed25519;
- pk=BVZE1QjIfcrviw9RyyOGQGGsg9CNbaxyjYn9pAlkNyQ=
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF00000523:EE_|VI1PR10MB7877:EE_
-X-MS-Office365-Filtering-Correlation-Id: 638d5cfa-d8e4-4e7d-aa9d-08df508c9d14
+X-MS-TrafficTypeDiagnostic: WA1PEPF000099D2:EE_|AS8PR10MB6867:EE_
+X-MS-Office365-Filtering-Correlation-Id: 45f25fd9-0ff2-466a-1649-08df508f42cc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|36860700016|376014|82310400026|23010399003|10067099003|11063799006|56012099006|261021121427099003|261026121527099003|261009223027099003|261102123227099003|261021123027099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: X//Lefgm3cRp9ANkITQY73IdK2uRGuEH2aCbvGT36Fmq9ey81xlQrZkO2PTHVwxv/aZHqcsp3ydLleMlHQSi9e1jfzFuKqkbMtPjwEJ6GsBiVriV38myAm2Mnlu7oPMK8iulgDs0YptVmtFu6IolWSN/Kjxnrf9xjiG3QNjfsi7QXl7uBsm60G9Fh29dS3TX+fnf1fX6R2z7cOgUNJfMRC5SrYUdx29qmCUtDKOJXZs6fWwcUMre7jvFi8Ob5dSBvSVMg7lCXCkXfaBVkvm3iQIVtO8gQNjdTfHI5mYdrna5jDGC/jHKWYhq/jYrdw/0pS/LQSobQnRQxhMfHZq6Yrn7ifLlz8vyRZvVVCb+trEwRk2MIsECi7NLd7WBVkM8PbH7342kjpmRNIq3YjXrIe6gUK0RVf0vwDRzqbRT0Z0I9AoxywTkNIRahX5OLmbptxzmorJWFigpNYl5XwwymYl+rI8G3u4Z1hY+gHWGMM9Mar5hVMYT+4sf93i5EtBt3s1XaoJxC4SOkvfD8Et7sj5rdfJYOUzEcTCoiGxNnJIRLfoD7ehBUPO+HsxcYr6hHh8K9GzeI2xfV5kmwYA3aqJvx6yyTiJtPr4TzoMqHxkjd30Hr5xG6y2XO5HE6P6Y/IQ0kQJjTpAEaOTeE7besQXIlWRTQE1/FjnSXCNfq+HK2Yyr1eVUK04vUK8RaGxNbERvarUgsOrsCXf11iiqeA==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(82310400026)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261026121527099003)(261009223027099003)(261102123227099003)(261021123027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|4143699003|6133799003|18002099003|22082099003|13003099007|921020|11063799006|10067099003|56012099006|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: t+FnsNu8cREcff1M/B8SS3GzMoC7oZJ/SOg0k0IAh6wAmilC2ok4mUpVoa0TgQrvygSlQoZYs0zdBQVv57MgUnarI/rgY5vmnDJt81sWT4KA0sTqVHdbYkS7M33OptWDBjTb0GeUn314N53A4JvRERti9LLNgNEdvomd57LrMWLUfGTvkOdK9FRounYxVqcxtRqLhIzzS2Gc3DRI509QIQIuvp0hEY+qj9E8tBVjV5Z46EgtR0k9gxjGMhkCZkEUazYgj6ZxNZcMbl/1+hbZsZwvLJPFFqUyJ0NMqoRLycU/qJSD2hAWzakEMGinICxviW4GodHFPcpagKxlWnzX23x4ikQ2RL44bnC2xwJkJuJ0YLCO813UZP8+ExxS/DooYA8dLJJ/hI6+WEkyFvRgtopeHATRkWTcE0Y03z7V7K7z4sv3ZAguGNdBW7iZn/jrEsSv13pJ8APwHct8IWcdhHMBR76wpG/yAWiPGHejfdcuY131I1OjXYTYfyYbWgYdovYwrbFUYRPcbnBayiT+56ZBfbojtwbaD86Kcr/l6njwGJwCDEUCfPOhNy1RX7KbWKxTd9mfsdsoO5exaBrBifraq0MploqnbJhwnXo9BtmQ9bYlTea9xzD5s1p/IPrs1U1ZtG8qnd4ehKsfQDnbSa55gbqpzsMpo7eYSi9J3KX4Y78Gx0coVceDDdUDHyuk
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(13003099007)(921020)(11063799006)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: vYZpT1B5UOPZKX63ElASe630aKyMIb0iSG0T3c2DP4US5V2E4uaqphClloTm7zVsX0rviI33VZUUNUCt2GmyrU3dYfwDzZT3mIWe51bW+aYLbTUDeSi8yMxY6IwvEudYAYBXDIUdRuQaEI9qnmCbKTVMTkvOgokNy82iOzP6XoQj06gwuC9SJfsAlrCS+0xnBbmcSfqYvlQGBa828GCqOTrAFijEOjKkmUZbd2kVM8/TlKjXeGTIi9O64rk6O6E+Y/5AkodQoMCrf99wzIUaxTvidL4iiS0r6mztPn26S5COafGHdIEkb/mObiTnwPwJ3N9fhK6Ihf77Zw1B7d/NvC2uigPx7nX90/3P1txr4bZM2D1sPry2g4HWOPsBNY1/RZCttu7Ma7cfPih4UADzLBBWgH3pLCTWMzr4jPkkw9DTXXkUeAcDJD1841oZps8x
+X-MS-Exchange-AntiSpam-MessageData-0: WslZb2biAIdHb0tbRxEDunWYvXiibU6C/3mDgWKSjlamcEwevV8a0TzNWMtyzO0nl+jEMKFd83oiSMDPcmGeMXVNbrC+NB2yZOF4E3YXMEGS2CIGYyDyyNXyPLXl0PgAago/3omDOlwLuR774Q8ABskjacLA9zjojgcxxwGH/AbSpNG9q3mTabJ1Qqd9ZPXuRWrvzG0fdRSb3m1GYV7gcpSmqnKJ6Pd9xXuVPloSxQhyzWLupbpSB8RqMkb60EkTARKPmFoeJYqCkszPhoIs8nT2OVa0vvca+f91D250XPzPhUy8adqaI65NFQ7fTKpf1UJxrn89Pq+PlnODoafGOEjNdP5Gr5XtIIpZTlqNcuCByPJvzqsOjsFrRosPxUP0DrVrUE84sLP2b2CO8jYKEn2uQGu5jLHl10cYolssCRvPD+Qgo6mCKD8qbYLVa65C
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:54:56.9968
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:13:54.0106
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 638d5cfa-d8e4-4e7d-aa9d-08df508c9d14
+X-MS-Exchange-CrossTenant-Network-Message-Id: 45f25fd9-0ff2-466a-1649-08df508f42cc
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF00000523.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: WA1PEPF000099D2.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB7877
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB6867
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_075506_134471_945C2247 
-X-CRM114-Status: GOOD (  15.60  )
+X-CRM114-CacheID: sfid-20261202_081403_912291_4CCF50C4 
+X-CRM114-Status: GOOD (  21.91  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -134,98 +130,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some muxes have values of their selector field that are reserved and
-must not be selected, so the parent index can't always be taken as the
-register value.
-
-struct stm32_mux_cfg already has a table member that is not used by the
-muxes. Use it to translate between the parent index and the value of the
-selector field with clk_mux_val_to_index() and clk_mux_index_to_val(), as
-the generic clk-mux does. The table must have one entry per parent. When
-no table is provided, the behavior is unchanged.
-
-A value read from the hardware that is not in the table is reported as an
-out of range index, so the clock is seen as an orphan by the framework.
-
-Signed-off-by: Gabriel Fernandez <gabriel.fernandez@foss.st.com>
----
- drivers/clk/stm32/clk-stm32-core.c | 11 ++++++-----
- drivers/clk/stm32/clk-stm32-core.h |  2 +-
- 2 files changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/clk/stm32/clk-stm32-core.c b/drivers/clk/stm32/clk-stm32-core.c
-index edabc160a6f2..0c0a847d0e65 100644
---- a/drivers/clk/stm32/clk-stm32-core.c
-+++ b/drivers/clk/stm32/clk-stm32-core.c
-@@ -98,7 +98,7 @@ int stm32_rcc_init(struct device *dev, const struct of_device_id *match_data,
- 	return 0;
- }
- 
--static u8 stm32_mux_get_parent(void __iomem *base,
-+static u8 stm32_mux_get_parent(struct clk_hw *hw, void __iomem *base,
- 			       struct clk_stm32_clock_data *data,
- 			       u16 mux_id)
- {
-@@ -109,7 +109,7 @@ static u8 stm32_mux_get_parent(void __iomem *base,
- 	val = readl(base + mux->offset) >> mux->shift;
- 	val &= mask;
- 
--	return val;
-+	return clk_mux_val_to_index(hw, mux->table, 0, val);
- }
- 
- static int stm32_mux_set_parent(void __iomem *base,
-@@ -120,7 +120,7 @@ static int stm32_mux_set_parent(void __iomem *base,
- 
- 	u32 mask = BIT(mux->width) - 1;
- 	u32 reg = readl(base + mux->offset);
--	u32 val = index << mux->shift;
-+	u32 val = clk_mux_index_to_val(mux->table, 0, index) << mux->shift;
- 
- 	reg &= ~(mask << mux->shift);
- 	reg |= val;
-@@ -259,7 +259,7 @@ static u8 clk_stm32_mux_get_parent(struct clk_hw *hw)
- {
- 	struct clk_stm32_mux *mux = to_clk_stm32_mux(hw);
- 
--	return stm32_mux_get_parent(mux->base, mux->clock_data, mux->mux_id);
-+	return stm32_mux_get_parent(hw, mux->base, mux->clock_data, mux->mux_id);
- }
- 
- static int clk_stm32_mux_set_parent(struct clk_hw *hw, u8 index)
-@@ -459,7 +459,8 @@ static u8 clk_stm32_composite_get_parent(struct clk_hw *hw)
- {
- 	struct clk_stm32_composite *composite = to_clk_stm32_composite(hw);
- 
--	return stm32_mux_get_parent(composite->base, composite->clock_data, composite->mux_id);
-+	return stm32_mux_get_parent(hw, composite->base, composite->clock_data,
-+				    composite->mux_id);
- }
- 
- static int clk_stm32_composite_set_parent(struct clk_hw *hw, u8 index)
-diff --git a/drivers/clk/stm32/clk-stm32-core.h b/drivers/clk/stm32/clk-stm32-core.h
-index 4be103710e12..813d7e874f82 100644
---- a/drivers/clk/stm32/clk-stm32-core.h
-+++ b/drivers/clk/stm32/clk-stm32-core.h
-@@ -13,7 +13,7 @@ struct stm32_mux_cfg {
- 	u8	shift;
- 	u8	width;
- 	u8	flags;
--	u32	*table;
-+	const u32 *table;
- 	u8	ready;
- };
- 
-
--- 
-2.43.0
+T24gV2VkLCAyMDI2LTEyLTAyIGF0IDA5OjI5ICswMDAwLCBMZWUgSm9uZXMgd3JvdGU6Cj4gc3Rt
+MzJfZ3Bpb2xpYl9yZWdpc3Rlcl9iYW5rKCkgY29tcHV0ZXMgbnBpbnMgZnJvbSB0aGUgZGV2aWNl
+IHRyZWUKPiAiZ3Bpby1yYW5nZXMiIHByb3BlcnR5IGFzIGFyZ3MuYXJnc1swXSArIGFyZ3MuYXJn
+c1syXSB3aXRob3V0IGNoZWNraW5nCj4gdGhhdCB0aGUgcmVzdWx0aW5nIHZhbHVlIGZpdHMgd2l0
+aGluIFNUTTMyX0dQSU9fUElOU19QRVJfQkFOSyAoMTYpLgo+IEJlY2F1c2UgYmFuay0+cGluX2Jh
+Y2t1cFtdIGlzIGEgZml4ZWQtc2l6ZSBhcnJheSBvZgo+IFNUTTMyX0dQSU9fUElOU19QRVJfQkFO
+SyBlbGVtZW50cyBhbmQgdGhlIGhhcmR3YXJlIHJlZ2lzdGVycyBvbmx5IGhhdmUKPiAxNiBsaW5l
+cyBwZXIgYmFuaywgYSBsYXJnZXIgbnBpbnMgdmFsdWUgbGVhZHMgdG8gb3V0LW9mLWJvdW5kcyBh
+cnJheQo+IGFjY2Vzc2VzIGFuZCBzaGlmdCBvdmVyZmxvd3MuCj4gCj4gVmFsaWRhdGUgdGhhdCBu
+cGlucyBpcyB3aXRoaW4gMS4uU1RNMzJfR1BJT19QSU5TX1BFUl9CQU5LLgo+IAo+IEZpeGVzOiBi
+NjcyMTBjYzIxN2YgKCJwaW5jdHJsOiBzdG0zMjogY29uc2lkZXIgdGhlIEdQSU8gb2Zmc2V0IHRv
+IGV4cG9zZSBhbGwgdGhlIEdQSU8gbGluZXMiKQo+IENsb3NlczogaHR0cHM6Ly9zYXNoaWtvLmRl
+di8jL2J1Zy9saW51eC1lZmRmNmRhMS03MGIwLTRjNTYtYWRkOS0yYmM5N2E0YzE0MGQKPiBDYzog
+c3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IFNpZ25lZC1vZmYtYnk6IExlZSBKb25lcyA8bGVlQGtl
+cm5lbC5vcmc+Cj4gLS0tCj4gwqBkcml2ZXJzL3BpbmN0cmwvc3RtMzIvcGluY3RybC1zdG0zMi5j
+IHwgMTMgKysrKysrKysrKysrKwo+IMKgMSBmaWxlIGNoYW5nZWQsIDEzIGluc2VydGlvbnMoKykK
+PiAKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9waW5jdHJsL3N0bTMyL3BpbmN0cmwtc3RtMzIuYyBi
+L2RyaXZlcnMvcGluY3RybC9zdG0zMi9waW5jdHJsLXN0bTMyLmMKPiBpbmRleCBiZjE2ZTU4MTRi
+ZjguLjAxYzhhNjQ2ZDlhMCAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BpbmN0cmwvc3RtMzIvcGlu
+Y3RybC1zdG0zMi5jCj4gKysrIGIvZHJpdmVycy9waW5jdHJsL3N0bTMyL3BpbmN0cmwtc3RtMzIu
+Ywo+IEBAIC0xNjU3LDEzICsxNjU3LDI2IEBAIHN0YXRpYyBpbnQgc3RtMzJfZ3Bpb2xpYl9yZWdp
+c3Rlcl9iYW5rKHN0cnVjdCBzdG0zMl9waW5jdHJsICpwY3RsLCBzdHJ1Y3QgZndub2RlCj4gwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBiYW5rLT5ncGlvX2NoaXAuYmFzZSA9IGFyZ3Mu
+YXJnc1sxXTsKPiDCoAo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgLyogZ2V0IHRo
+ZSBsYXN0IGRlZmluZWQgZ3BpbyBsaW5lIChvZmZzZXQgKyBuYiBvZiBwaW5zKSAqLwo+ICvCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBpZiAoYXJncy5hcmdzWzBdID49IFNUTTMyX0dQSU9f
+UElOU19QRVJfQkFOSyB8fAo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqAg
+YXJncy5hcmdzWzJdID4gU1RNMzJfR1BJT19QSU5TX1BFUl9CQU5LIC0gYXJncy5hcmdzWzBdKSB7
+Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBmd25vZGVf
+aGFuZGxlX3B1dChhcmdzLmZ3bm9kZSk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gLUVJTlZBTDsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgfQo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgbnBpbnMgPSBhcmdz
+LmFyZ3NbMF0gKyBhcmdzLmFyZ3NbMl07Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqBmd25vZGVfaGFuZGxlX3B1dChhcmdzLmZ3bm9kZSk7Cj4gwqAKPiDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoHdoaWxlICghZndub2RlX3Byb3BlcnR5X2dldF9yZWZlcmVuY2VfYXJn
+cyhmd25vZGUsICJncGlvLXJhbmdlcyIsIE5VTEwsIDMsICsraSwgJmFyZ3MpKSB7Cj4gK8KgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBpZiAoYXJncy5hcmdzWzBd
+ID49IFNUTTMyX0dQSU9fUElOU19QRVJfQkFOSyB8fAo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgIGFyZ3MuYXJnc1syXSA+IFNUTTMyX0dQSU9f
+UElOU19QRVJfQkFOSyAtIGFyZ3MuYXJnc1swXSkgewo+ICvCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGZ3bm9kZV9oYW5kbGVfcHV0
+KGFyZ3MuZndub2RlKTsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gLUVJTlZBTDsKPiArwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoH0KPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqBucGlucyA9IG1heChucGlucywgKGludCkoYXJncy5h
+cmdzWzBdICsgYXJncy5hcmdzWzJdKSk7Cj4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqDCoMKgwqDCoMKgwqDCoMKgZndub2RlX2hhbmRsZV9wdXQoYXJncy5md25vZGUpOwo+IMKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgfQo+ICsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgaWYgKCFucGlucykKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
+oMKgwqDCoMKgwqDCoHJldHVybiAtRUlOVkFMOwo+IMKgwqDCoMKgwqDCoMKgwqB9IGVsc2Ugewo+
+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgYmFua19uciA9IHBjdGwtPm5iYW5rczsK
+PiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGJhbmstPmdwaW9fY2hpcC5iYXNlID0g
+YmFua19uciAqIFNUTTMyX0dQSU9fUElOU19QRVJfQkFOSzsKCkhpIExlZSwKCkkgYWdyZWUsIHRo
+aXMgY2hhbmdlIGZpeGVzIHRoZSBjYXNlIG9mIGluY29ycmVjdCB2YWx1ZXMgZm9yIHRoZSBEVCBw
+cm9wZXJ0eQoiZ3Bpby1yYW5nZXMiLCB2YWx1ZXMgbm90IGNoZWNrZWQgYnkgJ21ha2UgZHRic19j
+aGVjaycuCgpJIHRob3VnaHQgd2Ugc2hvdWxkIHRydXN0IHRoZSBEVCBhcyBjb3JyZWN0LCBhdm9p
+ZGluZyB0b28gbWFueSBjaGVja3MgaW4gdGhlIGRyaXZlcnMuCklzIHRoZXJlIGFueSBuZXdzIEkg
+aGF2ZSBtaXNzZWQ/Ck9yIGlzIHRoaXMgYSBzcGVjaWFsIGNhc2UsIGFzIGl0IGludm9sdmVzIGEg
+cG90ZW50aWFsIG91dC1vZi1ib3VuZHMgYXJyYXkgYWNjZXNzPwoKQW55d2F5LApSZXZpZXdlZC1i
+eTogQW50b25pbyBCb3JuZW8gPGFudG9uaW8uYm9ybmVvQGZvc3Muc3QuY29tPgoKVGhhbmtzLApB
+bnRvbmlvCg==
 
 
