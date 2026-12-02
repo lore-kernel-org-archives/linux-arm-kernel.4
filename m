@@ -2,87 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7743606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0AA606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WwXxX8LA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Yl0SyUjv;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rnvK5YlD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g4b8NdkK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6wQwYQH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+Z1a4uIXRplNLyL0VNXn6vBan1zhAYE4Crmb5H12vmU=; b=WwXxX8LAc3gmMo
-	5NJr+HhnrgH4XL+U9afGfeiNxg3nf3TF/nFEc2tF7HzKJOOdnLXCie6yHrv1168mBs6D3CscXx27R
-	sxRt86vLiveoDaOQOxBc2TXoq57JBBVCSh5Adz6gkAQkWZi0vt6CLvO55ZtKpzm1GsLsciJkdUOIe
-	oAuQocFfJ/VFnQUwoyrMBGfdDYDPxE6dm00p8Ln9xPDYUw91rMOVzWm/lTU5+6eUplCF5wV3op5U1
-	RDyfcYX7/JWBiC+IEtuZBWEXcH7x9jrwTYh0EEhlcDfU1oMGAoim7iK33STsBtDgwbQoVicE0ANRF
-	FH2lVGNqfxmoPx6iW9qg==;
+	List-Owner; bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=; b=g4b8NdkKdiYQDe
+	IZg6yYNfltFk7eLn7ea464lK+k1e5gbJ5N0VIUoxR0AZFAGm4b/xulH2OhGyB3JGHRU73kQLNiEKh
+	q9wj04w+GCL0aBq4b9yJwykIiDmfkep+a5doDSm5xE5Kfqh3KhpqsTM1OfqTIq4HjDMSTR45zoWIY
+	H9h+UECYRwmeIAOo1ae9c2xiAV76u6DPGzq9AQ30KoMY32Zn6vHsnbxWSr2C5SuHCbjciVqhB1+6T
+	3hOwt0818OuyRrfL2iT3lwClLIHRgxunxHU07W+mLl428JritXzAOSj4eD9e1xLlThP2k6zhrCikC
+	zdQFxdcnmws7qVoC8oNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjA9-0000000BRF1-3BRw;
-	Wed, 02 Dec 2026 12:10:17 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYhFJ-0000000B0ZO-2RQe;
+	Wed, 02 Dec 2026 10:07:29 +0000
+Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjA8-0000000BREC-3W0W;
-	Wed, 02 Dec 2026 12:10:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=+Z1a4uIXRplNLyL0VNXn6vBan1zhAYE4Crmb5H12vmU=; b=Yl0SyUjvmqmiqw2hBDjaD6nSX1
-	+iQErDLugRxy+KGBrFlH3hCUYw1oKyaBvk2n2dk4tV4X3PJ2DunFhz7c+KAPtWidOYeiYwCPlV1CJ
-	+xCbMyJ1V5GFPRocE0+kkWTM/xoMsjtagMzPMbSDb32LVnFMdlyCgNNL1yi//3qDS7ouQF7811ITt
-	oDO22VGBrDTDZ7gTIsjEl82gd0pVdSPx8/k4M6WNzmu4Izb+GHsQz50KUVANR8cj+xQ/ol64rUxJb
-	YIq04Q9L+QWjo6O74FWY5iCa0FC4PTDjPLUI7qKrtWplK0xCUSPbtCjT154PxAF3ZWUNaqrHeXl4M
-	8Yu7tL9Q==;
-Received: from foss.arm.com ([217.140.110.172])
-	by desiato.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjA4-0000000CFyr-2B3y;
-	Wed, 02 Dec 2026 12:10:15 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7B4721570;
-	Wed,  2 Dec 2026 04:10:07 -0800 (PST)
-Received: from [10.164.148.53] (MacBook-Pro-3.blr.arm.com [10.164.148.53])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E4C483F86F;
-	Wed,  2 Dec 2026 04:10:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796213410; bh=k1zYprFhbp6DIleOhJuNxIi6aaeTIV1qZQG4i3qZeo8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rnvK5YlDvGhonR8V5AqSRWu3rl+zYkQoOSfKwdHd1khGv39w2vxq8CyoQmrHv1Y91
-	 xp6md2yrMmBIBscWcpAbjFKlu0bMkKln7E80oauz1e00ZsmCPWb5FZvM/rd21bcmn7
-	 ZsZTlRU1S+LGwMSGdjQqalsE0B9AStRc/8gfmD6s=
-Message-ID: <634c3d35-857c-455a-b0aa-3bc14239dff2@arm.com>
-Date: Wed, 2 Dec 2026 17:39:58 +0530
+	id 1xYhFH-0000000B0Vc-0z1a
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 10:07:28 +0000
+Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c40e30c26a4so2379862366b.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:07:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206045; x=1796810845; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+        b=Y6wQwYQHaRXCW1rzYsXak4j1o1JFIvO9qaGq+RRXZcLFRc3sNgFjNkZVqcgxZXENvn
+         iECRF9m6VYEi0BxWNNwBTQ3w73ZjaW+S8LrsUqdM+IlonO6eO+DQ2hpkU892PQqfICeI
+         6gZWfR0k2VBWZp07XvmM/e2oRnJtpAgPRRwEPpYTyBuPHi/06yelJe6Cz6qUR/7mWSb2
+         y+P3fRMZPhBNXBuWCezJQiukP1/czkW0NHtk4SSesVM/hWRM5B8eRJQRD22xAM5DN9q7
+         n8nfg/1H9dKMROchxODIsrlHdBCIRHnORvqF/N/PwDnEKgEQThTDeCKjrDBWD7WJYfP2
+         dnLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206045; x=1796810845;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+        b=cfgQvFW73VzfPLS1C/7+hJ2v9W87u4aiz7faZrtY4MyPZwd1l4lHOqQoPNTq79JpTy
+         IB80hNHbrrGCYZNIvLgPSBLMMpQix+SIVC+eGjpykD9lVXts6Q+RtreuX+v5IsYAQdpa
+         ERfpx6GWJinO9X2YMiWudzPBKN89Hc7va7NwHRx8Lb4PAfk/K3O7byqGF/tEygA8UaPh
+         tHM59nOqYhtWfScomWdu8HEjAh0EGE/Q8y2cUyhma1mQL85p7ic4oLtQwJtZQTXDaN3D
+         QRLlLqFJypXZ9DPdB9wsbgCZQbQN1fYD3NKe9f5B9tHZ+pnJ9vfWwByH2yyzZkLk5bBW
+         oSwg==
+X-Forwarded-Encrypted: i=1; AL+hErHS2XjQnvMKeOO7OOA8IQT7nCyg9lG6j+b7VKANrb43H7Hi9pVJ8mAzZRyYq0q2OZXMLl6e9srjjNvAlQrApW5q@lists.infradead.org
+X-Gm-Message-State: APuU4Z+jR+2xc0pnnyVVzyphnhPjtBeSnT+1SV29vNU4o8N+Ouar2gSp
+	jHQwNJ4//XoPckXNiL8M9fVA1wxYrLOs12O4gbBfP0fjehBctJq2BDnk
+X-Gm-Gg: AZFdTZeQu0fL13512mUiITRfIeaStBVCWEz2edxd/hZrZ0bj23mrNKp+HPXkyAnfbcK
+	O/sGzcDdRCvF2lXluC2//I3wVRSzgHoWwRPiUBSdFZKTCo6IvFe9sSxD24X+i0A+ZeHhnDFZisr
+	kp/5v6raPCgMs9qKd2tzO4UBi2WOafN1A2Ozzg/YM1A0sSFvXq1O5qQHC8ThwrkHJvaFbhq3J8S
+	QX4IRVToH+EVQ1ewyEgh7pKnMBlS2mVLrmSbKDmRXZi/sixBDD54gO2l9x8eZohSCvfApPaEw4e
+	OGX4IxUoI55yXPExxaQTJLqEfJcrfxCL7EerHrLZdT4sLMZjvElP70ce2p82zAX5CSfEN51m6y6
+	+K56RYE7rzyCs0dkAHbMr7LEj5s9luNkI/6MOnWBrhdqLD9E5cYqg1WotsBXwsnWsEWcwh/aJ1N
+	E5IUD3SrEmGyKO22h4S0zj3UODZXFhteb4UJWGiq4Nuo6oVAsYI3JoZ/kgdHGiZ/wCp+CKkWcOC
+	1mhhSRrjT77Qpvg3onU4smbRzKRA/UfrB2OWI90vg4ZdMrnTNcjKM1W7Pw1dxn5ZCHsO4V1abMd
+	a9D8cypcBXZXh88NNSwXgLDk8s75aquDkVvI6rYnIOA3IkQeUCT4S3nflKvfXTfU0Wo=
+X-Received: by 2002:a17:907:7b8c:b0:c42:4557:4532 with SMTP id a640c23a62f3a-c51317e487bmr3186028466b.5.1796206045011;
+        Wed, 02 Dec 2026 02:07:25 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:07:24 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexey Romanov <romanov.alexey2000@gmail.com>,
+	Jose Nieto <jnieto.alaber@gmail.com>
+Subject: [PATCH v15 01/35] dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt lines
+Date: Wed,  2 Dec 2026 11:06:40 +0100
+Message-ID: <20261202100714.115460-2-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/4] mm/vmalloc: Reduce memory usage and speed up huge
- vmalloc
-To: Wen Jiang <jiangwenxiaomi@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org
-Cc: Barry Song <baohua@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- David Hildenbrand <david@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Leo Yan <leo.yan@arm.com>, Xueyuan Chen <xueyuan.chen21@gmail.com>,
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
- kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Wen Jiang <jiangwen6@xiaomi.com>
-References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_121013_301424_6C1BB391 
-X-CRM114-Status: GOOD (  31.42  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261202_020727_345862_EE08C10A 
+X-CRM114-Status: GOOD (  13.70  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,182 +113,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
+GXL and newer SoC's uses the DMA engine (not blkmv) for crypto HW.
+Crypto HW doesn't actually use the blkmv clk. At RTL level, crypto
+engine is hard-wired to a clk81 (CLKID_CLK81). Drop clock-names
+field from schema: name "blkmv" is invalid and "clk81" is confusing
+and sounds like something global.
 
-On 02/12/26 2:42 pm, Wen Jiang wrote:
-> From: Wen Jiang <jiangwen6@xiaomi.com>
-> 
-> Huge vmalloc (VM_ALLOW_HUGE_VMAP, used by kvmalloc() and vmalloc_huge())
-> has two problems:
-> 
-> 1. The size is rounded up to the mapping size. On arm64 a 2.1MB
->    kvmalloc() backs 4MB, and an 8.1MB one backs 10MB. Besides the wasted
->    memory, every extra page has to be zeroed on allocation (with
->    init_on_alloc or __GFP_ZERO) and freed again by vfree(), so
->    allocation and vfree() are also slower.
-> 
-> 2. If a huge page allocation fails halfway, e.g. the first 2MB block
->    succeeds but the second does not, everything obtained so far is
->    freed and the whole area is allocated again with base pages. The
->    time spent on the first block is wasted, and smaller block sizes
->    such as arm64 CONT_PTE are never tried.
-> 
-> This series allocates and maps an area level by level, e.g.
-> PMD -> CONT_PTE -> PAGE on arm64, keeping what was already obtained,
-> and stops rounding the size up, so an area can mix block sizes:
-> 
->   2.1MB area on arm64 (not to scale):
-> 
->   baseline, 2MB blocks available: 4MB used, 2 TLB entries
->   +--------------------------+--------------------------+
->   |         2MB PMD          |  2MB PMD, 1.9MB unused   |
->   +--------------------------+--------------------------+
-> 
->   baseline, 2MB blocks not available: 537 TLB entries
->   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
->   | | | | | | | | | | | | | | | | | | | | | | | | | | |
->   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
->                     537 x 4KB PTE
-> 
->   this series: 2.1MB used, 11 TLB entries
->   +--------------------------+------+-+-+-+-+-+-+-+-+-+
->   |         2MB PMD          | 64KB | | | | | | | | | |
->   +--------------------------+------+-+-+-+-+-+-+-+-+-+
->                               CONT_PTE  9 x 4KB PTE
-> 
-> Patch 1 extracts the mapping into vmalloc_area_map_range(), so that
-> an area can be mapped in several runs.
-> 
-> Patch 2 adds an internal VM_HAS_HUGE_VMAP flag. A mixed area has a
-> page_order of 0, so vrealloc() and is_vm_area_hugepages() use the flag
-> to tell whether the area has any block mappings.
-> 
-> Patch 3 falls back level by level. Each level takes as many whole
-> blocks as fit the remainder, and since the level only goes down, every
-> run stays aligned for its shift. It builds on the vmalloc batched
-> mapping series [1].
-> 
-> Patch 4 stops rounding the size up, except for VM_REQUIRE_HUGE_VMAP.
+Also, GXL crypto IP isn't connected to the second interrupt line.
+This binding is useless, there are no users of this line.
+We must remove it from dt-bindings.
 
-Just for your note, I had tried this, but with a different motivation:
+Fixes: 7f7d115dfb51 ("dt-bindings: crypto: Add DT bindings documentation for amlogic-crypto")
+Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
+---
+ .../devicetree/bindings/crypto/amlogic,gxl-crypto.yaml | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-https://lore.kernel.org/all/20251112110807.69958-2-dev.jain@arm.com/
-
-Now that you are doing this, and with some vmalloc-vfree optimizations
-done in the past months, we may actually revisit "vmalloc-huge by default".
-
-
-> 
-> Results
-> =======
-> 
-> On RK3588 (Cortex-A76), pinned to one core with the performance
-> governor. vmalloc_huge() and vfree() are timed separately; each number
-> is the median of 2000 calls.
-> 
-> * Memory: a 2.1MB area uses 2.1MB instead of 4MB.
-> * vmalloc_huge() + vfree() is up to 1.9x faster, in proportion to the
->   pages no longer allocated.
-> * With simulated fragmentation, where the second 2MB block cannot be
->   obtained, vmalloc_huge() + vfree() is 1.4x-1.7x faster and the area
->   keeps its PMD and CONT_PTE mappings.
-> 
-> 1. Rounding up the size
-> 
-> Memory backing the area, with the mapping in 4K pages:
-> 
->   size    baseline            this series
->   2.1MB   4MB   (PMD 1024)    2.1MB  (PMD 512 + CONT 16 + PTE 9)
->   3MB     4MB   (PMD 1024)    3MB    (PMD 512 + CONT 256)
->   8.1MB   10MB  (PMD 2560)    8.1MB  (PMD 2048 + CONT 16 + PTE 9)
-> 
-> Time per call in us with init_on_alloc=1, lower is better. total is
-> vmalloc_huge() plus vfree(), from the same run:
-> 
->                   baseline              this series
->   size      alloc  vfree  total    alloc  vfree  total   speedup
->   2.1MB       143     43    186       76     23     99     1.88x
->   3MB         145     43    188      110     34    144     1.31x
->   8.1MB       376    107    483      304     88    392     1.23x
->   4MB         146     43    189      146     43    189     1.00x
->   8MB         295     86    381      297     86    383     0.99x
-> 
-> 4MB and 8MB are mapped the same way on both kernels and take the same
-> time, so splitting an area into several runs adds no measurable cost.
-> 
-> Time of vmalloc_huge() alone in us. zeroing is init_on_alloc=1 minus
-> init_on_alloc=0:
-> 
->               init_on_alloc=1    init_on_alloc=0        zeroing
->   size      baseline  series   baseline  series   baseline  series
->   2.1MB        143      76        3.8      3.2       139       73
->   3MB          145     110        3.8      3.8       141      106
->   8.1MB        376     304        9.0      8.2       367      296
->   4MB          146     146        3.8      3.8       142      142
->   8MB          295     297        7.3      7.3       288      290
-> 
-> Without zeroing, vmalloc_huge() takes 3-9us on both kernels. Zeroing
-> costs about 0.14us per 4K page on both, so the alloc gain comes from
-> zeroing fewer pages. vfree() does not zero; it costs about 0.042us per
-> 4K page on both kernels, so its gain also comes from freeing fewer
-> pages.
-> 
-> 2. Only the first 2MB block succeeds
-> 
-> A test hook lets each vmalloc_huge() call get only one 2MB block: the
-> first order-9 allocation succeeds, and every later order-9 or larger
-> allocation fails without calling the page allocator. The baseline
-> gets the first 2MB block, frees it and allocates the whole area again
-> with base pages. This series keeps the block and continues with
-> CONT_PTE.
-> 
-> Mapping of the area, in 4K pages:
-> 
->   size   baseline     this series
->   4MB    PTE 1024     PMD 512 + CONT 512
->   8MB    PTE 2048     PMD 512 + CONT 1536
-> 
-> Time per call in us with init_on_alloc=1, lower is better:
-> 
->                   baseline              this series
->   size      alloc  vfree  total    alloc  vfree  total   speedup
->   4MB         279     52    331      150     48    198     1.67x
->   8MB         468    102    570      309     97    406     1.40x
-> 
-> Without the hook, the same sizes take 189us and 381us in total (table
-> above). The baseline fallback costs another 142us and 189us: the first
-> block is allocated, zeroed and thrown away, and the whole area is
-> allocated again from base pages. This series stays close to the
-> no-failure time.
-> 
-> Testing on other machines and with real workloads would be very
-> welcome.
-> 
-> lib/test_vmalloc.ko passes, and a vrealloc() shrink test shows that
-> only areas without block mappings free their tail pages.
-> 
-> This series is based on mm-new.
-> 
-> [1] https://lore.kernel.org/all/20261107134953.748622-1-jiangwenxiaomi@gmail.com/
-> 
-> Wen Jiang (4):
->   mm/vmalloc: extract vmalloc_area_map_range()
->   mm/vmalloc: add VM_HAS_HUGE_VMAP
->   mm/vmalloc: try smaller block sizes before base pages
->   mm/vmalloc: page align huge vmalloc sizes
-> 
->  include/linux/vmalloc.h            |   7 +-
->  kernel/liveupdate/kexec_handover.c |   3 +-
->  mm/vmalloc.c                       | 124 ++++++++++++++++++-----------
->  3 files changed, 85 insertions(+), 49 deletions(-)
-> 
+diff --git a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+index 948e11ebe4ee..fdc39797a2a9 100644
+--- a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
++++ b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+@@ -20,20 +20,15 @@ properties:
+   interrupts:
+     items:
+       - description: Interrupt for flow 0
+-      - description: Interrupt for flow 1
+ 
+   clocks:
+     maxItems: 1
+ 
+-  clock-names:
+-    const: blkmv
+-
+ required:
+   - compatible
+   - reg
+   - interrupts
+   - clocks
+-  - clock-names
+ 
+ additionalProperties: false
+ 
+@@ -46,7 +41,6 @@ examples:
+     crypto: crypto-engine@c883e000 {
+         compatible = "amlogic,gxl-crypto";
+         reg = <0xc883e000 0x36>;
+-        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 189 IRQ_TYPE_EDGE_RISING>;
+-        clocks = <&clkc CLKID_BLKMV>;
+-        clock-names = "blkmv";
++        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>;
++        clocks = <&clkc CLKID_CLK81>;
+     };
+-- 
+2.47.3
 
 
