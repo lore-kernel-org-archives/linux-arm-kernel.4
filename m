@@ -2,144 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193A0606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:41:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11061606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jUHwjZh9;
-	dkim=pass (1024-bit key, unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256 header.s=selector1 header.b=LXmW3Zam
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=thUj504L;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QFyVnCon
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ImFWWDy6DeSnl7ZBduGG94ZbsazwFF73+VNmNgy/IPA=; b=jUHwjZh9mcE5UloECbqFnQZnnm
-	FHklhNe7INNEbne1oNh0C4Ah4CFJKtAY6si808ZaMqyxPYIe1Sa3pvyvyi8X2VTKu3MzJC7G+QqdM
-	xyahftjxuvUJHyHbKHUeUme/etyezkzRp7g4976/tgx9SP9zm68mkRBLFoTUTJsw5mQMjp3kxmiuh
-	pWAI+w0zEDtpjKN8VQQYzzOuQkso5CPHJDF6NNKlhNb7YM4UeTayIcYMk+pMWDUA0+RYkEqfd4NQP
-	Cnglna5qAWtVjcCl+7z3isFNn+5nOjU632R5KiRwLWutyD4sWoLvru1RSFSAdVX/inRYtl1d1VOtx
-	RPjvkweg==;
+	bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=; b=thUj504LIwcEfqt3z17U0meOLy
+	3t2t/blqMhZx3vKUJIh6AkhaZ+Zb6PAsQpr0YFb4fCEFH7cvhMHBd9xwsELGNYEjvCnQWvyEdBJvP
+	KWFACUzAca3r220ClDoN3naLW3ig4o1xpAJxW7GmQdc97hgOe4JXdhNAbIpr2LcgrLudTPS1Di2xe
+	KMIuzs5xoLq0AlpZX0U4Ai5bWfpPvMQ0eq5tS6VR+h0dgnDOoYFI/KT93aEWH7vIsPqhQH1x8R7qK
+	rNMhvLH8kfTOVQjTVoRQMW1x+aLux1pvdqqupNqr2MX0ldONWtpNEfE4iY4zKnbdjD0fQ5Tx03Vhf
+	zN6VNNog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhlu-0000000BCel-2m18;
-	Wed, 02 Dec 2026 10:41:10 +0000
-Received: from mail-francecentralazon11013004.outbound.protection.outlook.com ([40.107.162.4] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xYh8u-0000000AylA-3d7M;
+	Wed, 02 Dec 2026 10:00:52 +0000
+Received: from mail-ej1-x648.google.com ([2a00:1450:4864:20::648])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhlp-0000000BCbl-36W8;
-	Wed, 02 Dec 2026 10:41:08 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=un7XXiHKG/ZNyLsMk0mOtPuD7d6mH06TVk+/d/aTuscK4i3zkmA73Ph+uJIMpbDM2aHd+99X3CCDxzSWwy3NKzZdcPefED/hBLbL9wH0ZB4/PTlLRhR4bU2b6eimZrKvtmAmtGe7jqY3ykDH3rXUn8DfubdaWIbk24zjHZnmYvwM+3cwM+3HKoY/u93zX5HwHv+OISwTYjvFBNcajSxoBFgTrd3I2NmjrmkeBSYvttaaP+maIBEMZEl+9hY2Pc5xvLudPRV9FCWbOYfMPjc74Ut61wB0LKUpjlPUG2Y28y6XgLCXpNlyL5/X/TJekGqFqtAJ7vPVEW/HH0xZBP1oxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ImFWWDy6DeSnl7ZBduGG94ZbsazwFF73+VNmNgy/IPA=;
- b=cRowBa2+9kRBlcfky5Q8/9BMk8FLfXMWgu8nTce/9tlSAkR6NpPgjhZyYF/2XGgAfhxKJxfH64DV/vNTH76WMZRFcXUhMaqIQXpWopFwTTlBP5MSF3bjKQXJ3mrtgv1ZplrxSjO3LzkOyxrKj5i4ov5F+yXOjzS8faEzdMpIqdrhUwlXTfmP+f1RmRwoPMHQ1t4OSrVm65cilpERMs1IAbk+F4rK44ZDPXrNkxdNwSQI21GJcpmgVJuxYWtTvOWBN4BT0nmgCOAQ7FGmJgmFyJbvI/CC4vDqNW0QuyRwZxxmyKW1MyYKoSKdqFBguWCNP9dC3IxyvbWtTIzVs7lPKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=cherry.de; dmarc=pass action=none header.from=cherry.de;
- dkim=pass header.d=cherry.de; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cherry.de;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ImFWWDy6DeSnl7ZBduGG94ZbsazwFF73+VNmNgy/IPA=;
- b=LXmW3Zam87ROkdke4bNcy/h2oiOWNfEmFKOuNYu72SbHD5kVMQcR9DYinMCkBOqiQTjdb6JTgZCsvbC+4Zhbo5VLt68ZWjZXW5PvZJsG16l9bUaQB6iNmeGb2MfBnpLW190cQr1UC5rJHeU5QHqWrYIr7ZXvRBk811JZbV3TCX4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=cherry.de;
-Received: from PA3PR04MB11153.eurprd04.prod.outlook.com (2603:10a6:102:4ab::7)
- by PR3PR04MB7484.eurprd04.prod.outlook.com (2603:10a6:102:8d::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:40:57 +0000
-Received: from PA3PR04MB11153.eurprd04.prod.outlook.com
- ([fe80::6b02:c0eb:95a4:3c3d]) by PA3PR04MB11153.eurprd04.prod.outlook.com
- ([fe80::6b02:c0eb:95a4:3c3d%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 10:40:57 +0000
-Message-ID: <bb709032-e4b8-4bfe-ac08-899439d550b6@cherry.de>
-Date: Wed, 2 Dec 2026 11:40:55 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: rockchip: Add CD GPIO to Orange Pi 5/5B/5Pro
-To: Dang Huynh <dang.huynh@mainlining.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org
-References: <20261121-orange-pi-5-sdcard-v1-1-e431e7c46ba0@mainlining.org>
- <c6930807-24de-49c2-adcb-5dbbc3da0c45@cherry.de> <awpxYCW9N_tqAhiX@melt-pi5>
-Content-Language: en-US
-From: Quentin Schulz <quentin.schulz@cherry.de>
-In-Reply-To: <awpxYCW9N_tqAhiX@melt-pi5>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VI4PEPF000001CA.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:808:1::857) To PA3PR04MB11153.eurprd04.prod.outlook.com
- (2603:10a6:102:4ab::7)
+	id 1xYh8r-0000000Ayg2-2Cxy
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 10:00:52 +0000
+Received: by mail-ej1-x648.google.com with SMTP id a640c23a62f3a-c505ee61160so1209209166b.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:00:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796205646; x=1796810446; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
+        b=QFyVnConukBs2GOIf7hmRFHWcWmS6DTijr5JtI2Mn/nAC3lhLi/4VXX+vr94bHbCLR
+         4oIoblT8lnD9kt8k3cqlt07EEem6FasPclcekOI+v8hkg0ACBS8HW21476NxZ0N7Jjga
+         l12dzaH7j6d+MRX9kVbEIDKciJICqaHqe8PkAz+42rzdaKYQpEUtCl+lVCPDF1BQgU6A
+         b1EdcLQD4N2IfP8anV7Yulnokm4F/Id+2RxhxXNvBnjbo2vy1bPZWT8XpQg2FOjZeGG0
+         UK8ivhBr/l3yhgYMkgQEFwmGi2pJ9D3+bj7rFtX9evT0IgTywfyXckVbC76KOSFGoMdi
+         ToNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205646; x=1796810446;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=72U8IwQG90LcjDLWJFDfQqzlREXg4vPSgzJSwrS5OnM=;
+        b=GuVqN+kTycREwHeLqC32RDIXn/M0+La5Xxo/RSqx1ReIRi39Tl/j6cO9yayQFNMJ0t
+         +sBMN7NWLq7OFeeR2vHBR66a5H7mKjiLIob4AknaQ84+a9CQ5+qW1VvjaZ1bWOBBwkXq
+         n83DlK6bg8mYtc7A+ejaG3TZb55TEmJqrlzUU+3m9EX4D0pCKp8GE7jzTSSaBhMNw0Qr
+         XsHL1kPRd3SI3woxVQhkriOV/gDJI6oIozN2d27gPOrOgkFX3SBtq+Ev/GDkjo5KfOqO
+         Au1+65Q94n2frUtMruyeROIjABqStnUfEmbI+K5YQP5jDyh/z8SQHLnY/p+gpV6wpu6u
+         SYpA==
+X-Forwarded-Encrypted: i=1; AL+hErELdlyQSBgPs3/5CpNNPHE10OU/6OqJYW3FvqKSIcmMtXwjErNZIkqrxEEBVq1EXg8M+ReN9P1P4r5NeG6OgzZt@lists.infradead.org
+X-Gm-Message-State: APuU4Z+ewAVoFoKH0GmXIgB4iyzoc7fJcmf0AlTuuHd4WZhkdrP3dCyH
+	nJ1HkTGecA4w0HiBOVpTdP4sRUs2z6cJ2XfLwrieyoQvdQdyoqI+fZiKRivIFZdA7aifPhNswRD
+	C0z4353Z5kUdoI/u28Q==
+X-Received: from ejde23.prod.google.com ([2002:a17:906:817:b0:c3f:cc01:4b71])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:906:17c9:b0:c46:7ec3:fde7 with SMTP id a640c23a62f3a-c513a8920damr2531560266b.31.1796205645960;
+ Wed, 02 Dec 2026 02:00:45 -0800 (PST)
+Date: Wed, 02 Dec 2026 10:00:45 +0000
+In-Reply-To: <2vxz8q2fwhqj.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA3PR04MB11153:EE_|PR3PR04MB7484:EE_
-X-MS-Office365-Filtering-Correlation-Id: 245628d4-7043-488b-0545-08df5060bf51
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|10070799003|10067099003|56012099006|11063799006|261009223027099003|261026121527099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info: ZBwlZZmcSffDh7fi8y+MkPalr42z/3HKF577bxM57Uhm8VuipQLOfflYBa3XUPDU7z8HgSI7+yWcWyfH8xkDhTai8z7SFHhVWcckePCbJt8kRbQPFNci0aZHmAQdhjd9xLcxRvmS0yUv3loOD209dRyOjKejVFhB2YM/X4A3rwa4BP7cz/CvdvKFeB0q0l/IjYe7IFu+5jFevG9yca7IFMsVZBZaUnJhC2Q5IDADX9vC9xYlt8AFIkg7/XJrsz1FgMkuHZr9f9xOSc18Gdrj1/o4mKJudZteFpLy3igolVDFUovE6BO/1ZEJ1IE5ztwDpCFJf5VdPFJALBwYHLr9nbLrdO8UMs948EIjjkwTys3Jd55hXcALcTKLOQtZHvHBxMSEcMDU83qzIlyeYJ1zC4ZCZdIdOaUIMigyaQptWV/7bvuWcKC97yfs0xpmcsY0IrxAFXqJDow+N88zldk0cX4TzeJ+lWT0YeR2Gl/N6FgTl3/bcmGeFvPUg0KB+RZdQDM4HsRTwcwX05XkLKEHzgZHaXdK2lxEYzdNUyyYzZFVaQlg3ywdzKG6Q0OpPQ6NA9oJh9wPuE8+yreYRZOmpkS1VGxv4xHE0sBbl35D1pt4HACea8MzFdAJQ7IR9VCtijppz196fYSJoqtljgQU/PXpxb7aZLbvDyId+G4Vbdc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA3PR04MB11153.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(10070799003)(10067099003)(56012099006)(11063799006)(261009223027099003)(261026121527099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SUlzYmZMeGlvMDMyMnpNSU9aWmJ4THFZVDZNcDN3V21TOVhMOC9KT3JIWXpC?=
- =?utf-8?B?dnhaQzRSaTAvb2xFbElMZWxkVWd4ci9WUlNjdDVRdHZGWGo3VERLdElnU2RF?=
- =?utf-8?B?MlBHUHRNZjVqZUtmNFVHRUNFRFRYK3Z2WDcxVXJpajZuRVRIOUpHbFBkVlVI?=
- =?utf-8?B?cSt6YmM4TG4zR1kySEZpbUlseXE5VlJadjd6MFE0UnZGakNjendIWGlqYjBv?=
- =?utf-8?B?T0hxWG5iM3Rod3RPais5NCt6R1lmSUQzYmt0M25KSURIWm5Ka0RpNG1VZTQx?=
- =?utf-8?B?OFJ5cHFIbkFreU91N1U2RmJ4RDg0WFNBakxOUVRDalRnd3kyLzlMOG8xZTlm?=
- =?utf-8?B?U2V4R2lRNHNYOXF1NzN2OXNtL2VNdmF3QzVyc29YYWRmSiszZVdZczZPVzBU?=
- =?utf-8?B?MkhnbERhRUxaN2lUUG83RlJGK0dZSHlaNmk1bkdubWJsNDRBTmZpUCtkcHBm?=
- =?utf-8?B?Z2EzQVlqWHVsTFMxSkV0b3J6S2EzMGR4dVpDS29xNENOWkhldzNPcVExeTFV?=
- =?utf-8?B?NngyVUJQR0dJa2hqekZzN2gyeXgzZXlIUVAzNDZZRysyaWxnN0hmSDZtYUlk?=
- =?utf-8?B?RXJUT3BMNkMyMm9QVkdya3E4YWxZckRqS2JPUUd4OEEvam9nZDVCdDFrQjBI?=
- =?utf-8?B?aGo1QW5YdHNYMGR0V041eGhUWXIxTDFtdXA3RkxjcmN4c29OTk9GU0ZSOWFi?=
- =?utf-8?B?YTJrSlp5TXE2akFTZ1hlVXJzNENJbE9uTmZ1UlZUQTZ5ZzZ4eGVJK0FiS0Rv?=
- =?utf-8?B?M2FxUVJEaWxJVy96NG1tSXFGRGhUQ1hQejE3QWlja0ErM0I1aFhweHhhWWtq?=
- =?utf-8?B?VDFGdzlnM1MvOHdLU2lySE9WN0o1VmdwZGRLcEp6TExQQ0JGTEZRd3dNVVBo?=
- =?utf-8?B?dkRXRTRZajNveE1oY3l2UWV3MndqTDJINEVGanUwTGtzdXhhMGtSVmlQUGFs?=
- =?utf-8?B?KzJVMXRpRjE4Y09NZGo2Q0YzY3dlSDVxUDRUZjI4RExzaFU5RzN2Rzc4bUVx?=
- =?utf-8?B?cjZmckhpZlRiMVphdXdKN2NPNDI0RVE1N2c0RVNQWkpRMDI4NjJ6Ynl1TVlQ?=
- =?utf-8?B?Y2NtTmNOUWhML005aFRzYlNxdjBnd3NYV2NXNEVIeWNaVlJOcXFyNTlmQ1Qy?=
- =?utf-8?B?NXFzNnk3aXJVTHo5SkJRdnpXWlEyT1VOWEM3VHpnM2tDU1lJUEF0UFUvUHd6?=
- =?utf-8?B?VW4xTG9IcjhWdEI2dWhFTmhHdG1SSzJXT3Y4NWV6Y0s0NS9URDRaY0ZIOHBV?=
- =?utf-8?B?MEhMZVJYUFQwQXV0SWR6cmhFTW12RE51cXhXWHNUWHVmcldzNHJaOHE5cjZy?=
- =?utf-8?B?K2tpMkE3TkFEQm9FdVRPVFBhNTJkZU5Pb21aS2t4UlBzK1Vqelg5anBpRyt4?=
- =?utf-8?B?L0VKc0prMnBhUDdzNzZrTnhuamg1MWxYdFlNNUdGRHRrZ1pFQk5FQmI3a0h4?=
- =?utf-8?B?dGVMeHhKRVVyVUUrcEw0NzdueWFUOWJidUtSQk45K09tdGtIQXBFWENaMFJI?=
- =?utf-8?B?SkNpUWlRRUNrS2taSS9MODBBVlY3VkNXa01PVUxYWlhBMjhlam93NWVBYnNX?=
- =?utf-8?B?emZSeWZXSmF1eGtZakQwQzVCNVFRa2IrZU5qdHhqa2svUGhmb0puUnlCVXhV?=
- =?utf-8?B?RTFJdDNnUG5YWXFLNHA4OUtFUmg0YTVHdWltdTZ5ZU85MnEzOXVFTUdNMUxy?=
- =?utf-8?B?bGJhWVFBTG1XUCtxNEZYZGo5V0xtSXFJZzRvRFhxYjVXYmxYUDhMN0ZXbjZO?=
- =?utf-8?B?MHFseE9MWmozNDRPdjBNbUJmTmRlOTZSVEhJbThXRTZHS2V5aWFCM2hrV3Vl?=
- =?utf-8?B?eTlMS1AwRkRHczlEUFdyeXVydllRUUQvWit1NXBtMWgrWjR5Vmd3NXpzOHh0?=
- =?utf-8?B?R0RHbjBGNU02WExNSGhTSHFKS3lQRENJZ1pUbU5ObUIzOTdWU0ZzWlF4TnVl?=
- =?utf-8?B?dEdQQ3o3TUJuZGlVSkhKcXN0NjhINXNvUFNlaVhVazhpOTJqYmYrVUZ3Qkdm?=
- =?utf-8?B?UWg3RWh2TUh3OXhEK00rVGNlTUVaTTZPdEgyQnVrckRHWUI4L2xHVmg0WThX?=
- =?utf-8?B?K0loT09EZjlIMlVRY1JINUVhNHZyZDFZZTdFM214bEpwK055R3loY0JzWFBH?=
- =?utf-8?B?aEd5ZzBlalQ3Y3lFZDF3Z3FBZHp0cjRWenBLaXNOMGRRazd3RWJ6YjhsWjZS?=
- =?utf-8?B?OVgwMUE3VGdpL0dVdEJXM2JWeTRxSnVjQWlZZVoxNW9UMCtjMGZKUWp5NFNH?=
- =?utf-8?B?NVFNUGVXdzlWMjBQUExJWFNBMUQxeGd5MzBpTXN0Q0RDdC9tbFcrRUxBZ2Qz?=
- =?utf-8?B?UXpZb0EwZ3NQdER1QjlDcHBlU3NSMGdjYXJvQ0dBTFNpMS9nUmFLaXJCUEFh?=
- =?utf-8?Q?bqv1211lg5lndN16pyEQbtgiPzQhUloUILUNuIrJXBtch?=
-X-MS-Exchange-AntiSpam-MessageData-1: g5rLEz+NwdpCMQ+HTVSjXKTk1wi9vVkiRuw=
-X-OriginatorOrg: cherry.de
-X-MS-Exchange-CrossTenant-Network-Message-Id: 245628d4-7043-488b-0545-08df5060bf51
-X-MS-Exchange-CrossTenant-AuthSource: PA3PR04MB11153.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:40:56.9728
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5e0e1b52-21b5-4e7b-83bb-514ec460677e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8GTghZzcaoItLkn3VNc6wCEvLdugybjl/W5oP+9pwBxjfUf2y8em0gfCnogJblvwu/5lCp+WEo2Ti3Ih33HaI/FwkFCOUSGE2gMh5I8y1YM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7484
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-19-tarunsahu@google.com>
+ <2vxz8q2fwhqj.fsf@kernel.org>
+Message-ID: <9huzpkvk3stu.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 18/19] mm: memfd_luo: Add feature header to struct memfd_luo_folio_ser
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_024105_897360_15D429D6 
-X-CRM114-Status: GOOD (  20.51  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_020049_650025_60F2BEC2 
+X-CRM114-Status: GOOD (  16.66  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,74 +100,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Dang,
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-On 11/28/26 7:18 AM, Dang Huynh wrote:
-> Hi Quentin,
-> 
-> On Thu, Nov 26, 2026 at 10:56:12AM +0100, Quentin Schulz wrote:
->> Hi Dang,
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+>
+>> Precede each serialized folio entry in the preserved memfd folio array
+>> with struct kho_ser_hdr via DECLARE_KHO_SER so future per-folio memfd
+>> features can append fields to struct memfd_luo_folio_ser without breaking
+>> compatibility between adjacent kernels.
 >>
->> On 11/21/26 8:03 AM, Dang Huynh wrote:
->>> CD GPIO is currently not defined in Orange Pi 5, this breaks
->>> SD card hotplugging.
->>
->> That's not the issue. The issue is that the card detect signal is muxed in
->> the SDMMC_DET function (c.f. sdmmc_det in rk3588-base.dtsi) and that relies
->> on the SDMMC controller being powered on to detect such an event. This
->> cannot work when the controller is in runtime suspend, so we have a chicken
->> and the egg problem. The card detect should resume the controller, but it
->> can only work when the controller is running. Hence why we now go for the
->> gpio function (via cd-gpios) instead. See
->> c7a9549ce46e ("arm64: dts: rockchip: Switch microSD card detect to gpio on
->> Radxa ROCK 5 ITX/5C") for an example.
-> Interesting, I didn't know that the controller could do that. You learn
-> something new every day I guess.
-> 
->>> diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi
->>> index 2db6ee95e504..8fbb0ba19b74 100644
->>> --- a/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi
->>> +++ b/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dtsi
->>> @@ -282,6 +282,7 @@ &sdhci {
->>>    &sdmmc {
->>>    	bus-width = <4>;
->>>    	cap-sd-highspeed;
->>> +	cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
->>
->> issue: missing pinmuxing
->>
->> You need to configure the pinmux and pinconf for this pin (via pinctrl-0 and
->> we require repeating pinctrl-names wherever pinctrl-0 is modified).
-> pinmux/pinconf is already defined in rk3588-base-pinctrl.dtsi for this
-> exact GPIO. I guess this is in case when controller's card detect works?
-> 
+>> Allocate the preserved folio array using kho_ser_size(memfd_luo_folio_ser)
+>> per entry and initialize each entry feature header in
+>> memfd_luo_preserve_folios(). On the incoming path in
+>> memfd_luo_discard_folios() and memfd_luo_retrieve_folios(), validate each
+>> entry feature header with kho_ser_validate() and advance between entries
+>> using fhdr->size so entries written with a different feature layout are
+>> traversed accurately.
+>
+> No. The flags in each folio entry is a part of memfd's ABI. These flags
+> don't have an ABI of their own. If the layout of memfd_luo_folio_ser
+> changes, it goes in the memfd_luo_ser flags.
+>
+> Doubling the memory needed to preserve a memfd is not acceptable.
 
-The default pinconf is incorrect as it muxes the pin in function 1 
-instead of RK_FUNC_GPIO (function 0). What you need is something along 
-the lines of:
+Based on recent discussion in hypervisor liveupdate meeting, we decided to omit
+the kho_ser_hdr for collection entries and we will handle any changes to
+their ABI by their parent structure. So for pci_dev_ser changes will be
+handled by pci_ser feature header. and similarly memfd_luo_folio_ser
+changes will be handled by memfd_luo_ser which is aligning with your
+comment above.
 
-&sdmmc {
-     pinctrl-0 = <&sdmmc_clk &sdmmc_cmd &sdmmc_det_gpio &sdmmc_bus4>;
-     pinctrl-names = "default";
-     cd-gpios = <&gpio0 RK_PA4 GPIO_ACTIVE_LOW>;
-};
+I want to discuss on this approach, same I raised here [1]
 
-&pinctrl {
-     sdmmc {
-         sdmmc_det_gpio: sdmmc-det-gpio-pin {
-             rockchip,pins = <0 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
-         };
-     };
-};
+collection entry that are allocated by kho_block can easily be
+deserialized as kho block layer has entry_size that is also handed over
+by previous kernel hence the current kernel can deserialize those
+entries based on entry_size. There are no problem in this. (even
+rollback is safe as well)
 
-Cheers,
-Quentin
+Collection entries that are allocated by kho_vmalloc, are part of an
+array which resides inside a folio of order (= # of folios * sizeof(memfd_luo_folio_ser)).
+During time of deserialization, kho_restore_vmalloc will just give the
+array of pages (a folio) that should be deserialized in array of
+collection entry which is memfd_luo_folio_ser, direct type cast with +1
+in loop will not work as the size of memfd_luo_folio_ser might differ
+across kernel. So, Like I suggested to have collection entry size in the
+parent structure (folio_ser_entry_size) is acceptable design here?
+
+struct memfd_luo_ser {
+
+       ...
+       <kho_vmalloc ptr>
+       u64 folio_ser_entry_size;
+}
+
+~Tarun
+
+[1]: https://lore.kernel.org/all/9huzmrrbpb7w.fsf@tarunix.c.googlers.com/
+
+>
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
 
