@@ -2,118 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC77606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:01:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11230606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4wYlYM3+;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=dDu0nR3H;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ADJFpaYE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=07jzLsdT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfvoCO5F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=S9pGOAh78Ai4E/d02ImzTtt5nH5KDkoF88N8MNxa+2s=; b=4wYlYM3+SYtaOk
-	5p79vLe0GeoQQa1GlzbVzWztcfV8cxqrDFdxf47GSSqGmXebYIF1yhUGj5yg8Q7B7TxABcv6cKhde
-	9ogU5VZ+aMGBHalk9ll1sNODjhKIzdT3PJIcpY/UjWSdEx0lsmmMdfD7OuC6h4qLmJ2iNnb07Ls4s
-	xxX/sbV2++Ym4KqGsaoBUlnHBcQQ3wTH08ofDlXy3B2ETUzCXgCyQCYOQO2P/SjFtnBySCe65/J5j
-	wb/4ZMpYHEfcYVT5mPEj0eIIlp9rE+HCNZOAht5NIM/A8ID3PnoK0ObJJmkAYZ7Ye9NXRdyh61yQP
-	eI+HQF7DJVSRH56W3Nxg==;
+	List-Owner; bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=; b=07jzLsdTms4X+J
+	rxqmdcY0yvswiz28cwhoKXxIUbA3IiSMKBm/F/kT8VBTso4LUAQCGuXHotuxp+Bi9jGAtaVMhoddq
+	jNLZrzYJU9XbZMOEHRSm0UVCMJ8rKTu9B98KVRp4jOzZTrQyWgZgy4sHVz5hkd7SXY3UAA/uaIEpG
+	YqxydaGOcKNrbP3cKs9zlh9sB8UegewyP2slke0asf8jr41LTFncHAyFmplTYoJ7UxU+WZXCtjkPS
+	rzrA7s+9Ucw2UDV44YDjI6Q/2jjhp/C8v3+dHgZO9JRvXnotG8MgMwDNzq6pzCGBQT0LQvg9rH2dG
+	lqDgQEwPuOUvVlFHXTpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh8M-0000000AyBr-3W7a;
-	Wed, 02 Dec 2026 10:00:18 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYh8T-0000000AyIN-2Msj;
+	Wed, 02 Dec 2026 10:00:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh8K-0000000Ay8B-3fOy
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 10:00:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=S9pGOAh78Ai4E/d02ImzTtt5nH5KDkoF88N8MNxa+2s=; b=dDu0nR3HEWjqcg+BME+6GT2YXc
-	UX7BlmtLnrlY6YcZpjQtkRyeAKGxSkoEMDGQraDLMQMPBpuhKOkt0Nmnn1bQeiNtwmxczPTUw2gw3
-	zld1KeurEAYYcf4MROF+cjjQOClkOfri+lCwLTdRqa5Sy/gzx49dFSxZomKFfWftKCMVM/4gd56MW
-	e18IWLsXncWcWQcWEyvkXP263l2yIEy553Ate99g/X3IsZ3bRqqGR2mtWY25Mzi+7CNll/Nea4D6L
-	8eJAHcVagws8WXdMqza1T9HD2BsoWXBl00lfpcx1BFI5EKyPH513FO+JHV0QZpkO1CNsvjO/Q+hKg
-	smEg9ABQ==;
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh8H-000000069cm-21lN
+	id 1xYh8R-0000000AyFq-1BIi
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:00:15 +0000
-Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c4d427836e9so1681750366b.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:00:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205610; x=1796810410; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S9pGOAh78Ai4E/d02ImzTtt5nH5KDkoF88N8MNxa+2s=;
-        b=ADJFpaYEUxX97x2hVO60uk82o5h1t7zsyySaRsgWWviPmb/uYup6in17cZplV5Wnyy
-         oX9KqdWF2OEssi/4394uYhXkJBnUpNzqUtHV8KaOnRSIDhTdGiplaC9qn+WNnoq0bmLw
-         jmynxTI3jpXc28cwFYRjvgE8UQKs5uLB8zTAqjy249R8XINTAoNkcHnKU4QeEtKDDSPq
-         xYZYQSUa/omVT0SshOIhSt1MfvCQG44yHpkMdMP9Y+O/NufrrmbmJjvh83rmGOHXuLPv
-         pHhY93mrW55aOB3Y6Pru2m/konNysBNdF36wCDmuHCd9NT6mPh7j/RdiNcOWMSjrxnHu
-         lX/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205610; x=1796810410;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S9pGOAh78Ai4E/d02ImzTtt5nH5KDkoF88N8MNxa+2s=;
-        b=Ve0DcmF0ZmZ8MibcDoK3vmbxKsSczt6wNDhgabNzQeCmW5SW4F7pOwmXTbkgaw6LMH
-         lnNRra8rH0CGS0b6kcN9vymDQbuPIHBa1KJIj9qIuimQK/AmwThr6zvzOIh2y0qk5FoQ
-         /r5ZLr7ijwS81biOadzzRtWlao76fjMPAucKLT8vTK//46AAezGf2vchZ6ppm//FlOZt
-         2zOqkv1bnMYHj2TWkhS2i6GOjslH7mmo3j/ur4bzbuyWfKWWxBn3+Q7tVp9Q7mYRvDcj
-         y91h1Xv8yJ8on2ZByyynjdfhM1F3l2b4qsb1EqRmCncuxVM5FFNPy/E27lC5tCOTx3O8
-         nfpA==
-X-Forwarded-Encrypted: i=1; AL+hErEw/USPJVuv0QIhq9weFg212MKfZbjoMFERxI8tnVXNhlLyfz2YweV7hespi5COOs0YPh0Pz240c6p00gbfdoKh@lists.infradead.org
-X-Gm-Message-State: APuU4Z9QfpfWJ5mxwCkyFleWIWAELctR2jx3RhAlIJXgcM2hTbiWaUac
-	1xkLsK/+CyW0EWEbL8nVtaAlc+SLZvdG9SKPvtoLVyT2ReHxG8WcOXta
-X-Gm-Gg: AZFdTZec6Cb2fmvsB5TtiTjdIKIOn5/PzgJMkemlKNTfWAgUroRtFkpJM9VNuniCMvc
-	xfAABQiUXcmXTIE68vMQWr/eNpx9HVDqgKJnmVuUP80vDUTfnGTAZ4zCEnZSyE4wLCbqjeQQWPk
-	8PmQXVMAK5SteFucv9m80aAwcJMp3ADbyiVJdwB31Slvp0dQOD/RhYynUXRLADZA3/Vnb0jVibE
-	khFDLblC1hSd4N8no1j3Huj7f6zj2F4TH9E82a3ZY4i0iWyG3VsXAjY81y5Ckd/6bUgpv0eWiKe
-	RRINkAAd+uQ++Rp4F4Okp5JaebvKYFCRoLOfFDMxz/BokkrHgWIl/psE7kZmdhOKQa+NneqSS0I
-	PqIKKfLKNIhE/iciJmo/LHEwOo3Nin4mNGWUICFOSeBFirUthByAITE4K4vdmp/5YYJrXdfZ5NV
-	mXPgo3fzd/axWmU1RR+p+RZ97hJwUN4wp5HI2HU2Cf9ZI3dTK828P41gL3rgK7hgmrRtTS7VMsB
-	VH2Z3vxs0RwKkRKk8wVFVG6WH6XOS1qMhgejNe4vCO/c8cXwhJKI5AHymoPRKF+pN6Dw63Bs4ec
-	PqfKgjCutczEKnuWNAGQwBFHZ6ODywM55dE+526J
-X-Received: by 2002:a17:906:3b04:b0:c29:3c97:c994 with SMTP id a640c23a62f3a-c513ab47f35mr2478920066b.35.1796205610104;
-        Wed, 02 Dec 2026 02:00:10 -0800 (PST)
-Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc6fb3sm1313240866b.62.2026.12.02.02.00.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:00:09 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
+	Wed, 02 Dec 2026 10:00:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E1DC7456F8;
+	Wed,  2 Dec 2026 10:00:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABEC1F00A16;
+	Wed,  2 Dec 2026 10:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796205622;
+	bh=xO/mPMmKondO7aGSg6/2Lwkwym4bwHABYUqhvlFKOlk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lfvoCO5FneJcbA8ppr2bzaqQx3dzqbd2Jbh1JYj/GuYHfGNNHh6HNd1vh11afXtO5
+	 eVSZRvC8Lef+Tlec3ARLth2tZRNcp2JJb5ty+b7RTVgHOKtJjrINtFjs/WVtXfMd29
+	 UrayS2qkwj/7rOizoSPv9aBVfNsH2I1M7uPQa/KlcATXwgkQ6bm1TnnEX46bsqhEoI
+	 XOjhN+o8UNR/rYhvhtnQlNSU5D6vEMfNjNgJXwdzek4DIh3j2zSpmpoaBHTR2Xyg5X
+	 p6hAVswcn4eL6cod8Jvp7A491IfZDSlVHV0f82tqVpJzKJziH41R3A5MV/bNF87TKs
+	 hDEcJfoAmPJgA==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer AX6000 v1
-Date: Wed,  2 Dec 2026 11:00:06 +0100
-Message-ID: <20261202100006.157858-3-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202100006.157858-1-kudzo51@gmail.com>
-References: <20261202100006.157858-1-kudzo51@gmail.com>
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity allocatable
+Date: Wed,  2 Dec 2026 15:24:46 +0530
+Message-ID: <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100013_546927_FEE752AD 
-X-CRM114-Status: GOOD (  15.58  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,165 +106,185 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The TP-Link Archer AX6000 v1 is a router based on the BCM4908, with 1 GiB
-of RAM and 128 MiB of NAND. Describe its buttons, its USB ports, the four
-LAN sockets on the SoC's switch, and the bootloader and firmware
-partitions of its NAND.
+CoCo shared memory may need to be allocated and transitioned in units larger
+than the requested object. Before this change, users handled the resulting
+capacity as follows:
 
-The case numbers these LAN sockets in the opposite order to the switch
-ports: socket 1 is port 3.
+  User                         Rounded capacity reused
+  dma-buf system heap          no
+  DMA-direct                   no
+  regular GIC tables           no
+  small GIC ITTs               yes, through a gen_pool
+  early SWIOTLB pool           no
+  late SWIOTLB pool            yes
+  persistent dynamic SWIOTLB   no
+  transient dynamic SWIOTLB    no, one mapping only
+  atomic DMA pools             yes, through a gen_pool
+  restricted SWIOTLB pool      no additional padding
 
-Port 7 of the switch is left out: the crossbar can connect it to the
-SerDes, which leads to the 2.5G WAN PHY, or to the RGMII pins of the
-BCM53134S, and bcm_sf2 cannot route the SerDes yet.
+Improve the early and persistent dynamic SWIOTLB pools. They already own
+and transition backing rounded to the shared granule size, and SWIOTLB
+is itself a suballocator. Advertise the rounded extent as slots, size
+the slot metadata to match. This makes the extra capacity available
+without reserving more backing memory.
 
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+Record the rounded capacity for buddy-backed shared transient pools too.
+Keep the original suballocation size for non-blocking shared transient
+pools, which allocate from the atomic DMA pools.
+
+With pool start and end recording the rounded backing extent, use the
+recorded size for memory transitions and freeing without aligning it
+again. Keep the atomic-pool return first in swiotlb_free_tlb(), so those
+suballocations are returned using their original size.
+
+Do not attempt the same optimization for dma-buf, DMA-direct or regular
+GIC objects. Those allocations have independent caller-visible sizes and
+lifetimes. Reusing their padding requires a shared-granule suballocator
+with reference counting, per-object mappings and accounting.
+
+Note:
+For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
+already multiples of the 256 KiB IO_TLB segment size. Consequently, the
+rounding does not change any runtime values on current CCA systems. It
+instead makes the code express the intended invariant that pool metadata
+describes the complete shared-granule-aligned backing allocation.
+
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/arm64/boot/dts/broadcom/bcmbca/Makefile  |   1 +
- .../bcm4908-tplink-archer-ax6000-v1.dts       | 113 ++++++++++++++++++
- 2 files changed, 114 insertions(+)
- create mode 100644 arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax6000-v1.dts
+ kernel/dma/swiotlb.c | 40 +++++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcmbca/Makefile b/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
-index 9a8461d91c8c..2fe00776b59f 100644
---- a/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
-+++ b/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
-@@ -5,6 +5,7 @@ dtb-$(CONFIG_ARCH_BCMBCA) += \
- 				bcm4906-zyxel-ex3510b.dtb \
- 				bcm4908-asus-gt-ac5300.dtb \
- 				bcm4908-netgear-raxe500.dtb \
-+				bcm4908-tplink-archer-ax6000-v1.dtb \
- 				bcm94908.dtb \
- 				bcm4912-asus-gt-ax6000.dtb \
- 				bcm94912.dtb \
-diff --git a/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax6000-v1.dts b/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax6000-v1.dts
-new file mode 100644
-index 000000000000..145e52e05ee4
---- /dev/null
-+++ b/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax6000-v1.dts
-@@ -0,0 +1,113 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index dbeb600cbf24..2ef9cdda4d7b 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
+ 	return DIV_ROUND_UP(val, IO_TLB_SIZE);
+ }
+ 
++static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
++{
++	unsigned long bytes = nslabs << IO_TLB_SHIFT;
 +
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
++	bytes = ALIGN(bytes, cc_shared_granule_size());
 +
-+#include "bcm4908.dtsi"
++	return bytes >> IO_TLB_SHIFT;
++}
 +
-+/ {
-+	compatible = "tplink,archer-ax6000-v1", "brcm,bcm4908", "brcm,bcmbca";
-+	model = "TP-Link Archer AX6000 v1";
+ static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
+ {
+ 	unsigned long i;
+@@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
+ 	if (!mem->nslabs || mem->late_alloc)
+ 		return;
+ 
+-	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
++	bytes = mem->nslabs << IO_TLB_SHIFT;
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+ 		int ret;
+@@ -432,11 +441,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
+ }
+ 
+ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+-		unsigned int flags,
++		unsigned long *alloc_nslabs, unsigned int flags,
+ 		int (*remap)(void *tlb, unsigned long nslabs))
+ {
++	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
++	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
+ 	void *tlb;
+-	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
+ 
+ 	/*
+ 	 * By default allocate the bounce buffer memory from low memory, but
+@@ -454,12 +464,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
+ 		return NULL;
+ 	}
+ 
+-	if (remap && remap(tlb, nslabs) < 0) {
++	if (remap && remap(tlb, aligned_nslabs) < 0) {
+ 		memblock_free(tlb, bytes);
+ 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
+ 		return NULL;
+ 	}
+ 
++	*alloc_nslabs = aligned_nslabs;
+ 	return tlb;
+ }
+ 
+@@ -472,6 +483,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ {
+ 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
+ 	unsigned long nslabs;
++	unsigned long alloc_nslabs;
+ 	unsigned int nareas;
+ 	size_t alloc_size;
+ 	void *tlb;
+@@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ 		swiotlb_adjust_nareas(num_possible_cpus());
+ 
+ 	nslabs = default_nslabs;
+-	nareas = limit_nareas(default_nareas, nslabs);
+-	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
++	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
++					     remap)) == NULL) {
+ 		if (nslabs <= IO_TLB_MIN_SLABS)
+ 			return;
+ 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+-		nareas = limit_nareas(nareas, nslabs);
+ 	}
+ 
++	nslabs = alloc_nslabs;
++	nareas = limit_nareas(default_nareas, nslabs);
 +
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x00 0x00 0x00 0x40000000>;
-+	};
+ 	if (default_nslabs != nslabs) {
+ 		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
+ 			default_nslabs, nslabs);
+@@ -684,7 +698,7 @@ void __init swiotlb_exit(void)
+ 	io_tlb_default_mem.nslabs = 0;
+ #endif
+ 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
+-	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
++	tbl_size = mem->end - mem->start;
+ 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
+ 
+ 	if (io_tlb_default_mem.cc_shared) {
+@@ -824,9 +838,6 @@ static void swiotlb_free_tlb(void *vaddr, size_t bytes, bool cc_shared)
+ 	    dma_free_from_pool(NULL, vaddr, bytes))
+ 		return;
+ 
+-	if (cc_shared)
+-		bytes = ALIGN(bytes, cc_shared_granule_size());
+-
+ 	/* Intentional leak if pages cannot be encrypted again. */
+ 	if (!cc_shared ||
+ 	    !cc_make_private(vaddr, bytes))
+@@ -883,6 +894,13 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		tlb_size = nslabs << IO_TLB_SHIFT;
+ 	}
+ 
++	/* Account for granule rounding in buddy-backed shared allocations. */
++	if (mem->cc_shared &&
++	    (!dev || gfpflags_allow_blocking(gfp))) {
++		nslabs = swiotlb_align_nslabs(nslabs);
++		tlb_size = nslabs << IO_TLB_SHIFT;
++	}
 +
-+	gpio-keys-polled {
-+		compatible = "gpio-keys-polled";
-+		poll-interval = <100>;
-+
-+		key-led {
-+			label = "LED";
-+			linux,code = <KEY_LIGHTS_TOGGLE>;
-+			gpios = <&gpio0 22 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		key-wps {
-+			label = "WPS";
-+			linux,code = <KEY_WPS_BUTTON>;
-+			gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		key-restart {
-+			label = "Reset";
-+			linux,code = <KEY_RESTART>;
-+			gpios = <&gpio0 26 GPIO_ACTIVE_LOW>;
-+		};
-+
-+		key-wifi {
-+			label = "WiFi";
-+			linux,code = <KEY_RFKILL>;
-+			gpios = <&gpio0 30 GPIO_ACTIVE_LOW>;
-+		};
-+	};
-+};
-+
-+&usb_phy {
-+	brcm,ioc = <1>;
-+	brcm,ipp = <1>;
-+	status = "okay";
-+};
-+
-+&ehci {
-+	status = "okay";
-+};
-+
-+&ohci {
-+	status = "okay";
-+};
-+
-+&xhci {
-+	status = "okay";
-+};
-+
-+&ports {
-+	port@0 {
-+		label = "lan4";
-+	};
-+
-+	port@1 {
-+		label = "lan3";
-+	};
-+
-+	port@2 {
-+		label = "lan2";
-+	};
-+
-+	port@3 {
-+		label = "lan1";
-+	};
-+};
-+
-+&nand_controller {
-+	status = "okay";
-+};
-+
-+&nandcs {
-+	nand-ecc-strength = <4>;
-+	nand-ecc-step-size = <512>;
-+	nand-on-flash-bbt;
-+
-+	partitions {
-+		compatible = "brcm,bcm4908-partitions";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+
-+		partition@0 {
-+			label = "cferom";
-+			reg = <0x0 0x100000>;
-+			read-only;
-+		};
-+
-+		partition@100000 {
-+			compatible = "brcm,bcm4908-firmware";
-+			reg = <0x100000 0x3900000>;
-+		};
-+
-+		partition@3a00000 {
-+			compatible = "brcm,bcm4908-firmware";
-+			reg = <0x3a00000 0x3900000>;
-+		};
-+	};
-+};
+ 	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+ 	pool->slots = (struct io_tlb_slot *)
+ 		__get_free_pages(gfp, slot_order);
 -- 
-2.56.1
+2.43.0
 
 
