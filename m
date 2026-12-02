@@ -2,77 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 428FC606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1E0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:06:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m6l2smME;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SLOgKNpt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FdmMERXI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGmemYoE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=qiaOZhg91A6HT/vzLMDgVwe5uOitCnEamxqkAcdjqw0=; b=m6l2smMECAjGkFPNxwDCLPwpPm
-	fCKzmSXoj6458+Oljlag6NKhuwdm25WFDAYhc7pQq921UdGNuzHSxRPPgXujcGrk/RUfWcYCZf2XC
-	qq8fE1kAQFIVQbsoYe5bFakW1HRnuvaUk1Sc2dP1pRLwAN/6YKWm76Ezx103EyLN9KyVYqw+sSDDZ
-	smi5rDOMWVF6vkgAowDtxHRTtTBlYdcI/2ortZWCZzx2epG8xDmwz2IrMbJumBhmVcMwfiVOk0UuP
-	3wdQUTpkVSUQpvh6mB3mGvjOV4O8KWfEcoe6MYi1cN6p3r7GML3TSoCcVZ8s7+cPdWZSrKyQBsbsR
-	jFuu2nWQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=UEyKPEgDjlOvMAYq6RiZnsFFHMTLAODcUe8UO9EihJU=; b=FdmMERXIZMI08X
+	eLXWwtc8eZ9w+MReJwJdSFITFE3jvtgv/tVkE0+7B5UKW1tvz6lqJI678TYhsr2jZywHAMGF7i7+A
+	XXcVrWrGXYO0uthnoA8wdRmG4BbvAZOtC2wd6qAtm25FsiFjLcHByG4JbQKBbNQ8Is6zZ25TagZiY
+	DkFspDz/j92vsMEUxiT0sYdnymZhRt97eM6FGbM1a6kIvFLD5Hbm17iTu8lfsZdEBfXjRhxo7A1ik
+	T/FXS5BCznY0X0xHaaPhDFKnUXcLpMHY6xNlLUFQawmUs0DanNdgzdd1nqCMvk3bJ+5fFjYwpi+qx
+	j2h2tznG/AoA05tWJSFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk1d-0000000BYDd-2IZM;
-	Wed, 02 Dec 2026 13:05:33 +0000
-Received: from out-191.mta0.migadu.com ([2001:41d0:1004:224b::bf] helo=mta0.migadu.com)
+	id 1xYk2E-0000000BYJu-32TQ;
+	Wed, 02 Dec 2026 13:06:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYk1Z-0000000BYCt-3RTU
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 13:05:31 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=qiaOZhg91A6HT/vzLMDgVwe5uOitCnEamxqkAcdjqw0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796216727; v=1; x=1796821527;
- b=SLOgKNptd6NgzkK+jb4pp5qFoCRDWb/VJcs2hRTSHLsPxWYWD60D03XbI6GP47N8PYGTA64F
- 9ejUhAe2K5XV2SUuShm524HnDo2C1UwrpC6aBTGDxssL9vcYEV0zYaovsNSHtaVS5d8T6gVYTDs
- CoLhaHHFDZYV9f6NXW+ByE2E=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id fb6c14ce7d87dc76;
-	Wed, 02 Dec 2026 13:05:27 +0000
-X-Mizu-Trace-ID: fb6c14ce7d87dc76
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c144eb2f43so4086e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 05:05:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGs9pCpAJpLD7nJG7DbAdBWHAVfFCKwO3tfM+GHMLtU37YJaA0fose+0uBVhQgrRwrR5iMzUq73jo9/UcQDYYLl@lists.infradead.org
-X-Gm-Message-State: APuU4Z8JnSTnbAPE1gNMXsoDExiagcZ5fU7jhwEPKPPZ85um3BtQFN5l
-	tqOVkdYbpkr4KkUQ+D6mZXuKs/MJxXEYYNLAHkpWMoWzHlxhyQa8IRciWecjkrkJLYP57MahqrH
-	Ertrnbvv5eywhOhXUgV8UdL07PVDIsQkNR852SzLJ
-X-Received: by 2002:a05:6512:3042:b0:5bf:f84f:1d74 with SMTP id
- 2adb3069b0e04-5c36e1e88e8mr140739e87.13.1796216724227; Wed, 02 Dec 2026
- 05:05:24 -0800 (PST)
+	id 1xYk2D-0000000BYJj-3wco;
+	Wed, 02 Dec 2026 13:06:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 16B256189C;
+	Wed,  2 Dec 2026 13:06:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957E51F000C1;
+	Wed,  2 Dec 2026 13:06:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796216768;
+	bh=UEyKPEgDjlOvMAYq6RiZnsFFHMTLAODcUe8UO9EihJU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=TGmemYoEzYeAEB3rO2SQ9uGLqdfDVPnQbhRgQ6MXm9mMcpeQ6T0FxaPAH8aUS4cxZ
+	 3tBSSKeTsI5WDpa+Xcf+pkk5auXNy84wN/kClLXu+CfDt+05bS8WTdxRMRiV7TGzCT
+	 AmroLVwc/7Dnhydd3Ntdz7mekSNfHE4jRGAiz6ZCp5Zpzv5h2zc1H58jmQwdQY0oIG
+	 Ln5S9dG2DOfVC9ufJd1NiAOKoQE5xL95QqmtkrqZhL5pxOa42Vae7kO1ZneorTV/fP
+	 ah/NBCeuvHq4kcGy9xBclhWJQ0uzARhA0YAlLhhv3YgicE3FpkoJb0kiug2LEYs5ZC
+	 wtpuOrWX6Qneg==
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yong Wu <yong.wu@mediatek.com>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Congcong Yao <congcong.yao@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Friday Yang <friday.yang@mediatek.com>
+In-Reply-To: <20261120-8188-smi-clamp-reset-v13-0-9a9516e81c1d@mediatek.com>
+References: <20261120-8188-smi-clamp-reset-v13-0-9a9516e81c1d@mediatek.com>
+Subject: Re: [PATCH v13 0/2] Add SMI reset and clamp for MediaTek MT8188
+ SoC
+Message-Id: <179621676170.50395.646601626137246003.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:06:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-8-0469743c47d8@arm.com>
-In-Reply-To: <20261125-host_gicv5_fixes-v4-8-0469743c47d8@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Wed, 2 Dec 2026 13:04:48 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxU-CPO1x3tyFp__rTMnecw0rkiLHV0NhrXXJWEhmX-1w@mail.gmail.com>
-X-Gm-Features: Aa3M54qtHA76sk_sfDEnHXznZYxwlX4IPiCk_BE8pOXGfcYWz17ZU0UffAIGVx0
-Message-ID: <CA+EHjTxU-CPO1x3tyFp__rTMnecw0rkiLHV0NhrXXJWEhmX-1w@mail.gmail.com>
-Subject: Re: [PATCH v4 08/13] irqchip/gic-v5: Invalidate ITS device cache
- before freeing ITT
-To: Sascha Bischoff <sascha.bischoff@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_050530_144069_AFB742FA 
-X-CRM114-Status: GOOD (  11.65  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,31 +73,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 25 Nov 2026 at 14:40, Sascha Bischoff <sascha.bischoff@arm.com> wrote:
->
-> A cached device table entry can still reference the ITT after its
-> memory is freed via kfree(), even if the DTE has been marked as
-> invalid. Once the memory has been released, it could be reallocated,
-> and it would be unfortunate for the hardware to interpret this as a
-> valid ITT.
->
-> Invalidate the device cache and wait for completion before freeing the
-> ITT during device teardown.
->
-> Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
-> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: stable@vger.kernel.org
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+On Fri, 20 Nov 2026 11:24:54 +0800, Congcong Yao wrote:
+> Add SMI reset and clamp for MediaTek MT8188 SoC
+> 
+> Based on: linux-next (adcad7f4e633, 2026-11-19)
+> 
+> On the MediaTek MT8188 SoC platform, we encountered power-off failures
+> and SMI bus hang issues during camera stress tests. The issue arises
+> because bus glitches are sometimes produced when MTCMOS powers on or
+> off. While this is fairly normal, the software must handle these
+> glitches to avoid mistaking them for transaction signals. What's
+> more, this issue emerged only after the initial upstreaming of SMI
+> driver.
+> 
+> [...]
 
-Cheers,
-/fuad
+Applied, thanks!
+
+[1/2] dt-bindings: memory: mediatek: Add SMI reset and clamp for MT8188
+      https://git.kernel.org/krzk/linux-mem-ctrl/c/a9d30b4148a912d1591eeb961fccca8e4a8ea357
+[2/2] memory: mtk-smi: mt8188: Add SMI reset and clamp
+      https://git.kernel.org/krzk/linux-mem-ctrl/c/09a983166b91ae39abc733703b0bcd68802bf1b7
+
+Best regards,
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
+
 
