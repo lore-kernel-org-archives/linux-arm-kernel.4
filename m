@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2B5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE69606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=db0Oz0NJ;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ki85FAa/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O125To7b;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=oUKkUZI7;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PzIr1tcu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +15,78 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9W+SqybSEz5csQYL5AEi/XR8+5MCVvcJkRnYJKuR5sQ=; b=db0Oz0NJRmbct7stpd8PNfb1Fi
-	WwLby9PMt9XE345D5cwEfEap/5JU4xx2bhTYkuylQ+CVMQrY6Q3u42wLrGxGCsCwi+xC0sWBHIrko
-	drEdnUmA2uP7Ba2onkgnpBfEjbRN1v9MPJD4AABhxE1w2HkXpApFucHZOCrw1h4aeR9MGrNq+hWKo
-	g36IKgACWAnP/y1LmOke0d0vdXVlOorZLfuph/gbVH4c6Py8DLMqhBBhQAEWTqvDKJ9bDYwrIfJF5
-	k6Jk1qQsPePK8un5UjbOkznLzv8dd242GnrWHLZHBDom5B1y5JA+nY9BdLIm1yOaSqP2tgNp4YjwY
-	QcW7ymdA==;
+	bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=; b=O125To7bAhRUXdmpjMDHaKyrrZ
+	Y+aN1QsNnZr5TL6qZ4vLeyp6BHf4AZ4zzQ24hPBOu1yf/cL4CtsHQrjGeXCHOBRjGdgzQc/cNBY60
+	EJdinYgnjgmXJH7RbxvnOcOiQqAUUK/+DkA+JB2lUmLa1fMaJplXijj8ZCBe11nr8ryR0p7gnhpci
+	oFjpZxJYFWFwKfY3aXjWwbjvTWUm1XAFgGoMokK5GH18n8ScmN2ovls8BEPfit8jYQnrH7VxoHM8L
+	t8o4mz84LDlsk0BNh2y+XRGxVOXsTFCwwrlnJ7jcFvpiZkQ63LrpyEd2cp8F/0F9KbtqyYu4z2XmK
+	ug28jucQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYY5C-00000009jWr-2BSa;
-	Wed, 02 Dec 2026 00:20:26 +0000
-Received: from mail-pf1-x445.google.com ([2607:f8b0:4864:20::445])
+	id 1xYY5E-00000009jal-26kK;
+	Wed, 02 Dec 2026 00:20:28 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYY59-00000009jRw-41jN
+	id 1xYY5C-00000009jVn-2ASb
+	for linux-arm-kernel@bombadil.infradead.org;
+	Wed, 02 Dec 2026 00:20:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Type:Cc:To:From:Subject:
+	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=; b=oUKkUZI7Vkq87zx6jNaC2mJvPr
+	MQdrbO8oyk9Fd6fhVU0GvwveRYW73xPTabf56aUEHPNJBMyUX0bx8T8rof+gk2pYXXqARvm0QeQz+
+	+X7iU6Q2kfGKu520BoOYnKW4w7kBFrJ0MTAqUma1F8NvTxjbCVHmHF7Y+hcuksedhTgLym0XFdPeP
+	iyp5M3jZI9IbGWzslzCtQmY6z7vHljEAvgeZunU2aH/rPhHQUiT3Ey1j/Nq8nkPn+FXG3PLZULuZr
+	1XOgGCaqxIKmnHzj0hoa2nNldWkqxx0GzFg2oujicO4u8Eb8YODKej2flU2EZnn2bkGzSw9/DJYHV
+	I8tTxw2g==;
+Received: from mail-pj1-x1046.google.com ([2607:f8b0:4864:20::1046])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYY59-0000000HByw-01uy
 	for linux-arm-kernel@lists.infradead.org;
 	Wed, 02 Dec 2026 00:20:25 +0000
-Received: by mail-pf1-x445.google.com with SMTP id d2e1a72fcca58-8a0619b1fe5so10201861b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:20:23 -0800 (PST)
+Received: by mail-pj1-x1046.google.com with SMTP id 98e67ed59e1d1-3b5a5c05993so1136731a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:20:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170822; x=1796775622; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796170820; x=1796775620; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9W+SqybSEz5csQYL5AEi/XR8+5MCVvcJkRnYJKuR5sQ=;
-        b=ki85FAa/6UlCszbxkcZaKyh8rj7eMr8bUV+m2rSWloH+RdLJwkzmiuC1kaoeO7gHup
-         20vPL4YAgu8xhExQHIQddxpQi4lRW9/uDwF/19StRgw2iaZzQ3OfYTaH58zMiYveuQI9
-         SH6exzRo4NGuEMKwP+R1uSnR1fcjLQKDKHBCTfOabbdj998ap0UXAC9saXEg+V/qtXHw
-         hTyVnfS8mc5p9+yt60ZESKeY5s0f9S/FWJAcKglGZDv6RiAfhON/FoVK8/+BLRNa9Aey
-         H8BoF1AE4QSvRY2/7Z1zQWOd1Iow9OEGZij9jdTGKsgtRoC9vMlhzX+yhFy81HVQR6zz
-         wyBQ==
+        bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=;
+        b=PzIr1tcud1xD2XuqQX/KM/T9BKAOzRYAe8QmkA/ugoKOjuyCtn7MnnePSD5DiSOFe5
+         DMHn2poQkHmblzyh/2LknyTt/YL0piC8hlSsp7594S6Ofwd/CVfyU6G7fm7eEAKf1oVj
+         UgDjUgJXQsjZkzjaDjq3I3HH1hMHhmn+/FVSfSq+mi+x/fRr88/o4Ucv01yvwxizIxlK
+         esBIB1tvEvWGB/VKBvc/AwoS9TMsERkzNDYe3JRxeo7SfkF1+zBbqoBdrohTVzLZZxAE
+         WKxrw5L2PUWu80CGn4h/hyRNCKufWWtfDrJhlVhDA/ZEmZoKB8vJ1C2ISXbyHnc23x8d
+         W/Cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170822; x=1796775622;
+        d=1e100.net; s=20260707; t=1796170820; x=1796775620;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9W+SqybSEz5csQYL5AEi/XR8+5MCVvcJkRnYJKuR5sQ=;
-        b=ns+pdYbToa3lH6X/UVor1DF6EUOuVb1SBjEWtAkYtFyQqLe/koIUk+psxusdSfPDic
-         SW+j4Q98g2WxaP3n+H27k0ZW+SC/Jb5L5hpZKujf7cnn9ekXPnpFSva6h0/5q3JLyymn
-         quJf+VKSEORPRi6HFTlAUOUZz3qCinZmTWtwgv1UZ0D9ya0e3brub8mQhkAbt+kcnbSw
-         nQfHCy8wDX1fIOmdveyRrz0Itc5lcFNB1hL798mQ7Eui3gMNfX36NV9Rue61oBdu3wXR
-         /RqmXpg2JRiC79AcHue7+yFac8IofpZkvUczmQc68yBLDXps7PHxxO7hc65zMWcdPJFn
-         8IVQ==
-X-Forwarded-Encrypted: i=1; AL+hErGEfmK5KAqoRr4ej8PiTBHRk54u5WN5J/zUYRzAzttABxs2FhXq/QusCJBWnzG1iRG/J/hstnTLhr7x/o3/gBua@lists.infradead.org
-X-Gm-Message-State: APuU4Z/9T0IeSQ43CqT9MUDuxT1SMsDwk9YXf2VFPeEWqBDRvtghrb24
-	jAgmHUKkfpL5y5x2NoEZC+pm6JW5ndLUipse5yo0IZy74uhQxes/CANpHqlht+1y3Rt+gFmo5Me
-	lFzRzGWOaNtv8d5SyKxPFuwYkTw==
-X-Received: from pgby15-n2.prod.google.com ([2002:a05:6a02:650f:20b0:cca:5338:9514])
+        bh=p64afgbZutNjZh9pHqxrzChtE0+hd5MB94z/UWj6xBU=;
+        b=Ropa7XaDnLUQU4EgBhJjT99HgNVL28J+48bzGSLa6xthtmPkbBXFHX457NX/FeG8Ih
+         wi/mW0CXdTGyfOq69UfhO1psZqn9UYdsZZRM0/bbwYmGJguJKR+dadJaI/F3z/PiPZTg
+         bLnqseuWzVqV1znDHuhc0O8FxJMhIB1ooUgx2919JO4gyL1mxzb45lbutauGYM4EwOoG
+         asymwFc+pY8DTPBOxmITRBd4V2+8H1JRrqJdJpYXJ00b/6p3YZOkGlFzl0cfFKR4Kf3d
+         sgaLuiYsVeq6FYRy5Tsx8r+YmphBWzrmewmt3HP7SO3FEW8CCTZ1zX69U1OLAEv+JXal
+         yrrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEEWNHbjJPyRcchSaFkNxr7MHhWt1vCKGedewDJIGj9I+wZYMw5Ked69wqNRLOO6E3MLXfXm+/RZH1Hgc+pAT/@lists.infradead.org
+X-Gm-Message-State: APuU4Z9HfK32cILp+qpXMcyBb2VyMXzSAfdJo/LhTkSHq2uDwHo1Pa0Q
+	YLqekBKknsPA3lq8nYlJRaXYAYKaabnk2wCs6JJhr5KLCMy8uPI9sf5mcFS3ELOgej4+I+2Y2fk
+	FpuWQhAfFUTGRMv2O2rhOzBys+Q==
+X-Received: from pjbft5.prod.google.com ([2002:a17:90b:f85:b0:3b5:125e:8331])
  (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:3d24:b0:40f:65dd:a24c with SMTP id adf61e73a8af0-40f65dda2e3mr9116193637.50.1796170822183;
- Tue, 01 Dec 2026 16:20:22 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:43 +0000
+ 2002:a17:90b:3d4d:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b41c95b149mr38583146a91.40.1796170819987;
+ Tue, 01 Dec 2026 16:20:19 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:42 +0000
 In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261202001946.1226273-1-suseendranb@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-9-suseendranb@google.com>
-Subject: [RFC PATCH 08/11] nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+Message-ID: <20261202001946.1226273-8-suseendranb@google.com>
+Subject: [RFC PATCH 07/11] nvdimm/ramdax: manage bus and DIMM allocations with devres
 From: Suseendran Bhaskaran <suseendranb@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
 	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
@@ -93,8 +109,8 @@ Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.c
 	Suseendran Bhaskaran <suseendranb@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_162024_004303_295555F5 
-X-CRM114-Status: GOOD (  19.74  )
+X-CRM114-CacheID: sfid-20261202_002023_090363_3F7A5207 
+X-CRM114-Status: GOOD (  22.77  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,83 +131,216 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix three probe and NUMA lookup issues in ramdax:
+ramdax_probe() inherited a static nvdimm_bus_descriptor from e820_pmem,
+sharing a single descriptor across all probed pmem-region platform
+devices (and omitting nd_desc->of_node). In addition,
+ramdax_register_dimm() allocates dimm, nd_set, and the memremap()'d
+label area without freeing or unmapping them in ramdax_remove() or when
+a multi-resource probe fails partway through.
 
- - Select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS in Kconfig so
-   phys_to_target_node() resolves the target NUMA node instead of
-   falling back to the stub in mm/numa.c that assumes node 0 (matching
-   DEV_DAX_HMEM and CXL_BUS).
- - Reject resources with size <= LABEL_AREA_SIZE (128 KiB) before
-   subtracting LABEL_AREA_SIZE, and skip non-IORESOURCE_MEM platform
-   resources.
- - Reject driver_override binds from non-OF platform devices other than
-   "e820_pmem" with -ENODEV instead of registering a bus and walking
-   legacy e820 PMEM ranges.
+Allocate nd_desc, dimm, and nd_set with devm_kzalloc_obj() and map
+dimm->label_area with devm_memremap() so each device owns its bus
+descriptor and devres releases DIMM and region state after
+nvdimm_bus_unregister() on unbind or failed probe.
 
 Fixes: 43bc0aa19a21 ("nvdimm: allow exposing RAM carveouts as NVDIMM DIMM devices")
 Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 ---
- drivers/nvdimm/Kconfig  |  1 +
- drivers/nvdimm/ramdax.c | 13 ++++++++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ drivers/nvdimm/ramdax.c | 123 ++++++++++++++--------------------------
+ 1 file changed, 44 insertions(+), 79 deletions(-)
 
-diff --git a/drivers/nvdimm/Kconfig b/drivers/nvdimm/Kconfig
-index 44ab929a1ad5..33d83623bfc0 100644
---- a/drivers/nvdimm/Kconfig
-+++ b/drivers/nvdimm/Kconfig
-@@ -100,6 +100,7 @@ config OF_PMEM
- config RAMDAX
- 	tristate "Support persistent memory interfaces on RAM carveouts"
- 	depends on X86_PMEM_LEGACY || OF || COMPILE_TEST
-+	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
- 	default LIBNVDIMM
- 	help
- 	  Allows creation of DAX devices on RAM carveouts.
 diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
-index cca470d071eb..4efffc3ee5a0 100644
+index e76fca736d76..cca470d071eb 100644
 --- a/drivers/nvdimm/ramdax.c
 +++ b/drivers/nvdimm/ramdax.c
-@@ -9,7 +9,9 @@
- #include <linux/platform_device.h>
- #include <linux/memory_hotplug.h>
+@@ -11,7 +11,7 @@
  #include <linux/libnvdimm.h>
-+#include <linux/ioport.h>
  #include <linux/module.h>
-+#include <linux/string.h>
  #include <linux/numa.h>
- #include <linux/err.h>
+-#include <linux/slab.h>
++#include <linux/err.h>
  #include <linux/io.h>
-@@ -76,6 +78,9 @@ static int ramdax_register_dimm(struct resource *res, void *data)
- 	unsigned long flags = 0, cmd_mask = 0;
- 	struct ramdax_dimm *dimm;
+ #include <linux/of.h>
  
-+	if (size <= LABEL_AREA_SIZE)
-+		return -EINVAL;
-+
- 	dimm = devm_kzalloc_obj(dev, *dimm);
+@@ -31,16 +31,16 @@ static void ramdax_remove(struct platform_device *pdev)
+ 	nvdimm_bus_unregister(nvdimm_bus);
+ }
+ 
+-static int ramdax_register_region(struct resource *res,
+-		struct nvdimm *nvdimm,
+-		struct nvdimm_bus *nvdimm_bus)
++static int ramdax_register_region(struct device *dev, struct resource *res,
++				  struct nvdimm *nvdimm,
++				  struct nvdimm_bus *nvdimm_bus)
+ {
+ 	struct nd_mapping_desc mapping;
+ 	struct nd_region_desc ndr_desc;
+ 	struct nd_interleave_set *nd_set;
+ 	int nid = phys_to_target_node(res->start);
+ 
+-	nd_set = kzalloc_obj(*nd_set);
++	nd_set = devm_kzalloc_obj(dev, *nd_set);
+ 	if (!nd_set)
+ 		return -ENOMEM;
+ 
+@@ -62,34 +62,28 @@ static int ramdax_register_region(struct resource *res,
+ 	ndr_desc.nd_set = nd_set;
+ 
+ 	if (!nvdimm_pmem_region_create(nvdimm_bus, &ndr_desc))
+-		goto err_free_nd_set;
++		return -ENXIO;
+ 
+ 	return 0;
+-
+-err_free_nd_set:
+-	kfree(nd_set);
+-	return -ENXIO;
+ }
+ 
+ static int ramdax_register_dimm(struct resource *res, void *data)
+ {
++	struct device *dev = data;
++	struct nvdimm_bus *nvdimm_bus = dev_get_drvdata(dev);
+ 	resource_size_t start = res->start;
+ 	resource_size_t size = resource_size(res);
+ 	unsigned long flags = 0, cmd_mask = 0;
+-	struct nvdimm_bus *nvdimm_bus = data;
+ 	struct ramdax_dimm *dimm;
+-	int err;
+ 
+-	dimm = kzalloc_obj(*dimm);
++	dimm = devm_kzalloc_obj(dev, *dimm);
  	if (!dimm)
  		return -ENOMEM;
-@@ -198,8 +203,12 @@ static int ramdax_probe(struct platform_device *pdev)
+ 
+-	dimm->label_area = memremap(start + size - LABEL_AREA_SIZE,
+-				    LABEL_AREA_SIZE, MEMREMAP_WB);
+-	if (!dimm->label_area) {
+-		err = -ENOMEM;
+-		goto err_free_dimm;
+-	}
++	dimm->label_area = devm_memremap(dev, start + size - LABEL_AREA_SIZE,
++					 LABEL_AREA_SIZE, MEMREMAP_WB);
++	if (IS_ERR(dimm->label_area))
++		return PTR_ERR(dimm->label_area);
+ 
+ 	set_bit(NDD_LABELING, &flags);
+ 	set_bit(NDD_REGISTER_SYNC, &flags);
+@@ -99,24 +93,10 @@ static int ramdax_register_dimm(struct resource *res, void *data)
+ 	dimm->nvdimm = nvdimm_create(nvdimm_bus, dimm,
+ 				     /* dimm_attribute_groups */ NULL,
+ 				     flags, cmd_mask, 0, NULL);
+-	if (!dimm->nvdimm) {
+-		err = -ENOMEM;
+-		goto err_unmap_label;
+-	}
+-
+-	err = ramdax_register_region(res, dimm->nvdimm, nvdimm_bus);
+-	if (err)
+-		goto err_remove_nvdimm;
+-
+-	return 0;
++	if (!dimm->nvdimm)
++		return -ENOMEM;
+ 
+-err_remove_nvdimm:
+-	nvdimm_delete(dimm->nvdimm);
+-err_unmap_label:
+-	memunmap(dimm->label_area);
+-err_free_dimm:
+-	kfree(dimm);
+-	return err;
++	return ramdax_register_region(dev, res, dimm->nvdimm, nvdimm_bus);
+ }
+ 
+ static int ramdax_get_config_size(struct nvdimm *nvdimm, int buf_len,
+@@ -210,60 +190,45 @@ static const struct of_device_id ramdax_of_matches[] = {
+ };
+ #endif
+ 
+-static int ramdax_probe_of(struct platform_device *pdev,
+-		struct nvdimm_bus *bus, struct device_node *np)
+-{
+-	int err;
+-
+-	if (!of_match_node(ramdax_of_matches, np))
+-		return -ENODEV;
+-
+-	for (int i = 0; i < pdev->num_resources; i++) {
+-		err = ramdax_register_dimm(&pdev->resource[i], bus);
+-		if (err)
+-			goto err_unregister;
+-	}
+-
+-	return 0;
+-
+-err_unregister:
+-	/*
+-	 * FIXME: should we unregister the dimms that were registered
+-	 * successfully
+-	 */
+-	return err;
+-}
+-
+ static int ramdax_probe(struct platform_device *pdev)
+ {
+-	static struct nvdimm_bus_descriptor nd_desc;
+ 	struct device *dev = &pdev->dev;
++	struct device_node *np = dev_of_node(dev);
++	struct nvdimm_bus_descriptor *nd_desc;
  	struct nvdimm_bus *nvdimm_bus;
- 	int rc = -ENODEV;
+-	struct device_node *np;
+-	int rc = -ENXIO;
++	int rc = -ENODEV;
++
++	if (np && !of_match_node(ramdax_of_matches, np))
++		return -ENODEV;
++
++	nd_desc = devm_kzalloc_obj(dev, *nd_desc);
++	if (!nd_desc)
++		return -ENOMEM;
  
--	if (np && !of_match_node(ramdax_of_matches, np))
+-	nd_desc.provider_name = "ramdax";
+-	nd_desc.module = THIS_MODULE;
+-	nd_desc.ndctl = ramdax_ctl;
+-	nvdimm_bus = nvdimm_bus_register(dev, &nd_desc);
++	nd_desc->provider_name = "ramdax";
++	nd_desc->module = THIS_MODULE;
++	nd_desc->of_node = np;
++	nd_desc->ndctl = ramdax_ctl;
++	nvdimm_bus = nvdimm_bus_register(dev, nd_desc);
+ 	if (!nvdimm_bus)
+-		goto err;
++		return -ENXIO;
+ 
+-	np = dev_of_node(&pdev->dev);
+-	if (np)
+-		rc = ramdax_probe_of(pdev, nvdimm_bus, np);
+-	else
++	platform_set_drvdata(pdev, nvdimm_bus);
++
 +	if (np) {
-+		if (!of_match_node(ramdax_of_matches, np))
-+			return -ENODEV;
-+	} else if (strcmp(pdev->name, "e820_pmem") != 0) {
- 		return -ENODEV;
++		for (unsigned int i = 0; i < pdev->num_resources; i++) {
++			rc = ramdax_register_dimm(&pdev->resource[i], dev);
++			if (rc)
++				break;
++		}
++	} else {
+ 		rc = walk_iomem_res_desc(IORES_DESC_PERSISTENT_MEMORY_LEGACY,
+-					 IORESOURCE_MEM, 0, -1, nvdimm_bus,
++					 IORESOURCE_MEM, 0, -1, dev,
+ 					 ramdax_register_dimm);
 +	}
+ 	if (rc)
+-		goto err;
++		nvdimm_bus_unregister(nvdimm_bus);
  
- 	nd_desc = devm_kzalloc_obj(dev, *nd_desc);
- 	if (!nd_desc)
-@@ -217,6 +226,8 @@ static int ramdax_probe(struct platform_device *pdev)
+-	platform_set_drvdata(pdev, nvdimm_bus);
+-
+-	return 0;
+-err:
+-	nvdimm_bus_unregister(nvdimm_bus);
+ 	return rc;
+ }
  
- 	if (np) {
- 		for (unsigned int i = 0; i < pdev->num_resources; i++) {
-+			if (resource_type(&pdev->resource[i]) != IORESOURCE_MEM)
-+				continue;
- 			rc = ramdax_register_dimm(&pdev->resource[i], dev);
- 			if (rc)
- 				break;
 
