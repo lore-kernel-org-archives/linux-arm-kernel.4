@@ -2,76 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D0F606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8BC5606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AH8wMAo/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEki1SIG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UIXpYQvh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dUBsQ+KU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cquonmVpOYDJLG/iCzPINP2po0R+FH4HNGYsHPdf5Co=; b=AH8wMAo/N2NW5d5x7z511IEZ6l
-	g9UmiTu2wgDCI5EfCUijIvl8WE498IawXvT7Hcs4mxqh56V2QqwKyjHD8wZCEXktiwRZQh60LZ5mB
-	Xg16CD0WJiJjoCCjmSB8wKCb+zEHPrQAdTwrMfFHmulxgJPN0pvTbch/m6HgoMWOVhVoZEg3wi/bV
-	4KS3ezUsA1Z5Rfj3x8me00qVbbMI0v4sv+Fplb2GypFsxyGXAkRL+ob9if7kU7FXKRcJyjbLSbirJ
-	1jJ1HoTMHGjNkHoYis8+5MpAGggdKBw1pPFV7U8tOYQJiTpliLvjyqXSxVPBX13yN/Nmkwuu4moQX
-	4ATvHX9w==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=n94dWlJRm2Re3ANC4gik8ZEsyDnCn+0FKHuVyiZcaOI=; b=UIXpYQvhWk2ZX8
+	xJHtfXVYLnzV0uQFBJ6YvbMdAaIkzrvhz2nFELLo0jdj8pbsgi7Xvxpp5ZR5OuciH1kNWzpzx0QD4
+	cfe0HMHt9TszeWzaKjbTYidOXpclxzEVpTkCPL+yo052DRDSI7qdlgqwyxkRfV1O1fnm8vakfG+uj
+	XvwEhmrSOp5nc0qfb2iS+fFOhlc8wYVbpBU/bS/t0bhSb1H2+tot1BZ4d0qfYWsTOflV9XHtQFLaF
+	aLDDBm7zihu6oz1COv6U+m+MgzhqKjSIoHS+b8X5Mxikd4JREfZt7+DQJP+8TRMQz5XPZVjd7HlVq
+	VxgTOd3oEdyEwTbSCLNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcCo-0000000ACaM-1gr4;
-	Wed, 02 Dec 2026 04:44:34 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYcCu-0000000ACcw-2GUw;
+	Wed, 02 Dec 2026 04:44:40 +0000
+Received: from mail-oo2-x08.google.com ([2607:f8b0:4864:31::8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcCn-0000000ACZx-1UWW
+	id 1xYcCq-0000000ACaz-0U7s
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 04:44:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8592E61C68
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 04:44:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30BEC1F00934
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 04:44:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186664;
-	bh=cquonmVpOYDJLG/iCzPINP2po0R+FH4HNGYsHPdf5Co=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=fEki1SIGPu1JHRJ1a4fkWJi7CohMh1hNsW4LNCJ9o/UNBxOT4eNvodJTkEUuPWEgB
-	 10HV34tkrNblHlHJaE3+YhoNm44IiepzONNKXOOI7IUjIwm8XIB6gjaVE05eg42B2A
-	 A+YaUuy/PVo8OTGF3YXAq72xkDhJ3pNltQsq9pVhwXQE5zCwxVyR4a/bQXXVPcxpNp
-	 pYdRio/bqrs3nF6yCb6VehOSgHmeIz5dOpg9kSH4OCeJ3m1UfGfnBIAQtlJB+ofoCQ
-	 339lOrMCLNbgG2O1p/Cif+Zrs4hDQ5pdjW2UOzBb9PecVZqKxjSzCU3kbhPLJFtOtU
-	 VPLhg0mZy6x+g==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3afdac6a41eso14852391fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:44:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErERc3/L2FQP0ZqF6JCv2A/qZTRLWL1zhNHG04zoyx9bPT0WCQnSct6m4WCfFtHl7JWJ5ShDoQxC9xbSGYTesavE@lists.infradead.org
-X-Gm-Message-State: APuU4Z8NC8bLseSmr5Kw1F9pZBbtnAkiLvwOIvWD6ghODRoxw376LtRM
-	qWrGPek6YyEVwQ8ovi3ZPGtroiynEdNOPuFEA/Mt55d3pQP4N3QmYwMoQlDVcOMBrh+FgUjrZBp
-	psnj6GtpEdrzt1eWVRsEHAnWhkdFekpI=
-X-Received: by 2002:a2e:a815:0:b0:3ac:e25f:3082 with SMTP id
- 38308e7fff4ca-3ae7fa41d39mr105745171fa.23.1796186662448; Tue, 01 Dec 2026
- 20:44:22 -0800 (PST)
+	Wed, 02 Dec 2026 04:44:37 +0000
+Received: by mail-oo2-x08.google.com with SMTP id 006d021491bc7-71733a926edso1346117eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:44:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796186675; x=1796791475; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n94dWlJRm2Re3ANC4gik8ZEsyDnCn+0FKHuVyiZcaOI=;
+        b=dUBsQ+KUxgJM/C5pmbNb8gqyzJNNHkR0KHO9RYNz/+rl7LnUDKmVUts2/Hi7YyRU2L
+         4S8mz8EcSimAGfxiDBmPJgrUqmFf0jZWVxo8vBOrZB3DsiZRT9wUsgsX4crb8EVW9o3c
+         A7u7XqRNR2DfY441wBkmuOicFWKxvpjkU46osPf4t6JiSklxugZnJQa5LRPGXvww0yuG
+         Jbn/qzFMGi5kPOETZ90rH0yA7C8cHF2s72BvWybyEidRruNlFq/5KEgkrcJWt351jJeI
+         3lCLyT2rJHT1MZaxFGgeTo0uajAoAO7giq29WbHyvbtimO1H38aJYRDDquNpJm7cs//r
+         ErJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796186675; x=1796791475;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n94dWlJRm2Re3ANC4gik8ZEsyDnCn+0FKHuVyiZcaOI=;
+        b=O8hRyag4OKWlW3QHAYUiTvJJDDUg7b375R9dvBpNDcn7eLTKP93tQKpLpgZdx5xtDE
+         bNz6kYaxd8m5DLIKdfioZRig7SSftpA3ZAUplVff456qu5mlAdAoqVPzF8oW57YUgHP1
+         TFGprs82Vcan8qm7htUVZhKcXLdYk2HlY7nrnoS3XcM1/wisrw7+ljyWy6KUxEMWfRFE
+         6qlzbH3mts1p/EwN4tFzibj8qYDV1f+r0/CWpyMgF7zVd48yRwHBAcll9dC6NAERXREd
+         JPMvzAbILJRiMCCQF5H9U4aK1SbOibBMmsGvPxrpgKPaQcJ0sTUnoxCfrmiiyUp3Pg9g
+         fabw==
+X-Forwarded-Encrypted: i=1; AL+hErEKsvNAfkVWvgITxx8FqJRe7ofJ14hRJk4quzOsBmL4uyk2TMhRAx3XgE90tcbZrNtj/ClUhWD/Kszv4T2zEler@lists.infradead.org
+X-Gm-Message-State: APuU4Z+V4qWLDy12VWt5jpe2StGHYEYhcYW6fHu/EqCuQBUv7FghJDGK
+	GO+VW8u+V4KDs+A0TnvXbO3moQd+WzgnnpSsnUOpjxjyrJvnZwk56erK
+X-Gm-Gg: AZFdTZcE1jru64sB/p6CEkcqlRnAB1HxX9+2Y5ZlFZvhX8AXJICPCeIv6AH6UxJFZbh
+	uiGmvwO7auMlvGUBn59IpIrXoDRZzmWA2AiqtT2OMSILZz7fpY2SsODt5Jw/ESDHt+yKuNy+jmq
+	xBOWbtgv6XpHl+bPDI1tE4FeUlsTQptd0GWmfWN27qjRk1zuNJJ7/nd1+uzbhJGmeOAyBvQv1vX
+	gkYxbXclrfLDbgG7dNb/WM2Er9nQ3iOHuNe2avXcvkE/dim5QMhB+n38+UU0fdX53t4B54pee1A
+	F/6FC9Zi/Wh8TQa1bFi4KbFMs6TRpIsI6qF1p+lvdAQJ0qIW1/xJm0qzRLPT9ppDdEXgJylFqUZ
+	YOJXPnxiekkC7S6eQPcHiCl33sYv2JLEeWA7Gu0MS7a6XNRbQkilPBBTxDD4fr04ayTRZfJudMY
+	zkiKwRG3nim6DGb444n/RpeXmLgNHxnFBcSG0JFNRONWZ5+qU7QxLTang6/UvGU2HFUB8+Shicd
+	TNytkaAtfKJsdktR254o9ZXIqggUakyX9wP747x1ytjbts7ilDiRD9uYamqSVGnz1+r/jwm3mqT
+	nGLmfHwG1zAGqLqy8cm4rpfTE9Ccwdf7uJR3YJUtf40M
+X-Received: by 2002:a05:6820:16a0:b0:71b:40c:9d5c with SMTP id 006d021491bc7-71b3942fb61mr32600122eaf.29.1796186674670;
+        Tue, 01 Dec 2026 20:44:34 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::d500? ([2600:8804:5716:d800::d500])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b38015c51sm27085982eaf.3.2026.12.01.20.44.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 20:44:33 -0800 (PST)
+Message-ID: <8c827a28-e424-4a32-8c16-e8389c5c69ce@gmail.com>
+Date: Tue, 1 Dec 2026 22:44:31 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261129172027.2410-2-roberhu001@163.com> <quIurHd-R0WRtNR-ot2NWA@gmail.com>
- <7dafb1d5.14a.1a22ed84848.Coremail.roberhu001@163.com>
-In-Reply-To: <7dafb1d5.14a.1a22ed84848.Coremail.roberhu001@163.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Wed, 2 Dec 2026 13:44:10 +0900
-X-Gmail-Original-Message-ID: <CAGb2v65eGtnhNz8ssgJa4=QvyyU9P75uquKiP6dCrXiqX2n0dg@mail.gmail.com>
-X-Gm-Features: Aa3M54qWdWBxqvX_GDi4ufPoBHc9QfSPLSE-mGl7-1EeUFyUfKHwKx9nBM7Sf28
-Message-ID: <CAGb2v65eGtnhNz8ssgJa4=QvyyU9P75uquKiP6dCrXiqX2n0dg@mail.gmail.com>
-Subject: Re: Re: [PATCH 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-To: Rober Hu <roberhu001@163.com>
-Cc: =?UTF-8?Q?Jernej_=C5=A0krabec?= <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND] usb: mtu3: keep interrupts disabled in gadget
+ completion callbacks
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@kernel.org
+References: <20261130-usb-mtu3-callbacks-irqs-off-v1-1-b3180defb60c@gmail.com>
+ <449e050f-4dab-4403-b507-f20514863b26@rowland.harvard.edu>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <449e050f-4dab-4403-b507-f20514863b26@rowland.harvard.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_204436_200927_D0A95EF2 
+X-CRM114-Status: GOOD (  21.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,107 +106,83 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 8:44=E2=80=AFAM Rober Hu <roberhu001@163.com> wrote:
->
-> Hi Jernej,
->
-> Thank you for taking the time to review this series.
->
-> The MR-DHV3 V1.0 is a commercial embedded board manufactured and used in =
-China (with "MR-DHV3_V1.0" printed on the PCB silkscreen).
-> Because it is an OEM/B2B board distributed domestically in China rather t=
-han sold on international English retail websites, it does not show up on G=
-oogle search.
->
-> For hardware verification, here are the exact onboard component markings =
-from the physical PCB:
-> - PCB Silkscreen: MR-DHV3_V1.0
-> - SoC (U1): Allwinner V3s (R4054BB 2741) with 24MHz main crystal (Y1) and=
- 32.768kHz RTC crystal (X1)
-> - SPI NAND Flash (U6): Winbond 25N01GVZEIG (W25N01GV, 1Gbit / 128MB SPI N=
-AND connected to SPI0)
-> - Serial Console (J12): 3-pin header labeled RX0 / TX0 / GND (UART0)
+Hi Alan, thanks for the look.
 
-Please include this information in the commit message.
+On 11/30/26 12:18 PM, Alan Stern wrote:
+> This seems like a strange approach.
+>
+> Yes, interrupts certainly should be disabled when the request's
+> completion routine is called.  But why explicitly disable bottom halves?
+> And besides, doesn't spin_lock_irqsave() disable bottom halves already?
 
-ChenYu
+Not in the sense that matters here. spin_lock_irqsave() turns interrupts 
+off, but it leaves softirq_count() at zero, and mtu3_irq() is a threaded 
+handler (no primary handler) since 13118959cb1a. So the completion runs 
+in task context with interrupts off and neither hardirq_count() nor 
+softirq_count() set. netif_rx() checks exactly those two counts, and 
+when both are zero it does its own local_bh_disable()/local_bh_enable(). 
+local_bh_enable() with interrupts disabled is the WARN that 625dd9076e35 
+intended to fix:
 
-> Since the mailing list rejects large image attachments, I did not attach =
-the PCB photo directly, but I have a high-resolution close-up photo of the =
-board showing
-> U1 (Allwinner V3s), U6 (Winbond 25N01GVZEIG), and the "MR-DHV3_V1.0" silk=
-screen. If needed, I can upload the photo to a public URL / linux-sunxi wik=
-i, or
-> send it to your email directly off-list, and add these hardware details i=
-nto the v2 commit message.
+   WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
+     netif_rx
+     rx_complete [u_ether]
+     usb_gadget_giveback_request
+     mtu3_req_complete
+     ...
+     mtu3_irq
+     irq_thread_fn
+
+Disabling bottom halves explicitly, outside the irqsave, means 
+netif_rx() sees softirq_count() set and leaves BH alone. The NET_RX 
+softirq it raises then runs at our local_bh_enable(), after interrupts 
+are back on.
+
+> Also, why should a networking gadget depend on some particular BH
+> setting when the completion routine runs?  Different UDC drivers will
+> behave in different ways, and the gadget driver has to work with all of
+> them.  The only real guarantee is the one stated in the API, namely,
+> that interrupts will be disabled.  If the gadget wants more, it has to
+> take the additional actions itself.  The UDC driver isn't responsible.
 >
-> Best regards,
-> Zunyi Hu
->
->
-> At 2026-12-01 02:38:04, "Jernej =C5=A0krabec" <jernej.skrabec@gmail.com> =
-wrote:
-> >Dne nedelja, 29. november 2026 ob 18:20:26 Srednjeevropski standardni =
-=C4=8Das je Zunyi Hu napisal(a):
-> >> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
-> >> compatible string.
-> >
-> >Before going into review, where can I find any info regarding this
-> >board? Google doesn't find anything.
-> >
-> >Best regards,
-> >Jernej
-> >
-> >>
-> >> Signed-off-by: Zunyi Hu <roberhu001@163.com>
-> >> ---
-> >>  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
-> >>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
-> >>  2 files changed, 7 insertions(+)
-> >>
-> >> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Docume=
-ntation/devicetree/bindings/arm/sunxi.yaml
-> >> index 28437c47ac01..f91c7f6159f0 100644
-> >> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-> >> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> >> @@ -579,6 +579,11 @@ properties:
-> >>            - const: allwinner,mk808c
-> >>            - const: allwinner,sun7i-a20
-> >>
-> >> +      - description: MR-DHV3 V1.0
-> >> +        items:
-> >> +          - const: ailian,mr-dhv3
-> >> +          - const: allwinner,sun8i-v3s
-> >> +
-> >>        - description: MSI Primo81 Tablet
-> >>          items:
-> >>            - const: msi,primo81
-> >> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/=
-Documentation/devicetree/bindings/vendor-prefixes.yaml
-> >> index 5471a06f93f1..80315fd860b9 100644
-> >> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> >> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> >> @@ -76,6 +76,8 @@ patternProperties:
-> >>      description: Aeroflex Gaisler AB
-> >>    "^aesop,.*":
-> >>      description: AESOP Embedded Forum
-> >> +  "^ailian,.*":
-> >> +    description: AiLian
-> >>    "^airoha,.*":
-> >>      description: Airoha
-> >>    "^al,.*":
-> >>
-> >
-> >
-> >
+> Alan Stern
+
+I agree that the API only promises interrupts disabled, but I don't 
+think u_ether can take those actions itself. Called with interrupts off 
+from task context, it can't call netif_rx(), and it can't wrap the call 
+in its own local_bh_disable()/local_bh_enable() either, because that 
+hits the same assertion. It would have to defer the receive path to a 
+work item or similar.
+
+The callbacks used to run in hardirq context, where all of this is fine. 
+They stopped doing so when mtu3 moved to a threaded handler. For 
+force-threaded handlers the IRQ core already brackets the handler with 
+local_bh_disable()/local_bh_enable() (irq_forced_thread_fn()) for this 
+reason. mtu3 threads its handler voluntarily, so it doesn't get that. 
+dwc3 had the same problem and fixed it the same way in the controller, 
+in 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt handler disable 
+bottom halves."), which this follows.
+
+Also, the BH part is already in mainline: 625dd9076e35 (in v7.4-rc5) 
+switched mtu3_irq() to spin_lock_bh(). That made the callbacks run with 
+interrupts enabled, which breaks the guarantee you quote: u_serial's 
+console callback takes a lock that printk takes with spin_lock_irqsave() 
+on the same CPU. This patch only restores interrupts-off and keeps the 
+BH disabling.
+
+If you'd rather see the gadget side changed instead, I can look at that, 
+but mtu3 would still need this fix, since 625dd9076e35 breaks the 
+interrupts-disabled guarantee on its own (my bad :|).
+
+Best regards,
+Ryan Brue
 
