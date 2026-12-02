@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCB5606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4029C60A6F5E
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mq2rHnW3;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OUMV8ZUo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iVLOhd+7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0CDwktfE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8VDxRfMZCaPn7h3rXa4xolD5lLAcRsQTPWmIK3Fn1SE=; b=Mq2rHnW3oIsnak
-	0/hIrQcv7a91B2nKDe1iqBQSG6rs0fBQkkvJ7PbdeSzx011iqN1WXmLooqkhyCcF00YmNxhps+Iwm
-	Zfi/YlLSWrYrAshoVKH7Kbm+3NlXCkUAxJ3hwEy0DlSX3wYQk31WIGWaKkbS+Y76fek6P94RKLJhe
-	t3F2Tpufc71cjoaou1tR9kNHmVD13E81enQINvnlgeZyw35gKYGatWgs6i9P64aau+6D6/PbxvWmd
-	XoVj7xgzEIE38SdAQb/ZpTEmC1DJAmeNy+jCW33tYwcgkfQSaFMIhmRqEYW/bKKjGuiUb7oLPNq/u
-	5gKHRHnULtOvhv24vlxQ==;
+	List-Owner; bh=xnIclJCg1dODuaL5Rb9LtavMvY/G7TkpSjjLxXARS/8=; b=iVLOhd+7FEluMW
+	IWDVEUepuC+UjuXKOj+90aQinbXH4gH4illPUWqK3P0o73V1pgBYBNZdKq8E5/zL3dsVE4NV/Li1b
+	AzoqP8V/RZnQN44D3fbUXUNthZAROsfDAZ5ueZaET1DWDDeDPbNQN63jV4s8WhNosEn/HPI9/uUSS
+	u3Kf4bhL3yNjMxpqJ0Nlbgnz+WmAeqSPD4KhGM8htScUJDv7jzltkXzNBFDGP3EsKL8GPuvM4PlCG
+	MHX8sbD5xRwU/wblleAAhECrlSrMNwl40URPCfLpKFo0PJyXlcPM48uhw7Yj1x4ZG61gwoHUoiQsz
+	feHc/ypqqW2svtyZUYtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFS-0000000B0ll-43YS;
-	Wed, 02 Dec 2026 10:07:39 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xYhFM-0000000B0cT-0Qmn;
+	Wed, 02 Dec 2026 10:07:32 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFO-0000000B0dt-2YWx
+	id 1xYhFI-0000000B0Wl-2dIY
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:07:37 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1531620f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:07:34 -0800 (PST)
+	Wed, 02 Dec 2026 10:07:30 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-490d59c3edaso8783948f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:07:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206053; x=1796810853; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796206047; x=1796810847; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8VDxRfMZCaPn7h3rXa4xolD5lLAcRsQTPWmIK3Fn1SE=;
-        b=OUMV8ZUoWvzsr/SWzn5XD+cTu7TTH5ItSI91dz/IPzq+w2+2aJtOIGvfXBCviGugHL
-         PQLe4rVVFzTKTdW+42P6I0xb3bSvXk9gk9KOVpNcVbkAVvDrefLUoPpqTSW0jaiwrPEq
-         z1fqH8Lo/oH8A+miB/z40PVBxAlwOI0F+SFN0Zem06iPRORCs5IS6AaEukKavu5hTZXV
-         oQ7ONTsxV3IsIgEG29iVtuO7IOBf5E2iCJcOkdJhF0SzqOXCMCJIzssMIf330RYYVqqW
-         ESenjzLzTuDqOfBeAO7tE1B1dPAn6GN2Jj+ZeTW+rVcnGkGyebOaaN4oXlu1eWES4F9F
-         UQNA==
+        bh=xnIclJCg1dODuaL5Rb9LtavMvY/G7TkpSjjLxXARS/8=;
+        b=0CDwktfEmU4Lb9UjXhFaluG/N1UjUvdG3pBx3UUkY+bJs+3d6blCIKv6k9PLKTNUb1
+         N/cZdWOlMns9JQ0x4IwcFuX5kcQNvPuwtfQaZtfKkVsElJ5IK8iH0oiuHPjPSjtfzOA/
+         CKUuhjIZ5QWIdXKYyNQy1OUO5b4O5xZyRn7Kbb+TflFSQXoVIBhKs9buP2cQkOZXuuCH
+         sHXD5yLKSet/rEH7BiKfBoF+ArWyPH+8N9ALgYHajvs6ZRgsYrB2bbsJ4m1Qpmln6Q+g
+         LkxzezZYLSeQdCRG9OAZT166kz+q2p1VPlQAy7d2/g/ecvP8K2jUD8asgTapT4q5VWXu
+         PXuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206053; x=1796810853;
+        d=1e100.net; s=20260707; t=1796206047; x=1796810847;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8VDxRfMZCaPn7h3rXa4xolD5lLAcRsQTPWmIK3Fn1SE=;
-        b=mSIv++UAfE1qeni4hcyole2Z0jdhwJ9WdD3wGd51hRY5gbnSNJiN9nKy1gyGnBLcXh
-         hkiMflHWHywAwRRE34CHzByHS7+y4Ui7L2X5aDaWpLttHyaBxkOztCTfpbOJ8gLlqNaG
-         y7SjS5lowD26KjReg++ukMQN+fdFzLK+AWBVAs212U9ZvqtOQI9Ijo6lUeF/URTznBAH
-         qiVw0SJjwBlH3UBBhhxWx7vH+eLPbYJ5YvjWsEnlHegPurwFuB8hGH4TV3MRYsOU3jrr
-         hKgKITNvM/S14jwzc3QvncBCfTKjXqo6vNeo3f4NW7FlJhgNppM0Cfurs6t7KA82afSa
-         pw6w==
-X-Forwarded-Encrypted: i=1; AL+hErH5r+YgH7d8mHXxoRVMzZfgAvahDfbyUgnsxwnlFzGr36xnE+aSfsmr9tswnw1Pp2ySkzM8LOhw3J/c+keGkhho@lists.infradead.org
-X-Gm-Message-State: APuU4Z8zwgT6AmLZMkBG5/l3wyXOZp8PG+lDOYbuVFl5WBZrSSpMn3lM
-	++yo/kn4zrwtmua20hMolCF14BwlJNBHP+gUUB3Y4cR6m9JoMejZYcCf
-X-Gm-Gg: AZFdTZfwDywbmcHFh+8dzOmdka1qnROCe1fdYwVGBpmn7JN01AYhKdk1//9DH6f3jZw
-	EMcXDJdUfTRscGhYr5lJbiPVVNvVBKE7HwRv6KbcSjjRawHxplKxmFy8IwZTaoAN6tGD1IoPfBD
-	PZEzImgg+0yV+vRxEKJB5fb48BJVqfE/eTzME9MvojEBqXXls1UIWRJN5pQ7NSWEadayWvmW1c7
-	fGHQe5SVgFX8iNFYIKsQgfyCE4awhOk8HU7xsIdyvlAQcEgbOc4W/kJGTvshuQcTbY2OZ97tAwt
-	OuDXPDv4wE0co/fMIi1GXOH4vIaP4ZaGnHSNq4z3P4uLR3+cIz+Yw0U6LGMXWd2Woog/ZNHSVwz
-	BKpzNQTDgwnio5FgFsszAqORjDZurbFoPkRwsulRTYW0mYzFi1mnE6+o97s3+F05MNtD4ITsZI8
-	jF2SCN3HhQf632Pv7mVtDubd5q5CYV16yjc6ukZnrmsXiHgM7ztAOewdCvwbfvJOvvV9AJ97WLG
-	DuR4QVR7MLsQ13h/emam1kxXtk9Rjf7/N23I82ri1rK0K2z9H0ulCWptAr34zLSWPxnPcJF5/Sl
-	KWvjBFq9NFbJdlrKPJiQ7sW3d0W0dSuCbEpwCStkAvEntQ==
-X-Received: by 2002:a05:6000:4812:b0:491:a219:8506 with SMTP id ffacd0b85a97d-4abb55183dbmr75612140f8f.48.1796206052514;
-        Wed, 02 Dec 2026 02:07:32 -0800 (PST)
+        bh=xnIclJCg1dODuaL5Rb9LtavMvY/G7TkpSjjLxXARS/8=;
+        b=g6q6iHlodD5dvZwtNe0YblKWCnm4EZOmG/EC+2k0uZOhGGafjkrAp1hCzFKH7+wIto
+         bz5G2+jVVF06YrSxRjsBDhdvqrxySFR9r99oMpT9PTbnqJZ88VU+AU3jIKbTSNTdQr5l
+         wZu8Y6urklUvr0rYdgz7g9uIua1J0RMjHgvJvx7KzCJ9dklkN1xMompOTiu4yCb/6CGi
+         eTQuo80+GlxmzZ93Z1hOfKtogA7ThPOefCEOjiIUJzEsNF5//YFRWV4WwMPALi5vxEz7
+         wnR4DwJ4oxWFaugITvuFuJiSVbo0fM1JlPBj7oN03W4VfZIuS5Cn9onKV+2NujKDygkJ
+         07tw==
+X-Forwarded-Encrypted: i=1; AL+hErEnVgqeRbpsF9r9wQ4u5HTEplDfQwbZBRSQ3lzZj3L1e6VIrIEmTG6BTgNwamEdQm+Jaszzc9sRul9iZ9CoT34a@lists.infradead.org
+X-Gm-Message-State: APuU4Z/fVcNFFkBneMW9OuUrZLm+DqJVOfthB2/6XGo3WziiYkS4yZNc
+	Ii9THVwFLyCm7n/u5acMczSHBY3hK/VLvvu3sHxunbN2/vcq10TJR13y
+X-Gm-Gg: AZFdTZdU9dMlretTwKqjWO2uiZ2AZxykbSuB1noAaME4JMSaVlHwbQ8SN9oo4eYutSt
+	gCh8W1kgPTeYRnrjYjlM9jFINofqypRecCMGZRGK+AaOtGvcg373AZqqK8F7Ft0eflZwInOpF27
+	CVk9S/bBZK83c7i77RGOR9/uZpxv+J4j5ihW28J0irIhCiq+VSzKPsXmKn+tQJiAgbeYFXRpzJU
+	cMXqZTMZF0CqqSEvPg/9M6OMdKu8oQBUD+xiRLuKuha4awQOQG377kJluU+3zN0zhmzgcBS0E+q
+	GCmTr4SnCUIjFvvSQbZgjE5u5thR+rJL+0B9fSQfSE9uaTfX7X6AKdfYk7VwdKgqECcwOsmVVEw
+	XoeYhzDMB/DE4xyUBKcdKGDW4H+Wnn2Udm0NGcL7qU247ybAN9vRKldO7Pav8AQBE9G88ld3Fg5
+	/8N6AdKl1aO2/xMJh2rY6HSnhw2lPpjX6iqx7uaDWFinlCzxkyTxqBOUVm85a/fo6t1HcaGHO28
+	XBKcfWN3qr9PnRnk09+rLsW8zqrRAyxGIyWzusekVQxBneWW31/dX8bfu7uDc4Bw025ck/bg6s8
+	KR/A20xyIZUZWd2XkPWGZX9MlbRVCPyVmJGqlwMOUu4D8//kysA3ad4O1/jqgQjulDw=
+X-Received: by 2002:a5d:5f92:0:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4aa590a4fd2mr88592864f8f.24.1796206046574;
+        Wed, 02 Dec 2026 02:07:26 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:30 -0800 (PST)
+        Wed, 02 Dec 2026 02:07:25 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -90,9 +90,9 @@ Cc: linux-crypto@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
 	Alexey Romanov <romanov.alexey2000@gmail.com>,
 	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 05/35] crypto: amlogic - Remove clock input
-Date: Wed,  2 Dec 2026 11:06:44 +0100
-Message-ID: <20261202100714.115460-6-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 02/35] dt-bindings: crypto: amlogic,gxl-crypto: support new SoC's
+Date: Wed,  2 Dec 2026 11:06:41 +0100
+Message-ID: <20261202100714.115460-3-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
@@ -100,9 +100,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_020734_861564_FC0540C2 
-X-CRM114-Status: GOOD (  15.47  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_020728_726015_F46F8EF0 
+X-CRM114-Status: GOOD (  11.35  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,73 +113,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-Amlogic crypto IP, which uses DMA crypto engine,
-doesn't take a clock input.
+Now crypto module available at G12A/G12B/S4/A1/SM1/AXG.
 
-Fixes: 48fe583fe541 ("crypto: amlogic - Add crypto accelerator for amlogic GXL")
+1. Add new compatibles:
+  - amlogic,g12a-crypto
+  - amlogic,axg-crypto
+  - amlogic,a1-crypto
+  - amlogic,s4-crypto (uses a1-crypto as fallback)
+
+Difference between this compatibles:
+ * Different registers offset and the number of setup descriptors.
+ * GXL doesn't support hashing like the others.
+ * G12A/B and A1/S4 crypto HW don't support 192 AES key.
+ * GXL, G12A/B and AXG require a reverse IV key before processing.
+
+2. Add power-domains in schema, which is required only for A1.
+This is specific vendor design: in old SoC's power domain for
+crypto HW was not configurable, but in A1-series it is configurable.
+
 Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- drivers/crypto/amlogic/amlogic-gxl-core.c | 8 --------
- drivers/crypto/amlogic/amlogic-gxl.h      | 2 --
- 2 files changed, 10 deletions(-)
+ .../bindings/crypto/amlogic,gxl-crypto.yaml   | 24 +++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 24ef7d5a5607..37224d75edfb 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -9,7 +9,6 @@
+diff --git a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+index fdc39797a2a9..106a9d1fed69 100644
+--- a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
++++ b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+@@ -11,8 +11,16 @@ maintainers:
  
- #include <crypto/engine.h>
- #include <crypto/internal/skcipher.h>
--#include <linux/clk.h>
- #include <linux/dma-mapping.h>
- #include <linux/err.h>
- #include <linux/interrupt.h>
-@@ -267,13 +266,6 @@ static int meson_crypto_probe(struct platform_device *pdev)
- 	if (IS_ERR(mc->base))
- 		return PTR_ERR(mc->base);
+ properties:
+   compatible:
+-    items:
+-      - const: amlogic,gxl-crypto
++    oneOf:
++      - items:
++          - enum:
++              - amlogic,s4-crypto
++          - const: amlogic,a1-crypto
++      - enum:
++          - amlogic,gxl-crypto
++          - amlogic,axg-crypto
++          - amlogic,g12a-crypto
++          - amlogic,a1-crypto
  
--	mc->busclk = devm_clk_get_enabled(&pdev->dev, "blkmv");
--	if (IS_ERR(mc->busclk)) {
--		err = PTR_ERR(mc->busclk);
--		dev_err(&pdev->dev, "Cannot get/enable core clock err=%d\n", err);
--		return err;
--	}
--
- 	err = meson_allocate_chanlist(mc);
- 	if (err)
- 		return err;
-diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
-index e0bc5c39bf2c..5149dc6e9f60 100644
---- a/drivers/crypto/amlogic/amlogic-gxl.h
-+++ b/drivers/crypto/amlogic/amlogic-gxl.h
-@@ -91,7 +91,6 @@ struct meson_pdata {
- /*
-  * struct meson_dev - main container for all this driver information
-  * @base:	base address of amlogic-crypto
-- * @busclk:	bus clock for amlogic-crypto
-  * @dev:	the platform device
-  * @chanlist:	array of all flow
-  * @flow:	flow to use in next request
-@@ -101,7 +100,6 @@ struct meson_pdata {
-  */
- struct meson_dev {
- 	void __iomem *base;
--	struct clk *busclk;
- 	struct device *dev;
- 	const struct meson_pdata *pdata;
- 	struct meson_flow *chanlist;
+   reg:
+     maxItems: 1
+@@ -24,12 +32,24 @@ properties:
+   clocks:
+     maxItems: 1
+ 
++  power-domains:
++    maxItems: 1
++
+ required:
+   - compatible
+   - reg
+   - interrupts
+   - clocks
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          const: amlogic,a1-crypto
++    then:
++      required:
++        - power-domains
++
+ additionalProperties: false
+ 
+ examples:
 -- 
 2.47.3
 
