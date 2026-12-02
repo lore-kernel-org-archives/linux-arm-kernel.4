@@ -2,64 +2,172 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0B0606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42F3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:41:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xyPYmpxu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCV+Bydh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s94C20UR;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=YIS6YudY;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=TEuywZjZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ochz2RQX22EH2sgmFHWJophKQL9fIqNZgDmN2MycCGw=; b=xyPYmpxuAMJpBi2ksygvYHISxe
-	FfX5flidRP15A4kCGKncAZmCGmsNLGMF8ms7LQfo48RJYoQL8px/OeKDexR9f0VWS7ZsJ8A3x3Ucx
-	rNAOQmE00vVXPCseP+6ZzZmv6Q7ut9SwJv1ZpMPLvQuWpXyd21TSSe6sA3QnkAnutVtIa+ZAwYPaT
-	+Tv29MuBxPHRpojZj1n/gOL+G8tKDxD9Us5Ba//JvVbddlCB6sUMpBkemWgJcKivDwgF4bVfOh1o/
-	sQHgNmcmtu9DPBMEQHELzU/7R5ger8al7OK5L4kuLQ0VQuw9B41djAET2lN/dlK4N6745PytMLWWl
-	8iu/L5rQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGhX8=; b=s94C20URn5yqG/
+	5bH5AQpM1qR0bpI1JWqZMO5+qkeS2UsSxtu6yx788kYjUvjkOjXz9tlOeXKeyAnEbKoIWuY2Z382Y
+	xrGH3hbfzHt/HUYRgdNpaGGBMNiX2z4izNyVACNtNPeip61h28zGJBkn05TaXJd4wNPR35AXqQwj2
+	masGdkOa9t+AfWf1pEB3yMkBlOuBUKLMfX6/HQ7hHXUno5xwyZi01tC7DG9FYOwenIJEuTBmXXx3o
+	W+DGljDq2ldfGF1pkE0DkP4GThLQSe3TOdBgy3JokG9UxDtH53JvhfkGWjzSyQL2weowU+gRuBDCv
+	wplYAR94ffl5rB+2W7dQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlQc-0000000Bm7x-1Qy0;
-	Wed, 02 Dec 2026 14:35:26 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYlVv-0000000BmYf-19uK;
+	Wed, 02 Dec 2026 14:40:55 +0000
+Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlQW-0000000Bm7b-2kaq
+	id 1xYlVr-0000000BmYJ-2Iyi
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 14:35:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6532F454B5;
-	Wed,  2 Dec 2026 14:35:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707271F00927;
-	Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222120;
-	bh=ochz2RQX22EH2sgmFHWJophKQL9fIqNZgDmN2MycCGw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gCV+BydhmzhiRfVAaTOlwgi3oL/Z6upnUI+XqCQf5Ix2otDw5gXqd5xMW/Pf1+Hyq
-	 VWXG4Zi3LEK4UR6k2QarVHg1lxh3Pb4LydzlP5sIZKQ9YuGW0d8s/siZ8LZtKuw0Jl
-	 pG36ck96rPbk9+efnFNPDIvTLRxGnTOmC+cbp7hVsPWiN66pejsHqA+aUFkCZmKYmm
-	 +dJgum0v1RFiX2/qD119EMH3z4uT+35XY4qGCuiI7PBWwgADUfWGYHHNsjLNyS219r
-	 oQyXx7pd9SDS6kuAfSd8/rrEhGd58xV9+X6sVbQPPukmhCzLgum4f9hK3Yd1F3sRPd
-	 rUjNXp0kPT5DQ==
-Date: Wed, 2 Dec 2026 15:35:17 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Sunil Kovvuri Goutham <sgoutham@marvell.com>, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	George Cherian <gcherian@marvell.com>, Sujeet Baranwal <sbaranwal@marvell.com>
-Subject: Re: [PATCH v5 1/2] dt-bindings: mailbox: add Marvell MHU
-Message-ID: <20261202-greedy-ubiquitous-muskrat-0d42f9@quoll>
-References: <20261201112804.92793-1-paul.cercueil@bootlin.com>
+	Wed, 02 Dec 2026 14:40:53 +0000
+Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERjtc3684269;
+	Wed, 2 Dec 2026 08:40:48 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGh
+	X8=; b=YIS6YudY6BvxOHuBArkHhQcCelwtncaaNwjP53EHFdceMllTDJkgrafZI
+	sgJd3oe6hilgFgLslcKGrDu8SZAJwErNByXdNH70eaXBweZ/MU5pJfjygYllt8Bl
+	0hzCdPp1u9/9kN9agywl8CYS6JJ1fjuaEhKrJm5T/Tk8Z0zvySRQ8NzVwcP2n6t6
+	CuA5MGxcExFa4GiNFh2shC2YvB50WDGSZenZFHt0vZKlYnUG1Ar+IaFboItkh4BX
+	ML9b2QjFTcvPFQWMI7znr0MHWfiFgXqH99bWxTOlpAExpA+wI071OHW9KXZzI1FI
+	VyGUgtGMwTSI4NQ/ekq2REHnY6j1A==
+Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11012000.outbound.protection.outlook.com [52.101.53.0])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jagk31k32-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 08:40:48 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pz1C6DUFLzz9K0/5cptQCY7KbRRRWM8bNpIlXIggmOxVwStwoqOgDBosBiQFTLN1VWliyEdYv3T7U7cv1ChYm/BnKoH/Rt0v6wx1k7Ue/T1SuXsAXh/Cgcwmofi47mpFMycerMBWieVc0YaT1l6gVoMRUjqX9odCYeg8cB58UWNHJdQzLX5E38l6g57shxa7kDlbBBRldJkICLrerOj43PWKLwIohHhSihmuDzm4u5EXz4uB2jdnwYwXFUlundr8YhPX6K5pNg/5pSI0u0fr6uh7nHJL/g8MTA6s3rW0I1Aop1KAf4uL7WLj16cD6qYIPs79PWUnN16KdMpaG2ovVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGhX8=;
+ b=ZaL6yVUSdAbz9JiNlttHe3MUiXiMclojmy1Ff3dRk7UzVVlawS+Ooj2Bg3npqhBlS56St23VonzB504WaKbi7tosIe99abvUpud9ElW0gDEaiV6o3QNDl7VMf7bw8ewrW36YCz8eRuhywxmh87HwKwe4g7TCEogNAMp9KFucWg1NcuGZNSn3aAus76C6qFUQD74R/eEUYR/p2+/DW1x2pj0QFve2x2BBiRHma7n9k7FnzApOu4U6om3KlGN9uRjnze/Q6pTb56/zX8DSSXeVraPdoLlxxJma5xrWa7hZ8z94sBJGZwAwcgg8kdefqK4PsbVFv6/DD3jN3hsH9fsPXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YtFvZsww3XUzZc4/8r9wCULmE8TksRJw4OqIg5LGhX8=;
+ b=TEuywZjZNMJh4bgHjPayZOZcPHEsrzR9knaS1C/G3ScZAHE0cG3AzkYgymcyN3xndtrD93IwZk5nreevosnZKjtPiRy5zYPud2xl8uH/w3heFQz3TDzXZmQC/IcqLT6yyrwkrAYfghsvAItV2kwYNRgeSz75lp2dP90nmOxeBKQ=
+Received: from BN0PR02CA0053.namprd02.prod.outlook.com (2603:10b6:408:e5::28)
+ by DS7PR10MB5136.namprd10.prod.outlook.com (2603:10b6:5:38d::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:40:44 +0000
+Received: from BN2PEPF0000A990.namprd04.prod.outlook.com
+ (2603:10b6:408:e5:cafe::66) by BN0PR02CA0053.outlook.office365.com
+ (2603:10b6:408:e5::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 14:40:43 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ BN2PEPF0000A990.mail.protection.outlook.com (10.167.248.137) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:40:43 +0000
+Received: from DLEE200.ent.ti.com (157.170.170.75) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 08:40:11 -0600
+Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE200.ent.ti.com
+ (157.170.170.75) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 08:40:10 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE210.ent.ti.com
+ (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Wed, 2 Dec 2026 08:40:10 -0600
+Received: from [10.24.50.209] (uda0490799.dhcp.ti.com [10.24.50.209])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2Ee7qA1597424;
+	Wed, 2 Dec 2026 08:40:08 -0600
+Message-ID: <1befc3bf-352c-4ef9-bb35-ef7087760297@ti.com>
+Date: Wed, 2 Dec 2026 20:10:07 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201112804.92793-1-paul.cercueil@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 19/22] firmware: ti: ti_sci_clock: Move clock ops into
+ its own file
+To: Beleswar Padhi <b-padhi@ti.com>, <nm@ti.com>, <kristo@kernel.org>,
+        <ssantosh@kernel.org>, <afd@ti.com>, <vigneshr@ti.com>,
+        <u-kumar1@ti.com>
+CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+References: <20261029181147.266771-1-b-padhi@ti.com>
+ <20261029181147.266771-20-b-padhi@ti.com>
+Content-Language: en-US
+From: Sebin Francis <sebin.francis@ti.com>
+In-Reply-To: <20261029181147.266771-20-b-padhi@ti.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A990:EE_|DS7PR10MB5136:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1b01e101-b6d7-4dbe-1cd9-08df50823e57
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261026121527099003|261026140227099003|261022113327099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|4143699003|22082099003|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: aaAf6JCOC/29o614577ZxxkSvKuHvEA2shq+RR6wbT2eoZU/gDawOT0sz5/z5N/FNBhxG6ydaATwP8FIiVoqiuHC+FHZpCgOtJ30kbVUN/XJdzIRrFl2oBUmvJ0i93bM1LA2+K8lWsIVFNjMC+WN8jXc0QVkFDBJM1GPTO4Apkw0jLZVQFbX3oC9IiP5w2POLCaHUJhSk8kLTWY7XWffEK3NFTu3/NCPrCJiRRiegk7H+8YF0X/jnHdLbm5AM46g1iJrNPt3aYyG89kEQRwmm2d6k8BaAmcZcC2biZppnLY4A6Z++phDOtCUSzz4zcUjcae/s64xbG26iQw0Cif+hnn5/XAvASulhIlfAHRMTvXPTBxWq3FxN2h9GHKTk6a+HlD0HSYYOdciZPMj0Od60mRNA1+jBhSshVuwl5PRYFyGHJoRobDAyNAURLzb4g/dIGc5pikZCEvF7rbSX3WYLLHLCTL3u/SeB/Ub3XwfFtocjOJ7e/8vHJG+jrAXLBL48TF+RVNStE+RnAfW/LyIEVUhVbvOoyLJKTU9W45SzdcnCzz3Adc/0lQL9TQBqRSGvBAZBCtFdKOcoUNBWhxdjiGPjD29mWDR3Q+dxWhJ7KQUgrhMUmD3EfitPj3NYn3LRm1ybOV5xyj/eKFfBU5niA==
+X-Forefront-Antispam-Report: CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022113327099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(4143699003)(22082099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: h8oZpKhOx3UrZRha2F5Cl9TN0MNUoKB6VA/ZNeepBSWide+xyheBAfTb+51D7F1Figo6As4e5eHr+uJaFqIy/v5/DUWBCJHQTWLpOCmd1rTDuk+u72pih8utw9OjsV34+Ad44+wJF/Ytd0rWUexBBzUEjnOBzZd591fkrgZEPEN5hh3NyjtMELiUIIMB3XTwcOWhT916cPVNTcH1hM5Ls4ECKRWQwOt6ItoW3Sn0nfgIDzAmyMHNE3ZNQf/LDtavc23VrW5n3f+T+gFbwBDr1HG8Q3qCrJxkViA/ALJ/2N+1FMpObEPU8M+wgoIf9FWrtPBb0OjYBmZVl7cxdNOarm2xzsEppRvaFBcmb7cae65fBrQvj4ebZJhHi2XjDAhwvyiFA7PXU3KKIcCuFBTSUlZaonhyfTYba52XWwt6RZ77mEXymHlJkcy2YoV/3Jpv
+X-Exchange-RoutingPolicyChecked: D7XCu+wM2FaqVQCTzASHD0c610FS5jicsm3U3kYFO8wtxhIDIEvTxW2ax949WMoBHgt/4Usv9OFH+nMGnk3C9w8bJcMH+OAVKE5mR8tORWvWmloJcafM7CVFPkXJHV8Rg5g2e3yRBTMW/EAwgO45Sx+pqHWwcLprzhfiCWwS3YPLmQevE9LHqIoHgI4nqE+P4PM87avx3dmmoxtN2GtH390ubl3/FMTsZk8kYwgNkl78Ua3kuU1/SBAgWn5WiB3wSKNGVH/uukR6bzTX0MiFd1o5nfvMyhieebrJPeG5YDSADvlgNMTPlfxohg5gwKMi7zLJPtOB4E5aAfNWAiFWKw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:40:43.0594
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b01e101-b6d7-4dbe-1cd9-08df50823e57
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A990.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR10MB5136
+X-Proofpoint-ORIG-GUID: zHEhZYl-oEl-a2-tz75jTuYwv-tXwbvZ
+X-Proofpoint-GUID: zHEhZYl-oEl-a2-tz75jTuYwv-tXwbvZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX8B9UMp2snfUe
+ GukPU0R571iaz+RRtCrPLRkHS+UmywwK9EpEYaaI+nPl0rWecX4y3XL803h/Dtdw52TeN+wRQyL
+ CmO723AqL1pxnjU+g8ospyb1emJ3/D47WORbaS3Bh1KisZ7cSe/EKScCiq+ksVk+Gn0alkihFli
+ lIth4AokTdGIIllcpQE2kVxTFWeMFM04wgLzwMltWevznuEK5EBu5ZDLL52+pu3k5cmg+s2kIkb
+ wHCGHpKiqP/JUGrxGKO5vH8s0s6ELaznP3fqGu64Mk+ryqbwfuUJJcuoZr9gAnjnouPH3vpkFbm
+ U4YVFRXrs865vXZ4f75mzteWbToDHhBgCChlrHFjY6Cc/qdL2cL0jgOR9yacBq7RyZiTdf52dPN
+ 1aSjc/u6ygNfXdYgPC3DP04euCtTz9ka6ahVyEju87QaEjCWxLQh/LsizTS5HEEJSlAf7YNgA2o
+ IAbHlO7CUj/IzKQHVZg==
+X-Authority-Analysis: v=2.4 cv=SugFe/O0 c=1 sm=1 tr=0 ts=6b102df0 cx=c_pps
+ a=0Za+SRInewOPUeHoNPGlYA==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=_GXXOyFNdzDQC74iQTQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX5puPZIG1Isf8
+ 2IAgSDtVrj5rlL/pwoXDBC/X3Iww5VZ1DLl/J05W4lHpdBPLZcn4EJ1AQ3CbyH8fQifqb4sG/bg
+ cgsUmoUbPa0yBJQU7rF885FjT9h8kQY=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 impostorscore=0 suspectscore=0 clxscore=1015 phishscore=0
+ adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020058
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_064051_714120_00EA3D67 
+X-CRM114-Status: GOOD (  18.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,88 +178,92 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 12:28:03PM +0100, Paul Cercueil wrote:
-> From: George Cherian <gcherian@marvell.com>
+Hi Beleswar
+
+On 29/10/26 23:41, Beleswar Padhi wrote:
+> From: Andrew Davis <afd@ti.com>
 > 
-> Marvell Message Handling Unit is a mailbox controller present in
-> Marvell OcteonTx and OcteonTX2 SoC family.
+> Extract the clock operations related functions and services from
+> ti_sci_core.c into its own file. This breaks down the single large
+> file into smaller logical files for better readability and maintenance.
 > 
-> Signed-off-by: George Cherian <gcherian@marvell.com>
-> Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
-> Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+> Signed-off-by: Andrew Davis <afd@ti.com>
+> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
 > ---
+> v3: Changelog:
+> 1. None to this patch.
 > 
-> v5: Add a marvell,mhu base string, since the MHU units in the
->     OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
->     exact same thing.
+> Link to v2:
+> https://lore.kernel.org/all/20260930160607.2674980-20-b-padhi@ti.com/
 > 
-> v3-v4: No change
+> v2: Changelog:
+> 1. None to this patch.
 > 
-> v2:
->  - Fix binding path in MAINTAINERS file
->  - Move MAINTAINERS entry so that it's in alphabetical order
->  - Fix formatting of DT example
-> ---
->  .../bindings/mailbox/marvell,mhu.yaml         | 63 +++++++++++++++++++
->  MAINTAINERS                                   |  6 ++
->  2 files changed, 69 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+> Link to v1:
+> https://lore.kernel.org/all/20260929201746.4078803-20-b-padhi@ti.com/
 > 
-> diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+>   drivers/firmware/ti/Makefile       |   1 +
+>   drivers/firmware/ti/ti_sci.h       |   1 +
+>   drivers/firmware/ti/ti_sci_clock.c | 553 +++++++++++++++++++++++++++++
+>   drivers/firmware/ti/ti_sci_core.c  | 535 +---------------------------
+>   4 files changed, 556 insertions(+), 534 deletions(-)
+>   create mode 100644 drivers/firmware/ti/ti_sci_clock.c
+> 
+> diff --git a/drivers/firmware/ti/Makefile b/drivers/firmware/ti/Makefile
+> index a3a056eedd9a5..c4233542ad57d 100644
+> --- a/drivers/firmware/ti/Makefile
+> +++ b/drivers/firmware/ti/Makefile
+> @@ -1,5 +1,6 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   
+>   ti_sci-y			:= ti_sci_core.o
+> +ti_sci-y			+= ti_sci_clock.o
+>   ti_sci-y			+= ti_sci_device.o
+>   obj-$(CONFIG_TI_SCI_PROTOCOL)	+= ti_sci.o
+> diff --git a/drivers/firmware/ti/ti_sci.h b/drivers/firmware/ti/ti_sci.h
+> index 79f56699faf29..cce59cac35ed6 100644
+> --- a/drivers/firmware/ti/ti_sci.h
+> +++ b/drivers/firmware/ti/ti_sci.h
+> @@ -1566,5 +1566,6 @@ int ti_sci_do_xfer(const struct ti_sci_handle *handle,
+>   		   void *rx_message, size_t rx_message_size);
+>   
+>   void ti_sci_setup_device_ops(struct ti_sci_dev_ops *dops);
+> +void ti_sci_setup_clock_ops(struct ti_sci_clk_ops *cops);
+>   
+>   #endif /* __TI_SCI_H */
+> diff --git a/drivers/firmware/ti/ti_sci_clock.c b/drivers/firmware/ti/ti_sci_clock.c
 > new file mode 100644
-> index 000000000000..43f1d5fa5b4c
+> index 0000000000000..f266522fb7d08
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
-> @@ -0,0 +1,63 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +++ b/drivers/firmware/ti/ti_sci_clock.c
+> @@ -0,0 +1,553 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Texas Instruments System Control Interface Protocol Driver
+> + *
+> + * Copyright (C) 2015-2026 Texas Instruments Incorporated - https://www.ti.com/
+> + *	Nishanth Menon
+> + */
 > +
-> +title: Marvell Message Handling Unit
-> +
-> +maintainers:
-> +  - Sujeet Baranwal <sbaranwal@marvell.com>
-> +  - George Cherian <gcherian@marvell.com>
-> +
-> +description:
-> +  The Control-Processors Cluster (CPC) provides Arm-platform specification
-> +  entities for managing the system. One of the CPC processors is the System
-> +  Control Processor (SCP). The SCP is responsible, among others, for booting
-> +  the chip, clock and power initialization, controlling power consumption
-> +  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
-> +  as each XCP, contains mailboxes for software-to-software communications.
-> +  Mailbox writes cause an interrupt to the local XCP core or to the AP.
-> +  This driver exposes AP-SCP Message Handling Unit to the system, providing
-> +  the mailbox communication mechanism to the system, with the intention
-> +  of plugging into the SCMI framework. It is designed to work with Marvell
-> +  OcteonTX and OcteonTX2-based platforms.
-> +  The mailbox has no other usage than SCMI communication. In case of
-> +  configurations running without SCMI support it should be disabled.
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - marvell,octeontx-mhu
-> +          - marvell,octeontx2-mhu
-> +          - marvell,cn10-mhu
-> +      - const: marvell,mhu
+> +#include <linux/errno.h>
 
-No, compatibility between marvell,octeontx2-mhu and
-marvell,octeontx-mhu, and most likely marvell,cn10-mhu.
+is this required as the ti_sci_protocol.h includes linux/err.h?
+> +#include <linux/soc/ti/ti_sci_protocol.h>
 
-Best regards,
-Krzysztof
+Also is this required? because ti_sci.h includes this
 
+Sebin
+
+> +
+> +#include "ti_sci.h"
+> +
+> +/**
 
