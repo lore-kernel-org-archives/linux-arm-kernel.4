@@ -2,76 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1573B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6909C606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zMNNqwHp;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bE/8XOyW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QAX2ideY;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeIN5jBk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=usrIQvQNEIem2rWOCZRadEOJPqrwrs7fJdzurTUTwX0=; b=zMNNqwHp4kyBIS
-	IPYlvK81SHX3YEw6UwDB9WstvWZQXe+RtElw/liUk/ZOmtqLXe+zqKsdRMNQuY8nfN9fGbI+PtoBI
-	d4tjWee4rP0RBBnmDGyn60tajooeN3HKvFf7mAvtbkW0Cyn/lwCgBaOGtQEXBwy6SH2wSVuURvD/p
-	V59yFTxNCwkZrVTJLlbl9z8ZeuoWMRSK9cgnmF2ZM150i7MoCGmPIO0RgcDcpgNTOVhUR2GaZOVJq
-	nBqpH/pNYzCxt/tRerQq4H76YtpMV+lgFpQ/+X0rFWUQKlDsYfxnrJor885u+/tF59w68ZRwG0qJb
-	2juEky3wtDATs9BWlD7g==;
+	List-Owner; bh=luX/vCNMpbfQ/2csxO/EYiLUMoNjBtWiQg2Q8SWQa7Q=; b=QAX2ideY0ldJYg
+	OH6M8jmn3R6LKugDB0dKYSsNJ5/5DSZK/L1/AlqrVVAeCXIbQYZT4yescKdfmFwesn9ZcPeuCriox
+	Qza+4VEzUxAi5zWSCt6JOefT+hheupBoR3lwfqxlq2gKwFIXl1X5g9t+bqkSOYxZI5Bthfx9BHkMM
+	OiDXUnu4yi02vzNP0m3h6GwAht7+F/no+MiSK8dW9w3rRz0rNFOUrTa0j6wlnD7j47noimmD0yJoM
+	VGAxxlFS9EUxe21kH8ih9YD4vxXfF5BW96Rg0lArvW7kt+mxjHPj+RX5OdurNMGguK8ssTFSSxb7F
+	j7NQKju+FK/eijn/OKzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYfjw-0000000Aeyv-3HNQ;
-	Wed, 02 Dec 2026 08:31:00 +0000
-Received: from mail-pg1-x531.google.com ([2607:f8b0:4864:20::531])
+	id 1xYfk4-0000000Af42-3Rge;
+	Wed, 02 Dec 2026 08:31:08 +0000
+Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYfjt-0000000Aexn-30ah
+	id 1xYfk1-0000000Af1S-0eX6
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 08:30:59 +0000
-Received: by mail-pg1-x531.google.com with SMTP id 41be03b00d2f7-ce104b9bc90so589601a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 00:30:57 -0800 (PST)
+	Wed, 02 Dec 2026 08:31:07 +0000
+Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so4525667a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 00:31:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200257; x=1796805057; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796200264; x=1796805064; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=usrIQvQNEIem2rWOCZRadEOJPqrwrs7fJdzurTUTwX0=;
-        b=bE/8XOyW3Os4P9laKXR5bSXb0hbh6uWnbg55uXXZWqJHpsiJv/xF0NvT488tFo+e1/
-         oKJ+uEMMtrRvp2wUVwTcsCzmUn+kJ+c5xU1MV0E79OiCSDBQyvSUo4m7NN7Eyficsfnb
-         s3ySROqs4nuZeNqx18vX7KiLJuKPsSsPe+DbG2Y6VgAIU4bDhzakkoaszgwY7sszHREn
-         neBn3OGSIDoEKain85h2JCrH3nPGZTeusgJuTnVGqLXhb5PgvS7IUlApl0RVFa5T+unJ
-         XkV0Vo93hS6ukn9PXpS1GYHp8KWMETQRrncEYdZYqex9Y6ii5Bd/5ul6pS2IGs/U0qGf
-         oLgQ==
+        bh=luX/vCNMpbfQ/2csxO/EYiLUMoNjBtWiQg2Q8SWQa7Q=;
+        b=XeIN5jBknNnL8pijUTUTSOWk68MiHj6qXu4wlPi6gbXL9dcWqsIoICzQfIE+KcvVmE
+         c1wlbL7R/URgUUFdl2jx6zWk6wDWFiKMyAH05Efrf+mjzpw7lspvq7G/bCGQSxa86kvs
+         LucZRkNqmlycOZgHZREXnM4zJbk8qQJ8AXAMXAvSib/kv7Mn9tJxohE0Bmztkt6lYvF2
+         G55eEIwUDgd2aynRoFBaOq16gdnz78rXZ2GeHDscZyL4rdYmKJhtAAfj8dlw+0aDc25Q
+         OHIyMpuITXQf/2hBYFvo2g8O8V5KiNkBS+3/SMYTZqfAinphSevKf23tH8M5ZHTDg/9q
+         Qrxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200257; x=1796805057;
+        d=1e100.net; s=20260707; t=1796200264; x=1796805064;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=usrIQvQNEIem2rWOCZRadEOJPqrwrs7fJdzurTUTwX0=;
-        b=w0jw1SnUbqHRWnu9EqM3iyhQf0Rl6eG0/6pUImlDE6LkCkDG7+73p3Cyx55NI3rp72
-         SZpo1aePDxFf8TkMp0NqWN/7zIfZe6ntkjh8Nho5+JJj0EMgyDWImYF6Zoi47ZS7Z3Ik
-         YToZnFzvyXqsKcQWK/GNo7wm7WlQES3FF1zx5Q2/dXHfM71mrvy2iU07E6X3pN0hfs93
-         CB+RcOmnnYj2KBLVp32n0Ri+ka5oUaAs/DLanorBpFrvErLDhjkf3fvLg74MYzyPbE/Q
-         HkySa0ter/mRkyyeAd0zhb/VGSRr1hI2Q1ejMCOoU0502S9R2s/MFppOV94daB3j/qwT
-         oOcw==
-X-Forwarded-Encrypted: i=1; AL+hErEcK8anPF54fbNSIIthpbezho9Z7ntxdMU5uXgnDAtcWAUGhA0JXTPZBfMMW4c5eXfiJD9sE+yQ+GBQcTdZD5Xd@lists.infradead.org
-X-Gm-Message-State: APuU4Z/TRai3zZ6YWkrckJs0ICsaov3IsYATVlg0dLvBCPmxdDGC1wQg
-	775jzvHfDPm+AWmRzBe9Aaia0e//ntRR8NTQe0/0aETBr6ppzz38pR9S
-X-Gm-Gg: AZFdTZc4EpfgxxtZwaodpM7FWRMe2nSXUAEpuDVA2s3YiXqKtJJ8iOEDEGSCdFW8/zf
-	p+2oCnyGNxs7os++k0p1f2kKIiRjJaBo9HP8/rK5cfV/OhC9ycPdXBylSVTwbVEfPRdUHyuXCE1
-	ziJpBlLbvCN4VjysHkdTQXBOvSZrcxD40+OWyTTxvFD8iWULQfTpOhBpQ1LPWVw2cQ6NXUZBkLT
-	37dxVjAcIihtLKzCF37wLPieWx03RzPugcnx9yl48VtTi/Zy/k7j0vFXlIWUJB16HqZ7w2Y1WR/
-	e0/BYgN2u137+OrG/fBn5UnhKMdRwcH2hFiB0WcMQhXH9JkQguZlPoqrZKSaSeGzW95LI3bOzIU
-	X5BOgHmjR3d13xZrAWwwkpX1tYf42QK1Z87OC+WPLwEhvBXYUmVazTFCR1t5yIY+/UKdoG9GpYx
-	igrgswwcHN4X/4U6lqR9WbWXtx4d1dgGxElcZbvHlL9NIwXFgH8ol6OacmipeTvLZGSjIHxLD7R
-	YwN9S6z8LV18fkJJxnoA40qEfCrCKHLkjv+ElioG4x+XQFirXLIHWWmbkMsXO9GzZabo36Np610
-	K4AAowQ9eZTOwLxbQu6yuRaoCG57e30WA+LJeg==
-X-Received: by 2002:a17:90b:5546:b0:3b3:c44b:b779 with SMTP id 98e67ed59e1d1-3b41c935639mr43255947a91.46.1796200256870;
-        Wed, 02 Dec 2026 00:30:56 -0800 (PST)
+        bh=luX/vCNMpbfQ/2csxO/EYiLUMoNjBtWiQg2Q8SWQa7Q=;
+        b=UMU2ZpBIQ8rS7JvknaZxAfdKDiUSkJaj5j1mzyTkko1/OOB50CGlWyaWQxmuX03HNO
+         L8EqxW5fVLrIgsu5pEvd7KnvNtJPGT+zw6F9m/2wZ4/i6jBGlUbafaTb6ZY+ab751SGn
+         0nk3vY4efXZC089sPS6CNWZCSIyHyPpJbB4lDq063PZthiWnU7Z9hgpw2v4JJotwpo72
+         Che4TuLhJpcuLX+e6bfMF8XxnBsne0RTJ1XL4gxB7ecNpyTAMwubrhTfkEtNuNPlSGat
+         6CaMsh9AMYe7gcRSaXEE6vfD6OzE87lyR4dIJtKfGTM8lgSeUs2vSeOUFVacDIbJn2d9
+         dQHA==
+X-Forwarded-Encrypted: i=1; AL+hErGlWA1FC3MGFu5hptQqYvmoKgBQz23Hk2niMgVZirFP7ZDhv0AgZ3UCOblf2foYZTYz0P3Ta2jfyt3/5FUwQ+Ua@lists.infradead.org
+X-Gm-Message-State: APuU4Z/tOcbRz0B1/fNGncT1Mn6QzaTOHqivAvIvFa5sQ6l0Gzw9/3Xt
+	azIdv6foLVEtDNlxc9s+74TREjGTM2oUQiWChFSY+gQwmlMeoYgWdlSf
+X-Gm-Gg: AZFdTZcjz4BLfgiRae0BiwI/gFYVeu/V0gIUYGn0IVp/QZDCQ8lNSEgJQ6S6DKDfUdY
+	IeB5cl6RJCDb2QxbcxTAdBhzOLw3ZQL0KgViCSHQE4TfS8jPnAklZ32NM+w54bkLlQWDcxtL3oT
+	u8LEM5H6xx4ZND+CijQAzwx5aE6LTHOnQwK3cTukGicmSQoy1a0ENawUOisvQtAwpBDbsiGAH1a
+	Uv0umPQgaDFhaXD+7y7bYxMcFn4wcv2f8M3ly2i6JNBESQeNfoJJ2u8F6keeTustYvIv2M6Cb/Z
+	2Ach2pRlVDJE70XVlH301BWkBRQ8c4N2ezJwRhcuZmehgQfpoo+CeG05kB687/bRgZRfmPB9zy/
+	qLrSrCTNogKEj1ixmf3q0qT6rc/7BRG8GVcBKwFLa6gSs9IGXq1rNOYMjOx2sc1QOy+a1ZORdWi
+	Ol7mq8wsUrlTHZ9piN7Hwt6IVqXEKaTSDoFp5ui1SM15wRYeBmviyM62vQkVax/mVMXj+O6Bg3y
+	KQS1Y6UAomWgbzV5Z+DGSYmSP5WZCDEhF7vxjfC8YbBFwO0MQzYaojil63vAYRFi7UHymITc7c7
+	uGKcQHIxaYDyalCnuSNbvg1l/RW/NGKXzvy1+Q==
+X-Received: by 2002:a17:90b:390c:b0:3a7:9e3d:b3 with SMTP id 98e67ed59e1d1-3b41c9beafamr37842998a91.66.1796200264254;
+        Wed, 02 Dec 2026 00:31:04 -0800 (PST)
 Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2296822a91.15.2026.12.02.00.30.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2296822a91.15.2026.12.02.00.31.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 00:30:56 -0800 (PST)
+        Wed, 02 Dec 2026 00:31:03 -0800 (PST)
 From: Harry Bit <idleassetsd@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -85,9 +85,9 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v2 1/3] dt-bindings: vendor-prefixes: add phytium
-Date: Wed,  2 Dec 2026 16:30:44 +0800
-Message-ID: <20261202083046.13304-2-idleassetsd@gmail.com>
+Subject: [PATCH v2 3/3] perf: arm_pmuv3: add Phytium FTC310 and FTC664 PMU support
+Date: Wed,  2 Dec 2026 16:30:46 +0800
+Message-ID: <20261202083046.13304-4-idleassetsd@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261202083046.13304-1-idleassetsd@gmail.com>
 References: <20261202083046.13304-1-idleassetsd@gmail.com>
@@ -95,9 +95,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_003057_766764_D9E277E8 
-X-CRM114-Status: UNSURE (   9.18  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261202_003105_401863_32ECEA2E 
+X-CRM114-Status: GOOD (  10.58  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -117,28 +116,39 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the vendor prefix for Phytium Technology Co., Ltd.
+Add PMUv3 device table entries and event mapping initializers for the
+Phytium FTC310 and FTC664 ARMv8 cores.
 
 Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
 
 Signed-off-by: Harry Bit <idleassetsd@gmail.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/perf/arm_pmuv3.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93..374568acb2 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1331,6 +1331,8 @@ patternProperties:
-     description: Phontech
-   "^phytec,.*":
-     description: PHYTEC Messtechnik GmbH
-+  "^phytium,.*":
-+    description: Phytium Technology Co., Ltd.
-   "^picochip,.*":
-     description: Picochip Ltd
-   "^pine64,.*":
+diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
+index 03359e0783..42f043444c 100644
+--- a/drivers/perf/arm_pmuv3.c
++++ b/drivers/perf/arm_pmuv3.c
+@@ -1559,6 +1559,9 @@ PMUV3_INIT_SIMPLE(armv8_rainier)
+ PMUV3_INIT_SIMPLE(armv8_nvidia_carmel)
+ PMUV3_INIT_SIMPLE(armv8_nvidia_denver)
+ 
++PMUV3_INIT_SIMPLE(armv8_phytium_ftc310)
++PMUV3_INIT_SIMPLE(armv8_phytium_ftc664)
++
+ PMUV3_INIT_SIMPLE(armv8_samsung_mongoose)
+ 
+ PMUV3_INIT_MAP_EVENT(armv8_cortex_a35, armv8_a53_map_event)
+@@ -1613,6 +1616,8 @@ static const struct of_device_id armv8_pmu_of_device_ids[] = {
+ 	{.compatible = "cavium,thunder-pmu",	.data = armv8_cavium_thunder_pmu_init},
+ 	{.compatible = "brcm,vulcan-pmu",	.data = armv8_brcm_vulcan_pmu_init},
+ 	{.compatible = "nvidia,carmel-pmu",	.data = armv8_nvidia_carmel_pmu_init},
++	{.compatible = "phytium,ftc310-pmu",	.data = armv8_phytium_ftc310_pmu_init},
++	{.compatible = "phytium,ftc664-pmu",	.data = armv8_phytium_ftc664_pmu_init},
+ 	{.compatible = "nvidia,denver-pmu",	.data = armv8_nvidia_denver_pmu_init},
+ 	{.compatible = "samsung,mongoose-pmu",	.data = armv8_samsung_mongoose_pmu_init},
+ 	{},
 -- 
 2.54.0
 
