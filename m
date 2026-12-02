@@ -2,91 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793EB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF1A606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EyfbBlhA;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ZK/UhFN2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e3E5ugsF;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gypfvHxK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=JJSzPihxK58wTtujlsY8VHsUWbGQ9BoC0sHR95VlR5k=; b=EyfbBlhAS7+qmvWX6wVD+AFbK8
-	blNYAXhQyFNjnBG60BjfG2IeLCUo3m69KqnckMRkdBYAZsNlSpcrQ9PtHLkrerG8rEE/Yjm/Bysh3
-	MRJVtgHibiqKUtzkAVQxSNDixPDFTEAItvYATdlyV9/iC4Q0AGc4duqMkFCOrQmD9JPT8ME+fSs85
-	JAHk2OTpbFZT4aGyGI6ykrbWsKXsL6f6h003mgL5Pa0QvHybIglzNOueSzi7RFiTM3deLATv0u9Zq
-	Iql83frdfhJNfRJxIo15YeuwXjaXWr06BaPlO6xWmKpalvXTLTYr0w8sWtALPczX+ly0nxPKMiERV
-	TfLw2lRQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pAFgIL6USPbcoc7ld/2qGLYp/1sP1Q78LPz+2InAQGk=; b=e3E5ugsFQf2OLe
+	7QBDBUVpQYQuzvFtkkR3oJZRAQPs0y/BfrnVF7s7sPb2txAjFrZOjgehG1NsEBAYpuArlke72TK77
+	xKk6fU2+avuHdmzLkdyLwC1wI3AxMy2ApEZlvLH3tEylejMwuoLpFv59EPWAv/R4ccKV8iscUzBVa
+	kqOmBIWzE4QqiMKIwCKEWdHbH0E8v0J+UfygJa4AA0ISzo74A4IdiI+uh8Lli413BW0zvta7gbBZ9
+	QH7JmD3431d1e7q+iqh9CX6Z08fp6FIwuKBGITm6ZB7eieQRZnQ5gbQNOsowzHWex5uSSoMRap4Of
+	HL5e/fqUxURyLVopjKBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYl1t-0000000BgkN-3rf7;
-	Wed, 02 Dec 2026 14:09:53 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xYl4Z-0000000Bh7v-37MA;
+	Wed, 02 Dec 2026 14:12:39 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYl1q-0000000BgjC-3LQh
+	id 1xYl4T-0000000Bh5z-2Iy9
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 14:09:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796220588;
-	bh=JJSzPihxK58wTtujlsY8VHsUWbGQ9BoC0sHR95VlR5k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=ZK/UhFN2WVis88EwbpaEqVeR553vAo7QEUdbMGfGZo426WqVMQL+npSD+1WPzzCS8
-	 bUgJzwQoyKARqYZA5Vjm5B+5JkaRznBFlzEqA4Rz3kpJ3FCI1kS4je178qhsjUmDoa
-	 zON/4KQw8sRPzL0/DmkaHTEGFMKzpkBok3HI2hcGuOsPJPn8ChB4YPUczlJsAiu+sT
-	 T3QCzrVUknyiLHic8M7ykO+JJyUaWCc3ta5b1VmA6VDcoLoiOpuiVi7R3lpp2rgnhq
-	 N7VS7z0HWsK/8U1uUplo+/yMiv67S4bj9mQHB+WXOqjeXSbvjKhMlSxipksMRGA90O
-	 orThnbjCc3ZnQ==
-Received: from [100.64.0.214] (unknown [100.64.0.214])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id F353717E08C6;
-	Wed, 02 Dec 2026 15:09:46 +0100 (CET)
-Message-ID: <b9c3da26f4875cb7c06a0ba31f56b8099cf654b3.camel@collabora.com>
-Subject: Re: [PATCH 1/3] media: v4l2: Add V4L2_EVENT_BUF_PROGRESS to report
- progress of capture
-From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Siddharth Vadapalli <s-vadapalli@ti.com>
-Cc: mchehab@kernel.org, jai.luthra@linux.dev, detlev.casanova@collabora.com,
- 	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com, 
-	richard.leitner@linux.dev, jackson.lee@chipsnmedia.com, 
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	devarsht@ti.com, vigneshr@ti.com, srk@ti.com
-Date: Wed, 02 Dec 2026 09:09:45 -0500
-In-Reply-To: <d075c74a-a16e-4eac-8079-a9ffbfb7e613@ti.com>
-References: <20261129132825.4031308-1-s-vadapalli@ti.com>
-	 <20261129132825.4031308-2-s-vadapalli@ti.com>
-	 <a531bccd7b36304f150d3c25cfc6f4fa74f2ccd9.camel@collabora.com>
-	 <265be1d1-317c-4831-b5c5-d59ffdd5630f@ti.com>
-	 <e09d4f47a10f9e94b9d01b4afad5336dd57e6316.camel@collabora.com>
-	 <d075c74a-a16e-4eac-8079-a9ffbfb7e613@ti.com>
-Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Organization: Collabora Canada
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-9CLbmZLFclHwSykJfQvw"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	Wed, 02 Dec 2026 14:12:38 +0000
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM3vO2795044;
+	Wed, 2 Dec 2026 14:12:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=pAFgIL
+	6USPbcoc7ld/2qGLYp/1sP1Q78LPz+2InAQGk=; b=gypfvHxKkMT+cgd2A7bE99
+	LjTVZkk8KQhQrBIv63jsW4Knbgae0HrazbUC3VHIoobXeznLUUMtnP6J/2FuzLl6
+	DtSrfhtZTJVao+KCIbjQ01HkyLiz5ZRlfDV0xeLDR2aXzQsHqID6A6Jx/aKt/q0v
+	NzLxjP/+CjpO6YqSfsR8xQ28V60qmepAiN2EjaJUiaOPqyqJ3dW8qw99hWP62k6f
+	kFJUMA6E1rKB1v1hDPGJp7UvM94rnD4KvY1p/PZXodFGf0xcoYF8jtj3dfC8JpNK
+	5XlzwZP2hxBK6/+YWkK048boJzVNlfBa/1ZnROSZd0bo9K4MzLlQHsUtfiI2oUXw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmta4dv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 14:12:07 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BcqKw2682952;
+	Wed, 2 Dec 2026 14:12:07 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnndsx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 14:12:06 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC3pM30868152
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 14:12:03 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3E75820040;
+	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DA5E92004B;
+	Wed,  2 Dec 2026 14:12:02 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 14:12:02 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+Date: Wed, 02 Dec 2026 15:11:39 +0100
+Subject: [PATCH 01/12] arm64: Prepare for sharing with s390
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: mJ6HmVsJANzQ771zehuxaLoJJtckwb9a
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXwknJFzoEW7gD
+ cfP3i/bPOCQbQ/z7Rikv7QyQd1r8rUv6OKAbkj1nvKv83FmvSImhFtZqyks7QoXY5qi+KNn1ifo
+ 98IdGUutSlDXb7rzcfJXG/RN4saTgqUSQNLSS14MwhriWAbe0ftVDgfvjH57fDH6Ie4en/6wJn1
+ tW84izi7OhziWJs8XiDoPOZzmc4gA8ACqZqVDQmMNJWOfMhVjLYWFGAnS2txRC5kH7d4OGKxR2G
+ LbuyS9YRvl1Tq8MZAdNuXhs378UkO18qLTyYwEEc03oA9Zlt7ldjeigrWdE40fthWz1j+5Y9sc2
+ 51CKYX3sTBfWt371nCo/0Z2IYSX7Ln2GPmGay0LLKRsP4ZTkGhM/rCYUGjB+JvukmwIn6VB1YrS
+ b5jkdDfMEMUR1k86DzyxgBw2A+a7j/fdesZJyH39187oDj7wtsNjNKXRRJRSGsGm7DBkTHriORh
+ 8WG+E+TtfDMWL9/b9yg==
+X-Proofpoint-GUID: mJ6HmVsJANzQ771zehuxaLoJJtckwb9a
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX0jeMNP1zRgH7
+ 6ueYCfVh99gG2HT8ks/eylN1UQ2oOer2FobVBJpPSJa1/KTqg4pR9+9VceIjop36v/P49v/bmlS
+ XddN3xBRNcAJgftK6snZddg4L/J2WR8=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b102737 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=jP45ErzVrDJu4l26dt8A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020056
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_060951_007192_688CA039 
-X-CRM114-Status: GOOD (  56.59  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_061233_677812_A87079B2 
+X-CRM114-Status: GOOD (  22.40  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,243 +141,260 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-9CLbmZLFclHwSykJfQvw
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Add s390 guards for arm headers which reside in include/kvm. This allows
+s390 to use headers placed in its arch include/arm64/ .
 
-Hi,
+Move vcpu_can_run to a more convenient location such that it can be
+shared without adding another shared section. Move functions in
+arch_timer.c to more convenient locations such that the required
+functionality can be shared with just two shared regions instead of
+seven.
 
-Le mercredi 02 d=C3=A9cembre 2026 =C3=A0 11:26 +0530, Siddharth Vadapalli a=
- =C3=A9crit=C2=A0:
-> Hello Nicolas,
->=20
-> On 12/2/26 12:59 AM, Nicolas Dufresne wrote:
-> > Hi Siddharth,
-> >=20
-> > Le mardi 01 d=C3=A9cembre 2026 =C3=A0 10:56 +0530, Siddharth Vadapalli =
-a =C3=A9crit=C2=A0:
-> > > > device caches can spawn a worker that will signal the fence when th=
-e memory is
-> > > > actually ready. On top of which, you can deliver the fence once the=
- transfer is
-> > > > proven to have started, rather then when its complet. Sub-frame, un=
-less you only
-> > > > care about really slow devices, introduce very tight timing which o=
-nly dma
-> > > > fences will really cover.
-> > > On platforms where sub-frames work without DMA Fences (Hardware-Manag=
-ed
-> > > Coherence or ARM64 pgprot_dmacoherent mapping), I assume that the lat=
-ency
-> > > advantage is noticeable (as documented in the cover-letter). The usag=
-e of
-> > > DMA Fences will cover other platforms as well, but that would defeat =
-the
-> > > purpose of sub-frames due to higher latency. Hence, a limited support=
- for
-> > > sub-frames looks better despite not being supported on all platforms.
-> > >=20
-> > > Kindly let me know what you think regarding this and please correct m=
-e in
-> > > case I have misunderstood your proposition for the usage of DMA Fence=
-s. I
-> > > look forward to your feedback.
-> >=20
-> > I really don't see your logic how DMA fence has **much higher latency**
-> > then polling for a V4L2 event. But let's me describe from a video recei=
-ver
-> > point of view what I had in mind:
-> >=20
-> > - HW signals the start frame
-> > - As needed, update the sub-frame signalling (e.g. if it changed)
-> > - Emit one V4L2 event with an array of fences for each sync point
-> >=20
-> > At this point, the buffer is empty, but userspace software can already
-> > start programming the lower half of the ultra-low latency pipeline.
-> >=20
-> > Software component would simply poll on the fence, like they would do f=
-or
-> > the V4L2 event. With the benefit that each thread can have its own poll=
-, so
-> > you can wake directly in the thread doing the processing.
-> >=20
-> > For hardware component, ideally they handle fences in the kernel. This =
-is
-> > true for all the GPU and NPU driver today, V4L2 is lagging behind. This
-> > way, driver can go as far as using dma_fence_add_callback(), and trigge=
-r
-> > the next block with the smallest possible latency really.
-> >=20
-> > To continue the video reveiver:
-> >=20
-> > - HW signal sync point 0 (irq), fence 0 is signalled
-> > - ...
-> > - HW signal sync point N, fence N is signalled
-> >=20
-> > You cannot really achieve all this with just the V4L2 event alone. Reme=
-mber
-> > that this is how video games maximize their use of GPU hardware, its re=
-ally
-> > mean to achieve the best. Another aspect is that fences can be safely
-> > shared accross process, where if you share you v4l2 device, you also gi=
-ve
-> > control over it, its unsafe.
-> Thank you for explaining your proposition in detail. I agree that my=20
-> earlier point about the DMA fence signaling latency was incorrect because=
-=20
-> the driver on the SoC (j721e-csi2rx.c) polls for DMA progress using=20
-> HRTIMERs as a trigger to measure progress and it does _not_ get interrupt=
-s=20
-> for sub-frame completion.
->=20
-> Just to be sure that I have understood it correctly, I am attempting to=
-=20
-> describe it below:
->=20
-> 1. Instead of a V4L2 event every sub-frame, there should be just one even=
-t=20
-> at the start of a new frame.
-> 2. The event at the start of a new frame should contain an array of DMA=
-=20
-> Fences passed via a sync_file file-descriptor containing Fence0, Fence1,=
-=20
-> ....until the last sub-frame is covered
-> 3. Userspace applications can submit the DMA Fence file-descriptors to a=
-=20
-> Video-Processing Pipeline
-> 4. When sub-frame X completes, the Capture Driver (CSI2RX in the case of=
-=20
-> this patch series) in its IRQ handler will invoke dma_fence_signal(fence_=
-X)=20
-> to notify completion of sub-frame X and the Video-Processing Pipeline tha=
-t=20
-> was polling on the DMA Fence for sub-frame X can start processing that=
-=20
-> sub-frame
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
+ arch/arm64/include/asm/kvm_host.h |  4 +-
+ arch/arm64/kvm/arch_timer.c       | 87 ++++++++++++++++++++-------------------
+ arch/arm64/kvm/arm.c              | 10 ++---
+ include/kvm/arm_hypercalls.h      |  3 ++
+ include/kvm/arm_psci.h            |  3 ++
+ 5 files changed, 57 insertions(+), 50 deletions(-)
 
-That is correct, though you can signal fences from other context too, IRQ
-was an example. I had in mind as reference some display controller, that
-had N configurable line IRQ. Typically, polling + sub-frame make sense for
-slicing such as slice encoding, where you will have at most 16 slices per
-frame, with frames being 4K or more worth of raw data.
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 3242bdf1acf8..5072de2ac8ce 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -396,6 +396,8 @@ static inline u16 kvm_mpidr_index(struct kvm_mpidr_data *data, u64 mpidr)
+ 	return index;
+ }
+ 
++struct kvm_vcpu *kvm_mpidr_to_vcpu(struct kvm *kvm, unsigned long mpidr);
++
+ struct kvm_sysreg_masks;
+ 
+ enum fgt_group_id {
+@@ -1444,8 +1446,6 @@ static inline bool kvm_arm_is_pvtime_enabled(struct kvm_vcpu_arch *vcpu_arch)
+ 	return (vcpu_arch->steal.base != INVALID_GPA);
+ }
+ 
+-struct kvm_vcpu *kvm_mpidr_to_vcpu(struct kvm *kvm, unsigned long mpidr);
+-
+ DECLARE_KVM_HYP_PER_CPU(struct kvm_host_data, kvm_host_data);
+ 
+ /*
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index b2c5ba499aa5..2de8ce48a7a0 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -50,6 +50,7 @@ static u64 kvm_arm_timer_read(struct kvm_vcpu *vcpu,
+ 			      struct arch_timer_context *timer,
+ 			      enum kvm_arch_timer_regs treg);
+ static bool kvm_arch_timer_get_input_level(int vintid);
++static inline bool userspace_irqchip(struct kvm *kvm);
+ 
+ static unsigned long kvm_arch_timer_get_irq_flags(void)
+ {
+@@ -67,14 +68,6 @@ static const struct irq_ops arch_timer_irq_ops_vgic_v5 = {
+ 	.set_direct_injection = vgic_v5_set_ppi_dvi,
+ };
+ 
+-static int nr_timers(struct kvm_vcpu *vcpu)
+-{
+-	if (!vcpu_has_nv(vcpu))
+-		return NR_KVM_EL0_TIMERS;
+-
+-	return NR_KVM_TIMERS;
+-}
+-
+ u32 timer_get_ctl(struct arch_timer_context *ctxt)
+ {
+ 	struct kvm_vcpu *vcpu = timer_context_to_vcpu(ctxt);
+@@ -191,22 +184,6 @@ void get_timer_map(struct kvm_vcpu *vcpu, struct timer_map *map)
+ 	trace_kvm_get_timer_map(vcpu->vcpu_id, map);
+ }
+ 
+-static inline bool userspace_irqchip(struct kvm *kvm)
+-{
+-	return unlikely(!irqchip_in_kernel(kvm));
+-}
+-
+-static void soft_timer_start(struct hrtimer *hrt, u64 ns)
+-{
+-	hrtimer_start(hrt, ktime_add_ns(ktime_get(), ns),
+-		      HRTIMER_MODE_ABS_HARD);
+-}
+-
+-static void soft_timer_cancel(struct hrtimer *hrt)
+-{
+-	hrtimer_cancel(hrt);
+-}
+-
+ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
+ {
+ 	struct kvm_vcpu *vcpu = *(struct kvm_vcpu **)dev_id;
+@@ -257,11 +234,6 @@ static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
+ 	return 0;
+ }
+ 
+-static u64 kvm_timer_compute_delta(struct arch_timer_context *timer_ctx)
+-{
+-	return kvm_counter_compute_delta(timer_ctx, timer_get_cval(timer_ctx));
+-}
+-
+ static bool kvm_timer_enabled(struct arch_timer_context *timer_ctx)
+ {
+ 	WARN_ON(timer_ctx && timer_ctx->loaded);
+@@ -276,6 +248,35 @@ static bool vcpu_has_wfit_active(struct kvm_vcpu *vcpu)
+ 		vcpu_get_flag(vcpu, IN_WFIT));
+ }
+ 
++static int nr_timers(struct kvm_vcpu *vcpu)
++{
++	if (!vcpu_has_nv(vcpu))
++		return NR_KVM_EL0_TIMERS;
++
++	return NR_KVM_TIMERS;
++}
++
++static inline bool userspace_irqchip(struct kvm *kvm)
++{
++	return unlikely(!irqchip_in_kernel(kvm));
++}
++
++static void soft_timer_start(struct hrtimer *hrt, u64 ns)
++{
++	hrtimer_start(hrt, ktime_add_ns(ktime_get(), ns),
++		      HRTIMER_MODE_ABS_HARD);
++}
++
++static void soft_timer_cancel(struct hrtimer *hrt)
++{
++	hrtimer_cancel(hrt);
++}
++
++static u64 kvm_timer_compute_delta(struct arch_timer_context *timer_ctx)
++{
++	return kvm_counter_compute_delta(timer_ctx, timer_get_cval(timer_ctx));
++}
++
+ static u64 wfit_delay_ns(struct kvm_vcpu *vcpu)
+ {
+ 	u64 val = vcpu_get_reg(vcpu, kvm_vcpu_sys_get_rt(vcpu));
+@@ -436,6 +437,20 @@ bool kvm_timer_update_run(struct kvm_vcpu *vcpu)
+ 	return !!mask;
+ }
+ 
++static void kvm_timer_unblocking(struct kvm_vcpu *vcpu)
++{
++	struct arch_timer_cpu *timer = vcpu_timer(vcpu);
++
++	soft_timer_cancel(&timer->bg_timer);
++}
++
++void kvm_timer_vcpu_terminate(struct kvm_vcpu *vcpu)
++{
++	struct arch_timer_cpu *timer = vcpu_timer(vcpu);
++
++	soft_timer_cancel(&timer->bg_timer);
++}
++
+ static void kvm_timer_update_status(struct arch_timer_context *ctx, bool level)
+ {
+ 	/*
+@@ -612,13 +627,6 @@ static void kvm_timer_blocking(struct kvm_vcpu *vcpu)
+ 	soft_timer_start(&timer->bg_timer, kvm_timer_earliest_exp(vcpu));
+ }
+ 
+-static void kvm_timer_unblocking(struct kvm_vcpu *vcpu)
+-{
+-	struct arch_timer_cpu *timer = vcpu_timer(vcpu);
+-
+-	soft_timer_cancel(&timer->bg_timer);
+-}
+-
+ static void timer_restore_state(struct arch_timer_context *ctx)
+ {
+ 	struct arch_timer_cpu *timer = vcpu_timer(timer_context_to_vcpu(ctx));
+@@ -1520,13 +1528,6 @@ int __init kvm_timer_hyp_init(bool has_gic)
+ 	return err;
+ }
+ 
+-void kvm_timer_vcpu_terminate(struct kvm_vcpu *vcpu)
+-{
+-	struct arch_timer_cpu *timer = vcpu_timer(vcpu);
+-
+-	soft_timer_cancel(&timer->bg_timer);
+-}
+-
+ static bool timer_irqs_are_valid(struct kvm_vcpu *vcpu)
+ {
+ 	u32 ppis = 0;
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 4d44b638b7d3..0d4d4849564c 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -901,6 +901,11 @@ static bool kvm_arm_vcpu_suspended(struct kvm_vcpu *vcpu)
+ 	return READ_ONCE(vcpu->arch.mp_state.mp_state) == KVM_MP_STATE_SUSPENDED;
+ }
+ 
++static bool vcpu_can_run(struct kvm_vcpu *vcpu)
++{
++	return !kvm_arm_vcpu_stopped(vcpu) && !atomic_read(&vcpu->arch.pause);
++}
++
+ /* Only the guest's CPU_ON may start a vCPU EL2 holds powered off. */
+ bool kvm_pkvm_vcpu_is_powered_off(struct kvm_vcpu *vcpu)
+ {
+@@ -953,11 +958,6 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
+ 	return ret;
+ }
+ 
+-static bool vcpu_can_run(struct kvm_vcpu *vcpu)
+-{
+-	return !kvm_arm_vcpu_stopped(vcpu) && !atomic_read(&vcpu->arch.pause);
+-}
+-
+ /**
+  * kvm_arch_vcpu_runnable - determine if the vcpu can be scheduled
+  * @v:		The VCPU pointer
+diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
+index 2df152207ccd..5ce4c2d43f9a 100644
+--- a/include/kvm/arm_hypercalls.h
++++ b/include/kvm/arm_hypercalls.h
+@@ -4,7 +4,10 @@
+ #ifndef __KVM_ARM_HYPERCALLS_H
+ #define __KVM_ARM_HYPERCALLS_H
+ 
++/* s390 provides its own header view */
++#ifndef __s390__
+ #include <asm/kvm_emulate.h>
++#endif // !__s390__
+ 
+ int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
+ 
+diff --git a/include/kvm/arm_psci.h b/include/kvm/arm_psci.h
+index 06c20612e9e7..f358ae19267b 100644
+--- a/include/kvm/arm_psci.h
++++ b/include/kvm/arm_psci.h
+@@ -10,7 +10,10 @@
+ #include <linux/kvm_host.h>
+ #include <uapi/linux/psci.h>
+ 
++/* s390 provides its own header view */
++#ifndef __s390__
+ #include <asm/kvm_emulate.h>
++#endif // !__s390__
+ 
+ #define KVM_ARM_PSCI_0_1	PSCI_VERSION(0, 1)
+ #define KVM_ARM_PSCI_0_2	PSCI_VERSION(0, 2)
 
->=20
-> If my description above is accurate, then, I would like to list a few=20
-> reasons why the above will not work for the SoC/Hardware that I am using:
-> 1. The Hardware doesn't support interrupts for Start-of-Frame and I have =
-to=20
-> rely on a HRTIMER-based approach where DMA-progress is tracked via the DM=
-A=20
-> Engine API (get residue from DMA State using dmaengine_tx_status() API).
-> 2. With the number of lines in a sub-frame being small (10 lines for=20
-> example), the number of sync-points and therefore their corresponding=20
-> File-Descriptors for a given Frame will be large. For 1280x720 resolution=
-=20
-> at 30 FPS and the sub-frame size being 10 lines, it will mean 72=20
-> sync-points per frame (i.e. sub-frames) at 30 FPS which is about 2,160=
-=20
-> File-Descriptors being created and destroyed every second. At 60 FPS, it=
-=20
-> will be even higher with a value of 4,320. Overhead here is that of=20
-> sync_file allocation and installation involving locking. Additionally, if=
- a=20
-> userspace application that consumes the sync_file slows down momentarily =
-or=20
-> isn't scheduled for a short period, the number of FDs that are open will=
-=20
-> increase and lead to a ulimit exhaustion for that application/process.=
-=20
-> Moreover, each FD has an associated 'open' and 'close' syscall overhead a=
-s=20
-> well so it translates to about 4,320 x 2 syscalls per second.
-> 3. Currently, "struct v4l2_event" has a payload limit of 64 Bytes (__u8=
-=20
-> data[64]) which can only accommodate up to 14 Fence FDs (4 Bytes for=20
-> Sequence + 4 Bytes for Index + 14 FDs each being 4 Bytes in size)
+-- 
+2.56.1
 
-Can you explain the real use case where the CPU will actually keep up with
-polling and waking up every 10 lines? This is ~0.5ms, or over 2000 wake per
-second. The CPU scheduling latency will reach the roof. I don't think
-either your design or fences is applicable here.
-
->=20
-> It appears to me that the current patch series and your proposition are=
-=20
-> addressing different problems:
-> For Coherent platforms, the current patch series is a lightweight and=20
-> simple approach to enable sub-frames at a fine granularity to lower the=
-=20
-> processing latency as much as possible.
-
-Its only a tiny lighter then fences, with the difference that with the V4L2
-events nothing happens ahead of the critical point. The overhead is inside
-your realtime slices. I think you want a different mechanism then V4L2
-event here. One where you don't hammer the kernel CPU scheduler so much.
-
-> For non-Coherent platforms (not in the scope of the current patch series)=
-,=20
-> your proposition of a DMA Fence based approach with the aforementioned=
-=20
-> overhead and a limited sub-frame granularity at the cost of a relatively=
-=20
-> higher latency is suited.
->=20
-> Therefore, I would like to know if the current series is acceptable with=
-=20
-> the predefined scope of Coherent platforms with the aim of being a=20
-> lightweight implementation that provides high sub-frame granularity and l=
-ow=20
-> latency. Kindly let me know if you have any suggestion regarding other wa=
-ys=20
-> of implementing this while still taking advantage of Coherence and keepin=
-g=20
-> the overhead to a minimum on such platforms.
-
-Unfortunately, with the information you provided, I'm not entirely
-convinced its a proper API for the task. Of course, I'm just one co-
-maintainer, and not entirely focus on acquisition, so Sakari, Laurent, feel
-free to overrule me here. I'm obviously playing the devil advocate, with
-the concern that if we commit to yet another API in V4L2, we should make
-sure we don't do trade-of where a better solution may exist.
-
-So base this additional data, I think we should seek inspiration in the
-real-time audio pipelines, but with frame signalling in mind. Your use case
-is based on predictable timing, which is how your kernel work. That your HW
-does not do SOF directly is unfortunate, but you already said you can
-figure it out with hrtimer. It basically mean you can already generate an
-accurate timesamp of this and you know the acquisition rate (just like
-audio). The SOF is earlier then when you can start processing, so it would
-be the perfect time to calculate the deadlines for your frame. These
-deadlines can be passed to an RT thread (or non-RT if you don't have a use
-case for not being late or very fixed latency), and your process will
-simply use the deadlines to decide when to batch the work while maintaining
-desired latency. You endup removing VIDIOC calls from your processing loop,
-which removes context switches.
-
-Nicolas
-
-
-
-
---=-9CLbmZLFclHwSykJfQvw
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxAmqQAKCRDZQZRRKWBy
-9AffAQD/N20SZPSOg9hVjTTRPzhsB38leZhr3Nwg22ZdMrPq/AEAxo4KGWDuZCNb
-baptxYVCuF/qsyKjzEQwN5UWjFXuGQE=
-=5Ley
------END PGP SIGNATURE-----
-
---=-9CLbmZLFclHwSykJfQvw--
 
