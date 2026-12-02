@@ -2,107 +2,190 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D3F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2044606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D+Qg3Qiz;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DCzIY5/f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JJQhPsfJ;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oyg6+FHF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nnPOPmHTqoQTionQki2HbOH8swHDZkwJ0AKF1ZZBd38=; b=D+Qg3QizgGC56/
-	c2UX+bjydX6JXzbsrAGuyg0AN7syNnGd4FEbTB/mrAbSBH7S0YAIIh+3t3JxOnSxbWYdArDuoL8V9
-	4BUnacncudqYj3ddO0w9b/eZ6mLG2ztUhXnSQfoDMFXCyMMpk1v6ssAd3k1i6O1G4zYbxa34iAIT8
-	oMHdpjfm/b3hpxEqq710FKZvxwhomHH42rK6FsW+jB4oFJFG6h6+wHRJMg/dmhJgaEnirsw+Xo+7E
-	TU3quYSmAHrLPRAOTf+zB66ayrMjsTw7R5mWzD3ObTvE81nFTsr4wz54KPRInLoWboq0Ff95jdydJ
-	1heZIV7nNgtzQIArrPLg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:CC:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=A2AvIgZ2Cus7knXjzTDTSxGoygrDgXjwWoCbjEOzWJ0=; b=JJQhPsfJlvbZiUjUl1pHumFaM7
+	YPDmbPyoRLcuooPFAcpcixobOC2SZtw6lx1gb5FfL6Gkf1UWKfQb4GqPx1/LWQz9Y5CqEOAkF4ELT
+	KOqotox982Dmms5j5zLVPoaXam0ZoyS9WB/Nplwx/EPqK1MAlab7d47XyDOL3IWo1BDfa0pZMrVvV
+	QkdUENlGA+4xlGtalPSmcV/dV8EncUza6ez42MA9u/BE24vdCn+Tm28uldTi9mIr+drZ3LRLuwGHI
+	CCTFnmfQ9TeughORb+rxYkFny1Sk1J0wpMmIXx88sNGFo7ja5KwuKdfyLrKckb7I99J9Cfndq0LY2
+	uyHar6AA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbqO-0000000ABJy-3N8w;
-	Wed, 02 Dec 2026 04:21:24 +0000
-Received: from mail-pj1-x1035.google.com ([2607:f8b0:4864:20::1035])
+	id 1xYcBY-0000000ACPp-0HIL;
+	Wed, 02 Dec 2026 04:43:16 +0000
+Received: from mgamail.intel.com ([198.175.65.17])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbqK-0000000ABJC-2B8c
+	id 1xYcBV-0000000ACP0-09Ha
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 04:21:23 +0000
-Received: by mail-pj1-x1035.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso2391345a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:21:20 -0800 (PST)
+	Wed, 02 Dec 2026 04:43:14 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796185279; x=1796790079; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nnPOPmHTqoQTionQki2HbOH8swHDZkwJ0AKF1ZZBd38=;
-        b=DCzIY5/f6UU1HMx/Lqrh8vAMqOIeol3GiqCSO59WMkqgQEUgbJC2U16zsstt7ZmpNP
-         qvCldejfFDSg66yvXmv7EBAivaAkti5aNJ8U5B1HxtQXV9Rx3/6IFrehdIrsG6WDqOwW
-         eE+bv4CL4qVfDOLWfPbADtZCR2xs4eGwGlu6Q=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185279; x=1796790079;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nnPOPmHTqoQTionQki2HbOH8swHDZkwJ0AKF1ZZBd38=;
-        b=uvUbJbvuZ0R/3Wh8MXuKt0cO4bzjQ8u0VmjD0sNFbIcRkcM4ky3CKCOGhhKD2f9Wjc
-         at4O+dGxnowQ56GeHWl5lnHa5mqoER4044k7elcNTKBUm90uG3CcY0syHte/v6nipctn
-         A03JWIPkA6BCs3ewYzp2LjAomeaOumTqKi098VuiLuBHbYK02TLT6hk94a/rZg/9Q7/h
-         4UsKvF77AE0RQ72Zjgbi+00rtRamzc9el+K1mLQJfhPPCRZhspeswPAuaJqQIOONSJI8
-         gF0JKM8dGqQfMNNdTSTQry+zWvXh3GsM+El9Nx4AOCDDslhzJaHdqsTOofwwjqTzV7Ew
-         nEMw==
-X-Forwarded-Encrypted: i=1; AL+hErEBCK4nbflTX+rqrW1fl14JY/8VsQyyBbnu+yYxtEO+3JEa6kNJmix7HhPUsmBPsajlAGKz6phmLLH9Ml2QpArZ@lists.infradead.org
-X-Gm-Message-State: APuU4Z+qWlXS8fAw4U2O3EOr5+VBPyKTwG1/iG3veRulAeCMF8km6YZ6
-	zb74vt5uTDnvg6f5JO7gOflnQKfbM7yEjZdbkY/Ynsx9oW/S6sgP60OrQ2ilQO0C0IuDDJ3msBi
-	gBw4=
-X-Gm-Gg: AZFdTZd76XAWl+Jjpeom/9Szx947hHnCi3EJ0ZnIwdHyrIOpAaDpYw7ayUWGklo3r+3
-	MD7q5ZHz4W+IA74Wrek2mabYQOM807k3iDzpPAVX0vUYMN8wEv9moiLfmVWY4b8fCgZsHSiatGn
-	i41IFxzctj0bCbkMm6jITrR/ZxAJU2XgpVpYvUNsVb4tqnxLsYeF+L2NYv6LZdEMoj8PmaFsh7B
-	W2c13PFhti5X8L5odfq+JHwAiG3wiACb/6wPb9dwqBozvfbcT64sNnrNpcme0g37IMLlML0zvf9
-	lHWn9dowHH84pJbkxaYJFSfdFM0O1K4m5GAsY6H7FqtRQ3OubdedSgKA0DJgxCHkd4QJ2OITnkD
-	yQ9EO9rd0qApYkhoBmWSDceWpQ5RnFWfpioxeXxUbgQ1CHeLFzpaHzHSm1p96pqX8DKWi/46Pib
-	3JFtTFtBHkZ2YIJzkyFMuBz878b03lheQeImF8gZwhfJ7WmHpnAtgcfE/mniHUaJqITStAECSyG
-	L+cWztKz9qWNwSIUgUofbTOOwOpvfwUd9X8nGdCQSMVyxQyAVXlAiAoNsXQi+9KpsAqeGfLvnFC
-	83WVGcEtacG4j6g4W4KUeuCJZV1sNKzWX+c2+MK6FZFl+8kTqqU8E4RW2ZZXBBqWPQ==
-X-Received: by 2002:a17:90b:3890:b0:3b3:8094:3221 with SMTP id 98e67ed59e1d1-3b41c981a3cmr37801238a91.59.1796185279593;
-        Tue, 01 Dec 2026 20:21:19 -0800 (PST)
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com. [74.125.82.180])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm1158014a91.15.2026.12.01.20.21.18
-        for <linux-arm-kernel@lists.infradead.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 20:21:19 -0800 (PST)
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so7146275eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:21:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGnpDeuicbhGxiqNQV00+Y+k/x7LLhvQC7mBN15Mog+TrnczFg74ekvzG6/drnxchHP0zLZFWfQjcYZWwITUvTr@lists.infradead.org
-X-Received: by 2002:a05:693c:8083:b0:376:6530:248f with SMTP id
- 5a478bee46e88-38570a3717dmr45238671eec.24.1796185277155; Tue, 01 Dec 2026
- 20:21:17 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796186593; x=1827722593;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=A2AvIgZ2Cus7knXjzTDTSxGoygrDgXjwWoCbjEOzWJ0=;
+  b=Oyg6+FHFdul7+p61aNqA+UfBBThowmwXsjYFpWPngzfD4n3G8B6y1ErZ
+   S9le74kJGcboV2NgDUVA3+cLxBsUOXgHocfThbQMFf7yAcBJ3WHoXIBZa
+   8PEao4AJts8ZwJyd+YljTd4vUC2Au+8toXk8KGs5WexVOfhi78SbaqdCk
+   59ZtusoNM/CkhhIDG4J0gJPyNVEXZ8AlZEJUGh+6KVtLUfk7WCC+SP7rN
+   Nus/ftGFGDEuunymsxvuNiqOOZXLttL8JbG1K8i/DIBecAaPiFF3L3mqj
+   rNCuZjz7q24Ml1thTxYasBLy063uwgHcQB3kXg3B8cICwl/P394ZzDt49
+   g==;
+X-CSE-ConnectionGUID: 8uagUCr5S3ax+AGeBIu7Cw==
+X-CSE-MsgGUID: lq/THdEqRPm2hL6f+E8ahA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5089204"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5089204"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:43:10 -0800
+X-CSE-ConnectionGUID: q3R0RRvvRAKQBqKQMZRkCA==
+X-CSE-MsgGUID: mCHcv7CsTSqTOBKymI/GpQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13644449"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:43:11 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 20:43:10 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 20:43:10 -0800
+Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.41) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 20:43:09 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xd0gaMlEy0Kixag9ISt0iZ97d0tOIc1bjxgWGVFSAa1OBdDAL2aJaxv4ac1XFYHqaAHB5X99cwU5VHoF0lk6q6tIdOFJI7GonM+kyDshHgIhnsCzyDbmKCMcrhY2ImErBfpN+wo2gVIVrrPAyzW4+DXnTVpne7Fmd+79xyeiVh7SYbR/awGikofrw6nSW91lU343uuYJXg0HX2zAA6splcWbvgN1PJZPzpNLC+gwXGj4s9U5YIjwOk3rrh8czGUqGqPAW4K9IVBd73HrZMmJZ75dunGTWDPm+3BwS6VONI9dwr02Py9UbpOlpQrmYVBBph6bb01okSqXMGldbT7Syw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=A2AvIgZ2Cus7knXjzTDTSxGoygrDgXjwWoCbjEOzWJ0=;
+ b=CeAUZOJE8qPZWByPPz2f7xXHOuiUJoBol0HiYqM1QS5BzUWGQYKDh5zLhcRprTHJuBy3JlJ396mJ2miL1sjCFuiIykrxAjZclIq7E2ozcunvQ6KxuwA0LgEb++6tL1VL0XVNNUzbiB4UHj3lrkTBAKk54Qx4ktKrf8S9/zZFdxkoAwYL3ifAVF7+qNqLvJYZo2FfG0TtZ514hK+uwuytoQePzyenpSDDNHaIjNYdzPvgcECLEehCnVYaBO+5cnXgJeHV2I6DxptVsxVKYTDok1kkJ4OziSwVtDVYUh9pmruEWGMUMEdhPBys20BNatLyCmozr13kjWhuK1tsdT9DZg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
+ by PH9PR11MB821391.namprd11.prod.outlook.com (2603:10b6:510:3e6::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 04:43:08 +0000
+Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
+ ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 04:43:07 +0000
+Message-ID: <b42fe81e-54e4-4deb-88de-efcfe2d7fbaf@intel.com>
+Date: Tue, 1 Dec 2026 20:43:04 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 03/19] x86/resctrl: Add PLZA MSR definition and field
+ layout
+To: Babu Moger <babu.moger@amd.com>, <tony.luck@intel.com>,
+	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
+	<bp@alien8.de>
+CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<x86@kernel.org>, <fustini@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <rppt@kernel.org>, <arnd@arndb.de>,
+	<kmehltretter@gmail.com>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
+	<enelsonmoore@gmail.com>, <jlayton@kernel.org>, <seanjc@google.com>,
+	<ewanhai-oc@zhaoxin.com>, <binbin.wu@linux.intel.com>, <nikunj@amd.com>,
+	<ashish.kalra@amd.com>, <peterz@infradead.org>, <superm1@kernel.org>,
+	<thomas.lendacky@amd.com>, <prathyushi.nangia@amd.com>,
+	<kim.phillips@amd.com>, <ricardo.neri-calderon@linux.intel.com>,
+	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <bae2ddce091c40f38cb61900828b655014dd88d0.1794437052.git.babu.moger@amd.com>
+From: Reinette Chatre <reinette.chatre@intel.com>
+Content-Language: en-US
+In-Reply-To: <bae2ddce091c40f38cb61900828b655014dd88d0.1794437052.git.babu.moger@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0217.namprd04.prod.outlook.com
+ (2603:10b6:303:87::12) To SJ2PR11MB8370.namprd11.prod.outlook.com
+ (2603:10b6:a03:540::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201112707.644513-1-jason-jh.lin@mediatek.com> <20261201112707.644513-2-jason-jh.lin@mediatek.com>
-In-Reply-To: <20261201112707.644513-2-jason-jh.lin@mediatek.com>
-From: Fei Shao <fshao@chromium.org>
-Date: Wed, 2 Dec 2026 12:20:38 +0800
-X-Gmail-Original-Message-ID: <CAC=S1niOQAzh7FDe5PFK8fpUJqDWkTzqf-03c3XLKyiNX9jWhg@mail.gmail.com>
-X-Gm-Features: Aa3M54pyJorkQXbHYK8AAg-inN56YZWVjNlmKJ-osEY-hKYAcMm6T0MVjLCABKo
-Message-ID: <CAC=S1niOQAzh7FDe5PFK8fpUJqDWkTzqf-03c3XLKyiNX9jWhg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] mailbox: mtk-cmdq: Add mminfra_offset to the error
- resume address
-To: Jason-JH Lin <jason-jh.lin@mediatek.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, 
-	Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, 
-	Chen-yu Tsai <wenst@chromium.org>, Project_Global_Chrome_Upstream_Group@mediatek.com, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|PH9PR11MB821391:EE_
+X-MS-Office365-Filtering-Correlation-Id: 46ce6112-6bb4-424a-28b0-08df502ec2b1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|3023799007|56012099006|10067099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: ZaAi/naD4J+9uG1AsZsX1hssJbgar8WYfA2fgulefxfCX7iXDPwkXJZZik6NOJqymiMq6AS4qzYQGHoCFB6b/MmnYXHahR6JMDSGQUNG+JHdkurMBWDbqOsKuCJ82RdXeH7tVvyQOwPOFiYd0hXHCzmtkFWWLkO1ciP8Gvz1j2eb9bDE3Z9cJBob8ogvkC64bIhe4IFCFaBEDl3evjtNqMG/ofdpuqWtD9igh0UGzmJ5a8pJR0Ot/FfnAjmt8zTCmb23yad3FWe5CcY6ibkRVYUVNKx+EbfJK0dTPnNJqPFeEq0ltEe2lrz/tCN9fI3QvdidKUE54XYCuH+2tPBNM1Bm/IF6d03UamMw+fuKrkvVlCc0UI4sKSu4YBXCi1UldtP1AyXsCVpNAt5jFs5tyUGZybpHwAHBt89wiFnfOjEfTsuAyQ0LXnAM6Fh3owxJAHZZ6MBaluPDUG1iFOnQjvQY1TAjmWDUHuJDncXKBB0+9e/pSzc+b0ITA9ixx1NBw2OnYXi9/B74+/cCursxKFmt3zdPPWOeBdgUEU3/W6XCSTmGowOL9+WmXRXEuPH9vP9MfnPVlKxO3r9Pj5wgE2Dlz22rzM3qHndOprnXDkZ89HnITGT7pW8zJtfD6gvRPqAmXt/BRqjHDacvSNpFEmz11H939dEi1lyrOQlmFWw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(3023799007)(56012099006)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZSthWmpqN3RUMmRmNXhNd2ZEZ0ZsVm1PYUF3c2ZqdWhiMlRDcmJudG42bjZE?=
+ =?utf-8?B?dFU3cHV6RnlmSzZqM0g0emptelJYNkNlMGFoK3R3bG52dzFKamhFbTNNcVV5?=
+ =?utf-8?B?aG9RQ2QyTloyWUxoZjlsRmQ4RXordlF1UzNLZmJCVHU2UlJIYUxaazl0M0xI?=
+ =?utf-8?B?RS9pK3FhUXdrc0RxSHFuYm1LcTB0c3dNOEUvWkY1SFZreG1kK1lLZEV1VzRz?=
+ =?utf-8?B?dkdpWWhkUkk0U0JBWnNpdDJMZVJVQ3NZRXhlcVpCbWhBVnJUVkxST2F1K3U1?=
+ =?utf-8?B?RHdyb0F1dGtVdFh6T1oyeFEvdS84V2p3OWNMV2xubG8yTmFleHIxZnBvUk1C?=
+ =?utf-8?B?ZUlCWjF4YWl5OXVjdVg1U3BCWEtWVThYRlhacFJJSWZJZWtlYjhLcXR4NlY2?=
+ =?utf-8?B?OWlsOTJzOEk2MnpxcGNIaERWWmdZNnA1R1VrOC9yRWROSHNCcUNuTGU0aGtI?=
+ =?utf-8?B?WWw3eitjcVphcytlYnd4c3RqYUhkYmcrQjZaOWtHaE5CdDczd0JYWUJWNG9E?=
+ =?utf-8?B?TjdXQnRNanNocFc2a09IOElNRjdzUm9oYWhKQzF4cWRKNlJTRWdMTDJaR1o5?=
+ =?utf-8?B?QzJ6b0J6QmFsNzU1dkpCRjQraFJqeXNnYzdkMEdYcVJCcUdocWthSDRQZktN?=
+ =?utf-8?B?RW9hYkVvenBDWGYvWHFUMHdUVFJtUVNJUGs0bE95U3JtRXlRR2R2YXZPeDVp?=
+ =?utf-8?B?VG9JUjdvbDZGeUd1ZXpQQ0lNNExJZGpUODNxcHZLeW1nZFMzaFY4c0FPZDdK?=
+ =?utf-8?B?SFlDYks0aUFpWUhsSHhZc3RpeDhGU2U5TkhNWDBvbytwMlpSZzFNdExHQjN6?=
+ =?utf-8?B?dGtKY1lsbVJpSEhwYTVJSWU4RUJKWFFKT2NjQjNRRGZMb3RDbVpUc1NGVzBa?=
+ =?utf-8?B?dWJLUFI3QzJBNGtCVk5Qa1g5UDFBVWVYRkJ3bW1PQ2kxUlMwUnR0ck5sT0Zo?=
+ =?utf-8?B?UTJjN3hxWE4wQlN6SGIvNjM3OVF0SHpLVWxQemUrb3hxL3lIaGtNZ0UxQWpF?=
+ =?utf-8?B?enVFcVVWR0dVVGlzNGNqL2FHMC83cUhENi9JdXd3RHJLNy9tanhBM2thd3Uy?=
+ =?utf-8?B?cGVOV0lIOCtoREllbW9VYW1GUGQzYWlYT0EzYUdTcWpPZ2NtSGcxZkM3R1A1?=
+ =?utf-8?B?M0pkcWkvdklqZlFDVDBjNG1JSzBzaWdlSGdVUENIMWVPVGdSUDNsVU8zS2FO?=
+ =?utf-8?B?bk9rQVUvTGxDTFBqMk00Vys3Z3UzaHEvRm81dE85VG9CblVab0xub28vTTQ4?=
+ =?utf-8?B?bFlQc3BkbDhkMVozQkRtdEpLMUdFeDlLSFFTVFB4QjBxbW1SaUJQUk16dmFT?=
+ =?utf-8?B?MWpkUnIzZWV3Y1hyZ1A3M3lSMFVMWDNnV0ovbFozVE1iQlcyY1dQZWJaUUMz?=
+ =?utf-8?B?eGFYZGR6Q25HREp1bnNPTy9UN1p3djJlYUQzSGlyd3hNcXAzek1FaWo2ZG9L?=
+ =?utf-8?B?WHdjZlZacjB6NU5rVExQOGJzY0JaZlIzS0FkZVZPUUZrbUJrQ0NybDJwTkVF?=
+ =?utf-8?B?dksvM2lESWlmcWNUNUNtQmFsOCtDOThVdytQeUNnWDkvNjhkWldpdWdWcWw5?=
+ =?utf-8?B?WGhES0VreFdEbk1RakQ5NEpLZ0VhblNFRjZLdGcwZlRHalhTb1RJdFZDYU9W?=
+ =?utf-8?B?REpKeEZWTFJFbmtzWjV4cjVYejc4ZFZEeWh1NXRzNzVDUmxFVDczYzVjMGlC?=
+ =?utf-8?B?azAycTlaM21QRU42Rk9WQWc2eUYxNXhkY1huQWZadTlLSHY5cVhLKytvR3V0?=
+ =?utf-8?B?NW05L0FETzVoUGFyWWJ1bWRPeFlWZG1UbUJPenZOZkFpU0I4WXB3bjVhc1Bh?=
+ =?utf-8?B?UUhIaEVLTUlRYzNPVllmbFBZZHN0U2dZRUtMblIvbHdoc3J4dEV1bEF2U2dO?=
+ =?utf-8?B?eGpSeHlMWEE3RHdCNXp3M2diNkhyZlZHalR1TFFuUXRGVXBhelhueDlIUUxE?=
+ =?utf-8?B?ak5mUDEvTTRvMktTMnp0YnJMMzZ1a1VSbDJmSEYvSGtVaGNNck82dlY2V0RS?=
+ =?utf-8?B?YVg5S1dRd3JmejczUVJIY293WnJDQkNWblhoNXdVaWJKUmVMcUFNTjV3ZzBj?=
+ =?utf-8?B?ckh5SUpUKzU5VVA5ai9YenhDNW1FYVJaYnhRamFSR2hOdUx2M1FyaSs1L2wy?=
+ =?utf-8?B?bit2VlpTYWt6bktsWlN1SXNoc2M5VnFENjBEaysrdEFwMGZaU0pydzZvbFR4?=
+ =?utf-8?B?ZURVL1hxeDdyQzg2OUtiNXIrK3R2MkpidndiQTZRMW1BeXY1b2J5UnRrZVUz?=
+ =?utf-8?B?RzRxOXdHQ3lFUGRWUnJWSUNES0RHOGthbVBFVXdzUEZuMnR5eDh0dlZLbklY?=
+ =?utf-8?B?V0lSR3B3MUdKQzlMMVhKTTJhTnpleHNkUmtLSHNyM2FUYnlGcSt2cG9qZGF3?=
+ =?utf-8?Q?KaeJFLvJBN5VyWoo=3D?=
+X-Exchange-RoutingPolicyChecked: VzSd4R4rHmMmnjBHtECNmGMy10jDppgVfv1ATbtqtNWA3C+2VN2Jm2KoR9e7m+RXBURuKntYGHelH7o4hv/UMUZsNHdzl19tfdh4LvN9AMOujB4bjcNqEpcYixvFXQ3QS7N+UGETEn5G1h5hh9lffrP2HzrpKOWBC3StsHk3QQG9LRQZ6YbM6dqqi0fbwaASU7EQxazOhA7C6fQmsjiKJOmhdV7KbNvDVWb5GGWwhPMPGh1C6T9+Fe3qx4q1JTxYQdkcKICv6kS20n3CznKTrBfliv+1g6LDT+pKVEL63xtsE7Br6xHgtzTdUQ+ILC8LGjCZxYSDaZjUojInboT2vQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 46ce6112-6bb4-424a-28b0-08df502ec2b1
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 04:43:07.7561
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VcNVNdE2zAVGW/nLTb5c4kftbeb4zvZ3gbl5TAPQRay3eGMggQWRvIMhff4K1HZIyqkWfDGXWgoA7kF1FnPEqgZnMh20Of6VRFMY8EC1qFQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR11MB821391
+X-OriginatorOrg: intel.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_202120_586465_9E57CFEC 
-X-CRM114-Status: GOOD (  13.51  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_204313_175703_64181C1B 
+X-CRM114-Status: GOOD (  22.97  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,34 +196,115 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 1, 2026 at 7:27=E2=80=AFPM Jason-JH Lin <jason-jh.lin@mediatek.=
-com> wrote:
->
-> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
->
-> After an error, cmdq_task_handle_error() moves the thread PC to the
-> next task with next_task->pa_base >> shift. All other writes of a task
-> address to CMDQ_THR_CURR_ADDR go through cmdq_convert_gce_addr(), which
-> also adds mminfra_offset. On SoCs with a non-zero mminfra_offset (e.g.
-> MT8196, SZ_2G), the thread resumes from the wrong PC after an error.
->
-> Use cmdq_convert_gce_addr() here as well.
->
-> Fixes: ddb5d0c941c6 ("mailbox: mtk-cmdq: Add mminfra_offset configuration=
- for DRAM transaction")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
-> ---
->  drivers/mailbox/mtk-cmdq-mailbox.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+Hi Babu,
 
-Reviewed-by: Fei Shao <fshao@chromium.org>
+On 11/11/26 2:43 PM, Babu Moger wrote:
+> Privilege Level Zero Association (PLZA) enables a CPU to use a different
+> CLOSID and/or RMID association when executing in kernel mode than those
+
+Please drop "association".
+
+> used in user mode.
+> 
+> PLZA is programmed per-CPU through MSR_IA32_PQR_PLZA_ASSOC, which contains
+
+I assume next version will rename this (and all its references) to
+MSR_AMD64_PQR_PLZA_ASSOC?
+
+> the kernel mode CLOSID and RMID, an enable bit for each, and a bit that
+> enables PLZA on the CPU. All fields except the PLZA enable bit must be
+> programmed identically on every CPU in a domain.
+> 
+> Make the register and its field layout available in preparation for resctrl
+> support of PLZA.
+> 
+> Signed-off-by: Babu Moger <babu.moger@amd.com>
+> ---
+...
+
+> diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
+> index c0914829a925..13f81a0587b4 100644
+> --- a/arch/x86/include/asm/msr-index.h
+> +++ b/arch/x86/include/asm/msr-index.h
+> @@ -1306,6 +1306,7 @@
+>  /* - AMD: */
+>  #define MSR_IA32_MBA_BW_BASE		0xc0000200
+>  #define MSR_IA32_SMBA_BW_BASE		0xc0000280
+> +#define MSR_IA32_PQR_PLZA_ASSOC		0xc00003fc
+>  #define MSR_IA32_L3_QOS_ABMC_CFG	0xc00003fd
+>  #define MSR_IA32_L3_QOS_EXT_CFG		0xc00003ff
+>  #define MSR_IA32_EVT_CFG_BASE		0xc0000400
+> diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
+> index 03cb22f4e607..d75013ede600 100644
+> --- a/arch/x86/kernel/cpu/resctrl/internal.h
+> +++ b/arch/x86/kernel/cpu/resctrl/internal.h
+> @@ -226,6 +226,55 @@ union l3_qos_abmc_cfg {
+>  	unsigned long full;
+>  };
+>  
+> +/*
+> + * Privilege Level Zero Association (PLZA) is configured via
+> + * MSR_IA32_PQR_PLZA_ASSOC.
+> + *
+> + * @rmid		: RMID programmed for PLZA.
+> + * @reserved1		: Reserved.
+> + * @rmid_en		: Enable RMID for PLZA.
+> + * @closid		: CLOSID programmed for PLZA.
+> + * @reserved2		: Reserved.
+> + * @closid_en		: Enable CLOSID for PLZA.
+> + * @reserved3		: Reserved.
+> + * @plza_en		: Enable PLZA. When enabled, PLZA applies to the
+> + *			  given CPU.
+> + *
+> + * The MSR_IA32_PQR_PLZA_ASSOC must be programmed on every CPU in a QoS
+
+"The" can be dropped.
+
+> + * domain. Each domain supports a single PLZA CLOSID and/or RMID, and all
+> + * the fields except @plza_en must be programmed identically in a domain
+> + * to ensure consistent behavior.
+> + *
+> + * CLOSID and RMID selections are controlled independently. When PLZA is
+> + * enabled (@plza_en = 1), CPL0 uses CLOSID and RMID values from
+> + * MSR_IA32_PQR_PLZA_ASSOC depending on the corresponding enable bits. When
+> + * PLZA is disabled (@plza_en = 0), the CLOSID and RMID are always taken
+> + * from MSR_IA32_PQR_ASSOC regardless of privilege level.
+> + *
+> + * - @rmid_en = 1: use the RMID from MSR_IA32_PQR_PLZA_ASSOC if @plza_en = 1.
+> + * - @rmid_en = 0: use the RMID from MSR_IA32_PQR_ASSOC.
+> + * - @closid_en = 1: use the CLOSID from MSR_IA32_PQR_PLZA_ASSOC if @plza_en = 1.
+> + * - @closid_en = 0: use the CLOSID from MSR_IA32_PQR_ASSOC.
+> + *
+> + * This allows PLZA to override only RMID, only CLOSID, or both. If both
+> + * @rmid_en and @closid_en are clear, the effective behavior is the same as
+> + * when PLZA is disabled, with RMID and CLOSID used from MSR_IA32_PQR_ASSOC
+> + * irrespective of privilege level.
+> + */
+> +union msr_pqr_plza_assoc {
+> +	struct {
+> +		u64	rmid		:12,
+> +			reserved1	:19,
+> +			rmid_en		: 1,
+> +			closid		: 4,
+> +			reserved2	:11,
+> +			closid_en	: 1,
+> +			reserved3	:15,
+> +			plza_en		: 1;
+> +	} split;
+> +	u64	full;
+> +};
+> +
+>  void rdt_ctrl_update(void *arg);
+>  
+>  int rdt_get_l3_mon_config(struct rdt_resource *r);
+
+Reinette
 
