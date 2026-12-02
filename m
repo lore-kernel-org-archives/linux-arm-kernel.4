@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF7E606A32A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19277606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:25:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z7Yqx2oe;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1fHDlvf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2aVhbNIj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=woDEB5e7ZZBXdqrcJKG7rMxe+42+fDFYlFYWxx2QNgw=; b=Z7Yqx2oeF0Ve4M+pqleQfCO5jQ
-	oT8Rg25ez1nfnJXTxWsjgw3Y7OwwQrg01sHgNz+DX9r4RM1aY3ewSg0KoAaAPMMRIn/I/9TJTxPMU
-	sOaM+unSYY3wXUgYT4kPPwXEX+WpSdOrFCJVF4ErmHdTIp/Pc9HNMVsf8IKqo/PcbjmCtybcnijPe
-	aCqW6iXyC6tHsMzl4MGZG7l9CEnJk9WKns68Q+6SkjRhGbzQdfsFjrxHKZ++/2imTKt97PgeCt+g7
-	/ZboQ7QHyhGz78knu4thi7XaMWKD8Tnhbmm6bb39oZelpq/LOIG1Vn2CMg3CC8F0eZHGAfowOtzKi
-	peiWQzBA==;
+	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=; b=2aVhbNIjSppuL8jsTMiSljhKr+
+	qNzzUy+GrfRWUQbMafen+oM0LkxvjrJlVVnJraAEaF8Nd1GX2I63KL609p0OxE6npOs+dy7VFTtSs
+	Uw9adcUtYVD9UzFcu7Xj6/4ZLZivx2DbhYYDtpRe9RDpqWfakfdVxkCupXgk8yxwVjsZn5IlOR6Jq
+	b8rx1lkaJ3e9POpNHnjo6sOmBkqtLKSWwyFwHa3ERmRhTtDqBpspldf/qxIIoi1t4yWzJdccyPkuk
+	hlJBL0k+0VVBRmMsg/7X+D1VRETZx/DwwbhASXEmrIhzkJfQBcsf8aYMajfj0g5qYuFyEjLWuLoFK
+	aInZl+xA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlGL-0000000BkFQ-1cPA;
-	Wed, 02 Dec 2026 14:24:49 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYkrW-0000000BfOV-2Mt2;
+	Wed, 02 Dec 2026 13:59:10 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlGJ-0000000BkEv-2Ylb;
-	Wed, 02 Dec 2026 14:24:47 +0000
+	id 1xYkrV-0000000BfOL-0M2Z
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 13:59:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1F9AF42A0D;
-	Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393661F00896;
-	Wed,  2 Dec 2026 14:24:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 848C76125B;
+	Wed,  2 Dec 2026 13:59:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1565A1F00896;
+	Wed,  2 Dec 2026 13:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221487;
-	bh=woDEB5e7ZZBXdqrcJKG7rMxe+42+fDFYlFYWxx2QNgw=;
+	s=k20260515; t=1796219948;
+	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l1fHDlvf0nVwuDjmwdo0WevNIFUb1y3RHWjPaDeU9o3L0S1UwKgwmIsgzEOIWOrAC
-	 QNNAj3twfweML8qrfcptohR3zKNDE6IXr07wZS1YWUwd3kOr45j+dTzU7m3RHoDwGT
-	 n6i3GrTaUUdteyy+32new20J3O/cjBgWl8NbK0+7wACxUqThWCMpb9qkPMBEOY+OpN
-	 FoAe55QBv0+Dpt3zgtf4W4PO7EbCyUTlw4jpeNrnxE5Phahqfe321EYlMn0XUXm8Zl
-	 tn3oUoZ6hUoGF1EhGQUVskaR5BSip/G0sHYKAtPnJxdBDMZFgCbBnb3niTaxxdqnjh
-	 s8/7Nr9zVNZig==
-Date: Wed, 2 Dec 2026 15:24:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH v6 01/13] dt-bindings: soc: amlogic:
- meson-gx-hhi-sysctrl: Fix compatible matching in conditionals
-Message-ID: <20261202-miraculous-exotic-whippet-23c18e@quoll>
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
+	b=JXBCmX2gFicY7BLC0Dw7TGxk3IRqFIQ+dgj/08931Tq3ZUktsM379p034MYW1I27g
+	 +hIUpbVx89+COZSQy6IibfhtUr2xw/y05yjbeTDWwMBnm6lWnsbq8r8aavEqDwkMXj
+	 bYQfh7ltWcZEoPFvHoOA8rhDhoU2ZRGFWi9SbxI0izT/woQXuBw0QdKEzI4UgIRJTP
+	 kQdhEf51tN+oOkB6mSSXv3u1uwc0JcF9plnisCVHxqy8CiFhNpyc6DmXpokwuq9A0m
+	 KMt0xIiaFk8/Gqrs6PhtfR4wM+TTlZRDcTrtGG7eJjCgu2Mb+EcMlyzyBSE3jRwpOK
+	 MuoFbAZ8dPWWw==
+Date: Wed, 2 Dec 2026 14:59:03 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: James Clark <jjc@jclark.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+References: <20261202103853.3885406-1-jjc@jclark.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-1-5ccdf57a6cf5@aliel.fr>
+In-Reply-To: <20261202103853.3885406-1-jjc@jclark.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,49 +73,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 09:12:49PM +0100, Ronald Claveau wrote:
-> The conditional schemas select on "compatible" with a bare enum. On a
-> list such as:
+On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
 > 
->   compatible = "amlogic,meson-gx-hhi-sysctrl", "syscon", "simple-mfd";
+> Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> for about 90 seconds during boot, and systemd goes into emergency mode.
 > 
-> an enum applied to the whole array only matches single-entry lists, so
-> the if: blocks never match as intended and the per-variant constraints
-> are not applied reliably.
+> A fix for onboard_usb_dev has been posted [1] but has not yet been
+> reviewed. Revert this commit until the bug is fixed.
 > 
-> Wrap the enums in "contains" so that the conditions match on any entry
-> of the compatible list.
-> 
-> Doing so exposes the "phy" child node of "amlogic,meson-gx-hhi-sysctrl":
-> it was forbidden (phy: false), but some DT legitimately describe an
-> "amlogic,g12a-mipi-dphy-analog" PHY node under this system controller,
-> which resulted in dtbs_check warnings such as:
-> 
->   system-controller@0 (amlogic,meson-gx-hhi-sysctrl): False schema does
->   not allow {'compatible': ['amlogic,g12a-mipi-dphy-analog'],
->   '#phy-cells': 0, ...}
-> 
-> Allow the phy child node for amlogic,meson-gx-hhi-sysctrl by referencing
-> the amlogic,g12a-mipi-dphy-analog binding instead of rejecting it.
-> 
-> Fixes: 4d023beb3998 ("dt-bindings: soc: amlogic: document System Control registers")
-> Fixes: 960a4140ade8 ("dt-bindings: soc: amlogic,meson-gx-hhi-sysctrl: Document the System Control registers found on early Meson SoC")
-> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> Signed-off-by: James Clark <jjc@jclark.com>
 > ---
->  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 32 +++++++++++++---------
->  1 file changed, 19 insertions(+), 13 deletions(-)
+> I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> kernel regression tracker (see the last Link: above).
+> 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Honestly, I don't see a good reason to revert it. The commit uncovered an
+existing bug (didn't cause a regression due to its own bad logic) and this bug
+has a pending fix on the list (how far are we from getting it upstream
+anyway?).
 
-Best regards,
-Krzysztof
+We don't typically do this kind of revert-fix-bug-re-apply back and
+forth with new functionalities.
 
+Unless there's a good reason to not queue the fix right now, I'd prefer
+to wait until it's in the tree.
+
+Of course it's not my decision to make so treat it as my 2 cents.
+
+Bartosz
 
