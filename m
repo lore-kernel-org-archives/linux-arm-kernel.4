@@ -2,103 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C3A606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 23:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512A1606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 23:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hs/Gf9jo;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Z+okXvct
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QjXQATjX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtfAmw2u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BEEoVK8KCFO/2vBVRsqD86ivveCDSEkQIAQOF5R5GCE=; b=hs/Gf9joPUohcqK/xGLmiV7KkP
-	zibigWXyaOmjby3m2zuLDHLFInClRI91HuUlwjAhQMth8xBiW5wjEr5BnGGXt0nY/q0NNVoGwcFDa
-	uhqin9MzZqkFLImflzY4+fUJkljAba3J/xyOFad0xVKsAD5cRUqkzeng++HL1Gv1+NBG2vqMCTzmZ
-	x0Rk1jSDkZexgOZ6VHUGA3vnq8fkkAMH9oq8itoZ5hnjkM12Rqgpr6VLwr3T+kw0BKalV4zrpWzEq
-	a2PqaMo2U2+Un6khBEBaS/g+936x4JbjIpXKxALqs0YUNcJzp/DnTowJOb3gedvMInCZsnTCGiylS
-	lDUllH5A==;
+	bh=k1/U/w9Bbhy/v57LeRnV9RVrPM5ynxWQJ8xvC1Gcak0=; b=QjXQATjXhupLGWqRt9lkU10tt+
+	5wj8rIZ5cg7Bmvzf0byGeOm0bpi9bBKvbdcKRktbFswjzjkQ8ATOh2GeHgYmzxMmbKkcn4MgLMSR9
+	T1oP6k09bEtuAff0LAbqiBY26zDHh99uigVrkPvEDi7w2B0HEE3+ljXPQi71zKF0z5h8epalscCfA
+	QmEljitLfhq3lqGCDvZapKBWlSyZ2GTjexMB54UT3ueZrADPoHNaNLoqBQgkChWsACYIwzgBw0BA/
+	fd9X/+s8sMHIseIaPmtHFXpLuxcGUXF4ULPcZfmK0ayTefoWA+YQtws1KbFsZqhCUWSWJ0BGoxps4
+	TKolAeWQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtkN-0000000Czjc-2MjS;
-	Wed, 02 Dec 2026 23:28:23 +0000
-Received: from mail-pg1-x52b.google.com ([2607:f8b0:4864:20::52b])
+	id 1xYtll-0000000Czr9-3NsT;
+	Wed, 02 Dec 2026 23:29:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYtkK-0000000CzjG-0FpP
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 23:28:22 +0000
-Received: by mail-pg1-x52b.google.com with SMTP id 41be03b00d2f7-ccca948203aso9463847a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 15:28:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796254099; x=1796858899; darn=lists.infradead.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BEEoVK8KCFO/2vBVRsqD86ivveCDSEkQIAQOF5R5GCE=;
-        b=Z+okXvctXAFnVvl0CCgOM4RQNfSCrqY+AzdwDrjrbsWIktoGadyp/0BOL8bpO+YwoY
-         bQ+cXMEE4UXeNBxuscNjPfBZ3XHD2IcFY1cwkHxfdAGuqufqyu/sWQqPO5u4dmbyRFpq
-         t7G6kiFdExkhgbWWqXB4jDAuERM6VRmmkewI3w9GlbXRFJyE+vCSnTgm2O3cV4iPctpF
-         QmZSu32DAclMkGrIAD8jyTKx/ma1QqQZx78xSToHSvzDMYdPnG8hpNTG60W5OwuFqPWo
-         yR7SaU3qM42Sp0x74cmxstQrK5QmnCDjDn+hWfqxjG+UWrikxx1Ijs9P3ieYrEuGT/H2
-         CDcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796254099; x=1796858899;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BEEoVK8KCFO/2vBVRsqD86ivveCDSEkQIAQOF5R5GCE=;
-        b=Q08AzFobN4tDnypTlogpc+jfbiGhe7vs+IFl3RW6x3sgUft642KSBeTts+6oMKDALO
-         W+/TJhDA2gfZ44BcB38gLgWHzRKLu2nbNEs24qoADx4evEpTpleDbJ/aLf0FGtaPc6Bx
-         PPv5zA+Q890g0SKMnslY6q3/mCqpnxffL4R+13h7dGqKLToZvAyjoN1N5/REEuW2cIKp
-         VophWfXFzEuvfsR1StDAbjnejOHQfc3QdoCWS3afqg02Q/DWmYzCB+Md5OtyDRhe8nxX
-         QhlAp+gPGlVJTmthhyXcmVjmIn0g2msX1xDB2SHqjqPn06NhhedDfmLeeQwFMjxX/Da9
-         d4ew==
-X-Forwarded-Encrypted: i=1; AL+hErGZsWgpsiaoIL0Vyp+RwHs9NMhiezSCY62GTYu2nY0SHurErE/fPdjy5FIo8bVmd34yI7343OuKT+M0z9o2a90E@lists.infradead.org
-X-Gm-Message-State: APuU4Z9wIhqlb6qk2VwGksnzdIiI449pMNxRN41X3V9S7TYkmnEm/dwm
-	EBPrxBYR22v2get0DLFS8abV2f8w8IdJuoRfXyt3QfqFW3bmvOFJ6d0ASgDpcEA75OdCvSknuGF
-	lSxAs
-X-Gm-Gg: AZFdTZcQ0nMrJyGnMz3MEyznkYyQSQGXPr3QB5/Rq3AQBkEfOYOsg3L4jzMVjIWcIsk
-	CMvm4L9wsgvnvKycsf8Tg3Dbrsg7elRL8oRFznY1wNsR7CUWOAIWEPCHNjmlOqE7RJDIsHJd1CH
-	k5pR+xIBdJM3J3R0jVkpxf0zU49O9PAYr7N4ucOplX23z+HO313s/pr8bGzomJnq8RmLhcC8E4H
-	jVlOSB03rEfDUwB/juaPYdl0VU3jnIF9AMmObwfEJ5sWFh8q5oRRcf1vOP/ZnUimmWn6bGWcRk0
-	L2CDcDIyC3OAQdtp2kN7RLtRsSiXY6uNWoZkQL41clH6ZnFWUfjtwYIxDXtcO14cxMPieqXPndt
-	n57j8BwYeha5QzvOSoEh9dlpfeLj303wm7ID265rytytTPeyq5U89rWGIlWaauDQSJDjqwqjDh/
-	7hm2LIzQ1R2GFCANxs7Jf7dLciEe6cg0kp9ViijoxZ9XhY7ivWRNXVDhieMKO0kykUSYHk+gYPH
-	c+OtdciT+8e84pUeVfaeFU9bGmQMciAmMQ/jkKZZdUyxJXQPGIfpXyXfBeg2469hs+3WyrCafRy
-	hp7guCwabCZONPtdCa1EGfuz1A==
-X-Received: by 2002:a17:90b:3912:b0:3aa:6b5d:9fe4 with SMTP id 98e67ed59e1d1-3b41c8e171emr40851814a91.12.1796254098895;
-        Wed, 02 Dec 2026 15:28:18 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5c784eab9sm1298145a91.7.2026.12.02.15.28.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:28:17 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Andreas Kemnade <andreas@kemnade.info>, Aaro Koskinen
- <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, Tony Lindgren
- <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andi Shyti
- <andi.shyti@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>, Paul Walmsley
- <paul@pwsan.com>, Russell King <linux@armlinux.org.uk>
-Cc: Sicelo <absicsz@gmail.com>, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Andreas Kemnade
- <andreas@kemnade.info>
-Subject: Re: [PATCH v2 2/3] ARM: dts: ti/omap: describe omap3 i2c via ti-sysc
-In-Reply-To: <20261110-i2c-sysc-v2-2-490cda69e350@kemnade.info>
-References: <20261110-i2c-sysc-v2-0-490cda69e350@kemnade.info>
- <20261110-i2c-sysc-v2-2-490cda69e350@kemnade.info>
-Date: Wed, 02 Dec 2026 15:28:17 -0800
-Message-ID: <7hbj73ntym.fsf@baylibre.com>
+	id 1xYtlk-0000000Czqz-2AIT;
+	Wed, 02 Dec 2026 23:29:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A578D600CB;
+	Wed,  2 Dec 2026 23:29:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA7D1F00896;
+	Wed,  2 Dec 2026 23:29:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796254187;
+	bh=k1/U/w9Bbhy/v57LeRnV9RVrPM5ynxWQJ8xvC1Gcak0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EtfAmw2uQVSQh/s3ybEpd4esOH+12qRhVBp6g7gfcxQ8vi3mFh6pHvHXwNunqQIxD
+	 XynDJd2/J2bWmjEY9bxYAhowiOUiRLUMxFoazieuOEYtuAmCztZ8DVE3cVnb2pNa4Z
+	 lGa0JDkgBMkIcC6vgYLlE36/+iaWdm0ZYd2vBcEbrjQAlZRazvJ0lsLGmtGumEHEwL
+	 YcGbARoEr/x2fvEteIKHOZRUmo3NJfHj85MSiR492WOrt9zM54gUUcozAI6vxibGI1
+	 xyHaJUJhomYZVt7xIqUCSYf7spCT37t6/v59j1j3tALU/+Is+57kuOYA37v7DydU9p
+	 QQ2Q2kbXVL4xA==
+Date: Wed, 2 Dec 2026 17:29:41 -0600
+From: Rob Herring <robh@kernel.org>
+To: Kyrie Wu <kyrie.wu@mediatek.com>
+Cc: Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Hans Verkuil <hverkuil@xs4all.nl>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Nathan Hebert <nhebert@chromium.org>, Arnd Bergmann <arnd@arndb.de>,
+	Irui Wang <irui.wang@mediatek.com>,
+	George Sun <george.sun@mediatek.com>, linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Yilong Zhou <yilong.zhou@mediatek.com>
+Subject: Re: [PATCH v13 01/10] dt-bindings: media: mediatek: decoder: Add
+ MT8189 mediatek,vcodec-decoder
+Message-ID: <20261202232941.GA2039525-robh@kernel.org>
+References: <20261128095014.3128536-1-kyrie.wu@mediatek.com>
+ <20261128095014.3128536-2-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_152821_039936_DD8D6FFB 
-X-CRM114-Status: GOOD (  15.52  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128095014.3128536-2-kyrie.wu@mediatek.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,44 +85,103 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Andreas Kemnade <andreas@kemnade.info> writes:
+On Sat, Nov 28, 2026 at 05:50:05PM +0800, Kyrie Wu wrote:
+> Add compatible for video decoder on MT8189 platform. Compared with
+> former ICs, the MT8189 decoder use iommu to instead of smmu, and
+> use scp architecture, the frequency is only 406MHZ, and cannot reach
+> more than 700MHZ. It uses two clocks named soc-vdec and vdec. At the
+> same time, the decoder supports the vp9 decoding protocol for the first
+> time in single IC.
+> 
+> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+> ---
+>  .../media/mediatek,vcodec-subdev-decoder.yaml | 38 ++++++++++++++++++-
+>  1 file changed, 37 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
+> index 90722552d..5e8a9e11d 100644
+> --- a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
+> +++ b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
+> @@ -76,6 +76,7 @@ properties:
+>        - mediatek,mt8192-vcodec-dec
+>        - mediatek,mt8186-vcodec-dec
+>        - mediatek,mt8188-vcodec-dec
+> +      - mediatek,mt8189-vcodec-dec
+>        - mediatek,mt8195-vcodec-dec
+>        - mediatek,mt8196-vcodec-dec
+>  
+> @@ -138,7 +139,7 @@ patternProperties:
+>            Refer to bindings/iommu/mediatek,iommu.yaml.
+>  
+>        clocks:
+> -        minItems: 4
+> +        minItems: 2
+>          maxItems: 5
+>  
+>        clock-names:
+> @@ -163,6 +164,11 @@ patternProperties:
+>                - const: lat
+>                - const: top
+>  
+> +          - description: MT8189 clocks
+> +            items:
+> +              - const: soc-vdec
+> +              - const: vdec
+> +
+>        assigned-clocks:
+>          maxItems: 1
+>  
+> @@ -202,6 +208,35 @@ required:
+>    - ranges
+>  
+>  allOf:
 
-> ti,hwmods is deprecated, and the power management there is working a bit
-> different than the one in the ti-sysc way. So if something is changed
-> with pm incfluence, it has to be tested on both. To reduce that maintenance
-> work, convert to ti-sysc. Also fixes an actual crash with OMAP3 and
-> suspend.  That was caused by a commit enabling i2c access in later phases
-> of suspend until the noirq phase. But that causes some state expectation
-> mismatch between omap_device.c code and the i2c code leading to the
-> following:
->
-> Unhandled fault: external abort on non-linefetch (0x1028) at 0xfa060004
-> [...]
-> PC is at omap_i2c_runtime_suspend+0x1c/0xd8
-> [...]
-> Call trace:
-> omap_i2c_runtime_suspend from _od_suspend_noirq+0x44/0xe0
-> _od_suspend_noirq from dpm_run_callback+0x4c/0x1f0
-> dpm_run_callback from device_suspend_noirq+0x208/0x594
-> device_suspend_noirq from dpm_suspend_noirq+0x1c8/0x3a4
-> dpm_suspend_noirq from suspend_devices_and_enter+0x10c/0x840
-> suspend_devices_and_enter from pm_suspend+0x25c/0x3fc
-> pm_suspend from state_store+0x114/0x130
->
-> Fixes: 7da7fd7e66ac9 ("i2c: omap: wakeup the controller during suspend() callback")
-> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+If this was based on my fix, there is no allOf...
 
-I've queued this for v7.6 (after the driver change is merged), but I've
-dropped the Fixes: tag locally.  If I keep fixes, it might get
-auto-backported to stable, but the driver is not tagged so would not get
-backported.
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: mediatek,mt8189-vcodec-dec
+> +
+> +    then:
+> +      patternProperties:
+> +        '^video-codec@[0-9a-f]+$':
+> +          properties:
+> +            clocks:
+> +              minItems: 2
+> +              maxItems: 2
+> +
+> +            clock-names:
+> +              items:
+> +                - const: soc-vdec
+> +                - const: vdec
 
-Kevin
+Why define the names twice?
+
+> +
+> +    else:
+> +      patternProperties:
+> +        '^video-codec@[0-9a-f]+$':
+> +          properties:
+> +            clocks:
+> +              minItems: 4
+> +
+> +            clock-names:
+> +              minItems: 4
+
+In my fix, I didn't try to maintain this complex if/then schema, so why 
+are you adding it back? 
+
+Rob
 
