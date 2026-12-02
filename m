@@ -2,173 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70675606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50773606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vicJpmlZ;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=NxhABKbU;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WMO8Ze2l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VnYE+2cx;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ygjgaIMI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+LsI=; b=vicJpmlZ5ZwwGG
-	mQECnmKXdtDMVhgH0F02Vr3fmIUuqgcpLdbNLLOhlwip49XCj6SGuy+Jvmc67B1YLmWdtDTcDTG/m
-	5fgTuhprg+cVKox7rKWOuPy1iHreTjfXpQIf+JWcEx7STDHG7UoZkZnAhCnHBO2F8e6TZ2qmijshV
-	KaL+v/VjVzQ7kCS1IWxVoHHvo7ghUYYfdjNjx7CE+ABzGA9BdZUNC5CiAWdaJEuHZc9HPoepNvI5b
-	vG/MCgVYuBVO7lARVEacUMIrQsmRbN1HFCe/tqxN46iKC0hG1bh20NmiYfQL2ucXQXfa3z96k0XYZ
-	zk6k7FUbzrIHb/k5M71w==;
+	List-Owner; bh=hfo40IAOd7hxE3UAsQesksCjolB7PCxlehBqo3r+Gqo=; b=VnYE+2cx1M3elh
+	lL1jAj0jCg4sp/WoRMDMfhnOVBf0ykIr93logObTGVtLmLteoBSNr3TUPgl/fxPrr/LVvuq9zihNC
+	9ZWHIEiHC5syvTWyh6AjkUKJJI4h0byiSJaUCdNhbqlmJ4kLn2oh3mZXXeTVMUAAyRWkhFksZS0th
+	9eLgY/68jkmnvAUfZqZ6nSb5ovMFuqxT/BnyuxfWeLgOI9wePdU7B8mR6NFM+kWoHNX9yHavKVT7K
+	x8fyHEw8GdHnRzvF7PadnzEDF1ojkUJ+KOv3u6ItiOmIBYmC3W1GX2gIW0mW9L4K7Ggvfh5VeN40h
+	/BKr/KGFXhomMW+qSvVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlv1-0000000Bqhd-1Zr4;
-	Wed, 02 Dec 2026 15:06:51 +0000
-Received: from mx0a-0002e601.pphosted.com ([148.163.150.75])
+	id 1xYlz3-0000000BsRU-1W9r;
+	Wed, 02 Dec 2026 15:11:01 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYluw-0000000BqhG-3Nub
+	id 1xYlyv-0000000BsEV-1EUZ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:06:49 +0000
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERhMC2842837;
-	Wed, 2 Dec 2026 09:06:42 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+L
-	sI=; b=NxhABKbUKBHDntPzyVncnSuQceFHgWyY9YMhXWc4c04j4PjSltxOpYl2L
-	xU9kYtF+i7oqtA8cNJJ54z2gEt7ptVvXh+fMAhX3CX4OEAj7dzsjQQPln2BEjrJx
-	ZIhTQgB2O2tG7reUNON571N0jzyFHVr5ArULaCjEPsX1Za4ne1konN/ChMnEbvmU
-	A30J+zqbgr5XUGt60mL6r06fiA7x3RPRJ/VUzvjsCMcUjhdyAlWBwPsppUddEGhb
-	2VLIog/y0OPq2Fp/d9v2glf7F6236cTXaC4E+7/JKdPNfCcljNl8iv4GEWXg5FFi
-	VubiftSW7Lb+EoPzMCtGUThACz/JQ==
-Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010063.outbound.protection.outlook.com [52.101.193.63])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jac6gb8fw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 09:06:42 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EOz5ngxdi4SpuvKX/gn7EsJIz0u7uW26fc2mFXZTzyNLd7MkuaCXnHp21MqI/iOKZpkiDoGiCdlyAPNYWpsS8h3k7TRlMJE2NlhKeBdRfrAqefb5qIdm2EVH4HiLNdP0kgMKq0ROMGwAXZ/akfby14HzTEjBDIbWOblpr/6Knha/RJOs2FJ9cfBDSjT7iIV7ZrLcgB0kFQz/J2DVmA+6hmzxpagUMofPA7iz0bJwarjLsGJYkw1HA7I3ZBVKu1cTD8PcpxQbC7t4wRxu2WLY8m/M4zJlXAcveKCx34FgczUvIHXYC5mNbP9dYuYIiEgmKREaLex3ETbfucUq3/fBQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+LsI=;
- b=gowl4VnAc5xYyhFqrZAgc9m9ZVUH2GLmDkqrvMY8szLFNB9l+9ZX270R4LfAgpppMhQ4D7LzuAb6hNq7Zxtuop3YiIkwvMjpQF4DuG6nUXHd0KCUX542olJhKFVcwDREucfnaFFy/EWoK3PtzQVk5HYowvvhixCOpZP4dYlvUpx+EhZLEMQqSESNYYesy/z3M6yWGr3KmHFbtbd/O0tUw/k2PK9EL9m7N7y24DPA2NlP5Xr2itnEUGKOVpNyzfXPtLnVb9b1CZx5/xaQt2e49F3Tpy6wdXgj07IHl0FESnivsZq5NSaxI/oEaYbZPzRW1ViBTk8PYF+ygHQIYnFfyQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+LsI=;
- b=WMO8Ze2lpColwKYwWNUqlsw3imq/Br4emyzPvpVamPASaBx+Wx2gb+BiH0Qqfh5/uqLMbxMaz/89N4h0ck6luwfQrJmuHBU+HAeLCRA+uL1dD1z549EF2Mr5i2DBAEhD+iEYECbbj32uo+HzukGBuYxrGML6rWSMmmREtxXu6eE=
-Received: from CH0PR03CA0218.namprd03.prod.outlook.com (2603:10b6:610:e7::13)
- by SA6PR10MB8109.namprd10.prod.outlook.com (2603:10b6:806:436::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:06:30 +0000
-Received: from BL2PEPF000352D0.namprd02.prod.outlook.com
- (2603:10b6:610:e7:cafe::22) by CH0PR03CA0218.outlook.office365.com
- (2603:10b6:610:e7::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 15:06:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- BL2PEPF000352D0.mail.protection.outlook.com (10.167.249.138) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:06:28 +0000
-Received: from DLEE206.ent.ti.com (157.170.170.90) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 09:05:49 -0600
-Received: from DLEE207.ent.ti.com (157.170.170.95) by DLEE206.ent.ti.com
- (157.170.170.90) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 09:05:49 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE207.ent.ti.com
- (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 2 Dec 2026 09:05:49 -0600
-Received: from [10.249.36.63] ([10.249.36.63])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2F5mdc1637144;
-	Wed, 2 Dec 2026 09:05:49 -0600
-Message-ID: <375c5119-7078-4c0f-8c81-5d873887441f@ti.com>
-Date: Wed, 2 Dec 2026 09:05:48 -0600
+	Wed, 02 Dec 2026 15:11:00 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B268FC0133E;
+	Wed,  2 Dec 2026 15:11:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AB7EF6075F;
+	Wed,  2 Dec 2026 15:10:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0424611EA1C01;
+	Wed, 02 Dec 2026 16:10:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=hfo40IAOd7hxE3UAsQesksCjolB7PCxlehBqo3r+Gqo=;
+	b=ygjgaIMIS40UCbwxt//UynV04nTlk2eskxs+Z2E2Dk56DnoUlhlOjgVP6RBx8FDjx+OwQH
+	YhP1ztBLNoThOqQuhc6juahk/6LvVg53i7qEGnbtM/DCpYfXcspPVRgvRcZ0tK1fnY3a/s
+	0sx/d1kHkHbgnH6BY77nDI/8YPrFLW+in5BaU90jrN/5G/A+oOtrftjMq2BfCDZtgSCXa2
+	9T28lz7cpm7KpArkKyJqCxq1UEG4D1GA/AW5ohFA8ssJdSbp56VQo/R9qkZ9MLGCafT5p9
+	igHRZy7y9CnukmuAVxrJCz2GfsEIuUhsM4o/cUpgiATIWAkPei+NTkd9zIRNqw==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:59 +0100
+Subject: [PATCH v2 14/22] phy: cadence-torrent: rework ref clock init and
+ probe cleanup
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/22] firmware: ti_sci: Combine xfer allocation and
- transfer functions
-To: Sebin Francis <sebin.francis@ti.com>, Beleswar Padhi <b-padhi@ti.com>,
-        <nm@ti.com>, <kristo@kernel.org>, <ssantosh@kernel.org>,
-        <vigneshr@ti.com>, <u-kumar1@ti.com>
-CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-        Praneeth Bajjuri <praneeth@ti.com>
-References: <20261029181147.266771-1-b-padhi@ti.com>
- <20261029181147.266771-9-b-padhi@ti.com>
- <7d3e9a7b-125f-493e-89ad-1c9142de5576@ti.com>
-Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <7d3e9a7b-125f-493e-89ad-1c9142de5576@ti.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352D0:EE_|SA6PR10MB8109:EE_
-X-MS-Office365-Filtering-Correlation-Id: be44f8d7-ed36-47e7-7d55-08df5085d7a4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|4143699003|6133799003|18002099003|22082099003|13003099007|10067099003|56012099006|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: 2rjQki5ER7wPzD1EeSOIKl7qbeu7v82HfCUcDuXdgIDm59Xuj5HkxDRgxnYlis2t21irVGHOZ2n8Qy7E0q/AM267zYobm7ck/pcoQj62wb5K3IEVEgvZNEAsAn/XEC2cGPfC/0TeytuB4guUtftxTwSgpiZ58YnRA1wGZQqh4kEvWDDyEd2926Vd5JuzTENqEAfR7QlEMvpuQqROZpEV+P8+UbwOhlXvSySNgtbtBL83L2PfRHS+IRC1OvzSA80LYT6prhLJk24SKb9TyALj6e+nSVLxcWdbFGOdaoG3SuMrsdQeqnScOlP9O0+P9xVFyVzHHIjzX9l3dO8hgxuB2haMYpOCSRyYOq+Tawi/zx7VU/kK4h7TFJVjvw9Y0n9uB2XBKsriJIa6TP6jBwejATTzKgLn39XWKnSqV3PdINbBkzoE1yeodL5OwQvwkYNLlBC4s9N2w+QXdx/ZN3cmLgXK2w7Lk/lR7qx4r1F2rFZwj9XFs9NnQBtckhxq61KkAlr/HrrWMVaQ3s7bDVe8InaO5F0tmagKxee/jR5SQ0QsIOHJpnuPqurQyMh9T/9mJf1QfuGEXCchBde58/t1WvX49YWQ0JMbnUvTHW2zVlGGNHOAt/wmNJPEt1xluAnXuxVSJFEJz5sUh3q6NA3WtYXWC3ZMZ+59PlZSRecJMj8=
-X-Forefront-Antispam-Report: CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(13003099007)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1+Jt3ostPQbYY0FwdCqi4LaHuH3Ho5M2ECY56lxY8/+eKFRZQZOUGQkuP/S7oT3xrLrYLE+X54cyP9rY6Fu0bccOZWi+i3Wg4t2fDkNRetDk7ZcqDkGdCn5d7DBU8LknB60d1a6xTZoaiuM9zx3WbY9V/VcXmCt+wBR5+V3y8TlvPQh3mn4jOI5rdMll8JeVYpTjl1V3901kdU1e25OTTpviIN0Sd+kZrcsdGnceq9tHPviGPU0+Qr7oIedpcFdrVQNl6NXFfIoF1RnydCHDhhTnxYtcnBKdB/0SP+O/T43BtMoisRwE8buOq1Rq3RG6S/8xmdUwYJpU4IVnnIUcmbScMsm6jNHvccxPbtcGl3v75TPvQK6ywxqY1exLJRLvhZAuJ1TlVAYMicjPVY+KGrXMQ5tLBK1B71/i5TAKqUjzJ53pYro0g/sF0+U65rz2
-X-Exchange-RoutingPolicyChecked: jf8rXTZiRy4PnMjpn+ykGNE/ZZTGEjlHQR6SKvwPMuHOLUq0GvsvmulAkDq2lKVQf254we680EBREdf+6RTTxPRuc96CRqlP3opqZVJtfeh0MF1XPARKlWhrCHbjl+YivbI8EWtYtlUkQHrG2TMSLWYGK8mdZcshKOKdXJPthCLPMGxtyYA1bV6AjTFIP94DVK4EXDvrl9IqOxLzM8TUgPXgNvdLV9GR5G9VHeddaCyQM5DITsvsRWp9EyjWrirnYqbFIbzAWti/jysaBOvRYu6mXzELB2SmKcM4xz5MO0Wx1kQ1d/4crTJLv/i7v82VScoNo1q2v015T2JIUJFLNQ==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:06:28.7436
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: be44f8d7-ed36-47e7-7d55-08df5085d7a4
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BL2PEPF000352D0.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PR10MB8109
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXw1ZpNpZES2yr
- zYHTEwNCDheKh/YbqFmN1+BEDXdHI6G+3hCoC+uBn5+6Aj+uZ5quN3WEDxDwg/La89jR1QD89kF
- qvSXLoYFBa6iWeumZHAVqUf8EsJkz10=
-X-Authority-Analysis: v=2.4 cv=OvzaWC/t c=1 sm=1 tr=0 ts=6b103402 cx=c_pps
- a=FmVrivm6CVS+kYk2MGmjxQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8
- a=sozttTNsAAAA:8 a=9hIogg1wvs0hhk0fKsYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: N2DLJFhW0lbITHs52bTAvEO8IgPpoX8C
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX/I+yB5LoGev3
- /LE1sjSHGNJz9nN8ejkUrxnfEjX6v8UohoM9x9WwaqQTlnGtlLNx4cBHrSCvKy5B8fGMbW5fv+l
- hV339kKoOe9n1N4J964yzlsZnwBvmORUX2A2wzXp7+0EaprZSH83L1NaMZu3MSGim147ZHxEcmm
- IRi3pKLp6tTpASdEM0KzRegu7/U29kfiEOX4b8ZEsDkSbJSs8oy2UHP6VZPcXM3WLHjQPyhWhkG
- jN78y4T0RzBMKDSVYeFwBTiWavMMt2q0bfecoNphhQxGr64G60jVLV+zbF92uGzIe3b7EpexCQB
- dI7+H/LF1obadeKUfoQNMEtdhRNTZp+FE9J0UhJ2hXUbDiczghK2z7p6jzcUbv25yF7qfS3f6Mk
- opXbTWpRxCLDIKfENHNu5dhXoW/OfFca9wM+cB9nfxPBNwJBB5UVMDSI3+SlIg7bFTEIDwpelyg
- +uKu/d+XTWerXt349xA==
-X-Proofpoint-ORIG-GUID: N2DLJFhW0lbITHs52bTAvEO8IgPpoX8C
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 spamscore=0 priorityscore=1501 lowpriorityscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020060
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-14-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070646_997798_7F21463A 
-X-CRM114-Status: GOOD (  18.29  )
+X-CRM114-CacheID: sfid-20261202_071054_913658_DDE090DE 
+X-CRM114-Status: GOOD (  24.63  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -180,66 +98,359 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 8:17 AM, Sebin Francis wrote:
-> Hi Beleswar,
-> 
-> On 29/10/26 23:41, Beleswar Padhi wrote:
->> From: Andrew Davis <afd@ti.com>
->>
->> In each TI-SCI message function we allocate a xfer struct and use
->> it to perform a message transfer. There is now no reason to do these
->> in two steps. Instead make the ti_sci_do_xfer() function do the
->> allocation internally. That function already does the xfer free so
->> it make sense to have it also do the allocation. This reduces the
->> complexity of all the individual message functions.
->>
-> 
-> The error check that you are removing `if (IS_ERR(handle))` is not done for all ti_sci* functions, is it intentional?
-> 
+Rework the reference clock setup and simplify the probe error handling.
 
-We don't remove `if (IS_ERR(handle))` in this patch, was this comment meant
-for patch [9/22]?
+Reference clock initialization is factored into tp_ref_clk_init(),
+which enables a single ref clock and validates its rate, called twice
+from tp_ref_clks_init(). The helper takes the clock name ("main" or
+"PLL1") so it can be reported in error messages. A ref_clks_initialized
+flag tracks whether the clocks are currently enabled, letting
+tp_ref_clks_uninit() disable them only when they were previously set up.
 
-If so then, yes that is intentional, the functions that keep the `handle`
-check all use the handle in their function body (to get `dev` to print
-a warning message on failure). For the rest of the functions that
-don't use `handle` directly the check is dropped.
+The ref clocks are now initialized only after the phy subnodes have been
+parsed successfully, since they are not needed when no subnode is
+present. This also sets up a later step, since the set of allowed
+reference clock frequencies will depend on the selected standards.
 
-Andrew
+All the probe error paths are folded into a single cleanup label that
+calls tp_cleanup_remove(), which asserts the APB reset and uninitializes
+the ref clocks. cdns_torrent_phy_remove() reuses the same helper.
 
-> Functions like ti_sci_msg_cmd_lpm_wake_reason, ti_sci_msg_cmd_query_fw_caps
-> 
-> Sebin
-> 
->> Signed-off-by: Andrew Davis <afd@ti.com>
->> Co-developed-by: Beleswar Padhi <b-padhi@ti.com>
->> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
->> ---
->> v3: Changelog:
->> 1. None to this patch.
->>
->> Link to v2:
->> https://lore.kernel.org/all/20260930160607.2674980-9-b-padhi@ti.com/
->>
->> v2: Changelog:
->> 1. None to this patch.
->>
->> Link to v1:
->> https://lore.kernel.org/all/20260929201746.4078803-9-b-padhi@ti.com/
->>
->>   drivers/firmware/ti_sci.c | 487 +++++++++++++-------------------------
->>   1 file changed, 170 insertions(+), 317 deletions(-)
->>
-> 
-> ---
-> 
+Finally, the APB reset is now deasserted before tp_is_already_configured()
+reads the registers, so the check runs on a block that is not held in
+reset.
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/phy/cadence/phy-cadence-torrent.c | 182 ++++++++++++++----------------
+ 1 file changed, 87 insertions(+), 95 deletions(-)
+
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 69e5323b1d68..de4ff3a133ff 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -363,11 +363,13 @@ struct tp_data {
+ 	struct clk *clk1;
+ 	enum cdns_torrent_ref_clk ref_clk_rate;
+ 	enum cdns_torrent_ref_clk ref_clk1_rate;
++
++	bool already_configured;
++	bool ref_clks_initialized;
+ 	u8 mask_used_lanes;
+ 
+ 	struct tp_link links[MAX_NUM_LANES];
+ 	int nb_links;
+-	int already_configured;
+ 	const struct cdns_torrent_data *init_data;
+ 
+ 	struct tp_reg_base reg_common_cdb;
+@@ -2422,89 +2424,86 @@ static int tp_of_get_clk(struct tp_data *tp_data)
+ 	return 0;
+ }
+ 
+-static int cdns_torrent_clk(struct tp_data *tp_data)
++static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const char *name,
++			   enum cdns_torrent_ref_clk *p_ref_clk_rate)
+ {
+-	unsigned long ref_clk1_rate;
+-	unsigned long ref_clk_rate;
++	struct device *dev = tp_data->dev;
++	u32 ref_clk_rate;
+ 	int ret;
+ 
+-	ret = clk_prepare_enable(tp_data->clk);
++	ret = clk_prepare_enable(clk);
+ 	if (ret) {
+-		dev_err(tp_data->dev, "Failed to prepare ref clock: %d\n", ret);
++		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
+ 		return ret;
+ 	}
+ 
+-	ref_clk_rate = clk_get_rate(tp_data->clk);
++	ref_clk_rate = clk_get_rate(clk);
+ 	if (!ref_clk_rate) {
+-		dev_err(tp_data->dev, "Failed to get ref clock rate\n");
++		dev_err(dev, "Failed to get %s ref clock rate\n", name);
+ 		ret = -EINVAL;
+ 		goto disable_clk;
+ 	}
+ 
+ 	switch (ref_clk_rate) {
+ 	case REF_CLK_19_2MHZ:
+-		tp_data->ref_clk_rate = CLK_19_2_MHZ;
++		*p_ref_clk_rate = CLK_19_2_MHZ;
+ 		break;
+ 	case REF_CLK_25MHZ:
+-		tp_data->ref_clk_rate = CLK_25_MHZ;
++		*p_ref_clk_rate = CLK_25_MHZ;
+ 		break;
+ 	case REF_CLK_100MHZ:
+-		tp_data->ref_clk_rate = CLK_100_MHZ;
++		*p_ref_clk_rate = CLK_100_MHZ;
+ 		break;
+ 	case REF_CLK_156_25MHZ:
+-		tp_data->ref_clk_rate = CLK_156_25_MHZ;
++		*p_ref_clk_rate = CLK_156_25_MHZ;
+ 		break;
+ 	default:
+-		dev_err(tp_data->dev, "Invalid ref clock rate\n");
++		dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
+ 		ret = -EINVAL;
+ 		goto disable_clk;
+ 	}
+ 
+-	if (tp_data->clk1) {
+-		ret = clk_prepare_enable(tp_data->clk1);
+-		if (ret) {
+-			dev_err(tp_data->dev, "Failed to prepare PLL1 ref clock: %d\n", ret);
+-			goto disable_clk;
+-		}
+-
+-		ref_clk1_rate = clk_get_rate(tp_data->clk1);
+-		if (!ref_clk1_rate) {
+-			dev_err(tp_data->dev, "Failed to get PLL1 ref clock rate\n");
+-			ret = -EINVAL;
+-			goto disable_clk1;
+-		}
+-
+-		switch (ref_clk1_rate) {
+-		case REF_CLK_19_2MHZ:
+-			tp_data->ref_clk1_rate = CLK_19_2_MHZ;
+-			break;
+-		case REF_CLK_25MHZ:
+-			tp_data->ref_clk1_rate = CLK_25_MHZ;
+-			break;
+-		case REF_CLK_100MHZ:
+-			tp_data->ref_clk1_rate = CLK_100_MHZ;
+-			break;
+-		case REF_CLK_156_25MHZ:
+-			tp_data->ref_clk1_rate = CLK_156_25_MHZ;
+-			break;
+-		default:
+-			dev_err(tp_data->dev, "Invalid PLL1 ref clock rate\n");
+-			ret = -EINVAL;
+-			goto disable_clk1;
+-		}
+-	} else {
+-		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
+-	}
+-
+ 	return 0;
+ 
+-disable_clk1:
+-	clk_disable_unprepare(tp_data->clk1);
+ disable_clk:
+-	clk_disable_unprepare(tp_data->clk);
++	clk_disable_unprepare(clk);
+ 	return ret;
+ }
+ 
++static int tp_ref_clks_init(struct tp_data *tp_data)
++{
++	int ret;
++
++	if (tp_data->ref_clks_initialized)
++		return 0;
++
++	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_rate);
++	if (ret)
++		return ret;
++
++	if (!tp_data->clk1) {
++		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
++	} else {
++		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_rate);
++		if (ret) {
++			clk_disable_unprepare(tp_data->clk);
++			return ret;
++		}
++	}
++
++	tp_data->ref_clks_initialized = true;
++	return 0;
++}
++
++static void tp_ref_clks_uninit(struct tp_data *tp_data)
++{
++	if (tp_data->ref_clks_initialized) {
++		clk_disable_unprepare(tp_data->clk1);
++		clk_disable_unprepare(tp_data->clk);
++		tp_data->ref_clks_initialized = false;
++	}
++}
++
+ static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
+ {
+ 	u8 mask_available_lanes;
+@@ -2672,6 +2671,18 @@ static int tp_dp_reg_base_init(struct platform_device *pdev, struct tp_data *tp_
+ 	return 0;
+ }
+ 
++static void tp_cleanup_remove(struct tp_data *tp_data)
++{
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		reset_control_assert(tp_data->links[i].lnk_rst);
++		reset_control_put(tp_data->links[i].lnk_rst);
++	}
++
++	reset_control_assert(tp_data->phy_rst);
++	reset_control_assert(tp_data->apb_rst);
++	tp_ref_clks_uninit(tp_data);
++}
++
+ static bool tp_is_already_configured(const struct tp_data *tp_data)
+ {
+ 	u16 val = tp_reg_read(&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+@@ -2721,21 +2732,11 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	ret = tp_of_get_reset(tp_data);
+ 	if (ret)
+-		return ret;
++		goto cleanup;
+ 
+ 	ret = tp_of_get_clk(tp_data);
+ 	if (ret)
+-		return ret;
+-
+-	tp_data->already_configured = tp_is_already_configured(tp_data);
+-	if (!tp_data->already_configured) {
+-		ret = cdns_torrent_clk(tp_data);
+-		if (ret)
+-			return ret;
+-
+-		/* Enable APB */
+-		reset_control_deassert(tp_data->apb_rst);
+-	}
++		goto cleanup;
+ 
+ 	for_each_available_child_of_node(dev->of_node, child) {
+ 		/* PHY subnode name must be 'phy'. */
+@@ -2744,29 +2745,39 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 		ret = tp_add_phy_from_of_subnode(tp_data, child);
+ 		if (ret)
+-			goto put_lnk_rst;
++			goto cleanup;
+ 	}
+ 	child = NULL;
+ 
+ 	if (tp_data->nb_links == 0) {
+ 		ret = -ENODEV;
+-		goto put_lnk_rst;
++		goto cleanup;
++	}
++
++	/* Enable APB */
++	reset_control_deassert(tp_data->apb_rst);
++
++	tp_data->already_configured = tp_is_already_configured(tp_data);
++	if (!tp_data->already_configured) {
++		ret = tp_ref_clks_init(tp_data);
++		if (ret)
++			goto cleanup;
+ 	}
+ 
+ 	ret = tp_dp_reg_base_init(pdev, tp_data);
+ 	if (ret)
+-		goto put_lnk_rst;
++		goto cleanup;
+ 
+ 	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
+ 		ret = cdns_torrent_phy_configure_multilink(tp_data);
+ 		if (ret)
+-			goto put_lnk_rst;
++			goto cleanup;
+ 	}
+ 
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+ 	if (IS_ERR(phy_provider)) {
+ 		ret = PTR_ERR(phy_provider);
+-		goto put_lnk_rst;
++		goto cleanup;
+ 	}
+ 
+ 	if (tp_data->nb_links > 1)
+@@ -2781,33 +2792,19 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ 
+-put_lnk_rst:
++cleanup:
+ 	if (child)
+ 		of_node_put(child);
+ 
+-	for (u8 i = 0; i < tp_data->nb_links; i++)
+-		reset_control_put(tp_data->links[i].lnk_rst);
+-
+-	reset_control_assert(tp_data->apb_rst);
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_cleanup_remove(tp_data);
+ 	return ret;
+ }
+ 
+ static void cdns_torrent_phy_remove(struct platform_device *pdev)
+ {
+ 	struct tp_data *tp_data = platform_get_drvdata(pdev);
+-	int i;
+ 
+-	reset_control_assert(tp_data->phy_rst);
+-	reset_control_assert(tp_data->apb_rst);
+-	for (i = 0; i < tp_data->nb_links; i++) {
+-		reset_control_assert(tp_data->links[i].lnk_rst);
+-		reset_control_put(tp_data->links[i].lnk_rst);
+-	}
+-
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_cleanup_remove(tp_data);
+ }
+ 
+ /* Multilink PCIe and USB Same SSC link configuration */
+@@ -2984,12 +2981,8 @@ static int tp_suspend_noirq(struct device *dev)
+ 	for (i = 0; i < tp_data->nb_links; i++)
+ 		reset_control_assert(tp_data->links[i].lnk_rst);
+ 
+-	if (tp_data->already_configured)
+-		tp_data->already_configured = 0;
+-	else {
+-		clk_disable_unprepare(tp_data->clk1);
+-		clk_disable_unprepare(tp_data->clk);
+-	}
++	tp_data->already_configured = false;
++	tp_ref_clks_uninit(tp_data);
+ 
+ 	return 0;
+ }
+@@ -3004,7 +2997,7 @@ static int tp_resume_noirq(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = cdns_torrent_clk(tp_data);
++	ret = tp_ref_clks_init(tp_data);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -3024,8 +3017,7 @@ static int tp_resume_noirq(struct device *dev)
+ 		reset_control_assert(tp_data->links[i].lnk_rst);
+ 	reset_control_assert(tp_data->apb_rst);
+ 
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_ref_clks_uninit(tp_data);
+ 
+ 	return ret;
+ }
+
+-- 
+2.56.1
 
 
