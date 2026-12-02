@@ -2,100 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40C7606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5CB606A6A1
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SdtnuZag;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QG04rkhX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pByNeMJ8;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=uJGPAOG2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=; b=SdtnuZag7Mz2kl
-	Npy75+0iQ8k4yO3ycIRNviHa3ORneGyLuW6iQkItueWf9RayzDKJeThuq1/w8Y6yszU1zbBcDiQSH
-	LBTKuT/4z6LQ5xbGtNhOzenyfqgNq3t8jZek16dszAOxf4hDW0S1EApSvFsyTiCnnrlqM4PItKoDb
-	YGm4yBVqRwZJcmCM6uXn0dzYOpV9+uJqwXlziNOBBlLzWnRf4cYc+DSfMHcLR7xmEdSW45FTY4I2W
-	UYNYjBWTpwKpffjNVWOO8OjJ1wPSpyfP6Q68MwsmRvio3Yb8gw9n+goKh0HNPo2Zj9rXtDvX9pijB
-	kmjxsTr7EQfCfbmcwOlA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=30CJWknGPbhpYOZpo38kLsSWNE7FKBv3mlaj3jbApB4=; b=pByNeMJ88Coq2KnJY2MVbka3s9
+	QjPNKzDkGOAZZTb1yMsK1D54dFbh/sPsk5fuGgozJCkKzoCfWji7dNREDg+jEDIkj6qu1O7GBmKFj
+	VvtaOdjUXYlx7FGHbQi4CTjBRPBqS8gTyT/l3oJZSz3SdZ8NiErYWOCHNp5VtIy6y4si6vZgP+EGl
+	jgJ6nVP6StCchtC0e1WpjAPLrbQAQpCtuK9bcAc/96EG76N1S97WAARxFB14WMQSJoR2kMt6J0+h0
+	Cpfz3kZiVAmt2j9iVyA6BfaXT/MgrxFlLCO9cwE4bg2LmqcAUFTdHXpV1iROFj1BK3j45bUSJingd
+	sHlmUA0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh6B-0000000AwxU-272K;
-	Wed, 02 Dec 2026 09:58:03 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYhoM-0000000BDHD-2wOx;
+	Wed, 02 Dec 2026 10:43:42 +0000
+Received: from outgoing2021.csail.mit.edu ([128.30.2.78])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh6A-0000000Awx3-2KPT
+	id 1xYhoJ-0000000BDGk-3yUe
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:58:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0409D626EF;
-	Wed,  2 Dec 2026 09:58:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C65E1F00931;
-	Wed,  2 Dec 2026 09:57:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205481;
-	bh=NdXh/oHknoZgMgowgIVuT8EZDy33MM7N22K7VxfD0Z4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QG04rkhXfnyCWpOFKRc7F4HXUCABK/sRn6O0JXBUQbUncZTioTsUgo+zJ3AQAR0qp
-	 MtSo3KZuNNydTpcZDgd2UH0FRlsN7+OsZxhJ/6AVZO7QiNkqLCFWZNJmx1UgK+Ew+s
-	 fBq6p83voeS9FvDXVefRXb7mE/t8pPMX6k2+70VOdP1F/7Vj2UhJIo4q6Y4gtemv3K
-	 21pljAwFkH5CBZ5SAwN4d2ZarXob5/Wm0Di3yj9gnPj/hBIvoT1nhGj5QTfzsXUghi
-	 Ua8UjodcC2S/Y02wGQX9i/CSH3slNzGVLoPAGwMmb9QJHgSoeKJXfGcvTieSWZN9em
-	 korLGwXx/XLtQ==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 13/23] irqchip/gic-v3-its: Resolve the default NUMA node explicitly
-Date: Wed,  2 Dec 2026 15:24:36 +0530
-Message-ID: <20261202095446.2029567-14-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	Wed, 02 Dec 2026 10:43:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=30CJWknGPbhpYOZpo38kLsSWNE7FKBv3mlaj3jbApB4=; t=1796208219; x=1797072219; 
+	b=uJGPAOG2y4skPs7T1lW07byDyqdONZIP3nxWMQ3tmnkSvn2bVRfCcdbEHhDNVKBdctNQfzXpZx+
+	lSegG9VMncib7g/zOveneSHhRymPQpq6DZECuBXRKIw+Ky2A2mtyn0rg5phNyZIXchaQmD4ODWpfE
+	QUtQrbUGJvzDQwzqqtexGMZ7HelhYG1SWxnB3rVIpVrZewh72rbZbITrhJ1BfaQE9smvFhgoRBFKJ
+	uDEvGN/4H9NKuVEC6IsiZ7ZyNRC3kXE4rUwUdYH5lY3NAskvqPC8+jbVuNzyrrt7ZrW7VZn/n5l3L
+	EM+5Xk4tiE99efKoAYaaQMqhrqOVkXDxEOwA==;
+Received: from [167.220.238.83] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xYhoG-00DCBV-DM;
+	Wed, 02 Dec 2026 05:43:36 -0500
+Date: Wed, 2 Dec 2026 16:13:29 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Cc: jassisinghbrar@gmail.com, michal.simek@amd.com, tanmay.shah@amd.com,
+	saeed.nowshadi@amd.com, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, ssengar@linux.microsoft.com,
+	tgopinath@linux.microsoft.com, tejas.patel@xilinx.com,
+	rajan.vaja@xilinx.com, abhyuday.godhasara@xilinx.com,
+	gregkh@linuxfoundation.org
+Subject: Re: [PATCH v2 1/2] mailbox: zynqmp-ipi: Fix CPU hotplug state cleanup
+Message-ID: <aw_2USAnADt5CTIc@csail.mit.edu>
+References: <20261130094513.2454356-1-ptsm@linux.microsoft.com>
+ <20261130094513.2454356-2-ptsm@linux.microsoft.com>
+ <aw_12jdtVmgAGpqZ@csail.mit.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_12jdtVmgAGpqZ@csail.mit.edu>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_024339_998259_F1F0F4AA 
+X-CRM114-Status: GOOD (  24.64  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,55 +80,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-alloc_pages_node() resolves NUMA_NO_NODE to numa_mem_id() internally. In
-preparation for switching ITS allocations to the CoCo shared memory
-allocator, resolve the default node explicitly in
-its_alloc_pages_node().
+On Wed, Dec 02, 2026 at 04:11:38PM +0530, Srivatsa S. Bhat wrote:
+> Hi Prasanna,
+> 
+> On Mon, Nov 30, 2026 at 01:45:12AM -0800, Prasanna Kumar T S M wrote:
+> > On driver removal, the CPUHP_AP_ONLINE_DYN CPU hotplug state is removed
+> > instead of its actual state. This can leave the mailbox driver callbacks
+> > dangling. Use the actual CPU hotplug state during driver removal.
+> > 
+> > Hotplug registration failures are also ignored, allowing probe to
+> > succeed without the callbacks needed to enable interrupts on CPUs
+> > brought online later.
+> > 
+> > This is found by code inspection.
+> 
+> Minor nit: This bit of detail doesn't feel necessary to capture in the commit
+> message. On the other hand, if you had used a script or some automation tool
+> (ex: coccinelle) to find such issues, its corresponding snippet would have been
+> useful to include.
+> > 
+> > Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> > ---
+> >  drivers/mailbox/zynqmp-ipi-mailbox.c | 29 ++++++++++++++++++++--------
+> >  1 file changed, 21 insertions(+), 8 deletions(-)
+> > 
+> > diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
+> > index 42d2583e44ca..843b5ecc905a 100644
+> > --- a/drivers/mailbox/zynqmp-ipi-mailbox.c
+> > +++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
+> > @@ -126,6 +126,7 @@ struct zynqmp_ipi_mbox {
+> >   * @method:               IPI SMC or HVC is going to be used
+> >   * @local_id:             local IPI agent ID
+> >   * @virq_sgi:             IRQ number mapped to SGI
+> > + * @hp_state:             CPU hotplug state for SGI callbacks
+> >   * @num_mboxes:           number of mailboxes of this IPI agent
+> >   * @ipi_mboxes:           IPI mailboxes of this IPI agent
+> >   */
+> 
+> The hp_state variable appears to be only added to the comment, and not the
+> actual zynqmp_ipi_pdata struct. So, how did this even build?
+> 
 
-The CoCo shared memory allocator interprets NUMA_NO_NODE as a request to
-apply the current task's memory policy. Resolving it to numa_mem_id() in
-the common ITS allocation helper preserves the existing
-nearest-memory-node placement for all callers
+Argh. Please ignore this comment, I missed reading the hunk right after this,
+which adds the member to the struct. Sorry!
 
-This patch does not change the current allocation behavior.
+> > @@ -136,6 +137,7 @@ struct zynqmp_ipi_pdata {
+> >  	unsigned int method;
+> >  	u32 local_id;
+> >  	int virq_sgi;
+> > +	enum cpuhp_state hp_state;
+> >  	int num_mboxes;
+> >  	struct zynqmp_ipi_mbox ipi_mboxes[] __counted_by(num_mboxes);
+> >  };
 
-Cc: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- drivers/irqchip/irq-gic-v3-its.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index c952c069f937..ada5c30af41e 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -32,6 +32,7 @@
- #include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/syscore_ops.h>
-+#include <linux/topology.h>
- 
- #include <linux/irqchip.h>
- #include <linux/irqchip/arm-gic-v3.h>
-@@ -218,6 +219,9 @@ static struct page *its_alloc_pages_node(int node, gfp_t gfp,
- 	struct page *page;
- 	int ret = 0;
- 
-+	if (node == NUMA_NO_NODE)
-+		node = numa_mem_id();
-+
- 	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
- 
- 	if (!page)
--- 
-2.43.0
-
+Regards,
+Srivatsa
 
