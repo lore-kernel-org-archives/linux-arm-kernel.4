@@ -2,87 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FF1606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969B8606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ub8jtf2J;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OPW3QjIx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RktlG4eX;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ZejEXBBW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=f5oinfxm7IHXMkGzuPmHAcoQ3eKhTvIvUxXwHx9KPyE=; b=Ub8jtf2JgiXCvkANPgjmJHs0hm
-	vLK8k1GRQAWabA8UWO3KcLB8QH1hfgluJgms3ubBsS1Ead2m/7QSVJpgtyZlgigUSbb+lbwm6FzTe
-	smIY92PRYc51MouwnMcs8+5J3nQUBFa//Yi1+8deWbSyk5ckoz+rja2f+5BIdE/39Kqx9kIoG+npd
-	3TFGPu2E9pGsrK6wkmMaHNkwSkKIFQqKi/DsTxZTNTwzObeealW2qNItahB2MaFTOn1ypsmOgznl7
-	XR0Mb2AMvvU8jqUsDDgiXGd2cnUkdg45Xa8kA5t5b1HYgZd3POyGdc3yYq97TUx8dF8aPXB5PVeKf
-	3+rn17AA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=NKA98dJ5yezjxePZG3LzFimqX4f5Pqy1tbslB9pz4Ts=; b=RktlG4eXV0+Tzb
+	YTIH6VCav8m0H9HdjkYOsaymiLzGEiu4wk+77hxL0lwTZIOYuqzlw/wbBu0gu10Bsn3rvK/OLMVms
+	sbPbegSWMT0FOFCpq4MbNf3qzOKQ/Jsx39aH3s4g/iX5lQqr1JfDL2nCelybRSQidoW263CGILJ9S
+	rQD7zNPf5DdRnKZXuFiK1rS7BoI2WHPgh7lZyMz6kd3Wwwn0ZY0e/Fo0ORvk8GrKBTm98P8eZ/Sr9
+	48WjAehCt00AconF4q0AJMQJx93a49UFWaimLsCmUMHHjLmeYicghN3rnaPg93+ZHRol+0akWyHG5
+	LJTB8c5alAhQ89Qv8tsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlaY-0000000Bn3r-2ENY;
-	Wed, 02 Dec 2026 14:45:42 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYldc-0000000BnXI-1fni;
+	Wed, 02 Dec 2026 14:48:52 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlaW-0000000Bn3c-3EI7;
-	Wed, 02 Dec 2026 14:45:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C2EC462348;
-	Wed,  2 Dec 2026 14:45:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10F081F008A0;
-	Wed,  2 Dec 2026 14:45:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222739;
-	bh=f5oinfxm7IHXMkGzuPmHAcoQ3eKhTvIvUxXwHx9KPyE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OPW3QjIxu5eZF0rnDT/Z3y34Gc10SbE3amPZipUBOGOTywolzl+O/wYUp8suvAbUf
-	 6mCs7iXf8BhgljIThphX3u7wr5SfKlFvo3K4HrQuNlItNBG3BnX4x/dQGXbAfXpdDe
-	 uwL2mVV45tsnDGJOJHKioDocXl4i1mvZKxvb2MAY5XuRWk9vUGqbXKyryH57j48M3X
-	 a8Vs54r25M6iuJ+zyzwNdlyRFgNrtAe6dHyEaab7jd4+0tsVaH6qE945VVjs6U9c4Z
-	 Q7YbHubSRUNAyg/qezC26jRUUdWU5mwBEMqB45bu31lhhSgaJqCVfC2G8O4GSvod4r
-	 LFcv17MpKCPKw==
-Date: Wed, 2 Dec 2026 16:45:24 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Suseendran Bhaskaran <suseendranb@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Dan Williams <djbw@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Changyuan Lyu <changyuanl@google.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	David Rientjes <rientjes@google.com>,
-	Frank van der Linden <fvdl@google.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Ingo Molnar <mingo@redhat.com>,
-	Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
-	linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	nvdimm@lists.linux.dev, x86@kernel.org
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-Message-ID: <axAvBGwomUIAwRLo@kernel.org>
-References: <20261202001946.1226273-1-suseendranb@google.com>
+	id 1xYldT-0000000BnSC-3UfT
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 14:48:48 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=R4owdHJLBYbce4aR8Xy67qCTL9NcDzvmT/ccGvktSoN3PVqh4DWgWzPZK3Ajg3iq6c2PkQewYIGWzw/p1+4nee2g/4Pt84CiLpvwKN5e1nIIcenhbBebqDFJMe5BtK+lrX9TJJk1IpyV/3h4fmjdWUfDdv9TJh8Tgyebi+LJ4dLCSaE0M34TTVnrAHTP4t3d50WqtjSJfBacwHPbQyG0+uPaEGrBQrZUUDXIaf5SHIyYMynyHw7Eew8vBJnWHf9LTxV50pbN9OxcLEoZD8IpAWolBxW7oFn2LvPvI06qwtCSlHD13yv8murK5P6RnXya/4aA79P+gJIv3APzw6xWqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NKA98dJ5yezjxePZG3LzFimqX4f5Pqy1tbslB9pz4Ts=;
+ b=eEvG//pu930xIrGZZtisZYe6IoKV4rqvhJMNGJFhhTE7BzjWD4KzfGuOqrdMgsTIo+jdx+rg/lUFhxuGb9xds9YSWwmeuL13f3YthmFM46YNPaGolC8uamcCp6tY/rSQOOMeZ90d+tt/7KHR/J1JKzv3JYUZK8OtrURSXEBJpHUzBanpeLEw/tT/rI6aBRk0eGtMyRcoTLMSfcyar22YUG43vkqcAXtnQ3HE9OKhCAFgiXNWY2liKTt9B8IFgfF7BvXvZSwbflwaDoRimugBdhR8WkKoEpwHlxwiPCNMziNo9xPj3I5QR9LQZu9k0AtxcqJUEuDQvXfKrJ1quZcyMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=pengutronix.de smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NKA98dJ5yezjxePZG3LzFimqX4f5Pqy1tbslB9pz4Ts=;
+ b=ZejEXBBWs4iNvz9CR+J3//fsMzSeKWOVCBC4B/d1Sqba6HESSKUwmaVLruoJbRykj0UFHIzok7E89ogz7nFYWakL0QANGDxlzML0JUdhGvgJwzNslFvN8N609cvZjl+W1no3HrwvARuPJNn+t6IChz8VHwzqbYSaeWcx7XIPl7uJ1k2Q1Hq19MdW6PrxmG7zWBjfkXarFrNpBiy46OeQ8akI8cv/3VslySO4CS+03k2Gsg1FV6kED4+EXTaqJSFl/gHjWOeQPIqxb8m2CU3gRM6CxPrbGXlkc1iHJzDP2dix/GWod0hRwkIe0bujEcH6h0Gthf5GhFBlvO+b+OQbPg==
+Received: from AM6PR05CA0024.eurprd05.prod.outlook.com (2603:10a6:20b:56::15)
+ by PAXSPRMB0021.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:285::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 14:48:35 +0000
+Received: from CPH1EPF0000052B.eurprd05.prod.outlook.com
+ (2603:10a6:20b:56:cafe::38) by AM6PR05CA0024.outlook.office365.com
+ (2603:10a6:20b:56::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
+ Dec 2026 14:48:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ CPH1EPF0000052B.mail.protection.outlook.com (10.167.241.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:48:35 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 15:49:54 +0100
+Received: from localhost (10.48.87.127) by STKDAG1NODE2.st.com (10.75.128.133)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 15:48:34 +0100
+From: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+Date: Wed, 2 Dec 2026 15:48:18 +0100
+Subject: [PATCH v23 2/6] remoteproc: core: Introduce rproc_pa_to_va helper
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261202-rproc_tee_v23-b4-v23-2-bac8e36eb405@foss.st.com>
+References: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+In-Reply-To: <20261202-rproc_tee_v23-b4-v23-0-bac8e36eb405@foss.st.com>
+To: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
+	<mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Fabien Dessenne
+	<fabien.dessenne@foss.st.com>, Arnaud Pouliquen
+	<arnaud.pouliquen@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>
+CC: <linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, "Jens
+ Wiklander" <jenswi@kernel.org>, <op-tee@lists.trustedfirmware.org>
+X-Mailer: b4 0.13.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF0000052B:EE_|PAXSPRMB0021:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0da53656-45cd-48ad-8407-08df508357f3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|82310400026|376014|1800799024|23010399003|36860700016|11063799006|6133799003|261009223027099003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261021121427099003|261102130727099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: uxa2o2Hp3DBk968kBb0cPMjJZ0m538IzBJYGXgdlh0qDD2ivvBJJhx+Fyr0pYGpzzkvcYjURkoGPlGTjJjtsKT6MT2u6k+6IaJRvYEFUXbWynNz0KRdFDMfRQtGCqAssPvzpVgvEiM6qkOwfYTf2AMnWqPBnCXKmVF00k5J+dM74r75qNFi02yovvEwG7Qpg5iwMxpkmOPI/vtMVHtoe9lorSokUbAc9mRnNX2R1gqUqfe5HyBb1TQTJVjT1wuYaAQCnOi1sNBbWFAqPp9hzvLxPfLIgxvZ4ie7RB/D2ha1uZhB+jlz69fHFjVbkw6oOYvumFCmNJcC136IMEdrZPfkUfpZcFz+ZN9dmC8EUwtFt3VeCXgH53jmwKvpm+odf+NFT2qOkaUDxID3yzfkYiNgqCLk3EUSqebasH0Hpu4M0+Brz7k25cCV7RcYnHMLvLJylo/xNTorMw+V8TnIbXRXlHKyHdwVh9BhU1TK2GjxkVLp4X4stfPY23QLUVTe3rxfF5ijXjw/R/kA+wrvnImGe/QHOlmV8KJ2qIMxBGekldqHiLVxBWHPan4paVmTIEvaxrtMjV9S9x2iXwIr6/GSQfAHn39NwbpuP0oEhJNSxjgBl03OjxZPYVjR+LyudeJTE5eXzbOxSnK3UXmDQsgUlPAPssDCBkpLFYO6awMTiF5yrA3j/FK0MQV4er8TS2QZMOw1vfWgbWm7z5LKNX4dkuSrzctWbQLgGSgDIF+ihxKVc07cEhMjdQ3SklOua
+X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(376014)(1800799024)(23010399003)(36860700016)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261102130727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: MX+jEqjWPLnsgklbyX3GUR+ZuNuNzRAA3obTcg37cj/bxklXXFO36CNxxuF+dmqpAsFP6KXAX/2IeTbMYN0rHF0LIm7CxbrhS+8IhsDS0mONIsowZbe1sEdKkNJ64KuEbJJUOZotFUQIanRZR3nH49qOV8P4fLTw4YJbSUGGV5mlABcHG1SKGWc3Vnw+caVpxzmmRigPlppBm3ueWhvc2ciHblmkOsrmjiYV1HeJ0HbB9auaF+yFyMho94tXb/mgbRtm1SC4/znj2KfUooRrq/NeCf5wtdtSLSMO+vDGZt5noe6qjOqYL1lFyFbrDO/wx5mlIz4cXRCu1wMTfm9D7ig4LQ2BnNyQ3fMO3weHmyz9lzcBLK8Ff1qPfgXw0JdZiKybHqrjvDbZi54Od2NuXYo4ov/qOQTI34Uh/F9ASwlezTIsQtty9J3MPAc/Wizj
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:48:35.5378
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0da53656-45cd-48ad-8407-08df508357f3
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF0000052B.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXSPRMB0021
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_064843_877160_F5D45DC4 
+X-CRM114-Status: GOOD (  15.57  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,223 +131,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Suseendran,
+When a resource table is loaded by an external entity such as U-boot or
+OP-TEE, we do not necessarily get the device address(da) but the physical
+address(pa).
+This helper performs similar translation than the rproc_da_to_va()
+but based on a physical address.
 
-On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
-> Many server workloads need a portable, NUMA-aware way to carve out large
-> aligned regions of DRAM at boot -- keeping only a modest pool of System
-> RAM per NUMA node for the host kernel while handing the rest off to
-> external memory consumers outside the buddy allocator and boot vmemmap.
-> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
-> across KHO live updates, /dev/pmemX block devices backing fsdax
-> filesystems, and other driver-managed memory pools.
-> 
-> Today there is no portable way to establish that split at boot across
-> x86_64 and arm64:
-> 
->  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
->    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
->    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
->  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
->    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
->    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
->  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
->    ~16 MiB/GiB of boot struct page arrays upfront and preventing
->    ZONE_DEVICE or driver-managed attachment.
->  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
->    after early allocations (and boot RAM cannot be offlined on arm64).
-> 
-> Design
-> ------
-> This series adds CONFIG_EXTMEM and a single boot parameter:
->   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
-> 
->   <nid>|all    target node, every node with RAM, or any node if omitted
->   <size|max>   bytes to carve (multiple of <align>), or "max" for all
->                available aligned RAM above 4 GiB and keep=<size>
->   <align>      power-of-two alignment >= section size (default: 128M on
->                4K/16K pages, 512M on 64K pages)
->   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
+Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+---
+V23 updates:
+- use phys_addr_t for offset to avoid truncation with LPAE
 
-I agree that we need a generic way to define memory carve-outs, but I doubt
-that a command line parameter is the way to go.
+V22 updates:
+-  use size_t for offset and remove its comparaison with 0
+---
+ drivers/remoteproc/remoteproc_core.c | 50 ++++++++++++++++++++++++++++++++++++
+ include/linux/remoteproc.h           |  1 +
+ 2 files changed, 51 insertions(+)
+
+diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+index 23f8539a99bd..e31c6b209424 100644
+--- a/drivers/remoteproc/remoteproc_core.c
++++ b/drivers/remoteproc/remoteproc_core.c
+@@ -225,6 +225,56 @@ void *rproc_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
+ }
+ EXPORT_SYMBOL(rproc_da_to_va);
  
-> The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
-> Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
-> than introducing a workload-specific allocator:
-> 
->  1. Early boot switches pre-NUMA allocations bottom-up (and prefers
->     cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
->     aligned ranges per NUMA node right after SRAT/DT parsing -- before
->     NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
->     keep=<size> of System RAM on each node.
->  2. Before SMP bringup, carved ranges are unmapped from the direct/linear
->     map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
-
-That sounds backwards to me. These ranges should not be mapped from the
-start.
-
->  3. Each carved range is split out of System RAM in /proc/iomem and
->     published as a neutral "extmem" platform device:
->     - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
->       2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
->       leaves the DAX region unallocated for daxctl reconfiguration).
->     - Alternatively, unbinding hmem and binding ramdax via driver_override
->       exposes /dev/pmemX block devices for fsdax filesystems.
->  4. Across KHO kexec, extmem preserves its region table in a small KHO
->     subtree and revives the exact same physical ranges before
->     kho_memory_init_early() marks unpreserved RAM allocatable.
-> 
-> Series layout (11 patches)
-> --------------------------
->  - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
->    multi-range CMA search, then factor that range picker into memblock
->    so CMA and extmem share one implementation (plus memblock tests).
->  - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
->    arm64.
->  - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
->    and "extmem" platform device registration.
->  - Patch 6: dax_hmem binding for "extmem" devices with per-region
->    alignment.
->  - Patches 7-9: Fix ramdax devres teardown and probe validation, then
->    support binding "extmem" devices via driver_override.
->  - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
->    extmem= is set.
->  - Patch 11: KHO kexec preservation and revival for carved regions.
-> 
-> Note on staging: patches 1, 7, and 8 are self-contained prerequisite
-> bugfixes included here so the RFC applies and runs cleanly as one series;
-> happy to send them separately for review if that is preferred.
-> 
-> Validation
-> ----------
-> Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
-> warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
-> 768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
-> 
->  - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
->    * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
->      System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
->    * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
->  - Direct/linear-map unmap and alignment:
->    * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
->      dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
->      carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
->      1 GiB DirectMap2M with zero 4 KiB fragmentation.
->    * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
->      PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
->  - Driver handoff and KHO kexec:
->    * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
->      and bare-metal KHO kexec byte-for-byte preservation on both
->      architectures.
-> 
-> Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
-> 
->   dmesg:
->     extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
->     extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
-> 
->   /proc/iomem (above 4 GiB):
->     100000000-8bfffffff : System RAM
->     8c0000000-603fffffff : External Memory
->       8c0000000-603fffffff : dax0.0
->     6040000000-6075ffffff : System RAM
->     6080000000-687fffffff : System RAM
->     6880000000-c03fffffff : External Memory
->       6880000000-c03fffffff : dax1.0
->     c040000000-c077ffffff : System RAM
-> 
-> Things I would like feedback on:
-> --------------------------------
-> 
->  1. Driver binding: extmem registers neutral "extmem" platform devices
->     matched by dax_hmem by default and claimable by ramdax via
->     driver_override (like e820_pmem and pmem-region). Does this match
->     DAX/nvdimm expectations?
->  2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
->     runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
->     x86 and arm64 maintainers prefer this over teaching runtime hotplug
->     to split/overwrite boot mappings?
->  3. Syntax and alignment: any concerns with the extmem= syntax or with
->     requiring at least sparsemem section alignment (128 MiB on 4K/16K
->     pages, 512 MiB on 64K pages)?
->  4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
->     slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
->     splitting a node's carved region around a random high kernel
->     placement. Would x86 maintainers prefer this, or accepting split
->     extmem regions around high KASLR slots?
-> 
-> Based on akpm/mm-new (872ceec1e3ca).
-> 
-> Suseendran Bhaskaran (11):
->   mm/cma: clamp multi-range search to 4G and honor memblock flags
->   mm/memblock: factor out multi-range contiguous reservation helper from
->     CMA
->   x86/mm: add early direct-map unmap helpers for boot carveouts
->   arm64/mm: support unmapping boot carveouts from the linear map
->   mm/extmem: add architecture-neutral external memory subsystem
->   dax/hmem: bind extmem platform devices with per-region alignment
->   nvdimm/ramdax: manage bus and DIMM allocations with devres
->   nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
->   nvdimm/ramdax: support binding extmem platform devices
->   x86/kaslr: avoid placing kernel in carvable high memory when extmem=
->     is set
->   mm/extmem: preserve carved regions across KHO kexec
-> 
->  .../admin-guide/kernel-parameters.txt         |  23 +
->  Documentation/core-api/kho/abi.rst            |   5 +
->  MAINTAINERS                                   |   8 +
->  arch/arm64/mm/init.c                          |   3 +
->  arch/arm64/mm/mmu.c                           |  56 ++-
->  arch/x86/boot/compressed/kaslr.c              |  30 +-
->  arch/x86/mm/init_64.c                         |  87 ++++
->  arch/x86/mm/numa.c                            |   3 +
->  drivers/dax/Kconfig                           |   2 +-
->  drivers/dax/hmem/hmem.c                       |  27 +-
->  drivers/nvdimm/Kconfig                        |  15 +-
->  drivers/nvdimm/ramdax.c                       | 135 +++---
->  include/linux/extmem.h                        |  21 +
->  include/linux/kexec_handover.h                |   6 +
->  include/linux/kho/abi/extmem.h                |  55 +++
->  include/linux/memory_hotplug.h                |   4 +
->  include/linux/memregion.h                     |   1 +
->  kernel/liveupdate/kexec_handover.c            |  31 ++
->  mm/Kconfig                                    |  12 +
->  mm/Makefile                                   |   4 +
->  mm/arch_numa.c                                |   3 +
->  mm/cma.c                                      | 102 ++---
->  mm/extmem.c                                   | 424 ++++++++++++++++++
->  mm/extmem.h                                   |  29 ++
->  mm/extmem_kho.c                               | 188 ++++++++
->  mm/memblock.c                                 | 120 +++++
->  mm/mm_init.c                                  |   2 +
->  mm/mm_init.h                                  |  17 +
->  tools/testing/memblock/Makefile               |   2 +-
->  tools/testing/memblock/main.c                 |   2 +
->  tools/testing/memblock/mm_init.h              |  23 +-
->  .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
->  .../testing/memblock/tests/alloc_multi_api.h  |   9 +
->  33 files changed, 1373 insertions(+), 179 deletions(-)
->  create mode 100644 include/linux/extmem.h
->  create mode 100644 include/linux/kho/abi/extmem.h
->  create mode 100644 mm/extmem.c
->  create mode 100644 mm/extmem.h
->  create mode 100644 mm/extmem_kho.c
->  create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
->  create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
-> 
-> 
-> base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
++/**
++ * rproc_pa_to_va() - lookup the kernel virtual address for a physical address of a remoteproc
++ * memory
++ *
++ * @rproc: handle of a remote processor
++ * @pa: remoteproc physical address
++ * @len: length of the memory region @pa is pointing to
++ * @is_iomem: optional pointer filled in to indicate if @pa is iomapped memory
++ *
++ * This function is a helper function similar to rproc_da_to_va() but it deals with physical
++ * addresses instead of device addresses.
++ *
++ * Return: a valid kernel address on success or NULL on failure
++ */
++void *rproc_pa_to_va(struct rproc *rproc, phys_addr_t pa, size_t len, bool *is_iomem)
++{
++	struct rproc_mem_entry *carveout;
++	void *ptr = NULL;
++	phys_addr_t offset;
++
++	list_for_each_entry(carveout, &rproc->carveouts, node) {
++		/* Verify that carveout is allocated */
++		if (!carveout->va)
++			continue;
++
++		/* try next carveout if pa is too small */
++		if (pa < carveout->dma)
++			continue;
++
++		offset = pa - carveout->dma;
++
++		/* try next carveout if pa is too large */
++		if (offset > carveout->len)
++			continue;
++
++		if (len > carveout->len - offset)
++			continue;
++
++		ptr = carveout->va + offset;
++
++		if (is_iomem)
++			*is_iomem = carveout->is_iomem;
++
++		break;
++	}
++
++	return ptr;
++}
++EXPORT_SYMBOL(rproc_pa_to_va);
++
+ /**
+  * rproc_find_carveout_by_name() - lookup the carveout region by a name
+  * @rproc: handle of a remote processor
+diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+index 00019b1895e6..1acfd1bf25dd 100644
+--- a/include/linux/remoteproc.h
++++ b/include/linux/remoteproc.h
+@@ -405,6 +405,7 @@ int rproc_detach(struct rproc *rproc);
+ int rproc_set_firmware(struct rproc *rproc, const char *fw_name);
+ void rproc_report_crash(struct rproc *rproc, enum rproc_crash_type type);
+ void *rproc_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem);
++void *rproc_pa_to_va(struct rproc *rproc, phys_addr_t pa, size_t len, bool *is_iomem);
+ 
+ /* from remoteproc_coredump.c */
+ void rproc_coredump_cleanup(struct rproc *rproc);
 
 -- 
-Sincerely yours,
-Mike.
+2.43.0
+
 
