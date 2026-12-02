@@ -2,103 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A3B606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF322606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ltMg9OQ2;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gL1iz15W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=olOPZ1aY;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YxXXK3b+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5gszBpIRSUaLeVeYa9wKqzdX2FBxljm5NfcmKVf/pYc=; b=ltMg9OQ2EAhYkf
-	fC/GeB4WBKHne0j6q5sTYiiD4U03/LbzLtXlUtrzStcPTUZyLjTBVOC//EUgSGmcbyZE1wuBVMwYK
-	osp4M4jrDDuXv3susIfVPhMe/jG+YT9rukfom0bv6uP4f+ln11f0HVFlPZ+qA3x4JV1p6X5G/xXCv
-	BUiNQNVE1rQwavb49T/6ngAy1XgzZkzwYEBVWXOXhMuWdnjSNQ4jAfwhy/dc1S3lKE/T1btxskV7I
-	68RvPerbi3ljcJmq6zUMuOwOAvMVT222a3txD6RxWzPGOmnqvPi7K/PqrI0P2iZIJpUrtKZOHgLaL
-	GgooJvnUbuWic9zqVaLQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=; b=olOPZ1aYD0QAZ2Vyy2LRiHMMLU
+	3S7xHiPWND4vZT2iH03XrPlqtDDh55eAcANtCHnZJ6kzL9hyrNfqsb+8qw+o/Dt5tMPdNYhO0nCqT
+	1KK1bDU/nyoNJ0u1wrnrAKoPJyWrS3dI8w0i7LalUx4fv0iNhfPGVs243Ifn0dn80Xtd7T3GaHOCv
+	IlX8eNxqFXr11/Mkn5xeWoqCiB0xPnelxu8HNQO6WCiso0WPYP/wqP+eVHVfdxcw4hPTBZ/bJWrqO
+	YfSkL0EPdbNsSMGaIv0bDkbEt5CCYqPPUhmvIyMmR7S9HAplk7qE61ozE3EoQUc6kPb6w/f/N1avG
+	xNqpdSGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYfk0-0000000Af1T-3jF0;
-	Wed, 02 Dec 2026 08:31:05 +0000
-Received: from mail-pg1-x533.google.com ([2607:f8b0:4864:20::533])
+	id 1xYflq-0000000AfSZ-18Mt;
+	Wed, 02 Dec 2026 08:32:58 +0000
+Received: from mail-ej1-x647.google.com ([2a00:1450:4864:20::647])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYfjx-0000000AezC-2DPq
+	id 1xYflm-0000000AfQz-2ojB
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 08:31:03 +0000
-Received: by mail-pg1-x533.google.com with SMTP id 41be03b00d2f7-cddc250d815so4992421a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 00:31:01 -0800 (PST)
+	Wed, 02 Dec 2026 08:32:57 +0000
+Received: by mail-ej1-x647.google.com with SMTP id a640c23a62f3a-c50547b4992so898112666b.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 00:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200261; x=1796805061; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5gszBpIRSUaLeVeYa9wKqzdX2FBxljm5NfcmKVf/pYc=;
-        b=gL1iz15W7hOJYBgHVkWFNdPsHKnnhZXrUVcFQAerGnL1CjPzO8ibucd7AU2fP+RQuU
-         WZhFiJupEdkvKIR015A994RpvPg1jcrOuFDniyNJHfcHnN0hw0NyLsKAop4b+CmQhk5C
-         J/9btnDitArN8fwRDCCswjkorii446nA3jRYhJP259buJ899PSc2N7F7zIe1t0MAoeaK
-         JKHEixE2aRiQ4d6CtXuVzx7V+5jPxu8NWCRGZ04aFVVHmhIq/oT9KJIrAkZIP92oEx0E
-         RyFw/ncGwE6ClLsEQ1Sbicn5LJVZ+63OAbv39uiOcg+ynpW4dOANqKajrmFBv0+vOrc/
-         lHFQ==
+        d=google.com; s=20260707; t=1796200371; x=1796805171; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=YxXXK3b+fPcAhQOoMQXcN+f+nISFsIk95yvTAR9+rLKptKxW5I8Cm6D07aa1jXpypL
+         oD+hIQ7Zi2kJWd/wCJtoS4nU1xqYQLKqh0HpwstUdD3RT+rmzv/DvholPrvgl+Bik9Mz
+         YJMGnSfYKHJK2aCh7NPWsYIPZDynVuDmK6nkIOpjIcuSCbeOJHvlfK3dPGt461XyI70E
+         fYcSRB/bnXxo4DyktPVrQ1pbDQoKp+MM8YIFYX26OYNk+pq+S6ay3YIK9Er+mSdC6qKU
+         s66VeGonR98o9tA1ikQWa84isZE8Gu7ax393Bv+EYKuQzM19Bf4EXayxv6jWBpW3IVv8
+         gO2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200261; x=1796805061;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5gszBpIRSUaLeVeYa9wKqzdX2FBxljm5NfcmKVf/pYc=;
-        b=UW22qOYcOnze8Db8e4gIx7CSO/y9eVAeqtZTZKBY2+GEIm8AtrnwxeXxHVucArWOXY
-         ExXjep2L/8pnVKYWqvBkJqKmCYqRz3GxnXGz1PUNDYDfJ/lIrMFmLe2fba5DXpd4BvIK
-         C36VzNQLDsg35kdJP+eE8ZZ2WNY/pKWk34RtilNmiiRJz2+GwBDquEKNHZt8duEiNnC0
-         iCASQCOILtPC5ZrBWFiKZ0DLB6wbRY2eQtQ5CK5j5NSwRktwwmdt3tfgXoQi47qEJhlK
-         qnvdHEWi6uvuWv6kn7KDgS0qX46lHLoQ91A1UCdoFryZOdITv1n2QLo793sStV0os5Wi
-         erqg==
-X-Forwarded-Encrypted: i=1; AL+hErF7Jq8CRzo87WfAi3tIP+QwEtolU7HbMvP3Trw+wj+VCKEy9mD4u4w1VcIFTE75lw29i1Op4wAyekUhtOeLzbwy@lists.infradead.org
-X-Gm-Message-State: APuU4Z9T7GiO5SGVO1LKZdq6uV2Hc0ZVLRVqAoboXVTm3Cxv6+EzUSYZ
-	6l3rGg36ugQfHsD3QfB31Zq8o+FwvozW9yf6Mc4WKSrQh3U40Cr2MpyC
-X-Gm-Gg: AZFdTZfBYP+6Ie0qGRcOcf9LBjByXw8WioBsYzxAhx3xibk8gfIt/UEHINml+5yr/1d
-	cNnTcytt2862Kr15sUp9PC6ndb9p0XdadiJKAvA0ifSFoVaVz3maz0AWGoBf2xAz2oLb5ybh2eq
-	qEVFjx6oDnOorQ2raIL2UvSNYv524j64nO9L5Y0Gqw15fQJlTBc4PgrKitWsSZ61nQtaiWeRyF0
-	2XguO5YhkJKq6RftIHmsUY3S8czOUFpniqshEe5td4EH1pGJtvMlZE6qHUTcYYBdBesi67CgHof
-	klLGYG6Y15If0kBge+KK4DefdGw9Oq7yk9Z6cNHTL2mCscep+SQUUzqkQJiJL5PNmt2R/UbyIrB
-	huEpXKZ3yMfuojyCWA9UMn5jftEayQ+OcIhOeMDBxpz0UJ+K3TtoEygBQqlq2hKoe/KBdQHrvhd
-	2fbyrGPMY4g+bOmTXcENHQAyxY+JtbGgBind/eYQ/1kTuV1nUXPd0kx1wgQriuxbNKblQk1bxSk
-	sxc6TVDE8K5spN4RzkW6PBULcnsgdZ6QVJjW8oWlwMwznaOYu+ZWYKxaRoDRDQlxgzF49+A0lzY
-	EA0fsX8wvUTp+81PIHaA6RZpCeWY8kUwUj59PA==
-X-Received: by 2002:a17:90b:2b50:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3b41c98245cmr39743851a91.62.1796200260703;
-        Wed, 02 Dec 2026 00:31:00 -0800 (PST)
-Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5b59f520bsm2296822a91.15.2026.12.02.00.30.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 00:31:00 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>
-Subject: [PATCH v2 2/3] dt-bindings: arm: cpus: add Phytium FTC310 and FTC664
-Date: Wed,  2 Dec 2026 16:30:45 +0800
-Message-ID: <20261202083046.13304-3-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202083046.13304-1-idleassetsd@gmail.com>
-References: <20261202083046.13304-1-idleassetsd@gmail.com>
+        d=1e100.net; s=20260707; t=1796200371; x=1796805171;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kpsSYU0K8zEDXvoeBsIeQZieWyIbBMD35jFmVCJ9P6w=;
+        b=l3YGOdLnNPK1McUAOn5tLAI5lFUHJDbMUQ7kCwItIYGYgjawRfnxu3LvTqVJ7SFJit
+         L77kVf0IgGHWkT0TsgGcmupg98p4QVGbuXdk6z/oUjcqusUawlUnjcY85VtZ7pmwKb2D
+         gG1+7VCY3A1nek8Ke/3eyYUSOtOOkFG0yqJgTL0itp0WS7WnUq0xhq01y/I111ljaweo
+         mWW6KS59SOPqwCIE9lGY4CpG1JD9Wpn0xG8TTPXldd16Xegwd6gAYTV+VhWHuKrklrgf
+         WJyGYncbWNFwzeomcXqNct3f6SC2JyZh6P/OMTqIHcxscb4rY8VvxxvnI4KGh3Q7sFJJ
+         4AWg==
+X-Forwarded-Encrypted: i=1; AL+hErEf3rce4TGQanqqCGun60iVfWulQ8cwfvRX4j3/2HbL102FjLLXN5RsHMf/I94PXGLLWAgcOARnbQTF2rJJSHVb@lists.infradead.org
+X-Gm-Message-State: APuU4Z+wsi26Ia9yanfXdPx9Of9dHphzZPM670nhEmOQ/iDECOpUqIUO
+	itAalbP4wPe4CHH45LSQH8QYfEkAGmFW5jMCZLXF4pyVfSw9P4EELtH1suCgM3jNVPzSgQYimVg
+	2X8rP/snx/m4GQ3crhg==
+X-Received: from ejq13-n2.prod.google.com ([2002:a17:906:418d:20b0:c50:db6d:bc64])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:6ea8:b0:c51:3bde:bfd0 with SMTP id a640c23a62f3a-c513bdec070mr3323425266b.47.1796200370925;
+ Wed, 02 Dec 2026 00:32:50 -0800 (PST)
+Date: Wed, 02 Dec 2026 08:32:50 +0000
+In-Reply-To: <2vxzcxrrwjsv.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-9-tarunsahu@google.com>
+ <DMRP21FATCC0.ARAURXWV85JP@google.com> <9huzse13pxhq.fsf@tarunix.c.googlers.com>
+ <2vxzcxrrwjsv.fsf@kernel.org>
+Message-ID: <9huzse0g3wwd.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 08/19] kho: block: Add the feature header to blocks
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: David Matlack <dmatlack@google.com>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_003101_567811_E91CC740 
-X-CRM114-Status: UNSURE (   9.71  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_003254_733714_108100C0 
+X-CRM114-Status: GOOD (  20.29  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,51 +101,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the CPU and PMU compatible strings for Phytium FTC310 and
-FTC664 ARMv8 cores integrated in PE220x SoCs.
+Pratyush Yadav <pratyush@kernel.org> writes:
 
-Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+> On Sat, Nov 14 2026, tarunsahu@google.com wrote:
+>
+>> "David Matlack" <dmatlack@google.com> writes:
+>>
+>>> On Tue Nov 10, 2026 at 5:01 AM UTC, Tarun Sahu wrote:
+>>>> Precede struct kho_block_header_ser with struct kho_ser_hdr using
+>>>> DECLARE_KHO_SER. Each block in a block set starts with struct
+>>>> kho_ser_hdr followed by struct kho_block_header_ser. Serialized entries
+>>>> start immediately after the header payload at offset fhdr->size.
+>>>
+>>> This adds a feature header to every block in the set, but the layout it
+>>> describes is a property of the whole set: all blocks are written by the
+>>> same kernel with the same header.
+>>>
+>>> Blocks are only ever added and removed at the tail, so the head block
+>>> is stable for the lifetime of the set. I'd put a single set-wide
+>>> header in the first block only, e.g. a struct kho_block_set_ser with
+>>> its own feature header, and keep the per-block header to next and
+>>> count.
+>>>
+>>> entry_size (added in patch 2) is another set-wide property that belongs
+>>> there. All blocks in a set have the same entry size, so recording it in
+>>> every block is redundant, and restore has to check that the copies
+>>> agree.
+>>>
+>>
+>> Yes, adding a ser_hdr to each block_header is unnecessary and also cause
+>> 8 bytes to get added to every block. This can be solved like you said by
+>> adding it only to the first block. But this will make number of entries
+>> in block[0] to be less than blocks 1..N. I am not sure if that is
+>> acceptable but if it can be then we can avoid adding ser_hdr to each
+>> block. Same for entry_size which can be moved to the first block only
+>> like you suggested part of struct kho_block_set_ser.
+>
+> I think it is simpler to do as kho_vmalloc does and just have a separate
+> out-of-band structure to hold all the metadata.
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
----
- Documentation/devicetree/bindings/arm/cpus.yaml | 2 ++
- Documentation/devicetree/bindings/arm/pmu.yaml  | 2 ++
- 2 files changed, 4 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/cpus.yaml b/Documentation/devicetree/bindings/arm/cpus.yaml
-index 96136b70da..658da1fdc4 100644
---- a/Documentation/devicetree/bindings/arm/cpus.yaml
-+++ b/Documentation/devicetree/bindings/arm/cpus.yaml
-@@ -206,6 +206,8 @@ properties:
-           - nvidia,tegra132-denver
-           - nvidia,tegra186-denver
-           - nvidia,tegra194-carmel
-+          - phytium,ftc310
-+          - phytium,ftc664
-           - qcom,krait
-           - qcom,kryo240
-           - qcom,kryo250
-diff --git a/Documentation/devicetree/bindings/arm/pmu.yaml b/Documentation/devicetree/bindings/arm/pmu.yaml
-index f47baaefcd..49976c889f 100644
---- a/Documentation/devicetree/bindings/arm/pmu.yaml
-+++ b/Documentation/devicetree/bindings/arm/pmu.yaml
-@@ -79,6 +79,8 @@ properties:
-           - cavium,thunder-pmu
-           - nvidia,denver-pmu
-           - nvidia,carmel-pmu
-+          - phytium,ftc310-pmu
-+          - phytium,ftc664-pmu
-           - qcom,krait-pmu
-           - qcom,scorpion-pmu
-           - qcom,scorpion-mp-pmu
--- 
-2.54.0
+Right, I will implement this in v5. Thanks
+>
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
 
