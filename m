@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99722606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFA8606A68D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 08:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T04w1vUY;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=hLikF2lI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e4Fz7Fan;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=UGnT/pfS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XOh+ZwInbXQiDjHFZ5qe12sUnJzMSlzi2jhqvKXyiEo=; b=T04w1vUYkaMoCBci59RzeQRY1Q
-	1hRyMBQMeu++KF9xH21UwspgNx/Q2LfDbaMMnpPkV/89t2fHZ1VksMxJinHEW4gRMCeQGrUGsItPG
-	KnhX8ebEXBNdo+dcHxdhCxitl/Toa6Czyzy0cARgN1rYvDwZZpyWeyOMlOnizkof2YwevVFKV3lDT
-	OkB50Sob2NAxuHmjuKCton6+eyed4AyLHyPGaGR/zz5xDsrflimbEDXATQnJMSCEs/DWtGQpCDb+P
-	1TJJ6FP4V1Eu1EiJR81JpVmNoIcJi+nfrEVxT1CZ8vkUO86SDiPJ7vyBgBxFoti9wbsQT+4N9+QIs
-	oO4IrqcQ==;
+	bh=HLPSIm2FlfjIL5QwtzcRBTJj1lHiHMbqN39H4Lilwrg=; b=e4Fz7FandUix686nsKS3IHzb9S
+	7sD+PdOHlsHUuDU+2ugjMD+abyayBricPwnAoALbitNoLFKlQgyHwKPSM8/41o10ApdQcaQDopdsk
+	Azoze8rDFWb96q7a1RjB6K2ygyZtpr4Hc/R4bPl/NTPnVc0vV9/Yol+Wws9Tcu8tjHRUF9xXbtx3o
+	auapqlssSjoZ+IPZksYf6Bp2XdNxJIs7uj0X15oACjlUTrGV8MH9mpvs0uEDK/Nt1FFjRR74x6pKg
+	Lp0T1q7CsXZdyeoR3b13WGJ9E3QbY2635nqmmeGd46xgjh6fV3lie2INqRuPtg11Qod1o8lr1rUOR
+	c2tLVxKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqY-0000000AWtH-0LTa;
-	Wed, 02 Dec 2026 07:33:46 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xYeqP-0000000AWhF-26kK;
+	Wed, 02 Dec 2026 07:33:37 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqV-0000000AWlr-27sv
+	id 1xYeqK-0000000AWaE-2ONP
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 07:33:45 +0000
+	Wed, 02 Dec 2026 07:33:34 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796196823; x=1827732823;
+  t=1796196812; x=1827732812;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Vcq4Qpa7ZGrSi2wVbly9Jex0Y3J6Pqx/6rRZClb9uqg=;
-  b=hLikF2lIAkePWYwyFpucmnmcT3zRFLZhEV0F6mmMz3SyJu1Rd/r3qiST
-   FR2oh/2RAiK5Yg2CHG8+D3TRb640SdU/d/DGN7A2wZvwOjuwXYTOXkj4J
-   jw66sDFpVRZ3H4pw/eip6t1yrDJ5PqtExOW2WGP1LnoKxTQU4/8oG2QYz
-   EhDBmOG0FT91oX79vlgXo49Ois96cjJGtoZQKNrUvfKAtJ/bFc1MuRwRt
-   Dnsxpy8xKM9KU4hWjh6luGpJlxUTApieZOKyTKa0CzvEivM2OKtE7Siv7
-   GOkgwkXgL0gUTTvwR27ZMXvvqxuFjP3o7EKD++1xTFENtZorAGsP9fFSH
-   w==;
-X-CSE-ConnectionGUID: bp8qBLGwSQuB9K54thqi7g==
-X-CSE-MsgGUID: 1zgGJuycSv2VSh9ik5pqmw==
+  bh=dJt20X4cla8W34Bx/TnRkLAyfju73VgqE7jkuerSIBc=;
+  b=UGnT/pfSLQnUTKJ853j5ep7rmLPcTaddiz05pNsfe7xMOZ5gJwLftLx9
+   HSMFBteOzLFb6782UtS/5LiqnnHF780e4IQcswTrrLYAa4Q7N7hKH3DyQ
+   jw/pwXi8KHsLkHSs8xarmZrmMiGy3IVNGNnvSFnmSsjg5+tujOqdHFHjS
+   KlgH8YiKPW/5eMkldtxtSPtnVo59OvGuRRQ4gZyTzQd/TXSq/gYmhKOCQ
+   K4jY1fdwgpf56Z2SERtHdraLFquIuOuKRcfXn2bR5eh0McAEYkpaoESyY
+   Yjh9U4IXwVuX1dYv+JjMdjmgut5/6vh5oZVaMsnuBAGjfcVSS/DFTW5u9
+   Q==;
+X-CSE-ConnectionGUID: 4eRnSF0kTZ22NKJZDPcBaQ==
+X-CSE-MsgGUID: 6QOsxsRESxmWxKELJ+flLw==
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="67550380"
+   d="scan'208";a="78212756"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:05:28 -0700
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:06:07 -0700
 Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:05:27 -0700
+ 15.2.2562.57; Wed, 2 Dec 2026 00:06:07 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:22 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:06:02 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
 	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
@@ -66,11 +66,10 @@ CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
  Ferre" <nicolas.ferre@microchip.com>, Alexandre Belloni
 	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>, "Andy
- Shevchenko" <andriy.shevchenko@intel.com>
-Subject: [PATCH v7 04/18] iio: adc: at91-sama5d2_adc: use cleanup.h for NVMEM buffer
-Date: Wed, 2 Dec 2026 12:34:42 +0530
-Message-ID: <20261202070458.87970-5-varshini.rajendran@microchip.com>
+	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
+Subject: [PATCH v7 11/18] nvmem: microchip-otpc: add emulation mode and OTP access validation
+Date: Wed, 2 Dec 2026 12:34:49 +0530
+Message-ID: <20261202070458.87970-12-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
@@ -79,8 +78,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_233343_626723_654F8486 
-X-CRM114-Status: GOOD (  14.43  )
+X-CRM114-CacheID: sfid-20261201_233332_645195_D46B6035 
+X-CRM114-Status: GOOD (  14.01  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,73 +99,64 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use __free(kfree) and __free(nvmem_cell_put) cleanup helpers in
-at91_adc_temp_sensor_init() to simplify error handling paths.
+Add validation of OTP memory accessibility and emulation mode status
+during probe.
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+When the boot packet is not configured, emulation mode allows access to
+the other packets. When both are not available an informational message
+is logged to help with debugging.
+
 Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 ---
- drivers/iio/adc/at91-sama5d2_adc.c | 25 ++++++++++---------------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+ drivers/nvmem/microchip-otpc.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/adc/at91-sama5d2_adc.c b/drivers/iio/adc/at91-sama5d2_adc.c
-index 78081cbfde5e..52d2bdff3203 100644
---- a/drivers/iio/adc/at91-sama5d2_adc.c
-+++ b/drivers/iio/adc/at91-sama5d2_adc.c
-@@ -2252,8 +2252,6 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
- 				     struct device *dev)
+diff --git a/drivers/nvmem/microchip-otpc.c b/drivers/nvmem/microchip-otpc.c
+index d51944faf58b..244615e79b53 100644
+--- a/drivers/nvmem/microchip-otpc.c
++++ b/drivers/nvmem/microchip-otpc.c
+@@ -18,6 +18,7 @@
+ #define MCHP_OTPC_CR_READ		BIT(6)
+ #define MCHP_OTPC_MR			(0x4)
+ #define MCHP_OTPC_MR_ADDR		GENMASK(31, 16)
++#define MCHP_OTPC_MR_EMUL		BIT(7)
+ #define MCHP_OTPC_AR			(0x8)
+ #define MCHP_OTPC_SR			(0xc)
+ #define MCHP_OTPC_SR_READ		BIT(6)
+@@ -324,7 +325,8 @@ static int mchp_otpc_probe(struct platform_device *pdev)
  {
- 	struct at91_adc_temp_sensor_clb *clb = &st->soc_info.temp_sensor_clb;
--	struct nvmem_cell *temp_calib;
--	u32 *buf;
- 	size_t len;
- 	int ret = 0;
+ 	struct nvmem_device *nvmem;
+ 	struct mchp_otpc *otpc;
+-	u32 size;
++	bool emul_enable;
++	u32 size, mr_val;
+ 	int ret;
  
-@@ -2261,7 +2259,8 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
- 		return 0;
+ 	otpc = devm_kzalloc_obj(&pdev->dev, *otpc);
+@@ -336,10 +338,22 @@ static int mchp_otpc_probe(struct platform_device *pdev)
+ 		return PTR_ERR(otpc->base);
  
- 	/* Get the calibration data from NVMEM. */
--	temp_calib = nvmem_cell_get(dev, "temperature_calib");
-+	struct nvmem_cell *temp_calib __free(nvmem_cell_put) =
-+		nvmem_cell_get(dev, "temperature_calib");
- 	if (IS_ERR(temp_calib)) {
- 		ret = PTR_ERR(temp_calib);
- 		if (ret != -ENOENT)
-@@ -2269,16 +2268,14 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
- 		return ret;
- 	}
- 
--	buf = nvmem_cell_read(temp_calib, &len);
--	nvmem_cell_put(temp_calib);
--	if (IS_ERR(buf)) {
--		dev_err(dev, "Failed to read calibration data!\n");
--		return PTR_ERR(buf);
--	}
--	if (len < AT91_ADC_TS_CLB_IDX_MAX * 4) {
-+	u32 *buf __free(kfree) = nvmem_cell_read(temp_calib, &len);
-+	if (IS_ERR(buf))
-+		return dev_err_probe(dev, PTR_ERR(buf),
-+				     "Failed to read calibration data!\n");
+ 	otpc->dev = &pdev->dev;
 +
-+	if (len < AT91_ADC_TS_CLB_IDX_MAX * sizeof(*buf)) {
- 		dev_err(dev, "Invalid calibration data!\n");
--		ret = -EINVAL;
--		goto free_buf;
-+		return -EINVAL;
- 	}
++	mr_val = readl_relaxed(otpc->base + MCHP_OTPC_MR);
++	emul_enable = mr_val & MCHP_OTPC_MR_EMUL;
++	if (emul_enable)
++		dev_info(otpc->dev, "Emulation mode enabled\n");
++
+ 	ret = mchp_otpc_init_packets_list(otpc, &size);
+ 	if (ret)
+ 		return ret;
  
- 	/* Store calibration data for later use. */
-@@ -2291,9 +2288,7 @@ static int at91_adc_temp_sensor_init(struct at91_adc_state *st,
- 	 */
- 	clb->p1 = clb->p1 * 1000;
- 
--free_buf:
--	kfree(buf);
--	return ret;
-+	return 0;
- }
- 
- static int at91_adc_probe(struct platform_device *pdev)
++	if (!size) {
++		dev_warn(otpc->dev, "Cannot access OTP memory\n");
++		if (!emul_enable)
++			dev_info(otpc->dev, "Boot packet not programmed and emulation mode disabled\n");
++	}
++
+ 	mchp_nvmem_config.dev = otpc->dev;
+ 	mchp_nvmem_config.add_legacy_fixed_of_cells = true;
+ 	mchp_nvmem_config.size = size;
 -- 
 2.43.0
 
