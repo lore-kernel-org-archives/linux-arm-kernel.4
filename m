@@ -2,64 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF2DE606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266A9606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 12:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bg5+JwjZ;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=hKuBLsBW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gjxJk5az;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IY1RK+Xx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=qUfpgeUZRpVCeCH/pUEG6pDlSxYm5CIbKPUtqSmr/HU=; b=Bg5+JwjZz1pmpSnCNylZPFbOBn
-	SFyZCCZxpx4l+gduPCZESC/dlQ37iqrL929JxQ8cWpaCFHJHQXRj5MS6YmyICTQxJxmFAckccSXMV
-	fElXzILWmpnVXIOf8yVY7Dlcldu62hEheaT2IXeI/xpSmz1NH2Wwpr5BOhIFLi3t2Qm7cRzgTbcEB
-	q8AEtGK6IfKNjG3G68XwSSi2PVpiieLv09dYM/HH0GvAZXyziJBntQ/92Eir9uNzALyeEVaCnNoWY
-	PKW+7/DULd+CiNz2SY+94il7hqVgvdw3GPQapxJHldBcdhqSxRB/u3E0ZecTx9sWQMIVX0DUFuYeM
-	+Uob45rQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=NObmVSQjER/DzhGNqgHBjmO99WTmLh2gQKVROLulpR4=; b=gjxJk5azN/Q7e+
+	sXZ7WKAxnHHODQYrnq69I+39o3yHf2pXcpCg6Ouu2E7i30d8yrICkvonq1PMx5tagqezzSk0c39li
+	qrTnhwcAVRbpmkfZGducT2FxugylJ4WxEDMqWp0jVd/plhBpWsTgyhJVqDfp/hHPN1ZxkUakjIv6n
+	q6n8pGD1v47CmgBn6xGPzDMZs/N80293kTpQejRtsOCJZILaEtLjX2v2SbNFHIRXQ0nS6OCAc4p/r
+	XJmGWJEZan4tJyDH73gIaq3lG8lCOmEudFryKWliv1nWcmww5tnxTvj90vgt2BCTJx0oxK5qPM1/w
+	U3gPe+kQOSC5tqxLkKbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjpV-0000000BWZH-0Oq8;
-	Wed, 02 Dec 2026 12:53:01 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xYjry-0000000BWqY-04Ky;
+	Wed, 02 Dec 2026 12:55:34 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYjpR-0000000BWYd-248M
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 12:52:59 +0000
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d68c4aa;
-	Wed, 2 Dec 2026 20:52:49 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: ludovic.desroches@microchip.com,
-	linusw@kernel.org,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@tuxon.dev
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org
-Subject: [PATCH] pinctrl: at91-pio4: Fix potential stale IRQ data on probe failure
-Date: Wed,  2 Dec 2026 20:52:48 +0800
-Message-Id: <20261202125248.183009-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	id 1xYjrv-0000000BWog-0AzM;
+	Wed, 02 Dec 2026 12:55:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796216128;
+	bh=A6YJ8rC/cpYuqsSoGbk+F8ZxC7EhSFA2JaYpKlfvNbk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=IY1RK+XxX4M6qARvgHJPYgv50pkDkFLWk9C/PowLlRZQlLCAHrZlLCe/RAmK2SOZa
+	 eHr3AgwEPNNOKinrpcRYusXsJOJl0OiR6S35aZ16+Xu0Elm1PYtise64Yl1xFHKtSN
+	 aLxIrvUT8mlHl69jEf9ggxOs3j5/3813Tiz/aUQkgKRm/R3anTKrN64Y0LKlQgSZTt
+	 /rYDVV75/yXnk/hsz3dRpPhT5ZmknA7wm5lb86piFJbiRnMUdev2QaIq9gCzxX1H8n
+	 4LgxlnaP/HmvpaIfx70ztwJVSuOLU1NG2SBcTjykU+IiyP7EfjMdEsTgzyxVlFakIw
+	 PQhC5eIAHjh1A==
+Received: from yukiji.home (unknown [100.64.0.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: laeyraud)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 531EF17E03C7;
+	Wed, 02 Dec 2026 13:55:27 +0100 (CET)
+From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Date: Wed, 02 Dec 2026 13:55:06 +0100
+Subject: [PATCH 1/3] dt-bindings: usb: mtu3: Add support for MT8189 SoC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236d096b203a2kunm758975a64c675f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZThhPVkNLTBpKSx1PGkMaTFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=hKuBLsBWCHFOQ2tq1RO6IfwPEsjxWWYiDcfXx23+ctY8k78TzU9SDXOUbabojT+XCi8LenLh85NJUKrTT1YDVsRZ49Gbg6J5V2zwUKzMpORXeW6uTw9lMl/GU5cJyFbTdx2KuG9Jytj+P/alPc2H7j8D0fRNrUj4znRnfw7CX+A=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=qUfpgeUZRpVCeCH/pUEG6pDlSxYm5CIbKPUtqSmr/HU=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-mt8189-add-usb-support-v1-1-5749ab20ec84@collabora.com>
+References: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
+In-Reply-To: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Mathias Nyman <mathias.nyman@intel.com>
+Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796216126; l=1453;
+ i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
+ bh=A6YJ8rC/cpYuqsSoGbk+F8ZxC7EhSFA2JaYpKlfvNbk=;
+ b=ryN0bkcRjJnL6W+dLcOSjC8q8BcVd2wRGlHPGzhpn9v+edrjHvdooJqt4Zfg4+SnTAbQXAGvL
+ RClvERSzGW6D3OL/UG2kqV7Aue5az0ey7NfhFgUSuyH2gcSokYSc7S0
+X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
+ pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_045258_268669_78EABDCD 
-X-CRM114-Status: GOOD (  11.44  )
+X-CRM114-CacheID: sfid-20261202_045531_245013_0C8FB2B1 
+X-CRM114-Status: GOOD (  10.59  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -71,73 +87,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Of the five USB controllers present on the MediaTek MT8189 SoC, only
+one (0) is behind the Mediatek USB3 DRD Controller (MTU3).
 
-Probe installs chained handlers and IRQ mappings before GPIO and pinctrl
-registration can fail. Error cleanup releases the controller while
-leaving those handlers and per-IRQ chip data referencing it.
+Add compatible and wakeup control for it on MT8189 SoC.
 
-Install the handlers only after successful initialization, and dispose
-of created mappings before removing the domain on failure.
-
-Fixes: 776180848b57 ("pinctrl: introduce driver for Atmel PIO4 controller")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 ---
- drivers/pinctrl/pinctrl-at91-pio4.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/pinctrl-at91-pio4.c b/drivers/pinctrl/pinctrl-at91-pio4.c
-index ccddbe4646c8..ec6d973d93a2 100644
---- a/drivers/pinctrl/pinctrl-at91-pio4.c
-+++ b/drivers/pinctrl/pinctrl-at91-pio4.c
-@@ -1208,7 +1208,6 @@ static int atmel_pinctrl_probe(struct platform_device *pdev)
- 			return ret;
- 		}
- 		atmel_pioctrl->irqs[i] = ret;
--		irq_set_chained_handler_and_data(ret, atmel_gpio_irq_handler, atmel_pioctrl);
- 		dev_dbg(dev, "bank %i: irq=%d\n", i, ret);
- 	}
+diff --git a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
+index bfcf13acede0..69c060566e7f 100644
+--- a/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
++++ b/Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml
+@@ -27,6 +27,7 @@ properties:
+           - mediatek,mt8183-mtu3
+           - mediatek,mt8186-mtu3
+           - mediatek,mt8188-mtu3
++          - mediatek,mt8189-mtu3
+           - mediatek,mt8192-mtu3
+           - mediatek,mt8195-mtu3
+           - mediatek,mt8196-mtu3
+@@ -206,7 +207,8 @@ properties:
+             107 - used by mt8196, IP0, specific 1.07;
+             108 - used by mt8196, IP1, specific 1.08;
+             109 - used by mt8196, IP2, specific 1.09;
+-            enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109]
++            110 - used by mt8189, IP4, specific 1.10;
++            enum: [1, 2, 101, 102, 103, 105, 106, 107, 108, 109, 110]
  
-@@ -1221,6 +1220,11 @@ static int atmel_pinctrl_probe(struct platform_device *pdev)
- 	for (i = 0; i < atmel_pioctrl->npins; i++) {
- 		int irq = irq_create_mapping(atmel_pioctrl->irq_domain, i);
- 
-+		if (!irq) {
-+			ret = -ENOMEM;
-+			goto irq_domain_remove_error;
-+		}
-+
- 		irq_set_chip_and_handler(irq, &atmel_gpio_irq_chip,
- 					 handle_simple_irq);
- 		irq_set_chip_data(irq, atmel_pioctrl);
-@@ -1252,6 +1256,10 @@ static int atmel_pinctrl_probe(struct platform_device *pdev)
- 		goto gpiochip_add_pin_range_error;
- 	}
- 
-+	for (i = 0; i < atmel_pioctrl->nbanks; i++)
-+		irq_set_chained_handler_and_data(atmel_pioctrl->irqs[i],
-+						 atmel_gpio_irq_handler, atmel_pioctrl);
-+
- 	dev_info(&pdev->dev, "atmel pinctrl initialized\n");
- 
- 	return 0;
-@@ -1260,6 +1268,8 @@ static int atmel_pinctrl_probe(struct platform_device *pdev)
- 	gpiochip_remove(atmel_pioctrl->gpio_chip);
- 
- irq_domain_remove_error:
-+	for (i = 0; i < atmel_pioctrl->npins; i++)
-+		irq_dispose_mapping(irq_find_mapping(atmel_pioctrl->irq_domain, i));
- 	irq_domain_remove(atmel_pioctrl->irq_domain);
- 
- 	return ret;
+   mediatek,u3p-dis-msk:
+     $ref: /schemas/types.yaml#/definitions/uint32
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1
+
 
