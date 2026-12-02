@@ -2,189 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73731606A32A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D0F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=doS47X39;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VczxEI/e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AH8wMAo/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEki1SIG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:CC:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tRu6BdkEE0Cep/3Yx7KHfTMr/f/8up0UPALZifcHWLQ=; b=doS47X39oKQCbSkrLJ1U1UWMIn
-	Nj/yN9k1NaHbxF/sYeGtE14bKgQM6HorSvU0ak4XHdCVC3BLuzjnt14K/RkBfB4H0PYvWmpdUk1vx
-	Z2Mc9YDrs7EvHCURtD/k1qzahB5iLgMmJOInmsVyrcEnxwrFJngMGUyX3rlFwgxTxoaEaIPsi4M5v
-	b21v+Y6aQQPZSJyYKOfifFHEnMZHypXBgs9ke0F8bMhKziGaRG8sAlin74vnNYlbELGp4DX2liP6P
-	wNl+Ub6pK7bmKsveqG7FSouLpSNdF+GLq3E+SfenQcTI5Te1jFr1LTrj1rLIcNeAjtHPobA+pY4O+
-	5E6Hfd2w==;
+	bh=cquonmVpOYDJLG/iCzPINP2po0R+FH4HNGYsHPdf5Co=; b=AH8wMAo/N2NW5d5x7z511IEZ6l
+	g9UmiTu2wgDCI5EfCUijIvl8WE498IawXvT7Hcs4mxqh56V2QqwKyjHD8wZCEXktiwRZQh60LZ5mB
+	Xg16CD0WJiJjoCCjmSB8wKCb+zEHPrQAdTwrMfFHmulxgJPN0pvTbch/m6HgoMWOVhVoZEg3wi/bV
+	4KS3ezUsA1Z5Rfj3x8me00qVbbMI0v4sv+Fplb2GypFsxyGXAkRL+ob9if7kU7FXKRcJyjbLSbirJ
+	1jJ1HoTMHGjNkHoYis8+5MpAGggdKBw1pPFV7U8tOYQJiTpliLvjyqXSxVPBX13yN/Nmkwuu4moQX
+	4ATvHX9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcCm-0000000ACZj-1HZR;
-	Wed, 02 Dec 2026 04:44:32 +0000
-Received: from mgamail.intel.com ([198.175.65.17])
+	id 1xYcCo-0000000ACaM-1gr4;
+	Wed, 02 Dec 2026 04:44:34 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcCc-0000000ACYY-48vf
+	id 1xYcCn-0000000ACZx-1UWW
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 04:44:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796186663; x=1827722663;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=tRu6BdkEE0Cep/3Yx7KHfTMr/f/8up0UPALZifcHWLQ=;
-  b=VczxEI/eLCbP8sV+y2KGtmtFgYTsKrTK9h8PlVM98Z/+OkSCqF9xUaoO
-   6IxrrXqu0tgA96e4XIAzSdEUEiB02KRtemKPJzWhaTitTcmlklhVfXtQZ
-   GzeYXcAeoXXwXTgs4r7ZhHHTohSCAmp7r4jiMaS1E9TU1MFNuWZYjDRwZ
-   /qobCEnFex90v2pEamXo2i/dqXxQg4+nfke1RXKpRAtcEiWpUe+W42bYI
-   LeBO4IHxRAG+W4/MPY4rxZSm4xQ0FgreWsD8BBaLSTTzs+T5NZEKx3CQP
-   cUmMEpdqBOSVaoL9LJmHk0osEH5hVt/51ErykLao197nhwrLP54wIQ4gw
-   A==;
-X-CSE-ConnectionGUID: JdN/I8iaTZGZRgEUOaIZfg==
-X-CSE-MsgGUID: 2AO8fJ9HQ5md4JTo8o9K0g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5089275"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5089275"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:44:22 -0800
-X-CSE-ConnectionGUID: 8mUf0xb0ROSmxvHaD+RjZw==
-X-CSE-MsgGUID: Pr/7CpxqSEeov8WRzy5/Gw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13644786"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:44:22 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 20:44:21 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 20:44:21 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.35) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 20:44:21 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RdjFkDM5XB3vdc9nji1icYtQ93PfK/2x11m7DE9pLOU7469xgd2yyjysY93mkNlgPqwqUsy36s5h+o/krwD6a8BBWh3t+Nd8L3Vmb+za4HZdFlPR03XF0r1zIpDLN245hKaZFBLeFggI092oEn6eAGnoztCFl/YteL9i8NDEXCqduu9JZs9qYgCDrj8P0hgzbfB2is7n9qvuUmWgA9tHcXWe455fNs8uYY3L2FO/gGSyO2cA9uxbMJto4cZoNUcBKKcWTAxTuzbtLtleLdUoT3gOlUeS9LSzClWAac3OgUcYLpQhDt94JyVTCERT1h6AVOylI10AeIUDLNvpGfLfxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tRu6BdkEE0Cep/3Yx7KHfTMr/f/8up0UPALZifcHWLQ=;
- b=UAnV3YlSl9/GG2jcuZvA0ndDYu7J/JuMX2oMuQgfLw8Vp7+H7vHGn8bNZaPmO6g1dyGk0yDhEItRFzYP8n/ZhrBjDQPlP0RjgMalfXhg4v13BT0fy5i+Xsz8qvMNLEaY+6SwMDBuQn08V5Bo2o0k6pR7oxgdIsyC0wifwh1rp82+kGFsH1TN+TvahjMUk/jd/iA8PGLE9iJtAo04sGeBk4dhB9emvJSfe7rLOLcvkEKmmiSDiUG/q+gW70Rc/U9VVwHPOal61TDHxuC2lI24t9XXr6DcJue8RODI9KL0NbHQvFij88/x4q6kmmFkT5uzLybhxPOnv2oRI8LWZEp6bQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by PH9PR11MB821391.namprd11.prod.outlook.com (2603:10b6:510:3e6::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 04:44:19 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 04:44:19 +0000
-Message-ID: <585ca5c1-9edf-4c5c-ac44-864d51ac2acb@intel.com>
-Date: Tue, 1 Dec 2026 20:44:15 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 04/19] fs/resctrl: Introduce kernel mode enum
-To: Babu Moger <babu.moger@amd.com>, <tony.luck@intel.com>,
-	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<bp@alien8.de>
-CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<x86@kernel.org>, <fustini@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <rppt@kernel.org>, <arnd@arndb.de>,
-	<kmehltretter@gmail.com>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
-	<enelsonmoore@gmail.com>, <jlayton@kernel.org>, <seanjc@google.com>,
-	<ewanhai-oc@zhaoxin.com>, <binbin.wu@linux.intel.com>, <nikunj@amd.com>,
-	<ashish.kalra@amd.com>, <peterz@infradead.org>, <superm1@kernel.org>,
-	<thomas.lendacky@amd.com>, <prathyushi.nangia@amd.com>,
-	<kim.phillips@amd.com>, <ricardo.neri-calderon@linux.intel.com>,
-	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-References: <cover.1794437052.git.babu.moger@amd.com>
- <a0251dbaf1c493f84ef1c1dfd7afe9d1cbafcf5a.1794437052.git.babu.moger@amd.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <a0251dbaf1c493f84ef1c1dfd7afe9d1cbafcf5a.1794437052.git.babu.moger@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0221.namprd04.prod.outlook.com
- (2603:10b6:303:87::16) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	Wed, 02 Dec 2026 04:44:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8592E61C68
+	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 04:44:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30BEC1F00934
+	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 04:44:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796186664;
+	bh=cquonmVpOYDJLG/iCzPINP2po0R+FH4HNGYsHPdf5Co=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=fEki1SIGPu1JHRJ1a4fkWJi7CohMh1hNsW4LNCJ9o/UNBxOT4eNvodJTkEUuPWEgB
+	 10HV34tkrNblHlHJaE3+YhoNm44IiepzONNKXOOI7IUjIwm8XIB6gjaVE05eg42B2A
+	 A+YaUuy/PVo8OTGF3YXAq72xkDhJ3pNltQsq9pVhwXQE5zCwxVyR4a/bQXXVPcxpNp
+	 pYdRio/bqrs3nF6yCb6VehOSgHmeIz5dOpg9kSH4OCeJ3m1UfGfnBIAQtlJB+ofoCQ
+	 339lOrMCLNbgG2O1p/Cif+Zrs4hDQ5pdjW2UOzBb9PecVZqKxjSzCU3kbhPLJFtOtU
+	 VPLhg0mZy6x+g==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3afdac6a41eso14852391fa.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:44:24 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErERc3/L2FQP0ZqF6JCv2A/qZTRLWL1zhNHG04zoyx9bPT0WCQnSct6m4WCfFtHl7JWJ5ShDoQxC9xbSGYTesavE@lists.infradead.org
+X-Gm-Message-State: APuU4Z8NC8bLseSmr5Kw1F9pZBbtnAkiLvwOIvWD6ghODRoxw376LtRM
+	qWrGPek6YyEVwQ8ovi3ZPGtroiynEdNOPuFEA/Mt55d3pQP4N3QmYwMoQlDVcOMBrh+FgUjrZBp
+	psnj6GtpEdrzt1eWVRsEHAnWhkdFekpI=
+X-Received: by 2002:a2e:a815:0:b0:3ac:e25f:3082 with SMTP id
+ 38308e7fff4ca-3ae7fa41d39mr105745171fa.23.1796186662448; Tue, 01 Dec 2026
+ 20:44:22 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|PH9PR11MB821391:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6500e743-2439-428e-852c-08df502eed50
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|56012099006|10067099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: HJDuSiZNzLngk0zI9zPYr0F4UcbccfmqfPTKgSTcXo87K1mpgqbz1w49D3prkgSi4iVBRiH0sBNaTSeBZtGHwWuaqHmHfzqg+tf4JxG5oeSo1q/BWPldi+gpW60lyz+JeLKMcgbpkE2Bum10fBxSJeZgN1+W9JpTBSQ00IbF6qEMqQcPYpA8HuUoTLzp5oZAU1EhlSLPjYCf44l5Use6im09XfmUxhZCftc1oZgxP/N1sGPiEKjnofUMziBQNxlECV0nbn9F7Yk/UBvytUpmDwrCCH1QEEiA7EQFrJeA9baIjztqc2CbPli4pcqMJFpXvXwCm7azfxdiYHc2yJ32oATp8v0o+dHKYUf3je8k6hIqssRHDAE5rUVtO7KBQ6AV1DjAuiqH+JuDYzjla3RdyNpfEeYVVYYJO1JLl1gYSEVlIHx/ubJFjfwptabHbQtVruqcuiHfDJ7LpdYIgOKsfqCamhS+KNY5D4YrCoY9ApbPsn+gsOLjjdEt96Eiv3/h1OEEHZWW44n7/8XGkElR/qCzncAA0mrDrKLliGNpTyptiMrdjT0LuUCR37u1s1263mR3ypyKv7InZP3iQ96KZo7fs8CjPOG/rdHCHmigdqNGDd7EN0Lfiy9suP8EY1AvB6k3mrD2RHJDyQPjOBDIJVWneX9qzixpW1BVFAXCgLA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(56012099006)(10067099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZkFsL2p1YjVMTFlhR0xwc2ZKRDRpaVVuWlZadGN4djZWNTNXV0VMTGt2eUcz?=
- =?utf-8?B?MHI2Tm1YRUVEd3l6TkVQMkZ3M2k2cEUyV1dSWm9MYlh3MWxiY0dFTGNGSXJ6?=
- =?utf-8?B?ZG1LWmptVDRlQ2hoQlVBdWxGaHpPRGpKVVVBYXVBT2pxL2JCdEpEY2thNWlU?=
- =?utf-8?B?MkR0OW8zOXdqclFXWVdwOFltMG55dHNSN0tPeXkybTVJaEYrbmJhY1R5Vktj?=
- =?utf-8?B?b2RjV2pPSjJOTWIvZVpMQWE0cmpPT0ZlYllhVlFPemkvdTIzTnp0N1lxUTdq?=
- =?utf-8?B?M09zYjhENnViT1hHREo1QlN0QWdRbHVKempvVlk5a1dwYnFVUHBJNWcrTkEz?=
- =?utf-8?B?aVM5Y1NPY2Z2MllDbS8wWFJUTlVobzNNRHJjOW5FWGMzaEY1dlBPcG9tWDg2?=
- =?utf-8?B?UnhEWDdNckFESUVXTGN0NGhBbWZ1SUFwd01sK1l6S2tjemkvZENEbFBMNUVw?=
- =?utf-8?B?cGdLUU5EYkxWaklvTjJXQnVFRlEyYlNsMjJFdXUrUkJJbXZZNElQWWJZbnpW?=
- =?utf-8?B?RDlQbUpacXA5TWVqelZWdXlHemhtMkZ2d3RCRGcrbFB2N01PQ05KT0pOUk9I?=
- =?utf-8?B?QTlNVlAyeVFHQmI0dUFDd1NMOXdyVE9QMER6TnVBcHNtT29JYlZxdGtFcnQx?=
- =?utf-8?B?bURobkY4T3lXNUVuU0NudVdkOGMvKy9oMDJaY05JWmxKRGlLVkFhbWZna0gr?=
- =?utf-8?B?M0UrWUlIR3VmZ2xrREptWjdIUHpnckc1ZHd4czVVRTVDZkhkY3hTSFIwWUVG?=
- =?utf-8?B?U3FIKzB0d04rTWxBNlArcGxFMzNtbU1aQ2N5ZDN2NVo1YUZpeFA0NFZUQUhP?=
- =?utf-8?B?dkdnUFZ5aklKUU9jblpTYW1HWlJWUW40QlFocWEyOHVncTFrRi9UaWVMZmtQ?=
- =?utf-8?B?Qk9wOWJrQS8xb3FJcVM1UVNKUGFJR1lCRGRvdFJNSSttSHlJYTk0U3lvWktB?=
- =?utf-8?B?TnVHTWFici92OWRWdGpMNk5raTZaV3ZRaDNKM0VhYUoxTFhibktCcmtSb3VJ?=
- =?utf-8?B?Tjc0dTN4Y2RSa3JRRTdxeHF0em5iSjBVcndiSHI5UUdYaGlmYmMxWXZ4MFl0?=
- =?utf-8?B?enRSYjU3TDJVK0dBSUlyMXhsSnVFL1NwdGhBUVVZRmZXQXZJOStLWjR2Yk9X?=
- =?utf-8?B?bjhTL1p1NDdzajRPSTdGTU1xWlAxVFZUVGI4RnZ0Z01tR0sxQkZLbWhOSXN0?=
- =?utf-8?B?T2JvbVFWM3FkcHRjYTlHVmVwbC9nUWlxZDZaY0ZWS3BrMEdnclFOdzdsa0Vo?=
- =?utf-8?B?YWFaWEFGNTBwMFg0UlMyRW41OXZFaGJYVzRDa25Ud0pRbDlmRjc2cHM0Vm92?=
- =?utf-8?B?ZzBZUEhDeHp6Wmp6VDFETDE2MkFaYWZRV2hYcDg5MTdxc2prOGF5bDRSM3F4?=
- =?utf-8?B?bkRGQk5UckgwUzgzYjlMTG9xTC9CcFEvN2JOTEZOTEZSQVFQcHc3TDI0YVJh?=
- =?utf-8?B?T2ZIZG1zMjFVSjU5b3lQUUd5L2NPNG04dWM5SWRwOTdwVnhIbHplVnIxb2Fj?=
- =?utf-8?B?ZjNMQmRZKzRYZUFLcWJCeFlrNW5xOWJ1dGVOenFTTWxwTUlQOTJ6U0RVRXhF?=
- =?utf-8?B?NWJMeWh0bzlHTEZtS3pMUlZyZUYzcERUbjd6Vy92MkhvdnlMYmNYSlBscTd0?=
- =?utf-8?B?dGJYRDhOd0o1S3dXaHcwUXJHcHA1cVlpTjZVbW9iaWw5TnU2L3ZIV2JyaE9x?=
- =?utf-8?B?YXdpMmw0K3o1OWdob3hPZWY3WTdtb1J1b0hhZFV1ZG55NktKSEdPT1BNZk9Y?=
- =?utf-8?B?dGwwTVlQR0FzY2tCYTZrL2pOWUtaQXMrY3NIOU5vMno1cjYwZC9HY3FyUDBR?=
- =?utf-8?B?eUY4SDdKRU5oRW9XZU1kRDA0Y0JUU1FqQm1Gc2dxd3dDVUxFeHhROUJvMFds?=
- =?utf-8?B?TmRUN0E3YnBoaWxJVVF5b2N0dmwrd0pWNzN0RmpFMjViWU5oMlhTMm83OFFK?=
- =?utf-8?B?b0RBSXNnamxhOHljZjZiK0NiRkpCZUNWUVpHbm9yVkNpSUczOWVsR0hhdWhS?=
- =?utf-8?B?cUMxSEpRcnN5UUFPbG5IWFVuYUhKZ0FjL2t4dXNmc1psT0hmK0p2dmpzSm9a?=
- =?utf-8?B?ZzdGMEttOUh3eVpJOElmNjQ0dGtWTDRLU0N4ZkdTZVU3Nk5SaEZFVnBYZi9E?=
- =?utf-8?B?MzR6cGN3YmpWeEtOSEV6VjR4Z3Z4L3o2OWxaQjR2VDhHb2txcnNMa1RVcjBP?=
- =?utf-8?B?c0ROVXdzZXFNSmVYQmtndjBXcDQ0UUhrTytKOVhpTG5mWGNLVFcxcW5NNzFM?=
- =?utf-8?B?dFB3MTloYVVQc1c3bmVOOTQ3K1RYVVhDQlZNaElPUFA5Q3UxQUJ3bEF4OHcr?=
- =?utf-8?B?SVY3ZEFDaHo4cDBjZkI4Qk03QmtYaEFGUXYzWlZhak85UXNOMnN4OW54cllS?=
- =?utf-8?Q?q2djrjBSovcLd4cU=3D?=
-X-Exchange-RoutingPolicyChecked: KRguRAD8ZR31qswkp/JKMjikA59kqFmQkL2YXXx/pVMxrGLg+CGAx4GYPRbjB/vohSwIyGy4nZ0I3acLXm7etY1jPpODi3N/yRIWphvZLK/UKlCWFnQFeLehDZuVgMTHmxySaMfPZu+eKk51bR9pvNAdHroOrlHS8nyjmm6+bVYyf56FVWNzBSCgPpEJXf3+Qzfq93nGdeE5BKsnJEVi0ugkVBu6A2X8/g/gcLDA5qioZYLp0e53aVhvO2oH4o6IePBmQdKYOQDj2DEG/V0JURDZ4l91P2pctYRbEdYmtuwIcDGXxih9vu0x9gPZyApUmwAiuWLquVSr1tYkzAXVZg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6500e743-2439-428e-852c-08df502eed50
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 04:44:19.1349
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S1k/BApO/vRhJJzfp5y8qGKIpeEMI8wuoFZP+qOgB8MBUJBF3KQXG0p34cLwhUQI/UalcBobNoJ7GlSl1cC658ITupGv77Ekm1T3QspRr5s=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH9PR11MB821391
-X-OriginatorOrg: intel.com
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_204423_102179_F78DCF39 
-X-CRM114-Status: GOOD (  27.82  )
-X-Spam-Score: -4.4 (----)
+References: <20261129172027.2410-2-roberhu001@163.com> <quIurHd-R0WRtNR-ot2NWA@gmail.com>
+ <7dafb1d5.14a.1a22ed84848.Coremail.roberhu001@163.com>
+In-Reply-To: <7dafb1d5.14a.1a22ed84848.Coremail.roberhu001@163.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 2 Dec 2026 13:44:10 +0900
+X-Gmail-Original-Message-ID: <CAGb2v65eGtnhNz8ssgJa4=QvyyU9P75uquKiP6dCrXiqX2n0dg@mail.gmail.com>
+X-Gm-Features: Aa3M54qWdWBxqvX_GDi4ufPoBHc9QfSPLSE-mGl7-1EeUFyUfKHwKx9nBM7Sf28
+Message-ID: <CAGb2v65eGtnhNz8ssgJa4=QvyyU9P75uquKiP6dCrXiqX2n0dg@mail.gmail.com>
+Subject: Re: Re: [PATCH 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+To: Rober Hu <roberhu001@163.com>
+Cc: =?UTF-8?Q?Jernej_=C5=A0krabec?= <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -194,109 +81,107 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Babu,
+On Tue, Dec 1, 2026 at 8:44=E2=80=AFAM Rober Hu <roberhu001@163.com> wrote:
+>
+> Hi Jernej,
+>
+> Thank you for taking the time to review this series.
+>
+> The MR-DHV3 V1.0 is a commercial embedded board manufactured and used in =
+China (with "MR-DHV3_V1.0" printed on the PCB silkscreen).
+> Because it is an OEM/B2B board distributed domestically in China rather t=
+han sold on international English retail websites, it does not show up on G=
+oogle search.
+>
+> For hardware verification, here are the exact onboard component markings =
+from the physical PCB:
+> - PCB Silkscreen: MR-DHV3_V1.0
+> - SoC (U1): Allwinner V3s (R4054BB 2741) with 24MHz main crystal (Y1) and=
+ 32.768kHz RTC crystal (X1)
+> - SPI NAND Flash (U6): Winbond 25N01GVZEIG (W25N01GV, 1Gbit / 128MB SPI N=
+AND connected to SPI0)
+> - Serial Console (J12): 3-pin header labeled RX0 / TX0 / GND (UART0)
 
-On 11/11/26 2:43 PM, Babu Moger wrote:
-> Kernel work need not use the CLOSID and RMID of the user task on whose
-> behalf it runs. On x86, Privilege Level Zero Association (PLZA) enables a
-> CPU to use a different CLOSID and/or RMID association while executing at
+Please include this information in the commit message.
 
-Please drop "association".
+ChenYu
 
-> privilege level zero.
-> 
-> Resctrl needs common definitions of how kernel work is managed so that
-> architectures can advertise the kernel modes they support and user space
-> can query them and select the one to use.
-> 
-> Introduce enum resctrl_kernel_mode:
-
-This is missing a motivation for why the modes below are introduced. How about
-something like:
-
-  Introduce enum resctrl_kernel_mode with the behavior of every system today
-  and the behavior that PLZA supports:
-
-  - RESCTRL_INHERIT_USER: Kernel work uses the CLOSID and RMID of the user
-    task. This is the only behavior available today and remains the default.
-    Naming it allows it to be reported and selected again after another mode
-    was in use.
-
-  - RESCTRL_GLOBAL_ENABLE_PER_CPU: All the kernel work uses the CLOSID
-    and/or RMID of a single resource group, which may also have user tasks
-    assigned to it. The mode can be enabled or disabled per-CPU; on a CPU
-    where it is disabled, kernel work inherits the user task's CLOSID and
-    RMID. This is the behavior PLZA supports, but the mode is named for the
-    behavior so that any architecture that supports it can use it.
-
-> 
-> - RESCTRL_INHERIT_USER: Kernel work uses the CLOSID and RMID of the user
->   task.
-> 
-> - RESCTRL_GLOBAL_ENABLE_PER_CPU: All the kernel work uses the CLOSID
->   and/or RMID of a single resource group, which may also have user tasks
->   assigned to it. The mode can be enabled or disabled per-CPU; on a CPU
->   where it is disabled, kernel work inherits the user task's CLOSID and
->   RMID.
-> 
-> Signed-off-by: Babu Moger <babu.moger@amd.com>
-> ---
-
-...
-
-> ---
->  include/linux/resctrl.h | 25 +++++++++++++++++++++++++
->  1 file changed, 25 insertions(+)
-> 
-> diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-> index b6b4519a5190..6f3e57ec4aa3 100644
-> --- a/include/linux/resctrl.h
-> +++ b/include/linux/resctrl.h
-> @@ -716,6 +716,31 @@ int resctrl_arch_io_alloc_enable(struct rdt_resource *r, bool enable);
->   */
->  bool resctrl_arch_get_io_alloc_enabled(struct rdt_resource *r);
->  
-> +/**
-> + * enum resctrl_kernel_mode - Kernel modes
-> + *
-> + * @RESCTRL_INHERIT_USER:
-> + *     Kernel work inherits the CLOSID and RMID of the user task.
-> + *
-> + * @RESCTRL_GLOBAL_ENABLE_PER_CPU:
-> + *     All kernel work uses the CLOSID and/or RMID of a single resource
-> + *     group, which may also have user tasks assigned to it. The mode can
-> + *     be enabled/disabled per-CPU, all online CPUs are enabled by default.
-> + *     When the mode is disabled on a CPU then the kernel work on that CPU
-> + *     inherits the CLOSID and RMID from the user task, effectively the
-> + *     kernel mode becomes RESCTRL_INHERIT_USER on that CPU.
-> + *
-> + *     On x86, CLOSID and RMID are configured independently; either or both
-> + *     may differ from the user task.
-
-I saw the comment from sashiko. Considering this is an x86 specific comment in
-resctrl fs header the above sentence could also just be dropped?
-
-> + */
-> +enum resctrl_kernel_mode {
-> +	RESCTRL_INHERIT_USER,
-> +	RESCTRL_GLOBAL_ENABLE_PER_CPU,
-> +	RESCTRL_KMODE_LAST = RESCTRL_GLOBAL_ENABLE_PER_CPU
-> +};
-> +
-> +#define RESCTRL_NUM_KERNEL_MODES (RESCTRL_KMODE_LAST + 1)
-> +
->  extern unsigned int resctrl_rmid_realloc_threshold;
->  extern unsigned int resctrl_rmid_realloc_limit;
->  
-
-Reinette
+> Since the mailing list rejects large image attachments, I did not attach =
+the PCB photo directly, but I have a high-resolution close-up photo of the =
+board showing
+> U1 (Allwinner V3s), U6 (Winbond 25N01GVZEIG), and the "MR-DHV3_V1.0" silk=
+screen. If needed, I can upload the photo to a public URL / linux-sunxi wik=
+i, or
+> send it to your email directly off-list, and add these hardware details i=
+nto the v2 commit message.
+>
+> Best regards,
+> Zunyi Hu
+>
+>
+> At 2026-12-01 02:38:04, "Jernej =C5=A0krabec" <jernej.skrabec@gmail.com> =
+wrote:
+> >Dne nedelja, 29. november 2026 ob 18:20:26 Srednjeevropski standardni =
+=C4=8Das je Zunyi Hu napisal(a):
+> >> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
+> >> compatible string.
+> >
+> >Before going into review, where can I find any info regarding this
+> >board? Google doesn't find anything.
+> >
+> >Best regards,
+> >Jernej
+> >
+> >>
+> >> Signed-off-by: Zunyi Hu <roberhu001@163.com>
+> >> ---
+> >>  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
+> >>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+> >>  2 files changed, 7 insertions(+)
+> >>
+> >> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Docume=
+ntation/devicetree/bindings/arm/sunxi.yaml
+> >> index 28437c47ac01..f91c7f6159f0 100644
+> >> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
+> >> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+> >> @@ -579,6 +579,11 @@ properties:
+> >>            - const: allwinner,mk808c
+> >>            - const: allwinner,sun7i-a20
+> >>
+> >> +      - description: MR-DHV3 V1.0
+> >> +        items:
+> >> +          - const: ailian,mr-dhv3
+> >> +          - const: allwinner,sun8i-v3s
+> >> +
+> >>        - description: MSI Primo81 Tablet
+> >>          items:
+> >>            - const: msi,primo81
+> >> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/=
+Documentation/devicetree/bindings/vendor-prefixes.yaml
+> >> index 5471a06f93f1..80315fd860b9 100644
+> >> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> >> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> >> @@ -76,6 +76,8 @@ patternProperties:
+> >>      description: Aeroflex Gaisler AB
+> >>    "^aesop,.*":
+> >>      description: AESOP Embedded Forum
+> >> +  "^ailian,.*":
+> >> +    description: AiLian
+> >>    "^airoha,.*":
+> >>      description: Airoha
+> >>    "^al,.*":
+> >>
+> >
+> >
+> >
 
