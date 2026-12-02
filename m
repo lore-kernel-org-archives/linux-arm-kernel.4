@@ -2,83 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C4D606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:38:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD086606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OOV6Adz/;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=XKYziyv4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iiFm1CeG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UrzSinzk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CFRx1l3vnsWzwjr8UbIW6qip8VMjinqMNK2I5WR6Bg8=; b=OOV6Adz/hYcsF5qBTNhdoV9uW3
-	Kw4ZEc7ciZay2CUPD/YmmJTBNA/qmWMu47erj7m2VF3X+z9PHUxn4njtbxmlgvJ1HFb4jAavgyRVx
-	yHkc3NxRlKzhPqJ5x+0vE9V5EGSeAQ/hBZmyRJ1eVr677qSUVxOES8qPdtOFzhz4aBIdxiPV8+mIH
-	CJr3uNSkMg32C8bOlE/KPZC8FwXd9p2rR3AM9MecbziDkqdpo6me5hGJ1eatudKpAKlVT/Ve9Enzs
-	SPEbE5Uj7jrCR5jali++jWQtg1HXNhftjTU2PoA/4kAgKpaoeEFhIfhAJCAO1irEGGQOygdndzarL
-	32fjf1lw==;
+	bh=/PoyJbrKePoutTG5PEP66SXHyv14FWjb/h/eQ9QANqU=; b=iiFm1CeGtDVEqiMJeYVh0j9Ze7
+	gmW8wjw110Odkmei8ogS2EKumngHHxFgX1uYpyLvUUoVqxfLmTVmi4jxsSZJ5zoxp7WFNpObhsCwZ
+	9oMp6LAGPtvE2xUZrTo+0Y2go7RdaQT9fnNbJ6RSV6G22tpRIFozxaL211xRklsPRhTgK0CACFJmy
+	2f7FbH0eLvLNmQPfA2XXxgWDVhAZjZQvo6eRpxxc5bUyt1p8nYCYc5Vhn0aaAjzFUHWRlHVdoJwpv
+	JxFHjKQsRPBTm6nS4CTfXCPecj+ch5Vs1Ii630e/krkr+wMPlG64HIGmxw5R94+UcJ/623UG4leUg
+	0DYadjrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgnA-0000000Asbo-2Drw;
-	Wed, 02 Dec 2026 09:38:24 +0000
-Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
+	id 1xYgqQ-0000000AtZ4-2QvJ;
+	Wed, 02 Dec 2026 09:41:46 +0000
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgn8-0000000Asae-05sS
+	id 1xYgqO-0000000AtYO-1QPV
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:38:23 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=CFRx
-	1l3vnsWzwjr8UbIW6qip8VMjinqMNK2I5WR6Bg8=; b=XKYziyv4F4U6sjpYWVtr
-	K/M0Bo8/H4XrmOAsAPH8wkVmRm0t1d2a1c8V6MxtRKtpAMNzbkzzcIvZYxCKT69W
-	9csgPoLzdxzk5zLJr371RBSBfqHkVUt8G1gYOCH4x/xTSpQWuLa5ip0a1r16ctdd
-	4JskcOKBengT/arKuUHmCm9ZoAZ/sOvhQR8WtTN2/UZjzWfLq3pWQ8112RbLYyI+
-	vaYGXZE4mF/+HDzyhbCEsaNM7VVU39U66wjLZkfR9Vwzd5lfflJCGQC/5lA1TtQa
-	MKRtxE9qpW9l6Ic3UbrfQO0KCk8BKFnfTMPd4TZLuJKEp/OA9BTjvrgdkGvCLSVW
-	WQ==
-Received: (qmail 684575 invoked from network); 2 Dec 2026 10:38:17 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 10:38:17 +0100
-X-UD-Smtp-Session: l3s3148p1@fDoWZ6NhwOgujnvT
-Date: Wed, 2 Dec 2026 10:38:17 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH v7 04/14] clk: renesas: r8a78000: Add clk_hw to clk_map
-Message-ID: <aw_nCRWgQnS4_RDX@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
+	Wed, 02 Dec 2026 09:41:45 +0000
+Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-386cf1041cdso13619445eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 01:41:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796204503; x=1796809303; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/PoyJbrKePoutTG5PEP66SXHyv14FWjb/h/eQ9QANqU=;
+        b=UrzSinzkCl4HcEfR4kZE+Z2fZuLlxlzmLy7NxJy0MFPG2jWS60B7ETUWouPe6hp2AH
+         VndszED5CG7VpzmXFuqgsDDRTawRvYOO95SG8pi45KGscPSjNQk7Zr1UbyZt3TxLKnDH
+         68CwH6WtZD5UxCmxV/ORR7l3QGpxzK+JGEgjHrGKffsCD65QoQ3CMBtye8KK29i78hnv
+         OGaD4/gGx7BKJZJ/qsWuRJfwucDjYBJJQ4xIMr07aUccsu+5eIubhxFks7ixERSF3R+s
+         szSHmUBwMzxfjsiNxmhAhlloHxC0rr3n1N7JzRXNkaGPw6uU21qU/ityCWNlZUqBx9ON
+         dGCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796204503; x=1796809303;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/PoyJbrKePoutTG5PEP66SXHyv14FWjb/h/eQ9QANqU=;
+        b=Gmi+CDCGXp8Z5FRYVpwPXIR8ZcX9F0jzGTyYHDsmDm5NEv6wjdyI5/L3Ejsn7nuXWq
+         /9MzzJ51KSYwnb2/GFxyxEE2OBrBiVqG0C77e7M1loCUnAr+vJvFOMnzAnbC5nJ/p96y
+         yhIvSTz4OOpJ4rac2HgZxSGYNn4IeQRxd51QcrzY6v4lc61tkfaRoZoxnjXdqTTjrS9h
+         UQkDS9+4+t8icNZ9toI6eh6Z6AfClygVnb51Pa8Z4955aj4aw8ng4W7WqBOwN9h/8Taj
+         gUWar73AypS+Hf+ndqeyyxhxECDc75xEjUVkx1E8D2vp3iMwLVf3dTI1j8JJqyNCNbzf
+         NSNw==
+X-Forwarded-Encrypted: i=1; AL+hErGJ6XG8Y8d1aE+KHigwMr7wqXghLnTPBC72Y51HH0DySj1bkR3CwWb0C3El1EOvx/ErMFa7sE5oBhik2Ho/zvsD@lists.infradead.org
+X-Gm-Message-State: APuU4Z93anS1a08CQpscvnFRyP1rnYFJnPBWCwcd4bIIaTgpvRMQTHRN
+	xQyHOvS+fD/CNrJ5q8x9n9uAjB5IJoUKYvM0F3a0kDLTZex6ZHbvo76O
+X-Gm-Gg: AZFdTZdiqv/A9jL70u4PUKLUtpWpWmJb371tY3UnHetO2vL0G0LNaCCGTUCIlYEUB6X
+	c1KvDaPQ0voA385IgYDzlqxL83oPutVxP7fW6K9DYBLgjHfcNB+ry2lT0Eu2MdGYzMlIuGuDlBc
+	tqpp6MRAMlnmPKJrgOBAL3V4z4Dwl3mL+GvLGGa3MVk3Hnm/DI+ei5S9lptgMP3Juhx2y9/bd90
+	XtdwANprNlnlGk1GgTsBYTxOIH2Ir7OGr3y6mKrtL3Hs1RPhw9Y54XBZJ13hC1zqTN1LeYZ92ej
+	DNOE7fWk+GqVlMjfqWPDxWk2xn4sNRzYmoxyUon9S+w3ty+MkNsl4zhrRfjXIl7DnXIIUJ+BeY1
+	qtgJV1ozSyk3dcsPIhBuz1jJRPaQj///mJz0PQP5gWAnkPqgJp9CKwRgST1OqobNLfRanoLVKhu
+	lgxOmcBFXT7iDpg+2sJCNt9pUjSHKhFU7IrwDf0ZsO/0jOrTotJtEf7Qvu0phJk3jvVijxvSpHJ
+	hMCnD/PfIM9I2YtLKoZUbLbJt31/BAfy9fWVyQDr7n3ob6fBfvu2NWR5a9YEPQpQaxz/mjNCRQB
+	rdmc1y7sNxxuSfPSkdSN8PQwoJgytSdvwKZHbPNQDx7PNXwYcGqd
+X-Received: by 2002:a05:693c:880e:20b0:386:b26b:d67a with SMTP id 5a478bee46e88-386b26be80fmr29655730eec.12.1796204503171;
+        Wed, 02 Dec 2026 01:41:43 -0800 (PST)
+Received: from localhost.localdomain ([103.177.252.234])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38730405b61sm5003773eec.24.2026.12.02.01.41.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:41:42 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: perex@perex.cz,
+	tiwai@suse.de,
+	gary.yang@cixtech.com,
+	fugang.duan@cixtech.com,
+	cix-kernel-upstream@cixtech.com
+Cc: linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH] ALSA: hda: cix-ipbloq: Fix runtime PM handling on probe failure
+Date: Wed,  2 Dec 2026 09:40:26 +0000
+Message-ID: <20261202094026.4432-1-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_013822_345132_B072985C 
-X-CRM114-Status: GOOD (  11.67  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_014144_379487_86F85C3A 
+X-CRM114-Status: GOOD (  12.45  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,48 +103,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 02:12:35PM +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> Prepare for mapping to other than fixed-rate clocks by adding an array
-> of clk_hw pointers, indexed by the clock map entry index, and populating
-> it up-front.
-> 
-> Move r8a78000_cpg_priv.fixed_hws into get_hws(), as it is no longer
-> needed afterwards, and drop NUM_FIXED_CLKS.
+The driver enables runtime PM before calling
+pm_runtime_resume_and_get().
 
-This one I didn't really get, but I trust you and Marek. Just some
-namespace issues I discovered now...
+If cix_ipbloq_hda_init() or cix_ipbloq_hda_probe_codec()
+fails, the runtime PM usage reference is not released.
 
-> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Release the reference on these failure paths and disable
+runtime PM before freeing the ALSA device and card.
 
-This one still stands. It works fine for me.
+Also disable runtime PM if pm_runtime_resume_and_get()
+fails, as runtime PM was already enabled.
 
-> Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+ sound/hda/controllers/cix-ipbloq.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-> -static const unsigned long fixed_clk_rates[NUM_FIXED_CLKS] = {
-> +static const unsigned long fixed_clk_rates[] = {
-
-r8a78000_fixed_clk_rates?
-
-> +static int clk_id_map_find(const struct clk_id_map *map, u32 dt_id)
-
-r8a78000_clk_id_map_find?
-
-> +static struct clk_hw **register_fixed_clks(struct device *dev)
-
-r8a78000_ prefix?
-
-> +static struct clk_hw **get_hws(struct r8a78000_cpg_priv *priv)
-
-r8a78000_ prefix?
+diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
+index f73d6216bce3..d1cb9c01aa16 100644
+--- a/sound/hda/controllers/cix-ipbloq.c
++++ b/sound/hda/controllers/cix-ipbloq.c
+@@ -284,21 +284,25 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
+ 	err = pm_runtime_resume_and_get(hda->dev);
+ 	if (err < 0) {
+ 		dev_err(hda->dev, "runtime resume and get failed, err = %d\n", err);
+-		goto out_free_device;
++		goto out_pm_disable;
+ 	}
+ 
+ 	err = cix_ipbloq_hda_init(hda, chip, pdev);
+ 	if (err < 0)
+-		goto out_free_device;
++		goto out_pm_put;
+ 
+ 	err = cix_ipbloq_hda_probe_codec(hda);
+ 	if (err < 0)
+-		goto out_free_device;
++		goto out_pm_put;
+ 
+ 	pm_runtime_put(hda->dev);
+ 
+ 	return 0;
+ 
++out_pm_put:
++	pm_runtime_put_sync(hda->dev);
++out_pm_disable:
++	pm_runtime_disable(hda->dev);
+ out_free_device:
+ 	snd_device_free(card, chip);
+ out_free_card:
+-- 
+2.55.0
 
 
