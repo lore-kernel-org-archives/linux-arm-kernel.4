@@ -2,141 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B69606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BB7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GrIiVV0S;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c31q6FGH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4puFbrSr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ytmus4DL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qDeX6A96/xPMKd23sxI6z2c95SqQ580LfIiOLpXStl0=; b=GrIiVV0StpvJw/
-	2+rCoxHKVY34olO/W+34GsHjQHcyuQyIiu4f8bKB+iC8/LMxlY9Hu4Lx7xxQ3dzF01hT8zN25Z83J
-	yElKgU4xkRNua0R8+KwP9BXiK2eKfsJyOmEFEytIzmezYojTaBRaq3JhMl3WhqqS/HdTnTflEscDs
-	0p+0gsiTOADIdE1EFpu0jWIFCWb2Xbc8xbLBCFCWYY3LTtt8/gKgIy9TKFrYuCSGLR/0mLLM6d4r/
-	EHz5meKKZAy/pZJa+vxp46kEbFnuXG64R/PL4CKbzqYEZSehvOYMUQrZrXjaW3e9ZDHMhXrxLDcu5
-	Vez/O/ils+lakdO/hbOg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=; b=4puFbrSrK18ntsnmibjaIE/Z4c
+	3cPWh/48z/sbMXuI4JYfMvh6J7VK+jy2DNwvQFEY8NjjCzw5yHyAGnxS3gZJz9xeFuPZCntZLCPfg
+	ZqzCZyziI63knEdfqeEJ2s75AErtENJCMzhGeUf3JWbuJWVUc3cPhOepckclRFPq7Gz4LHmASJdCa
+	GzQWy5sjPT7h2ArFXjZYOnYzngRjNzgjVzorOwkFF84HTl1hw+VhFFys2MIXBEYZx1sMZJ5zyQG6q
+	gkJYyxSoYQJf65AVNhRobEUXd/pLc3iXKi8jOloHSL7Wv2s9aT4HgE6KIOHAmqCMcciek8wi8IXW5
+	dDbEsuBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXvS-00000009hzX-1bYY;
-	Wed, 02 Dec 2026 00:10:22 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xYXxB-00000009iF1-3oBY;
+	Wed, 02 Dec 2026 00:12:09 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYXvN-00000009hyb-3wFp;
-	Wed, 02 Dec 2026 00:10:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796170218; x=1827706218;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qDeX6A96/xPMKd23sxI6z2c95SqQ580LfIiOLpXStl0=;
-  b=c31q6FGHm87vYwA360PBB+K/ZyEt/6o9STT9YMWafgM3EfBVIigCrP2t
-   g7PHz4fLwloRrik4beobH6bAO2vvUnB0kmCY5DBNUar4/DwjVsLF+Uwly
-   XwiYNgLgZb6qYu6agKmPYpWBnVEFf4WK3oFJcgae46L7gb/AV6e0Imfkh
-   DCWYWQLuw8grGbsg0IGwbk+TxofnzReJwMqBTnxqePbrUmenMgNDzTFH/
-   NGQzDSrW/QP0NmSZakVcaKv+qeFbaYMMO4cZhagNQzvIcl0Kj/54QwX8U
-   rW/BzGqbIvepS2fmjf8HCaxsC+kedUSNzr+OWZA3PuCKFWOXulCmYf3Nw
-   g==;
-X-CSE-ConnectionGUID: oRWlgBGuRK+0PJiVAmt06Q==
-X-CSE-MsgGUID: q7BYqh+KSaCMjDendDXcWA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4967872"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4967872"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:10:15 -0800
-X-CSE-ConnectionGUID: G+x98cReTQ2wmn6AN5r7zw==
-X-CSE-MsgGUID: rHsjCZVATiG1DrJo6lzSyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13247506"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.12]) ([10.125.108.12])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:09:58 -0800
-Message-ID: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
-Date: Tue, 1 Dec 2026 16:09:55 -0800
+	id 1xYXx5-00000009iEo-2hiv
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 00:12:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 22B9E44DB0;
+	Wed,  2 Dec 2026 00:12:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A998A1F00896;
+	Wed,  2 Dec 2026 00:12:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796170323;
+	bh=akLFcGgGWNqTjizj/J1w9UY3KA3+jv7PmERtebTwBoM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ytmus4DL+LvxzpyYXPfPLaU3us6fOLTx6EOjQBzrwIuQzNoitGXAhc34gnwIrvhIV
+	 1q3pyYbQPPiwZt36GXAxzVHWySikLZLBslDqSFdkzv99ro1Yfn/X4B/bFKjZczoLVf
+	 hjbuj52CAacLNERdXRovVvtzFJZQopQKisuyZXaxf4ve1QmZ4D35i9oi17RVSGlimX
+	 Bt8wNU5LkFam0EeUcJ3OXyHCinSUlxI6KUtV53686bvPbexwfqXNNL2y7s52WaO63o
+	 WxNLl5XMj0Jdr+wz0QEuPY7amZFlDVC5jNQJWyBRS8VjrEwhlgQibF1qPMnERPcM0H
+	 HcMZLm/scHGYw==
+Date: Tue, 1 Dec 2026 16:12:01 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Colton Lewis <coltonlewis@google.com>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	James Clark <james.clark@linaro.org>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Mingwei Zhang <mizhang@google.com>,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 04/33] KVM: arm64: Use nr_pmu_counters in
+ kvm_pmu_implemented_counter_mask()
+Message-ID: <aw9iUehGO1w7zQ1J@kernel.org>
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-5-coltonlewis@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
- <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- David Hildenbrand <david@kernel.org>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>,
- Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_161018_027184_EE606206 
-X-CRM114-Status: UNSURE (   9.18  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119185215.632334-5-coltonlewis@google.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -147,26 +86,125 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
-> x86's implementation is the most versatile and most battle tested and as
-> such it is the best base for the generic implementation: it preserves large
-> mappings when it can, it splits when it must, it handles the direct map
-> alias, it serializes against itself and it sanity checks the result. The
-> others are catching up one bug at a time 😉
+Hi Colton,
 
-This is so sad. It's such a mess. :)
+On Thu, Nov 19, 2026 at 06:51:46PM +0000, Colton Lewis wrote:
+> kvm_pmu_implemented_counter_mask() returns the bitmask of all counters
+> implemented by the VM (0..N-1 and PMCCNTR_EL0). Previously it extracted
+> N from kvm_vcpu_read_pmcr(vcpu), which commit 600f6fa5c90c ("KVM: arm64:
+> Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
+> changed to substitute MDCR_EL2.HPMN for PMCR_EL0.N whenever
+> vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu).
+> 
+> As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
+> while the vCPU is at vEL1 or vEL0 (for example, when entering a nested
 
-To be honest, I wonder if we should just start fresh. Use the x86
-implementation to build a nice set of comprehensive tests and then try
-to build a new, generic set_memory from scratch.
+vEL1 and vEL0 aren't real things. The only virtual EL that we have is
+vEL2, i.e. running software at EL1 under the impression that it actually
+EL2.
 
+The patch otherwise looks fine.
 
+Thanks,
+Oliver
+
+> guest after an L1 MDCR_EL2 update), kvm_pmu_implemented_counter_mask()
+> omits HPMN..N-1 and kvm_vcpu_reload_pmu() wipes L1's hypervisor counter
+> bits in PMOVSSET_EL0, PMINTENSET_EL1, and PMCNTENSET_EL0.
+> 
+> Fix this in three parts:
+> - Read vcpu->kvm->arch.nr_pmu_counters directly in
+>   kvm_pmu_implemented_counter_mask() so the VM-wide implemented mask is
+>   independent of the vCPU's current exception level.
+> - Use kvm_pmu_accessible_counter_mask(vcpu) & ~BIT(ARMV8_PMU_CYCLE_IDX)
+>   for PMCR_EL0.P event counter resets instead of open-coding the
+>   subtraction of kvm_pmu_hyp_counter_mask(vcpu) below EL2.
+> - Mask trapped reads in access_pmcnten(), access_pminten(), and
+>   access_pmovs() with kvm_pmu_accessible_counter_mask(vcpu) (matching
+>   existing write masking) so retained hypervisor counter bits in
+>   HPMN..N-1 read as zero at EL1 and EL0.
+> 
+> Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
+> Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> ---
+>  arch/arm64/kvm/pmu-emul.c | 5 +----
+>  arch/arm64/kvm/pmu.c      | 2 +-
+>  arch/arm64/kvm/sys_regs.c | 6 +++---
+>  3 files changed, 5 insertions(+), 8 deletions(-)
+> 
+> diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
+> index ea5908df42890..9eff208547746 100644
+> --- a/arch/arm64/kvm/pmu-emul.c
+> +++ b/arch/arm64/kvm/pmu-emul.c
+> @@ -446,12 +446,9 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
+>  		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
+>  
+>  	if (val & ARMV8_PMU_PMCR_P) {
+> -		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
+> +		unsigned long mask = kvm_pmu_accessible_counter_mask(vcpu) &
+>  				     ~BIT(ARMV8_PMU_CYCLE_IDX);
+>  
+> -		if (!vcpu_is_el2(vcpu))
+> -			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
+> -
+>  		for_each_set_bit(i, &mask, 32)
+>  			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
+>  	}
+> diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
+> index 567de460205a0..dbbe219ac874f 100644
+> --- a/arch/arm64/kvm/pmu.c
+> +++ b/arch/arm64/kvm/pmu.c
+> @@ -852,7 +852,7 @@ u8 kvm_arm_pmu_get_pmuver_limit(void)
+>  
+>  u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
+>  {
+> -	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
+> +	u64 val = vcpu->kvm->arch.nr_pmu_counters;
+>  
+>  	if (val == 0)
+>  		return BIT(ARMV8_PMU_CYCLE_IDX);
+> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+> index 04947bfbd0ee5..6e8bc4618870d 100644
+> --- a/arch/arm64/kvm/sys_regs.c
+> +++ b/arch/arm64/kvm/sys_regs.c
+> @@ -1359,7 +1359,7 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+>  
+>  		kvm_pmu_reprogram_counter_mask(vcpu, val);
+>  	} else {
+> -		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
+> +		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
+>  	}
+>  
+>  	return true;
+> @@ -1383,7 +1383,7 @@ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+>  			/* accessing PMINTENCLR_EL1 */
+>  			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
+>  	} else {
+> -		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1);
+> +		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
+>  	}
+>  
+>  	return true;
+> @@ -1463,7 +1463,7 @@ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
+>  			/* accessing PMOVSCLR_EL0 */
+>  			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
+>  	} else {
+> -		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
+> +		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
+>  	}
+>  
+>  	return true;
+> -- 
+> 2.56.1.708.g77570a6a1d-goog
+> 
+> 
 
