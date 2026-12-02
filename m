@@ -2,116 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72908606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 19:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F66606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 19:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zBfUwwia;
-	dkim=pass (2048-bit key, unprotected) header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rdniRWE/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pEhQC4NX;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CteQljNk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8tvNH/t9eqAwYcgqFWHFQXSIIgVVx/9awjVILvkAIXc=; b=zBfUwwia4SkHtyWKcFPHOiv6da
-	UFkS15sKlLA/BogXd2V3LeJxH7/u5PUaGHU5vZb2tygSi/E9VdKuIvKsQY2/XEqw/awZElgt2IEb2
-	c2DrdiI5RFlxTOxjqIVMT2pGbLV3MDAJgFCVhVPHpgKOrYJqlE1EuVVLGqKuVwmTLIMQva9UdmL4U
-	1Drcd8yXpuEjdHC8Iw4cJbQopvN3M8sMoI6jXprJHK+xyWF2wI3Y7xZgCSPNarF5J0G9+plwmiFfu
-	5kKynQ6o1XvGeSBGAtq2cvzgyK7lhzCqg9e/QyFofnZadpFBoc7vMRQX28EScUhDRQQbLTof+pbhU
-	hfzWcmDw==;
+	bh=cHFVdG+6GgZ+FP4NyclwPosSGH/pqJihPw0UENQ7opI=; b=pEhQC4NX2jBLMzmaivVn9mnNMO
+	S7HBcR6iqg/bbv9nL4W2GT/E6WCJoDs6yiPJau+afqhLZx+ePKgvJYA8pmE9/pHiq6xkBoymM2GTT
+	EnCXMwIMqEly+dC+U4XQUbkmlrESeyVfMy+zlujIeM9XOTV4yPWVZyVAmoDD6wccRtfmpzNO7tGhW
+	LXaWElg3WehxPvo5Yw1HTByXIDWWaXECPiEWy2iweRXCkJbt0YI7VO2HEpaBR7FGm7RWTZ++7ZubW
+	E+6glzRdTg829MTS31Fx53EJxg3AFR1F3r/Fd2iFL3FUqXC1kojDTxg/r3usYtEcWbqZEgaL+ubmO
+	0P1m8Nhw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYp7d-0000000CYGK-2wGW;
-	Wed, 02 Dec 2026 18:32:05 +0000
-Received: from mail-qt1-x833.google.com ([2607:f8b0:4864:20::833])
+	id 1xYq5S-0000000CdpA-0qUs;
+	Wed, 02 Dec 2026 19:33:54 +0000
+Received: from mail-eastus2azon11010052.outbound.protection.outlook.com ([52.101.56.52] helo=BN1PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYp7Y-0000000CYEV-3kTo
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 18:32:04 +0000
-Received: by mail-qt1-x833.google.com with SMTP id d75a77b69052e-53644ab1f7bso113894041cf.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 10:32:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ndufresne-ca.20260707.gappssmtp.com; s=20260707; t=1796236319; x=1796841119; darn=lists.infradead.org;
-        h=mime-version:user-agent:content-type:autocrypt:references
-         :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8tvNH/t9eqAwYcgqFWHFQXSIIgVVx/9awjVILvkAIXc=;
-        b=rdniRWE/rIkhF31TjgGj7hjnEXkmncaApMlTXu+0xvYWdANs21RCggTRi3V5Qh9AcK
-         sF85XcYSO/qmPqJx7KT28DKNFNvR0RA9DuFJVflp/tumULpaTuCMCmNlkpZkuUF9pmQ6
-         MQssQUK0APBmjm7EurwGxROKjcZX1UyEFA9YjsBZFLruxfHbKpkWsnSTORkThUFBeZAo
-         O8T1P8iy3a/7OeWPgqMRdeLbGweWe6bSLquQowztQa7ZYn2uVjJZZy4RHON3tAL7nL4Z
-         S4GrZYQ9gC28MX8qPejU+Cm7JOsVCsk3SCyICuT6z0rIqzZX5jmsO429O+sPiurTwpSV
-         JEJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236319; x=1796841119;
-        h=mime-version:user-agent:content-type:autocrypt:references
-         :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8tvNH/t9eqAwYcgqFWHFQXSIIgVVx/9awjVILvkAIXc=;
-        b=Tw7PHPSrM7ByckvtisXJv2XSVoa9vR+vOOOSzPwavcA6P7Z+fOb00f/ZCTirotkLx2
-         yLrq3J33q5bYOgoM+ezaVZNV34KKP8uVBzAlZ/zGqr0VHejFKTJqxm4PwC1wwnNPA8gG
-         fyxULs3V/SiYxx1tePYwwdjbnWf2VpFFNxNQWMzeK8kOxMzWCyMRQRH1Vw8x/0Amp9pD
-         3uBz2PMW/uff+WqlTVNMuXFMvC6aQOBk1mbw59H3KaIZEEIHh1gt+PHuTsIEVOmg/a6R
-         Ou7KNyyoU4P4CWSr2sWels2zhU4ahkGGVXglyvByWoAVF07HnP1IVXF8/jVvbdPeISlU
-         1dIw==
-X-Forwarded-Encrypted: i=1; AL+hErGB5gtfcWfiDFqsofXMGsTvKn1891lby8cpKljGhclAFdgCny+CQPMjOeBh3vUfwLszTIll8Bh+68Rf0oRdrcnp@lists.infradead.org
-X-Gm-Message-State: APuU4Z/PbjyHiyz9BgyrN26FhaoHygLY6/cA5S8e6tcsRX+pnufPz/Tt
-	grF7MhqRwTENgGl1yFXCcGA727bEalUNAgD2/X5tusgkaRsjkHobHoZw5cewu7UKX3c=
-X-Gm-Gg: AZFdTZej9ej8xnw/CAKdZ5YqtV9gUCPX41Q1bh9Tx923zI0VT2q6eFdNQLquZO3KNVT
-	o81ZtiODFs88mnfgri9IDsJP3tFAeK/WoFXoI7Y+egYceB8AKaRSIA7JXhqZp0B+r7D39P0k+n3
-	tg2nTnVLXtJD+EApJcgni2jhpxUTVHTzQxzNgp6GBWl96PtnHUy8UOrn/Kmoj/cZFnidDysK67+
-	ZuPjyAmjBes8iL1JEYM+5D/yEYMt4obldoGoQmjD0y3zSwKyjFc0ng/4m/nhGLDjBrWtArK9ioa
-	//DuzIqdLHvCqXLFDnikqLDzvh/da3RkPGOLKnZFtj1dJzDWgl3k5ZPiM2yuT0cMNWjlDH5/L6y
-	cSK8raAx7L24usg+C/dVNhNPaVUm8AnjDqqrnM+Irz7KYgXd0R0deKGit8c8zMcrqdZVXDAujm+
-	oc1JyUKLsDYPMrPTy4I5SjAb2rF9l8zBnmOyWyFTb+rUzsoVd+hcGMYRo5C0iJAxlosPpCp8ziX
-	eofGG0N2n4CRA965YRqmm5OQwFtyH34ED7IQAlByl/yKh30iR6hczlKhYUl33AcsidletWKKFz2
-	Ldd1ZwuUM6OP1H1nzsadffle6J25e7c3AdkBqAKBWQdZH9j+4NmC0MjkMlTa5mgQo1vVVCwGRic
-	m
-X-Received: by 2002:a05:622a:903:b0:533:33c6:e635 with SMTP id d75a77b69052e-55d7690fe9bmr799202621cf.8.1796236318928;
-        Wed, 02 Dec 2026 10:31:58 -0800 (PST)
-Received: from ?IPv6:2606:6d00:11:8ec9::c41? ([2606:6d00:11:8ec9::c41])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a017cfb46sm2119995085a.28.2026.12.02.10.31.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:31:57 -0800 (PST)
-Message-ID: <1b072a36e8c23d344b1570fbc6af7b1f77f206a3.camel@ndufresne.ca>
-Subject: Re: [PATCH v4] media: mediatek: vcodec: Validate source buffer
- vaddr in buf_prepare
-From: Nicolas Dufresne <nicolas@ndufresne.ca>
-To: Fei Shao <fshao@chromium.org>, Mauro Carvalho Chehab
- <mchehab@kernel.org>,  AngeloGioacchino Del Regno
- <angelogioacchino.delregno@collabora.com>, Hans Verkuil
- <hverkuil@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, Yunfei Dong
-	 <yunfei.dong@mediatek.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Date: Wed, 02 Dec 2026 13:31:56 -0500
-In-Reply-To: <20261130-vcodec-null-va-v4-1-7a488076979f@chromium.org>
-References: <20261130-vcodec-null-va-v4-1-7a488076979f@chromium.org>
-Autocrypt: addr=nicolas@ndufresne.ca; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-4qGv+kazTThNGfAcnbzK"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	id 1xYq5P-0000000CdoV-1bL3;
+	Wed, 02 Dec 2026 19:33:52 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jioXY5tqxbxtplAdya1H4HAPAfyBBMiFN8YbqHHwT9Xu5l5H+pSlZob1Rujfxq1XR1eJr0SyCKSIos5TOg7FA+iYw2K/89gmDRZNvSMXbvmKuxPdP31nTg57Ggm03ORLu1MrlboMxGgvGUAtkMzT/j0+I5sHb311GCQNEE+YGI94iI8PVw/iK4JI+v+UnaAQW7dszvYHZQCz9cp2XZat2WETYQkAQkzqeVur5pBWfegdzrmCqbdVGK5sXKS3mt76KiPeYyOV8Z/2XHgxGp+3jxzdhNGzEKeqMNgsSmX4KRj6CMokkx0wc2P6DikTn0MrDamyyMC4rGnpNGkfYeePuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cHFVdG+6GgZ+FP4NyclwPosSGH/pqJihPw0UENQ7opI=;
+ b=ns8sLc/jaKlhASfPn6z1d8lY+caJKP/AdUQSgrarirzLGd+dR1da4wY6jhk1OwxfM6raZue9EkbyWOJWjO2Uc+cy5OqVbSUHa7nMZ+EZYBknw6gVhYuz8aAlkmxUNhA1LB38AOCpL689+616nxaKcotAsfZXeSbWZ8VWKhZzC0EmzaR/T/stxIzV7BmhJ1cQPbMH6nDYWutistrAh5pzr7LaVO0jPMHMQNgg4oJ8V9agQlB1CN2kUOaO/wxLtR+0CGxdaFRWhmrXQqKxr5rUA5JFQypdfiG3WhPLwIVdBob75z63iNFNRUBfwkyRzdw0jedjzFdexxeVPoF0wiAbeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cHFVdG+6GgZ+FP4NyclwPosSGH/pqJihPw0UENQ7opI=;
+ b=CteQljNkfVRXJaJ/p8C1pFXGzBg/z05vzBpCAZu30I4Rewu2UA12cO7CIKI6+hyJnw3jPPzzVj2hZbKtT3x4494vgPIHZCi4emgulIiOMDk7si3uFZQWSaOPljfFz356jLcfQlqPjhPVQV5n7ytqnuV7K+N0iHlZEyMYM8kG8oP93FEwGL+OX85xoTNXh4Wywnpz761up+bdEF5xbybi2UPO+L+jXS7U6QsMs27Ar5wLeAbLE57QWpmXvqikXjt5nVoN1hJVPoSxcXsjtBK0Z4PUGg5E/ZlMJyexrSlYqBVfkD2a9jC6/isM6U1Bw0mAoHE6GYrF2EB29wyTTrLUcg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by MW3PR12MB4412.namprd12.prod.outlook.com
+ (2603:10b6:303:58::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 19:33:41 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:33:41 +0000
+Date: Wed, 2 Dec 2026 15:33:39 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+	llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
+	Bill Wendling <morbo@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Will Deacon <will@kernel.org>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+	Piotr =?utf-8?B?S3LDs2w=?= <piotr.krol@3mdeb.com>,
+	Ross Philipson <ross.philipson@gmail.com>
+Subject: Re: [PATCH v3 00/11] arm64: DRTM, boot portion
+Message-ID: <20261202193339.GA1049945@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+X-ClientProxiedBy: DM2PR04CA0005.namprd04.prod.outlook.com
+ (2603:10b6:5:387::20) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW3PR12MB4412:EE_
+X-MS-Office365-Filtering-Correlation-Id: 80809d76-5f01-4309-8941-08df50ab2be6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|1800799024|23010399003|261026121527099003|261022115727099003|56012099006|11063799006|10067099003|261022105027099003|261021121427099003|261009223027099003|261022075727099003|261102123227099003|261026140227099003|261028144727099003|22082099003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info: D37p25/iUuCJTVeirTxWuKWSm5uO0yV6pPnM8R8gbx8hViczgkaBHN5A2sxsvcM09Il+gAK07EYJ2CFdVJuo9mQmFdy88/65ua8kn4VRFM3mSEhkBobR1rNYfVVu1Xc1mxKSF7ucanVm9MRap9KxlY43Gg0slxyTmBzDGysGx3Mtf1kYc3p+chWabX3PLiKAuwVzlcwppG9iaSGh3xKBQ7ugkfD2XfVEgBIgdFkhaicjKQRhdfjy2MEUFN9s5wu/wwnNxw4lEDicuwBkZCNJZFgyc4t2kR2x2XknSICJV2+VTbYJHM6t+3qj0g2ynH3SiTl7+7fQ9ET+/04ghdIOGgwCStgWbRcdA7OIe/C916GtryrTYehBxVmq+wVIkOW41knGRbEuujFp2Bd5mDMGvLw1EK5HIq7pzEq/3BWh6sJheftK67/Dbadg5mLox87X/n9ZXNGob6yaUig0ZpwPM2ZFpA1LASKVRJK7rVwkh2oRF0wxBZDot/lWGwZcFgfzoZeh54kaiDj/eb1IpsTIangKFMl4+XahqVUezlDyFk++8OeDZm8rm4f5dgd5Wsf7Ng4AfHxhFzumD9CdCL/tAuRGvfNXopXqQTOt4N9XRclF1aiCsD//wIqf0Chql57g9XYURSsUAhlWGBiXvw2/6bR4hcvi+2SHIZ+liUbEMb0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(261026121527099003)(261022115727099003)(56012099006)(11063799006)(10067099003)(261022105027099003)(261021121427099003)(261009223027099003)(261022075727099003)(261102123227099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?hBa9VqcMOYZcd9cyTZnhPwN7GlMttnHGdCPHYoY4jci/820PpY79oscdhfdH?=
+ =?us-ascii?Q?JQOJAsbb+Nmq0by6hXM7OI28E2QpM7rQmMhqmqYzDq56Te7PRgW4JgNZRbsf?=
+ =?us-ascii?Q?wltyGehe7/JqbJ1t+vr+jnNMg3j4tIP+BQUxJ7XyDxZJnQpE8FXuwM5scwaS?=
+ =?us-ascii?Q?dUe2vZcMbxYffQWYqHDJ4rhYfTx1t4LL9I6aZq9P1t4zaH8C+gRcmJ+Pgb1G?=
+ =?us-ascii?Q?gFPpO0PPdI3X+s3RvKjkO/czAsO+i2dAbGv8bSnRbJ3rEu1kWvtR9tusOK0c?=
+ =?us-ascii?Q?Iwv1XuWIiTPbOiCppvrzoRj1FmvjqH0DMdnf9NXhwBnkrsfIRqZ7Q328lubI?=
+ =?us-ascii?Q?4F0tCnTW1bMlbihadwtszc5B7dHP6X20S8HqegJvD5zppFvTtTNOMbmSw0OB?=
+ =?us-ascii?Q?E3S5p8XNGDjdeNtcjmq1Uvg5jIL2ve2zJkLPJBbI8nWP5pqH3AK1p/84YZas?=
+ =?us-ascii?Q?ErfAaZ3v1R0q+FpjzSan4D+z+Swpe4S6Q9W6ObpbxTYIO26tOQRui1Pj6rtG?=
+ =?us-ascii?Q?esEmOtGZslMI7n+iFAt4MvzCc8jbnC97vd2SICQn2dCzuGhHZxgMPBhhgdMM?=
+ =?us-ascii?Q?/p1koaFYt2vMK31Ta/E5AqqkyO+LhprdbRoTdz+yY86wpqnDNTkukI2gT6+Z?=
+ =?us-ascii?Q?u0tVHI01z0TGpAPDpXg03RlPmr7a0+rWszV8pF2mBzhBhWIUQulg4jueQD07?=
+ =?us-ascii?Q?8FBGpGJBb7D7+bdgUUV8F7zRJSxGwQHCyIsv+judlriWQhX5AVO8qAcAsVqm?=
+ =?us-ascii?Q?Ybx3WCJ5Hj1qwloYANYfcLhfuqWpi2PAcde9F8wIeECXHywLq+/j537xhjGs?=
+ =?us-ascii?Q?ibU9Krnf+KajYVYyaz1t8tcTmql9Wssgc5YPyQMw/8bZjgRitLFOCqT7IMF8?=
+ =?us-ascii?Q?krzm99bRTwem0T+toz6TtOlJX7zLUtOTkIQE8R+rb2z07ljmWnpjBr42r2bQ?=
+ =?us-ascii?Q?xEhLDlxC6KUPebtktBBqsa8A241NxciE/GnHQG4+8DJcuuBpQkqRmiruXxXH?=
+ =?us-ascii?Q?zfKL+JvtnR9M07gIqlHB6nR1JE/DBYnTmbmyxDXfgyDP1DVnKuMq7fnkX3Ls?=
+ =?us-ascii?Q?leINgOx6SX67L8TQW3zKA6SpBaUyemwSwAz8D4lQYyZ+kmGn9Dzms8qAYCJV?=
+ =?us-ascii?Q?zTdsr3gzIcvpRUoK2WjtAkj2uBykVo8ZT1jzDDGVooVljNB5QVyGm+Zp0h4t?=
+ =?us-ascii?Q?/zdLNyxCC1rxRGuKVb1q1ZcupTkKswSWFCdLkti7L98mWZXvPpG1cuwAsjGF?=
+ =?us-ascii?Q?8GHDNjNxf36QPHOchRfScFJl+U0akoCf7tlEZhwPsK+tFGTP3mTuULkGQjGZ?=
+ =?us-ascii?Q?Bo734XBCbDeOvDGciarga243mwg1iiHeSP97xisNLuZHnZNlWF9kD15F6BGe?=
+ =?us-ascii?Q?Nzpq2/47zIzeQSZL0gCrncZxWxCBVPADowShNXDee59m0Fz/Z/OiGlZc3NW4?=
+ =?us-ascii?Q?+4lKs2KwvGWuIzIkOk+PcTGeq0SIS7FZ8pAUJrQ16j6dNetA9/Pb64TWZHmF?=
+ =?us-ascii?Q?PcSaGXVhq8310djDp0C7zoRTrxAUxFMuB1FIIJF/wVbQBsGB0LK2m4JQNGzl?=
+ =?us-ascii?Q?nMWBcIGWEOYxAakoBkQ08TgXzmw3bFd6lWUO3T2svL++G/qaQuYqi9v78CYw?=
+ =?us-ascii?Q?xaFv+667hvvVgT0XLE2a0WLwYaDBWQfRDCjoG3PfAXzOKdmR7W06s1nmz/r4?=
+ =?us-ascii?Q?qgCOXzrWNbTO+MdIFyLEkIs+1HlFDXzBwAV6WPDWLBsK8nTB?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 80809d76-5f01-4309-8941-08df50ab2be6
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:33:41.7141
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: q3OZqgpWRs/9a8gwvHziT5uDPi+o+frD4oNDIfeNX1784dFa0nF+/XgxPQKNfZfc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4412
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_103202_037923_C55E586B 
-X-CRM114-Status: GOOD (  22.14  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_113351_423521_83298E9E 
+X-CRM114-Status: GOOD (  12.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,154 +150,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-4qGv+kazTThNGfAcnbzK
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Fri, Nov 20, 2026 at 01:51:53PM -0400, Jason Gunthorpe wrote:
+> This is the first series for an implementation of ARM's DEN 0113
+> v1.4b Dynamic Root of Trust for Measurement (DRTM) launch protocol.
+> It is built on some generic changes to the EFI stubs that provide for
+> a simple, direct DRTM launch directly into vmlinux.
 
-Le lundi 30 novembre 2026 =C3=A0 13:57 +0800, Fei Shao a =C3=A9crit=C2=A0:
-> If an OUTPUT buffer has no kernel mapping, vb2_plane_vaddr() returns
-> NULL. Both the stateful and stateless decoder workers only peek the
-> source buffer and finish the m2m job without returning it, so the buffer
-> stays at the head of the ready list and the same job is scheduled again.
-> In the stateless decoder, the media request is also never completed; in
-> the stateful decoder, vb2ops_vdec_stateful_buf_queue() also passes the
-> source address to vdec_if_decode() without a NULL check.
->=20
-> Add a vb2_plane_vaddr() NULL check for OUTPUT buffers in the shared
-> vb2ops_vdec_buf_prepare() instead, then remove the late checks from both
-> workers. Unmappable buffers are rejected before entering the queue, and
-> userspace gets immediate feedback.
->=20
-> Fixes: 590577a4e525 ("[media] vcodec: mediatek: Add Mediatek V4L2 Video D=
-ecoder Driver")
-> Fixes: 7b182b8d9c85 ("media: mediatek: vcodec: Refactor get and put captu=
-re buffer flow")
-> Signed-off-by: Fei Shao <fshao@chromium.org>
+Ard, I saw you picked up the efi_info series to your tree, thanks! Are
+you OK with the remaining EFI parts in this?
 
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+> Jason Gunthorpe (11):
+>   efi/libstub: Add generic arch callbacks for DRTM
+>   efi/libstub: Use free_addr/size as the arg to handle_kernel_image
+>   efi/libstub: Have efi_kaslr_relocate_kernel() handle extra_size
+>   efi: Add a __efi_data_handoff section annotation
+>   efi/libstub: Put the stub's writable data in unique sections for DRTM
+>   arm64: drtm: Add macro definitions for DEN0113
+>   arm64: drtm: Update the linker script for EFI_STUB_DRTM
+>   arm64: drtm: Add drtm_entry point to head.S
+>   arm64: drtm: Call UNPROTECT_MEMORY
+>   efi/arm64: Add a way to detect if SMCC 1.1 can be used
+>   efi/arm64: Implement ARM64 DRTM in the stub
 
-> ---
-> Changes in v4:
-> - Return -EINVAL instead of -EFAULT to match the V4L2 spec:
->   https://www.kernel.org/doc/html//latest/userspace-api/media/v4l/vidioc-=
-prepare-buf.html#return-value
-> - Split the OUTPUT check and CAPTURE payload setup into two separate if
->   statements using V4L2_TYPE_IS_OUTPUT() and V4L2_TYPE_IS_CAPTURE().
-> - Link to v3: https://lore.kernel.org/all/20261127-vcodec-null-va-v3-1-e2=
-4521086062@chromium.org/
->=20
-> Changes in v3:
-> - Consolidate into a single patch.
->   Validate OUTPUT buffer in shared vb2ops_vdec_buf_prepare() and drop
->   the late checks from both workers per suggestion in v2.
-> - Link to v2: https://lore.kernel.org/all/20261023075642.3671805-1-fshao@=
-chromium.org/
->=20
-> Changes in v2:
-> - Call media_request_manual_complete() instead of
->   mtk_vdec_stateless_cap_to_disp() to avoid dequeuing a capture buffer
->   that may be in use by the core workqueue on MediaTek LAT platforms.
-> - Link to v1: https://lore.kernel.org/all/20261019060825.4163770-1-fshao@=
-chromium.org/
-> ---
->  drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c    | 7 +=
-+++++-
->  .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateful.c     | 6 -=
------
->  .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c    | 6 -=
------
->  3 files changed, 6 insertions(+), 13 deletions(-)
->=20
-> diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_de=
-c.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
-> index d76e891f784b..45cc73f7bb20 100644
-> --- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
-> +++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec.c
-> @@ -811,7 +811,12 @@ int vb2ops_vdec_buf_prepare(struct vb2_buffer *vb)
->  =09=09=09=09=09  i, vb2_plane_size(vb, i), q_data->sizeimage[i]);
->  =09=09=09return -EINVAL;
->  =09=09}
-> -=09=09if (!V4L2_TYPE_IS_OUTPUT(vb->type))
-> +=09=09if (V4L2_TYPE_IS_OUTPUT(vb->type) && !vb2_plane_vaddr(vb, i)) {
-> +=09=09=09mtk_v4l2_vdec_err(ctx, "failed to get vaddr for plane %d", i);
-> +=09=09=09return -EINVAL;
-> +=09=09}
-> +
-> +=09=09if (V4L2_TYPE_IS_CAPTURE(vb->type))
->  =09=09=09vb2_set_plane_payload(vb, i, q_data->sizeimage[i]);
->  =09}
-> =20
-> diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_de=
-c_stateful.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_de=
-c_stateful.c
-> index aa9bdee7a96c..fbd5791e78c1 100644
-> --- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_state=
-ful.c
-> +++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_state=
-ful.c
-> @@ -347,12 +347,6 @@ static void mtk_vdec_worker(struct work_struct *work=
-)
->  =09buf.va =3D vb2_plane_vaddr(&src_buf->vb2_buf, 0);
->  =09buf.dma_addr =3D vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 0);
->  =09buf.size =3D (size_t)src_buf->vb2_buf.planes[0].bytesused;
-> -=09if (!buf.va) {
-> -=09=09v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
-> -=09=09mtk_v4l2_vdec_err(ctx, "[%d] id=3D%d src_addr is NULL!!", ctx->id,
-> -=09=09=09=09  src_buf->vb2_buf.index);
-> -=09=09return;
-> -=09}
->  =09mtk_v4l2_vdec_dbg(3, ctx, "[%d] Bitstream VA=3D%p DMA=3D%pad Size=3D%=
-zx vb=3D%p",
->  =09=09=09  ctx->id, buf.va, &buf.dma_addr, buf.size, src_buf);
->  =09dst_buf->vb2_buf.timestamp =3D src_buf->vb2_buf.timestamp;
-> diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_de=
-c_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_d=
-ec_stateless.c
-> index ab1894fba0d9..3d5f9e11a49b 100644
-> --- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_state=
-less.c
-> +++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_state=
-less.c
-> @@ -342,12 +342,6 @@ static void mtk_vdec_worker(struct work_struct *work=
-)
->  =09bs_src->va =3D vb2_plane_vaddr(vb2_src, 0);
->  =09bs_src->dma_addr =3D vb2_dma_contig_plane_dma_addr(vb2_src, 0);
->  =09bs_src->size =3D (size_t)vb2_src->planes[0].bytesused;
-> -=09if (!bs_src->va) {
-> -=09=09v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
-> -=09=09mtk_v4l2_vdec_err(ctx, "[%d] id=3D%d source buffer is NULL", ctx->=
-id,
-> -=09=09=09=09  vb2_src->index);
-> -=09=09return;
-> -=09}
-> =20
->  =09mtk_v4l2_vdec_dbg(3, ctx, "[%d] Bitstream VA=3D%p DMA=3D%pad Size=3D%=
-zx vb=3D%p",
->  =09=09=09  ctx->id, bs_src->va, &bs_src->dma_addr, bs_src->size, vb2_src=
-);
->=20
-> ---
-> base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
-> change-id: 20261127-vcodec-null-va-cd0008e9f136
+?
 
---=-4qGv+kazTThNGfAcnbzK
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaxBkHAAKCRDZQZRRKWBy
-9KPeAP9RnUO8dSbJNp4LAq4m7FEpT+fuaD1Z3uHBdkwVFX8Q/AEAxjkEE+emg/vH
-puNirV7ZrRet/XqBx+HEizNXYCjS9Qg=
-=GPCl
------END PGP SIGNATURE-----
-
---=-4qGv+kazTThNGfAcnbzK--
+Thanks,
+Jason
 
