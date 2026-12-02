@@ -2,101 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF58606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0527606A323
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GP/85a2h;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=euU4yOhZ;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=azSLxqU/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=id1iJr0P;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UhWDUNJ4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=2VFdweTKW/wfRsuxuLfGcqhbIDaCVNr+VXl3bYUYHfQ=; b=GP/85a2hrz4Odrl8iyuZ6L60zI
-	1zpRnNXGImF5SEQ2i14FYmqeff1azlmb4X+O0rw3s5I1qi4iiwZKOwJJXhL81Oej+PSohQ6M8Rocg
-	lAhdPcx5AM7GPh/E/0IsBEA6DJl0x9DyCSM1arVfedGbA9eUarY7C5f/uBFuYoBH3fiJxhUZQgglr
-	A4uJvJGGeWyiqctowuDIbxtF7ZqU+nE3UtWrpTEzjN/7Mciv5gmqJqd2px2MyO91T6C6Jb1rm8cvZ
-	hyQ8b5CA8JjUgUa5FJQdp4BWzac7wNWbGn8RYXS88c+YKBx0oy329G09iHrjOvbi8TD1DxQTxoZjA
-	e1Jq1RHg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pyKRH/Wlck9aJwsEtwsvlEooASCStzVymjlED3jQWl4=; b=id1iJr0PE7mQId
+	UBrMdz5Ezh1o38tacdqbMZYqwI098P/LLfm0LczSKPZYsc+dNbqGoa15WDq5I3OYmymI871MhhPl7
+	NAne8yKJsTs+Fs8p+vGYarxXYNQVYbwartV3iISHTilaVhr3UTisozBZfs/WEGUpQgZWCUjwC/HzY
+	SJWp0uVk+0cORF7e3rUEGIr9PRvX8SwT2iLfpOdQKiQ5zfgoVL8501A+ivac1XOWxhjTWJ56mJcNr
+	kWThX+/DaJzwQxaHrNqrPW4uwtDFAKzfhVd9nT9XxZWt1iyv1K5sPDMXR8AwX83hATvcrEPkh+s+J
+	lggB0NkBsPcsyqmg8hHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhIj-0000000B4hB-1564;
-	Wed, 02 Dec 2026 10:11:01 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xYhId-0000000B4Xy-2Ai7;
+	Wed, 02 Dec 2026 10:10:55 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhIh-0000000B4cG-0egk
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 10:10:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=2VFdweTKW/wfRsuxuLfGcqhbIDaCVNr+VXl3bYUYHfQ=; b=euU4yOhZUkkA3eLnYx2JjRLAhU
-	ZRlGEK6b12+NnqDw6yiZpGOSS68KRej8AwgvTjY9xoDK9bUn9RsaocuvvpzYJWkDO28JQnZXpwORL
-	DLAD57swgnwsXBsEGfA91TojYMcb/UGYUoH+DQWvSRfjW6Mh70fV+CiJMhP+fDAJx4PwStnyQEqw4
-	5osB2EATM9/bs2bztmYJ29uSclitXV0G1VUySBOlOtvC8IvZiAxruaPL8ZhzFbBZIF5eMOAxepQUf
-	jCEThhE2AwwJqtKZDvbyd6Mz31cS5Noghb/rK+SO0OoDulpQ9VBG8KL6UPUiVB0X4HV2i3bKxTIoK
-	AMsEX+Tw==;
-Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhId-00000006V17-3y0T
+	id 1xYhIU-0000000B4SP-3i8g
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:10:58 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=2VFd
-	weTKW/wfRsuxuLfGcqhbIDaCVNr+VXl3bYUYHfQ=; b=azSLxqU/6EHQMaKnVUyU
-	bhNkJRhykqhAzD1uj8a7MccQlagc3R8wytSvJIPtuJM3c7k6OH/1RMx+FCZTocPZ
-	RbtRRea4NlG+V7CswzzaQIz2qGKmrTm4sIP5/kKUc9PjUMOwfP+Z9jxktivxJBIj
-	dAY+9cpb+pIQxqVHxN9/6NJu5PwAEds3J/aP1tiy2wYLx8mdAn06XiqVxm/7COOX
-	8k/kI6FQtvVmDT8wmCSfsaZqhXZQZg4kGV6GWVsRj2c1z6qcySRfwXwn3CXkrG8T
-	l8JSUuPqRSDhLWqeskBOU3qBwvSjSdYDbO/ZKLmmiegPsXntVS9UAXFgU566aiGZ
-	7g==
-Received: (qmail 697365 invoked from network); 2 Dec 2026 11:08:46 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:08:46 +0100
-X-UD-Smtp-Session: l3s3148p1@jsga1KNh7NMujnvT
-Date: Wed, 2 Dec 2026 11:08:46 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Geert Uytterhoeven <geert@kernel.org>, Rob Herring <robh@kernel.org>,
+	Wed, 02 Dec 2026 10:10:52 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so99580665e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:10:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206245; x=1796811045; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pyKRH/Wlck9aJwsEtwsvlEooASCStzVymjlED3jQWl4=;
+        b=UhWDUNJ4+MGhLO0ls8CU7g8pkdhh5tgfsUfoyT6R283U5yMF86BnsrvVPeMKlZ3X2p
+         9ZXBz0BLZ4rPv5+S4xti02mw+JTJ/CM83owO6Gv87Jex2wyStD5OliAP0pdBfATDvoGg
+         Tt9xSCGxPDk1+Im02iaNExK+CNyIjsKL3zvUjjbKhu/RbdL+HCb5OgpK/ATlkIVfbii1
+         7xlZdUhUO9VFvIuMvBPqVPFtpZHk6+xEx3RTlhLZHUIXpPFaoVqVQ+ZVxAYnWLq7g+40
+         1FiIpruAOv5V8J81H6j6PAddY++7vMoCShgYI9BVIOZgbb7cb6Lvf44dL7LkbzSP4QgY
+         IAmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206245; x=1796811045;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pyKRH/Wlck9aJwsEtwsvlEooASCStzVymjlED3jQWl4=;
+        b=pQ/C36SQRsiX9L+lKnD11BX2EIY7JD8rbb+16t09hCtwe8uyGcaoeUg+iLooMnEpbc
+         ED0OWB4fjyIqDAiAWt+91FCAhBOZa5IH8RKQhnOA/b0LZMHZdOh77AWQWwbAqfmRLO/r
+         uvN856if7ebXS+OtSOgrUvzGdF6YimIr5t9Gqdg4d4YFJtrwpnUrAxq88QL5UPbUjg/5
+         zYQwdbPvxcZ/reoRG4Qr7elUD3Mjpiz2zc8h6HyFlMS/+I8UPMQLzZlW02j4YU8pq4X1
+         0GvMBWUbgfpOM2/rCYL6U+8BRkswNByMNwvuYu44h0wn01nlrjRugon2GURZ1lwAnXSj
+         pZpQ==
+X-Forwarded-Encrypted: i=1; AL+hErFks05dYu3bp7kpnQ1694J+MeS91WRCNLKnOqu5W1XvJ4Mc4Z0VGnqzoQ9cFyBFyu6KYpwVT93OH8jxIEl3CznM@lists.infradead.org
+X-Gm-Message-State: APuU4Z8804z4VTTEeMhvPCXp4DFs/qaK0bmwRNUuIdrQhGNr/NfZ+FNe
+	8ZYp9wtKewP4CX+KnudAlvMF20vHA5qlUVgqafeZyJw4yPFPey/njFe+
+X-Gm-Gg: AZFdTZdjK6/2/Sh4epIaNRFT1dCijT5v/AUuEokSCrFaI5Maab86rrUqrF84iapCSSz
+	ka1BhMSF22yjz0u7by9wi56mnkdxKnxVrZ8SCjuN9wg2wi2XZlEwHMgzAfMDb/CrDvMi5yTgz/J
+	qHu+ui8L0EihAStp7uiZe8n5+o/q1jSJXi220EkJSh3AkDqfZlfvq3zPopocuKYwbFWcxManqY8
+	ye8gfVd4vgCBo3E8kg/xYogndXnpMi9dxLNL+A3mUVSxvVwiX+eBpAwwL3VjbPGJG0IBBmivoWi
+	wRrhvtJ9NjlAjDgIVPYDJzAlydTJs2n5fY8n+a+kH3YfjgxXnAS6tZHoPxRQzYHzAvCLTrfM9mR
+	o0bG0oF4MbVaoUrCOqJhaP/M7qJC5gBYagN0nO/8HIUFf4Y4FBToaFFZu1SnlwPpRazPvmqHdoF
+	BuzwQcT4RmoJaowInKUBz3c2GHPfo2Vg2BtD5Md8KQ8QwRSPSHI0qM9S5/A4jKNgiqapRqRFDOT
+	ekARX2vGxKGD8paMuYzsR0ngfEwPJ8x6FFjvRbioTx65g+VdHbunlaLCvtM+1SeLqDcSHnX6Odp
+	ZINJ8SBK1Eg1yPV8S/y95KzdJsuDn4V59VxY7d46vBE5pw==
+X-Received: by 2002:a05:600c:674b:b0:4b2:61e5:b2f4 with SMTP id 5b1f17b1804b1-4bb8880f25cmr726583725e9.11.1796206244892;
+        Wed, 02 Dec 2026 02:10:44 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.10.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:10:43 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v7 04/14] clk: renesas: r8a78000: Add clk_hw to clk_map
-Message-ID: <aw_uLmb9pTZXpEY8@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <2662280c1da8bef86018c4ea2663ddf5b14f1639.1796043912.git.geert+renesas@glider.be>
- <aw_nCRWgQnS4_RDX@ninjato>
- <1a408154-72f5-4b1c-b0b9-fbe1ae618e1f@app.fastmail.com>
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexey Romanov <romanov.alexey2000@gmail.com>
+Subject: [PATCH v15 22/35] arm64: dts: amlogic: a1: add crypto node
+Date: Wed,  2 Dec 2026 11:10:23 +0100
+Message-ID: <20261202101036.116145-2-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202101036.116145-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a408154-72f5-4b1c-b0b9-fbe1ae618e1f@app.fastmail.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_101056_062681_DC949A62 
-X-CRM114-Status: UNSURE (   6.61  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261202_021050_484958_D9B043D7 
+X-CRM114-Status: GOOD (  11.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,18 +113,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-> Do we really need r8a78000_cpg_-prefixex (yes, including _cpg to be
-> consisten) for each and every local symbol?
+This patch adds a crypto node declaration. With the
+Amlogic crypto driver we can use HW implementation
+of SHA1/224/256 and AES algo.
 
-I would probably do it. But it is your driver, so you decide where the
-boundary is. Just wanted to mention it.
+Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
+---
+ arch/arm64/boot/dts/amlogic/meson-a1.dtsi | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
+index 6f6a6145cba1..396260b7b398 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
+@@ -686,6 +686,14 @@ sd_emmc: mmc@10000 {
+ 				assigned-clocks = <&clkc_periphs CLKID_SD_EMMC>;
+ 				assigned-clock-rates = <24000000>;
+ 			};
++
++			crypto: crypto@6000 {
++				compatible = "amlogic,a1-crypto";
++				reg = <0x0 0x6000 0x0 0x48>;
++				interrupts = <GIC_SPI 120 IRQ_TYPE_EDGE_RISING>;
++				clocks = <&clk81>;
++				power-domains = <&pwrc PWRC_DMA_ID>;
++			};
+ 		};
+ 
+ 		usb: usb@fe004400 {
+@@ -767,4 +775,10 @@ xtal: xtal-clk {
+ 		clock-output-names = "xtal";
+ 		#clock-cells = <0>;
+ 	};
++
++	clk81: clk81 {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <64000000>;
++	};
+ };
+-- 
+2.47.3
 
 
