@@ -2,143 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D8C606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 03:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945B9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 04:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BdkUkXc2;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=erX4xRSD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z6IO83S1;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dcvXYK8I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=; b=BdkUkXc2DvAa4i
-	u0ADW+UVL3OIH4hBBCD/JfJksj+y8BGZr7rtdgSjVQKXjSFIyEARtFNfss79tx0NMc3NEfZ7v3Dhk
-	cywNE5RgQf0vmWeWYNG0qsnyZzAiaZrSXaHeg6BwjZ0u9jmRlkFztUSufXEZVTBsKEoOXeKiY7vTy
-	eCQYGPuDqzctkfCbr1Ddjz6r8f7YJGKhQJYngh+Q40QyE1A9l0WiignW2GMRL9C5yVmoDLf6DPHp3
-	3M6A7z2+yEozHaBSit71WJ4pM1fFSds90Eoo2D2VwGbU/rwr9z/OV19gz6Sx+S4LM+QanFk66FU1X
-	m118bWOWwq/MhqHdPcyA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=; b=Z6IO83S1wNMIT5ktgDUP0CRFbe
+	VdXozOPLhKpKkZLe7qoT3cMFk5t0T1YZRGt+aIqlxncMwFxb65uX588KuT9bGRJ07Bin5CEieQii8
+	HBfzZPIeonr6h6vDKwxqrH1iV7bkq32fvwiLb5mJB7zVhvzsmoZ1gowTxlK6kyIGOR7ahAQKq7xoZ
+	nlh3wZdCxeuRRwKaCCAe9rIUoStIFmwtp0mlIEEoPe2Ef+sw6ec0LIZEfSY+CN/PguL68klp/YQdD
+	RV6SzkNSJzKW7E0AcwHYff0hZWVwAcSZ5UN8mfboqIeu5XCTy2f/wWFCS0YWjtNIQPIZzmWZw2Gys
+	VpNWIMbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbSb-0000000A9O8-0h6w;
-	Wed, 02 Dec 2026 03:56:49 +0000
-Received: from mail-southcentralusazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c10d::3] helo=SN4PR0501CU005.outbound.protection.outlook.com)
+	id 1xYbYK-0000000A9x6-0pOj;
+	Wed, 02 Dec 2026 04:02:44 +0000
+Received: from mail-qv1-xf45.google.com ([2607:f8b0:4864:20::f45])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYbSY-0000000A9Nj-1DJY
+	id 1xYbYH-0000000A9vv-40Lu
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 03:56:47 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Gh2zj8ky5rdxAcPkFi0CB3O+9Lh4qVfBkfQOPYffrNdNm/z9Xv2Kek1vk4lLvmh3w/7KbFl+vNuWgH4KX/LOiTmVg3iwHMq9E5L0TB6HMDoa2vsDSqyVFbuwZ5MMhrt7i1oc8ljLghZcD5+QwWtv1iwpAPd0vLIzDFL8QmToz85F8RLNFi9Brk3aDALCB69eq+fksd3uV7kKZAt9uEMGowkGNNgUsuWo4EprJi/HDArJ2Zo0CUZePihrwxHv9WWpXKT7CkaI6BzFzhEoACTkYJTvlME46vU+RALGfb26363VxGXkLbygjGp8/bT5AY8d8VKg2Kogq9w/T0EscX7kQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
- b=LX7tVBfLaw4iVW3ZpNhepC3QqkqcWBvbp3e2xSFbI6wSYTp3g6Px52i1OhCwQnYpIiIwqxd6J3H2o6NhoyCaGhaqhgSqOJ8Rm5FVSp88wcHYnRlCcQlbiD6W/7fLyG81b5ofbpB9JWKOcgkG6KVxW2VFHqe9TkY2DGDVKjI6bnIGbrleQkMkFU+VtJoY3PhgMQCKuDka4Y++GBQydR536AeMWRfOVW27ZAplQVorVhzZ95B/bo4ga6hA+cF+qExhCKaaY/4JGMVVKx19ze8HTm+AJ1XUFKtrLv67+jz556ZXVR7Q9mXBcA5fXGvl2P7gwS8imqEjisScPAgwUtgRTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
- b=erX4xRSDhc/H+nNSR0iwpAo4jEUdrvACu6c2ca7UuA7o0E9HueOvmtU8huq7TiK4V2r4UyEuop7F0opNVI3J+VLyleIjCGv5jPP+NJCQ8AJk+QCvZcdAdWqoUG1OLGoQG0KrTJaRQSnH+atAsC4DHGxxABlrEVKoD3DM1SPu76kDLr4XiaRmRzxerduqIslVIaCyttbXB/paplrXYFGrIWiSTXyxO6PNT/2ZV5g+zGBPr7LNq5zZToDzlc3x4x3DxvPzuUFdPcVzP1oCDfAUvKEw9aPGhZ0zb/f0Sw9HbZRED+kz3R5UEKD4PrPMxd2pHGg4bDVtoJOhCHLDNKbCRQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by FT1PR12MB268176.namprd12.prod.outlook.com (2603:10b6:170:3b::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 03:56:40 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 03:56:40 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: Thierry Reding <thierry.reding@kernel.org>, Will Deacon <will@kernel.org>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, llvm@lists.linux.dev
-Cc: Krishna Reddy <vdumpa@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- linux-tegra@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org,
- Elkin Cruz <elkin@google.com>
-Subject: Re: [PATCH] iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
-Date: Wed, 02 Dec 2026 12:56:08 +0900
-Message-ID: <5tkbn5f8TCyEvQByV1C01g@nvidia.com>
-In-Reply-To: <20261125222433.1442338-1-elkin@google.com>
-References: <20261125222433.1442338-1-elkin@google.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TY4P301CA0049.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:36b::7) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	Wed, 02 Dec 2026 04:02:43 +0000
+Received: by mail-qv1-xf45.google.com with SMTP id 6a1803df08f44-9211604468aso163113776d6.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 20:02:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796184160; x=1796788960; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
+        b=dcvXYK8Ieyuw0J+0hRknsDOdlPBKZqc7FAZPR6COwf6NX33M541XI2WNsdbgFbpK2n
+         r4ver0ZVncP4QDwBkEGI/OHe0kn83wTh3XNRO6RnRG+3jbTSsIzHR4PsY1o3MPkCXyn+
+         lsystT/m8xuNd55RP7hVayKuNDOqbJ2EcBbOe7JI9h9DgHI/O/hAZ6GTbgcJ8CAYWVs8
+         si7yWTzEsN3x9oOCL/SKm4nzz+WTkCY3G0MgBkO/DC8e7+yd9lG6VbJG7tw9L7gT5any
+         lSbmSS1BLD8a7trplkQmy9cN5B+GOzyDfvpMDvHTYL7hQ3WuVLP0ZftHGHYjOxbKxVGC
+         qHLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796184160; x=1796788960;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
+        b=vci36KnB+FZ1+LpIeCEuKJDBL/k2cbmEnQV1zkrN6uyp2xzEpdrR+auBKMgTGxaGmE
+         NWS1Ooa+Y5cx3UFUsEMaHKNEEtELJ7OGVmh6Q4UqZG1gSBLPrGZLYUT6sCznLfG9ShPd
+         6k07+HMDiJ4S4wB0pFrliiO1GolOgxQNaVaSle2jzFEHRwRo2QOpZuP7VriBc8/C+GcP
+         WSgyYtgYFdzD4DMuhdzBeaGVsRyEJE6r1LXZhd9yNkxp+sMKM14T7xVJpI8/4jGkZEx7
+         N86f25k3XszY/Tbz3iutIHhwVIyh6a056OmtWpEUvKY/HQF9k62F1ztvWfVyWoHrQuzz
+         IaKA==
+X-Forwarded-Encrypted: i=1; AL+hErFlnOxZBUnxf4wISOuoOjP9Y/7rs4l0xRqHgJwMkCUgGj96ZdERQIkmWOuAi7jo68fUpcF4Kmb0mIRuECjUBkgr@lists.infradead.org
+X-Gm-Message-State: APuU4Z8NrGeKRzppdu9JzG+wFhNzC9j9cuY11lJ6FVDlOIIDBirsuthx
+	ybtdnOOz+BRUhe3z+i9H/xNEsBalVX4SU0CkPMMDLB1TJfrUxZuf01RRox/FVa9nqVN9gC8qUFK
+	0dN7Pxz4efQ==
+X-Received: from qvnq6.prod.google.com ([2002:a0c:fa06:0:b0:91c:c6b9:8fb0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5ae1:0:b0:921:55b1:8b37
+ with SMTP id 6a1803df08f44-92155b19119mr624535266d6.11.1796184159174; Tue, 01
+ Dec 2026 20:02:39 -0800 (PST)
+Date: Tue, 01 Dec 2026 23:02:38 -0500
+In-Reply-To: <20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|FT1PR12MB268176:EE_
-X-MS-Office365-Filtering-Correlation-Id: d55dd611-5f99-4264-681f-08df5028456e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|10070799003|366016|1800799024|376014|7416014|11063799006|18002099003|261009223027099003|22082099003|56012099006|261102123227099003|261021121427099003|261026140227099003|10067099003|261028144727099003|261021123027099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: yCPHV8pWdoMniFKXHTBwvwDBJp51txAi88LudeZBi6HMst0BJOxXi09Bj4oZj2kMv0nktszbXOtFjTTjOoR62wOHssAQ1lgv1ypNmmOOpWTJW7JoFgDEpGVWFACs5ZXa472p3usWaSbDLHL3bPFIZjq0qqAflnKwAw0dPqpoNmSJU8R4ti/xiRdNMM2iToeyvo/cVfWwvK8J0pzmlEDd4vgypeJzNggfkyXNEti1oDZ4hm0oW2QtGIUsCyxAAfcXiqX2nccSqfhEi/Xii8Zu0qmdZd+Pwkd2wLUepFRz935AVjMrFi9Cd3k/0l2i1QP5pG8MJxFl2xTMVwO+FMkG1ALgUoCvh7z66RI6PWPP8Mm1BaxfDfAiSJVQ5lAS+kwc7agmJKR/WkpfP0uwv5x2Yu5SYii+sN70YJo28xQfeXE8zvqSnetou2xp6F88DtKr033xx//9o3vsiD37sW9wy9cb2dj/KQvn82wWt7y7/Gcy4ijzrXQAMLkpfkK5U9vb0PNseOJH+6ajUHey+gTqL4oNZ0YtAYbTkPrx7kdxBJgvl9uadvXClmDT7gSbaBpwq/2VKIq4EEpDY8VPPWobghsOUJakoKo9MYoprG5xxrpXaM51cC0bAPZ9BeHKn8tLExiNL5F618jlsh0xB3tDdFgZa+jpNrrxiBpYwhcs6dM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(7416014)(11063799006)(18002099003)(261009223027099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(10067099003)(261028144727099003)(261021123027099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RDk4UGRTalJESSsxcVJma0pJSDVJSjFIeDZFK2VFTWIzMy8ycG9oSElpdVdl?=
- =?utf-8?B?Ym14VTNoUkZZRFdsZThsd21PRW50T0cyVU8vNTlhNmFNWW82U2RBdk90Z0V0?=
- =?utf-8?B?UG9NMkJKL1pzWDVqZUpINTEwcW83NzNJUEZHc0NXRVRnVFZHQjdvaklLaS9Q?=
- =?utf-8?B?ZWVqdFAxN0ExVmhWSm5RU2pzK3FJUkttZ24rWW5WenJvaGlKY3g2RUYrQXF4?=
- =?utf-8?B?M1NVZ2Q2Y2dBcUxiMmVaV25VdWFtbXVMWkFFbHRmblhDaGt1M0d5b0cycmg1?=
- =?utf-8?B?ZURMcjkvRktGQjIxVmMvekV0MTIyalorZnpnRXB1TzQrS2dIbEVPSXdMS2VU?=
- =?utf-8?B?Q2crQm9lU25aZ2tnclR6V0xnazZFM0s0T2xKQTdGMFpycGw1YUJ4ejIwVmxk?=
- =?utf-8?B?R0J2eENIVEpFclZlTVZxZUNLOE4xaVMrbm1HU3MrV0hpUWNTQ0o4cFJTaXBo?=
- =?utf-8?B?Q0xLVy9PV2xNTDRBamNUVHZsUVFKRDAzT0VjTkJqUkY2cmQwUkFnTWcxSzUx?=
- =?utf-8?B?ZEdYRmNPK21TN2VCNkZOQnQ2MVVHcmk2bnA5YURqZUszY3ljR2JvdXQreklx?=
- =?utf-8?B?cjEvWXVuM0tzMU1mU0tBUHl0VjBxQk1SZldESlhhTnd4ZkcrbWNmOEJLZXFU?=
- =?utf-8?B?K3pIcnYwQXd0U0p2c2Q5RU9uZ1cyTHNIdW1vc2U0T0UzaUZIK3BPQlpFYkNG?=
- =?utf-8?B?NWRWL0FscUg0b0NGUVJFSHZwSlBMWnZLNEsvcVR3ZFhhdFZNbXl2NnVBOVJv?=
- =?utf-8?B?SVpXajV5Q3cvbi9tNHg5UkxzTVQ5aGwrRzkvUWxvWTJVeDJFK2Q3MDdHQ2Zx?=
- =?utf-8?B?R2I5WlloZyt1dm1jb1JLd3NLdmhseDVnK2xEZ2ZyQ3N2Y21RaU5DWFF5MDFs?=
- =?utf-8?B?bHdHbllEcERhblp1Qk5DUURoRHhWL2kxOGJNQ0hHTW13M1VyWi9iM1c5K1Vz?=
- =?utf-8?B?Sm9SK2Y2ZWxBVW9TRUUySFc3RzBVRUU4eGNsSGJHVTFTRThsUElXSXVnNDBo?=
- =?utf-8?B?ZmhjMzd0OGgvWENHM0ZCcWY5T2IrVmZJMjUwZzZpbkVmWVo5NTZyUG8vQmpz?=
- =?utf-8?B?MFowTitDQXNmSkIrb0V4aEdJM0tFWEVDR2dNZm9Sc1VYU3VObWlJaDdJTDhY?=
- =?utf-8?B?TDEySXI0K05vdHM1MHRNdWh3K3BOcGdkZ3RTc3VIMXRLODJqcnA0SGVSeU4r?=
- =?utf-8?B?dkVkYmxvNlJETmNTVXhaQjJSNWVkejN6SWkyQnlBYzBsN1NZZzEvNVQ4c3dY?=
- =?utf-8?B?WFZoNFlpanlrckViQ2VySGhxV0hBbWtRcjNPSXI2ZUNNTmZTdlZvbFF2LzVX?=
- =?utf-8?B?NWpsVUhDK1ZFajdRb0lFWnZHUlduZmdlZVRZQytOM0cxYndiWE04S2RTa1lw?=
- =?utf-8?B?ZVFwUnBHWGtWbzFCYk1mMmR1Z3F0NGEzOEJ1d3RGc1ROVlVvZ3FCK2VzSi9t?=
- =?utf-8?B?WTk5c3BJMWNya3R2eUs0WjdZZ2JXNGc0Y3UzaGQ4S1ZlS3NZZys2ZFEyd0lv?=
- =?utf-8?B?WlNKd0hKdm1FdU56MjNSbXcyWjhTc082aDkxZHFsekY3U2R2dTFsb2g2SXhQ?=
- =?utf-8?B?cmd6R3lPREpyRGdBaG9xeXhIK0RuQlluSElFMXFGYkJreWx3eEkwc3pYNkVp?=
- =?utf-8?B?YjJvWFZQdFVabU5IWnpCVmx1MEV1WlVtUnBxcURLSVVZbGU4RDYzR2dPaTNL?=
- =?utf-8?B?V1BYdmxqekpzTnNYeUVZWUFiOG1Bb1V4ZXF6ODc1akd3M0p5NXkwRjBDQTJi?=
- =?utf-8?B?OWZYaDNGRXN5d2hlVmRSVUpKS1ViN1BFRVVJNC9UY3ltSEswWnZnVU8raFlY?=
- =?utf-8?B?ZktWZ1BERjRMeDNXeTJmZUtiZUxLUHRiUUIydXhReEZ4R2d3M0xhUDN1RWxh?=
- =?utf-8?B?anloSG16aFJFeExVdWlFZFRzKzB3S1Z6MmZpZDlDMWMyZHNPK3daSUJGZExq?=
- =?utf-8?B?dlZiTlJlZ2Z4aUp3RUhleGk1S3ltM2VTUDE4Zy9BaVNkb2pDcmVnOHcvK1FB?=
- =?utf-8?B?aGJNbVNKUGh6bjRIeDU1Q3ZJQVZhZGp5eVlxcThmUXcxMGY5MFJGbEZ5NThx?=
- =?utf-8?B?aWNHeTFTOVlaandUeU04SDdUOFQvOXNmcmhmczM0bEFpOTR3Y2Q3NHBrUk5B?=
- =?utf-8?B?cEJabDhpSTZzcjZMb2NHZlRyZ0Z4QmdGZUJKNWhaZUk4a0hBdEM5bVpmWCtD?=
- =?utf-8?B?TEtsYWZOeUpmSUpSLzVYZGdseGUwbFVlak1IQ3pmVVF3RVlCSW1SMUVhYTcx?=
- =?utf-8?B?Qm5FdWtMb2tHZUd0d2JDR1hRVXRualNYamFOdU5TdHRyeCtMdlR0Z0xkdjJa?=
- =?utf-8?B?M2IrcVNDeFF3NHpRK0hjcDRRaW1IZmxxTWpnNWJpUU84WTNpTFl6SXdEaHVD?=
- =?utf-8?Q?CYqm8BWD5Qj8kjkoYI++TO2FLWGMG6zz0U0FhjwMdbHfE?=
-X-MS-Exchange-AntiSpam-MessageData-1: VQB25NVl4RpAww==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d55dd611-5f99-4264-681f-08df5028456e
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:56:40.6533
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sPQdWvu4n+zHU6uet1y3dggdrun+5+w9eXgjUz5hpFcfQTEwJSaKq3+sCYeH8c4iAQDvrxPujAu0YQbtZn6kfQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB268176
+Mime-Version: 1.0
+References: <20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com>
+Message-ID: <willemb.218976a7774bf@google.com>
+Subject: Re: [PATCH net-next v2 0/3] net: stmmac: support ethtool rx-all on sun8i
+From: willemb@google.com
+To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>
+Cc: Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	James Hilliard <james.hilliard1@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_195646_355044_6C46F5D2 
-X-CRM114-Status: GOOD (  17.13  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261201_200241_998317_9C0D9BF9 
+X-CRM114-Status: GOOD (  16.77  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,69 +95,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-28.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday, November 26, 2026 7:24=E2=80=AFAM Elkin Cruz wrote:
-> In nvidia_smmu_impl_init(), smmu is reallocated with devm_krealloc() to
-> embed it within struct nvidia_smmu. When devm_krealloc() moves the
-> allocation, the old smmu pointer is freed, leaving nvidia_smmu->bases[0]
+James Hilliard wrote:
+> On H616 the PHY can count a bad-FCS frame even when it does not appear
+> in a packet capture. Enabling rx-all lets a capture see the complete
+> errored frames the MAC can forward. On this hardware, a 64-byte frame
+> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+> forwarding enabled. Both lengths include the FCS.
 
-I would add "the assignment to" here, that is:
+> Add the common stmmac receive and feature-handling paths, then
+> enable them for sun8i. This feature was previously posted alongside the
+> checksum fix and is now separate following Maxime's review [0].
 
-  leaving the assignment to nvidia_smmu->bases[0] dereferencing the
-  invalid pointer.
+> [0]  
+> https://lore.kernel.org/r/a91278be-9c14-4769-81f1-38497c38c47b@bootlin.com/
 
-Otherwise
+> Assisted-by: Codex:gpt-6.2-astra
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
-
-> dereferencing the invalid pointer.
->=20
-> Read base from nvidia_smmu->smmu.base instead of the stale smmu pointer.
->=20
-> Fixes: af9da91493e5 ("iommu/arm-smmu: Use new devm_krealloc()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
 > ---
->=20
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
->=20
-> Thanks,
-> Elkin
->=20
->  drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c b/drivers/iommu=
-/arm/arm-smmu/arm-smmu-nvidia.c
-> index 2fce4f6d4e1b..a3884966dc29 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
-> @@ -319,7 +319,7 @@ struct arm_smmu_device *nvidia_smmu_impl_init(struct =
-arm_smmu_device *smmu)
->  		return ERR_CAST(nvidia_smmu->mc);
-> =20
->  	/* Instance 0 is ioremapped by arm-smmu.c. */
-> -	nvidia_smmu->bases[0] =3D smmu->base;
-> +	nvidia_smmu->bases[0] =3D nvidia_smmu->smmu.base;
->  	nvidia_smmu->num_instances++;
-> =20
->  	for (i =3D 1; i < MAX_SMMU_INSTANCES; i++) {
-> --=20
-> 2.56.1.839.g22a8290db9-goog
->=20
->=20
+> Changes in v2:
+> - Drop the RX_CTL1 lock and leave DMA start, stop and mode setup  
+> unchanged.
+> - Align the EMAC_RX_MD definition in a separate patch, as Andrew  
+> requested.
+> - Apply rx-all alongside the other receive filters, independently of RX  
+> checksum reporting.
+> - Link to v1:  
+> https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
+
+> ---
+> James Hilliard (3):
+>        net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
+>        net: stmmac: add common RXALL handling
+>        net: stmmac: dwmac-sun8i: support ethtool rx-all
+
+>   drivers/net/ethernet/stmicro/stmmac/common.h      |  2 +
+>   drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 22 ++++++++--
+>   drivers/net/ethernet/stmicro/stmmac/hwif.h        |  2 +
+>   drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 52  
+> ++++++++++++++++-------
+>   4 files changed, 59 insertions(+), 19 deletions(-)
+> ---
+> base-commit: 612848d37e68b858e15815175f1c5e609e09d719
+> base-tree:  
+> git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+> change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
+> prerequisite-change-id:  
+> 20261119-submit-sun8i-rx-features-v1-9177e8328598:v3
+> prerequisite-patch-id: cfcd83b1605af3856aff1188ef7bdbdbfc19cce0
+
+> Best regards,
+> --
+> James Hilliard <james.hilliard1@gmail.com>
 
 
+Does not apply cleanly. Please rebase this series on current net-next and  
+repost.
 
-
+pw-bot: cr
 
