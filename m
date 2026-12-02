@@ -2,60 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DEB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25FD606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v0exzrN6;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Sl5QEP9a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0AR4AbK0;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HV79R3Z5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5x/yYxoWubl/bbAOZ8CB9rKEx0RjNOLDbjWdCobMb0c=; b=v0exzrN6taDe24qAm5ZUiKFV2h
-	IkSFRtD+oRSml0XW/deXTnvM2pX21vr8a2dB4c+myRYwOIKkDfsaluKDNm+FITi/7uZB6My/NVacv
-	VnenVTD1B0Bcwv8VKGjP/tlxg4EIYYXgrKVWxPl91ctPoIQkuDOcaiIY2f6lbVSeLZiJPdXEd3ymZ
-	DY29XoSZm+gr/BAz8iXKXi1xjpHDhdOUeY58g/Jm96TA1kOMFTf+iZdxcwbpJNKcruWNSNt4FkalC
-	T8E7LdoKd0CfZRwJ7aaT7lhYN02ZAwC2EQHDwRaJctVD1MyV9WXEmqidffP69tWqFMV7+zXq/8rJD
-	L2/Nzh6g==;
+	bh=pTVHhCTF3ZpyOjew8s4LoS3DCsk1XfqAgnOV2GmkVMU=; b=0AR4AbK0LvjcZ3NlrOaZpnqfV5
+	LV44kxrqCGWYfPHrJlmMLtvGB1elzEhyq8IUouifW5XQyUoavgTKZ86gWoDFy9Tnn95bvz5EMoLHB
+	brhCDTo7u6YNEW+wd3RqSCrWrMC1xibP5sNLqy7PsLlGqKVEv08Y+PSDZNhIvXOwMs5FHODpmzazn
+	qwFUiIlMSY0Xk9GFLP92s+JoNZ7aeFKE8HV5rVhcKKcAl6i0owS3rwCw6p+dDScbFVJutlUz7iNli
+	Wzu0Y+UiPfdSwR6M5JWFJ339L+GrFlNm6kdSfixY/5CDGiAjDYa4ElUUbOjnlVec9EcJSMwxJgPhc
+	ZGdj+dIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYerC-0000000AXcJ-2p0h;
-	Wed, 02 Dec 2026 07:34:26 +0000
-Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	id 1xYeqE-0000000AWVF-3YwG;
+	Wed, 02 Dec 2026 07:33:26 +0000
+Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqx-0000000AXGB-2CQ6
+	id 1xYeqB-0000000AWU2-2rgX
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 07:34:25 +0000
+	Wed, 02 Dec 2026 07:33:26 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796196851; x=1827732851;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=mB5zufQu92uwEMG7w0/zb4Rk1zlPZb1BwJ5zGCxdF20=;
-  b=Sl5QEP9aSl0XZtkp/nA474GbxRJ3Zi+raDfLhudEntZkDLS4HOxx95z9
-   bqlzwIQ0Iv40+LxmeYhc8UEo79xDLFtgC9N87MwaFBe2+2r7m1mKHvB62
-   ukD2GIWCn+CgUAkjpeV1HwjFmUZ6gtO6tXLrQs6gtygHfSM6j+xg3LZZy
-   NnnKV8ruhaSGLmEF1Ouvwog6KahS9HcgbwWRG6McJ7LbECJIurPt1CHpx
-   Vk/mTzh8c8u70XxZD8/NPd7Q4poWYZ5ZZ1etSdcsoBqS3n9BEYDZ5ZOoz
-   5N1hx6XMpgCZqhPHrOv9zJQYldefY0SQmdU99846igdiV+W8J093V4jFP
-   Q==;
-X-CSE-ConnectionGUID: CqQj0UqLTjWwe5xi5zbeaQ==
-X-CSE-MsgGUID: 28VBbqgqRgiWeVrcXSlSuw==
+  t=1796196803; x=1827732803;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=9aZThIxtnUWW5p+BlOcV9xRwQhbR+J6n0DRCH43yHGI=;
+  b=HV79R3Z5OOmrl4anV7bAezWUNqAsfo5RyMXO6Ra5rrlno8KW+hgse2h9
+   eEAgmhgNsLgctzh9SwIQCLq+AKIxDnZ3V9RMKv/AfFxYG10p48MdanWzH
+   mswdSRobrOGG83RUbzAiTnGN7XsmrHcZQ8m1iJibN2ahxaATRa0fODxp/
+   801nQtbRj3VXmLdikUg0zJTocQD8Z1rCnuKKercT01aPLRiCiRakI0grI
+   mGxiz3eqnjImwZ5+bWecdDq/QLGjPJCHbQkHNphecHxBAs2l9GMBkM8mb
+   dU09I9jiJ2PB5ejxmQ6iM9Rt5Hu3GEnjQzj4bLsdB2mGcpjo7Y9WtDo7F
+   g==;
+X-CSE-ConnectionGUID: b7aqdNhIQRqaOHWP8HMBww==
+X-CSE-MsgGUID: miWd+INpQS+oMWB5H5m04g==
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="67333608"
+   d="scan'208";a="66350566"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 00:06:03 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:05:05 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 2 Dec 2026 00:06:01 -0700
+ 15.2.2562.57; Wed, 2 Dec 2026 00:05:05 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:56 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:00 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
 	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
@@ -67,19 +67,17 @@ CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
 	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
-Subject: [PATCH v7 10/18] nvmem: microchip-otpc: add tag-based packet lookup
-Date: Wed, 2 Dec 2026 12:34:48 +0530
-Message-ID: <20261202070458.87970-11-varshini.rajendran@microchip.com>
+Subject: [PATCH v7 00/18] Add thermal management support for sama7d65
+Date: Wed, 2 Dec 2026 12:34:38 +0530
+Message-ID: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
-References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_233411_617251_86378682 
-X-CRM114-Status: GOOD (  30.86  )
+X-CRM114-CacheID: sfid-20261201_233324_002049_93CAA43F 
+X-CRM114-Status: GOOD (  25.13  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,223 +89,166 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for accessing OTP packets by their tag which is a FourCC
-while preserving backward compatibility with the existing ID-based
-lookup.
+Thermal management system of sama7d65 includes:
 
-The OTP memory layout can vary across devices and may change over time,
-making the packet ID approach unreliable when the memory map is not
-known in advance. The packet tag provides a reliable way to identify
-and access packets without prior knowledge of the OTP memory layout.
+- Temperature sensor as a part of ADC channel
+- Temperature calibration data retrieved from the OTP memory for
+  improved accuracy of the readings
+- DVFS implementation
+- Thermal system with DVFS as cooling cell.
 
-Two offset encodings are now supported:
-  1. Legacy ID-based: offset = OTP_PKT(id) = id * 4
-     Used in DT as: reg = <OTP_PKT(1) 76>;
-  2. TAG-based: offset = 4-byte ASCII packet tag (FourCC)
-     Used in DT as: reg = <0x41435354 0x4c>; (tag "ACST")
+This patch series adds support for the following:
 
-The driver resolves offsets matching valid legacy selectors (multiples
-of 4 within the packet count) through ID lookup, falling back to tag
-lookup for other valid values. This ensures existing device trees
-continue to work while enabling new tag-based access. During probe,
-packet meta data including the tag is read and cached.
+- Tag-based packet lookup for the NVMEM OTPC driver while preserving
+  backward compatibility with existing ID-based access
+- Temperature calibration layout handling in the ADC driver to support
+  different SoC-specific calibration data formats
+- ADC driver adaptation for sama7d65
+- DT nodes for OTP, ADC, temperature sensor, and thermal zones for
+  sama7d65
 
-The stride of the nvmem memory is set to 1 in order to support tag based
-offsets, comment in the header file is updated accordingly.
+Changes in v7:
 
-Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
----
- drivers/nvmem/microchip-otpc.c                | 98 +++++++++++++++++--
- .../nvmem/microchip,sama7g5-otpc.h            |  4 +-
- 2 files changed, 91 insertions(+), 11 deletions(-)
+	- Rebased on v7.4-rc5
+	- dt-bindings: iio: kept the compatible list in alphabetical order
+	- Move AT91_TEMP_CALIB_TAG_ACST in the patch that first uses it
+	- Dropped the unused .temp_chan for sama7d65
+	- New patch to document nvmem-cells and nvmem-cell-names (fixes
+	  dtbs_check on sama7g5 and sama7d65)
+	- Inline the tag read in mchp_otpc_init_packets_list()
+	  without reloading the packet; drop the redundant else
+	- Use unsigned int and sizeof(tag) in the FourCC check
+	- Fixed duplicated "nvmem: microchip-otpc:" subject prefixes
+	- ARM: dts: sama7d65: dropped the unused otpc header include
+	- Collected tags
 
-diff --git a/drivers/nvmem/microchip-otpc.c b/drivers/nvmem/microchip-otpc.c
-index 92524016a8fb..d51944faf58b 100644
---- a/drivers/nvmem/microchip-otpc.c
-+++ b/drivers/nvmem/microchip-otpc.c
-@@ -23,6 +23,8 @@
- #define MCHP_OTPC_SR_READ		BIT(6)
- #define MCHP_OTPC_HR			(0x20)
- #define MCHP_OTPC_HR_SIZE		GENMASK(15, 8)
-+#define MCHP_OTPC_HR_PACKET		GENMASK(2, 0)
-+#define MCHP_OTPC_HR_PACKET_REGULAR	1
- #define MCHP_OTPC_DR			(0x24)
- 
- #define MCHP_OTPC_NAME			"mchp-otpc"
-@@ -47,11 +49,13 @@ struct mchp_otpc {
-  * @list: list head
-  * @id: packet ID
-  * @offset: packet offset (in words) in OTP memory
-+ * @tag: 4-byte ASCII (FourCC) tag of the packet
-  */
- struct mchp_otpc_packet {
- 	struct list_head list;
- 	u32 id;
- 	u32 offset;
-+	u32 tag;
- };
- 
- static struct mchp_otpc_packet *mchp_otpc_id_to_packet(struct mchp_otpc *otpc,
-@@ -70,6 +74,50 @@ static struct mchp_otpc_packet *mchp_otpc_id_to_packet(struct mchp_otpc *otpc,
- 	return NULL;
- }
- 
-+static struct mchp_otpc_packet *mchp_otpc_tag_to_packet(struct mchp_otpc *otpc, u32 tag)
-+{
-+	struct mchp_otpc_packet *packet;
-+
-+	list_for_each_entry(packet, &otpc->packets, list) {
-+		if (packet->tag == tag)
-+			return packet;
-+	}
-+
-+	return NULL;
-+}
-+
-+static bool mchp_otpc_is_valid_fourcc(u32 tag)
-+{
-+	for (unsigned int i = 0; i < sizeof(tag); i++) {
-+		u8 c = (tag >> (i * 8)) & 0xff;
-+
-+		if (c < 0x20 || c > 0x7e)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+static struct mchp_otpc_packet *mchp_otpc_resolve_packet(struct mchp_otpc *otpc, u32 off)
-+{
-+	/*
-+	 * Legacy id based packet access: offset = id * 4
-+	 * Inside the driver we use continuous unsigned integer numbers
-+	 * for packet id, thus divide off by 4 before passing it to
-+	 * mchp_otpc_id_to_packet().
-+	 */
-+	u32 remainder = off % 4;
-+	u32 id = off / 4;
-+
-+	if (!remainder && id < otpc->npackets)
-+		return mchp_otpc_id_to_packet(otpc, id);
-+
-+	/*
-+	 * TAG-based packet access: offset is a 4-byte ASCII tag (FourCC)
-+	 */
-+	return mchp_otpc_tag_to_packet(otpc, off);
-+}
-+
- static int mchp_otpc_prepare_read(struct mchp_otpc *otpc,
- 				  unsigned int offset)
- {
-@@ -140,8 +188,29 @@ static int mchp_otpc_prepare_read(struct mchp_otpc *otpc,
-  * offset returned by hardware.
-  *
-  * For this, the read function will return the first requested bytes in the
-- * packet. The user will have to be aware of the memory footprint before doing
-- * the read request.
-+ * packet.
-+ *
-+ * Two offset encodings are supported:
-+ *
-+ * 1. Legacy ID-based: offset = OTP_PKT(id) = id * 4
-+ *    Used in DT as: reg = <OTP_PKT(1) 76>;
-+ * 2. TAG-based: offset = 4-byte ASCII packet tag (FourCC)
-+ *    Used in DT as: reg = <0x41435354 0x4c>; (tag "ACST")
-+ *
-+ * To use the legacy ID based packet lookup the user will have to be aware of
-+ * the memory footprint before doing the read request.
-+ *
-+ * But by using the TAG based packet lookup, the user won't have to be aware
-+ * of the memory footprint before doing the read request since this driver has
-+ * it abstracted and taken care of.
-+ *
-+ * Practically, there is no way of knowing the mapping of the OTP memory table
-+ * in advance for every device. But by using the packet tag - the identifier
-+ * ASCII value (FourCC), the packets can be recognized without being aware of the
-+ * flashed OTP memory map table and the payload can be acquired reliably.
-+ *
-+ * While the legacy ID based lookup is still supported, TAG based approach is
-+ * recommended.
-  */
- static int mchp_otpc_read(void *priv, unsigned int off, void *val,
- 			  size_t bytes)
-@@ -154,12 +223,11 @@ static int mchp_otpc_read(void *priv, unsigned int off, void *val,
- 	int ret, payload_size;
- 
- 	/*
--	 * We reach this point with off being multiple of stride = 4 to
--	 * be able to cross the subsystem. Inside the driver we use continuous
--	 * unsigned integer numbers for packet id, thus divide off by 4
--	 * before passing it to mchp_otpc_id_to_packet().
-+	 * From this point the offset has to be translated into the actual
-+	 * packet. For this we traverse the table of contents stored in a list
-+	 * "packet" based on the access type - packet id or tag.
- 	 */
--	packet = mchp_otpc_id_to_packet(otpc, off / 4);
-+	packet = mchp_otpc_resolve_packet(otpc, off);
- 	if (!packet)
- 		return -EINVAL;
- 	offset = packet->offset;
-@@ -193,7 +261,7 @@ static int mchp_otpc_read(void *priv, unsigned int off, void *val,
- static int mchp_otpc_init_packets_list(struct mchp_otpc *otpc, u32 *size)
- {
- 	struct mchp_otpc_packet *packet;
--	u32 word, word_pos = 0, id = 0, npackets = 0, payload_size;
-+	u32 word, word_pos = 0, id = 0, npackets = 0, payload_size, type;
- 	int ret;
- 
- 	INIT_LIST_HEAD(&otpc->packets);
-@@ -215,6 +283,18 @@ static int mchp_otpc_init_packets_list(struct mchp_otpc *otpc, u32 *size)
- 
- 		packet->id = id++;
- 		packet->offset = word_pos;
-+		type = FIELD_GET(MCHP_OTPC_HR_PACKET, word);
-+
-+		if (type == MCHP_OTPC_HR_PACKET_REGULAR) {
-+			u32 tag;
-+
-+			writel_relaxed(0, otpc->base + MCHP_OTPC_AR);
-+			tag = readl_relaxed(otpc->base + MCHP_OTPC_DR);
-+
-+			if (mchp_otpc_is_valid_fourcc(tag))
-+				packet->tag = tag;
-+		}
-+
- 		INIT_LIST_HEAD(&packet->list);
- 		list_add_tail(&packet->list, &otpc->packets);
- 
-@@ -236,7 +316,7 @@ static struct nvmem_config mchp_nvmem_config = {
- 	.type = NVMEM_TYPE_OTP,
- 	.read_only = true,
- 	.word_size = 4,
--	.stride = 4,
-+	.stride = 1,
- 	.reg_read = mchp_otpc_read,
- };
- 
-diff --git a/include/dt-bindings/nvmem/microchip,sama7g5-otpc.h b/include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
-index f570b23165a2..5f72e75ad091 100644
---- a/include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
-+++ b/include/dt-bindings/nvmem/microchip,sama7g5-otpc.h
-@@ -4,8 +4,8 @@
- #define _DT_BINDINGS_NVMEM_MICROCHIP_OTPC_H
- 
- /*
-- * Need to have it as a multiple of 4 as NVMEM memory is registered with
-- * stride = 4.
-+ * Need to have it as a multiple of 4 for the legacy id based packet
-+ * access.
-  */
- #define OTP_PKT(id)			((id) * 4)
- 
+Link to v6: https://lore.kernel.org/lkml/20260806074024.531259-1-varshini.rajendran@microchip.com/
+
+Changes in v6:
+	- Moved DEFINE_FREE helper outside the CONFIG_NVMEM conditional
+	  #if / #else block
+
+Link to v5: https://lore.kernel.org/lkml/20260804113338.261782-1-varshini.rajendran@microchip.com/
+
+Changes in v5:
+	- Placed the DEFINE_FREE helper in the header file and added it as a
+	  new commit
+	- Added IS_ERR_OR_NULL(_T) condition to the DEFINE_FREE of nvmem_cell_put
+	- Reorder signing tags alphabetically in Patch 1
+	- Kept the changes minimal by retaining ret variable
+	- Collected the Rb tags
+
+Link to v4: https://lore.kernel.org/lkml/20260727122633.117435-1-varshini.rajendran@microchip.com/
+
+Changes in v4:
+	- Reworked cleanup.h usage: define and assign __free() variables at point
+	  of use after early returns, add DEFINE_FREE(nvmem_cell_put, ...) for
+	  nvmem_cell cleanup
+	- Split patch 3/13 into two: refactoring (layout struct) and tag validation
+	- Used struct u32_fract for p1 scaling factors
+	- Return -ENODEV instead of -EINVAL when layout is missing
+	- New precursor patch to remove unnecessary casts in of_device_id
+	- Removed trailing comma from single-line initializer array
+	- Moved emulation mode validation into a separate patch
+	- Added FourCC validation for packet tags; invalid tags fall back to ID-only
+	  access
+	- Mentioned FourCC in commit message and comments
+	- Used intermediate variable for off % 4
+	- Rename tmp → mr_val, val→ tag
+	- Addressed style issues: Removed comment blocks, put functions in
+	  one line
+	- Remove blank line after compatible in regulator node
+	- Reorder properties.
+
+Link to v3: https://lore.kernel.org/lkml/20260630093603.38663-1-varshini.rajendran@microchip.com/
+
+Changes in v3:
+    - Updated the commit message with reasoning for a new compatible
+      without a fallback (sama7d65-adc)
+    - Split patch 2/12 into two patches: a patch with cleanup.h changes only
+      and the rework patch
+    - Added comment explaining the TAG ACST
+    - Fixed the holes identified in the at91_adc_platform struct by
+      pahole tool
+    - Dropped labels in the dt document example
+    - Added temp variable in mchp_otpc_resolve_packet() to avoid % and /
+      operations in the same instruction (avoiding compiler optimization)
+    - Added the SoC details in the ADC driver Kconfig help section
+    - Maintained reverse xmas ordering in declarations
+    - Fixed node ordering (alphabetically) in the board dts file
+
+Link to v2: https://lore.kernel.org/lkml/20260623105944.128840-1-varshini.rajendran@microchip.com/
+
+Changes in v2:
+    - Preserved backward compatibility with ID-based packet lookup to
+      avoid breaking existing users
+    - Removed sama7g5 DTS changes (not needed with backward compatible
+      driver - will be sent later to update to the new access method)
+    - Preserved the packet data structure returned not to break the
+      consumers
+    - Reworked ADC driver to use a calibration layout structure instead of
+      hardcoded indexes, for scalability
+    - Fixed kernel-doc Return section
+    - Removed stray blank line in mchp_otpc_read()
+    - Removed unnecessary UL suffix in writel_relaxed()
+    - Dropped unused packet types
+    - Fixed stray spaces before exclamation marks in error messages
+    - Added ASCII representation to TAG macro definition
+    - Removed odd MAX enum with trailing comma and refactored
+    - Moved DTS patches to the end of series
+    - Used cleanup.h helpers for NVMEM data buffer handling in ADC driver
+    - Combined multiple v1 patches into logical units
+    - Used correct subject prefixes for dt-bindings patches
+    - Used fixed-layout NVMEM syntax for sama7d65 DTS and binding
+      instead of deprecated syntax
+    - Added cpu-supply linkage for proper DVFS voltage scaling
+    - Updated stale stride=4 comment in dt-bindings header
+
+Link to v1: https://lore.kernel.org/linux-arm-kernel/20250804100219.63325-1-varshini.rajendran@microchip.com/
+
+
+Varshini Rajendran (18):
+  dt-bindings: iio: adc: at91-sama5d2: document sama7d65
+  dt-bindings: iio: adc: at91-sama5d2: document nvmem-cells
+  nvmem: add DEFINE_FREE for nvmem_cell_put cleanup
+  iio: adc: at91-sama5d2_adc: use cleanup.h for NVMEM buffer
+  iio: adc: at91-sama5d2_adc: rework temp calibration layout handling
+  iio: adc: at91-sama5d2_adc: add condition to validate calibration data
+  iio: adc: at91-sama5d2_adc: remove unnecessary casts in of_device_id
+  iio: adc: at91-sama5d2_adc: adapt the driver for sama7d65
+  dt-bindings: nvmem: microchip,sama7g5-otpc: add sama7d65 and dt node
+    example
+  nvmem: microchip-otpc: add tag-based packet lookup
+  nvmem: microchip-otpc: add emulation mode and OTP access validation
+  ARM: dts: microchip: sama7d65: add cpu opps
+  ARM: dts: microchip: sama7d65: Add ADC node
+  ARM: dts: microchip: sama7d65_curiosity: Enable ADC, DVFS
+  ARM: dts: microchip: sama7d65: add otpc node
+  ARM: dts: microchip: sama7d65: add cells for temperature calibration
+  ARM: dts: microchip: sama7d65: add temperature sensor
+  ARM: dts: microchip: sama7d65: add thermal zones node
+
+ .../bindings/iio/adc/atmel,sama5d2-adc.yaml   |  22 +++
+ .../nvmem/microchip,sama7g5-otpc.yaml         |  28 +++-
+ .../dts/microchip/at91-sama7d65_curiosity.dts |  27 ++++
+ arch/arm/boot/dts/microchip/sama7d65.dtsi     | 131 ++++++++++++++++++
+ drivers/iio/adc/Kconfig                       |   2 +-
+ drivers/iio/adc/at91-sama5d2_adc.c            | 123 +++++++++++-----
+ drivers/nvmem/microchip-otpc.c                | 114 +++++++++++++--
+ .../nvmem/microchip,sama7g5-otpc.h            |   4 +-
+ include/linux/nvmem-consumer.h                |   3 +
+ 9 files changed, 404 insertions(+), 50 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.43.0
 
