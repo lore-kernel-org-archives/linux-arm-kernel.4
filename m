@@ -2,108 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B93A606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 06:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE37D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mlfh9vdC;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2hfatLm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4vEnyIM7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T/yhOd3c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BQAQv9xoXL3i2badA2pK98nw1/tb8msGhkgknH4BVbI=; b=Mlfh9vdCAlizlz
-	Zs4pz28z1K2ae1PaAMrNh3DNdB6fizLx9ggenhPz4MrPCMZWrDypgisR0tFS1+TyXsadbCzoPsbCu
-	Kp8BCvbaEAH6rRdaQh+lrP35t3ilpa/MSDtKdkXW8s7bTUntec57wSYYtGinDn7dEqzpE3trUjfQX
-	4QghvN2HUvnGY5NssXTUK+3LcYIL7G8tizFZaHPjt1eMQb/apNvhCZGEea3NXQNI2p7a33tXuQNhx
-	UgGNg9E0PlnRvXoNQBREvwm4KMC7mk5xGa8jcWY6uCCRRXpKS3cvgwej6b+0tQSHIP3A4OkD/pGeV
-	T96kooZIFN+u6a8qwkNg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=CtwMpfDBbE/0aWDmvzXsRMwo+/rVzDx4bEe8MBUP2jc=; b=4vEnyIM7fiaLc2FnF0ktogOkkr
+	ypuyl/HydecKqYQDfR15Zzfvu1Nr9W61QvpuW+OZ9hLIdfOqZXwiCgDNZqV5XtBZKkYqVBWQX3Ui3
+	S7o8l2zzvZtmTqof6+2W7Ku2NGrRWVCp4zZg3tbeGDasKLfylJqwIC26rpWvY40wyA/+vVF7SvT73
+	5tvtj8/0iGYsK6Dp8VGq9ZiQExU17j2N5lzovSMC7Eelw7tjp7Olnw8voNIt8VQVrrJ7ZgEXKWPy9
+	/CWtGs7YrC/p35wP6/1T/+6rCzgyEu7tYEMzYjR3Hq9gHxJPNG5trP5zBuJiSZKyf7PaWv5QOQ/2+
+	4vJwVeyA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdn7-0000000ANuw-263n;
-	Wed, 02 Dec 2026 06:26:09 +0000
-Received: from mail-oo1-xc2e.google.com ([2607:f8b0:4864:20::c2e])
+	id 1xYeL8-0000000AScd-1pt1;
+	Wed, 02 Dec 2026 07:01:18 +0000
+Received: from mail-pg1-x535.google.com ([2607:f8b0:4864:20::535])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYdn4-0000000ANsn-1fe6
+	id 1xYeL6-0000000ASbD-1BjH
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 06:26:07 +0000
-Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-702fd86d674so8580689eaf.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 22:26:06 -0800 (PST)
+	Wed, 02 Dec 2026 07:01:17 +0000
+Received: by mail-pg1-x535.google.com with SMTP id 41be03b00d2f7-cdba1bbde0bso4996378a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 23:01:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796192765; x=1796797565; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BQAQv9xoXL3i2badA2pK98nw1/tb8msGhkgknH4BVbI=;
-        b=f2hfatLmaZAG0gQ3ZEx1rAUUDX2HHkqs84x9Cripcgt8n/6xMEM+J7IbD3bJ4J0oZC
-         7/slJmO9NLe1tEwLvUIob5SntaCya+DZCSNRFJ2wSIvdYRXaRZnohA5zisoEps5UIcGG
-         x1NthKHcMCfBzsRyRMFm83Xzb9EP4yu62a8IBq4zoQn1x9HlSu+k02a/rKLgAG7lafEm
-         dLsBCkiWnWvLAia6TtwRM9Qk6K6SFyaZAs/eaLrovNV0SBQmq/06/aKfRZp+JI+Edc4s
-         v771GZd0rx1fre54GNp3N7mwSCkwotdxjUOQigtWU68tbJ95KKHkxG9P7B2VXdJiyN7b
-         BdRw==
+        d=gmail.com; s=20260707; t=1796194875; x=1796799675; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CtwMpfDBbE/0aWDmvzXsRMwo+/rVzDx4bEe8MBUP2jc=;
+        b=T/yhOd3c5bLIPrVeWKASexSTR7qqYEpcK1tECI/p4Gct4wC8dbT6DVoh2OhnzEWMhV
+         mkHbibb8LqiYrCeRhVK7YuhRaI6s/FJU4LLqO80h5nKCzP0xWjf5lopllCqOzmnsC1hL
+         vPMoX3YnRmm/aLjsSV+xhcwYaN3FcAvM8q1Sw19GXYECjk9ktEu0VsBqGQQtuqwK7SyR
+         zfpSt8JuML80zsPAf4be1pqpV9hknWkbvK+CvyiRmSrYVXj0uIsnFQiXi3ZWR96tQTfu
+         lRqT7pIfoT5Sy7zsoog6hYR7M9VnRD5IBOds7TmeWy15H32dfYTPjCvVVVYMvVU7zJSx
+         kxqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796192765; x=1796797565;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BQAQv9xoXL3i2badA2pK98nw1/tb8msGhkgknH4BVbI=;
-        b=o8uF94u1lXLs65FCjMCLl4Eh3SNZqPwYfw11Owj3tHR9wHrT6Yu4N4cxkmzxMX77t0
-         0QKbfftwhPAoW+I1r2UdzoutLPVzXVDqN9tkxrq0iz2DUGFn5xmJ0YGLeVhPsThzk4iV
-         Ysazcp4meVhEBr50Gnlfx6N6toD8/YcttxZZ6sQrLBZU8wOEi4CwHrGIgbzPOBkIdaml
-         LLBA2bIyWrNfGm0hVAKqn+53P5YRBv+Jd8mbtiUXtTiufFRIkldqlLkYXKWqQtLCKEym
-         kx4S3ia1mWaQy/Iy3RWvt8Sju+e3/tc6OYDjaGSmh/xvRXYhFYjyOtX+ZmqpIcV49jhh
-         RFow==
-X-Forwarded-Encrypted: i=1; AL+hErGwYp0y60wbzZLU1cpzVQlFfUKSwqh2a85/hTIy93u+A8DZAmFUoutAFc0+oLRyERW43lNYMlfTnmotCd3Wqe7E@lists.infradead.org
-X-Gm-Message-State: APuU4Z/WvtT/ihvlVkRn2tkxNTy2S5vGyHp0N3udKuW7iGP3n7UAkTa4
-	5Cj4a2f2wG9baKHQV4d6Y00RIHewXJLAcjfsJ/QYsEOueWYPME9wZPv3
-X-Gm-Gg: AZFdTZdfkVgOgLZx/RChh7wOZXO6XCwRY2hIPMiB0hAtarYsule1MwCVDHvuZ5SBaGP
-	FrMuq3FEGiA2VP8UMDwKR7FI8hr4nFVBNJI2hEdlwA19dIWm+C1ijIhotddxkqzqUw/zlePY0h5
-	FNS0lyr/jnMxoDJU4NtQUDMPIL/wvZlhO7uV5HzUEi09ulkHNbIImEsqaVdiuKaz/2zlUOMxVr7
-	xUh+2yt7MMQu1zKtXSllR1zMlqtYUo5uv/10Iw+wG+f021DJTMCzIIu24a0pxIr78QT9UvF0Ifv
-	2qP0lZAjvbt81res0VCEC1TC1vyM0PbL3causeDmiTaG4TKtxgm15ADm3DnNef/mN1KRWaSUtGj
-	U7m9VqumeubvYyrq+Do4EBz5ROp80xSiunijkSnU0lsR+F6ELR9b+N/1Q80UxFopvfiZnhKvcNv
-	w1sGEPYRQI/00qA2zSiB+WWVo9LWHAcMQjAYIIemVDK23eFV8caa0fWIE3A7m0bVom80IzwPg81
-	VBm/4nS8thvN/xCZImWkejV5wKf98a4Elx+fmDSq0D9+6JQON9iHbCrds7Y6spTCqAq6+8O97pi
-	rgK5DI+cw5Ag18kWWwkJ2iPslIhJPBxVg2gBj7WoB9uJ3iG7F/ioqd++y5w7hlLHdrkQUm7WNFH
-	Jd+jQ5TWMnLih6P39BN/HKL/LWWSJ3Op9OkZnIC7f/tgaBv8PHe2rt5SBs7xYXG7NH3STvik0IY
-	RLuNxaeGEXCq5kUIMY3e9iHvjwLT6Al5ZXZt7fq3tIA+lsWiiP/sd1EA==
-X-Received: by 2002:a05:6820:1391:b0:71b:7e03:9d32 with SMTP id 006d021491bc7-71b7e03a160mr19502447eaf.90.1796192765317;
-        Tue, 01 Dec 2026 22:26:05 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d766sm33499846fac.2.2026.12.01.22.26.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:26:04 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 01 Dec 2026 23:25:43 -0700
-Subject: [PATCH net-next v3 2/4] net: stmmac: dwmac-sun8i: align EMAC_RX_MD
- with tabs
+        d=1e100.net; s=20260707; t=1796194875; x=1796799675;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CtwMpfDBbE/0aWDmvzXsRMwo+/rVzDx4bEe8MBUP2jc=;
+        b=zAJ6YQxQQ4HBWogk98YBo93sbh6r0DPT3OYS5+WgVgrwZ6b9WqHtKSZzk0+se/Gulj
+         qt147DVSgINrLmfzCJ4qbehUrrPq+xCPB9d9Up8no2nKcHBmFxsNXuUtIgkDOmxTqvAm
+         iA+kCHKoJvdBDhydwcxtszNbM6+xpRhs6TU1A/oj6RXsQdvWjnWfhq/pu+m3v1yVGojE
+         L+7AeM2JQiUoEguX2ZUR1kNGdJjEEV5TpB4biVsWhxnXopmy9qc31CiI4pBQDWuG+Mck
+         KP1GHOgLexKqoiWk6e997jlm8bOB7fEfTs0vkjSLX3hrJfj3cJsohaIomcsNJQAkW6Bp
+         JEwg==
+X-Forwarded-Encrypted: i=1; AL+hErFAMh03ndUgVTHPnn40YqM0jxsZRz/HJ8LziRaZJdSGs2y8QG0xCJyK0oQQIjxxgdFuHojDXtp1pLuee6j+oDXm@lists.infradead.org
+X-Gm-Message-State: APuU4Z901aTySURlFbayfaVNnvcvysphWVoeS6mZKRsUxb2zSjV+L7hd
+	Eoif2KQDqRwKAwhPSG/7d+Oa/hUVAVHuMUQY5JKPoldpH8Q51TN8Ymk=
+X-Gm-Gg: AZFdTZdtxQ8Dnqm/lE2EEMlAnZwg+vbUOBpIUQv7pSlWbwacHfHNQBWczuOhEvjSddH
+	WYX9MniZQyWNybrLsTLxDmp9jZkI6PUpsl+pMV6qwuhd1KfCUFMp0dw2CW2vgbTGWfxTuA05TgT
+	QoAj87TalSIJFGNcMTAL2bCiEBqfbfoqqshXWxCU5xveS5EubdOOLUY7ckEPGwDn4K2t+aHtL31
+	epKkuKZhVRn3+nHbkAf01nkpUzgkoeID0ODMm4hhGW575RC2xG5PNprm857HU5AkxSShW0OYjhn
+	Bmzco59J7Inu4fsMxR/llV+sqHkh1o/5y438RXiOK5MrlBds+LLgs7YtWLec6JodWT4rGx5lHcn
+	mqQ/oiOwhTFTKPztcDMbREutU08UHuOtF0oJSbCitIR6/TXMB8NvTykoh415cb2E/+eXiIX7s/I
+	7oVnFwTL6R/tbghyvXr9NHDdrF9UQJac8FzxcG1O7Z7rHccTYbfR8myv7y1Ou6venb4hV6S8rS/
+	JsRFtmEM7B5GtZVByJCpsGiH+39UD0AwlV4WjVL5Zfj9lnUL6D+Ec5ssdakTMKnWaEURQDsI+O1
+	0TSoR2mNRSt590D1zm6Dc8qmvtwFpewZ9at3Gz87hC7fEhfRs8YbF3mQKG4IlocXNn6e
+X-Received: by 2002:a17:90b:5109:b0:39e:21a7:5df5 with SMTP id 98e67ed59e1d1-3b41c92ca38mr39742435a91.24.1796194875008;
+        Tue, 01 Dec 2026 23:01:15 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:cd04:33e8:ca6f:ad5e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm45824244a91.14.2026.12.01.23.01.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 23:01:14 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Georgi Djakov <djakov@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] interconnect: imx: Hold a device reference for main NoC QoS
+Date: Wed,  2 Dec 2026 15:00:45 +0800
+Message-ID: <179614499784.318.14935344223464085211.imx-icc-v2@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-submit-sun8i-rxall-v1-v3-2-01aa6280e6ae@gmail.com>
-References: <20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com>
-In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com>
-To: netdev@vger.kernel.org, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- LABBE Corentin <clabbe.montjoie@gmail.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_222606_468642_490F6F4E 
-X-CRM114-Status: GOOD (  12.70  )
+X-CRM114-CacheID: sfid-20261201_230116_327535_7BF6D144 
+X-CRM114-Status: GOOD (  14.17  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,29 +113,38 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use tabs to align the receive mode bit with the receive error and
-threshold definitions in the same register.
+imx_icc_node_destroy() drops the device reference held in qos_dev. For
+nodes found by of_find_device_by_node(), the lookup supplies that
+reference. For the main NoC node, imx_icc_node_init_qos() stores the
+provider device without taking a reference. Removing the provider then
+drops a reference belonging to another owner.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Take a reference to the provider device when assigning it to qos_dev so
+that both paths own the reference released at teardown.
+
+Fixes: f0d8048525d7 ("interconnect: Add imx core driver")
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 2 +-
+Changes in v2:
+- Updated the commit message. No code changes.
+
+v1: https://lore.kernel.org/r/20261201183829.474c6efd48b8.imx-icc@gmail.com/
+Review: https://lore.kernel.org/r/aw71FFXhTWEVqUm0@SMW015318/
+
+ drivers/interconnect/imx/imx.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index a7e4fca50141..8377dc798537 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -197,7 +197,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
- #define EMAC_FRM_FLT_MULTICAST          BIT(16)
+diff --git a/drivers/interconnect/imx/imx.c b/drivers/interconnect/imx/imx.c
+index 9511f80cf041..f930a947a622 100644
+--- a/drivers/interconnect/imx/imx.c
++++ b/drivers/interconnect/imx/imx.c
+@@ -124,7 +124,7 @@ static int imx_icc_node_init_qos(struct icc_provider *provider,
+ 	struct platform_device *pdev;
  
- /* Used in RX_CTL1*/
--#define EMAC_RX_MD              BIT(1)
-+#define EMAC_RX_MD		BIT(1)
- #define EMAC_RX_ERR_FRM		BIT(3)
- #define EMAC_RX_TH_MASK		GENMASK(5, 4)
- #define EMAC_RX_TH_32		0
-
--- 
-2.53.0
-
+ 	if (adj->main_noc) {
+-		node_data->qos_dev = dev;
++		node_data->qos_dev = get_device(dev);
+ 		dev_dbg(dev, "icc node %s[%d] is main noc itself\n",
+ 			node->name, node->id);
+ 	} else {
 
