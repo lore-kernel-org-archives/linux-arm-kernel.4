@@ -2,105 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE896606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 05:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985B7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 05:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=25kxpnp7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=S0WZ4iKB;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=RVnoYzTE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JcXQitHL;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=BKhvzjVF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7KLS5XM1XcyAwhaM2hF9rMYQrcNj39mCUrUpwF4hF6Q=; b=25kxpnp7h6s6+/
-	6OY1E5ebIhodsC0Klbh3ucd9oNNz9aAIgyjkh/2PxGgqamsq0p6kGZDkd4qBZxVxq2feqLa/m1gPF
-	wSJNg/FrOkpa1JzIse61/9WvJqGdY2B/Jq4H3qOS6kH6AeEGcqiAX4GKjtIzqa0eSORLmaYBL5VN4
-	LriB13+d+ozD7FRNRmq091M5TuOBfbtSF2ostORkU+zWM2ueqeA96YjFedWL97s22KLCTvG8Y3Uon
-	d6D86sc0ZNSTubfX0w9ttYywNsdDSY5ivxxcHT8B+z6+7tW0/xCQo24eRUXQEBb35vMjM8d5Zg/Go
-	6IxImWugPZTklqskynDg==;
+	List-Owner; bh=bJ0Hs6LyC7IfnrP/h/HjxSeJ4z1YZlTxrl2IYAUDTiQ=; b=JcXQitHLk2R+3I
+	edGbscYZSPuGbrVRCTLwqUU5zAKmJjDMv6knfuaAC8jXkRn8LWQRVOj017UeqBpBBToPnvSSLYIP7
+	SY4g5lzmTbi1cnLgCXXtDRD2dBwC/q6aS488UyebsSbhNZhp6QRI2uJcGu/E5Inyfm/8wztUiEPbU
+	mEaCeE9GpBfz2VTRaDYX4rKXdtF2buMQUjKEsE3VBMvsQdhDKLOJd7hsfgjNmzQDVRnEUkqTLmiu+
+	RDr99KBkxkU4XrIOSbVcLT9/bXNZ0W1L5/8kEDqKyBjT/xwPNCo/YXp4Tt+vg0kRe8VdYCvXVoRHS
+	X7xyR7aNyxvEdU6fTY4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcTV-0000000AFUe-30oF;
-	Wed, 02 Dec 2026 05:01:51 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYcTZ-0000000AFYg-1l8k;
+	Wed, 02 Dec 2026 05:01:53 +0000
+Received: from mail-dy1-x1361.google.com ([2607:f8b0:4864:20::1361])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcTI-0000000AFKE-0DSY
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 02 Dec 2026 05:01:38 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=7KLS5XM1XcyAwhaM2hF9rMYQrcNj39mCUrUpwF4hF6Q=; b=S0WZ4iKBQdsGaW84a4axfKKhmi
-	hG3LUpwO0MEOddFiRhlTrund1GgEeOhPHUPbdHh4RKOKbDKpdjJQgKPB0H09fq2nQb9Eu+abuEtZ1
-	oMG2tfy4rpLAa2my2vTWoce6JAREcIGSYEcHL0BPQSLFgh+In5tsWU/S8EYFOLCdW/U4wEu6OVMwd
-	Kbokl/JRkQbbeIi+nc3YnPxfMgCpZPbKVh6bM8QaoTJK2wRFAtPLHPKIurejicpWZrozRqjW7kzUW
-	6tKerXiJdW8aRsGD4TpAElmAy386cInd6S9sDQD4HwrOrtMqB7RO85nwFA5VbPahWtWTi6Sn/iePC
-	0O617+ZA==;
-Received: from mail-dy1-x1362.google.com ([2607:f8b0:4864:20::1362])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYcTD-0000000BoQY-3Yk5
+	id 1xYcTQ-0000000AFNG-3axs
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 05:01:34 +0000
-Received: by mail-dy1-x1362.google.com with SMTP id 5a478bee46e88-385c497bf94so993996eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 21:01:30 -0800 (PST)
+	Wed, 02 Dec 2026 05:01:49 +0000
+Received: by mail-dy1-x1361.google.com with SMTP id 5a478bee46e88-3282db206d3so438644eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 21:01:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796187689; x=1796792489;
+        d=1e100.net; s=20260707; t=1796187704; x=1796792504;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7KLS5XM1XcyAwhaM2hF9rMYQrcNj39mCUrUpwF4hF6Q=;
-        b=cOX9MfiHY7VXQp4u9Cj5vpk7z5pzjH9mBrTKbBTjwID6PTUHsFZc+UPiMUUEBJj+bH
-         iPIg7oCtylrMthX9NeE0yvhVyC3A5AY9BwKkZN3jjbM6co88XyvZLExj+3rNF2V7k8o5
-         Jnie7/VSWxcNYb8tplhx8Bh5iDTvoJLBbub/nZbFpRgGt8VmLQwjKPGxhfd/m0zM9bzd
-         KGjBcQZkRwl+cK7pNpkPrLnElNsP2tey9A6HERyu2GDu9aCKns2P1ogGNX2TwbC+I8y5
-         CUUHrtosno6DoH7uoUFQSDj6c2jjA9Jl7zuy9sDgon7X7084x13PU0Ve3qYws0HzyJAC
-         o42w==
-X-Forwarded-Encrypted: i=1; AL+hErEAEfhcd4CpGgT8PE/U6VOzLZAnH7+rVmXqGMRGx6DCpciGS5GZYr34OtJqr2oO5W5G0QaE9wGoLwfKRF1acbov@lists.infradead.org
-X-Gm-Message-State: APuU4Z8uFschDDRTRlVRjyQYsoZ2kl1slADAqupnFG6TmKOvItD877ew
-	k0Hpvl0zK9gcFLyy/ur4/nT/wvirlcKL7yJk88N3hEF+Y0w2BGFRkvhc6WEWFlDaSlSGwO89LXO
-	XhYHGJ91kUe5IwuI80aUp0AAAhATJBEBtDkktLRwR0PM8whlkcwbRnMplWmDr8ZBy8MEstDWErK
-	JJIiTBrqib+Tipai7bMJgNOJs0owjkwDIG7vwRbus2Q/rHPt2OwfRzMelT5Ke7ynd4lZk9Zi3Lq
-	+0sR1VPVXYEw+C2TxunDKsXDwDyANMNrCQ=
-X-Gm-Gg: AZFdTZcUo+DQGBQDda5AXfe3Vv4jBYjLCii/TKP9i6ofWtoB/CxSFHejFBzASLY59BE
-	bh78NVV8e9FlC2lI58pg4OE6YttshmTMRZ9fpVfu8h9KbbOva3Db8yQYGj1PBn1dGYliLsWe2dY
-	K44NWx/tkdwnIJFX4/X3r3iKr/omCxLsDRMnsWoWGQgiMuE5RCQ1gL9SciDoKg+5KEzZl420kle
-	CVRuTeEMh2ALh1k1yqrXudtmDTge9CZULAJINR2dtMFdDSMoFLoRFLR2xRPM0KDMg9hhVVGW9oB
-	R+c1z7r5wMzaLRPpNoQVC/N9zFmkjdPJsZQ3w8er4BRT81iGMvXdC9B3FQjkRHdxGZ9N2lYtVTS
-	ot20GSzxy6XKUpaKAoyAJVkn9KJmYgSnlWFK5X90MDdQPuztzTdewHpY7ZNhIbmB7kl5824u2ZX
-	Dokvg7UIm5WrRBdMkPrLQV/6aF0c/SOfK23Y25YnlQ
-X-Received: by 2002:a05:7301:1a08:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-3869f4ce1d9mr34739306eec.14.1796187689163;
-        Tue, 01 Dec 2026 21:01:29 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-385665f2112sm6429878eec.6.2026.12.01.21.01.28
+        bh=bJ0Hs6LyC7IfnrP/h/HjxSeJ4z1YZlTxrl2IYAUDTiQ=;
+        b=B7pjuzXO6RCTrZNEZQ+IMhKP47E5roKmixM/CStIrIT3paLKFxm2hPENyOzGtH6nL9
+         MF4qVCxnhxIfOGg8QgnMg+ihbtpp0z1bwpwWIctvSJKnB9DPVaww2PnBxIhN6RP6etJD
+         jmUH3m5IxhPmacunSjbH9cn6pC4aMnaogstPxpvRiPrK/OQxm06AyYj7HzNQjOOXkFRO
+         hkBcaK/zcaiSRl+unLrpH5N9T25JNNGQzqVYhmf4IvRXXqJHRLZZb4ZETGVyHFQxyUd7
+         PjSaDmoRfPj55rTz0uQ7IW0UlFA/pbbOVNCfbdQxs7bXSC58IgCQBCp3R7dDULzi6MIc
+         bLbQ==
+X-Forwarded-Encrypted: i=1; AL+hErF8Ffn/5SyKy4aKwOgRcdFuLGSnX4BR3Nyj0ufTWlQuklJWULOnNMR4LooECrVfTJCOrFeVhmcenKWe1lxxUYQR@lists.infradead.org
+X-Gm-Message-State: APuU4Z8y74qZ1sn6k7syaC+Mo4/uis5ORUJ6pw1C2KFvAA+NRuXm6paS
+	TmjZmehxx8j2tH7H5BZK7JhnxgqsMmStBojh05cuzrJOoItOCfpEzf++ghNiB6Ji6DPXwDeBhKK
+	4DnH7aXs7nberuVanXiCUK3X7g2SOmUVbR5qcnAxJTddAKH2F5cEHe6crbXxKhQWzZ/zOmZi4nL
+	piwZlC7Wd6B9gqHsrNqwGHrT6u2mZNBd3KEEqIWrPeY6usEcCFnhPqlEq6z89ByWbywCK8tqeOr
+	3/1gnqGt/FUkl89T7gNX9Mtyx5FYaPA6gI=
+X-Gm-Gg: AZFdTZek+3fYs5KakY8kjmwz95/vPR8JixmDlA2RIyGR3MX55xBsMU4iN4Jnzn1V/oe
+	8PHQKFgmOf4JQLcOdo6X4wx56XWRSGH5LsU2nWUEQPHG6KmdNrm3pGJA3RRzm6SSV3pEzCbvoGx
+	1fDE1gHG2USdmXMgFuz7btwaRrUfQbXOcpINhmouMX4fTwt2AQfy7btkMD2+LRHVXju6oQTO8Py
+	2iQehLRTOF5d1NK4otD8MPAm0gfc5mvruovYR5k1Yx9kSH8PpHwwajdimVRPorVxVdStMAIhk8K
+	Ar79QtaD4/rhbTYNECENEInNzzj4awNK2cGb6a1+6RGBg34hQ4oQ091RgEa1BWUp4/3w4C1TBw1
+	nzGx38hWrb90PeVGcHAgNNhl+19mp4LOvMAbDX6JTyAfn5UOLTxKfKHyyyknGsMCXB7tpSmTScK
+	mPlwGgf+BsgYem1fCtr6X/OULVmHmunTDH/Ni+5K/qYBc=
+X-Received: by 2002:a05:7300:2290:b0:379:24d9:cb98 with SMTP id 5a478bee46e88-3856925c033mr42676099eec.0.1796187703787;
+        Tue, 01 Dec 2026 21:01:43 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38567cad5a7sm6242011eec.24.2026.12.01.21.01.43
         for <linux-arm-kernel@lists.infradead.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 21:01:29 -0800 (PST)
+        Tue, 01 Dec 2026 21:01:43 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9210bbc04abso238332476d6.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 21:01:28 -0800 (PST)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-54af6c38092so150026421cf.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 21:01:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796187688; x=1796792488; darn=lists.infradead.org;
+        d=broadcom.com; s=google; t=1796187702; x=1796792502; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7KLS5XM1XcyAwhaM2hF9rMYQrcNj39mCUrUpwF4hF6Q=;
-        b=RVnoYzTEtjKqlGgCZYh9rjH/xml/Xv1QsqfhKlAfySWz2IY0QI+vUY86ZSfhMcDeHq
-         Z7u6p0y3TXd+knYUBtCCsGuqOqSBiDXC49a4Sj6xU1veXmzC79n4qwd0thcqPTydPZeK
-         Pk8dFzsQxlAMEwVscWzyVKPoaJeawA8kedvYI=
-X-Forwarded-Encrypted: i=1; AL+hErF67SOl09hGWf9dd3l6nohc3/tFtwnMxvZ1IwXgkyv5sAH8ucKWg1IjoLNLfe6xqSRoup88Bjpze+kUW2626+xX@lists.infradead.org
-X-Received: by 2002:a05:620a:40cd:b0:949:73f3:83d with SMTP id af79cd13be357-949ba9c6cf7mr7749679785a.20.1796187687627;
-        Tue, 01 Dec 2026 21:01:27 -0800 (PST)
-X-Received: by 2002:a05:620a:40cd:b0:949:73f3:83d with SMTP id af79cd13be357-949ba9c6cf7mr7749676985a.20.1796187687197;
-        Tue, 01 Dec 2026 21:01:27 -0800 (PST)
+        bh=bJ0Hs6LyC7IfnrP/h/HjxSeJ4z1YZlTxrl2IYAUDTiQ=;
+        b=BKhvzjVF7FzcChQouBAEzlPLdyLYke4k42SWUOQ70/1rvQ7f0UV4oqAad/CW8v+Omy
+         /OIztK7k7tWvkGzH+ek7H3j8kuGbfktRS41omxvGsUzH6dnTUUfhAXM9Mjd0hmeSHEdG
+         NoDUW5t4hW8l3o8VhS9rS4XI6D9RgQFgrmCao=
+X-Forwarded-Encrypted: i=1; AL+hErFXYtOW/qxrnF5JxDWxSU22AZVbo4m+6AAPEmOcoz29gFzOE6Fm15z3d2t9xNOV+76DkC8jpGmMIwIcaDb4YJP0@lists.infradead.org
+X-Received: by 2002:a05:620a:1d0b:b0:93a:2221:5460 with SMTP id af79cd13be357-949baa018edmr6930774485a.40.1796187702124;
+        Tue, 01 Dec 2026 21:01:42 -0800 (PST)
+X-Received: by 2002:a05:620a:1d0b:b0:93a:2221:5460 with SMTP id af79cd13be357-949baa018edmr6930771785a.40.1796187701664;
+        Tue, 01 Dec 2026 21:01:41 -0800 (PST)
 Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bf848dsm344547556d6.44.2026.12.01.21.01.25
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb41c105sm3027794585a.39.2026.12.01.21.01.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 21:01:26 -0800 (PST)
+        Tue, 01 Dec 2026 21:01:41 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: bcm-kernel-feedback-list@broadcom.com,
 	Rosen Penev <rosenp@gmail.com>,
@@ -114,20 +98,20 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	=?iso-8859-2?q?Rafa=B3_Mi=B3ecki?= <rafal@milecki.pl>,
 	linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 18/22] ARM: dts: BCM5301X: Archer C5 v2: specify switch
-Date: Tue,  1 Dec 2026 21:01:24 -0800
-Message-ID: <20261202050124.4063918-1-florian.fainelli@broadcom.com>
+Subject: Re: [PATCH v3 22/22] ARM: dts: BCM5301X: enable GMACs in boards that use them
+Date: Tue,  1 Dec 2026 21:01:39 -0800
+Message-ID: <20261202050139.4064293-1-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261121002603.25254-19-rosenp@gmail.com>
-References: <20261121002603.25254-1-rosenp@gmail.com> <20261121002603.25254-19-rosenp@gmail.com>
+In-Reply-To: <20261121002603.25254-23-rosenp@gmail.com>
+References: <20261121002603.25254-1-rosenp@gmail.com> <20261121002603.25254-23-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_050132_208132_4C18D153 
-X-CRM114-Status: GOOD (  12.58  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261201_210145_795214_89668943 
+X-CRM114-Status: GOOD (  12.61  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,14 +132,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Florian Fainelli <f.fainelli@gmail.com>
 
-On Fri, 20 Nov 2026 16:25:58 -0800, Rosen Penev <rosenp@gmail.com> wrote:
-> Add labels to clarify which port is what.
+On Fri, 20 Nov 2026 16:26:02 -0800, Rosen Penev <rosenp@gmail.com> wrote:
+> bcm-ns.dtsi enables all four GMACs, so every board probes and registers
+> network interfaces for GMACs that are not connected to anything.
 > 
-> Use port 5 (gmac0) as the CPU port. No MAC address is described for the
-> board, so gmac2 would get the SPROM fallback et2macaddr, which these
-> boards do not set, while gmac0 gets et0macaddr.
+> Disable them by default and enable them per board:
 > 
-> The port mapping is taken from OpenWrt.
+> - Boards with a switch node enable the GMACs connected to the switch's
+>   enabled CPU ports (port 5: gmac0, port 7: gmac1, port 8: gmac2).
+> - Boards without a switch node keep gmac0, gmac1 and gmac2. Without the
+>   switch node, b53 does not configure the switch and it stays as the
+>   bootloader left it, so which GMAC carries the traffic is unknown.
+> 
+> gmac3 has no fixed-link and no board describes what it connects to, so
+> it stays disabled everywhere.
 > 
 > Signed-off-by: Rosen Penev <rosenp@gmail.com>
 > ---
