@@ -2,101 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABF4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A87606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 00:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o6kSmvdI;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Qa8y2Ylg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BieciCxd;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BpUDNVnN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=; b=o6kSmvdIvsznd/tKxXBSRgNWTZ
-	/ER5k1gHGkZENDLjKAHjouLqOjVqjdZZeKc5AMG4ZvoqgH4egPtKfzJuiyhBr1e2V8l8J4voXLRr4
-	RK/+3eBF0Eb6MzKG0PyNRF0EuAxVBLoTTXUN4b7LoVOY1ivyL4IWWFEc5x6Otpzav6Ab18PCj3LTN
-	rA62ShvRPvHPEszWXaLeD7CXn/3w62SWcV9WImb2hBnGfxS8fnGLcoATdR5j2xkU7orVbWg3nmR7q
-	d/hwXr/XzZII5SbSKJwJQRxhlDzaYCfJP1/tNfUutOvdLTrpBzYm+TVoaThjm3ZQt9z+DLQ16D7xo
-	Ymt6nkhA==;
+	bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=; b=BieciCxdCU6w1knKMhu7fK6wTK
+	xuxcR93nmXviV/N1rq0wbOIApndQD667+yNf33cSjVe8bQmW1JJWJcRZZWB34UIy3jMwTvh36GGnZ
+	QxxclRVrDO7V3qAv/y71Y+n+4TwllAbXOmWTKCRRsxpgqu6t4C1I+waHM418GrLK41dPU+yOTVpoJ
+	8EBrXkTU6tquqw5J5sdtQODRtgzv4ZEm3y0m2H+5H4MZhNq0JT8RT7aKmALQqpHWDJ/QEXkkvxQdY
+	WaZ0L6Bv0Z9SCHYUjlQvMeoHSx5HhgNI6lBqawWc1vQFlnIFPkUh3LDTRl+wg4gd9fbbgsrNYZ5Su
+	wEwFxNZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYCA-00000009l3Y-3d2E;
-	Wed, 02 Dec 2026 00:27:38 +0000
-Received: from mail-oa1-x45.google.com ([2001:4860:4864:20::45])
+	id 1xYYQx-00000009oLC-2wre;
+	Wed, 02 Dec 2026 00:42:55 +0000
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYYC8-00000009l2D-0UKI
+	id 1xYYQv-00000009oKX-1KF5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 00:27:37 +0000
-Received: by mail-oa1-x45.google.com with SMTP id 586e51a60fabf-4ab90cdf747so15447310fac.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:27:35 -0800 (PST)
+	Wed, 02 Dec 2026 00:42:54 +0000
+Received: by mail-pl1-x632.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so4895ad.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 01 Dec 2026 16:42:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796171254; x=1796776054; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
-        b=Qa8y2YlgiLEaOrb6DShT3upB3pylu0/B2pQvGJYjq83neWlZ6m0EcTb868M4NmK2vy
-         X/dSRytuHr1rvXgoxgiLVKWpWB51p6ssZ4e83SB7fJatKpAxZ9pRariFxRD4o0XJX/pO
-         vUqQgbblzixzTDwpO/qxPZjsqIZy/pa/eabDPGXBWDdxToJMSnmHCPjZf5mZjosaAlGX
-         B6sI9Qcnyow9i3uqfvEROiE0SoyX0wT0pxLvsqoqvxg1TSgN4iOBt/QoCtYtRHWF3nLJ
-         Z98lW/wRRSDFoKUuCLsBVxIyTSo9/Jxur/7XrO69S8hvonr+I69B6MpwLrygrjKG/UL/
-         ZUsA==
+        d=google.com; s=20260707; t=1796172171; x=1796776971; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=BpUDNVnNFtcZVhbs9pdGHcFNJeh2Z6dAqtfQRbt+50cKHzxWQBUzAphz89wc+WpsC5
+         lx5qccoXEJfHUpZfoZSmgeUx8FmLflo/oeZEviA5DF+1NyX1PBo9Ar8+iKmAq0V10VzJ
+         TUHAsb8kR3kJTALFnIvSzs8kzOudAkqCbf1YgBiJA6Lh2vW34oNb5nJXsKs6MfWGO7Pv
+         2QwSWDBWqapTb8iyTSxUE5nJ8LA8jXLRc22mOfa58kwJ/lIfgauMbFixR9ehxb+9MXMW
+         SqlGp9VY+kpJgpCY1oMrNd/q7d22i23vGiI9qzDPj2GInuPNUMmnIO/Hj/3ggEwPiXql
+         efww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171254; x=1796776054;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
-        b=Fnl8ds2ZgN5EovPvlBsuQHOMV4ItL4kQwSj5dO7R+alGTVuuGkW3x3tUe14JkC6/iX
-         TjKL80P9H8lvIXyWe4+tlHkj9Be0o6amdeQYB4Byg9G5fDBJTCb1dUuznO580B+Q8dgL
-         lExT25Uen8Sy8nnpDmgpXfSNK5fdYY4J/aTE0LmzOj4tqy5ZD2Kzz2cbdzDzoHqyylqG
-         jTQx5bSH2CepllukfQw88onkqIXpbIpPZhEOna/aHIvyyfp1/Rufhi6uexqZ/Urarqum
-         3gXovZv0EY3I9sv9p97sPqsTY36s1XjS4oiYzDCft1OyLF7abGy2+3YYmgiWiJw2cWlD
-         1DVg==
-X-Forwarded-Encrypted: i=1; AL+hErEher3Ev+Oqwus/PRa/sYglJk8xzx5rUerGV7IcYpfPMVueTmlfT8ja1HgVxmMyZjj+Yhyq4lAuhOJYq9Io5pvR@lists.infradead.org
-X-Gm-Message-State: APuU4Z8bMB3NQNfNQ2otccztMMMieTgQJAHO8gael+mIA6C0g9U/hglf
-	zYQ3f+55mrRG3EK7EMjkaSOAYHMTkXHXIl+gxZi89weXGpcLGTAuw5WaFpRP34IpZWlLqlQcFYI
-	dzgscDOzVekIBqTY6m9975K1uSg==
-X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:a4a:b0:3fa:c74c:756c with SMTP id adf61e73a8af0-4014e45e611mr30249926637.35.1796170827061;
- Tue, 01 Dec 2026 16:20:27 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:45 +0000
-In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
+        d=1e100.net; s=20260707; t=1796172171; x=1796776971;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=YEFv0v4ZMBeXTCRSwZ1uEFWj1P6rnidWkTO6kmd8DAH7XroTT2vR2y6ykKuSpBfcD0
+         Xg44BTngsvZ78PG/NXtfD91M2c6sbJPd41HPbaS0jPFUJx+s35uCifRasnp3GGgbmta0
+         gseIbTirZisBk6hwkgb3mOt01EfwaZ6uJzHmyTDUR9nlBlQjvKu6GHpW9s0ZBBA8ujmm
+         j37Cpl5XqnVxdNxEItKyeqiP8aXTnuKV672wBEoGKnRvuHet6pE+xYn/aX+sf7IWrXJB
+         t3tZBNk4RV01q1QBQaPUpI2VpQwxe+qYak/gs5fiDUQ1d+HcF9G49dbnS48UaLg6zZ+t
+         6hAg==
+X-Forwarded-Encrypted: i=1; AL+hErG8NL1bXsNPUp9rMjxH5oaFqNzRyM9hWyY8P9Iw/zd1VWqoEbS94BU5m8m4fFYwtwXjtxxeSFX6XHmyPhQWrK3j@lists.infradead.org
+X-Gm-Message-State: APuU4Z/M47eSySDYWFz1Mh9b1mwYtrXAf57VTVFBz2fDZvpYT1TrsyWy
+	lsWKhDI39yyiG3MXyyzjvnVL51PeqVmpng6IgXNK/I61QV4TvSYl/Nlm31iqu4K/NQ==
+X-Gm-Gg: AZFdTZd0Cd7jAj1rb/oVZgY0Yh4x2TPL9+q22uFKfotm9KVK+VFmXO1pFBORorpLaIP
+	ixnhpod6EwlarFe68V+qyax6OFS+YfVsOMJhfh5pDjBHO8dnL8FXcnC+qpEFIcRhCivheMrszlj
+	CiJbbyzFf9izkZizBd33hYXErXSXpsP1xAXvb/LOa5yagZgw+nGNawWq2G+o5LYmkXICWG57E/W
+	NQVPFzlMe6alyK4/vXMWBFASMFOvbfSjJ6uOQVosjvtBXz5YyeTuVOvw5DgRWiThEqLYcNFn4bC
+	rrT07OfPn66ssdEM0XqzUfsnjkLre3ma76ct3BCAnCDhuAes2yalr0Y7TrcJAOpjoc+mKz+gElg
+	ae5qY3svrQHS4I6Hp2LfBHoATl7pwVEtlyXM/nvwYuBJQJdfBcJC/AJX1T4cbUFfXREeFbwTA31
+	HiAO6S0ZhPPPpNWPkM0UHxHi+X3N3mFbQsFusJ92WaXsqXNquNPuUzoEWu5pT96BoA2X7ujTmtT
+	JaDjEbHtMeHxqE2dGK8pLQae4kEv2bzvbPxcFRNvRcHXfmimi37gT076MtWlzlQMZh9paqHDonh
+	BRslBILANpWgsZEeb2QgcmTKGOg3EqgoprZdMSKeD6W9YIoc7nQVczK7uZUx6/DjBlUrI2t2wRq
+	PbFHa5Ablo3EdKyW8mT/T
+X-Received: by 2002:a17:902:f705:b0:2e9:5a0b:9f3 with SMTP id d9443c01a7336-2f179e87feamr536635ad.7.1796172170958;
+        Tue, 01 Dec 2026 16:42:50 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d06ee37sm19897733a12.28.2026.12.01.16.42.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:42:49 -0800 (PST)
+Date: Wed, 2 Dec 2026 00:42:47 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Tarun Sahu <tarunsahu@google.com>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, seanjc@google.com, 
+	jgg@nvidia.com, loganodell@google.com, arnd@arndb.de, dwmw2@infradead.org, 
+	baolu.lu@linux.intel.com, Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, 
+	alex@shazbot.org, gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, kvmarm@lists.linux.dev, 
+	linux-pci@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, 
+	kvm@vger.kernel.org, iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	sagis@google.com, linux-arch@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+Message-ID: <aw9YIAbHd9zpuRKM@google.com>
+References: <20261110050202.529473-1-tarunsahu@google.com>
+ <20261110050202.529473-6-tarunsahu@google.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-11-suseendranb@google.com>
-Subject: [RFC PATCH 10/11] x86/kaslr: avoid placing kernel in carvable high
- memory when extmem= is set
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
-	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org, 
-	Suseendran Bhaskaran <suseendranb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261110050202.529473-6-tarunsahu@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_162736_153969_5FC34A38 
-X-CRM114-Status: GOOD (  17.29  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261201_164253_380009_90136EE2 
+X-CRM114-Status: GOOD (  15.48  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,93 +113,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Cold-boot extmem= switches early memblock allocations bottom-up, placing
-direct-map page tables right above the uncompressed kernel image.
-Physical KASLR scans all RAM without checking extmem=, so placing the
-kernel above 4 GiB lands the image and page tables inside carvable high
-RAM -- breaking 1 GiB contiguity, preventing a clean max carve on
-secondary nodes, or causing fixed-size carving to fail with -ENOMEM.
+On Tue, Nov 10, 2026 at 05:01:48AM +0000, Tarun Sahu wrote:
+>Serialized structures in KHO and Live Update Orchestrator currently rely
+>on whole-structure compatibility strings or monolithic version fields to
+>validate handed-over state across kexec. Any change to a serialized
+>structure, even an optional additive field, requires bumping the
+>compatibility string or version number and breaks live update between
+>adjacent kernels.
+>
+>Introduce a generic feature header (struct kho_ser_hdr) for serialized
+>binary structures in include/linux/kho/abi/feature.h. Each subsystem
+>groups the fields of its serialized structure under feature indices,
+>starting with index 0 for base fields. When a subsystem adds a new
+>capability, it appends new fields to the end of its payload structure
+>under a new feature index. Retired fields are kept in place so existing
+>field offsets never shift; if the type or format of a field needs to
+>change, the existing field and feature are kept intact until retired and
+>a new feature index with an appended field of the new type is added.
+>Only when a change requires a complete break in the serialized layout or
+>semantics that feature flags cannot handle, a new handler or format can
+>be introduced with an incremented version number.
+>
+>Each feature belongs to either a required feature space or an optional
+>feature space. Both spaces are numbered independently starting from 0.
+>In the serialized header, required features occupy the first nr_required
+>bits, followed immediately by nr_optional bits for optional features:
+>
+>  struct kho_ser_hdr {
+>          __u32 size;
+>          __u16 nr_required;
+>          __u16 nr_optional;
+>          __aligned_u64 flags[];
+>  };
+>
+>A set bit indicates that the feature is present in the payload. The
+>truth table for deserialization:
+>
+>  Source bit       Target            Action
+>  Not set          -                 Accept: feature absent
+>  Optional set     unknown or known  Accept: ignore or use the data
 
-Prefer physical KASLR slots below SZ_4G on cold boot when CONFIG_EXTMEM
-is enabled and extmem= is set, falling back to mem_limit if no slot
-exists below 4 GiB. KHO bootmem placement and virtual KASLR are
-unchanged.
+A real world example would be really helpful to understand this. What
+does optional mean here? If the bit is unknown to the next kernel, how
+does it decided to ignore it.
 
-Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
----
- arch/x86/boot/compressed/kaslr.c | 30 ++++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
-index 290153818d0f..73c672d6f2ae 100644
---- a/arch/x86/boot/compressed/kaslr.c
-+++ b/arch/x86/boot/compressed/kaslr.c
-@@ -33,6 +33,7 @@
- #undef _SETUP
- 
- #include <asm/kexec_handover.h>
-+#include <linux/sizes.h>
- 
- extern unsigned long get_cmd_line_ptr(void);
- 
-@@ -74,6 +75,7 @@ static unsigned long get_boot_seed(void)
- #define MAX_MEMMAP_REGIONS	4
- 
- static bool memmap_too_large;
-+static bool extmem_cmdline;
- 
- 
- /*
-@@ -271,6 +273,9 @@ static void handle_mem_options(void)
- 
- 			if (mem_size < mem_limit)
- 				mem_limit = mem_size;
-+		} else if (IS_ENABLED(CONFIG_EXTMEM) &&
-+			   !strcmp(param, "extmem") && val && *val) {
-+			extmem_cmdline = true;
- 		}
- 	}
- 
-@@ -823,11 +828,28 @@ static unsigned long find_random_phys_addr(unsigned long minimum,
- 
- 	/*
- 	 * During kexec handover only process KHO bootmem areas that are known
--	 * not to contain any data that must be preserved.
-+	 * not to contain any data that must be preserved. On cold boot with
-+	 * extmem=, prefer slots below 4 GiB so neither the kernel image nor
-+	 * bottom-up direct-map page tables land in carvable high RAM, falling
-+	 * back to mem_limit if no usable slot exists below 4 GiB.
- 	 */
--	if (!process_kho_entries(minimum, image_size) &&
--	    !process_efi_entries(minimum, image_size))
--		process_e820_entries(minimum, image_size);
-+	if (!process_kho_entries(minimum, image_size)) {
-+		unsigned long orig_gb_huge_pages = max_gb_huge_pages;
-+		u64 orig_mem_limit = mem_limit;
-+
-+		if (extmem_cmdline && (u64)minimum + image_size <= SZ_4G)
-+			mem_limit = min_t(u64, mem_limit, SZ_4G);
-+
-+		if (!process_efi_entries(minimum, image_size))
-+			process_e820_entries(minimum, image_size);
-+
-+		if (!slot_max && mem_limit != orig_mem_limit) {
-+			mem_limit = orig_mem_limit;
-+			max_gb_huge_pages = orig_gb_huge_pages;
-+			if (!process_efi_entries(minimum, image_size))
-+				process_e820_entries(minimum, image_size);
-+		}
-+	}
- 
- 	phys_addr = slots_fetch_random();
- 
+Thanks,
+Sami
 
