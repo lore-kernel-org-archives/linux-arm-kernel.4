@@ -2,81 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CEF1606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:58:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA1D1606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 22:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z0eRUfJk;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zbg7NoCT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PUpki5oo;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KNTAvbSv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c0NiT9onkTe8BLVg9leL6IzuAwnQLs6utQ+e8ZOqQEk=; b=Z0eRUfJkBlNFoixgWgjdqG9a/k
-	sBXykIFBfdvrXDOfqFPrTfQJLrf2c4fqTvrA/2RcpNiwgNdH/b2dXk5HPDTdJLtprIEYzNKMS7KdI
-	4WxR2Y6JgDpBFKPWzabuXNqUftVYyuW+U5tcSLRlb7LcMLNlWg2hJX8LOQEfx+RPT40APzQZ6a+l3
-	qejPsQxHoqFnW3vXybrOae1i9Snb296xq+GC78ey/rxWJqB2NJ0zkl4m/M7peOCYFtXqhzqfQNFcd
-	7nEJKneze7FDgUXGG/DofqOqlwguqw8Ii0ectp6a/QOtpC37op84UY6Ro9gYJnO1j7m9YD3UxFlGJ
-	+jq8ivgg==;
+	bh=RdH4/T7M/1g29Xj8IkegW4bVDDibkcOXVI+IclMcBgg=; b=PUpki5ooVD4mPIOEmLe5fIClnR
+	0XS68dfIz+01o2j73CbEc2f/Ph7SRAEfnfhQoEzRKSLhdBRrRcMqOChaHovK7Bzpbm2m+4PdkyYSQ
+	UKBZLaQ8LeUqp5UTLiSzfxDvtTcZyyRpgd1Pti9UrplK8EhhVc3dWgAvL/A0LihBsiFmmVD7LaL72
+	MEWnLR/lrdm/1jFQboKCtlxTmfPOADdZM+TRtvWRLE27FwufZ0WH+WJThujq0WgO7O3aDBm6Lx0yD
+	18vi9GLTZ7Z2xAVO4GsICsbdAg6LJvtpxv0ehEsCgcNIj9ZcP7au/VJfHmWfUXMBHGhIBrdFIqITZ
+	798yViPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsLT-0000000CtXv-18He;
-	Wed, 02 Dec 2026 21:58:35 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xYsNG-0000000CtsL-2QuH;
+	Wed, 02 Dec 2026 22:00:26 +0000
+Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsLQ-0000000CtW0-3I3i
+	id 1xYsNB-0000000Ctrv-0aEd
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 21:58:34 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 1400A1A18F6;
-	Wed,  2 Dec 2026 21:58:31 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C92B96075F;
-	Wed,  2 Dec 2026 21:58:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BC0CB11EA1DF7;
-	Wed, 02 Dec 2026 22:58:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796248705; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=c0NiT9onkTe8BLVg9leL6IzuAwnQLs6utQ+e8ZOqQEk=;
-	b=Zbg7NoCT0VOE1PHWjaGtxd7Dctv/CIWsVv2ftRzYQefDrsDFJCvVVdCaaxp2NqNb/KGvqR
-	tVXXzKNYRTECvPQjclGXMDjd0mUTwtzF0+2Ue6L3qjWZd8OoLr0nrz+xzcfapJUpXArlFV
-	HLthmKGgaMkY4JtnjjmvrStczfMlNZz49kC/QwUQ4zHfKjqr5q1gX83T4JilDYrRKcX1KA
-	vqk8sOw2xzuVM/CPeIe+7jVWxvpv4ojcLmfU4V/wfDyceBGzodvqmVeNoBkWmfPycpp5FQ
-	b6GQSkgLBfzmS4thzUgJGubfau6QDf4sOX4JgidM9qoiK7BIWzkBXI2IBjtz6g==
-Date: Wed, 2 Dec 2026 22:58:21 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Junyi Zhao <junyi.zhao@amlogic.com>
-Cc: linux-i3c@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-hardening@vger.kernel.org, xianwei.zhao@amlogic.com,
-	Kelvin.Zhang@amlogic.com,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v5 0/2] Add Amlogic A9 I3C support
-Message-ID: <179624868258.684967.7710688403578141754.b4-ty@b4>
-References: <20261119-a9_i3c-v5-0-6ec51f8fb59d@amlogic.com>
+	Wed, 02 Dec 2026 22:00:25 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r/wIKoFpeTchXyDYDYIYppfVto7IDmQXhNaDohcJRPYf3f4UOAglPQN35iKlWJiq68RcUo6zb04b3iaIDBujCAiLFEtU5sYom0gDYY0Q5A95UlSUrR9bhKq6XA0BZlH4NqGcup+KfUDc38UcBz8Zrp4x/2RjcQCr9YqI7iuSaJX8Bo4Jjxjt6R4U6FNCjswK8Z2c7b4lgajI2eHBQ0Lzvv4Wq4XbXggadLAKrOPI/whSLubVigo0+koT9lsMuLJ+pwxWth+BeUOLKbY05ikmNbwBpGvCve79vF++yIAjebWDh4Dhvfo3hdqPJt6RgjRSs5uGWNBs2l0vojYhv3nObw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RdH4/T7M/1g29Xj8IkegW4bVDDibkcOXVI+IclMcBgg=;
+ b=v+XS95WU1zhUfVhJi9pMnT9MrWrJR/no/6h0UaO1GpDM/NUWMnwz5Sm49ds0IzY1w/24HsuJ7gKWu9TyXiFLcqdpiRFPRdEKBcbbEx4B3FeiOXZScIFSwHuqP/doAj7q9WnAVYsScW/6EHL+K4t6T8cMzga7cYO6NEJEYZtaL1jhyENqIh3CtTXBaxx1RC4Ug5Ge3gPUyLKVLfZz4rGsgBv1o6hqGV1ijw0oXYjD+6PWNXolXKgPf0wuNlzYgUjiLNhHTmPileBsrRffE6kUfW9yLT7f8WVnU7cqlOvCY8YHkAEuGVpXGfB6J8LCbU3XDMAisdeWAftAUIg7/u+vyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RdH4/T7M/1g29Xj8IkegW4bVDDibkcOXVI+IclMcBgg=;
+ b=KNTAvbSvjx3lOme1RpkIF+UcouUBlBUY1hZP63lrx3ogef7W35/otS78ZRn9vMnKvburIi3h/Yxcbk+YCcsjIYmC2qAiVA2O/ZOlibjo9OdgAuh4jdEAMpJE7iwDU1rlUWDeWk8+7EcVm+PKDEpA7/sGYLNYiiGc2ObdBHZxnhY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS7PR12MB5768.namprd12.prod.outlook.com (2603:10b6:8:77::18) by
+ SJ2PR12MB8943.namprd12.prod.outlook.com (2603:10b6:a03:547::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 22:00:12 +0000
+Received: from DS7PR12MB5768.namprd12.prod.outlook.com
+ ([fe80::5d2c:ba94:5102:679b]) by DS7PR12MB5768.namprd12.prod.outlook.com
+ ([fe80::5d2c:ba94:5102:679b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 22:00:12 +0000
+Message-ID: <444f6c68-8571-436a-a763-f55e236bd472@amd.com>
+Date: Wed, 2 Dec 2026 15:00:10 -0700
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 11/15] dt-bindings: soc: xilinx: Add Versal AI Engine DT
+ binding
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Gregory Williams <gregory.williams@amd.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261118233211.4121361-1-gregory.williams@amd.com>
+ <20261118233211.4121361-12-gregory.williams@amd.com>
+ <29fc3b0b-1ae8-4939-8d4d-4bcebe80e4cc@kernel.org>
+Content-Language: en-US
+From: "Williams, Gregory" <gregoryw@amd.com>
+In-Reply-To: <29fc3b0b-1ae8-4939-8d4d-4bcebe80e4cc@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CY5PR03CA0007.namprd03.prod.outlook.com
+ (2603:10b6:930:b::39) To DS7PR12MB5768.namprd12.prod.outlook.com
+ (2603:10b6:8:77::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119-a9_i3c-v5-0-6ec51f8fb59d@amlogic.com>
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR12MB5768:EE_|SJ2PR12MB8943:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4e6d1b8b-a2ca-4c97-801a-08df50bfa34d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|261022105027099003|10067099003|56012099006|261028144727099003|261026121527099003|261021121427099003|261102123227099003|261022075727099003|261026140227099003|261009221227099003|261009223027099003|261009220027099003|261009221727099003|261009223327099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: C7YBdtkAK349ztn1JE9aDpVGRkmxyOXGHUqDOSyUvIGPkADVuuJjGM15IASDxeVRHJ7/aG9kOAxNr8EcmAGIZBhBoF0M53XulsvaewtiJvM/WJCIBPM2Q1eTpDLsKZmvh/tcECSZjT6822cDr2/Nsis6DCfbRiOcOWGJQAIzoii7LRq1fyXJ5LrfQ2ZQtpRkjeb5PZ9we0hmXf3D5KF2BTu08HVN0/WTVKkh8XoGPMwvFVJrTufF0KBm9mXkYUnBvYWfw3tUrocQLv4ypFeXmzREDeGlgSYhxNgNfb6mtCWoR4d+GBfI17fofO9Tn2cN9q1YVOtmn7f//sg91zoOWVxJnw1Jc/yjTpYslvMtyUW84rrJMyVLSBY8NzHXeLG8KTBA6tjItIz2Gd1ZNye+a1fo/kHhyVUHrrJjKNgZjTx9Eypr3Yz4fWKb2/Z1j2eihs1XroI9bZR2O8gYUg9Vt2cSPZ4AQvJh+tZimFo1yYDiGsFhbiStfOlraK1haX5/gRS+fPh4qHOZgiNKj9EZ6FGBryK0ihRGDJ5cXfKs7NV9GeavZ27dkYFf5Q+HNwLy0smx7NI1MMZa9i+rzzAL/cFC0Rds1uoPDR1QkYjcqYtxLPYwVRQJm8jz+DRMppzD
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB5768.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026140227099003)(261009221227099003)(261009223027099003)(261009220027099003)(261009221727099003)(261009223327099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TUJBQS90UWRJaTQwNzJhcld4bitlMVE4UVVVQkk3Nng1SWJOQnBQMEovWkti?=
+ =?utf-8?B?V2VlK213UE52TncxUlhyN0tEM2ZqZEFESG90VjNOU2g1ZVVKZm1yd0NkSmFt?=
+ =?utf-8?B?SGxjRkdUcnVpaU5HdUZVZElCeDNSRVMzZ3dibVc2Nloxb2tjVmwyYlZSbDZi?=
+ =?utf-8?B?aDB0enFRaFlvMmFMVmxtOVJxeVBZRmFiTDBpTlA0OUxsU0o1SmpxNzdGMWRu?=
+ =?utf-8?B?YXZCOGI0czRSSnRuT3VzQlN1aWkrdjhjdU41QUYwUDZOL2VyK3hPUVRWS3JL?=
+ =?utf-8?B?ZHZYcWszY1NGYmUzWFQ1bFlpd0hYd0lhbzVwVlBJa0ViaitRdUtON05nSTFj?=
+ =?utf-8?B?L2FTM1Y4S21LdVBuOVc3dm9BZ1NOYys1ZERWYTRtZ2xocmFUTVBoN0k2K1Y3?=
+ =?utf-8?B?NExyNmplQWRTTERrN1dmS21ZN2NpdHpjTjQycUZUdmREMDVYendqLzBEOVZK?=
+ =?utf-8?B?VlVvZVNyN0RLWkhIV3NtRUM2emp0M3NtNkxWWGZIMVpxY1lsZUhBSXJPZm1N?=
+ =?utf-8?B?Z2JVSGFCK2hxNDVYRW5qR2hUQnJkdFZyNnRkTS9hV1l4c0N5OXZZcW1GbTVv?=
+ =?utf-8?B?QlVObXZPY2JRVzdHVHprM2tTYm4wZ2RFSmVlZW5iR05aQXFET3ZtZktNdlJH?=
+ =?utf-8?B?NU5nSWxyY0JCM0lsVFVwQTNHdjd4cmJrcnhTRjNQeEJtRWQrOTVoYnc3dTIv?=
+ =?utf-8?B?SXNCR05CWTRwTytnV244NUhXK0VJTDNUblFJR09hWUlRUDlpNFFVRHZxalJY?=
+ =?utf-8?B?TzArZTcwcmRZcWJDR0E3MXdXczY5alNoc3dPakdIRW1KOHVQNGkweWlNZmh2?=
+ =?utf-8?B?aDh0Zm1GeWtVUmRkdjZrNFlHU3BoQ1BzSWRSK1dsV0VOcTlkRnZYRE9jU011?=
+ =?utf-8?B?TURzeTlkS0FZVk9LaVNFNGRZUm5vYWtzNGFUN3RvczMrdlN6NVhubjBLVFRt?=
+ =?utf-8?B?RmNJZ1V1QkNBSk1Hbk1mU080Q2MySmdyQzliaE41ZnNVZHNsTzJ0TWM1OEFX?=
+ =?utf-8?B?MU96dkk4SmpZVGZ0cFliODVtelM5Mzhlcm51Z2ZRY2tpRXg5eXZUSnpDRDBs?=
+ =?utf-8?B?UkdNTzdBdUdhbnBpdGsvM296dnBIelRjaTYrYWtEekRxcVV4RlY5NUdFTmtq?=
+ =?utf-8?B?NmFZSHdnaGc4YVlndmR6TStjRFp6K0JHS3hjTE9QZFRXVWZSZm15RjRLZ0Fp?=
+ =?utf-8?B?QURydU8zOFpWdC9qdmphd2dWMm83R1QrbVI3cENLQ0F5OS94bHBqV203YzNR?=
+ =?utf-8?B?R3JqTVV3ZEhwOXBpZ3RpR0lrZ3R0b1NzcnoySHpSaEVjYmNZc2p1YUFFbUwy?=
+ =?utf-8?B?eE04c2FsY3REMTloRzl2eklhNmxqVU1Ld0VqWHJ2bm5PODNXbjRQMzdST2lr?=
+ =?utf-8?B?UWhwSXZFSzVpTStNYlliQ2N6UHJldVJvL0IxbU11TkFkRWl6a0xHV1Z5Uksz?=
+ =?utf-8?B?OGtSOTg1cU1RazZxN1d4aXBEb0JvVlpNNW12SEFKdHgvcDdBdXZmN2V3eU1C?=
+ =?utf-8?B?N1h1azhXRnBGajQxSG9NVmhtZ01KZ1FnTHQ2YkRvUjJIbktWamRsUGJPSDFv?=
+ =?utf-8?B?SDN2ZnBqak4xdUFJektzNjloZnpjMHMxRnpuWWt1eU9SanNwUTI1ZDZEZkRF?=
+ =?utf-8?B?ZUZpZ3ZNcDNZQXVyQlZzY0J6Rjk5cHVlSG9jelhxcVBydFhZbGVzQjBYdG5D?=
+ =?utf-8?B?YTNHVDdjSm1VZ0Y0akp4bXY3UndIeXRDSXg0Y0Y3bzF5MXp5YnVYNW90Y25I?=
+ =?utf-8?B?Zi82RHdpRmJCT0l6MUNvMS9aZFREcmdOOVp0bS9KeFNUOEVuWmVqK3N5Rjd2?=
+ =?utf-8?B?U3Jtb0NGZzd1Q3lpdkpCeWlnWjdFMng1U0E1cjJYZ1BuZmhiSkxySjU3R3pV?=
+ =?utf-8?B?TndSNEp3WFRDbXAzRUVVNEtiL004azVlUktXWWZWSXNka05QTStMdGpqSUVQ?=
+ =?utf-8?B?YWFKMjNRYXYycFRxYkgxdlZZYUdLUEloMGtvQjVOVldmYitPdU5KdHgvODMr?=
+ =?utf-8?B?a2JtY3V0SzlxT0ZZU2xxeVY4ZUE5eGdsMjBwTmhvWE1BK0U1Q0FNOVBaZDAy?=
+ =?utf-8?B?bW1lbHl5Y0xrTzZkcjB6WE9Jd1MxYmwzbzc3MWN3ZWtRcmNvbVNFSlJLY1ly?=
+ =?utf-8?B?QjlCUk9wMHJ1NjlpSEFLaWU4YnI1ak9Qb1c3UFNyVFRkdS9PelMydkNrMnkz?=
+ =?utf-8?B?L2RLdlB5MUdQcUgvRERJQzdTMzE5bmtzSmhGOW01cXYwRFlMMDh6WlNDUFhQ?=
+ =?utf-8?B?cnMyUzdmcERuejdyYkVkOGp2ZGUwWDJzVVBmejQxOTB3RER4UGhlMFJ1cEdO?=
+ =?utf-8?Q?NbXG+HDAAO1cKqblYQ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e6d1b8b-a2ca-4c97-801a-08df50bfa34d
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB5768.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:00:12.1284
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0sFfbVx8INBsTvpIA2JFRMK9rOliqPLBvMSIZX9HaPMPBpVnh6aUYtkFpBzkz5Va3YyZZCDyc/gJ/HYQfVU/zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8943
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_135832_956341_FDC38C20 
-X-CRM114-Status: UNSURE (   8.74  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261202_140021_213608_E4345B0D 
+X-CRM114-Status: GOOD (  28.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,34 +151,145 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 19 Nov 2026 12:22:45 +0800, Junyi Zhao wrote:
-> Amlogic A9 SoCs integrate the Silvaco I3C IP, but their peripheral
-> clock setup differs from the original implementation: the EE-domain
-> controller (amlogic,a9-i3c) takes two clocks, "pclk" and "fast_clk",
-> while the AO-domain controller (amlogic,a9-ao-i3c) exposes only
-> "pclk" and derives its bus clock from an internal divider inside the
-> controller's own register region.
+On 11/19/2026 3:59 AM, Krzysztof Kozlowski wrote:
+> On 19/11/2026 00:32, Gregory Williams wrote:
+>> Add documentation to describe Versal AI Engine device tree bindings. AI
+>> Engine is a tile array based processor with many cores and local memory
+>> cache. Data routing between the cores is done through internal switches,
+>> interface tiles are used to connect to external sources such as memory
+>> or PL. Configuration registers of the device are accessed through a
+>> memory mapped AXI address space.
+>>
+>> Signed-off-by: Gregory Williams <gregory.williams@amd.com>
+>> ---
+>>  .../bindings/soc/xilinx/xlnx,ai-engine.yaml   | 61 +++++++++++++++++++
 > 
-> [...]
+> Soc is dumping ground of things which do not have clear function. This
+> has a clear function, so place it with other DSP/accel/NPU.
+Will move in V2.
+> 
+> Subject - you almost hit the bingo. Missing only schema and YAML for the
+> full one.
+> 
+> A nit, subject: drop second/last, redundant "DT bindings". The
+> "dt-bindings" prefix is already stating that these are bindings.
+> See also:
+> https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
+Will add in V2, thanks for pointing me to these docs.
+> 
+>>  1 file changed, 61 insertions(+)
+>>  create mode 100644 Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml
+>>
+>> diff --git a/Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml b/Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml
+>> new file mode 100644
+>> index 000000000000..6c97b5f0fb03
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml
+> 
+> Please read writing bindings document. Filename must match compatible.
+Will fix in V2.
+> 
+>> @@ -0,0 +1,61 @@
+>> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> 
+> Why not using recommended license? Why doing this differently?
+I will change to recommended license.
+> 
+>> +# Copyright(C) 2026 Advanced Micro Devices, Inc. All rights reserved.
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/soc/xilinx/xlnx,ai-engine.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: AMD AI Engine for Versal SoCs
+>> +
+>> +maintainers:
+>> +  - Gregory Williams <gregory.williams@amd.com>
+>> +
+>> +description:
+>> +  The AMD AI Engine is a tile processor with many cores (up to 400) that
+>> +  can run in parallel with some devices containing local cache (memory tiles).
+>> +  The data routing between cores is configured through internal switches, and
+>> +  shim tiles interface with external interconnect, such as memory or PL.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - xlnx,versal2-aieml
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    maxItems: 1
+>> +
+>> +  clock-names:
+>> +    const: aclk0
+> 
+> Drop clock name. If you have to use output clock name as input name,
+> then it's just incorrect or incomplete, thus just drop it.
+I will drop.
+> 
+>> +
+>> +  xlnx,firmware-device-id:
+> 
+> You don't get device identifiers, sorry. See writing bindings.
+Will check this in writing bindings.
+> 
+>> +    description:
+>> +      Device identifier as defined by Versal firmware interface. This value is
+>> +      passed unchanged to firmware calls.
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - xlnx,firmware-device-id
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    soc {
+>> +      #address-cells = <2>;
+>> +      #size-cells = <2>;
+>> +
+>> +      ai_engine: ai-engine@20000000000 {
+> 
+> Don't use your own names. It is not an engine.
+> 
+> Node names should be generic. See also an explanation and list of
+> examples (not exhaustive) in DT specification:
+> https://devicetree-specification.readthedocs.io/en/latest/chapter2-devicetree-basics.html#generic-names-recommendation
+> If you cannot find a name matching your device, please check in kernel
+> sources for similar cases or you can grow the spec (via pull request to
+> DT spec repo).
+I will take a look and change to something generic. Thanks for your time,
+I appreciate youre review on this pactch.
 
-Applied, thanks!
+Thanks,
+Greg
+> 
+>> +        compatible = "xlnx,versal2-aieml";
+>> +        reg = <0x200 0x00 0x01 0x00>;
+>> +        clocks = <&aclk0>;
+>> +        clock-names = "aclk0";
+>> +        xlnx,firmware-device-id = <0x18224072>;
+>> +      };
+>> +    };
+> 
+> 
+> Best regards,
+> Krzysztof
 
-[1/2] dt-bindings: i3c: silvaco,i3c-master: Add Amlogic A9 support
-      https://git.kernel.org/i3c/c/184d81af48ee
-[2/2] i3c: master: svc: Add amlogic a9 support
-      https://git.kernel.org/i3c/c/35ea0f2c13bf
-
-Best regards,
-
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
 
