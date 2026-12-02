@@ -2,100 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CF2606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:55:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924A2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3TSurzgO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFMwgF1E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TVmaq2v8;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CHI8f1qt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qbYCEhvWPRHBMWYnlOcAvhSzBDAbV6SfrakpCI1oThY=; b=3TSurzgOC80Sew
-	YBdJ8DVF77B8u7IG+CsjOEW2lNnY81EzAk8ROZx4mH7qGcq+FEzP6/NcFkQwb3fULxFHZMPjmpMgN
-	O9o1CcId+T73wm7b+cWsVilBySxFciCqChz73LzWuuYCeOGDw7eByGDr1KODPn8mQi3vCNaH1ZWtX
-	ViIPRsxuh2eMpdJrFYvF5uGYyLvsztrzdAwlKgUAdSBfC/cHsB5d5KY+fncKAm9jps+X2YF6y8Wfz
-	8AluOaBIPET1MdCppmlHLHuT0FOzODpUl4Oj55CstraTUK6T0GGJMRnp63AEAeLOH//2dWwaulKem
-	Ual8uGKpyKlfnDwSa75A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lyYe8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=; b=TVmaq2v8CDYb8Fh8ceh25setta
+	nlvF6Ln+qivMnzzCGuFeTbLRna5E67NE3DlS/j76om6qMdIUT+rVlkHddP1mKgQkOy7MEAHSpKKc9
+	bnZ1cIW0y8h/WljlS5FZD++O+SxcVIbWO39BmCcw9G6U9WYGlpCP9fmIeLwiwgn0/fEnNBSbr48Ya
+	dWsbrJ9SKzWh5ZTlGVTEh8Np4EWAIxTYML3YK0qhsA173TYEsWKd3I5Tn35YGzd+6eM3+XIr1cuop
+	GOGU7HKxR1UlKre9VReIjxGH4AysF1sSJXLb9dqJ6Nfd4GNJkd2/v5EMAz2N0vX8dQCKTA1TNVVeH
+	W4vyLy2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh6P-0000000Ax2m-2jHg;
-	Wed, 02 Dec 2026 09:58:17 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYi1Y-0000000BFKg-3j6q;
+	Wed, 02 Dec 2026 10:57:20 +0000
+Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh6O-0000000Ax2T-1ZCm
+	id 1xYi1U-0000000BFJq-2uAF
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:58:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D5ADF418D3;
-	Wed,  2 Dec 2026 09:58:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A461F00A17;
-	Wed,  2 Dec 2026 09:58:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205495;
-	bh=qbYCEhvWPRHBMWYnlOcAvhSzBDAbV6SfrakpCI1oThY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RFMwgF1Ey5h49Uy6Bq3/o0F1cV/c/47BZ//TXrE+zIe/TeaWwVMZnOETn41v/XdQd
-	 iUR5kxgI8tg0Y00biiNW8vTLg74awPbn0WcsDEndMUcA++7XPE9RNPjtXFN5Ehoo/g
-	 cDJaL9FR/JgZu4XckLOQOWCPW5X6CAYwdxbGx35tEjHgFM3gK7lWh22IMIQV7Pd7yZ
-	 i/+P/Thp0nr56rcG8r27zObM/wdTHgNISnOHotgDv98td1YjvuejAGs3xVPPLWIbTM
-	 w2+SKe6oRP2dHydfH9eFnWOIrs6RpXg0dZfyVxmBiZ+GGC0l+Ie2acu+j5biUMwCd4
-	 svM7OUcAFnM9w==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v11 14/23] irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory allocator
-Date: Wed,  2 Dec 2026 15:24:37 +0530
-Message-ID: <20261202095446.2029567-15-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	Wed, 02 Dec 2026 10:57:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=lyYe
+	8aFOTOQyE0d4ImvWz1u+bibDwqlzmbExnmCIPKs=; b=CHI8f1qtihevXj5MEsAW
+	jWYZ1vzN+GyWnuu1821qWgjkPwnusim2Tt04kKFRx667P1otXQvsXiEFyyi6sHWV
+	UGLe8RkpAzy3HjGvMZYpuOzFB45rWTLx8vk/IaoRTvB7pzDGYjo6ZK0a2XVwXAwO
+	9Wf+jQeYpD4J/EoDja1w9DVmAthqCRoEkk8a3Zpiee/DzFu7ABN7/JlW7oPAmjoi
+	sjsjEqAuKDy8m22jOwd0RE1OTiUl3wuy0YDTh70bt66EbXxDHrKW8B0kicFJpcQG
+	7QXIAe+hgJ0nun0T/GFeVqk/YW5+7184bSU7w2kGuIB9T7r5n8aBh2Jb+5Cf2L1/
+	Dg==
+Received: (qmail 716028 invoked from network); 2 Dec 2026 11:57:09 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 11:57:09 +0100
+X-UD-Smtp-Session: l3s3148p1@AGokgaRhCrAujnvT
+Date: Wed, 2 Dec 2026 11:57:09 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clegoffic@baylibre.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: Re: [PATCH v7 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping
+ support
+Message-ID: <aw_5hSNi7koCuann@ninjato>
+References: <cover.1796043912.git.geert+renesas@glider.be>
+ <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <080405b489d4fc780ad319cd09692ca33e039260.1796043912.git.geert+renesas@glider.be>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_025717_651786_CBC9BA2E 
+X-CRM114-Status: GOOD (  17.83  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,386 +90,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ITS command queues and tables are shared with the host in a confidential
-computing guest.
+On Mon, Nov 30, 2026 at 02:12:44PM +0100, Geert Uytterhoeven wrote:
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+> 
+> Extend the Module Controller driver for R-Car X5H with SCMI support, to
+> remap hardware power domain, module, and reset IDs to abstractions
+> (power domains, clocks, and resets) offered by the SCMI firmware when
+> running on a system with SCMI, and SCMI support is enabled.  Take into
+> account some peculiarities of the current SCMI firmware implementations,
+> like missing handling of gateable functional clock parents.
+> Support for power domains, and module clocks and resets used by serial,
+> I2C, and SPI devices is included.
+> 
+> Note that SCMI clocks representing hardware modules expose access to
+> Module Standby control: they are fake clocks, with a zero clock rate,
+> that can just be enabled and disabled.  Hence they are controlled from
+> the clock domain's start/stop callbacks, together with gateable
+> functional clock parents.
+> 
+> This lets us avoid putting SCMI IDs in DT, and allows us to use the same
+> hardware description in SoC DTS for systems with and without SCMI
+> firmware.
+> 
+> For now, it is assumed SCMI power domain, clock, and reset IDs are
+> stable, and match SCP FW SDKv4.31.0 and later.
+> 
+> Suggested-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-Route allocations through alloc_cc_shared_node(), which rounds the byte
-request internally and returns a naturally aligned linear-map address.
-Release whole allocations with free_cc_shared(), without reconstructing
-metadata.
+I haven't reviewed everything in detail but I use it for weeks now while
+enabling IP cores on that SoC. It follows the same pattern we use for
+handling the clocks and that I reviewed in more detail and the pattern
+works well for us. I discussed some parts of this patch with Geert while
+using it, so to sum it up:
 
-Use addresses directly where possible and convert to struct page for the
-existing property and pending table interfaces. Add the actual allocation
-size returned by cc_shared_alloc_size() to the ITT pool.
-
-Cc: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- drivers/irqchip/irq-gic-v3-its.c | 142 ++++++++++++-------------------
- 1 file changed, 56 insertions(+), 86 deletions(-)
-
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index ada5c30af41e..cc64384109de 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -8,6 +8,7 @@
- #include <linux/acpi_iort.h>
- #include <linux/bitfield.h>
- #include <linux/bitmap.h>
-+#include <linux/cc_shared.h>
- #include <linux/cpu.h>
- #include <linux/crash_dump.h>
- #include <linux/delay.h>
-@@ -19,7 +20,6 @@
- #include <linux/irqdomain.h>
- #include <linux/list.h>
- #include <linux/log2.h>
--#include <linux/mem_encrypt.h>
- #include <linux/memblock.h>
- #include <linux/mm.h>
- #include <linux/msi.h>
-@@ -29,7 +29,6 @@
- #include <linux/of_pci.h>
- #include <linux/of_platform.h>
- #include <linux/percpu.h>
--#include <linux/set_memory.h>
- #include <linux/slab.h>
- #include <linux/syscore_ops.h>
- #include <linux/topology.h>
-@@ -213,47 +212,18 @@ static DEFINE_IDA(its_vpeid_ida);
- 
- static gfp_t gfp_flags_quirk;
- 
--static struct page *its_alloc_pages_node(int node, gfp_t gfp,
--					 unsigned int order)
-+static void *its_alloc_node(int node, gfp_t gfp, unsigned int order)
- {
--	struct page *page;
--	int ret = 0;
--
- 	if (node == NUMA_NO_NODE)
- 		node = numa_mem_id();
- 
--	page = alloc_pages_node(node, gfp | gfp_flags_quirk, order);
--
--	if (!page)
--		return NULL;
--
--	ret = set_memory_decrypted((unsigned long)page_address(page),
--				   1 << order);
--	/*
--	 * If set_memory_decrypted() fails then we don't know what state the
--	 * page is in, so we can't free it. Instead we leak it.
--	 * set_memory_decrypted() will already have WARNed.
--	 */
--	if (ret)
--		return NULL;
--
--	return page;
--}
--
--static struct page *its_alloc_pages(gfp_t gfp, unsigned int order)
--{
--	return its_alloc_pages_node(NUMA_NO_NODE, gfp, order);
-+	return alloc_cc_shared_node(node, gfp | gfp_flags_quirk,
-+				    PAGE_SIZE << order);
- }
- 
--static void its_free_pages(void *addr, unsigned int order)
-+static void *its_alloc(gfp_t gfp, unsigned int order)
- {
--	/*
--	 * If the memory cannot be encrypted again then we must leak the pages.
--	 * set_memory_encrypted() will already have WARNed.
--	 */
--	if (set_memory_encrypted((unsigned long)addr, 1 << order))
--		return;
--	free_pages((unsigned long)addr, order);
-+	return its_alloc_node(NUMA_NO_NODE, gfp, order);
- }
- 
- static struct gen_pool *itt_pool;
-@@ -261,24 +231,27 @@ static struct gen_pool *itt_pool;
- static void *itt_alloc_pool(int node, int size)
- {
- 	unsigned long addr;
--	struct page *page;
-+	void *table_base;
- 
--	if (size >= PAGE_SIZE) {
--		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
--
--		return page ? page_address(page) : NULL;
--	}
-+	if (size >= PAGE_SIZE)
-+		return its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, get_order(size));
- 
- 	do {
- 		addr = gen_pool_alloc(itt_pool, size);
- 		if (addr)
- 			break;
- 
--		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
--		if (!page)
-+		table_base = its_alloc_node(node, GFP_KERNEL | __GFP_ZERO, 0);
-+		if (!table_base)
- 			break;
- 
--		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node);
-+		/*
-+		 * Sharing-granule rounding may allocate more than PAGE_SIZE.
-+		 * Add the entire shared allocation to the pool so the extra
-+		 * space can be used for other ITTs.
-+		 */
-+		gen_pool_add(itt_pool, (unsigned long)table_base,
-+			     cc_shared_alloc_size(table_base), node);
- 	} while (!addr);
- 
- 	return (void *)addr;
-@@ -290,7 +263,7 @@ static void itt_free_pool(void *addr, int size)
- 		return;
- 
- 	if (size >= PAGE_SIZE) {
--		its_free_pages(addr, get_order(size));
-+		free_cc_shared(addr);
- 		return;
- 	}
- 
-@@ -2270,21 +2243,20 @@ static void gic_reset_prop_table(void *va)
- 
- static struct page *its_allocate_prop_table(gfp_t gfp_flags)
- {
--	struct page *prop_page;
-+	void *addr;
- 
--	prop_page = its_alloc_pages(gfp_flags,
--				    get_order(LPI_PROPBASE_SZ));
--	if (!prop_page)
-+	addr = its_alloc(gfp_flags, get_order(LPI_PROPBASE_SZ));
-+	if (!addr)
- 		return NULL;
- 
--	gic_reset_prop_table(page_address(prop_page));
-+	gic_reset_prop_table(addr);
- 
--	return prop_page;
-+	return virt_to_page(addr);
- }
- 
- static void its_free_prop_table(struct page *prop_page)
- {
--	its_free_pages(page_address(prop_page), get_order(LPI_PROPBASE_SZ));
-+	free_cc_shared(page_address(prop_page));
- }
- 
- static bool gic_check_reserved_range(phys_addr_t addr, unsigned long size)
-@@ -2393,7 +2365,6 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 	u64 type = GITS_BASER_TYPE(val);
- 	u64 baser_phys, tmp;
- 	u32 alloc_pages, psz;
--	struct page *page;
- 	void *base;
- 
- 	psz = baser->psz;
-@@ -2406,11 +2377,10 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 		order = get_order(GITS_BASER_PAGES_MAX * psz);
- 	}
- 
--	page = its_alloc_pages_node(its->numa_node, GFP_KERNEL | __GFP_ZERO, order);
--	if (!page)
-+	base = its_alloc_node(its->numa_node, GFP_KERNEL | __GFP_ZERO, order);
-+	if (!base)
- 		return -ENOMEM;
- 
--	base = (void *)page_address(page);
- 	baser_phys = virt_to_phys(base);
- 
- 	/* Check if the physical address of the memory is above 48bits */
-@@ -2419,7 +2389,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 		/* 52bit PA is supported only when PageSize=64K */
- 		if (psz != SZ_64K) {
- 			pr_err("ITS: no 52bit PA support when psz=%d\n", psz);
--			its_free_pages(base, order);
-+			free_cc_shared(base);
- 			return -ENXIO;
- 		}
- 
-@@ -2475,7 +2445,7 @@ static int its_setup_baser(struct its_node *its, struct its_baser *baser,
- 		pr_err("ITS@%pa: %s doesn't stick: %llx %llx\n",
- 		       &its->phys_base, its_base_type_string[type],
- 		       val, tmp);
--		its_free_pages(base, order);
-+		free_cc_shared(base);
- 		return -ENXIO;
- 	}
- 
-@@ -2612,7 +2582,7 @@ static void its_free_tables(struct its_node *its)
- 	for (i = 0; i < GITS_BASER_NR_REGS; i++) {
- 		if (its->tables[i].base) {
- 			if (!its->tables[i].shared)
--				its_free_pages(its->tables[i].base, its->tables[i].order);
-+				free_cc_shared(its->tables[i].base);
- 			its->tables[i].base = NULL;
- 		}
- 	}
-@@ -2837,7 +2807,7 @@ static bool allocate_vpe_l2_table(int cpu, u32 id)
- 	void __iomem *base = gic_data_rdist_cpu(cpu)->rd_base;
- 	unsigned int psz, esz, idx, npg, gpsz;
- 	u64 val;
--	struct page *page;
-+	void *table_base;
- 	__le64 *table;
- 
- 	if (!gic_rdists->has_rvpeid)
-@@ -2881,15 +2851,15 @@ static bool allocate_vpe_l2_table(int cpu, u32 id)
- 
- 	/* Allocate memory for 2nd level table */
- 	if (!table[idx]) {
--		page = its_alloc_pages(GFP_KERNEL | __GFP_ZERO, get_order(psz));
--		if (!page)
-+		table_base = its_alloc(GFP_KERNEL | __GFP_ZERO, get_order(psz));
-+		if (!table_base)
- 			return false;
- 
- 		/* Flush Lvl2 table to PoC if hw doesn't support coherency */
- 		if (!(val & GICR_VPROPBASER_SHAREABILITY_MASK))
--			gic_flush_dcache_to_poc(page_address(page), psz);
-+			gic_flush_dcache_to_poc(table_base, psz);
- 
--		table[idx] = cpu_to_le64(page_to_phys(page) | GITS_BASER_VALID);
-+		table[idx] = cpu_to_le64(virt_to_phys(table_base) | GITS_BASER_VALID);
- 
- 		/* Flush Lvl1 entry to PoC if hw doesn't support coherency */
- 		if (!(val & GICR_VPROPBASER_SHAREABILITY_MASK))
-@@ -2908,7 +2878,7 @@ static int allocate_vpe_l1_table(void)
- 	u64 val, gpsz, npg, pa;
- 	unsigned int psz = SZ_64K;
- 	unsigned int np, epp, esz;
--	struct page *page;
-+	void *table_base;
- 
- 	if (!gic_rdists->has_rvpeid)
- 		return 0;
-@@ -3000,12 +2970,12 @@ static int allocate_vpe_l1_table(void)
- 
- 	pr_debug("np = %d, npg = %lld, psz = %d, epp = %d, esz = %d\n",
- 		 np, npg, psz, epp, esz);
--	page = its_alloc_pages(GFP_ATOMIC | __GFP_ZERO, get_order(np * PAGE_SIZE));
--	if (!page)
-+	table_base = its_alloc(GFP_ATOMIC | __GFP_ZERO, get_order(np * PAGE_SIZE));
-+	if (!table_base)
- 		return -ENOMEM;
- 
--	gic_data_rdist()->vpe_l1_base = page_address(page);
--	pa = virt_to_phys(page_address(page));
-+	gic_data_rdist()->vpe_l1_base = table_base;
-+	pa = virt_to_phys(table_base);
- 	WARN_ON(!IS_ALIGNED(pa, psz));
- 
- 	val |= FIELD_PREP(GICR_VPROPBASER_4_1_ADDR, pa >> 12);
-@@ -3043,21 +3013,21 @@ static int its_alloc_collections(struct its_node *its)
- 
- static struct page *its_allocate_pending_table(gfp_t gfp_flags)
- {
--	struct page *pend_page;
-+	void *addr;
- 
--	pend_page = its_alloc_pages(gfp_flags | __GFP_ZERO, get_order(LPI_PENDBASE_SZ));
--	if (!pend_page)
-+	addr = its_alloc(gfp_flags | __GFP_ZERO, get_order(LPI_PENDBASE_SZ));
-+	if (!addr)
- 		return NULL;
- 
- 	/* Make sure the GIC will observe the zero-ed page */
--	gic_flush_dcache_to_poc(page_address(pend_page), LPI_PENDBASE_SZ);
-+	gic_flush_dcache_to_poc(addr, LPI_PENDBASE_SZ);
- 
--	return pend_page;
-+	return virt_to_page(addr);
- }
- 
- static void its_free_pending_table(struct page *pt)
- {
--	its_free_pages(page_address(pt), get_order(LPI_PENDBASE_SZ));
-+	free_cc_shared(page_address(pt));
- }
- 
- /*
-@@ -3372,7 +3342,7 @@ static struct its_baser *its_get_baser(struct its_node *its, u32 type)
- static bool its_alloc_table_entry(struct its_node *its,
- 				  struct its_baser *baser, u32 id)
- {
--	struct page *page;
-+	void *table_base;
- 	u32 esz, idx;
- 	__le64 *table;
- 
-@@ -3390,16 +3360,16 @@ static bool its_alloc_table_entry(struct its_node *its,
- 
- 	/* Allocate memory for 2nd level table */
- 	if (!table[idx]) {
--		page = its_alloc_pages_node(its->numa_node, GFP_KERNEL | __GFP_ZERO,
-+		table_base = its_alloc_node(its->numa_node, GFP_KERNEL | __GFP_ZERO,
- 					    get_order(baser->psz));
--		if (!page)
-+		if (!table_base)
- 			return false;
- 
- 		/* Flush Lvl2 table to PoC if hw doesn't support coherency */
- 		if (!(baser->val & GITS_BASER_SHAREABILITY_MASK))
--			gic_flush_dcache_to_poc(page_address(page), baser->psz);
-+			gic_flush_dcache_to_poc(table_base, baser->psz);
- 
--		table[idx] = cpu_to_le64(page_to_phys(page) | GITS_BASER_VALID);
-+		table[idx] = cpu_to_le64(virt_to_phys(table_base) | GITS_BASER_VALID);
- 
- 		/* Flush Lvl1 entry to PoC if hw doesn't support coherency */
- 		if (!(baser->val & GITS_BASER_SHAREABILITY_MASK))
-@@ -5257,7 +5227,7 @@ static int __init its_compute_its_list_map(struct its_node *its)
- static int __init its_probe_one(struct its_node *its)
- {
- 	u64 baser, tmp;
--	struct page *page;
-+	void *table_base;
- 	u32 ctlr;
- 	int err;
- 
-@@ -5293,14 +5263,14 @@ static int __init its_probe_one(struct its_node *its)
- 		}
- 	}
- 
--	page = its_alloc_pages_node(its->numa_node,
-+	table_base = its_alloc_node(its->numa_node,
- 				    GFP_KERNEL | __GFP_ZERO,
- 				    get_order(ITS_CMD_QUEUE_SZ));
--	if (!page) {
-+	if (!table_base) {
- 		err = -ENOMEM;
- 		goto out_unmap_sgir;
- 	}
--	its->cmd_base = (void *)page_address(page);
-+	its->cmd_base = table_base;
- 	its->cmd_write = its->cmd_base;
- 
- 	err = its_alloc_tables(its);
-@@ -5363,7 +5333,7 @@ static int __init its_probe_one(struct its_node *its)
- out_free_tables:
- 	its_free_tables(its);
- out_free_cmd:
--	its_free_pages(its->cmd_base, get_order(ITS_CMD_QUEUE_SZ));
-+	free_cc_shared(its->cmd_base);
- out_unmap_sgir:
- 	if (its->sgir_base)
- 		iounmap(its->sgir_base);
--- 
-2.43.0
+Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
 
