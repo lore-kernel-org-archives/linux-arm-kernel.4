@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55099606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E3A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:56:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w3NldFaL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRoR64UP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YvgmP8Q0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XttGUX0x
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=; b=w3NldFaLJyrIJW
-	sj9VKxZy9t38BJpH6eDAkN+aYtrxPCR80Kfp8stOjoROX4O9VOt9sU9SgzOs2+i+NkH8E6rWF432Z
-	EQhqlt3oW+CWhgnUKSnYm01OAeE4IFbb/afgB1/41hA6zNc3rsrvOIP9MITjZdX2MvyIr9p9OQQdH
-	73t3nw3H0HNL3WYFP9KvkPtkiba4iLhFLxQkI88PAOjnoRSmjXBFhK7VbOwYqz3gUp8WixAjqtvGS
-	UHP4J1KBkFTwNgTPSV/twmYFAMVoNUZ4S7TnDDck9yre9vK179mspYceIipj9UV7Ux/00NFzzSVEF
-	O0fQAevemuX9Z/LXWh1g==;
+	List-Owner; bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=; b=YvgmP8Q0zNHyJp
+	ZaLI09GcgTd42WzJF1osotrTQ9YOwaz347m7hFGI6nii1sDMTH0eAFK5QdVJIgmI/am+GM2dD3N7L
+	DIbNg/gAclxt9WENJM6huSOZdiWS05Rj3lYiqzjLObeXdYMDm8oukMm/OTHoYoEbFdNUevZ5PFCaV
+	IKa8SXDMuRxyEvAU9RTBKYvvD1vq5s9gDPqg2rLkVdY9IheIdQYoyWG2vZRVdPaI2gQLq6m8SUd2q
+	2PxCRuxK3yLydGNrpsAKTDL9u7xHK+7AGpW8zWYyNNmjzNjAtn49/zRiCUuVvFsyjI+3UleFq7s0T
+	lpzzyxMw4cb5uerCIGcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh4d-0000000Aw4D-01OW;
-	Wed, 02 Dec 2026 09:56:27 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYh4s-0000000AwDh-0sRI;
+	Wed, 02 Dec 2026 09:56:42 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYh4c-0000000Aw3b-1luG
+	id 1xYh4r-0000000AwCu-09n8
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:56:26 +0000
+	Wed, 02 Dec 2026 09:56:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2FA6040DF5;
-	Wed,  2 Dec 2026 09:56:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11CF11F00926;
-	Wed,  2 Dec 2026 09:56:13 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 39374624BB;
+	Wed,  2 Dec 2026 09:56:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658221F00932;
+	Wed,  2 Dec 2026 09:56:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205386;
-	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
+	s=k20260515; t=1796205399;
+	bh=UFtG7fruVku5t17JOPkBgjD6VuSRXekdSnWbQIh15j0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FRoR64UP+8nwmNvXjUKwqeRMreGPWfSVpzyMuRWE2a+dctU/urSOVoHpdVebx37eK
-	 5CIaUL81tCdhCAidJfNFG0PSo4gEdYQ3cTQCZhUt7LjVWu4Auwtwj0VnBLHbW+hAzH
-	 D0r+5uzYp01OZuWF9a5KJLEX6RVNxViSO26HR9tOqN9lMnUOhCxR10Quf1jyE4cYbK
-	 L93d6hQoxLInvAy7MuUWXPzR20TdcaQw636zfkgR39o6Nj/JFzJ5vPON+NCHxOXhDd
-	 2b3iBpvxjGPtHF5JYSb07KMyHFLjA3LrXngLjzpq1xOvXBUpb9zwFjrG7Vc6/eadsg
-	 3JI6+Q8kJi6Bg==
+	b=XttGUX0xvdfYxrda1tH0CFxUQfMJgI7pKO2EdvRnttQoWvf/diQLq1Yaz4yBq5nY5
+	 fyZmZQ6AqLc976KvgHlJoQtoPc0RkHPXq/qPqJ1vMRMdrGan9lwXJEFDhmpVMO21P4
+	 99QDS6yLwNJdtO+094nNL8EpWnf5t2lsJ9ZM0F8tE38L/UuM2ZtMP5PvErT5T6UGKm
+	 U/YNRVf8r0mIvFn6V4KtAs2ObbrQj4xMBhzCpggME/8TeV7IqSmw5drR55VaGh8Iz3
+	 AeEzhNb8RzmSeGWFcKsKwDxAwX9ymhcGLQsE7DGY2AChF4Ax57NEWPWdWC5TN9k4Vj
+	 wfb3cIz938Ucg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -87,9 +87,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v11 06/23] arm64: Zero memory during private-to-shared transitions
-Date: Wed,  2 Dec 2026 15:24:29 +0530
-Message-ID: <20261202095446.2029567-7-aneesh.kumar@kernel.org>
+Subject: [PATCH v11 07/23] x86/mm: Clear memory after successful decryption transitions
+Date: Wed,  2 Dec 2026 15:24:30 +0530
+Message-ID: <20261202095446.2029567-8-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
 References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
@@ -114,111 +114,50 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Zero memory at the point required by each arm64 sharing implementation.
-For pKVM, clear and clean the private contents to the point of coherency
-before the host gains access
+Clear the final mapping after __set_memory_enc_dec() succeeds.
+Conversion may change the contents, so zeroing must follow the
+successful transition. This applies to the common x86 wrapper, including
+when no encryption change is needed.
 
-For CCA, clear after successful conversion because the RMM can modify
-the contents while returning the pages to the host.
+The VGA caller already uses set_memory_decrypted_nozero() and therefore
+does not acquire this new explicit clear. Leave existing caller clears
+in place until the subsequent cleanup patches.
 
-Clear the range on the no-encryption path as well.
-
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/arm64/mm/mem_encrypt.c                   |  8 +++++++-
- drivers/firmware/arm_rmm/rsi.c                |  9 +++++++++
- drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c | 11 +++++++++++
- 3 files changed, 27 insertions(+), 1 deletion(-)
+ arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/mm/mem_encrypt.c b/arch/arm64/mm/mem_encrypt.c
-index ee3c0ab04384..25eb67138b28 100644
---- a/arch/arm64/mm/mem_encrypt.c
-+++ b/arch/arm64/mm/mem_encrypt.c
-@@ -17,6 +17,7 @@
- #include <linux/compiler.h>
- #include <linux/err.h>
- #include <linux/mm.h>
-+#include <linux/string.h>
- 
- #include <asm/mem_encrypt.h>
- 
-@@ -42,8 +43,13 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index 16f3f57f973b..bf4466ef1220 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
  
  int set_memory_decrypted(unsigned long addr, int numpages)
  {
--	if (likely(!crypt_ops) || WARN_ON(!PAGE_ALIGNED(addr)))
-+	if (likely(!crypt_ops)) {
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
- 		return 0;
-+	}
+-	return __set_memory_enc_dec(addr, numpages, false);
++	int ret = __set_memory_enc_dec(addr, numpages, false);
 +
-+	if (WARN_ON(!PAGE_ALIGNED(addr)))
-+		return -EINVAL;
- 
- 	return crypt_ops->decrypt(addr, numpages);
- }
-diff --git a/drivers/firmware/arm_rmm/rsi.c b/drivers/firmware/arm_rmm/rsi.c
-index 0fcc4e33bd92..2c1591028b0e 100644
---- a/drivers/firmware/arm_rmm/rsi.c
-+++ b/drivers/firmware/arm_rmm/rsi.c
-@@ -6,6 +6,7 @@
- #include <linux/jump_label.h>
- #include <linux/memblock.h>
- #include <linux/psci.h>
-+#include <linux/string.h>
- #include <linux/swiotlb.h>
- #include <linux/arm-rsi-cmds.h>
- #include <linux/kobject.h>
-@@ -146,6 +147,14 @@ static int realm_set_memory_decrypted(unsigned long addr, int numpages)
- {
- 	int ret = __set_memory_enc_dec(addr, numpages, false);
- 
 +	/*
-+	 * The RMM may scrub pages with nonzero values before returning them to
-+	 * the host. Zeroing before conversion would not guarantee zeroed shared
-+	 * memory, so clear the final shared mapping after the transition.
++	 * Firmware may scrub pages with nonzero values during private-to-shared
++	 * conversion. Clear the final shared mapping after the transition so
++	 * that callers receive zeroed memory.
 +	 */
 +	if (!ret)
 +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
 +
- 	WARN(ret, "Failed to decrypt memory, %d pages will be leaked",
- 	     numpages);
- 
-diff --git a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-index 26fe9c3f22e3..819c26004c99 100644
---- a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-+++ b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-@@ -9,10 +9,12 @@
- 
- #include <linux/arm-smccc.h>
- #include <linux/array_size.h>
-+#include <linux/cacheflush.h>
- #include <linux/io.h>
- #include <linux/mem_encrypt.h>
- #include <linux/mm.h>
- #include <linux/pgtable.h>
-+#include <linux/string.h>
- 
- #include <asm/hypervisor.h>
- 
-@@ -61,6 +63,15 @@ static int pkvm_set_memory_encrypted(unsigned long addr, int numpages)
- 
- static int pkvm_set_memory_decrypted(unsigned long addr, int numpages)
- {
-+	size_t size = numpages * PAGE_SIZE;
-+
-+	/*
-+	 * The host can read the pages as soon as they are shared, possibly
-+	 * through a Non-cacheable mapping. Clear them first.
-+	 */
-+	memset((void *)addr, 0, size);
-+	dcache_clean_poc(addr, addr + size);
-+
- 	return __set_memory_range(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID,
- 				  addr, numpages);
++	return ret;
  }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
 -- 
 2.43.0
 
