@@ -2,124 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA72606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 17:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10AA606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 17:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oc5+eIbL;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=oO7VrYRW;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sWCCz+Vj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fQReN0Yc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlOpTIgh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:Cc:
-	To:In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date
-	:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=; b=oc5+eIbLyIiLt0
-	hk+ULGI4lm2lM4GH7+llhfLOIozfcqL8MuO1zBhrDY0E2YAkGXaQUscTCnBF2Wh4DfzQmWPuOfOEb
-	VP/TtIUoubNeOpPi/jX+LydLy25lV1zZOt2WC8wSdqTwkfxHOEUGB5E1BSOCTG3VrADvTcNHOSNRI
-	G2Zbodzyw5OIhBDqq3CpOk17zjpSC/t0DaMHm77v0wiBpMxBS9BuKzG1JOLDneCfrULozPWw4vgMV
-	GG6cB7FSlGYAAyi1WHeNxdkmgH7I0rXL6EQABAZ3LVRXrEWYrQX9HeD7AWS30LqKa5Qspt6rF9ZOC
-	UXAaVFCkEbFJU5i5G+wA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=; b=fQReN0YcaJIUwQhHj1tJIdtc/6
+	UKVVOXdAmiWt6w7rg22pOg6rfhVdvC9NRc7fqLu0ykgJq5H8JDMNmWACSq75WI1CEZwSFguw8BdWS
+	HvzWqrFOMWGkutsINXoS/yS99TOPdhQ86EAsi4wyrUMyUca7CzHLcF+19v32XprGhJhWjMDjgZdF5
+	YiQnysfaomMvsWZS2owPfIhhh7l1bOqCK5v+aP8tB2EYmdq9FziBMxwH7C5MB3P6ZAneIM8SQ3iTM
+	7C6GpXOh1gbfc5is5d85XSRVbBtmDjbEq43GNmRnTfLU8Wl0LkDycJ739LcsZqFsaFpXyCeiC/1Xr
+	36Y47F9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCQ-0000000CAlI-2S4p;
-	Wed, 02 Dec 2026 16:28:54 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYnp5-0000000CJpr-38P8;
+	Wed, 02 Dec 2026 17:08:51 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCL-0000000CASv-1RUi;
-	Wed, 02 Dec 2026 16:28:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=References:Content-Type:Cc:To:
-	In-Reply-To:Message-Id:Content-Transfer-Encoding:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=; b=oO7VrYRWc/THh39Iw53RJJrZAV
-	jdRJepArOASv3/jloo6Nad4Nro/q5Us6K6oriLE4SwZ+8V9Z1qpMzUwNP52kHjMRT4OcHV8RRsgJI
-	hyJGJ4RHimayahSGLH0aw64Xda9CjQ2bckn7vQKEDVcW1LQ+G3EgSpoysnHAQtdkdOSqwzBUA+nLr
-	01a+IDkSp4Sr1TJxGuKqBdaS0xIAv0tF9xdgcLDYKpFvGQjndcKcLO6ehgcX5TX2CZbw2qocFyMKm
-	nImIx+xSett3FgYRclnhzttJUUBtDkm6WB0oFoKukAl9PwH1oLPeA4fkBhUJZ9AP0KCrTWKwCpBvw
-	MC/fZWIg==;
-Received: from mailout2.w1.samsung.com ([210.118.77.12])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnCF-0000000CUM7-24jE;
-	Wed, 02 Dec 2026 16:28:48 +0000
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162842euoutp02712c26933537cfd2dd05bcb7d5cf236e~tfLASSs010412704127euoutp02L;
-	Wed,  2 Dec 2026 16:28:42 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162842euoutp02712c26933537cfd2dd05bcb7d5cf236e~tfLASSs010412704127euoutp02L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228922;
-	bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=sWCCz+Vjeh5/xQYoP88qBa88CgWPuzS5mynd25M09cn/uVwfEiMRznMmMcCamwCb/
-	 0yJoGiSJvFQQIsOkqsMIkp16q0wL4WwWmpV0Ef3gqxJvxuEdGvr8rd5Ob292XDaslT
-	 vmfR+vaXKuRg49JhYJfeSq/McsGFFN/SN4cEx/c8=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd~tfK-jXgrZ2746827468eucas1p1E;
-	Wed,  2 Dec 2026 16:28:41 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162839eusmtip207db2b37e326d692aeb941cd9a4faaef~tfK92gFSt0670206702eusmtip2B;
-	Wed,  2 Dec 2026 16:28:39 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:14 +0100
-Subject: [PATCH v9 16/16] MAINTAINERS: Add StarFive JH7110 display subsystem
- entry
+	id 1xYnp4-0000000CJpj-2cyL
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 17:08:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 038A94409E;
+	Wed,  2 Dec 2026 17:08:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16AB81F00896;
+	Wed,  2 Dec 2026 17:08:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231329;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nlOpTIgh4tjjhZDFzdEOvsaqS5WzsqF+yzhlmLNuF1zH+MthmfjmT7lCgU+pxFAbW
+	 XxfNHdM34Th9ZUwM64PMEE0vQCN6u2iIGHSqbZFz/2W7S78fta7cy02FV7z/hRFp7P
+	 sg8HDLY2xeNV4sBpMQ+aNlalfrJscqAMPxyx2mwTdKmARV/QGLlMuGeFgCjM4kj+jw
+	 GNZegWR/weK1stxx1pau5YLMYRbGOXy10lu5B2FL1HLo29VZWq6SIRew4SQ8PTudt1
+	 Ou1aMlGq4WEOWfcuIFJCCbdL5ID8NnXeQ7GSm+lKLx2eFg8Lo9Ts18zwIEtW5FOm/9
+	 MP+IlVog4UTbQ==
+From: netdev-bot+sinfo@kernel.org
+To: Savvas Etairidis <setairidis@gmail.com>
+Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, saet@hms.se,
+ Andre Pribil <andpr@hms.se>, Bela Scholtes <besc@hms.se>,
+ Michail Georgios Etairidis <miet@hms.se>
+Subject: Re: [PATCH net] net: stmmac: hold the MDIO bus lock during the MAC soft reset
+Date: Wed, 02 Dec 2026 17:08:48 +0000
+Message-ID: <179623132864.3305.11683167786055454986@kernel.org>
+In-Reply-To: <20261202170439.2911343-1-setairidis@gmail.com>
+References: <20261202170439.2911343-1-setairidis@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-16-6e546abf0ee8@samsung.com>
-In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
-	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
-	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
-	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
-	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
-	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
-	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
-	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
-	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
-	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
-	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
-	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
-	Sadhasivam <mani@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
-	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
-	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
-	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
-	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
-	Owen O'Hehir <oo.hehir@gmail.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1574;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=R23U0BdtWZJARORVv+P6PTo+NNi5W1W0a0Fd097pnQY=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEuUn018y6xrpsDtvfn3l8JZGedKHuzwrj8vr7UpO
-	j6+4B1rRykLgxgHg6yYIsvZjdFGkv8YnpYff/wLZg4rE8gQBi5OAZhI5WeGfxZXgiz/lbuc+LFg
-	1Y0Xas9O3Yvd3VRTvmidWsbCw09kX3UxMpzJnfni3cFHivu/L3IomvN2RoHKxTBtod3cnHaXxHd
-	fN+ICAA==
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
-References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd@eucas1p1.samsung.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_162843_738709_CD54F23C 
-X-CRM114-Status: GOOD (  11.56  )
-X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -130,51 +75,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The JH7110 display subsystem spans a PHY driver, a DRM bridge driver,
-a parent device and their bindings, and has no existing maintainer entry.
+Hi!
 
-Add an entry covering them so patches reach someone who can review them.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
-Tested-by: Byron Stanoszek <gandalf@winds.org>
-Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bcade5bfbafe9fcb81f9b83ff9ff5fdfba04dd67..5f5da9faa806416f963394dda786994ace49b6b7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26806,6 +26806,17 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/net/starfive,jh7110-dwmac.yaml
- F:	drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
- 
-+STARFIVE JH7110 DISPLAY SUBSYSTEM
-+M:	Michal Wilczynski <m.wilczynski@samsung.com>
-+R:	Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
-+F:	Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
-+F:	Documentation/devicetree/bindings/display/starfive/starfive,jh7110-vout-subsystem.yaml
-+F:	drivers/gpu/drm/bridge/jh7110-inno-hdmi.c
-+F:	drivers/soc/starfive/jh7110-hdmi-subsystem.c
-+F:	drivers/soc/starfive/jh7110-vout-subsystem.c
-+
- STARFIVE JH7110 DPHY RX DRIVER
- M:	Jack Zhu <jack.zhu@starfivetech.com>
- M:	Changhuang Liang <changhuang.liang@starfivetech.com>
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.34.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
