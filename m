@@ -2,67 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C7B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3F7606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DaAZe3z6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTB/EAmj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G1AembWn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgtE082R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LL5vfFkkPExfRatN1jOau7oUnJrL8HZy3CyTug0llmY=; b=DaAZe3z60qtj4Y
-	E/8bdaoXcYnWBJ2oFEE/Rfv72C6dMviFlLtBG2zsInEaJ7Ncr3bSF/AEpXsLwrIahbeAdUJnfXMiG
-	pXyN0vsW3T54XABpeaQokmkaw//pOV4KBqFr3291aqJcUMtPMslqWH8Pv7kLtxpVNiP5/zcc20Nu9
-	voFAAEy+6d7H/r1E2F3OJIw07ex5yOE5WVpkgNQxqEAmLFWVb/d5+z/hqJeZ/Zh9T0ZERTUWAh2kM
-	+O680GfrK4o3cVIePl0zVW0HkfqMt6aM7MG0DAtMz8wf75V4p2qB5KBzGNfo3axp2bDhNpgAPPwDI
-	KVFjLeutaLGcTWrRD05A==;
+	List-Owner; bh=yPSfbEVTfzaKtc8OfCRa9kPYab7kZWgp6WQu+V0eVS0=; b=G1AembWnN5BoQ4
+	Vls0R4i/X+MGLA7JlXqOadNR6AnJvq3ObxHno/EJHM9mosVocMU91U8eoLWbZ1k6nYx6odHVTgwjA
+	nyKvvhi3trQO335Pw7SVXAOh9eLKXJsmvCXpRtojMXP0QbFitQHePprtKqSUSTftlGBxP6/K1enNW
+	+NnUoImgBYdpHuRe6LCu3ZGt5LcVDAfeL9BkcTgWr9oC5VF/kqMdDxJ3ZiC2K7JDIJ93CRqFajUmq
+	27zPlKsOR5QwB9ztKUuw9etsuH4lGdWG+BIXMMXnsNsvG8Lrm6DM5TW9IV0OSdT5C86+wA6bEeFBa
+	yJttAbsVNJbK8ldxaPsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYggl-0000000AqC4-1g0p;
-	Wed, 02 Dec 2026 09:31:47 +0000
+	id 1xYgge-0000000AqA0-1JnY;
+	Wed, 02 Dec 2026 09:31:40 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYggj-0000000AqBY-1RsG
+	id 1xYggc-0000000Aq9c-1mBg
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:31:45 +0000
+	Wed, 02 Dec 2026 09:31:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1E8FE453C1;
-	Wed,  2 Dec 2026 09:31:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959151F00923;
-	Wed,  2 Dec 2026 09:31:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 029B440432;
+	Wed,  2 Dec 2026 09:31:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6EB1F0089F;
+	Wed,  2 Dec 2026 09:31:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203905;
-	bh=LL5vfFkkPExfRatN1jOau7oUnJrL8HZy3CyTug0llmY=;
+	s=k20260515; t=1796203897;
+	bh=yPSfbEVTfzaKtc8OfCRa9kPYab7kZWgp6WQu+V0eVS0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FTB/EAmjhTt790MPxzxynZWYiGoRWHlmIdSWwHJHnOacbu387NZeXBkc08V2aIMk7
-	 xVHYCW9SgJs/zaaxUkk3cd0Qwh4Wp4NYOc8jucsJOo9Kz+dikhzHfGLnwU7cCL4LdB
-	 9i1lrqxZjxr4RUIxy6oMOEbRR2KSAjYDIuf68jih4nbqvcqHsmf+F1gsIbxFI+Hzu/
-	 Oe1/RrzzjdlUI5UJzDcEC5icicZKuyOKMzdIEuPkVLwimzGyjAqSlalV8BbkirqQCB
-	 9iwD21PnJpkXr+btYcDSy7NTBqeHJfHghMv/lM6m8Zr99Uyt6QL1ta6pI0Pli5AwrL
-	 NVOpS2LgI5OnQ==
+	b=HgtE082RhakNriJioF+Hi0bkf0wOILlU58sMdc5sydb6GyjlLNlUMClf4bVEa3gGQ
+	 uy1OO5fv0yWNLvWr1TQL85KPOBVH0g0v070ixXYAiwqrXDJm/vvRb7L6HQeSIjk/iP
+	 CmDk+SPxowkop9xAKbJbO3M1OnKCJRpP2+PWhXl8l9eZqjYlayMax8r9s595G5SDU4
+	 eap+6yBbcukTSsL1IcqxhX8E66S67n0W5PIg6DJufYM0/LMJmFjmXWotfLfQYs7uqX
+	 MjFd47QBtUdlpBNbOgMRwo0+ArBbk9FBUH4NPTGem89t0vz8egNJirhgajPgRZH5dp
+	 rlclna03HVQTA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>,
+	Antonio Borneo <antonio.borneo@foss.st.com>,
 	Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Shawn Guo <shawn.guo@linaro.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Ju Nan <junan76@163.com>,
+	Fabien Dessenne <fabien.dessenne@foss.st.com>,
 	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 02/12] pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
-Date: Wed,  2 Dec 2026 09:29:56 +0000
-Message-ID: <3ff7bc09afe8aee89aa7ddc76acd1a0cf4e1dc87.1796203691.git.lee@kernel.org>
+Subject: [PATCH 01/12] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+Date: Wed,  2 Dec 2026 09:29:55 +0000
+Message-ID: <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796203691.git.lee@kernel.org>
 References: <cover.1796203691.git.lee@kernel.org>
@@ -87,95 +83,55 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-imx_pinctrl_parse_pin_mmio() derives *pin_id from mux_reg / 4 or
-conf_reg / 4 and uses it directly to index ipctl->pin_regs[*pin_id] and
-info->pins[*pin_id] without bounds checking against info->npins.  If a
-device tree entry specifies an out-of-range register offset or sets both
-mux_reg and conf_reg to 0 on a SoC without ZERO_OFFSET_VALID (making
-conf_reg == -1 and *pin_id == 0x3fffffff), this results in an
-out-of-bounds memory access.
+stm32_gpiolib_register_bank() computes npins from the device tree
+"gpio-ranges" property as args.args[0] + args.args[2] without checking
+that the resulting value fits within STM32_GPIO_PINS_PER_BANK (16).
+Because bank->pin_backup[] is a fixed-size array of
+STM32_GPIO_PINS_PER_BANK elements and the hardware registers only have
+16 lines per bank, a larger npins value leads to out-of-bounds array
+accesses and shift overflows.
 
-Validate that *pin_id is less than info->npins and return -EINVAL on
-invalid entries.
+Validate that npins is within 1..STM32_GPIO_PINS_PER_BANK.
 
-Fixes: e16415313c9b ("pinctrl: imx: move hard-coding data into device tree")
-Closes: https://sashiko.dev/#/bug/linux-b67db85c-1fa1-4c97-9932-88c575b568f2
+Fixes: b67210cc217f ("pinctrl: stm32: consider the GPIO offset to expose all the GPIO lines")
+Closes: https://sashiko.dev/#/bug/linux-efdf6da1-70b0-4c56-add9-2bc97a4c140d
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pinctrl/freescale/pinctrl-imx.c | 32 ++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ drivers/pinctrl/stm32/pinctrl-stm32.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index ebcce9aeac8c..0a825f58448f 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-@@ -502,15 +502,16 @@ static const struct pinconf_ops imx_pinconf_ops = {
- #define FSL_PIN_SHARE_SIZE 20
- #define FSL_SCU_PIN_SIZE 12
+diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+index bf16e5814bf8..01c8a646d9a0 100644
+--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
++++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+@@ -1657,13 +1657,26 @@ static int stm32_gpiolib_register_bank(struct stm32_pinctrl *pctl, struct fwnode
+ 		bank->gpio_chip.base = args.args[1];
  
--static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
--				       unsigned int *pin_id, struct imx_pin *pin,
--				       const __be32 **list_p,
--				       struct device_node *np)
-+static int imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
-+				      unsigned int *pin_id, struct imx_pin *pin,
-+				      const __be32 **list_p,
-+				      struct device_node *np)
- {
- 	const struct imx_pinctrl_soc_info *info = ipctl->info;
- 	struct imx_pin_mmio *pin_mmio = &pin->conf.mmio;
- 	struct imx_pin_reg *pin_reg;
- 	const __be32 *list = *list_p;
-+	unsigned int id;
- 	u32 mux_reg, conf_reg;
- 	u32 config;
- 
-@@ -527,7 +528,14 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
- 			conf_reg = -1;
- 	}
- 
--	*pin_id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
-+	id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
-+	if (id >= info->npins) {
-+		dev_err(ipctl->dev, "Invalid pin id %u in node %pOF\n",
-+			id, np);
-+		return -EINVAL;
-+	}
-+
-+	*pin_id = id;
- 	pin_reg = &ipctl->pin_regs[*pin_id];
- 	pin->pin = *pin_id;
- 	pin_reg->mux_reg = mux_reg;
-@@ -547,6 +555,8 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
- 
- 	dev_dbg(ipctl->dev, "%s: 0x%x 0x%08lx", info->pins[*pin_id].name,
- 			     pin_mmio->mux_mode, pin_mmio->config);
-+
-+	return 0;
- }
- 
- static int imx_pinctrl_parse_groups(struct device_node *np,
-@@ -611,10 +621,16 @@ static int imx_pinctrl_parse_groups(struct device_node *np,
- 
- 	for (i = 0; i < grp->grp.npins; i++) {
- 		pin = &((struct imx_pin *)(grp->data))[i];
--		if (info->flags & IMX_USE_SCU)
-+		if (info->flags & IMX_USE_SCU) {
- 			info->imx_pinctrl_parse_pin(ipctl, &pins[i], pin, &list);
--		else
--			imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin, &list, np);
-+		} else {
-+			int ret;
-+
-+			ret = imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin,
-+							 &list, np);
-+			if (ret)
-+				return ret;
+ 		/* get the last defined gpio line (offset + nb of pins) */
++		if (args.args[0] >= STM32_GPIO_PINS_PER_BANK ||
++		    args.args[2] > STM32_GPIO_PINS_PER_BANK - args.args[0]) {
++			fwnode_handle_put(args.fwnode);
++			return -EINVAL;
 +		}
- 	}
+ 		npins = args.args[0] + args.args[2];
+ 		fwnode_handle_put(args.fwnode);
  
- 	return 0;
+ 		while (!fwnode_property_get_reference_args(fwnode, "gpio-ranges", NULL, 3, ++i, &args)) {
++			if (args.args[0] >= STM32_GPIO_PINS_PER_BANK ||
++			    args.args[2] > STM32_GPIO_PINS_PER_BANK - args.args[0]) {
++				fwnode_handle_put(args.fwnode);
++				return -EINVAL;
++			}
+ 			npins = max(npins, (int)(args.args[0] + args.args[2]));
+ 			fwnode_handle_put(args.fwnode);
+ 		}
++
++		if (!npins)
++			return -EINVAL;
+ 	} else {
+ 		bank_nr = pctl->nbanks;
+ 		bank->gpio_chip.base = bank_nr * STM32_GPIO_PINS_PER_BANK;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
