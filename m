@@ -2,101 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12027606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B1F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 16:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T0sb9pg+;
-	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=fg/XV7RI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kjUY48Qt;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EbWKXkr+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:To:From:Reply-To:Cc:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I4WQeu1sGBa8MeRWfnDPD1fpxV2vNugB9dcF4yKeXBo=; b=T0sb9pg+IZo5+oSzBvE9/88NVL
-	u0kxnEV1HRRxpTUHCzYHXeCIpJneSt01YNce0dFz4JHQGqsJq0exyNdur4bnDGh7aQI4RjB1Yz6Ry
-	oOUi+QBkKvOK2RbY0g4B/l+3ybkl+Y/UepHzMs9pq/R/e7zicNoRE04yXCZRBuWWLEYEQ6Qu25C/N
-	htC8epsaFiJ75/lm+7VAc59oT8ky2ebP+57VAfE7b+/zHmfcnqXGw+/4TzAJnMRfspSXV1Ra2i+th
-	avU9OhymcEig56V1xVd0F4BkMnoRVXSteyB4IpxV6tRgtlJjzW8QAP8cG2QQEQUGpx7917zX3PLm1
-	CDMJqNNQ==;
+	bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=; b=kjUY48Qt/VU0exxNr+82+KgAtn
+	VNp8U8ODdIVREiI/yTrKpSG8q63hDKig38OZ+ie7gGiH/N6UWMNvRMVXaL0nCqDIcDnPwwty6DF6b
+	+DT8LzSKjhnCw81XC9dBiLSRjfaCjLphTQfrNRXd6RcH7uYIlCosPlXLKUs+2SyBUsg/68iGU8dfp
+	3V4xzNs9GspQ+uCwTwmU50NI1CyYx1SaWmal7Qj/YzpntDFmjlKs1vW33PSnve3FFpmOBgbcnFZd0
+	FlpoMKLT0F4JPRlVOuRewHALOy+at9nYhBVYermEL83j1OifopguhzztJWESRndSCMT9UAOGvDp/L
+	811gMCbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlsk-0000000BqSb-2bL2;
-	Wed, 02 Dec 2026 15:04:30 +0000
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
+	id 1xYmQa-0000000C0Mr-1IOV;
+	Wed, 02 Dec 2026 15:39:28 +0000
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlsh-0000000BqS3-3Y7H
+	id 1xYmQT-0000000C0MW-3ySS
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:04:29 +0000
-Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so8300754a91.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 07:04:27 -0800 (PST)
+	Wed, 02 Dec 2026 15:39:27 +0000
+Received: by mail-pf1-x42a.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so6393368b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 07:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=embeddedlinux.blog; s=google; t=1796223866; x=1796828666; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I4WQeu1sGBa8MeRWfnDPD1fpxV2vNugB9dcF4yKeXBo=;
-        b=fg/XV7RIqLKb2XY0Ln/J3kMqcfC0XLKY70wO6nsl16QxyxKf/DDRNHbxoHkKZb3kp7
-         O4YxW8aTnimukOQZpA9qGpXvnFFjYszNv8/JvMfou0sOWhYw1ur+GrsaBMWcm4wapUco
-         PZrU0W2k2C6imrIefMDyD+0cl9Sj9Jl8V748/ZJO+Luqrv7UY+Eh096XL8PaBgpqSjE/
-         j3Z7FI/yDqOAUKXdzBpNpC//pSfnc2/bVIyutEu+4y8m5kPLPfSZYIS/VPenfBGcLsJq
-         x2GPwXr4+KqQM0gKJOED5dAriWmQQsaeq6RfA5V2GioNxyoyRCdls7mhNhOEboknRSuZ
-         BHZQ==
+        d=baylibre.com; s=google; t=1796225961; x=1796830761; darn=lists.infradead.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
+        b=EbWKXkr+Ct5rnfurq858Im/yTO2imdapYXwHIKRikoK56dSK/7VzHUqFiu12uYwJHj
+         oowUVkx0YxPI2m5/tjl6hkTQb68U5/ZcfBCrzEtVceTlO/PcmkvaNN5tBlocvGtg8e8l
+         0dOMmnPoPg7j/riYjAwOPH/NX4v+vm9Tl8FVAtY/ET+kcqzxt1aMB2i/5h89fjoEYiwJ
+         7FcT3Ve6icoXjRaJUKdoJHnwOV3ABFERF8/oeCHRfjYizL5NGR3NzNpP9n0BnN9AHDso
+         Bc0q2Y5/e1EAu+OIUqcq9thcOGDFMzQCsn5nEthFMXiBNioEIEAR4LoKNJ1Nxe16MRte
+         jMSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223866; x=1796828666;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I4WQeu1sGBa8MeRWfnDPD1fpxV2vNugB9dcF4yKeXBo=;
-        b=O5cFQSx6rQmr2LxuvZFUp4szKoQmdHFvP/izD7e1FunTLicDSV0ALTi8pKrHfCBIBV
-         RDa+GdzuAK3xrGB7p+2bR1i6OaZs1OrDGgLsJeu8m7c/7heuPDCZYlbv4A4uc6GAb+CM
-         6uxXJ+WxVzHengdaIzDrBmygdD3MmVVooVfdCmz71f2LHB27xEcF1SNKt3lkYKZaiIXG
-         Bnrqnaei3B/dUInNovUJLS89awPuNT3C0IKreIdEgOVUHyj32KHev7q0JE7lNCLBe0OH
-         BQ7ZRINkjZ67rbz11wLhYgvH8UjB4Rie9mnjMqXBrgL4pBJS83Qp6ArUPHMS4QZ+bAex
-         a4lw==
-X-Forwarded-Encrypted: i=1; AL+hErEabYA6sHI7mBAaoNqS+GIPV68QOCX6t3srZCrdhPspM6WJNEvlqJzCKktLhMu6CoSTBlfnGk5f9tPFFDYpwhhp@lists.infradead.org
-X-Gm-Message-State: APuU4Z/tffRSi8DG4YBeO32dEp57GCtElFkPIDOq7hDgkjige1ns7W0a
-	W4aQULxu3BdN5VEbY0Fin4v7DwUXQjIcTkWQgJt1JwuQGmvBiHAtrUycbXx+3rYnyZey
-X-Gm-Gg: AZFdTZeBgifRAJswswT7IiY4hsl86+HWKM3izNJLur3MR+hzCEsUKwiAluKsz1ihPyy
-	5vEbG3ezZNbjnWjJ1ymI7X/2X+a4nKbD4yXzQlj1wmdbcF0KSQA4X5s7BDmSGH/oZPP3BvghIF1
-	mwpRX3wMekwxImn5+8Zn3uWLTKHxo7/NceWNOEOaVlZtwzO65YLLN6poLpcmrbxg1Up0ta5PfQB
-	ZkrUaB6eV+4Rx4uQ8iRuwViE0Eixdpvc2JqWwFpk/dF5QEg0Kz7zTqepKB5K15e9iOSkOS1HbHq
-	i1YwIXsX6oN8yiPatC4JCKRlgRMACMctYDIaPXu/NddILgQ5niMAkpNMdLMaQXFwFmmIsTX0brO
-	QB/vF3u9ACXDM1u58D3qcjE4qluB+20P7LhMxILbNX4u+RGSMMIZMExmIt2WHiXuGwqoZusC6SC
-	KZxpy2M7XqhYsyucwFrJOaM6FPloiVWThTEUq2zuDIC8Eh13Wev+2F2NXrsKn3YHtVlmSGTHkaQ
-	OqYV3ufE90nXIqMIDaKqWEbwWpEGBzCvm2uLxlKZkDZGgPbRbHmFAUQ6cAh42G+cwGRxAElxfTY
-	KV+t86lT7iEfuoTU0HJlQNQo26qhgwPSkpSsn24=
-X-Received: by 2002:a17:90b:2e8c:b0:3b3:b373:6a6a with SMTP id 98e67ed59e1d1-3b41c9e45c3mr42309434a91.28.1796223866314;
-        Wed, 02 Dec 2026 07:04:26 -0800 (PST)
-Received: from ltu.. ([171.245.23.133])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm62687492a91.9.2026.12.02.07.04.21
+        d=1e100.net; s=20260707; t=1796225961; x=1796830761;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VejugpyDqxrzxPXA7gwWHlsvaeD3f2j6gtnT0B4JSAI=;
+        b=nzi68PWt2hmXHge1vHTfio3G+tCfsZXoIpX1k/DZMGQLj3DFKzbziGRwhNHWU3PGtS
+         WnEMkaWZbdnwRFawgba5G9G70SbgAKZPTVRXzyA3U42EfCie9MLS12YUCI7docTw9jQ8
+         mpEGE6gHlG1ENf5wW/4g7J+HBCxhz7EgSmbEviZWQFsCQf+za0v1a/PaY5jzWTgh8xRe
+         Q9dmlc0zHRCLfd6/Wzt81oslPhwozGfhSsLU0Yl4z2hiuCQd+Qzomfz7OfOTEXJXwuvT
+         hs3x4Gnm7xMwxnOcoo4ltU0/0A/UWMU94KqgkZSCsXYeohHNPOEIL4eSO41Ac04V6N/U
+         MvtQ==
+X-Forwarded-Encrypted: i=1; AL+hErHU+MejefUPf5KcanwQWeUyNoHx0Kjuzp4iK25/tXq85AjBUUoSym8v2YsWpNOXwCix7IZFdCzQwAMuUCo8loBY@lists.infradead.org
+X-Gm-Message-State: APuU4Z/dXASC1WO6BZL5uN0xkAgjra+ajD17uzSXRe7V13IHqQDLrj2r
+	nA3YrO8yCW9K03inR4vcsxDQOxvoAAbD/KB2K1cIQVc9exdg0zzIS+T/e08nPmjVW5s=
+X-Gm-Gg: AZFdTZe3MKVX2ziCNqARMHScEH62cBSFzuB8WavyMGsXqUI5rr9BOybpgS8YsNxfURo
+	JeP3R9DL4D7z2KmkBsbwQ3D0HRSAUR2UI1pgczB2iB2vDWkOpFus2EOuwzYwsHewrfiPP9WAv1o
+	Oh+8HkdfJy59SvRpdatn4EhQwtJf16w6y8/5MKHU0VFrEAhrjlO8gvUGFlfuZlcmt+OPBq/ouYs
+	0X6uP5MUEwFEuyhHiNfz0fF4Iw+TBjzdkA8WqlRo5b7Tt64Wv27W3zvBiAyS4xOskBOSP2CWz8K
+	3fr0HCKknBkHcMG5xB03Khhw/rTcYGv2/iuB30T+h8eM3RBn+K09J+atXpqGlMnHv28zm5F639b
+	zZx6CUZfM3fXrGUXlIoOZp3wN8gz7JH5MlfRYzNY0YH/CVB2zgqmAlfq8dRfFbZQ735P0Ft3BO3
+	piYhs0xbdmRRzRGJN2/knMoikViwoN2MTuprlrKV35+jeVJ49d70M/8MfY4EvO+cRWqmGUk4fKN
+	CHDPRD7H56cONZJWrF38AYIpM4hQL1uDRrRwyfU7cAcHiaQ/75VvJbYrkiDtD8/c1oHRxqcxqnF
+	B8P6XHN9AvfsH+WRzpwzX4dPzOA=
+X-Received: by 2002:a05:6a20:244f:b0:3e0:c102:33d8 with SMTP id adf61e73a8af0-4014c253b58mr46364770637.56.1796225961088;
+        Wed, 02 Dec 2026 07:39:21 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8c87343fe6csm22501802b3a.37.2026.12.02.07.39.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:04:25 -0800 (PST)
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH] dt-bindings: sound: sun4i-i2s: Add Allwinner A733 compatible
-Date: Wed,  2 Dec 2026 22:04:16 +0700
-Message-Id: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
-X-Mailer: git-send-email 2.34.1
+        Wed, 02 Dec 2026 07:39:20 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Andrew Goodbody <andrew.goodbody@linaro.org>, Ettore Chimenti
+ <ettore.chimenti@linaro.org>
+Cc: Andreas Kemnade <andreas@kemnade.info>, Christopher Obbard
+ <chris.obbard@oss.qualcomm.com>, Roger Quadros <rogerq@kernel.org>, Aaro
+ Koskinen <aaro.koskinen@iki.fi>, linux-omap@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 8/9] ARM: dts: omap: dm8168-evm: Correct SD card pinmux
+In-Reply-To: <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
+References: <20261102-patch-ektor5-dm8168-dts-v3-0-9bd6d1d128f2@linaro.org>
+ <20261102-patch-ektor5-dm8168-dts-v3-8-9bd6d1d128f2@linaro.org>
+ <20261201171619.4193809.khilman-81486b70ebc0@baylibre.com>
+ <662dd13c-1e75-4b2a-b80d-bb112560078f@linaro.org>
+Date: Wed, 02 Dec 2026 07:39:19 -0800
+Message-ID: <7hpkvjofo8.fsf@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070427_920259_B3D23598 
-X-CRM114-Status: UNSURE (   9.04  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261202_073922_277467_D6412AE7 
+X-CRM114-Status: GOOD (  12.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,38 +105,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The A733 I2S controller shares the D1 register interface supported by
-the R329 variant. Add its compatible with the R329 fallback, retaining
-the existing clock, DMA and reset requirements.
+Andrew Goodbody <andrew.goodbody@linaro.org> writes:
 
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
----
- .../devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml       | 1 +
- 1 file changed, 1 insertion(+)
+> On 02/12/2026 01:16, Kevin Hilman (TI) wrote:
+>> Ettore Chimenti <ettore.chimenti@linaro.org> writes:
+>> 
+>>> From: Andrew Goodbody <andrew.goodbody@linaro.org>
+>>>
+>>> The SD card lines use external pullups and so the internal pullups need
+>>> to be disabled so that they do not cause contention on the lines.
+>>> This bug was revealed by correcting the effective bit mask of
+>>> the pinctrl device. Use the correct macro for DM8168.
+>>>
+>>> Also fix typo in comment SD_DAT2->SD_DAT3.
+>>>
+>>> Fixes: 86800ffe84055 ("ARM: dts: omap: dm816x: Correct pinctrl register")
+>> 
+>> This commit id doesn't exist upstream; it was probably from a local
+>> tree. The commit with this title is:
+>> 
+>>    158ecce9c32a ("ARM: dts: omap: dm816x: Correct pinctrl register")
+>> 
+>> which was merged for v7.1. I've applied the series with the Fixes: tag
+>> updated to point there. Could you confirm that's the commit you meant?
+>> 
+>> Kevin
+>
+> Yes, that is correct. My apologies, I must have taken the the hash from 
+> my working tree.
 
-diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml
-index ae86cb5f0..2391d1cb8 100644
---- a/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml
-+++ b/Documentation/devicetree/bindings/sound/allwinner,sun4i-a10-i2s.yaml
-@@ -36,6 +36,7 @@ properties:
-           - enum:
-               - allwinner,sun20i-d1-i2s
-               - allwinner,sun55i-a523-i2s
-+              - allwinner,sun60i-a733-i2s
-           - const: allwinner,sun50i-r329-i2s
- 
-   reg:
+Thanks for confirming.  This series now queued up with that minor fixup.
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
--- 
-2.34.1
+Kevin
 
 
