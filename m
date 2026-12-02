@@ -2,114 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8D5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:13:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF26A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NBnx5tVn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcMzh7Ah
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NDtNIQGk;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJVyxmYQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Kdn5xss2UA6m1wLnFaocWNb6Qs5JKMoi/innsMebbWg=; b=NBnx5tVnwDvlsv
-	57/bQyLT9+6b6wFwB6ps4n3pnLlzuV/SBNYdBuHo0OAo7t3mTJ7h6DYpd2a8v9LwF2XuqnpRO9Gir
-	j5Om6+lrmpopCCiqE2XS+aNQZx/MbsTxIaTTRVEbuHAM7oawn7t+GQan3HbpG/ol1DjoY3Job1ppn
-	Tkth67bjBeLcNSDgO4sflSiEFBwHOS1r50cpPJJIpNbznjyBy/aKV6BIxmGrPSbRv4C4BK9Sg6yaG
-	jewQoPvvd3lBk/Lej4X4ksdv66L5TfjVQOrq46mirpISu3/eD0GjJTiOfE0BlpfBVIl4/MJYSOsXT
-	Hz1vhX7omirlMFJxDCFQ==;
+	List-Owner; bh=vXq0Y9tbP81Y+ADHCgEH7u8i+/3rqocH02W/HeS6jTk=; b=NDtNIQGkbTFj+B
+	Yj/ahybNIg7lhuzd1AozSvZs3PQX/7Z8l1sSLFptKvnKnEvTYtkjbBKfh7jkydqaNIc56XkV9CyAU
+	vzODf8b6EpE3Nox4+HTUIQ5hCl3QgCO/jHrEhtgH8S7RQijUxtjLcSbXCkBjxERG68xCrQZJSHMNI
+	UZrAY0SiDSyMbxLvZlvSpCbbtaCrOCBwEOxocmxRD0oW5iOuuWDsfFw+5jpKQkRZu4kM+pAR4G1xf
+	FgboHfrpM5MG5JUYh1fFkG6yEqzK9BG1GMgk00cwId7fw4jdyFPyzvhc1pgCjbVl0mWK3TpsLY9M1
+	cWwSPF7L+HWAo2H1EOtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgPL-0000000AmqY-2stl;
-	Wed, 02 Dec 2026 09:13:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYgQf-0000000AnCd-496y;
+	Wed, 02 Dec 2026 09:15:10 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgPJ-0000000AmpI-45Si
+	id 1xYgQc-0000000AnBm-0NbX
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:13:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 72B6544118;
-	Wed,  2 Dec 2026 09:13:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BA91F00896;
-	Wed,  2 Dec 2026 09:13:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796202825;
-	bh=Kdn5xss2UA6m1wLnFaocWNb6Qs5JKMoi/innsMebbWg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FcMzh7AhX4fGZhZLOpaJefN+kzRg9H1taCKtK42n5ntjMxZAwiWg6Im18hlf0xACk
-	 5jXquNrVl02wYxH7/JeJZoaPkFcZYYjziKpzXbwbyXknxrj4TLezT3O7cn/iB0Wo2C
-	 cQE3BwQdrNv5AbL9kPDTwa/lJnh+2eg40zwiFbDBssRGUq62rmGr0iP+OYZ66jtfib
-	 mxV1BOQNpTO1oA1jH6Sjplyo6IHUmhUrPE3+ZGMkSk1zzCso5L57gi49Z4iYU1vanh
-	 6wFbmUJ90vlgvuPzlJnqnA73nATztlat/RwymA4HhFMACjsVMY0cRrU4kl2wdMg0rE
-	 LctiUxiygRUNg==
-Message-ID: <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
-Date: Wed, 2 Dec 2026 10:13:34 +0100
+	Wed, 02 Dec 2026 09:15:08 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso11346015e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 01:15:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796202903; x=1796807703; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vXq0Y9tbP81Y+ADHCgEH7u8i+/3rqocH02W/HeS6jTk=;
+        b=DJVyxmYQzB4YklXVJugRhTA2E4kBBgD9QSWxUKUwQt7RZ+GlhROF041CBsUSzL8IET
+         j9PgDTP1yrO5SFHV+njbIsUeqIEjj3FEBjv5aYvWj9DucDD0wTiXpc14qK6CGYQh3SB0
+         1SDh5YFqwyW/MQnuQ6G5sMlH85MSKTMenk0WPZfFnkyJxTt7SBRK+sh3bQq+wzQpOJQy
+         zD4lfbnBXcQAsOuXU7ngHKJXOdi1NnhjciwiTPKn7gIrXCZO1pOArtZ/uMo4yFF9jN14
+         mnCzPQ7QxK2SOWhTM/tHc/C4So7ZFXqaix0MirWwKK3fDtoTwwuF6Ey/c2arZRGyL5Bd
+         Pspg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202903; x=1796807703;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vXq0Y9tbP81Y+ADHCgEH7u8i+/3rqocH02W/HeS6jTk=;
+        b=rfHBiCpjgb9TAQJ7T9eD0+aQAoc2Kc0NFz9zh8ynW6w+MDC/2go7w0KSUEmr+19EAX
+         Pj3bYAUbCHseIMrFC4DHlHbBW0RPNrmDAMX38wjp6nnsHf9DDnSGaNG8G0twVmYkkSv1
+         BxDJw9isLR1/7UjqVlK3UyOYd/LobswPKWTaUKF41A3aye+4ML1qhjYqTZKOr0lNEV0e
+         5+ixZwPHjoSFv1NRT1N/BGj41vON3vE+8FaR0rc2GdIzyEJ2N8iXnIe4fMqi/IVz1ky3
+         zk9c89MioEa1A2+lQAboT42ISVlDuM+gzo8v0PhDaQbhnQZfJR0fKKBDGrEtEr2ru/lv
+         WGsQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwuluIZMh+6yxz3wkwQ3MA1BVkoqIaHPLeBzuNkdOZwSHxzAphvhp7djBDaKrjztVctWVYMgdK+cdivT195beD@lists.infradead.org
+X-Gm-Message-State: APuU4Z+bLOKtvljgPUJ6o4CG2DvhqyUh16ARtaH4nXfwXMCZ+s6DyLsE
+	cnUORA+GYZQMnJJQZkhklmFP8Ti3KcQcK4YUR//vpYJjK2O/X35mWoKZ
+X-Gm-Gg: AZFdTZcZ9YQ+brQWQONGpvMO6XF1rVaeSyyEppWO4DcCMq0S3fyhsxAJUa6KIve9GCB
+	G8HltzdHwGcZ8KVGAds1Y1H7fH9zTiC7jkvCUWFabQARlOljXdKBB3ShkK17QyDWMnqsfcPnWLE
+	Rq9N5ydrWUppFDcAj1aL3RAtj7bnOqTMg2j61YHaLh118gAK8KfSWi2gj+m9gqkqKybtsohN4gh
+	mD1TXlOC0ljZSQqEXyJ/qziRGP2rlMuokDO32a/eI181m9vzgXkRVDGgYuY734bLtjvn1ucB0b+
+	ryy27ETFQvFvhn1bh7Dwc899QISttzfrHLg4UvzjJOTeZDB0O6VM5UcqHAsR5VIxUhmtUL3fVzB
+	x/xVF7qDZBEn80x+I0p9DSiwXU7ucQJCdCCiTjuDeppiJSPkRj2WM+iPBdiBNYF41afoWidbejQ
+	9nLDEXMMRlYCIsaX6jelA5NMw43Znb1MOMnbROWFA3vzIovifVoyzBKUh5aoFg9yRJRLsA4ww/7
+	kUMCxbhl/UnX0pjCKTHhhme9UyncW9ZiG+4fb4Uzz/eugIoxB6J4bRmfI/27QPBXu9DtXcb/q5C
+	wX0Dav8mxztnA4KAx0D8IUhI6HlS4NjuDeR68J2nWKnnSCUyPi8WJ+9Gxv/W6nacM7jSfPADRY2
+	LwgWs1OLihNUS3O0=
+X-Received: by 2002:a05:600c:64c7:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bb887c2697mr772153095e9.3.1796202903178;
+        Wed, 02 Dec 2026 01:15:03 -0800 (PST)
+Received: from [192.168.15.3] (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm604287515e9.3.2026.12.02.01.15.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:15:02 -0800 (PST)
+Message-ID: <35b78c18-a89b-4489-b69c-e1ffd8b96fdc@gmail.com>
+Date: Wed, 2 Dec 2026 10:15:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
- vmap() if possible
-To: Wen Jiang <jiangwenxiaomi@gmail.com>, akpm@linux-foundation.org,
- catalin.marinas@arm.com, will@kernel.org, urezki@gmail.com,
- linux-mm@kvack.org
-Cc: baohua@kernel.org, dev.jain@arm.com, ryan.roberts@arm.com,
- anshuman.khandual@arm.com, rppt@kernel.org, leo.yan@arm.com,
- xueyuan.chen21@gmail.com, chleroy@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com,
- jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
- <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v3 01/22] ARM: dts: BCM5301X: AC56U: specify switch
+To: Rosen Penev <rosenp@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261121002603.25254-1-rosenp@gmail.com>
+ <20261121002603.25254-2-rosenp@gmail.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
+In-Reply-To: <20261121002603.25254-2-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_011506_151558_D9A44801 
+X-CRM114-Status: GOOD (  16.17  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,91 +110,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/7/26 14:49, Wen Jiang wrote:
-> From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
+> Add labels to clarify which port is what.
 > 
-> In many cases, the pages passed to vmap() may include high-order
-> pages. For example, the systemheap often allocates pages in descending
-> order: order 8, then 4, then 0. Currently, vmap() iterates over every
-> page individually—even pages inside a high-order block are handled
-> one by one.
+> Also set WAN MAC from nvram, which is offset by 1. Set in dts to avoid
+> having to handle this in userspace.
 > 
-> This patch detects physically contiguous pages (regardless of whether
-> they are compound or non-compound) by scanning with
-> num_pages_contiguous(), and maps them as a single contiguous block
-> whenever possible. The mapping order is determined by taking the
-> minimum of the contiguous page count and the pfn alignment, allowing
-> graceful degradation when pfn alignment is less than the contiguous
-> range.
+> The port mapping is taken from OpenWrt.
 > 
-> Pages with the same page_shift are coalesced and mapped via
-> vmap_pages_range_noflush_walk() to avoid page table rewalk.
-> 
-> As users typically allocate memory in descending orders (e.g.
-> 8 → 4 → 0), once an order-0 page is encountered, we stop scanning
-> for contiguous pages since subsequent pages are likely order-0 as well.
-> 
-> With large mappings, vmap_try_huge_pmd() may free an empty PTE table
-> left behind by an earlier vunmap() and install a PMD while vread_iter()
-> walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
-> area until the mapping is complete, as __vmalloc_node_range_noprof()
-> already does, so that vread_iter() skips it.
-> 
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> Co-developed-by: Dev Jain <dev.jain@arm.com>
-> Signed-off-by: Dev Jain <dev.jain@arm.com>
-> Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
-> Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-> Tested-by: Leo Yan <leo.yan@arm.com>
-> Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
 > ---
+>   .../dts/broadcom/bcm4708-asus-rt-ac56u.dts    | 37 +++++++++++++++++++
+>   1 file changed, 37 insertions(+)
+> 
+> diff --git a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+> index 708599f8c4be..574fc4f76e75 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
+> @@ -106,3 +106,40 @@ &gmac2 {
+>   	nvmem-cells = <&et0macaddr 0>;
+>   	nvmem-cell-names = "mac-address";
+>   };
+> +
+> +&srab {
+> +	status = "okay";
+> +
+> +	ports {
+> +		port@0 {
+> +			label = "lan1";
+> +		};
+> +
+> +		port@1 {
+> +			label = "lan2";
+> +		};
+> +
+> +		port@2 {
+> +			label = "lan3";
+> +		};
+> +
+> +		port@3 {
+> +			label = "lan4";
+> +		};
+> +
+> +		port@4 {
+> +			label = "wan";
+> +
+> +			nvmem-cells = <&et0macaddr 1>;
+> +			nvmem-cell-names = "mac-address";
+> +		};
+> +
+> +		port@5 {
+> +			status = "disabled";
+> +		};
+> +
+> +		port@7 {
+> +			status = "disabled";
+> +		};
 
-Apparently this thing here fixes an issue:
+I bet you did this to make Linux use port 8 (that's what we did for
+other devices). It's incorrect though as port 5 and 7 are most likely
+usable as well. You shouldn't disable those.
 
-When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
-called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
-cause a NULL pointer dereference in show_numa_info():
-CPU 0                               CPU 1 (/proc/vmallocinfo)
------                               -------------------------
-vmap(..., VM_MAP_PUT_PAGES, ...)
-  area = get_vm_area_caller(...)
-    alloc_vmap_area()
-      // publishes va->vm into
-      // vn->busy.head without
-      // VM_UNINITIALIZED
-  vmap_pages_range_batched(...)
-  area->pages = pages;
-  area->nr_pages = count;
-                                    show_busy_info()
-                                      spin_lock(&vn->busy.lock);
-                                      // v->flags lacks VM_UNINITIALIZED
-                                      smp_rmb();
-                                      show_numa_info(m, v, counters)
-                                        for (i = 0; i < v->nr_pages; ...)
-                                          v->pages[i] // NULL dereference
-In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
-without setting VM_UNINITIALIZED in area->flags and links it into
-vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
-subsequently assigns area->pages and area->nr_pages without holding
-vn->busy.lock, without using VM_UNINITIALIZED and
-clear_vm_uninitialized_flag(), and without a write memory barrier ordering
-the two stores. When show_busy_info() concurrently traverses vn->busy.head
-under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invokes
-show_numa_info(). Because the stores to area->pages and area->nr_pages are
-unserialized and unordered, compiler or CPU reordering allows
-show_numa_info() to observe a non-zero v->nr_pages while v->pages is still
-NULL, crashing the kernel when dereferencing v->pages[i].
 
--- 
-Cheers,
+> +	};
+> +};
 
-David
 
