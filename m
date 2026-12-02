@@ -2,144 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A8C606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A04606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:38:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=exgNj1iW;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YQcKsiNK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AkmfejAu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4z05E19m;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=R2SUvtno
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Eishyp7dVl0GirC3z6ghfrrKFeETFjrxRErLlBhAMvc=; b=exgNj1iW3xML7gnL4RUzZiXhOi
-	+wOcZb0kYRcDH+pPTYmD45BhiSVSkkjgjUXnS/kA+Gjb1KaIeAlFSCJG/spG1iOQAdKXoo675iZoz
-	h1lALCS7MeEZPsZyAyvkjR5f1Ys96lSi2oq7Lx7kMnmGMAKZ3au2jr4pZq4iF51pGWV32msJgQMvq
-	9a99sUMCAvSsEGhu5PVbg9SRtae9ojFznIsdH4w+H+8BhSct5W8M1Hv37ZwnmayTIhG7lozKVfZ82
-	iEbMQti6ML29CLDKPMX8IAtnOPvA8LmmkdheW9+n+P+v7iq1Zusri85gy7+3pE201TfshmizKKcVj
-	us4SA4lA==;
+	bh=wytb47+Ucx84Dri6rmNIzZzVxFMGgOyiAPF+ftgGAWE=; b=4z05E19m25eeTYmfNtJbF7+D4d
+	bWSRk3vBXK/lZK6eY/cujytsantadWJYLwNl4j8intA9kSLasSE3UW/qMHSh/LtCuGUVnpT6j5NtB
+	IoYzsLfRakl1cp+jg6WL8iJtsa6bLQn0Le8xrWxSJLI/ZcD9+EdsawP6B5pMwWHodWpsBI9rA4NOw
+	Jm171zVb9ZOYMe3TXOXi+CRJH78RVh/qWCQd/05B2tBhjmnuExbQfxDiArqA4ZYOzSmcEnEjpkzY3
+	6bSBPn5vwzIm6WlHWtN7Aq9QuCcVRJmC/IDiusunNyooKxuLXQ8ncI41UfGLVJW/qgmbRm/nx5oXv
+	6vJ8C4yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYs1s-0000000CqfP-3Rnp;
-	Wed, 02 Dec 2026 21:38:20 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xYs23-0000000Cqjm-03sB;
+	Wed, 02 Dec 2026 21:38:31 +0000
+Received: from mail-pg1-x562.google.com ([2607:f8b0:4864:20::562])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYs1p-0000000Cqea-48P0
+	id 1xYs20-0000000Cqhp-0MDh
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 21:38:19 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LH38U125182
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 2 Dec 2026 21:38:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=Eishyp7dVl0GirC3z6ghfrrK
-	FeETFjrxRErLlBhAMvc=; b=YQcKsiNKb2oV2eOyvns1FfWZQ4vnUZnUlWMLYEhg
-	JWakyRkTwr0Hhg6DsmPvQ4PQbarUv44JowzrWo5X71PJHpVabbUTAQckLv+JXHa0
-	8BUJt+O5170ZY1tAcNN2XQCPwO14st1vGhxLun3qok93U3+ChmcRViNEMuMBNDp4
-	g42+SMicfGrYAS+jZ3TLVrSYR+jOtj2CcD8+xgkCc/ACW6BtQo4OrHxqXI+UCJZ5
-	uGinCsQGiKDuhueohmljIgxjhPOHdfKcQuvni4cKJ2Kt4SWdp7kzRYcLTMufRukH
-	ATMWb76XhCgjsJWPzi+ygj9kmIGvuSAxiRysgQzvHvf3JA==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jam9ehw0r-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 21:38:17 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b59be340dbso4987760c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 13:38:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796247497; x=1796852297; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Eishyp7dVl0GirC3z6ghfrrKFeETFjrxRErLlBhAMvc=;
-        b=AkmfejAuSA2jgs7WIe9Cq2wx8yfEIPSUfgM500ChLUyCo2p55jLFuICUO5hWsRWGaa
-         fFsXKsDsPzfovOMU1HNecaR+ckEWJMhR/+QfwaQSjh1Qp3J4vCbrvSjKeaY/Fq0atut0
-         xKbz3bpzxyUdq9h355CzTucl5RU2UIihTdhPmiSFXz98xUPmX3KcgEX75KfZpOR2rob9
-         HTPD2JT9tv4YgkdscNmTnvo4IiIzUUXskWr/Wgv7Cx/NBTLR3aLkG5XkJx66fX20Dz8E
-         myg1FXp7E/0GOmJOyX5RrQ/CVaqxcLaKukHOANkxYkwZdUnN+VG7X+Pz/UkmsAj1ZNgE
-         CD/A==
+	Wed, 02 Dec 2026 21:38:29 +0000
+Received: by mail-pg1-x562.google.com with SMTP id 41be03b00d2f7-cd69954c755so9850949a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 13:38:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247497; x=1796852297;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Eishyp7dVl0GirC3z6ghfrrKFeETFjrxRErLlBhAMvc=;
-        b=gG5wx5tQu52XVGqsovSubi69xaZ6QTqtHznhcMNMmWQ8dF+ymnWsZ8pP+BMLmhZXRU
-         3xz3qEPVqhpi0QzCYB/ZBzGNGBC8j90MD5JjTcQL6grXPFHQs2YPPASBf4d8gwyQgQ7U
-         p56VUqzuvdi6XeOwZlfLH6F0Ag+pludL5Cp1jK0ziafHCidrpe2undtgV5Cce/wD1tnX
-         oyW57RsWpfAewYJoQTAp5J1kSl6XDbiULSGLowRBXSmDTMyg5aX6ZA+bzA2toJ1AVF/d
-         SEuowoNRRQKaz0tPFin9gmCrll8TSBDKu5JikWKzPnV3rvkr7z7fOx3zNH1/5NiaITsV
-         85OQ==
-X-Gm-Message-State: APuU4Z9Ytg3O5rNuqQd6af8b+V0XHnVFJuKjZPrZwaIkcaHY1MHi6LK3
-	cRxw5pCsBNzB2A7UGcuDqAu4cKYaUJGJk5zbDO7KlmicWAR7BIe2ZDxxk/dYSHc5q8qBVzHoaIG
-	ie2WIniH2xljJW9jfJYJbZHyqWa24xd2Xa+vxhHBA0eVSYYJ7y8Cw7E5n0p7je/77si4Xie/9Yt
-	svDv0kHmw57g==
-X-Gm-Gg: AZFdTZdPF/XYg7S0cObuNUwTIkWhJr3+apb86dLrH3QQiKZetzrUvW31BRgXPW3PlJ0
-	QUP/xT968hHkGauNNpbx5cmJGMdJhM3u3Xj1PAeTtOFcKV5V6llUWjdGsGbt1noWFz4In2tTkmY
-	UNEiW0xjlqZsOfrdlYrRfjfQiLndjHHzRh2DLLzMnPkPICWbYZPKE2rsq4vfn5KBTZfEOsq6ff5
-	rcHjfKNzikfpyg41NFwKi8jCqiJXWK+ZEsxYQ8mdouNotv2n7otqb2qF8lLefy+INFu1D2ywhoN
-	XusXFlrlhyC6KgeDlMgOfvMT7bAnvn0GYULbOmiWMrQevrEo8zsniPJdL6WXm4JpULvumbUBipE
-	8m9uS0NGMs/LrYUYw7NwIq6ifJ777GLSx52q1XzdSpyssWT1cn9Mk5J5GvDH1VdtkvyrRMnKWeb
-	AsXlxlYV2QQAuMLoO8XTfr8w==
-X-Received: by 2002:a05:701b:4502:20b0:152:9e88:daaa with SMTP id a92af1059eb24-1b55690040amr40222302c88.36.1796247496383;
-        Wed, 02 Dec 2026 13:38:16 -0800 (PST)
-X-Received: by 2002:a05:701b:4502:20b0:152:9e88:daaa with SMTP id a92af1059eb24-1b55690040amr40222269c88.36.1796247495665;
-        Wed, 02 Dec 2026 13:38:15 -0800 (PST)
-Received: from hu-ashoraj-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm92494269c88.15.2026.12.02.13.38.14
+        d=1e100.net; s=20260707; t=1796247507; x=1796852307;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wytb47+Ucx84Dri6rmNIzZzVxFMGgOyiAPF+ftgGAWE=;
+        b=QoNQIf/5w/Nu4WXA9I75TYk9gRDfrFQJeEBqeMxUVZ6A1JR0f1G+Y180PU4G+gPao7
+         eQMaVV++UUlOktJqt5L8Glsf7mcnWRdxfpVLX5I7Jvw8Qc6o75JH0EuOazL4cnZaxwls
+         5Dy6QOeS495mHEfBXpgwAPXyaBnf9qfkse0gvkMQjm0KBmgkWB1QS/G5/o5gE/aHDzCf
+         hCjZOQN5rUwo1hT6gRtAAz2MZCYTC8EkPTAGtipACJgCcNnu/X/jWmq67TZhCTnTyXDM
+         1YbgLJ3GpiKEcrZTffBrrUP3w8p1D0L1dIy8X3lr7YgAhixy9QTPJltAulu5soVygAlH
+         DzXA==
+X-Forwarded-Encrypted: i=1; AL+hErGYqY4jfTC/fjBZMPcxZSFObzIu1/aMnEJbqi24qW9Y32/NrpQEjOE57csTtJXlvZ9zZR/UnHql2YMngoz85ZQY@lists.infradead.org
+X-Gm-Message-State: APuU4Z9/Eb3L7rZDjyNYWn9WYJjfXBrwJidLPGXT3uZz1c7AjUO4c7Nn
+	QIUiKfsd9Od+K2+9YmV2ZvNvOElbqhAY4V2x9lkn8PsPXI6SazozOJe0YjLJUXDJT7HYVI2xg6O
+	GLNHcL7C8HDJpSdMWwd+AIKZYMONMqfT7b2fM6EcOrumsndTFjnJ3aJsfvk5LmTie8vAFEvLl+K
+	ESk4VeVynLMhZQcGUnZtA5dHmZn9dsnIFfOi/J/vAwWSUsQehQoAxCK9XSRlPVJQw2asxmmLSlm
+	U4pmxkpPgijVY98BehPdP1mzhaBQOKFP15Dn6s=
+X-Gm-Gg: AZFdTZdji9ZMXy+vfbCHCCNYt/sG6gYeqWOxIkBmSEmkpBnUjXBZ1OqeN0C1PZNVGmd
+	WNH6KPMn58H199vjV4S52u4UBqGhzT452Ftom17IS1qWytJZdvQMLrlghBjTJquFenz0UJwTCqg
+	ZJoIqpQbBQEUHGmjuVpuCCxOyiQCO4Vio1rImV4NeYNQ5uztuC848iabJT9l9rN3BZ3nTK9fRYT
+	OJz4PznqkEwFaQmuIqqUDcS+Bq198CX4KLoRkxPtOWhAd1atKoV2mIYIYdR6Iu+lwhHGHucXfhQ
+	L8IfQNh+3gGQ4MsOVxdVH+JdjpzSIoHDRRW5/aKgJhWimwGcfwIOdV+F3f9G7CW+1kVq+A+wMbr
+	pit/SfHZAGlwGbVsrBiW5hk5mHzB8nopAqwT9+bf6LoLnxHUxND7wELeGH00q16tIugHAMkKJ8g
+	Q/pAjo3mNUqXP3dziYTXKVX7GSbAaLmas5mjmVsZZV974x
+X-Received: by 2002:a17:90b:224e:b0:3b4:a63:d57a with SMTP id 98e67ed59e1d1-3b41c85306cmr43870391a91.1.1796247506566;
+        Wed, 02 Dec 2026 13:38:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c76397f7sm416183a91.3.2026.12.02.13.38.26
+        for <linux-arm-kernel@lists.infradead.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 02 Dec 2026 13:38:26 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so20272899eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 13:38:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796247505; x=1796852305; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wytb47+Ucx84Dri6rmNIzZzVxFMGgOyiAPF+ftgGAWE=;
+        b=R2SUvtno7YYujTHxiw7FOEDTmMJ1IKbCRexHjLlRHu4mYagX3MfoAKjKvDpooCtUmF
+         HiD5p1Q/RMgxzJ6RMhzqivFdkZQWpVjwJtsXd4xZ0cG1U8Sm2r34TCDv37JTaM3nM4T1
+         eqM4FFBuDYEHOsjrOff1iwYveZLy4BssvlU8c=
+X-Forwarded-Encrypted: i=1; AL+hErEHXnTdyYj+oE2rXoMmqtXIq7Y8S7H7uYXbdpnfQkdGQxTWiLokeVyoKmSp3PtXEXoTlrZgtIYalbr08KGSGPJs@lists.infradead.org
+X-Received: by 2002:a05:701b:21cd:b0:1b2:4871:b1f7 with SMTP id a92af1059eb24-1b5568fbfcbmr35525015c88.39.1796247504594;
+        Wed, 02 Dec 2026 13:38:24 -0800 (PST)
+X-Received: by 2002:a05:701b:21cd:b0:1b2:4871:b1f7 with SMTP id a92af1059eb24-1b5568fbfcbmr35524965c88.39.1796247503730;
+        Wed, 02 Dec 2026 13:38:23 -0800 (PST)
+Received: from vmware ([192.19.50.250])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm113416487c88.6.2026.12.02.13.38.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:38:15 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:38:13 -0800
-From: Ashok Raj <ashok.raj@oss.qualcomm.com>
-To: Vladimir Murzin <vladimir.murzin@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com,
-        will@kernel.org, mark.rutland@arm.com, lpieralisi@kernel.org,
-        ruanjinjie@huawei.com, liaochang1@huawei.com, maz@kernel.org,
-        kas@kernel.org, Ashok Raj <ashok.raj@oss.qualcomm.com>
-Subject: Re: [PATCH v3 29/44] arm64: nmi: Manage masking for superpriority
- interrupts
-Message-ID: <axCPxaId5F1OgFvH@hu-ashoraj-lv.qualcomm.com>
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
- <20261130155506.118408-30-vladimir.murzin@arm.com>
+        Wed, 02 Dec 2026 13:38:23 -0800 (PST)
+From: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
+To: gregkh@linuxfoundation.org,
+	arnd@arndb.de
+Cc: Cyprien Laplace <cyprien.laplace@broadcom.com>,
+	Keerthana K <keerthana.kalyanasundaram@broadcom.com>,
+	Jerrin Shaji George <jerrin.shaji-george@broadcom.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Will Deacon <will@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	x86@kernel.org
+Subject: [PATCH v1 0/2] vmw_balloon: Add arm64 support
+Date: Wed,  2 Dec 2026 21:38:19 +0000
+Message-ID: <20261202213821.22333-1-jerrin.shaji-george@broadcom.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130155506.118408-30-vladimir.murzin@arm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NiBTYWx0ZWRfX4cbmIEE1cH3P
- JLOOvI1jwaFiK8mEElrn6O+PBSZbm4fKaC7BTmf3LQuGz09BqDv33EV+6Z5z9iQMO7mnDfYxSFK
- yKsBGcZYZ6Qt44CEyNV+2Dwfls3dIU8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NiBTYWx0ZWRfXz2yriwK3oTfu
- 0HnfvtJs2P3T8AdOBbHTPz+D5jolkuU4TzNLbmlsRuxfMGx0FllkId4ezUoMmOawJPyM/vUxtwo
- 5rwENm0QR7px4ITCaA6uy68Fdhw5Q7XHESkY7fHiMGlFH+i3Ym7mE7PXXQyOBaVJLS/qPn8aki3
- UQ5nH//om2bDJ7SjhLeuV6EDvnBgCUlXwEPU7DbscAkvppO1uPcGgA4Gc8hwO0dSoakUgBft5bL
- UZ4NcRA8Rp1NszxqCqM1+9LawdbIJkod+P83pGX0/NQbcNHPKUBHJdjySoPeu1HHktWbytYiQsu
- VikqQ4t09Mn3o6cl897tKNDSrNZIcgq+2CLo3LzIJZu2PFQJMiMsNCi52kXTqb4Ru6YUECd+LAC
- 0Rq7Z0h/7uzYPxjQ7oyjbOu8plwMogz/cVLvlxAYXbsky3gPQSGumEN5M2U0IPDljSGb+EJf4p5
- xHbPJSMtbsr68lcieow==
-X-Proofpoint-GUID: xiCAeWAIxtD45HUD3LG5LM8BdJXJVBNT
-X-Proofpoint-ORIG-GUID: xiCAeWAIxtD45HUD3LG5LM8BdJXJVBNT
-X-Authority-Analysis: v=2.4 cv=NZdzRGD4 c=1 sm=1 tr=0 ts=6b108fc9 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=BUHKrngPdf8f79ZrohcA:9 a=QEXdDO2ut3YA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 priorityscore=1501
- phishscore=0 impostorscore=0 clxscore=1015 spamscore=0 bulkscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020086
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_133818_590126_D2DE1C96 
-X-CRM114-Status: GOOD (  13.69  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261202_133828_169885_89E743B6 
+X-CRM114-Status: GOOD (  18.32  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -150,40 +122,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> diff --git a/arch/arm64/include/asm/interrupts/common_flags.h b/arch/arm64/include/asm/interrupts/common_flags.h
-> index a4e53c51dfe8..1055cfc8a2c4 100644
-> --- a/arch/arm64/include/asm/interrupts/common_flags.h
-> +++ b/arch/arm64/include/asm/interrupts/common_flags.h
-> @@ -20,6 +20,14 @@
->  /*
->   * Exception context mapping
->   *
-> + * FEAT_NMI
-> + *
-> + * CRITICAL -> DAIF + AllInt (corresponds to the state on exception entry)
-> + * ERROR    ->  AIF + AllInt
-> + * NONMI    ->   IF + AllInt
-> + * NOIRQ    ->   IF
-> + * PROCESS  ->    0
-> + *
->   * pseudo-NMI
->   *
->   * CRITICAL -> DAIF + IRQON  (corresponds to the state on exception entry)
-> @@ -84,6 +92,9 @@ arm64_exc_hwstate_t __arm64_exc_hwstate_of_nonmi_context(void)
->  	if (system_uses_irq_prio_masking())
->  		return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ, .pmr=GIC_PRIO_IRQON};
->  
-> +	if (system_uses_nmi())
-> +               return (arm64_exc_hwstate_t){.daif=DAIF_PROCCTX_NOIRQ, .allint=ALLINT_ALLINT};
-> +
+VMware's hypervisor lets arm64 guests use the same I/O port based
+backdoor interfaces as x86 guests by executing HVC #0x86, which asks
+the hypervisor to emulate an x86 I/O port instruction. This series uses
+that mechanism to run the VMware balloon driver in arm64 guests, so that
+VMware can reclaim memory from them the way it already does for x86.
 
-nit: Maybe use tabs vs whitespace like the rest of the code?
+Patch 1 adds arch/arm64/include/asm/vmware.h with the definitions
+needed to build the w7 value that tells the hypervisor which I/O
+instruction to emulate. Patch 2 adds the arm64 transport and VMware
+detection to the balloon driver.
+
+The interface is as follows. Registers x0-x6 correspond to the x86
+AX, BX, CX, DX, SI, DI and BP, and w7 describes the instruction to
+emulate: bits [1:0] hold the access size, bit 2 selects IN rather than
+OUT, and bit 3 says the port number is in DX rather than an immediate.
+The balloon uses a 32-bit IN with the port in DX.
+
+Notes on the design:
+
+ - Only the single hypervisor call is architecture specific. The x86
+   "inl" sequence moves into __vmballoon_call() and an arm64 variant is
+   added next to it. The x86 behavior is unchanged.
+
+ - The vmware_hypercall*() helpers in arch/x86/include/asm/vmware.h do
+   not fit the balloon, which uses its own magic and port and needs
+   full-width outputs, so the driver keeps a local call.
+
+ - arm64 has no equivalent of x86_hyper_type, so the driver returns
+   -ENODEV unless the SMCCC conduit is HVC and the DMI system vendor is
+   "VMware, Inc.", which VMware's arm64 firmware reports in SMBIOS.
+
+ - The hypervisor assumes 4 KiB pages, so on arm64 the driver depends
+   on ARM64_4K_PAGES. Big-endian is excluded as well.
+
+Testing:
+
+ - Built with W=1 and KCFLAGS=-Werror on v7.4-rc4 with GCC 15.2.0:
+   arm64 defconfig with VMWARE_BALLOON=m, and x86_64 defconfig with
+   HYPERVISOR_GUEST and VMWARE_BALLOON=m.
+
+ - Ran the driver in an arm64 guest with 4 KiB pages on ESX 9.1. The
+   guest has 8 GiB of memory, about 6 GiB of it clean page cache. With
+   a 5 GiB memory limit set on the VM, the balloon inflated to its
+   target of 777216 pages (about 3 GiB), reclaiming the page cache.
+   After the limit was removed it deflated back to 0 and free memory
+   returned.
+
+ - VMware's internal ESX balloon test group was also run against an
+   arm64 guest with this series, and passed.
+
+ - x86 was only build tested.
+
+Origin: this is based on the VMware Photon OS arm64 patches by Cyprien
+Laplace and Keerthana K, linked from the individual patches.
+
+AI assistance: parts of this series were prepared with the help of LLM
+coding assistants, namely porting the Photon patches to current
+mainline, and reviewing the hypervisor call interface and register
+usage. I have reviewed all of the code and take responsibility for it.
+
+Jerrin Shaji George (2):
+  arm64: Add VMware virtual I/O port definitions
+  vmw_balloon: Add arm64 support
+
+ MAINTAINERS                     |  1 +
+ arch/arm64/include/asm/vmware.h | 26 +++++++++++
+ drivers/misc/Kconfig            |  4 +-
+ drivers/misc/vmw_balloon.c      | 82 +++++++++++++++++++++++++++------
+ 4 files changed, 98 insertions(+), 15 deletions(-)
+ create mode 100644 arch/arm64/include/asm/vmware.h
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.52.0
 
 
