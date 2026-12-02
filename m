@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3393B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37870606A685
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PEM8jWys;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TOcYtJEa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GXGAUek7;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NhO0JCr6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=K+syVaiR7B9VOOOlu+TZnkRX+MggRqsqOxN6NVuJg/w=; b=PEM8jWys++QI4L
-	aktW+V56SvbCyRjC+MsiMuffTVFolt4IAEPWFFwQPorp7EjG88qO4flRt0l7tzMY7/7HsnCj+ad0E
-	7AracP44SdXFPcMfGtJFclxZveu6YWRwrNbYkUUDBvQdu82FS8JDOqEQgK0xeTUa7V6Bpna+SOq4y
-	Jm7wl5rDdQ3N5uUFDADLRETr0yPNNX6Xi99hfVdkwmvpiZhJBapSoOsIdwCdKRBRhyLlSM9Kq7d04
-	K9OXAAn6vGCTy50javV3RSF/Al4OPLmD51UtkmmuyiZivXeKM1vTu+/juMEOQKYDQCstwwure6NwU
-	xqSMCQbLN2XmlbN9QUfw==;
+	List-Owner; bh=j6NBoafzu9yAfujv4TufaAYYmXQjBOGviDcmFfVJ91g=; b=GXGAUek7QMHGv1
+	UsYDyZQyHtiXru6k1S2TxB8bXvm/gYyMG/wr+S2G+WYX6Pj5ivFhSz8FkD1tukZYKdyK3PocQ6jyy
+	zjtBgPYdb6wdBtRbgKR68U/67m+DDL3+0EX6LxwyEMBE84B9xKkOgn8zfUvotUGjLmTKmwLdIMB2Q
+	wD0f+RZvjiy9fGzxLbGcgpUSZJooR5JT+e//OBN+RnsAMnmK//+wTzDYmjfSw9BD1XT6W58lOEyyR
+	NaiuVWZsXQa2RB9wb8Z2zm2MmQZdiUhavXTtIOPqpKC3CzC1GdPPkqkqIfPG3BKfmpwyKE/Wchb4P
+	WsYhtd3l1KhoDRdQQdtA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYl4d-0000000BhBA-0Mmi;
-	Wed, 02 Dec 2026 14:12:43 +0000
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
+	id 1xYl4a-0000000Bh9B-40xT;
+	Wed, 02 Dec 2026 14:12:40 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYl4b-0000000Bh9C-0apF
+	id 1xYl4Z-0000000Bh7a-0c9E
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 14:12:42 +0000
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMCl22795200;
-	Wed, 2 Dec 2026 14:12:12 GMT
+	Wed, 02 Dec 2026 14:12:40 +0000
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM55q233256;
+	Wed, 2 Dec 2026 14:12:09 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=K+syVa
-	iR7B9VOOOlu+TZnkRX+MggRqsqOxN6NVuJg/w=; b=TOcYtJEaBNeUfSot3vRU01
-	PEikn829ICMF3mkp0R4J7li5DylPquu/FQzI98X1AEEyUvE7A7Iq+xGINVG/0+G0
-	j/h77puawUbl5ph5eYXYfNS6lYFbOuWHPRdEhAo30ErctsVzHoE1SyKQ79A/BBEV
-	rtpV3jm+cLQ/uL1M3l7ipLUKr3dmlQOxLBEzol/ogt0pg0bw5ta8P6vS88OY+UPW
-	rlcddL+SM0lI+FV1mgUJbuKB3ymvobN+YRF189hgj15Rl7Ud68lrG7LadLKiHyh5
-	BVFGR3t/t+7wzqgNzUXDU4Ev+/2G2CfUTcvYi1hdxe8LaoAS/C5qy3zQYZEwQ6Aw
+	:message-id:mime-version:references:subject:to; s=pp1; bh=j6NBoa
+	fzu9yAfujv4TufaAYYmXQjBOGviDcmFfVJ91g=; b=NhO0JCr6jPegLyiiE1qgXw
+	T5l52OjbAN3gXnw4MhG9pUmaQeb2pTg7Zm1kxguK3XsrxLik94SnmhrWnsDyYX7W
+	ZsY6fs5QHJDiZsiGYXHO691B5tHO3BLpmSDFkEnDQriNOIoxCZW4JPrkUxaLl6rz
+	bX5OAcyw1yOZt0WDAww9n2bZN7PUYsIuCGk60AalTbpWxgY3OBB7hkGPRSFN+QfI
+	wJkaGvJBIGvJOhvyRp1udmDuGVy2HHrHobVcZi6Cqrzi6qkvco2ECcgczui1nm2e
+	6uyu/HvlYPwNXZ3pJD3eJtwDdoH47MPQw5ANgrcqD7zwtHlRp5w6jBFLGUDOEIzA
 	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmta4e7-1
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9x9y-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:11 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BYdfB3858174;
-	Wed, 2 Dec 2026 14:12:10 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3rwt-1
+	Wed, 02 Dec 2026 14:12:09 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BRAZL4173548;
+	Wed, 2 Dec 2026 14:12:08 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fwh9j-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:10 +0000 (GMT)
+	Wed, 02 Dec 2026 14:12:08 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC6bn44499302
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC5To42860858
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 14:12:06 GMT
+	Wed, 2 Dec 2026 14:12:05 GMT
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 99F192004B;
-	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id E18E12004B;
+	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4C2E520040;
-	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 9326C20043;
+	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
 Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
 	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
+	Wed,  2 Dec 2026 14:12:04 +0000 (GMT)
 From: Steffen Eiden <seiden@linux.ibm.com>
-Date: Wed, 02 Dec 2026 15:11:49 +0100
-Subject: [PATCH 11/12] KVM: s390: arm64: Trap WFx
+Date: Wed, 02 Dec 2026 15:11:44 +0100
+Subject: [PATCH 06/12] KVM: s390: arm64: Use mpstate for guests
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smccc-v1-11-48340e2737b6@linux.ibm.com>
+Message-Id: <20261202-smccc-v1-6-48340e2737b6@linux.ibm.com>
 References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
 In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
@@ -101,35 +101,36 @@ Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
         linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
 X-Mailer: b4 0.14.3
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: Ic_LC9-fAM-tzBPSDpueqyprk4TXfgxb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX7CmwnzT84y+5
- WuAM32GQYrDQiDNaGOTOo89aYbN6+zKci49TVGzppaOCeZTWs4HPaLX//yX8eutvKfXC3pxJ5MP
- k0hV6jsMvLYaSajK2ZVM9pABgWCkjt2uCbAASs12fHiwI/c9ghBQGSXOl7kKqKa/FhgL/ERF21W
- /vYEzB7Vh5E69sw6j7DYqPksN9zE+yH/PVGsiUYuHKJgGP6yTHcUTXJa6ibEWYNqX7vWOKwvTQ2
- 4eTCa5DPN95ZUhht06MmOAwYjlWjfAN93pzyG4dEIE8ACw3i45fMfxBUhMwiXNPjAx5AR7V1A+U
- rcvMQo4DL1ai98veWxj7AlhiYFmM3s6YrJACxRW+Xz5DQ9Tsd+q3HCgDgxGBjsWmuuI4QauSNtG
- zSrpUhc59FuJHa/qnmUNky7KXKs37XJUp5aFW16EA+znQD/37KGCEOYHzjaU6SCCZVml6nOt0PO
- ehOlmDYNoAGo8Nn5VEA==
-X-Proofpoint-GUID: Ic_LC9-fAM-tzBPSDpueqyprk4TXfgxb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXw/NDdcVusom7
- yhtheu2YXsrS0NTfD+iIVhK9dlqc5sdUjUCviCoMytJG9VX3/SETRKR3Zmb//e6Owa1wv8P2Egc
- R7dCAVzD6hNDao0Jj1OZFWl7xErMroI=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b10273b cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b102739 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=HKtmopZd6QwW6iNG6zkA:9 a=QEXdDO2ut3YA:10
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=DXJ5WdpUgueHeyp4ivoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX9hW/GuykrL8D
+ 8dtHX4G/UZLugifeNCo+wrswTHrrRMtjjRZytzz9n/qqsWB4PWKJ5LPGTvJLsXKgns2T70hMube
+ emBnvaIn4erjlkYYCAX74PUHaX+lwrFBAFTyJkHrOLAnFWd2foAupQOZFJQjRjOcY98AdDJWFzU
+ ztJ/2MPsPGi/rWdxTm2qb0Map8uGpNezmCIaITHnTIckOZuEfYB+CbvWIN44FDbeLd9zEBaGX30
+ R9b8/JwNqZQ+eXDMkeILDUwrnqhCfZhNVohUwn79Be9RXCW+9jK4GOAYs1G3OX+DhVeA1ArIExl
+ H+YaYr5w+ohMKT6Zf3wo1nTbhR0Dso+703yAmubFsB12tbZWVv7MdpyNwTF6Esfui2Fqy92a7z1
+ UfgCgP/mLQ4zmyJ56G3eq6vGynQJF92Cu/7xQIqkPymzBPsWHB/qBRwikYDBFGQ6dldbK5fHPHt
+ CC6ZG7EXtfi+HNnpUjQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX+ae1U0ldQf8u
+ Ct9LV7fCP2YMIpthg/IlRMxYG3XEQwajTtpShrrL50ywDtBMPZ2ABB/znTQKnwc/heZm0iuahFq
+ Kl4wnha6O/Tvg5E/1CJYDivOBYg8CDY=
+X-Proofpoint-ORIG-GUID: dahhBPDfKMzz9UPfBFjLw9hVGLoq8nKw
+X-Proofpoint-GUID: dahhBPDfKMzz9UPfBFjLw9hVGLoq8nKw
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020056
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020056
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_061241_217647_D6A264C4 
-X-CRM114-Status: GOOD (  22.50  )
+X-CRM114-CacheID: sfid-20261202_061239_312795_BB1F9698 
+X-CRM114-Status: GOOD (  18.94  )
 X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -148,117 +149,121 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gautam Gala <ggala@linux.ibm.com>
+Implement the necessary plumbing to manage the mp state of an arm64
+guest.
 
-Enable the TWI and TWE trap bits in HCR_EL2 and handle the resulting
-WFx exceptions in kvm_handle_wfx().
-
-WFI halts the vCPU until it becomes runnable again, i.e. until userspace
-asserts an IRQ/FIQ line (KVM_IRQ_LINE) or a guest timer output level
-changes. WFE is treated as a directed yield to another vCPU of the same
-VM. WFxT carries a deadline: compare it against the guest counter
-obtained with PTFF QAGPT from the guest physical time offset (GPTO) in
-the SAE block, and complete the instruction immediately if it has
-already passed. Otherwise, halt as for WFI with IN_WFIT set so the timer
-code takes the deadline into account. WFxT with an invalid RN is
-executed as plain WFI/WFE.
-
-Co-developed-by: Steffen Eiden <seiden@linux.ibm.com>
-Signed-off-by: Gautam Gala <ggala@linux.ibm.com>
 Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
 ---
- arch/s390/kvm/arm64/handle_exit.c | 54 +++++++++++++++++++++++++++++++++++++++
- arch/s390/kvm/arm64/reset.c       |  3 ++-
- 2 files changed, 56 insertions(+), 1 deletion(-)
+ arch/s390/include/asm/kvm_host_arm64.h |  3 ++-
+ arch/s390/kvm/arm64/arm.c              | 37 ++++++++++++++++++++++++++++++++--
+ 2 files changed, 37 insertions(+), 3 deletions(-)
 
-diff --git a/arch/s390/kvm/arm64/handle_exit.c b/arch/s390/kvm/arm64/handle_exit.c
-index 551cf6fc3afe..06f73be83f46 100644
---- a/arch/s390/kvm/arm64/handle_exit.c
-+++ b/arch/s390/kvm/arm64/handle_exit.c
-@@ -6,6 +6,8 @@
- #include <arm64/kvm_emulate.h>
- #include <kvm/arm_hypercalls.h>
+diff --git a/arch/s390/include/asm/kvm_host_arm64.h b/arch/s390/include/asm/kvm_host_arm64.h
+index 3d9284e1c511..cdaf8c3a0d47 100644
+--- a/arch/s390/include/asm/kvm_host_arm64.h
++++ b/arch/s390/include/asm/kvm_host_arm64.h
+@@ -37,7 +37,8 @@ bool cpus_have_final_cap(unsigned int num);
+ #define KVM_S390_ARM64_IMPL_FEATURES (			\
+ 	 BIT(KVM_ARM_VCPU_PTRAUTH_ADDRESS)	|	\
+ 	 BIT(KVM_ARM_VCPU_PTRAUTH_GENERIC)	|	\
+-	 BIT(KVM_ARM_VCPU_SVE)				\
++	 BIT(KVM_ARM_VCPU_SVE)			|	\
++	 BIT(KVM_ARM_VCPU_POWER_OFF)			\
+ )
+ #define KVM_HALT_POLL_NS_DEFAULT 50000
  
-+#include <asm/timex.h>
-+
- #include "handle_exit.h"
+diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+index 61f0078e82d1..483f29665524 100644
+--- a/arch/s390/kvm/arm64/arm.c
++++ b/arch/s390/kvm/arm64/arm.c
+@@ -52,6 +52,7 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+ 	case KVM_CAP_IOEVENTFD:
+ 	case KVM_CAP_PRE_FAULT_MEMORY:
+ 	case KVM_CAP_ONE_REG:
++	case KVM_CAP_MP_STATE:
+ 		ret = 1;
+ 		break;
+ 	case KVM_CAP_ARM_SVE:
+@@ -175,6 +176,7 @@ long kvm_arch_dev_ioctl(struct file *filp,
  
- typedef int (*exit_handle_fn)(struct kvm_vcpu *);
-@@ -43,8 +45,60 @@ static int handle_smc(struct kvm_vcpu *vcpu)
- 	return kvm_smccc_call_handler(vcpu);
- }
+ void kvm_arch_destroy_vm(struct kvm *kvm)
+ {
++	kvm_destroy_mpidr_data(kvm);
+ 	kvm_destroy_vcpus(kvm);
+ 	debug_unregister(kvm->arch.dbf);
+ 	kvm->arch.gmap = gmap_put(kvm->arch.gmap);
+@@ -212,6 +214,7 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
+ 	sae_block->save_area = virt_to_phys(save_area);
+ 	sae_block->gpto = vcpu->kvm->arch.epd;
  
-+/**
-+ * kvm_handle_wfx - handle a wait-for-interrupts or wait-for-event
-+ *		    instruction executed by a guest
-+ *
-+ * @vcpu:	the vcpu pointer
-+ *
-+ * WFI: Virtualize the instruction by halting the vCPU until it becomes
-+ * runnable, i.e. until userspace asserts an IRQ/FIQ line (KVM_IRQ_LINE) or
-+ * a guest timer output level changes.
-+ * WFE: Handled as a directed yield to another vCPU of the same VM.
-+ * WFxT: WFI/WFE with a deadline; if the deadline has already passed, the
-+ * instruction completes immediately.
-+ */
-+static int kvm_handle_wfx(struct kvm_vcpu *vcpu)
-+{
-+	u64 esr = kvm_vcpu_get_esr(vcpu);
-+	bool is_wfe = !!(esr & ESR_ELx_WFx_ISS_WFE);
++	kvm_destroy_mpidr_data(vcpu->kvm);
+ 	VM_EVENT(vcpu->kvm, 3,
+ 		 "create cpu %d at 0x%p, sae block at 0x%p, satellite at 0x%p",
+ 		 vcpu->vcpu_id, vcpu, &vcpu->arch.sae_block,
+@@ -267,7 +270,25 @@ int kvm_arch_vcpu_ioctl_get_mpstate(struct kvm_vcpu *vcpu,
+ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
+ 				    struct kvm_mp_state *mp_state)
+ {
+-	return -EINVAL;
++	int ret = 0;
 +
-+	if (is_wfe)
-+		vcpu->stat.wfe_exit_stat++;
-+	else
-+		vcpu->stat.wfi_exit_stat++;
-+
-+	if (esr & ESR_ELx_WFx_ISS_WFxT) {
-+		if (esr & ESR_ELx_WFx_ISS_RV) {
-+			u64 val, now;
-+
-+			now = ptff_qagpt(vcpu->arch.sae_block.gpto);
-+			val = vcpu_get_reg(vcpu, kvm_vcpu_sys_get_rt(vcpu));
-+			if (now >= val)
-+				goto out;
-+		} else {
-+			/* Treat WFxT as WFx if RN is invalid */
-+			esr &= ~ESR_ELx_WFx_ISS_WFxT;
++	scoped_guard(spinlock, &vcpu->arch.mp_state_lock) {
++		switch (mp_state->mp_state) {
++		case KVM_MP_STATE_RUNNABLE:
++			WRITE_ONCE(vcpu->arch.mp_state, *mp_state);
++			break;
++		case KVM_MP_STATE_STOPPED:
++			__kvm_arm_vcpu_power_off(vcpu, KVM_MP_STATE_STOPPED);
++			break;
++		case KVM_MP_STATE_SUSPENDED:
++			kvm_arm_vcpu_suspend(vcpu);
++			break;
++		default:
++			ret = -EINVAL;
 +		}
 +	}
 +
-+	if (esr & ESR_ELx_WFx_ISS_WFE) {
-+		kvm_vcpu_on_spin(vcpu, vcpu_mode_priv(vcpu));
-+	} else {
-+		if (esr & ESR_ELx_WFx_ISS_WFxT)
-+			vcpu_set_flag(vcpu, IN_WFIT);
-+
-+		kvm_vcpu_wfi(vcpu);
-+	}
-+out:
-+	kvm_incr_pc(vcpu);
-+
-+	return 1;
-+}
-+
- static exit_handle_fn arm_exit_handlers[] = {
- 	[0 ... ESR_ELx_EC_MAX]	= kvm_handle_unknown_ec,
-+	[ESR_ELx_EC_WFx]	= kvm_handle_wfx,
- 	[ESR_ELx_EC_SMC64]	= handle_smc,
- 	[ESR_ELx_EC_HVC64]	= handle_hvc,
- 	[ESR_ELx_EC_SYS64]	= kvm_handle_sys_reg,
-diff --git a/arch/s390/kvm/arm64/reset.c b/arch/s390/kvm/arm64/reset.c
-index 391f6e5e49b7..feec5009d2cb 100644
---- a/arch/s390/kvm/arm64/reset.c
-+++ b/arch/s390/kvm/arm64/reset.c
-@@ -30,7 +30,8 @@ static inline void vcpu_reset_hcr(struct kvm_vcpu *vcpu)
- 	/* traps */
- 	vcpu->arch.hcr_el2 |= HCR_EL2_TSC | HCR_EL2_TID1 | HCR_EL2_TID2 |
- 			      HCR_EL2_TID3 | HCR_EL2_TID4 | HCR_EL2_TID5 |
--			      HCR_EL2_TIDCP | HCR_EL2_TLOR;
-+			      HCR_EL2_TIDCP | HCR_EL2_TLOR |
-+			      HCR_EL2_TWI | HCR_EL2_TWE;
++	return ret;
  }
  
- void vcpu_reset_hcrx(struct kvm_vcpu *vcpu)
+ int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
+@@ -309,6 +330,8 @@ int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
+ 	if (likely(READ_ONCE(vcpu->pid)))
+ 		return 0;
+ 
++	kvm_init_mpidr_data(kvm);
++
+ 	ret = kvm_vcpu_finalize_sys_regs(vcpu);
+ 	if (ret)
+ 		return ret;
+@@ -403,16 +426,26 @@ static int kvm_arch_vcpu_ioctl_vcpu_init(struct kvm_vcpu *vcpu,
+ {
+ 	struct kvm_sae_save_area *save_area = &vcpu->arch.save_area;
+ 	struct kvm_sae_block *sae_block = &vcpu->arch.sae_block;
++	bool power_off = false;
+ 	int ret;
+ 
+ 	sae_block->save_area = virt_to_phys(save_area);
+ 
++	/* Limit KVM_ARM_VCPU_POWER_OFF's scope to a single KVM_ARM_VCPU_INIT call */
++	if (init->features[0] & BIT(KVM_ARM_VCPU_POWER_OFF)) {
++		init->features[0] &= ~BIT(KVM_ARM_VCPU_POWER_OFF);
++		power_off = true;
++	}
++
+ 	ret = kvm_vcpu_set_target(vcpu, init);
+ 	if (ret)
+ 		return ret;
+ 
+ 	scoped_guard(spinlock, &vcpu->arch.mp_state_lock) {
+-		WRITE_ONCE(vcpu->arch.mp_state.mp_state, KVM_MP_STATE_RUNNABLE);
++		if (power_off)
++			__kvm_arm_vcpu_power_off(vcpu, KVM_MP_STATE_STOPPED);
++		else
++			WRITE_ONCE(vcpu->arch.mp_state.mp_state, KVM_MP_STATE_RUNNABLE);
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.56.1
