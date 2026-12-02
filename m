@@ -2,69 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10AA606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 17:09:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB0D606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 17:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fQReN0Yc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlOpTIgh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dt5SAj3o;
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=R/A/mwtR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=; b=fQReN0YcaJIUwQhHj1tJIdtc/6
-	UKVVOXdAmiWt6w7rg22pOg6rfhVdvC9NRc7fqLu0ykgJq5H8JDMNmWACSq75WI1CEZwSFguw8BdWS
-	HvzWqrFOMWGkutsINXoS/yS99TOPdhQ86EAsi4wyrUMyUca7CzHLcF+19v32XprGhJhWjMDjgZdF5
-	YiQnysfaomMvsWZS2owPfIhhh7l1bOqCK5v+aP8tB2EYmdq9FziBMxwH7C5MB3P6ZAneIM8SQ3iTM
-	7C6GpXOh1gbfc5is5d85XSRVbBtmDjbEq43GNmRnTfLU8Wl0LkDycJ739LcsZqFsaFpXyCeiC/1Xr
-	36Y47F9A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=6hkX7dY/HM4A8LuXvW5Jk2n8fqRTqWKmVEFg/i/ABIc=; b=dt5SAj3ogxK+bQ
+	mq//76LVeS2qkGpInaN7JT0xsDUfEiz0Nkhk1PlvIOQhlDldSfxhkqf+esaVzn3NrZE0AmxL8vlfA
+	v96vGmXbD2Nt9YlHWcxtRHIOKV646dA3UdSm2HaRJisZFh0ly7UO3yt3ugTMYab1WbZCOIzj4hitP
+	sWs/J+zYa8oUdq939J/rm/2WmPxKA3vcUfpPQJnc7EXvYZ3DbqAvONkU24Bu66r2cYMyhrwN4dU6n
+	CeSiCaT3Rhm4f5JDxY2B8+ZDlfv4Wzd5lLtYD355nbzn8QMmG3zslIGehU+eaA9LqjvTbYHCyqhPQ
+	vJtcW7vQABoKfiiCjaAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnp5-0000000CJpr-38P8;
-	Wed, 02 Dec 2026 17:08:51 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYnsF-0000000CK3N-0aA6;
+	Wed, 02 Dec 2026 17:12:07 +0000
+Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYnp4-0000000CJpj-2cyL
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 17:08:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 038A94409E;
-	Wed,  2 Dec 2026 17:08:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16AB81F00896;
-	Wed,  2 Dec 2026 17:08:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231329;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nlOpTIgh4tjjhZDFzdEOvsaqS5WzsqF+yzhlmLNuF1zH+MthmfjmT7lCgU+pxFAbW
-	 XxfNHdM34Th9ZUwM64PMEE0vQCN6u2iIGHSqbZFz/2W7S78fta7cy02FV7z/hRFp7P
-	 sg8HDLY2xeNV4sBpMQ+aNlalfrJscqAMPxyx2mwTdKmARV/QGLlMuGeFgCjM4kj+jw
-	 GNZegWR/weK1stxx1pau5YLMYRbGOXy10lu5B2FL1HLo29VZWq6SIRew4SQ8PTudt1
-	 Ou1aMlGq4WEOWfcuIFJCCbdL5ID8NnXeQ7GSm+lKLx2eFg8Lo9Ts18zwIEtW5FOm/9
-	 MP+IlVog4UTbQ==
-From: netdev-bot+sinfo@kernel.org
-To: Savvas Etairidis <setairidis@gmail.com>
-Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, saet@hms.se,
- Andre Pribil <andpr@hms.se>, Bela Scholtes <besc@hms.se>,
- Michail Georgios Etairidis <miet@hms.se>
-Subject: Re: [PATCH net] net: stmmac: hold the MDIO bus lock during the MAC soft reset
-Date: Wed, 02 Dec 2026 17:08:48 +0000
-Message-ID: <179623132864.3305.11683167786055454986@kernel.org>
-In-Reply-To: <20261202170439.2911343-1-setairidis@gmail.com>
-References: <20261202170439.2911343-1-setairidis@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	id 1xYnsB-0000000CK2f-2rDd;
+	Wed, 02 Dec 2026 17:12:05 +0000
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3BD031C3AE3;
+	Wed,  2 Dec 2026 17:11:58 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 127D817;
+	Wed,  2 Dec 2026 17:11:51 +0000 (UTC)
+Date: Wed, 2 Dec 2026 12:11:50 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: song@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
+ bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org,
+ tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
+ catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
+ mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
+ palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
+ kernel-team@meta.com
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+Message-ID: <20261202121150.15e37fc8@gandalf.local.home>
+In-Reply-To: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+References: <20261201042201.3199928-1-song@kernel.org>
+	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: aumesp5qus6icxxdr5fbn3zny8wucrak
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 127D817
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/I9orv3ODgPdqgkbrSoWI1G5xtk9eTO5M=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=6hkX7dY/HM4A8LuXvW5Jk2n8fqRTqWKmVEFg/i/ABIc=; b=R/A/mwtRaBdvyU+cB4bgKAi7sEfgEFxV/cX6dEK3ImUozcE4u/ntn+bSTD1WnQY5tNjHcgdz9Ray+iF5vS4CY85RJhIR5jDifnOyaq2cDXGGbAaLjuS9QqQ44wocYU4aYkyg7+/kJNi1STnYrKkGVcLOaLlHHC3FaU4dE8WVG48=
+X-HE-Tag: 1796231511-709100
+X-HE-Meta: U2FsdGVkX1+QVsedUy7e53rD0l1D/CsVDsU7yPgYE/X4cAWVBK+siMt5RBvzzB5h6F1jLvBnRzlsjz2GIZ66AGEc5sObykStFZ6u/3dDNXZh6FMhZoiblTkdvBoLxfOT0pluCJHesDGws54gh0QGPsOmER/ZqACJghBr4OdV8KHPBDe/1hif8URNPegVHuCnICOcJgnpIDePwsi7kCXM8mKLsIuNB18KCwR0AgkRSMB+/ISCW6+vOLpIr+ik357Imx8OcLOQEkKsiLOVxxwqKfyPYla71TmcdjTerSrhwOp8d0oGKVuUDfwiWJS1LzDUcQ0UnjDQKGwtcSA2jFETtKAbayFNf8u1
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_091203_947158_62E67D8C 
+X-CRM114-Status: GOOD (  10.77  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,29 +83,26 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+On Wed, 02 Dec 2026 22:49:41 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+> More importantly, there is a structural maintainability problem.
+> It is impossible to know in advance whether a `static inline` helper
+> function will actually be inlined or generated as standalone code.
+> Unlike `noinstr` on x86, there is no compile-time check tool
+> (such as objtool) detecting - across different architectures -
+> calls from a function marked `notrace` to a function that is
+> traceable.
+> 
+> So, I am opposed to making global semantic changes before such tools
+> are in place.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Could simply add a config to make all inline nops. If you really need
+something inlined, you use __always_inline.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+-- Steve
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
 
