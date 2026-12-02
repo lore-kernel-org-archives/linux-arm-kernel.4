@@ -2,134 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE19E606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:03:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DFC606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wBA76dGq;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=BfJ+WYLl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LNEzm59E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=esu+o6M+QIrR3y/nDGf3zkrDmS/4tX/7qMWXGtXP+d0=; b=wBA76dGq7aLUN4rfenaXCmEH1D
-	1u7lGJo5xj3Mvk3dYMNvTMZjldvZ7ofMsWyIQeSswUO10EYvAOqLDGleUMAsMzO/I9zGA5G/h0ZkC
-	wxGn2pS+xUninRCaAMrWRBaBDswaAt1EOfwARCeL2sICIPbX8O9VgaWpyODBUWkrbwwS3nxKjsKbm
-	c5KwemJeBAVxxF58zuV8nj1AJMLEnAU51ltppgEbkk0KZNeHIH8O5n1NIbxuox/KQkILyed0Y/pdS
-	PsOTUtSuJF4A3wtrrn3EHsx7Xi4TCjNEQCU6CYfMoXxa3r4n4dgPxwDTTQbpJhJC5eHevDKFwuH5D
-	q+IrvHCw==;
+	bh=D8cvY5ceUhYQMHnkCGA0CEDSXbdrKzI/E7Eqz5jRIiw=; b=LNEzm59EFdVNCHZI13fr5Yqxo5
+	6skoKGueNpE04O2Vozyw9VIfxGodap/1fJoV/gOLdfehkXGE06ZU+04t7M58eP1l9WT1MNycsCA7k
+	XJahrONRts6LdovNwDGfo27tjbUcw5ihwkrYUmFgUN0OCek1eJ/tKA+VDI2tiDAPTG4dcxs7nfMbA
+	K0JtK3DFYesSDlvZXUnsA/+avyLUPpw4EIqldbjbBwnfD5Mi6UW6h+fOwxjcjgE3gg8SWlqxwdxXJ
+	sFEfDgT411EPLq3MziJ/TLaUIk5hwWWY2K4zxW5YNy8zEdlavl8cu9VYfwpcx2H5QaUVYTjVUsYgE
+	a189pP6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxe-0000000Br7C-3gMK;
-	Wed, 02 Dec 2026 15:09:34 +0000
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+	id 1xYohI-0000000CTWf-0gX8;
+	Wed, 02 Dec 2026 18:04:52 +0000
+Received: from nbd.name ([46.4.11.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxY-0000000Bqth-1XhG
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:09:31 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xWAwd8yBbFHFM0fVnd+iYqkP9+oMdEWOt7FIZmRvXaQ2DjQcG4eEilTf1+3A/5DDY2iF06RCzYE1JZkaZfCxdVERZ3BogGHYwxJ8vEixA0aSURPINNhE2puSPa2nqjcykPHki46SniqzLIRj9fjjuHB+Rpz6o1Iu6OUh65yiXySCG35O9Ffm+VBuU2o5gRWOEhIPBxAiVejcWJ6yZs2YLPtz1yGKwh1tdidih2MYak8bL5ft9OCgiIFsNKlDsmYt1G0slRKEiRGlJYuBaIovKW/1b8p+M2QHgxnDGFEW1MpOTctiK0+9aC+8MkasgzCd0kLvvbKxdrz4acLJCYjUZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=esu+o6M+QIrR3y/nDGf3zkrDmS/4tX/7qMWXGtXP+d0=;
- b=NH9iY6MwJvttymbgdhgSwIWWM9OhcW9xqqPKdRwlIypdsTsjSL6r06UF+LpTm7wq+um+n35vvafzZBDGGU0AdPfc8URnGcqW0z/NQL07dP+e66pOsge2S+PKgB4lvAk9VyxxUBeJYlZfaQzO+800jyukG9Tfx4p/AgS5d6ZL62J1T73Tp+d6cHUw8TvWPPBzcgd9iNWUMQl5hfQ+SRssX/njxWTrVpFSNE0w8yx3nIZaUd+pu5T1GHPe5YuOiOdHKnAigKoPXUTe0+G+DtyLzpXc0dtKSmodN+pHIIc0uERWCh6/AqsGIzJxsiHQvzq0xy6NtRCkHfTggGasfINDIg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=esu+o6M+QIrR3y/nDGf3zkrDmS/4tX/7qMWXGtXP+d0=;
- b=BfJ+WYLlNOk4yIKW146QyNvvBtxEFnhC/zqvypg37Zx896xmyPhvi9mFPRYfZWK+lJY43TvXnY/DtRiVgrV3U1zvZKagArWoZhoA8LIIcJTJTjFcJS4F/U9CkJjBRjaC7MVwZP9EYBNUXJmDu8l8t+nV7deKEgMqenMTaQVC+fYPjRNXDPxDCvSm2uXLnL6i3LMN7ZmJ+Fg6DScjp/govnnVt9AdEgjClbiXmhuRYlC2fu7L3spPUG3gSLVaJg/F5PWK7lC110gvmAgkkG44+P2B5Jlc4kHdXfwItnIj8eGM3COSelttFm2CoLEEBoUmeLeBw6ZMdM/2Prf4SE5bxA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17) by AM9PR04MB8874.eurprd04.prod.outlook.com with HTTP
- via P2P; Wed, 2 Dec 2026 15:09:02 +0000
-Received: from MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8]) by MI9PR04MB019273.eurprd04.prod.outlook.com
- ([fe80::263c:943a:dcb0:29d8%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 15:09:01 +0000
-Date: Wed, 2 Dec 2026 17:08:57 +0200
-From: Ioana Ciornei <ioana.ciornei@nxp.com>
-To: Frank.Li@oss.nxp.com
-Cc: Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev, 
-	Frank Li <Frank.Li@nxp.com>, kernel@pengutronix.de, Fabio Estevam <festevam@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Alexander Stein <alexander.stein@ew.tq-group.com>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>
-Subject: Re: (subset) [PATCH 0/5] ARM/arm64: dts: layerscape: describe the
- DCFG_DCSR region in the guts node
-Message-ID: <u7vt2kjj7iwgfgrdfhisdt2jd45jbbdbzqxc4fmn7bamhtxdoe@2cb6643kance>
-References: <20261126150632.1560355-1-ioana.ciornei@nxp.com>
- <179614690048.3036901.9644747364774654511.b4-ty@b4>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179614690048.3036901.9644747364774654511.b4-ty@b4>
-X-ClientProxiedBy: FR4P281CA0216.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e4::20) To MI9PR04MB019273.eurprd04.prod.outlook.com
- (2603:10a6:290:d3::17)
+	id 1xYohD-0000000CTU3-0TeB;
+	Wed, 02 Dec 2026 18:04:50 +0000
+Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <john@phrozen.org>)
+	id 1xYoh0-00BMWx-2M;
+	Wed, 02 Dec 2026 19:04:34 +0100
+From: John Crispin <john@phrozen.org>
+To: Stefan Roese <sr@denx.de>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Christian Marangi <ansuelsmth@gmail.com>,
+	devicetree@vger.kernel.org,
+	lei.dong@airoha.com,
+	Linqi.zhang@airoha.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	Rajeev.kumar@airoha.com,
+	upstream@airoha.com,
+	Weifeng.xu@airoha.com,
+	zhengping.zhang@airoha.com
+Subject: [PATCH v5 0/3] i2c: mt7621: add Airoha AN7589 support
+Date: Wed,  2 Dec 2026 19:04:27 +0100
+Message-Id: <20261202180430.3572052-1-john@phrozen.org>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB019273:EE_|AM9PR04MB8874:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 250ac265-b458-4937-b2be-f982da7be248
-request-id: 977dd2d2-2937-465d-3433-08df508632bf
-X-MS-Office365-Filtering-Correlation-Id: 977dd2d2-2937-465d-3433-08df508632bf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|7416014|366016|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|3023799007|56012099006|10067099003|261022105027099003|261028144727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: VQHlztw92aseqpy3vXVoK5xIdn3Zt6hYAxLsfS9UBWP+dW0nrnhKMQaP1fzI2UJ0+jsxtk3xgIdLQkBpEo6Nmeb+ynQ4qi416xAtkQv909ghvZWnIVEP47d9OBckTAB8KjP7YuWVmzLvARjLvH429Mnzj8xRBGupIOHYy1QNZ93jZLpPe4JeTNScMXmdLlv4SAWezbXIpiXrY4g8zjlcwjjmqn+qriGO0nTrOMQCE84k5EcKRs9juoag1q/N1uEVqPuRFGZJBQa/BKfIbOIPMFpnML1URzNRqc4jFWbB6k2w+cspnFEg+fBvz0QRVjIeaBnmmJyOISBwpwHlrrFginahm/gkOpCnZt4s18Xf3qZ+B2ldw1COv+Mib4JWUhENTOdrO12Qu1LYY857+vrFLEnhepXwmX0VmYcskSqruJOPWXmiHrk5u6NBY0tD4apphZ/InBqCIvCxkpsl8jBmqG68Pwl3fzDguleCmgVarPCUStbvWX+7hduPcR6EU/6NgE4Ww1PaBG4Yarwi6mcn+0Wwi/ANepPs/YlGxff/0mPKkmAreQd0yUWybiGl5h/yKfP+d0FwF+7QYdcq/lBFPgjYLw3/bMKIkQUXb8ywIxzkkyRs/88S6u0PiCd9cz17rx5QvqjCLeu1HbNsHUu58nFsHaKerJzfVSRr0yqN7Us=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3l8BoD8jACmf535jbuoAw6uyT2rJy4CCvmhCzkd3KQAvHutF/O6LSOQzFlbl?=
- =?us-ascii?Q?QwKlEPD8HYTe3Dn+bii3uKkAUTJwfSIwMmRfsoinaya3bzpKcrUxsbySRdDY?=
- =?us-ascii?Q?Tgmycpn+1q9VZqYqUkJjIxssn68t4iDtBRtpgGSWCKugGG8Q9Q3KbibZGvBU?=
- =?us-ascii?Q?HiSKhOYhft9GsL9TVfJU8UiVKChKwgi+b1jF5wTtEFFrEfOklFrU+i+GhSoZ?=
- =?us-ascii?Q?WRwj83UN3LCU6nGKE0JzJ64WWVEQ+nB0LvZfmJpTfGJpSAMzklJQe2qLikFE?=
- =?us-ascii?Q?ny+ufULvRqcKAK+0DSADREsxfJy25TzTYJicmmad3K8WXnSysiTdkJFXoPRp?=
- =?us-ascii?Q?Xn0yafFk5QrYyVaLJK3P+ItGo/o0nz71DBCC5rnOKHZGvn1/X+wLeR8zm/vP?=
- =?us-ascii?Q?9NU6ppDt5hhkFqxhMIO4QLr3LX1+6c8+11BtU1suZQYHkOdCpz6qK+y/A19g?=
- =?us-ascii?Q?IC+p6sd0cCfZrtaHBLDH99SKnyNJUtNfXr6KCOZnzJIkksBU8AKdA5T9tzYs?=
- =?us-ascii?Q?6n2JDPeXnTsC+5wOYLMSHktRo+8f3tz2gSYfHHMSXXYny09acMgB16zdWmXL?=
- =?us-ascii?Q?+Bzx6HYyXcM7zamfDMZASqbMNZWi3NHYF3z4LB++CQLfPLKDQ1M5i68Gzbs4?=
- =?us-ascii?Q?ucdCqS7GkWrVzkSzRpCX7EhlO9Up9pAi+2q5aLTrcF1L+qVO1TiESPKmG5dC?=
- =?us-ascii?Q?gW9aBFC6XPhhOWISoL1xOOjtX5u0B3ZYcjyl8KKt32jU97ZzftmLTgDrHHdM?=
- =?us-ascii?Q?bFBZD97eaIf5UzLQvEMdG6X/zBrAaU2nHMTTj8A6qJ5/XLi2HuifSKkHYXjX?=
- =?us-ascii?Q?7olp+fIneHehNKr2dMUv7KJ2+5DjkxcbJiaT6b9TzqVqqb8KNi5jSBtz8YG0?=
- =?us-ascii?Q?uOabZjtv8LahxMAcSyE6SQWe5xpCiccPYuwwDdgNnIH1NnJgvHfWOSwkXs20?=
- =?us-ascii?Q?7ppi06V7PEuz1hvl2igeChqp5DDwO+3jtvnHd5lq0mQszHMZWZiHEGYFmOIi?=
- =?us-ascii?Q?pWc+ERqfWaE5uoD4Gth78wClMK1pMWVl51V6Sr6qsQsKJxhsoF7PXYTBNBFU?=
- =?us-ascii?Q?mgKbhel3bnC7D5ccpf5QlqC7HUbNbro8AYRtPBgua8XAcMT8JYYipCCBM9lL?=
- =?us-ascii?Q?HkI3c1tkbMxFYtdiK8/PAoLHN0vFXdi7SPDHSP1j9Xp9Vip/2TLxK8wJ4BBt?=
- =?us-ascii?Q?UIaC1jZYgezLXYNjAfem/gOSTeLNUWaaQqTer/zGMOFX/nwM4zAOom2xKOCE?=
- =?us-ascii?Q?V/PJpSaz9l/ERB0Rq+8kCtw4RY2+xDhIA2VBXTBVLumcBawgU1ReR/nfOw+/?=
- =?us-ascii?Q?uT9QAkzW6IWtPTqCC9IHy+SWH7oI9wRsta/9UhlzJ0ZDT8OpUyIcLkJ0pQO4?=
- =?us-ascii?Q?tmf+gnpEQM0DLQf0zek6HlAuHe9SDqOECV5opGwNv5n24umHeFYKjvi4a/a7?=
- =?us-ascii?Q?LOGZKB8CQcPxiUGBrHJUQZt9AoTJqA52MUBV7Lyj3/O6PQfRT8LZuWvCneXE?=
- =?us-ascii?Q?7Wl07xfFsRQLOvj+HSqgJ1C++ntx8Gddg+Ywrlz56A8ky0wu5Is9Nh/fTb+Y?=
- =?us-ascii?Q?CBnYu7/Mq4GcVaJ17UKsutUSBy8cfZuNlSbV4Sklt175/l5iGIpJwuVBNGX5?=
- =?us-ascii?Q?7RMazwDNpodvA0ggvAH4ZBiKkq+2fy8R/Rgzt/chiIAe4c7kpo6tzNEccbNu?=
- =?us-ascii?Q?IVLfVdv75cGBTiql++KBw1aEx3nY750WI0jpg4Q3kHxuBxoz12fBhFBJK/yr?=
- =?us-ascii?Q?r44MZlNwVQ=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 977dd2d2-2937-465d-3433-08df508632bf
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB019273.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:09:01.8156
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TmRitfqg3v79iuKQgsP4p8ifCab2tDx8WDBqDGAzq36CYY6JJwQzWjf0JfzXJQnferUtc142LDe+p8HrkBRdCQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8874
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070928_611784_34E912DC 
-X-CRM114-Status: GOOD (  15.69  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261202_100447_162071_973C6DE2 
+X-CRM114-Status: GOOD (  12.91  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,46 +75,71 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 12:41:48PM -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
-> 
-> 
-> On Thu, 26 Nov 2026 17:06:27 +0200, Ioana Ciornei wrote:
-> > On Layerscape SoCs, some RCW fields can be overridden at runtime through
-> > the RCWCRn registers in the DCSR space of the DCFG block. The dcfg DT
-> > nodes currently describe only the CCSR space.
-> > 
-> > The fsl,layerscape-dcfg binding now accepts an optional second "reg"
-> > entry, named "dcfg_dcsr", for this region. The fsl-guts driver uses it
-> > to apply RCW overrides, for example when the Lynx 10G SerDes PHY driver
-> > changes a lane's protocol. If the region is missing, the driver keeps
-> > working but RCW override is not available.
-> > 
-> > [...]
-> 
-> Applied, thanks!
-> 
-> [1/5] arm64: dts: ls1046a: describe the DCFG_DCSR space in the guts DT node
->       commit: 9302bd768e0fe298c01358afffa2894dd1e7f0f6
-> [2/5] arm64: dts: ls1088a: describe the DCFG_DCSR space in the guts DT node
->       commit: b6ac32bdec09e88bd8c9f076d6d74404e1759143
-> [3/5] arm64: dts: ls208xa: describe the DCFG_DCSR space in the guts DT node
->       commit: bd7988d339bb6f92805d6cf665f4ac9d1ff9aabe
-> [4/5] arm64: dts: ls1043a: describe the DCFG_DCSR space in the guts DT node
->       commit: e5548abba85c15d4bba4e692af80103055c27896
-> 
+The Airoha AN7589 carries the MT7621 I2C controller with a second
+control register that holds a 16 bit clock divider. Like the AN7581,
+it runs without SCL stretching.
 
-Thanks for picking these up.
+Patch 1 resets the controller with reset_control_assert() and
+reset_control_deassert() instead of device_reset(), as the EN7581 and
+AN7589 reset controller has no .reset operation. Patch 2 adds the
+compatible, with mediatek,mt7621-i2c as the fallback. Patch 3 adds the
+AN7589 match data and uses the wider divider for bus rates down to
+about 3 kHz.
 
-What is the status with 5/5? Will that be taken through a different
-branch or why wasn't it applied at the same time?
+The series applies to next-20261201 and has no dependencies. Sorry for
+the V5, I forgot to rebase prior to sending V4. 
 
-Ioana
+Changes in v5:
+- Rebased on next-20261201, which has the AN7581 support of Christian:
+  commit fa3fd2c10a8f ("dt-bindings: i2c: mt7621: Document an7581 compatible")
+  commit 036099c2e588 ("i2c: mt7621: limit SCL_STRETCH only to Mediatek SoC")
+- Patch 2: the compatible is a oneOf of the existing enum and the
+  AN7589 entry.
+- Patch 3: use the match data and the SCL stretch flag that came with
+  the AN7581 support, add the flag for the extended divider to it.
+- Patch 1 is unchanged.
+- Link to v4: https://lore.kernel.org/r/20261201183145.2953089-1-john@phrozen.org
+
+Changes in v4:
+- Patch 3: read the clock rate after the declarations, fail the probe
+  for a clock rate of 0 and round the AN7589 divider up (Andi).
+- Patches 1 and 2 are unchanged.
+- Link to v3: https://lore.kernel.org/r/20261116175343.344425-1-john@phrozen.org
+
+Changes in v3:
+- Patch 1: add the Reviewed-by of Philipp.
+- Patch 2: add the Acked-by of Conor.
+- Patch 3: compute the AN7589 divider with constant limits, so a clock
+  rate below 1 MHz cannot wrap it (kernel test robot, sashiko).
+- Link to v2: https://lore.kernel.org/r/20261112185820.1315718-1-john@phrozen.org
+
+Changes in v2:
+- Add patch 1. It replaces "clk: en7523: add a reset operation" from
+  the clk series, as Philipp suggested.
+- Patch 2: add mediatek,mt7621-i2c as the fallback compatible (Conor).
+- Patch 3: the extended divider supports bus rates down to about 3 kHz.
+  Set it up before the controller is enabled.
+- Link to v1: https://lore.kernel.org/r/20261111093941.691801-1-john@phrozen.org
+
+John Crispin (3):
+  i2c: mt7621: assert and deassert the reset line
+  dt-bindings: i2c: mt7621: add Airoha AN7589
+  i2c: mt7621: add support for Airoha AN7589
+
+ .../bindings/i2c/mediatek,mt7621-i2c.yaml     | 14 ++++-
+ drivers/i2c/busses/i2c-mt7621.c               | 62 ++++++++++++++++---
+ 2 files changed, 64 insertions(+), 12 deletions(-)
+
+
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+-- 
+2.34.1
+
 
