@@ -2,129 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B0606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C6F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lmNzUbIw;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=i//eX968;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=C8Vg2S3M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wIu72qOC;
+	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=d1anx1FA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cbGtKJgMYGH63bn7wv5BTQigI6bfJ+SlSHLNGso0jHY=; b=lmNzUbIwy7wTTY
-	d4fYByV4jojyGbH02PZCjceRaF+1ypP41WQbn1w1W95iCFZkTyZXrabfzhcUfl2Qbwj5KqWew3MmM
-	YWzlFsn1nEuVcjFliFcgt0nFZSUjigxojO1HhDNt5Rh/JUGRWTZcOA1bbE3zg18o056jH5Nbg9cUm
-	tE8Dw0P1W+GDn21jfaKax633hpRAjOb9rQv5AQxWL+3vFwzxo4Yyn9KrmW/u9H1bTZ/yf3trW01zP
-	ojJagPz+CzpYXRN/VOOt4sLcsuKtyLDtmr6F6F9Bp+K4qxlwTJ+iRBVTAOI6eg/nINzKQKN2wqcgL
-	1hX+ai9of3az5J+PcerQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:To:From:Reply-To:Cc:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=; b=wIu72qOCL5b4+DGyA8DmRD8EJJ
+	wBa1mZb91HaMawyo+03IHiDi++56WM9FGLbN9PCc+fr9t5QLMKkihZanucp74/J9DJumZ9H/Y/rq2
+	vhW9hql19bazI6PmSzHJgHiLD8KUA3c8HbV50CUGUZwkgtERbXvKAFKXFVhQld2n1tY75to5da/sw
+	6e39M8zsha8wdH/uSYDQKuptg5TYaPUaLsDShZjx1BIf2YtyzHpytPmjf6h94e8PXGHtAYWR3pP/9
+	vxcqaZoxECKXLoHENZhx/wNiGf7WizifQl5E8C07EG5pZXgkdZJe+lwcMjv3uph/dFuvtm91Sd4if
+	XGvrm32w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmTy-0000000C0tV-035c;
-	Wed, 02 Dec 2026 15:42:58 +0000
-Received: from fout-a1-smtp.messagingengine.com ([103.168.172.144])
+	id 1xYlt8-0000000BqUq-3tDO;
+	Wed, 02 Dec 2026 15:04:54 +0000
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmTu-0000000C0sV-3NOA
+	id 1xYlt6-0000000BqUH-0GNp
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:42:56 +0000
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 9BADCEC0C59
-	for <linux-arm-kernel@lists.infradead.org>; Wed,  2 Dec 2026 10:42:53 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 10:42:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm3;
-	 t=1796226173; x=1796312573; bh=cbGtKJgMYGH63bn7wv5BTQigI6bfJ+Sl
-	SHLNGso0jHY=; b=i//eX968k8yKb9RD82PypXEQwl2yXjI0+Y8gQBAlykrCmTaU
-	zhvcbe0EEDsjZEf+FtSSiSDOH5CCgYDGYOwY42fRlI6Aqy0H13w1A8pTh+TqvbvH
-	zBs9tTw/J6yldJ1PUIb+QJQz412W8w9ef/+nbwr4hTYQ85/LIrO8iIIH3uY0t0J9
-	nvK4mjWaalpKi+DUZW04PTAXnQN+ggPqB9zC3sEVoVkGdGaQTrifApNeJRuVMxBj
-	m1/kw/iMY+3qJjQp5FC5SRbqtrQrq4aP2EA183yJXUrcqXOdFp7ChThOY0xq8/ro
-	wWVgZ6iXpA7+GEs5iXExqj9Bpgp7Do/hMmDU3Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796226173; x=
-	1796312573; bh=cbGtKJgMYGH63bn7wv5BTQigI6bfJ+SlSHLNGso0jHY=; b=C
-	8Vg2S3MmPiNz/D5jDhTEFrZ6YIvF7dv8zuRRhHl8dLgJ0TMuz9/L8FLMv2EBKXNQ
-	zeO+KWMeC+TtjcnGuoXKyr8GUBjIFuaOO9d0ELCs+0TJFRPS1cAJ5ubeb2Y2owCc
-	Yo6H6WRkPBmYl49UHmfWqhdiXbjaE7snAKmm4vOIGENkPtNSKpUEB+zumPTnZbGH
-	Z+uCaxwOGo/HgkukuDQajHh3rQvPYbg5UP/O/2+X6gQO0tDAWLsKxDmyeR5Ig1qf
-	CL+4TwPMzBSv89wrvrXGqwxGwHzdAB1eJrju2+WaNQk5SUfo839/6GMIYcLEIIM9
-	5q14HP+JAI5uySVRmTlkA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796226173; d=matheusmbar.com;
-	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:C1N8xF3gFaQXzCkDSFk4MuFwNDetg8E/70m5aCBJ8G0Kikr
-	Qzn6B7Q1r344A78byVjVbM//HuuEPz/sgBqO5wMCEuxGlQ7u58r+fdQjw8bhIiq9
-	PzfA18wXWsqRZOWSIx6aLzc8NJPalZvLU52IXdlIwkHE4s8F49gAY7CqXjt2vF03
-	WOibP66VwwMwJYOM5RN9vxgok+3mb9LiGuQnaw8EdWV5IOan73I/OaPpaimHMo5G
-	zHRg8YIA2h9Fzi8uNjgZJz4vpetGU/lA7r9dHyaQvI30HjGmjnrJWJFXmtffL93O
-	SHcTZs8Eg5I79FXrp9jK88UontApPStet5W88ug==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:WM5/W955KHE0UD33PLm6ZeEaUT3B9t3fYVKrmQAA/PI=:cxl6trKqP4ri9aKRWZZqKuTt0ZH2a8ZRWEddlOMUqHY=;
-X-ME-Sender: <xms:fTwQa5CGcwqHrVtyhfT7AQdg22UQa61senKEsETyxDRTErZzSPVyjQ>
-    <xme:fTwQa9gi2AM45G3u1hmbDjlUetZBScuFmoK9UaWdCUqzzgP9jLNWPqSbEkzdJjF7f
-    mmTKRyP3KedcO4wQ9bXnK-rLgfCwZN5k-CYb1O79nkRvM7CJktMe9KC>
-X-ME-Received: <xmr:fTwQa_ZONdWVHdjR1JMrXmWZV79MPtCw0Yp1mL1jclDI1KxJrDwm6Zwpb3KZO5M>
-X-ME-Proxy-Cause: dmFkZTEk69G+5XqkYXqSPLeUqksi14Zsx8RXYlA/uR3Hd0cOtq76ZCP3KCFjl3jPtHbDhk
-    iq1qyRrNAR38UR05N2uvaA3tt3IcArNuaZT1J1us1cPtv5XfY7AbQjwgeTWF6igEt7Sgp8
-    Uk8SWUGBjvRNx34bZd+DRo9Mnu4xZ5MUNEb1bJRh3HqRcKBJwB99AOvQRauMk3j6pLk+bf
-    RSgQJl7RSJ48KVSyBBG5xf+Q2NfvYO0L5g4tu7V3AuASoxC9Sy0C2xkocWpqGU3cCGSJ7H
-    gvKNFBZPFeHomitq/ZSNUzvsK/caIctIULn/8zZEMyZlMj+/VX0VvWxuLQTFgu3nbm/mKx
-    M8JyunNF/TAd3aOjmGFqK2Ca1BG5fDmx2BtjfuOCg7hZBWMNtt3ucBLOK4issie24YQVb+
-    RyGMXPfQtdvLv2H68PzOZDthQaKG9B9A5XpNubinkNVYSvauwUhvtqqCM2uxsAwPsVVLuc
-    NT3K/GkFBxyB4VM30MqQnVh4E9rnEEvUL7gjdP0zxI0sSSHenn4LqyW6GPlH4aO2Lquu2l
-    SEUxadTQxp4SWmaS9S9OApBWNe7yVmgbINyCalq3g0SEMQ/ImUzfju8jyReX3LbHyS1qpf
-    IMNMkl3YTxD0qOokV+L3Obph7agveh8ckk2ZuwOJoxg7qX3Vn6samLQYrP9Q
-X-ME-Proxy: <xmx:fTwQa2mz3Y0QigmeIiItuXmYna8jp7_ZRQ0k6eLMloOS7tlbCBgvUw>
-    <xmx:fTwQa9h73JLNmI7-1WB4HEbhNb4UjCyfV4OVPn95-PifTokA1TGYKA>
-    <xmx:fTwQawRRvXzt9rO2rzCmDS1TyMleEKKfmtL1AYUXLJk-ZmG1KuCaxQ>
-    <xmx:fTwQa2ZaY1IOzOKXmflLksLkRDK6ig_WuGQlj_bfz0HAoxF1qEDmUA>
-    <xmx:fTwQazluP7qXBSlLTLNLu_aIlDY1kyb8BL2qO57DxqpcazTlZQl5ItZG>
-Feedback-ID: i91de4862:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 10:42:45 -0500 (EST)
-From: Matheus Barbosa <code@matheusmbar.com>
-Date: Wed, 02 Dec 2026 12:42:18 -0300
-Subject: [PATCH 1/4] dt-bindings: arm: ti: Add Aquila AM69 with Lotus board
+	Wed, 02 Dec 2026 15:04:53 +0000
+Received: by mail-pg1-x532.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso5428083a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 07:04:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=embeddedlinux.blog; s=google; t=1796223886; x=1796828686; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
+        b=d1anx1FA+7IkRLZYi3fNAOrVKupKlhMdGsBPL3K5pKIi556XKlSqLu9Ww18UKnpd1Z
+         EbvVU5k7NbpKehXx7Yw68NUJmkwEJl7qMfkrsnLhghB81KT5Yrvgp6m54u2iMGxVcyFy
+         s2rw0LoFAnm4m/8JfaYsojgbx4jwq7kmT+8c6evXY4utBDuPJzO9v3tAzeA3gMRTYEuI
+         4ouX6sPkUt3/CfqzTE1CewlVQ+62Q6vtWcGaKcpSHLL9pL5GxZi73IN89Z3pUlyLqXR6
+         tpaiAdE6LRVPdH0VUDCLsxvwz8JRd1kw+eTGqtnqLzQ9D7Utdl54MfUzSLyXQFT7Ei3Z
+         gOvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796223886; x=1796828686;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Nn7PPPxceXh1SrZGx9ArSFPvy0HtZy0idUMixTC8vpo=;
+        b=iufU3+07WVDnLNMn1PxE1boz8yfideONPkhAvlx2T7Gvv1gPX0LHV0nJo0tjmlNV/1
+         qF3eEMOrGyfi/OjHF2KzktZ/Gmq9uugSyrYQ6Ki7/u/EacDb/uo41qi1LlNMKU/wN0Ww
+         cvpOXaaIfwGjEOzfD+IiUqMw1V9iVAR+hdshZfzVH50J4zNBlxXTcP51h7b2U6h4Uw0z
+         v23LC2hPdIxEUxdqU4Kf/sTk7ptAAGgtx/Ke8WPelkeSzvxSIXyy7Q1ALcCWtaumq036
+         pEDYt5dgLYi8rCN31DpNsYNjwOKAUch9FWPswKP1mobYJ/LabKCLyptWAGd6TNGyMlVo
+         hKAw==
+X-Forwarded-Encrypted: i=1; AL+hErEJcYN9++rU4Jy+IMchSClQ/IgLldhbSUJ4orY4MiD5b4/+ZngGRHInclGMUvZD47Fz6+aBXnIt66kUp4GPnIMw@lists.infradead.org
+X-Gm-Message-State: APuU4Z/2MUkLS9gw4vy/25FHWNL1mId+QPK8zFeeoX5zOiPIqJmASaGC
+	8ITTaMMroYEwE0YNGv1YPLiYUGKuhJZRjSVfSmSn66cnweufRbv0GWHzFSuQklNWiLxb
+X-Gm-Gg: AZFdTZff2mu/1bL9pi7N9MRA7lK74Om/YYzTDGXw4mDCgP2yLnLH03TEW+F+9wWWKcT
+	ZNU68Lim5byb/xwEbzZ5ixl5HFIuZGCnfIzqJ0sbg+87TmiJCVXh9zQxjIiph2sEo9GslE9v7cm
+	QG418oUs9Bxs+M3QoK8QjcjljgBHWLFM5OD7ihLXwSkv+JPuSDZnxyAxfUZh8TkGPtkLbRjdG0U
+	EzTYOSw9IM/VWB6J2VEEOjmYjX+5NRXj8DTuyozcxWRNLas/PEzpECs20HXzgnbeA1wcvYTRoPZ
+	ulXEp9oRf7zCvYaFxqgWCaGM5wexFFTBZEuOSuS7+3rb+n2ocq9N8ixaivB0qxsVXeuBTDfzgS/
+	HXDiBm4G7csOAfzqGQy5XobvP6OtIDfty5JaLpgBrpWeV4brRiAXJuU+Wd5/1VlnYJ0gipICe9+
+	qFNX8e2hAMhOCvaIQK3rAPSzvHohhvBAZJ2GgRICPiHWRIcBqwAYxhuyO8k8/TRfDGmL4Soh9Nu
+	qcwwgY9RJoE+M3v/Q2TL2dnDhhBWMlRx5ip1zgEp3s8rZROqn7/Bwoid8xYSfdEYQ0MDpSF0WtG
+	atQf35euOTorMTKbd2cua83KP27OnOEbYMsXuZg=
+X-Received: by 2002:a17:90b:4490:b0:3ae:a531:4e73 with SMTP id 98e67ed59e1d1-3b41c7b606cmr41838261a91.7.1796223885784;
+        Wed, 02 Dec 2026 07:04:45 -0800 (PST)
+Received: from ltu.. ([171.245.23.133])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b776a14sm29653786a91.2.2026.12.02.07.04.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:04:45 -0800 (PST)
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH] dt-bindings: media: sunxi-ir: Add Allwinner A733 compatible
+Date: Wed,  2 Dec 2026 22:04:38 +0700
+Message-Id: <20261202150438.174717-1-tien.nguyenminh@embeddedlinux.blog>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-am69-aquila-v1-1-b0cc598db8e1@toradex.com>
-References: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
-In-Reply-To: <20261202-am69-aquila-v1-0-b0cc598db8e1@toradex.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796226155; l=1063;
- i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=hy+BZki5g2SIvz+PQ8K5MHj0Nzdo2Dk9SCHy5rdpksg=;
- b=VBR0UPenPa70cPGPIsR9nCceFg2+iQnsjivvul+iOIWzv0uxoMLNLQ2+D0AhuKp10jfHlmsro
- SxsY/4aaLwGDxLu8gUcmFhIiw91aB58SrrmCYp6Y1cydHepMKyFOnG7
-X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
- pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_074254_934477_1CE1A293 
-X-CRM114-Status: UNSURE (   8.30  )
+X-CRM114-CacheID: sfid-20261202_070452_128673_295333E7 
+X-CRM114-Status: UNSURE (   9.10  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -137,38 +107,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matheus Barbosa <matheus.barbosa@toradex.com>
+The A733 main and always-on IR receivers use the register interface
+already supported by the A31 driver. Add the A733 identifier with the
+A31 fallback so future SoC nodes can describe these receivers.
 
-Add the Lotus Carrier Board mated with the Toradex Aquila AM69.
-
-Link: https://www.toradex.com/computer-on-modules/aquila-arm-family/ti-am69
-Link: https://www.toradex.com/products/carrier-board/lotus
-Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
 ---
- Documentation/devicetree/bindings/arm/ti/k3.yaml | 1 +
+ .../devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml        | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/ti/k3.yaml b/Documentation/devicetree/bindings/arm/ti/k3.yaml
-index 9a0d62234058..99894be6e9f8 100644
---- a/Documentation/devicetree/bindings/arm/ti/k3.yaml
-+++ b/Documentation/devicetree/bindings/arm/ti/k3.yaml
-@@ -187,6 +187,7 @@ properties:
-           - enum:
-               - toradex,aquila-am69-clover   # Aquila AM69 Module on Clover Board
-               - toradex,aquila-am69-dev      # Aquila AM69 Module on Aquila Development Board
-+              - toradex,aquila-am69-lotus    # Aquila AM69 Module on Lotus Board
-           - const: toradex,aquila-am69       # Aquila AM69 Module
-           - const: ti,j784s4
+diff --git a/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml b/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
+index 18b28feac..a93c54ea8 100644
+--- a/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
++++ b/Documentation/devicetree/bindings/media/allwinner,sun4i-a10-ir.yaml
+@@ -29,6 +29,7 @@ properties:
+               - allwinner,sun50i-h6-ir
+               - allwinner,sun50i-h616-ir
+               - allwinner,sun55i-a523-ir
++              - allwinner,sun60i-a733-ir
+           - const: allwinner,sun6i-a31-ir
  
+   reg:
 
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 -- 
-2.53.0
+2.34.1
 
 
