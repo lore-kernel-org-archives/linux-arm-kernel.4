@@ -2,67 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FFCC606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8393E606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 10:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SbY6RTsq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Og8lDnWL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r9YBAek9;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lF+xakCU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=FOt7W1KutlaOZtja01GXXgAIMbduS8HNcAcWTarAOE0=; b=SbY6RTsqXx1neRFhlr7Ui844UI
-	PpXL8pcYA5BsdRs2bQczstda8I2TytgChSA1FRUKNLuKAf4Uz1fNP6GgYi6Plh8BEBixozRHi22jf
-	vEobwgjh4bAbiUGOrE3+orEeM4OozrDsmm9uEZPNMSBhZtkFyc4aukowJFAmAzc4Vk/+o45JSuoI9
-	rAllGjC5rQlBUhzIKCfWVmtqZXEQ+aecs94XvFSZBndPW5ayL/OlKBVwyU4Rt5Wq9nE8yIsWIGjLM
-	FIZmjeBpL/9so75EVHQUT71uKbGBBa/7l50p9oqJW526Ovg+X9sDsZyzt7FVgKdNQerZ8Nkkqxk+F
-	GOrGiO5Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=KvNEfCJ5vmed7JblC6CzGlYveYQBbcRCKMVX1I/zrtM=; b=r9YBAek9/6tGeY
+	5cb9Byy4hjSq+mNYMFbD2skQcQSh9/7rnghE5TtSLfcoya//noyVUTX7PK1fV6VA5eqkx/wMmJv3F
+	EvWjoCWouc0meR8EZiES8+YxfV7mTz/9nZfZRyuZITTLN8XGkXLuBpynAD+rrXmNZxATlVyTE9RAX
+	9PVMt6jDSl+23m45Dth6VKMSg3ildv+pYcS9385dNiv7NVKU6xOUewpqDyssA98b5Td70FzEYRZpu
+	6ZnxN5iGQYwoP31eHOpvL8RzGF6BYGCIM3vNVnxuVDiVU21U8u9IwuN9N/iOcj9qUcrAGgZeawfeM
+	1hb2yPIHj+/z3EnlBs3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhDL-0000000B07C-1TiM;
-	Wed, 02 Dec 2026 10:05:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYhJ1-0000000B5Ik-165T;
+	Wed, 02 Dec 2026 10:11:19 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhDJ-0000000B06l-0aC4
+	id 1xYhIt-0000000B4zM-3tmG
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 10:05:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4B33E61CC8;
-	Wed,  2 Dec 2026 10:05:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89561F000C1;
-	Wed,  2 Dec 2026 10:05:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205923;
-	bh=FOt7W1KutlaOZtja01GXXgAIMbduS8HNcAcWTarAOE0=;
-	h=From:Date:Subject:To:Cc;
-	b=Og8lDnWLPYqhPGn8hEKm45ujU9KxcC5s1HU5V754QaVP3qGWOPe1sANoZgzRUfcr3
-	 Co5l0RyIyLsE3YgJmCQyZbEaIQqaTQnJfdHF/jQjlVQ4n+X/s0RDTx91mRR4BpYiDY
-	 +zUS8osdcWz2r2L2PPDbEewDZN3Wk7VUSdHNp0LUxYP5WRQ73gNu9FQMPoDNZy/oe1
-	 GOlQuzk5NA5HyKlaI/UExBAAhJGC+j4olTxcrllaA6NQqjqmWUPhR05hNOSrEN8LmF
-	 4Yrobpzf1ZNi4/M3IEa3XNS5MKIRJ+y8/Muq6yghGgV0Iqtto+zEJQOPajojMy8C1e
-	 q3U53s6dW+1Pg==
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 02 Dec 2026 11:05:19 +0100
-Subject: [PATCH v3] mfd/regulator: db8500-prcmu: Remove EPOD regulators
+	Wed, 02 Dec 2026 10:11:15 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so7002750f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 02:11:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206270; x=1796811070; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KvNEfCJ5vmed7JblC6CzGlYveYQBbcRCKMVX1I/zrtM=;
+        b=lF+xakCUieBkHlxTQrbClzUdrx8mJ9FfCi82mgcZ7LoqPxF5FAqbx5eOJNQyUa+Kd9
+         NcxHywxb8SGAAiUdG0JV5hiUcGWHXs2I6ZYHjDkAT54bceLY5gC1U0A178LzNWobS6tY
+         ViwURNrb+DTD98cmNWuo0q9ioe9LWnL3oC7pKTprXyeYnQdOC4JywvV5fEF9B6am3/lo
+         mI7qib+5UBqwjPw0YCdD7JHD261pfdp16f4TQ4tTJjwjAGI6Co46NhcLbGsjhPjFqdYy
+         1RkNvi97Jf2mvpgJNVg+z5zHXg+r3ijGGNsO4EChEyL+3WjmKAj/SalD/Cpj5tCLwnjj
+         nzkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206270; x=1796811070;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KvNEfCJ5vmed7JblC6CzGlYveYQBbcRCKMVX1I/zrtM=;
+        b=qebXp1Zz3hZbO8hSz14HVujRmqLUW4eKVuy8WxuEYXhh2d80jJfvkYcchp/BrHyYeN
+         gYr43MVVbHwYnttCNAC/9k2AIy7Wn7bBMITK+dYCPxDJEkX/wfDX3AZ4b/P7k5cKkDoi
+         nrg4uMZokxWe/fw12XQKX6BcgImWqqnQ1LQ70UzLZ8oZOLFUQGU3Z7UcjHeOvlxAxBTD
+         0qMIgzrSP5J/ruzi9zwZphCwSiJoaIERgHNILJZTAzLOor8xrbLmXaJS0MQFNSDbFL22
+         O2vJM/QMelxHElvc1L0NkfphsG3/cHr0XbfyRJbTxcJ0vOY76nwKVAX6N620n21C/tXN
+         KZmA==
+X-Forwarded-Encrypted: i=1; AL+hErGd7wlPAxV/r/QPNEzcLu9uo0E94cG9SZFp4lCvs9dZ5NAWBuF6HbNS6DcsUz5zS9B4Z8iU3DBg87juU9YpcB13@lists.infradead.org
+X-Gm-Message-State: APuU4Z95FBCc3yzkooIYGo//JWrIZprwWSZbVAxrTJfoY6mYX0oiQpIP
+	2rwX9nbaaV+Bm0jsJPlIhjRuxMl9aRiSi3pA4Yj9G4EkVxkRtgxc2uFy
+X-Gm-Gg: AZFdTZeqU+5EvtNx77r5Uon6GNyi2TN95Y4kedcjbIRq+j16mIaEF7AZ7jnuuSP8kE+
+	ipGKpvby6H0kfIHvscwZWRtkw7LBLX9KhMrwODB7kbhC1/kmiLOP142AASU8TAb9dpFWG9J1+TC
+	YZ0N+sgMOm7VykX685qJUfktpGml4DH6i8rUaXEU3DP99xyIZ5mUQ+JpVXCq3fOF1NI6PB4zTMU
+	vDX9vEr/JoDIY1xTbDSZt0geoJ4+Z4dhBrGhxsvQnX+sWoj/gpljQFN8gTKj8Nhw4F48ACtFIJ5
+	LM1i4lAkiPcbD2IODmXp8HvyEw32RMdjm4N3LaeEKQg8TcnLe36bDkONjaOd0aisRbPMO8uvNjt
+	kpH7O9uiwnYTXRi1j7qYKf8cwsnVVE7D/OCuuhz/KmvTY6MzAg9hVAFGpZ3HNQyOBBCVtCbw5rc
+	4EqS2C4+8kqlEffrlKp25Zy4m6/8I91CoZ1WN7cwNXueYpIDHwAh+AgrW+YmZ/uKef6AlHbNQO8
+	3lPP0e3p4FGRH9NtjmBxQ5UJlC35fa7Jz0ovIfrF4lAk1iQn20mQfSwKvVi2oPUguquSyE9RTq3
+	MrYHnQpWMwQdI70zxS+agNGkYQZ/Lxf8sG2ayarbdHLzgAoAO3GUungBuMdTz2qod+k=
+X-Received: by 2002:a05:600c:3b9e:b0:4a1:cf60:dcc3 with SMTP id 5b1f17b1804b1-4bb88820687mr901268145e9.29.1796206269841;
+        Wed, 02 Dec 2026 02:11:09 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.11.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:11:08 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: [PATCH v15 35/35] crypto: amlogic: keep the bus clock enabled
+Date: Wed,  2 Dec 2026 11:10:36 +0100
+Message-ID: <20261202101036.116145-15-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202101036.116145-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NsQ6CMBCA4VdpbubMtViMTL6HcajlCo1IyQGNx
- vDuRieddP2H73/AxBJ5glo9QDjHKaYBalUWCnznhpYxNlArMGQqrbXF5WaJkMfUoHC79G5OgsL
- XlF2POpAjU5WeyUChYBQO8fbmj6dCQRenOcn9fcv6Vf+Es0aNwVrye9sEt/eHC8vA/SZJCy85m
- w/N7H5oBjWS9+5MYVtSaL60dV2fmF1NUhcBAAA=
-X-Change-ID: 20261115-ux500-epod-regulator-removal-1f0a0263ce02
-To: Lee Jones <lee@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_021112_279903_F92D3767 
+X-CRM114-Status: GOOD (  18.55  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,1134 +112,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove the obsolete DB8500 PRCMU regulator drivers.
+The crypto node lists a clock (clk81 on GXL/G12A/AXG, the system clock on
+A1/S4) and the binding requires it, but the driver stopped claiming and
+enabling it.  Relying on the bootloader or on the clock being marked
+critical is fragile, so get and enable the clock from the device tree
+again.
 
-Drop the regulator build hooks and the db8500-prcmu-regulators MFD
-cell now that EPODs are power domains.
+The clock has a single entry and no clock-names, so devm_clk_get_enabled()
+is called with a NULL connection id.
 
-Acked-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
-Let's just merge this, it is ACKed and prerequisites are in place
-in the powerdomain subsystem.
----
-Changes in v3:
-- Rebased on for-mfd-next.
-- Drop the stale REGULATOR_DB8500_PRCMU select from the Ux500 Kconfig.
-- Link to v2: https://patch.msgid.link/20261127-ux500-epod-regulator-removal-v2-1-0ccab0f430fd@kernel.org
+ drivers/crypto/amlogic/amlogic-gxl-core.c | 8 ++++++++
+ drivers/crypto/amlogic/amlogic-gxl.h      | 4 ++++
+ 2 files changed, 12 insertions(+)
 
-Changes in v2:
-- Rebased on for-mfd-next.
-- Link to v1: https://patch.msgid.link/20261115-ux500-epod-regulator-removal-v1-1-f550c95dfa9c@kernel.org
----
- arch/arm/mach-ux500/Kconfig            |   1 -
- drivers/mfd/db8500-prcmu.c             | 239 ----------------
- drivers/regulator/Kconfig              |  11 -
- drivers/regulator/Makefile             |   2 -
- drivers/regulator/db8500-prcmu.c       | 501 ---------------------------------
- drivers/regulator/dbx500-prcmu.c       | 155 ----------
- drivers/regulator/dbx500-prcmu.h       |  55 ----
- include/linux/regulator/db8500-prcmu.h |  38 ---
- 8 files changed, 1002 deletions(-)
-
-diff --git a/arch/arm/mach-ux500/Kconfig b/arch/arm/mach-ux500/Kconfig
-index c18def269137..fa3b0992d1a1 100644
---- a/arch/arm/mach-ux500/Kconfig
-+++ b/arch/arm/mach-ux500/Kconfig
-@@ -26,7 +26,6 @@ menuconfig ARCH_U8500
- 	select PL310_ERRATA_753970 if CACHE_L2X0
- 	select PM_GENERIC_DOMAINS if PM
- 	select REGULATOR
--	select REGULATOR_DB8500_PRCMU
- 	select REGULATOR_FIXED_VOLTAGE
- 	select SOC_BUS
- 	select RESET_CONTROLLER
-diff --git a/drivers/mfd/db8500-prcmu.c b/drivers/mfd/db8500-prcmu.c
-index cdfcbeb2a88c..f85901f47a97 100644
---- a/drivers/mfd/db8500-prcmu.c
-+++ b/drivers/mfd/db8500-prcmu.c
-@@ -34,8 +34,6 @@
- #include <linux/mfd/core.h>
- #include <linux/mfd/db8500-prcmu.h>
- #include <linux/mfd/abx500/ab8500.h>
--#include <linux/regulator/db8500-prcmu.h>
--#include <linux/regulator/machine.h>
- #include "db8500-prcmu-regs.h"
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index 18c1edad9475..02d831ae2e1b 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -9,6 +9,7 @@
  
- /* Index of different voltages to be used when accessing AVSData */
-@@ -2704,249 +2702,12 @@ static void init_prcm_registers(void)
- 	writel(val, (PRCM_A9PL_FORCE_CLKEN));
- }
+ #include <crypto/engine.h>
+ #include <crypto/internal/skcipher.h>
++#include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/interrupt.h>
+@@ -236,6 +237,13 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	if (IS_ERR(mc->base))
+ 		return PTR_ERR(mc->base);
  
--/*
-- * Power domain switches (ePODs) modeled as regulators for the DB8500 SoC
-- */
--static struct regulator_consumer_supply db8500_vape_consumers[] = {
--	REGULATOR_SUPPLY("v-ape", NULL),
--	REGULATOR_SUPPLY("v-i2c", "nmk-i2c.0"),
--	REGULATOR_SUPPLY("v-i2c", "nmk-i2c.1"),
--	REGULATOR_SUPPLY("v-i2c", "nmk-i2c.2"),
--	REGULATOR_SUPPLY("v-i2c", "nmk-i2c.3"),
--	REGULATOR_SUPPLY("v-i2c", "nmk-i2c.4"),
--	/* "v-mmc" changed to "vcore" in the mainline kernel */
--	REGULATOR_SUPPLY("vcore", "sdi0"),
--	REGULATOR_SUPPLY("vcore", "sdi1"),
--	REGULATOR_SUPPLY("vcore", "sdi2"),
--	REGULATOR_SUPPLY("vcore", "sdi3"),
--	REGULATOR_SUPPLY("vcore", "sdi4"),
--	REGULATOR_SUPPLY("v-dma", "dma40.0"),
--	REGULATOR_SUPPLY("v-ape", "ab8500-usb.0"),
--	/* "v-uart" changed to "vcore" in the mainline kernel */
--	REGULATOR_SUPPLY("vcore", "uart0"),
--	REGULATOR_SUPPLY("vcore", "uart1"),
--	REGULATOR_SUPPLY("vcore", "uart2"),
--	REGULATOR_SUPPLY("v-ape", "nmk-ske-keypad.0"),
--	REGULATOR_SUPPLY("v-hsi", "ste_hsi.0"),
--	REGULATOR_SUPPLY("vddvario", "smsc911x.0"),
--};
--
--static struct regulator_consumer_supply db8500_vsmps2_consumers[] = {
--	REGULATOR_SUPPLY("musb_1v8", "ab8500-usb.0"),
--	/* AV8100 regulator */
--	REGULATOR_SUPPLY("hdmi_1v8", "0-0070"),
--};
--
--static struct regulator_consumer_supply db8500_b2r2_mcde_consumers[] = {
--	REGULATOR_SUPPLY("vsupply", "b2r2_bus"),
--	REGULATOR_SUPPLY("vsupply", "mcde"),
--};
--
--/* SVA MMDSP regulator switch */
--static struct regulator_consumer_supply db8500_svammdsp_consumers[] = {
--	REGULATOR_SUPPLY("sva-mmdsp", "cm_control"),
--};
--
--/* SVA pipe regulator switch */
--static struct regulator_consumer_supply db8500_svapipe_consumers[] = {
--	REGULATOR_SUPPLY("sva-pipe", "cm_control"),
--};
--
--/* SIA MMDSP regulator switch */
--static struct regulator_consumer_supply db8500_siammdsp_consumers[] = {
--	REGULATOR_SUPPLY("sia-mmdsp", "cm_control"),
--};
--
--/* SIA pipe regulator switch */
--static struct regulator_consumer_supply db8500_siapipe_consumers[] = {
--	REGULATOR_SUPPLY("sia-pipe", "cm_control"),
--};
--
--static struct regulator_consumer_supply db8500_sga_consumers[] = {
--	REGULATOR_SUPPLY("v-mali", NULL),
--};
--
--/* ESRAM1 and 2 regulator switch */
--static struct regulator_consumer_supply db8500_esram12_consumers[] = {
--	REGULATOR_SUPPLY("esram12", "cm_control"),
--};
--
--/* ESRAM3 and 4 regulator switch */
--static struct regulator_consumer_supply db8500_esram34_consumers[] = {
--	REGULATOR_SUPPLY("v-esram34", "mcde"),
--	REGULATOR_SUPPLY("esram34", "cm_control"),
--	REGULATOR_SUPPLY("lcla_esram", "dma40.0"),
--};
--
--static struct regulator_init_data db8500_regulators[DB8500_NUM_REGULATORS] = {
--	[DB8500_REGULATOR_VAPE] = {
--		.constraints = {
--			.name = "db8500-vape",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--			.always_on = true,
--		},
--		.consumer_supplies = db8500_vape_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_vape_consumers),
--	},
--	[DB8500_REGULATOR_VARM] = {
--		.constraints = {
--			.name = "db8500-varm",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_VMODEM] = {
--		.constraints = {
--			.name = "db8500-vmodem",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_VPLL] = {
--		.constraints = {
--			.name = "db8500-vpll",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_VSMPS1] = {
--		.constraints = {
--			.name = "db8500-vsmps1",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_VSMPS2] = {
--		.constraints = {
--			.name = "db8500-vsmps2",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_vsmps2_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_vsmps2_consumers),
--	},
--	[DB8500_REGULATOR_VSMPS3] = {
--		.constraints = {
--			.name = "db8500-vsmps3",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_VRF1] = {
--		.constraints = {
--			.name = "db8500-vrf1",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_SWITCH_SVAMMDSP] = {
--		/* dependency to u8500-vape is handled outside regulator framework */
--		.constraints = {
--			.name = "db8500-sva-mmdsp",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_svammdsp_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_svammdsp_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_SVAMMDSPRET] = {
--		.constraints = {
--			/* "ret" means "retention" */
--			.name = "db8500-sva-mmdsp-ret",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_SWITCH_SVAPIPE] = {
--		/* dependency to u8500-vape is handled outside regulator framework */
--		.constraints = {
--			.name = "db8500-sva-pipe",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_svapipe_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_svapipe_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_SIAMMDSP] = {
--		/* dependency to u8500-vape is handled outside regulator framework */
--		.constraints = {
--			.name = "db8500-sia-mmdsp",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_siammdsp_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_siammdsp_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_SIAMMDSPRET] = {
--		.constraints = {
--			.name = "db8500-sia-mmdsp-ret",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_SWITCH_SIAPIPE] = {
--		/* dependency to u8500-vape is handled outside regulator framework */
--		.constraints = {
--			.name = "db8500-sia-pipe",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_siapipe_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_siapipe_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_SGA] = {
--		.supply_regulator = "db8500-vape",
--		.constraints = {
--			.name = "db8500-sga",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_sga_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_sga_consumers),
--
--	},
--	[DB8500_REGULATOR_SWITCH_B2R2_MCDE] = {
--		.supply_regulator = "db8500-vape",
--		.constraints = {
--			.name = "db8500-b2r2-mcde",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_b2r2_mcde_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_b2r2_mcde_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM12] = {
--		/*
--		 * esram12 is set in retention and supplied by Vsafe when Vape is off,
--		 * no need to hold Vape
--		 */
--		.constraints = {
--			.name = "db8500-esram12",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_esram12_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_esram12_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM12RET] = {
--		.constraints = {
--			.name = "db8500-esram12-ret",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM34] = {
--		/*
--		 * esram34 is set in retention and supplied by Vsafe when Vape is off,
--		 * no need to hold Vape
--		 */
--		.constraints = {
--			.name = "db8500-esram34",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--		.consumer_supplies = db8500_esram34_consumers,
--		.num_consumer_supplies = ARRAY_SIZE(db8500_esram34_consumers),
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM34RET] = {
--		.constraints = {
--			.name = "db8500-esram34-ret",
--			.valid_ops_mask = REGULATOR_CHANGE_STATUS,
--		},
--	},
--};
--
- static const struct mfd_cell common_prcmu_devs[] = {
- 	MFD_CELL_NAME("db8500_wdt"),
- 	MFD_CELL_NAME("db8500-cpuidle"),
- };
++	mc->busclk = devm_clk_get_enabled(&pdev->dev, NULL);
++	if (IS_ERR(mc->busclk)) {
++		err = PTR_ERR(mc->busclk);
++		dev_err(&pdev->dev, "Cannot get/enable core clock err=%d\n", err);
++		return err;
++	}
++
+ 	err = meson_allocate_chanlist(mc);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
+index 2a298763b99b..122578fd0ab0 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl.h
++++ b/drivers/crypto/amlogic/amlogic-gxl.h
+@@ -12,6 +12,8 @@
+ #include <linux/crypto.h>
+ #include <linux/scatterlist.h>
  
- static const struct mfd_cell db8500_prcmu_devs[] = {
--	MFD_CELL_OF("db8500-prcmu-regulators", NULL,
--		    &db8500_regulators, sizeof(db8500_regulators), 0,
--		    "stericsson,db8500-prcmu-regulator"),
- 	MFD_CELL_OF("db8500-thermal",
- 		    NULL, NULL, 0, 0, "stericsson,db8500-thermal"),
- };
-diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index 83a76b78e58c..5de063ef7abe 100644
---- a/drivers/regulator/Kconfig
-+++ b/drivers/regulator/Kconfig
-@@ -408,17 +408,6 @@ config REGULATOR_DA9211
- 	  step down converter 12A or 16A DC-DC Buck controlled through an I2C
- 	  interface.
++struct clk;
++
+ #define MESON_DECRYPT 0
+ #define MESON_ENCRYPT 1
  
--config REGULATOR_DBX500_PRCMU
--	bool
--
--config REGULATOR_DB8500_PRCMU
--	bool "ST-Ericsson DB8500 Voltage Domain Regulators"
--	depends on MFD_DB8500_PRCMU
--	select REGULATOR_DBX500_PRCMU
--	help
--	  This driver supports the voltage domain regulators controlled by the
--	  DB8500 PRCMU
--
- config REGULATOR_FAN53555
- 	tristate "Fairchild FAN53555 Regulator"
- 	depends on I2C
-diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
-index 6aabcc54382a..025a5ac55f8b 100644
---- a/drivers/regulator/Makefile
-+++ b/drivers/regulator/Makefile
-@@ -48,8 +48,6 @@ obj-$(CONFIG_REGULATOR_DA9063)	+= da9063-regulator.o
- obj-$(CONFIG_REGULATOR_DA9121) += da9121-regulator.o
- obj-$(CONFIG_REGULATOR_DA9210) += da9210-regulator.o
- obj-$(CONFIG_REGULATOR_DA9211) += da9211-regulator.o
--obj-$(CONFIG_REGULATOR_DBX500_PRCMU) += dbx500-prcmu.o
--obj-$(CONFIG_REGULATOR_DB8500_PRCMU) += db8500-prcmu.o
- obj-$(CONFIG_REGULATOR_FAN53555) += fan53555.o
- obj-$(CONFIG_REGULATOR_FAN53880) += fan53880.o
- obj-$(CONFIG_REGULATOR_GPIO) += gpio-regulator.o
-diff --git a/drivers/regulator/db8500-prcmu.c b/drivers/regulator/db8500-prcmu.c
-deleted file mode 100644
-index 751fe36580fa..000000000000
---- a/drivers/regulator/db8500-prcmu.c
-+++ /dev/null
-@@ -1,501 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * Copyright (C) ST-Ericsson SA 2010
-- *
-- * Authors: Sundar Iyer <sundar.iyer@stericsson.com> for ST-Ericsson
-- *          Bengt Jonsson <bengt.g.jonsson@stericsson.com> for ST-Ericsson
-- *
-- * Power domain regulators on DB8500
-- */
--
--#include <linux/kernel.h>
--#include <linux/init.h>
--#include <linux/err.h>
--#include <linux/spinlock.h>
--#include <linux/platform_device.h>
--#include <linux/mfd/db8500-prcmu.h>
--#include <linux/regulator/driver.h>
--#include <linux/regulator/machine.h>
--#include <linux/regulator/db8500-prcmu.h>
--#include <linux/regulator/of_regulator.h>
--#include <linux/of.h>
--#include <linux/module.h>
--#include "dbx500-prcmu.h"
--
--static int db8500_regulator_enable(struct regulator_dev *rdev)
--{
--	struct dbx500_regulator_info *info = rdev_get_drvdata(rdev);
--
--	if (info == NULL)
--		return -EINVAL;
--
--	dev_vdbg(rdev_get_dev(rdev), "regulator-%s-enable\n",
--		info->desc.name);
--
--	if (!info->is_enabled) {
--		info->is_enabled = true;
--		if (!info->exclude_from_power_state)
--			power_state_active_enable();
--	}
--
--	return 0;
--}
--
--static int db8500_regulator_disable(struct regulator_dev *rdev)
--{
--	struct dbx500_regulator_info *info = rdev_get_drvdata(rdev);
--	int ret = 0;
--
--	if (info == NULL)
--		return -EINVAL;
--
--	dev_vdbg(rdev_get_dev(rdev), "regulator-%s-disable\n",
--		info->desc.name);
--
--	if (info->is_enabled) {
--		info->is_enabled = false;
--		if (!info->exclude_from_power_state)
--			ret = power_state_active_disable();
--	}
--
--	return ret;
--}
--
--static int db8500_regulator_is_enabled(struct regulator_dev *rdev)
--{
--	struct dbx500_regulator_info *info = rdev_get_drvdata(rdev);
--
--	if (info == NULL)
--		return -EINVAL;
--
--	dev_vdbg(rdev_get_dev(rdev), "regulator-%s-is_enabled (is_enabled):"
--		" %i\n", info->desc.name, info->is_enabled);
--
--	return info->is_enabled;
--}
--
--/* db8500 regulator operations */
--static const struct regulator_ops db8500_regulator_ops = {
--	.enable			= db8500_regulator_enable,
--	.disable		= db8500_regulator_disable,
--	.is_enabled		= db8500_regulator_is_enabled,
--};
--
--/*
-- * EPOD control
-- */
--static bool epod_on[NUM_EPOD_ID];
--static bool epod_ramret[NUM_EPOD_ID];
--
--static int enable_epod(u16 epod_id, bool ramret)
--{
--	int ret;
--
--	if (ramret) {
--		if (!epod_on[epod_id]) {
--			ret = db8500_prcmu_set_epod(epod_id, EPOD_STATE_RAMRET);
--			if (ret < 0)
--				return ret;
--		}
--		epod_ramret[epod_id] = true;
--	} else {
--		ret = db8500_prcmu_set_epod(epod_id, EPOD_STATE_ON);
--		if (ret < 0)
--			return ret;
--		epod_on[epod_id] = true;
--	}
--
--	return 0;
--}
--
--static int disable_epod(u16 epod_id, bool ramret)
--{
--	int ret;
--
--	if (ramret) {
--		if (!epod_on[epod_id]) {
--			ret = db8500_prcmu_set_epod(epod_id, EPOD_STATE_OFF);
--			if (ret < 0)
--				return ret;
--		}
--		epod_ramret[epod_id] = false;
--	} else {
--		if (epod_ramret[epod_id]) {
--			ret = db8500_prcmu_set_epod(epod_id, EPOD_STATE_RAMRET);
--			if (ret < 0)
--				return ret;
--		} else {
--			ret = db8500_prcmu_set_epod(epod_id, EPOD_STATE_OFF);
--			if (ret < 0)
--				return ret;
--		}
--		epod_on[epod_id] = false;
--	}
--
--	return 0;
--}
--
--/*
-- * Regulator switch
-- */
--static int db8500_regulator_switch_enable(struct regulator_dev *rdev)
--{
--	struct dbx500_regulator_info *info = rdev_get_drvdata(rdev);
--	int ret;
--
--	if (info == NULL)
--		return -EINVAL;
--
--	dev_vdbg(rdev_get_dev(rdev), "regulator-switch-%s-enable\n",
--		info->desc.name);
--
--	ret = enable_epod(info->epod_id, info->is_ramret);
--	if (ret < 0) {
--		dev_err(rdev_get_dev(rdev),
--			"regulator-switch-%s-enable: prcmu call failed\n",
--			info->desc.name);
--		goto out;
--	}
--
--	info->is_enabled = true;
--out:
--	return ret;
--}
--
--static int db8500_regulator_switch_disable(struct regulator_dev *rdev)
--{
--	struct dbx500_regulator_info *info = rdev_get_drvdata(rdev);
--	int ret;
--
--	if (info == NULL)
--		return -EINVAL;
--
--	dev_vdbg(rdev_get_dev(rdev), "regulator-switch-%s-disable\n",
--		info->desc.name);
--
--	ret = disable_epod(info->epod_id, info->is_ramret);
--	if (ret < 0) {
--		dev_err(rdev_get_dev(rdev),
--			"regulator_switch-%s-disable: prcmu call failed\n",
--			info->desc.name);
--		goto out;
--	}
--
--	info->is_enabled = false;
--out:
--	return ret;
--}
--
--static int db8500_regulator_switch_is_enabled(struct regulator_dev *rdev)
--{
--	struct dbx500_regulator_info *info = rdev_get_drvdata(rdev);
--
--	if (info == NULL)
--		return -EINVAL;
--
--	dev_vdbg(rdev_get_dev(rdev),
--		"regulator-switch-%s-is_enabled (is_enabled): %i\n",
--		info->desc.name, info->is_enabled);
--
--	return info->is_enabled;
--}
--
--static const struct regulator_ops db8500_regulator_switch_ops = {
--	.enable			= db8500_regulator_switch_enable,
--	.disable		= db8500_regulator_switch_disable,
--	.is_enabled		= db8500_regulator_switch_is_enabled,
--};
--
--/*
-- * Regulator information
-- */
--static struct dbx500_regulator_info
--dbx500_regulator_info[DB8500_NUM_REGULATORS] = {
--	[DB8500_REGULATOR_VAPE] = {
--		.desc = {
--			.name	= "db8500-vape",
--			.of_match = of_match_ptr("db8500_vape"),
--			.id	= DB8500_REGULATOR_VAPE,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_VARM] = {
--		.desc = {
--			.name	= "db8500-varm",
--			.of_match = of_match_ptr("db8500_varm"),
--			.id	= DB8500_REGULATOR_VARM,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_VMODEM] = {
--		.desc = {
--			.name	= "db8500-vmodem",
--			.of_match = of_match_ptr("db8500_vmodem"),
--			.id	= DB8500_REGULATOR_VMODEM,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_VPLL] = {
--		.desc = {
--			.name	= "db8500-vpll",
--			.of_match = of_match_ptr("db8500_vpll"),
--			.id	= DB8500_REGULATOR_VPLL,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_VSMPS1] = {
--		.desc = {
--			.name	= "db8500-vsmps1",
--			.of_match = of_match_ptr("db8500_vsmps1"),
--			.id	= DB8500_REGULATOR_VSMPS1,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_VSMPS2] = {
--		.desc = {
--			.name	= "db8500-vsmps2",
--			.of_match = of_match_ptr("db8500_vsmps2"),
--			.id	= DB8500_REGULATOR_VSMPS2,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--			.fixed_uV = 1800000,
--			.n_voltages = 1,
--		},
--		.exclude_from_power_state = true,
--	},
--	[DB8500_REGULATOR_VSMPS3] = {
--		.desc = {
--			.name	= "db8500-vsmps3",
--			.of_match = of_match_ptr("db8500_vsmps3"),
--			.id	= DB8500_REGULATOR_VSMPS3,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_VRF1] = {
--		.desc = {
--			.name	= "db8500-vrf1",
--			.of_match = of_match_ptr("db8500_vrf1"),
--			.id	= DB8500_REGULATOR_VRF1,
--			.ops	= &db8500_regulator_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--	},
--	[DB8500_REGULATOR_SWITCH_SVAMMDSP] = {
--		.desc = {
--			.name	= "db8500-sva-mmdsp",
--			.of_match = of_match_ptr("db8500_sva_mmdsp"),
--			.id	= DB8500_REGULATOR_SWITCH_SVAMMDSP,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SVAMMDSP,
--	},
--	[DB8500_REGULATOR_SWITCH_SVAMMDSPRET] = {
--		.desc = {
--			.name	= "db8500-sva-mmdsp-ret",
--			.of_match = of_match_ptr("db8500_sva_mmdsp_ret"),
--			.id	= DB8500_REGULATOR_SWITCH_SVAMMDSPRET,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SVAMMDSP,
--		.is_ramret = true,
--	},
--	[DB8500_REGULATOR_SWITCH_SVAPIPE] = {
--		.desc = {
--			.name	= "db8500-sva-pipe",
--			.of_match = of_match_ptr("db8500_sva_pipe"),
--			.id	= DB8500_REGULATOR_SWITCH_SVAPIPE,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SVAPIPE,
--	},
--	[DB8500_REGULATOR_SWITCH_SIAMMDSP] = {
--		.desc = {
--			.name	= "db8500-sia-mmdsp",
--			.of_match = of_match_ptr("db8500_sia_mmdsp"),
--			.id	= DB8500_REGULATOR_SWITCH_SIAMMDSP,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SIAMMDSP,
--	},
--	[DB8500_REGULATOR_SWITCH_SIAMMDSPRET] = {
--		.desc = {
--			.name	= "db8500-sia-mmdsp-ret",
--			.of_match = of_match_ptr("db8500_sia_mmdsp_ret"),
--			.id	= DB8500_REGULATOR_SWITCH_SIAMMDSPRET,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SIAMMDSP,
--		.is_ramret = true,
--	},
--	[DB8500_REGULATOR_SWITCH_SIAPIPE] = {
--		.desc = {
--			.name	= "db8500-sia-pipe",
--			.of_match = of_match_ptr("db8500_sia_pipe"),
--			.id	= DB8500_REGULATOR_SWITCH_SIAPIPE,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SIAPIPE,
--	},
--	[DB8500_REGULATOR_SWITCH_SGA] = {
--		.desc = {
--			.name	= "db8500-sga",
--			.of_match = of_match_ptr("db8500_sga"),
--			.id	= DB8500_REGULATOR_SWITCH_SGA,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_SGA,
--	},
--	[DB8500_REGULATOR_SWITCH_B2R2_MCDE] = {
--		.desc = {
--			.name	= "db8500-b2r2-mcde",
--			.of_match = of_match_ptr("db8500_b2r2_mcde"),
--			.id	= DB8500_REGULATOR_SWITCH_B2R2_MCDE,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_B2R2_MCDE,
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM12] = {
--		.desc = {
--			.name	= "db8500-esram12",
--			.of_match = of_match_ptr("db8500_esram12"),
--			.id	= DB8500_REGULATOR_SWITCH_ESRAM12,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id	= EPOD_ID_ESRAM12,
--		.is_enabled	= true,
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM12RET] = {
--		.desc = {
--			.name	= "db8500-esram12-ret",
--			.of_match = of_match_ptr("db8500_esram12_ret"),
--			.id	= DB8500_REGULATOR_SWITCH_ESRAM12RET,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_ESRAM12,
--		.is_ramret = true,
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM34] = {
--		.desc = {
--			.name	= "db8500-esram34",
--			.of_match = of_match_ptr("db8500_esram34"),
--			.id	= DB8500_REGULATOR_SWITCH_ESRAM34,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id	= EPOD_ID_ESRAM34,
--		.is_enabled	= true,
--	},
--	[DB8500_REGULATOR_SWITCH_ESRAM34RET] = {
--		.desc = {
--			.name	= "db8500-esram34-ret",
--			.of_match = of_match_ptr("db8500_esram34_ret"),
--			.id	= DB8500_REGULATOR_SWITCH_ESRAM34RET,
--			.ops	= &db8500_regulator_switch_ops,
--			.type	= REGULATOR_VOLTAGE,
--			.owner	= THIS_MODULE,
--		},
--		.epod_id = EPOD_ID_ESRAM34,
--		.is_ramret = true,
--	},
--};
--
--static int db8500_regulator_probe(struct platform_device *pdev)
--{
--	struct regulator_init_data *db8500_init_data;
--	struct dbx500_regulator_info *info;
--	struct regulator_config config = { };
--	struct regulator_dev *rdev;
--	int err, i;
--
--	db8500_init_data = dev_get_platdata(&pdev->dev);
--
--	for (i = 0; i < ARRAY_SIZE(dbx500_regulator_info); i++) {
--		/* assign per-regulator data */
--		info = &dbx500_regulator_info[i];
--
--		config.driver_data = info;
--		config.dev = &pdev->dev;
--		if (db8500_init_data)
--			config.init_data = &db8500_init_data[i];
--
--		rdev = devm_regulator_register(&pdev->dev, &info->desc,
--					       &config);
--		if (IS_ERR(rdev)) {
--			err = PTR_ERR(rdev);
--			dev_err(&pdev->dev, "failed to register %s: err %i\n",
--				info->desc.name, err);
--			return err;
--		}
--		dev_dbg(&pdev->dev, "regulator-%s-probed\n", info->desc.name);
--	}
--
--	ux500_regulator_debug_init(pdev, dbx500_regulator_info,
--				   ARRAY_SIZE(dbx500_regulator_info));
--	return 0;
--}
--
--static void db8500_regulator_remove(struct platform_device *pdev)
--{
--	ux500_regulator_debug_exit();
--}
--
--static struct platform_driver db8500_regulator_driver = {
--	.driver = {
--		.name = "db8500-prcmu-regulators",
--		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
--	},
--	.probe = db8500_regulator_probe,
--	.remove = db8500_regulator_remove,
--};
--
--static int __init db8500_regulator_init(void)
--{
--	return platform_driver_register(&db8500_regulator_driver);
--}
--
--static void __exit db8500_regulator_exit(void)
--{
--	platform_driver_unregister(&db8500_regulator_driver);
--}
--
--arch_initcall(db8500_regulator_init);
--module_exit(db8500_regulator_exit);
--
--MODULE_AUTHOR("STMicroelectronics/ST-Ericsson");
--MODULE_DESCRIPTION("DB8500 regulator driver");
--MODULE_LICENSE("GPL v2");
-diff --git a/drivers/regulator/dbx500-prcmu.c b/drivers/regulator/dbx500-prcmu.c
-deleted file mode 100644
-index a45c1e1ac7ef..000000000000
---- a/drivers/regulator/dbx500-prcmu.c
-+++ /dev/null
-@@ -1,155 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0-only
--/*
-- * Copyright (C) ST-Ericsson SA 2010
-- *
-- * Authors: Sundar Iyer <sundar.iyer@stericsson.com> for ST-Ericsson
-- *          Bengt Jonsson <bengt.g.jonsson@stericsson.com> for ST-Ericsson
-- *
-- * UX500 common part of Power domain regulators
-- */
--
--#include <linux/kernel.h>
--#include <linux/err.h>
--#include <linux/regulator/driver.h>
--#include <linux/debugfs.h>
--#include <linux/seq_file.h>
--#include <linux/slab.h>
--#include <linux/module.h>
--
--#include "dbx500-prcmu.h"
--
--/*
-- * power state reference count
-- */
--static int power_state_active_cnt; /* will initialize to zero */
--static DEFINE_SPINLOCK(power_state_active_lock);
--
--void power_state_active_enable(void)
--{
--	unsigned long flags;
--
--	spin_lock_irqsave(&power_state_active_lock, flags);
--	power_state_active_cnt++;
--	spin_unlock_irqrestore(&power_state_active_lock, flags);
--}
--
--int power_state_active_disable(void)
--{
--	int ret = 0;
--	unsigned long flags;
--
--	spin_lock_irqsave(&power_state_active_lock, flags);
--	if (power_state_active_cnt <= 0) {
--		pr_err("power state: unbalanced enable/disable calls\n");
--		ret = -EINVAL;
--		goto out;
--	}
--
--	power_state_active_cnt--;
--out:
--	spin_unlock_irqrestore(&power_state_active_lock, flags);
--	return ret;
--}
--
--#ifdef CONFIG_REGULATOR_DEBUG
--
--static int power_state_active_get(void)
--{
--	unsigned long flags;
--	int cnt;
--
--	spin_lock_irqsave(&power_state_active_lock, flags);
--	cnt = power_state_active_cnt;
--	spin_unlock_irqrestore(&power_state_active_lock, flags);
--
--	return cnt;
--}
--
--static struct ux500_regulator_debug {
--	struct dentry *dir;
--	struct dbx500_regulator_info *regulator_array;
--	int num_regulators;
--	u8 *state_before_suspend;
--	u8 *state_after_suspend;
--} rdebug;
--
--static int ux500_regulator_power_state_cnt_show(struct seq_file *s, void *p)
--{
--	/* print power state count */
--	seq_printf(s, "ux500-regulator power state count: %i\n",
--		   power_state_active_get());
--
--	return 0;
--}
--DEFINE_SHOW_ATTRIBUTE(ux500_regulator_power_state_cnt);
--
--static int ux500_regulator_status_show(struct seq_file *s, void *p)
--{
--	int i;
--
--	/* print dump header */
--	seq_puts(s, "ux500-regulator status:\n");
--	seq_printf(s, "%31s : %8s : %8s\n", "current", "before", "after");
--
--	for (i = 0; i < rdebug.num_regulators; i++) {
--		struct dbx500_regulator_info *info;
--		/* Access per-regulator data */
--		info = &rdebug.regulator_array[i];
--
--		/* print status */
--		seq_printf(s, "%20s : %8s : %8s : %8s\n",
--			   info->desc.name,
--			   info->is_enabled ? "enabled" : "disabled",
--			   rdebug.state_before_suspend[i] ? "enabled" : "disabled",
--			   rdebug.state_after_suspend[i] ? "enabled" : "disabled");
--	}
--
--	return 0;
--}
--DEFINE_SHOW_ATTRIBUTE(ux500_regulator_status);
--
--int
--ux500_regulator_debug_init(struct platform_device *pdev,
--	struct dbx500_regulator_info *regulator_info,
--	int num_regulators)
--{
--	/* create directory */
--	rdebug.dir = debugfs_create_dir("ux500-regulator", NULL);
--
--	/* create "status" file */
--	debugfs_create_file("status", 0444, rdebug.dir, &pdev->dev,
--			    &ux500_regulator_status_fops);
--
--	/* create "power-state-count" file */
--	debugfs_create_file("power-state-count", 0444, rdebug.dir,
--			    &pdev->dev, &ux500_regulator_power_state_cnt_fops);
--
--	rdebug.regulator_array = regulator_info;
--	rdebug.num_regulators = num_regulators;
--
--	rdebug.state_before_suspend = kzalloc(num_regulators, GFP_KERNEL);
--	if (!rdebug.state_before_suspend)
--		goto exit_destroy_power_state;
--
--	rdebug.state_after_suspend = kzalloc(num_regulators, GFP_KERNEL);
--	if (!rdebug.state_after_suspend)
--		goto exit_free;
--
--	return 0;
--
--exit_free:
--	kfree(rdebug.state_before_suspend);
--exit_destroy_power_state:
--	debugfs_remove_recursive(rdebug.dir);
--	return -ENOMEM;
--}
--
--int ux500_regulator_debug_exit(void)
--{
--	debugfs_remove_recursive(rdebug.dir);
--	kfree(rdebug.state_after_suspend);
--	kfree(rdebug.state_before_suspend);
--
--	return 0;
--}
--#endif
-diff --git a/drivers/regulator/dbx500-prcmu.h b/drivers/regulator/dbx500-prcmu.h
-deleted file mode 100644
-index 2fb3aaef9dbb..000000000000
---- a/drivers/regulator/dbx500-prcmu.h
-+++ /dev/null
-@@ -1,55 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- * Copyright (C) ST-Ericsson SA 2010
-- *
-- * Author: Bengt Jonsson <bengt.jonsson@stericsson.com> for ST-Ericsson,
-- *	   Jonas Aaberg <jonas.aberg@stericsson.com> for ST-Ericsson
-- */
--
--#ifndef DBX500_REGULATOR_H
--#define DBX500_REGULATOR_H
--
--#include <linux/platform_device.h>
--
--/**
-- * struct dbx500_regulator_info - dbx500 regulator information
-- * @desc: regulator description
-- * @is_enabled: status of the regulator
-- * @epod_id: id for EPOD (power domain)
-- * @is_ramret: RAM retention switch for EPOD (power domain)
-- *
-- */
--struct dbx500_regulator_info {
--	struct regulator_desc desc;
--	bool is_enabled;
--	u16 epod_id;
--	bool is_ramret;
--	bool exclude_from_power_state;
--};
--
--void power_state_active_enable(void);
--int power_state_active_disable(void);
--
--
--#ifdef CONFIG_REGULATOR_DEBUG
--int ux500_regulator_debug_init(struct platform_device *pdev,
--			       struct dbx500_regulator_info *regulator_info,
--			       int num_regulators);
--
--int ux500_regulator_debug_exit(void);
--#else
--
--static inline int ux500_regulator_debug_init(struct platform_device *pdev,
--			     struct dbx500_regulator_info *regulator_info,
--			     int num_regulators)
--{
--	return 0;
--}
--
--static inline int ux500_regulator_debug_exit(void)
--{
--	return 0;
--}
--
--#endif
--#endif
-diff --git a/include/linux/regulator/db8500-prcmu.h b/include/linux/regulator/db8500-prcmu.h
-deleted file mode 100644
-index d58ff273157e..000000000000
---- a/include/linux/regulator/db8500-prcmu.h
-+++ /dev/null
-@@ -1,38 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- * Copyright (C) ST-Ericsson SA 2010
-- *
-- * Author: Bengt Jonsson <bengt.g.jonsson@stericsson.com> for ST-Ericsson
-- *
-- * Interface to power domain regulators on DB8500
-- */
--
--#ifndef __REGULATOR_H__
--#define __REGULATOR_H__
--
--/* Number of DB8500 regulators and regulator enumeration */
--enum db8500_regulator_id {
--	DB8500_REGULATOR_VAPE,
--	DB8500_REGULATOR_VARM,
--	DB8500_REGULATOR_VMODEM,
--	DB8500_REGULATOR_VPLL,
--	DB8500_REGULATOR_VSMPS1,
--	DB8500_REGULATOR_VSMPS2,
--	DB8500_REGULATOR_VSMPS3,
--	DB8500_REGULATOR_VRF1,
--	DB8500_REGULATOR_SWITCH_SVAMMDSP,
--	DB8500_REGULATOR_SWITCH_SVAMMDSPRET,
--	DB8500_REGULATOR_SWITCH_SVAPIPE,
--	DB8500_REGULATOR_SWITCH_SIAMMDSP,
--	DB8500_REGULATOR_SWITCH_SIAMMDSPRET,
--	DB8500_REGULATOR_SWITCH_SIAPIPE,
--	DB8500_REGULATOR_SWITCH_SGA,
--	DB8500_REGULATOR_SWITCH_B2R2_MCDE,
--	DB8500_REGULATOR_SWITCH_ESRAM12,
--	DB8500_REGULATOR_SWITCH_ESRAM12RET,
--	DB8500_REGULATOR_SWITCH_ESRAM34,
--	DB8500_REGULATOR_SWITCH_ESRAM34RET,
--	DB8500_NUM_REGULATORS
--};
--
--#endif
-
----
-base-commit: c787bea172f881c6589d61671840bafee8738488
-change-id: 20261115-ux500-epod-regulator-removal-1f0a0263ce02
-
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+@@ -105,6 +107,7 @@ struct meson_pdata {
+ /*
+  * struct meson_dev - main container for all this driver information
+  * @base:	base address of amlogic-crypto
++ * @busclk:	bus clock for amlogic-crypto
+  * @dev:	the platform device
+  * @chanlist:	array of all flow
+  * @flow:	flow to use in next request
+@@ -113,6 +116,7 @@ struct meson_pdata {
+  */
+ struct meson_dev {
+ 	void __iomem *base;
++	struct clk *busclk;
+ 	struct device *dev;
+ 	const struct meson_pdata *pdata;
+ 	struct meson_flow *chanlist;
+-- 
+2.47.3
 
 
