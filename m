@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00664606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A2F606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CrdUHFiR;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nbB2bit+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gAUF+Tg1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e5aK2TiI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=XAXl1TmktbuKeqAPByZ8GS2HntOSMFa6IHWcVdQYdTE=; b=CrdUHFiRAfi22EHbR6MSo+nDXs
-	qFf1zZyDimrpfeTa43K8aGgSlgHBHwAWQ5pzp7SRvAnrOIxpuImDIa9yxXD+i/rZOfNTbs0xvMCoo
-	fcIl01/eWW+33cOUS1stdgDyCljFeORm7BiAEcPvBcDgvDHNRdKJHMoqbrLHxqDh8aPHN5wrmnVkS
-	KnqlSfohAXHOqxkPx04im5CN81de74rd/4JNlVO/sorwMa/CTpRiFhTe7K2PrlBcliMC1OvmsDEwl
-	+/jNV/q7a8mkjxXxYTvA8itsnUtPetvn2ERODcl/ECkZhZFwY+Cs35KqnZiMHC0JsDYNnr+hIALpV
-	GsGnhkwg==;
+	bh=CQdr3v+4g70ZZ/fTZPh5KMVibea0/TyHmcFE82SfJNE=; b=gAUF+Tg1SPs7rR2D1GUCpxQ8sw
+	gz2nm7DGBNwQmBO0eucBxw89IFyfT8VzLtwE9gQ7SheGbti2g4WCegTTM5W97RWASE+D2qKWZFkwa
+	EMaXxS9LQt08/eOOqkxUPxn2c9ykf7gOP/dUNxUAp1LVkXb314SDYeExmoFwpwN1/4Xze7j0nRSUz
+	yIFR6Y6Gdogy0CpnwV/5/0SAF88TEUXuu06DnBDEpF7zMP+EWczoUaDKzl3/oQ8143HaAFL1DTsrQ
+	VpLr9k2pMDz+ns/UgRhHzv2CHRcqusQqq8ESZxtksJsbQ1oRASzJ/z51On3XeYbNlfvP+8ZR07xDr
+	tBhvvXAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkUU-0000000BbjZ-2Cix;
-	Wed, 02 Dec 2026 13:35:23 +0000
-Received: from out-81.mta1.migadu.com ([95.215.58.81] helo=mta1.migadu.com)
+	id 1xYkXp-0000000Bc3R-3ZlY;
+	Wed, 02 Dec 2026 13:38:49 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkUQ-0000000Bbio-3nj4
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 13:35:21 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=u+tGKTpcH4H+7A1QBpIDgsXnV63qTdltUEnxP1Edw5Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796218516; v=1; x=1796823316;
- b=nbB2bit+UytUgxl1sk0Cc6VcF6Xs6TeZeIk0vNk3otbzoswU/AKbSlDxTZKvC1GUThGlgo4m
- it83hbSH5kUTQs8AAxAX1zOcYZ3dcRnj1LrazWj4yDbCRichf9ZVDvgsCm7O8AHQ66mGXrPFX82
- IhcukjFsw1zUyvVIzq4sep0U=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 94b39022d8287141;
-	Wed, 02 Dec 2026 13:35:16 +0000
-X-Mizu-Trace-ID: 94b39022d8287141
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso6281e87.0
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 05:35:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFG1xH/vVABLRMsB6xj/8l9ICqlryKuTOTmWGvDOxahiuBJAaW9zAQoJy69TFO0eikGoFyBcu6t1+Khj4ceK4WL@lists.infradead.org
-X-Gm-Message-State: APuU4Z+3XhMGMuVbjabZxA5x4OQEtoF1uL+hFuNL12qEdR0M4MJCDUd8
-	HHJ/P9vfHJJxqkIQ/ZqfGaTKbMGW86rE88CI4wBsr9aAFf9S3LvSFpRPbDic+E0m31Ey0c8VvvG
-	KiDyeqy9EZm5Heou6x2CjLpvccc3JVKIyCeJbVdB0
-X-Received: by 2002:a05:6512:3f04:b0:5bf:f1ea:16cb with SMTP id
- 2adb3069b0e04-5c36ee48c39mr139757e87.4.1796218514823; Wed, 02 Dec 2026
- 05:35:14 -0800 (PST)
+	id 1xYkXn-0000000Bc38-247j;
+	Wed, 02 Dec 2026 13:38:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=CQdr3v+4g70ZZ/fTZPh5KMVibea0/TyHmcFE82SfJNE=; b=e5aK2TiIpqwl78ltauNwF9W/Ef
+	G1JI4dFGCwvhxh8pDPf7xncSyTESYjxUSK1Pc/x5szxNjpEAos+nMK/LaJ4nenbhqfAZch71BU7VU
+	yU0O4HDX+0cFZE/dV7WDZHJ5lYqWwWIC//2Nl6fCTJvO6mlMLPauoJdo0GfmGW3sZN/Ha5i6SO/ed
+	6pv45CFKNL38E+HFADbixyPHS+TDll12nPy6HSfXxZKPQ8JuYb3Ueg+OshalTcJ2HQrFvsUxPDHKO
+	ClUaCJOrDpobjP3pyI9sWa4S+HPiVGB78T/ACBViU7Lm9O5b8PfVDoXercfb3c/sNu0adA/RRXhY3
+	S2m4hl6w==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYkXd-0000000CKJw-1LNJ;
+	Wed, 02 Dec 2026 13:38:37 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 1C5D630045A; Wed, 02 Dec 2026 14:38:35 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:38:35 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org, jpoimboe@kernel.org,
+	rostedt@goodmis.org, mingo@redhat.com, tglx@kernel.org,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	linux-riscv@lists.infradead.org, acme@kernel.org,
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
+	mhiramat@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+	andrii@kernel.org, bpf@vger.kernel.org, nathan@kernel.org,
+	llvm@lists.linux.dev, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+	ojeda@kernel.org, rust-for-linux@vger.kernel.org, ardb@kernel.org,
+	linux-efi@vger.kernel.org, maz@kernel.org, oupton@kernel.org,
+	kvmarm@lists.linux.dev, shuah@kernel.org,
+	linux-kselftest@vger.kernel.org, indu.bhagat@oracle.com,
+	jremus@linux.ibm.com, wnliu@google.com, dylanbhatch@google.com
+Subject: Re: [RFC PATCH v2 00/30] unwind: Minimal DWARF CFI unwinding for
+ user and kernel space
+Message-ID: <20261202133835.GJ2883950@noisy.programming.kicks-ass.net>
+References: <20261125061523.1540234-1-irogers@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-9-0469743c47d8@arm.com>
-In-Reply-To: <20261125-host_gicv5_fixes-v4-9-0469743c47d8@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Wed, 2 Dec 2026 13:34:38 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
-X-Gm-Features: Aa3M54rf92m25g4In9ERYweAbmKRSuIVclEGGeJnpesXev5K7Hs_2NaROsQjsgc
-Message-ID: <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
-Subject: Re: [PATCH v4 09/13] irqchip/gic-v5: Clean the allocated linear
- device table size
-To: Sascha Bischoff <sascha.bischoff@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_053519_651379_7254641B 
-X-CRM114-Status: GOOD (  12.64  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125061523.1540234-1-irogers@google.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,47 +83,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sascha,
+On Tue, Nov 24, 2026 at 10:14:53PM -0800, Ian Rogers wrote:
+> Overview
+> ========
+> 
+> This RFC v2 series introduces Minimal DWARF Call Frame Information (CFI)
+> stack unwinding in the Linux kernel for both user-space deferred
+> callchains (unwind_user / PERF_RECORD_CALLCHAIN_DEFERRED) and
+> kernel-space stack traces (stacktrace.h / HAVE_RELIABLE_STACKTRACE)
+> across x86-64, ARM64, and RISC-V, paired with an optional standalone C
+> build-time .eh_frame minifier (scripts/min_eh_frame.c).
+> 
+> It enables reliable stack unwinding across kernel and user-space
+> binaries compiled with or without frame pointers (-fomit-frame-pointer),
+> without introducing duplicate .sframe sections in user-space ELF files
+> or requiring new compiler, assembler, or dynamic-loader formats.
 
-On Wed, 25 Nov 2026 14:40:31 +0000, Sascha Bischoff
-<sascha.bischoff@arm.com> wrote:
-> When the linear device table exceeds the kmalloc limit, the driver
-> caps the DeviceID width before allocation but keeps the original size
-> for cache maintenance. On a noncoherent ITS, this cleans beyond the
-> allocated table.
->
-> Recalculate the size after capping the DeviceID width.
->
-> Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
-> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: stable@vger.kernel.org
-[...]
-> diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
-[...]
-> @@ -594,14 +594,14 @@ static int gicv5_its_alloc_devtab_linear(struct gicv5_its_chip_data *its,
->          * kmalloc limits so that the system can chug along with a linear
->          * device table.
->          */
-> -        sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
-> -        if (sz > KMALLOC_MAX_SIZE) {
-> -                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE/sizeof(*devtab));
-> +        if (BIT_ULL(device_id_bits) * sizeof(*devtab) > KMALLOC_MAX_SIZE) {
-> +                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE / sizeof(*devtab));
 
-nit: the device_id_cap line only changes whitespace. Better left out
-of stable fix?
+>  - x86-64 (arch/x86/kernel/unwind_dwarf.c & stacktrace.c): Unwinds
+>    vmlinux and RCU module .eh_frame tables, recovers CFA-keyed
+>    ftrace_graph and rethook return addresses, sets state->error on any
+>    missing or invalid FDE, and rejects stacks containing in-kernel
+>    pt_regs boundaries in arch_stack_walk_reliable() (matching
+>    CONFIG_FRAME_POINTER because inline asm such as pushf; pop adjusts
+>    %rsp without .cfi_adjust_cfa_offset across preemption).
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+I'm thinking we very much to not want .eh_frame unwinding for kernel
+space on x86_64. There is no interest in adding .cfi annotations to the
+asm files and even less interest in chasing toolchain bugs in this area.
 
-Cheers,
-/fuad
+ORC works and is fully under our own control.
 
