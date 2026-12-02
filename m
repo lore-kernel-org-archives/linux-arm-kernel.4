@@ -2,104 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74788606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C7B606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J1G48sjP;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wENPemuJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DaAZe3z6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTB/EAmj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cvYeCuqBkhYNmJYta1M3MrhAshD+hb4z4tNknez+vCM=; b=J1G48sjPQbFWiB
-	ejmyWh3re37TiPIotp164PeyvZp1X+lm0XrCDh3gJ4tO2boWDxG2U7gdTE4r8M1vsZYAu6sPb/MdX
-	ZpmYz9yEgBqWLqaLfRxdLB3QKRq1Y9QNZ6rfwtXRD4UE3ByCKf1Auy/UPZ6Bg/BasmR7+pvLKn14h
-	sXZb/luiIPonGrHhXmOqp98VRutycAQLna1Q1bG8pfsri7g0FfGpNrRtBVTrY09Z62DE2ghkIVeJJ
-	YPKGvJ2+ojYocvYchlSu/jGnwnh+6ORLYeN1mjcZgKBshq9gyeBNODbhGQUCq7sHvZeeNhAGWJXpC
-	siCaqqzwN+jqZeWDOk6w==;
+	List-Owner; bh=LL5vfFkkPExfRatN1jOau7oUnJrL8HZy3CyTug0llmY=; b=DaAZe3z60qtj4Y
+	E/8bdaoXcYnWBJ2oFEE/Rfv72C6dMviFlLtBG2zsInEaJ7Ncr3bSF/AEpXsLwrIahbeAdUJnfXMiG
+	pXyN0vsW3T54XABpeaQokmkaw//pOV4KBqFr3291aqJcUMtPMslqWH8Pv7kLtxpVNiP5/zcc20Nu9
+	voFAAEy+6d7H/r1E2F3OJIw07ex5yOE5WVpkgNQxqEAmLFWVb/d5+z/hqJeZ/Zh9T0ZERTUWAh2kM
+	+O680GfrK4o3cVIePl0zVW0HkfqMt6aM7MG0DAtMz8wf75V4p2qB5KBzGNfo3axp2bDhNpgAPPwDI
+	KVFjLeutaLGcTWrRD05A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgfz-0000000Aq1s-0Wln;
-	Wed, 02 Dec 2026 09:30:59 +0000
-Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
+	id 1xYggl-0000000AqC4-1g0p;
+	Wed, 02 Dec 2026 09:31:47 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgfw-0000000Aq0l-2HFz
+	id 1xYggj-0000000AqBY-1RsG
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 09:30:57 +0000
-Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-490d59c3edaso8749590f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 01:30:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796203854; x=1796808654; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cvYeCuqBkhYNmJYta1M3MrhAshD+hb4z4tNknez+vCM=;
-        b=wENPemuJYG1Skcq+atGLcoy1gfEffVup5ddsA2P1y//pYIlAYLuTdUDp/WVkdrvOqB
-         Lafwgzbpb0TX5n2DFdhTfg1vAc/ek02mB6PemkvKuYM08FpLW96Jd9BLy8P31y7x8g1A
-         8tkkAFwTOElqQf0VXjzljZpWZEBJURfQpQtksSGmoEe0HGX/B8mPY/ZrW1/LgFqm5eQm
-         5XlPD/vUCrzJe0+rLzzg/n1FLTdJfPd6T7fLTFhFaXjtaaBgGB7OKunuXZ3y0wCgtWCF
-         ZcXNcTXG82o1Z6uB7kFOsaVdwUrg1eOPlNNU9/hG7Ti8VwwmnmQmPVdz/usVVlSn8Jtw
-         r4Vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796203854; x=1796808654;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cvYeCuqBkhYNmJYta1M3MrhAshD+hb4z4tNknez+vCM=;
-        b=d1DTY0CD/oCtcVG/O4rmIZCZLpOe+uX2aGC1yJNAZlIB647az+RFpuj4kzKFh8GR+r
-         plNcEt+XqN+cum4zU2M36CaSahVHVWUYAzW6NM8pAsBSujJsfW4zG8skoG3NEsAopYLD
-         lBM3KTzbXGvqAcLxgBJ2ZWdDF1OxEr9qRZG98mK1l562BEOpDs7ZMakQIpiQEBtbN/N4
-         ykq/TDlQTOQSUOthVr1ZyupQsW/5tap0qbU8rBAYggVdBSLOohsAavUFcXwqysajFnhm
-         g+YHl+BJnvh4b3ghkZb1pMiqGPLehuKcKvDTMYr/9aADCOmhQXv2cK5nEjyvLck/nnQz
-         gMQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzNN+CUVlXP6g5LKnkbCoQvO6XsB46g+G4VMIxtLJ7JR4pfC4BGlIM6j9Hs2QrdAs/vij4OBgcpUiRCzWB5txK@lists.infradead.org
-X-Gm-Message-State: APuU4Z//NVgRdlhG9GFnKPBRyFnRHJxOgvl8XjyCnKuzFJhKnMA93IRt
-	Aawv1e3L9+PHmmsyMQWvkJrsgzsiMFsGQd7k/brgKVWA+2/qVlNuvfYW
-X-Gm-Gg: AZFdTZcYqPMayedGxl8KczgkLy7R4FpV7O1FIPQNtCjbeXdqG5aVDskALQq3loiqdut
-	o1K8z3es/xaaIAiNmYCB+2f9P8fHgE2/i0axchaO1XsYTse3kUPFWddrfRgzKIuVJODDNXpMvG5
-	VeoyzIvLgACbbhQPqXEQGqDwKRMo12h4+OgMddDeXhPojYbWPrtb5l8xYzRM2fFnvU6RdvJ5NqQ
-	LK9qWFGszjvmlnfuZjakyza7rZd2tg8adkRmQU78YRNslsr9pPWkamHC+wTV6qWluz+wsfMQTIy
-	uSSp4hO3RhX6jG14He7hElSeH9nKj7q7cFg4OoDXWi/Bpns1RysSZI9CJhVW9nlOs0MXCTJqA1/
-	rsDTQuXNdw61hptWS5xOHn5IRLqaYzgySm4CP5P1u1lQYjaNqYG0JoT+GQRwl3aZtMdYY8IAreI
-	rXqJZISTGoX08QR+2Jiiy8rtYLzsywdwWj2BQb6t+N5hNgnTDNeKIA84p2DYjdmEI60DgR3g1xQ
-	TG0rFYeD+RxCEzO6t2uGR1QSm/gEMnhauzzpPiB255zG4yQBxAG77Li7VcANf8Qu387DuOTC5D8
-	8lDRkCoizfMD3MUj5/qJI6UboyqcE65Ke+63jKo5xZRENzIZIWSnBv23aj9oDPbtYGbVzyr0b51
-	obUkjjGBtDy7KbYTSP1UvnAgVz8B7A6m8Ib9hyA==
-X-Received: by 2002:a05:6000:4310:b0:4a9:6c58:178a with SMTP id ffacd0b85a97d-4aa55bfeb43mr87422072f8f.12.1796203853485;
-        Wed, 02 Dec 2026 01:30:53 -0800 (PST)
-Received: from [192.168.15.3] (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm43899444f8f.12.2026.12.02.01.30.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:30:53 -0800 (PST)
-Message-ID: <2138a3e2-51dd-4c16-a6ff-a8f5a58a9ce9@gmail.com>
-Date: Wed, 2 Dec 2026 10:30:52 +0100
+	Wed, 02 Dec 2026 09:31:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E8FE453C1;
+	Wed,  2 Dec 2026 09:31:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959151F00923;
+	Wed,  2 Dec 2026 09:31:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203905;
+	bh=LL5vfFkkPExfRatN1jOau7oUnJrL8HZy3CyTug0llmY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FTB/EAmjhTt790MPxzxynZWYiGoRWHlmIdSWwHJHnOacbu387NZeXBkc08V2aIMk7
+	 xVHYCW9SgJs/zaaxUkk3cd0Qwh4Wp4NYOc8jucsJOo9Kz+dikhzHfGLnwU7cCL4LdB
+	 9i1lrqxZjxr4RUIxy6oMOEbRR2KSAjYDIuf68jih4nbqvcqHsmf+F1gsIbxFI+Hzu/
+	 Oe1/RrzzjdlUI5UJzDcEC5icicZKuyOKMzdIEuPkVLwimzGyjAqSlalV8BbkirqQCB
+	 9iwD21PnJpkXr+btYcDSy7NTBqeHJfHghMv/lM6m8Zr99Uyt6QL1ta6pI0Pli5AwrL
+	 NVOpS2LgI5OnQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 02/12] pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
+Date: Wed,  2 Dec 2026 09:29:56 +0000
+Message-ID: <3ff7bc09afe8aee89aa7ddc76acd1a0cf4e1dc87.1796203691.git.lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796203691.git.lee@kernel.org>
+References: <cover.1796203691.git.lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/22] ARM: dts: BCM5301X: describe switches and use
- gmac2 as the CPU port
-To: Rosen Penev <rosenp@gmail.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261121002603.25254-1-rosenp@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
-In-Reply-To: <20261121002603.25254-1-rosenp@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_013056_581241_34CA4F78 
-X-CRM114-Status: GOOD (  10.39  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,25 +79,104 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
-> This series describes the switch on fourteen more BCM5301X boards, makes
-> switch port 8 / gmac2 the CPU port on the single-CPU-port boards whose
-> MAC address can be assigned to gmac2, and disables the GMACs that a
-> board does not use.
+imx_pinctrl_parse_pin_mmio() derives *pin_id from mux_reg / 4 or
+conf_reg / 4 and uses it directly to index ipctl->pin_regs[*pin_id] and
+info->pins[*pin_id] without bounds checking against info->npins.  If a
+device tree entry specifies an out-of-range register offset or sets both
+mux_reg and conf_reg to 0 on a SoC without ZERO_OFFSET_VALID (making
+conf_reg == -1 and *pin_id == 0x3fffffff), this results in an
+out-of-bounds memory access.
 
-I'm sorry for joining so late for review process.
+Validate that *pin_id is less than info->npins and return -EINVAL on
+invalid entries.
 
-I sent replies to few patches but those incorrect things I pointed out
-are present in almost every patch. I see Florian picked those already
-but I'd really vote for working on V4 if possible. If not, at least
-dropping 21/22 and 22/22 for now as those interact a lot with all
-those messy DTS parts.
+Fixes: e16415313c9b ("pinctrl: imx: move hard-coding data into device tree")
+Closes: https://sashiko.dev/#/bug/linux-b67db85c-1fa1-4c97-9932-88c575b568f2
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/pinctrl/freescale/pinctrl-imx.c | 32 ++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
+index ebcce9aeac8c..0a825f58448f 100644
+--- a/drivers/pinctrl/freescale/pinctrl-imx.c
++++ b/drivers/pinctrl/freescale/pinctrl-imx.c
+@@ -502,15 +502,16 @@ static const struct pinconf_ops imx_pinconf_ops = {
+ #define FSL_PIN_SHARE_SIZE 20
+ #define FSL_SCU_PIN_SIZE 12
+ 
+-static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
+-				       unsigned int *pin_id, struct imx_pin *pin,
+-				       const __be32 **list_p,
+-				       struct device_node *np)
++static int imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
++				      unsigned int *pin_id, struct imx_pin *pin,
++				      const __be32 **list_p,
++				      struct device_node *np)
+ {
+ 	const struct imx_pinctrl_soc_info *info = ipctl->info;
+ 	struct imx_pin_mmio *pin_mmio = &pin->conf.mmio;
+ 	struct imx_pin_reg *pin_reg;
+ 	const __be32 *list = *list_p;
++	unsigned int id;
+ 	u32 mux_reg, conf_reg;
+ 	u32 config;
+ 
+@@ -527,7 +528,14 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
+ 			conf_reg = -1;
+ 	}
+ 
+-	*pin_id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
++	id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
++	if (id >= info->npins) {
++		dev_err(ipctl->dev, "Invalid pin id %u in node %pOF\n",
++			id, np);
++		return -EINVAL;
++	}
++
++	*pin_id = id;
+ 	pin_reg = &ipctl->pin_regs[*pin_id];
+ 	pin->pin = *pin_id;
+ 	pin_reg->mux_reg = mux_reg;
+@@ -547,6 +555,8 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
+ 
+ 	dev_dbg(ipctl->dev, "%s: 0x%x 0x%08lx", info->pins[*pin_id].name,
+ 			     pin_mmio->mux_mode, pin_mmio->config);
++
++	return 0;
+ }
+ 
+ static int imx_pinctrl_parse_groups(struct device_node *np,
+@@ -611,10 +621,16 @@ static int imx_pinctrl_parse_groups(struct device_node *np,
+ 
+ 	for (i = 0; i < grp->grp.npins; i++) {
+ 		pin = &((struct imx_pin *)(grp->data))[i];
+-		if (info->flags & IMX_USE_SCU)
++		if (info->flags & IMX_USE_SCU) {
+ 			info->imx_pinctrl_parse_pin(ipctl, &pins[i], pin, &list);
+-		else
+-			imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin, &list, np);
++		} else {
++			int ret;
++
++			ret = imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin,
++							 &list, np);
++			if (ret)
++				return ret;
++		}
+ 	}
+ 
+ 	return 0;
+-- 
+2.56.1.911.g883d8bcb20-goog
+
 
