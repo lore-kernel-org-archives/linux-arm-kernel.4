@@ -2,35 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3389606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED78D606A68B
 	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 18:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sEnJGmlY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qPLLynrd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aIGvAn8WrdU9JDvXfl+/AQKxF15m6uL6uKyrPtEW7kM=; b=sEnJGmlYlwvTI+
-	mBniIxsFrv+nenXmoTSReStCYhXbihWIsRcbyoO6R9GSXvTwobWBqlvPsrNiHD5DFj6x/C0DSLlmV
-	qNLvRjmASKmvDxrawBOh2IstPkDWmd5wUbjFd9fVCnZFTSfDv0ANvZCL9F6AhU9dOxP/gu9rgXN/v
-	wCI1/W0LRHsxUUxdVIsB5YEVkinL+ehbw0oMruaEOixHKzqow3GUktbCN5GK5AS1eR6NQaNgOekpS
-	exF8z73q5Fn/23LuhU5g1IOA5249U1by1524Py8xz1qt/7qyYz9S+1L12Ga3i1T+rDPYdrkTswVwt
-	KsbF7ANNE0Qqp1f0Tr4w==;
+	List-Owner; bh=dCPa3YfdVVLtvzsX6oz9BIeiMLxadopdWfj0843vqn8=; b=qPLLynrdnMt93l
+	vG+YTZmJ+EgLNYCjAsvOJI1EUIF9Zfh/JSPeXC62+FfTgsYxBVuF9ry8E5UeMqo0vLzv5GvkKoQJz
+	RWRD0EkGKfF4uBTInwphPwp4zOtmB2BsEYO/dzmeol8/NbTPq1FEen30EnTZQJEQFLIbHaIncGhyZ
+	wYiB3Mec1keY/U9NirmN5FBxyhvRUXDfsNQSLiJpGxszuedgagDeRAwsBUGsahQ4+y1lk5itHCYez
+	DqDyQolh+np6+YcwM7RuQbmQeAfsMGXonMyJpNn69vd4rccrZDuIgy1K+Gbb05paCoYFKZgV02N00
+	C4wjcLjIb1m9+iGq8aqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYohI-0000000CTX1-1P2a;
+	id 1xYohI-0000000CTWL-03dl;
 	Wed, 02 Dec 2026 18:04:52 +0000
 Received: from nbd.name ([46.4.11.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYohD-0000000CTU0-0Tpi;
+	id 1xYohD-0000000CTU2-0RSO;
 	Wed, 02 Dec 2026 18:04:50 +0000
 Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <john@phrozen.org>)
-	id 1xYoh1-00BMWx-2y;
+	id 1xYoh1-00BMWx-0O;
 	Wed, 02 Dec 2026 19:04:35 +0100
 From: John Crispin <john@phrozen.org>
 To: Stefan Roese <sr@denx.de>,
@@ -53,9 +53,9 @@ Cc: Christian Marangi <ansuelsmth@gmail.com>,
 	upstream@airoha.com,
 	Weifeng.xu@airoha.com,
 	zhengping.zhang@airoha.com
-Subject: [PATCH v5 3/3] i2c: mt7621: add support for Airoha AN7589
-Date: Wed,  2 Dec 2026 19:04:30 +0100
-Message-Id: <20261202180430.3572052-4-john@phrozen.org>
+Subject: [PATCH v5 1/3] i2c: mt7621: assert and deassert the reset line
+Date: Wed,  2 Dec 2026 19:04:28 +0100
+Message-Id: <20261202180430.3572052-2-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202180430.3572052-1-john@phrozen.org>
 References: <20261202180430.3572052-1-john@phrozen.org>
@@ -63,8 +63,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100447_182107_508EEE71 
-X-CRM114-Status: GOOD (  23.57  )
+X-CRM114-CacheID: sfid-20261202_100447_152840_C1E2C02F 
+X-CRM114-Status: GOOD (  14.72  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,171 +84,74 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Airoha AN7589 carries this controller with a second control
-register at 0x68. It holds a 16 bit clock divider selected by
-SM0CTL2_SCL_DIV_SEL, wider than the 11 bit field in SM0CTL0, and SDA
-wait control. Like the AN7581, the AN7589 runs without SCL stretching.
+The driver resets the controller with device_reset(), which needs a
+.reset operation in the reset controller. The EN7581 reset controller
+implements assert and deassert only, so there every call fails, logs
+"I2C reset failed!" and leaves the controller as it is, also after a
+transfer timeout.
 
-Add match data for the AN7589 with a flag for the extended divider.
-The extended divider is set up before the controller is enabled, and
-the SM0CTL0 divider stays zero. With the extended divider and the
-200 MHz clock the bus runs from fast mode plus down to about 3 kHz,
-where the SM0CTL0 divider stops at 97.7 kHz.
+Get the optional reset line at probe and assert and deassert it. The
+MT7621 and MT7628 reset controller does the same in its .reset
+operation, with no delay in between, so nothing changes there. A board
+without a reset line no longer logs an error, and a reset controller
+that is not ready yet defers the probe.
 
+Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: John Crispin <john@phrozen.org>
 ---
 Changes in v5:
-- Rebased on next-20261201, which has commit 036099c2e588 ("i2c:
-  mt7621: limit SCL_STRETCH only to Mediatek SoC"). The match data and
-  the SCL stretch flag come from that commit now, so this patch only
-  adds the flag for the extended divider and the AN7589 entry.
+- Rebased on next-20261201, no change.
 
 Changes in v4:
-- Read the clock rate after the declarations (Andi).
-- Fail the probe for a clock rate of 0. The divider wrapped before
-  (Andi).
-- Round the AN7589 divider up, so the bus never runs faster than
-  clock-frequency. The dividers for 100 kHz, 400 kHz and 1 MHz with
-  the 200 MHz clock do not change (Andi).
-- Link to the review: https://lore.kernel.org/r/aw7RHNwER6VvW7Is@zenone.zhora.eu
+- None.
 
 Changes in v3:
-- Cap the bus rate at 1 MHz instead of the divider from below, so the
-  limits are constant and a clock rate below 1 MHz cannot wrap the
-  divider. Same divider for every valid rate (kernel test robot,
-  sashiko).
-- Link to the report: https://lore.kernel.org/oe-kbuild-all/202611140348.p9TnfxBF-lkp@intel.com/
+- Add the Reviewed-by of Philipp.
 
 Changes in v2:
-- The extended divider supports bus rates down to about 3 kHz with
-  the 200 MHz clock. The SM0CTL0 divider stops at 97.7 kHz.
-- Set up the extended divider before the controller is enabled. The
-  SM0CTL0 divider stays zero.
+- New patch. It replaces "clk: en7523: add a reset operation" from
+  the clk series (Philipp).
+- Link to the discussion: https://lore.kernel.org/r/0c96f978571c569de6552fc11131e45b55cada1b.camel@pengutronix.de
 
- drivers/i2c/busses/i2c-mt7621.c | 52 ++++++++++++++++++++++++++++-----
- 1 file changed, 44 insertions(+), 8 deletions(-)
+ drivers/i2c/busses/i2c-mt7621.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-index 67b053d3f57e..a0da5e522288 100644
+index e4fd2709fcbe..67b053d3f57e 100644
 --- a/drivers/i2c/busses/i2c-mt7621.c
 +++ b/drivers/i2c/busses/i2c-mt7621.c
-@@ -10,6 +10,7 @@
-  * (C) 2014 Sittisak <sittisaks@hotmail.com>
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/i2c.h>
-@@ -18,6 +19,7 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/reset.h>
- 
- #define REG_SM0CFG2_REG		0x28
-@@ -28,6 +30,7 @@
- #define REG_PINTEN_REG		0x5c
- #define REG_PINTST_REG		0x60
- #define REG_PINTCL_REG		0x64
-+#define REG_SM0CTL2_REG		0x68
- 
- /* REG_SM0CFG2_REG */
- #define SM0CFG2_IS_AUTOMODE	BIT(0)
-@@ -54,11 +57,18 @@
- #define SM0CTL1_MODE_MASK	(0x7 << 4)
- #define SM0CTL1_TRI		BIT(0)
- 
-+/* REG_SM0CTL2_REG */
-+#define SM0CTL2_DATA_WAIT_SDA	BIT(18)
-+#define SM0CTL2_INIT_WAIT_SDA	BIT(17)
-+#define SM0CTL2_SCL_DIV_SEL	BIT(16)
-+#define SM0CTL2_CLK_DIV_EXT	GENMASK(15, 0)
-+
- /* timeout waiting for I2C devices to respond */
- #define TIMEOUT_MS		1000
- 
- struct mtk_i2c_data {
- 	bool have_scl_stretch;
-+	bool ext_clk_div;
+@@ -70,6 +70,7 @@ struct mtk_i2c {
+ 	u32 clk_div;
+ 	u32 flags;
+ 	struct clk *clk;
++	struct reset_control *rst;
  };
  
- struct mtk_i2c {
-@@ -102,7 +112,13 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
- 	 * Don't set SM0CTL0_ODRAIN as its bit meaning is inverted. To
- 	 * configure open-drain mode, this bit needs to be cleared.
- 	 */
--	reg = ((i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK) | SM0CTL0_EN;
-+	reg = SM0CTL0_EN;
-+	if (i2c->data->ext_clk_div)
-+		iowrite32(SM0CTL2_SCL_DIV_SEL | SM0CTL2_DATA_WAIT_SDA |
-+			  FIELD_PREP(SM0CTL2_CLK_DIV_EXT, i2c->clk_div),
-+			  i2c->base + REG_SM0CTL2_REG);
-+	else
-+		reg |= (i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK;
- 	if (i2c->data->have_scl_stretch)
- 		reg |= SM0CTL0_SCL_STRETCH;
+ static int mtk_i2c_wait_idle(struct mtk_i2c *i2c)
+@@ -91,7 +92,9 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
+ 	u32 reg;
+ 	int ret;
  
-@@ -270,23 +286,41 @@ static const struct mtk_i2c_data i2c_an7581_data = {
- 	.have_scl_stretch = false,
- };
+-	ret = device_reset(i2c->adap.dev.parent);
++	ret = reset_control_assert(i2c->rst);
++	if (!ret)
++		ret = reset_control_deassert(i2c->rst);
+ 	if (ret)
+ 		dev_err(i2c->dev, "I2C reset failed!\n");
  
-+static const struct mtk_i2c_data i2c_an7589_data = {
-+	.have_scl_stretch = false,
-+	.ext_clk_div = true,
-+};
+@@ -306,6 +309,11 @@ static int mtk_i2c_probe(struct platform_device *pdev)
+ 		return PTR_ERR(i2c->clk);
+ 	}
+ 
++	i2c->rst = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
++	if (IS_ERR(i2c->rst))
++		return dev_err_probe(&pdev->dev, PTR_ERR(i2c->rst),
++				     "Failed to get reset\n");
 +
- static const struct of_device_id i2c_mtk_dt_ids[] = {
- 	{ .compatible = "mediatek,mt7621-i2c", .data = &i2c_mt7621_data },
- 	{ .compatible = "airoha,an7581-i2c", .data = &i2c_an7581_data },
-+	{ .compatible = "airoha,an7589-i2c", .data = &i2c_an7589_data },
- 	{ /* sentinel */ }
- };
+ 	i2c->dev = &pdev->dev;
+ 	i2c->data = device_get_match_data(&pdev->dev);
  
- MODULE_DEVICE_TABLE(of, i2c_mtk_dt_ids);
- 
--static void mtk_i2c_init(struct mtk_i2c *i2c)
-+static int mtk_i2c_init(struct mtk_i2c *i2c)
- {
--	i2c->clk_div = clk_get_rate(i2c->clk) / i2c->bus_freq - 1;
--	if (i2c->clk_div < 99)
--		i2c->clk_div = 99;
--	if (i2c->clk_div > SM0CTL0_CLK_DIV_MAX)
--		i2c->clk_div = SM0CTL0_CLK_DIV_MAX;
-+	u32 bus_freq = i2c->bus_freq;
-+	unsigned long rate;
-+
-+	rate = clk_get_rate(i2c->clk);
-+	if (!rate)
-+		return -EINVAL;
-+
-+	if (i2c->data->ext_clk_div) {
-+		bus_freq = min(bus_freq, I2C_MAX_FAST_MODE_PLUS_FREQ);
-+		i2c->clk_div = min(DIV_ROUND_UP_ULL(rate, bus_freq) - 1,
-+				   FIELD_MAX(SM0CTL2_CLK_DIV_EXT));
-+	} else {
-+		i2c->clk_div = clamp(rate / bus_freq - 1, 99,
-+				     SM0CTL0_CLK_DIV_MAX);
-+	}
- 
- 	mtk_i2c_reset(i2c);
-+
-+	return 0;
- }
- 
- static int mtk_i2c_probe(struct platform_device *pdev)
-@@ -337,7 +371,9 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, i2c);
- 
--	mtk_i2c_init(i2c);
-+	ret = mtk_i2c_init(i2c);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Invalid clock rate\n");
- 
- 	ret = i2c_add_adapter(adap);
- 	if (ret < 0)
 -- 
 2.34.1
 
