@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF65606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9535606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 07:34:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ErONqOD0;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HRcvtIJa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3zrO/nJ4;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=0o8EOv4Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AwTVS/SH6b/54wozkryHokhHVqdXJ3i5quNm7hSCIWc=; b=ErONqOD0KOTkFxtG7liuVLOfik
-	z7yu8D3TsvCN9O58xyWXgd/928GTQtkoy223jZeHGmCV5BTxgbdjNNo3PdJnGN4Fq0vrJb0mqizYo
-	BlqHRIFa2xAHUTF2WzEJskBuWBk0LhsaTXlthQZ3M+SySSVPeNx6G38QflLkHCLdNB5EE79NpYL+y
-	ZvhWnyMZvvJ09tXLpxiZSaHSDG8bjzpN/WWKqIivJC8E6DRRT+6KQvoe//so7Z/t0P7O9GXx8riir
-	L/nzl+cVHbflDddBZQVmpGBGJfN/q1B0oULJyKF3WgyjcVLQRWrO/mF6yl9QTee+e0842aSb0nuen
-	ZFkUi0lg==;
+	bh=lip9PRWmdFEw6kYFGY2JPQHYIOrK1sktSgIoUi+rydM=; b=3zrO/nJ4HW30blc4Rt5Ah90T4Q
+	70l6kmKvy2Bz36y8pgGsTjzxtlDshj0kscsVzC5DDqPsiwx/gwPnXcOK/ooAUZaMf3oz6zWYgta6k
+	p/XqwcTcwoN3p8NqSdxSBxECP0NuUc4rfK242dv2+yz/CS468Hfo841xjN4vvAG9AaY405HCZ9qCX
+	dblgWZqc5I6Q5VMmMvf638IcWSWbhe9lVIclvcPN/9yoQTlloiIoNc//xQcimT9uCjnrP0A9yun2e
+	VWSfh4PDL96aXUrHbd75Iq5NTvmEX3iZfKTM3V5hyL3jfpreFtLLGv+aQ9ZSPb/WqC4ULr5IaQIVH
+	9RqhJEmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqW-0000000AWrF-3dqs;
-	Wed, 02 Dec 2026 07:33:44 +0000
+	id 1xYeqc-0000000AWyk-1ILm;
+	Wed, 02 Dec 2026 07:33:50 +0000
 Received: from esa.microchip.iphmx.com ([68.232.154.123])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYeqT-0000000AWlr-1bTX
+	id 1xYeqX-0000000AWlr-0jsU
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 07:33:43 +0000
+	Wed, 02 Dec 2026 07:33:46 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796196821; x=1827732821;
+  t=1796196825; x=1827732825;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Kh8F4Bnx3zsk4UU0WNfL0aaFSZD9bg6/DVKxplv1T1s=;
-  b=HRcvtIJa4Mc/gRB5GjhwS7Uizd6mzOw/kFicbo+EeF4Y5bkNPZjkq3XU
-   cVuybxxruRwIPdytony/80gNV5xBUzexAllTX8LKdSfl8Vqa2M905m8SL
-   4nmsrI7zaMIsoRcF3YcExccBIRYY+jPNYBnhMEjrDhIpKaWmuKC2vf9PX
-   fOq9GcEyw9ZYc93U23y1XpUx+I+P08NaBMU5XUXZQe1Ypma+8ikAQf/fW
-   8XNvbYQGln+/u2dSVEIV+owp8TRy8dqVz7Owd8zr3UQUhrkp7CMX86mTS
-   T5ABgPY05mUNGHDj6IPrSuMmR1xs36N87M3gifWwYJcAC4fS+uriYRSBZ
-   Q==;
-X-CSE-ConnectionGUID: qrkSUqy4SFCQGxn9hRmq3g==
-X-CSE-MsgGUID: 2NM+DBWsQ+i/3JCq/6dOYQ==
+  bh=Syxf4mNhYQYubKYFR+3L2HfsRWeiYJVL9kJel1s4SNQ=;
+  b=0o8EOv4ZwWuLoOyea+W3emB9n8UOMo4mD9Up/qoJQB5Ajb4pwWabnP1q
+   m5Z72e57D1ZrwesONA3zfF/hzBhSWX1WjgMnYfcxhTuI5Q5ckWPM8DTyI
+   Tt+9wGVy1cfOEM34IDy2e3Ppal4i1A6gq4nVzVOXmmOI6FE9nTW5QVDCU
+   M5TWyug3T+8DTmcqblbnANAq8sCGWhCYHXIL4vlqStZTxSvnBdx0TmQ8n
+   k3ieq8yadNpOVSUYK72piQOU9Sa2jkxsoIDywohZV8xzJW1ghXyJ+MJeq
+   kuW3DquHmT+V1ErMSZwLY3i5h9s6C5a7CGz8/WgDuvzwX/Ed4Xw0DLbwh
+   A==;
+X-CSE-ConnectionGUID: RgEums/FQJqZpMwup2r9+Q==
+X-CSE-MsgGUID: MEhE+AD0TwCf/p42igymIw==
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="67550360"
+   d="scan'208";a="67550481"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 00:05:11 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:06:46 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 2 Dec 2026 00:05:11 -0700
+ 15.2.2562.57; Wed, 2 Dec 2026 00:06:45 -0700
 Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
  chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:06 -0700
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:06:40 -0700
 From: Varshini Rajendran <varshini.rajendran@microchip.com>
 To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
 	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
@@ -66,11 +66,10 @@ CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
  Ferre" <nicolas.ferre@microchip.com>, Alexandre Belloni
 	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>,
-	"Krzysztof Kozlowski" <krzysztof.kozlowski@linaro.org>
-Subject: [PATCH v7 01/18] dt-bindings: iio: adc: at91-sama5d2: document sama7d65
-Date: Wed, 2 Dec 2026 12:34:39 +0530
-Message-ID: <20261202070458.87970-2-varshini.rajendran@microchip.com>
+	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
+Subject: [PATCH v7 18/18] ARM: dts: microchip: sama7d65: add thermal zones node
+Date: Wed, 2 Dec 2026 12:34:56 +0530
+Message-ID: <20261202070458.87970-19-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
@@ -79,9 +78,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_233341_512395_F183D193 
-X-CRM114-Status: UNSURE (   9.24  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261201_233345_316462_381C15AF 
+X-CRM114-Status: GOOD (  11.49  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,30 +99,82 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add dt-binding documentation for sama7d65 ADC.
+Add thermal zones node for SAMA7D65 with trip points for passive
+cooling and critical shutdown.
 
-sama7d65 requires an individual compatible to address the differences
-from its predecessor sama7g5. The main difference is the temperature
-calibration layout and its handling.
-
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
 Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 ---
- Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm/boot/dts/microchip/sama7d65.dtsi | 42 +++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml b/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
-index 4817b840977a..b1d2416013f4 100644
---- a/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/atmel,sama5d2-adc.yaml
-@@ -14,6 +14,7 @@ properties:
-     enum:
-       - atmel,sama5d2-adc
-       - microchip,sam9x60-adc
-+      - microchip,sama7d65-adc
-       - microchip,sama7g5-adc
+diff --git a/arch/arm/boot/dts/microchip/sama7d65.dtsi b/arch/arm/boot/dts/microchip/sama7d65.dtsi
+index 59eb66ca6f15..43773d04b867 100644
+--- a/arch/arm/boot/dts/microchip/sama7d65.dtsi
++++ b/arch/arm/boot/dts/microchip/sama7d65.dtsi
+@@ -15,6 +15,7 @@
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
+ #include <dt-bindings/mfd/at91-usart.h>
++#include <dt-bindings/thermal/thermal.h>
  
-   reg:
+ / {
+ 	model = "Microchip SAMA7D65 family SoC";
+@@ -37,6 +38,7 @@ cpu0: cpu@0 {
+ 			i-cache-size = <0x8000>;	// L1, 32 KB
+ 			next-level-cache = <&L2>;
+ 			operating-points-v2 = <&cpu_opp_table>;
++			#cooling-cells = <2>; /* min followed by max */
+ 
+ 			L2: l2-cache {
+ 				compatible = "cache";
+@@ -125,6 +127,46 @@ thermal_sensor: thermal-sensor {
+ 		io-channel-names = "sensor-channel";
+ 	};
+ 
++	thermal-zones {
++		cpu_thermal: cpu-thermal {
++			polling-delay-passive = <1000>;
++			polling-delay = <5000>;
++			thermal-sensors = <&thermal_sensor>;
++
++			trips {
++				cpu_normal: cpu-alert0 {
++					temperature = <90000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				cpu_hot: cpu-alert1 {
++					temperature = <95000>;
++					hysteresis = <0>;
++					type = "passive";
++				};
++
++				cpu_critical: cpu-critical {
++					temperature = <100000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu_normal>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++
++				map1 {
++					trip = <&cpu_hot>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++		};
++	};
++
+ 	soc {
+ 		compatible = "simple-bus";
+ 		ranges;
 -- 
 2.43.0
 
