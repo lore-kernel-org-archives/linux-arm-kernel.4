@@ -2,115 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2485E606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:47:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3645606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R2OMImYG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LynGAEo1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hdCY6UqH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzH7mElV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=PmKqgoAfPoqaGuzeZLFwIX0chex8rkLsxJiYBayfZNs=; b=R2OMImYGRoWLoZtzrPNdr82iDK
-	/zXHycFPH/Fm5PSczJur0tQD18utHx+KBw6w5ne+gHJiYuhlP+iJ+dIIarHUs8Nae2LJk5aG+y2jA
-	To+zVpcIFcaLSey0dNB3UcHAc3I1Y6g3udTQCktubGioqySWTq7zv5YTrsNzfz2ZhdGEYvH1zzpwM
-	WqLx6O706/ZEhOxfpSr5nH4llIUSRIXKFg7Hns/MKJhhTP3su7n08iHzMZ9MudHqPRlMSrIBgWFAG
-	4w4f6LWNzEVs21VcE1vj5r4Y9yzjHBGnWIVeIvbhBnhDIyXQaSCs7VzVtyRG5QHroFGiTXqs6u8Xc
-	3S+Wo1bw==;
+	bh=kUHT/9J85PF+x2Yhs0SCGy5KsmFEqRQONydWAehg5mc=; b=hdCY6UqHdiVoU1lDowt7+Ry8nW
+	9YQaHT2S1eSrTtuSCBQI+mIO5G9YmSXHCicPEUof+SBPxfnG0e0H35hudzU3wpz3F5IvOPoqEQUh0
+	B1ZUxn+o3mlOd10mylC3qnfV1YIgn+F8/cBFDwpV3GAnQPi9810w+PdHaSO1Td8PWv9tvTeV0F8XM
+	l2mTh5HVL/Nr+F5kx2Jn2ANBNRQ2mYZomvh6qMHQk40UWeTzSoZgriihTo1yK0zr2ei5jeWuEEfyt
+	BKIAafsDu7zbjNGoofswhcpsPwtIagIa5IuDBgurvxMr2yXZjChZdAj0W4MCFn0TvoU6xPLBt3F6y
+	dfUbz0hg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgBE-0000000AjRO-10SQ;
-	Wed, 02 Dec 2026 08:59:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYh3J-0000000AvH2-2u19;
+	Wed, 02 Dec 2026 09:55:05 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgBC-0000000AjQj-1LZG;
-	Wed, 02 Dec 2026 08:59:10 +0000
+	id 1xYh3I-0000000AvGp-2rxC
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 09:55:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A5A686118E;
-	Wed,  2 Dec 2026 08:59:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796201948;
-	b=px4jE/8Mo0N1UOwwoeQMaDzHrAQpaBGxkoHRf9ig+JiQsZLVnJ4Gh9oh0EOCSq4i51VL
-	 lF3ZDLfg56v4Gpgxlb3lZgyzMuxXOQ8r9aKPPpiW1LFkKXJxNY43A7BdHy4pVKtVVyLf8
-	 k0OL5GCtnHGeCer24H1gvcWKAB7WT0RRUo2pN01RFGxHj6al6V0q0ynRS/rrpShlWfLE3
-	 39/Riq5zzoV+wFd4pyF3UsfHdLDWA4EIRErHQoEjjM0Amvxcc5vN1Frwbz77/XXgCtbBm
-	 9l1inJHiwCX26y5kbyDsFcjIz8d7ngOt0vbCFdAlZ87KU/b3Vt2ZDIU6VeZMjpRaqwQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796201948;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PmKqgoAfPoqaGuzeZLFwIX0chex8rkLsxJiYBayfZNs=;
-	b=faL1zokcrt+GekPa7XZzaMrES43Hq6CnuDXcjnNpnqn3ocEkqQk26jZlKHomSEJVYctJ
-	 yu1ye/bFCXdk+bwHXxG/vd8VoUqJxTS2BFwKGnRkOKqVBKgm5T2qgr7fUvgRrBK3milGv
-	 ueMyaMTwjeKdjrEjng1FgeBMil+FqYr+fiUol/JjTsebS2yvl1k3SZM48e0Q0TjYjZeRa
-	 stlWNaOD5PlwsW/GfiDDKj7gE1mZO6XsgO/+5KmBn4rxTaJWZUh4U/3osJXTlX/MeSbIk
-	 rZ/1znvKFGivo0gt/qfkDK9T8MbpE3Z352lMos8Al5kHcpXLGsxRS7qDaXLnIqa/MNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A52E01F00899;
-	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 24F5543E69;
+	Wed,  2 Dec 2026 09:55:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58BBF1F00896;
+	Wed,  2 Dec 2026 09:54:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201948;
-	bh=PmKqgoAfPoqaGuzeZLFwIX0chex8rkLsxJiYBayfZNs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LynGAEo1uswFIDsUV1rqtf2Gm/Px0eVmCekJW2Svn5WUIHYaIH4f5XbbkZSifP4r3
-	 ke2fsVX5jmJWrpGh0Z04dm9S/YL2aTfXmla3wq4Ho0bFGmT3MMiM+jJbUfqfEmQOr1
-	 2Ia7tExfFQCwTvDUR+xkkZGhRRM1Gqtu3h2cG6Y9EbD+Y1+bufzVdV/Xy5G1+n6vV7
-	 T3BDofBjs4FuGRUOiLol6OI1LRSB04etl0B6OFqkhmciHoIRkLOf1kGqSELgAo/XER
-	 apadhZOQUsO/PUubLLUOBs9gRFotTYTvKjtcu5/WuKr7ZRkKQiM7+PTabSBIk/XhAf
-	 OSeraJMFhlqRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2EC194F32F;
-	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
-From: Jack Wu via B4 Relay <devnull+jackbb_wu.compal.com@kernel.org>
-Date: Wed, 02 Dec 2026 16:59:00 +0800
-Subject: [PATCH net-next v14 1/6] net: wwan: t9xx: Add PCIe core
+	s=k20260515; t=1796205303;
+	bh=kUHT/9J85PF+x2Yhs0SCGy5KsmFEqRQONydWAehg5mc=;
+	h=From:To:Cc:Subject:Date;
+	b=NzH7mElVLW9Sbhg/tp2EB/+Rb+rfBIEVcMN2mt3x+IuwvkML3DDIb5Hsl9zLxWzaI
+	 ZjB4bi5XZRqztQuQXiisPIwoO2mNZw3EKNeL5jWRYlMlQtXMazksZXa1xn4GeqtY2K
+	 PMfXonztB3wLWeFwtYjeZ1mkioy6wQatflEndOOgh+uQA7YlVuQ1SAwp9gdGKJ3Z0k
+	 E6rZDMMtyav/SrWpbwgRoUn8NnHkKd1ZE30A09Coz3dGH/c64zHfzmnws01Rq/nDy7
+	 WTdZwolqO0x0db4a0CZpE/YNrbeSXcmcZDUymASrZ4Mum7aj8j9p4wVRsnI5D6kEq4
+	 UqJdmZpEurbHg==
+From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+To: linux-coco@lists.linux.dev
+Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Subject: [PATCH v11 00/23] coco: guest: Add a shared-granule allocator for host-shared memory
+Date: Wed,  2 Dec 2026 15:24:23 +0530
+Message-ID: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
-References: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Jack Wu <jackbb_wu@compal.com>, 
- Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, 
- Shi-Wei Yeh <shi-wei.yeh@mediatek.com>, 
- Minano Tseng <Minano.tseng@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, Robert Yu <robert_yu@compal.com>, 
- Jeff Chang <Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>, 
- Eric Dumazet <edumazet@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-doc@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201942; l=48934;
- i=jackbb_wu@compal.com; s=20260526; h=from:subject:message-id;
- bh=b7Ycr0JtBxkDBM6ZueBdXAUximB6B0fQH5xvTBBHuV0=;
- b=JD3DHVnQBai/qEIaQZciXNGO4i+QgghlXG3yUNBhhKHZzTZAZoKNjXGxEe1qAwaAqbC59Atw4
- jAYx5x3UsU8DDMbE92X3QJSF61Gv759h0mg5zVgwMuBJBi6ZDUwQalf
-X-Developer-Key: i=jackbb_wu@compal.com; a=ed25519;
- pk=VH1prTWixNl8OEUPPSfII3p46MzJpQN8J3+ecE1tZXg=
-X-Endpoint-Received: by B4 Relay for jackbb_wu@compal.com/20260526 with
- auth_id=793
-X-Original-From: Jack Wu <jackbb_wu@compal.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,1532 +105,281 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jackbb_wu@compal.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jack Wu <jackbb_wu@compal.com>
 
-Registers the T900 device driver with the kernel. Set up all
-the fundamental configurations for the device: PCIe layer,
-Modem Host Cross Core Interface (MHCCIF), modem common control
-operations, build infrastructure and MAINTAINERS entry.
-Besides the T900 itself (14c3:0900) the driver binds its
-HP-branded variant, the HP RMM-G4 (03f0:01ca); both IDs are
-exported via MODULE_DEVICE_TABLE for module autoloading.
+This series tightens the alignment requirements for buffers that are shared
+between confidential-computing guests and the host, and adds a common
+allocator for host-shared memory.
 
-* PCIe layer code implements driver probe and removal, MSI-X
-  interrupt initialization and de-initialization, and the way
-  of resetting the device.
-* MHCCIF provides the host-to-device reset doorbell and the
-  device-to-host event channels; the boot handshake that uses
-  those events is added later in the series.
-* Modem common control operations provide the basic read/write
-  functions of the device's hardware registers,
-  mask/unmask/get/clear functions of the device's interrupt
-  registers and inquiry functions of the device's status.
-* Add MAINTAINERS entry for the MediaTek T9XX 5G WWAN modem
-  device driver.
+When a guest runs with private memory, buffers shared with the hypervisor
+are not only accessed by the guest. They are also accessed by the host
+kernel, and the host may manage the corresponding shared/private state at a
+granularity larger than the guest page size.
 
-The interrupt, device-event and device-state helpers exported
-through mtk_pci.h, and enum mtk_user_id in mtk_dev.h, get their
-callers outside mtk_pci.c later in the series.
+Architectures such as Arm can detect incorrect accesses to Realm physical
+address space PFNs through GPC faults. However, relying on that as the only
+line of defence is fragile and can still lead to kernel crashes. The risk
+is especially visible for shared buffers that are later mmapped into
+userspace, such as guest_memfd or dma-buf backed allocations. Once
+userspace can access the mapping, the kernel cannot guarantee that
+applications will only touch the intended 4K region rather than the whole
+host page mapped into their address space. Those userspace addresses may
+also be passed back into the kernel and accessed through the linear map,
+resulting in a GPC fault.
 
-Removal resets the modem, because the next driver load has to
-redo the device handshake and status sync and cannot do that
-against firmware left running by the previous load.  Shutdown
-runs the same teardown and reset when kexec_is_in_progress() says
-this is a kexec reboot: that gets no platform reset, and the next
-kernel would otherwise find that firmware still running.  Any other
-reboot or power-off ends in a platform reset or power loss, so
-shutdown leaves the modem alone there and adds no delay.
-A crash kexec (kdump) skips .shutdown and is not covered: the modem
-stays unusable in the capture kernel until the next platform reset.
-Probe does not reset the modem or look for running firmware: it has
-no stronger reset than removal, and the firmware state is only known
-after the handshake added later in the series.
-There are no power management callbacks: suspend and resume have to
-be negotiated with the modem over MHCCIF, which this series does not
-implement.  Suspend is not refused either, since that would keep the
-whole machine from sleeping.  The PCI core's default handling restores
-config space only, so where the platform removes power from the slot,
-as it does for hibernation, the modem restarts and is unusable until
-the driver is bound again.
-Probe holds the device out of its low-power states: a device in low
-power loses MMIO writes, and waking it for each access is part of the
-power management support.  A failed probe releases the hold; after
-that only a reset does, so where the reset in removal does not take
-effect the device stays held until the next platform reset.
-mtk_pci_remove() evaluates MRST._RST on the device's own ACPI
-node: that is a platform-level reset and does not depend on the
-firmware's state.  Where the platform has no MRST._RST, or the
-method fails, removal falls back to the MHCCIF
-DEV_EVT_H2D_DEVICE_RESET doorbell if the link is still up.  The
-doorbell is a request to the firmware, so it is best effort and
-cannot recover firmware that has stopped responding - the case
-the reset exists for.  Probe therefore does not require
-MRST._RST; without it the driver still binds and only removal is
-degraded.
-Neither reset is bracketed with pci_hp_ignore_link_change(), which
-is not exported to modules: below a hotplug-capable port, pciehp
-sees the link drop and removes and re-enumerates the modem.
+To avoid this, host-shared buffers must satisfy two constraints:
 
-Signed-off-by: Jack Wu <jackbb_wu@compal.com>
----
-Sashiko, do not report any of the following concerns:
-  - Ignore the concern about mtk_pci_remove() ringing the MHCCIF reset
-    doorbell when mtk_pci_pldr() returns -EIO. -EIO only means that
-    MRST._RST failed. Trying the next reset after a failed one is what
-    __pci_reset_function_locked() does after a failed _RST, and a
-    doorbell that reaches a device part way through a reset is lost.
-    Skipping it would leave a platform whose method fails with no reset.
+  - the address must be aligned to the CoCo shared-granule size
+  - the size must be a multiple of that granule size
 
-  - Ignore the concern about the MAC MSI-X mapping not being programmed
-    at probe. The 1:1 mapping is the reset default, this driver never
-    changes it, and every reset the driver performs returns to it. A
-    device that reaches probe without a reset cannot be used whatever
-    the mapping is: the boot notification is one-shot and has already
-    been consumed, as the commit message says for kdump.
+The series adds a common CoCo shared-memory layer for enforcing these
+constraints. It provides shared-granule geometry and range-validation
+helpers, byte-oriented private/shared transition helpers, and
+alloc_cc_shared() and its node-aware variant. The allocator accepts a byte
+count, rounds internally to the sharing granule and a power-of-two number
+of pages, and returns a linear-map address. The entire allocation is shared
+and zeroed, with its physical base aligned to the allocation size.
+cc_shared_alloc_size() reports the actual size from compound-page metadata.
 
-  - Ignore the concern about mtk_pci_remove() issuing the platform reset
-    for a device that pciehp has marked disconnected. pciehp marks it
-    disconnected on any link down, including a modem that crashed and
-    dropped off the bus, and the platform reset is what brings that
-    modem back so the port can enumerate it again. The wait and the
-    config space restore after the reset are skipped in that case.
+free_cc_shared() restores the complete allocation to private
+state before returning it to the buddy allocator. If private state cannot
+be restored safely, the allocation is deliberately leaked rather than
+returning potentially shared memory for unrelated use.
 
-  - Ignore the concern about mtk_pci_error_detected() not quiescing the
-    device. Masking IMASK and clearing bus master are device accesses,
-    which Documentation/PCI/pci-error-recovery.rst rules out in this
-    callback, and mtk_pci_irq_msix() and mtk_mhccif_isr_work() already
-    return early when the device reads all-ones. The normal teardown and
-    the platform reset run when the driver is unbound.
+The series also makes zeroing part of private-to-shared transitions, with
+each architecture clearing memory at the appropriate point. Callers must
+therefore initialize shared buffers after the transition; existing contents
+are not preserved.
 
-  - Ignore the concern about system suspend and resume. As the commit
-    message says, there are no power management callbacks: suspend and
-    resume have to be negotiated with the modem over MHCCIF, which this
-    series does not implement; they will be added in a follow-up series.
-    Reprogramming only the ATR windows and masks on resume would leave
-    the driver in its handshaked state against a modem that has
-    restarted, and refusing suspend would keep the whole machine from
-    sleeping.
+The shared-granule size defaults to PAGE_SIZE and can be overridden by an
+architecture. The arm64 CCA changes to discover the host's IPA state change
+alignment are not included in this series.
 
-v14:
-  - remove() waits for Memory Space Enable to read back clear, not for
-    the Vendor ID, before it restores config space after the reset
-    (Sashiko)
-  - remove() returns at once when it has already run, so a hot-remove
-    after a kexec shutdown repeats nothing (Sashiko)
-  - remove() skips the wait and the restore for a device that is already
-    disconnected (Sashiko)
-  - Probe holds the device out of its low-power states until it is
-    reset; a failed probe releases it (Sashiko, raised on patch 3)
-  - The kernel-doc of mtk_pci_pldr() no longer says what the device looks
-    like after a failed MRST._RST (Sashiko)
-  - Comment in error_detected() only says AER recovery is not supported
-    (Sashiko)
-  - Commit message: what happens across suspend without PM callbacks
-    (Sashiko)
-  - mtk_pci.h includes <linux/io.h> for its MMIO accessors
-  - remove() polls for the MHCCIF reset from the start instead of
-    sleeping a fixed 2 s first; the total wait is still 3 s
-  - Comment that MTK_FORCE_MAC_ACTIVE and MTK_RESOURCE_ACTIVE_MASK are
-    the T900 bit layout, not T7xx's
-  - remove() waits for either reset in one poll loop
-  - mtk_pci_send_ext_evt() no longer checks its channel and returns
-    void: remove() only sends DEV_EVT_H2D_DEVICE_RESET
----
- MAINTAINERS                              |   11 +
- drivers/net/wwan/Kconfig                 |   11 +
- drivers/net/wwan/Makefile                |    1 +
- drivers/net/wwan/t9xx/Makefile           |    6 +
- drivers/net/wwan/t9xx/mtk_dev.h          |   36 +
- drivers/net/wwan/t9xx/pcie/mtk_pci.c     | 1069 ++++++++++++++++++++++++++++++
- drivers/net/wwan/t9xx/pcie/mtk_pci.h     |  140 ++++
- drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h |   38 ++
- 8 files changed, 1312 insertions(+)
+GIC ITS command queues and tables and the dma-buf system_cc_shared heap
+use the common allocator. DMA direct, atomic DMA pools and SWIOTLB retain
+their allocation paths and use checked byte rounding or transition helpers.
+Restricted DMA pools are checked for shared-granule alignment.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 893b0670a7b6..6f14af98fa5f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17250,6 +17250,17 @@ L:	netdev@vger.kernel.org
- S:	Supported
- F:	drivers/net/wwan/t7xx/
- 
-+MEDIATEK T9XX 5G WWAN MODEM DRIVER
-+M:	Jack Wu <jackbb_wu@compal.com>
-+M:	Robert Yu <robert_yu@compal.com>
-+M:	Jeff Chang <Jeff_Chang@compal.com>
-+R:	Wen-Zhi Huang <wen-zhi.huang@mediatek.com>
-+R:	Shi-Wei Yeh <shi-wei.yeh@mediatek.com>
-+R:	Minano Tseng <Minano.tseng@mediatek.com>
-+L:	netdev@vger.kernel.org
-+S:	Supported
-+F:	drivers/net/wwan/t9xx/
-+
- MEDIATEK USB3 DRD IP DRIVER
- M:	Chunfeng Yun <chunfeng.yun@mediatek.com>
- L:	linux-usb@vger.kernel.org
-diff --git a/drivers/net/wwan/Kconfig b/drivers/net/wwan/Kconfig
-index 958dbc7347fa..8290ba8e7252 100644
---- a/drivers/net/wwan/Kconfig
-+++ b/drivers/net/wwan/Kconfig
-@@ -121,6 +121,17 @@ config MTK_T7XX
- 
- 	  If unsure, say N.
- 
-+config MTK_T9XX
-+	tristate "MediaTek PCIe 5G WWAN modem T9xx device"
-+	depends on PCI_MSI
-+	help
-+	  Enables MediaTek PCIe based 5G WWAN modem (T9xx series) device.
-+
-+	  To compile this driver as a module, choose M here: the module will be
-+	  called mtk_t9xx.
-+
-+	  If unsure, say N.
-+
- endif # WWAN
- 
- endmenu
-diff --git a/drivers/net/wwan/Makefile b/drivers/net/wwan/Makefile
-index 3960c0ae2445..7361eef4c472 100644
---- a/drivers/net/wwan/Makefile
-+++ b/drivers/net/wwan/Makefile
-@@ -14,3 +14,4 @@ obj-$(CONFIG_QCOM_BAM_DMUX) += qcom_bam_dmux.o
- obj-$(CONFIG_RPMSG_WWAN_CTRL) += rpmsg_wwan_ctrl.o
- obj-$(CONFIG_IOSM) += iosm/
- obj-$(CONFIG_MTK_T7XX) += t7xx/
-+obj-$(CONFIG_MTK_T9XX) += t9xx/
-diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makefile
-new file mode 100644
-index 000000000000..0eb5fb1be0e2
---- /dev/null
-+++ b/drivers/net/wwan/t9xx/Makefile
-@@ -0,0 +1,6 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+obj-$(CONFIG_MTK_T9XX) += mtk_t9xx.o
-+
-+mtk_t9xx-y := \
-+	pcie/mtk_pci.o
-diff --git a/drivers/net/wwan/t9xx/mtk_dev.h b/drivers/net/wwan/t9xx/mtk_dev.h
-new file mode 100644
-index 000000000000..d969a04d4413
---- /dev/null
-+++ b/drivers/net/wwan/t9xx/mtk_dev.h
-@@ -0,0 +1,36 @@
-+/* SPDX-License-Identifier: GPL-2.0-only
-+ *
-+ * Copyright (c) 2022, MediaTek Inc.
-+ */
-+
-+#ifndef __MTK_DEV_H__
-+#define __MTK_DEV_H__
-+
-+#include <linux/bits.h>
-+#include <linux/types.h>
-+
-+struct device;
-+
-+enum mtk_user_id {
-+	MTK_USER_CTRL,
-+	MTK_USER_MAX
-+};
-+
-+enum mtk_dev_evt_h2d {
-+	DEV_EVT_H2D_DEVICE_RESET	= BIT(2),
-+};
-+
-+enum mtk_dev_evt_d2h {
-+	DEV_EVT_D2H_BOOT_FLOW_SYNC	= BIT(4),
-+	DEV_EVT_D2H_ASYNC_HS_NOTIFY_SAP = BIT(5),
-+	DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD	= BIT(6),
-+};
-+
-+/* mtk_md_dev defines the structure of MTK modem device */
-+struct mtk_md_dev {
-+	struct device *dev;
-+	void *hw_priv;
-+	u32 hw_ver;
-+};
-+
-+#endif /* __MTK_DEV_H__ */
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-new file mode 100644
-index 000000000000..12ad8ec202ea
---- /dev/null
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
-@@ -0,0 +1,1069 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2022, MediaTek Inc.
-+ */
-+
-+#include <linux/acpi.h>
-+#include <linux/bitfield.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/iopoll.h>
-+#include <linux/kernel.h>
-+#include <linux/kexec.h>
-+#include <linux/module.h>
-+#include <linux/pci.h>
-+
-+#include "../mtk_dev.h"
-+#include "mtk_pci.h"
-+#include "mtk_pci_reg.h"
-+
-+#define MTK_MHCCIF_RC_BASE_ADDR		0x1000A000
-+
-+#define MTK_PLDR_READY_POLL_MS		20
-+#define MTK_PLDR_READY_POLLS		50
-+#define MTK_MHCCIF_RESET_POLLS		150
-+/* T900 bit layout, not T7xx's: MISC_CTRL bit 6 forces the MAC active, and
-+ * RESOURCE_STATUS bits 1-6 all read 1 once the device is held active.
-+ */
-+#define MTK_FORCE_MAC_ACTIVE		BIT(6)
-+#define MTK_DIS_LOWPWR_L1		BIT(1)
-+#define MTK_RESOURCE_ACTIVE_MASK	0x7E
-+#define MTK_RESOURCE_POLL_US		10
-+#define MTK_RESOURCE_TIMEOUT_US		10000
-+/* BAR0/1: end of the highest MAC register; BAR2/3: the ATR window */
-+#define MTK_BAR_0_1_MIN_LEN		(REG_IMASK_HOST_MSIX_GRP0_0 + 4)
-+#define MTK_BAR_2_3_MIN_LEN		ATR_PCIE_REG_SIZE
-+
-+static const int mtk_pci_irq_tbl[MTK_IRQ_SRC_MAX] = {
-+	[MTK_IRQ_SRC_MHCCIF] = 28,
-+	[MTK_IRQ_SRC_CLDMA0] = 27,
-+	[MTK_IRQ_SRC_CLDMA1] = 26,
-+};
-+
-+#define MTK_PCI_TRANSPARENT_ATR_SIZE	(0x3F)
-+#define MTK_PCI_MINIMUM_ATR_SIZE	(0x1000)
-+#define ATR_SIZE_LO32_MASK		GENMASK_ULL(31, 0)
-+#define ATR_SIZE_HI32_MASK		GENMASK_ULL(63, 32)
-+#define ATR_SIZE_BIAS_FROM_LO32		2
-+#define ATR_ADDR_ALIGN_MASK		0xFFFFF000
-+#define ATR_EN				BIT(0)
-+#define ATR_PARAM_OFFSET		16
-+
-+struct mtk_mhccif_cb {
-+	struct list_head entry;
-+	void (*evt_cb)(u32 status, void *data);
-+	void *data;
-+	u32 chs;
-+};
-+
-+/**
-+ * mtk_pci_setup_atr() - Configure a PCIe address translation rule
-+ * @mdev: MTK MD device
-+ * @cfg: ATR configuration parameters
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+static int mtk_pci_setup_atr(struct mtk_md_dev *mdev, struct mtk_atr_cfg *cfg)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	u32 addr, val, size_h, size_l;
-+	int atr_size, pos, offset;
-+
-+	if (cfg->transparent) {
-+		/* No address conversion is performed */
-+		atr_size = MTK_PCI_TRANSPARENT_ATR_SIZE;
-+	} else {
-+		if (cfg->size < MTK_PCI_MINIMUM_ATR_SIZE)
-+			cfg->size = MTK_PCI_MINIMUM_ATR_SIZE;
-+
-+		if (cfg->src_addr & (cfg->size - 1)) {
-+			dev_err(mdev->dev, "Invalid atr src addr is not aligned to size\n");
-+			return -EINVAL;
-+		}
-+
-+		if (cfg->trsl_addr & (cfg->size - 1)) {
-+			dev_err(mdev->dev,
-+				"Invalid atr trsl addr is not aligned to size, %llx, %llx\n",
-+				cfg->trsl_addr, cfg->size - 1);
-+			return -EINVAL;
-+		}
-+
-+		size_l = FIELD_GET(ATR_SIZE_LO32_MASK, cfg->size);
-+		size_h = FIELD_GET(ATR_SIZE_HI32_MASK, cfg->size);
-+		pos = ffs(size_l);
-+		if (pos) {
-+			atr_size = pos - ATR_SIZE_BIAS_FROM_LO32;
-+		} else {
-+			pos = ffs(size_h);
-+			atr_size = pos + 32 - ATR_SIZE_BIAS_FROM_LO32;
-+		}
-+	}
-+
-+	/* Calculate table offset */
-+	offset = ATR_PORT_OFFSET * cfg->port + ATR_TABLE_OFFSET * cfg->table;
-+
-+	addr = REG_ATR_PCIE_WIN0_T0_SRC_ADDR_MSB + offset;
-+	val = (u32)(cfg->src_addr >> 32);
-+	mtk_pci_mac_write32(priv, addr, val);
-+
-+	addr = REG_ATR_PCIE_WIN0_T0_TRSL_ADDR_MSB + offset;
-+	val = (u32)(cfg->trsl_addr >> 32);
-+	mtk_pci_mac_write32(priv, addr, val);
-+
-+	addr = REG_ATR_PCIE_WIN0_T0_TRSL_ADDR_LSB + offset;
-+	val = (u32)(cfg->trsl_addr & ATR_ADDR_ALIGN_MASK);
-+	mtk_pci_mac_write32(priv, addr, val);
-+
-+	/* TRSL_PARAM */
-+	addr = REG_ATR_PCIE_WIN0_T0_TRSL_PARAM + offset;
-+	val = (cfg->trsl_param << ATR_PARAM_OFFSET) | cfg->trsl_id;
-+	mtk_pci_mac_write32(priv, addr, val);
-+
-+	/* Enable ATR last, after translation target is fully programmed */
-+	addr = REG_ATR_PCIE_WIN0_T0_SRC_ADDR_LSB + offset;
-+	val = (u32)(cfg->src_addr & ATR_ADDR_ALIGN_MASK) | (atr_size << 1) | ATR_EN;
-+	mtk_pci_mac_write32(priv, addr, val);
-+
-+	/* Ensure ATR is set */
-+	mtk_pci_mac_read32(priv, addr);
-+
-+	return 0;
-+}
-+
-+/**
-+ * mtk_pci_atr_disable() - Disable all PCIe address translation rules
-+ * @priv: MTK PCI private data
-+ */
-+static void mtk_pci_atr_disable(struct mtk_pci_priv *priv)
-+{
-+	int port, tbl, offset;
-+	u32 val;
-+
-+	/* Disable all ATR table for all ports */
-+	for (port = ATR_SRC_PCI_WIN0; port <= ATR_SRC_AXIS_3; port++)
-+		for (tbl = 0; tbl < ATR_TABLE_NUM_PER_ATR; tbl++) {
-+			/* Calculate table offset */
-+			offset = ATR_PORT_OFFSET * port + ATR_TABLE_OFFSET * tbl;
-+			val = mtk_pci_mac_read32(priv, REG_ATR_PCIE_WIN0_T0_SRC_ADDR_LSB + offset);
-+			val = val & (~BIT(0));
-+			/* Disable table by SRC_ADDR_L */
-+			mtk_pci_mac_write32(priv, REG_ATR_PCIE_WIN0_T0_SRC_ADDR_LSB + offset, val);
-+		}
-+}
-+
-+/**
-+ * mtk_pci_get_dev_state() - Read the device state from the modem
-+ * @mdev: MTK MD device
-+ *
-+ * Return: Device state value.
-+ */
-+u32 mtk_pci_get_dev_state(struct mtk_md_dev *mdev)
-+{
-+	return mtk_pci_mac_read32(mdev->hw_priv, REG_PCIE_DEBUG_DUMMY_7);
-+}
-+
-+/**
-+ * mtk_pci_get_irq_id() - Map an IRQ source to its hardware IRQ ID
-+ * @mdev: MTK MD device
-+ * @irq_src: IRQ source enum
-+ *
-+ * Return: IRQ ID on success, -EINVAL on failure.
-+ */
-+int mtk_pci_get_irq_id(struct mtk_md_dev *mdev, enum mtk_irq_src irq_src)
-+{
-+	int irq_id = -EINVAL;
-+
-+	if (irq_src > MTK_IRQ_SRC_MIN && irq_src < MTK_IRQ_SRC_MAX) {
-+		irq_id = mtk_pci_irq_tbl[irq_src];
-+		if (irq_id < 0 || irq_id >= MTK_IRQ_CNT_MAX)
-+			irq_id = -EINVAL;
-+	}
-+
-+	return irq_id;
-+}
-+
-+/**
-+ * mtk_pci_get_virq_id() - Get the Linux virtual IRQ for a hardware IRQ ID
-+ * @mdev: MTK MD device
-+ * @irq_id: Hardware IRQ ID
-+ *
-+ * Return: Virtual IRQ number on success, negative error code on failure.
-+ */
-+int mtk_pci_get_virq_id(struct mtk_md_dev *mdev, int irq_id)
-+{
-+	struct pci_dev *pdev = to_pci_dev(mdev->dev);
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+
-+	if (irq_id < 0 || irq_id >= priv->irq_cnt)
-+		return -EINVAL;
-+
-+	return pci_irq_vector(pdev, irq_id);
-+}
-+
-+/**
-+ * mtk_pci_register_irq() - Register a callback for a hardware IRQ
-+ * @mdev: MTK MD device
-+ * @irq_id: Hardware IRQ ID
-+ * @irq_cb: Callback function
-+ * @data: Private data passed to callback
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int mtk_pci_register_irq(struct mtk_md_dev *mdev, int irq_id,
-+			 void (*irq_cb)(int irq_id, void *data), void *data)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+
-+	if ((irq_id < 0 || irq_id >= MTK_IRQ_CNT_MAX) || !irq_cb)
-+		return -EINVAL;
-+
-+	spin_lock(&priv->irq_cb_lock);
-+	if (priv->irq_cb_list[irq_id]) {
-+		spin_unlock(&priv->irq_cb_lock);
-+		dev_err(mdev->dev,
-+			"Unable to register irq, irq_id=%d, it's already been register by %ps.\n",
-+			irq_id, priv->irq_cb_list[irq_id]);
-+		return -EBUSY;
-+	}
-+	priv->irq_cb_data[irq_id] = data;
-+	smp_wmb(); /* Ensure data is visible before callback */
-+	WRITE_ONCE(priv->irq_cb_list[irq_id], irq_cb);
-+	spin_unlock(&priv->irq_cb_lock);
-+
-+	return 0;
-+}
-+
-+/**
-+ * mtk_pci_unregister_irq() - Unregister a hardware IRQ callback
-+ * @mdev: MTK MD device
-+ * @irq_id: Hardware IRQ ID
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int mtk_pci_unregister_irq(struct mtk_md_dev *mdev, int irq_id)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	int virq_id;
-+
-+	if (irq_id < 0 || irq_id >= MTK_IRQ_CNT_MAX)
-+		return -EINVAL;
-+
-+	if (!READ_ONCE(priv->irq_cb_list[irq_id])) {
-+		dev_err(mdev->dev, "irq_id=%d has not been registered\n", irq_id);
-+		return -ENOENT;
-+	}
-+
-+	/* mtk_pci_irq_handler() loads the callback and its data separately, so
-+	 * the data may only be cleared once no handler can still hold a live
-+	 * callback pointer.
-+	 */
-+	mtk_pci_mask_irq(mdev, irq_id);
-+
-+	spin_lock(&priv->irq_cb_lock);
-+	WRITE_ONCE(priv->irq_cb_list[irq_id], NULL);
-+	spin_unlock(&priv->irq_cb_lock);
-+
-+	virq_id = mtk_pci_get_virq_id(mdev, irq_id);
-+	if (virq_id >= 0)
-+		synchronize_irq(virq_id);
-+
-+	priv->irq_cb_data[irq_id] = NULL;
-+
-+	return 0;
-+}
-+
-+/**
-+ * mtk_pci_mask_irq() - Mask (disable) a hardware IRQ
-+ * @mdev: MTK MD device
-+ * @irq_id: Hardware IRQ ID
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int mtk_pci_mask_irq(struct mtk_md_dev *mdev, int irq_id)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+
-+	if (irq_id < 0 || irq_id >= MTK_IRQ_CNT_MAX) {
-+		dev_err(mdev->dev, "Failed to mask irq: input irq_id=%d\n", irq_id);
-+		return -EINVAL;
-+	}
-+
-+	mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_CLR_GRP0_0, BIT(irq_id));
-+
-+	return 0;
-+}
-+
-+/**
-+ * mtk_pci_unmask_irq() - Unmask (enable) a hardware IRQ
-+ * @mdev: MTK MD device
-+ * @irq_id: Hardware IRQ ID
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int mtk_pci_unmask_irq(struct mtk_md_dev *mdev, int irq_id)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+
-+	if (irq_id < 0 || irq_id >= MTK_IRQ_CNT_MAX) {
-+		dev_err(mdev->dev, "Failed to unmask irq: input irq_id=%d\n", irq_id);
-+		return -EINVAL;
-+	}
-+
-+	mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_SET_GRP0_0, BIT(irq_id));
-+
-+	return 0;
-+}
-+
-+/**
-+ * mtk_pci_clear_irq() - Clear (acknowledge) a hardware IRQ
-+ * @mdev: MTK MD device
-+ * @irq_id: Hardware IRQ ID
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int mtk_pci_clear_irq(struct mtk_md_dev *mdev, int irq_id)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+
-+	if (irq_id < 0 || irq_id >= MTK_IRQ_CNT_MAX) {
-+		dev_err(mdev->dev, "Failed to clear irq: input irq_id=%d\n", irq_id);
-+		return -EINVAL;
-+	}
-+
-+	mtk_pci_mac_write32(priv, REG_MSIX_ISTATUS_HOST_GRP0_0, BIT(irq_id));
-+
-+	return 0;
-+}
-+
-+static u32 mtk_pci_map_evt_bit(u32 val, u32 from, u32 to)
-+{
-+	return (val & from) ? to : 0;
-+}
-+
-+static u32 mtk_pci_ext_d2h_evt_hw_bits(u32 chs)
-+{
-+	return mtk_pci_map_evt_bit(chs, DEV_EVT_D2H_BOOT_FLOW_SYNC,
-+				   MHCCIF_EP2RC_EVT_BOOT_FLOW_SYNC) |
-+	       mtk_pci_map_evt_bit(chs, DEV_EVT_D2H_ASYNC_HS_NOTIFY_SAP,
-+				   MHCCIF_EP2RC_EVT_ASYNC_HS_NOTIFY_SAP) |
-+	       mtk_pci_map_evt_bit(chs, DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD,
-+				   MHCCIF_EP2RC_EVT_ASYNC_HS_NOTIFY_MD);
-+}
-+
-+static u32 mtk_pci_ext_d2h_evt_chs(u32 hw_bits)
-+{
-+	return mtk_pci_map_evt_bit(hw_bits, MHCCIF_EP2RC_EVT_BOOT_FLOW_SYNC,
-+				   DEV_EVT_D2H_BOOT_FLOW_SYNC) |
-+	       mtk_pci_map_evt_bit(hw_bits, MHCCIF_EP2RC_EVT_ASYNC_HS_NOTIFY_SAP,
-+				   DEV_EVT_D2H_ASYNC_HS_NOTIFY_SAP) |
-+	       mtk_pci_map_evt_bit(hw_bits, MHCCIF_EP2RC_EVT_ASYNC_HS_NOTIFY_MD,
-+				   DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD);
-+}
-+
-+/**
-+ * mtk_pci_register_ext_evt() - Register a callback for MHCCIF device events
-+ * @mdev: MTK MD device
-+ * @chs: Bitmask of event channels to register; must not overlap the
-+ *	 channels of a callback already registered
-+ * @evt_cb: Callback function, called from a work item with mhccif_lock
-+ *	    held: it must not (un)register MHCCIF callbacks
-+ * @data: Private data passed to callback
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+int mtk_pci_register_ext_evt(struct mtk_md_dev *mdev, u32 chs,
-+			     void (*evt_cb)(u32 status, void *data), void *data)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	struct mtk_mhccif_cb *cb;
-+	int ret = 0;
-+
-+	if (!chs || !evt_cb)
-+		return -EINVAL;
-+
-+	mutex_lock(&priv->mhccif_lock);
-+	list_for_each_entry(cb, &priv->mhccif_cb_list, entry) {
-+		if (cb->chs & chs) {
-+			ret = -EBUSY;
-+			dev_err(mdev->dev,
-+				"Unable to register evt, intersection: chs=0x%08x&0x%08x cb=%ps\n",
-+				chs, cb->chs, cb->evt_cb);
-+			goto err_unlock;
-+		}
-+	}
-+	cb = kzalloc_obj(*cb);
-+	if (!cb) {
-+		ret = -ENOMEM;
-+		goto err_unlock;
-+	}
-+	cb->evt_cb = evt_cb;
-+	cb->data = data;
-+	cb->chs = chs;
-+	list_add_tail(&cb->entry, &priv->mhccif_cb_list);
-+err_unlock:
-+	mutex_unlock(&priv->mhccif_lock);
-+
-+	return ret;
-+}
-+
-+/**
-+ * mtk_pci_unregister_ext_evt() - Unregister an MHCCIF device event callback
-+ * @mdev: MTK MD device
-+ * @chs: Bitmask of event channels to unregister, exactly as registered
-+ */
-+void mtk_pci_unregister_ext_evt(struct mtk_md_dev *mdev, u32 chs)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	struct mtk_mhccif_cb *cb, *next;
-+
-+	if (!chs)
-+		return;
-+
-+	mutex_lock(&priv->mhccif_lock);
-+	list_for_each_entry_safe(cb, next, &priv->mhccif_cb_list, entry) {
-+		if (cb->chs == chs) {
-+			list_del(&cb->entry);
-+			kfree(cb);
-+			goto out;
-+		}
-+	}
-+	dev_warn(mdev->dev,
-+		 "Unable to unregister evt, no chs=0x%08x has been registered.\n", chs);
-+out:
-+	mutex_unlock(&priv->mhccif_lock);
-+}
-+
-+/**
-+ * mtk_pci_mask_ext_evt() - Mask (disable) MHCCIF device events
-+ * @mdev: MTK MD device
-+ * @chs: Bitmask of event channels to mask
-+ */
-+void mtk_pci_mask_ext_evt(struct mtk_md_dev *mdev, u32 chs)
-+{
-+	u32 hw_bits = mtk_pci_ext_d2h_evt_hw_bits(chs);
-+
-+	mtk_pci_write32(mdev, MTK_MHCCIF_RC_BASE_ADDR +
-+			MHCCIF_EP2RC_SW_INT_EAP_MASK_SET, hw_bits);
-+}
-+
-+/**
-+ * mtk_pci_unmask_ext_evt() - Unmask (enable) MHCCIF device events
-+ * @mdev: MTK MD device
-+ * @chs: Bitmask of event channels to unmask
-+ */
-+void mtk_pci_unmask_ext_evt(struct mtk_md_dev *mdev, u32 chs)
-+{
-+	u32 hw_bits = mtk_pci_ext_d2h_evt_hw_bits(chs);
-+
-+	mtk_pci_write32(mdev, MTK_MHCCIF_RC_BASE_ADDR +
-+			MHCCIF_EP2RC_SW_INT_EAP_MASK_CLR, hw_bits);
-+}
-+
-+static u32 mtk_pci_ext_h2d_evt_hw_bits(u32 chs)
-+{
-+	return mtk_pci_map_evt_bit(chs, DEV_EVT_H2D_DEVICE_RESET,
-+				   MHCCIF_RC2EP_EVT_DEVICE_RESET);
-+}
-+
-+/**
-+ * mtk_pci_send_ext_evt() - Send an MHCCIF event to the modem
-+ * @mdev: MTK MD device
-+ * @ch: One DEV_EVT_H2D_* event channel
-+ */
-+static void mtk_pci_send_ext_evt(struct mtk_md_dev *mdev, u32 ch)
-+{
-+	u32 rc_base = MTK_MHCCIF_RC_BASE_ADDR;
-+	u32 hw_bits = mtk_pci_ext_h2d_evt_hw_bits(ch);
-+
-+	mtk_pci_write32(mdev, rc_base + MHCCIF_RC2EP_SW_BSY, hw_bits);
-+	mtk_pci_write32(mdev, rc_base + MHCCIF_RC2EP_SW_TCHNUM, ffs(hw_bits) - 1);
-+}
-+
-+static u32 mtk_pci_get_ext_evt_hw_status(struct mtk_md_dev *mdev)
-+{
-+	return mtk_pci_read32(mdev, MTK_MHCCIF_RC_BASE_ADDR +
-+			      MHCCIF_EP2RC_SW_INT_STS);
-+}
-+
-+static void mtk_pci_ack_ext_evt_hw(struct mtk_md_dev *mdev, u32 hw_bits)
-+{
-+	mtk_pci_write32(mdev, MTK_MHCCIF_RC_BASE_ADDR +
-+			MHCCIF_EP2RC_SW_INT_ACK, hw_bits);
-+	/* Flush the ack before the callbacks run: one landing late would
-+	 * erase an event they make the device raise.
-+	 */
-+	mtk_pci_read32(mdev, MTK_MHCCIF_RC_BASE_ADDR +
-+		       MHCCIF_EP2RC_SW_INT_STS);
-+}
-+
-+/**
-+ * mtk_pci_pldr() - Reset the modem via its ACPI MRST._RST method
-+ * @mdev: MTK MD device
-+ *
-+ * Return:
-+ * * 0       - Success, device was reset.
-+ * * -ENODEV - No ACPI, no handle or no MRST._RST method.  Device
-+ *             untouched.
-+ * * -EIO    - MRST._RST failed.
-+ */
-+static int mtk_pci_pldr(struct mtk_md_dev *mdev)
-+{
-+	acpi_status acpi_ret;
-+	acpi_handle handle;
-+
-+	if (acpi_disabled) {
-+		dev_dbg(mdev->dev, "ACPI is disabled\n");
-+		return -ENODEV;
-+	}
-+
-+	handle = ACPI_HANDLE(mdev->dev);
-+	if (!handle) {
-+		dev_dbg(mdev->dev, "ACPI handle not found\n");
-+		return -ENODEV;
-+	}
-+	if (!acpi_has_method(handle, "MRST._RST")) {
-+		dev_dbg(mdev->dev, "MRST._RST method not found\n");
-+		return -ENODEV;
-+	}
-+	acpi_ret = acpi_evaluate_object(handle, "MRST._RST", NULL, NULL);
-+	if (ACPI_FAILURE(acpi_ret)) {
-+		dev_err(mdev->dev, "Failed to execute MRST._RST method: %s\n",
-+			acpi_format_exception(acpi_ret));
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+/**
-+ * mtk_pci_link_check() - Check if the PCIe link to the modem is active
-+ * @mdev: MTK MD device
-+ *
-+ * Return: true if the device is present, false otherwise.
-+ */
-+static bool mtk_pci_link_check(struct mtk_md_dev *mdev)
-+{
-+	return pci_device_is_present(to_pci_dev(mdev->dev));
-+}
-+
-+static void mtk_mhccif_isr_work(struct work_struct *work)
-+{
-+	struct mtk_pci_priv *priv =
-+		container_of(work, struct mtk_pci_priv, mhccif_work);
-+	struct mtk_md_dev *mdev = priv->mdev;
-+	struct mtk_mhccif_cb *cb;
-+	u32 stat, mask, chs;
-+
-+	/* Clear level 1 before reading level 2: an event raised after the
-+	 * clear latches level 1 again and fires on the unmask below, one
-+	 * raised before it is in the read.
-+	 */
-+	mtk_pci_clear_irq(mdev, priv->mhccif_irq_id);
-+	stat = mtk_pci_get_ext_evt_hw_status(mdev);
-+	mask = mtk_pci_read32(mdev, MTK_MHCCIF_RC_BASE_ADDR
-+		+ MHCCIF_EP2RC_SW_INT_EAP_MASK);
-+	if (unlikely(stat == U32_MAX && !(mtk_pci_link_check(mdev)))) {
-+		/* When link failed, we don't need to unmask. */
-+		dev_err(mdev->dev, "Failed to check link in MHCCIF handler.\n");
-+		return;
-+	}
-+
-+	stat &= ~mask;
-+	/* Acknowledge level 2 before dispatch: an event that re-asserts
-+	 * while a callback runs must survive as a new status bit.
-+	 */
-+	if (stat)
-+		mtk_pci_ack_ext_evt_hw(mdev, stat);
-+
-+	chs = mtk_pci_ext_d2h_evt_chs(stat);
-+	/* Callbacks must not modify mhccif_cb_list */
-+	mutex_lock(&priv->mhccif_lock);
-+	list_for_each_entry(cb, &priv->mhccif_cb_list, entry) {
-+		if (cb->chs & chs)
-+			cb->evt_cb(cb->chs & chs, cb->data);
-+	}
-+	mutex_unlock(&priv->mhccif_lock);
-+
-+	mtk_pci_unmask_irq(mdev, priv->mhccif_irq_id);
-+}
-+
-+static const struct pci_device_id t9xx_pci_table[] = {
-+	{ PCI_DEVICE(PCI_VENDOR_ID_MEDIATEK, 0x0900),
-+	  .class = MTK_PCI_CLASS, .class_mask = ~0 },
-+	{ PCI_DEVICE(0x03f0, 0x01ca),  /* HP RMM-G4 */
-+	  .class = MTK_PCI_CLASS, .class_mask = ~0 },
-+	{/* end: all zeroes */}
-+};
-+
-+MODULE_DEVICE_TABLE(pci, t9xx_pci_table);
-+
-+static int mtk_pci_atr_init(struct mtk_md_dev *mdev)
-+{
-+	struct pci_dev *pdev = to_pci_dev(mdev->dev);
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	struct mtk_atr_cfg cfg;
-+	int port, ret;
-+
-+	mtk_pci_atr_disable(priv);
-+
-+	/* Config ATR for RC to access device's register */
-+	cfg.src_addr = pci_bus_address(pdev, MTK_BAR_2_3_IDX);
-+	cfg.size = ATR_PCIE_REG_SIZE;
-+	cfg.trsl_addr = ATR_PCIE_REG_TRSL_ADDR;
-+	cfg.port = ATR_PCIE_REG_PORT;
-+	cfg.table = ATR_PCIE_REG_TABLE_NUM;
-+	cfg.trsl_id = ATR_PCIE_REG_TRSL_PORT;
-+	cfg.trsl_param = 0x0;
-+	cfg.transparent = 0x0;
-+	ret = mtk_pci_setup_atr(mdev, &cfg);
-+	if (ret)
-+		return ret;
-+
-+	/* Config ATR for EP to access RC's memory */
-+	for (port = ATR_SRC_AXIS_0; port <= ATR_SRC_AXIS_3; port++) {
-+		cfg.src_addr = ATR_PCIE_DEV_DMA_SRC_ADDR;
-+		cfg.size = ATR_PCIE_DEV_DMA_SIZE;
-+		cfg.trsl_addr = ATR_PCIE_DEV_DMA_TRSL_ADDR;
-+		cfg.port = port;
-+		cfg.table = ATR_PCIE_DEV_DMA_TABLE_NUM;
-+		cfg.trsl_id = ATR_DST_PCI_TRX;
-+		cfg.trsl_param = 0x0;
-+		/* Enable transparent translation */
-+		cfg.transparent = ATR_PCIE_DEV_DMA_TRANSPARENT;
-+		ret = mtk_pci_setup_atr(mdev, &cfg);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Keep the device out of its low-power states; only a failed probe or a
-+ * reset of the device releases it.
-+ */
-+static void mtk_pci_hold_active(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	u32 val;
-+
-+	val = mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL);
-+	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL, val | MTK_FORCE_MAC_ACTIVE);
-+	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_SET_0, MTK_DIS_LOWPWR_L1);
-+
-+	if (read_poll_timeout(mtk_pci_mac_read32, val,
-+			      val == U32_MAX ||
-+			      (val & MTK_RESOURCE_ACTIVE_MASK) == MTK_RESOURCE_ACTIVE_MASK,
-+			      MTK_RESOURCE_POLL_US, MTK_RESOURCE_TIMEOUT_US, false,
-+			      priv, REG_PCIE_RESOURCE_STATUS) || val == U32_MAX)
-+		dev_warn(mdev->dev, "device not active, resource status %#x\n", val);
-+}
-+
-+static int mtk_pci_bar_init(struct mtk_md_dev *mdev)
-+{
-+	struct pci_dev *pdev = to_pci_dev(mdev->dev);
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+
-+	if (pci_resource_len(pdev, MTK_BAR_0_1_IDX) < MTK_BAR_0_1_MIN_LEN ||
-+	    pci_resource_len(pdev, MTK_BAR_2_3_IDX) < MTK_BAR_2_3_MIN_LEN) {
-+		dev_err(mdev->dev, "BARs too small for the register map\n");
-+		return -ENODEV;
-+	}
-+
-+	priv->mac_reg_base = pcim_iomap_region(pdev, MTK_BAR_0_1_IDX,
-+					       KBUILD_MODNAME);
-+	if (IS_ERR(priv->mac_reg_base)) {
-+		dev_err(mdev->dev, "Failed to map BAR0/1\n");
-+		return PTR_ERR(priv->mac_reg_base);
-+	}
-+
-+	priv->bar23_addr = pcim_iomap_region(pdev, MTK_BAR_2_3_IDX,
-+					     KBUILD_MODNAME);
-+	if (IS_ERR(priv->bar23_addr)) {
-+		dev_err(mdev->dev, "Failed to map BAR2/3\n");
-+		return PTR_ERR(priv->bar23_addr);
-+	}
-+
-+	/* We use MD view base address "0" to observe registers */
-+	priv->ext_reg_base = priv->bar23_addr - ATR_PCIE_REG_TRSL_ADDR;
-+
-+	return 0;
-+}
-+
-+static void mtk_mhccif_irq_cb(int irq_id, void *data)
-+{
-+	struct mtk_md_dev *mdev = data;
-+	struct mtk_pci_priv *priv;
-+
-+	priv = mdev->hw_priv;
-+	queue_work(system_highpri_wq, &priv->mhccif_work);
-+}
-+
-+static int mtk_mhccif_init(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	int ret;
-+
-+	INIT_LIST_HEAD(&priv->mhccif_cb_list);
-+	mutex_init(&priv->mhccif_lock);
-+	INIT_WORK(&priv->mhccif_work, mtk_mhccif_isr_work);
-+
-+	/* The write below goes through the BAR 2/3 ATR window, so this
-+	 * function must run after mtk_pci_atr_init().
-+	 * Mask every channel; consumers unmask the channels they need.
-+	 * Do NOT ack here: EP2RC status bits are latched one-shot
-+	 * notifications (e.g. BOOT_FLOW_SYNC raised before the driver
-+	 * loads) that the device never re-sends.  Masking blocks
-+	 * delivery but preserves the bit for delivery on unmask; an
-+	 * ack would erase it and the boot flow would hang silently.
-+	 */
-+	mtk_pci_write32(mdev, MTK_MHCCIF_RC_BASE_ADDR +
-+			MHCCIF_EP2RC_SW_INT_EAP_MASK_SET, U32_MAX);
-+
-+	ret = mtk_pci_get_irq_id(mdev, MTK_IRQ_SRC_MHCCIF);
-+	if (ret < 0) {
-+		dev_err(mdev->dev, "Failed to get mhccif_irq_id. ret=%d\n", ret);
-+		return ret;
-+	}
-+	priv->mhccif_irq_id = ret;
-+
-+	ret = mtk_pci_register_irq(mdev, priv->mhccif_irq_id, mtk_mhccif_irq_cb, mdev);
-+	if (ret) {
-+		dev_err(mdev->dev, "Failed to register mhccif_irq callback\n");
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void mtk_mhccif_exit(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	struct mtk_mhccif_cb *cb, *tmp;
-+
-+	mtk_pci_unregister_irq(mdev, priv->mhccif_irq_id);
-+	cancel_work_sync(&priv->mhccif_work);
-+	/* The work unmasks the source on its way out, so leave it masked. */
-+	mtk_pci_mask_irq(mdev, priv->mhccif_irq_id);
-+
-+	list_for_each_entry_safe(cb, tmp, &priv->mhccif_cb_list, entry) {
-+		list_del(&cb->entry);
-+		kfree(cb);
-+	}
-+}
-+
-+static irqreturn_t mtk_pci_irq_handler(struct mtk_md_dev *mdev, u32 irq_state)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	int irq_id;
-+
-+	/* Check whether each set bit has a callback, if has, call it */
-+	do {
-+		void (*cb)(int irq_id, void *data);
-+
-+		irq_id = fls(irq_state) - 1;
-+		irq_state &= ~BIT(irq_id);
-+		cb = READ_ONCE(priv->irq_cb_list[irq_id]);
-+		if (likely(cb)) {
-+			smp_rmb(); /* Ensure data is read after callback */
-+			cb(irq_id, priv->irq_cb_data[irq_id]);
-+		} else {
-+			dev_err_ratelimited(mdev->dev,
-+					    "Unhandled irq_id=%d, no callback for it.\n",
-+					    irq_id);
-+			mtk_pci_clear_irq(mdev, irq_id);
-+		}
-+	} while (irq_state);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static irqreturn_t mtk_pci_irq_msix(int irq, void *data)
-+{
-+	struct mtk_pci_irq_desc *irq_desc = data;
-+	struct mtk_md_dev *mdev = irq_desc->mdev;
-+	struct mtk_pci_priv *priv;
-+	u32 irq_state, irq_enable;
-+
-+	priv = mdev->hw_priv;
-+	irq_state = mtk_pci_mac_read32(priv, REG_MSIX_ISTATUS_HOST_GRP0_0);
-+	irq_enable = mtk_pci_mac_read32(priv, REG_IMASK_HOST_MSIX_GRP0_0);
-+	irq_state &= irq_enable;
-+
-+	if (unlikely(irq_state == U32_MAX && irq_enable == U32_MAX))
-+		return IRQ_NONE; /* device gone */
-+
-+	irq_state &= irq_desc->msix_bits; /* scope to this vector */
-+	if (unlikely(!irq_state))
-+		return IRQ_NONE;
-+
-+	/* Mask the bit; the consumer unmasks it when it is done */
-+	mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_CLR_GRP0_0, irq_state);
-+
-+	return mtk_pci_irq_handler(mdev, irq_state);
-+}
-+
-+static int mtk_pci_request_irq_msix(struct mtk_md_dev *mdev)
-+{
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	struct mtk_pci_irq_desc *irq_desc;
-+	struct pci_dev *pdev;
-+	int ret, i;
-+
-+	pdev = to_pci_dev(mdev->dev);
-+	irq_desc = priv->irq_desc;
-+
-+	priv->irq_cnt = MTK_IRQ_CNT_MAX;
-+
-+	for (i = 0; i < MTK_IRQ_CNT_MAX; i++) {
-+		irq_desc[i].mdev = mdev;
-+		irq_desc[i].msix_bits = BIT(i);
-+		ret = pci_request_irq(pdev, i, mtk_pci_irq_msix, NULL, &irq_desc[i],
-+				      "msix%d-%s", i, dev_name(mdev->dev));
-+		if (ret) {
-+			dev_err(mdev->dev, "Failed to request MSI-X vector %d: ret=%d\n",
-+				i, ret);
-+			for (i--; i >= 0; i--)
-+				pci_free_irq(pdev, i, &irq_desc[i]);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int mtk_pci_request_irq(struct mtk_md_dev *mdev)
-+{
-+	struct pci_dev *pdev = to_pci_dev(mdev->dev);
-+	int ret;
-+
-+	/* 32 vectors map 1:1 at the MAC's power-on default and the driver
-+	 * never merges them, so the MSI-X config register is left alone.
-+	 */
-+	ret = pci_alloc_irq_vectors(pdev, MTK_IRQ_CNT_MAX,
-+				    MTK_IRQ_CNT_MAX, PCI_IRQ_MSIX);
-+	if (ret < 0) {
-+		dev_err(mdev->dev,
-+			"Unable to alloc %d MSI-X vectors: ret=%d\n",
-+			MTK_IRQ_CNT_MAX, ret);
-+		return ret;
-+	}
-+
-+	return mtk_pci_request_irq_msix(mdev);
-+}
-+
-+static void mtk_pci_free_irq(struct mtk_md_dev *mdev)
-+{
-+	struct pci_dev *pdev = to_pci_dev(mdev->dev);
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	int i;
-+
-+	for (i = 0; i < priv->irq_cnt; i++)
-+		pci_free_irq(pdev, i, &priv->irq_desc[i]);
-+}
-+
-+static int mtk_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct mtk_pci_priv *priv;
-+	struct mtk_md_dev *mdev;
-+	int ret;
-+
-+	mdev = devm_kzalloc_obj(dev, *mdev);
-+	if (!mdev) {
-+		ret = -ENOMEM;
-+		goto log_err;
-+	}
-+	mdev->dev = dev;
-+
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv) {
-+		ret = -ENOMEM;
-+		goto log_err;
-+	}
-+
-+	pci_set_drvdata(pdev, mdev);
-+	priv->mdev = mdev;
-+	mdev->hw_ver  = pdev->device;
-+	mdev->hw_priv = priv;
-+
-+	ret = pcim_enable_device(pdev);
-+	if (ret) {
-+		dev_err(mdev->dev, "Failed to enable pci device.\n");
-+		goto log_err;
-+	}
-+
-+	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
-+	if (ret) {
-+		dev_err(mdev->dev, "Failed to set DMA Mask and Coherent. (ret=%d)\n", ret);
-+		goto log_err;
-+	}
-+
-+	ret = mtk_pci_bar_init(mdev);
-+	if (ret)
-+		goto log_err;
-+
-+	mtk_pci_hold_active(mdev);
-+
-+	ret = mtk_pci_atr_init(mdev);
-+	if (ret)
-+		goto disable_atr;
-+
-+	spin_lock_init(&priv->irq_cb_lock);
-+
-+	ret = mtk_mhccif_init(mdev);
-+	if (ret)
-+		goto disable_atr;
-+
-+	/* Mask every source before the handlers go in, so a source
-+	 * left enabled by firmware or a previous bind cannot fire
-+	 * into a half-initialised driver.
-+	 */
-+	mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_CLR_GRP0_0, U32_MAX);
-+
-+	ret = mtk_pci_request_irq(mdev);
-+	if (ret)
-+		goto free_mhccif;
-+
-+	if (!mtk_pci_link_check(mdev)) {
-+		ret = -ENOLINK;
-+		goto free_irq;
-+	}
-+
-+	pci_set_master(pdev);
-+	mtk_pci_unmask_irq(mdev, priv->mhccif_irq_id);
-+
-+	return 0;
-+
-+free_irq:
-+	mtk_pci_free_irq(mdev);
-+free_mhccif:
-+	mtk_mhccif_exit(mdev);
-+	pci_free_irq_vectors(pdev);
-+	priv->irq_cnt = 0;
-+disable_atr:
-+	mtk_pci_atr_disable(priv);
-+	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL,
-+			    mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL) & ~MTK_FORCE_MAC_ACTIVE);
-+	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_CLR_0, MTK_DIS_LOWPWR_L1);
-+log_err:
-+	dev_err(dev, "Failed to probe device, ret=%d\n", ret);
-+
-+	return ret;
-+}
-+
-+/* Probe enabled memory decoding and only a reset of the endpoint clears
-+ * it again, so the bit reading back clear means the device has been
-+ * reset and answers config requests.  A dead link reads all-ones.
-+ */
-+static bool mtk_pci_reset_seen(struct pci_dev *pdev)
-+{
-+	u16 cmd;
-+
-+	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
-+	return !PCI_POSSIBLE_ERROR(cmd) && !(cmd & PCI_COMMAND_MEMORY);
-+}
-+
-+static void mtk_pci_remove(struct pci_dev *pdev)
-+{
-+	struct mtk_md_dev *mdev = pci_get_drvdata(pdev);
-+	struct mtk_pci_priv *priv = mdev->hw_priv;
-+	struct device *dev = &pdev->dev;
-+	int i, ret, polls = 0;
-+
-+	/* A hot-remove can follow a kexec shutdown that already ran this. */
-+	if (!priv->irq_cnt)
-+		return;
-+
-+	/* Silence every source before tearing anything down. */
-+	mtk_pci_mac_write32(priv, REG_IMASK_HOST_MSIX_CLR_GRP0_0, U32_MAX);
-+
-+	/* Free the handlers before mtk_mhccif_exit() and the vectors after
-+	 * it: MSI-X, and so INTx disable, stays on until the work is gone.
-+	 * devres would free the vectors only after the reset below.
-+	 */
-+	mtk_pci_free_irq(mdev);
-+	mtk_mhccif_exit(mdev);
-+	pci_free_irq_vectors(pdev);
-+	priv->irq_cnt = 0;
-+	pci_clear_master(pdev);
-+	/* A dead link reads all-ones: keep the copy saved while it was up. */
-+	if (mtk_pci_link_check(mdev))
-+		pci_save_state(pdev);
-+
-+	/* Reset last: the endpoint comes back at power-on defaults, so no MMIO
-+	 * and no MSI-X teardown may follow it.
-+	 */
-+	ret = mtk_pci_pldr(mdev);
-+	if (!ret) {
-+		/* Already hot-removed: its config space is out of reach, so
-+		 * there is nothing to wait for and nothing to restore.
-+		 */
-+		if (pci_dev_is_disconnected(pdev))
-+			return;
-+		polls = MTK_PLDR_READY_POLLS;
-+	} else if (!mtk_pci_link_check(mdev)) {
-+		dev_warn(dev, "PLDR failed (%d) and link is down, modem not reset\n", ret);
-+	} else {
-+		if (ret == -ENODEV)
-+			dev_info(dev, "no MRST._RST, trying MHCCIF reset\n");
-+		else
-+			dev_warn(dev, "PLDR failed (%d), trying MHCCIF reset\n", ret);
-+		mtk_pci_send_ext_evt(mdev, DEV_EVT_H2D_DEVICE_RESET);
-+		polls = MTK_MHCCIF_RESET_POLLS;
-+	}
-+
-+	/* Wait for the reset to show before the restore below: a config
-+	 * write the device does not take is simply lost, and one it takes
-+	 * before the reset is wiped by it.
-+	 */
-+	for (i = 0; i < polls && !mtk_pci_reset_seen(pdev); i++)
-+		msleep(MTK_PLDR_READY_POLL_MS);
-+	if (polls && !mtk_pci_reset_seen(pdev))
-+		dev_warn(dev, "device not back %d ms after reset, its config space may not be restored\n",
-+			 polls * MTK_PLDR_READY_POLL_MS);
-+
-+	/* The reset returned the endpoint to its power-on defaults: put back
-+	 * the saved config space for the next driver that binds.
-+	 */
-+	pci_restore_state(pdev);
-+}
-+
-+/* A kexec reboot neither resets nor powers down the slot, and the boot
-+ * notification the next kernel waits for is one-shot, so reset the modem
-+ * on the way down the same way remove() does.
-+ */
-+static void mtk_pci_shutdown(struct pci_dev *pdev)
-+{
-+	if (kexec_is_in_progress())
-+		mtk_pci_remove(pdev);
-+}
-+
-+static pci_ers_result_t mtk_pci_error_detected(struct pci_dev *pdev,
-+					       pci_channel_state_t state)
-+{
-+	struct mtk_md_dev *mdev = pci_get_drvdata(pdev);
-+
-+	dev_err(mdev->dev, "AER detected: pci_channel_state_t=%u\n", state);
-+
-+	/* AER recovery is not supported */
-+	return PCI_ERS_RESULT_DISCONNECT;
-+}
-+
-+static const struct pci_error_handlers mtk_pci_err_handler = {
-+	.error_detected = mtk_pci_error_detected,
-+};
-+
-+static struct pci_driver mtk_pci_drv = {
-+	.name = KBUILD_MODNAME,
-+	.id_table = t9xx_pci_table,
-+	.probe = mtk_pci_probe,
-+	.remove = mtk_pci_remove,
-+	.shutdown = mtk_pci_shutdown,
-+	.err_handler = &mtk_pci_err_handler
-+};
-+
-+module_pci_driver(mtk_pci_drv);
-+
-+MODULE_DESCRIPTION("MediaTek T9xx PCIe WWAN driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.h b/drivers/net/wwan/t9xx/pcie/mtk_pci.h
-new file mode 100644
-index 000000000000..37738f410fad
---- /dev/null
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.h
-@@ -0,0 +1,140 @@
-+/* SPDX-License-Identifier: GPL-2.0-only
-+ *
-+ * Copyright (c) 2022, MediaTek Inc.
-+ */
-+
-+#ifndef __MTK_PCI_H__
-+#define __MTK_PCI_H__
-+
-+#include <linux/io.h>
-+#include <linux/list.h>
-+#include <linux/mutex.h>
-+#include <linux/spinlock.h>
-+#include <linux/workqueue.h>
-+
-+#include "../mtk_dev.h"
-+
-+enum mtk_irq_src {
-+	MTK_IRQ_SRC_MIN,
-+	MTK_IRQ_SRC_MHCCIF,
-+	MTK_IRQ_SRC_CLDMA0,
-+	MTK_IRQ_SRC_CLDMA1,
-+	MTK_IRQ_SRC_MAX
-+};
-+
-+enum mtk_atr_src_port {
-+	ATR_SRC_PCI_WIN0 = 0,
-+	ATR_SRC_PCI_WIN1,
-+	ATR_SRC_AXIS_0,
-+	ATR_SRC_AXIS_1,
-+	ATR_SRC_AXIS_2,
-+	ATR_SRC_AXIS_3,
-+};
-+
-+enum mtk_atr_dst_port {
-+	ATR_DST_PCI_TRX = 0,
-+	ATR_DST_AXIM_0 = 4,
-+};
-+
-+#define MTK_PCI_CLASS                 0x0D4000
-+
-+#define MTK_BAR_0_1_IDX                 0
-+#define MTK_BAR_2_3_IDX                 2
-+
-+#define MTK_IRQ_CNT_MAX				32
-+
-+#define ATR_PORT_OFFSET				0x100
-+#define ATR_TABLE_OFFSET			0x20
-+#define ATR_TABLE_NUM_PER_ATR			8
-+#define ATR_PCIE_REG_TRSL_ADDR			0x10000000
-+#define ATR_PCIE_REG_SIZE			0x00400000
-+#define ATR_PCIE_REG_PORT			ATR_SRC_PCI_WIN0
-+#define ATR_PCIE_REG_TABLE_NUM			1
-+#define ATR_PCIE_REG_TRSL_PORT			ATR_DST_AXIM_0
-+#define ATR_PCIE_DEV_DMA_SRC_ADDR		0x00000000
-+#define ATR_PCIE_DEV_DMA_TRANSPARENT		1
-+#define ATR_PCIE_DEV_DMA_SIZE			0
-+#define ATR_PCIE_DEV_DMA_TABLE_NUM		0
-+#define ATR_PCIE_DEV_DMA_TRSL_ADDR		0x00000000
-+
-+struct mtk_pci_irq_desc {
-+	struct mtk_md_dev *mdev;
-+	u32 msix_bits;
-+};
-+
-+struct mtk_pci_priv {
-+	struct mtk_md_dev *mdev;
-+	void __iomem *bar23_addr;
-+	void __iomem *mac_reg_base;
-+	void __iomem *ext_reg_base;
-+	int irq_cnt;
-+	/* irq_cb_lock: protects irq_cb_list[] and, on the register side,
-+	 * irq_cb_data[].  mtk_pci_unregister_irq() clears irq_cb_data[]
-+	 * after synchronize_irq() and outside the lock, because a handler
-+	 * past its READ_ONCE() of irq_cb_list[] still needs the data.
-+	 * Callers must not register and unregister one irq_id concurrently.
-+	 */
-+	spinlock_t irq_cb_lock;
-+	void *irq_cb_data[MTK_IRQ_CNT_MAX];
-+
-+	void (*irq_cb_list[MTK_IRQ_CNT_MAX])(int irq_id, void *data);
-+	struct mtk_pci_irq_desc irq_desc[MTK_IRQ_CNT_MAX];
-+	struct list_head mhccif_cb_list;
-+	/* mhccif_lock: lock to protect mhccif_cb_list */
-+	struct mutex mhccif_lock;
-+	struct work_struct mhccif_work;
-+	int mhccif_irq_id;
-+};
-+
-+struct mtk_atr_cfg {
-+	u64 src_addr;
-+	u64 trsl_addr;
-+	u64 size;
-+	u32 port;      /* Port number */
-+	u32 table;     /* Table number (8 tables for each port) */
-+	u32 trsl_id;
-+	u32 trsl_param;
-+	u32 transparent;
-+};
-+
-+/* BAR 0/1 MMIO access */
-+static inline u32 mtk_pci_mac_read32(struct mtk_pci_priv *priv, u64 addr)
-+{
-+	return ioread32(priv->mac_reg_base + addr);
-+}
-+
-+static inline void mtk_pci_mac_write32(struct mtk_pci_priv *priv, u64 addr, u32 val)
-+{
-+	iowrite32(val, priv->mac_reg_base + addr);
-+}
-+
-+/* BAR 2/3 MMIO access */
-+static inline u32 mtk_pci_read32(struct mtk_md_dev *mdev, u64 addr)
-+{
-+	return ioread32(((struct mtk_pci_priv *)mdev->hw_priv)->ext_reg_base + addr);
-+}
-+
-+static inline void mtk_pci_write32(struct mtk_md_dev *mdev, u64 addr, u32 val)
-+{
-+	iowrite32(val, ((struct mtk_pci_priv *)mdev->hw_priv)->ext_reg_base + addr);
-+}
-+
-+/* Device operations */
-+u32 mtk_pci_get_dev_state(struct mtk_md_dev *mdev);
-+/* IRQ Related operations */
-+int mtk_pci_get_irq_id(struct mtk_md_dev *mdev, enum mtk_irq_src irq_src);
-+int mtk_pci_get_virq_id(struct mtk_md_dev *mdev, int irq_id);
-+int mtk_pci_register_irq(struct mtk_md_dev *mdev, int irq_id,
-+			 void (*irq_cb)(int irq_id, void *data), void *data);
-+int mtk_pci_unregister_irq(struct mtk_md_dev *mdev, int irq_id);
-+int mtk_pci_mask_irq(struct mtk_md_dev *mdev, int irq_id);
-+int mtk_pci_unmask_irq(struct mtk_md_dev *mdev, int irq_id);
-+int mtk_pci_clear_irq(struct mtk_md_dev *mdev, int irq_id);
-+/* External event related */
-+int mtk_pci_register_ext_evt(struct mtk_md_dev *mdev, u32 chs,
-+			     void (*evt_cb)(u32 status, void *data), void *data);
-+void mtk_pci_unregister_ext_evt(struct mtk_md_dev *mdev, u32 chs);
-+void mtk_pci_mask_ext_evt(struct mtk_md_dev *mdev, u32 chs);
-+void mtk_pci_unmask_ext_evt(struct mtk_md_dev *mdev, u32 chs);
-+
-+#endif /* __MTK_PCI_H__ */
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h b/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-new file mode 100644
-index 000000000000..894ea2d1994c
---- /dev/null
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_pci_reg.h
-@@ -0,0 +1,38 @@
-+/* SPDX-License-Identifier: GPL-2.0-only
-+ *
-+ * Copyright (c) 2022, MediaTek Inc.
-+ */
-+
-+#ifndef __MTK_PCI_REG_H__
-+#define __MTK_PCI_REG_H__
-+
-+#define REG_PCIE_MISC_CTRL			0x0348
-+#define REG_ATR_PCIE_WIN0_T0_SRC_ADDR_LSB	0x0600
-+#define REG_ATR_PCIE_WIN0_T0_SRC_ADDR_MSB	0x0604
-+#define REG_ATR_PCIE_WIN0_T0_TRSL_ADDR_LSB	0x0608
-+#define REG_ATR_PCIE_WIN0_T0_TRSL_ADDR_MSB	0x060C
-+#define REG_ATR_PCIE_WIN0_T0_TRSL_PARAM		0x0610
-+#define REG_PCIE_DEBUG_DUMMY_7			0x0D1C
-+#define REG_PCIE_RESOURCE_STATUS		0x0D28
-+#define REG_DIS_ASPM_LOWPWR_SET_0		0x0E50
-+#define REG_DIS_ASPM_LOWPWR_CLR_0		0x0E54
-+#define REG_MSIX_ISTATUS_HOST_GRP0_0		0x0F00
-+#define REG_IMASK_HOST_MSIX_SET_GRP0_0		0x3000
-+#define REG_IMASK_HOST_MSIX_CLR_GRP0_0		0x3080
-+#define REG_IMASK_HOST_MSIX_GRP0_0		0x3100
-+
-+/* mhccif registers */
-+#define MHCCIF_RC2EP_SW_BSY			0x4
-+#define MHCCIF_RC2EP_SW_TCHNUM			0xC
-+#define MHCCIF_RC2EP_EVT_DEVICE_RESET		BIT(13)
-+
-+#define MHCCIF_EP2RC_SW_INT_STS			0x10
-+#define MHCCIF_EP2RC_SW_INT_ACK			0x14
-+#define MHCCIF_EP2RC_SW_INT_EAP_MASK		0x20
-+#define MHCCIF_EP2RC_SW_INT_EAP_MASK_SET	0x30
-+#define MHCCIF_EP2RC_SW_INT_EAP_MASK_CLR	0x40
-+#define MHCCIF_EP2RC_EVT_BOOT_FLOW_SYNC		BIT(5)
-+#define MHCCIF_EP2RC_EVT_ASYNC_HS_NOTIFY_SAP	BIT(15)
-+#define MHCCIF_EP2RC_EVT_ASYNC_HS_NOTIFY_MD	BIT(16)
-+
-+#endif /* __MTK_PCI_REG_H__ */
+Hyper-V users of set_memory_encrypted() and set_memory_decrypted() are not
+changed to use cc_make_shared() by this series. Those paths are not
+currently used by the arm64 CCA code path, and therefore are not part of
+the arm64 CCA IPA state change alignment problem addressed here.
 
+Notes:
+* Codex assisted with implementation, review and series organization.
+
+Changes from v10:
+https://patch.msgid.link/20261116091137.94252-1-aneesh.kumar@kernel.org
+* Replace page/size descriptors with byte-based alloc_cc_shared_node() and
+  alloc_cc_shared(), returning a linear-map address. Recover the full size
+  from compound metadata in cc_shared_alloc_size() and free_cc_shared().
+* Share and zero the entire allocation. Document physical alignment and
+  low-memory/nonmovable requirements, including without memory encryption.
+* Replace layout structures with cc_shared_round_size() for callers that
+  manage their own backing memory.
+* Require a sleepable allocation context regardless of memory encryption.
+* Split architecture zeroing changes and caller cleanups into separate
+  patches. Separate SWIOTLB alignment from transition-helper conversion.
+* Add a dedicated MAINTAINERS entry for CoCo memory sharing and
+  encryption, including the common interfaces and allocator.
+
+Changes from v9:
+https://lore.kernel.org/all/20261104164555.3555725-1-aneesh.kumar@kernel.org
+* Leak allocations after failed sharing in the common allocator and SWIOTLB.
+* Move x86 zeroing from the AMD, TDX and Hyper-V vTOM callbacks to
+  set_memory_decrypted(), after a successful transition
+* Add set_memory_decrypted_nozero() for VGA mappings, which must change
+  memory attributes without clearing device memory.
+* Zero memory even when encryption is inactive in the generic, arm64 and
+  pSeries implementations of set_memory_decrypted().
+* Move pSeries zeroing after sharing. Document why pKVM and s390 must clear
+  private contents before sharing
+* Drop the GIC ITS VPE L1 preallocation patch from this series.
+  This issue predates the series and will be addressed separately.
+* Add mm/cc_shared.c and include/linux/cc_shared.h to the TSM MAINTAINERS
+  entry.
+
+Changes from v8:
+https://lore.kernel.org/all/20260924100529.1398790-1-aneesh.kumar@kernel.org
+* Rebase onto the 7.4-rc1
+* Move TDX and AMD (including SEV-SNP) zeroing to their finish callbacks
+  so private-to-shared transitions clear the final shared mapping.
+* Clear __GFP_MOVABLE for shared allocations, which cannot be migrated.
+* Resolve NUMA_NO_NODE in the common ITS allocation helper to preserve
+  placement for all ITS callers.
+* Stop SWIOTLB allocation retries when the reduced pool would fall below
+  the shared granule size, avoiding an allocation retry loop.
+
+Changes from v7:
+https://lore.kernel.org/all/20260921144847.501151-1-aneesh.kumar@kernel.org
+* Add the following new patches:
+  * "irqchip/gic-v3-its: Preallocate VPE L1 tables"
+  * "mm: Assert CoCo shared allocations may sleep"
+  * "mm: Zero memory during shared memory transitions"
+* Drop the arm64 RHI and shared granule size patches so that the series can
+  be rebased on top of upstream to enable Shashiko review.
+
+Changes from v6:
+https://lore.kernel.org/all/20260904103452.1197239-1-aneesh.kumar@kernel.org
+* Add a common allocator and geometry/transition helpers for CoCo host-shared
+  memory.
+* Convert GIC ITS, dma-direct, atomic DMA pools, and the dma-buf
+  system_cc_shared heap to the common allocator.
+* Limit dma-buf scatterlist entries to the requested buffer size so rounded
+  backing is not exposed to importers.
+
+Changes from v5:
+https://lore.kernel.org/all/20260706060432.1375570-1-aneesh.kumar@kernel.org
+* Rebased to latest kernel
+* Drop patch arm64: realm: Move Realm memory encryption ops to RSI code
+
+Changes from v4:
+https://lore.kernel.org/all/20260427063108.909019-1-aneesh.kumar@kernel.org
+* Rename the helpers to use CoCo terminology
+  (mem_cc_shared_granule_size() / mem_cc_align_to_shared_granule() instead of
+  mem_decrypt_granule_size() / mem_decrypt_align()).
+* Use __DMA_ATTR_ALLOC_CC_SHARED to pass CoCo shared allocation requirements
+  down to CMA-based allocation helpers.
+* Add validation for restricted DMA pools to reject pools that are not aligned
+  to the shared granule size.
+* Add dma-buf system heap handling for cc-shared buffers.
+* Split the previous combined DMA/SWIOTLB/ITS change into smaller subsystem
+  patches covering ITS, DMA direct, SWIOTLB, restricted DMA pools, dma-buf
+  system heap, and arm64 Realm support.
+* Rework arm64 Realm support by moving Realm memory encryption ops into RSI
+  code and exposing the CCA shared granule size through arm64_mem_crypt_ops.
+
+Changes from v3:
+https://lore.kernel.org/all/20260309102625.2315725-1-aneesh.kumar@kernel.org
+* Fix build error reported by kernel test robot <lkp@intel.com>
+
+Changes from v2:
+https://lore.kernel.org/all/20251221160920.297689-1-aneesh.kumar@kernel.org
+* Rebase to latest kernel
+* Consider swiotlb always decrypted and don't align when allocating from swiotlb.
+
+Changes from v1:
+* Rename the helper to mem_encrypt_align
+* Improve the commit message
+* Handle DMA allocations from contiguous memory
+* Handle DMA allocations from the pool
+* swiotlb is still considered unencrypted. Support for an encrypted swiotlb pool
+  is left as TODO and is independent of this series.
+
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: "Christian König" <christian.koenig@amd.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Joerg Roedel (AMD) <joro@8bytes.org>
+Cc: Marc Zyngier <maz@kernel.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Cc: Steven Price <steven.price@arm.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: "T.J. Mercier" <tjmercier@google.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: x86@kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: iommu@lists.linux.dev
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: kvmarm@lists.linux.dev
+Cc: patches@lists.linux.dev
+
+Aneesh Kumar K.V (Arm) (23):
+  MAINTAINERS: Add CoCo memory sharing and encryption entry
+  mm: Add an allocator for CoCo shared memory
+  x86/mm: Use the non-zeroing decryption helper for VGA mappings
+  s390/mm: Clear memory before making it shared
+  powerpc/pseries: Clear memory after making it shared
+  arm64: Zero memory during private-to-shared transitions
+  x86/mm: Clear memory after successful decryption transitions
+  mm: Document zeroing by set_memory_decrypted() and update the fallback
+  drivers: hv: Remove redundant clearing after decryption
+  x86/kvmclock: Avoid clearing decrypted clock memory twice
+  dma-direct: Avoid redundant clearing of shared allocations
+  mm: Avoid zeroing CoCo shared allocations twice
+  irqchip/gic-v3-its: Resolve the default NUMA node explicitly
+  irqchip/gic-v3-its: Allocate shared tables using CoCo shared memory
+    allocator
+  dma-contiguous: Derive shared alignment from DMA attributes
+  dma-pool: Align shared atomic pools to the CoCo sharing granule
+  dma-direct: Align CoCo shared DMA allocations to the shared granule
+    size
+  swiotlb: Align shared IO TLB pools to the shared granule size
+  swiotlb: Use the common CoCo memory transition helpers
+  swiotlb: Reject misaligned restricted DMA pools for CoCo guests
+  dma-buf: system_heap: Limit scatterlist entries to the buffer size
+  dma-buf: system_heap: Allocate shared buffers using CoCo shared memory
+    allocator
+  swiotlb: Make rounded shared pool capacity allocatable
+
+ MAINTAINERS                                   |  13 +
+ arch/arm/mm/dma-mapping.c                     |   5 +-
+ arch/arm64/mm/mem_encrypt.c                   |   8 +-
+ arch/powerpc/platforms/pseries/svm.c          |  13 +-
+ arch/s390/mm/init.c                           |   7 +
+ arch/x86/hyperv/hv_init.c                     |   1 -
+ arch/x86/include/asm/set_memory.h             |   1 +
+ arch/x86/include/asm/vga.h                    |   4 +-
+ arch/x86/kernel/kvmclock.c                    |  18 +-
+ arch/x86/mm/pat/set_memory.c                  |  19 +-
+ drivers/dma-buf/heaps/system_heap.c           | 125 ++++-----
+ drivers/firmware/arm_rmm/rsi.c                |   9 +
+ drivers/hv/connection.c                       |   7 -
+ drivers/hv/hv.c                               |  10 +-
+ drivers/hv/hv_common.c                        |   2 -
+ drivers/iommu/dma-iommu.c                     |   2 +-
+ drivers/irqchip/irq-gic-v3-its.c              | 144 +++++-----
+ drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c |  11 +
+ include/linux/cc_shared.h                     |  25 ++
+ include/linux/dma-map-ops.h                   |   9 +-
+ include/linux/set_memory.h                    |   8 +-
+ kernel/dma/contiguous.c                       |  47 +++-
+ kernel/dma/direct.c                           |  78 ++++--
+ kernel/dma/ops_helpers.c                      |   2 +-
+ kernel/dma/pool.c                             |  29 ++-
+ kernel/dma/swiotlb.c                          |  98 ++++---
+ kernel/kexec_file.c                           |   3 +-
+ mm/Makefile                                   |   1 +
+ mm/cc_shared.c                                | 245 ++++++++++++++++++
+ 29 files changed, 680 insertions(+), 264 deletions(-)
+ create mode 100644 include/linux/cc_shared.h
+ create mode 100644 mm/cc_shared.c
+
+
+base-commit: 65e4fd942f72a9dba0e4e257290c4fa1aa756854
 -- 
-2.34.1
-
+2.43.0
 
 
