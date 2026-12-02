@@ -2,149 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D0D1606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B21D0606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 21:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z8rct6/1;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ChB7zeS9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yPOStyPQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfCcY0CB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=y/u8JTMz9rD0YhsgjArlxRtQV2Wjwhi5XK25d1Imr6E=; b=z8rct6/1iYk1z8xN2x7bYcPYEm
-	AVmnIsWaUFkmi12kZnaH5LjTqyI8mqgRux+kH0d1VdcyV5RWvZt73DJ2bpaQQtmymserdWkchHldN
-	Mo3qgDpmob5dFLYhzBWkDIF42GgYlPc8J333/gj27d89mfqNZjJnY3QEguLDqhTO28xNWERDvr4vs
-	M15rGSNqJD59Av9oiumjAwDG7V8rXzgIs6dG+4Yxg4ZkDWYEhiLE8dTzRKS36jM/eUZvc41VV5fPb
-	a3eyPfdek47wGnWu0KQ7bo8UER5v1dEP02d4WZmZp857WzciThPldgiYxqH2Sy+kQuMgj5CggWdjJ
-	3NGYVeRA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:Subject:References:Cc:To:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=sw6KKTAcyb12U7tOig3ybOsepTtfDMS4wTfSqLwElkM=; b=yPOStyPQHKKtKk
+	ik5KwIoAHtCxHPXp+rptIfO+9V0u5HfX+gHiPfglEAL46yvy2Y3C2DK0plvRxdF1FHJD0PE0bDM+W
+	9tshf/OUmKiap88Pg/8jNBXnypqIjxSTZzJk/HpUfSrbGPn5zJ/uEyAiU81anQsak96llVOJiqG/1
+	ROEI3dAFPnTnOaEzU8VuSDAe76OADAPSaNw1mlPo9QwBtPpv9P9WJfxgDrNkQyq0V5oKRyuB0Pk9C
+	8UeB71rMTn30QsZ2Oe6Ae7Rl810PRmfvRkdN8M00a/6QyZZ+YjncZHEZ8xfjw6x/G7iyfdCRirjBn
+	rKapU4GTkGH2yLHvj1yQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsIU-0000000Csqd-1dcu;
-	Wed, 02 Dec 2026 21:55:30 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xYsJV-0000000Ct8d-2yu7;
+	Wed, 02 Dec 2026 21:56:33 +0000
+Received: from mail-oo2-x0a.google.com ([2607:f8b0:4864:31::a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYsIS-0000000Cspp-0Z0r
+	id 1xYsJO-0000000Ct5o-1tVK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 21:55:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cSdmqqlOWXK7VJGCK83++lqIL6ciTInXnFvvlhGqNpYCOLOnQllGDrfJWUhgK4msNWjP9dJDe/qz2t9WAUqgz3dVOsFg9UIyJV2g77wi7PrDi9wNcwR+wFmiFeVPpfYc51M8/SJfkdZrcP37v9Wqe753f+jy+hcIa57kxO8GO4LvpHeyc/jFmCbDiD4FxGPtq79kkPCie/ouVH24UohN6kbGo5YzdSGTw0BUVTrE5RgcoiTHaoFIOuhP/8C+OFr6PW/F8mnjxVtkMx/C1Tgh+iQdy1yU4BPBB6kwxaJ5p+1uxMvO53owmeHxOnmYcvWVPI3nwF2kxDargccrEsQDKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y/u8JTMz9rD0YhsgjArlxRtQV2Wjwhi5XK25d1Imr6E=;
- b=X4QZZcpOQ8+tYh3MgFbGF0pEyHO5EKDnDU0myQImmmpiwDeAF3W+CR0+b7307lhoh8dsyawMJOXRg/sDgPjV1qA2L37zviuCsVbuv3GWku+bPED5FWUmL79MX12+3Mm08Sn3y5KZKyXBqNmDQqUA1ROi6KBzTuXEbyrTGNssxICx4RlN0Fkf/3u0p4tHu27THGoU0MIavlcSDvkJkLE/hgQppG8t/YJqR57COlF1DuTjcTNqRrw49RyOTh6fore+g13FT9V1s7n/GphtAtQ6iuzUHMRlKp5UFeKcQPtl4huiuL8K3FUJWiM79xfswD0dpZW7R0sT6SrAWA/CZufRhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y/u8JTMz9rD0YhsgjArlxRtQV2Wjwhi5XK25d1Imr6E=;
- b=ChB7zeS9hAHqcCrEr5PNkjvuu/QZkajWcQOeg2xnD1sQFEsp7E1c6TpcNX9P84tnS0U2Yt9ZmuZhxFUnW8R2Oo8GNgSyPCopNBa7Rx3Aq4szDcl8ZWwgGSLl4cc2HLUOCjgVSnqklgToEFn0u9vWgw9TnPlH7VlVyEYGHJ4kJbtN4czRvvXKzjbG38bjimJZqTnWkhXwJ9fNq+B0djT4zRyHV2z/bqN/TQvScR6R2BR19HNPQK644BwI2pLCqemHmXxRrMPiR1miF8vR0UAz3fQN9jyBsZOlg4vJ35rVbzt4W/W+kyZofembCaOB2zFYaCH46E4u/IxHZ/ADBXMt/A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by MA6PR04MB720532.eurprd04.prod.outlook.com (2603:10a6:250:53::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 21:55:24 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 21:55:24 +0000
-From: Frank.Li@oss.nxp.com
-To: Sascha Hauer <s.hauer@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrej Picej <andrej.picej@norik.com>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	kernel@pengutronix.de,
-	Fabio Estevam <festevam@gmail.com>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	upstream@lists.phytec.de
-Subject: Re: [PATCH] arm64: dts: imx8mm-phycore-som: Add CMA reserved memory region
-Date: Wed,  2 Dec 2026 16:55:18 -0500
-Message-ID: <179624851554.66600.11326485039259224864.b4-ty@b4>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201110441.3741481-1-andrej.picej@norik.com>
-References: <20261201110441.3741481-1-andrej.picej@norik.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CPBP307CA0019.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::7)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	Wed, 02 Dec 2026 21:56:30 +0000
+Received: by mail-oo2-x0a.google.com with SMTP id 006d021491bc7-6f9b24c99b6so4162224eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 13:56:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796248585; x=1796853385; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sw6KKTAcyb12U7tOig3ybOsepTtfDMS4wTfSqLwElkM=;
+        b=bfCcY0CB5Ue/3elofTM1IEVwxODAAL3Nb6LV7Boc/Vg87ygu8ai0zxr7ELhYW42lVC
+         af52VsoOchz7Pen9U3NxAxZsfGKkUKAvfYunVDzF8S5Uwr6XGhkD4SdfClDLNmwuk6Cx
+         Iwd25VJN01kVWK19abF8GlGUPhW3y/LiMAKds57B1YGLE2wwahqD8QwapLuVLaZa0/o2
+         Sl2t/92I53ffrzkw1Aq+fmgWFUKlwTvjSQMTy+XuWEkEElIgYsThqqo9PG9mTCxTnVpO
+         Ey26shmxZMerpJSiiKnQUYESW0s1Wf9QxgM6Q6vvq1AIFzI/UHt02Q9zwcmO2MDVbPvE
+         h6PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796248585; x=1796853385;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sw6KKTAcyb12U7tOig3ybOsepTtfDMS4wTfSqLwElkM=;
+        b=2QOir+lPoSmPtzBcCsMqO93tBU+ztBlgq3yw3hWQKv5BMU0cKtxsNYucfCx3wb9JQA
+         EwLixuopUt+g95ZUXUT/fX8C9BJC86qXkOJ8blC1xvREDD7na1UkTXkc9v6drrZS1p0q
+         Qo39JY4wkEKYCc5nLtnXfbBw7pxOBFCsqJoKQZjNM+bnugWqiqeGcVEYzUWwVCoYSjyt
+         Woj9la+KRU+t4cstG9GIjJgy1WaQDsGTLw3vUuWWBMbEwpHRoxim+NeAXwEBahB8iKHM
+         NZEDS9xNQMNVJ5soipi7CeZNMaNwNmKBKMx5Lv5e8K1mqsJwqjNozAQ+dv4+mZ5WkX2F
+         rA3A==
+X-Forwarded-Encrypted: i=1; AL+hErHKnM5KUOdv0uTOsM4mQXhYbeGZSHItFYYkEC/YrR4ZtBl56ZZQ/ap/pY75O0lhMStq4g9r976EAx6EZOBn3zfS@lists.infradead.org
+X-Gm-Message-State: APuU4Z8sGX+Ra2IpcCc3NIDhDe2j6HgB3ZZS43M7GECo7gpz7sFR1rVW
+	EHaFiNYJr6R89cVgst+dBbt0/po4Eh7x0M8K/Nm9RRYsz/19HhbzLNBF
+X-Gm-Gg: AZFdTZfIVZqLYwNNOQ6ii4Y91zWS+8JWDmhF/6g3Arj8QtoI9ZoN+uz9cbx2iHUhpZs
+	DT8FTOIKGdoZzPcCtmDs7TcLHxNCHlWIhGNHaspmPzGf3blfd8l+iv1PX5JO0AJ5U3cNXzj+GED
+	EzWhknyWga8Lmn/JpKrBZTkcASNJtzXpPjKLDbCPyGbuTEV8hstz8dEx03yTNrfvF7GI6cFdztD
+	HSq77kdv/9upKyuVagPBwF/EywbNKWrWUt0a0/Rku3Fs8wz483bh2NKKdesNzOpf0AmctzUwoDc
+	X/IKVGg9MtnMpfg5klot90G/xhR0EImWaVoxW8LyU4O/XUvth9pplbUfUIPG60h/hBZBH0N+9T/
+	+K8MsWos5sAF32xxk/bUdffeTPHPyLeWCNylpVhwrz4SdNQDYcAPr82869aHpHFBZnRpdp5Pn/E
+	DNb20Hu5akKR1X6MQReuF6sO5ogT3VU6YVRaY5o4LyBCfyeew4zgtCN5MrhvF8V2F/U9R71uues
+	WOcoIRRGG1yVws6c1zyRRKKUQ97vtbq/SkYtWJ5e/kUTQwP+GQUGBguH+jBTaT5X2Dpzsar64Cx
+	vB7FmlzUsxif2l2Iv4lAP9olSnmP/AhNYxNaXr0p6orggYT9atwZDrUr7VpnHpc3gbfZurH+NED
+	XnkMuX18gv54yDyJ5FQ==
+X-Received: by 2002:a05:6820:1c93:b0:71b:d05d:6a43 with SMTP id 006d021491bc7-71bd05d7e58mr4195659eaf.7.1796248585352;
+        Wed, 02 Dec 2026 13:56:25 -0800 (PST)
+Received: from [10.10.18.223] (wsip-64-207-253-118.tu.ok.cox.net. [64.207.253.118])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5b07d57csm35672249fac.1.2026.12.02.13.56.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 13:56:23 -0800 (PST)
+Message-ID: <f94da2e2-6be3-4f14-8e3a-9bae5d215570@gmail.com>
+Date: Wed, 2 Dec 2026 15:56:21 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA6PR04MB720532:EE_
-X-MS-Office365-Filtering-Correlation-Id: 91428304-a78f-41be-e83f-08df50bef7c8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|7416014|376014|366016|1800799024|23010399003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|11063799006|261022105027099003|261021121427099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: dTjamLESmesxggcjShx5DPSKEjOvvGuIJTZq4DD6Xj3FMld/vg7g0lxkFoYFkFx1CsweywQ5ml3Sn1RHcNYmMF1b15L0yMcBUbz4hMZmfP055XOIizD8PaFtRag2CG9dSLA7DfDcmBjVhamt93O3Dl0zhpaOeEsklWO01OYgKymbq8BmbK6UF72nqgWzSzFgPyzpQD7DKZxqUFKYcoFR0wQjV+ZfSOVv3RAsU8VFjrPCaO/AoN1TBE9m16uAm4NNYs/iKjVMp53lHvNrB4fajRE49lk3bOm2KWZV8fvC846h6ROzwv6+r/2aw8S6yivX3alReZz+Qm15Ip7NUZrkb+Uhwio81kqUnzM3nb/W8LaWOtz2HFLpJfIF5j7pXTW3+XiN7vvgkL9djvHM1hTUjC6x5vwPWZL+kA09vKMC9F0U7xoiJvXJCrDKwNDieRclC2lhZI5D1/FGmJM9pfveO0XvOEna/5eRYAoLkDGahpP/oWaqPPM5zOVNXBdRjR4u1jKC3A9CP6IJotaaEzeW5G6yH9HbCIjCW0TlCGKiQM3Tppg0LmS+ozy5seKqLxYv24L0o6rYzFLgZ+2ZLrj3Lk9Z2UWRctUeySzAZaFffa+O4Kd3u7j2w2zRqMV1kZQmc3uhTAO31REgbOoIeXlAUmP9Dq727q2H/xpC/gW/nWU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(1800799024)(23010399003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(11063799006)(261022105027099003)(261021121427099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OTd0OUFjY0dKQnV1Y2hjZXlTZjZWbVRMSlBVL2hNMER4aHZKRHM1aVQ5YzV1?=
- =?utf-8?B?dFRITVVnM3VZMU1JNTgwZ3JuemlqbVZ3d3dIMmlWclFDcFBScC9vTDQ0YTFD?=
- =?utf-8?B?cmlPNUQ5TWk2MGhwNTVJbDFRUFpYelFZTy9iSzh2eWVvQ2tXRDEvWWxCbGdv?=
- =?utf-8?B?RzRNSWdhbW9FZ1VaYjQ3L3gyYXpsNWtrNXJ6UTRaOUNQcGVQNG5HM1lUcmc5?=
- =?utf-8?B?SHpabmFhK3JlT3ZtOU5CNGZyWEpsWkgwaCtNR3JCNFgycGJyMjN6M25TWWR6?=
- =?utf-8?B?REdTL3NrZ3JZK1Bhc2Z5dGduYWt4RXZMWTVBWHVtZHR1cVFFS0FzV2tmWU9R?=
- =?utf-8?B?Rk1yamNuVjZqRFlyL2ZHK3NMV2I2bW9FR1h2aTFESkl2TlcrazRXL3I3QzhI?=
- =?utf-8?B?bUwvT0EyV3VRODI3WkxrK0VKZlFRTWNRZGxHY1NNdG9uSW1rR2xNZWR5NWl1?=
- =?utf-8?B?S2hPOGcvVGVFOWxhSlZjK0FmMEswMEZnaXhhSjhOYnYwZWU2ZEhVVmlJVjZ2?=
- =?utf-8?B?RWdoRHZrMDRBT09OV2ZQM1JlbmNKcDhXNzc0RG1EaGFyRS90b2RuVXdSMTBD?=
- =?utf-8?B?OEUzcUhXZ3NrWE5ON1hXbU1NVERrcHZVODNVNkc1M0NVSHhVVVJWUGJaQ2xn?=
- =?utf-8?B?VWFnOGh0a1V3blBVdjZJdndmRVROOUh6bElIZm5jVGpLRGFIeGtnVFAxVlFx?=
- =?utf-8?B?ejl5dENNWjdtRDZCVitiWmV0ZlFYakFaOEszOEJKK2FQYWVGcFRJaTdBYVVV?=
- =?utf-8?B?WFR1andSN2lhUnBLV0xleEpJVU5DTjVnWUVrZUFia3ZLRWFpOG9EOFVsZzAx?=
- =?utf-8?B?TlliaFZIWHNWZ0hnYklrRnNrbnpRbGY0MkZvanp1WExxUkV5c3llZ25YK3pn?=
- =?utf-8?B?YmEyMXlaZ0t4a2o2Wk1qSTZUN2JqTXE2dzNvcFl0aTl6ekdzODdqNXlXQXJa?=
- =?utf-8?B?Rmc0c01lVmx6Y0dDVk9zVUxkcGJjVDQvbk9HMmJIR0Y3ck8xczdlTWpvakF2?=
- =?utf-8?B?d0JuYXBzMkhTTGliRGovZDNjb1NUREdZTDE1dHBBc3hROTlqTzFzS29LL1hp?=
- =?utf-8?B?RTBKc05wU2xHcUtxbmp4VS9NMTRUSHUrQUhpeTd3YWRKNkx1UmM3emgxNnZX?=
- =?utf-8?B?YWhJUDNSb2x2V2EwcGJOQ3lCaUt1OTNJZnpCVGFJUjllUVJlYlpTbDJmVDRq?=
- =?utf-8?B?aWptYmhaWmxMZ3FZYmdlSUFYbEoyTTVVTXNMcDROaXh4ak1DRUhLK2tIemNk?=
- =?utf-8?B?VDArL3VOL1pyQVNjaStid0dmcUp1b1lJdElLOWtiaEY0VisxeXRHMWt6WVFB?=
- =?utf-8?B?cmFPWWM0aXovVWtNWWIrQlV3TWtCSUZQRTQrSHdva3loejUxNmhLQVhMSmQz?=
- =?utf-8?B?d0xLaTFYQUNhbEVkem55bGc3MzJvbk8vL2xvdHN5c1I3d0JhakN4V2x1Y09P?=
- =?utf-8?B?QThUWFBRWDZwK2V6NEFsdGxja3BSclJkSUczUVJTbUFEWU12VERNelNrZHlR?=
- =?utf-8?B?U2J1ZDVzQUs3UytodGRycm5BamJ6SEhUZ3FCanZ5Z2VYbmZnMEtjS1d0eHJL?=
- =?utf-8?B?SG1qWXBtTC9zQWlNYXlUSkppUW5vRWtJYkNLd05DNkFJMTd5L1pna2k1V2dK?=
- =?utf-8?B?Q1Rha2VPMTdZd2UvRlFhaFBPWTYxeG5NKytZdVQ5cS81a0NYRFQ3VTEzK2w2?=
- =?utf-8?B?MFhUS1hkWkpEVFBzdWlhVU9Mcml0bk03Q0UzcU0wRGR4bmwzbWl0ZDBBVzFu?=
- =?utf-8?B?eXB0cnBUOXZ2V0NiRDJzb3NkVWhyTUVzSmhlRUhYNno3bWNwenFkWDZkQ3lB?=
- =?utf-8?B?RTJRZU15ci81bHB1Y0tOU0lZazBFenpOV2t4Um1Sbk5iVUxVekpjNmJ5QkdQ?=
- =?utf-8?B?aXViT3J2U3JjMGpESXdEZjIzUEZJU1hIVjh4emtiemwwMlVCdDVJK0RMK0pw?=
- =?utf-8?B?elRiNmFCVlhrRnMxbjl2NnJuL0pNQlVZSnl4RnV1Tk80b1hlUVZtc0o0TVJY?=
- =?utf-8?B?bzh3U1NPUXlka2h0MW10Tjg1anNsTGI3eUdTNk9uQ0IwbFIrc1hDV3VCZFlh?=
- =?utf-8?B?bnkyYTIwRVB2SmQ2b3U1ODdjT3BQMXVNQ1VpNFNORjJTWm11dmtNWEFISncr?=
- =?utf-8?B?dHJvYTlYQ0U2UVZlcVZqcWZJNWFNOWdud3h2Tll4R0s3emdiV3c5dWx2a3VV?=
- =?utf-8?B?YXBPMjhabWs0SlhOdHd3WC9hQlcxWmVoRm9YaWVlZWxUVXorUWtJdWNZenRZ?=
- =?utf-8?B?cjJjcXUxVXJrcmdZcDhtSmNDMlhFS2xXYnEvbGZFa2RpUkhiaXRVWUNVODN5?=
- =?utf-8?B?MmpEdmVMZ3U1YnorNXQxTk91VDdvNTBLZEp0ODd5ZHVOMkJkSjA2M3NvRFhB?=
- =?utf-8?Q?rYN8bwGZW5tR/JYEL3DTxJkjSe3U1udT5u/As?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 91428304-a78f-41be-e83f-08df50bef7c8
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:55:24.1645
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ayZL4eBDKzhN5OxaECR/81DALq7SEI8pXLlFEmua5KubT3F8Txd6dp0UpcA9VHco0nwYgl+G4tuX0S7v1jehhJz8KMqASFSPETGNhcw/Erh5tkhR+uxQn6BX6wAcs9aS
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA6PR04MB720532
+User-Agent: Mozilla Thunderbird
+To: akkun11.open@gmail.com
+Cc: angelogioacchino.delregno@collabora.com, bmasney+clk@redhat.com,
+ conor+dt@kernel.org, devicetree@vger.kernel.org, jbrunet+clk@baylibre.com,
+ krzk+dt@kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, matthias.bgg@gmail.com,
+ miles.chen@mediatek.com, robh@kernel.org, sboyd@kernel.org,
+ wenst@chromium.org
+References: <20261129014745.3375923-15-akkun11.open@gmail.com>
+Subject: Re: [PATCH linux-next 14/33] clk: mediatek: Fix MT8173 onecell IDs
+ after common probe migration
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261129014745.3375923-15-akkun11.open@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_135528_194894_7508006C 
-X-CRM114-Status: GOOD (  10.88  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261202_135629_863417_5CA80810 
+X-CRM114-Status: UNSURE (   8.80  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 0.4 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -155,33 +111,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Frank Li <Frank.Li@nxp.com>
+On Sun, Nov 29, 2026 at 10:47:26AM +0900, Akari Tsuyukusa wrote:
+ > Migrating the MT8173 infracfg clock driver to the common probe/remove
+ > helpers stopped using CLK_*_NR for onecell data allocation, causing
+ > a out-of-bounds registration due to an missing dummy slot for ID 0.
 
+Tested on MT8173 (Amazon Fire HD 10 2017): v7.4-rc5 with board patches 
+and the mtk-clk-for-v7.5 tag merged in, KASAN on, two boots each way.
 
-On Tue, 01 Dec 2026 12:04:41 +0100, Andrej Picej wrote:
-> Without a linux,cma node the kernel falls back to CONFIG_CMA_SIZE_MBYTES,
-> which is only 32 MiB with the arm64 defconfig. That is not enough for the
-> display, GPU (etnaviv) and VPU (hantro) buffers and leads to failing
-> contiguous allocations on phyCORE-i.MX8MM based boards.
-> 
-> Thus add a 256 MiB default CMA pool. Allow it anywhere below 4 GiB, so it
-> fits all RAM variants of the SoM.
-> 
-> [...]
+Without this patch, KASAN reports an 8-byte out-of-bounds read and write 
+in mtk_clk_register_cpumuxes() at boot, just past the 120-byte clk_data. 
+The A72 clock can't be looked up ("of_clk_hw_onecell_get: invalid index 
+14"), so mtk-cpufreq fails to probe and there is no cpufreq on any CPU. 
+The A72 cores stay at 851.5 MHz.
 
-Applied, thanks!
+With the patch there are no KASAN reports, both cpufreq policies come 
+up, and the A72 cluster goes up to 1.807 GHz under load, the same as on 
+7.4-rc5 without the tag.
 
-[1/1] arm64: dts: imx8mm-phycore-som: Add CMA reserved memory region
-      commit: 44759f047bf683b29e471e7f5bffcdeefd64a61a
+8c9dacbf42f1 is in the mtk-clk-for-v7.5 pull, so without this fix MT8173 
+boards will lose cpufreq in 7.5.
 
-Best regards,
--- 
-Frank Li <Frank.Li@nxp.com>
+Tested-by: Ryan Brue <ryanbrue.dev@gmail.com> # MT8173, amazon-suez
 
