@@ -2,64 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9285F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 13:58:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5130A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 14:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SE1FxPyN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIGpaYff
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o/S9zIVj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nniy/gH2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ce2T91yYmEZrqre7ItB7IxEY4nj4cwyc0jFuHKAzgZk=; b=SE1FxPyNV6NKrzUI8Fu3wNYiqF
-	+47/Qps4jPiNX9utaeaX5X/9Bw/yxe3+IGTG0YRt4MIxhARKQ+MoUU2TviAzWehpca56qhVUVL2wd
-	Tm+iJIy4zJv1BKE1hMU0iiuOhoN8zBYZEvhMiq0orAEXwDwFgadVx5fBNrp494TlceuCOGd3DpDV6
-	gqWFSsdWiAqsvlYkcucZBjwUt6nw6FHYJRHXsIQshMInBTsPl0VUoWOcoXuRmicuL1lxiHNNYIc7H
-	ugitRH5Ao8gLopt9WkhHofT/VxnzZboce8LEuC6divJbKwYl4+s2/rlZ/cuer8WCJcExf+WNBxh+M
-	yhb99fsg==;
+	bh=7B5Umb/t/Piaq1jlfE9Tt+OPkkQEYbdNfxjaQZzC55k=; b=o/S9zIVj0ertWE8ml1DJWkTPPd
+	rYKfdasTSCGUk2+STCs3OPZW/jHyRRecTRpynluhqS1g01GDvCYBbmqEdIJBAsbGgKAdCIyJbxFUw
+	Ug7xF9boIfyDij27+LleDItzLMMPzY8aUQaQ9T1D5UUeW8v9qn7qLD3eLJDZuVr703swART5hvY9x
+	BhAqwiCOvMSwOp2uwwVTFqdc3TjCeJ2jQ/FlduzKdrpfySe79sKQQqDD6UIUWQR0VWNcqHH4V2+K5
+	2V3irIL6i7WBpOAAYhwV2vkiChlfkDIo1jG79rGXJ5mCMlEAvQDY6l0kBdXnfPOjIy1Ke3PjfrmTU
+	IzoR5Pbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkqv-0000000BfK0-1t2L;
-	Wed, 02 Dec 2026 13:58:33 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYkuO-0000000Bfkm-1QK9;
+	Wed, 02 Dec 2026 14:02:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYkqu-0000000BfJu-0nvb
+	id 1xYkuL-0000000BfkK-2DdZ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 13:58:32 +0000
+	Wed, 02 Dec 2026 14:02:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F85C62036;
-	Wed,  2 Dec 2026 13:58:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2388B1F00896;
-	Wed,  2 Dec 2026 13:58:29 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E429D43503;
+	Wed,  2 Dec 2026 14:02:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18E81F000C1;
+	Wed,  2 Dec 2026 14:02:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219911;
-	bh=ce2T91yYmEZrqre7ItB7IxEY4nj4cwyc0jFuHKAzgZk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PIGpaYff5oI8rldgYbhQAdcHnyCsxYZea/W3cbH/O0Jb7ojgbCFOuD2ohsb4wisSd
-	 keVFyeHO7JIR4M6pL6uN0c1KsV4zCJzzngqZDruJZJHlboieIDLee7s5WDstioPky4
-	 MmB7NroQiygM2sdTrTDqMUw4uLCaBpq/M5+V11aCVT1o0m0aQ1onGfuYxrBOR450IU
-	 /DOXCCoZJt7LhRoyHXXX6NoSm7lcLpJCWVFaeIJTymhIWot4br3VLjtpW+Si5tW6LY
-	 litTrlF2UCb/B2pA2tgauxhycy2dqB6FpYipC/JOPATt0qn0rXynG1nijy+tLsxoKN
-	 2Jch+mM3Hk0vw==
-Date: Wed, 2 Dec 2026 14:58:27 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: arm@kernel.org, soc@kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
-	Arpit Saini <arpit.saini@oss.qualcomm.com>, Luca Weiss <luca.weiss@fairphone.com>, 
-	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>, Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>, 
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Subject: Re: [GIT PULL] Qualcomm Arm64 defconfig updates for v7.5
-Message-ID: <20261202-optimal-pastel-ringtail-facd8f@quoll>
-References: <20261126204315.15005-1-andersson@kernel.org>
+	s=k20260515; t=1796220124;
+	bh=7B5Umb/t/Piaq1jlfE9Tt+OPkkQEYbdNfxjaQZzC55k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Nniy/gH2UIYU9BIbGAnRcodGZtCvdJUFRVA2/dqYvZlkNkzhWHBNhHD7h03EzKa83
+	 zemqAedG4ZWMtyTCRbxvsyvzzGX+z65wfByIvE+8TNcgD5IbTuZyk5kgtmpT2wGU1r
+	 T3lvZ+rx1Wxa//gC6IkhMfBYZ72Of70QPBRENo23jSrWaE0A3l0wcQL/j1ZAHQd6/+
+	 3xXR+bDGHVm4Z2Okd2ZqH2lwBdQb5hCZgizP6HY4+ZIrsSE7wQ2+AnhMgbjbDumBG1
+	 Tpr0Xdvd2sZ/I1qzWnvg18iq3Ny8L7AwFSW3mpJR2LWseuXF7jaysz9q+R0NdTkCg9
+	 mU7bmjBcnTbIw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xYkuI-000000068bZ-2wFf;
+	Wed, 02 Dec 2026 14:02:02 +0000
+Date: Wed, 02 Dec 2026 14:02:02 +0000
+Message-ID: <86bj73ye5h.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] KVM: arm64: Don't run a protected vCPU that was caught in AArch32
+In-Reply-To: <20261130144438.3176276-4-fuad.tabba@linux.dev>
+References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
+	<20261130144438.3176276-4-fuad.tabba@linux.dev>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261126204315.15005-1-andersson@kernel.org>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, oupton@kernel.org, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, vdonnefort@google.com, tabba@google.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,43 +93,78 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 09:43:14PM +0100, Bjorn Andersson wrote:
+On Mon, 30 Nov 2026 14:44:38 +0000,
+Fuad Tabba <fuad.tabba@linux.dev> wrote:
 > 
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+> When a protected vCPU exits to EL2 in AArch32, EL2 fails the run and
+> clears VCPU_INITIALIZED on its copy of the vCPU to make the vCPU
+> invalid, but EL2 never reads that flag. The host's copy of the flag
+> remains set, so the next KVM_RUN runs the vCPU again.
 > 
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+> Don't run a vCPU whose flag EL2 has cleared. pkvm_filter_vcpu_ioctl()
+> rejects KVM_ARM_VCPU_INIT for a protected vCPU that has run, so reword
+> the comment in fixup_guest_exit().
 > 
-> are available in the Git repository at:
+> Fixes: be66e67f17509 ("KVM: arm64: Use the pKVM hyp vCPU structure in handle___kvm_vcpu_run()")
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+> ---
+>  arch/arm64/kvm/hyp/nvhe/hyp-main.c | 4 ++++
+>  arch/arm64/kvm/hyp/nvhe/switch.c   | 7 +++----
+>  2 files changed, 7 insertions(+), 4 deletions(-)
 > 
->   https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git tags/qcom-arm64-defconfig-for-7.5
-> 
-> for you to fetch changes up to 1ff72de9902a955b8446bba2c56942028c1425ea:
-> 
->   arm64: defconfig: Enable Novatek NT37705 panel (2026-11-16 17:44:40 -0600)
-> 
-> ----------------------------------------------------------------
-> Qualcomm Arm64 defconfig updates for v7.5
-> 
-> Enable the ILI7807S panel driver for Shikra CQM and CQS EVK boards and
-> the NT37705 panel driver for Fairphone (Gen. 6).
-> 
-> Enable the PM4125 audio codec for Arduino Uno Q and Shikra boards, and
-> the WSA885X amplifier driver for Shikra boards. Enable the Hawi LPASS
-> LPI pinctrl driver for Hawi and Maili platforms.
-> 
-> Drop redundant Qualcomm SoC and interconnect entries covered by Kconfig
-> defaults from the ARM and arm64 defconfigs.
-> 
+> diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+> index 179d7c8277b88..19509d460e06e 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+> @@ -924,6 +924,10 @@ DEFINE_KVM_HOST_HCALL(int, __kvm_vcpu_run, struct kvm_vcpu __kern *, vcpu)
+>  		if (unlikely(system_supports_sme() && read_sysreg_s(SYS_SVCR)))
+>  			return ret;
+>  
+> +		/* Cleared by fixup_guest_exit() for a protected vCPU caught in AArch32. */
+> +		if (unlikely(!kvm_vcpu_initialized(&hyp_vcpu->vcpu)))
+> +			return ret;
+> +
+>  		/*
+>  		 * ON has a single writer, pkvm_reset_vcpu() on this CPU, so
+>  		 * READ_ONCE suffices. ON_PENDING takes the reset; -ECANCELED
+> diff --git a/arch/arm64/kvm/hyp/nvhe/switch.c b/arch/arm64/kvm/hyp/nvhe/switch.c
+> index 89fb9dd351ad5..b69295f8c122d 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/switch.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/switch.c
+> @@ -262,10 +262,9 @@ static inline bool fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code)
+>  	if (unlikely(vcpu_is_protected(vcpu) && vcpu_mode_is_32bit(vcpu))) {
+>  		/*
+>  		 * As we have caught the guest red-handed, decide that it isn't
+> -		 * fit for purpose anymore by making the vcpu invalid. The VMM
+> -		 * can try and fix it by re-initializing the vcpu with
+> -		 * KVM_ARM_VCPU_INIT, however, this is likely not possible for
+> -		 * protected VMs.
+> +		 * fit for purpose anymore by making the vcpu invalid. EL2
+> +		 * can't run it again, and a protected vcpu that has run
+> +		 * can't be re-initialized with KVM_ARM_VCPU_INIT.
+>  		 */
+>  		vcpu_clear_flag(vcpu, VCPU_INITIALIZED);
+>  		*exit_code &= BIT(ARM_EXIT_WITH_SERROR_BIT);
 
-Thanks, applied
+This is yet another weird difference in behaviour that is visible from
+userspace. Also, once a vcpu is "unrunnable", the whole guest is
+pretty much dead (I can't see how it is going to recover from a vcpu
+being gone).
 
-Best regards,
-Krzysztof
+I wonder if we should promote the "red-handed" behaviour to being a
+case of kvm_vm_dead(). This would solve all our problems once and for
+all.
 
+The other solution is of course to wipe AArch32 support altogether.
+
+	M. (tempted...)
+
+-- 
+Without deviation from the norm, progress is not possible.
 
