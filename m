@@ -2,88 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A71606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D97606A32A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 09:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yjztnVvj;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=Y/w3DSvg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E3NVqzfQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i+MQNjay
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZQ62lpZgoFjCWJ835uuI5LOYNCOGsaxXLheLfDY3Uyw=; b=yjztnVvjuvRE0n
-	nS+w5Sya14C2wN0MetrFiJHAIQLuA4oEl2Hl77lCFAZRbqQq8CKF3bcTh3NB8bjkjXao31bmfuah4
-	x8JeHnB3SmXJH2Mq0HHtIMciEICFeF7+856eYBJ6HjVF3uXF/LjeFJm7aQSPnhKLoX03Eax8NPflV
-	HtNo/lpMqTSr4HSV5HtjRs9O53eizL2jmKcUwUtITpTVDE+SNm5XwhMVVvyNpOd8wOX8sMal3K5gc
-	qdCy9Z7I6ul7LRWIYZ6SRn9zTKlbMFcFBhpZFOZ/FUub//mojTWKJRTuDGD2rwS5IEKMWv7xR/cEI
-	zVwvX7Rd5zkHL3ympKXQ==;
+	List-Owner; bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=; b=E3NVqzfQkcjQ5J
+	VxTISSlkL2W3wsSawpjyTvzZEjyzOnvx2Kq2je0Wb51apnUIRe6AJWnFNlHyl7/esiJOXSksjXHj+
+	+0+0nSUZQX8pzu2G0FLcbVAmv0UrvzuQ/MAn4oPXUODvJU786bWKuwLx1leiU0yqGrtpHtt0gG1is
+	4+43IjCOAzlkXC0z3f6QcVBEYQTnw+Ey8h3TFXAfs4HsxWPlVcLKp1kaArFR0Mx/YMYuma4cFblL8
+	GvkVPNtJo1dR7aUuRNiQcMtHpiqemBHucjx/qU0eEEwEm01OTke0hotWpAA0R1fJLLQ48ybp/LyxX
+	7j8hlmI/GJFYwhH6lQ+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgXK-0000000Ao05-0Ctz;
-	Wed, 02 Dec 2026 09:22:02 +0000
-Received: from fr5000-r.dnsiaas.com ([92.42.104.18])
+	id 1xYgXO-0000000Ao6f-1V1X;
+	Wed, 02 Dec 2026 09:22:06 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYgXF-0000000AntR-231S;
-	Wed, 02 Dec 2026 09:21:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=superkali.me; s=default; h=Cc:To:In-Reply-To:References:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ZQ62lpZgoFjCWJ835uuI5LOYNCOGsaxXLheLfDY3Uyw=; b=Y/w3DSvge613YDDyvEP1j6mXE0
-	NJlke5jn8eHyszu9eVJqIxtCU/qdd0TKECPBFngsYYCc0dLWf/qUQyI4t48rFmt1sfQJNpiP/4GcQ
-	Q5xtvP+S5tiMoUJiyEcvxrOZLxDSgkpkOwYOcQmrDav7kyedjCff/iTk4XJYyQt7bWbWfjaHWwv9r
-	up5GwSwFPh/NemTxBwY0inP6JAIwqk0y/7SbKK69cNV92UgUR0gT/QsgodKHoq0WR6haEcsEhHF8v
-	M+51x+eIdKpSzXR1nan2OMJUgpQD9W0aD7if2hfzXOQG7kWPCN3mHhmQIDIZ1hbH7S2osD+aN+hXd
-	gtgaZNmw==;
-Received: from [81.57.40.39] (port=57552 helo=vscode.iliadbox.lan)
-	by fr5000-r.dnsiaas.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <hello@superkali.me>)
-	id 1xYgWV-00000001LgX-2DKm;
-	Wed, 02 Dec 2026 10:21:11 +0100
-From: Daniele Briguglio <hello@superkali.me>
-Date: Wed, 02 Dec 2026 10:21:10 +0100
-Subject: [PATCH 2/3] arm64: dts: rockchip: add GPU and NPU power domain
- supplies on yy3588
+	id 1xYgXL-0000000Anyq-191d
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 02 Dec 2026 09:22:04 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-48e3b22e971so6550314f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 01:22:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796203319; x=1796808119; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
+        b=i+MQNjayTpfmV9NBbW9SWQ8luFcKKzoTktIkRL+zuiQvpTmLkzHiivGqIiLBinWgva
+         jjhffMSXxFh4QEgcXnaHbABuhV9Ztg1tk1lXa+VDk1R0JFg/2J79zDs1Kdb7pK7N9Wkp
+         GI+b4hIqIIbsLnyTZcNfWr1hxPDE2kKifqiiAsfcDkndbBX5BKW50221XVXCI/ZtK+Qe
+         a/e1ysrXadM8gxZGq0Oxss1WkLFnko7vOz4DTa9b8O8C246mYwvbe4mHrP4S08sR9RrC
+         fZiE2IcJZ6e+rh4bCHFkpzQIiAYJxch0OG26Jlf9Ay0KxUX26RehzRFQIX+L2eKZDDbB
+         vP3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796203320; x=1796808120;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z+zkYtf69u3q8RTVbJ4LgW20NwluExEcchqrjbsePos=;
+        b=1YGpV8vJagdkubeNctvQJFdUma7jtxIF9CGkUiWAe46Sv/ySjlchdCgwvR1+UPlhZM
+         /mA9oglRzkiqzi7t2DR17G61Y96aOH6YiUUuNhwygfhvvED3wzmYJAaPJlCCoIfVx4yG
+         yfDwTjFx/1wLbF8ctD8zyFRJLr9bN8sAKbNCEP1f/RqTs/f+lFrR6GX+AdR+/58TPvJP
+         kCsbAVvLEMX6D5blVhvyUA6pCmbdvipg9iH/iE435/570blbX19wPE7D2/R7+zb3kgWo
+         FBOo+wCV+gMNBdpnseLuFlKRaIlXtCOT8x6bRBTRrS7aJ/zV5b1wpanAccKO3ppRDuom
+         uv+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEbStN00HcKdUJ5O8chSQCd/53jVT3DEbxbp3d8cR8d4RQhYbLI+D/ubhf7ryBN7yn+t6pMo2+WtxQDMxlg+7bn@lists.infradead.org
+X-Gm-Message-State: APuU4Z/g82K+ADyfwVxflzaFlorMBjMGWjMwmslTua+WvIEmQo0TLcM9
+	PWTOtNS4XjMeKuwcFg+FYfblwCZivA56cFMVZUmz8FbMa+AsOIJaXm/R
+X-Gm-Gg: AZFdTZcUcE+WnM6Fcmq6aVMFRxGfczAyM7XB8Ly8AFS5bq68rlvY6bP2q8hQuWi2A5/
+	eMFdkLjlR52cb0sgsP67uc9d4oD77+7vBo8s4pmwRBRN3oC7ffkQ9Zw/by4DjGsLtWBwSSaD5oE
+	xR5unbwqhv1wKFRhI9iMFM5FwEqx3AZyt2hlWBrihLwkFxqB+aEmebCd9E8nwQDqWdN9NrltUes
+	C7DUignm7wba9wbO8O+gQGYbBCY6MTfnG3NCMo7K+xgA4vKBm1ttMOYf9IEdd8UhLEoZCxMWVA0
+	o0DnW4h0cMJK4ptAXYW0086t7Z1Bn4rUtliIVINvm2ero2b8h3jAEdZ/XlNZjLrd9QghioLlQqO
+	GaPTYkPGJu/v6XU/pwZLW+AMiBSrFRmit2Efe0qeJifucCVuSEUDCMWVU5ABgmbgIdVVy3m8AjO
+	0JHqPHh8F7dGZMA4yqdFClJHE4PqBifYnqBJl3u2RtpyZXM8fl+ih9S503uz2EugALTLQ2bYIOq
+	m+4hpMHH2TkPO8oNVe3BWJh5ixpmQXmOh+iAzqdM4PtbUh4WbKIqSzUGgt4Hx+0VqSMgCAIar9t
+	px4D+JmgIxRJITXQX5FNKdQu3+lbpHWOkfo+RIEwcz3MDqVyQi66fQfTrcPWVezVE50EMVKCjtT
+	tPUmiqlpkTeCZYpCG
+X-Received: by 2002:a05:6000:310f:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4cdce7d10c3mr468141f8f.9.1796203319585;
+        Wed, 02 Dec 2026 01:21:59 -0800 (PST)
+Received: from [192.168.15.3] (83.8.143.7.ipv4.supernova.orange.pl. [83.8.143.7])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm64109381f8f.46.2026.12.02.01.21.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:21:59 -0800 (PST)
+Message-ID: <93d0f8f0-7a0f-49d6-a956-b66d75c4167d@gmail.com>
+Date: Wed, 2 Dec 2026 10:21:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me>
-References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Daniele Briguglio <hello@superkali.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1329;
- i=hello@superkali.me; h=from:subject:message-id;
- bh=dufM+jkf6KsWqflChY00izh+RgrxSocLZBrEL1v23U4=;
- b=T7DMX5/sRRxEQtK6UmNxO55f9EwbvvqmKtISRaYIKHSOEy2fmpQCjIO9NhseeBY0lJRBYRb4I
- +egCQ4oovYFD3JZxnEf4c1wv90LxziieZSwkJ1cQthk5geGS6mu6rGf
-X-Developer-Key: i=hello@superkali.me; a=ed25519;
- pk=5tynRWQdL93CDcapJ73FkcCRY2PeBOJOIAoIhRig53U=
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - fr5000-r.dnsiaas.com
-X-AntiAbuse: Original Domain - lists.infradead.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - superkali.me
-X-Get-Message-Sender-Via: fr5000-r.dnsiaas.com: authenticated_id: hello@superkali.me
-X-Authenticated-Sender: fr5000-r.dnsiaas.com: hello@superkali.me
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 15/22] ARM: dts: BCM5301X: WZR-900DHP: specify switch
+To: Rosen Penev <rosenp@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org
+References: <20261121002603.25254-1-rosenp@gmail.com>
+ <20261121002603.25254-16-rosenp@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>
+In-Reply-To: <20261121002603.25254-16-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_012157_693205_91C54ED1 
-X-CRM114-Status: UNSURE (   7.40  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_012203_355985_41D47A90 
+X-CRM114-Status: GOOD (  17.18  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,50 +110,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vdd_gpu_s0 and vdd_npu_s0 are enabled at boot but are not always-on, so
-they get disabled once they have no users. If panthor or rocket probe
-late, or get unbound and bound again, the power domain is then enabled
-before its regulator, which can hang the system.
+W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
+> Add labels to clarify which port is what.
+> 
+> Use port 5 (gmac0) as the CPU port. No MAC address is described for the
+> board, so gmac2 would get the SPROM fallback et2macaddr, which these
+> boards do not set, while gmac0 gets et0macaddr.
+> 
+> The port mapping is taken from OpenWrt.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> ---
+>   .../broadcom/bcm47081-buffalo-wzr-900dhp.dts  | 38 +++++++++++++++++++
+>   1 file changed, 38 insertions(+)
+> 
+> diff --git a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+> index 7655e4ff2d1c..6cb27ea2dd94 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+> +++ b/arch/arm/boot/dts/broadcom/bcm47081-buffalo-wzr-900dhp.dts
+> @@ -107,3 +107,41 @@ button-restart {
+>   &usb3_phy {
+>   	status = "okay";
+>   };
+> +
+> +&srab {
+> +	status = "okay";
+> +
+> +	ports {
+> +		port@0 {
+> +			label = "lan1";
+> +		};
+> +
+> +		port@1 {
+> +			label = "lan2";
+> +		};
+> +
+> +		port@2 {
+> +			label = "lan3";
+> +		};
+> +
+> +		port@3 {
+> +			label = "lan4";
+> +		};
+> +
+> +		port@4 {
+> +			label = "wan";
+> +		};
+> +
+> +		port@5 {
+> +			label = "cpu";
+> +		};
 
-Commit f94500eb7328 ("arm64: dts: rockchip: Add GPU power domain
-regulator dependency for RK3588") fixed this for the RK3588 boards of
-that time, and the boards that enable the NPU do the same for pd_npu.
-The YY3588 came later and missed both, so add the two domain supplies.
+This is incorrect, please see commit 2cb156debfa4 ("ARM: dts: BCM5301X: drop pointless "cpu" labels from switch CPU ports").
 
-Fixes: 66f407e2c3b9 ("arm64: dts: rockchip: Add Youyeetoo YY3588")
-Signed-off-by: Daniele Briguglio <hello@superkali.me>
----
- arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-index dd1f78a4a3e7..dcb913cbc280 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-@@ -603,6 +603,14 @@ &pcie3x4 {
- 	status = "okay";
- };
- 
-+&pd_gpu {
-+	domain-supply = <&vdd_gpu_s0>;
-+};
-+
-+&pd_npu {
-+	domain-supply = <&vdd_npu_s0>;
-+};
-+
- &pinctrl {
- 	hdmirx {
- 		hdmirx_5v_det: hdmirx-5v-det {
+> +
+> +		port@7 {
+> +			status = "disabled";
+> +		};
+> +
+> +		port@8 {
+> +			status = "disabled";
+> +		};
 
--- 
-2.47.3
+Same issue as in my reply to PATCH 1/22.
+
+
+> +	};
+> +};
 
 
