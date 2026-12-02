@@ -2,72 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897C6606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 20:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7988B606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 20:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B2kEwopA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/ZlAMkC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Iwjt8VBX;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=oKwSQrIN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=; b=B2kEwopAMrUJoK
-	ufmuViU0hPk8ZH/PJzTftJu7xK0QJEk9WJgrd35TActq/wtwr8gtG1b4x5MQQF37irntLy4LqCOzk
-	U2Qg7anOmJ8P1t5isbaSBfROWmYFdjF4S3JXKKID4jIBiIDjy/MTHG5EagL9dIelW8uGw/kq6BrS5
-	XiV9jiVCJZFmSrP/LKHQVdbF15J15StINBH4NBwYLIGWJz3Au1qarJq/dsUzVM4l9K0g3Nnufz0xf
-	2aelsALIZ7g8FTpknPPyd2HVSda4jXuqyotiEgKVeFLYy3aYRb9KXny1s9D1CXGnlD6k2ICJDpi4U
-	4KjW1I5FXQ7qQ8CTNlVw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2U8SEvKvkb8BkmGR/G14boGx3Nw9GIREgyfevR3NBuU=; b=Iwjt8VBXtHIbQeDqBURk/84MnX
+	Ce/bPP2wQo8s8gjsP2jC1yySHqXxSIQeR9lc1gOC7tyu4mopXiwopjsAutR+Ybt/cHjwKa39MawIU
+	dSA8k8wSa+gZyakUaP/TvgRNRcw8rR+JtxnfxnbeKTY5grEqJJjpkVOYehX0e33nF+MIL4dk9cpVx
+	zlOJ0Hi5DqBWvU3xXzCLmZ1Dux1hNI3NfEcyuwoa4IgTywiTNUM0EZaWleSUWTN95e8ExbpIBVpxr
+	8r7W2V01ixG0qwghSDaBYB27mTgEN1coZTnlOAhTapA1rLAQOkVLEVHh3gIY5UaxCVJZe4GaBvsfL
+	KtlR6UaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqr6-0000000CicM-1h3c;
-	Wed, 02 Dec 2026 20:23:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYqs4-0000000CiyB-2REw;
+	Wed, 02 Dec 2026 20:24:08 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYqr5-0000000Ciaw-01yq
+	id 1xYqs1-0000000Cix6-3T1d
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 20:23:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BF8F445913;
-	Wed,  2 Dec 2026 20:23:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A581F0089F;
-	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242986;
-	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/ZlAMkCgy/VDw0KvlYAj8bioiclqLj4qNGC6+dKpAMZSFdHmWTzaYnLZvnlEraSE
-	 EPl8kZTn0FXR2mkEClAbTuWmmPmM+MRvZjo15ct1/Q+sRRutwujamNQXEm1zYhC1DX
-	 OSOcyHd4XXTeUsceeXbezJfQLvDAGR1JXADQ/3AP8qw7zMiLLmHPE4DD2zrrcwoXCL
-	 Fk4Oc6v/Mv73xiskh+olrQ1WAC5toP/SIdOJfBLPm1Wu+awUP5Hz7Wba7mZlPk0HB8
-	 KIxpiEimctPr/owTtT2//74Csl0wId62oTXlL7VHHJV6esw9nyKMGQz5WFgZIJP24h
-	 sDHXAx+tDpbwA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	dmitry pervushin <dpervushin@embeddedalley.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rtc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Peter Hartley <peter.hartley@sigmatel.com>,
-	Wim Van Sebroeck <wim@iguana.be>,
-	Wolfram Sang <wsa@kernel.org>
-Subject: [PATCH v2 07/10] rtc: stmp3xxx: unregister child watchdog platform device on unbind
-Date: Wed,  2 Dec 2026 20:22:36 +0000
-Message-ID: <e055dc62e1d7f3a802d0373bee59fcdfc2cfdade.1796242916.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796242916.git.lee@kernel.org>
-References: <cover.1796242916.git.lee@kernel.org>
+	Wed, 02 Dec 2026 20:24:07 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d9j2yM6Spt9U6jGb/V1yXGfUGu7MCn6UtzBlxRH376+WfiW3ASQVG3W3NQRGRe4GuPIcJ9FQlA2WlUv6Lpq+RN0c8CuOA/CXnQN3Nf/s3vSl1Aw8gfxrWCP6MgdVR0PJZowLzbY98nNA+suPqTUEDqJ19/0vKgy5Yez44otVbkSjeJXFMx3//Vl+nvLxmJCEKnvNodJfuJX2nkEeSvM1aroG2zkL3aMwLhrtdTeVdTZ+8q9xru/MZ6HWWms/GsmWqNmuN7eUGAuU143HA/4ldgsKzZulOFIO2x5xS/OI0NIoJ620q7SO3D6eLiahI5fBEgLN/aY5nYBqfK30wYhZJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2U8SEvKvkb8BkmGR/G14boGx3Nw9GIREgyfevR3NBuU=;
+ b=PAig5e4Xa+BWMmhq3qiZEyvrPr05qZZxBlcSB6q5Q5Vn0gip3SYnMR/YS71rVuJVqhd47aZtbMPc1B4x30luzyZPFqvgwFGubha/OSaOtQ1Zjcg5gl+F7r2dhQb3hiyB4LvVxkdj9KuKJE/Z/DS7OAFl+RyyYEBFOyRZJzEUB+7RybVttt7jX4hHLQvMmcUbmIpj8l3JPP7x08BJ+pTaIXTfzO9Vt2vAfe85pwmkmQvMudjjE8S/0xYAQb02y/nirYeRdVnpmGoiLZpY6a649YSAcNmO2tL6WQ4WaG1677zejZAzrZ13un+cFIhJUl3GI/pvaNmn1B7C8zx91Dtbrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2U8SEvKvkb8BkmGR/G14boGx3Nw9GIREgyfevR3NBuU=;
+ b=oKwSQrIN4jXqKS8pFZqw3ZRvO1dWIzmONpvMq/SCsZU/7LUJ72Ej4Bz6zUkhXnoqN0az8y8yAkAMpzBnZcfuyOTmDoNHzeCettoauBZibuhMeASG8JKSYxd3fSF3VSUs0/G1tn2bi3bgDZvsx5q7jt2C76vaf0L+d0kleVybA4UfZqVmGPVj9XDZntpVKNsEq+y3AvVESCWaHGN1HkOrS/rWmw0AA6ZNa7Ein1/I7GJttIUpC3/PKa2uoKt2NwlxJFAKTIe+X0xyLRosfjA9rl+aJgTLm+GFyTDcqAxzesalcuO6NzONIx2M2fx2YCTqZfoCziGJBJ1IgDRVMWgvaQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS5PR04MB11468.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec
+ 2026 20:24:00 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:24:00 +0000
+Date: Wed, 2 Dec 2026 14:23:50 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Georgi Djakov <djakov@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-pm@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] interconnect: imx: Hold a device reference for main
+ NoC QoS
+Message-ID: <axB-VsIzdHW4FnrM@SMW015318>
+References: <179614499784.318.14935344223464085211.imx-icc-v2@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179614499784.318.14935344223464085211.imx-icc-v2@gmail.com>
+X-ClientProxiedBy: PH7P221CA0003.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:32a::33) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS5PR04MB11468:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b6fe165c-f52f-4944-9076-c417aca0af8d
+request-id: 34bfe0eb-b318-4fab-ebe4-08df50b23357
+X-MS-Office365-Filtering-Correlation-Id: 34bfe0eb-b318-4fab-ebe4-08df50b23357
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: VzQ5lleeuiII6HYr32rx4PqClxsqjRGXwx9ZtBydjD6H5nVQ8Lm3XPZZX4qZ2fPI9l0AuXOU/K21/y9ZAhR4kwKyAT/SbXpj0KaIEERv70EPhkdVY2uJk3nN3NpLA4+vuKCw2pe2fwvcZRt2N9m5o8w+hcmofzHmXws9Zmq+SVvl5xsSvgVHkS+ji9EL9kzSvmoimDE5pjoTNAjs05Ml8aOxd/AAqXDalKXTdEeayymiJqRRw1/BoHOHMQw2biPIQT93yxtvHbsUfLhdVCGucQeTwb+DVcpX9id9FUxjbE16T70Ix1zHW8kBA6AtfkaL3jPihqMc+bUKHUBc4xqa6oomXzv8BM/FlYNvpBaRGlpGGIpxKYl5o8+HHPgCmZXuL3fDAs9ue2Ot1JncbvGgFtGDp4wSpCremnJ35XzIJqMT3sloDaLE9+Uldd73o40X7q+zhriPA9MhMiJvj9+0QVkUDHYsK1cHRpDBl0coWq3JG61EQcf4WeCGGE25TGPZzkQgBWOgN4QYl3JwKjEaC9TBdl7YKFWp1zqhRWeF+JEQAaVSmTHIsdJl4aVlm2due2npk5h3NrPwt2XB5BOg56WfdaXJavNNn7K+p82j5oENm4ENU56r0wZHMuvsQam/
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/LSXJf0pqPFQGqSII8l6tUX1+mSTtnqQhdp7D/ss2tZ+0wyO+WdzTabvEQv5?=
+ =?us-ascii?Q?kkIJtWmbtIgWvmiLc8a1g3NRcXjZNzpJJOwvo1c0jdatFfPqwdJ2AC32X0Le?=
+ =?us-ascii?Q?W0UJWS2qwL+/E68bdyJESWD2moSxYonGX2JeGIqkhhVRfxpIP8xJ0iQwK1lB?=
+ =?us-ascii?Q?H2dBGcOM1K4Cw317ln3cplHNrrv+mXJUAJyL3CdtxoE1yoQ0Q0yId4YzMJ5f?=
+ =?us-ascii?Q?BsNWRV1X6izgsWEyyTbS9K+9a6D+nF+gSu1/oSiZMl5ftLcAq/3yPSH6Nqp4?=
+ =?us-ascii?Q?1Jh6MiElwtTkQvHoawoE4irCK9hTOMbT+p7Bs9V/XYwinRZZsTjjrcVQylWh?=
+ =?us-ascii?Q?enNVt2d+eTm/zkkHxuR2Yf0xPd8OJ0UF7XhdGBbUAhUWZrC7WgnjAgB4BIjM?=
+ =?us-ascii?Q?8d+jk8Y5WFH4ErbjvShlraPe2YX1WSSU0YgF6KHIRSAPtslaf+Y+Q6kLSbmw?=
+ =?us-ascii?Q?khs4nVV7EnN3igF9MdAjYAWXWawfqEXgOvBzruVWz+YL6z4kxxQftdY0YjvF?=
+ =?us-ascii?Q?k0YckCX4V3en564REIvooaQfhx1BM9ufzgI6HZCprYNAbSjRsJpJYcwdHPNG?=
+ =?us-ascii?Q?aeGnBJVVWIzgniwdniAlQHJ/guhwF4F+EFKdgGX5LFp3RnI7cUOKpQPDhIh3?=
+ =?us-ascii?Q?PDU9YqVZlaeTEkreNh6cbj27jkfGjo7qV4RxwPUWf5VEuvCO1uhRCjC6Z7Iz?=
+ =?us-ascii?Q?/yjFuhBQyEgQ+eDebAcbNclLu1g/eZgEaWI42egJzMIwfYpg4b7JFim+gJWI?=
+ =?us-ascii?Q?XuqsnY4RxWcXGCruX9/Uzuel1klG+en8Mnv17n65Nj5za371952k0cniDpQD?=
+ =?us-ascii?Q?M0lLpvpUnDXXhNWVQXVNEN7y7Zac7cYmchooyNN1SDrE7Dx/xosuSLs0yL3I?=
+ =?us-ascii?Q?I96CTKQt67RVPwRuViN7viKHwObTlWkXVdwX60rIPKtcHwyjk5i/7porv4ZQ?=
+ =?us-ascii?Q?OB5EFqUNFClzgIqIVcgtrMKPfRf2lsMMBMQvvn7VgwKnNsTnmHNyfd8Fqm9X?=
+ =?us-ascii?Q?nr4X7C5gM5Stn3DVuChDvDj3Ji9anKQ0WY1RPr1tljLaYVZxMVHf3v+6VZdD?=
+ =?us-ascii?Q?EeuPxN8WRNhxIhsimKyPoQwLAmeXfstXxD/FNySJY/RGd7m49ix45Z3t7CmB?=
+ =?us-ascii?Q?Wt8Ym2Jo9WJOWMHTTYmc7c17KCrUHijzNJq/I4maAyQTWHHl0gKjN5R2lAHf?=
+ =?us-ascii?Q?Xkfd5HtIFTRMMsO2FLNuW60dCuPdVm2kAT0Ka2CQ5yg356I/Xt6sdlPrOXtt?=
+ =?us-ascii?Q?vFSR0AWfO2XXgI4TR4DJS9qRC/W9W6xjjvcjAZxjAjN1NaNcc+T5kM4+SKom?=
+ =?us-ascii?Q?LRPrCj2Xq3EzSaLMUT8heVWoSs5bHbmqPkCScNU63rZXucpnhRsuNIT4gGD3?=
+ =?us-ascii?Q?QFp4n/qAFbYq+SJQiflQKCmjRSl4QfWiBiT1+LGNWNtbCSZPp9TdDcCYL48X?=
+ =?us-ascii?Q?J1zu1/GhCTJr+5EQin2+IH2jwtaOqs8bRTQl8eIlh3J0McPbHH1NacJMr9y5?=
+ =?us-ascii?Q?R+58FshRL/lLiOOccM3GfF4K6BMoOVjY+zMsalP5UUw/UPvbViG+FZWBaQNU?=
+ =?us-ascii?Q?2FwOJ7Duk1LuSCpTZzXRtz3ZC9TKv8v/KAN1hNZNJ6PDgL6IDtqtksIRamg8?=
+ =?us-ascii?Q?CYGsH4+Ue9zQVKWcQzxtX1shGyu2ZtaMW/a3xqDcGmcMlGPe9QSE4IW95z66?=
+ =?us-ascii?Q?VLrELYqqkFHcwShQnVxZPy9bstZHO9M3eUHnq95TG7danGo2kayBOM/xZj0r?=
+ =?us-ascii?Q?P/raK0eo1irzPZF/W9E3Wr2wRujR+vY+OYVrCoZUEma538QD75vj?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34bfe0eb-b318-4fab-ebe4-08df50b23357
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:24:00.7765
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PJiqjE4zViWh/sDqsFOWImOta+xXT6oA4RjBwAKuTDi8ld+xWLq1XAkqWGBl2AZtFgdr60pyhQPJzG4xE9nYNeEODfljrb4S9jMa2ifxixDrbgYPhLUDOH31nuOhiBYj
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR04MB11468
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261202_122405_897062_78EA425C 
+X-CRM114-Status: GOOD (  18.34  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,100 +140,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-stmp3xxx_wdt_register() creates and registers the child
-"stmp3xxx_rtc_wdt" platform device without tracking or unregistering it
-when the parent RTC driver unbinds, and also assigns static wdt_pdata
-directly to dev.platform_data where platform_device_release() passes it
-to kfree().  After unbind, devres unmaps rtc_data->io and frees
-rtc_data while the parent drvdata is cleared, so subsequent watchdog
-operations or reboot notifications invoking stmp3xxx_wdt_set_timeout()
-dereference torn-down parent state.
+On Wed, Dec 02, 2026 at 03:00:45PM +0800, Yige Jiang wrote:
+> imx_icc_node_destroy() drops the device reference held in qos_dev. For
+> nodes found by of_find_device_by_node(), the lookup supplies that
+> reference. For the main NoC node, imx_icc_node_init_qos() stores the
+> provider device without taking a reference. Removing the provider then
+> drops a reference belonging to another owner.
+>
+> Take a reference to the provider device when assigning it to qos_dev so
+> that both paths own the reference released at teardown.
+>
+> Fixes: f0d8048525d7 ("interconnect: Add imx core driver")
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+> ---
 
-Register the child platform device via platform_device_register_data()
-so its platform data is heap-allocated, and tie
-platform_device_unregister() to the parent device with
-devm_add_action_or_reset() so the watchdog device is torn down before
-parent resources are released.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Fixes: 1a71fb84fda6 ("rtc: stmp3xxx: add wdt-accessor function")
-Closes: https://sashiko.dev/#/bug/linux-4ddbfe9c-a03c-4a01-a3ce-357545121630
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
-
-v1 => v2:
- - No changes
-
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: dmitry pervushin <dpervushin@embeddedalley.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-rtc@vger.kernel.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Peter Hartley <peter.hartley@sigmatel.com>
-Cc: Wim Van Sebroeck <wim@iguana.be>
-Cc: Wolfram Sang <wsa@kernel.org>
-
- drivers/rtc/rtc-stmp3xxx.c | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/rtc/rtc-stmp3xxx.c b/drivers/rtc/rtc-stmp3xxx.c
-index 7afcd14aeee5..98c2f8579689 100644
---- a/drivers/rtc/rtc-stmp3xxx.c
-+++ b/drivers/rtc/rtc-stmp3xxx.c
-@@ -92,24 +92,29 @@ static void stmp3xxx_wdt_set_timeout(struct device *dev, u32 timeout)
- 	}
- }
- 
--static struct stmp3xxx_wdt_pdata wdt_pdata = {
-+static const struct stmp3xxx_wdt_pdata wdt_pdata = {
- 	.wdt_set_timeout = stmp3xxx_wdt_set_timeout,
- };
- 
-+static void stmp3xxx_wdt_unregister(void *data)
-+{
-+	platform_device_unregister(data);
-+}
-+
- static void stmp3xxx_wdt_register(struct platform_device *rtc_pdev)
- {
--	int rc = -1;
--	struct platform_device *wdt_pdev =
--		platform_device_alloc("stmp3xxx_rtc_wdt", rtc_pdev->id);
--
--	if (wdt_pdev) {
--		wdt_pdev->dev.parent = &rtc_pdev->dev;
--		wdt_pdev->dev.platform_data = &wdt_pdata;
--		rc = platform_device_add(wdt_pdev);
--		if (rc)
--			platform_device_put(wdt_pdev);
--	}
-+	struct platform_device *wdt_pdev;
-+	int rc;
- 
-+	wdt_pdev = platform_device_register_data(&rtc_pdev->dev,
-+						 "stmp3xxx_rtc_wdt",
-+						 rtc_pdev->id, &wdt_pdata,
-+						 sizeof(wdt_pdata));
-+	rc = PTR_ERR_OR_ZERO(wdt_pdev);
-+	if (!rc)
-+		rc = devm_add_action_or_reset(&rtc_pdev->dev,
-+					      stmp3xxx_wdt_unregister,
-+					      wdt_pdev);
- 	if (rc)
- 		dev_err(&rtc_pdev->dev,
- 			"failed to register stmp3xxx_rtc_wdt\n");
--- 
-2.56.1.911.g883d8bcb20-goog
-
+> Changes in v2:
+> - Updated the commit message. No code changes.
+>
+> v1: https://lore.kernel.org/r/20261201183829.474c6efd48b8.imx-icc@gmail.com/
+> Review: https://lore.kernel.org/r/aw71FFXhTWEVqUm0@SMW015318/
+>
+>  drivers/interconnect/imx/imx.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/interconnect/imx/imx.c b/drivers/interconnect/imx/imx.c
+> index 9511f80cf041..f930a947a622 100644
+> --- a/drivers/interconnect/imx/imx.c
+> +++ b/drivers/interconnect/imx/imx.c
+> @@ -124,7 +124,7 @@ static int imx_icc_node_init_qos(struct icc_provider *provider,
+>  	struct platform_device *pdev;
+>
+>  	if (adj->main_noc) {
+> -		node_data->qos_dev = dev;
+> +		node_data->qos_dev = get_device(dev);
+>  		dev_dbg(dev, "icc node %s[%d] is main noc itself\n",
+>  			node->name, node->id);
+>  	} else {
+>
 
