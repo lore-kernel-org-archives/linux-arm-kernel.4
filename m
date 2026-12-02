@@ -2,91 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6768606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5D1606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Wed,  2 Dec 2026 15:24:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pTWyqWmj;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tTizn8MC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gmKVZlsy;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=T9v0lbie
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UjTi2WgBuY4K6mA4vz1cuzMKJc9RdTqMDx3SXQKS82c=; b=pTWyqWmjoyGmMu
-	5VbBGj6OOSh3W6SL1qS8nb7AE7YBagQ3YnPZrfJIZPjnc0tN433Ufg4tKZiWzIHAL4DSvINx04C+k
-	APeX4jR+FaZKB8O4ZsBi0kV9NTVQ48HiXwWEkx6ZdLf1ugulRGBm94V92hS6navQecWIAKgw2t9Ig
-	+KJBjlhFxOe4+tlWeeCtKblivMBrlPRiDuzKkAGW8oGEyT2Gm7awRu7zIHcNm0srLOEFpmdmTnlzP
-	4XzIj2Qq0csOZilbZmkZEuhUH3gzZSk2Eh9hk76XHaQGB+h2eQC3wJn8fDPjbgFdqKOkBvoFOeM3T
-	xUn2z7xEDuLZXHAThhvw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+q8N+BQkbTQuLY/z5HitG0AGSpNrmuljZM8vN5LU29g=; b=gmKVZlsyaXA5g3hO4d+jxe/0wO
+	/pYsgfnVTp1R7UWJVfylY4shQFCiyvUwjmiHYq/0IleQ8u7M+1UYU656CDYWcOKPOsXl0BnFoN02T
+	aYVsnkfyyYCd4caPHnCPnEvoHNijkUdkBvyM8hKmVLd9mH4rOUSQqk00iz0d7VztflW7QL596/MJa
+	290YN0hewvfg2qvggf6VMdHqKhiYwNzQunPax3FCypni78hsrJYjs3x/BJ51s7HyWTbgtllO9dnEk
+	HjFT3SXC+Zr9yIFl/RslUrP+j9hQ9q92ZM0rD5PRx95nd0nNn/P+/bLjX9UHbbPMBY1hfyFyLkVV4
+	NMvLZKUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxn-0000000BrGS-1D0W;
-	Wed, 02 Dec 2026 15:09:43 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xYm24-0000000BuCa-2exZ;
+	Wed, 02 Dec 2026 15:14:08 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYlxk-0000000BrCa-3Qxb
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 02 Dec 2026 15:09:42 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1FDD7C01336;
-	Wed,  2 Dec 2026 15:09:50 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1B21F6075F;
-	Wed,  2 Dec 2026 15:09:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 39EFA11EA1BA3;
-	Wed, 02 Dec 2026 16:09:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=UjTi2WgBuY4K6mA4vz1cuzMKJc9RdTqMDx3SXQKS82c=;
-	b=tTizn8MCndwJv9GBjJXI04MkrrSswQEs3xNBYPwyrsjaTutvzPVO6+2OdLIXbCermkw9Zy
-	QGxjlOfUyf8idRsx9aUZ3KK32XRFa6wRMPg/j1tR3w47hPyE6rHtIcP2ekyt9Qtv2BKnDv
-	MESWOWhL5dI3xNHYhCK74JspHBkHFdOuQWyK9+JvEmfJ0cJ7vjBHnqWx/hTCCFr/2zGaGk
-	Pjpr8XiV9pS9EyLj51O2prWhr94rOn0JZMjk5W1gQP6Tk708/5MgfSR6PfBiIUHRh2Dp49
-	mjnoDlLHBFdADTYNcORJq9SyYLig6kQiiF/ziysaWpryrk5YMoJshcOCqie4VA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:08:49 +0100
-Subject: [PATCH v2 04/22] dt-bindings: phy: cadence-torrent: add phy-mode
- constants
+	id 1xYm20-0000000BuAw-2xoO;
+	Wed, 02 Dec 2026 15:14:06 +0000
+X-UUID: fe39245aee6211f1a170bf5142e12a73-20261202
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=+q8N+BQkbTQuLY/z5HitG0AGSpNrmuljZM8vN5LU29g=;
+	b=T9v0lbieQEzl0e6OOI1s+d8pvsuiJGTAaMjyny2WlzdqwVz3b006o5bB0EsJMfujZvIkK/C7BBHMnKTuWItwEICc/roIyUQUdhUddtsySCn8TCF6qReBP8/PKBP4s4WxoWdWBZsgxaHCgOJn4mmXpRwQUF00VAQmffyiBeWuokI=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:94a2f985-e390-4818-92b5-70126a9d705c,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:346ea631-f289-4656-bb36-27baf4489f11,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:99|1,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
+	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: fe39245aee6211f1a170bf5142e12a73-20261202
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+	(envelope-from <jason-jh.lin@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 854601629; Wed, 02 Dec 2026 08:13:56 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 23:13:53 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 2 Dec 2026 23:13:53 +0800
+From: Jason-JH Lin <jason-jh.lin@mediatek.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Matthias Brugger
+	<matthias.bgg@gmail.com>, Roman Vivchar <rva333@protonmail.com>
+CC: Fei Shao <fshao@chromium.org>, Jassi Brar <jassisinghbrar@gmail.com>,
+	Jason-JH Lin <jason-jh.lin@mediatek.com>, Paul-PL Chen
+	<paul-pl.chen@mediatek.com>, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia
+ Wen <olivia.wen@mediatek.com>, Chen-yu Tsai <wenst@chromium.org>,
+	<Project_Global_Chrome_Upstream_Group@mediatek.com>,
+	<linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<linux-arm-kernel@lists.infradead.org>, <stable@vger.kernel.org>
+Subject: [PATCH v2] soc: mediatek: mtk-cmdq: Keep the low address in client_reg->offset
+Date: Wed, 2 Dec 2026 23:11:23 +0800
+Message-ID: <20261202151352.1541964-1-jason-jh.lin@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
- Abhash Kumar Jha <a-kumar2@ti.com>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_070941_024582_9A7E5BD9 
-X-CRM114-Status: GOOD (  11.96  )
+X-CRM114-CacheID: sfid-20261202_071404_756720_F6425F86 
+X-CRM114-Status: GOOD (  21.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,86 +93,126 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the CDNS_TORRENT_MODE_* constants to
-`include/dt-bindings/phy/phy-cadence.h`. They are used by the Cadence
-Torrent PHY driver and referenced by the "cdns,phy-mode" property to
-select an optional configuration for a given PHY standard.
+From: Jason-jh Lin <jason-jh.lin@mediatek.com>
 
-The Torrent PHY supports multiple standards (PCIe, USB, SATA, XAUI,
-SGMII, ...). Some of them expose additional configuration options,
-each encoded as a bit in "cdns,phy-mode":
+The subsys ID of a GCE client stands for bits [31:16] of its register
+address, and the write instruction carries the low 16 bits as the
+offset. cmdq_dev_get_client_reg() parses both from the DT:
+the subsys ID, and the low 16 bits into client_reg->offset, which
+clients add their register offset to before they call pkt_write().
 
-- USB:
-  CDNS_TORRENT_MODE_USB_IO_11V selects the 1.1 V I/O supply voltage
-  (instead of 1.2 V), which affects the TX full-swing magnitude
-  multiplier configuration for the USB TX/RX pad supply.
+cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() work the same way for
+a client without a subsys ID: pa_base replaces the subsys ID and gives
+bits [31:16], and offset gives the low 16 bits.
 
-  CDNS_TORRENT_MODE_USB_G1 limits the link to SuperSpeed Gen 1 (5 Gb/s)
-  instead of Gen 2 (10 Gb/s, SuperSpeed+) to reduce power.
+But the no-subsys path of cmdq_dev_get_client_reg() leaves
+client_reg->offset at 0, so a client that passes
+client_reg->offset + reg_offset like it does with a subsys loses the low
+16 bits of its base. When the base isn't 64K aligned, as the OVLSYS
+display components of some SoCs, the packet writes to
+(base & ~0xffff) + reg_offset and still runs to EOC without error.
 
-- SATA:
-  CDNS_TORRENT_MODE_SATA_LP limits the link to SATA Gen 2 (3 Gb/s)
-  instead of allowing Gen 3 (6 Gb/s), to reduce power.
+Set client_reg->offset to the low 16 bits of the base there, which is
+what the DT holds for a subsys, so that clients can use both paths the
+same way. Document pa_base and offset of the _pa helpers and of struct
+cmdq_client_reg accordingly.
 
-- XAUI:
-  CDNS_TORRENT_MODE_XAUI_LP restricts the link to 1X operation
-  (3.125 Gb/s lane rate), dropping the 2X rate (6.25 Gb/s), again to
-  reduce power.
-
-- SGMII:
-  CDNS_TORRENT_MODE_2500_BASEX overclocks the link to 2500BASE-X
-  (called "SGMII+" in the user guide) instead of 1 Gb/s.
-
-Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+Fixes: 4bf783d8415c ("soc: mediatek: mtk-cmdq: Add pa_base parsing for hardware without subsys ID support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
 ---
- Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 8 ++++++++
- include/dt-bindings/phy/phy-cadence.h                          | 7 +++++++
- 2 files changed, 15 insertions(+)
+Changes in v2:
+- Drop the fold of pa_base + offset in cmdq_pkt_write_pa() and
+  cmdq_pkt_write_mask_pa(), which would break callers that already pass
+  the low 16 bits of the address in offset. Fix the cause in
+  cmdq_dev_get_client_reg() instead, so the title changes as well.
+- Drop the Reviewed-by tags of v1, as the patch is different.
 
-diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-index 827f76e5edba..b91a957ef422 100644
---- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-+++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-@@ -101,6 +101,14 @@ patternProperties:
-         $ref: /schemas/types.yaml#/definitions/uint32
-         enum: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12]
- 
-+      cdns,phy-mode:
-+        description:
-+          Specifies an optional mode of PHY for which the group of PHY lanes is used.
-+          Refer include/dt-bindings/phy/phy-cadence.h for the constants to be used.
-+        $ref: /schemas/types.yaml#/definitions/uint32
-+        enum: [0, 1, 2, 3, 4, 8, 16]
-+        default: 0
-+
-       cdns,num-lanes:
-         description:
-           Number of lanes.
-diff --git a/include/dt-bindings/phy/phy-cadence.h b/include/dt-bindings/phy/phy-cadence.h
-index 0671991208fc..ed2c11b3150d 100644
---- a/include/dt-bindings/phy/phy-cadence.h
-+++ b/include/dt-bindings/phy/phy-cadence.h
-@@ -15,6 +15,13 @@
- #define CDNS_TORRENT_DERIVED_REFCLK	1
- #define CDNS_TORRENT_RECEIVED_REFCLK	2
- 
-+#define CDNS_TORRENT_MODE_NONE		0x00
-+#define CDNS_TORRENT_MODE_USB_G1	0x01
-+#define CDNS_TORRENT_MODE_USB_IO_11V	0x02
-+#define CDNS_TORRENT_MODE_XAUI_LP	0x04
-+#define CDNS_TORRENT_MODE_SATA_LP	0x08
-+#define CDNS_TORRENT_MODE_2500_BASEX	0x10
-+
- /* Sierra */
- #define CDNS_SIERRA_PLL_CMNLC		0
- #define CDNS_SIERRA_PLL_CMNLC1		1
+v1: https://lore.kernel.org/all/20261201112523.643035-1-jason-jh.lin@mediatek.com/
 
+ drivers/soc/mediatek/mtk-cmdq-helper.c |  7 +++++++
+ include/linux/soc/mediatek/mtk-cmdq.h  | 23 +++++++++++++++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/soc/mediatek/mtk-cmdq-helper.c b/drivers/soc/mediatek/mtk-cmdq-helper.c
+index fb82f2a85a21..22f179b37b6b 100644
+--- a/drivers/soc/mediatek/mtk-cmdq-helper.c
++++ b/drivers/soc/mediatek/mtk-cmdq-helper.c
+@@ -9,6 +9,7 @@
+ #include <linux/mailbox_controller.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
++#include <linux/wordpart.h>
+ #include <linux/soc/mediatek/mtk-cmdq.h>
+ 
+ #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
+@@ -104,6 +105,12 @@ int cmdq_dev_get_client_reg(struct device *dev,
+ 		client_reg->pkt_write = cmdq_pkt_write_pa;
+ 		client_reg->pkt_write_mask = cmdq_pkt_write_mask_pa;
+ 
++		/*
++		 * Keep the low 16 bits of the base, as the DT does for a
++		 * subsys, because the base isn't always 64K aligned.
++		 */
++		client_reg->offset = lower_16_bits(res.start);
++
+ 		return 0;
+ 	}
+ 
+diff --git a/include/linux/soc/mediatek/mtk-cmdq.h b/include/linux/soc/mediatek/mtk-cmdq.h
+index 03bb85462566..73024fd705bc 100644
+--- a/include/linux/soc/mediatek/mtk-cmdq.h
++++ b/include/linux/soc/mediatek/mtk-cmdq.h
+@@ -52,6 +52,17 @@ struct cmdq_operand {
+ 	};
+ };
+ 
++/**
++ * struct cmdq_client_reg - GCE client register information from the DT
++ * @subsys:	the CMDQ sub system code, CMDQ_SUBSYS_INVALID if there is none
++ * @pa_base:	the physical address of the client registers, only its bits [31:16]
++ *		are used, as the subsys ID stands for them
++ * @offset:	the low 16 bits of @pa_base. Add the register offset to it to
++ *		get the offset argument of @pkt_write and @pkt_write_mask
++ * @size:	the size of the client registers
++ * @pkt_write:	cmdq_pkt_write_subsys() or cmdq_pkt_write_pa()
++ * @pkt_write_mask: cmdq_pkt_write_mask_subsys() or cmdq_pkt_write_mask_pa()
++ */
+ struct cmdq_client_reg {
+ 	u8 subsys;
+ 	phys_addr_t pa_base;
+@@ -139,8 +150,10 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u32 value);
+  * cmdq_pkt_write_pa() - append write command to the CMDQ packet with pa_base
+  * @pkt:	the CMDQ packet
+  * @subsys:	unused parameter
+- * @pa_base:	the physical address base of the hardware register
+- * @offset:	register offset from CMDQ sub system
++ * @pa_base:	the physical address of the hardware register, only its bits
++ *		[31:16] are used, as the subsys ID stands for them
++ * @offset:	the low 16 bits of the register address, as for the subsys
++ *		variant
+  * @value:	the specified target register value
+  *
+  * Return: 0 for success; else the error code is returned
+@@ -178,8 +191,10 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 subsys,
+  * cmdq_pkt_write_mask_pa() - append write command with mask to the CMDQ packet with pa
+  * @pkt:	the CMDQ packet
+  * @subsys:	unused parameter
+- * @pa_base:	the physical address base of the hardware register
+- * @offset:	register offset from CMDQ sub system
++ * @pa_base:	the physical address of the hardware register, only its bits
++ *		[31:16] are used, as the subsys ID stands for them
++ * @offset:	the low 16 bits of the register address, as for the subsys
++ *		variant
+  * @value:	the specified target register value
+  * @mask:	the specified target register mask
+  *
 -- 
-2.56.1
+2.43.0
 
 
