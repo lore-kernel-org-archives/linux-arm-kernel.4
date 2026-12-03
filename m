@@ -2,75 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4586606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 06:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854C1606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 06:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fZeY2nGE;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=T8U9Ihcq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dfgOc690;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:References:In-Reply-To:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3CrYVoU3zFvqVscIbBNpIR9hMplk05KipIzTfhQmqdk=; b=fZeY2nGE5l9x3y
-	NW3mIqoP1H+6BOWuvFdISuS9CISohxDdcHil3ig2L9vtMHtzbm501idwYKjrjNJlPxr9VvsDq9Gfk
-	mYHCsf8behKjzJwNT1Umho8CI1n1OHHz+fpt9YUEjReLoZTIIXNJh7N822jPNv6PqmDMxJlgZ+xhI
-	QLygYDWgDCnMG8gBfprm/y/FzCWZCzqdPf75PzDkQEc9Mmy2xBoSCtUZl80R13B+GGnsHqtDegYbJ
-	Pc3jWv6a9I1LvpvAPwNTBm911g6KriC0r9kTBBTsdC/SDjYf4LHxODWgIeLpQMudfRD7v5ECUTgU9
-	YR8yoc6fZLKw/H6HWRGg==;
+	List-Owner; bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=; b=dfgOc690ABL/5q
+	0Qo0L0EZGRzpSrQaDyQfF3FpHRcTDf3W75jBApHSNlr21Dm/2UkjogY0SVs8gICNs4UdBJcuTr22b
+	wbdCQgqp/gXkQzIFg6J7oGbDTQ0ZnDH+SdsLsrwVW90CCrM02SucIJv4+m460u/lN3l4V6vKL++cW
+	V69kBwUMFffBgtrIN19jHO1WporRTzan86bFUpKxDbOiPgWOExyCEFPZT36qrBKw3rISMSLWmPH6E
+	AR6MeY0T3GUad9UJtZobXuCbdv21vi8Vh9yPq6BsoXUJhQK6NmAx0ACJj/Jj8kBQBxd9Y0/qwThR7
+	JphHx0kMqy6AQB/+ncvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0cq-0000000DhGa-2P0V;
-	Thu, 03 Dec 2026 06:49:04 +0000
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0cn-0000000DhCQ-0WAJ;
-	Thu, 03 Dec 2026 06:49:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=3CrYVoU3zFvqVscIbBNpIR9hMplk05KipI
-	zTfhQmqdk=; b=T8U9IhcqxSbX7bjKxrUAIVKwWkfBNBDEgzkQSmqRICW8eZmZ6P
-	Qj3TpxTQpt78tjulkcH+KrIgmCyojXZZkR4/UmZYIUs1zxToYLch0+hKAC63jF1n
-	T8m9Gs1BaRys0dzYa4qS6wN6nk0py1lPbaQvqXzlXg98sDQJiSoTxDh7I=
-Received: from mt7530_v2_final_04.eml (unknown [58.206.202.11])
-	by web4 (Coremail) with SMTP id ywQGZQAn5QLREBFrn3J4Ag--.16173S2;
-	Thu, 03 Dec 2026 14:48:49 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Chester A. Unal <chester.a.unal@arinc9.com>, Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
-Cc: David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 4/5] net: dsa: mt7530: disable regulators on setup failure
-Date: Thu, 03 Dec 2026 14:48:23 +0800
-In-Reply-To: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
-References: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
-Message-ID: <179628050300.1224.1593272316374071708@mail.zgclab.edu.cn>
+	id 1xZ0dZ-0000000Dhir-2XnB;
+	Thu, 03 Dec 2026 06:49:49 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ0dY-0000000Dhhn-0rUC
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 06:49:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7D02561DE0
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136B91F00934
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796280587;
+	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Zl4LxSjM+sqt7uBGElj38ej6U4fbhItNp0ExhK/agkd9ceqHddUtdcYCjwcTrs10N
+	 6zPcEBETEycoh2SnaFXknsip6bg251q1lzHoTT/6+xDQqHiXFDLrYT7Ia7FPAHhEq+
+	 cWU9unAgcHiFVqVcxVnH82NvZsBfIRzjARHsk49q6YcRyL1Yuc9KwwDXKDFMKCqXYh
+	 yrJ4VTRjW7RqX4S22N01MMYzOGAapoZuE9YRTfmru1LHzX//mKrZh7AuVUnWOSVmg7
+	 ZH75rnveoeS4p8bIMKM6e6KPH+NVAp/I5Sgp8HrCy5SJn6OvQztzU3ArRcgnsvIIt9
+	 YEpIHsBirfvBA==
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-91ebf4cd218so122375616d6.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 22:49:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFeuAgpK23Rg4fkA0uuBg21iasorlePSJ3hxZ4CBTQomToXYRf6WXzKI8owkAYtQmjIeyz/DJpoa4FX4li0r+qJ@lists.infradead.org
+X-Gm-Message-State: APuU4Z+/wI+4rP95B8o7AISUv4Hvo9+rT2oDvSWeHNxF2/PAdGRZrAGD
+	szUZBm67biUZCbpOQ5lE2e11H8TxZqqUOkZvaZXmiG595813FOOglE6TdL51gp+5yRJcu7PdJDZ
+	rjE6CAlE9uVLiUVf7Jz3TRMAPWZDobwI=
+X-Received: by 2002:a05:6214:495:b0:921:230d:4aeb with SMTP id
+ 6a1803df08f44-9213497c411mr830253406d6.3.1796280586255; Wed, 02 Dec 2026
+ 22:49:46 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ywQGZQAn5QLREBFrn3J4Ag--.16173S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCFWkuF1rCr4kKFWUWr18AFb_yoW5XFykpF
-	W7uas5tryvqFyFga4qyr47Xas0yrWxG347Ka9Fk390yw4FyF4qyr18tFyFvF1fKF4kJw43
-	A39xAF1ruFWkuaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r
-	1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r47Mx
-	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8
-	Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
-	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07br-ewUUUUU=
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgQKD2sQnNHwowAAsm
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_224901_481134_148E5D2C 
-X-CRM114-Status: GOOD (  12.70  )
-X-Spam-Score: -2.8 (--)
+References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
+ <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
+In-Reply-To: <undine-1796261589185057774-8ff3144da289638c@undined.local>
+From: Song Liu <song@kernel.org>
+Date: Wed, 2 Dec 2026 22:49:34 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+X-Gm-Features: Aa3M54q6jR9x-lACfgwhVAjFNHY_u_nV6eO9coevV2Uavf09HAZDX2CQkuA5pPc
+Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
+Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
+	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
+	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
+	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
+	kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,110 +87,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Once the core and io regulators have been enabled, every later failure
-in mt7530_setup() returned without disabling them, leaving the rails
-enabled and making the regulator core warn when devres later puts an
-enabled regulator.
+On Wed, Dec 2, 2026 at 6:33=E2=80=AFPM Masami Hiramatsu (Google)
+<mhiramat@kernel.org> wrote:
+>
+> On Wed, 2 Dec 2026 12:11:50 -0500, Steven Rostedt <rostedt@goodmis.org> w=
+rote:
+> > On Wed, 02 Dec 2026 22:49:41 +0900
+> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> >
+> > > More importantly, there is a structural maintainability problem.
+> > > It is impossible to know in advance whether a `static inline` helper
+> > > function will actually be inlined or generated as standalone code.
+> > > Unlike `noinstr` on x86, there is no compile-time check tool
+> > > (such as objtool) detecting - across different architectures -
+> > > calls from a function marked `notrace` to a function that is
+> > > traceable.
+> > >
+> > > So, I am opposed to making global semantic changes before such tools
+> > > are in place.
+> >
+> > Could simply add a config to make all inline nops. If you really need
+> > something inlined, you use __always_inline.
+>
+> As David mentioned, depends on the optimization level, normal
+> "static" functions can be inlined silently. Maybe what Song need is
+> a config option to set "-fno-inline". :(
 
-Route those failure paths to a common error label that disables both
-regulators, and disable the already enabled core regulator if enabling
-the io regulator fails.
+Static functions being inlined silently is not an issue for livepatch.
+The binary diff algorithm will figure out which function(s) really need
+livepatching.
 
-Fixes: b8f126a8d543 ("net-next: dsa: add dsa support for Mediatek MT7530 switch")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
----
- drivers/net/dsa/mt7530.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+The issue is "inline annotation" plus "not inlined" (compiler decision)
+means not livepatch-able. The proposed fix is to make inline
+annotation does NOT automatically include "notrace".
 
-diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index e784123fb79c..1ae0ca278969 100644
---- a/drivers/net/dsa/mt7530.c
-+++ b/drivers/net/dsa/mt7530.c
-@@ -2444,6 +2444,7 @@ mt7530_setup(struct dsa_switch *ds)
- 		if (ret < 0) {
- 			dev_err(priv->dev, "Failed to enable io pwr: %d\n",
- 				ret);
-+			regulator_disable(priv->core_pwr);
- 			return ret;
- 		}
- 	}
-@@ -2466,20 +2467,22 @@ mt7530_setup(struct dsa_switch *ds)
- 				       val != 0, 20, 1000000);
- 	if (ret < 0) {
- 		dev_err(priv->dev, "reset timeout\n");
--		return ret;
-+		goto err_disable_pwrs;
- 	}
- 
- 	regmap_read(priv->regmap, MT7530_CREV, &id);
- 	id = FIELD_GET(CHIP_NAME_MASK, id);
- 	if (id != MT7530_ID) {
- 		dev_err(priv->dev, "chip %x can't be supported\n", id);
--		return -ENODEV;
-+		ret = -ENODEV;
-+		goto err_disable_pwrs;
- 	}
- 
- 	if ((val & MT7530_XTAL_MASK) == MT7530_XTAL_20MHZ) {
- 		dev_err(priv->dev,
- 			"MT7530 with a 20MHz XTAL is not supported!\n");
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto err_disable_pwrs;
- 	}
- 
- 	/* Reset the switch through internal reset */
-@@ -2546,7 +2549,7 @@ mt7530_setup(struct dsa_switch *ds)
- 	/* Setup VLAN ID 0 for VLAN-unaware bridges */
- 	ret = mt7530_setup_vlan0(priv);
- 	if (ret)
--		return ret;
-+		goto err_disable_pwrs;
- 
- 	/* Check for PHY muxing on port 5 */
- 	if (dsa_is_unused_port(ds, 5)) {
-@@ -2573,7 +2576,7 @@ mt7530_setup(struct dsa_switch *ds)
- 				if (ret && ret != -ENODEV) {
- 					of_node_put(mac_np);
- 					of_node_put(phy_node);
--					return ret;
-+					goto err_disable_pwrs;
- 				}
- 				id = of_mdio_parse_addr(ds->dev, phy_node);
- 				if (id == 0)
-@@ -2597,17 +2600,22 @@ mt7530_setup(struct dsa_switch *ds)
- 	/* Flush the FDB table */
- 	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
- 	if (ret < 0)
--		return ret;
-+		goto err_disable_pwrs;
- 
- #ifdef CONFIG_GPIOLIB
- 	if (of_property_read_bool(priv->dev->of_node, "gpio-controller")) {
- 		ret = mt7530_setup_gpio(priv);
- 		if (ret)
--			return ret;
-+			goto err_disable_pwrs;
- 	}
- #endif /* CONFIG_GPIOLIB */
- 
- 	return 0;
-+
-+err_disable_pwrs:
-+	mt7530_disable_pwrs(priv);
-+
-+	return ret;
- }
- 
- static int
+Does this make sense?
 
+Thanks,
+Song
 
