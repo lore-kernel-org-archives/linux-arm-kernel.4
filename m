@@ -2,103 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F29606A6AC
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:16:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021E7606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CXfc6B2e;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TgfEiYCj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iRrPLg3m;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWroeZut
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4CxACTwRGNdSHKQLsBOJtdmNmvedi450YuzlwPjVEzo=; b=CXfc6B2eIsOFal
-	H5chC6Pa2Fey9L8Md6i1QfSwnmYivniY+ZCtn34PhrS6BaH+d0qyEVJ7cNNdHDhE0dOnkLfQm99T/
-	pB+sfT8Al+AYyt+OGCUhVLDyom0j5lG/fCmHC34//4hNjD2j7MzyOszNqXukkTbte2+QZOCQSxydX
-	rS7Pzza72YEet0RVxh6boBPIdzHQERq+b8JA9Wdg2tQD6MDIpZtvUZy/SF8aupx6XJ6cRfAF0l/Xy
-	nbO4xaXgy6ZrHenrIAn3TWMaCUznPKuBpBZcjDEYDBNRvwKo7Z+ETGzN+3Xkb4xv/yeooVux47vG9
-	hIFyS4CPPtQcnSrQta9w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=P5Ep9htVu4cJXTRDVnqRDWWE0NfdQwPiihvyOHvQ55A=; b=iRrPLg3mk0Gz0Xv0b4om/aWa7J
+	FPxGbXTkeZjTBX7eqmPrAS7dbjh8zL9p7AcI5uY7Eu+M5Uo08XlUTHBt/qEfAkia7I4CGqL22Juov
+	7qfLZfMng+5OzDgg/ukgcyxrN/Pp+ymA6Too+xNmMWKZZ0aQohXUtyCi0mzxtb6prdJj6FWOxLxRd
+	QiKlihbMv6jmdXCOGM8dXHmechq/r3sXOz7YHA9jENPPNr0vGnZiGgTvTMxesxiRq1Effe7lVP9jB
+	JQtqZiRmG7YgdrHu1Ej5cy8G/Qt8FhNw8Xo2uWp+FwiocE33q/BRA6qZPk7NMF71nrXVGTRub5JcX
+	/yIdT5ZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2v7-0000000DxiZ-3jJS;
-	Thu, 03 Dec 2026 09:16:05 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xZ2v9-0000000Dxj8-47eP;
+	Thu, 03 Dec 2026 09:16:07 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2ur-0000000Dxfj-1vfh
+	id 1xZ2v0-0000000Dxhu-1ghb
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 09:15:54 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so73513785e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 01:15:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796289347; x=1796894147; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4CxACTwRGNdSHKQLsBOJtdmNmvedi450YuzlwPjVEzo=;
-        b=TgfEiYCjVtJIDBVsOX0shCSxhJRxmwaGSJdhSIXb1zpP/j5rihG7clmnE7l0TFCXta
-         vaXcMym7vA70oWYir7yTY2a1+42WGXXstJzqvU9mWsWpkyPTWGPjx3eKhHffi9o62gZC
-         KG8aGs8TMTMhVCofVMNveF4M/BqpsMtW+YJVDwtFDN08bTJvWBldQnUbl/HUhEY0uxb6
-         foXHBL07HopmiYP9DVQHFHIR+mUYyp6SBK9CpT0T+podF14Ji/WniXfi6VwI81ilsYYz
-         GBo9Ij7B1Ykbm03O1yVd0xNhy2l+M3h0CCLuAOHgA7oCUSHeNqg1nfxLNTLTW1RE7ip+
-         J3FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796289347; x=1796894147;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4CxACTwRGNdSHKQLsBOJtdmNmvedi450YuzlwPjVEzo=;
-        b=soPbXsQLjxoop+PtAr1NBCim9c+ovKhHIqyIt7DbdTfEBzptI8KEfO2sseQz8xFPMv
-         ah7NzDb8Q6c9aV65t7XS3zkj+G/6glVKCIzSFtB6rlwseGtEAz3YTHWEDr61vCQHVANM
-         J7ZBuhwg/mcJgPYjFON4guVFT42rNfHrPdV/0fdnX1JdORlO15AYhnW65Tls4PNGQQ/e
-         uSpEiOwGnsUM7VXNFGHIKUM2xTllM1RAYvLLc1lnI0VR6DK+1S2ampXaQP55M8Pu4uXB
-         PBF/cjvDGKuVaTpjLgHih5FTNC87qfaq1WtqkE5M/FCYUs6zQwuqnn1IEfiN4fNVGpJh
-         myTQ==
-X-Forwarded-Encrypted: i=1; AL+hErENEnfvCiAR8o4tcryowUl2DOu7O8mG1wrqNDMSfLUvjuVIg080gPr1020QO3wJg0YB4tzCDtMc8TY2ddtJkYG2@lists.infradead.org
-X-Gm-Message-State: APuU4Z8+d3bIAKk/35F5poDoIwaHK25crSfoetHG79SCRBFTg05crTcJ
-	MIZMQ22rAUwYJUijjipTWJgkndjM3C6tLRR5juFTXBFHh3eTxkLDqpaF
-X-Gm-Gg: AZFdTZeRHT14Rljobh8B4rzFKbQk5M7RoWZpKwZAyCu/TyCKBD+rDOGPK03Igq5ESLS
-	uaovRghnQMqcWztvI5mwH8ujXw4Xvq49ejgHV+Db8q96bT2zc9wNknsr2df6VDqm1/P6ZPDsr2e
-	W8K/HCVe4BdvubvZqFVvYDe6+5MMIQr9bbtOKXkcaTGDdWMQjke84resxUtNQxqDIT3lkrd8IxV
-	FKh3AmMCgCElPdTt1ODew4Knq2SzfTIJCDcXFBiYb/1BQ7sXwnMNdMkSFqI/GvExGa53uCytNtf
-	tm5KYPH//6eoxP0kqfc7ynimPnBeRlnqGvJO9nmKmdqERTrsexngo2k07bKxY4faGSPUcPa4bBh
-	6N3y+GDTU3seYRHH8NgSiYbfIaDeroXgah0Gua8dngZz0MDTtjSG/b9ze6jX4NOuPfhSswsiZui
-	X8Wmtyq6k7jMMsuZAzufKpouYV3u2ekUIrnKLr9mjizkCeHWp0xT9JYlOs8AOw4ZQga9HXHrNV1
-	+unzU/7cCVOpsNzYFlWcvGnX+NfjXpYJtpYX4VawbLoK24sgMkRSMH/L5fbISKbJ+Upiq+HpAEN
-	ZNJ0echPKPLREZ7vEpbcir0UEUrmpzMcniIi3vIQ6HZnDkFsMXsUO9gdHNTprqXJ
-X-Received: by 2002:a05:600c:3b8a:b0:4a3:59c9:a754 with SMTP id 5b1f17b1804b1-4bb8892da25mr829517555e9.22.1796289347352;
-        Thu, 03 Dec 2026 01:15:47 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0055020sm115688155e9.4.2026.12.03.01.15.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:15:47 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:15:46 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Stephen
- Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome
- Brunet <jbrunet+clk@baylibre.com>, Maxime Ripard <mripard@kernel.org>,
- Frank Oltmanns <frank@oltmanns.dev>, linux-clk@vger.kernel.org,
- linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] clk: sunxi-ng: nkm: use div64_ul() for the rate
- divisions
-Message-ID: <20261203091546.00a01892@pumpkin>
-In-Reply-To: <20261203073646.3099665-1-romain.tisserand@gmail.com>
-References: <20261118162237.1664352-1-romain.tisserand@gmail.com>
-	<20261202224025.07df2dd1@pumpkin>
-	<20261203073646.3099665-1-romain.tisserand@gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	Thu, 03 Dec 2026 09:16:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9A1E76142A;
+	Thu,  3 Dec 2026 09:15:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE891F0089C;
+	Thu,  3 Dec 2026 09:15:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796289357;
+	bh=P5Ep9htVu4cJXTRDVnqRDWWE0NfdQwPiihvyOHvQ55A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IWroeZutzS/fV3knKbvsdgKzOcvbxKskvMEYWH4KoP/DDYm8mKIMCB6pn63F84j1G
+	 cHRtIbtDiyBNDXT6rZZBLcdTVznI/MryZ+E953YeZbblIzV1ruaVYhY0dMYFHOGcbn
+	 jm5uzYtmsn2nMzvelr0gfB+QsGnSGsp+Xu3cdvxn8GFLTJVjr3NuDqfye8Qv/KU/oU
+	 TdnVffjEfUzZR8jw50d8C60ZBh3F2Yk7uSUtl0fH9j+1FoTIXr/cP8mzFUWFy/Go4B
+	 u7R/226tQgJGPNr3bO4kjFb9xAMXbWqNaYrNOvuT5tIYr8hU/87l/rMhPb/Zt++2I6
+	 al6N9s7Kdqpmg==
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
+From: netdev-bot+sashiko@kernel.org
+To: zxyan0222@gmail.com
+Cc: maxime.chevallier@bootlin.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, Jose.Abreu@synopsys.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ bpf@vger.kernel.org
+Date: Thu, 03 Dec 2026 09:15:55 +0000
+Message-ID: <179628935561.3146.10251855086500360375@kernel.org>
+In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
+References: <20261201091256.3000677-1-zxyan0222@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_011549_536934_C973D19F 
-X-CRM114-Status: GOOD (  19.66  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,50 +75,178 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu,  3 Dec 2026 08:36:45 +0100
-Romain TISSERAND <romain.tisserand@gmail.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> Hi David,
-> 
-> On Wed, 2 Dec 2026 22:40:25 +0000, David Laight wrote:
-> > Exactly when does the truncation happen?
-> > That is what actual values cause a truncation?  
-> 
-> None. Every NKM clock in sunxi-ng has N <= 32, K <= 4 and M <= 16, so
-> n * k <= 128 and m <= 16: the divisor always fits in 32 bits and
-> do_div() gives the exact result today.
-> 
-> > And if there is one, why does it only happen on 64bit.  
-> 
-> Only in the sense that the divisor is an unsigned long: on 64-bit it is
-> 64 bits wide and do_div() takes a u32, so the conversion could in
-> theory drop high bits; on 32-bit unsigned long is already 32 bits, so
-> there is nothing to drop. With the real factor ranges it never happens
-> on either.
-> 
-> So "on 64-bit it would be truncated" overstates it, sorry for the
-> misleading wording and for the Fixes: tag: there is no bug to fix. The
-> patch only quiets the coccinelle do_div() check the robot reported,
-> with no functional change. If the maintainers want it, I will send a v2
-> whose commit message says just that, without the Fixes: tag; otherwise
-> it can simply be dropped.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-Coccinelle just needs ignoring (again).
-Type based bound checking ends up requiring something that supports
-indefinite length numbers.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-David
+- [Medium] A fatal error raised during the reset window can now be
+  consumed and its reset request silently dropped.
 
-> 
-> Thanks,
-> Romain
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it can cause a
+  hang or use-after-free on driver removal.
 
+--
+
+net: stmmac: remove STMMAC_DOWN
+
+This patch removes the STMMAC_DOWN state bit. That bit was only ever set
+inside stmmac_reset_subtask(), around dev_close()/dev_open(). The interrupt
+handlers no longer return early during the reset window, and
+stmmac_xdp_xmit() and stmmac_xsk_wakeup() test STMMAC_RESETING instead.
+
+Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@unisoc.com/
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f61..7f7be965604e0 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -337,8 +337,7 @@ static void stmmac_enable_all_queues(struct stmmac_priv *priv)
+>  
+>  static void stmmac_service_event_schedule(struct stmmac_priv *priv)
+>  {
+> -	if (!test_bit(STMMAC_DOWN, &priv->state) &&
+> -	    !test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
+> +	if (!test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
+>  		queue_work(priv->wq, &priv->service_task);
+>  }
+
+[Severity: Medium]
+Can a reset request raised during the reset window get lost here?
+
+The commit message says stmmac_service_event_schedule() is "already
+guarded by STMMAC_SERVICE_SCHED". However, that bit stays set for the whole
+reset, because stmmac_service_task() clears it only after
+stmmac_reset_subtask() returns:
+
+stmmac_service_task() {
+	stmmac_reset_subtask(priv);
+	clear_bit(STMMAC_SERVICE_SCHED, &priv->state);
+}
+
+With the STMMAC_DOWN early returns gone, stmmac_interrupt(),
+stmmac_safety_interrupt() and (on GMAC4) stmmac_mac_interrupt() ->
+stmmac_dma_err_interrupt() now run normally during that window.
+
+In the dev_open() half, __stmmac_open() re-arms the safety features in
+stmmac_hw_setup(). It then calls phylink_start() and stmmac_request_irq()
+before dev_open() returns.
+
+If an uncorrectable safety error or fatal DMA error fires after the IRQs
+are requested, the handler consumes it. On XGMAC, dwxgmac3_handle_mac_err()
+writes the status back to clear it, and then:
+
+stmmac_safety_feat_interrupt()
+  stmmac_global_err()
+    netif_carrier_off(priv->dev);
+    set_bit(STMMAC_RESET_REQUESTED, &priv->state);
+    stmmac_service_event_schedule()
+      test_and_set_bit(STMMAC_SERVICE_SCHED) returns 1, no queue_work()
+
+stmmac_reset_subtask() already consumed STMMAC_RESET_REQUESTED with
+test_and_clear_bit() before dev_close(), and nothing checks it again
+afterwards. The hardware status has been cleared, so the IRQ doesn't fire
+again.
+
+Wouldn't this leave the MAC running after an uncorrectable fault with no
+reset pending? If phylink had already resolved link-up, carrier also stays
+off. dev_watchdog() doesn't call ndo_tx_timeout while carrier is off.
+That means nothing seems to re-queue the service task until a link event
+or an admin down/up.
+
+A narrower form of this race existed before, between
+clear_bit(STMMAC_DOWN) and clear_bit(STMMAC_SERVICE_SCHED). Before this
+patch, though, the handlers did not touch latched errors during the rest
+of the reset window.
+
+Would it help to clear STMMAC_SERVICE_SCHED before calling
+stmmac_reset_subtask()? Alternatively, the service task could check
+STMMAC_RESET_REQUESTED again after clearing STMMAC_SERVICE_SCHED, and
+requeue the work if it is set.
+
+[ ... ]
+
+> @@ -7527,9 +7506,6 @@ static void stmmac_reset_subtask(struct stmmac_priv *priv)
+>  {
+>  	if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
+>  		return;
+> -	if (test_bit(STMMAC_DOWN, &priv->state))
+> -		return;
+> -
+>  	netdev_err(priv->dev, "Reset adapter.\n");
+>  
+>  	rtnl_lock();
+> @@ -7537,10 +7513,8 @@ static void stmmac_reset_subtask(struct stmmac_priv *priv)
+>  	while (test_and_set_bit(STMMAC_RESETING, &priv->state))
+>  		usleep_range(1000, 2000);
+>  
+> -	set_bit(STMMAC_DOWN, &priv->state);
+>  	dev_close(priv->dev);
+>  	dev_open(priv->dev, NULL);
+> -	clear_bit(STMMAC_DOWN, &priv->state);
+>  	clear_bit(STMMAC_RESETING, &priv->state);
+>  	rtnl_unlock();
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this dev_open() run
+on a netdev that is being unregistered?
+
+stmmac_dvr_remove() doesn't cancel priv->service_task before teardown:
+
+stmmac_dvr_remove() {
+	...
+	unregister_netdev(ndev);
+	...
+	phylink_destroy(priv->phylink);
+	...
+	stmmac_mdio_unregister(ndev);
+
+	destroy_workqueue(priv->wq);
+	...
+}
+
+stmmac_global_err() can queue the work in two ways:
+
+  - from an IRQ handler, before free_irq() runs in the unregister close
+    path
+  - from ndo_tx_timeout, just before unregister_netdev()
+
+The worker then blocks in rtnl_lock() here.
+
+Once unregister_netdev() drops RTNL in netdev_run_todo(), the worker
+continues. Its dev_close() does nothing because IFF_UP is clear, and
+dev_open() reaches __dev_open().
+
+__dev_open() only checks netif_device_present(), and unregister doesn't
+clear __LINK_STATE_PRESENT. So stmmac_open() runs: it connects the PHY,
+requests IRQs and allocates DMA rings, and dev_activate() attaches qdiscs
+that hold netdev references.
+
+Depending on timing, couldn't this make netdev_wait_allrefs_any() wait
+forever? Or could stmmac_dvr_remove() go on to phylink_destroy() and
+stmmac_mdio_unregister() while the worker is still using priv->phylink?
+destroy_workqueue() only drains the work after those calls.
+
+The STMMAC_DOWN check removed above never covered this, since the bit was
+only set inside this same function. Is a cancel_work_sync() on
+priv->service_task needed before unregister_netdev()? Some other check
+that stops the reset once the device is going away would also work.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201091256.3000677-1-zxyan0222%40gmail.com
 
