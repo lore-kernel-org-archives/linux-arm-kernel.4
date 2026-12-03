@@ -2,69 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE7D606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 20:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0CF7606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 20:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IOrUFOqS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmshtGRK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4e92UYN0;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=uJzb60g6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=EGuw7EYxtoS94oEdwh10c86cVrkWRLHlpK4V3ulo2Fs=; b=IOrUFOqSEUCxWmogaNyj2gjvm0
-	u2u9THqhzV+th/MULQ6HZ4oZglIPXRQjfOOSWMZZgf0mxECkdJtw0ry9bqEv/R09vf+gW0mPivdwc
-	cIY1RjUUdROQwwaZsLYMApGv9qNKp+kDxaIRbpXH4oLWDgOTBE0gYN5V0ZVlJJ6YS8y0bzvITZOPG
-	3uLiMA/5IC5f1BgIQkVNpJAWm8u86+E4xy+nUjwbEUXBY/Mjsk2O9Yc5Jtmy97Poy/Q7WN0CzhHSB
-	tpWFSn+AAKMYvLwr3fxbVeKf+iNIWz34dd4yfCJhSYgEKUUnZjdY6fzHY/TRDmBLiLD9U6ZDTWKKh
-	3wUHIIXw==;
+	bh=sWn+uxN+LnRxJ1Mm7Iq0MsCVGuTHfKGmWg3Nzgl6338=; b=4e92UYN05HK14jASUI4ATIBi0+
+	eu6sF8gkkL4+sAaJWnctvMiXcaQZENa60P2b0ZYFGw+HSCWmeYJC7XnZRVsf0h48s9bWINfEbQ0o5
+	NFfdLWk90h8KCQnGYMqupIVJz4XztdT9M+u1dx3RZtGoK6hpqib+TkXV9Puw3/YOGRcgttwYpw25m
+	AnL4fcMT5n+TZtreBwBE7miWbHdNeJ20xXe2FfDJtmkJfX4EeXpNcy91aq6KBl5tCHdM7doNnPXqn
+	ioq8nxUDAzWuXHG6Dxv7NWT2g7Gn4y7Dw7432aUWNCw/YZxFEk91+zvPsIb6gUMe3t3TVMe/QJrhb
+	27fqW99A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZDSd-0000000FwEX-2yNK;
-	Thu, 03 Dec 2026 20:31:23 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZDXv-0000000Fwk8-2RLe;
+	Thu, 03 Dec 2026 20:36:51 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZDSb-0000000FwDS-3kI4;
-	Thu, 03 Dec 2026 20:31:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B084D613F9;
-	Thu,  3 Dec 2026 20:31:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C9A1F000C2;
-	Thu,  3 Dec 2026 20:31:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329880;
-	bh=EGuw7EYxtoS94oEdwh10c86cVrkWRLHlpK4V3ulo2Fs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SmshtGRKT4zqZQGVnYNCyb5XkOm9m3WbjV26Lj1NlD+1XjTm1rEyQRLvEwwPOpkbY
-	 fJH9o2ecIEyRVjK4I57/6x/PWM2/WAoe5QYWlVrzZ98nHiBuUU3+v1vVpE7WF9C0vQ
-	 2bqO7iZY3TXPaxICjyiXXAKwKufWvCLnVWTKL/TLIUzmpcZMaQpshC5vK+4g7NSAQi
-	 XkFFXg+XCyuYVvV5otWdJNPydgp5n3EbaNPb77DO47FkTxTOI0vS99YnuJUvxbfm9i
-	 3KqaJbjbbNDko13QtxRGkUfvVTnpbnVFwY/7eFzTDKN2rZXOy0NocoK3V4PJZdDSs7
-	 StaQJ4PRJ4j9w==
-Subject: Re: [PATCH net v10 5/5] net: phy: postpone PHY interrupts during
- sleep with MAC-managed PM
-From: netdev-bot+sashiko@kernel.org
-To: iav@iav.lv
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- tglx@kernel.org, linux-pm@vger.kernel.org, maxime.chevallier@bootlin.com,
- lukas@wunner.de, rafael.j.wysocki@intel.com, wei.fang@nxp.com,
- niklas.soderlund@ragnatech.se, paul@pbarker.dev,
- florian.fainelli@broadcom.com, opendmb@gmail.com, Thangaraj.S@microchip.com,
- shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 20:31:18 +0000
-Message-ID: <179632987837.3146.12860767392112121060@kernel.org>
-In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
-References: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xZDXs-0000000Fwjn-2NdW
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 20:36:49 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Qlc16MfxYQt7qiS16rEj4qe7XXO4V7J19uHBIwpNIm/HFr90hn4cVFoFDocG7TeNxLrodG/yJHu+BSAvkN2KbKdkw6MiSoL94HEojz0brMVChg7yyUwQtJ6XkuqGG0PDsj+7+AAnhqjoOHrEWiAEOG/WehN3+m/OLe+rK7JJAt0iv2KYo4Rghoy6lNSuBRdObANj9UdSnA6HFSUSFLum4kyo0mJzPACZDq0yoexMMx/fvhksAko7HX5xOP7NhC1l0Y83nHrz68QDtpesQpqvO5fxjhFMMu8xWDpwgAuQKMiUnJmF19iK7/8Li5UslyIa5S6q3I7r1TetHFPCEoM6vQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sWn+uxN+LnRxJ1Mm7Iq0MsCVGuTHfKGmWg3Nzgl6338=;
+ b=c1yZvwx+K+909xiX2l2dqamMNv6sslcFBdsK7N198Llg67tgil0fU0gTx5JgIizWROwc7ybUoXpaRr9QfRfde0d12B5y+Ic9S3we2gV+4dWLOYHlcCERyiyRr34lYSEDUY8CT0iE2wWmdnzmhiTW0WCLy3Qo4WKmBuvtwuygFNR2CgHaCT+y6IODvZg7iZ2Ccjn/SaFcschNusfGYjoujSjlaIx2mVdGg1w4xr23tMN9eahoYX2zqLEy6+/b5qg7fBE1vO1O46c1XHsjI2e7ghDTvg1uYPIOiShFPhvB23LhDqAqrgYjWkDIaAyK+EZ723AuULtJECv3olACLJTEZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sWn+uxN+LnRxJ1Mm7Iq0MsCVGuTHfKGmWg3Nzgl6338=;
+ b=uJzb60g6Sc1nfyiXst2wBx2MRy2SY+NyVg3VlwEJSwYGCCtzg/YresrEUj89I5ksy7868CqFtcK6xlyEwDz39g36h6PfcxpEHLD5H/zYD6em+v/+a35AOAs3HSyomyG8WImLVaoVg+8NYxmotaiRKTFySAVTSQs9nhEqX+93IVoKxTVTuGMcutobIKeCamoz6Rbew5K0Tu9Q8N+17ejLCKFwFpDT8Kp9e6vCV89GskNryuoSeqn2GrCrs5g7r2GSFd/RkqmKNgKGD6WvmnTbxg9LZAKN2nVHbgN5G2Y5oFzi/fCT01jZAz0E976+8i2r89gjAQPaQD9uaJKtjCDUgA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI3PR04MB018611.eurprd04.prod.outlook.com (2603:10a6:800:375::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 20:36:42 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 20:36:42 +0000
+Date: Thu, 3 Dec 2026 14:36:31 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Andi Shyti <andi.shyti@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Carlos Song <carlos.song@nxp.com>, Gao Pan <pandy.gao@nxp.com>,
+	linux-i2c@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 01/10] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after
+ freeing in lpi2c_imx_dma_xfer()
+Message-ID: <axHSz6dmMZlkYSjO@SMW015318>
+References: <20261203183214.1939736-1-lee@kernel.org>
+ <20261203183214.1939736-2-lee@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203183214.1939736-2-lee@kernel.org>
+X-ClientProxiedBy: PH7P220CA0129.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:327::23) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI3PR04MB018611:EE_
+X-MS-Office365-Filtering-Correlation-Id: 87738731-59ea-409e-a2af-08df517d23d8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|19092799006|261028144727099003|261102123227099003|56012099006|10067099003|261026140227099003|11063799006|261021121427099003|261021123027099003|261022105027099003|261009223027099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info: DYL9r4GtDqDIGSfizpGquzxhPrbyl/gO/zzmlDvv0QXuZIYdmGrwEYbJZtmljNksUUhuX1pfPUVUCN0XGfRxfwj2ztFwcdOaIaiR1X3ZzbhJs/573HEO7wijobuZZiTXDeCzIsqrAbVjv0IuavBhlHG276F/aavpYBbi3TaC9/el0Q6SB5ug2VC8m9bm1Qi/rZ48HotGNXDTy/BIVxx2a74YhGP9OCCKVotNp2H0yjSD0qX4OsvB36sBdzvtDjvRpk1I48Hy2sE/3REJEQAKdineAnY8hnbKc4Yq3ZSl7JBaGiktWS7eKydJHWloYAxPMkP3sptpVVE1KNYEXsqVJUV2yGlUJC0Nzj8Tcw3jcqkU0927+TZMth/F6jK3nErUqRttV69gWMykk8y9m3A4rC61DTyjRGWoJTpujpylWM+VfsODtq4wlMjwNfrqTyBhRwdcFjCnIeIUHqQstE3hZgZpT1o/yEIxyuC4JrmjkLfq1r+/OGrQzmYRipa/BNnpaBFM+31yQTbcEfg9EKA688JVvEXisiZ8PyPNbJIFMW2QNZ/qdXagR+NtAlykg0A+oGDJo4fi64kZ3bNDEpqOxUVQPBGnpDe6NzcpF+LE4hU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(19092799006)(261028144727099003)(261102123227099003)(56012099006)(10067099003)(261026140227099003)(11063799006)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HVJynzsPcrLRv37nvWgi9+IJObgTyAf88fIo0rLcLe8ezkLZLyB0Ww9sfz4S?=
+ =?us-ascii?Q?P3ovxp3t/WbCCzi21tZ30OP2fWf73hfONcnETd6x8Vd/p6K9lPGNGoD2ReHn?=
+ =?us-ascii?Q?ErxHKndoJUBkcB+jfO/M2B3A0v1JF2qzfLNBPAKJUjNZxXRTvFOsyvCNdJW3?=
+ =?us-ascii?Q?OcF4637DG9sfG5gC+NLJcUiQOZUT+FL1rkoj3c3H10Ajt7W6dKzQATrrB4Wi?=
+ =?us-ascii?Q?zRYHLqFq7MW3KQYPbKFwqSOlz+0FzEHboC8T7aS1HGtUMBePW8ANnK2owPVc?=
+ =?us-ascii?Q?/hOuRhANo1WonEFPwFiI88ClTmt5JxFCJ0DjwbREJsMiBLfs+RGrkqSbjsyb?=
+ =?us-ascii?Q?S8a/tw7BhcEX3ZoJ2EIGC9BPRMuI+mpuU4oQAOYLkcuk8UDcJrfhOnauPtGH?=
+ =?us-ascii?Q?Ge2/MkIR25SW/fNSnRU4NUSSF8NzAw2GF7e5wall52OdMwS8f4w1WgIKaGBT?=
+ =?us-ascii?Q?CAlmpWdVo+Gd9nAE8kR0NU6ibFxWsKNeCucforiSHEeh1YDxqY5Qb6KWYSjc?=
+ =?us-ascii?Q?OBgsN/UXkFibdtge+TC1CBm79/V5lz5+rvjPIkDai4YvuEurIURN9ETs7P9c?=
+ =?us-ascii?Q?q/wGeUtRS8j2xvEcFlC8+9ZZkf5tfYyn+q3bs3YkmF1fdte5Mbdlre6uD1xm?=
+ =?us-ascii?Q?SsY9wkaX/L4r3vbr9Y3TUcL1Tp2EKAGieiJwDVJsiaiYapLissFQ9TnxUobc?=
+ =?us-ascii?Q?tMSfsRTgDiWJC4VGBFhtfQLIBug8PrG5o7oivZ2su5OWi/rLZfRk/S7GbC3m?=
+ =?us-ascii?Q?jQsw/JY5cYs0q0lrl1oaL9UeZgEj3lYEUEjybZbvPW2QXVNlXx8Vv29WnwZH?=
+ =?us-ascii?Q?HRIvsO56fp+GUDC17pYxvZfmamXIi3hDYOjFsO3p8ZsjtuuB2X5JUcAvv7Ew?=
+ =?us-ascii?Q?Juz20ZgvnUi+LyS4H6WB52AOaPA4aqJkDHAg3xjkwvi/IKN96GphAccYoDec?=
+ =?us-ascii?Q?oPzfkWS7dELIcTeAIicuAob6z3KUEepUkX2kZHEGJK986exPGHHiaiwlhKCL?=
+ =?us-ascii?Q?RABUD59gwFeHGP2wG5Qr4wyeAg623ugfDjALAcrMvoX1egRqETnrnFzG7SC+?=
+ =?us-ascii?Q?fv/c4loy69+krhwNhKqLUwjI+swvFOGACWTw1LT6JE9OnZkUklPtKhzIAe8r?=
+ =?us-ascii?Q?UkGLuOr7mXXTgiqoy8cm+goFOI2HCxXTkmq4Xu+67Tz4uL7lP56WKYx/gx1N?=
+ =?us-ascii?Q?zs5a1cEn1ewOuhVb+amSB4UF18KmTfIgnGzqO387NJgzaThNgiaUbZk+cl2I?=
+ =?us-ascii?Q?WzDUpA6+TcsnOrN467cyu4B6qTD+wXEJDtHVMCJDAXlVIrgSs9am+OCFaqp6?=
+ =?us-ascii?Q?JvA81YjP7SwM9TCQnjVsdBTdyk4Q0psZkkYfFJEHbf5z4jkewxOQSxs/LJPN?=
+ =?us-ascii?Q?ZuKRu1g3de947Y68Eovco8enUEnn6placaUp0W4R227DsLL04JSR5nzS9qDw?=
+ =?us-ascii?Q?xj7bKw8+el4bkQDwnfrR45jgiKhHJnbf1AKSljr+8+oSpwDI/jYclCMwZqHh?=
+ =?us-ascii?Q?dN3h3Tm2JQ0RnYB8unUjv3ANVwMS+aWTABbB+RTD4ZXU3LrBFecAd7p4YMpE?=
+ =?us-ascii?Q?qC94eSR+yVmjCFFssqamnHH4V45RxOiInS3jmmltEqfSs1MTiv6h8OgjTB2a?=
+ =?us-ascii?Q?kK06wrrUFyppn9VTG0da65sceSNkkWI2LKtAspm4cF1K6889kzXpDvBXeiC5?=
+ =?us-ascii?Q?XsugvjAOkeHM98oxOP/zyIeFuS4wgDscmEtwVhRYS1r7vu4xc8QqC5z1ICY3?=
+ =?us-ascii?Q?cm7MvF8adRLv1dQmX3SJcmkWOBUgSaAg9JndeGYrsbQc71wDfRsx?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 87738731-59ea-409e-a2af-08df517d23d8
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:36:42.6138
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /s+CBOCOfduvexmSGD7VwjLnWPefhdMtfEH9fDkZZ+hEUukhLQNmv0NoXOndY24sqvWe/kZjHDvVmrdjxAOmhDJmCk5ZbFhO8m4lcPlzXp+fGQjy7O+X7WX8+J3b+9bQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI3PR04MB018611
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_123648_692143_481EC384 
+X-CRM114-Status: GOOD (  18.08  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,274 +143,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Thu, Dec 03, 2026 at 06:31:05PM +0000, Lee Jones wrote:
+> lpi2c_imx->dma persists across transfers.  On a DMA read, the
+> disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
+> If a subsequent DMA read fails in lpi2c_dma_config() or
+> lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
+> cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
+> pointer.
+>
+> Reset dma->rx_cmd_buf to NULL immediately after freeing it.
+>
+> Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
+> Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] For MAC-managed PHYs, link interrupts now go unacknowledged
-  from the prepare callback onwards, and the new noirq callback re-…
-- [Medium] mdio_bus_phy_suspend_noirq() calls enable_irq() only when
-  irqd_is_wakeup_armed() is true.
-- [Low] Several comments no longer match the code.
-- [Low] phy_interrupt() now reads phydev->mac_managed_pm in its postponed
-  branch without phydev->lock.
-
---
-
-net: phy: postpone PHY interrupts during sleep with MAC-managed PM
-
-For PHYs with MAC-managed PM, this patch starts postponing PHY interrupts
-in a new prepare callback and replays them in a new complete callback.
-This keeps the PHY driver's handler off an MDIO bus that the MAC has
-powered down. It also adds noirq suspend/resume callbacks that re-enable,
-for the noirq phase, a wake-armed line that a postponed interrupt
-disabled, and it stops postponed interrupts on MAC-managed PHYs from
-reporting a wakeup.
-
-> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-> index 6dce49f01d2ba..4a33100fa809b 100644
-> --- a/drivers/net/phy/phy.c
-> +++ b/drivers/net/phy/phy.c
-> @@ -1419,7 +1419,10 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
->  	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
->  		struct net_device *netdev = phydev->attached_dev;
->  
-> -		if (netdev) {
-> +		/* With MAC-managed PM, a postponed interrupt cannot tell
-> +		 * Wake-on-LAN from a link change the MAC causes.
-> +		 */
-> +		if (netdev && !phydev->mac_managed_pm) {
-
-[Severity: Low]
-The threaded handler reads phydev->mac_managed_pm here without
-phydev->lock. mac_managed_pm is an unsigned :1 bitfield. It shares a word
-with suspended, wol_enabled, link, autoneg and autoneg_complete.
-
-Between prepare and complete, the MAC's suspend and resume callbacks run
-phy_suspend(), phy_resume() and the state machine. Those do
-read-modify-write stores to the same word.
-
-Could KCSAN report a data race on this load?
-
-The result is still correct, because mac_managed_pm does not change after
-attach. Still, this patch's own phy.h comment keeps the irq_* flags out of
-bitfields for this reason:
-
-	/* Not bitfields: a bitfield store rewrites the whole word and can undo
-	 * a concurrent store to another of its bits
-	 */
-
-[ ... ]
-
-> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-> index 16b398794486f..2f413147c3112 100644
-> --- a/drivers/net/phy/phy_device.c
-> +++ b/drivers/net/phy/phy_device.c
-
-[ ... ]
-
-> @@ -446,8 +475,48 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
->  	return 0;
->  }
->  
-> -static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
-> -			 mdio_bus_phy_resume);
-> +static __maybe_unused int mdio_bus_phy_suspend_noirq(struct device *dev)
-> +{
-> +	struct phy_device *phydev = to_phy_device(dev);
-> +	struct irq_data *d;
-> +
-> +	mutex_lock(&phydev->irq_pm_lock);
-> +	/* We enable the line a postponed interrupt disabled if the irq core
-> +	 * armed it for wakeup, so that it wakes the system.
-> +	 */
-> +	if (phydev->irq_rerun) {
-> +		d = irq_get_irq_data(phydev->irq_rerun_line);
-> +		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
-
-[Severity: Medium]
-Can this condition ever be true when phydev->irq is a nested-threaded
-child, such as regmap-irq, an I2C/SPI GPIO expander or a switch irqchip?
-
-suspend_device_irqs() skips those descriptors, and suspend_device_irq() is
-the only place that sets IRQD_WAKEUP_ARMED:
-
-kernel/irq/pm.c:suspend_device_irqs() {
-    ...
-	for_each_irq_desc(irq, desc) {
-		bool sync;
-
-		if (irq_settings_is_nested_thread(desc))
-			continue;
-    ...
-}
-
-phylib does expect PHYs on nested-threaded lines. See the comment in
-mdio_bus_phy_resume_irq():
-
-		/* A nested threaded line has no thread; we run the handler */
-
-Take a MAC-managed PHY on such a line with an interrupt between prepare
-and the noirq phase. It reaches phy_interrupt(), reports no wakeup
-because of the new mac_managed_pm check, and calls disable_irq_nosync().
-The check above then always fails, so the child stays disabled for the
-whole sleep.
-
-Some parent chips mask a disabled child in hardware. regmap_irq_disable()
-does this: it sets the bit in mask_buf, and regmap_irq_sync_unlock()
-writes it out. Does the parent line then ever fire for the PHY, or does
-the system sleep through Wake-on-LAN?
-
-That is the case these noirq callbacks were added to handle. Before this
-patch, MAC-managed PHYs were never postponed, so this path is new for
-them.
-
-I haven't found such a board in tree. Chips that disable lazily would
-still let the parent wake the system.
-
-> +			enable_irq(phydev->irq_rerun_line);
-> +			phydev->irq_wake_enabled = true;
-> +		}
+>  drivers/i2c/busses/i2c-imx-lpi2c.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/i2c/busses/i2c-imx-lpi2c.c b/drivers/i2c/busses/i2c-imx-lpi2c.c
+> index ecf2bed01b29..f911b3b7367e 100644
+> --- a/drivers/i2c/busses/i2c-imx-lpi2c.c
+> +++ b/drivers/i2c/busses/i2c-imx-lpi2c.c
+> @@ -1097,8 +1097,10 @@ static int lpi2c_imx_dma_xfer(struct lpi2c_imx_struct *lpi2c_imx,
+>  	/* Disable I2C DMA function */
+>  	writel(0, lpi2c_imx->base + LPI2C_MDER);
+>
+> -	if (dma->dma_msg_flag & I2C_M_RD)
+> +	if (dma->dma_msg_flag & I2C_M_RD) {
+>  		kfree(dma->rx_cmd_buf);
+> +		dma->rx_cmd_buf = NULL;
 > +	}
-
-[Severity: Medium]
-Can this enable_irq() abort every suspend with Wake-on-LAN on a
-level-triggered line? This happens when the PHY driver does not mask its
-link interrupt in its suspend callback.
-
->From mdio_bus_phy_prepare() onwards, phy_interrupt() no longer reads or
-acknowledges a link interrupt on a MAC-managed PHY. It disables the line
-while the line is still asserted.
-
-This code then enables the still-asserted line while IRQD_WAKEUP_ARMED is
-set. The flow handler goes through
-irq_pm_handle_wakeup()->pm_system_irq_wakeup(), and the suspend aborts.
-
-The commit message makes PHY drivers responsible for this:
-
-    its driver has to restrict the
-    interrupt to Wake-on-LAN in its suspend callback, as rtl8211f_suspend()
-    does
-
-Existing drivers do not seem to have been checked against that.
-
-For example, bcm_phy_set_wol() arms phydev->irq with enable_irq_wake(),
-and BCM54210E sets PHY_ALWAYS_CALL_SUSPEND. With WoL enabled,
-bcm54xx_suspend() returns before it touches the link interrupts:
-
-drivers/net/phy/broadcom.c:bcm54xx_suspend() {
-    ...
-	/* Acknowledge any Wake-on-LAN interrupt prior to suspend */
-	ret = bcm_phy_read_exp(phydev, BCM54XX_WOL_INT_STATUS);
-	if (ret < 0)
-		return ret;
-
-	if (phydev->wol_enabled)
-		return bcm54xx_set_wakeup_irq(phydev, true);
-    ...
-}
-
-The link, speed and duplex interrupts set up by bcm_phy_config_intr()
-stay enabled, and phy_stop() doesn't disable them either.
-
-stmmac sets wol_phy_speed_ctrl, so phylink_suspend() renegotiates the
-link after phylink_stop():
-
-	if (phylink_phy_pm_speed_ctrl(pl))
-		phylink_speed_down(pl, false);
-
-so every suspend would go like this:
-
-phylink_suspend()->phylink_speed_down()
-  link interrupt -> phy_interrupt() with irq_suspended set
-    no status read, no wakeup reported, disable_irq_nosync()
-suspend_device_irqs()
-  sets IRQD_WAKEUP_ARMED, leaves the line disabled
-mdio_bus_phy_suspend_noirq()
-  enable_irq() on the still-asserted level line
-    irq_pm_handle_wakeup()->pm_system_irq_wakeup()
-
-Some boards don't do the speed-down, such as GENET, bcmasp or bcmsysport
-with a BCM54xx PHY. On those, any link change between prepare and
-suspend_device_irqs() would now abort that suspend attempt. Before this
-patch the handler acknowledged it.
-
-I couldn't confirm that a board with the stmmac and BCM54210E
-combination exists in tree. Before this patch, the link-up interrupt
-after renegotiation could probably already arrive after the line was
-armed and wake the system. The immediate abort through this noirq
-re-enable looks new.
-
-The commit message says "no MAC driver needs a change". Should it also
-list the existing PHY drivers that do need a change, or should this
-series update them?
-
-[ ... ]
-
-> diff --git a/include/linux/phy.h b/include/linux/phy.h
-> index 23d88cfa858be..2dba4f2bbc935 100644
-> --- a/include/linux/phy.h
-> +++ b/include/linux/phy.h
-
-[ ... ]
-
-> @@ -677,9 +682,9 @@ struct phy_oatc14_sqi_capability {
->   * @max_n_ports: Max number of ports this PHY can expose
->   * @lock:  Mutex for serialization access to PHY
->   * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
-> - *               of the interrupt where they test and clear @irq_rerun;
-> - *               protects @irq_requested; taken before @lock;
-> - *               phy_interrupt() never takes it
-> + *               of the interrupt where they test and clear @irq_rerun and
-> + *               @irq_wake_enabled; protects @irq_requested; taken before
-> + *               @lock; phy_interrupt() never takes it
-
-[Severity: Low]
-This isn't a bug, but a few comments no longer match the code.
-
-"Held by the PM callbacks" is not true for the new
-mdio_bus_phy_prepare() and mdio_bus_phy_complete(). They write
-irq_suspended and set, test and clear irq_prepared without irq_pm_lock.
-
-Nothing documents what protects irq_prepared. In practice the PM core
-serialises prepare and complete.
-
-The comments above mdio_bus_phy_suspend_irq() and in phy_interrupt()
-still say:
-
-/* Wakeup interrupts may occur during the system sleep transition when
- * the PHY is inaccessible. Set flag to postpone handling until the PHY
- * has resumed. Wait for concurrent interrupt handler to complete.
- */
-
-and
-
-	/* Wakeup interrupts may occur during a system sleep transition.
-	 * Postpone handling until the PHY has resumed.
-	 */
-
-For MAC-managed PHYs, postponing now starts in prepare and ends in
-complete, and phylib never resumes the PHY.
-
-Could these comments be updated to match the new @irq_suspended
-kernel-doc ("with MAC-managed PM until the complete callback")?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-b4-phylib-mac-pm-irq-v3-v10-0-2f938d473f17%40iav.lv
+>
+>  	if (ret)
+>  		i2c_put_dma_safe_msg_buf(dma->dma_buf, msg, false);
+> --
+> 2.56.1.911.g883d8bcb20-goog
+>
+>
 
