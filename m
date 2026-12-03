@@ -2,69 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AC2606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 23:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6DD606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 23:05:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MV9kceaA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDFv1oB2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Px+d8ZWb;
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=NMICdWVZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ul9rDg9U/9RZ5dkOJMbba1q3vMBTmJnj6vyAuoJ1HUo=; b=MV9kceaAy54noa/w/VdfjM9edB
-	DasCcjeAkIx2x3fbTwQWzclNZVyp2Qm+0cnq7fsILmjTC8a9OYk9fj3U0bGSftN82AGAylMWCYPxw
-	0SZ8Uq4nGkGL/GTX5PUF50kn1EWcktlBWLWLkKzXYGPmtfBuESfdPfH9J0P4GOMPmq/1go52aJTQ7
-	kYztaVsk/cOGuDOW6WjEfsz8YCRHqI673Avqafay3VtgQKtwB4q7zKLxVJZYd+tv8YETRYtcodqwm
-	lS75LraIDbCmhE7H/5sxLG3whiA3/uskxAj8CRQEDsF3kI2oQbYxApXM3LAyEHecmhuIYu8fXTCzm
-	cWV8qd7g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=GyXgssagez+d+EjnioPhojRoWJURe9p7VrfQD7hvYPw=; b=Px+d8ZWbQxgDIX
+	84FKML51KqgSU4Itly3a+u4LQKOCIk+HYTwEffAWVwbLNhM7FXzChwNUrQJQlsE0YpLlTQ/mj0YSU
+	OGeSUx7CQQx25/R6q+a3Hbb0hk/gLp26bhNHIWVl1pRLcoMNoofJaGNicjonFNO/RiAS7xUoFmCry
+	UsYms5ENez0JNzXtMubIapK3CVokkeF73S5XjN16CaXQoSmOIYU95Dvy/wlY7+0/J3UB0dKKNvBsh
+	tJIvq3ujOWECCKNN64Y5Gl6YFQjfpXU/S1EHx0FN/gzupcNK5fPKkO4auoTnrJYyqJfzBxSAdix9V
+	gOM5mjRsu57gVgxL4vqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZErd-0000000G4Pr-1nch;
-	Thu, 03 Dec 2026 22:01:17 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZFrY-0000000G9Yi-4Alh;
+	Thu, 03 Dec 2026 23:05:23 +0000
+Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZErc-0000000G4Pb-18hH
+	id 1xZFrV-0000000G9Xl-1Z0S
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 22:01:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A380E410D3;
-	Thu,  3 Dec 2026 22:01:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B5D1F00931;
-	Thu,  3 Dec 2026 22:01:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335275;
-	bh=ul9rDg9U/9RZ5dkOJMbba1q3vMBTmJnj6vyAuoJ1HUo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fDFv1oB24kJ4QYwKsCNaRNqBruaFW3vxRETnjfloexATk1Tm/ax7dtpwhhYY2FMKE
-	 GrLNhrlt3iCelu4L1aee/6EOX7JUyNxxGkDp9g3L3if3Zzv2zEx1wcwxEr/cLZn5vX
-	 NJD3uYyV+TTWNo1YVeaBO6XRupaefkLmJk+DRcTQ40KyOp7jpginOeAk9DnUZBRuKH
-	 kgC0La7RV+OYMg+OIoX6mG2ftAyRlsXhETElOeAbo91AwOz7lc6BnbpSmbwDpZJuhy
-	 LQHvHmXwNSkVPjdcpMGqW1hoMbObxRl/HM1VwlhYts2xacNAEQPzhDeiSxIpjNyscq
-	 co0Qz/Sf71/dg==
-Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: ethernet-controller:
- Allow a device-specific nvmem cell
-From: netdev-bot+sashiko@kernel.org
-To: joseph@telaak.dev
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, richardcochran@gmail.com, alexandre.torgue@foss.st.com,
- joabreu@synopsys.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, gch981213@gmail.com, linux@armlinux.org.uk,
- linux-mips@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Thu, 03 Dec 2026 22:01:13 +0000
-Message-ID: <179633527382.3146.12751374093521833744@kernel.org>
-In-Reply-To: <20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev>
-References: <20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
+	Thu, 03 Dec 2026 23:05:15 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PSQiuaa5J6TKLJ/FL1/wYQfsx7n1NoZ/dt6hZ3HP4NojdyijNvBhW2UiMAY0oCcOu6EINqxWKWGYdB9IniTw7UZqa9TLuN5NlJJHYE9h0oeWqCnh5Ax3wCHN612TsoEoRKCnIfRgrb7Sl9941MUBIRjvv5ynMa3eFKJcwM1UMyqa7nRbEN5JOwV98tWA3jIBzHESdMFqAd1Afun7kk+kQRfJa2R33jjqYhQLMxsB9+PyYbXNpjOySJek7dtSS7AHXYL6LQGGhbSa1R4wmxJJKxTdAIBbLX9bh240XbLsmcsrs8zjl47Lu1hXG6htBSfuvPzvOCGgEGwNJDn7Krhr0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GyXgssagez+d+EjnioPhojRoWJURe9p7VrfQD7hvYPw=;
+ b=nRc51jh1zJtFukjhosIsLPa43Vp0nok6vhbBtu4UmtF9ygmxXXW43rGzM9A/3o8kVFMuLZZo4ul6VEJVsOEJyDOe67mmdIjFY54IVRKqWYGTsmjHw1phhCGPf22hVJOB4ezkLCRVsEL143x3n18hkMGNJPUcWe8hdfLtoVZbeEgZbIjOnYlfn8URHa/MQtgtR7k9GayRkYu1WEFgIG7HqH0Lo3GqbtCSsOmjW4DtXyCRgmGB0735EHdSVA5GHohtM9vsdvofJ8PXauFr1t53p5vD1BIq7dWNV2ecAehqqe7gNgolRqh+AY4rc9p9GALM53jKWBxmK6oPdSnjPWcZ0Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GyXgssagez+d+EjnioPhojRoWJURe9p7VrfQD7hvYPw=;
+ b=NMICdWVZrCZhDliKUvyuSs7StyUWIJHoD1TLzHgeHGgo2e92QiDsfjvNqkBeECMzlehq0BghxAlAOD8E/qTmQ/EiWNuDSGP9UsMj6Eg+JzYDRFuLMmhBLnloIuB562LHTIiKZzXA8VHDsBIf/EHhAHpz/sd2ruAsuYj8maOWuK85AuNoPGdZ5ZhDMV+v7AKtWICy5Osx6rEXjmFYAMqXjimFQ8e22gt2Vbag1sMV8SjqgT/W7gB3et/dUyFot7ooKkxya+4Wes1BquLxQXFdX/rtdS3D5kOb/viEYlFUGb8dcL9BJRfzYI7QbVbF4FuUZB5zbeovB+SPnx0O5ughgg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by LY0PR08MB631819.namprd08.prod.outlook.com (2603:10b6:404:22f::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 23:05:07 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 23:05:07 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Camelia Groza <camelia.groza@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
+Date: Thu,  3 Dec 2026 18:05:04 -0500
+Message-ID: <20261203230504.1870935-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
+References: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR03CA0345.namprd03.prod.outlook.com
+ (2603:10b6:610:11a::29) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|LY0PR08MB631819:EE_
+X-MS-Office365-Filtering-Correlation-Id: 63daf115-e59a-4b3f-f8e7-08df5191df51
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|56012099006|10067099003|261022075727099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|11063799006|261009223027099003;
+X-Microsoft-Antispam-Message-Info: Y20TBoSC/I8X8i2aJOKQm0uuPyvV+N1fiXGNipovakF7I68xvuRlKeTob1zxj1pueVQdstdoUtpIwlQThOroh9xBxFVBDO9+tqNckLbulDTdncF4P05hyJ6FGXH+QcfIuxFma6CzrkhkG2e/I5OtFWMDYOHmG36GZkQfHQC1+l4EBtGYRWGxQ6c2DjdwtXirwuqfMdUinrSgpASE28OkGAJAkrd6H9l9LKI1Yc5IQVsjJ53TrBEpuDbhf9+Xvrz3WL9x45ayULYrZUkNR0nHaHTLkEgjK/G9VBeLOTAHrj4GMJRSEgDntvwiZ2nOkjULOjAi5C1bMGT6FI66s4fWH3eaKpiQivnbB6e5GDynkNJwBmr9meDWXFTsNz6maQMwh5VFB/YQ+D6+N1yzgeKUVecv2fkYO5EZKJCGI96G9wiYaopWxK3zgtILYiSeo5qxjGLzB8RcddtD23Tue0WAi2KokHoZ74qKUcC9MEr3vBwfCKguMUSuVdm3cT/PAG48eLyi1s0gKG7UoDN7059SM4lCqWARBUfBxM6hTJMsa6aG473dyJC7CVQBht8zDsXD45J77c6BSNY5EGAprVkL7tIxkeZpRdnyMl+9eDjJMkNdqweKD53XCgIQNqKZnpXFW9npvvkmWzAd91KN66+F5w1Vtu34lE7j1KMazahccJw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(56012099006)(10067099003)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HlDOoANgG5r1iEer5HD0S6cjCrzMD66a+2Ot3/oJv37Ha+fOuIGR8WfIHiwR?=
+ =?us-ascii?Q?cqCsjLCBjl+jbhWSylVSfeBa0MKaUNGIIBpNyp5Ym0V0u3Oju0mEnoj9btuu?=
+ =?us-ascii?Q?WqZb+/Pux/GIJjqMaALA+tMhre6PPfbsgFFyqewVGTkU+iXn23w3TBBhHdlT?=
+ =?us-ascii?Q?R5hindH/5zIiZe/adhVXooiCsgWep8mptY4y0X7DKvDAXe4ZpEnT8htOc53R?=
+ =?us-ascii?Q?7MzE91gPY5XjzYy8/LFTEKc4AJX8XCx4DuYQMox4clIa6u2A7qwJYq7D4Tqx?=
+ =?us-ascii?Q?qneUPT0Q5WVogmDvYnqQdxxd0MijZoH1p5GsCBpgKZFU58F8ioD/Tvqr+BYj?=
+ =?us-ascii?Q?ZZqdyXSMCyFKauxRVEAHca7Gr8O7uS2YY2083zTzih/LYyoyBXoW7yE3P9j1?=
+ =?us-ascii?Q?56VfSuJO2YOFaQ3GKiw6UvIbYnXW+mVpEHfvtRkvavGXHen5wrr1AKTyE+qZ?=
+ =?us-ascii?Q?fl7gIT95fEofm6aL/vXy1S9p2dJ1c1niXIfnlwuBEsd+jynLo9oXBwi9xAeS?=
+ =?us-ascii?Q?zBTSLefZnWBciNLJxxvoDGpc0dqbp6Ky/04CNqiryaz4v3W1VVvsjmDWg/xT?=
+ =?us-ascii?Q?IcZK5cCLP+sPeh2aDY0mGym4OfmbXJW3ayp6veQSRRg+5iI/bxei1deznwSx?=
+ =?us-ascii?Q?PIEGC/6CoHLEEVsKS66cSgT0BhqjLwZkUeyUD1bYTDH3unphujr77q8gm5T9?=
+ =?us-ascii?Q?9+ZoBjbeOO2sjiWZh9JgLohBx1cgHiNChyVQxmgkS1tlaVgFr5rumBA1mNg2?=
+ =?us-ascii?Q?GBduPnKS8JntQeTH5AouPYlO7eiuTFKN7+rRpdMgpNr/lVK3yi+0dH5V1mh6?=
+ =?us-ascii?Q?vZYesySCaLICw/PxrnVWec5TX4qBbdim2W80mIUNesK1mEaY6KTO5MOf8w+h?=
+ =?us-ascii?Q?OFMaKRWm8d9sjSHgl0wsY2R9WC7rXa7YECt9NXRwCi37eqTs6N9zlM8f3KQA?=
+ =?us-ascii?Q?lfQnZ0Zc0Rt0W6roIof3vzNIk/MZfXSgpfip5dNv0ti7/B71MDCrhIMVPj9w?=
+ =?us-ascii?Q?lhwtWTeExzYg1wMNkKKzCY0xjKmrNtovCxu37pyndms3IGVeV471yNjYD8aC?=
+ =?us-ascii?Q?2ZYM06p7xbAe4CMF1OvKdYhQGj6G9jH2UPJl8IfkhiA8Xqm74XRJYGNKJAea?=
+ =?us-ascii?Q?Kd8Wbya2l7JBrSe+f0zSUHlpSckiihgo3L1w5E83Nw6FmZyH+vphWPxPIkRZ?=
+ =?us-ascii?Q?1no6d3rpP0DUIRM0/5K13FmZXMIOsLIivwDxxWxnNNIAsb3AAX0lgpMdzZbi?=
+ =?us-ascii?Q?Ooi2wahdXyDS8UaI0mwelssbtQyfjpOvrHoqh4ibTme3kenIjfNWrWiSaU3w?=
+ =?us-ascii?Q?/jasJBHZXywU/c7VoLntxSFsR2FNL7v5C17p3VwmRQnc0xWoNiqekEUC98dD?=
+ =?us-ascii?Q?gXKIfEsXmYIUXvQaUSeDqo9XZKAGDSs2q7clYeORIbpcwboNGLtGYs+0Te9s?=
+ =?us-ascii?Q?VU35bfxoUQMTndAp08FVcfcQV1bGHYEfGK9Aj8BRETRjqABvO5ZPpxD1291x?=
+ =?us-ascii?Q?1uVaKDllpIs6JmUEXl8GYelJJFi5nLg7PrUWkcMCk6NftgWREYUgqx62BRaB?=
+ =?us-ascii?Q?ZmUPgWXAx6nF72seuUEa4Hg5NsaLPsGbbrh8I31xiMs9frh2zzAvp4hzDGHO?=
+ =?us-ascii?Q?h3p2ClyB3FqgnCNnYGvEhlU/utF5UbNJF/3SmB56W6odCcmDVgXX1SjywFaW?=
+ =?us-ascii?Q?t6toAdM1JcSq5nPU3Hq7kVc6UuPUQTSkAk98YJG3L+2uerrrRPJYHAhaygt9?=
+ =?us-ascii?Q?Oe/FbQF1sjnQpUbjheIvitPBRjsQF3U=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 63daf115-e59a-4b3f-f8e7-08df5191df51
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 23:05:07.1181
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ehNk8R6LBqA4/6DvNsfkdvD150yaaLufSx3TcjFf7z/QVDtCMKZJUQB32trMG5R9EEceVGjGf97wfTuvrXJUM5teuOvuvSz1h02WuGSXufM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR08MB631819
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_150514_297305_4F782DE0 
+X-CRM114-Status: GOOD (  11.64  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,152 +141,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi Vladimir,
 
-Low priority / nit picks for your consideration:
+On Thu, Dec 03, 2026 at 11:52:15PM +0200, Vladimir Oltean wrote:
+> You're not being clear. Does your UEFI boot firmware actually produce
+> such a dirty cache line for FBPR? It means the firmware has also written
+> in the FBPR DRAM area, it's not sufficient to have mapped it.
 
-- [Low] Commit "dt-bindings: net: ethernet-controller: Allow a device-
-  specific nvmem cell" loosens the common schema in…
-- [Low] The common schema in ethernet-controller.yaml (and the Siflower
-  binding added later in the series, which copies it) fixes `mac-…
-- [Low] dt-bindings: net: nvmem-cells enumerates entries in free-form
-  description
+No, not that I have been able to show. On our board FBPR lies inside an
+EfiLoaderCode allocation, so the boot chain most likely wrote it, but in
+eight boots no line of FBPR was still cached when BMan was given it.
 
---
+> What problem were you actually seeing that led you to send this patch?
 
-dt-bindings: net: ethernet-controller: Allow a device-specific nvmem cell
+Rare crashes in the DPAA Rx path during boot, on a buffer at physical
+address 0 (x4 is phys_to_virt(0)):
 
-This commit relaxes nvmem-cells and nvmem-cell-names in
-ethernet-controller.yaml so that a second nvmem cell, specific to the
-device, can follow the mac-address cell. The first user is the Siflower
-SF19A2890 GMAC, which keeps per-unit RGMII delay calibration in nvmem.
+  [   20.202676] Unable to handle kernel paging request at virtual address ffff4bcd800000f8
+  [   20.258552] Internal error: Oops: 96000005 [#1] PREEMPT SMP
+  [   20.341545] pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+  [   20.346687] lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
+  [   20.412177] x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
+  [   20.430868] Call trace:
+  [   20.433305]  rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+  [   20.438095]  __poll_portal_fast+0x190/0x1b0
+  [   20.442276]  qman_p_poll_dqrr+0x1c/0x30
+  [   20.446105]  dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
 
-> diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-> index 30b2a335116e9..da27ff8012eba 100644
-> --- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-> +++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
-> @@ -22,12 +22,17 @@ properties:
->        Specifies maximum speed in Mbit/s supported by the device.
->  
->    nvmem-cells:
-> -    maxItems: 1
-> +    minItems: 1
-> +    maxItems: 2
->      description:
-> -      Reference to an nvmem node for the MAC address
-> +      Reference to an nvmem node for the MAC address, then optionally to a
-> +      cell that the device's own binding describes
->  
->    nvmem-cell-names:
-> -    const: mac-address
-> +    minItems: 1
-> +    items:
-> +      - const: mac-address
+After the fact, we added a check to rx_default_dqrr() that drops any
+frame whose buffer address is zero and logs the first five. One board
+then logged, at boot:
 
-[Severity: Low]
-The nvmem-cells description now lists both entries in prose. It also
-restates that the second entry is optional, which minItems: 1 already
-says.
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=97, status=0x4
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
 
-nvmem-cell-names below becomes an items list with a fixed position for
-each entry. Would it be clearer to describe nvmem-cells the same way,
-with one description per entry? For example:
+The address is zero but the offset, length and status are real, so FMan
+received into zero-address buffers acquired from BMan, rather than QMan
+handing out a zeroed FD. I found no software path that releases a zero
+address into the pool.
 
-    nvmem-cells:
-      minItems: 1
-      items:
-        - description: MAC address
-        - description: Cell named by the device's own binding
+A zeroed FBPR fits that. It holds eight buffer addresses, so the five
+logged, all within 90 ms, fit one zeroed record. What I have not found
+is what zeroes it on the failing boots.
 
-That keeps nvmem-cells and nvmem-cell-names in step. The text for each
-entry also stays accurate when a device binding narrows the list, as
-siflower,sf19a2890-gmac.yaml does later in this series.
-
-Bindings normally use items with per-entry descriptions when each
-entry has a fixed position. maxItems with a single free-form
-description is meant for lists of interchangeable entries, and that
-is not what this property is any more.
-
-This has no runtime effect. It is only about how the schema documents
-the property.
-
-[Severity: Low]
-With mac-address fixed at index 0, how can a node use the device-specific
-cell when the MAC address is not stored in nvmem? Take a SF19A2890 board
-that has only the calibration cell:
-
-    nvmem-cells = <&rgmii_delay>;
-    nvmem-cell-names = "rgmii-delay";
-
-This would fail validation, because item 0 must be const: mac-address. The
-MAC could still come from mac-address or local-mac-address set by the
-bootloader.
-
-At runtime both cells are optional and looked up by name. This is in
-drivers/net/ethernet/stmicro/stmmac/dwmac-sf19a2890.c, added later in this
-series:
-
-	cell = devm_nvmem_cell_get(dev, "rgmii-delay");
-	if (IS_ERR(cell)) {
-		if (PTR_ERR(cell) == -ENOENT)
-			return 0;
-
-and this is in of_get_mac_address_nvmem() in net/core/of_net.c:
-
-	cell = of_nvmem_cell_get(np, "mac-address");
-
-So only the schema needs the fixed position. To pass dtbs_check, a board
-would have to add a mac-address nvmem cell it doesn't otherwise use. That
-cell would not override a MAC set by the bootloader, because
-of_get_mac_address() checks the DT properties before it falls back to
-nvmem.
-
-siflower,sf19a2890-gmac.yaml, added later in the series, uses the same
-order. The commit message says "Allow a second cell after mac-address", so
-the order seems deliberate, but it doesn't handle this case.
-
-Would an items: enum: list, as used in qcom,ath10k.yaml, work better here?
-
-> +      - description: Named by the device's own binding
-
-[Severity: Low]
-This entry has only a description, with no const, enum or pattern, and
-nvmem-cells now allows maxItems: 2. Does that mean any binding that
-references ethernet-controller.yaml without narrowing these properties now
-accepts any second nvmem cell?
-
-For example, fsl,fec.yaml passes both properties through unchanged:
-
-  nvmem-cells: true
-
-  nvmem-cell-names: true
-
-nxp,dwmac-imx.yaml, microchip,lan95xx.yaml and marvell,prestera.yaml do the
-same. The switch port bindings also inherit this through
-ethernet-switch-port.yaml.
-
-On those nodes, this now passes dt_binding_check and dtbs_check:
-
-    nvmem-cells = <&a>, <&b>;
-    nvmem-cell-names = "mac-address", "anything";
-
-Before this patch, const: mac-address rejected it. The drivers for these
-nodes never read a second cell. The generic consumer,
-of_get_mac_address_nvmem(), only looks up "mac-address" by name.
-
-Later in the series, siflower,sf19a2890-gmac.yaml pins this entry to
-const: rgmii-delay, so the Siflower binding is constrained. Every other
-binding that uses the common schema has no constraint on the second name.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-sf19a2890-gmac-v2-0-8d2c513db496%40telaak.dev
+Thanks,
+Anthony
 
