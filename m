@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA0E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE7D606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 20:31:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XWCG882L;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H51dAeDD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IOrUFOqS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmshtGRK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=POkZb3OyudlRjtI0mJEA6PLMmvbN53xrIM7aGV1iMFg=; b=XWCG882LY7seR/ndDXUw0Vjory
-	5HvQ5sKRPIl8lc84SJyq+apXzHoij9+nRKnFrxbWVDwPBdKE7kKzqLt8YML7GYdm5xmzQKNQmBWma
-	H0V505hrT6erYOqjCSHlcDwmtF5ocRR0A7dK9SngsCAjuQX1Hir7EFm31ERvDSPoMCbhhPbCpQ6Cw
-	QnCkZobJcqLVd6PvsN1iNfKPOIaYfJwvHsDDKvPu64zYGK6bbvXUzIM2BDaGOGUFUDaneL2c9rlZx
-	XeQp2i2KChXZy02IT1WGxnHyY14lr55ECzclSd+9UT+qODJvFn55lW7VLY73p4AJFmBwSzsGI1/bG
-	C3B8BhhQ==;
+	bh=EGuw7EYxtoS94oEdwh10c86cVrkWRLHlpK4V3ulo2Fs=; b=IOrUFOqSEUCxWmogaNyj2gjvm0
+	u2u9THqhzV+th/MULQ6HZ4oZglIPXRQjfOOSWMZZgf0mxECkdJtw0ry9bqEv/R09vf+gW0mPivdwc
+	cIY1RjUUdROQwwaZsLYMApGv9qNKp+kDxaIRbpXH4oLWDgOTBE0gYN5V0ZVlJJ6YS8y0bzvITZOPG
+	3uLiMA/5IC5f1BgIQkVNpJAWm8u86+E4xy+nUjwbEUXBY/Mjsk2O9Yc5Jtmy97Poy/Q7WN0CzhHSB
+	tpWFSn+AAKMYvLwr3fxbVeKf+iNIWz34dd4yfCJhSYgEKUUnZjdY6fzHY/TRDmBLiLD9U6ZDTWKKh
+	3wUHIIXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZDSd-0000000FwDm-0FIU;
+	id 1xZDSd-0000000FwEX-2yNK;
 	Thu, 03 Dec 2026 20:31:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZDSW-0000000FwD2-3wuN;
-	Thu, 03 Dec 2026 20:31:21 +0000
+	id 1xZDSb-0000000FwDS-3kI4;
+	Thu, 03 Dec 2026 20:31:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 536FD409C7;
-	Thu,  3 Dec 2026 20:31:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62861F000C2;
-	Thu,  3 Dec 2026 20:31:14 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B084D613F9;
+	Thu,  3 Dec 2026 20:31:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4C9A1F000C2;
+	Thu,  3 Dec 2026 20:31:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329876;
-	bh=POkZb3OyudlRjtI0mJEA6PLMmvbN53xrIM7aGV1iMFg=;
+	s=k20260515; t=1796329880;
+	bh=EGuw7EYxtoS94oEdwh10c86cVrkWRLHlpK4V3ulo2Fs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H51dAeDDCYUsn3XnVwGHV3OzuBhs36SIYLhfIAgiZViLNZwKoK/CiLGuAZVix8cjH
-	 8TX7pQjjiE/2ROfrjPJIQmZcrqFHU+3HFZUFYZz4GF1LUKCTyCpE/R1w77cW2xZJMw
-	 lGvcoKIuGfhTnbfVLJCzvyrye1FIqfd7UzsvXtLv9KFS7JQd2G7yHJ+dasTVANL/4d
-	 O0xATyyLeXyJsxw/RxFmjE6P7+3HtXdl1JJwg6t8s76KAQ5kYE5d5c10DWhOLgzQTV
-	 FmLKk/fevIQ6ctXzlnwdPYzZKM6M9g32+J/SEDXOvQnhquM+UUQF/ro3SVEXgmLKyW
-	 Szilk7Nprn5Lw==
-Subject: Re: [PATCH net v10 2/5] net: phy: fix three paths that unbalance a
- postponed PHY interrupt line
+	b=SmshtGRKT4zqZQGVnYNCyb5XkOm9m3WbjV26Lj1NlD+1XjTm1rEyQRLvEwwPOpkbY
+	 fJH9o2ecIEyRVjK4I57/6x/PWM2/WAoe5QYWlVrzZ98nHiBuUU3+v1vVpE7WF9C0vQ
+	 2bqO7iZY3TXPaxICjyiXXAKwKufWvCLnVWTKL/TLIUzmpcZMaQpshC5vK+4g7NSAQi
+	 XkFFXg+XCyuYVvV5otWdJNPydgp5n3EbaNPb77DO47FkTxTOI0vS99YnuJUvxbfm9i
+	 3KqaJbjbbNDko13QtxRGkUfvVTnpbnVFwY/7eFzTDKN2rZXOy0NocoK3V4PJZdDSs7
+	 StaQJ4PRJ4j9w==
+Subject: Re: [PATCH net v10 5/5] net: phy: postpone PHY interrupts during
+ sleep with MAC-managed PM
 From: netdev-bot+sashiko@kernel.org
 To: iav@iav.lv
 Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
@@ -56,10 +56,10 @@ Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
  shenwei.wang@nxp.com, Haoning.CHENG@cn.bosch.com, willemb@google.com,
  netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 20:31:14 +0000
-Message-ID: <179632987448.3146.13504006246619970930@kernel.org>
-In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-2-2f938d473f17@iav.lv>
-References: <20261202-b4-phylib-mac-pm-irq-v3-v10-2-2f938d473f17@iav.lv>
+Date: Thu, 03 Dec 2026 20:31:18 +0000
+Message-ID: <179632987837.3146.12860767392112121060@kernel.org>
+In-Reply-To: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
+References: <20261202-b4-phylib-mac-pm-irq-v3-v10-5-2f938d473f17@iav.lv>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -82,10 +82,10 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -93,154 +93,253 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch decides whether mdio_bus_phy_resume_irq() still
-  owes an enable_irq(irq_rerun_line) by calling irq_has_action() in…
-- [Low] The new kernel-doc for @irq_pm_lock in include/linux/phy.h (lines
-  678-680) says it is "Held by the PM callbacks, and by the requesting…
+- [Medium] For MAC-managed PHYs, link interrupts now go unacknowledged
+  from the prepare callback onwards, and the new noirq callback re-…
+- [Medium] mdio_bus_phy_suspend_noirq() calls enable_irq() only when
+  irqd_is_wakeup_armed() is true.
+- [Low] Several comments no longer match the code.
+- [Low] phy_interrupt() now reads phydev->mac_managed_pm in its postponed
+  branch without phydev->lock.
 
 --
 
-net: phy: fix three paths that unbalance a postponed PHY interrupt line
+net: phy: postpone PHY interrupts during sleep with MAC-managed PM
 
-This patch makes phy_interrupt() disable a postponed PHY interrupt line
-only once, and it records which line it disabled. irq_rerun is cleared in
-phy_free_interrupt() and phy_request_interrupt() when irq_has_action()
-reports that the line has no users, and otherwise mdio_bus_phy_resume()
-enables the recorded line. A new per-PHY irq_pm_lock serializes these
-checks with the rerun after resume.
+For PHYs with MAC-managed PM, this patch starts postponing PHY interrupts
+in a new prepare callback and replays them in a new complete callback.
+This keeps the PHY driver's handler off an MDIO bus that the MAC has
+powered down. It also adds noirq suspend/resume callbacks that re-enable,
+for the noirq phase, a wake-armed line that a postponed interrupt
+disabled, and it stops postponed interrupts on MAC-managed PHYs from
+reporting a wakeup.
 
 > diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
-> index 9af303d60bd6b..b917238678928 100644
+> index 6dce49f01d2ba..4a33100fa809b 100644
 > --- a/drivers/net/phy/phy.c
 > +++ b/drivers/net/phy/phy.c
+> @@ -1419,7 +1419,10 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+>  	if (IS_ENABLED(CONFIG_PM_SLEEP) && READ_ONCE(phydev->irq_suspended)) {
+>  		struct net_device *netdev = phydev->attached_dev;
+>  
+> -		if (netdev) {
+> +		/* With MAC-managed PM, a postponed interrupt cannot tell
+> +		 * Wake-on-LAN from a link change the MAC causes.
+> +		 */
+> +		if (netdev && !phydev->mac_managed_pm) {
+
+[Severity: Low]
+The threaded handler reads phydev->mac_managed_pm here without
+phydev->lock. mac_managed_pm is an unsigned :1 bitfield. It shares a word
+with suspended, wol_enabled, link, autoneg and autoneg_complete.
+
+Between prepare and complete, the MAC's suspend and resume callbacks run
+phy_suspend(), phy_resume() and the state machine. Those do
+read-modify-write stores to the same word.
+
+Could KCSAN report a data race on this load?
+
+The result is still correct, because mac_managed_pm does not change after
+attach. Still, this patch's own phy.h comment keeps the irq_* flags out of
+bitfields for this reason:
+
+	/* Not bitfields: a bitfield store rewrites the whole word and can undo
+	 * a concurrent store to another of its bits
+	 */
 
 [ ... ]
 
-> @@ -1480,6 +1484,12 @@ void phy_request_interrupt(struct phy_device *phydev)
->  {
->  	int err;
->  
-> +	/* A line without users restarts at depth 0, so our disable is gone */
-> +	mutex_lock(&phydev->irq_pm_lock);
-> +	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-> +		phydev->irq_rerun = false;
-> +	mutex_unlock(&phydev->irq_pm_lock);
-> +
->  	err = request_threaded_irq(phydev->irq, NULL, phy_interrupt,
->  				   IRQF_ONESHOT | IRQF_SHARED,
->  				   phydev_name(phydev), phydev);
-> @@ -1507,7 +1517,15 @@ EXPORT_SYMBOL(phy_request_interrupt);
->  void phy_free_interrupt(struct phy_device *phydev)
->  {
->  	phy_disable_interrupts(phydev);
-> +
-> +	mutex_lock(&phydev->irq_pm_lock);
->  	free_irq(phydev->irq, phydev);
-> +	/* free_irq() shuts down a line left without users and the next request
-> +	 * resets its depth; mdio_bus_phy_resume_irq() enables a shared line.
-> +	 */
-> +	if (phydev->irq_rerun && !irq_has_action(phydev->irq_rerun_line))
-> +		phydev->irq_rerun = false;
-> +	mutex_unlock(&phydev->irq_pm_lock);
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 16b398794486f..2f413147c3112 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+
+[ ... ]
+
+> @@ -446,8 +475,48 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+>  	return 0;
 >  }
->  EXPORT_SYMBOL(phy_free_interrupt);
+>  
+> -static SIMPLE_DEV_PM_OPS(mdio_bus_phy_pm_ops, mdio_bus_phy_suspend,
+> -			 mdio_bus_phy_resume);
+> +static __maybe_unused int mdio_bus_phy_suspend_noirq(struct device *dev)
+> +{
+> +	struct phy_device *phydev = to_phy_device(dev);
+> +	struct irq_data *d;
+> +
+> +	mutex_lock(&phydev->irq_pm_lock);
+> +	/* We enable the line a postponed interrupt disabled if the irq core
+> +	 * armed it for wakeup, so that it wakes the system.
+> +	 */
+> +	if (phydev->irq_rerun) {
+> +		d = irq_get_irq_data(phydev->irq_rerun_line);
+> +		if (d && irqd_irq_disabled(d) && irqd_is_wakeup_armed(d)) {
 
 [Severity: Medium]
-Can irq_rerun stay set after the line's depth has already been reset?
+Can this condition ever be true when phydev->irq is a nested-threaded
+child, such as regmap-irq, an I2C/SPI GPIO expander or a switch irqchip?
 
-irq_pm_lock belongs to one PHY, and the other users of a shared line never
-take it. The first request after the line has had no users resets the
-depth:
+suspend_device_irqs() skips those descriptors, and suspend_device_irq() is
+the only place that sets IRQD_WAKEUP_ARMED:
 
-kernel/irq/chip.c:irq_startup() {
+kernel/irq/pm.c:suspend_device_irqs() {
     ...
-	desc->depth = 0;
+	for_each_irq_desc(irq, desc) {
+		bool sync;
+
+		if (irq_settings_is_nested_thread(desc))
+			continue;
     ...
 }
 
-One bool and a single irq_has_action() check at one moment cannot show
-whether the line went through irq_shutdown() and irq_startup() after this
-PHY's disable_irq_nosync(). These orderings leave the flag set:
+phylib does expect PHYs on nested-threaded lines. See the comment in
+mdio_bus_phy_resume_irq():
 
-(a) phy_free_interrupt() runs while other users remain, so irq_rerun is
-kept. All users later free the line, and another user requests it first,
-so the line restarts at depth 0. phy_request_interrupt() then sees an
-action and keeps irq_rerun.
+		/* A nested threaded line has no thread; we run the handler */
 
-(b) Another user requests the line between free_irq() and the
-irq_has_action() check in phy_free_interrupt().
+Take a MAC-managed PHY on such a line with an interrupt between prepare
+and the noirq phase. It reaches phy_interrupt(), reports no wakeup
+because of the new mac_managed_pm check, and calls disable_irq_nosync().
+The check above then always fails, so the child stays disabled for the
+whole sleep.
 
-(c) The last other user frees the line between the irq_has_action() check
-in phy_request_interrupt() and request_threaded_irq().
+Some parent chips mask a disabled child in hardware. regmap_irq_disable()
+does this: it sets the bit in mask_buf, and regmap_irq_sync_unlock()
+writes it out. Does the parent line then ever fire for the PHY, or does
+the system sleep through Wake-on-LAN?
 
-In each case mdio_bus_phy_resume_irq() then does:
+That is the case these noirq callbacks were added to handle. Before this
+patch, MAC-managed PHYs were never postponed, so this path is new for
+them.
 
-	if (phydev->irq_rerun) {
-		phydev->irq_rerun = false;
-		enable_irq(phydev->irq_rerun_line);
+I haven't found such a board in tree. Chips that disable lazily would
+still let the parent wake the system.
 
-Would this hit the "Unbalanced enable for IRQ %d" WARN in __enable_irq(),
-or cancel a disable_irq() that another user of the shared line took on
-purpose?
+> +			enable_irq(phydev->irq_rerun_line);
+> +			phydev->irq_wake_enabled = true;
+> +		}
+> +	}
 
-Until resume, the stale irq_rerun also makes phy_interrupt() skip
-disable_irq_nosync(). A level-triggered PHY source that cannot be acked
-while irq_suspended is set would then keep firing after each ONESHOT
-unmask.
+[Severity: Medium]
+Can this enable_irq() abort every suspend with Wake-on-LAN on a
+level-triggered line? This happens when the PHY driver does not mask its
+link interrupt in its suspend callback.
 
-The commit message lists these three cases as still unbalanced. The
-kernel-internal close and open paths it names could produce these
-orderings: MAC suspend callbacks that close the interface, and a reset
-work that does not freeze, such as stmmac_reset_subtask().
+>From mdio_bus_phy_prepare() onwards, phy_interrupt() no longer reads or
+acknowledges a link interrupt on a MAC-managed PHY. It disables the line
+while the line is still asserted.
 
-The later patches in the series keep the same irq_has_action() approach.
-At the end of the series phy_request_interrupt() holds irq_pm_lock across
-the check and request_threaded_irq(), but the other users of the line
-still do not take that lock.
+This code then enables the still-asserted line while IRQD_WAKEUP_ARMED is
+set. The flow handler goes through
+irq_pm_handle_wakeup()->pm_system_irq_wakeup(), and the suspend aborts.
+
+The commit message makes PHY drivers responsible for this:
+
+    its driver has to restrict the
+    interrupt to Wake-on-LAN in its suspend callback, as rtl8211f_suspend()
+    does
+
+Existing drivers do not seem to have been checked against that.
+
+For example, bcm_phy_set_wol() arms phydev->irq with enable_irq_wake(),
+and BCM54210E sets PHY_ALWAYS_CALL_SUSPEND. With WoL enabled,
+bcm54xx_suspend() returns before it touches the link interrupts:
+
+drivers/net/phy/broadcom.c:bcm54xx_suspend() {
+    ...
+	/* Acknowledge any Wake-on-LAN interrupt prior to suspend */
+	ret = bcm_phy_read_exp(phydev, BCM54XX_WOL_INT_STATUS);
+	if (ret < 0)
+		return ret;
+
+	if (phydev->wol_enabled)
+		return bcm54xx_set_wakeup_irq(phydev, true);
+    ...
+}
+
+The link, speed and duplex interrupts set up by bcm_phy_config_intr()
+stay enabled, and phy_stop() doesn't disable them either.
+
+stmmac sets wol_phy_speed_ctrl, so phylink_suspend() renegotiates the
+link after phylink_stop():
+
+	if (phylink_phy_pm_speed_ctrl(pl))
+		phylink_speed_down(pl, false);
+
+so every suspend would go like this:
+
+phylink_suspend()->phylink_speed_down()
+  link interrupt -> phy_interrupt() with irq_suspended set
+    no status read, no wakeup reported, disable_irq_nosync()
+suspend_device_irqs()
+  sets IRQD_WAKEUP_ARMED, leaves the line disabled
+mdio_bus_phy_suspend_noirq()
+  enable_irq() on the still-asserted level line
+    irq_pm_handle_wakeup()->pm_system_irq_wakeup()
+
+Some boards don't do the speed-down, such as GENET, bcmasp or bcmsysport
+with a BCM54xx PHY. On those, any link change between prepare and
+suspend_device_irqs() would now abort that suspend attempt. Before this
+patch the handler acknowledged it.
+
+I couldn't confirm that a board with the stmmac and BCM54210E
+combination exists in tree. Before this patch, the link-up interrupt
+after renegotiation could probably already arrive after the line was
+armed and wake the system. The immediate abort through this noirq
+re-enable looks new.
+
+The commit message says "no MAC driver needs a change". Should it also
+list the existing PHY drivers that do need a change, or should this
+series update them?
 
 [ ... ]
 
 > diff --git a/include/linux/phy.h b/include/linux/phy.h
-> index 23539e90c9870..42004e45fb3a4 100644
+> index 23d88cfa858be..2dba4f2bbc935 100644
 > --- a/include/linux/phy.h
 > +++ b/include/linux/phy.h
 
 [ ... ]
 
-> @@ -675,6 +675,9 @@ struct phy_oatc14_sqi_capability {
->   * @n_ports: Number of ports currently attached to the PHY
+> @@ -677,9 +682,9 @@ struct phy_oatc14_sqi_capability {
 >   * @max_n_ports: Max number of ports this PHY can expose
 >   * @lock:  Mutex for serialization access to PHY
-> + * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
-> + *               of the interrupt where they test and clear @irq_rerun;
-> + *               phy_interrupt() never takes it
+>   * @irq_pm_lock: Held by the PM callbacks, and by the requesting and freeing
+> - *               of the interrupt where they test and clear @irq_rerun;
+> - *               protects @irq_requested; taken before @lock;
+> - *               phy_interrupt() never takes it
+> + *               of the interrupt where they test and clear @irq_rerun and
+> + *               @irq_wake_enabled; protects @irq_requested; taken before
+> + *               @lock; phy_interrupt() never takes it
 
 [Severity: Low]
-This isn't a bug, but is this kernel-doc accurate? Not every PM callback
-takes irq_pm_lock. mdio_bus_phy_suspend() calls mdio_bus_phy_suspend_irq(),
-which writes irq_suspended and calls synchronize_irq() without the lock:
+This isn't a bug, but a few comments no longer match the code.
 
-static __maybe_unused void mdio_bus_phy_suspend_irq(struct phy_device *phydev)
-{
-	if (!phy_interrupt_is_valid(phydev))
-		return;
+"Held by the PM callbacks" is not true for the new
+mdio_bus_phy_prepare() and mdio_bus_phy_complete(). They write
+irq_suspended and set, test and clear irq_prepared without irq_pm_lock.
 
-	WRITE_ONCE(phydev->irq_suspended, true);
-	synchronize_irq(phydev->irq);
-}
+Nothing documents what protects irq_prepared. In practice the PM core
+serialises prepare and complete.
 
-Only mdio_bus_phy_resume_irq() takes the lock. phy_free_interrupt() also
-calls phy_disable_interrupts() before it takes the lock.
+The comments above mdio_bus_phy_suspend_irq() and in phy_interrupt()
+still say:
 
-The in-struct comment added in this same patch is narrower: "Held where
-the PM callbacks and the requesting and freeing of the interrupt test and
-clear irq_rerun". So the two descriptions of the same lock disagree.
+/* Wakeup interrupts may occur during the system sleep transition when
+ * the PHY is inaccessible. Set flag to postpone handling until the PHY
+ * has resumed. Wait for concurrent interrupt handler to complete.
+ */
 
-At the end of the series the kernel-doc still says "Held by the PM
-callbacks", while mdio_bus_phy_prepare() and mdio_bus_phy_suspend() still
-call mdio_bus_phy_suspend_irq() without the lock.
+and
 
-Could the kernel-doc be changed to match the in-struct comment?
+	/* Wakeup interrupts may occur during a system sleep transition.
+	 * Postpone handling until the PHY has resumed.
+	 */
+
+For MAC-managed PHYs, postponing now starts in prepare and ends in
+complete, and phylib never resumes the PHY.
+
+Could these comments be updated to match the new @irq_suspended
+kernel-doc ("with MAC-managed PM until the complete callback")?
 
 [ ... ]
 
