@@ -2,90 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054BD606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DB3606A68F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:51:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mAnmvPk6;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tp9uGYdz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hUdo404n;
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=S8IKsf1R;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w5VyFuRw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nCmGo2+eQghAbE2fGYVOBS1mTAXo/arfkUZEC0Kh7nM=; b=mAnmvPk6tms90t
-	W4rHo9iWYsXX7o/hxp3GkASEStGCFOQCklfnVf+JP/+SdQSwe5KjZdlXqkUXY4GthWw5fX6yqZlyZ
-	HWVkRWHu7UDYDMgPwOU5Yq4rfjkXUBPvauYKzCYXStxUxlAgU/Liash39y2qcPnZ1LMHHns1N5u8d
-	bET3s7cpASciwqUvBVRgfoFgVyG4fzy4cC1KCOvk7eO9dadk/RCtKDS/PK+9wIjhViHkzl7BPRUJj
-	af1N2/7EAmyV1teKJ2nfO7yZOkwA1h3oDjTSqmlZACINYcYL0MG/0Pq5qz6TKryhoPtvGesw5+l9N
-	1fZwP9Wu87LHQvNniaTQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=F/h732FxB/3BdzlzsliNfmynuOxX94WWtCE0JczmyT0=; b=hUdo404ncSlNAds0L/0YgNZy5p
+	/LeFrqODr3901JO80v7rbu55cARMXknYtw+3M2rl07xhQUK6CSEIxH+XkkpZzdMOJdhEz20Ji6Z1s
+	x48ZqT5xSoDFDkmbV1BGtGiKwno8059CnUGiuH49GXHzFUViNK2tcgmqit3AAmPThENxWp6KwoCIx
+	z556CLaMeWtSsSKg8DJWs/7B091KbjowihpoXFSMyncvpsv681fX1yuhqfLleKZxcEoLZceuRXIkT
+	WA0TCEYid5Efb79Wuc6LITUMsKPneHwMo42XNtFP0t2x3X/u4bRrJQJ6Pv2dBuX+e9cYYz+3YP6mf
+	Xy6Dkcsw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ894-0000000F0Mt-05cK;
-	Thu, 03 Dec 2026 14:50:50 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xZ89g-0000000F0hq-15Mq;
+	Thu, 03 Dec 2026 14:51:28 +0000
+Received: from flow-a7-smtp.messagingengine.com ([103.168.172.142])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ88z-0000000F0Ja-1PNy;
-	Thu, 03 Dec 2026 14:50:48 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796309443;
-	bh=AfTefROCpUsVKysfOXLxcehTf3gnTMX/YZn7pZG6a60=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Tp9uGYdzzk69wXJ+9xsXoo2w1wX34ckAgmW0Qb5KiEzjPzRSHVO1kHCGlHWt83NB9
-	 QbQp778vr7xjD8Zw1ObjQMCv5pPfYUk2CPHJGQb8mxAWPoJGyFCugVHGqKV7R+ljj6
-	 mibz3G5qZdcP/c+j0wrPs+CEPww4vuj4Mp6+aoHAS/HVan6vEH4LtsXwJXlLqz4PAy
-	 4EdjoYu2ZD2czs6dYzHteQLaMTjlWGbyPMvi1Y8vx45TMIaxGS3/tUD+4HeCV5kuQf
-	 9+2FrWDjWLkwObPTkfSBXSL3S0ZeZVp9NkW4t9jeA/Ugi1EjFY36RDmR2+tKy3EJHY
-	 ZkEduYXlhhHew==
-Received: from johnny.home (unknown [100.64.1.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: aferraris)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id AA13D17E0E04;
-	Thu, 03 Dec 2026 15:50:42 +0100 (CET)
-From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Date: Thu, 03 Dec 2026 15:49:59 +0100
-Subject: [PATCH 2/2] clk: mediatek: mt8196: Add clocks needed for Ethernet
+	id 1xZ89a-0000000F0fA-2Qcp
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 14:51:26 +0000
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailflow.phl.internal (Postfix) with ESMTP id 412F913802FA
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 09:51:21 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 09:51:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796309481; x=1796313081; bh=F/h732FxB/3BdzlzsliNf
+	mynuOxX94WWtCE0JczmyT0=; b=S8IKsf1RQ0inUADATrpcRvMHlh7vK2Q8kUcs4
+	91rnF8DoagorPTcJ6rywtbYZaVnGj4+PzqRfB8ygmdmo92vuuPa2e0Ix6L4ja8st
+	tYfnRO+v4SEkKVt3qxN/ro0kuDXeVK5QE7/vaqhiRr3qwi/lO75erjQ0qtCdbK9e
+	Z3vnVPhS++VfYoFxQ6n9UEAiliZUBDbN5Me6zY4xdrfNK4kbWMKSYLDN5iYBMI9G
+	b7I7o76Q+Nm7JVL2WUmDGzKAR41aOSa8epij0oMzgKYzsirbJrmmSdUkGpxIqm0X
+	2tq0sD4akZupp9jBHZTQmz9VuFjiVLHInXMfnQ2jMK+MGKUbw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796309481; x=1796313081; bh=F/h732FxB/3BdzlzsliNfmynuOxX94WWtCE
+	0JczmyT0=; b=w5VyFuRw2TjEvb4aj6pkuooft2aPTIeWAZWRD+ZNUrjiUCZzikd
+	s/rd2KJ37YmIXNtL5S62QfXHfWm0cGsCXF1axAIz1UxcGgMVqpQgi9lKP0FSGvEW
+	0ZivpOtwxHZ7l+HIRcsYG79nx3nsXNr7UMp6L4Op9Lky1TKyotITWNlzn2k7Z0S/
+	wpBy2QPOSUBWRX+nXCD9b7CV5UflMDV0ZB5GciDchR1X96GqOrzfCATsVwMFanf7
+	TcFh1HVm0OZb0nLLsA5lop7l468ZjyRd3eUtKa7GN9I7vOD698IxRATj/nHPw99g
+	NFKYBrhgwyf8r43zQJobVYtRAMOdAQlBOhg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796309481; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:R1g1tKgQOZ91fkdJW8Mq092ZC/8C3q17PSAuNxXIfbsU8xY
+	pqtO2AMtIqYclsaqb93Rirq1nLR7baHwlEHQN66nruM4ZIyidAX6u0nqigDoZbwt
+	dMLveulmw7l8eOQueIkaR8CoE9hK8PYKrDyG33a8U1meioH1S57OFLtYOq+saR/o
+	eI5qXiC63q9Q1hIPLcptxQlqyfWmV7sIHG2gExoUi6Azg26i7EpN+M86+3XOEus9
+	F+6IiQbY7Dd0rhV5OR/bXrlxTUfSYe6edYHxucHz9D9LyUqodR94K8/IH2POdoHu
+	HT/NHPCBgiMc3ZqzbYNwEhlDQfQFGygep7oIyRw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:pZUoqrUCAx3k3TK8PYUTxBOhoHgq1nsfTw/oBG5RtX4=:u6OkwhgSapacnCZYffERez8up4OnpgLDnmwCrhhDRLw=;
+X-ME-Sender: <xms:6IERa2xhektboWc0drWdUW6ChZ-J-vvaB0WPPM3H7rhT6u3NWKGeOw>
+    <xme:6IERa3fKsr5yZXUO9pTmgM9oZkTL0shk1bSVbz1V-C1CxN09jb5j6fsld2u5DxMWP
+    5fryA7q9GdGNOWPtOkE1Ee-GjdCzH1lZH-is4MjLVnZFnw29rcQKnA>
+X-ME-Received: <xmr:6IERa7umJctAikcwTyIKivghgxWUosAfkf2osA5L6BxAVTxNNuixF8qO_G1SAQ>
+X-ME-Proxy-Cause: dmFkZTF27c8hsgPdrK0YfBLnRDk/ZSTA4FrbyhNJfOfwuBcJ9y6JumH3J43eO94hKFFpOu
+    Tl9AYm0BclR4ShrWWksUlyTBj9Nb6/vznWps0+4WyZxvxMX6gb5v1HqxRHYvBFDu7CMYT/
+    i0R4RVk8cSkVyAvewUw4l8OjnVdll11S4EUunHl4olnePSd+Wnmpig2Id9Dp/JM0c4CPvi
+    r2kDu4Tyz0Ad2IpRWIdwrMw9JUuRChs+lapSLMiFG/KuO19uwi3R/MGZEsj+6PJG8gtagC
+    DFCHXz8LuG6HJpWzPWOJNy6A9HXnE1xvX/a9M5w5DnywXCOW6rMPYn05lXRZCQ5UAmK7qQ
+    28+J4yb3PiPPpkzYCapt88RBlwJFK9KzecR61WVe+QjFrFhVSsd/pcL0WfHv5OW3OUk2Jb
+    4FDXA47/jqvhDdEF1OU4yE/5jfKlQbUg7tFLJNLzo61TBOouPx4BOS31xAiQLrATnbxRdV
+    tC8ubi30TJJjyX6J/SCEYsGadEZTkSK+qLzUO5Jv+jQ5rFgkVhrUEEWX5i//uMXYI0+Iea
+    seK0xCSnoLTKU4dAh9NM+tsJo93bvMk6vyRiJLjPtfbMybSIImhQkxJ55jQI2vqvuIgAIj
+    hw9wKzieMlbRHf3x5gGQdD0Uy9DqUwp42iACtVOi3nwFFesKjYmeRPU3pZ8A
+X-ME-Proxy: <xmx:6IERa8A-Vs9YuZGOvNESgQCBU-ygDY2rLF8b6mCbqSu_hbi2fFilhw>
+    <xmx:6IERazHLlP9DALISiajPq9x1o0KgRgRXG_CxfEHYTz0HsLxj7Crg4Q>
+    <xmx:6IERa8sJ9ZAgdGIM7qXZBSZTGKVxfTRBGqCvmxPHAq5v8tkTei4fTQ>
+    <xmx:6IERa5keATNWqnRRtbT71SSMw3MgPpCO6f4kNtC0jKf-Xha9wHbI9Q>
+    <xmx:6YERa3AO2Pbys2YLtsevd8DgP5NBN1xfEjbsoYWV3tArn9gnK4KLtXIj>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 09:51:14 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	soc@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Evan Zane <evan.zean@fastmail.com>
+Subject: [RFC PATCH v2 0/4] ARM: Add initial support for Novatek NT9856x SoCs
+Date: Thu,  3 Dec 2026 14:49:47 +0000
+Message-ID: <cover.1796308246.git.evan.zean@fastmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mt8196-net-clocks-v1-2-c23567b55dff@collabora.com>
-References: <20261203-mt8196-net-clocks-v1-0-c23567b55dff@collabora.com>
-In-Reply-To: <20261203-mt8196-net-clocks-v1-0-c23567b55dff@collabora.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Richard Cochran <richardcochran@gmail.com>
-Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org, 
- kernel@collabora.com, Arnaud Ferraris <arnaud.ferraris@collabora.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6593;
- i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
- bh=AfTefROCpUsVKysfOXLxcehTf3gnTMX/YZn7pZG6a60=;
- b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrEYHAcSdFdGigZJYStZhbomnvPjuGSnBN8wyT3
- HWj4pIow9+JAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxGBwAAKCRDT67WWa7mR
- llZaD/9d6qYNSIPylpnWNC1C526S6DuuXHfiSPJ6SRV7mKmkmE4CkGJIpFJUWcf40P/fDdLQvrV
- 3dDdm/f0jPdpZqdcd+1FmSuUzZW8pItZH8H8gEKn+Kr5ifXNvaw8+3LuxHSJi1Lr/aw2rLlhSm9
- UD21K8Dkjf6M+DR13xiElGD7WltALDJz3MvAjlV7MRJw2ONfvdgM2xaFX22Y6hsU03ITwKoi8jE
- k3NQlX3hcdp34SosnADlE9W5SVgh+VSboJdw7CVscVWhtA1+Wq8p0VF15XqeWjAp6c9KQT4FO0c
- ncYp/jQo+BRzhWnaZLDL0w7w9K0QzHQgzlKiWVwMUXsoQ5OIf566kG809hJettvjxVz+pALMo30
- gdhIK5KliRnReFj3qIxLqyWksFDGlyHCCUR5DsXGEvtx0YsfQyMOdCAxW22w1qxlzTonCyg6ZcD
- UDFN4Ve3A/+kRhNeEYV/23slCC02W0GQyqLUVjWuU5gMvxYXLdD3zBeHPCqRIXbSPXkZ7ZKU1Wx
- Q2xbAGxsZaCG/LKchLq00bkCotmQmUcNck7XaUEG9kGlKJ0Fch/e5Fwc85dUedotumaODFnlowx
- 1Z9gbVQ9r6kGv4xVJAxWdMP3Y4elOdmqmCe9fzoBShZooIrArsedNO3Gu7Rsph48wDZC5F1ezJm
- O7DVvhP5xUBw3Bg==
-X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
- fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065045_540086_635C9BE4 
-X-CRM114-Status: GOOD (  11.54  )
+X-CRM114-CacheID: sfid-20261203_065122_982201_6F074DB6 
+X-CRM114-Status: GOOD (  13.63  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,188 +131,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for the Ethernet-related clocks of the MT8196 SoC, used by
-the Ethernet MAC as well as both HSGMII PHYs.
+The Novatek NT98560, NT98562 and NT98566 share a Cortex-A9 CPU, a GIC
+and an ARM global timer. This series adds platform support for these
+SoCs and a device tree for the NT98566 EVB 2V3. The EVB uses the
+existing 8250 driver for its UART0 console at 115200 8N1.
 
-Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
----
- drivers/clk/mediatek/clk-mt8196-topckgen.c | 102 +++++++++++++++++++++++++++++
- drivers/clk/mediatek/clk-mt8196-vlpckgen.c |   2 +
- 2 files changed, 104 insertions(+)
+Changes since v1
 
-diff --git a/drivers/clk/mediatek/clk-mt8196-topckgen.c b/drivers/clk/mediatek/clk-mt8196-topckgen.c
-index 6ace11ef6b694..90d03bdd426b7 100644
---- a/drivers/clk/mediatek/clk-mt8196-topckgen.c
-+++ b/drivers/clk/mediatek/clk-mt8196-topckgen.c
-@@ -81,6 +81,12 @@
- #define CLK_CFG_19		0x0140
- #define CLK_CFG_19_SET		0x0144
- #define CLK_CFG_19_CLR		0x0148
-+#define CLK_CFG_20		0x0150
-+#define CLK_CFG_20_SET		0x0154
-+#define CLK_CFG_20_CLR		0x0158
-+#define CLK_CFG_21		0x0160
-+#define CLK_CFG_21_SET		0x0164
-+#define CLK_CFG_21_CLR		0x0168
- #define CLK_AUDDIV_0		0x020c
- #define CLK_FENC_STATUS_MON_0	0x0270
- #define CLK_FENC_STATUS_MON_1	0x0274
-@@ -154,6 +160,14 @@
- #define TOP_MUX_SPU0_SHIFT			12
- #define TOP_MUX_SPU1_SHIFT			13
- #define TOP_MUX_DXCC_SHIFT			14
-+#define TOP_MUX_SGMII0_REF_325M_SHIFT		17
-+#define TOP_MUX_SGMII0_REG_SHIFT		18
-+#define TOP_MUX_SGMII1_REF_325M_SHIFT		19
-+#define TOP_MUX_SGMII1_REG_SHIFT		20
-+#define TOP_MUX_GMAC_312P5M_SHIFT		21
-+#define TOP_MUX_GMAC_125M_SHIFT			22
-+#define TOP_MUX_GMAC_RMII_SHIFT			23
-+#define TOP_MUX_GMAC_62P4M_PTP_SHIFT		24
- 
- /* CKSTA REG */
- #define CKSTA_REG	0x01c8
-@@ -219,6 +233,7 @@ static const struct mtk_fixed_factor top_divs[] = {
- 	FACTOR(CLK_TOP_UNIVPLL_D5, "univpll_d5", "univpll", 1, 5),
- 	FACTOR(CLK_TOP_UNIVPLL_D5_D2, "univpll_d5_d2", "univpll", 1, 10),
- 	FACTOR(CLK_TOP_UNIVPLL_D5_D4, "univpll_d5_d4", "univpll", 1, 20),
-+	FACTOR(CLK_TOP_UNIVPLL_D5_D8, "univpll_d5_d8", "univpll", 1, 40),
- 	FACTOR(CLK_TOP_UNIVPLL_D6, "univpll_d6", "univpll", 1, 6),
- 	FACTOR(CLK_TOP_UNIVPLL_D6_D2, "univpll_d6_d2", "univpll", 1, 12),
- 	FACTOR(CLK_TOP_UNIVPLL_D6_D4, "univpll_d6_d4", "univpll", 1, 24),
-@@ -232,6 +247,9 @@ static const struct mtk_fixed_factor top_divs[] = {
- 	FACTOR(CLK_TOP_UNIVPLL_192M_D10, "univpll_192m_d10", "univpll", 1, 130),
- 	FACTOR(CLK_TOP_TVDPLL1_D2, "tvdpll1_d2", "tvdpll1", 1, 2),
- 	FACTOR(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2),
-+	FACTOR(CLK_TOP_NET1PLL_D4, "net1pll_d4", "net1pll", 1, 4),
-+	FACTOR(CLK_TOP_NET1PLL_D5, "net1pll_d5", "net1pll", 1, 5),
-+	FACTOR(CLK_TOP_NET1PLL_D5_D5, "net1pll_d5_d5", "net1pll", 1, 25),
- 	FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
- 	FACTOR(CLK_TOP_OSC_D3, "osc_d3", "ulposc", 1, 3),
- 	FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
-@@ -612,6 +630,48 @@ static const char * const sflash_parents[] = {
- 	"univpll_d6_d8"
- };
- 
-+static const char * const sgmii0_ref_325m_parents[] = {
-+	"clk26m",
-+	"sgmiipll"
-+};
-+
-+static const char * const sgmii0_reg_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d4"
-+};
-+
-+static const char * const sgmii1_ref_325m_parents[] = {
-+	"clk26m",
-+	"sgmiipll"
-+};
-+
-+static const char * const sgmii1_reg_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d4"
-+};
-+
-+static const char * const gmac_312p5m_parents[] = {
-+	"clk26m",
-+	"net1pll_d4"
-+};
-+
-+static const char * const gmac_125m_parents[] = {
-+	"clk26m",
-+	"net1pll_d5"
-+};
-+
-+static const char * const gmac_rmii_parents[] = {
-+	"clk26m",
-+	"net1pll_d5_d5"
-+};
-+
-+static const char * const gmac_62p4m_ptp_parents[] = {
-+	"clk26m",
-+	"apll1_d3",
-+	"univpll_d5_d8",
-+	"apll2_d3"
-+};
-+
- static const struct mtk_mux top_muxes[] = {
- 	/* CLK_CFG_0 */
- 	MUX_CLR_SET_UPD(CLK_TOP_AXI, "axi",
-@@ -913,6 +973,48 @@ static const struct mtk_mux top_muxes[] = {
- 		dxcc_parents, CLK_CFG_19, CLK_CFG_19_SET,
- 		CLK_CFG_19_CLR, 0, 2,
- 		CLK_CFG_UPDATE2, TOP_MUX_DXCC_SHIFT),
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_SGMII0_REF_325M, "sgmii0_ref_325m",
-+		sgmii0_ref_325m_parents, CLK_CFG_19, CLK_CFG_19_SET,
-+		CLK_CFG_19_CLR, 24, 1, 31,
-+		CLK_CFG_UPDATE2, TOP_MUX_SGMII0_REF_325M_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 16),
-+	/* CLK_CFG_20 */
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_SGMII0_REG, "sgmii0_reg",
-+		sgmii0_reg_parents, CLK_CFG_20, CLK_CFG_20_SET,
-+		CLK_CFG_20_CLR, 0, 1, 7,
-+		CLK_CFG_UPDATE2, TOP_MUX_SGMII0_REG_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 15),
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_SGMII1_REF_325M, "sgmii1_ref_325m",
-+		sgmii1_ref_325m_parents, CLK_CFG_20, CLK_CFG_20_SET,
-+		CLK_CFG_20_CLR, 8, 1, 15,
-+		CLK_CFG_UPDATE2, TOP_MUX_SGMII1_REF_325M_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 14),
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_SGMII1_REG, "sgmii1_reg",
-+		sgmii1_reg_parents, CLK_CFG_20, CLK_CFG_20_SET,
-+		CLK_CFG_20_CLR, 16, 1, 23,
-+		CLK_CFG_UPDATE2, TOP_MUX_SGMII1_REG_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 13),
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_GMAC_312P5M, "gmac_312p5m",
-+		gmac_312p5m_parents, CLK_CFG_20, CLK_CFG_20_SET,
-+		CLK_CFG_20_CLR, 24, 1, 31,
-+		CLK_CFG_UPDATE2, TOP_MUX_GMAC_312P5M_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 12),
-+	/* CLK_CFG_21 */
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_GMAC_125M, "gmac_125m",
-+		gmac_125m_parents, CLK_CFG_21, CLK_CFG_21_SET,
-+		CLK_CFG_21_CLR, 0, 1, 7,
-+		CLK_CFG_UPDATE2, TOP_MUX_GMAC_125M_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 11),
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_GMAC_RMII, "gmac_rmii",
-+		gmac_rmii_parents, CLK_CFG_21, CLK_CFG_21_SET,
-+		CLK_CFG_21_CLR, 8, 1, 15,
-+		CLK_CFG_UPDATE2, TOP_MUX_GMAC_RMII_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 10),
-+	MUX_GATE_FENC_CLR_SET_UPD(CLK_TOP_GMAC_62P4M_PTP, "gmac_62p4m_ptp",
-+		gmac_62p4m_ptp_parents, CLK_CFG_21, CLK_CFG_21_SET,
-+		CLK_CFG_21_CLR, 16, 2, 23,
-+		CLK_CFG_UPDATE2, TOP_MUX_GMAC_62P4M_PTP_SHIFT,
-+		CLK_FENC_STATUS_MON_2, 9),
- };
- 
- static const struct mtk_composite top_aud_divs[] = {
-diff --git a/drivers/clk/mediatek/clk-mt8196-vlpckgen.c b/drivers/clk/mediatek/clk-mt8196-vlpckgen.c
-index ee88dc4a231af..95d65d4e52045 100644
---- a/drivers/clk/mediatek/clk-mt8196-vlpckgen.c
-+++ b/drivers/clk/mediatek/clk-mt8196-vlpckgen.c
-@@ -169,8 +169,10 @@ static DEFINE_SPINLOCK(mt8196_clk_vlp_lock);
- 
- static const struct mtk_fixed_factor vlp_divs[] = {
- 	FACTOR(CLK_VLP_CLK26M, "vlp_clk26m", "clk26m", 1, 1),
-+	FACTOR(CLK_VLP_APLL1_D3, "apll1_d3", "vlp_apll1", 1, 3),
- 	FACTOR(CLK_VLP_APLL1_D4, "apll1_d4", "vlp_apll1", 1, 4),
- 	FACTOR(CLK_VLP_APLL1_D8, "apll1_d8", "vlp_apll1", 1, 8),
-+	FACTOR(CLK_VLP_APLL2_D3, "apll2_d3", "vlp_apll2", 1, 3),
- 	FACTOR(CLK_VLP_APLL2_D4, "apll2_d4", "vlp_apll2", 1, 4),
- 	FACTOR(CLK_VLP_APLL2_D8, "apll2_d8", "vlp_apll2", 1, 8),
- };
+- Use the SoC part numbers and split out the shared hardware description.
+  The NT98560 leaves external DRAM to the board. The NT98562 describes
+  64 MiB of DDR2L, and the NT98566 inherits its DTSI and overrides the
+  memory size for its 128 MiB of DDR3.
+- Add the EVB DTS and DTB build target in patch 4. The root binding
+  requires the board compatible followed by "novatek,nt98566".
+- Use one MAINTAINERS entry for the platform, add the SPDX identifier to
+  the DTS Makefile, and fix the CPU property order and UART node spacing.
 
--- 
-2.53.0
+The four patches apply to v7.4-rc5. The ARM zImage builds with W=1 and
+ARCH_NOVATEK and MACH_NT9856X enabled. The root binding passes
+dt_binding_check, and the EVB DTB passes dtbs_check.
 
+Previous posting
+https://lore.kernel.org/r/cover.1796227386.git.evan.zean@fastmail.com
+
+Evan Zane (4):
+  dt-bindings: arm: novatek: Document NT9856x platforms
+  arm: novatek: Add NT9856x SoC support
+  arm: dts: novatek: Add NT98560, NT98562 and NT98566 SoCs
+  arm: dts: novatek: Add NT98566 EVB 2V3
+
+ .../devicetree/bindings/arm/novatek.yaml      | 32 ++++++++
+ MAINTAINERS                                   |  8 ++
+ arch/arm/Kconfig                              |  2 +
+ arch/arm/boot/dts/Makefile                    |  1 +
+ arch/arm/boot/dts/novatek/Makefile            |  2 +
+ arch/arm/boot/dts/novatek/nt98560.dtsi        |  7 ++
+ arch/arm/boot/dts/novatek/nt98562.dtsi        | 12 +++
+ arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 ++++++
+ arch/arm/boot/dts/novatek/nt98566.dtsi        | 11 +++
+ arch/arm/boot/dts/novatek/nt9856x.dtsi        | 75 +++++++++++++++++++
+ arch/arm/mach-novatek/Kconfig                 | 22 ++++++
+ 11 files changed, 193 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/novatek.yaml
+ create mode 100644 arch/arm/boot/dts/novatek/Makefile
+ create mode 100644 arch/arm/boot/dts/novatek/nt98560.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98562.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt9856x.dtsi
+ create mode 100644 arch/arm/mach-novatek/Kconfig
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
