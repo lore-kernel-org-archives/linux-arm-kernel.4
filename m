@@ -2,113 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB7B606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 01:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E548606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 01:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=egK2FZOQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2xUAYZNu;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CupcHkOX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=oTclkP4JEhjpIWrx7xQHRTzWXlJHPJMBetE/ZEOXYqk=; b=egK2FZOQU1ZCT9mAC1J0bKHp/o
-	kS3qoBqELgTv0IIqQI7HLEyonMjv08CH8yJLgfkUtAEd7I1oCI3oDhPIDwelgrG7mDDoZ2hsS7uDI
-	ePueWGcGkEEH+40+wKNSoN9qAZ820KRIGqRvYr66s5Mi/3IWHD+F8wMVGubraUvwD6u2NixYexE3g
-	wklqyzkkO3lvQaNzFG1bqwCjzPrugftEeuTn/kz+7TkUqiPpUu/e54Y/TYMrcCx5kdiUnFQnGpIE2
-	qDGKtxSGCmfdcaeIqMNr0aE/72ti6sR7GGHRyeUOKZnV3dIKuHj02gJui4XiB9lOwDE71HvIpdkMB
-	zTqEqWWg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:MIME-Version:
+	Content-Type:Content-Transfer-Encoding:References:In-Reply-To:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=l2jEkbY5M333tI92RZ+UyyCHWza0tSh/MRDtgZxEDHo=; b=2xUAYZNuvHv17j
+	f/OpC8N6VgCtDgnRxIl+W6vm+hZdzlLUVQ6jvHoXeutd4cbGKbekyU/SY8V2Fd/TFuX1RtRU91p6j
+	j7sZJJw5CQGyUHGiCK61N2QXlES3CuUFTz9aWQroQEBcbXdJa0h5pX4oJtHk1wta3RC7Ab3AfnDWB
+	+tZk93Umg6IEtqyufJWKJaqW3nOeH/ZE1iMGMAoOVUCUQfGmJiTjxMhxUsKmOZNhFaBm/Hc5C1DEj
+	nka3R4Ec6NTSWwrx7DOzK2+fvLPby1LJahUyNf9F8V6llJqcv2GV9GP0WjFQw6pmcqtfGX1gOywe9
+	Ll3CuKCFxTHQHWGhlQFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYvsF-0000000D9fQ-2GZj;
-	Thu, 03 Dec 2026 01:44:39 +0000
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xYvuI-0000000D9sc-3S5M;
+	Thu, 03 Dec 2026 01:46:46 +0000
+Received: from m16.mail.163.com ([220.197.31.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYvsC-0000000D9ec-19gZ;
-	Thu, 03 Dec 2026 01:44:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AYEPSQbF5Jub0bN5XbDoEwMr6bm5Oog6I5Yv5L29fOtibJK2jnqWEkjVhU1IZbZxBRg0wX6OfPQfj094xjMhv6kWuwl9jmYZrKjLZNBrpTwgbzsfqlHZ9NJ37s7tcTpLze+tr9pyHlC83N/xibMpjxez9rpohtqtty0tsc5VdUtABMztFKzYa8mIVgsV+oGPWt9PDqgElh6jp6sxbPMOjy+yKxGniFuO+XnU8kD3jOu8JeK3kPu2fH+5C2B0iinAjlvntjUwBO3gKYgwjRX5mvT5NE00gMneXbnNqNlepBmuwIjDB/IihgTxfx0jeQomo1cTxbgByhIPwPucT/vp5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oTclkP4JEhjpIWrx7xQHRTzWXlJHPJMBetE/ZEOXYqk=;
- b=o9saXQFZbWiQWEEqswxbU+e4ZAQkhTitBFDRvcvae0eFEcEpUlINVfJmtvLP+s0p77qK56E2Ye/LruYIUh+9tj0QHocrZWBqfSKCbIG3vl6VgTBC8SWIFYdvm+xQI6fHaCO73Rfxd4iNi2/VH+VoCD7Olvg7PjUobE7aC2s/4y1WolRhu7/IwCXtJKSzhlFx8xjnnAk4WxjfhIpLIPYmN0ddeYdPSX9x111XMT768djjtfbJV33B6jBqrBSOwoCTHep96mmGtiVKriNRlKheHYB1BN8G+Rwecg3ldT+UaFS83dqrl9UQGdD1iq5ticWdcapbO8dPwokfVlu26b1S4Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from SG2PR01CA0190.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::11) by SEZPR06MB6459.apcprd06.prod.outlook.com
- (2603:1096:101:186::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 01:44:27 +0000
-Received: from SG2PEPF000B66CF.apcprd03.prod.outlook.com
- (2603:1096:4:189:cafe::3f) by SG2PR01CA0190.outlook.office365.com
- (2603:1096:4:189::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Thu, 3
- Dec 2026 01:44:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- SG2PEPF000B66CF.mail.protection.outlook.com (10.167.240.23) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 01:44:26 +0000
-Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 1D71D427EFD3;
-	Thu,  3 Dec 2026 09:44:25 +0800 (CST)
-Date: Thu, 3 Dec 2026 09:44:23 +0800
-From: Gary Yang <gary.yang@cixtech.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	Luo Liu <Luo.Liu@cixtech.com>, cix-kernel-upstream@cixtech.com,
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/2] dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-Message-ID: <axDJd8pNtK1Uup8o@gary-System-Product-Name>
-References: <20261202112955.4189591-1-gary.yang@cixtech.com>
- <20261202112955.4189591-2-gary.yang@cixtech.com>
- <20261202-vehement-mellow-caribou-0df12b@quoll>
+	id 1xYvuG-0000000D9rj-17Do
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 01:46:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=l2jEkbY5M333tI92RZ+UyyCHWza0tSh/MRDtgZxEDHo=; b=C
+	upcHkOXQLUQt/QrXiey4dej1Vc5R27UewnXpkPsWyh05fltGp5r/mTGDPYVLwvxH
+	w9POIdoxR2SJaPcMKX1ODk5GPc4m099wDYSch732o424dg8HiFkmjxy+1kRQR0p9
+	sqy13n2r87RBwjSD9+Xrt3VRGXKbGibM6Mu7TBb4Vg=
+Date: Thu, 3 Dec 2026 09:46:24 +0800 (CST)
+From: "Ju Nan" <junan76@163.com>
+To: "Lee Jones" <lee@kernel.org>
+Cc: "Antonio Borneo" <antonio.borneo@foss.st.com>,
+	"Linus Walleij" <linusw@kernel.org>,
+	"Maxime Coquelin" <mcoquelin.stm32@gmail.com>,
+	"Alexandre Torgue" <alexandre.torgue@foss.st.com>,
+	linux-gpio@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re:[PATCH 11/12] pinctrl: stm32: Protect irqmux restore with
+ hwspinlock during resume
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
+References: <cover.1796203691.git.lee@kernel.org>
+ <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
+X-NTES-SC: AL_Qu2SBP6dvUsj4iiebekamk0bg+49W8Gzs/gu2YZSc+4EhCfq8yEGWEVcAGr46+CAEhyUujy8fhFW+sFdW6VlHShcatYt6UF788qLDG+5CA==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202-vehement-mellow-caribou-0df12b@quoll>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SG2PEPF000B66CF:EE_|SEZPR06MB6459:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02576b0d-4f07-4ef1-2ad3-08df50def6d4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|36860700016|82310400026|10067099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261009223027099003|22082099003|18002099003|20046099003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: NlEUGy3/maDVwD/K1HNWfCi58AQ5tzb7q03YOafIYY0MSzh/cFYeR9/Ls44t1NPuPp/bYhtoWEPZcCFxcV3TQ3iBx8r9gBy+pwFcW+PscGTpmhIDeLa75o5TnE4sYg2K6Lb1i0E1Y9TMLHHruI+XBrnZrRgvXwhwlsDBkk8c6Lb8AqwtGPSmX4kUMkPbhcDuJ8xrh+JcJ4GlzMgEha+cjS08pffT8MlK+B3mw+nP1e6U6WHEcNmsEYw3Ktq8TtwQJcUiPdkcIT3NL6agGDpdGBsKBxOKczq2DM/phCSsyiE6V6q96dgD8hdg8WoV0BgIHNsJYFnH21IidCkSMRIn5LftA/lQN1JxgG1sZhDFbMvk33oMSF08vLWHXTUZ6IJH99N6q57pYjl9praeNB3oYEU4l9BH+9OdMxrwn7Qt32V+4aWoaz+54h6h+oaQLEc9MzKMb4TAzeYLClkHWy9lzI7EI3E+5WM+nasxt4rACxXkiWPhuZhIyHOeliIINIaxVudMCt5ZREl0XXEYA7ibVxKXO7XEcNdBcb+PpszJ6zmbhYHQpm4kieiLVF4szv6bMCWvwD+6qyYrDylHi6iM9g+vZwxHViZhyFGYh5M8twXtJk5o7UR5A7plawxGuzRUyX7+bSoCbMEHToRrBaE+HRQgwKCBjb1Fx3paSnH6IZtCIINs5m9Bp/xm8XoHy48w/0/3Z1er17feIh/0PROLeA==
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(36860700016)(82310400026)(10067099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261009223027099003)(22082099003)(18002099003)(20046099003)(4143699003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 0QYfGNU9vdc5F9dbPHPvJ4WJRPYdfoo7R6ChEtidLEsywmzSPCYvI0+50g6qM3flQtfT27RbXD+h+RtzKag1plJ/FEoFGzpes09ATa8+s4OhHP3LMAEq9V2wEMsPCsANmEkGC2jx5tDwkzO8WRdb1vsyY7nXCCHJItiyhg0Ul7u/Ryzzju2Coi7spibvZqAo3E7fDAt3ha9VW40Re7xZO4e4B0zcrpbJWlF5TwjnR3YHZ4GICQEoBR6nkbGrtPtb6HXV6wrJ9+Squ5rsID9ADHXz2tNYBZJV6izQ2OhB/+GC02mm4Lhg6b6LjcHXQD4WfhMXrqOSzrtX4wGYuXONOs9Pq9Q6T4Yw+G23ALoYxALbRwR7FgIeaF8EWIoF79rbJRuZPyDXCIt1WrQopwCja4MI5wshrRPhbNCzE89YJb8oJgv7Rxw43MOiToZZmadn
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 01:44:26.0239
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02576b0d-4f07-4ef1-2ad3-08df50def6d4
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: SG2PEPF000B66CF.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6459
+Message-ID: <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: aSgvCgD3NxzwyRBr4Mt4AA--.687W
+X-CM-SenderInfo: pmxqt0ixw6il2tof0z/xtbC0xCNP2sQyfChWQAA3L
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_174436_318307_EEB5247A 
-X-CRM114-Status: GOOD (  14.39  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_174644_742152_CD0EBBF5 
+X-CRM114-Status: UNSURE (   6.59  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.3 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,78 +77,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hi krzysztof:
-
-Thanks for your review and kindly comments!
-
-On 2026-12-02 15:18, Krzysztof Kozlowski wrote:
-
-> EXTERNAL EMAIL
-> 
-> On Wed, Dec 02, 2026 at 07:29:54PM +0800, Gary Yang wrote:
-> > +  resets:
-> > +    items:
-> > +      - description: PHY core reset
-> > +      - description: PHY APB preset
-> > +
-> > +  reset-names:
-> > +    items:
-> > +      - const: core
-> > +      - const: apb
-> > +
-> > +  orientation-switch:
-> > +    description:
-> > +      The PHY handles Type-C plug orientation switching.
-> > +    type: boolean
-> 
-> Drop type, already defined by usb-switch
-
-OK, drop it in next version
-
-> 
-> > +
-> > +  mode-switch:
-> > +    description:
-> > +      The PHY handles multiplexing of the USB and DisplayPort lanes.
-> > +    type: boolean
-> 
-> Same here
-
-the same drop
-
-> 
-> > +
-> > +  cix,usbphy-syscon:
-> > +    $ref: /schemas/types.yaml#/definitions/phandle-array
-> > +    items:
-> > +      - items:
-> > +          - description: phandle to the S5 system controller
-> > +          - description: PHY instance index within the system controller
-> > +    description:
-> > +      Phandle to the system controller used for Type-C plug orientation
-> > +      control, followed by the PHY instance index.
-> 
-> usbphy-syscon feels like handle to itself. This is USB phy, no?
-
-To be precise, it is a USB/DP combo PHY: it uses the Type-C PD controller 
-to detect whether a USB device or a DP monitor is attached, and dynamically 
-reconfigures the PHY as either a USB PHY or a DP PHY.
-
-Best Regards
-Gary
-> 
-> > +
-> > +  ports:
-> > +    $ref: /schemas/graph.yaml#/properties/ports
-> 
-> Best regards,
-> Krzysztof
-> 
+CgoKCgoKCgoKCgoKCgoKCgpBdCAyMDI2LTEyLTAyIDE3OjMwOjA1LCAiTGVlIEpvbmVzIiA8bGVl
+QGtlcm5lbC5vcmc+IHdyb3RlOgo+Rm91ciBJUlEgbGluZXMgc2hhcmUgZWFjaCAzMi1iaXQgRVhU
+SSBtdXggcmVnaXN0ZXIgaW4gU1lTQ0ZHLCBhbmQgb24KPmhldGVyb2dlbmVvdXMgbXVsdGktY29y
+ZSBTb0NzIChzdWNoIGFzIFNUTTMyTVAxKSB0aG9zZSByZWdpc3RlcnMgYXJlCj5zaGFyZWQgd2l0
+aCBhIHJlbW90ZSBjb3Byb2Nlc3Nvci4gIFdoaWxlIHN0bTMyX2dwaW9fZG9tYWluX2FsbG9jKCkK
+PnNlcmlhbGlzZXMgcmVnbWFwX2ZpZWxkX3dyaXRlKHBjdGwtPmlycW11eFsuLi5dKSB3aXRoIGJv
+dGgKPnBjdGwtPmlycW11eF9sb2NrIGFuZCBwY3RsLT5od2xvY2ssIHN0bTMyX3BpbmN0cmxfcmVz
+dG9yZV9ncGlvX3JlZ3MoKQo+dXBkYXRlcyBwY3RsLT5pcnFtdXhbb2Zmc2V0XSBkdXJpbmcgcmVz
+dW1lIHdpdGhvdXQgYWNxdWlyaW5nIGVpdGhlcgo+bG9jaywgcmlza2luZyBhIHJlYWQtbW9kaWZ5
+LXdyaXRlIHJhY2Ugd2l0aCB0aGUgY29wcm9jZXNzb3IuCj4KPkFjcXVpcmUgcGN0bC0+aXJxbXV4
+X2xvY2sgYW5kIHBjdGwtPmh3bG9jayBhcm91bmQgdGhlIGlycW11eCByZWdpc3Rlcgo+cmVzdG9y
+ZSBpbiBzdG0zMl9waW5jdHJsX3Jlc3RvcmVfZ3Bpb19yZWdzKCkuCj4KPkZpeGVzOiBlMmYzY2Yx
+OGMzZTIgKCJwaW5jdHJsOiBzdG0zMjogYWRkIHN1c3BlbmQvcmVzdW1lIG1hbmFnZW1lbnQiKQo+
+Q2xvc2VzOiBodHRwczovL3Nhc2hpa28uZGV2LyMvYnVnL2xpbnV4LWY0MjhhMjVlLTM0MmQtNGU4
+MS1iZGJhLTA5NDhjZmY2YzIyZAo+Q2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKPlNpZ25lZC1v
+ZmYtYnk6IExlZSBKb25lcyA8bGVlQGtlcm5lbC5vcmc+Cj4tLS0KPiBkcml2ZXJzL3BpbmN0cmwv
+c3RtMzIvcGluY3RybC1zdG0zMi5jIHwgMjAgKysrKysrKysrKysrKysrKysrKy0KPiAxIGZpbGUg
+Y2hhbmdlZCwgMTkgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQo+Cj5kaWZmIC0tZ2l0IGEv
+ZHJpdmVycy9waW5jdHJsL3N0bTMyL3BpbmN0cmwtc3RtMzIuYyBiL2RyaXZlcnMvcGluY3RybC9z
+dG0zMi9waW5jdHJsLXN0bTMyLmMKPmluZGV4IDAxYzhhNjQ2ZDlhMC4uODk3ZGE1ZmFmYWY0IDEw
+MDY0NAo+LS0tIGEvZHJpdmVycy9waW5jdHJsL3N0bTMyL3BpbmN0cmwtc3RtMzIuYwo+KysrIGIv
+ZHJpdmVycy9waW5jdHJsL3N0bTMyL3BpbmN0cmwtc3RtMzIuYwo+QEAgLTIwOTQsOSArMjA5NCwy
+NyBAQCBzdGF0aWMgaW50IF9fbWF5YmVfdW51c2VkIHN0bTMyX3BpbmN0cmxfcmVzdG9yZV9ncGlv
+X3JlZ3MoCj4gCQkJcmV0dXJuIHJldDsKPiAJfQo+IAo+LQlpZiAocGluX2lzX2lycSkKPisJaWYg
+KHBpbl9pc19pcnEpIHsKPisJCXVuc2lnbmVkIGxvbmcgZmxhZ3M7Cj4rCj4rCQlzcGluX2xvY2tf
+aXJxc2F2ZSgmcGN0bC0+aXJxbXV4X2xvY2ssIGZsYWdzKTsKPisJCWlmIChwY3RsLT5od2xvY2sp
+IHsKPisJCQlyZXQgPSBod3NwaW5fbG9ja190aW1lb3V0X2luX2F0b21pYyhwY3RsLT5od2xvY2ss
+Cj4rCQkJCQkJCSAgICBIV1NQTkxDS19USU1FT1VUX01TKTsKPisJCQlpZiAocmV0KSB7Cj4rCQkJ
+CWRldl9lcnIocGN0bC0+ZGV2LCAiQ2FuJ3QgZ2V0IGh3c3BpbmxvY2tcbiIpOwo+KwkJCQlzcGlu
+X3VubG9ja19pcnFyZXN0b3JlKCZwY3RsLT5pcnFtdXhfbG9jaywgZmxhZ3MpOwo+KwkJCQlyZXR1
+cm4gcmV0Owo+KwkJCX0KPisJCX0KPisKPiAJCXJlZ21hcF9maWVsZF93cml0ZShwY3RsLT5pcnFt
+dXhbb2Zmc2V0XSwgYmFuay0+YmFua19pb3BvcnRfbnIpOwo+IAo+KwkJaWYgKHBjdGwtPmh3bG9j
+aykKPisJCQlod3NwaW5fdW5sb2NrX2luX2F0b21pYyhwY3RsLT5od2xvY2spOwo+KwkJc3Bpbl91
+bmxvY2tfaXJxcmVzdG9yZSgmcGN0bC0+aXJxbXV4X2xvY2ssIGZsYWdzKTsKPisJfQo+Kwo+IAly
+ZXR1cm4gMDsKPiB9Cj4gCj4tLSAKPjIuNTYuMS45MTEuZzg4M2Q4YmNiMjAtZ29vZwoKSGkgTGVl
+LAoKQ2FuIHdlIGRvIHRoaXMgd2l0aG91dCBob2xkaW5nIGAmcGN0bC0+aXJxbXV4X2xvY2tgID8g
+c2luY2UgYHBjdGwtPmlycW11eF9tYXBgIGlzIG5vdCB0b3VjaGVkLgoKUmV2aWV3ZWQtYnk6IEp1
+IE5hbiA8anVuYW43NkAxNjMuY29tPgoKVGhhbmtzLApKdSBOYW4KCg==
 
