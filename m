@@ -2,101 +2,144 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084F8606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 02:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB12606A68C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 02:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=egulZ/Wf;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hpb42xn4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tz7E248h;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TorOLj6T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=l7SzNh44PtZsQ+0ceUZal5J8f8kASFQytejGVdT25Uw=; b=egulZ/Wfk6vqi8
-	nnuV9WlBd0q9RxCjcVjTD/51rQ6jeTvTI4ENNaLT77icL/egcje6EhxSC2qsL7Kwii89ERmraVBQr
-	QMSTYP6oMunV2DYQ7s3I/tKi3NvwgepXNcmGydT4+iZAMI+O5AddPWucWKa8s7CQQ7Nq4lmiVGt3j
-	sTVp2ODMRdk5zmcI7PkX5RXRjjrH2oL+Dz7iOGxAN8rTEENdOh58gb2ILCKtIZv/eidBvMilE/rZA
-	LXNMUAYpHyPtKaij2+qsNYBRsfkbzccaqrtXEGcfCIkWgTVVvc3t7rDNEJ3SKEjX3CYmt+FDOF2tm
-	gMMX95Ia42G/uDldEQuQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HTKcXA7/k/es3RW9Uy/xuf22xDM13T9gbn4fVcqyEJI=; b=tz7E248hQM37P+lxScc7zHx+Yd
+	sD0p6eRE+TxHs1AsYjre6ChiHFWJ6VROW/pKYQ+Uu9H/CxWfhf06FauzH4vs7nHqQUTkeum2Nhh2R
+	u3Y2Xo60gRPsb0EIW6/DKRbFJcrOlCuHjJucePwsdifQp3vWHxOjmM0d1KyBLNbjRqYu/xgsjytto
+	iaZ6x6BwISJyHw7/qE9zUGXM/VEknpyP8QKBQskcQorj2h4xHF/Vpm74OBH/6Toe1+/2ysfyKZHfd
+	sOjUKZshbk4FceIqCdNX9TbM0rhI0rdy9/iculcj1Nto8kO+AxplTExa/4WkO7jI26ImULMfC+13q
+	ZPpIjXxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwst-0000000DHfu-2dDZ;
-	Thu, 03 Dec 2026 02:49:23 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xYwtI-0000000DHky-2Hza;
+	Thu, 03 Dec 2026 02:49:48 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwsq-0000000DHfX-2Nez
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 02:49:22 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796266161; x=1827802161;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=l7SzNh44PtZsQ+0ceUZal5J8f8kASFQytejGVdT25Uw=;
-  b=Hpb42xn4Fl30MwzMQJxHJ5AXAtBIaUSAnEH6iwKEhwJ0Jh7khdhwp94p
-   FqQBuypO6CiMh7GrELfX0fHZ4aGTa9JqCFxS7P7hCjiTqv+0n9qojkEVP
-   gZf5S3w1xD7npVEKUQ5z19TsFXpADbY75uBHKW6ZBJNzvzcby6kRjsCkw
-   KHgwf7B30RRfW9XCMC9QfyTxPzOucDxfR5R+Qis0pIp6H1Ox0pCjGO0RJ
-   ZxZGmOPoGwqOOJKlHTGdGfg7oHIMD6RaVYWIASxED2ehi373+cLpfGg2v
-   tO3HUMvd0WgBGuy/O/pMlbjsYSbmEPEPzYEHO2PL331BchKG3h5xLkXHy
-   Q==;
-X-CSE-ConnectionGUID: QHt9+tIISjyme2uaK/gm+A==
-X-CSE-MsgGUID: oTjhMm7gSVqy56GXg0x0JA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5106970"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5106970"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:49:20 -0800
-X-CSE-ConnectionGUID: rD3fU+baTOmvF76Bj07axw==
-X-CSE-MsgGUID: BdnIc+u2RWSun+stYnEvJQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13627738"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:49:11 -0800
-Message-ID: <a2173358-0a3f-4327-9dfb-89caeaf08440@linux.intel.com>
-Date: Thu, 3 Dec 2026 10:49:08 +0800
+	id 1xYwtF-0000000DHju-0vuX;
+	Thu, 03 Dec 2026 02:49:46 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q2IGaK3nLscotrZ8CKIyyhgXvG89S+FU6DF7OpcDUtWtbKvzqkCw5cH0+0vrpa/ALGC/7CFI/OQPQUWlJGEcpthcKP9Ru/UyAC924f21MJGmwccSCKBgKGdoDiy3tCEGPEeFDlkCP4JeJO6SGKM71WRbVck6/1yGMhButPCeuoTy1YdvOm8GYNDOWXbokv8GI6SQjtsSYwZW+UIAZZV3sjPFHECjg/rpJKp/kpBWQoZFbxX6NYX2/R6ccnKh/mS0JRIaitT47IbSQ8TE3SBe3sREjKIdHfSCKeGudg5tIEWbxEO1RF5ZiWOrTQ5hISsoO8Aw4vlVGG6DriO+J4qqMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HTKcXA7/k/es3RW9Uy/xuf22xDM13T9gbn4fVcqyEJI=;
+ b=vt6VKViXaVNRJZOfvzUjC6+kUXS74BVzJjM5WA6k1Ca5/8m23ceEtHEZzycC1lqxeLRJLgy0A4yi+ahcqEJn3lZU9Omd4V1S750PH1K2Ea25tyztrsuiYjWZGJWZhMfuhvVkFxhRJqGSsLGv7pC4pZZpLM1ynXbnhKXNDu7gTWrgZhqtsuHhdQGSqE71QO9Tps49tooCLHkBakrrKF7dBxGNPQvwrM3FwSk/C2KyqhBfERpLL1AGqTVoegqMIa2INLvN6Ft/wFw5gJIps5L/Qu3b+wwead7IPYH0fj9mQdZkwRq1t6gsxjHIUZUh3Qpk+pfn+3/VIJSS/dEchauqgA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HTKcXA7/k/es3RW9Uy/xuf22xDM13T9gbn4fVcqyEJI=;
+ b=TorOLj6TydCnykOZPZImta4P+CrLhkQ6ZTIONzvhDQpRGM+k8HAbgxYJzIz00Vo+Y0/VxFujttjQOVRpSao8f9HPKXExBZLIydhmYKyyY/8y97DCWgJf4aJ+1xtzGXnBTxD2WeqHk1a8+ig1e7eY5IcB8KLtqC0x1Nd6q+2RyTDBlShQ6WMFel+ie35YLvM7fD/ajU8oc13hwyxm/pUMB5kra4EShhroqjf/F57EGOSa8v+xMgVrb4bHKHxoJU7wTyVPKU0JlxCetXfnK5vKzoZCpzOM/RvC6jlC8iDFvmg70FJ+3LzLvXQB3ucgbXXYYen1KgycQ39WJXTDZV8GJw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI1PR04MB10074.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
+ 2026 02:49:38 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 02:49:38 +0000
+Date: Wed, 2 Dec 2026 20:49:27 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 08/28] dmaengine: bcm2835: move CB info generation
+ into separate function
+Message-ID: <axDYtytzsV4Yu2vq@SMW015318>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-9-andrea.porta@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127122236.4976-9-andrea.porta@suse.com>
+X-ClientProxiedBy: CPBP307CA0004.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
- Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
- while in use
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-11-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB10074:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 69c86260-5ad0-4002-8e2c-ec9b3635ea8b
+request-id: a8ee5a97-e9da-4dce-64fe-08df50e81278
+X-MS-Office365-Filtering-Correlation-Id: a8ee5a97-e9da-4dce-64fe-08df50e81278
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|10067099003|56012099006|261028144727099003|261026130827099003|261022115727099003|261026135527099003|261022105027099003|261026121527099003|261026140227099003|261021130227099003|261021133027099003|261021123027099003|261021121427099003|261021135927099003|261022075727099003|261102123227099003|261022113327099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: JCDNJLG32drgx37QXeqMQksTs4NjmO0Ml6CA8qo1Wo6ozBWUr9ZXbVgt5rQMZgNSP53r2k/jQUslxMrelqD4nAwaMyc7+Uv6hT0NbLJBQy1T57AT9FxhkjzBsO7wn+ZHYsRaafApqIl7gBfE3zmir1pYdFORt1rPbvnqG5FMFfaOS90yB6eIRTDYX0+GIjTFlZMb9WhtOORlgfN1vO2Gg7+gqGNNa7fSoEIOuJOlHZ9fMcYnEDGpIKxinmZM6mNjv0G7ZyMQUJx7COxOItPNrIn6RXzg9xKpnJK8P9BUe2rqPIIe9J7VZ+4lcyUS5OiG1zdzhCK/JWMKda8y8LQ08RiEDGXla4P167+ygsX/6DuYNJJ4tku74hd76728WIxO1fFKl7E00WHZbztUCgfS58L/icdW1OUd37oc6ruSvhsGv7mw3hjDQuCF/gyH5+qhfAydWaiu2KRIuZihnxIlFPDQW1EjRH4Nm5xVR4ewo7jcR8YBZavhAWbxGl0JIfEsRiSzjlE4Xn7berZ0wJpHj0yBKz07AGq5qa7Ghysz/Rh3T2SUum2phHr+ppDxId3uUGhtOiUEh69+bILCRAqMINvU3lES02eNvlsN06YuZvhS/hf/jnBaPbXMTZkdwifPCdn2cFClyZyMdjWIAm7a1EXSN4Cyvy7DIaXSwfxcal0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026130827099003)(261022115727099003)(261026135527099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021130227099003)(261021133027099003)(261021123027099003)(261021121427099003)(261021135927099003)(261022075727099003)(261102123227099003)(261022113327099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?rRx6tYFxthu88NOZ62/gOGanLy3NuI55slmKlcu39/oTEyDrQnNpvf3ydrOv?=
+ =?us-ascii?Q?UHuMNniGHp/uz8BkBBdBSGJL/kTah5NkNNuFCAvQNRytv6DoJd4QcjAkpuqv?=
+ =?us-ascii?Q?TKpiKRXD4Nia6q+5W6mQLqT3YUWjvikqXIAZ12zMdk+4TfHyA4XiQ33yOAMX?=
+ =?us-ascii?Q?GQ7waWFRqISw43E9ACFgiuNZjI8pFZh+BTSZDobpFTuw/x+jQ2fTewiI9DA6?=
+ =?us-ascii?Q?4xd+0bE8UIwYrd4sIQK0BYrLAonU3ZgQGmA41ggi6pvMd+KGVpOJXsJAgkTO?=
+ =?us-ascii?Q?h9CR0qooW/x/PG+0UEj0YmYy2XP1ntomFp0oCMy4Ram04Cqe10XYuFIaZbsi?=
+ =?us-ascii?Q?rMZojY7Co2NhO0GnUHorR2en3CLbbfbsXsBB4in2yUv4HJotW9hFePUp8wmO?=
+ =?us-ascii?Q?AMNksZh4aspfstXe8IPvoh757MH/Ch6Yr+1bwI4QioeRXLnXtY7wTyVGeGsx?=
+ =?us-ascii?Q?kz63/kzNRtCTZS+jFzxnoUhS9QOoyxAceZYl8ini8VIhuaUfXNKlI4ZNXXqG?=
+ =?us-ascii?Q?Dmya8sg7XiUD/3E/NWdj9vmFhJQA9qaNGb/Ea0hjj8EeC4rPfxmQvCqPpYNY?=
+ =?us-ascii?Q?Oz/DtnrAJLzu+sQq8Nq7eAEOFPvBG4k/zQjhbnbQDaTGqu+zy35DUm142HoN?=
+ =?us-ascii?Q?+eO3SD59J2FfXXL+WXGO5QAqgoDQfc9blhU1nM5RtlHZTO3DGd7kh9H42w7N?=
+ =?us-ascii?Q?2QB4bO5ZZfGekb4l9+S1qSRjAvnpjt7dos9jz3IC9L5IX9o4qqDOiKNinNPE?=
+ =?us-ascii?Q?rfF5S9izKYccOPShvtIRc7kbjVEbxufOajP/6W81t/if2JAA+XLAvyX32QSc?=
+ =?us-ascii?Q?rut1b8LYIwjaAAqj2roCIyvHfwUDnJ6Vaml26OfTVB0FDVAcbd3QD5uy292B?=
+ =?us-ascii?Q?GTJVKflnjUdwzcF9riouVJLxWsfRm+U4DDmpNIxB/qW9mJy8N/A3JzRe6IQB?=
+ =?us-ascii?Q?W7aR2PQyPRZjPEXwkJgRW+RstfWPvZBpuiNB18AMAPQ6aviaRhRUsz5SwtJ3?=
+ =?us-ascii?Q?SQEnJAFDSPOybeZ7Bn70R+05JH3Ao+d8K9scvo/Sb/C8mWQUCqNzp+KsZiz2?=
+ =?us-ascii?Q?p9k85yeoU3HfCIgAwy+W2mQYDjNan++8lI0Gh3u7MqS3f59IvF+0t0+YciBD?=
+ =?us-ascii?Q?x5tdO4mWIFZuo9utrGUWXFrjPhs4glWtc2Ex75Vys4CvgCL+VJPtjIU551HR?=
+ =?us-ascii?Q?CU+SrGr3DVBvvIbabkyBvYRh/tewP24zoDQjNxka0r0iw6R/NTY53A6cULQb?=
+ =?us-ascii?Q?d/eqNW5LRgq5xRixa9AAXi9by3uPF6qZPhWSnqLgfiFFparoam+TeRaiW3E6?=
+ =?us-ascii?Q?0qUS/Erorjw9d4+DhHb1xpj4NPpDSI24QKkJ25Kt8i4nVgUGSLTzf2TD6Me/?=
+ =?us-ascii?Q?FKY8gIBfzIvKsxWg3XUrkXkQfSuMnrFa0139hpH5IZyGjeqskvYCELwub/gN?=
+ =?us-ascii?Q?KofO+zABDbR3JB2BYPmIqk5QNGIhUxFi39YcdiFUiHc1LEtTkJ+1pwpC1cNv?=
+ =?us-ascii?Q?bqM58YfNL2nduCF9ybtOSx0s3ePnYg823vBlqziXfGaAWHsute8DmJcoprQ5?=
+ =?us-ascii?Q?B4vSUObV//N2PRUF+IL4lYN5fqr8Sjvsz8Bn48oeksxRMPNs5JwJltyB1FaS?=
+ =?us-ascii?Q?vrfdrnXV4uEJArF6zHEYQ9N8WcKX3QbuKUHxCJAn9RPZDshdhzEDLhfTLnVQ?=
+ =?us-ascii?Q?aLElIEnQmZXcQP5mm2fvb6Lqi6aGuk57LKq0Slfu857REu8oQWaJDqRlGKSX?=
+ =?us-ascii?Q?YRUkxYwQkvY7MsyWpmjqR8OwvbLxgr9gZc7Uxq0k/PcNGDy72dSb?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a8ee5a97-e9da-4dce-64fe-08df50e81278
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:49:38.4650
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZT1IKdsr0BoetwwZ6WUVhwo2Z76MuQMgvimy6QI1P+3+zYai84n7AC92sRls/z41ZWGoCOYag+aAxTdAcbaqlzm3YExfDiAhEGf7iXJvfLeq7L4BuY/mxh4AE8TMt5qu
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB10074
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_184920_685930_D6FF6E1D 
-X-CRM114-Status: GOOD (  30.61  )
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261202_184945_281764_E03C8A98 
+X-CRM114-Status: GOOD (  20.16  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,229 +150,146 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
-> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
-> while a function is in use. Validate the function's TSM association and
-> increment PF0's dsm_context_users count on get. Find PF0 through the
-> same function and decrement the count on put. Reject disconnect with
-> -EBUSY until all users have released it.
-> 
-> The caller must prevent removal of the function between get and put, for
-> example by keeping its VFIO device open. No per-call allocation is
-> needed.
-> 
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: linux-pci@vger.kernel.org
-> Cc: Alexey Kardashevskiy <aik@amd.com>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Lukas Wunner <lukas@wunner.de>
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+On Fri, Nov 27, 2026 at 01:21:58PM +0100, Andrea della Porta wrote:
+> Actually the generation of the Control Block info follows some simple
+> rules. So handle this with a separate function to avoid open coding
+> for every DMA operation. Another advantage is that we can easier
+> introduce other platforms with different info bits.
+>
+> Signed-off-by: Stefan Wahren <stefan.wahren@i2se.com>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
 > ---
->   Documentation/ABI/testing/sysfs-bus-pci |  1 +
->   drivers/pci/tsm.c                       | 79 ++++++++++++++++++++++---
->   include/linux/pci-tsm.h                 | 14 +++++
->   3 files changed, 85 insertions(+), 9 deletions(-)
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
-> index be9126e56894..2906257eb610 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-pci
-> +++ b/Documentation/ABI/testing/sysfs-bus-pci
-> @@ -660,6 +660,7 @@ Contact:	linux-coco@lists.linux.dev
->   Description:
->   		(WO) Write the name of the TSM device that was specified
->   		to 'connect' to teardown the connection.
-> +		The write fails with EBUSY if the TSM is in use.
 
-"In use" is vague for an ABI document. Something like "while any
-function managed by this DSM is assigned to a TVM" would tell userspace
-what to undo before retrying.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
->   
->   What:		/sys/bus/pci/devices/.../tsm/dsm
->   Contact:	linux-coco@lists.linux.dev
-> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
-> index 1423c64dc9c8..73f16a9a78ef 100644
-> --- a/drivers/pci/tsm.c
-> +++ b/drivers/pci/tsm.c
-> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
->   	return 0;
->   }
->   
-> +/**
-> + * pci_tsm_context_get() - Prevent disconnect of a device's PF0 TSM connection
-> + * @pdev: PCI function whose PF0 TSM connection must remain active
-> + * @tsm_dev: TSM that must manage the device's connection
-> + *
-> + * Verify that @pdev is connected to @tsm_dev and increment the DSM user count.
-> + * Each successful call requires a matching pci_tsm_context_put() for @pdev.
-> + * The caller must prevent removal of @pdev until that put, for example by
-> + * keeping the VFIO device open.
-> + *
-> + * Return: 0 on success, or a negative error code on failure.
-> + */
-> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+>  drivers/dma/bcm2835-dma.c | 53 +++++++++++++++++++++++----------------
+>  1 file changed, 31 insertions(+), 22 deletions(-)
+>
+> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> index d2e000e94347..eb306397b0fa 100644
+> --- a/drivers/dma/bcm2835-dma.c
+> +++ b/drivers/dma/bcm2835-dma.c
+> @@ -228,6 +228,33 @@ static inline struct bcm2835_desc *to_bcm2835_dma_desc(
+>  	return container_of(t, struct bcm2835_desc, vd.tx);
+>  }
+>
+> +static u32 bcm2835_dma_prepare_cb_info(struct bcm2835_chan *c,
+> +				       enum dma_transfer_direction direction,
+> +				       bool zero_page)
 > +{
-> +	struct pci_tsm_pf0 *pf0;
+> +	u32 result = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> +		     WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
 > +
-> +	guard(rwsem_read)(&pci_tsm_rwsem);
-> +	if (!pdev->tsm || !is_link_tsm(pdev->tsm->tsm_dev))
-> +		return -EOPNOTSUPP;
+> +	if (direction == DMA_MEM_TO_MEM)
+> +		return result | BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
 > +
-> +	/* The device must be connected to the TSM requested by the caller. */
-> +	if (pdev->tsm->tsm_dev != tsm_dev)
-> +		return -EXDEV;
+> +	/* Setup DREQ channel */
+> +	if (c->dreq != 0)
+> +		result |= BCM2835_DMA_PER_MAP(c->dreq);
 > +
-> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
-> +	guard(mutex)(&pf0->lock);
-> +	pf0->dsm_context_users++;
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_context_get);
-> +
-> +void pci_tsm_context_put(struct pci_dev *pdev)
-> +{
-> +	struct pci_tsm_pf0 *pf0;
-> +
-> +	down_read(&pci_tsm_rwsem);
-> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
-> +	mutex_lock(&pf0->lock);
-> +	if (!WARN_ON(!pf0->dsm_context_users))
-> +		pf0->dsm_context_users--;
-> +	mutex_unlock(&pf0->lock);
-> +	up_read(&pci_tsm_rwsem);
-> +}
-> +EXPORT_SYMBOL_GPL(pci_tsm_context_put);
-> +
->   /*
->    * Note, this helper only returns an error code and takes an argument for
->    * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
-> @@ -381,7 +426,7 @@ static void pci_tsm_unbind_all(struct pci_dev *pdev)
->   	__pci_tsm_unbind(pdev, NULL);
->   }
->   
-> -static void __pci_tsm_disconnect(struct pci_dev *pdev)
-> +static int __pci_tsm_disconnect(struct pci_dev *pdev)
->   {
->   	struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
->   	const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
-> @@ -392,18 +437,29 @@ static void __pci_tsm_disconnect(struct pci_dev *pdev)
->   	pci_tsm_unbind_all(pdev);
->   
->   	/*
-> -	 * disconnect() is uninterruptible as it may be called for device
-> -	 * teardown
-> +	 * Refuse to disconnect the link until all contexts have been released.
-> +	 *
-> +	 * disconnect() is uninterruptible as it may also be called for device
-> +	 * teardown.
->   	 */
->   	guard(mutex)(&tsm_pf0->lock);
-> +	if (tsm_pf0->dsm_context_users)
-> +		return -EBUSY;
-> +
->   	pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
->   	ops->disconnect(pdev);
-> +	return 0;
->   }
->   
-> -static void pci_tsm_disconnect(struct pci_dev *pdev)
-> +static int pci_tsm_disconnect(struct pci_dev *pdev)
->   {
-> -	__pci_tsm_disconnect(pdev);
-> +	int ret = __pci_tsm_disconnect(pdev);
-> +
-> +	if (ret)
-> +		return ret;
-> +
->   	tsm_remove(pdev->tsm);
-> +	return 0;
->   }
->   
->   static ssize_t disconnect_store(struct device *dev,
-> @@ -425,7 +481,10 @@ static ssize_t disconnect_store(struct device *dev,
->   	if (!sysfs_streq(buf, dev_name(&tsm_dev->dev)))
->   		return -EINVAL;
->   
-> -	pci_tsm_disconnect(pdev);
-> +	rc = pci_tsm_disconnect(pdev);
-> +	if (rc)
-> +		return rc;
-> +
->   	return len;
->   }
->   static DEVICE_ATTR_WO(disconnect);
-> @@ -768,10 +827,12 @@ static void __pci_tsm_destroy(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
->   	else if (tsm_dev != tsm->tsm_dev)
->   		return;
->   
-> -	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev))
-> -		pci_tsm_disconnect(pdev);
-> -	else
-> +	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev)) {
-> +		if (pci_tsm_disconnect(pdev))
-> +			pci_warn(pdev, "TSM connection is still in use\n");
-
-This will cause leaks and use-after-free. A warning is not a good
-solution for such BUSY case in a cannot-fail path.
-
+> +	if (direction == DMA_DEV_TO_MEM) {
+> +		result |= BCM2835_DMA_S_DREQ | BCM2835_DMA_D_INC;
 > +	} else {
->   		pci_tsm_fn_exit(pdev);
+> +		result |= BCM2835_DMA_D_DREQ | BCM2835_DMA_S_INC;
+> +
+> +		/* non-lite channels can write zeroes w/o accessing memory */
+> +		if (zero_page && !c->is_lite_channel)
+> +			result |= BCM2835_DMA_S_IGNORE;
 > +	}
->   }
->   
->   void pci_tsm_destroy(struct pci_dev *pdev)
-> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
-> index 6fe3d0ea875f..38b03d71e3f3 100644
-> --- a/include/linux/pci-tsm.h
-> +++ b/include/linux/pci-tsm.h
-> @@ -110,11 +110,13 @@ struct pci_tsm {
->    * struct pci_tsm_pf0 - Physical Function 0 TDISP link context
->    * @base_tsm: generic core "tsm" context
->    * @lock: mutual exclustion for pci_tsm_ops invocation
-> + * @dsm_context_users: users preventing DSM disconnect
->    * @doe_mb: PCIe Data Object Exchange mailbox
->    */
->   struct pci_tsm_pf0 {
->   	struct pci_tsm base_tsm;
->   	struct mutex lock;
-> +	unsigned int dsm_context_users;
->   	struct pci_doe_mb *doe_mb;
->   };
->   
-> @@ -165,6 +167,8 @@ int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u32 tdi_id);
->   void pci_tsm_unbind(struct pci_dev *pdev);
->   void pci_tsm_tdi_constructor(struct pci_dev *pdev, struct pci_tdi *tdi,
->   			     struct kvm *kvm, u32 tdi_id);
-> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
-> +void pci_tsm_context_put(struct pci_dev *pdev);
->   #else
->   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
->   {
-> @@ -180,5 +184,15 @@ static inline int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u64 tdi_id
->   static inline void pci_tsm_unbind(struct pci_dev *pdev)
->   {
->   }
-> +static inline int
-> +pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
-> +{
-> +	return -EOPNOTSUPP;
+> +
+> +	return result;
 > +}
 > +
-> +static inline void pci_tsm_context_put(struct pci_dev *pdev)
-> +{
-> +}
-> +
->   #endif
->   #endif /*__PCI_TSM_H */
-
-Thanks,
-baolu
+>  static void bcm2835_dma_free_cb_chain(struct bcm2835_desc *desc)
+>  {
+>  	size_t i;
+> @@ -631,9 +658,7 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
+>  {
+>  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+>  	struct bcm2835_desc *d;
+> -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
+> -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> -		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> +	u32 info = bcm2835_dma_prepare_cb_info(c, DMA_MEM_TO_MEM, false);
+>  	u32 extra = BCM2835_DMA_INT_EN;
+>  	size_t max_len = bcm2835_dma_max_frame_length(c);
+>  	size_t frames;
+> @@ -664,8 +689,7 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
+>  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+>  	struct bcm2835_desc *d;
+>  	dma_addr_t src = 0, dst = 0;
+> -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> -		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> +	u32 info = bcm2835_dma_prepare_cb_info(c, direction, false);
+>  	u32 extra = BCM2835_DMA_INT_EN;
+>  	size_t frames;
+>
+> @@ -675,19 +699,14 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
+>  		return NULL;
+>  	}
+>
+> -	if (c->dreq != 0)
+> -		info |= BCM2835_DMA_PER_MAP(c->dreq);
+> -
+>  	if (direction == DMA_DEV_TO_MEM) {
+>  		if (c->cfg.src_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+>  			return NULL;
+>  		src = c->cfg.src_addr;
+> -		info |= BCM2835_DMA_S_DREQ | BCM2835_DMA_D_INC;
+>  	} else {
+>  		if (c->cfg.dst_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+>  			return NULL;
+>  		dst = c->cfg.dst_addr;
+> -		info |= BCM2835_DMA_D_DREQ | BCM2835_DMA_S_INC;
+>  	}
+>
+>  	/* count frames in sg list */
+> @@ -717,8 +736,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+>  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+>  	struct bcm2835_desc *d;
+>  	dma_addr_t src, dst;
+> -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
+> -		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
+> +	u32 info = bcm2835_dma_prepare_cb_info(c, direction,
+> +					       buf_addr == od->zero_page);
+>  	u32 extra = 0;
+>  	size_t max_len = bcm2835_dma_max_frame_length(c);
+>  	size_t frames;
+> @@ -749,26 +768,16 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
+>  			      "%s: buffer_length (%zd) is not a multiple of period_len (%zd)\n",
+>  			      __func__, buf_len, period_len);
+>
+> -	/* Setup DREQ channel */
+> -	if (c->dreq != 0)
+> -		info |= BCM2835_DMA_PER_MAP(c->dreq);
+> -
+>  	if (direction == DMA_DEV_TO_MEM) {
+>  		if (c->cfg.src_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+>  			return NULL;
+>  		src = c->cfg.src_addr;
+>  		dst = buf_addr;
+> -		info |= BCM2835_DMA_S_DREQ | BCM2835_DMA_D_INC;
+>  	} else {
+>  		if (c->cfg.dst_addr_width != DMA_SLAVE_BUSWIDTH_4_BYTES)
+>  			return NULL;
+>  		dst = c->cfg.dst_addr;
+>  		src = buf_addr;
+> -		info |= BCM2835_DMA_D_DREQ | BCM2835_DMA_S_INC;
+> -
+> -		/* non-lite channels can write zeroes w/o accessing memory */
+> -		if (buf_addr == od->zero_page && !c->is_lite_channel)
+> -			info |= BCM2835_DMA_S_IGNORE;
+>  	}
+>
+>  	/* calculate number of frames */
+> --
+> 2.51.0
+>
 
