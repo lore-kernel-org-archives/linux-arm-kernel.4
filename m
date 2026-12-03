@@ -2,83 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D42606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 00:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A62606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 00:06:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zJ6rTtU2;
-	dkim=pass (1024-bit key, unprotected) header.d=dashjr.org header.i=@dashjr.org header.a=rsa-sha256 header.s=zinan header.b=bKAyZK8z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0uIkTnZb;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/PBfiYq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AEv2kbbkQch2A0nCILv9NgoGQiJC9IjRWqUP8rI78gg=; b=zJ6rTtU29osH4v
-	3t1h9ukCaA+uk25VdUI/t5+Jr/vsgIx8AM8vXnmE/Ixg8RlZ/GP++WXol59tplw/ZHpv5GzZZfLBS
-	/kzKfgBNcY57XB+kEZltMscl1aVoXAgZvys0yGzeYXNSy9bj1oZIpXkzs2LHywE0QxG2QNeAnHIkx
-	62FzLMeR3nHSfFutZRwAnmffyLcq8zpjrg683j3N651jXcfCQtveDzTBoDTVvIrUDnvwL+I3LKmDe
-	WPkxnOEwxv5NB50N/PcDTenTgBgoIHg24Wk7MzSCu1yCHw3kBpQs1+QsjiGHe2VTU4B61oyUcYOa3
-	0k0URCpVBZSOYZNslHrw==;
+	List-Owner; bh=5fHkrnk3EDcFSFXUIOAl1O9eRjnzBbumS+7jeNiilzo=; b=0uIkTnZbvoHSlv
+	OEpvVA1pVHxF+iuou8Y9A3MXPcBz2I5/sF3WVYXUCjc4tndX3Y7MxG7VPaB8tgB43s7JdBuYeSSr5
+	jcswyIqEu3eURP9SwZAKibf4a+7xJbYgZHU5/xb1uRFaOXbNCzpaj6AHBUg7YGuX52IdusDQBt+J8
+	7QQ1JgbBWotOvzYpXqpJ791IHRzuJ/XJ/9YClFOpLmpw5XDg2TXb+w9bEc8uaj119eZM66bcDlvzO
+	8VRwIYOw3vBsWiE8mzTjaHotNCYu19BYKMPBtLWnn5aqeyqyXi+IvdNLVdvKDXb33krkPh/yBkwm2
+	w8nZxZItnPoid+QXVZIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYuK4-0000000D3gN-2WX3;
-	Thu, 03 Dec 2026 00:05:16 +0000
-Received: from zinan.dashjr.org ([2001:470:88ff:2f::1])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYuK1-0000000D3g2-3iVB
+	id 1xYuLV-0000000D3qL-3Lqz;
+	Thu, 03 Dec 2026 00:06:48 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYuLU-0000000D3pz-2FAS
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 00:05:15 +0000
-Received: from [1.2.3.4] (redacted.redacted [1.2.3.4])
-	(Authenticated sender: mailrelay)
-	by zinan.dashjr.org (Postfix) with ESMTPSA id D542038B02CB;
-	Thu,  3 Dec 2026 00:03:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dashjr.org; s=zinan;
-	t=1796256311; bh=nwnDXJyAg9M2hYslUti24cCPaTAUDi5ouZhThrN2Pg4=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=bKAyZK8z0DmPBH0qfn9+pgMJQmMzJQcHHJQwc5OG9561zLKA5o+MBiBidDQtzQBbG
-	 IJVOfxvBCyzXyPb7Ut4weOLItsKfJpTYXgeNB6S8d+5iUXU3EIry+O7w0WeJiQwsmA
-	 leRvTh09u2+InWoAqTSPNzGpDrLRg+XGx5T1be6Q=
-X-Hashcash: 1:23:261203:maxime.chevallier@bootlin.com::f5QGYnPxH25dlzNV:agFjx
-X-Hashcash: 1:23:261203:netdev@vger.kernel.org::+GfMJCKZOqxBxaSR:X58P
-X-Hashcash: 1:23:261203:andrew+netdev@lunn.ch::PkjQlH5uOgBE+5+J:cmKN
-X-Hashcash: 1:23:261203:davem@davemloft.net::OqYTfdObdclk+4tr:yu/q
-X-Hashcash: 1:23:261203:edumazet@kernel.org::56gmEyAyy94h/n=o:aMKD
-X-Hashcash: 1:23:261203:kuba@kernel.org::zdR9dGbCF8NipeHh:pGRh
-X-Hashcash: 1:23:261203:pabeni@redhat.com::Q6W9w+UQN+9/ZSNq:NOXY
-X-Hashcash: 1:23:261203:willemb@google.com::dOjx2qNamMTKlWUQ:VYYv
-X-Hashcash: 1:23:261203:horms@kernel.org::t=d4YYTMWdeB0IUy:hXs=
-X-Hashcash: 1:23:261203:leitao@debian.org::=ybIpRsRuR7gZLvT:iby/
-X-Hashcash: 1:23:261203:gustavold@gmail.com::x3mi3/VWoYUhESxe:eGMm
-X-Hashcash: 1:23:261203:mcoquelin.stm32@gmail.com::m6J/9WY6jLlwmoFr:w5nR
-X-Hashcash: 1:23:261203:alexandre.torgue@foss.st.com::EDDteOTFBJXqMYHT:XwSG
-X-Hashcash: 1:23:261203:linux-stm32@st-md-mailman.stormreply.com::ht2Sp0riNjx4+jlX:D+K+
-X-Hashcash: 1:23:261203:linux-arm-kernel@lists.infradead.org::TEB4k+PIow=tAtUF:uObN
-X-Hashcash: 1:23:261203:stable@vger.kernel.org::EMDloomimhcuno9t:QRMH
-Message-ID: <50dd925f-88ad-4ee7-9171-9c77fe42c6b4@dashjr.org>
-Date: Wed, 2 Dec 2026 19:03:53 -0500
+	Thu, 03 Dec 2026 00:06:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id CA0F8621F8
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 00:06:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB721F00919
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 00:06:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796256403;
+	bh=5fHkrnk3EDcFSFXUIOAl1O9eRjnzBbumS+7jeNiilzo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=B/PBfiYqvqUKQlOQMiTdsIZ/C84UhQmoj3bsqOTunryADrPofB8xwhsiHyhIToGXm
+	 EEuX6WsI9P2/JI3X0oNQbZdbLgbPeA9jH9eH+d7FYo/sbCsRLAr0G3fBqk/GaLgsQ9
+	 bSS7SUhe+DEiIKPGubXJ+e9DnV2nYVWrjc1Wewbr9vrIXcv8v7xHypRJlJZ8Ch79ui
+	 xqrBLO6jKijtwOQ8+3TXpkGb+1ZTRgdhoC+jC4jDGgcY8v+4dFGi/odxdv1qgBKhsv
+	 SpGHDBfkibnkuZ28sDNb+ykOu3kmRK+BnUkKN0mYwtIZrwzZW4xr1t+hy4ALk6VKYC
+	 qs5S1skSN28YQ==
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-170135e43c7so8024097c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 16:06:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEqezncl7aeUu6sl2rXkUYN1ROsd5mnkow7Zufj3NQoYQ1F+bk6+2/Unpai93udb00gwM4CSNY3Tk4Q5RHTaNtF@lists.infradead.org
+X-Gm-Message-State: APuU4Z+KGwYxlCt9ew9LSR5zC6m7B/5s3J494phmUnhVh1pCzwEkZ9RX
+	MuveqpZHE6KSXuJz82dh2xCrvDL2pKH/Q/+28y32zthwwkO7QXMp2/UPurOrfIupZydiwqpmFm0
+	yQRV6i0rFgk9LH8fcGCHWluijaQlyzQ==
+X-Received: by 2002:a05:701b:4546:10b0:1b5:a9e0:7f with SMTP id
+ a92af1059eb24-1b5a9e00254mr13701264c88.6.1796256402889; Wed, 02 Dec 2026
+ 16:06:42 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: [PATCH net 1/1] net: stmmac: use plain TX queue lock in the NAPI poll
-From: Luke Dashjr <luke@dashjr.org>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Breno Leitao <leitao@debian.org>, Gustavo Luiz Duarte <gustavold@gmail.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-References: <4083b9a1-a447-4dde-a377-4aafd41bd182@dashjr.org>
-Content-Language: en-US, en-GB
-In-Reply-To: <4083b9a1-a447-4dde-a377-4aafd41bd182@dashjr.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_160514_084981_FD9349D3 
-X-CRM114-Status: GOOD (  20.10  )
-X-Spam-Score: -1.8 (-)
+References: <20261126003311.49008-1-iasnezhkov@gmail.com>
+In-Reply-To: <20261126003311.49008-1-iasnezhkov@gmail.com>
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Date: Thu, 3 Dec 2026 00:04:27 +0000
+X-Gmail-Original-Message-ID: <CAAOTY_8wMdp6hhvjP6wYPkniKTp+HBx1COMLeWAV15bx6_1+qA@mail.gmail.com>
+X-Gm-Features: Aa3M54rz9spgquZy1CMjSmv5NUSJBqPccEHriHEozS1toJaFbyMKkBPvj9D3nv4
+Message-ID: <CAAOTY_8wMdp6hhvjP6wYPkniKTp+HBx1COMLeWAV15bx6_1+qA@mail.gmail.com>
+Subject: Re: [PATCH] drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
+To: iasnezhkov@gmail.com
+Cc: chunkuang.hu@kernel.org, p.zabel@pengutronix.de, airlied@gmail.com, 
+	simona@ffwll.ch, matthias.bgg@gmail.com, 
+	angelogioacchino.delregno@collabora.com, dri-devel@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,100 +82,42 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Netpoll may run a device NAPI ->poll() callback with hard IRQs disabled
-while it holds that NAPI's poll owner. netconsole takes this path: when
-a transmit does not complete immediately, __netpoll_send_skb() retries
-through netpoll_poll_dev(), which claims napi->poll_owner and runs the
-driver poll callback with a zero budget.
+Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org> =E6=96=
+=BC
+2026=E5=B9=B411=E6=9C=8826=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=8812:=
+33=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> From: Ilia Snezhkov <iasnezhkov@gmail.com>
+>
+> Per struct mipi_dsi_host_ops .transfer() documentation in
+> include/drm/drm_mipi_dsi.h, on success .transfer() must return the
+> number of bytes transmitted for write packets or the number of bytes
+> received for read packets.
+>
+> mtk_dsi_host_transfer() currently sets recv_cnt =3D 0 for non-read
+> messages, returning 0 instead of msg->tx_len. Callers checking for short
+> writes against msg->tx_len observe a spurious 0-byte transfer.
+>
+> Return msg->tx_len on successful write transfers.
+>
+> Found and drafted with an AI coding assistant.
 
-stmmac_tx_clean() serializes against the TX queue with the BH-enabling
-__netif_tx_lock_bh()/__netif_tx_unlock_bh() pair. The unlock ends in
-local_bh_enable(), which services pending softirqs inline. Because
-irqs_disabled() does not imply in_interrupt(), a pending NET_RX_SOFTIRQ
-can run net_rx_action() -> napi_poll() -> netpoll_poll_lock() on the
-same CPU, and netpoll_poll_lock() then spins forever on the
-napi->poll_owner that this CPU still holds. The CPU hangs, which defeats
-the no-UART recovery path that relies on early netconsole.
+Applied to mediatek-drm-fixes [1], thanks.
 
-stmmac_tx_clean() is only called from the two NAPI poll callbacks,
-stmmac_napi_poll_tx() and stmmac_napi_poll_rxtx(). A poll callback always
-runs with bottom halves already disabled: softirq context, the
-threaded-NAPI kthread (which takes local_bh_disable() around ->poll()), or
-netpoll with hard IRQs disabled. The BH-enabling lock is therefore
-redundant in the first two and harmful in the last. Use the plain
-__netif_tx_lock()/__netif_tx_unlock() pair, as the core transmit path
-(HARD_TX_LOCK) and the other poll callbacks already do; the queue lock
-and its ownership accounting are unchanged.
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
+log/?h=3Dmediatek-drm-fixes
 
-The same class of bug was fixed the same way in the USB CDC drivers:
-cdc_ncm in commit 108ca34cf4b4 ("net: usb: cdc_ncm: don't enable BHs in
-tx_fixup under netpoll"), and cdc_mbim the same way. There too a _bh
-unlock reached by netpoll with IRQs off ran softirqs inside the
-netpoll-held section, and the plain lock was used because every caller
-already has BHs or IRQs off.
+Regards,
+Chun-Kuang.
 
-The bug was first observed on a downstream 6.12.112-based kernel with
-out-of-tree iMAPx910 support, where an unpatched image hung in about 2-3
-of 12 boots during the netconsole printk-backlog replay.
-
-Validation and testing were on mainline 7.4.0-rc5. The natural
-reproduction did not modify the kernel: it needed only a local, test-only
-tweak to QEMU's npcm_gmac model that defers the TX-completion interrupt to
-emulate DMA latency. The deterministic case additionally built a local
-test module (removed for submission) that drives netpoll_poll_dev() with
-IRQs disabled. Booting the emulated npcm845-evb with the console on the
-extended netconsole, the unpatched kernel hung in netpoll_poll_lock() in
-17 of 20 boots, while all 20 boots reached /init with this change. No
-physical hardware was available, so the testing is emulation only; no QEMU
-code is part of this submission. No kernel selftest exercises this path.
-
-AI-assistance disclosure: the bug was found by an AI code review assistant
-(GPT-6.2-Sol, high reasoning effort); its guardrails refused a follow-up
-request to help prepare the report, so a second AI assistant, DeepSeek
-V4.1 Flash (high reasoning), was used for the source analysis, the
-reproduction, the testing and this changelog.
-
-Fixes: 8fce33317023 ("net: stmmac: Rework coalesce timer and fix 
-multi-queue races")
-Cc: <stable@vger.kernel.org> # 6.1.y
-Signed-off-by: Luke Dashjr <luke-jr+git@utopios.org>
----
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 4 ++--
-1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c 
-b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index a685ce4..a13ee14 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2862,7 +2862,7 @@ static int stmmac_tx_clean(struct stmmac_priv 
-*priv, int budget, u32 queue,
-unsigned int entry, xmits = 0, count = 0;
-u32 tx_packets = 0, tx_errors = 0;
-
--__netif_tx_lock_bh(netdev_get_tx_queue(priv->dev, queue));
-+__netif_tx_lock(netdev_get_tx_queue(priv->dev, queue), smp_processor_id());
-
-tx_q->xsk_frames_done = 0;
-
-@@ -3032,7 +3032,7 @@ static int stmmac_tx_clean(struct stmmac_priv 
-*priv, int budget, u32 queue,
-
-priv->xstats.tx_errors += tx_errors;
-
--__netif_tx_unlock_bh(netdev_get_tx_queue(priv->dev, queue));
-+__netif_tx_unlock(netdev_get_tx_queue(priv->dev, queue));
-
-/* Combine decisions from TX clean and XSK TX */
-return max(count, xmits);
--- 
-2.43.0
-
-
+>
+> Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
+> Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+> ---
 
