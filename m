@@ -2,57 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357B7606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E188606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M+owkpLl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZqHMnnw6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=amakaIiFqnoTha7rAvunSmWMHrKohcHxvn4U8xc4+58=; b=M+owkpLlZnme7W
-	jZCoS9gGJ5dO+ytXBTsdr8QaO3OVUOqJbv088JfPaev7leD235frSBOgtf5gNqcu5JukfInX9pTvl
-	/Gs6bBDBIt5XHcgqhv3FcL9n/Qgd/+U43xcXB5A3+waOM8O+rRtB02lA9/Pw5cujeeaaw50MPfAaM
-	EZKM5OB7oOynpK1uKRnqYWpBWOllENKQf4XS/dQklHR14RyRwwS8ybod6Z++9DndEyvrAKJMhHKpc
-	XizV/CvFZm2c7YdHlVc4d7zQtC3xGPEqMfQLrlqDM8trvJOmrGRX2myxG+QAPS2TG5oRj39EpIpre
-	vc+ke6cHLGbd3eF03llA==;
+	List-Owner; bh=HEMy+B6kicpl7WpsnOEJJRnCuECCpIJyXnGsA4RhmtU=; b=ZqHMnnw6R4aU1T
+	zNBvE/QpOUFoVWMAGFS9bCFEs/pUrKlBIdXj2W/OfCWOHr4jWJK9jkF5N6NFVW2PNAIIXa2Vcbyg8
+	iFeeDUWZtMkGoi+b3BbmE3op92NS05d0INKP3JaR9lzU7PoJOHBsVMpyiUtoBioPfLBsaujAWO1ak
+	ObwXrWsT4ucMNRaJO7CZAay6dTcFlxXCCSc1xePnSFjF5yZH6/XC9Vl4zKgsjsaIqeuhMpc0LHIzR
+	qjgVX8+iZxIsnM+5uPziCVLPnA51m0VKmlM0R1xtQaed+aGJcL2PI+mmISdEAMEX+eHb9eg95uIr2
+	hEdTUhYg3BCO/WcuFtTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxPK-0000000DMMM-1JZA;
-	Thu, 03 Dec 2026 03:22:54 +0000
+	id 1xYxQA-0000000DMWz-2G6w;
+	Thu, 03 Dec 2026 03:23:46 +0000
 Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxPH-0000000DMLa-1tC3;
-	Thu, 03 Dec 2026 03:22:53 +0000
+	id 1xYxQ7-0000000DMWC-0n1n
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 03:23:45 +0000
 Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAC3xpeH4BBrXnNFAg--.18009S2;
-	Thu, 03 Dec 2026 11:22:48 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowAC3wJG54BBrHnZFAg--.1593S2;
+	Thu, 03 Dec 2026 11:23:38 +0800 (CST)
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Hanjun Guo <guohanjun@huawei.com>
 Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Chaotian Jing <chaotian.jing@mediatek.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-mmc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] mmc: mtk-sd: report DMA stop timeouts as data errors
-Date: Thu,  3 Dec 2026 11:22:46 +0800
-Message-ID: <20261203032246.52670-1-pengpeng@iscas.ac.cn>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ACPI: APMT: validate node bounds before device registration
+Date: Thu,  3 Dec 2026 11:23:36 +0800
+Message-ID: <20261203032336.53099-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAPx+jO_6jWt2YAjzHnD56_LX5mAFkxwOiUy4Ka+BRG9WX2M0PQ@mail.gmail.com>
-References: <20260625003525.22594-1-pengpeng@iscas.ac.cn> <CAPx+jO_6jWt2YAjzHnD56_LX5mAFkxwOiUy4Ka+BRG9WX2M0PQ@mail.gmail.com>
+In-Reply-To: <e79f67b2-939a-8884-dc76-80e8c5e7278f@huawei.com>
+References: <20260706093811.81850-1-pengpeng@iscas.ac.cn> <e79f67b2-939a-8884-dc76-80e8c5e7278f@huawei.com>
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: rQCowAC3xpeH4BBrXnNFAg--.18009S2
+X-CM-TRANSID: rQCowAC3wJG54BBrHnZFAg--.1593S2
 X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYd7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYl7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
 	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
 	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
 	cVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4
@@ -62,13 +64,13 @@ X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
 	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
 	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
 	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI
-	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z2
-	80aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUD-B_UUUUU=
+	IF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjfU5nmRUUUUU
 X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_192251_923459_D305058D 
-X-CRM114-Status: UNSURE (   7.69  )
+X-CRM114-CacheID: sfid-20261202_192344_536007_55BC006C 
+X-CRM114-Status: UNSURE (   6.53  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -88,16 +90,14 @@ X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ulf,
+Hi Hanjun,
 
-> Did you verify this on HW?
-
-I don't have a hardware result for this change. I was looking at the
-DMA-stop poll in the data completion path. A timeout there doesn't by
-itself establish whether the transfer failed or which completion and
-recovery sequence the controller requires. I'll leave the patch on
-hold for the MediaTek maintainers rather than infer a data error from
-the poll alone.
+I don't have a failing platform table or a hardware trace to share.
+The report was based on reading the node walk, not on observing an
+APMT on a shipping system. I agree that a diagnostic for an invalid
+firmware table should identify it as a firmware issue. I wouldn't
+claim a platform regression or request a backport without an actual
+case.
 
 Thanks,
 Pengpeng
