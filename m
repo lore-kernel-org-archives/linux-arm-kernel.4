@@ -2,80 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00048606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656CE606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=al2u1ZMV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJDjNSUx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WxYRdJkh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3/VObOI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=d70zkISP+0fivUQSBfUs5Z7UVY/LH9lYXZkImucZUBs=; b=al2u1ZMVqiUzIbkicGkKkFH28s
-	WUXuLR7262VptEaHZmSy7WyC7hYl3jJ72WOg6wTMoi5Iey3bKxmQ9PP/lo/atSDAyEnbF/u6Og+DI
-	c1Zg/hKBjj3plmS0R1YV5UQic5IB4UUXLR1GwyjpelaoTIONiprKHCWVmv0AHieKU/90rjatwrvdo
-	6IsJ75XhLj9hg0twIjDPPz6BRUmvHf6N9QrNpw5TEsIAcQiscn52/tbm0LnFCpB0Vj+TP1NQt+gK9
-	hChlK2SEZ+m4wivk5wVU7+MFB15iKo6Gu9aIiOkKTbdIt8xD1b9waWx/OaZD9n9oteYl4t6f5zlki
-	MNmHja0g==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=MGWtvUtrCJ23UTdH+k1/9Ok/f9axAxZ9xj/EuCfggg4=; b=WxYRdJkhQLY3YM
+	x+gKwmaxiheT7xIgEUKmb6UtUPb0JgSgRomMnzP5coAC+Xy5MkFKWONNqVxcMQ/X0whZ90Y23eDlo
+	CxA3RZZNClxvUsIZzrKJcK6ljXgI0W3+cSPr8nGeazNsHzNyLpAj9ixjabYEGqdNhFUNbKb1iV4iJ
+	+obL/ZUUDPtC56/sImVl6m+ChZuskoIyOfwhT7Z16gcu3ijwG9JkJD47mXDY0F3CDkNV392lSNtJc
+	OQUuzNnktPuVgoG9g+NdzMwfhic6pzPadyEDF8VgEYzfZ2sVR5PV6Xv7htejPoYlHW8Ke8jHOZygo
+	O47UcFyORXxlLLHFQEKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8cc-0000000F6wz-3fL5;
-	Thu, 03 Dec 2026 15:21:22 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ9Bl-0000000FD1A-1gqo;
+	Thu, 03 Dec 2026 15:57:41 +0000
+Received: from mail-ed1-x52f.google.com ([2a00:1450:4864:20::52f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8ca-0000000F6wQ-2arC
+	id 1xZ9Bf-0000000FCzI-2P6e
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:21:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7466045444
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:21:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45CA41F0092B
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:21:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311279;
-	bh=d70zkISP+0fivUQSBfUs5Z7UVY/LH9lYXZkImucZUBs=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=RJDjNSUxIeToP0GUgPKZirqoUR/Fg/cIQ6ueL3Vn9pVOnjseEPDNj7ZT4KZ18W+ka
-	 qeiOl6U/hPO1IcuEkYDyKwZzMXhqQmlvs8ciQcTva5OytHFwEEIt9/E5tYH+DJSWjx
-	 E9ltZtfKr1ruY8WO4J0nMvhSzpfL8oTKu2pAqd5zef+cLyr/XSZwTMYkP4kH98CWui
-	 KGt1HV03B2z9iwpcOMwyXIpSsWBNTvSHPuGNnnaE5r1EKZuxbFWJum6fEFf9c6BUct
-	 Q4Wn+jm3ekjB4sHDaZ3r4uBTyKxXTaNx4VE+Ah8XsQKk4iUqmSVfooYc74V0R14b6r
-	 zbwPTF1u/YKPg==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3afdac6a41eso32750421fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:21:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGMTyGTvcByCpvAe24Z5JClkWIO0JMChwKszp8JI3dW0/eQwDFz2JiJg3VxuAEATTP7DiIMIBKFi10onIY7MUVo@lists.infradead.org
-X-Gm-Message-State: APuU4Z9HzBIQ+cEaNFY6OUhYyQ2yGObfILZ1PKbYdSBN7v+Snbn1Ovr5
-	zx93rBCzKoPjdDEGuWDOv0EhoNvZiiHe5M3OPqHmYTj7P2H6FAwEPysEHonDU4IQwUajf6xhi36
-	tzxi+e1OlSZyQPXcn6EpYzaRquw2kEFY=
-X-Received: by 2002:a05:651c:a0c3:10b0:3af:9509:95b1 with SMTP id
- 38308e7fff4ca-3af95099631mr65615671fa.3.1796311277645; Thu, 03 Dec 2026
- 07:21:17 -0800 (PST)
+	Thu, 03 Dec 2026 15:57:38 +0000
+Received: by mail-ed1-x52f.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso19641618a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:57:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796313453; x=1796918253; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MGWtvUtrCJ23UTdH+k1/9Ok/f9axAxZ9xj/EuCfggg4=;
+        b=j3/VObOIfs5gx8vbptBCKKgHIfJJMSKuz2g1tvPpN4luDshVw9jJ9hr/jBbGv4cSyp
+         er1wogIiFL5aVWwt4rj+gb6XSbUGWrHcEhE9/z/zpFF44+//+11Z6QgjfMOi4LixlOQA
+         VF46nRc7rHmlK3InNJZB0+EZ53CzIRwI/9CghhqSmocB8iw1MgJ87RAJFx8VyEDxgrtw
+         hPZHZbu/AE5cSeq3EsRvm0KYww2DLcXeH7lYU3NrmsSpJdv5u3HDFaVKGD/YRpr3X9E0
+         GvoRHZJSVAsls17MsShShnyeterhGET+fk6wzbmfiMuJCcEV5Gydn0r+FPB3VqojMhwg
+         xlRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796313453; x=1796918253;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MGWtvUtrCJ23UTdH+k1/9Ok/f9axAxZ9xj/EuCfggg4=;
+        b=LYbyvTQ1QHlgvAAG394lYFZzAH7qFeQtNt51De6FMzhIODMiJSw6SEuQ5Z+rsPwNQF
+         UDRGLBBWs+FYDIOP5g8x486s6L3N6cg30c7zc8FXvSQJi5YNMx2wAGAfgHwN2O9edaSF
+         IVjyAKjdHEEoM6C3+PbJOgVlRETuRO1mrRVe6i2/uy3tv8x9UWhOr1WlKS6gs09xF0JG
+         rYlYF3RZyztin4Aq+2BCeJHcSSyyJ6+KXqQCbXHJvph1XyKSOUWIvBxyW/XJaqftkQ5n
+         d19hVIT8KjjQVowxHdJeCBEpLGrXpxLUjyaaYY4TDoxhxxLH2AR7U3gISh30wOjJ474T
+         rOLw==
+X-Forwarded-Encrypted: i=1; AL+hErHbMD7tbYGxwrCpr7XWLMQ+vzUaEEoN+BhesZ1c9wH8QGNznS+jy3p/DIuTu5Ci4n4WILFKWyOQduDuYcM8nBdk@lists.infradead.org
+X-Gm-Message-State: APuU4Z8Tp4zNjhdji+LktUni1xgigRr1z9LUBWKP6umaA3LOiYhfv9Yk
+	T6780bvV+ulLhiHLiQ5CQwiF3Q9OtcaTD6gqh7Uxeej8MTx0A6freJIB
+X-Gm-Gg: AZFdTZc4pNaZisKi8ybWlFANVDROuMWDoxA+tluSKFUWP1yEz6neTREUqlD89qjJ7+0
+	2WzCy4E+N/+jtoaGnBxmgTAHklyWTA2y3mP/VSP71fqlvBfAfRCcW02L5RG39ks+AqjpSc7cM+4
+	JzmnKoE+WzYgcr9YMjgWgcCSIeHivjmNaib2ZRTGR9tCNlRzO2HsXRf2Jrylq042Sfy4rwmvCri
+	4DSfoQwqUvV7LmRKvn22OVCG+EUb9nlGxp0XpmLbytJ4EicW2s1C2TVzqhtDqMtTaqvTTTx0s7K
+	PKVvMBQE+7/DOL4VTYfvLuKGHmwdwn0oIcBfYlu91FmXcClsrjkO/XiorL2TSR18xOnBh90vbA8
+	WLBfu8k8xmSyohTtoWcNwniA+fxgKGEgJQlN11gZfwNAn8KbQfSl5vTqUf0NnXml6IAS187xpDD
+	uJPhrL+sG8ihsnOlUxNeFkYCFINp7J/+n2+4SMfg75/HI8g1/dEm8UHF2OKLfyJOcovvZrxLgXG
+	RlATvSN9bGtoBQ3KY96rgMmf5kfkTDVbXnJA64PiMKrjBj7fRBIFPm0DBzEPKGfQtBNeCSTSY+J
+	bXlyGv3IB1Y0UzaYopd81ZZ7+w0A8ek+2UNdRaJT/lGuLNAxl4lO1942lFcKzs9RiC+e5lTN66r
+	tNRLHXaLQRgOrFFlQAQk8RNh77ZPV/QH0D/HnXw1V8m5Q
+X-Received: by 2002:a05:6402:5516:b0:6ba:85f6:9b4b with SMTP id 4fb4d7f45d1cf-6ba85f69da8mr27340764a12.41.1796313453270;
+        Thu, 03 Dec 2026 07:57:33 -0800 (PST)
+Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:57:32 -0800 (PST)
+From: Jeroen Trappers <jeroen.trappers@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	sven@kernel.org,
+	j@jannau.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	neal@gompa.dev,
+	towinchenmi@gmail.com,
+	konradybcio@kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
+Date: Thu,  3 Dec 2026 16:55:59 +0100
+Message-ID: <20261203155600.3911447-3-jeroen.trappers@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-3@gmail.com>
- <0a7f4a31-81ac-44ee-8cd2-7b5526af7442@arm.com>
-In-Reply-To: <0a7f4a31-81ac-44ee-8cd2-7b5526af7442@arm.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:21:05 +0900
-X-Gmail-Original-Message-ID: <CAGb2v67AAb3zfMe1NEhUnGqjieYTriKcYOc65BStR8+y_6-usg@mail.gmail.com>
-X-Gm-Features: Aa3M54rqb86_F4ZCwDrPzmXjhVcgTh3p8MbtnBStOZsagRoKkGIeuS-kEmS0gBQ
-Message-ID: <CAGb2v67AAb3zfMe1NEhUnGqjieYTriKcYOc65BStR8+y_6-usg@mail.gmail.com>
-Subject: Re: [PATCH v6 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_075735_677407_C250C9DA 
+X-CRM114-Status: GOOD (  36.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,351 +115,339 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 9:24=E2=80=AFAM Andre Przywara <andre.przywara@arm.=
-com> wrote:
+The Apple A8 (T7000) has the temperature sensor block iOS drives with
+its AppleT700XTempSensor class. The per-sensor register offsets are the
+sensor-offset-* properties of the tempsensor0..4 nodes in the iPhone 6
+device tree. Each sensor accumulates samples between a start and a
+freeze of CTL0 bit 3; a read freezes it, reads the result word (bit 31
+valid, signed Q6 degrees Celsius) and the sample count, and starts the
+next interval, as iOS's timer callback does.
 
-[...]
+Only 32-bit accesses are made. The driver never writes the trims,
+CTL1/CTL2, the alarms or the SoCHOT thresholds, never sets a sensor's
+enable bit (a sensor the boot chain left disabled is skipped), and only
+starts sensors that a thermal zone uses, stopping them again on unbind.
+The TCC page is optional.
 
-> > +     /* AXP318W PS output, routed back to the PMIC and to UP11. */
-> > +     reg_ps: regulator-ps-output {
-> > +             compatible =3D "regulator-fixed";
-> > +             regulator-name =3D "ps-output";
-> > +             regulator-always-on;
-> > +             vin-supply =3D <&reg_vcc5v0_sys>;
-> > +     };
-> > +
-> > +     reg_vcc5v0_sys: regulator-vcc5v0-sys {
-> > +             compatible =3D "regulator-fixed";
-> > +             regulator-name =3D "vcc5v0-sys";
-> > +             regulator-min-microvolt =3D <5000000>;
-> > +             regulator-max-microvolt =3D <5000000>;
-> > +             regulator-always-on;
-> > +     };
->
-> I understand that Chen-Yu somewhat suggested that, but it still looks
-> odd to have these two regulators. I don't think we have that for any
-> other board, even though most use a very similar connection.
-> Chen-Yu, is that what you thought of? Is that the model we should go
-> forward with from now on?
+It is a thermal driver rather than hwmon because the zones drive CPU
+cooling; the readings are also exposed through the thermal hwmon bridge.
 
-On older PMICs when they also had a battery charger or dual inputs, PS
-could come from either ACIN (IIRC the name) or VBUS or the battery. It's
-like an internal switch / mux / power blender, but it doesn't have real
-regulation. But then they fed the regulators directly within the chip.
+Adapted from Berkay Kösebay's out-of-tree driver for the A9 (S8003),
+which uses the same block. The driver was drafted with an LLM coding
+assistant and reviewed by me.
 
-Whereas on this PMIC the inputs to the regulator banks are separated and
-on the outside. I know it looks kind of weird but there really is an extra
-stage between. And we would probably want to model it correctly if some
-regulator banks come from vcc5v0 directly while others come from PS.
+Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
+---
+ MAINTAINERS                           |   1 +
+ drivers/thermal/Kconfig               |  13 ++
+ drivers/thermal/Makefile              |   1 +
+ drivers/thermal/apple_t7000_thermal.c | 239 ++++++++++++++++++++++++++
+ 4 files changed, 254 insertions(+)
+ create mode 100644 drivers/thermal/apple_t7000_thermal.c
 
-Ideally the PS regulator would actually live under the PMIC though.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 667f9f37b824..049c3b8c8377 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2146,6 +2146,7 @@ L:	asahi@lists.linux.dev
+ L:	linux-pm@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
++F:	drivers/thermal/apple_t7000_thermal.c
+ 
+ APPLETALK NETWORK LAYER
+ L:	netdev@vger.kernel.org
+diff --git a/drivers/thermal/Kconfig b/drivers/thermal/Kconfig
+index 810eeccedfba..4a2190b9f4a0 100644
+--- a/drivers/thermal/Kconfig
++++ b/drivers/thermal/Kconfig
+@@ -432,6 +432,19 @@ depends on ARCH_MEDIATEK || COMPILE_TEST
+ source "drivers/thermal/mediatek/Kconfig"
+ endmenu
+ 
++config APPLE_T7000_THERMAL
++	tristate "Apple T7000 (A8) on-die temperature sensors"
++	depends on ARCH_APPLE || COMPILE_TEST
++	depends on THERMAL_OF
++	help
++	  Thermal zone sensors for the die temperature sensors of the
++	  Apple A8 (T7000) SoC, as used in the iPhone 6 family and other
++	  2014 / 2015 Apple devices. The sensors are read with the
++	  calibration the boot chain programs.
++
++	  This driver can also be built as a module. If so, the module will
++	  be called apple_t7000_thermal.
++
+ config AMLOGIC_THERMAL
+ 	tristate "Amlogic Thermal Support"
+ 	default ARCH_MESON
+diff --git a/drivers/thermal/Makefile b/drivers/thermal/Makefile
+index 3b249195c088..f2b6cbbe3307 100644
+--- a/drivers/thermal/Makefile
++++ b/drivers/thermal/Makefile
+@@ -64,6 +64,7 @@ obj-$(CONFIG_HISI_THERMAL)     += hisi_thermal.o
+ obj-y				+= mediatek/
+ obj-$(CONFIG_GENERIC_ADC_THERMAL)	+= thermal-generic-adc.o
+ obj-$(CONFIG_UNIPHIER_THERMAL)	+= uniphier_thermal.o
++obj-$(CONFIG_APPLE_T7000_THERMAL)	+= apple_t7000_thermal.o
+ obj-$(CONFIG_AMLOGIC_THERMAL)     += amlogic_thermal.o
+ obj-y				+= spacemit/
+ obj-$(CONFIG_SPRD_THERMAL)	+= sprd_thermal.o
+diff --git a/drivers/thermal/apple_t7000_thermal.c b/drivers/thermal/apple_t7000_thermal.c
+new file mode 100644
+index 000000000000..7d80ddf6e2f5
+--- /dev/null
++++ b/drivers/thermal/apple_t7000_thermal.c
+@@ -0,0 +1,239 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Apple T7000 (A8) on-die temperature sensors.
++ *
++ * Copyright (C) 2026 Jeroen Trappers <jeroen.trappers@gmail.com>
++ *
++ * Adapted from the out-of-tree Apple S8003 (A9) temperature sensor driver
++ * by Berkay Kösebay (GPL-2.0), which drives the same block.
++ *
++ * The block is the one iOS drives with its AppleT700XTempSensor class; the
++ * per-sensor register offsets are the "sensor-offset-*" properties of the
++ * tempsensor0..4 nodes in the iPhone 6 device tree. The hardware converts
++ * with the calibration the boot chain programs: this driver never writes the
++ * trims, CTL1/CTL2, the alarm registers or the SoCHOT thresholds, and never
++ * sets a sensor's enable bit (a sensor the boot chain left disabled is
++ * skipped). Only 32-bit accesses are made.
++ *
++ * Each sensor accumulates samples between a "start" (CTL0 set, bit 3) and a
++ * "freeze" (CTL0 clear, bit 3). A read freezes the accumulator, reads the
++ * result word (bit 31 valid, signed Q6 degrees Celsius in the low bits) and
++ * the sample count, and starts the next interval, as iOS's timer callback
++ * does.
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitops.h>
++#include <linux/bits.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/io.h>
++#include <linux/jiffies.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/thermal.h>
++
++#include "thermal_hwmon.h"
++
++#define T7000_CTL0_ENABLE	BIT(0)
++#define T7000_CTL0_ACCUMULATE	BIT(3)
++#define T7000_BK_VALID		BIT(31)
++/*
++ * Every read restarts the accumulator, and the thermal core, sysfs and hwmon
++ * may all read a zone: readers within this interval get the last sample, so
++ * each one still averages over a useful window (about 400 samples a second).
++ */
++#define T7000_MIN_INTERVAL_MS	100
++
++enum t7000_page {
++	T7000_PAGE_SOC,		/* power manager sensors */
++	T7000_PAGE_TCC,		/* CPU complex sensors */
++	T7000_PAGES,
++};
++
++/**
++ * struct t7000_sensor_desc - one sensor channel
++ * @page: register page
++ * @ctl_set: CTL0 set register
++ * @ctl_clear: CTL0 clear register
++ * @bk: result register
++ * @count: accumulated sample count
++ * @sign_bit: sign bit of the Q6 value (14 for sensor-accuracy 2, else 15)
++ */
++struct t7000_sensor_desc {
++	enum t7000_page page;
++	u16 ctl_set;
++	u16 ctl_clear;
++	u16 bk;
++	u16 count;
++	u8 sign_bit;
++};
++
++/* Sensor IDs are the device tree's tempsensor indices (see the binding). */
++static const struct t7000_sensor_desc t7000_sensors[] = {
++	[0] = { .page = T7000_PAGE_SOC, .ctl_set = 0x000, .ctl_clear = 0x004,
++		.bk = 0x018, .count = 0x024, .sign_bit = 14 },
++	[1] = { .page = T7000_PAGE_SOC, .ctl_set = 0x044, .ctl_clear = 0x048,
++		.bk = 0x05c, .count = 0x068, .sign_bit = 14 },
++	[2] = { .page = T7000_PAGE_TCC, .ctl_set = 0x000, .ctl_clear = 0x408,
++		.bk = 0x020, .count = 0x038, .sign_bit = 15 },
++	[3] = { .page = T7000_PAGE_TCC, .ctl_set = 0x040, .ctl_clear = 0x438,
++		.bk = 0x060, .count = 0x078, .sign_bit = 15 },
++	[4] = { .page = T7000_PAGE_TCC, .ctl_set = 0x200, .ctl_clear = 0x468,
++		.bk = 0x220, .count = 0x238, .sign_bit = 15 },
++};
++
++/**
++ * struct t7000_sensor - one registered sensor
++ * @base: its register page
++ * @desc: its registers
++ * @sampled: jiffies of the last valid sample
++ * @temp: the last valid sample, millidegrees Celsius
++ * @valid: whether @temp holds a sample
++ *
++ * The thermal core serializes the get_temp() calls of a zone.
++ */
++struct t7000_sensor {
++	void __iomem *base;
++	const struct t7000_sensor_desc *desc;
++	unsigned long sampled;
++	int temp;
++	bool valid;
++};
++
++static int t7000_sample(struct t7000_sensor *s)
++{
++	const struct t7000_sensor_desc *d = s->desc;
++	u32 ctl, bk, count;
++	int temp;
++
++	writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_clear);
++	ctl = readl(s->base + d->ctl_set);
++	bk = readl(s->base + d->bk);
++	count = readl(s->base + d->count);
++	writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_set);
++
++	if (!(ctl & T7000_CTL0_ENABLE) || !(bk & T7000_BK_VALID) || !count)
++		return -EAGAIN;
++
++	temp = DIV_ROUND_CLOSEST(sign_extend32(bk, d->sign_bit) * 1000, 64);
++	/* An impossible code is a glitch; iOS substitutes 30 C instead. */
++	if (temp < -40000 || temp > 150000)
++		return -EAGAIN;
++
++	s->temp = temp;
++	s->sampled = jiffies;
++	s->valid = true;
++	return 0;
++}
++
++static int t7000_get_temp(struct thermal_zone_device *tz, int *temp)
++{
++	struct t7000_sensor *s = thermal_zone_device_priv(tz);
++	int ret = 0;
++
++	if (!s->valid ||
++	    time_after_eq(jiffies, s->sampled + msecs_to_jiffies(T7000_MIN_INTERVAL_MS)))
++		ret = t7000_sample(s);
++	/* No new sample (an interval without one, or a glitch): keep the last one. */
++	if (ret == -EAGAIN && s->valid)
++		ret = 0;
++	if (!ret)
++		*temp = s->temp;
++
++	return ret;
++}
++
++static const struct thermal_zone_device_ops t7000_thermal_ops = {
++	.get_temp = t7000_get_temp,
++};
++
++/* On unbind, stop accumulating: the sensor is left as the boot chain left it. */
++static void t7000_sensor_stop(void *data)
++{
++	struct t7000_sensor *s = data;
++
++	writel(T7000_CTL0_ACCUMULATE, s->base + s->desc->ctl_clear);
++}
++
++static int t7000_thermal_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	void __iomem *page[T7000_PAGES] = { };
++	struct resource *res;
++	unsigned int i;
++	int ret;
++
++	page[T7000_PAGE_SOC] = devm_platform_ioremap_resource_byname(pdev, "soc");
++	if (IS_ERR(page[T7000_PAGE_SOC]))
++		return PTR_ERR(page[T7000_PAGE_SOC]);
++	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "tcc");
++	if (res) {
++		page[T7000_PAGE_TCC] = devm_ioremap_resource(dev, res);
++		if (IS_ERR(page[T7000_PAGE_TCC]))
++			return PTR_ERR(page[T7000_PAGE_TCC]);
++	}
++
++	for (i = 0; i < ARRAY_SIZE(t7000_sensors); i++) {
++		const struct t7000_sensor_desc *d = &t7000_sensors[i];
++		struct thermal_zone_device *tz;
++		struct t7000_sensor *s;
++
++		if (!page[d->page])
++			continue;
++		if (!(readl(page[d->page] + d->ctl_set) & T7000_CTL0_ENABLE)) {
++			dev_dbg(dev, "sensor %u not enabled by the boot chain\n", i);
++			continue;
++		}
++
++		s = devm_kzalloc(dev, sizeof(*s), GFP_KERNEL);
++		if (!s)
++			return -ENOMEM;
++		s->base = page[d->page];
++		s->desc = d;
++
++		/* Start accumulating, as iOS does, before the zone's first read. */
++		writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_set);
++		ret = devm_add_action_or_reset(dev, t7000_sensor_stop, s);
++		if (ret)
++			return ret;
++
++		tz = devm_thermal_of_zone_register(dev, i, s, &t7000_thermal_ops);
++		if (IS_ERR(tz)) {
++			/* No zone uses this sensor: leave it alone. */
++			if (PTR_ERR(tz) == -ENODEV) {
++				devm_release_action(dev, t7000_sensor_stop, s);
++				continue;
++			}
++			return dev_err_probe(dev, PTR_ERR(tz),
++					     "failed to register sensor %u\n", i);
++		}
++
++		ret = devm_thermal_add_hwmon_sysfs(dev, tz);
++		if (ret)
++			dev_warn(dev, "failed to add hwmon for sensor %u: %d\n",
++				 i, ret);
++	}
++
++	return 0;
++}
++
++static const struct of_device_id t7000_thermal_of_match[] = {
++	{ .compatible = "apple,t7000-thermal" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, t7000_thermal_of_match);
++
++static struct platform_driver t7000_thermal_driver = {
++	.probe = t7000_thermal_probe,
++	.driver = {
++		.name = "apple-t7000-thermal",
++		.of_match_table = t7000_thermal_of_match,
++	},
++};
++module_platform_driver(t7000_thermal_driver);
++
++MODULE_AUTHOR("Jeroen Trappers <jeroen.trappers@gmail.com>");
++MODULE_DESCRIPTION("Apple T7000 on-die temperature sensors");
++MODULE_LICENSE("GPL");
+-- 
+2.47.3
 
-
-ChenYu
-
-> > +};
-> > +
-> > +&cpu0 {
-> > +     cpu-supply =3D <&reg_dcdc5>;
-> > +};
-> > +
-> > +&cpu1 {
-> > +     cpu-supply =3D <&reg_dcdc5>;
-> > +};
-> > +
-> > +&cpu2 {
-> > +     cpu-supply =3D <&reg_dcdc5>;
-> > +};
-> > +
-> > +&cpu3 {
-> > +     cpu-supply =3D <&reg_dcdc5>;
-> > +};
-> > +
-> > +&cpu4 {
-> > +     cpu-supply =3D <&reg_dcdc5>;
-> > +};
-> > +
-> > +&cpu5 {
-> > +     cpu-supply =3D <&reg_dcdc5>;
-> > +};
-> > +
-> > +&cpu6 {
-> > +     cpu-supply =3D <&reg_dcdc3>;
-> > +};
-> > +
-> > +&cpu7 {
-> > +     cpu-supply =3D <&reg_dcdc3>;
-> > +};
-> > +
-> > +&hosc {
-> > +     clock-frequency =3D <26000000>;
-> > +};
-> > +
-> > +&i2c0 {
-> > +     pinctrl-names =3D "default";
-> > +     pinctrl-0 =3D <&i2c0_pg_pins>;
-> > +     status =3D "okay";
-> > +
-> > +     eeprom@50 {
-> > +             compatible =3D "belling,bl24c16f", "atmel,24c16";
-> > +             reg =3D <0x50>;
-> > +             pagesize =3D <16>;
-> > +             vcc-supply =3D <&reg_aldo1>;
-> > +             wp-gpios =3D <&pio 2 7 GPIO_ACTIVE_LOW>; /* PC7 via Q2 */
-> > +     };
-> > +};
-> > +
-> > +&mmc0 {
-> > +     bus-width =3D <4>;
-> > +     cap-mmc-highspeed;
-> > +     cap-sd-highspeed;
-> > +     cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
->
-> Since the Allwinner GPIO notation with bank and pin number is hard to
-> read, we always add the pin name (PF6) as a comment, see other .dts files=
-.
->
-> > +     disable-wp;
-> > +     no-1-8-v;
-> > +     vmmc-supply =3D <&reg_swout2>;
-> > +     status =3D "okay";
-> > +};
-> > +
-> > +&pio {
-> > +     vcc-pb-supply =3D <&reg_swout2>;  /* via VCC-IO */
-> > +     vcc-pc-supply =3D <&reg_cldo5>;
-> > +     vcc-pd-supply =3D <&reg_swout1>;
-> > +     vcc-pe-supply =3D <&reg_bldo1>;
-> > +     /* PF uses VCC-IO at 3.3 V, with CLDO5 as the 1.8 V input. */
-> > +     vcc-pf-supply =3D <&reg_swout2>;
-> > +     vcc-pg-supply =3D <&reg_aldo1>;
-> > +     vcc-ph-supply =3D <&reg_swout2>;
-> > +     vcc-pj-supply =3D <&reg_swout1>;
-> > +     vcc-pk-supply =3D <&reg_bldo1>;
-> > +};
-> > +
-> > +&r_i2c0 {
-> > +     pinctrl-names =3D "default";
-> > +     pinctrl-0 =3D <&r_i2c0_pl_pins>;
-> > +     status =3D "okay";
-> > +
-> > +     axp318w: pmic@36 {
-> > +             compatible =3D "x-powers,axp318w";
-> > +             reg =3D <0x36>;
-> > +             interrupt-parent =3D <&nmi_intc>;
-> > +             interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
-> > +             interrupt-controller;
-> > +             #interrupt-cells =3D <1>;
-> > +
-> > +             aldo156in-supply =3D <&reg_ps>;
-> > +             aldo234in-supply =3D <&reg_aldo1>;
-> > +             bldoin-supply =3D <&reg_ldo_input>;
-> > +             cldoin-supply =3D <&reg_ldo_input>;
-> > +             dldoin-supply =3D <&reg_ps>;
-> > +             eldoin-supply =3D <&reg_dcdc9>;
-> > +             ips-supply =3D <&reg_ps>;
-> > +             vin19-supply =3D <&reg_ps>;
-> > +             vin23-supply =3D <&reg_ps>;
-> > +             vin45-supply =3D <&reg_ps>;
-> > +             vin678-supply =3D <&reg_ps>;
-> > +
-> > +             regulators {
-> > +                     reg_aldo1: aldo1 {
-> > +                             /* Port L powers the PMIC's own I2C bus. =
-*/
-> > +                             regulator-name =3D "vcc-pl";
-> > +                             regulator-min-microvolt =3D <3300000>;
-> > +                             regulator-max-microvolt =3D <3300000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_bldo1: bldo1 {
-> > +                             regulator-name =3D "vcc-pe-pk-mcsi";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                     };
-> > +
-> > +                     reg_bldo2: bldo2 {
-> > +                             regulator-name =3D "vcc-lvds0";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                     };
-> > +
-> > +                     reg_cldo1: cldo1 {
-> > +                             regulator-name =3D "vdd18-lpddr";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_cldo2: cldo2 {
-> > +                             regulator-name =3D "vcc18-hdmi";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                     };
-> > +
-> > +                     reg_cldo3: cldo3 {
-> > +                             regulator-name =3D "vcc-pll-dram";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_cldo5: cldo5 {
-> > +                             regulator-name =3D "vcc18-pc-comb0";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                     };
-> > +
-> > +                     reg_dcdc1: dcdc1 {
-> > +                             /* Board 3.3 V loads and the SWOUT1/2 inp=
-ut. */
-> > +                             regulator-name =3D "vcc-3v3";
-> > +                             regulator-min-microvolt =3D <3300000>;
-> > +                             regulator-max-microvolt =3D <3300000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_dcdc2: dcdc2 {
-> > +                             /* System and DRAM core/PHY supply. */
-> > +                             regulator-name =3D "vdd-sys";
-> > +                             regulator-min-microvolt =3D <800000>;
-> > +                             regulator-max-microvolt =3D <800000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_dcdc3: dcdc3 {
-> > +                             /* Powers the running Cortex-A76 CPUs. */
-> > +                             regulator-name =3D "vdd-cpub";
-> > +                             regulator-min-microvolt =3D <800000>;
-> > +                             regulator-max-microvolt =3D <1050000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_dcdc4: dcdc4 {
-> > +                             regulator-name =3D "vdd-gpu";
-> > +                             regulator-min-microvolt =3D <800000>;
-> > +                             regulator-max-microvolt =3D <960000>;
-> > +                     };
-> > +
-> > +                     reg_dcdc5: dcdc5 {
-> > +                             /* Powers the running Cortex-A55 CPUs. */
-> > +                             regulator-name =3D "vdd-cpul";
-> > +                             regulator-min-microvolt =3D <800000>;
-> > +                             regulator-max-microvolt =3D <1050000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_dcdc6: dcdc6 {
-> > +                             /* DRAM PHY and LPDDR4X/LPDDR5 VDDQ (via =
-RP15). */
-> > +                             regulator-name =3D "vcc-draml";
-> > +                             regulator-min-microvolt =3D <500000>;
-> > +                             regulator-max-microvolt =3D <600000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_dcdc7: dcdc7 {
-> > +                             /* DRAM PHY and LPDDR5 VDD2H (VCC-DRAM). =
-*/
-> > +                             regulator-name =3D "vcc-dram";
-> > +                             regulator-min-microvolt =3D <1050000>;
-> > +                             regulator-max-microvolt =3D <1100000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_dcdc9: dcdc9 {
-> > +                             regulator-name =3D "eldo-input";
-> > +                             regulator-min-microvolt =3D <1240000>;
-> > +                             regulator-max-microvolt =3D <1240000>;
-> > +                     };
-> > +
-> > +                     reg_dldo1: dldo1 {
-> > +                             /* SoC eFuse supply has no SID regulator =
-consumer. */
-> > +                             regulator-name =3D "vcc-efuse";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_eldo1: eldo1 {
-> > +                             regulator-name =3D "vdd2l-lpddr";
->
-> So I saw the same issue on the A7A, also with LPDDR5: the schematic says
-> 0.9V, but at boot time it was 1.075V. The kernel corrected it to 0.9V,
-> without apparent problems, but I didn't stress it at all, so can't say
-> whether this is stable. Various LPDDR5 datasheets suggests VDD2L should
-> be 0.9V, or at least in the range between 0.87V and 0.97V, though in
-> some configurations it can also be tied to VDD2H at 1.05V.
-> So we are none the wiser, I guess, it would be good to figure out what
-> the PMIC reset value is for ELDO1, so to know whether it's the
-> vendors(?) DRAM init that deliberately programs EDLO1 to 1.075V, or if
-> it's just left untouched.
->
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_eldo6: eldo6 {
-> > +                             /* Standby CPU and USB supply. */
-> > +                             regulator-name =3D "vdd-cpus";
-> > +                             regulator-min-microvolt =3D <800000>;
-> > +                             regulator-max-microvolt =3D <800000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_rtc_ldo: rtc-ldo {
-> > +                             regulator-name =3D "vcc-rtc";
-> > +                             regulator-min-microvolt =3D <1800000>;
-> > +                             regulator-max-microvolt =3D <1800000>;
-> > +                             regulator-always-on;
-> > +                     };
-> > +
-> > +                     reg_swout1: swout1 {
-> > +                             regulator-name =3D "vcc33-lcd";
-> > +                     };
-> > +
-> > +                     reg_swout2: swout2 {
-> > +                             /* VCC-IO to the console and microSD. */
->
-> I guess you mean "GPIO headers" instead of console?
->
-> Cheers,
-> Andre
->
-> > +                             regulator-name =3D "vcc-io-card";
-> > +                             regulator-always-on;
-> > +                     };
-> > +             };
-> > +     };
-> > +};
-> > +
-> > +&r_pio {
-> > +     /* PL powers the PMIC bus itself; firmware must keep ALDO1 enable=
-d. */
-> > +     vcc-pm-supply =3D <&reg_aldo1>;
-> > +};
-> > +
-> > +&rtc {
-> > +     clocks =3D <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>,
-> > +              <&osc32k>;
-> > +     clock-names =3D "bus", "hosc", "ahb", "ext-osc32k";
-> > +};
-> > +
-> > +&uart0 {
-> > +     pinctrl-names =3D "default";
-> > +     pinctrl-0 =3D <&uart0_pb_pins>;
-> > +     status =3D "okay";
-> > +};
->
->
 
