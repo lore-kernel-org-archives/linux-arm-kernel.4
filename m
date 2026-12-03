@@ -2,119 +2,142 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A186B606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 00:32:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5496606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 00:35:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=glQSl6C8;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=czrjD/XT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gnquqKFM;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=An/xnBFu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wchSI/MJkEsPkqHeGT9M9yPnXKQb+jLrhGyBB5TT8f0=; b=glQSl6C8kzPSDY
-	peCILGIVqeS8nhVyW2hMJDwiwmrDAB4sSAbn83maQV0rdxnzuBhcqBB+oYe4Ww88o/jrRCw5kAMkf
-	9kmETdRYS3V3I9jv4hf3331QI1XNDqWRYk5kYlcgM6B3Gv+yosZp0UYpL6MQLWSfGork/jr4Yjr9b
-	EjSBUGQXLFzzhWQeCHqgOPwMJCDQYQU0LYzYlshO7xrsx2WYRUO7/S+7svtEoQQH+aEfl/JejFxl4
-	QvE3kxpBXhdBkbrwAGolvg3hif6xNhzGhCu+Eaj4SQ37KCWI9ddSaqGRPDGtfcqAwIYOeJfN9SmuG
-	9m/OoPJ6zgWkqbJ6YwsA==;
+	List-Owner; bh=3qFl1qcleYb8i95VVT2pbu4Jf8AOnoRfvA9gtWJf3Mg=; b=gnquqKFMFFgvMc
+	kMC9PNHyxGYa/qNmPrQOFVFcSxFDviajF2dZmwu/govvwGgtpPlAprVKcRO/+CRFCmedCkaI59l1U
+	wbLpCPZIGNldP2Z1+OUPPvMngEtMjsuhPgvZT/oc62Wem+DlNbCYwr8eeDzpYtNtsm9CUj4GztHh2
+	RUTFnU8bGO5lRuMNoOovFPrVZzh3238+pdX7HXofjeGN7H9DaU+2WQ8BWr8HCA9QOrW5OwT4n6DmJ
+	HaLRLbhzuTafhdvY9MPxdyO8LeJb0CQxWj+AaMSNHhDSnivFJGL+7GRRAc9ZXbEQxoq4qHiibz+u5
+	lo9CqcVFRTZJVjheiakQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYukS-0000000D5UF-17jB;
-	Thu, 03 Dec 2026 00:32:32 +0000
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b])
+	id 1xYumy-0000000D5d7-2bgD;
+	Thu, 03 Dec 2026 00:35:08 +0000
+Received: from mgamail.intel.com ([192.198.163.8])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYukO-0000000D5Tt-24dn
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 00:32:30 +0000
-Received: by mail-ed1-x52b.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so17303638a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 16:32:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796257946; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nBHl8I7NCIaWnDhLujEkRKnk0CgxVzs8tLE+KHjn8CGSiOYBnyfvIBlRYwbSZVnOyZ
-         WuPBoWgc5O1iILFcaKryMgOGxCKOwU8MVgifd4ew226eyx6GbUsVrnEgNlByNXwSGbRm
-         JAK6P950o50HcrrOXz1ZxFTxAnDUHaFl4lRIcXNFxOirENH+wOYQFqvQw+Hqo5o7yn/M
-         OSaOgaht3i7/D1qFxSkhedrObjy+Bfd3Etg3FTocb6GbhClM2Bm23rzEZwp2aIeQXQ5j
-         BOy77pZXgOboXpl0iL8l3M7AveLpRgwBDPQwujsDygj/c0MXjGZUTNl0VE6hVal3Hjdj
-         pyCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wchSI/MJkEsPkqHeGT9M9yPnXKQb+jLrhGyBB5TT8f0=;
-        fh=HlGj6yl7S/Q4S2DjFWZSOctXkMITXwFc0ZILG1mdhdA=;
-        b=oAKUGP9KBO7yG9dX7v9T/jF4cR8E0RZNGp4O0XV5tCTO0AZeSL+07MK7Ou+F3symb/
-         m5tnYMujkhsqUctRH2f74SoCulFnFyhwl7enzazyLr24M4ARi6jBJvoln+HA8h/64jB2
-         iI5ChnPKOoM00AvewVTnUQb4Ot9bhXN/gDgmYeSA8QDxhUCUKvbLyYEcp/LDPatUCmcL
-         T70Iaiq1SFaG3Q/X7TMTylb1oSrMt+ULYOKMnE8t3ZQse7YUIwHIzIk7LC44hyEW7VHU
-         WWYmjC2vwY3Jm4piL6Zi7Kn+aoXbyFHpUZJnDXLLPXv0UVrSIrH+jf+hCDNIlVtb9uUY
-         qr6g==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	id 1xYumv-0000000D5cg-0uea;
+	Thu, 03 Dec 2026 00:35:06 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796257946; x=1796862746; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wchSI/MJkEsPkqHeGT9M9yPnXKQb+jLrhGyBB5TT8f0=;
-        b=czrjD/XTkFgbvagyVjPJCBqrJKPmR2UOzVFfQ6UR9uejpG87QKggjUdYuDpwjxWPXl
-         o0Fhq7TfHFX9l+2sbRxBoBGf6EBi2VaijOJG69nQpWRSPJUjia4vP6PNIws8I13DLvpw
-         WyPOirGQ42LkdhtBKZT83eFnlH83qVtsBBOgY3Cj9gz+b1ipEdM5MVwmK1U8sWQf8ID8
-         O8Whtw0vSAVSK4Kf3A+98A8WVUQr9KemwFujNkgYFO53IxFlmbHp4v9YOnd7t/e0V9+/
-         Y4VNAe/szE30rpM3/yDrvF4WVTPkSN6UHHLHCzecm2W0rBkAR6XDnenkJs2oVy37nzxT
-         VuNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257946; x=1796862746;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wchSI/MJkEsPkqHeGT9M9yPnXKQb+jLrhGyBB5TT8f0=;
-        b=XZVt7ggGD1gLxa1/TVy2mB6UfFH88ywD8umvP+CBpwvdG9vwxu0OTa2Q6O/NkN1D9O
-         xKR4hY8+T1iWmGWQ9qpI52rJ00wscnG9mUWZnx28Tmr/3A9VGE551Hg5+R4AsCWwcqPQ
-         0EvN3DRevcH9PCmWrfkrhDOqG40LIvZOWfSvK12zkPvPFrukAsz2zL8+5Ol85r9vvxle
-         jsESQNNwFOgof3+FD5E1bOg/uW4MoBD6b5FE/M2cFweMXrm0GhFbJjdYbwCeHo4svc05
-         2G9BelNnN2kn7+FCjBL5Jir91/BfagizLIQ7PKOJkQKRqho2Kjmp6G72KDd5ufyHwokf
-         xKdA==
-X-Forwarded-Encrypted: i=1; AL+hErE06sElOEZDENS7xEsvXbU0LIgK/GcPd9u7IFwGgbiXSUJpcovoODdiP/8LOObuD22hXVIFTQXn/Ebxr0Ffyg89@lists.infradead.org
-X-Gm-Message-State: APuU4Z/R5a+qP48dzqn+TWh2MeSgPnNIdYoouujP+Flq31thX35jbJcc
-	B9JSRclp1RC6hmBiyHLcyKshHcXUwt47IECsFgjlPXiBx1j5cU0rWYypUTRWZV/sL3hWHZflwMf
-	SjeokSahbRCttk0E47sTb3UXQicPmHIY=
-X-Gm-Gg: AZFdTZc9SGocB5NhHD0FdBCJABBZqjO11ft/sitSUpnsSGa+GeswEMfkybTtbeKP2o0
-	eIkzgZsjVNc8pHBPAryn3W0TAYUUCNU9309AlYQE0I0Cl40qLsN7IG3NYX/b5kKey3Lctcvjjiv
-	o63w+GS2WBAzqGH9am0ORttp/KNraaOvqkErUEIdAheVZHtGYVbJVgAJbcyFg7Htaa03ygOZFVi
-	Oh+PRLc+qDaVTowTrEWUIDrDcNER5KJMI3Wpd4a4ZfRKCw6E7k+Gxwe4/EMcBGRwz2VOm3cygN0
-	XndZ2EtnYNAu05C/dVeTv3+sGIqUaYLu1v9uX28+t4NrgxvFOjHYsF7mm47XVOf2KsGwccMSiip
-	PkgeFLrIh9pIiQIiZGxwxJDA+xj10w3ok0b3N/hbp2lZXlva18Toy1330xYLx4WfkRkhKxvI1qM
-	7Fn9wMRZVdGgzcUUcDxDiMtqO0mKmlV6eO2qLP4PCPQpGY8iD3+FzdG6shfWzsNIK1EhrYflxh0
-	hBx3UYU7OC6fVcv7fXABWLBX4yuovJlni+ynFxq5TINQE+y+w925xBExTfgcvTo2oYoit4=
-X-Received: by 2002:a05:6402:234b:b0:6ba:6f67:b56a with SMTP id
- 4fb4d7f45d1cf-6ba6f67b80cmr26444961a12.16.1796257946249; Wed, 02 Dec 2026
- 16:32:26 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796258106; x=1827794106;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=3qFl1qcleYb8i95VVT2pbu4Jf8AOnoRfvA9gtWJf3Mg=;
+  b=An/xnBFuG6U4VHF1heWrD2OT0AxsZIgJYdK3Dko3yHxZFMlRntIbCGFq
+   zvswuGX6J1Y3H375Sx3GFLSfEdRGb2enCXMR6WLTZl7x0gWG8ojorEAXk
+   YDEuviagk/zUNrTn5ExqpH6SjIq3TiJwRu1vVuuO3Yd+8/voLru8VWj6G
+   6YGmG2C55XhrDiRmzNuUmx9zZzWpGrBHA+iyq3Q0q8vqQYHupJb73DNWn
+   6VH/ameP12nU3GHx2W44rm3fhwMOocmOrwyjEe9FfdynFuoui1xLiqFxI
+   KP8jsWW8CbvQW0Wpkq1QQL3RvAE+MQoEzTyQ6cmgpAxLErFJGwXUpwATH
+   A==;
+X-CSE-ConnectionGUID: baYeO4BeRQSKsvBliKwhOw==
+X-CSE-MsgGUID: CcgAaU1NSLyMiHcdPwMWXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5082351"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5082351"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:35:03 -0800
+X-CSE-ConnectionGUID: oJdlP2y5RjWbOs9lVlAFjQ==
+X-CSE-MsgGUID: TjBt5ZOxQQ2d6X1q4eU0mg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="14232037"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:35:01 -0800
+Message-ID: <13f4b407-7020-451f-89c9-61bfa59c763c@intel.com>
+Date: Wed, 2 Dec 2026 16:34:59 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261121002603.25254-1-rosenp@gmail.com> <20261121002603.25254-2-rosenp@gmail.com>
- <35b78c18-a89b-4489-b69c-e1ffd8b96fdc@gmail.com> <CAKxU2N8ai3fi5tsuf=uVebm8eTH-kM_s41PenJBJhLS72rm0YQ@mail.gmail.com>
- <cb02123e-daff-44cb-95a8-46543c0de0a3@broadcom.com>
-In-Reply-To: <cb02123e-daff-44cb-95a8-46543c0de0a3@broadcom.com>
-From: Rosen Penev <rosenp@gmail.com>
-Date: Wed, 2 Dec 2026 16:32:15 -0800
-X-Gm-Features: Aa3M54qgOer1lPZxXFNcDBxfB0gQCLZkRR-nFNA2OcfdKKWU5LSfGvolJ-Om6Vw
-Message-ID: <CAKxU2N862AOv2m5HVMLP7bB+uTbN-D0r1W-vV=VZNsgbaU-0Ow@mail.gmail.com>
-Subject: Re: [PATCH v3 01/22] ARM: dts: BCM5301X: AC56U: specify switch
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
-	Hauke Mehrtens <hauke@hauke-m.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+To: Suseendran Bhaskaran <suseendranb@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Changyuan Lyu <changyuanl@google.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
+ <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
+ Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
+ Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
+ <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+ kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
+ x86@kernel.org
+References: <20261202001946.1226273-1-suseendranb@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_163228_613371_4B6898DB 
-X-CRM114-Status: GOOD (  21.40  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_163505_306754_DCCA48D2 
+X-CRM114-Status: GOOD (  10.40  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -125,131 +148,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 2, 2026 at 4:02=E2=80=AFPM Florian Fainelli
-<florian.fainelli@broadcom.com> wrote:
->
-> On 12/2/26 15:45, Rosen Penev wrote:
-> > On Wed, Dec 2, 2026 at 1:15=E2=80=AFAM Rafa=C5=82 Mi=C5=82ecki <zajec5@=
-gmail.com> wrote:
-> >>
-> >> W dniu 21.11.2026 o 01:25, Rosen Penev pisze:
-> >>> Add labels to clarify which port is what.
-> >>>
-> >>> Also set WAN MAC from nvram, which is offset by 1. Set in dts to avoi=
-d
-> >>> having to handle this in userspace.
-> >>>
-> >>> The port mapping is taken from OpenWrt.
-> >>>
-> >>> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> >>> ---
-> >>>    .../dts/broadcom/bcm4708-asus-rt-ac56u.dts    | 37 +++++++++++++++=
-++++
-> >>>    1 file changed, 37 insertions(+)
-> >>>
-> >>> diff --git a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts b/a=
-rch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
-> >>> index 708599f8c4be..574fc4f76e75 100644
-> >>> --- a/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
-> >>> +++ b/arch/arm/boot/dts/broadcom/bcm4708-asus-rt-ac56u.dts
-> >>> @@ -106,3 +106,40 @@ &gmac2 {
-> >>>        nvmem-cells =3D <&et0macaddr 0>;
-> >>>        nvmem-cell-names =3D "mac-address";
-> >>>    };
-> >>> +
-> >>> +&srab {
-> >>> +     status =3D "okay";
-> >>> +
-> >>> +     ports {
-> >>> +             port@0 {
-> >>> +                     label =3D "lan1";
-> >>> +             };
-> >>> +
-> >>> +             port@1 {
-> >>> +                     label =3D "lan2";
-> >>> +             };
-> >>> +
-> >>> +             port@2 {
-> >>> +                     label =3D "lan3";
-> >>> +             };
-> >>> +
-> >>> +             port@3 {
-> >>> +                     label =3D "lan4";
-> >>> +             };
-> >>> +
-> >>> +             port@4 {
-> >>> +                     label =3D "wan";
-> >>> +
-> >>> +                     nvmem-cells =3D <&et0macaddr 1>;
-> >>> +                     nvmem-cell-names =3D "mac-address";
-> >>> +             };
-> >>> +
-> >>> +             port@5 {
-> >>> +                     status =3D "disabled";
-> >>> +             };
-> >>> +
-> >>> +             port@7 {
-> >>> +                     status =3D "disabled";
-> >>> +             };
-> >>
-> >> I bet you did this to make Linux use port 8 (that's what we did for
-> >> other devices). It's incorrect though as port 5 and 7 are most likely
-> >> usable as well. You shouldn't disable those.
-> >
-> > Yes. using port 8 adds functionality. using the others in addition does=
- not.
-> >
-> > Multiple ports are currently unsupported by b53 AFAIK as there is a
-> > difference in tagging.
-> >
-> > See: https://github.com/openwrt/openwrt/blob/main/target/linux/bcm53xx/=
-patches-6.18/702-net-dsa-tag_brcm-use-the-regular-tag-on-other-BCM58xx-CPU-=
-ports.patch
->
-> The tagging format is you enable the flow accelerator, see this
-> patch set:
-> https://lore.kernel.org/all/20261201182227.3990791-1-florian.fainelli@bro=
-adcom.com/
->
-> And in fact, we will need to use port 5 for traffic that cannot be
-> offloaded so we can keep them enabled, just not in use if we prefer.
-Looked into this. bcm47094-asus-rt-ac88u.dts has
+On 12/1/26 16:19, Suseendran Bhaskaran wrote:
+> Many server workloads need a portable, NUMA-aware way to carve out large
+> aligned regions of DRAM at boot -- keeping only a modest pool of System
+> RAM per NUMA node for the host kernel while handing the rest off to
+> external memory consumers outside the buddy allocator and boot vmemmap.
 
-&gmac1 {
-        status =3D "okay";
+I think this jumps to the solution space far too quickly. What is the
+actual goal? What does the carve-out achieve?
 
-        nvmem-cells =3D <&et1macaddr 0>;
-        nvmem-cell-names =3D "mac-address";
-};
+Do you just want to do your own memory allocation? Are you trying to
+reduce 'struct page' overhead?
 
-&gmac2 {
-        nvmem-cells =3D <&et1macaddr 1>;
-        nvmem-cell-names =3D "mac-address";
-};
+>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+>    after early allocations (and boot RAM cannot be offlined on arm64).
 
-Should it be changed with the others such that
-
-&gmac0 {
-        nvmem-cells =3D <&et0macaddr 0>;
-        nvmem-cell-names =3D "mac-address";
-};
-
-&gmac2 {
-        nvmem-cells =3D <&et0macaddr 1>;
-        nvmem-cell-names =3D "mac-address";
-};
-
-Or keep gmac0 at
-
-nvmem-cells =3D <&et0macaddr 0>;
-> --
-> Florian
+Could you talk a bit more about this, please? You're talking about
+limitations of the existing implementation, right? Why, for instance, is
+enhancing runtime memory offlining to fix this not an option?
 
