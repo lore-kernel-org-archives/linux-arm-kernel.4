@@ -2,89 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D20606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 00:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C34AA606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 00:25:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qVQ9ZdZb;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=XggVDC8r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fe4hjJ2l;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ap7xCLe7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0MaTQPnATO8eEgzBdroUIoDjzmASB2NIio6OV3Nt13Y=; b=qVQ9ZdZbZXs8q7
-	EJdx0fm606iD2CoKZXYAJaruboXQB1yqhmfVpWKhxQzbg0lAmj5NRVbaZ3AGSPZWIwB0qahFZccDO
-	ukRZhD6PrPbXCWcA8z0oRYPfY78niO1N3ujSnFvGU+bjWzPrPVsyiNxuMOGnDJJzaNPq98SrBqV1s
-	fvSAv4tW0ZEnuEwG9mk+TWQ2Cxv8PqNPMKbn+yvig6+2NF9N1RofYCe54eDPD9i8058xhVm8x9fUX
-	y90Iww3qpOHfN+oiHyocyrenY3lEnv6zADuIMQtx6G2lynWMNbD2YslSKuI0BgIMwkbznaqiDmaxD
-	ymFKBnzUUBdv5kEql+cQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=; b=Fe4hjJ2lvK3X4wXc4ITu5j45Wi
+	vHOtHC8S5lER7tm/PVmW5AP8axxZJr7mPrJ88PXzNh+9MzqS1N3Ha7y+WpYA09AqgkkQL0k5HUtfT
+	qJDSbCQbsSaFvxsOp4ikKIOuRxhN/3IY/snElRoPLaBSJ+MDyUr05s1Zzf8laf+HhZ+ShKC/hlJxa
+	0shVs/0gu6gyE20708o7R9oN1CF/EqxAvcAQQQXXfgmqE+Nck8vwE/XWoFaG1TrtVnYuJd+g8J2eU
+	ni3zjo3Unxje4yjYW8O5fd3Bx2IiJCI0xKPm0lAiOqXanuLGWrZ0aVwnMqY8nNYk/6QkD6Ovhkw23
+	AeH4E8iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYuZH-0000000D4pV-1y8V;
-	Thu, 03 Dec 2026 00:20:59 +0000
-Received: from linux.microsoft.com ([13.77.154.182])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYuZE-0000000D4p6-16ay
+	id 1xYudU-0000000D55V-13SS;
+	Thu, 03 Dec 2026 00:25:20 +0000
+Received: from mail-pf1-x447.google.com ([2607:f8b0:4864:20::447])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYudP-0000000D54g-0KcP
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 00:20:58 +0000
-Received: from localhost (unknown [4.194.122.170])
-	by linux.microsoft.com (Postfix) with ESMTPSA id EE00420B7166;
-	Wed,  2 Dec 2026 16:20:36 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com EE00420B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796257250;
-	bh=0MaTQPnATO8eEgzBdroUIoDjzmASB2NIio6OV3Nt13Y=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=XggVDC8rMIgpaFrivYOh+LtbW/i1oKtNzOLM+wSSl5Ed06tekbFBLPrxNSH4uyz4P
-	 p4JEvdjqLXJkdSSBLRN+dPgM+dH18AJ0XlTsIWFxGSwP2L373nN/tsupCnOCz/pfn0
-	 cTRIbM6OSc2imI1z2odAIVjt/f4FO97EO8ftS9LY=
-Date: Wed, 2 Dec 2026 16:20:32 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>, Alexey
- Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
- Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg
- Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>, Jonathan
- Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Krishna
- Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
- <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
- <sameo@rivosinc.com>, Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>, Steven Price
- <steven.price@arm.com>, Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>, Vasant Hegde
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
- <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- kvm@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
- linux-tegra@vger.kernel.org, patches@lists.linux.dev, Lu Baolu
- <baolu.lu@linux.intel.com>, jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH v10 12/18] iommufd/viommu: Select vIOMMU operations
- before allocation
-Message-ID: <20261202162032.000014bb@linux.microsoft.com>
-In-Reply-To: <20261125081121.379481-13-aneesh.kumar@kernel.org>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-13-aneesh.kumar@kernel.org>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	Thu, 03 Dec 2026 00:25:16 +0000
+Received: by mail-pf1-x447.google.com with SMTP id d2e1a72fcca58-89e05d31e54so9898235b3a.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 16:25:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796257512; x=1796862312; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
+        b=Ap7xCLe72aWCDo9fNTHrJGz7itwTQyEZcLZ4AsHoMtG34DLE4v6ms7Hw9xgG+4TAic
+         CnjLpzqmcbV2Qeg6jbhe6K0gp8JOj3BKE82a4tVHAW/1W+pHJ0E1f5KqoV9bA3GMrj1e
+         dRTx1nsQWAPpKEhbE4kd5dpIQFt+yW/+FdKKS5Xq9bomCgaH1zthkqhTIe0uy/ERtVlP
+         G4VbfwKJOtRHL3qoKwywYtTK0T12ctNMK9zR+H/CzsW8m49RDomZLlgBt5WzfGXSA3hQ
+         iAEnI5u1WdnznSHHpR1XWFYBdlH4zyHZ01V0PRlgfkVKHkfTgaDi/WDQ0CXj3d/ciL9y
+         K6yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796257512; x=1796862312;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F+5Ngi9w7Q4q5SmQnzGzUb43dpEkQG/nRC1G7qCCX6M=;
+        b=YfEgb0vKoeZOV8GCTC4KqxXLHmR1lnLM2ctyCd59Bk+BWAolKygEIW5ju21zXh5vAS
+         hWrRfcnQlxXeFV0buMDdKQ1SRqJ13VHTas8C8zdDaQeFYYgPEjS3+OB4HLFAKoVdyPcl
+         JJalAWYJXJJkJFZ58imHTzg0SeUNtjHj5nWBSZEm3RZAilTHgyypVPqPYkARebJsJbrD
+         q4gedQsm3bK83PM+Sbtmw2YLLcsRC13SiqmckPcPzxjPIj1aAU6b/0o+duwEEjT9WY8+
+         Te4om14uQw+t1nKXD57YZBRSlXkPwfbIxjqsj/MtdK08U33LAuLreKgbvxD2O9wNm4Wc
+         S8Lg==
+X-Forwarded-Encrypted: i=1; AL+hErG9R5QXsnzFGpvLeXVJ2oISwQDI0sxv7OtQ+lw7z8/HOEyV/t8w5FdDu8iZS6D5NrSfWqWFE3i4Aks3jb1bHG4l@lists.infradead.org
+X-Gm-Message-State: APuU4Z8eU+N2qqaNqIc1WMr8776sCLmK3tYn6Rgkg7JlSQbvNpQmcJc6
+	xkRofJ9Awi0DV/Y7GzBbedlutZ5x3lCD4d0SxMApCyuErScHoPlagI82PGhPHU0yd3AMlW4B3Ae
+	/DUrVupqeuHCrn1ZUttz7XdGIYw==
+X-Received: from pfoa6.prod.google.com ([2002:aa7:8646:0:b0:8a1:6f:7af2])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:2c94:b0:893:32df:ebdd with SMTP id d2e1a72fcca58-8c8792a48d8mr40145387b3a.4.1796257511490;
+ Wed, 02 Dec 2026 16:25:11 -0800 (PST)
+Date: Thu,  3 Dec 2026 00:24:37 +0000
+In-Reply-To: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-	aws-us-west-2-korg-listserv-alma10-1
+Mime-Version: 1.0
+References: <20261202001946.1226273-1-suseendranb@google.com>
+ <axAvBGwomUIAwRLo@kernel.org> <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203002447.1164611-1-suseendranb@google.com>
+Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams <djbw@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_162056_387508_644B61A5 
-X-CRM114-Status: GOOD (  36.88  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261202_162515_115373_70736C80 
+X-CRM114-Status: GOOD (  21.19  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,652 +106,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
+X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Aneesh,
+Hi Mike, David,
 
-On Wed, 25 Nov 2026 13:41:15 +0530
-"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org> wrote:
+Thanks for taking a look and sharing your feedback.
 
-> Physical IOMMU drivers currently provide the vIOMMU size and
-> initialization callbacks through iommu_ops. The initialization
-> callback then selects and installs the corresponding
-> iommufd_viommu_ops.
-> 
-> Add iommu_ops::get_viommu_ops() to select the operations from the
-> physical device and requested vIOMMU type before allocation. Move the
-> size and initialization callbacks into iommufd_viommu_ops. The core
-> can then validate the selected operations, allocate the driver
-> structure, initialize it, and install the operations.
-> 
-> Convert AMD, Arm SMMUv3, Tegra CMDQV, and the selftest backend to the
-> new interface.
-> 
-> The current code requires a valid parent HWPT before calling
-> viommu_init(), which selects the vIOMMU operations. A later patch adds
-> an operations flag indicating that a vIOMMU type does not require a
-> parent HWPT. Selecting the operations earlier allows the core to check
-> that flag before deciding whether to look up and validate a parent
-> HWPT.
-> 
-> Temporarily disable AMD vIOMMU allocation by returning NULL from
-> amd_iommufd_get_viommu_ops() while the vIOMMU interfaces are being
-> updated.
-> 
-> Cc: Joerg Roedel <joro@8bytes.org>
-> Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-> Cc: Vasant Hegde <vasant.hegde@amd.com>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: Thierry Reding <thierry.reding@kernel.org>
-> Cc: Krishna Reddy <vdumpa@nvidia.com>
-> Cc: Jonathan Hunter <jonathanh@nvidia.com>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Kevin Tian <kevin.tian@intel.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-tegra@vger.kernel.org
-> Cc: iommu@lists.linux.dev
-> Based on original patch by Jason Gunthorpe <jgg@nvidia.com>
-> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com> (For changes in
-> iommufd/viommu common code) Signed-off-by: Aneesh Kumar K.V (Arm)
-> <aneesh.kumar@kernel.org> ---
->  drivers/iommu/amd/iommu.c                     |  3 +-
->  drivers/iommu/amd/iommufd.c                   | 18 ++++++---
->  drivers/iommu/amd/iommufd.h                   | 11 ++++--
->  drivers/iommu/amd/nested.c                    |  4 +-
->  .../arm/arm-smmu-v3/arm-smmu-v3-iommufd.c     | 38
-> +++++++++++-------- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |
-> 7 ++-- drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h   | 16 ++++----
->  .../iommu/arm/arm-smmu-v3/tegra241-cmdqv.c    | 25 ++++++++----
->  drivers/iommu/iommufd/selftest.c              | 32 +++++++++++-----
->  drivers/iommu/iommufd/viommu.c                | 32 ++++++++--------
->  include/linux/iommu.h                         | 20 +++-------
->  include/linux/iommufd.h                       | 14 +++++++
->  12 files changed, 133 insertions(+), 87 deletions(-)
-> 
-> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-> index 41ee4ad1dcf8..2b318d8c82a0 100644
-> --- a/drivers/iommu/amd/iommu.c
-> +++ b/drivers/iommu/amd/iommu.c
-> @@ -3265,8 +3265,7 @@ const struct iommu_ops amd_iommu_ops = {
->  	.is_attach_deferred = amd_iommu_is_attach_deferred,
->  	.def_domain_type = amd_iommu_def_domain_type,
->  	.page_response = amd_iommu_page_response,
-> -	.get_viommu_size = amd_iommufd_get_viommu_size,
-> -	.viommu_init = amd_iommufd_viommu_init,
-> +	.get_viommu_ops = amd_iommufd_get_viommu_ops,
->  };
->  
->  #ifdef CONFIG_IRQ_REMAP
-> diff --git a/drivers/iommu/amd/iommufd.c b/drivers/iommu/amd/iommufd.c
-> index 52300b867c1f..dcbe80fcb8c7 100644
-> --- a/drivers/iommu/amd/iommufd.c
-> +++ b/drivers/iommu/amd/iommufd.c
-> @@ -32,13 +32,21 @@ void *amd_iommufd_hw_info(struct device *dev, u32
-> *length, enum iommu_hw_info_ty return hwinfo;
->  }
->  
-> -size_t amd_iommufd_get_viommu_size(struct device *dev, enum
-> iommu_viommu_type viommu_type) +static size_t
-> amd_iommufd_get_viommu_size(struct device *dev,
-> +		enum iommu_viommu_type viommu_type)
->  {
->  	return VIOMMU_STRUCT_SIZE(struct amd_iommu_viommu, core);
->  }
->  
-> -int amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct
-> iommu_domain *parent,
-> -			    const struct iommu_user_data *user_data)
-> +const struct iommufd_viommu_ops *
-> +amd_iommufd_get_viommu_ops(struct device *dev, enum
-> iommu_viommu_type viommu_type) +{
-> +	return NULL;
-> +}
-> +
-> +int amd_iommufd_viommu_init(struct iommufd_viommu *viommu,
-> +		struct device *dev, struct iommu_domain *parent,
-> +		const struct iommu_user_data *user_data)
->  {
->  	unsigned long flags;
->  	struct protection_domain *pdom = to_pdomain(parent);
-> @@ -47,8 +55,6 @@ int amd_iommufd_viommu_init(struct iommufd_viommu
-> *viommu, struct iommu_domain * xa_init_flags(&aviommu->gdomid_array,
-> XA_FLAGS_ALLOC1); aviommu->parent = pdom;
->  
-> -	viommu->ops = &amd_viommu_ops;
-> -
->  	spin_lock_irqsave(&pdom->lock, flags);
->  	list_add(&aviommu->pdom_list, &pdom->viommu_list);
->  	spin_unlock_irqrestore(&pdom->lock, flags);
-> @@ -73,5 +79,7 @@ static void amd_iommufd_viommu_destroy(struct
-> iommufd_viommu *viommu)
->   * struct iommufd_viommu_ops - vIOMMU specific operations
->   */
->  static const struct iommufd_viommu_ops amd_viommu_ops = {
-> +	.get_viommu_size = amd_iommufd_get_viommu_size,
-> +	.viommu_init = amd_iommufd_viommu_init,
->  	.destroy = amd_iommufd_viommu_destroy,
->  };
-> diff --git a/drivers/iommu/amd/iommufd.h b/drivers/iommu/amd/iommufd.h
-> index 62e9e1bebfbe..0d8e7c0902cf 100644
-> --- a/drivers/iommu/amd/iommufd.h
-> +++ b/drivers/iommu/amd/iommufd.h
-> @@ -8,13 +8,16 @@
->  
->  #if IS_ENABLED(CONFIG_AMD_IOMMU_IOMMUFD)
->  void *amd_iommufd_hw_info(struct device *dev, u32 *length, enum
-> iommu_hw_info_type *type); -size_t amd_iommufd_get_viommu_size(struct
-> device *dev, enum iommu_viommu_type viommu_type); -int
-> amd_iommufd_viommu_init(struct iommufd_viommu *viommu, struct
-> iommu_domain *parent,
-> -			    const struct iommu_user_data *user_data);
-> +const struct iommufd_viommu_ops *
-> +amd_iommufd_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type);
-> +int amd_iommufd_viommu_init(struct iommufd_viommu *viommu,
-> +		struct device *dev, struct iommu_domain *parent,
-> +		const struct iommu_user_data *user_data);
->  #else
->  #define amd_iommufd_hw_info NULL
->  #define amd_iommufd_viommu_init NULL
-> -#define amd_iommufd_get_viommu_size NULL
-> +#define amd_iommufd_get_viommu_ops NULL
->  #endif /* CONFIG_AMD_IOMMU_IOMMUFD */
->  
->  #endif /* AMD_IOMMUFD_H */
-> diff --git a/drivers/iommu/amd/nested.c b/drivers/iommu/amd/nested.c
-> index f1c7987fc585..a4d856689e57 100644
-> --- a/drivers/iommu/amd/nested.c
-> +++ b/drivers/iommu/amd/nested.c
-> @@ -90,7 +90,7 @@ static void *gdom_info_load_or_alloc_locked(struct
-> xarray *xa, 
->  /*
->   * This function is assigned to struct
-> iommufd_viommu_ops.alloc_domain_nested()
-> - * during the call to struct iommu_ops.viommu_init().
-> + * during the call to struct iommufd_viommu_ops.viommu_init().
->   */
->  struct iommu_domain *
->  amd_iommu_alloc_domain_nested(struct iommufd_viommu *viommu, u32
-> flags, @@ -198,7 +198,7 @@ static void set_dte_nested(struct
-> amd_iommu *iommu, struct iommu_domain *dom, 
->  	/*
->  	 * The nest parent domain is attached during the call to the
-> -	 * struct iommu_ops.viommu_init(), which will be stored as
-> part
-> +	 * struct iommufd_viommu_ops.viommu_init(), which will be
-> stored as part
->  	 * of the struct amd_iommu_viommu.parent.
->  	 */
->  	if (WARN_ON(!ndom->viommu || !ndom->viommu->parent))
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c index
-> e68b46485095..ab02e8b72ab6 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c +++
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-iommufd.c @@ -533,20
-> +533,29 @@ int arm_vsmmu_cache_invalidate(struct iommufd_viommu
-> *viommu, return ret; }
->  
-> +static size_t arm_vsmmu_get_size(struct device *dev,
-> +				 enum iommu_viommu_type viommu_type)
-> +{
-> +	return VIOMMU_STRUCT_SIZE(struct arm_vsmmu, core);
-> +}
-> +
->  static const struct iommufd_viommu_ops arm_vsmmu_ops = {
-> +	.get_viommu_size = arm_vsmmu_get_size,
-> +	.viommu_init = arm_vsmmu_init,
->  	.alloc_domain_nested = arm_vsmmu_alloc_domain_nested,
->  	.cache_invalidate = arm_vsmmu_cache_invalidate,
->  	.vdevice_init = arm_vsmmu_vdevice_init,
->  };
->  
-> -size_t arm_smmu_get_viommu_size(struct device *dev,
-> -				enum iommu_viommu_type viommu_type)
-> +const struct iommufd_viommu_ops *
-> +arm_smmu_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type)
->  {
->  	struct arm_smmu_master *master = dev_iommu_priv_get(dev);
->  	struct arm_smmu_device *smmu = master->smmu;
->  
->  	if (!(smmu->features & ARM_SMMU_FEAT_NESTING))
-> -		return 0;
-> +		return NULL;
->  
->  	/*
->  	 * FORCE_SYNC is not set with FEAT_NESTING. Some study of
-> the exact HW @@ -554,7 +563,7 @@ size_t
-> arm_smmu_get_viommu_size(struct device *dev,
->  	 * any change to remove this.
->  	 */
->  	if (WARN_ON(smmu->options & ARM_SMMU_OPT_CMDQ_FORCE_SYNC))
-> -		return 0;
-> +		return NULL;
->  
->  	/*
->  	 * Must support some way to prevent the VM from bypassing
-> the cache @@ -566,19 +575,20 @@ size_t
-> arm_smmu_get_viommu_size(struct device *dev, */
->  	if (!arm_smmu_master_canwbs(master) &&
->  	    !(smmu->features & ARM_SMMU_FEAT_S2FWB))
-> -		return 0;
-> +		return NULL;
->  
->  	if (viommu_type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3)
-> -		return VIOMMU_STRUCT_SIZE(struct arm_vsmmu, core);
-> +		return &arm_vsmmu_ops;
->  
-> -	if (!smmu->impl_ops || !smmu->impl_ops->get_viommu_size)
-> -		return 0;
-> -	return smmu->impl_ops->get_viommu_size(viommu_type);
-> +	if (!smmu->impl_ops || !smmu->impl_ops->get_viommu_ops)
-> +		return NULL;
-> +
-> +	return smmu->impl_ops->get_viommu_ops(viommu_type);
->  }
->  
-> -int arm_vsmmu_init(struct iommufd_viommu *viommu,
-> -		   struct iommu_domain *parent_domain,
-> -		   const struct iommu_user_data *user_data)
-> +int arm_vsmmu_init(struct iommufd_viommu *viommu, struct device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data)
->  {
->  	struct arm_vsmmu *vsmmu = container_of(viommu, struct
-> arm_vsmmu, core); struct arm_smmu_device *smmu =
-> @@ -593,10 +603,8 @@ int arm_vsmmu_init(struct iommufd_viommu *viommu,
->  	/* FIXME Move VMID allocation from the S2 domain allocation
-> to here */ vsmmu->vmid = s2_parent->s2_cfg.vmid;
->  
-> -	if (viommu->type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3) {
-> -		viommu->ops = &arm_vsmmu_ops;
-> +	if (viommu->type == IOMMU_VIOMMU_TYPE_ARM_SMMUV3)
->  		return 0;
-> -	}
->  
->  	return smmu->impl_ops->vsmmu_init(vsmmu, user_data);
->  }
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c index
-> 100b34f07032..62dd769f1f6c 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c +++
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c @@ -4597,8 +4597,7 @@
-> static const struct iommu_ops arm_smmu_ops = {
-> .get_resv_regions	= arm_smmu_get_resv_regions,
-> .page_response		= arm_smmu_page_response,
-> .def_domain_type	= arm_smmu_def_domain_type,
-> -	.get_viommu_size	= arm_smmu_get_viommu_size,
-> -	.viommu_init		= arm_vsmmu_init,
-> +	.get_viommu_ops	= arm_smmu_get_viommu_ops,
->  	.user_pasid_table	= 1,
->  	.owner			= THIS_MODULE,
->  	.default_domain_ops = &(const struct iommu_domain_ops) {
-> @@ -5761,8 +5760,8 @@ static struct arm_smmu_device
-> *arm_smmu_impl_probe(struct arm_smmu_device *smmu) 
->  	ops = new_smmu->impl_ops;
->  	if (ops) {
-> -		/* get_viommu_size and vsmmu_init ops must be paired
-> */
-> -		if (WARN_ON(!ops->get_viommu_size !=
-> !ops->vsmmu_init)) {
-> +		/* get_viommu_ops and vsmmu_init ops must be paired
-> */
-> +		if (WARN_ON(!ops->get_viommu_ops !=
-> !ops->vsmmu_init)) { ret = -EINVAL;
->  			goto err_remove;
->  		}
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h index
-> bb048e08d613..d93388e8eefb 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h +++
-> b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h @@ -931,7 +931,8 @@
-> struct arm_smmu_impl_ops { */
->  	void *(*hw_info)(struct arm_smmu_device *smmu, u32 *length,
->  			 enum iommu_hw_info_type *type);
-> -	size_t (*get_viommu_size)(enum iommu_viommu_type
-> viommu_type);
-> +	const struct iommufd_viommu_ops *(*get_viommu_ops)(
-> +		enum iommu_viommu_type viommu_type);
->  	int (*vsmmu_init)(struct arm_vsmmu *vsmmu,
->  			  const struct iommu_user_data *user_data);
->  };
-> @@ -1321,11 +1322,12 @@ struct arm_vsmmu {
->  #if IS_ENABLED(CONFIG_ARM_SMMU_V3_IOMMUFD)
->  void *arm_smmu_hw_info(struct device *dev, u32 *length,
->  		       enum iommu_hw_info_type *type);
-> -size_t arm_smmu_get_viommu_size(struct device *dev,
-> -				enum iommu_viommu_type viommu_type);
-> -int arm_vsmmu_init(struct iommufd_viommu *viommu,
-> -		   struct iommu_domain *parent_domain,
-> -		   const struct iommu_user_data *user_data);
-> +const struct iommufd_viommu_ops *
-> +arm_smmu_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type);
-> +int arm_vsmmu_init(struct iommufd_viommu *viommu, struct device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data);
->  int arm_smmu_attach_prepare_vmaster(struct arm_smmu_attach_state
-> *state, struct arm_smmu_nested_domain *nested_domain);
->  void arm_smmu_attach_commit_vmaster(struct arm_smmu_attach_state
-> *state); @@ -1337,7 +1339,7 @@ arm_vsmmu_alloc_domain_nested(struct
-> iommufd_viommu *viommu, u32 flags, int
-> arm_vsmmu_cache_invalidate(struct iommufd_viommu *viommu, struct
-> iommu_user_data_array *array); #else
-> -#define arm_smmu_get_viommu_size NULL
-> +#define arm_smmu_get_viommu_ops NULL
->  #define arm_smmu_hw_info NULL
->  #define arm_vsmmu_init NULL
->  #define arm_vsmmu_alloc_domain_nested NULL
-> diff --git a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c
-> b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c index
-> 710a4c694b94..83968116615e 100644 ---
-> a/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c +++
-> b/drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c @@ -892,11 +892,15
-> @@ static void *tegra241_cmdqv_hw_info(struct arm_smmu_device *smmu,
-> u32 *length, return info; }
->  
-> -static size_t tegra241_cmdqv_get_vintf_size(enum iommu_viommu_type
-> viommu_type) +static const struct iommufd_viommu_ops
-> tegra241_cmdqv_viommu_ops; +
-> +static const struct iommufd_viommu_ops *
-> +tegra241_cmdqv_get_viommu_ops(enum iommu_viommu_type viommu_type)
->  {
->  	if (viommu_type != IOMMU_VIOMMU_TYPE_TEGRA241_CMDQV)
-> -		return 0;
-> -	return VIOMMU_STRUCT_SIZE(struct tegra241_vintf, vsmmu.core);
-> +		return NULL;
-> +
-> +	return &tegra241_cmdqv_viommu_ops;
->  }
->  
->  static struct arm_smmu_impl_ops tegra241_cmdqv_impl_ops = {
-> @@ -907,7 +911,7 @@ static struct arm_smmu_impl_ops
-> tegra241_cmdqv_impl_ops = { .device_remove = tegra241_cmdqv_remove,
->  	/* For user-space use */
->  	.hw_info = tegra241_cmdqv_hw_info,
-> -	.get_viommu_size = tegra241_cmdqv_get_vintf_size,
-> +	.get_viommu_ops = tegra241_cmdqv_get_viommu_ops,
->  	.vsmmu_init = tegra241_cmdqv_init_vintf_user,
->  };
->  
-> @@ -1289,7 +1293,15 @@ static int tegra241_vintf_init_vsid(struct
-> iommufd_vdevice *vdev) return 0;
->  }
->  
-> -static struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops = {
-> +static size_t tegra241_cmdqv_get_vintf_size(struct device *dev,
-> +					    enum iommu_viommu_type
-> viommu_type) +{
-> +	return VIOMMU_STRUCT_SIZE(struct tegra241_vintf, vsmmu.core);
-> +}
-> +
-> +static const struct iommufd_viommu_ops tegra241_cmdqv_viommu_ops = {
-> +	.get_viommu_size = tegra241_cmdqv_get_vintf_size,
-> +	.viommu_init = arm_vsmmu_init,
->  	.destroy = tegra241_cmdqv_destroy_vintf_user,
->  	.alloc_domain_nested = arm_vsmmu_alloc_domain_nested,
->  	/* Non-accelerated commands will be still handled by the
-> kernel */ @@ -1312,7 +1324,7 @@ tegra241_cmdqv_init_vintf_user(struct
-> arm_vsmmu *vsmmu, int ret;
->  
->  	/*
-> -	 * Unsupported type should be rejected by
-> tegra241_cmdqv_get_vintf_size.
-> +	 * Unsupported type should be rejected by
-> tegra241_cmdqv_get_viommu_ops.
->  	 * Seeing one here indicates a kernel bug or some data
-> corruption. */
->  	if (WARN_ON(vsmmu->core.type !=
-> IOMMU_VIOMMU_TYPE_TEGRA241_CMDQV)) @@ -1364,7 +1376,6 @@
-> tegra241_cmdqv_init_vintf_user(struct arm_vsmmu *vsmmu,
-> dev_dbg(cmdqv->dev, "VINTF%u: allocated with vmid (%d)\n",
-> vintf->idx, vintf->vsmmu.vmid); 
-> -	vsmmu->core.ops = &tegra241_cmdqv_viommu_ops;
->  	return 0;
->  
->  free_mmap:
-> diff --git a/drivers/iommu/iommufd/selftest.c
-> b/drivers/iommu/iommufd/selftest.c index b17cca7096b6..c6a1126cf8ae
-> 100644 --- a/drivers/iommu/iommufd/selftest.c
-> +++ b/drivers/iommu/iommufd/selftest.c
-> @@ -767,7 +767,19 @@ static int mock_hw_queue_init_phys(struct
-> iommufd_hw_queue *hw_queue, u32 index, return rc;
->  }
->  
-> -static struct iommufd_viommu_ops mock_viommu_ops = {
-> +static int mock_viommu_init(struct iommufd_viommu *viommu, struct
-> device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data);
-> +
-> +static size_t mock_get_viommu_size(struct device *dev,
-> +				   enum iommu_viommu_type
-> viommu_type) +{
-> +	return VIOMMU_STRUCT_SIZE(struct mock_viommu, core);
-> +}
-> +
-> +static const struct iommufd_viommu_ops mock_viommu_ops = {
-> +	.get_viommu_size = mock_get_viommu_size,
-> +	.viommu_init = mock_viommu_init,
->  	.destroy = mock_viommu_destroy,
->  	.alloc_domain_nested = mock_viommu_alloc_domain_nested,
->  	.cache_invalidate = mock_viommu_cache_invalidate,
-> @@ -775,17 +787,19 @@ static struct iommufd_viommu_ops
-> mock_viommu_ops = { .hw_queue_init_phys = mock_hw_queue_init_phys,
->  };
->  
-> -static size_t mock_get_viommu_size(struct device *dev,
-> -				   enum iommu_viommu_type
-> viommu_type) +static const struct iommufd_viommu_ops *
-> +mock_get_viommu_ops(struct device *dev,
-> +		enum iommu_viommu_type viommu_type)
->  {
->  	if (viommu_type != IOMMU_VIOMMU_TYPE_SELFTEST)
-> -		return 0;
-> -	return VIOMMU_STRUCT_SIZE(struct mock_viommu, core);
-> +		return NULL;
-> +
-> +	return &mock_viommu_ops;
->  }
->  
->  static int mock_viommu_init(struct iommufd_viommu *viommu,
-> -			    struct iommu_domain *parent_domain,
-> -			    const struct iommu_user_data *user_data)
-> +		struct device *dev, struct iommu_domain
-> *parent_domain,
-> +		const struct iommu_user_data *user_data)
->  {
->  	struct mock_iommu_device *mock_iommu = container_of(
->  		viommu->iommu_dev, struct mock_iommu_device,
-> iommu_dev); @@ -827,7 +841,6 @@ static int mock_viommu_init(struct
-> iommufd_viommu *viommu, mutex_init(&mock_viommu->queue_mutex);
->  	mock_viommu->s2_parent = to_mock_domain(parent_domain);
->  
-> -	viommu->ops = &mock_viommu_ops;
->  	return 0;
->  
->  err_destroy_mmap:
-> @@ -854,8 +867,7 @@ static const struct iommu_ops mock_ops = {
->  	.probe_device = mock_probe_device,
->  	.page_response = mock_domain_page_response,
->  	.user_pasid_table = true,
-> -	.get_viommu_size = mock_get_viommu_size,
-> -	.viommu_init = mock_viommu_init,
-> +	.get_viommu_ops = mock_get_viommu_ops,
->  };
->  
->  static void mock_domain_free_nested(struct iommu_domain *domain)
-> diff --git a/drivers/iommu/iommufd/viommu.c
-> b/drivers/iommu/iommufd/viommu.c index a3a22b0e7c37..472381b96a8e
-> 100644 --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -33,7 +33,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd
-> *ucmd) struct iommufd_viommu *viommu;
->  	struct iommufd_device *idev;
->  	struct iommu_device *iommu_dev;
-> -	const struct iommu_ops *ops;
-> +	const struct iommufd_viommu_ops *ops;
->  	size_t viommu_size;
->  	int rc;
->  
-> @@ -49,23 +49,26 @@ int iommufd_viommu_alloc_ioctl(struct
-> iommufd_ucmd *ucmd) rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> -	ops = iommu_dev->ops;
-> -	if (!ops->get_viommu_size || !ops->viommu_init) {
-> +	if (!iommu_dev->ops->get_viommu_ops) {
->  		rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> -
-> -	viommu_size = ops->get_viommu_size(idev->dev, cmd->type);
-> -	if (!viommu_size) {
-> +	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
-> +	if (!ops) {
->  		rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> -
->  	/*
-> -	 * It is a driver bug for providing a viommu_size smaller
-> than the core
-> -	 * vIOMMU structure size
-> +	 * It is a driver bug to omit the required operations or
-> provide a size
-> +	 * smaller than the core vIOMMU structure.
->  	 */
-> -	if (WARN_ON_ONCE(viommu_size < sizeof(*viommu))) {
-> +	if (WARN_ON_ONCE(!ops->get_viommu_size ||
-> !ops->viommu_init)) {
-> +		rc = -EOPNOTSUPP;
-> +		goto out_put_idev;
-> +	}
-> +
-> +	viommu_size = ops->get_viommu_size(idev->dev, cmd->type);
-> +	if (!viommu_size || WARN_ON_ONCE(viommu_size <
-> sizeof(*viommu))) { rc = -EOPNOTSUPP;
->  		goto out_put_idev;
->  	}
-> @@ -104,16 +107,13 @@ int iommufd_viommu_alloc_ioctl(struct
-> iommufd_ucmd *ucmd) */
->  	viommu->iommu_dev = iommu_dev;
->  
-> -	rc = ops->viommu_init(viommu, hwpt_paging->common.domain,
-> +	rc = ops->viommu_init(viommu, idev->dev,
-> +			      hwpt_paging->common.domain,
->  			      user_data.len ? &user_data : NULL);
->  	if (rc)
->  		goto out_put_hwpt;
->  
-> -	/* It is a driver bug that viommu->ops isn't filled */
-> -	if (WARN_ON_ONCE(!viommu->ops)) {
-> -		rc = -EOPNOTSUPP;
-> -		goto out_put_hwpt;
-> -	}
-> +	viommu->ops = ops;
->  
->  	cmd->out_viommu_id = viommu->obj.id;
->  	rc = iommufd_ucmd_respond(ucmd, sizeof(*cmd));
-> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-> index ef5043752a36..f27064917df7 100644
-> --- a/include/linux/iommu.h
-> +++ b/include/linux/iommu.h
-> @@ -46,6 +46,7 @@ struct iommu_dma_msi_cookie;
->  struct iommu_fault_param;
->  struct iommufd_ctx;
->  struct iommufd_viommu;
-> +struct iommufd_viommu_ops;
->  struct msi_desc;
->  struct msi_msg;
->  
-> @@ -669,16 +670,8 @@ __iommu_copy_struct_to_user(const struct
-> iommu_user_data *dst_data,
->   *		- IOMMU_DOMAIN_DMA: must use a dma domain
->   *		- 0: use the default setting
->   * @default_domain_ops: the default ops for domains
-> - * @get_viommu_size: Get the size of a driver-level vIOMMU structure
-> for a given
-> - *                   @dev corresponding to @viommu_type. Driver
-> should return 0
-> - *                   if vIOMMU isn't supported accordingly. It is
-> required for
-> - *                   driver to use the VIOMMU_STRUCT_SIZE macro to
-> sanitize the
-> - *                   driver-level vIOMMU structure related to the
-> core one
-> - * @viommu_init: Init the driver-level struct of an iommufd_viommu
-> on a physical
-> - *               IOMMU instance @viommu->iommu_dev, as the set of
-> virtualization
-> - *               resources shared/passed to user space IOMMU
-> instance. Associate
-> - *               it with a nesting @parent_domain. It is required
-> for driver to
-> - *               set @viommu->ops pointing to its own viommu_ops
-> + * @get_viommu_ops: Return the vIOMMU operations supported by @dev
-> for a type.
-> + *                  Return NULL if the type is unsupported.
->   * @owner: Driver module providing these ops
->   * @identity_domain: An always available, always attachable identity
->   *                   translation.
-> @@ -729,11 +722,8 @@ struct iommu_ops {
->  
->  	int (*def_domain_type)(struct device *dev);
->  
-> -	size_t (*get_viommu_size)(struct device *dev,
-> -				  enum iommu_viommu_type
-> viommu_type);
-> -	int (*viommu_init)(struct iommufd_viommu *viommu,
-> -			   struct iommu_domain *parent_domain,
-> -			   const struct iommu_user_data *user_data);
-> +	const struct iommufd_viommu_ops *(*get_viommu_ops)(
-> +		struct device *dev, enum iommu_viommu_type
-> viommu_type); 
->  	const struct iommu_domain_ops *default_domain_ops;
->  	struct module *owner;
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index d1fd7888fc91..5f5c67b24134 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -148,6 +148,15 @@ struct iommufd_hw_queue {
->  
->  /**
->   * struct iommufd_viommu_ops - vIOMMU specific operations
-> + * @get_viommu_size: Get the size of a driver-level vIOMMU structure
-> for a given
-> + *                   @dev corresponding to @viommu_type. Driver
-> should return 0
-> + *                   if vIOMMU isn't supported accordingly. It is
-> required for
-> + *                   driver to use the VIOMMU_STRUCT_SIZE macro to
-> sanitize the
-> + *                   driver-level vIOMMU structure related to the
-> core one
-> + * @viommu_init: Init the driver-level struct of an iommufd_viommu
-> on a physical
-> + *               IOMMU instance @viommu->iommu_dev, as the set of
-> virtualization
-> + *               resources shared/passed to user space IOMMU
-> instance. Associate
-> + *               it with a nesting @parent_domain.
->   * @destroy: Clean up all driver-specific parts of an
-> iommufd_viommu. The memory
->   *           of the vIOMMU will be free-ed by iommufd core after
-> calling this op
->   * @alloc_domain_nested: Allocate a IOMMU_DOMAIN_NESTED on a vIOMMU
-> that holds a @@ -190,6 +199,11 @@ struct iommufd_hw_queue {
->   *                      does, it should set it to the
-> @hw_queue->destroy pointer */
->  struct iommufd_viommu_ops {
-> +	size_t (*get_viommu_size)(struct device *dev,
-> +		enum iommu_viommu_type type);
-> +	int (*viommu_init)(struct iommufd_viommu *viommu, struct
-> device *dev,
-> +		struct iommu_domain *parent_domain,
-> +		const struct iommu_user_data *user_data);
->  	void (*destroy)(struct iommufd_viommu *viommu);
->  	struct iommu_domain *(*alloc_domain_nested)(
->  		struct iommufd_viommu *viommu, u32 flags,
-Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+On Wed, Dec 02, 2026 at 04:45:24PM +0200, Mike Rapoport wrote:
+> I agree that we need a generic way to define memory carve-outs, but I
+> doubt that a command line parameter is the way to go.
+
+The primary requirements I am trying to address are:
+ 1. An arch-agnostic way to carve out memory across ACPI x86_64,
+    ACPI arm64, and DT arm64 without per-host firmware changes.
+ 2. NUMA-aware carving without hardcoding machine-specific physical
+    addresses or firmware holes.
+ 3. Preserving the exact carved ranges across KHO kexec.
+
+Specifying the carveout via the kernel command line was the most
+straightforward way I could see to satisfy those across both ACPI and
+DT platforms. If you have a different mechanism in mind, I would be
+glad to hear it and explore that direction.
+
+> That sounds backwards to me. These ranges should not be mapped from
+> the start.
+
+Agree that not mapping them in the first place would be much cleaner.
+Because init_mem_mapping() (x86_64) and paging_init() (arm64) currently
+run before NUMA discovery (ACPI SRAT / DT), carving per-node in the
+kernel meant RAM was already mapped and had to be unmapped pre-SMP.
+
+Please let me know if there is a cleaner way to avoid mapping them from
+the start (for example, parsing NUMA topology before setting up the
+direct map, if that's an option).
+
+On Wed, Dec 02, 2026 at 04:10:37PM +0100, David Hildenbrand (Arm) wrote:
+> And I am also not convinced that we want more of special+weird core-mm
+> infrastructure KHO for ("mm/extmem: preserve carved regions across KHO
+> kexec").
+
+The motivation here is live-updating hosts where carved regions back
+running VMs and the exact same physical ranges and contents must survive
+KHO kexec.
+
+Existing KHO preservation mechanisms (reserve_mem= and
+kho_preserve_pages()) operate on System RAM tracked in memblock.memory
+with boot struct page arrays, whereas carved external regions are
+removed from memblock.memory before struct page allocation. Because cold
+boot specifies sizes rather than fixed physical addresses, Patch 11
+saves the resolved region descriptors in a KHO subtree so the next
+kernel revives the exact same ranges.
+
+If there is a cleaner way to preserve those resolved ranges across kexec
+without adding KHO support to core mm, I would be happy to explore it.
+
+Thanks,
+Suseendran
 
