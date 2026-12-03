@@ -2,79 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1AC606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74A2606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sA6Sml0Q;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZgziZwD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T0lwIGtO;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=RI7KfRXS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=; b=sA6Sml0QEC5rQN/O1Be+IOCwWl
-	qGg02lwfS5T4896txLMsqbaqgKf9nwwT5VXyL8joxmKHHmgeqrhTGh63ExoyfI3kVuIBMS7KpiEFk
-	lGK9KZaVeSYlNeJ22rqRvJrwzgxidgovbRA5jsplsi5pxDluMOnhtWMoQQTn2rLq3zloqOtrfbDHz
-	2GeAhJ4i18J1Aud0IqW+oiNAUpQabJqX9MQWZI2aJhf7e9qRVwXz7/Sio6E5LKvYtuot2yE7NWT8x
-	6b/f7Iup2bvTONr8Pvt5SzwQbs4gNyITNkWdxSt9DOGet+wWQ1WInWmV5kti+Oh5FVnd9SvHjGjMR
-	7m1xpiqg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ePSMZdhDb0onf/QO7CCsAp+jcqiTazSTs45hBiOn9mc=; b=T0lwIGtOngXiJS
+	FmWpZ44okOr83gfIIYWdJGr2cG/c7E37p9U2bY1vdXapD+RQV0BBCJ6kA0MlJfSI+3g4h0ohJ53eJ
+	9vl1l5q3Uz6cw6nJTI4WPWvbormGPC96N95Xwq8/RonzjR1UANrD6NK8gWD3IMASgGZyTnJogw/TY
+	Rriq7gEdBjtMxkn6O6J9BKXXUQPr1Sdjy5oqEf8dbEYUgT9Y6TcPW/mLyhYf8R2/KQ4kQPRbSzpKD
+	AwhCnXcAjpY50LtHlZ85upiYAJGYrKICjJe46T1DE1GBCdcBqxX7QBCa/7Nd+HjiLzIyWeMOiJBX4
+	gOc/ghRXAtZ9m9Ovb5mA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Vb-0000000F6FY-2BQU;
-	Thu, 03 Dec 2026 15:14:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ8d5-0000000F71z-0y0L;
+	Thu, 03 Dec 2026 15:21:51 +0000
+Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Va-0000000F6Ei-3Cj2
+	id 1xZ8d3-0000000F71L-0Jht
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:14:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5627045552
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:14:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03D0D1F00934
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:14:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310845;
-	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=oZgziZwDZpSBXlyY6i/zqa5+9pOg6/CUNm/9q0tHZP75ZLqQzi46HZOQGYcxH35va
-	 Ve7g/FSOWNNGj3AUGjeyImY6j1S7qWdG2PofPweWXIPAjNBGXviAcC0IgQjSPTQWsv
-	 rjfLyJsEQssp89mrOYhyBXoAfF9Jl3UKDBp/MpRks+VN947CXH/EKT0hO9yyWteaql
-	 1LuDdnrT4LxRPuicDl6BkYdjPbnl80W4dU0E4KnKjMAX5LwLN/4IzA5Z0WLXQQkxws
-	 r4/6lvbErixcDqcmOHogafWouv/ZvIrMwYPIwqPr7LQ6bmqI8ZkxUm4pWPFlumcXYh
-	 V7vYC+QT2ktyA==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae85add4dcso99673271fa.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:14:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFSHw1G9VmtV1S7vg2ND6LLgyW2fcMOPhEmsW3AEUSFmX0/xtflh+QjV9ySawECGr6hdb5ybLSTS57Ge839xs0t@lists.infradead.org
-X-Gm-Message-State: APuU4Z9pus6r6x91ghKyoMLZix98w0GFV1lir9J7xAxdJq0XJWqBxeiL
-	WrCPodyFvEYPdIVf1xy1Aar6rTC40pA3dPZXx/rBpyesBIzbp/+nT8unq9p7W6k03RzswGn65Oc
-	4cn5XYaCIow1Us4QPtMEq0iLL+vKF5eM=
-X-Received: by 2002:a05:651c:2214:b0:3ac:4854:9701 with SMTP id
- 38308e7fff4ca-3ae7f9da09dmr123673631fa.13.1796310843414; Thu, 03 Dec 2026
- 07:14:03 -0800 (PST)
+	Thu, 03 Dec 2026 15:21:50 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NDr3THxBMlwr63iGbyEcLtTMxGI5s2K/6afUAvXMtj5f3fz+W/d2AFstgvZ2Yb0Dns086JVx0l5cyZdgaaegAsXewMdXsODzcROr8AN0KoUUaVieNHlaq/17wm8hRQ01Tcgwx4gOzJdnilZ/HNT/ZLRCDLqEWk/hu0+SINmxH0wgjKrNxp4e2JWdeTKnGolGAngauWq3wMCdJOZVnfVVRim8PCXLuhelJFzT37Vcxw86Mz2W2aNC47IflW8laPWH6OhZ49/OaF4IGbcLN8P0KLUJL27BR3qz4XLPcCwR5/3TuNS+Wlr0H97BMSPBeD7jhimkP3qcRcwtpyRmafiFTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ePSMZdhDb0onf/QO7CCsAp+jcqiTazSTs45hBiOn9mc=;
+ b=RGupQ966kgzrteoTV5WFvFXn/t3gesKn5nFo4udROzPW6Iu5TljTTsrCZQtO2giA9OToCOdw2azPXbaSOprzdTdCChunA39xq7JwTuf+r99lOg8CNzLmdTj+g/oBpYcIfRszFV9cvsmlZJ+v20BNq418McedxXAKxC3kP9eZrGrD7nAStK3ngNC+oNzPj9GOUtDrUGO6dltTQP9HCx5xqvyoe8BTutQd83PGh9DXQhuGQa39NUKpDf5GTnBkKiFJOVQvSs43tLuCEeFu60Bq4RB1tFhtfSN65y0FCO3dbixW9jG+NPrlh0JzB9hOBcnIKw4ES4MHJgg7EnEGqhbKrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=amarulasolutions.com
+ smtp.mailfrom=foss.st.com; dmarc=fail (p=none sp=none pct=100) action=none
+ header.from=foss.st.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ePSMZdhDb0onf/QO7CCsAp+jcqiTazSTs45hBiOn9mc=;
+ b=RI7KfRXS1TCz+5kTZ8k/Yjw8NZUbae9coNPDcUGvcIUT+xV6t8QjtPG/Dr8IeexaGAJXJzTP2otkK88f8fH9rgE9GTMXmO0Vw0MKpLnStckYldMPQGZmYhZM9Pp+nLOBxzrChZyX7y3jxqPI960wlfvuXnN3dg5TgsQ8QIrcvi5IFhYQBI2VLGxattfRyDbHTjG3RHYlY7duWmTDhU0GR6M+Dxag9SlK2EGkz2FBork/9IXOKNIuBr5gRUbBuOSm2Ca268tXQv99zGRpRDa2B56MqBh8ZGgZyobP8R+36PSH0UZVYFWAMD0cjOk9BT9FGfIe826XX8841uiTENtN7w==
+Received: from MR1P264CA0081.FRAP264.PROD.OUTLOOK.COM (2603:10a6:501:3f::8) by
+ DB9PR10MB5978.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:39d::20) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.5; Thu, 3 Dec 2026 15:21:36 +0000
+Received: from MAD0EPF000008B7.eurprd04.prod.outlook.com
+ (2603:10a6:501:3f:cafe::66) by MR1P264CA0081.outlook.office365.com
+ (2603:10a6:501:3f::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 15:21:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MAD0EPF000008B7.mail.protection.outlook.com (10.167.241.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Thu, 3 Dec 2026 15:21:35 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 16:22:40 +0100
+Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 16:21:33 +0100
+Message-ID: <cfd4288d-9a80-4473-a526-2b8e5b0688ba@foss.st.com>
+Date: Thu, 3 Dec 2026 16:21:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:13:49 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
-X-Gm-Features: Aa3M54qet7BYshPoCHeXQPd0203JW05TY8e3c57X4jfHbztj1QRGp-ZJjgZPosk
-Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
-Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] arm64: dts: st: add mmc aliases on stm32mp257f-ev1
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	<linux-kernel@vger.kernel.org>
+CC: <michael@amarulasolutions.com>, <linux-amarula@amarulasolutions.com>,
+	Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Rob Herring <robh@kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>
+References: <20261115163432.2601947-1-dario.binacchi@amarulasolutions.com>
+ <20261115163432.2601947-2-dario.binacchi@amarulasolutions.com>
+Content-Language: en-US
+From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
+In-Reply-To: <20261115163432.2601947-2-dario.binacchi@amarulasolutions.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008B7:EE_|DB9PR10MB5978:EE_
+X-MS-Office365-Filtering-Correlation-Id: 16091879-8fcf-4e70-9dd4-08df51511e79
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|376014|23010399003|1800799024|7416014|82310400026|10067099003|56012099006|261021121427099003|261009223027099003|261102123227099003|22082099003|18002099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: lg+6WSiK4bz/HeLYeDeKmjarVf1XicAhqkcN5vOLfdQhFqFK9Fuad3zSZRvldm4CnppMmnCFZBUs0maCW7E08ugf8mpT7te/SYaPmZGC1zYdJm3sU4k0gJHEJWtjBwaO3KkBz3fiadj0th/zYz/NPmzaDzG2f+cJCLWRfMcvBrld4+GM+ZXJxi8j3MRvWX3VsWKoQFlWPF6YKFg5RnifMnfpSdFHdmfB95KHoolJLINFZKYjxWvGxlMqOYifF517ckhyWxoYEBA/sES8DMNfD+IRVAfunMFHFMc5FIledMl+OXju86PJTVPrSOga+t2/rjA3XPBXqEXWJUtf44D/JyjhkyUvPS8L2dqdG6veyWe3lNWYKsO3bFq5PnJz/4HjAaDDE6/sb0MF/VNpkSAhzEon29f5YdWQzgyXrcDdXonFgJZduCA74A/5aPkX4XATDMf9sxwmd1Q2AY4bhR2V8CAjH6DSnMtU5pDjnMYCzuVwTPAZG2W4IDaivbmy5xp1vAVPu677nAGFeXkDcJ7VjDSFvHgcGWfwFiPl8lMxsJUxqxdzJTsWE9xMJ6onlKZhXKU+AKT1YqMDw6tOvchE0XV+hU+OUdPMW7XVRATEiFmls/sv0oQGAK3dhghw9PBxHXCkq4vy8vSl0xtSEcKaky159aEQAHwFI3LIYWjS3VXTgwEsCICAUCChb8XlCDvasNOhz1+Pw0WTLPKF2/NCWA==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(23010399003)(1800799024)(7416014)(82310400026)(10067099003)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: kmV7q3d5jZOaBhYBXFYX1cpcNLwrt1nsOjMNtKWHHnfpzUliRk2uudvykNQCldzMB8oogeII5Hfc1ywP1kJgAoGGTQ1beiDXSX16jGmfwzJxX6RutoaJYqmyiwpk0m0TIyg4L+zALRuu3KqeX0wk/PjHFUWuseQWcMEDIilf+A0GCWLAYICph5fkhAwOYfalGHF7vAOoCq0K2zkAwol2nld3wRdlGSu8JoXoVGtrTA4U9MQY6NjAZ2bDDgrzMNPvMdiTSf1yMnMHKWgrjgaZ89FMIZVi/XIWdyL7CKDPzcOrNtSQVCyNyf9W8EMaTDVbC/ikQczs6QmJLiYXYkSX995R9hDC00tn/C0eTGYeM/CiNpss6KRe8k+WDFpGwnZj34vIoupXCw2/yBcud2YjyHO0btE6vux9YDPaTu6oQrQ88UccpShcOyKZ0KaUqn0J
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:21:35.4285
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 16091879-8fcf-4e70-9dd4-08df51511e79
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008B7.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB5978
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_072149_119782_79D70E95 
+X-CRM114-Status: GOOD (  11.63  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,107 +127,49 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
->
-> From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
->
-> Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
-> board with LPDDR4, a microSD slot and a 40-pin header.
->
-> Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
-> green user LED, and describe the board regulators and pin bank supplies.
->
-> The device tree is based on Enzo Adriano's Cubie A7S board description
-> and has been tested on A7Z v1.11 hardware.
->
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> [enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check=
-]
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+Hi
+
+On 11/15/26 17:34, Dario Binacchi wrote:
+> Add aliases for the mmc nodes, so that the SD card and eMMC host
+> controllers get enumerated in a consistent order on the
+> STM32MP257F-EV1.
+> 
+> Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+> 
 > ---
-> Changes since the DT series v5:
-> - Bring in the standalone Cubie A7Z v2 patch. Rename the PS supply
->   node to regulator-ps-output because the -ps suffix is matched as
->   a picosecond unit by the DT schema. The regulator properties and
->   connections are unchanged. The hardware report is in the cover.
->
-> Link: https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.p=
-edrosa@gmail.com
->
->  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 ++++++++++++++++++
->  2 files changed, 350 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.d=
-ts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index 9d1e740ff19e..62fab1d727d0 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> new file mode 100644
-> index 000000000000..049e6b67c23a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> @@ -0,0 +1,349 @@
+> 
+>   arch/arm64/boot/dts/st/stm32mp257f-ev1.dts | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+> index 9c38c4fe0c1f..69e3ff4cecd4 100644
+> --- a/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+> +++ b/arch/arm64/boot/dts/st/stm32mp257f-ev1.dts
+> @@ -22,6 +22,8 @@ / {
+>   	aliases {
+>   		ethernet0 = &ethernet2;
+>   		ethernet1 = &ethernet1;
+> +		mmc0 = &sdmmc1;
+> +		mmc1 = &sdmmc2;
+>   		serial0 = &usart2;
+>   		serial1 = &usart6;
+>   	};
+> ---
+> base-commit: 23c62304dde29abe92013d85910d03a77dada35d
+> branch: stm32mp257f-ev1-emmc-aliases
+> 
 
-A couple more.
+Applied on stm32-next.
 
-> +&mmc0 {
-> +       bus-width =3D <4>;
-> +       cap-mmc-highspeed;
-> +       cap-sd-highspeed;
-> +       /* v1.11 has an external 10k pull-up on PF6, v1.10 does not. */
-> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-
-Add /* PF6 */ comment after this for easy reading.
-
-> +       disable-wp;
-> +       vmmc-supply =3D <&reg_swout2>;
-> +       status =3D "okay";
-> +};
-
-[...]
-
-> +                       reg_bldo4: bldo4 {
-> +                               regulator-name =3D "vcc18-codec";
-> +                               regulator-min-microvolt =3D <1800000>;
-> +                               regulator-max-microvolt =3D <1800000>;
-> +                       };
-
-This is unused. vcc18-codec leads nowhere. Drop all the properties
-andthe label and just keep an empty node here.
-> +                       };
-> +
-> +                       reg_bldo5: bldo5 {
-> +                               regulator-name =3D "vcc-pg";
-> +                               regulator-min-microvolt =3D <1800000>;
-> +                               regulator-max-microvolt =3D <1800000>;
-> +                       };
-> +
-> +                       reg_cldo1: cldo1 {
-
-If there is no reference to it, drop the label. Generally don't add
-unused labels.
-
-
-ChenYu
+regards
+Alex
 
