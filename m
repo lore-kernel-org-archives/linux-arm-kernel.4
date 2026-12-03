@@ -2,108 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BC4606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:12:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5032F606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UpvkT2k3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JzGkG++y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aR3oMUep;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX0SsAcX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JG+e0hYz6khLiiAj7t9YVvrt7u6Gye/1hlQHzsp6bFM=; b=UpvkT2k3r6zWgFjv37xzFvgbiW
-	xuVMvxD9tpODgsHLVth/5JQA7atBoUovGK7EprzK8xj2+IgURlnc+6xebHtsmfH1lwuZgMviHpVGy
-	eX6MAVo5hWDA4Hu/vuOqbfiwU+Ip6FHoKNR/eDTexhKwETgyS55hDl0JtVtcOffCyHf4dD4Wm50LI
-	vk3+x7BXhWcE/gPEI0wtczsYDNyUFUsFv2BvkNopn75Hrt13qcDnOyv6hrXiYLSvqN4liU6sGhORX
-	m4gPlbhbDJliP2AufdDtQl6e808yq3vEewE9WbMZZpvlRoP3xSx+rJJ0z9NweLEZI+LprMIrOYiJd
-	pWFH0HIg==;
+	bh=fBzxVtXznoV5vEcynZXukC69DEl2Lp1TfDv8bs9/EFc=; b=aR3oMUepVx1FLS3QhPdmGrjrTd
+	9EGSVq+Oe5sUamnhmczb+hwkgd5TfbpIJv++wmJ3oOLwtZcgdWKRkBa+4keDtwladZ2/tcEhC5jlA
+	xn7kIT8MnLgSaT3kX77we1YnfFLjtE5jLIw9nVSnDh7UkNoPdcJWIALA2BlpVEP+3Df3TfeTRCP71
+	LlmHKCBbwAKTNeWrJGpyOUYOlIho/ZjMGWc7XfjHkt2rtKe0M17j4ggQqFbQiFjY8ppNixAlfHT0b
+	oXKXgZ4gJlycNJdD5B+s/9bZk5S3K1NHhsvR0WRxjMAzwN2oFOHSnrscDkFxTfMKxbpe8RhKNWmap
+	iwV6a0NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0z4-0000000DjUr-2jjp;
-	Thu, 03 Dec 2026 07:12:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ12V-0000000Djzu-2xc8;
+	Thu, 03 Dec 2026 07:15:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0z2-0000000DjUE-2emB;
-	Thu, 03 Dec 2026 07:12:00 +0000
+	id 1xZ12U-0000000Djzo-2cVU
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 07:15:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F1CF340D98;
-	Thu,  3 Dec 2026 07:11:59 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796281919;
-	b=Qg5FcI7dTuU6LvrIUjY4nvxkmEBoCJveIgeb51K0eHzJkqoYJUIK1q1SGgS8xuvd1PN9
-	 0f79BF12gBRzGgTU8QMibAJo35nFXxrIUS890WOIe+j0oG+tFLtn6BhmRx5JqCGNy2q0K
-	 qpvshoxC2cEoUJdU/f+1PTSZyXArKQw4PKNeQwmMwSvKZfxBK4EmA2WfPCQbUnWPb81U6
-	 hudU8+ZWauLRn9xFqQ7aVhD1R1Uaqc8bfcVfFiHz+K8sABfuL1bmzN+EaPzW/ZQ0BHpiY
-	 TNLUKYhp85LOhWnd0RZJuTuywkAGelM1/UIZnczocWHphU2D2KqQPJgaBan/iKC6Mkg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796281919;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JG+e0hYz6khLiiAj7t9YVvrt7u6Gye/1hlQHzsp6bFM=;
-	b=kXJw2G+hUi+74x89w6Ol48nRUegsGhKtw2VK3ilpGUlwSI1+alLaneAEUFd9LOhU3nCf
-	 tOxbnguZDlGrBdNVFPXyQJM8XX9d6DKVw4fGlGG5dwnGQM+trUJPBl0AEpi3OFJOAyqvw
-	 UkxZGt6cLI4MgumQn+ZBhn67ovPzm27brjWkPrHGmFHZznV5T/TTl1yo0pzrkc9DJ1d/V
-	 GUIes+2cHh6YSQO0UvjyCCBgwB3UJ/cQRQKMgQFvDCjMRTLkB05AnRzI0XqBJvhPtc8y1
-	 HooSjKUnL8BQjcQTNYwo9YeJMCfvju/JJ+nV2GUxbvoe2ZWBFXQRafxT6Px724mNIbg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4F3021F00893;
-	Thu,  3 Dec 2026 07:11:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9A59C61E14;
+	Thu,  3 Dec 2026 07:15:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8921F00893;
+	Thu,  3 Dec 2026 07:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796281919;
-	bh=JG+e0hYz6khLiiAj7t9YVvrt7u6Gye/1hlQHzsp6bFM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=JzGkG++y9ZvobxdI9nhF9yNmb6uHfTf/vYXKArD8Xmi0EGGm1Fhde0TMzhaAfnCjy
-	 i7ffeScjedxUY1eA6czNch+83hsNu9W9Nx4uhBUGVEIi/2/A2FhN2dUQv+uG97NYrs
-	 XA4zGaoSNLltz6BhVH3DHYUKewfWnFVXwfvX7CMbTXSAQRf4G/bYxRTohMBUGTo55e
-	 NgZVVMpljsDQ4VfNY3dObVXBmQ5VsEZCIVh3T0j/8TAhDLNJCMgEyrOmuOyGz2jBIz
-	 3mUUTpS9BvTwQcsBs7rqOwsp/kz4vUbX/enQHRkQl9DLHjuxBj8+Li4fyAaXbwG4HM
-	 6BRb22c4pl0qw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A386C4F82F;
-	Thu,  3 Dec 2026 07:11:58 +0000 (UTC)
-From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Subject: [PATCH v2 0/2] thermal: rockchip: Add RK3572 support
-Date: Thu, 03 Dec 2026 15:10:25 +0800
-Message-Id: <20261203-add-board-ok3572-c-thermal-v2-0-2f1032e09890@qq.com>
+	s=k20260515; t=1796282133;
+	bh=fBzxVtXznoV5vEcynZXukC69DEl2Lp1TfDv8bs9/EFc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=FX0SsAcXQX6z65s9WvBOrRqoqV7TM+j1Q84dKfZ/4RSnn2hkFk60WYXDwRmyNToV/
+	 ByIBJn558rVLx6Zp9mVWVAfEFevOjH+Y5wlwpD4Do8K+otRQoiw+hqD0860k7Zb1am
+	 M9VoBM0nDYDmdUqyOBmI0ku+1Wc17KL0bsozh7NnqD+UQYqC4mALXNpAfXlWfcUM3W
+	 /XY71eUuHHgcXiH2GpiL/nReapi3e/xlZAD09oyufFG6MgZJF/45yelZ+ox7J3vwUW
+	 6xDHPDlmpXiaBQkzavfanK40/wrg97wT+YvWZcl8dUxb52fEx93Dqvnuqn7+kCtENQ
+	 ImqImKRlqxGIQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
+Cc: Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: RE: [PATCH v10 00/18] iommufd: TSM-backed virtual IOMMUs for
+ confidential guests
+In-Reply-To: <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Date: Thu, 03 Dec 2026 12:45:15 +0530
+Message-ID: <yq5a4icu4yyk.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOEVEWsC/22NQQ6CMBAAv2L27Jp2EWw8+Q/DobSLVIVKi0RD+
- LsFrh4nmcxMEDk4jnDeTRB4dNH5LgHtd2Aa3d0YnU0MJKiQJDLU1mLldbDoH1l+IjQ4NBxa/US
- lzDGTXBeKckiBV+Dafdb4tdw4vqs7m2EpLkbj4uDDd72PcvG2kSD6NxolChSVqK3KdTrxpe8Px
- rdQzvP8A8W10bzLAAAA
-X-Change-ID: 20261203-add-board-ok3572-c-thermal-88c431ef6825
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Cunhao Lu <1579567540@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796281917; l=2021;
- i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=VBMJ+YEYjBw7LWzvCQ4gIDKOy8Cp3u880e/WxZwWl54=;
- b=PHI8KcOFsmT4vmmLDg75h/Dzwjl0cnDnEQy8c23mUfgXNCp1r+ZBubxWxwOT9o0j7SkUV+T3z
- oAv9mvXE2DgBpTw7lR7b1xdm8/EM1UPoT2QJJ+hbvBSQ+V0dT9ER3/H
-X-Developer-Key: i=1579567540@qq.com; a=ed25519;
- pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
-X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
- auth_id=1177
-X-Original-From: Cunhao Lu <1579567540@qq.com>
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,71 +99,69 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: 1579567540@qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is one of the subsystem submissions for RK3572 support.
+"Tian, Kevin" <kevin.tian@intel.com> writes:
 
-This series documents the RK3572 TSADC compatible and enables temperature
-monitoring for its five sensor channels.
+>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> Sent: Wednesday, November 25, 2026 4:11 PM
+>> 
+>> This series adds IOMMUFD and PCI/TSM infrastructure for assigning PCI
+>> devices to confidential guests. A TEE Security Manager (TSM) can provide a
+>> virtual IOMMU (vIOMMU), and an IOMMUFD vDEVICE object represents a
+>> physical
+>> device within that virtual IOMMU.
+>> 
+>> The series adds a common framework for operations on vDEVICE objects and
+>> updates lifetime management to keep the VM and device-security resources
+>> available while those objects are in use.
+>> 
+>> The Arm CCA backend is provided in a separate series, together with
+>> operations for TEE Device Interface Security Protocol (TDISP) state changes
+>> and access to cached device-attestation objects.
+>> 
+>> The full series, including the Arm CCA backend, is available at:
+>> 
+>>   https://git.gitlab.arm.com/linux-arm/linux-cca.git
+>>   branch: cca/topics/7.4/cca-da-integration-v2
+>> 
+>> Notes:
+>> * Codex was used to assist with commit message formatting and code
+>>   rearrangement.
+>> 
+>> Changes from v9:
+>> https://lore.kernel.org/all/20261116081935.85372-1-
+>> aneesh.kumar@kernel.org
+>> * Split the PCI/TSM get/put helpers from removal of the legacy bind/unbind
+>>   interface.
+>> * Split the TSM lookup/reference helpers from their IOMMUFD
+>>   callers
+>> * Replace allocated PCI/TSM contexts with get/put helpers that update the
+>>   DSM user count on PF0. Remove unused context accessors and
+>>   pci_tsm_is_configured().
+>> * Add a tagged union for the physical IOMMU and TSM pointers in a
+>> vIOMMU.
+>> 
+>
+> I think this is respun too quickly. As Jason pointed out there are many dependencies
+> here, so it's still far from landing. It would be better to allow more time between
+> versions to ensure receiving as much feedback as possible from key stakeholders
+>  (Jason, Alexey, etc.)
+>
 
-The RK3572 SoC has eight CPU cores: two Cortex-A73 cores and six
-Cortex-A53 cores. It also integrates an Arm Mali-G310V2 MC1 GPU.
-The OK3572-C board provides two Gigabit Ethernet ports, three USB3 Type-A
-ports, a Type-C dual-role port, eMMC, microSD, and UART.
+One reason for the quick respin was to accommodate feedback from related
+discussions in other threads. The last two patches and their locking
+will be simplified further based on:
 
-Testing was performed with Debian 13 minimal and Linux 7.3 on the
-OK3572-C with the FET3572-C module.
+https://patch.msgid.link/20261123083337.2731019-9-aneesh.kumar@kernel.org
 
-Some files in this series are derived from the Forlinx OK3572-C BSP
-Alpha1. Thanks to Forlinx for their support.
-Thanks also to Rockchip's David Wu, Elaine Zhang, Finley Xiao, Frank
-Wang, William Wu, and Ye Zhang for providing the driver source files.
+So you can skip reviewing those patches for now.
 
-Raw dmesg: see the v1 cover letter.
-
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>
-To: Zhang Rui <rui.zhang@intel.com>
-To: Lukasz Luba <lukasz.luba@arm.com>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: linux-pm@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-rockchip@lists.infradead.org
-
-Signed-off-by: Cunhao Lu <1579567540@qq.com>
----
-Changes in v2:
-- Split the original RK3572 support series by subsystem.
-- Link to v1:
-  https://patch.msgid.link/20261022-add-board-ok3572-c-v1-0-0b0fd85a31ee@qq.com
-
----
-Cunhao Lu (2):
-      dt-bindings: thermal: rockchip: Add RK3572
-      thermal: rockchip: Add RK3572 support
-
- .../bindings/thermal/rockchip-thermal.yaml         |  2 ++
- drivers/thermal/rockchip_thermal.c                 | 28 ++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
----
-base-commit: 52424a7805a05286743a5e9cb2dfe6548480b4af
-change-id: 20261203-add-board-ok3572-c-thermal-88c431ef6825
-
-Best regards,
---  
-Cunhao Lu <1579567540@qq.com>
-
-
+-aneesh
 
