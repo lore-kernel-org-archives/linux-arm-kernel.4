@@ -2,110 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08AA6606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 05:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DDF606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 05:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xfm8Yn49;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=OpHWrpPS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R069xACR;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bb6ATsFb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=; b=xfm8Yn494LMhPtBKYU3zEbnpN7
-	DLjqszdWYzCeEg3FwSiV/+u5QmjqzVExRiksqzSN/1Aaa+bBTLfumaGHayoo1l4Sm6A9x75Ms+mPG
-	8++VAml9xohpdbNRYQtHtYgYsbSEZVLEKxI7xWuKzKDtKdHK5b8gr2PbJjamdA3y7An+DS4xWhmwg
-	JU49zTtteiuFYnGcFcjep2+WEz83ef7pZHRIzQsCpWeWLA6qJ6H4uPt5oyaLpXyaJasjwtiLG6A+L
-	3hHL18yQEGAbXN+gwaLm/3o/O84iJ1dO5dPWdMhfWIwzig85PgAF9SeKErocdbG723xsPJmF/iEci
-	ZLCIDemg==;
+	bh=g3m2Poem94w3y+OECVAes1FfIiKUZlJaDMwK+cfhWOA=; b=R069xACRKtN8TuHCO9Cad8YYAL
+	JSXbVBD6pGA+VYp4hf2mX8SWD0XveS4SQY8RXAcjrB20L/LvSCWURtILzjuMUp6upOOvpX3KROQ+g
+	AFsxI0+3WHiKafvs3QX80p3MBsBVh2w2rf/di8MYXuJrS9z0Iem6JQdmDbkrSMjEL9wlWiImoVBOz
+	FQOSvS5NrUcKS4kmMSJ4aQRyP3NOFAcU9waVqD79cTwF4W3+paOJUdPq5pn6YWbm/KKXPGcRCgDm9
+	vCNxzShIXgLwOtBnxXuum1Cfj6HBkQcFKoiDWHv94mhqxBlKiJgBiGspUdn/E6FI2JZVDZxlHDOaV
+	JbaVuRqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzZz-0000000DclU-06dt;
-	Thu, 03 Dec 2026 05:42:03 +0000
-Received: from shelob.surriel.com ([96.67.55.147])
+	id 1xYzoj-0000000Ddgc-2dYA;
+	Thu, 03 Dec 2026 05:57:17 +0000
+Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzZw-0000000Dckd-2oH7;
-	Thu, 03 Dec 2026 05:42:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=oUDBfcopy5BfOQko2Vrn6RSGvZFOgLb7NzXNptUu57U=; b=OpHWrp
-	PS0QvBUeiXGwHmXG4CHCvTHO6RZNkqONcD23HHnIvGEKbCMoe3D9kJz0XvFOVPUW6a1Zsf0Ifp3N4
-	EDftJrvFxKCcAEV1Zk2tJWRUOG/5w8GdFhrjdrPTSAgZI2zCKQnJk4V1PxPY3xpknQQ2exsChTyOR
-	mlqO2hMqhxoAmf45Iobqrp2kel96lyjTHdh92IMp8rpE4JeL/S957kEZu5uKvFHPmJPCeD6X2VLQs
-	93z8ooXlMI5W5ZY2Pj+WcmmlnQfZNzR7EE+9QCYCzRKtNHXC4kg3N6X4v31ObwjhpaV8rtLLm1z7M
-	zAxf0Rm8zJlo/xw/tsIc9mUtRoGg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xYzZS-000000022Ld-0rvX;
-	Thu, 03 Dec 2026 05:41:30 +0000
-Message-ID: <90ec67f853ebf4424c9c76b4c05cebec748ad845.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 05/54] s390/boot: treat dashes and underscores
- alike in parameter names
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 00:41:30 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-5-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	id 1xYzob-0000000Ddfs-3bux
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 05:57:12 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796277425; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=g3m2Poem94w3y+OECVAes1FfIiKUZlJaDMwK+cfhWOA=;
+	b=bb6ATsFbg7WtUzRPDwF2D9Dbl2KYK3V2TA6ijejL4ddrHwdbbWwV3G+vgpDfsOxKtiVJEDs5vP/aDjfTeIi/d7jgX9jXqZ39En97jU7MRWjcNZsUfalenFd0GVoh5kH+GAIDF1aJKdnDKjM/+HYoDV1aJ1T4uqvgW41NwUz7bJE=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R641e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGCzvJu_1796277416;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGCzvJu_1796277416 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 13:57:04 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: andre.przywara@arm.com
+Subject: [PATCH] firmware: smccc: lfa: Cancel PRIME after a partial failure
+Date: Thu,  3 Dec 2026 13:56:54 +0800
+Message-ID: <20261203055654.2456095-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
+References: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_214200_715886_D8779FFD 
-X-CRM114-Status: UNSURE (   7.64  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_215710_380680_E99E5F2D 
+X-CRM114-Status: GOOD (  10.68  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,27 +62,67 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: mark.rutland@arm.com, salman.nabi@arm.com, lpieralisi@kernel.org, linux-kernel@vger.kernel.org, Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, sudeep.holla@kernel.org, nirmoyd@nvidia.com, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> Dashes and underscores are equivalent in the names of kernel
-> parameters,
-> and the kernel compares the names with parameq(). The decompressor
-> uses
-> strcmp(), so it ignores "relocate-lowcore" or "prot-virt=3D1".
->=20
-> Compare the names like parameq() does.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->=20
-Reviewed-by: Rik van Riel <riel@surriel.com>
+Once PRIME has returned CALL_AGAIN, a later firmware error currently
+returns directly and skips the CANCEL used for timeout and interrupt
+failures. This can leave a component primed while another transaction
+starts.
 
---=20
-All Rights Reversed.
+Track the firmware-requested continuation and route subsequent errors
+through the existing cancellation path. Preserve immediate first-call
+errors and the existing timeout and interrupt behavior.
+
+Qoder, an AI coding assistant, helped analyze the PRIME transaction
+failure path and draft this change and description. The submitter
+reviewed the change and is responsible for final validation.
+
+Link: https://lore.kernel.org/all/20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com/
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/firmware/smccc/lfa_fw.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
+index 0ddfe7b98f5d..d876262b93cb 100644
+--- a/drivers/firmware/smccc/lfa_fw.c
++++ b/drivers/firmware/smccc/lfa_fw.c
+@@ -493,6 +493,7 @@ static int activate_fw_component(struct fw_component *comp)
+ static int prime_fw_component(struct fw_component *comp)
+ {
+ 	ktime_t end = ktime_add_ms(ktime_get(), LFA_PRIME_BUDGET_MS);
++	bool prime_pending = false;
+ 	int ret = 0;
+ 
+ 	if (comp->may_reset_cpu) {
+@@ -521,12 +522,16 @@ static int prime_fw_component(struct fw_component *comp)
+ 			pr_err("LFA_PRIME for component %s failed: %s (%ld)\n",
+ 			       kobject_name(&comp->kobj),
+ 			       lfa_error_string((s64)regs.a0), regs.a0);
+-			return lfa_to_linux_errno((s64)regs.a0);
++			ret = lfa_to_linux_errno((s64)regs.a0);
++			if (!prime_pending)
++				return ret;
++			break;
+ 		}
+ 
+ 		if (!(regs.a1 & LFA_PRIME_CALL_AGAIN))
+ 			return 0;
+ 
++		prime_pending = true;
+ 		if (ktime_before(ktime_get(), end)) {
+ 			if (msleep_interruptible(LFA_PRIME_DELAY_MS)) {
+ 				ret = -EINTR;
+-- 
+2.47.3
+
 
