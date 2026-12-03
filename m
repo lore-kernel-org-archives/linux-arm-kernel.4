@@ -2,153 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186ED606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 10:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D55B606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 10:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y+I2ql+8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=jIHELFtm;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IEQ+GkPm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nn0YOdis;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HiEHLHd4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp9ikj7djOihGEk=; b=Y+I2ql+8NrvLY4wQYNh3uIfkl9
-	fuOFo8COF5jLxtIwwcYwUViCIs9yZW4UDeTcYdvVcY8be2pVoe+QJQ0TdR+KSmD/PZVaudx2VWUtK
-	5hRiLZnyki8i2oJvAH+jjelsxkUJmNEsnKXQUgCs6pMZTbpEjbYT2iQDddhf9ZSPFrYnueLOpHL10
-	61HJlWLeI1J8OCC1K/KA84T5vwnTdfFjGJcUUJ41TMClAzwCjL2ONSjPWp9a1KQCrB1M5UBSuHQrv
-	QUnnX0ql8r+dydIEJww7972EzQ/2VH/jxMUfqDynHuDBHWqy/TWBu/MWG4B6/DKNXHyIK9BiKZvcY
-	l2LyOSoQ==;
+	bh=A+vbO49cI1QwV5SU0U1H8NH+hH1HsvYW9696t/sdnsM=; b=Nn0YOdisHJqlnymxAAHDpF6jHK
+	M1E0X7bzRSR1x3t3BqecSzPvhp9gxOi5ISin34XaFoa82K/1yHqJlhYJQfscBBW456Et+18K60UWT
+	+AE+GduGkbrd/QBXohtg0WPaVsPF92YvdJHwhK0Jh0Go8JiUoj4MTqH+3k6oclKEXJEoAn4LJbR2d
+	DsXLO6gZNvXSyLtOEEdPqlKfKGKDkflLq1qOOF1GaGi6V0flaUdJEWqb9SEzMtnijL154IwEvRHHV
+	hAD2tULBQ8WpMIXdQbWDqLA11Lbq/+xvNTIPCpeCVSzIrucndWfaHAKgWzhomlLalskOjF5K/+1Jb
+	pHWERP+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4OH-0000000EI0H-0Lc7;
-	Thu, 03 Dec 2026 10:50:17 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4OF-0000000EHvw-3EHU;
-	Thu, 03 Dec 2026 10:50:16 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp9ikj7djOihGEk=; b=jIHELFtmgvH34uKl1EGFfdSx3c
-	tqKjtnffPZ2ko94IvOsrhSoWlU5AjXx4tuSmDtTxafObWkWEbnXOmd6obWl+5fZrwCZyXT741a41z
-	0mm4IFjpYCcu8527d3BuvWhFKTboBCnl9AvmN0OwMYncZGWvtGrrUhPpvOuu3PfpHUlKyBh3E/iEt
-	yHD0gHdAgId1of2uGS2LTRLnyRc1b3qOwftbxjaotIa9/LFXN9QY4z4vxuo15galDYWqux9b4qkMg
-	W24l0wfaWqS1StxVMqif5t8hryf69rb0c/V/J+n/OiQ2ndTfzcDrntdMwbOm5y6/RnCgm3vR16LNi
-	68wx6khg==;
-Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4OC-00000004pHf-2ib2;
-	Thu, 03 Dec 2026 10:50:14 +0000
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYTPe3167680;
-	Thu, 3 Dec 2026 10:49:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=hU8CtQwEfWKgo9IfSBaWw+UEyApSMp
-	9ikj7djOihGEk=; b=IEQ+GkPmWQjFjEgTpJzfVaa6TCN6D9tDUMJzIGiUni9/cx
-	uwjyPBBW5TDTjJ3ENcQ7bKN679uGkGyd5/6a9JgpoA814tiUtreinJArUa5ZrWTq
-	UdxJDDaCsOPyPjjOtAXzvaoAtxpZlU7FCuRJ7oFb0QNOrWHdjW1bQ1fqKuuD5Ifo
-	AuJTZE8QyY53ULwIjvNIQycpzgQq4nOefwcnOkq4gxNNtq2fql0bnzdZeH5VzUrs
-	QzmHwMcToNU7gliuQ+9vov+sfl93dw59GG6nKbob6vxn/9J3yDGOZBJqaqmAz3zz
-	k91zHEwYLfqkHSQIKrTQNBti7fB8CHkixHD8wqHg==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp66fnk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:49:33 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJMTS1784747;
-	Thu, 3 Dec 2026 10:49:32 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0wba-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:49:32 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3AnS2f49480068
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 10:49:28 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 758D72004D;
-	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0C2D620043;
-	Thu,  3 Dec 2026 10:49:28 +0000 (GMT)
-Received: from osiris (unknown [9.68.31.201])
-	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu,  3 Dec 2026 10:49:27 +0000 (GMT)
-Date: Thu, 3 Dec 2026 11:49:25 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Borislav Petkov <bp@alien8.de>,
-        Brendan Jackman <brendan.jackman@linux.dev>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        David Hildenbrand <david@kernel.org>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-        Kevin Brodsky <kevin.brodsky@arm.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Lorenzo Stoakes <ljs@kernel.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Paul Walmsley <pjw@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
-        Russell King <linux@armlinux.org.uk>,
-        Suren Baghdasaryan <surenb@google.com>,
-        Thomas Gleixner <tglx@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>,
-        Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-        linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-        linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-        loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
-Message-ID: <20261203104925.77590A0b-hca@linux.ibm.com>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+	id 1xZ4WA-0000000EKAu-0ZQ1;
+	Thu, 03 Dec 2026 10:58:26 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ4W5-0000000EK9c-1pZH
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 10:58:24 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E94761477;
+	Thu,  3 Dec 2026 02:58:14 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4D0943F86F;
+	Thu,  3 Dec 2026 02:58:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796295497; bh=+k279guhtZaHIYzLH8TONk9dBIwltmIfZB5m2o9L4Tg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=HiEHLHd4wG3nENycRiDonhqutOk9x3++H+gvHiEwo0QZEXpn4+Te3U250ayQyKLC0
+	 lhW+5mMoeak37eZP+1cwBT9yPy3J1lJX5P3B0BehTLYtO9Jf1lhgxJuoEVQk/hw0SB
+	 e6kCmwc+8avXjAA5W54h3Ou/6ya03xfgAUefgs7Y=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/4] KVM: arm64: nv: VNCR page mapping fixes
+Date: Thu,  3 Dec 2026 10:58:01 +0000
+Message-Id: <20261203105805.165749-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: vt1KbqcP_-wWRcRbmHSaQPwmSCeOhlht
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX10QVg05Jce2n
- v8Q89xdeslW8LRxw8BcREEijpiL11QbNUq/B9gMOcigVdOSOSCkLmodRuMjS8yvduA3C3TJ3vCw
- I89tAQhrx17qUHozmyqS/cYepkOm448=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0MiBTYWx0ZWRfX38rlyWE5i+/d
- vQuNWgnvAvLFsmMZfvE8MleT3cyVFLC4sQfvK9SVmdJbb9bWXxxVxhEaqvzq78ufPN2FXBsjwKU
- bFnviAMwZ5c/W18iBn5A8YiQq5xxP0dP2GIjNAXLnYxE3LbmwzG8JsOwXrikHwapBjydZc1GHqA
- 1pvckxorxLu3RSPqkOKl7E6q2mnqZGukz+yfG/908YV7E5voJmXUz6XsWCNnSB3anmLq4ESaos1
- rs7HFhEtvPbaSwBLGT4LNhALI+VVxnCGNT4JKZoFfSbDUbHJWgjCjP0WUSqOfjD9qfTwiGDvEmq
- evqtUD0DSe5eZoiaFwmhhAbX49EHgW9YRa7Pl+9sJPZHpFyiQaIeTeBuyEb6RKQrL9z3jQ3C2Y+
- 7OEtoijUKV7qw3inCQGQZfPj6yLJfmfvUuGStH1I8ElnRGwm0X84v3MEVFkxDXorAYhU6ARdAxK
- 9QLGTUvG5BPnq2BmZog==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11493e cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=J2XX09t26SrUNmF2IVYA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: DjOG5fNf1JHKpWnyPRBCUhqIJ_T83M0P
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030042
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_105013_042498_1CD3A018 
-X-CRM114-Status: GOOD (  25.24  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261203_025821_900390_F39CB31F 
+X-CRM114-Status: GOOD (  11.26  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,96 +83,82 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
-> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
-> inittext section writable").
-> 
-> Remove it.
-> 
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-> ---
->  arch/s390/include/asm/set_memory.h | 1 -
->  1 file changed, 1 deletion(-)
+Fix the VNCR fixmap offset on hosts with 16K or 64K pages and inject
+the fault recorded by the stage-1 walker when an AF update fails.
+Add a selftest for both fixes. The last patch allows cacheable PFNMAP
+memory to back the VNCR page.
 
-I'd rather keep it, since it would be useful for execmem_force_rw(), which
-is doing set_memory_nx() + set_memory_rw(), which could be replaced with
-set_memory_rwnx().
+Testing for patch 4:
 
-set_memory*() calls are quite expensive on s390 (I guess that's true for all
-architectures). Collapsing calls doesn't seem to be the worst idea.
+On an FGT-capable host with L1's RAM backed by cacheable PFNMAP, the L2
+hypervisor repeatedly took an SEA before the patch and booted with it.
 
-Something like the below maybe?
+On Neoverse-N2, an NV2 VTTBR_EL2 read from a cacheable PFNMAP VNCR page
+in a read-only memslot took an SEA with gfn_to_hva_memslot() and read
+the expected value with gfn_to_hva_memslot_prot().
 
-diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
-index b453dd2d6a8e..580d81324e82 100644
---- a/arch/s390/include/asm/set_memory.h
-+++ b/arch/s390/include/asm/set_memory.h
-@@ -23,6 +23,7 @@ enum {
- int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
- 
- #define set_memory_rox set_memory_rox
-+#define set_memory_rwnx set_memory_rwnx
- 
- /*
-  * Generate two variants of each set_memory() function:
-diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
-index 27c32fbabfec..0bbdb63a406d 100644
---- a/include/linux/set_memory.h
-+++ b/include/linux/set_memory.h
-@@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
- }
- #endif
- 
-+#ifndef set_memory_rwnx
-+/**
-+ * set_memory_rwnx - make a kernel mapping writable and non-executable
-+ * @addr: page aligned start of the kernel virtual address range
-+ * @numpages: number of pages in the range
-+ *
-+ * The mapping is made non-executable before it is made writable so that it is
-+ * never writable and executable at the same time. A failure may leave the range
-+ * non-executable but not writable.
-+ *
-+ * Flushes the TLB for the range.
-+ *
-+ * Return: 0 on success, negative error code on failure.
-+ */
-+static inline int set_memory_rwnx(unsigned long addr, int numpages)
-+{
-+	int ret = set_memory_nx(addr, numpages);
-+
-+	if (ret)
-+		return ret;
-+	return set_memory_rw(addr, numpages);
-+}
-+#endif
-+
- #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
- /**
-  * set_direct_map_invalid_noflush - remove pages from the direct map
-diff --git a/mm/execmem.c b/mm/execmem.c
-index 349cadd87486..16d795097878 100644
---- a/mm/execmem.c
-+++ b/mm/execmem.c
-@@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
- {
- 	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
- 	unsigned long addr = (unsigned long)ptr;
--	int ret;
- 
--	ret = set_memory_nx(addr, nr);
--	if (ret)
--		return ret;
--
--	return set_memory_rw(addr, nr);
-+	return set_memory_rwnx(addr, nr);
- }
- 
- int execmem_restore_rox(void *ptr, size_t size)
+On a Neoverse-N2 host with 4K pages, both writable and read-only
+memslots passed the cacheable PFNMAP read, non-cacheable PFNMAP and
+PROT_NONE rejection, and concurrent PFNMAP/shmem replacement tests.
+Both 5-second remap runs completed without a spurious SEA or bad read;
+an instrumented run confirmed that both the fault-in error and
+cacheability failure paths hit concurrent invalidations and retried.
+nv_vncr_abort passed 3/3.
+
+Changes since v3:
+- Rebase onto v7.4-rc4.
+- Patch 1: use the cached HPA in __compute_hcr(), align the address
+  passed to __set_fixmap(), and clarify the granule requirements (Marc).
+- Patch 3: document the 16K and 64K test results and that the test runs
+  with nested stage-2 disabled (Marc).
+- Patch 4: shorten the cacheability helper comment (Marc), move the
+  test descriptions to the cover letter (Marc), and defer the SEA
+  injection for PFN fault-in errors and non-cacheable results until
+  after the existing mmu_invalidate_retry() check under mmu_lock.
+
+Changes since v2:
+- New patch 1 (Sashiko).
+- Patch 3: size the read-only memslot to whole host pages, and map the
+  VNCR page at a VA whose bits [15:12] differ from those of its PA
+  (Sashiko).
+
+Changes since v1:
+- New patches 2 and 3 (Sashiko).
+- Patch 4: get the HVA with gfn_to_hva_memslot_prot() so that a VNCR
+  page in a read-only memslot is not rejected (Sashiko).
+- Patch 4: limit the stage-2 comparison in the commit message to
+  VM_PFNMAP and VM_MIXEDMAP VMAs.
+
+v3: https://lore.kernel.org/r/20261128011447.3588988-1-justin.he@arm.com
+v2: https://lore.kernel.org/r/20261125024426.3464050-1-justin.he@arm.com
+v1: https://lore.kernel.org/r/20261124025336.4107575-1-justin.he@arm.com
+
+Jia He (4):
+  KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+  KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+  KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+  KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+
+ arch/arm64/include/asm/kvm_mmu.h              |   2 +
+ arch/arm64/include/asm/kvm_nested.h           |  20 ++
+ arch/arm64/kvm/hyp/vhe/switch.c               |   7 +-
+ arch/arm64/kvm/mmu.c                          |   2 +-
+ arch/arm64/kvm/nested.c                       |  82 ++++---
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/nv_vncr_abort.c       | 221 ++++++++++++++++++
+ 7 files changed, 296 insertions(+), 39 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.34.1
+
 
