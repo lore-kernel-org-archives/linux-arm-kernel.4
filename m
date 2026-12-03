@@ -2,65 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68A8606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9B7606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:43:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sDWFnoOp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NVPt9L8i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MY9rdAT8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVCaEM09
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RSAnVsChTWZTgC4ikz9iTb4DPvVgw+2u0grwPAAmUIs=; b=sDWFnoOpHcPi67
-	bJI6vbsDLW2tbLwu7EHMhBJFoiHFWI2ZKmk0huZA9Z2GLAy8s168Ungq2euxefVujP/owiyKLpK9o
-	K4eoAjfy97Hb3S9AK9mNIbc047aO5sveWJlzt5GBhoKyKUQNYvaH95+D89tDwzPooeEnxT8CO27pM
-	IUcQIM1Ptw61T4qd6X89tqBe8DSsPeIxyALNB3MwfRqp128ZW1q4sHSOSflsQi3iAGZHFTHvwn1VB
-	JWhtDHwPQnkhpRwFaLfyHZs7d5Bgal2ZeGrlV9cFg2cAqrUGSa4WX0Y5Pu0NIcAUkUs3hHkJQvdyT
-	YF0F3LhBM6Ozot73wdEQ==;
+	List-Owner; bh=uNZS0SgJIvQMKDcABJaftPVRiONjRzU/b3YM/DCaE0s=; b=MY9rdAT8YsO70e
+	pc+49Rudoi1UCdQndA7aKs36vrGUHEltsJlANqnMwp5+Veb38IPy16xU2qno7zOpp4o/5BkfSRblF
+	CIJleXMtvZ1vJEXUsEqXawtWDqJKb9VjCB1dSLZKeMJJ3YrqDj59GlhuC7Sw11HKSWLJKStSFYn1d
+	nHQN83coZP4L086ZVFCXSsC8Nln3UH+Be4dEnGmC4eqg+Ba59evSU8UI/ThMCkNNB8fm2TuBf4i1s
+	k9uT6vl+FgrCHe8qy8kjxvh2Kl1RGqJkORxLIdQnYKgRCmZhUtfevprFePk+m51sheQCEKakgDTUR
+	bji4NmKjCOdDbZQsKbqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ74H-0000000EmTw-3fo9;
-	Thu, 03 Dec 2026 13:41:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZ75g-0000000EmnC-10TO;
+	Thu, 03 Dec 2026 13:43:16 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ74E-0000000EmT3-1V0z
+	id 1xZ75d-0000000Emlz-3fAc
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 13:41:46 +0000
+	Thu, 03 Dec 2026 13:43:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 65CBA62979;
-	Thu,  3 Dec 2026 13:41:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 670A01F00896;
-	Thu,  3 Dec 2026 13:41:44 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3B72640C26;
+	Thu,  3 Dec 2026 13:43:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F0F1F000C1;
+	Thu,  3 Dec 2026 13:43:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305305;
-	bh=RSAnVsChTWZTgC4ikz9iTb4DPvVgw+2u0grwPAAmUIs=;
+	s=k20260515; t=1796305393;
+	bh=uNZS0SgJIvQMKDcABJaftPVRiONjRzU/b3YM/DCaE0s=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NVPt9L8iNV7wcr3VP8sVElxPs5uwznb1QPTrBHsZahLFk9f5FM9XItXFpdzNVSJ5Z
-	 8FTmr4oTM6YZLXlkTTrIAWid0JgyNEXnWWu+ry0MRgjG3Gaef1ffXTMIKFIuJOe/2F
-	 15n0PSfFMHZj/9LsmYezxm4K86fqHcIl+uD9tbC/8jtQNWjd1Kk6WA1xP2wHxeCKuI
-	 Ls5hWjvuX3qCqVGvZlTG8oFORUI8zEbE7sIEHro/Cb5sodirQkBM5mdREia0uMsDzM
-	 2SIdky+ECe9XQLPtQHwlB83FC7Qu5KnPHDEZJY/biHm6dLiux8aZ8F6p6qvhHoQE2f
-	 Bo88EP4OpGFow==
+	b=oVCaEM096CgtavboehtHTiTKMpoRxqvwqtxHKqXNW2CpqixG3dIxOobK8FHfmWsvp
+	 CTqpPP4B0lU5HEg952NKGBw2a47uaCFicMRkHzGRRyltIJXDI7mf21avojBT2O1o3I
+	 xfeqWTuKzt5XDERDW5Stt0CJk4O9kigQcpWJGhOaja+A/f52w3UXPK28dgQiJmWLHy
+	 aKS2knogKJEhNYOYA/0z2C0qnwyn3prNuGK0ntNynaC+E+hTaX1gH10u+QT+qjxGt2
+	 z8+dfsLakAwHEEzlmLkT3JK6WmAeyJgh+9vgBDxoFZurOSBFdGltIwj2pTW+UsgJw0
+	 lymc3RRAjsfpA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] dt-bindings: arm-smmu: Add compatible for Qualcomm
- Seca SoC
+Subject: Re: [PATCH v2 1/3] dt-bindings: vendor-prefixes: add phytium
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yadu M G <yadu.mg@oss.qualcomm.com>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, devicetree@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <b6bc35c74ced4f495954cbdfc7cf1116fbfec2fb.1796215156.git.yadu.mg@oss.qualcomm.com>
-References: <b6bc35c74ced4f495954cbdfc7cf1116fbfec2fb.1796215156.git.yadu.mg@oss.qualcomm.com>
-Date: Thu, 03 Dec 2026 14:41:41 +0100
-Message-Id: <179630530189.127483.6907180105246851634.b4-reply@b4>
+To: Harry Bit <idleassetsd@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261202083046.13304-2-idleassetsd@gmail.com>
+References: <20261202083046.13304-1-idleassetsd@gmail.com>
+ <20261202083046.13304-2-idleassetsd@gmail.com>
+Date: Thu, 03 Dec 2026 14:43:08 +0100
+Message-Id: <179630538808.127483.18060937510239159834.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,27 +73,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 18:09 +0530, Yadu M G wrote:
-> Add qcom,seca-smmu-500 compatible string for the SMMU instances
-> in Qualcomm Seca SoC.
+On 2026-12-02 16:30 +0800, Harry Bit wrote:
+> Add the vendor prefix for Phytium Technology Co., Ltd.
 > 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+> 
+> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
 > ---
-> Seca is a Qualcomm automotive SoC.
-> 
-> The Seca SoC device tree using this compatible will be posted
-> separately, once the bindings are in place.
-> 
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
 
-Please slow down and get at least one thing right...
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
