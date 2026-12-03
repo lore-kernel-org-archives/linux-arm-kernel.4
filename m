@@ -2,114 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1332606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DCA606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oK1tTsxO;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gK2C4FRo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IgcTw109;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Du8wS/Hm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1cezUNlD1VoaZGmbzVMYFkd4P1TMbV8l09Ls6DJumjE=; b=oK1tTsxO40zgRZ
-	hrJSkO/36JlGnJDy9J11sUUE0b6KeiIsUPPVOMycsc1ud7b8n6k9xqd2qHIaEj2Kxv9WVUYg/YxR0
-	ikTLMM4TjT2sf4SKl0W4lEWiSewSViaW+CakVD9l174NJjyKOMSX8zYFCIDh8kEchCANsJvB0ixuY
-	+FpnNE/5f60vXXRBe0zKnVA6CPDfxeoRbi6dT7fXI0+S/CjfIONncXjMWVrXdiemDSjX9CtOrytdw
-	s49NR++Km3k91h+lXE5DCKslzbsh+pedAK+k4x1RxNPwVEJaXb/NrAcgh/FMI1oEKV8CJF2EnU3RA
-	ZFj4fmKeP7bAVlN7Jq+A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=rSw5njdm+a9mf2I/zSU8RQJdcpCUz4Zj7+N1cnHFJe8=; b=IgcTw109lIyCdh8vwv0bIv3Dsr
+	+qnO9tMs570ylQ3IIKuBdE04c/cEcbrlZI80cONRKDyNs3YHau2TW8GHN3Z2vgajj9qM9/Mw4trZ+
+	cxjxqKUhPh+6RZYwX4vkIy/a3AGqs3lCUNBnS2A3Mt6Wbyrqhs4QQ2eRhhKGIvHdiI3Dt4mLfk71U
+	CwJxZHNWIm+wkUFU3fS4L6z6aRoQ7AeAtUxFRWh1vefyOOuhoHHl57HnJE6lgJeoPZgwB5ehmA+aZ
+	3I5kBjuAFCQbKSq9T1b9WJxuVyhacRKQh1Zzz8mqxhxrpYscWgPBDYBcQHecT9sn/c8a8pXoEWKNb
+	qV/W1aKw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAh3-0000000FT6V-3Vqm;
-	Thu, 03 Dec 2026 17:34:05 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xZAo1-0000000FTtZ-2qiQ;
+	Thu, 03 Dec 2026 17:41:17 +0000
+Received: from mgamail.intel.com ([198.175.65.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAgj-0000000FSs4-1ohO
+	id 1xZAnz-0000000FTt7-0UxT
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 17:33:54 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so264525e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 09:33:44 -0800 (PST)
+	Thu, 03 Dec 2026 17:41:16 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319223; x=1796924023; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1cezUNlD1VoaZGmbzVMYFkd4P1TMbV8l09Ls6DJumjE=;
-        b=gK2C4FRoe06iowgbWE0qwKYPvx2PRD98HWzWdJpu0RWHUfibfhYgqy0BzUJGFLqV7g
-         ChDivD0n0CJPIy9YtbGnVurbojNcw+mptpYaEFW82Irz2BbecOcqIXWhwErzKOA8a31D
-         T46bJw4LaL/+LwYDIgEIjFTuO1O5BXiYciULQquuFuMKOcfBWREDTCebF1003hYMQLQl
-         oZrE5rLLue1Gu3VN/Qyr6WpI+2xz2oNOPz/8Wgyn883qXSWrDyRzQs7WriH5JBoXTmgg
-         RP/TPf9nMWiAsUh4HrfLABN30z9qJfqAVde5Jg0nqYyUgwn9pIOFg1WegfMVJLRugUEZ
-         11kA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319223; x=1796924023;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1cezUNlD1VoaZGmbzVMYFkd4P1TMbV8l09Ls6DJumjE=;
-        b=WgYOVz7dGgFZq33OJ/UDQl1XReGjp4wQxInlfadq30/iM6LtF0SV8/B9HAL0dfS/BU
-         Q2zj7w1noyI2nIxvACCB6lJD1BsrONA/mBtqjhSjQCrubID49dM85K1DNcUVbPnpnEdT
-         XAm1E7/HemnuhZKq38BftV5i29yozFkmWN+HG+0oiiwF0TLAHcVlWCVc44yOKUEXUF2N
-         BD3ItbyLxOdn44dGdfVlb2arjz2fKmP/9fvmFNfxH75DQpapU1VDpX0liOXIQUYfUXXw
-         Gq1oSD4OM8AnG1geeHf+QB4/RGIK1+DMtfL5NvtEHTMl9RTyePbXLnuD6GflLg0ZY/XC
-         iFpg==
-X-Forwarded-Encrypted: i=1; AL+hErHN1JsESPxrX+RJzTB8TOpkCbD5VntVdgyctlg2tdc4RTVg0+TATGQPPLP2TQObnbGnyyB2V5LGh5zOW3fCfYn2@lists.infradead.org
-X-Gm-Message-State: APuU4Z+Beyjclfm6zfHj6DAp+fFtzY7tu255bWSbNlvX/KtuQ2ezHjTm
-	0PQb6/NjmkRUo6Llr0dq1gZ6qROBxaEdQXevCSDij+nvxLwt5BuEWgku
-X-Gm-Gg: AZFdTZfPhxZ/N8GtoErdffBPbmk0ArpD9+nC4o/FCAM53Q+X/zWbOnk3cizc7xHFCa+
-	WyTHf+7AgiEaKrL4zdnBh9TY3rKgRnVchnx2+c7uphPlzhRA8JwbeFHirLM27RvzIK5VtXqihlp
-	MAoDcdm96aKLZ5IEAxmnd8Au7vfl8jcAdm6uF8tBVA8CsnCMCJ2UrOKPfegfzLfJ6MbvHX2seON
-	rJtTBsNYLTCx8jXAGTQT0T9wJepcyqXTgDTB8ltXNmOwmAVjsFelmBxcuLJG6mJajdVt5osm0em
-	oFyRqraD+240NbVk47c7biVhL3SbyQbpRN0GKP95rxh5Hc8qNmY8+c00bX0pKdux19peiW+zf95
-	CDIhV6AiVCrbGl53MGoWmVVt1ZKON3FADc7jKUIhgohhawPmcTFyTswLzfOio7aeV+tEMYKjyH2
-	20yUTXlyjJlZ2zFHCLxQIuCGVx/s6KsS/RfFzwzaKlgW+6VFAreKDkJPuq3wmvM8JrVBglgzF9L
-	+F8SjNgzwWsX10+xBfFNVj/8MfVeBpNVV3ywFuLB1qnvB12jkJH3x1JNQPMHHyS1CtBKZQ6YcR4
-	ksnB9SLc27M87dGhZw777G8DmvsjnVcnlhq5Jv74yxbyUCYAvWn5bw==
-X-Received: by 2002:a05:600c:8287:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bb887e064dmr873316145e9.1.1796319223571;
-        Thu, 03 Dec 2026 09:33:43 -0800 (PST)
-Received: from [192.168.100.235] ([154.182.95.194])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0066657sm74447655e9.11.2026.12.03.09.33.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:33:43 -0800 (PST)
-From: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Date: Thu, 03 Dec 2026 19:30:11 +0200
-Subject: [PATCH v6 7/8] iio: adc: at91_adc: use HZ_PER_KHZ instead of raw
- 1000
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796319675; x=1827855675;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=rSw5njdm+a9mf2I/zSU8RQJdcpCUz4Zj7+N1cnHFJe8=;
+  b=Du8wS/HmAphXGoY3j6Q89NYmPbLBGLBKLQciGXdpnETw6np0kebflhgH
+   nygdesV7s1j25oNwVuIupc86Pt5SK53FzLd2lO9bHfZf+0BpQZbWY2JbH
+   IFZkKI8ErRa4W28ZiR3DFS1ebM159OQ9x3ccrZdOPjuZcypHK2F2KnHJd
+   jq/68UoIjRgzaNbAZqZjWCkMUSJ5b9wb3smWOV94jNHMFND2PpwH2eNvy
+   oDGG6dendxjmhVjAU4wJUN8FA04bjaZsswirLqgosjaDFAaDBnzTCi8Ty
+   vUmpsw5KGvCHQ6YIUaXyG1dZ5XiA/83dzOud2eRlWU4PqoMOjc4yQ6reZ
+   w==;
+X-CSE-ConnectionGUID: VwIRRz7CSGSUXFW70VqMzA==
+X-CSE-MsgGUID: E/iRIHO0RyK8IKN0NA6YnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5286530"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5286530"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:41:10 -0800
+X-CSE-ConnectionGUID: zxp3Clr3Qu2qEVIbLEAlBw==
+X-CSE-MsgGUID: 3YMfnEOPStiew3dGh5cTFw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15629565"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:41:07 -0800
+Date: Thu, 3 Dec 2026 19:41:05 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>,
+	Mark Brown <broonie@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v17 5/6] spi: pxa2xx-pci: restore LPSS private register
+ state across S3 resume
+Message-ID: <axGpsdx7JlObLsFd@ashevche-desk.local>
+References: <20260930160629.1822-1-fourdollars@debian.org>
+ <20260930160629.1822-6-fourdollars@debian.org>
+ <20261001041301.GC176164@black.igk.intel.com>
+ <CAAT15mPZnOd+kmZv-SuM6QHTqT_s5aDAs8j9Re6PnbuLWtytWg@mail.gmail.com>
+ <20261202132821.GY953667@black.igk.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-at91-adc-v6-v6-7-bfa754299f54@gmail.com>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-In-Reply-To: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Maxime Ripard <mripard@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- u.kleine-koenig@baylibre.com
-Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Abdelnasser Hussein <abdelnasserhussein11@gmail.com>, 
- Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796319202; l=1030;
- i=abdelnasserhussein11@gmail.com; s=20261130; h=from:subject:message-id;
- bh=oG8qkwxCI4wQrAsfDPnGNwoMGnfQxVgh/w+625MjTuI=;
- b=HU7NX60CHzTNx+TOrpRwWr1JM2d5AN/sVaDN03VXeTK4H3NbIn2m7APvtwqU2E1TwbtxXIKlq
- sGU//86LxRHAg0c4VvcZvOXxsqH56w1M6jJYTzjiqgR9VZ6STsklevt
-X-Developer-Key: i=abdelnasserhussein11@gmail.com; a=ed25519;
- pk=Dmo6Edgd8J/+KWpQVKEL2K7SRVNAVmPL14Bhmt3tWrY=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202132821.GY953667@black.igk.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_093349_080395_0B70EB77 
-X-CRM114-Status: GOOD (  12.61  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261203_094115_375922_E1F53504 
+X-CRM114-Status: GOOD (  11.69  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,46 +95,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert adc_clk to kHz with HZ_PER_KHZ instead of the open-coded
-divisor in at91_adc_probe().
+On Wed, Dec 02, 2026 at 02:28:21PM +0100, Mika Westerberg wrote:
+> On Wed, Dec 02, 2026 at 07:15:25PM +0800, Shih-Yuan Lee (FourDollars) wrote:
+> > On Thu, Oct 1, 2026 at 12:13 PM Mika Westerberg
+> > <mika.westerberg@linux.intel.com> wrote:
 
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
----
- drivers/iio/adc/at91_adc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+...
 
-diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
-index ca998dc91af4..ed3431b17ad8 100644
---- a/drivers/iio/adc/at91_adc.c
-+++ b/drivers/iio/adc/at91_adc.c
-@@ -20,6 +20,7 @@
- #include <linux/property.h>
- #include <linux/sched.h>
- #include <linux/slab.h>
-+#include <linux/units.h>
- #include <linux/wait.h>
- 
- #include <linux/iio/iio.h>
-@@ -1113,7 +1114,7 @@ static int at91_adc_probe(struct platform_device *pdev)
- 	 */
- 	mstrclk = clk_get_rate(st->clk);
- 	adc_clk = clk_get_rate(st->adc_clk);
--	adc_clk_khz = adc_clk / 1000;
-+	adc_clk_khz = adc_clk / HZ_PER_KHZ;
- 
- 	dev_dbg(dev, "Master clock is set as: %d Hz, adc_clk should set as: %d Hz\n",
- 		mstrclk, adc_clk);
+> Okay thanks for sharing. Yeah in this case it would be good if you could
+> somehow take advantage of the LPSS code on the MFD side.
+
+Not that one, the drivers/acpi/x86/lpss.c.
 
 -- 
-2.56.0
+With Best Regards,
+Andy Shevchenko
+
 
 
