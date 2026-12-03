@@ -2,68 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10106606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 22:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31EE606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 22:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0I4rLvvb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ia1sdzVH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=POqRmSMf;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fSeAePHC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=B7n5NYWmeOB44NpiROO0YT6LubEvB22ES4mFcT8PQos=; b=0I4rLvvbyxTqZr5IO7jkrMFiSS
-	4Mdj6bfpUyyoDJ15EFZ+OZcxxQPycnSYw4eRX5ltzrOwsmnlpaQb1vZF92Omn78kcbDiM3o2dSQHf
-	v7pw3UqL9j8JzUjbkTtnnIMVHBuTCF2fERPBaKWxBHGTMQn2O6uZCp97CUAWE5UiTOAXHsnOrUL4i
-	Ez3qQXRgTdsR+QuIErcCsR4xA+lqzid3OJ9IyBoj7oJQKNlqoJrEeBiM9SPXnqy0taEBKhSIi+7Zi
-	CA1yUsUs2MAZXsk51XFmu4GmiXAJArKLWIAnDf4KArHXT+kCyaPv3UT+lKJDYpqfRZFWXqhrOM1V/
-	olDS6iYA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vAG/RkFMp1W/xsQgTBOp9obcmns+Kigmfd3WnXp458A=; b=POqRmSMfcj1BW/
+	/fHdOx8VUatfqI5iKidTkTNH17Wt3qrryHMTsmQPiWycYlp+m7XS/uVNCQiMW70ufavfEXYvac2ag
+	ECJsgzZqsRT2MgkAoo0RNRRu8L5NdYmYoisK0CNDvKpbN2aQbrFv46mzKI/2EDA7/upoZFeKEJXnC
+	ITfgOP2omChdv/awA8PHfnxIpKMZEN5j9/UQf5x+3RO1OcOri8tXBiL80Odk7mpXITDm/g6PPPTVi
+	h6jy+PzcBXaFArSVvddAZziS8rLYscwh3dkj9hWeH61+398M8Wf7peHiZuxRtIpl/FIl2HCMEJAiF
+	QxTw79NfA+KQ3I75OYmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZErf-0000000G4Qv-2fDI;
-	Thu, 03 Dec 2026 22:01:19 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZEsz-0000000G4us-2421;
+	Thu, 03 Dec 2026 22:02:41 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZEre-0000000G4Pt-0C2X
+	id 1xZEss-0000000G4pj-1N6j
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 22:01:18 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 636C04437B;
-	Thu,  3 Dec 2026 22:01:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B3131F00931;
-	Thu,  3 Dec 2026 22:01:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796335277;
-	bh=B7n5NYWmeOB44NpiROO0YT6LubEvB22ES4mFcT8PQos=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ia1sdzVH6TGaHps0Ksc5g4kgHfDPMxtW6kfVKQE0XRA+H5ALHi4yVZ0sIKyruNT9X
-	 JD+/PVqJVN7SRHtirW+lWRFl7UX0RVg4M2evxSigkyZpVVfMTuvuKTpYFGxXOOoMhV
-	 XJekZXDioHrbyzkLa37P6HVJRySLkbQsSEm9WqN48yLKD296fz2v0cxvK04XBGU9zW
-	 bMKv6PEik7rsrfdZkp5iguWZR7St+j+bVKsvL81sarweBpijc54iiAZuUFI/J6yEL+
-	 1q+gQazF9tLvJaGcyDe9pSzXW/yPfmzGYJiJCd3dLxEd6vQgb3R/p5lzxyPbn2UZV1
-	 0MBWUoHGL/DTw==
-Subject: Re: [PATCH net-next v2 2/3] dt-bindings: net: Add Siflower SF19A2890 GMAC
-From: netdev-bot+sashiko@kernel.org
-To: joseph@telaak.dev
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, richardcochran@gmail.com, alexandre.torgue@foss.st.com,
- joabreu@synopsys.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, gch981213@gmail.com, linux@armlinux.org.uk,
- linux-mips@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Date: Thu, 03 Dec 2026 22:01:15 +0000
-Message-ID: <179633527571.3146.14559066829679788140@kernel.org>
-In-Reply-To: <20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev>
-References: <20261201-sf19a2890-gmac-v2-2-8d2c513db496@telaak.dev>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Thu, 03 Dec 2026 22:02:39 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so2574425e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 14:02:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796335352; x=1796940152; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vAG/RkFMp1W/xsQgTBOp9obcmns+Kigmfd3WnXp458A=;
+        b=fSeAePHC/cwmkaX4CzkYs9BCPNQqcITivTQp+/50miYAf0e9Me0L7xOyDDZzUrw0OL
+         O6fCiTh4tcuFCvNtMex4XQl/fvQDsO4wXf2fOrKcP7stzDokhCPhahHbLQE8QDO+s7xz
+         nb0tvXjZ/ZWOZqb1DmuVwyftV2251wOrs3L9vLpibH5W/lCG9hhWa+calRy/GGdeVeEm
+         i3iFV5BLc2H7t9gIaNxjBvcQbPvpzH9aPiuP0SSjrnQBsRhC2oRv2mcrGW2icsIr0eJB
+         aazLZaqQ0XQB7vCSMCxQxrR+SFfOjuvO2GsVjKvlNl58UfV+AQTRMM6DOvOu8QNDv3gx
+         dFeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796335352; x=1796940152;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vAG/RkFMp1W/xsQgTBOp9obcmns+Kigmfd3WnXp458A=;
+        b=nFGGd1pARjZ3V4RA6qUukYgjvq7yFCCQf3MGdKnqLgjT5GopaioROJGuBJOfvd2sv5
+         qo/ynhs6MdXFIoyn3mFq/HjKsDs5gILlzrw/jvSlFM5N0oAv87ijDWgKqSrNHTdzwh+n
+         uNaIfyTlNfDVvcn7+u5V6hCNcWnIZXvCO3NLL5LvKYgB/P/HqxeJXhgS+Z3PmtA5UlIR
+         /YnVWLKcwdKVK2AiJya67N/mMVMEAsrtAms5vPsmw5I1h6nt0Gfo/3hg/1Nvg9ZqYJhh
+         nK/BOrBuUZDDdZNPadvdXwJqctQZl4jxe6UdhVphNSBFvBz7H4dtz9QnOGIBReS3dU1t
+         gFmg==
+X-Forwarded-Encrypted: i=1; AL+hErEEnqYA1l0AY4Y5M3LbpS3acf6nmn+UCVWhicvCf/x6AzSjuH9e2GG2TLO2uEnQmiOEw6zOgydMFPUu+ASURvvg@lists.infradead.org
+X-Gm-Message-State: APuU4Z+VBaf3qUWej8YpcJDuUathFcCSz8MP4MR9o0GyRBWXH0SCc9k8
+	gUuMJ7720oiGrqeweh4eFDzAI6W8yfjYV/qCbWBQzLcvJbJ0N/tmCE5F4RdQlMWL618=
+X-Gm-Gg: AZFdTZdPoLWlf1Jlw5sxTtuZk0Qx9eGO5EqcbNFGHBskkYSJL6T6gaMCI4NJCihzw5V
+	Yh3+wXxTWo2U+CZfSWcBoQb5h71PkzJTO4RcJ/4GOd04wLFEPv3BsXhVcDu3EcUvviTD1wqriJy
+	tDcUajr6XTDapTDVjyEzFOl92EASnorBk5KvbKyJy8iCMVpTEhRl1Ogw3fGP7XRvvhj1MqHvSbd
+	Y30Qd9/VdXpyncUS693itlGjtjJazvXZ+7yRE2wjYu9RcIXsDv/xFWGyDxWMRlV4T3r+Aw7BVXY
+	6rLVxuiVzS/+XNSKJqQI0k9BQimMiLqfOreElYyjvNrLHRcxeNM0WkHpuJbz920oZ/LNaRDgyOd
+	7SNzeDAkYm1VPyUAasZ1cMcp5XK6LxFNlGvYchPcKy30NMq1swzUy9956D8fixPnqabVqP0xPi4
+	K7YnxXYnq3FZZ9RwDIeN/RdV9uGRz/MwKIvP7+vPRHpM6GNy5VlDml/RFGuqicNUt8uoSIEP/fG
+	mjoZXy+WAVHUcMIC+L3k6wXxQ0BX9fua9Qf0QJODg3/G2gNNP9Ty8HPz2JzPatXcETDGrBWbs45
+	GrLJeJn9zYyppqo5oMBe+j94sz8TtbbG09mqeA==
+X-Received: by 2002:a05:600c:4e93:b0:4bb:818d:8d8f with SMTP id 5b1f17b1804b1-4bbeb8c4879mr62355e9.23.1796335352425;
+        Thu, 03 Dec 2026 14:02:32 -0800 (PST)
+Received: from [192.168.1.123] ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0b7f47sm5394975e9.0.2026.12.03.14.02.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 14:02:32 -0800 (PST)
+From: Daniel Drake <ddrake@baylibre.com>
+Date: Thu, 03 Dec 2026 22:02:26 +0000
+Subject: [PATCH 2/2] arm64: dts: amlogic: meson-sm1-khadas-vim3l: Enable
+ NPU
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-vim3l-npu-dts-v1-2-66070d7ff83e@baylibre.com>
+References: <20261203-vim3l-npu-dts-v1-0-66070d7ff83e@baylibre.com>
+In-Reply-To: <20261203-vim3l-npu-dts-v1-0-66070d7ff83e@baylibre.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Daniel Drake <ddrake@baylibre.com>
+X-Mailer: b4 0.14.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_140234_384175_DDDDADCE 
+X-CRM114-Status: UNSURE (   9.66  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,155 +107,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Enable the VIPPico v3 NPU of the S905D3 on the Khadas VIM3L.
 
-Low priority / nit picks for your consideration:
+Signed-off-by: Daniel Drake <ddrake@baylibre.com>
+---
+ arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-- [Low] The rgmii-delay calibration cell can only be given if a mac-
-  address nvmem cell comes first.
-- [Low] The reason given for banning rx-internal-delay-ps covers only the
-  TX line.
-- [Low] The concern says no SF19A2890 glue driver exists, so nodes would
-  bind to dwmac-generic through the "snps,dwmac" fallback, and that…
-
---
-
-dt-bindings: net: Add Siflower SF19A2890 GMAC
-
-This adds a binding for the DesignWare GMAC 3.73a in the Siflower
-SF19A2890. The binding has a second reg region for the interface
-configuration block, a fourth clock (byp_ref), and an rgmii-delay nvmem
-cell that holds the factory delay calibration. It rejects
-rx-internal-delay-ps and tx-internal-delay-ps, and it also adds the
-compatible to snps,dwmac.yaml and adds a MAINTAINERS entry.
-
-> diff --git a/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
-> new file mode 100644
-> index 0000000000000..f42276c25d2c2
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/siflower,sf19a2890-gmac.yaml
-> @@ -0,0 +1,119 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    items:
-> +      - const: siflower,sf19a2890-gmac
-> +      - const: snps,dwmac
-
-[Severity: Low]
-With only this patch applied, nothing in the tree matches
-siflower,sf19a2890-gmac. A node would bind to dwmac-generic through the
-snps,dwmac fallback, so nothing would use the second reg region, byp_ref
-or the rgmii-delay cell. The new MAINTAINERS entry also lists only the
-binding file.
-
-The next patch in the series, "net: stmmac: Add Siflower SF19A2890 glue",
-seems to cover both points. It adds dwmac-sf19a2890.c, which maps reg[1],
-enables byp_ref, reads rgmii-delay and programs PHY_INTF_SEL. It also adds
-the driver file to the MAINTAINERS entry.
-
-The snps,dwmac fallback needs to stay. devm_stmmac_probe_config_dt() only
-sets the GMAC core type and pmt when the node matches snps,dwmac or one of
-the versioned 3.x compatibles:
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c:devm_stmmac_probe_config_dt() {
-    ...
-	if (of_device_is_compatible(np, "st,spear600-gmac") ||
-		of_device_is_compatible(np, "snps,dwmac-3.50a") ||
-		of_device_is_compatible(np, "snps,dwmac-3.70a") ||
-		of_device_is_compatible(np, "snps,dwmac-3.72a") ||
-		of_device_is_compatible(np, "snps,dwmac")) {
-    ...
-		plat->core_type = DWMAC_CORE_GMAC;
-		plat->pmt = true;
-	}
-    ...
-}
-
-Two smaller points are left. The fallback does not record the 3.73a IP
-version.
-
-Also, if the glue is built as a module and dwmac-generic is built in,
-could dwmac-generic bind to this node first? Other glue bindings with a
-fallback that dwmac-generic matches behave the same way.
-
-[ ... ]
-
-> +  nvmem-cells:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  nvmem-cell-names:
-> +    minItems: 1
-> +    items:
-> +      - const: mac-address
-> +      - const: rgmii-delay
-
-[Severity: Low]
-Because the order is fixed, can rgmii-delay ever be given without a
-mac-address cell in front of it? A node with only this would fail
-validation:
-
-    nvmem-cell-names = "rgmii-delay";
-
-The companion change "dt-bindings: net: ethernet-controller: Allow a
-device-specific nvmem cell" also fixes item 0 to mac-address:
-
-Documentation/devicetree/bindings/net/ethernet-controller.yaml:
-  nvmem-cell-names:
-    minItems: 1
-    items:
-      - const: mac-address
-      - description: Named by the device's own binding
-
-A board might get its MAC address another way, such as a mac-address or
-local-mac-address property set by the bootloader, or a random MAC. That
-board would have no way to describe its factory delay calibration. Per
-this binding, the MAC then adds no delays, and in the glue driver it keeps
-whatever the bootloader programmed.
-
-The driver looks the cell up by name with
-devm_nvmem_cell_get(dev, "rgmii-delay"), so the order only matters to the
-schema. Could the schema allow rgmii-delay on its own?
-
-> +    description:
-> +      rgmii-delay is the factory calibration of the RGMII clock delay
-> +      lines, four ASCII hexadecimal digits giving the TX setting and then
-> +      the RX setting, in the lines' own steps.
-> +
-> +  # The delay of the TX delay line at its lowest setting is not known, so
-> +  # the delays cannot be given in picoseconds.
-> +  rx-internal-delay-ps: false
-> +  tx-internal-delay-ps: false
-
-[Severity: Low]
-The comment here and the commit message both give a reason that applies
-only to the TX line:
-
-  The delay of the TX line at its lowest setting is not known, so
-  rx-internal-delay-ps and tx-internal-delay-ps are not accepted: a value
-  in picoseconds could not be honored.
-
-Why is rx-internal-delay-ps rejected as well? If the RX line's offset or
-step size is also unknown, could the comment and the commit message say
-so?
-
-ethernet-controller.yaml describes these properties as the standard way
-to fine-tune MAC delays. Reviewers will probably ask why they can't be
-used here instead of a vendor ASCII-hex nvmem format, so the reason for
-RX matters too.
+diff --git a/arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dts b/arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dts
+index 4e1e9a502666..fbf5136c5631 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dts
++++ b/arch/arm64/boot/dts/amlogic/meson-sm1-khadas-vim3l.dts
+@@ -97,3 +97,7 @@ &usb {
+ &sd_emmc_a {
+ 	sd-uhs-sdr50;
+ };
++
++&npu {
++	status = "okay";
++};
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-sf19a2890-gmac-v2-0-8d2c513db496%40telaak.dev
+2.56.1
+
 
