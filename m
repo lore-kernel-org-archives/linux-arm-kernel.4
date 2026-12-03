@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A56A606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22B5606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pI3aPCB2;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nybc6xD3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bdtDHtSU;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjV7CwOp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/X1/hjIs7oHhkGnE8xLoaZGtPHst9cVuk46qi7F4an0=; b=pI3aPCB2YZhPj+
-	+lxkB717HpOJnfoiIDuaT7IOK8VeYozhJvqW6r6RFrON0gglQeV0jw5tWZyFNUS1/Em1azPhWri21
-	jPZKjVpL0bYrT+b5JsDu9KMWLfSt6JOFboJ13VrDdlSUh9dB+fXYr8YFR7QziYm1JYdjpExHgfHDy
-	pxw+Ujy8GtWEArTzUEVk7K+Dd1Av57NmTYbECs++w9kFBcimtOUJXUIne+n7VZKVMSsi9v0n312MT
-	nm0gzVHq6btW4VaDaG5QqseHdi6z5aenjI3d4g/3e+PWMS6+pQEisBs6kh2CrXFvkzdWK1a58KBvL
-	xltvm5sjNMhcQnWXjfIQ==;
+	List-Owner; bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=; b=bdtDHtSUP2uuH8
+	hGjQ4y8I/ESHdCIgd1tD9ISt6SRwSdSGP/z7iBYJbANd3+0LzOnQBjZ/SLQ/0InBb0ZMKpl94dqtt
+	zYj8ZNRhO4c/MTPcheCpCCXBRn3ftMT8LZgCr/W/BW5lisFTtueV2q0hRkfJc3/kzeRz2GUAXzUVP
+	XjfQmHiRMzEXYn1x5wBK2OATEG4CGFrRExJGlxAdAr9i3r2CCgsoDS4r1KB+7ntuRX1esICBN6Y2i
+	o6HP8/nnivmaJLtu7zNg6R1IwuhfsWv9AbBzh/1B1BH6smGN/HIVbfbq3+TiLYNiY+sbY91dOB59B
+	8NuCm0fLSaCy6Qsb1e8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9Bl-0000000FD1K-27ZZ;
-	Thu, 03 Dec 2026 15:57:41 +0000
-Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9Bg-0000000FCzX-3B7u
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xZ9Bj-0000000FD0a-1HyN;
 	Thu, 03 Dec 2026 15:57:39 +0000
-Received: by mail-ed1-x533.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so19506360a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:57:36 -0800 (PST)
+Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ9Be-0000000FCyo-0liK
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 15:57:37 +0000
+Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so16000628a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:57:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796313455; x=1796918255; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796313452; x=1796918252; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/X1/hjIs7oHhkGnE8xLoaZGtPHst9cVuk46qi7F4an0=;
-        b=Nybc6xD3DyhbIj6zk+hWcWpWleHWWxau4oLsqf/KrSGRjo4yzm6GD1BLB4UHh6i+zq
-         D3XCZ+FaA0GvlINcADVO8yvbVIxa0IuQS6urkVwfXo9+i0CYcMOj+gCxFg4okqSPmHwl
-         Vmgi+0BT2MusErA+V3wOv8vr8sxlbAY7YlrBgXHJXX70lyAYS08NNQssmZ65nDk1gw8G
-         tNGw7JDsuMZ3lpC4QInv2HXVzK0+SA6Eq/RZPp5TTgHrCwLkDy+4He1oH+X11bzAIBVx
-         +WydlScv2jBUF9UeiD/X3M9xsp1tg3Te5xxqp5II+mlnavT6Sh3NuDRo2CkVyCp5Gjcu
-         oSEA==
+        bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
+        b=jjV7CwOp4kzjxz+GkUEFFeHNVwzg0TP06jenyoOx7uqO43MtQ6sogx24M+fOQOwLBJ
+         1ClNgRoOLAr8iRSOA38G4U3eka4HVoa6vP/uhTU104V/BD4Q+iow9L8Td4RklB6tRZAE
+         he+SlcsafvEF6zFOw1EZQ2n1Afa5L51HxgfRqo5nqbJmISW4bngbNuyJrntmJuoeqGJ7
+         VW8PpO7F6tVYjTLgS9RtBXOW/TOFVpEVjkvXNQxXpSqhOoG6FkaootHssAcU2aNFuoyg
+         6xmqV5O76UZUBYbGfSSe2SGrlYm2Fv2QZg8/p1d9XyfYY5YolLNlwWogU8E3rz6V1fUE
+         sXkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313455; x=1796918255;
+        d=1e100.net; s=20260707; t=1796313452; x=1796918252;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/X1/hjIs7oHhkGnE8xLoaZGtPHst9cVuk46qi7F4an0=;
-        b=cYopl5B8CYeYF/nAwWPyu4ny9VrQ90/ktz6v+Zhef3KWd9RZFR0H+FcHv8reHadUTe
-         9C3dt/9maARLcqIfPYBKqi1goxnL+dSnkTJP6DZssOk4FuRXgu97VJDav0AF9iApfgJN
-         E7q8NdIot0/C6nX8yMkhXNMaEzfjV97GSs/t4RVtPSYd8tdu+yVS0PYLTxHxZOSgSaXz
-         SXRsYey2FcDKw8llm4DOUocOtysa6iiR8dJdJfSK8mvqOsGAFuaEIYQMFxGJ8xy3xiPH
-         yiYAwjwlR7OFbesREo37d3Y5sFyyzFEfFnMBeNC/PfK5emGGNIXIzcNA0q4Q8U0n2Qeh
-         8yng==
-X-Forwarded-Encrypted: i=1; AL+hErGgJDTm3YYWGvMa6hflk+dIexgxCzvs2DoPl4dWQC8ub3OIZaMV0t3hsuGz0oK/8ff45+WGUe6SJs9iOBtO3hR2@lists.infradead.org
-X-Gm-Message-State: APuU4Z+hte4/r53BizH/57KT4kDCsHbuROwBhgHFiU2lXJQxEE9lxABA
-	Oktbb+EHqaG2+xPEwSTEeb6DQk/pbNk3Y9sE/FbFFblUxWbXKjWV5j5M
-X-Gm-Gg: AZFdTZcplGgdyyN9qDc1cgbGesyhTrfaO1MVXMrxne2n5V9kshJEdGBGcfD0Z8hyBRF
-	i6rOAck/50fUvBhziXrjdBvhMmv0b/IFRyTApdmin1RWR4rMGJBcNvjryN8BDku/vg50CAwShKk
-	NE0ycjiPHbdTrk7o3nRukfMgmCN1R3o5FmbFJrppbYMiYhUVcQO2+E4SpCbJTZJz/6+XnSMmjoY
-	bDJlMPt3bwSdjNXxBkXKYvm8+oUPknnIAkkHItXvbCZrF62ugCyDLRMBmUdhC1qQgLVO/jvfLGT
-	JpBMuWmOPhBU/z++EMff3dkVv8uzXtsAVqkqHXWkFLkrLQMqfPjTiHpry+YhqcJCB5caHh0nC1K
-	hMGczSG9fIMXBFBju3JmSE5uNgOqnBrNlPCm7LsK/3JbeXGD/3nckH2DUKHb3xz65CEstINV557
-	UeIAEf9ezCcY9MuaEJQPu77CuGsgcWrEaBUjH8pmiU/3qpiK/Ga7kwASapuX09FAUuK2ueW+61f
-	q8gLCKga+xki2Won+19FF16kOHGydF89tdWKnosAClFHvYn64Pj4skDe3C9kfomNf8DvdsbuzOG
-	pfqBje5DdInflNmFOy/9RKtvIjJBZT8h6utooV7I2ZFGW9jDHIKgKgefcgxbdqR5klkip+LwXZg
-	Fx4os24YydH9YA6HzG1c4fXiwseXZuNdH77qnRODoXbDS
-X-Received: by 2002:a05:6402:5411:b0:6bc:6b2e:9375 with SMTP id 4fb4d7f45d1cf-6bc6b2e96f0mr3840216a12.6.1796313454568;
-        Thu, 03 Dec 2026 07:57:34 -0800 (PST)
+        bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
+        b=QMBVPyLHOx9CmuK3r7N0CEBLG1Jz1HeWLVWdro6SJiOUuxWmMEIjQlsPisXeSqj81o
+         GHAxnrrTr4gn7Gq2AFvoTAJmbb7glcRC63Sb93kT+x1ZatJ0zrkxHCxJoAOTLwuNXONl
+         LsymQoYWbzo+aXuaLHRdKbKAEveUq4zEcKkbZylri7Nytvc6TdzB0wrIcPH06p50vET/
+         jY8Lao37w0izo/WnR1aYU7uLui0/rfIEUBhhsBE1Okj8jkL+l6VylEZaSSNcwkw7FyY0
+         hGF+og1P2SiGkCV6NYB87mP17grFDaiiVy5Y4w6vXA+Ah0xZDIxa45b7ZG2kRFJeMrgP
+         qy+w==
+X-Forwarded-Encrypted: i=1; AL+hErE6nGn+TGxt5njDpbwJhfCJ7LvwXV+5uRBFn2Jr7zImTJ8f8BrygMXMzhI8r3GP0gzMX1S+GTfSetLdzXeLjzAP@lists.infradead.org
+X-Gm-Message-State: APuU4Z+7w9+aDURrp63clvWiazLqmJKImIUV2a4IhLw9OBOGRSgEBrcw
+	o8V3ryXxtPQVuzE7JMRrC5FYnmgrmQa0NUvz6IxG92XqZl2ZeH8gCs9d
+X-Gm-Gg: AZFdTZeDZb3VAKxHtzhyc1BlgBga6/QBcXP1bAdYCxgQOpBvanZsmOW9FJO1bdFu+8l
+	MR5ECwhJpfccKer4dNCd1lWVDoj8GmmclSonIvIrCIASZ/gRpWxuL28+r57tx1F/M1VgIOeReb+
+	OXiU76YQTdQayiAdlaeVVvr7P7tupz90CPWrwFUKBs29eAhlOimCSw+4N2FvbE6Z/IIPVAXBgMx
+	0ANGgT1r+Ff4hoFi++02Lrcuf3RYy8y4ersXTkSsG6fe3KSUeQ+xeFbKVaN9E63VZttvmWz+8OD
+	x7v6MHfIQ72jOLjD21BQyHyzUO12z+HzlO+rrV5fpRf1XkhX2UcmEPh9B9da8zWgtpR3tr5hkaS
+	7eFxgdqimkjNKPSfojx0AZylC3dGT4u8ogk2Nw2WLcF8qQgmYIKwrdsujYXnqWGUA5jYd7dlhmj
+	LaL/MojH2lpXjLyqD6cByPb6O3HyQQH4WB8/8h0b5Diwx5MzRKihdkj9vQYm4m2fXChNNv5Qk5y
+	MKsOHwDkLbSAYcVH8y/6FYim9x5wboOBXoS6uwvw8sbQ82Cz1VvVfqUneWQQArub08lPPmSWKNA
+	VeNMsqXBKqkrQ6M41GCHlZnou+0Dt+GIGzZD6E4v3mt9bi1za8sS+BrIdmglvy+CScAfGM2afr5
+	vzrniXljNgBTMc07UuPcW8yEKyPI/ZVaM9ev9CTYHkMHm
+X-Received: by 2002:a05:6402:1e90:b0:6b6:8ed8:765a with SMTP id 4fb4d7f45d1cf-6ba37eb79cdmr30419889a12.38.1796313451916;
+        Thu, 03 Dec 2026 07:57:31 -0800 (PST)
 Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.33
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:57:34 -0800 (PST)
+        Thu, 03 Dec 2026 07:57:31 -0800 (PST)
 From: Jeroen Trappers <jeroen.trappers@gmail.com>
 To: rafael@kernel.org,
 	daniel.lezcano@kernel.org,
@@ -91,9 +91,9 @@ Cc: rui.zhang@intel.com,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: apple: t7000: Add die temperature sensors and thermal zones
-Date: Thu,  3 Dec 2026 16:56:00 +0100
-Message-ID: <20261203155600.3911447-4-jeroen.trappers@gmail.com>
+Subject: [PATCH 1/3] dt-bindings: thermal: Add Apple T7000 die temperature sensors
+Date: Thu,  3 Dec 2026 16:55:58 +0100
+Message-ID: <20261203155600.3911447-2-jeroen.trappers@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
 References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
@@ -101,8 +101,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_075736_820355_01456FB0 
-X-CRM114-Status: GOOD (  14.85  )
+X-CRM114-CacheID: sfid-20261203_075734_249372_6B166536 
+X-CRM114-Status: GOOD (  16.36  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,185 +122,110 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the A8's die temperature sensors and add three zones: the CPU
-complex (TCC sensor 2) and the two power manager sensors. The CPUs
-throttle from 70 C (apple-soc-cpufreq is the cooling device), 90 C is
-hot and 100 C, the alarm temperature in the boot chain's device tree,
-is critical, below the hardware failsafe (SoCHOT) at 120 / 125 C. The
-CPUs are the only cooling device, so the power manager sensors, which
-also see the GPU's heat, throttle them too.
+The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
+nodes of Apple's device tree: two in the power manager, sharing one
+register page, and three in the CPU complex (TCC), sharing a second
+page. Describe them as one thermal sensor whose cell is Apple's
+tempsensor index; the TCC page is optional.
 
-The sensor page lies after the end of the pmgr node's range
-(0x20e000000 + 0x24000), like the watchdog's.
-
-The trips were validated on the iPhone 6 (N61); they are conservative
-for the other T7000 devices, which share the SoC.
-
-The nodes were drafted with an LLM coding assistant and reviewed by me.
+The binding was drafted with an LLM coding assistant and reviewed by me.
 
 Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
 ---
- arch/arm64/boot/dts/apple/t7000.dtsi | 119 +++++++++++++++++++++++++++
- 1 file changed, 119 insertions(+)
+ .../bindings/thermal/apple,t7000-thermal.yaml | 65 +++++++++++++++++++
+ MAINTAINERS                                   |  7 ++
+ 2 files changed, 72 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
 
-diff --git a/arch/arm64/boot/dts/apple/t7000.dtsi b/arch/arm64/boot/dts/apple/t7000.dtsi
-index 0342455d3444..ecac3d3b59b4 100644
---- a/arch/arm64/boot/dts/apple/t7000.dtsi
-+++ b/arch/arm64/boot/dts/apple/t7000.dtsi
-@@ -12,6 +12,7 @@
- #include <dt-bindings/interrupt-controller/apple-aic.h>
- #include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/pinctrl/apple.h>
-+#include <dt-bindings/thermal/thermal.h>
+diff --git a/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+new file mode 100644
+index 000000000000..c5418ba9697b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/thermal/apple,t7000-thermal.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple T7000 (A8) die temperature sensors
++
++maintainers:
++  - Jeroen Trappers <jeroen.trappers@gmail.com>
++
++description:
++  The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
++  nodes of Apple's device tree. Two are in the power manager and share one
++  register page; three are in the CPU complex (TCC) and share a second page.
++  Each sensor accumulates samples between a start and a freeze of its
++  control register; the result is a signed fixed-point temperature in
++  degrees Celsius, converted with the calibration the boot chain programs.
++
++$ref: thermal-sensor.yaml#
++
++properties:
++  compatible:
++    const: apple,t7000-thermal
++
++  reg:
++    minItems: 1
++    items:
++      - description: power manager (SOC) sensor page
++      - description: CPU complex (TCC) sensor page
++
++  reg-names:
++    minItems: 1
++    items:
++      - const: soc
++      - const: tcc
++
++  "#thermal-sensor-cells":
++    const: 1
++    description: |
++      The sensor ID, Apple's tempsensor index:
++        0 = power manager (SOC) sensor 0
++        1 = power manager (SOC) sensor 1
++        2 = CPU complex (TCC) sensor 0
++        3 = CPU complex (TCC) sensor 1
++        4 = CPU complex (TCC) sensor 2
++      IDs 2 to 4 need the "tcc" page.
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - "#thermal-sensor-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    thermal-sensor@e02b000 {
++        compatible = "apple,t7000-thermal";
++        reg = <0x0e02b000 0x1000>,
++              <0x02230000 0x1000>;
++        reg-names = "soc", "tcc";
++        #thermal-sensor-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 84cb98ef4c49..667f9f37b824 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2140,6 +2140,13 @@ L:	linux-hwmon@vger.kernel.org
+ S:	Odd fixes
+ F:	drivers/hwmon/applesmc.c
  
- / {
- 	interrupt-parent = <&aic>;
-@@ -34,6 +35,7 @@ cpu0: cpu@0 {
- 			reg = <0x0 0x0>;
- 			cpu-release-addr = <0 0>; /* To be filled in by loader */
- 			performance-domains = <&cpufreq>;
-+			#cooling-cells = <2>;
- 			operating-points-v2 = <&typhoon_opp>;
- 			enable-method = "spin-table";
- 			device_type = "cpu";
-@@ -47,6 +49,7 @@ cpu1: cpu@1 {
- 			reg = <0x0 0x1>;
- 			cpu-release-addr = <0 0>; /* To be filled in by loader */
- 			performance-domains = <&cpufreq>;
-+			#cooling-cells = <2>;
- 			operating-points-v2 = <&typhoon_opp>;
- 			enable-method = "spin-table";
- 			device_type = "cpu";
-@@ -216,6 +219,14 @@ wdt: watchdog@20e027000 {
- 			interrupts = <AIC_IRQ 4 IRQ_TYPE_LEVEL_HIGH>;
- 		};
- 
-+		die_temp: thermal-sensor@20e02b000 {
-+			compatible = "apple,t7000-thermal";
-+			reg = <0x2 0x0e02b000 0x0 0x1000>,
-+			      <0x2 0x02230000 0x0 0x1000>;
-+			reg-names = "soc", "tcc";
-+			#thermal-sensor-cells = <1>;
-+		};
++APPLE T7000 THERMAL DRIVER
++M:	Jeroen Trappers <jeroen.trappers@gmail.com>
++L:	asahi@lists.linux.dev
++L:	linux-pm@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
 +
- 		aic: interrupt-controller@20e100000 {
- 			compatible = "apple,t7000-aic", "apple,aic";
- 			reg = <0x2 0x0e100000 0x0 0x100000>;
-@@ -274,6 +285,114 @@ i2c3_pins: i2c3-pins {
- 		};
- 	};
- 
-+	/*
-+	 * The CPUs throttle from 70 C, 90 C is hot and 100 C (the alarm
-+	 * temperature in the boot chain's device tree) is critical, below
-+	 * the hardware failsafe (SoCHOT) at 120 / 125 C. The CPUs are the
-+	 * only cooling device, so the power manager sensors, which also see
-+	 * the GPU's heat, throttle them as well.
-+	 */
-+	thermal-zones {
-+		cpu-thermal {
-+			polling-delay-passive = <250>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&die_temp 4>;
-+
-+			trips {
-+				cpu_alert: cpu-alert {
-+					temperature = <70000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
-+				cpu-hot {
-+					temperature = <90000>;
-+					hysteresis = <3000>;
-+					type = "hot";
-+				};
-+
-+				cpu-crit {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&cpu_alert>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+
-+		soc0-thermal {
-+			polling-delay-passive = <250>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&die_temp 0>;
-+
-+			trips {
-+				soc0_alert: soc0-alert {
-+					temperature = <70000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
-+				soc0-hot {
-+					temperature = <90000>;
-+					hysteresis = <3000>;
-+					type = "hot";
-+				};
-+
-+				soc0-crit {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&soc0_alert>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+
-+		soc1-thermal {
-+			polling-delay-passive = <250>;
-+			polling-delay = <1000>;
-+			thermal-sensors = <&die_temp 1>;
-+
-+			trips {
-+				soc1_alert: soc1-alert {
-+					temperature = <70000>;
-+					hysteresis = <3000>;
-+					type = "passive";
-+				};
-+
-+				soc1-hot {
-+					temperature = <90000>;
-+					hysteresis = <3000>;
-+					type = "hot";
-+				};
-+
-+				soc1-crit {
-+					temperature = <100000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+
-+			cooling-maps {
-+				map0 {
-+					trip = <&soc1_alert>;
-+					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
-+				};
-+			};
-+		};
-+	};
-+
- 	timer {
- 		compatible = "arm,armv8-timer";
- 		interrupt-parent = <&aic>;
+ APPLETALK NETWORK LAYER
+ L:	netdev@vger.kernel.org
+ S:	Obsolete
 -- 
 2.47.3
 
