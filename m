@@ -2,69 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C1F606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 08:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818A9606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 08:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ou11x9Hg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YelwwY2b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K5Me9D+8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2mkEJud
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=oxCjKHPknQxJ0lBdEseis/WgFRsnDlZEueXp+r2PMrU=; b=Ou11x9HgiJW5k7
-	tmpLHzEzAnFbbkQEM67DbFn3h8bELYzOefT7EbHwebI3y/proRftLofwA2buy8EGFs6neXmlAsy4K
-	BEECZyiDgjQ+TGZQlPfPqvBXEKYBB0hOuqELs33PCBA371JCNXBYiN47OMxF0aBnW3EXUA0blx71W
-	T6uvJU8BfRDn2hYDABi1zSKgydeKJo3ouZcR2O6J68sCW/fQJQGfFQimO6S2z+4Yi+JJTxYtSF7Ma
-	9/pS23oNk5tO6QAUJ2FH3jzgAZq2ceJPq4bHoNYN/lqoaViiF7rb+jecK1h3hXbhttWfucq2ic8wM
-	ymBwTOSLgLabVO4E1aAg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HlyGyNJKsYzt77ijDMRz/kwXkq17OV//KU9JKEV8W4U=; b=K5Me9D+8bD+yMGfnT0rKF946bq
+	ZmLSIVP4imCMGnwW3YoHAXjN+CO/8u278dmDq7JL+SxGp/409dvUWFzZbudMm25i8KlUnfoRhWi8g
+	qSb88Kms5Pi73MWDMCmBOboGVX6iFLFMLbIous5zRr61gYaNAezKS2yt9qv1hxMO+8LMWGmBTIy5O
+	fECvSN+oAbqi5ASf7dbOPLTT3jaaMDlc1yhDWPpA87ZWvlVQyyB72wKmzvNUpS6XNmCSPC9IkfPyQ
+	lbXok3G5iAoZ3yZDi52qSfh/o+ImLmzEtca4qV40I9iUaTLE+07fPuGp0A7CWmMw9gvo6T77TrZNH
+	cQB6EHMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ29H-0000000DqHc-0392;
-	Thu, 03 Dec 2026 08:26:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ29G-0000000DqHM-3Dht;
+	Thu, 03 Dec 2026 08:26:38 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ29F-0000000DqEl-05uV
+	id 1xZ294-0000000DqE9-1hop
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 08:26:37 +0000
+	Thu, 03 Dec 2026 08:26:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BDC6A45764;
-	Thu,  3 Dec 2026 08:26:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77A71F00926;
-	Thu,  3 Dec 2026 08:26:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B57A761FB7;
+	Thu,  3 Dec 2026 08:26:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DB91F00893;
+	Thu,  3 Dec 2026 08:26:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286396;
-	bh=oxCjKHPknQxJ0lBdEseis/WgFRsnDlZEueXp+r2PMrU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YelwwY2b11NKLiecX1Z7dvzME6YSzyGuI88s8kP7v5qVw5w6BU9974LoOQSv+PFJa
-	 rs105xrp6Mb7tPUS5av5z3z9YFtfTJIwi0vc/gslvb9J2YSZCtfdT8FSDAuOZG/FDs
-	 SSiyTBCkLOq2d+vWbeHQd89pzRkDF4T+yXyeiwPRG1/J+XbcKtSvPIqhbhwsuoos1g
-	 VVBv9jbcB5bLgCWQKV7d6L4I86M+dXJAvaBqJ2gClkUlNLQ9Jr0LghD2Mn6jw6X7Su
-	 rcdK2xnXV9RRuvCYpP05HRnsPjzNP2m4fKO1n0WKD3MXuam6p8bIV6mmuuE1z5P6Bm
-	 FtGVskeVtcjbg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 10/10] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
-Date: Thu,  3 Dec 2026 08:26:11 +0000
-Message-ID: <f53e9d28b35c2d6d6564d651a87074e602aa7223.1796286324.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796286324.git.lee@kernel.org>
-References: <cover.1796286324.git.lee@kernel.org>
+	s=k20260515; t=1796286385;
+	bh=HlyGyNJKsYzt77ijDMRz/kwXkq17OV//KU9JKEV8W4U=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=i2mkEJudguVFsMbSdHa+cUlDPhWLjoHQtROoMNfIlE4hPUfZJME5XaT9JBqd4R+88
+	 o10kOET4CQqlSGNJxiTx8bTcupLzpX8NM3yoPJB693NOZHfWEc0Z+xwqegWxEGO3NF
+	 ruwHPFqu2piE5a/iIjw/1btjDV9xjCPBUk2G3C4K8IfoSnG2tpnEqbBcaN1owybdtv
+	 fop6+m7J2jxKxsa/sVwLN5AP5RUCj4vMtR/q1adHOmPMcnfcyblZqAAH9yJk7xboWj
+	 d0k8XIl1hj/yGgohtwPb13V8a5O/v+o+R70mLsCKsCoxzPpH/dRrYyv0XOJxOMPtkO
+	 GEfWHXoC8BPzg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
+Cc: Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: RE: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+In-Reply-To: <SA2PR11MB4844865AF97FF7F85B5F6D928C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-11-aneesh.kumar@kernel.org>
+ <SA2PR11MB4844865AF97FF7F85B5F6D928C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Date: Thu, 03 Dec 2026 13:56:14 +0530
+Message-ID: <yq5ase0e3h3t.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,64 +101,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-stm32_bsec_optee_ta_write() opens a TEE session via
-stm32_bsec_ta_open_session() before validating that offset and bytes
-are 4-byte aligned.  Because the parent NVMEM device registers with
-word_size and stride set to 1, an unaligned write reaches this function
-and returns -EINVAL directly without closing the opened TEE session.
+"Tian, Kevin" <kevin.tian@intel.com> writes:
 
-Validate offset and bytes alignment before opening the OP-TEE session.
+>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> Sent: Wednesday, November 25, 2026 4:11 PM
+>> 
+>> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
+>> while a function is in use. Validate the function's TSM association and
+>> increment PF0's dsm_context_users count on get. Find PF0 through the
+>> same function and decrement the count on put. Reject disconnect with
+>> -EBUSY until all users have released it.
+>
+> 'context' is confusing here. what about 'link_users" as the real purpose
+> is to reject link disconnect when the count is positive?
+>
+> then the related helpers can be renamed:
+>
+> pci_tsm_context_get/put() -> pci_tsm_link_get/put()
+>
 
-Fixes: 6a0bc3522e74 ("nvmem: stm32: add OP-TEE support for STM32MP13x")
-Closes: https://sashiko.dev/#/bug/linux-b95e4408-6d2d-4b55-a422-f96cba011647
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
 
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Etienne Carriere <etienne.carriere@linaro.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>
+Sure, I'll update the names.
 
- drivers/nvmem/stm32-bsec-optee-ta.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+>
+>> 
+>> The caller must prevent removal of the function between get and put, for
+>> example by keeping its VFIO device open. No per-call allocation is
+>> needed.
+>
+> closing the VFIO device doesn't remove the pci device.
+>
 
-diff --git a/drivers/nvmem/stm32-bsec-optee-ta.c b/drivers/nvmem/stm32-bsec-optee-ta.c
-index f89ce791dd12..7ffeaa4258a1 100644
---- a/drivers/nvmem/stm32-bsec-optee-ta.c
-+++ b/drivers/nvmem/stm32-bsec-optee-ta.c
-@@ -211,14 +211,14 @@ int stm32_bsec_optee_ta_write(struct tee_context *ctx, unsigned int lower,
- 	int ret;
- 	u32 session_id;
- 
--	ret = stm32_bsec_ta_open_session(ctx, &session_id);
--	if (ret)
--		return ret;
--
- 	/* Allow only writing complete 32-bits aligned words */
- 	if ((bytes % 4) || (offset % 4))
- 		return -EINVAL;
- 
-+	ret = stm32_bsec_ta_open_session(ctx, &session_id);
-+	if (ret)
-+		return ret;
-+
- 	memset(&arg, 0, sizeof(arg));
- 	memset(&param, 0, sizeof(param));
- 
--- 
-2.56.1.911.g883d8bcb20-goog
+What I meant is that VFIO prevents the PCI function itself from being
+removed.
 
+-aneesh
 
