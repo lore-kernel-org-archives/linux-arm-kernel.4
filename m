@@ -2,88 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BFB606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE51606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N7dUZwmm;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AdG+P2UY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AVTbX/wR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1L+jhDP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X8rIRURnTIVrBKtxruRJaeLpIhGYLeEEaDChF6VOxao=; b=N7dUZwmmjaRbcqL3JEa36cE43t
-	YiJjafUKErwhtoIi8wxXocLLAXfUc8uEI6+kjCfyN4OAXURZFR9IAyU7FFEPTaQNaaXu5s0ayjSM8
-	E+JMhYgvvf5yctMn/9uuxgnn4GXDvHHdIQM0gepiaxH7umlCXACCMLFc5YjHiPRar3YpXdOsRgDOF
-	U6iN+Ptgv5/F1fK0OgtPuftuhdN3jEn7i3yuvKChbJfnaHcWuxjXgU7Hun9knoqkFr9seXaHLbGL/
-	qTh7QEQU03H6FP+u8MeOAKQwdKim5IeVRBB29rtvqpsDIecVd2jm0kvXC/dl2s/18u7OptO06oIOK
-	CFt4zIFQ==;
+	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=; b=AVTbX/wR5NXrgb2+2lsmRElOAO
+	Hi2ct5b2xF9CyfMVQwOLv8BpzysMRD0Xbv5HRTr0oSjhwJBWrrQwYaHWYL/Mk3mZQgKYRy5scS41o
+	Ofr2Kd+3BAhaIxCxuoLfPjLHcaCjtLZzm2+t0OFIUIUoT2ZvkY6iU7T13PIThV2Yz7JC7+j3x0QXI
+	dE8pNfANBKgbEgqM9RfKaq3NASAMv8i3Z4Ot/ZYuFfd9EaTRz57ajd6Czh3aY0qjal32E3f/vUz9o
+	73fGstEfWlFBmE2Ty18vXMS86+VSsnepCZpLMtbjCpSQu8Cs/nJwTGzuwV9Z+5DJIQ4R4N8KovRBH
+	v2bCNRqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5Mo-0000000ERlz-1Tat;
-	Thu, 03 Dec 2026 11:52:50 +0000
-Received: from mail-ej1-x646.google.com ([2a00:1450:4864:20::646])
+	id 1xZ5XK-0000000EVWT-2yUC;
+	Thu, 03 Dec 2026 12:03:42 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5Mm-0000000ERj5-0glQ
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 11:52:49 +0000
-Received: by mail-ej1-x646.google.com with SMTP id a640c23a62f3a-c504bdea834so1023908266b.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 03:52:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796298766; x=1796903566; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X8rIRURnTIVrBKtxruRJaeLpIhGYLeEEaDChF6VOxao=;
-        b=AdG+P2UYgAHm9X4+l92/GGQa4VpAs825s3oVXnRAjNOPD2yJL1NBWFwwql0tXYn9pX
-         a/SBbc2k4KyfLV78Y24AYTa6TQhnECcEPqLN2VdEv4gMWe68Jc/yABG4jK1hbuzpUZmr
-         ziEpB+O2xwkPVKW7hubWTyEzMJE6mk9DEh8MbpDDeN0eN5Z7GtsxaQN8+zAJ9/okbHdr
-         QvElL+DKK5C45K39rUOLFru6KdZXENYWyFt7LtSLbMrM5KrxdzCudZKLOi6+1+HdzSNY
-         Agu6k4GCaVRsy4gw7WgYSdiQRHKX+uI/57Hb3sMng1xL0+Macilg68wOjRtfIpdqbclC
-         QjTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298766; x=1796903566;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X8rIRURnTIVrBKtxruRJaeLpIhGYLeEEaDChF6VOxao=;
-        b=1pJ0bdoYuEtMo3mwrExPJxI/o9IdK3ADvfLt6Zk3dwYdl+bg0/xwycbetMxtigWK+o
-         D+fO81f+GbA7uf4Ic9IOOsqlUwiM4U+SJkSZvoFhHsMT6v4WXuw4Hpk4a2War9G9GtGX
-         Jc22Ou4gVQuDB/JqSHqn4lYFBlkVgWzA15Pa0LoQIDLn+EYKb7lWf3c1puuAjppMYiUU
-         JvCklC9JiFjVAq5UmSmQHjWzpvAMNxiYP82xOoonBlBdPvbQi+rw2wgo/NgRBV1qs21A
-         aBUZsHNazb4DFEzXqhVDEdxwuZ4XqKp+iNDg1HM3/l4UzwVkZDIfJXKcROJrX7nRBPCo
-         sLUA==
-X-Forwarded-Encrypted: i=1; AL+hErGBZ1u82KWa3zd3bHvQNEidUQDuI55BBMkphJ5wwZUWizmLKyLXpC49bW4Dd+WbUCDnFGIsYc2dqSbnUy5UwHDm@lists.infradead.org
-X-Gm-Message-State: APuU4Z8U/aHmuHKhJ+AZN36JurBX1wT3Ly3MeeKxgbxK6sYWywTjaeQW
-	izIQOJAhqLImp3EH91WzjWbkERK3OE9FkttzUoRDkE8pbXChadtfbOBsZF1a8iOvAy36jsPDurM
-	vFFVPCamx2YGFMWHeQfEusg==
-X-Received: from ejbxj24.prod.google.com ([2002:a17:906:d338:b0:c51:eaf:ad71])
- (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:907:a890:b0:c40:5ee3:8698 with SMTP id a640c23a62f3a-c513ab0efcbmr3626113966b.31.1796298765652;
- Thu, 03 Dec 2026 03:52:45 -0800 (PST)
-Date: Thu,  3 Dec 2026 11:51:49 +0000
-In-Reply-To: <20261203115209.1690207-1-vdonnefort@google.com>
+	id 1xZ5XJ-0000000EVVZ-07I7;
+	Thu, 03 Dec 2026 12:03:41 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0FAF240089;
+	Thu,  3 Dec 2026 12:03:40 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796299419;
+	b=xwndX7ObCB560e7ObXHLtlpY2D32o2V3gn2EvwPQ0XsPg+6nbnpVxUFyIryG4GrItor9
+	 5XVLeQdb7Ly6AZ+VplDMGVLytiHZx7Z/1V3W06Dy+vVoHW6ugE4UeO1k130WcO7Pa6Mwx
+	 P+fWYQDZSDx2bR9WYr8waIgXnWTTBXYLiSWeNYsBtiR08gYlfdkW7X20Rbis6q1GsuLuL
+	 MW15T+KWb4yOZ85te/ge+5HGEs59jnDLpXRx/dQA6oWyCg4YINxBZhBjNcQEniY/5GlPL
+	 fZUanCB6+VvdSZuUL9Ub+xZGW+x6vGFUcZCLA+cfLY/tfTAoAQMmSOIVlGbfPQccbaQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796299419;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
+	b=GqTY3bxZcmkxwOt0uaxeTTrolyHlK+Oc6VHtDsW6Kd/Liiq6Sfl4PDxidxxz00jlPhNv
+	 oU4bGlimGYJeMRG4TlaxdybzO0P9UtBB+P5qEm6B6o7wNGluZvXrKopgHrvSbnBc2Y4MG
+	 eif33VhTd9jZnj9ZG/sXEQAsm0FvGs4470u7FA8l2h0vDs3zeZxq7W0Ncd2ksnwHboPVt
+	 R56Lrw5TIqbRDFvuJJyiv9eFrTCpA31gfY3ge85O69oqCwAFWSWD04vAdTwuRSclQsJle
+	 LrDLooN0je4iCdpUlGccG3XyxxsUsvZKDqqHfqXV3Zxti/XWlm0ZUUM+wPM3LsW+RTw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A46921F00896;
+	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299419;
+	bh=FhL+IzLPVDO6nO0AldBNoNQbj4vDaHoQsn5eUfoqbPk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=e1L+jhDPVeyZ77GTZb9uU8KOSfnP5+vDl+DONrqTsfsn3smXU+fszHf4yK1HK+rFl
+	 wHRyEC+Oxj3xauv3XGqyNwvl0KHHDkVdDA7YqhYU3KbC+STXxb7bNtbiAXFr6XjR+A
+	 8Br0XaEfWXDCXRxnRsIN2+MJxY72ibi6HTcwrC2W2iNzTWvOksrboov2nDA/kV0ytL
+	 QuIk6J0mTq+ffubjBzDRXHT5XSW9Hjr+u4A8HKxV1/Y8aqMmxGqvae/I8rvX5O0u91
+	 VnjqJWhIx9YZ6F+K/t7S93g2TG/lWS/+ghtjF+rheohwi7haK0QAQvpKoprZof4pdE
+	 O2PYLb/+L3aHw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3079D4F959;
+	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Date: Thu, 03 Dec 2026 12:03:24 +0000
+Subject: [PATCH 1/4] thermal/drivers/mediatek: Add efuse calibration
+ support for mobile SoCs
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261203115209.1690207-1-vdonnefort@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203115209.1690207-5-vdonnefort@google.com>
-Subject: [PATCH v6 04/24] KVM: arm64: Use block-level annotations when setting
- up the host stage-2
-From: Vincent Donnefort <vdonnefort@google.com>
-To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org
-Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
-	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, 
-	kernel-team@android.com, fuad.tabba@linux.dev, qperret@google.com, 
-	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_035248_251165_5A78CDE8 
-X-CRM114-Status: GOOD (  20.60  )
-X-Spam-Score: -9.5 (---------)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-mt6797-thermal-support-v1-1-19595fe11814@protonmail.ch>
+References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
+In-Reply-To: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
+ Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=5959;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=WS8ReV65sjnNHvaIFybXOIPhlhR6ZDg5eEL74TThZVs=;
+ b=drdv4yEJF3o5pef00Ysx7HWhL/bGL4pdTV7itkjelEv73suySt868miWn2bC/Rk7pzFNKxJ+S
+ kXmXnWmJKJwClu4V7+xk0Y/+IDpvKWciCpv/wotk4C7xa5NDbgfrmqc
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,262 +114,192 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: bengris32@protonmail.ch
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During pKVM initialisation, fix_host_ownership() configures the host
-stage-2 mappings to match the hypervisor stage-1. Previously this was
-done page-by-page. Now that the host stage-2 supports block-level
-annotations, refactor the walker to apply the ownership state to an
-entire range at once.
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-This reduces host stage-2 page-table fragmentation and memory usage by
-avoiding allocation of intermediate page-table pages.
+The efuse calibration layout on mobile MediaTek SoCs (MT67xx / MT68xx)
+seems to sit in between the V1 and V2 layout. Whilst it overall is
+mostly V1, it has additional entries for ADC_OE, which is otherwise
+only seen in the V2 efuse layout [1] [2] [3] [4].
 
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+The downstream driver's implementation for raw_to_mcelsius uses a modified
+version of the V2 calculations, with differences being: VTS value for each
+sensor and slightly adjusted constants / slope correction.
+
+Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediatek/thermal/mt6797/src/mtk_tc.c#L326-L659 [1]
+Link: https://github.com/NotKit/kernel-4.4-alps/blob/master/drivers/misc/mediatek/thermal/mt6757/src/mtk_tc.c#L257-L570 [2]
+Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineage-24.0/drivers/misc/mediatek/thermal/mt6768/src/mtk_tc.c#L280-L643 [3]
+Link: https://github.com/LineageOS/android_kernel_xiaomi_mt6768/blob/lineage-24.0/drivers/misc/mediatek/thermal/mt6873/src/mtk_tc.c#L212-L584 [4]
+[rva333: select calibration value from the struct field instead]
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 ---
- arch/arm64/kvm/hyp/include/nvhe/memory.h |   5 +
- arch/arm64/kvm/hyp/nvhe/mem_protect.c    |   5 -
- arch/arm64/kvm/hyp/nvhe/setup.c          | 157 ++++++++++++++---------
- 3 files changed, 104 insertions(+), 63 deletions(-)
+ drivers/thermal/mediatek/auxadc_thermal.c | 93 ++++++++++++++++++++++++++++++-
+ 1 file changed, 91 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/kvm/hyp/include/nvhe/memory.h b/arch/arm64/kvm/hyp/include/nvhe/memory.h
-index b50712d47f6d..86a51cf1d590 100644
---- a/arch/arm64/kvm/hyp/include/nvhe/memory.h
-+++ b/arch/arm64/kvm/hyp/include/nvhe/memory.h
-@@ -122,6 +122,11 @@ static inline void set_hyp_state(struct hyp_page *p, enum pkvm_page_state state)
- 	p->__hyp_state_comp = state ^ PKVM_PAGE_STATE_VMEMMAP_MASK;
- }
+diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
+index 434f856c0f04..5b116cbb0af9 100644
+--- a/drivers/thermal/mediatek/auxadc_thermal.c
++++ b/drivers/thermal/mediatek/auxadc_thermal.c
+@@ -140,6 +140,12 @@
+ #define CALIB_BUF0_O_SLOPE_SIGN_V1(x)	(((x) >> 7) & 0x1)
+ #define CALIB_BUF1_ID_V1(x)		(((x) >> 9) & 0x1)
  
-+#define for_each_hyp_page(__p, __st, __sz)				\
-+	for (struct hyp_page *__p = hyp_phys_to_page(__st),		\
-+			     *__e = __p + ((__sz) >> PAGE_SHIFT);	\
-+	     __p < __e; __p++)
++/*
++ * Layout of the fuses providing the calibration data
++ * These macros could be used for MT67XX and MT68XX.
++ */
++#define CALIB_BUF1_ADC_OE_V1_5(x)	(((x) >> 12) & 0x3ff)
 +
  /*
-  * Refcounting for 'struct hyp_page'.
-  * hyp_pool::lock must be held if atomic access to the refcount is required.
-diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-index d4c332a91803..58094d52b8a2 100644
---- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-+++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-@@ -76,11 +76,6 @@ static void hyp_unlock_component(void)
- 	hyp_spin_unlock(&pkvm_pgd_lock);
+  * Layout of the fuses providing the calibration data
+  * These macros could be used for MT7622.
+@@ -180,6 +186,7 @@ enum {
+ 
+ enum mtk_thermal_version {
+ 	MTK_THERMAL_V1 = 1,
++	MTK_THERMAL_V1_5,
+ 	MTK_THERMAL_V2,
+ 	MTK_THERMAL_V3,
+ };
+@@ -724,6 +731,37 @@ static int raw_to_mcelsius_v1(struct mtk_thermal *mt, int sensno, s32 raw)
+ 	return mt->degc_cali * 500 - tmp;
  }
  
--#define for_each_hyp_page(__p, __st, __sz)				\
--	for (struct hyp_page *__p = hyp_phys_to_page(__st),		\
--			     *__e = __p + ((__sz) >> PAGE_SHIFT);	\
--	     __p < __e; __p++)
--
- static void *host_s2_zalloc_pages_exact(size_t size)
- {
- 	void *addr = hyp_alloc_pages(&host_s2_pool, get_order(size));
-diff --git a/arch/arm64/kvm/hyp/nvhe/setup.c b/arch/arm64/kvm/hyp/nvhe/setup.c
-index 7bbc26b28faa..e72b7626799d 100644
---- a/arch/arm64/kvm/hyp/nvhe/setup.c
-+++ b/arch/arm64/kvm/hyp/nvhe/setup.c
-@@ -187,50 +187,46 @@ static void hpool_put_page(void *addr)
- 	hyp_put_page(&hpool, addr);
- }
- 
--static int fix_host_ownership_walker(const struct kvm_pgtable_visit_ctx *ctx,
--				     enum kvm_pgtable_walk_flags visit)
-+struct fix_host_ownership_data {
-+	phys_addr_t		phys;
-+	size_t			size;
-+	enum kvm_pgtable_prot	prot;
-+};
-+
-+static int __fix_host_ownership(const struct fix_host_ownership_data *data)
- {
--	enum pkvm_page_state state;
--	struct hyp_page *page;
--	phys_addr_t phys;
--	enum kvm_pgtable_prot prot;
-+	enum pkvm_page_state state = pkvm_getstate(data->prot);
- 
--	if (!kvm_pte_valid(ctx->old))
-+	if (!data->prot)
- 		return 0;
- 
--	if (ctx->level != KVM_PGTABLE_LAST_LEVEL)
--		return -EINVAL;
--
--	phys = kvm_pte_to_phys(ctx->old);
--	if (!addr_is_memory(phys))
--		return -EINVAL;
--
--	page = hyp_phys_to_page(phys);
--
- 	/*
- 	 * Adjust the host stage-2 mappings to match the ownership attributes
- 	 * configured in the hypervisor stage-1, and make sure to propagate them
- 	 * to the hyp_vmemmap state.
- 	 */
--	prot = kvm_pgtable_hyp_pte_prot(ctx->old);
--	state = pkvm_getstate(prot);
- 	switch (state) {
- 	case PKVM_PAGE_OWNED:
--		set_hyp_state(page, PKVM_PAGE_OWNED);
--		/* hyp text is RO in the host stage-2 to be inspected on panic. */
--		if (addr_is_hyp_text(phys)) {
-+		for_each_hyp_page(page, data->phys, data->size) {
-+			set_hyp_state(page, PKVM_PAGE_OWNED);
- 			set_host_state(page, PKVM_NOPAGE);
--			return host_stage2_idmap_locked(phys, PAGE_SIZE, KVM_PGTABLE_PROT_R);
--		} else {
--			return host_stage2_set_owner_locked(phys, PAGE_SIZE, PKVM_ID_HYP);
- 		}
-+		/* hyp text is RO in the host stage-2 to be inspected on panic. */
-+		if (addr_is_hyp_text(data->phys))
-+			return host_stage2_idmap_locked(data->phys, data->size, KVM_PGTABLE_PROT_R);
-+		else
-+			return host_stage2_set_owner_locked(data->phys, data->size, PKVM_ID_HYP);
- 	case PKVM_PAGE_SHARED_OWNED:
--		set_hyp_state(page, PKVM_PAGE_SHARED_OWNED);
--		set_host_state(page, PKVM_PAGE_SHARED_BORROWED);
-+		for_each_hyp_page(page, data->phys, data->size) {
-+			set_hyp_state(page, PKVM_PAGE_SHARED_OWNED);
-+			set_host_state(page, PKVM_PAGE_SHARED_BORROWED);
-+		}
- 		break;
- 	case PKVM_PAGE_SHARED_BORROWED:
--		set_hyp_state(page, PKVM_PAGE_SHARED_BORROWED);
--		set_host_state(page, PKVM_PAGE_SHARED_OWNED);
-+		for_each_hyp_page(page, data->phys, data->size) {
-+			set_hyp_state(page, PKVM_PAGE_SHARED_BORROWED);
-+			set_host_state(page, PKVM_PAGE_SHARED_OWNED);
-+		}
- 		break;
- 	default:
- 		return -EINVAL;
-@@ -239,6 +235,81 @@ static int fix_host_ownership_walker(const struct kvm_pgtable_visit_ctx *ctx,
- 	return 0;
- }
- 
-+static int fix_host_ownership_walker(const struct kvm_pgtable_visit_ctx *ctx,
-+				     enum kvm_pgtable_walk_flags visit)
++static int raw_to_mcelsius_v1_5(struct mtk_thermal *mt, int sensno, s32 raw)
 +{
-+	struct fix_host_ownership_data *data = ctx->arg;
-+	enum kvm_pgtable_prot prot = 0;
-+	phys_addr_t phys = 0;
-+	int ret;
++	s32 format_1;
++	s32 format_2;
++	s32 g_oe;
++	s32 g_gain;
++	s32 g_x_roomt;
++	s32 tmp;
 +
-+	if (kvm_pte_valid(ctx->old)) {
-+		prot = kvm_pgtable_hyp_pte_prot(ctx->old);
-+		phys = kvm_pte_to_phys(ctx->old);
-+		if (!addr_is_memory(phys))
-+			return -EINVAL;
-+	}
-+
-+	if (prot == data->prot &&
-+	    phys == data->phys + data->size) {
-+		data->size += kvm_granule_size(ctx->level);
-+
++	if (raw == 0)
 +		return 0;
-+	}
 +
-+	ret = __fix_host_ownership(data);
-+	if (ret)
-+		return ret;
++	raw &= 0xfff;
++	g_gain = 10000 + (((mt->adc_ge - 512) * 10000) >> 12);
++	g_oe = mt->adc_oe - 512;
++	format_1 = mt->vts[sensno] + 3350 - g_oe;
++	format_2 = (mt->degc_cali * 10) >> 1;
++	g_x_roomt = (((format_1 * 10000) >> 12) * 10000) / g_gain;
 +
-+	data->phys = phys;
-+	data->size = kvm_granule_size(ctx->level);
-+	data->prot = prot;
++	tmp = (((((raw - g_oe) * 10000) >> 12) * 10000) / g_gain) - g_x_roomt;
++	tmp = tmp * 15 / 18;
 +
-+	return 0;
++	if (mt->o_slope_sign == 0)
++		tmp = (tmp * 1000) / (mt->conf->cali_val + mt->o_slope * 10);
++	else
++		tmp = (tmp * 1000) / (mt->conf->cali_val - mt->o_slope * 10);
++
++	tmp = tmp - (tmp << 1);
++	return (format_2 + tmp) * 100;
 +}
 +
-+static int fix_host_ownership(void)
-+{
-+	struct fix_host_ownership_data data;
-+	struct kvm_pgtable_walker walker = {
-+		.cb	= fix_host_ownership_walker,
-+		.flags	= KVM_PGTABLE_WALK_LEAF,
-+		.arg	= &data,
-+	};
-+	int i, ret;
-+
-+	for (i = 0; i < hyp_memblock_nr; i++) {
-+		struct memblock_region *reg = &hyp_memory[i];
-+		u64 start = (u64)hyp_phys_to_virt(reg->base);
-+
-+		data = (struct fix_host_ownership_data){ 0 };
-+		ret = kvm_pgtable_walk(&pkvm_pgtable, start, reg->size, &walker);
-+		if (ret)
-+			return ret;
-+
-+		ret = __fix_host_ownership(&data);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/* The stacks sit in the private VA range, not the linear map. */
-+	for (i = 0; i < hyp_nr_cpus; i++) {
-+		struct kvm_nvhe_init_params *params = per_cpu_ptr(&kvm_init_params, i);
-+		u64 start = params->stack_hyp_va - NVHE_STACK_SIZE;
-+
-+		data = (struct fix_host_ownership_data){ 0 };
-+		ret = kvm_pgtable_walk(&pkvm_pgtable, start, NVHE_STACK_SIZE, &walker);
-+		if (ret)
-+			return ret;
-+
-+		ret = __fix_host_ownership(&data);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static int fix_hyp_pgtable_refcnt_walker(const struct kvm_pgtable_visit_ctx *ctx,
- 					 enum kvm_pgtable_walk_flags visit)
+ static int raw_to_mcelsius_v2(struct mtk_thermal *mt, int sensno, s32 raw)
  {
-@@ -253,36 +324,6 @@ static int fix_hyp_pgtable_refcnt_walker(const struct kvm_pgtable_visit_ctx *ctx
+ 	s32 format_1;
+@@ -930,7 +968,8 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
+ 	writel(auxadc_phys_base + AUXADC_CON1_CLR_V,
+ 	       controller_base + TEMP_ADCMUXADDR);
+ 
+-	if (mt->conf->version == MTK_THERMAL_V1) {
++	if (mt->conf->version == MTK_THERMAL_V1 ||
++	    mt->conf->version == MTK_THERMAL_V1_5) {
+ 		/* AHB address for pnp sensor mux selection */
+ 		writel(apmixed_phys_base + APMIXED_SYS_TS_CON1,
+ 		       controller_base + TEMP_PNPMUXADDR);
+@@ -1034,6 +1073,50 @@ static int mtk_thermal_extract_efuse_v1(struct mtk_thermal *mt, u32 *buf)
  	return 0;
  }
  
--static int fix_host_ownership(void)
--{
--	struct kvm_pgtable_walker walker = {
--		.cb	= fix_host_ownership_walker,
--		.flags	= KVM_PGTABLE_WALK_LEAF,
--	};
--	int i, ret;
--
--	for (i = 0; i < hyp_memblock_nr; i++) {
--		struct memblock_region *reg = &hyp_memory[i];
--		u64 start = (u64)hyp_phys_to_virt(reg->base);
--
--		ret = kvm_pgtable_walk(&pkvm_pgtable, start, reg->size, &walker);
--		if (ret)
--			return ret;
--	}
--
--	/* The stacks sit in the private VA range, not the linear map. */
--	for (i = 0; i < hyp_nr_cpus; i++) {
--		struct kvm_nvhe_init_params *params = per_cpu_ptr(&kvm_init_params, i);
--		u64 start = params->stack_hyp_va - NVHE_STACK_SIZE;
--
--		ret = kvm_pgtable_walk(&pkvm_pgtable, start, NVHE_STACK_SIZE, &walker);
--		if (ret)
--			return ret;
--	}
--
--	return 0;
--}
--
- static int fix_hyp_pgtable_refcnt(void)
++static int mtk_thermal_extract_efuse_v1_5(struct mtk_thermal *mt, u32 *buf)
++{
++	int i;
++
++	if (!(buf[0] & CALIB_BUF0_VALID_V1))
++		return -EINVAL;
++
++	mt->adc_ge = CALIB_BUF1_ADC_GE_V1(buf[1]);
++	mt->adc_oe = CALIB_BUF1_ADC_OE_V1_5(buf[1]);
++
++	for (i = 0; i < mt->conf->num_sensors; i++) {
++		switch (mt->conf->vts_index[i]) {
++		case VTS1:
++			mt->vts[VTS1] = CALIB_BUF0_VTS_TS1_V1(buf[0]);
++			break;
++		case VTS2:
++			mt->vts[VTS2] = CALIB_BUF0_VTS_TS2_V1(buf[0]);
++			break;
++		case VTS3:
++			mt->vts[VTS3] = CALIB_BUF1_VTS_TS3_V1(buf[1]);
++			break;
++		case VTS4:
++			mt->vts[VTS4] = CALIB_BUF2_VTS_TS4_V1(buf[2]);
++			break;
++		case VTS5:
++			mt->vts[VTS5] = CALIB_BUF2_VTS_TS5_V1(buf[2]);
++			break;
++		case VTSABB:
++			mt->vts[VTSABB] =
++				CALIB_BUF2_VTS_TSABB_V1(buf[2]);
++			break;
++		default:
++			break;
++		}
++	}
++
++	mt->degc_cali = CALIB_BUF0_DEGC_CALI_V1(buf[0]);
++	mt->o_slope_sign = CALIB_BUF0_O_SLOPE_SIGN_V1(buf[0]);
++	if (CALIB_BUF1_ID_V1(buf[1]))
++		mt->o_slope = CALIB_BUF0_O_SLOPE_V1(buf[0]);
++
++	return 0;
++}
++
+ static int mtk_thermal_extract_efuse_v2(struct mtk_thermal *mt, u32 *buf)
  {
- 	struct kvm_pgtable_walker walker = {
+ 	if (!CALIB_BUF1_VALID_V2(buf[1]))
+@@ -1110,6 +1193,9 @@ static int mtk_thermal_get_calibration_data(struct device *dev,
+ 	case MTK_THERMAL_V1:
+ 		ret = mtk_thermal_extract_efuse_v1(mt, buf);
+ 		break;
++	case MTK_THERMAL_V1_5:
++		ret = mtk_thermal_extract_efuse_v1_5(mt, buf);
++		break;
+ 	case MTK_THERMAL_V2:
+ 		ret = mtk_thermal_extract_efuse_v2(mt, buf);
+ 		break;
+@@ -1270,11 +1356,14 @@ static int mtk_thermal_probe(struct platform_device *pdev)
+ 
+ 	mtk_thermal_turn_on_buffer(mt, apmixed_base);
+ 
+-	if (mt->conf->version != MTK_THERMAL_V1)
++	if (mt->conf->version != MTK_THERMAL_V1 &&
++	    mt->conf->version != MTK_THERMAL_V1_5)
+ 		mtk_thermal_release_periodic_ts(mt, auxadc_base);
+ 
+ 	if (mt->conf->version == MTK_THERMAL_V1)
+ 		mt->raw_to_mcelsius = raw_to_mcelsius_v1;
++	else if (mt->conf->version == MTK_THERMAL_V1_5)
++		mt->raw_to_mcelsius = raw_to_mcelsius_v1_5;
+ 	else if (mt->conf->version == MTK_THERMAL_V2)
+ 		mt->raw_to_mcelsius = raw_to_mcelsius_v2;
+ 	else
+
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.56.0
+
 
 
