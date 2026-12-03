@@ -2,69 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C892B60A2605
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 04:40:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22059606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 04:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eNvlPBd6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mvpawW0F
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TTxnEt/n;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvRWBb1O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
 	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o2OoK70ttK3aiDAtpp283WXg0Yrr2t2kTpT48jG15hg=; b=eNvlPBd6b+9mlz
-	mE2M8xRZ3aqsAtGNEv98VckwZ3b5h4iTnXvlSzvn86nJ7jPwFv3ON+AjMFQy+/BY6plKXK19rRy9O
-	Leizs0a6Fpq+ZQrZykQWTlwJHEL+0vr9eUqx9RjxZyLXMBLTnbZcKVapsJNl1bWmwiX8fn2yL5gds
-	brqD7ub9Mf45Be1P8C87NYFEsXoe6U7+D8M+r+qztn+pCcNWfPAC1IcXxY/8glxLu1jOgm974Fmfy
-	alS4mWRfCRm9+roQaFlgemclyHPkQxAd0DGrUTN4OZd0TR9m4KnflKjh6qk0Yot8X+1dn9Zc7erRR
-	S44Co75mBXuA9eRVbeWQ==;
+	List-Owner; bh=73qDVcwNXmp5ILIp7FwPL9lhXLa4+cCK4Q5ADLaFXew=; b=TTxnEt/nKOV2tz
+	Er4Z5qvHhBMysrT2K1AEO/at3j+b9VOIAIp/rwS3hdgT+UzbJy7v9eV+5+Vj+2aJt7vv+ZCMeoJfL
+	FFNPyNvZcQoYu8GFXRK+D437fuuTz8Ge5E5pLBqUQIkmaVQI2p05zu18I3jGTtUMTv+7GTqKA5nSw
+	Cn4sbdBBnwyh9mVB0pacdftHX9NpiGuU4JTFMte3RQTd3jdias5x5CPIuQUhdSyTkimnOke76IU8c
+	f8++8Sfsgmy2p5L8O0HCPRnMuaabygSszgXKheegewSJDqVUsaBLDsfZpqnu/MHYCBUZdgbDnxRUY
+	CFUNW5DQ+A5U2XMDIUfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYyc6-0000000DWsw-45PC;
-	Thu, 03 Dec 2026 04:40:11 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYycD-0000000DWtk-0jZw;
+	Thu, 03 Dec 2026 04:40:17 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYyc6-0000000DWso-1plB
+	id 1xYycA-0000000DWtW-3UAL
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 04:40:10 +0000
+	Thu, 03 Dec 2026 04:40:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 89209611EB;
-	Thu,  3 Dec 2026 04:40:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7CA1F000C1;
-	Thu,  3 Dec 2026 04:40:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E4A4C61D0B;
+	Thu,  3 Dec 2026 04:40:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72051F000C1;
+	Thu,  3 Dec 2026 04:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272809;
-	bh=o2OoK70ttK3aiDAtpp283WXg0Yrr2t2kTpT48jG15hg=;
+	s=k20260515; t=1796272813;
+	bh=73qDVcwNXmp5ILIp7FwPL9lhXLa4+cCK4Q5ADLaFXew=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=mvpawW0FWWk6+ltoDDD16bXhTmvEutOMG2382QnQrVy/GqqIFTRp2thTqXr73yDVr
-	 w22nfzIch0WjcpqWLi2vTkoGT0kmFIBsdDx0l6UIX3/n6FSLvQgHceOdYvRCCERYsY
-	 k9dKQyhV0TAqy/cYw7N9rTXNgk61hEUcMtVg+vmAPt6QFpg5uvTU2t5gEgUZM5tUY9
-	 Tv+uc4VGsNPm1RuhSrTinozKRu6phH8tL/3NTQG5wTaNBT+rtubyef6lOG5U4h2rnh
-	 XFxZHhgZoLDpIQyke4v3ZDpImukofazy4MTCrejrmDkyRTOHas3YKVeGsP1C2VO0M8
-	 9zxdi2DNf+qhQ==
+	b=DvRWBb1OYhmR8pqcyzg6aubXmszxCcG0eS4RZp/Sv4k77u3CHdZymKf0JaY0AGcGR
+	 SqhnXj3UukfZmV4OZQJDDQxGtlvGl1QsM4xfeNPC0NrpZY54wLG+JIXJH+kuCy+sJv
+	 0HCJM7PEYLgSWapkNqH6E5GDbu8OhzPIdSnZG0CHHe4TqsSKRN4qiPcjHhKVTtSPW5
+	 TFoxBn0rTcoMJl/E4vr4nGyvvcOekrUnaWBTYLb0Dzyc/P/cQ8B7qcEkGsMHMlOD7E
+	 1WEQ53AUl5F/430USMjfLKTicuSBQG2AnF5vqn2Y6KwMJa/NL6w5AQ+rvpQZFDohVe
+	 82eKJYq3UPmlQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347E73808236;
-	Thu,  3 Dec 2026 04:40:09 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE87C3808236;
+	Thu,  3 Dec 2026 04:40:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v4 0/3] net: sparx5: add router legs for L3
- routing offload
+Subject: Re: [PATCH net-next v6] net: stmmac: program the FSM timeout timer
 From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179627280774.2359732.15240984311199002064.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:40:07 +0000
-References: <20261125-sparx5_l3_routing-v4-0-86a9bac28fcf@microchip.com>
-In-Reply-To: <20261125-sparx5_l3_routing-v4-0-86a9bac28fcf@microchip.com>
-To: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard_=3Cjensemil=2Eschulzostergaard=40?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?microchip=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: horatiu.vultur@microchip.com, UNGLinuxDriver@microchip.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, daniel.machon@microchip.com, Steen.Hegelund@microchip.com,
- kees@kernel.org, gustavoars@kernel.org, robert.marko@sartura.hr,
- edumazet@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org
+Message-Id: <179627281225.2359732.9107720601263513136.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 04:40:12 +0000
+References: <20261126115912.3145086-1-zxyan0222@gmail.com>
+In-Reply-To: <20261126115912.3145086-1-zxyan0222@gmail.com>
+To: zhu xin <zxyan0222@gmail.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ rmk+kernel@armlinux.org.uk
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,26 +82,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 25 Nov 2026 14:35:05 +0100 you wrote:
-> This is the first series adding L3 unicast routing offload for IPv4
-> and IPv6 to Sparx5 and LAN969x. It adds the routing registers and
-> the router legs, the hardware interfaces where routing happens. No
-> route is offloaded yet. Routing is enabled in the chip, but with no LPM
-> rule a routed frame misses the lookup and is redirected to the CPU, so
-> the kernel keeps routing every frame in software.
+On Thu, 26 Nov 2026 19:59:12 +0800 you wrote:
+> stmmac enables the FSM timeout checker (TMOUTEN) but never programs the
+> MAC_FSM_ACT_Timer register.  Per the databook the checker only fires once
+> NTMRMD is programmed with a non-zero duration; NTMRMD == 0 disables the
+> timer, so with TMOUTEN set but the timer left at reset a stuck FSM is
+> never reported and the advertised timeout protection is ineffective.
+> 
+> Program MAC_FSM_ACT_Timer right after TMOUTEN is enabled, deriving the
+> TMR field (CSR clocks per 1us tic) from the CSR clock rate and using a
+> 4s timeout.  4s is chosen because a PAUSE frame with the maximum 0xffff
+> quanta stalls the transmitter for about 3.36s at 10 Mb/s, and a shorter
+> timeout could wrongly report a flow-control stall as a stuck FSM.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v4,1/3] net: sparx5: add l3 routing registers
-    https://git.kernel.org/netdev/net-next/c/0b54fec6d3c6
-  - [net-next,v4,2/3] net: sparx5: add L3 router legs
-    https://git.kernel.org/netdev/net-next/c/00465eaa4f49
-  - [net-next,v4,3/3] net: sparx5: keep router legs in sync with the bridge
-    https://git.kernel.org/netdev/net-next/c/e955e3e7dca4
+  - [net-next,v6] net: stmmac: program the FSM timeout timer
+    https://git.kernel.org/netdev/net-next/c/ed3135d0881a
 
 You are awesome, thank you!
 -- 
