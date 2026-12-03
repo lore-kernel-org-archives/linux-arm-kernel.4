@@ -2,108 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3F9606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 23:29:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9BF606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 23:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MKA0wkbA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNKsPNcf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xJbDIxEN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8cR6dDk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=CnFULppqQd70xQ88s0sUXDpHEwGQY4j5rxqidNGHiyw=; b=MKA0wkbAJTks1cl4FwciJkYEQf
-	maLVbRXlEeGnAlnLYH6TgPFrAus1M27yp0n69OFlGsUnKYB41+PeSS6p+G88Du7J3T7NCTfSVs7MS
-	sqXLtlfaQgXTU8jg8hQ0WOmEi34254VOIME5lFE4JER1YBJ1cBVu1ZVImrFBf5IkQZo1lDWpycyrm
-	USWjCqwk6uNhlRlbnwdcwEi6cNQtRmuI6TMg54RpVo5vbADB4SLLfprORmgXBu5TC7D4AOK9eyLOP
-	VgDaHXRHc5mPf5/stoYAUnuxCU+W20vIjgZofT7blCkdHdGfTTmOk49o6J0tV0Z3TyEWDw1AiAvAX
-	PV4HRySw==;
+	bh=oJJRqXQ7Gdc6Ta9X01M0xRcgHig87hhCiiqIVEyMMFg=; b=xJbDIxENSqa242BqGkh4H1bl+x
+	mXnA/QrjO2YYURZiTjPvP0XV5deHx3J+tVDcVhWlQVg02OYPfBvdcmyV3TkRroiGGpJM4Xj3jB+Jb
+	h/inFHuNXe9ph8FReUWVeu5k+0WJodmn1O05y0/EXagZGoE63cD8xKH7w4xnYGn915ButOorZ1gKO
+	ujNsAW2gmNPZ9KiVkMdZweBRgLNzQIuhZQGEdpwUJAdxTpDZE+LQ6pKmINdkggNcl3fvqJxq50L/5
+	ImKWZ9t9LqqGyIoabII/hGWg2mLYavSPM/GG2n0OisUAHXOhQXJoG/ELsJcnaH+XBYqy+hdE5d8Q2
+	TM7DmbcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGEy-0000000GB6x-46Jg;
-	Thu, 03 Dec 2026 23:29:28 +0000
+	id 1xZGHT-0000000GBPF-2Ub8;
+	Thu, 03 Dec 2026 23:32:03 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGEx-0000000GB6n-2tOn
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 23:29:27 +0000
+	id 1xZGHS-0000000GBOu-0RGf;
+	Thu, 03 Dec 2026 23:32:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AACA960621;
-	Thu,  3 Dec 2026 23:29:26 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796340566;
-	b=ylDUoLFM//8U82e3wFS6Di4FGw1USDtP+CSl6ESbAUvR7os5tYyRr+VzGgGS4eWFEs17
-	 gRWa9wkCfWv+AMc7coT3uQGj7+R8Q9uRmphHIpRNkcHrnrFi/a9PR1N7vwtAR/BJ6DyIR
-	 cxETHSgNMjjZHhmD//Ldz4p0YsDPxmFCxeyJIYxEPMwd9TkJK7V7fWBAVSasVUwBWlEC9
-	 lK4fdgsIP7FH5VwqxtAhcE2/bRjlxUL7Uvv39TtWL0pfKoJgKX2O+Ew3qKDt9eocIb1Or
-	 GqJpttOyJ4okmzSAvfC8hDq0NkjyKDymq4Sp30mKFmddxRnRi5FiJrnt6sYNSiZQZeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796340566;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CnFULppqQd70xQ88s0sUXDpHEwGQY4j5rxqidNGHiyw=;
-	b=mbnxeoJBwksh2SgRlYQubaRDTSm+T814ArJXHHdwNR7hiRtGGHpvt/QDicd9ufViMjjO
-	 WT0s8cYbFrkJY2/KPHh2euSf0lnsfEfrYOLdz5NZXbEBjGaQ+XYPXiAp+6OSIuVQokQQM
-	 mkPBCkTjmoVSvkEgPqJCBF3skBo0ntdAXwGZ6Kg6X/aRL124nX5FzUqpODxdETo+GdG4a
-	 YxM6Jaj8RvEmTS0wVelBPayvvlThbZBC/rCkd9AZA7mFD2aUF0wCGapGcqVjZS5UcVFvv
-	 dlYOEpLds+3UELxTwJG+ziVFeD5GI6m27B9LDxduUPXjQP9pkoHaKsMyg6GRenUr0sQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CF7C71F000CE;
-	Thu,  3 Dec 2026 23:29:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 800846011A;
+	Thu,  3 Dec 2026 23:32:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6C61F0092B;
+	Thu,  3 Dec 2026 23:32:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796340566;
-	bh=CnFULppqQd70xQ88s0sUXDpHEwGQY4j5rxqidNGHiyw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DNKsPNcfMCvcfZzF4/A+I6hMeEiLDGIP06RlywQgvsT/IpGNg2TAF6vmjqVoh1yR2
-	 dr73e4r63MRCKIYpuTVFR83REG3jJxY4szGUsxM2Gh0sWw+FguSsOzh2jPBEqxoFzb
-	 JfjvSKdgjD9P2KtrpPfMJ2u02jbyLF8GhdXhba3W1AIJfQvX+RIjvWHMuqo0X0+5zo
-	 +NBvdXHWLAZPTXOKPqxPEJDbYhYjyXAXFQCvxDyLcj6+MzfYB5uyQfhOTbJH6hyBdp
-	 7MpGP1SOFqXBgIEEEoLKGMz8Q3CS8GSrqhodu2XG0hsnq96mEU1xyquvgndIQvsv87
-	 iPKCDm7WVGUpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E0D141334;
-	Thu,  3 Dec 2026 23:29:25 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 17:29:25 -0600
-Subject: [PATCH] firmware: arm_scmi: imx: Check syslog reply length against
- word count
+	s=k20260515; t=1796340721;
+	bh=oJJRqXQ7Gdc6Ta9X01M0xRcgHig87hhCiiqIVEyMMFg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i8cR6dDkpp/Fz67UlhQGq8YFKSsW+UvZpP0nDCuS3/3SaOE2dzFsqgv28eo93xxD+
+	 VNsNa119gHJqJJgabJLTVhb7/az+4f5xTB/xS4eZGry311WHcxJFkM5KRVVK4hdUqH
+	 tzBQZL/ARNrlPRFhgIhNqlA25EtoXRhoe5QpQBdicdl+oYhS2j132jGm0HD6eVyBWl
+	 igAExT4stBJnNLUACPCw3w7CvZ9x1hL4ugkQYaF7W9+QUNg6yl8O/uPvrREqfWNam9
+	 vt0MAfDEcUw2Uwx7O2OHsIC0gfr2npHZR4VGoKUyRfdULOrVUGKizp4xL/TCWEybO9
+	 lnDE2xZJ+8bCg==
+Subject: Re: [PATCH net] net: stmmac: rk: Fix clock reference leak on probe failure
+From: netdev-bot+sashiko@kernel.org
+To: fuwh1120@163.com
+Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ david.wu@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com
+Date: Thu, 03 Dec 2026 23:31:59 +0000
+Message-ID: <179634071959.3146.8780794952618737741@kernel.org>
+In-Reply-To: <20261201082932.3199297-1-fuwh1120@163.com>
+References: <20261201082932.3199297-1-fuwh1120@163.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-kbug-l1808-v1-1-bc6587da52ca@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFT7EWsC/yXMTQ5AMBBA4avIrDVpK+rnKmKhjBoEaRFJ4+6K5
- bd4z4NDS+igjDxYPMnRugSIOIJ2aBaDjLpgkFwqIXnCJn0YNouc56xIVaYbnqBUKYRgs9jT9c2
- q+rc79Ijt/h7gvh8CfB+9bgAAAA==
-X-Change-ID: 20261203-kbug-l1808-9567ba03e265
-To: Peng Fan <peng.fan@nxp.com>, Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Cristian Marussi <cristian.marussi@arm.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>, 
- arm-scmi@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796340565; l=1986;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=X4mFNMuHObTcQGUav9Xg86BFUuXQo0ejT1WFnAcJaDY=;
- b=AWvB9pCKIIClXa/aF9fDZJjNQFbZ6japazlbMutqZPDDLh3/fdowzp5Ji0TZCeCbiM15hwgDX
- NuDhfYsNnKDAoWQBfJYmW8z6e1kVULV48ppMGwz8d4RFRQu81HzaN9L
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,67 +70,151 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: zzjas98@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-iter_misc_syslog_update_state() takes the number of returned words from
-the SYSLOG_GET reply and the iterator then copies that many words from
-the RX buffer without checking the reply length. A reply announcing more
-words than it carries copies stale data, or memory past the RX buffer,
-into the syslog dumped to debugfs. Reject such replies.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-Found by a static analysis tool.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 4fa62e80c7db ("firmware: arm_scmi: imx: Support getting syslog of MISC protocol")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The patch is against mainline. In linux-next the file has moved to
-drivers/firmware/arm/scmi/vendors/imx/ by 49c49ca0c4d0 ("firmware: arm:
-Group interface drivers under arm/"); the changed function is identical there.
+- [High] The patch is incomplete.
+- [Low] The patch silently fixes a crash that the commit message never
+  mentions.
 
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+--
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c | 4 ++++
- 1 file changed, 4 insertions(+)
+net: stmmac: rk: Fix clock reference leak on probe failure
 
-diff --git a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-index ed7499d72f19..ad338fc23f72 100644
---- a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-+++ b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-@@ -446,6 +446,10 @@ static int iter_misc_syslog_update_state(struct scmi_iterator_state *st,
- 
- 	st->num_returned = RETURNED(r->numlogflags);
- 	st->num_remaining = REMAINING(r->numlogflags);
-+
-+	if (st->rx_len < sizeof(*r) + sizeof(r->syslog[0]) * st->num_returned)
-+		return -EINVAL;
-+
- 	*p->size = st->desc_index + st->num_returned;
- 
- 	return 0;
+This patch changes rk_gmac_clk_init() to get the integrated PHY clock
+with devm_get_clk_from_child() instead of of_clk_get(). It also drops
+the matching clk_put() from rk_gmac_exit(). The goal is to stop leaking
+the clock reference when the platform init callback fails in
+stmmac_dvr_probe().
 
----
-base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-change-id: 20261203-kbug-l1808-9567ba03e265
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index a37df5767d84e..67561252224ae 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
+[ ... ]
 
+> @@ -1637,14 +1638,10 @@ static int rk_gmac_init(struct device *dev, void *bsp_priv)
+>  
+>  static void rk_gmac_exit(struct device *dev, void *bsp_priv_)
+>  {
+> -	struct stmmac_priv *priv = netdev_priv(dev_get_drvdata(dev));
+>  	struct rk_priv_data *bsp_priv = bsp_priv_;
+>  
+>  	rk_gmac_powerdown(bsp_priv);
+>  
+> -	if (priv->plat->phy_node && bsp_priv->integrated_phy)
+> -		clk_put(bsp_priv->clk_phy);
+> -
 
+[Severity: Low]
+This isn't a bug, but removing this dereference also changes behavior in
+a way the commit message doesn't mention.
+
+stmmac_dvr_probe() calls ->exit() whenever __stmmac_dvr_probe() fails:
+
+	ret = __stmmac_dvr_probe(dev, plat_dat, res);
+	if (ret && plat_dat->exit)
+		plat_dat->exit(dev, plat_dat->bsp_priv);
+
+Some of those failures happen before __stmmac_dvr_probe() reaches
+dev_set_drvdata(device, priv->dev):
+
+- an invalid DMA config
+- a devm_alloc_etherdev_mqs() allocation failure
+- a devm_netdev_alloc_pcpu_stats() allocation failure
+- a stmmac_msi_init() failure
+
+In those cases drvdata is still NULL. The old rk_gmac_exit() then
+computed netdev_priv(NULL) and read priv->plat, which would fault.
+
+That dereference came from 1a62894e040d ("net: stmmac: rk: convert to
+init()/exit() methods"), not from fecd4d7eef8b.
+
+Could the commit message say that this also fixes an oops on early probe
+failure? A Fixes: tag for 1a62894e040d would also show stable
+backporters which trees need it.
+
+>  	reset_control_put(bsp_priv->phy_reset);
+>  }
+
+[Severity: High]
+Does bsp_priv->phy_reset still leak on the same failure path the commit
+message describes?
+
+rk_gmac_setup() takes phy_reset with the non-devm, exclusive getter. It
+does this under the same integrated_phy condition as clk_phy, and both
+came from fecd4d7eef8b:
+
+rk_gmac_setup() {
+    ...
+		if (bsp_priv->integrated_phy) {
+			bsp_priv->phy_reset = of_reset_control_get(plat->phy_node, NULL);
+    ...
+}
+
+rk_gmac_exit() is still the only place that releases it at runtime. When
+rk_gmac_init() fails, stmmac_dvr_probe() returns without calling
+->exit():
+
+stmmac_dvr_probe() {
+	if (plat_dat->init) {
+		ret = plat_dat->init(dev, plat_dat->bsp_priv);
+		if (ret)
+			return ret;
+	}
+    ...
+}
+
+The same thing happens when rk_gmac_clk_init() fails in
+rk_gmac_probe(). That includes -EPROBE_DEFER from
+devm_clk_bulk_get_optional() or from the new devm_get_clk_from_child():
+
+rk_gmac_probe() {
+    ...
+	ret = rk_gmac_clk_init(plat_dat);
+	if (ret)
+		return ret;
+    ...
+}
+
+On the next probe attempt, could __reset_control_get_internal() find
+the leaked exclusive reset control and hit this?
+
+	if (WARN_ON(!rstc->shared || !shared))
+		return ERR_PTR(-EBUSY);
+
+If so, rk_gmac_setup() would print "No PHY reset control found." and set
+phy_reset to NULL.
+
+With phy_reset NULL, rk_gmac_integrated_ephy_powerup() skips its whole
+if (priv->phy_reset) block. That block holds the only write of
+RK_MACPHY_ENABLE. rk_gmac_integrated_ephy_powerdown() still writes
+RK_MACPHY_DISABLE.
+
+After the first powerdown (suspend or remove), would the integrated PHY
+then stay disabled?
+
+Could phy_reset also be devm-managed here, for example with a devm
+reset getter or devm_add_action_or_reset()? That would cover both
+integrated PHY resources on these failure paths.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201082932.3199297-1-fuwh1120%40163.com
 
