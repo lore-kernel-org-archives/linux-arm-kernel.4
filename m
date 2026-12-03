@@ -2,68 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D81C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89512606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2RSMP+Sa;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=G0t90Emx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AQQMgn4d;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FOPuJOA2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Kfcbaa38tCAeyG9RGOMuo/sZb4GPcH8cLCQcbbq4/KI=; b=2RSMP+SaBiS7Q+BK4s1xlljMh1
-	ALmXSigx0mi+yiRitp1RvkWubMw0zCPLFvXuw1f822oOliRF2Ym5uLxpSWs80keF97+bTKsCctxCd
-	MsoSf19rit5lcm/GRHRefIaJ8Jm4MxiNUygVpS3S3mgHJFN4/vbEusR+GxbqqYZX8muq7u91ddwUR
-	7POveOxT4pfGiPct76guhv4fWpCpbuPtuPucTnQw6pX5dLxApnqN6toV3ffyaJelJxy+rGmSKflOl
-	kQ5lRN7JExl1Jzjanm3Przcyfi8RxEg3RqKtRT+3gE7I10npitQb4p0eEW1YzUdtplmy3II37yo2a
-	6N16uV6g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:In-Reply-To:From:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=; b=AQQMgn4dPuymhs
+	SZfa0N7vbAxfN9CRt0cLptodTva/ZcUOmSIhtW7tUPBrTp7D97ONdzL95hKrarJLacAUxu2R0jTgH
+	MGOLTikw3ExbCWV5FgobJz0hF39KtVp+5aIm1HWAAkhTsgG1iVUZsEGNhcK1JhCSo+uzwZGgZ67VV
+	aZV1mZu9BtjZw0e1a2imb7DNzeofQckk33nk4z/w2Em1t++W5VhxEmBMjornmerD8pzbFflIvABGG
+	ioY244aLgcWZ7sH5KOlqdRiK8LPa/oJ8Y0sEtSWhwO7aT5ei3qamR4iKANap9gN95iZT4P8To0gaj
+	XDEZ9v6rnXACLYzQxj1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ6ah-0000000Egok-3F9Y;
-	Thu, 03 Dec 2026 13:11:15 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xZ6cy-0000000Eh4q-2zNR;
+	Thu, 03 Dec 2026 13:13:36 +0000
+Received: from mailout2.w1.samsung.com ([210.118.77.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ6af-0000000Ego4-1AL4;
-	Thu, 03 Dec 2026 13:11:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796303469;
-	bh=kjbp+wxQat4PELYjzARWfCdZagdWllsJVc7+IBSyfqU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=G0t90EmxfiJ+WNrQZqCsKuwscvj6+YbJQybNzP8ZymnP93sJ/q0GAQLU6ZO8kQyVT
-	 TNgiebgeHDp4mj93LWQndJZfXz45Zx33NKkTtHlGBwKcEQhIc6rQCc5ugdgP1DPM9B
-	 X+qk7VGvR0J6sx/a+sD8oJgBQjIW5OukTfiO4/+ssQ5JDGPmmDdSGaXaWBUXlrZoEE
-	 +iPJk2u+mNG0QzPVyIhF6buLUalpuS0B+lLPda0GXxZqeYbVEC/8xuNA3owAl73wv0
-	 FKaAooZ6g1mHpizU4+5oikApmDItdmi7JLCrH0Py6a7bRCRImYmhiMnI6Ns9X+oWrM
-	 DNcWuS2Gany8g==
-Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id B3A7A17E0183;
-	Thu, 03 Dec 2026 14:11:08 +0100 (CET)
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-clk@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	matthias.bgg@gmail.com
-Subject: [GIT PULL v2] MediaTek clock updates for v7.5
-Date: Thu,  3 Dec 2026 14:11:02 +0100
-Message-ID: <20261203131104.63483-1-angelogioacchino.delregno@collabora.com>
-X-Mailer: git-send-email 2.55.0
+	id 1xZ6cu-0000000Eh3s-2p5v
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 13:13:35 +0000
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261203131327euoutp0269651030c3c48ccf1420ffb435e2df06~twJ0isGSr1917619176euoutp02G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796303607;
+	bh=JaYo9ESGT9lUrYa+nuqn/scUpo1lr9JxmKtDNueSu0Q=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=FOPuJOA2ubCcICSb8mzurJdXV5UhWhtIpI/luSIA5bQ0AAY/4jPxfGa3H37FxIbRd
+	 lq068i8dtS6cZmEHRfffLeiZplyONIaw8vHXEdj0lRJ+yInMKOn0Hp6fgYC6AtjAFK
+	 1r6WgT4UTMzC1KjprmZ9kZmOJLyQKlcf9rSHJznc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322~twJ0S7rWL1909219092eucas1p1P;
+	Thu,  3 Dec 2026 13:13:27 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261203131322eusmtip289d153dc65ddb108a15136dfaa8a2cab~twJvagisF2363823638eusmtip2T;
+	Thu,  3 Dec 2026 13:13:21 +0000 (GMT)
+Message-ID: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+Date: Thu, 3 Dec 2026 14:13:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
+ DMA attributes
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Catalin Marinas
+	<catalin.marinas@arm.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel
+	<joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, Steven Price <steven.price@arm.com>, Sumit Semwal
+	<sumit.semwal@linaro.org>, Suzuki K Poulose <suzuki.poulose@arm.com>, Will
+	Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>, Madhavan
+	Srinivasan <maddy@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+	<svens@linux.ibm.com>, Dave Hansen <dave.hansen@linux.intel.com>, Kiryl
+	Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
+	Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+	<decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
+	<peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, Gerald
+	Schaefer <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+	x86@kernel.org, dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+	patches@lists.linux.dev
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202095446.2029567-16-aneesh.kumar@kernel.org>
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203131327eucas1p1c2a7bc05113edd5464dbb44162b75322
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+	<CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
+	<20261202095446.2029567-16-aneesh.kumar@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_051113_673054_9CF513FF 
-X-CRM114-Status: GOOD (  15.59  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_051333_340615_7D96D218 
+X-CRM114-Status: GOOD (  34.79  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,232 +104,299 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
+> Confidential-computing shared DMA allocations require CMA backing memory
+> to be aligned to the architecture shared-memory granule. Passing explicit
+> alignment orders through the DMA allocation stack exposes this derived
+> constraint to callers and requires separate preferred and mandatory values.
+>
+> The DMA core already records whether an allocation needs shared backing in
+> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
+> entry points and derive the mandatory alignment there before calling CMA.
+> Preserve the existing alignment clamping for ordinary allocations, while
+> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
+> callers can fall back to the page allocator.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Do we really need to pass the information about required alignment to every
+low-level allocator? I think that all low-level allocator obey the common rule
+that the buffer is aligned to the nearest power-of-2 larger/equal to the
+requested size.
 
-are available in the Git repository at:
+IMHO it would be much easier to ensure that the caller simply aligns the
+requested buffer size to the shared-memory granule size?
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git mtk-clk-for-v7.5-v2
 
-for you to fetch changes up to b342aeb8ca35dac427589006174d61667cfa8102:
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Marek Szyprowski <m.szyprowski@samsung.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  arch/arm/mm/dma-mapping.c   |  5 ++--
+>  drivers/iommu/dma-iommu.c   |  2 +-
+>  include/linux/dma-map-ops.h |  9 +++----
+>  kernel/dma/contiguous.c     | 47 ++++++++++++++++++++++++++++---------
+>  kernel/dma/direct.c         |  2 +-
+>  kernel/dma/ops_helpers.c    |  2 +-
+>  kernel/dma/pool.c           |  2 +-
+>  kernel/kexec_file.c         |  3 ++-
+>  8 files changed, 50 insertions(+), 22 deletions(-)
+>
+> diff --git a/arch/arm/mm/dma-mapping.c b/arch/arm/mm/dma-mapping.c
+> index fb2eb0ed7bb8..22888880b832 100644
+> --- a/arch/arm/mm/dma-mapping.c
+> +++ b/arch/arm/mm/dma-mapping.c
+> @@ -398,7 +398,8 @@ static void *__alloc_from_contiguous(struct device *dev, size_t size,
+>  	struct page *page;
+>  	void *ptr = NULL;
+>  
+> -	page = dma_alloc_from_contiguous(dev, count, order, gfp & __GFP_NOWARN);
+> +	page = dma_alloc_from_contiguous(dev, count, order, 0,
+> +					 gfp & __GFP_NOWARN);
+>  	if (!page)
+>  		return NULL;
+>  
+> @@ -866,7 +867,7 @@ static struct page **__iommu_alloc_buffer(struct device *dev, size_t size,
+>  		unsigned long order = get_order(size);
+>  		struct page *page;
+>  
+> -		page = dma_alloc_from_contiguous(dev, count, order,
+> +		page = dma_alloc_from_contiguous(dev, count, order, 0,
+>  						 gfp & __GFP_NOWARN);
+>  		if (!page)
+>  			goto error;
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..2d2781910740 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1646,7 +1646,7 @@ static void *iommu_dma_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page = NULL;
+>  	void *cpu_addr;
+>  
+> -	page = dma_alloc_contiguous(dev, alloc_size, gfp);
+> +	page = dma_alloc_contiguous(dev, alloc_size, gfp, 0);
+>  	if (!page) {
+>  		cpu_addr = alloc_pages_exact_nid(node, alloc_size, gfp);
+>  		if (!cpu_addr)
+> diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
+> index afaf2c12189b..7a83942a10f3 100644
+> --- a/include/linux/dma-map-ops.h
+> +++ b/include/linux/dma-map-ops.h
+> @@ -99,10 +99,11 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>  		phys_addr_t limit, struct cma **res_cma, bool fixed);
+>  
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int order, bool no_warn);
+> +		unsigned int order, unsigned long attrs, bool no_warn);
+>  bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  				 int count);
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp);
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs);
+>  void dma_free_contiguous(struct device *dev, struct page *page, size_t size);
+>  
+>  void dma_contiguous_early_fixup(phys_addr_t base, unsigned long size);
+> @@ -125,7 +126,7 @@ static inline int dma_contiguous_reserve_area(phys_addr_t size,
+>  	return -ENOSYS;
+>  }
+>  static inline struct page *dma_alloc_from_contiguous(struct device *dev,
+> -		size_t count, unsigned int order, bool no_warn)
+> +		size_t count, unsigned int order, unsigned long attrs, bool no_warn)
+>  {
+>  	return NULL;
+>  }
+> @@ -136,7 +137,7 @@ static inline bool dma_release_from_contiguous(struct device *dev,
+>  }
+>  /* Use fallback alloc() and free() when CONFIG_DMA_CMA=n */
+>  static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> -		gfp_t gfp)
+> +		gfp_t gfp, unsigned long attrs)
+>  {
+>  	return NULL;
+>  }
+> diff --git a/kernel/dma/contiguous.c b/kernel/dma/contiguous.c
+> index 90937dc7c627..cb777c71ee38 100644
+> --- a/kernel/dma/contiguous.c
+> +++ b/kernel/dma/contiguous.c
+> @@ -39,6 +39,7 @@
+>  
+>  #include <asm/page.h>
+>  
+> +#include <linux/cc_shared.h>
+>  #include <linux/memblock.h>
+>  #include <linux/err.h>
+>  #include <linux/sizes.h>
+> @@ -357,19 +358,31 @@ int __init dma_contiguous_reserve_area(phys_addr_t size, phys_addr_t base,
+>   * dma_alloc_from_contiguous() - allocate pages from contiguous area
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @count: Requested number of pages.
+> - * @align: Requested alignment of pages (in PAGE_SIZE order).
+> + * @align: Preferred alignment of pages (in PAGE_SIZE order).
+> + * @attrs: DMA allocation attributes.
+>   * @no_warn: Avoid printing message about failed allocation.
+>   *
+>   * This function allocates memory buffer for specified device. It uses
+>   * device specific contiguous memory area if available or the default
+>   * global one. Requires architecture specific dev_get_cma_area() helper
+>   * function.
+> + *
+> + * The preferred alignment is capped at CONFIG_CMA_ALIGNMENT. The internal
+> + * shared-allocation attribute requires at least the architecture shared
+> + * granule alignment and fails if that exceeds the CMA alignment limit.
+>   */
+>  struct page *dma_alloc_from_contiguous(struct device *dev, size_t count,
+> -				       unsigned int align, bool no_warn)
+> +		unsigned int align, unsigned long attrs, bool no_warn)
+>  {
+> -	if (align > CONFIG_CMA_ALIGNMENT)
+> -		align = CONFIG_CMA_ALIGNMENT;
+> +	unsigned int required_align = 0;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  
+>  	return cma_alloc(dev_get_cma_area(dev), count, align, no_warn);
+>  }
+> @@ -390,10 +403,9 @@ bool dma_release_from_contiguous(struct device *dev, struct page *pages,
+>  	return cma_release(dev_get_cma_area(dev), pages, count);
+>  }
+>  
+> -static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+> +static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp,
+> +				      unsigned int align)
+>  {
+> -	unsigned int align = min(get_order(size), CONFIG_CMA_ALIGNMENT);
+> -
+>  	return cma_alloc(cma, size >> PAGE_SHIFT, align, gfp & __GFP_NOWARN);
+>  }
+>  
+> @@ -402,6 +414,7 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * @dev:   Pointer to device for which the allocation is performed.
+>   * @size:  Requested allocation size.
+>   * @gfp:   Allocation flags.
+> + * @attrs: DMA allocation attributes.
+>   *
+>   * tries to use device specific contiguous memory area if available, or it
+>   * tries to use per-numa cma, if the allocation fails, it will fallback to
+> @@ -412,8 +425,11 @@ static struct page *cma_alloc_aligned(struct cma *cma, size_t size, gfp_t gfp)
+>   * there is no need to waste CMA pages for that kind; it also helps reduce
+>   * fragmentations.
+>   */
+> -struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+> +struct page *dma_alloc_contiguous(struct device *dev, size_t size,
+> +				  gfp_t gfp, unsigned long attrs)
+>  {
+> +	unsigned int required_align = 0;
+> +	unsigned int align = get_order(size);
+>  #ifdef CONFIG_DMA_NUMA_CMA
+>  	int nid = dev_to_node(dev);
+>  #endif
+> @@ -421,8 +437,17 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	/* CMA can be used only in the context which permits sleeping */
+>  	if (!gfpflags_allow_blocking(gfp))
+>  		return NULL;
+> +
+> +	if (attrs & __DMA_ATTR_ALLOC_CC_SHARED)
+> +		required_align = get_order(cc_shared_granule_size());
+> +
+> +	if (required_align > CONFIG_CMA_ALIGNMENT)
+> +		return NULL;
+> +
+> +	align = min(max(align, required_align), CONFIG_CMA_ALIGNMENT);
+>  	if (dev->cma_area)
+> -		return cma_alloc_aligned(dev->cma_area, size, gfp);
+> +		return cma_alloc_aligned(dev->cma_area, size, gfp, align);
+> +
+>  	if (size <= PAGE_SIZE)
+>  		return NULL;
+>  
+> @@ -431,7 +456,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  		struct cma *cma = dma_contiguous_numa_area[nid];
+>  		struct page *page;
+>  		if (cma) {
+> -			page = cma_alloc_aligned(cma, size, gfp);
+> +			page = cma_alloc_aligned(cma, size, gfp, align);
+>  			if (page)
+>  				return page;
+>  		}
+> @@ -440,7 +465,7 @@ struct page *dma_alloc_contiguous(struct device *dev, size_t size, gfp_t gfp)
+>  	if (!dma_contiguous_default_area)
+>  		return NULL;
+>  
+> -	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp);
+> +	return cma_alloc_aligned(dma_contiguous_default_area, size, gfp, align);
+>  }
+>  
+>  /**
+> diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
+> index 4d05817d6245..77ada1f92ca6 100644
+> --- a/kernel/dma/direct.c
+> +++ b/kernel/dma/direct.c
+> @@ -125,7 +125,7 @@ static struct page *__dma_direct_alloc_pages(struct device *dev, size_t size,
+>  	WARN_ON_ONCE(!PAGE_ALIGNED(size));
+>  
+>  	gfp |= dma_direct_optimal_gfp_mask(dev, &phys_limit);
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (page) {
+>  		if (dma_coherent_ok(dev, page_to_phys(page), size) &&
+>  		    (allow_highmem || !PageHighMem(page)))
+> diff --git a/kernel/dma/ops_helpers.c b/kernel/dma/ops_helpers.c
+> index 5cdf3f60cf47..11453e5ee0d3 100644
+> --- a/kernel/dma/ops_helpers.c
+> +++ b/kernel/dma/ops_helpers.c
+> @@ -66,7 +66,7 @@ struct page *dma_common_alloc_pages(struct device *dev, size_t size,
+>  	struct page *page;
+>  	phys_addr_t phys;
+>  
+> -	page = dma_alloc_contiguous(dev, size, gfp);
+> +	page = dma_alloc_contiguous(dev, size, gfp, 0);
+>  	if (!page) {
+>  		void *va = alloc_pages_exact_nid(dev_to_node(dev), size, gfp);
+>  
+> diff --git a/kernel/dma/pool.c b/kernel/dma/pool.c
+> index 5e8cf12e8222..088149b99103 100644
+> --- a/kernel/dma/pool.c
+> +++ b/kernel/dma/pool.c
+> @@ -99,7 +99,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>  		pool_size = 1 << (PAGE_SHIFT + order);
+>  		if (cma_in_zone(gfp))
+>  			page = dma_alloc_from_contiguous(NULL, 1 << order,
+> -							 order, false);
+> +							 order, 0, false);
+>  		if (!page)
+>  			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>  	} while (!page && order-- > 0);
+> diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
+> index b668ce8d68ee..5bcba818f046 100644
+> --- a/kernel/kexec_file.c
+> +++ b/kernel/kexec_file.c
+> @@ -702,7 +702,8 @@ static int kexec_alloc_contig(struct kexec_buf *kbuf)
+>  	if (kbuf->image->type == KEXEC_TYPE_CRASH)
+>  		return -EPERM;
+>  
+> -	p = dma_alloc_from_contiguous(NULL, nr_pages, get_order(kbuf->buf_align), true);
+> +	p = dma_alloc_from_contiguous(NULL, nr_pages,
+> +				      get_order(kbuf->buf_align), 0, true);
+>  	if (!p)
+>  		return -ENOMEM;
+>  
 
-  clk: mediatek: mt8173-mfgtop: do not use the clk API from power_on (2026-12-03 14:04:23 +0100)
-
-----------------------------------------------------------------
-MediaTek clock drivers updates [V2]
-
-This adds support for new SoCs, performs some fixes and also
-contains the continuation (from community people, to whom goes
-a big kudos!) of a restructuring of all MediaTek clock drivers
-that I started way too much time ago.
-
-In particular:
-- Reordering and grouping of dt-bindings for MT8186/88/92/95
-  clock drivers
-- Fixes for the PLL Frequency Hopper Control (FHCTL) masks in
-  MT6795 Helio X10 and MT8173 SoCs
-- Fixes for clock identifiers mismatch on MT6797, MT6779, MT8167,
-  MT8173, MT8516 and MT8196
-- Clock mux source fix for the MT7981 eMMC/SD clock
-- Fixes for memory leak on clock module removal for various SoCs
-- General sanitization
-
-And also:
-- Addition of support for PLL and CPU-Mux in MediaTek SoC common
-  probe/remove clock drivers helpers
-- Migration of MT2701/12, MT6735/79/95/97, MT7622/81/86/88,
-  MT8135/67, MT8173/83/88 and MT8516 to the common "simple probe"
-  mechanism, providing a big cleanup and code size reduction for
-  all of those, as they don't have own probe functions anymore
-  as they are now fully using just the probe helpers.
-  Big kudos again to the community!
-- Addition of MediaTek MT8189 system/main clocks
-
-----------------------------------------------------------------
-Akari Tsuyukusa (36):
-      clk: mediatek: Fix MT6779 clock onecell IDs
-      clk: mediatek: Fix MT6797 clock onecell IDs
-      clk: mediatek: Reserve missing MT8167 clock ID
-      clk: mediatek: Reserve missing MT8173 topckgen IDs
-      clk: mediatek: Reserve missing MT8196 MDP clock IDs
-      clk: mediatek: Reserve missing MT8516 top clock IDs
-      clk: mediatek: mt2712: Fix memory leak on module removal
-      clk: mediatek: mt6795: Fix memory leak on module removal
-      clk: mediatek: mt7622: Fix memory leak on module removal
-      clk: mediatek: mt8135: Fix memory leak on module removal
-      clk: mediatek: mt8173: Fix memory leak on module removal
-      clk: mediatek: mt8192: Fix memory leak on module removal
-      clk: mediatek: mt6735: Add missing MODULE_DEVICE_TABLE()
-      clk: mediatek: mt7988-apmixed: Add missing MODULE_DEVICE_TABLE()
-      clk: mediatek: Fix index in composite clock unwind path
-      clk: mediatek: Fix memory leak in mtk_clk_register_gate()
-      clk: mediatek: return 0 instead of r in __mtk_clk_simple_probe()
-      clk: mediatek: Add cpumux support to common probe/remove helpers
-      clk: mediatek: Add PLL support to common probe/remove helpers
-      clk: mediatek: Add child-device population to probe/remove helpers
-      clk: mediatek: mt2701: Switch to common probe/remove helpers
-      clk: mediatek: mt2712-apmixedsys: Switch to common probe/remove helpers
-      clk: mediatek: mt6735-apmixedsys: Switch to common probe/remove helpers
-      clk: mediatek: mt6779: Switch to common probe/remove helpers
-      clk: mediatek: mt6795: Switch to common probe/remove helpers
-      clk: mediatek: mt6797: Switch to common probe/remove helpers
-      clk: mediatek: mt7622: Switch to common probe/remove helpers
-      clk: mediatek: mt7981-apmixed: Switch to common probe/remove helpers
-      clk: mediatek: mt7986-apmixed: Switch to common probe/remove helpers
-      clk: mediatek: mt7988-apmixed: Switch to common probe/remove helpers
-      clk: mediatek: mt8135-apmixedsys: Switch to common probe/remove helpers
-      clk: mediatek: mt8167-apmixedsys: Switch to common probe/remove helpers
-      clk: mediatek: mt8173-infracfg: Switch to common probe/remove helpers
-      clk: mediatek: mt8183: Switch to common probe/remove helpers
-      clk: mediatek: mt8188-apmixedsys: Switch to common probe/remove helpers
-      clk: mediatek: mt8516-apmixedsys: Switch to common probe/remove helpers
-
-Louis-Alexis Eyraud (27):
-      dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8186
-      dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8192
-      dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8195
-      dt-bindings: clock: mediatek: reorder MT8186 compatibles
-      dt-bindings: clock: mediatek: regroup MT8188 dt-bindings into MT8186
-      dt-bindings: clock: mediatek: regroup MT8192 dt-bindings into MT8186
-      dt-bindings: clock: mediatek: regroup MT8195 dt-bindings into MT8186
-      dt-bindings: clock: mediatek: Add MT8189 system/base clocks and resets
-      clk: mediatek: Harmonize mtk_pll_fenc related symbol names
-      clk: mediatek: pll: Add BAR reset register offsets
-      clk: mediatek: pll: Factorise pll power on/off sequences
-      clk: mediatek: pll: Add PLL stabilization delay definition
-      clk: mediatek: pll: Add ops for PLLs using set/clr regs
-      clk: mediatek: pllfh: Add configurable clock ops to mtk_pllfh_data
-      clk: mediatek: pllfh: Add ops for PLLs using set/clr regs
-      clk: mediatek: Move fhctl_parse_dt call into mtk_clk_register_pllfhs
-      clk: mediatek: pllfh: clear state data in mtk_clk_cleanup_pllfhs
-      clk: mediatek: Add MT8189 apmixedsys clock support
-      clk: mediatek: Add MT8189 topckgen clock support
-      clk: mediatek: Add MT8189 vlpckgen clock support
-      clk: mediatek: Add MT8189 vlpcfg clock support
-      clk: mediatek: Add MT8189 bus clock support
-      clk: mediatek: Add MT8189 dbgao clock support
-      clk: mediatek: Add MT8189 dvfsrc clock support
-      clk: mediatek: Add MT8189 i2c clock support
-      clk: mediatek: Add MT8189 scp clock support
-      clk: mediatek: Add MT8189 ufs clock support
-
-Ryan Brue (3):
-      clk: mediatek: mt8173: fix the FHCTL DDS mask width
-      clk: mediatek: mt6795: fix the FHCTL DDS mask width
-      clk: mediatek: mt8173-mfgtop: do not use the clk API from power_on
-
-Shiji Yang (1):
-      clk: mediatek: mt7981: fix "emmc_400m_sel" clock mux sources
-
-zoan37 (1):
-      clk: mediatek: mt8189: Don't let the GPU reference mux retune MAINPLL
-
- Documentation/devicetree/bindings/clock/mediatek,mt8186-clock.yaml     |  129 +++++++++-
- Documentation/devicetree/bindings/clock/mediatek,mt8186-fhctl.yaml     |    1 +
- Documentation/devicetree/bindings/clock/mediatek,mt8186-sys-clock.yaml |   24 +-
- Documentation/devicetree/bindings/clock/mediatek,mt8188-clock.yaml     |   93 -------
- Documentation/devicetree/bindings/clock/mediatek,mt8188-sys-clock.yaml |   58 -----
- Documentation/devicetree/bindings/clock/mediatek,mt8192-clock.yaml     |  191 --------------
- Documentation/devicetree/bindings/clock/mediatek,mt8192-sys-clock.yaml |   68 -----
- Documentation/devicetree/bindings/clock/mediatek,mt8195-clock.yaml     |  238 ------------------
- Documentation/devicetree/bindings/clock/mediatek,mt8195-sys-clock.yaml |   76 ------
- drivers/clk/mediatek/Kconfig                                           |  101 +++++++-
- drivers/clk/mediatek/Makefile                                          |    8 +
- drivers/clk/mediatek/clk-gate.c                                        |    4 +-
- drivers/clk/mediatek/clk-mt2701-aud.c                                  |   35 +--
- drivers/clk/mediatek/clk-mt2701.c                                      |  233 ++++-------------
- drivers/clk/mediatek/clk-mt2712-apmixedsys.c                           |   48 +---
- drivers/clk/mediatek/clk-mt6735-apmixedsys.c                           |   51 +---
- drivers/clk/mediatek/clk-mt6735-imgsys.c                               |    1 +
- drivers/clk/mediatek/clk-mt6735-mfgcfg.c                               |    1 +
- drivers/clk/mediatek/clk-mt6779-aud.c                                  |    1 +
- drivers/clk/mediatek/clk-mt6779-cam.c                                  |    1 +
- drivers/clk/mediatek/clk-mt6779-img.c                                  |    1 +
- drivers/clk/mediatek/clk-mt6779-ipe.c                                  |    1 +
- drivers/clk/mediatek/clk-mt6779-mfg.c                                  |    1 +
- drivers/clk/mediatek/clk-mt6779-mm.c                                   |    2 +
- drivers/clk/mediatek/clk-mt6779-vdec.c                                 |    1 +
- drivers/clk/mediatek/clk-mt6779-venc.c                                 |    1 +
- drivers/clk/mediatek/clk-mt6779.c                                      |  125 ++--------
- drivers/clk/mediatek/clk-mt6795-apmixedsys.c                           |    7 +-
- drivers/clk/mediatek/clk-mt6795-infracfg.c                             |   70 +-----
- drivers/clk/mediatek/clk-mt6795-pericfg.c                              |   71 +-----
- drivers/clk/mediatek/clk-mt6797-img.c                                  |    1 +
- drivers/clk/mediatek/clk-mt6797-mm.c                                   |    1 +
- drivers/clk/mediatek/clk-mt6797-vdec.c                                 |    1 +
- drivers/clk/mediatek/clk-mt6797-venc.c                                 |    1 +
- drivers/clk/mediatek/clk-mt6797.c                                      |  140 ++---------
- drivers/clk/mediatek/clk-mt7622-apmixedsys.c                           |   60 +----
- drivers/clk/mediatek/clk-mt7622-aud.c                                  |   35 +--
- drivers/clk/mediatek/clk-mt7622-infracfg.c                             |   70 +-----
- drivers/clk/mediatek/clk-mt7981-apmixed.c                              |   37 +--
- drivers/clk/mediatek/clk-mt7981-topckgen.c                             |    2 +-
- drivers/clk/mediatek/clk-mt7986-apmixed.c                              |   37 +--
- drivers/clk/mediatek/clk-mt7988-apmixed.c                              |   40 +--
- drivers/clk/mediatek/clk-mt8135-apmixedsys.c                           |   48 +---
- drivers/clk/mediatek/clk-mt8167-apmixedsys.c                           |   58 ++---
- drivers/clk/mediatek/clk-mt8167.c                                      |    1 +
- drivers/clk/mediatek/clk-mt8173-apmixedsys.c                           |    9 +-
- drivers/clk/mediatek/clk-mt8173-infracfg.c                             |   98 ++------
- drivers/clk/mediatek/clk-mt8173-mfgtop.c                               |   29 +--
- drivers/clk/mediatek/clk-mt8173-topckgen.c                             |    7 +
- drivers/clk/mediatek/clk-mt8183-apmixedsys.c                           |   51 +---
- drivers/clk/mediatek/clk-mt8183-audio.c                                |   26 +-
- drivers/clk/mediatek/clk-mt8186-apmixedsys.c                           |    4 +-
- drivers/clk/mediatek/clk-mt8188-apmixedsys.c                           |   60 +----
- drivers/clk/mediatek/clk-mt8189-apmixedsys.c                           |  202 +++++++++++++++
- drivers/clk/mediatek/clk-mt8189-bus.c                                  |  199 +++++++++++++++
- drivers/clk/mediatek/clk-mt8189-dbgao.c                                |   97 ++++++++
- drivers/clk/mediatek/clk-mt8189-dvfsrc.c                               |   57 +++++
- drivers/clk/mediatek/clk-mt8189-iic.c                                  |  121 +++++++++
- drivers/clk/mediatek/clk-mt8189-scp.c                                  |   76 ++++++
- drivers/clk/mediatek/clk-mt8189-topckgen.c                             | 1023 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- drivers/clk/mediatek/clk-mt8189-ufs.c                                  |  132 ++++++++++
- drivers/clk/mediatek/clk-mt8189-vlpcfg.c                               |  115 +++++++++
- drivers/clk/mediatek/clk-mt8189-vlpckgen.c                             |  279 +++++++++++++++++++++
- drivers/clk/mediatek/clk-mt8192-apmixedsys.c                           |    6 +-
- drivers/clk/mediatek/clk-mt8195-apmixedsys.c                           |    4 +-
- drivers/clk/mediatek/clk-mt8196-apmixedsys.c                           |    2 +-
- drivers/clk/mediatek/clk-mt8196-mdpsys.c                               |    2 +
- drivers/clk/mediatek/clk-mt8196-vlpckgen.c                             |    2 +-
- drivers/clk/mediatek/clk-mt8516-apmixedsys.c                           |   42 +---
- drivers/clk/mediatek/clk-mt8516.c                                      |    2 +
- drivers/clk/mediatek/clk-mtk.c                                         |   57 ++++-
- drivers/clk/mediatek/clk-mtk.h                                         |    6 +
- drivers/clk/mediatek/clk-pll.c                                         |  131 ++++++++--
- drivers/clk/mediatek/clk-pll.h                                         |   13 +-
- drivers/clk/mediatek/clk-pllfh.c                                       |   33 ++-
- drivers/clk/mediatek/clk-pllfh.h                                       |    8 +-
- include/dt-bindings/clock/mediatek,mt8189-clk.h                        |  433 ++++++++++++++++++++++++++++++++
- include/dt-bindings/reset/mediatek,mt8189-resets.h                     |   17 ++
- 78 files changed, 3521 insertions(+), 1996 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8188-clock.yaml
- delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8188-sys-clock.yaml
- delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8192-clock.yaml
- delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8192-sys-clock.yaml
- delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8195-clock.yaml
- delete mode 100644 Documentation/devicetree/bindings/clock/mediatek,mt8195-sys-clock.yaml
- create mode 100644 drivers/clk/mediatek/clk-mt8189-apmixedsys.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-bus.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-dbgao.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-dvfsrc.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-iic.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-scp.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-topckgen.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-ufs.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-vlpcfg.c
- create mode 100644 drivers/clk/mediatek/clk-mt8189-vlpckgen.c
- create mode 100644 include/dt-bindings/clock/mediatek,mt8189-clk.h
- create mode 100644 include/dt-bindings/reset/mediatek,mt8189-resets.h
-
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
 
