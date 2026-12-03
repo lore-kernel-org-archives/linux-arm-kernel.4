@@ -2,88 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C1F606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384B4606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FM6oGinv;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eo+hI+l7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V+JqrsOZ;
+	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=NWg4yfhK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=1MJVKRffHEbc+UAh88Nv1hw90HVFo+txKY2+fEs/vwg=; b=FM6oGinvKck7JxBCKIdbK0uuyV
-	JN2kahmLYnATyc60hRSpSWHWmm9Gi5AyZUAPQXQH+LHEAjiNPgHjBxzQNnbnZjO8k/AoYOx3N7lqB
-	N1uqony18MzjxhovKkqvvvTwmGucYaAeV1YtBUfKdRzKk/7C2ILNVkg5Vtq8BczwISIob1gHw3mAE
-	m7qS3P+aAqfaFW4xQMuiyNo9HOrM1eJCCOM+Go6vfigRhDsLr4MzE9UbBSGw51aDM+JjPr5vgyicM
-	rGHy+voOdmfn50/JcivpSrs8eEDN2oHCH39fmFuedFl79Mh00nZOl6wqHQAavjqYQuKZ6zPALmOEk
-	DliFlxhA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
+	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=JlsHw6QpYC1R4KDsHHpoyIibVEfGAqg9GB7eMdoL9AA=; b=V+JqrsOZ0e/J06
+	wO/alCIfKBdzEyc8Bo+Xy6BhmgoIUl0oTGUHtBpaw0HXj/XqYM4lerN/oPS1xDuCryhcsoxiSl1z7
+	ZVuPZfCTKK/9QJ3ulCjPV0RKjvCRjry0tFQ1tXOn3pUyqPAmc0HoUxmtaJopzXmu2npX88+dW8J/J
+	/TClp6I11mTZ9C2hqPn9Z7y8yn+IpuZBB5gVOk6myX9AsnSc1YxhNZvpxBAttevhyLOEjFK31FcfM
+	nxwG++VK8qEwJCm0RcEWyxvZBU0opHJlXxyOeNyq0qGNwi8ZuLuVLY8KyO/zXVmJ+KEcmt7udHP7j
+	WISmKefZ+L5sl58pDYwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAqm-0000000FUDu-14BP;
-	Thu, 03 Dec 2026 17:44:09 +0000
-Received: from mgamail.intel.com ([198.175.65.18])
+	id 1xZAyF-0000000FV8l-2L8r;
+	Thu, 03 Dec 2026 17:51:51 +0000
+Received: from mail-northeuropeazon11020092.outbound.protection.outlook.com ([52.101.84.92] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAqi-0000000FUDa-2Xjp
+	id 1xZAyC-0000000FV5V-1ZmI
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 17:44:06 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796319844; x=1827855844;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=1MJVKRffHEbc+UAh88Nv1hw90HVFo+txKY2+fEs/vwg=;
-  b=eo+hI+l7WO7biZJ/0Oo5DHzLbs4p6A3kGgePj1LLJrI/LZFt+qXvT49A
-   S0611SnuJunVCIBNBqSaC8GNfAsIPqg2TEYVzNZTQEaKHgSvqk+8lhk3L
-   5eLQjBf2msJi6w8xhKCYA6mQ8Ig6xHoOud64F1VZpP1KieLxdKGJJe2ZT
-   dvNSMyUgXpWU68PD20pLdyIJsos2yF4FpHFJSkb+DJi/BnTpkpgQmAXly
-   jNgwiqWiHJgoFS8nMAfdCSUtrjAqDG96u4cehRJAPPY1A59dpZVRHPZlF
-   MudA3N9TLBUV5ClY/9uGvyg48RoI2/EUulRPn5TOd6Aa3SOtcGl16ZA+E
-   A==;
-X-CSE-ConnectionGUID: g4mC8LjkQqmggy1mDVmseQ==
-X-CSE-MsgGUID: m2rigmq7RVipzcF4nR/FRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5307719"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5307719"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:44:03 -0800
-X-CSE-ConnectionGUID: IZ9hLI7GTmCFR3B60+ZWEQ==
-X-CSE-MsgGUID: U6TG5IZ+SHevB5AlbjURlA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13940740"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:44:01 -0800
-Date: Thu, 3 Dec 2026 19:43:58 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
-Cc: Mark Brown <broonie@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Lukas Wunner <lukas@wunner.de>, Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v17 5/6] spi: pxa2xx-pci: restore LPSS private register
- state across S3 resume
-Message-ID: <axGqXpO5w6ozSGoZ@ashevche-desk.local>
-References: <20260930160629.1822-1-fourdollars@debian.org>
- <20260930160629.1822-6-fourdollars@debian.org>
- <ar4Ju6oGkWGCOlct@ashevche-desk.local>
- <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
+	Thu, 03 Dec 2026 17:51:49 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GjFYvXeMIyUgfBNpphO2tZL5Skn7h4Z+wMU2AOp+wZeCpjgTeUciE+q6WA4HlPfo8yphMOX5XXia3SEjlF1Ys/SRtYPt1gxG2PGKGFYI7QVdmvwHHAv6TSr95daCw/rdRczKrjS0YHoOQPUqHrEDDNb+CD7kztHaWqK2qqYQMRG+n6wkrUjSWmZhkV4KKcAhMA039OaUVbWKNUXvLmiFEwKZ96ZOko0OBDQnq8qLPbM2xtGHdJOaemdp1eQsQxMzcSwMAKwI6rqvXgQTj3UUmWFFBEvgs+FGLvtyzx2XZEkWGxgx8JoCZtCVGtBGUlH7PclhB+rWjDSzkIoituFqog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JlsHw6QpYC1R4KDsHHpoyIibVEfGAqg9GB7eMdoL9AA=;
+ b=Sb5Fs9HdNP03E9cxbxbh9w5+U4oV0HIsKkoNY+L+x8Yarxh1INCJ3TBbOwWJRoH6TGhk6Xr0JsPCDzxlehcdA5A8MWIQUGyM805JueFWQuKeLLF9u43hB23KwhBBRujlYcInjY6EZPy8ofM1rCqCrR2dtCJhRpvp0RyjShtlP2iVHN7NfdwDDdsIJ5TEMp7ZSzAFgglaNm/LN2TpdfEjIvTCOrDA+JcMWBSiZKhoih8+fpJEXo4tXq1Aat3kiAxtdAJQBn7mTPh0BIh1S88kcMoWUTlPQ/eZd2oj90qSWA1GWr0xEbPmH/WI9PE/ces1cKbkQ5AegJIrqY9h43F8jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 91.26.50.189) smtp.rcpttodomain=kernel.org smtp.mailfrom=phytec.de;
+ dmarc=fail (p=quarantine sp=quarantine pct=100) action=quarantine
+ header.from=phytec.de; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JlsHw6QpYC1R4KDsHHpoyIibVEfGAqg9GB7eMdoL9AA=;
+ b=NWg4yfhKdUiDEs0q0CaXx8pp2lRtEpsQVdsTtz0asG0K6hb2aPNSvRqW6dH58BTuGnMtuQrrE3h8uEBAO869kKDDvG7zEYDf+X+wNbP3Za1RArzn29EizCYcicu2zcEiC5Fv41KWOCwFz5uSsgVWr/KdACDDmyf5GqmK7dAMawWmrfpiL7JlXfquBH7R8Q8jsHO6nUIBkRYd99aYe28a3bNvOD86jtIv+x2KV4su9ht1AwDfwpPQ+hW4sM2/TL8FkI5vHcbhTCiZNufF8NWill4NabJ/VTnyb49VB48UhO3mOUIoixWDQmh5F+JChV7H1ruUNQ+dveL/yy2UKKo9Jw==
+Received: from DUZPR01CA0228.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b4::23) by AS4P195MB1838.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:20b:51d::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 17:51:40 +0000
+Received: from DB1PEPF000509E3.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b4:cafe::98) by DUZPR01CA0228.outlook.office365.com
+ (2603:10a6:10:4b4::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 17:51:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 91.26.50.189) smtp.mailfrom=phytec.de; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=quarantine header.from=phytec.de;
+Received-SPF: Fail (protection.outlook.com: domain of phytec.de does not
+ designate 91.26.50.189 as permitted sender) receiver=protection.outlook.com;
+ client-ip=91.26.50.189; helo=Postix.phytec.de;
+Received: from Postix.phytec.de (91.26.50.189) by
+ DB1PEPF000509E3.mail.protection.outlook.com (10.167.242.53) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:51:40 +0000
+Received: from llp-hahn.hahn.test (172.25.39.126) by Postix.phytec.de
+ (172.25.0.11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 18:51:38 +0100
+From: Benjamin Hahn <B.Hahn@phytec.de>
+Date: Thu, 3 Dec 2026 18:51:20 +0100
+Subject: [PATCH v4 1/6] dt-bindings: arm: fsl: Add phyFLEX-i.MX 95 Libra
+ RDK
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAAT15mMLQY1XDLyzG2sS_Z_Mj5LL0M_gFLXBoFNZGFsamQ17bg@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261203-wip-bhahn-imx95_upstreaming-v4-1-c5e940fb8e1a@phytec.de>
+References: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+In-Reply-To: <20261203-wip-bhahn-imx95_upstreaming-v4-0-c5e940fb8e1a@phytec.de>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>, Frank Li
+	<Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+	Yannic Moog <y.moog@phytec.de>
+CC: <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<upstream@lists.phytec.de>, Benjamin Hahn <B.Hahn@phytec.de>, Conor Dooley
+	<conor.dooley@microchip.com>
+X-Mailer: b4 0.16.1-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796320290; l=1121;
+ i=B.Hahn@phytec.de; s=20240126; h=from:subject:message-id;
+ bh=B+D+UIVCDQloFX3L/C4blBZxXYe7uWuYZG29A0eJtp0=;
+ b=t1oyVHK45ah58v+7RmaQUNLRvucu5a/GJoSpCZbrbH2pSWAcVMIYibqnNKknGd9TIfrMNe+Hp
+ E/VAATFMnEuB0f3B1H4Ayvy04grbMGnm7PGq+TzhLtIc5fO1EAWPCB5
+X-Developer-Key: i=B.Hahn@phytec.de; a=ed25519;
+ pk=r04clMulHz6S6js6elPBA+U+zVdDAqJyEyoNd8I3pSw=
+X-ClientProxiedBy: Postix.phytec.de (172.25.0.11) To Postix.phytec.de
+ (172.25.0.11)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509E3:EE_|AS4P195MB1838:EE_
+X-MS-Office365-Filtering-Correlation-Id: c7ddff31-9797-438a-92ea-08df516615ad
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|376014|82310400026|22082099003|261102123227099003|18002099003|261022075727099003|10067099003|56012099006|261026121527099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: fV4FSFrNwk6RWJGwhPEyi1J8ueSAqALNFNEYkPxT6YxMYxQRRCNUBsmSHk1NUInRhyt4vBGA6OdpQGk5Pf7RhIvqIdgfegkfZMTF/ZthXxnPjSlkbyhpPwCxHj2xYZ+DW6tVcc0LtNML/1b3hmPLUtQeTR5QU5fsbl9mh14OQwJzXCBn+k6doNuwRe8Jwli/IKapj5ch5xuiz9jBatHrnOv31AZBUMKN74KbTmRL3EuWyxI+OqlNa+vazKwRM2GZdqKjVXuGfjh8/rmDJveHyrSrX7E1eFdo2db0Y4TAEvHhVmtGodpv2ahgK0XrUSh9AuyLWzCCqdw/J9W140i7yhhMvWjpBL+XYtiTy7lHfUfWnEFGvMp48T8plDMGMf/Bu0rGDnlpjJU2Hyrijfye8wu9mypwIv7AAMPO6Yd38diXgLaFkwKwAtkTCI0j5XQp8UtG9nNFB4d8cvd/0ZZ0V8akByIocXxET1LGiy8bPhzNeixNRW08MheTjx8eBPWFp84VnqUbeZQ/GNoxFSKgZNFJuXbRwwQEkd1L0xy/gpwMA4mxw1vWHU5Rv7hdXtjf0J/pocy+R/FrG22ltDG4KQjT6fGvZD2hz7pvuJ8GFjcvlZAmQKRjDyC1A7YogUXuoGs40MeyfptMPBsFE9kijI5yiZ6wDmfnTQWLHjTJ5Jvm94wFhThaDiwJ4T9tkxbuX2b8Ar9HGd1wBEDny97rpA==
+X-Forefront-Antispam-Report: CIP:91.26.50.189;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:Postix.phytec.de;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(376014)(82310400026)(22082099003)(261102123227099003)(18002099003)(261022075727099003)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: BbGIMRCcZH2HQkCjP0zojdjuMMN+u12U/ZxBH8rPq9bE8un4It+JG5NNI5hWrA89B24QT2SuK+wlwN2QEgFKr/P/HM43vk4p/ajs2tMHrCzn6yHVrMHePuv3fXvurjEHUpTE4Jfa4tddZw3CWJ7G5Qzk/niDqAeXbddaBqiNhaD40wvxoH6MzanV1/Nwr9AVZeFNffOIoDrzaEbGs+9SvPFx5VeVObSA/jY5dVEJ52B5WuP4AgAaJVVK8lQdUDNXnYajXwf+lVm4cIJQetmSCOG37v/UI3AF0hfn3wEeKuEICaxgX95hKuwqNFCr9ekFBNnsV0vFYUzl0pul8GuhigAkBHcNmJsnOgA1AlzJEo1arGRh5NzBKXYAJElvRjzFmifCiLqGB1aiPjZ/beX3xJjZCY7sWxCs8wEZqrhzjf9UexYWg0a5Qrtxd49LO7WQ
+X-OriginatorOrg: phytec.de
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:51:40.1412
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c7ddff31-9797-438a-92ea-08df516615ad
+X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e609157c-80e2-446d-9be3-9c99c2399d29;Ip=[91.26.50.189];Helo=[Postix.phytec.de]
+X-MS-Exchange-CrossTenant-AuthSource: DB1PEPF000509E3.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4P195MB1838
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_094404_743480_E8E2D2DC 
-X-CRM114-Status: GOOD (  17.93  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261203_095148_431896_ED9288DF 
+X-CRM114-Status: UNSURE (   7.18  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,59 +134,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 08:00:23PM +0800, Shih-Yuan Lee (FourDollars) wrote:
-> On Thu, Oct 1, 2026 at 3:20 PM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> > On Thu, Oct 01, 2026 at 12:06:28AM +0800, Shih-Yuan Lee wrote:
+Add devicetree bindings for new phyFLEX-i.MX 95 Libra RDK and
+phyFLEX-i.MX 95 FPSC Gamma SoM.
 
-...
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Benjamin Hahn <B.Hahn@phytec.de>
+---
+ Documentation/devicetree/bindings/arm/fsl.yaml | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-> > No, as I told earlier please find a way how to not add a code duplication.
-> 
-> Agreed — I will avoid duplicating the LPSS private register save/restore
-> logic in v18.
-> 
-> As noted in my reply to Mika, on MacBook8,1 (Wildcat Point-LP) the
-> controller at 00:15.4 [8086:9ce6] is enumerated as an independent PCI
-> function rather than via intel-lpss-pci, and drivers/acpi/x86/lpss.c
-> also skips its ACPI companion (\_SB_.PCI0.SPI1 / INT33C1) because it
-> uses PCI BAR0 on pci_bus_type.
-
-Yes, I have just read that.
-
-> For v18, I am preparing a prerequisite patch that extracts the common
-> LPSS private register definitions (LPSS_RESETS*, LPSS_PRV_REG_COUNT) and
-> helpers (lpss_deassert_reset(), lpss_save_ctx(), lpss_restore_ctx())
-> from drivers/acpi/x86/lpss.c into include/linux/platform_data/x86/lpss.h,
-> so both drivers/acpi/x86/lpss.c and drivers/spi/spi-pxa2xx-pci.c share
-> the exact same implementation without duplication.
-
-At least it sounds better than v17 approach. Let's see v18 how it will look
-like.
-
-> Would extracting these helpers into <linux/platform_data/x86/lpss.h> be
-> acceptable, or would you prefer unifying the PCI-mode LPT/WPT LPSS
-> save/restore at the PCI PM layer (similar to drivers/pci/pci-mid.c)?
-
-Maybe. Let's research your v18 approach first and then we can see if further
-improvements are possible.
-
-> (Also, for the other patches in the series: I have dropped Patch 2
-> entirely as you and Mark suggested, fixed the probe ordering in Patch 3,
-> and applied your style cleanups to Patch 1.)
-
-OK.
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index 041067c6a0bb..8bbc4b6da3f6 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -1633,6 +1633,13 @@ properties:
+           - const: phytec,imx95-phycore-fpsc  # phyCORE-i.MX 95 FPSC
+           - const: fsl,imx95
+ 
++      - description: PHYTEC phyFLEX-i.MX95 FPSC-Gamma SoM based boards
++        items:
++          - enum:
++              - phytec,imx95-phyflex-libra-rdk    # i.MX 95 phyFLEX Libra RDK
++          - const: phytec,imx95-phyflex-fpsc-g  # phyFLEX-i.MX 95 FPSC-Gamma
++          - const: fsl,imx95
++
+       - description: Toradex Boards with Aquila iMX95 Modules
+         items:
+           - enum:
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.53.0
 
 
