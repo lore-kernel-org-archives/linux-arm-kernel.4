@@ -2,75 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C3606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC39606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eqx8ShAy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ4kqt/+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UCLLkctI;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UWt4Gad6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=; b=Eqx8ShAyIJlleP
-	j4dekXzT6UU2x16gcTErt7Smh2NVOODBlI2T11bmHu8rcDBSgHp/ii2QFZUqlyMctYbepqWsAM5K8
-	aC13D+QYBhQanynwBJp7sTKSs8Q8CZYNV9hTfZoPdn50/cKXRnsBWM/uANWmTswTHLj30gXIDaCDV
-	DYyEa2txZivCU0QLQ0GyCrn3iJ6IhnYEbFvQyG8X80L9Tfzp7jAP9hYdHfLyyNtmRzRyUyjKJbRu1
-	KXBG5nHdO2hpXBSy1nF0O3wcZSIsrC/Wk9PyinYxruTQJpOioYjkYBNPVngLOAS+zxtMy6YGKDTd1
-	pddyi8oZkD8Nd63wzG4w==;
+	List-Owner; bh=r+W0iJS7z9ZEXny32/4HZxGFrhbWCWiIeUj9yoml83A=; b=UCLLkctIft5O45
+	5LwRfe1v9XtT4xWu5SrtF0Rlr3J+/z6UPb4eWoMZQUxDRKQTntxVEPWmedjWHAhpMyQhV5IwUOb9W
+	CBF1Nk1CvWMye2AffDR/01eFkgEvz3MuG5Sto5liX8D/Z4PTmrnCPXkp1tvceRjpy1TVGSJ3dMt7M
+	LoizYDKUmxmZ81BAV4t4G72GGqaBgh8VYwAZRdD/4K0mLiQkkWfafB2PT4fLY0GNvxPLFJ0ScOhaF
+	pPXib4jsICCVgWbEpeQZ7+pkWmdW1uHeXM1fF8c+3PEg1J0fFwaYzUF3lpmfSmnjmaAxXr/C8Lgqa
+	ajeHvSkQ9fmTXeOSQ3Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5yp-0000000EbAB-1vgY;
-	Thu, 03 Dec 2026 12:32:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ60b-0000000Ebt7-1kEM;
+	Thu, 03 Dec 2026 12:33:57 +0000
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5yn-0000000Eb9V-3gm0
+	id 1xZ60Y-0000000EbrX-0pHc
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 12:32:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0FAF6440BA
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 12:32:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF6C1F0089F
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 12:32:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301125;
-	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aJ4kqt/+7g72MmC7D+aroESZe8ZSMvW3ghSU1V1uoXj9+l3f3nn1iQPNhtrM93BZD
-	 xcL8otV1hLPAb06KPt1qrkxB0HOvXnKnKBu9yrGNsfN+8pK244pq7X7zNDFykRB/lK
-	 iq6vwfaXXEAOsyjJn7kV9830r1eKs5zROnzYX92fb0499fHb5plyQQFiPtgxFJUAmP
-	 sIaJae8PGL3Sc3BORSERJxFDKAB1KV9vlIaOZ8VIPifmtMjeCSlViTXXm14mxkY49W
-	 EHcEkQLS9O9mLupBqONwCPRb1wU8CUzlakz2bLyRjYPa+DuZkvMn0GaJQzQGZ31p+k
-	 rr76ctbJsGOhg==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab4354db11so137644551fa.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 04:32:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFt9+Al/wtu+vUYjD/N72PQC/KQ60HmnXRqDvR2m3Rvn3I5qmIZ1aOq/yT6GQGoZW1r3vPdX5qOssOpAfGd8Pof@lists.infradead.org
-X-Gm-Message-State: APuU4Z/SAIKsmVF0xoe3VQDZkcsZVo7D8DUbmdEQR2spil2vUUGQ5fxT
-	JhsB3dE9PF4a6Fh0NIngu3hgjNME0r8yENHs0DgFXWukPcsukBlOUjtmREWLQOXSTrFh7nGtXAl
-	yYUwj6a/mjFx74rR+ydM+d91uJaWs0R8=
-X-Received: by 2002:a05:6512:b1d:b0:5c3:3af7:6d86 with SMTP id
- 2adb3069b0e04-5c33af76d9amr6625844e87.11.1796301123395; Thu, 03 Dec 2026
- 04:32:03 -0800 (PST)
+	Thu, 03 Dec 2026 12:33:56 +0000
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYv6D3166129;
+	Thu, 3 Dec 2026 12:33:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=r+W0iJ
+	S7z9ZEXny32/4HZxGFrhbWCWiIeUj9yoml83A=; b=UWt4Gad6T++P8EUFLjuvdK
+	QjrcRLmytFKEuq4R5XiySP/1VF/d8TCZgIGvWpXyMhk7vDlHsF8IqviKw4Mjiuj9
+	OBNPsDhQdI7RnGVdNgddrsCB8e/HqtEpZ9Yp8UeEAaUG7kTcKu6sX0WD91c1h/YN
+	6flfa6YL/h4+37teQPqo7cw711ITCM37WnvCgWY9C/dlBe3Crp4xXFuMQ3cpBVI/
+	Kkc7XflFQvLxbFEWzdjC2gQaadqhNnZ5r7OUjU3PhnL2ji8rg0QbuUXHyfOEeG9U
+	Zn0QzNCXv1rMMpbOLSatdiuLcm9NgXzbLoOAxYGIVnYvey1l0Ob2YjA324XUrkGA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkuewf4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:33:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJFjU3433119;
+	Thu, 3 Dec 2026 12:33:31 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq8dwe-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:33:31 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3CXRIm54067630
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 12:33:28 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D100D20043;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 50A8620040;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Message-ID: <d1f58d1b-1c5c-49d1-a59d-1f7efa839e30@linux.ibm.com>
+Date: Thu, 3 Dec 2026 13:33:27 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 3 Dec 2026 13:31:50 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
-X-Gm-Features: Aa3M54p5XeUc9UETRgkorFRdfNLq1E1clRIQPJTkKgpKzcqkbBr95kPuzMwWpXg
-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
-Subject: Re: [PATCH] driver core: Fix potential use-after-free for devs in
- deferred_sync list
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE
+ and ftr-reg code
+To: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+        Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <20261127-sysreg-v4-8-a6318d18aab5@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261127-sysreg-v4-8-a6318d18aab5@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b11619c cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=lJjG-OZhVx6VIE4jegAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX9flwWqKXvoGI
+ sAijSTSUbKAGRIovOaJ5qNoDaGAFfVaWhWIPLWMlVmQZCuqiIL8E/YGeATzo8FFgrTbNTunbNuq
+ /XBbrL+h5+8banv8m41SK4u+X3+7A41/lRgsKy5yoD1jRiv6UrK86hb+1iwOrNRSZrjcsh6lmx4
+ 7zF+H+jrKW7jshLtXZlq9RF3lOPN95w59FIzZYdlfyXIM1EcqLCtUptU9W75wcsiaUcG/eplliY
+ VKmGbo90Aw2E4ReO/3b55PNU7cJ9D8o4QYGFqkW+uBRXtKpSp8Z5Q84ssfSEnFZA9LT4zQ0NgNM
+ kapOFfC+vzF5is1gqBopc4T1LpIH+nwCVyKmNCdxdmQ3otCd3z9DL79NNTLSyOHVS5qRmtChgFV
+ ZaEe/bP+uJOYL19d1e3UoOY33h6GcsaYyp7c9G/dO16CnVj26Z1dwVzye+YieMSzGgWJILPM/Md
+ cnV0f4rzRCfsOiirwXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX6o1k8iGZTHwV
+ 22/WBUT/HsVP0Ed16M6xHTmluR1FZA5PUnsNxg7pAvVwEavd/w/CES/Xt/ppYeZjpQB+HDT66MV
+ fSCaut2zwToTUXflhLylLKGwuiWA0rU=
+X-Proofpoint-ORIG-GUID: 8LSTeWwNBX8EtpYFTX7Vj2gV-WTZPCqT
+X-Proofpoint-GUID: 8LSTeWwNBX8EtpYFTX7Vj2gV-WTZPCqT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030048
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_043354_356487_859439FA 
+X-CRM114-Status: GOOD (  15.99  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,162 +147,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 3, 2026 at 12:51=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
->
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
->
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Am 27.11.26 um 15:22 schrieb Steffen Eiden:
+> Add required SVE and feature-register definitions to the arm64 on s390
+> host code. The definitions are required to be able to build shared SVE
+> related code.
+> 
+> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+
+Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+
+
 > ---
->  drivers/base/core.c    | 25 ++++++++++++++-----------
->  include/linux/device.h |  2 ++
->  2 files changed, 16 insertions(+), 11 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..693c5d645f83 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
->                 goto out;
->
->         list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +               put_device(dev);
+>   arch/s390/kvm/arm64/arm.c   | 2 ++
+>   arch/s390/kvm/arm64/guest.c | 6 ++++++
+>   2 files changed, 8 insertions(+)
+> 
+> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+> index bd9d85235f43..29d3add0bbda 100644
+> --- a/arch/s390/kvm/arm64/arm.c
+> +++ b/arch/s390/kvm/arm64/arm.c
+> @@ -8,6 +8,7 @@
+>   #include <linux/kvm_host.h>
+>   #include <linux/cleanup.h>
+>   #include <linux/fpu.h>
+> +#include <linux/bitfield.h>
+>   
+>   #include <asm/access-regs.h>
+>   
+> @@ -24,6 +25,7 @@
+>   #include "trace.h"
+>   
+>   static unsigned long system_supported_vcpu_features(struct kvm_vcpu *vcpu);
+> +#define read_sanitised_ftr_reg(_id) 0
+>   
+>   #define __INCL_GEN_ARM_FILE
+>   #include "generated/arm.inc"
+> diff --git a/arch/s390/kvm/arm64/guest.c b/arch/s390/kvm/arm64/guest.c
+> index 4ea6fe2c270d..8b5ee9e79a4f 100644
+> --- a/arch/s390/kvm/arm64/guest.c
+> +++ b/arch/s390/kvm/arm64/guest.c
+> @@ -5,6 +5,12 @@
+>   #include <arm64/kvm_emulate.h>
+>   #include <arm64/kvm_nested.h>
+>   
+> +#define SVE_VQ_MIN	__SVE_VQ_MIN
+> +#define SVE_NUM_ZREGS	KVM_ARM64_SVE_NUM_ZREGS
+> +#define SVE_NUM_PREGS	KVM_ARM64_SVE_NUM_PREGS
+> +
+> +#define vcpu_sve_slices(_vcpu) 1
+> +
+>   #define __INCL_GEN_ARM_FILE
+>   #include "generated/guest.inc"
+>   #undef __INCL_GEN_ARM_FILE
+> 
 
-Sashiko has feedback on this change:
-
-https://sashiko.dev/#/patchset/20261203115053.300760-1-ulf.hansson%40oss.qu=
-alcomm.com
-
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *de=
-v)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put_device(dev);
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> @@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
->
 
