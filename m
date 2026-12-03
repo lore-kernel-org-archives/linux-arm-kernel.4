@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DB3606A68F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E74606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hUdo404n;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=S8IKsf1R;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w5VyFuRw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CLwagS1O;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYy0bqn2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -15,112 +14,91 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F/h732FxB/3BdzlzsliNfmynuOxX94WWtCE0JczmyT0=; b=hUdo404ncSlNAds0L/0YgNZy5p
-	/LeFrqODr3901JO80v7rbu55cARMXknYtw+3M2rl07xhQUK6CSEIxH+XkkpZzdMOJdhEz20Ji6Z1s
-	x48ZqT5xSoDFDkmbV1BGtGiKwno8059CnUGiuH49GXHzFUViNK2tcgmqit3AAmPThENxWp6KwoCIx
-	z556CLaMeWtSsSKg8DJWs/7B091KbjowihpoXFSMyncvpsv681fX1yuhqfLleKZxcEoLZceuRXIkT
-	WA0TCEYid5Efb79Wuc6LITUMsKPneHwMo42XNtFP0t2x3X/u4bRrJQJ6Pv2dBuX+e9cYYz+3YP6mf
-	Xy6Dkcsw==;
+	bh=6X43hjraSQJsNTIAeZaJPdApkvxxSdmPVfI7Nt3dAsA=; b=CLwagS1Ox8+GsxydMt67ALJhbl
+	7F+WLS0O6d0WMEf5Xfo/PxQN0qfeKLqR+6AoYF4EXfSomyH/F/vAcYwXTe+IywirexdxoZMLyJWgV
+	9CZXpiIhrNzf8z964MUMViD7eHFy1QQcgMN1vOYh/o46jjIwghIvm1OBsDcSTdqnEjzrHT74Yv+mP
+	JSt36EjOO8xO4eKnKXKnKH4Qn0DOjs+QjWQZS44v6bZeZEYiLjHniZ88yB86wmhW4ve4FRia0WdJ9
+	5i/VOtEJmZWmyKU02OL0yky6RHinuIX7CxZCsSLvrz7Vjye1GpYwAFSfbSTsh5dPtalz53bPGdiZQ
+	OVpj8YsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ89g-0000000F0hq-15Mq;
-	Thu, 03 Dec 2026 14:51:28 +0000
-Received: from flow-a7-smtp.messagingengine.com ([103.168.172.142])
+	id 1xZ89l-0000000F0lL-1XXi;
+	Thu, 03 Dec 2026 14:51:33 +0000
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ89a-0000000F0fA-2Qcp
+	id 1xZ89h-0000000F0i2-05e8
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:51:26 +0000
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailflow.phl.internal (Postfix) with ESMTP id 412F913802FA
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 09:51:21 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 09:51:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1796309481; x=1796313081; bh=F/h732FxB/3BdzlzsliNf
-	mynuOxX94WWtCE0JczmyT0=; b=S8IKsf1RQ0inUADATrpcRvMHlh7vK2Q8kUcs4
-	91rnF8DoagorPTcJ6rywtbYZaVnGj4+PzqRfB8ygmdmo92vuuPa2e0Ix6L4ja8st
-	tYfnRO+v4SEkKVt3qxN/ro0kuDXeVK5QE7/vaqhiRr3qwi/lO75erjQ0qtCdbK9e
-	Z3vnVPhS++VfYoFxQ6n9UEAiliZUBDbN5Me6zY4xdrfNK4kbWMKSYLDN5iYBMI9G
-	b7I7o76Q+Nm7JVL2WUmDGzKAR41aOSa8epij0oMzgKYzsirbJrmmSdUkGpxIqm0X
-	2tq0sD4akZupp9jBHZTQmz9VuFjiVLHInXMfnQ2jMK+MGKUbw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796309481; x=1796313081; bh=F/h732FxB/3BdzlzsliNfmynuOxX94WWtCE
-	0JczmyT0=; b=w5VyFuRw2TjEvb4aj6pkuooft2aPTIeWAZWRD+ZNUrjiUCZzikd
-	s/rd2KJ37YmIXNtL5S62QfXHfWm0cGsCXF1axAIz1UxcGgMVqpQgi9lKP0FSGvEW
-	0ZivpOtwxHZ7l+HIRcsYG79nx3nsXNr7UMp6L4Op9Lky1TKyotITWNlzn2k7Z0S/
-	wpBy2QPOSUBWRX+nXCD9b7CV5UflMDV0ZB5GciDchR1X96GqOrzfCATsVwMFanf7
-	TcFh1HVm0OZb0nLLsA5lop7l468ZjyRd3eUtKa7GN9I7vOD698IxRATj/nHPw99g
-	NFKYBrhgwyf8r43zQJobVYtRAMOdAQlBOhg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796309481; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:R1g1tKgQOZ91fkdJW8Mq092ZC/8C3q17PSAuNxXIfbsU8xY
-	pqtO2AMtIqYclsaqb93Rirq1nLR7baHwlEHQN66nruM4ZIyidAX6u0nqigDoZbwt
-	dMLveulmw7l8eOQueIkaR8CoE9hK8PYKrDyG33a8U1meioH1S57OFLtYOq+saR/o
-	eI5qXiC63q9Q1hIPLcptxQlqyfWmV7sIHG2gExoUi6Azg26i7EpN+M86+3XOEus9
-	F+6IiQbY7Dd0rhV5OR/bXrlxTUfSYe6edYHxucHz9D9LyUqodR94K8/IH2POdoHu
-	HT/NHPCBgiMc3ZqzbYNwEhlDQfQFGygep7oIyRw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:pZUoqrUCAx3k3TK8PYUTxBOhoHgq1nsfTw/oBG5RtX4=:u6OkwhgSapacnCZYffERez8up4OnpgLDnmwCrhhDRLw=;
-X-ME-Sender: <xms:6IERa2xhektboWc0drWdUW6ChZ-J-vvaB0WPPM3H7rhT6u3NWKGeOw>
-    <xme:6IERa3fKsr5yZXUO9pTmgM9oZkTL0shk1bSVbz1V-C1CxN09jb5j6fsld2u5DxMWP
-    5fryA7q9GdGNOWPtOkE1Ee-GjdCzH1lZH-is4MjLVnZFnw29rcQKnA>
-X-ME-Received: <xmr:6IERa7umJctAikcwTyIKivghgxWUosAfkf2osA5L6BxAVTxNNuixF8qO_G1SAQ>
-X-ME-Proxy-Cause: dmFkZTF27c8hsgPdrK0YfBLnRDk/ZSTA4FrbyhNJfOfwuBcJ9y6JumH3J43eO94hKFFpOu
-    Tl9AYm0BclR4ShrWWksUlyTBj9Nb6/vznWps0+4WyZxvxMX6gb5v1HqxRHYvBFDu7CMYT/
-    i0R4RVk8cSkVyAvewUw4l8OjnVdll11S4EUunHl4olnePSd+Wnmpig2Id9Dp/JM0c4CPvi
-    r2kDu4Tyz0Ad2IpRWIdwrMw9JUuRChs+lapSLMiFG/KuO19uwi3R/MGZEsj+6PJG8gtagC
-    DFCHXz8LuG6HJpWzPWOJNy6A9HXnE1xvX/a9M5w5DnywXCOW6rMPYn05lXRZCQ5UAmK7qQ
-    28+J4yb3PiPPpkzYCapt88RBlwJFK9KzecR61WVe+QjFrFhVSsd/pcL0WfHv5OW3OUk2Jb
-    4FDXA47/jqvhDdEF1OU4yE/5jfKlQbUg7tFLJNLzo61TBOouPx4BOS31xAiQLrATnbxRdV
-    tC8ubi30TJJjyX6J/SCEYsGadEZTkSK+qLzUO5Jv+jQ5rFgkVhrUEEWX5i//uMXYI0+Iea
-    seK0xCSnoLTKU4dAh9NM+tsJo93bvMk6vyRiJLjPtfbMybSIImhQkxJ55jQI2vqvuIgAIj
-    hw9wKzieMlbRHf3x5gGQdD0Uy9DqUwp42iACtVOi3nwFFesKjYmeRPU3pZ8A
-X-ME-Proxy: <xmx:6IERa8A-Vs9YuZGOvNESgQCBU-ygDY2rLF8b6mCbqSu_hbi2fFilhw>
-    <xmx:6IERazHLlP9DALISiajPq9x1o0KgRgRXG_CxfEHYTz0HsLxj7Crg4Q>
-    <xmx:6IERa8sJ9ZAgdGIM7qXZBSZTGKVxfTRBGqCvmxPHAq5v8tkTei4fTQ>
-    <xmx:6IERa5keATNWqnRRtbT71SSMw3MgPpCO6f4kNtC0jKf-Xha9wHbI9Q>
-    <xmx:6YERa3AO2Pbys2YLtsevd8DgP5NBN1xfEjbsoYWV3tArn9gnK4KLtXIj>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 09:51:14 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>,
+	Thu, 03 Dec 2026 14:51:31 +0000
+Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so9835516b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 06:51:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796309488; x=1796914288; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6X43hjraSQJsNTIAeZaJPdApkvxxSdmPVfI7Nt3dAsA=;
+        b=QYy0bqn2xBK5Dn5OvM5ayZINBrXKsf1SuBmQaMYVoHm17vaT2UimIS+oSxWO5oDuSR
+         anTsMJhj4iH56etd8lYJ10IR2ryKJS1AP1koTJpXIaSrvAPNvqwp3OSFCCuLX2KEMzIw
+         H49GfuduLXLdL9YGP9fNshBgtZLDHpyAxWn3a7zKWekcgwhREWoinPJmrzJJrgm1JgU7
+         CXJwkJL94k4xd5NMFusoJ/gbhigLjbXm/u8uKiG8cKNmNHt/RCEslvgnWvrIdXULwmdi
+         1Z4m5ZtX1xtOKqE0t9yLp7OllVe2IIqt+jyT/m+X6jkGibwr1UGAaGoIkpEogttaHLpc
+         nmAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309488; x=1796914288;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6X43hjraSQJsNTIAeZaJPdApkvxxSdmPVfI7Nt3dAsA=;
+        b=yjzsY/vjXntL/XM6XDeNinVwgWWj8nXWZbkH+L9IMwdCvxRTbXB/ep+1k/vqI1cS0t
+         gsTypVtquXzdgWfKBeeYnZRn+i9eq62iiitu9U8lmKd6/rotgdMdUMGomUrv9GlTO/9q
+         tMrIkZv5rfe3D10m5iDvQZyti32dQteZKDZfy5ZSy+ElnzDP2qa9Lrt67U/JJepxCTDI
+         D03pFmQoIIsRWBuxzEk1QgEr4K2YW2CJTZtKl2oRH5OC09KPkASp/Ti7i+qwXixNsF7f
+         I4oolbtrkr4eS6ibNaX7L3TfAOw7H8VK2w5PeAkn1pdOF2mrph8Fw7Pkz8Fq6wh2uil5
+         RSBA==
+X-Forwarded-Encrypted: i=1; AL+hErFfAwyE0sLcvr6qOcZub3ltqjmYZu/YwHaPj+o91nXQ6GlHk5ujIHWvWmGYTFhiot70e0ZFZbBzSIs7EMtV3i+O@lists.infradead.org
+X-Gm-Message-State: APuU4Z9kD+B+ReFFGbaqYovlH7ixBeDf+FajRbtTmEN7XAaafs2HyZ6G
+	Yub/tQU+9Dh/InY99Fuqpuxq/v70GHTTv8UDW8BGpabTATTDX5l1ldc=
+X-Gm-Gg: AZFdTZdFCE6UOyl/fY5Dv81ckkGcUDZ477YtiKAAt6UVln45+oMfLOJwJBOtwEIaYZF
+	WggsL4WweeFgfktXVfa0Hqzu//mME1xXzI1YiBnwo4WMXgqIcNNZnxa9PRj+/EAxT5iAi/jAJaV
+	r6jT2sAExzZMXKz0w9Q0p9/Sxk7Pi3a/W8UByAHo0F6TgMDScN+QY3L1QmPEoEAUi9guH/7eUi3
+	x2hPJCgKc58itt1stM4zsqM5HspweIuIF+7ej6GZa+LfBjmAR6lNv3L8ijcyKkzGdfFbEtyS5W2
+	UUcJybsQ0gHuRuO8d52mFo7+Hr/u+SCSD3GMhfNqH1GN4RBdcKAG3tz91T3awVWSuLbIQ+3eYHP
+	lh6+gUzTQg8O/NTOhING77rjugWpQGSBgbxixR8RIcQilr9P9QgyQAJDs+XT3DGGFOFRseesHAg
+	D7dahcgZWGz3HZ90QK32PhK2lU8jvt3zxHKXiAKFoAz4shk/GTurUMPVR2jsl5BVk8K4wzS/L1D
+	xQ+j81DE50EOcfywurZd607xeUDWzkahM1DgNKo6+22VwzQY/9SknvX7P6CKLz970Dgos38uspj
+	6xzROQpG9lt6xFEzzqmNNPYqaHFXiDQ8MLM+xGE1vcuEa/XxRVGs06u8CB2B8cgbg6kQ
+X-Received: by 2002:a05:6a00:8a09:b0:8dc:926f:26e8 with SMTP id d2e1a72fcca58-8dc926f339cmr2077633b3a.10.1796309487677;
+        Thu, 03 Dec 2026 06:51:27 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cdfbe269b9sm18114545b3a.20.2026.12.03.06.51.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 06:51:27 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	soc@lists.linux.dev,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Evan Zane <evan.zean@fastmail.com>
-Subject: [RFC PATCH v2 0/4] ARM: Add initial support for Novatek NT9856x SoCs
-Date: Thu,  3 Dec 2026 14:49:47 +0000
-Message-ID: <cover.1796308246.git.evan.zean@fastmail.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] PCI: mt7621: Release port reset controls on host registration failure
+Date: Thu,  3 Dec 2026 22:51:20 +0800
+Message-ID: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065122_982201_6F074DB6 
-X-CRM114-Status: GOOD (  13.63  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_065129_745561_1AFA4DC9 
+X-CRM114-Status: GOOD (  13.64  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,64 +109,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Novatek NT98560, NT98562 and NT98566 share a Cortex-A9 CPU, a GIC
-and an ARM global timer. This series adds platform support for these
-SoCs and a device tree for the NT98566 EVB 2V3. The EVB uses the
-existing 8250 driver for its UART0 console at 115200 8N1.
+mt7621_pcie_parse_port() takes an exclusive reset control for each
+root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
+error from mt7621_pcie_register_host() without releasing the reset
+controls for the ports on pcie->ports. A subsequent probe can then
+fail to acquire those controls.
 
-Changes since v1
+Use the existing remove_resets path on host registration failure to
+release the controls and return the original error.
 
-- Use the SoC part numbers and split out the shared hardware description.
-  The NT98560 leaves external DRAM to the board. The NT98562 describes
-  64 MiB of DDR2L, and the NT98566 inherits its DTSI and overrides the
-  memory size for its 128 MiB of DDR3.
-- Add the EVB DTS and DTB build target in patch 4. The root binding
-  requires the board compatible followed by "novatek,nt98566".
-- Use one MAINTAINERS entry for the platform, add the SPDX identifier to
-  the DTS Makefile, and fix the CPU property order and UART node spacing.
+Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controller driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Changes in v2:
+- Drop the change to the device tree parsing error path, as requested
+  by Sergio Paracuellos.
 
-The four patches apply to v7.4-rc5. The ARM zImage builds with W=1 and
-ARCH_NOVATEK and MACH_NT9856X enabled. The root binding passes
-dt_binding_check, and the EVB DTB passes dtbs_check.
+v1: https://lore.kernel.org/r/rc-b1-20261110-vc-184-61b6257957f3@gmail.com/
+Review: https://lore.kernel.org/r/CAMhs-H_Yd4L9jyYvH+BJy5BDSPO8AQy6X5vFFaR50eqS_UxAkw@mail.gmail.com/
 
-Previous posting
-https://lore.kernel.org/r/cover.1796227386.git.evan.zean@fastmail.com
+ drivers/pci/controller/pcie-mt7621.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Evan Zane (4):
-  dt-bindings: arm: novatek: Document NT9856x platforms
-  arm: novatek: Add NT9856x SoC support
-  arm: dts: novatek: Add NT98560, NT98562 and NT98566 SoCs
-  arm: dts: novatek: Add NT98566 EVB 2V3
+diff --git a/drivers/pci/controller/pcie-mt7621.c b/drivers/pci/controller/pcie-mt7621.c
+index 79f973f8a605..9ee0961ef050 100644
+--- a/drivers/pci/controller/pcie-mt7621.c
++++ b/drivers/pci/controller/pcie-mt7621.c
+@@ -510,7 +510,11 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
+ 		goto remove_resets;
+ 	}
+ 
+-	return mt7621_pcie_register_host(bridge);
++	err = mt7621_pcie_register_host(bridge);
++	if (err)
++		goto remove_resets;
++
++	return 0;
+ 
+ remove_resets:
+ 	list_for_each_entry(port, &pcie->ports, list)
 
- .../devicetree/bindings/arm/novatek.yaml      | 32 ++++++++
- MAINTAINERS                                   |  8 ++
- arch/arm/Kconfig                              |  2 +
- arch/arm/boot/dts/Makefile                    |  1 +
- arch/arm/boot/dts/novatek/Makefile            |  2 +
- arch/arm/boot/dts/novatek/nt98560.dtsi        |  7 ++
- arch/arm/boot/dts/novatek/nt98562.dtsi        | 12 +++
- arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 ++++++
- arch/arm/boot/dts/novatek/nt98566.dtsi        | 11 +++
- arch/arm/boot/dts/novatek/nt9856x.dtsi        | 75 +++++++++++++++++++
- arch/arm/mach-novatek/Kconfig                 | 22 ++++++
- 11 files changed, 193 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/arm/novatek.yaml
- create mode 100644 arch/arm/boot/dts/novatek/Makefile
- create mode 100644 arch/arm/boot/dts/novatek/nt98560.dtsi
- create mode 100644 arch/arm/boot/dts/novatek/nt98562.dtsi
- create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
- create mode 100644 arch/arm/boot/dts/novatek/nt98566.dtsi
- create mode 100644 arch/arm/boot/dts/novatek/nt9856x.dtsi
- create mode 100644 arch/arm/mach-novatek/Kconfig
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
 
