@@ -2,71 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D5C0606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF0C606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:13:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NzTpf+yR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es2+xRWd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sOVsMKYJ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=K/3iN9vI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=o5kLI7leut9QpmUtO8k5hIBbm6shcVKp3gcV+21BAe0=; b=NzTpf+yRgHSE2N
-	TJvEtARsmOXp9KnZE+v4Tu2SIekBr1pyS4VY6Undq2uYcno1xfnPGjLO5URDz3iVUwoxKLw/ALSWV
-	N0tlGTmsIYhfQ+TTDIovaP9/rdztLWELzxskKbLvLyKNrMfUgwnYcjzM7TXbw2V/yg8qEdBd37iCy
-	MD/NnjVG+kAeOhxuOIs4jnHzvQHA/nYph4u00ZDDWwouXfMlyUIhOZ4e3bnzaxyfr9ZrWVFCumYTO
-	aR4s4S/OtNz4EqnGd1VJJpE628nt126NFU96ejczk5oC9DstOIbglYAqO7idXmEdEGja+ziwIADHS
-	YCouDDWshk5txu/aJ+Zw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=SwJstxdzHTSRwLmS6lWVVFJsfyBp+dOlFX2L6Z78KWc=; b=sOVsMKYJ+iq4s9bCWeMSqy0lrZ
+	pgo5ybOAFKVQrCZFQvz7m8uXZK7YNQmrXSZAsj2dAozRysZG6/JeX2gz/QTciDriagPxUIx6uRjxG
+	pgrloeoNobK9ofW/bAW7akYIvDXt1hNWB7lLHSHGG6MWGBZGMQFIL8bmW7isY4lgXTrAlEbpm/do4
+	KCfVV4userztGnjueBa9R/JZZ2SsXto1jUbqPHuJL6BAz46cw5/nOMi+JyvsQt5ZBmbp9zv6SEgle
+	zJSeZvul1WosaJKOsLO7UH2APl5O4UyyR1bHJtAIgWrdiVGU3NxxKBA+uVhGS7iPEfvsbjGqB4ce6
+	KF5dEsVA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7XI-0000000EsgD-1Wdo;
-	Thu, 03 Dec 2026 14:11:48 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7XG-0000000Esg3-2BhO
+	id 1xZ7ZG-0000000EtCV-1q5b;
+	Thu, 03 Dec 2026 14:13:50 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ7ZE-0000000EtBm-3n8l
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:11:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A998C62178;
-	Thu,  3 Dec 2026 14:11:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7803F1F00893;
-	Thu,  3 Dec 2026 14:11:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307105;
-	bh=o5kLI7leut9QpmUtO8k5hIBbm6shcVKp3gcV+21BAe0=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Es2+xRWdQfjYeKb2Xjpk38xlCdpHslDj1YzZr0yATwmlnGYxU0A9+OCyd/+D26uJK
-	 X1Ytm+oXupqGi8JjIHpsGKGwpwyK94XPB1P8T/OCRUKM4F2EgC8ZXiWA3cR4W/yGqD
-	 buVWsxBXntG2t8aTfP8CaXsyGt5RmZ6NTX1jKfuc3quGk0F6WuTvL9yBZh67prsUsj
-	 aLDOlUqjKH5YGdqOd3OLs6lACg6vmuRBa6bACqTPU15xL9WjZGrvYCwh15KWqtDnoF
-	 oSQ0WWEqeLfFmxkeGg+xaOwBXGFrWZ31Mkwd7678J6Mc5XI+KoFE1lDfZs16ImrzZo
-	 xl7HVj2ohcOPg==
+	Thu, 03 Dec 2026 14:13:50 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6436E497;
+	Thu,  3 Dec 2026 06:13:43 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C930A3F86F;
+	Thu,  3 Dec 2026 06:13:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796307226; bh=HIDs5rE/ueLQSSCeE0sPnk9IykjZOcpzCSdu9hRva/8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=K/3iN9vIsdgs2lJoewGr6r/O1Mfulj/0Nwz66Qwe5tu8FWmsc+afB9LXcz4GM7+Zi
+	 g46TInM/ellnQIcbbsPKC7Rc8bAbLB6Y/Gxy8Nyyxr1KQRYfhUmbyY0rKhkV9ABOE2
+	 lqHXYUTflEEh5JVZaKkGHHuyARYNFpRTECnwFY4U=
+Date: Thu, 3 Dec 2026 14:13:43 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	linux-perf-users@vger.kernel.org, peterz@infradead.org,
+	jolsa@kernel.org, rostedt@goodmis.org,
+	Alexei Starovoitov <ast@kernel.org>
+Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+Message-ID: <20261203141343.GA3019743@e132581.arm.com>
+References: <20261201230247.73877-1-andrii@kernel.org>
+ <20261201230247.73877-2-andrii@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] dt-bindings: arm64: bcmbca: Add TP-Link Archer
- AX6000 v1 based on BCM4908
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Kordian Chmielewski <kudzo51@gmail.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- William Zhang <william.zhang@broadcom.com>, 
- Anand Gore <anand.gore@broadcom.com>, 
- Kursad Oney <kursad.oney@broadcom.com>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261202100006.157858-2-kudzo51@gmail.com>
-References: <20261202100006.157858-1-kudzo51@gmail.com>
- <20261202100006.157858-2-kudzo51@gmail.com>
-Date: Thu, 03 Dec 2026 15:11:41 +0100
-Message-Id: <179630710169.127483.10323915302146635816.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201230247.73877-2-andrii@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_061349_064642_25249825 
+X-CRM114-Status: GOOD (  16.30  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,27 +73,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 11:00 +0100, Kordian Chmielewski wrote:
-> Add the TP-Link Archer AX6000 v1, a router based on the BCM4908.
-> 
-> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml | 1 +
->  1 file changed, 1 insertion(+)
+On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
+> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> that function's own frame record, whose saved LR is that same return
+> address.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
+> exceptions taken from the kernel never have (the kernel runs in EL1h,
+> or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
+> to the frame record at x29 before reporting anything, so the unwind
+> starts from the LR saved there and regs->pc is not reported.
 
-Best regards,
-Krzysztof
+I tested this patch and confirmed it fixes the issue.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+...
+
+> +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
+>  #define perf_arch_fetch_caller_regs(regs, __ip) { \
+>  	(regs)->pc = (__ip);    \
+>  	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
+>  	(regs)->sp = current_stack_pointer; \
+> -	(regs)->pstate = PSR_MODE_EL1h;	\
+> +	(regs)->pstate = PSR_MODE_EL1t;	\
+>  }
+
+It seems to me that the issue comes from a mismatch between the IP and
+the frame pointer. Could we update the interface to pass them as a pair?
+
+  perf_arch_fetch_caller_regs(regs, caller_ip, caller_fp)
+
+I've read Will's comment on v1, so I'll wait to hear which approach he
+prefers. If go with this version, please feel free to add my test tag:
+
+Tested-by: Leo Yan <leo.yan@arm.com>
+
+Thanks,
+Leo
 
