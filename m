@@ -2,116 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A1E606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2E47606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=szjroxqN;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=8bB3vqTV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D+RTzkee;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lk+HrLJX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RboKr4qlYqyKAyaCy5gboMybr92fyesD9GCzwCIzAsU=; b=szjroxqNk1o/n0
-	Rp6dnv6yaZb840bpnX68uP0SfvSljGlLeD7hUYw1MT2XKJMRwi+c245+JZUPGVEtDr0FkAjZH/F3H
-	XIVVmnfGwiXT4tcKb2i1EzmbRu4OgZn9A+q/ORE+aZCS7n8MOj1Uz30sXgqvGdAcAbuN2cUw4Ba2w
-	JcUC/Ts3YQ1pkBBhJPkSOCLa2RF7ZUSxfBL0HzGGFfYGvjEXGitFIG0f87Gn5CbQeVSF2+Lpwjq/J
-	tczFvXDOxAbyl6bb3cdQO9vA5hxsHSpoafjEsXH5tPT/O0xNwenAczeCvkVKMlzDvD3O21punsaq1
-	8dcRqGfiZFZTf0J2g/0w==;
+	List-Owner; bh=OLBnDoae0oMsQTN96Ar1ULirmaAGJEHJ/x4VUF1wJec=; b=D+RTzkeeKvCIcA
+	v8Rn8fb6jPu7lPqXhfz4hQp61aHhqPygDDRZcGi7PSI6h4YZJGqWC9IG2lewXmpemsbVZd3j1Q3Ty
+	f/s20R8QArHtOVs1WxwmOPomKmvY/1r7ZxJH6+c9d67Z1ERWdclA31xV4VWWhNx4oLCiPmuIyP9eA
+	OP5D8uSVy5/JnGtgBnulgY7eDoVYB+2zitI9ZNYg3H3CLBlVy4FmpcjJ67PfTT20jYOomHoScxZ2W
+	uw6IGOzjS0lXBTS59QeG/TPXvJuQRKAe+/cPT9GZbGIP8sxUY9jhNtCEZQd/+45w7AuFfMPMg8ZTk
+	ZYGo3F+ANufm7KOCGadA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Cs-0000000F1rm-3K8l;
-	Thu, 03 Dec 2026 14:54:47 +0000
-Received: from mail-ej1-x62b.google.com ([2a00:1450:4864:20::62b])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Cp-0000000F1q9-3MVS
+	id 1xZ8Vs-0000000F6O3-0MJ6;
+	Thu, 03 Dec 2026 15:14:24 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ8Vo-0000000F6Lw-2M9M
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:54:45 +0000
-Received: by mail-ej1-x62b.google.com with SMTP id a640c23a62f3a-c521de65d01so372750966b.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 06:54:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796309682; cv=none;
-        d=google.com; s=arc-20260327;
-        b=J/D8iVKvaIEpAolbesa6N0e9ZGDd5SEPret9UASeguB7GBxnJoVePGgEWL9NolMd9o
-         sRGNzbsmkD13M+oXriqilNLkoskxNpzLviNrJtBFSSyGZIGbSPIys8F1T+nMXJX2OAr1
-         gPosUynqm8SsVPE2Rl558/4pATk9cD2tmOYNAxQv7cJopuB2rvsNoHSqhMWvAiKD4sKs
-         dN52CIO1JE0gT2bV5ikQb986F7mOKe9dqMReHlitksXgk4uR3O0yH88ULBT+y9pAg+GD
-         51FvQOZjUgCrYvzitgVSSW2prrdEgoefdu/kE356pNr/nIY/G9Gr5is206gO95oELOPa
-         CXRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RboKr4qlYqyKAyaCy5gboMybr92fyesD9GCzwCIzAsU=;
-        fh=6IHzbp/c/ZTgY1nCtyJGojNXW8a/9MBtmF9uU91BkVg=;
-        b=MtPqwqdvWiNwyNWr5fnuEZBYstCS11YZtDkOxeCkwEkT2N3z6acOGHf/HryJU5LdCl
-         ehH1+dGLkyrDSLvEX+9kvuPfYFq9pOXzI2MLaqgoJSCKYngRK0ENaDm6WRqXOKpQIhlI
-         HMI8zCG9JwFxPrLSkGjmmpOQeKNd2VKVQBICjgg+1rGA9NwatpqNA11bEAsgBoW9XLs1
-         DZ8NQEsH18HzyRUkU+SVMHRwYTob2wiqaG0u/NCjofmR53gq7IhDAZQxkJXPhdzuY4vG
-         Q3RMPwmHNzpCeH4s2v3nICcy5fcBJOLONwHi4lKATzHcvtQ76BuOYR6kM7hHfAr73rG6
-         7+zQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796309682; x=1796914482; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RboKr4qlYqyKAyaCy5gboMybr92fyesD9GCzwCIzAsU=;
-        b=8bB3vqTVDFcBMRdpURV9DssxujPl6o1Tm7QJfYLr5deguzCaKTj3HzgJJnH/qpaWHH
-         t4qHd3LEzVQfgFthe1H1qTnVNGZK0Z8bduIVZSK1W9hrD5K0cFkjrl0b9p0xXWWU9j1j
-         la5ivRifCpEgCjtU7ctfYjgvb68tF58QtrGbiCn4+WI4s4jWHfGIVU96xLRKW83oVwIF
-         FFX92H+qW8O/AYGVvlQm1IXEMpdFTpbCEtxUiEO1tKMGbJu++kmYOd/G5KUtK7klbRWV
-         ilR7R9oEuHC9nC2fcX2ASTZF1Tu6+yMbK5FnObn74M+kA9AIA7MA/HBhUl+uA0kSlInH
-         jSDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796309682; x=1796914482;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RboKr4qlYqyKAyaCy5gboMybr92fyesD9GCzwCIzAsU=;
-        b=vUIDGwjQbv+k3+ARF+xhvBQKRXeqBVeDTcxSHgn5sIcfmCVyqMJdWWd6RygHYIeH0X
-         lgHINRPGvx3ulA8IttPvaFg+SF4oY1oxOR0Os5BrYei8G+szK7LLOKVfh1aaAz4okYXk
-         bMlnzlxfvtP7W0r0mA3WmhJ8iO7+x/50f0MwBKLy9bicx/WfIksiqfibHt6kYVpqpE/5
-         ay/MDRRE/OCD3RIDYZpKlSL0+fwwDpudtGccFoITI2S+d5nZJCR2uK2q9BzZTPR9UjyS
-         PbW7ng9a0kAZkPPPdQ2WOpaouJ1ITy3PC/kILeiPaAfF4EDiB6T05OplTquVPLTq1Y96
-         c0Xg==
-X-Forwarded-Encrypted: i=1; AL+hErH51Z24RQOf7xbrYestrnCuS7fRUGDN0D3GnSaTNwX4MJcyMd5ZBRX1wPCd7nv03UgW6hwmMRUKFmJcR/WAIPHO@lists.infradead.org
-X-Gm-Message-State: APuU4Z98jJba1kB4kDcZWzSw9FMITNECG5/cVp3DyIY6coXJ/IoqY5uI
-	AxLDdpj2zB5pWjR6RGsyWzkmUsSWaJHVQsX9bVU9v2Dg0ldotdl7FeIdXg/hG85Ar2zdzU8Uey/
-	MYdtx/exxEPZjo0XbzBpAFQ/Gc0vEXvkVlYVPZXbrMw==
-X-Gm-Gg: AZFdTZeKyRNyPm401HmDgWNa9I10ie90o6c3ka4s5QpzP+3KI7MWpi/cPyufy57uuGm
-	yjK8zwvfGPTMtLrV4mDQHCJ52yv2kuq5y+wtwp0WEhyazOp/0yQHq2wC2X0cWkdaas2PtMMUXBP
-	111jadUD5ZZZCl6x7ixEe+6hP9+3FmRzAd5yS71ckKcPE9zYVBEFgpYx/w1mRI1NOh1MAQvhzeX
-	0Q717hMPlFmVvMxvB4YKMcZn0vcO0MSxnXgjw1ZM8CmhwYrh9xlISy7QlRsezKh3x/Mg89R3JPA
-	u2sZvxVd3qCRNCEX5VLC+UcA6eU4P8MI0NHK8bRfUyL3X/4tqZ0Dr+ZMcTAOSsa1g9jIaXwoGP4
-	SUzcc8RjuPNy+aUsk4RS/yzJDOUW1D7wIiWgyjG0ApWbVBxBvgbLdAgsEjr31Dvzwj/R73g==
-X-Received: by 2002:a17:906:9fcd:b0:c52:5426:7efc with SMTP id
- a640c23a62f3a-c52542680c8mr49913466b.10.1796309667929; Thu, 03 Dec 2026
- 06:54:27 -0800 (PST)
+	Thu, 03 Dec 2026 15:14:22 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B4BF4497;
+	Thu,  3 Dec 2026 07:14:16 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A74493F7D8;
+	Thu,  3 Dec 2026 07:14:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796310859; bh=vdWTmNtKHCrXD2IrFj048HtEJ8hZMle8A+R91A2suVU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lk+HrLJXH+Hgw4tfCCo8Gdsiz50n5LylAQXDH3LhqEC3bpEaFVmk5uSNlXw/p1UHx
+	 hCqyQMrEWpkIxe/mBEuO2Tx2/KMK7Tfb6xrIXKHd9+7WjtNfsL44AW0UQxl1cEc+nh
+	 z2t5RagmM+KHRv896BzmXoDvOy068kSHlhsO17JM=
+Message-ID: <682ea800-3745-47d4-bdc4-85c0cbab4af4@arm.com>
+Date: Thu, 3 Dec 2026 16:14:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120-rk3576-phys-v1-0-6382cd14e3dc@flipper.net>
- <179563805247.3885553.6358930861216631692.b4-ty@b4> <CAKTNdwFrQErYOgG9gnCc3g6JOGoimKa2AOKMs3LAcBVYuDuE0w@mail.gmail.com>
- <Cu3H0uEZRa63R-pg_rJRCw@sntech.de>
-In-Reply-To: <Cu3H0uEZRa63R-pg_rJRCw@sntech.de>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 3 Dec 2026 18:54:17 +0400
-X-Gm-Features: Aa3M54oSJgRjZ2RMesD3iHfPXQVBZcqU-F017iMsNJOiUrzH56mlcpqoJxpdcC0
-Message-ID: <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
-Subject: Re: [PATCH 0/7] arm64: dts: rockchip: Updates to RGMII PHYs on Sige5
- and NanoPi M5
-To: =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, John Clark <inindev@gmail.com>, 
-	Detlev Casanova <detlev.casanova@collabora.com>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] pinctrl: sunxi: use automatic voltage detection on
+ A733
+To: Enzo Adriano <enzo.adriano.code@gmail.com>, linusw@kernel.org,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org
+Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alastair D'Silva <alastair@d-silva.org>, Norman Herms <dockseed@proton.me>
+References: <20261125-a733-pinctrl-v4@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261125-a733-pinctrl-v4@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065443_857807_8428DFBA 
-X-CRM114-Status: GOOD (  18.44  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_071420_790494_1020850D 
+X-CRM114-Status: GOOD (  27.76  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,87 +73,167 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Heiko,
+Hi Enzo,
 
-On Thu, Nov 26, 2026 at 2:08=E2=80=AFAM Heiko St=C3=BCbner <heiko@sntech.de=
-> wrote:
->
-> Hey Alexey,
->
-> Am Mittwoch, 25. November 2026, 22:58:09 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Alexey Charkov:
-> > On Thu, Nov 26, 2026 at 12:21=E2=80=AFAM Heiko Stuebner <heiko@sntech.d=
-e> wrote:
-> > >
-> > >
-> > > On Fri, 20 Nov 2026 14:48:08 +0400, Alexey Charkov wrote:
-> > > > Both ArmSoM Sige5 and NanoPi M5 boards use the same Realtek RGMII P=
-HYs
-> > > > which currently share an issue preventing them from enumeration unl=
-ess an
-> > > > earlier boot stage left them out of reset: at power-on, their reset=
- lines
-> > > > are asserted, so they cannot answer an MDIO probe. Until they answe=
-r, the
-> > > > OS cannot look up the ID to match a driver. And until the OS has a =
-driver,
-> > > > nothing releases their reset line.
-> > > >
-> > > > [...]
-> > >
-> > > Applied, thanks!
-> > >
-> > > [1/7] arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by their=
- ID
-> > >       commit: 693e0c4f00389a097d710577ed5c24c4ac3f75a7
-> > > [2/7] arm64: dts: rockchip: Describe Sige5 Ethernet PHYs by their ID
-> > >       commit: 5d839ad9553f90c727157c45471a911f64cd067a
-> > > [3/7] arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
-> > >       commit: 9c83b53e6c858a9a8f00ca82ecd1f46d2d723b70
-> > > [4/7] arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PHYs
-> > >       commit: 620ad5b09bec5abd83d35bf23c1af1fb68eed80b
-> > > [5/7] arm64: dts: rockchip: Enable ALDPS on Sige5 Ethernet PHYs
-> > >       commit: e48f1d304f7b69b47c6f98b701aa6f8c84ffbb9a
-> > > [6/7] arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset to d=
-atasheet timing
-> > >       commit: 5efab9e7c28448f6035e7216255f7b76b28ff97b
-> > > [7/7] arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to datas=
-heet timing
-> > >       commit: a2a390e7fa9e73ff07d2a9fc002114e299483202
-> >
-> > Would you mind dropping the last two patches here? Sashiko pointed out
-> > that a later revision of the datasheet prescribes longer reset timings
-> > vs. those in the revision I had, and with those in mind it's not worth
-> > the churn.
-> >
-> > The rest should be fine.
->
-> I've now dropped
-> a2a390e7fa9e arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to da=
-tasheet timing
-> 5efab9e7c284 arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset t=
-o datasheet timing
->
-> force-pushed the branch and re-created my for-next branch, so they
-> should be gone now :-)
+On 11/26/26 21:33, Enzo Adriano wrote:
+> A733 uses two-bit voltage-mode fields, but the handlers selected when
+> v7.4-rc1 added A733 support program them as one-bit fields. The R-PIO
+> handler also writes an A523 control register absent on A733.
+> 
+> Add BIAS_VOLTAGE_PIO_POW_AUTO to select auto (01) in every field of
+> POW_MOD_SEL at controller init and skip per-pin voltage setup. Use it
+> for both A733 controllers: the A733 User Manual v1.00 documents 01 as
+> auto in sections 18.14.6.1 and 18.14.7.20. Give A733-R a separate
+> descriptor so A523-R keeps its existing voltage handling.
 
-Sorry for the back and forth here. I've just run into a Sige5 board
-which carries Motorcomm PHYs instead of Realtek, so patch 2 breaks its
-Ethernet connection. It's revision 1.3 and the schematic still names
-RTL8211F-CG (like the one I have on my "main" Sige5), but apparently
-ArmSoM swaps them randomly.
+Thanks for the changes, that looks good to me now.
+I did run some tests on A733, A523 and H616, but nothing that really 
+would affect this code, I think this requires eMMC or Ethernet on A733.
+But others have reported that this fixes Ethernet.
 
-Could you please drop "[2/7] arm64: dts: rockchip: Describe Sige5
-Ethernet PHYs by their ID" and "[5/7] arm64: dts: rockchip: Enable
-ALDPS on Sige5 Ethernet PHYs", too?
+Linusw: from my point of view this is good to be taken into 
+pinctrl/fixes, for v7.4 still.
 
-Best regards,
-Alexey
+> On Orange Pi 4 Pro, the one-bit handler leaves bank H in 1.8 V mode
+> while supplied at 3.3 V, breaking RGMII Gigabit TX. Alastair D'Silva
+> reported that selecting auto mode restores TX.
+> 
+> Fixes: 0535bfbfa97b ("pinctrl: sunxi: add support for the Allwinner A733")
+> Fixes: 31d68e10381c ("pinctrl: sunxi: a523-r: add a733-r compatible string")
+> Link: https://lore.kernel.org/r/20261107000135.6b684277@ryzen.lan
+> Reported-by: Alastair D'Silva <alastair@d-silva.org>
+> Closes: https://lore.kernel.org/r/20261125115703.3724690-1-alastair@d-silva.org
+> Suggested-by: Andre Przywara <andre.przywara@arm.com>
+> Suggested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com> # Radxa Cubie A7Z
+> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+
+Cheers,
+Andre
+
+> ---
+> Changes in v4:
+> - Rebase onto pinctrl fixes after the EINT-mux fix (context only).
+> - Carry Vinicius' and Norman's Tested-by tags from v3 (code unchanged),
+>    and credit Alastair's report.
+> 
+> v3: https://lore.kernel.org/r/20261109-a733-pinctrl-v3@gmail.com
+> v2: https://lore.kernel.org/r/20261104-a733-pinctrl-v2@gmail.com
+> Replaces Andre's RFT: https://lore.kernel.org/r/20261013142351.771229-1-andre.przywara@arm.com
+> 
+> Tests: arm64 defconfig and W=1 sunxi build. Vinicius tested v3 on A7Z.
+> Norman tested on Cubie A7S with v7.3.6 plus A733 patches, this patch
+> and Pablo's IRQ-bank series backported, with his voltage-mode patches
+> removed. POW_VAL matched the schematic; 3.3 V SD High Speed and GPIO
+> IRQs on PK0, PB0 and PJ24 worked.
+> Not tested: v4 on hardware, 1.8 V SD switching, A523, pad voltages.
+> 
+>   drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c | 19 +++++++++++++++----
+>   drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c   |  2 +-
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.c         |  7 ++++++-
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.h         |  2 ++
+>   4 files changed, 24 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c
+> index cffc1e53eef1..006754c0645f 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c
+> @@ -30,17 +30,28 @@ static struct sunxi_pinctrl_desc a523_r_pinctrl_data = {
+>   	.pin_base = PL_BASE,
+>   };
+>   
+> +static struct sunxi_pinctrl_desc a733_r_pinctrl_data = {
+> +	.irq_banks = ARRAY_SIZE(a523_r_irq_bank_map),
+> +	.irq_bank_map = a523_r_irq_bank_map,
+> +	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_AUTO,
+> +	.pin_base = PL_BASE,
+> +};
+> +
+>   static int a523_r_pinctrl_probe(struct platform_device *pdev)
+>   {
+> +	struct sunxi_pinctrl_desc *desc;
+> +
+> +	desc = (struct sunxi_pinctrl_desc *)of_device_get_match_data(&pdev->dev);
+>   	return sunxi_pinctrl_dt_table_init(pdev, a523_r_nr_bank_pins,
+> -					   a523_r_irq_bank_muxes,
+> -					   &a523_r_pinctrl_data,
+> +					   a523_r_irq_bank_muxes, desc,
+>   					   SUNXI_PINCTRL_NCAT2_REG_LAYOUT);
+>   }
+>   
+>   static const struct of_device_id a523_r_pinctrl_match[] = {
+> -	{ .compatible = "allwinner,sun55i-a523-r-pinctrl", },
+> -	{ .compatible = "allwinner,sun60i-a733-r-pinctrl", },
+> +	{ .compatible = "allwinner,sun55i-a523-r-pinctrl",
+> +	  .data = &a523_r_pinctrl_data },
+> +	{ .compatible = "allwinner,sun60i-a733-r-pinctrl",
+> +	  .data = &a733_r_pinctrl_data },
+>   	{}
+>   };
+>   
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index 456d9170c2a2..c66f57385075 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -23,7 +23,7 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>   
+>   static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+>   	.irq_banks = 10,
+> -	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+> +	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_AUTO,
+>   };
+>   
+>   static int a733_pinctrl_probe(struct platform_device *pdev)
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> index bf4ec4665e2b..e54ed9e0b403 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -732,7 +732,8 @@ static int sunxi_pinctrl_set_io_bias_cfg(struct sunxi_pinctrl *pctl,
+>   	u32 val, reg;
+>   	int uV;
+>   
+> -	if (!pctl->desc->io_bias_cfg_variant)
+> +	if (pctl->desc->io_bias_cfg_variant == BIAS_VOLTAGE_NONE ||
+> +	    pctl->desc->io_bias_cfg_variant == BIAS_VOLTAGE_PIO_POW_AUTO)
+>   		return 0;
+>   
+>   	uV = regulator_get_voltage(supply);
+> @@ -1655,6 +1656,10 @@ int sunxi_pinctrl_init_with_flags(struct platform_device *pdev,
+>   	if (IS_ERR(clk))
+>   		return PTR_ERR(clk);
+>   
+> +	/* Select auto (01) for every bank, including shared VCC-IO. */
+> +	if (desc->io_bias_cfg_variant == BIAS_VOLTAGE_PIO_POW_AUTO)
+> +		writel(0x55555555, pctl->membase + pctl->pow_mod_sel_offset);
+> +
+>   	/*
+>   	 * Seed the output latch shadow from the hardware so pins the
+>   	 * bootloader left in output mode keep their state; see
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..7b36c5c2263e 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -130,6 +130,8 @@ enum sunxi_desc_bias_voltage {
+>   	 */
+>   	BIAS_VOLTAGE_PIO_POW_MODE_CTL,
+>   	BIAS_VOLTAGE_PIO_POW_MODE_CTL_INV,
+> +	/* Two-bit PIO_POW_MOD_SEL fields set to automatic voltage detection. */
+> +	BIAS_VOLTAGE_PIO_POW_AUTO,
+>   };
+>   
+>   struct sunxi_desc_function {
+> 
+> base-commit: 721850a3086d109c7ea5841673766a393747e4f1
+
 
