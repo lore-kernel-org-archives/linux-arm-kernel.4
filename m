@@ -2,91 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DE4606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E74C606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aKULlVo2;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pldr5yrn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xhHEAMdk;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=jOiSwOq2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5qjGT4wYeGche18iTXCbojK8CIDdVD2CswELzdJd3SM=; b=aKULlVo2Ax8UI6
-	ecRlcIai0KQnlpVc+xZ4zWCpqWOUBa3W4jmPR+1dEeg2aVdUEGsagPY+EDBcwUjpwsMNmow1pNmdQ
-	8evHePK7wvW/pqSjkb63lGcXSNG+ZVjpNQC72i6+TAp6duFrm5pYJHIzij1IqlhGmEvZwl7eklKtX
-	h2RQ7XIFwUkpMcE+UARwS4UpFFWbLCzRURasBMTvS/zq8X0OefC9G/+Y/xlbwoVfj2M5margYuPyx
-	S7wAm3CA5NJzCQW+IBumSi9fWVjdFC1BGooLL9qiUU/uXLdJUY57cptFoggmAi7wI28fGa2f4JVuO
-	6SB4zDPH4MaLHTymT2Ww==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=kEXePFDxSc9Ahfvq1T+1fFiqjmhah427id0/6N0TyQM=; b=xhHEAMdkd8zle6KxjRQfN8pnfm
+	nGAg+RJSwh9LmrR07BV48OJOxO7+JQyDzLUOBR0nRP7cTNNf5UPeOTm0uBiMqe1bW5xMayAZpsDH4
+	c9NXCLhQ2SuoPJsfip+fjlF9pjKhpd4IX9MvLeHoAkKTaBavlNZLMwaSOx9OmjM7iNY1B3/YWA2Q/
+	cz2wPrt8ADwzn4InzijJe3krKVbOQadZhuiXT4egSmpvOK4UFIZGxBrPaxGbXuQ63gcF6FLek1zvY
+	Je8W9nlXFYhkASLyAfyDMR0TY6JlM/3mupD0FbA5u6+nu/ghsU7rk5TFv14TfPEpkKh4PqOrtVt/y
+	m9Oqdqow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9oY-0000000FIyq-1Hvk;
-	Thu, 03 Dec 2026 16:37:46 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9oU-0000000FIxq-16na
+	id 1xZ9rx-0000000FJQ4-03EL;
+	Thu, 03 Dec 2026 16:41:17 +0000
+Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ9rv-0000000FJOz-10rk
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:37:44 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 105311477;
-	Thu,  3 Dec 2026 08:37:37 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 932C33F86F;
-	Thu,  3 Dec 2026 08:37:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796315859; bh=fjMZxdBKTKIlWfebuzBZd6/7ETRpBzTToItSC8CPYH4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=pldr5yrnWYuFQX4SWEynIu+QdmF1axfDqHbt2GfE8F1vfBQ6TVeGFZOh1N30x2gK6
-	 sGhOqgs18+riyTxqX1O1ah3kigkFDa+DaY1XrWErYDv1PzvT1JoU55FA9N3rkUOFNk
-	 U3B38sJ54L9h6sAP3enzrTCG7guJ/D7+voz8A+4w=
-From: Leonardo Bras <leo.bras@arm.com>
-To: Tian Zheng <zhengtian10@huawei.com>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	maz@kernel.org,
-	oupton@kernel.org,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	corbet@lwn.net,
-	pbonzini@redhat.com,
-	yuzenghui@huawei.com,
-	wangzhou1@hisilicon.com,
-	yangjinqian1@huawei.com,
-	caijian11@h-partners.com,
-	liuyonglong@huawei.com,
-	tangchengchang@huawei.com,
-	yezhenyu2@huawei.com,
-	yubihong@huawei.com,
-	linuxarm@huawei.com,
-	joey.gouly@arm.com,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	fuad.tabba@linux.dev,
-	mark.rutland@arm.com,
-	seanjc@google.com,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	skhan@linuxfoundation.org
-Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for dirty-bitmap mode
-Date: Thu,  3 Dec 2026 16:37:31 +0000
-Message-ID: <axGay9W103SJXo7S@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
-References: <20260929103655.85107-1-zhengtian10@huawei.com> <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK> <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com> <au30PSHX_UBIIx_Y@LeoBrasDK> <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+	Thu, 03 Dec 2026 16:41:16 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YHgVHdP5wqBTQ8y6AnCwpzPFngiHl+7hnNDGXpOtHUB6hZSJZ+AelH4BujD0gUjmaaEjCC0trJvdOd8pBRsB1WoqwTbneJsvqBY+fL9xLFiwaS5195s14F2ErvU9zlT+OhMnsdJvdThj23EWq1uRcFBd/VPyrnwTwB4fs+l5tTRHimyAx2yzLlpsrXNSm5U+nZkHoddcVJ/S98euEO9mIJv9UvIl8DigVeSUoiQM/28X/1b3EtRQkL65N4OMB2cwEsgnUh+aZmaGAleKwREHvNs2I/WU/nVIw0RxVnNtZIONdJf0l0kc7AmAQ6x5fPgiIKNl+uZ8f6qsAA0g/Ifnrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kEXePFDxSc9Ahfvq1T+1fFiqjmhah427id0/6N0TyQM=;
+ b=DvkgonYmLyNz723qatuR3+mMW/nqbxAD6iVOcFp97KqOvkGBaapIaL+Jh22wI0OjB1Dj25bhL2Lcgp1kNMSEpt8nG5tcbAii6yKJVyHuBR0PsFDwxOpk7H/kj23aT0EIOrifOZUIZZS5DYS1hqgAcXJAg/KueZ+zI11tttyLKUg+2iAy+KFKzPaMKU8IRa5FxyUbEqqhza8VyQ8U8TWOG5czEMPBiWpZbkMLgPODrwh2xb+KIb0kdFATmH1wDadSiPhX+RM9mSLC2qlctnuDk4Mdq/yzwnBfBNJBSI2wPb/ks3MX5OI3qOrl4vWMFQ46tQgYGOW1eTEDSjMbd/W0RQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kEXePFDxSc9Ahfvq1T+1fFiqjmhah427id0/6N0TyQM=;
+ b=jOiSwOq2y+eC2WFH9V2jn2FZSlv8ye5kkt1DzndmoBGj+B9tER9PIn8LfyrmxdBo8XwjYZwXdkAZjolun58mYCqjQ4cl1o2rl+lvbsGCEuxHBxMeXGoIThkKGpjc2A8dEG/D0+5BQv6FdpTFC0b892HgRJNzz/+6hbJkyX8jPnYxfF/ARUa8wZIaH6q6ph7eo0n4uPo5OjJoGvqVxqhOjzfTDSlH3s62T3KWQWcn6deZampz0ZkO8olZREAmzVf9MK3ufQoJxJG90EU4Pa4zkoPq5M9lSfEVJV4lw0x2QBMD11uEJJYLvcT1KPeL8DGDxEqIrBavSawdOJgiiFBSpQ==
+Received: from AM0PR04MB11914.eurprd04.prod.outlook.com (2603:10a6:20b:6f9::5)
+ by BR0PR04MB726429.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
+ 2026 16:41:07 +0000
+Received: from AM0PR04MB11914.eurprd04.prod.outlook.com
+ ([fe80::cb39:cb44:cf8d:6525]) by AM0PR04MB11914.eurprd04.prod.outlook.com
+ ([fe80::cb39:cb44:cf8d:6525%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 16:41:07 +0000
+From: Madalin Bucur <madalin.bucur@nxp.com>
+To: Anthony Pighin <anthony.pighin@nokia.com>, "Christophe Leroy (CS GROUP)"
+	<chleroy@kernel.org>, Vladimir Oltean <vladimir.oltean@nxp.com>
+CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Camelia Alexandra Groza
+	<camelia.groza@nxp.com>, "linuxppc-dev@lists.ozlabs.org"
+	<linuxppc-dev@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: RE: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+ QMan and BMan
+Thread-Topic: [PATCH] soc: fsl: qbman: flush the private memory before
+ enabling QMan and BMan
+Thread-Index: AQHdgz+pbce/2b1WKEaMXRYPA87rt7dLgt9g
+Date: Thu, 3 Dec 2026 16:41:07 +0000
+Message-ID: <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+In-Reply-To: <20261203160158.766599-1-anthony.pighin@nokia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-03T16:38:11.0000000Z;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
+ Confidential;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AM0PR04MB11914:EE_|BR0PR04MB726429:EE_
+x-ms-publictraffictype: Email
+client-request-id: d3c77409-c397-4a55-a6bf-8152f69f7a09
+request-id: 0da2619d-90c8-4738-d091-08df515c3af5
+x-ms-office365-filtering-correlation-id: 0da2619d-90c8-4738-d091-08df515c3af5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|1800799024|11063799006|6133799003|261009223027099003|22082099003|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261022113327099003|261022075727099003|18002099003|38070700021;
+x-microsoft-antispam-message-info: sopHmuJnZyVtHetbZJrv5fFIh7P2FwY3mX9NEger19EXxVioWVnlyZIqxdexcyNsv7Nu3zlJRHWuurYftB3BqAF2IuJbuQcDDGEXrDBT4g7J3wsezcCcp8nXV6xi9XuX8e+dnzn+9NPrWEE+Cv0wd6fv3BBuN3j5EuFZaSwPYMTp3Hpou2AIPDGIUpipZD/LFBf1yF+G6AtC4UoOElkTkYIBTGlC9SRVUcYwCZ2Je74MU6fiZ6AzpmHM2QgSkP1HZtHXfzsNDjHZXwrdrAeNmykCIjWCC3bhYArAj1m3iE7EJRj7dXMYw5e0ZMfqML/Cf7tBN3kPTNGfsvzuK8/3MfXGUZO8qhq2oIaVmJ7PD/b0+44qhTzXEkcyIXjrPJp0ucxYFLQbZOf8DfjdZuKOT54LOHx1LsIsiGVA3W4n72KkQX6CHh7OqjDqfaqAPFutcV1saJBIzdFYSSwnLROYG7x96kXZBlvNTZDCXFGVpc8gLvvbja3EoPeb1ZRV0ReOR6XjW88F2N7lIH3AgE94WhMbb6u76TZn3oqNLGXe8GPv6DdfZMu3M/DZ/HYkdP7wsWFSN59SzLyvkMGGZOrgA0Mcr27lPd8qI9qOxSRm8t5bZKAyrjKMoIWe2YmdaYALhn4JwMBwlE40w97g7F81G6IF4Rs8+tCnDfbPA+/WqyvuCL5hdZdcMC0ZQuXJbvZoqfPvitdbphI8aDN0N0EdhnoDZ86aBhLtYSohM1NwBoE=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(1800799024)(11063799006)(6133799003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022113327099003)(261022075727099003)(18002099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?qMhsh0otq7qa0/0MhQXLzj+maexj2I408dR+tLa/4LXyE/rApyrIZUMp5VXD?=
+ =?us-ascii?Q?md1MsCp6VWYgCDBq7Av3gF5G30z/0HJfdfU9gdpEhRMk5B+cMDTMSixr6daf?=
+ =?us-ascii?Q?/JaHJ28zv7lzMbhBkd6RtQcNc5YWWfWjPaPyI90qRPXr8bCkvuGOk6U8VYGs?=
+ =?us-ascii?Q?nGZppvL23mZPvd4oNwxxrytq6X9vrzCRZz9icWrKe7yVs3115qlimo9vqQjt?=
+ =?us-ascii?Q?tb6P9YsLvK2z+lO/9SJ6IezWMiGXnpLpERqxh1T6V0uBDGB/hnskKMK9YOOV?=
+ =?us-ascii?Q?Fuq2oGwGSnESynA9SQhSqwYSOuV+eN/3RpaEO6F6vCq0ppj8FilQlpXqixbH?=
+ =?us-ascii?Q?nLxbOgQVt0z5aKEFRSJjjwyl+lxS0czZngGqg9fGH5DQrYD7XpoKlaAT8uci?=
+ =?us-ascii?Q?tK58SnBO6F6+uG9zuFAdGkpsOFOMxhBAIpdTe8jfPwEs366VnvQlxCVhEzll?=
+ =?us-ascii?Q?jnUQmt3seiujm6eksGEmZIM6LlGQ0Qoanr62v4u/ZFY9FEQKtn98aNFRQaSO?=
+ =?us-ascii?Q?Nt2cyicve45rG/FTzMMSJuq9e8HOH8BYyUU0z0SazJPz677mQnsPfKdB25S/?=
+ =?us-ascii?Q?EdJUFciU8ikjBszYSicFtXGkgmBO6xZWgVpl1pYxSpbpKApteX/Bs9gYVB9l?=
+ =?us-ascii?Q?R7qq10Ndlr0QYdafIIAsU1wiDOz+eiP0H4qMbvES/PTet0U2NQwAmGRxd0VR?=
+ =?us-ascii?Q?vLSZYXvp1Cjh3DAgAOv0ubhfwLFAINA7ird/Uv6Bauu5+QGuICYPSbLloNRc?=
+ =?us-ascii?Q?rjWjqxcYb+QPkyLw6N3y4w6uDuyitaHsiAUJ9Egoi4OS2eFHAZmNaSeUBqO7?=
+ =?us-ascii?Q?YRWaZE+T4C6cZ/xLru1zLkkkDnE0yE7RHCFaeSb94fEH5bU2/88VkqxBzjKd?=
+ =?us-ascii?Q?I43tOA/H9+4MWJX7Dg+5aPo+0WZ5lKhmgclrk/qjjzwwFGMsUNknOUPD28Ip?=
+ =?us-ascii?Q?KfHpFQnSgRab3xW8NwX4Ds73YnUcyGHbvkU0giaO0wk4roDWlbx2jZbl4NOZ?=
+ =?us-ascii?Q?KiIzEPhRSY5jYwDloYQm0Slr4sdvkh+R2h2mkSBU52f+JGzNTsEwQuxI3vAa?=
+ =?us-ascii?Q?7tk8x59s1PY6bzgZsWbUXt2JU1RTagV7BWSR7/dR/U9zP8lvPRgoEUyfd0lh?=
+ =?us-ascii?Q?wT8NbwOR4E9ZVjFlQnnw8ykt2aGpDwaG6s1+81ENPAE8tSFA1e1Vi2TyPKEH?=
+ =?us-ascii?Q?5Euxf8Nik82SYoFQL4U3kr4Y1ME4j5vo+bRuF2pcfbw9OYAIjEAOgCsGvj6m?=
+ =?us-ascii?Q?Oa7eKBNjO1y2K0ERw2Vl5gS85RXZbO2yX5xCQu9CafoEMQoj15hXgdBP1C+4?=
+ =?us-ascii?Q?kX1g0o8FLxzjth3/75DCjbC3PKLCAQReEofEvg0IN+uPAJnm3ae4XX60wPJ5?=
+ =?us-ascii?Q?x1hUCp+MdSj5ARCuFhF8iAVzZgclxnwq35hClkIuwxE+JNfNCzN0HIbSb7w4?=
+ =?us-ascii?Q?AwlU53mcyxN26JjY0MwHktUDwJwalpcl5RDGqO4P2FzAloMG2o9xYl9WQsXY?=
+ =?us-ascii?Q?xqnbiFcygkEH3D/iwZhP+xCgkwRuQ4xEcwJaKDFOqXxWjOzzYbm4IGxpjgUF?=
+ =?us-ascii?Q?mD2yfI4APBjK8bWnvX9KgR3DHWSWbffdwAVI6k/izXKfm+dbffYcjL9ReKRX?=
+ =?us-ascii?Q?0R4xfGF6vlR4NZw4xn0GZSz7Etu6nrIZawKH4Nc09ZhUE7vF+hWNQSCR4NA3?=
+ =?us-ascii?Q?JJFe4JXNjuHXy/hhNDSF7KgBiIor7GAAnNkqghVGpNP9GcaN1ilHePOaSQMR?=
+ =?us-ascii?Q?n0IG4lfpvg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB11914.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0da2619d-90c8-4738-d091-08df515c3af5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 16:41:07.7704
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KGcAsr1QmHuqFmVSn4YRii+LXJNwkeP6NwJ/DGOMKEyX0sb2YzgJaUhN72F5PEx0OqSheXx7aYPIU57BqAoDsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB726429
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_083742_389358_9D163F55 
-X-CRM114-Status: GOOD (  51.82  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261203_084115_430729_95769821 
+X-CRM114-Status: GOOD (  30.14  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,186 +145,167 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
-> 
-> 
-> On 11/6/2026 11:37 PM, Leonardo Bras wrote:
-> > On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
-> > > 
-> > > 
-> > > On 11/2/2026 11:12 PM, Leonardo Bras wrote:
-> > > > On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
-> > > > > In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
-> > > > > pages between VM exits, at the cost of memory. The default of one page
-> > > > > per vCPU is a reasonable starting point, so allow userspace to opt
-> > > > > into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
-> > > > > 
-> > > > > The size is specified in bytes through KVM_ENABLE_CAP and must be a
-> > > > > power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
-> > > > > HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
-> > > > > buddy allocator. It must be set before any vCPU is created: -EINVAL
-> > > > > after vCPUs exist, -EBUSY if already set.
-> > > > > 
-> > > > > The capability is rejected in dirty-ring mode, where the size is
-> > > > > pinned by kvm_arch_dirty_ring_size_updated().
-> > > > > 
-> > > > > KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
-> > > > > when queried globally with a NULL kvm.
-> > > > > 
-> > > > > Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
-> > > > > ---
-> > > > >    arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
-> > > > >    include/uapi/linux/kvm.h |  1 +
-> > > > >    2 files changed, 35 insertions(+)
-> > > > > 
-> > > > > diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> > > > > index 5a7046acb62e..eadbf3a88d31 100644
-> > > > > --- a/arch/arm64/kvm/arm.c
-> > > > > +++ b/arch/arm64/kvm/arm.c
-> > > > > @@ -19,6 +19,7 @@
-> > > > >    #include <linux/kvm.h>
-> > > > >    #include <linux/kvm_irqfd.h>
-> > > > >    #include <linux/irqbypass.h>
-> > > > > +#include <linux/log2.h>
-> > > > >    #include <linux/sched/stat.h>
-> > > > >    #include <linux/psci.h>
-> > > > >    #include <trace/events/kvm.h>
-> > > > > @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
-> > > > >    		r = 0;
-> > > > >    		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
-> > > > >    		break;
-> > > > > +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
-> > > > > +		u64 size = cap->args[0];
-> > > > > +
-> > > > > +		if (!system_supports_hdbss())
-> > > > > +			break;
-> > > > > +		if (kvm->dirty_ring_size)
-> > > > > +			break;
-> > > > > +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
-> > > > > +		    size > KVM_ARM_HDBSS_MAX_SIZE)
-> > > > > +			break;
-> > > > > +		if (!is_power_of_2(size))
-> > > > > +			break;
-> > > > > +
-> > > > > +		mutex_lock(&kvm->lock);
-> > > > > +		if (kvm->created_vcpus) {
-> > > > > +			r = -EINVAL;
-> > > > > +		} else if (kvm->arch.hdbss_buffer_size) {
-> > > > > +			r = -EBUSY;
-> > > > > +		} else {
-> > > > > +			kvm->arch.hdbss_buffer_size = size;
-> > > > > +			r = 0;
-> > > > > +		}
-> > > > > +		mutex_unlock(&kvm->lock);
-> > > > > +		break;
-> > > > > +	}
-> > > > >    	default:
-> > > > >    		break;
-> > > > >    	}
-> > > > > @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
-> > > > >    		else
-> > > > >    			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
-> > > > >    		break;
-> > > > > +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
-> > > > > +		if (!system_supports_hdbss())
-> > > > > +			r = 0;
-> > > > > +		else if (kvm)
-> > > > > +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
-> > > > 
-> > > > This whole thing of allowing hdbss_buf_size to be set only once makes
-> > > > everything more complex. Why do we have this limitation again?
-> > > > 
-> 
-> Hi Leo,
-> 
-> I'll drop the -EBUSY gate on hdbss_buffer_size:
-> 
-> ```
-> +		} else if (kvm->arch.hdbss_buffer_size) {
-> +			r = -EBUSY;
-> ```
-> 
-> On the ioctl design itself, I have two points: one on freeing the buffers,
-> one on when the size can change.
-> 
-> **when to free the buffers:**
-> 
-> I will free at vCPU destroy only, which means the buffers live from the
-> first enable until the vCPU is destroyed.
+> -----Original Message-----
+> From: Anthony Pighin <anthony.pighin@nokia.com>
+<snip>
+> Subject: [PATCH] soc: fsl: qbman: flush the private memory before enablin=
+g
+> QMan and BMan
+>
+> QMan and BMan do not snoop the CPU caches when accessing their private
+> memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
+> describes
+> these as non-coherent regions owned by QMan and BMan, and says that
+> BMan
+> starts writing its free list as soon as FBPR_AR[SIZE] is set.
+>
+> On arm64 the driver never cleans the FBPR area from the CPU caches, so
+> stale dirty lines remain there. A line written back after BMan has
+> stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
+> zero-address buffers and loses the link to the next one, truncating the
+> pool. A frame received into such a buffer crashes the DPAA Ethernet
+> driver (x4 is phys_to_virt(0)):
+>
+>   Unable to handle kernel paging request at virtual address ffff4bcd80000=
+0f8
+>   Internal error: Oops: 96000005 [#1] PREEMPT SMP
+>   pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+>   lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
+>   x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
+>   Call trace:
+>    rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+>    __poll_portal_fast+0x190/0x1b0
+>    qman_p_poll_dqrr+0x1c/0x30
+>    dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
+>   PHYS_OFFSET: 0xffffb43280000000
+>
+> Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
+> setup")
+> started zeroing FQD and PFDR through a cacheable mapping and flushed it
+> because QMan's accesses are non-coherent, but only on PPC. On arm64,
+> memunmap() leaves the dirty lines in place, so QMan is also exposed.
+>
+> This was reproduced on an LS1043A by dirtying a line over a record that
+> BMan had just written, letting it be written back and acquiring the
+> buffers again. Groups of eight zero-address buffers came back and the
+> pool chain was cut short.
+>
+> Clean and invalidate the private memory to the point of coherency before
+> handing it to QMan or BMan, on arm64 as well as PPC.
+>
+> Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
+> ARM")
+> Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
+> setup")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+> ---
+>  drivers/soc/fsl/qbman/bman_ccsr.c | 10 ++++++++++
+>  drivers/soc/fsl/qbman/dpaa_sys.h  | 14 ++++++++++++++
+>  drivers/soc/fsl/qbman/qman_ccsr.c | 10 +---------
+>  3 files changed, 25 insertions(+), 9 deletions(-)
+>
+> diff --git a/drivers/soc/fsl/qbman/bman_ccsr.c
+> b/drivers/soc/fsl/qbman/bman_ccsr.c
+> index b0f26f6f731e..788e4dcfb6f2 100644
+> --- a/drivers/soc/fsl/qbman/bman_ccsr.c
+> +++ b/drivers/soc/fsl/qbman/bman_ccsr.c
+> @@ -104,6 +104,7 @@ static int __bman_requires_cleanup;
+>
+>  static int bm_set_memory(u64 ba, u32 size)
+>  {
+> +     void *ptr;
+>       u32 bar, bare;
+>       u32 exp =3D ilog2(size);
+>       /* choke if size isn't within range */
+> @@ -127,6 +128,15 @@ static int bm_set_memory(u64 ba, u32 size)
+>               return 1;
+>       }
+>
+> +     /* BMan starts writing its free list as soon as FBPR_AR is set */
+> +     ptr =3D memremap(ba, size, MEMREMAP_WB);
+> +     if (ptr) {
+> +             dpaa_flush_private_mem(ptr, size);
+> +             memunmap(ptr);
+> +     } else {
+> +             pr_warn("BMan private memory not flushed, buffer pools
+> may be corrupted\n");
+> +     }
+> +
+>       bm_ccsr_out(REG_FBPR_BARE, upper_32_bits(ba));
+>       bm_ccsr_out(REG_FBPR_BAR, lower_32_bits(ba));
+>       bm_ccsr_out(REG_FBPR_AR, exp - 1);
+> diff --git a/drivers/soc/fsl/qbman/dpaa_sys.h
+> b/drivers/soc/fsl/qbman/dpaa_sys.h
+> index 16485bde9636..be7517c31c35 100644
+> --- a/drivers/soc/fsl/qbman/dpaa_sys.h
+> +++ b/drivers/soc/fsl/qbman/dpaa_sys.h
+> @@ -111,6 +111,20 @@ int qbman_init_private_mem(struct device *dev, int
+> idx, const char *compat,
+>  #define QBMAN_MEMREMAP_ATTR  MEMREMAP_WC
+>  #endif
+>
+> +/*
+> + * QMan and BMan access their private memory without snooping the CPU
+> + * caches, so no line of it may be held in a cache once the hardware is
+> + * given the region.
+> + */
+> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
+> +{
+> +#if defined(CONFIG_PPC)
+> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
+> +#elif defined(CONFIG_ARM64)
+> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
+> size);
+> +#endif
+> +}
+> +
+>  static inline int dpaa_set_portal_irq_affinity(struct device *dev,
+>                                              int irq, int cpu)
+>  {
+> diff --git a/drivers/soc/fsl/qbman/qman_ccsr.c
+> b/drivers/soc/fsl/qbman/qman_ccsr.c
+> index aa5348f4902f..04b65c49fbe6 100644
+> --- a/drivers/soc/fsl/qbman/qman_ccsr.c
+> +++ b/drivers/soc/fsl/qbman/qman_ccsr.c
+> @@ -375,15 +375,7 @@ static int qm_set_memory(enum qm_memory
+> memory, u64 ba, u32 size)
+>               return -ENOMEM;
+>       }
+>       memset(ptr, 0, size);
+> -
+> -#ifdef CONFIG_PPC
+> -     /*
+> -      * PPC doesn't appear to flush the cache on memunmap() but the
+> -      * cache must be flushed since QMan does non coherent accesses
+> -      * to this memory
+> -      */
+> -     flush_dcache_range((unsigned long) ptr, (unsigned long) ptr+size);
+> -#endif
+> +     dpaa_flush_private_mem(ptr, size);
+>       memunmap(ptr);
+>
+>       qm_ccsr_out(offset, upper_32_bits(ba));
+>
+> base-commit: 0df89587a56e0f0392a9d5380334fb87ec4f2690
+> --
+> 2.43.0
 
-If that's the case, changing buffer size should return error after the 
-buffer is allocated, if the set value != from current.
+Hello, Anthony,
 
-> 
-> The alternative is freeing at disable, but the RELOAD request we send
-> when disabling only guarantees that every vCPU has left the guest; the
-> flush runs after the request IPI is acknowledged, so freeing right after
-> the request returns would race an in-flight drain.
+adding Vladimir that was investigating something seemingly
+close to the issue you are addressing here.
 
-Wait.. reading your current patchset: when you receive the request, you 
-leave the guest and drain the HDBSS buffer. Then you reload stage2 to get 
-the updated VTCR_EL2. I don't see the in-flight drain happening here.
+Best regards,
+Madalin
 
-Could you please ellaborate?
-
-> Moving the drain
-> ahead of the request-ack point would mean draining with interrupts
-> disabled, which is milliseconds on a full buffer. So vCPU destroy is the
-> simplest correct point.
-> 
-> > > > I mean, if we want to restrict size changes after the first hdbss buffer
-> > > > gets allocated, it makes sense, other than that, I would like to understand
-> > > > the reason for that.
-> > > > 
-> 
-> Based on the above freeing design, the second point is about when userspace
-> is allowed to use this ioctl to configure the size.
-> 
-> We adopt lazy allocation to save memory, which means the buffers are
-> allocated at the first dirty-logging enable and freed only at vCPU
-> destroy, so a VM that never migrates never allocates them. Given that,
-> the remaining question is **when the size can be changed** (there are three
-> methods):
-> 
-> - Allow changes only before the first vCPU is created. The size is a setup
-> parameter: no extra state, no races.
-> 
-> - Allow changes any time before the first HDBSS enable. This needs a flag
-> recording that the first enable happened, and the ioctl has to take the
-> memslot lock to serialize against a concurrent enable.
-
-If you always allocate the buffers for every vcpu at once, you can only 
-check if one of the vcpus has a non-NULL buffer. No need to have a 
-'enabled' flag.
-
-> 
-> - Allow changes any time HDBSS is off, even after an enable. This means
-> freeing the old buffers from the ioctl: serialize against concurrent
-> enables, drain in-flight exit-path drains, then free and let the next enable
-> allocate at the new size.
-
-If we opt to free buffers when we disable dirty-tracking, we could only 
-check if there is a buffer already, and then deny in this case.
-
-> 
-> I think the first two are reasonable. I'd also like to hear your opinion on
-> this, and I'd really appreciate a reply whenever you get a chance.
-> 
-
-I still did not get what is preventing us to free the buffer in dirty-track 
-disable. It should all be already flushed by the time we RELOAD_STAGE2.
-
-(If the race is about actually freeing the buffer (not draining), we could 
-do that in the RELOAD_STAGE2, but I don't think it's needed.)
-
-Thanks!
-Leo
+NXP Confidential
 
