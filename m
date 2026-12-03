@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EDF606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:56:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6800606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lfXc0LzM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghpP824O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PiRRmEC/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9w4SZT8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+2jxU/susRha6D02Jue2RywiPxywMzAve1gF9E7lXgs=; b=lfXc0LzMUy5Wnx
-	67PNlZedHyuU0+xk+at1+HSWf/p3l6ZWX168WLHi1V/6XanSXfdoF7q3MlV+F7FF4f3IIoRZtwsMB
-	ZdlMDemkGjomQ+IsRNnGjgkcOmS+QGWogq8D0mIw0sAy4aCOTVouiuyUCuG09am7zFlGSEcuZNug+
-	LIiC4Xe+rjhxRaiyhlJRPM5itDEJXkHIZwdvaCFmkg1FC/Tbou0q5l/WyZc82eS+sVLl8grvNxUqU
-	8p3oIK5LSPyAHEVLUL1LDSmjVFVLoFzPiFzf3fiz9orx8Q9xt7wpl27Iz+nCyfhsmeV1CWaI7tBLe
-	3IdHpVluB8dVQ3OKuTug==;
+	List-Owner; bh=DZlL57h3PQhcDvJe6qQ/rFFnagMJXfQfLp+1fbipnrQ=; b=PiRRmEC/M4jrHR
+	DnvvK3bq2acQUViEeALPxFMkA8/fj2IuPPBs+IitgW39hcYV6OACzKpiBMkueXD6p2jmuzBFOzukQ
+	2KTcDvKbaJchNZ9am3ojS7QGh85SxH2araP0+HzTIbts1/qdOgHtM7FlN+9w3mW9/F8ia5yLdWs6P
+	9IkR3JkbDxQdMxqtjJ8BtXmk1/lT2VIlL7/p+s7AsTi0PRfk5fP9p3cJpOKpiP2pszQaLDylTAF7t
+	tIcZKUtdfQjj1cXK258eVFhSpCA50L/enq+WcWk6CDywuimIWFc+YUd4IzdmYU06xxjZSwWpukhqL
+	Eedrd5S+6RhBXj68K6YQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCuv-0000000FsEQ-2P8D;
-	Thu, 03 Dec 2026 19:56:33 +0000
+	id 1xZCvT-0000000FsIO-2zfd;
+	Thu, 03 Dec 2026 19:57:07 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCuu-0000000FsEJ-2EPf
+	id 1xZCvS-0000000FsIG-0eR3
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 19:56:32 +0000
+	Thu, 03 Dec 2026 19:57:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B36E0600CE;
-	Thu,  3 Dec 2026 19:56:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0BAE1F0092C;
-	Thu,  3 Dec 2026 19:56:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9865660D0E;
+	Thu,  3 Dec 2026 19:57:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2371F00936;
+	Thu,  3 Dec 2026 19:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327791;
-	bh=+2jxU/susRha6D02Jue2RywiPxywMzAve1gF9E7lXgs=;
+	s=k20260515; t=1796327825;
+	bh=DZlL57h3PQhcDvJe6qQ/rFFnagMJXfQfLp+1fbipnrQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ghpP824OCmxGVOlwQ6blAOjU+FrN3fL7qKtZEMatc9K1affqakHAujxoNYsldPg6l
-	 Ad/TSSTklydOhY4ZY6xDnIsrFU9wwSUu7yRlIhtIV4uwV0nwEKceKeLf+85eFQ7JeU
-	 Az8uloGejH/L8CaDySmlYfzATJT803w9SkbbKtuUKvtM2N0iOKpI5kedyp5iQgr29w
-	 pjPugUj7rJsy7wNZvgKrQ5a15weYhxgRbuan+SwyBtbxbX1xS/fR6Gxo19+ZjQyCKe
-	 3gs8tZyj4uqk6LqU6aYlmiRZOWrck2C/pCMa2kFBVH+/hmDGshd4YMXeCCUEi0ctvn
-	 S7aYlub0NbE8A==
+	b=Z9w4SZT8JZrgFAishlmBpJDhztfTXY+bUmVYSLOENuruo4a24CpJmhSOEt9plxPBK
+	 U/f1WCtm3W2air3FWBls61JurEObuZa7aI9renjyHMquRGXtEOX/Ybt2d0+5r1G7tV
+	 luxWl8Ci45XcrzClKBGz7rPoiW/ODZ9xxM8Fm/PMfk7q3L3Q1KwzQU33zhgLqcYNoL
+	 i7OGiozsTYc4GMSZB1j8G0KaAhPB8u4Yd1C6fzRTWkZTMWM42Md5b2XMUM76KLoWPd
+	 XavjUX6r02wyIbbTlMAKRcd/mgWKgi1KNCSzlQG6rEu46Um91QQH5bdBygOS1qnMIv
+	 JVFSTt5r0xFng==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -60,9 +60,9 @@ To: lee@kernel.org,
 	linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 07/10] thermal/drivers/imx91: Acquire runtime PM reference in imx91_tmu_get_temp()
-Date: Thu,  3 Dec 2026 19:54:18 +0000
-Message-ID: <20261203195529.3063246-8-lee@kernel.org>
+Subject: [PATCH 10/10] thermal/drivers/imx91: Use pm_runtime_resume_and_get() in imx91_tmu_change_mode()
+Date: Thu,  3 Dec 2026 19:54:21 +0000
+Message-ID: <20261203195529.3063246-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203195529.3063246-1-lee@kernel.org>
 References: <20261203195529.3063246-1-lee@kernel.org>
@@ -87,45 +87,34 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The thermal core allows get_temp() to be called via sysfs even when the
-thermal zone has been disabled and imx91_tmu_change_mode() has dropped
-the runtime PM reference, gating the TMU clock.  Reading IMX91_TMU_DATA0
-in imx91_tmu_get_temp() while the clock is disabled causes an unclocked
-register access.
+When enabling the thermal zone, imx91_tmu_change_mode() calls
+asynchronous pm_runtime_get() and immediately writes TMU control
+registers before the device has resumed and enabled its clock.  On
+error, it also returns without dropping the incremented runtime PM
+usage count.
 
-Wrap the register read in imx91_tmu_get_temp() with
-pm_runtime_resume_and_get() and pm_runtime_put().
+Use synchronous pm_runtime_resume_and_get() instead.
 
 Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
+Closes: https://sashiko.dev/#/bug/linux-c0418783-a24c-4ee1-a794-72b47eb4dfce
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/thermal/imx91_thermal.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/thermal/imx91_thermal.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 6d0aba992244..c3a72df665a8 100644
+index c3a72df665a8..dbd45a1910f5 100644
 --- a/drivers/thermal/imx91_thermal.c
 +++ b/drivers/thermal/imx91_thermal.c
-@@ -110,11 +110,18 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- {
- 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
- 	s16 data;
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(tmu->dev);
-+	if (ret < 0)
-+		return ret;
+@@ -213,7 +213,7 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
+ 	int ret;
  
- 	/* DATA0 is 16bit signed number */
- 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
- 	*temp = imx91_tmu_to_mcelsius(data);
- 
-+	pm_runtime_put(tmu->dev);
-+
- 	return 0;
- }
+ 	if (mode == THERMAL_DEVICE_ENABLED) {
+-		ret = pm_runtime_get(tmu->dev);
++		ret = pm_runtime_resume_and_get(tmu->dev);
+ 		if (ret < 0)
+ 			return ret;
  
 -- 
 2.56.1.911.g883d8bcb20-goog
