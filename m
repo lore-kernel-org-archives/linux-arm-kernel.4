@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7140B606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46DF606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oS3lEdeI;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h96diTEs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c/YETLAb;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l2vWnW7p
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4rT/dYMmECDlcixaMjxqOABEmibkizwSyWGZvBp5PQ8=; b=oS3lEdeI+iKdPu
-	9mF3/oo//Gp2b6p4HidleHuEtHgtlDwHfK8HiXE/JAgShVXB+oXiTmcizG5TLD8O6ouHmLqxQsPpm
-	nEI29M4p5Ws+t+6KtfAh9uQ7xVC8sYj1ynHcleSZD8OFd5SBtt8nS7xGEO5e72J2LHAiM6WsI5Ybw
-	CwiR4l7eNuppC5li7gWPPGzxT3uoTAImGXID4P5hhHEC9G+8tqAzMLEUdvX2AED0CwymbxA/X941U
-	cL9nSCAfYpK4UCtPuTN+7oTRsD5TkgGS4F6UOQ/c+ZX5vT1D7Bm89DE+JZp26yAxELsPcOag4B1FD
-	8M8NH4+bWxqQiWddwWLQ==;
+	List-Owner; bh=7pBMP4ehiiKiyB+7NH3d7iBlNHHoXetBFtmsS0ITK3U=; b=c/YETLAbKsJ/kP
+	Q/WJvSGgBO42Bhj6ZyoR+8gjDZPLY2h+h/tB1nrILtjukVpSesaVq1lt5c5PeisDB9F22bC9K5Ay3
+	P/BDEsp3I2kFZwFCs3vZVw21cGhGQq1JxhqUXa2BTeZhemUQwfbZZezQPX8u+znPz8bjtSC0ck5wj
+	RJ4G3mohcKQkVkG+3W0nCkVcApYFlAJu1/XtnbwO5HT8d6pIpyMk9bzDE9Lfngw9IFCnhPyhzFB7G
+	n05AHOssqyO9/w3EaleaEHlxwQaZpsHADMZOyfsu/Y2kj14+oa1AU1HzNChKcqCDrskyr24Fg+doI
+	LqkaG50+ODTU2R8o6nkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ38q-0000000E09G-1kVc;
-	Thu, 03 Dec 2026 09:30:16 +0000
-Received: from out-13.mta0.migadu.com ([2001:41d0:1004:224b::d] helo=mta0.migadu.com)
+	id 1xZ38w-0000000E0Du-297u;
+	Thu, 03 Dec 2026 09:30:23 +0000
+Received: from out-51.mta1.migadu.com ([2001:41d0:203:375::33] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ38n-0000000E05y-0xl0
+	id 1xZ38u-0000000E0AA-0Apr
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 09:30:15 +0000
+	Thu, 03 Dec 2026 09:30:21 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=xQqR6NepKuyDXdqnOznX+JoNcj78i4JeXWIo5z4EC1g=;
+DKIM-Signature: a=rsa-sha256; bh=jOggEBSxyQB6nwV4u3EGJ03CvrbVfQIhfKnCRQPwNWE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290211; v=1; x=1796895011;
- b=h96diTEsGVjUZ52NJxzt8vSehTJW9cDcjvzlbPFytcB5ONcqJpCBlm+UfGZ6iEtj1Hu1sXiS
- qvEYE5Yz8QwAIgZMh39jh2i3NuBAfXm6qsg84kdcy8gCxCB0OAKF6ZbsoJGBOSpPwclyp94mDsS
- 7pCTVOtmqRZUMjvCo3+CDHIc=
+ t=1796290217; v=1; x=1796895017;
+ b=l2vWnW7p8sSTpjbHKDeKXK2Q/l1t/a9dz/GISCH1uOLwC7AdSQys7aS0pvOGnLMPebxz9WOU
+ I427e+FGy5qzW5d2AFTgoNtSMhinMPoXzwlGmRFKbHX86or87BKpnLWb4grAs/ECI2GO/E00DRv
+ fpkC7VpPvd9b11xiY3IHzk00=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 4331bf169842e4fc;
-	Thu, 03 Dec 2026 09:30:10 +0000
-X-Mizu-Trace-ID: 4331bf169842e4fc
+Received: by smtp.migadu.com with ESMTPS id 199009cb412cbcd8;
+	Thu, 03 Dec 2026 09:30:16 +0000
+X-Mizu-Trace-ID: 199009cb412cbcd8
 X-Migadu-Flow: FLOW_OUT
 From: Peng Fan <peng.fan@linux.dev>
-Date: Thu, 03 Dec 2026 17:29:18 +0800
-Subject: [PATCH v2 6/8] irqchip/imx-intmux: Don't WARN on malformed
- interrupt specifiers
+Date: Thu, 03 Dec 2026 17:29:19 +0800
+Subject: [PATCH v2 7/8] irqchip/imx-intmux: Use
+ devm_irq_domain_create_linear()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-imx-intmux-v2-6-a6db1eed3b5f@nxp.com>
+Message-Id: <20261203-imx-intmux-v2-7-a6db1eed3b5f@nxp.com>
 References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 In-Reply-To: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
@@ -61,8 +61,8 @@ Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_013014_517362_DFB3E35E 
-X-CRM114-Status: GOOD (  11.85  )
+X-CRM114-CacheID: sfid-20261203_013020_648154_2EA265F9 
+X-CRM114-Status: GOOD (  10.42  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,40 +84,56 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Peng Fan <peng.fan@nxp.com>
 
-The xlate callback validates the interrupt specifier cells, but uses
-WARN_ON() for checks that can be triggered by user-supplied device tree
-data. A malformed specifier is an expected, recoverable error, so the
-WARN only floods the log.
+Manage the per-channel IRQ domains with devres so that they are removed
+automatically when probe fails or the driver is unbound, instead of
+calling irq_domain_remove() explicitly in the probe error path and in
+imx_intmux_remove().
 
-Return -EINVAL without the splat. Also reject source numbers beyond the
-32 inputs of a channel instead of letting the association hit the WARN
-in irq_domain_associate_locked().
+The child mappings are still disposed explicitly before the domains go
+away. devres runs after imx_intmux_remove() and after the probe error
+path returns, so each domain is removed with an empty reverse map once
+the IPG clock is no longer in use. The clock has no managed disable
+action.
+
+No functional change.
 
 Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- drivers/irqchip/irq-imx-intmux.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/irqchip/irq-imx-intmux.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/irqchip/irq-imx-intmux.c b/drivers/irqchip/irq-imx-intmux.c
-index a9c554eba958..369132b4677b 100644
+index 369132b4677b..eeba45f312be 100644
 --- a/drivers/irqchip/irq-imx-intmux.c
 +++ b/drivers/irqchip/irq-imx-intmux.c
-@@ -145,10 +145,13 @@ static int imx_intmux_irq_xlate(struct irq_domain *d, struct device_node *node,
- 	 * the 1st cell: hw interrupt number
- 	 * the 2nd cell: channel index
- 	 */
--	if (WARN_ON(intsize != 2))
-+	if (intsize != 2)
- 		return -EINVAL;
+@@ -260,8 +260,9 @@ static int imx_intmux_probe(struct platform_device *pdev)
+ 			goto out;
+ 		}
  
--	if (WARN_ON(intspec[1] >= data->channum))
-+	if (intspec[0] >= 32)
-+		return -EINVAL;
-+
-+	if (intspec[1] >= data->channum)
- 		return -EINVAL;
+-		domain = irq_domain_create_linear(of_fwnode_handle(np), 32, &imx_intmux_domain_ops,
+-					       &data->irqchip_data[i]);
++		domain = devm_irq_domain_create_linear(&pdev->dev, dev_fwnode(&pdev->dev), 32,
++						       &imx_intmux_domain_ops,
++						       &data->irqchip_data[i]);
+ 		if (!domain) {
+ 			ret = -ENOMEM;
+ 			dev_err(&pdev->dev, "failed to create IRQ domain\n");
+@@ -301,7 +302,6 @@ static int imx_intmux_probe(struct platform_device *pdev)
+ 		for (unsigned int hwirq = 0; hwirq < 32; hwirq++)
+ 			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
+ 							     hwirq));
+-		irq_domain_remove(data->irqchip_data[i].domain);
+ 		irq_dispose_mapping(data->irqchip_data[i].irq);
+ 	}
+ 	pm_runtime_disable(&pdev->dev);
+@@ -335,7 +335,6 @@ static void imx_intmux_remove(struct platform_device *pdev)
+ 		for (unsigned int hwirq = 0; hwirq < 32; hwirq++)
+ 			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
+ 							     hwirq));
+-		irq_domain_remove(data->irqchip_data[i].domain);
+ 		irq_dispose_mapping(data->irqchip_data[i].irq);
+ 	}
  
- 	*out_hwirq = intspec[0];
 
 -- 
 2.56.0
