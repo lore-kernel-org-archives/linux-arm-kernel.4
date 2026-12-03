@@ -2,79 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85345606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4135606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:07:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AJVFHBHD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj8AVtKQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X0L2IaU3;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Lj/kChs6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+QCFVQwai9xr/Qv15FcN7lCnqWHNFkMgiuoRKKVb19M=; b=AJVFHBHDJYFwcKOSmmnrvLCa/P
-	yVG6OOQejgDWmNZYEt2bLn5zQ4WUdRHDqkhgBOJLMnCo3dI61vUAhno0bBXBEmeuhItnl5uedG4Qd
-	72zUclwqOq++xnTsyzByDuRZe7u9kZ0LGAOs104TPPYmStJNXCoKN07HNCzFR9NOOVJ8x3SuWc7mL
-	qRVnGAPmY/g4NAj5COcz4KBE+rBR8LVA/EW883ZQvanjPpihTLLFZrrtNwh4Glb6rk2gFORfbGsiO
-	s7pUWAeiPpKRkWI5ccofYWBoD27juKSPqf7y+I20dUddYpbF5jEjHNoV2gso/aDma0vF/OoYzeYZk
-	WqSwfXbA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:List-Unsubscribe-Post:
+	List-Owner; bh=cDPP3PyTwz6fyREpKQRjF+rHeg11nXwZhKRP5VQBbiM=; b=X0L2IaU3ztMcJB
+	Q7uJjx5VRWwPhSmNU7jdQz/lTqvnC4AvQdV/jzaWFdsm8MDcv1DytBsiBcB/O14BV71GpMa3tjcuR
+	FG7Q9FXFVoXwrb91osPEPmtkGDjnUjFVqzcW/RkH/JRBGG9reavmUxO0FHrBlMe9MYFVfBnEk1hek
+	GwAc8goOGoktXutApiIwfe8DG1iDslOpaDgFstR0+j7SsiiJzkVzDRnARY02R+SJfrYhjKy+gEtit
+	b07U3Zq4GuVmRoqF4vWNcPsQ/dO+o1OONXoT/dYhVsPTBx6boeosDP1txM8c8Li0U9j3eBNHh2hqC
+	pi3eorCLdF8TC11IKaGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8N2-0000000F42O-3vxR;
-	Thu, 03 Dec 2026 15:05:16 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZ8PN-0000000F4KA-1uoL;
+	Thu, 03 Dec 2026 15:07:41 +0000
+Received: from mailout3.samsung.com ([203.254.224.33])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8N1-0000000F41w-1XBf
+	id 1xZ8PI-0000000F4JQ-276Y
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:05:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3695145921
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:05:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8FC1F00927
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:05:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310314;
-	bh=+QCFVQwai9xr/Qv15FcN7lCnqWHNFkMgiuoRKKVb19M=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=Qj8AVtKQLMNbjUPfis8nuUnuZImtmUwEp52u/R14XnpGhsUqJX+eYC3QDu3GqoOQg
-	 wfM5cDMQC+E5CxH8wUgWp9VSjTWvc9Pg3YwUinzHfYiomm1iimNZ1UumowMP7h7PR1
-	 M+aLzHS57rpkZBabwHZnhYi+0ZHNISg+SB0NP2cG+rfXtVk4+A39bcM00a79gk6pVA
-	 p1e/B+Rdm+/sdHl1jbeT1WkTe0RJ/xSxHRpe+iCgi+g/92iqVZsXDL1vhvCn6/GhsX
-	 L+tDLlfDuamLRdFzda6SF/ja8hnPAycRgMzKQUCJTpdABkq2bH7Tmt7mWs2h09RwCs
-	 NedyJNSqrLwwg==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3afeb9b1549so14842901fa.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:05:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG0BTw7U9SBYG0tqhM085EH0Exu8TWzc8FfITVExzCpzGB28+ZKp/m0VNjkpGMFRXmdQcYX8+dEiMGdK11yzdjW@lists.infradead.org
-X-Gm-Message-State: APuU4Z+oHE+wyooYKLO/N7Fi+Nd3ActOAEGMFIZuxmYCLHXquRpntxme
-	X2WuTjHxdJN9jk30kzL3LV8xR65p7cArkkL7jYKibK743DRjk4ovIXR8xvI963DMSMaH5fPRnki
-	UrSUSyXpwAzOdKXjqJvIaUkx8clcKjNA=
-X-Received: by 2002:a2e:b8c3:0:b0:3ab:2d6a:1a18 with SMTP id
- 38308e7fff4ca-3ae7f9d94a8mr137708871fa.10.1796310312540; Thu, 03 Dec 2026
- 07:05:12 -0800 (PST)
+	Thu, 03 Dec 2026 15:07:39 +0000
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261203150727epoutp0311fc05a216371fe7cebd50772f565730~txtWwcqR61588715887epoutp03M
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:07:27 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261203150727epoutp0311fc05a216371fe7cebd50772f565730~txtWwcqR61588715887epoutp03M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796310447;
+	bh=cDPP3PyTwz6fyREpKQRjF+rHeg11nXwZhKRP5VQBbiM=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=Lj/kChs6fBJMrnG6O8rU9LpGgMC33X2wZsYIEQWQc9YTdDv0cCp9tXWfVDaMeY3yY
+	 BE2rDnKLTF2d/TMlNepyfB80mpMt4hi8BdSSlebqPt0ZAFIfCFUK6NYFSV4t7hV8po
+	 mXomUfhbqkzgEyVhZSgOSELSihgi49e/lv3HtAdc=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261203150726epcas5p15a8f76ade35a645b76d7c293cd7db583~txtV6vQ-12533725337epcas5p1j;
+	Thu,  3 Dec 2026 15:07:26 +0000 (GMT)
+Received: from epcas5p1.samsung.com (unknown [182.195.38.86]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgHzd5Rdxz6B9m7; Thu,  3 Dec
+	2026 15:07:25 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497~txg43TY7u0535305353epcas5p10;
+	Thu,  3 Dec 2026 14:53:10 +0000 (GMT)
+Received: from bose.samsungds.net (unknown [107.108.83.9]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145308epsmtip108b8a9af71a671c2f906ddd0ab77116b~txg2fb4a43144431444epsmtip1e;
+	Thu,  3 Dec 2026 14:53:08 +0000 (GMT)
+From: Raghav Sharma <raghav.s@samsung.com>
+To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	conor+dt@kernel.org, raghav.s@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+	pokala.reddy@samsung.com
+Subject: [PATCH v4 00/14] Add clock support for Exynos8855 SoC
+Date: Thu,  3 Dec 2026 20:40:32 +0530
+Message-Id: <20261203151046.1562399-1-raghav.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:05:00 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66mvbLmBFpHZuF+nU=DG4TSAXVKBuvqE2o0Jikun7ZARw@mail.gmail.com>
-X-Gm-Features: Aa3M54r-EkLlAMZHFf4_5BUqKNZd9XkA8Ha0QR9Ky2u71_heuvogdtMyULdGjd0
-Message-ID: <CAGb2v66mvbLmBFpHZuF+nU=DG4TSAXVKBuvqE2o0Jikun7ZARw@mail.gmail.com>
-Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497
+References: <CGME20261203145310epcas5p19b1f51b9777ac211d368dff8022d0497@epcas5p1.samsung.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_070737_238298_78D56E11 
+X-CRM114-Status: GOOD (  17.88  )
+X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,102 +93,85 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
->
-> From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
->
-> Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
-> board with LPDDR4, a microSD slot and a 40-pin header.
->
-> Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
-> green user LED, and describe the board regulators and pin bank supplies.
->
-> The device tree is based on Enzo Adriano's Cubie A7S board description
-> and has been tested on A7Z v1.11 hardware.
->
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> [enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check=
-]
-> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
-> ---
-> Changes since the DT series v5:
-> - Bring in the standalone Cubie A7Z v2 patch. Rename the PS supply
->   node to regulator-ps-output because the -ps suffix is matched as
->   a picosecond unit by the DT schema. The regulator properties and
->   connections are unchanged. The hardware report is in the cover.
->
-> Link: https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.p=
-edrosa@gmail.com
->
->  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 ++++++++++++++++++
->  2 files changed, 350 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.d=
-ts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index 9d1e740ff19e..62fab1d727d0 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> new file mode 100644
-> index 000000000000..049e6b67c23a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> @@ -0,0 +1,349 @@
+This patch series adds clock support for below blocks
+found in Exynos8855 SoC
+TOP & PERIC
+PERIS
+HSI
+USB
+There are many other blocks, for which the support will be
+added in a forthcoming patch series.
+Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+---
+Changes in V4:
+- Addressed Peter Griffin comments about adding QCH clocks etc
+- splited CMU_PERIC to a seperate patch
+- collected Reviewed-by tags
+- no change in dt-binding, only .h in include/dt-binding is
+  updated with new clock defination, so kept all earlier Rb tags
+Chanegs in v3:
+ - Addressed Sashiko review comments
+ - Collected Reviewed-by tags
+ - In patch#2, added samsung,sysreg property to the binding,
+   somehow this was not cought by dt_binding_check
+   Have kept reviewed-by of Krzysztof on this patch  
+Changes in v2:
+- Removed name duplicates login, as pointed by Krzysztof Kozlowski
+-Corrected the sequence of binding, driver and DT entries
+- Removed <linux/mod_devicetable.h>, as pointed by Uwe
+- Added all the TOP clocks in single patch
+- Organised the patches in the order: dt-bindings → clk-driver → dtsi
+- Added Automatic Clock Gating, as suggested by Peter Griffin
+-Since we are adding ACG, we need to add SYSREG, hence, added that
+- Followed the name mangling strategy as mentioned in clk-gs101
 
-Some comments from my review agent.
-
-[...]
-
-> +       /*
-> +        * Discrete SY8089 step-down regulator, present on v1.11; v1.10
-> +        * feeds BLDOIN from SWOUT2 and CLDOIN from PS instead. The schem=
-atic
-> +        * names this rail LDO2V5-INPUT, but it is set to 2.4 V.
-> +        */
-> +       reg_ldo_input: regulator-ldo2v5-input {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "ldo2v5-input";
-> +               regulator-min-microvolt =3D <2400000>;
-> +               regulator-max-microvolt =3D <2400000>;
-
-> +               regulator-always-on;
-
-Apparently we do not need regulator-always-on on uncontrolled fixed
-regulators. The OS should just notice. Linux does. So please drop it.
-
-> +               vin-supply =3D <&reg_ps>;
-> +       };
-> +
-> +       /* PMIC PS output, fed from the DCIN pins. 5 V is nominal. */
-> +       reg_ps: regulator-ps-output {
-> +               compatible =3D "regulator-fixed";
-> +               regulator-name =3D "ps";
-> +               regulator-min-microvolt =3D <5000000>;
-> +               regulator-max-microvolt =3D <5000000>;
-> +               regulator-always-on;
-
-Same here.
+Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-raghav.s@samsung.com/
+Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-raghav.s@samsung.com/
+Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-raghav.s@samsung.com/
 
 
-ChenYu
+Alim Akhtar (2):
+  clk: samsung: clk-pll: Add support for pll_4313
+  clk: samsung: exynos8855: add block peric clock
+
+Raghav Sharma (12):
+  dt-bindings: clock: exynos8855: add top & peric clock definitions
+  dt-bindings: clock: exynos8855: add peris clock definitions
+  dt-bindings: clock: exynos8855: add hsi clock definitions
+  dt-bindings: clock: exynos8855: add usb clock definitions
+  clk: samsung: exynos8855: add block top clock support
+  clk: samsung: exynos8855: add block peris clock support
+  clk: samsung: exynos8855: add block hsi clock support
+  clk: samsung: exynos8855: add block usb clock support
+  arm64: dts: exynos8855: add cmu_top & cmu_peric clock DT nodes
+  arm64: dts: exynos8855: add cmu_peris clock DT nodes
+  arm64: dts: exynos8855: add cmu_hsi clock DT nodes
+  arm64: dts: exynos8855: add cmu_usb clock DT nodes
+
+ .../clock/samsung,exynos8855-clock.yaml       |  196 ++
+ arch/arm64/boot/dts/exynos/exynos8855.dtsi    |   95 +
+ drivers/clk/samsung/Makefile                  |    1 +
+ drivers/clk/samsung/clk-exynos8855.c          | 2752 +++++++++++++++++
+ drivers/clk/samsung/clk-pll.c                 |   11 +-
+ drivers/clk/samsung/clk-pll.h                 |    1 +
+ .../dt-bindings/clock/samsung,exynos8855.h    |  396 +++
+ 7 files changed, 3451 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
+ create mode 100644 drivers/clk/samsung/clk-exynos8855.c
+ create mode 100644 include/dt-bindings/clock/samsung,exynos8855.h
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+-- 
+2.34.1
+
 
