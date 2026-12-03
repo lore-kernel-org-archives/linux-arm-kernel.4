@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D896606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6EB606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s2+sCskI;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nTjCU0h3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dF76Z/kK;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RW+1tLut
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TpA8ijrboNa9WU/GcIHRGsELrHuZQ4HG2Pt2gAWFThA=; b=s2+sCskIcyeAr/sCIwZQtOsOpJ
-	oK3stbz/6TQiRVpDNZha2QegtpAjB7rqAFcr2hDzkzUId9/b7xm+VAB1+3I+zNolbIVyegjcGdeTH
-	JSqvqGRFphN79rN6dme+Vf1JZYxcFysy7bMigXmmBF9F4POQ4rD17yuyW1C+wbH99scsMf/D21x50
-	9gkqA7CRz7h2p7nnf3wXAf8EeZB6pToHXCQEN5sLv7/EnkLutZIJIw5RbDVdsdGMOKXFjO0J5KLCo
-	kwGJ7Y5BjbksBPbbj78e/YNPItNe3G/VkPCZRCIMAlDFV4ihMsZBgnAh991CYdqblsZqX344hauaM
-	4kq4OkHw==;
+	bh=d5lLZ92Gr0uQiL+nqhjrIBMtlmfer3YjYTC+Mpr8ndI=; b=dF76Z/kKQ59Kg/i6kMoqg2VdoT
+	YaHMkcNbaOE3A5+Bl30Fho0x7umWGDeQmzCSo80YoEXiToebZG3VywmTl+9RpiB83WAUzLwbITUvy
+	mSPGBMH6NlSs18yFwcdRvxxcq709oWMq0kNB2iJtfSUSbkNw8DnP8JRtG9PFT3YMcN4aLk2caUHYZ
+	D9J3f78c3mfYucTSAHVhDSS4F8ybc1jCB9I2PB4HPVIKGzEFUkHD1MIVnaNkP3BX1FKMAv5vxGxXa
+	90kaUPGmfV/gJuuWJd74eiWYpqBbw2NiCz+k/vU1gYhaY2mpQgZDdvBRwy97N3VDPJJgh3CgCFUNM
+	n4Aox4/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5Ng-0000000ESjQ-22tr;
-	Thu, 03 Dec 2026 11:53:44 +0000
-Received: from mail-wr1-x446.google.com ([2a00:1450:4864:20::446])
+	id 1xZ5Nf-0000000EShy-23eL;
+	Thu, 03 Dec 2026 11:53:43 +0000
+Received: from mail-wm1-x346.google.com ([2a00:1450:4864:20::346])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5N9-0000000ES19-33wY
+	id 1xZ5N8-0000000ES0t-3tHm
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 11:53:20 +0000
-Received: by mail-wr1-x446.google.com with SMTP id ffacd0b85a97d-48e1d839ddaso8255262f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 03:53:10 -0800 (PST)
+	Thu, 03 Dec 2026 11:53:18 +0000
+Received: by mail-wm1-x346.google.com with SMTP id 5b1f17b1804b1-4a4654add56so98785355e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 03:53:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796298789; x=1796903589; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796298787; x=1796903587; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TpA8ijrboNa9WU/GcIHRGsELrHuZQ4HG2Pt2gAWFThA=;
-        b=nTjCU0h35Z0dMhr4MG365BsLQVztTDdE+kwu7oebxgVhwg21izMUb0KJFlhdVWR763
-         ESSQ1TIPayO+0+VFyuUm4a/vZswHLr4Ug477mVIEr5E5JDro6FxBq4uDkdz+qLUAAcc6
-         asyallwAutpyszjcZ8Xv9zQkVleY2xcFq4Ge3Wp//wnoT1J8T3ubHL3cQ9wBlYFRb8kW
-         WDDyra1lprcv2b3g2TdA0p1PFLaNv76j/eP+EHyhvSEJyIM5LAMTAIsfXYQmnRUKLtD9
-         Ij/hxZCImPQjdl177ZzF8Iwp/7yiE81mGCqCn5/Mz/PGur3DAg5oBVnBQO0GwMejRmus
-         dNGw==
+        bh=d5lLZ92Gr0uQiL+nqhjrIBMtlmfer3YjYTC+Mpr8ndI=;
+        b=RW+1tLutk3nhN/Hxz8EXfbiDoOC2rx7Fu6/RAADxyYrUwWoV7BfxKbkOARZLrc8NOG
+         Sq+NLYsTEIe9O8fvm7AP6MFIuu7f7p8kkKIkoitH+BnWIMxHsweyW0uv6aqBHKJDA5Xl
+         2WWwa+DhfVFoD77aWWFDWTnjZL8tCEfiBVpZlpo3G7Tx2D+REuXjrJ+Kg1XFHHJnSQuP
+         bLSa/cm/H78RSriCLxR7+hB1Hu15Nb5NFUXNdX0XHk9pgs6v2bX+NzUWyKtUZYJRALO2
+         Xnf/6jXzB5G1uPzBiLKWIGcP5lEh1ONXpwRaLy4H1OUZ2fUslaesPTKPshduRo+MhqZy
+         H5EQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298789; x=1796903589;
+        d=1e100.net; s=20260707; t=1796298787; x=1796903587;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TpA8ijrboNa9WU/GcIHRGsELrHuZQ4HG2Pt2gAWFThA=;
-        b=QnnKMtZE+GkJFkzSnaCALwZI8txQjJEaiDlIiT0H34L9WnrwTYDENtzyjnWIfJhtOM
-         W9l1bMGqomABbmLbr0auSWvm7jRH3s5qPkDxy7uwbWAhb7SNSi1uJDvHdIylKgDcR99R
-         HpnnOAH7pZQ62/CQmhiXkBBmwZ1OCNknvqZBOPIZT+KhHj4wXpkmK3rufDh1KLS2HbbB
-         VfdiAV9jGBNtzRGBKhLnvZSK9bP9HXzOFVFiHlgkkD2lmeN2N3Rsj+cQAzgIphWOSnOc
-         wKOCBL+ag9tYgun9TVMhduGtflFuMPVfATgPv63TQ0yi44CpKr6ty9PnNGuZrc4p+5FS
-         lo0g==
-X-Forwarded-Encrypted: i=1; AL+hErG659r2HPVgKRE1l0OAXGKy8VL0U7gFoOCrzOoTHcsSbqkLdr6iajRd+NefHKViSTtWgduveZfOqqC+GaidhMO9@lists.infradead.org
-X-Gm-Message-State: APuU4Z/PxtK4WR1IY5K7/4K+9EhYG1aJw4zcvP1jnmXqWyUuGITwxQLX
-	qUm54aVNgTBFwIfTZvc/7oLzSE051zwM8Rn/vJQEboWE5kKslxS6usi0fsuEG81NzI2IMBxwJSc
-	12S9STDR/5D1WBnIL/sGP1Q==
-X-Received: from wrwh4.prod.google.com ([2002:a5d:4fc4:0:b0:48d:edc0:5a37])
+        bh=d5lLZ92Gr0uQiL+nqhjrIBMtlmfer3YjYTC+Mpr8ndI=;
+        b=amlA5VrRz98lxDh2WgQCT8qGpze1hDO1TZDOLumBpsbZxo1nn7cJqv+/e1oD5erIZY
+         LCaZ0UJlZeJifX2t/9nmr9w+DZmNeVEBj6imqCS6id/V2nRQlezuZfUbmx2wCpvC7e5j
+         iv0bb30CzOxMA30iK34w3UeQs4SLHU4vp+Mkmdpe4wvMh/qOSt1pJhAt3Y7R68NjEMI/
+         8siy55qSck8PXmzju7i63xs8aSf3mWVLsurb2cPFsKx72AcL1SmhVxcqc3dAtbq5kKnB
+         R9lC8LSbABjTxsJD4PlnRMwmc1wJA0J4gx4FhGfXwF8yVhjy1xpahFRhFlmpKwriqw+f
+         F0PQ==
+X-Forwarded-Encrypted: i=1; AL+hErGOEsTjFPMI87XvXlDnc7gjglINyojObpeZdklIB9C9pzbzoXeeBJejuOd1deHPskIcpB7zs+4kh0zdSmhdcCAV@lists.infradead.org
+X-Gm-Message-State: APuU4Z/tCSmDG1VPKWTjeCwQ5R6/H1OQ+euywwMnPlszDy2edbjPwzwt
+	O/p95PA4IkdL6mj+qejp4G61561QLjV/K3XsxY+mDGJWwfTqZYL+Tu5QCOx/BPY0ZeN+baVlCJ0
+	3b97T1b7llRythY3Rw3+c2g==
+X-Received: from wmxt3-n1.prod.google.com ([2002:a05:600d:8643:10b0:4a1:810f:3937])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id ffacd0b85a97d-4c0a100dca2mr42401082f8f.43.1796298787862;
- Thu, 03 Dec 2026 03:53:07 -0800 (PST)
-Date: Thu,  3 Dec 2026 11:52:09 +0000
+ 2002:a05:600c:c84:b0:4a8:9a2f:d27 with SMTP id 5b1f17b1804b1-4bb8881f47emr883362595e9.25.1796298786919;
+ Thu, 03 Dec 2026 03:53:06 -0800 (PST)
+Date: Thu,  3 Dec 2026 11:52:08 +0000
 In-Reply-To: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203115209.1690207-25-vdonnefort@google.com>
-Subject: [PATCH v6 24/24] KVM: arm64: Stage-2 huge mappings for protected VMs
+Message-ID: <20261203115209.1690207-24-vdonnefort@google.com>
+Subject: [PATCH v6 23/24] KVM: arm64: Raise PKVM_HYP_REQ_SPLIT on guest to
+ host sharing
 From: Vincent Donnefort <vdonnefort@google.com>
 To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org
@@ -80,8 +81,8 @@ Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
 	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_035313_302061_355C0A0E 
-X-CRM114-Status: GOOD (  21.73  )
+X-CRM114-CacheID: sfid-20261203_035311_221812_7AB13D1B 
+X-CRM114-Status: GOOD (  14.24  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,267 +102,71 @@ X-Spam-Status: No, score=-26.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable PMD-sized stage-2 block mappings for protected VMs. This is
-possible whenever the stage-1 mapping allows it, that is, if it is
-itself backed by THPs.
+Pages shared by the guest with the host are annotated into the guest
+stage-2. If the shared page is backed by a huge mapping, we need to
+split it first.
 
-When a THP is found, an entire PMD_SIZE mapping is donated to the guest,
-unless it overlaps an existing mapping. The new PMD_SIZE mapping can
-only be broken down via the HVC __pkvm_host_split_guest() which the
-hypervisor can request with PKVM_HYP_REQ_SPLIT.
+Raise a PKVM_HYP_REQ_SPLIT for the host on the guest HVC MEM_SHARE, if a
+block exists (-E2BIG) and replay the HVC (by rewinding the ELR).
+
+As the guest HVC MEM_SHARE is single-page only, MEM_UNSHARE is ensured
+to find a PTE-level mapping and does not need to request a split.
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- arch/arm64/kvm/mmu.c  | 128 +++++++++++++++++++++++++++---------------
- arch/arm64/kvm/pkvm.c |  34 +++++++----
- 2 files changed, 104 insertions(+), 58 deletions(-)
+ arch/arm64/kvm/hyp/nvhe/pkvm.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..33cd54cee0e4 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1489,11 +1489,9 @@ static bool fault_supports_stage2_huge_mapping(const struct kvm_s2_fault_desc *s
- 	if (map_size == PAGE_SIZE)
- 		return true;
- 
--	/* pKVM only supports PMD_SIZE huge-mappings for non-protected VMs */
--	if (is_protected_kvm_enabled()) {
--		if (vcpu_is_protected(s2fd->vcpu) || map_size != PMD_SIZE)
--			return false;
--	}
-+	/* pKVM only supports PMD_SIZE huge-mappings */
-+	if (is_protected_kvm_enabled() && map_size != PMD_SIZE)
-+		return false;
- 
- 	size = memslot->npages * PAGE_SIZE;
- 
-@@ -1843,42 +1841,23 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
- 	return ret;
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index d92f4da1c180..b563100588b6 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -1169,16 +1169,34 @@ static u64 __pkvm_memshare_page_req(struct kvm_vcpu *vcpu, u64 ipa)
+ 	return ARM_EXCEPTION_TRAP;
  }
  
--static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+static int pkvm_pin_user_pages(const struct kvm_s2_fault_desc *s2fd,
-+			       struct kvm_s2_fault_vma_info *s2vi)
- {
- 	unsigned int flags = FOLL_HWPOISON | FOLL_LONGTERM | FOLL_WRITE;
--	struct kvm_s2_fault_vma_info s2vi = {};
--	struct kvm_vcpu *vcpu = s2fd->vcpu;
--	struct kvm_pgtable *pgt = s2fd->mmu->pgt;
--	struct mm_struct *mm = current->mm;
--	struct kvm *kvm = vcpu->kvm;
--	void *hyp_memcache;
--	int ret;
-+	long ret;
- 
--	hyp_memcache = get_mmu_memcache(vcpu);
--	ret = topup_mmu_memcache(s2fd->mmu, hyp_memcache);
--	if (ret)
--		return -ENOMEM;
--
--	ret = kvm_s2_fault_get_vma_info(s2fd, &s2vi);
-+	ret = kvm_s2_fault_get_vma_info(s2fd, s2vi);
- 	if (ret)
- 		return ret;
- 
--	ret = account_locked_vm(mm, 1, true);
--	if (ret)
--		return ret;
--
--	mmap_read_lock(mm);
--	ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
--	mmap_read_unlock(mm);
--
-+	ret = pin_user_pages_unlocked(s2fd->hva, 1, &s2vi->page, flags);
- 	if (ret == -EHWPOISON) {
- 		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
--		ret = 0;
--		goto dec_account;
-+		return ret;
- 	} else if (ret != 1) {
--		ret = -EFAULT;
--		goto dec_account;
--	} else if (!folio_test_swapbacked(page_folio(s2vi.page))) {
-+		return -EFAULT;
-+	} else if (!folio_test_swapbacked(page_folio(s2vi->page))) {
- 		/*
- 		 * We really can't deal with page-cache pages returned by GUP
- 		 * because (a) we may trigger writeback of a page for which we
-@@ -1893,26 +1872,83 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		 * pages backed by swap in the knowledge that the GUP pin will
- 		 * prevent try_to_unmap() from succeeding.
- 		 */
--		ret = -EIO;
--		goto unpin;
-+		unpin_user_page(s2vi->page);
-+		return -EIO;
- 	}
- 
--	write_lock(&kvm->mmu_lock);
--	ret = pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), PAGE_SIZE,
--				      page_to_phys(s2vi.page), KVM_PGTABLE_PROT_RWX,
--				      hyp_memcache, 0);
--	write_unlock(&kvm->mmu_lock);
--	if (ret) {
--		if (ret == -EAGAIN)
--			ret = 0;
--		goto unpin;
-+	s2vi->pfn = page_to_pfn(s2vi->page);
++static u64 pkvm_request_split(struct pkvm_hyp_vcpu *hyp_vcpu, u64 gfn, u64 nr_pages)
++{
++	struct pkvm_hyp_req *req = &hyp_vcpu->host_vcpu->arch.pkvm_hyp_req;
++	u64 elr;
 +
-+	ret = transparent_hugepage_adjust(s2fd, &s2vi->pfn, &s2vi->gfn);
-+	if (ret < 0) {
-+		unpin_user_page(s2vi->page);
-+		return ret;
- 	}
- 
-+	s2vi->vma_pagesize = ret;
++	req->type = PKVM_HYP_REQ_SPLIT;
++	req->split.gfn = ALIGN_DOWN(gfn, PMD_SIZE / PAGE_SIZE);
++	req->split.nr_pages = ALIGN(gfn + nr_pages, PMD_SIZE / PAGE_SIZE) - req->split.gfn;
 +
- 	return 0;
++	/* Rewind the ELR so we return to the HVC once the block is split */
++	elr = read_sysreg(elr_el2);
++	elr -= 4;
++	write_sysreg(elr, elr_el2);
++
++	return ARM_EXCEPTION_PKVM_HYP_REQ;
 +}
 +
-+static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+{
-+	struct kvm_s2_fault_vma_info s2vi = {};
-+	struct kvm_vcpu *vcpu = s2fd->vcpu;
-+	struct kvm_pgtable *pgt = s2fd->mmu->pgt;
-+	struct mm_struct *mm = current->mm;
-+	struct kvm *kvm = vcpu->kvm;
-+	void *hyp_memcache;
-+	u64 size;
-+	int ret;
-+
-+	hyp_memcache = get_mmu_memcache(vcpu);
-+	ret = topup_mmu_memcache(s2fd->mmu, hyp_memcache);
-+	if (ret)
-+		return -ENOMEM;
-+
-+	ret = pkvm_pin_user_pages(s2fd, &s2vi);
-+	if (ret == -EHWPOISON || ret == -EAGAIN)
-+		return 0;
-+	else if (ret)
-+		return ret;
-+
-+account:
-+	size = s2vi.vma_pagesize;
-+	ret = account_locked_vm(mm, size / PAGE_SIZE, true);
-+
-+retry:
-+	/* undo transparent_hugepage_adjust() and try again */
-+	if (ret && size > PAGE_SIZE) {
-+		s2vi.vma_pagesize = PAGE_SIZE;
-+		s2vi.gfn = gpa_to_gfn(s2fd->fault_ipa);
-+		s2vi.pfn = page_to_pfn(s2vi.page);
-+		goto account;
-+	}
-+
-+	if (ret)
-+		goto unpin;
-+
-+	kvm_fault_lock(kvm);
-+	if (mmu_invalidate_retry(kvm, s2vi.mmu_seq))
-+		ret = -EAGAIN;
-+	else
-+		ret = pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), size,
-+					      __pfn_to_phys(s2vi.pfn), KVM_PGTABLE_PROT_RWX,
-+					      hyp_memcache, 0);
-+	kvm_fault_unlock(kvm);
-+
-+	if (ret) {
-+		account_locked_vm(mm, size / PAGE_SIZE, false);
-+		if (ret == -E2BIG)
-+			goto retry;
-+	}
-+
- unpin:
--	unpin_user_page(s2vi.page);
--dec_account:
--	account_locked_vm(mm, 1, false);
-+	if (ret) {
-+		unpin_user_page(s2vi.page);
-+		if (ret == -EAGAIN)
-+			ret = 0;
-+	}
-+
- 	return ret;
- }
- 
-diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
-index edc5416bbd8a..0342f8e93b6d 100644
---- a/arch/arm64/kvm/pkvm.c
-+++ b/arch/arm64/kvm/pkvm.c
-@@ -577,9 +577,8 @@ static int __pkvm_pgtable_stage2_reclaim(struct kvm_pgtable *pgt, u64 start, u64
- 			continue;
- 
- 		page = pfn_to_page(mapping->pfn);
--		WARN_ON_ONCE(mapping->nr_pages != 1);
- 		unpin_user_pages_dirty_lock(&page, 1, true);
--		account_locked_vm(kvm->mm, 1, false);
-+		account_locked_vm(kvm->mm, mapping->nr_pages, false);
- 		pkvm_mapping_remove(mapping, &pgt->pkvm_mappings);
- 		kfree(mapping);
- 	}
-@@ -632,9 +631,17 @@ void pkvm_pgtable_stage2_destroy_pgd(struct kvm_pgtable *pgt)
- 	WARN_ON_ONCE(!RB_EMPTY_ROOT(&pgt->pkvm_mappings.rb_root));
- }
- 
-+/*
-+ * Return:
-+ *  0		- Mapping successfully installed.
-+ *  -EAGAIN	- Mapping already exists due to a concurrent vCPU fault race.
-+ *  -E2BIG	- Mapping overlaps an existing smaller one.
-+ *  -EFAULT	- Mapping overlaps an existing poisoned address.
-+ *  < 0		- Other negative error code on invalid arguments or HVC failure.
-+ */
- int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
--			   u64 phys, enum kvm_pgtable_prot prot,
--			   void *mc, enum kvm_pgtable_walk_flags flags)
-+			    u64 phys, enum kvm_pgtable_prot prot,
-+			    void *mc, enum kvm_pgtable_walk_flags flags)
+ static bool pkvm_memshare_call(u64 *ret, struct kvm_vcpu *vcpu, u64 *exit_code)
  {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
- 	struct pkvm_mapping *mapping = NULL;
-@@ -644,20 +651,22 @@ int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
- 	u64 end = addr + size;
- 	int ret;
+ 	struct pkvm_hyp_vcpu *hyp_vcpu;
+ 	u64 ipa = smccc_get_arg1(vcpu);
++	u64 gfn = hyp_phys_to_pfn(ipa);
  
--	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr | size)))
-+	if (WARN_ON_ONCE(!PAGE_ALIGNED(addr)))
-+		return -EINVAL;
-+
-+	if (WARN_ON_ONCE(size != PAGE_SIZE && size != PMD_SIZE))
- 		return -EINVAL;
+ 	if (!PAGE_ALIGNED(ipa))
+ 		goto out_guest;
  
- 	lockdep_assert_held_write(&kvm->mmu_lock);
- 	mapping = pkvm_mapping_iter_first(&pgt->pkvm_mappings, addr, end - 1);
+ 	hyp_vcpu = container_of(vcpu, struct pkvm_hyp_vcpu, vcpu);
+-	switch (__pkvm_guest_share_host(hyp_vcpu, hyp_phys_to_pfn(ipa), 1)) {
++	switch (__pkvm_guest_share_host(hyp_vcpu, gfn, 1)) {
+ 	case 0:
+ 		ret[0] = SMCCC_RET_SUCCESS;
+ 		goto out_guest;
+@@ -1189,6 +1207,9 @@ static bool pkvm_memshare_call(u64 *ret, struct kvm_vcpu *vcpu, u64 *exit_code)
+ 		 */
+ 		*exit_code = __pkvm_memshare_page_req(vcpu, ipa);
+ 		goto out_host;
++	case -E2BIG:
++		*exit_code = pkvm_request_split(hyp_vcpu, gfn, 1);
++		goto out_host;
+ 	}
  
- 	if (kvm_vm_is_protected(kvm)) {
--		/* Protected VMs are mapped using RWX page-granular mappings */
--		if (WARN_ON_ONCE(size != PAGE_SIZE))
--			return -EINVAL;
--
- 		if (WARN_ON_ONCE(prot != KVM_PGTABLE_PROT_RWX))
- 			return -EINVAL;
- 
-+		if (mapping && mapping->nr_pages == 1 && size > PAGE_SIZE)
-+			return -E2BIG;
-+
- 		/*
- 		 * We either raced with another vCPU or the guest PTE
- 		 * has been poisoned by an erroneous host access.
-@@ -667,10 +676,11 @@ int pkvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
- 			return ret ? -EFAULT : -EAGAIN;
- 		}
- 
--		ret = kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, 1);
-+		ret = kvm_call_hyp_nvhe(__pkvm_host_donate_guest, pfn, gfn, size / PAGE_SIZE);
-+
-+		/* Warn if -E2BIG is overloaded */
-+		WARN_ON_ONCE(ret == -E2BIG);
- 	} else {
--		if (WARN_ON_ONCE(size != PAGE_SIZE && size != PMD_SIZE))
--			return -EINVAL;
- 
- 		/*
- 		 * We either raced with another vCPU or we're changing between
+ out_guest:
 -- 
 2.56.1.911.g883d8bcb20-goog
 
