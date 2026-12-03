@@ -2,64 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAA9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF75E606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u3VJBu9C;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mnwcH3uN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cI+nZN3e;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VpVmygGg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
-	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2AKXYJXGp1AXD4Z2EdLUzwIJMdTT0vl7yTiwKNrMfZ0=; b=u3VJBu9C6RfPjG
-	mUckSnjDA+Cwz2q2QcsURbN6BflA76S5U+g0SFwF2Lo0PWHqBVAPFFJDYZiHGJbF/5zy3V1m9LQrt
-	LWj/EgRDuHOD0fBPPsEHLkTuA/TMf6Zzh2uuXuBSSugpmC0EQ3JNtn9NmQ1BOo5D6sBmorlFNKr8w
-	r3mxGlqf8kJYogzOPLwvmOgrz5KIEUW8oA5IZq0+C4+y9pfLTtzhsU7zZrMS7wqcsZxyoaJHkD1j2
-	q6pyC0yeu0Usiky/gY2mTqshszO6WIxb1h5DLaaC74oa6irYXpXhgSkoSfD6SrYTDajay5FO3XINi
-	bZzglOWbYDgc5rSwO1Zw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=50e5Z0V1MDOwFelPuD9wgXHYbgZG+8AHATGS9t3jUYs=; b=cI+nZN3eZ8h6pC
+	n6EqwRFTXCBp3XcHuESZeSetATzbRdCO49PU59JHKHsCatDYsoaWvlD4/l7+Mp5ja/0Uud+IUZ3Pw
+	c4aBmpg/ZUWmh1fCl7/loP7wFIGstVzOxDD/2zRGP22ysv+V5oyomCQs1B+QlvXN8iSpGwyN3+9//
+	miPb3OxmwcCHmEIb6b9OocbDLMaKg+ayILsRu3BKMUUp5c7TfaaXZP3j70tPV0rhMDnYIA2AW2Rae
+	uzHDhT61W3i2pjSH+AfdxfavnNqGn29Cfe/BsTHboux6Yse20Dm1jLz9Ao3hsT5iAF6FamqgMg+tz
+	r/rkJNLgR1eeBYkcoReg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ35b-0000000Dz9T-3q7y;
-	Thu, 03 Dec 2026 09:26:55 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ35H-0000000Dz13-3xJX
+	id 1xZ35N-0000000Dz4x-0S9D;
+	Thu, 03 Dec 2026 09:26:41 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ35B-0000000Dz10-3wB8
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 09:26:40 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A122B1516;
-	Thu,  3 Dec 2026 01:26:25 -0800 (PST)
-Received: from [10.211.55.3] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4BD273F7D8;
-	Thu,  3 Dec 2026 01:26:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796289988; bh=1RiMRKI1UG8xYNkSfmWS/GoZlD3vVfNd72EaW3NtK8Y=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=mnwcH3uNgRtIqFtg+EcC87Xz2d7x5lfFlPiHoE0bNdIhULVmhcVdISfGtmZ7tzC3a
-	 0ATPHj3AvylWvKeCbMrh4EUvNfLpD493MpM6r94Q74lJQYVvTprhojCef2WHUs8tW8
-	 mgxN1EtFQ/ebdL8nNI/ooQUHHtxFL5A9Oe6ZSJlM=
-Message-ID: <69a5e5d5-359a-48e3-8473-22741f7ec42b@arm.com>
-Date: Thu, 3 Dec 2026 09:26:24 +0000
+	Thu, 03 Dec 2026 09:26:39 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c50e26763a4so1455892066b.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 01:26:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796289988; x=1796894788; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=50e5Z0V1MDOwFelPuD9wgXHYbgZG+8AHATGS9t3jUYs=;
+        b=VpVmygGg+QZzW7zDTeOWGZOQaIV926PhR07y4FuhT0EtMg9sBpjCdnn1q4+hcC1IJs
+         XFZo7H43ClmsSCqCHxx7JozLT6RfnmmTVk5y2wUdbw6oHujmPDoc2V6SM5hqHy/IdCe2
+         S2mdfSBnFF//Uq42JTaR3bnbMhRyhethPad85fAlMx8R/z8hda2zGP9ZqxmBRWXxL4T+
+         DVejJP1Ou7GrDCGRSvf3jByaPg98/cxWhosnxuypay1MA3rdNRZNPWCs0EW8ChKEXQnq
+         RQ+GIrz1SmWISthgHzvOsFl6cq5XB8iKZxs8r8zn7EKNrcGff665+b4ITwS5HRFf05AA
+         DQxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289988; x=1796894788;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50e5Z0V1MDOwFelPuD9wgXHYbgZG+8AHATGS9t3jUYs=;
+        b=sV/WEcp7/Vpca2bqvNTSyj8/oZwMByBCm3XXiHxPw3Kjkg6vfiuABfpdOYKHEZpLLK
+         RozXmbCUNEv/bUkbPNsp8C530VjzRiqn02smxO4zD7wdiSsVZmx2uIxg+CGbRBWDgWbX
+         TNB0DUcuoX8RRSsPDJXeyP33SmJP/NMr72cFuCLiwIm6rlfNhPTOSR+FjuMSK2k/12IO
+         QXQIIqb/py/PoL2hoTBvEX2luVzJgPrjg73woisTBYnlkN4Oru9JjPnYtct+OvrjEJOY
+         xTXm6IiNFieUHEeb75mfiKjKTCuORJrtPbuy1LYDRXo3xWq1qhQ9OhB6UWtYtGmHLbEc
+         eOkA==
+X-Forwarded-Encrypted: i=1; AL+hErHmZdn0viWAYKX4Q5r0E/zbKXy33Iu4CbIHmb1Ea30scFPbgQAhD84Ice//1Budh6DtzNq7npnSJZ6RXEut24gT@lists.infradead.org
+X-Gm-Message-State: APuU4Z9Lv6m9b2Ij+Ly0FfOdVvNSkZajgRBLa6t0ohYtwnTCE1raVnTY
+	/lbT/Lt5800gssR4RTgWGyU275mNEekhXiwYvg/IjqhjKZ+kUmPx0+rHF32BOQudQsk=
+X-Gm-Gg: AZFdTZeN5O7CEdOAKd1yHmMZ3THA4+7yja+Fc7c82CHT1zruZWONhgQZyJ0ckrbTFcC
+	2WWJW5hwA4XIXi+bJWGO7uPAo2jcVGJedUM9CXiVWstAK2IBQ0niolApC9VJ+45KPiaB7kYUBcI
+	C7DOsfcJFJ5v0OmpzEr1+AGGgX1vlVmEEUz0j3xv5yp5bmNUcnK3/gTMeeGG2coGzUYK+fQck0r
+	oQE96dyMmy5pVGnBsWeas93jMvzndh7BCS1MpzRXqv9sEnHSTtOIAeYE7zvNfNaRR6UfKwWWACT
+	lmzFHL1UJ5Q/AuFn7YgJbFnHPpSwyy4ZyRmm3LPQ7XJdKj+B0KWo+CjEWN/j07WyPI1VOzJf6zu
+	NZUah68kCLTr7ZqzqxT95k7QfD5TqVqUTySLV9/axWUVIS0XgAdgsCxVJaWhBfNgz/J2olvKmzG
+	dZDlLcMHEogAeD8UCZNDVcPON0oaQEkASKl2QqI0LDCriqEmd1AGYOYo70ACqXTOYIHVn1yFMl4
+	iA9Vr3Eu7LeZ3nKrFcGhNGDXoQy84WQEGLtUpFfNy0ZBUoY4+UA259davzTOFBRFUZf3tYsps6I
+	g6aWLNu2t80+4YDHVfWi7gKRryXY31UVdBpNNNJuwL9oskE9
+X-Received: by 2002:a17:907:7f91:b0:c50:c04d:cbb4 with SMTP id a640c23a62f3a-c513ac9f641mr3675407066b.43.1796289987841;
+        Thu, 03 Dec 2026 01:26:27 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae68788sm1447984366b.29.2026.12.03.01.26.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:26:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH v4] arm_mpam: resctrl: Use the domain's counter ID
-To: Jinjie Ruan <ruanjinjie@huawei.com>, james.morse@arm.com,
- reinette.chatre@intel.com, fenghuay@nvidia.com, jic23@kernel.org,
- will@kernel.org, tan.shaopeng@jp.fujitsu.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261124074552.1701376-1-ruanjinjie@huawei.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <20261124074552.1701376-1-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v9 0/2] Add Amlogic S4 audio clock controller support.
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jiebing Chen <jiebing.chen@amlogic.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-clk@vger.kernel.org, jian.xu@amlogic.com, shuai.li@amlogic.com, 
+ zhe.wang@amlogic.com, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+In-Reply-To: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+Date: Thu, 03 Dec 2026 10:26:26 +0100
+Message-Id: <179628998637.3767986.5122953518460303253.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5608; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=9UStglag9yUrT2BXwndw0tuf3fJlIZh5IMiGjH0gsXQ=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCpof0819rd7npHFnXG6MyZ/HJo01s5rUWyaJMb9oZD
+ m948+9iRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACZSwMfI8Dl4UaqfplnRk/Xp
+ RWIGKXMOrTPkryxKnxXGcEwj69kibkaGXk/Pvhdb/6RFZmeG/VPxNed/PvmL82cntc+cpgU3Liz
+ kAQA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_012636_126351_6E3C98F4 
-X-CRM114-Status: GOOD (  31.79  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261203_012636_038788_1153F9BB 
+X-CRM114-Status: GOOD (  26.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,206 +121,114 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jinjie,
-
-On 24/11/2026 07:45, Jinjie Ruan wrote:
-> resctrl assigns MBM counters per domain: mbm_L3_assignments takes a
-> domain ID, a group can have a counter in one domain and none in
-> another, and resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
-> are given the counter to use.
+On 2026-12-01 11:14 +0800, Jiebing Chen wrote:
+> S4 uses the existing AXG audio clock driver and reuses the SM1 and
+> G12A clock hardware. Pad clock and data selection is done by pinmux,
+> so those pad clocks are not registered. The controller has an internal
+> reset line, like G12A and SM1, and an audio power domain that must be
+> enabled before use. The new compatible is amlogic,s4-audio-clkc;
+> power-domains is required for S4 and forbidden for the other
+> compatibles. 
 > 
-> The driver ignores that counter and looks the monitor up in
-> mbwu_idx_to_mon[], indexed by CLOSID and RMID.
-> resctrl_arch_config_cntr() fills that array without looking at the
-> domain, so each group has one monitor for the whole resource.
-> Whichever assignment is written last selects the monitor the group
-> reads in every domain.
-> 
-> For example, with the counter ID each group uses for mbm_total_bytes
-> on each domain and "_" for none:
-> 
->                                 domain 0         domain 1
->   mount, mkdir g1               default=0 g1=1   default=0 g1=1
->   unassign both on domain 1     default=0 g1=1   default=_ g1=_
->   assign g1 on domain 1         default=0 g1=1   default=_ g1=0
-> 
-> g1 is assigned the lowest free counter on domain 1, counter 0. That
-> assignment is the last one written for g1, so it selects the monitor
-> g1 reads in every domain. On domain 0, g1 uses counter 1, but reads
-> the monitor of counter 0:
-> 
->                       counter whose monitor is read on domain 0
->                       default      g1
->   expected            0            1
->   actual              0            0
-
-I'd like to assess how serious a problem this is. Have you seen this on real hardware? The only system that I have
-access to with exposed bandwidth counters and multiple domains only has a single counter on each domain and so rather
-than seeing incorrect counts I see a counter being unexpectedly Unassigned.
-
-Thanks,
-
-BEn
-
-> 
-> That is the default group's monitor.
-> 
-> Translate the counter ID with assigned_counters[], which maps a counter
-> ID to a monitor of the class and is valid in every domain.
-> 
-> mbwu_idx_to_mon[] is left alone: resctrl_arch_config_cntr() still fills
-> it, but the read and reset paths no longer consult it, and a future
-> default mbm_assign_mode may use the array, so removing it can be
-> considered separately. Unassigning a counter now resets its monitor,
-> where before the lookup made the reset a no-op; the monitor is reset
-> again when the counter is next assigned.
-> 
-> Fixes: a5ff6ef2d73e ("arm_mpam: resctrl: Add resctrl_arch_cntr_read() & resctrl_arch_reset_cntr()")
-> Suggested-by: Ben Horgan <ben.horgan@arm.com>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Cc: <stable@vger.kernel.org>
+> Signed-off-by: jiebing chen <jiebing.chen@amlogic.com>
 > ---
-> v4:
-> - Rename: mon_for_cntr() -> mon_idx_from_cntr_id(), and drop the comment. (Ben)
-> - Add is_cntr parameter to make read_mon_cdp_safe() and
->   reset_mon_cdp_safe() the same pattern. (Ben)
-> - v3: https://lore.kernel.org/all/20261118125417.671859-1-ruanjinjie@huawei.com/
-> v3:
-> - Keep mbwu_idx_to_mon[] and remove the cleanup. (Ben)
-> - Split out as a mpam seperate patch.
-> - Remove unnessary stable version.
-> - v2: https://lore.kernel.org/all/20261113083506.4129060-2-ruanjinjie@huawei.com/
-> ---
->  drivers/resctrl/mpam_resctrl.c | 49 ++++++++++++++++++++++++++--------
->  1 file changed, 38 insertions(+), 11 deletions(-)
+> Changes in v9:
+> - Separate out the clk-related patches for independent submission. .
+> - Link to v8: https://patch.msgid.link/20261110-audio_drvier-v8-0-1489241e4c83@amlogic.com
 > 
-> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-> index 8e9d5c68c2c1..a81adb1b1bfc 100644
-> --- a/drivers/resctrl/mpam_resctrl.c
-> +++ b/drivers/resctrl/mpam_resctrl.c
-> @@ -463,6 +463,14 @@ void resctrl_arch_mon_ctx_free(struct rdt_resource *r,
->  	resctrl_arch_mon_ctx_free_no_wait(evtid, mon_idx);
->  }
->  
-> +static int mon_idx_from_cntr_id(struct mpam_resctrl_mon *mon, int cntr_id,
-> +			enum resctrl_conf_type cdp_type)
-> +{
-> +	u32 idx = resctrl_get_config_index(cntr_id, cdp_type);
-> +
-> +	return mon->assigned_counters[idx];
-> +}
-> +
->  static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
->  		      enum mpam_device_features mon_type,
->  		      int mon_idx,
-> @@ -500,19 +508,25 @@ static int __read_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_c
->  }
->  
->  static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
-> -			     enum mpam_device_features mon_type,
-> +			     enum mpam_device_features mon_type, bool is_cntr,
->  			     int mon_idx, u32 closid, u32 rmid, u64 *val)
->  {
->  	if (cdp_enabled) {
-> +		int code_idx = mon_idx, data_idx = mon_idx;
->  		u64 code_val = 0, data_val = 0;
->  		int err;
->  
-> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
-> +		if (is_cntr) {
-> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
-> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
-> +		}
-> +
-> +		err = __read_mon(mon, mon_comp, mon_type, code_idx,
->  				 CDP_CODE, closid, rmid, &code_val);
->  		if (err)
->  			return err;
->  
-> -		err = __read_mon(mon, mon_comp, mon_type, mon_idx,
-> +		err = __read_mon(mon, mon_comp, mon_type, data_idx,
->  				 CDP_DATA, closid, rmid, &data_val);
->  		if (err)
->  			return err;
-> @@ -521,6 +535,9 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
->  		return 0;
->  	}
->  
-> +	if (is_cntr)
-> +		mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
-> +
->  	return __read_mon(mon, mon_comp, mon_type, mon_idx,
->  			  CDP_NONE, closid, rmid, val);
->  }
-> @@ -552,13 +569,13 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
->  
->  	mon_type = mpam_feat_msmon_csu;
->  
-> -	return read_mon_cdp_safe(mon, mon_comp, mon_type, mon_idx,
-> +	return read_mon_cdp_safe(mon, mon_comp, mon_type, false, mon_idx,
->  				 closid, rmid, val);
->  }
->  
->  /* MBWU counters when in ABMC mode */
->  int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
-> -			   u32 closid, u32 rmid, int mon_idx,
-> +			   u32 closid, u32 rmid, int cntr_id,
->  			   enum resctrl_event_id eventid, u64 *val)
->  {
->  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
-> @@ -574,8 +591,8 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
->  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
->  	mon_comp = l3_dom->mon_comp[eventid];
->  
-> -	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
-> -				 USE_PRE_ALLOCATED, closid, rmid, val);
-> +	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu, true,
-> +				 cntr_id, closid, rmid, val);
->  }
->  
->  static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
-> @@ -603,12 +620,22 @@ static void __reset_mon(struct mpam_resctrl_mon *mon, struct mpam_component *mon
->  }
->  
->  static void reset_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component *mon_comp,
-> -			       int mon_idx, u32 closid, u32 rmid)
-> +			       bool is_cntr, int mon_idx, u32 closid, u32 rmid)
->  {
->  	if (cdp_enabled) {
-> -		__reset_mon(mon, mon_comp, mon_idx, CDP_CODE, closid, rmid);
-> -		__reset_mon(mon, mon_comp, mon_idx, CDP_DATA, closid, rmid);
-> +		int code_idx = mon_idx, data_idx = mon_idx;
-> +
-> +		if (is_cntr) {
-> +			code_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_CODE);
-> +			data_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_DATA);
-> +		}
-> +
-> +		__reset_mon(mon, mon_comp, code_idx, CDP_CODE, closid, rmid);
-> +		__reset_mon(mon, mon_comp, data_idx, CDP_DATA, closid, rmid);
->  	} else {
-> +		if (is_cntr)
-> +			mon_idx = mon_idx_from_cntr_id(mon, mon_idx, CDP_NONE);
-> +
->  		__reset_mon(mon, mon_comp, mon_idx, CDP_NONE, closid, rmid);
->  	}
->  }
-> @@ -631,7 +658,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
->  	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
->  	mon_comp = l3_dom->mon_comp[eventid];
->  
-> -	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
-> +	reset_mon_cdp_safe(mon, mon_comp, true, cntr_id, closid, rmid);
->  }
->  
->  /*
+> Changes in v8: 
+> - The S4 clock-enable macros now have an _S4 suffix, and S4 uses its own source mux at the correct bit instead of the SM1 one.
+> - Align the new CTRL0_BCLK_ENABLE_SHIFT and CTRL0_MCLK_ENABLE_SHIFT macros with the existing style: two spaces after #define, 
+>   and the values lined up with the other CTRL0_* macros.
+> - Rename the DAPM supplies from I2S BCLK Gate and I2S MCLK Gate to I2S BCLK EN and I2S MCLK EN.
+> - Connect both clock supplies directly to OUT EN. They are no longer chained, so the audio path does not pass through them. 
+>   OUT EN enables BCLK and MCLK when it is powered on. The audio path remains IN -> SRC -> OUT EN -> OUT Capture.
+> - 5 V regulator. Drop regulator-boot-on and regulator-always-on from vcc5v_reg. It stays the amplifier VCC-supply and is enabled only when the amplifier is in use.
+> - Unused codec. Remove the dmics node. Nothing referenced it.
+> - Amplifier name. Change sound-name-prefix from 10U2 to Analog_PA, and update the audio-routing entries to Analog_PA INL, 
+>   Analog_PA INR, Analog_PA OUTL, and Analog_PA OUTR.
+> - 64 kHz clocks. Keep CLKID_HIFI_PLL at 1179648000 for the 48 kHz family and CLKID_MPLL0 at 270950400 for the 44.1 kHz family. Add CLKID_MPLL1 at 393216000 for the 64 kHz family.
+> - Coaxial SPDIF output. Add spdif_out_h_pins in meson-s4.dtsi. GPIOH_4 is muxed as spdif_out_h / spdif_out, with a 3 mA drive and the bias disabled. 
+>   &spdifout_a uses that pinctrl so the coaxial output can be enabled.
+> - Disabled by default. Mark the audio controllers, the audio clock controller, and the audio arbiter as status = "disabled" in meson-s4.dtsi. AQ222 enables only the instances it uses.
+> - Codec supply. Move AVDD-supply = <&vddio_ao1v8> out of the SoC dtsi and onto the board-level &acodec node.
+> - Add the missing blank lines after the new power-domains property and after the new allOf conditional block.
+> - Link to v7: https://patch.msgid.link/20261021-audio_drvier-v7-0-2b9aeae9cb8a@amlogic.com
+> 
+> Changes in v7:
+> - Use the supply widget to manage the tocodec clock enable signal.
+> - Remove redundant MPLL frequencies.
+> - Fixed dt_binding warning
+> - Link to v6: https://lore.kernel.org/r/20260126-audio_drvier-v6-0-99e350855bc2@amlogic.com
+> 
+> Changes in v6:
+> - Fix the problem of string for Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+> - Remove clock pad register, and it will be submitted as an independent patch.
+> - Redescribe sound/soc/meson/g12a-toacodec.c
+> - Link to v5: https://lore.kernel.org/r/20250710-audio_drvier-v5-0-d4155f1e7464@amlogic.com
+> 
+> Changes in v5:
+> - Fix warning Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yam when make dt_binding_check
+> - The audio reg is mounted below the APB bus in dts file.
+> - Deal with pad clock in a distinct controller.
+> - Fix warning for sound/soc/meson/g12a-toacodec.c
+> - Link to v4: https://lore.kernel.org/r/20250319-audio_drvier-v4-0-686867fad719@amlogic.com
+> 
+> Changes in v4:
+> - fix dtb check warning 
+> - add maxItems of power domain for dt-bindings
+> - fixed audio clock pads regmap base and reg offset 
+> - use dapm widget to control tocodec bclk and mclk enable
+> - Link to v3: https://lore.kernel.org/r/20250228-audio_drvier-v3-0-dbfd30507e4c@amlogic.com
+> 
+> Changes in v3:
+> - remove g12a tocodec switch event
+> - Modify the incorrect title for dt-bindings
+> - Link to v2: https://lore.kernel.org/r/20250214-audio_drvier-v2-0-37881fa37c9e@amlogic.com
+> 
+> Changes in v2:
+> - remove tdm pad control and change tocodec base on g12a
+> - change hifipll rate to support 24bit
+> - add s4 audio clock
+> - Link to v1: https://lore.kernel.org/r/20250113-audio_drvier-v1-0-8c14770f38a0@amlogic.com
+> 
+> To: Neil Armstrong <neil.armstrong@linaro.org>
+> To: Jerome Brunet <jbrunet@baylibre.com>
+> To: Michael Turquette <mturquette@baylibre.com>
+> To: Stephen Boyd <sboyd@kernel.org>
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Liam Girdwood <lgirdwood@gmail.com>
+> To: Mark Brown <broonie@kernel.org>
+> To: Jaroslav Kysela <perex@perex.cz>
+> To: Takashi Iwai <tiwai@suse.com>
+> To: Kevin Hilman <khilman@baylibre.com>
+> To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Cc: linux-amlogic@lists.infradead.org
+> Cc: linux-clk@vger.kernel.org
+> Cc: devicetree@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-sound@vger.kernel.org
+> Cc: linux-arm-kernel@lists.infradead.org
+> 
+> ---
+> Jiebing Chen (2):
+>       clk: meson: axg_audio: add S4 support
+>       dt-bindings: clock: meson: Add audio power domain for S4 soc
+
+Please check Documentation/devicetree/bindings/submitting-patches.rst,
+bindings comes first. I've re-ordered while applying.
+
+-- 
+Jerome
 
 
