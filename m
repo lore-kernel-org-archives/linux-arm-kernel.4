@@ -2,118 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB310606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:46:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE70606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:46:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EnoSfTZu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X79wESDW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I3ATxuyk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YA07uFfE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=; b=EnoSfTZuM0+tOl
-	Dk4XIsXmbg73k/Ems729gE5lkhsE9kIEAUy2mpystjwmlL2+Y0GlUdTDYA16yAnUFF6xRUaffiaDd
-	aCKI5aRKqNSTnDtYHZnsAWm5rDkSSmudKcMwDAf2pTksxUuj3nGUQ2aWLPXbvXoqqrdD0VgTp6KMS
-	XHoQ0NEtyh39YV3pcBz17bks9jlLasWISyp5htx5shrDFgkLsqpWbspF2AQvYETE4jOeFpf7G3RaJ
-	dIwnfFwzEobOytHCyXIkQ8kJNl8e3W9jeJEznSQqTTvICN4oxf+AZRJ8vFvs/1yVhCrHWcrjwBc4r
-	mqtK3AhqzhY0U1jKdpzg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=iRg3d73rYHgiEb9FJsBgCzwSn03XnR5O/spiSxvjHug=; b=I3ATxuykdXG/DGQE6t6o13xbed
+	tZwXsihv5uW9nE+nEo3NvLt3FuOEkXGIo84m/EmR3IqlELPf2IXcpk+9BAoevHzFW1aXUUSY0VRlO
+	AxbVg+NcnfSV6v5vRcgdPVoWtsDupxzcJTfAoiqJs6QlfOAJS3D/O3c7C1PGN4UuNXAqvRMVEk6Xw
+	33019q+/F30M6eSyEcSFHxg400ljRglxS2qvS9GvTngAwDSZ3unQnk8L6eK7nK2Xu3gYv8t2Ut5rB
+	RDQCln4V1pIJCqGwOg0ddezfWEQUaMeQCNKNBK1Zqt5E/9nD/vjgpcH1LJzs9zevAHJ0HLFQjuuBj
+	Fgnt3kfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3O6-0000000E2Py-3tTQ;
-	Thu, 03 Dec 2026 09:46:02 +0000
-Received: from mail-qt1-x831.google.com ([2607:f8b0:4864:20::831])
+	id 1xZ3Ok-0000000E2Xs-0tWQ;
+	Thu, 03 Dec 2026 09:46:42 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3Ny-0000000E2OV-0pqi
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 09:45:58 +0000
-Received: by mail-qt1-x831.google.com with SMTP id d75a77b69052e-55c48582654so153605871cf.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 01:45:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796291153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BZc/aFYkgPeZb4yfqpwoTp1HO93r6S0xs2EEqtbZNf6xgtckN2jPNmwH63a3HnNL4H
-         /pkyukO7scx9zO2wtXvUfKYvFNAJhp/tm9DR1xcIaH72jXQnxCAJWU5NT85SRJcna5c7
-         yKw4q3F5PTq9pLpW8DkYotsB+3Gl3ZRcTf0cSsvQBZOdVV2zvfzlcvewSDzwoelaQYX1
-         7iKNtD3FYn0cpSdAu9BPr/5IsESrtvHUoKT4xmLz4o32fy8USYYhV4zI2E5VMKwMerBn
-         t1wuJvY0yWNwNdYhDaNQ4o8q3adr56b77dCRvG8l+WZHT3qZkTmQszzDONt18ypx1E0A
-         I70w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-        fh=6GEtLStt9uJ2LzU/Typ2YaXhLuspjvd3WTefGITTJMU=;
-        b=iBkXazY8ebi+ZYn+FN88oT3zCvjCLYHJc9tP814hDLi60Y0epuLuaIhrfYkPgTBr1d
-         eSTjuX8klMyzhDfE+H1wugri0/PUNbu0g9XZITgGZoAXlraRysUk0X34PtBHhOlRWWt1
-         Z+Ki6DJV3PHPYo4n2ynzltFNnZH2w6Mxdu7GAe/rtiOcLQFKzr4/9Xfe8m0O705qFUf5
-         Monlvya5jX0ZUfIxmR++QxPXEhfkQlrLeVhgLVTYaDANrSxSHbran1pnEx8dZmQUav5M
-         DSpDR1RNCnZ1HxZ+9+4aFNvjH2VbQFg0D+9s8giTYSF3Rrn5ly5+KeWtcZuOZvvIr8cq
-         PLEw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796291153; x=1796895953; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-        b=X79wESDW5VFhmLVOmbl6AjVRyt0ZJEgCnxMlep1QqFqykrR5cHw4M1a2QzEKnXdLMb
-         1iB8SbM+zvPFC6qYh+ab6wAJ3KUSBzzP6/JCgwgT1yQUYoah8XF/A4LWOFb7NuMJz0U2
-         xK9riOpnI2psIxkkHgkvqJEi4VYA1oKS+ISJeshN2EZD1vAngSxF+nGNXkWX2zi3+8cT
-         mmSw4C7UHK7tosC/KRdr8XADrFgc++9xyRSChdzE1rIC1n5koH+lTS1XHDGV6qwxu/ef
-         v13px48lpYogGIAUeV/7GqwZfuIkMuLJkxqLK+LPYpWKy6EEHuZowMj6W7tgBjvwF42K
-         VJPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291153; x=1796895953;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2g1zq2pj/4D4nzouBhwIMU/qQIvpxzjGx5KfTtjCAtA=;
-        b=hIa04X/VQaNKJ3IopJnSzzoEgvhZmW9oN1zWha6eV422dR8sREjprdGcjJnLoaGhVi
-         uTJFZm8YrpRB6tuZACm2t5IHA/watKywJ8vhYPXJfFhbMMMVlUIxyqsQjqktSikCbXYA
-         R5yaEnbjU/yaDfT+ex3ebvkGJ7CiVJ/rrReDwSdSglluDHFJf8ME7PPleBFaDSwMT7fx
-         hb/0H9CK0ukIN7vjGfBKbf2+5DN4bls6BUcL07wAKqRvmO8KKSDlIiBSIalCn7VhQdn7
-         1v8x2kLogSo16xL9Mc1mnr0vXqGbfdmkBMii+rW4oT65NMYgisbOTSaxv58OUEerEchH
-         BSAw==
-X-Forwarded-Encrypted: i=1; AL+hErGzqjZZ26Rkxn6IK6A5hx6cWQWXCoNvPDccbX1mo4OipDkZRIqOyaVK4OXynFR+iIQbbDU8GfB+vkzJTAo4H1wK@lists.infradead.org
-X-Gm-Message-State: APuU4Z/9S5LFxicIcMdEUhrWiJGivSEDokqKUOBcbifhDzx0mR1rtgv3
-	O9V39Pe96I/DY+pYbHZezcdFHR0udtYxM660XDZEGQgH42T4qrPGwgEiXRUwD2bZs8bGx0dga/5
-	BkvCl3j4Iq3PqZMAtzWO0BLlxRS9W0io=
-X-Gm-Gg: AZFdTZdedmzGUq3mlFEtiVispg/dPwbh5T++dm71U7MrhfAzRl0SfvnIGFsM66uBTvO
-	O8AfQrH5D9J4vMz8SNIF3jUU7RUA1dXFne5sIo5PRgjGt4alVXJtTXgCcQ0SQiZIFGJKgPbpPJx
-	RS50IVx8GJ3nf1Lm3PyEQKzu0KmlHn4bmpFY4FFNS37WVd6DF9J6vw/3n3lb4+6KYdsJAOX5qTP
-	qV9/+JIGiFRwnDZbFEZp0cOKx/9A7HBGZ1cAf6p+MTSPD6EieEmAHNtVngS+Kv1Bs5ggj9PHxgH
-	kWRuWCnk2tEcXXJcweFSey+rcoEYF2j5RrgFV54nyoWsgLWfXiWh8Xq8qwz8tUgSjOK0Nv1iuC6
-	vr2Rg8zDPRRe4W3ETEWcrgGeRKO7Bs7R9e26MsnpUe1yufF0RFl/cLTtRDQ==
-X-Received: by 2002:a05:622a:410b:b0:535:157b:ea22 with SMTP id
- d75a77b69052e-55d76ac5e33mr745111681cf.40.1796291152805; Thu, 03 Dec 2026
- 01:45:52 -0800 (PST)
+	id 1xZ3Og-0000000E2WE-1T0F;
+	Thu, 03 Dec 2026 09:46:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D45D5413F0;
+	Thu,  3 Dec 2026 09:46:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77DB91F0089B;
+	Thu,  3 Dec 2026 09:46:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796291197;
+	bh=iRg3d73rYHgiEb9FJsBgCzwSn03XnR5O/spiSxvjHug=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YA07uFfEmESzuUB7Fle9klWbJ5Qw4Z+XDBaE8X/HiOWLBhcxubc5Bhh8onwP3IelX
+	 RzdtkRnulUna1aknSdPhCyJ9nOOMgSGdeeOd4T780UfzhdUJq2WjVSL1DWGmhIsdN2
+	 a2M3kS3SY+tnYAdvo3E2FfOcM3TnZpVNyXGO00YsFDvkrLPiVKriHHu0iKb7PsBMiy
+	 qFfTM0qTWLf72MM25k4/gFc9kNmV4gbw6m+JdG4rZ8YBs45Ajl/757eRSpAE6Zm2rw
+	 4oyKMq3Z7VNxdNf7NNf/h5GcYbV4QFFxNVkE+exeP4OnwWlvv0Q11gGI7R1GhVIBuE
+	 RpubcE8QUCHQg==
+Subject: Re: [PATCH net-next v14 1/6] net: wwan: t9xx: Add PCIe core
+From: netdev-bot+sashiko@kernel.org
+To: jackbb_wu@compal.com
+Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
+ johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, wen-zhi.huang@mediatek.com,
+ shi-wei.yeh@mediatek.com, Minano.tseng@mediatek.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, robert_yu@compal.com, Jeff_Chang@compal.com,
+ edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Date: Thu, 03 Dec 2026 09:46:36 +0000
+Message-ID: <179629119600.3146.12340573869676520153@kernel.org>
+In-Reply-To: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
+References: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201091256.3000677-1-zxyan0222@gmail.com> <179628935561.3146.10251855086500360375@kernel.org>
-In-Reply-To: <179628935561.3146.10251855086500360375@kernel.org>
-From: zhu xin <zxyan0222@gmail.com>
-Date: Thu, 3 Dec 2026 17:45:41 +0800
-X-Gm-Features: Aa3M54r8u6G-kQmkJtVfDzoOQpZ9jA1LCTsE387cNtID0tL8LCiHG8UbWAWeN5A
-Message-ID: <CAP7veT+axfduatj=4VHHNeeGbB=iJ+CL1i4fnJ0UTpkgWPt4KA@mail.gmail.com>
-Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org, 
-	andrew+netdev@lunn.ch, Jose.Abreu@synopsys.com, mcoquelin.stm32@gmail.com, 
-	alexandre.torgue@foss.st.com, bigeasy@linutronix.de, clrkwllms@kernel.org, 
-	rostedt@goodmis.org, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
-	john.fastabend@gmail.com, sdf@fomichev.me, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_014556_536294_CD097D58 
-X-CRM114-Status: GOOD (  38.45  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,217 +74,235 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On Thu, Dec 3, 2026 at 5:15=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 (1) =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] A fatal error raised during the reset window can now be
->   consumed and its reset request silently dropped.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-This is a known trade-off of removing STMMAC_DOWN.  For a persistent
-fault, the next error re-asserts the status and re-queues the service
-task, so the device recovers; only a single fault landing exactly in the
-narrow request_irq()..clear_bit(STMMAC_SERVICE_SCHED) window would strand
-the request, leaving the device down (not a panic) until a link event or
-an down/up.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The alternative fixes make it worse: re-checking STMMAC_RESET_REQUESTED
-and re-queuing the work (or clearing STMMAC_SERVICE_SCHED before the
-reset) turns a persistent fault into back-to-back dev_close()/dev_open()
-cycles that hold rtnl_lock across synchronize_net() almost continuously.
-The dropped-request window above is a much smaller cost than that.
+- [Medium] After MRST._RST succeeds, mtk_pci_remove()
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1004-1029) polls PCI_COMMAND via…
+- [Low] In mtk_pci_remove() (drivers/net/wwan/t9xx/pcie/mtk_pci.c), the
+  branch `else if (!mtk_pci_link_check(mdev))` is the 'PLDR failed and…
+- [Low] mtk_pci_hold_active()
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:645-660) sets FORCE_MAC_ACTIVE…
+- [Low] mtk_pci_err_handler
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1053-1055) provides only…
 
->
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but it can cause a
->   hang or use-after-free on driver removal.
+--
 
-Since it's orthogonal to the interrupt-storm fix here, I'd rather address
-it in a separate patch than fold it into this one.
+net: wwan: t9xx: Add PCIe core
 
-Thanks,
-Zxyan
+This commit adds the PCIe core of the MediaTek T9xx 5G WWAN modem driver.
+It covers probe and removal, MSI-X setup, the MHCCIF event channels and
+reset doorbell, and the register and interrupt helpers. Probe holds the
+device out of its low-power states. Removal and kexec shutdown reset the
+modem through ACPI MRST._RST, or the MHCCIF doorbell if that fails, and
+then restore config space.
 
->
-> --
->
-> net: stmmac: remove STMMAC_DOWN
->
-> This patch removes the STMMAC_DOWN state bit. That bit was only ever set
-> inside stmmac_reset_subtask(), around dev_close()/dev_open(). The interru=
-pt
-> handlers no longer return early during the reset window, and
-> stmmac_xdp_xmit() and stmmac_xsk_wakeup() test STMMAC_RESETING instead.
->
-> Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@un=
-isoc.com/
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index a685ce4638f61..7f7be965604e0 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -337,8 +337,7 @@ static void stmmac_enable_all_queues(struct stmmac_=
-priv *priv)
-> >
-> >  static void stmmac_service_event_schedule(struct stmmac_priv *priv)
-> >  {
-> > -     if (!test_bit(STMMAC_DOWN, &priv->state) &&
-> > -         !test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
-> > +     if (!test_and_set_bit(STMMAC_SERVICE_SCHED, &priv->state))
-> >               queue_work(priv->wq, &priv->service_task);
-> >  }
->
-> [Severity: Medium]
-> Can a reset request raised during the reset window get lost here?
->
-> The commit message says stmmac_service_event_schedule() is "already
-> guarded by STMMAC_SERVICE_SCHED". However, that bit stays set for the who=
-le
-> reset, because stmmac_service_task() clears it only after
-> stmmac_reset_subtask() returns:
->
-> stmmac_service_task() {
->         stmmac_reset_subtask(priv);
->         clear_bit(STMMAC_SERVICE_SCHED, &priv->state);
-> }
->
-> With the STMMAC_DOWN early returns gone, stmmac_interrupt(),
-> stmmac_safety_interrupt() and (on GMAC4) stmmac_mac_interrupt() ->
-> stmmac_dma_err_interrupt() now run normally during that window.
->
-> In the dev_open() half, __stmmac_open() re-arms the safety features in
-> stmmac_hw_setup(). It then calls phylink_start() and stmmac_request_irq()
-> before dev_open() returns.
->
-> If an uncorrectable safety error or fatal DMA error fires after the IRQs
-> are requested, the handler consumes it. On XGMAC, dwxgmac3_handle_mac_err=
-()
-> writes the status back to clear it, and then:
->
-> stmmac_safety_feat_interrupt()
->   stmmac_global_err()
->     netif_carrier_off(priv->dev);
->     set_bit(STMMAC_RESET_REQUESTED, &priv->state);
->     stmmac_service_event_schedule()
->       test_and_set_bit(STMMAC_SERVICE_SCHED) returns 1, no queue_work()
->
-> stmmac_reset_subtask() already consumed STMMAC_RESET_REQUESTED with
-> test_and_clear_bit() before dev_close(), and nothing checks it again
-> afterwards. The hardware status has been cleared, so the IRQ doesn't fire
-> again.
->
-> Wouldn't this leave the MAC running after an uncorrectable fault with no
-> reset pending? If phylink had already resolved link-up, carrier also stay=
-s
-> off. dev_watchdog() doesn't call ndo_tx_timeout while carrier is off.
-> That means nothing seems to re-queue the service task until a link event
-> or an admin down/up.
->
-> A narrower form of this race existed before, between
-> clear_bit(STMMAC_DOWN) and clear_bit(STMMAC_SERVICE_SCHED). Before this
-> patch, though, the handlers did not touch latched errors during the rest
-> of the reset window.
->
-> Would it help to clear STMMAC_SERVICE_SCHED before calling
-> stmmac_reset_subtask()? Alternatively, the service task could check
-> STMMAC_RESET_REQUESTED again after clearing STMMAC_SERVICE_SCHED, and
-> requeue the work if it is set.
->
-> [ ... ]
->
-> > @@ -7527,9 +7506,6 @@ static void stmmac_reset_subtask(struct stmmac_pr=
-iv *priv)
-> >  {
-> >       if (!test_and_clear_bit(STMMAC_RESET_REQUESTED, &priv->state))
-> >               return;
-> > -     if (test_bit(STMMAC_DOWN, &priv->state))
-> > -             return;
-> > -
-> >       netdev_err(priv->dev, "Reset adapter.\n");
-> >
-> >       rtnl_lock();
-> > @@ -7537,10 +7513,8 @@ static void stmmac_reset_subtask(struct stmmac_p=
-riv *priv)
-> >       while (test_and_set_bit(STMMAC_RESETING, &priv->state))
-> >               usleep_range(1000, 2000);
-> >
-> > -     set_bit(STMMAC_DOWN, &priv->state);
-> >       dev_close(priv->dev);
-> >       dev_open(priv->dev, NULL);
-> > -     clear_bit(STMMAC_DOWN, &priv->state);
-> >       clear_bit(STMMAC_RESETING, &priv->state);
-> >       rtnl_unlock();
-> >  }
->
-> [Severity: High]
-> This isn't a bug introduced by this patch, but can this dev_open() run
-> on a netdev that is being unregistered?
->
-> stmmac_dvr_remove() doesn't cancel priv->service_task before teardown:
->
-> stmmac_dvr_remove() {
->         ...
->         unregister_netdev(ndev);
->         ...
->         phylink_destroy(priv->phylink);
->         ...
->         stmmac_mdio_unregister(ndev);
->
->         destroy_workqueue(priv->wq);
->         ...
-> }
->
-> stmmac_global_err() can queue the work in two ways:
->
->   - from an IRQ handler, before free_irq() runs in the unregister close
->     path
->   - from ndo_tx_timeout, just before unregister_netdev()
->
-> The worker then blocks in rtnl_lock() here.
->
-> Once unregister_netdev() drops RTNL in netdev_run_todo(), the worker
-> continues. Its dev_close() does nothing because IFF_UP is clear, and
-> dev_open() reaches __dev_open().
->
-> __dev_open() only checks netif_device_present(), and unregister doesn't
-> clear __LINK_STATE_PRESENT. So stmmac_open() runs: it connects the PHY,
-> requests IRQs and allocates DMA rings, and dev_activate() attaches qdiscs
-> that hold netdev references.
->
-> Depending on timing, couldn't this make netdev_wait_allrefs_any() wait
-> forever? Or could stmmac_dvr_remove() go on to phylink_destroy() and
-> stmmac_mdio_unregister() while the worker is still using priv->phylink?
-> destroy_workqueue() only drains the work after those calls.
->
-> The STMMAC_DOWN check removed above never covered this, since the bit was
-> only set inside this same function. Is a cancel_work_sync() on
-> priv->service_task needed before unregister_netdev()? Some other check
-> that stops the reset once the device is going away would also work.
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261201091256.3000677-1-zxyan0222%40gmail.com
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> new file mode 100644
+> index 0000000000000..12ad8ec202ea8
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> @@ -0,0 +1,1069 @@
+
+[ ... ]
+
+> +/* Keep the device out of its low-power states; only a failed probe or a
+> + * reset of the device releases it.
+> + */
+> +static void mtk_pci_hold_active(struct mtk_md_dev *mdev)
+> +{
+> +	struct mtk_pci_priv *priv = mdev->hw_priv;
+> +	u32 val;
+> +
+> +	val = mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL);
+> +	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL, val | MTK_FORCE_MAC_ACTIVE);
+> +	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_SET_0, MTK_DIS_LOWPWR_L1);
+> +
+> +	if (read_poll_timeout(mtk_pci_mac_read32, val,
+> +			      val == U32_MAX ||
+> +			      (val & MTK_RESOURCE_ACTIVE_MASK) == MTK_RESOURCE_ACTIVE_MASK,
+> +			      MTK_RESOURCE_POLL_US, MTK_RESOURCE_TIMEOUT_US, false,
+> +			      priv, REG_PCIE_RESOURCE_STATUS) || val == U32_MAX)
+> +		dev_warn(mdev->dev, "device not active, resource status %#x\n", val);
+> +}
+
+[Severity: Low]
+If this poll times out before all the resource bits are set, should probe
+still continue?
+
+The commit message says "a device in low power loses MMIO writes".
+However, mtk_pci_hold_active() returns void, and mtk_pci_probe() carries
+on regardless:
+
+    mtk_pci_hold_active(mdev);
+
+    ret = mtk_pci_atr_init(mdev);
+
+The ATR table writes come next. After them come the MHCCIF EP2RC mask
+write through the BAR2/3 window, the IMASK writes and the MHCCIF unmask.
+Nothing checks that any of these writes landed. The read-back in
+mtk_pci_setup_atr() discards its value:
+
+    /* Ensure ATR is set */
+    mtk_pci_mac_read32(priv, addr);
+
+The all-ones case is caught later, when mtk_pci_link_check() makes probe
+return -ENOLINK. A plain timeout is not caught.
+
+Can probe then report success with the ATR window and the MHCCIF masks
+never programmed? Would it be better for mtk_pci_hold_active() to return
+an error on timeout and fail the probe?
+
+[ ... ]
+
+> +static void mtk_pci_remove(struct pci_dev *pdev)
+> +{
+
+[ ... ]
+
+> +	/* Reset last: the endpoint comes back at power-on defaults, so no MMIO
+> +	 * and no MSI-X teardown may follow it.
+> +	 */
+> +	ret = mtk_pci_pldr(mdev);
+> +	if (!ret) {
+> +		/* Already hot-removed: its config space is out of reach, so
+> +		 * there is nothing to wait for and nothing to restore.
+> +		 */
+> +		if (pci_dev_is_disconnected(pdev))
+> +			return;
+> +		polls = MTK_PLDR_READY_POLLS;
+> +	} else if (!mtk_pci_link_check(mdev)) {
+> +		dev_warn(dev, "PLDR failed (%d) and link is down, modem not reset\n", ret);
+
+[Severity: Low]
+This branch issues no reset and leaves polls at 0. It has no early return,
+so mtk_pci_remove() still reaches the pci_restore_state() at its end. The
+comment there says "The reset returned the endpoint to its power-on
+defaults", which is not true on this path.
+
+The PLDR success branch returns early for a disconnected device, but this
+branch has no such guard.
+
+pci_restore_state() does not check state_saved. If the earlier link check
+in front of pci_save_state() also failed, the snapshot written back is
+the pre-bind one taken in pci_bus_add_device().
+
+The link check might also fail only briefly. One example is a device that
+answers with RRS after a partly executed MRST._RST returned -EIO. In that
+case the restore reaches the device with no readiness wait, and the
+config writes can be lost.
+
+If the device really is disconnected, the config accessors return at once
+and the restore does nothing.
+
+Should the restore be skipped when no reset was issued?
+
+> +	} else {
+> +		if (ret == -ENODEV)
+> +			dev_info(dev, "no MRST._RST, trying MHCCIF reset\n");
+> +		else
+> +			dev_warn(dev, "PLDR failed (%d), trying MHCCIF reset\n", ret);
+> +		mtk_pci_send_ext_evt(mdev, DEV_EVT_H2D_DEVICE_RESET);
+> +		polls = MTK_MHCCIF_RESET_POLLS;
+> +	}
+> +
+> +	/* Wait for the reset to show before the restore below: a config
+> +	 * write the device does not take is simply lost, and one it takes
+> +	 * before the reset is wiped by it.
+> +	 */
+> +	for (i = 0; i < polls && !mtk_pci_reset_seen(pdev); i++)
+> +		msleep(MTK_PLDR_READY_POLL_MS);
+> +	if (polls && !mtk_pci_reset_seen(pdev))
+> +		dev_warn(dev, "device not back %d ms after reset, its config space may not be restored\n",
+> +			 polls * MTK_PLDR_READY_POLL_MS);
+> +
+> +	/* The reset returned the endpoint to its power-on defaults: put back
+> +	 * the saved config space for the next driver that binds.
+> +	 */
+> +	pci_restore_state(pdev);
+> +}
+
+[Severity: Medium]
+Is 1 s enough after a successful MRST._RST? In that case polls is
+MTK_PLDR_READY_POLLS, which gives 50 x 20 ms. On timeout the code only
+warns and still calls pci_restore_state().
+
+drivers/pci/pci.c notes that devices may extend the post-reset period:
+
+    /*
+     * Devices may extend the 1 sec period through Request Retry Status
+     * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
+     * limit, but 60 sec ought to be enough for any device to become
+     * responsive.
+     */
+    #define PCIE_RESET_READY_POLL_MS 60000 /* msec */
+
+The polling also starts as soon as the ACPI method returns. The core waits
+100 ms after a reset before it accesses the device; this code does not.
+
+The comment above the loop says a config write the device does not take
+is lost. So if the modem holds off readiness past 1 s with RRS, the
+restore writes are lost. The BARs and the Command register then stay at
+their reset values, while the PCI core believes they were restored. A
+later bind on the same pci_dev cannot reach the device's MMIO.
+
+Could the wait follow the core's timing? Alternatively, could the restore
+be skipped when the device never became ready?
+
+[ ... ]
+
+> +static const struct pci_error_handlers mtk_pci_err_handler = {
+> +	.error_detected = mtk_pci_error_detected,
+> +};
+
+[Severity: Low]
+What happens if the PCI core resets the function while the driver is
+bound? There are no .reset_prepare or .reset_done callbacks. A root write
+to the sysfs reset attribute, for example, goes through:
+
+pci_reset_function()
+  pci_dev_save_and_disable()   /* no reset_prepare, only pci_warn */
+  FLR, PM or bus reset
+  pci_dev_restore()            /* no reset_done */
+
+pci_dev_restore() puts back config space and MSI-X state. It does not put
+back the BAR0 MAC state that probe set up:
+
+  - the ATR tables: the BAR2/3 window to 0x10000000 and the transparent
+    AXIS DMA tables
+  - FORCE_MAC_ACTIVE in REG_PCIE_MISC_CTRL
+  - DIS_ASPM_LOWPWR
+  - IMASK
+  - the MHCCIF EP2RC mask
+
+After the reset, mtk_mhccif_isr_work(), mtk_pci_mask_ext_evt(),
+mtk_pci_unmask_ext_evt() and the reset doorbell in mtk_pci_remove() all
+access a BAR2/3 window that is no longer translated. The device can also
+drop back into low power, where writes are lost. The modem stays unusable
+until the driver is bound again.
+
+The commit message covers AER recovery and system PM, but not resets
+started by the PCI core.
+
+Should reset_prepare and reset_done be implemented, or should the commit
+message document this limitation?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-t9xx_driver_v1-v14-0-08ebc870ea94%40compal.com
 
