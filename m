@@ -2,120 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD26606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E820606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cl2NPj8C;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bqOS5frm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KEV7XP+5;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QeOlvc/E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fzsq370Ztd9RSwRt53ObOPkM/vyXyicMuqV7oFX/FGg=; b=Cl2NPj8CLeAoyn
-	XlgHG08xdazwvIVqhE806ZeNVqBZutYPQi1pzPvKH7WzMbSCmaHEOdU3A1c9vTjQrVaQCw/gNKwOT
-	4Ob9J2CatnQOHg0Jr5AKO68mMbI6mqA+drpnESNstMjcCi5ytmzBkOPKuU7SYyn7E0anOpmqn0fF7
-	fOAszRCWKcabji0QXAv9Vm319dO21/x1Bom0d7V+nDDdJ+f4jAS9hcOUlxHR8NL4Hjwtn9f9CeI1k
-	V38Tu/EfN9nMeflymaluBmoy6AtvUT5UBH8wd9pMy7rnkQLZiU4ZhU2HuRarXeKWlCECEO/qQ9Fdb
-	lKjpTqLDqmrHo/F8/NeA==;
+	List-Owner; bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=; b=KEV7XP+5ir2Ct3
+	zO8YxIN9ZtPjZCxoqm0VcFX4m5dxTElmWnly3RYy3DpLdcnQxWGS34rIF9p+LQPKA+SgCJyI2qHTR
+	ti0PhsgP0HtNlRQogXfCUGSY46/T5wuld/GuPDkpPtBMr4S8QvVQGL9xezwfEsjKdCSRGSCBBUtHn
+	pQLEx2DDjG260X43NhBGlCAEBB6T2fO4a/IFnGGaNl71jAxqJygmJS4XDR9twf78/PTbB0S83pqO2
+	2nNfSmc6t0ULzSdEs4Dq/SuLy5SN9iix9B0rDYT/ejidaDUOXgO/yInH+ul3tWLOXcgLhkw2Yudib
+	zM/ufyec6hbVUqLBwURg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9j7-0000000FI6v-2hFI;
-	Thu, 03 Dec 2026 16:32:12 +0000
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xZ8mY-0000000F96q-2md7;
+	Thu, 03 Dec 2026 15:31:38 +0000
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9iw-0000000FI4P-2yx4
+	id 1xZ8mG-0000000F8ee-2xQx
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:32:07 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EAdP5rRMfpn1+xD+A8bCcKRr7uwctgCFKppvnTUS3FIxsiUJlypDnji3r9ah/aUEFiP9bMiRwmLaT7xLk6EG0e6UAw/GrOMNsb9y7pZV+rsFRsNBUz4mlXFz1Yf+fer8Kb6CLjsex+T7bO1Ry0EfkNjeoULaG/vxV3kt4oRrwZInAnMNs3Mtv2iISKW5F+yxXu/RA0gDlZeqeRY5Z9PuxcLbI7mSHtYGCYsBwbCg905yY4teLqZUgTgsop3ofEKO3y4G1qydUlJcCmfZrosvMnt+2MYf2olN1MtWytFw7fBb7ORnYJ9kRWIUeltwRroEPLdGBcG2/SFuB5L1jngdfg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fzsq370Ztd9RSwRt53ObOPkM/vyXyicMuqV7oFX/FGg=;
- b=Irgn1XflRPdbV5pekggohZCbk9zSg0G3MB4KTNTdb9kfaS1igqXr0ub8rAug1tVHaTkyOFMAaFNJF6BwA+GEeFqPNfKHOR2Mee4bWdKFP2X5Nba/+avKbjBTbQQf1s7vNHs396ZaT2yRkVb62d/IWa/CTpI5ev+rw2cFjttdXduVLl7Na8UzUT1bsft9UJN9ivh83n81lrNS+rmZJvylV4pDjs3hv3Lb3aDYwsmF2VYJjCUU9pXkykLGXJcJY1/jHNETgtjfKwyhzX9dJx9U1Lg4KnDeiVBzGtER2PyL11hFjeL172QEejs3ny2ScM2Vmx8zzQd3Ff7UVPwjvt2O0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fzsq370Ztd9RSwRt53ObOPkM/vyXyicMuqV7oFX/FGg=;
- b=bqOS5frmFPd/LwmdkSTf3b5sIml2QLx7c3K6GsdJaLGI3H1KzPnUcz1JFSSYVGSmoCq6h0SDVeluab7jqNYGX+qPLOaHGXT3Bg2bkXIUjrwUOwzOjgRHBDl7QxINktynyHdfGbFKbzdVdUIEfOivCZFm2c4SvaG6vYl/Y65dD+sLhQE3ReSLE7j+KUD7ikjeDMPUGfHopx++OPy0zpCwKFHJnRQdQmOOtMDX3cDjos1wrecYd0sdlmi2IE7FLBl7OX9W3E/FNcA/fdYhHE0tqbqsUrUNBHYQj0Zu70VSwVhGBDD+WEtpX/a0XALBcygPQq4qOn8KvxX0wJoU//a1Gg==
-Received: from AS9PR05CA0010.eurprd05.prod.outlook.com (2603:10a6:20b:488::15)
- by DB8PR10MB3132.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:fa::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
- 16:31:54 +0000
-Received: from AMS1EPF0000009C.eurprd02.prod.outlook.com
- (2603:10a6:20b:488:cafe::8c) by AS9PR05CA0010.outlook.office365.com
- (2603:10a6:20b:488::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 16:31:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AMS1EPF0000009C.mail.protection.outlook.com (10.167.242.73) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 16:31:53 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 17:33:13 +0100
-Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 17:31:52 +0100
-Message-ID: <7d34d95b-7714-42ee-b61f-8eaf34b73946@foss.st.com>
-Date: Thu, 3 Dec 2026 17:31:51 +0100
+	Thu, 03 Dec 2026 15:31:23 +0000
+Received: by mail-wm1-x333.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so119418615e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:31:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796311879; x=1796916679; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
+        b=QeOlvc/EDvH98YHF5pwlDYY8b+XSHTVhFx4X/Dc0XZXZuF8/XJ4J5wkyh9F/nwMHHG
+         WBP8OhvZ/PzqWjL0pny81L/CMr6QS2QWe55QxnUj6YdZXsMC+PEed6kjgoAuaTNbewOJ
+         JaHwkX/jJ6kyrcJ4Bio63AWswc5LCYEjhuGm48mydZnq12XZr7U/219P8asYWq5ZPvKQ
+         oVcLdAsYP1AtI9seDT0dB7R1fk1pJ/x20XTDVNH8XZ5UWfiREdA2UCpeTbaq5idE30TM
+         pjKTWwHiWlunLwIQo2Wdh9TxUCocK98dI4xnoU61gmpVMMAJ6zL7a0ZbJl+dBInXLZlU
+         743Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796311879; x=1796916679;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
+        b=vSNTsiXr2PmO4w0PJVezzM35btAFex9h44VkvD5/It2dYAM98doCK0Jx9BG5KB8Zbj
+         68pYo0enXYu4U/0P5G0rga8Xmknd6sMvoeiY0GA3NV9qOHxceaL1YpobZq68MgYV+PqN
+         3mQTsCVUudxSFKFL1O/RzLQavAmrituCfag25BFhNYhIoRVsFkXoVivNm07wI9LZBgDg
+         HGGX5FDCvxVdMQkRlozNC+jOgVNMuTW364xOdL/pQJPCjjLCWFc3kfiYJbsyBTGgQCk2
+         WUj40Psd3oAvbqN1xBCSd81uNfPKvct/uE9b9pS7EKdZyM0Akj7WCnqlSvqAvwIsypph
+         +dNw==
+X-Forwarded-Encrypted: i=1; AL+hErGCcKa9VO0v7WdogPKLBqpJq+hZiCx8x+gd8/BBD813MCYjAmAcIuU2cMOKiFJtvzXYxqInTmZkAE6rJdMkhURQ@lists.infradead.org
+X-Gm-Message-State: APuU4Z9DzCOCLkPv9SMvoWFJyEkGzt30p0lUc+2eJqPZQYj5bGVSan8r
+	w+8vhVCcCKrQCd+nT0LC56xlvaRmOa0niM/8DJsxrBLWfT+5QE7Q3II3BbH3zxv3deA=
+X-Gm-Gg: AZFdTZcnJKFFCjDzn6VdnM6jmWDVwgXo9pnjXMw+FlSQGlPK2xjPdFAcIWLy+CrtqAN
+	Ku4+M0WaIJVn9yaSdOEievf3bcKhwFab3EIOP1BirNjd2KN5WzJjPk/85BlTeEOfx1dpfZBrFHZ
+	IU1vUsSPaIZXF3hd/5W6R6ExlKiAJLvU7VlN/KM520rqCZ8l+L+PdLWUci4q4fTMsn/YgdtuiEY
+	wWI/8bLOLpMgMyxHIXyxORSQrPpoB/Cq2YxWHfEpfr49aTpcViGG3xhJJHDn2nrnACqWJaZ4g7G
+	9n3/qD7Kwf4zGWEf19dwmVpJeQxrssrTdaj83+lr/oBln6GEka3gxcXAUqHyabp2WyVr3gyhU4J
+	aCsJbB0T7cgW6S1YtAx9PTD4pHWFf91AltUN1fHDGXgeBaMNIiJ2fPqsmICcD670Ue8MZGCGUOI
+	4fOTL8O0SV1791cz7rJdn8FDih1QY+uhCFk73OUVx1KvaTDaciw0GCyyvA/X8FS5Qv39VgEu71V
+	p2Ly97UG5kftwgpmsX5XwZHfO322BR7r1XILH+EhT3CiNGrJ+gBFcsIZQCf3Bl4Zdd9fmDNSU42
+	zC7rcCwOunhbcD/WL+Rss8BEreDLittGjLoLNumxmN+IxCeF
+X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr907379125e9.13.1796311878747;
+        Thu, 03 Dec 2026 07:31:18 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005fa80sm80284245e9.8.2026.12.03.07.31.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:31:18 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] arm64: dts: st: add gpio-delay for imx335 sensor
- control on stm32mp2x
-To: Alain Volmat <alain.volmat@foss.st.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>
-CC: <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261116-stm32mp-imx335-fix-v1-0-01f538260f00@foss.st.com>
-Content-Language: en-US
-From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
-In-Reply-To: <20261116-stm32mp-imx335-fix-v1-0-01f538260f00@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000009C:EE_|DB8PR10MB3132:EE_
-X-MS-Office365-Filtering-Correlation-Id: 266d4bd1-ac8a-4ff6-0f0e-08df515af0b6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: vXwHJ1FMb0PdbNyZgmLsJeYJaRjsluuVcb/1vRZ2Xa0e6yEChUi15NGOilL7EqHJNW1VbuTRaVUjL5rh20lciZ5sdlPo78lbu3NZadGamPJevC1nIXaftEC6vLEn/6S5643gBica8NrQ2NIOVdROHeOM7sRcU9TKrMKq2bIoXjyn/jVnw+IGfOUGviZlP0Ri+FN9CSk1qyIQsiEkUEhqa3Ke/t7TYZBcauMalK2nHtD99XgHKjvTrv7WoGICPSTvVqaN6rqawBjorfUKc+EHlVPvZohygbfNMqrkNJ9dIhuF7DrGwmr3noSmoD8KC5svtE/2gFQ1Mm4DoG2xWnhR92+ZPGARfp6B93Pbx5ofSZGgXfVv59vJpH9PdzAxVgZGOYIUlxqjYy30lQpI17D0foHUKD555H6HdXGRsEXIyPuvTjK3X6zWjXqnD7uMal1/pmpzydSF/tux+81bPBWVjYO/gZz/vDbXhNfloQx5y7ZMI3/D2F65BViE7Yjy/jm6Tx/6bDwZF8iYKrl7SEI+mIElh/+RwhE+u/FGOAB6nE/fXhctGoR8bsb9/Ak4G2q3MOMxjJb+RCOpv4x8Iy6wjVDsJN+GmX6sn20laOrUnXHvdVleKXnTh0tjuRw9f01S8GMnAEejBEJbJ/H8WawiRPUnRSTaT2op30Qrfq68tWB0jVu0T5er0XIXYI+E6LVC7TJEY2gMy8fXs/ss2YEauw==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Od4CgoIt/0vBfx98EggAEaMBqa9UYRmHT1MOw8C8/ITaXHBBiR87ei5sCxx3+0Qdfur3AG6bUm6F4IWStnJJNxZlpKvYmEpkVtwnjH1BObsBPnStH55Qx+OWeUa8njBsKjUywbTZKxIdDjsHAfC7+UYAB8B1E/wm+IbnCV6fpvS5j07P7MKdThQEF6/sioAAdy3jCVZOKeklaloBc9dnX6bnKbcYAekNvPkLGYgn6dFUr1+JVXMlH6FNGtgfBrbJdg6q0I6bNF3AUoovgKpp/ER58jYWwFb1FAz7//ntRQgqtXeGrNFQa3QaSXKzjPR2Q+5EsUj10EmxYI6quIsq1Z/zffTHfBgzk3J7jQhYYPQz1P1GOIs8Yb0XQ52pGFhcCcfQ/47izR8fRl4eytYa/sf2jWBc4L/Km644tVAvgfuFBMR7NXh/lfsmW1+oApBc
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:31:53.6389
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 266d4bd1-ac8a-4ff6-0f0e-08df515af0b6
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF0000009C.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR10MB3132
+Subject: Re: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated
+ n parameter
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
+Date: Thu, 03 Dec 2026 16:31:04 +0100
+Message-Id: <179631186464.3767986.17231959955084064873.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8234; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=PWjFAtlKst5yjIqPkm7vxP/ShrQqNEFXa9TR42dUS1E=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3Va73v1mbzmzfP/12XPPrzAuqNfddL9xvzpnt9bdn
+ q/3l/3v6yhlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEzq5lZNjC1lbId+ZDeHtt
+ el33U/30Mqs/iyJuKTemmd0Nje5ZOoGRYaM92zX/HZs26H3e41yaz9V9onK+/ddVpY8YD8hJlrb
+ 84gAA
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_083201_379035_C6D9EA81 
-X-CRM114-Status: GOOD (  11.15  )
+X-CRM114-CacheID: sfid-20261203_073120_797575_88E972CC 
+X-CRM114-Status: GOOD (  36.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,44 +119,253 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Salut Alain
-
-On 11/16/26 11:31, Alain Volmat wrote:
-> The IMX335 sensor used on stm32mp2x boards has its reset line connected
-> to an RC, leading to the need for an additional delay when controlling
-> the sensor.
-> Add a gpio-delay node for this reset line in order to cop with that.
+> The Meson PLL framework models the PLL pre-divider (N) using a dedicated
+> field in struct meson_clk_pll_data. Since the common clock framework
+> already provides a generic divider implementation, there is no need to
+> keep PLL-specific support for it.
 > 
-> Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
+> Remove the dedicated n parameter from the framework and simplify the PLL
+> rate calculation accordingly.
+> 
+> The parent rate is now negotiated on every rate request: the middle of the
+> multiplier range is tried first, then the boundary the computed multiplier
+> overflowed, and the request is rejected if the multiplier still does not fit.
+> 
+> The PLL tables are arrays of struct pll_params_table entries, which only
+> carry a multiplier now that the pre-divider is gone. Replace them with
+> 0-terminated arrays of unsigned int.
+> 
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 > ---
-> Alain Volmat (3):
->        arm64: dts: st: add delay on imx335 reset gpio on stm32mp257f-dk
->        arm64: dts: st: add delay on imx335 reset gpio on stm32mp257f-ev1
->        arm64: dts: st: add delay on imx335 reset gpio on stm32mp235f-dk
-> 
->   arch/arm64/boot/dts/st/stm32mp235f-dk.dts  | 9 ++++++++-
->   arch/arm64/boot/dts/st/stm32mp257f-dk.dts  | 9 ++++++++-
->   arch/arm64/boot/dts/st/stm32mp257f-ev1.dts | 9 ++++++++-
->   3 files changed, 24 insertions(+), 3 deletions(-)
-> ---
-> base-commit: 3cebbcae3ae383e63f62cd033a2b14a9140e0eb9
-> change-id: 20261112-stm32mp-imx335-fix-e3ec6c41486d
-> 
-> Best regards,
-> --
-> Alain Volmat <alain.volmat@foss.st.com>
-> 
+>  drivers/clk/meson/axg.c     |  10 +-
+>  drivers/clk/meson/clk-pll.c | 241 +++++++++++++++++++++++++-------------------
+>  drivers/clk/meson/clk-pll.h |  14 +--
+>  drivers/clk/meson/g12a.c    |   7 +-
+>  drivers/clk/meson/meson8b.c |  58 ++---------
+>  5 files changed, 150 insertions(+), 180 deletions(-)
+>
+> diff --git a/drivers/clk/meson/axg.c b/drivers/clk/meson/axg.c
+> index 8c5a2640324c..55c0f4ffb075 100644
+> --- a/drivers/clk/meson/axg.c
+> +++ b/drivers/clk/meson/axg.c
+> @@ -838,13 +838,7 @@ static struct clk_regmap axg_pcie_prediv = {
+>  	},
+>  };
+>  
+> -static const struct pll_params_table axg_pcie_pll_params_table[] = {
+> -	{
+> -		.m = 200,
+> -		.n = 3,
+> -	},
+> -	{ /* sentinel */ },
+> -};
+> +static const unsigned int axg_pcie_pll_mult_table[] = { 200, 0 };
+>  
+>  static const struct reg_sequence axg_pcie_pll_init_regs[] = {
+>  	{ .reg = HHI_PCIE_PLL_CNTL1,	.def = 0x0084a2aa },
+> @@ -883,7 +877,7 @@ static struct clk_regmap axg_pcie_pll_dco = {
+>  			.shift   = 29,
+>  			.width   = 1,
+>  		},
+> -		.table = axg_pcie_pll_params_table,
+> +		.table = axg_pcie_pll_mult_table,
+>  		.init_regs = axg_pcie_pll_init_regs,
+>  		.init_count = ARRAY_SIZE(axg_pcie_pll_init_regs),
+>  	},
+> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
+> index 29b5222983df..cbe1da6fe636 100644
+> --- a/drivers/clk/meson/clk-pll.c
+> +++ b/drivers/clk/meson/clk-pll.c
+> @@ -14,7 +14,7 @@
+>   *        +--------------------------------+
+>   *        |                                |
+>   *        |             +--+               |
+> - *  in >>-----[ /N ]--->|  |      +-----+  |
+> + *  in >>-------------->|  |      +-----+  |
+>   *        |             |  |------| DCO |---->> out
+>   *        |  +--------->|  |      +--v--+  |
+>   *        |  |          +--+         |     |
+> @@ -23,7 +23,7 @@
+>   *        |                                |
+>   *        +--------------------------------+
+>   *
+> - * out = in * (m + frac / frac_max) / n
+> + * out = in * (m + frac / frac_max)
+>   */
+>  
+>  #include <linux/clk-provider.h>
+> @@ -31,6 +31,7 @@
+>  #include <linux/err.h>
+>  #include <linux/io.h>
+>  #include <linux/math64.h>
+> +#include <linux/minmax.h>
+>  #include <linux/module.h>
+>  
+>  #include "clk-regmap.h"
+> @@ -52,8 +53,7 @@ static int __pll_round_closest_mult(struct meson_clk_pll_data *pll)
+>  }
+>  
+>  static unsigned long __pll_params_to_rate(unsigned long parent_rate,
+> -					  unsigned int m, unsigned int n,
+> -					  unsigned int frac,
+> +					  unsigned int m, unsigned int frac,
+>  					  struct meson_clk_pll_data *pll)
+>  {
+>  	u64 rate = (u64)parent_rate * m;
+> @@ -66,7 +66,7 @@ static unsigned long __pll_params_to_rate(unsigned long parent_rate,
+>  		rate += DIV_ROUND_UP_ULL(frac_rate, frac_max);
+>  	}
+>  
+> -	return DIV_ROUND_UP_ULL(rate, n);
+> +	return rate;
+>  }
+>  
+>  static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
+> @@ -74,19 +74,7 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
+>  {
+>  	struct clk_regmap *clk = to_clk_regmap(hw);
+>  	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
+> -	unsigned int m, n, frac;
+> -
+> -	n = MESON_PARM_APPLICABLE(&pll->n) ?
+> -		meson_parm_read(clk->map, &pll->n) :
+> -		1;
+> -
+> -	/*
+> -	 * On some HW, N is set to zero on init. This value is invalid as
+> -	 * it would result in a division by zero. The rate can't be
+> -	 * calculated in this case
+> -	 */
+> -	if (n == 0)
+> -		return 0;
+> +	unsigned int m, frac;
+>  
+>  	m = meson_parm_read(clk->map, &pll->m);
+>  
+> @@ -94,21 +82,20 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
+>  		meson_parm_read(clk->map, &pll->frac) :
+>  		0;
+>  
+> -	return __pll_params_to_rate(parent_rate, m, n, frac, pll);
+> +	return __pll_params_to_rate(parent_rate, m, frac, pll);
+>  }
+>  
+>  static unsigned int __pll_params_with_frac(unsigned long rate,
+>  					   unsigned long parent_rate,
+>  					   unsigned int m,
+> -					   unsigned int n,
+>  					   struct meson_clk_pll_data *pll)
+>  {
+>  	unsigned int frac_max = pll->frac_max ? pll->frac_max :
+>  						(1 << pll->frac.width);
+> -	u64 val = (u64)rate * n;
+> +	u64 val = (u64)rate;
+>  
+>  	/* Bail out if we are already over the requested rate */
+> -	if (rate < parent_rate * m / n)
+> +	if (rate < parent_rate * m)
+>  		return 0;
+>  
+>  	if (pll->flags & CLK_MESON_PLL_ROUND_CLOSEST)
+> @@ -139,58 +126,77 @@ static bool meson_clk_pll_is_better(unsigned long rate,
+>  	return false;
+>  }
+>  
+> -static int meson_clk_get_pll_table_index(unsigned int index,
+> -					 unsigned int *m,
+> -					 unsigned int *n,
+> -					 struct meson_clk_pll_data *pll)
+> +static unsigned int meson_clk_pll_min_mult(struct meson_clk_pll_data *pll)
+>  {
+> -	if (!pll->table[index].n)
+> -		return -EINVAL;
+> +	unsigned int i, min_mult = UINT_MAX;
+>  
+> -	*m = pll->table[index].m;
+> -	*n = pll->table[index].n;
+> +	if (pll->range)
+> +		return pll->range->min;
+>  
+> -	return 0;
+> +	for (i = 0; pll->table && pll->table[i]; i++)
+> +		min_mult = min(min_mult, pll->table[i]);
+> +
+> +	return min_mult == UINT_MAX ? 0 : min_mult;
+>  }
+>  
+> -static unsigned int meson_clk_get_pll_range_m(unsigned long rate,
+> -					      unsigned long parent_rate,
+> -					      unsigned int n,
+> -					      struct meson_clk_pll_data *pll)
+> +static unsigned int meson_clk_pll_max_mult(struct meson_clk_pll_data *pll)
+>  {
+> -	u64 val = (u64)rate * n;
+> +	unsigned int i, max_mult = 0;
+> +
+> +	if (pll->range)
+> +		return pll->range->max;
+> +
+> +	for (i = 0; pll->table && pll->table[i]; i++)
+> +		max_mult = max(max_mult, pll->table[i]);
+> +
+> +	return max_mult;
+> +}
+>  
+> +static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
+> +					       unsigned long parent_rate,
+> +					       struct meson_clk_pll_data *pll)
+> +{
+>  	if (__pll_round_closest_mult(pll))
+> -		return DIV_ROUND_CLOSEST_ULL(val, parent_rate);
+> +		return DIV_ROUND_CLOSEST_ULL(rate, parent_rate);
+>  
+> -	return div_u64(val,  parent_rate);
+> +	return div_u64(rate, parent_rate);
+>  }
+>  
+> -static int meson_clk_get_pll_range_index(unsigned long rate,
+> -					 unsigned long parent_rate,
+> -					 unsigned int index,
+> +/* m_hint must be non-zero */
+> +static int meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
+> +					 unsigned int m_hint,
+> +					 unsigned long *parent_rate,
+>  					 unsigned int *m,
+> -					 unsigned int *n,
+>  					 struct meson_clk_pll_data *pll)
+>  {
+> -	*n = index + 1;
+> +	unsigned long pr;
+>  
+> -	/* Check the predivider range */
+> -	if (*n >= (MESON_PARM_APPLICABLE(&pll->n) ? 1 << pll->n.width : 2))
+> +	pr = clk_hw_round_rate(req->best_parent_hw,
+> +			       DIV_ROUND_UP_ULL(req->rate, m_hint));
+> +	if (!pr)
+>  		return -EINVAL;
+>  
+> -	if (*n == 1) {
+> -		/* Get the boundaries out the way */
+> -		if (rate <= pll->range->min * parent_rate) {
+> -			*m = pll->range->min;
+> -			return -ENODATA;
 
-Applied on stm32-next.
+The correct error would be EINVAL and what you are doing is incorrect
 
-Regards
-Alex
+CCF determine rate is a best effort operation so you don't error out
+on this. Simply compute the multiplication resquested and round it
+to the best the PLL can acheive according the tables, values, frac
+and boundary.
+
+-- 
+Jerome
+
 
