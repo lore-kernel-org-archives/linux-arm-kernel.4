@@ -2,135 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6DD606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 23:05:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03460606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 23:06:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Px+d8ZWb;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=NMICdWVZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JcWkm37u;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqBBma0C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GyXgssagez+d+EjnioPhojRoWJURe9p7VrfQD7hvYPw=; b=Px+d8ZWbQxgDIX
-	84FKML51KqgSU4Itly3a+u4LQKOCIk+HYTwEffAWVwbLNhM7FXzChwNUrQJQlsE0YpLlTQ/mj0YSU
-	OGeSUx7CQQx25/R6q+a3Hbb0hk/gLp26bhNHIWVl1pRLcoMNoofJaGNicjonFNO/RiAS7xUoFmCry
-	UsYms5ENez0JNzXtMubIapK3CVokkeF73S5XjN16CaXQoSmOIYU95Dvy/wlY7+0/J3UB0dKKNvBsh
-	tJIvq3ujOWECCKNN64Y5Gl6YFQjfpXU/S1EHx0FN/gzupcNK5fPKkO4auoTnrJYyqJfzBxSAdix9V
-	gOM5mjRsu57gVgxL4vqg==;
+	List-Owner; bh=VZGQ/GyB5CwOuAhQ/Zg9aT4Rhc62Zm5H1K5Gs/MHbbE=; b=JcWkm37u3cD+6B
+	18Wl6/DnQ8PLWO6vzlsAm4EniesljGHondNdavbCkawfwt4cuUMsYuRuTJQannBrFmsbJDlX+RkAh
+	9y97ANxZgd0j1uBhUFN2ShKetiCT+k2ECg8LoNTm2+ayxHWi7QM4HYDbrlG2jHwdReaqq0IiLOUKr
+	v7C+urI3C3BGMF8DoCBWYJPiVs3esbOUVHiOJJqeLwgJlABNVm+LGJ08p5dShKr1bU9w8HGaJjQ+k
+	KMGcmyWkKavw+NL9NfLfPME03N5gmH2jzzXP5xLMBP5zMYdfndQjv4MFoCNR64uRk0miMe0NpvJ8K
+	xXwBFjfVa2+CkgJZluwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZFrY-0000000G9Yi-4Alh;
-	Thu, 03 Dec 2026 23:05:23 +0000
-Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
+	id 1xZFsF-0000000G9fU-0XKL;
+	Thu, 03 Dec 2026 23:05:59 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZFrV-0000000G9Xl-1Z0S
+	id 1xZFsD-0000000G9en-23o2
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 23:05:15 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PSQiuaa5J6TKLJ/FL1/wYQfsx7n1NoZ/dt6hZ3HP4NojdyijNvBhW2UiMAY0oCcOu6EINqxWKWGYdB9IniTw7UZqa9TLuN5NlJJHYE9h0oeWqCnh5Ax3wCHN612TsoEoRKCnIfRgrb7Sl9941MUBIRjvv5ynMa3eFKJcwM1UMyqa7nRbEN5JOwV98tWA3jIBzHESdMFqAd1Afun7kk+kQRfJa2R33jjqYhQLMxsB9+PyYbXNpjOySJek7dtSS7AHXYL6LQGGhbSa1R4wmxJJKxTdAIBbLX9bh240XbLsmcsrs8zjl47Lu1hXG6htBSfuvPzvOCGgEGwNJDn7Krhr0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GyXgssagez+d+EjnioPhojRoWJURe9p7VrfQD7hvYPw=;
- b=nRc51jh1zJtFukjhosIsLPa43Vp0nok6vhbBtu4UmtF9ygmxXXW43rGzM9A/3o8kVFMuLZZo4ul6VEJVsOEJyDOe67mmdIjFY54IVRKqWYGTsmjHw1phhCGPf22hVJOB4ezkLCRVsEL143x3n18hkMGNJPUcWe8hdfLtoVZbeEgZbIjOnYlfn8URHa/MQtgtR7k9GayRkYu1WEFgIG7HqH0Lo3GqbtCSsOmjW4DtXyCRgmGB0735EHdSVA5GHohtM9vsdvofJ8PXauFr1t53p5vD1BIq7dWNV2ecAehqqe7gNgolRqh+AY4rc9p9GALM53jKWBxmK6oPdSnjPWcZ0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GyXgssagez+d+EjnioPhojRoWJURe9p7VrfQD7hvYPw=;
- b=NMICdWVZrCZhDliKUvyuSs7StyUWIJHoD1TLzHgeHGgo2e92QiDsfjvNqkBeECMzlehq0BghxAlAOD8E/qTmQ/EiWNuDSGP9UsMj6Eg+JzYDRFuLMmhBLnloIuB562LHTIiKZzXA8VHDsBIf/EHhAHpz/sd2ruAsuYj8maOWuK85AuNoPGdZ5ZhDMV+v7AKtWICy5Osx6rEXjmFYAMqXjimFQ8e22gt2Vbag1sMV8SjqgT/W7gB3et/dUyFot7ooKkxya+4Wes1BquLxQXFdX/rtdS3D5kOb/viEYlFUGb8dcL9BJRfzYI7QbVbF4FuUZB5zbeovB+SPnx0O5ughgg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
- by LY0PR08MB631819.namprd08.prod.outlook.com (2603:10b6:404:22f::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 23:05:07 +0000
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 23:05:07 +0000
-From: Anthony Pighin <anthony.pighin@nokia.com>
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Camelia Groza <camelia.groza@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
+	Thu, 03 Dec 2026 23:05:57 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8E150605E5;
+	Thu,  3 Dec 2026 23:05:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C9F1F000C2;
+	Thu,  3 Dec 2026 23:05:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796339156;
+	bh=VZGQ/GyB5CwOuAhQ/Zg9aT4Rhc62Zm5H1K5Gs/MHbbE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XqBBma0CRZbSxpc5VAZiIyIoJe9kT4RiXSGMMJOO2sY8ng2uheelaEIngv/yvayJ2
+	 PRYlRQ2GHpJm+jWsWtBf2VqsNgZy3doi+IAD4Y8dy4TIFB2cg8qe9w21zPOkN5kdnU
+	 miLIQD5cXBI0TklQzB1HAvKX4iz4cKadjhEapcmxpa8Ou+it85RvTSWiw61cKRoB8w
+	 As8cwWEeKoV8D8JxGWtI08hcGDF0i9GflGutipomhXtCjX0XBzReEr4LcSrrShBSMb
+	 RF4puQdDS9Yn06zj+kCTfdi4mOj5/jN665gLVE9+QIKzK8j6ofkIBE3oXD855HwTBn
+	 WgL+7MtRBAc9A==
+From: Oliver Upton <oupton@kernel.org>
+To: Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
-Date: Thu,  3 Dec 2026 18:05:04 -0500
-Message-ID: <20261203230504.1870935-1-anthony.pighin@nokia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
-References: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR03CA0345.namprd03.prod.outlook.com
- (2603:10b6:610:11a::29) To BN0PR08MB6951.namprd08.prod.outlook.com
- (2603:10b6:408:128::14)
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Jens Remus <jremus@linux.ibm.com>
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+Date: Thu,  3 Dec 2026 15:05:53 -0800
+Message-ID: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|LY0PR08MB631819:EE_
-X-MS-Office365-Filtering-Correlation-Id: 63daf115-e59a-4b3f-f8e7-08df5191df51
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|56012099006|10067099003|261022075727099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|11063799006|261009223027099003;
-X-Microsoft-Antispam-Message-Info: Y20TBoSC/I8X8i2aJOKQm0uuPyvV+N1fiXGNipovakF7I68xvuRlKeTob1zxj1pueVQdstdoUtpIwlQThOroh9xBxFVBDO9+tqNckLbulDTdncF4P05hyJ6FGXH+QcfIuxFma6CzrkhkG2e/I5OtFWMDYOHmG36GZkQfHQC1+l4EBtGYRWGxQ6c2DjdwtXirwuqfMdUinrSgpASE28OkGAJAkrd6H9l9LKI1Yc5IQVsjJ53TrBEpuDbhf9+Xvrz3WL9x45ayULYrZUkNR0nHaHTLkEgjK/G9VBeLOTAHrj4GMJRSEgDntvwiZ2nOkjULOjAi5C1bMGT6FI66s4fWH3eaKpiQivnbB6e5GDynkNJwBmr9meDWXFTsNz6maQMwh5VFB/YQ+D6+N1yzgeKUVecv2fkYO5EZKJCGI96G9wiYaopWxK3zgtILYiSeo5qxjGLzB8RcddtD23Tue0WAi2KokHoZ74qKUcC9MEr3vBwfCKguMUSuVdm3cT/PAG48eLyi1s0gKG7UoDN7059SM4lCqWARBUfBxM6hTJMsa6aG473dyJC7CVQBht8zDsXD45J77c6BSNY5EGAprVkL7tIxkeZpRdnyMl+9eDjJMkNdqweKD53XCgIQNqKZnpXFW9npvvkmWzAd91KN66+F5w1Vtu34lE7j1KMazahccJw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(56012099006)(10067099003)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(11063799006)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HlDOoANgG5r1iEer5HD0S6cjCrzMD66a+2Ot3/oJv37Ha+fOuIGR8WfIHiwR?=
- =?us-ascii?Q?cqCsjLCBjl+jbhWSylVSfeBa0MKaUNGIIBpNyp5Ym0V0u3Oju0mEnoj9btuu?=
- =?us-ascii?Q?WqZb+/Pux/GIJjqMaALA+tMhre6PPfbsgFFyqewVGTkU+iXn23w3TBBhHdlT?=
- =?us-ascii?Q?R5hindH/5zIiZe/adhVXooiCsgWep8mptY4y0X7DKvDAXe4ZpEnT8htOc53R?=
- =?us-ascii?Q?7MzE91gPY5XjzYy8/LFTEKc4AJX8XCx4DuYQMox4clIa6u2A7qwJYq7D4Tqx?=
- =?us-ascii?Q?qneUPT0Q5WVogmDvYnqQdxxd0MijZoH1p5GsCBpgKZFU58F8ioD/Tvqr+BYj?=
- =?us-ascii?Q?ZZqdyXSMCyFKauxRVEAHca7Gr8O7uS2YY2083zTzih/LYyoyBXoW7yE3P9j1?=
- =?us-ascii?Q?56VfSuJO2YOFaQ3GKiw6UvIbYnXW+mVpEHfvtRkvavGXHen5wrr1AKTyE+qZ?=
- =?us-ascii?Q?fl7gIT95fEofm6aL/vXy1S9p2dJ1c1niXIfnlwuBEsd+jynLo9oXBwi9xAeS?=
- =?us-ascii?Q?zBTSLefZnWBciNLJxxvoDGpc0dqbp6Ky/04CNqiryaz4v3W1VVvsjmDWg/xT?=
- =?us-ascii?Q?IcZK5cCLP+sPeh2aDY0mGym4OfmbXJW3ayp6veQSRRg+5iI/bxei1deznwSx?=
- =?us-ascii?Q?PIEGC/6CoHLEEVsKS66cSgT0BhqjLwZkUeyUD1bYTDH3unphujr77q8gm5T9?=
- =?us-ascii?Q?9+ZoBjbeOO2sjiWZh9JgLohBx1cgHiNChyVQxmgkS1tlaVgFr5rumBA1mNg2?=
- =?us-ascii?Q?GBduPnKS8JntQeTH5AouPYlO7eiuTFKN7+rRpdMgpNr/lVK3yi+0dH5V1mh6?=
- =?us-ascii?Q?vZYesySCaLICw/PxrnVWec5TX4qBbdim2W80mIUNesK1mEaY6KTO5MOf8w+h?=
- =?us-ascii?Q?OFMaKRWm8d9sjSHgl0wsY2R9WC7rXa7YECt9NXRwCi37eqTs6N9zlM8f3KQA?=
- =?us-ascii?Q?lfQnZ0Zc0Rt0W6roIof3vzNIk/MZfXSgpfip5dNv0ti7/B71MDCrhIMVPj9w?=
- =?us-ascii?Q?lhwtWTeExzYg1wMNkKKzCY0xjKmrNtovCxu37pyndms3IGVeV471yNjYD8aC?=
- =?us-ascii?Q?2ZYM06p7xbAe4CMF1OvKdYhQGj6G9jH2UPJl8IfkhiA8Xqm74XRJYGNKJAea?=
- =?us-ascii?Q?Kd8Wbya2l7JBrSe+f0zSUHlpSckiihgo3L1w5E83Nw6FmZyH+vphWPxPIkRZ?=
- =?us-ascii?Q?1no6d3rpP0DUIRM0/5K13FmZXMIOsLIivwDxxWxnNNIAsb3AAX0lgpMdzZbi?=
- =?us-ascii?Q?Ooi2wahdXyDS8UaI0mwelssbtQyfjpOvrHoqh4ibTme3kenIjfNWrWiSaU3w?=
- =?us-ascii?Q?/jasJBHZXywU/c7VoLntxSFsR2FNL7v5C17p3VwmRQnc0xWoNiqekEUC98dD?=
- =?us-ascii?Q?gXKIfEsXmYIUXvQaUSeDqo9XZKAGDSs2q7clYeORIbpcwboNGLtGYs+0Te9s?=
- =?us-ascii?Q?VU35bfxoUQMTndAp08FVcfcQV1bGHYEfGK9Aj8BRETRjqABvO5ZPpxD1291x?=
- =?us-ascii?Q?1uVaKDllpIs6JmUEXl8GYelJJFi5nLg7PrUWkcMCk6NftgWREYUgqx62BRaB?=
- =?us-ascii?Q?ZmUPgWXAx6nF72seuUEa4Hg5NsaLPsGbbrh8I31xiMs9frh2zzAvp4hzDGHO?=
- =?us-ascii?Q?h3p2ClyB3FqgnCNnYGvEhlU/utF5UbNJF/3SmB56W6odCcmDVgXX1SjywFaW?=
- =?us-ascii?Q?t6toAdM1JcSq5nPU3Hq7kVc6UuPUQTSkAk98YJG3L+2uerrrRPJYHAhaygt9?=
- =?us-ascii?Q?Oe/FbQF1sjnQpUbjheIvitPBRjsQF3U=3D?=
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63daf115-e59a-4b3f-f8e7-08df5191df51
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 23:05:07.1181
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ehNk8R6LBqA4/6DvNsfkdvD150yaaLufSx3TcjFf7z/QVDtCMKZJUQB32trMG5R9EEceVGjGf97wfTuvrXJUM5teuOvuvSz1h02WuGSXufM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR08MB631819
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_150514_297305_4F782DE0 
-X-CRM114-Status: GOOD (  11.64  )
-X-Spam-Score: -2.3 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,59 +98,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vladimir,
+On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> code, introduce ARM guest management functions for s390 hosts, and
+> implement host system register & exception handling.
+> 
+> This is the second series on the way to arm64 guests on s390. The first
+> series laid the KVM foundation (basic module, vCPU run, simple page
+> faults) and is included in v7.4. This series builds the system register
+> layer on top and closes the biggest of the remaining gaps towards a
+> functional guest support.
+> 
+> [...]
 
-On Thu, Dec 03, 2026 at 11:52:15PM +0200, Vladimir Oltean wrote:
-> You're not being clear. Does your UEFI boot firmware actually produce
-> such a dirty cache line for FBPR? It means the firmware has also written
-> in the FBPR DRAM area, it's not sufficient to have mapped it.
+Next time around, can you please base your patches an rc tag? That's
+usually how we handle patches in the kvmarm tree.
 
-No, not that I have been able to show. On our board FBPR lies inside an
-EfiLoaderCode allocation, so the boot chain most likely wrote it, but in
-eight boots no line of FBPR was still cached when BMan was given it.
+Christian, I've pushed a topic branch out for everything going
+through kvmarm for you to take into s390. Let me know if you need
+anything else from my end.
 
-> What problem were you actually seeing that led you to send this patch?
+git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
 
-Rare crashes in the DPAA Rx path during boot, on a buffer at physical
-address 0 (x4 is phys_to_virt(0)):
+Applied to next, thanks!
 
-  [   20.202676] Unable to handle kernel paging request at virtual address ffff4bcd800000f8
-  [   20.258552] Internal error: Oops: 96000005 [#1] PREEMPT SMP
-  [   20.341545] pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
-  [   20.346687] lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
-  [   20.412177] x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
-  [   20.430868] Call trace:
-  [   20.433305]  rx_default_dqrr+0x30c/0x530 [fsl_dpa]
-  [   20.438095]  __poll_portal_fast+0x190/0x1b0
-  [   20.442276]  qman_p_poll_dqrr+0x1c/0x30
-  [   20.446105]  dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
+[01/25] KVM: arm64: Route VM ID register accesses through helpers
+        https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+[02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+        https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+[03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+        https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+[04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+        https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+[05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+        https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+[06/25] arm64: Prepare headers for sysreg sharing with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
+[07/25] arm64: Share system register related headers and functions with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
+[08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+        https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
+[09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
+[10/25] KVM: arm64: Share system register code with s390
+        https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
 
-After the fact, we added a check to rx_default_dqrr() that drops any
-frame whose buffer address is zero and logs the first five. One board
-then logged, at boot:
-
-  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=97, status=0x4
-  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
-  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
-  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
-  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
-
-The address is zero but the offset, length and status are real, so FMan
-received into zero-address buffers acquired from BMan, rather than QMan
-handing out a zeroed FD. I found no software path that releases a zero
-address into the pool.
-
-A zeroed FBPR fits that. It holds eight buffer addresses, so the five
-logged, all within 90 ms, fit one zeroed record. What I have not found
-is what zeroes it on the failing boots.
-
-Thanks,
-Anthony
+--
+Best,
+Oliver
 
