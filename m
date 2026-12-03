@@ -2,100 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EE2606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA8A606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yy6Bg8JW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tn7ptamf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QW64rGee;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpktGYx5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=; b=Yy6Bg8JW92+Akx
-	ofO9Kk5c98xNgqNwf5QdvaNEKjsjswsbuxo61fEsieB68qfZRaB99cTLoDbEaWasHpyM/60aVFAq2
-	ik5W5+cWl+awtjJEZExxZl9V6Lkia+rz0CVTZUQ8sMAVeADbyZ5eboO/oj/k+hYTTQ92VQPulRDUy
-	jplo8MlWpumtFrtyw79xhMC9/rwhydj/i5Fm0fB/dipG4p67hO11JwLDlAFk9BLrCRVulWpWQMt5f
-	J4TA35Y4CYPryuSQ+QLNGGqE6vk+OW6SUT54Bb9sQZDVmVlxYp7OvxtEIUihHmqhUlbyn8U0vyqOF
-	KysWTBdcY9KFohlv3oLg==;
+	List-Owner; bh=dS+jB3RjAkpqygfi9NSZv0lKYIv0X63V1Hf0FmlAmqs=; b=QW64rGeeu/jFbe
+	FdxPQHbmfP+4kStmlVAWdBKuuUJ4KVXSfcfzv8NgNcKNFqFbqVVhbJC5harEOqXvkUARFQhglx4Dq
+	o7FgHsXfEY1iBAXbE2GzRaR0fT/PRyQHjIHNWgZ/wCj2apbhKRor6BARP4FFwgJfLZ9WiGsQfVKao
+	I4vKikwe6l0VmoTCQoFaXxzoKbtlg+6x4P2v+1sW5dZ17Hy5ij0z/JC0y5eVDrbFVmlWQFW9PWzF4
+	y7Kw2/GEwVVJFw0HBkjOY25tXbNemmJnwOOswNebQmXrTDqBByCpBb1ezQm5j8tKFJqrzCnmjXSA3
+	ZHlwNhISQ+lP2AN7+gFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8F2-0000000F2Gg-1nfu;
-	Thu, 03 Dec 2026 14:57:00 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZ8h3-0000000F7Xl-2Wvs;
+	Thu, 03 Dec 2026 15:25:57 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8F1-0000000F2GX-1Yde
+	id 1xZ8h2-0000000F7Wc-1QOE
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:56:59 +0000
+	Thu, 03 Dec 2026 15:25:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BD263629DB;
-	Thu,  3 Dec 2026 14:56:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704B91F00896;
-	Thu,  3 Dec 2026 14:56:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 34AF240444;
+	Thu,  3 Dec 2026 15:25:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AA381F00893;
+	Thu,  3 Dec 2026 15:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309818;
-	bh=7yKxDOec6lZ5eNsHBmNIccxzl1NLipeyxM3LTtisVjI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Tn7ptamfBM9UReVVX8bIbPvmIaiustHrVci4FMFQu9VmgPsB4A/G9lD5/Cs2QvSuV
-	 OdsX0RairNwAr8iN6wuWM9Mmve6QqwTdF2xSPt2w4NOowhgpgfoNKeF0S+kCQsyKNI
-	 fMspIarpbSXVCrzwfrDhG0xeHeni+ujj8wbzsMkXfWnBXbojAx1A5okX3TJVBgc/iX
-	 wDsZFhFZc/unYAI9Nrd28tFl5QxvCMSpz1dD81dn9+kere46uLb+je2WVQhQu0/mkn
-	 neI10U/YGP5tPUCgMNdR4nI79q4+29GdLFen/+24iycF65ueTMs9i7ZSRTDlv9u4DH
-	 3nGSpMmcXTLog==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Marek Szyprowski <m.szyprowski@samsung.com>,
-	linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
+	s=k20260515; t=1796311555;
+	bh=dS+jB3RjAkpqygfi9NSZv0lKYIv0X63V1Hf0FmlAmqs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XpktGYx5SOvWdtUNqFt87IAHo4JEiNsNKK/oXm2XSIdo2sEwdN3QFK8tNEvV2ZWiO
+	 zvr9mGt5c1YJ7eojPzpJw/8uGNgeVpoxqZNomr/X1mmQoumkrFYUq+PGhgGuPwFycL
+	 ru5Yg9Z8vxliBgWimKNKVpDVnreA/vXH7I8toEE7eoZpHX/CKVXmkN8ngLBC6ALaCl
+	 VWpeh40vqtZvGj/mCOs4A6dmIn5zrhqmLawmD5NzXRSeME7miwoIotOKHb78ertrEr
+	 Y6MGrtSPAa+4aUVu4MiUDnMBALUsS74hLWvqdKNoCXiHdkYkRqDzggaghIzIfeEGI0
+	 3z4S+XvsTZpCQ==
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: soc@lists.linux.dev
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
-Date: Thu, 03 Dec 2026 20:26:42 +0530
-Message-ID: <yq5acxri2z11.fsf@kernel.org>
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL 3/3] ARM: dts: samsung: for v7.5
+Date: Thu,  3 Dec 2026 16:25:37 +0100
+Message-ID: <20261203152537.145637-6-krzk@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203152537.145637-4-krzk@kernel.org>
+References: <20261203152537.145637-4-krzk@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3293; i=krzk@kernel.org; h=from:subject; bh=ZC+36MFpzohuu82QhZYXgkQXsvOolXo9H7Awb5B669w=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnz6OoF4pATvf9+i2tnf7WP4nMi4CGRY9xTH xTmN9IlTRiJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8wAKCRDBN2bmhouD 1yDEEACJACj8yailxYo9m59X2F5AI8AnXBbGjUQIQX3NbzXTX/d7U/VdW4m8ct/5jgjT8nyW+pd IZ1BVe6l0y4tuf+VTVvmYP/xcV/RpAnK7TE19C3VETr+8Zn8UHmKNd0qwH2sl3smT8NZUc13hud 2gWWcoa0EvNYVki3d7j8kK0c3dJ1E9XEo1kExJkL6KlWUwosYPc2ccIf+d9783zaWIVml/NSeXb rRxzDdwxokIyBphtyyoMg76CsK5uUPeyXOsb2BJo5scQmcXn6yAOq0tQD9SxSCyvFjCy/vS5FXH m7e9X+GdQUgIqQeMymopQwpE7h5ZOU/T1XAV0DlxlY3Nk3SIj8H/WVnrTrERj78di7jIC3W9KoF OVaNSldwsV4ZSec/0Yq/5+GjRNBnXIfgwV72CvUazcfdikW5rst/pkoogSW9CKhAPPNldb8ZOxN QvPTWKmM7oZx/Wt8uvP8ux4n3UFWBKV5mxldKd6v1A2OBDrXhtO0al+SZ3gPPOhcCdQtouqdKtt EBkZiJYmqlROgHm8UO9urOb6TjAoG9yxY77i6Q7pj/naJK5Kp7acGv9mGsC7n6KsTNONfo5PCrR RwrWfJ2pHMKxKipMWFz615H2oCrzct7GqclrgXRTanZ9qbzk4jmAgS+w9trDsf/ab/OaUbnl1fZ D4I5jBkmblhAVwA==
+X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,71 +72,78 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Marek Szyprowski <m.szyprowski@samsung.com> writes:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
->> Confidential-computing shared DMA allocations require CMA backing memory
->> to be aligned to the architecture shared-memory granule. Passing explicit
->> alignment orders through the DMA allocation stack exposes this derived
->> constraint to callers and requires separate preferred and mandatory valu=
-es.
->>
->> The DMA core already records whether an allocation needs shared backing =
-in
->> __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contig=
-uous
->> entry points and derive the mandatory alignment there before calling CMA.
->> Preserve the existing alignment clamping for ordinary allocations, while
->> rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT =
-so
->> callers can fall back to the page allocator.
->
-> Do we really need to pass the information about required alignment to eve=
-ry
-> low-level allocator? I think that all low-level allocator obey the common=
- rule
-> that the buffer is aligned to the nearest power-of-2 larger/equal to the
-> requested size.
->
-> IMHO it would be much easier to ensure that the caller simply aligns the
-> requested buffer size=C2=A0to the shared-memory granule size?
->
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
+are available in the Git repository at:
 
-We already round the size in paths such as dma_direct_alloc(), using
-cc_shared_round_size() before passing the rounded size to
-__dma_direct_alloc_pages() -> dma_alloc_contiguous().
+  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-dt-7.5
 
-	if (mark_mem_decrypt) {
-		if (cc_shared_round_size(size, &shared_size))
-			return NULL;
-	}
+for you to fetch changes up to 601999d004ea467bac8f29196df8af296b08564a:
 
-	/* we always manually zero the memory once we are done */
-	page =3D __dma_direct_alloc_pages(dev, size, gfp & ~__GFP_ZERO,
-					allow_highmem, attrs);
+  ARM: dts: samsung: exynos4412-trats2: exclude memory used by secure firmware (2026-11-26 08:15:48 +0100)
 
+----------------------------------------------------------------
+Samsung DTS ARM changes for v7.5
 
-But dma_alloc_contiguous() caps the alignment at CONFIG_CMA_ALIGNMENT
-(also documented in Kconfig). The rounded size alone cannot tell us the
-required minimum alignment. We pass the DMA attribute so the CMA
-allocation code can derive that minimum from the shared granule size and
-check it against CONFIG_CMA_ALIGNMENT.
+1. Bigger DTS style cleanup from Henrik Grimler.
 
-When the shared-memory granule's alignment order exceeds
-CONFIG_CMA_ALIGNMENT, we need to skip CMA so that the caller can fall
-back to the page allocator.
+2. New Exynos4412-based board: Hardkernel ODROID-U2, older variant of
+   already upstreamed U3 board.
 
-Rather than passing an explicit alignment value through the call chain,
-I thought it was clearer to pass the DMA attribute and derive the
-required alignment where we check the CMA limit.
+3. Correct Trats2 memory range, so suspend and resume do not interfere
+   with secure firmware.
 
--aneesh
+----------------------------------------------------------------
+Henrik Grimler (17):
+      ARM: dts: samsung: exynos4: add or remove empty lines
+      ARM: dts: samsung: exynos4: order *-names properties
+      ARM: dts: samsung: exynos4: sort all properties
+      ARM: dts: samsung: exynos4-cpu-thermal: fix indentation and sort
+      ARM: dts: samsung: exynos4210: sort nodes by address
+      ARM: dts: samsung: exynos4210: add or remove empty lines
+      ARM: dts: samsung: exynos4210: sort all properties
+      ARM: dts: samsung: exynos4210: use operating-points-v2
+      ARM: dts: samsung: exynos4210: align all multiline properties
+      ARM: dts: samsung: exynos4210-pinctrl: align all continued lines
+      ARM: dts: samsung: exynos4210-i9100: sort properties
+      ARM: dts: samsung: exynos4210-trats: sort properties
+      ARM: dts: samsung: exynos4210-origen: sort properties
+      ARM: dts: samsung: exynos4210-universal_c210: sort properties
+      ARM: dts: samsung: exynos4210-smdkv310: sort properties
+      ARM: dts: samsung: exynos4210-smdkv310: sort child nodes
+      ARM: dts: samsung: exynos4210-universal_c210: fix alignments
+
+Josef Schlehofer (2):
+      dt-bindings: arm: samsung: Add Hardkernel ODROID-U2
+      ARM: dts: samsung: Add Hardkernel ODROID-U2
+
+Marek Szyprowski (1):
+      ARM: dts: samsung: exynos4412-trats2: exclude memory used by secure firmware
+
+ .../bindings/arm/samsung/samsung-boards.yaml       |   1 +
+ arch/arm/boot/dts/samsung/Makefile                 |   1 +
+ arch/arm/boot/dts/samsung/exynos4-cpu-thermal.dtsi |  72 ++++----
+ arch/arm/boot/dts/samsung/exynos4.dtsi             | 187 ++++++++++++++-------
+ arch/arm/boot/dts/samsung/exynos4210-i9100.dts     | 125 +++++++-------
+ arch/arm/boot/dts/samsung/exynos4210-origen.dts    |  30 ++--
+ arch/arm/boot/dts/samsung/exynos4210-pinctrl.dtsi  |  42 ++---
+ arch/arm/boot/dts/samsung/exynos4210-smdkv310.dts  |  61 ++++---
+ arch/arm/boot/dts/samsung/exynos4210-trats.dts     |  60 ++++---
+ .../boot/dts/samsung/exynos4210-universal_c210.dts | 118 +++++++------
+ arch/arm/boot/dts/samsung/exynos4210.dtsi          | 179 +++++++++++++-------
+ .../boot/dts/samsung/exynos4412-odroid-common.dtsi |   6 +-
+ arch/arm/boot/dts/samsung/exynos4412-odroidu2.dts  |  41 +++++
+ arch/arm/boot/dts/samsung/exynos4412-trats2.dts    |   2 +-
+ 14 files changed, 570 insertions(+), 355 deletions(-)
+ create mode 100644 arch/arm/boot/dts/samsung/exynos4412-odroidu2.dts
 
