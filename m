@@ -2,70 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68676606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:29:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30204606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nZiOOeXA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPxgoZ+b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wZN0vnh1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiQrur7T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YNwywkpp5R7wKaUOzJDCjV6vLtYW+IrCjvF0YHFwiMQ=; b=nZiOOeXAJODGmB
-	Q8NXlAdW/ihTKxftT/qcn9Glj1CatbyraR4cOACdc1QYeXp9QnrkusrnDUMjPI/xpwunfJ0VgpoFv
-	+CPdzt1FlkOIOgafIuvM+G/zzrypepsSeew7VOkPBM1aNfVAZ5YaZ682IW+uk8Gmst4KCZd9/0LXE
-	d02UtwEP7dg16F9dvtzfXeaeFAd/0SFlyqrl+UiU9SEMW+3A3Evoebyq7mLS8GUX7y/5ZmBcMi9xt
-	ox+0PLtCtJzoH3d1UoVHs87ZclB+NMHL3y4LGs3vmmUk2zXGvLmChh//XPilZcZRFb0Yb6cW3zXny
-	Q8YYP5dzQZT4OqMIEONg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=; b=wZN0vnh1CV4R7Uywd9s20Lk6kI
+	5RNkN2mUCqUyI2HamKu0HnmUYBGXng4a/gb7lVqL0Gxv4tZSwKJU3yruXxKIq4qlo8d1qwoe2bMrN
+	M0Eq5Tjfe52hNdIv+yoPFzMpAZwiiHZD2gGG3RankGkTrldcYX9gSZ3SQDbAdwdYWG6GB+tJeNN5k
+	OgxlGZ4qjOdqjarI0GAQBtUhlDzS20TDXTLtF9iOMiNs1+iMAwSAstgS91ELNGYEWHNh9rPKKBcPC
+	mLFsxBsIgCXPa6WD0Chera70x6tFPIxh4vCFBWQAhLpRT1yvdGrm93TcoiWenmUaFVG9VKCuzZWC4
+	cI2ei22A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7nu-0000000EwmO-0D3J;
-	Thu, 03 Dec 2026 14:28:58 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZ7pf-0000000ExDm-21rB;
+	Thu, 03 Dec 2026 14:30:47 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7ns-0000000Ewlu-1vwm
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:28:56 +0000
+	id 1xZ7pd-0000000ExDV-1YwP;
+	Thu, 03 Dec 2026 14:30:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6E020629C5;
-	Thu,  3 Dec 2026 14:28:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03B31F00924;
-	Thu,  3 Dec 2026 14:28:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8C7EB44988;
+	Thu,  3 Dec 2026 14:30:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6621F00893;
+	Thu,  3 Dec 2026 14:30:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308134;
-	bh=YNwywkpp5R7wKaUOzJDCjV6vLtYW+IrCjvF0YHFwiMQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=nPxgoZ+b+7M8SCzN2F11zTi12ghVlbwY9qzj5F5OctCK/pAo+9kccbqXlB+x4AsqQ
-	 NJxhGsKXnCr7hxBHzo9OhfZMbWZcmNAJ0y7ZVIlxJ2DQm75X9U7GcfzidJ8OarGAqR
-	 907w/gPnJCBPEMiHc4u9p+MDkvH6OdfuNzLQioFp2zwROHN0m/Cf8ks1FZOqd0RJko
-	 VCqr3rH/Ht/3yx/OjSp52GXEjL1zaapmY6DLgOL09ClxgaaxHpEr3f18ZPZVZ+bro9
-	 ET98OYxVz1id6FTZ1wn4FsW/h/ChsjL8NZDNcbEUJUIEDP2lUNjvnJ9CRzW41zoGR1
-	 y8zHaZFJRn+RA==
+	s=k20260515; t=1796308243;
+	bh=ZHdPH/f1VPGjr5HPHUURofmaMuqWOo/jXPcBpK0KInQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NiQrur7ThAApmq+vySzZX3s2Wlc0jaSeT27ToY8sug1nS4bx0ihy9294bkFkEPkgy
+	 CmrqlhFwFmcvBb64eFrUGIXvUCZSnHzytf23FwPUFYDWsoJetzVQBT9r485+hVuKtl
+	 8Saay1kuPhlNfbVag0tgF0q2LigX96NVq5f9HTtenvrGPgkBXb3cwyZ2oH+C25TiYu
+	 JVYdPgBhjKvXY1jqe8BWwdpfFfD2q2oFn0xU/aVAmQZ2lai3qoer4M6j7pHWnL1cze
+	 Cc1EkyZG9nxtPAwma1ACbPeen8crbEiiVEsDJD86EWPpF1t4LxLHkgNMR1wxNxIaSq
+	 aPrepM1P2DhDw==
+Date: Thu, 3 Dec 2026 16:30:28 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+Message-ID: <axF9BESVLl_aMnLm@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/2] dt-bindings: spi: airoha: add AN7589
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Lorenzo Bianconi <lorenzo@kernel.org>, Ray Liu <ray.liu@airoha.com>, 
- Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, 
- lei.dong@airoha.com, Linqi.zhang@airoha.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-spi@vger.kernel.org, Rajeev.kumar@airoha.com, upstream@airoha.com, 
- Weifeng.xu@airoha.com, zhengping.zhang@airoha.com, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261202180735.3591430-2-john@phrozen.org>
-References: <20261202180735.3591430-1-john@phrozen.org>
- <20261202180735.3591430-2-john@phrozen.org>
-Date: Thu, 03 Dec 2026 15:28:50 +0100
-Message-Id: <179630813091.127483.13240011966374833495.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203104925.77590A0b-hca@linux.ibm.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,30 +93,116 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 19:07 +0100, John Crispin wrote:
-> The AN7589 SPI-NAND controller is the EN7581 one with DMA addresses
-> wider than 32 bits. Document its compatible as a fallback pair, like
-> the EN7523 one.
+On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+> > set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+> > inittext section writable").
+> > 
+> > Remove it.
+> > 
+> > Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> > ---
+> >  arch/s390/include/asm/set_memory.h | 1 -
+> >  1 file changed, 1 deletion(-)
 > 
-> Signed-off-by: John Crispin <john@phrozen.org>
-> ---
->  Documentation/devicetree/bindings/spi/airoha,en7581-snand.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+> set_memory_rwnx().
+> 
+> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+> architectures). Collapsing calls doesn't seem to be the worst idea.
 
+I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+added on x86 and maybe others as well.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Since the rework is going to be slow, I can take it from here and post
+a more general patch that updates other architectures too.
+ 
+> Something like the below maybe?
+> 
+> diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
+> index b453dd2d6a8e..580d81324e82 100644
+> --- a/arch/s390/include/asm/set_memory.h
+> +++ b/arch/s390/include/asm/set_memory.h
+> @@ -23,6 +23,7 @@ enum {
+>  int __set_memory(unsigned long addr, unsigned long numpages, unsigned long flags);
+>  
+>  #define set_memory_rox set_memory_rox
+> +#define set_memory_rwnx set_memory_rwnx
+>  
+>  /*
+>   * Generate two variants of each set_memory() function:
+> diff --git a/include/linux/set_memory.h b/include/linux/set_memory.h
+> index 27c32fbabfec..0bbdb63a406d 100644
+> --- a/include/linux/set_memory.h
+> +++ b/include/linux/set_memory.h
+> @@ -100,6 +100,30 @@ static inline int set_memory_rox(unsigned long addr, int numpages)
+>  }
+>  #endif
+>  
+> +#ifndef set_memory_rwnx
+> +/**
+> + * set_memory_rwnx - make a kernel mapping writable and non-executable
+> + * @addr: page aligned start of the kernel virtual address range
+> + * @numpages: number of pages in the range
+> + *
+> + * The mapping is made non-executable before it is made writable so that it is
+> + * never writable and executable at the same time. A failure may leave the range
+> + * non-executable but not writable.
 
-Best regards,
-Krzysztof
+Heh, it is never writable and executable at the same time indeed, but a
+failure in the middle of set_memory_nx() just leaves the old permissions :/
+
+> + *
+> + * Flushes the TLB for the range.
+> + *
+> + * Return: 0 on success, negative error code on failure.
+> + */
+> +static inline int set_memory_rwnx(unsigned long addr, int numpages)
+> +{
+> +	int ret = set_memory_nx(addr, numpages);
+> +
+> +	if (ret)
+> +		return ret;
+> +	return set_memory_rw(addr, numpages);
+> +}
+> +#endif
+> +
+>  #ifndef CONFIG_ARCH_HAS_SET_DIRECT_MAP
+>  /**
+>   * set_direct_map_invalid_noflush - remove pages from the direct map
+> diff --git a/mm/execmem.c b/mm/execmem.c
+> index 349cadd87486..16d795097878 100644
+> --- a/mm/execmem.c
+> +++ b/mm/execmem.c
+> @@ -118,13 +118,8 @@ static int execmem_force_rw(void *ptr, size_t size)
+>  {
+>  	unsigned int nr = PAGE_ALIGN(size) >> PAGE_SHIFT;
+>  	unsigned long addr = (unsigned long)ptr;
+> -	int ret;
+>  
+> -	ret = set_memory_nx(addr, nr);
+> -	if (ret)
+> -		return ret;
+> -
+> -	return set_memory_rw(addr, nr);
+> +	return set_memory_rwnx(addr, nr);
+
+And this is lovely :)
+
+>  }
+>  
+>  int execmem_restore_rox(void *ptr, size_t size)
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Sincerely yours,
+Mike.
 
