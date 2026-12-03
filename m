@@ -2,112 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C54D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 18:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53352606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 18:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b/JwrdJL;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NR2+6EPP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yoXtvbA4;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QYkSWriH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EYtRi8V6RYSOglndiXzxpaxeMN29/FaqordSXGGMGHw=; b=b/JwrdJLWTurez
-	PPoxr+LJBk/IKryG9IUzRY2ROAFM86ZGScEC1c4MBv96vuBaju1OWNZojgzp76Ul+4VmeC/U/iHgt
-	CLS7e50K/OJrbVmT6hZ3pCi2m765jKH/vzpHwVP3g4dsAWB0aq27P4OXQzNVIXsYouQ0bsHVFvt9m
-	XRwA9P6kSqUsz5OpVxpmwDFVCFa1zyOOEPTGdiPua/TCbcvZBp1FC26oquE+dLkJia7ihEoy22hug
-	+NNhUMlv7OMGd6soOT6bbmQtJA78EO05L5qKAPpX2ZlH27fiYcxM59BrkTjUPYjIuKktszZYBul4i
-	zJDwRsl0wLBE7hCYvYOA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=; b=yoXtvbA4QfJfPzbq8EwrHjCTth
+	UVSqvb0FcL1BZlUKU+FUthc+7t3coL1/7+OzmjWhNQdw826UuzQ7sEAE4/1h6qvRIR/Ym1UMVZarE
+	+q1Uh+5ofrEBkbIMOZCii/jKc7dmez1M97kXMGzQGdrUExyJHfhLyS05By6zGVMDlcj2+vOVoPFfX
+	6LL+rPT9X6coUREmoquyVWPrrEXa0rt1KCUSE7UA5OJ8t+c5WfOGcc+38CTij+LWwb3tew0lK9SYD
+	ARuKvMTwGp0Q7bzAgJz3Vb52R62A2dd1r4DwvUHyNy6ed3wUlGfU+voGntO8olyJcvrf3TakHcfWD
+	2vKakr/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZBU0-0000000FZGc-3z01;
-	Thu, 03 Dec 2026 18:24:40 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xZBWF-0000000FZZk-3iSM;
+	Thu, 03 Dec 2026 18:26:59 +0000
+Received: from mail-wr1-x447.google.com ([2a00:1450:4864:20::447])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZBTw-0000000FZGH-40BO
+	id 1xZBWD-0000000FZYM-1q7c
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 18:24:39 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so623885e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 10:24:36 -0800 (PST)
+	Thu, 03 Dec 2026 18:26:58 +0000
+Received: by mail-wr1-x447.google.com with SMTP id ffacd0b85a97d-4ab855a8c21so134272f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 10:26:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796322275; x=1796927075; darn=lists.infradead.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EYtRi8V6RYSOglndiXzxpaxeMN29/FaqordSXGGMGHw=;
-        b=NR2+6EPPijTpzLCmm6R/cMuucQW7Zsmb4OXRoywX0YUaW8LcosLqcrezvaFmQgSfdm
-         +rwBPde+CX5YeWLy5rLbdzCUgUAsUON8objmdtPi48Ds152Qcz4GOxuzHLDSQet5aYVf
-         idRUHzk6IPUHMSf6ihL4fR1xHLSOcNlp3+1rdDEV9bPEXybL0Gp13/zKnxxeYDEPVh8Q
-         TfzfqmlyT32NLPXfkuHVUz1cYATxPBDtgfE4MNptpukLwzroyyyIlKv6ET3jLD/PiDRA
-         pZcjaJj2SnQ0OoxWpWwb1oIoea+5Hu4NsBLD6s2OOrpeapMxljDnHMejAU2G1gnT+ZQ7
-         cbog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322275; x=1796927075;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796322414; x=1796927214; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EYtRi8V6RYSOglndiXzxpaxeMN29/FaqordSXGGMGHw=;
-        b=e1izZJ/wBDk8sj9mmDi9q3FhzgxGdEcuakbiky7GuHYoFNAik7kLbOnyfDKtpmx/dd
-         p6CP/wLdTWbgVc5IkvPWG8KoMK7LTYKvb9t0DQnzMubOgZfArqnC7SJAVMkgyv9ZAJpj
-         KQqkETE+WyLJGxT4CaffjHw02SIK3I0bT1zTs5YklQXGqcbMwvHT9ymEfaiCmA9NmuUc
-         EHX8JME57cYo7V0PcHzKiu6x6Jgk919hDngHAUTj3QRkNcc4+HL36qwqPZFS4aAXPbTt
-         ZTdpECxTQpQ2qcwsIYYs22tbhMzclCFpqPmjWmGSNyc+PVgCjijyBJmmnlGxzq0huOfz
-         iN1w==
-X-Forwarded-Encrypted: i=1; AL+hErFpr7GMwSO/7pTlvMP6DQPqkJ1gp+QWKr3OObfO5v9tpPFQh6Be9Q6GAJVrDZUOgU9h8Cr1DeTFGLHHAcyUuBiR@lists.infradead.org
-X-Gm-Message-State: APuU4Z9sEaNsRpZ0bBmBQ7/HNGhXNfBQbPbevtMyhmE57EgE56dM3777
-	thqkxSmiGjvAdsYBcBBMHP5NwstedzC1OmdbHn2yJ/yj1L0sDe5jlntJrfEIGfDdRuc=
-X-Gm-Gg: AZFdTZfIMD/vmcXbp4l37K11ZBFxnGNR9LFjpS9MLXouNUtr1hbaloQv5LgvUQFZAUo
-	z8g3riXflZi9G4DrBJ9bubY4vEDHj+ysXJVrkBXmsli7RkQIKJf1LCn0aGeb3ZyUP2hzTGJzBx1
-	y9cu+wCVNgOTj9HxUKzZpkfymphlrjYyURZRLSzsvQ3cObkojAKhRA+3DBL4HStad8YIsu3pb5z
-	+Yumm7Vc5k/vdF4Njn+3yvOMv4Lwlx11VL2tRvzN4LpAmI2PW9sn9UUfcUP17I+ETmmghxlQCgI
-	MyrB8mVd0TpHvuTpeDjtg8Vj2DmVD1yU4bDfvubSwD5Nhx4xkXxGaS2tjTfdM/2ZYFz6eansHjX
-	/U1mP0HITd9sy6Ild+QQX0aiN/k93zmQk8dU+7+2IFMUDa88tDq4z/7V5pLyskOUpBQVnThpEjN
-	UgaHamxeyVf6JwCUCVKMmzwFWKagLMXOF2SfihdO2lsiAM3OJk2EMTzQOyeG/RU+wkkG3GkDX1n
-	hrj+VSQTBOjzL30Xu8SabGfqYD2yyHBzjf7AntcWZltsIP5bZ0Xh7PSyeeIJjm81XFEz+NxIDGM
-	SrZwoCW/r9KeNJAr/fEGjS1TPS/nQ1i1P5MFH4K7T9Rd7aeI3a6pPkyyhqCXeiolJNNSYQ==
-X-Received: by 2002:a05:600c:a087:b0:4bb:60bd:53b2 with SMTP id 5b1f17b1804b1-4bb887fe7bdmr895022635e9.6.1796322274976;
-        Thu, 03 Dec 2026 10:24:34 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm835867735e9.2.2026.12.03.10.24.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:24:34 -0800 (PST)
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=QYkSWriHyqKvlS5haFmIrH8+gjHewZgqG1YbQlXazmVJV34q94bR0HEDdKd5LZbscP
+         YwSt/iBxCAOpJUbyMbnKvZ+og2pIaS4pdc/m00hhJJjLuDNEVcUAqWvcWJPkvET8UHDU
+         U3XhlO3KdLbxC47B90qo5ftcAvM/m/FU/uORDfw3S7wNNViSWS0vZzK0hJpPzv62eiwA
+         aNyiOjRVze8g+7FWwUJls0KdhOVboBsMPKdNURXKswSzArAjQRlP5PK80nMv1gEg+Oq6
+         wCBgK/93Kz0XYgtCYGfxg/WUMCTDzkYhidSdlVLU9z/EQ1FMueXogcNvyfnMcu0B7K6d
+         +a/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322414; x=1796927214;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
+        b=xqGeQkMZDzU+bAnOxtVdjv/gix6aVgzlYM6IxC/JwqwqVYlmeeyipwWURt4feGKSGf
+         VsWIHVD2bJHjPGSzYSrZI8rECMbblHg5YzIVdHzS2OEBExduknD9DR2pdLkC55MFh4JO
+         uGyNQDMPE7y5x2X7xj828hEdkDlbl1DN00pjCCdxnf2e+DpZIE/GKl1EmenxakIp1nvb
+         cr6/UlSkbDlc+CS7sLhGxofAfG3M1kxnw2rOCoS5GbLo59q2uv4MhbJjCLtJbBKY6jrI
+         nbGcQl8thw84Tt74vwmgCiD29EEJA7dplf64dB72cw4y47iRhbO7ZmhR04HIOi24Dv6n
+         FSEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkEV/MmidLsVn80waxzkrKGLTw9m0f4WhhWYBIq4JM3CTivdh+hsge/jjQ5zMdiVaEChjrInTzAlm8SX6MMvWN@lists.infradead.org
+X-Gm-Message-State: APuU4Z+gYIc53eHbhGbD+Z/TusUBgf9qf7VweW2xoK9MuWv5Z7NJB2TU
+	yXLwq2NghdjPLbEVT6DZkqZqwY+lVwPcLm+LeXbw+BW4hu+UdmGs6iUrV/XgFK0MlTLFaaeTG0/
+	qSPJdFYigcFi8WxW1Dw==
+X-Received: from wrhm4.prod.google.com ([2002:a05:6000:1804:b0:4b8:1610:67ea])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:adf:e014:0:10b0:48f:bcdf:6f7d with SMTP id ffacd0b85a97d-4abb3c37b20mr66869884f8f.34.1796322414143;
+ Thu, 03 Dec 2026 10:26:54 -0800 (PST)
+Date: Thu, 03 Dec 2026 18:26:53 +0000
+In-Reply-To: <20261115203413.eaa54fcba43adc22@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 09/10] clk: keystone: sci-clk: Check allocation failure
- before copying clock array
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Andrew Davis <afd@ti.com>
-Cc: Lee Jones <lee@kernel.org>, Nishanth Menon <nm@ti.com>, 
- Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- "Thomas Richard (TI)" <thomas.richard@bootlin.com>, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-clk@vger.kernel.org, stable@vger.kernel.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <9cbfc4d1-e24f-435e-900d-42909e423665@ti.com>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-10-lee@kernel.org>
- <9cbfc4d1-e24f-435e-900d-42909e423665@ti.com>
-Date: Thu, 03 Dec 2026 19:24:33 +0100
-Message-Id: <179632227333.3916230.7698020620975219390.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=PJU5dz1rX1p3iqEttH8StjTu+gqZJrYKcdLqL2KGztk=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCmx9+q+WMSYtSv6rPPv1nkGaahC3X+vNeN86/3//9x
- vo0N4m9HaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZgI10JGhml7X4RO/uW15Ons
- mUXad4Pmp7rZ3kriTLzkdGVW1Jn9+6cwMmz5/XQS47etG0U/h7R9f/DomKzPhSPvrk94c1htguC
- fIl9eAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-15-tarunsahu@google.com>
+ <20261115203413.eaa54fcba43adc22@chrisdown.name>
+Message-ID: <9huza4mmnrte.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 14/19] liveupdate: Add feature header to struct luo_flb_ser
+From: tarunsahu@google.com
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_102437_037934_1114BB56 
-X-CRM114-Status: GOOD (  13.63  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_102657_500333_59FC8EAF 
+X-CRM114-Status: GOOD (  18.39  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,43 +100,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-03 10:21 -0600, Andrew Davis wrote:
-> On 11/27/26 1:25 PM, Lee Jones wrote:
-> > ti_sci_scan_clocks_from_fw() calls devm_kmalloc_objs() without checking
-> > for NULL before passing tmp_clks into memcpy(), and invokes memcpy()
-> > with a NULL source pointer on the initial iteration when max_clks is
-> > zero.
-> > 
-> > Return -ENOMEM if devm_kmalloc_objs() fails, and only copy and free the
-> > previous array when max_clks is non-zero.
-> > 
-> > Fixes: 3c13933c6033 ("clk: keystone: sci-clk: add support for dynamically probing clocks")
-> > Closes: https://sashiko.dev/#/bug/linux-4e2ecf16-17f1-4188-880c-c714a1bf588c
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> 
-> LGTM,
-> 
-> Acked-by: Andrew Davis <afd@ti.com>
-> 
-> Side note though, this function `ti_sci_scan_clocks_from_fw()` is an unused
-> legacy function that was kept around for possible debugging. Now that AI
-> is finding bugs in it and causing churn, might be time to just delete the
-> whole function..
+Chris Down <chris@chrisdown.name> writes:
 
-Please submit this change. This is something we can't figure out without your
-help. Thanks
+> Hi Tarun,
+>
+> Tarun Sahu writes:
+>>+	for (u64 i = 0; i < fh->header_ser->count;
+>>+	     i++, fhdr = (void *)fhdr + fhdr->size) {
+>>+		struct luo_flb_ser *ser;
+>>+
+>>+		err = kho_ser_validate(fhdr, luo_flb_ser);
+>>+		if (err)
+>>+			return err;
+>
+> I think there's a problem with returning this error as it is. For an
+> unknown required feature kho_ser_validate() returns -EOPNOTSUPP, but
+> callers of liveupdate_flb_get_incoming() already take -EOPNOTSUPP to mean
+> that live update is disabled. pci_liveupdate_flb_get_incoming() returns
+> NULL for it, so instead of panicking, PCI carries on as if nothing was
+> preserved, even though those devices may still be doing DMA.
 
--- 
-Jerome
+That's good point. After looking at the error tabe, Does -EPROTO sounds
+good when kho_ser_validate fails?
 
+>
+>  From a quick test with an outgoing kernel hacked to set an unknown
+> required bit on its luo_flb_ser entries, that is what happens after the
+> kexec, in that the PCI FLB is never retrieved and boot carries on.
+>
+> Could you validate the entries once in luo_flb_setup_incoming() instead?
+> They are all written with the same header by luo_flb_serialize(), so
+> there's no need to check them on every lookup. Going by the code, a
+> failure there would panic through luo_restore_fail(), like a bad
+> luo_flb_header_ser already does. If the per-entry headers end up going
+> away as David suggested, then this check goes away with them, of course.
+>
+As per the recent decision, collection entries will not have their own
+header instead they will rely on their parents header. And this
+validation per entry will be dropped.
+
+Thanks
+Tarun
+
+> Thanks!
+>
+> Chris
 
