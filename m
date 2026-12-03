@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466C5606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7DF606A335
 	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:18:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=szZPvx4T;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=E/VjODm3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwIh0v4h;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=kmVpeIch
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,28 +14,28 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TJ8IHwncpD3NzJasE+URR793RNUGLCXM7olPq8fhfX4=; b=szZPvx4Tuvp2sK4pTy9170Brzx
-	3AUsLHIJmhRJ9nGBQHaJb8ZJhTp1U1QGq/A8uT+muFHTXIztIBnr1T9edG13fUOgUHxggaHNj7mJl
-	Ps4Z6B7qIic9KjHUl+jjDt5ERcg2S/wqi37L9st9/ADc0uucOfxtPwyUdZyXcfj38jx/aayDIs9cH
-	MzdvUeyDzjTPHI8qBDDh3xL16RCWu3Ll3N7c2b5+dl7CIbq9zfVRyDt5ewuBsngc2DX44p7sjm5WG
-	Oi7jvm8MVlEpt81Eh+HFcrIqDJnAIXXR8h+GQK2oa6JeFbwVJUpRAH9yRvaiIGqh3DUxZYU6AbANF
-	dwzAUqIA==;
+	bh=I3sixJWurAkHu+0IIxYIfET0C5xCjVOceIrXPZ0ngcs=; b=hwIh0v4hqBkuN/Sh+uqW2iWfIa
+	BZHBsLufogwwxZHA4lpqdz1M34xrw7d8K1QH9FlDArFLnG3YkNklMokFwgkfNLxUccGDlKP1NrbQe
+	FHV5i2BCudv+6Kq3mNgmiuJaGAturR6u7xHMSP7rQivegb8dqlabtU6Asw3oFY0hp2chsN6qdDrZC
+	wfYwWhX90WE9xKb1Y75cy8hvjwvxAYxXg4MQL0P8MUQSA4l5KSpBWnd/ZCyBIdih3KOavXR4DzXY9
+	VIjuSkJYTBKpQzfvQ4BG7w1+Nfegxnw3LH0DOnFEAKTr0XpRBYXpfrgfqoNSGAdynk6r2RFscj6je
+	0Hgp1ofw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZARL-0000000FQQ2-0H7e;
+	id 1xZARL-0000000FQQM-0ik9;
 	Thu, 03 Dec 2026 17:17:51 +0000
 Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZARF-0000000FQIf-44NB
+	id 1xZARH-0000000FQKD-068V
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 17:17:47 +0000
+	Thu, 03 Dec 2026 17:17:48 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tPlhxhh1rJZpbRqAdqPq5fNZnAs5aOc/DTY8WE8UC5mMdV/1uqROwFPT3hiqMIb/bnxXoE/pWA/dtw4/75oDEtYtKUFPWn8hpCLyj052Nb3oAc/Bf/6mGWfc9X/8S+S+FVm1cFEj25eIzX2LBLDm6ltsjT98ZEV0fvDC5bdCjnvNBhSc6aXB+5ub5aH7lsDjVLiahazwchjKbYmsfZXuW240OpBMNtqrjdYKgmNHBmrKTbwjMAC262qWF0/1kJn6a4QdKr2jO4z1RLMasiuGoOoQyMkj5sjGoR2eF/sBxwUhNSL/Eg2wf/RZLEjT9n02n59sqpCliH06qkK/o9U6cQ==
+ b=TPSECD53uBmtoeN3CMQW9uxtDOzPlH1e0vyFrp5UWFHRJ4XDFa1iNDQwyrwflqFXqGDllp4no4rLXdr4h8sQXBSD3JvK0l6xj06/scQY2xaoA2kfwa9me969xILIRWXwS9J3xuRlliHwlvRHV+XeWVbIQwOjx78Q5P/3pWSTIElfkbtTARv1LCs2rL/WgWnDxD++UoDkuygxGkw4hVlD6kL955a4cvu2Wdk08CbGEsXCHPvw7GZ5XRGDs13IPMTSpLTjpldIUxk9dtHJIftobUARpLkoMo0E72CBkp+mg9JKw1tqosbh38xUxxno3WiH/LJnaVlZ1lPdDFgsbEXosQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TJ8IHwncpD3NzJasE+URR793RNUGLCXM7olPq8fhfX4=;
- b=WQevSZZ4wubY/IU2d6SyOI1BnV0TvoO4lEf8oPGmJYZXjDBR1U+vDK3AzGICaRwFzRk+I9bPqDMGTSQDVtITFUkFNIX6TzHcmIOqKJQ+hd8AuR4iBeJeS0t03KuzvGRvBY8Wc2NXPT8nydbBg6bjF/8SLXXjPBrjhzlztVYorSyeybkF7dyG3MIdGr8SRD02yaGz6spfwDXtlZUVzTMRb81f/2r4goST+R2wSo/ni9x5hBl326Gl44JowA+WaV2abm98WuvUvE96eLDJWapZ/Q0lmjiL4b71j6daDz9k6X5+PMWvD3O0Xly9/7UDlIkyCVMQa7pedXea9Ejd83GiSQ==
+ bh=I3sixJWurAkHu+0IIxYIfET0C5xCjVOceIrXPZ0ngcs=;
+ b=s4UtQ1W0uMNL2ngiMl2qZr5Ud9OCiUkiZ7bnNbjkMJfE++L2NCg92ct7LSG4xaDZj13YYycQ5a3IeSwfKnpkUWuUI3a0dFDmoMRyWq1DKunA97iXzucGCIW9h+IIrAJTRfYWmF7Kjg+PLdXfD1PsZfitzbTrEvSz7chDk95SH4GXmdfK3nZSAv1cKgIQluy3qHIZSXG8+0O9CPybynjQxYK/A24O51jfVkl718faSNyu5QzmytSjYoPH5Q4gmyOGKNY4IFWXoXV3AQwNNdIDfDaKD4Kc26Jlyo8bDMtGHvLq/WnmWnXsXnKHNaF7nkiWIfxG9cIsOt6qqWK6LzfCTQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -43,18 +43,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TJ8IHwncpD3NzJasE+URR793RNUGLCXM7olPq8fhfX4=;
- b=E/VjODm3Q6+8SffGO8WQaaRLS0xMC5Z/z9VyWQ8q4TBnQCH3BAXymf/BpZzlqGCbWJYLus/4YWaBHFDZykK74jze08MqdLMYAmj8eDQw5DLlUhHqkSZ8K3jkf0BQMkWSpX1fz19YhGwImJyNRulLGUhlmBUiOH44dJtDy4tV6WKOLYWq6moCsY7I0EZ8NxFEezjbJwzcRC8J/LhCgCUlAFyhHvgTCBZYlrA0LKtiwb+jMhwNA0Y1SWaLQkBZnd+dsea8b2CQSi3BDRD9zewLMBIJfe/GXWMbsgWDZk4DM1ROvJZZH5WFyJOTU2dqFUz9MbvLHDIUeZx4z/uWnJc+kg==
-Received: from AM9P193CA0029.EURP193.PROD.OUTLOOK.COM (2603:10a6:20b:21e::34)
- by FRWPR10MB9209.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:d10:19c::7) with
+ bh=I3sixJWurAkHu+0IIxYIfET0C5xCjVOceIrXPZ0ngcs=;
+ b=kmVpeIch9g2058ogOeXyWEEx+IHAPVPD2n9LyJpYcngdNXCHMHnpqkO+IwYCOcS1/ujqXfb+6b6fuszuyDIUxi4Agdu7tnupxixCMCQgtS3gJQ5QIMexDxQm9ndp3cQ0iWM40AmkkhlLPMN/01f9u/a0HjCJ16G7xkLWMtafRIZD9NUbhdkJmXRArcwOoIGBfOE0I/j8L4T8JpQDxur/Y2dmbFF7VA9vK5kxTo1rQmDkJ0AfpJV6S6wNk3FPElNjOr/voBpXPzgUYdSNrSwC4vjWqHdtx5GJWerwEn63CzhrletBYFItNrUAA8w6uISYSDkCGDcK5tOASS46SB4lug==
+Received: from DU2P251CA0024.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:230::27)
+ by DU0PR10MB7333.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:447::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Thu, 3 Dec 2026
- 17:17:39 +0000
-Received: from DB1PEPF000509F4.eurprd02.prod.outlook.com
- (2603:10a6:20b:21e:cafe::e) by AM9P193CA0029.outlook.office365.com
- (2603:10a6:20b:21e::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Thu, 3
- Dec 2026 17:17:39 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 17:17:42 +0000
+Received: from DB1PEPF000509F2.eurprd02.prod.outlook.com
+ (2603:10a6:10:230:cafe::1) by DU2P251CA0024.outlook.office365.com
+ (2603:10a6:10:230::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 17:17:42 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -62,17 +62,17 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
  designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
  client-ip=164.130.1.60; helo=smtpO365.st.com;
 Received: from smtpO365.st.com (164.130.1.60) by
- DB1PEPF000509F4.mail.protection.outlook.com (10.167.242.150) with Microsoft
+ DB1PEPF000509F2.mail.protection.outlook.com (10.167.242.148) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:17:39 +0000
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:17:42 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
  (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 18:18:58 +0100
+ 2026 18:19:01 +0100
 Received: from localhost (10.48.87.100) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
- 2026 18:17:38 +0100
+ 2026 18:17:41 +0100
 From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 To: Ulf Hansson <ulfh@kernel.org>, Alexandre TORGUE
 	<alexandre.torgue@foss.st.com>, Rob Herring <robh@kernel.org>, "Krzysztof
@@ -81,9 +81,9 @@ To: Ulf Hansson <ulfh@kernel.org>, Alexandre TORGUE
 CC: Linux STM32 <linux-stm32@st-md-mailman.stormreply.com>,
 	<linux-pm@vger.kernel.org>, Patrick Delaunay <patrick.delaunay@foss.st.com>,
 	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH v3 5/7] arm64: dts: st: fix power-domain labels DT coding style in STM32MP25
-Date: Thu, 3 Dec 2026 18:16:03 +0100
-Message-ID: <20261203181556.v3.5.I7e77e53b955d7d0f13e898bca1d395584cb6e2d6@changeid>
+Subject: [PATCH v3 7/7] arm64: dts: st: add power domains for STM32MP21 family
+Date: Thu, 3 Dec 2026 18:16:05 +0100
+Message-ID: <20261203181556.v3.7.Ibc243544a13186cabedd574e63a3a1f881f9fcad@changeid>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
 References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
@@ -95,28 +95,28 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF000509F4:EE_|FRWPR10MB9209:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3e1059d8-0a4d-481f-6225-08df51615530
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509F2:EE_|DU0PR10MB7333:EE_
+X-MS-Office365-Filtering-Correlation-Id: eb5ce9cd-ae77-43e9-cffb-08df516156f7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261028144727099003|44046007;
-X-Microsoft-Antispam-Message-Info: 3xZPoolfW2iI+ZXYO70pFaZnQAE9vzvgQChBgVDRxDrGr9+sPTRejAE3CkbFWYkftOltmkZn8AL9nnyJ9yWTG4k52fWOXYp8rXWzlQBRtIDXH0oksNYoCk6XfMtrgwwVxw3mIKZOAyDqq2ZFwy2wExhDDBFS8ZCGWYs2CD2v6pxAGvboBAJ5H9IwO2PG99AG0B73ZQ236YkuhVVpSfWdGO+JyUY/58avZwRh91uYFOQrFA5Dd18A9mpNhlSFnPJFDjKTapMwTxFg1dqfSw9H8oA1699W0OE673HHI/995/xr7dabRYNCSQ7/p8JFmkSe8F8405D5QN5atIS5ibQRaXsimfILQPpov8xj8nWg62r7Fc6rehV0JvwW7+zIhDsrp2ZyS336oEDyFdShWwSCxxWS2OHt911m6HVAK78w6Rwqx+TfSeTUZuMSGlxvw0dTvHDgcHTvjn2qm3naJIdNJIRsLtoPBL0XRAMwje0YiomLA2lpGye5PbaoZWve6rgBp2vFlwvifI+NtGT8XCb4xgC0IshZt4WyHkP6MJwmmknsPKzyKK6MCtkUXYwNxWu96hPZ/aTJa1D6P2fwOzYoCQCmTCeUD0xwfOzNH1xk5IiN64Bt73Haa1s569YQOB207Ea7qQj8yl4m+IX20Txzkw/Ra/LguJYp/2HO//2fpN7hioRl+6MaYoYh2gftyyuhFBL80S0dmzjSCx5D9wrgUmR593NoZ40G+DvuR2hLObBb00qt0C5xHN8pPdDpH3GR
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261028144727099003)(44046007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|11063799006|22082099003|18002099003|3023799007|261009223027099003|261028144727099003|56012099006|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|10067099003|44046007;
+X-Microsoft-Antispam-Message-Info: g2ezeiox19hHQOtUczuQ2JT0sny1qs+cVRvCDIhb4zM4KckUrfI/p2+qdH5QODdxFaxVrEMvT4pNoUU0mKacuS9CjR8bl/tjN3vuuaESNJAMMS4ekbqSGRUvPzdJwQs3pjq34UIXjLHHRjnSoat5m5KW1Apb34Mche/JxdCtuerRzw+zqQ8K0B/r0vFi44uQPVl9CtK7FmELhw7qxPZM37CblGGH25IInuGRYbwy4bTxYcUbSBLSMh91YHGkb47xbOg8GPP9tsgvNhjlgC4mVTB7+QcwosE/CtdjXbf9IQIrYjBsoqgSCp/TFizI9Y0Hj2+Akod++m4O34IAuVuaqFKUiYWI2NZRZDVF7ooG0bkf63+anXdqS28h+v4qhMhjmetJqN03Rg7xGa5Wk2yHKiG08SNIibrYDyIIV8F10Gsw+wGMMAXCHXjjp4EAk7wjNqTGERaPee1DvxOJmUf/Ee+NXb//jz7svGpneE2uYwo/n81xXUHUP8D4/VlRXDioBnBKW8rLSneCEO+g3eDVs4scqXjoeMhN7IKcqHk7C2QsAdFNFQ2Y76z1G7SihIu0cm4UkH2B5l5vEdpYHfKG8FTMluigWf/sQFux8YKpTseKot5PbRT2/EPeE18TGAWXW5SY2Gsk7d78zFO+ZFKNFxii8HaTPzCaihVIJye23Qypp489Bydx3QmcntlAMCSiuhLtcRe2AVu/fT0sm6rCwxwiTtuHcERxDxtZTXwBQ4p2j3e/pvmdeO28W92tIo68
+X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(11063799006)(22082099003)(18002099003)(3023799007)(261009223027099003)(261028144727099003)(56012099006)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003)(44046007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: xtPeBSarM7VfXV+Ek9JMypReihybw/XWVep1g/Mp4ZlUhdOwoP4hxpI3hulHuEUPX9S0YCusysXMRkbju60I4mZeK93DAvpik4MhOL7OmJ8IQq69lxAsc7FWcsmwqwEuxE/jpwR25BPnIyDgfLZQTNtw0CxxAahU/i+/aOi4kVtCWFIbL2gUtsGdiclcr+A0PRRI+kFhdxFQ06CT/jY5WW7I3Y6v0VjyG991HZGVtqwxZQpV/ZCiHquTsJGi304w0YCDAIYUPk1sm+jOTqGe/05QgRSRyHw1zL42Hcf7V+Zl8wUPZ51yN0BI0HxpPWHHMiwPAQNJYt7LtlGxnhskgVRSL0m97clHOhTfivIGCofrUYH2rGDnu03weNOxCfumWT7UTtTuMPpBo2jwaULhT6qcOq3x9znxxBPE9Gp+O9zJEy0JfQZNPlIh6HLgEv/8
+X-MS-Exchange-AntiSpam-MessageData-0: Ai9t1lIzuJ31ssdguxXvsrZlZ+f6CjbDS1YOYUW/0G2VQHmCvxqacMEbs8im4SFTRp3u4vxYIjLV8lJrH0vSUbkFZ7OGpdlnzi/L0gvvWzwPZgtIQHWdx8+/tmEmK7qGVlkOzwey4EzQ7vFNhr2yJqDcLng1BwFowAcTFe7RmbXRXUd9fD89f4r8kcRnOkQ6pd0EIRAqnMyq6Ysa/Xyl86YDtqqBcJ7EO69gO1qsA0PFKPzKdHScrayVyw4TJ4Y8Eb7t74GnJNjQC0X/CbrT66L7X4Z32/wYIWSObAbbk19aeTrUCPVIgrZ1AFH5hUMUPaLYGUjyqOynHo2hwXa5m6AWorJ2kieGs+vA1cPCthmeClN1ySflb8M9s6CAiUmy8z/4d45di0pLvkrUokY13ZznucJvUeKNacR/Pv4QJKDmTiBGsSk+xuEXIkY5xSo7
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:17:39.1644
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:17:42.1501
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3e1059d8-0a4d-481f-6225-08df51615530
+X-MS-Exchange-CrossTenant-Network-Message-Id: eb5ce9cd-ae77-43e9-cffb-08df516156f7
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: DB1PEPF000509F4.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DB1PEPF000509F2.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR10MB9209
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB7333
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_091746_009951_4FF0C2B1 
-X-CRM114-Status: UNSURE (   9.09  )
+X-CRM114-CacheID: sfid-20261203_091747_073570_0922A76E 
+X-CRM114-Status: UNSURE (   9.84  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -137,135 +137,89 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Update STM32MP25 power domain labels to comply with the Device Tree
-coding style requirement that labels use only lowercase letters,
-digits and underscore.
+Add PSCI CPU, cluster and retention power domains for STM32MP21.
+
+Define the CPU idle state and connect the CPU and cluster domains to
+the PSCI hierarchy. Add the D1 functional-dependency domain and assign
+the affected peripheral to it.
 
 Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
 ---
 
-(no changes since v1)
+(no changes since v2)
 
- arch/arm64/boot/dts/st/stm32mp251.dtsi | 24 ++++++++++++------------
- arch/arm64/boot/dts/st/stm32mp253.dtsi |  6 +++---
- 2 files changed, 15 insertions(+), 15 deletions(-)
+Changes in v2:
+- replace "power-domain-d1" by "power-controller"
+- update commit message
 
-diff --git a/arch/arm64/boot/dts/st/stm32mp251.dtsi b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-index 49bc5ca9cf71..b5869313f2cd 100644
---- a/arch/arm64/boot/dts/st/stm32mp251.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp251.dtsi
-@@ -22,7 +22,7 @@ cpu0: cpu@0 {
- 			device_type = "cpu";
+ arch/arm64/boot/dts/st/stm32mp211.dtsi | 37 ++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/st/stm32mp211.dtsi b/arch/arm64/boot/dts/st/stm32mp211.dtsi
+index 4bfd58b26b51..4da0ac7771b5 100644
+--- a/arch/arm64/boot/dts/st/stm32mp211.dtsi
++++ b/arch/arm64/boot/dts/st/stm32mp211.dtsi
+@@ -18,6 +18,21 @@ cpu0: cpu@0 {
  			reg = <0>;
+ 			device_type = "cpu";
  			enable-method = "psci";
--			power-domains = <&CPU_PD0>;
 +			power-domains = <&cpu0_pd>;
- 			power-domain-names = "psci";
++			power-domain-names = "psci";
++		};
++
++		idle-states {
++			entry-method = "psci";
++
++			cpu_sleep: cpu-sleep {
++				compatible = "arm,idle-state";
++				arm,psci-suspend-param = <0x00000002>;
++				local-timer-stop;
++				entry-latency-us = <150>;
++				exit-latency-us = <200>;
++				min-residency-us = <1000>;
++			};
  		};
- 
-@@ -155,25 +155,25 @@ v2m0: v2m@48090000 {
- 	d1_pd: power-controller {
- 		compatible = "st,stm32mp-pm-domain";
- 		#power-domain-cells = <0>;
--		power-domains = <&CLUSTER_PD>;
-+		power-domains = <&cluster_pd>;
  	};
  
+@@ -70,9 +85,30 @@ scmi_reset: protocol@16 {
+ 		};
+ 	};
+ 
++	d1_pd: power-controller {
++		compatible = "st,stm32mp-pm-domain";
++		#power-domain-cells = <0>;
++		power-domains = <&cluster_pd>;
++	};
++
  	psci {
  		compatible = "arm,psci-1.0";
  		method = "smc";
- 
--		CPU_PD0: power-domain-cpu0 {
++
 +		cpu0_pd: power-domain-cpu0 {
- 			#power-domain-cells = <0>;
- 			domain-idle-states = <&cpu_sleep>;
--			power-domains = <&CLUSTER_PD>;
++			#power-domain-cells = <0>;
++			domain-idle-states = <&cpu_sleep>;
 +			power-domains = <&cluster_pd>;
- 		};
- 
--		CLUSTER_PD: power-domain-cluster {
++		};
++
 +		cluster_pd: power-domain-cluster {
- 			#power-domain-cells = <0>;
--			power-domains = <&RET_PD>;
++			#power-domain-cells = <0>;
 +			power-domains = <&ret_pd>;
- 		};
- 
--		RET_PD: power-domain-retention {
++		};
++
 +		ret_pd: power-domain-retention {
- 			#power-domain-cells = <0>;
- 		};
++			#power-domain-cells = <0>;
++		};
  	};
-@@ -215,7 +215,7 @@ hpdma: dma-controller@40400000 {
- 				     <GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH>;
- 			clocks = <&scmi_clk CK_SCMI_HPDMA1>;
--			power-domains = <&RET_PD>;
-+			power-domains = <&ret_pd>;
- 			#dma-cells = <3>;
- 		};
  
-@@ -239,7 +239,7 @@ hpdma2: dma-controller@40410000 {
- 				     <GIC_SPI 63 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH>;
- 			clocks = <&scmi_clk CK_SCMI_HPDMA2>;
--			power-domains = <&RET_PD>;
-+			power-domains = <&ret_pd>;
- 			#dma-cells = <3>;
- 		};
- 
-@@ -263,7 +263,7 @@ hpdma3: dma-controller@40420000 {
- 				     <GIC_SPI 79 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 80 IRQ_TYPE_LEVEL_HIGH>;
- 			clocks = <&scmi_clk CK_SCMI_HPDMA3>;
--			power-domains = <&RET_PD>;
-+			power-domains = <&ret_pd>;
- 			#dma-cells = <3>;
- 		};
- 
-@@ -605,7 +605,7 @@ lptimer1: timer@40090000 {
- 				#address-cells = <1>;
- 				#size-cells = <0>;
- 				access-controllers = <&rifsc 17>;
--				power-domains = <&RET_PD>;
-+				power-domains = <&ret_pd>;
- 				wakeup-source;
+ 	timer {
+@@ -108,6 +144,7 @@ usart2: serial@400e0000 {
+ 				interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+ 				clocks = <&ck_flexgen_08>;
+ 				access-controllers = <&rifsc 32>;
++				power-domains = <&d1_pd>;
  				status = "disabled";
- 
-@@ -641,7 +641,7 @@ lptimer2: timer@400a0000 {
- 				#address-cells = <1>;
- 				#size-cells = <0>;
- 				access-controllers = <&rifsc 18>;
--				power-domains = <&RET_PD>;
-+				power-domains = <&ret_pd>;
- 				wakeup-source;
- 				status = "disabled";
- 
-diff --git a/arch/arm64/boot/dts/st/stm32mp253.dtsi b/arch/arm64/boot/dts/st/stm32mp253.dtsi
-index 8562f13e5284..7df1031b7e91 100644
---- a/arch/arm64/boot/dts/st/stm32mp253.dtsi
-+++ b/arch/arm64/boot/dts/st/stm32mp253.dtsi
-@@ -12,7 +12,7 @@ cpu1: cpu@1 {
- 			device_type = "cpu";
- 			reg = <1>;
- 			enable-method = "psci";
--			power-domains = <&CPU_PD1>;
-+			power-domains = <&cpu1_pd>;
- 			power-domain-names = "psci";
+ 			};
  		};
- 	};
-@@ -24,10 +24,10 @@ arm-pmu {
- 	};
- 
- 	psci {
--		CPU_PD1: power-domain-cpu1 {
-+		cpu1_pd: power-domain-cpu1 {
- 			#power-domain-cells = <0>;
- 			domain-idle-states = <&cpu_sleep>;
--			power-domains = <&CLUSTER_PD>;
-+			power-domains = <&cluster_pd>;
- 		};
- 	};
- 
 -- 
 2.43.0
 
