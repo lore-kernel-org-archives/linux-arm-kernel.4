@@ -2,68 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4292D606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1C660A261F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:17:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UTgKIc2f;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8rydnSV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M1xkJLLs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epAkMHi9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=52hchswAo65qlhYe4LZZnSoiakA8uFU3ctPUqKuUHsQ=; b=UTgKIc2fG2Lfd2
-	eGG4Hxr49yfTgy0lX/xrBfFu5AHuKWzmF0nzDO2ymxBaFJ8dwtowa9adDjeF6lf5Mz8BbzDrygNJ8
-	60YyCnaQtx6V3BIzmaUacuelE5ixg0m8CM45foXOmuogpLMa3f1/7GoFttrCyQPhY5yw+ED7zyDbd
-	KTpkCmgE3vaWq+DrDoaZwyrhqaTfSd2rhay2Grw5NcVaxHhft4/I++W6QIF5MZFXEfKzxYf3SOS61
-	lnAs1eU9kXyvEuZyQBlIwMA3IAwrO+1zOCJWht9dQK5K9jhJqicAImeoTg/Smy08qzQyi3aY9gDGj
-	1kIPJGGvorPAs5HibRng==;
+	List-Owner; bh=tcd3NS26dYZl7MTwBl875bSQP0w47RiHtQHRzXXRHeE=; b=M1xkJLLsCPg3v1
+	0OxASqnwg3qE167b4HGTAdLUwCD5TidbD2cUkKRw6AnS5ULGlp8ysT4LuJ8VDRvB3TIMQntD0hgPO
+	ezQLpxmmZzw3rWcXNTkUfizHA9DFtZTMElVlbB9eHSvw/0Smr7Elt/gmrs360jWdIfCOJQTCqLEWe
+	zVHRCTv4uX5DPpATIGdpo0bJCrBvgWZR7yYfqSByA2kSILKbrzAVhJjgmc6MXchtKPInbKEz4pxV6
+	oc7gCDxSiMmxNE6vcDCQmzAkAJ0Xd+pSpSe8UpVnFCzZs+0R66UGqiNz2g+S/MMozMk0/vvx10dfA
+	wwTTNFIXzkgMoaMsnm2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCIu-0000000FjAo-0Emd;
-	Thu, 03 Dec 2026 19:17:16 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZCIt-0000000FjAj-3nJX;
+	Thu, 03 Dec 2026 19:17:15 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCIs-0000000FjA5-2270
+	id 1xZCIs-0000000Fj9z-1lLb
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 03 Dec 2026 19:17:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B511F429CD;
+	by sea.source.kernel.org (Postfix) with ESMTP id 20AA040294;
 	Thu,  3 Dec 2026 19:17:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF811F00936;
-	Thu,  3 Dec 2026 19:17:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C221F000CE;
+	Thu,  3 Dec 2026 19:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796325433;
-	bh=52hchswAo65qlhYe4LZZnSoiakA8uFU3ctPUqKuUHsQ=;
+	bh=tcd3NS26dYZl7MTwBl875bSQP0w47RiHtQHRzXXRHeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l8rydnSVAOY8ybqz6DtEDgStGtXjfmJf6ERQ1IR9+aYxOb7QY9WdOF8rwUAYYp0aC
-	 9LSpktKoi6eN3auY/oT/CtNyQUVjSvRmhOmiRWemv+pW/5ZS/kfP3otJRnazILfjCj
-	 omnKSX9n7JUYx6oK7j4zsWaSdI71Eb4TaRIOqOjGPh9hOktlQIR2gfc6hiNpeIYFs8
-	 9GSOGCWlKpGTd/nm5bqduD2G5SuHOaft9ztdU47S+4NgSiIvO5mM5tw/3MnbJ2SEPe
-	 GLVTninfRRJofI5Isi/mamDUj10oUR1ahbQhqyrSY214E71Fthz6i8wOp3JYTZu87F
-	 SaJZaTVHnyY3Q==
+	b=epAkMHi9gE7rt9n+wlxumjMpCHbkZTquUx80uAv85zi7Yqi5LxTXZbw2Y9u0CEiZo
+	 0kSSo35uY58ByjSM+w5xfs1+xV2MmXVR1EaLetyZ1sloSmqgB5TNpVnAwzb+0rsYAM
+	 l/2v/4Qwjf21THSybP4AvNPzpQqL3hGogkDC3BoTPzbINja9HsI0k99xoEQz/qlvuO
+	 qSgTu5TahZZbO5/l3Qk3xXzU3UgaAIvURqYKwCp8kEaGomrf0Yt9N8TvSCngVvE8Mp
+	 IWKbF13GbJIIl1LiSoYWRhWNu0kXGbJ4e+6xAMleYfh8R6NZOqVjr7C/TLC97H+1yg
+	 Dz2GQl3gcO4hw==
 From: Oliver Upton <oupton@kernel.org>
-To: maz@kernel.org,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Vincent Donnefort <vdonnefort@google.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mark Brown <broonie@kernel.org>
 Cc: Oliver Upton <oupton@kernel.org>,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	kernel-team@android.com,
-	fuad.tabba@linux.dev,
-	qperret@google.com
-Subject: Re: [PATCH v2 0/5] KVM: arm64: pkvm: Extend hypervisor entering tracing reasons
-Date: Thu,  3 Dec 2026 11:17:10 -0800
-Message-ID: <179632542469.3552036.7290238768801470399.b4-ty@kernel.org>
+	Ben Horgan <ben.horgan@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Sebastian Ott <sebott@redhat.com>
+Subject: Re: [PATCH v10 0/3] KVM: selftests: arm64: Improve diagnostics from set_id_regs
+Date: Thu,  3 Dec 2026 11:17:08 -0800
+Message-ID: <179632542464.3552036.15136577810911581258.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261104140612.137869-1-vdonnefort@google.com>
-References: <20261104140612.137869-1-vdonnefort@google.com>
+In-Reply-To: <20261105-kvm-arm64-set-id-regs-aarch64-v10-0-d5a6aba69d19@kernel.org>
+References: <20261105-kvm-arm64-set-id-regs-aarch64-v10-0-d5a6aba69d19@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -86,31 +87,25 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 04 Nov 2026 14:06:07 +0000, Vincent Donnefort wrote:
-> This series makes the hyp_enter event more detailed by adding a "from="
-> field and by using the ESR class when relevant. This is interesting for
-> example to know when the guest has exited for an HVC.
-> 
-> Speaking of HVCs, protected VMs issue an HVC to share memory with the
-> host. Without this memory sharing, it is impossible to get logs. So if
-> for any reason it fails, debugging is quite cumbersome. Add a specific
-> guest_hvc event that will give even more details than hyp_enter
-> provides.
+On Thu, 05 Nov 2026 11:47:18 +0000, Mark Brown wrote:
+> While debugging issues related to aarch64 only systems I ran into
+> speedbumps due to the lack of detail in the results reported when the
+> guest register read and reset value preservation tests were run, they
+> generated an immediately fatal assert without indicating which register
+> was being tested. Update these tests to non-fatally report a standard
+> kselftest result per register, making it much easier to see what the
+> problem being reported is.
 > 
 > [...]
 
 Applied to next, thanks!
 
-[1/5] KVM: arm64: Add missing exception classes to kvm_arm_exception_class
-      https://git.kernel.org/kvmarm/kvmarm/c/a5ae562e4ca5
-[2/5] KVM: arm64: Use HYP_REASON_ERET_HOST on trace_hyp_exit from PSCI_CPU_ON
-      https://git.kernel.org/kvmarm/kvmarm/c/dae4367bd9a1
-[3/5] KVM: arm64: Add ESR class to the hyp_enter hyp event
-      https://git.kernel.org/kvmarm/kvmarm/c/54570d08cc29
-[4/5] KVM: arm64: Add guest_hvc hyp event
-      https://git.kernel.org/kvmarm/kvmarm/c/172bf4e12f61
-[5/5] KVM: arm64: Add host_hvc hyp event
-      https://git.kernel.org/kvmarm/kvmarm/c/faa023639b95
+[1/3] KVM: selftests: arm64: Report set_id_reg reads of test registers as tests
+      https://git.kernel.org/kvmarm/kvmarm/c/dce6b987cd12
+[2/3] KVM: selftests: arm64: Report register reset tests individually
+      https://git.kernel.org/kvmarm/kvmarm/c/3ce2c97cae1d
+[3/3] KVM: selftests: arm64: Make set_id_regs bitfield validity checks non-fatal
+      https://git.kernel.org/kvmarm/kvmarm/c/62927ea99e33
 
 --
 Best,
