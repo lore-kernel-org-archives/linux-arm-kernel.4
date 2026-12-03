@@ -2,162 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD39606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61FF606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b2Ti2IWf;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YPjHMQlG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IQz+kAhe;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGLoD99r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=VbXFW7s+sLwzO+2TtrPM/+MUUqn0X1rZQiuOmDlaEr0=; b=b2Ti2IWfiAtWzxKHNmKmtwLuMa
-	1cP7YjXK6haTkfR3RdPe0Mf8TPcjAr9mIFU+IxYwNTjSQ9LSc+o+KIa//sp/MKYOuZOslkbrgESvc
-	9lrIDF0082eGqLWE4IbVY8o+5zvsSgVAUthXYNcGz4XUf/H8J8ZGdYL5xa3vNIllvijmveBSU+btZ
-	NsuaN06TNgVWQZ0zur4Eeucmv51S+y4UkZ5Ng+Kjuk0HZkE1d8e7VcRx711+9e3bthGgw4lR18xdw
-	Unv1LXLUK/D57bjX1Qh6bdqSYVimoN3BNyGIrHKoQSBuH5Abcv0pZDzp3y5cWPqa+OxK/p+9Qpl5P
-	G/i8qICg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ggGTWE2G/QEbvwWEBMuvxBxdbUhYTFAS2zFYnP2+JR8=; b=IQz+kAhebmajrU
+	oeUOYYOrFGg+NEH9yYedbCtUQJOKOlCtdQ77ZIWkrxUR05pr0t7u0f6vKNxbuvcXf0VL4zkqHr6T1
+	fQ5BMGJ+hNOQWhcaIMtzC3iXd/WypaI0vog2YCmOEGSoOQxGc5kH+FLBCYed+kCNomiZQcjaBQoVE
+	NWfNQL0n/d57wWNYwPBy+2UHONE8ILbNkJKROaJCpD5kP5GJZ5DIJgFJe4cK0a/6DiS7bAtIt1IfH
+	kDoo7ipN3XxuQFXrz1fhx6LlfSylK2W8Vi5NDfQ6kdWKPJGte3+AwB295X49wYXMm8U8Bz2gYSTeF
+	zd45f0Ceddf03NMDmDHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ79W-0000000Enim-0tNC;
-	Thu, 03 Dec 2026 13:47:14 +0000
-Received: from mail-westus3azlp170100009.outbound.protection.outlook.com ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xZ7AY-0000000EnxI-489h;
+	Thu, 03 Dec 2026 13:48:18 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ79T-0000000Eni8-2rYv
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 13:47:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q9IjGjdD3Xn/x/7wkPU/ZFN2HRTA8njlVjnxj/exiDSObn4QECFWIOtUTumt1Sqf+mCCmQddYsZ3Tls9WfVaStoKZEKyU8Mo1HH0dtxLrmXU1PcT/Np1JIS5YRr11in0JIXBTa3OJJp1ZwXh8RHnv9FT8C0q6QSLxGIOmhNbYJ4AaaSyOsGvWvknNNDkUebUgUzzVl0lbjw/rtmZu5Ls/l+FqairzoY+zlh/ideH7PTIlY4OxkhpLdxlm+rJc5c5ChJjh1Jr9oFai4jBuwAu6tXUsKKgFDWOrQqSSryoYEaVRWnS9w7UyTWkdyabkILH10XbVDXc+mnsOK9djhvu9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VbXFW7s+sLwzO+2TtrPM/+MUUqn0X1rZQiuOmDlaEr0=;
- b=ehU4K7dZN6jASEquaQ2aE746IEl7VnpJ0FfNnt5Nklil0UDo2LNZ+VN5mlPsHGgIdh2zqe7AIHCus97ELVDGN/YyIcYDuIozXn0PK7Vg3k4MHBKazYphJIRJPAXEygpZaYd9Jx3oCzEK1PzinA0wwssaevYM4IX5eB1DpC7k4lJxTBIQik0T6ZXe9SessbIc2UsdAGG6kKetYHE1UxeerRhZd/Y7zW8sBy1ifFmawr04F6ZoOrcJy0mdENzgDZFmXII2q0wWYT7mz+qdmFM9hmYj6sPPIPdg4emBelstQX++M3jR/fZxga0m9D7+cxgl+q0YkFjDbQmpRe/sIEM60w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VbXFW7s+sLwzO+2TtrPM/+MUUqn0X1rZQiuOmDlaEr0=;
- b=YPjHMQlGAv2bAoELeXfAXZ5xJG9sxjoNIrZ1jGef8lIEdJHyc06aYlN/HuucUvsOrIm6yRv41Z6TFq13o0Aznoh98+QSoJwxRrmeXJafC39tFbt28HQMGvchVhGVyFfJCGhQ517kst29M76aedgk2Ryz4bmwzUMEp2HDfJ/+5/nFRtgvOEy8Yl7ZPiaNucag72PzJ7rcFY3SJWS4T+1p1gy9Hq01OIYhDdjKVUzPtW7K55xXWsWQntBeEPW/BcGi0h6mRYQLZ2Um+iy9Qkq66ZQg76bgXbHGQYrUCQZvhjDUh1HnXcNb4LjxOh4f/NFA4BBmm6uIAY71VzMxFU+0dw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CH3PR12MB578402.namprd12.prod.outlook.com
- (2603:10b6:610:34a::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 13:47:03 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 13:47:03 +0000
-Date: Thu, 3 Dec 2026 09:47:01 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 09/18] PCI/TSM: Remove the legacy guest request
- interface
-Message-ID: <20261203134701.GL868208@nvidia.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-10-aneesh.kumar@kernel.org>
- <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5ay0a63hfe.fsf@kernel.org>
- <CO1PR11MB483595B98783ABE4A12A15FB8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483595B98783ABE4A12A15FB8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-X-ClientProxiedBy: SJ0PR03CA0124.namprd03.prod.outlook.com
- (2603:10b6:a03:33c::9) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	id 1xZ7AX-0000000EnwF-1fHu;
+	Thu, 03 Dec 2026 13:48:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 149CF41B1C;
+	Thu,  3 Dec 2026 13:48:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D957F1F00896;
+	Thu,  3 Dec 2026 13:48:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796305696;
+	bh=ggGTWE2G/QEbvwWEBMuvxBxdbUhYTFAS2zFYnP2+JR8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fGLoD99rZVW0z9hIafXbpsy2PefuaW3mROnhCJmXXYMyGDG7D/QbNHrTOuTq5RlvM
+	 P4fSoM49mdtKkGA8NrW0XcTn9LrFEs/MhLMNBHA0gcYM7HUAWS5o8PI6/cvR6tqe17
+	 OoE5Fytr7hU6w7cafBSgAm4VLWdJnJImF3Np4uVgj1kH+Z7t6Cv/I+1yDkykXG6vYG
+	 ObHDT5QTtL7JYuDbW1K3cCCLIn8bjOxtwY0DHaahDxQb7Ax2KCNoEH/7xXZIxNbVyb
+	 xDLbeAwFBAa2QfLh3UlqnNIDFeKIMy1Ms1tvqTzlsZiqgMqMDD2n7x2VL6/AmAUYCa
+	 V94yPo2hx1Vug==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Andy Yan <andy.yan@rock-chips.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	Sandy Huang <hjc@rock-chips.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()"
+Date: Thu,  3 Dec 2026 08:47:45 -0500
+Message-ID: <2026-12-03-1-daily-reply-0017@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
+References: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CH3PR12MB578402:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5c289d8c-4e4e-4c04-ac62-08df5143e978
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: 1VtJ986YX2TrzNYauclSAuRGBTMPn5xooM836XRkAxjhDJAQOd7CJ49VwlgTxDEu1h/b+6DQ58tVjvOHEg57zg8FuoWMVvxx9xR5cEwh0Omk98j0y03LUFvcEWlMZj0QC92r1wxru8ALdZU1DJriiE7sn3hnJ7mLIlAjjVtv6r9E//lHfoU7vhbKivXm5xj5xZDOQxgg73oXzi1qLhgu4ieYDJK1mxUNqwkMUxkUjFolZrS32Oyo6iXTmbs9gQAdJjcnxfnecUe3rZVyJWwO/7fS6u9WP3RyknuSXNURTNFim17jcZ6RPgJoaQ4KIwYYd5zNuGmX/Ih4tw6Zx/Op7RxN7+EMFN+kuL1cLwbB854E0pQLZLTGtychzuJ4vhw9+arCzKMfTeKil1/dXiv4IzqngjF4Anmn9wCebTwt1b+9/ivJDA5y/mM6D3PLe6LaQnZ6w8hEMYLPL4AZEmrfRV2zpG7qqxMoh6S35zr7IvzAfby+sB6sJ9RNhf6yiBjsn1Jf/oLsKtpqaZ1ccl7Me7BI56axYBrkWsL/OmG8/W3+AWXIcgiwKMq85DQC8zq8J5Mkrb3XaC5l32LFcYTDndFNDNgckZp/Wq/LqA7ZeQ3FYmtoX1tfSSgg7i6H748I1ItMLPS5wlmDU075ppi5GLJHBF18DpS6yrKXg+QN3T8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?cFEwtHAA3J44rz16jyfPcC+QaHlQZz2ja8uD5KwQJapPspXoiuzocHddA59O?=
- =?us-ascii?Q?2IlQxkKvaUp0seuR9g/8LSbv5G9yjFvhbKSS1bX+qNIhTTOSpQlRolCs17S2?=
- =?us-ascii?Q?bb8qpYCV1Ymuj7TpAq/gscKcn3m6AD1CDz6rQGkGmxW9+eeg4eUEz9XBwhYw?=
- =?us-ascii?Q?aTWScZgkoWOAgu0ZE+UO0Fo3F7Y70qOjJfmkLuFi3O3Epfb7zohevioNcYLC?=
- =?us-ascii?Q?eF00GBgTuhlzJanq0u+IDpu8NkKWokR8d0MH4YDTjyVvNAlLAilUW3mleca5?=
- =?us-ascii?Q?HM3KgdIUqp+wZcZomM/uaEsxJuCc8rNqTt7DDa6dw2zmOjwiS1sTIQA6p+M/?=
- =?us-ascii?Q?0QPlmMTEal+OEKz/9RLl3kD1n3zewvurWYC2u0fMReVwGBHbjCJVEiN+yJU4?=
- =?us-ascii?Q?dieL4V4/69amoeshvt5zPkEi4V/prkX4xBk8/Rc2pDU0Kn0dJ8WyMa6wLB7P?=
- =?us-ascii?Q?wdJpeSbxyc4SrK7VCrFX6SqPXrsbX57hcd6s2v8sgaT0YRV3GqeBON3TwIJ4?=
- =?us-ascii?Q?Dtu6V40HdqDMO6OIigbnUsG4lTPHO653J00W/X8fuhsTIvcVMr5rs6u2hktI?=
- =?us-ascii?Q?zSE26YjTNNzKFVvUqYTM1tsa3Yi2rwrvYhqpMQbSKUSIlvORurSMdzl7c0m3?=
- =?us-ascii?Q?mzZvbHApzJQr42As4RmpbXtg05w/IQwOoGmgJXobGaLrJKgDvhjgR9nO3Y34?=
- =?us-ascii?Q?we/cYvP92CjlK05dlXU4ZdTyA5mt4AcvbHDFalZQJ/q+dsafm0MSAIIgaYWq?=
- =?us-ascii?Q?Npr5npk9iyTHE6xKtHMxJN2Ocr8btuvqLKHLlNa9eqaKZpAegMYELuk33pb5?=
- =?us-ascii?Q?m9j1rHrFj5gqTEZOqsvPYOlyJrvI0hoULdGrt9nM1oaR+G/NE+rUAw8CSgYM?=
- =?us-ascii?Q?mlshrXfDXJap9JlxWzUVMgox01HHEtkIN7RW+E57XmvPbeaA4ASlP6JgA4rQ?=
- =?us-ascii?Q?7RHIMUAkaYyrTlXKA/dSTfccJxXoXGPHnuSxXIZkqXXM2AcZ6tKc9M/6yGJj?=
- =?us-ascii?Q?8QyP4JaP/M7wwFHXHlj6DiCuaq66+OUokjkGOD3lyc2ltmiWzLy7HxFuIIdn?=
- =?us-ascii?Q?xeftbIMtKVYIaWfVV/1AqZw+I/j50ajL8Ev7JaKiJqP188oktNJXFBALyVSX?=
- =?us-ascii?Q?1I5V6mgsVHXBqfh/yGk3igrB9tjfrrN8M9P9qWMa801uQO62+J75DJ1Z43h9?=
- =?us-ascii?Q?d8vqLdTdMm6O/dBlrijN8qYXuHnXyOYHCCuAd98lIrM6CHD25DvaIdhmp3td?=
- =?us-ascii?Q?QNcgpWP2dPLbPl8H+4iToQExSXb5/v3OgNjUEEHhVwERmrmql//Zdtc3uaG0?=
- =?us-ascii?Q?EQcHhMhftZ74tyBMVyMZYP6oMqW0+quWmluOJQTcUCSagogdXJLPvfsTZvz5?=
- =?us-ascii?Q?bbZRd0wrJPqOCCORBCRtWozk+032uKHZWEeLHfERP9zc1UANYjoZyHpB2ekw?=
- =?us-ascii?Q?5NhkTi+bz+9Uz0ljHAO5rPpTih+GMulpXvN5T3rIkHhVxFUsuuE6uXZ+NpxM?=
- =?us-ascii?Q?8S+TCAC8FvXlZ4gnyI55CHWLxGyfPKlqiBE8G1RUgtnbfxtRv321cG50wdTj?=
- =?us-ascii?Q?ghhvI6UB60gPEUDfsRD7pBWlQ0PhJ532BlvJAbySklBVjMzBLPZ2960S6MuW?=
- =?us-ascii?Q?pW3hO6sVtKv0m/Z9Fg3i2AK7WRtD0VuffQc8oy4zmKzzEOZzKT6CR5Y4OnBI?=
- =?us-ascii?Q?oMmHryiVhV4vlvEo6r0r0crLjop663wq9Q2jhJeMh5p8dlaQ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c289d8c-4e4e-4c04-ac62-08df5143e978
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:47:03.2422
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lkSSnPtQXEJjCI6H7X8wxvTWZLvfuBAHfJRlbRVtWjeBr8AYQH5nKsbNQ9+Wqi0M
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB578402
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_054711_725348_2829C3B2 
-X-CRM114-Status: GOOD (  17.26  )
-X-Spam-Score: -2.3 (--)
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -168,47 +80,21 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 08:27:59AM +0000, Tian, Kevin wrote:
-> > From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-> > Sent: Thursday, December 3, 2026 4:19 PM
-> > 
-> > "Tian, Kevin" <kevin.tian@intel.com> writes:
-> > 
-> > >> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> > >> Sent: Wednesday, November 25, 2026 4:11 PM
-> > >>
-> > >> Guest TSM requests can now be dispatched through the IOMMUFD
-> > >> IOMMU_VDEVICE_OP ioctl. Remove the PCI-device-based guest request
-> > entry
-> > >> point, its scope enum and the corresponding PCI/TSM driver callback.
-> > >>
-> > >>
-> > >
-> > > IMHO since the legacy interfaces (this and bind/unbind) has no user we
-> > should
-> > > simply remove them immediately from upstream kernel.
-> > 
-> > Are you suggesting that I send this patch separately for immediate
-> > merging? I'm not sure there is enough urgency to justify that. Why not
-> > remove the legacy interfaces as part of merging this series?
-> > 
-> 
-> Honestly speaking it's a mistake to merge code w/o an user. It's dead
-> so removing it is always welcomed, especially facing AI pressure on
-> reporting so many bugs nowadays...
+> So an alternative option would be instead taking patch 1, aka commit
+> dcad6dd16e87 ("drm/display: bridge-connector: attach the encoder to the
+> created connector"), so that any of patches 2-41 won't regress, if applied
+> to sable branches.
 
-Yes, but we are in this spot and so I think we should have all
-concrete agreed replacements for everything before pulling the
-trigger..
+Queued patch 1 for 6.18 as well, and kept the revert, thanks.
 
-I'm felling like most things are settling now, maybe in Jan?
-
-Jason
+-- 
+Thanks,
+Sasha
 
