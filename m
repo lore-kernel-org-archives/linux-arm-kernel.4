@@ -2,171 +2,126 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA550606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4DF606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:22:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ylm4v87O;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=KXL17JeM;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=JZ9GihRQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eoKBsn6R;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=myDohlO0;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WTGmAlH5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54XI=; b=ylm4v87OiBfJrI
-	Zl15gqvfNl09fY9ZxWjw9h00SwBLy5Nvzxmhwr13bBW8ZuIfDS0uGq4YkrDvLZzYqvf5YwIJL0xDM
-	IKWy7IFWXkmh3C5Zc8vpXAKU6ELfzNAyVa8l59TZgRM8YdGqwUu6S6KyGuZuqZZ0iwHLi3z7iTuzw
-	4V/oVhbdqOsSLdqK0cInNPCWNvmo7oaagL0AszWl8h/8jjkmbLfqBaX0lOdS8NMqF3iNMJDjV3u5n
-	mchamXmgIwTVvWvhZ3hPd9lTqnCSnntbqVQkpniC61RzfINsKzLyWDLe0XnTjyGTk0tWlaGRRPaty
-	QyACnTPsSCgYlRjdlBvQ==;
+	List-Owner; bh=JIqT0r/4mBPTKqj84cRIk6QcOMmKlSiIhm2JWprLtRI=; b=eoKBsn6R0lxJcF
+	TAhF87pvsqAnMG9p7zpKW+VdDhSc9Fb6rBtfTulzmkuy4LsOXcwkSFNw1PEDDDg60+pRTXh2IyH4N
+	nDjcXjrpgRarpVYkpQ4qZw+zq6oIH0+EisoCIZfzCSBsZa6MAoxCbvUJsBtMu4mm5K70EfmN59Xe/
+	xEsvK6UPUQoBzToM8NLXoTLsybvHhIroTrNPkDcjkZ2N9IHcjAOgtXM4mYlaS24rHTT/3LggxQ8G1
+	jk2sgt2RRZTnshud4pRAGXqEoYq4tp2ZlW28kTJVO07V+hkSHQUYfhE6WDPyo9tAgfPIGJyIRHznm
+	a3BNce47UB+WH80KLHWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCJx-0000000Fjoj-1WdW;
-	Thu, 03 Dec 2026 19:18:21 +0000
-Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
+	id 1xZCNe-0000000FlWz-3hNR;
+	Thu, 03 Dec 2026 19:22:10 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCJt-0000000FjkY-227U
+	id 1xZCNb-0000000FlUs-1weo
+	for linux-arm-kernel@bombadil.infradead.org;
+	Thu, 03 Dec 2026 19:22:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=JIqT0r/4mBPTKqj84cRIk6QcOMmKlSiIhm2JWprLtRI=; b=myDohlO0hhPoM+0ZVyoqeehx1D
+	Jl6bFoAUml0M9QpfifFOrPnJXirH+ucBeleMfXYhhJttUgiQLV1bAQpwNZRfhADv0pFx5G+A5DwVk
+	CKRIqNkKNtU+ZIQvVrwGL4rbtJrBdmzscTdNujwZgcGgwluXgBMBTmgXP7NiTmxTIsD/L8E0E3uom
+	dQn0EXjSVs1Q62bdkVL4acf67slFhodl7LH6JuBLImQKOI3RfqzknXPVSCDD35NhoIwF4Zz4utYMK
+	BKumt4IKmTUC4Jpirfr7jBz5YsQ2xKAETkM+bzc1HGA80+BBFCHvYOejW/U7CTfsLVXsul++RZ/7O
+	qVqJYRNg==;
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZCNY-0000000Dbfb-1ZYS
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 19:18:19 +0000
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IKK7J2027093;
-	Thu, 3 Dec 2026 13:18:13 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54
-	XI=; b=KXL17JeMDSZI7zT+7NF9AMpJ/+bO3Yqg2wcUVRBFMeZnrhyjIgRzLnPvG
-	fCEqfoaCGYGtl3BxxD7FptVTSEhqQOd8AZgxhPKHCcfbwgCH0SiuBHLk/Dm0m3W+
-	quRZ9NOo+8PYMzOE8AXo0D5gYPwU+O6pfpekRFPPoTF7eBYA340/7rxJgu5HNoCa
-	VmLMebfiVm4p2mHnMhNhnOMYVCMCGrAKOZ3KoPsS9Ox00MOT1tPZu6gZcMQ0E3/V
-	YNvqMJYTEOJzvfUsthSMuQvVBt8eaJy78w3wFn/Z1mz7YiqM1q9D2UcQaPjAlFNv
-	VOGCqeJvC0RHkOmfnc1U1hobP1bjA==
-Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11010004.outbound.protection.outlook.com [52.101.61.4])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbby9gyvd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:18:13 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nIgajsoR98Y6pa4mQSdA2i0bCi1v49vQEwj31RyA+2Fg5YSDMiv3bUIeedZHLfVDfmw5wkXjutl9COv8OoxWpP+UrabnTmd4W2zVdCwsvEAkC1XrHUsBeDc5YF0tGJBAx9nJ0L9w3xsCcNhZQoWt4gpvDyzGfI52T+uBrNi85sh8a7jpfTcujwA7KGCoF+RynbhA5MivUQfDa2IOAYaQOA67SX4IZ4ThE/tIVzV41vHaXat5/QyC97L93FdxtBtYR5o0Pg4e5mOSsSHvf7qZUQvDQm1wHmsv2ZrZmXrJt6GVtxnnYagqOuN9zSUzo/wKWyX2bSXRy8TNxLHxJXae9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54XI=;
- b=npS6+l6HfycVRjBJXfvEDIC0FFsvGqNZiYmaqY6DNyDIfsegKyMdzitbLeeB/s1DBLX+l14VkM2V94kCOKLn6tqfFHcFNdZ42gVAwpthf4rb5oU6+3IclMnKKw7NZnBucYnjGQnI6uZC16akp6BG7mZPWuInZvHJSuE3RzsCJvSRmaPgHr8YBj+ZVMKnKli+efraR4rzDZNQK0CpuFZPC2gvbXa9V8htKqMVTiARmH0md77PuM0w5NR1/kYTGt5YsA3K5RLX6Fj0avNNe+1rf7F2GwVhaVp8OUC/DktoDFHqqx6gC2MLoHQFH6hhS5ZV9t4kdlAxlirAoDOcnBpaJw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	Thu, 03 Dec 2026 19:22:06 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bb606491faso639595e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 11:22:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mXdjtMO+7KKm0fQIJn/aKBaP0/GZkylenv268tV54XI=;
- b=JZ9GihRQ5T8aY1XmDIRkJj2D2kz1dqgHas46TGtyTt9gF4IwNt3cfuyQFoplPRYg4lPO+pmoPSxVAvAiXDjje1Nrifca4IC9sLgZBV8hCOC0ZGiBRpFgp+KA91fBrbvMudZr2V7PHDNGD76N8lKIGEz7tNJgoAGKS5Z1a9zplzE=
-Received: from PH8P221CA0019.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::8)
- by CH2PR10MB4390.namprd10.prod.outlook.com (2603:10b6:610:af::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 19:18:08 +0000
-Received: from PH1PEPF00062F2E.namprd03.prod.outlook.com
- (2603:10b6:510:2d8:cafe::a2) by PH8P221CA0019.outlook.office365.com
- (2603:10b6:510:2d8::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 19:18:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- PH1PEPF00062F2E.mail.protection.outlook.com (10.167.243.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 19:18:08 +0000
-Received: from DLEE203.ent.ti.com (157.170.170.78) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 13:17:35 -0600
-Received: from DLEE205.ent.ti.com (157.170.170.85) by DLEE203.ent.ti.com
- (157.170.170.78) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 13:17:35 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE205.ent.ti.com
- (157.170.170.85) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 13:17:35 -0600
-Received: from [10.249.32.128] ([10.249.32.128])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3JHYi13210492;
-	Thu, 3 Dec 2026 13:17:34 -0600
-Message-ID: <80ed8a58-7c48-4374-8dfb-f931406c35c8@ti.com>
-Date: Thu, 3 Dec 2026 13:17:34 -0600
+        d=baylibre.com; s=google; t=1796325723; x=1796930523; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JIqT0r/4mBPTKqj84cRIk6QcOMmKlSiIhm2JWprLtRI=;
+        b=WTGmAlH5JshXAFhQhTA1xygzZEcp555Gl0qSxMMlbb+D9RrMrWakyvYmQIhWHPWOEl
+         S2jmz4CPSL9T3jqVv4kqLWBrJaZ81OQLPKVKMF0RyuuAnh7tbBtAArK0ClVl6ZRFqQoU
+         /LYRNsnE+afO3uGObQeYhSQGIszY7vpfw19PUkwK+DQn/VYj5v9EKn7qcvr8n4GaF5NS
+         xNdWdjf0mBkvuivrGcraE/VUpbz+y4/9nx4najxzhbcZPwB5juQe5IjMuDJ48w68MM/4
+         vp7NF5ay//E6djTUGi236VYPDHClt996cE2ArJIoN6XGycTRku32iCwhdQwLLhjweghO
+         BRUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325723; x=1796930523;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JIqT0r/4mBPTKqj84cRIk6QcOMmKlSiIhm2JWprLtRI=;
+        b=rIHtNezNu67amfKfY54n5ADw3ueLk2LShz1z747egkc4J8n5I8oMJFjGRKaFgk7STM
+         fPUnFomKvBAp79/huMW9EL8I1tSwTf0Ox4wAdAmhyGKDfLA3PajTQwwqzVGSvGVPIvem
+         IStWOqCDUuypEoW4Hm9jP+h75N3uGagTr4gcHYDsqCMzw4fJpKq0myg+jIHnPClfoYHO
+         ouJZuaHju9C/xb2iR4rdRB5jNXqu14dmJkT10fprUbNZ9Mo6ixXMLjqBAPwPRjeMGamZ
+         4K7YfUHpK6dqt00FwC4PxfLHlfnixmQjYGf9uImm+67BJ2fUNzGb38Vxttw2dKFdMKY6
+         XsIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzJKJh0Ol7gz65g6bbcZb+P2MUUK4whcHLCLBcNIcafwskMPy3l84iQXskCbyxQrGUgpP2yYgDn1uTZqb5lM3n@lists.infradead.org
+X-Gm-Message-State: APuU4Z/D5b3KSS01dU+p9nbcJ0Jd9iZPdzVDtntVTEEfdCdiagH3bdyi
+	HBVPdqXiqW13HntwIAAlkVEc9kxoylOS8xklhpGmvDTFqi01vZ0y8gNrZCD0b8jM8kc=
+X-Gm-Gg: AZFdTZcxRN0piSefumxSny9S17ONiCL6VetCglxB+r7BbYe1wrj6R1bqIfsFA2wiRIm
+	jMPIjw3UgKYx7oLO9QfdUSvk/pK/ygzviGIfEdcD9837vcd4CeIqCx4dlZk9r54lYv01wSBy78p
+	lcx24yVRgxWgrS7cAnjFhPNHV2VYHGUMfiI0H0rXQMfutiNbgbbcY4cyrrNmMLYpUa7F8jAzVTA
+	Ur8il/fr8OvzX6bwiJUWLCMsrMw5Y4+/DNG0Yu7AHp46LJgiw1+/HDvL1IsJVz0Dd6y2TIDXHwv
+	WPHfhJQ5C/DijIWmdgy9tfeSeGOHk0Hzvq53L0okm938pL0PobXMBNXf8XNyLJj3W94yDlakgCj
+	XgDjY0dKqGClbyLYaAl1HiIZwDdCOM1NvNgH8OSOs9bOfiXV5A6SFVopIoaL2EcyhIEfdqcvgOR
+	8WlAoeoAruRvKxAyb07ZCljjSmEgNKSpjmLGbTETKEeOsxv6sOcpnnOQDys5PM02/6eETvBuCUI
+	whisyBes9vNnr1p95DwozaNRymBLdHW6fT+6d9CjZWeoCSAH7vsPjtDwv4LvNUWGJ60wRDKD4rh
+	oo4D2sbIuLS++kHJi97MmtX/yP77fIwzUiJZs5I4Tsrjy9+DFOk=
+X-Received: by 2002:a05:600c:1d08:b0:4a2:392:9de2 with SMTP id 5b1f17b1804b1-4bb8882bd7bmr850635755e9.28.1796325722709;
+        Thu, 03 Dec 2026 11:22:02 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8a92sm878935f8f.19.2026.12.03.11.22.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 11:22:01 -0800 (PST)
+From: Guillaume La Roque <glaroque@baylibre.com>
+Date: Thu, 03 Dec 2026 20:21:47 +0100
+Subject: [PATCH v2 1/9] drm/meson: honor framebuffer offsets for the
+ primary plane
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] soc: ti: wkup_m3_ipc: Fix NULL dereference when the M3
- fails to boot
-To: Nhat Tran <nhat.tranminhk2@gmail.com>, <nm@ti.com>, <ssantosh@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>, <linux-omap@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-References: <20261203174139.55646-1-nhat.tranminhk2@gmail.com>
-Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <20261203174139.55646-1-nhat.tranminhk2@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1PEPF00062F2E:EE_|CH2PR10MB4390:EE_
-X-MS-Office365-Filtering-Correlation-Id: b56b3b2f-4b51-46cd-23ad-08df51722a14
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|261009223027099003|13003099007|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261028144727099003|10067099003|261021123027099003|261022105027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: 7Xy9tHZV7UP6aAe50rgZMdfMRju3gE+S0cc4tT/Au2bgDf5ZxLjLjC5B0DA4uYa4JItmAfSAd5inZspA5y262JcB/QdtlWSSjcHEtNJ/0ttr8C9+DsyTtB8LY0xWEjoGYfihpXhutfCg1rd0WCdXcFYPrGijhCi/nPeHd5ffJh1kU0BOUya/lz3izketUybIXxyQy7V4rMmJ2RuM6ppkLJPJEcHkAVCNuVKa3xfPBuLuz82TvLe8o0aQ799Ytld2t8TE1q9MYnIyl+amqrtb12qO7Z7Hk6r6e38EHYpE24c/4Sg0GQbKWQdlfgXtA6C2s1udESkLkfmeZaIjxo/dy3eHkfnq1URKP3bYV44CeSBkJJCd0HoPelSKq3BBeF1HZ9UrBfWsPPSVf/Bo7EDPt7jUdFuBrhXxFPdItvAW+XAhF777G7Y78j7FJfupjq+L0VqYVpln+vqAMzbPjpApBVt5P8txp6h9g4hQbs/tVJeCS+f/a1+c5qSTX61EXN59XyzrAkTNp1iTakjKN5UNIlfKgvZcI+PhHSww5s6wxHtggWXfbzflX7x7O1Uyu+RPMd3DbO7q971aIFApLAl0tZpqFakOfF9BpeuB3zideIqx41T0S20Wiyz+v+j5x5KORyQLZGWf7qxwEsh8e+8nQWGrAJPNza6yT29YuETeF0k=
-X-Forefront-Antispam-Report: CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(261009223027099003)(13003099007)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(10067099003)(261021123027099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 0OzVaKDyWzRnsnItUsfwhh/m5lx2YT/5sB3lvxtQtTcsS0pUhdDTdhGGCWIn71y3wRsn7vM59J0UKkrKx4WbMoTXZqdDxMOrGe8gglE5W7YKsqqBeBxPWWI5NHVoNV6+QuPtLs89w2ZMi4vXUh4hOq0VyvkT9YhKodNYL/p1Fz2vdv4U0JPWwKtpFY7ca5tD4d6/l3bM4HIj4jHO6Uit8L1bg2zaN4ESgIUoR6u4DcROIEigiJl+YzEJ2onTyo72xiL8eBICyfUtkMbAUtcN5S2ppA9q8loIxVui+r8fpKsmosjKblNN0GVh2etMXBN2kFjUN+MwJkMLUxlg0JrwP7viykCekWL6Pa2wIfAZuVsvdqp2LsJ7NvnenUtsJtU1nB4CSC9TQB2zlp/W2fd29grw2TRoj3Q+QAywcCQyPsOrTwYsmEEHWt1i24uIjBQ5
-X-Exchange-RoutingPolicyChecked: WYElo01L/i1s2J3nR+bAhPvO8PxbytIaBoVRkXtuYKsZPKacUvgjL7+xYS4PCOyZJ9m19VUQ8SyNRapnEdX4tfhcDQoIvzH3lLnl+qnbKryNRNPxjGPomQvesHkczVfSyk73+VqpQHdBB5xLdc2wNsTJG/jAmZwdXzZHpxMX+IIdv9O0f5gZQPww+pnSCGhx8+OSuG56grKbBmsu/r/jbtREt0ZW9yKNYLlJONRVtzzGwP/FIrYZB2Jl/EfAkYUI0yqZSSQRU65g+a/QG0FZUpK09ncb0NNnGROkZ2HM4grSVYPVyqX1EBspn0S/IS2OO69EeVFpEDkdu/lT9cuxJg==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:18:08.2931
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b56b3b2f-4b51-46cd-23ad-08df51722a14
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH1PEPF00062F2E.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR10MB4390
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA3NiBTYWx0ZWRfX7tk6Rfq9D8Ry
- yAiNdUhuPjwSGDh/v6imyOFGCZwfIY5IBZAften8UGp7XmNYpTk2CQTXcd0m7jfn3Wz3QvOqfut
- mPVZ9A5MlHiCSlpaJROMfly7wOMmOmw=
-X-Proofpoint-GUID: o6q8Sp3J9WPFIN1OYuPIbtDBOFdZ-PxU
-X-Authority-Analysis: v=2.4 cv=OoTaWC/t c=1 sm=1 tr=0 ts=6b11c075 cx=c_pps
- a=R4qMYQySjg0trGpnu7oNJw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=sozttTNsAAAA:8 a=K8KnfoipKHI0cPEVpEAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA3NiBTYWx0ZWRfXyIAf/W8eXSZS
- cHHSy4A5ECPhtYTqcdxh+5ozfknvGeAA4krqWtDSE27hgqvznRWooddfinJSFbBWEHlpZv0fAQH
- OdE25k18JARlvL0qSUjITOadRCVr2hwW1fAKewDQZrFgkvq5z6BvwnVNrYkShHwCZQX92FZBTET
- NKg3mupzUnfaYqXl5DGnVoIRThVMTlOdXRxu7v1q69E/rPsLbhDPwN9ETNb5NskaYnxbvLrgPYf
- VayKrHaZnWsstV88rQwwWlZb7pC/LZAL9bEA2n7f30hDJ4BEGk8yb1E4RWaOap9un5gLdFM1mSH
- GLLAyIvgQpNDz9hFNkiOvbSVmu9ra0MYLVdkST8N+fcYmBm2yhjVTiBznjWgOR4Ve54OCFkGQmL
- xnbREPt5RTV5Vg3ZP0uNKzeFZVaGoG07SYLqcKby6ZfGRwsnwvqoN6tw894xoCzDcrmupJgp11W
- izw7fL1a9v+4jZ/nG6w==
-X-Proofpoint-ORIG-GUID: o6q8Sp3J9WPFIN1OYuPIbtDBOFdZ-PxU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 malwarescore=0 bulkscore=0 clxscore=1015 spamscore=0
- lowpriorityscore=0 phishscore=0 suspectscore=0 priorityscore=1501
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030076
+Message-Id: <20261203-meson-g12a-osd2-v2-1-8a4a57d32e20@baylibre.com>
+References: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
+In-Reply-To: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, 
+ Guillaume La Roque <glaroque@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796325720; l=1022;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=k50hqgsVMBvR8tn2O3e6eMCuLoXCMvLmSKGHlcpCxKs=;
+ b=uVi5mLb3pZRCLVB2ECerHSFXWDbOWezBV9Fw8rngm/uWAUn7xQT97y2FtPOmJlOvHVfpxhozf
+ 47GMUKLyDojD75kwD9A6xCx/bebyhFva6YTYivwOSda4sg3aD2ovTtB
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_111817_652735_76B076BF 
-X-CRM114-Status: GOOD (  31.27  )
-X-Spam-Score: -2.3 (--)
+X-CRM114-CacheID: sfid-20261203_192204_530225_27072B0B 
+X-CRM114-Status: GOOD (  12.27  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -177,132 +132,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 11:41 AM, Nhat Tran wrote:
-> m3_ipc_state is set by the rproc boot thread only once rproc_boot()
-> succeeds, while probe returns success regardless of the boot result.
-> The pointer is used both to tell wkup_m3_ipc_get() that the M3 is
-> available and as the only way remove() and the resume callback reach
-> the driver state. If the wkup_m3 firmware cannot be loaded, for example
-> because the driver is built in and probes before the root filesystem
-> holding am335x-pm-firmware.elf is mounted, m3_ipc_state stays NULL and
-> both resuming from system sleep and unbinding the driver dereference it.
-> 
-> On a BeagleBone Black (AM335x) with the firmware missing:
-> 
->    wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
->    # echo devices > /sys/power/pm_test
->    # echo freeze > /sys/power/state
->    Unable to handle kernel NULL pointer dereference at virtual address 00000060 when read
->    Internal error: Oops: 5 [#1] SMP ARM
->    PC is at wkup_m3_ipc_resume+0xc/0x44 [wkup_m3_ipc]
->    LR is at dpm_run_callback+0x4c/0x208
->    Call trace:
->     wkup_m3_ipc_resume [wkup_m3_ipc] from dpm_run_callback+0x4c/0x208
->     dpm_run_callback from device_resume+0xf0/0x298
->     device_resume from dpm_resume+0x178/0x2dc
->     dpm_resume from dpm_resume_end+0xc/0x1c
->     dpm_resume_end from suspend_devices_and_enter+0x25c/0x9d4
->     suspend_devices_and_enter from pm_suspend+0x2f8/0x340
->     pm_suspend from state_store+0x68/0xc8
-> 
-> Unbinding the driver, directly or through the mailbox it depends on,
-> oopses the same way in wkup_m3_ipc_remove().
-> 
-> Split the two uses. Set m3_ipc_state at the end of probe so it is valid
-> for as long as the driver is bound, and add an 'available' flag that the
-> boot thread sets once the M3 is running and remove() clears.
-> wkup_m3_ipc_get() checks the flag, so pm33xx still defers its probe
-> until the M3 has booted. The boot thread sets the flag through its own
-> pointer because it is started before probe assigns m3_ipc_state.
-> wkup_m3_ipc_put() keeps checking only the pointer, as it has to drop
-> the reference taken by wkup_m3_ipc_get() whether or not the M3 is still
-> running.
-> 
-> Tested on a BeagleBone Black:
->   - firmware missing: s2idle with pm_test=devices resumes without an
->     oops, and repeated unbind/bind cycles no longer oops
->   - firmware present: the M3 boots, pm33xx probes, and s2idle still
->     suspends and resumes
-> 
-> Fixes: cdd5de500b2c ("soc: ti: Add wkup_m3_ipc driver")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Andrew Davis <afd@ti.com>
-> Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
-> ---
+The canvas and AFBC decoder use the GEM object address directly. Include
+the framebuffer plane offset so scanout starts at the requested offset
+within the object.
 
-Acked-by: Andrew Davis <afd@ti.com>
+Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
+Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
+---
+ drivers/gpu/drm/meson/meson_plane.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> v1 -> v2:
-> - Instead of passing the state to remove() as driver data, keep
->    m3_ipc_state set from probe and track whether the M3 is running in a
->    separate flag, as suggested by Andrew Davis. This also fixes
->    the same NULL dereference in the resume callback, which v1 missed.
-> - Retitled from "Use the device's own state in remove()".
-> v1: https://lore.kernel.org/r/20261120141139.55783-1-nhat.tranminhk2@gmail.com
-> ---
->   drivers/soc/ti/wkup_m3_ipc.c | 8 ++++++--
->   include/linux/wkup_m3_ipc.h  | 1 +
->   2 files changed, 7 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/soc/ti/wkup_m3_ipc.c b/drivers/soc/ti/wkup_m3_ipc.c
-> index eb6074a67ba3..7f9d67115ebf 100644
-> --- a/drivers/soc/ti/wkup_m3_ipc.c
-> +++ b/drivers/soc/ti/wkup_m3_ipc.c
-> @@ -569,7 +569,7 @@ static struct wkup_m3_ipc_ops ipc_ops = {
->    */
->   struct wkup_m3_ipc *wkup_m3_ipc_get(void)
->   {
-> -	if (m3_ipc_state)
-> +	if (m3_ipc_state && m3_ipc_state->available)
->   		get_device(m3_ipc_state->dev);
->   	else
->   		return NULL;
-> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
->   	if (ret)
->   		dev_err(dev, "rproc_boot failed\n");
->   	else
-> -		m3_ipc_state = m3_ipc;
-> +		m3_ipc->available = true;
->   
->   	return 0;
->   }
-> @@ -695,6 +695,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
->   		goto err_put_rproc;
->   	}
->   
-> +	m3_ipc_state = m3_ipc;
-> +
->   	wkup_m3_ipc_dbg_init(m3_ipc);
->   
->   	return 0;
-> @@ -708,6 +710,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
->   
->   static void wkup_m3_ipc_remove(struct platform_device *pdev)
->   {
-> +	m3_ipc_state->available = false;
-> +
->   	wkup_m3_ipc_dbg_destroy(m3_ipc_state);
->   
->   	mbox_free_channel(m3_ipc_state->mbox);
-> diff --git a/include/linux/wkup_m3_ipc.h b/include/linux/wkup_m3_ipc.h
-> index 5e1b26f988e2..f4a8ab45ee30 100644
-> --- a/include/linux/wkup_m3_ipc.h
-> +++ b/include/linux/wkup_m3_ipc.h
-> @@ -29,6 +29,7 @@ struct wkup_m3_ipc {
->   	int isolation_conf;
->   	int state;
->   	u32 halt;
-> +	bool available;
->   
->   	unsigned long volt_scale_offsets;
->   	const char *sd_fw_name;
+diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+index 76eb8b80ad8a..639234d2f9d4 100644
+--- a/drivers/gpu/drm/meson/meson_plane.c
++++ b/drivers/gpu/drm/meson/meson_plane.c
+@@ -368,7 +368,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+ 	/* Update Canvas with buffer address */
+ 	gem = drm_fb_dma_get_gem_obj(fb, 0);
+ 
+-	priv->viu.osd1_addr = gem->dma_addr;
++	priv->viu.osd1_addr = gem->dma_addr + fb->offsets[0];
+ 	priv->viu.osd1_stride = fb->pitches[0];
+ 	priv->viu.osd1_height = fb->height;
+ 	priv->viu.osd1_width = fb->width;
+
+-- 
+2.34.1
 
 
