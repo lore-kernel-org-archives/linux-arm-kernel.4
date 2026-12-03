@@ -2,130 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD42606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3DF606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yk7jtH0d;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=TZTDvSec
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NOidZ1MK;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=TaO/h1ef
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
-	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sH383W4Shbud6xvOmoiKQJyYBZhylJGzwQWAHnGkbQY=; b=Yk7jtH0d3ANZdtgmgyLpsZRvRa
-	ai/9t5S49OdhKRPsyzoV+aH/BGbFY2B8f+0cE7JgK5srJ9wYZXFwMTIZBctI+1dXNtf4u+OQg8Rt/
-	/o01wbBKoRIftwQ8FCdnM1CMjEGqBpoCjTvO/XAOvaGJfoDcO1ZWkHg6GP/sTzmmeKZ7zQMTYFcSX
-	6wsAPadQazmlsG9IZd7rlB+kaxdaFgQorKrkmdS+x6Y4Sb9Qi56XieJjBlZ/Jr99iR+IPbP388DYT
-	K2LweE+I4wNSvTYd7A/hTfrmF4wbnUKHK0rJcgcrWAsSW89YN5g8YPjFB4VRXpA0XGotaLN63M9Ug
-	deyFynbA==;
+	bh=KzPq6OD5NQhCmXuJF37CVm4L0XJQA4KSqHDvPJxd8bY=; b=NOidZ1MK6rcnNmmdjwAHm8uRgz
+	px2l2kwqAB3bM7iJimpWwb8JUcaX8ePW9nrc294iObYOWWiXl/DkYe6z2/LVUTpxu4d0bx/YYbaOP
+	cY6ygvBTtqWPr7Qwa9kSJvkr8RbKTTiegCpdZaAIjmFdf4Pb8bITkAJBaVrFw7j3xQ1U1tfcQPWy+
+	OUgAjMJQBq1JNkFnlr0rHbmeGa4yKWm/6ae0d3ueMmZ+vZMeAlWweFW4jZ1MMZpRvR/jqb+xsVl/L
+	q6Vww9kZuK1RMND10UfSmpJrssu7CNz7L1USnU4cNPAYWLl6e1SHy8vw7gb6AWedkSKc14Uvjscdq
+	pNTlQJSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCX5-0000000FoVO-3ewh;
-	Thu, 03 Dec 2026 19:31:55 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xZCrb-0000000Frw9-0mux;
+	Thu, 03 Dec 2026 19:53:07 +0000
+Received: from mail-francecentralazon11013023.outbound.protection.outlook.com ([40.107.162.23] helo=PA4PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCX2-0000000FoUV-1KKq
+	id 1xZCrU-0000000FrvH-2cA7
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 19:31:54 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so1406905e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 11:31:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796326310; x=1796931110; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sH383W4Shbud6xvOmoiKQJyYBZhylJGzwQWAHnGkbQY=;
-        b=TZTDvSecP+VFMAMTrOe3CzzUaTpbVgvK6+WlRASqDdCLyo+JvAkw2q/weA1VjFDvH/
-         H58YeOVUj/kvBkYxvttqvdUMtQKqH2SPLWI3O/Ec60hOex1tUi8vxVoGJvfRzw5WOnIc
-         58DafOiSbT5B0v7ix8pnM3onJjADl2f6fxXvyNpqVjJGf1IrEBXyGlOgo0RuNMBelCG1
-         tONTnV5TUDZ+3NwfeCeX3mxLBXyny3sGwA3jOHGVpaarazAFuNbjORcJBdTXSM51/jq0
-         ui9gw0cNHl3PRHzyDLc8C4OCGhnXb8Qdts4Pp0T0uNQe9KsvAOQGd2njRoRKxc7IcSSu
-         WAEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326310; x=1796931110;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sH383W4Shbud6xvOmoiKQJyYBZhylJGzwQWAHnGkbQY=;
-        b=ylvhIx1nWVdtMqTZmgbfa1JyE0CJZmjfZMfIQ2UWbFFpARZ3Pbkm3pog4VoppRNUv9
-         oaL7lvkCwafOlJFxeJ51yeM7nwnvjTPHrzDv7ThnA6vFvRc97pCEU2TGxIth6ZTQoMmh
-         mGyc6zBL0uQY7H26+hHbd88nx1NUBLZzMt/GAZWeOlz4noo2s/iHIx6AzFlyO549sxcy
-         HzI+4PY1r956l2YNxdTRmjNuV4lFkzzlkBY8bYxwvGNGQaP4U4ebpBZ9AZfoR2L3nuib
-         fAtrXOodj839DAqmt6z3EzFzb5zia1OKzRytxbFTAWhzfEjOGMb2PCdN2KRGhbR+/aSC
-         QFuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWHDHcMNpxL4kR+Sp04eiR3IttARsVIlmSdsxnwB8G3L1iYEUqOnk0QVg4ZX+FS9V318imRj5W5omCPAf+DfSQ@lists.infradead.org
-X-Gm-Message-State: APuU4Z86Vp4nLRNB8/1ywQEDvI6zZO0BTGgbKKZnDrW/vjqPiO5R1ufH
-	ulKXdyOR41Lf/nuIRfDaFlUPtsFCsxsQbhlL8lRgNzoAgeWrKzHH0LI4Lg/droBrYWg=
-X-Gm-Gg: AZFdTZcqdHfvZaHxBwa5H48SP0vnZw8zNRu0VyJQDvDchgAvfjBwV3hZgeCEkxO46ym
-	TE5o/qvJkgixUBSM7wyZx5rY7Cm08YxxGleepL+FNjW3SuvG72e7tCbxjwRZF/xDb5ZcY1oqhrY
-	XUXw6WFqG/mtndRY82sLX1tCe0FKojdvlJPjY9AClpvNgUNSATo+Oo6vMubtG76OLuwUWCT65Gl
-	cSfyrvywmpYcJewegCEtSxPSDW0Jm8SuG/wCEUvAKcuTO+5MkArHWcvDPlIAOd+P10oO755tUHx
-	u49JR2DmBkESXVkGlm47cosJk5p/tQzA3gG6kgXTBtdO6DsKbn9n+Jmz+uUQHkDfdQV40LZS1/z
-	Oaq7dP/KeX3neVmSBqguZhwizefNUdJn3HMc4sbQAgSohRbjWcP5AsNpWnVlGEFxLU7Gtoe3gIX
-	zuBYiLXEHJ3FY2n12/VDo3gJcJfi/Q6agjRydK9xh1C+CIpQ7l592GSQQekBVQ2/udDVRXGFi//
-	K2hO+HcKCvaoGAEsYc+JG4tAyaXNjPnTCKn312myy+SbJ98xxvLzUSQ42yzewEIOLo3n9dsjso1
-	2MSUoBRdYHEGU4YwzQqt766gDWj5g+xsvfvso4AGbRvqv/S2Z/lNOYehHeCqnk9robEhWQfCL45
-	0db3/V9Y=
-X-Received: by 2002:a05:600c:46d3:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bb88812200mr956012055e9.17.1796326310205;
-        Thu, 03 Dec 2026 11:31:50 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00704ebsm102022195e9.13.2026.12.03.11.31.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:31:49 -0800 (PST)
-Message-ID: <adbb15db-23fa-41e6-bbe6-3080b435363a@linaro.org>
-Date: Thu, 3 Dec 2026 20:31:49 +0100
+	Thu, 03 Dec 2026 19:53:05 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Dqad/bOHqVKITiLVkGLyCgv8hezUF+owxqBsN6gW8BPgs2fW0Hv2pI1qHJx4Xa+xXIbe78HnzRz7boYp8BEuzqNsR+2rUE6o/SvJc0+wWJkyCv0d+bpUtPt5XwEfYxG0iGIZz4rJn3c9GXag7hHOENM28P3vZrIkJGDDVOfX8muEO2GJUAgSv90Bqjtd3nw3oh3/0iU7WO8Sx9KpEMGLFuxqh5ou+2/kVDRYMttiVoISrXincTrPvR/N8BBdElVPVjU/85mnMMQ+UprIxmfoUOs43zFfRCO91OXBFdxZ3FaQk1CitiNS2tqDU3TVD7AFrsGvpTMkTGBYdaXE9TWQsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KzPq6OD5NQhCmXuJF37CVm4L0XJQA4KSqHDvPJxd8bY=;
+ b=Qal8a9A8MRiRyd1vhX3TYx8+pF8e17atGRKx2QRvJhdWp7BwaSdFCLpAfru5/mGLXY3nqoQjFDMIpfsaVeuSWzsUx2YxX7NW3joLmtSBzgVB4Rh3Bg6uzaN36u7O9WIc1wQrRe1boMZ98a+e8ByCnMyYKzo/HCDushXt1ObcMT6XLojWjIgpL1tXS8O10bucAGKZh6LLww73mKftogB+KyrQ0kLPtlfKBfIQw2A4WqExGEeKpJJzRRU7WzTBDNOeg79F5+7f7GS4jx8cQGKs1lbHqO6Svh/+aPBmm9YCIQKtui7cuDdwlqeZ4MvJ3OmZ0vRa7Ys4Dvoc+qghC0KSjg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=illinois.edu smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KzPq6OD5NQhCmXuJF37CVm4L0XJQA4KSqHDvPJxd8bY=;
+ b=TaO/h1efpQwriCaDQkczNwYuM7U2nvu7QWqczR5nZw1WTznn/2mZnN1VgKWbSYishwYY1F89HsAh5FHoQhIz61bMbS1JOhzHYAOannEUi+uX0eybT55/0T64I5qYvRwqRFTS4r2YKEhG/PDlmW9Ft5poyY7IcGIILYqozfULu13+rPKviDAWV9OTjwWdMgjr8YdYR1jxbOvWcrqCoIrYfI+uiazTwIglLz07U7kiilpdyCDJOsSrYIUgV0q7j93AILIo+pjWzvy6K98QB3GjMi/kNSxiN6MJ8vRE4FrmzhQotCnNBZ35/lqs/UtPTiW/j3SNCpHXDAuFQ/fPnUsqLw==
+Received: from AS8P250CA0004.EURP250.PROD.OUTLOOK.COM (2603:10a6:20b:330::9)
+ by AS1PR10MB5625.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:478::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Thu, 3 Dec 2026
+ 19:52:52 +0000
+Received: from ZR1PEPF0000E464.eurprd04.prod.outlook.com
+ (2603:10a6:20b:330:cafe::87) by AS8P250CA0004.outlook.office365.com
+ (2603:10a6:20b:330::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Thu, 3
+ Dec 2026 19:52:52 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ ZR1PEPF0000E464.mail.protection.outlook.com (10.167.241.57) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 19:52:52 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 3 Dec
+ 2026 20:53:58 +0100
+Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
+ STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 20:52:51 +0100
+Date: Thu, 3 Dec 2026 20:52:44 +0100
+From: Alain Volmat <alain.volmat@foss.st.com>
+To: <weidongw@illinois.edu>
+CC: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil
+	<hverkuil@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	"Alexandre Torgue" <alexandre.torgue@foss.st.com>,
+	<linux-media@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] media: stm32: csi: add missing SBGGR 10/12/14 bit formats
+Message-ID: <axHIjG7E8Rnuhtsk@gnbcxd0016.gnb.st.com.gnb.st.com>
+References: <20261202-kbug-l1928-v1-1-29f5428e8cd4@illinois.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 1/9] drm/meson: honor framebuffer offsets for the
- primary plane
-To: Guillaume La Roque <glaroque@baylibre.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Simona Vetter <simona.vetter@ffwll.ch>
-References: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
- <20261203-meson-g12a-osd2-v2-1-8a4a57d32e20@baylibre.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261203-meson-g12a-osd2-v2-1-8a4a57d32e20@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261202-kbug-l1928-v1-1-29f5428e8cd4@illinois.edu>
+X-Disclaimer: ce message est personnel / this message is private
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E464:EE_|AS1PR10MB5625:EE_
+X-MS-Office365-Filtering-Correlation-Id: 689f414b-9dda-4a5e-bccb-08df5177040c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|56012099006|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|10067099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: /xdH4Z766+z3+BQqrGKAQtL3HUynj/Mpu9Hsg+rZF7Y6OSWa0Sv9K216FRt+5ZdyQZYfm47ANiGSuMyZw0bYkWCNeDkSWolM1p8WFyT7fbTnnVdOhwhChlXRpO6sQiL9xXTpN0JxlFzDE9+LJ7yLkctLcR1ekd82SCp4OvRI86FvRLLX1mZzoXJhwBjHc+x56PkHoX5XDQ1dqTNVVJNis0cLwicpgZhMQQxQz9JgjmxRuZNtjcRxWoxqfhmUTEVxmrAVVYe53WNHK4epNG81QrU+eONjv96E7xxlKWu8QW4EguOCPFzBPDSqCY9PIOe1hwUXhWvRuI1S0aW1oG5qWKHk0Klx0acfH8VAXw6ty2XFJsYDCuLeEx5xNSO0dqIn6Iq4ufLuMF1OwNpxI8zz/bPOmD4ob30WS0orn7spMeQFLWkXdC6vGf1ALBDcaQAY0S9i0/Y4JSTnOCPj9JKxTtNu4rOgJ/bjQyzSYWGxnw+QBPweKPzIndu4l8NmY90rk/IKtU+76wRDM13I+tulmUiOOSQtBFpXhIuwXNrEZ/KYLrohl1uHkz+rZv8hbs0DXVsPFfWXO4V1lsuCv+ORCYcUTZYOr4hoDr2C9S5e0CjN/S8aH1pGTGufntVATf432sBF4PMgH76x/0kQ1B/22DVN09Bafu6fhWNqfvuXc02ZVtAQ04NXNqmxXP63uBvkqAZ9CY5+vi9u+QH//EFnwA==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(56012099006)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(10067099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: WnCveK8KYxtejj54Dcbm7QrPuX1BB8ZanDdLLfaahiX71PLgqBNCZrY51JWvTMevY+8KKF3RFDGFdqwoDRO3KBW9oYTrY/bwQ4AmWxwoW5maDc8so/1/f7v9qQOoBYr8bRPAyDCMTFgdVeLdCnkgDf95PQvrlfMKtlAjYDxe90SZTmpfyNMQteUm7HO+yLjwBrzVFmzgNSUIvWJvdodX+aJeauNw6s0rpSuOUHfv28exBhw3aec1/TAqctm92SgowtnN9EodSzsUjwHIfLQdaNhWS3FTU4BuJktSg+EEWltZyG1q1nb0knVTO+GqhbPAXALKObSJch4wa20+yMivDUNsFIB5PNDsjNLmiFb2CPbZHUwspQCG0K8Q9M5BcEeTfmHmeH4AL/dCNoxpYQyEMdGSOUVi15ickiskByuQxasFnWU/1hVjdXNJGM6m0XNV
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 19:52:52.0451
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 689f414b-9dda-4a5e-bccb-08df5177040c
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E464.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR10MB5625
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_113152_636707_8B70A8BE 
-X-CRM114-Status: GOOD (  14.57  )
+X-CRM114-CacheID: sfid-20261203_115300_890787_85D4DBB0 
+X-CRM114-Status: GOOD (  22.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,44 +126,90 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 20:21, Guillaume La Roque wrote:
-> The canvas and AFBC decoder use the GEM object address directly. Include
-> the framebuffer plane offset so scanout starts at the requested offset
-> within the object.
+Hi,
+
+thanks for this patch.
+
+On Wed, Dec 02, 2026 at 08:24:05PM -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
 > 
-> Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
-> Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
+> The stm32_csi_formats[] table lists SRGGB10_1X10, SRGGB12_1X12 and
+> SRGGB14_1X14 twice each, as both the first and the last entry of the
+> 10, 12 and 14 bit Bayer groups, while the SBGGR variants are absent.
+> The 8 bit group correctly starts with SBGGR8_1X8.
+> 
+> As a result the SBGGR 10, 12 and 14 bit media bus codes are not
+> enumerated, and stm32_csi_set_pad_format() replaces them with the
+> default format since they are not found in the table, so a sensor
+> producing such formats cannot be used with the CSI.
+> 
+> Replace the first SRGGB entry of each group with the SBGGR one.
+> 
+> Found by a static analysis tool.
+> 
+> The fix and this changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+> 
+> Fixes: dcb0f4c16be5 ("media: stm32: csi: addition of the STM32 CSI driver")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+
+Reviewed-by: Alain Volmat <alain.volmat@foss.st.com>
+
+Regards,
+Alain
+
+
 > ---
->   drivers/gpu/drm/meson/meson_plane.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1):
+>   drivers/media/platform/st/stm32/stm32-csi.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/media/platform/st/stm32/stm32-csi.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-> index 76eb8b80ad8a..639234d2f9d4 100644
-> --- a/drivers/gpu/drm/meson/meson_plane.c
-> +++ b/drivers/gpu/drm/meson/meson_plane.c
-> @@ -368,7 +368,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
->   	/* Update Canvas with buffer address */
->   	gem = drm_fb_dma_get_gem_obj(fb, 0);
->   
-> -	priv->viu.osd1_addr = gem->dma_addr;
-> +	priv->viu.osd1_addr = gem->dma_addr + fb->offsets[0];
->   	priv->viu.osd1_stride = fb->pitches[0];
->   	priv->viu.osd1_height = fb->height;
->   	priv->viu.osd1_width = fb->width;
+> diff --git a/drivers/media/platform/st/stm32/stm32-csi.c b/drivers/media/platform/st/stm32/stm32-csi.c
+> index e71142634a17..e7e8b9f22a33 100644
+> --- a/drivers/media/platform/st/stm32/stm32-csi.c
+> +++ b/drivers/media/platform/st/stm32/stm32-csi.c
+> @@ -228,17 +228,17 @@ static const struct stm32_csi_fmts stm32_csi_formats[] = {
+>  	FMT_MBUS_DT_DTFMT_BPP(SGRBG8_1X8, RAW8, BPP8, 8),
+>  	FMT_MBUS_DT_DTFMT_BPP(SRGGB8_1X8, RAW8, BPP8, 8),
+>  	/* 10 bit */
+> -	FMT_MBUS_DT_DTFMT_BPP(SRGGB10_1X10, RAW10, BPP10, 10),
+> +	FMT_MBUS_DT_DTFMT_BPP(SBGGR10_1X10, RAW10, BPP10, 10),
+>  	FMT_MBUS_DT_DTFMT_BPP(SGBRG10_1X10, RAW10, BPP10, 10),
+>  	FMT_MBUS_DT_DTFMT_BPP(SGRBG10_1X10, RAW10, BPP10, 10),
+>  	FMT_MBUS_DT_DTFMT_BPP(SRGGB10_1X10, RAW10, BPP10, 10),
+>  	/* 12 bit */
+> -	FMT_MBUS_DT_DTFMT_BPP(SRGGB12_1X12, RAW12, BPP12, 12),
+> +	FMT_MBUS_DT_DTFMT_BPP(SBGGR12_1X12, RAW12, BPP12, 12),
+>  	FMT_MBUS_DT_DTFMT_BPP(SGBRG12_1X12, RAW12, BPP12, 12),
+>  	FMT_MBUS_DT_DTFMT_BPP(SGRBG12_1X12, RAW12, BPP12, 12),
+>  	FMT_MBUS_DT_DTFMT_BPP(SRGGB12_1X12, RAW12, BPP12, 12),
+>  	/* 14 bit */
+> -	FMT_MBUS_DT_DTFMT_BPP(SRGGB14_1X14, RAW14, BPP14, 14),
+> +	FMT_MBUS_DT_DTFMT_BPP(SBGGR14_1X14, RAW14, BPP14, 14),
+>  	FMT_MBUS_DT_DTFMT_BPP(SGBRG14_1X14, RAW14, BPP14, 14),
+>  	FMT_MBUS_DT_DTFMT_BPP(SGRBG14_1X14, RAW14, BPP14, 14),
+>  	FMT_MBUS_DT_DTFMT_BPP(SRGGB14_1X14, RAW14, BPP14, 14),
 > 
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Thanks,
-Neil
+> ---
+> base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
+> change-id: 20261202-kbug-l1928-03ab5c3db9a5
+> 
+> Best regards,
+> --  
+> Weidong Wang <weidongw@illinois.edu>
+> 
+> 
 
