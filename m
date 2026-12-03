@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E75606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14B5606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZlssY7ff;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeDhny6c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z09sR2BS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyLwkemW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LUvxKGPvSL6JAhA+cMmU5iOnzXU0jbHhFaRHH5oO0Ek=; b=ZlssY7ffwkT3JSO+KkHlCqvVo5
-	VX+HvQ8/LIUWg7EYw08KMtLQAVgPxJM3lZLMYJvLBW0I2LgGNLVcEpnK0cN2u4/eD3AeZqFYr9/bG
-	qfcOVq/Y5aVggL1kTC4wVbCTLncQ3Oh8O56fKuunHH26LwguZlEF1K6CXmLPLaPX+6NrUqnCbIwCX
-	Pq179iiMPNdmoRTZosN105ZU+vmJyhEM68Cv2dUak0WSKYjqnIdQ7FPBYg7bgv842BawUzl8vgAPQ
-	VpROrNY9v4qLihe9Lk46DjQ8pFQeSFHYjnaOtBJbT22lcTxPC/PQhXaU42Z/E2AOMRMYopJ+6RV6+
-	xPLweiOA==;
+	bh=APbqEUduzgiRWSSaLxfxEFMwn4kgGIzUAyb2m3ufC8Y=; b=Z09sR2BSUDiPOkQIeWai7mrdhQ
+	aD5zsJxmscpypY4V3hhqtbMf9rNmvPTDsOaltY4GUsmDlDRJG+ETsOFbrYzwYYLg1GkueT9ajT2iB
+	7BaLldlo1E754l7T1XCceFdV9SJzrdAiMOXXT23SQ4XtVOA5aZYLGtVsEzyjRI6l2ThgW0VGkCzpc
+	26S4TauaGR6CVZ87m8NTjtEZ7HfYFKmeX3HHWn9jJU+t3hV3mFxEIqio2k6B1jQJbftzoVDhTwESR
+	Hz/PtX5fml7lriZQGIili7wTZHplWuE/JmdzqV6EELFEUqJfy1JXRQHOzq4uCjIJwZoeiff+IbL44
+	pDuNGwPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1Ek-0000000DkWW-0K20;
-	Thu, 03 Dec 2026 07:28:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZ1Ej-0000000DkWM-48dw;
+	Thu, 03 Dec 2026 07:28:13 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1Eh-0000000DkVm-3Axt
+	id 1xZ1Eg-0000000DkVe-22um
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 03 Dec 2026 07:28:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8350244173;
-	Thu,  3 Dec 2026 07:28:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A03F1F00896;
-	Thu,  3 Dec 2026 07:28:10 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id EFA5C44741;
+	Thu,  3 Dec 2026 07:28:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D5B1F00898;
+	Thu,  3 Dec 2026 07:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796282891;
-	bh=LUvxKGPvSL6JAhA+cMmU5iOnzXU0jbHhFaRHH5oO0Ek=;
+	s=k20260515; t=1796282889;
+	bh=APbqEUduzgiRWSSaLxfxEFMwn4kgGIzUAyb2m3ufC8Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XeDhny6cG31IwHwIGLGmbQTwAdy7iPEI7mevhO3fs2yb1m0p3mLUdNZX26opxGvZr
-	 As+sKnFBFQQEzBbxV363TQy31T8BWB0LuRnWdrQMF6v8KqRzGT5TY3/VeZ+bZHCjxp
-	 //my7e1wqZcR1ICU2k94Ko+tGq25bvdNr4kT4Geu5FTZJShvqKwm4J6H+65fSOoouK
-	 8K9zvHO3ttXdEhwkV8g0jG2tw5H/MMBK1WT5uGpJ/HFMOyjZeoVUnUin7L6v6rnD66
-	 8M5nFaQjSHloNxs8mwfl4kbtN5Dwyxs6yL4it5hMNEix7/0Lz6b/NLQGnLgQrLi7nM
-	 zQh4cIT/eZWPw==
-Subject: Re: [PATCH net-next v3 4/4] net: stmmac: dwmac-sun8i: support ethtool rx-all
+	b=KyLwkemWY0um/Sdoyq1kP2yNuM9S6lCdm5zn5K27N3CTJ4ufnnBR9DsKSRCLQunu7
+	 QTpiSPmcidaPAHHWmnsVx2bc0vuPfgJlVwwXvtKPki7EPAw89K3HxO6lXmTp16geNN
+	 VIOgl6wQ1/+glZf8VwBnENehWIeS0bgyWcSti+AVa71vyqOTddDwGRyrNJ1DCDZaMy
+	 jLbdiG+C4PQyLaog9mfTqj/7qRruAyl8gEpRcdvwY7ydp1xqpydmBsnt50ebIW5ARR
+	 XgRY0rN6X0koOYcZCUJL0fnOYIf6ciZ6nBcJ7qoqFP0g0sHy3Mv77+Bc58eMMOph8Z
+	 /yTD/N0kl0nWQ==
+Subject: Re: [PATCH net-next v3 3/4] net: stmmac: add common RXALL handling
 From: netdev-bot+sashiko@kernel.org
 To: james.hilliard1@gmail.com
 Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
@@ -53,10 +53,10 @@ Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
  wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
  clabbe.montjoie@gmail.com, kuba@kernel.org, o.rempel@pengutronix.de,
  linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Date: Thu, 03 Dec 2026 07:28:10 +0000
-Message-ID: <179628289003.3146.14023443061034999351@kernel.org>
-In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-4-01aa6280e6ae@gmail.com>
-References: <20261201-submit-sun8i-rxall-v1-v3-4-01aa6280e6ae@gmail.com>
+Date: Thu, 03 Dec 2026 07:28:08 +0000
+Message-ID: <179628288840.3146.15996822646593537048@kernel.org>
+In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-3-01aa6280e6ae@gmail.com>
+References: <20261201-submit-sun8i-rxall-v1-v3-3-01aa6280e6ae@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -90,62 +90,71 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] sun8i_dwmac_set_rx_all()
-  (drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:665-674) does an…
+- [Medium] The new stmops->set_rx_all() hook is called from
+  stmmac_set_features() holding only RTNL and the netdev ops lock.
 
 --
 
-net: stmmac: dwmac-sun8i: support ethtool rx-all
+net: stmmac: add common RXALL handling
 
-This patch adds rx-all support to dwmac-sun8i. Runt forwarding in
-EMAC_RX_CTL1 is set from NETIF_F_RXALL at core init, and a new
-set_rx_all op updates the bit on a running interface. Frames with
-complete wire errors, runts included, are now returned as
-rx_error_frame | csum_none instead of discard_frame.
+This adds an rx_error_frame status so a MAC can mark complete frames with
+wire errors separately from descriptors that must always be discarded.
+With NETIF_F_RXALL enabled, those frames are delivered without being
+counted as good packets. A new set_rx_all() stmmac_ops hook is called
+from stmmac_set_features(), and rx-all is advertised only when the MAC
+provides that hook.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> index 8377dc7985377..c1c5ab38022ac 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 70157efc22559..8102a72c52c5d 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
 [ ... ]
 
-> +static void sun8i_dwmac_set_rx_all(struct stmmac_priv *priv, bool enable)
-> +{
-> +	u32 v = readl(priv->ioaddr + EMAC_RX_CTL1);
+> @@ -6462,6 +6475,11 @@ static int stmmac_set_features(struct net_device *netdev,
+>  			stmmac_enable_sph(priv, priv->ioaddr, sph_en, chan);
+>  	}
+>  
+> +	if (((netdev->features ^ features) & NETIF_F_RXALL) &&
+> +	    netif_running(netdev) && netif_device_present(netdev) &&
+> +	    priv->hw->mac->set_rx_all)
+> +		priv->hw->mac->set_rx_all(priv, features & NETIF_F_RXALL);
 > +
-> +	if (enable)
-> +		v |= EMAC_RX_RUNT_FRM;
-> +	else
-> +		v &= ~EMAC_RX_RUNT_FRM;
-> +	writel(v, priv->ioaddr + EMAC_RX_CTL1);
->  }
 
 [Severity: Medium]
-Can this read-modify-write of EMAC_RX_CTL1 race with
-sun8i_dwmac_flow_ctrl()?
 
-The commit message says:
+Is anything serializing set_rx_all() against other writers of the same
+MAC register that run without RTNL?
 
-  "RX_CTL1 also controls DMA, but RTNL serializes the ethtool update
-  with open, close and reset. ... The setter can therefore update the
-  register directly."
+stmmac_set_features() calls the hook while holding only RTNL and the
+netdev ops lock. The new set_rx_all member in struct stmmac_ops does not
+document any locking or context rules for implementers.
 
-sun8i_dwmac_flow_ctrl() also does a read-modify-write of the same
-register:
+The only implementation in the series is sun8i_dwmac_set_rx_all(), from
+"net: stmmac: dwmac-sun8i: support ethtool rx-all". It does a plain
+read-modify-write of EMAC_RX_CTL1:
 
-drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:sun8i_dwmac_flow_ctrl() {
-    ...
-	v = readl(ioaddr + EMAC_RX_CTL1);
-	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
-	       EMAC_RX_FLOW_CTL_TH_DEACT);
-	if (fc & FLOW_TX)
-		v |= EMAC_RX_FIFO_FLOW_CTL | ...
-	writel(v, ioaddr + EMAC_RX_CTL1);
-    ...
+dwmac-sun8i.c:sun8i_dwmac_set_rx_all() {
+    u32 v = readl(priv->ioaddr + EMAC_RX_CTL1);
+
+    if (enable)
+        v |= EMAC_RX_RUNT_FRM;
+    else
+        v &= ~EMAC_RX_RUNT_FRM;
+    writel(v, priv->ioaddr + EMAC_RX_CTL1);
 }
 
-It runs on every link-up from the phylink resolve worker:
+sun8i_dwmac_flow_ctrl() also does a read-modify-write of EMAC_RX_CTL1:
+
+dwmac-sun8i.c:sun8i_dwmac_flow_ctrl() {
+    v = readl(ioaddr + EMAC_RX_CTL1);
+    v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
+           EMAC_RX_FLOW_CTL_TH_DEACT);
+    ...
+    writel(v, ioaddr + EMAC_RX_CTL1);
+}
+
+That second function runs from the phylink resolve work item:
 
 phylink_resolve()
   phylink_link_up()
@@ -153,32 +162,27 @@ phylink_resolve()
       stmmac_mac_flow_ctrl()
         sun8i_dwmac_flow_ctrl()
 
-phylink_resolve() takes pl->phydev_mutex, phy->lock and pl->state_mutex.
-It never takes RTNL.
+phylink_resolve() holds pl->phydev_mutex, phydev->lock and
+pl->state_mutex, but not RTNL.
 
-The new setter is only protected by RTNL in stmmac_set_features():
+If "ethtool -K ethX rx-all on" runs while a link-up is being resolved,
+can the two read-modify-writes interleave and lose one of the updates?
 
-	if (((netdev->features ^ features) & NETIF_F_RXALL) &&
-	    netif_running(netdev) && netif_device_present(netdev) &&
-	    priv->hw->mac->set_rx_all)
-		priv->hw->mac->set_rx_all(priv, features & NETIF_F_RXALL);
+One outcome is that the EMAC_RX_RUNT_FRM change is undone. Then
+dev->features shows rx-all on while the MAC still drops runts, or the
+reverse.
 
-Close and reset go through phylink_stop(), which stops the resolve
-work, so their RX_CTL1 writes are safe. The ethtool path does not
-stop it.
+The other outcome is that the negotiated RX FIFO flow-control and
+threshold bits are cleared while phylink believes TX pause is active.
 
-So "ethtool -K ethX rx-all on" can overlap with a link-up resolve. If
-the worker reads RX_CTL1, the setter then writes RUNT_FRM, and the
-worker writes back its stale value, RUNT_FRM is lost. NETIF_F_RXALL
-then reports on while the MAC still drops runts.
+The sun8i commit message says the direct register update is safe because
+RTNL serializes it with open, close and reset, and because the IRQ
+handler does not touch the RX threshold. Does that reasoning cover the
+phylink link-up path?
 
-The opposite order can also happen. The setter reads, the worker
-programs the negotiated EMAC_RX_FIFO_FLOW_CTL and threshold bits, and
-the setter writes back its stale value. The flow-control setup is then
-lost until the next link change.
-
-Would some locking between the two paths be needed here? If not, could
-the commit message be updated to cover the phylink resolve worker?
+>  	if (features & NETIF_F_HW_VLAN_CTAG_RX)
+>  		priv->hw->hw_vlan_en = true;
+>  	else
 
 [ ... ]
 
