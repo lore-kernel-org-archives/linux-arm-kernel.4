@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF0C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:13:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62192606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sOVsMKYJ;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=K/3iN9vI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wWPag5GB;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qexj6nDi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,55 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SwJstxdzHTSRwLmS6lWVVFJsfyBp+dOlFX2L6Z78KWc=; b=sOVsMKYJ+iq4s9bCWeMSqy0lrZ
-	pgo5ybOAFKVQrCZFQvz7m8uXZK7YNQmrXSZAsj2dAozRysZG6/JeX2gz/QTciDriagPxUIx6uRjxG
-	pgrloeoNobK9ofW/bAW7akYIvDXt1hNWB7lLHSHGG6MWGBZGMQFIL8bmW7isY4lgXTrAlEbpm/do4
-	KCfVV4userztGnjueBa9R/JZZ2SsXto1jUbqPHuJL6BAz46cw5/nOMi+JyvsQt5ZBmbp9zv6SEgle
-	zJSeZvul1WosaJKOsLO7UH2APl5O4UyyR1bHJtAIgWrdiVGU3NxxKBA+uVhGS7iPEfvsbjGqB4ce6
-	KF5dEsVA==;
+	bh=igkmOKvGSZQdZuA/4izYb1wUZ7YOq1Ne8IabnMSKV8g=; b=wWPag5GBgPOS1le/eye3qVXfz9
+	hVksj7mFiRORC2xj2UGZyLh7PPdI4uS6Xee1ERoGKU4uB5rWiLw/0VnggyDuzpuTa5dWXs6K+RnoQ
+	I3ay5n2P3xGwBBMAUynjB8r9AFKs9MOxOd7aaQBufFaWehddUFu6mUYOW/RGZHZps19kXdo86K4ig
+	rGVTEZUx/3cavI59FqruRZB5BetgUFUm8QWLB5Sxl02OHzrTZsUuzwFwX8/Eoe2Fac4IPvbc/cHXn
+	EdpZc7vvnl2RWo91dnspqR8Fkrgo7Jbge3VZJwIek5GYR/NkidrBWRBei0PrTXrLmP2sKowpy0O/M
+	DQGaWWXw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7ZG-0000000EtCV-1q5b;
-	Thu, 03 Dec 2026 14:13:50 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7ZE-0000000EtBm-3n8l
+	id 1xZ7aH-0000000EtMp-2VkW;
+	Thu, 03 Dec 2026 14:14:53 +0000
+Received: from out-72.mta0.migadu.com ([2001:41d0:1004:224b::48] helo=mta0.migadu.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ7aE-0000000EtME-1oy1
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:13:50 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6436E497;
-	Thu,  3 Dec 2026 06:13:43 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C930A3F86F;
-	Thu,  3 Dec 2026 06:13:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796307226; bh=HIDs5rE/ueLQSSCeE0sPnk9IykjZOcpzCSdu9hRva/8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=K/3iN9vIsdgs2lJoewGr6r/O1Mfulj/0Nwz66Qwe5tu8FWmsc+afB9LXcz4GM7+Zi
-	 g46TInM/ellnQIcbbsPKC7Rc8bAbLB6Y/Gxy8Nyyxr1KQRYfhUmbyY0rKhkV9ABOE2
-	 lqHXYUTflEEh5JVZaKkGHHuyARYNFpRTECnwFY4U=
-Date: Thu, 3 Dec 2026 14:13:43 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Andrii Nakryiko <andrii@kernel.org>
-Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org, peterz@infradead.org,
-	jolsa@kernel.org, rostedt@goodmis.org,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: Re: [PATCH bpf-next v3 1/3] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-Message-ID: <20261203141343.GA3019743@e132581.arm.com>
-References: <20261201230247.73877-1-andrii@kernel.org>
- <20261201230247.73877-2-andrii@kernel.org>
+	Thu, 03 Dec 2026 14:14:52 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=7114iyogNex2yvzPuyYGNvUFwkXNsfBSlH7/yHayufA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796307288; v=1; x=1796912088;
+ b=qexj6nDi6pN8Ov3vJx3Ac8Fw/8N5RMNBxcxhs7dz0vVKGxHYcsDFBm5X7r1qCbDQYF0SgXaX
+ o7l/7cFlZUoIBxVm5rWuNkaBmjPyk7GptDUEsTrIL5hQp5KoF6ZztjMaFeH+MkEpA3p+zW0L8uz
+ cHl1tMtbIbzoJm6L0zoCoaTk=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 085b3d489a78af4d;
+	Thu, 03 Dec 2026 14:14:48 +0000
+X-Mizu-Trace-ID: 085b3d489a78af4d
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 22:14:32 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Marc Zyngier <maz@kernel.org>
+Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH v2 0/8] irqchip/imx-intmux: Fix and modernize resource
+ management
+Message-ID: <axF5SLiSMQkIRSMi@fedora>
+References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201230247.73877-2-andrii@kernel.org>
+In-Reply-To: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_061349_064642_25249825 
-X-CRM114-Status: GOOD (  16.30  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261203_061450_815558_888718F0 
+X-CRM114-Status: GOOD (  10.20  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,46 +77,53 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 01, 2026 at 03:02:45PM -0800, Andrii Nakryiko wrote:
-> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
-> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
-> that function's own frame record, whose saved LR is that same return
-> address.
+On Thu, Dec 03, 2026 at 05:29:12PM +0800, Peng Fan wrote:
+>
+>---
+>Changes in v2:
+>- Add a patch to avoid creating parent IRQ mappings while counting channels,
+>  using of_irq_count() and lazy of_irq_get().
+>- Rework the zero channel count check for of_irq_count().
+>- Drain in-flight chained handlers before detaching them in the remove and
+>  probe error paths.
+>- Check pm_runtime_set_active() and enable the clock before runtime PM.
+>- Reject malformed interrupt specifiers in xlate instead of WARNing.
+>- Correct the devm IRQ domain lifetime description in the commit message.
+>- Document that the teardown relies on fw_devlink=on/rpm consumer ordering.
+>- Link to v1: https://lore.kernel.org/r/20261117-imx-intmux-v1-0-189e7e0ad98d@nxp.com
 
-> Mark these regs on arm64 by setting pstate to PSR_MODE_EL1t, which
-> exceptions taken from the kernel never have (the kernel runs in EL1h,
-> or EL2h with VHE). For regs with that mode, kunwind_stack_walk() steps
-> to the frame record at x29 before reporting anything, so the unwind
-> starts from the LR saved there and regs->pc is not reported.
+Sashiko reported some issues, I will fix in v3.
+https://sashiko.dev/#/patchset/20261203-imx-intmux-v2-0-a6db1eed3b5f%40nxp.com
 
-I tested this patch and confirmed it fixes the issue.
+Thanks
+Peng
 
-...
-
-> +/* PSR_MODE_EL1t marks these regs for kunwind_stack_walk() */
->  #define perf_arch_fetch_caller_regs(regs, __ip) { \
->  	(regs)->pc = (__ip);    \
->  	(regs)->regs[29] = (unsigned long) __builtin_frame_address(0); \
->  	(regs)->sp = current_stack_pointer; \
-> -	(regs)->pstate = PSR_MODE_EL1h;	\
-> +	(regs)->pstate = PSR_MODE_EL1t;	\
->  }
-
-It seems to me that the issue comes from a mismatch between the IP and
-the frame pointer. Could we update the interface to pass them as a pair?
-
-  perf_arch_fetch_caller_regs(regs, caller_ip, caller_fp)
-
-I've read Will's comment on v1, so I'll wait to hear which approach he
-prefers. If go with this version, please feel free to add my test tag:
-
-Tested-by: Leo Yan <leo.yan@arm.com>
-
-Thanks,
-Leo
+>
+>---
+>Peng Fan (8):
+>      irqchip/imx-intmux: Don't create parent mappings while counting channels
+>      irqchip/imx-intmux: Dispose IRQ mappings on remove
+>      irqchip/imx-intmux: Fix probe error path
+>      irqchip/imx-intmux: Reject zero channel count
+>      irqchip/imx-intmux: Mark input interrupts as level-triggered
+>      irqchip/imx-intmux: Don't WARN on malformed interrupt specifiers
+>      irqchip/imx-intmux: Use devm_irq_domain_create_linear()
+>      irqchip/imx-intmux: Factor out imx_intmux_teardown_channel()
+>
+> drivers/irqchip/irq-imx-intmux.c | 70 ++++++++++++++++++++++++++++------------
+> 1 file changed, 49 insertions(+), 21 deletions(-)
+>---
+>base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+>change-id: 20261116-imx-intmux-7bebdcb8c20b
+>
+>Best regards,
+>-- 
+>Peng Fan <peng.fan@nxp.com>
+>
+>
 
