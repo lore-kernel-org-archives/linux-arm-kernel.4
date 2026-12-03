@@ -2,69 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0752606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84893606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C/Zz3zaR;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cvkseITT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FWwqLz4K;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBuQNEzz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fDtAm3KwspXqDZxNixjWrjExgyhyn3ibuXxMtkhZXWw=; b=C/Zz3zaRR1QmI7
-	Wt0NZl5D5UM9/0Nr1bPC16ytyfpFY/CFMLjmbSjACOPCSzsgEcxeYhqpr1mohI5KeV1WYP8yxwTFr
-	8B32CFlFfZrDV81YwPQ+9WGLqMCMQq4zlRep6Rg3rD81MoH7DZ5oSwxgFjUUZF325BsR2MGazq19P
-	W8/Fsqu6fBL7dxFyWMel2abUQTEIKTrZnTkwB9LFXUe0fa2QTDAbDUU90rc6O7aq4Mu198Pa2ENZs
-	sceqj5VFy9X4eNbJA6ErLieSp4SY3bPwWkQOhM7MvDzZhmG3BHzoFJLhvZ3jiU0toScp9l1GkU7fu
-	cFhaSi+FK2ZNHjKlgfxw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vqTyRtIlysX0G1B47PKk5CU2zOzpbZiNCjvi31351F4=; b=FWwqLz4KeOkihfhiJFnM6mrWJh
+	bWORFesr6nTquEyAxasa+sV/0AKoOpLZaqNnSD42fVSZZGZ7c8PzaJEXXhGZw7BvFrCKaa2pzh7AV
+	y5+OGiWvjUWTfkF7y69FXkb3I9/jAaEC8/elhqcLgE3duxQunDC7lni1NllhXVlYbAjA8OMnC2NoZ
+	vZLdrOndUsr3b5C5L1iRPDNbileOVDraTE/sNPHpC17yirXC+zgJyGbfWIT7hvR2qOLIZHCaQCXtR
+	mhKl75zM54WRqxiSWYVNkESc57u6L/3fCeLvAeUROlYv/J6gpTd5L0O5OdJ8g35U17GfMvDCtGuOj
+	CXfdsPNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8eb-0000000F7F8-1lVv;
-	Thu, 03 Dec 2026 15:23:25 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8eY-0000000F7EQ-1XbW
+	id 1xZ8gw-0000000F7V7-3Dfr;
+	Thu, 03 Dec 2026 15:25:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ8gv-0000000F7Uy-0LNx
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:23:23 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AC8A7497;
-	Thu,  3 Dec 2026 07:23:18 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 83AE53F7D8;
-	Thu,  3 Dec 2026 07:23:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796311401; bh=7i9BKG93kvHksGFb2y0+lxQDF1oqojt3wzx/8rhC3qU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=cvkseITTbZFz3J0SEHrEM9nrILygJwXvraIkns/De2ivW8ACEQWcTSiweQ8dF3X/N
-	 Ein5KSGw1WQLRnLnU0UNW7B9bwcFTZnnj9OdcxNGsK7AM8pGbGg9kNROtOrhw+UZif
-	 F+3jLICH4zDm76WRf0kOrpBMTilRXNnqlVuCo4ig=
-Message-ID: <95d61030-bf40-4508-9836-946333f08211@arm.com>
-Date: Thu, 3 Dec 2026 16:23:18 +0100
+	Thu, 03 Dec 2026 15:25:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3850B62A0E;
+	Thu,  3 Dec 2026 15:25:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3F41F00893;
+	Thu,  3 Dec 2026 15:25:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796311547;
+	bh=vqTyRtIlysX0G1B47PKk5CU2zOzpbZiNCjvi31351F4=;
+	h=From:To:Cc:Subject:Date;
+	b=oBuQNEzzfzdhrgGuVmBA/mqDPM5std+z1Ai6fpga8TLvNfr9eSO6JfUsHTPVboq+L
+	 NgOJrcOGrk1WD/UJJHmBRffgnMSANd9sAN3ykXYl4sYaWbYiifEF1R6ya6YytVbixQ
+	 FUTPBURbmVyPPB4NZ5mFXLRp7G9HvA/gUE7c4WnDri9f/tTk1Qz4157LAeJa7GpYF0
+	 rdrifakw3EUX+0j/BMGJlnipU4tP7eZOv8kiis2KbkMS0DmN/49CGDrwCGgQNn/Kcy
+	 FHWeUC2rAyHoDxvAsP5081yGcDJUAiYX7tMaqIG4t1pA9LkrH9j5dVdyDgFOsuyVsa
+	 j66xjZZ2xBUYg==
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: soc@lists.linux.dev
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL 1/3] samsung: drivers for v7.5
+Date: Thu,  3 Dec 2026 16:25:35 +0100
+Message-ID: <20261203152537.145637-4-krzk@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the
- first one that has IRQs
-To: Pablo Mazzini <pmazzini@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: Norman Herms <dockseed@proton.me>, Alastair D'Silva
- <alastair@d-silva.org>, linux-arm-kernel@lists.infradead.org,
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-sunxi@lists.linux.dev
-References: <20261203024338.13729-1-pmazzini@gmail.com>
- <20261203024338.13729-2-pmazzini@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261203024338.13729-2-pmazzini@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_072322_575013_48FD274C 
-X-CRM114-Status: GOOD (  28.91  )
-X-Spam-Score: -4.4 (----)
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1315; i=krzk@kernel.org; h=from:subject; bh=SQOymlbz54bLsMkajsSZrTeoj5y1KEa6+b84Kv8KeZY=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnxkSoSNQ6XGffPsTT0E+aW4ury9EVnjP3+E 9Vp5+apgNmJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8QAKCRDBN2bmhouD 1441EACDBqqYoM/+m4vqUXlgrLUe8iXm4cQSsc9c1R7GODreXtQHXjCbdJoE4FcMIBM6E6sotX2 wbfH+Iqti+wj0HKSvNxBLUTGSaACiQrtzLi9DEUGAazDLRVOPILZnrUPnq9e0sFBSEj/DQp+6HO bIxQxHhktuKqSoearc/3oQDZe0nPMU0agamQNY4iGnUeqaGD9KZNTD0ips7lZ8AqbitIrj3QVUo 1iJ+HMKrfRAKBf42GP9/SuDe/PdlEAE4jsWSdY4uTNUSHb1kjxRkcrjIiieMwvzwNUbM0wQwY6/ 4+L/tbY7H1MsWL+vjeIKAsOxIJ5QFxQIPEQY+paDB7IQinboQaY+F4nFFPXZWaGT7Mptvtw1K7k hbDwMigfs8Ge2BtgK5Ul/DntYp6GymmhdTu74z5S4F0P42ZHESlC0xIENnZz2kaIfr1cGqLw5LT x3IvUUd/ILvHUVHSfwTqpQWV8qA0FIfJfDzmoQGQPPtpOSQmrCUh2sI+5r3N+fEbP1Fkq5ZVe3H uuXRxopZMAWQ2cbHcjmywyEaS5FUXTe5ORmgMUvT4eADazK4860neGHH4L+UO84slGuX+Y65A/b TieVIFxaPRTN99fz04UbkjlpN/vudgHLxEBZjL9J0RHNR0+3Pkr5YQadIz9UukmzGKdj7Fw5i3w cf4GmJaiBB+s4LQ==
+X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,131 +71,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pablo,
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-many thanks for the quick turnaround!
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-On 12/3/26 03:43, Pablo Mazzini wrote:
-> prepare_function_table() starts counting the IRQ banks at bank 0, so
-> on SoCs without PortA the first IRQ bank gets number 1. On the A523
-> and A733 this numbers PB to PK as 1 to 10, and PK is written past the
-> end of irq_array. Start counting at -1 instead, so that the IRQ banks
-> match the interrupts in the DT.
-> 
-> irq_bank_map then maps them to the hardware, and both SoCs need one
-> for different reasons. The A523 does not implement PortA, but has IRQ
-> registers for it, which its map skips. The A733 uses the NCAT3 layout,
-> where the IRQ registers are part of the GPIO bank registers, so its
-> map gives the GPIO bank. Apply the map to that layout too, which so
-> far ignored it.
-> 
-> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
-> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-> Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
+are available in the Git repository at:
 
-So this looks good to me now, thanks for the changes!
-I tested this on A523 and A733, where the GPIO IRQs are wrong without 
-this patch (assuming the original/new A523 DT), and are working with 
-this change: verified in /proc/interrupts while pushing the buttons. I 
-also tested on H616, without regressions - as expected the H616 and 
-others are unaffected by this change.
+  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-drivers-7.5
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Tested-by: Andre Przywara <andre.przywara@arm.com>
+for you to fetch changes up to 45c8e9469b692b45920d2a238003a5f8362b05ac:
 
-LinusW: this is good to go into v7.4 fixes as well, though it conflicts 
-with the other fixes. The resolution is simple, but please just let us 
-know how you want to handle this.
+  firmware: samsung: acpm: Don't use pdev after putting it in acpm_get_by_node() (2026-11-26 08:20:41 +0100)
 
-Cheers,
-Andre
+----------------------------------------------------------------
+Samsung SoC drivers for v7.5
 
-> ---
->   drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
->   drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
->   drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
->   drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
->   4 files changed, 16 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> index 001bd42afa3e..9ebe0136d736 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> @@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
->   /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->   	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
->   
-> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-> +/*
-> + * The A523 does not implement PortA, but has IRQ registers for it, so
-> + * the map has to skip them.
-> + */
-> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
->   
->   static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
->   /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-> index 456d9170c2a2..1540a8420e13 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
-> @@ -21,8 +21,12 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
->   /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->   	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
->   
-> +/* Maps from the interrupts in the DT to the GPIO banks. */
-> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-> +
->   static struct sunxi_pinctrl_desc a733_pinctrl_data = {
-> -	.irq_banks = 10,
-> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
-> +	.irq_bank_map = a733_irq_bank_map,
->   	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
->   };
->   
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-> index aeaf5534cf80..ea90eb28d9e7 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
-> @@ -208,8 +208,8 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
->   	 * Assign the function's memory and fill in GPIOs, IRQ and a sentinel.
->   	 * The extra functions will be filled in later.
->   	 */
-> -	irq_bank = 0;
-> -	last_bank = 0;
-> +	irq_bank = -1;
-> +	last_bank = -1;
->   	for (i = 0; i < npins; i++) {
->   		struct sunxi_desc_pin *pin = &pins[i];
->   		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-> index 7c2f29e75519..09ebf67767c0 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
-> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
->   
->   static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
->   {
-> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
-> +
->   	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
-> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
-> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
->   		       A733_IRQ_REGS_OFFSET;
->   
-> -	return IRQ_REGS_OFFSET +
-> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
-> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
->   }
->   
->   static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+1. Document compatibles for syscon/sysreg on Exynos8855.
+2. Correct error path in firmare ACPM driver interface exposed to other
+   drivers.
 
+----------------------------------------------------------------
+Alim Akhtar (1):
+      dt-bindings: soc: samsung: Exynos8855 SYSREG compatibles
+
+Krzysztof Kozlowski (1):
+      .get_maintainer.ignore: Add Krzysztof Kozlowski
+
+Suyuan Wang (1):
+      firmware: samsung: acpm: Don't use pdev after putting it in acpm_get_by_node()
+
+ .get_maintainer.ignore                                            | 1 +
+ .../devicetree/bindings/soc/samsung/samsung,exynos-sysreg.yaml    | 8 ++++++++
+ drivers/firmware/samsung/exynos-acpm.c                            | 2 +-
+ 3 files changed, 10 insertions(+), 1 deletion(-)
 
