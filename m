@@ -2,54 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCC9606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7140B606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZKGIAAFk;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=I8rt1lMw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oS3lEdeI;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h96diTEs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wkENjjTvP0gO8LRPNmA+3yuc/VYZZOToj0ZhoN+K9QU=; b=ZKGIAAFkRGqRPp
-	nkeAcxzZduzBt59CrBCByml7rVaUGrmkl2Ch5JVgnvsPXtywpE6/w2lfV9VjBu4vi8MJTDZz3ZlYK
-	fJBxW1tLNde+7x+Oi3PLpAaNiT6b04WgA2oKVTcMsUMjqqwQVLLYxIEB54hnfBzugegTDBRNBPQGC
-	5Ve8Wyxs3zLTFF6Cau8Gba/0Mq5SQS+QEOxpMdvt42RG9jJ5jI1LVNUgfuHdULcq6yqkaMSYo/3CU
-	DdQXeMBhqgH6WVC75bAqverbJvGJFw7Tr7iKuvwSkcJQImyMYwPy98VZjxKebQ62VYyvr1aL86B6i
-	nDA6mDIAqlX6mm1UiLwA==;
+	List-Owner; bh=4rT/dYMmECDlcixaMjxqOABEmibkizwSyWGZvBp5PQ8=; b=oS3lEdeI+iKdPu
+	9mF3/oo//Gp2b6p4HidleHuEtHgtlDwHfK8HiXE/JAgShVXB+oXiTmcizG5TLD8O6ouHmLqxQsPpm
+	nEI29M4p5Ws+t+6KtfAh9uQ7xVC8sYj1ynHcleSZD8OFd5SBtt8nS7xGEO5e72J2LHAiM6WsI5Ybw
+	CwiR4l7eNuppC5li7gWPPGzxT3uoTAImGXID4P5hhHEC9G+8tqAzMLEUdvX2AED0CwymbxA/X941U
+	cL9nSCAfYpK4UCtPuTN+7oTRsD5TkgGS4F6UOQ/c+ZX5vT1D7Bm89DE+JZp26yAxELsPcOag4B1FD
+	8M8NH4+bWxqQiWddwWLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ38j-0000000E04f-2J2x;
-	Thu, 03 Dec 2026 09:30:09 +0000
-Received: from out-244.mta0.migadu.com ([2001:41d0:1004:224b::f4] helo=mta0.migadu.com)
+	id 1xZ38q-0000000E09G-1kVc;
+	Thu, 03 Dec 2026 09:30:16 +0000
+Received: from out-13.mta0.migadu.com ([2001:41d0:1004:224b::d] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ38d-0000000E00O-2Ba8
+	id 1xZ38n-0000000E05y-0xl0
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 09:30:05 +0000
+	Thu, 03 Dec 2026 09:30:15 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=BkuHWDbh6rbuwk79pU1AyNnX+0GVed9Kr02gep7QWgA=;
+DKIM-Signature: a=rsa-sha256; bh=xQqR6NepKuyDXdqnOznX+JoNcj78i4JeXWIo5z4EC1g=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290201; v=1; x=1796895001;
- b=I8rt1lMwHpT+pKBISoLriSE9xhBKEjrnoiXTUixjePf/nahIzrwu1MwJ7ie1xRo5vQyGlvGX
- 8Favg00R63M03Oe94VDDsGmzT5DU/naqcfd8/FeIl1KJHnWyMnfwfk1E2JLpuPJSPg5kEDmEE34
- /fn+uS5EvG1OBMLV1uTsY9X0=
+ t=1796290211; v=1; x=1796895011;
+ b=h96diTEsGVjUZ52NJxzt8vSehTJW9cDcjvzlbPFytcB5ONcqJpCBlm+UfGZ6iEtj1Hu1sXiS
+ qvEYE5Yz8QwAIgZMh39jh2i3NuBAfXm6qsg84kdcy8gCxCB0OAKF6ZbsoJGBOSpPwclyp94mDsS
+ 7pCTVOtmqRZUMjvCo3+CDHIc=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 57a451147556b8b2;
-	Thu, 03 Dec 2026 09:30:01 +0000
-X-Mizu-Trace-ID: 57a451147556b8b2
+Received: by smtp.migadu.com with ESMTPS id 4331bf169842e4fc;
+	Thu, 03 Dec 2026 09:30:10 +0000
+X-Mizu-Trace-ID: 4331bf169842e4fc
 X-Migadu-Flow: FLOW_OUT
 From: Peng Fan <peng.fan@linux.dev>
-Date: Thu, 03 Dec 2026 17:29:17 +0800
-Subject: [PATCH v2 5/8] irqchip/imx-intmux: Mark input interrupts as
- level-triggered
+Date: Thu, 03 Dec 2026 17:29:18 +0800
+Subject: [PATCH v2 6/8] irqchip/imx-intmux: Don't WARN on malformed
+ interrupt specifiers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-imx-intmux-v2-5-a6db1eed3b5f@nxp.com>
+Message-Id: <20261203-imx-intmux-v2-6-a6db1eed3b5f@nxp.com>
 References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 In-Reply-To: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
@@ -61,9 +61,8 @@ Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
 X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_013003_709851_51F609B2 
-X-CRM114-Status: UNSURE (   8.35  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261203_013014_517362_DFB3E35E 
+X-CRM114-Status: GOOD (  11.85  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,31 +84,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Peng Fan <peng.fan@nxp.com>
 
-The child interrupts are handled by handle_level_irq() and xlate()
-advertises IRQ_TYPE_LEVEL_HIGH, but the descriptors are not marked
-IRQ_LEVEL. Apart from the inconsistency, the flag feeds IRQD_LEVEL,
-which makes check_irq_resend() skip replaying level interrupts.
+The xlate callback validates the interrupt specifier cells, but uses
+WARN_ON() for checks that can be triggered by user-supplied device tree
+data. A malformed specifier is an expected, recoverable error, so the
+WARN only floods the log.
 
-Set IRQ_LEVEL in the map callback.
+Return -EINVAL without the splat. Also reject source numbers beyond the
+32 inputs of a channel instead of letting the association hit the WARN
+in irq_domain_associate_locked().
 
-Fixes: 2fbb13961e74 ("irqchip: Add NXP INTMUX interrupt multiplexer support")
 Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- drivers/irqchip/irq-imx-intmux.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/irqchip/irq-imx-intmux.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/irqchip/irq-imx-intmux.c b/drivers/irqchip/irq-imx-intmux.c
-index 8eae3ed121c8..a9c554eba958 100644
+index a9c554eba958..369132b4677b 100644
 --- a/drivers/irqchip/irq-imx-intmux.c
 +++ b/drivers/irqchip/irq-imx-intmux.c
-@@ -124,6 +124,7 @@ static int imx_intmux_irq_map(struct irq_domain *h, unsigned int irq,
- {
- 	struct intmux_irqchip_data *data = h->host_data;
+@@ -145,10 +145,13 @@ static int imx_intmux_irq_xlate(struct irq_domain *d, struct device_node *node,
+ 	 * the 1st cell: hw interrupt number
+ 	 * the 2nd cell: channel index
+ 	 */
+-	if (WARN_ON(intsize != 2))
++	if (intsize != 2)
+ 		return -EINVAL;
  
-+	irq_set_status_flags(irq, IRQ_LEVEL);
- 	irq_set_chip_data(irq, data);
- 	irq_set_chip_and_handler(irq, &imx_intmux_irq_chip, handle_level_irq);
+-	if (WARN_ON(intspec[1] >= data->channum))
++	if (intspec[0] >= 32)
++		return -EINVAL;
++
++	if (intspec[1] >= data->channum)
+ 		return -EINVAL;
  
+ 	*out_hwirq = intspec[0];
 
 -- 
 2.56.0
