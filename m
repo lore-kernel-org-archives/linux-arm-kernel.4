@@ -2,57 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5881606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 06:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4586606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 06:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yXm4W4z7;
-	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iYJmtaXv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fZeY2nGE;
+	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=T8U9Ihcq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Message-ID:References:In-Reply-To:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VDMSJljmAfhZVy/AlenbYWmd5UPXBejR+7yr7y9Bf0I=; b=yXm4W4z7WaftkV
-	Jz7u6K9C9EgLmmk3cBo4YHKlqkiX4YDeA7VYt0I/5raQax9DhcPR8tkNyGV4QGKkKiuDONSuXw/aC
-	YbnOHDhLsiOvo12sQ4xT2Ay8iP1gEgC295Kbz8OuVqf1+5x+WVE/NPiIJOE7ss7MUSFOKFyBQ6Xow
-	BV+dZ1GJxr1keT3BNUXXRlIWWGEnfOFYRhUUYXU0jpupp+FV6cN1mi27fUhewE+1ec4ey+SngS6jY
-	F0sks7bqeKewfZSjM7QhEi/msZzLBoVjevf34Z5Dm+/rtWFW5xKNwk+4KpWVR5vc98G4BQOdSKCNB
-	1pFFjhHUWfwbFgTOXJrA==;
+	List-Owner; bh=3CrYVoU3zFvqVscIbBNpIR9hMplk05KipIzTfhQmqdk=; b=fZeY2nGE5l9x3y
+	NW3mIqoP1H+6BOWuvFdISuS9CISohxDdcHil3ig2L9vtMHtzbm501idwYKjrjNJlPxr9VvsDq9Gfk
+	mYHCsf8behKjzJwNT1Umho8CI1n1OHHz+fpt9YUEjReLoZTIIXNJh7N822jPNv6PqmDMxJlgZ+xhI
+	QLygYDWgDCnMG8gBfprm/y/FzCWZCzqdPf75PzDkQEc9Mmy2xBoSCtUZl80R13B+GGnsHqtDegYbJ
+	Pc3jWv6a9I1LvpvAPwNTBm911g6KriC0r9kTBBTsdC/SDjYf4LHxODWgIeLpQMudfRD7v5ECUTgU9
+	YR8yoc6fZLKw/H6HWRGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0cs-0000000DhJ7-3LJ2;
-	Thu, 03 Dec 2026 06:49:06 +0000
-Received: from azure-sdnproxy.icoremail.net ([52.187.6.220])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0co-0000000DhDp-23v2;
+	id 1xZ0cq-0000000DhGa-2P0V;
 	Thu, 03 Dec 2026 06:49:04 +0000
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ0cn-0000000DhCQ-0WAJ;
+	Thu, 03 Dec 2026 06:49:02 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=VDMSJljmAfhZVy/AlenbYWmd5UPXBejR+7
-	yr7y9Bf0I=; b=iYJmtaXvqVhgtUi/mhTFslSaIeZ59bC0xZEFgM/K8iDLOMhAKi
-	qHdidvtjPTPiC2vWTwAcunaBO949FGwNOHgm4SBamO704cUP78q5wbzUxGKt2D+V
-	5NZXfUwnFEUWtCSrY7KDf5paPiyOUIqVabzsgLup/PF0z+hrfVFoU4GXk=
-Received: from mt7530_v2_final_05.eml (unknown [58.206.202.11])
-	by web3 (Coremail) with SMTP id ygQGZQDHbI_XEBFrPMToAA--.22156S2;
-	Thu, 03 Dec 2026 14:48:55 +0800 (CST)
+	Content-Transfer-Encoding; bh=3CrYVoU3zFvqVscIbBNpIR9hMplk05KipI
+	zTfhQmqdk=; b=T8U9IhcqxSbX7bjKxrUAIVKwWkfBNBDEgzkQSmqRICW8eZmZ6P
+	Qj3TpxTQpt78tjulkcH+KrIgmCyojXZZkR4/UmZYIUs1zxToYLch0+hKAC63jF1n
+	T8m9Gs1BaRys0dzYa4qS6wN6nk0py1lPbaQvqXzlXg98sDQJiSoTxDh7I=
+Received: from mt7530_v2_final_04.eml (unknown [58.206.202.11])
+	by web4 (Coremail) with SMTP id ywQGZQAn5QLREBFrn3J4Ag--.16173S2;
+	Thu, 03 Dec 2026 14:48:49 +0800 (CST)
 From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
 To: Chester A. Unal <chester.a.unal@arinc9.com>, Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
 Cc: David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v2 5/5] net: dsa: mt7530: disable regulators on mt753x_setup() failure
+Subject: [PATCH net-next v2 4/5] net: dsa: mt7530: disable regulators on setup failure
 Date: Thu, 03 Dec 2026 14:48:23 +0800
 In-Reply-To: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
 References: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
-Message-ID: <179628050300.1224.2090604648819997374@mail.zgclab.edu.cn>
+Message-ID: <179628050300.1224.1593272316374071708@mail.zgclab.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: ygQGZQDHbI_XEBFrPMToAA--.22156S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXrWftrWkGr1kCrWDtFy7ZFb_yoWrAFy5pr
-	WUua4kGr4DJF17CF9rCa10vay5JrWrG3y7JFWxK39IkwnIyr90qFyUtFyUZrnxKr4UJw4f
-	Z3yrAr1DuFsrXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID: ywQGZQAn5QLREBFrn3J4Ag--.16173S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxCFWkuF1rCr4kKFWUWr18AFb_yoW5XFykpF
+	W7uas5tryvqFyFga4qyr47Xas0yrWxG347Ka9Fk390yw4FyF4qyr18tFyFvF1fKF4kJw43
+	A39xAF1ruFWkuaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
@@ -63,13 +63,13 @@ X-Coremail-Antispam: 1UD129KBjvJXoWxXrWftrWkGr1kCrWDtFy7ZFb_yoWrAFy5pr
 	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r47Mx
 	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
 	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8
 	Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
 	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07br-ewUUUUU=
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgQKD2sQnNHwowABsn
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgQKD2sQnNHwowAAsm
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_224902_718189_97AAF41D 
-X-CRM114-Status: GOOD (  16.83  )
+X-CRM114-CacheID: sfid-20261202_224901_481134_148E5D2C 
+X-CRM114-Status: GOOD (  12.70  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,131 +89,102 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mt753x_setup() calls the per-variant sw_setup() (mt7530_setup() for the
-MT7530), which enables the regulators, but the steps that follow returned
-on error without disabling them. The common case is mt7530_setup_irq()
-returning -EPROBE_DEFER, which leaves the rails on and re-enables them on
-every re-probe.
+Once the core and io regulators have been enabled, every later failure
+in mt7530_setup() returned without disabling them, leaving the rails
+enabled and making the regulator core warn when devres later puts an
+enabled regulator.
 
-Route all failure paths after sw_setup() to a shared error label that
-frees the mdio irq and disables the regulators, and add a sw_teardown()
-callback symmetric with sw_setup() so that disabling goes through the
-same per-variant hook as enabling. For the MT7530 variants the callback
-disables the core and io regulators.
+Route those failure paths to a common error label that disables both
+regulators, and disable the already enabled core regulator if enabling
+the io regulator fails.
 
-Fixes: ba751e28d442 ("net: dsa: mt7530: add interrupt support")
+Fixes: b8f126a8d543 ("net-next: dsa: add dsa support for Mediatek MT7530 switch")
 Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 ---
- drivers/net/dsa/mt7530.c | 32 ++++++++++++++++++++++++++------
- drivers/net/dsa/mt7530.h |  2 ++
- 2 files changed, 28 insertions(+), 6 deletions(-)
+ drivers/net/dsa/mt7530.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
-index 1ae0ca278969..32cf4a1ce2ac 100644
+index e784123fb79c..1ae0ca278969 100644
 --- a/drivers/net/dsa/mt7530.c
 +++ b/drivers/net/dsa/mt7530.c
-@@ -2395,6 +2395,14 @@ mt7530_disable_pwrs(struct mt7530_priv *priv)
- 			ret);
- }
- 
-+static void
-+mt7530_teardown(struct dsa_switch *ds)
-+{
-+	struct mt7530_priv *priv = ds->priv;
-+
-+	mt7530_disable_pwrs(priv);
-+}
-+
- static int
- mt7530_setup(struct dsa_switch *ds)
- {
-@@ -3232,11 +3240,11 @@ mt753x_setup(struct dsa_switch *ds)
- 
- 	ret = mt7530_setup_irq(priv);
- 	if (ret)
+@@ -2444,6 +2444,7 @@ mt7530_setup(struct dsa_switch *ds)
+ 		if (ret < 0) {
+ 			dev_err(priv->dev, "Failed to enable io pwr: %d\n",
+ 				ret);
++			regulator_disable(priv->core_pwr);
+ 			return ret;
+ 		}
+ 	}
+@@ -2466,20 +2467,22 @@ mt7530_setup(struct dsa_switch *ds)
+ 				       val != 0, 20, 1000000);
+ 	if (ret < 0) {
+ 		dev_err(priv->dev, "reset timeout\n");
 -		return ret;
 +		goto err_disable_pwrs;
- 
- 	ret = mt7530_setup_mdio(priv);
- 	if (ret)
--		return ret;
-+		goto err_disable_pwrs;
- 
- 	/* Initialise the PCS devices */
- 	for (i = 0; i < priv->ds->num_ports; i++) {
-@@ -3248,15 +3256,24 @@ mt753x_setup(struct dsa_switch *ds)
- 	if (priv->create_sgmii)
- 		ret = priv->create_sgmii(priv);
- 
--	if (ret && priv->irq_domain)
--		mt7530_free_mdio_irq(priv);
-+	if (ret)
-+		goto err_free_irq;
- 
--	if (!ret && priv->bus) {
-+	if (priv->bus) {
- 		mt7530_stats_refresh(priv);
- 		schedule_delayed_work(&priv->stats_work,
- 				      MT7530_STATS_POLL_INTERVAL);
  	}
  
-+	return 0;
+ 	regmap_read(priv->regmap, MT7530_CREV, &id);
+ 	id = FIELD_GET(CHIP_NAME_MASK, id);
+ 	if (id != MT7530_ID) {
+ 		dev_err(priv->dev, "chip %x can't be supported\n", id);
+-		return -ENODEV;
++		ret = -ENODEV;
++		goto err_disable_pwrs;
+ 	}
+ 
+ 	if ((val & MT7530_XTAL_MASK) == MT7530_XTAL_20MHZ) {
+ 		dev_err(priv->dev,
+ 			"MT7530 with a 20MHz XTAL is not supported!\n");
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto err_disable_pwrs;
+ 	}
+ 
+ 	/* Reset the switch through internal reset */
+@@ -2546,7 +2549,7 @@ mt7530_setup(struct dsa_switch *ds)
+ 	/* Setup VLAN ID 0 for VLAN-unaware bridges */
+ 	ret = mt7530_setup_vlan0(priv);
+ 	if (ret)
+-		return ret;
++		goto err_disable_pwrs;
+ 
+ 	/* Check for PHY muxing on port 5 */
+ 	if (dsa_is_unused_port(ds, 5)) {
+@@ -2573,7 +2576,7 @@ mt7530_setup(struct dsa_switch *ds)
+ 				if (ret && ret != -ENODEV) {
+ 					of_node_put(mac_np);
+ 					of_node_put(phy_node);
+-					return ret;
++					goto err_disable_pwrs;
+ 				}
+ 				id = of_mdio_parse_addr(ds->dev, phy_node);
+ 				if (id == 0)
+@@ -2597,17 +2600,22 @@ mt7530_setup(struct dsa_switch *ds)
+ 	/* Flush the FDB table */
+ 	ret = mt7530_fdb_cmd(priv, MT7530_FDB_FLUSH, NULL);
+ 	if (ret < 0)
+-		return ret;
++		goto err_disable_pwrs;
+ 
+ #ifdef CONFIG_GPIOLIB
+ 	if (of_property_read_bool(priv->dev->of_node, "gpio-controller")) {
+ 		ret = mt7530_setup_gpio(priv);
+ 		if (ret)
+-			return ret;
++			goto err_disable_pwrs;
+ 	}
+ #endif /* CONFIG_GPIOLIB */
+ 
+ 	return 0;
 +
-+err_free_irq:
-+	if (priv->irq_domain)
-+		mt7530_free_mdio_irq(priv);
 +err_disable_pwrs:
-+	if (priv->info->sw_teardown)
-+		priv->info->sw_teardown(ds);
++	mt7530_disable_pwrs(priv);
 +
- 	return ret;
++	return ret;
  }
  
-@@ -3268,7 +3285,8 @@ mt753x_teardown(struct dsa_switch *ds)
- 	if (priv->bus)
- 		cancel_delayed_work_sync(&priv->stats_work);
- 
--	mt7530_disable_pwrs(priv);
-+	if (priv->info->sw_teardown)
-+		priv->info->sw_teardown(ds);
- }
- 
- static int mt753x_set_mac_eee(struct dsa_switch *ds, int port,
-@@ -3484,6 +3502,7 @@ const struct mt753x_info mt753x_table[] = {
- 		.id = ID_MT7621,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7530_setup,
-+		.sw_teardown = mt7530_teardown,
- 		.phy_read_c22 = mt7530_phy_read_c22,
- 		.phy_write_c22 = mt7530_phy_write_c22,
- 		.phy_read_c45 = mt7530_phy_read_c45,
-@@ -3495,6 +3514,7 @@ const struct mt753x_info mt753x_table[] = {
- 		.id = ID_MT7530,
- 		.pcs_ops = &mt7530_pcs_ops,
- 		.sw_setup = mt7530_setup,
-+		.sw_teardown = mt7530_teardown,
- 		.phy_read_c22 = mt7530_phy_read_c22,
- 		.phy_write_c22 = mt7530_phy_write_c22,
- 		.phy_read_c45 = mt7530_phy_read_c45,
-diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
-index 2bbbe617b52e..c413a3836ff5 100644
---- a/drivers/net/dsa/mt7530.h
-+++ b/drivers/net/dsa/mt7530.h
-@@ -853,6 +853,7 @@ struct mt753x_pcs {
-  * @id:			Holding the identifier to a switch model
-  * @pcs_ops:		Holding the pointer to the MAC PCS operations structure
-  * @sw_setup:		Holding the handler to a device initialization
-+ * @sw_teardown:	Holding the handler to a device deinitialization
-  * @phy_read_c22:	Holding the way reading PHY port using C22
-  * @phy_write_c22:	Holding the way writing PHY port using C22
-  * @phy_read_c45:	Holding the way reading PHY port using C45
-@@ -867,6 +868,7 @@ struct mt753x_info {
- 	const struct phylink_pcs_ops *pcs_ops;
- 
- 	int (*sw_setup)(struct dsa_switch *ds);
-+	void (*sw_teardown)(struct dsa_switch *ds);
- 	int (*phy_read_c22)(struct mt7530_priv *priv, int port, int regnum);
- 	int (*phy_write_c22)(struct mt7530_priv *priv, int port, int regnum,
- 			     u16 val);
+ static int
 
 
