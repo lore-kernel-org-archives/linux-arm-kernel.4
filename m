@@ -2,130 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73809606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29586606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XqIgBA8Z;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ReLNekUx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1SmItZG;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P6+hBBn4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1w0fjcP51S7LP1IVKAasiX5zo2ycFxzRqMxvXlbModg=; b=XqIgBA8ZvzVoqFV+igwLnqyMRR
-	ah4VJt5B5E/FDTMz0imBRcAllTAJjBsZqWYzinJxGCyY0TEP4bvO0dJQZ1BADiKDIKHdK5J60JMKb
-	RelWYSK5m0H/deAZcn6vCR4AAmAKMte+LcKgPJX+ltyopz1inwoKZydnis2SuEW5GwB6TRGHQth8f
-	m7qzqUl5mUjSWD8lftzbPN/uIAuKulhyrgl4DMoGr8HHpKuWenOZ99ZGOQoDdduqt6jMkJV4yXtF8
-	c5F4E40ZziR10DZMdvyroGVnXIl7ajEhGI5n+rndTU2EzTjyXW9JMN+u2XCUItuZB3d3gUZ5vGP06
-	5ihtrTsw==;
+	bh=a/cD/xig+LH8Zo+LxyLFtKfv7lQxtIeXyxNFWYWQswA=; b=v1SmItZGc12RDZK0OlTnj1vQDJ
+	qrNRSN56B3P5UF2eETDZKGmMXPM7cF88utZ5l4iFyw6Xtjwzt+97a/LkGB0sFJkaNykmyjlHWy2XR
+	zHiSZlyPwjl3ekqrakRhtoqxNS34FfDUMVgO/6aRrO82anSJV6C4kVJAiVgDr/ZbfUur8t0W1hGW+
+	X1djtt4sH4OzFDtTDslZFAlwmSWkZOswZQTv4s1GsLw4sDe5Kep9sWbKfAfcCV7Gv4CBJsDsOddwp
+	0ga1Ni5+YfAMMFB3UzoP9VwUUZ0Dy4zWNHQaoMzFDxN7Uxr4rTc7QqrB43E+HYHB/MLHZIdF7IpOs
+	IE4STYCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1Ps-0000000DlYB-01Z7;
-	Thu, 03 Dec 2026 07:39:44 +0000
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+	id 1xZ1Pu-0000000DlYw-0OmD;
+	Thu, 03 Dec 2026 07:39:46 +0000
+Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ1Po-0000000DlXU-3LHm
+	id 1xZ1Pr-0000000DlXP-0Jhi
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 07:39:42 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lZQsA/akQ3PmgcKrMiULtpixwszlpICbSvNj9QH1YA50vOWOzX8OMufMvip4E2xIeOfpDwXTRH5wOnQWD4bYHU8yNArcf0eLQuEGutKOqABUtfGE0Rwqr5b2EHFdxUCp4LEB1+c92M7X6MMHYOQm8VOaJo0k4GLaRTZ+VFZaUK3qbAYJk379L/9f1nZGHH0r9JAtotvOql/jzoC3JkLUgkO+MR0zCpgbfqJNQCToWjMqAdV8r5hRlid7lJVrulBWkzO+FTbiGpj779gC2e80j/GLMqT1KpJbH72n3o+0xhk2+HcE8QtBxQleDo1LvGXb+JrQZn4Pk5AWdaH5GgnUdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1w0fjcP51S7LP1IVKAasiX5zo2ycFxzRqMxvXlbModg=;
- b=lLug+hC/YwgEAIgP5Cp5rpWdgQWioXIBgw18yMYYVlUX+Hi3syAnPhWWoKs7XrFcPZkyLnNyzqb/3W7RH9RD1N1t/9ljYjggUZUrRSN9HFeP+vOhTkfIYvmyd1ezaS4x+rFuySkh+3sF5xvt1QHH4QNtpLFziAzs+yeMu++94NRqrwlo1tjxCQsKlm4wNRCIsvRH4l5WHxiG0LOcI5fSug7eM4svCd2AIfmG+LnYxcG5vnFuxfv9pytiH9Ih/aeXFKGY6p+1zLVqxvbhm3ZfQtirWuVdDucVpgChpCb+bwjQS+2/AVQFvIx6QrS8dXjuKJQjj0BKXr2eLPgHT742Bg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1w0fjcP51S7LP1IVKAasiX5zo2ycFxzRqMxvXlbModg=;
- b=ReLNekUxhfy/NohBGbIauVdDMCd/DyDTUfU976ryP9dNnQfukc+52oA8Is9mX7xfuTTYYmWt4oOo42j3zyDRRFUf/kZuad7Sa13vzcP0K5jmZIrNE0qwF/EXzyGwZOGnFdJwstqlAZ1YpSpWmjCaZtDPSwC7j8Zyai7wJuhL6RE=
-Received: from CH0PR03CA0361.namprd03.prod.outlook.com (2603:10b6:610:119::27)
- by CYYPR12MB8732.namprd12.prod.outlook.com (2603:10b6:930:c8::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 07:39:31 +0000
-Received: from CH7PEPF00000018.namprd21.prod.outlook.com
- (2603:10b6:610:119:cafe::8d) by CH0PR03CA0361.outlook.office365.com
- (2603:10b6:610:119::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Thu, 3
- Dec 2026 07:39:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- CH7PEPF00000018.mail.protection.outlook.com (10.167.244.167) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.639.0 via Frontend Transport; Thu, 3 Dec 2026 07:39:30 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 01:39:29 -0600
-Received: from xhdnaggolla50x.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 01:39:25 -0600
-From: Golla Nagendra <nagendra.golla@amd.com>
-Subject: [PATCH v7 0/3] dmaengine: zynqmp_dma: Add reset support for Versal
- Gen2 and Versal Net
-Date: Thu, 3 Dec 2026 13:09:20 +0530
-Message-ID: <20261203-v7_reser_series_adma-v7-0-ed9378a63f70@amd.com>
+	Thu, 03 Dec 2026 07:39:45 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796283574; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=a/cD/xig+LH8Zo+LxyLFtKfv7lQxtIeXyxNFWYWQswA=;
+	b=P6+hBBn48Kt82xU4xiYH3eclvX1XdB/vuRslPdbI1RfE3AFXPUidJAVMAzO981n88VY2QTACUiD6bbTrDt7HLXcITj/zjrL3FPdGEvBjUsEXtgAmcUgLKzruuefCiKwbsovPHFh+Zyh3a1XqJnrEOxUH8ALOWSsFOAose8MOd8U=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=yaoyuan@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGDQeX1_1796283572;
+Received: from localhost(mailfrom:yaoyuan@linux.alibaba.com fp:SMTPD_---0XGDQeX1_1796283572 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 15:39:33 +0800
+Date: Thu, 3 Dec 2026 15:39:32 +0800
+From: Yao Yuan <yaoyuan@linux.alibaba.com>
+To: Jia He <justin.he@arm.com>
+Cc: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev, 
+	joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v3 2/4] KVM: arm64: nv: Inject an SEA when the VNCR walk
+ cannot set the AF
+Message-ID: <jyiy4texxry42hupqiqhgfbikhjwcoulp76hdb2jho64gy3z7b@2nesaw5ni2s2>
+References: <20261128011447.3588988-1-justin.he@arm.com>
+ <20261128011447.3588988-3-justin.he@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAKgcEWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyzHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNj3TLz+KJUoKZ4iMb4xJTcRF0TE9NksyQL09QkU0MloNaCotS0zAq
- wsdGxtbUA4lB2sWYAAAA=
-X-Change-ID: 20261203-v7_reser_series_adma-445c6b85eb51
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>, Michael Tretter
-	<m.tretter@pengutronix.de>, Harini Katakam <harini.katakam@amd.com>, "Shyam
- Pandey" <radhey.shyam.pandey@amd.com>
-CC: Krzysztof Kozlowski <krzk@kernel.org>, <dmaengine@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <git@amd.com>, Golla Nagendra
-	<nagendra.golla@amd.com>, Frank Li <Frank.Li@nxp.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796283565; l=4601;
- i=nagendra.golla@amd.com; s=20261008; h=from:subject:message-id;
- bh=2xgWEf+ZiMpwOqTSMKmcjNuYwRvygNcTP2r4VxbHed4=;
- b=9iXK6H/sJSESwVIpcDCF8wVrnHKcj6LakVpkk1ABS5JBOCH+T/TUdrq289okQ4Erh8ts7i0/Z
- bhVE5mxx31yAJQKkgWasweBNcIEgQbPJ7P7M/F31qhp+7C1SnYUPNJu
-X-Developer-Key: i=nagendra.golla@amd.com; a=ed25519;
- pk=pCRGj/0mb0C3aDMpVVZeyBqOIQZUKGJjCKL4QZTu7nQ=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF00000018:EE_|CYYPR12MB8732:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8fa78181-34ae-4984-d609-08df51109132
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|11063799006|261009223327099003|261009221727099003|261009223027099003|261009221227099003|261009220027099003|261021121427099003|261021123027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|18002099003;
-X-Microsoft-Antispam-Message-Info: wbBpU4IHDpzk+aweUSGxj0i9SCku/HB0MQIf6I4yMrfLi1nejlpcSfP+G6CLbJ4mHxJrSv7UkRrKXsNJDZrqW7oyzONsiHVS/nPMNumFkR8MyvTrMfPAHY4qBeTMDhPBmEuIXDo3vvihOPTHqzerIkCfeuMaWRvvDUmhx0U/ZHTcLhC9TDpgbtQR0Hw532Aqq96rAfVohfCzSVrN9f6R+2OhHYIro2cxJtfpaULw8xW+xcyGlBENjCPjAFNr+3R/kpU5PrH2OTcrywR65LlnLHIjzAOKiAj1QN3MG97dKlF/o0DDZevtz3yZYRW2SJIfe+2SilQHyh5RYjEe6s9aKgOp5ZWZcldrJqSB8dnkUObXfT7UxiRBT2bM7Fw32EpaJumzNuVmqK9ajT04WU8dG8RKbIaUmpPBUXt1YEiTukWvziyFxLr/z3eUIQZtWP2KJF+Q9qIYJK3nLwItvXJEGw/Zm99XffcBkIPJ/qK35yRRX0d5Ewa1u33XratjaozeBaM0VY+UlYCthyW8gqOZtf9M1TnIulQfW6lYxz5aFn6joYhLpjgHOubKXVbJO630PjTSD49197gyL979iaYWvjA/IxMn7qYJ/ACGD1rtRNuVTS2y3rLiUuQdHzkXQgAfrbqdly1DXDtFXHENNHjUwse41wygDC/hvhd6hBCHaDk=
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261009223327099003)(261009221727099003)(261009223027099003)(261009221227099003)(261009220027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: YJXEXLCrLDlt9olyIly9/gZ5erGmbZkalRleygfk4uwj/D70DrcAgjlY34uL9icBDwu07UkkQ2NkB8OSPUKaI4kEwyhw4v8YaP/srxFe+hTKz4IYxVGfpsWgLNfwTqZsx4yaFDhX18jymYhA+ZQb+KCcSMIl8/XJO/GTkuFNyyAnCO+9bpHKvWtQiQJb5pESGG97SVvM/F2nqedARyeQpwNo84Ts3Lt8WbDa31I19StN4dRnAkzTiYQnYUyyBrX/3OYMIelWTpmBAUqUl6kVZ9UCTvGyNKVWiQhNmeHpA2BQ4PnxSCmgDdBBxXrgXi9mqs+qf42OCgieqTVxG63V9ZhIyir3tRpEg4EwvuLctJIoEljy/001rO/FRsWFCBz/s9/VN/YQAnmc+5tno0iCt96eQfcHbtGiGPdI2+5iVGMyTWXgzOsqjDe/IiwZP5hT
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:39:30.6701
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8fa78181-34ae-4984-d609-08df51109132
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF00000018.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8732
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128011447.3588988-3-justin.he@arm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_233940_981151_F55A1421 
-X-CRM114-Status: GOOD (  16.86  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261202_233943_723768_5F7EA8DA 
+X-CRM114-Status: GOOD (  18.41  )
+X-Spam-Score: -15.6 (---------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,116 +71,63 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds per-channel reset support for Versal Gen2 and Versal Net
-DMA channels.
+On Sat, Nov 28, 2026 at 01:14:45AM +0800, Jia He wrote:
+> When the guest hypervisor enables hardware Access flag management
+> (TCR_EL2.HA), KVM's stage-1 walker sets the AF in the descriptor that
+> maps VNCR_EL2 with __kvm_at_swap_desc(). If the descriptor is in a
+> read-only memslot, the update fails with -EPERM and walk_s1() records an
+> SEA on translation table walk in the walk result.
+>
+> kvm_handle_vncr_abort() does not handle -EPERM. It neither injects the
+> fault nor maps the VNCR page, and returns to the guest. The guest takes
+> the same VNCR abort again and never makes progress.
+>
+> -EPERM can only come from this AF update. The VNCR walk uses the EL2&0
+> translation regime, which has no stage-2.
 
-Patch 1 requires the resets property for Versal Gen2 DMA devices.
+LGTM.
 
-Patch 2 adds the amd,versal-net-dma-1.0 compatible with
-xlnx,zynqmp-dma-1.0 as its fallback and requires the resets property for
-Versal Net devices.
+Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
 
-Patch 3 resets each Versal Gen2 and Versal Net DMA channel during probe
-using device_reset_optional(). Legacy SoCs without a reset line continue
-to work.
-
-Changes in V7:
- - Drop the separate driver match-table entry. Versal Net uses the legacy
-   compatible as a fallback, which the driver already supports. It also
-   uses the same IRQ layout. The shared probe code handles the reset, and
-   the binding requires the reset property for Versal Net.
-
-Changes in V6:
- - Initially, used device_reset() and checked the has_reset flag in the
-   driver, explaining that reset was needed only for those Versal Net and
-   Versa2 . So we decided to allow the reset patch to run for those 2 
-   compatibles, while it would be skipped entirely for the legacy one. But,
-   following the Frank Li's’ review and suggestions, the required reset
-   property is validated by the DT binding, so switched to
-   device_reset_optional and removed the check from the driver.
- 
-Changes in V5:
-- Drop the probe-time PM and unrelated IRQ-guard patches; retain only the
-  patches required for reset support
-- Split the Versal Gen2 reset requirement and Versal Net compatible into
-  separate binding patches.
- 
-Changes in V4:
-- Patch 1: Use PM_RUNTIME_ACQUIRE_AUTOSUSPEND() instead of
-  pm_runtime_resume_and_get(), and fail probe immediately if the guard
-  acquire fails. Add zynqmp_dma_probe_pm_put()/_fail()
-  helpers so every error path releases the reference and gates the
-  clocks without goto-based cleanup, and pair every direct
-  zynqmp_dma_runtime_suspend() call with pm_runtime_set_suspended() to
-  keep the runtime PM status in sync with the clocks
-- Patch 2: Bypass the guard when pm_runtime_get_if_active() returns
-  -EINVAL, covering disabled runtime PM and CONFIG_PM=n, so interrupt
-  handlers keep servicing interrupts instead of bailing out
-- Patch 3: Remove the IS_ENABLED(CONFIG_PM) condition from the guard
-  error check, since patch 2 already handles disabled runtime PM and
-  CONFIG_PM=n inside the guard itself
-- Patch 4: Move the allOf block under the required field
-  Add the new compatible string and the resets property in the example
-- Patch 5: No change
-- Patch 6: No change
- 
-Changes in V3:
-- Patch 1: New patch - split PM usage count fix into a separate patch as
-- Patch 2: New patch - add PM_RUNTIME_ACQUIRE_IF_ACTIVE() guard and its
-  backing infrastructure to pm_runtime.h
-- Patch 3: Use PM_RUNTIME_ACQUIRE_IF_ACTIVE() guard instead of the manual
-  pm_runtime_get_if_active()/pm_runtime_put() pair from V2
-- Patch 4: Use allOf:if:then: to restrict the resets property per-
-  compatible with resets: false for non-matching platforms
-  also expand to include amd,versal-net-dma-1.0
-- Patch 5: New patch - add amd,versal-net-dma-1.0 compatible to driver
-- Patch 6: Introduce has_reset flag in zynqmp_dma_config to gate the
-  reset path; PM usage count fix split into patch 1/6
-
-Link to V6:
------------
-https://lore.kernel.org/all/20261202-v_6_reset_series-v6-0-935f9338ea1e@amd.com/
-
-To: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Michal Simek <michal.simek@amd.com>
-To: Michael Tretter <m.tretter@pengutronix.de>
-To: Harini Katakam <harini.katakam@amd.com>
-To: Shyam Pandey <radhey.shyam.pandey@amd.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: dmaengine@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: git@amd.com
-
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
----
-Golla Nagendra (3):
-      dt-bindings: dma: xlnx,zynqmp-dma: Require resets for Versal Gen2
-      dt-bindings: dma: xlnx,zynqmp-dma: Add Versal Net compatible
-      dmaengine: zynqmp_dma: Add per-channel reset support
-
- .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml   | 35 +++++++++++++++++-----
- drivers/dma/xilinx/zynqmp_dma.c                    |  6 ++++
- 2 files changed, 34 insertions(+), 7 deletions(-)
----
-base-commit: 2576c937f7b442df7de8e39332ff585f08b666b8
-change-id: 20261203-v7_reser_series_adma-445c6b85eb51
-
-Best regards,
--- 
-Golla Nagendra <nagendra.golla@amd.com>
-
+>
+> Treat -EPERM like the other walk failures and inject the recorded fault
+> into the guest hypervisor.
+>
+> Tested with the selftest added in the next patch on a Neoverse-N2 host.
+> Without this patch, the vCPU exits about 1.3 million times in 5 seconds
+> on the same VNCR abort and makes no progress. With this patch, the
+> guest hypervisor receives an SEA on translation table walk at level 3.
+>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-230439@kernel.org/
+> Fixes: bff8aa213dee ("KVM: arm64: Implement HW access flag management in stage-1 SW PTW")
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  arch/arm64/kvm/nested.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 08582fbc09d5..523d71d4df13 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -1743,6 +1743,7 @@ int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu)
+>  	case -EINVAL:
+>  	case -ENOENT:
+>  	case -EACCES:
+> +	case -EPERM:
+>  		/*
+>  		 * Translation failed, inject the corresponding
+>  		 * exception back to EL2.
+> --
+> 2.34.1
+>
 
