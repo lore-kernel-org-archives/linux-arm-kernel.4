@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274C1606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA64606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4j0/w3VD;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nlsOucaf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wBKn6rDt;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9aE95cs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
@@ -14,63 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GYhReIbOyiTR1cLYiEpFFna0nRTqsmLlHlkpWCiI4os=; b=4j0/w3VDkpI5lEft52d10IHkSi
-	ZDhZCH/saGqvKXZG1ukoZf9JnGT6YBgE24jAo80SGmZAWOuifUAp4i9Ok4f0x9ik32M7YvG7AawUt
-	5jQTTY+XHFfzoIZgcntjMw00/QVquTlHIFGKc20IFK6loi6leQFubtLDtndTx/wiXbpMCXZKwJV7t
-	E0nwzPr/X17LyZMCdbrtYZRh37Mv6OQTYcDLDSIO+jwmKYtyfiqKugc2Qeqm6pVxbTr+o1Uh1A5MX
-	dxG6MzV5Hll9UaC8kZgjrKv1AMeTePig3ufX45SNQCVzDgkzTmK0Bguzil58RzoWiofciwf6CDHRE
-	V/6K82xg==;
+	bh=L7XXWjPjXZJ91RI7x2JzPEIV3hBd7zaefsbNod1hMeQ=; b=wBKn6rDtIJxJM9k8ai9PBqDIEY
+	SE0o/5kDBP07q+w2hmVAMUFHc4ylDXyHdvNE438Vc/F2BUHxORieLpVwq8Yh1DxrgSCJKB042JDMy
+	3d0rYFzAgbCu5VDW0KaeahqTtKAfxI3aDnQUTKZ+w5fSfjodSDFE0WsCgAfjEqvLBVaYHTappZrpW
+	WkzgQXPp9h2Af/ZHXJzX+KoDnZZ8DEyglwJniC/jItD4IU22L611ESB9bs8krTO8eYxk4PhX7Oz3s
+	0IrULgH6bi67u544oqK8C1cnFmXaQoULU0d54NdaPuuuljgk9UI/0LkgGoU6IND9ZoMhrkq/Mv4jf
+	+SElqgOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5N9-0000000ES3d-004C;
-	Thu, 03 Dec 2026 11:53:11 +0000
-Received: from mail-wm1-x345.google.com ([2a00:1450:4864:20::345])
+	id 1xZ5NC-0000000ES7S-05De;
+	Thu, 03 Dec 2026 11:53:14 +0000
+Received: from mail-wr1-x445.google.com ([2a00:1450:4864:20::445])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5Mt-0000000ERp3-1rUv
+	id 1xZ5My-0000000ERs8-2ujB
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 11:53:01 +0000
-Received: by mail-wm1-x345.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso73408565e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 03:52:54 -0800 (PST)
+	Thu, 03 Dec 2026 11:53:06 +0000
+Received: by mail-wr1-x445.google.com with SMTP id ffacd0b85a97d-4a799d93bc3so6826988f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 03:52:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796298773; x=1796903573; darn=lists.infradead.org;
+        d=google.com; s=20260707; t=1796298776; x=1796903576; darn=lists.infradead.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GYhReIbOyiTR1cLYiEpFFna0nRTqsmLlHlkpWCiI4os=;
-        b=nlsOucafc5yv8xtGjVzGK15dIcwYnaPrs9Lx2FRSqnoB0yeUw4pIQLp+ydCZQAbO8o
-         IQ9QZck9eDdZTn3+XEwqtb0j85ZDbAuHu9GRFYa1ifGBpq6FcNiljEFcgnTlrwQXoJ3c
-         +sgCskEOydzVLiQg+yNEIRmdqwKZgFWDCwZRAinI3BRpA9c0f/L6FLG7I3N6YHpkiFne
-         Jw/p3i6qxsO95qMBhAkRarLXgzxKsmLjT1xPdducAHOFcbOeU9wK/9ntr+LzTlDO/XUc
-         WJp166si4stUt9Lq+JJktdNbKIOTplSR3tfbhCzRG3tOWEy11PsnYy49OFn4inzjnmYL
-         z3Ow==
+        bh=L7XXWjPjXZJ91RI7x2JzPEIV3hBd7zaefsbNod1hMeQ=;
+        b=j9aE95cs7YIGAj3V0MIGvfqIECa/aaJRQpYTiqlCDoFvuBP2TOuIhxPD1QgF6Q3kjQ
+         ssd4/QDE8FVEQegJX+tlpmHVaMVVmqABVHKZlnTfzDgbV8NnFiSkn3SL0jqPeeyWUMMK
+         +5FzdIFDUx76Fkvba1Js6iNN9xfxZ1lqj4mgRGbJ0eRVTC9tslyIiX56bE7dM0JDWJhb
+         0lDwbJwF1BiKCtAPYo+I7WMlY4v5ZQaz8BHCvTa50+kJxHuMTXuDJlXGC7zQiwBSEoPK
+         L4qaZ0fnieNkiBWSWlITmLuL2Fg4arvYZfG8UEGeU3HsyIYP+Pa1Ec3TXldqdFzo3DgU
+         SVjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796298773; x=1796903573;
+        d=1e100.net; s=20260707; t=1796298776; x=1796903576;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GYhReIbOyiTR1cLYiEpFFna0nRTqsmLlHlkpWCiI4os=;
-        b=xhRurcFWPWhBXqqH3h+Cc1i5JVf0G+ixA+pJsMv+vK1QcBrpSiwKmohof8vKzA4Xnz
-         xP7UgYQQ56ZNmI8++qA8siXN4pfDY58ge7rJKVoltxO0NSGYzhvGUwJcndfRjgjjWj+l
-         01IjboqgG1bOenlHAeFI0xlMOLcj9Ny3awEByCUBcbV5AaKjRwrevzMt943l16XRBk+y
-         AEFykzvGsxMYN4cHiVEfawj2GikRvNf0mkA+7FYikOCJeFtU9KcPMy+hbXeZrO7fa9Ng
-         0GPEttcXz6oAdvGWo5PeZLvLD9/5xONl2G5IxFCO4e0zLOoOEv/Pn6mSd8KmADbRH1eZ
-         MYDg==
-X-Forwarded-Encrypted: i=1; AL+hErE8qPQOHHjdRMkyYj5/qlYzLe+L08MKoPFGTpxpAmLmwnqUVkhOwHeuXLLMZ3iYbtPTECx/v6hdy31FAW9CPwz2@lists.infradead.org
-X-Gm-Message-State: APuU4Z9rB3vxibjqbiUrJ3cNEIQdZWYi9CP1uvZNzNIU0Hv321jnX5NO
-	O1B62RDkxtS5P3AJTcHlEpjF1fo+zoK6w34s7xevU3+rzJr3Vr9vSMET9v3UuJTbohIPcuuCuPt
-	BvTdM4pKKZ2ZdCv96g7pCYQ==
-X-Received: from wmfv12.prod.google.com ([2002:a05:600c:15cc:b0:4a2:11fa:1981])
+        bh=L7XXWjPjXZJ91RI7x2JzPEIV3hBd7zaefsbNod1hMeQ=;
+        b=rjfGMtpOv8jUUQ2Zlb/fzM1LdOt5xsj5KVSr3+7ZJ/nOLDDUBVI6JSnZLqgKgPUPd9
+         T4QFplkjNFwrS9MRie1J5n+2JTLr18hASpDqyU2B0c4AAJWauxKrsZo1if9BOGXoCngK
+         AVJLDeax8JIKmmuoG/naxwCG+XgwbOE34M93wkpBzwdBvbfeMg0XnMQ1vOYT/ogmNSTK
+         mGSquxcFircXMb8ksQAVAUD6HlT4TfRQqeDSXv0pPoSHGBn2Yx4e00VqmWgH6JIAT4/m
+         PPNMZNGlvDwxrFGUQYGaFuO90RD2xRAWFM4fJAkcaCKAQ5Rk5UIZuKCDjSX0ym/SS5t9
+         rL+g==
+X-Forwarded-Encrypted: i=1; AL+hErEL3rHCAECfqHBOjk9mH+3Uc0Td/1HsJQ+OSwZNWEWInqli3/FWECOeTX04TfIOWKcSgW/vSObQD+lD36Ruqrek@lists.infradead.org
+X-Gm-Message-State: APuU4Z/Wq6gaHrVOzQiyL8cMRHE+rD0w8Gd53MZ0fEexCTFS3KvHbPkf
+	VZjOfjgFgzBQxt3veBU92ZJzS5f0n0XUlcITlsDP1vAcRRpL8xTbHFdv0z7C3u0Q/qg63bNlzV/
+	xrB6YLxxg/UoLUQyaOicATw==
+X-Received: from wruy5.prod.google.com ([2002:a5d:6205:0:b0:4c4:b8e5:88fa])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:6749:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bb8881b52dmr779621465e9.23.1796298772736;
- Thu, 03 Dec 2026 03:52:52 -0800 (PST)
-Date: Thu,  3 Dec 2026 11:51:54 +0000
+ 2002:a05:6000:178d:b0:4bf:2f91:dc71 with SMTP id ffacd0b85a97d-4bf2f91de3bmr48944326f8f.42.1796298775847;
+ Thu, 03 Dec 2026 03:52:55 -0800 (PST)
+Date: Thu,  3 Dec 2026 11:51:57 +0000
 In-Reply-To: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261203115209.1690207-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261203115209.1690207-10-vdonnefort@google.com>
-Subject: [PATCH v6 09/24] KVM: arm64: Add a range to hyp_poison_page()
+Message-ID: <20261203115209.1690207-13-vdonnefort@google.com>
+Subject: [PATCH v6 12/24] KVM: arm64: Add a range to __pkvm_guest_unshare_host()
 From: Vincent Donnefort <vdonnefort@google.com>
 To: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, 
 	linux-arm-kernel@lists.infradead.org
@@ -80,8 +80,8 @@ Cc: joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
 	weilin.chang@arm.com, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_035255_530622_F3B00B6C 
-X-CRM114-Status: GOOD (  14.04  )
+X-CRM114-CacheID: sfid-20261203_035300_952906_E5F01F30 
+X-CRM114-Status: GOOD (  13.67  )
 X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -102,69 +102,109 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 In preparation for supporting stage-2 huge mappings for protected VMs,
-add a nr_pages argument to the memory poisoning mechanism. Use the
-existing __apply_guest_page() helper which speeds up the process by
-using a PMD_SIZE fixmap when possible.
-
-Also, rename the function to hyp_poison_range() to reflect the new
-capability.
+add a nr_pages argument to __pkvm_guest_unshare_host(). This range
+supports only two values: 1 or PMD_SIZE / PAGE_SIZE (that is 512 on a
+4K-pages system).
 
 Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
 ---
- arch/arm64/kvm/hyp/nvhe/mem_protect.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ arch/arm64/kvm/hyp/include/nvhe/mem_protect.h |  2 +-
+ arch/arm64/kvm/hyp/nvhe/mem_protect.c         | 22 +++++++++++--------
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                |  2 +-
+ 3 files changed, 15 insertions(+), 11 deletions(-)
 
+diff --git a/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h b/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h
+index 6741c9ecb879..3fb55899be6b 100644
+--- a/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h
++++ b/arch/arm64/kvm/hyp/include/nvhe/mem_protect.h
+@@ -33,7 +33,7 @@ enum pkvm_component_id {
+ int __pkvm_prot_finalize(void);
+ int __pkvm_host_share_hyp(u64 pfn, u64 nr_pages);
+ int __pkvm_guest_share_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages);
+-int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn);
++int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages);
+ int __pkvm_host_unshare_hyp(u64 pfn, u64 nr_pages);
+ int __pkvm_host_donate_hyp(u64 pfn, u64 nr_pages);
+ int __pkvm_hyp_donate_host(u64 pfn, u64 nr_pages);
 diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-index f14bcc1b0de9..555566bbb9c2 100644
+index 4aa00aa09526..d9b67b4ca581 100644
 --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
 +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-@@ -1299,11 +1299,9 @@ static int __guest_check_transition_size(u64 phys, u64 ipa, u64 nr_pages, u64 *s
- 	return 0;
+@@ -1072,31 +1072,35 @@ int __pkvm_guest_share_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages)
+ 	return ret;
  }
  
--static void hyp_poison_page(phys_addr_t phys)
-+static void __hyp_poison_page(void *addr, size_t size)
+-int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn)
++int __pkvm_guest_unshare_host(struct pkvm_hyp_vcpu *vcpu, u64 gfn, u64 nr_pages)
  {
--	void *addr = hyp_fixmap_map(phys);
--
--	memset(addr, 0, PAGE_SIZE);
-+	memset(addr, 0, size);
- 	/*
- 	 * Prefer kvm_flush_dcache_to_poc() over __clean_dcache_guest_page()
- 	 * here as the latter may elide the CMO under the assumption that FWB
-@@ -1311,8 +1309,12 @@ static void hyp_poison_page(phys_addr_t phys)
- 	 * host stage-2 and would otherwise lead to a malicious host potentially
- 	 * being able to read the contents of newly reclaimed guest pages.
- 	 */
--	kvm_flush_dcache_to_poc(addr, PAGE_SIZE);
--	hyp_fixmap_unmap();
-+	kvm_flush_dcache_to_poc(addr, size);
-+}
+ 	struct pkvm_hyp_vm *vm = pkvm_hyp_vcpu_to_hyp_vm(vcpu);
+-	u64 meta, phys, ipa = hyp_pfn_to_phys(gfn);
++	u64 size, meta, phys, ipa = hyp_pfn_to_phys(gfn);
+ 	kvm_pte_t pte;
+ 	int ret;
+ 
++	ret = __guest_check_transition_size(0, ipa, nr_pages, &size);
++	if (ret)
++		return ret;
 +
-+static void hyp_poison_range(phys_addr_t phys, u64 size)
-+{
-+	__apply_guest_page(__hyp_va(phys), size, __hyp_poison_page);
+ 	host_lock_component();
+ 	guest_lock_component(vm);
+ 
+-	ret = get_valid_guest_pte(vm, ipa, PAGE_SIZE, &pte, &phys);
++	ret = get_valid_guest_pte(vm, ipa, size, &pte, &phys);
+ 	if (ret)
+ 		goto unlock;
+ 
+ 	ret = -EPERM;
+ 	if (pkvm_getstate(kvm_pgtable_stage2_pte_prot(pte)) != PKVM_PAGE_SHARED_OWNED)
+ 		goto unlock;
+-	if (__host_check_page_state_range(phys, PAGE_SIZE, PKVM_PAGE_SHARED_BORROWED))
++	if (__host_check_page_state_range(phys, size, PKVM_PAGE_SHARED_BORROWED))
+ 		goto unlock;
+ 
+ 	ret = 0;
+ 	meta = host_stage2_encode_gfn_meta(vm, gfn);
+-	WARN_ON(host_stage2_set_owner_metadata_locked(phys, PAGE_SIZE,
++	WARN_ON(host_stage2_set_owner_metadata_locked(phys, size,
+ 						      PKVM_ID_GUEST, meta));
+-	WARN_ON(kvm_pgtable_stage2_map(&vm->pgt, ipa, PAGE_SIZE, phys,
++	WARN_ON(kvm_pgtable_stage2_map(&vm->pgt, ipa, size, phys,
+ 				       pkvm_mkstate(KVM_PGTABLE_PROT_RWX, PKVM_PAGE_OWNED),
+ 				       &vcpu->vcpu.arch.stage2_mc, 0));
+ unlock:
+@@ -1961,8 +1965,8 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
+ 
+ 	selftest_state.host = PKVM_NOPAGE;
+ 	selftest_state.guest[0] = PKVM_PAGE_OWNED;
+-	assert_transition_res(0,	__pkvm_guest_unshare_host, vcpu, gfn);
+-	assert_transition_res(-EPERM,	__pkvm_guest_unshare_host, vcpu, gfn);
++	assert_transition_res(0,	__pkvm_guest_unshare_host, vcpu, gfn, 1);
++	assert_transition_res(-EPERM,	__pkvm_guest_unshare_host, vcpu, gfn, 1);
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn + 1, 1, vcpu);
+ 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
+@@ -1979,7 +1983,7 @@ int __pkvm_ownership_selftest(u64 pfn, u64 pgtable_pfn, unsigned long pgtable_nr
+ 	assert_transition_res(-EPERM,	__pkvm_host_donate_guest, pfn, gfn, 1, vcpu);
+ 	assert_transition_res(-EPERM,	__pkvm_host_share_guest, pfn, gfn, 1, vcpu, prot);
+ 	assert_transition_res(-EHWPOISON, __pkvm_guest_share_host, vcpu, gfn, 1);
+-	assert_transition_res(-EHWPOISON, __pkvm_guest_unshare_host, vcpu, gfn);
++	assert_transition_res(-EHWPOISON, __pkvm_guest_unshare_host, vcpu, gfn, 1);
+ 
+ 	selftest_state.host = PKVM_NOPAGE;
+ 	selftest_state.guest[1] = PKVM_PAGE_OWNED;
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index 66d7493a6549..d92f4da1c180 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -1206,7 +1206,7 @@ static void pkvm_memunshare_call(u64 *ret, struct kvm_vcpu *vcpu)
+ 		return;
+ 
+ 	hyp_vcpu = container_of(vcpu, struct pkvm_hyp_vcpu, vcpu);
+-	if (!__pkvm_guest_unshare_host(hyp_vcpu, hyp_phys_to_pfn(ipa)))
++	if (!__pkvm_guest_unshare_host(hyp_vcpu, hyp_phys_to_pfn(ipa), 1))
+ 		ret[0] = SMCCC_RET_SUCCESS;
  }
  
- static int host_stage2_get_guest_info(phys_addr_t phys, struct pkvm_hyp_vm **vm,
-@@ -1384,7 +1386,7 @@ int __pkvm_host_force_reclaim_page_guest(phys_addr_t phys)
- 	if (ret)
- 		goto unlock_guest;
- 
--	hyp_poison_page(phys);
-+	hyp_poison_range(phys, PAGE_SIZE);
- 	WARN_ON(host_stage2_set_owner_locked(phys, PAGE_SIZE, PKVM_ID_HOST));
- unlock_guest:
- 	guest_unlock_component(vm);
-@@ -1412,7 +1414,7 @@ int __pkvm_host_reclaim_page_guest(u64 gfn, struct pkvm_hyp_vm *vm)
- 	switch (guest_get_page_state(pte, ipa)) {
- 	case PKVM_PAGE_OWNED:
- 		WARN_ON(__host_check_page_state_range(phys, PAGE_SIZE, PKVM_NOPAGE));
--		hyp_poison_page(phys);
-+		hyp_poison_range(phys, PAGE_SIZE);
- 		break;
- 	case PKVM_PAGE_SHARED_OWNED:
- 		WARN_ON(__host_check_page_state_range(phys, PAGE_SIZE, PKVM_PAGE_SHARED_BORROWED));
 -- 
 2.56.1.911.g883d8bcb20-goog
 
