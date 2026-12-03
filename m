@@ -2,74 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C33606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC7A606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 09:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lAKe2MxT;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hYiNNreV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U5Id1SQv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeBhf5iu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=xA49NAlbubeqty5blvyVl0OTcJM0rtsA0+MCsqCPayI=; b=lAKe2MxTRfmmM+
-	0NmnMNfy81veQqJ5i/+m9RgL2G5HIRyh4YvRJ9sgjfXSYWcGzGUZbkVkXEjKB8G0EjztDbqwhRc3T
-	iXIAHOksXgfVpXHe/hhVtdLt1jjcKZAnbMfjwPFVZfAlMBSyzxNI/rj+X9ymN5uU2iaDbmFXG0tuZ
-	MKwVv7KlC4gmar0wRFaoY7bXRWVvCz2P0SRNwmUfgNcGGrO3taVCe00l4jvWGsKeiSs5VqHgq5J0c
-	9Y+MGUnzmWsJwS+ABOqMtuLXh1Cl5eOrEu4UqHIZk24GenFn9Dhbhiu70uKIKKdHJwPaoA6i9B01X
-	yevDz0pj5I3vt4woJcRw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=ricCKETKZUNrrPSUJrFxpe3233ljk04vSyyoEoAHM70=; b=U5Id1SQvZJuGDPqkhr2ct2/JIe
+	bMnrBX5xHYTENFiOGtvRqsNYoZ9d7CC5yU5bYKCzsvrFVJ2Tjqy8HqJrLA7dcu8RKnb4c4Fwb5BL5
+	Y+fl9sDc3nmaHevYaJQj0s4rgb5LoFHIQjFwWspnMgIamEttydD0/F+X15O0C4/6ZngwdoArXzmk4
+	UQSPkdKJCNZki9Q2DcM6JniCQmvnwvWqFYFe4ra7qHW2sHCPDGxlbvtKTZmVrcUO7dfdD9vN/MYCq
+	WFB99MsC2UB21++pWGpjxnTiC+3/1ePN0DC5cO3puzcqextvU5Z66BVRFPJkNO3G1O0slz7S5UGJN
+	c+t1e8LQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2iD-0000000Dvm9-1E0W;
-	Thu, 03 Dec 2026 09:02:46 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xZ2jm-0000000Dw1O-3fzk;
+	Thu, 03 Dec 2026 09:04:22 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2i7-0000000Dvkh-26OI
+	id 1xZ2jj-0000000Dvzu-3arN
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 09:02:41 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 59C05C2AC55;
-	Thu,  3 Dec 2026 09:02:47 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 01527604ED;
-	Thu,  3 Dec 2026 09:02:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CCB3C11EA1D22;
-	Thu, 03 Dec 2026 10:02:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796288555; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=xA49NAlbubeqty5blvyVl0OTcJM0rtsA0+MCsqCPayI=;
-	b=hYiNNreVSYo51iESGvQE3ddhyIMXxDuJ85xKsm9nDUKVqfMBki+FHQuNdNdWPSZ1mXroan
-	zDMTYlHEnDyCIaaLbHCW3fwpuLDOVHQGwhF1HOYC3Pn7fTedJxin+F3tMWCIFHhDd6j8bC
-	JjQD15UAovxW0bmK1ZraPxitHmSwoIrFdWdq71DlC5LhwNnKg2ZbkW4ZmIzjXHE8gj+LZF
-	tnXf3EeAr1VpC/RZn8tC1ytTQl4Ct4RmoOZAtlnR3/C4v2+SCiIEiKNWytXb0PIiZjZckH
-	gmtknKA+bAixiQy5NpiDEpbNpZJ0KOzoyPByLGqcRBD65wcezELriQU/wKwN1w==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v8 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Thu,  3 Dec 2026 10:02:21 +0100
-Message-ID: <20261203090221.8601-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203090221.8601-1-paul.cercueil@bootlin.com>
-References: <20261203090221.8601-1-paul.cercueil@bootlin.com>
+	Thu, 03 Dec 2026 09:04:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 437CC40198;
+	Thu,  3 Dec 2026 09:04:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796288659;
+	b=DmrWjzf/SKwbGf6ZU4vFI+4UM/dTZDr572b2w1VFrAlYWY8KO5myso/iEBsWk8NncicT
+	 LkKuS2o83En/CWR9gkxnzUfjFeJuOAniixp62P/zDEFGpya39mOQ0Y8tedkOtz5fCvwX7
+	 /JFvE+9WotZIjtGa2Q0lLYm7SKlitgoFfs9TTZ2x4hTj7HJxlX5hFAGr8uMgWiZt3HH3+
+	 +F6+MTEvFm463pITnO/a9g6sJhlvsLfyZ3xuvS5f3D0T4MP0cDWY3CAS+zWlgx5rE0YDn
+	 +3Nw5Q66A2OGMGdp7mFuqxpDRiCwbDRYiZtEtEUCXBYMJg6h78GjSyqpKs2JgBZKn1Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796288659;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ricCKETKZUNrrPSUJrFxpe3233ljk04vSyyoEoAHM70=;
+	b=NC0CQfNBOxtcAr9yykBpOkY2J8W6qvLF5Ikf7DvM9YjbT1XwK/i75024OISNN1uwwU78
+	 VMAuHH7VoP613wAeD9KGOjvpLI1UKlK385eD+z+NmWADClhnRoIKzxSphCePKsNzCC4Sk
+	 /tNkaToLg6tRrvwzml4CYs+VHHkcVgsvWMWGFjzAUXBNb+KtuSQWuw46QQkw5A9XFa/wZ
+	 quTOPxKeLWK455y65hr4q9GcImNLLSGo+xoGiX7Sh2r1gmKuwo1ZVr09MK9uXNgeIGdat
+	 pCYpKOz4TcV1CZvZvi7tSDV0OLYUedFDdf6bAF4IoTVSVJTs1tGPTd5exd3m10E3lMQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 612841F00896;
+	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796288659;
+	bh=ricCKETKZUNrrPSUJrFxpe3233ljk04vSyyoEoAHM70=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NeBhf5iugh+ex9pZamX0YDfBo/Qs1u3GPJuWfUXDVqO5m4zrhgw7zZ0dshayVWM4m
+	 E1/uCi9dvU93t/MWKKOCaaNYvH6pLpwhlFy+pQBWf6BzfCAa2AiP5xm4bzrnlDe10I
+	 IElUj+pq2AtCeUE1IBrlMNESImw50KUmfbDb1XJIV/0JB49HiNlztw+tRcq13GaN3s
+	 kFhiodJFrxwTqNiY1CB+XZu/3Pc3Dq02jjkbxSTVIrnKyZ+dtVHWtbpHDtWhs8xyqZ
+	 E6X62inQjM4RsL/6YyYYWNRkAVWQTf8H/T2IqlXkgFGYWEx6Bm1XW4iF2i2NawQOQ/
+	 hxggknPtSNBeg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF2B44F89B;
+	Thu,  3 Dec 2026 09:04:16 +0000 (UTC)
+From: Ivan Pfarher via B4 Relay <devnull+ipfarher.gmail.com@kernel.org>
+Date: Thu, 03 Dec 2026 10:04:16 +0100
+Subject: [PATCH v2 2/4] ARM: dts: allwinner: orangepi-zero-plus2: Fix USB
+ peripheral mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_010239_689583_5022CD01 
-X-CRM114-Status: GOOD (  18.40  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-2-286df6b782f4@gmail.com>
+References: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+In-Reply-To: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Ivan Pfarher <ipfarher@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=1751;
+ i=ipfarher@gmail.com; s=20261120; h=from:subject:message-id;
+ bh=HS1PLINsjNp6sL9dAd3QAllTVgUUpIMuzkp+M5RZxj8=;
+ b=kajVvhIjP3zUUAs6zwrEatJ6Ft5rEVmRIQ4Deh29ggPzL8zNMMvnrKJZxwhE79hfHenlRQ/UZ
+ ML5V3ozqq3BCM0SeAtsZVhHEhiG0Y5OlouMjOrpaliHPjhWd9hnAQEL
+X-Developer-Key: i=ipfarher@gmail.com; a=ed25519;
+ pk=3DMYyz/xl+KRAx2TNGJpheG+5QUm7lqHhKXFqVu2TmY=
+X-Endpoint-Received: by B4 Relay for ipfarher@gmail.com/20261120 with
+ auth_id=1582
+X-Original-From: Ivan Pfarher <ipfarher@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,6 +111,7 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ipfarher@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -88,78 +121,61 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks, if we can't find the clock using
-the regular path.
+From: Ivan Pfarher <ipfarher@gmail.com>
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+The micro USB port is set to dr_mode = "peripheral" because it cannot
+supply VBUS, but EHCI0/OHCI0, which share USB PHY 0 with the MUSB
+controller, are enabled too. When they register, the USB core asks the
+shared PHY for host mode and phy-sun4i-usb switches PHY 0 to host, so a
+gadget never shows up on the host.
 
-Note that a wildcard clkdev entry with dev_id == NULL shadowing a clock
-registered for the ACPI companion device is not really a concern: those
-clocks are named "acpi-clkX" so if it happens it would be on purpose.
+This is the same problem as on the H5 version of the board, which is
+the same hardware with a different SoC. The port cannot work as a host
+anyway, so drop EHCI0 and OHCI0.
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Not tested on the H3 variant. The same change was tested on the H5
+variant of the board (Linux 6.6.160), where g_cdc then enumerates on
+the PC. Build-tested only against current mainline.
+
+This problem was investigated, and the patch drafted, in an interactive
+session with an AI coding assistant (Claude by Anthropic). The submitter
+reviewed the change and ran the tests described above.
+
+Fixes: 43aad09c7928 ("ARM: dts: orange-pi-zero-plus2: enable USB OTG port")
+Signed-off-by: Ivan Pfarher <ipfarher@gmail.com>
 ---
+ arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 8 --------
+ 1 file changed, 8 deletions(-)
 
-v8: Reword commit message
-
-v7:
-- Search for the ACPI clock after the regular path.
-- Do not recurse with the ACPI device, as we want to create the clk with
-  the regular device and not the ACPI companion device.
-- Only search clocks with the ACPI companion device if its name differs
-  from the main device
-
-v6: New patch
----
- drivers/clk/clkdev.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..8bd7cd9b25e0 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,7 +101,10 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
-+	const char *acpi_dev_id;
- 	struct clk_hw *hw;
-+	struct clk *clk;
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
+index 852723e94..0ca7d8a9d 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
++++ b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
+@@ -120,10 +120,6 @@
+ 	status = "okay";
+ };
  
- 	if (dev && dev->of_node) {
- 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
-@@ -108,7 +112,17 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
+-&ehci0 {
+-	status = "okay";
+-};
+-
+ &hdmi {
+ 	status = "okay";
+ };
+@@ -168,10 +164,6 @@
+ 	status = "okay";
+ };
  
--	return __clk_get_sys(dev, dev_id, con_id);
-+	clk = __clk_get_sys(dev, dev_id, con_id);
-+
-+	if (PTR_ERR(clk) == -ENOENT && dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		acpi_dev_id = acpi_dev_name(adev);
-+
-+		if (strcmp(dev_id, acpi_dev_id))
-+			clk = __clk_get_sys(dev, acpi_dev_id, con_id);
-+	}
-+
-+	return clk;
- }
- EXPORT_SYMBOL(clk_get);
- 
+-&ohci0 {
+-	status = "okay";
+-};
+-
+ &uart0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&uart0_pa_pins>;
+
 -- 
-2.47.3
+2.43.0
+
 
 
