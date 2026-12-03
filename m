@@ -2,93 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47BA606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 10:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7EF606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 10:22:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3cFVYD+b;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IBwiIVxe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=faz6LqzP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1EiNZvj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=54LzJ3edcTn2BFoqosOdTmYaVw4nNKE9euwr4w4ajoc=; b=3cFVYD+brk8aO1gHPUuaUngGRC
-	YFR7N1U6fYICgFzDShWGz8j05jmcuF0jWXFGnzb4TC9Rm9AUvnaKtdmh15498zKx+2PGEzwCuST7E
-	9gfPSD15bDYG7wqQ6edMiSpVgidlNUTmT76Qb0HhOwqqzt38jE2KGxXfgJmViV8ihg3TWuZdu+bmG
-	uoj/YqKRjXM7meR1dEx6xTmqiZBF86tNiGr9/kapciTE+19QCXYUIRnb+ImTuLPDzTcACxdKTXb+3
-	b1oXX/wjQkZDRjkaViYRvHZioaqw+csf2/C0clW/qPJrATVHIyHx+lyHvk8F07awG594uVhoCdPpH
-	SufUbNLw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7460vFVtzXVh4H3fCVnzeauzhTd0mOubtQoRwqpDlT0=; b=faz6LqzPVdcSP0
+	/KeuO7+J9W5+nFVXF7uFMrtDQk41L0dq0MEfQl7ouqsd8KDkYexUkMNMiyeBhJvgxMYMQG5p1EoIS
+	J3hiqG3huL3tI8j5qQ7aqvFcJ61Tm9Jy6QSjDxWvts5u5IRHmb8F/6f3j/fZIdV8Pplxf7JZaZycU
+	nSJj0tvgcivnRkv935u6dk1OYxKD5uc276PDFcUjTiPczrhFeYeZYQFUBW44KP7bHc1+5iTHfU8MY
+	1Bt9xp+vVX16ADPsUhBv1qKLmdTfHkOHPHzlovKaoEMtJxx17jitWgu8umqkZNJbwN7qcwqtPWMwN
+	S4kq3+Jvr6KS1uUaKtwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3vf-0000000E9C7-01lb;
-	Thu, 03 Dec 2026 10:20:43 +0000
-Received: from mgamail.intel.com ([198.175.65.17])
+	id 1xZ3xW-0000000E9N4-1VGE;
+	Thu, 03 Dec 2026 10:22:38 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ3vb-0000000E9BY-25W7
+	id 1xZ3xU-0000000E9Mb-3N6c
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 10:20:41 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796293240; x=1827829240;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=54LzJ3edcTn2BFoqosOdTmYaVw4nNKE9euwr4w4ajoc=;
-  b=IBwiIVxe7Rtax0BBBJ+lmfBhFjKc4uuHuFKOMYDPP0yIFNNd235Qhp/T
-   t0An6Af4eFjuAotxPjUYqDVT/XQXt+NUsKiT8xfLhxvkF4iAiHLaAglLv
-   Xgq8JFyq7wyac9v9FgUweATfvjyKbj4zw2+lrmKKFHnluZEBsiGvRFr7d
-   lh8wvLnG5HTUCJhUqGq4UAADsATo1dFhRpKrqnsnRdt2d9rfx8RJoU5mg
-   sSy+wveFCjyvwVb5bak8fkhzEOkKlzlmPmEKuOJQAex5CBalB8vlLqXhH
-   JvQQig7JcSwqaXvsdJq0MPnRkdmNs8nYjfSSfRiLhJ2Y2PCgv21VqYaIh
-   Q==;
-X-CSE-ConnectionGUID: OJaz1ZO3RsKRYagkCvNqEg==
-X-CSE-MsgGUID: iJxC0QdfQ3612xsiBB4w8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5254635"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5254635"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:20:39 -0800
-X-CSE-ConnectionGUID: NE3bi1iVS5Kzvv88AQdPIg==
-X-CSE-MsgGUID: goDgcv5aTdep06ZCnOLuLw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15749164"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:20:35 -0800
-Date: Thu, 3 Dec 2026 12:20:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Michael Walle <mwalle@kernel.org>
-Cc: William Breathitt Gray <wbg@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Petar Stepanovic <pstepanovic@axiado.com>,
-	SriNavmani A <srinavmani@axiado.com>,
-	Prasad Bolisetty <pbolisetty@axiado.com>,
-	Tzu-Hao Wei <twei@axiado.com>,
-	Karthikeyan Mitran <kmitran@axiado.com>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Lee Jones <lee@kernel.org>, Long Zhao <longzhao@ambarella.com>,
-	Joseph Telaak <joseph@telaak.dev>, linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [RFT PATCH v2 04/14] gpio: rtd1625: create the IRQ domain from
- the gpio-regmap callback
-Message-ID: <axFCcOIS02In2zCR@ashevche-desk.local>
-References: <20261127145232.814492-1-mwalle@kernel.org>
- <20261127145232.814492-5-mwalle@kernel.org>
- <awnMYpXTtH7scMet@ashevche-desk.local>
- <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
+	Thu, 03 Dec 2026 10:22:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6B81D40E38;
+	Thu,  3 Dec 2026 10:22:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D62C41F00899;
+	Thu,  3 Dec 2026 10:22:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796293356;
+	bh=7460vFVtzXVh4H3fCVnzeauzhTd0mOubtQoRwqpDlT0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V1EiNZvjX26trwI6pKmdVvGMhQOfa3T42ce8poWHGOC/kA2PkTmUH/p9ThTEEQ7Ui
+	 +60wJpvxUl7YIriE2jEcMgey3VZle//2Juk2ywiD4cthEnofBSXA+ELgkjYLUlRlob
+	 Zks1mGtQTR3a2bKay04RsLoybgEN9PcthfK+ANwNjqt5SoGq9fukPTKw4LoesfxKc0
+	 mmFfQngjHsfpumCqisl2w4pN+2MxYjgFqWKX39U9i24ENjxlpU3jg/T9P4mzFD1Sk7
+	 6/4JEIe2O2K24o03HD2udqvB+atkBZK/vfmCMGu3m88d8tLRPBtRZbo/NHJTnYtRwl
+	 KMqzy3Fg3ye2w==
+Message-ID: <29087b36-7422-478c-a18f-f8f3d2baa4e4@kernel.org>
+Date: Thu, 3 Dec 2026 11:22:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DN8ME0YWUW7K.OMN0VMKO6B8M@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_022040_196699_91DD2607 
-X-CRM114-Status: GOOD (  19.72  )
-X-Spam-Score: -4.4 (----)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/2] dt-bindings: mailbox: add Marvell MHU
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Sunil Kovvuri Goutham <sgoutham@marvell.com>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, George Cherian <gcherian@marvell.com>,
+ Sujeet Baranwal <sbaranwal@marvell.com>
+References: <20261201112804.92793-1-paul.cercueil@bootlin.com>
+ <20261202-greedy-ubiquitous-muskrat-0d42f9@quoll>
+ <c5179c8d6d56b43ba802067c376658596ffb98f9.camel@bootlin.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <c5179c8d6d56b43ba802067c376658596ffb98f9.camel@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,56 +117,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 03:37:17PM +0100, Michael Walle wrote:
-
-...
-
-> >> +static void rtd1625_gpio_remove_irq_domain(struct gpio_regmap *gpio_reg)
-> >> +{
-> >> +	struct rtd1625_gpio *data = gpio_regmap_get_drvdata(gpio_reg);
-> >> +
-> >> +	for (unsigned int i = 0; i < RTD1625_MAX_IRQS; i++) {
-> >
-> >> +		if (data->irqs[i])
-> >
-> > Do you need this? It seems to me that irq_to_desc() returns NULL
-> > and scoped_irqdesc_get_and_buslock() does nothing. Yes, I know
-> > it's a tricky code.
+On 02/12/2026 15:53, Paul Cercueil wrote:
+>>> +properties:
+>>> +  compatible:
+>>> +    items:
+>>> +      - enum:
+>>> +          - marvell,octeontx-mhu
+>>> +          - marvell,octeontx2-mhu
+>>> +          - marvell,cn10-mhu
+>>> +      - const: marvell,mhu
+>>
+>> No, compatibility between marvell,octeontx2-mhu and
+>> marvell,octeontx-mhu, and most likely marvell,cn10-mhu.
 > 
-> Maybe, but I couldn't find any code already relying on that. So do
-> we really want to do that here?
-
-Because nobody before really went via the macro jungle to understand
-the behaviour? It took me half an hour to hour to get it, actually.
-
-> Alternatively, we could add num_irqs to struct rtd1625_gpio and just
-> end the for loop at that boundary. But I'm not sure that's worth it.
+> Well I'm not sure what you mean then.
 > 
-> I don't care too much. I'm fine either way, but I haven't looked too
-> closely if passing 0 as irq is fine.
+> I only have the CN10K doc so I can't guarantee that the IPs are exactly the
+> same, hence why I used three different compatible strings with the same base
+> string.
+You documented all others as working and fully compatible, so why
+compatibility is not expressed with fallback? octeontx2 followed by
+octeontx? See writing bindings or DTS101 slides.
 
-This depends on the IRQ == 0 valid or invalid. In Linux we consider IRQ == 0
-as NOIRQ.  Do we have some specific code that break this?
-
-> >> +			irq_set_chained_handler_and_data(data->irqs[i], NULL, NULL);
-> >> +	}
-> >> +
-> >> +	for (irq_hw_number_t hwirq = 0; hwirq < data->info->num_gpios; hwirq++)
-> >> +		irq_dispose_mapping(irq_find_mapping(data->domain, hwirq));
-> >> +
-> >> +	irq_domain_remove(data->domain);
-> >> +}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Best regards,
+Krzysztof
 
