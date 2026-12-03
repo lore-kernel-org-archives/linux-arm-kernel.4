@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECB2606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 05:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67E4606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 05:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u0mAGLsk;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Da3cF5Ql
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kMiPC8RJ;
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=dOmsHA9R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
 	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a5y0HvsOOB/k7fBNLSXHTZpYZl2pd4qMGR3ayExxSac=; b=u0mAGLskHgDs8b
-	C18kqiOiDTH5xEmTeI8LPDKR3bukSsfHNpdOkWgjmW917KDhsGTir3NcXAmYDNcmlcg3FCR5h7x1g
-	Z/FXF6DvJGPKCHxYCTgitXihqpAmSN/Kcg+HUo2RHxDa4W11S2cXhwdNw25ia3+84I0SCaJZS4MlW
-	2iSv10Vq1UOsHmXiRCHHpSYLDYl5hYdH2CK6J9CY8XWzEF8gfXX/6wJFV84xl7pXGtrpyWiNevLGZ
-	vqJYgwcyYqSq/mQMRsW2/UUBGTWHy8+TIFc1BkGwGIh/7RrOuc9gOp4Wm5X7gvfBKCPPsOMrl1AW6
-	kmKBBCvGCobPOv+kGPYg==;
+	List-Owner; bh=qgsZwmIcgM0LqRNoAzjWQKPOU6NodTUvilcyTHd4b0M=; b=kMiPC8RJx0u5eC
+	MmSwnCT49ypbCNJwNlM4hxl0/deF81NB8LEBzsxGSfDoAO19+p/0mtu/iR8HMK0eq47cLspUWHk5A
+	Mu3T8ww144WpFnzmj/YnwZ8dfznoSTYa6/uzLr9H0NSmfknryzhHp8+v80C1EfBnwExjsWAGJ+OpE
+	DSVqC3hvMuPXOSjpbkQsbuua4rHcESMN2PlXAjcs/HHkXv9VVeO/9nvvv8+A6GW19DbHtRdLOyhKl
+	kpy4eHgzrcTWbiAEYW5qNZCt2AdS3jD7Wb0yNSQ1+MhPBCleAXGapr/q4NGrWSLz5ezfAY9QcLGvu
+	6llZc5zreyPwSKMptcww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYz4O-0000000DYsG-3Wnx;
-	Thu, 03 Dec 2026 05:09:24 +0000
+	id 1xYz4S-0000000DYt4-3xKP;
+	Thu, 03 Dec 2026 05:09:28 +0000
 Received: from mail-northcentralusazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c105::1] helo=CH1PR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYz4M-0000000DYr2-322P
+	id 1xYz4O-0000000DYr2-1Ary
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 05:09:23 +0000
+	Thu, 03 Dec 2026 05:09:25 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tDkXDeKZbUzfxydo4RN7FYRT0xirWDqIPrzDuRpdVjj/rw3NyG0LtPM9MC/RCA1Hwt5P5bJINTrT2AFN0uo+ETl2zhOdnR2yqP2PWGPn3p5sYGX2mYavprYdM2XG85Lb198eutwFH9+Z/qMOfcNWbiHA55Pch2co3YuXmTACeYVeB+m5g37d3laiRWgt2eCeUuVOex8SggrYXHNP1ZgmdtC7KTfYbuyBb/r0gIHe7F+I02baeRZN+et29WIbYJz5KvgHpD/lfv5147IWQonHAhopboPclwGBd/SgXtvv0oBodj4FRvX5UStBJiq0nKyrA0DzzeOCWXLS2Ob6XoV8lg==
+ b=UtlxLk0K0R5/V49x7dHlNYoOj1YkXfgH3NFziR96NMgVrGcuvAPco4FbrL7qUVEDXoJswleC5JWtHPdzdA/Z+ypGxCTDPfr+TE1o1VsWfnjud7odpKQDb+eJaBixrQaf5QyKR5eO6vzZqPjrdyN4CQEC5A1J8t/2YOMAu5gUybqBn4Zkjacw0PT1lu6bBM59YtMDqeX/uGzcwwn89Cp2b8SKzMCyIGZsDO8E+BCOsN1a5G8U8qEosM0EXLhZUg7uffo9Dl3gpTAW9CSyKwvyDlUb4uk8rTeQ/sxd0KGbmVf0M21QCCfzO6z2EucO3lGxm8TodyLNyUbapnqBRHmhfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a5y0HvsOOB/k7fBNLSXHTZpYZl2pd4qMGR3ayExxSac=;
- b=ilySTSjHeQPXc2Jcnea4/pNNS/Bhj7tCgNjHYPby0lxTpvE6HffLdN1RsdjJFvy8UvCsGTOo7jzOl1I2b9KA6XHN7GQl0M73t8pcHI3ONFe67Nk7hm+lCTdLEUUhYIZ1XsnYe7sfJ1snBpVJhrUEL+FUF5CzVYtwFFio3zdnUrPKkIZnwapFOVz7urD7d+o2GElq34FdibT/y+E8I0kuyydNFe6XtYA9SFXU4BX6pezVOnqVTmTdxvVPgGox1UJjhLdKpF1Iu046ZPT2jH6wU86BiS9Az4ac41uDnJUgoQHxRY1OAfCVv0yQXciE90G+DhfPCj+gfcmZacFvFUav2w==
+ bh=qgsZwmIcgM0LqRNoAzjWQKPOU6NodTUvilcyTHd4b0M=;
+ b=AHezN5AyBXrUgjRlj+2C3UaQm6vvGLyw/O4DRbixYEucBJgiTXi046XLasAnvfQegAXBhmJVQY2JZtTc6Hb0V8u7YiwcCJHxZQnGgo/I7FzRaGw3TCKyMF9QwK/ME/3oZQiLKVykg8heg9on42soteVDlgxdr4pq8yUQ7FPWMzpSajJ2mtsDS0S2fj8hp2qNVCUp7qgLRrHTKsmPIt0XG7rGAGImGxkvvieYhHMhJukXYLQTAAGjJlLfku8ulZeXjdDOJpsITqInXklxeH/Y8s5IXcoUy573r51QutZFH90ZorTN8dQgy6PWMcswl1rII5dqooxbkITqLI10lBmVoA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
  dkim=pass header.d=altera.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a5y0HvsOOB/k7fBNLSXHTZpYZl2pd4qMGR3ayExxSac=;
- b=Da3cF5Qly9dcQcGmTJNeyzlgyTcd5O1NCwELdxqEVWJut9DWIC6mQGsKzbAOrsQin7orTMBC8AmMsIcd9dOxVnkNFS6YZqNzMplDytns2v/vzJU9qzExsRQ/DUVAKRVYOg+hztDt7Rg3MWLunlPPmrEPWCSMQDvE3A3KdrgnVet6GdkGdkZrvRS/3EIlm3MtPrq2zrxmTz/Pa/hzYsYhP4PIwKeUqB7JCv2vRPbjZHVpkWlaP40R725MYkhmKfIGYWSx9CD6/BMJxYhe9+sye1fuxAsiCe1jdgM/EF7KkzCQ6wA8F090G/CCd4CPNoVVN+Qq2Z6JPHjGi7ouNhWFMA==
+ bh=qgsZwmIcgM0LqRNoAzjWQKPOU6NodTUvilcyTHd4b0M=;
+ b=dOmsHA9RLcycfNDA9TMwE3Wmg320mWGCa+NnjMIcPfnuJcNY0RQ2rYgT9464TsrPDJle1Vjt7gSiOKbxMQOp/UglsMidQyUtXLrMoCkjKQ1K0KnrgZWqfpsKLEOPsy7WvDfncWkwiRqiAZFN9PQzyNRcQHHqXieheLy6P6n52pISiDtOUPJd2dspQKxgvAwMq0NuiepgubbKUWWLL5mjcvlQ0j+sI9RpwK2GiFfK7n/f8z37hb6kvhkRgLQrcuIEuKr6ZvN+ZQsfaN8XSx4sBw4o/a4e0BoZuiQWtPD26vz2JSxE7hZPMqBAaL4ZuKmSO6jrZmJCa+cUjPgQ3Dm8SA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=altera.com;
 Received: from SJ0PR03MB6964.namprd03.prod.outlook.com (2603:10b6:a03:432::18)
  by IA3PR03MB7620.namprd03.prod.outlook.com (2603:10b6:208:50d::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 05:09:14 +0000
+ 2026 05:09:13 +0000
 Received: from SJ0PR03MB6964.namprd03.prod.outlook.com
  ([fe80::b965:bfa8:58fb:e775]) by SJ0PR03MB6964.namprd03.prod.outlook.com
  ([fe80::b965:bfa8:58fb:e775%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 05:09:14 +0000
+ 05:09:13 +0000
 From: muhammad.nazim.amirul.nazle.asmade@altera.com
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -72,9 +72,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 2/2] net: stmmac: dwmac-socfpga: Add support for Agilex5 TSN GMAC with FPGA converter
-Date: Wed,  2 Dec 2026 21:09:00 -0800
-Message-ID: <20261203050900.32211-3-muhammad.nazim.amirul.nazle.asmade@altera.com>
+Subject: [PATCH net-next v3 1/2] dt-bindings: net: altr,socfpga-stmmac: Add altr,socfpga-stmmac-agilex5-tsn compatible
+Date: Wed,  2 Dec 2026 21:08:59 -0800
+Message-ID: <20261203050900.32211-2-muhammad.nazim.amirul.nazle.asmade@altera.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
 References: <20261203050900.32211-1-muhammad.nazim.amirul.nazle.asmade@altera.com>
@@ -87,59 +87,59 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ0PR03MB6964:EE_|IA3PR03MB7620:EE_
-X-MS-Office365-Filtering-Correlation-Id: f55c7341-57c5-4a55-6f31-08df50fb92e8
+X-MS-Office365-Filtering-Correlation-Id: 99ec576b-d026-40be-4787-08df50fb9253
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|55112099003|56012099006|261022105027099003|11063799006|10067099003|261026140227099003|261102123227099003|261022075727099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: mpLM8pND/ItghWGtPmg8PM1MLLwVdIfdAouGnC9aiIOVWPzeGT8v4d4RJ4wY4Xe+8ECWqKfubduQw4Mlo49l+gJta4yXefi1Cc6k68CKCGIEfEWQJKz8PS7/9VGZDYe4gRUnIUqhYMwKSiALHLuIlQnhy/4yqFaB39u2UNUBM71clZawxVlEhN7IoWL42HpxpXKDw1r3dQUc06YxVB/w/1KRbzDpGrblowdynZoDgTyomjhu8x3vch33MwSf0/Ue5rMUoiv3lNktgqOnnXSXEnU6nTRgkvliSJabXSoSunJrOgbEXjOpXbLNC0fbRax0BsSJKZUuTJIZrR+INCUMQkT95p9ApltyrG7Cx+BwaEu9tCsGKpbg+Kt8e9mfzU/BZNcm2r8XR6KBfKEtCBjVgG1/MsOxJeZJZXcdPJJNIe+SVvi7I1e3Mho1G3FW4kz1V/ncTfS4EecjhFUbubesVhL/5V+dfYUTzoS3P6OBBZ1Qomp1H3w6I6QGVtk2KhZxEYETySGGimbGr6zNNv7rVgomOaSTydKnzzAeyRSCFfxiZ25SaaaiCuopRadkA3+9xWe6GWe0urHePuNDsrj9S3QTuX798kgJppkMMl5PVyvz+vVG1gb0RwM8gLh2cxAXD+TOOnG/7YHnT9jEm5c1sW0nfYJNmvIEb2LmJLd8urs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB6964.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(55112099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261026140227099003)(261102123227099003)(261022075727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|22082099003|55112099003|56012099006|261022105027099003|11063799006|10067099003|261026140227099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: Dl97XuvcnK0gdGPioQeYi7SJy+WaRv6BpClXYmtiwcdaO2bIOl9WEfz7Er/ARLhkRwjRsT2eJrlcGhPtU6rNNeD1tRwTeBjxjRIq771pE8LSGTepQAjfHGE0sVO8NYNm96mDuVv3qYYXXLaXn+Nz0zCGKjaJZyrJ85FpxZTGi65d3WwwOI5rG/TDz0wN4pRTeH3nBkkJtj9z5suIx9pTr/G7jJU48LiHxxgdvcJNi0ZRBlXDkq7/Tz1IGI8tzNnYoafQjYa3GzDYGdFGMZVoXNXqvr6cHGJru8FICmPqveOI9zpeQV9YW8t9TlXNmr/uUwi7kAKeAXnyFpgVVoHNbE774ifaf1m13FJ0WwhSik41h+0dQyxQcrToPLjrhpEvBV3jneOHuWz8dP+w5YpWWDV16mbZY+4+IkLwZuxlaF3f8YYoYnsKdl6qCtDjdXAC2y6dujlhUBXXDt0mV3aE481qF3NOedQxGD/UkE6gJxNHMpGl90zuh7vOrli+7dR436qaKfYRE1amNgdz0VsuyJCzZdbt/Jc2Flh759yWrupcy/cCPlN+3kvWUwFcympqAlkdIUtuGeJ12dtLrgsSBqWBlcq2DieZNzh730hFAwEBpzwdGivcHg1T+RKh/Un/Tq8KtCC/T8WLs4WJaP1F1jawMTBs4sWXOV08jNbmV6A=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB6964.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(22082099003)(55112099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261026140227099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?xxKfJ+IbeWWSwmzyEp2Ed//v7eMnHC+ZHOsn7+sZWj+szvh/nvHVWos1Ull2?=
- =?us-ascii?Q?1JzurHNNPcJHAT/ko0qK6FXcPLnPAeWo/mNA3jtsYwcJ6L1Zdl/9ID9mWW6k?=
- =?us-ascii?Q?TL7bpT9GHKkO9bc6JJQXufSr4G5j2hZapFbUEa386SbSFYv6N9kzZ0+zE9x2?=
- =?us-ascii?Q?IRaR6sl6VK3WIuJG0Ru6cmpSIyiQmuxuHs2uppIJf3akErCxoOvyIZGj/R93?=
- =?us-ascii?Q?9drz4BvuQYSQ/AeVPyBNX4kv0iWAq7fVxzKeyK2+lOnps6vTna0qvpeBE69K?=
- =?us-ascii?Q?GsKjT3pcKJuXeJttWuxLqz5+2yLJs1eFmjon6qZdD2WqYLop4e911NJzW6j6?=
- =?us-ascii?Q?4osY9o00yoF8TyahOep4w+VoLkLV5NMN/zAlSoiohX2LOoclrA0FIZvkMD+6?=
- =?us-ascii?Q?tBcriN8itRlFRxuDw13YEdEhw07EbJjkuM5rSyLIKuAs0a3mcRyB0P6V9S0E?=
- =?us-ascii?Q?SwW2w80ryj/gaYyXHSuHxY6EsFbreGon2/OWsQlYulYcmvMkgTmYRPSpFBXR?=
- =?us-ascii?Q?PtLT7XwJKcq0HfEOexZWD0S94iDYaWfy9g3q4fEREdG4yPLY5JWqa4HIT9c5?=
- =?us-ascii?Q?0RaWxVX9DqE0HRC73ucP4QZNkvvED9LSW+xXrs39+0zoSampfoXU2wOXmeY2?=
- =?us-ascii?Q?BGlcJsLmDIsCDvaD30s4fwAjt68Uaj0DrqqkRJpr5pmMTzLVRMu2osAgytfK?=
- =?us-ascii?Q?tc1o4miqpdDy4od07VA6hi1vHhhz6FPHfCHAszX+eaIz0H5Y2+UW68zjTtM0?=
- =?us-ascii?Q?04KE1nI13Czo+rVISyfQ4b9KoRA+CwBe2ErW0Rs+0FHyNOvypoFM1d14rESG?=
- =?us-ascii?Q?4j7wTkMNe9zilShDhq61aj4JFo18nriS0gwUD1/Df5EeJNuV1f6cdz0kuiDk?=
- =?us-ascii?Q?3sFud4Gm42S5MhcSqUEONZ9ROFlcbzvg0D+3XoQo5OcRxEDW1nWOTd7Fi2Bz?=
- =?us-ascii?Q?IUUVGFaT4jibjLDT7ATc1xYRD9JSEW8NYBBnRbxeP8woFPq5/M6Zc5rW0F/n?=
- =?us-ascii?Q?VFMACE6Yat4k5DbbyJPOARHjJu9E6AsPPtw/ntAwiiJ+tvxHHQhzQ/RjjLxs?=
- =?us-ascii?Q?sMaqcUURmsRgOwTXMKlLbqCVH/ckHIwBu10MBdEAwbXTQh2SH1R2c1uqWDhf?=
- =?us-ascii?Q?IxsQv1buy1UAjKekYfFVF+b+t2zYIyqqsrelnzZP9RpuPZQ6NtvHF9weU7qQ?=
- =?us-ascii?Q?ZZDxdkKLjx3xjBenq2DAEZBoveTqp08pjQitdeOrSAmVMjlPRj94tY06ENZU?=
- =?us-ascii?Q?kfCLranqwNEdtP/euke0tzv1W0tsnUqzgbiGcyliPGhPXnsBwS3IFLwiMyz7?=
- =?us-ascii?Q?y+cznA3eE+OuSHHgjIduqGfJSAHOUskklgx9tS7DEec5n1tlOEsPwTTTNVNW?=
- =?us-ascii?Q?0oOnyq3YrbzcJCbw5IELxbojPYG/Q4bjJ1e+geH5+iObp0Kx94TL6e7ErVQ4?=
- =?us-ascii?Q?qGZqI1aDxrbJY5Kyfjn/ntWSxK1tKR4To/N1UDtcb6kj3/ElCbd6YCdANo7q?=
- =?us-ascii?Q?BGuxIVm74VxV5K2hj6F0RTn50Z3Y56L5QAgaXjOvWCdLpeeh0A2TEhiuGWvi?=
- =?us-ascii?Q?OCmh+oGG96OjnyYMsJ1/0BHdcJVS7DztDL/tWA9WVdt7GwaoBqQH2g5sZybU?=
- =?us-ascii?Q?tOYW3N6lwNxvTwh7pwxdqJvwlkRgKN7eGQi6jcMXqPipmWWjSmBFu+iUfBb1?=
- =?us-ascii?Q?pyUYKcwb9vGPIA2d3qkDXlPONzd17BmfguqJVC6Fho9HVu+5Qj3xjz7ECv4E?=
- =?us-ascii?Q?I22bsW+nLL5Q8OVwTAzFudNWaC5cyr95dv59Bf/GSWT6dXpus6BTCg39dA9S?=
-X-MS-Exchange-AntiSpam-MessageData-1: r7zxs1oTnwGPKw==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ca80HXda3KMKm/FB7X8mzXHOZJA3aRccmXHxTSP6/HkzQctaPgwMynybmPaA?=
+ =?us-ascii?Q?Fma4rexToFWcpsPnk9g9qR+IOjWbBwVcntsADOq+7kTd6u3w1WPDhwDoBlgB?=
+ =?us-ascii?Q?q3CaDHW6Fbv2p5UkKVgbR27gUwXyeHQHc+V+Yrfi5cQSVMy82OXl92RnaU+0?=
+ =?us-ascii?Q?cjfRh5rQO1nCZpZ5FsMWjEcpJahH/GAr7G8EiDXgXCFvYUXgRdKHG0PKZO1I?=
+ =?us-ascii?Q?elvNVSErw8PXMHEPX8GMgx1GKJQZ0GpYsECZ6oif1dzWSgNLoEW6ZFiXdk/o?=
+ =?us-ascii?Q?B8xRJsZ8e4JpvdJQlgHzttFwsLK4ooX54nNbvHWEP8GxNtQRDngf5Wp+jM8R?=
+ =?us-ascii?Q?anV0+KLX8tG8ipxChQlmGX4M+YZ3whUUQd17SBNpZY+By86jSL8x9I3t0uXB?=
+ =?us-ascii?Q?gPJ10Y/ph8e57zMoLtcgwAYI4THbeypzIjIxouJL66hty9ivL+9uSmxYocmv?=
+ =?us-ascii?Q?R9mpGlhWdrSlL3344DLVAvA0x41uxB24A6eJnb2vxsKk8wQr0rYJ7AQt2lec?=
+ =?us-ascii?Q?7RrEPNwVMglS5KR/f/kpzo9lsYPGNDMyXRm/3F4ELCg6MDiiYZw348XUj8cj?=
+ =?us-ascii?Q?4+cRlmT5faD01j3s6YnCseYsNo60KurFXZgB4T9jSToKERFOuEouhjNDpciu?=
+ =?us-ascii?Q?zstMLcPcj5HfhYcCvDqtil9mHk3lHqbepMNSY+qjia9G4slKGwccBtzF/xDB?=
+ =?us-ascii?Q?DIKp+5b3XADNYSrnZbgVt7sBAr4+6vrIXKDgyAJJihhH4JbwfSUFVXjAy9t7?=
+ =?us-ascii?Q?WnnMziht4hVO4fov4u4HG5dpG/1AAzgXUHL7VljsMpgfNcKQsFrBMHelGbxu?=
+ =?us-ascii?Q?JnhRFNkCELBL3w9D8bTd1pN4Tt/b+wKPnbM6iprtnb73l3F6ru2tIVWp0nnM?=
+ =?us-ascii?Q?JKICqkWUNjerFCP+loO6Icmf+2skOtPlJRLM3wbi7NI68mHjM+ZhgAPQo5dA?=
+ =?us-ascii?Q?sBXlZXTf/0zEgbw9/2EFORDPx4+MNkAKjGmpB1V9Jvo0T4MJMjC8VWe7rhSw?=
+ =?us-ascii?Q?b2w26o+ESnJcz0WlinPT3z+iY7FCdjUyyqGnCUeUNvzWJMGMuXuVdnSufEX0?=
+ =?us-ascii?Q?gimL7oggIgG4On5L4V/XcpsvavWeEQxJepsszZtxNODo1Sl68FgxVM2pgs8Z?=
+ =?us-ascii?Q?5KTu1DX10SdIpwUgLEy+0RmedxmJcY44M1qoZCvd3CVInrgcv23R8jG1dU2Q?=
+ =?us-ascii?Q?tLu67JNmm2USteYkgrfW+c1knbLhJDNuGMH9BDOuDh2Te+LXMNVafJbJhc+f?=
+ =?us-ascii?Q?8GvktAsvNvr+vdAJj14z/WeCG198R0MS3tHdlndR720F+Ek4Go2UMp6OkQdT?=
+ =?us-ascii?Q?FLAHnmQs5gJRAexuybzVRUoDKNKjdd3/CCdamN7dreH2q+eu5o3MiKEmInda?=
+ =?us-ascii?Q?HGyHFQ5WyQ0qE35qp0JkTJOrR1ZWt9KMc3iQgGuWsRT+IwnqBee2keF2Epes?=
+ =?us-ascii?Q?sjHCyAXvSU3jZHY7etKEDoZEzWwUxuyAY4I3evLMKYRcQerKai7wE9iQO3Bf?=
+ =?us-ascii?Q?9CGaYOIRAJHjlc8298Db68NdXJQqR0hWDkRGoEP9BcypuNW8H1bNqjHkjiug?=
+ =?us-ascii?Q?WlXKTNmLxZk4q6CXK0KenkGqOUqPtx+A5o59pcjlt7IdyA6PXsy/noSsgIkm?=
+ =?us-ascii?Q?tDPTCliXxOy9LBq+ufIcAT3d3/cyfWu0m53CiFKVvbotoJh9XjS2O6FWD6o5?=
+ =?us-ascii?Q?hn8PO/ud3h9jVAmEUpMn2UyVZsdz9SjogFcNc4T5Qq3P8gR2C5aewR2MfCuH?=
+ =?us-ascii?Q?ca6G3ZQJJBOJFwTZEguqV8p3jyHEXjTSQjX1bX3ejS8H8rOyup/Bp10s/RZ/?=
+X-MS-Exchange-AntiSpam-MessageData-1: PNS8hNu36AzMcQ==
 X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f55c7341-57c5-4a55-6f31-08df50fb92e8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99ec576b-d026-40be-4787-08df50fb9253
 X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB6964.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:09:14.3654
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:09:13.4514
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JeHC/6irEm5QrNebcbR18MEL01Z0nETEz4slDgR6HTqZV5aqqTZPB57hHwDTUm8HG1TGr1A6aJtMEUC0w6DZx2TMSj+ZJxRiGoQhOYsHlf3fIxVncsEDsKPBxTP2V97ZE9wUpgQymjyehjiMG14Cng==
+X-MS-Exchange-CrossTenant-UserPrincipalName: Akc6q3PXq7yIzIsXLAI1BvqWFk92MYQuMc1seo6EFNJ5U70SF2TKNXNgaEaFgMpiZTowPQgbUzhlpAGVSGd2RHZB3YofJv1Ec7Zg7e+tavzID6DYWubKPJSNLi5VoCp4zSLWnw7sgxwA5KIRZhxBBg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR03MB7620
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_210922_771765_7AB2FB97 
-X-CRM114-Status: GOOD (  20.67  )
+X-CRM114-CacheID: sfid-20261202_210924_324566_1C23B407 
+X-CRM114-Status: GOOD (  11.36  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -161,166 +161,72 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
 
-The Agilex5 SoCDK TSN Config2 board uses a GMII-to-RGMII converter
-implemented as FPGA soft IP between gmac1 and its PHY. The converter
-presents GMII to the MAC and adds both the RGMII TX and RX delays, so
-"rgmii-id" is the only RGMII phy-mode that describes this board.
+The Agilex5 SoCDK TSN Config2 gmac1 path includes an FPGA soft-IP
+GMII-to-RGMII converter between the DWXGMAC and the PHY. The converter
+provides the RGMII TX/RX delays and presents GMII toward the MAC, unlike
+a plain altr,socfpga-stmmac-agilex5 port with no such converter.
 
-Add the "altr,socfpga-stmmac-agilex5-tsn" compatible with dedicated
-match .data ops that extend the standard Agilex5 setup. For RGMII
-phy-modes, select GMII for the MAC interface and set
-has_internal_tx_delay and has_internal_rx_delay. The stmmac core then
-passes "rgmii" to the PHY for "rgmii-id", and rejects "rgmii",
-"rgmii-txid" and "rgmii-rxid" at probe time. Other phy-modes do not go
-through the converter and keep the standard Agilex5 behaviour.
+Add altr,socfpga-stmmac-agilex5-tsn for that integration in the same
+compatible items entry as altr,socfpga-stmmac-agilex5 (shared
+snps,dwxgmac-2.10). Do not use altr,socfpga-stmmac-agilex5 as a DT
+fallback for the TSN port; the converter presents GMII to the MAC and
+supplies the RGMII delays, unlike a plain Agilex5 GMAC port.
 
-Store the MAC-side mode in a new mac_interface field, and rename
-socfpga_get_plat_phymode() to socfpga_get_mac_interface() to match.
+The TSN port uses the same DWXGMAC-2.10 core as the plain Agilex5 port,
+so extend the interrupt/interrupt-names/dma-coherent conditional to
+match the new compatible as well; otherwise a TSN node would incorrectly
+fall into the single-interrupt, non-coherent else branch.
 
 Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
-Previously patch 4 of the v6 board series; split out for net-next.
+Previously patch 3 of the v6 board series; split out for net-next.
 
-v3: Address the netdev AI review on v2, forwarded by Jakub Kicinski:
-    - Only apply the converter setup for RGMII phy-modes, so SGMII and
-      1000base-x keep the standard Agilex5 behaviour.
-    - Set has_internal_tx_delay and has_internal_rx_delay instead of
-      rewriting phy_interface. "rgmii-id" is now the only accepted RGMII
-      phy-mode; "rgmii", "rgmii-txid" and "rgmii-rxid" are rejected at
-      probe time. This replaces the v2 behaviour of silently rewriting
-      every RGMII mode to "rgmii".
-    - Rename socfpga_get_plat_phymode() to socfpga_get_mac_interface()
-      and update the splitter comments to match.
-    - Rebase on current net-next.
-v2: No driver changes.
-v6: No changes from v5.
-v5: Replace of_device_is_compatible() probe check with dedicated
-    socfpga_agilex5_tsn_gmac_ops via match .data, per Krzysztof
-    Kozlowski and Dinh Nguyen.
-v4: Add Reviewed-by from Andrew Lunn.
+v3: Add Reviewed-by from Rob Herring. No other changes.
+v2: Extend the interrupt/interrupt-names/dma-coherent allOf conditional to
+    match altr,socfpga-stmmac-agilex5-tsn, per Jakub Kicinski / netdev bot.
+v6: Put altr,socfpga-stmmac-agilex5-tsn in the same enum as
+    altr,socfpga-stmmac-agilex5, per Krzysztof Kozlowski.
+v5: Drop altr,socfpga-stmmac-agilex5 fallback and rewrite commit message
+    to explain hardware incompatibility, per Krzysztof Kozlowski.
 
- .../ethernet/stmicro/stmmac/dwmac-socfpga.c   | 49 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 11 deletions(-)
+ .../devicetree/bindings/net/altr,socfpga-stmmac.yaml     | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-index 4e0187ffe0d3..273ff8b08c76 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -69,12 +69,13 @@ struct socfpga_dwmac {
- 	void __iomem *tse_pcs_base;
- 	void __iomem *sgmii_adapter_base;
- 	bool f2h_ptp_ref_clk;
-+	phy_interface_t mac_interface;
- 	const struct socfpga_dwmac_ops *ops;
- };
+diff --git a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+index ce1bd5f2c470..a6ffd7b98c1d 100644
+--- a/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
++++ b/Documentation/devicetree/bindings/net/altr,socfpga-stmmac.yaml
+@@ -22,6 +22,7 @@ select:
+           - altr,socfpga-stmmac
+           - altr,socfpga-stmmac-a10-s10
+           - altr,socfpga-stmmac-agilex5
++          - altr,socfpga-stmmac-agilex5-tsn
  
--static phy_interface_t socfpga_get_plat_phymode(struct socfpga_dwmac *dwmac)
-+static phy_interface_t socfpga_get_mac_interface(struct socfpga_dwmac *dwmac)
- {
--	return dwmac->plat_dat->phy_interface;
-+	return dwmac->mac_interface;
- }
+   required:
+     - compatible
+@@ -42,7 +43,9 @@ properties:
+           - const: snps,dwmac-3.74a
+           - const: snps,dwmac
+       - items:
+-          - const: altr,socfpga-stmmac-agilex5
++          - enum:
++              - altr,socfpga-stmmac-agilex5
++              - altr,socfpga-stmmac-agilex5-tsn
+           - const: snps,dwxgmac-2.10
  
- static void socfpga_sgmii_config(struct socfpga_dwmac *dwmac, bool enable)
-@@ -90,7 +91,7 @@ static void socfpga_dwmac_fix_mac_speed(void *bsp_priv,
- {
- 	struct socfpga_dwmac *dwmac = (struct socfpga_dwmac *)bsp_priv;
- 	void __iomem *sgmii_adapter_base = dwmac->sgmii_adapter_base;
--	phy_interface_t phymode = socfpga_get_plat_phymode(dwmac);
-+	phy_interface_t phymode = socfpga_get_mac_interface(dwmac);
- 	void __iomem *splitter_base = dwmac->splitter_base;
- 	u32 val;
- 
-@@ -385,7 +386,7 @@ static int socfpga_gen5_set_phy_mode(struct socfpga_dwmac *dwmac,
- 				     struct device *dev)
- {
- 	struct regmap *sys_mgr_base_addr = dwmac->sys_mgr_base_addr;
--	phy_interface_t phymode = socfpga_get_plat_phymode(dwmac);
-+	phy_interface_t phymode = socfpga_get_mac_interface(dwmac);
- 	u32 reg_offset = dwmac->reg_offset;
- 	u32 reg_shift = dwmac->reg_shift;
- 	u32 ctrl, val, module;
-@@ -395,9 +396,9 @@ static int socfpga_gen5_set_phy_mode(struct socfpga_dwmac *dwmac,
- 		return -EINVAL;
- 	}
- 
--	/* Overwrite val to GMII if splitter core is enabled. The phymode here
--	 * is the actual phy mode on phy hardware, but phy interface from
--	 * EMAC core is GMII.
-+	/* Overwrite val to GMII if splitter core is enabled. The splitter
-+	 * converts the GMII interface of the EMAC core to the mode given by
-+	 * phy-mode.
- 	 */
- 	if (dwmac->splitter_base)
- 		val = SYSMGR_EMACGRP_CTRL_PHYSEL_ENUM_GMII_MII;
-@@ -444,7 +445,7 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 				      struct device *dev)
- {
- 	struct regmap *sys_mgr_base_addr = dwmac->sys_mgr_base_addr;
--	phy_interface_t phymode = socfpga_get_plat_phymode(dwmac);
-+	phy_interface_t phymode = socfpga_get_mac_interface(dwmac);
- 	u32 reg_offset = dwmac->reg_offset;
- 	u32 reg_shift = dwmac->reg_shift;
- 	u32 ctrl, val, module;
-@@ -452,9 +453,9 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
- 	if (socfpga_set_phy_mode_common(phymode, &val))
- 		return -EINVAL;
- 
--	/* Overwrite val to GMII if splitter core is enabled. The phymode here
--	 * is the actual phy mode on phy hardware, but phy interface from
--	 * EMAC core is GMII.
-+	/* Overwrite val to GMII if splitter core is enabled. The splitter
-+	 * converts the GMII interface of the EMAC core to the mode given by
-+	 * phy-mode.
- 	 */
- 	if (dwmac->splitter_base)
- 		val = SYSMGR_EMACGRP_CTRL_PHYSEL_ENUM_GMII_MII;
-@@ -682,6 +683,8 @@ static int socfpga_dwmac_probe(struct platform_device *pdev)
- 	plat_dat->pcs_exit = socfpga_dwmac_pcs_exit;
- 	plat_dat->select_pcs = socfpga_dwmac_select_pcs;
- 
-+	dwmac->mac_interface = plat_dat->phy_interface;
-+
- 	ops->setup_plat_dat(dwmac);
- 
- 	socfpga_dwmac_setup_multi_irq(dev, plat_dat, &stmmac_res);
-@@ -704,10 +707,34 @@ static const struct socfpga_dwmac_ops socfpga_agilex5_ops = {
- 	.setup_plat_dat = socfpga_agilex5_setup_plat_dat,
- };
- 
-+static void socfpga_agilex5_tsn_gmac_setup_plat_dat(struct socfpga_dwmac *dwmac)
-+{
-+	struct plat_stmmacenet_data *plat_dat = dwmac->plat_dat;
-+
-+	socfpga_agilex5_setup_plat_dat(dwmac);
-+
-+	/* The FPGA GMII-to-RGMII converter is only in the RGMII path. It
-+	 * presents GMII to the MAC and adds both RGMII delays, so only
-+	 * phy-mode "rgmii-id" describes the board correctly.
-+	 */
-+	if (!phy_interface_mode_is_rgmii(plat_dat->phy_interface))
-+		return;
-+
-+	dwmac->mac_interface = PHY_INTERFACE_MODE_GMII;
-+	plat_dat->has_internal_tx_delay = true;
-+	plat_dat->has_internal_rx_delay = true;
-+}
-+
-+static const struct socfpga_dwmac_ops socfpga_agilex5_tsn_gmac_ops = {
-+	.set_phy_mode = socfpga_gen10_set_phy_mode,
-+	.setup_plat_dat = socfpga_agilex5_tsn_gmac_setup_plat_dat,
-+};
-+
- static const struct of_device_id socfpga_dwmac_match[] = {
- 	{ .compatible = "altr,socfpga-stmmac", .data = &socfpga_gen5_ops },
- 	{ .compatible = "altr,socfpga-stmmac-a10-s10", .data = &socfpga_gen10_ops },
- 	{ .compatible = "altr,socfpga-stmmac-agilex5", .data = &socfpga_agilex5_ops },
-+	{ .compatible = "altr,socfpga-stmmac-agilex5-tsn", .data = &socfpga_agilex5_tsn_gmac_ops },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, socfpga_dwmac_match);
+   clocks:
+@@ -178,7 +181,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: altr,socfpga-stmmac-agilex5
++            enum:
++              - altr,socfpga-stmmac-agilex5
++              - altr,socfpga-stmmac-agilex5-tsn
+     then:
+       properties:
+         interrupts:
 -- 
 2.43.7
 
