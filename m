@@ -2,145 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BE7606A695
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7291606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:55:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1c0ksP4M;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SeR7ZX/h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y9gYb2cm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Ri3hMOyPSm9GMJUeIjrd3YOzXrgXKp3dlbOx26OoMus=; b=1c0ksP4MWCOK1t62YPrSd1/shx
-	EHraK5AaadSk0IUFfPl/YuQlL24/ywZ4GsbY2M+drq5VWsrkJVtY5Nz6eLSWKZmWg4JQOgfiWqBep
-	zPPNYcIbxkot/w1TeW2pJbYOXTX1nNzWtiZo8Tatlga8Yzw/qWifbBo/QJRexwMf4ah+Msmw+cbez
-	HD5v+47DG2W+TC0OPj1rRk3xTCmEgho7tf6CGrrOPyAuibooqRLNPoBhujI5UxyYhU92YeeImwmOp
-	F3Ix7ucwF6POaBbwL/GK8u/iFCQ6x3p8zl8c9pQMQloiqUUxga1vE+iF6j1G9gwA2mgOKYOlQklNg
-	7VTSGUEg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=O9ATpPrFobm3fyLixNLHXv2n7cgyWuerGxAi2CIhu14=; b=Y9gYb2cmm4c7vu
+	VVBYhXCpskO+AbbO9gDlwmsw8nieHLyKPtMPiM7vvS2L2et0JLtzblXEpr5M1Vky+G3wYMWF3VzV0
+	Gm3E0SLLFK7FKDoT4uGLHxXuqYKWccBMGk9XbUyohLe7NZQQurOCLhBCcaRBkmRKsG05WOEgLcpBp
+	I8m+p3tC231XiExxGTBDcDwEcXr3QgLIqwmeqOwDRPG7WYfODBetFt7RmC4XS2YzFjgx9uc53kwFi
+	lpVsqpFs92F5Q7WogF7j+BqCsObmS2FnNdbVwL2ivnvHfxWYsS4dUu9iJ1UmXAqgsu27s2JL+wXUS
+	tV/xysmO4LVF5zkl8aPg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxrM-0000000DRWb-3cON;
-	Thu, 03 Dec 2026 03:51:52 +0000
-Received: from mail-westeuropeazon11013016.outbound.protection.outlook.com ([52.101.72.16] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xYxvE-0000000DSAD-37gE;
+	Thu, 03 Dec 2026 03:55:52 +0000
+Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxrI-0000000DRTQ-24QK;
-	Thu, 03 Dec 2026 03:51:51 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AhPyQmshiz8NS9IoWke6AEmSG75YcNarp/pYMQXjgFQqsDTqlpL0xfUtYSddptA2NhvBbLsBR1fvuHyLtvYjlhMPJH27J0xqDdOXmcM29ek4TY/isiFsScOdnQCv1UcTeOturEQCoaun9I6IAKkM2Xdll6E1wbiYh8YqD9uDnDgSoONQPbD03pkpsaW5STXU3h3ET5AgN1KiVPWI5a+lBKJyZ8zXlE9ZgBWltVWAzbN1EYub+Tbedq3h4tC3ynvALOsQFCW9AwxNUQB9POvhHxKfQR+lKp20qMKkfY/EA4YuuMtR8oj8SsilY42lzTYjSHO4GFCoIAqkkIqfu8Icbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ri3hMOyPSm9GMJUeIjrd3YOzXrgXKp3dlbOx26OoMus=;
- b=QBjcemYKyp4U//UCze2GD5rgBMLUzfhVrfn5++vFKFt4kaxa70UiL3q4QghVun300YcMehao49SfVUmTzGm4nKeBCxdXfdHSV1aHQZANBlJQIigW6Ry/9ShO69i4hfBNMeCMgaMnOSw3fJhroylFWoLhLNDh0gaR3KeCj4Lu5CSS2QZDLIu67xu114J8kSD8MelMLLTTst8xsHyJxN84o5c7tM9uZ8apahEIrHUWzFOPJWCVpCpxdNxAAdFhnQStkxDNppQBcDo5CKeGeNl9DA4/Adz+dN90yzhfkOcYLntPXQmiHGoPCG3c3N5NKgH5o6s9zj7O4T6lroK0IQFBHA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ri3hMOyPSm9GMJUeIjrd3YOzXrgXKp3dlbOx26OoMus=;
- b=SeR7ZX/hDYxQ1SQ5KwzIJ8A9oxye8uy0phOYO3nbjY1bPPa+3D3YXb4THS16d8g+OF4TYKThb5vIGeJJasVKIPEfKx67iAsG5bt/soSzd7obV9p95icxQGASK8DCZHts6y5yWh89KN+eI76TsZmS9YnvxNIsgXTGwkp6JpvxoBfW4NS+SkG5E4FuNFzy18iAg/44VvGgLNORaDuePY+d+isPrd9/JpE3T036qhGOgdgWiGLZRQbLrWlg898sQkZOT1oj88eBwue0gPZZX4TLhHaK5IgDmtEDRV9VC4vP7ylLADDZI+RyDWkRU9oC8H+TnGN1S1QJUh6LIO8/pYW15g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by WA4PR04MB537598.eurprd04.prod.outlook.com (2603:10a6:1d0:36::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 03:51:44 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 03:51:44 +0000
-Date: Wed, 2 Dec 2026 21:51:30 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Subject: Re: [PATCH v4 15/28] spi: bcm2835: Pass the CPU physical address of
- the FIFO to the DMA engine
-Message-ID: <axDnQnO-R2jQOxB6@SMW015318>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-16-andrea.porta@suse.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-16-andrea.porta@suse.com>
-X-ClientProxiedBy: PH0P220CA0010.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:d3::20) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	id 1xYxvC-0000000DS9Y-18Oq
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 03:55:52 +0000
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAB3hJU76BBr_tpFAg--.18614S2;
+	Thu, 03 Dec 2026 11:55:40 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	linux-mmc@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: Re: [PATCH] mmc: sdhci-of-aspeed: depopulate slots before disabling clock
+Date: Thu,  3 Dec 2026 11:55:38 +0800
+Message-ID: <20261203035538.67990-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <076d773e-85fd-44ab-9665-2598b770b2a7@intel.com>
+References: <20260616004953.3469-1-pengpeng@iscas.ac.cn> <076d773e-85fd-44ab-9665-2598b770b2a7@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|WA4PR04MB537598:EE_
-X-MS-Office365-Filtering-Correlation-Id: 855b9216-e639-47ae-c0e6-08df50f0bf46
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|19092799006|376014|7416014|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|18002099003|22082099003|4143699003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: rURNgTAlSWO32Dsp7cHyqUF5nckRcFb+AP7CvW8VwNOv5A8ZhHEqCzA991dT6crq9yGz7FrTxcXXnsjYprReltEDkh2QJH/hhVytJwjM/fTexZbCeQwGDMlmmWy3s05sSvjtulQOr0jZKNJtGnfG7FhbLnM5QdNSXA0YmciOpenzjrqH6a6b52KOQNN+9bHJ8B7Bqmtnhpii+9bncEtXwq5DlH94qdb1sg7zFP4IGUHBZwSjW+cW1upy1CqLLUG4KJ7KKP9qAUR/tK9GPyRRLjuryjVvPcsiNoCPOkgezoFeNpU7uXb7nIfSOV/LzybdjT0qXkUvy9kD4D41p6UUD5y25r9aTigXdMMSjPXPm5mFc4RpvlpF6SbIfWh3p6KJ3JOCxxggIaZ8dfNLyukWA6DzxNE+ZeI596EVyjzokMwfzDdnL/D9fVDP+ntG27DmoOAdceDoTjBS/WUNd4yZI2MGBUi2d1MpmMvj8iSuodN11j9MsLP90V8sYQlppJbYDZd/9B8YSKihoD8lGpsq1VdiMASkD1LQYpcAYoTp+CkHY+dSfDSq3JI9JM2nF0H0W6SYtmaIc5xWGBMPjImLL4w+noNDr1yF5YvGavBrfL7/iR1SI5zXCCNb77OtSH0Sug2KPkkwUd0v5Jls5lGmiW18M0mrxpxMqmhU5twfeJM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(19092799006)(376014)(7416014)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5lEwNX1Mi6OJaKRxspwwY4v8ZTRzWJhcoPVxjfN/LVJkK0FAu77c/vxW8usS?=
- =?us-ascii?Q?vRaHm0BiYe4xJDbyUG/3vLHqvlDocWlDSmxFJC0bbwjCnW/AywXkzVs2Bdn1?=
- =?us-ascii?Q?/3OjdrAtzTzpGqx45LAYX91gzGIAXZ+Owbfs1zL9iHSuJROEmFSPRxG5H0NV?=
- =?us-ascii?Q?oVFFhn16pdAE1Hrq1ZFx5uSqqQg3cGGRo4YrNP11YyLp+uVyHkpEjXYDwfMv?=
- =?us-ascii?Q?oKLRhvq/KFRPxUVdCdl6tJGTF+GeDrgHLPslLE+7S/5+tX+mwQEVCTv2OaIt?=
- =?us-ascii?Q?uF6hqCFcgBYZwmQ/gIdr13D1aPj4TmTWNsLme4rpx5hfecUtgBk56UqDr6GK?=
- =?us-ascii?Q?udLbpSl4GKQrv05gsx/tem6xHeTfmlpZFA8gafuaaPkszVqBzpW2dup5H3r8?=
- =?us-ascii?Q?YLaW6HWzlytnxN2YVl2YXQ0/Q3BxYBZORovjc96wVOa7B5Jx4AoUGaYKrD2R?=
- =?us-ascii?Q?AambpmWL6J/TJwCQBKfTrxg082AKk5X5nETYepS+Qcoph6Xky8z8t/416D9m?=
- =?us-ascii?Q?eSsgQXeQ5EYzFQjc/tDb/r0oOrMelizmZ2klAslDm4+mk+nabS0f6pI76g9F?=
- =?us-ascii?Q?EqUF+a0WimdOqA5W3Zz0xNhOPYXYmVn2060qxZsYUbP/DzQwg1T32141MCAK?=
- =?us-ascii?Q?r/V3YH/YaeEAdrvw39FF4jqwnGmSZngVf6OVRQO3WRP3AgfqQRAV/02LVMGO?=
- =?us-ascii?Q?xZWgkQ7DFuedHzaa+SXv7yraOueYk+C7ftoLGhQ+VNAvJ6OC+mTVDVqcwt4S?=
- =?us-ascii?Q?/MOGvkpoZSpaRvSniJqYU/ZMb+pEEknXvI+UYZDpVUqYLQNFKTk7H2FeqYFV?=
- =?us-ascii?Q?WX6gZ1Fo1ZgibzC0Wjy4yVR+q1+2jHQvcIqSeQqsAydeMz4mcI+k9Mu8cwYr?=
- =?us-ascii?Q?eM46EkbEVMF+om9++7Kabbs5RnW/z0m8ljpk0BdDSGgLsqwKGbk7ap3Kve89?=
- =?us-ascii?Q?imDEiLwgGNgtEqPUpgH/iKlZiwU0x7jRczkthHPMr280HUom1xr4DBjJALRX?=
- =?us-ascii?Q?h61wlBqN6etFBGvxgFCQO0OzR5SABItGhcLzxoo/aQ4plTmeFyoMNUZhN8xO?=
- =?us-ascii?Q?TX1hp3Gmm1MrVVJki84iDI2bwseiNCH+eLQcEpNDhBjRbrDClS/TSGT+5PGj?=
- =?us-ascii?Q?sOEpxDO2tmPliBaiFlJCZgI+3/iwvbNm0scIZioQJnZWE83E/gz7vvHg962P?=
- =?us-ascii?Q?fOySc11wFC++YaSriRFN2MezeA/xkAVzQ720PY4+IH4bKX3KVjymv1nSLRH/?=
- =?us-ascii?Q?mlb2E0yF6e/2yExVCymERpHx/tKkjMthGPuDGpcD12drB5iVJFOLvVldN12u?=
- =?us-ascii?Q?5ozkW3GIA5MlJHQha5BYhIjQnco6a9IzVTN78l3+mO4YYfFYbGr1XYfhGy3r?=
- =?us-ascii?Q?PMR74X7KYH/2qfKa9NpP5btOUc7oFiMO7V1X1Dv+ox46oxIUjHnRvqXWB1RL?=
- =?us-ascii?Q?bBS5b/Pp2Sq6is4NuHXBGJaM3xsA9o9m8ttnkoa2F44rr+GQdvo8IgJKprxA?=
- =?us-ascii?Q?H7ONBewDr5rKuzsf+jo7gvqXo0AK6QUAVAHu6ESQopuLFdSFg5eDPDjRWVak?=
- =?us-ascii?Q?6noaUUi++9cKdFCLpbtI2+dYmVhvPLdtzT9LxCdGoqPPvQh0B59JSnJcm33d?=
- =?us-ascii?Q?Rh9C8ovPUZ+C/I0ZIGb/kujkF+5N1Sb5LHJ3wR7eqYDAlJtc5i9TprcWz+bh?=
- =?us-ascii?Q?8Hgx4amzhRBMfXaJxxac+T/8b2LCMns0TG534wm+/Y97vAjL+UQhm85ZEamn?=
- =?us-ascii?Q?baBelRH3svmK5U8GKr/5dedZ5ulNBNR+/n3vAsQ4i0aoqvhD4Y9A?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 855b9216-e639-47ae-c0e6-08df50f0bf46
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:51:44.3411
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vcS3+bo07fjtsR5ZOe+ylWwNVcvO8N48lK1m41nzJN6zxcHSkcMTwb5zOXcIn/js8MpTIVX/MVpTChWTJZutJy8yVOSFQpcQ7dO1sJvuT89/dDUVoxuyY6k4F9783iCY
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR04MB537598
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: rQCowAB3hJU76BBr_tpFAg--.18614S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwACI402YVCY1x02628vn2kIc2xKxwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7
+	AKxVWUtVW8ZwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I
+	3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIx
+	AIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF
+	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7VUbjQ6JUUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_195148_685995_04B1ABAC 
-X-CRM114-Status: GOOD (  27.61  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261202_195550_720055_D82081DC 
+X-CRM114-Status: UNSURE (   5.45  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,126 +82,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 01:22:05PM +0100, Andrea della Porta wrote:
-> The addresses in struct dma_slave_config are CPU physical addresses, and
-> the DMA controller driver is responsible for translating them into its
-> own view of the bus. The driver instead reads the untranslated address
-> out of its reg property, which only happens to be what the BCM2835 DMA
-> controller expects because the DMA engine driver used the address
-> verbatim.
->
-> Now that the DMA engine driver translates slave addresses itself, use the
-> CPU physical address of the register resource, which also gets rid of
-> the open coded parsing of the DT node.
->
-> Also zero-initialize the slave configuration: the TX channel only sets
-> the destination address, while the DMA engine driver now maps every
-> address that is provided.
->
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> ---
+Hi Adrian,
 
-This is correct direction. Does it break bisect? SPI function before this
-commit?
+I checked the create and remove paths. The controller registers each
+slot with of_platform_device_create(), while of_platform_depopulate()
+checks OF_POPULATED_BUS on the parent before walking its children.
+The slot creation loop doesn't set that flag. So the ordering I
+proposed would not actually unregister those slots before clock-off.
 
-Frank
+Please drop this version. The placement of the platform PM callbacks
+is a separate question; moving them wouldn't fix that mismatch.
 
->  drivers/spi/spi-bcm2835.c | 27 ++++++++-------------------
->  1 file changed, 8 insertions(+), 19 deletions(-)
->
-> diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
-> index cc5748973281..c40157e4516a 100644
-> --- a/drivers/spi/spi-bcm2835.c
-> +++ b/drivers/spi/spi-bcm2835.c
-> @@ -24,7 +24,6 @@
->  #include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
-> -#include <linux/of_address.h>
->  #include <linux/platform_device.h>
->  #include <linux/gpio/consumer.h>
->  #include <linux/gpio/machine.h> /* FIXME: using GPIO lookup tables */
-> @@ -888,23 +887,12 @@ static void bcm2835_dma_release(struct spi_controller *ctlr,
->  }
->
->  static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> -			    struct bcm2835_spi *bs)
-> +			    struct bcm2835_spi *bs, phys_addr_t phys_base)
->  {
-> -	struct dma_slave_config slave_config;
-> +	struct dma_slave_config slave_config = {};
->  	struct device *tx_dma_dev;
-> -	const __be32 *addr;
-> -	dma_addr_t dma_reg_base;
->  	int ret;
->
-> -	/* base address in dma-space */
-> -	addr = of_get_address(ctlr->dev.of_node, 0, NULL, NULL);
-> -	if (!addr) {
-> -		dev_err(dev, "could not get DMA-register address - not using dma mode\n");
-> -		/* Fall back to interrupt mode */
-> -		return 0;
-> -	}
-> -	dma_reg_base = be32_to_cpup(addr);
-> -
->  	/* get tx/rx dma */
->  	ctlr->dma_tx = dma_request_chan(dev, "tx");
->  	if (IS_ERR(ctlr->dma_tx)) {
-> @@ -926,7 +914,7 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
->  	 * or, in case of an RX-only transfer, cyclically copies from the zero
->  	 * page to the FIFO using a preallocated, reusable descriptor.
->  	 */
-> -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
-> +	slave_config.dst_addr = phys_base + BCM2835_SPI_FIFO;
->  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
->
->  	ret = dmaengine_slave_config(ctlr->dma_tx, &slave_config);
-> @@ -967,9 +955,9 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
->  	 * RX FIFO or, in case of a TX-only transfer, cyclically writes a
->  	 * precalculated value to the CS register to clear the RX FIFO.
->  	 */
-> -	slave_config.src_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
-> +	slave_config.src_addr = phys_base + BCM2835_SPI_FIFO;
->  	slave_config.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_CS);
-> +	slave_config.dst_addr = phys_base + BCM2835_SPI_CS;
->  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
->
->  	ret = dmaengine_slave_config(ctlr->dma_rx, &slave_config);
-> @@ -1355,6 +1343,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
->  {
->  	struct spi_controller *ctlr;
->  	struct bcm2835_spi *bs;
-> +	struct resource *res;
->  	int err;
->
->  	ctlr = devm_spi_alloc_host(&pdev->dev, sizeof(*bs));
-> @@ -1377,7 +1366,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
->  	bs = spi_controller_get_devdata(ctlr);
->  	bs->ctlr = ctlr;
->
-> -	bs->regs = devm_platform_ioremap_resource(pdev, 0);
-> +	bs->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
->  	if (IS_ERR(bs->regs))
->  		return PTR_ERR(bs->regs);
->
-> @@ -1394,7 +1383,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
->
->  	bs->clk_hz = clk_get_rate(bs->clk);
->
-> -	err = bcm2835_dma_init(ctlr, &pdev->dev, bs);
-> +	err = bcm2835_dma_init(ctlr, &pdev->dev, bs, res->start);
->  	if (err)
->  		return err;
->
-> --
-> 2.51.0
->
+Thanks,
+Pengpeng
+
 
