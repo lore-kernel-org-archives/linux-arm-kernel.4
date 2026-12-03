@@ -2,128 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C67F606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71CE606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:52:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w6t4xxbO;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=XCeBWUZx;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=n7w6XC70
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HiRIJlfX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJpGo8IG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZO1zYOzXJRpptpaC3cgbL0D5iOWH4EqWDcMkolg2+js=; b=w6t4xxbOOlC09x
-	uBvbdSb9bJVP28rTKIyzjkFmGID01xXl31u+VOiqvED9MBI2uDDYtyhK8Y5cORNCMnfBXnHbtsa4p
-	nPLs9lnR4WjL/4jLuAbCATg1qUnW/9ufJXlk9JZmffyaqEZVrpyj4aUqA5UQxs44IyKwS4YNHiDAN
-	+0ewR1IU4iuus06onrDvHUlEYQduYIG+i7nI85aOpYl7xpl1iB6A3l38fvze4v1yUNtadhqEiXXlE
-	fP4aOBimHvl4eDMKVYKRDu6lZEW3FIFF0yIxB2JoGXYne6+etq89/PUdb4O7VzQEP1Pfr1g2nMjdt
-	9l5jrgWkCy2WutwIIOtg==;
+	List-Owner; bh=6/qDsPo+BBchIYRCt9Pjpr6ssAp+xh5yGCBIGPn3Fc4=; b=HiRIJlfX280Cct
+	GYnOWmxFwCm358LcHXciNvMG3yH34qxp76B1LRdLgGHIc0FJA/TgN77akRJ4ZTpCvG+xAhLJpPhsn
+	exoAWWt79LPtvLY4GbHRjEyaqZbYfszwydwKrrVSLyWLX/SC3KAVPoTOCeIUn586QW9yQPL4+r5rn
+	jsjO+ieLREbG9CUIkCVR9p0TcFY+dXC+iiuHlP5mSicLBXLEWs4geV7yPCCTzLRHe8vwb1eXGUyFi
+	+sOcaiiZZ3xampfyeFdlGmfZlAARjKl7Rw8XTZhGqRziG+kEZD7LIC//UhEoRMHic+wxh5r0pvpZW
+	bJyVoU6CWzBofz7CpS3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ89r-0000000F0qs-135m;
-	Thu, 03 Dec 2026 14:51:39 +0000
-Received: from flow-a7-smtp.messagingengine.com ([103.168.172.142])
+	id 1xZ7no-0000000Ewkk-3sGE;
+	Thu, 03 Dec 2026 14:28:52 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ89n-0000000F0ma-3jiv
+	id 1xZ7nn-0000000Ewjc-3AnX
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:51:37 +0000
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.phl.internal (Postfix) with ESMTP id 1506E13802FA
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 09:51:35 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 09:51:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796309495; x=
-	1796313095; bh=ZO1zYOzXJRpptpaC3cgbL0D5iOWH4EqWDcMkolg2+js=; b=X
-	CeBWUZxywnAOr25KBvCT9nFi2OrI8+rNENjBCvIEaA5dqLutqJ8FBfX1fcJlgWyM
-	xB1A97j68BQRHYgs8YD2IsybOGguDIlfKtPvDkcuNqnIZnzDLp2dLSe3wtghhDgn
-	IkfRfm5PH3m1yg39tAWKnUfeO1hmXosUlBv7MKQF7dL2CcmU0HwTj//ORy4K6U2P
-	jNDH9d5Vm8JZQtfgQgndyeRqB4/K729wR1CpHar1dy4n/O29lCaQvRZP9BDmeF3u
-	IUanQ3ovkpbCW7aGUrnmGoJ3o/tGXFGwfrxKVOCnLJDKQtW/hUPL7ncMWMG8wEZZ
-	bq/yhk4ZM9cU7QTrAEuRg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796309495; x=1796313095; bh=Z
-	O1zYOzXJRpptpaC3cgbL0D5iOWH4EqWDcMkolg2+js=; b=n7w6XC7001yrWQzvG
-	0li2WQwSoMSuRECnf9Kj2jq0wePvHzf0icHziYet6UBsqHcb5uIVrnyuEQiOQ67P
-	v/qLj6X84CjkK488EJfa91+eI5rssKUH9MGeyVYtdLa1bbhFta0c4BM3tW6GUMnb
-	z8iZpSmQNvXWozyfZJsRnmSBkvoAIHRnpmRvsraY5DbD+UaQ+UDuvalUCsM6+rz0
-	0XtJKpcUL8Lz+6o1kscXgLnq9ppQfxUiRBKflz7l2hDd8eSbUnHvYHzhgMix22EZ
-	B/xMNG8WddcNEBf9qdRVN1ObyROvqQ38HxGwu+gAQ4UAL+UM53hu3tSzenwis1HR
-	0PCHQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796309495; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:Cy8SHioQeLOhCBw2PeCEefJQKTf9+MjPY9+iEQeYvWKKPqn
-	z4HjjqkHlwEst64WXeWDTILH5dbfSYiMaLfC+t7+RIW3bt93/zSfCD/ydHHnxWZH
-	toMkfWdDIywWTmGslJvXb1NKkbCpuBpruBJhq0dYELlfw7Srp8ZYF+GY1+vGKB24
-	pMb62+Erqz4A/my334P9OMGuFy+59E0ncBdBdnDVQ7gdWUq7cTNDkqz0IOhxs1kt
-	Ap2y4bvJqIyVuE9jjdIUh7KZSq/g4i+YZ+dTEQQ/tFhh/ii1SZZIl7YUSixF9jta
-	oIcF8ZwaVzQq9uYRQ5hV+xgpoGAHvcBQT+npklA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:nu9pgP611Xi/8P0FLZIKu7xD0fybMJ4RqivXE3G3SMc=:ncphN08nMWyoIWWsx+8P+nvs5wEo6DI+0mQHehe30fc=;
-X-ME-Sender: <xms:9oERa7_Jl9gq1x509YbBnlzci4dSYEOv31fZubcfE7sNZqm82eyU9Q>
-    <xme:9oERa87HdmZPdvKSTG_11xmxCHJ8qA8PWvkEmbo8UvFaEaCA_FCz8a1y4QvnRsjzH
-    ZPLu1Gp8RdSPgrMcyJubvucgcuRbnTGQ0uAa4c-wEorI4s3RCA-dKn1>
-X-ME-Received: <xmr:9oERa8auaE357HOKnSv7HNOamjdTR6HsG5ZM23iPibdfKh1BHyeI3WlqNfK4RQ>
-X-ME-Proxy-Cause: dmFkZTGxyObd+2VxSNZo9z6i971A6cblXt10hrTIkEJiQuGymd4Jx8/6gVqUi4QbciOJs/
-    MvOLYqdKdsqzCOF+GZt7tDqFg6Jjd3G0jX7Y41kzZftSAaOGbhDOvhqVNsfSEbT79SiSw+
-    4KvhPs8diLC8iG/ROV3jjfZKP7OoNCnm2z39nAhkEYkgq+RnPObsBtVxexlUNYWpgyW8i+
-    ltxtEYAE0GWDV7CSsFnlFeDwNboJN7PJD50mZpJHZ1HPBBticWQ0NX30UAwYNOpUNKzeBV
-    uac9Um69RvqPTi7OVcfDrLjg7SIa/MryKSvQpolCphTGKMA0+sVjqKTkYyTqm5KAyjQPaC
-    /dOXlyGdj7LWrkxsOwjnQU0aqSC+vLoHdSViXp9P5hH+ZcRNAtNWg3UoFHvtGJCJcfGzID
-    1IPmz6d+2uQz9vOOBeH1AWouyM86OwMUWpxDxdFsAvP7YdmtiRn04Mk66dN/d7hR22cV+M
-    GCQgt09CJ9yq83a1nOsqrktz560r1QFZzXqUlPWQ1QPQoCVaGEGKEbKI8yKGi7cyTzK9zL
-    lRh1gty1Xt8vu1Wuvx37Zy4ATj/Pr3LxIV51KQ3d3qWl1W3lFug4fF6dZ6OJnQ1wpPaux/
-    CGyPjAG04+RBER+6fb4XFgjTF6+2jqpuHqMgrhl1qrqgKD6GWCeklvqF0Lew
-X-ME-Proxy: <xmx:9oERa2-NPnNuW2Wl5DHN0uSIn_sQmrpyEalgYkk07GLUageTEo0GzQ>
-    <xmx:9oERa7SFg8sWzpPhnABKlTussmgtJn78hvJX41u_X5abIG9P5jnpHQ>
-    <xmx:9oERa5Il8Guh72f45QVzVfVg9OGb0EtdRUXcmTmILYK0zNkbgFraEw>
-    <xmx:9oERa1S8VDhu01PjW5A-wwwtdop4B7my_ZH3qMvViwEO5Vu33dBjig>
-    <xmx:9oERa2NBNtgwjfRKU643et7dclvRfrLmOATeTdV37pv6yVkuINFx-2qz>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 09:51:28 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Evan Zane <evan.zean@fastmail.com>
-Subject: [RFC PATCH v2 2/4] arm: novatek: Add NT9856x SoC support
-Date: Thu,  3 Dec 2026 14:49:49 +0000
-Message-ID: <b553807aeaed824e9f51b0cabbfd97dce5987b5f.1796308246.git.evan.zean@fastmail.com>
-In-Reply-To: <cover.1796308246.git.evan.zean@fastmail.com>
-References: <cover.1796308246.git.evan.zean@fastmail.com>
+	Thu, 03 Dec 2026 14:28:51 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id CB915410A6;
+	Thu,  3 Dec 2026 14:28:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A53891F00896;
+	Thu,  3 Dec 2026 14:28:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796308130;
+	bh=6/qDsPo+BBchIYRCt9Pjpr6ssAp+xh5yGCBIGPn3Fc4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RJpGo8IGocopvkapiydajpA7F3NtijfeKEFMPZJLTtmwsF4BhegvBXgn6hPUWTRbM
+	 T7IqkTh8d5uCmLOGM5N2BYUbclfrhHhYs6WdSM1vvUn0Ri721335mc07ynEyD8DS0b
+	 957qfhixlYbKzd0FSlK84OPSaTOq4rVVc2mtOxyTlo9/R/rAZu6SwikTLxbVkVEF9L
+	 hLMHhmcuXe3y556bnfG2hYoo0/5iylUHLdTNu03VgFi0TtKYaUPD64ND4VFxkiJ/W2
+	 IZXNtyQ8QM2IuZcXJ/+IJTeAMqEzF3qylw4/DgU+JKb/fq7EMbcRUJpt57A4Og9eBs
+	 ehACGEU2Yar0Q==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 03CEE198003A;
+	Thu,  3 Dec 2026 09:28:48 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 09:28:48 -0500
+X-ME-Sender: <xms:nXwRa-Cm68_Qqncmnb1v-JmrrxQot_Y4g3czpj82Obp-eFIIRrY_9g>
+    <xme:nXwRazUhUjHE5uIqK-jbWaZyNF4KPD-1cXeUhtR2izpdnH_L3PPFrGEBqKCdFaBYS
+    JUYjX6dUenvQrOd28WHIH1fWCQrCTRQHLot_PGUFcC0OhUbBDKGDtU>
+X-ME-Proxy-Cause: dmFkZTGMB2VEWWkHM8wU1dV8EZ9Uol+EkzeGGk5mzONGtFlPTkYRHC35EpwVd/F9onabPF
+    NWUbeDf4qlVu90hY98htae3kdf8lp3lVeAUlVUJ+DnhQM+RhdYWsMjoBKX/2qaIfL6u2RB
+    9LRYThRFRvvVm2ywcfq0OUfwNA7htMuFoQQzZh2cJK2Qz4+Ja+pmnb2tDmfaFvQaB84Qgi
+    wVLfiB0Qb+thRB4kBCBupph7KZdNp31961Ndjk2/3VyEGaDKKo/znL4AJKQD1uwZ35GYsN
+    GZJkqPu7wpwNRzZR1/VFq8/qi23sqxtcHqDjmbIz7IlXaWtQ71bDYX+LEcaYNijL861EiP
+    gl1gmW75pMrNZynu8GpjYA/lUcYdnvpODl0F+0tUe1r4yZiY3rswSG6wwRBt+KLllCqp/f
+    MjuCd4K9SV0/q2dVnigiVNtanyC4x/DL3ocWXK/cDm2v+vfGv8AgyX4VF2Zzc0T82sq9mU
+    hEjrzkfGmb4MiqIAdoRwor618PJ63bUFXGnhwoiSqANDIQpPgAYJkYjZolJO/pGaLoEWw7
+    mJjdvCyXk0htN/inUe5VViqiZxdulpqf8VJyAkjcLZidL1zPEZRyf9WUv+oqrUdiLf7kus
+    ZWSccQOr317zSaIl13niiUhUER1/J1H6o5vy3J9OD1N1GBUnqwDwp/HKSaUw
+X-ME-Proxy: <xmx:n3wRa0TodTi2xlVLBqYghGlKLunebVxU2piGejRxJ8WfYtoL17L-xg>
+    <xmx:n3wRa-J8cVDZWhADUKKSD1MesAP_Qyku_Vi5pUSa7M4RxEtn3Q7eOA>
+    <xmx:n3wRa2TJmJVmpO0s1M2a7MEtuvqPQgQb1jJwz9g_CbExGnbfMpywNA>
+    <xmx:n3wRa2KsYt67TRnInli4If6cFQOG0c9nmr4d_V4H8iXF3z3ccy1sMQ>
+    <xmx:oHwRa58RAurWoPrpIOykD7q3ywprRiyKuY4RIgOElDtvP1evWwIFG2LR>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 07EF6F80096; Thu,  3 Dec 2026 09:28:45 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065136_465225_3CF109D3 
-X-CRM114-Status: GOOD (  14.65  )
-X-Spam-Score: -2.1 (--)
+Date: Thu, 03 Dec 2026 15:28:24 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Fuad Tabba" <fuad.tabba@linux.dev>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>
+Cc: "Mark Rutland" <mark.rutland@arm.com>,
+ "Ryan Roberts" <ryan.roberts@arm.com>,
+ "Anshuman Khandual" <anshuman.khandual@arm.com>,
+ "Kevin Brodsky" <kevin.brodsky@arm.com>,
+ "Vladimir Murzin" <vladimir.murzin@arm.com>,
+ "Carl Worth" <carl@os.amperecomputing.com>,
+ "Linu Cherian" <linu.cherian@arm.com>, "Yeoreum Yun" <yeoreum.yun@arm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ "Fuad Tabba" <tabba@google.com>
+Message-Id: <87a8ab99-e4e9-42b1-b67d-10b8cbc8ba12@app.fastmail.com>
+In-Reply-To: <20261203132517.428942-1-fuad.tabba@linux.dev>
+References: <20261203132517.428942-1-fuad.tabba@linux.dev>
+Subject: Re: [PATCH 0/2] arm64: mm: Fix a TLBI operand and a TTBR1 write in the KPTI nG
+ rewrite
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,75 +102,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the ARMv7 platform option for NT98560, NT98562 and NT98566.
 
-Signed-off-by: Evan Zane <evan.zean@fastmail.com>
----
- MAINTAINERS                   |  1 +
- arch/arm/Kconfig              |  2 ++
- arch/arm/mach-novatek/Kconfig | 22 ++++++++++++++++++++++
- 3 files changed, 25 insertions(+)
- create mode 100644 arch/arm/mach-novatek/Kconfig
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ab5350eaacc5..42951d66a72c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3374,6 +3374,7 @@ M:	Evan Zane <evan.zean@fastmail.com>
- L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
- S:	Maintained
- F:	Documentation/devicetree/bindings/arm/novatek.yaml
-+F:	arch/arm/mach-novatek/Kconfig
- 
- ARM/NUVOTON MA35 ARCHITECTURE
- M:	Jacky Huang <ychuang3@nuvoton.com>
-diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-index 0cc289a7184a..051ce5addff9 100644
---- a/arch/arm/Kconfig
-+++ b/arch/arm/Kconfig
-@@ -421,6 +421,8 @@ source "arch/arm/mach-mxs/Kconfig"
- 
- source "arch/arm/mach-nomadik/Kconfig"
- 
-+source "arch/arm/mach-novatek/Kconfig"
-+
- source "arch/arm/mach-npcm/Kconfig"
- 
- source "arch/arm/mach-omap1/Kconfig"
-diff --git a/arch/arm/mach-novatek/Kconfig b/arch/arm/mach-novatek/Kconfig
-new file mode 100644
-index 000000000000..f81a07aae316
---- /dev/null
-+++ b/arch/arm/mach-novatek/Kconfig
-@@ -0,0 +1,22 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+
-+menuconfig ARCH_NOVATEK
-+	bool "Novatek SoC support"
-+	depends on ARCH_MULTI_V7
-+	help
-+	  Support for Novatek ARMv7 SoCs.
-+
-+if ARCH_NOVATEK
-+
-+config MACH_NT9856X
-+	bool "Novatek NT9856x SoC support"
-+	default ARCH_NOVATEK
-+	select ARM_GIC
-+	select ARM_GLOBAL_TIMER
-+	select CACHE_L2X0
-+	select PM
-+	select PM_GENERIC_DOMAINS
-+	help
-+	  Support for the Novatek NT98560, NT98562 and NT98566 SoCs.
-+
-+endif
+On Thu, 3 Dec 2026, at 14:25, Fuad Tabba wrote:
+> Hi folks,
+>
+> This series fixes a TLBI operand and a TTBR1_EL1 write in
+> idmap_kpti_install_ng_mappings(). Both came up while I was working on
+> the ISB fix to the same code [1].
+>
+> The first masks the TLBI operand in kpti_map_pgtbl(). Its upper bits
+> hold a wrong TTL hint on 4K and 16K kernels, which can leave kernel
+> mappings global. I couldn't find a CPU with FEAT_TTL that requires
+> KPTI, so hitting this takes kpti=on. The Falkor workaround in
+> tramp_map_kernel has the same unmasked operand. I left it alone, as
+> AFAICT the CPUs with that erratum predate FEAT_TTL.
+>
+> The second converts the temporary pgd's address before writing it to
+> TTBR1_EL1, which changes the value only for tables above 2^48 on a
+> 52-bit PA kernel.
+>
+> Both bugs were introduced by commit 47546a1912fc4 ("arm64: mm: install
+> KPTI nG mappings with MMU enabled"). I left out the Fixes: tags, as I
+> don't think either is worth a backport.
+>
+> Tested on QEMU (4K, and 64K with 52-bit PA) and on FVP, with "nokaslr
+> kpti=on". The second bug reproduces on QEMU with RAM placed at 2^48.
+> Without the patch the boot hangs, and with it the kernel boots. I
+> couldn't reproduce the first, as QEMU ignores the TTL hint and on FVP
+> the patch doesn't change which mappings end up global.
+>
+> Based on Linux 7.4-rc1 (6628e7d4c6b25; also applies to arm64
+> for-next/fixes a7e632493acf3).
+>
+> Cheers,
+> /fuad
+>
+> [1] https://lore.kernel.org/all/20261120121638.194154-1-fuad.tabba@linux.dev/
+>
+> Fuad Tabba (2):
+>   arm64: mm: Mask the TLBI operand in kpti_map_pgtbl()
+>   arm64: mm: Convert the temporary KPTI pgd address for TTBR1_EL1
+>
+
+Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
+
 
