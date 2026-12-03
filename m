@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4C7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6379E606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HMAblL56;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=R06Edv5j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dATpNNId;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rR80vAmh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
 	Content-Transfer-Encoding:MIME-Version:In-Reply-To:Message-Id:Date:Subject:Cc
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hhjIXRXaYU9aU7NH4HC9B4C01TGKEW8lVS9RmZbYcKo=; b=HMAblL561mfsbg
-	SDH0bpWfkjnN0KCKu3eU1ZE8Bz0hsHGsCRC7ZPqtww9PrVW1odpd3GemZnFuNWHshfky3/r7i6z1n
-	H+fR163oHxeParDfFBhQesSNvrG3Qj+rvTXxTtL5A4oeEeBclUa68/Bj+RvydEYkbeGJL4w9Ye2HQ
-	YPWsq+ZubKira416XySboZV2QryML+GR3Xtr4PwDu1TA+MU+nGnOU/Z6YEnkAg87KPwM4IzGo4RIq
-	xgG/8ITjrMRpi7Usyl2ukDnWwy15gSTHAGMg5aHYWWQ3B4uQAQLjcGtjlaCJOgELkENKAu9yCO0up
-	ctgLv3KLm1E9c43vNwkA==;
+	List-Owner; bh=UCEvb1yxzFF/42NnD2IXEF7mfTa0xPKK5t42UL/iJRo=; b=dATpNNIdw2SR9b
+	ebvR1H4A+/aJ+rv+f5Yi5KvIOEykTf9/p3mfo6K+ygF4MVG7UJcn+X5a1SJozXDN4MDn+wOicdiyI
+	F2OXnVDYIeeUDlq6Hyv5Z71PRIa+e0zBdicAVrgEf5Eji6hHXy6vRhtfn/MsMBWxtY0ePAsuKd1i9
+	3aSvALlsrjxhZOY20P3Etl/xAF4hil3DsqTp7J1XOTf1V8+oTUVCJUbCD6ubMjHOjRlHYNyaXoSpq
+	R7MCEpuk3pNbcOVGUTlT+kPlTE8IshqUQR9ylcVQ2Nhv8lFqeepO6bEvdArE5+imCB8iI44B9j3ML
+	lm1vCNUnhG0gjslc8ORg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Tn-0000000F5KC-31vT;
-	Thu, 03 Dec 2026 15:12:15 +0000
-Received: from mailout4.samsung.com ([203.254.224.34])
+	id 1xZ8Tz-0000000F5Qj-0maq;
+	Thu, 03 Dec 2026 15:12:27 +0000
+Received: from mailout2.samsung.com ([203.254.224.25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8Th-0000000F5Ge-1JhZ
+	id 1xZ8Tv-0000000F5O6-2san
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:12:14 +0000
-Received: from epcas5p3.samsung.com (unknown [182.195.41.41])
-	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261203151207epoutp04d810f1334756102249f7f28806000eeb~txxbUteAW3194331943epoutp04i
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:12:07 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261203151207epoutp04d810f1334756102249f7f28806000eeb~txxbUteAW3194331943epoutp04i
+	Thu, 03 Dec 2026 15:12:26 +0000
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261203151221epoutp0250c4b58b8adf79b7d91192c61eab00a5~txxoefXqN2401724017epoutp02e
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:12:21 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261203151221epoutp0250c4b58b8adf79b7d91192c61eab00a5~txxoefXqN2401724017epoutp02e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310727;
-	bh=hhjIXRXaYU9aU7NH4HC9B4C01TGKEW8lVS9RmZbYcKo=;
+	s=mail20170921; t=1796310741;
+	bh=UCEvb1yxzFF/42NnD2IXEF7mfTa0xPKK5t42UL/iJRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=R06Edv5j/QJkjZlcS4fPx6Mrljn9nabZnNj+RdYMkcaCkiigLZRNyhpt7jZGRVpXV
-	 lISFTFHL5L7OJM4FuP7N5aO9hQKF2hwTsJX9k0YBMiYX+7J35hlk9W1PFB6Xxn1778
-	 aX35su6nB1jruk/advWMoUNy/TsHcbsX7T0pVEYU=
+	b=rR80vAmhi64iP4MA4ag7NmQddvwsXXAU2MfopuQigYPtp2nQeHeb4WxIozaJqu+S6
+	 XUa7fVpN2jhQcBPDBunp0GzCZdHee/G1ITce5gUSZUXwMAHKhjPaFp8poOxuuxZRj8
+	 ytJAmv8IUQJmnT7pPwuRwe4TgGVwMsQ95bb+Ydeg=
 Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261203151206epcas5p2ee606c5a153f7bc27b305a6d65a5fa29~txxaUGm872118821188epcas5p28;
-	Thu,  3 Dec 2026 15:12:06 +0000 (GMT)
-Received: from epcas5p4.samsung.com (unknown [182.195.38.90]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgJ5116vRz6B9m5; Thu,  3 Dec
-	2026 15:12:05 +0000 (GMT)
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
+	20261203151220epcas5p16d03a55c2af41829c61c375925549ac8~txxnTVdy12111321113epcas5p1C;
+	Thu,  3 Dec 2026 15:12:20 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.86]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jgJ5H0qJ7z6B9m5; Thu,  3 Dec
+	2026 15:12:19 +0000 (GMT)
 Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2~txhQ18ykb0537805378epcas5p1I;
-	Thu,  3 Dec 2026 14:53:36 +0000 (GMT)
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145342epcas5p33d1d376a2aaa484a69fc80cb8b05402a~txhWEx4Fd0225802258epcas5p3S;
+	Thu,  3 Dec 2026 14:53:42 +0000 (GMT)
 Received: from bose.samsungds.net (unknown [107.108.83.9]) by
 	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145333epsmtip19b9e0752ef2f420228f139576a2a03b1~txhOe5h9S3228032280epsmtip15;
-	Thu,  3 Dec 2026 14:53:33 +0000 (GMT)
+	20261203145339epsmtip187d9320cfa25dde3ec1ccd5043cb6e70~txhTqEuGK0089000890epsmtip1D;
+	Thu,  3 Dec 2026 14:53:39 +0000 (GMT)
 From: Raghav Sharma <raghav.s@samsung.com>
 To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
 	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
@@ -63,16 +63,16 @@ Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
 	pokala.reddy@samsung.com
-Subject: [PATCH v4 09/14] clk: samsung: exynos8855: add block hsi clock
- support
-Date: Thu,  3 Dec 2026 20:40:41 +0530
-Message-Id: <20261203151046.1562399-10-raghav.s@samsung.com>
+Subject: [PATCH v4 11/14] arm64: dts: exynos8855: add cmu_top & cmu_peric
+ clock DT nodes
+Date: Thu,  3 Dec 2026 20:40:43 +0530
+Message-Id: <20261203151046.1562399-12-raghav.s@samsung.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2
+X-CMS-MailID: 20261203145342epcas5p33d1d376a2aaa484a69fc80cb8b05402a
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
 X-Sendblock-Type: REQ_APPROVE
@@ -80,12 +80,12 @@ CMS-TYPE: 105P
 X-CPGSPASS: Y
 cpgsPolicy: CPGSC10-543,Y
 X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2
+X-CMS-RootMailID: 20261203145342epcas5p33d1d376a2aaa484a69fc80cb8b05402a
 References: <20261203151046.1562399-1-raghav.s@samsung.com>
-	<CGME20261203145336epcas5p15df887955fa75c8fa2d41fc0790703e2@epcas5p1.samsung.com>
+	<CGME20261203145342epcas5p33d1d376a2aaa484a69fc80cb8b05402a@epcas5p3.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_071209_682594_AFCBE4ED 
-X-CRM114-Status: GOOD (  15.95  )
+X-CRM114-CacheID: sfid-20261203_071224_055400_F76C2CE4 
+X-CRM114-Status: GOOD (  12.46  )
 X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,228 +97,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UPPERCASE_50_75,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Register compatible and cmu_info data to support clocks.
-CMU_HSI, this provides clocks for HSI
+Add required dt node for cmu_top & cmu_peric block.
+This also add sysreg_peric node. sysreg_peric contains
+DRCG and MEMCLK SFRs bits which are used in clock driver.
 
-Co-developed-by: Alim Akhtar <alim.akhtar@samsung.com>
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
 Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
 ---
- drivers/clk/samsung/clk-exynos8855.c | 175 +++++++++++++++++++++++++++
- 1 file changed, 175 insertions(+)
+ arch/arm64/boot/dts/exynos/exynos8855.dtsi | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/clk-exynos8855.c
-index 70a3206b569e..53f25b15965d 100644
---- a/drivers/clk/samsung/clk-exynos8855.c
-+++ b/drivers/clk/samsung/clk-exynos8855.c
-@@ -16,10 +16,12 @@
- #include "clk-exynos-arm64.h"
+diff --git a/arch/arm64/boot/dts/exynos/exynos8855.dtsi b/arch/arm64/boot/dts/exynos/exynos8855.dtsi
+index 0333b80eba84..a8c3ae72a2fb 100644
+--- a/arch/arm64/boot/dts/exynos/exynos8855.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos8855.dtsi
+@@ -10,6 +10,7 @@
+  */
  
- /* NOTE: Must be equal to the last clock ID increased by one */
-+#define CLKS_NR_HSI	(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI + 1)
- #define CLKS_NR_PERIC	(CLK_GOUT_PERIC_USI05_I2C_IPCLKPORT_IPCLK + 1)
- #define CLKS_NR_PERIS	(CLK_GOUT_PERIS_TMU_IPCLKPORT_PCLK + 1)
- #define CLKS_NR_TOP	(CLK_GOUT_CLKCMU_G3D_HTU + 1)
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/clock/samsung,exynos8855.h>
  
-+#define EXYNOS8855_HSI_GATE_DBG_OFFSET		0x2000
- #define EXYNOS8855_PERIS_GATE_DBG_OFFSET	0x2004
- #define EXYNOS8855_PERIC_GATE_DBG_OFFSET	0x2024
- #define EXYNOS8855_TOP_GATE_DBG_OFFSET		0x20A0
-@@ -2331,6 +2333,176 @@ static const struct samsung_cmu_info peris_cmu_info __initconst = {
- 	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
- };
+ / {
+ 	compatible = "samsung,exynos8855";
+@@ -170,12 +171,43 @@ pinctrl_cmgp: pinctrl@12030000 {
+ 			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
+ 		};
  
-+/* ---- CMU_HSI --------------------------------------------------------- */
++		cmu_top: clock-controller@13900000 {
++			compatible = "samsung,exynos8855-cmu-top";
++			reg = <0x13900000 0x10000>;
++			#clock-cells = <1>;
++			clocks = <&oscclk>;
++			clock-names = "oscclk";
++		};
 +
-+/* Register Offset definitions for CMU_HSI (0x17000000) */
-+#define PLL_CON0_MUX_CLKCMU_HSI_NOC_USER	0x0600
-+#define PLL_CON1_MUX_CLKCMU_HSI_NOC_USER	0x0604
-+#define PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER	0x0610
-+#define PLL_CON1_MUX_CLKCMU_HSI_UFS_EMBD_USER	0x0614
-+#define CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL	0x0800
-+#define CLKOUT_CON_CMU_HSI_CLKOUT0		0x0810
-+#define CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK		0x2000
-+#define CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK	0x2004
-+#define CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK		0x2008
-+#define CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK	0x200c
-+#define CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK	0x2014
-+#define CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK	0x2018
-+#define CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK	0x2024
-+#define CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK	0x2028
-+#define CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK		0x202c
-+#define CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK		0x2034
-+#define CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK	0x2038
-+#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK	0x203c
-+#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK	0x2040
-+#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO	0x2058
-+#define QCH_CON_CMU_HSI_QCH		0x3000
-+#define QCH_CON_D_TZPC_HSI_QCH		0x3004
-+#define QCH_CON_ECU_HSI_QCH		0x3008
-+#define QCH_CON_GPIO_HSI_UFS_QCH	0x300c
-+#define QCH_CON_PPMU_D_HSI_QCH		0x3018
-+#define QCH_CON_S2MPU_S0_HSI_QCH_S0	0x3020
-+#define QCH_CON_S2MPU_S0_PMMU0_HSI_QCH_S0	0x3024
-+#define QCH_CON_S2PC_HSI_QCH		0x3028
-+#define QCH_CON_SPC_HSI_QCH		0x3034
-+#define QCH_CON_SYSREG_HSI_QCH		0x3038
-+#define QCH_CON_UFS_EMBD_QCH		0x3040
-+#define QCH_CON_UFS_EMBD_QCH_FMP	0x3044
-+#define QCH_CON_UFS_EMBD_QCH_FPC	0x3050
-+#define QCH_CON_UFS_EMBD_QCH_PCS	0x3054
-+
-+static const unsigned long hsi_clk_regs[] __initconst = {
-+	PLL_CON0_MUX_CLKCMU_HSI_NOC_USER,
-+	PLL_CON1_MUX_CLKCMU_HSI_NOC_USER,
-+	PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER,
-+	PLL_CON1_MUX_CLKCMU_HSI_UFS_EMBD_USER,
-+	CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
-+	CLKOUT_CON_CMU_HSI_CLKOUT0,
-+	CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
-+	CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
-+	CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
-+	CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
-+	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
-+	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
-+	QCH_CON_CMU_HSI_QCH,
-+	QCH_CON_D_TZPC_HSI_QCH,
-+	QCH_CON_ECU_HSI_QCH,
-+	QCH_CON_GPIO_HSI_UFS_QCH,
-+	QCH_CON_PPMU_D_HSI_QCH,
-+	QCH_CON_S2MPU_S0_HSI_QCH_S0,
-+	QCH_CON_S2MPU_S0_PMMU0_HSI_QCH_S0,
-+	QCH_CON_S2PC_HSI_QCH,
-+	QCH_CON_SPC_HSI_QCH,
-+	QCH_CON_SYSREG_HSI_QCH,
-+	QCH_CON_UFS_EMBD_QCH,
-+	QCH_CON_UFS_EMBD_QCH_FMP,
-+	QCH_CON_UFS_EMBD_QCH_FPC,
-+	QCH_CON_UFS_EMBD_QCH_PCS,
-+};
-+
-+/* List of parent clocks for Muxes in CMU_HSI */
-+PNAME(mout_clkcmu_hsi_noc_user_p) = { "oscclk", "dout_clkcmu_hsi_noc" };
-+PNAME(mout_clkcmu_hsi_ufs_embd_user_p) = { "oscclk", "dout_clkcmu_hsi_ufs_embd" };
-+
-+static const struct samsung_mux_clock hsi_mux_clks[] __initconst = {
-+	MUX(CLK_MOUT_HSI_NOC_USER, "mout_clkcmu_hsi_noc_user",
-+	    mout_clkcmu_hsi_noc_user_p, PLL_CON0_MUX_CLKCMU_HSI_NOC_USER, 4, 1),
-+	MUX(CLK_MOUT_HSI_UFS_EMBD_USER, "mout_clkcmu_hsi_ufs_embd_user",
-+	    mout_clkcmu_hsi_ufs_embd_user_p, PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER, 4, 1),
-+};
-+
-+static const struct samsung_gate_clock hsi_gate_clks[] __initconst = {
-+	GATE(CLK_GOUT_HSI_CMU_HSI_PCLK, "gout_hsi_cmu_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_SYSREG_HSI_PCLK, "gout_hsi_sysreg_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_UFS_EMBD_ACLK_HSI, "gout_ufs_embd_aclk_hsi",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_D_TZPC_HSI_IPCLKPORT_PCLK,
-+	     "gout_hsi_d_tzpc_hsi_ipclkport_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_ECU_HSI_IPCLKPORT_PCLK, "gout_hsi_ecu_hsi_ipclkport_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_GPIO_HSI_UFS_IPCLKPORT_PCLK,
-+	     "gout_hsi_gpio_hsi_ufs_ipclkport_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_ACLK,
-+	     "gout_hsi_ppmu_d_hsi_ipclkport_aclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_PPMU_D_HSI_IPCLKPORT_PCLK,
-+	     "gout_hsi_ppmu_d_hsi_ipclkport_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_S2MPU_S0_HSI_IPCLKPORT_CLK,
-+	     "gout_hsi_s2mpu_s0_hsi_ipclkport_clk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
-+	     "gout_hsi_s2mpu_s0_pmmu0_hsi_ipclkport_clk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_S2PC_HSI_IPCLKPORT_PCLK, "gout_hsi_s2pc_hsi_ipclkport_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_SPC_HSI_IPCLKPORT_PCLK, "gout_hsi_spc_hsi_ipclkport_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
-+	     "gout_hsi_ufs_embd_ipclkport_i_fmp_clk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI, "gout_ufs_embd_unipro_hsi",
-+	     "mout_clkcmu_hsi_ufs_embd_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
-+	     21, 0, 0),
-+};
-+
-+static const struct samsung_cmu_info hsi_cmu_info __initconst = {
-+	.mux_clks               = hsi_mux_clks,
-+	.nr_mux_clks            = ARRAY_SIZE(hsi_mux_clks),
-+	.gate_clks              = hsi_gate_clks,
-+	.nr_gate_clks           = ARRAY_SIZE(hsi_gate_clks),
-+	.nr_clk_ids             = CLKS_NR_HSI,
-+	.clk_regs               = hsi_clk_regs,
-+	.nr_clk_regs            = ARRAY_SIZE(hsi_clk_regs),
-+	.sysreg_clk_regs	= dcrg_memclk_sysreg,
-+	.nr_sysreg_clk_regs	= ARRAY_SIZE(dcrg_memclk_sysreg),
-+	.clk_name               = "bus",
-+	.auto_clock_gate        = true,
-+	.gate_dbg_offset        = EXYNOS8855_HSI_GATE_DBG_OFFSET,
-+	.option_offset          = CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
-+	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
-+	.memclk_offset          = EXYNOS8855_MEMCLK_OFFSET,
-+};
-+
- static int __init exynos8855_cmu_probe(struct platform_device *pdev)
- {
- 	const struct samsung_cmu_info *info;
-@@ -2344,6 +2516,9 @@ static int __init exynos8855_cmu_probe(struct platform_device *pdev)
+ 		pinctrl_usi: pinctrl@15030000 {
+ 			compatible = "samsung,exynos8855-pinctrl";
+ 			reg = <0x15030000 0x1000>;
+ 			interrupts = <GIC_SPI 440 IRQ_TYPE_LEVEL_HIGH>;
+ 		};
  
- static const struct of_device_id exynos8855_cmu_of_match[] = {
- 	{
-+		.compatible = "samsung,exynos8855-cmu-hsi",
-+		.data = &hsi_cmu_info,
-+	}, {
- 		.compatible = "samsung,exynos8855-cmu-peric",
- 		.data = &peric_cmu_info
- 	}, {
++		cmu_peric: clock-controller@15400000 {
++			compatible = "samsung,exynos8855-cmu-peric";
++			reg = <0x15400000 0x10000>;
++			#clock-cells = <1>;
++
++			clocks = <&oscclk>,
++				 <&cmu_top CLKCMU_DOUT_PERIC_NOC>,
++				 <&cmu_top CLKCMU_DOUT_PERIC_MMC_CARD>,
++				 <&cmu_top CLKCMU_DOUT_PERIC_IP>;
++			clock-names = "oscclk",
++				      "bus",
++				      "mmc_card",
++				      "ip";
++			samsung,sysreg = <&sysreg_peric>;
++		};
++
++		sysreg_peric: syscon@15420000 {
++			compatible = "samsung,exynos8855-peric-sysreg",
++				      "syscon";
++			reg = <0x15420000 0x10000>;
++			clocks = <&cmu_peric CLK_GOUT_PERIC_SYSREG_PERIC_PCLK>;
++		};
++
+ 		pinctrl_peric: pinctrl@15440000 {
+ 			compatible = "samsung,exynos8855-pinctrl";
+ 			reg = <0x15440000 0x1000>;
 -- 
 2.34.1
 
