@@ -2,133 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA716606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A98606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=foNtxcKy;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=bcjuGUm0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vzm0x3U9;
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=TzU59RwN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3S/zpPUApwbuILIjgQ3aie4s6zd5369trZSHJdkkFws=; b=foNtxcKyoY47lOdXOqhjL+wU61
-	Pp/fnDl5rXtnUVr6yNE/kufdxy6eFvaZOfCiqfvtoTSETbWcPqQOVlb/FKHI6mP50bysGQDDmc2v/
-	XmIgdi8zvsrWFUiHyHBHXvufxAQDSD2oeaoCC2IR3yrE+HNAsYbI+TLLiU7j1NXLziFnChxwKPWb8
-	kmOJK8K0BxnLJoEAaMfW2MmoR3SntsVQ5QYeVaDl8WqXA4VLenkp73rztGMlZ7P8+DmaQ+2cDa33K
-	ppcBCX+SrH/cM4dlZl7StAmdhBmL3BJEJyo7WsQ3qmSVlNGp0OyQDH02KS3nDc5TSXtSPRoJGWuxg
-	tbah8UoA==;
+	bh=2+MOx5zWTSyRb427JC+ts5eoRUACyLGnMGXDG6MgWRU=; b=Vzm0x3U94smpgeGDz+LDYaVaLK
+	xExeTRYBpJ1NfyIbXxThmVGW2oJNQfMbFEas2jzfIYS2SnkSpq9fHu//DBzXdahTdOI6dO1waqoOR
+	IbFtBHPf6leGJCb29rhPPRQS37FXI30B6DeTYSssvpLoxVmCpv3gkbcOpMjOy2Kjpu1r/x+M3hgc5
+	b/olg7+kmh2G4a8nGsZDjNgg21GAJROiYFPBhUGFPR+2bUE5lxVGnhDVJhrtgpSTtp0a6Pgq0kLfe
+	vYiMSsJGieVd3TV1m7406o/54rTsI+Gbp29zRtiVIQe+GVkj5ffHFby2kWpfgZM/lzXSa1fRpiigO
+	1Ss8Sy5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9FG-0000000FDyr-2ZtW;
-	Thu, 03 Dec 2026 16:01:18 +0000
-Received: from mail-ot1-x32e.google.com ([2607:f8b0:4864:20::32e])
+	id 1xZ9G9-0000000FE45-3Gc7;
+	Thu, 03 Dec 2026 16:02:13 +0000
+Received: from mail-centralusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c111::5] helo=DM1PR04CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9FE-0000000FDyT-09GC
+	id 1xZ9G6-0000000FE3L-2Wyk
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:01:17 +0000
-Received: by mail-ot1-x32e.google.com with SMTP id 46e09a7af769-84a248254f4so16244a34.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 08:01:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796313675; x=1796918475; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3S/zpPUApwbuILIjgQ3aie4s6zd5369trZSHJdkkFws=;
-        b=bcjuGUm0l7POMa/zLpKQThEb6V1lpIvgmGsXAsj172GHg3QHtMBEg2yuOMdfhDN0zx
-         tgegdSjq1f2zFZ66z4+Cedm9x0Qb03SCsNyFdNiOlk0jG+RgDwK9fV5Ri1Ol2KLhy3K2
-         bs/SBiuIB0DqNTYuuiBQGgBktftVelY1uSXLWB6fn4MaZPAcr64kTcWZ+V574I0rAe0E
-         P9576PUFqNHQrDy0Az62JhLZAiRsExKCWl/xRHCqRh3WWp6JANKSvAMD2n3bK0WByOxZ
-         CKbqu/bPoMDyCnwQ/BiKBGC7zhoEGeiSDxCDlOynpYfjmkLw/+jI+oGskCRXBvJ8o27S
-         msQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313675; x=1796918475;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3S/zpPUApwbuILIjgQ3aie4s6zd5369trZSHJdkkFws=;
-        b=f07e6Kl7/+prZiNHrSop0S6qRS3fl1zYCdnZx4RNgV2Jr8fBEwRFJmNrjxtOUR8pKJ
-         9mWOLL4gFWeU4d+wufJ1VWgEAhbtZLcAL0rrcCQ8LoWECfjH50w7zlWHf7BA+U35H/9j
-         otMwFlC9hqAIBWSDU5V1yy/dQrrgyb8wv8X91X9PSqFSIme91BUUtV1L+NjGPLqwJlDQ
-         a6udiJiySzxhUFYytqt71gc9dkO1BvclZuvgdO9xvZnt3vfrBGI9+Zn+FfEwhoeDmD8f
-         ecqT9tddJSy8bAIy6OCe34xDYUJuLBSnjV4aiK6QEnvzxTMQ9ajcqqe1Edw38tCRg9Gt
-         12Hg==
-X-Forwarded-Encrypted: i=1; AL+hErE0TfO95+4TgUaPoebuDsWi2BRSu59KLdxg6lZkCDLu7dLA4OyuECBfnDpH6Y1D99OZrmXvPNps9TnTZrCEBR2I@lists.infradead.org
-X-Gm-Message-State: APuU4Z/Ml5toPNamgUgLo+7g7c6+Yji00D7Y/3MICPdiPorDRoB1l4Q+
-	JUdzt9VWYvsYB+FapMScZUXSBIst24ptQlheRqXAJYTZYM0H1O1pzA5hNNc2upDgdHU=
-X-Gm-Gg: AZFdTZcFkCTGfv/r3y3z/0gVYdsK6waaNIbhxxzSLcU+4qTr2MjTdFbX1SbjCoCEJwk
-	V1zBMDjf70Kc6y9dw8EbF5qlJrcZWFms3DaNCo+yLLDmeDVEUnIlOkUdEn8W0c/7NhTJ4d+ug+i
-	fd9oInX2askq6AWy3A2rBwc7Ar7Y32LxXXGnyObHF1jqzHpZo9lJNfdurW43p8gI3mD5xmMzA0m
-	RFhlaJKsi9FNfStzYC/2EPHBCiAjQI0APpKPR2H7QtV4Bu4YKbZYWl+PQR7DVf0ImC8lNws2fsX
-	fOd1SySfYCMpdQpuROrNC2/oUKmTMktXpcSEq5MoJfpGmPzhBD6X+18aOnDBlxPZhS6n22h2yLO
-	SfnfwJaNtxNjnrTOQ0IOn33M/maz1x0IpS2bs3u5O5YRTfnCU4YtG++OLelzP8fYVKfAwWkWA4P
-	p1pICdZJJek04VN/6A+fQb7oo0Qq5eDbBpziPW68uiIYQNCHvJJLSFqh74IqjCErftth33kJPT2
-	L9CzXAWD6HwU8A/US2AnPM5M/SkS9pd0fidZAc0vNj8oSIM/7fzsBOETGum8VTi1Q/fMhDg+12u
-	xj9S
-X-Received: by 2002:a05:6830:6814:b0:862:e9e6:6297 with SMTP id 46e09a7af769-86315985934mr50025478a34.18.1796313675042;
-        Thu, 03 Dec 2026 08:01:15 -0800 (PST)
-Received: from ziepe.ca ([140.209.225.78])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dd6besm32223863a34.11.2026.12.03.08.01.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:01:14 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZ9FB-00000006o79-0NqF;
-	Thu, 03 Dec 2026 12:01:13 -0400
-Date: Thu, 3 Dec 2026 12:01:13 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
- framework
-Message-ID: <20261203160113.GF1074888@ziepe.ca>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-9-aneesh.kumar@kernel.org>
- <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
- <yq5a1p7y4w3k.fsf@kernel.org>
- <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+	Thu, 03 Dec 2026 16:02:12 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F0QDf2XTBM0UdkIa+JVwptxLQTfDDr3MWMaqMd6oEYkZcGAkdrn9APZO82VOhSyg+gnVT66LJ85wvv4AbdozUonJxmOyP8tKPPxZuV8QRfj1oUaghJuQl0ccv0QvqkIF5aK1Za92j6YPMiv1VnKTWQOfuWHTk/mcDTeV6Bh93dsfL85YYrXsO0GkOztwD0/X6Y8fcSuj+FQDy/D8tpsWppCC5zyPLrOWKgXXXFxyNiK88GzPyirQexK3Sy3xb4E+Qek2thwp86MuyWP3KpYEupJsfFPZjJUfjnbftHTs1X8V15Ya0LhvJk0Dg8MFiPH3dc6HJDUDWiUZsl8y2WPPhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2+MOx5zWTSyRb427JC+ts5eoRUACyLGnMGXDG6MgWRU=;
+ b=CsusUq9PY4trUTT4sr7QYd4tCCliz5H6QAFBeeYZW7huuFMD2KAa8Z9XoxPQHNqARMU+k5R8xiWrds3Q41+ZxgHgKv0Sb+NknDZjacj5iMdKZUi/7HSQwPUG0GBAoVusU/g2bAczLQMtdj3RbNPxrLMms2z2EgOpad1D5fWOWk7gfaxwLACQrkeJ49Ea6vJRdf+ExbDcFYrIFkWF4J2rn3CXx0fs+RtupIuzRcqVzndmaiXPjUZw77/lmF547Dkpgv7Y1j42xJVBH3n7VhqvIZ60x/fUvlhUKqPjWXrR61Pp+GVkNfO8kWhY4tr7VFLePbxHt2A0s4mGHVkl3/orSw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2+MOx5zWTSyRb427JC+ts5eoRUACyLGnMGXDG6MgWRU=;
+ b=TzU59RwNz5xnt7+ojmP4/hg4oZ4RWdYFGPko42x6MWdswC4elkuzXnqGBdIqJL1p13cVI2AI81BboYfqE78ASVjU0gSc8+mFWL/0zuEo7binwsr732i4YS9nFisTiabudWh9qffxMAwFjcI+K1KbzdficYZ0hVKU60Gz9t3taaqT+jDx4jShZIXD3hSoWEJ+Nk3UvhoslwX9GLNqUErRd3X1rMkqEe0njPTSOmF+XFkdhZW23XkwAlvEe5Y1lAn+CIlj5NUsYDuXHx+KC+QmFpKRPAyqQ8i2d0NvZP6D4qhWyITpIz1im35+1pKxNux+5yzz4DmwbbXvpN6l8cQBgQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by CC6PR08MB285009.namprd08.prod.outlook.com (2603:10b6:170:201::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Thu, 3 Dec
+ 2026 16:02:01 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 16:02:01 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Camelia Groza <camelia.groza@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
+Date: Thu,  3 Dec 2026 11:01:58 -0500
+Message-ID: <20261203160158.766599-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: DS7PR03CA0253.namprd03.prod.outlook.com
+ (2603:10b6:5:3b3::18) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|CC6PR08MB285009:EE_
+X-MS-Office365-Filtering-Correlation-Id: a4afa2a5-b0f0-4b1f-d1af-08df5156c41f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|6133799003|18002099003|261009223027099003|10067099003|261028144727099003|56012099006|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: bMpZHGPWaH0FeB4Z+TYiAtiLbmcnAVqotvA4DYp5icwJNKc+1DTzmrLrEYUdEfHZ/Uv3kN9G0cH+1UF8VQ0ZzjpI98T+VaCmyBQtd80bbUD6NxY5wy5grYScouMfshGQAmcXEITMUJZdsRNBNG/M1Cox6Cmg+2txy/Gx8weomG4PdESWE5qdEvzWZO8IOWU9FbMh2EmBDbReFLJuwp7FK+fUGWEgHc/gC7tOvG9oUEQSGF62hDZHt8MSivT64gJVqwVuPnStWwV4gwrXYd2FAawYj3srkQYlq0BI7yCpS0kE2oA4g5e7h1CQYjhqkNo3cBsqAm7QUItfccGwJIGdgRHOF2AluKtZcgp9FA9QIg/CXJqpVWja52hHfVWAOrY7JTBzKkTthR2YRPoTkIPOHhz3UlrpKVEWEgfsGh4qL9h7U0iAsfurr7yebhe4TFT96RYkx+/6PTFrrBOTAFTTJ80uDK2X4arsmOUXR47/hArnjNct3l7OIk75Bhui9/5CuLmmEU8/V8d6FhkRPvqB0uIu4hms7yS1x6wmDuX1+jacI5dTPgbFFKUTtzNERDXsh9dJye2PajPKEU3r043uzLoPZvYituK4QNWrQwzDcz1vMXRB0HiMV5Qh3I8Km8KgQiu0ROvyTZlZoRI/SnaI42NY+IcfTTMewK6HBCyP2d8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(18002099003)(261009223027099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?97WfRquc7N+9I372fCPHz/TfgTQY8SSLAHibqvozsDDG3LOhuYE7BO5+P+7w?=
+ =?us-ascii?Q?YkJ8dk6bgaUGWzXt9W9blZVT9I0enbWmBxR5ti/DB62SGtkeFg0v2hA/5KtC?=
+ =?us-ascii?Q?OYj7aoOj3CCMq7NFix6OvXSjyLwbjB5mK565DZd67WROo16jqHKXqwO2sU84?=
+ =?us-ascii?Q?qvUsit+ZOthdNeJVNRvnqDrAMFedmdAZ4SpyJwAboza3DL8V4okBQ7yraPc6?=
+ =?us-ascii?Q?Wf1TilmeAhQ1UulbiTVKCqBkI2hPffHEhz5paFnQQEul7PnuAXaDJws+s3mz?=
+ =?us-ascii?Q?gh9qqqc6vMlEkmO+pofBJUAFnYMRFypC/3jYbTY691/STFPpV3+tA3dZbarU?=
+ =?us-ascii?Q?yZjOoy5/+e5B5wUlKk9IWkpNUcsB943q1aAOn+GvVECzYwYSqLC2Uc/k9PgZ?=
+ =?us-ascii?Q?9O9WbWEUh90VoNAIYSxSIa83X3joQSSY7MmS4k+mGjdX8NRxyPSJaTiUynzv?=
+ =?us-ascii?Q?tljshREtdP4+ZJy5NRbWXBPQOIDSUA5kvPSt04t0+Q7n3yBjDg0PnbkHo03S?=
+ =?us-ascii?Q?FfhpFlx86bQz25p4Ed+SFHyNwp9aqgDtgeGW/80M0xi1WRdfLuLaP5vY39mO?=
+ =?us-ascii?Q?nvoTDOA+WnwlvHpB6vqx5QC+RzcJvQtUTZoAbTxFItIlGtypwwq9maBzOFkZ?=
+ =?us-ascii?Q?Qq7JCuQm9Ehl3xtSHF8mPwrFpFZxSOiMJl39gA4+5iU3PVYbH/ubRD+FmN/5?=
+ =?us-ascii?Q?RNrRRddm3jONVRJNyoxE9HHVoosyYvO1YGvK0nlDuSwF4foKaQISxzgVxukA?=
+ =?us-ascii?Q?1TIEbc4oqwInUdI+k4eDROkNFY+ydbGl7Kl1Zh2lmYdczkeEOsY2/guLxcmP?=
+ =?us-ascii?Q?Hp5J4/ibXaecZBwk2uZkNhFYVwV/ZNd7nbvObwHBEHNce9k/qg6kWC9sxoOA?=
+ =?us-ascii?Q?DF/TmLKn5Mglw2aVYDfFWIKoBWFTeVhtG77atFk8nKy8rUdJUquC2dp1Xlyd?=
+ =?us-ascii?Q?EidU1U3WnuTwtGzIJOroPTecAjH79oce76xktvJFfZTjbUPl2xIH2fYDKzdy?=
+ =?us-ascii?Q?NrjbKFSiYrA+pw8rBvaN460DljjzixRlv3TLtTUE9kGDMKyaor5CZkJ+IsU3?=
+ =?us-ascii?Q?psH7cN9s1WLVb6HmvLtmRZ5CyEl7iTG8h/ZLZOQKQKiW82hQHciLk6FfKKwz?=
+ =?us-ascii?Q?h4DubpsewHPWQuA7hSlb07BJ6+RJtqIACazq2jiLq44669Vc2qdJh9zlOewI?=
+ =?us-ascii?Q?e/xUnx2fSOrytXRLch9+Jm1vUIJZGzUtz/g4hJmeL8JedkA9GFP1ZrGZZS+o?=
+ =?us-ascii?Q?RVqWVcRy01p68AxmzI4+FiYCWFJ/oh0XwphPK0wnb8rhY+E6jawR8NNy7s84?=
+ =?us-ascii?Q?r7b8fVEczqSEgOHmZxfbf6kKztm46k1LZL3/6FRCMIMk/ZSEUNl/sN0MKPJD?=
+ =?us-ascii?Q?51dhbulCX6N6UqUj8LWwSunbM7EqojcCN2xrKXhl+XlDS2LDXpiBId2zD5jK?=
+ =?us-ascii?Q?x820K6rH8se5811TY4Y4T4khakrWCm7G64waZHOO95NuUsHriGiD5m0FzLKr?=
+ =?us-ascii?Q?Ywauezg7SW8SUkEvOww1ouTPD4DpetDCq1D12TguMCkB5zv4bF4jW629Nmkd?=
+ =?us-ascii?Q?H5N5KyPwWvVy/dquSm6L/LvUn10dljiP3ZcU/enJj2G7/Tx8Qww65gIlkzRP?=
+ =?us-ascii?Q?OHvXR/nT+yMqWEABihedDiEW2niakLSqNZJovDxvisgLcm988jiIVxJ55Fxt?=
+ =?us-ascii?Q?UKJPPOQRapkwo+NDj4EzBZqfMmXUrcfA2xfufcUAgqGTMxN6Zz3xnkDkeayr?=
+ =?us-ascii?Q?C3n7rn2rFR632u+swPLfS/FfabdQDpQ=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a4afa2a5-b0f0-4b1f-d1af-08df5156c41f
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:02:01.1717
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1mnq1wSgELluyGJjtfdTP2Af6fOCHEdGC+Mev6q7suGgNPsu9TwfjV0oGmvupVwI4ZqdhxC4Ve0zpSLBFThB/xG4+4M0fq7KRb/+hMELFBw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CC6PR08MB285009
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_080116_098236_D8A12A73 
-X-CRM114-Status: GOOD (  24.69  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_080210_817121_B4A55BF3 
+X-CRM114-Status: GOOD (  16.64  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,68 +138,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 08:25:43AM +0000, Tian, Kevin wrote:
-> > From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-> > Sent: Thursday, December 3, 2026 4:17 PM
-> > 
-> > "Tian, Kevin" <kevin.tian@intel.com> writes:
-> > 
-> > >> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> > >> Sent: Wednesday, November 25, 2026 4:11 PM
-> > >>
-> > >> Add IOMMU_VDEVICE_OP to execute operations on a vDEVICE using
-> > >> separate
-> > >> request and response buffers. Each operation defines its request and
-> > >> response formats, with response capacity checked before changing device
-> > >> state.
-> > >>
-> > >> Look up the vDEVICE and check its supported_ops mask before
-> > dispatching
-> > >> an operation. Reject out-of-range operation numbers before testing the
-> > >> corresponding bit. Backends set the mask during vdevice_init().
-> > >>
-> > >> This patch defines no operations. The default dispatch returns
-> > >> -EOPNOTSUPP; later patches can add operations independently.
-> > >>
-> > >
-> > > Given this is a tsm series, it'd be clearer to include related ops definition
-> > > (e.g. IOMMU_VDEVICE_OP_SET_TDISP_STATE) in this series instead of
-> > > leaving it to be dig out from your cca repo.
-> > 
-> > 
-> > The conclusion was that the required set of operations is still unclear.
-> > We initially had multiple operations to read or regenerate different
-> > SPDM objects. After switching to an attestation-based interface, the CCA
-> > series now has:
-> > 
-> > enum iommu_vdevice_ops {
-> > 	IOMMU_VDEVICE_OP_SET_TDISP_STATE = 0,
-> > 	IOMMU_VDEVICE_OP_GET_ATTESTATION_FD = 1,
-> > };
-> > 
-> > This was not included in the series to keep the interface open until the
-> > TDX and TIO implementations help finalize the operations list.
-> > 
-> 
-> this series is in-progress so nothing can be considered ready. IMHO
-> including it helps understand the overall picture. You can add a note
-> that the actual definition is not finalized. 
+QMan and BMan do not snoop the CPU caches when accessing their private
+memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual describes
+these as non-coherent regions owned by QMan and BMan, and says that BMan
+starts writing its free list as soon as FBPR_AR[SIZE] is set.
 
-We need to make a choice if SET_TDISP_STATE is an attestation op or a
-viommu op.
+On arm64 the driver never cleans the FBPR area from the CPU caches, so
+stale dirty lines remain there. A line written back after BMan has
+stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
+zero-address buffers and loses the link to the next one, truncating the
+pool. A frame received into such a buffer crashes the DPAA Ethernet
+driver (x4 is phys_to_virt(0)):
 
-Anyone have thoughts on that?
+  Unable to handle kernel paging request at virtual address ffff4bcd800000f8
+  Internal error: Oops: 96000005 [#1] PREEMPT SMP
+  pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+  lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
+  x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
+  Call trace:
+   rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+   __poll_portal_fast+0x190/0x1b0
+   qman_p_poll_dqrr+0x1c/0x30
+   dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
+  PHYS_OFFSET: 0xffffb43280000000
 
-From a guest perspective I am thinking it will be an attestaion op
-integrated into the standard SPDM workflow so guest and host have an
-identical SPDM uAPI flow to accept a device.
+Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory setup")
+started zeroing FQD and PFDR through a cacheable mapping and flushed it
+because QMan's accesses are non-coherent, but only on PPC. On arm64,
+memunmap() leaves the dirty lines in place, so QMan is also exposed.
 
-Jason
+This was reproduced on an LS1043A by dirtying a line over a record that
+BMan had just written, letting it be written back and acquiring the
+buffers again. Groups of eight zero-address buffers came back and the
+pool chain was cut short.
+
+Clean and invalidate the private memory to the point of coherency before
+handing it to QMan or BMan, on arm64 as well as PPC.
+
+Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on ARM")
+Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory setup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+---
+ drivers/soc/fsl/qbman/bman_ccsr.c | 10 ++++++++++
+ drivers/soc/fsl/qbman/dpaa_sys.h  | 14 ++++++++++++++
+ drivers/soc/fsl/qbman/qman_ccsr.c | 10 +---------
+ 3 files changed, 25 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/soc/fsl/qbman/bman_ccsr.c b/drivers/soc/fsl/qbman/bman_ccsr.c
+index b0f26f6f731e..788e4dcfb6f2 100644
+--- a/drivers/soc/fsl/qbman/bman_ccsr.c
++++ b/drivers/soc/fsl/qbman/bman_ccsr.c
+@@ -104,6 +104,7 @@ static int __bman_requires_cleanup;
+ 
+ static int bm_set_memory(u64 ba, u32 size)
+ {
++	void *ptr;
+ 	u32 bar, bare;
+ 	u32 exp = ilog2(size);
+ 	/* choke if size isn't within range */
+@@ -127,6 +128,15 @@ static int bm_set_memory(u64 ba, u32 size)
+ 		return 1;
+ 	}
+ 
++	/* BMan starts writing its free list as soon as FBPR_AR is set */
++	ptr = memremap(ba, size, MEMREMAP_WB);
++	if (ptr) {
++		dpaa_flush_private_mem(ptr, size);
++		memunmap(ptr);
++	} else {
++		pr_warn("BMan private memory not flushed, buffer pools may be corrupted\n");
++	}
++
+ 	bm_ccsr_out(REG_FBPR_BARE, upper_32_bits(ba));
+ 	bm_ccsr_out(REG_FBPR_BAR, lower_32_bits(ba));
+ 	bm_ccsr_out(REG_FBPR_AR, exp - 1);
+diff --git a/drivers/soc/fsl/qbman/dpaa_sys.h b/drivers/soc/fsl/qbman/dpaa_sys.h
+index 16485bde9636..be7517c31c35 100644
+--- a/drivers/soc/fsl/qbman/dpaa_sys.h
++++ b/drivers/soc/fsl/qbman/dpaa_sys.h
+@@ -111,6 +111,20 @@ int qbman_init_private_mem(struct device *dev, int idx, const char *compat,
+ #define QBMAN_MEMREMAP_ATTR	MEMREMAP_WC
+ #endif
+ 
++/*
++ * QMan and BMan access their private memory without snooping the CPU
++ * caches, so no line of it may be held in a cache once the hardware is
++ * given the region.
++ */
++static inline void dpaa_flush_private_mem(void *ptr, size_t size)
++{
++#if defined(CONFIG_PPC)
++	flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
++#elif defined(CONFIG_ARM64)
++	dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr + size);
++#endif
++}
++
+ static inline int dpaa_set_portal_irq_affinity(struct device *dev,
+ 					       int irq, int cpu)
+ {
+diff --git a/drivers/soc/fsl/qbman/qman_ccsr.c b/drivers/soc/fsl/qbman/qman_ccsr.c
+index aa5348f4902f..04b65c49fbe6 100644
+--- a/drivers/soc/fsl/qbman/qman_ccsr.c
++++ b/drivers/soc/fsl/qbman/qman_ccsr.c
+@@ -375,15 +375,7 @@ static int qm_set_memory(enum qm_memory memory, u64 ba, u32 size)
+ 		return -ENOMEM;
+ 	}
+ 	memset(ptr, 0, size);
+-
+-#ifdef CONFIG_PPC
+-	/*
+-	 * PPC doesn't appear to flush the cache on memunmap() but the
+-	 * cache must be flushed since QMan does non coherent accesses
+-	 * to this memory
+-	 */
+-	flush_dcache_range((unsigned long) ptr, (unsigned long) ptr+size);
+-#endif
++	dpaa_flush_private_mem(ptr, size);
+ 	memunmap(ptr);
+ 
+ 	qm_ccsr_out(offset, upper_32_bits(ba));
+
+base-commit: 0df89587a56e0f0392a9d5380334fb87ec4f2690
+-- 
+2.43.0
+
 
