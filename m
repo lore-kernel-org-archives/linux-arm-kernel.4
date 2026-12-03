@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB3C6606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84916606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:25:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lCZ2bz4q;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DGfi11Zt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VvHDd756;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kFn9nevH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PnYU2kkI/nx9CEuMKv6sziXf+hxHwkQQeG2K1N4mZ4k=; b=lCZ2bz4qSi1lzY
-	ahlSgjxU+T2xg3EjaS5DtTM2d1zasENanV49Y2v6YGS6Wj+piIofBx6L9sUHlB+FX+UwE2UEfBlHF
-	k3ASJZvVHY4ejQXJnoq5t30G50qcT2NwSXwPMRLldmr1W6wbrWP6INFFfyk41Qnl5Nl+qqtpMUFXp
-	jZ2h+uUv/bWDX2tZ/RkQncCauDOTy/DAFmzmqG7KPhVdTl7dHv6Pj5shzcK6X9JiuHNYxG4O31OaH
-	WUjSOZ9buXeq+LtJQkop/JxTy/KziPFu3os7zqIqDl2R8haZy49lM6QwYfD6j4Qo13s/laC7yDKoy
-	bpZEsVBSxaOampyAipAQ==;
+	List-Owner; bh=gwvbDCtDdIids+vknKgCMbnw5ePitdxjm61wGvTABuE=; b=VvHDd756XX+JZc
+	WPKYlMbg2yO+g87TYD/xyQ2CnXc7AZt94nXjYVlEYYgFqaCy0Wl+RjfDBy4Kaunr47331Qca8lPcG
+	uR32rYXXqP91tNAe1LHp9IKo7OBbUKG8xgFTBTlhPJjieJBB8g5uXhXMMJe8G1M9KL/1kxSxPuvB0
+	ps5cbeo6vgFH93bXPTB/YlU6SfYUIuobFQjQRR8MVwUY8J/7nafv3GpcwDlJoyZmvLR7qW+edWxba
+	cX4s+OKfPnvMVsN/NE6bEu4vXIdy8KZ3yoyJDCkFdg6TcOU85EAT1HHVz73t/3Ap8HfnfJofueHFM
+	fxJ1Zrn0ZMNCoUUzbZ0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9cN-0000000FGjb-2bMU;
-	Thu, 03 Dec 2026 16:25:11 +0000
-Received: from mail-vs1-xe33.google.com ([2607:f8b0:4864:20::e33])
+	id 1xZ9cS-0000000FGms-3UYr;
+	Thu, 03 Dec 2026 16:25:16 +0000
+Received: from mail-ua1-x92a.google.com ([2607:f8b0:4864:20::92a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9cK-0000000FGhs-1XVS
+	id 1xZ9cP-0000000FGk8-10ZF
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:25:10 +0000
-Received: by mail-vs1-xe33.google.com with SMTP id ada2fe7eead31-78fb1fb9508so927127137.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 08:25:08 -0800 (PST)
+	Thu, 03 Dec 2026 16:25:15 +0000
+Received: by mail-ua1-x92a.google.com with SMTP id a1e0cc1a2514c-99e0b1ee864so5094188241.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 08:25:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796315107; x=1796919907; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796315112; x=1796919912; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PnYU2kkI/nx9CEuMKv6sziXf+hxHwkQQeG2K1N4mZ4k=;
-        b=DGfi11Zt3GSqnWIf7ICn7wzgWtlbsCnnjfCupD7J+s9otG15KWmF4++K06qTyhCU46
-         l9elVGKLamIFT38PRxeKkitMXIhoSPMWG5EMxO3hm5ud1/8pw0l0lfN8x2A6y1UvHElW
-         IAEPbHYzej+NOa1XRM9ty53zTjYT0VBSU+THG4I4jSvOYhokFEIT74ntdbu5WvYdYFVj
-         caSufZi5MZPv4HA7t/ie4M/DbVjDTCoIfC9GORDyZcXhhi8RPeLyTQ9hoHZ7KMudJVV4
-         t/HQKvP8jxvrdjnK8qWc36C4zv3aB1vU03YchPQ4teNyyAAvDIbqwI14bAplgKZM/hef
-         MjLg==
+        bh=gwvbDCtDdIids+vknKgCMbnw5ePitdxjm61wGvTABuE=;
+        b=kFn9nevH+3gLFXleLHVxDFxRjR92w6EafnlrQyU7sSpRiBA5adjYdZ0aq1O9Hgjhkq
+         JTQCXqH3RUT2HikGxJmWJyzWwVgISkYTDDfybwj0BLAvqvAsmFdIbwm441WjsmVIEiiX
+         SyoifXYmb8r5IVhpnYOpYUr2C9eYHwM7xgHYA01cRsgvzGBqQStGW6jslNWOrMNtMN4H
+         O5pJS30SIR0C+gk+++Fsl1yRYL2NhdxNN20K2RIjZUR9i+ScQ8Gd7Z6T4uXRjGTax6i4
+         Gt3w/EDT9pxvdgtF/y/VhDI5rZtAk0vc+OUPjuNa87YclFj11wmlqBpcE+kK8WURkJ0F
+         9hGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315107; x=1796919907;
+        d=1e100.net; s=20260707; t=1796315112; x=1796919912;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PnYU2kkI/nx9CEuMKv6sziXf+hxHwkQQeG2K1N4mZ4k=;
-        b=nF4a6w2FV2y1Bgb1L/Rjc1yr714aotcMLuDuRroCsOGb67TGeYSsInvGqeKA1JKYnZ
-         EOTtiyNJ54gPqst4TTYDRn7l0HK0ZkqHGE2u2tFbh4mswrYOvCeUg3TurZvkyn7RLtFc
-         4Z4nm+L1JMsNKr/7LjgyzjsDKwLPCu6qK7wvx2llG7c/0cmmRxXcwH6j7khybbh/ClD9
-         TQ7Zof5wjhoN6fmTfhcVq+W21CgERlLNHqz/3Zt0KjSPsp0pjMEP+J46sCWdLWqXGIgc
-         UOLyTnJOH5TD8/kaU/Pjwfi+vkEPXChqh+FnEQjbSHslZtnk/+8cDNAXYU7SPMEPDyLT
-         l3DQ==
-X-Forwarded-Encrypted: i=1; AL+hErH21ew/X3K4EISvfmLp5ouYxRjFvUJSSewhv0akDa/w5vUNun43+ELPqUwqzzCXZC8v8MeliElMRvCnS1aXZGfx@lists.infradead.org
-X-Gm-Message-State: APuU4Z+TOsZ8/AsgnO3OsXjfp686cOoefUhm5xtWKhOog4AxFHiPRV87
-	Acs2b0/oN7De/8NeKhgHEnpsdOU2zc+TJNHhveNrDrkzN7bucTgWNPhM
-X-Gm-Gg: AZFdTZcj/vGksL99zJfBUQYaZCFctp8svcSQo97AeSbAxRs4W4dquTZe/1hxvCAm9NO
-	ye09bLUUSdYXXutZugLVIQVq/NHEu09XXdcE1WNeu4I4pCbE4gYV1WYKqDgxdwC7J+9G4SAil1o
-	rSEWncMjOeiIioMiTCC6Wzaq3blRth/z17C4cegbADRctnJrykvcJ8qpNkN1d91tadPd72EhpKs
-	Mz/RDIi1H+xwlP42OZw99tTrXFcbab/xNyPP9q++5cBCLEcFTCUwBcKh3R2Q7hK7JKaf0TzFH/g
-	KwtNYLBl7fe3RJGAKpuWfiTqAgaihATt3giLryN6hIDXd9RhDE6tUGikc3MfSutrGgckVzfp/cl
-	6vnBEmucrV+uGSIxrLYHQ8yWxcFCIhJsIzPX8chui/U5e8IDdErojVbEF4DsGqtfR/lqVKYBTLC
-	EYXQnVlQWjJK8mJDl6Nc9MNlSehJ+ofs9kB976BAAuNOyLIq3o7deBW6uXRah7CjYWOFnPDvNvV
-	4jjz4/IfyFZFNbBSQ9RKQksK03d3EPw5ZoI7ZlkAHEx2wFimfHoiG6Ot4JtpUYOhuWqZ741XMuQ
-	pMNFrV8Qogxrh5phXGRbM2TzKLEzYCiiNma2+7XvpVfCqjkroQcxac6JRIQlmKJMgJqhU1e36pl
-	2r5LyVg==
-X-Received: by 2002:a67:fe57:0:b0:7da:daa1:45f1 with SMTP id ada2fe7eead31-7dadaa14c52mr1087289137.13.1796315106874;
-        Thu, 03 Dec 2026 08:25:06 -0800 (PST)
+        bh=gwvbDCtDdIids+vknKgCMbnw5ePitdxjm61wGvTABuE=;
+        b=oE7kPEeBWG3gDXqL/1WSotRdXVnz+s05QLFsnbMKwQNEUwjkV/xPEew/fjZc8ylftx
+         Su2vHnvOEizk73pPUlCtoK+gNKnzMbM3inVNc/1d0SwMe3XPWvA7a3woEu5dDmxdlZ+6
+         a4EVrJJORUv36E8thVBZ/dT/hspAv17b5wff9FFdFV5zzUdxeG/4JSxX0F+xA/zqg+ay
+         MzERLwOKpjV7znWIoLGlcqG08RXX8A6RvupAFFM8zRP7wE05cmzoZqXDKpUb3Zi7tnBs
+         cV//GKyqnbVJeFZBk6LTXCyAMguAe4aEBWEP2dI5vnDEnHg2eE1f/Xfsh2zsPZxj5AGk
+         yakA==
+X-Forwarded-Encrypted: i=1; AL+hErFGfLOwIR1s/zCTQe7veAF6wFytacmTc7BgPYnrrFLl+Z56Opx6AnIKuJd8xnUgBoYr5lJgA9kLRYE8pq2yslLV@lists.infradead.org
+X-Gm-Message-State: APuU4Z9tLBEmMA2jOdNPRM6/gatTlKWzb1MKaSZCerOxjMMRqfXj/vam
+	1UfCZnZPXBchf4sbd/wLsa+TOKAsYEbHmjQvaP230xMfxadPfJmPrqVc
+X-Gm-Gg: AZFdTZcAGQkexErpv1Xtz+qLptv3JwnIF/1OUqk2B8RIsW14fgI19kejjCgXuZW6ct8
+	S5/W8SBUWmDtHfs22oIph3AA7X8KtYEIMIiWUwerD0q4xYlFySkzK7N3xtC64Li/PjyVAaNfdZh
+	f8dgwachjXDvTOlFbg9NQT4IdR/ZGqdvx3Ekjgwx8Qmj8agA4ZNFUHgn4uXEGvKv4NFZktmqlU6
+	I3ym3zT67ixUvMURWGzsKylzmMfB/t49jXSDfZRJR9wprMN/OYKzImSbTM/T46f8VnROSK9trf/
+	AMf9ZGPx/S4KlxZWDHI5mLrXBGO8GBzWEQ1EycmimZf9iUbUTvDyZqK2kJJElku9jIBKNRucLOV
+	nirjTpApGQvz2tGimKPt68kL0NYMzkqhutVJA/gElJbW4ekDxrcwFRT9FcaYu6lrRMwBh/ElzEt
+	BlNLft0b2HeiSSi+ur89GL5c/KNETBEKWaLGytd+TAphBPuwOfqkcvPZ124gVut1SZiXVTDviXY
+	YXUsI/0S5ZRcCzWW2sxo324Vj3L4D3owU+QfC3F9RQPzB/vU991kQa9UnpyeGRv/FsWaDr/ZbNX
+	VYX19689pk9gbczjxCXPADLIrrEPnyIksHL+7Eu2C1Tqbkl/08+gdRktLhC1eSh/lmFs1nKgzIG
+	7dqBF
+X-Received: by 2002:a05:6122:4690:b0:5ea:bda1:7689 with SMTP id 71dfb90a1353d-5ee8af0b00fmr32000492e0c.4.1796315111826;
+        Thu, 03 Dec 2026 08:25:11 -0800 (PST)
 Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7d784b3sm43632732137.2.2026.12.03.08.25.04
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b5cd7c8sm43132067e0c.11.2026.12.03.08.25.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:25:06 -0800 (PST)
+        Thu, 03 Dec 2026 08:25:11 -0800 (PST)
 From: Enzo Adriano <enzo.adriano.code@gmail.com>
 To: andre.przywara@arm.com,
 	robh@kernel.org,
@@ -97,9 +97,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	Norman Herms <dockseed@proton.me>,
 	Daniel Golle <daniel@makrotopia.org>,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v7 2/5] arm64: dts: allwinner: add A733 SoC description
-Date: Thu,  3 Dec 2026 11:25:03 -0500
-Message-ID: <20261203-a733-cubie-a7s-dt-v7-2@gmail.com>
+Subject: [PATCH v7 3/5] arm64: dts: allwinner: add Radxa Cubie A7S board
+Date: Thu,  3 Dec 2026 11:25:09 -0500
+Message-ID: <20261203-a733-cubie-a7s-dt-v7-3@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
 References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
@@ -107,8 +107,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_082508_496695_A10A071B 
-X-CRM114-Status: GOOD (  15.50  )
+X-CRM114-CacheID: sfid-20261203_082513_318430_4A71CE31 
+X-CRM114-Status: GOOD (  19.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,739 +120,422 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Allwinner A733 combines six Cortex-A55 and two Cortex-A76 cores.
-Add the common device tree for the first Cubie A7A, A7S and A7Z board
-DTS files. Describe the CPUs, PSCI, architectural timers, GIC, RTC,
-main and always-on clock/reset and pin controllers, UART, I2C and
-MMC. The preceding revision booted on the A7S and A7Z.
+Enable the serial console, PMIC and microSD slot for initial Cubie A7S
+bring-up with vendor firmware, using the new common A733 description.
+Describe the oscillator inputs and power tree using the Radxa A7S
+v1.10 schematic, sheets 4, 7 and 8. Keep the boot-critical supplies
+enabled. Sheet 4 shows VCC5V0_SYS feeding DCIN and the PMIC PS output
+feeding the buck inputs and UP11. Set DCDC9 to 1.240 V, the boot
+firmware selector read back on the board for the ELDO input. Keep
+ELDO1, the LPDDR5 VDD2L supply, enabled within 0.87-1.12 V. This
+covers the VDD2L range in LPDDR5 datasheets and the 1.075 V and
+1.10 V left by the two boot loaders seen on this board.
 
-The A7S schematic, sheets 7 and 16, shows the EEPROM wired to I2C0
-on PG8/PG9. Use mux 6 as documented in the A733 Datasheet v1.00,
-section 4.2.6, table 4-36. The A7A schematic shows the external RTC
-on S_TWI1. Add its R-I2C1 pin group on PL12/PL13, mux 3. The MMC2
-group includes the eMMC data strobe and reset on PC0 and PC1, function
-3 in the A733 User Manual v1.00, table 18-30, as on the A523.
+Use the Radxa 5.15 BSP CPU and GPU OPP envelopes for DCDC3/5 and
+DCDC4. Use its regulator readback for DCDC2, BLDO1, DLDO1 and ELDO6,
+consistent with sheets 4 and 8 and the VCC-MCSI entry in the A733
+datasheet.
 
-The GIC maintenance PPI 9 and ARMv8.2 EL2 virtual-timer PPI 12 follow
-the A733 User Manual v1.00, section 12.2.3. The GICD/GICR/ITS windows
-and noncoherent attributes follow Andre Przywara's A733 reference
-and the A523 precedent. The CPUX interconnect diagram in section
-5.1.2 supports the noncoherency inference. Leave the ITS disabled
-pending clock/reset and MSI integration.
+Allow 0.50-0.60 V on DCDC6, covering the 0.50 V LPDDR5 and 0.60 V
+LPDDR4X VDDQ options on sheet 5. Allow 1.05-1.12 V on DCDC7,
+covering LPDDR5 VDD2H at 1.05 V, the 1.10 V DRAM rail shown on
+sheets 4 and 5 and the 1.12 V that Radxa's boot0 programs. The BSP
+readback was 0.56 V and 1.08 V, respectively. Both fall inside the
+bounds, so those selector values can be kept after DRAM training.
+Set the LVDS0 supply to 1.8 V per the A733 Datasheet v1.00, table 5-2,
+and leave its enable under consumer control. Omit the unused UFS and
+codec regulator nodes (schematic sheets 4 and 6).
 
-Describe the single DynamIQ cluster shown in section 5.1.2, figure
-5-1, in the cpu-map, and leave the cache nodes for later. Partition
-PPI 7 (section 12.2.3, table 12-1) between the Cortex-A55 and
-Cortex-A76 PMUs so each probes its own core type. Defer
-capacity-dmips-mhz until it is measured on A733.
+Use SWOUT2 for the card and the Port F VCC-IO path (sheets 4, 7 and
+13). Its consumers, the pin banks and the card, keep it enabled.
+Firmware must select the 3.3 V PF path for use with MMC0. CLDO5
+supplies the separate 1.8 V input. The controller uses fixed
+signalling with no VQMMC regulator and advertises no UHS modes.
+Describe the active-high card-detect line on PF6 and its pull-down.
 
-Link: https://gist.githubusercontent.com/apritzel/60fd7379b9560a15b8b352986b69d39f/raw/efd9cdf8f26ba5b0c7e138f093af44a1cf322469/sun60i-a733.dts
-Link: https://lore.kernel.org/r/20261126172253.1097838-2-andre.przywara@arm.com
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com> # Radxa Cubie A7Z V1.11
+Add the PM2 power and PJ26 status LEDs, and the BL24C16F on I2C0 as
+shown on sheets 7 and 16. The EEPROM is at 0x50 in Radxa's 5.15 DT.
+PC7 drives an inverter that pulls the EEPROM's write-protect pin low.
+Mark the EEPROM read-only, since it holds Radxa's factory data.
+
+Keep ALDO1 always on for Port L, which powers the PMIC's own bus.
+Omit the Port L supply phandle, as on the Cubie A5E: requesting
+it would require the PMIC regulator before the PMIC can be reached.
+The A733 pinctrl voltage-mode fix is required for the bank supply
+connections.
+
+Link: https://dl.radxa.com/cubie/a7s/hw/radxa_cubie_a7s_schematic_v1.10.pdf
+Link: https://github.com/radxa/allwinner-device/blob/6d911d1582dcccdb5a4c38be8d3c1ee851019795/configs/cubie_a7s/linux-5.15/board.dts#L372-L384
 Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
-Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
-Co-developed-by: Andre Przywara <andre.przywara@arm.com>
-Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
 ---
 Changes in v7:
-- Put device_type first in the CPU nodes and allwinner,pinmux after
-  the generic pin properties.
-- Add the eMMC data strobe and reset, PC0 and PC1, to the MMC2 group.
-  No board enables MMC2 yet.
-- Say that the cpu-map describes the single cluster; there are no
-  cache nodes yet.
-- Add Alastair's Tested-by from v6.
+- Constrain ELDO1 (VDD2L) to 0.87-1.12 V and raise the DCDC7 maximum to
+  1.12 V, the value Radxa's boot0 programs.
+- Drop no-1-8-v and the status LED trigger, and mark the EEPROM
+  read-only.
+- Drop regulator-always-on from the fixed regulators and SWOUT2; the
+  pin banks and the card hold SWOUT2.
+- Move clock-osc32k after chosen, add the PF6 comment, use
+  interrupts-extended for the PMIC and drop unused labels.
+- Carry Norman's Tested-by from v6; the rails he read back are inside
+  the new bounds.
 
- .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 ++++++++++++++++++
- 1 file changed, 671 insertions(+)
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+ arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 328 ++++++++++++++++++
+ 2 files changed, 329 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+index da39f02252d4..9d1e740ff19e 100644
+--- a/arch/arm64/boot/dts/allwinner/Makefile
++++ b/arch/arm64/boot/dts/allwinner/Makefile
+@@ -69,3 +69,4 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
++dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
 new file mode 100644
-index 000000000000..63f5322cce88
+index 000000000000..9f7100617038
 --- /dev/null
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -0,0 +1,671 @@
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+@@ -0,0 +1,328 @@
 +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++/dts-v1/;
 +
-+#include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-+#include <dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h>
-+#include <dt-bindings/clock/sun6i-rtc.h>
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-+#include <dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h>
++#include "sun60i-a733.dtsi"
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/leds/common.h>
 +
 +/ {
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+	interrupt-parent = <&gic>;
++	model = "Radxa Cubie A7S";
++	compatible = "radxa,cubie-a7s", "allwinner,sun60i-a733";
 +
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu1>;
-+				};
-+
-+				core2 {
-+					cpu = <&cpu2>;
-+				};
-+
-+				core3 {
-+					cpu = <&cpu3>;
-+				};
-+
-+				core4 {
-+					cpu = <&cpu4>;
-+				};
-+
-+				core5 {
-+					cpu = <&cpu5>;
-+				};
-+
-+				core6 {
-+					cpu = <&cpu6>;
-+				};
-+
-+				core7 {
-+					cpu = <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x0>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu2: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu3: cpu@300 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x300>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu4: cpu@400 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x400>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu5: cpu@500 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x500>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu6: cpu@600 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a76";
-+			reg = <0x600>;
-+			enable-method = "psci";
-+		};
-+
-+		cpu7: cpu@700 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a76";
-+			reg = <0x700>;
-+			enable-method = "psci";
-+		};
++	aliases {
++		serial0 = &uart0;
 +	};
 +
-+	hosc: clock-hosc {
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	osc32k: clock-osc32k {
 +		compatible = "fixed-clock";
 +		#clock-cells = <0>;
++		clock-frequency = <32768>;
 +	};
 +
-+	pmu-a55 {
-+		compatible = "arm,cortex-a55-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_a55>;
-+	};
++	leds {
++		compatible = "gpio-leds";
 +
-+	pmu-a76 {
-+		compatible = "arm,cortex-a76-pmu";
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_a76>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-0.2";
-+		method = "smc";
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 12 IRQ_TYPE_LEVEL_HIGH 0>;
-+		arm,no-tick-in-suspend;
-+	};
-+
-+	soc@0 {
-+		compatible = "simple-bus";
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges = <0x0 0x0 0x0 0x40000000>;
-+
-+		pio: pinctrl@2000000 {
-+			compatible = "allwinner,sun60i-a733-pinctrl";
-+			reg = <0x02000000 0x800>;
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 79 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 81 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 87 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_APB1>, <&hosc>, <&rtc CLK_OSC32K>;
-+			clock-names = "apb", "hosc", "losc";
-+			gpio-controller;
-+			#gpio-cells = <3>;
-+			interrupt-controller;
-+			#interrupt-cells = <3>;
-+
-+			/omit-if-no-ref/
-+			i2c0_pg_pins: i2c0-pg-pins {
-+				pins = "PG8", "PG9";
-+				function = "i2c0";
-+				allwinner,pinmux = <6>;
-+			};
-+
-+			mmc0_pins: mmc0-pins {
-+				pins = "PF0", "PF1", "PF2", "PF3", "PF4", "PF5";
-+				function = "mmc0";
-+				drive-strength = <30>;
-+				bias-pull-up;
-+				allwinner,pinmux = <2>;
-+			};
-+
-+			mmc1_pins: mmc1-pins {
-+				pins = "PG0", "PG1", "PG2", "PG3", "PG4", "PG5";
-+				function = "mmc1";
-+				drive-strength = <30>;
-+				bias-pull-up;
-+				allwinner,pinmux = <2>;
-+			};
-+
-+			mmc2_pins: mmc2-pins {
-+				pins = "PC0", "PC1", "PC5", "PC6", "PC8", "PC9",
-+				       "PC10", "PC11", "PC13", "PC14", "PC15", "PC16";
-+				function = "mmc2";
-+				drive-strength = <30>;
-+				bias-pull-up;
-+				allwinner,pinmux = <3>;
-+			};
-+
-+			uart0_pb_pins: uart0-pb-pins {
-+				pins = "PB9", "PB10";
-+				function = "uart0";
-+				allwinner,pinmux = <2>;
-+			};
++		power-led {
++			function = LED_FUNCTION_POWER;
++			color = <LED_COLOR_ID_GREEN>;
++			gpios = <&r_pio 1 2 GPIO_ACTIVE_HIGH>; /* PM2 */
++			default-state = "on";
 +		};
 +
-+		ccu: clock-controller@2002000 {
-+			compatible = "allwinner,sun60i-a733-ccu";
-+			reg = <0x02002000 0x2000>;
-+			clocks = <&hosc>, <&rtc CLK_OSC32K>, <&rtc CLK_IOSC>,
-+				 <&rtc CLK_OSC32K_FANOUT>;
-+			clock-names = "hosc", "losc", "iosc", "losc-fanout";
-+			#clock-cells = <1>;
-+			#reset-cells = <1>;
-+		};
-+
-+		uart0: serial@2500000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02500000 0x400>;
-+			interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART0>;
-+			resets = <&ccu RST_BUS_UART0>;
-+			status = "disabled";
-+		};
-+
-+		uart1: serial@2501000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02501000 0x400>;
-+			interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART1>;
-+			resets = <&ccu RST_BUS_UART1>;
-+			status = "disabled";
-+		};
-+
-+		uart2: serial@2502000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02502000 0x400>;
-+			interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART2>;
-+			resets = <&ccu RST_BUS_UART2>;
-+			status = "disabled";
-+		};
-+
-+		uart3: serial@2503000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02503000 0x400>;
-+			interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART3>;
-+			resets = <&ccu RST_BUS_UART3>;
-+			status = "disabled";
-+		};
-+
-+		uart4: serial@2504000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02504000 0x400>;
-+			interrupts = <GIC_SPI 6 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART4>;
-+			resets = <&ccu RST_BUS_UART4>;
-+			status = "disabled";
-+		};
-+
-+		uart5: serial@2505000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02505000 0x400>;
-+			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART5>;
-+			resets = <&ccu RST_BUS_UART5>;
-+			status = "disabled";
-+		};
-+
-+		uart6: serial@2506000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x02506000 0x400>;
-+			interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&ccu CLK_BUS_UART6>;
-+			resets = <&ccu RST_BUS_UART6>;
-+			status = "disabled";
-+		};
-+
-+		i2c0: i2c@2510000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02510000 0x400>;
-+			interrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C0>;
-+			resets = <&ccu RST_BUS_I2C0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c1: i2c@2511000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02511000 0x400>;
-+			interrupts = <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C1>;
-+			resets = <&ccu RST_BUS_I2C1>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c2: i2c@2512000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02512000 0x400>;
-+			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C2>;
-+			resets = <&ccu RST_BUS_I2C2>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c3: i2c@2513000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02513000 0x400>;
-+			interrupts = <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C3>;
-+			resets = <&ccu RST_BUS_I2C3>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c4: i2c@2514000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02514000 0x400>;
-+			interrupts = <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C4>;
-+			resets = <&ccu RST_BUS_I2C4>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c5: i2c@2515000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02515000 0x400>;
-+			interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C5>;
-+			resets = <&ccu RST_BUS_I2C5>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c6: i2c@2516000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02516000 0x400>;
-+			interrupts = <GIC_SPI 17 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C6>;
-+			resets = <&ccu RST_BUS_I2C6>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c7: i2c@2517000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02517000 0x400>;
-+			interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C7>;
-+			resets = <&ccu RST_BUS_I2C7>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c8: i2c@2518000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02518000 0x400>;
-+			interrupts = <GIC_SPI 19 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C8>;
-+			resets = <&ccu RST_BUS_I2C8>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c9: i2c@2519000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x02519000 0x400>;
-+			interrupts = <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C9>;
-+			resets = <&ccu RST_BUS_I2C9>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c10: i2c@251a000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x0251a000 0x400>;
-+			interrupts = <GIC_SPI 21 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C10>;
-+			resets = <&ccu RST_BUS_I2C10>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c11: i2c@251b000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x0251b000 0x400>;
-+			interrupts = <GIC_SPI 22 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C11>;
-+			resets = <&ccu RST_BUS_I2C11>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		i2c12: i2c@251c000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x0251c000 0x400>;
-+			interrupts = <GIC_SPI 23 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_I2C12>;
-+			resets = <&ccu RST_BUS_I2C12>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		gic: interrupt-controller@3400000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+			dma-noncoherent;
-+			interrupt-controller;
-+			#interrupt-cells = <4>;
-+			#address-cells = <1>;
-+			#size-cells = <1>;
-+			ranges;
-+
-+			its: msi-controller@3440000 {
-+				compatible = "arm,gic-v3-its";
-+				reg = <0x03440000 0x20000>;
-+				msi-controller;
-+				#msi-cells = <1>;
-+				dma-noncoherent;
-+				status = "disabled";
-+			};
-+
-+			ppi-partitions {
-+				ppi_a55: interrupt-partition-0 {
-+					affinity = <&cpu0 &cpu1 &cpu2 &cpu3 &cpu4 &cpu5>;
-+				};
-+
-+				ppi_a76: interrupt-partition-1 {
-+					affinity = <&cpu6 &cpu7>;
-+				};
-+			};
-+		};
-+
-+		mmc0: mmc@4020000 {
-+			compatible = "allwinner,sun60i-a733-mmc",
-+				     "allwinner,sun20i-d1-mmc";
-+			reg = <0x04020000 0x1000>;
-+			interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_MMC0>, <&ccu CLK_MMC0>;
-+			clock-names = "ahb", "mmc";
-+			resets = <&ccu RST_BUS_MMC0>;
-+			reset-names = "ahb";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&mmc0_pins>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		mmc1: mmc@4021000 {
-+			compatible = "allwinner,sun60i-a733-mmc",
-+				     "allwinner,sun20i-d1-mmc";
-+			reg = <0x04021000 0x1000>;
-+			interrupts = <GIC_SPI 162 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_MMC1>, <&ccu CLK_MMC1>;
-+			clock-names = "ahb", "mmc";
-+			resets = <&ccu RST_BUS_MMC1>;
-+			reset-names = "ahb";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&mmc1_pins>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		mmc2: mmc@4022000 {
-+			compatible = "allwinner,sun60i-a733-mmc",
-+				     "allwinner,sun20i-d1-mmc";
-+			reg = <0x04022000 0x1000>;
-+			interrupts = <GIC_SPI 163 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_MMC2>, <&ccu CLK_MMC2>;
-+			clock-names = "ahb", "mmc";
-+			resets = <&ccu RST_BUS_MMC2>;
-+			reset-names = "ahb";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&mmc2_pins>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		r_ccu: clock-controller@7010000 {
-+			compatible = "allwinner,sun60i-a733-r-ccu";
-+			reg = <0x07010000 0x250>;
-+			clocks = <&hosc>, <&rtc CLK_OSC32K>, <&rtc CLK_IOSC>,
-+				 <&ccu CLK_SYS_24M>, <&ccu CLK_PLL_PERIPH0_200M>,
-+				 <&ccu CLK_PLL_PERIPH0_300M>,
-+				 <&ccu CLK_PLL_PERIPH1_300M>;
-+			clock-names = "hosc", "losc", "iosc", "sys-24m",
-+				      "pll-periph0-200m", "pll-periph0-300m",
-+				      "pll-periph1-300m";
-+			#clock-cells = <1>;
-+			#reset-cells = <1>;
-+		};
-+
-+		nmi_intc: interrupt-controller@7010320 {
-+			compatible = "allwinner,sun60i-a733-nmi",
-+				     "allwinner,sun55i-a523-nmi";
-+			reg = <0x07010320 0xc>;
-+			interrupts = <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH 0>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		r_pio: pinctrl@7025000 {
-+			compatible = "allwinner,sun60i-a733-r-pinctrl";
-+			reg = <0x07025000 0x800>;
-+			interrupts = <GIC_SPI 198 IRQ_TYPE_LEVEL_HIGH 0>,
-+				     <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&r_ccu CLK_R_APB0>, <&hosc>, <&rtc CLK_OSC32K>;
-+			clock-names = "apb", "hosc", "losc";
-+			gpio-controller;
-+			#gpio-cells = <3>;
-+			interrupt-controller;
-+			#interrupt-cells = <3>;
-+
-+			r_i2c0_pl_pins: r-i2c0-pl-pins {
-+				pins = "PL0", "PL1";
-+				function = "r_i2c0";
-+				allwinner,pinmux = <2>;
-+			};
-+
-+			/omit-if-no-ref/
-+			r_i2c1_pl_pins: r-i2c1-pl-pins {
-+				pins = "PL12", "PL13";
-+				function = "r_i2c1";
-+				allwinner,pinmux = <3>;
-+			};
-+		};
-+
-+		r_uart0: serial@7080000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x07080000 0x400>;
-+			interrupts = <GIC_SPI 201 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&r_ccu CLK_BUS_R_UART0>;
-+			resets = <&r_ccu RST_BUS_R_UART0>;
-+			status = "disabled";
-+		};
-+
-+		r_uart1: serial@7081000 {
-+			compatible = "allwinner,sun60i-a733-uart",
-+				     "snps,dw-apb-uart";
-+			reg = <0x07081000 0x400>;
-+			interrupts = <GIC_SPI 202 IRQ_TYPE_LEVEL_HIGH 0>;
-+			reg-shift = <2>;
-+			reg-io-width = <4>;
-+			clocks = <&r_ccu CLK_BUS_R_UART1>;
-+			resets = <&r_ccu RST_BUS_R_UART1>;
-+			status = "disabled";
-+		};
-+
-+		r_i2c0: i2c@7083000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x07083000 0x400>;
-+			interrupts = <GIC_SPI 203 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&r_ccu CLK_BUS_R_I2C0>;
-+			resets = <&r_ccu RST_BUS_R_I2C0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		r_i2c1: i2c@7084000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x07084000 0x400>;
-+			interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&r_ccu CLK_BUS_R_I2C1>;
-+			resets = <&r_ccu RST_BUS_R_I2C1>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		r_i2c2: i2c@7085000 {
-+			compatible = "allwinner,sun60i-a733-i2c",
-+				     "allwinner,sun8i-v536-i2c",
-+				     "allwinner,sun6i-a31-i2c";
-+			reg = <0x07085000 0x400>;
-+			interrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&r_ccu CLK_BUS_R_I2C2>;
-+			resets = <&r_ccu RST_BUS_R_I2C2>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			status = "disabled";
-+		};
-+
-+		rtc: rtc@7090000 {
-+			compatible = "allwinner,sun60i-a733-rtc",
-+				     "allwinner,sun50i-r329-rtc";
-+			reg = <0x07090000 0x400>;
-+			interrupts = <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>;
-+			clock-names = "bus", "hosc", "ahb";
-+			#clock-cells = <1>;
++		status-led {
++			function = LED_FUNCTION_STATUS;
++			color = <LED_COLOR_ID_BLUE>;
++			gpios = <&pio 9 26 GPIO_ACTIVE_HIGH>; /* PJ26 */
 +		};
 +	};
++
++	reg_ldo_input: regulator-ldo2v5-input {
++		compatible = "regulator-fixed";
++		regulator-name = "ldo2v5-input";
++		regulator-min-microvolt = <2400000>;
++		regulator-max-microvolt = <2400000>;
++		vin-supply = <&reg_ps>;
++	};
++
++	/* AXP318W PS output, routed back to the PMIC and to UP11. */
++	reg_ps: regulator-ps-output {
++		compatible = "regulator-fixed";
++		regulator-name = "ps-output";
++		vin-supply = <&reg_vcc5v0_sys>;
++	};
++
++	reg_vcc5v0_sys: regulator-vcc5v0-sys {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc5v0-sys";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++	};
++};
++
++&cpu0 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu1 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu2 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu3 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu4 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu5 {
++	cpu-supply = <&reg_dcdc5>;
++};
++
++&cpu6 {
++	cpu-supply = <&reg_dcdc3>;
++};
++
++&cpu7 {
++	cpu-supply = <&reg_dcdc3>;
++};
++
++&hosc {
++	clock-frequency = <26000000>;
++};
++
++&i2c0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&i2c0_pg_pins>;
++	status = "okay";
++
++	eeprom@50 {
++		compatible = "belling,bl24c16f", "atmel,24c16";
++		reg = <0x50>;
++		pagesize = <16>;
++		vcc-supply = <&reg_aldo1>;
++		read-only;
++		wp-gpios = <&pio 2 7 GPIO_ACTIVE_LOW>; /* PC7 via Q2 */
++	};
++};
++
++&mmc0 {
++	bus-width = <4>;
++	cap-mmc-highspeed;
++	cap-sd-highspeed;
++	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>; /* PF6 */
++	disable-wp;
++	vmmc-supply = <&reg_swout2>;
++	status = "okay";
++};
++
++&pio {
++	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
++	vcc-pc-supply = <&reg_cldo5>;
++	vcc-pd-supply = <&reg_swout1>;
++	vcc-pe-supply = <&reg_bldo1>;
++	/* PF uses VCC-IO at 3.3 V, with CLDO5 as the 1.8 V input. */
++	vcc-pf-supply = <&reg_swout2>;
++	vcc-pg-supply = <&reg_aldo1>;
++	vcc-ph-supply = <&reg_swout2>;
++	vcc-pj-supply = <&reg_swout1>;
++	vcc-pk-supply = <&reg_bldo1>;
++};
++
++&r_i2c0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&r_i2c0_pl_pins>;
++	status = "okay";
++
++	pmic@36 {
++		compatible = "x-powers,axp318w";
++		reg = <0x36>;
++		interrupts-extended = <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
++		interrupt-controller;
++		#interrupt-cells = <1>;
++		aldo156in-supply = <&reg_ps>;
++		aldo234in-supply = <&reg_aldo1>;
++		bldoin-supply = <&reg_ldo_input>;
++		cldoin-supply = <&reg_ldo_input>;
++		dldoin-supply = <&reg_ps>;
++		eldoin-supply = <&reg_dcdc9>;
++		ips-supply = <&reg_ps>;
++		vin19-supply = <&reg_ps>;
++		vin23-supply = <&reg_ps>;
++		vin45-supply = <&reg_ps>;
++		vin678-supply = <&reg_ps>;
++
++		regulators {
++			reg_aldo1: aldo1 {
++				/* Port L powers the PMIC's own I2C bus. */
++				regulator-name = "vcc-pl";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-always-on;
++			};
++
++			reg_bldo1: bldo1 {
++				regulator-name = "vcc-pe-pk-mcsi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			bldo2 {
++				regulator-name = "vcc-lvds0";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			cldo1 {
++				regulator-name = "vdd18-lpddr";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			cldo2 {
++				regulator-name = "vcc18-hdmi";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			cldo3 {
++				regulator-name = "vcc-pll-dram";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			reg_cldo5: cldo5 {
++				regulator-name = "vcc18-pc-comb0";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++			};
++
++			dcdc1 {
++				/* Board 3.3 V loads and the SWOUT1/2 input. */
++				regulator-name = "vcc-3v3";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-always-on;
++			};
++
++			dcdc2 {
++				/* System and DRAM core/PHY supply. */
++				regulator-name = "vdd-sys";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <800000>;
++				regulator-always-on;
++			};
++
++			reg_dcdc3: dcdc3 {
++				/* Powers the running Cortex-A76 CPUs. */
++				regulator-name = "vdd-cpub";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1050000>;
++				regulator-always-on;
++			};
++
++			dcdc4 {
++				regulator-name = "vdd-gpu";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <960000>;
++			};
++
++			reg_dcdc5: dcdc5 {
++				/* Powers the running Cortex-A55 CPUs. */
++				regulator-name = "vdd-cpul";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1050000>;
++				regulator-always-on;
++			};
++
++			dcdc6 {
++				/* DRAM PHY and LPDDR4X/LPDDR5 VDDQ (via RP15). */
++				regulator-name = "vcc-draml";
++				regulator-min-microvolt = <500000>;
++				regulator-max-microvolt = <600000>;
++				regulator-always-on;
++			};
++
++			dcdc7 {
++				/* DRAM PHY and LPDDR5 VDD2H (VCC-DRAM). */
++				regulator-name = "vcc-dram";
++				regulator-min-microvolt = <1050000>;
++				regulator-max-microvolt = <1120000>;
++				regulator-always-on;
++			};
++
++			reg_dcdc9: dcdc9 {
++				regulator-name = "eldo-input";
++				regulator-min-microvolt = <1240000>;
++				regulator-max-microvolt = <1240000>;
++			};
++
++			dldo1 {
++				/* SoC eFuse supply has no SID regulator consumer. */
++				regulator-name = "vcc-efuse";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			eldo1 {
++				regulator-name = "vdd2l-lpddr";
++				regulator-min-microvolt = <870000>;
++				regulator-max-microvolt = <1120000>;
++				regulator-always-on;
++			};
++
++			eldo6 {
++				/* Standby CPU and USB supply. */
++				regulator-name = "vdd-cpus";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <800000>;
++				regulator-always-on;
++			};
++
++			rtc-ldo {
++				regulator-name = "vcc-rtc";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-always-on;
++			};
++
++			reg_swout1: swout1 {
++				regulator-name = "vcc33-lcd";
++			};
++
++			reg_swout2: swout2 {
++				/* VCC-IO to the GPIO headers and microSD. */
++				regulator-name = "vcc-io-card";
++			};
++		};
++	};
++};
++
++&r_pio {
++	/* PL powers the PMIC bus itself; firmware must keep ALDO1 enabled. */
++	vcc-pm-supply = <&reg_aldo1>;
++};
++
++&rtc {
++	clocks = <&r_ccu CLK_BUS_R_RTC>, <&hosc>, <&r_ccu CLK_R_AHB>,
++		 <&osc32k>;
++	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0_pb_pins>;
++	status = "okay";
 +};
 -- 
 2.53.0
