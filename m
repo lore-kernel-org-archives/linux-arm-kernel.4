@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CE8606A6BA
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 21:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18069606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 21:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xpYlUcwD;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=RScnBT9x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aou/9DdL;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=iZvJxHEF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
@@ -14,122 +14,126 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=; b=xpYlUcwDvBMxJdMhnZF11wUVWA
-	PwTsFv9vuedJqH2tvAqG/IgXturspMvEkPkZlScn0cUoXhVuf5toSM9oPYOEy7IqqXvyu6pM6r60O
-	/K4dv/f/qOxT6OBHKqYsqyDT+UNIujJMQguM6GOq2JgRA+Fm+lkaNAtzEKYDKJSGbEX8RSX7VFSPn
-	5wwaw2AG/LWocGwaHnclT9JEEdg3ATJ9hz7JgnFLnDCjXXkYx6dDutjWmD1LNC1M0wXJIraH9+FRz
-	hSx3zE61yp7LFMkowiFg5E/VxcRj3ioQcPNeCxP8yuo7dYjQgOyZUIEkJv37qQADKG7A0y+ZTiTmV
-	fYXnmQyA==;
+	bh=HBpLM4PaopvP6TBZrf+fr7LRuhDosa7fhI29C02izO4=; b=aou/9DdLj92pFgYfXvPgrrmajm
+	4kXmaNV2w5VJkr2IYx2wtRJy2+Hhp/bpvxLRWXGsRfAZucy6pFl/HqpjXq/hVso97Q8x+2xBHK+xW
+	zHePs29AOPTFYVKzMjVU55XLk3tl2gukbBXJszkaf8B6lMXb3Bg8F0FW4+yDPVsr6wThEhcmtQH6I
+	LTt8T9mYfxswegZAkKfuM52mObPuF8n/n1UnILDpUHFjuz7D8d9Xxvl/YLTQtUNDOFQBm8BX9TJxS
+	mVZdIhzZaiE/UM9IPs5AJrZgg5tRq0B3kEocFnmcaRmToM04xfSVy7BPaFnhUc82330whovhM2ERt
+	3h/uHNsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZEj6-0000000G2oV-3Myl;
-	Thu, 03 Dec 2026 21:52:28 +0000
+	id 1xZEkk-0000000G37K-05TK;
+	Thu, 03 Dec 2026 21:54:10 +0000
 Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZEj1-0000000G2nl-3l77
+	id 1xZEkg-0000000G36L-0aer
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 21:52:26 +0000
+	Thu, 03 Dec 2026 21:54:08 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iyMUPkxW675c62CIKD/BEZmjt/UMAbFN3WpyH5Im6ruzlvq2lmrv1mzlcBO/jY25XESBQD3cinr5xRfF3FpDqyAep7lBTydMdzH+LbWkAzA8IOcst8IDSpdEQDFUjJMhuJavJ5XXi1J+NjT7IDXZrk9qZur44yO2jCZ34XHorHMKwnmBGyPrIZRUTeEr75oz5uf7r452JQXHmVyxhAqC3/4df58WETzYttzLtpe13oXlYJtdg+0zYN8Ful7HVNYzUrdGUuT9u0SRoNA+4wM0A2da8u3gfzZKC1MgWE0VCAAtBpVXxhQtxiavd6sN9BAhd1rOn8Ohs4LJnWZLFnXITA==
+ b=tiR3MuFkSSI8OY9XM08OEK75bYUkxNx7ayAsk9zi6c2EnSD735t/E+roUpStJPMzrWtPVj/jMjkxH4ar/bU28edNCT9aecvzUE4SzojzBQ/5gZGg7Q8CxouAOy1L95vynKwr7Uq+AyptOGEjph1DLDKIH4E9cQBJeHBYfxZ+MizQzjFL85Grn4XRWi+XDCEB6+ldmGMyiPiOobZ6KuwsmTahjffQFJ1MxE/mogm63BgKZPjspxknmVIqLvXCaQ1LUJYUWzdSmTVPpOyj0pRCvVInl6E+YGPVTs5OP1v6Lgzyu4IGgHCtyhQufMXrXzwqA9JB2IFjWCgktDqSRX2mfQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
- b=TjvqMb8tAcnIXMBrKVz6HvAMKTxXqWFvXViQ5E24SD4JQ0gDfdyyRBrm4eFlL3VJx6JgP6hPhWZV7WvjhX7TlTJ1N6Fg50IbgfjyXCiiNBIOYbq+Jq55yrCZdpm4FCRsbU/c2ZoS232rw5+N9P8HgAVqiuA+0JbQwU8TPD3UFgkx3NuAE2nWQV4FlbueTWwTefcZxq4tmsHHIpWvwaEzg58LQFdBxeSnM30nwo4HvTXjgHL7itrUqMEYozP+VKCRZyMyyDcS9m4eK9v6C+pbDF7I4awsAv9pNLmu5KJu3JKYgXbXxUHoLinD8U6GuboxEDWBB5dOYjnEakS7ilr3HQ==
+ bh=HBpLM4PaopvP6TBZrf+fr7LRuhDosa7fhI29C02izO4=;
+ b=Rakut0Uly2/y5tVSaRuV1VsMofhMdrOf8mB/yTdI0agyrSWXMQbgNXyRwkceozi1XHFfj2bSh8OPO1W4JZg/sWbxO7UK3zPCXquDcZk92v62jlpmPRnSL6u7lV1R5FMCjHO8xxiqSNfhUJ/HDCFe1iDQhlaDuUvKLtHomfZms0ltNXsv1c+TslhnL6BVYFrLRBBSof1zLPgq5SRAlamty/uMKlG60BWAPvYl+ZxTm15z/VKrnG7eIuS7i5F+Z+chR4WhZdU6OiMIqrxlGRl6ul//ffTkXA6HIYiK2kxKp5k2XFjIdwEGce1rnxw3GR25CeI7u1lxMXm73mMnyN0bRw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
- b=RScnBT9x6q+MX5d40uRRaC/JX4Fi1Nel1TWPHev2v/OVh5WH4EGaEmIxdz92Ol8yn5kzwtKamzl0/oQOb2QPD6BxBbk1wH9qM2O7xWzrgmZeLJUJmpwrW4a8khN0IBYEdbphyaHiwGV+58t7rIRDk46rJ9+VeonTMEsBQcEEhUr0ObbQ8hV4zfphQHAswsqYncOswedNSDY2EK5fkVWzbwJyGgASVsI1wVUI2hqK14WSCdOYl2wiCir7aSujwIAzVf6imOTKdPDT+QQfCO1KhDyTSv9SigAqS1Amtmeg5+Zp7rMGBxeLlFynHKRjpfd2nmNGk0/U0sogT4BHxO5zeQ==
+ bh=HBpLM4PaopvP6TBZrf+fr7LRuhDosa7fhI29C02izO4=;
+ b=iZvJxHEFTexZYP8vCUtOFihqoWUZmHpnwapcdZzejNFTqUtbaJluorjMHSEEsISfOK7ZZ8ixe7jZIkI4nTPiAP6rZ+GwY0VctipZdme/yyw/WQsex/5gJjjGLhq9lqj6kmGwPrdPTVB/j8hlFt6SkZRoN3c3/y1M5sgzyQm04QOnni6JTQrJD/Kfk/UGYeIaTwt8d0K+9O0o0u1UomiXx91dLIM48AzbEMHLevizkEXHas/slOAPZ+bS5iPIHsJJQdNIR3kjjQVZWs8W4j1InsC9tDerjkBy4Jqpf1le1rR9m30yztkOGgpX1hQnzijVMXw/7QvyCnO7DNtSS9Lw7g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM7PR04MB6902.eurprd04.prod.outlook.com (2603:10a6:20b:107::20)
- by AMDPR04MB912755.eurprd04.prod.outlook.com (2603:10a6:20b:749::15) with
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB11482.eurprd04.prod.outlook.com (2603:10a6:800:2c9::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 21:52:20 +0000
-Received: from AM7PR04MB6902.eurprd04.prod.outlook.com
- ([fe80::6d09:9d2a:f8c2:25e6]) by AM7PR04MB6902.eurprd04.prod.outlook.com
- ([fe80::6d09:9d2a:f8c2:25e6%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 21:52:19 +0000
-Date: Thu, 3 Dec 2026 23:52:15 +0200
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
-	Camelia Groza <camelia.groza@nxp.com>, linuxppc-dev@lists.ozlabs.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
- enabling QMan and BMan
-Message-ID: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
-References: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
- <20261203185901.1734264-1-anthony.pighin@nokia.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 3 Dec
+ 2026 21:54:00 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 21:54:00 +0000
+Date: Thu, 3 Dec 2026 15:53:49 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: s-adivi@ti.com
+Cc: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Peter Ujfalusi <peter.ujfalusi@ti.com>, Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, sebin.francis@ti.com
+Subject: Re: [PATCH v13 08/20] dmaengine: ti: k3-udma: move udma utility
+ functions to k3-udma-common.c
+Message-ID: <axHk7c2-fwBjgNZa@SMW015318>
+References: <20261124-dma-upstream-v13-v13-0-bd4251fdc6d4@ti.com>
+ <20261124-dma-upstream-v13-v13-8-bd4251fdc6d4@ti.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203185901.1734264-1-anthony.pighin@nokia.com>
-X-ClientProxiedBy: AS4PR10CA0013.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:5dc::20) To AM7PR04MB6902.eurprd04.prod.outlook.com
- (2603:10a6:20b:107::20)
+In-Reply-To: <20261124-dma-upstream-v13-v13-8-bd4251fdc6d4@ti.com>
+X-ClientProxiedBy: PH5P222CA0003.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:34b::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM7PR04MB6902:EE_|AMDPR04MB912755:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4fe8be17-82da-4474-5bfa-08df5187b3c5
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11482:EE_
+X-MS-Office365-Filtering-Correlation-Id: 22daf38c-8372-444c-a66e-08df5187f040
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|10070799003|376014|1800799024|366016|23010399003|11063799006|4143699003|22082099003|18002099003|56012099006|10067099003|261022075727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: 0S8rZcp0WM5FCUMBngJJoi9TvCLj/m3qdyIBhUmqj91O+VlL+ch95VBlspL0Y7KY9fPnEyo0sJmx8aXjK91F7jaTe8Hj1XE0DWLwn5WIwZ7J7Akh8/qTskS/5bNvkCbRAr+H34q+Zm25FFUqpU/DlizlDaoTeKIxDGtvYRF+kWRL32TJaWhAFlDp/KGR/arpnyB0j2RgAQ00hmEaJwK2VFJvTSgVmz95FcQFfz/CbJ/SwElL6Ba2uAxFXQ0xlaLmmSxUpwGx1+rzHnE8kGH2D9Ih9pfNaQenFBoiDZZOIssvWET5wxnaKtKwaVMHiRBeNSO2hEWj8657TjcLWd+qyrS6YUA0SCIUsLYffcKDqfU5ucsZH984sjYy7nXZF3fNlvSwyqxa3nf/MD96HTU0krynQ/KhnuH+wbTVPK/Teff6ya3aCdQRH3rpAzU0tPl9GuQwXo3grgxaP7JLS6Sx+eCOxwjzXJZpu3gkA8rc072Y6/8U5IfdSrD7Tt8YXs3cPNosafn/sHQ6Ao8l63glPxnOznhT6Cu7s9ySf8CcDmQKi9tQMaa6nRfG0XHTtIXOTTIq0PlRe2Lst9eOYVndJ6x0koJI7zq5KMLyIBtQR/CUtX2+P4J5gb3zcuNDGKsNRGHuNFwRnxTo8PJGOCVm1SN3W52dqr7QF67R9YCZTa8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM7PR04MB6902.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?o8fg/Is1pTJN3+hmJ9FiXrBdLcPEjZxBnO+sYrcMptx6cWfU0f1dnzfYl0lv?=
- =?us-ascii?Q?Gt49Xg11xApPMZQu8aU13QrJsVf3Z9oqLnhU/28CuXOKkwPihfSZt6NZoXVd?=
- =?us-ascii?Q?mrhm5F4e9ovym51BJ7zY5v2/1WUwi8vWkde0XUvkLc3smlNiYm/djsN47/T1?=
- =?us-ascii?Q?RkcshvvW+WeqpjfmOuNv234ryhNiO+LN00FLnPBPg8kjBDr7vUMUZf8KUtu7?=
- =?us-ascii?Q?MomDD1UmClJiSbQ8Ccc3jbdnERhpGYIs5y+CBgepfKzYKIMD9KdcCpybIerl?=
- =?us-ascii?Q?ai5JuA+YC65LhakZtiwssvYfJ4HsXeiRMcGjXsN6V1eLqYmMjN09/PX4LHNK?=
- =?us-ascii?Q?gBxABOnXx9F333NvUAoOYrQsQIOxrOSqmdqsS5bKr3LXsbkZqPxWXgC7ZKuy?=
- =?us-ascii?Q?JKOdQHzwRTCZBlrBuRn4vFx9Xe33crdVcRxcqVT++RuUhU3B9LKjCsOexXTv?=
- =?us-ascii?Q?BM5+YRa5RKj/HmlOKCgyey6plqqsKBWK2SzcG3JQa2ysxdQrF/j2v7kXy8XX?=
- =?us-ascii?Q?VSOAPsyh1c4fW2fyazjNdj16EHEuK1BRH7+C6S2w8qbNWVwDWm5diMOe+h3F?=
- =?us-ascii?Q?LX8w7HxMiT3u+qxH49eZnN/GQzqBa6sjh5QPNMsTCHWt3tVhjshDdRedtiV5?=
- =?us-ascii?Q?yhj92IhvWrRny6NMXGyaSCCB/abynlgVGduA/SsKCRiEutoOZJOru9NL1qAm?=
- =?us-ascii?Q?1tXcKqaCfq0HVF01MY3Ep41thcRMR8PqkDee9OJLeWml4jhCuKQzGD1L4/bH?=
- =?us-ascii?Q?Uno4v4xD8+Tx4CjK4+KQAOQTO/z7lKDRvQrXdVLYb1iy2Vd9uXHTrOZoa/va?=
- =?us-ascii?Q?AS4Mp47MPyleIM7eS8TZOIRNJM4q2DmdGBO06Ur2mebltKJij2oIE/hj7nQX?=
- =?us-ascii?Q?FvVjdjPDC9I1Or1eyTR/dLwquvQ9tVrprRsfsR5cIKTrmAQQC32+KRa6xLtm?=
- =?us-ascii?Q?z7Y+62mGuBnjzBobyyEofe+4MrZfB2edGKqs+1mrvfVF1xLYj3SPIqrYXndj?=
- =?us-ascii?Q?TU6Wa+0MeDHFQZQ/lC+Qy0TovWjwxk++b7MOI8ZY8gLBCA5dansvXW8kC60S?=
- =?us-ascii?Q?vxUY2I87C0y8EUmvc6J9yoV+NM++/UiPM9Gz8lr0g61qPMrDXMipnKGLgrFN?=
- =?us-ascii?Q?a8G0JjJ05vN0tL2Rd2WlFmzeSkVqb8Ib10f4hM0XHB1XdfQK8HJTxu6l6ZCb?=
- =?us-ascii?Q?Zn188TIH6GPYK80ArYueBQeIPsbC7pZ0QjBc4n0pmkzaiGvgtLVC4/J4+mcW?=
- =?us-ascii?Q?zZIxCtEnbMBUk/rTHaLfKJMPNwpN6Q3iPxaP2E3U397dvFfKR5TqvRrZvTW6?=
- =?us-ascii?Q?0B9/Do9hr4wPJaB9IjG+VpuNNsYIRxXRZqVtcqFMOkE591awGwc75emsCiN3?=
- =?us-ascii?Q?33ePW0j0cp4t8TRChbrH6gJ0nvVVD3adCTxh27Jdp6lbRwJMo/YRFvArqm+r?=
- =?us-ascii?Q?YNtZcAK7Cg64Id13aRXrxiRLc4MYYZRMnVex3fsYha4VuHfGAuH6UgwtPVJ2?=
- =?us-ascii?Q?XTjEfZhqTlbgjSctZDsvX7BxiazHuYN5xltggEe0aNFY9xkUyJzAXRMVtf1K?=
- =?us-ascii?Q?VHfSounn5P3MWwsPK2tkTz4zVeA7JEoqTAptQ28JLRpNhI8YzAZQqPxXGNhJ?=
- =?us-ascii?Q?/lOw7h0hm23/jLXl1W9oFVsJO27QVIBUb7CmJd35SZW2FYbUIPEDzkP6IRVQ?=
- =?us-ascii?Q?zX/qa28aDPcIAeTIR/DX5ptph8T7D2WxJc6dzDR9/gJBnUEjNu9lOnNI+/M6?=
- =?us-ascii?Q?HWH2Rpf+OSvfEkg1rZAguVNM1EqErJ7KSLvr3opwpgJR0Cs5cC4tX1NAl2kL?=
-X-MS-Exchange-AntiSpam-MessageData-1: dH6z8QEcW4EBKcrMCa65ggjnXr6SFPp/7SA=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4fe8be17-82da-4474-5bfa-08df5187b3c5
-X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6902.eurprd04.prod.outlook.com
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|19092799006|7416014|376014|23010399003|366016|4143699003|6133799003|5023799004|11063799006|22082099003|18002099003|3023799007|261026130827099003|10067099003|261026135527099003|261022113327099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261009223327099003|261021121427099003|261021135927099003|261009223027099003|261009220027099003|261009221227099003|261022115727099003|261022105027099003|261022075727099003|261102130727099003|261021123027099003|261102123227099003|261021130227099003|261009221727099003|261021133027099003;
+X-Microsoft-Antispam-Message-Info: aumhSbZu7XvZk7yMLeLlbeSRxqgZDUv5CTcehO7iFKUSIPnyTNNZe/9q3OLGE4bR77VFLPLHCqFxQ89Emcrstbnbmty7JTY466qIO+jTJ3StUrM3JVKxpT0tKGQiH1UCSYF6ULFcG89BjSGbuAbA7OW0fda5yG85wuSqlPvHT8Dgm5lJJyoAgRMXyk0zT22HX73ocKgQ08Dji4gS7KFxAOVOrNOOearcvrGxpLyqhQd/vJA9/yV/DKIqQL1EtwJVe1eY3vTrnozsgcTXE3xrvayqMpTGyWu9ia5FPnQfSQYd7HeTwPlquPUIMjX33lWBd4Nk6bd/m1NtfiFFByxnVlnqROtX7R5Jre8CgswnJYwElxy1NRdDM8CsFDehFXZTPL0EJX2sWoVir9QeemKYLoz4vAcuGtZyhAarKOhjHhkCdAjiAZzdDlf62QLGUTBtEtoblQXprcj1tkayOzRa0BuqaewYqdrOpyBcvjwQPZoq+adX2XA0JnuTIisjUv6b29Fcn4X1fE7nL4wPgyOdySvpfNzOnrfhu3fzup1zgqb5DCxHVdSgdocTwwaKFzoQChE89I6Nkr25Z6APClH9ZZGpMQSH5gyv0D/PuEp9HQGXxBVV5cSNHqP/urf+iQ1Reblq1bFGxyg+OxkQnP50pDAPdSZK16gYzrqpbQ2o2LU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(7416014)(376014)(23010399003)(366016)(4143699003)(6133799003)(5023799004)(11063799006)(22082099003)(18002099003)(3023799007)(261026130827099003)(10067099003)(261026135527099003)(261022113327099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261009223327099003)(261021121427099003)(261021135927099003)(261009223027099003)(261009220027099003)(261009221227099003)(261022115727099003)(261022105027099003)(261022075727099003)(261102130727099003)(261021123027099003)(261102123227099003)(261021130227099003)(261009221727099003)(261021133027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?SeY8E6f1pDmQXvIqaT1G+8O9Bl7WMppJ5wcNpOoguFmr05ZncyrlBAmsBPvX?=
+ =?us-ascii?Q?LzzuGtjahOOlOq7/t+YzsmP2V1DTpYR2xmeX/TISDl8J71kh/EGqNv3RhTt3?=
+ =?us-ascii?Q?XN+Vu9AoPZ0mLIZDDzbDpgPMP7m+BpBX9Ae7vK7k0q+W8YMqucEm/60mT3oN?=
+ =?us-ascii?Q?n5RcvwqdWRsjoduTEAiQNlcZeN6AQ+Kq3g2NSiaudhfYKJRH3PgGgVMaYxBq?=
+ =?us-ascii?Q?HkwK7P7ipuYCURHGphDpPiEhhGpa/uGCBbb/DCC6TVEAn1hAY4AnUuqWDF5h?=
+ =?us-ascii?Q?j60gW1mU0+JZDJcR1PhIjXdmWo3/FKxsChbGWJgeyalyCNkrsTosXltDV0C6?=
+ =?us-ascii?Q?mm8pfPukwviqcwFLTu+/ucrC9MLuQimX/NyHFqPicPiBlMHBNbqoC88OLnRL?=
+ =?us-ascii?Q?JdZNGGEa5L4pP2VyK+awZjze+gzv55W/LleAH6e6qj39oGB8y+aXKemyOrSM?=
+ =?us-ascii?Q?Ie60aeqOffkQXPH3mZSC4I7Z2Gm7KefDMBB0PPzftDcRdBnSvyDaUEnCzkRl?=
+ =?us-ascii?Q?BgXDtWf10uoHDvSDuc+LmwZ2nOsnFQWqb5TnghSDuxDQxpcfoizck6Sp6FZO?=
+ =?us-ascii?Q?O+lJbHUBrgYUu8JRQHcp9nVek7ZhVuQ37G+YzmeKhfsZORJ82Qf3jFv4saok?=
+ =?us-ascii?Q?7o0bNN9gsU2ulxKZ/AhA3qrLWHPjgZ0mW1OTpupAeE4ZqmPlmHQnHW+UNqJE?=
+ =?us-ascii?Q?pLRpmGYmv0M1nIy4P6LCc4npEr/3HjAzrDisWpzEM304XlTK7ydCSleZbddn?=
+ =?us-ascii?Q?ZiEkJUyhEUnmqm0rMZr3nJbHd/V4XXVxDXtHb/3Ep6As0sUF3cUtAjuHLnid?=
+ =?us-ascii?Q?6ycgxHdL+YI92Gx+BTOIUvlQGmyllyhf22azqK8YaKxkonjowLGSP7wTBU10?=
+ =?us-ascii?Q?Xo3PuGPuQuwmF88NVwdGu4wkJSHDpaH4xbZxuvwqtgmH+EPAjZNxm+A1D0Uq?=
+ =?us-ascii?Q?jfK++VUiYXdB3hfqygGf5TOvq8o6ogGVBuvJvGT+MFEkxG2rehGuHyUdbUZ8?=
+ =?us-ascii?Q?cALWhSaP496SNlLBTvdYcTTKQY6Tuoe3Ig5sDfZsL7O+fEim++AX7Th/Th7s?=
+ =?us-ascii?Q?iw+R0i77BQQ+oKQQKKSXs30Iiz4gCXS1+zge7GuiTcxkYV2GQ8CLJUSrSHOk?=
+ =?us-ascii?Q?FsmnqZcmobPv9YL3y6cWxadciV7XhHICmu6KVeteS1f5q8vrnnWV0HL/tpYa?=
+ =?us-ascii?Q?VTbhExdky2k9z+2Xfy6D7pAdXXWgPO2wJ96cRx53m2fFhSVdsGz4Q+ZmTlmN?=
+ =?us-ascii?Q?TiVLjBGtOzg1E8fV2+byuhBlAubtkFny7rUMTjS9nVo51fzdoQ/hpMmerxvZ?=
+ =?us-ascii?Q?8haMOPSuZOnxSJ07cu8azpXcJ7i7+pVAl3/UAfSBEUU8HRwRzEJu5q9LWJ7E?=
+ =?us-ascii?Q?gVB5DoSEBRpuy08KfPN8HrQlr2GZygy4U36CIbn4YM5VrJtDoPU3Q5yhJvS9?=
+ =?us-ascii?Q?WjhzqfybD6DC8p6jTnSSsLU4WDSNi/vKaBm5A1bHsNl9ya9XL3f/NYsEVZNZ?=
+ =?us-ascii?Q?n0f6lCMiqMp3EmaNPBcREdUlL/WNn1hOe4EMFq0fwuf9ey0oqGFXFzjRlyNU?=
+ =?us-ascii?Q?kAfBlMwJtWwJYov0IvM/RpUHxlHOhx/p9jk/3Hb/XCim1yrXBjyb5iOorcRv?=
+ =?us-ascii?Q?BcSx/7q/3VyPJ3kQe/4OvNDayO+w1ixjpIJE+jrBNQRmA1xTj1SUfx6W3Clm?=
+ =?us-ascii?Q?pf5/zrfZPyIpBmLaHwC6hNc996p+XoRH1m4YokBDfETFy+j3fgv0R7Snb35j?=
+ =?us-ascii?Q?srg7QM4IV9ymH9BYG2Aayzr3A84rp+k7flPjRenx4g4/+fTrKPzJ?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 22daf38c-8372-444c-a66e-08df5187f040
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:52:19.6213
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:54:00.6165
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1Yh1nVDHNq8GqIJJjxFb4K5UvLdXzH8zMbbn9RwNEwd/MpRg0T4fqQMNRVv2l6ayygwOI0/spY4y/Tl4tTZ70A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR04MB912755
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5yLucO+lwFkDWWFLJa0bvZyhZdABGQVfhoK9s8WU4/PoF8+JRy63TfFcQp8WNW3j6vWBSj+iBCMUJtFkrihz17bSdO2kmrDE+GO43gUC9Bo1vOr6+PZETqt0o9T26s1O
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11482
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_135223_944931_A67368B4 
-X-CRM114-Status: UNSURE (   9.01  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261203_135406_857169_8897CD15 
+X-CRM114-Status: GOOD (  26.79  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,23 +144,1266 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Anthony,
+On Tue, Nov 24, 2026 at 05:15:10PM +0530, Sai Sree Kartheek Adivi via B4 Relay wrote:
+> [You don't often get email from devnull+s-adivi.ti.com@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+>
+> Relocate udma utility functions from k3-udma.c to k3-udma-common.c file.
+>
+> The implementation of these functions is largely shared between K3 UDMA
+> and K3 UDMA v2. This refactor improves code reuse and maintainability
+> across multiple variants.
+>
+> No functional changes intended.
+>
+> Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+> ---
 
-On Thu, Dec 03, 2026 at 01:59:01PM -0500, Anthony Pighin wrote:
-> Yes. Only a dirty line written back over data the hardware has stored
-> does harm. Clean lines are never written back, and the CPU does not read
-> these regions.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-You're not being clear. Does your UEFI boot firmware actually produce
-such a dirty cache line for FBPR? It means the firmware has also written
-in the FBPR DRAM area, it's not sufficient to have mapped it.
-
-What problem were you actually seeing that led you to send this patch?
+>  drivers/dma/ti/k3-udma-common.c | 556 +++++++++++++++++++++++++++++++++++++++-
+>  drivers/dma/ti/k3-udma.c        | 531 --------------------------------------
+>  drivers/dma/ti/k3-udma.h        |  31 ++-
+>  3 files changed, 580 insertions(+), 538 deletions(-)
+>
+> diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
+> index c9cbe93f2391d..54b95490a56a7 100644
+> --- a/drivers/dma/ti/k3-udma-common.c
+> +++ b/drivers/dma/ti/k3-udma-common.c
+> @@ -4,6 +4,7 @@
+>   *  Author: Peter Ujfalusi <peter.ujfalusi@ti.com>
+>   */
+>
+> +#include <linux/delay.h>
+>  #include <linux/dmaengine.h>
+>  #include <linux/dma-mapping.h>
+>  #include <linux/dmapool.h>
+> @@ -54,6 +55,28 @@ struct udma_desc *udma_udma_desc_from_paddr(struct udma_chan *uc,
+>  }
+>  EXPORT_SYMBOL_GPL(udma_udma_desc_from_paddr);
+>
+> +void udma_start_desc(struct udma_chan *uc)
+> +{
+> +       struct udma_chan_config *ucc = &uc->config;
+> +
+> +       if (uc->ud->match_data->type == DMA_TYPE_UDMA && ucc->pkt_mode &&
+> +           (uc->cyclic || ucc->dir == DMA_DEV_TO_MEM)) {
+> +               int i;
+> +
+> +               /*
+> +                * UDMA only: Push all descriptors to ring for packet mode
+> +                * cyclic or RX
+> +                * PKTDMA supports pre-linked descriptor and cyclic is not
+> +                * supported
+> +                */
+> +               for (i = 0; i < uc->desc->sglen; i++)
+> +                       udma_push_to_ring(uc, i);
+> +       } else {
+> +               udma_push_to_ring(uc, 0);
+> +       }
+> +}
+> +EXPORT_SYMBOL_GPL(udma_start_desc);
+> +
+>  static void udma_free_hwdesc(struct udma_chan *uc, struct udma_desc *d)
+>  {
+>         if (uc->use_dma_pool) {
+> @@ -1205,9 +1228,9 @@ udma_prep_dma_memcpy(struct dma_chan *chan, dma_addr_t dest, dma_addr_t src,
+>  }
+>  EXPORT_SYMBOL_GPL(udma_prep_dma_memcpy);
+>
+> -void udma_desc_pre_callback(struct virt_dma_chan *vc,
+> -                           struct virt_dma_desc *vd,
+> -                           struct dmaengine_result *result)
+> +static void udma_desc_pre_callback(struct virt_dma_chan *vc,
+> +                                  struct virt_dma_desc *vd,
+> +                                  struct dmaengine_result *result)
+>  {
+>         struct udma_chan *uc = to_udma_chan(&vc->chan);
+>         struct udma_desc *d;
+> @@ -1244,7 +1267,6 @@ void udma_desc_pre_callback(struct virt_dma_chan *vc,
+>                 }
+>         }
+>  }
+> -EXPORT_SYMBOL_GPL(udma_desc_pre_callback);
+>
+>  int udma_push_to_ring(struct udma_chan *uc, int idx)
+>  {
+> @@ -1349,5 +1371,531 @@ void udma_reset_rings(struct udma_chan *uc)
+>  }
+>  EXPORT_SYMBOL_GPL(udma_reset_rings);
+>
+> +u8 udma_get_chan_tpl_index(struct udma_tpl *tpl_map, int chan_id)
+> +{
+> +       int i;
+> +
+> +       for (i = 0; i < tpl_map->levels; i++) {
+> +               if (chan_id >= tpl_map->start_idx[i])
+> +                       return i;
+> +       }
+> +
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_get_chan_tpl_index);
+> +
+> +void k3_configure_chan_coherency(struct dma_chan *chan, u32 asel)
+> +{
+> +       struct device *chan_dev = dmaengine_chan_dev(chan);
+> +
+> +       if (asel == 0) {
+> +               /* No special handling for the channel */
+> +               chan->chan_dev->chan_dma_dev = false;
+> +
+> +               dev_clear_dma_coherent(chan_dev);
+> +               chan_dev->dma_parms = NULL;
+> +       } else if (asel == 14 || asel == 15) {
+> +               chan->chan_dev->chan_dma_dev = true;
+> +
+> +               dev_set_dma_coherent(chan_dev);
+> +               dma_coerce_mask_and_coherent(chan_dev, DMA_BIT_MASK(48));
+> +               chan_dev->dma_parms = chan_dev->parent->dma_parms;
+> +       } else {
+> +               dev_warn(chan->device->dev, "Invalid ASEL value: %u\n", asel);
+> +
+> +               dev_clear_dma_coherent(chan_dev);
+> +               chan_dev->dma_parms = NULL;
+> +       }
+> +}
+> +EXPORT_SYMBOL_GPL(k3_configure_chan_coherency);
+> +
+> +void udma_reset_uchan(struct udma_chan *uc)
+> +{
+> +       memset(&uc->config, 0, sizeof(uc->config));
+> +       uc->config.remote_thread_id = -1;
+> +       uc->config.mapped_channel_id = -1;
+> +       uc->config.default_flow_id = -1;
+> +       uc->state = UDMA_CHAN_IS_IDLE;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_reset_uchan);
+> +
+> +void udma_dump_chan_stdata(struct udma_chan *uc)
+> +{
+> +       struct device *dev = uc->ud->dev;
+> +       u32 offset;
+> +       int i;
+> +
+> +       if (uc->config.dir == DMA_MEM_TO_DEV || uc->config.dir == DMA_MEM_TO_MEM) {
+> +               dev_dbg(dev, "TCHAN State data:\n");
+> +               for (i = 0; i < 32; i++) {
+> +                       offset = UDMA_CHAN_RT_STDATA_REG + i * 4;
+> +                       dev_dbg(dev, "TRT_STDATA[%02d]: 0x%08x\n", i,
+> +                               udma_tchanrt_read(uc, offset));
+> +               }
+> +       }
+> +
+> +       if (uc->config.dir == DMA_DEV_TO_MEM || uc->config.dir == DMA_MEM_TO_MEM) {
+> +               dev_dbg(dev, "RCHAN State data:\n");
+> +               for (i = 0; i < 32; i++) {
+> +                       offset = UDMA_CHAN_RT_STDATA_REG + i * 4;
+> +                       dev_dbg(dev, "RRT_STDATA[%02d]: 0x%08x\n", i,
+> +                               udma_rchanrt_read(uc, offset));
+> +               }
+> +       }
+> +}
+> +
+> +bool udma_is_chan_running(struct udma_chan *uc)
+> +{
+> +       u32 trt_ctl = 0;
+> +       u32 rrt_ctl = 0;
+> +
+> +       if (uc->tchan)
+> +               trt_ctl = udma_tchanrt_read(uc, UDMA_CHAN_RT_CTL_REG);
+> +       if (uc->rchan)
+> +               rrt_ctl = udma_rchanrt_read(uc, UDMA_CHAN_RT_CTL_REG);
+> +
+> +       if (trt_ctl & UDMA_CHAN_RT_CTL_EN || rrt_ctl & UDMA_CHAN_RT_CTL_EN)
+> +               return true;
+> +
+> +       return false;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_is_chan_running);
+> +
+> +bool udma_chan_needs_reconfiguration(struct udma_chan *uc)
+> +{
+> +       /* Only PDMAs have staticTR */
+> +       if (uc->config.ep_type == PSIL_EP_NATIVE)
+> +               return false;
+> +
+> +       /* Check if the staticTR configuration has changed for TX */
+> +       if (memcmp(&uc->static_tr, &uc->desc->static_tr, sizeof(uc->static_tr)))
+> +               return true;
+> +
+> +       return false;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_chan_needs_reconfiguration);
+> +
+> +void udma_cyclic_packet_elapsed(struct udma_chan *uc)
+> +{
+> +       struct udma_desc *d = uc->desc;
+> +       struct cppi5_host_desc_t *h_desc;
+> +
+> +       h_desc = d->hwdesc[d->desc_idx].cppi5_desc_vaddr;
+> +       cppi5_hdesc_reset_to_original(h_desc);
+> +       udma_push_to_ring(uc, d->desc_idx);
+> +       d->desc_idx = (d->desc_idx + 1) % d->sglen;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_cyclic_packet_elapsed);
+> +
+> +void udma_check_tx_completion(struct work_struct *work)
+> +{
+> +       struct udma_chan *uc = container_of(work, typeof(*uc),
+> +                                           tx_drain.work.work);
+> +       bool desc_done = true;
+> +       u32 residue_diff;
+> +       ktime_t time_diff;
+> +       unsigned long delay;
+> +       unsigned long flags;
+> +
+> +       while (1) {
+> +               spin_lock_irqsave(&uc->vc.lock, flags);
+> +
+> +               if (uc->desc) {
+> +                       /* Get previous residue and time stamp */
+> +                       residue_diff = uc->tx_drain.residue;
+> +                       time_diff = uc->tx_drain.tstamp;
+> +                       /*
+> +                        * Get current residue and time stamp or see if
+> +                        * transfer is complete
+> +                        */
+> +                       desc_done = udma_is_desc_really_done(uc, uc->desc);
+> +               }
+> +
+> +               if (!desc_done) {
+> +                       /*
+> +                        * Find the time delta and residue delta w.r.t
+> +                        * previous poll
+> +                        */
+> +                       time_diff = ktime_sub(uc->tx_drain.tstamp,
+> +                                             time_diff) + 1;
+> +                       residue_diff -= uc->tx_drain.residue;
+> +                       if (residue_diff) {
+> +                               /*
+> +                                * Try to guess when we should check
+> +                                * next time by calculating rate at
+> +                                * which data is being drained at the
+> +                                * peer device
+> +                                */
+> +                               delay = (time_diff / residue_diff) *
+> +                                       uc->tx_drain.residue;
+> +                       } else {
+> +                               /* No progress, check again in 1 second  */
+> +                               schedule_delayed_work(&uc->tx_drain.work, HZ);
+> +                               break;
+> +                       }
+> +
+> +                       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> +
+> +                       usleep_range(ktime_to_us(delay),
+> +                                    ktime_to_us(delay) + 10);
+> +                       continue;
+> +               }
+> +
+> +               if (uc->desc) {
+> +                       struct udma_desc *d = uc->desc;
+> +
+> +                       uc->ud->decrement_byte_counters(uc, d->residue);
+> +                       uc->ud->start(uc);
+> +                       vchan_cookie_complete(&d->vd);
+> +                       break;
+> +               }
+> +
+> +               break;
+> +       }
+> +
+> +       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> +}
+> +EXPORT_SYMBOL_GPL(udma_check_tx_completion);
+> +
+> +int udma_slave_config(struct dma_chan *chan,
+> +                     struct dma_slave_config *cfg)
+> +{
+> +       struct udma_chan *uc = to_udma_chan(chan);
+> +
+> +       memcpy(&uc->cfg, cfg, sizeof(uc->cfg));
+> +
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_slave_config);
+> +
+> +void udma_issue_pending(struct dma_chan *chan)
+> +{
+> +       struct udma_chan *uc = to_udma_chan(chan);
+> +       unsigned long flags;
+> +
+> +       spin_lock_irqsave(&uc->vc.lock, flags);
+> +
+> +       /* If we have something pending and no active descriptor, then */
+> +       if (vchan_issue_pending(&uc->vc) && !uc->desc) {
+> +               /*
+> +                * start a descriptor if the channel is NOT [marked as
+> +                * terminating _and_ it is still running (teardown has not
+> +                * completed yet)].
+> +                */
+> +               if (!(uc->state == UDMA_CHAN_IS_TERMINATING &&
+> +                     udma_is_chan_running(uc)))
+> +                       uc->ud->start(uc);
+> +       }
+> +
+> +       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> +}
+> +EXPORT_SYMBOL_GPL(udma_issue_pending);
+> +
+> +int udma_terminate_all(struct dma_chan *chan)
+> +{
+> +       struct udma_chan *uc = to_udma_chan(chan);
+> +       unsigned long flags;
+> +       LIST_HEAD(head);
+> +
+> +       spin_lock_irqsave(&uc->vc.lock, flags);
+> +
+> +       if (udma_is_chan_running(uc))
+> +               uc->ud->stop(uc);
+> +
+> +       if (uc->desc) {
+> +               uc->terminated_desc = uc->desc;
+> +               uc->desc = NULL;
+> +               uc->terminated_desc->terminated = true;
+> +               cancel_delayed_work(&uc->tx_drain.work);
+> +       }
+> +
+> +       uc->paused = false;
+> +
+> +       vchan_get_all_descriptors(&uc->vc, &head);
+> +       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> +       vchan_dma_desc_free_list(&uc->vc, &head);
+> +
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_terminate_all);
+> +
+> +void udma_synchronize(struct dma_chan *chan)
+> +{
+> +       struct udma_chan *uc = to_udma_chan(chan);
+> +       unsigned long timeout = msecs_to_jiffies(1000);
+> +
+> +       vchan_synchronize(&uc->vc);
+> +
+> +       if (uc->state == UDMA_CHAN_IS_TERMINATING) {
+> +               timeout = wait_for_completion_timeout(&uc->teardown_completed,
+> +                                                     timeout);
+> +               if (!timeout) {
+> +                       dev_warn(uc->ud->dev, "chan%d teardown timeout!\n",
+> +                                uc->id);
+> +                       udma_dump_chan_stdata(uc);
+> +                       uc->ud->reset_chan(uc, true);
+> +               }
+> +       }
+> +
+> +       uc->ud->reset_chan(uc, false);
+> +       if (udma_is_chan_running(uc))
+> +               dev_warn(uc->ud->dev, "chan%d refused to stop!\n", uc->id);
+> +
+> +       cancel_delayed_work_sync(&uc->tx_drain.work);
+> +       udma_reset_rings(uc);
+> +}
+> +EXPORT_SYMBOL_GPL(udma_synchronize);
+> +
+> +/*
+> + * This tasklet handles the completion of a DMA descriptor by
+> + * calling its callback and freeing it.
+> + */
+> +void udma_vchan_complete(struct tasklet_struct *t)
+> +{
+> +       struct virt_dma_chan *vc = from_tasklet(vc, t, task);
+> +       struct virt_dma_desc *vd, *_vd;
+> +       struct dmaengine_desc_callback cb;
+> +       LIST_HEAD(head);
+> +
+> +       spin_lock_irq(&vc->lock);
+> +       list_splice_tail_init(&vc->desc_completed, &head);
+> +       vd = vc->cyclic;
+> +       if (vd) {
+> +               vc->cyclic = NULL;
+> +               dmaengine_desc_get_callback(&vd->tx, &cb);
+> +       } else {
+> +               memset(&cb, 0, sizeof(cb));
+> +       }
+> +       spin_unlock_irq(&vc->lock);
+> +
+> +       udma_desc_pre_callback(vc, vd, NULL);
+> +       dmaengine_desc_callback_invoke(&cb, NULL);
+> +
+> +       list_for_each_entry_safe(vd, _vd, &head, node) {
+> +               struct dmaengine_result result;
+> +
+> +               dmaengine_desc_get_callback(&vd->tx, &cb);
+> +
+> +               list_del(&vd->node);
+> +
+> +               udma_desc_pre_callback(vc, vd, &result);
+> +               dmaengine_desc_callback_invoke(&cb, &result);
+> +
+> +               vchan_vdesc_fini(vd);
+> +       }
+> +}
+> +EXPORT_SYMBOL_GPL(udma_vchan_complete);
+> +
+> +void udma_mark_resource_ranges(struct udma_dev *ud, unsigned long *map,
+> +                              struct ti_sci_resource_desc *rm_desc,
+> +                              char *name)
+> +{
+> +       bitmap_clear(map, rm_desc->start, rm_desc->num);
+> +       bitmap_clear(map, rm_desc->start_sec, rm_desc->num_sec);
+> +       dev_dbg(ud->dev, "ti_sci resource range for %s: %d:%d | %d:%d\n", name,
+> +               rm_desc->start, rm_desc->num, rm_desc->start_sec,
+> +               rm_desc->num_sec);
+> +}
+> +EXPORT_SYMBOL_GPL(udma_mark_resource_ranges);
+> +
+> +int udma_setup_rx_flush(struct udma_dev *ud)
+> +{
+> +       struct udma_rx_flush *rx_flush = &ud->rx_flush;
+> +       struct cppi5_desc_hdr_t *tr_desc;
+> +       struct cppi5_tr_type1_t *tr_req;
+> +       struct cppi5_host_desc_t *desc;
+> +       struct device *dev = ud->dev;
+> +       struct udma_hwdesc *hwdesc;
+> +       size_t tr_size;
+> +
+> +       /* Allocate 1K buffer for discarded data on RX channel teardown */
+> +       rx_flush->buffer_size = SZ_1K;
+> +       rx_flush->buffer_vaddr = devm_kzalloc(dev, rx_flush->buffer_size,
+> +                                             GFP_KERNEL);
+> +       if (!rx_flush->buffer_vaddr)
+> +               return -ENOMEM;
+> +
+> +       rx_flush->buffer_paddr = dma_map_single(dev, rx_flush->buffer_vaddr,
+> +                                               rx_flush->buffer_size,
+> +                                               DMA_TO_DEVICE);
+> +       if (dma_mapping_error(dev, rx_flush->buffer_paddr))
+> +               return -ENOMEM;
+> +
+> +       /* Set up descriptor to be used for TR mode */
+> +       hwdesc = &rx_flush->hwdescs[0];
+> +       tr_size = sizeof(struct cppi5_tr_type1_t);
+> +       hwdesc->cppi5_desc_size = cppi5_trdesc_calc_size(tr_size, 1);
+> +       hwdesc->cppi5_desc_size = ALIGN(hwdesc->cppi5_desc_size,
+> +                                       ud->desc_align);
+> +
+> +       hwdesc->cppi5_desc_vaddr = devm_kzalloc(dev, hwdesc->cppi5_desc_size,
+> +                                               GFP_KERNEL);
+> +       if (!hwdesc->cppi5_desc_vaddr)
+> +               return -ENOMEM;
+> +
+> +       hwdesc->cppi5_desc_paddr = dma_map_single(dev, hwdesc->cppi5_desc_vaddr,
+> +                                                 hwdesc->cppi5_desc_size,
+> +                                                 DMA_TO_DEVICE);
+> +       if (dma_mapping_error(dev, hwdesc->cppi5_desc_paddr))
+> +               return -ENOMEM;
+> +
+> +       /* Start of the TR req records */
+> +       hwdesc->tr_req_base = hwdesc->cppi5_desc_vaddr + tr_size;
+> +       /* Start address of the TR response array */
+> +       hwdesc->tr_resp_base = hwdesc->tr_req_base + tr_size;
+> +
+> +       tr_desc = hwdesc->cppi5_desc_vaddr;
+> +       cppi5_trdesc_init(tr_desc, 1, tr_size, 0, 0);
+> +       cppi5_desc_set_pktids(tr_desc, 0, CPPI5_INFO1_DESC_FLOWID_DEFAULT);
+> +       cppi5_desc_set_retpolicy(tr_desc, 0, 0);
+> +
+> +       tr_req = hwdesc->tr_req_base;
+> +       cppi5_tr_init(&tr_req->flags, CPPI5_TR_TYPE1, false, false,
+> +                     CPPI5_TR_EVENT_SIZE_COMPLETION, 0);
+> +       cppi5_tr_csf_set(&tr_req->flags, CPPI5_TR_CSF_SUPR_EVT);
+> +
+> +       tr_req->addr = rx_flush->buffer_paddr;
+> +       tr_req->icnt0 = rx_flush->buffer_size;
+> +       tr_req->icnt1 = 1;
+> +
+> +       dma_sync_single_for_device(dev, hwdesc->cppi5_desc_paddr,
+> +                                  hwdesc->cppi5_desc_size, DMA_TO_DEVICE);
+> +
+> +       /* Set up descriptor to be used for packet mode */
+> +       hwdesc = &rx_flush->hwdescs[1];
+> +       hwdesc->cppi5_desc_size = ALIGN(sizeof(struct cppi5_host_desc_t) +
+> +                                       CPPI5_INFO0_HDESC_EPIB_SIZE +
+> +                                       CPPI5_INFO0_HDESC_PSDATA_MAX_SIZE,
+> +                                       ud->desc_align);
+> +
+> +       hwdesc->cppi5_desc_vaddr = devm_kzalloc(dev, hwdesc->cppi5_desc_size,
+> +                                               GFP_KERNEL);
+> +       if (!hwdesc->cppi5_desc_vaddr)
+> +               return -ENOMEM;
+> +
+> +       hwdesc->cppi5_desc_paddr = dma_map_single(dev, hwdesc->cppi5_desc_vaddr,
+> +                                                 hwdesc->cppi5_desc_size,
+> +                                                 DMA_TO_DEVICE);
+> +       if (dma_mapping_error(dev, hwdesc->cppi5_desc_paddr))
+> +               return -ENOMEM;
+> +
+> +       desc = hwdesc->cppi5_desc_vaddr;
+> +       cppi5_hdesc_init(desc, 0, 0);
+> +       cppi5_desc_set_pktids(&desc->hdr, 0, CPPI5_INFO1_DESC_FLOWID_DEFAULT);
+> +       cppi5_desc_set_retpolicy(&desc->hdr, 0, 0);
+> +
+> +       cppi5_hdesc_attach_buf(desc,
+> +                              rx_flush->buffer_paddr, rx_flush->buffer_size,
+> +                              rx_flush->buffer_paddr, rx_flush->buffer_size);
+> +
+> +       dma_sync_single_for_device(dev, hwdesc->cppi5_desc_paddr,
+> +                                  hwdesc->cppi5_desc_size, DMA_TO_DEVICE);
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(udma_setup_rx_flush);
+> +
+> +#ifdef CONFIG_DEBUG_FS
+> +void udma_dbg_summary_show_chan(struct seq_file *s,
+> +                               struct dma_chan *chan)
+> +{
+> +       struct udma_chan *uc = to_udma_chan(chan);
+> +       struct udma_chan_config *ucc = &uc->config;
+> +
+> +       seq_printf(s, " %-13s| %s", dma_chan_name(chan),
+> +                  chan->dbg_client_name ?: "in-use");
+> +       if (ucc->tr_trigger_type)
+> +               seq_puts(s, " (triggered, ");
+> +       else
+> +               seq_printf(s, " (%s, ",
+> +                          dmaengine_get_direction_text(uc->config.dir));
+> +
+> +       switch (uc->config.dir) {
+> +       case DMA_MEM_TO_MEM:
+> +               if (uc->ud->match_data->type == DMA_TYPE_BCDMA) {
+> +                       seq_printf(s, "bchan%d)\n", uc->bchan->id);
+> +                       return;
+> +               }
+> +
+> +               seq_printf(s, "chan%d pair [0x%04x -> 0x%04x], ", uc->tchan->id,
+> +                          ucc->src_thread, ucc->dst_thread);
+> +               break;
+> +       case DMA_DEV_TO_MEM:
+> +               seq_printf(s, "rchan%d [0x%04x -> 0x%04x], ", uc->rchan->id,
+> +                          ucc->src_thread, ucc->dst_thread);
+> +               if (uc->ud->match_data->type == DMA_TYPE_PKTDMA)
+> +                       seq_printf(s, "rflow%d, ", uc->rflow->id);
+> +               break;
+> +       case DMA_MEM_TO_DEV:
+> +               seq_printf(s, "tchan%d [0x%04x -> 0x%04x], ", uc->tchan->id,
+> +                          ucc->src_thread, ucc->dst_thread);
+> +               if (uc->ud->match_data->type == DMA_TYPE_PKTDMA)
+> +                       seq_printf(s, "tflow%d, ", uc->tchan->tflow_id);
+> +               break;
+> +       default:
+> +               seq_printf(s, ")\n");
+> +               return;
+> +       }
+> +
+> +       if (ucc->ep_type == PSIL_EP_NATIVE) {
+> +               seq_printf(s, "PSI-L Native");
+> +               if (ucc->metadata_size) {
+> +                       seq_printf(s, "[%s", ucc->needs_epib ? " EPIB" : "");
+> +                       if (ucc->psd_size)
+> +                               seq_printf(s, " PSDsize:%u", ucc->psd_size);
+> +                       seq_printf(s, " ]");
+> +               }
+> +       } else {
+> +               seq_printf(s, "PDMA");
+> +               if (ucc->enable_acc32 || ucc->enable_burst)
+> +                       seq_printf(s, "[%s%s ]",
+> +                                  ucc->enable_acc32 ? " ACC32" : "",
+> +                                  ucc->enable_burst ? " BURST" : "");
+> +       }
+> +
+> +       seq_printf(s, ", %s)\n", ucc->pkt_mode ? "Packet mode" : "TR mode");
+> +}
+> +
+> +void udma_dbg_summary_show(struct seq_file *s,
+> +                          struct dma_device *dma_dev)
+> +{
+> +       struct dma_chan *chan;
+> +
+> +       list_for_each_entry(chan, &dma_dev->channels, device_node) {
+> +               if (chan->client_count)
+> +                       udma_dbg_summary_show_chan(s, chan);
+> +       }
+> +}
+> +EXPORT_SYMBOL_GPL(udma_dbg_summary_show);
+> +#endif /* CONFIG_DEBUG_FS */
+> +
+> +enum dmaengine_alignment udma_get_copy_align(struct udma_dev *ud)
+> +{
+> +       const struct udma_match_data *match_data = ud->match_data;
+> +       u8 tpl;
+> +
+> +       if (!match_data->enable_memcpy_support)
+> +               return DMAENGINE_ALIGN_8_BYTES;
+> +
+> +       /* Get the highest TPL level the device supports for memcpy */
+> +       if (ud->bchan_cnt)
+> +               tpl = udma_get_chan_tpl_index(&ud->bchan_tpl, 0);
+> +       else if (ud->tchan_cnt)
+> +               tpl = udma_get_chan_tpl_index(&ud->tchan_tpl, 0);
+> +       else
+> +               return DMAENGINE_ALIGN_8_BYTES;
+> +
+> +       switch (match_data->burst_size[tpl]) {
+> +       case TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_256_BYTES:
+> +               return DMAENGINE_ALIGN_256_BYTES;
+> +       case TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_128_BYTES:
+> +               return DMAENGINE_ALIGN_128_BYTES;
+> +       case TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_64_BYTES:
+> +       fallthrough;
+> +       default:
+> +               return DMAENGINE_ALIGN_64_BYTES;
+> +       }
+> +}
+> +EXPORT_SYMBOL_GPL(udma_get_copy_align);
+> +
+>  MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
+>  MODULE_LICENSE("GPL v2");
+> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+> index fbcf976d7a668..15a3de16f50f6 100644
+> --- a/drivers/dma/ti/k3-udma.c
+> +++ b/drivers/dma/ti/k3-udma.c
+> @@ -61,92 +61,6 @@ int navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
+>                                                 src_thread, dst_thread);
+>  }
+>
+> -static void k3_configure_chan_coherency(struct dma_chan *chan, u32 asel)
+> -{
+> -       struct device *chan_dev = dmaengine_chan_dev(chan);
+> -
+> -       if (asel == 0) {
+> -               /* No special handling for the channel */
+> -               chan->chan_dev->chan_dma_dev = false;
+> -
+> -               dev_clear_dma_coherent(chan_dev);
+> -               chan_dev->dma_parms = NULL;
+> -       } else if (asel == 14 || asel == 15) {
+> -               chan->chan_dev->chan_dma_dev = true;
+> -
+> -               dev_set_dma_coherent(chan_dev);
+> -               dma_coerce_mask_and_coherent(chan_dev, DMA_BIT_MASK(48));
+> -               chan_dev->dma_parms = chan_dev->parent->dma_parms;
+> -       } else {
+> -               dev_warn(chan->device->dev, "Invalid ASEL value: %u\n", asel);
+> -
+> -               dev_clear_dma_coherent(chan_dev);
+> -               chan_dev->dma_parms = NULL;
+> -       }
+> -}
+> -
+> -static u8 udma_get_chan_tpl_index(struct udma_tpl *tpl_map, int chan_id)
+> -{
+> -       int i;
+> -
+> -       for (i = 0; i < tpl_map->levels; i++) {
+> -               if (chan_id >= tpl_map->start_idx[i])
+> -                       return i;
+> -       }
+> -
+> -       return 0;
+> -}
+> -
+> -static void udma_reset_uchan(struct udma_chan *uc)
+> -{
+> -       memset(&uc->config, 0, sizeof(uc->config));
+> -       uc->config.remote_thread_id = -1;
+> -       uc->config.mapped_channel_id = -1;
+> -       uc->config.default_flow_id = -1;
+> -       uc->state = UDMA_CHAN_IS_IDLE;
+> -}
+> -
+> -static void udma_dump_chan_stdata(struct udma_chan *uc)
+> -{
+> -       struct device *dev = uc->ud->dev;
+> -       u32 offset;
+> -       int i;
+> -
+> -       if (uc->config.dir == DMA_MEM_TO_DEV || uc->config.dir == DMA_MEM_TO_MEM) {
+> -               dev_dbg(dev, "TCHAN State data:\n");
+> -               for (i = 0; i < 32; i++) {
+> -                       offset = UDMA_CHAN_RT_STDATA_REG + i * 4;
+> -                       dev_dbg(dev, "TRT_STDATA[%02d]: 0x%08x\n", i,
+> -                               udma_tchanrt_read(uc, offset));
+> -               }
+> -       }
+> -
+> -       if (uc->config.dir == DMA_DEV_TO_MEM || uc->config.dir == DMA_MEM_TO_MEM) {
+> -               dev_dbg(dev, "RCHAN State data:\n");
+> -               for (i = 0; i < 32; i++) {
+> -                       offset = UDMA_CHAN_RT_STDATA_REG + i * 4;
+> -                       dev_dbg(dev, "RRT_STDATA[%02d]: 0x%08x\n", i,
+> -                               udma_rchanrt_read(uc, offset));
+> -               }
+> -       }
+> -}
+> -
+> -static bool udma_is_chan_running(struct udma_chan *uc)
+> -{
+> -       u32 trt_ctl = 0;
+> -       u32 rrt_ctl = 0;
+> -
+> -       if (uc->tchan)
+> -               trt_ctl = udma_tchanrt_read(uc, UDMA_CHAN_RT_CTL_REG);
+> -       if (uc->rchan)
+> -               rrt_ctl = udma_rchanrt_read(uc, UDMA_CHAN_RT_CTL_REG);
+> -
+> -       if (trt_ctl & UDMA_CHAN_RT_CTL_EN || rrt_ctl & UDMA_CHAN_RT_CTL_EN)
+> -               return true;
+> -
+> -       return false;
+> -}
+> -
+>  static bool udma_is_chan_paused(struct udma_chan *uc)
+>  {
+>         u32 val, pause_mask;
+> @@ -275,40 +189,6 @@ static int udma_reset_chan(struct udma_chan *uc, bool hard)
+>         return 0;
+>  }
+>
+> -static void udma_start_desc(struct udma_chan *uc)
+> -{
+> -       struct udma_chan_config *ucc = &uc->config;
+> -
+> -       if (uc->ud->match_data->type == DMA_TYPE_UDMA && ucc->pkt_mode &&
+> -           (uc->cyclic || ucc->dir == DMA_DEV_TO_MEM)) {
+> -               int i;
+> -
+> -               /*
+> -                * UDMA only: Push all descriptors to ring for packet mode
+> -                * cyclic or RX
+> -                * PKTDMA supports pre-linked descriptor and cyclic is not
+> -                * supported
+> -                */
+> -               for (i = 0; i < uc->desc->sglen; i++)
+> -                       udma_push_to_ring(uc, i);
+> -       } else {
+> -               udma_push_to_ring(uc, 0);
+> -       }
+> -}
+> -
+> -static bool udma_chan_needs_reconfiguration(struct udma_chan *uc)
+> -{
+> -       /* Only PDMAs have staticTR */
+> -       if (uc->config.ep_type == PSIL_EP_NATIVE)
+> -               return false;
+> -
+> -       /* Check if the staticTR configuration has changed for TX */
+> -       if (memcmp(&uc->static_tr, &uc->desc->static_tr, sizeof(uc->static_tr)))
+> -               return true;
+> -
+> -       return false;
+> -}
+> -
+>  static int udma_start(struct udma_chan *uc)
+>  {
+>         struct virt_dma_desc *vd = vchan_next_desc(&uc->vc);
+> @@ -453,86 +333,6 @@ static int udma_stop(struct udma_chan *uc)
+>         return 0;
+>  }
+>
+> -static void udma_cyclic_packet_elapsed(struct udma_chan *uc)
+> -{
+> -       struct udma_desc *d = uc->desc;
+> -       struct cppi5_host_desc_t *h_desc;
+> -
+> -       h_desc = d->hwdesc[d->desc_idx].cppi5_desc_vaddr;
+> -       cppi5_hdesc_reset_to_original(h_desc);
+> -       udma_push_to_ring(uc, d->desc_idx);
+> -       d->desc_idx = (d->desc_idx + 1) % d->sglen;
+> -}
+> -
+> -static void udma_check_tx_completion(struct work_struct *work)
+> -{
+> -       struct udma_chan *uc = container_of(work, typeof(*uc),
+> -                                           tx_drain.work.work);
+> -       bool desc_done = true;
+> -       u32 residue_diff;
+> -       ktime_t time_diff;
+> -       unsigned long delay;
+> -       unsigned long flags;
+> -
+> -       while (1) {
+> -               spin_lock_irqsave(&uc->vc.lock, flags);
+> -
+> -               if (uc->desc) {
+> -                       /* Get previous residue and time stamp */
+> -                       residue_diff = uc->tx_drain.residue;
+> -                       time_diff = uc->tx_drain.tstamp;
+> -                       /*
+> -                        * Get current residue and time stamp or see if
+> -                        * transfer is complete
+> -                        */
+> -                       desc_done = udma_is_desc_really_done(uc, uc->desc);
+> -               }
+> -
+> -               if (!desc_done) {
+> -                       /*
+> -                        * Find the time delta and residue delta w.r.t
+> -                        * previous poll
+> -                        */
+> -                       time_diff = ktime_sub(uc->tx_drain.tstamp,
+> -                                             time_diff) + 1;
+> -                       residue_diff -= uc->tx_drain.residue;
+> -                       if (residue_diff) {
+> -                               /*
+> -                                * Try to guess when we should check
+> -                                * next time by calculating rate at
+> -                                * which data is being drained at the
+> -                                * peer device
+> -                                */
+> -                               delay = (time_diff / residue_diff) *
+> -                                       uc->tx_drain.residue;
+> -                       } else {
+> -                               /* No progress, check again in 1 second  */
+> -                               schedule_delayed_work(&uc->tx_drain.work, HZ);
+> -                               break;
+> -                       }
+> -
+> -                       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> -
+> -                       usleep_range(ktime_to_us(delay),
+> -                                    ktime_to_us(delay) + 10);
+> -                       continue;
+> -               }
+> -
+> -               if (uc->desc) {
+> -                       struct udma_desc *d = uc->desc;
+> -
+> -                       uc->ud->decrement_byte_counters(uc, d->residue);
+> -                       uc->ud->start(uc);
+> -                       vchan_cookie_complete(&d->vd);
+> -                       break;
+> -               }
+> -
+> -               break;
+> -       }
+> -
+> -       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> -}
+> -
+>  static irqreturn_t udma_ring_irq_handler(int irq, void *data)
+>  {
+>         struct udma_chan *uc = data;
+> @@ -2097,38 +1897,6 @@ static int pktdma_alloc_chan_resources(struct dma_chan *chan)
+>         return ret;
+>  }
+>
+> -static int udma_slave_config(struct dma_chan *chan,
+> -                            struct dma_slave_config *cfg)
+> -{
+> -       struct udma_chan *uc = to_udma_chan(chan);
+> -
+> -       memcpy(&uc->cfg, cfg, sizeof(uc->cfg));
+> -
+> -       return 0;
+> -}
+> -
+> -static void udma_issue_pending(struct dma_chan *chan)
+> -{
+> -       struct udma_chan *uc = to_udma_chan(chan);
+> -       unsigned long flags;
+> -
+> -       spin_lock_irqsave(&uc->vc.lock, flags);
+> -
+> -       /* If we have something pending and no active descriptor, then */
+> -       if (vchan_issue_pending(&uc->vc) && !uc->desc) {
+> -               /*
+> -                * start a descriptor if the channel is NOT [marked as
+> -                * terminating _and_ it is still running (teardown has not
+> -                * completed yet)].
+> -                */
+> -               if (!(uc->state == UDMA_CHAN_IS_TERMINATING &&
+> -                     udma_is_chan_running(uc)))
+> -                       uc->ud->start(uc);
+> -       }
+> -
+> -       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> -}
+> -
+>  static enum dma_status udma_tx_status(struct dma_chan *chan,
+>                                       dma_cookie_t cookie,
+>                                       struct dma_tx_state *txstate)
+> @@ -2256,98 +2024,6 @@ static int udma_resume(struct dma_chan *chan)
+>         return 0;
+>  }
+>
+> -static int udma_terminate_all(struct dma_chan *chan)
+> -{
+> -       struct udma_chan *uc = to_udma_chan(chan);
+> -       unsigned long flags;
+> -       LIST_HEAD(head);
+> -
+> -       spin_lock_irqsave(&uc->vc.lock, flags);
+> -
+> -       if (udma_is_chan_running(uc))
+> -               uc->ud->stop(uc);
+> -
+> -       if (uc->desc) {
+> -               uc->terminated_desc = uc->desc;
+> -               uc->desc = NULL;
+> -               uc->terminated_desc->terminated = true;
+> -               cancel_delayed_work(&uc->tx_drain.work);
+> -       }
+> -
+> -       uc->paused = false;
+> -
+> -       vchan_get_all_descriptors(&uc->vc, &head);
+> -       spin_unlock_irqrestore(&uc->vc.lock, flags);
+> -       vchan_dma_desc_free_list(&uc->vc, &head);
+> -
+> -       return 0;
+> -}
+> -
+> -static void udma_synchronize(struct dma_chan *chan)
+> -{
+> -       struct udma_chan *uc = to_udma_chan(chan);
+> -       unsigned long timeout = msecs_to_jiffies(1000);
+> -
+> -       vchan_synchronize(&uc->vc);
+> -
+> -       if (uc->state == UDMA_CHAN_IS_TERMINATING) {
+> -               timeout = wait_for_completion_timeout(&uc->teardown_completed,
+> -                                                     timeout);
+> -               if (!timeout) {
+> -                       dev_warn(uc->ud->dev, "chan%d teardown timeout!\n",
+> -                                uc->id);
+> -                       udma_dump_chan_stdata(uc);
+> -                       uc->ud->reset_chan(uc, true);
+> -               }
+> -       }
+> -
+> -       uc->ud->reset_chan(uc, false);
+> -       if (udma_is_chan_running(uc))
+> -               dev_warn(uc->ud->dev, "chan%d refused to stop!\n", uc->id);
+> -
+> -       cancel_delayed_work_sync(&uc->tx_drain.work);
+> -       udma_reset_rings(uc);
+> -}
+> -
+> -/*
+> - * This tasklet handles the completion of a DMA descriptor by
+> - * calling its callback and freeing it.
+> - */
+> -static void udma_vchan_complete(struct tasklet_struct *t)
+> -{
+> -       struct virt_dma_chan *vc = from_tasklet(vc, t, task);
+> -       struct virt_dma_desc *vd, *_vd;
+> -       struct dmaengine_desc_callback cb;
+> -       LIST_HEAD(head);
+> -
+> -       spin_lock_irq(&vc->lock);
+> -       list_splice_tail_init(&vc->desc_completed, &head);
+> -       vd = vc->cyclic;
+> -       if (vd) {
+> -               vc->cyclic = NULL;
+> -               dmaengine_desc_get_callback(&vd->tx, &cb);
+> -       } else {
+> -               memset(&cb, 0, sizeof(cb));
+> -       }
+> -       spin_unlock_irq(&vc->lock);
+> -
+> -       udma_desc_pre_callback(vc, vd, NULL);
+> -       dmaengine_desc_callback_invoke(&cb, NULL);
+> -
+> -       list_for_each_entry_safe(vd, _vd, &head, node) {
+> -               struct dmaengine_result result;
+> -
+> -               dmaengine_desc_get_callback(&vd->tx, &cb);
+> -
+> -               list_del(&vd->node);
+> -
+> -               udma_desc_pre_callback(vc, vd, &result);
+> -               dmaengine_desc_callback_invoke(&cb, &result);
+> -
+> -               vchan_vdesc_fini(vd);
+> -       }
+> -}
+> -
+>  static void udma_free_chan_resources(struct dma_chan *chan)
+>  {
+>         struct udma_chan *uc = to_udma_chan(chan);
+> @@ -2822,17 +2498,6 @@ static int udma_get_mmrs(struct platform_device *pdev, struct udma_dev *ud)
+>         return 0;
+>  }
+>
+> -static void udma_mark_resource_ranges(struct udma_dev *ud, unsigned long *map,
+> -                                     struct ti_sci_resource_desc *rm_desc,
+> -                                     char *name)
+> -{
+> -       bitmap_clear(map, rm_desc->start, rm_desc->num);
+> -       bitmap_clear(map, rm_desc->start_sec, rm_desc->num_sec);
+> -       dev_dbg(ud->dev, "ti_sci resource range for %s: %d:%d | %d:%d\n", name,
+> -               rm_desc->start, rm_desc->num, rm_desc->start_sec,
+> -               rm_desc->num_sec);
+> -}
+> -
+>  static const char * const range_names[] = {
+>         [RM_RANGE_BCHAN] = "ti,sci-rm-range-bchan",
+>         [RM_RANGE_TCHAN] = "ti,sci-rm-range-tchan",
+> @@ -3446,202 +3111,6 @@ static int setup_resources(struct udma_dev *ud)
+>         return ch_count;
+>  }
+>
+> -static int udma_setup_rx_flush(struct udma_dev *ud)
+> -{
+> -       struct udma_rx_flush *rx_flush = &ud->rx_flush;
+> -       struct cppi5_desc_hdr_t *tr_desc;
+> -       struct cppi5_tr_type1_t *tr_req;
+> -       struct cppi5_host_desc_t *desc;
+> -       struct device *dev = ud->dev;
+> -       struct udma_hwdesc *hwdesc;
+> -       size_t tr_size;
+> -
+> -       /* Allocate 1K buffer for discarded data on RX channel teardown */
+> -       rx_flush->buffer_size = SZ_1K;
+> -       rx_flush->buffer_vaddr = devm_kzalloc(dev, rx_flush->buffer_size,
+> -                                             GFP_KERNEL);
+> -       if (!rx_flush->buffer_vaddr)
+> -               return -ENOMEM;
+> -
+> -       rx_flush->buffer_paddr = dma_map_single(dev, rx_flush->buffer_vaddr,
+> -                                               rx_flush->buffer_size,
+> -                                               DMA_TO_DEVICE);
+> -       if (dma_mapping_error(dev, rx_flush->buffer_paddr))
+> -               return -ENOMEM;
+> -
+> -       /* Set up descriptor to be used for TR mode */
+> -       hwdesc = &rx_flush->hwdescs[0];
+> -       tr_size = sizeof(struct cppi5_tr_type1_t);
+> -       hwdesc->cppi5_desc_size = cppi5_trdesc_calc_size(tr_size, 1);
+> -       hwdesc->cppi5_desc_size = ALIGN(hwdesc->cppi5_desc_size,
+> -                                       ud->desc_align);
+> -
+> -       hwdesc->cppi5_desc_vaddr = devm_kzalloc(dev, hwdesc->cppi5_desc_size,
+> -                                               GFP_KERNEL);
+> -       if (!hwdesc->cppi5_desc_vaddr)
+> -               return -ENOMEM;
+> -
+> -       hwdesc->cppi5_desc_paddr = dma_map_single(dev, hwdesc->cppi5_desc_vaddr,
+> -                                                 hwdesc->cppi5_desc_size,
+> -                                                 DMA_TO_DEVICE);
+> -       if (dma_mapping_error(dev, hwdesc->cppi5_desc_paddr))
+> -               return -ENOMEM;
+> -
+> -       /* Start of the TR req records */
+> -       hwdesc->tr_req_base = hwdesc->cppi5_desc_vaddr + tr_size;
+> -       /* Start address of the TR response array */
+> -       hwdesc->tr_resp_base = hwdesc->tr_req_base + tr_size;
+> -
+> -       tr_desc = hwdesc->cppi5_desc_vaddr;
+> -       cppi5_trdesc_init(tr_desc, 1, tr_size, 0, 0);
+> -       cppi5_desc_set_pktids(tr_desc, 0, CPPI5_INFO1_DESC_FLOWID_DEFAULT);
+> -       cppi5_desc_set_retpolicy(tr_desc, 0, 0);
+> -
+> -       tr_req = hwdesc->tr_req_base;
+> -       cppi5_tr_init(&tr_req->flags, CPPI5_TR_TYPE1, false, false,
+> -                     CPPI5_TR_EVENT_SIZE_COMPLETION, 0);
+> -       cppi5_tr_csf_set(&tr_req->flags, CPPI5_TR_CSF_SUPR_EVT);
+> -
+> -       tr_req->addr = rx_flush->buffer_paddr;
+> -       tr_req->icnt0 = rx_flush->buffer_size;
+> -       tr_req->icnt1 = 1;
+> -
+> -       dma_sync_single_for_device(dev, hwdesc->cppi5_desc_paddr,
+> -                                  hwdesc->cppi5_desc_size, DMA_TO_DEVICE);
+> -
+> -       /* Set up descriptor to be used for packet mode */
+> -       hwdesc = &rx_flush->hwdescs[1];
+> -       hwdesc->cppi5_desc_size = ALIGN(sizeof(struct cppi5_host_desc_t) +
+> -                                       CPPI5_INFO0_HDESC_EPIB_SIZE +
+> -                                       CPPI5_INFO0_HDESC_PSDATA_MAX_SIZE,
+> -                                       ud->desc_align);
+> -
+> -       hwdesc->cppi5_desc_vaddr = devm_kzalloc(dev, hwdesc->cppi5_desc_size,
+> -                                               GFP_KERNEL);
+> -       if (!hwdesc->cppi5_desc_vaddr)
+> -               return -ENOMEM;
+> -
+> -       hwdesc->cppi5_desc_paddr = dma_map_single(dev, hwdesc->cppi5_desc_vaddr,
+> -                                                 hwdesc->cppi5_desc_size,
+> -                                                 DMA_TO_DEVICE);
+> -       if (dma_mapping_error(dev, hwdesc->cppi5_desc_paddr))
+> -               return -ENOMEM;
+> -
+> -       desc = hwdesc->cppi5_desc_vaddr;
+> -       cppi5_hdesc_init(desc, 0, 0);
+> -       cppi5_desc_set_pktids(&desc->hdr, 0, CPPI5_INFO1_DESC_FLOWID_DEFAULT);
+> -       cppi5_desc_set_retpolicy(&desc->hdr, 0, 0);
+> -
+> -       cppi5_hdesc_attach_buf(desc,
+> -                              rx_flush->buffer_paddr, rx_flush->buffer_size,
+> -                              rx_flush->buffer_paddr, rx_flush->buffer_size);
+> -
+> -       dma_sync_single_for_device(dev, hwdesc->cppi5_desc_paddr,
+> -                                  hwdesc->cppi5_desc_size, DMA_TO_DEVICE);
+> -       return 0;
+> -}
+> -
+> -#ifdef CONFIG_DEBUG_FS
+> -static void udma_dbg_summary_show_chan(struct seq_file *s,
+> -                                      struct dma_chan *chan)
+> -{
+> -       struct udma_chan *uc = to_udma_chan(chan);
+> -       struct udma_chan_config *ucc = &uc->config;
+> -
+> -       seq_printf(s, " %-13s| %s", dma_chan_name(chan),
+> -                  chan->dbg_client_name ?: "in-use");
+> -       if (ucc->tr_trigger_type)
+> -               seq_puts(s, " (triggered, ");
+> -       else
+> -               seq_printf(s, " (%s, ",
+> -                          dmaengine_get_direction_text(uc->config.dir));
+> -
+> -       switch (uc->config.dir) {
+> -       case DMA_MEM_TO_MEM:
+> -               if (uc->ud->match_data->type == DMA_TYPE_BCDMA) {
+> -                       seq_printf(s, "bchan%d)\n", uc->bchan->id);
+> -                       return;
+> -               }
+> -
+> -               seq_printf(s, "chan%d pair [0x%04x -> 0x%04x], ", uc->tchan->id,
+> -                          ucc->src_thread, ucc->dst_thread);
+> -               break;
+> -       case DMA_DEV_TO_MEM:
+> -               seq_printf(s, "rchan%d [0x%04x -> 0x%04x], ", uc->rchan->id,
+> -                          ucc->src_thread, ucc->dst_thread);
+> -               if (uc->ud->match_data->type == DMA_TYPE_PKTDMA)
+> -                       seq_printf(s, "rflow%d, ", uc->rflow->id);
+> -               break;
+> -       case DMA_MEM_TO_DEV:
+> -               seq_printf(s, "tchan%d [0x%04x -> 0x%04x], ", uc->tchan->id,
+> -                          ucc->src_thread, ucc->dst_thread);
+> -               if (uc->ud->match_data->type == DMA_TYPE_PKTDMA)
+> -                       seq_printf(s, "tflow%d, ", uc->tchan->tflow_id);
+> -               break;
+> -       default:
+> -               seq_printf(s, ")\n");
+> -               return;
+> -       }
+> -
+> -       if (ucc->ep_type == PSIL_EP_NATIVE) {
+> -               seq_printf(s, "PSI-L Native");
+> -               if (ucc->metadata_size) {
+> -                       seq_printf(s, "[%s", ucc->needs_epib ? " EPIB" : "");
+> -                       if (ucc->psd_size)
+> -                               seq_printf(s, " PSDsize:%u", ucc->psd_size);
+> -                       seq_printf(s, " ]");
+> -               }
+> -       } else {
+> -               seq_printf(s, "PDMA");
+> -               if (ucc->enable_acc32 || ucc->enable_burst)
+> -                       seq_printf(s, "[%s%s ]",
+> -                                  ucc->enable_acc32 ? " ACC32" : "",
+> -                                  ucc->enable_burst ? " BURST" : "");
+> -       }
+> -
+> -       seq_printf(s, ", %s)\n", ucc->pkt_mode ? "Packet mode" : "TR mode");
+> -}
+> -
+> -static void udma_dbg_summary_show(struct seq_file *s,
+> -                                 struct dma_device *dma_dev)
+> -{
+> -       struct dma_chan *chan;
+> -
+> -       list_for_each_entry(chan, &dma_dev->channels, device_node) {
+> -               if (chan->client_count)
+> -                       udma_dbg_summary_show_chan(s, chan);
+> -       }
+> -}
+> -#endif /* CONFIG_DEBUG_FS */
+> -
+> -static enum dmaengine_alignment udma_get_copy_align(struct udma_dev *ud)
+> -{
+> -       const struct udma_match_data *match_data = ud->match_data;
+> -       u8 tpl;
+> -
+> -       if (!match_data->enable_memcpy_support)
+> -               return DMAENGINE_ALIGN_8_BYTES;
+> -
+> -       /* Get the highest TPL level the device supports for memcpy */
+> -       if (ud->bchan_cnt)
+> -               tpl = udma_get_chan_tpl_index(&ud->bchan_tpl, 0);
+> -       else if (ud->tchan_cnt)
+> -               tpl = udma_get_chan_tpl_index(&ud->tchan_tpl, 0);
+> -       else
+> -               return DMAENGINE_ALIGN_8_BYTES;
+> -
+> -       switch (match_data->burst_size[tpl]) {
+> -       case TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_256_BYTES:
+> -               return DMAENGINE_ALIGN_256_BYTES;
+> -       case TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_128_BYTES:
+> -               return DMAENGINE_ALIGN_128_BYTES;
+> -       case TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_64_BYTES:
+> -       fallthrough;
+> -       default:
+> -               return DMAENGINE_ALIGN_64_BYTES;
+> -       }
+> -}
+> -
+>  static int udma_probe(struct platform_device *pdev)
+>  {
+>         struct device_node *navss_node = pdev->dev.parent->of_node;
+> diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
+> index 59170714f53cc..a6d7aba83a09b 100644
+> --- a/drivers/dma/ti/k3-udma.h
+> +++ b/drivers/dma/ti/k3-udma.h
+> @@ -587,9 +587,6 @@ struct dma_async_tx_descriptor *udma_prep_dma_cyclic(struct dma_chan *chan, dma_
+>  struct dma_async_tx_descriptor *udma_prep_dma_memcpy(struct dma_chan *chan,
+>                                                      dma_addr_t dest, dma_addr_t src,
+>                                                      size_t len, unsigned long tx_flags);
+> -void udma_desc_pre_callback(struct virt_dma_chan *vc,
+> -                           struct virt_dma_desc *vd,
+> -                           struct dmaengine_result *result);
+>
+>  int udma_push_to_ring(struct udma_chan *uc, int idx);
+>  int udma_pop_from_ring(struct udma_chan *uc, dma_addr_t *addr);
+> @@ -597,6 +594,34 @@ void udma_reset_rings(struct udma_chan *uc);
+>
+>  int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+>  int navss_psil_unpair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+> +void udma_start_desc(struct udma_chan *uc);
+> +u8 udma_get_chan_tpl_index(struct udma_tpl *tpl_map, int chan_id);
+> +void k3_configure_chan_coherency(struct dma_chan *chan, u32 asel);
+> +void udma_reset_uchan(struct udma_chan *uc);
+> +void udma_dump_chan_stdata(struct udma_chan *uc);
+> +bool udma_is_chan_running(struct udma_chan *uc);
+> +
+> +bool udma_chan_needs_reconfiguration(struct udma_chan *uc);
+> +void udma_cyclic_packet_elapsed(struct udma_chan *uc);
+> +void udma_check_tx_completion(struct work_struct *work);
+> +int udma_slave_config(struct dma_chan *chan,
+> +                     struct dma_slave_config *cfg);
+> +void udma_issue_pending(struct dma_chan *chan);
+> +int udma_terminate_all(struct dma_chan *chan);
+> +void udma_synchronize(struct dma_chan *chan);
+> +void udma_vchan_complete(struct tasklet_struct *t);
+> +void udma_mark_resource_ranges(struct udma_dev *ud, unsigned long *map,
+> +                              struct ti_sci_resource_desc *rm_desc,
+> +                              char *name);
+> +int udma_setup_rx_flush(struct udma_dev *ud);
+> +enum dmaengine_alignment udma_get_copy_align(struct udma_dev *ud);
+> +
+> +#ifdef CONFIG_DEBUG_FS
+> +void udma_dbg_summary_show_chan(struct seq_file *s,
+> +                               struct dma_chan *chan);
+> +void udma_dbg_summary_show(struct seq_file *s,
+> +                          struct dma_device *dma_dev);
+> +#endif /* CONFIG_DEBUG_FS */
+>
+>  /* Direct access to UDMA low lever resources for the glue layer */
+>  int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+>
+> --
+> 2.55.0
+>
+>
 
