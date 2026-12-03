@@ -2,101 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A08606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 05:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D7A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 05:30:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RXX8A6HO;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WhK9n5cq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aHQieNIj;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nFEdqKq/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=M9tZ8dOhUNfiDyAVyYgRRXbsvjWiRg8FdGgfUpuLKnE=; b=RXX8A6HOA6bUgB
-	fQO9udLqKRl/iVOvcTlYzAWR2LHRboV2KEn3OMoScouSmD0vHwTwS9MIATEzg1EYz8A5Rie5aQHja
-	kj8u78jfVMudXNAzhTx3LlmKMBi6D4iR/x3OWzLamFydjl+uIVEMJ8kGRfHnIWkPo0Y1/Oi6vpAN9
-	r9ybceNotc6aNbT/1thbKQHcCYh5u3jnO68utsH/U4xX9NQVJUuHC1ibd8xZzzo3OLj/+rXdvZkRv
-	BHJbVUynk4wgLWN7PuAAn8Z6dC0sLRiiFoD82EvVz+fi+dDzxVme/B8uXVSb4GZlgBoJwb4sK9BRF
-	DjhKYBDxoARKOdYs5zvA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=aHQieNIjYp29qJgGtPkluUWAbd
+	njZgH0Dc9m1zbjJ79jHtlm9UxdP0VFMHk/VjQ40kym347Wxp/qAfEF+D4czlCFKkuyYNM5lgBzUIc
+	D47NeBKq20CTugobBiF+maVXvcBwl/+UuGZS99HNoCW4s9hgFui0g4H+QeKjvnyoeUUi9yX3gXijK
+	ZiTT3skvzWU3AWTvGhi84/5zMA0xLV3kZmcFw7X0ZiiFWZHahO48hoVQtcezwXTjzUpbxTi4fndC6
+	rWIHcMjEr8fN6+H+AOwByNRNyliiCLU3mp+n5wMai4aADitvBH7smsjwH8Fb9/MmVMM3Jy+hjewBD
+	0mcVr21g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzJB-0000000DaKJ-2DLf;
-	Thu, 03 Dec 2026 05:24:41 +0000
-Received: from mgamail.intel.com ([192.198.163.13])
+	id 1xYzOm-0000000DavM-1OQ9;
+	Thu, 03 Dec 2026 05:30:28 +0000
+Received: from shelob.surriel.com ([96.67.55.147])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzJ5-0000000DaIY-1mnS
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 05:24:41 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796275475; x=1827811475;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=M9tZ8dOhUNfiDyAVyYgRRXbsvjWiRg8FdGgfUpuLKnE=;
-  b=WhK9n5cq1Wk+u0hB3p07sa+1QKHC1OMqURGNd3xMZwGa0hc98nwi06a4
-   Rn4xM3sDUSr4Ifu86jtsC4fBMmNnP+piz+5T2GmhtFtrkc0tEKLmSswDq
-   0j8Tvm/Ulv2ejgX+YQVsnPDdhCD2hENu1L0i2hKIbckHJNKIF3TMSOjJD
-   z8VseNtEJkNt5YkaK73yNYas16GYaNghJTHgTExIMcscAoxFxlUVMO865
-   LWS/PyIowdSyzfZPPnqfIbRHDpsVd34KrzGs5VPWdKXbV8QUfiIwPP6i7
-   sAruG4NgePgbM5SZOc3XufLDHPEAom3SRBn6sAZLponfxGrWiG9YV6rRo
-   g==;
-X-CSE-ConnectionGUID: dDna1GxuSI6s2t+mZh4olw==
-X-CSE-MsgGUID: nbOr41H1S96LyXM8FMvokw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5189584"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5189584"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:24:34 -0800
-X-CSE-ConnectionGUID: hbAvrFZMSJmkPXVIcYPAFQ==
-X-CSE-MsgGUID: aN9m0FGQQs+vaAEVHyNX8w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14036346"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:24:27 -0800
-Message-ID: <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
-Date: Thu, 3 Dec 2026 13:24:25 +0800
+	id 1xYzOj-0000000Daum-0YdJ;
+	Thu, 03 Dec 2026 05:30:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=T/OPc2e5t+KFGHYwHKClcDLCeQLBQG8y0Bb7zA+dJeo=; b=nFEdqK
+	q/uS8/sYETDDN2ezngW7e7QkXhl6aBHWgCAuHDUN0Ptm8/iCfubd1lo8xvIDIqyuDK0VRlp+rqXXK
+	K1WS3Qhwi3Zr/c1yDOyo0Qu9sigi5AdYWiVZ1QHFvFeO6H00QFvnx0T2M0glwXWQ0EGOm4RTncvb+
+	keHqkPSVol9fwhbfMjZ7ZBA+V9JcjGsukRmQo53tWiRT60uFbd3Gve223wXzmJFv+u28xaR659rhf
+	hs5Kwdxv8EmUqVD0ylzaX/jPhJxMiit0a6ebLQRHrHZ/XGNMZ0wFZxU2+JeRXy6RhJFzP3xQZ8b5n
+	TPu7Tg5mtQwWtGxA5OkcrHjZYKxg==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYzO7-000000022Cg-0ckN;
+	Thu, 03 Dec 2026 05:29:47 +0000
+Message-ID: <07ae47c3edf6e76e9adad8316ec36e36fb587686.camel@surriel.com>
+Subject: Re: [PATCH RFC v2 02/54] riscv: test for Svnapot in pte_napot()
+From: Rik van Riel <riel@surriel.com>
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
+ <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
+ Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
+ Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
+ Marinas <catalin.marinas@arm.com>, Dave Hansen	
+ <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
+ Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
+ <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
+ Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
+ Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
+ Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
+ Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+Date: Thu, 03 Dec 2026 00:29:46 -0500
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+	 <20261126-generic-set-memory-v0-1-v2-2-723f1e33c3d8@kernel.org>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
- Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU backing
- with a tag
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261125081121.379481-15-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_212435_526386_91B3ED85 
-X-CRM114-Status: GOOD (  23.03  )
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261202_213025_640641_DEC08963 
+X-CRM114-Status: GOOD (  12.12  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,127 +114,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
-> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the device
-> and its vIOMMU use the same physical IOMMU.
-> 
-> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
-> pointer instead of a physical IOMMU pointer, so the same comparison
-> cannot be used.
-> 
-> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
-> perform the comparison only for those vIOMMUs. All existing vIOMMUs
-> select that value, so their behavior is unchanged.
-> 
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
->   drivers/iommu/iommufd/viommu.c       | 11 +++++++----
->   include/linux/iommufd.h              |  5 +++++
->   3 files changed, 18 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
-> index ae62db50885c..859eadf05f1d 100644
-> --- a/drivers/iommu/iommufd/hw_pagetable.c
-> +++ b/drivers/iommu/iommufd/hw_pagetable.c
-> @@ -404,10 +404,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
->   		struct iommufd_viommu *viommu;
->   
->   		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
-> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
-> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> -			rc = -EINVAL;
-> -			goto out_unlock;
-> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
-> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
-> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> +				rc = -EINVAL;
-> +				goto out_unlock;
-> +			}
+On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
+> pte_napot() tests only bit 63 and relies on its callers to check that
+> the
+> CPU supports Svnapot.
+>=20
+> On T-Head CPUs bit 63 is not the NAPOT bit: it is set in the non-
+> cached I/O
+> mappings (_PAGE_IO_THEAD).
+>=20
+> pte_pfn() checks has_svnapot() before pte_napot(), but
+> pte_leaf_size() does
+> not. With CONFIG_RISCV_ISA_SVNAPOT=3Dy on T-Head, a page of an I/O
+> mapping
+> looks like a NAPOT block and pte_leaf_size() derives its size from
+> the
+> alignment of its PFN. perf then reports a bogus page size for
+> addresses in
+> I/O mappings.
+>=20
+> Check has_svnapot() in pte_napot() so that its callers don't have to,
+> and
+> drop the check that became redundant in pte_pfn().
+>=20
+> Fixes: e0fe5ab4192c ("riscv: Fix pte_leaf_size() for NAPOT")
+> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-What happens when viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU? A
-nested hwpt is not valid for such a viommu, but this code skips the
-check and still calls iommufd_viommu_alloc_hwpt_nested(). That function
-dereferences viommu->iommu_dev->ops, which after the next patch aliases
-tsm_dev. How about rejecting it explicitly:
+Acked-by: Rik van Riel <riel@surriel.com>
 
-         if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU) {
-                 rc = -EOPNOTSUPP;
-                 goto out_unlock;
-         }
-
-         iommu_dev = iommufd_device_get_iommu_dev(idev);
-         if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-                 rc = -EINVAL;
-                 goto out_unlock;
-         }
-
->   		}
->   		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
->   			viommu, cmd->flags, &user_data);
-> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
-> index 472381b96a8e..dab499d24c45 100644
-> --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	 * pluggable IOMMU instance (if exists) is responsible for refcounting
->   	 * on its own.
->   	 */
-> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
->   	viommu->iommu_dev = iommu_dev;
->   
->   	rc = ops->viommu_init(viommu, idev->dev,
-> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   		goto out_put_idev;
->   	}
->   
-> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
-> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> -		rc = -EINVAL;
-> -		goto out_put_idev;
-> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
-> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
-> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> +			rc = -EINVAL;
-> +			goto out_put_idev;
-> +		}
-
-Similar concern here, although a tsm-backed viommu does need vdevices,
-so this path can't simply be rejected. Skipping the check means the core
-accepts any idev for a tsm viommu, without verifying that the device is
-managed by viommu->tsm_dev.
-
->   	}
->   
->   	mutex_lock(&idev->igroup->lock);
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index 5f5c67b24134..192d46b8ccfd 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -98,9 +98,14 @@ void iommufd_access_detach(struct iommufd_access *access);
->   
->   void iommufd_ctx_get(struct iommufd_ctx *ictx);
->   
-> +enum iommufd_viommu_backing {
-> +	IOMMUFD_VIOMMU_BACKING_IOMMU,
-> +};
-> +
->   struct iommufd_viommu {
->   	struct iommufd_object obj;
->   	struct iommufd_ctx *ictx;
-> +	enum iommufd_viommu_backing backing;
->   	struct iommu_device *iommu_dev;
->   	struct iommufd_hwpt_paging *hwpt;
->   	struct file *kvm_file;
-
-Thanks,
-baolu
+--=20
+All Rights Reversed.
 
