@@ -2,90 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23527606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218B2606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AMVYWwBP;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WJiuMcGz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FB7gSe+L;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Lm+JJeqY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FnDUXzWGXaEYqgjSB8YjJVKa9MzhnYRh8vgsnbjwkFg=; b=AMVYWwBPM+U77DMwC5foC5lQ69
-	Gezi3dKB0/Cfa1m6Y+spfODcpGe+MtQ2vRQNkCoLxolE2TzB5G5gPcMPK6Jzq+90dII5zomVp0uzA
-	gVUL6Dr8Zlt/B72URp+M0VLisx6WCHem9OPpptf7GxWi776ApunekTcTuD6STYbaOmz7rXi5isz9b
-	zGLkAMApWpKI5DCZ40+iAilVrNc685RedMaIGvkWNABuVv3IvdpyhlsHvZB34Tuz33mbDxkyRJPhW
-	2ZVxKanRUDLXJRxcjbjzbjVOwvXGljplLV/AqLRQ1nSKe5YUOb7QkEaSUZurlNGc0UGiDpKKfJsyA
-	w+wUNVNw==;
+	bh=wlBqTwL+KziTK6VNsTqRroZoY3NfXURbaBP/XsveoQo=; b=FB7gSe+Lg73Y4DOYEZzBu4dPEB
+	fx4YtI1zDuvTdFwGQ6/ctGyjcVBFtbJ2ocutAdBXg45oT1rfPQz238rR96SGDodUzgTEzzQyKasgC
+	a2f74LIcl6qeKhy3VAxGuMm9DXPb+J66ZILxjUmL9oAoLCaTgNWDeIipTjMKPe1bYlUoKApVn61KA
+	EiQszCLw/ItWDDuDqWiBrkvDsDTNYop9Wu24rCdXiIk9pItMn0+qA4M8bS0+uQhVmpLKXx1SPKJMZ
+	bVB/RydoquJtduZpf7pxthwCFFxVYM8ik3jBDZw+NOThKGx7NrEwHtmpunVJNGWbhFUc5lHrMoX2n
+	AU1dY8gQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZB3Z-0000000FWcZ-0gdQ;
-	Thu, 03 Dec 2026 17:57:22 +0000
-Received: from mgamail.intel.com ([192.198.163.17])
+	id 1xZB48-0000000FWrw-1Qyx;
+	Thu, 03 Dec 2026 17:57:56 +0000
+Received: from mail-westcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c112::7] helo=CY3PR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZB3O-0000000FWYM-3nQ1
+	id 1xZB3t-0000000FWk2-37t5
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 17:57:13 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796320630; x=1827856630;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FnDUXzWGXaEYqgjSB8YjJVKa9MzhnYRh8vgsnbjwkFg=;
-  b=WJiuMcGzWz559VaaRch6Z/sdYxGGi/7EystZbwVMZiqY+Z48mE2TQHAK
-   +k2pMtaVN/7SMMXB5E4aGkmyuCxPSwCKvXIArD8u8Av35c0C4AB4wzKkt
-   cZxvkcpLqnK/ydDn2wfCassI7cDcwlmt6JPhD0BsBFCs61c5Wwf9Ss0zn
-   0BdZAedZ3aiE+eWdUBbt08nbzWUcLLHf2xttyhrl6pHvBl6oyiivBTEay
-   DFGLP4vOBg6y3CdQZyYqPq1QkqWNYayMmAWyKym95HSkqAsgnphaDvIOz
-   zNjMOaE2o8/JXBTlxT9yqGV9zOqBQOWLzVCt4MbmOZI9/ivhFF8hlojde
-   A==;
-X-CSE-ConnectionGUID: 7hHii4i6RkaHjiT20KguVg==
-X-CSE-MsgGUID: MdY071xiTSSCRV9wLjP0ow==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5302271"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5302271"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:57:10 -0800
-X-CSE-ConnectionGUID: w6Hh6ojtSPyivNrPVCBLwQ==
-X-CSE-MsgGUID: 59sE93wORu2H3dS+Fd3rag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13790762"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:57:07 -0800
-Date: Thu, 3 Dec 2026 19:57:04 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Maxime Ripard <mripard@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 4/8] iio: adc: at91_adc: convert to
- device_property_*() APIs
-Message-ID: <axGtcNjzqmcnB4Bh@ashevche-desk.local>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
- <20261203-at91-adc-v6-v6-4-bfa754299f54@gmail.com>
+	Thu, 03 Dec 2026 17:57:49 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tDLmwzbnHPU2GZe8D9qOOaRLyRwhesBwR2n26bjuDGXLis5jyEvh6P/0JA60WUKri4tEr6RMGQF/FL3Zrxv3eHXJQifu536IQmhu++AtSXrNBKK09cqpzet6HfNePEND4suRPvcLBVB9nitbAwupWKZCRqRFStPvuFYfwL+Ce6Nc8zRTeUF49jNXA9XW3wGwBFUTbjdfy3/jC1013N6OAFyFgAS0CZCXgyU0a1dqgtNEEF5xMLJrFgoIkgr8lhRBb03q9mE15kze/v2agXolOjgNgdTC9nYRrwutwYL9u/n+g6bBbfl7g9tw8iC2nVCOjz4m2EkT9n0SfMkii4qjFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wlBqTwL+KziTK6VNsTqRroZoY3NfXURbaBP/XsveoQo=;
+ b=Ae33ZNGDPURbbl52KqXvKczesO+qLdc4gKvvUWSKsr0fhQsFi67t27fO3vgHNUSsq1FYL4Yq3n9oTc4DAfxPpVY+5HDGnukqb8FtdUDhi4my+50NHVWi+yaj5o0ADMpSxTuoJ7ft3FGVD3MZXhde/Q8gRXIYuFi4l/T3L68rXEomMVjxZcpN3xYYJ8D8NzrrubES/EMLpVaqHglfHaEhKruiOLvw56rCp6qNH6eGdp90BqdCaXcwVnjEsf7IzfqUSdoyvcLXLM963EzppCvPf66wBzF1chP+DwL+yEPqioAp/YlSPjZmHuF0jvXLeAkWVJuzUcitvGoG6GpDw24TJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linaro.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wlBqTwL+KziTK6VNsTqRroZoY3NfXURbaBP/XsveoQo=;
+ b=Lm+JJeqYCNIVU1fO04piFko6v9Gj+A5U/e/RIeQUEmN/QY2z9joeyRfKywHkJhDuOFtVt53yGghfFnHq9IOJrLeBOPVvrOXqPV8/lj2xE/a528XlcadY/75bW3T4K0JQ7W5QjFIQ56YiKvuXhrZutlPSWCaiskQ4PR3gEpp75jU=
+Received: from CH2PR12CA0021.namprd12.prod.outlook.com (2603:10b6:610:57::31)
+ by CY8PR12MB8409.namprd12.prod.outlook.com (2603:10b6:930:7f::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 17:57:35 +0000
+Received: from CH01EPF000BE94D.namprd02.prod.outlook.com
+ (2603:10b6:610:57:cafe::5f) by CH2PR12CA0021.outlook.office365.com
+ (2603:10b6:610:57::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Thu, 3
+ Dec 2026 17:57:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH01EPF000BE94D.mail.protection.outlook.com (10.167.244.202) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:57:32 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 11:57:32 -0600
+Received: from xsjblevinsk51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 11:57:31 -0600
+From: Ben Levinsky <ben.levinsky@amd.com>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>, Bjorn Andersson
+	<andersson@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>
+CC: <michal.simek@amd.com>, <tanmay.shah@amd.com>, <ben.levinsky@amd.com>,
+	<linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH v4 0/4] Add AMD PL Mailbox and RPMsg support for the AMD BRAM remoteproc
+Date: Thu, 3 Dec 2026 09:57:27 -0800
+Message-ID: <20261203175731.661503-1-ben.levinsky@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-at91-adc-v6-v6-4-bfa754299f54@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE94D:EE_|CY8PR12MB8409:EE_
+X-MS-Office365-Filtering-Correlation-Id: 91244564-84f6-476c-76db-08df5166e7e0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|7416014|376014|1800799024|36860700016|5023799004|11063799006|18002099003|261009223327099003|261009223027099003|261009221227099003|261009220027099003|261009221727099003|13003099007|56012099006|10067099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261102123227099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: EnScA2p2eB3/WeY4i/l6yWfZU5XwU655wxnbutCp6AyWvRWzLTr2qMJoPFH6piVEAyL/3MFX9Xf9T5/Dtz5WOHLh9rzncHmpeuttJqkyvw7kUXx6VZ7/vsG/c0QrpNaIRFeH7EBUMoWfuuoXrlVWUomxdJyep/mQMivb2ogP/kFOYS0jXdBh1Ouj9cTFZ+dMqH5eVW4Y+d1DIVhf8U8iUl7oSQG+ushq7wiwYgCZ0Kapq5L+o1Djm6Kpc7uGIXjK7i32Zuqt0V5WLhOSkSra9l/T6a5ATrMTPm1VDBl0EQ/1Ok1OEUTmmP1qjN4jZZK52mOo3qQ4API+J8xoHzHYLqyb1fO/5ROwUH+SXNEH37rsTviuFnkfKde+/sAEsajbk4v+2RdI4sSEp8eqlAGk/qtl095u2V43n4Ba53R0JfE9YlXJERJnrvWeBEw7hMhrvLcv13wPPk/Wk9jkN7nbULeLRnIebndDsvNacxf0Iaxy6REGwr5jbiUgR8eAgqppCOLe3ZrG2rLJ7+NxkX5rVxjFePetiqm8ehRdlMDmhLNumj9swRnprzvFJVwy6+zA6K041IGpmnOb8CkT76T+CCaVnsSYQlhhChc8/kOXzEhcfNHuSZNI+uiv15Jlm4omK+NYRABrb2f1IvhOp75XuEFrLrDJXELT9IpshioxC2s=
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(376014)(1800799024)(36860700016)(5023799004)(11063799006)(18002099003)(261009223327099003)(261009223027099003)(261009221227099003)(261009220027099003)(261009221727099003)(13003099007)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: l+lc0R5lY3WGhvUf0fHpw7MyEN6cmD21Tl0HCf04kAeQTolGTM7e+mMKjtJ+08CmGvd46qhZi0EA7EFxByBUsoSBHr7H+vBthgxojBboWYRe9vzTMmLBo8aq+aFhWrPM6MxMHY6y6+kzywEHzn8S2YZbnWpj5aVkZnYeWtoZUKkEZU05MSBD294usJPiGYL9B8sMAfH7+81gAZEu1kyeynnrHkrqh+GpBUnOnYg+vkg27Ov4myw9Y3Dq4I+Eq2H0pBM9CNcD+Z5MLlpO+6kOXlHU19fwkAGMCSHWgkHrEUJ0YgaA2zRx0+Tu+fhwGaFs8VBvf5C/evJgMYg/ghs0qurZrr7k3IlQs7RA9+eLAPOqWvBvjlyP13Bb7t1ZkIyF3WqOBBCOvz7RsKw/x7/4l9ECjAFmP/fI9C61yQFEMKUT3aQJETFrm39r949jOOfO
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:57:32.8090
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91244564-84f6-476c-76db-08df5166e7e0
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE94D.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8409
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_095712_626685_BF807FB9 
-X-CRM114-Status: GOOD (  12.69  )
-X-Spam-Score: -4.6 (----)
+X-CRM114-CacheID: sfid-20261203_095741_790799_327EC088 
+X-CRM114-Status: GOOD (  14.95  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,43 +122,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 07:30:08PM +0200, Abdelnasser Hussein wrote:
-> Read the atmel,adc-* properties through device_property_*() in
-> at91_adc_probe() and at91_adc_probe_ts(), dropping the local
-> device_node.
-> 
-> Use a local struct device pointer and a propname variable, return the
-> actual property-read error with the property name in the message, and
-> replace the atmel,adc-use-res string comparison with
-> device_property_match_string().
+This series adds a driver for the AMD PL Mailbox soft IP and uses it to
+add RPMsg support to the AMD MicroBlaze/V BRAM remoteproc driver.
 
-> With the of_* helpers gone, drop <linux/of.h> (<linux/platform_device.h>
-> already provides struct of_device_id).
+Patches 1-2 add the PL Mailbox binding and driver, and patches 3-4 add
+RPMsg resources to the BRAM remoteproc binding and driver.
 
-Again the commit message lacks of answer to "why?".
+Changes in v4:
+- Drop the Assisted-by tags; tool use is noted above.
+- dt-bindings: mailbox: Drop the lkml list from the MAINTAINERS entry.
+- Add Krzysztof's Reviewed-by tags to the binding patches.
 
-...
+Changes in v3:
+- Drop "remoteproc: amd_mbv_bram: Bound device name formatting".  The
+  name is already bounded by rproc_mem_entry_init() and a DT node name
+  can't contain '%', so there was nothing to fix.
+- Drop "remoteproc: amd_mbv_bram: Restore reset GPIO direction after PL
+  reconfig".  The problem only shows when the PL is reprogrammed while
+  the devices it contains are still bound, which isn't a supported flow.
+- dt-bindings: mailbox: Reword the description, which no longer refers
+  to a "register aperture" or "processor-facing interfaces".
+- remoteproc: amd_mbv_bram: Add RPMsg support:
+  - Reject memory regions above 4 GiB, since the remote uses the
+    physical address as device address.
+  - Validate all memory regions before registering any carveout.
 
->  	st->res = st->caps->high_res_bits;
->  	if (st->caps->low_res_bits &&
-> -	    !of_property_read_string(node, "atmel,adc-use-res", &s)
-> -	    && !strcmp(s, "lowres"))
-> +	    device_property_match_string(dev, "atmel,adc-use-res", "lowres") >= 0)
->  		st->res = st->caps->low_res_bits;
+v3: https://lore.kernel.org/r/20261119220405.2838553-1-ben.levinsky@amd.com
+v2: https://lore.kernel.org/r/20261105051902.1646651-1-ben.levinsky@amd.com
+v1: https://lore.kernel.org/r/20261014213426.2957480-1-ben.levinsky@amd.com
+
+Ben Levinsky (4):
+  dt-bindings: mailbox: Add AMD PL Mailbox IP
+  mailbox: Add AMD PL Mailbox soft IP controller
+  dt-bindings: remoteproc: Add RPMsg resources to AMD BRAM rproc
+  remoteproc: amd_mbv_bram: Add RPMsg support
+
+ .../bindings/mailbox/amd,pl-mailbox-2.1.yaml  |  71 ++++
+ .../bindings/remoteproc/amd,bram-rproc.yaml   |  21 +
+ MAINTAINERS                                   |   6 +
+ drivers/mailbox/Kconfig                       |  11 +
+ drivers/mailbox/Makefile                      |   1 +
+ drivers/mailbox/amd-pl-mailbox.c              | 378 ++++++++++++++++++
+ drivers/remoteproc/Kconfig                    |   5 +
+ drivers/remoteproc/amd_mbv_bram_rproc.c       | 295 +++++++++++++-
+ 8 files changed, 787 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/amd,pl-mailbox-2.1.yaml
+ create mode 100644 drivers/mailbox/amd-pl-mailbox.c
 
 
-As previous patch this change can be split.
-
+base-commit: f1715c0c04606ebbe832cc760abf49dfd6f2ae1f
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.34.1
 
 
