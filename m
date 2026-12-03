@@ -2,182 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0166F606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D99606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YrwXjIZS;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=V1zIaP/E;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=nG72hZsP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YpmnwXLk;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FI3+7v3z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFTT0=; b=YrwXjIZSYWzO3O
-	eGdaDjnDrepSvN+MVz6wEx4vZrfECYkGSHcTnd2l+8Gej6w9n61yCdzuGsLCW/IyHxFBGPVF+qKuZ
-	bGK6+TX9ZDh6o2mKWUTVbaMY0MQhjHTBZ4y8jYZNWRooSkOiaAAPA4gjaCcIfbjPmEWkAm4XqHwBG
-	Kzs+xh+a5dl0twio7Jdag+8oGTVWBpd/n1fU0Bk7hmYbgZhUwYfYF7GbF8k4pCa49mBKhmsUPP8uu
-	GWzuFjiykS/pP98L7CH0rK0eQbkCAjVafLcSjSiioV3p0FH2biofynWgojYwnCQE58uROgzCvN1Nh
-	jPee7UGV3NcQ+r3dao/A==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pExQHCQ9zm8xNjEsInn2Tf6EeMHXpl1f+VbOX1ZboW0=; b=YpmnwXLkZgYaTNDxrX7lMfpsIZ
+	aSiM/mHT0RYJ3CJOTOLXwC7LXn3XoEHdd8XnSYmAXudCk2sJFyIF23fP/U4e3WWcvdTXXs7k6htL1
+	2hgvKSIsaiKKmHV1zeD/iZOWgAf/k49ixj+lkB6Eq3ly75sJ5LTFZdaMPfEekdvXQz6s3EZFvl0CW
+	vnRmDndTCW1aFl+A5agGrmTTgLp8zsi8XiB2E38Fcd/QLnkCopuuda3COQwMjrFnpmi/SUy7qo/jZ
+	JY9F1d7N4TojN0YvwH2RjtVccwxLNMz7zCwIFT6TMcbDIFmoKXt7Bmyoowm1ovaaydCJDUE67BWpK
+	wdP/ZG3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9aB-0000000FGP8-1MDG;
-	Thu, 03 Dec 2026 16:22:55 +0000
-Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
+	id 1xZ9cD-0000000FGg7-1nLT;
+	Thu, 03 Dec 2026 16:25:01 +0000
+Received: from mail-vk1-xa32.google.com ([2607:f8b0:4864:20::a32])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9a7-0000000FGOR-0Nrt
+	id 1xZ9c9-0000000FGfP-2L23
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:22:53 +0000
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FolWa1728727;
-	Thu, 3 Dec 2026 10:22:46 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFT
-	T0=; b=V1zIaP/EoRda485xOuv1iT1u+NMJPQAl9ycHlm/C308e/ZchH54Xl8JZ4
-	kbmhQ5AOWCoUOsYFXgjuNYQAXzxLFBpiWzFDoPGIDb39dw2Gny0Pe19jZPGf0hWM
-	u0cvl8610m+yxUwAin2vipnkWwhVqZ4RtVeSp5olX+xkKhvLifdTYjhkkQPFwrml
-	quwtnYCELcUU583H50mQGbKPlj7h/X8ICPwmimerRYndQn5VJafyj61OclklOIMb
-	0zTU5fezug2OpMzrJHLeDEtH50qslYPN6z0nbHSwnQiqYmGo9enVghyFt3e2OIFB
-	t/bM/RgH8C24zLwxnR0bP3QXZ6CyA==
-Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010062.outbound.protection.outlook.com [52.101.56.62])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay9446cv-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 10:22:46 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VWuvVqax7vD30PdbTkfE4pmpwiLP+AMMdTVAg7a5aEINZS81iJt8APQ/XxGKDHApmob2KiQgrPL/OoUsptyl7WqrF698dPCg80rBy7TyA+l//YPCO24uU3gOUyDgN186KIHhy9oC1Nam0aUex9TUw0vDmeRFmRGJLWcdkQ522KkaLU6x9Jem7U+7npGXu3eWkWGIxwZ39D6BFlXenRwV2vW9ISYBsFPCvFebRulXlyl4l20vP70Gz7PSCUHBWdRSYxcCyHNcIcHLRNqt6+8VzIkNiiYa2A60h8qexY+UInWHcMBs3R1vs66JPsgPfuloVu5edB9x/t652t5elSNzMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFTT0=;
- b=saSxLduoAOBoYk9INKue6hMbZv9jnzncElyJktYeMT2OneB+Siv69IqjFfU+119AUqNJdisdTp5suj16I5RJ6CNfEt/Z6+RU4uE+8JjH50eMvjTi7fUp5LpOXinWbsPFy2cwYGBlDtyJLWAjeW+9sPlV/jZyn+tx5d+y9qEfgrTObLGe811ceLW4qyJH7gaWHSyc/eQ7sX7/0V5p6Sn1jIA3fdM3sTaM5LuWFkMvGkW+67v9imxd4oA9KbOpRIWTooasLWKnuKcDdkwW3POmbpha0f8ucUIa9u6wvj0/cjORGtJimF/zFBeqPyFEPQ3iRszang8t/nfxT1jPu9IJXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	Thu, 03 Dec 2026 16:24:59 +0000
+Received: by mail-vk1-xa32.google.com with SMTP id 71dfb90a1353d-5edf97136aaso8528894e0c.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 08:24:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFTT0=;
- b=nG72hZsPDLYOqLWF5qKxRCSLkinQ5hgNhVshOQEuc2WgjSPO+CnQ1AfBhpYjAvA4Ueve2Bsn2a93/EgCh91YehpWaLFAoQfOutfz7Gzg8yuvZ67JYLik+lLrqBqE+UxfE7j2UMzVTJYUHtinZBq48D0o5XRcr5VKvy7C2FVkc/E=
-Received: from MW4PR03CA0142.namprd03.prod.outlook.com (2603:10b6:303:8c::27)
- by MN6PR10MB7489.namprd10.prod.outlook.com (2603:10b6:208:478::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 16:22:40 +0000
-Received: from SJ5PEPF000001D4.namprd05.prod.outlook.com
- (2603:10b6:303:8c:cafe::24) by MW4PR03CA0142.outlook.office365.com
- (2603:10b6:303:8c::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 16:22:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
-Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- SJ5PEPF000001D4.mail.protection.outlook.com (10.167.242.56) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 16:22:38 +0000
-Received: from DFLE215.ent.ti.com (10.64.6.73) by flwvzet201.ext.ti.com
- (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 10:21:46 -0600
-Received: from DFLE204.ent.ti.com (10.64.6.62) by DFLE215.ent.ti.com
- (10.64.6.73) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 10:21:46 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE204.ent.ti.com
- (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 10:21:46 -0600
-Received: from [10.249.32.128] ([10.249.32.128])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3GLjDW3895143;
-	Thu, 3 Dec 2026 10:21:45 -0600
-Message-ID: <9cbfc4d1-e24f-435e-900d-42909e423665@ti.com>
-Date: Thu, 3 Dec 2026 10:21:45 -0600
+        d=gmail.com; s=20260707; t=1796315094; x=1796919894; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pExQHCQ9zm8xNjEsInn2Tf6EeMHXpl1f+VbOX1ZboW0=;
+        b=FI3+7v3zW9sO9I1ECwoDRHKHHVp18tlISLV/dPilhEjB2HKJ6RAdypYsqNatWQ0tWV
+         dQxCZAgcxdHMNDGd+DcceCPsXQmG5eG8+oiW5BAqqIevmVpphWMqPdBSZEcpHqXS8swp
+         yC0PxO4+JivuUR2b+KqlNRLVNQ+AqAYJyqki6Eo0N7u3TyvQGrEcHLeqafpizD0nt7p3
+         Rml0lfaJCO032NZKTdzeN2OAo3Hgf6drBolmUkU1th55Tc/xSThnuaVG3g77LU4gifNk
+         d7N4POAYVhuA0study+7pwOXGX4fyVvTIU5PVTncCVZjjWwi2yD5LWq4Ye1I7plIUMJ9
+         1N+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315094; x=1796919894;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pExQHCQ9zm8xNjEsInn2Tf6EeMHXpl1f+VbOX1ZboW0=;
+        b=JDEOfzGD+rImiBnzAAOTmE2ISELajSz/sHd3o3LekVAMMwOsCixAl7EX9YCTJVV444
+         c2+uK5HkhBcYDGtzs8vYnAyD7ZjgMQxXW2GJMHx/319Z/DXqGThkIryb3lNGIraAfYHF
+         1xpQ4UYa0MC1y2DKfA8Pxjx6RPFwZlCsGkUcrEYFYFom5GtfOtA5d0TlVqfo2y6kXLq2
+         8rw097ov2XDWmpY0Bjvt99RLKWcbaj48b27pDYehT5NHz8ApVbMmy47a5So8kE0o1j0m
+         rKV7HgDTv3OpWwBYmambMZurCNmEes0LExQ0vKO7EbgcF3TJ31JYXrvvHTsv5WeLvV/F
+         +cKw==
+X-Forwarded-Encrypted: i=1; AL+hErF9HTmNEkFw4xJ2rR/pPpLfBCYW52SJLfaAPi59dYfgwhLTAujJjxyDJqwdpMkh5ZobK7Hg/a8VQfRBHZQ5XEPM@lists.infradead.org
+X-Gm-Message-State: APuU4Z+X2vBu8yzPpTvMhFqjZ9wltIpRvaoR0CQZBKFwMnXKGvLAGUhP
+	ZToSe2/qmZmXY6sZ2YdtHvdFc85Rehm+8FMNjAra/GgR/pbigni74/H1wn/iaQ==
+X-Gm-Gg: AZFdTZc91k037vml7RMaY92sTHxihTQMwlUo3hZZvWNUVAIyvkL8o/QME0fgamwFvGp
+	HO5m2onqlL0tf/Ive7FMFpbaeShlMW2lG6G1K01c5/R4VTrlYpXpuN71GQ6WD7Iscir+1rkQj9d
+	uVSzYGrzwUfHw5mYWFaLSFwHLe5owT4ZhFRRY64rQEd3BJ77LGyrMzdSmbsLvp+rZPimG7vZxb5
+	+xAyb05o8TUk+sUOrmbUVgu69u09b5fP5D9Uypb7jsUCb5WMFioYlL+cMBTn2x6SmhDJ1yI8sPb
+	iYCz1PCCwXZxr0UqNUeCcfCcC29K03Wv8F6Q9dmACqv+26g4Grb0SfSAWmTFw+dlSw47pRlepLO
+	7UwN5uBH+7jp1BMlLKHTthvbaS/3sIs8RQwVxXG3xcHhyswqEnA0RUyblDbIsIPLtPRgGb17OLv
+	Ajmgd64ZQ/h2DdulU4hqcmupHq2Zywo0CNAx/xbjprKHHOlw0XR/KKeFNRybxTT/qyFg6wrTpBu
+	O2Ekh/wHENNcTQ6Hg1CsSuNC/BukvhBSgrrhIn12St6ZO6SSo78iDG2dew7mvLEsAfHRpCj/25f
+	x/LV9fCOg2BmiV6Eo8v88nVN6KjrJ3zIzN5GlpHDkHov5Ml8pBKCFbfxzbKMyG5wLZepC6I6Bz4
+	cJU3/
+X-Received: by 2002:a05:6122:3b84:b0:5c9:a60b:e5a6 with SMTP id 71dfb90a1353d-5ee8af7690fmr31390313e0c.17.1796315094269;
+        Thu, 03 Dec 2026 08:24:54 -0800 (PST)
+Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5eff2c9b4c5sm10286939e0c.10.2026.12.03.08.24.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:24:53 -0800 (PST)
+From: Enzo Adriano <enzo.adriano.code@gmail.com>
+To: andre.przywara@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org
+Cc: Maxime Ripard <mripard@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Junhui Liu <junhui.liu@pigmoral.tech>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Alexander Sverdlin <alex@sverdlin.org>,
+	Jun Yan <jerrysteve1101@gmail.com>,
+	Lukas Schmid <lukas.schmid@netcube.li>,
+	Cristian Filipescu <filipescu.cristian@gmail.com>,
+	Norman Herms <dockseed@proton.me>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+Date: Thu,  3 Dec 2026 11:24:50 -0500
+Message-ID: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] clk: keystone: sci-clk: Check allocation failure
- before copying clock array
-To: Lee Jones <lee@kernel.org>, Nishanth Menon <nm@ti.com>,
-        Tero Kristo
-	<kristo@kernel.org>,
-        Santosh Shilimkar <ssantosh@kernel.org>,
-        Stephen Boyd
-	<sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet
-	<jbrunet+clk@baylibre.com>,
-        "Thomas Richard (TI)"
-	<thomas.richard@bootlin.com>,
-        <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-        <linux-clk@vger.kernel.org>
-CC: <stable@vger.kernel.org>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-10-lee@kernel.org>
-Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <20261127192620.3443537-10-lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D4:EE_|MN6PR10MB7489:EE_
-X-MS-Office365-Filtering-Correlation-Id: bb6c7a6c-c64c-4a61-dc3b-08df5159a585
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|5023799004|4143699003|6133799003|261009223027099003|921020|18002099003|22082099003|56012099006|10067099003|261026140227099003|261102123227099003|261022115727099003|261028144727099003|261026130827099003|261026135527099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|261022113327099003|261021130227099003|261022075727099003|261021133027099003|261021135927099003;
-X-Microsoft-Antispam-Message-Info: GLlLx6j/7ZZT/TNHHhZo3+4W3kybvrxqy7MqWeax9bxd4VMg2ihH36TO/i4qIB4/zW9p7rUDgCnMtXMEkxGlTQEvpnwt1zRAxjn2iKbx6BYvjQULJELjEHR1SbBUllwBKg4MES0AXkxAzoLYobP4hcTUNKEanrrwS37zxgEWXGlcY0/j8sguNy7bjz2upHHuNy/tUhM/49YY/nt60coYee3Pc8KPqRW0RUy24eAA4W2K4NPR1TUCZt+UUttOB9WOQkfMLtPk7aOScn2fPnl5PJRZTL8NWp91+NxzQxLgbj+g58kQey92P0vYa1vQECvYHZt3ZCEuCsoLzAt9cIlg+akiyHllvTP1/uh9yy9IwXWVg91Mb5VXZog0zfzR3pIoH8NhYF7aRa/wgulLX7BhufLPqiPIeY8KDeExK++0tni/6fJHfCFQpaL9yeXGuXewI9MDyG1meRYD3tJcfL9Y0HgqoNwNkLm13HywrLtoh4mCAfcJc6UWQfD2NeCeb3YEov85Nw0x0sgbj5t9WAJvFVjr6X4hNLW0r46kyBOXBE9tRT6/gmDQE+EyPQt0hKK1dvFC0Dpr9yFjZb1AMNzfBhD8w+aZXROySXtbkMiT7mKQnAp7IAy/wyVAJwR39z3nBP3oEQxRBwS/SE6/U6BBj/YF/KNsf2MuXKu0oyVJeJHc7FnAFznOMtaePQwHJfLz
-X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(5023799004)(4143699003)(6133799003)(261009223027099003)(921020)(18002099003)(22082099003)(56012099006)(10067099003)(261026140227099003)(261102123227099003)(261022115727099003)(261028144727099003)(261026130827099003)(261026135527099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022113327099003)(261021130227099003)(261022075727099003)(261021133027099003)(261021135927099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 6pLnHwGkuvRrKZg3XyKopf4Fga+6JoQ3XOKwS/zrEDXbV7yFNdIG/8BfpbdHUVy6XCcgmgyHwsu8gkjVE6Rubyycgdhxq6QT0Imj/d9r3CyxPnQbUemzCSXU98XkMq5NbUpfe3wRtMinMt24p6ISutYkxLMRxghWeOlenroTWfiZdQLVp8TpfL+h4ILhZbbqg/fUdzG72YJGXAw1Mij9UIae8GxpzTF7mEL+QY7aFwpEwDDmxc/l9lerxlnwrVIL3DfTEBhTzm/hAhjpnlV9Dv6wDzdB43/aFlrk0Ud4as/6hbf2gd5INhBKSzCXnJvb5nmMNevmo7ySPWn3gsMznekHqJFYWfYwDVj7Y2Bi7jiuPG3rKtGbw/nQSmw6kA03tV/Da5f9vcyAppqRQySs730ggNOaWedsU7gugaPcH9w5c18mjGon0JJpahD8ilHS
-X-Exchange-RoutingPolicyChecked: EOCiDWZRIQEJowsmx+BuvEXcMIXw4q7l2HfztgOccz/N6Ko6mRTt4PGt5hp/Af9BY8NMn10r0HArYxLjy5XboYtaPh8RqUTCPS1ZdCO6rn3JysqgyH1NclrLltzOzTH/I/DBMSk/WRJZRiTleyknS3JMmf06CBxC0370aIjINRxa8S6WzVQCnBYDNUHaVX1vgoRdPymveRIrWRbguhxaFocXG/uNmDHZ3wS7m0fqclqdg/62fZ03uyHsxRhTdvRKO9D4vknSlF/gACAjBGWttklZZOcjiXeFWFfAg7u2Z7T00Ya3sdvePf0zR9yrTJ+e2mD6yd0253s7nyYAVZbvvQ==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:22:38.0020
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb6c7a6c-c64c-4a61-dc3b-08df5159a585
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001D4.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR10MB7489
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfXx3NDIX3WDDwJ
- CgEQotsiNCLqx54g3mtY5Bdxean6PN8dQyKF+leeFWA23CzlntvDSuv3T/vgAPTbgdSCrAy5ors
- f8NwRnjPQ6OmEui7NWH76jzWcH0m/+g=
-X-Proofpoint-ORIG-GUID: ZTq_WBEaIJro5nreRM2QF3GTmjvMcxiG
-X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b119756 cx=c_pps
- a=i7V4Gi3kv8keisB7wl6Q2w==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=jwouBfj2j3NM8CExmVVE:22 a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8
- a=j_8qSCdTpMsAiThaRS8A:9 a=QEXdDO2ut3YA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfXztgBSWe7keex
- M/ctxlKF7swH0HA/qzXLtKVs53665zme9LyhbpNkE2TGYZzqW8xxuaA2ZnnxFaaimKa3fTT5Gkc
- ClrrtcmWjPouhpvcLzWE2JTKP/F/R7SelzjTIY/CZ63hCAm/5UtFLkozEBpaae/pgDMuid0SnIm
- 2iUFwobIDFl1xymLmlCv2/VOc2Z2SRzC27cX3kyPOaV5AF1sWp2IuWZ6PW941dz5RNp2rOEUodv
- taoL6c5yA82NwUbyETcZYbgl3E8LkvH3ZdmtfAqzYzcUjW4BsLsowIQpHkxTbhsrq4AHZcfcln6
- Qxh/lzdI8x/LpIBfpIAkA7TZdGEOh/Ot0S1MiqDZAiHQuc6xqUXuH5GB0StfxjNCZKqn9VZ6VFt
- 7fLqpkBdKiBH+bgM+MazdpzpEfg/QAA18/oCBlXb2F3UR3FH9eSWzRZ3yz9hr0ySZamSv7ekDLN
- BVcalCSzgFTGpKiodTA==
-X-Proofpoint-GUID: ZTq_WBEaIJro5nreRM2QF3GTmjvMcxiG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- impostorscore=0 adultscore=0 clxscore=1011 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030065
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_082251_934857_9D83268C 
-X-CRM114-Status: GOOD (  17.39  )
-X-Spam-Score: -2.3 (--)
+X-CRM114-CacheID: sfid-20261203_082457_708960_2CBF33CF 
+X-CRM114-Status: GOOD (  11.20  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -188,62 +118,96 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/27/26 1:25 PM, Lee Jones wrote:
-> ti_sci_scan_clocks_from_fw() calls devm_kmalloc_objs() without checking
-> for NULL before passing tmp_clks into memcpy(), and invokes memcpy()
-> with a NULL source pointer on the initial iteration when max_clks is
-> zero.
-> 
-> Return -ENOMEM if devm_kmalloc_objs() fails, and only copy and free the
-> previous array when max_clks is non-zero.
-> 
-> Fixes: 3c13933c6033 ("clk: keystone: sci-clk: add support for dynamically probing clocks")
-> Closes: https://sashiko.dev/#/bug/linux-4e2ecf16-17f1-4188-880c-c714a1bf588c
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
+A7S and A7Z support. V7 collects the v6 review, including the LPDDR5
+VDD2L (ELDO1) range, the eMMC PC0/PC1 pins and the DTS coding style.
 
-LGTM,
+Base: sunxi/for-next (e100b2aed274024be7608900fafdc59a386edb3e).
+V6: https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
 
-Acked-by: Andrew Davis <afd@ti.com>
+Schema check: arm/sunxi.yaml and all three DTBs with arm64 defconfig
+and W=2 CHECK_DTBS=y. The three schema prerequisites, in apply order:
 
-Side note though, this function `ti_sci_scan_clocks_from_fw()` is an unused
-legacy function that was kept around for possible debugging. Now that AI
-is finding bugs in it and causing churn, might be time to just delete the
-whole function..
+  AXP318W PMIC v9, 3/5
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-3-986b68f3c4a0@baylibre.com
+  Pinctrl IRQ-bank v4, 2/3
+  https://lore.kernel.org/r/20261203024338.13729-3-pmazzini@gmail.com
+  A733 UART binding v3
+  https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com
 
-Andrew
+The A733 CCU support is in the base. The remaining runtime dependencies
+are the full PMIC and IRQ-bank series, the UART driver patches, firmware
+clocks for warm reboot with vendor firmware, and automatic pinctrl
+voltage detection:
 
->   drivers/clk/keystone/sci-clk.c | 8 ++++++--
->   1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/clk/keystone/sci-clk.c b/drivers/clk/keystone/sci-clk.c
-> index 967f77900358..4cb1299cd49e 100644
-> --- a/drivers/clk/keystone/sci-clk.c
-> +++ b/drivers/clk/keystone/sci-clk.c
-> @@ -495,9 +495,13 @@ static int ti_sci_scan_clocks_from_fw(struct sci_clk_provider *provider)
->   		if (num_clks == max_clks) {
->   			tmp_clks = devm_kmalloc_objs(dev, sci_clk,
->   						     max_clks + 64);
-> -			memcpy(tmp_clks, clks, max_clks * sizeof(sci_clk));
-> -			if (max_clks)
-> +			if (!tmp_clks)
-> +				return -ENOMEM;
-> +			if (max_clks) {
-> +				memcpy(tmp_clks, clks,
-> +				       max_clks * sizeof(sci_clk));
->   				devm_kfree(dev, clks);
-> +			}
->   			max_clks += 64;
->   			clks = tmp_clks;
->   		}
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com
+  https://lore.kernel.org/r/20261203024338.13729-1-pmazzini@gmail.com
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+  https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+
+Card-detect interrupts on the A7S also need Vinicius' "pinctrl: sunxi:
+a733: do not switch the mux to read IRQ lines", in pinctrl fixes as
+a256b8c8083e, outside the stated sunxi base.
+https://lore.kernel.org/r/20261110130157.112155-1-vinicius.eduardo.pedrosa@gmail.com
+
+Boot: the v7 DTBs have yet to run on hardware. The DTB changes from v6
+are listed in each patch.
+
+- Norman tested v6 1-3 on A7S with his own firmware. The PMIC rails
+  read back inside the v7 bounds. PMU counting and overflow on all
+  CPUs, MMC reads and write/readback, EEPROM reads, warm reboot and
+  power-off worked. Card hotplug worked with the EINT-mux fix.
+  https://lore.kernel.org/r/z51JFKDjnRGxR5v8f-2sigY7Ih39S9_hQJF-C7-0jwRzGvAZcyniqmAsBFOyj_Vci0JDoXGMbuWcop6uSGRMUon5bqjJFMIjMk9jN8TbaLU=@proton.me
+- Alastair booted the v6 DTSI on an Orange Pi 4 Pro.
+  https://lore.kernel.org/r/20261127112608.2586434-1-alastair@d-silva.org
+- Vinicius tested the v5 DTSI on A7Z v1.11, and Andre tested A7A with
+  the board file in 5/5, as described in the v6 cover.
+
+Still untested: physical rail voltages, EL2 interrupts, ITS/MSI,
+stimulated PMIC/NMI interrupts, suspend, 1.8 V SD signalling, EEPROM
+writes and write protection, the MMC2 eMMC pins, A7Z v1.10 pull-up
+behaviour and A7Z v2.00.
+
+Jernej asked for the board MMC0 supply to come from a Port F regulator
+provided by the pin controller. That needs a pinctrl binding and driver
+first, so v7 still uses SWOUT2.
+https://lore.kernel.org/r/Z0TCXVcTQNqeYPeVJpqj-w@gmail.com
+
+Andre Przywara (1):
+  arm64: dts: allwinner: add Radxa Cubie A7A board
+
+Enzo Adriano (3):
+  dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+  arm64: dts: allwinner: add A733 SoC description
+  arm64: dts: allwinner: add Radxa Cubie A7S board
+
+Vinicius Pedrosa (1):
+  arm64: dts: allwinner: add Radxa Cubie A7Z board
+
+ .../devicetree/bindings/arm/sunxi.yaml        |   8 +
+ arch/arm64/boot/dts/allwinner/Makefile        |   3 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 378 ++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 328 +++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 340 +++++++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 ++++++++++++++++++
+ 6 files changed, 1728 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+
+
+base-commit: e100b2aed274024be7608900fafdc59a386edb3e
+-- 
+2.53.0
 
 
