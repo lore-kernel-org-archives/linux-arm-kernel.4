@@ -2,87 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE219606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FAC3606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QIJTZpUo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjFcDTgU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kcnHiCDJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l/ISogb6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WCOowS1wmFKSbLweqq2fO+drGE0kByxdV5srNLAUDwg=; b=QIJTZpUopB+MBAusF7Z1ObbPv5
-	AG091SpkcfsuRMrOQ78yDprJ8VkXOBHHxr6yzPzuRi/X4Y/WYTdeh2WtxDJD8zJxiTo1HlmU/w3v6
-	vQJlwmM+TzlfS4l5hoZCHs1MFJZsvgY7NHkRk5RXw1+4Qbi/1v2hbP6H7zHXOZbuExM9Vhu14GAH7
-	EOJqOPjTdiz52dXCPn8t1srA/s/AJ+l6PdDrBG2N7rtR9yp+e3ngAwB8Vr2n/KkzUANIEITOcJKA6
-	A91vRsilaqx9Yt0qFYfEP4KM6DLAOPfS16jCBQUn1K/VJZtpikdKHAzUuwfq9pIsUd7wrzzs+27X/
-	JET/Dp5A==;
+	bh=klN/VUFq6QYBlKikZRyfJgem6CncbzXrJ+mnsC6UNyA=; b=kcnHiCDJGc8A7mdPSQLzYVDEjz
+	eNU9LRgM1zhRwEBisMpZ4570+C79jT5STSIoOA3CpqZ4t1/QgQgfAKSo5WhUX+4WD3zTSBTjJQrFi
+	l4vXZvJNVdMuQoFaXmE8pBVO5Luqacb5tLOcBul+6eMnTvW6cM5J/Xj3sLrd5ZDBEas2FtWl8rYnS
+	oPxa6qu1gCF2p/vYJsJW0IB/a925D58MMXm5GSTSok7NaMGWMpBWwdfJhdG6bVs9Gh91C3SPJdDsV
+	9WSSiik7XiueQZKKAHi4YfPeidZxwjjgxN1N00GzmWK1ia9tdw156eT7HON7XxNXWLngVGmT+zuhY
+	MxO1rIZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7ez-0000000EuNg-2rmn;
-	Thu, 03 Dec 2026 14:19:45 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZ7gG-0000000Eujm-3wGK;
+	Thu, 03 Dec 2026 14:21:05 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7ey-0000000EuNG-1pgq;
-	Thu, 03 Dec 2026 14:19:44 +0000
+	id 1xZ7gF-0000000EuiM-1D5V
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 14:21:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AFCCF61120;
-	Thu,  3 Dec 2026 14:19:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEFA1F00893;
-	Thu,  3 Dec 2026 14:19:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 322504594E
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 14:20:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E171F00934
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 14:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307583;
-	bh=WCOowS1wmFKSbLweqq2fO+drGE0kByxdV5srNLAUDwg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BjFcDTgUiNvIVX0YfR3WSQfPyO6CnDEchUdhYBW9I3zxWRqpViSv6DX6BEYY4569M
-	 kaBp7wQKtTCfSSDWI3C96r1OyFecyYD3hNkPPU3fN5+lqCrv7WGN+OnvFuG3oD5OhL
-	 X1gWrl9w1fIZpvVufW9vrvK6qt0NRJD7O6xEY2co5+ZMlTW0FKIIzQ+giOu7lnASwv
-	 pv9NJoDPJMCPLfTrjj6jt+ALR9YgVn+3gu6L6Hl+XagS/YwzitkDZ3yF5SoCSTcAhP
-	 sPQ7/YYGocUBQ8aO9rs9JdT35gW7jrmckVgrpmt5k2gzPklsiMf8kfYI98kh1fLvF7
-	 qVPj6p8+JtSiQ==
-Date: Thu, 3 Dec 2026 16:19:28 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-Message-ID: <axF6cBIo90Xpdbqr@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261203111354.77590C3c-hca@linux.ibm.com>
+	s=k20260515; t=1796307658;
+	bh=klN/VUFq6QYBlKikZRyfJgem6CncbzXrJ+mnsC6UNyA=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=l/ISogb64kNhVm+Pd9phhoG6Jeal0iRvFYlaoeXfqBVj5tXWREfC+/aDde74dSbQ4
+	 9Qbk8rTciw/lEDJJi6p93Ar8Relapmg0HuDSzNO9Kp0Yl6XI2TdQHSzCsB2bpwIAye
+	 kwO3l3wptvWf03+4o1nOcMcCcPr+59HTyfpFrmcWbtpCRQcvH8OPJyi6iO9tsYtOsn
+	 O5jSMl3MD+0eml7MuIOuoXFdxXOhjSxZF/0YNW09nsfq+cw/8MWwjWk43pA7Q67bDr
+	 F7+O8FidMQU3bjjVttEYGCuSxmedP3kvSkREKFMcUg2GpfcTruroFHvPTu3J2plJ0O
+	 vln2xg+OOGnDQ==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ad0102edd4so128777391fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 06:20:58 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEoe8t8OIv1bbs1WSisRatbFRI239TDk5q4ERZ0xNe1APKm6jO72wUATVPM3l1T8ABsg31p5in7TqPxygmdIdr6@lists.infradead.org
+X-Gm-Message-State: APuU4Z905Xx9QFN96i9KQwi79MLDvG4BHCzQQij187HVZ8J02hAwqgk3
+	I3Ka9psGGchq94XGBvlvRUqsCodCjnIDfdEy2i/OmLvDM94mTc4P2QvgOQ0cCZ7GWTI0MHUx9lr
+	+ys83m8CX1fhJk1bsKe84bTfiJqyy3f4=
+X-Received: by 2002:a05:6512:318f:b0:5c3:4757:7e60 with SMTP id
+ 2adb3069b0e04-5c3475782b6mr5601665e87.57.1796307657198; Thu, 03 Dec 2026
+ 06:20:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203111354.77590C3c-hca@linux.ibm.com>
+References: <20261001022415.913959-1-iuncuim@gmail.com> <20261001022415.913959-5-iuncuim@gmail.com>
+In-Reply-To: <20261001022415.913959-5-iuncuim@gmail.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 3 Dec 2026 23:20:44 +0900
+X-Gmail-Original-Message-ID: <CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6LpOTBYw@mail.gmail.com>
+X-Gm-Features: Aa3M54p6sRbhDVhMJESkycpeI08NAYnIM56N9a6FDExqGRvKvVYM76PMq0UimFk
+Message-ID: <CAGb2v64H9P9Q+ogGxPRQdzYdzJRwHcs-gK-ZjiqxFY6LpOTBYw@mail.gmail.com>
+Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: add Teclast P85T tablet
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Andre Przywara <andre.przywara@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,43 +79,338 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 12:13:54PM +0100, Heiko Carstens wrote:
-> On Thu, Nov 26, 2026 at 01:14:13PM +0200, Mike Rapoport (Microsoft) wrote:
-> > With the generic CPA core in place it would be possible to:
-> > 
-> ...
-> > - enable collapse of large mappings on arm64 with BBML3 and on s390 and let
-> >   them use EXECMEM_ROX_CACHE
-> ...
-> 
-> I just sent a series, which (hopefully) adds all the missing bits and
-> pieces so s390 can use EXECMEM_ROX_CACHE, and enabled that too.
-> 
-> As I understand it you will start (more or less) from scratch?
+On Thu, Oct 1, 2026 at 11:24=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
+com> wrote:
+>
+> The Teclast P85T is an 8-inch tablet that was announced in 2023
+> based on the Allwinner A523 (sun55i) SoC.
+>
+> Hardware summary:
+>   - Allwinner A523, 8x Cortex-A55 (2 clusters)
+>   - 4 GiB LPDDR3 DRAM
+>   - 64 GiB eMMC
+>   - microSD card slot
+>   - AXP717 and AXP323 PMICs
+>   - USB-C port wired to the USB2 OTG controller
+>   - combined WiFi and Bluetooth module based on AIC8800 (SDIO+UART)
+>   - 800x1280 MIPI-DSI panel (no mainline binding yet)
+>   - Silead GSL1680 touchscreen
+>   - MiraMEMS DA280 accelerometer
+>   - AXP717 battery/charger
+>   - USB-C OTG port (also for charging)
 
-I'm waiting to (hopefully) hear from more people, but, yeah, I'm leaning
-towards starting with a fresh core and moving architectures to it one by
-one. 
- 
-> In any case I would pick up the s390 related patches from your series:
-> 3, 4, 5, and 45.
+Combine this with the USB-C port item above. Or are there two USB-C ports?
 
-Yeah, they are independent and 3-5 actualy fix some corner cases :)
+>   - secure boot, but takes any key
+>
+> This initial submission enables only what mainline supports today:
+> both PMICs, battery/charger, GPU (Panfrost), eMMC, SD card,
+> SDIO WiFi (can be used with out of tree driver), USB device (without
+> otg function), UART0 console, UART1 Bluetooth, I2C0 touchscreen, I2C1
+> accelerometer and the RTC with the external 32 kHz oscillator.
+>
+> Display (DE/TCON/DSI), PWM backlight, audio codec, camera (CSI/VIN)
+> and LRADC keys are deliberately left out, as those blocks don't have a
+> binding yet.
+>
+> The tablet uses secure boot, so it needs a signed TOC0 wrapped image to
+> boot, but it has no key hash burnt into the efuses, so it accepts an
+> image signed with any key. U-Boot support in progress.
+>
+> Later, a tablet with an Allwinner A537 processor and 3 GB of DRAM was
+> released under the same name. This version is not supported by mainline.
+>
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> ---
+>  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>  .../allwinner/sun55i-a523-teclast-p85t.dts    | 386 ++++++++++++++++++
+>  2 files changed, 387 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85=
+t.dts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index aa21f58a4..7025ba959 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -63,6 +63,7 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35=
+xx-2024.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-h.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-plus.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun50i-h700-anbernic-rg35xx-sp.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a523-teclast-p85t.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-a527-cubie-a5e.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts b=
+/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> new file mode 100644
+> index 000000000..d144f81d8
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523-teclast-p85t.dts
+> @@ -0,0 +1,386 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Mikhail Kalashnikov <iuncuim@gmail.com>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun55i-a523.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +       model =3D "Teclast P85T";
+> +       compatible =3D "teclast,p85t", "allwinner,sun55i-a523";
+> +       chassis-type =3D "tablet";
+> +
+> +       aliases {
+> +               serial0 =3D &uart0;
+> +       };
+> +
+> +       battery: battery {
+> +               compatible =3D "simple-battery";
+> +               constant-charge-current-max-microamp =3D <800000>;
+> +               voltage-max-design-microvolt =3D <4400000>;
+> +               charge-full-design-microamp-hours =3D <5000000>;
+> +               energy-full-design-microwatt-hours =3D <19250000>;
+> +       };
+> +
+> +       chosen {
+> +               stdout-path =3D "serial0:115200n8";
+> +       };
+> +
+> +       ext_osc32k: ext-osc32k-clk {
+> +               #clock-cells =3D <0>;
+> +               compatible =3D "fixed-clock";
+> +               clock-frequency =3D <32768>;
+> +               clock-output-names =3D "ext_osc32k";
+> +       };
+> +
+> +       reg_vcc5v: vcc5v {
+> +               /* board wide 5V supply from the USB-C connector */
+> +               compatible =3D "regulator-fixed";
+> +               regulator-name =3D "vcc-5v";
+> +               regulator-min-microvolt =3D <5000000>;
+> +               regulator-max-microvolt =3D <5000000>;
+> +               regulator-always-on;
+> +       };
+> +
+> +       reg_vmmc1: vmmc1 {
+> +               compatible =3D "regulator-fixed";
+> +               regulator-name =3D "vcc-wifi";
+> +               regulator-min-microvolt =3D <3300000>;
+> +               regulator-max-microvolt =3D <3300000>;
+> +               vin-supply =3D <&reg_aldo3>;
+> +               gpio =3D <&r_pio 0 7 GPIO_ACTIVE_HIGH>;   /* PL7 */
+> +               enable-active-high;
+> +       };
+> +
+> +       wifi_pwrseq: pwrseq {
+> +               compatible =3D "mmc-pwrseq-simple";
+> +               reset-gpios =3D <&r_pio 1 1 GPIO_ACTIVE_LOW>; /* PM1 */
+> +               post-power-on-delay-ms =3D <200>;
+> +       };
 
-> Depending on your feedback with respect to set_memory_rwnx() maybe 46
-> too.
+The nodes are supposed to be ordered by their node names, not labels.
+So pwrseq would go before the regulators.
 
-Let's keep set_memory_rwnx() for now. 
+> +};
+> +
+> +&gpu {
+> +       mali-supply =3D <&reg_dcdc2>;
+> +       status =3D "okay";
+> +};
+> +
+> +&i2c0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&i2c0_pins>;
+> +       clock-frequency =3D <400000>;
+> +       status =3D "okay";
+> +
+> +       touchscreen@40 {
+> +               compatible =3D "silead,gsl1680";
+> +               reg =3D <0x40>;
+> +               interrupt-parent =3D <&pio>;
+> +               interrupts =3D <7 9 IRQ_TYPE_EDGE_FALLING>; /* PH9 */
+> +               power-gpios =3D <&pio 7 10 GPIO_ACTIVE_HIGH>; /* PH10 */
+> +               touchscreen-size-x =3D <1786>;
+> +               touchscreen-size-y =3D <1128>;
+> +               touchscreen-inverted-y;
+> +               touchscreen-swapped-x-y;
+> +               silead,max-fingers =3D <5>;
+> +               avdd-supply =3D <&reg_cldo2>;
 
--- 
-Sincerely yours,
-Mike.
+firmware-name property?
+
+Also, is vddio-supply known?
+
+> +       };
+> +};
+> +
+> +&i2c1 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&i2c1_pins>;
+> +       status =3D "okay";
+> +
+> +       accelerometer@26 {
+> +               compatible =3D "miramems,da280";
+> +               reg =3D <0x26>;
+> +               interrupt-parent =3D <&pio>;
+> +               interrupts =3D <7 11 IRQ_TYPE_LEVEL_LOW>; /* PH11 */
+> +       };
+> +};
+> +
+> +&mmc0 {
+> +       vmmc-supply =3D <&reg_cldo3>;
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 =
+*/
+> +       bus-width =3D <4>;
+> +       status =3D "okay";
+> +};
+> +
+> +&mmc1 {
+> +       vmmc-supply =3D <&reg_vmmc1>;
+> +       vqmmc-supply =3D <&reg_bldo1>;
+> +       mmc-pwrseq =3D <&wifi_pwrseq>;
+> +       bus-width =3D <4>;
+> +       non-removable;
+> +       status =3D "okay";
+> +
+> +       wifi@1 {
+> +               reg =3D <1>;
+> +               interrupt-parent =3D <&r_pio>;
+> +               interrupts =3D <1 0 IRQ_TYPE_LEVEL_LOW>; /* PM0 */
+> +               interrupt-names =3D "host-wake";
+> +       };
+> +};
+> +
+> +&mmc2 {
+> +       vmmc-supply =3D <&reg_cldo3>;
+> +       vqmmc-supply =3D <&reg_cldo1>;
+> +       bus-width =3D <8>;
+> +       non-removable;
+> +       cap-mmc-hw-reset;
+> +       mmc-ddr-1_8v;
+> +       mmc-hs200-1_8v;
+
+Is the drive strength enough?
+
+> +       status =3D "okay";
+> +};
+> +
+> +&pio {
+
+vcc-pb-supply and vcc-ph-supply for pins you are using are missing.
+supplies for all the banks should be present though.
+
+> +       vcc-pc-supply =3D <&reg_cldo1>;
+> +       vcc-pf-supply =3D <&reg_cldo3>;
+> +       vcc-pg-supply =3D <&reg_bldo1>;
+> +};
+> +
+> +&r_i2c0 {
+> +       status =3D "okay";
+> +
+> +       axp717: pmic@34 {
+> +               compatible =3D "x-powers,axp717";
+> +               reg =3D <0x34>;
+> +               interrupt-controller;
+> +               #interrupt-cells =3D <1>;
+
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+
+Please use the interrupts-extended property instead.
+
+> +
+
+Drop the empty line.
+
+> +               vin1-supply =3D <&reg_vcc5v>;
+> +               vin2-supply =3D <&reg_vcc5v>;
+> +               vin3-supply =3D <&reg_vcc5v>;
+> +               vin4-supply =3D <&reg_vcc5v>;
+> +               aldoin-supply =3D <&reg_vcc5v>;
+> +               bldoin-supply =3D <&reg_vcc5v>;
+> +               cldoin-supply =3D <&reg_vcc5v>;
+> +
+> +               axp717_adc: adc {
+
+This label is no longer referenced. Please drop.
+
+> +                       compatible =3D "x-powers,axp717-adc";
+> +                       #io-channel-cells =3D <1>;
+> +               };
+> +
+> +               battery-power {
+> +                       compatible =3D "x-powers,axp717-battery-power-sup=
+ply";
+> +                       monitored-battery =3D <&battery>;
+> +               };
+> +
+> +               regulators {
+> +                       /* Supplies the "little" cluster (1.0(?) GHz core=
+s) */
+
+Fix the frequency in the comment and drop the "?".
+
+[...]
+
+> +               };
+> +
+> +               usb-power {
+> +                       compatible =3D "x-powers,axp717-usb-power-supply"=
+;
+> +                       input-current-limit-microamp =3D <1750000>;
+> +               };
+> +       };
+> +
+> +       axp323: pmic@36 {
+> +               compatible =3D "x-powers,axp323";
+> +               reg =3D <0x36>;
+> +               #interrupt-cells =3D <1>;
+> +               interrupt-controller;
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+
+Were you somehow able to test this? And please use the
+interrupts-extended property instead.
+
+> +
+
+Drop the empty line.
+
+> +               vin1-supply =3D <&reg_vcc5v>;
+> +               vin2-supply =3D <&reg_vcc5v>;
+> +               vin3-supply =3D <&reg_vcc5v>;
+> +
+> +               regulators {
+> +                       /*
+> +                        * ALDO1 (1.8V) and DLDO1 (3.3V) have no consumer=
+s,
+> +                        * although BSP enables them; the board works fin=
+e
+> +                        * with both rails disabled.
+> +                        */
+
+Please put an empty node for them. It's weird I know, but that is how
+we get Linux to turn unused ones off.
+
+
+Thanks
+ChenYu
 
