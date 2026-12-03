@@ -2,142 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EEF606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E1A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jqne+nE9;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LL3/757W;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=In6x7z12
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xiDsftto;
+	dkim=permerror header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha1 header.s=fm3 header.b=jFKvjSB7;
+	dkim=permerror header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha1 header.s=fm3 header.b=CWSFJ2XP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmKU6/5SREU=; b=Jqne+nE9O+PdgXVXP+OXcNmDbW
-	T0s0aJge0a4/jcF6sj/w8xqtTqGW4BkwAREv3IV1qu084kuWN2AtoOYR0XMtgdu9x1DCVAUHBRXys
-	+UZqdPECtf1iiyE01ACO4rc8pNJ+80Dys7daYwqXhHwWUJJcAEenxrCp4mSZX/aJNe2ltN5uPQuBb
-	FFT3WypOHpINgL0UM+xM9+XSsROILceWzkIONlw8Y1k7/we8WSbWlNmwf+WyUp7QNutE+htf9CFoU
-	kUjgYYSAMGYS8kg95x+kdVpyyX/XI6PZDhMf6URotbA4hOu3k2PsXA23A+nY9A2c+R3U2t+L7fVcI
-	gAoHLd7A==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=xiDsfttoPlKJ4h
+	oNQwqZZuS4Zm2dgKVHq9rKmT+5DeUpzSlOYuHuvfPQoRF99lTBNaINHQ6UpyE0duOQsaZBDqJslAW
+	NoaxlUV4xTDUeYyHyfRphC21hburr/PVJwzPAvo7ltPZwdmzpqaq8SJeOmwlz5MyZv5BnoVUbuQ4u
+	p+//hdYLw5VFqLenkzSa5ClMOJOF62uAQ/geW2Oe7KmTTm1I1fbR4+pXZMfu+yqq6sTJaYQyREo4l
+	CnsEmTyPHuglSM6Aia2wBE9el/Hb1ifptPR6131j/f+ddGUL+oYqRU/kILrXE407IVIXGWUIB9ovw
+	C8QW07o9Qu/LuXddS/VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZA27-0000000FKj6-3PpR;
-	Thu, 03 Dec 2026 16:51:47 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xZ8rt-0000000FAPI-1pZf;
+	Thu, 03 Dec 2026 15:37:09 +0000
+Received: from flow-a1-smtp.messagingengine.com ([103.168.172.136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZA25-0000000FKiP-48Yo
+	id 1xZ8rj-0000000FAJV-0NIo
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:51:47 +0000
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FmJCS3444738
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 3 Dec 2026 16:51:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmK
-	U6/5SREU=; b=LL3/757WpYep0mrX6l2MBIdKNh5QZDLPOJ+F+Cczv/psmE9MFyy
-	C17SjlsfyA+RrE150ISVc7UtMFzDhgFCSW7Xi0CVVoh+r2Pn2GkorLvNnHOi6Yjm
-	pdPlV2YpgGssCBPZ8A1y9XqUbh/xLGQ8N26ZwBC/8cS6e8MDNtbyAVamreVYPi2N
-	RNuQXhIFYlzkbmtWrv4ZhuvR4b31kPpA+r5ODq3vOR+ebmXXdOOfeYAD7iLO5ocO
-	kQTBuZ5jGeszsVJVICgs7Fno4a5HWGV7hO9gwzRK16cjq3fD17WWa1EYLCgH2fh8
-	JChJtUbKv6gkzPfQkMfp5E/HM/TuoaFH7HQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb28gaw8g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 16:51:43 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94a7d3639f5so30639085a.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 08:51:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796316703; x=1796921503; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmKU6/5SREU=;
-        b=In6x7z12kNqBGZs4hMQx8K3lWcWT+BbpGsXvmNumIFCSkYRWsoxUqhN5N03SYQMN2Z
-         HTKyUl7j3h2DSu1ukRTS/2jGVxv2GnYXIOlyhSHtA3HOOxNh2nANdF0e4jMJrrCdcCcg
-         PN13azXZv1uI0lIqH5KxqrczAK/3yquOgBCV4X0pBEvxX6BmkclopzzLznQwhl3JjSmL
-         TMBpK51AVU4pHzhaXDSs4Ji3TcWZEpwraSz7BPOUzh9qlptw1dXCP5b4Viio1Px7+BRo
-         hDNI/8FqroviDeFLu5xpTJ5YG7Vtoj/OxrjvfjZrzkdJoh3LJrm1HvMyReh0FVYBWMsK
-         7eGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316703; x=1796921503;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hH751GR0NbvjCF1JTjrhvZTtDEQIH8fzMmKU6/5SREU=;
-        b=iBgGwSVrikjNHQjHg92PBrIzCheYS/fW2m/wVFGQ78L0OltVC54VqGq6+cM4jwIDk4
-         XlFK7fK2nwBaFty0Xaj9k/jCerdQzGfotHOLVbld4E2O6uC1i9XoD8WhzK3jqsAPe5EG
-         J5kzCpakg67e0La5rY+tc7IRgNORQnBYR39hUBi5yNGKAFPfZipBgBlNZCWbCWwehGIz
-         qgDy50yBa3xWd5JjXCBCOraG0Ixd89bYJRbT0gu/Ppyy5TIUxpSkx8PY56ZEk13eqxsE
-         6flPQAxN3+I0qABIMEAE5TyZ8hJFsnVIXQB4qvZnpyucVT5YWkA6q2QnXh6ZnSOgMJun
-         onMw==
-X-Forwarded-Encrypted: i=1; AL+hErF+EzFi9P555b7BlhnZKXZwZRauPSPaqkL+KBLUW07Qe5WubvFQupSmpSb9oMgJz/pYZs7ItaKDFNhdMW61LCqm@lists.infradead.org
-X-Gm-Message-State: APuU4Z/k9iU8rxnhZIJtgVIkBC37ZulmOr65eEAkaXnjUxXMlAFywvw0
-	NA2kzqNrnvhAGWYQMrBynZi7izNnMGsNpBGGfH8xJWFIjsswkd8PPK+8z+d+lyqGI+qGoHbUuVU
-	/gIA7nh+fpFGVSNj2i74cnmacwlO8j24dFgMZaI3ULPsP37Qz3A8cGa80AkNGwZZBn5ZtpV+NjQ
-	/8ng==
-X-Gm-Gg: AZFdTZdkuBWBxn2QWTYSkhDFIQIBp8zrsIs9dxzff5/iic9+PE+qNxVqSWswbvdEEDz
-	EqsQwf/EJzXVIh5KP40QPZtnxcq2I52nPQx3AleY8kjGJg1HdjCPiBQQkiMaxoBLim2Awue5gCe
-	nGNfAvWxYYgkjVaSqqf8tPMK/Qx79qox5sgzVW8eIQJN00m/j2DYgShMoeOc28B6kget/M+lIQa
-	RdAFneqEf4HOr9ZKCeGbHRgpU/4gguHf75ANOcbbbGsu6PgR4056kFGopWkv1ThoaRMbAkpSd/+
-	fQf7Z5F4BJaXTbcatR3ZiImSBDMdMlUg/zBOyu36d1snJzs7oCKU+HKCXLfbecB+X/FAo+LZMT2
-	ABkfAM8Hro/7/zEDQLgy5YyBWRkEuCD48T0wRTZMTXxHCpgKg+lOU6oITdJkxGQ24dlNQqEm/hc
-	SsAoYO/SI76yiFFOPII/XlREMJAfOsPLg=
-X-Received: by 2002:a05:620a:4551:b0:949:7270:a7fd with SMTP id af79cd13be357-949ba99424amr8005481285a.32.1796316702664;
-        Thu, 03 Dec 2026 08:51:42 -0800 (PST)
-X-Received: by 2002:a05:620a:4551:b0:949:7270:a7fd with SMTP id af79cd13be357-949ba99424amr8005476285a.32.1796316702142;
-        Thu, 03 Dec 2026 08:51:42 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3804eesm2994066b.13.2026.12.03.08.51.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:51:41 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        driver-core@lists.linux.dev
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: [PATCH v2] driver core: Fix potential use-after-free for devs in deferred_sync list
-Date: Thu,  3 Dec 2026 17:51:32 +0100
-Message-ID: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	Thu, 03 Dec 2026 15:37:05 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id 3B16E1380343
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 10:36:58 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 10:36:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1796312218; x=
+	1796315818; bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=j
+	FKvjSB7wZUZ6A1aL5KaayWTGU73YOoSsWHsaya62D3I56JoHN2ogb8QpmhqGJ1fk
+	CkMB1jvHmTUX8CfLWFFkG1HDamGt/xM1t+Izs3zwcT3EIsGeL5zE+qkNO65HNcX8
+	L1b2JhlmyXyRAxVnLAhLQPmHU0iXQwpOZNpwkMk3LAl4EoelWALwWcp7OUDEwiRl
+	e3tD5cXWfoCiiZ1rurFERoL6Li3zXwHG+yLvjKyNv0OWj4INzssdPtyyy9gxGhfv
+	Mr5RMA+jOqpQSQyKhoSXYbbqd+f4fwt7czYX6CkSDqOHZ+JV4CaMgJRCp6Nni4SP
+	s1FdODS3YzrDljfo6kFcw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796312218; x=1796315818; bh=6
+	iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=CWSFJ2XPYX5x30YEa
+	HwvhlG0nNA3bi6eARHXPqdbiIkgZ/8z4qnXv/cyHGGNjWnqQdwrROr7/pO5ooJ/S
+	lNuwsN50lRnnPRzWCLsV9QZGvFn0gfQjg35DnVMaknooTmG+bzFD/+9cQ4ZqiI0w
+	wSe0VL+o7qEkeCYix/RSJMDbJTLB6T4Ux4g/56vqa70DXZcCs/DKh1UDoLP/efFq
+	c8VVGcOEWD9YTgmX5/O+dWCNodznZbxfXx4foQ4FKvkeoS79ECoOBX+0HvOCkdwQ
+	UCZ/gVvO7I/GkphA62kyroUMeHQkdqJ9W9URf2Wg00Yib7keXYIED3Az3n7IyxwC
+	lRCkQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796312218; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:SaJv5DjPDy97fCvIkvRC0aEzzYChmg8pWZBQ+JQijlSeKUh
+	xChGc1WceI4xlTGv+jBDSXS/eawEtUugc4NEwW/WPN64S7LehO2xvPRcs9dEWc8w
+	5TpjufqkPxcjym9l9lfzaLDMTVVquhDAEPFHJG1SEiIEUYIAi+SA6k0W0QMDW7xt
+	wfc6FFXE7C4+77j8xVBTqP6VfCY6R4TuGMgYTtW36Xftawjc9xyBYY35msPNxiII
+	uE2W6FEKzV0W/2HKYTN7BmlZPXsewXD40IweS5jWQ1sRoms2THjM9LIINI0VLIvr
+	u2qIvcbvmYALeZKntA+Tjvo+B2ytAeUDmeBdLEg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:7ulQxP7f2L0JgEBtgbK4jk1F/uV5Ogu8ymaOCssoCxs=:yijIb7/dyNP+5O2Rw6Hio5TH5uw6nAgMFJ1Xd+bbx/A=;
+X-ME-Sender: <xms:mYwRa1Oguy7tP55b1u43-lqEtWS_jkXk37xqIdwJ6PL8ViDeQueFdA>
+    <xme:mYwRa9Ic8m5ZKTkHfbSsVHBDHMQxRSNJi7cvKqlI8cbINvSu1REqnIhmfB97_vnKQ
+    ce9cENS2HJrWohH9M-_jsOj3jeQL2SJjMPK-1hEFPyLS1mcgGNYJC5T>
+X-ME-Received: <xmr:mYwRa3p5_Y9ZUQ0sXac8S_DgWQ4xMrQUuoXBpq97aOF36GyUjRray1FSWRw>
+X-ME-Proxy-Cause: dmFkZTGW90PBguxfb0eyAUwsGM15bHzEBT2ehMnjqJGR29MBeX0sfdicLZ1hxEs2qpBwf+
+    4N8rz0jBNEuXMuR6hqq2qiQT6MkTbWIitjbd+vuKQXKjN5/1TzOS6HGrgX2ppvPG8oFweU
+    yebhYVTfNXXhkiS3IgkEk7eSpuRvKSejEQJWETRv5HgYOnr6utZ/UzS8F8KTitm/n78Xuo
+    Feo+Ek8Qe0ZNKrAwkn70vNbXI0CA/CTORNBB7SXGTdZCFIeldNjISgA7x4b57DUIKL6uVB
+    3RBPT8m68dqGNkNrSN1fDjJf3BYE/TClf3yWAm7WlJBIrUtvk2x0sqMtSVX/wXQY4N+BDi
+    Vwisib2GahJPTXApyCamYX1IuRZBneXa7/LvQUFj/DoLlBOHHdf54j2C4DT7aaeFK8X6wZ
+    dXAD6beTr0n5JJbKN5TwkGQJ7/A0eITBTlIkE9oDXG+NYbHwkrNWhEQiYHjVC06nEysY+4
+    1x1zofL2+5KdM1Gke6LUVFC7i/R7edGBZ5tEpkQ5Ywb+AN5hXzwqaWc1piHtlnoo3BqDeW
+    otWOMSZFbtnl2EWKRc4m2d0HTHl4hKv65OPeVOCVCcDPkIdkeiQDEmxPcGxjrHPxxUjGWP
+    QU1X11NXGF1BAHqVEQBgp21K7LwEClG2RgKXacI/1yzmTj5yz9A3EG7CBxtA
+X-ME-Proxy: <xmx:mYwRaxOUpnBFNeiaA9-dMlA58TPrNeQo1JNU78FaUn4hdIUeB_RxHA>
+    <xmx:mYwRa4ix9X05ETorg0Gj1cEzjXX6rX0c4kH6he0oYVIPO3s0YM_RXg>
+    <xmx:mYwRa9ZGXTnLQLRI71M-T4PB_FY_oFGOxcPM_XLspTasUSbsBaugew>
+    <xmx:mYwRa0j-Xl6V-POGJp2H27NH77qHkot3a2YHonLQfm8grAsa7ATpDA>
+    <xmx:mowRa3cRaUWsunejQWHEPN-5dkmsOEUbTd6WbwvqY-Gmxxpqd_Mfx0gU>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 10:36:52 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	soc@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Evan Zane <evan.zean@fastmail.com>
+Subject: [RFC PATCH v3 4/4] arm: dts: novatek: Add NT98566 EVB 2V3
+Date: Thu,  3 Dec 2026 23:34:40 +0800
+Message-ID: <55b68a06aae91c224071d28f2bdd7fd43021a5bd.1796311961.git.evan.zean@fastmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796311961.git.evan.zean@fastmail.com>
+References: <cover.1796311961.git.evan.zean@fastmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 1BZQwQFBZwkLBZMJbxY84J2Hm6L9Pevf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX8z8Uvpsn1jlw
- bMnFhGIOcIify3MTQOVNS+KE34eWWQnietr3PrHIKB8Wq+V0KqI/Bmc4FzNEImB5wdEfPDNCAnY
- KDxJAomfmEjZYTC8gkZPPXRUpx3x1VP9mQH1S+jJ8lW3NJA/6AyGd7fYdkiujMpUeF2SThhdu+f
- lqljlQ67DCINhPpg0oOrX3bYvc5OGR6CNUF4m9njbtGfB14vgneX1EG8/2p8hZ2TyJW5kuNSJjx
- MMkGEkjUD1N5MboX4ANNrvsRa7hc2PxVhTqALMGb6oWEUwEBzkcKmPbF+JjMarpNpIq+qOHXmOk
- IAqtXhcE1Evtp89TaN9uEei9VIIIljFyB41KL0KY55xKpB+F8xHr48UQE0rAsuzmJ7uxwG6WSd6
- sia8ytwNJ2aiCu2snRTQlh7W2yeZ47Hh3uKVxfVLzp92PoLUZXjPUBVr0Ma+ftToBB9T+CTP5Q5
- QMTKXg75YieLaHzZEmQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NyBTYWx0ZWRfX9mvIpARpJ9D3
- LB4MHCp/4pbw4gK1C8+RjuXfCCZABGy8PSVq7+tFoM3MejVgnnlSDzVtuk9Z+7+6iLMzAqPwRY2
- HSSJyB/Xq/ze3cPxV7drMOIqXmOljl4=
-X-Proofpoint-GUID: 1BZQwQFBZwkLBZMJbxY84J2Hm6L9Pevf
-X-Authority-Analysis: v=2.4 cv=Za+IpcVA c=1 sm=1 tr=0 ts=6b119e1f cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=inQTvom55eQ5NzjN4NoA:9 a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 spamscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 priorityscore=1501 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030067
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_085146_093974_340066C8 
-X-CRM114-Status: GOOD (  25.81  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261203_073659_212178_7430759B 
+X-CRM114-Status: GOOD (  12.69  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,188 +135,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In case sync_state has been temporarily paused, a supplier device may be put
-on the deferred_sync list to be handled when sync_state is resumed. The
-device could be removed before that happens, which would lead to a
-use-after-free.
+Describe the NT98566 EVB 2V3 and use UART0 on its debug header as
+the serial console.
 
-Fix this by holding a reference to the device while it's on deferred_sync
-list. Let's drop the reference when it's removed from the list in
-device_links_supplier_sync_state_resume() or from
-device_links_driver_cleanup().
-
-Now as dev->links.defer_sync is shared between deferred_sync and the
-transient lists used to call sync_state, the two cases can't easily be
-distinguished when deciding who owns the reference for the device. Let's
-therefore add a separate list node, links.sync_list, for the transient
-lists, so each node and its reference have a single owner.
-
-Note that, the put_device() calls are done outside device_links_lock to
-prevent a potential deadlock, in case it triggers the release path to run
-for the device.
-
-Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Signed-off-by: Evan Zane <evan.zean@fastmail.com>
 ---
+ arch/arm/boot/dts/novatek/Makefile            |  1 +
+ arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
 
-Changes in v2:
-	- Move the calls to put_device() outside of device_links_lock. Sashiko.
-
----
- drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
- include/linux/device.h |  2 ++
- 2 files changed, 31 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index 44f79f427b6b..1c394714d6b1 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struct device *dev,
- 	 */
- 	dev_set_state_synced(dev);
- 
--	if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-+	if (WARN_ON(!list_empty(&dev->links.sync_list)))
- 		return;
- 
- 	get_device(dev);
--	list_add_tail(&dev->links.defer_sync, list);
-+	list_add_tail(&dev->links.sync_list, list);
- }
- 
- /**
-@@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct list_head *list,
- {
- 	struct device *dev, *tmp;
- 
--	list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
--		list_del_init(&dev->links.defer_sync);
-+	list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-+		list_del_init(&dev->links.sync_list);
- 
- 		if (dev != dont_lock_dev)
- 			device_lock(dev);
-@@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
- 
- void device_links_supplier_sync_state_resume(void)
- {
--	struct device *dev, *tmp;
-+	struct device *dev;
- 	LIST_HEAD(sync_list);
- 
- 	device_links_write_lock();
-@@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void)
- 		goto out;
- 	}
- 	defer_sync_state_count--;
--	if (defer_sync_state_count)
--		goto out;
- 
--	list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sync) {
--		/*
--		 * Delete from deferred_sync list before queuing it to
--		 * sync_list because defer_sync is used for both lists.
--		 */
-+	 /* Stop if sync_state got paused while unlocked. */
-+	while (!defer_sync_state_count) {
-+		dev = list_first_entry_or_null(&deferred_sync, struct device,
-+					       links.defer_sync);
-+		if (!dev)
-+			break;
+diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novatek/Makefile
+index a4e40e534e6a..50144caea57f 100644
+--- a/arch/arm/boot/dts/novatek/Makefile
++++ b/arch/arm/boot/dts/novatek/Makefile
+@@ -1 +1,2 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++dtb-$(CONFIG_MACH_NT9856X) += nt98566-evb-2v3.dtb
+diff --git a/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+new file mode 100644
+index 000000000000..7293abcdf9e4
+--- /dev/null
++++ b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++/dts-v1/;
 +
- 		list_del_init(&dev->links.defer_sync);
- 		__device_links_queue_sync_state(dev, &sync_list);
++#include "nt98566.dtsi"
 +
-+		device_links_write_unlock();
-+		put_device(dev);
-+		device_links_write_lock();
- 	}
- out:
- 	device_links_write_unlock();
-@@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
- 
- static void __device_links_supplier_defer_sync(struct device *sup)
- {
--	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup))
-+	if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)) {
-+		get_device(sup);
- 		list_add_tail(&sup->links.defer_sync, &deferred_sync);
-+	}
- }
- 
- static void device_link_drop_managed(struct device_link *link)
-@@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
- void device_links_driver_cleanup(struct device *dev)
- {
- 	struct device_link *link, *ln;
-+	bool put = false;
- 
- 	device_links_write_lock();
- 
-@@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *dev)
- 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
- 	}
- 
--	list_del_init(&dev->links.defer_sync);
-+	if (!list_empty(&dev->links.defer_sync)) {
-+		list_del_init(&dev->links.defer_sync);
-+		put = true;
-+	}
- 	__device_links_no_driver(dev);
- 
- 	device_links_write_unlock();
++/ {
++	model = "Novatek NT98566 EVB 2V3";
++	compatible = "novatek,nt98566-evb-2v3", "novatek,nt98566";
 +
-+	if (put)
-+		put_device(dev);
- }
- 
- /**
-@@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device *dev, void *data)
- 	dev_warn(sup, "Timed out. Forcing sync_state()\n");
- 	dev_set_state_synced(sup);
- 	get_device(sup);
--	list_add_tail(&sup->links.defer_sync, data);
-+	list_add_tail(&sup->links.sync_list, data);
- 
- 	return 0;
- }
-@@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
- 	INIT_LIST_HEAD(&dev->links.consumers);
- 	INIT_LIST_HEAD(&dev->links.suppliers);
- 	INIT_LIST_HEAD(&dev->links.defer_sync);
-+	INIT_LIST_HEAD(&dev->links.sync_list);
- 	dev->links.status = DL_DEV_NO_DRIVER;
- 	dev_assign_dma_coherent(dev, dma_default_coherent);
- 	swiotlb_dev_init(dev);
-diff --git a/include/linux/device.h b/include/linux/device.h
-index 6b082c638d45..ba6879502b60 100644
---- a/include/linux/device.h
-+++ b/include/linux/device.h
-@@ -485,12 +485,14 @@ enum device_removable {
-  * @suppliers: List of links to supplier devices.
-  * @consumers: List of links to consumer devices.
-  * @defer_sync: Hook to global list of devices that have deferred sync_state.
-+ * @sync_list: Hook to a transient list of devices queued for sync_state.
-  * @status: Driver status information.
-  */
- struct dev_links_info {
- 	struct list_head suppliers;
- 	struct list_head consumers;
- 	struct list_head defer_sync;
-+	struct list_head sync_list;
- 	enum dl_dev_state status;
- };
- 
--- 
-2.43.0
-
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++};
++
++&uart0 {
++	status = "okay";
++};
 
