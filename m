@@ -2,68 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C51606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:15:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D9F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:15:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O1/ikIiE;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iXfMZqSX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JMpGrFsV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhDg+jZ/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Xiuj133y1BC6W4J2drGg5s03eAXW4pR2cW1v1OC+1aM=; b=O1/ikIiETAA/0M
-	CB682aULim+BofJlpB5X4NZHwNgQDrydP2JH6DqwaeZTXn0/+BLcZOXqf3Nr0WwqwjpsMlABE5agX
-	tbPA40H9E7BNoudQ6GUUu45JN2714NKRc63mfu+yd8+eGKbJX0HkZbKsiQ3bKvwir+DpjtOH+5KiG
-	ZgqzxfLj2rnH7WXA1NSzokhVNfWfJrJdYArorEQAvy1hzDcqdvPv5glxTRSkJaP9sj8AIVAw9By0u
-	oWM3py0s3k6IEgR9p8IZDwcOAnavbRyCrdMz9oU1KwaMwSCg1/eQz5TiKoEkf+enqcg1NT3eVPgUD
-	GdWCaTcErDzutbMpmczw==;
+	List-Owner; bh=eTOpInW90+6Mmcq7h7+rOHWziHg0EfxeIGky84iL0pk=; b=JMpGrFsVDscsfc
+	/G7MnJoEFa/WTyY6hzApdQFO+2+8hBdpcjSdWL9OsxGGoLJI9XfSHAOVOfoUS7moZER/lwOjULpQR
+	EyNUe9uQf3xn5xKdY2hiMzaDJHtBhvmiLHbUU6TCASdGdJdaqTyqdz8wRJBoUuBWm1CnmEX3pTmze
+	FGf2nsQgcz47SrUzLWgQol6h50xOC35WgJDkMZ5RFY/GpImOG/e4v7sV4rA2mkx+Z+/iMW/GZmsdt
+	DOMA3yqeLBoEGvs1TVoFjgNQG/TBYQFXZodJ15vEsBaePl0vo2FLPTVmAFRh++mGKQdMeJgHQO5xV
+	UMWuuMjoZuqo6GG/h8eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7ab-0000000EtSQ-3KHu;
-	Thu, 03 Dec 2026 14:15:13 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7aZ-0000000EtRN-2Lkx
+	id 1xZ7YH-0000000Esx8-2vy3;
+	Thu, 03 Dec 2026 14:12:49 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ7YG-0000000Esw9-2i3p
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:15:13 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 10C2C497;
-	Thu,  3 Dec 2026 06:15:08 -0800 (PST)
-Received: from [10.0.154.42] (e121487-lin.cambridge.arm.com [10.0.154.42])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3ED6E3F86F;
-	Thu,  3 Dec 2026 06:15:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796307310; bh=kc4lsX4uAXlsKEdKckD3qG+JATy83J3ClZ9mFQpE/aM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=iXfMZqSX4DCmjlBZLNlKa1bT/OllLhqBebXlnxuBVgM4DZ7i/buA2hft6rzg1YA98
-	 qXHcPLw6Tao/IiHpWzdMiNC0FYgRFjxHCCFvmHsTyiHqkM6h6uJcZTnEEQ36rHFW05
-	 Wgar231ALNuHvhGwQA9+2cWtQGvhhPpPObI0dnkw=
-Message-ID: <619d67da-b90e-4981-b19b-d6eb7588e32c@arm.com>
-Date: Thu, 3 Dec 2026 14:15:07 +0000
+	Thu, 03 Dec 2026 14:12:48 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id ABA7F6296A
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 14:12:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF21D1F008A0
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 14:12:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307166;
+	bh=eTOpInW90+6Mmcq7h7+rOHWziHg0EfxeIGky84iL0pk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=UhDg+jZ/lEuXZIYmmJbqTbfGxy/6k2b4C4NKLccQ/HSlpmE37gvv3+hSIbAMxDlvb
+	 sUrx41fxnGZNHnnyw2T1mFhWUGoaMaR4osctT/tVqHrEYZtl+1qKbtUA8ALgoYiA9t
+	 e1XFP9RRihzOP5s9OVDG9bZmDbWw4uoTblHyavA7ScHE9n1Q7e038eyNxmtLj1W7Xy
+	 hN2tdwI95mm4OD+QFRztlhtT8muHSvR6dQTXjR+Qr1bHGRqBxRTVXjiPoG7Gsb8X8r
+	 T5Cl+d6FIOuZbOQe3h4DHmlGqru8kbY0trSBqBzwHpaxOaNg/YpK6sp3eJ7EBxyDLN
+	 LqVrnw4ZDpvgQ==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c31cdbeec9so7007001e87.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 06:12:46 -0800 (PST)
+X-Gm-Message-State: APuU4Z+CvGMM7e/eiey3MgLrWCFJpnZ9SwsjOHReNwCfFTxb1CnzbY9c
+	vHP1KQOr3XNP6dKupANuPdiUjyQXNTCAOT+Nb7enBBts37iqPiwHaSDLuVz2vKqL3Od4chp/3hG
+	b29UF0I8QDcSUMhmIN+FhHiPdd9SuzBE=
+X-Received: by 2002:a05:6512:4006:b0:5c3:24fb:4fa9 with SMTP id
+ 2adb3069b0e04-5c324fb5137mr8472890e87.29.1796307165722; Thu, 03 Dec 2026
+ 06:12:45 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 07/44] arm64: irqflags: Introduce arm64-specific
- irqflags type
-To: Ashok Raj <ashok.raj@oss.qualcomm.com>
-Cc: linux-arm-kernel@lists.infradead.org, catalin.marinas@arm.com,
- will@kernel.org, mark.rutland@arm.com, lpieralisi@kernel.org,
- ruanjinjie@huawei.com, liaochang1@huawei.com, maz@kernel.org, kas@kernel.org
-References: <20261130155506.118408-1-vladimir.murzin@arm.com>
- <20261130155506.118408-8-vladimir.murzin@arm.com>
- <axBw4Kn1W3rDe1lI@hu-ashoraj-lv.qualcomm.com>
-Content-Language: en-GB
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-In-Reply-To: <axBw4Kn1W3rDe1lI@hu-ashoraj-lv.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_061512_146310_6E5F136F 
-X-CRM114-Status: UNSURE (   7.16  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+References: <20261125222606.1448637-1-elkin@google.com>
+In-Reply-To: <20261125222606.1448637-1-elkin@google.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 3 Dec 2026 15:12:32 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnjoYVRQdiBeV5QF7yvdqiivODMcp+QCVCsBE0sAVNihQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rEYhQ6WGWhQNJQv43XiSKm_spvuRL8jedn2VEfmmwyk1MKLLqs_RFPTyU
+Message-ID: <CAD++jLnjoYVRQdiBeV5QF7yvdqiivODMcp+QCVCsBE0sAVNihQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: nomadik: validate DT pin config property read
+ and range
+To: Elkin Cruz <elkin@google.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,28 +78,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 19:26, Ashok Raj wrote:
-> On Mon, Nov 30, 2026 at 03:54:29PM +0000, Vladimir Murzin wrote:
->> From: Ada Couprie Diaz <ada.coupriediaz@arm.com>
->>
-> [snip]
-> 
->> + /*
->> +  * Internally, we want to independently manipulate and track the different
->> +  * interrupt masking mechanisms.
->> +  * Externally, the generic irqflags API expects unsgined longs to represent
-> minor nit: s/unsgined/unsigned
-> 
+Hi Elkin,
 
-Fixed locally. Thanks!
+On Wed, Nov 25, 2026 at 11:27=E2=80=AFPM Elkin Cruz <elkin@google.com> wrot=
+e:
 
-Vladimir
+> In nmk_pinctrl_dt_get_config(), of_property_read_u32() is only checked
+> for (ret !=3D -EINVAL), passing an uninitialized val to
+> nmk_dt_pin_config() on other error returns. In addition, val is signed
+> and nmk_dt_pin_config() returns 0 even when val is out of bounds for
+> nmk_cfg_params[index].choice.
+>
+> Check (!ret) after of_property_read_u32(), make val unsigned (u32), and
+> return -EINVAL when val >=3D nmk_cfg_params[index].size.
+>
+> Fixes: e32af8894588 ("pinctrl/nomadik: add device tree support")
+> Cc: stable@vger.kernel.org
+
+Nah it's not that urgent.
+
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+
+Patch applied as nonurgent fix.
+
+Yours,
+Linus Walleij
 
