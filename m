@@ -2,67 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1364F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27925606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uKuTUGxf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9R0i1TT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nHX1Mg85;
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=PI+2gOVT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zALp1PBMm5vqJesm71utBajXAW4CXE2cWkyHGba1ehU=; b=uKuTUGxfhwql1z
-	zDg98Gt5jBhHJZ4QhcaKPACaDGicFWhqL8jAkUoYrtgd8lAyvLIwDC7UqQ9uA+ZDmcl2aM/XDXaHA
-	iOIWir25fPtTGjTUZ/mfEGUlulhK+Rl3pJwmD9qQPN16E1bsvDbgx9PO0NRZmLgZhae5hM210QV/s
-	eCh1IgBt5Au8cmpHSEvcm5mfGOHN/iXd2HZ5waeHS+Hxh7YJU4xdvnO5qk1OMateseNIUHxqALBlN
-	piRSut61vDAxrjtjvz+V3cuHPOPfRIRww4rNsqax+BtbXbSYWPdxz088qP9dRjq1N1bC8C6VweuGM
-	Xr2Cd0xj8/dkrSTCmtmw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=W7MULu6ePyWXN0qvFgQQbmN/lfRnEbjY5rDLeoX/TGY=; b=nHX1Mg85ayNENfal4IWQ9mecC3
+	BE2ugb/4nMh53l+9m1PY421rWnPemQTV82OTu42wG8UDA3WGP5IeR7McFVGETmq+c5kXJxHBCrzJC
+	ddllDwdqGPHfl9SD1vd59s872ZIHzF2liAwhh57vmY3frvTtQidK7P0JrB3S1yd4mcIuMQ9XugXqy
+	4/yQm0rxzCxLElbDD2pvwPLWSrI/fFII7pX0k7VQk50Kc+P81DuS57bHYIwwI+mw54OL8ouSV2DDa
+	2jlIiwM6E7it4p5iaUzUZq1jRVnNvXhfr040j8HAzl/AnGNThX4Ipv2lHl1s9dzahZUkLH5B0zUW1
+	ujQ+eOkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4x4-0000000ENpL-0XVU;
+	id 1xZ4x4-0000000ENpV-0sX2;
 	Thu, 03 Dec 2026 11:26:14 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from esa10.hc1455-7.c3s2.iphmx.com ([139.138.36.225])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4x0-0000000ENoc-1ePa
+	id 1xZ4ww-0000000ENo6-0B6x
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 11:26:12 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D323A621E1;
-	Thu,  3 Dec 2026 11:26:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9628C1F000C1;
-	Thu,  3 Dec 2026 11:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796297169;
-	bh=zALp1PBMm5vqJesm71utBajXAW4CXE2cWkyHGba1ehU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=c9R0i1TThS63IuzE5L8DpokNPGZPMfvm49Y9Hmj39Q4KkmBFEDkQISpyQMsl5r44T
-	 V6Ct7u6ItSUo0uG5vBcksDAqDZvYz1Ny5VgR0/I9P09qKZ3yas1KrXpBVahuDN+LZ9
-	 T+DfI0uZsMhxgCKHDS1ZHzy5nXG+OoFo6C6nREbD7UmQZZ/Pkdl1zGnZlfhGNRPEIG
-	 ed23lzupT/y0sG5PkuOf72UYXnmIBEvUTqv9nJEtXofP2F2v1DLUFZ0Lls+VwlZH+j
-	 ZnKfF9D+DgM/QrhkKJ9V+S7dCsFAEwxqSAmEu5NUHT8eWGBLDs+xZgLhKo6eLJrpM4
-	 Ri34weT5Nhqjg==
-Message-ID: <1e93deeb-8633-4e16-8711-c67fd048fbdd@kernel.org>
-Date: Thu, 3 Dec 2026 12:26:05 +0100
+	Thu, 03 Dec 2026 11:26:13 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796297174; x=1827833174;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=GGj+nL2P9zXXc4+61v7bZkVpq4DHRfPnLMJL1aDHAvE=;
+  b=PI+2gOVTpa/3aNw++JDoTZ5F9pHPVEiri6U6J0GLQntulSPvBQSabg4A
+   2wAz1l7tvI3b5v1RtRhP4Rq+fh4zkp98xZFR5aFxORVkXFfvTcWlWGicZ
+   xHSI7waz10LdEb5jq3PFFqLUDIXgS9+CC9aKA49J0mh4LiO9LtLUH1xFF
+   1mw8BOJ3JAazgsiA5MPqYpK6LVvDwpKhYDr6LU2OVmwwknzURfSnsoSsJ
+   zzDyaaZRIM31lfk2qT6nG9vL4LC6y7pT9UhytPCjp7Frhccw03uBXDRiV
+   fsTsw7veT1K2X025G8VYiOSi6DIUsgH6jbooOhxWeQ8EC0rKG2e6gQ3JJ
+   Q==;
+X-CSE-ConnectionGUID: 6Px0SD/WQrGSLWTNMUJ/VA==
+X-CSE-MsgGUID: xRL4vf5GRPOG6ZpbAg+ZvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="250316028"
+X-IronPort-AV: E=Sophos;i="6.27,248,1786978800"; 
+   d="scan'208";a="250316028"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa10.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 20:26:10 +0900
+Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id C7829821105
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 11:26:01 +0000 (UTC)
+Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 885088D65E6
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 11:26:01 +0000 (UTC)
+Received: from [127.0.1.1] (unknown [10.124.178.20])
+	by az2uksmom3.o.css.fujitsu.com (Postfix) with ESMTP id 4BED21001773;
+	Thu,  3 Dec 2026 11:25:59 +0000 (UTC)
+From: Kohei Enju <enju.kohei@fujitsu.com>
+Date: Thu, 03 Dec 2026 20:25:41 +0900
+Subject: [PATCH] arm64: mm: Display faulting address for EL1 SEA
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: stm32: dcmipp: pixelproc: Fix width limit for
- downsize block
-To: Alain Volmat <alain.volmat@foss.st.com>
-Cc: Lin Huiyi <xinghui79@qq.com>, hugues.fruchet@foss.st.com,
- mchehab@kernel.org, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <tencent_DD0D5C43E6880672BA8E753F24E7EB37CD06@qq.com>
- <e0f6627b-41ef-411b-b473-2b9eb21c0b9b@kernel.org>
- <aw_Zic7hUki6iOWs@gnbcxd0016.gnb.st.com.gnb.st.com>
-From: Hans Verkuil <hverkuil+cisco@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <aw_Zic7hUki6iOWs@gnbcxd0016.gnb.st.com.gnb.st.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-sea-print-far-v1-1-cbf7aa007d36@fujitsu.com>
+X-B4-Tracking: v=1; b=H4sIALRREWsC/yXMMQ6CQBBG4auQqZ2EXYTCqxiLYfnRoVjJDBISw
+ t1dtPyK93ZymMLpVu1kWNX1nQvCpaL0kvwE61BMsY5dCE3NDuHZNC88inFIuIq0EU0bqTSzYdT
+ t97s//vZPPyEt54SO4wspYnVDcQAAAA==
+X-Change-ID: 20261130-sea-print-far-1ce4aa52e352
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ Kohei Enju <enju.kohei@fujitsu.com>
+X-Mailer: b4 0.16.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_032606_472514_E6DACFBD 
+X-CRM114-Status: GOOD (  11.05  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,83 +95,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02/12/2026 09:40, Alain Volmat wrote:
-> Hi Hans,
-> 
-> On Tue, Dec 01, 2026 at 01:42:42PM +0100, Hans Verkuil wrote:
->> Alain,
->>
->> Can you review this? It sounds plausible, but someone with the datasheet should
->> verify this.
-> 
-> Indeed, 4096 is too big for this field. However 4095 is also too big
-> since the maximum value is 4094. As a matter of fact I have a downstream
-> kernel commit fixing that and have in my todo to push it but just haven't
-> done it yet since I am currently focusing on preparation of the ISP
-> statistics and control block upstreaming.
+Commit 1049c3087170 ("arm64: Pass user fault info to arm64_notify_die
+instead of printing it") moved user fault reporting into
+arm64_notify_die() and removed the address log from do_sea(). As a
+result, the Oops for an SEA taken at EL1 no longer reports the faulting
+virtual address.
 
-OK, in that case I'll drop this patch and wait for your patch.
+Log the faulting virtual address for EL1 SEA when ESR.FnV is clear.
 
-Regards,
+Fixes: 1049c3087170 ("arm64: Pass user fault info to arm64_notify_die instead of printing it")
+Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
+---
+ arch/arm64/mm/fault.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-	Hans
+diff --git a/arch/arm64/mm/fault.c b/arch/arm64/mm/fault.c
+index b22736853fcd..fb057f88b26e 100644
+--- a/arch/arm64/mm/fault.c
++++ b/arch/arm64/mm/fault.c
+@@ -898,6 +898,10 @@ static int do_sea(unsigned long far, unsigned long esr, struct pt_regs *regs)
+ 		 * so that userspace doesn't see them.
+ 		 */
+ 		siaddr  = untagged_addr(far);
++
++		if (!user_mode(regs))
++			pr_alert("SEA at virtual address %016lx\n",
++				 __untagged_addr(far));
+ 	}
+ 	add_taint(TAINT_MACHINE_CHECK, LOCKDEP_STILL_OK);
+ 	arm64_notify_die(inf->name, regs, inf->sig, inf->code, siaddr, esr);
 
-> 
-> Regards,
-> Alain
-> 
->>
->> Regards,
->>
->> 	Hans
->>
->> On 29/11/2026 18:42, Lin Huiyi wrote:
->>> The pixelproc subdev advertises a maximum width of
->>> DCMIPP_FRAME_MAX_WIDTH (4096), but the downsize block target size
->>> register DCMIPP_PxDSSZR stores the width in a 12-bit field
->>> (GENMASK(11,0)) which can hold at most 4095. Composing a full
->>> 4096-pixel wide stream therefore writes 4096 into the register,
->>> setting bit 12 outside of the HSIZE field and leaving the field
->>> itself at 0.
->>>
->>> Clamp the pixelproc width to the largest value the field can
->>> represent (4095).
->>>
->>> Fixes: 239cf9e5fda1 ("media: stm32: dcmipp: pixelproc: addition of dcmipp-pixelproc subdev")
->>> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
->>> ---
->>>  .../platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c     | 8 +++++++-
->>>  1 file changed, 7 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
->>> index 7d8e5f0863..779c898793 100644
->>> --- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
->>> +++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-pixelproc.c
->>> @@ -455,8 +455,14 @@ dcmipp_pixelproc_adjust_fmt(struct dcmipp_pixelproc_device *pixelproc,
->>>  	if (!vpix)
->>>  		fmt->code = PIXELPROC_MEDIA_BUS_FMT_DEFAULT;
->>>  
->>> +	/*
->>> +	 * The downsize target size register DCMIPP_PxDSSZR stores the
->>> +	 * output width in a 12-bit field which can not hold
->>> +	 * DCMIPP_FRAME_MAX_WIDTH, clamp the width to the largest value
->>> +	 * the field can represent.
->>> +	 */
->>>  	fmt->width = clamp_t(u32, fmt->width, DCMIPP_FRAME_MIN_WIDTH,
->>> -			     DCMIPP_FRAME_MAX_WIDTH);
->>> +			     DCMIPP_PxDSSZR_HSIZE_MASK);
->>>  	fmt->height = clamp_t(u32, fmt->height, DCMIPP_FRAME_MIN_HEIGHT,
->>>  			      DCMIPP_FRAME_MAX_HEIGHT);
->>>  
->>
-> 
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261130-sea-print-far-1ce4aa52e352
+
+Best regards,
+--  
+Kohei Enju <enju.kohei@fujitsu.com>
 
 
