@@ -2,70 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8727606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 08:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5780C606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 08:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mnvJMukJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fu0leyP+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uBUD2pgi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IM/Ppc/m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=; b=mnvJMukJ1GJ0oqAJMxKFtjvfhG
-	3mk00gOP4amHRTTDH6+G6JXRc7pfooC2EB4/dcZxwfNZTxXtMKpT/SaSI22002LqrjSbPy53ayXhD
-	BNMvuas/B5/xQALr8M0T+Y306E2QMkiX5HUONU/xrH7J5WKrn6Oir8VzJ00wUb/8o1faXCElMeOKS
-	oSnthvuYFoNtfrdpIm/+Rth8JpJtTizQK01jpGJZfXuf6Ywh8z55kF5vfjIE1LflA1Rr3ZYdUSK4e
-	MnLTDjNERMuOsNgR21RSxXORPtLLhvp6Ug3jKBzz0JuFTUUbl9eHzhMzg3LnSBQweD0rjd07JXJww
-	oQeePEUg==;
+	bh=tZm9wCARE5TVtU4Icek2RrylHUHdNAHbRq/53eY9wm8=; b=uBUD2pgi6Lhb96PrcO2Q9b9bXK
+	3xlXMt/yNU3tUh1vmlmxc25AFJGLqI0ac+fS2MkrGjPZjGh+3LMt66OqIgk5CbuuR6TJNJK4rtelI
+	/aOfxMlPjalAhb+Amb6/7a4YoElDYDVLd0ZZQrEoCXe2SgDD+A6X5mVkP1bhcgSG6/uiG2jsgH/Bt
+	xT+9X5omwecJLMts+LiYEI14wUhF7abr9XgOnASkdX0dOEjO7zaD6Z6n8wP3cEvQ1hYI9Du6zSJzV
+	haBZ6LCVlrFeC3vPiM6owEbB4FRVLhhOp6/H4i/SJ6nhvxVTJaAOUocSsUuCzecKjeYBRRkMNK87Y
+	EXffMxbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ21X-0000000Dp0W-3uCG;
-	Thu, 03 Dec 2026 08:18:39 +0000
+	id 1xZ22O-0000000Dp9j-0cs5;
+	Thu, 03 Dec 2026 08:19:32 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ21W-0000000Dozi-2TIb
+	id 1xZ22N-0000000Dp9V-0pLi
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 08:18:38 +0000
+	Thu, 03 Dec 2026 08:19:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A511F623D0;
-	Thu,  3 Dec 2026 08:18:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380531F00893;
-	Thu,  3 Dec 2026 08:18:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A0FB160F8F;
+	Thu,  3 Dec 2026 08:19:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768CD1F00893;
+	Thu,  3 Dec 2026 08:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796285917;
-	bh=djE4ykDsDNOasjhIgqtkBJRctLQ8q+uhJvxjl+T3ZcM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fu0leyP+wxsG3ucQQ53qDnpyji0xCw31XY2HH0GQew0M66KBRy66QcPVOnhKWDnnP
-	 NR/v8SX8cpOkv1T7wTCC8EqYE+AVtYfnqc5O1Hwn4hC1QyvOx6PjeDJTQaQDnrkKIE
-	 d1sh/+3lGQTvEmbKujqwzMHewst35jmnv1TuqglM/Uwsfvk/qDiaGAbkGLpoYGcMIL
-	 rkUcFxcALW+ykFtLmMipHucJsNTOdSrr40n9yoFyzo+X3BkLnWXGrqlV9yMPvGKLux
-	 F6xPsHeWZYqW4nmhiuRAoPvJjj9RPG8BKmr9Z8M8Mt33MGVgeLb4RUGFwpsCW2To+A
-	 pNMhS9bWgIdCQ==
-Date: Thu, 3 Dec 2026 08:18:32 +0000
-From: Lee Jones <lee@kernel.org>
-To: Ju Nan <junan76@163.com>
-Cc: Antonio Borneo <antonio.borneo@foss.st.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 11/12] pinctrl: stm32: Protect irqmux restore with
- hwspinlock during resume
-Message-ID: <20261203081832.GI98551@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
- <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
- <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
+	s=k20260515; t=1796285970;
+	bh=tZm9wCARE5TVtU4Icek2RrylHUHdNAHbRq/53eY9wm8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=IM/Ppc/mf40bI+IOfjEveNJVOwfdwJgxgMixkQ6H9xuqEmm10ztd68t5WVKqmBOC5
+	 17MURS9kK981CGBUQDDr3SkF8j5FtU6yr7HcTS2EYNBCYEO7D93YgA13JPNdTlstKR
+	 PmbgCHRRi476qXCfZdfJbonmEu9178hq6eT6YEfcs25ucXNwAymKJ/KkYMUYnMbf6R
+	 X/xagMCyz16Jf+gnv2dwuk3ZBQOzFra0u3bTBJy3Bs3KKy5QAuW9/26Nt//L4xeWEB
+	 kP9mBWAoMDfw0Oyo8P3VGyQF6C5NxzqNHZq1xxBYltCHLB/5UnxQhSU7rnkWVvFW/W
+	 GZlPZmeR8g/uQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
+Cc: Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: RE: [PATCH v10 09/18] PCI/TSM: Remove the legacy guest request
+ interface
+In-Reply-To: <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-10-aneesh.kumar@kernel.org>
+ <SA2PR11MB4844593AA0FBB3F61577767F8C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+Date: Thu, 03 Dec 2026 13:49:17 +0530
+Message-ID: <yq5ay0a63hfe.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5b7dec9d.16c0.1a23994d4ed.Coremail.junan76@163.com>
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,92 +103,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> At 2026-12-02 17:30:05, "Lee Jones" <lee@kernel.org> wrote:
-> >Four IRQ lines share each 32-bit EXTI mux register in SYSCFG, and on
-> >heterogeneous multi-core SoCs (such as STM32MP1) those registers are
-> >shared with a remote coprocessor.  While stm32_gpio_domain_alloc()
-> >serialises regmap_field_write(pctl->irqmux[...]) with both
-> >pctl->irqmux_lock and pctl->hwlock, stm32_pinctrl_restore_gpio_regs()
-> >updates pctl->irqmux[offset] during resume without acquiring either
-> >lock, risking a read-modify-write race with the coprocessor.
-> >
-> >Acquire pctl->irqmux_lock and pctl->hwlock around the irqmux register
-> >restore in stm32_pinctrl_restore_gpio_regs().
-> >
-> >Fixes: e2f3cf18c3e2 ("pinctrl: stm32: add suspend/resume management")
-> >Closes: https://sashiko.dev/#/bug/linux-f428a25e-342d-4e81-bdba-0948cff6c22d
-> >Cc: stable@vger.kernel.org
-> >Signed-off-by: Lee Jones <lee@kernel.org>
-> >---
-> > drivers/pinctrl/stm32/pinctrl-stm32.c | 20 +++++++++++++++++++-
-> > 1 file changed, 19 insertions(+), 1 deletion(-)
-> >
-> >diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-> >index 01c8a646d9a0..897da5fafaf4 100644
-> >--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-> >+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-> >@@ -2094,9 +2094,27 @@ static int __maybe_unused stm32_pinctrl_restore_gpio_regs(
-> > 			return ret;
-> > 	}
-> > 
-> >-	if (pin_is_irq)
-> >+	if (pin_is_irq) {
-> >+		unsigned long flags;
-> >+
-> >+		spin_lock_irqsave(&pctl->irqmux_lock, flags);
-> >+		if (pctl->hwlock) {
-> >+			ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
-> >+							    HWSPNLCK_TIMEOUT_MS);
-> >+			if (ret) {
-> >+				dev_err(pctl->dev, "Can't get hwspinlock\n");
-> >+				spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
-> >+				return ret;
-> >+			}
-> >+		}
-> >+
-> > 		regmap_field_write(pctl->irqmux[offset], bank->bank_ioport_nr);
-> > 
-> >+		if (pctl->hwlock)
-> >+			hwspin_unlock_in_atomic(pctl->hwlock);
-> >+		spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
-> >+	}
-> >+
-> > 	return 0;
-> > }
-> > 
-> >-- 
-> 
-> Hi Lee,
-> 
-> Can we do this without holding `&pctl->irqmux_lock` ? since `pctl->irqmux_map` is not touched.
+"Tian, Kevin" <kevin.tian@intel.com> writes:
 
-No, I don't think so.  For two reasons.
+>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> Sent: Wednesday, November 25, 2026 4:11 PM
+>> 
+>> Guest TSM requests can now be dispatched through the IOMMUFD
+>> IOMMU_VDEVICE_OP ioctl. Remove the PCI-device-based guest request entry
+>> point, its scope enum and the corresponding PCI/TSM driver callback.
+>> 
+>> 
+>
+> IMHO since the legacy interfaces (this and bind/unbind) has no user we should
+> simply remove them immediately from upstream kernel.
 
-1. hwspin_lock_timeout_in_atomic() and hwspin_unlock_in_atomic() do not
-acquire the 'hwlock->lock' and do not disable preemption or interrupts
-themselves.  As their name implies, they require the caller to already
-be in an atomic context so that the CPU cannot be preempted or
-interrupted whilst holding the hardware spinlock (which could otherwise
-stall the remote coprocessor past timeout).
+Are you suggesting that I send this patch separately for immediate
+merging? I'm not sure there is enough urgency to justify that. Why not
+remove the legacy interfaces as part of merging this series?
 
-2. In stm32_gpio_domain_alloc(), 'pctl->irqmux_lock' is the local lock
-used to serialise CPUs on the Linux side before acquiring 'pctl->hwlock'
-and calling regmap_field_write().  Acquiring 'pctl->irqmux_lock' here
-maintains the exact same locking strategy and prevents two local CPUs
-from racing on the same 'pctl->hwlock' without its internal spinlock.
-
-> Reviewed-by: Ju Nan <junan76@163.com>
-
-Thank you.
-
--- 
-Lee Jones
+-aneesh
 
