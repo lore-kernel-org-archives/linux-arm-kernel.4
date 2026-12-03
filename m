@@ -2,73 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FAE0606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 10:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BCB606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 10:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t9hXJlL1;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RGg2JWHW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y/QLL09D;
+	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=YKi1Y23L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=LsI+FxS5bpJ+KBEwSNhaCkPp5cnA8i3HFxihKyNCA8M=; b=t9hXJlL1uWIRg+A7xerze9PPC0
-	bJqtd20G+wQ5KtgVcqvjL78FFfEZOV3uo6pFHe6ndySkfauAJycLkp+uBxGnub3KdunwpEcfEHL+C
-	uqQQww0yEwaZEuADp5iWy4Ga+cYtf4rvHUPLFiePikuOGdXtsp14V5LBUXO+vLecs4c3Yshv4iNh1
-	Nqzq/pZHuy+DJCZL2pbFEbJUz4LEGFLWUK2pyPHi+ATPW5gWyHeA6TcmYVl5Pql2bMQetls7/R5+a
-	WoW3hFLLlffA3W/poImOIIclcSBZI9i9laDEhEcC31rP5Egzx/2W7s8gcrb16mt5YIzHXmdLhWB5s
-	fqXdcrjg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=VaMn2TTkeBEnZagRfobdMeMjVIBLVvL+isD4hNJebfQ=; b=y/QLL09DKKWPoV
+	mgIFzm6RMmQR3vzlcxXSq4jT5HR/Q8SjGRY+c3CFHL2EE/QHhp4vbSRdulU7YcdYNAhpOz6Kb+l/m
+	YaFO4WvHtDLI4WbZtWeQmjewNGuxEw0HuWslZHTShwZE63BwCQEt1ZhbBsXHOYlxp8TLcYewSo57E
+	ub4DK6pCk311jLxcI9YlAF8PkM/0rAhJPoDmhOVvP1MiXdhu5xbmy5ZcED8pJA6sM3ynZpTmICUyx
+	xPhP5Sm4mYzSUcnVn2w4Mxqapdb0zYMsr37t5NVc13qV9C1IOnnJnaug/lZKrZBK82CpZ/0kLKoFF
+	eBzZKdxVwtruApoWRKLQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ459-0000000EARl-1C3P;
-	Thu, 03 Dec 2026 10:30:31 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xZ475-0000000EAhq-3Z7S;
+	Thu, 03 Dec 2026 10:32:31 +0000
+Received: from mout02.posteo.de ([185.67.36.66])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ454-0000000EAQ5-2WHz
+	id 1xZ472-0000000EAh7-3YVN
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 10:30:28 +0000
-Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9BAB4BC;
-	Thu,  3 Dec 2026 11:27:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796293660;
-	bh=WjUdpM2NZXAkTJiDxWOBSqyoz4VIgRvyLNZ48a2cJ+k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RGg2JWHWmGWIPFHIHEEwZgc25gvdNrJOoJlG1DIXzU5B0IaTg1tnfGUV0sSdVLBgH
-	 v90tlH/FIVEWKPescqu4YGV+w+m0v2hMnnE6ZT2EFpwO9kh3jlhPpsbTdP27T0b0Bn
-	 g4ptVuMZK5m37a4u/WeHNpKfDJed0ybjUTmvYuiU=
-Date: Thu, 3 Dec 2026 19:30:15 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Martin Kepplinger-Novakovic <martink@posteo.de>,
-	Rui Miguel Silva <rmfrfs@gmail.com>,
-	Purism Kernel Team <kernel@puri.sm>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, guoniu.zhou@oss.nxp.com,
-	Frank Li <Frank.Li@nxp.com>, imx@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, Alice Yuan <alice.yuan@nxp.com>
-Subject: Re: [PATCH] media: imx-mipi-csis: add support for
- MEDIA_BUS_FMT_YUYV8_1X16
-Message-ID: <20261203103015.GA325850@killaraus.ideasonboard.com>
-References: <20261009-csis_sam-v1-1-81f2b0fb76ef@oss.nxp.com>
- <179443170878.3989516.10436477074407728108.b4-ty@b4>
- <20261111213721.GA449775@killaraus.ideasonboard.com>
- <avTkTKerXE1RoLuO@SMW015318>
+	Thu, 03 Dec 2026 10:32:30 +0000
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id D9C65240101
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 11:32:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1796293946;
+	bh=VaMn2TTkeBEnZagRfobdMeMjVIBLVvL+isD4hNJebfQ=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=YKi1Y23LxZNwjLYh4tGvlZXHKe0pDIVY05eEqEK73GsvroTOTO1aNf0ZG9kJE5hwM
+	 GW1b17lxfSkj6P4gTYkHIMEAFSskqc9SdVyw3ON7kW7nhPd5f72GVGnBwlYRk9HHGN
+	 uUHn+WWKpjxfzNaBSdBcMXkwIv+pmOu0pUmsecn77r8ZhOwifgr21QR599Zq5vaJhX
+	 MlP5zQyViu58Fl5Zx3WOPb7L08GLrPfmzyoJCI+vEisYd6CrXzQIG9zmmfU15afb8P
+	 yHfRFmnoELOYIslELEelDPYcnq+m4Jnh/Huh8bLOOiiFrIBAeYYRYl39qwdmpGYsd0
+	 49029enup48GA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jg9tH6T1wz9rxV;
+	Thu,  3 Dec 2026 11:32:23 +0100 (CET)
+Message-ID: <9647c127-392e-46e0-87b5-502e05c61e58@posteo.net>
+Date: Thu, 03 Dec 2026 10:32:25 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <avTkTKerXE1RoLuO@SMW015318>
+Subject: Re: [PATCH v3 03/13] pinctrl: berlin: enable module build support
+To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261130170352.12853-1-jszhang@kernel.org>
+ <20261130170352.12853-4-jszhang@kernel.org>
+From: Richard GENOUD <richard.genoud@posteo.net>
+Content-Language: en-US, fr
+In-Reply-To: <20261130170352.12853-4-jszhang@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_023026_785097_B4F7CABB 
-X-CRM114-Status: GOOD (  17.77  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_023229_441883_E08A5D1F 
+X-CRM114-Status: GOOD (  22.93  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,52 +82,147 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Frank,
+Hi Jisheng,
 
-On Wed, Nov 11, 2026 at 03:55:24PM -0600, Frank Li wrote:
-> On Wed, Nov 11, 2026 at 11:37:21PM +0200, Laurent Pinchart wrote:
-> > On Wed, Nov 11, 2026 at 04:15:09PM -0500, Frank.Li@oss.nxp.com wrote:
-> > > From: Frank Li <Frank.Li@nxp.com>
-> > >
-> > > On Fri, 09 Oct 2026 18:58:41 +0800, guoniu.zhou@oss.nxp.com wrote:
-> > > > Add MEDIA_BUS_FMT_YUYV8_1X16 to the list of supported bus formats.
-> > > >
-> > > > The format uses the same CSI-2 YUV422 8-bit data type and 16-bit
-> > > > parallel bus width as MEDIA_BUS_FMT_UYVY8_1X16, but with a different
-> > > > component ordering. Supporting YUYV allows sensors and bridge devices
-> > > > that output YUYV formatted YUV422 data to be used with the i.MX MIPI
-> > > > CSIS driver without requiring format conversion.
-> > > >
-> > > > [...]
-> > >
-> > > Applied, thanks!
-> > >
-> > > [1/1] media: imx-mipi-csis: add support for MEDIA_BUS_FMT_YUYV8_1X16
-> > >       commit: 3fccdc8f246af658716b8b64393253b28838f355
-> >
-> > I have applied this to my tree already. Please don't handle
-> > imx-mipi-csis yourself.
+Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+> For Android GKI + vendor_dlkm deployments, where vendor-specific
+> drivers must be kept separate from the GKI vmlinux and loaded as
+> modules from the vendor partition, we need to enable module build
+> support for berlin pinctrl drivers.
 > 
-> It is okay, but
+> To acchive this goal:
 > 
-> I have not seen you sent out "applied" email and at patchwork, have not
-> marked delegate under your names
-> https://patchwork.linuxtv.org/project/linux-media/patch/20261009-csis_sam-v1-1-81f2b0fb76ef@oss.nxp.com/
+> 1.Use devm_* APIs to alloc memory, so that we don't need to care free when
+> unloading.
 > 
-> If you plan take care it, can you mark it patchwork or send out applied
-> email to avoid confuse?
+> 2.Export two symbols which will be used by SoC pinctrl drivers.
+> 
+> 3.Add MODULE_LICENSE and MODULE_DESCRIPTION
+> 
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>   drivers/pinctrl/berlin/berlin.c | 27 ++++++++++++++-------------
+>   drivers/pinctrl/berlin/berlin.h | 15 +++++++++++++++
+>   2 files changed, 29 insertions(+), 13 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/berlin/berlin.c b/drivers/pinctrl/berlin/berlin.c
+> index 8a612ce2d1d3..a0ae75b1d705 100644
+> --- a/drivers/pinctrl/berlin/berlin.c
+> +++ b/drivers/pinctrl/berlin/berlin.c
+> @@ -215,7 +215,8 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+>   	}
+>   
+>   	/* we will reallocate later */
+> -	pctrl->functions = kzalloc_objs(*pctrl->functions, max_functions);
+> +	pctrl->functions = devm_kcalloc(&pdev->dev, max_functions,
+> +					sizeof(*pctrl->functions), GFP_KERNEL);
+>   	if (!pctrl->functions)
+>   		return -ENOMEM;
+>   
+> @@ -230,13 +231,11 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+>   		}
+>   	}
+>   
+> -	new_functions = krealloc(pctrl->functions,
+> -				    pctrl->nfunctions * sizeof(*pctrl->functions),
+> -				    GFP_KERNEL);
+> -	if (!new_functions) {
+> -		kfree(pctrl->functions);
+> +	new_functions = devm_krealloc(&pdev->dev, pctrl->functions,
+> +				      pctrl->nfunctions * sizeof(*pctrl->functions),
+> +				      GFP_KERNEL);
+> +	if (!new_functions)
+>   		return -ENOMEM;
+> -	}
+>   
+>   	pctrl->functions = new_functions;
+>   	/* map functions to theirs groups */
+> @@ -257,20 +256,17 @@ static int berlin_pinctrl_build_state(struct platform_device *pdev)
+>   				function++;
+>   			}
+>   
+> -			if (!found) {
+> -				kfree(pctrl->functions);
+> +			if (!found)
+>   				return -EINVAL;
+> -			}
+>   
+>   			if (!function->groups) {
+>   				function->groups =
+>   					devm_kzalloc_objs(&pdev->dev,
+>   							  *function->groups,
+>   							  function->ngroups);
+> -				if (!function->groups) {
+> -					kfree(pctrl->functions);
+> +
+> +				if (!function->groups)
+>   					return -ENOMEM;
+> -				}
+>   			}
+>   
+>   			groups = (const char **)function->groups;
+> @@ -326,6 +322,7 @@ int berlin_pinctrl_probe_regmap(struct platform_device *pdev,
+>   
+>   	return 0;
+>   }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe_regmap);
+>   
+>   int berlin_pinctrl_probe(struct platform_device *pdev,
+>   			 const struct berlin_pinctrl_desc *desc)
+> @@ -340,3 +337,7 @@ int berlin_pinctrl_probe(struct platform_device *pdev,
+>   
+>   	return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>   }
+> +EXPORT_SYMBOL_GPL(berlin_pinctrl_probe);
+> +
+> +MODULE_LICENSE("GPL v2");
 
-I'll send better notifications going forward. Sorry about that.
+checkpatch reports that GPL should be used over "GPL v2"
+cf commit bf7fbeeae6db ("module: Cure the MODULE_LICENSE "GPL" vs. "GPL 
+v2" bogosity")
 
--- 
-Regards,
 
-Laurent Pinchart
+> +MODULE_DESCRIPTION("pinctrl library for Synaptics SoCs");
+> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/berlin.h
+> index 7e7096842eda..8ff70d682593 100644
+> --- a/drivers/pinctrl/berlin/berlin.h
+> +++ b/drivers/pinctrl/berlin/berlin.h
+> @@ -20,6 +20,8 @@ struct berlin_desc_group {
+>   	u16				offset;
+>   	u8				bit_width;
+>   	u8				lsb;
+> +	u16				conf_offset;
+> +	u8				conf_bits;
+>   	struct berlin_desc_function	*functions;
+>   };
+>   
+> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
+>   	unsigned			ngroups;
+>   };
+>   
+> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,		\
+> +		_conf_offset, _conf_bits, ...)				\
+> +	{								\
+> +		.name = _name,						\
+> +		.offset = _offset,					\
+> +		.bit_width = _width,					\
+> +		.lsb = _lsb,						\
+> +		.conf_offset = _conf_offset,				\
+> +		.conf_bits = _conf_bits,				\
+> +		.functions = (struct berlin_desc_function[]){		\
+> +			__VA_ARGS__, { } },				\
+> +	}
+> +
+>   #define BERLIN_PINCTRL_GROUP(_name, _offset, _width, _lsb, ...)		\
+>   	{								\
+>   		.name = _name,						\
+
 
