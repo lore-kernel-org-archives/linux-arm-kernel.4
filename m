@@ -2,134 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA7F606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 02:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93D1606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 02:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c+vKMqBv;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=KIiE2bsF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0MzmjLQ+;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g/PbjkhY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=u/CJr+ezvcioEw9EtaPDKZLGlAz3ni/K4DnvdFo5yyY=; b=c+vKMqBvTnzTPu1CLz579PNSRf
-	VPCX/mQ8T97VJ6/DVWxgt5IyzNUR/VfswuEu4fwL83FYSduoq5x9HC7tCidNX4QbwoZFpYseQQlXL
-	6vk8eYI1hf2wl+SAx+56F07xfZ4jHjgPMOZTe7VRjnzqqesWKHn7td7MB0DhzeOuFutsCh0uaArzH
-	FfLia6K3SPGKWIkJPgh5Rgby1rLz/1ulbxcrUzO7vBYoLBEiYV1dij6+BNXzcsEH5BPpyDP2RFA4t
-	mHpb9LMaiokzlFYoz2/xvImV3ioVJuXB4HQyYSzIYhfX4f6IP/fQIDyHx0/JHIFyT68d222IT10Z1
-	hI6QqxOw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=l7C77yGlBckIhUOPwKufQu+i+nlAYlkUzwhWcDT9LAU=; b=0MzmjLQ+2qdjRq
+	o/kZUO1ri+HKJkrPOShdq16NKTLGOEvku7CC9G5RmfkeLIjGsLlHYvN5X2ns1nZ2XvsCIZaq4PGEl
+	6Pt/LmH+cXMykKwrNOVDXAfX1iavKxmBre/m4+GUswQaQG4Zqgt89iW77HYzztX/45JF7sq1HI6tG
+	K7BQ7OfTeFmARaumlmBBvx94IHx+DYEO8raApHQUy35zOQoMYzky5PoIkA+rySv2sgVQls8eK2vV/
+	q/FlfW3jR+12+bcEjDFG5q9X+kuUzjO7lR9dq38Mt3ScJQa4MEq5c6h/MGRD17piWwYpztur7kawL
+	mIbA/APlQwrnsVF6T6vw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwBX-0000000DBel-1rsn;
-	Thu, 03 Dec 2026 02:04:35 +0000
-Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
+	id 1xYwEW-0000000DBwJ-03qF;
+	Thu, 03 Dec 2026 02:07:40 +0000
+Received: from mgamail.intel.com ([192.198.163.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwBU-0000000DBeL-2Qtm
+	id 1xYwES-0000000DBvo-3uQV
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 02:04:33 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cb285kix0nbGhf4ZK32gyY8udTqTJDiZCmlP1k2MsGpGrwmyQsfQDOKnUME28aXK0XFlhNisCPZSd9OwyI6gOvIfV3tg3mw1kZqEsjemSdJR4gDXHlKXiS7UhhN+QoKhDQ4FSaIl1XkVZyakM1AmHjLWy5RjU6cZtR7iSHr6lfxFJIDm/S+MEkMAdTdfWPilRPocEnYBkD2wbC7IiwCRngeEX9iMOUaoh+9UOvVnwHhY6auiiU9Ngk7sHqjsZAqPY5VlELSbdtLjXsE3SUZ4Y9S5LXxf6P40atiysGoL5JRAoqx3E0ccajWB/omEmuPTdkXSIPQWmHZaFoOWhRs5Lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u/CJr+ezvcioEw9EtaPDKZLGlAz3ni/K4DnvdFo5yyY=;
- b=t1MciNmiIdulG8fyRfHKjrl0HpdRHkSKplJliSlTx7BfHNHnW8b/oXWexR6CE7OklNS/cHhDOmxlRTYHid9bsDN6bqI9W9qCUt5nB2Y0gpzqWtAwe6o7BypNotPDO6O7hEysiVu3DwIkkgVVCiFP3qzz8isOA4FbYriMab0JKcp7yYxAhvKRQNHYRETVz+bo77BQlHKgZ5E32z8WIeQ4TW4tCe4AQMr0Fdq0fCNufcxYya29+UG9LLWL3MPmbCu8mQYOEb0guNFMaABtl8tk3zd+Pd4XpNVX9Dt2UUdlrctnsN3zqrpbu+DUIo4vLexWh9SG6wlTkJC3zN4RjfnMfA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u/CJr+ezvcioEw9EtaPDKZLGlAz3ni/K4DnvdFo5yyY=;
- b=KIiE2bsF6LLpeKvJKj5a+tNV9s8InY5UIJE7EcIlZ0VZcq13lDMiMy450WKWGz86GoIQk9GDJWNaqagfhGjm0oFrHZPHuOTcbETSQzlT2ZxV0Bfa5KZNFQM8XyQsnmtwBnGpg39i+5+FXi2nNs1f65oiDwKOpB6XaDb7zhesOkAwilD2aqqaTXAV41OBc6tadQZEd8GBK7fadYEgEslMoWEFTErcJXokvMhx0IW3m4S1RZ2IkDQSUGDmrihF4NMmJ+He21kGlrIkAGeZCaUuJzsHBpB3XQw0iX0oQwpfbwXfu4dLG0G5W4zr6pbmQtDoa53Z2fqc653kspuuv5aTSA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by GV1PR04MB9514.eurprd04.prod.outlook.com (2603:10a6:150:20::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.592.8; Thu, 3 Dec 2026
- 02:04:25 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0662.012; Thu, 3 Dec 2026
- 02:04:24 +0000
-Date: Thu, 3 Dec 2026 10:01:10 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Mattijs Korpershoek <mkorpershoek@kernel.org>
-Cc: Xu Yang <xu.yang_2@nxp.com>, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, Frank.Li@nxp.com, s.hauer@pengutronix.de, kernel@pengutronix.de, 
-	festevam@gmail.com, devicetree@vger.kernel.org, imx@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, jun.li@nxp.com
-Subject: Re: [PATCH v2 2/6] arm64: dts: imx8mp: switch usb controller to
- flattened model
-Message-ID: <wsvzr6sl6xg3j7oqn24ohjoi2shftat3lxc4nl5j4gazax2ham@oz5c3jjyboxf>
-References: <20260427082728.3641872-1-xu.yang_2@nxp.com>
- <20260427082728.3641872-2-xu.yang_2@nxp.com>
- <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <xhkdbcxrj51g8.fsf@mkorpers-koolstof.csb>
-X-ClientProxiedBy: SI2PR06CA0008.apcprd06.prod.outlook.com
- (2603:1096:4:186::23) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	Thu, 03 Dec 2026 02:07:38 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796263656; x=1827799656;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=l7C77yGlBckIhUOPwKufQu+i+nlAYlkUzwhWcDT9LAU=;
+  b=g/PbjkhYxqPwG5m5W9xhxcQtfbvAXuEV3+Qe/Gxh8kOraBM2bU+Ia8im
+   t5NI0t0HEb9CkjFlSU1N/lm/XU2nG+7y4UJtbocLSfpBp+aMfKv75l0Kt
+   RH/8aj9mauKZ0X4tEYwcFxiiXmpGIhXDJi1YH534amTDBPozfYMwqu/Wf
+   dn3nHeiwQFmbDAajsy/zl8k1eluq5cFLUL6oMlp0NS0z2v4xczg9nd2Gw
+   z1JuUEBA/8RKkZ8PO394fL2GnSOatMcJwr9ehlO5BZjdji0/Zx05QDZUD
+   9Tb8zWP8BI76IMa8e7KW8L9fvuUlLQNdqw/p3uUycbYFYIK9CLpd3TZcr
+   A==;
+X-CSE-ConnectionGUID: MxPLAnc+RwaHu6h1v3/eFg==
+X-CSE-MsgGUID: IoC1pPrsStahRxTPbqSYDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5177129"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5177129"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:07:35 -0800
+X-CSE-ConnectionGUID: d/uWn6prRmWg67abXhtIVA==
+X-CSE-MsgGUID: 7dcHHSZOT6a84aiO5OHssQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13557596"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:07:28 -0800
+Message-ID: <c34ebe28-ce75-4948-bacc-3b715d34fbac@linux.intel.com>
+Date: Thu, 3 Dec 2026 10:07:26 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|GV1PR04MB9514:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1b550ca7-3370-4a47-97b3-08df50e1c0d7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|1800799024|366016|376014|19092799006|11063799006|261028144727099003|56012099006|261026140227099003|261021121427099003|4143699003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|18002099003|22082099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Sxv9fw1JAIVaXvVns4lnjD1w4yA1JVBwxbRqg2GPOwFwKfOB2oZsVXN3V8Frx5zHyMRQONQ71kOVXC+PCHq3MN+n2vaJOQGlfU+x+9HQsmFq2ejSIUkf16oYBDtthBCASwo+Fn+f8zvKknf85R1WSmmH6n99s2R5ZlwwtU+qZZv2kQsBjd3Y+QTRvVb7K5MCy2f/BOjNI4YBvyZj14JRcDa/j9Z+nY0ifjLeNXwd67eXp0HsvBUTV/rq1ZopVPFvbygeKwUHHMolmn12wFODhbeMpZXq8h6TVX+SEGq7lc+beyHAIWIueCElhfelBliWTylZvtMKu/7wvyuqT3W4zxLA0TcoxHyu60WC5yAbYj7xaCFtHcgiKrz9P/EcOFRvl//mLq4ygMlERiBE1MqeCEQyr/nBt3PkmFou+odh9UmYkUoKCDBKfztIZp/f7OP6/jV2pZ/uyJGC2sQcpIh7VKmULLESEf2s4dVu0uyI45mg9stdoP3ipPvf/g+hg5YErfRRLoSDlRbT/1OvlyeCczrptVfqZ6oQckoXOFPeIrn9362YJrWnKg9Sskupm2PcrpaapSw6FH/fN9V2tylKUZoWT9uhj8SpAjf3sjwWQZIoFGWLrgzXyP5SBOuhmbfeEyu30deaT2syE72z3teZ2hgas4eElkMJOhFXEQu5UJI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PAXPR04MB9422.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(1800799024)(366016)(376014)(19092799006)(11063799006)(261028144727099003)(56012099006)(261026140227099003)(261021121427099003)(4143699003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(18002099003)(22082099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Sx6jjNNGFJixm2p8Tz6zjk94NAJanHTBZaVfWjVfvIFSv0UQNPIQWnJ8w1a8?=
- =?us-ascii?Q?BcfQW3gRbO03aLt1LfJykFn0Of0v0bQcXK2fJBgJuuQ33Iyvu1oG5g6SaPVe?=
- =?us-ascii?Q?l1a9onVxw4RXQ5I3V3d4nv9hZHj8FuiXJE4zeZ8T6G7xaZ1HvPlW0wFZR7Og?=
- =?us-ascii?Q?ZpWgS5Ew7Dib6cQxj5WAPAFXYGz1A+LpVPJI/ddCfENFaky5kLV1tRpfIsqJ?=
- =?us-ascii?Q?LXKYizRpysvSSw6qV6VkStourNJkpHuKJcrumkABV3Icytmdzr5j2iR58ZgI?=
- =?us-ascii?Q?XCFnVn0OqB7/U5oJYa94ucjxiHcmXQqTVhOseDhlzPfM/Pw6dE3PeuCgu+eY?=
- =?us-ascii?Q?BaBqzJUqO8yx6ReyERyeeq2y1VyXglC+7TKN/AztIB5Ly/GT21aAOH+bJ04O?=
- =?us-ascii?Q?VwMnqhPWKj7F/NmjxW2sJDOsBoTnLJ5ES7SdMlZMRz+DrqnEkGxgQvBzFG30?=
- =?us-ascii?Q?C34CfX9UR8PQ0npK3G+MNpOZOx9zD7N7HYOefRcq8ppR2u4qaqgCERshJRRS?=
- =?us-ascii?Q?V2oqy6yamenpN3/2IrW5Lk+cSM9FwNUaC3dJ46y3d1KAosyOAiJqJHj8EvTK?=
- =?us-ascii?Q?67pTwyly48kpEel/xDSEXLKyVNtlf95ruzKgVz6IaPyKG60DLsp2KrtoSaQf?=
- =?us-ascii?Q?4VLT/yMddOKp7g/+LhSOZuF/hApVQYH+o10DMkxzuRFhID38VVSjc+db7eTq?=
- =?us-ascii?Q?O8ZX9zMx6KdmQeigb1qleSps4ll7iO5eIn8Kd2jdwMlM9mE/lpbvJuOcUQ4r?=
- =?us-ascii?Q?FJS25Wh0jTLFDrVLPwfv50pgOCkK+Q9DLFbixA8Tm6VUYfGcffxQGDLJS/bU?=
- =?us-ascii?Q?dUSTulTTPwIKZyRXc/pJFZ78Xy2EQDiKpxuaTaJeOPo1jwbrYKHP9/0+YaPb?=
- =?us-ascii?Q?8H6Aq/8D1nUJjYzeDnGrxrchdpKRt8tAvbShx0Ocfur9eO8FkLGhXWDk0zF8?=
- =?us-ascii?Q?6CnIEyuOwlLQV5duWd0/ATl9sM50Gt1KPwoMfqEVQv7m9Bynfv3pJ6j2FzUk?=
- =?us-ascii?Q?hvY/sBjXgzqsSXva/fCPAzazhayHi63l9rge4cNUSC+8+O94YQX8Tvt6SifF?=
- =?us-ascii?Q?n633AV8vyXDNYlu/LHPsHdh1Fx+0EQ3oMZvE6ts1ckr3JchKgWl4oYGyqMTc?=
- =?us-ascii?Q?XuLUPG7kri/7n794Zhfgnq1piXdiyfjWmjX8MGeWkA72EetvDYJOZWGJN9DQ?=
- =?us-ascii?Q?zdXx+1jyTo1Lw3HqJvycYLVRzuKWiZwTDP49LRNy9cwHS3CC1ZTEg6bm0B7u?=
- =?us-ascii?Q?59h3B21N4mPzi96F59PXbY4uQ9PigL2QhPgW8b3hjXnrX3ADkoRiUqZuHkba?=
- =?us-ascii?Q?5CPrFcfKRVMrByJwAtpIWJXhTdKczHxx2OpdytEA8fkOwDA6oZ+07HYjsCXM?=
- =?us-ascii?Q?ggDjpwuVRduFydNTkSt2uEC6/bDZ0h9GQhNLsh7TqamYx/SvyQ3i8GNC4EdJ?=
- =?us-ascii?Q?pD7Ih8a8+AbEy3gNhm+lGqNg0M81rzRj+zxq7Q/70llsH/++42Rll7tu8d53?=
- =?us-ascii?Q?CMXPttAL86x0AbXgVbL9XBklRAgLN+8iYr8u9sbX/hOM2vdtX6WZ3yfrIPGg?=
- =?us-ascii?Q?wNqXY8nbP8iPE1a3KLspVVv76V5JOR4IR2oTBh+GuC6qtTWyMO4nlp7w15nV?=
- =?us-ascii?Q?6K6rI6u3mj7StAJQa+hK79VgEkp/Z4p+PoIvgeINduWY6fojVBNsypkxyWih?=
- =?us-ascii?Q?2fyEWO6o4I+mKzYhonu6wrEblKgwBLfYNFPrkp+cFlxsjG4eagdiSjuFnuia?=
- =?us-ascii?Q?C856RfmnvRaHOcGdC06suPogN9u2wBKPtQVKDRl9reKUpmdjO1Jy?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1b550ca7-3370-4a47-97b3-08df50e1c0d7
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:04:24.5032
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HvBna/EOTnRag5BQGPqQNQy2D6RmXIfLL9si1DtRwzkNkGecc1qRyAD5VRoCd1skt4QuOuMBFJNpFQNuETChLJMy/K1pN/+2LKUa88O8lcwD8ENe0cShfITpBW2GDNED
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9514
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev, Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v10 06/18] iommufd/device: Associate KVM file pointer with
+ iommufd_device
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-7-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-7-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_180432_644418_A2EB85BE 
-X-CRM114-Status: GOOD (  20.20  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261202_180736_991516_3B328362 
+X-CRM114-Status: GOOD (  13.35  )
+X-Spam-Score: -4.2 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,62 +107,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mattijs,
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> From: Shameer Kolothum<shameerali.kolothum.thodi@huawei.com>
+> 
+> TSM vDevice support needs access to the KVM associated with a VFIO device
+> after the device has been bound to iommufd.
+> 
+> Extend iommufd_device_bind() to accept the device's KVM file and store it
+> in the iommufd_device. The KVM file reference is owned by VFIO and is
+> already held for the duration of the device open path.
+> 
+> Reviewed-by: Kevin Tian<kevin.tian@intel.com>
+> Reviewed-by: Jason Gunthorpe<jgg@nvidia.com>
+> Signed-off-by: Shameer Kolothum<shameerali.kolothum.thodi@huawei.com>
+> [nicolinc: fix build error in iommufd_test_mock_domain()]
+> Signed-off-by: Nicolin Chen<nicolinc@nvidia.com>
+> [aneesh.kumar: Switch to use kvm_file]
+> Cc: Jason Gunthorpe<jgg@ziepe.ca>
+> Cc: Kevin Tian<kevin.tian@intel.com>
+> Cc: Joerg Roedel<joro@8bytes.org>
+> Cc: Will Deacon<will@kernel.org>
+> Cc: Robin Murphy<robin.murphy@arm.com>
+> Cc: Alex Williamson<alex@shazbot.org>
+> Cc:iommu@lists.linux.dev
+> Signed-off-by: Aneesh Kumar K.V (Arm)<aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/iommufd/device.c          | 7 ++++++-
+>   drivers/iommu/iommufd/iommufd_private.h | 2 ++
+>   drivers/iommu/iommufd/selftest.c        | 2 +-
+>   drivers/vfio/iommufd.c                  | 3 ++-
+>   include/linux/iommufd.h                 | 4 +++-
+>   5 files changed, 14 insertions(+), 4 deletions(-)
 
-On Wed, Dec 02, 2026 at 01:09:11PM +0100, Mattijs Korpershoek wrote:
-> Hi Xu,
-> 
-> Thank you for the patch.
-> 
-> On Mon, Apr 27, 2026 at 16:27, Xu Yang <xu.yang_2@nxp.com> wrote:
-> 
-> > Switch to use flattened model for all USB controllers. To enable USB
-> > controllers with restricted DMA access range to work correctly, add a
-> > simple-bus to constrain the DMA address.
-> >
-> > Note:
-> >   This changes the USB controller compatible string from "fsl,imx8mp-dwc3"
-> >   to "nxp,imx8mp-dwc3". This requires a kernel with CONFIG_USB_DWC3_IMX
-> >   enabled; otherwise, the new DTB will not be compatible with older one.
-> >   See commit 76fc9452a6bf ("usb: dwc3: introduce flatten model driver of
-> >   i.MX Soc")
-> >
-> > Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
-> 
-> I've tested this on linux-next (next-20261130).
-> I've applied patch 1/6 and 2/6.
-> 
-> On my toradex Verdin iMX8M Plus
-> (freescale/imx8mp-verdin-nonwifi-ivy.dtb), I can list usb devices:
-> 
-> [root@localhost ~]# uname -a
-> Linux localhost 7.4.0-rc5-next-20261130+ #1 SMP PREEMPT_RT Wed Dec  2 10:42:27 CET 2026 aarch64 GNU/Linux
-> 
-> [root@localhost ~]# lsusb
-> Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
-> Bus 001 Device 002: ID 04b4:6502 Cypress Semiconductor Corp. CY4609
-> Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
-> Bus 002 Device 002: ID 04b4:6500 Cypress Semiconductor Corp.
-> 
-> We can see that the new flatten driver is used:
-> [root@localhost ~]# lsmod   | grep dwc3
-> dwc3_imx               20480  1
-> dwc3                  221184  1 dwc3_imx
-> udc_core               90112  1 dwc3
-> 
-> So:
-> Tested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
-
-Thank you for the testing. Due to the compatibility issue, we give up on
-merging this patchset at the end.
-
-Thanks,
-Xu Yang
+Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 
