@@ -2,84 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66B8606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD68D606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:03:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZwP51EXm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fL+zFkyc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gMu9cmts;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEoMm5LE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=dPnrP4cA8jF96U5xcdde6gUx+cQPS7i9ZmbVyc8uvtM=; b=ZwP51EXmNhPw6VL6iSp1nnzKuG
-	YpkQZF8G8abaJq/vHlXLy7D+36ttt0F6qDGbguokagYwxE/JIWYjocEox7aUegJGezhwpoakSCZjX
-	A0ZT8X9CRxj+3cVktBAVxmeRNKdCxkjZEJAH+wHlo5DPY5R14klYDyJlSPIXLjgvCxzdZGYXSJk6r
-	LFgRcgsLFisPOaPTta7AX/LR1cm+W6rBlWuIx72u38XcXNvAvJpcIGPJsMj+D4QRDydgSng3II0c4
-	eVvkSZfxmyUbJr72mJ073VEYLfA2CilIyG5RXeJ5VwllCw/5VTJ0gSGWHf4dF9Y4fGBqXg2x8ACq+
-	icwXS3BA==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=U6Fl/zddR647/4YgyDlJ0hsBLDxbybDdBzlu1bY6Kac=; b=gMu9cmtsi2pge7
+	hJDmwy+4Aq1/MwjMsl3QuvgYI0ITgioxVIm60t70qo9txTwL5GVuDYQdYIGcvaKOz5IB5td+jD7kN
+	SPtgqeG4lC/xu9nil8K4wG/TOXfKvNMoCCjp1JY7JmrF05ixr0xd4eJhaQEWdhTGA4kcnHgOLbF51
+	5bY65HE6stlYYWFrAAQc6uv5lv9Bghbmj3ccpTHixsyxSKAZd9jQuvicm9RVlYQ/SYh0Y+ZpiGFV0
+	nOk8KMx34alSPWn8puaT+O/EvN4cARjpNw2A6YsOGPxdf0cSquAkVS2KghFLyLLss82Wk1jMx4dOh
+	wSA/vHO1OzuxX5SzDr4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5XK-0000000EVWC-1sNY;
-	Thu, 03 Dec 2026 12:03:42 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZ5XP-0000000EVd1-1cKE;
+	Thu, 03 Dec 2026 12:03:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5XI-0000000EVVa-3o8j;
-	Thu, 03 Dec 2026 12:03:41 +0000
+	id 1xZ5XK-0000000EVVb-1ie8;
+	Thu, 03 Dec 2026 12:03:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1C5AC627BB;
+	by sea.source.kernel.org (Postfix) with ESMTP id 406D345766;
 	Thu,  3 Dec 2026 12:03:40 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796299419;
-	b=cXqmoo2aKQ90fQuZSKIF1K11gs7wr2DVgQbl1RuLSj6XvdHdOL9g3wCrLoppEZf/B9uJ
-	 kFobgYW4rwnbpID3Lkl42QmxvTXnfJgN6/vl7vLC3oM2K9lwcnXXVXde8jpF52TOHODxn
-	 nuYNwnwYN5VMVlrhi0FPn+BKwxAmZKYwu/XojvoM7ZGbVeLrQUrJ9Pp+kfzdHUUTavpcJ
-	 RkAUM2iBP/wPaiEkEch9jlYWhZYKrsLoupL9Pgqsc9C3Ae+P2tbwx4EdJcaL10enMT/wu
-	 YgPWdN7lIYBoBD5pPuyUNPZJW6RTKfrJqJGzv85ZLdYX2qnT02CfWVDaMDegqQT+rsQ==
+	t=1796299420;
+	b=17NSXPfSbg8rhLOXZ7yj9D7AjwWcMvsZoM9yfJvNZaJZueFGAkhEhoEg+r7nwM6q3DVk
+	 x2dZjikwQq4zOC3r4eSkgkZwXdLZulpE8sdaepbNCBIyJiIDNJVB5uglUD0m9MCdCXtW5
+	 8/HxVdihOO/UBA5SWarh4VHSFf2Vm+FEfqEDSR+z4XCTQsGh8J5JnjybKURUpZEMr7BRe
+	 7F0tfKvW5LvheHX9PUUUe1358GN5OUlS8rjnzIAHfUCLdYtVGKnm5w2lPRA9K95vNAPIG
+	 6mjZp3rvg8aU1tIg3smDA0GOSPBHrJLo97tfqYZ2ziCM2VKREeZ8hxdSaNB+ownDrLA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796299419;
+	c=relaxed/relaxed; t=1796299420;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dPnrP4cA8jF96U5xcdde6gUx+cQPS7i9ZmbVyc8uvtM=;
-	b=IfxwTQLBsEG72W3cSME4X3ek9Akz9xdSqm/cmXGN/2RSWZfrFj4E+bTIRJjiIvOjFF9q
-	 Cmy4GTTYL3tTW8uCBNytIZZz3YojwAlFuhu5+bXVtFKuVt/eCLcf/kjf33HGg0mB/HCtQ
-	 hhoYEQlpavPdyqhTxVklPOYF5zcyKdpCKGyWQMIaDUfHz6on0a8qkC3fT8y4pakmzLE0t
-	 SLwQQxtjNDg/QAAUvhLaiTk+v+7mHezd4Bw2o5V/kh7P36WW4tGrwvJpb4QswvPgeCl/d
-	 pctjI+6Ok8VSWEBOYiGY9E6Piv51K9t88E7kqI6hrbSPred8CsTnCbnudghcrb+D34A==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=U6Fl/zddR647/4YgyDlJ0hsBLDxbybDdBzlu1bY6Kac=;
+	b=HCs2VKvX9KB6p/pFIOuWC1Rc04IQweyDIy0Ke6vnpSs/NTCH9LVfvulMtUO0Y64gK3pE
+	 ZMp6lbS9ffijGcED67UdUyTx12LayxJd4bJ1a2dNIn0bEEWcnO2KsnWQ2AU7oqG/FNoVC
+	 Ay6Ti21GJrVYhM7XlDz5ndzJjqrZneNw/LtvG8xUzi4pWZFqDqnH3bprtCes13rbQud14
+	 eDMa0PU+ZLGtuo47w2OE8euyaEXBfwL/yNKKSSGW+xzNeHRzxIErpeMp+8C7K0iZa27fc
+	 7FFPBf+/OEbhpQ8zbj+6WjxOgJaaBSAG/Nm3oJYX5BPLktBZnC8spjLipU564dfzZeg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C62791F00898;
-	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 225B61F0089B;
+	Thu,  3 Dec 2026 12:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299419;
-	bh=dPnrP4cA8jF96U5xcdde6gUx+cQPS7i9ZmbVyc8uvtM=;
+	s=k20260515; t=1796299420;
+	bh=U6Fl/zddR647/4YgyDlJ0hsBLDxbybDdBzlu1bY6Kac=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fL+zFkycVG78PaCYEy1DWMqmAyPsEcTDoPmqP4AT7CJP4MKqbfFP0lk5lU9H+hgOp
-	 W2fjRzjXdsg67ZWILgc4tpTiTfW98ikWNncYPsctTrARYfblOwAen6OpENiOO18jx2
-	 +QQlRQzwJKDYQczgPY0ERWeMobNL4FtsraYwAKopjnATxYBRTWN86WjsfC2TjiWSrQ
-	 W7ZKeXEgXSLw4qtf1M1RSpqzE19tu7FL9VZyPbALx+t6eNHSCxL51UKTTbTxT9UaoT
-	 ex7QaJIRiJfdmNKyLCmVddK27yoCXwLUYHBGyYDFghAagGrYFoRD/IC5YimYG6ZZVk
-	 bmQNKEDi6Dy8A==
+	b=UEoMm5LEnSxwttbHyxWejRHB649V9zYR7NSeh6E7Xs3IzfyxBfF97YsExNeN61tPo
+	 F7aepJOI71tw6X4a/ol67GfUPA2bB+T4xKJw2eH0koRtPx+myEUGoWaMFHNBstaDiN
+	 wUrKVO2oQHCqpQ1AFRA5yBL3+iwmaNJY4UDADOeFAsKzPQtG/7pFBJvJeHND/lbCPk
+	 ZRkdX7/B8dwS+9Pju5Ur2I5dIf+AcRSH7pqJjKWAbp+kipwNOcPWzDcnB48Qis1JSL
+	 r+Vh+Ux8SPx504/gBwFxywUSHdFa5CaHgNpwky31dDl1cnK0IeUyA8VzSwFsIkIlgN
+	 Pnjk+ONLy5u9g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 538454F960;
+	by lkml.kernel.org (Postfix) with ESMTP id A0E394F968;
 	Thu,  3 Dec 2026 12:03:38 +0000 (UTC)
 From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Thu, 03 Dec 2026 12:03:25 +0000
-Subject: [PATCH 2/4] thermal/drivers/mediatek: Add support for setting
- sampling mode per SoC
+Date: Thu, 03 Dec 2026 12:03:27 +0000
+Subject: [PATCH 4/4] thermal/drivers/mediatek: Add MT6797 support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-mt6797-thermal-support-v1-2-19595fe11814@protonmail.ch>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-mt6797-thermal-support-v1-4-19595fe11814@protonmail.ch>
 References: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
 In-Reply-To: <20261203-mt6797-thermal-support-v1-0-19595fe11814@protonmail.ch>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -94,17 +93,16 @@ Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org,
  linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  Ben Grisdale <bengris32@protonmail.ch>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=2237;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299417; l=4526;
  i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=V6qMkkGwyJTddCOOCVLhAeWx0xYdM601Ojri7sZysFQ=;
- b=p17DSZo66cW8DG3JuiZAmsUPFJKyC4LruZQKmwfxnslILwOCcMEWmDaWh9S6Y2ghT5ie09KBq
- PVBvBOUemRyCeQIDkKlRIVkP7HGP3IO4y5UukleBkEoJjQzanELyytn
+ bh=YRG7CsrH8+/1/CHKETBf6jZljz8o/vesfW0z5HG6/ic=;
+ b=dkxE4UiiC8hb+SX4Hmf0nJpSsL7caBCTyRBVDndxdDPdvRaNsT7RlOlh8ybIzljC1ye1af+E7
+ deAeeaQ7aTFCVrmhunO57LjavTod1DkkvofxwifymhdFGjVxOTGtXsv
 X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
  pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
 X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
  auth_id=1233
 X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,73 +114,158 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: bengris32@protonmail.ch
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+From: Roman Vivchar <rva333@protonmail.com>
 
-The auxadc thermal controllers on MediaTek SoCs support hardware
-sampling, controlled via the TEMP_MSRCTL0 register.
+The mt6797 includes 4 thermal sensors for CPU, GPU, CCI and overall SoC
+temperature measurements and uses v1.5 formula for temperature
+conversion.
 
-The sensors on some SoCs may suffer from a certain amount of
-jitter between readings. To mitigate this, especially on mobile
-SoCs, MediaTek usually enables this sampling functionality [1].
-
-Add a new member msr_sample to the compatible data for configuring
-this on a per-SoC basis. No functional change intended for existing
-SoCs as the default remains 0.
-
-Link: https://github.com/helio-x20/linux/blob/helio-x20/drivers/misc/mediatek/thermal/mt6797/src/mtk_tc.c#L898 [1]
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+[bengris32: set msr_sample to TEMP_MSRCTL0_2_OF_4_SAMPLES]
 Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 ---
- drivers/thermal/mediatek/auxadc_thermal.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/thermal/mediatek/auxadc_thermal.c | 98 +++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
 diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
-index 5b116cbb0af9..319ab741e325 100644
+index 319ab741e325..a8d22af7d4ea 100644
 --- a/drivers/thermal/mediatek/auxadc_thermal.c
 +++ b/drivers/thermal/mediatek/auxadc_thermal.c
-@@ -84,6 +84,14 @@
+@@ -240,6 +240,30 @@ enum mtk_thermal_version {
+ /* The calibration coefficient of sensor  */
+ #define MT2712_CALIBRATION	165
  
- #define TEMP_AHBPOLL_ADC_POLL_INTERVAL(x)	(x)
- 
-+#define TEMP_MSRCTL0_SAMPLE(x)		((x) | ((x) << 3) | ((x) << 6) | ((x) << 9))
-+#define TEMP_MSRCTL0_1_SAMPLE		0
-+#define TEMP_MSRCTL0_2_SAMPLES		1
-+#define TEMP_MSRCTL0_2_OF_4_SAMPLES	2
-+#define TEMP_MSRCTL0_4_OF_6_SAMPLES	3
-+#define TEMP_MSRCTL0_8_OF_10_SAMPLES	4
-+#define TEMP_MSRCTL0_16_OF_18_SAMPLES	5
++/* MT6797 thermal sensors */
++#define MT6797_TS1	0
++#define MT6797_TS2	1
++#define MT6797_TS3	2
++#define MT6797_TS4	3
 +
- #define TEMP_ADCWRITECTRL_ADC_PNP_WRITE		BIT(0)
- #define TEMP_ADCWRITECTRL_ADC_MUX_WRITE		BIT(1)
- 
-@@ -332,6 +340,7 @@ struct mtk_thermal_data {
- 	u32 apmixed_buffer_ctl_reg;
- 	u32 apmixed_buffer_ctl_mask;
- 	u32 apmixed_buffer_ctl_set;
-+	u32 msr_sample;
++/* AUXADC channel 11 is used for the temperature sensors */
++#define MT6797_TEMP_AUXADC_CHANNEL	11
++
++/* The total number of temperature sensors in the MT6797 */
++#define MT6797_NUM_SENSORS		4
++
++/* The number of banks in the MT6797 */
++#define MT6797_NUM_ZONES		6
++
++/* The number of sensing points per bank */
++#define MT6797_NUM_SENSORS_PER_ZONE	4
++
++/* The number of controller in the MT6797 */
++#define MT6797_NUM_CONTROLLER		1
++
++/* The calibration coefficient of sensor */
++#define MT6797_CALIBRATION		1663
++
+ #define MT7622_TEMP_AUXADC_CHANNEL	11
+ #define MT7622_NUM_SENSORS		1
+ #define MT7622_NUM_ZONES		1
+@@ -450,6 +474,31 @@ static const int mt2712_vts_index[MT2712_NUM_SENSORS] = {
+ 	VTS1, VTS2, VTS3, VTS4
  };
  
- struct mtk_thermal {
-@@ -939,8 +948,9 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
- 	writel(TEMP_AHBPOLL_ADC_POLL_INTERVAL(768),
- 	       controller_base + TEMP_AHBPOLL);
++/* MT6797 thermal sensor data */
++static const int mt6797_bank_data[MT6797_NUM_ZONES][2] = {
++	{ MT6797_TS1 },
++	{ MT6797_TS4 },
++	{ MT6797_TS2, MT6797_TS3 },
++	{ MT6797_TS2 },
++	{ MT6797_TS2 },
++	{ MT6797_TS2 },
++};
++
++static const int mt6797_msr[MT6797_NUM_SENSORS_PER_ZONE] = {
++	TEMP_MSR0, TEMP_MSR1, TEMP_MSR2, TEMP_MSR3
++};
++
++static const int mt6797_adcpnp[MT6797_NUM_SENSORS_PER_ZONE] = {
++	TEMP_ADCPNP0, TEMP_ADCPNP1, TEMP_ADCPNP2, TEMP_ADCPNP3
++};
++
++static const int mt6797_mux_values[MT6797_NUM_SENSORS] = { 0, 1, 2, 3 };
++static const int mt6797_tc_offset[MT6797_NUM_CONTROLLER] = { 0x0, };
++
++static const int mt6797_vts_index[MT6797_NUM_SENSORS] = {
++	VTS1, VTS2, VTS3, VTS4
++};
++
+ /* MT7622 thermal sensor data */
+ static const int mt7622_bank_data[MT7622_NUM_SENSORS] = { MT7622_TS1, };
+ static const int mt7622_msr[MT7622_NUM_SENSORS_PER_ZONE] = { TEMP_MSR0, };
+@@ -623,6 +672,51 @@ static const struct mtk_thermal_data mt2712_thermal_data = {
+ 	.version = MTK_THERMAL_V1,
+ };
  
--	/* temperature sampling control, 1 sample */
--	writel(0x0, controller_base + TEMP_MSRCTL0);
-+	/* temperature sampling control */
-+	writel(TEMP_MSRCTL0_SAMPLE(conf->msr_sample),
-+	       controller_base + TEMP_MSRCTL0);
- 
- 	/* exceed this polling time, IRQ would be inserted */
- 	writel(0xffffffff, controller_base + TEMP_AHBTO);
++/*
++ * The MT6797 thermal controller has six banks. Each bank can read up to
++ * four temperature sensors simultaneously. It has a total of 4
++ * temperature sensors used across its banks.
++ */
++static const struct mtk_thermal_data mt6797_thermal_data = {
++	.auxadc_channel = MT6797_TEMP_AUXADC_CHANNEL,
++	.num_banks = MT6797_NUM_ZONES,
++	.num_sensors = MT6797_NUM_SENSORS,
++	.vts_index = mt6797_vts_index,
++	.cali_val = MT6797_CALIBRATION,
++	.num_controller = MT6797_NUM_CONTROLLER,
++	.controller_offset = mt6797_tc_offset,
++	.need_switch_bank = true,
++	.bank_data = {
++		{
++			.num_sensors = 1,
++			.sensors = mt6797_bank_data[0],
++		}, {
++			.num_sensors = 1,
++			.sensors = mt6797_bank_data[1],
++		}, {
++			.num_sensors = 2,
++			.sensors = mt6797_bank_data[2],
++		}, {
++			.num_sensors = 1,
++			.sensors = mt6797_bank_data[3],
++		}, {
++			.num_sensors = 1,
++			.sensors = mt6797_bank_data[4],
++		}, {
++			.num_sensors = 1,
++			.sensors = mt6797_bank_data[5],
++		},
++	},
++	.msr = mt6797_msr,
++	.adcpnp = mt6797_adcpnp,
++	.sensor_mux_values = mt6797_mux_values,
++	.version = MTK_THERMAL_V1_5,
++	.apmixed_buffer_ctl_reg = APMIXED_SYS_TS_CON1,
++	.apmixed_buffer_ctl_mask = (u32)~GENMASK(5, 4),
++	.apmixed_buffer_ctl_set = 0,
++	.msr_sample = TEMP_MSRCTL0_2_OF_4_SAMPLES,
++};
++
+ /*
+  * MT7622 have only one sensing point which uses AUXADC Channel 11 for raw data
+  * access.
+@@ -1241,6 +1335,10 @@ static const struct of_device_id mtk_thermal_of_match[] = {
+ 		.compatible = "mediatek,mt2712-thermal",
+ 		.data = (void *)&mt2712_thermal_data,
+ 	},
++	{
++		.compatible = "mediatek,mt6797-thermal",
++		.data = (void *)&mt6797_thermal_data,
++	},
+ 	{
+ 		.compatible = "mediatek,mt7622-thermal",
+ 		.data = (void *)&mt7622_thermal_data,
 
 -- 
 2.56.0
