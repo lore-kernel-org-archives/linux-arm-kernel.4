@@ -2,139 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E74C606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3710606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xhHEAMdk;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=jOiSwOq2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q7LsmXA7;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oVvQTbio
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kEXePFDxSc9Ahfvq1T+1fFiqjmhah427id0/6N0TyQM=; b=xhHEAMdkd8zle6KxjRQfN8pnfm
-	nGAg+RJSwh9LmrR07BV48OJOxO7+JQyDzLUOBR0nRP7cTNNf5UPeOTm0uBiMqe1bW5xMayAZpsDH4
-	c9NXCLhQ2SuoPJsfip+fjlF9pjKhpd4IX9MvLeHoAkKTaBavlNZLMwaSOx9OmjM7iNY1B3/YWA2Q/
-	cz2wPrt8ADwzn4InzijJe3krKVbOQadZhuiXT4egSmpvOK4UFIZGxBrPaxGbXuQ63gcF6FLek1zvY
-	Je8W9nlXFYhkASLyAfyDMR0TY6JlM/3mupD0FbA5u6+nu/ghsU7rk5TFv14TfPEpkKh4PqOrtVt/y
-	m9Oqdqow==;
+	bh=19yx7ttTAwEF+Tzb8YJPk/Pzyr1h4WpzwDsYwRrj3HU=; b=Q7LsmXA7Htn3ep1VRiGLuIcKeB
+	46I29An3JjVppAMLED8Wg+bH6SJQ0lloLdFWYJrGAwv21qURoGzqCJZRWezek8P75N6pkALjGOjad
+	AesXM8WL8GI8lExlQ2HB7/lZLWm19E+RBpSj7XUSG0yJQps1XJF/9A0ZtoXlH8kkVRpVDirOu8jTQ
+	t+dNK3wsgtfgoF1vTkbRAMp0H2c73rUQqJZzmQbaXBugBUX2VFsJYs+JRIvO/TwF6fcvK1oQROSzU
+	jkTh8qKvw3S3gL7+Nk+RnsTXhBne2+l5EOVAut+MlixEEqrR4hLFDbIb+RNqo26V0TpUPgGkJ9sAA
+	UymZUgPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9rx-0000000FJQ4-03EL;
-	Thu, 03 Dec 2026 16:41:17 +0000
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9rv-0000000FJOz-10rk
+	id 1xZA14-0000000FKbs-2hRf;
+	Thu, 03 Dec 2026 16:50:42 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZA0z-0000000FKbS-0rET
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 16:41:16 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YHgVHdP5wqBTQ8y6AnCwpzPFngiHl+7hnNDGXpOtHUB6hZSJZ+AelH4BujD0gUjmaaEjCC0trJvdOd8pBRsB1WoqwTbneJsvqBY+fL9xLFiwaS5195s14F2ErvU9zlT+OhMnsdJvdThj23EWq1uRcFBd/VPyrnwTwB4fs+l5tTRHimyAx2yzLlpsrXNSm5U+nZkHoddcVJ/S98euEO9mIJv9UvIl8DigVeSUoiQM/28X/1b3EtRQkL65N4OMB2cwEsgnUh+aZmaGAleKwREHvNs2I/WU/nVIw0RxVnNtZIONdJf0l0kc7AmAQ6x5fPgiIKNl+uZ8f6qsAA0g/Ifnrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kEXePFDxSc9Ahfvq1T+1fFiqjmhah427id0/6N0TyQM=;
- b=DvkgonYmLyNz723qatuR3+mMW/nqbxAD6iVOcFp97KqOvkGBaapIaL+Jh22wI0OjB1Dj25bhL2Lcgp1kNMSEpt8nG5tcbAii6yKJVyHuBR0PsFDwxOpk7H/kj23aT0EIOrifOZUIZZS5DYS1hqgAcXJAg/KueZ+zI11tttyLKUg+2iAy+KFKzPaMKU8IRa5FxyUbEqqhza8VyQ8U8TWOG5czEMPBiWpZbkMLgPODrwh2xb+KIb0kdFATmH1wDadSiPhX+RM9mSLC2qlctnuDk4Mdq/yzwnBfBNJBSI2wPb/ks3MX5OI3qOrl4vWMFQ46tQgYGOW1eTEDSjMbd/W0RQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kEXePFDxSc9Ahfvq1T+1fFiqjmhah427id0/6N0TyQM=;
- b=jOiSwOq2y+eC2WFH9V2jn2FZSlv8ye5kkt1DzndmoBGj+B9tER9PIn8LfyrmxdBo8XwjYZwXdkAZjolun58mYCqjQ4cl1o2rl+lvbsGCEuxHBxMeXGoIThkKGpjc2A8dEG/D0+5BQv6FdpTFC0b892HgRJNzz/+6hbJkyX8jPnYxfF/ARUa8wZIaH6q6ph7eo0n4uPo5OjJoGvqVxqhOjzfTDSlH3s62T3KWQWcn6deZampz0ZkO8olZREAmzVf9MK3ufQoJxJG90EU4Pa4zkoPq5M9lSfEVJV4lw0x2QBMD11uEJJYLvcT1KPeL8DGDxEqIrBavSawdOJgiiFBSpQ==
-Received: from AM0PR04MB11914.eurprd04.prod.outlook.com (2603:10a6:20b:6f9::5)
- by BR0PR04MB726429.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
- 2026 16:41:07 +0000
-Received: from AM0PR04MB11914.eurprd04.prod.outlook.com
- ([fe80::cb39:cb44:cf8d:6525]) by AM0PR04MB11914.eurprd04.prod.outlook.com
- ([fe80::cb39:cb44:cf8d:6525%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 16:41:07 +0000
-From: Madalin Bucur <madalin.bucur@nxp.com>
-To: Anthony Pighin <anthony.pighin@nokia.com>, "Christophe Leroy (CS GROUP)"
-	<chleroy@kernel.org>, Vladimir Oltean <vladimir.oltean@nxp.com>
-CC: Claudiu Manoil <claudiu.manoil@nxp.com>, Camelia Alexandra Groza
-	<camelia.groza@nxp.com>, "linuxppc-dev@lists.ozlabs.org"
-	<linuxppc-dev@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: RE: [PATCH] soc: fsl: qbman: flush the private memory before enabling
- QMan and BMan
-Thread-Topic: [PATCH] soc: fsl: qbman: flush the private memory before
- enabling QMan and BMan
-Thread-Index: AQHdgz+pbce/2b1WKEaMXRYPA87rt7dLgt9g
-Date: Thu, 3 Dec 2026 16:41:07 +0000
-Message-ID: <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
-References: <20261203160158.766599-1-anthony.pighin@nokia.com>
-In-Reply-To: <20261203160158.766599-1-anthony.pighin@nokia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-03T16:38:11.0000000Z;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
- Confidential;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: AM0PR04MB11914:EE_|BR0PR04MB726429:EE_
-x-ms-publictraffictype: Email
-client-request-id: d3c77409-c397-4a55-a6bf-8152f69f7a09
-request-id: 0da2619d-90c8-4738-d091-08df515c3af5
-x-ms-office365-filtering-correlation-id: 0da2619d-90c8-4738-d091-08df515c3af5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|1800799024|11063799006|6133799003|261009223027099003|22082099003|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261022113327099003|261022075727099003|18002099003|38070700021;
-x-microsoft-antispam-message-info: sopHmuJnZyVtHetbZJrv5fFIh7P2FwY3mX9NEger19EXxVioWVnlyZIqxdexcyNsv7Nu3zlJRHWuurYftB3BqAF2IuJbuQcDDGEXrDBT4g7J3wsezcCcp8nXV6xi9XuX8e+dnzn+9NPrWEE+Cv0wd6fv3BBuN3j5EuFZaSwPYMTp3Hpou2AIPDGIUpipZD/LFBf1yF+G6AtC4UoOElkTkYIBTGlC9SRVUcYwCZ2Je74MU6fiZ6AzpmHM2QgSkP1HZtHXfzsNDjHZXwrdrAeNmykCIjWCC3bhYArAj1m3iE7EJRj7dXMYw5e0ZMfqML/Cf7tBN3kPTNGfsvzuK8/3MfXGUZO8qhq2oIaVmJ7PD/b0+44qhTzXEkcyIXjrPJp0ucxYFLQbZOf8DfjdZuKOT54LOHx1LsIsiGVA3W4n72KkQX6CHh7OqjDqfaqAPFutcV1saJBIzdFYSSwnLROYG7x96kXZBlvNTZDCXFGVpc8gLvvbja3EoPeb1ZRV0ReOR6XjW88F2N7lIH3AgE94WhMbb6u76TZn3oqNLGXe8GPv6DdfZMu3M/DZ/HYkdP7wsWFSN59SzLyvkMGGZOrgA0Mcr27lPd8qI9qOxSRm8t5bZKAyrjKMoIWe2YmdaYALhn4JwMBwlE40w97g7F81G6IF4Rs8+tCnDfbPA+/WqyvuCL5hdZdcMC0ZQuXJbvZoqfPvitdbphI8aDN0N0EdhnoDZ86aBhLtYSohM1NwBoE=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(1800799024)(11063799006)(6133799003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022113327099003)(261022075727099003)(18002099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?qMhsh0otq7qa0/0MhQXLzj+maexj2I408dR+tLa/4LXyE/rApyrIZUMp5VXD?=
- =?us-ascii?Q?md1MsCp6VWYgCDBq7Av3gF5G30z/0HJfdfU9gdpEhRMk5B+cMDTMSixr6daf?=
- =?us-ascii?Q?/JaHJ28zv7lzMbhBkd6RtQcNc5YWWfWjPaPyI90qRPXr8bCkvuGOk6U8VYGs?=
- =?us-ascii?Q?nGZppvL23mZPvd4oNwxxrytq6X9vrzCRZz9icWrKe7yVs3115qlimo9vqQjt?=
- =?us-ascii?Q?tb6P9YsLvK2z+lO/9SJ6IezWMiGXnpLpERqxh1T6V0uBDGB/hnskKMK9YOOV?=
- =?us-ascii?Q?Fuq2oGwGSnESynA9SQhSqwYSOuV+eN/3RpaEO6F6vCq0ppj8FilQlpXqixbH?=
- =?us-ascii?Q?nLxbOgQVt0z5aKEFRSJjjwyl+lxS0czZngGqg9fGH5DQrYD7XpoKlaAT8uci?=
- =?us-ascii?Q?tK58SnBO6F6+uG9zuFAdGkpsOFOMxhBAIpdTe8jfPwEs366VnvQlxCVhEzll?=
- =?us-ascii?Q?jnUQmt3seiujm6eksGEmZIM6LlGQ0Qoanr62v4u/ZFY9FEQKtn98aNFRQaSO?=
- =?us-ascii?Q?Nt2cyicve45rG/FTzMMSJuq9e8HOH8BYyUU0z0SazJPz677mQnsPfKdB25S/?=
- =?us-ascii?Q?EdJUFciU8ikjBszYSicFtXGkgmBO6xZWgVpl1pYxSpbpKApteX/Bs9gYVB9l?=
- =?us-ascii?Q?R7qq10Ndlr0QYdafIIAsU1wiDOz+eiP0H4qMbvES/PTet0U2NQwAmGRxd0VR?=
- =?us-ascii?Q?vLSZYXvp1Cjh3DAgAOv0ubhfwLFAINA7ird/Uv6Bauu5+QGuICYPSbLloNRc?=
- =?us-ascii?Q?rjWjqxcYb+QPkyLw6N3y4w6uDuyitaHsiAUJ9Egoi4OS2eFHAZmNaSeUBqO7?=
- =?us-ascii?Q?YRWaZE+T4C6cZ/xLru1zLkkkDnE0yE7RHCFaeSb94fEH5bU2/88VkqxBzjKd?=
- =?us-ascii?Q?I43tOA/H9+4MWJX7Dg+5aPo+0WZ5lKhmgclrk/qjjzwwFGMsUNknOUPD28Ip?=
- =?us-ascii?Q?KfHpFQnSgRab3xW8NwX4Ds73YnUcyGHbvkU0giaO0wk4roDWlbx2jZbl4NOZ?=
- =?us-ascii?Q?KiIzEPhRSY5jYwDloYQm0Slr4sdvkh+R2h2mkSBU52f+JGzNTsEwQuxI3vAa?=
- =?us-ascii?Q?7tk8x59s1PY6bzgZsWbUXt2JU1RTagV7BWSR7/dR/U9zP8lvPRgoEUyfd0lh?=
- =?us-ascii?Q?wT8NbwOR4E9ZVjFlQnnw8ykt2aGpDwaG6s1+81ENPAE8tSFA1e1Vi2TyPKEH?=
- =?us-ascii?Q?5Euxf8Nik82SYoFQL4U3kr4Y1ME4j5vo+bRuF2pcfbw9OYAIjEAOgCsGvj6m?=
- =?us-ascii?Q?Oa7eKBNjO1y2K0ERw2Vl5gS85RXZbO2yX5xCQu9CafoEMQoj15hXgdBP1C+4?=
- =?us-ascii?Q?kX1g0o8FLxzjth3/75DCjbC3PKLCAQReEofEvg0IN+uPAJnm3ae4XX60wPJ5?=
- =?us-ascii?Q?x1hUCp+MdSj5ARCuFhF8iAVzZgclxnwq35hClkIuwxE+JNfNCzN0HIbSb7w4?=
- =?us-ascii?Q?AwlU53mcyxN26JjY0MwHktUDwJwalpcl5RDGqO4P2FzAloMG2o9xYl9WQsXY?=
- =?us-ascii?Q?xqnbiFcygkEH3D/iwZhP+xCgkwRuQ4xEcwJaKDFOqXxWjOzzYbm4IGxpjgUF?=
- =?us-ascii?Q?mD2yfI4APBjK8bWnvX9KgR3DHWSWbffdwAVI6k/izXKfm+dbffYcjL9ReKRX?=
- =?us-ascii?Q?0R4xfGF6vlR4NZw4xn0GZSz7Etu6nrIZawKH4Nc09ZhUE7vF+hWNQSCR4NA3?=
- =?us-ascii?Q?JJFe4JXNjuHXy/hhNDSF7KgBiIor7GAAnNkqghVGpNP9GcaN1ilHePOaSQMR?=
- =?us-ascii?Q?n0IG4lfpvg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	Thu, 03 Dec 2026 16:50:40 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EBB9E1477;
+	Thu,  3 Dec 2026 08:50:32 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7ADB63F86F;
+	Thu,  3 Dec 2026 08:50:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796316635; bh=foR5XqMkSZDPFEf8sNpC9HFEiMS2A/+4t7cudzmCbU4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=oVvQTbioGmw4WsttpwPN8yoIzxmCEfEaYPjaJefMkO37KM9E/2BLBu7W5tEDsO91s
+	 Aj+LvUvsJv7SfguDHPHwh6NSZQO+wbNgpKuyaXIjB7K7lSu8YVA6wmT/asgjlGYenL
+	 tdfhbtR88CTDy/4HEUBG14yyqAc1CLr22SJKQnrw=
+Date: Thu, 3 Dec 2026 16:50:30 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>, GONG Ruiqi <gongruiqi1@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH RFC v2 0/6] firmware: arm_firme: introduce FIRME support
+ for host attestation
+Message-ID: <axGd1rT5M64jXE0M@e129823.arm.com>
+References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
+ <20261202141657.000002ba@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB11914.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0da2619d-90c8-4738-d091-08df515c3af5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 16:41:07.7704
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: KGcAsr1QmHuqFmVSn4YRii+LXJNwkeP6NwJ/DGOMKEyX0sb2YzgJaUhN72F5PEx0OqSheXx7aYPIU57BqAoDsA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB726429
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202141657.000002ba@oss.qualcomm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_084115_430729_95769821 
-X-CRM114-Status: GOOD (  30.14  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261203_085037_340059_1A269275 
+X-CRM114-Status: GOOD (  24.42  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -147,165 +80,110 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> -----Original Message-----
-> From: Anthony Pighin <anthony.pighin@nokia.com>
-<snip>
-> Subject: [PATCH] soc: fsl: qbman: flush the private memory before enablin=
-g
-> QMan and BMan
->
-> QMan and BMan do not snoop the CPU caches when accessing their private
-> memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
-> describes
-> these as non-coherent regions owned by QMan and BMan, and says that
-> BMan
-> starts writing its free list as soon as FBPR_AR[SIZE] is set.
->
-> On arm64 the driver never cleans the FBPR area from the CPU caches, so
-> stale dirty lines remain there. A line written back after BMan has
-> stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
-> zero-address buffers and loses the link to the next one, truncating the
-> pool. A frame received into such a buffer crashes the DPAA Ethernet
-> driver (x4 is phys_to_virt(0)):
->
->   Unable to handle kernel paging request at virtual address ffff4bcd80000=
-0f8
->   Internal error: Oops: 96000005 [#1] PREEMPT SMP
->   pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
->   lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
->   x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
->   Call trace:
->    rx_default_dqrr+0x30c/0x530 [fsl_dpa]
->    __poll_portal_fast+0x190/0x1b0
->    qman_p_poll_dqrr+0x1c/0x30
->    dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
->   PHYS_OFFSET: 0xffffb43280000000
->
-> Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
-> setup")
-> started zeroing FQD and PFDR through a cacheable mapping and flushed it
-> because QMan's accesses are non-coherent, but only on PPC. On arm64,
-> memunmap() leaves the dirty lines in place, so QMan is also exposed.
->
-> This was reproduced on an LS1043A by dirtying a line over a record that
-> BMan had just written, letting it be written back and acquiring the
-> buffers again. Groups of eight zero-address buffers came back and the
-> pool chain was cut short.
->
-> Clean and invalidate the private memory to the point of coherency before
-> handing it to QMan or BMan, on arm64 as well as PPC.
->
-> Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
-> ARM")
-> Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
-> setup")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
-> ---
->  drivers/soc/fsl/qbman/bman_ccsr.c | 10 ++++++++++
->  drivers/soc/fsl/qbman/dpaa_sys.h  | 14 ++++++++++++++
->  drivers/soc/fsl/qbman/qman_ccsr.c | 10 +---------
->  3 files changed, 25 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/soc/fsl/qbman/bman_ccsr.c
-> b/drivers/soc/fsl/qbman/bman_ccsr.c
-> index b0f26f6f731e..788e4dcfb6f2 100644
-> --- a/drivers/soc/fsl/qbman/bman_ccsr.c
-> +++ b/drivers/soc/fsl/qbman/bman_ccsr.c
-> @@ -104,6 +104,7 @@ static int __bman_requires_cleanup;
->
->  static int bm_set_memory(u64 ba, u32 size)
->  {
-> +     void *ptr;
->       u32 bar, bare;
->       u32 exp =3D ilog2(size);
->       /* choke if size isn't within range */
-> @@ -127,6 +128,15 @@ static int bm_set_memory(u64 ba, u32 size)
->               return 1;
->       }
->
-> +     /* BMan starts writing its free list as soon as FBPR_AR is set */
-> +     ptr =3D memremap(ba, size, MEMREMAP_WB);
-> +     if (ptr) {
-> +             dpaa_flush_private_mem(ptr, size);
-> +             memunmap(ptr);
-> +     } else {
-> +             pr_warn("BMan private memory not flushed, buffer pools
-> may be corrupted\n");
-> +     }
-> +
->       bm_ccsr_out(REG_FBPR_BARE, upper_32_bits(ba));
->       bm_ccsr_out(REG_FBPR_BAR, lower_32_bits(ba));
->       bm_ccsr_out(REG_FBPR_AR, exp - 1);
-> diff --git a/drivers/soc/fsl/qbman/dpaa_sys.h
-> b/drivers/soc/fsl/qbman/dpaa_sys.h
-> index 16485bde9636..be7517c31c35 100644
-> --- a/drivers/soc/fsl/qbman/dpaa_sys.h
-> +++ b/drivers/soc/fsl/qbman/dpaa_sys.h
-> @@ -111,6 +111,20 @@ int qbman_init_private_mem(struct device *dev, int
-> idx, const char *compat,
->  #define QBMAN_MEMREMAP_ATTR  MEMREMAP_WC
->  #endif
->
-> +/*
-> + * QMan and BMan access their private memory without snooping the CPU
-> + * caches, so no line of it may be held in a cache once the hardware is
-> + * given the region.
-> + */
-> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
-> +{
-> +#if defined(CONFIG_PPC)
-> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
-> +#elif defined(CONFIG_ARM64)
-> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
-> size);
-> +#endif
-> +}
-> +
->  static inline int dpaa_set_portal_irq_affinity(struct device *dev,
->                                              int irq, int cpu)
->  {
-> diff --git a/drivers/soc/fsl/qbman/qman_ccsr.c
-> b/drivers/soc/fsl/qbman/qman_ccsr.c
-> index aa5348f4902f..04b65c49fbe6 100644
-> --- a/drivers/soc/fsl/qbman/qman_ccsr.c
-> +++ b/drivers/soc/fsl/qbman/qman_ccsr.c
-> @@ -375,15 +375,7 @@ static int qm_set_memory(enum qm_memory
-> memory, u64 ba, u32 size)
->               return -ENOMEM;
->       }
->       memset(ptr, 0, size);
-> -
-> -#ifdef CONFIG_PPC
-> -     /*
-> -      * PPC doesn't appear to flush the cache on memunmap() but the
-> -      * cache must be flushed since QMan does non coherent accesses
-> -      * to this memory
-> -      */
-> -     flush_dcache_range((unsigned long) ptr, (unsigned long) ptr+size);
-> -#endif
-> +     dpaa_flush_private_mem(ptr, size);
->       memunmap(ptr);
->
->       qm_ccsr_out(offset, upper_32_bits(ba));
->
-> base-commit: 0df89587a56e0f0392a9d5380334fb87ec4f2690
-> --
-> 2.43.0
+Hi Jonathan
 
-Hello, Anthony,
+> 
+> > This RFC patch series introduces the arm_firme, which provides
+> > the common APIs used to firme service driver implementation.
+> > each firme service driver would be implmented based on the smccc-bus
+> > with common APIs and add firme attestation provider with smccc driver.
+> 
+> Hi Yeoreum,
+> 
+> For an RFC I like to see something that tells me why you don't consider
+> it ready to merge.  Is it spec isn't finalized, or your have questions?
+> 
+> If questions I would expect to either see them here, or a statement that
+> they are in 'patch X'.
+> 
+> If you are just being nervous about reception hence RFC then don't be!
+> Lots of series evolve a lot after the author first posts them - that's
+> the normal process, but it isn't what RFC is meant for.
+> 
+> Thanks,
 
-adding Vladimir that was investigating something seemingly
-close to the issue you are addressing here.
+This is because of attestation platform from Jiri isn't yet merged.
+Though spec is currently 1.0-alp-v4, It's ready to merge.
 
-Best regards,
-Madalin
+Thanks.
 
-NXP Confidential
+> 
+> > 
+> > This patch based on arm64/for-next/smccc-bus and attestation branch [1-3].
+> > 
+> > To: linux-kernel@vger.kernel.org
+> > To: linux-arm-kernel@lists.infradead.org
+> > Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> > Cc: Catalin Marinas <catalin.marinas@arm.com>
+> > Cc: Suzuki Poulose <suzuki.poulose@arm.com>
+> > Cc: Steven Price <steven.price@arm.com>
+> > Cc: Sami Mujawar <sami.mujawar@arm.com>
+> > Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+> > Cc: Jiri Pirko <jiri@resnulli.us>
+> > Cc: GONG Ruiqi <gongruiqi1@huawei.com>
+> > Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> > Cc: Mark Brown <broonie@kernel.org>
+> > 
+> > Link: [0] https://support.arm.com/documentation/den0149/latest
+> > Link: [1] https://github.com/jpirko/linux_mlxsw/tree/wip_attestation_all_2
+> > Link: [2] https://lore.kernel.org/all/20261113155515.2510194-1-jiri@resnulli.us/
+> > Link: [3] https://lore.kernel.org/all/20261113160838.2512652-1-jiri@resnulli.us/
+> > ---
+> > Changes in RFCv2:
+> > - rebase on the attestation infrastructure.
+> > - librarise arm_firme.c from firme driver.
+> > - add firme attestation provider.
+> > - Link to RFCv1: https://lore.kernel.org/r/20261019-firme_interface-v1-0-27895c9cebaa@arm.com
+> > 
+> > ---
+> > Yeoreum Yun (6):
+> >       firmware: arm-smccc: introduce match function
+> >       firmware: arm_firme: introduce arm_firme
+> >       Documentation/ctlv: introduce ctlv-attestation-firme family
+> >       ctlv: add auto-generated files for ctlv-attestation-firme
+> >       attestation: providers: introduce FIRME attestation provider
+> >       selftest: attestation: add firme_attestation_test selftest
+> > 
+> >  Documentation/ctlv/abi/ctlv-attestation-firme.yaml |   19 +
+> >  Documentation/ctlv/abi/families.registry.yaml      |    1 +
+> >  Documentation/ctlv/families.yaml                   |    1 +
+> >  Documentation/ctlv/generated-files.yaml            |   11 +
+> >  .../ctlv/specs/ctlv-attestation-firme.yaml         |   20 +
+> >  drivers/attestation/Kconfig                        |    9 +
+> >  drivers/attestation/Makefile                       |    5 +
+> >  .../generated/ctlv_attestation_firme_gen.c         |   64 +
+> >  .../generated/ctlv_attestation_firme_gen.h         |   40 +
+> >  drivers/attestation/providers/firme.c              |  292 ++++
+> >  drivers/firmware/Kconfig                           |   36 +
+> >  drivers/firmware/Makefile                          |    1 +
+> >  drivers/firmware/arm_firme.c                       |  275 ++++
+> >  drivers/firmware/smccc/bus.c                       |   24 +-
+> >  drivers/firmware/smccc/smccc.c                     |    3 +-
+> >  include/linux/arm-smccc-bus.h                      |    5 +-
+> >  include/linux/arm-smccc.h                          |    1 +
+> >  include/linux/arm_firme.h                          |  261 ++++
+> >  include/uapi/ctlv/ctlv_attestation_firme_gen.h     |   34 +
+> >  include/uapi/ctlv/ctlv_families_gen.h              |    1 +
+> >  tools/testing/selftests/attestation/.gitignore     |    1 +
+> >  tools/testing/selftests/attestation/Makefile       |   10 +-
+> >  .../attestation/ctlv_attestation_firme_user_gen.c  | 1547 ++++++++++++++++++++
+> >  .../attestation/ctlv_attestation_firme_user_gen.h  |   47 +
+> >  .../selftests/attestation/firme_attestation_test.c |  232 +++
+> >  25 files changed, 2928 insertions(+), 12 deletions(-)
+> > ---
+> > base-commit: 7ff5e548abbc2312431d4eea9ad283347963a6e2
+> > change-id: 20260729-firme_interface-75616c45a203
+> > 
+> > Best regards,
+> 
+
+-- 
+Sincerely,
+Yeoreum Yun
 
