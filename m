@@ -2,30 +2,30 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F5D606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:08:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FA4606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:08:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tz1PvwuQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fx8mpzJx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B4HaXOZ2eb7gY1Why5lrOjVvH2tO5JmzQe5hjRv2Gv8=; b=Tz1PvwuQzqg701
-	97yNLsojxkChnke9vuvEozG+Be0MvhE9HbotUkHEZTjDloPy33r0YDyYTVgrrWiFWBxgaoL0bK0Q4
-	XdL2jAEr07QAnN5qtLMYJrnc1axnb2r3MTS+itmlk3/EFSTGYt0DGD/Fe45iSx7w7EElxP/eEb6cK
-	uz9YwVJQsd4U7GCA8KLryLpST+tKqArkCY9cDqCclsft8RvEP7g975jbpsZ/ndZ7wuLx46gLAGbn7
-	7g/0rzdRyWEHKwt9wPE00rKICY8vL8zUiMms1zw8ILfPPsdAZpD6+KD17Y9w+FbBHK1+lZJozzB0B
-	vj7cQuO0fwuP2zHDqDpQ==;
+	List-Owner; bh=F/6ejX3hwTnCMwGZN3aPI6tfHtlKSnjLL4SjZ6mBVHg=; b=Fx8mpzJxA32ZW4
+	MoVj1Ov0OLfkmkUW+x6uWtyvHGUPykdGPjfioHfIHJFw9mpwoG+1Z/YqQ1F1tSWrDgaSaPjB1k8mo
+	vgWYm7rDgkClheDPiIY16/TUoYIKqYN1g20srxUFu6UfITrMypTVr4b1J+3pM39COm0knYoAIasNN
+	18Qp9fGRLDzT/gJpcaE5gvGTws0o4/YLf0RxvkBWaHXCUchyIwHD03jG0WlKA88AVAXzPZLol9Dws
+	wvaRV/Mi3oFF1md/ahSGrX4Ekm4hD0zTtZXYOLJK6EFAjdntYOIz1AjiO4gtaQ6ESCNqjHDfv7ynR
+	l+/ReTsr0qUsuZup8U5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxBV-0000000DJlQ-1Gkx;
-	Thu, 03 Dec 2026 03:08:37 +0000
+	id 1xYxBX-0000000DJnv-2eAQ;
+	Thu, 03 Dec 2026 03:08:39 +0000
 Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxBR-0000000DJiW-37SA;
-	Thu, 03 Dec 2026 03:08:34 +0000
+	id 1xYxBT-0000000DJiW-2Vla;
+	Thu, 03 Dec 2026 03:08:37 +0000
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
@@ -34,14 +34,14 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Thu, 3 Dec 2026 11:08:24 +0800
 From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Thu, 3 Dec 2026 11:07:26 +0800
-Subject: [PATCH v3 01/10] dt-bindings: i3c: Document generic bus timing
- properties
+Date: Thu, 3 Dec 2026 11:07:27 +0800
+Subject: [PATCH v3 02/10] dt-bindings: i3c: Document the AST2700 I3C
+ controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+Message-ID: <20261203-b4-i3c-hci-ast2700-v3-2-e8b9553560ed@aspeedtech.com>
 References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
@@ -55,16 +55,16 @@ CC: <tbevis@amazon.com>, <linux-i3c@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Billy Tsai
 	<billy_tsai@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=5495;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=4066;
  i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=5XiDFwy+bEXuaVje+DAJ7fSrfjh8wSh09Ug8/wAONX4=;
- b=yqafpr3ktPMQunuWvxf4i3l/TSr/rBxJtYCh0hjpQfkukSJt4h7Nue+7ItFkikemVMS22LfRO
- ukJUhL2ERgPBYvhNGrmO8COaTED5sO1l6vhFBuYIBNUMY3haucB4Hdl
+ bh=Lnp1pNv0KLn0A6QzVqhAoHz23Y/B9qW2RgH7i4y39Bk=;
+ b=lRQMySgs8KVKgsiQZvDZsH/uSR2h3Jv7VfdVlvPMp78OGrnpI6UR1TMNY8qgljeptfP5A8vic
+ lyy+gxn7bKRCT06KhpyIFNlPKk/nem/pHdpizzbiAYzNcDNvVQAGDV0
 X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
  pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_190833_813036_537ACEFE 
-X-CRM114-Status: GOOD (  10.31  )
+X-CRM114-CacheID: sfid-20261202_190835_657326_9FA6243B 
+X-CRM114-Status: GOOD (  13.79  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -83,151 +83,132 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The push-pull and open-drain SCL periods, push-pull SDA output hold
-time, and the tCAS/tCBP periods around START and STOP conditions are
-normally derived from i3c-scl-hz, but board-level trace length,
-pull-up strength and capacitive loading can require different values
-than what that derivation produces for a given board.
+The AST2700 I3C controller implements the MIPI I3C HCI programming
+model, extended with an ASPEED in-house control block and a PHY
+programming window advertised through an HCI vendor extended
+capability.
 
-Document properties to override each of these independently, naming
-them after the MIPI I3C Basic Specification v1.1.1 timing parameters
-they adjust:
+The controller takes a core clock for PHY timing and two resets,
+named in reset-names as the controller's own reset and its DMA engine
+reset.
 
- - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
-   tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
+Boards without external I3C pull-up resistors can use the PHY's
+built-in pull-ups instead, selected with bias-pull-up; the achievable
+strength set depends on which pin group backs the bus, since that
+fixes the pin voltage domain. Reuse bias-pull-up (pincfg-node.yaml)
+for the strength in Ohms; it is declared on this node rather than a
+pin-config node since the pull-up switch is part of the I3C PHY, not
+the broader SoC pin control IPs.
 
- - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
-   tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
-
- - i3c-pp-sda-hold-ns
-   tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
-
- - i3c-cas-period-ns, i3c-cbp-period-ns
-   tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
-   Parameters). These carry the protocol minima as constraints.
-
- - i3c-sr-p-scl-low-period-ns
-   The SCL low period held while a Controller stalls the clock in
-   the T-Bit phase before a STOP or repeated START, per Section
-   5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
-   specification describes this requirement qualitatively and does
-   not assign it a dedicated timing symbol, unlike the other
-   properties above.
-
-Any property left out keeps the derived default.
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
- Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
+We considered expressing bias-pull-up's dependency on a pinctrl state
+in the schema, but couldn't find a clean way to say "depends on
+whichever pinctrl-N is active" without hard-coding pinctrl-0
+specifically, which would be wrong in general (a node's active pin
+state doesn't have to sit at index 0). We've added pinctrl-0 to the
+example to illustrate the typical usage instead, without a formal
+schema-level dependency.
+---
+ .../bindings/i3c/aspeed,ast2700-i3c-hci.yaml       | 89 ++++++++++++++++++++++
  1 file changed, 89 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/i3c/i3c.yaml b/Documentation/devicetree/bindings/i3c/i3c.yaml
-index 5603f2e7807d..7bbc6a66cf88 100644
---- a/Documentation/devicetree/bindings/i3c/i3c.yaml
-+++ b/Documentation/devicetree/bindings/i3c/i3c.yaml
-@@ -57,6 +57,85 @@ properties:
- 
-       May not be supported by all controllers.
- 
-+  i3c-pp-scl-high-period-ns:
-+    minimum: 24
-+    description: |
-+      Push-pull SCL high period override, in nanoseconds (tHIGH, MIPI
-+      I3C Basic Specification v1.1.1 Table 87). When undefined, the
-+      value is derived from i3c-scl-hz.
+diff --git a/Documentation/devicetree/bindings/i3c/aspeed,ast2700-i3c-hci.yaml b/Documentation/devicetree/bindings/i3c/aspeed,ast2700-i3c-hci.yaml
+new file mode 100644
+index 000000000000..873398cbbcf6
+--- /dev/null
++++ b/Documentation/devicetree/bindings/i3c/aspeed,ast2700-i3c-hci.yaml
+@@ -0,0 +1,89 @@
++# SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i3c/aspeed,ast2700-i3c-hci.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+      May not be supported by all controllers.
++title: ASPEED AST2700 I3C controller
 +
-+  i3c-pp-scl-low-period-ns:
-+    minimum: 24
-+    description: |
-+      Push-pull SCL low period override, in nanoseconds (tLOW, MIPI I3C
-+      Basic Specification v1.1.1 Table 87). When undefined, the value is
-+      derived from i3c-scl-hz.
++maintainers:
++  - Billy Tsai <billy_tsai@aspeedtech.com>
 +
-+      May not be supported by all controllers.
++description:
++  The AST2700 I3C controller implements the MIPI I3C HCI programming model,
++  extended with an ASPEED in-house control block and a PHY programming window
++  that are advertised through an HCI vendor extended capability.
++
++properties:
++  compatible:
++    const: aspeed,ast2700-i3c-hci
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  resets:
++    items:
++      - description: Core controller reset.
++      - description: DMA engine reset shared by all I3C controllers.
++
++  reset-names:
++    items:
++      - const: core
++      - const: dma
++
++  bias-pull-up:
++    $ref: /schemas/pinctrl/pincfg-node.yaml#/properties/bias-pull-up
++    enum: [177, 231, 261, 317, 400, 470, 550, 600, 750]
++    description:
++      Enable the PHY-internal pull-ups on SCL and SDA and select their
++      strength, in Ohms. High-voltage pins support 400, 470 or 600 Ohms, and
++      low-voltage pins support 177, 231, 261, 317, 400, 550 or 750 Ohms. When
++      absent the internal pull-ups stay disabled and the bus relies on
++      external pull-ups.
 +
 +  i3c-od-scl-high-period-ns:
-+    description: |
-+      Open-drain SCL high period override, in nanoseconds (tHIGH, MIPI
-+      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
-+      a function of i3c-scl-hz; when undefined, the controller uses its
-+      own default.
-+
-+      May not be supported by all controllers.
++    default: 380
 +
 +  i3c-od-scl-low-period-ns:
-+    minimum: 200
-+    description: |
-+      Open-drain SCL low period override, in nanoseconds (tLOW_OD, MIPI
-+      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
-+      a function of i3c-scl-hz; when undefined, the controller uses its
-+      own default.
-+
-+      May not be supported by all controllers.
++    default: 620
 +
 +  i3c-pp-sda-hold-ns:
-+    description: |
-+      Push-pull SDA output hold time override relative to the SCL edge,
-+      in nanoseconds (tHD_PP, MIPI I3C Basic Specification v1.1.1 Table
-+      87). When undefined, the controller uses its own default.
-+
-+      May not be supported by all controllers.
-+
-+  i3c-cas-period-ns:
-+    minimum: 39
-+    description: |
-+      Clock-after-start (tCAS) period override driven after a START
-+      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
-+      Table 86, Figure 144). When absent it is derived from the SCL low
-+      period of the applicable bus context, clamped to the protocol
-+      minimum.
-+
-+      May not be supported by all controllers.
-+
-+  i3c-cbp-period-ns:
-+    minimum: 20
-+    description: |
-+      Clock-before-stop (tCBP) period override driven before a STOP
-+      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
-+      Table 86, Figure 145). When absent it is derived from the SCL low
-+      period of the applicable bus context, clamped to the protocol
-+      minimum.
-+
-+      May not be supported by all controllers.
++    default: 10
 +
 +  i3c-sr-p-scl-low-period-ns:
-+    description: |
-+      SCL low period override used while extending (stalling) the clock
-+      in the T-Bit phase before a STOP or repeated START condition, in
-+      nanoseconds (MIPI I3C Basic Specification v1.1.1 Section 5.1.2.5
-+      "Controller Clock Stalling", Figures 19 and 20; no dedicated
-+      timing symbol is defined there). Kept separate from the push-pull
-+      SCL low period to satisfy that requirement. When undefined, the
-+      controller uses its own default.
++    default: 40
 +
-+      May not be supported by all controllers.
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - resets
++  - reset-names
 +
-   mctp-controller:
-     type: boolean
-     description: |
-@@ -67,6 +146,16 @@ required:
-   - "#address-cells"
-   - "#size-cells"
- 
-+dependencies:
-+  i3c-pp-scl-high-period-ns:
-+    - i3c-pp-scl-low-period-ns
-+  i3c-pp-scl-low-period-ns:
-+    - i3c-pp-scl-high-period-ns
-+  i3c-od-scl-high-period-ns:
-+    - i3c-od-scl-low-period-ns
-+  i3c-od-scl-low-period-ns:
-+    - i3c-od-scl-high-period-ns
++allOf:
++  - $ref: i3c.yaml#
 +
- patternProperties:
-   "@[0-9a-f]+$":
-     type: object
++unevaluatedProperties: false
++
++examples:
++  - |
++    i3c@14c24000 {
++        compatible = "aspeed,ast2700-i3c-hci";
++        reg = <0x14c24000 0x1000>;
++        interrupts = <100>;
++        clocks = <&syscon 20>;
++        resets = <&syscon 37>, <&syscon 34>;
++        reset-names = "core", "dma";
++        bias-pull-up = <177>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&pinctrl_i3c4_default>;
++        #address-cells = <3>;
++        #size-cells = <0>;
++    };
 
 -- 
 2.34.1
