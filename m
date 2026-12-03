@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9B7606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F95606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 13:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MY9rdAT8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVCaEM09
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I5xRZGhu;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IeajqboM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uNZS0SgJIvQMKDcABJaftPVRiONjRzU/b3YM/DCaE0s=; b=MY9rdAT8YsO70e
-	pc+49Rudoi1UCdQndA7aKs36vrGUHEltsJlANqnMwp5+Veb38IPy16xU2qno7zOpp4o/5BkfSRblF
-	CIJleXMtvZ1vJEXUsEqXawtWDqJKb9VjCB1dSLZKeMJJ3YrqDj59GlhuC7Sw11HKSWLJKStSFYn1d
-	nHQN83coZP4L086ZVFCXSsC8Nln3UH+Be4dEnGmC4eqg+Ba59evSU8UI/ThMCkNNB8fm2TuBf4i1s
-	k9uT6vl+FgrCHe8qy8kjxvh2Kl1RGqJkORxLIdQnYKgRCmZhUtfevprFePk+m51sheQCEKakgDTUR
-	bji4NmKjCOdDbZQsKbqQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Z2c6jlI6uwF0qJG4MxFdAjLBJv0n6R5iOkvvMmr8mOw=; b=I5xRZGhu7sYHbnVQRuAonavZXg
+	sk9M3T4nBlv470woojLugP99UERjWqf341xIWLIyfesUXyV58nWPUyYe1gG2NuaBKk9r/ThIhW7mu
+	krWHgwHLUD4ylgw3H4VrfILyv9GOomoAhmfw+uAe3NxF0hdrgKXgDW7xC6yL7YEyOSkckzDxo1YtI
+	YwEzs7hyD+EcrBimKHraXmXhUDjzKNPralO80eZ95K6R+Wyb8yxC6vNT1dYhTMLFRj4Bpl0idAiwR
+	aMtRZVKGLxI/0H85JsKgKPIUD9k4w79y/N+S+WKrpWTdXzh3E3IGdQKWKxO339AB3lXgeLyaD9oR+
+	HzqvS79Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ75g-0000000EmnC-10TO;
-	Thu, 03 Dec 2026 13:43:16 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ75d-0000000Emlz-3fAc
+	id 1xZ764-0000000Emtg-1SbY;
+	Thu, 03 Dec 2026 13:43:40 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ760-0000000EmsK-1yUt
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 13:43:14 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3B72640C26;
-	Thu,  3 Dec 2026 13:43:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F0F1F000C1;
-	Thu,  3 Dec 2026 13:43:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305393;
-	bh=uNZS0SgJIvQMKDcABJaftPVRiONjRzU/b3YM/DCaE0s=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=oVCaEM096CgtavboehtHTiTKMpoRxqvwqtxHKqXNW2CpqixG3dIxOobK8FHfmWsvp
-	 CTqpPP4B0lU5HEg952NKGBw2a47uaCFicMRkHzGRRyltIJXDI7mf21avojBT2O1o3I
-	 xfeqWTuKzt5XDERDW5Stt0CJk4O9kigQcpWJGhOaja+A/f52w3UXPK28dgQiJmWLHy
-	 aKS2knogKJEhNYOYA/0z2C0qnwyn3prNuGK0ntNynaC+E+hTaX1gH10u+QT+qjxGt2
-	 z8+dfsLakAwHEEzlmLkT3JK6WmAeyJgh+9vgBDxoFZurOSBFdGltIwj2pTW+UsgJw0
-	 lymc3RRAjsfpA==
+	Thu, 03 Dec 2026 13:43:39 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AD010497;
+	Thu,  3 Dec 2026 05:43:32 -0800 (PST)
+Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 22A483F7D8;
+	Thu,  3 Dec 2026 05:43:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796305415; bh=9atIVMouZKorWK/jevrWgWaLzBAXNQF2gDVVYs/3qQw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=IeajqboMBWwVktnX27/RICALMQJHh9YUAd4aaTBOuWCOCeADYxeeENnvxinkY3PsG
+	 CxfCRaJiOgAeXIev9mxRIPJu+9t1SO4NB8P20B6GQ8xcjtHhE5HpfIPd9s82HViLVa
+	 1RNi42f3oHInPGZ3fLU9RxId7P7gV7H7EkGK7lQw=
+From: Vladimir Murzin <vladimir.murzin@arm.com>
+To: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	radu@rendec.net,
+	tglx@kernel.org,
+	lpieralisi@kernel.org,
+	maz@kernel.org
+Subject: [PATCH v2] irqchip/gic-v5: Rename gicv5_hwirq_init() to gicv5_hwirq_set_priority()
+Date: Thu,  3 Dec 2026 13:43:19 +0000
+Message-Id: <20261203134319.126071-1-vladimir.murzin@arm.com>
+X-Mailer: git-send-email 2.24.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/3] dt-bindings: vendor-prefixes: add phytium
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harry Bit <idleassetsd@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261202083046.13304-2-idleassetsd@gmail.com>
-References: <20261202083046.13304-1-idleassetsd@gmail.com>
- <20261202083046.13304-2-idleassetsd@gmail.com>
-Date: Thu, 03 Dec 2026 14:43:08 +0100
-Message-Id: <179630538808.127483.18060937510239159834.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_054338_021821_CA863B71 
+X-CRM114-Status: UNSURE (   9.02  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,21 +78,74 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 16:30 +0800, Harry Bit wrote:
-> Add the vendor prefix for Phytium Technology Co., Ltd.
-> 
-> Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
-> 
-> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-> ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
+IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
+priority. Rename it to reflect its actual functionality.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Once here add compile time check to prevent accidental misuse.
 
-Best regards,
-Krzysztof
+Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Acked-by: Marc Zyngier <maz@kernel.org>
+---
 
+Changelog:
+
+ v1 -> v2
+    - Turned runtime check into compile time check (Lorenzo)
+    - Added tags, yet please shout if I should have not done that (Marc)
+    - Updated commit message about added check.
+
+ drivers/irqchip/irq-gic-v5.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
+index 8c0303af71e7..f51e94f041ae 100644
+--- a/drivers/irqchip/irq-gic-v5.c
++++ b/drivers/irqchip/irq-gic-v5.c
+@@ -85,16 +85,17 @@ static void gicv5_ppi_priority_init(void)
+ 	isb();
+ }
+ 
+-static void gicv5_hwirq_init(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
++static __always_inline void gicv5_hwirq_set_priority(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
+ {
+ 	u64 cdpri;
+ 
+-	if (hwirq_type == GICV5_HWIRQ_TYPE_LPI || hwirq_type == GICV5_HWIRQ_TYPE_SPI) {
+-		cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
+-			FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
+-			FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
+-		gic_insn(cdpri, CDPRI);
+-	}
++	BUILD_BUG_ON(hwirq_type != GICV5_HWIRQ_TYPE_LPI && hwirq_type != GICV5_HWIRQ_TYPE_SPI);
++
++	cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
++		FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
++		FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
++
++	gic_insn(cdpri, CDPRI);
+ }
+ 
+ static void gicv5_ppi_irq_mask(struct irq_data *d)
+@@ -733,7 +734,7 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *domain, unsigned int vi
+ 	irq_set_probe(virq);
+ 	irqd_set_single_target(irqd);
+ 
+-	gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
++	gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
+ 
+ 	return 0;
+ }
+@@ -824,7 +825,7 @@ static int gicv5_irq_lpi_domain_alloc(struct irq_domain *domain, unsigned int vi
+ 				    NULL, handle_fasteoi_irq, NULL, NULL);
+ 		irqd_set_single_target(irqd);
+ 
+-		gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
++		gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
+ 		gicv5_lpi_config_reset(irqd);
+ 	}
+ 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.34.1
+
 
