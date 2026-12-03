@@ -2,114 +2,184 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B4A606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 08:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0263606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 08:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d3xqxti0;
-	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=CSwKMynG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=luHDEZkr;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XddxnNhO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:CC:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ABrmet6KG0fwmG52AE4Z69oRY4GZmzH+ZepHdgtDl60=; b=d3xqxti09cbF6YkuWac7jGp5f9
-	F/ubH+l7XEVQGMcoWDjXB1eXehCo/U/bBHU1xVLiVJ8R5/IVB3cRlfZ/C6HPrZMUtlGwH9UAvRPnm
-	xkU2a5fDeDGplFvNsa/H5BVjaPuSiNwCapjvYb9GSEr9nY+lsUcb34wvMfHszGdZxmUoibD7fKPAH
-	XQKwx1x4sC0TSIn/lN9QaviLEcsZxUvSddBY7BxuJ8ofWc3MQXkgCZgJ0cmO6PY3egVgve79bgGKC
-	hx63B/N3Xg1rRZUm715tBdVs+ji5QjrL/re7JWO7MoEyj19d3L0Ca5DyIhLpPqfvB3LdwV8BCRKES
-	/i/VGFBg==;
+	bh=9IrW97M0ryOSXDldvy0ULBJtnBgnKKg9qdiWtEaOVII=; b=luHDEZkrbDvlsGE9/76M5Ckgp6
+	96CMfaoLPrpE7vUyxf+nWZtW+tpk7Ilm2jAnYNOT9i5LWc/yH+WdJPL+bQRl4iuVqHeZJaJ7sDIq5
+	C8TIGi276xlo6R76aEO+UKbXt0DbfMY7C69eFXY0oJUocdPw9v5lRfc/84lty0MmCiTlTorZH/isM
+	c1WmOs6e2FKyTu9tXwgrfQGY87J1nrd+sAgKFQOfwWsjRM30q2Tg91IQg78axOM7XVPf6awM56K4k
+	JjfyBP7XR/2j69/x8sdb76CIoN7CdRKsCd9K2wxxSbQTxDo8c/zSXTNN6d2PE2h0cZm3ZWq/RD6cE
+	H3lRBHgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2Ib-0000000DsO8-1G6r;
-	Thu, 03 Dec 2026 08:36:17 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xZ2Jz-0000000DsgY-2hA4;
+	Thu, 03 Dec 2026 08:37:43 +0000
+Received: from mgamail.intel.com ([198.175.65.12])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ2IR-0000000DsKe-1Hk2
+	id 1xZ2Jq-0000000Dsep-3RRh
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 08:36:14 +0000
+	Thu, 03 Dec 2026 08:37:42 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796287055; x=1827823055;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=9IrW97M0ryOSXDldvy0ULBJtnBgnKKg9qdiWtEaOVII=;
+  b=XddxnNhOQtNLEoNLyH/zRaOYXLOrvFTadpBPMiBf9BXEa30uG67Qy/kt
+   zFJweEtNGFrMPf+VsM60DP9Tjah+Q1YX54Vv3jhRuTTRqJk8MlFvEVgvi
+   q7yRw3+xofY/9Cch2ucUGrCNbPUvAuXAVfzEGPZlfSwuVn9csjVr6fYiW
+   79+sIU9i71tIE3x/EypB2oPdfacW4nvvkVm/T+AeC81auG58CuHdZtnFV
+   ynGtBDar7EmBP+3XFFcRIEglU4MYLf79lTU/ZX5ASFco0vI7v218Cwz7O
+   MeDRxyLZ7wZ1dd4STxNCpsoI7UC9hl9fP8orffV9YtX8XthnHBcI5m6eC
+   Q==;
+X-CSE-ConnectionGUID: ISjbqLF2QY2zejYcqIpLDQ==
+X-CSE-MsgGUID: jMuoXD5QTkOiOA+3fsuWIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5155375"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5155375"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:37:34 -0800
+X-CSE-ConnectionGUID: 3hHA21GNQleSihxr0lpCeg==
+X-CSE-MsgGUID: +gZhVZ7RSyiGAAj43/bRAQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13691409"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:37:34 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 00:37:33 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 00:37:33 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.31) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 00:37:32 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kS3Dca2Vzsu6jvAkhOvLxgAD/WUjLlYZZ13ZUCe3GYfK/5jOa3Xzqo3I4HVmt7+dH7GQhTP/VaxC9f3rKgTgimxEeGjGqCb6LQ5iMIV6ohNnUtSWasPGeyer+xPF0LIPElknqaNwVTHsAIKzOELccxIF1iJHYokYpP69pKZlbg4GqcGlpAE4Z+LeMmnYVhWfLJi2yeFaaYdQISy0CRlLLoE74EsD9XnG15qdkQdnGiadA0JmEu6dX6CXlgaAYWAWBsfPeEznAsBnBvJri+L+BqdcTy1NsO6umM1kxGY7sHIw6pYKZ+gSYCmNDNekqJcNuEXW9v6uZ+C2weba++RL0A==
+ b=Fz/To34kTzHZTMAThfJrEh2PvthYu7QY9EyczCIaRpDH0TKDdU/Uu0tvSTHfEbibaDvVcwlnP/2I0/WRcYfO3t0HUoxvGSDfvM5W+/w6gbfzDV909RwRxlcdGUIJfAqlOG6mIfdmVpFmaK/MQNpSg1sVi7sbTqhzT6YmAA37Co7cGZpIgdjNh/l8VSi1I90IOAl8otyhIeFoXFteEr78ulUSw3qj7ab3Qn/LrwsALe0ZOT4xji0QQRxtQjSpkpHYHf1FxuL+p5q0c9AxGa8VlimlSrNmt7FJ0pNRP0yxvfWhLSrj42YZFfv00o4sITybXdMvYSdFVwXrHLFXp1c7Sw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ABrmet6KG0fwmG52AE4Z69oRY4GZmzH+ZepHdgtDl60=;
- b=IGi445HdlfuDia2io+PFb2/Cui5SLIHb5AVQp83dNDaYZLNoZR5G+2EiaHS0syYe/vRIw1eBMHKhViXzpjqIDNpfCpJALyCGExnX0CnRxpnxc4gvHmpzenp/8ehbvcwJSmz2sGAaxrehOx7I8P1beKD/F/sV7mb95gMqnN6lCelPrBTnSoPo27NfdWa3wck/F3iRgUisXigoCnaTI9/rxfw8AUYxzL6GgFInulY6+w4fj3PnUwsiZhpQdhiWfRCiyoYpAiOumSkI4p+VuFW4HvFVm9myzwRrMPHq5qXijK/p9hXn0aqb2KquuEaxxg6akqgKl44/xxZPPSP11O/tKg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 91.26.50.189) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=phytec.de;
- dmarc=fail (p=quarantine sp=quarantine pct=100) action=quarantine
- header.from=phytec.de; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ABrmet6KG0fwmG52AE4Z69oRY4GZmzH+ZepHdgtDl60=;
- b=CSwKMynGYbbwzsNtfKIQqbij+CMfAN/B7C2F2icvGsCEuqtAJ2qAxmeAYG99lqMqTDdcoe0lEkeUb+YtohjTWsujC5KaculH93QxMCzDlTXMAkYGkmYS3gpHhAEOtLbEdw2AWOppSvd75aAFEU/NS6F+WyuoLU9SQhWMuRNnoOvzrKMN4ORrRVAwDCFQlk8Fa6FxYbkvpbbV+0asEq3O16R35Hp72GpTnxI3KEGlpScb7exVnr0cuAjdRDJpB90WJHESyP0LNshV9N19lZKv7n3EfZeoV6hIjK++TAcVVRp69WNSmQgKBSCf9tyqdbbvoPO89DMQS+4V5lYIyeD0mA==
-Received: from PAZP264CA0136.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1f8::6)
- by GVX0PFFFD4575A7.EURP195.PROD.OUTLOOK.COM (2603:10a6:158:401::7eb) with
+ bh=9IrW97M0ryOSXDldvy0ULBJtnBgnKKg9qdiWtEaOVII=;
+ b=jWJY11r3CwjV8u/6itt8WbCZPloVUI0VCQWDybqQS5aYVCqUqhwY0b2ZI0R5OYrcabJRCRvsUU6jNkNNnUNl9fjHWIylveSiL4qZTE4etq4U3w03g15EhdaD/wZDH/9qiTuQaq5RlYLdaASZajpE9hil/X1hcSpd7ioKcILgIJJu1NZMTxtgoF9rojiZiXJzq1L/VQJKCglWSmDFC1QE1T5NszgU4nhmtoHyc9E5kJQLR5EV6mHeTIbga2hr6CxeMV2KD3xVxaNeqOrEBRrtWfEL4q+BbsTwdKNTGVpsw32Kj5WVQ0BUFvZZCSzZ8fvdgOtZzYyMQ9pFrc4LOBunLg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
+ by DM4PR11MB5261.namprd11.prod.outlook.com (2603:10b6:5:388::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 08:35:58 +0000
-Received: from MAD0EPF000008B3.eurprd04.prod.outlook.com
- (2603:10a6:102:1f8:cafe::4f) by PAZP264CA0136.outlook.office365.com
- (2603:10a6:102:1f8::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 08:35:58 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 91.26.50.189) smtp.mailfrom=phytec.de; dkim=none (message not signed)
- header.d=none;dmarc=fail action=quarantine header.from=phytec.de;
-Received-SPF: Fail (protection.outlook.com: domain of phytec.de does not
- designate 91.26.50.189 as permitted sender) receiver=protection.outlook.com;
- client-ip=91.26.50.189; helo=Postix.phytec.de;
-Received: from Postix.phytec.de (91.26.50.189) by
- MAD0EPF000008B3.mail.protection.outlook.com (10.167.241.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Thu, 3 Dec 2026 08:35:58 +0000
-Received: from llp-stoidner.phytec.de (172.25.39.157) by Postix.phytec.de
- (172.25.0.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 09:35:57 +0100
-From: Christoph Stoidner <c.stoidner@phytec.de>
-To: <linux-arm-kernel@lists.infradead.org>
-CC: Christoph Stoidner <c.stoidner@phytec.de>, <Kr.Struzyna@phytec.de>,
-	<devicetree@vger.kernel.org>
-Subject: [PATCH 2/2] arm64: dts: freescale: Add PHYTEC phyFLEX-i.MX 93 support
-Date: Thu, 3 Dec 2026 09:35:29 +0100
-Message-ID: <20261203083529.22273-2-c.stoidner@phytec.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203083529.22273-1-c.stoidner@phytec.de>
-References: <20261203083529.22273-1-c.stoidner@phytec.de>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 08:37:30 +0000
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 08:37:30 +0000
+Message-ID: <2ab4873f-cc98-418d-9358-df781e06c025@intel.com>
+Date: Thu, 3 Dec 2026 10:37:24 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mmc: sdhci: Use named initializers for acpi_device_id
+To: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+CC: Ulf Hansson <ulfh@kernel.org>, Ray Jui <rjui@broadcom.com>, Scott Branden
+	<sbranden@broadcom.com>, Broadcom internal kernel review list
+	<bcm-kernel-feedback-list@broadcom.com>, Hu Ziji <huziji@marvell.com>,
+	<linux-mmc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>
+References: <20261106-acpi-mmc-v1-1-00934babd69e@thegoodpenguin.co.uk>
+ <2ba59618-e537-4593-a840-744b2f26eb4b@intel.com>
+ <CAA6zWZL1bSYNkOsRpANDwHSAK+Cp8GvbXnNHiP9fecA3ZP+Ctg@mail.gmail.com>
+Content-Language: en-US
+From: Adrian Hunter <adrian.hunter@intel.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
+ Domiciled in Helsinki
+In-Reply-To: <CAA6zWZL1bSYNkOsRpANDwHSAK+Cp8GvbXnNHiP9fecA3ZP+Ctg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DB8PR06CA0046.eurprd06.prod.outlook.com
+ (2603:10a6:10:120::20) To IA1PR11MB7198.namprd11.prod.outlook.com
+ (2603:10b6:208:419::15)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Postix.phytec.de (172.25.0.11) To Postix.phytec.de
- (172.25.0.11)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008B3:EE_|GVX0PFFFD4575A7:EE_
-X-MS-Office365-Filtering-Correlation-Id: 808347b1-dad3-4272-8f95-08df51187441
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|DM4PR11MB5261:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8371fc74-2cdc-4871-3d4b-08df5118aaf4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|6133799003|18002099003|22082099003|3023799007|10067099003|56012099006|261022115727099003|261102123227099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|261021135927099003|261026130827099003|261022113327099003|261022105027099003|261021130227099003|261021133027099003|261026121527099003|261009223027099003|261026135527099003|261021123027099003|261009221727099003|261009221227099003|261009223327099003|261009220027099003;
-X-Microsoft-Antispam-Message-Info: djcIEAk0N0bcvcMxKSbPwZo9ASGedS4qydBSAcFHLOKIzbpn8uB8faIgjBUq8RiihAEklwQGAPKiFxceCOOrLCzzTMJ0+i2oJirIT2aEZ8aSG8NF9IoTftgaCD/5GmugcJbeLnf2jHq/lGlgtLg85prY0N+7zR1odFlVfEX9yK2eb+VvUMCqhTzuLDf2E6WVUED0lK66pE2NWSyJY+IIOCihfQMTj0ZG4TPg9cCxDFnSKr4fP8ws16z/pnm7fr+8G9mTU+WXU0cB6y/XaTKG06XAATLkD5S1kNOEMDVeVsATTclE4OmRqk/3s5wtSEd/n9lTYjx+lWc9Yi7TaC9mgkDKKuF+FGB3yaYFW9QsmsiG9tHXY4gCvzzF/2IpIORzok3IF2q+xaJq5ycQpUk04Cw3FNiVrTLdFi5Bp4m5y5YtUTSLohnuGC5xJ0/KL78anYNumihqXUSZYlIB0JKlyw85Fhwq4qm7IrpEU/CYdjKJJuya2Q71Hq1YFhNErr7IsI4NO5jdrxkwIP0AMlByFCAfuF3Ogi6K9gSXI2zBQVb0pdWdXNhEXwRDXUo7qRHJLY2z8EAi5vxIAZ1cdua4IDtDS9qErqyLpQqSEXcpWctlmi7WE+0InbWyqMhG4xQF0fEUPZiFYHuMo6e5WgvG0uzh7x07jBEJGtDL4Z4oz4Q=
-X-Forefront-Antispam-Report: CIP:91.26.50.189;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:Postix.phytec.de;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261022115727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(261021135927099003)(261026130827099003)(261022113327099003)(261022105027099003)(261021130227099003)(261021133027099003)(261026121527099003)(261009223027099003)(261026135527099003)(261021123027099003)(261009221727099003)(261009221227099003)(261009223327099003)(261009220027099003);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: Sv2QTXbBkUym7ssDeQ3d3bbGo5PSeFvUfz4XCyEMMhza6KWNh8LGGzBG4hlynSnfczbLbMtslEJQlhLwak7u6tUgRbZ75eAQqhZ5oM+mDKTXviD0OeQ2WE4sgiiAAczWwu7C7QpuhMq+qljrtFPadDOkbKGDNLn1QlTctv93hNs500nlo72XRWxOYnAdqof8ucGW/LdTAV0bWQxV6vhYkF5fL9TcAxcR4dAkH9NwT0j1yjQnNTEGU2cz4SA5j+Smyu8uqffmMWWg8Oy+KvNFQlA+4WBLZqDj4w6rRkGJMiptRiEhPCTlAMa3UCy01PLZCk82px1XAsn178ATjg5illfpD3Dvx8XaVTBQ20+A55LYyOhyEaeCBXiij9uznW5WAcHmiUlzArpZV2pSoOB3LERUARtN+tjna3lAd2y/MM1Fyk8ASsZoK7EXStPME+9ZGPDxXr4KPt9DoRuspb+IC049hf14U5+b52tKf4WIPA/dujTw5dmtn2gvOzwwZ8wDZDTX26WE+KNVgwHAdO/Rx1P6S3YqV3Q1n/x6ps61JFPDnm9TO6E5DmKfz0PUoPNSvu+yVjy3oDDbHSn4+EN1GrSQV3GY8gIQ/75pus8lhkA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: PntnLwyMv//BV3eM0GawMnc+Q4SuBHiJjlr+26VYi55zrHZiZdcgsyuWQpZqX8V+2OdPv/UwDpMVMpG5nou3DiirrBCnUhlaIDhvhOKn8CdpKFpolJ+Wgb7qwVgrmFGKxV6SfIevOybvFSFHXF07ZM/gUkZrFyL7jwE9CPg/ieLbQqwROh6jZM+L8eFCqVE60MZqb7klYQXGNojaDdxcwH2r0+aQOmefIbi/ffsIvoJYSdMs8KiQWdBFW8oWGXLzEAPKEjvjtWgkfmzM9t+gXH4yp8nM/3OOMLt6JKoJio/koFwGgrSbmCNfk1plTgLG7MMCHCxBpSUPxWjs5i3rclZ5+U3QlpnvB07pebbi6XDKjtkvhOa36nC5QWkMbGrF+teN7GxDuw0DL+Q9xAqeJekAQHJOevT+v5gkO6HAjCcS06gcWHJ/C7QjeyXsmlAB
-X-OriginatorOrg: phytec.de
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:35:58.0544
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MmJIQlJmQWtCb0lPL3k2ZUtUQlJjbTVwNEd3eWdGUXFZcnM4bmxNRHRzZGxV?=
+ =?utf-8?B?UEUzK2x0aDVjOEtDUk4wWnIzeHUzdlB3akZNcGEzMlg4eThDSDdrbTZpRWRu?=
+ =?utf-8?B?MUtCckZhUWNwTlkzVmpJUUxEMkNHS0tEdFRLVmpRbXNIS2U2RVdwTlJJTlVa?=
+ =?utf-8?B?OXlTZHRMQTZJMnIrL1prOTV0MVBtbDliRDh1UXNjNm5JOWpKK1AzN1RzWDg0?=
+ =?utf-8?B?V1lVREF0T0VSek4rZ3J2N05TLzNMWndNekIyYlUrdWV2VU1rVG1UeEk1Q3RK?=
+ =?utf-8?B?NGFCb2pYODY4MUtTRHJNU2tFVDRIWWlreXdvY25SdXM5S2pLNXM5MmM0WjdC?=
+ =?utf-8?B?UDhGRjBFNDEzMmlTejc3Q1hON1FrOGVHWjRpVG5GaVhuMkQ0UmhGS0t1ZHdF?=
+ =?utf-8?B?ZVM1ZzZrUHdaYXMvd3NLWkFCOFNnaFRsd3lDN2Z5MVd6M0JZYnk2V1lkZUg3?=
+ =?utf-8?B?eVE1MmQwQ2RXSDRrS1JBOE01aEtVbDU5VEYwY3FwYXNHb2h4TnFTaW54S3Fj?=
+ =?utf-8?B?K0pGMWdtbmFWK1VhdkFyNXhteWlGZTZWQWVVcGIvQ2s0ZFpoS0poaEx6Qk9J?=
+ =?utf-8?B?TmNIWEI0S3hnU1VpL0JKd3NFUWNIRmZ2YkI1R3RINmswaE1sS3dvK0NpbDcv?=
+ =?utf-8?B?Vjc5VC9FWGtlYlFwTVBGMnltQ3lad2JIckxoTjRjaU9HVWo1Y2dLbnpoaVR3?=
+ =?utf-8?B?SmJBbEMyM3VIZEVteDlDbVRQeTVOa0FsWU5STW9sejZydHc0Rnp2ZEw5bGRs?=
+ =?utf-8?B?UGZhanJONzlDY1BhTjZLOWpKcis2b3BMOWptN0MwbW9kMWc5WWxPRmxKVExC?=
+ =?utf-8?B?L055bE1Pa1RzWWR6dDg5aFBZb2VzSFBCUC9KMHQ2aDRGZ3orN0dQazhJVFlD?=
+ =?utf-8?B?aS9BeGk4b3Q5N2hqdE5VdVdQNXRUNDAweHFzcktKbnVQZGpSWWN4amI2c3lB?=
+ =?utf-8?B?U3lKdDhMYmJ0WFI1U1JneDNheWhOeUh2UHkrcEVjblpjMVBIaEp6ZnZVZGI1?=
+ =?utf-8?B?UlNhMjVSMVZ4OU5LVU1RaHZsK3d6OVdVYUl0L3dLQllodjJxS2w3WVpQNUdO?=
+ =?utf-8?B?OTdRQmNyaCtZdytjMzcxYmNERks2NWtHK3YwZnI5TThSRVRaKzcyckdwR1Uw?=
+ =?utf-8?B?WEVyT0RPeXdZVEpZZlRBQThMUFhucmhRZDJybzZqTHJxamV1NVQwYU9Vd0s5?=
+ =?utf-8?B?dTMwQ0wrRG82bkdSQ09hVDR0UmNib3B3QlN4by96M3JvSnplOXl4MlA3dUhJ?=
+ =?utf-8?B?QjlUaVphb055TVRLRmpSdFBpQnVTQWtFTzZIaUN0NUV0bzUvZjk2MElQWHdZ?=
+ =?utf-8?B?SldYY0JZRXYxY3d1eWZxUGNoTU9rYk43Mnk5Q290N1FOV0IvdUtvZU4rcmZ0?=
+ =?utf-8?B?bnp0QStxL3NSRXpXUHBQdnN1SS96TC9Fa0xBNEZzRnJJRlRnWHF5WDl6QUNk?=
+ =?utf-8?B?d1Z6c3FqWS9LYndmNVVISDlIMUFxR0hOZXlPWkdMb2NVRGtrSjQ5TVBGK1Bw?=
+ =?utf-8?B?WFFXMzFic2ZEQUczaUVyYXJncy9yeE1RdVpzeWZnNTFuclkvZy94eW5SdERn?=
+ =?utf-8?B?THorRHVHNVhNSDF6Y3FZUDFzV0VqNDYrek90ZUR6eWdSZml0SXE4NE5kbVhO?=
+ =?utf-8?B?TTAwZVhsTVdUcHFhL0FndU1Uc2hSZFJISWlQekh4L3RmaDltK05kbHc2RGpX?=
+ =?utf-8?B?SnlCaG1mcCsxYXM2WjhtQTZTekpweVpMbUdKVVpoNmR3cmp4K1o0MWszUzli?=
+ =?utf-8?B?ZFRGT0xDdEpNazNMRDA0SmdNcStweVcyYUxwL1hIK0N3YnVMOVZBVUxybVFz?=
+ =?utf-8?B?YVQ3anEwUlpSVzVHR0NOQU9jQTdHNzJSU0crejJjQjgveXlUUXBUeGxZeHZD?=
+ =?utf-8?B?aDdQbS9JbW5SL096K1FnNDZlamRDT2JLZnNmVkFZSnB4UHFWWUZ5ZVIzV1VH?=
+ =?utf-8?B?ZTdpQmpSeFFIL2ZDdWlDNnhXKzMzSjVKekQyZlF0T3Z0SC94ZVBoQ3BqcXlD?=
+ =?utf-8?B?SElRdXdPRTkvMG5RanJ2dzZGUUdteTFmQ3JZc0xKMVIzRmRiZVh3dWtZY2tw?=
+ =?utf-8?B?WUJxRk9jTm5DUDcrWEZGbXdjamRSVnBRNUtBLy9zNTY4T0dUdXpXdUlaUmR4?=
+ =?utf-8?B?YWNVVU9yWFpwelQ4a2xzRkoxOG1wSDg1VlpoT3NnMFFxa1IxcWFpQnRCazVB?=
+ =?utf-8?B?YllTWUZTT3VuZ015R3pmZDgzaTdza3Z5SlZUenFqZDNqTmpKenA3b0NOUnNJ?=
+ =?utf-8?B?THA5NlZYbVNQUEN5RzIybGFWaHBFczhJa0ZZcFR4UWFLeXNTNHBYZEVpamNC?=
+ =?utf-8?B?eDc0eE16ZHFaTWVYNlc4UCtKZlVRWmJrZG5ZZUxWa0hDUzNXb2pVeXJjbDdt?=
+ =?utf-8?Q?Oj7JjF3yJU0Ht1a4=3D?=
+X-Exchange-RoutingPolicyChecked: UkYB5XR4C8ntmdNly0WkELy4XlR4vNNrtLL4vMkNHoP65PTiDeuQM17vLO0ZegwAVorCvGYdiQLbxP37k2R9KKKNBjph0QJ43o8wVckSPdsj8l70QNDI/FvJfxd3bwM/ruXcTqnFcGfkpIj0kivdU29kx0cY4yYbC/9ub2GEiBuJIhiiWY1DOA878MU1VnIILhtxtofqVGYoovhnJ/aHOZDrk5fONGcScKSGacoLD054m0ZN7QFxRj4YwKqYsdKBZYtFRwAIXbu8sWHOmUSExsXIxf1Zouqz3ssZQ2wvhZgwJ0JVVCRVZHgtzOalLX1u629BmKJDHFYpHJvpl8c+wg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8371fc74-2cdc-4871-3d4b-08df5118aaf4
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:37:30.1516
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 808347b1-dad3-4272-8f95-08df51187441
-X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e609157c-80e2-446d-9be3-9c99c2399d29;Ip=[91.26.50.189];Helo=[Postix.phytec.de]
-X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008B3.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVX0PFFFD4575A7
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GhgUUyuUAHC+sdHp/pF2b3jheVFROGbzWE9fHLWtgiIJlgLfMsN9zHp0C7nhKocM4M8jbn8ZSe3EA5LP2e6zDA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB5261
+X-OriginatorOrg: intel.com
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_003609_746688_C5B489D4 
-X-CRM114-Status: GOOD (  15.84  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_003736_067049_ADB1E01C 
+X-CRM114-Status: GOOD (  15.53  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,1284 +190,40 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add initial support for PHYTEC phyFLEX-i.MX 93 Libra board based on the
-PHYTEC phyFLEX-i.MX93 SOM (System-on-Module).
+On 10/11/2026 11:25, Pawel Zalewski wrote:
+>> Why is there a different explanation above the "---" than below "---" ?
+>  b4 will put the cover letter in the dropped section of a single patch
+> series, for more information please see [1]. There is no requirement
+> for them to be equal. The answer to your question is in the cover
+> letter itself: first series is a refactor pass to allow for the future
+> intended change in the acpi_device_id struct to go ahead without
+> triggering build errors. Describing future events in a git message
+> makes no sense to me.
 
-Supported features:
- * Ethernet 1 and 2
- * Heartbeat LED and RGB LEDs
- * I2C with slaves RTC and Temperature sensor
- * Factory and User EEPROMs (SOM and Carrier Board)
- * eMMC and SD-card
- * UARTs
- * PWM
- * ADC
- * SPI with TPM
- * QSPI flash
- * GPIO expanders
- * USB
- * CAN
+Patches routinely prepare for later changes and say why.  The commit
+message must be able to stand alone.  Yours goes out of its way to avoid
+mentioning the actual motivation for the patch.
 
-Cc: Kr.Struzyna@phytec.de
-Cc: devicetree@vger.kernel.org
-Signed-off-by: Christoph Stoidner <c.stoidner@phytec.de>
----
- arch/arm64/boot/dts/freescale/Makefile        |   1 +
- .../freescale/imx93-phyflex-fpsc-g-som.dtsi   | 722 ++++++++++++++++++
- .../dts/freescale/imx93-phyflex-libra-rdk.dts | 494 ++++++++++++
- 3 files changed, 1217 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts
+> 
+>>> Unify the list terminator to have a single space between the brackets and
+>>> no trailing comma.
+>>
+>> Why?
+> This seems to be explained in the paragraph above in the commit
+> message? I can repeat myself if it's not obvious.
 
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index 5f6aa5e78548..97cd30dfd838 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -1006,6 +1006,7 @@ dtb-$(CONFIG_ARCH_MXC) += imx93-lino-verdin-dev-nau8822-btl.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx93-lino-verdin-dev.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx93-phyboard-nash.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx93-phyboard-segin.dtb
-+dtb-$(CONFIG_ARCH_MXC) += imx93-phyflex-libra-rdk.dtb
- 
- imx93-lino-verdin-dev-nau8822-btl-dtbs += imx93-lino-verdin-dev.dtb imx-tdx-nau8822-btl.dtbo
- imx93-phyboard-nash-jtag-dtbs += imx93-phyboard-nash.dtb imx93-phyboard-nash-jtag.dtbo
-diff --git a/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi b/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi
-new file mode 100644
-index 000000000000..61e675aaebdd
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx93-phyflex-fpsc-g-som.dtsi
-@@ -0,0 +1,722 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2026 PHYTEC Messtechnik GmbH
-+ * Christoph Stoidner <c.stoidner@phytec.de>
-+ *
-+ * Product homepage:
-+ * https://www.phytec.eu/en/produkte/system-on-modules/phyflex-imx-91/93-fpsc/
-+ */
-+
-+#include <dt-bindings/leds/common.h>
-+
-+#include "imx93.dtsi"
-+
-+/{
-+	model = "PHYTEC phyFLEX-i.MX93";
-+	compatible = "phytec,imx93-phyflex-fpsc-g", "fsl,imx93";
-+
-+	aliases {
-+		/* FPSC alias definitions */
-+		/delete-property/ ethernet0;
-+		ethernet1 = &fec;
-+		ethernet2 = &eqos;
-+		/delete-property/ i2c0;
-+		i2c1 = &lpi2c3;
-+		i2c2 = &lpi2c1;
-+		i2c3 = &lpi2c2;
-+		pwm1 = &tpm3;
-+		pwm2 = &tpm4;
-+		/delete-property/ serial0;
-+		serial1 = &lpuart6;
-+		serial2 = &lpuart2;
-+		serial3 = &lpuart1;
-+		spi0 = &flexspi1;
-+		spi1 = &lpspi6;
-+		spi2 = &lpspi3;
-+	};
-+
-+	reg_usdhc2_vmmc: regulator-usdhc2 {
-+		compatible = "regulator-fixed";
-+		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
-+		regulator-name = "VCC_SD";
-+		regulator-max-microvolt = <3300000>;
-+		regulator-min-microvolt = <3300000>;
-+	};
-+
-+	reserved-memory {
-+		ranges;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			alloc-ranges = <0 0x80000000 0 0x40000000>;
-+			size = <0 0x10000000>;
-+			linux,cma-default;
-+		};
-+
-+		ele_reserved: ele-reserved@a4120000 {
-+			compatible = "shared-dma-pool";
-+			reg = <0 0xa4120000 0 0x100000>;
-+			no-map;
-+		};
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_leds>;
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+			gpios = <&gpio3 26 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+
-+	reg_vdda_1v8: regulator-vdda-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDA_1V8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&buck5>;
-+	};
-+};
-+
-+/* ADC */
-+&adc1 {
-+	vref-supply = <&reg_vdda_1v8>;
-+};
-+
-+/* FPSC ENET2 */
-+&eqos {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_eqos>;
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ethphy1>;
-+};
-+
-+/* FPSC ENET1 */
-+&fec {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_fec>;
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ethphy0>;
-+	fsl,magic-packet;
-+	status = "okay";
-+
-+	mdio: mdio {
-+		clock-frequency = <5000000>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		ethphy0: ethernet-phy@0 {
-+			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <0>;
-+			interrupt-parent = <&gpio4>;
-+			interrupts = <28 IRQ_TYPE_LEVEL_LOW>;
-+			ti,clk-output-sel = <DP83867_CLK_O_SEL_OFF>;
-+			ti,fifo-depth = <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
-+			ti,rx-internal-delay = <DP83867_RGMIIDCTL_1_50_NS>;
-+			ti,tx-internal-delay = <DP83867_RGMIIDCTL_1_75_NS>;
-+		};
-+	};
-+};
-+
-+/* FPSC GPIO */
-+&gpio1 {
-+	gpio-line-names = "I2C1_SCL", "I2C1_SDA", "I2C2_SCL", "I2C2_SDA", "",
-+			  "", "", "", "", "",
-+			  "USB2_PWR_EN", "USB2_nOC", "", "", "PMIC_IRQ_B";
-+};
-+
-+/* FPSC GPIO */
-+&gpio2 {
-+	gpio-line-names = "SPI6_CS", "", "", "", "",
-+			  "", "", "", "SPI3_CS", "",
-+			  "", "", "", "", "GPIO1",
-+			  "GPIO2", "", "", "", "",
-+			  "", "", "GPIO3", "GPIO4", "USB1_PWR_EN",
-+			  "", "", "", "I2C3_SDA", "I2C3_SCL";
-+	pinctrl-0 = <&pinctrl_gpio2>;
-+	pinctrl-names = "default";
-+};
-+
-+/* FPSC GPIO */
-+&gpio3 {
-+	gpio-line-names = "SD2_CD_B", "", "", "", "",
-+			  "", "", "SD2_nRESET", "", "",
-+			  "", "", "", "", "",
-+			  "", "", "", "", "",
-+			  "", "", "", "", "",
-+			  "", "Heartbeat_LED", "USB1_nOC";
-+};
-+
-+/* FPSC GPIO */
-+&gpio4 {
-+	gpio-line-names = "", "RGMII2_nINT", "", "", "",
-+			  "", "", "", "", "",
-+			  "", "", "", "", "",
-+			  "", "", "", "", "",
-+			  "", "", "", "", "",
-+			  "", "", "USB1_OC", "ENET2_nINT", "SD1_RST_B";
-+};
-+
-+/* FPSC I2C2 */
-+&lpi2c1 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default", "gpio";
-+	pinctrl-0 = <&pinctrl_lpi2c1>;
-+	pinctrl-1 = <&pinctrl_lpi2c1_gpio>;
-+	scl-gpios = <&gpio1 0 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	sda-gpios = <&gpio1 1 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+};
-+
-+/* FPSC I2C3 */
-+&lpi2c2 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default", "gpio";
-+	pinctrl-0 = <&pinctrl_lpi2c2>;
-+	pinctrl-1 = <&pinctrl_lpi2c2_gpio>;
-+	scl-gpios = <&gpio1 2 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	sda-gpios = <&gpio1 3 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+};
-+
-+/* FPSC I2C1 */
-+&lpi2c3 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default", "gpio";
-+	pinctrl-0 = <&pinctrl_lpi2c3>;
-+	pinctrl-1 = <&pinctrl_lpi2c3_gpio>;
-+	scl-gpios = <&gpio2 29 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	sda-gpios = <&gpio2 28 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
-+	status = "okay";
-+
-+	pmic@25 {
-+		compatible = "nxp,pca9451a";
-+		reg = <0x25>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_pmic>;
-+		interrupt-parent = <&gpio1>;
-+		interrupts = <14 IRQ_TYPE_LEVEL_LOW>;
-+
-+		regulators {
-+			buck1: BUCK1 {
-+				regulator-name = "VDD_SOC";
-+				regulator-min-microvolt = <610000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+				regulator-ramp-delay = <3125>;
-+			};
-+
-+			buck2: BUCK2 {
-+				regulator-name = "VDDQ_0V6";
-+				regulator-min-microvolt = <600000>;
-+				regulator-max-microvolt = <600000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			buck4: BUCK4 {
-+				regulator-name = "VDD_3V3";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			buck5: BUCK5 {
-+				regulator-name = "VDD_1V8";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			buck6: BUCK6 {
-+				regulator-name = "VDD_1V1";
-+				regulator-min-microvolt = <1100000>;
-+				regulator-max-microvolt = <1100000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo1: LDO1 {
-+				regulator-name = "PMIC_SNVS_1V8";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo4: LDO4 {
-+				regulator-name = "VDD_0V8";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo5: LDO5 {
-+				regulator-name = "NVCC_SD2";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+		};
-+	};
-+
-+	temperature-sensor@48 {
-+		compatible = "ti,tmp102";
-+		reg = <0x48>;
-+		#thermal-sensor-cells = <1>;
-+	};
-+
-+	/* factory EEPROM */
-+	eeprom@50 {
-+		compatible = "atmel,24c32";
-+		reg = <0x50>;
-+		pagesize = <32>;
-+		vcc-supply = <&buck5>;
-+	};
-+
-+	/* User EEPROM */
-+	eeprom@51 {
-+		compatible = "atmel,24c32";
-+		reg = <0x51>;
-+		pagesize = <32>;
-+		vcc-supply = <&buck5>;
-+	};
-+
-+	/* RTC */
-+	i2c_rtc: rtc@52 {
-+		compatible = "microcrystal,rv3028";
-+		reg = <0x52>;
-+		trickle-resistor-ohms = <3000>;
-+	};
-+};
-+
-+/* FPSC CAN1 */
-+&flexcan1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_flexcan1>;
-+};
-+
-+/* FPSC CAN2 */
-+&flexcan2 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_flexcan2>;
-+};
-+
-+/* FPSC QSPI */
-+&flexspi1 {
-+	pinctrl-0 = <&pinctrl_flexspi>;
-+	pinctrl-names = "default";
-+};
-+
-+/* FPSC SPI2 */
-+&lpspi3 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_lpspi3>;
-+	cs-gpios = <&gpio2 8 GPIO_ACTIVE_LOW>;
-+};
-+
-+/* FPSC SPI1 */
-+&lpspi6 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_lpspi6>;
-+	cs-gpios = <&gpio2 0 GPIO_ACTIVE_LOW>;
-+	num-cs = <1>;
-+};
-+
-+/* Console */
-+&lpuart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_uart1>;
-+};
-+
-+/* FPSC UART2 */
-+&lpuart2 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_uart2>;
-+};
-+
-+/* FPSC UART1 */
-+&lpuart6 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_uart6>;
-+};
-+
-+/* FPSC PWM1 */
-+&tpm3 {
-+	pinctrl-0 = <&pinctrl_tpm3>;
-+	pinctrl-names = "default";
-+};
-+
-+/* FPSC PWM2 */
-+&tpm4 {
-+	pinctrl-0 = <&pinctrl_tpm4>;
-+	pinctrl-names = "default";
-+};
-+
-+/* FPSC USB1 */
-+&usbotg1 {
-+	pinctrl-0 = <&pinctrl_usbc>;
-+	pinctrl-names = "default";
-+};
-+
-+/* FPSC USB2 */
-+&usbotg2 {
-+	pinctrl-0 = <&pinctrl_usb2>;
-+	pinctrl-names = "default";
-+};
-+
-+/* eMMC */
-+&usdhc1 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	pinctrl-0 = <&pinctrl_usdhc1>;
-+	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
-+	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
-+	bus-width = <8>;
-+	fsl,strobe-dll-delay-target = <1>;
-+	non-removable;
-+	no-1-8-v;
-+	status = "okay";
-+};
-+
-+/* SD-Card */
-+&usdhc2 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	pinctrl-0 = <&pinctrl_usdhc2_default>, <&pinctrl_usdhc2_cd>;
-+	pinctrl-1 = <&pinctrl_usdhc2_100mhz>, <&pinctrl_usdhc2_cd>;
-+	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_cd>;
-+	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
-+	vmmc-supply = <&reg_usdhc2_vmmc>;
-+	bus-width = <4>;
-+	disable-wp;
-+	no-mmc;
-+	no-sdio;
-+};
-+
-+/* Watchdog */
-+&wdog3 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_wdog>;
-+	fsl,ext-reset-output;
-+	status = "okay";
-+};
-+
-+&iomuxc {
-+	pinctrl_eqos: eqosgrp {
-+		fsl,pins = <
-+			MX93_PAD_ENET1_RD0__ENET_QOS_RGMII_RD0			0x57e
-+			MX93_PAD_ENET1_RD1__ENET_QOS_RGMII_RD1			0x57e
-+			MX93_PAD_ENET1_RD2__ENET_QOS_RGMII_RD2			0x57e
-+			MX93_PAD_ENET1_RD3__ENET_QOS_RGMII_RD3			0x57e
-+			MX93_PAD_ENET1_RXC__CCM_ENET_QOS_CLOCK_GENERATE_RX_CLK	0x5fe
-+			MX93_PAD_ENET1_RX_CTL__ENET_QOS_RGMII_RX_CTL		0x57e
-+			MX93_PAD_ENET1_TD0__ENET_QOS_RGMII_TD0			0x57e
-+			MX93_PAD_ENET1_TD1__ENET_QOS_RGMII_TD1			0x57e
-+			MX93_PAD_ENET1_TD2__ENET_QOS_RGMII_TD2			0x57e
-+			MX93_PAD_ENET1_TD3__ENET_QOS_RGMII_TD3			0x57e
-+			MX93_PAD_ENET1_TXC__CCM_ENET_QOS_CLOCK_GENERATE_TX_CLK	0x59e
-+			MX93_PAD_ENET1_TX_CTL__ENET_QOS_RGMII_TX_CTL		0x50e
-+			MX93_PAD_ENET1_MDIO__GPIO4_IO01				0x1002
-+		>;
-+	};
-+
-+	pinctrl_fec: fecgrp {
-+		fsl,pins = <
-+			MX93_PAD_ENET2_MDC__ENET1_MDC			0x50e
-+			MX93_PAD_ENET2_MDIO__ENET1_MDIO			0x502
-+			MX93_PAD_ENET2_RD0__ENET1_RGMII_RD0		0x37e
-+			MX93_PAD_ENET2_RD1__ENET1_RGMII_RD1		0x37e
-+			MX93_PAD_ENET2_RD2__ENET1_RGMII_RD2		0x37e
-+			MX93_PAD_ENET2_RD3__ENET1_RGMII_RD3		0x37e
-+			MX93_PAD_ENET2_RXC__ENET1_RGMII_RXC		0x37e
-+			MX93_PAD_ENET2_RX_CTL__ENET1_RGMII_RX_CTL	0x57e
-+			MX93_PAD_ENET2_TD0__ENET1_RGMII_TD0		0x57e
-+			MX93_PAD_ENET2_TD1__ENET1_RGMII_TD1		0x57e
-+			MX93_PAD_ENET2_TD2__ENET1_RGMII_TD2		0x51e
-+			MX93_PAD_ENET2_TD3__ENET1_RGMII_TD3		0x51e
-+			MX93_PAD_ENET2_TXC__ENET1_RGMII_TXC		0x51e
-+			MX93_PAD_ENET2_TX_CTL__ENET1_RGMII_TX_CTL	0x50e
-+			MX93_PAD_CCM_CLKO3__GPIO4_IO28			0x1002
-+		>;
-+	};
-+
-+	pinctrl_gpio2: gpio2grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO14__GPIO2_IO14		0x31e	/* GPIO1 */
-+			MX93_PAD_GPIO_IO15__GPIO2_IO15		0x31e	/* GPIO2 */
-+			MX93_PAD_GPIO_IO22__GPIO2_IO22		0x31e	/* GPIO3 */
-+			MX93_PAD_GPIO_IO23__GPIO2_IO23		0x31e	/* GPIO4 */
-+		>;
-+	};
-+
-+	pinctrl_leds: ledsgrp {
-+		fsl,pins = <
-+			MX93_PAD_CCM_CLKO1__GPIO3_IO26		0x11e
-+		>;
-+	};
-+
-+	pinctrl_flexcan1: flexcan1grp {
-+		fsl,pins = <
-+			MX93_PAD_PDM_BIT_STREAM0__CAN1_RX       0x139e
-+			MX93_PAD_PDM_CLK__CAN1_TX               0x1382
-+		>;
-+	};
-+
-+	pinctrl_flexcan2: flexcan2grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO27__CAN2_RX             0x139e
-+			MX93_PAD_GPIO_IO25__CAN2_TX             0x1382
-+		>;
-+	};
-+
-+	pinctrl_flexspi: flexspigrp {
-+		fsl,pins = <
-+			MX93_PAD_SD3_CLK__FLEXSPI1_A_SCLK		0x186   /* QSPI_CLK */
-+			MX93_PAD_SD3_CMD__FLEXSPI1_A_SS0_B		0x38e   /* QSPI_DATA_0 */
-+			MX93_PAD_SD3_DATA0__FLEXSPI1_A_DATA00		0x38e   /* QSPI_DATA_1 */
-+			MX93_PAD_SD3_DATA1__FLEXSPI1_A_DATA01		0x38e   /* QSPI_DATA_2 */
-+			MX93_PAD_SD3_DATA2__FLEXSPI1_A_DATA02		0x38e   /* QSPI_DATA_3 */
-+			MX93_PAD_SD3_DATA3__FLEXSPI1_A_DATA03		0x38e   /* QSPI_DQS */
-+		>;
-+	};
-+
-+	pinctrl_lpi2c1: lpi2c1grp {
-+		fsl,pins = <
-+			MX93_PAD_I2C1_SDA__LPI2C1_SDA           0x40000b9e
-+			MX93_PAD_I2C1_SCL__LPI2C1_SCL           0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c1_gpio: lpi2c1gpiogrp {
-+		fsl,pins = <
-+			MX93_PAD_I2C1_SDA__GPIO1_IO01           0x31e
-+			MX93_PAD_I2C1_SCL__GPIO1_IO00           0x31e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c2: lpi2c2grp {
-+		fsl,pins = <
-+			MX93_PAD_I2C2_SDA__LPI2C2_SDA		0x40000b9e
-+			MX93_PAD_I2C2_SCL__LPI2C2_SCL		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c2_gpio: lpi2c2gpiogrp {
-+		fsl,pins = <
-+			MX93_PAD_I2C2_SDA__GPIO1_IO03		0x31e
-+			MX93_PAD_I2C2_SCL__GPIO1_IO02		0x31e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c3: lpi2c3grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO28__LPI2C3_SDA		0x40000b9e
-+			MX93_PAD_GPIO_IO29__LPI2C3_SCL		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c3_gpio: lpi2c3gpiogrp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO28__GPIO2_IO28		0x31e
-+			MX93_PAD_GPIO_IO29__GPIO2_IO29		0x31e
-+		>;
-+	};
-+
-+	pinctrl_lpspi3: lpspi3grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO08__GPIO2_IO08		0x386
-+			MX93_PAD_GPIO_IO09__LPSPI3_SIN		0x3fe
-+			MX93_PAD_GPIO_IO10__LPSPI3_SOUT		0x386
-+			MX93_PAD_GPIO_IO11__LPSPI3_SCK		0x386
-+		>;
-+	};
-+
-+	pinctrl_lpspi6: lpspi6grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO00__GPIO2_IO00		0x386
-+			MX93_PAD_GPIO_IO01__LPSPI6_SIN		0x3fe
-+			MX93_PAD_GPIO_IO02__LPSPI6_SOUT		0x386
-+			MX93_PAD_GPIO_IO03__LPSPI6_SCK		0x386
-+		>;
-+	};
-+
-+	pinctrl_pmic: pmicgrp {
-+		fsl,pins = <
-+			MX93_PAD_SAI1_RXD0__GPIO1_IO14		0x31e
-+		>;
-+	};
-+
-+	pinctrl_tpm3: tpm3grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO12__TPM3_CH2	0x51e
-+		>;
-+	};
-+
-+	pinctrl_tpm4: tpm4grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO13__TPM4_CH2	0x51e
-+		>;
-+	};
-+
-+	pinctrl_uart1: uart1grp {
-+		fsl,pins = <
-+			MX93_PAD_UART1_RXD__LPUART1_RX		0x31e
-+			MX93_PAD_UART1_TXD__LPUART1_TX		0x37e
-+		>;
-+	};
-+
-+	pinctrl_uart2: uart2grp {
-+		fsl,pins = <
-+			MX93_PAD_UART2_RXD__LPUART2_RX          0x31e
-+			MX93_PAD_UART2_TXD__LPUART2_TX          0x37e
-+			MX93_PAD_SAI1_TXC__LPUART2_CTS_B        0x31e
-+			MX93_PAD_SAI1_TXD0__LPUART2_RTS_B       0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart6: uart6grp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO05__LPUART6_RX          0x31e
-+			MX93_PAD_GPIO_IO04__LPUART6_TX          0x37e
-+			MX93_PAD_GPIO_IO06__LPUART6_CTS_B       0x31e
-+			MX93_PAD_GPIO_IO07__LPUART6_RTS_B       0x31e
-+		>;
-+	};
-+
-+	pinctrl_usbc: usbcgrp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO24__GPIO2_IO24		0x31e   /* USB1_PWR_EN */
-+			MX93_PAD_CCM_CLKO2__GPIO3_IO27		0x31e   /* USB1_OC */
-+		>;
-+	};
-+
-+	pinctrl_usb2: usb2grp {
-+		fsl,pins = <
-+			MX93_PAD_PDM_BIT_STREAM1__GPIO1_IO10	0x31e   /* USB2_PWR_EN */
-+			MX93_PAD_SAI1_TXFS__GPIO1_IO11		0x31e   /* USB2_OC */
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc1: usdhc1grp {
-+		fsl,pins = <
-+			MX93_PAD_SD1_CLK__USDHC1_CLK		0x119e
-+			MX93_PAD_SD1_CMD__USDHC1_CMD		0x40001386
-+			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x4000138e
-+			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x40001386
-+			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x4000138e
-+			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x40001386
-+			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x40001386
-+			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x40001386
-+			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x40001386
-+			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x40001386
-+			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x159e
-+			MX93_PAD_CCM_CLKO4__GPIO4_IO29		0x0200
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc1_100mhz: usdhc1-100mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD1_CLK__USDHC1_CLK		0x11be
-+			MX93_PAD_SD1_CMD__USDHC1_CMD		0x4000139e
-+			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x4000138e
-+			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x4000139e
-+			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x400013be
-+			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x4000139e
-+			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x4000139e
-+			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x4000139e
-+			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x4000139e
-+			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x4000139e
-+			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x159e
-+			MX93_PAD_CCM_CLKO4__GPIO4_IO29		0x0200
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc1_200mhz: usdhc1-200mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD1_CLK__USDHC1_CLK		0x11be
-+			MX93_PAD_SD1_CMD__USDHC1_CMD		0x4000139e
-+			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x4000139e
-+			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x400013be
-+			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x400013be
-+			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x400013be
-+			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x400013be
-+			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x400013be
-+			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x400013be
-+			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x400013be
-+			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x159e
-+			MX93_PAD_CCM_CLKO4__GPIO4_IO29		0x0200
-+		>;
-+	};
-+
-+	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_RESET_B__GPIO3_IO07	0x31e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_cd: usdhc2cdgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CD_B__GPIO3_IO00		0x31e
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc2_default: usdhc2grp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CLK__USDHC2_CLK		0x119e
-+			MX93_PAD_SD2_CMD__USDHC2_CMD		0x4000138e
-+			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x4000138e
-+			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x4000138e
-+			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x4000138e
-+			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x4000138e
-+			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CLK__USDHC2_CLK		0x119e
-+			MX93_PAD_SD2_CMD__USDHC2_CMD		0x4000138e
-+			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x4000138e
-+			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x4000138e
-+			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x4000138e
-+			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x400013be
-+			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CLK__USDHC2_CLK		0x119e
-+			MX93_PAD_SD2_CMD__USDHC2_CMD		0x4000139e
-+			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x4000139e
-+			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x4000139e
-+			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x4000139e
-+			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x4000139e
-+			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	pinctrl_wdog: wdoggrp {
-+		fsl,pins = <
-+			MX93_PAD_WDOG_ANY__WDOG1_WDOG_ANY	0x31e
-+		>;
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts b/arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts
-new file mode 100644
-index 000000000000..4f59093b42d9
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx93-phyflex-libra-rdk.dts
-@@ -0,0 +1,494 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2026 PHYTEC Messtechnik GmbH
-+ * Author: Christoph Stoidner <c.stoidner@phytec.de>
-+ *
-+ * Product homepage:
-+ * https://www.phytec.eu/en/produkte/development-kits/phyflex-imx-93-kit/
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/net/ti-dp83867.h>
-+#include "imx93-phyflex-fpsc-g-som.dtsi"
-+
-+/ {
-+	model = "PHYTEC phyFLEX-i.MX 93 Libra RDK";
-+	compatible = "phytec,imx93-phyflex-libra-rdk", "phytec,imx93-phyflex-fpsc-g",
-+		     "fsl,imx93";
-+
-+	aliases {
-+		mmc0 = &usdhc1;
-+		mmc1 = &usdhc2;
-+		rtc0 = &i2c_rtc;
-+		rtc1 = &bbnsm_rtc;
-+	};
-+
-+	chosen {
-+		stdout-path = &lpuart1;
-+	};
-+
-+	can_transceiver1: can-phy1 {
-+		compatible = "ti,tcan1043";
-+		#phy-cells = <0>;
-+		max-bitrate = <8000000>;
-+		standby-gpios = <&gpio_expander2 0 GPIO_ACTIVE_HIGH>;
-+	};
-+
-+	can_transceiver2: can-phy2 {
-+		compatible = "ti,tcan1043";
-+		#phy-cells = <0>;
-+		max-bitrate = <8000000>;
-+		standby-gpios = <&gpio_expander2 1 GPIO_ACTIVE_HIGH>;
-+	};
-+
-+	connector {
-+		compatible = "usb-c-connector";
-+		label = "USB-C";
-+		data-role = "dual";
-+		pd-disable;
-+		self-powered;
-+		vbus-supply = <&reg_vdd_vbus>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+
-+				hs_ep: endpoint {
-+					remote-endpoint = <&usb3_hs_ep>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+
-+				ss_ep: endpoint {
-+					remote-endpoint = <&hd3ss3220_in_ep>;
-+				};
-+			};
-+		};
-+	};
-+
-+	curr_sens_som_in: current-sense-som-in {
-+		compatible = "current-sense-amplifier";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc1 0>;
-+		sense-gain-div = <3>;
-+		sense-gain-mult = <100>;
-+		sense-resistor-micro-ohms = <4000>;
-+	};
-+
-+	curr_sens_som_in_ext: current-sense-som-in-ext {
-+		compatible = "current-sense-amplifier";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc2 0>;
-+		sense-gain-div = <15>;
-+		sense-gain-mult = <1400>;
-+		sense-resistor-micro-ohms = <4000>;
-+	};
-+
-+	curr_sens_vdd_1v8_ext: current-sense-vdd-1v8-ext {
-+		compatible = "current-sense-amplifier";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc2 6>;
-+		sense-gain-mult = <100>;
-+		sense-resistor-micro-ohms = <4000>;
-+	};
-+
-+	curr_sens_vdd_3v3_ext: current-sense-vdd-3v3-ext {
-+		compatible = "current-sense-amplifier";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc2 4>;
-+		sense-gain-mult = <100>;
-+		sense-resistor-micro-ohms = <4000>;
-+	};
-+
-+	curr_sens_vdd_5v0: current-sense-vdd-5v0 {
-+		compatible = "current-sense-amplifier";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc1 2>;
-+		sense-gain-div = <3>;
-+		sense-gain-mult = <100>;
-+		sense-resistor-micro-ohms = <4000>;
-+	};
-+
-+	curr_sens_vdd_5v0_ext: current-sense-vdd-5v0-ext {
-+		compatible = "current-sense-amplifier";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc2 2>;
-+		sense-gain-div = <15>;
-+		sense-gain-mult = <1400>;
-+		sense-resistor-micro-ohms = <4000>;
-+	};
-+
-+	iio-hwmon {
-+		compatible = "iio-hwmon";
-+		io-channels = <&curr_sens_vdd_1v8_ext>, <&adc2 7>,
-+				<&curr_sens_vdd_3v3_ext>, <&adc2 5>,
-+				<&curr_sens_vdd_5v0>, <&volt_sens_vdd_5v0>,
-+				<&curr_sens_vdd_5v0_ext>, <&volt_sens_vdd_5v0_ext>,
-+				<&curr_sens_som_in>, <&volt_sens_som_in>,
-+				<&curr_sens_som_in_ext>, <&volt_sens_som_in_ext>;
-+	};
-+
-+	reg_vdd_12v0: regulator-vdd-12v0 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-max-microvolt = <12000000>;
-+		regulator-min-microvolt = <12000000>;
-+		regulator-name = "VDD_12V0_LIBRA";
-+	};
-+
-+	reg_vdd_1v8: regulator-vdd-1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		regulator-name = "VDD_1V8_LIBRA";
-+	};
-+
-+	reg_vdd_3v3: regulator-vdd-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-name = "VDD_3V3_LIBRA";
-+	};
-+
-+	reg_vdd_5v0: regulator-vdd-5v0 {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-name = "VDD_5V0_LIBRA";
-+	};
-+
-+	reg_vdd_5v0_ref: regulator-vdd-5v0-ref {
-+		compatible = "regulator-fixed";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-name = "VDD_5V0_REF_LIBRA";
-+	};
-+
-+	reg_vdd_vbus: regulator-vdd-vbus {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio2 24 GPIO_ACTIVE_HIGH>;
-+		regulator-name = "VDD_VBUS_C";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
-+
-+	reg_vdd_vbus_dummy: regulator-vdd-vbus-dummy {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDD_VBUS_C_DUMMY";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+
-+	volt_sens_som_in: voltage-sense-som-in {
-+		compatible = "voltage-divider";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc1 1>;
-+		output-ohms = <100>;
-+		full-ohms = <346>;
-+	};
-+
-+	volt_sens_som_in_ext: voltage-sense-som-in-ext {
-+		compatible = "voltage-divider";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc2 1>;
-+		output-ohms = <280>;
-+		full-ohms = <346>;
-+	};
-+
-+	volt_sens_vdd_5v0: voltage-sense-vdd-5v0 {
-+		compatible = "voltage-divider";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc1 3>;
-+		output-ohms = <100>;
-+		full-ohms = <346>;
-+	};
-+
-+	volt_sens_vdd_5v0_ext: voltage-sense-vdd-5v0-ext {
-+		compatible = "voltage-divider";
-+		#io-channel-cells = <0>;
-+		io-channels = <&adc2 3>;
-+		output-ohms = <280>;
-+		full-ohms = <346>;
-+	};
-+};
-+
-+/* ADC */
-+&adc1 {
-+	status = "okay";
-+};
-+
-+&gpio1 {
-+	gpio-line-names = "I2C2_SCL", "I2C2_SDA", "I2C3_SCL", "I2C3_SDA";
-+};
-+
-+&gpio2 {
-+	gpio-line-names = "SPI6_CS", "", "", "", "",
-+			  "", "", "", "SPI3_CS", "",
-+			  "", "", "", "", "CSI1_CTRL2",
-+			  "FAN_FB", "", "", "", "",
-+			  "", "", "nINT_EXP1", "nINT_EXP2", "USB1_PWR_EN";
-+};
-+
-+/* FPSC I2C2 */
-+&lpi2c1 {
-+	status = "okay";
-+
-+	gpio_expander1: gpio@21 {
-+		compatible = "ti,tcal6416";
-+		reg = <0x21>;
-+		interrupt-controller;
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <22 IRQ_TYPE_LEVEL_LOW>;
-+		#interrupt-cells = <2>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		gpio-line-names = "VCONN_nFAULT", "CSI1_CTRL1", "CSI1_CTRL3",
-+				  "CSI1_CTRL4", "USB-C_nINT/AUDIO_AC",
-+				  "CSI2_CTRL1", "CSI2_CTRL3", "CSI2_CTRL4",
-+				  "CLK_EN_AV", "W_nDISABLE1", "W_nDISABLE2",
-+				  "PCIE1_nWAKE", "PCIE2_nWAKE", "UART1_nWAKE",
-+				  "UART1_BT_RS_SEL", "UART1_RS232_485_SEL";
-+	};
-+
-+	/* Factory EEPROM */
-+	eeprom@51 {
-+		compatible = "atmel,24c02";
-+		reg = <0x51>;
-+		pagesize = <16>;
-+		vcc-supply = <&reg_vdd_1v8>;
-+	};
-+
-+	/* User EEPROM */
-+	eeprom@52 {
-+		compatible = "atmel,24c02";
-+		reg = <0x52>;
-+		pagesize = <16>;
-+		vcc-supply = <&reg_vdd_1v8>;
-+	};
-+
-+};
-+
-+/* FPSC I2C3 */
-+&lpi2c2 {
-+	status = "okay";
-+
-+	gpio_expander2: gpio@21 {
-+		compatible = "ti,tcal6416";
-+		reg = <0x21>;
-+		interrupt-controller;
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <23 IRQ_TYPE_LEVEL_LOW>;
-+		#interrupt-cells = <2>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		gpio-line-names = "CAN1_STBY", "CAN2_STBY", "CAN3_STBY",
-+				  "KEY-E_nALERT", "KEY-M_nALERT",
-+				  "SDIO_nWAKE", "SDIO_nRESET", "HDMI_EN",
-+				  "RTC_nINT", "LVDS1_BL_EN", "SFP_TX_FAULT",
-+				  "SFP_TX_DISABLE", "SFP_MOD_ABS", "SFP_RS0",
-+				  "SFP_RX_LOSS", "SFP_RS1";
-+	};
-+
-+	led-controller@62 {
-+		compatible = "nxp,pca9633";
-+		reg = <0x62>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		led@0 {
-+			reg = <0>;
-+			color = <LED_COLOR_ID_RED>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+
-+		led@1 {
-+			reg = <1>;
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+
-+		led@2 {
-+			reg = <2>;
-+			color = <LED_COLOR_ID_BLUE>;
-+			function = LED_FUNCTION_STATUS;
-+		};
-+	};
-+
-+	usb-typec@47 {
-+		compatible = "ti,hd3ss3220";
-+		reg = <0x47>;
-+		interrupt-parent = <&gpio_expander1>;
-+		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				hd3ss3220_in_ep: endpoint {
-+					remote-endpoint = <&ss_ep>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				hd3ss3220_out_ep: endpoint {
-+					remote-endpoint = <&usb3_role_switch>;
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+/* FPSC ENET2 */
-+&eqos {
-+	status = "okay";
-+};
-+
-+&mdio {
-+	ethphy1: ethernet-phy@1 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <1>;
-+		interrupt-parent = <&gpio4>;
-+		interrupts = <1 IRQ_TYPE_LEVEL_LOW>;
-+		ti,clk-output-sel = <DP83867_CLK_O_SEL_OFF>;
-+		ti,fifo-depth = <DP83867_PHYCR_FIFO_DEPTH_4_B_NIB>;
-+		ti,rx-internal-delay = <DP83867_RGMIIDCTL_1_75_NS>;
-+		ti,tx-internal-delay = <DP83867_RGMIIDCTL_1_75_NS>;
-+	};
-+};
-+
-+/* RTC */
-+&i2c_rtc {
-+	interrupt-parent = <&gpio_expander2>;
-+	interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
-+	aux-voltage-chargeable = <1>;
-+	wakeup-source;
-+};
-+
-+/* FPSC SPI2 */
-+&lpspi3 {
-+	status = "okay";
-+
-+	/* TPM */
-+	tpm@0 {
-+		compatible = "infineon,slb9670", "tcg,tpm_tis-spi";
-+		reg = <0>;
-+		spi-max-frequency = <10000000>;
-+	};
-+};
-+
-+/* FPSC SPI1 */
-+&lpspi6 {
-+	status = "okay";
-+
-+	/* ADC */
-+	adc2: adc2@0 {
-+		compatible = "microchip,mcp3208";
-+		reg = <0>;
-+		spi-max-frequency = <1000000>;
-+		vref-supply = <&reg_vdd_5v0_ref>;
-+		#io-channel-cells = <1>;
-+	};
-+};
-+
-+/* FPSC QSPI */
-+&flexspi1 {
-+	status = "okay";
-+
-+	spi_nor: flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <166000000>;
-+		spi-rx-bus-width = <4>;
-+		spi-tx-bus-width = <4>;
-+	};
-+};
-+
-+/* FPSC CAN1 */
-+&flexcan1 {
-+	phys = <&can_transceiver1>;
-+	status = "okay";
-+};
-+
-+/* FPSC CAN2 */
-+&flexcan2 {
-+	phys = <&can_transceiver2>;
-+	status = "okay";
-+};
-+
-+/* Console */
-+&lpuart1 {
-+	status = "okay";
-+};
-+
-+/* FPSC UART1 */
-+&lpuart6 {
-+	status = "okay";
-+};
-+
-+/* USB */
-+&usbphynop1 {
-+	vbus-supply = <&reg_vdd_vbus_dummy>;
-+};
-+
-+&usbphynop2 {
-+	vbus-supply = <&reg_vdd_5v0>;
-+};
-+
-+&usbotg1 {
-+	adp-disable;
-+	disable-over-current;
-+	dr_mode = "otg";
-+	hnp-disable;
-+	srp-disable;
-+	usb-role-switch;
-+	status = "okay";
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+			usb3_hs_ep: endpoint {
-+				remote-endpoint = <&hs_ep>;
-+			};
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+			usb3_role_switch: endpoint {
-+				remote-endpoint = <&hd3ss3220_out_ep>;
-+			};
-+		};
-+	};
-+};
-+
-+&usbotg2 {
-+	disable-over-current;
-+	dr_mode = "host";
-+	status = "okay";
-+};
-+
-+/* SD-Card */
-+&usdhc2 {
-+	status = "okay";
-+};
--- 
-2.43.0
+Removing an inappropriate comma is ok, but for the rest, is it a
+documented style convention, or gratuitous code churn?
+
+> 
+> [1] https://b4.docs.kernel.org/en/latest/contributor/prep.html#what-if-the-series-only-has-a-single-patch
 
 
