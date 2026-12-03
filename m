@@ -2,77 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D67C606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 04:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8324A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 04:11:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Azn9uZB6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vM7zwEm6;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ccKCl2st
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4RJfsm88h0nniI2ghTHJrIJBES2rSiWj61miqGICoq8=; b=Azn9uZB6FvyyHTnVu4CdcteI3F
-	SI8Z7v3vkooif8dWSxDCH/bJcwA6lLmRBhMTjrCnR+VCoUhH0rWxvLPzWGFBo5pcmBvvlhqQ+aqEG
-	F2rnEsr6g9CDUdnzTzNR3PQryWxeFCM3NImvZtsrcL3KMFdoOjWoCzxsSeC9QQ0iT/Wx9WYRQqcSs
-	ezqujomk9oIqBH/IFNkzCD/Z4xanFydC8TWvvgvd0C8j3NXNiPIK794UmBWTGJcNpp1FE+b0TnNXR
-	YYdCWbmuWw7dAAMkG6sm031zEARSbalJMYc8GjOQpFu/bNyngYec7Z6sSZJc9YeesuFCnrDeNeCz9
-	WJy3QqgA==;
+	bh=I+3bVyOmiWxQhG4ZNFXShBUile03XnuYdFwVmvpvaig=; b=vM7zwEm6sfQdM2SArfPBQWlNDe
+	P9fvg146lhk3+QkaDAoA2MdCoBHCYPU4lHp9NwynnzGVcJnWyznyNv/AVx5oMaDjczLL4fbaBsdv/
+	plYDVp5PYo7cDHqxN5vrJeZUN3alERvJSqMVcKJAcZDE6TFB5UMwvxwLWqZSVXMIMab2ol20keClz
+	eoPi5G6awi6zLRtwAWMKORRSGPsH+I+n3y3x/NuA698vL+5LdNYfMgt0SVBiKXjwYWdg5nGzLFQBg
+	kKzIwSRZ8vsGpIk0q9qgFoKDtw3IQZkHRsTtm4c9xyQ172bFQE02Poleh5+c4fZAW7Ho8elhbCkri
+	KWB6Tabw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYy5a-0000000DTX8-0LdU;
-	Thu, 03 Dec 2026 04:06:34 +0000
-Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
+	id 1xYyA4-0000000DU5s-22V2;
+	Thu, 03 Dec 2026 04:11:12 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYy5R-0000000DTVp-2ajB;
-	Thu, 03 Dec 2026 04:06:31 +0000
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAAXIpO56hBr1wFGAg--.2146S2;
-	Thu, 03 Dec 2026 12:06:17 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jorge Ramirez-Ortiz <jorge.ramirez-ortiz@linaro.org>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] mtd: nand: mtk-ecc: drop inline from mtk_ecc_wait_idle()
-Date: Thu,  3 Dec 2026 12:06:15 +0800
-Message-ID: <20261203040615.73775-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
+	id 1xYy9z-0000000DU4r-0xW9
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 04:11:11 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WYrTmFYiTGAdosVrwFiy8SVfsAGa6dhjobUkGd9muqVVqFdYhRxbrAqcPEB79ecB8oA0cD4gXwEkmH2QwBCgOCIjaaDQHmMvhh7vhaFYkY+qdmyr2Hh/PrKT/AFxu08xKZivc0bl6NBA3AuzENEy13+C0ajHCz+1zY3LZ8MxzTQ7j5uJlFFxneFeDVtPHSfnUTr3UxvB9y6lJV++CZfGVKDQf8li7sQI/ixs0jPfVqPNDGFLIB7hpDql3AJQSKg93hCnQ2l6BBsIkvy70r/hHeb1detTd9FCwmZ+029pZsYGQQRbfUc0VIX752jCm+9ExIGyOcwLIDSoJi9/SI4TAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=I+3bVyOmiWxQhG4ZNFXShBUile03XnuYdFwVmvpvaig=;
+ b=KvsMjbhvA1IqWZ043M4fhEDqRodE1yUXV+I3VKVcW29J5VL4pecmYafiocrigNuxCM80CMe+NSMjY+EE+eBjWXvIcINPDjz1pt0BQ1R8BvGlDrpdYtLwXRqKoNlVkIK+bk8M4vdJZjtUIMkl+qNFDRasqEKidaeMUTf48c3pem3UHePhN970+Yq1h2aeGMUZw0Ji+AWA6uE0HqvxL6BiECETboxcSgZ2/Y5P/3wk1+GcxjcDCsdE5A4rTbPmRMl5NJGoDgSo0DJtzYW5fK1Y6sT6pBI6x7Un+8I4T3SaKGhAxzXqPvKQeu6tqJRMIJN8c6tfLVaPIMqkXLDSnhk6pQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=I+3bVyOmiWxQhG4ZNFXShBUile03XnuYdFwVmvpvaig=;
+ b=ccKCl2st4E0or/aE4hdpx/rSTU2c1I5J/+d2IWOWimD1raRJ2fsiKFHt0hv7FiNBlV1+jZfGF0/aCALqMpsKKLTsrytEwYkjxcEthlxiYx7sRBn/wPEgn776Ftp+ujp9VjeWEnflB8f9c4Z2uoZO0PI5/b3lWgL5s79GUrJ1mZQ8a0NdXvJ2Tc9nRx1WvAB7+3HXNMn+EMKH5X3NhhXFCOKyDlKXi1SEY6AjzQy45KEGDKQgJjQ388EkGS6042Ohd3UDLohfn8NEafqBUs4puo9wz1y4xNEL64fGUToPSYnqjChQQfbXiVY5uug4T81BLobSzzu8ZTY/YyltlFCVug==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB11820.eurprd04.prod.outlook.com (2603:10a6:800:2ed::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 04:10:58 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 04:10:58 +0000
+Date: Wed, 2 Dec 2026 22:10:47 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Haibo Chen <haibo.chen@nxp.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Shawn Guo <shawn.guo@linaro.org>, linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 06/12] pinctrl: imx: Serialise MMIO register updates with
+ a spinlock
+Message-ID: <axDrx00MEcz7eHLT@SMW015318>
+References: <cover.1796203691.git.lee@kernel.org>
+ <a73c02be436c1c088b4bf24ee6f9aa15f9ddd55b.1796203691.git.lee@kernel.org>
+ <axBTywUUsbwbDrem@SMW015318>
+ <20261202200844.GE98551@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202200844.GE98551@kernel.org>
+X-ClientProxiedBy: CPBP307CA0009.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::12) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: rQCowAAXIpO56hBr1wFGAg--.2146S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7XryUKF1kCF1fuw13Gr1kAFb_yoWDKrc_ur
-	1SgrW0kF1UCrs7KF1Skw1fZFWY9340gFy0qFyqq34av39xt3s7C34kWrnxJF4DCr409rs8
-	Cw1UZa4Iywn7ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbakFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
-	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
-	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
-	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6r
-	yUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j
-	6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJb
-	IYCTnIWIevJa73UjIFyTuYvjfU5byZUUUUU
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11820:EE_
+X-MS-Office365-Filtering-Correlation-Id: d611ecc3-a0c5-4aba-92ce-08df50f36f45
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|10067099003|56012099006|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|5023799004|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: qZX7SpTnEJPd46XQPHpd1GEga8GUFzi4IzUzUalLTPmiYRRmAmmbgWv+GxxkusDgxol99Wbkcp4sYdT0mPvaDUf9vPIGG7hralq8M4EOG17BTkr3+/FzXd84EZCamN84JeX7Zt1rPbQPGKmXMfqNRG3trKc3TemWZWws75pXZ1DxSnYTS1p3leT0TN+Xbps69Dwu5QywUriyHcr8gfTuoxwSNjNKqiRpnh4ZEo0hGQxnqbTap/r3VZJlnNPnSq6ChRKalk5vIKnwpwPXYp3h3kmm6mMYzO9qfYug0mcCnJcMJVXIje4szTXYcrP9rMB7fvNFaAGJpEdWL/kKglwVRDXziZdHMpernxuE0b/J8Zm3rnIx3VfW/moJiE2au+2AJo5TCAtFn02i+DwdCp4Q1I3jnXCj3lPwheaE5yR6Tl9QQDatvuQKKs8dGcCWYx4uKuBtDM0D9GXRI6izugftg9nkpYjPhzMLhybIdT5kKezkVJvxY7yUrNT2I7uip6Unfqe9li3u8Kg+NjCa3a7IRNLwCD4i1EEZCTcaHYh4gHzf9XvXDfftvfRVUDkyqNVzwk/vinQMnyUyNFqyKu7uq8ipG0fIskEo6r2PA9kP5Pec1hCnVdvQunzRTWLZGR3FoddGs3Fn4lHivihEJwZki44hUOtOe1y0PycylpeGqdM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?6gg3hnlNwHnJ2SQ6PbB0MX6gyc9b57ICG/rlpP7DIXRQUOkqSYjiUN5MqGAL?=
+ =?us-ascii?Q?yC0CBkJjawayLUbFXNKOhl3RU82F3DjSpIAnMPeqz3b5lA2yJyTk+5TRM2WE?=
+ =?us-ascii?Q?62W/AYLaC7RDxwRI04RAk2zC91QxCHoI0oXHSqGm1zBTRlcmrmD0SPXg2yIj?=
+ =?us-ascii?Q?Y1edt3Qp5Jye4P7TMAtv7ONwQyWYc/b5b3t+LVmAySL6LfT+CV87huNepEYZ?=
+ =?us-ascii?Q?otbpAKNYYynenSh7DQyiC7VRMpdCUL5MUq2IQLT74FTro4rMEVFI20CGxfPo?=
+ =?us-ascii?Q?LMEAW3JEV7KIwEnv1xfRjAkV/XeyN2NXjqitUzpTAtTFHudUR1FFxp4+hLrf?=
+ =?us-ascii?Q?ZSoRxKSyH8r8gZuDKLL4BvGS53hsBKPYOa2vJucXaymtcFvgKH8XDdnhT0ag?=
+ =?us-ascii?Q?GDU/o2lB9kisHqbCoZElPEZZzcZdXOqqsHh8ZO7V4SyfQqZgOpwEFec4u7oG?=
+ =?us-ascii?Q?QmwaW5qM4GRC0yjrbQoU+LCddroUnPtfZ7QGUl1dbiYHtiUSUOqRuc/qb3fR?=
+ =?us-ascii?Q?MhpiAaqnT46VSo+/Rfnk0Rqi0PZB4MwN5jXpMh93lCVeEE8Kgprjm1+z+oyA?=
+ =?us-ascii?Q?fwSU0luGLkNXOZsGU0GxJQANdvRgdxj/91BqsBnSeYOjS3VhKgluz8w1+9MR?=
+ =?us-ascii?Q?FrW6n2m8EBf/LAVDgSAtwXcZn2VgfEKdbATdv3xKeLdtR0RJU+g5nvYt3Sbm?=
+ =?us-ascii?Q?qruIvffQsBTIPDH6PRbZde8m5hud9BezuOdQ6amPwjgLq63AU4wjDtwJgN+c?=
+ =?us-ascii?Q?AJon26fsWJVXxPY3MtUEBycgF7f5uskvX0l2kV6b0ZCywzvDwXlUAQaDaoNK?=
+ =?us-ascii?Q?xsbWF419r9EeqiAJ7GtOc8rfqXEJNqCO1J2ydDul7HYTcq6gAbTGRsL8alRm?=
+ =?us-ascii?Q?qwunHNi086py4lhekKcUbyQIzb5b+cth0ZoFL8+dwvV94TWaGbFuwS9+sSV1?=
+ =?us-ascii?Q?YVwliRVcIk00Po0+LY2ao0adxBjBHUmF6Wl3s1c5Xw0eSYUUpKxLF7pj33yP?=
+ =?us-ascii?Q?NYSigi6/neuSWEq74nw5dA4IcNf1kkUYOJcs/BWukjgdqZEOgDPdke5bCSoO?=
+ =?us-ascii?Q?gc1qc9J61VgK8L+UVHF5o2720ioG5+36seux6oS1uUp/VAAYnzclAMzoPSDf?=
+ =?us-ascii?Q?j+vvK56QZjSqkpt7EQZaWwINScNgujKf45LFlmkJmZqJxb7LplidlI2ihtQv?=
+ =?us-ascii?Q?fEAMzEe1D2kwaSEaxkJDLyUZ3+Zz82Drq6+x10KtUdg1OFpnYzjvx/Hiquci?=
+ =?us-ascii?Q?UWUl7r5JfFbQnjtZt2SlQ9eFfCxRyUu9YjPRMvFNWw7q4mBVWUbDtd+jl2TI?=
+ =?us-ascii?Q?roP/hnCY2+Ik0OkhE3w1JjNxdk4BbNAAjmNeNKF/5sPlG0nzn1njRLAXNwnu?=
+ =?us-ascii?Q?la8BQKK8DeIQMD3TBexAhjcDdbjgsBzHzUO2Qmk+XRnW/yyavjUK/CFmjhXS?=
+ =?us-ascii?Q?0ghZbP+HGZsEZItS661S4C+gKhRfd7NcduroyyQOeNp56pzurZRCTigj724N?=
+ =?us-ascii?Q?pUEk41LdAUNMRcD6TYtYyYF2RPVZt0Y0rgwvNIi5CMLerXUHdDVLkim9aSki?=
+ =?us-ascii?Q?m6Ny0ckys7teVbTEx0g11AvSuPvBOSNcekGdSo+cl2nGKBzLbW80QjEFw+9T?=
+ =?us-ascii?Q?LtFnD0f+pSiGwE+ENCj1bQynBSlBe0je8h1oZ4yPCioSN4r5IStUSF0lnIEE?=
+ =?us-ascii?Q?qOUKWf+gINF74HjMIVh2R08KGXDOjcNFCqmDkXsV+CVzL5fwdirI6nwrLcPA?=
+ =?us-ascii?Q?QDstptcFmUV5n2tws/StXksQa8sMBZH9ag/Zl4vEFh5yarXqAiO/?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d611ecc3-a0c5-4aba-92ce-08df50f36f45
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 04:10:58.6278
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iayDuiyhVzn7biRp6ZyybLX9keWcYcalT5EppcvLPCn5sEOBR8q1VGycAw4FwNVvc3/ZIVx9IgREaAYc8/Z0hgLsrdmExfL8hI6i+8KoDoOvjyfO4867eY4sOv3iCx5U
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11820
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_200626_369322_21216A39 
-X-CRM114-Status: UNSURE (   8.29  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261202_201109_824794_391609C2 
+X-CRM114-Status: GOOD (  18.12  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,42 +152,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtk_ecc_wait_idle() is local to this translation unit. Drop the
-inline hint and let the compiler decide whether to inline the poll.
+On Wed, Dec 02, 2026 at 08:08:44PM +0000, Lee Jones wrote:
+> > On Wed, Dec 02, 2026 at 09:30:00AM +0000, Lee Jones wrote:
+> > > The pinctrl core does not serialise .set_mux() and .pin_config_set()
+> > > callbacks against one another or against concurrent .set_mux() calls.
+> > > On i.MX platforms that share mux and configuration registers via
+> > > SHARE_MUX_CONF_REG or share general-purpose select-input registers,
+> > > concurrent read-modify-write sequences in imx_pmx_set_one_pin_mmio(),
+> > > imx_pinconf_set_mmio(), and the GPIO direction callbacks can race and
+> > > overwrite each other's updates.
+> > >
+> > > Add a raw_spinlock_t to struct imx_pinctrl and hold it across MMIO
+> >
+> > why choose raw_spinlock_t instead of spinlock_t?
+>
+> Thanks for the interest and the question, Frank.
+>
+> A regular 'spinlock_t' becomes a sleeping rt_mutex under PREEMPT_RT.
+>
+> Whilst standard pinctrl state transitions like pinctrl_select_state()
+> occur in process context, the '.gpio_set_direction' callback is also
+> wired into the pinctrl ops and shares this lock.
+>
+> Moreover, pinctrl state switches can be invoked from low-level PM and
+> idle paths where sleeping is not allowed and 'raw_spinlock_t' is the
+> standard choice across pinctrl drivers for short MMIO register
+> read-modify-write.
+>
+> If someone can confirm that none of the i.MX call paths can ever be
+> reached from atomic or non-sleepable contexts (even under PREEMPT_RT),
+> we could downgrade this to 'spinlock_t', otherwise 'raw_spinlock_t' is
+> the safer option for a few-instruction MMIO critical section.
 
-Suggested-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
----
-Follow-up to Miquel's request after the idle-timeout fix:
-https://lore-kernel.gnuweeb.org/linux-mtd/87se6dmjrx.fsf@bootlin.com/
-Patch preparation and review: Codex (Assisted-by: gpt 5).
+Thanks!
 
- drivers/mtd/nand/ecc-mtk.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-diff --git a/drivers/mtd/nand/ecc-mtk.c b/drivers/mtd/nand/ecc-mtk.c
-index f26097dab049..b6ecc95185ee 100644
---- a/drivers/mtd/nand/ecc-mtk.c
-+++ b/drivers/mtd/nand/ecc-mtk.c
-@@ -123,8 +123,7 @@
- 	[ECC_DECIRQ_STA] =      0x144,
- };
- 
--static inline int mtk_ecc_wait_idle(struct mtk_ecc *ecc,
--				    enum mtk_ecc_operation op)
-+static int mtk_ecc_wait_idle(struct mtk_ecc *ecc, enum mtk_ecc_operation op)
- {
- 	struct device *dev = ecc->dev;
- 	u32 val;
-
-base-commit: b3b86fbd14b98c6a1786308ba0ecd666827dcb0e
-
+>
+> --
+> Lee Jones
 
