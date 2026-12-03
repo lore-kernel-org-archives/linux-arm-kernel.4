@@ -2,108 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22B5606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65376606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bdtDHtSU;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjV7CwOp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tebjLQ+Q;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=; b=bdtDHtSUP2uuH8
-	hGjQ4y8I/ESHdCIgd1tD9ISt6SRwSdSGP/z7iBYJbANd3+0LzOnQBjZ/SLQ/0InBb0ZMKpl94dqtt
-	zYj8ZNRhO4c/MTPcheCpCCXBRn3ftMT8LZgCr/W/BW5lisFTtueV2q0hRkfJc3/kzeRz2GUAXzUVP
-	XjfQmHiRMzEXYn1x5wBK2OATEG4CGFrRExJGlxAdAr9i3r2CCgsoDS4r1KB+7ntuRX1esICBN6Y2i
-	o6HP8/nnivmaJLtu7zNg6R1IwuhfsWv9AbBzh/1B1BH6smGN/HIVbfbq3+TiLYNiY+sbY91dOB59B
-	8NuCm0fLSaCy6Qsb1e8g==;
+	List-Owner; bh=77qCDvzQ4+32n4FI+YA66PMAUhT7x2dkE14Vh1MozsI=; b=tebjLQ+QibB9oM
+	npNWjisWkjA8pvWtssoQyPvymHAo7iIanKjSUYRAGTl0+HZb1VvxzbNBlQc2A3Yk5VFOzUPwVD4zS
+	mtH4rl1KfGJftIvaUJlqlvfA+w6Uxtcw8blX8WxLhnZRS5RP5UqtpTkuYkgQKYnIyLvPj5Wz2aSon
+	B0w7g2kY4NR2lCDTgl+Yuk+SvuuwpSUEuPFe4Rkm2HZXBmIpAZMhI18znICUsjVfB2MKiCMKbDeE5
+	JG1nWzc0SKe80JVZDybV9ZsVdVYwyXNdkvUqxyhrGhAt5F5dHQwJff7YPiYZ2jU3WBV01iplwvEVm
+	FalwOWBloCdD8KC23E9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9Bj-0000000FD0a-1HyN;
-	Thu, 03 Dec 2026 15:57:39 +0000
-Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ9Be-0000000FCyo-0liK
+	id 1xZ9D8-0000000FDMA-3H2R;
+	Thu, 03 Dec 2026 15:59:06 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ9D5-0000000FDLb-3eV2
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:57:37 +0000
-Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so16000628a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:57:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796313452; x=1796918252; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
-        b=jjV7CwOp4kzjxz+GkUEFFeHNVwzg0TP06jenyoOx7uqO43MtQ6sogx24M+fOQOwLBJ
-         1ClNgRoOLAr8iRSOA38G4U3eka4HVoa6vP/uhTU104V/BD4Q+iow9L8Td4RklB6tRZAE
-         he+SlcsafvEF6zFOw1EZQ2n1Afa5L51HxgfRqo5nqbJmISW4bngbNuyJrntmJuoeqGJ7
-         VW8PpO7F6tVYjTLgS9RtBXOW/TOFVpEVjkvXNQxXpSqhOoG6FkaootHssAcU2aNFuoyg
-         6xmqV5O76UZUBYbGfSSe2SGrlYm2Fv2QZg8/p1d9XyfYY5YolLNlwWogU8E3rz6V1fUE
-         sXkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313452; x=1796918252;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bq2g9v/f7ZfCZIE+WRUM7Jeo+NW9QM3QQWul+TDVaBw=;
-        b=QMBVPyLHOx9CmuK3r7N0CEBLG1Jz1HeWLVWdro6SJiOUuxWmMEIjQlsPisXeSqj81o
-         GHAxnrrTr4gn7Gq2AFvoTAJmbb7glcRC63Sb93kT+x1ZatJ0zrkxHCxJoAOTLwuNXONl
-         LsymQoYWbzo+aXuaLHRdKbKAEveUq4zEcKkbZylri7Nytvc6TdzB0wrIcPH06p50vET/
-         jY8Lao37w0izo/WnR1aYU7uLui0/rfIEUBhhsBE1Okj8jkL+l6VylEZaSSNcwkw7FyY0
-         hGF+og1P2SiGkCV6NYB87mP17grFDaiiVy5Y4w6vXA+Ah0xZDIxa45b7ZG2kRFJeMrgP
-         qy+w==
-X-Forwarded-Encrypted: i=1; AL+hErE6nGn+TGxt5njDpbwJhfCJ7LvwXV+5uRBFn2Jr7zImTJ8f8BrygMXMzhI8r3GP0gzMX1S+GTfSetLdzXeLjzAP@lists.infradead.org
-X-Gm-Message-State: APuU4Z+7w9+aDURrp63clvWiazLqmJKImIUV2a4IhLw9OBOGRSgEBrcw
-	o8V3ryXxtPQVuzE7JMRrC5FYnmgrmQa0NUvz6IxG92XqZl2ZeH8gCs9d
-X-Gm-Gg: AZFdTZeDZb3VAKxHtzhyc1BlgBga6/QBcXP1bAdYCxgQOpBvanZsmOW9FJO1bdFu+8l
-	MR5ECwhJpfccKer4dNCd1lWVDoj8GmmclSonIvIrCIASZ/gRpWxuL28+r57tx1F/M1VgIOeReb+
-	OXiU76YQTdQayiAdlaeVVvr7P7tupz90CPWrwFUKBs29eAhlOimCSw+4N2FvbE6Z/IIPVAXBgMx
-	0ANGgT1r+Ff4hoFi++02Lrcuf3RYy8y4ersXTkSsG6fe3KSUeQ+xeFbKVaN9E63VZttvmWz+8OD
-	x7v6MHfIQ72jOLjD21BQyHyzUO12z+HzlO+rrV5fpRf1XkhX2UcmEPh9B9da8zWgtpR3tr5hkaS
-	7eFxgdqimkjNKPSfojx0AZylC3dGT4u8ogk2Nw2WLcF8qQgmYIKwrdsujYXnqWGUA5jYd7dlhmj
-	LaL/MojH2lpXjLyqD6cByPb6O3HyQQH4WB8/8h0b5Diwx5MzRKihdkj9vQYm4m2fXChNNv5Qk5y
-	MKsOHwDkLbSAYcVH8y/6FYim9x5wboOBXoS6uwvw8sbQ82Cz1VvVfqUneWQQArub08lPPmSWKNA
-	VeNMsqXBKqkrQ6M41GCHlZnou+0Dt+GIGzZD6E4v3mt9bi1za8sS+BrIdmglvy+CScAfGM2afr5
-	vzrniXljNgBTMc07UuPcW8yEKyPI/ZVaM9ev9CTYHkMHm
-X-Received: by 2002:a05:6402:1e90:b0:6b6:8ed8:765a with SMTP id 4fb4d7f45d1cf-6ba37eb79cdmr30419889a12.38.1796313451916;
-        Thu, 03 Dec 2026 07:57:31 -0800 (PST)
-Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:57:31 -0800 (PST)
-From: Jeroen Trappers <jeroen.trappers@gmail.com>
-To: rafael@kernel.org,
-	daniel.lezcano@kernel.org,
-	sven@kernel.org,
-	j@jannau.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: rui.zhang@intel.com,
-	lukasz.luba@arm.com,
-	neal@gompa.dev,
-	towinchenmi@gmail.com,
-	konradybcio@kernel.org,
-	asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] dt-bindings: thermal: Add Apple T7000 die temperature sensors
-Date: Thu,  3 Dec 2026 16:55:58 +0100
-Message-ID: <20261203155600.3911447-2-jeroen.trappers@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
-References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
+	Thu, 03 Dec 2026 15:59:05 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E24AE1477;
+	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 86F693F99C;
+	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796313542; bh=YK1wS9tQaVF2cAVCPoDryvY5pGg+7J24l3plDfQXV1I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SOCHI8LNyIyMDAX9gF9sJhmonvFJf8mU7VsKROo9Hq2M1Ufafnw9AexDDj8c09BxP
+	 AiIZTmZGRnl065RUp5AP5jWWWRYSXfmNGNAqqqyBiYRrh6Pcwe97PxuVB/cbN5l40M
+	 stdm0C+in+mEJWnb0sT7PUtRmISvaoGcYV0Ogbw0=
+Message-ID: <143a6606-266c-4778-ae21-4289054d2e40@arm.com>
+Date: Thu, 3 Dec 2026 16:58:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org,
+ Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
+ Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
+ Lukas Schmid <lukas.schmid@netcube.li>,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ Norman Herms <dockseed@proton.me>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
+ <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
+ <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_075734_249372_6B166536 
-X-CRM114-Status: GOOD (  16.36  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_075903_989307_264CC3B6 
+X-CRM114-Status: GOOD (  29.08  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,119 +80,298 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
-nodes of Apple's device tree: two in the power manager, sharing one
-register page, and three in the CPU complex (TCC), sharing a second
-page. Describe them as one thermal sensor whose cell is Apple's
-tempsensor index; the TCC page is optional.
+Hi Chen-Yu,
 
-The binding was drafted with an LLM coding assistant and reviewed by me.
+thanks for devoting some of your precious time on this!
 
-Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
----
- .../bindings/thermal/apple,t7000-thermal.yaml | 65 +++++++++++++++++++
- MAINTAINERS                                   |  7 ++
- 2 files changed, 72 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
+On 12/3/26 16:30, Chen-Yu Tsai wrote:
+> On Fri, Nov 27, 2026 at 5:36 AM Enzo Adriano
+> <enzo.adriano.code@gmail.com> wrote:
+>>
+>> From: Andre Przywara <andre.przywara@arm.com>
+>>
+>> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+>> SoC. It features:
+>>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>>    - 2-16 GiB LPDDR5 DRAM
+>>    - AXP318W PMIC
+>>    - eMMC and UFS socket
+>>    - single lane PCIe 3.0 via FPC connector
+>>    - microSD card slot
+>>    - bootable SPI NOR flash
+>>    - HDMI 2.0 and MIPI-DSI connector
+>>    - MIPI-CSI camera connector
+>>    - GBit Ethernet socket, with optional POE support
+>>    - unknown Bluetooth and WiFi
+>>    - USB-C 2.0 OTG port (also primary power supply)
+>>    - USB-A 3.1 host port
+>>    - 3* USB-A 2.0 host ports (via hub)
+>>    - 40 pin GPIO connector
+>>
+>> Add initial support for the peripherals we have DT bindings for so far,
+>> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+>> The PMIC rails assignment has been determined by the schematic.
+>>
+>> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+>> ---
+>> Changes since the DT series v5:
+>> - Add Andre's posted Cubie A7A board patch. It now gets its R-I2C1
+>>    pin group from the common DTSI. The board DTS is identical to the
+>>    posted version. The Makefile context includes the A7Z entry.
+>>
+>> Link: https://lore.kernel.org/r/20261126172253.1097838-3-andre.przywara@arm.com
+>>
+>>   arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>>   .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++++++++++
+>>   2 files changed, 386 insertions(+)
+>>   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>>
+>> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
+>> index 62fab1d727d0..cdeb966031ee 100644
+>> --- a/arch/arm64/boot/dts/allwinner/Makefile
+>> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+>> @@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
+>> +dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
+>>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
+>> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>> new file mode 100644
+>> index 000000000000..9017cadf6c6a
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+>> @@ -0,0 +1,385 @@
+>> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+>> +/*
+>> + * Copyright (c) 2026 Arm Ltd.
+>> + */
+>> +
+>> +/dts-v1/;
+>> +
+>> +#include "sun60i-a733.dtsi"
+>> +
+>> +#include <dt-bindings/gpio/gpio.h>
+>> +#include <dt-bindings/leds/common.h>
+>> +
+>> +/ {
+>> +       model = "Radxa Cubie A7A";
+>> +       compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
+>> +
+>> +       aliases {
+>> +               serial0 = &uart0;
+>> +       };
+>> +
+>> +       chosen {
+>> +               stdout-path = "serial0:115200n8";
+>> +       };
+>> +
+>> +       leds {
+>> +               compatible = "gpio-leds";
+>> +
+>> +               power-led {
+>> +                       function = LED_FUNCTION_POWER;
+>> +                       color = <LED_COLOR_ID_GREEN>;
+>> +                       /*
+>> +                        * The LED is connected between VCC and GND, so it
+>> +                        * turns on as soon as the board gets power. But a
+>> +                        * transistor allows to pull down the anode to GND,
+>> +                        * so the LED can be turned off.
+>> +                        */
+>> +                       gpios = <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
+>> +                       default-state = "on";
+>> +               };
+>> +
+>> +               status-led {
+>> +                       function = LED_FUNCTION_STATUS;
+>> +                       color = <LED_COLOR_ID_BLUE>;
+>> +                       gpios = <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 */
+>> +               };
+>> +       };
+>> +
+>> +       osc32k: osc32k-clk {
+> 
+> Name needs to be changed to match the current expected pattern, and
+> then the node moved accordingly.
 
-diff --git a/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
-new file mode 100644
-index 000000000000..c5418ba9697b
---- /dev/null
-+++ b/Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
-@@ -0,0 +1,65 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/thermal/apple,t7000-thermal.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Apple T7000 (A8) die temperature sensors
-+
-+maintainers:
-+  - Jeroen Trappers <jeroen.trappers@gmail.com>
-+
-+description:
-+  The Apple A8 (T7000) has five die temperature sensors, the tempsensor0..4
-+  nodes of Apple's device tree. Two are in the power manager and share one
-+  register page; three are in the CPU complex (TCC) and share a second page.
-+  Each sensor accumulates samples between a start and a freeze of its
-+  control register; the result is a signed fixed-point temperature in
-+  degrees Celsius, converted with the calibration the boot chain programs.
-+
-+$ref: thermal-sensor.yaml#
-+
-+properties:
-+  compatible:
-+    const: apple,t7000-thermal
-+
-+  reg:
-+    minItems: 1
-+    items:
-+      - description: power manager (SOC) sensor page
-+      - description: CPU complex (TCC) sensor page
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: soc
-+      - const: tcc
-+
-+  "#thermal-sensor-cells":
-+    const: 1
-+    description: |
-+      The sensor ID, Apple's tempsensor index:
-+        0 = power manager (SOC) sensor 0
-+        1 = power manager (SOC) sensor 1
-+        2 = CPU complex (TCC) sensor 0
-+        3 = CPU complex (TCC) sensor 1
-+        4 = CPU complex (TCC) sensor 2
-+      IDs 2 to 4 need the "tcc" page.
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - "#thermal-sensor-cells"
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    thermal-sensor@e02b000 {
-+        compatible = "apple,t7000-thermal";
-+        reg = <0x0e02b000 0x1000>,
-+              <0x02230000 0x1000>;
-+        reg-names = "soc", "tcc";
-+        #thermal-sensor-cells = <1>;
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..667f9f37b824 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2140,6 +2140,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Odd fixes
- F:	drivers/hwmon/applesmc.c
- 
-+APPLE T7000 THERMAL DRIVER
-+M:	Jeroen Trappers <jeroen.trappers@gmail.com>
-+L:	asahi@lists.linux.dev
-+L:	linux-pm@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
-+
- APPLETALK NETWORK LAYER
- L:	netdev@vger.kernel.org
- S:	Obsolete
--- 
-2.47.3
+Sure, Enzo did this already (at least the rename).
 
+> 
+>> +               compatible = "fixed-clock";
+>> +               #clock-cells = <0>;
+>> +               clock-frequency = <32768>;
+>> +       };
+>> +
+>> +       /* discrete SY8089A DC/DC step-down regulator */
+>> +       reg_vcc2v4: regulator-2v4 {
+>> +               compatible = "regulator-fixed";
+>> +               regulator-name = "ldo-input";
+>> +               regulator-min-microvolt = <2400000>;
+>> +               regulator-max-microvolt = <2400000>;
+>> +               regulator-always-on;
+> 
+> regulator-always-on on an uncontrollable fixed regulator can be dropped.
+> 
+>> +               vin-supply = <&reg_vcc5v>;
+>> +       };
+>> +
+>> +       /* board wide 5V supply from the USB-C connector */
+>> +       reg_vcc5v: regulator-5v {
+>> +               compatible = "regulator-fixed";
+>> +               regulator-name = "vcc-5v";
+>> +               regulator-min-microvolt = <5000000>;
+>> +               regulator-max-microvolt = <5000000>;
+>> +               regulator-always-on;
+> 
+> Same here.
+> 
+> [...]
+> 
+>> +&mmc0 {
+>> +       bus-width = <4>;
+>> +       cap-sd-highspeed;
+>> +       cap-mmc-highspeed;
+>> +       cap-sdio-irq;
+> 
+> No SDIO.
+> 
+>> +       cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
+>> +       disable-wp;
+>> +       vmmc-supply = <&reg_swout2>;
+>> +       status = "okay";
+>> +};
+>> +
+>> +&hosc {
+>> +       clock-frequency = <26000000>;
+>> +};
+> 
+> References by label should be ordered by the label name. So this goes above
+> &i2c0.
+
+Ah yes, this got renamed, and I missed moving it.
+
+>> +
+>> +&pio {
+>> +       vcc-pb-supply = <&reg_swout2>;  // via VCC-IO
+> 
+> Use C style (/* ... */) comments.
+> 
+>> +       vcc-pc-supply = <&reg_cldo5>;
+>> +       vcc-pd-supply = <&reg_swout1>;
+>> +       vcc-pe-supply = <&reg_bldo1>;
+>> +       vcc-pf-supply = <&reg_swout2>;  // via VCC-IO
+> 
+> Same here.
+> 
+>> +       vcc-pg-supply = <&reg_aldo1>;
+>> +       vcc-ph-supply = <&reg_swout2>;  // via VCC-IO
+> 
+> And here.
+
+Ack.
+
+> 
+>> +       vcc-pj-supply = <&reg_swout1>;
+>> +       vcc-pk-supply = <&reg_aldo1>;
+>> +};
+>> +
+>> +&r_i2c0 {
+>> +       pinctrl-names = "default";
+>> +       pinctrl-0 = <&r_i2c0_pl_pins>;
+>> +       status = "okay";
+>> +
+>> +       axp318w: pmic@36 {
+>> +               compatible = "x-powers,axp318w";
+>> +               reg = <0x36>;
+> 
+>> +               interrupt-parent = <&nmi_intc>;
+>> +               interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+> 
+> Use interrupts-extended.
+
+Will do.
+
+> 
+>> +               interrupt-controller;
+>> +               #interrupt-cells = <1>;
+>> +
+> 
+> Drop the empty line.
+
+Oh yeah, copy & pasted ...
+
+> 
+>> +               aldo156in-supply = <&reg_vcc5v>;
+>> +               aldo234in-supply = <&reg_aldo1>;
+>> +               bldoin-supply = <&reg_vcc2v4>;
+>> +               cldoin-supply = <&reg_vcc2v4>;
+>> +               dldoin-supply = <&reg_vcc5v>;
+>> +               eldoin-supply = <&reg_dcdc9>;
+>> +               ips-supply = <&reg_vcc5v>;
+>> +               vin19-supply = <&reg_vcc5v>;
+>> +               vin23-supply = <&reg_vcc5v>;
+>> +               vin45-supply = <&reg_vcc5v>;
+>> +               vin678-supply = <&reg_vcc5v>;
+>> +
+>> +               regulators {
+>> +                       reg_dcdc1: dcdc1 {
+>> +                               /* VCC3V3 on GPIO connector and power LED */
+>> +                               regulator-name = "vcc-wifi-hub-pci-gpio-led";
+>> +                               regulator-min-microvolt = <3300000>;
+>> +                               regulator-max-microvolt = <3300000>;
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       reg_dcdc2: dcdc2 {
+>> +                               regulator-name = "vdd-sys-dram-ve-combo";
+>> +                               regulator-min-microvolt = <800000>;
+>> +                               regulator-max-microvolt = <800000>;
+>> +                               regulator-always-on;
+>> +                       };
+> 
+> Child nodes should be in alphabetical order when there are no addresses
+> involved. I know we didn't do this in the past, but the coding style
+> says so. So please fix the order of all the regulator nodes.
+
+Uh, OK.
+
+> [...]
+> 
+>> +                       reg_swout2: swout2 {
+>> +                               /* SoC VCC-IO and USB 3.3V supply #2 */
+>> +                               regulator-name = "vcc-io-sd-emmc-ph-usb";
+> 
+> [...]
+> 
+>> +&r_i2c1 {
+>> +       pinctrl-names = "default";
+>> +       pinctrl-0 = <&r_i2c1_pl_pins>;
+>> +       status = "okay";
+>> +
+>> +       rtc@51 {
+>> +               compatible = "haoyu,hym8563";
+>> +               reg = <0x51>;
+>> +               #clock-cells = <0>;
+>> +               interrupt-parent = <&r_pio>;
+>> +               interrupts = <0 3 IRQ_TYPE_EDGE_FALLING>;       /* PL3 */
+> 
+> Should be IRQ_TYPE_LEVEL_LOW. And please switch to interrupts-extended.
+
+Ah, good point. There are examples with both trigger types in the tree, 
+and I just copied from the wrong one. I just checked the datasheet, the 
+description in there reads like level triggered indeed (write-to-clear).
+
+Thanks,
+Andre
 
