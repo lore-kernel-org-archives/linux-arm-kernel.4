@@ -2,74 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DD2606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:01:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DC2606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:03:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ypHF5czJ;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ajC06Mby
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KSczXHzP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNxLK0og
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aFu0UmYQXUJe2HFrol27ke31atGCVCSLivACaiSCf3w=; b=ypHF5czJD2mK8v
-	3Vm4/qvsCPqwbtcafJXaQdhsOWDE4+5beuv+C/zesRL9JAIPU2VlkzQcIEc9avyTOLPuGF66cVgdv
-	qH7iRf+WQj6HqHta2hqjSLXHShGNt977/UTdmIfc5utk8YAqeJOMJzxYMqT3yWDvLBj21wgiiFJjH
-	MxotQZ8jHIkf57BWUFR4BlExu7HJJ5/9r0SobFBYbeClCN0D4lK0XKKg22KWsd7e4s39rnWedlcUo
-	dRDsMhrFeRKPkw52+6Q1UcKDqAgxmLsXLSRmV8TOITrZxueQJ5dWzbfKV1YCczznhuaAoijbg7MEw
-	58sDKlaAdIoaeetA0VHA==;
+	List-Owner; bh=FvDeJ+6defYpa0/D3AISlNZd/5PRkTElYx0FjJ6EI64=; b=KSczXHzPiscZjn
+	IFG45ePFiSCysk5nhMRXRJhBC6OtsCxS5LwIkPdp3V7lnEEqgt7m/nAVjjTBi5WlEGFzjjPeLNgyb
+	hD2mxnRcVxUGlZZc1gxTXgyAD6GuwnFoh90Vx8/EU0bgFyrml2F8NQkXkXle91GDxrmUMtzhboe20
+	Uh0Npg04drMDMl99hv6IXJFC0kivTXX1KKwAMVH0Y1hY7tqCko6iqX4afDPu8i0MuSHt2zgZJ+PeX
+	k1olsTDWKc+M97w5EnMKi6h1ZqkcQOKFUawCWLNW8XrEMw+2ENA82S5CH2QasX21rbgYiTARyabbo
+	fjnEZM4qbY993JXG+03A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7NF-0000000Er2m-0jed;
-	Thu, 03 Dec 2026 14:01:25 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xZ7PC-0000000ErT2-2OLl;
+	Thu, 03 Dec 2026 14:03:26 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7NC-0000000Er2A-2o3b;
-	Thu, 03 Dec 2026 14:01:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796306480;
-	bh=DLaCEPihY7bZfgAHZNGK+0YZPT3/JEySQovA7wEuwmg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ajC06MbyRDBGCKHF1jErJVEG6xem7001j6EnHlp/JZTtyqEEPMadiati1dur2AXp0
-	 +KW5sDVQ7gbhX1UqsHDprG6KL94r3Gegrrw8HibCuyGs0o/RFtiY4afboZsid0VK55
-	 h0r3sxwK4vGzMxBynYapFPv/tuIuEs6ebhtlFDca5BvETeTTE3kllrtcT0zfacv774
-	 TGN09j9GqYCzmWpenYGVNcT7Tl17iusbZwWHiA4eo4bywDFz3PI/Mz4lSVJTSOugfm
-	 xkt6a/jsl9XNu0PFGTVDEQZzxKkHfGz+HYzcgnWxI76URA/mkF25MFFpbyIm2J0Jah
-	 K1ljBcPCzwWmg==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0393217E0192;
-	Thu, 03 Dec 2026 15:01:19 +0100 (CET)
-Message-ID: <17e4b779-e447-4e99-b7a2-2f7ba63efa4d@collabora.com>
-Date: Thu, 3 Dec 2026 15:01:19 +0100
+	id 1xZ7PB-0000000ErSg-1IM2
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 14:03:25 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 97708624A2;
+	Thu,  3 Dec 2026 14:03:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A70D1F00893;
+	Thu,  3 Dec 2026 14:03:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796306604;
+	bh=FvDeJ+6defYpa0/D3AISlNZd/5PRkTElYx0FjJ6EI64=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=lNxLK0ogG9zHEjQwCsYhqhlRSNreekJ/0YdpObjUILY1gKBvexZXI0uEdNWX+QzPV
+	 EhvepYIJl5CjVgwIcgxgtYWOeDphiadX/F7eQy1eldsvDQLJlLXSsuT9tDh2DpeYz/
+	 62IO+cUyhuuuHPaFhFg7kiNmlFr56P+w7u2w7MbAkj0F8aL5xXMTMChZFjj+CFUZ+P
+	 Da4PI+myNLPjjKMtJetv1VRpDCwUrq2F0QX+jzOg2asE7EbC1nqx662+x0ZMgd9sqt
+	 b+sTBlwIvj1Dwpns0O10DD0MCGW4HHoQGKOwQ+DPKxi53p0sIpz5TdrkZer8T6dBpz
+	 Se977EW9rCnQQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] pinctrl: mediatek: support PCIe on MT8196 pins
- 169-171
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Sean Wang <sean.wang@kernel.org>,
- Linus Walleij <linusw@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-gpio@vger.kernel.org
-References: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261203-mt8196-pcie-pinctrl-v1-0-3ad964dca8a3@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_060122_888830_32FB7F37 
-X-CRM114-Status: UNSURE (   6.71  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH] dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733
+ compatible
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Cc: Ban Tao <fengzheng923@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
+References: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
+Date: Thu, 03 Dec 2026 15:03:20 +0100
+Message-Id: <179630660032.127483.14718749623296498644.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,20 +74,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 14:05, Arnaud Ferraris wrote:
-> Pins 169 to 171 can be used for PCIe port 0 when selecting alternate
-> mode 6, support this configuration as used on the Genio Pro 5100 EVK.
+On 2026-12-02 22:04 +0700, Nguyen Minh Tien wrote:
+> The A733 DMIC uses the register interface supported by the H6 driver.
+> Add its compatible with the H6 fallback. The documented FIFO-status
+> reset value differs from D1, but the H6 driver does not access that
+> status register.
 > 
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+> Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Please organize your work in patchsets targetting the same subsystem.
 
+> ---
+>  .../devicetree/bindings/sound/allwinner,sun50i-h6-dmic.yaml      | 1 +
+>  1 file changed, 1 insertion(+)
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
 
