@@ -2,128 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48456606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62530606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ya3v5R/6;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=T99h5gZv;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=lcuWJx1V
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N58LpYm8;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfP7soxn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:To:References:Message-Id:
+	Content-Transfer-Encoding:Cc:Date:In-Reply-To:From:Subject:Mime-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=Ya3v5R/6GUxN7G
-	Pp/Z7R8aiLbRxJ5v3xanOHYYH1xF3FQp8+gtBu5h4lKbp1jNpsOMtHwHreztyVwJq3YhmtnQkKX3k
-	H/W3RzkMxFFQAOPN018Cz97NPfO7Z6Gs6KuiTZ13qn32DnDHgL1Yqa1Cjgp4aC2u/SNRn2750fubn
-	vWaHo+ykcRH7DTyzzA/+G1Gp3Tt9fPUdSdGxTHTJ9FoVfvrnIUXZeMcl5L9rzZRG/caK78P0rlYFY
-	d9cZ7MsYsOJEM2cG4orXgdJyOJNarNhTsVmRBIu9pBB4SIeqU1zEaJ+ok5mlq/rUC+ZePuwQh7sed
-	pq7kliCivHZCXjm2YGGA==;
+	List-Owner; bh=37L16kTNskixuVmKv9R4wjjzerSn24cmIG6Owcpsc8E=; b=N58LpYm8U4E1f2
+	1ajgEhUthFWNi2dlWnxWA5XbToQ3W1RIybXQdHE1qdn5e+/4xQ+o62Y0wn70IorPM4eFvcPzc1TM3
+	9ZNzy5ou2hUEqb/mYc5AVH6vuEZ7W63D3PO1jDg85uHU9lOvBG76WC1JjbPpW/UQduOS6aSW9qqxG
+	qeEwUpZxf1y5xckcSuW0tdQcqKrD7+FQv+ceE3o+fpZKr0ryZ1317K8QoNUvkvR7B0LmpS8QOfq7c
+	ACs2EZjL9qHu6afP7njrpAZdkhtADHccae5LGLkKgzvrq8BsMmG6/gH00P0sLEq9AZyEoOB8zruew
+	/inKRK6KjfvHIRLU2X8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8A4-0000000F125-2nLV;
-	Thu, 03 Dec 2026 14:51:52 +0000
-Received: from flow-a1-smtp.messagingengine.com ([103.168.172.136])
+	id 1xZ8BC-0000000F1PX-0Q1m;
+	Thu, 03 Dec 2026 14:53:02 +0000
+Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8A1-0000000F0y9-1frK
+	id 1xZ8B9-0000000F1NZ-2c7e
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:51:51 +0000
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id 059DB1380083
-	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 09:51:48 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 09:51:48 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796309507; x=
-	1796313107; bh=6iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=T
-	99h5gZvDMKFyDSSVOFjO8YroZ1wJnkhYsf2Pp3OkYybI5rRIEvDqI5gNjmakgl1a
-	ot/EXNQxtRoN10qqyNRJZMdlTdfVQxNKKNA/7lsyXejI1v33UnILVDiEIHPrsuQE
-	YA5D9F3dIyvgElJMYiI4mNUqpi+6GSfG4MKjtspRU+wQvYgaJ3g/IkzJlwdUhb6c
-	gnlLX1XvtpFkyL8a2kRibhTAtkFteqRvfvwmK/rpwr5bPkNndAvA+vx3Xdns1LwB
-	I6qGtEvEXQ9IPPBYOu2rBdvd9K8WYwVQu5SzMRJqg+oNs2w+ggKDzxdtO0nFWFex
-	qepsx+4CKMlNErKANg2sA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796309507; x=1796313107; bh=6
-	iSBOkTd3kRsaBhBlsHe/Do9/1W5SzZSH4VMwNLzi/k=; b=lcuWJx1V5sYw1BStc
-	+KF7dOD2mEr+/rRRs1AU50BtmUTGmFRSjKvLD471HH+ZzODI/K5I7u31la/OAYIy
-	kAcpZl8/fxhE+U1xs5n0n92xWxCPbhbRYwkDro73PNLZEH15WaSeFI213YnM51jm
-	y25RgqkQxId5/mcG/nSKY5mXzb0Wo8MWGk6JYY9APkh7s8YZ9m29KEMtm473DdTr
-	Si0ZLBPymhkDmuyT5/au2NKHXTVnHnvm+Jpxbffa1Oo4/hH9alL2r3TSGl5Qf/iP
-	mL8pEudjYBzGtTBrAuIGXSa5ylThNu+CQbDKie9yOnbLh3WkBnxbHeEwZ+8h+1rD
-	g87LQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796309507; d=fastmail.com;
-	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:P47RQEaHY/0xv8kaIP0mFqgk2LIjeZak9vg+IayunkYlu4P
-	4QKcQCLxpUd6tQHvaBxu7I97aqySdPaZCZ2bVSfCLyOEjIk33bdFfIVhD8nPJ1I1
-	OQBhJVCu2oqgn5zQ3KXRuIdiNUPxfhvcd0aDuV6YJOg5YsSCXJspabO45cph2Tr8
-	EG1PhIghWIAl7LU/eF+KBWKkrWu5YaqVYx/ZTgZ1KWlYeESoGl58faBV03b9p4mt
-	omx6fZCzl43tgYyMg5sjAni3ZllletCCM1J+pPaUVdRlAHCUTeHoMoWB/vYusckg
-	dwgpYeRYlH+u9SoP5Wy4dCvGGgKqU6S5GPQJrUw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:lqK+n4gjjtyGh4d97wcgbVi/NnMoBhb1cpjIqlk8u9I=:yijIb7/dyNP+5O2Rw6Hio5TH5uw6nAgMFJ1Xd+bbx/A=;
-X-ME-Sender: <xms:A4IRa6ndXVrb0p9brBL5xcFOwPb_es8iDkeQBZrs4cLLOnT3ZlMCUQ>
-    <xme:A4IRa3B-aeUSqQXRQ04hKs9dmLzJn8ESFCxlouo1tLrK5b8-bXP-18OfXKGJK6xBU
-    10v3egFF6zrhqNToUmPScBz7_8frtE7Rah0V2np6sKL7EywjoIEsb94>
-X-ME-Received: <xmr:A4IRa8D9LURODNC8zEdYN3U0GxH_cdFpoCjzfIERTR1coCrtyB7e7l0my1m7Vg>
-X-ME-Proxy-Cause: dmFkZTGPmWBg0R8YX1TPdf9E+2dYnBe7pyKKhlvWVFs86cldsHOABXi63wM8N6IEYbRVlE
-    PLSDMA7+JrWDNMDGcleLRFmukyGQBNLI7gohEw4teQf8Rjjvp1xNId0Ps2bE9YRqGw0ADL
-    1AZNjADn6OnZbuQRXTkIw2N65/lEJgKaQtDD1qJog4h8c2AUFGXgGy3NLGKUZCFC2CdYbm
-    g7914beRR4fLIWdWDaBxaX+4IdQbtqJRMI1b3zWBbkxrOIfsniYpYVoGP7oC/oyO3i3iw7
-    bHNVdKu6ktgHwL2yQhhCEGc68QgHDwuDQclUM1E8oPFtv8cYfBHh7umpgMVqyagJ1DJLp+
-    zQ5CS9chc52XV6kuaQ0y7Wmu2Dgj4XsckKe/Cwye2O+/3IpiPFkGTM4xbVHHw7p3ksODNx
-    bB0ZfqiQ4n+YJgxZkNxWqrCRbXDb55ekUCLo9Woa5DkbtnayGqHxLVEoYbuKZrxKesY9l5
-    mMaYEjUojZKlE96o6Cl1ZlnQtmgTxwPVR3WbBT4xsUAhDcGIp75m6nZsqsBiPmkNFY+QtY
-    xZT6TzMbjuUHpnunQXV6KJLSn+N53gW23f5s17jLRflLRpps/eLaRBH300g5vQFDEbpb0K
-    1QetbG3/jnFZnqUXNAJKnmcjfT78Un4MEU4EsHl6oxhNHeT6tLdZkd+kV84Q
-X-ME-Proxy: <xmx:A4IRa-HJrWS7OzDq8V2Z9EU6hr3vlkAKuPm698FdgDvW2ooRAnZzSQ>
-    <xmx:A4IRaz6uRh3-AA2FgwP513HzetHfMJqDklGBU73ifwj9UmjFLaSqxQ>
-    <xmx:A4IRa1RkrJ2LvH1WXGL-GnZ9ARaRS_e0Fc1HVi56UHgrDHqyeswixg>
-    <xmx:A4IRa-7AtZz63ONWEbZd8LDjqYZuFk8g1KCNQhfvKDC31HHkghw_lw>
-    <xmx:A4IRaw0eOfdlLDfQvNwyn0o4fPYp_6NBZezupYlBY_6bSuJfRpPdsaa6>
-Feedback-ID: i7c6e4a98:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 09:51:42 -0500 (EST)
-From: Evan Zane <evan.zean@fastmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Evan Zane <evan.zean@fastmail.com>
-Subject: [RFC PATCH v2 4/4] arm: dts: novatek: Add NT98566 EVB 2V3
-Date: Thu,  3 Dec 2026 14:49:51 +0000
-Message-ID: <c25aed149a22218cd61c6d28b6559cb67145f8d5.1796308246.git.evan.zean@fastmail.com>
-In-Reply-To: <cover.1796308246.git.evan.zean@fastmail.com>
-References: <cover.1796308246.git.evan.zean@fastmail.com>
+	Thu, 03 Dec 2026 14:53:00 +0000
+Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8a070781f63so6925484b3a.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 06:52:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796309579; x=1796914379; darn=lists.infradead.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=37L16kTNskixuVmKv9R4wjjzerSn24cmIG6Owcpsc8E=;
+        b=FfP7soxn+ZdjqFg67GGmvGQ7gG1YgJEnrvrtyM/0YBQQGc+XMFzpINbZNKqLDjP2kn
+         IWSxGHKF4nf/re8V4MsdIKvYoAWA0kGy/fTerLaA/zVj57QpkzGRNqqCdOESebHtcHCb
+         wlgonUGTo1igdcsCnCZR1e6Kk2aJoE0sTXuj3zI65jZN1V98aR6ff1U4RvkTKNK1B+5H
+         WZAcuPYVayg8FT7u+1gC38waDrygDNOQfPVsJYJnddYFJJA19Dsz6XOQroLRTcpGsHqy
+         TZOLfsXp58MsUTrrQ6UEMWZqqQudvaMJaOCaOGC3HPQRHxF4iutQLEUGtIh0lciS6Te8
+         dIKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309579; x=1796914379;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=37L16kTNskixuVmKv9R4wjjzerSn24cmIG6Owcpsc8E=;
+        b=U1IHAf8PDxPpu0P/m+SVvBgYtSz2sTRzqdflGUnVjAeF0wEjWdx21rOKKZMNQmlRdA
+         kPHWwVdsE4avg0HAsqM7zL1OU5GcmhGxgNoa6scwGrjkIdv7mvE59MXYbX01SdoPgORG
+         hyDqlbc/gj96dSQ1gwiPprdjlnBTLJGH0dFY5jJ6qYrIra4pxCTCsV2Zw6eRUYs+Y2JB
+         7bRH8eeo3MvLc3m5k/4A9QstUPrv4D4VjcR/QbJNTaBbQJR2iOcfp9VADj2Tz3jIy0oz
+         2yep7Xozu1waMuwrt4sNi7uiJhRZxMeV0cPoMIQnN+fRqKwSE9Z+Ut7oFp/85mVZ8p0N
+         cQmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXcSxQh0h1x9dtIiZnQYLEpU4/rI0yn3G0YZByN/+VBLBEiK5kesisN/OuYUqgF5nJLlOrMx9KDuwEj9J+UbLe@lists.infradead.org
+X-Gm-Message-State: APuU4Z8I7LUfMULA5yNbJCsky3P+RZD6fhCVrbVFlB2HQNkXMTWwBB6o
+	b97z5CotLMFdbIUcZdKfWPQrgTyIYollqG8YKh5hetNlqPUEPp6aP7o=
+X-Gm-Gg: AZFdTZflPcdU81sz+86roAHXqxZ0oibuqjF/xNUNNlUDk38ZgXmL9XKUW+hMn0w1rR+
+	6dCYBVZdKLzTG67ckvJyqw8fhvjb9EQwQyrGl/vf9hU0Hik78OcDTOu3hAwqePDFYrRwCEHEv2P
+	yeoz1meeAb2AR0xNGCMYFRNFKZBQNHcsLUeyraRitic6Hixxjh1HSHv85dW+NQwDDWK8wfNdzrE
+	Fvz2Cbbf6fqf6h0VgQD5CdcRQ0/Gc1bQRCtHy99cQGTiVvK4ZtGXyU01I8lAIfFhEw+9q8FoE5g
+	cFVPHUArT3NyPgnnfs0QvzxFo+k+NWjWrbPImoFaa1Nn4Tc6Q9UC7ow0fV6m7IZXmmDZiCeJJ+T
+	mcHkRfa8kcE4b7JCydzTQvwF8CSVaLPyQfnUGNES0SLpcY1xPWi5EcKhj8tKlO1/Tx7N/64lLMT
+	Y0r4KIAKDOEPli4iOPuqTJerqgGXpXWl9Cr57y14A0bhmYcxibmNFfC+szTb1wlZeJSawz/Q5dy
+	gGJLmvic7h+ZAoahFmzXvF9LFlMw6SXa20V/iZIbJp3BRphNJ0lcJoug1M98D/8oeLjO8hl2o8/
+	DkkQRwYczkCpmc+rcz0yG0p9zB2jt8TNAR6cItPMSpjYM8mgLfMfvDot3/LD
+X-Received: by 2002:a05:6a00:420b:b0:8dc:d264:1841 with SMTP id d2e1a72fcca58-8dcd2641a31mr2413515b3a.28.1796309578100;
+        Thu, 03 Dec 2026 06:52:58 -0800 (PST)
+Received: from smtpclient.apple ([2406:3003:2002:639c:98c9:2a07:bd34:e694])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4af1fsm24207908b3a.28.2026.12.03.06.52.54
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 03 Dec 2026 06:52:57 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [PATCH] PCI: mt7621: Release port reset controls on probe failure
+From: Yige Jiang <yigejiang86@gmail.com>
+In-Reply-To: <CAMhs-H_Yd4L9jyYvH+BJy5BDSPO8AQy6X5vFFaR50eqS_UxAkw@mail.gmail.com>
+Date: Thu, 3 Dec 2026 22:52:42 +0800
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?utf-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Rob Herring <robh@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <5B25E65D-F789-4ECD-A491-E87E6A2DA2E4@gmail.com>
+References: <rc-b1-20261110-vc-184-61b6257957f3@gmail.com>
+ <CAMhs-H_Yd4L9jyYvH+BJy5BDSPO8AQy6X5vFFaR50eqS_UxAkw@mail.gmail.com>
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>
+X-Mailer: Apple Mail (2.3864.600.51.1.1)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_065149_841270_0940DB46 
-X-CRM114-Status: GOOD (  12.54  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_065259_666750_28F5C209 
+X-CRM114-Status: GOOD (  24.93  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,53 +117,113 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the NT98566 EVB 2V3 and use UART0 on its debug header as
-the serial console.
+Thank you for pointing this out and V2 has been sent.=20
 
-Signed-off-by: Evan Zane <evan.zean@fastmail.com>
----
- arch/arm/boot/dts/novatek/Makefile            |  1 +
- arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+Best,
+Yige
 
-diff --git a/arch/arm/boot/dts/novatek/Makefile b/arch/arm/boot/dts/novatek/Makefile
-index a4e40e534e6a..50144caea57f 100644
---- a/arch/arm/boot/dts/novatek/Makefile
-+++ b/arch/arm/boot/dts/novatek/Makefile
-@@ -1 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+dtb-$(CONFIG_MACH_NT9856X) += nt98566-evb-2v3.dtb
-diff --git a/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
-new file mode 100644
-index 000000000000..7293abcdf9e4
---- /dev/null
-+++ b/arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
-@@ -0,0 +1,21 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/dts-v1/;
-+
-+#include "nt98566.dtsi"
-+
-+/ {
-+	model = "Novatek NT98566 EVB 2V3";
-+	compatible = "novatek,nt98566-evb-2v3", "novatek,nt98566";
-+
-+	aliases {
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+};
-+
-+&uart0 {
-+	status = "okay";
-+};
+> On Dec 3, 2026, at 10:20=E2=80=AFPM, Sergio Paracuellos =
+<sergio.paracuellos@gmail.com> wrote:
+>=20
+> Hi,
+>=20
+> Thanks for your patch.
+>=20
+> On Thu, Dec 3, 2026 at 11:42=E2=80=AFAM Yige Jiang =
+<yigejiang86@gmail.com> wrote:
+>>=20
+>> mt7621_pcie_parse_port() takes an exclusive reset control for each
+>> root port and adds the port to pcie->ports. If a later port then =
+fails
+>> to parse, for instance because its PHY or reset GPIO returns
+>> -EPROBE_DEFER, mt7621_pcie_probe() returns without putting the reset
+>> controls of the ports already on the list. A failure of
+>> mt7621_pcie_register_host() returns without putting them as well.
+>>=20
+>> On the next probe attempt, of_reset_control_get_exclusive() for an
+>> earlier port finds its reset control still acquired, warns and =
+returns
+>> -EBUSY. mt7621_pcie_parse_port() only treats -EPROBE_DEFER as fatal, =
+so
+>> probe continues with an error pointer as that port's reset control, =
+and
+>> the later assert and deassert calls warn and fail.
+>>=20
+>> Jump to remove_resets in both cases, as the =
+mt7621_pcie_enable_ports()
+>> failure path already does.
+>>=20
+>> Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host =
+controller driver")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+>> ---
+>> Based on linux-next next-20261109 (630059a5a632).
+>> Compile-tested: arm64, GCC 14.2.0, W=3D1, CONFIG_PCIE_MT7621=3Dy, =
+COMPILE_TEST=3Dy; baseline and patched pcie-mt7621.o, no new warnings.
+>> No hardware or runtime test was performed.
+>> Hit when a later root port's PHY or reset GPIO defers (or its DT node =
+is malformed) after an earlier port took its reset, or when =
+pci_host_probe() fails.
+>>=20
+>> Independent of Sreeraj S Kurup's "PCI: mt7621: Fix reset control leak =
+on PHY initialization failure" (now in linux-next as db7c929526a3), =
+which covers the mt7621_pcie_init_ports() path; this patch applies on =
+top of it (checked against next-20261111).
+>>=20
+>> drivers/pci/controller/pcie-mt7621.c | 8 ++++++--
+>> 1 file changed, 6 insertions(+), 2 deletions(-)
+>>=20
+>> diff --git a/drivers/pci/controller/pcie-mt7621.c =
+b/drivers/pci/controller/pcie-mt7621.c
+>> index 79f973f8a605..2e5f42cbefb0 100644
+>> --- a/drivers/pci/controller/pcie-mt7621.c
+>> +++ b/drivers/pci/controller/pcie-mt7621.c
+>> @@ -495,7 +495,7 @@ static int mt7621_pcie_probe(struct =
+platform_device *pdev)
+>>        err =3D mt7621_pcie_parse_dt(pcie);
+>>        if (err) {
+>>                dev_err(dev, "parsing DT failed\n");
+>> -               return err;
+>> +               goto remove_resets;
+>>        }
+>=20
+> This is unlikely to happen. However even that, reset resources are
+> handled and removed internally on mt7621_pcie_parse_port() on this
+> path when reset is already got. Thus, this is not needed at all.
+>=20
+>>=20
+>>        err =3D mt7621_pcie_init_ports(pcie);
+>> @@ -510,7 +510,11 @@ static int mt7621_pcie_probe(struct =
+platform_device *pdev)
+>>                goto remove_resets;
+>>        }
+>>=20
+>> -       return mt7621_pcie_register_host(bridge);
+>> +       err =3D mt7621_pcie_register_host(bridge);
+>> +       if (err)
+>> +               goto remove_resets;
+>> +
+>> +       return 0;
+>=20
+> This is correct, though. This calls internally to pci_host_probe() and
+> if it fails we should properly remove resets.
+>=20
+> Can you send v2 with only this change?
+>=20
+>>=20
+>> remove_resets:
+>>        list_for_each_entry(port, &pcie->ports, list)
+>>=20
+>> base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
+>=20
+> Thanks,
+>   Sergio Paracuellos
+
+
 
