@@ -2,71 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F142E606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351AB606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FFKQp+q+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNeXubAV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=emyNh8ga;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mxcVOQwP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QTfNW6PVuM1n9dVFgUH2FMIbbFnEoTyRoR6vHVRoB4c=; b=FFKQp+q+oy7zIR
-	A8KBUpbMalW5UT87f7shItfxm/FMNb5H/PxJuhoYf+4VnTA/E9c6rAgFLEvg//BTMq8IdAcqHbS5b
-	BvGZnsrtfFB6D/jmIm7qXW2lHNaT9rP8oKzvgSStN0GTo3ukNJm1UHsFUZehMkMUpeEOflyM1PrBe
-	p67IAhX4E+J26Y+4YisaJaTntjeRhJpx8HUxhIRy2avygcw6M73JsQaBUM1iOVCrXUR0d+zGFofZu
-	zsjbBKy2O4S43y6jf6di0bjZqllWaCBJpG/QXY6PLMDJmGOCynPGgzXHvl7cv0Dx/8p6lYZD65+7A
-	sYAVsW8MGk1EqDF27z8g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=lfkti+PL0ZImLlIP/jEKgSju6802MOYVoy+tnAcckxE=; b=emyNh8gaS2+HQSyqWEIJOfGYS6
+	lqw8ujHu2Yc40+OwZMlmmgNIDWYtCDaaR5n7qCfaO9GUXl/l60xhFLti2OHhI6gm/T7HZ39GAQwLS
+	aay6+nt4BRVRmkU4kiJQDAwV9Rrb+0aHD5v4m1yRmyHOD1zmNdIiaWOiq5bEBJLpuJleQCsS0UxRd
+	0fSRLa+7/mPLKJfzb3N44QwHpww/PxnUq84aCnoCm4Ntr5pIz8Zl/bT5M5sloLu1B6+mPrPjoUMGr
+	gWrXV+x3Enk+/jKyQetHCCLu62rCdpFsgYJqNBJiXwFpR/weh7psRdWWtxIMNxuSJirg/JH/exsjG
+	jgWOo7zQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5KC-0000000ER9F-3rYL;
-	Thu, 03 Dec 2026 11:50:08 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5KB-0000000ER8x-2qtp
+	id 1xZ5Km-0000000ERG0-0lbn;
+	Thu, 03 Dec 2026 11:50:44 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZ5Ki-0000000EREb-3CBZ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 11:50:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C782C6020D;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE231F000C1;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298606;
-	bh=QTfNW6PVuM1n9dVFgUH2FMIbbFnEoTyRoR6vHVRoB4c=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iNeXubAVrf+5Uwm4ADZAj9ew4jwrKdhE+24DQD2glFLJBI3YQpbBq0YYuSuoM4ewz
-	 qXah4mdgeoVZQv52SKyxApD9NvWO1HqeCZeyzbM2HResA+oWBWDIvUYOnJiKLSd/a/
-	 FIG+wkIs7isK42WlNY2sE9nh+MgE3TvuvEBB+pyHCuNzMqJMUg8ROHUxdYAqdFAH4M
-	 n6AlrnWlXxmh5+Eap/oR2nVMXlMDzKPzReKTGf0x2kp/Zpo4khuaHBddcDrMC6MMQs
-	 Py6Vcb5jZEB5Sapv5maIO5JCQ1tFrqrBBd0/gMibSDOUgXkvGy78WMNBXF9+W9udPd
-	 uQZItz0cRX3Qw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7186238068C0;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	Thu, 03 Dec 2026 11:50:42 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4270314BF;
+	Thu,  3 Dec 2026 03:50:35 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A37123F7D8;
+	Thu,  3 Dec 2026 03:50:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796298637; bh=F9SuLOB+h9ALBD5D/S1/N0J2y0IFkfKH3FQsWzYuTm4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=mxcVOQwP4KcwrlQSFfUysQup7sWc2x26E3GF7rV9eIyzwaocqwaRZZlcyIk6ew2+/
+	 LPreHTwip4Ylt8EWx3VC3RVIjPkKUY8c0kyqv8P740CJzPM125u8jQRLzJfyRzBabh
+	 adLdQEv/Lu2YTx0KXZ6WfxwLZaE9R84Fj7qpI5TQ=
+Date: Thu, 3 Dec 2026 11:50:30 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: James Clark <jjc@jclark.com>, Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Will Deacon <will@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+Message-ID: <axFXhmo9SIPVT_F0@arm.com>
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: stmmac: Advertise TX checksum offload only
- when
- supported
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179629860525.2558949.16644116840572287577.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 11:50:05 +0000
-References: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Lad@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	Prabhakar <prabhakar.csengg@gmail.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, vinschen@redhat.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
- fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_035040_835720_21810E78 
+X-CRM114-Status: GOOD (  21.60  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,35 +81,44 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 24 Nov 2026 13:28:02 +0000 you wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+On Wed, Dec 02, 2026 at 02:59:03PM +0100, Bartosz Golaszewski wrote:
+> On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
+> > This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
+> > 
+> > Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+> > on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+> > This exposes a bug in onboard_usb_dev, which loops in deferred probing
+> > for about 90 seconds during boot, and systemd goes into emergency mode.
+> > 
+> > A fix for onboard_usb_dev has been posted [1] but has not yet been
+> > reviewed. Revert this commit until the bug is fixed.
+> > 
+> > Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+> > Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+> > Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+> > Signed-off-by: James Clark <jjc@jclark.com>
+> > ---
+> > I am sending this revert at the request of Thorsten Leemhuis, the Linux
+> > kernel regression tracker (see the last Link: above).
 > 
-> stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
-> hw_features and copies the resulting features to vlan_features. When
-> tx_coe is false, for example in threshold DMA mode on hardware with a
-> capability register, stmmac_fix_features() removes the flags from the
-> active features at registration, but vlan_features retains them.
-> 
-> [...]
+> Honestly, I don't see a good reason to revert it. The commit uncovered an
+> existing bug (didn't cause a regression due to its own bad logic) and this bug
+> has a pending fix on the list (how far are we from getting it upstream
+> anyway?).
 
-Here is the summary with links:
-  - [net,v2] net: stmmac: Advertise TX checksum offload only when supported
-    https://git.kernel.org/netdev/net/c/1c7d06746474
+I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+same problem with a 7.3 defconfig kernel. I'd rather get the
+onboard_usb_dev fix merged.
 
-You are awesome, thank you!
+However, it's Arnd's call since the patch went in via the soc tree.
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Catalin
 
