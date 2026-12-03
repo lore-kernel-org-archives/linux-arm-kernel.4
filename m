@@ -2,66 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA8A606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2937606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:30:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QW64rGee;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XpktGYx5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ngJHTs6J;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Pj+541sm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dS+jB3RjAkpqygfi9NSZv0lKYIv0X63V1Hf0FmlAmqs=; b=QW64rGeeu/jFbe
-	FdxPQHbmfP+4kStmlVAWdBKuuUJ4KVXSfcfzv8NgNcKNFqFbqVVhbJC5harEOqXvkUARFQhglx4Dq
-	o7FgHsXfEY1iBAXbE2GzRaR0fT/PRyQHjIHNWgZ/wCj2apbhKRor6BARP4FFwgJfLZ9WiGsQfVKao
-	I4vKikwe6l0VmoTCQoFaXxzoKbtlg+6x4P2v+1sW5dZ17Hy5ij0z/JC0y5eVDrbFVmlWQFW9PWzF4
-	y7Kw2/GEwVVJFw0HBkjOY25tXbNemmJnwOOswNebQmXrTDqBByCpBb1ezQm5j8tKFJqrzCnmjXSA3
-	ZHlwNhISQ+lP2AN7+gFQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=3bOPESc8KNc30UVRgD91lwAGU/5cuCcQyN9NPO3IFPM=; b=ngJHTs6JBdxwjostcdN59zWDkx
+	5CMbh2tgD/mu/ttiRpQ0bzkVCAbE0VC2hQxI1K/dCLSlvJT/OyopiuWKM/p3NDs6lhfBGy84JL+ym
+	K7gLZ4Ue8b/5od5MPfLgD9ct3lj83bgw0G5YYjrvUKnz/VLyKj+MI+mhnY4hiTvJZ3AbA7DnmtmS9
+	nKYTIywJh1XL/gGqc5Gix1kcUaedp2GTnDe7MHpqlA6fj1pANE35bXpqOSfSlgGzCW1abr5R64oTc
+	iSGhNFS6GTG+gNGh9zIBlhwBe/G0h5lcYl4IzsTfyzIwj/AAL5jrcvqZMxh+sa1S/3tSLnTjlR26u
+	iqBY7Upw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8h3-0000000F7Xl-2Wvs;
-	Thu, 03 Dec 2026 15:25:57 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZ8lb-0000000F8Po-3Pz3;
+	Thu, 03 Dec 2026 15:30:39 +0000
+Received: from mail-eastus2azlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c110::1] helo=BN1PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8h2-0000000F7Wc-1QOE
+	id 1xZ8lZ-0000000F8PH-1FAR
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:25:56 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 34AF240444;
-	Thu,  3 Dec 2026 15:25:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AA381F00893;
-	Thu,  3 Dec 2026 15:25:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311555;
-	bh=dS+jB3RjAkpqygfi9NSZv0lKYIv0X63V1Hf0FmlAmqs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XpktGYx5SOvWdtUNqFt87IAHo4JEiNsNKK/oXm2XSIdo2sEwdN3QFK8tNEvV2ZWiO
-	 zvr9mGt5c1YJ7eojPzpJw/8uGNgeVpoxqZNomr/X1mmQoumkrFYUq+PGhgGuPwFycL
-	 ru5Yg9Z8vxliBgWimKNKVpDVnreA/vXH7I8toEE7eoZpHX/CKVXmkN8ngLBC6ALaCl
-	 VWpeh40vqtZvGj/mCOs4A6dmIn5zrhqmLawmD5NzXRSeME7miwoIotOKHb78ertrEr
-	 Y6MGrtSPAa+4aUVu4MiUDnMBALUsS74hLWvqdKNoCXiHdkYkRqDzggaghIzIfeEGI0
-	 3z4S+XvsTZpCQ==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: soc@lists.linux.dev
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 3/3] ARM: dts: samsung: for v7.5
-Date: Thu,  3 Dec 2026 16:25:37 +0100
-Message-ID: <20261203152537.145637-6-krzk@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203152537.145637-4-krzk@kernel.org>
-References: <20261203152537.145637-4-krzk@kernel.org>
+	Thu, 03 Dec 2026 15:30:39 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RMWO2j9zCfTYgdv0QwiL8/Be8aF1owMhKZR2N9UA9cXx2kcze9sUo+dGM4Db67TAhykmtAxaYDW4rZ0T7icsW7wwvWQXbKbm3nTUkumrs4KJMKHZU0czlwdeuFD+GuKyK60BIfOe1rM9bTnyH/Z3NJq4Hd3e/0HJBn4cvMbG1K1KRvs5q7v1b8dUhyrBbX3gyd+r67KCB62RnL/Bf0ZJ8AHW8HSR3ZPQ0oXrvFJoDLbSm6EoJyUIYDqTC/X79hROqZYSqayNt7DK+IHapDIU02ehuOrY/ncYOAEx3407aFpFEKuwSyAhXpcAfPq788zfLI+dbjdUljr1MYLjuLV3tw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3bOPESc8KNc30UVRgD91lwAGU/5cuCcQyN9NPO3IFPM=;
+ b=YP107lS6KwjELW4WZHWVFi0EqPUf9mHDlT+oFz8W5oajm7BXLofYN7cnxPPzN1Y4E4tmrqupd7KY4OoxBpPB8XmPZCUl8fIdIRCGZXDPSr0izxMYs9jSxHpRR6S1Wp2DNsPcyhQUYfmeFnm/JlagvrjH5DJxLJHLUuzdMr3lWySdVMm5PZI7/G1di4hMIe8lhnRZB9+Jc+2HPsL2ETH4hlW2aKNCBSXq52/8tvd6CnXsh61DiPJfHIKRg2exBNmjoKutcit9lSLP1ftmyHu5H3AP/gqm0yUUbYkL1cPA1YVfqupD8j7dOxrZsIiXcYyUrhO6oCAAWhDi+m/SSJbZHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3bOPESc8KNc30UVRgD91lwAGU/5cuCcQyN9NPO3IFPM=;
+ b=Pj+541smEPZp0Hsrpcgli6/RuRjCOmjNt2oEO/E9e6YKDTMwpfzX6woDM22G5dRAqImDIzO71U5CZudnOA0bIzeh9h2WXIQdAoj2x09tlvrsLPIZThNoKEFP/qWwvg9/xZDJKh++ZpZL24jpS4xGBA6TWmKnburxk09KoMnS/hM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SN7PR12MB8147.namprd12.prod.outlook.com (2603:10b6:806:32e::5)
+ by MN0PR12MB6272.namprd12.prod.outlook.com (2603:10b6:208:3c0::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 15:30:22 +0000
+Received: from SN7PR12MB8147.namprd12.prod.outlook.com
+ ([fe80::3923:c1a4:778b:56f2]) by SN7PR12MB8147.namprd12.prod.outlook.com
+ ([fe80::3923:c1a4:778b:56f2%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 15:30:22 +0000
+Message-ID: <af597d39-ecaa-4918-9795-7de778db1db1@amd.com>
+Date: Thu, 3 Dec 2026 21:00:15 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net: xilinx: axienet: Derive RX frame length
+ from residue in dmaengine path
+To: Simon Horman <horms@kernel.org>, netdev-bot+sashiko@kernel.org
+Cc: srinivas.neeli@amd.com, radhey.shyam.pandey@amd.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, git@amd.com
+References: <20261123164251.48234-1-srinivas.neeli@amd.com>
+ <179553877690.3135.3125454257939180385@kernel.org>
+ <20261203144857.GA154626@horms.kernel.org>
+Content-Language: en-US
+From: "Neeli, Srinivas" <srneeli@amd.com>
+In-Reply-To: <20261203144857.GA154626@horms.kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0098.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1a8::10) To SN7PR12MB8147.namprd12.prod.outlook.com
+ (2603:10b6:806:32e::5)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3293; i=krzk@kernel.org; h=from:subject; bh=ZC+36MFpzohuu82QhZYXgkQXsvOolXo9H7Awb5B669w=; b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrEYnz6OoF4pATvf9+i2tnf7WP4nMi4CGRY9xTH xTmN9IlTRiJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaxGJ8wAKCRDBN2bmhouD 1yDEEACJACj8yailxYo9m59X2F5AI8AnXBbGjUQIQX3NbzXTX/d7U/VdW4m8ct/5jgjT8nyW+pd IZ1BVe6l0y4tuf+VTVvmYP/xcV/RpAnK7TE19C3VETr+8Zn8UHmKNd0qwH2sl3smT8NZUc13hud 2gWWcoa0EvNYVki3d7j8kK0c3dJ1E9XEo1kExJkL6KlWUwosYPc2ccIf+d9783zaWIVml/NSeXb rRxzDdwxokIyBphtyyoMg76CsK5uUPeyXOsb2BJo5scQmcXn6yAOq0tQD9SxSCyvFjCy/vS5FXH m7e9X+GdQUgIqQeMymopQwpE7h5ZOU/T1XAV0DlxlY3Nk3SIj8H/WVnrTrERj78di7jIC3W9KoF OVaNSldwsV4ZSec/0Yq/5+GjRNBnXIfgwV72CvUazcfdikW5rst/pkoogSW9CKhAPPNldb8ZOxN QvPTWKmM7oZx/Wt8uvP8ux4n3UFWBKV5mxldKd6v1A2OBDrXhtO0al+SZ3gPPOhcCdQtouqdKtt EBkZiJYmqlROgHm8UO9urOb6TjAoG9yxY77i6Q7pj/naJK5Kp7acGv9mGsC7n6KsTNONfo5PCrR RwrWfJ2pHMKxKipMWFz615H2oCrzct7GqclrgXRTanZ9qbzk4jmAgS+w9trDsf/ab/OaUbnl1fZ D4I5jBkmblhAVwA==
-X-Developer-Key: i=krzk@kernel.org; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR12MB8147:EE_|MN0PR12MB6272:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7ade88c7-015b-4c9b-3452-08df51525851
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|1800799024|376014|23010399003|366016|10067099003|56012099006|261022105027099003|261022075727099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: 6ZUejJRvn1Lzl7TYoIiH6JX43v9RvkYML4GcRdaMINzAH/szJvwOpmX9Fxa/9LTHwLUo1GSrti8RWUBzAAVzV48ei7j5yZTgyip91mBKqDQpfdygSpbmeOkHOpcC5804MBjTyFa2DBLmI6Cs3M2IZRnwWUNOT37oXiNzDpgYRSam1kGNY7IVXcqM/bqGKVdTMzxvpWHbmyACK9pUXgeoEkskVd2ujf3r5mD9zkU7oRR/u3dCHqgkZ5fkcgf1BljDnVfWOn/gXbGvyGZoKEYhGP1k85RwBQZ50A8H++/gFTwXbG8YCaup6lHYUIqE+TxSscCgba5PTJhUYCDgljBoW8pyuQwHeGXAz9etJU2MTZHRil2yJySP+WUVF5piRht7CzQTjFsaZ7xYdVs4w8agbxApCWNREGlNHYdCxKYBkvP18p0u6w/GZ3DdRWROoJlpMEd7Jl+ofAhQk01+ZsdkGYqewq9USQh0TiEuK1mz3ueKB4TYlRCIiC7nJAO8ohm85ewG/sqOZBDs0ODrLCB1/jpXuNsfYJ2MPM4Wl9LtHFrSsA/uPh1lU18MG7f/isso8N8xlnQLXTdJKT/YLU0mUQfQJKGcMCIei50GtdVoQ/9sC6G2h4GJh8vJNY8YP+tjCO7bf8o+FKfzVeBRkm6FHv8GT7HJu0yrOmWi+dV0eUU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB8147.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(23010399003)(366016)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YlBaSVVrV3didmV1dVNMK2l0Nlc2K1E2SmNkZ1RnV2hNczdUZ3k3UG5xYndW?=
+ =?utf-8?B?eWNhVEp2bHFXV2FaMyt2RTV5ZHZKTjhIZ2R2Q25lY29LeFFSZmhreDY1NHdU?=
+ =?utf-8?B?eE1EektMVW4walg1VlJuN3dpTUdqTHptSzdOWEJqdHRNUXkwZ0N1SGl1aEMz?=
+ =?utf-8?B?ZDM1NFNtTkVGQkJDMTdVc3NUdHlHakRKckM4elhzRWlITGNSRXFDbUZGQUd5?=
+ =?utf-8?B?S21FRzRDa1FHRndLNmxLTEtwM0VJNUc0OFU1UnJoVVY1NUNLRTlDdW9Dckhw?=
+ =?utf-8?B?OUFaKzd4UHVZV3BWREF4MnlGY0x4Z1RkeFhMUlZST3Z6MjdIQ1pjZU52eENG?=
+ =?utf-8?B?WkkyU0Y4UGdiQmxNMUs5N2JwNVE2dkpJN29GYytLeDBZbFJqUmUrN3I0ano3?=
+ =?utf-8?B?WjF1bWg4RmxBTE9oZWMyeS9KYWZDNUg5RmJOWlViZTRJeW1sMnpEMDZZWnJU?=
+ =?utf-8?B?anJmSUtzNko0bFJGLys0UGxYQkd4c2tzNW5DWjBWNXIrMjdKc3d3aS9yQ2M1?=
+ =?utf-8?B?NkpuUjVPd3FseU03MkQ5elJIYzJOa0p5cHBydkh6RjBSdTZPdEF2d1pQWlF4?=
+ =?utf-8?B?TTFxajZkS0txUWFnOElLSmJsZ0h3aVJWbWFPaExmeDJZb2sxV0tGTHhObTJJ?=
+ =?utf-8?B?c0g0RGsrak9vYXJTZ0NJQ20zWjkrMjkxbXlUOG1KZWdUaU9rNjVLVFQ1TFJN?=
+ =?utf-8?B?TTRWdWRybTladTEyTFppSWt3OEU3QkxhenFia2pUejNUUFRlT3RVTlczVWc3?=
+ =?utf-8?B?WThyTkhaelpiK2lWL0YxRWZTaEFnM3E4RkQvVWpTODNOZGlaZ004WGltYUZH?=
+ =?utf-8?B?SjZkMVFLSmliaGk2U2pVZjc0T1RhY3ZEb2NIZWhWR2dvM0h5SWxXL1VKVFNt?=
+ =?utf-8?B?ekk1RkZlWHBuQ3U3Zk9RdG5Yd29oM2lnTE1UTXFXcDhrQStjajMrUDNKbEox?=
+ =?utf-8?B?L2FzQ2JOMktXMzV5MldPUDFQcFJFNldOZVN5RjdQU2k5Q2tHeGZHUlhraUhU?=
+ =?utf-8?B?ZDE4NHBYYU56SGxLRkF4V0ZMZXpkL0tTcWdpb0wxUDBHdEwyWkNkWTFuZHZJ?=
+ =?utf-8?B?WkRNRlFuUHl3T1J6c3FWaFdTdGIvQ0syNWlqblFEQ1ZtVk5vaVlydmZhWDlI?=
+ =?utf-8?B?ekdPdExRZVBCSVFYSzJJT1FIUlJueERydnBydllOZjd1emI4SUpsWk5SOXJi?=
+ =?utf-8?B?RGlROXVLOUloa2k0Q1JqaHhHVE5EdElwQjJOZVFLRmt5dmJVSC9naFYwZ0Q0?=
+ =?utf-8?B?MUhpU0RoNnE2SXZrM0huNThRcTFxaVFpSGZLN0E2dThKcisrZEpPVGtDSEdU?=
+ =?utf-8?B?aHBwV1ZMdnNlYnZuNFo1MTBpSGhWMnB5ZVJNWmwxNU1qa0NFUVpBSXNqb2JE?=
+ =?utf-8?B?cksvNHA3djlkMlNXTFRTZ04wQ0hEQkYrMDNWR1JNWXRvYk1QWjVYMlBGaDd3?=
+ =?utf-8?B?cjNLVDZ2c0dWbXlScVhvUGUyUXJETzI1UkZpS01YTXZKbkV0MjFUbUVBd0hL?=
+ =?utf-8?B?TFpWNHJPWGsxTDRuWFBNNkd1R0JjTHNaWlF1d21MSVVLTzNjOTczdFdVYmlR?=
+ =?utf-8?B?c21LaDFOcEN1TjM0YXFuRlp6Z0tjT296VW1BVk9FL1R4NTBSRzNEc01pbTFT?=
+ =?utf-8?B?WUNYcjltNGJ0WHhBM2JtdTcyRkN5dVB6V3ZwT3dVN1JEWmg1TGFFbnZCSlFK?=
+ =?utf-8?B?ODFiNndwK2wxZjFWQVNPR2FuOFRkTGZVRzF0alczUHBWUWt1c0J4b3QrRlV0?=
+ =?utf-8?B?c2tHblVYV1VLeWxQSW0rTmpCaUdVQm80ZGo1Snlza3V1MTA4K1VBSkZTK0M5?=
+ =?utf-8?B?SW5sNjBVeloxUXdET01mL1FURm85QnRNb211UmF6bnNvMnRyQ2hGTUU1QVhW?=
+ =?utf-8?B?TGJpZFNGUkU4V0VrY1BnMlhFRE8xbGlnSDRZN0JmVWtmS3RZb0gwcEhHcEVq?=
+ =?utf-8?B?SXRhQjZ6d3hhSWtxN2VJRmtCbnZQcVB5V0taMlZZRjNGdnlTdDhENlFyV1pj?=
+ =?utf-8?B?VTVpUkdyUyt1cGhKcDh2STJvSFZVNjUwTTEyNmp3RktiM09HVVNKSGloOGRZ?=
+ =?utf-8?B?VVdjQWdoRUJOZmtyWnprVllFRkpCcmh1UFNJUDh2UmdrdlAwR0ExbGJIU3ky?=
+ =?utf-8?B?UHMvRzIyamdkeUpoWStJSmozL0ZObGhtWjhveGFrdCtNK3laNG1haTJtVHB0?=
+ =?utf-8?B?SHFuS1FtZXZUMFMwZ3VHK1pvWjY2QVFuOGNaU3lHNUZWTkNUMFJPSnY0dXh3?=
+ =?utf-8?B?cXhXM01CMk1nR0VBc3hCSlVDRjFCaTV5N2d4c0hSTHNkRHZnRTBEZngzRnBu?=
+ =?utf-8?B?WEg4K2dwemxzQmVMK1lON2txemErSHl0VCtxVzQ2VkNkYmIvekhzUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7ade88c7-015b-4c9b-3452-08df51525851
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB8147.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:30:22.2403
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V4vgLTW1NJ3xW50BJDXW9WlI4z/wcU1Mq0PJvfDxasHeS5Cep7Lp+h9h3W5sJEEM
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6272
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_073037_369410_F974651C 
+X-CRM114-Status: GOOD (  13.79  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,78 +152,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Hi Simon,
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+On 12/3/2026 8:18 PM, Simon Horman wrote:
+> On Tue, Nov 24, 2026 at 04:46:16PM +0000, netdev-bot+sashiko@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 3 potential
+>> issue(s) to consider.
+>>
+>> Critical: 0 · High: 0 · Medium: 2 · Low: 1
+>>
+>> If you believe none of the issues are legitimate, please reply to each
+>> issue of Medium severity or higher and explain why the AI is wrong.
+>> If any of them are legitimate and you plan to respin, please let patchwork
+>> know by including "pw-bot: cr" as a separate line at the end of your reply
+>> (one such reply per series is enough).
+>>
+>> - [Medium] The commit message says the residue-based length is "correct
+>>    across all designs, including multi-descriptor frames".
+>> - [Medium] The commit message says that summing the residue over the
+>>    chain gives the correct length for multi-descriptor frames.
+>> - [Low] This patch fixes a real, user-visible RX failure in the dmaengine
+>>    path of axienet_dma_rx_cb()…
+> These do look like legitimate concerns.
+> Please take a look.
 
-are available in the Git repository at:
+Sure, I’ll take a look and follow up. Sorry for the delayed response.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux.git tags/samsung-dt-7.5
+Thanks,
 
-for you to fetch changes up to 601999d004ea467bac8f29196df8af296b08564a:
+Neeli Srinvias
 
-  ARM: dts: samsung: exynos4412-trats2: exclude memory used by secure firmware (2026-11-26 08:15:48 +0100)
 
-----------------------------------------------------------------
-Samsung DTS ARM changes for v7.5
+>
 
-1. Bigger DTS style cleanup from Henrik Grimler.
-
-2. New Exynos4412-based board: Hardkernel ODROID-U2, older variant of
-   already upstreamed U3 board.
-
-3. Correct Trats2 memory range, so suspend and resume do not interfere
-   with secure firmware.
-
-----------------------------------------------------------------
-Henrik Grimler (17):
-      ARM: dts: samsung: exynos4: add or remove empty lines
-      ARM: dts: samsung: exynos4: order *-names properties
-      ARM: dts: samsung: exynos4: sort all properties
-      ARM: dts: samsung: exynos4-cpu-thermal: fix indentation and sort
-      ARM: dts: samsung: exynos4210: sort nodes by address
-      ARM: dts: samsung: exynos4210: add or remove empty lines
-      ARM: dts: samsung: exynos4210: sort all properties
-      ARM: dts: samsung: exynos4210: use operating-points-v2
-      ARM: dts: samsung: exynos4210: align all multiline properties
-      ARM: dts: samsung: exynos4210-pinctrl: align all continued lines
-      ARM: dts: samsung: exynos4210-i9100: sort properties
-      ARM: dts: samsung: exynos4210-trats: sort properties
-      ARM: dts: samsung: exynos4210-origen: sort properties
-      ARM: dts: samsung: exynos4210-universal_c210: sort properties
-      ARM: dts: samsung: exynos4210-smdkv310: sort properties
-      ARM: dts: samsung: exynos4210-smdkv310: sort child nodes
-      ARM: dts: samsung: exynos4210-universal_c210: fix alignments
-
-Josef Schlehofer (2):
-      dt-bindings: arm: samsung: Add Hardkernel ODROID-U2
-      ARM: dts: samsung: Add Hardkernel ODROID-U2
-
-Marek Szyprowski (1):
-      ARM: dts: samsung: exynos4412-trats2: exclude memory used by secure firmware
-
- .../bindings/arm/samsung/samsung-boards.yaml       |   1 +
- arch/arm/boot/dts/samsung/Makefile                 |   1 +
- arch/arm/boot/dts/samsung/exynos4-cpu-thermal.dtsi |  72 ++++----
- arch/arm/boot/dts/samsung/exynos4.dtsi             | 187 ++++++++++++++-------
- arch/arm/boot/dts/samsung/exynos4210-i9100.dts     | 125 +++++++-------
- arch/arm/boot/dts/samsung/exynos4210-origen.dts    |  30 ++--
- arch/arm/boot/dts/samsung/exynos4210-pinctrl.dtsi  |  42 ++---
- arch/arm/boot/dts/samsung/exynos4210-smdkv310.dts  |  61 ++++---
- arch/arm/boot/dts/samsung/exynos4210-trats.dts     |  60 ++++---
- .../boot/dts/samsung/exynos4210-universal_c210.dts | 118 +++++++------
- arch/arm/boot/dts/samsung/exynos4210.dtsi          | 179 +++++++++++++-------
- .../boot/dts/samsung/exynos4412-odroid-common.dtsi |   6 +-
- arch/arm/boot/dts/samsung/exynos4412-odroidu2.dts  |  41 +++++
- arch/arm/boot/dts/samsung/exynos4412-trats2.dts    |   2 +-
- 14 files changed, 570 insertions(+), 355 deletions(-)
- create mode 100644 arch/arm/boot/dts/samsung/exynos4412-odroidu2.dts
 
