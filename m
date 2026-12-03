@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72388606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D8D606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nrKy08tm;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gF7ogaLc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hsK6IlgQ;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZT+XfPgJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,59 +14,57 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gKBSCJEiyHXlHoANBiH5tp7dJgre9sxDPrwKzZeiWGo=; b=nrKy08tmiQzzzNmpgB+VK4vnNf
-	xYhZ5fekF0R2bMeFiiwyJK7zYM92MjHolHu4UMekez4MrBDkl9fUcVkCoWhdTl2MVpmRw0h6Sq/pc
-	Th/5kBN2g5sHr+G7rhiKNGZrj6GDL3YqMtu1blbFRM5WKhooMaWA0RZegIg/ecXVmL6We91OF4G21
-	Xms2hERnd8Knut8FYj+EK2phQ5PWOfSshp9UZUZSIEuGy5iCrbKNO8cUBvZdqpvWi26HVlI35HMs8
-	pdysjRgAVIAB1PxHKV4YpCM6nG+cXxP83+s0zmUNcz9B/WZnjrPHyn5E2AtrSA6bvFpPuinkjwxXP
-	JA17UDaw==;
+	bh=jTjy2cKKRL7JYj1do7S4DOgL+jh9ziFlEtKQ2zi7Mio=; b=hsK6IlgQ/VRvyueWW5C1veI9yc
+	DuIMwqkMxuTE49Zny2cNIoRtWX3cns4ywFZ93K8Oa1A5V0gLhXRQkOT9sT+++9eBID/OW7KtJPUn+
+	xnbmgoKOj89aeWEPjxYsfidB+fqoQAg1IMJdSAf+vSMqQKYkHaBS+TtrP4iDcb8I32raopeEv2kJ3
+	06xfawfpcw4qQn09LXabged33GdkiEPzMMOL0Xg+fW8xkenwkXc6MyDyc51kp+QdI4uYzpvIe6/HX
+	byCugQXUuQJifJkp3I7we1cCkUFqdeLCRp1L9JJYqyzo0zOjPHEaZapAI7PvyGtpDMmTslMGH/pAo
+	ucDjAbBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxZv-0000000DO5u-16Kv;
-	Thu, 03 Dec 2026 03:33:51 +0000
-Received: from m16.mail.163.com ([117.135.210.2])
+	id 1xYxb9-0000000DOI1-2JB2;
+	Thu, 03 Dec 2026 03:35:07 +0000
+Received: from m16.mail.163.com ([117.135.210.3])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxZr-0000000DO5V-1AW2
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 03:33:49 +0000
+	id 1xYxb3-0000000DOFr-1eB6;
+	Thu, 03 Dec 2026 03:35:04 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=gKBSCJEiyHXlHoANBiH5tp7dJgre9sxDPrwKzZeiWGo=;
-	b=gF7ogaLcmLgy+mmFmLGBYbMQYZbMaQcNyCV6y139KiSFO1NOx1ZgANcO0WYdx1
-	PEje2pnL64/e8+KJuPipg80GIn6p5zxASCrbe5Pn8HMWXTBRbl/Df1fk40nWdokv
-	mTU82pbyRw9U9FpBYRSSyGP5FNsdEu6UPednUZFHVfhOQ=
+	MIME-Version; bh=jTjy2cKKRL7JYj1do7S4DOgL+jh9ziFlEtKQ2zi7Mio=;
+	b=ZT+XfPgJX6EddFkGhwPSsJ2Y4dRL8iWH2KvzVkTmbUpKFFevA9aRWFVPiVAozC
+	n2wldAP+swgSVNV+BFhkaRR5T+Nd0CdJk4EdAfeaTNkBFo8paCJoLSwD+zDI4IJY
+	VJG3f5ZVFvHAgIEUHnRSSuQM4Fof/oa0LY2NkZdOzcxso=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3HzIR4xBr8ssxMw--.30612S2;
-	Thu, 03 Dec 2026 11:33:38 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDXf6ZJ4xBrcgpAJg--.16247S2;
+	Thu, 03 Dec 2026 11:34:34 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: mchehab@kernel.org
+To: neil.armstrong@linaro.org
 Cc: Pengpeng Hou <hppiscas@163.com>,
-	Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
+	mchehab@kernel.org,
+	khilman@baylibre.com,
+	jbrunet@baylibre.com,
+	martin.blumenstingl@googlemail.com,
 	linux-media@vger.kernel.org,
-	imx@lists.linux.dev,
+	linux-amlogic@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [PATCH v2] media: imx-pxp: select REGMAP_MMIO
-Date: Thu,  3 Dec 2026 11:33:35 +0800
-Message-ID: <20261203033335.57833-1-hppiscas@163.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] media: meson-ge2d: select REGMAP_MMIO
+Date: Thu,  3 Dec 2026 11:34:31 +0800
+Message-ID: <20261203033431.58268-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3HzIR4xBr8ssxMw--.30612S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw48Jw1xZryUKFWfGw15urg_yoW8XryxpF
-	ZIg347AryxGw4rta18J3WxuFyruwn3JrW7WFySv348uF98Zr12vr18Ka4YqryDArsrAFW2
-	qr1Yqw1fCFWjvwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUj4ENUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hLbpGsQ4xKZ+AAA3o
+X-CM-TRANSID: QCgvCgDXf6ZJ4xBrcgpAJg--.16247S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4kGFW7uw4xArWDCF4Durg_yoW8Xw1UpF
+	WxKa47Ary7Xw48Kw4Yva43WFWrAwn3tFW7Gryruw1Ivr98ZFnrCrWjkayagr98Ars7Aaya
+	qFWFg3yavFWYvFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRME_ZUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QrpsmsQ40qXQAAA35
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_193347_766016_71B34767 
-X-CRM114-Status: UNSURE (   7.24  )
+X-CRM114-CacheID: sfid-20261202_193501_848741_71548303 
+X-CRM114-Status: UNSURE (   8.30  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -88,39 +86,38 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The i.MX PXP driver uses devm_regmap_init_mmio() to access its
-registers. Select REGMAP_MMIO to provide the required backend when no
-other driver selects it.
+The GE2D driver maps its registers with devm_regmap_init_mmio(). Select
+the MMIO regmap backend when enabling GE2D so that it does not depend on
+an unrelated driver to supply it.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 4e5bd3fdbeb3 ("media: imx-pxp: convert to regmap")
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 Changes since v1:
-Rebase on the media fixes branch and collect Philipp's Reviewed-by.
-Previous version: https://lore.kernel.org/r/20261130132932.84604-1-hppiscas@163.com
+Rebase on the media fixes branch.
+Previous version: https://lore.kernel.org/r/20261130133037.84849-1-hppiscas@163.com
 
 Codex assisted with patch preparation and the changelog.
 Current review: Codex (Assisted-by: gpt 5).
 Static review only; this revision was not built.
 
- drivers/media/platform/nxp/Kconfig | 1 +
+ drivers/media/platform/amlogic/meson-ge2d/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/media/platform/nxp/Kconfig b/drivers/media/platform/nxp/Kconfig
-index 5ff263fe7c6f2cc1167b53ee24c4901c25cb2cdc..63685c1159863f186a45829e9485e85a2359126d 100644
---- a/drivers/media/platform/nxp/Kconfig
-+++ b/drivers/media/platform/nxp/Kconfig
-@@ -65,6 +65,7 @@ config VIDEO_IMX_PXP
- 	depends on VIDEO_DEV && (ARCH_MXC || COMPILE_TEST)
+diff --git a/drivers/media/platform/amlogic/meson-ge2d/Kconfig b/drivers/media/platform/amlogic/meson-ge2d/Kconfig
+index 312c4169e3c23dadcfbdb71a707b610abf4196ed..ba51bd679194d106e1875fca8372a70441e327e3 100644
+--- a/drivers/media/platform/amlogic/meson-ge2d/Kconfig
++++ b/drivers/media/platform/amlogic/meson-ge2d/Kconfig
+@@ -5,6 +5,7 @@ config VIDEO_MESON_GE2D
+ 	depends on ARCH_MESON || COMPILE_TEST
  	select VIDEOBUF2_DMA_CONTIG
  	select V4L2_MEM2MEM_DEV
 +	select REGMAP_MMIO
  	help
- 	  The i.MX Pixel Pipeline is a memory-to-memory engine for scaling,
- 	  color space conversion, and rotation.
+ 	  This is a v4l2 driver for Amlogic GE2D 2D graphics accelerator.
+ 	  GE2D is a standalone 2D graphic acceleration unit, with color converter,
 
 base-commit: 37760be5a04b538bbd25099000e37d3208c27efe
 
