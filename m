@@ -2,101 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AC3606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D175606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 07:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zLW10Kl7;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VpaWqkqY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k5ZMSz90;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=en/6Drz6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AuXbDMOSWntQLvp9tMzUfGfPpwSfj1L6JLCmj7DcNE0=; b=zLW10Kl7vsrTJn
-	dEbyDFlj7w2R3LKWz29hifQlCz7kALwn+wZCO42O+jG7qkkncFMyAraBHVnIQuE9OWWIDuT5XQCN6
-	xZ5qs/fgQcH5uqTuEY8P446qfC3BnueWfPYMeVtAUN2wZrJsX3E95ydx5QTAz/E4ysDis/t7qQ9M5
-	lS6cEpcRzC/Pjj4GLn7cHo3Denz8J80g05EkIWBt0gpKRazrf8XQvw6/+jm3x2R7la4WQa1ajeb1m
-	cUdeJU5b+8HKiZ/IMaUKa0MO81srDesTdph9kO+pomVEYeNL7Xi83jqrrK1TshPjt0T9FRXCmaP2i
-	qz0eolhpJGS52KJyhpZw==;
+	List-Owner; bh=jQUuJzD/D44TBT20qjYLVKOU+AbfnsZXBap4Zu8TcE8=; b=k5ZMSz90Ui1NFP
+	fcebUTBeQa11IZtqXFnD9/gohgIUSZ17icmURgqkCUQuMtZdlbqIq6vHq5g4N2n+RrunnCsmDawfH
+	KO2SbLH61gP60Yq5QjDo+AfN1OP0GsTH4hQ95m68PGZ/9NfqTvaYVuRlst6a+ot1+WPbkaUM0jWDZ
+	0f3xGq9JVVrBECSBNmSyOg7b4pFuJpPOZTzO2F/0x8yscdPJ6lkjqmZz6CGayqdD58S1s9hp6sjkS
+	DIBwDVNLLyaKw+4SFhJ2+wEcj6C2MS2WFQF5Oc3XHMDsArWBF9rApqiIj1aw03Ah9m622pOsW72i5
+	fqWCoI6UzSzZfKArokwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0oR-0000000DihU-1L52;
-	Thu, 03 Dec 2026 07:01:03 +0000
-Received: from mgamail.intel.com ([198.175.65.14])
+	id 1xZ0pA-0000000DilF-1wLK;
+	Thu, 03 Dec 2026 07:01:48 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ0oN-0000000DigL-2dmd
+	id 1xZ0p7-0000000DikW-33Hi
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 07:01:01 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796281260; x=1827817260;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=AuXbDMOSWntQLvp9tMzUfGfPpwSfj1L6JLCmj7DcNE0=;
-  b=VpaWqkqYf9q2mFtTi2f52xdtn7rI4CZf1LouZ4A1xV8/aXnd1UFlqODl
-   wulwsa4wvq6/+oATem9jIsD+zefzLD5+AJBZw5tiZ+AcZCjbE1xopZzmX
-   XIofGGZKoYc0nV96w7aD6jqc0rUl42fD/9uZNTm4Jmt4Hus4DjzNxajog
-   GMs4lG2EmmMgQHvce64v7jYws0VIxYS2h1Ul+JE6LV4/qg3OasSXQEghq
-   79u+krX0EkN+M8zaPO88aBwo0QLhx/9vmNyhPa8NhXdY3usufLcSTEB24
-   xIEj6OY0tQ2CxKhjRxHikI8rtGqc62e53fsnZSw9YzXI9xdQo3sG0N3tF
-   A==;
-X-CSE-ConnectionGUID: GCXsf65USgGykg0A5ZJ3Nw==
-X-CSE-MsgGUID: 5BpnCuQ3Tm2UESxwuyL8Fg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5140754"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5140754"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:00:59 -0800
-X-CSE-ConnectionGUID: H2fiGKG+RtqUWxp+A56pwA==
-X-CSE-MsgGUID: D56P1k8lTni+/qF0hOpyZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15484386"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 23:00:51 -0800
-Message-ID: <cc4b08f8-5ec8-48cc-81e2-2b9d596b110a@linux.intel.com>
-Date: Thu, 3 Dec 2026 15:00:48 +0800
+	Thu, 03 Dec 2026 07:01:47 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id E96C8403AD;
+	Thu,  3 Dec 2026 18:01:35 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796281296;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jQUuJzD/D44TBT20qjYLVKOU+AbfnsZXBap4Zu8TcE8=;
+	b=en/6Drz6DTt5A913PUpwoy5hdanKTugzkObzZSRbj5T2hWEAFkyq/lsW4fmNu9G81s5suf
+	5ASrTVoul3sr8x5eMjUCv9IZMkGTNj21bDzSxZSBVqDs1m7RxkE6IZBTpnFhxAn6fd5bvf
+	N8gqSYZwLlX1Tjl+5BuQsRTOirQ+D57a1n8FMvuVpRIXRYPfzO6FYqjqNjqjgmb867Rjlh
+	nvB0VeslLh8UyjpZnJOeGZdbpPwDuS34/bRpAmqg1Qub3+Xdpj/sVYq6MMm+b3hd2GFVov
+	XB6TkfbD1J7shK3zIgOW0PEvIy97Dtw2hQ618bqjbmDtvMv5NagiDHAgVNLJbg==
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Norman Herms <dockseed@proton.me>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+Date: Thu,  3 Dec 2026 18:01:35 +1100
+Message-ID: <20261203070135.3740142-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203024338.13729-2-pmazzini@gmail.com>
+References: <20261203024338.13729-1-pmazzini@gmail.com> <20261203024338.13729-2-pmazzini@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
- Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-Subject: Re: [PATCH v10 16/18] iommufd/viommu: Allow vIOMMUs without a parent
- HWPT
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-17-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261125081121.379481-17-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_230059_801559_ADE3FCA4 
-X-CRM114-Status: GOOD (  25.89  )
-X-Spam-Score: -4.2 (----)
+X-CRM114-CacheID: sfid-20261202_230146_215365_367BEC1D 
+X-CRM114-Status: GOOD (  25.85  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,189 +79,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
-> VIOMMU_ALLOC currently requires a nesting parent HWPT_PAGING even when
-> the selected vIOMMU implementation has no use for one. This would force
-> implementations such as the following Arm Realm vIOMMU to create an
-> unused parent.
-> 
-> Add IOMMUFD_VIOMMU_NO_HWPT so an implementation can opt out. Require
-> hwpt_id to be zero in that case and pass a NULL parent domain to its
-> initialization callback. For implementations requiring a parent, verify
-> that it supports nesting and belongs to the selected physical IOMMU
-> driver before invoking viommu_init().
-> 
-> Reject nested domain and hardware queue allocation for a vIOMMU without
-> a parent. Nested domain allocation also requires physical IOMMU backing.
-> Document the two allocation modes in the UAPI.
-
-[...]
-
-> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
-> index 859eadf05f1d..deb8a94d8b75 100644
-> --- a/drivers/iommu/iommufd/hw_pagetable.c
-> +++ b/drivers/iommu/iommufd/hw_pagetable.c
-> @@ -306,6 +306,13 @@ iommufd_viommu_alloc_hwpt_nested(struct iommufd_viommu *viommu, u32 flags,
->   		return ERR_PTR(-EOPNOTSUPP);
->   	if (!user_data->len)
->   		return ERR_PTR(-EOPNOTSUPP);
+On Thu,  3 Dec 2026 02:43:35 +0000, Pablo Mazzini <pmazzini@gmail.com> wrote:
+> prepare_function_table() starts counting the IRQ banks at bank 0, so
+> on SoCs without PortA the first IRQ bank gets number 1. On the A523
+> and A733 this numbers PB to PK as 1 to 10, and PK is written past the
+> end of irq_array. Start counting at -1 instead, so that the IRQ banks
+> match the interrupts in the DT.
+>
+> irq_bank_map then maps them to the hardware, and both SoCs need one
+> for different reasons. The A523 does not implement PortA, but has IRQ
+> registers for it, which its map skips. The A733 uses the NCAT3 layout,
+> where the IRQ registers are part of the GPIO bank registers, so its
+> map gives the GPIO bank. Apply the map to that layout too, which so
+> far ignored it.
+>
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+>  4 files changed, 16 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> index 001bd42afa3e..9ebe0136d736 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> @@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+>  
+> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+> +/*
+> + * The A523 does not implement PortA, but has IRQ registers for it, so
+> + * the map has to skip them.
+> + */
+> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+>  
+>  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index 456d9170c2a2..1540a8420e13 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -21,8 +21,12 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+>  
+> +/* Maps from the interrupts in the DT to the GPIO banks. */
+> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 > +
-> +	if (!viommu->hwpt)
-> +		return ERR_PTR(-EOPNOTSUPP);
+>  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+> -	.irq_banks = 10,
+> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
+> +	.irq_bank_map = a733_irq_bank_map,
+>  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+>  };
+>  
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> index aeaf5534cf80..ea90eb28d9e7 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> @@ -208,8 +208,8 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  	 * Assign the function's memory and fill in GPIOs, IRQ and a sentinel.
+>  	 * The extra functions will be filled in later.
+>  	 */
+> -	irq_bank = 0;
+> -	last_bank = 0;
+> +	irq_bank = -1;
+> +	last_bank = -1;
+>  	for (i = 0; i < npins; i++) {
+>  		struct sunxi_desc_pin *pin = &pins[i];
+>  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..09ebf67767c0 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
+>  
+>  static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
+>  {
+> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
 > +
-> +	if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU)
-> +		return ERR_PTR(-EOPNOTSUPP);
+>  	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
+> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+>  		       A733_IRQ_REGS_OFFSET;
+>  
+> -	return IRQ_REGS_OFFSET +
+> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
+> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+>  }
+>  
+>  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+> -- 
+> 2.52.1
+>
 
-It's better to move this check to patch 14/18.
+Re-tested v4 on Xunlong OrangePi 4 Pro V1.3.2 (Allwinner A733):
+- Both pinctrl controllers (2000000.pinctrl and 7025000.pinctrl) probe.
+- MMC0 card-detect on PF6 (sunxi_pio_edge 134) fires on card insertion
+  and hot-probes mmcblk0.
+- Bridged PL6 -> PL7 on the 40-pin header via /sys/class/gpio with
+  edge=both on PL7; toggling PL6 0 -> 1 -> 0 -> 1 fired 3 interrupts on
+  sunxi_pio_edge 7.
 
-> +
->   	if (!viommu->ops || !viommu->ops->alloc_domain_nested)
->   		return ERR_PTR(-EOPNOTSUPP);
->   
-> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
-> index 909ef86f39a9..e176bc2f5235 100644
-> --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -19,7 +19,9 @@ void iommufd_viommu_destroy(struct iommufd_object *obj)
->   	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_TSM)
->   		tsm_put_device(viommu->tsm_dev);
->   
-> -	refcount_dec(&viommu->hwpt->common.obj.users);
-> +	if (viommu->hwpt)
-> +		refcount_dec(&viommu->hwpt->common.obj.users);
-> +
->   	if (viommu->kvm_file)
->   		fput(viommu->kvm_file);
->   	xa_destroy(&viommu->vdevs);
-> @@ -33,7 +35,8 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   		.uptr = u64_to_user_ptr(cmd->data_uptr),
->   		.len = cmd->data_len,
->   	};
-> -	struct iommufd_hwpt_paging *hwpt_paging;
-> +	struct iommufd_hwpt_paging *hwpt_paging = NULL;
-> +	struct iommu_domain *parent_domain = NULL;
->   	struct iommufd_viommu *viommu;
->   	struct iommufd_device *idev;
->   	struct iommu_device *iommu_dev = NULL;
-> @@ -95,15 +98,27 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   		goto out_put_idev;
->   	}
->   
-> -	hwpt_paging = iommufd_get_hwpt_paging(ucmd, cmd->hwpt_id);
-> -	if (IS_ERR(hwpt_paging)) {
-> -		rc = PTR_ERR(hwpt_paging);
-> -		goto out_put_idev;
-> -	}
-> +	if (ops->flags & IOMMUFD_VIOMMU_NO_HWPT) {
-> +		if (cmd->hwpt_id) {
-> +			rc = -EINVAL;
-> +			goto out_put_idev;
-> +		}
-> +	} else {
-> +		hwpt_paging = iommufd_get_hwpt_paging(ucmd, cmd->hwpt_id);
-> +		if (IS_ERR(hwpt_paging)) {
-> +			rc = PTR_ERR(hwpt_paging);
-> +			goto out_put_idev;
-> +		}
->   
-> -	if (!hwpt_paging->nest_parent) {
-> -		rc = -EINVAL;
-> -		goto out_put_hwpt;
-> +		/*
-> +		 * A parent HWPT requires physical IOMMU backing. The parent must
-> +		 * support nesting and belong to that IOMMU's driver.
-> +		 */
-> +		if (!hwpt_paging->nest_parent || !iommu_dev ||
-> +		    hwpt_paging->common.domain->owner != iommu_dev->ops) {
-
-The owner check is new and unrelated to NO_HWPT? If so, put it in its
-own patch with the necessary rationale.
-
-> +			rc = -EINVAL;
-> +			goto out_put_hwpt;
-> +		}
->   	}
->   
->   	viommu = (struct iommufd_viommu *)_iommufd_object_alloc_ucmd(
-> @@ -119,7 +134,9 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	viommu->type = cmd->type;
->   	viommu->ictx = ucmd->ictx;
->   	viommu->hwpt = hwpt_paging;
-> -	refcount_inc(&viommu->hwpt->common.obj.users);
-> +	if (viommu->hwpt)
-> +		refcount_inc(&viommu->hwpt->common.obj.users);
-> +
->   	INIT_LIST_HEAD(&viommu->veventqs);
->   	init_rwsem(&viommu->veventqs_rwsem);
->   
-> @@ -136,8 +153,10 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   		viommu->iommu_dev = iommu_dev;
->   	}
->   
-> -	rc = ops->viommu_init(viommu, idev->dev,
-> -			      hwpt_paging->common.domain,
-> +	if (hwpt_paging)
-> +		parent_domain = hwpt_paging->common.domain;
-> +
-> +	rc = ops->viommu_init(viommu, idev->dev, parent_domain,
->   			      user_data.len ? &user_data : NULL);
->   	if (rc)
->   		goto out_put_hwpt;
-> @@ -148,7 +167,8 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	rc = iommufd_ucmd_respond(ucmd, sizeof(*cmd));
->   
->   out_put_hwpt:
-> -	iommufd_put_object(ucmd->ictx, &hwpt_paging->common.obj);
-> +	if (hwpt_paging)
-> +		iommufd_put_object(ucmd->ictx, &hwpt_paging->common.obj);
->   out_put_idev:
->   	iommufd_put_object(ucmd->ictx, &idev->obj);
->   	return rc;
-> @@ -472,7 +492,7 @@ int iommufd_hw_queue_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	if (IS_ERR(viommu))
->   		return PTR_ERR(viommu);
->   
-> -	if (!viommu->ops || !viommu->ops->get_hw_queue_size ||
-> +	if (!viommu->hwpt || !viommu->ops || !viommu->ops->get_hw_queue_size ||
->   	    !viommu->ops->hw_queue_init_phys) {
->   		rc = -EOPNOTSUPP;
->   		goto out_put_viommu;
-
-[...]
-
-> diff --git a/include/uapi/linux/iommufd.h b/include/uapi/linux/iommufd.h
-> index b64f6330468e..31371ccd1ef2 100644
-> --- a/include/uapi/linux/iommufd.h
-> +++ b/include/uapi/linux/iommufd.h
-> @@ -1138,7 +1138,8 @@ struct iommu_viommu_tegra241_cmdqv {
->    * @flags: Must be 0
->    * @type: Type of the virtual IOMMU. Must be defined in enum iommu_viommu_type
->    * @dev_id: The device's physical IOMMU will be used to back the virtual IOMMU
-
-The comment for @dev_id is stale now: for a tsm-backed viommu it selects
-the device's tsm device, not its physical iommu device.
-
-Please update it.
-
-> - * @hwpt_id: ID of a nesting parent HWPT to associate to
-> + * @hwpt_id: ID of a nesting parent HWPT to associate to. Must be zero when the
-> + *           selected vIOMMU implementation does not use a parent HWPT
-
-This reads a bit odd. Whether a type needs a parent is now decided by
-the kernel implementation, but userspace has to know it up front to pass
-the right hwpt_id?
-
->    * @out_viommu_id: Output virtual IOMMU ID for the allocated object
->    * @data_len: Length of the type specific data
->    * @__reserved: Must be 0
-
-Thanks,
-baolu
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
 
