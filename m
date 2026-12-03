@@ -2,131 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260AE606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06AB2606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I68z3+pK;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=M/kUAOhg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4R61IJ6T;
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ziJLbEIc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bHXvDOAa01O20sgk0Cz8U7sXTxzlDqGM8xmBCCrTRdQ=; b=I68z3+pKupyqY3aDaah1tTqXbw
-	j2YwTeUPxTv5lRPNqdWUKUwjPA+J5KYsotJyeheuWsEecibkd6fcOeVbqKkACLkXjeF2iuhV4qxGE
-	ybB7aXlAEQts1HQJ+mIcKChfFCYxwu58/tTploPt5iK9ppO+vhp0ZGcYoFpP1/6CfBka+j0TLHUs3
-	SskNSm+ZJ7QpkvnfgPXo0bMu2M5btpCFxn01yBFbnwWDasqIM9ONvCK01p/h+d37tH9VtyaCYDyT4
-	UBW120IewKcGq4iK4q1LbBcwuAbKbHariD9O7n+OBAr9sMh3tfc7k9+JBqec+lFuR8BrHBwsy4f85
-	PVhM7sJw==;
+	bh=DTzUCInnOakAm9uh2+khMum5Ejx1ocTirbxACzjov4E=; b=4R61IJ6Tm2vrCds+oYEcK026zi
+	7tBb2JPRGyMQ8GK/NAWdEMqHo8ARrnSZM4yJkY5rZL+NgMuQpH9QD3ngEFhpmjtpLPC0rmbnto5mk
+	gLY3R2HAirOi4r1MW96Ucj8ADsumoU8gZn6c91I+4ohpcASrHnQmjICRHNgoLXY1QkM/rPON1gfNi
+	ojKUul+mywzAEpuemoD4vMdCzwczi+HdhcKTPCf9fVR879ILb1LRX2PZsdfWnshxR1f2K+mB7QYJ0
+	4ncq71PAERDTPJPd9tpfAx6THg9a9zGVCu4/I7YU/saLdyeiNBFefFYe0hM1xOUBLd3ziZGkfqKtu
+	ZXoNJ/9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxvd-0000000DSE1-3iEs;
-	Thu, 03 Dec 2026 03:56:17 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xYxwK-0000000DSOU-0sRS;
+	Thu, 03 Dec 2026 03:57:00 +0000
+Received: from out162-62-57-210.mail.qq.com ([162.62.57.210])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxvX-0000000DSCz-2Xo8
+	id 1xYxwE-0000000DSMU-3bHJ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 03:56:13 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=omLhTLzYqwsCFG/ZaEFF28/ozQhLkn+NHoyAu45ULqsp2BAK4AhxGnquonxpSARUA5pAg2D2yLP9H0krWlfmHluObo0UT3Lhi4nGbHrdV2LPruRhx7bzYauzuogou8t56OTPETUu17NEPtd8g8PdgQ0cP9ErGp5yEziABSel//Qnf9kbVb9tQ96id269h7KGJnnsnbrzv6jgj/StUABCvbnbME/HXO7FlcPVAGKRj9D3YzsoWSGFBg7n6iWpp0Eo6PYkq5ANIaUgZ8I7NXzGmv4oPZMak2hpCuHPEYcY8z2xnoQQTAAgWr1LLM7JxCgPKZnWK8c/h1Vy2OoJ7faIdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bHXvDOAa01O20sgk0Cz8U7sXTxzlDqGM8xmBCCrTRdQ=;
- b=Z5be3Nfs/ZbSTzNzwrH1mOxYIOk7B7YqLUaIanXQ0SQUdKL18/BjFEI9/OT87CJR7J2KO1RtkOztiJXFzMM50DShxvToyoHtiXkHaNVN8y/YZjtQZjAvKev2yHW2ydGZePG8kJIXb5S5z/ic219rR2sOD+MM9nqByHxcsjnhIYh66UYfch/xMVXFet1gEPuCv6lwnszIAWbKq/tdw/FifR2JnU987AExCvYZjft2EwM9DRdkvqzgDyqucTGiajS1UAhUT0ppT+JKf91wic0HISmzDGmessPaEAigOqk2dmjaKFNMHFvhzv/yyRhMDOsw1EJmv/0J1v/Sr61xjwGrvg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bHXvDOAa01O20sgk0Cz8U7sXTxzlDqGM8xmBCCrTRdQ=;
- b=M/kUAOhgYas1nYdCdLzkkkWfgwpvn2dHKYFtQcns4YF3vsDkadKXn/DHODe92OQC6BM5CrVp5bKT6pXXk4r4DP3G4SOiu/87F3ATM8y4MvhIgnljlj+BTzekUgTZB8F7jPjdq2nqhQbq4txQslEZqDPXtQDs1YEsEpWp+buKphZJzSfEzdmlG2BfJPXQnbrFuD4cUQYmvGa8w8LD7OGmVOkW+AAx5hXRfIof/kLCgZfnY3uVs33zb6T6nCKZ250xcmXp2xNMthfTUudrHDWi8DOo3p25/CZIlUJWwQx4koll/8EShm5Q/h1swuE25Dmi5COd9ecU65dqJKlDkPQJaQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS4PR04MB9506.eurprd04.prod.outlook.com (2603:10a6:20b:4c9::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 03:56:06 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 03:56:06 +0000
-Date: Wed, 2 Dec 2026 21:55:55 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] firmware: imx: sm-misc: Add missing slab.h
-Message-ID: <axDoS4TrRivw69DL@SMW015318>
-References: <20261203-sm-misc-imx-v1-1-e9d31dacff0c@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-sm-misc-imx-v1-1-e9d31dacff0c@nxp.com>
-X-ClientProxiedBy: PH8P223CA0013.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:510:2db::30) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Thu, 03 Dec 2026 03:56:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796270207; bh=DTzUCInnOakAm9uh2+khMum5Ejx1ocTirbxACzjov4E=;
+	h=From:To:Cc:Subject:Date;
+	b=ziJLbEIcKkyJfAdsCZ7ZshkL4fYQ6Y4XqM6K5TRZxpm0gvYp9Wa/1KUuTxuuBnYYn
+	 iEoafyAhHSX2qs7tmCZa7TnOg2A3ex8jAqt0/bjGv1NvcPhK9lG5CCkeWxDYb9NGs0
+	 FAsimXrWU93v9mQR1/a5AvWmssq1ZtmzDvfP4iDw=
+Received: from LAPTOP-A8STVENV ([117.147.100.214])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id E2C3E246; Thu, 03 Dec 2026 11:56:44 +0800
+X-QQ-mid: xmsmtpt1796270204td6dxxvnw
+Message-ID: <tencent_ACBAB383CAF35D4851FC14E0EA5BB7649208@qq.com>
+X-QQ-XMAILINFO: MXi6VldghLL7To0dYoJ3CmpLMezZGjSfmo9vAb1I0bLOlre03dC8wiVTh8FjcD
+	 2nHg7qhHA2T0pmhU4U/0nt3meJbGAbj2LJOIjUdrZ1gODIY1HmgJOZPqwkx5i1vbn+DY54pnhSyR
+	 frkaG2aMCssm7Xju4oMKri7HvzDnqUNxKDn3Qk3YkHxqNPWL2ZfQH+lhEdEomfRGSd0I4os/ERPx
+	 LalFzM9IrUzfIOG06IU9+pLsNKJhfoYZaJRcwSYzk5QH+vRRdsJNBYT4DDEZxnbVwjSzGluJvjrV
+	 NUOfsQ5yPWilxhl3JjrN60G3NFK8YDGG81xLUROUqCcUIi6fFa7NqWXd1LiP3T6cB20Q030B3gy9
+	 WwPt33RVT47cb6lPh8PfguwZe7TnXIDPGe5ctjdwbBprHwsgxM1J0UACSRGBo2pr2duchtWbEnvJ
+	 mF6fcgP2i5k9dvKJryjlF0K2Zgf1q+eZCxd8JpC5q6bt5jSk81Ruhz46Qk6PVzVPYkvmyiGl6WYX
+	 uhzuOyjAtZj9aef7z2iVtE+aB9iSRXbwKNXcvkikAdE/xGWlh72pnPuRs1YyrxrlTkH+3E7DWK8Y
+	 7plhqBMcJloBflOLJs7Qk/V7eMXzMLkxq0VWvKhz9bozc0VmK88lnDUdcKvTvPfDYy0u6H6rwbOk
+	 YeDDZkEZWy2I2tvupSqh1J4ItkrJuOgMyVgv9x0nq/gbf8du8uHntvUERtAw0h6FddKH5OBAzLoa
+	 yOL9pi++BO5zkqvA3nmBcqLgOZ/NovVRQ9paUoqoGi1TouFyvrEV8wiD995a0FfgxkKkuAZToPIk
+	 ShysTKOgcdCZvsvNIoZxq981N5L5cMuD6NXiO9i1WgTk9H9Qflb8ROTht1ikapzrs6cd77JBCJaY
+	 HcazVmUVyrBBKA/8+NmJ53mu4Dl4T4+/YR+nfvyI340vhjJhfUrlkOh+pheO8BpcE0xWhSlBXvI7
+	 mnd0IS5FZqbuntBpEMxus3GErDUfH/LNvzNMoVE7mDnqV/LeFxqOgxodEshJG5we/hcV3EFf86y2
+	 K5yyzUyw==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Yuwei Chen <2522445001@qq.com>
+To: Hou Zhiqiang <Zhiqiang.Hou@nxp.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] PCI: mobiveil: fix device node leak in ls_g4_pcie_probe()
+Date: Thu,  3 Dec 2026 11:56:43 +0800
+X-OQ-MSGID: <20261203035643.2020-1-2522445001@qq.com>
+X-Mailer: git-send-email 2.53.0.windows.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9506:EE_
-X-MS-Office365-Filtering-Correlation-Id: d53e91d3-deff-4ccb-4340-08df50f15b5c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|19092799006|10067099003|56012099006|11063799006|261021121427099003|261009223027099003|261102123227099003|18002099003|22082099003|3023799007;
-X-Microsoft-Antispam-Message-Info: XQAx6YgKebOF5LQ5axX3Te/lMUagbhD9dOxdtL70DpQqwMD13SEN4axLTrL3KlQoTEhWwgD9AAraiEXUdfPKs11Qv1qq2q/d0mf1YpzeRwFtV66gBRpTA3H+sDUrg3TXNV5ckwo6UbBejbOw4PLmLHMEfeaYaBS+TPcLTAi2vGuodHwIbkttDvN8LbTgjpL4w5bEvZQ03vQEVnCwfyBUfMfgie0ApBxB7YTjEbKA2n//3R1Z5UXqRtUZNk0gORK/YtE+7s1txGGX2XIZlWbLFD4AlbsUyENVvqKNU0rkp3Zs2vNfXHcNn25Levg5BV6nryVUof1uPNSLxce8VNwG/V9maKSZy0hv1REkJ4U9gyNfU7MX0j0MIhmjnu+JSXZmquwReC+I+tadlg+vMBSKBFZEfq1jfkAiaOpeAUoc4DOVdX9sNd8aHAlV2e82Ajx3ZZAd/k7aCvHBj50nMDzvkJTxcqGsfVv80aUJHCJfCFrb0ExeIGpfUUincqHg15BizUPuW2R0pLDcAgrK/Ohzp0ufJjtY/4N/7D1HolQc0FBV3x/fTh+cM/gfGMskjKn0/phNp106g799rg5sU/OdlHvJG9bfInwNtntTKjZO+vIdEN+PrsXhw//kbeQ3oiget3x/YZaBbBjtct4woWieJazfR3Y2pEtLP//PK2Mbgcc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(19092799006)(10067099003)(56012099006)(11063799006)(261021121427099003)(261009223027099003)(261102123227099003)(18002099003)(22082099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?B50XlJyTPj9K5PRgBSIWXgvSWjRwqPcEXLoyKKuzrsimKn0vgxVsboTVP5eJ?=
- =?us-ascii?Q?8lGwKOsscHXuibYv1Oe/ZWGh8+IC+Vsb+Itf6hodC4ymSVNjMYmricUI2X+v?=
- =?us-ascii?Q?Qfk1qJREzx0coxX1xOeJlwfY939pHKPJl5m4a+yTy790LJPeSJh/hnASZwV+?=
- =?us-ascii?Q?IkpRs3pj9lSmSKqHIz6fkGToz1jJXTq58O4rX/CKQdRNE4HNS0A7HGA6fEv3?=
- =?us-ascii?Q?bPAHTWlldkV04qIri7z4Wf/TiK8fmnHqE//EbauOWxFS2O63GRslTm2xqoK2?=
- =?us-ascii?Q?ocgYt7vBkjs49yX+k+N57LYW4u7BzydWgJMczI6w9R/a7kDGab9O8kLpGw9q?=
- =?us-ascii?Q?zPLtq+CCz/6PLvferME4hQQh3G4XOsz1JJne0yGAJtWqd7WNyAKnQnNsQy/s?=
- =?us-ascii?Q?wdzGHCS6y7oTtuydYGbXFG/GeM1PKZTljFI5afV3PJN9KjAZcTiTOCSRXlnU?=
- =?us-ascii?Q?wlSkuhvSdsI9d2rhUEp2GqZawnM2MO0g2mnU6x06Fuzy+XPuj5wyKSjQcgLA?=
- =?us-ascii?Q?KDcmJ2BBkMOoDRmpRt8nK5g5GYIdldHVbwQYYn0gkXs0cAP3l9hg+jgm3gPz?=
- =?us-ascii?Q?i71qVyLFIA3JY0XEeF1JWh+Wky+cXgpUJmQvzukJV2hld99krq83hLXdRPR9?=
- =?us-ascii?Q?Q9omu1Rb11HUTTs8Vm8FIflFXex2c3uoVgb/R+eJ4uTZVZcKeBjp1C9sDWXr?=
- =?us-ascii?Q?VjGFLyjsfZLaUClb0NMniBKo8i7RxAbWJ+AHt2p0dU0r/j4CKBgVF+z0QuJl?=
- =?us-ascii?Q?9NLIAApgaGnjnzPvThRFBXA3JMG843lOcBoI0qHqsV99ykNBLZl7swZi0AoM?=
- =?us-ascii?Q?bpqJIUN8VBxsEeQ0roBxb9moHeKUCuJChLSk8aPTpibIlO+2T1fsfIUK7Q/k?=
- =?us-ascii?Q?NCSzsOYDZqNy2brNQ6LOLAs+a/0Ce6rVSsWA6xwfbm0qW22k+2rifSUAGkGB?=
- =?us-ascii?Q?0qSSlfmD+LhcQCmGImdjFKtjdgjJw/eEICA43CobKUFBeuFMD6MreY87j2UK?=
- =?us-ascii?Q?fjcJgKi2LCF68ZPdG7PqFCQ5XQj0qvg19xipwqmGwjaecqWabQClSMEQV/Ih?=
- =?us-ascii?Q?3vOwyxlgtKEckVWiYzdohPOHLOikulMiZMrd5gLYTv3pVNyR6heeZIW+985M?=
- =?us-ascii?Q?Rve2YRE6Ks6XWM+l+xOgQmJA1s/Bwan69rTS2DK40JE5HC2k31LDa8Z4BnhJ?=
- =?us-ascii?Q?4cqBbrWiiDPQmMufDig5btiHw2oxhcLx4IlqqbIFx5mnYOSLXqy7fEDz6Gzy?=
- =?us-ascii?Q?+3itHAx4CiU1lzSV5rrQheIAvsDJ5xDNi0X1fDA0s8EQCjhb3wIcCjUd11XW?=
- =?us-ascii?Q?ZBz8qk5mxpclbBO/gbe934nkTlPbQogPzPg16oaCV72JQMxJ8EpbT+V8ufax?=
- =?us-ascii?Q?osp/NvzwK6NecigC2ohrv4EdwHqhtZjmc1utz5bB0pg6wKcpxeXOsQwm92kw?=
- =?us-ascii?Q?57hS5pthvl7e8ZsB1mj5D7e5qx/pbFccH65pbHUFofuSOX9rhMraNw166fc8?=
- =?us-ascii?Q?+GVej2ydlpSG3Fdygl/pibeNoLSWNUfNhzcH35RarFqMe5fWoIXxaOdUnByL?=
- =?us-ascii?Q?uJXz8RKNafbx9BV28Vs3ftSChnK4prpMDLP2Dd/hPPruIkv3eatFomtSV5/z?=
- =?us-ascii?Q?MbjQv+zYjFkQDFjMkTts6kVZxbj2WFihoXbd7xznMM/ZZsCC6Low5P3jH91I?=
- =?us-ascii?Q?himGVj5YiG5XV/pI/HYUcDDH3CBILHgOTpBSBE0d6/VZtHo4jFFtNjPinoBO?=
- =?us-ascii?Q?30W1orqPAOSgwHVZKTlTT8mBunjBKCfrkoj104Bo2lrgJlTi5c7b?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d53e91d3-deff-4ccb-4340-08df50f15b5c
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:56:06.2168
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ihtato5dbTrIbQXs60gMhfa587wznonfNtd9UeLrsuyNtHHETz0kR/Nh1egJxaadeZMVdzMQss86fQlm0rRjunHqBRj4tP0gt+dqlk50tJIBlZR4cxTS4AWypN+g7TbW
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9506
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_195612_571667_267AC32E 
-X-CRM114-Status: GOOD (  13.82  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261202_195655_436300_34184F98 
+X-CRM114-Status: UNSURE (   7.98  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,47 +83,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:55:37AM +0800, Peng Fan (OSS) wrote:
-> From: Peng Fan <peng.fan@nxp.com>
->
-> Include slab.h since kmalloc is used in this driver per the Include What
-> You Use (IWYU) principle.
->
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
-> ---
+ls_g4_pcie_probe() calls of_parse_phandle() on "msi-parent" and uses=0D
+the result only as a NULL check. The node itself is discarded, so every=0D
+successful lookup leaks the reference.=0D
+=0D
+Drop it after the check.=0D
+=0D
+Fixes: d29ad70a813b ("PCI: mobiveil: Add PCIe Gen4 RC driver for Layerscape=
+ SoCs")=0D
+Cc: stable@vger.kernel.org=0D
+Signed-off-by: Yuwei Chen <2522445001@qq.com>=0D
+---=0D
+ drivers/pci/controller/mobiveil/pcie-layerscape-gen4.c | 6 ++++--=0D
+ 1 file changed, 4 insertions(+), 2 deletions(-)=0D
+=0D
+diff --git a/drivers/pci/controller/mobiveil/pcie-layerscape-gen4.c b/drive=
+rs/pci/controller/mobiveil/pcie-layerscape-gen4.c=0D
+index 4919b27eaf44..4919b27eaf44 100644=0D
+--- a/drivers/pci/controller/mobiveil/pcie-layerscape-gen4.c=0D
++++ b/drivers/pci/controller/mobiveil/pcie-layerscape-gen4.c=0D
+@@ -198,13 +198,15 @@ static int __init ls_g4_pcie_probe(struct platform_de=
+vice *pdev)=0D
+ 	struct pci_host_bridge *bridge;=0D
+ 	struct mobiveil_pcie *mv_pci;=0D
+ 	struct ls_g4_pcie *pcie;=0D
+-	struct device_node *np =3D dev->of_node;=0D
++	struct device_node *np =3D dev->of_node, *msi_np;=0D
+ 	int ret;=0D
+ =0D
+-	if (!of_parse_phandle(np, "msi-parent", 0)) {=0D
++	msi_np =3D of_parse_phandle(np, "msi-parent", 0);=0D
++	if (!msi_np) {=0D
+ 		dev_err(dev, "Failed to find msi-parent\n");=0D
+ 		return -EINVAL;=0D
+ 	}=0D
++	of_node_put(msi_np);=0D
+ =0D
+ 	bridge =3D devm_pci_alloc_host_bridge(dev, sizeof(*pcie));=0D
+ 	if (!bridge)=0D
+-- =0D
+2.53.0.windows.2=0D
+=0D
+base-commit: 3dbdc13bd4b313b3d94c0f719378a4641a39db46=0D
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/firmware/imx/sm-misc.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/firmware/imx/sm-misc.c b/drivers/firmware/imx/sm-misc.c
-> index 178a3f7485b1..aafbe7ec4eb4 100644
-> --- a/drivers/firmware/imx/sm-misc.c
-> +++ b/drivers/firmware/imx/sm-misc.c
-> @@ -13,6 +13,7 @@
->  #include <linux/scmi_imx_protocol.h>
->  #include <linux/seq_file.h>
->  #include <linux/sizes.h>
-> +#include <linux/slab.h>
->
->  static const struct scmi_imx_misc_proto_ops *imx_misc_ctrl_ops;
->  static struct scmi_protocol_handle *ph;
->
-> ---
-> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-> change-id: 20261203-sm-misc-imx-24e20cdaa8b0
->
-> Best regards,
-> --
-> Peng Fan <peng.fan@nxp.com>
->
->
 
