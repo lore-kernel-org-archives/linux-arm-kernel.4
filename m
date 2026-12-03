@@ -2,109 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0BF606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1536A606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 15:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nzHJDGoq;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=aNoOigGh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MVXJ8+Lo;
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Sz5xgevV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=pqbSxRCxHJP9hspJpe5NR4/rHheigL+MeJK+tM4ksKM=; b=nzHJDGoqkVJtDva2bUGAPw62tt
-	WtY3RLLNyRFXlLGANOvmsfp46ohd6Yu3+w5GTdvd6UDG3WagcevmWlGYgX7pJZwlNh4blckQwKI2Y
-	KF8rbs8uC1NwlWQhpSAnOdAJySMgRLuMEjLx4QgFj1pjIh2uj4RKjAGfhLteGvYRbwzU8QxYRKsrW
-	hwlNwWxaFchqE/BkS8T6ZVwd9TH4Gxq4fBkDYFtclQDCqPMHEDdmZf66x79uDXkb3b/IjNi+wmCKB
-	q82zwPla0U8aOcF72+SOiwQKtVXBMu9LXqRno9RP4VkWC7XgGPQ2JrjJ+bUDDY2us00mXIMllT+xC
-	4G3rXdoA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:In-Reply-To:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OH13rKm6aJnfQFLS+osl1NkVw8pPuW6Hdy0WTjnOhx8=; b=MVXJ8+LourM3Mg
+	SNzoMeHfRpn+cR/y0LnfJjTs0E0teLDOEdo4gv8uvYvUTt81lSfPbNIJGACcWFE1xGH5kxBgHJ38M
+	XsahVt9+FoLPZJpYYsIhkXZ5lTXLXHhWnVduK+SE19E/XQABDhRNxK9BdvQBcPdmNFlLGGOw+mpwh
+	mApB6Lx6q2iq2uA0igqpp3KeZ8/yxsuYlWIURNqVVS6knaHMTO9oGfeSgb7q45E5nUZSW1k4+65O8
+	xW61ThNtb2juVj6BwI2gXTwczQvwZcLDv75gO/M2pvBvpZIvhqQTpzXuSoZNcfwgxG94rwSIUBX3a
+	wghz5DdbyANzqc2t0I3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8wD-0000000FB8w-18BS;
-	Thu, 03 Dec 2026 15:41:37 +0000
-Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
+	id 1xZ8UL-0000000F5cr-1MsN;
+	Thu, 03 Dec 2026 15:12:49 +0000
+Received: from mailout2.samsung.com ([203.254.224.25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8wA-0000000FB8Z-39Os
+	id 1xZ8UH-0000000F5aV-0jpi
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:41:35 +0000
-Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-1b5786e099cso15028529c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:41:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796312494; x=1796917294; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pqbSxRCxHJP9hspJpe5NR4/rHheigL+MeJK+tM4ksKM=;
-        b=aNoOigGh3L17c3S0Ro+5ulhe/58hvn3fdFPBMQZV7QaHTLXU/puWV7YwyY82DU2jfZ
-         JjCuvayOSDCHSBz/EvsvDw71Gu2We57PVlul12H//GVc67JudxBVxiY7Rz7IU/wuXzMB
-         NrqAufxwuRtdxHgI2fNOQ2VD7k1Y5ivRDaXDjqyXc1pq+wRoz9qW4/kP7zKDUzdTaqbD
-         +iL9b4TlNjkFXFpspVzS94caZPaKQRqZ7hgKBOByLRpGHmT/KYtrRDC1SUFKdJxmJMj0
-         ha5cNAdJbEyFC3jLRU5Ci4RWhfLJwaOOYZpTe4kOaqPG74pcS1HE556N05NHjeLFYw+z
-         jjjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312494; x=1796917294;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pqbSxRCxHJP9hspJpe5NR4/rHheigL+MeJK+tM4ksKM=;
-        b=UB5noKesp4Ud9RHsvLw29ES8O8SX2SkRD6J7X64v1myDbmRNdpSR8Y7XhxMxyVrHFu
-         UyiXWSOi9gVVH3EEt0oa3g64W5DzwAhyn5Esye8EqG020QDVcbDbJNeWlaDMVqNLCAIV
-         XahYQM5QhnL+jjDIzokDN8BRB/yPGO9jZ6SlGUh3YRj79tmppag7fzCSEZwo8Q9pm5zt
-         dzwkMup+jsew4IQ46P7dQ5eOCBt2+4cyw59ZmhKssCa9U1Be9IWg5X3msrzgwOvrhI3S
-         0ltRS035Wp3NGZTle1l4i5BP9tLW4js7yzdDIrHG4/ehP/e/A49XzMP8yO3i21nBsU4U
-         h5Fg==
-X-Forwarded-Encrypted: i=1; AL+hErFzQcWdxGrK5x+Yt6Af18TtZURVSPSpAAYgnyThr8am1UhQIF+A9seZ518wPAkluUcZNcS81yyyVRLCZrWRtNWX@lists.infradead.org
-X-Gm-Message-State: APuU4Z+omS7pHmHi09WNw6RomL09YRvFrTV196N4mZBxB7dLEmhi0XTQ
-	eiuVcbejfyIcUmIl1yD/i23Kar9zjs95QY9Eyz+1QAsfWC6jsJkRSQKNuUR6nxJekyA=
-X-Gm-Gg: AZFdTZf9iqfcDmajVof9ZWSPj8Xzpgjp4ofCM4RPP6OWAqf1UuFMZEXUlK/ddGFE0FA
-	Axc2jZ/INxSAq/fjJLFST/xGrlHR98nlVeHJlawNx3FMV+e0ThAEmPeFx/ActUxkH5mK5ddYpG4
-	uOfE+8RVx8kxbNuwRSP8ppzYRtLWIZncBmY+URhPnfwvYkyZEJKijWEDKpXTakqgHbTe1AwmzQN
-	Do5oXXzP1k2KjPK2n8lt/Pu29qJJ7UNcl7/3TieOOcmkoIHytZkRpTeHrLgGJ75wSl8VDvbh2zd
-	R7d5yA4mmHoC6vO/G+NAc1672IkRMKkH6Ru6xZjaIYvcHCmbiN32u3Foznv7W+Qali1fMklNldJ
-	lfAyKS80yxP6wANIaphhInWXGN9QCa8Ot7bft+sTDomw1c30IPjmc6g2hOFkft8DPg27bUUkeUV
-	HSJS8D8J4g+0vjLXfnGkMwYXC89A2DE+dosk1KshV0V+N53bqDxA1Ko9jkWNkHo+tJi958P5GF4
-	6FQ3SXDINkT2xtuuVn/d9UL4pqFJ+oOt6UQMbv/NprCva/HDF2vPOA4HL9fjT+4vEm5NSI1HLr5
-	Heg=
-X-Received: by 2002:a05:7022:f8c:b0:1b3:a89c:c456 with SMTP id a92af1059eb24-1b55689eab5mr54651791c88.6.1796312493622;
-        Thu, 03 Dec 2026 07:41:33 -0800 (PST)
-Received: from ziepe.ca ([140.209.225.78])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm167740204c88.9.2026.12.03.07.41.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:41:33 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZ8w8-00000006lmd-0qSU;
-	Thu, 03 Dec 2026 11:41:32 -0400
-Date: Thu, 3 Dec 2026 11:41:32 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Suzuki Poulose <suzuki.poulose@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sami Mujawar <sami.mujawar@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Jiri Pirko <jiri@resnulli.us>, GONG Ruiqi <gongruiqi1@huawei.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v2 0/6] firmware: arm_firme: introduce FIRME support
- for host attestation
-Message-ID: <20261203154132.GC1074888@ziepe.ca>
-References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
- <20261202141657.000002ba@oss.qualcomm.com>
+	Thu, 03 Dec 2026 15:12:47 +0000
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261203151243epoutp027af10e9f44fab8ef8bf21cfe656fab09~txx8tZrb12401924019epoutp02X
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 15:12:43 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261203151243epoutp027af10e9f44fab8ef8bf21cfe656fab09~txx8tZrb12401924019epoutp02X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796310763;
+	bh=OH13rKm6aJnfQFLS+osl1NkVw8pPuW6Hdy0WTjnOhx8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Sz5xgevV1OmFhB0Xi3TfxN3rbf9PBkIl4nkViha94VSdQc8YwcFxzxTl0FUpH7K5R
+	 uQr93K86eO1T62VqjpE3dXZMz/3mRJGgmV8FRSzdAZ0EJuZwxoS4I1zFirV6Hj7Hwn
+	 j/7vwXdOdAFUOQBTFAuiKNrkhUnkh6WYyx2vwrfs=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261203151242epcas5p4d477efb3e6adeda4a6d9d3e807b01543~txx8Qe6oz2305123051epcas5p4S;
+	Thu,  3 Dec 2026 15:12:42 +0000 (GMT)
+Received: from epcas5p3.samsung.com (unknown [182.195.38.95]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jgJ5j4plsz2SSKX; Thu,  3 Dec
+	2026 15:12:41 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145347epcas5p4eafb659b5f90098ad8f6c2f1658c838a~txhbXUkLx0839008390epcas5p4G;
+	Thu,  3 Dec 2026 14:53:47 +0000 (GMT)
+Received: from bose.samsungds.net (unknown [107.108.83.9]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261203145345epsmtip1eed4678592af0c7c1bc323dfa258c6ff~txhY9QpOC3228032280epsmtip18;
+	Thu,  3 Dec 2026 14:53:45 +0000 (GMT)
+From: Raghav Sharma <raghav.s@samsung.com>
+To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
+	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
+	conor+dt@kernel.org, raghav.s@samsung.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
+	pokala.reddy@samsung.com
+Subject: [PATCH v4 13/14] arm64: dts: exynos8855: add cmu_hsi clock DT nodes
+Date: Thu,  3 Dec 2026 20:40:45 +0530
+Message-Id: <20261203151046.1562399-14-raghav.s@samsung.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202141657.000002ba@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261203145347epcas5p4eafb659b5f90098ad8f6c2f1658c838a
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+X-CPGSPASS: Y
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261203145347epcas5p4eafb659b5f90098ad8f6c2f1658c838a
+References: <20261203151046.1562399-1-raghav.s@samsung.com>
+	<CGME20261203145347epcas5p4eafb659b5f90098ad8f6c2f1658c838a@epcas5p4.samsung.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_074134_787965_2287A704 
-X-CRM114-Status: GOOD (  14.45  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_071245_540808_8DED171E 
+X-CRM114-Status: GOOD (  12.63  )
+X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,27 +96,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 02:16:57PM -0800, Jonathan Cameron wrote:
-> 
-> > This RFC patch series introduces the arm_firme, which provides
-> > the common APIs used to firme service driver implementation.
-> > each firme service driver would be implmented based on the smccc-bus
-> > with common APIs and add firme attestation provider with smccc driver.
-> 
-> Hi Yeoreum,
-> 
-> For an RFC I like to see something that tells me why you don't consider
-> it ready to merge.  Is it spec isn't finalized, or your have questions?
+Add required dt node for cmu_hsi block, while at it add
+sysreg_hsi node which contians bits for DRCG and MEMCLK
+which are used by clock driver
 
-I though the spec was still alpha? I know we are still having
-conversations about what should be written in it..
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
+Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
+---
+ arch/arm64/boot/dts/exynos/exynos8855.dtsi | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Jason
+diff --git a/arch/arm64/boot/dts/exynos/exynos8855.dtsi b/arch/arm64/boot/dts/exynos/exynos8855.dtsi
+index c2617cd5d51c..8ce136e1e4f7 100644
+--- a/arch/arm64/boot/dts/exynos/exynos8855.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos8855.dtsi
+@@ -241,6 +241,27 @@ pinctrl_pericmmc: pinctrl@154f0000 {
+ 			interrupts = <GIC_SPI 395 IRQ_TYPE_LEVEL_HIGH>;
+ 		};
+ 
++		cmu_hsi: clock-controller@17000000 {
++			compatible = "samsung,exynos8855-cmu-hsi";
++			reg = <0x17000000 0x10000>;
++			#clock-cells = <1>;
++
++			clocks = <&oscclk>,
++				 <&cmu_top CLKCMU_DOUT_HSI_NOC>,
++				 <&cmu_top CLKCMU_DOUT_HSI_UFS_EMBD>;
++			clock-names = "oscclk",
++				      "bus",
++				      "ufs_embd";
++			samsung,sysreg = <&sysreg_hsi>;
++		};
++
++		sysreg_hsi: syscon@17020000 {
++			compatible = "samsung,exynos8855-hsi-sysreg",
++				      "syscon";
++			reg = <0x17020000 0x10000>;
++			clocks = <&cmu_hsi CLK_GOUT_HSI_SYSREG_HSI_PCLK>;
++		};
++
+ 		pinctrl_hsi_ufs: pinctrl@17040000 {
+ 			compatible = "samsung,exynos8855-pinctrl";
+ 			reg = <0x17040000 0x1000>;
+-- 
+2.34.1
+
 
