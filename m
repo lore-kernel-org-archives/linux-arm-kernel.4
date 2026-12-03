@@ -2,118 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96200606A6A5
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8377E606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 18:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MNUeq8FV;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AgZAwUsz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R28eKJBB;
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d+sCdIka
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=J5yx66+zx9gI/CcgcDnhQkbhfRqImDnfnkdqTQ8n/1k=; b=MNUeq8FVLMHjsWcVYgdZTk9PLw
-	62MfFVovQieEsQXG40wyZppFSbkavgnjcADaCkt9h0QtHVfDt2iElpm041gBGJEe4qIvxClLeNJfq
-	ij0FSwg6CnOPyujxgcVsXr5Qjx1+kPuC02Cylrm3jVvH2t1WoRrd6k2Wp+gXKIz+8IuK71dCCNptp
-	tl54WhGlV8W27yuQNyhY+h/MpZA/sd9244XjGA7UQGXXYY1bzwZVxYlsFuy/aSoGwFwQNsp+Fz1yJ
-	h+v9XE65uxidA010RnX/jwfvKdXvV951P37dyvyeR6HqeTmb6dqJ2vE99OEWptiLDo2K86MVDdwEs
-	OItHdo/A==;
+	bh=GtBq0QKWnat71pdCw9+eFqUKKW16tJl3/JKfz5B//L8=; b=R28eKJBBZjo1mN3J2evNZo4tmR
+	ja2eVaG78q7ICwoj6OWREZ1HPMit16gci//6VEYJW5I+g1PrlYJ7BB5lHby7AYSbaEJZ2wNeUFCdV
+	u6xEr8ni5JihBlQ8eDbteiFhmxSoxoKHyOPBGhsRsEYyvg0dx2USAxp+dcSc5T3CzgUcRLpg6/cw2
+	5YIsZJP1RQS9si0aslmbDaYeRxRjT/NuETTSYDGBTkGYot7ks3I3JD21z8VuDWlQI2N6dsQeCUaRP
+	WViUa/f/J4Iw5cDWhZ2v2wcNlTOvGNntA7oCAURXQCBfNAFBdJt/9YKsPgQBCxyQaxsHSZkE2SCVg
+	CzB0+9xQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZB4F-0000000FWx9-0rRu;
-	Thu, 03 Dec 2026 17:58:09 +0000
-Received: from mail-westus3azlp170100009.outbound.protection.outlook.com ([2a01:111:f403:c107::9] helo=PH7PR06CU001.outbound.protection.outlook.com)
+	id 1xZB9u-0000000FXiZ-2nhd;
+	Thu, 03 Dec 2026 18:03:54 +0000
+Received: from mail-dl1-x122b.google.com ([2607:f8b0:4864:20::122b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZB45-0000000FWq0-2MID
+	id 1xZB9q-0000000FXiC-1w0k
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 17:57:56 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tg6m7aHqnUTyQ4cXWvcslDCTe6HlVXG4g7lPfEG2JylIYihSqxDvwWDLZ0hkWiOGDP74/MmEd5kUbeTU/ARSyJZ17ONXFxeUlc+z19gGC4rDgpUHKTgTuMADoO5ZOPBWm4jVv46B2M7QW7+p8QwJ/3Y9u+zr4iWZpsJgqXGY90oR8ee+qOHo2EyCl95sdUT4UJvjKmW9Gp29feGu9gsPDlHVJn0vsVg+zWZ++44Cf8M/U7fwjgkmrIqhUUrVmwf96oTWMCoHc5Q0uhG/pembPe04n/QhHDOvoiCpMTTWuDP51qi8N9j8y5NllV/h2OE3u7QJN0PIDFkYo0yLV8g1tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J5yx66+zx9gI/CcgcDnhQkbhfRqImDnfnkdqTQ8n/1k=;
- b=YdWous+G+t6vH/1kMltBh4Cj7GEuGQH/6qkJRuI+3H118Wc+wU5SJq5exjvBehWTPrQHAXywi/vWB4mHDKVPYKxUFO4j1M3WrXQ31d88D5bGbjAir8KOCK8RHCNE/6cKSUa6G89e9toBW9OQh/U+LrmNF3AXetyxoJ5xDqg9aQQUod/UpWsfq0QMFEOyD2sTX3LVJjcud77Bt/W9TCrPnSLcTQD2/gUBccCSzk1EhgSjxaQghPZz7nHpfU+Y/y/4I5k6Q6DSsgjv50oBD0FDSAtpiq3j/uTwuhMUUYCTC5JyetIp6+DG0hzBUoUx5llkPv6+rXnsDUGEPx0SrgQwXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linaro.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J5yx66+zx9gI/CcgcDnhQkbhfRqImDnfnkdqTQ8n/1k=;
- b=AgZAwUszAMdcFDqcDmqn7N1yXb+C9E/5J75CswCiSYIBQVF4ImWLhRZQcyd6+kS6lZCNG6mOaR0RqPrMP9fkk0ObdFqqFglCptvXZN3/e0sEHfvUlTM0JzOiH0iC03Wbe52HxPWaonPAvuwFu5X40JRc2Qm1oC7REBhjuq7orGU=
-Received: from CH2PR12CA0028.namprd12.prod.outlook.com (2603:10b6:610:57::38)
- by SJ1PR12MB6075.namprd12.prod.outlook.com (2603:10b6:a03:45e::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 17:57:42 +0000
-Received: from CH01EPF000BE94D.namprd02.prod.outlook.com
- (2603:10b6:610:57:cafe::26) by CH2PR12CA0028.outlook.office365.com
- (2603:10b6:610:57::38) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Thu, 3
- Dec 2026 17:57:42 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH01EPF000BE94D.mail.protection.outlook.com (10.167.244.202) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:57:42 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 11:57:36 -0600
-Received: from xsjblevinsk51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 11:57:35 -0600
-From: Ben Levinsky <ben.levinsky@amd.com>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>, Bjorn Andersson
-	<andersson@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>
-CC: <michal.simek@amd.com>, <tanmay.shah@amd.com>, <ben.levinsky@amd.com>,
-	<linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v4 4/4] remoteproc: amd_mbv_bram: Add RPMsg support
-Date: Thu, 3 Dec 2026 09:57:31 -0800
-Message-ID: <20261203175731.661503-5-ben.levinsky@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203175731.661503-1-ben.levinsky@amd.com>
-References: <20261203175731.661503-1-ben.levinsky@amd.com>
+	Thu, 03 Dec 2026 18:03:52 +0000
+Received: by mail-dl1-x122b.google.com with SMTP id a92af1059eb24-1b59dfe466bso87950c88.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 10:03:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796321030; x=1796925830; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GtBq0QKWnat71pdCw9+eFqUKKW16tJl3/JKfz5B//L8=;
+        b=d+sCdIkaZ7w/RGj5sqj9smODzgH2igr5DLMFxmD9sfkc6VvQ+TfSJaXWOA2nmdGrl7
+         dKpuXpu+eIETmStdJugag2ZeNqPILtPpCUQPURo25WCwty6RNo8cEtmKz2omJ41SMTAI
+         MSEvWgwgbDSw62BV5XNnStnz7seE9Y9RUpoGrIAojeXPoaEC2QYZUwueNQcxLYlNHK86
+         Dd71Gt+kCfShEzlXUwHrH6aq60KlsRaX21vYQwrhrigk4LW1B3TxEO/QNf91sND0XcaJ
+         0K0S+ky8DLWnMYjgIkidZEAKd4S+oKd045E+5zbYBHmoFjAlxYE3EjQvPL9+pN91Xgit
+         DRoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796321030; x=1796925830;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GtBq0QKWnat71pdCw9+eFqUKKW16tJl3/JKfz5B//L8=;
+        b=T7UaqA3tadwWcrChjudAHKysVwc+3kE/sHVy/zJy/ygN+k8+FdLvvabZ62sN2l45Uf
+         Q80V8GZPGApToEnnpBtvGpKEbgIRGBIbI2mbg7jtH6VOH6GSLzoMi4/gdN+ZxWvSBtKk
+         H5C64DcN9qGbWqugUF8xPcG2UOH+dbOte+Gz93FC8JCMPBo2S5RGboUrPf0XzPQntbKT
+         TA6WoE/hO2nfXRuJ+z52G565ydo8lIl5/CMg2wxGOeuIOg+4gq9TNcEyeCMcvzg2DTnw
+         A30ZHnWIpy65+qOqUEelEI+auR3irNd58DcTUf8eOR3kdRfwwEivcSJdaA7/+1n33EIM
+         8wGg==
+X-Forwarded-Encrypted: i=1; AL+hErGzN43sbPM12ARuQX8l8PIUbjxujHdib1Ogep+84BE+pqB34CBCBSHP5azQUOutrZ1yycZ7q4NLeQdC0HhLtjgo@lists.infradead.org
+X-Gm-Message-State: APuU4Z+40BXt3tHQSOuSNaO1cjK4HjJUpy4wEArocVRcDAmFuybgC4I1
+	+BvCjh54ieXUHZljXuogtmhq6UsQd935ge518tKSgIf0BDwBbulQC0eziUZ/ijtO4fE=
+X-Gm-Gg: AZFdTZfyUgZ8U6hAth9ZQxfOajXYuVq4OJimVP/rQonzSWENl9OiBEMEnOVuKNjG5EJ
+	AnMLlaq8uYK0iyLIRYwez1yzPOYKm8EAngRV82I0rxrImD/f0XaTdLNPeMlNX3wJ9ZmZtyyIjmR
+	0FIEwjdRHlc+q0HDgMrnxmBDjBIK3+9fMc2pjrJv8Xjn4X1bWNIYcyP5k+tkvyMKCB7UXQOZBiq
+	I+FcbntvX1DZgfXrGfZlie1xj2X+e2wjROfKfdB71A1oIMhLM62mRLwaRs6oUeNaX+PLdzUHzP5
+	OyELN9yGSpfqJrrD5ezlDxrPzeot/meY1Oq1XPDeviVtyWkAr9WSxyQyEWhcjIasCmzufzUHh7w
+	8pC5q2oBaFDximuNR3JZUWo0CouyXX7Q8LpKF8szfFIMfgQtsiVHX8c+W4pB3at+LhHcvvBH7Ah
+	6hl9a8IY9G0GyOxbJdx+NdNdrmt7rrShaOJV+LN2cq9B4vToFWPb4SJz3KmdTfA+PkGc5lV1rjo
+	v6581ldggzlbHkw6KMLK/AjuMcH3RIpVvzuzQhJBvN0LjqeG2eG8kQgXtSKQ8Il
+X-Received: by 2002:a05:7301:6083:b0:386:a01f:a36b with SMTP id 5a478bee46e88-386a01fa8d8mr56026407eec.35.1796321029540;
+        Thu, 03 Dec 2026 10:03:49 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3874d3d20ccsm2044961eec.2.2026.12.03.10.03.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 10:03:49 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xZB9n-000000072TX-3T0Q;
+	Thu, 03 Dec 2026 14:03:47 -0400
+Date: Thu, 3 Dec 2026 14:03:47 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>, GONG Ruiqi <gongruiqi1@huawei.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH RFC v2 0/6] firmware: arm_firme: introduce FIRME support
+ for host attestation
+Message-ID: <20261203180347.GG1074888@ziepe.ca>
+References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
+ <20261202141657.000002ba@oss.qualcomm.com>
+ <20261203154132.GC1074888@ziepe.ca>
+ <axGeN1E1N0IpthrK@e129823.arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE94D:EE_|SJ1PR12MB6075:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9054db15-02f1-4f7f-11e4-08df5166ed80
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|82310400026|23010399003|376014|1800799024|36860700016|11063799006|5023799004|6133799003|261009221727099003|261009223327099003|261009221227099003|261009223027099003|261009220027099003|22082099003|18002099003|10067099003|56012099006|261021123027099003|261021121427099003|261021130227099003|261021135927099003|261021133027099003|261028144727099003|261102123227099003|261022113327099003|261022115727099003|261022105027099003|261022075727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003;
-X-Microsoft-Antispam-Message-Info: rfXNf7pC31p8rBsGfBfkLgN5u9lHjmB7RyPNB0Kx6XTE2Ssm/tLUacelXXH3RVe9L7lF2nj6+Dno5omdHrh78Fem2+cK+c6G8V4GMfAVsE9qieyHJPqcSWPagT9iMOvsFlgMAbmGefS2S/MS+QtHOjHrGBkL/zzkcRZhdRF/aww1u8e9vf7ruy6osYa2Q/rRhx48LE7QT6w2Gvzygnx15b9+X+t7BSj5soHPvdNyHKCBIhTbOo94y9iZqnOZwO8W2EMNVYSr8yHpzUqv7SFHZA1ecyJgiRUCC32NLRPZtzejKJT1oeXSRHT6kuclSXk5UYXTNoRGBKQuzAIrhhw0RWrOYko//0J82CIAEkRHh2P+XI9s9BvKhNt3jIFuRSfHK25uWywqbEuQu0zNS6g7rZkGmBl7KGG5nfaQ8fbF4EyCqn4KZ+y/4Y5Ykcd3FY70XgibEE7VnFXW+xZSVB3+HXLllwgD3JHTFIBsyrFSBOLpPCwwdpaE+YPqq4PmuwyN69IiCn/AX8GXPP2Q+1ELw8l4SR5pRBfbp33OgcQcpPZmKR8/R7cFjUkTOmI/ld466YDrBoouAVzdphkReiXi7UKjz7SwtusShhQnb+6XB7t4mNs+T3ZcMl6t2JF6YFKGi9O6zV0Zv+UYbcCIHd2nnQJ2XhB1xle7Eb43/VNbIXIRpB4mDgq+8PdJ57anYCeMRWOWl71NmWN1dhXpc8aqbA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(5023799004)(6133799003)(261009221727099003)(261009223327099003)(261009221227099003)(261009223027099003)(261009220027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261021130227099003)(261021135927099003)(261021133027099003)(261028144727099003)(261102123227099003)(261022113327099003)(261022115727099003)(261022105027099003)(261022075727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: rz/kbLnorEEOlXKt3GLdQyjSorFVnUUdsC9BqFb1He9Y0hh397g+uhP/TKtPQsUrjrOSoFYkMOdo5XVFoKFRfnCnh1KADGovL645gPDOgNyYFS7Jk8eolID6mhHIQ+oLhZOho7e1nploJh2FXtc+jo9seBaEuxXQVQctdoksjFYqmMDQp1cNdaKOXw/RjDXUlsOP9AVtGDgKh2472pK5WRecmQxkeTRdH+tfJVRkO4MYlelQgL3C8Pd6521kpM5/DzoX6A7mbl9Go1YRurrWsyTrH5Yb6ivxswoIQXq+St61OyZVIkTgbRXV6AONPABc5R9tHU0GWK9f/73gvXOzVe0qqLZLHlHL5/y8amAd1GW5MLM+Ln4HoU0IWfThzsShLyKfwMjcheK22lGy1PE/SiygjnfjwEUelbWyhLZ6nVxc9+DYFD9IwpBoXEg+eEum
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:57:42.2678
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9054db15-02f1-4f7f-11e4-08df5166ed80
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE94D.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6075
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axGeN1E1N0IpthrK@e129823.arm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_095754_722110_82A82132 
-X-CRM114-Status: GOOD (  22.67  )
-X-Spam-Score: -2.3 (--)
+X-CRM114-CacheID: sfid-20261203_100350_801115_0E70BBF2 
+X-CRM114-Status: GOOD (  21.97  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,430 +116,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add RPMsg support using the mailbox framework for virtqueue
-notifications and reserved memory regions for the vrings and buffer
-pool.  Both are optional, the driver can still be used to only load,
-start and stop the remote processor.
+On Thu, Dec 03, 2026 at 04:52:07PM +0000, Yeoreum Yun wrote:
+> On Thu, Dec 03, 2026 at 11:41:32AM -0400, Jason Gunthorpe wrote:
+> > On Wed, Dec 02, 2026 at 02:16:57PM -0800, Jonathan Cameron wrote:
+> > > 
+> > > > This RFC patch series introduces the arm_firme, which provides
+> > > > the common APIs used to firme service driver implementation.
+> > > > each firme service driver would be implmented based on the smccc-bus
+> > > > with common APIs and add firme attestation provider with smccc driver.
+> > > 
+> > > Hi Yeoreum,
+> > > 
+> > > For an RFC I like to see something that tells me why you don't consider
+> > > it ready to merge.  Is it spec isn't finalized, or your have questions?
+> > 
+> > I though the spec was still alpha? I know we are still having
+> > conversations about what should be written in it..
+> 
+> Yes spec is still 1.0 alpha 4, But I think it wouldn't prevent this
+> series from being merged?
 
-Received notifications are processed in a work item since the mailbox
-RX callback may run in atomic context and the virtio RPMsg receive path
-takes a mutex.
+Given ARM doesn't put any decent way to negotiate ABIs, it cannot be
+merged until ARM commits that the ABI is stable.
 
-The mailbox client API doesn't provide stubs when MAILBOX is not
-enabled, hence the new Kconfig dependency.
+Even beta without that commitment is not enough to merge it.
 
-Signed-off-by: Ben Levinsky <ben.levinsky@amd.com>
----
- drivers/remoteproc/Kconfig              |   5 +
- drivers/remoteproc/amd_mbv_bram_rproc.c | 295 +++++++++++++++++++++++-
- 2 files changed, 299 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
-index 70dec8c3fe4e..2d3c51cbcbad 100644
---- a/drivers/remoteproc/Kconfig
-+++ b/drivers/remoteproc/Kconfig
-@@ -26,10 +26,15 @@ config REMOTEPROC_CDEV
- config AMD_MBV_BRAM_REMOTEPROC
- 	tristate "AMD MicroBlaze/V BRAM-based remoteproc support"
- 	depends on OF && COMMON_CLK && (GPIOLIB || COMPILE_TEST)
-+	depends on MAILBOX
- 	help
- 	  Say y or m here to support a MicroBlaze/V BRAM-based remote
- 	  processor managed through the remoteproc framework.
- 
-+	  RPMsg communication additionally needs the mailbox controller
-+	  referenced by the mboxes property, such as AMD_PL_MAILBOX, and
-+	  RPMSG_VIRTIO.
-+
- 	  If unsure, say N.
- 
- config IMX_REMOTEPROC
-diff --git a/drivers/remoteproc/amd_mbv_bram_rproc.c b/drivers/remoteproc/amd_mbv_bram_rproc.c
-index e4a103cf8455..0b54a6cc3e62 100644
---- a/drivers/remoteproc/amd_mbv_bram_rproc.c
-+++ b/drivers/remoteproc/amd_mbv_bram_rproc.c
-@@ -15,14 +15,19 @@
-  * Reset is controlled via GPIO connected to Processor System Reset IP.
-  */
- 
-+#include <linux/bitmap.h>
- #include <linux/clk.h>
- #include <linux/dma-mapping.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/mailbox/zynqmp-ipi-message.h>
-+#include <linux/mailbox_client.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/of_reserved_mem.h>
- #include <linux/platform_device.h>
- #include <linux/remoteproc.h>
-+#include <linux/workqueue.h>
- 
- #include "remoteproc_internal.h"
- 
-@@ -31,13 +36,266 @@
-  * @dev: device pointer
-  * @reset: GPIO descriptor for reset control (active-low)
-  * @clk: processor clock
-+ * @rproc: remote processor instance
-+ * @tx_client: mailbox client used for virtqueue kicks
-+ * @rx_client: mailbox client used for remote notifications
-+ * @tx_chan: transmit mailbox channel
-+ * @rx_chan: receive mailbox channel
-+ * @notify_msgs: persistent mailbox payload storage indexed by notify ID
-+ * @pending_notify_ids: notifications awaiting process-context dispatch
-+ * @rx_work: work item that dispatches received virtqueue notifications
-  */
- struct amd_bram_rproc {
- 	struct device *dev;
- 	struct gpio_desc *reset;
- 	struct clk *clk;
-+	struct rproc *rproc;
-+	struct mbox_client tx_client;
-+	struct mbox_client rx_client;
-+	struct mbox_chan *tx_chan;
-+	struct mbox_chan *rx_chan;
-+	struct zynqmp_ipi_message *notify_msgs[256];
-+	DECLARE_BITMAP(pending_notify_ids, 256);
-+	struct work_struct rx_work;
- };
- 
-+static void amd_bram_rproc_rx_work(struct work_struct *work)
-+{
-+	struct amd_bram_rproc *priv =
-+		container_of(work, struct amd_bram_rproc, rx_work);
-+	unsigned long notifyid;
-+
-+	for_each_set_bit(notifyid, priv->pending_notify_ids,
-+			 ARRAY_SIZE(priv->notify_msgs)) {
-+		clear_bit(notifyid, priv->pending_notify_ids);
-+		if (rproc_vq_interrupt(priv->rproc, notifyid) == IRQ_NONE)
-+			dev_dbg(priv->dev, "no virtqueue for notifyid %lu\n",
-+				notifyid);
-+	}
-+}
-+
-+static void amd_bram_rproc_rx_callback(struct mbox_client *client, void *msg)
-+{
-+	struct amd_bram_rproc *priv =
-+		container_of(client, struct amd_bram_rproc, rx_client);
-+	struct zynqmp_ipi_message *mb_msg = msg;
-+	size_t offset;
-+	u32 notifyid;
-+
-+	if (!msg) {
-+		dev_warn_ratelimited(priv->dev,
-+				     "received mailbox notification without data\n");
-+		return;
-+	}
-+
-+	/* Each notification is one 32-bit notify ID. */
-+	if (!mb_msg->len || mb_msg->len % sizeof(u32)) {
-+		dev_warn_ratelimited(priv->dev,
-+				     "malformed mailbox notification: %zu bytes\n",
-+				     mb_msg->len);
-+		return;
-+	}
-+
-+	for (offset = 0; offset < mb_msg->len; offset += sizeof(u32)) {
-+		memcpy(&notifyid, &mb_msg->data[offset], sizeof(notifyid));
-+		if (notifyid >= ARRAY_SIZE(priv->notify_msgs)) {
-+			dev_warn_ratelimited(priv->dev, "invalid notify id %u\n",
-+					     notifyid);
-+			continue;
-+		}
-+
-+		set_bit(notifyid, priv->pending_notify_ids);
-+	}
-+
-+	schedule_work(&priv->rx_work);
-+}
-+
-+static void amd_bram_rproc_kick(struct rproc *rproc, int vqid)
-+{
-+	struct amd_bram_rproc *priv = rproc->priv;
-+	struct zynqmp_ipi_message *msg;
-+	int ret;
-+
-+	if (!priv->tx_chan) {
-+		dev_warn_ratelimited(priv->dev,
-+				     "cannot kick vq%d: no TX mailbox\n", vqid);
-+		return;
-+	}
-+
-+	if (vqid < 0 || vqid >= ARRAY_SIZE(priv->notify_msgs)) {
-+		dev_err_ratelimited(priv->dev, "invalid notify id %d\n", vqid);
-+		return;
-+	}
-+
-+	/*
-+	 * The mailbox core queues message pointers. Keep each notification word
-+	 * in persistent storage until the controller reports TX completion.
-+	 */
-+	msg = priv->notify_msgs[vqid];
-+	msg->len = sizeof(u32);
-+	memcpy(msg->data, &vqid, sizeof(u32));
-+	/* Order writes to WC vring mappings before notifying the remote. */
-+	wmb();
-+	ret = mbox_send_message(priv->tx_chan, msg);
-+	if (ret < 0)
-+		dev_err_ratelimited(priv->dev, "failed to kick vq%d: %d\n",
-+				    vqid, ret);
-+}
-+
-+static void amd_bram_rproc_free_mboxes(struct amd_bram_rproc *priv)
-+{
-+	if (priv->rx_chan) {
-+		mbox_free_channel(priv->rx_chan);
-+		priv->rx_chan = NULL;
-+	}
-+	if (priv->tx_chan) {
-+		mbox_free_channel(priv->tx_chan);
-+		priv->tx_chan = NULL;
-+	}
-+}
-+
-+static int amd_bram_rproc_request_mboxes(struct amd_bram_rproc *priv)
-+{
-+	int ret;
-+
-+	/* Without mailboxes the driver supports load, start, and stop only. */
-+	if (!of_property_present(priv->dev->of_node, "mboxes"))
-+		return 0;
-+
-+	priv->tx_chan = mbox_request_channel_byname(&priv->tx_client, "tx");
-+	if (IS_ERR(priv->tx_chan)) {
-+		ret = PTR_ERR(priv->tx_chan);
-+		priv->tx_chan = NULL;
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to request tx mailbox\n");
-+	}
-+
-+	priv->rx_chan = mbox_request_channel_byname(&priv->rx_client, "rx");
-+	if (IS_ERR(priv->rx_chan)) {
-+		ret = PTR_ERR(priv->rx_chan);
-+		priv->rx_chan = NULL;
-+		mbox_free_channel(priv->tx_chan);
-+		priv->tx_chan = NULL;
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to request rx mailbox\n");
-+	}
-+
-+	return 0;
-+}
-+
-+static void amd_bram_rproc_release_mboxes(void *data)
-+{
-+	struct amd_bram_rproc *priv = data;
-+
-+	/*
-+	 * Free the channels before cancelling the receive work. RX channel
-+	 * shutdown disables the controller interrupt synchronously, so no
-+	 * notification can queue the work again once it has been cancelled.
-+	 */
-+	amd_bram_rproc_free_mboxes(priv);
-+	cancel_work_sync(&priv->rx_work);
-+}
-+
-+static int amd_bram_rproc_reserved_mem_count(struct amd_bram_rproc *priv)
-+{
-+	struct device_node *np = priv->dev->of_node;
-+
-+	if (!of_property_present(np, "memory-region"))
-+		return 0;
-+
-+	return of_reserved_mem_region_count(np);
-+}
-+
-+static int amd_bram_rproc_get_reserved_mem(struct amd_bram_rproc *priv, int i,
-+					   const char **name,
-+					   struct resource *res)
-+{
-+	struct device_node *np = priv->dev->of_node;
-+	int ret;
-+
-+	ret = of_property_read_string_index(np, "memory-region-names", i, name);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to read memory-region name %d\n", i);
-+
-+	ret = of_reserved_mem_region_to_resource(np, i, res);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to parse memory-region %d\n", i);
-+
-+	/* The remote uses the physical address as device address. */
-+	if (res->end > U32_MAX)
-+		return dev_err_probe(priv->dev, -EINVAL,
-+				     "memory-region %d %pR is above 4 GiB\n",
-+				     i, res);
-+
-+	return 0;
-+}
-+
-+/* Validate all regions so that nothing is registered if one is invalid. */
-+static int amd_bram_rproc_check_reserved_mem(struct amd_bram_rproc *priv)
-+{
-+	struct resource res;
-+	const char *name;
-+	int count;
-+	int ret;
-+	int i;
-+
-+	count = amd_bram_rproc_reserved_mem_count(priv);
-+	if (count < 0)
-+		return count;
-+
-+	for (i = 0; i < count; i++) {
-+		ret = amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int amd_bram_rproc_add_reserved_mem(struct rproc *rproc)
-+{
-+	struct amd_bram_rproc *priv = rproc->priv;
-+	struct rproc_mem_entry *mem;
-+	int count;
-+	int ret;
-+	int i;
-+
-+	count = amd_bram_rproc_reserved_mem_count(priv);
-+	if (count < 0)
-+		return count;
-+
-+	for (i = 0; i < count; i++) {
-+		struct resource res;
-+		const char *name;
-+
-+		ret = amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
-+		if (ret)
-+			return ret;
-+
-+		if (!strcmp(name, "vdev0buffer"))
-+			mem = rproc_of_resm_mem_entry_init(priv->dev, i,
-+							   resource_size(&res),
-+							   res.start, name);
-+		else
-+			mem = rproc_mem_entry_init(priv->dev, NULL,
-+						   (dma_addr_t)res.start,
-+						   resource_size(&res), res.start,
-+						   rproc_mem_entry_ioremap_wc,
-+						   rproc_mem_entry_iounmap,
-+						   "%s", name);
-+		if (!mem)
-+			return -ENOMEM;
-+
-+		rproc_add_carveout(rproc, mem);
-+		rproc_coredump_add_segment(rproc, res.start, resource_size(&res));
-+		dev_dbg(priv->dev, "reserved memory carveout %pR\n", &res);
-+	}
-+
-+	return 0;
-+}
-+
- static int amd_bram_rproc_prepare(struct rproc *rproc)
- {
- 	struct amd_bram_rproc *priv = rproc->priv;
-@@ -68,6 +326,10 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
- 		return ret;
- 	}
- 
-+	ret = amd_bram_rproc_check_reserved_mem(priv);
-+	if (ret)
-+		return ret;
-+
- 	mem = rproc_mem_entry_init(priv->dev, NULL, (dma_addr_t)res.start,
- 				   resource_size(&res), da,
- 				   rproc_mem_entry_ioremap_wc,
-@@ -79,7 +341,7 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
- 	rproc_add_carveout(rproc, mem);
- 	rproc_coredump_add_segment(rproc, da, resource_size(&res));
- 
--	return 0;
-+	return amd_bram_rproc_add_reserved_mem(rproc);
- }
- 
- static int amd_bram_rproc_start(struct rproc *rproc)
-@@ -116,6 +378,9 @@ static int amd_bram_rproc_stop(struct rproc *rproc)
- 		dev_err(priv->dev, "failed to assert reset: %d\n", ret);
- 		return ret;
- 	}
-+	cancel_work_sync(&priv->rx_work);
-+	bitmap_zero(priv->pending_notify_ids,
-+		    ARRAY_SIZE(priv->notify_msgs));
- 
- 	/* Disable clock after asserting reset */
- 	clk_disable_unprepare(priv->clk);
-@@ -139,6 +404,8 @@ static const struct rproc_ops amd_bram_rproc_ops = {
- 	.sanity_check	= rproc_elf_sanity_check,
- 	.get_boot_addr	= rproc_elf_get_boot_addr,
- 	.parse_fw	= amd_bram_rproc_parse_fw,
-+	.find_loaded_rsc_table = rproc_elf_find_loaded_rsc_table,
-+	.kick		= amd_bram_rproc_kick,
- };
- 
- static int amd_bram_rproc_probe(struct platform_device *pdev)
-@@ -148,6 +415,7 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
- 	const char *fw_name = NULL;
- 	struct rproc *rproc;
- 	int ret;
-+	int i;
- 
- 	ret = rproc_of_parse_firmware(dev, 0, &fw_name);
- 	if (ret < 0 && ret != -EINVAL)
-@@ -161,6 +429,8 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
- 
- 	priv = rproc->priv;
- 	priv->dev = dev;
-+	priv->rproc = rproc;
-+	INIT_WORK(&priv->rx_work, amd_bram_rproc_rx_work);
- 
- 	/* Get the processor clock */
- 	priv->clk = devm_clk_get(dev, NULL);
-@@ -178,6 +448,29 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(priv->reset),
- 				     "failed to get reset gpio\n");
- 
-+	priv->tx_client.dev = dev;
-+	priv->tx_client.tx_block = false;
-+	priv->tx_client.knows_txdone = false;
-+	priv->rx_client.dev = dev;
-+	priv->rx_client.rx_callback = amd_bram_rproc_rx_callback;
-+	for (i = 0; i < ARRAY_SIZE(priv->notify_msgs); i++) {
-+		priv->notify_msgs[i] =
-+			devm_kzalloc(dev, struct_size(priv->notify_msgs[i],
-+						      data, sizeof(u32)),
-+				     GFP_KERNEL);
-+		if (!priv->notify_msgs[i])
-+			return -ENOMEM;
-+	}
-+
-+	ret = amd_bram_rproc_request_mboxes(priv);
-+	if (ret)
-+		return ret;
-+
-+	/* Registered before the rproc, so it runs after the rproc is stopped. */
-+	ret = devm_add_action_or_reset(dev, amd_bram_rproc_release_mboxes, priv);
-+	if (ret)
-+		return ret;
-+
- 	rproc->auto_boot = false;
- 
- 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
--- 
-2.34.1
-
+Jason
 
