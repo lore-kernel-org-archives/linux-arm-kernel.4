@@ -2,135 +2,182 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9ACD606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:22:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0166F606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 16:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UN61sjtO;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=pYmBXHc/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YrwXjIZS;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=V1zIaP/E;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=nG72hZsP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=; b=UN61sjtO0ilJeLTOH4i3S2fG3X
-	rKn4T42FwHd8AZcoVT3IUvAWBzJGJKhZ1cJcuwNjkoggt52+joV2L/sQ2m6JBcDbdCdRfirb/Jhdq
-	3+0QmpvRhSBJc4SOm6BLgsqf97hHeRHXenYTGpILrhCyuABM9p3WDXCVIa4JTJ4Sh/8+eijOGZwVo
-	olPN8RxOBv7FFrsSbrQo3PtU1HwVYbeou3cWHtT5E/e1+zsX3Bz/2m7kCrZ1iKKlURNdYLhg6Gcsy
-	4bv63fYHZ2yGZd4hc+Pn53LegJ9jMBVa5pOeKWTmUDrNsrKEOmip8KbtdSvpgX0o2Ll7RVg22lI7c
-	DrxgX57Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFTT0=; b=YrwXjIZSYWzO3O
+	eGdaDjnDrepSvN+MVz6wEx4vZrfECYkGSHcTnd2l+8Gej6w9n61yCdzuGsLCW/IyHxFBGPVF+qKuZ
+	bGK6+TX9ZDh6o2mKWUTVbaMY0MQhjHTBZ4y8jYZNWRooSkOiaAAPA4gjaCcIfbjPmEWkAm4XqHwBG
+	Kzs+xh+a5dl0twio7Jdag+8oGTVWBpd/n1fU0Bk7hmYbgZhUwYfYF7GbF8k4pCa49mBKhmsUPP8uu
+	GWzuFjiykS/pP98L7CH0rK0eQbkCAjVafLcSjSiioV3p0FH2biofynWgojYwnCQE58uROgzCvN1Nh
+	jPee7UGV3NcQ+r3dao/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8ra-0000000FADI-1Tc4;
-	Thu, 03 Dec 2026 15:36:50 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xZ9aB-0000000FGP8-1MDG;
+	Thu, 03 Dec 2026 16:22:55 +0000
+Received: from mx0b-0002e601.pphosted.com ([148.163.154.28])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8rX-0000000FABb-2eKu
+	id 1xZ9a7-0000000FGOR-0Nrt
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 15:36:49 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-386d1859e1cso964623eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 07:36:47 -0800 (PST)
+	Thu, 03 Dec 2026 16:22:53 +0000
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FolWa1728727;
+	Thu, 3 Dec 2026 10:22:46 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFT
+	T0=; b=V1zIaP/EoRda485xOuv1iT1u+NMJPQAl9ycHlm/C308e/ZchH54Xl8JZ4
+	kbmhQ5AOWCoUOsYFXgjuNYQAXzxLFBpiWzFDoPGIDb39dw2Gny0Pe19jZPGf0hWM
+	u0cvl8610m+yxUwAin2vipnkWwhVqZ4RtVeSp5olX+xkKhvLifdTYjhkkQPFwrml
+	quwtnYCELcUU583H50mQGbKPlj7h/X8ICPwmimerRYndQn5VJafyj61OclklOIMb
+	0zTU5fezug2OpMzrJHLeDEtH50qslYPN6z0nbHSwnQiqYmGo9enVghyFt3e2OIFB
+	t/bM/RgH8C24zLwxnR0bP3QXZ6CyA==
+Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11010062.outbound.protection.outlook.com [52.101.56.62])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay9446cv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 10:22:46 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VWuvVqax7vD30PdbTkfE4pmpwiLP+AMMdTVAg7a5aEINZS81iJt8APQ/XxGKDHApmob2KiQgrPL/OoUsptyl7WqrF698dPCg80rBy7TyA+l//YPCO24uU3gOUyDgN186KIHhy9oC1Nam0aUex9TUw0vDmeRFmRGJLWcdkQ522KkaLU6x9Jem7U+7npGXu3eWkWGIxwZ39D6BFlXenRwV2vW9ISYBsFPCvFebRulXlyl4l20vP70Gz7PSCUHBWdRSYxcCyHNcIcHLRNqt6+8VzIkNiiYa2A60h8qexY+UInWHcMBs3R1vs66JPsgPfuloVu5edB9x/t652t5elSNzMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFTT0=;
+ b=saSxLduoAOBoYk9INKue6hMbZv9jnzncElyJktYeMT2OneB+Siv69IqjFfU+119AUqNJdisdTp5suj16I5RJ6CNfEt/Z6+RU4uE+8JjH50eMvjTi7fUp5LpOXinWbsPFy2cwYGBlDtyJLWAjeW+9sPlV/jZyn+tx5d+y9qEfgrTObLGe811ceLW4qyJH7gaWHSyc/eQ7sX7/0V5p6Sn1jIA3fdM3sTaM5LuWFkMvGkW+67v9imxd4oA9KbOpRIWTooasLWKnuKcDdkwW3POmbpha0f8ucUIa9u6wvj0/cjORGtJimF/zFBeqPyFEPQ3iRszang8t/nfxT1jPu9IJXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.21.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796312207; x=1796917007; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-        b=pYmBXHc/YDS4P8p/cHa7lmyaxys2d0KuFgjap/sXOwXv2GMF7VTKtQ6+9l0thmtY6G
-         OCRSEXFc+swYnV6x5Elaq0zsdlY7j0x2vj47iukHfsHwulTLgQc2mCjc0f+oMMMtulKH
-         DoNNNQk86GcajUC7lIbUhC3uDtLlQaasV3laqkF0/aQK5IOJ+Idj2GJpqcacOKtvdrgk
-         LewuNeXoFa7B3k4DXYfTda0FdIWJkQ7E7QbiylUgF13aFVNqrHi0l/i2PFAxZ3M291Uh
-         r8CCWvmIOf3c3dxRhFcnebRK3xGOo5aN0D6+xnodcP6oDqk2a1lN3rIAylmcL4uyawhG
-         o2cA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312207; x=1796917007;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wLVI4hf5FgiHx4bzwLZ+buN63C9tMYWk3cL5reqjcXw=;
-        b=HNNgX1HvJnaAr2AttfAIr7hJrb+aOD/8Pgmg1kkMNm/Yzb2ASHn5b5t8NO9vl38nyd
-         KZMToWngU1m4rgTWFeQX410OPlYdo/Zwo2oW1SjNZ8SAqMk7DO7RbLvF7EQVeZ5bMceI
-         Q/9vxUJF45m6EI/M35k3SHm5stpkwFFNRHdUyvtEt1WKonO0CqH8vuxKdfBlHQ5qyeNJ
-         ulhwceafXLylIHaEba61DHWA666Z/mzXJS2POi4Kv3lcsHkS1aUub+s3m0E2PsaMNquK
-         5+tHH/oI7b/hKS3JtbjvpUCtsfvXv20bop7JKQEqCsWlsl2rx6RWY/q5fOZSI0leMmso
-         w9Jg==
-X-Forwarded-Encrypted: i=1; AL+hErEyM5OPwvza5cLLhKC24DSKpmfBXvanwa4OYTBYp01RQkmALM/i4ickXlGp58hjkd0wj1I1RPusm8TW2C5sPoU/@lists.infradead.org
-X-Gm-Message-State: APuU4Z9p0D1n/tj98LvRM9WWJKKi4A6n+DLRTmr+EP8ulpWhQZ3NWwgu
-	z6aYmt1llfTMYAfYNuD3d6ulthPkUhj70YtcwV+1f2jG4cq3DO8BTcqjVPUqARPjggc=
-X-Gm-Gg: AZFdTZf3avx5YP8A3FGBDvmp0A+hW00vL6gIsRhtu2e0IokvfQvbiXlzPADDuq0oZ1J
-	l+pESuBzrp5WUr4L+VXbestYDyAKU+psPCBjsAlyJ8NHL7DNOBwGSV8mLs1/VG+kZsPy/eDegzg
-	Cf2szrWAmN+lLVwN8/OxbKazi8LxAqwpeutZduJ9/NpWymP+y+jU+LWjOQ8aNa3IGKm8CWa5Ck7
-	Njuu+ab9VwfoxaqY/8CBnOJqVXaXWOckxpOIrADeF4m9IT1FhNgsINo6uLtwBBoHeLtCEvGFYLx
-	eEkrGGVRTBpALTPgk/tLVdSSveCeDBzTVzzdrctNOj+UvC/07vK2Zz9qgaYAtYy705KDE9/9iaD
-	ewBPt3A1tYYhXh5WZrIdZwFMlAg0zl8o5+i1X78rI4NjYb1lYuxGwisWwu+r2X2k3pbIfUi8GHz
-	d86x5krHNlwpcwEZDaHypcsuSBywiWg8OJ6h+V8qw7ebRixixsg5Gg3wxT2OtyN71CdE/CikgR/
-	PeS8welqM+IzooJEUFPKbmAtv4wWNpFPFHS5Uxz1+8TNQUH7ZGphFpym4uLF20TEOuHPu3/1qOr
-	Cd8=
-X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38742cf7cfdmr2341854eec.5.1796312206401;
-        Thu, 03 Dec 2026 07:36:46 -0800 (PST)
-Received: from ziepe.ca ([140.209.225.78])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm130328725eec.23.2026.12.03.07.36.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:36:45 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xZ8rU-00000006lIB-2LN9;
-	Thu, 03 Dec 2026 11:36:44 -0400
-Date: Thu, 3 Dec 2026 11:36:44 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 15/23] dma-contiguous: Derive shared alignment from
- DMA attributes
-Message-ID: <20261203153644.GA1074888@ziepe.ca>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <CGME20261202095833eucas1p2ce446fc9ff49bb38124133a1604e4e2d@eucas1p2.samsung.com>
- <20261202095446.2029567-16-aneesh.kumar@kernel.org>
- <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tFeMMo3IvfNOtmuQMm0g9Qp79zKPod3wfeExjnuFTT0=;
+ b=nG72hZsPDLYOqLWF5qKxRCSLkinQ5hgNhVshOQEuc2WgjSPO+CnQ1AfBhpYjAvA4Ueve2Bsn2a93/EgCh91YehpWaLFAoQfOutfz7Gzg8yuvZ67JYLik+lLrqBqE+UxfE7j2UMzVTJYUHtinZBq48D0o5XRcr5VKvy7C2FVkc/E=
+Received: from MW4PR03CA0142.namprd03.prod.outlook.com (2603:10b6:303:8c::27)
+ by MN6PR10MB7489.namprd10.prod.outlook.com (2603:10b6:208:478::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 16:22:40 +0000
+Received: from SJ5PEPF000001D4.namprd05.prod.outlook.com
+ (2603:10b6:303:8c:cafe::24) by MW4PR03CA0142.outlook.office365.com
+ (2603:10b6:303:8c::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 16:22:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ SJ5PEPF000001D4.mail.protection.outlook.com (10.167.242.56) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 16:22:38 +0000
+Received: from DFLE215.ent.ti.com (10.64.6.73) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 10:21:46 -0600
+Received: from DFLE204.ent.ti.com (10.64.6.62) by DFLE215.ent.ti.com
+ (10.64.6.73) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
+ 2026 10:21:46 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE204.ent.ti.com
+ (10.64.6.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Thu, 3 Dec 2026 10:21:46 -0600
+Received: from [10.249.32.128] ([10.249.32.128])
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3GLjDW3895143;
+	Thu, 3 Dec 2026 10:21:45 -0600
+Message-ID: <9cbfc4d1-e24f-435e-900d-42909e423665@ti.com>
+Date: Thu, 3 Dec 2026 10:21:45 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <c70f20e8-ae51-490f-b85a-03dc73acb930@samsung.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/10] clk: keystone: sci-clk: Check allocation failure
+ before copying clock array
+To: Lee Jones <lee@kernel.org>, Nishanth Menon <nm@ti.com>,
+        Tero Kristo
+	<kristo@kernel.org>,
+        Santosh Shilimkar <ssantosh@kernel.org>,
+        Stephen Boyd
+	<sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet
+	<jbrunet+clk@baylibre.com>,
+        "Thomas Richard (TI)"
+	<thomas.richard@bootlin.com>,
+        <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        <linux-clk@vger.kernel.org>
+CC: <stable@vger.kernel.org>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-10-lee@kernel.org>
+Content-Language: en-US
+From: Andrew Davis <afd@ti.com>
+In-Reply-To: <20261127192620.3443537-10-lee@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D4:EE_|MN6PR10MB7489:EE_
+X-MS-Office365-Filtering-Correlation-Id: bb6c7a6c-c64c-4a61-dc3b-08df5159a585
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|5023799004|4143699003|6133799003|261009223027099003|921020|18002099003|22082099003|56012099006|10067099003|261026140227099003|261102123227099003|261022115727099003|261028144727099003|261026130827099003|261026135527099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|261022113327099003|261021130227099003|261022075727099003|261021133027099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info: GLlLx6j/7ZZT/TNHHhZo3+4W3kybvrxqy7MqWeax9bxd4VMg2ihH36TO/i4qIB4/zW9p7rUDgCnMtXMEkxGlTQEvpnwt1zRAxjn2iKbx6BYvjQULJELjEHR1SbBUllwBKg4MES0AXkxAzoLYobP4hcTUNKEanrrwS37zxgEWXGlcY0/j8sguNy7bjz2upHHuNy/tUhM/49YY/nt60coYee3Pc8KPqRW0RUy24eAA4W2K4NPR1TUCZt+UUttOB9WOQkfMLtPk7aOScn2fPnl5PJRZTL8NWp91+NxzQxLgbj+g58kQey92P0vYa1vQECvYHZt3ZCEuCsoLzAt9cIlg+akiyHllvTP1/uh9yy9IwXWVg91Mb5VXZog0zfzR3pIoH8NhYF7aRa/wgulLX7BhufLPqiPIeY8KDeExK++0tni/6fJHfCFQpaL9yeXGuXewI9MDyG1meRYD3tJcfL9Y0HgqoNwNkLm13HywrLtoh4mCAfcJc6UWQfD2NeCeb3YEov85Nw0x0sgbj5t9WAJvFVjr6X4hNLW0r46kyBOXBE9tRT6/gmDQE+EyPQt0hKK1dvFC0Dpr9yFjZb1AMNzfBhD8w+aZXROySXtbkMiT7mKQnAp7IAy/wyVAJwR39z3nBP3oEQxRBwS/SE6/U6BBj/YF/KNsf2MuXKu0oyVJeJHc7FnAFznOMtaePQwHJfLz
+X-Forefront-Antispam-Report: CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(5023799004)(4143699003)(6133799003)(261009223027099003)(921020)(18002099003)(22082099003)(56012099006)(10067099003)(261026140227099003)(261102123227099003)(261022115727099003)(261028144727099003)(261026130827099003)(261026135527099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022113327099003)(261021130227099003)(261022075727099003)(261021133027099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 6pLnHwGkuvRrKZg3XyKopf4Fga+6JoQ3XOKwS/zrEDXbV7yFNdIG/8BfpbdHUVy6XCcgmgyHwsu8gkjVE6Rubyycgdhxq6QT0Imj/d9r3CyxPnQbUemzCSXU98XkMq5NbUpfe3wRtMinMt24p6ISutYkxLMRxghWeOlenroTWfiZdQLVp8TpfL+h4ILhZbbqg/fUdzG72YJGXAw1Mij9UIae8GxpzTF7mEL+QY7aFwpEwDDmxc/l9lerxlnwrVIL3DfTEBhTzm/hAhjpnlV9Dv6wDzdB43/aFlrk0Ud4as/6hbf2gd5INhBKSzCXnJvb5nmMNevmo7ySPWn3gsMznekHqJFYWfYwDVj7Y2Bi7jiuPG3rKtGbw/nQSmw6kA03tV/Da5f9vcyAppqRQySs730ggNOaWedsU7gugaPcH9w5c18mjGon0JJpahD8ilHS
+X-Exchange-RoutingPolicyChecked: EOCiDWZRIQEJowsmx+BuvEXcMIXw4q7l2HfztgOccz/N6Ko6mRTt4PGt5hp/Af9BY8NMn10r0HArYxLjy5XboYtaPh8RqUTCPS1ZdCO6rn3JysqgyH1NclrLltzOzTH/I/DBMSk/WRJZRiTleyknS3JMmf06CBxC0370aIjINRxa8S6WzVQCnBYDNUHaVX1vgoRdPymveRIrWRbguhxaFocXG/uNmDHZ3wS7m0fqclqdg/62fZ03uyHsxRhTdvRKO9D4vknSlF/gACAjBGWttklZZOcjiXeFWFfAg7u2Z7T00Ya3sdvePf0zR9yrTJ+e2mD6yd0253s7nyYAVZbvvQ==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 16:22:38.0020
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb6c7a6c-c64c-4a61-dc3b-08df5159a585
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001D4.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR10MB7489
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfXx3NDIX3WDDwJ
+ CgEQotsiNCLqx54g3mtY5Bdxean6PN8dQyKF+leeFWA23CzlntvDSuv3T/vgAPTbgdSCrAy5ors
+ f8NwRnjPQ6OmEui7NWH76jzWcH0m/+g=
+X-Proofpoint-ORIG-GUID: ZTq_WBEaIJro5nreRM2QF3GTmjvMcxiG
+X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b119756 cx=c_pps
+ a=i7V4Gi3kv8keisB7wl6Q2w==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
+ a=jwouBfj2j3NM8CExmVVE:22 a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8
+ a=j_8qSCdTpMsAiThaRS8A:9 a=QEXdDO2ut3YA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NSBTYWx0ZWRfXztgBSWe7keex
+ M/ctxlKF7swH0HA/qzXLtKVs53665zme9LyhbpNkE2TGYZzqW8xxuaA2ZnnxFaaimKa3fTT5Gkc
+ ClrrtcmWjPouhpvcLzWE2JTKP/F/R7SelzjTIY/CZ63hCAm/5UtFLkozEBpaae/pgDMuid0SnIm
+ 2iUFwobIDFl1xymLmlCv2/VOc2Z2SRzC27cX3kyPOaV5AF1sWp2IuWZ6PW941dz5RNp2rOEUodv
+ taoL6c5yA82NwUbyETcZYbgl3E8LkvH3ZdmtfAqzYzcUjW4BsLsowIQpHkxTbhsrq4AHZcfcln6
+ Qxh/lzdI8x/LpIBfpIAkA7TZdGEOh/Ot0S1MiqDZAiHQuc6xqUXuH5GB0StfxjNCZKqn9VZ6VFt
+ 7fLqpkBdKiBH+bgM+MazdpzpEfg/QAA18/oCBlXb2F3UR3FH9eSWzRZ3yz9hr0ySZamSv7ekDLN
+ BVcalCSzgFTGpKiodTA==
+X-Proofpoint-GUID: ZTq_WBEaIJro5nreRM2QF3GTmjvMcxiG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
+ impostorscore=0 adultscore=0 clxscore=1011 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030065
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_073647_728980_59861184 
-X-CRM114-Status: GOOD (  21.77  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_082251_934857_9D83268C 
+X-CRM114-Status: GOOD (  17.39  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,107 +188,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 02:13:21PM +0100, Marek Szyprowski wrote:
-> On 02.12.2026 10:54, Aneesh Kumar K.V (Arm) wrote:
-> > Confidential-computing shared DMA allocations require CMA backing memory
-> > to be aligned to the architecture shared-memory granule. Passing explicit
-> > alignment orders through the DMA allocation stack exposes this derived
-> > constraint to callers and requires separate preferred and mandatory values.
-> >
-> > The DMA core already records whether an allocation needs shared backing in
-> > __DMA_ATTR_ALLOC_CC_SHARED. Pass allocation attributes to the DMA-contiguous
-> > entry points and derive the mandatory alignment there before calling CMA.
-> > Preserve the existing alignment clamping for ordinary allocations, while
-> > rejecting shared allocations whose granule exceeds CONFIG_CMA_ALIGNMENT so
-> > callers can fall back to the page allocator.
+On 11/27/26 1:25 PM, Lee Jones wrote:
+> ti_sci_scan_clocks_from_fw() calls devm_kmalloc_objs() without checking
+> for NULL before passing tmp_clks into memcpy(), and invokes memcpy()
+> with a NULL source pointer on the initial iteration when max_clks is
+> zero.
 > 
-> Do we really need to pass the information about required alignment to every
-> low-level allocator? I think that all low-level allocator obey the common rule
-> that the buffer is aligned to the nearest power-of-2 larger/equal to the
-> requested size.
+> Return -ENOMEM if devm_kmalloc_objs() fails, and only copy and free the
+> previous array when max_clks is non-zero.
+> 
+> Fixes: 3c13933c6033 ("clk: keystone: sci-clk: add support for dynamically probing clocks")
+> Closes: https://sashiko.dev/#/bug/linux-4e2ecf16-17f1-4188-880c-c714a1bf588c
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
-The CMA API is a little weird and doesn't do that..
+LGTM,
 
-dma_alloc_from_contiguous() is probably the wrong API for the users,
-all of them are doing like this:
+Acked-by: Andrew Davis <afd@ti.com>
 
-			page = dma_alloc_from_contiguous(NULL, 1 << order,
-							 order,
-							 false);
+Side note though, this function `ti_sci_scan_clocks_from_fw()` is an unused
+legacy function that was kept around for possible debugging. Now that AI
+is finding bugs in it and causing churn, might be time to just delete the
+whole function..
 
-Which effectively makes everything aligned to the size in the first
-place. 
+Andrew
 
-I don't really understand why we have both
+>   drivers/clk/keystone/sci-clk.c | 8 ++++++--
+>   1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/clk/keystone/sci-clk.c b/drivers/clk/keystone/sci-clk.c
+> index 967f77900358..4cb1299cd49e 100644
+> --- a/drivers/clk/keystone/sci-clk.c
+> +++ b/drivers/clk/keystone/sci-clk.c
+> @@ -495,9 +495,13 @@ static int ti_sci_scan_clocks_from_fw(struct sci_clk_provider *provider)
+>   		if (num_clks == max_clks) {
+>   			tmp_clks = devm_kmalloc_objs(dev, sci_clk,
+>   						     max_clks + 64);
+> -			memcpy(tmp_clks, clks, max_clks * sizeof(sci_clk));
+> -			if (max_clks)
+> +			if (!tmp_clks)
+> +				return -ENOMEM;
+> +			if (max_clks) {
+> +				memcpy(tmp_clks, clks,
+> +				       max_clks * sizeof(sci_clk));
+>   				devm_kfree(dev, clks);
+> +			}
+>   			max_clks += 64;
+>   			clks = tmp_clks;
+>   		}
 
-static inline struct page *dma_alloc_contiguous(struct device *dev, size_t size,
-		gfp_t gfp, unsigned long attrs)
-
-And
-
-static inline struct page *dma_alloc_from_contiguous(struct device *dev,
-		size_t count, unsigned int order, unsigned long attrs,
-		bool no_warn)
-
-Can't the atomic pool just use dma_alloc_contiguous with a size
-instead of the other API?
-
-I say this because:
-
-> IMHO it would be much easier to ensure that the caller simply aligns the
-> requested buffer size to the shared-memory granule size?
-
-The overal design of this series is to hide the set_memory_decrypted()
-inside the allocators.
-
-So, IMHO, it is a mistake that cma_alloc() or related isn't calling
-the set_memory_decrypted, and all the remaing calls to
-cc_make_shared() look misplaced to me because they are not immediately
-linked to a low level allocator.
-
-dma_alloc_contiguous() has attrs in this series, and it can be updated
-to call shared versions of both the plain and CMA allocators and just
-return already shared memory directly.
-
-This would eliminate the rest of the open coding of cc_make_shared(),
-I think.
-
-With another little fix to allow the NULL dev we can just use it in
-the atomic pools directly. For example a little helper like this:
-
-static struct page *atomic_pool_alloc_single(struct dma_gen_pool *dma_pool,
-					     unsigned int order, gfp_t gfp)
-{
-	unsigned long attrs = dma_pool->cc_shared ? __DMA_ATTR_ALLOC_CC_SHARED : 0;
-	struct page *page;
-	void *addr;
-
-	if (cma_in_zone(gfp)) {
-		page = dma_alloc_contiguous(NULL, PAGE_SIZE << order, gfp, attrs);
-		if (page)
-			return page;
-	}
-
-	if (dma_pool->cc_shared) {
-		addr = alloc_cc_shared(gfp | __GFP_NOWARN, PAGE_SIZE << order);
-		return addr ? virt_to_page(addr) : NULL;
-	}
-
-	return alloc_pages(gfp | __GFP_NOWARN, order);
-}
-
-Shows how it would be organized.
-
-This helper is quite close to what __dma_direct_alloc_pages() does, so
-perhaps there is some room for further sharing in this twisty maze of
-allocator paths we have :\
-
-Jason
 
