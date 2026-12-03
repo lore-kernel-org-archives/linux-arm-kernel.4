@@ -2,58 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3770606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105D4606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 03:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zbJrD4RG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mlSU/iEk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RR6SFTzs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=H4kDwrn3BWpJnzU91Sgv8kNL9Ec/IEuBDKabKfkh850=; b=zbJrD4RGkBPPiSfHMclE0GlFlK
-	yvzGvk3h4ZpUQoTAIlAMIEWFie6WheJmJULn6/Uz8teQmSkSxjulJYpAtg+vTGIoYPC8ksgJLBj9Q
-	fFuob//SGEIiNnhEL324kZPaBk+dpYYHQQVpKAva/LlqkPMXSqi6qTfQBQRGQT/LFPRSU8dhI38IR
-	3YowA91/ItujeWQGXvLUgjfjHCNROoPtIeh82zG2Tb0fLZM6Rk/+iG4+Ts1XEq0Q1NJ1M+iuvpbeg
-	avMSvqJBl0kJqAWZdK/bWCY5BqYadm2H6jrXUPIhL+UjfjXoBJ9mRVcGq47jFW1aZGt+at7KqgrK3
-	8xj2j7+w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=; b=mlSU/iEkYUzxij
+	aHi1qZB2JSxg4Qs1o/SsSH8mWc6VKGCIqW9MCuyrlRnMcPmjwRqU4td5ifwZp86uJ1jvvObehXOty
+	A017Wrw+C3JlWTZGKJGRA7HXFV9b51LWVF/EuwA3ShnIL4476CKN8VGruvL7MKEupUT+vwU1MfGtk
+	Vx1bN2TkC+IC/w9Lu4kP+W+Hm1LUCuHx5rxh5KpVMWzUtGXwk2Wrcmk8Lc+DdFeXm0CIuZDU3KVP0
+	C1q+nRhm00QA7d7r5xp1DzGrWM2l7MuyVc94qk9RK7O2WqSqu6FmOlRHwgNwxySe6m9dfVFrzn+Ic
+	u15zSjSYimRRU+Zwhaeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxjc-0000000DQDl-42QP;
-	Thu, 03 Dec 2026 03:43:52 +0000
-Received: from outboundhk.mxmail.xiaomi.com ([207.226.244.123])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYxja-0000000DQCc-1Yfw
+	id 1xYxob-0000000DQvi-3SbG;
+	Thu, 03 Dec 2026 03:49:02 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYxoa-0000000DQvK-2jaG
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 03:43:51 +0000
-X-CSE-ConnectionGUID: 69fbTSsJQpKzHXBGAn9sXw==
-X-CSE-MsgGUID: NlW4Qp26QS63jFdQSjZm3Q==
-X-IronPort-AV: E=Sophos;i="6.27,247,1786982400"; 
-   d="scan'208";a="197661483"
-From: =?utf-8?B?5r2Y5Lia5oiQ?= <panyecheng@xiaomi.com>
-To: "sudeep.holla@kernel.org" <sudeep.holla@kernel.org>
-CC: "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>
-Subject: [PATCH] firmware: arm_ffa: Pass buffer size to partition info get
-Thread-Topic: [PATCH] firmware: arm_ffa: Pass buffer size to partition info
- get
-Thread-Index: AQHdgthesRfBr4xSqUu/jksXuHxKrQ==
-Date: Thu, 3 Dec 2026 03:43:42 +0000
-Message-ID: <51d3c8a1125e4465b386ef52ae4926e0@xiaomi.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	Thu, 03 Dec 2026 03:49:00 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AC451624D2;
+	Thu,  3 Dec 2026 03:48:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6A21F0089B;
+	Thu,  3 Dec 2026 03:48:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796269739;
+	bh=dj3b8Q6toqY/LQbklWTWoJ+1wOBe5eh7FcYeeOk4+Gg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RR6SFTzskfuKRCtlL8Ma3jvznOMqGOE86CRWq+sAhCj1GuyM/mpqAnRbFsHhzb9CE
+	 3b7SOwhSuO2LuW72uPSiBhwTeCmJSTnX66bRIAC8yiA4W6BhEhKn8CdxSc/405Gx6k
+	 GFEDnWFUsXDAduCRizBMXg5X3/3mU/5l9U14VSTLCPhvJzvgqy3exe3uAU6rx5SdhM
+	 pyufijWZlrFaQBoT6fpoSG/JdINEyuYseq1xXaSAbJMw28Tk21WMLUL70CUlEdfKxR
+	 fJ0//UegkGoXdFP54+1ZthVKlIP8wth6ZWotWbxUv9lxUHWZ7Z6rf8URArchA9PaHZ
+	 A+r0yU8usZbQw==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Hardeep Sharma <hardeep.sharma@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	kernel test robot <lkp@intel.com>
+Subject: Re: [PATCH] ARM: dts: qcom: kuno: Add unit address to memory node
+Date: Wed,  2 Dec 2026 21:48:27 -0600
+Message-ID: <179626972586.564856.10523106150154420547.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
+References: <20261111-kuno-dts-memory-unit-addr-v1-1-89e965f2c3ac@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_194350_850117_C009E2EF 
-X-CRM114-Status: GOOD (  11.12  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,67 +77,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQpGcm9tOiBwYW55ZWNoZW5nIDxwYW55ZWNoZW5nQHhpYW9taS5jb20+DQoNCg0KZmZhX2luZm9f
-b3BzLnBhcnRpdGlvbl9pbmZvX2dldCgpIGNvcGllcyB0aGUgcGFydGl0aW9uIGRlc2NyaXB0b3Jz
-DQpyZXR1cm5lZCBieSBGRkFfUEFSVElUSU9OX0lORk9fR0VUIGludG8gYSBidWZmZXIgcHJvdmlk
-ZWQgYnkgdGhlDQpjYWxsZXIsIGJ1dCB0aGUgaW50ZXJmYWNlIGdpdmVzIGl0IG5vIHdheSB0byBr
-bm93IGhvdyBtYW55IGRlc2NyaXB0b3JzDQp0aGF0IGJ1ZmZlciBjYW4gaG9sZC4gIFNpbmNlIEZG
-LUEgdjEuMSB0aGUgY2FsbCBtYXkgcmV0dXJuIG1vcmUgdGhhbg0Kb25lIGRlc2NyaXB0b3IgZm9y
-IGEgVVVJRCBzaGFyZWQgYnkgc2V2ZXJhbCBwYXJ0aXRpb25zLCBzbyBhIGNhbGxlcg0Kc3VwcGx5
-aW5nIGEgb25lLWVsZW1lbnQgYnVmZmVyIGNhbiBoYXZlIHR3byBvciBtb3JlIGRlc2NyaXB0b3Jz
-DQptZW1jcHkoKSdkIHBhc3QgdGhlIGVuZCBvZiBpdHMgb2JqZWN0Lg0KDQoNCkFkZCBhIG51bV9w
-YXJ0aXRpb25zIGFyZ3VtZW50IGNhcnJ5aW5nIHRoZSBudW1iZXIgb2YgZGVzY3JpcHRvcnMgdGhl
-DQpjYWxsZXIncyBidWZmZXIgY2FuIGhvbGQgYW5kIHJldHVybiAtRU5PU1BDLCByYXRoZXIgdGhh
-biBvdmVyZmxvd2luZw0KdGhlIGJ1ZmZlciwgd2hlbiB0aGUgZmlybXdhcmUgcmVwb3J0cyBtb3Jl
-IHBhcnRpdGlvbnMgdGhhbiBmaXQuDQoNCg0KVGhlcmUgYXJlIG5vIGluLXRyZWUgdXNlcnMgb2Yg
-cGFydGl0aW9uX2luZm9fZ2V0KCkgdG9kYXksIHNvIG5vIGNhbGwNCnNpdGVzIG5lZWQgdXBkYXRp
-bmc7IHRoZSBmbGF3IGlzIGxhdGVudCBpbiB0aGUgZXhwb3J0ZWQgaW50ZXJmYWNlLg0KDQoNClNp
-Z25lZC1vZmYtYnk6IHBhbnllY2hlbmcgPHBhbnllY2hlbmdAeGlhb21pLmNvbT4NCi0tLQ0KUmVz
-ZW5kOiB0aGUgaW5pdGlhbCBjb3B5IHdhcyByZWplY3RlZCBieSB0aGUgbGlzdCBzZXJ2ZXI7IGl0
-IG1heSBoYXZlDQpyZWFjaGVkIHRoZSBhZGRyZXNzZWUgZGlyZWN0bHkuDQoNCg0KIGRyaXZlcnMv
-ZmlybXdhcmUvYXJtX2ZmYS9kcml2ZXIuYyB8IDcgKysrKysrLQ0KIGluY2x1ZGUvbGludXgvYXJt
-X2ZmYS5oICAgICAgICAgICB8IDIgKy0NCiAyIGZpbGVzIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygr
-KSwgMiBkZWxldGlvbnMoLSkNCg0KDQpkaWZmIC0tZ2l0IGEvZHJpdmVycy9maXJtd2FyZS9hcm1f
-ZmZhL2RyaXZlci5jIGIvZHJpdmVycy9maXJtd2FyZS9hcm1fZmZhL2RyaXZlci5jDQppbmRleCBh
-ZThjYzNhMmIuLmIxYzU1OTYxOCAxMDA2NDQNCi0tLSBhL2RyaXZlcnMvZmlybXdhcmUvYXJtX2Zm
-YS9kcml2ZXIuYw0KKysrIGIvZHJpdmVycy9maXJtd2FyZS9hcm1fZmZhL2RyaXZlci5jDQpAQCAt
-MTE0NSw3ICsxMTQ1LDcgQEAgc3RhdGljIHUzMiBmZmFfYXBpX3ZlcnNpb25fZ2V0KHZvaWQpDQog
-fQ0KDQogc3RhdGljIGludCBmZmFfcGFydGl0aW9uX2luZm9fZ2V0KGNvbnN0IGNoYXIgKnV1aWRf
-c3RyLA0KLSAgc3RydWN0IGZmYV9wYXJ0aXRpb25faW5mbyAqYnVmZmVyKQ0KKyAgc3RydWN0IGZm
-YV9wYXJ0aXRpb25faW5mbyAqYnVmZmVyLCBzaXplX3QgbnVtX3BhcnRpdGlvbnMpDQogew0KIGlu
-dCBjb3VudDsNCiB1dWlkX3QgdXVpZDsNCkBAIC0xMTYwLDYgKzExNjAsMTEgQEAgc3RhdGljIGlu
-dCBmZmFfcGFydGl0aW9uX2luZm9fZ2V0KGNvbnN0IGNoYXIgKnV1aWRfc3RyLA0KIGlmIChjb3Vu
-dCA8PSAwKQ0KIHJldHVybiAtRU5PRU5UOw0KDQoraWYgKGNvdW50ID4gbnVtX3BhcnRpdGlvbnMp
-IHsNCitrZnJlZShwYnVmKTsNCityZXR1cm4gLUVOT1NQQzsNCit9DQorDQogbWVtY3B5KGJ1ZmZl
-ciwgcGJ1Ziwgc2l6ZW9mKCpwYnVmKSAqIGNvdW50KTsNCiBrZnJlZShwYnVmKTsNCiByZXR1cm4g
-MDsNCmRpZmYgLS1naXQgYS9pbmNsdWRlL2xpbnV4L2FybV9mZmEuaCBiL2luY2x1ZGUvbGludXgv
-YXJtX2ZmYS5oDQppbmRleCBlNzFkODNlZTAuLmJhMDZkMzY2MyAxMDA2NDQNCi0tLSBhL2luY2x1
-ZGUvbGludXgvYXJtX2ZmYS5oDQorKysgYi9pbmNsdWRlL2xpbnV4L2FybV9mZmEuaA0KQEAgLTQ3
-MCw3ICs0NzAsNyBAQCBzdHJ1Y3QgZmZhX21lbV9vcHNfYXJncyB7DQogc3RydWN0IGZmYV9pbmZv
-X29wcyB7DQogdTMyICgqYXBpX3ZlcnNpb25fZ2V0KSh2b2lkKTsNCiBpbnQgKCpwYXJ0aXRpb25f
-aW5mb19nZXQpKGNvbnN0IGNoYXIgKnV1aWRfc3RyLA0KLSAgc3RydWN0IGZmYV9wYXJ0aXRpb25f
-aW5mbyAqYnVmZmVyKTsNCisgIHN0cnVjdCBmZmFfcGFydGl0aW9uX2luZm8gKmJ1ZmZlciwgc2l6
-ZV90IG51bV9wYXJ0aXRpb25zKTsNCiB9Ow0KDQogc3RydWN0IGZmYV9tc2dfb3BzIHsNCi0tDQoy
-LjM0LjENCg0KDQojLyoqKioqKuacrOmCruS7tuWPiuWFtumZhOS7tuWQq+acieWwj+exs+WFrOWP
-uOeahOS/neWvhuS/oeaBr++8jOS7hemZkOS6juWPkemAgee7meS4iumdouWcsOWdgOS4reWIl+WH
-uueahOS4quS6uuaIlue+pOe7hOOAguemgeatouS7u+S9leWFtuS7luS6uuS7peS7u+S9leW9ouW8
-j+S9v+eUqO+8iOWMheaLrOS9huS4jemZkOS6juWFqOmDqOaIlumDqOWIhuWcsOazhOmcsuOAgeWk
-jeWItuOAgeaIluaVo+WPke+8ieacrOmCruS7tuS4reeahOS/oeaBr+OAguWmguaenOaCqOmUmeaU
-tuS6huacrOmCruS7tu+8jOivt+aCqOeri+WNs+eUteivneaIlumCruS7tumAmuefpeWPkeS7tuS6
-uuW5tuWIoOmZpOacrOmCruS7tu+8gSBUaGlzIGUtbWFpbCBhbmQgaXRzIGF0dGFjaG1lbnRzIGNv
-bnRhaW4gY29uZmlkZW50aWFsIGluZm9ybWF0aW9uIGZyb20gWElBT01JLCB3aGljaCBpcyBpbnRl
-bmRlZCBvbmx5IGZvciB0aGUgcGVyc29uIG9yIGVudGl0eSB3aG9zZSBhZGRyZXNzIGlzIGxpc3Rl
-ZCBhYm92ZS4gQW55IHVzZSBvZiB0aGUgaW5mb3JtYXRpb24gY29udGFpbmVkIGhlcmVpbiBpbiBh
-bnkgd2F5IChpbmNsdWRpbmcsIGJ1dCBub3QgbGltaXRlZCB0bywgdG90YWwgb3IgcGFydGlhbCBk
-aXNjbG9zdXJlLCByZXByb2R1Y3Rpb24sIG9yIGRpc3NlbWluYXRpb24pIGJ5IHBlcnNvbnMgb3Ro
-ZXIgdGhhbiB0aGUgaW50ZW5kZWQgcmVjaXBpZW50KHMpIGlzIHByb2hpYml0ZWQuIElmIHlvdSBy
-ZWNlaXZlIHRoaXMgZS1tYWlsIGluIGVycm9yLCBwbGVhc2Ugbm90aWZ5IHRoZSBzZW5kZXIgYnkg
-cGhvbmUgb3IgZW1haWwgaW1tZWRpYXRlbHkgYW5kIGRlbGV0ZSBpdCEqKioqKiovIw0K
+
+On Wed, 11 Nov 2026 21:45:49 +0530, Hardeep Sharma wrote:
+> The /memory node has no unit address. The dtschema root node schema
+> does not allow a bare "memory" node, and dtc warns about the missing
+> unit name with W=1:
+> 
+>   qcom-kuno.dtsi:89.9-93.4: Warning (unit_address_vs_reg): /memory:
+>     node has a reg or ranges property, but no unit name
+>   qcom-kuno-idp.dtb: / (qcom,kuno-idp): False schema does not allow
+>     {'device_type': ['memory'], 'reg': [[0, 0]]}
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] ARM: dts: qcom: kuno: Add unit address to memory node
+      commit: e610bb097b5d84dd4e988da2495753bfc67a77a7
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
 
