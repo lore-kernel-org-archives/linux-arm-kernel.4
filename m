@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE46606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC069606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 11:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fnzZqmyR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOWAlNxJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tkJA+UwT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJN4Wfyl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tLPF2ksMT4JVG8TmEDH0W6XtbocQ3MZoCWfeHXYv9Ds=; b=fnzZqmyRSh28PMbKaTP5m6osWg
-	WiUiU4PHHqfvEORsLtvkQWeLTk4SQhXOA6w53JZ6KL2OPTVRHR/UT3bkp0+QIyR2xV7naRU3gtGtI
-	EqKDKNx0qWaP3uWog2sP6muaYX8wsB208nqHqMeGfOmfJJfwgxbjeAAP9Lukho6yCjEz5Gllto9As
-	QzsgF3+E+cwe06E+l/tFTrgpZH+wKsj+WkNeWAujwVzhtinBXMw+QCRTmmVbDhx6G+M/w3cOh5Fi4
-	2P/L3h7gwSBunnmWWlnwpwz8fc7AeiDUpF2ldAKWGDBUEE7VESW2a8d1YDoN8UuRhJ9mKp6AyQuMU
-	TG0IeZpw==;
+	bh=meE2FfCecikyle+ylwicO0Q4MbLYht1GYjezmZTZLY8=; b=tkJA+UwTrh89d3/DancZ/MGqRi
+	SDYqKv6F0OpsnYOyvwXwR8vOHr2vK6nfWrF9tc/BjznT6aSvqURiW00fbpX2QvQD5POABmPIhQNKa
+	gPBZPoLjKi3yxoYorruj9blz+S8oG4rjoeTeTzlsD0ZD4WHj21jYBg3620r2Hna041Aoz3dew0KN6
+	N4t6nwCSfi5/aUcEkDunDovCMhpyRPK+njwbNMQzCyaCOMUF7UG6s80YuYYVYvan/eG1s/6naNE9o
+	jXKbsCE4jkVWm7SOR/EnyA3pCu3JaelRmXE/u/f0AhNiHT/xldcSo8HCufx3ZqKYFSIq7t9dgBJ6Z
+	7MNqmtLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4Zz-0000000EKuC-2f6F;
-	Thu, 03 Dec 2026 11:02:23 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZ4ab-0000000EKz2-3Jtw;
+	Thu, 03 Dec 2026 11:03:01 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ4Zw-0000000EKu1-1vCM
+	id 1xZ4ab-0000000EKyf-0zDs
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 11:02:21 +0000
+	Thu, 03 Dec 2026 11:03:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8128B60CBE;
-	Thu,  3 Dec 2026 11:02:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383A61F000C1;
-	Thu,  3 Dec 2026 11:02:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 20BC144227;
+	Thu,  3 Dec 2026 11:02:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0233D1F00896;
+	Thu,  3 Dec 2026 11:02:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295739;
-	bh=tLPF2ksMT4JVG8TmEDH0W6XtbocQ3MZoCWfeHXYv9Ds=;
+	s=k20260515; t=1796295779;
+	bh=meE2FfCecikyle+ylwicO0Q4MbLYht1GYjezmZTZLY8=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fOWAlNxJT++msZ2bOEJzflxQVWCUXG34XE5riUEfmndTuGZ3lbqrEWj35lW0cc0uu
-	 tQqPXV1+wLWQEgszzDqMB5/xDRTlacrGsQSW8lhnIjTYWmy8xRj7hKeVH3dm5a/ORj
-	 +YGJDOryoYE4A8iWW9nNR8Ll+VPB7jvQGr2s5S8AwCdO2qemI0cdm/law7dDXveZx2
-	 +nodFN9aa8ZeVfxrORoXH21CRm9xZtlVCrY0ZVXfnES0lCvWfjGghBazdO6GNVD+/U
-	 L8mxNm0ApsM7Msb1sx8YhqgvcedYuiKmQXDxMnd51ki6711BhELuKFAkoQ6CeV49Hh
-	 Oj48FEbQO3Tnw==
+	b=UJN4Wfyljk6u/saImiyBSHEltzzcWDVqzQz+JKd1VPZ0eWwig76EdcQirYMyuxi4N
+	 Ka9wkJYzWGxCJcYLmIVZoPvrAmkYuP9LBJJM8bl6HnqViv+dTmhqZ+1NT4WH0hIfFG
+	 Y6IyI24gIy/1uJkxLKV1NA25ucLrdECB0+l6d7DfhdV7yrlOMb77IUw2vV9Q4V9mzm
+	 NDLL2mb/oKv+fmn/oFbvr5vws1QTh8tJ2DMhzLxHX2MOJ0bWBmsT+zc4fBrUKiyrU5
+	 QmVwlDqKIGtO9+C73pQk3jpdXeH2yvSYf8MPs5waX7iqjeA1+0Kk+d936vxtHlqgaZ
+	 CK6CFQbLlkebw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZ4Zt-00000006Y8o-08SX;
-	Thu, 03 Dec 2026 11:02:17 +0000
-Date: Thu, 03 Dec 2026 11:02:16 +0000
-Message-ID: <865wxay6dj.wl-maz@kernel.org>
+	id 1xZ4aX-00000006Y9k-0o8W;
+	Thu, 03 Dec 2026 11:02:57 +0000
+Date: Thu, 03 Dec 2026 11:02:56 +0000
+Message-ID: <864icuy6cf.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Vladimir Murzin <vladimir.murzin@arm.com>
 Cc: linux-arm-kernel@lists.infradead.org,
@@ -59,9 +59,9 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	radu@rendec.net,
 	tglx@kernel.org,
 	lpieralisi@kernel.org
-Subject: Re: [PATCH] irqchip/gic-v3: Rename nmi to pseudo_nmi
-In-Reply-To: <20261203095224.110598-1-vladimir.murzin@arm.com>
-References: <20261203095224.110598-1-vladimir.murzin@arm.com>
+Subject: Re: [PATCH] irqchip/gic-v5: Rename gicv5_hwirq_init() to gicv5_hwirq_set_priority()
+In-Reply-To: <20261203095338.111945-1-vladimir.murzin@arm.com>
+References: <20261203095338.111945-1-vladimir.murzin@arm.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -89,22 +89,14 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 09:52:24 +0000,
+On Thu, 03 Dec 2026 09:53:38 +0000,
 Vladimir Murzin <vladimir.murzin@arm.com> wrote:
 > 
-> From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
+> IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
+> priority. Rename it to reflect its actual functionality.
 > 
-> Currently, the terms "NMI" and "pseudo-NMI" are used
-> interchangeably. That creates confusion with upcoming FEAT_GICv3_NMI
-> support. Rename helper functions and variables related to pseudo-NMI
-> to make the code paths clearer and more explicit.
-> 
-> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Signed-off-by: Mark Brown <broonie@kernel.org>
-> Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
 > Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-> Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
 
 Acked-by: Marc Zyngier <maz@kernel.org>
 
