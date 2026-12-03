@@ -2,109 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BCE606A69A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B79C606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 19:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ve7W2mQn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=MZRCUidf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ld7f0Pa6;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=hw0mIyHy;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DkMODdkO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
-	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=ve7W2mQnie9XDM6Q1VNqIPR8sY
-	KXudIUNtHClRhelgJwdub25TUfSgnRxaJc6E9YMLHWXy/WkHpXX8ZJgWe4adoWFpmkJlvrWCsOTBJ
-	GlLGgl/yGjlA1LHGJbolmQ2m5kS/BB3mZ5IOhameGbRSI5iGuEBgjGKsE42j0K9WzGU2xILITMs0L
-	3arC6KHAgrTg//nch1qOcOYiIASfZQSlk1pwv0ePy5orGgeJoLsB6xZcGZNMVs4p14ZpcOvfmItwa
-	celVjtbZYaa/XwVWiLiHWEakpEkOzhsuoymqmtmq7OJ2A6ws2OdXj9IBEUlFGUBHbjrY3gQ2bnr9y
-	Vm7CQdmg==;
+	bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=; b=ld7f0Pa6zHHCoZsfv/wRxmg+mh
+	v50B+M1/5l9j8oNLWnDVqP+Y3GQ+uBmFrwOE95J1Ervc+etuwRzha15dvsJg6s+rWBk+ysWQpkDPH
+	nvBIMjWxXVrfXqtEWgm+2SS9zP5PLN3o/H7oUVp86rc3+3Fc9T1eV+GTD9BbLjltwfdXLIX32H/Ba
+	KMdfU7b6+2+EytfpJRUFi3A8wdcwZwWLxApVxBcjP59dMJIRlzC6Wb+YVrVKBMa1833YApDn7YXvt
+	/+FkpOLz2Lpc1qfZ6jPr4jDgFsfNMYrVphGaDEhn5RlnwiG9vL/CSAJOjn/073s9knYfewh57PuHI
+	lgqXMrIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCOU-0000000FmSb-0lYI;
-	Thu, 03 Dec 2026 19:23:02 +0000
-Received: from shelob.surriel.com ([96.67.55.147])
+	id 1xZCOz-0000000FmpF-28yQ;
+	Thu, 03 Dec 2026 19:23:33 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCOR-0000000FmL0-1yzp;
-	Thu, 03 Dec 2026 19:23:01 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=seXGPrSvBGwkN74azeoe8RhxIhrfqVDFerX6yFm2eJQ=; b=MZRCUi
-	dfowAEwmYu7Y3pbfDLTS3oWxbQzthVcgIOrMra2IyRFlXjYgczzebWwt4ipyqY7fZzOo7Dipg+3NK
-	5rtnO7JjA/dA5oh/x/DjhuNqWA7dnlCcOerXp5xGV78tS6qe2S1azdEycyHw4rLuFo8jdAzMlnfKY
-	U9PWgj1vm+FV1aePXE9iBrfKHWghG08tmaXcgwbSynfagic9G3XkYglSRRgDPfUbNtx5xvj8n3BSy
-	bJ+l55rK+pcYm3nLpE9+z+LvmMogCaVgMs6Aigw2+k46MfY/ToP/d94mDZ+TfvnCB05blP60BK7Qk
-	o/6yWjz85jAXsW4V+C4pe/dfpQVA==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xZCNO-00000002Ii3-0YJ0;
-	Thu, 03 Dec 2026 19:21:54 +0000
-Message-ID: <39fe0404c231f984a87af2608183bb2be53afdcc.camel@surriel.com>
-Subject: Re: [PATCH RFC v2 09/54] x86/mm/pat: separate CPA request flags
- from internal state
-From: Rik van Riel <riel@surriel.com>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
-Cc: Adrian =?UTF-8?Q?Barna=C5=9B?= <abarnas@google.com>, Alexander Gordeev	
- <agordeev@linux.ibm.com>, Andrew Morton <akpm@linux-foundation.org>, Andy
- Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>, Borislav
- Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>, Catalin
- Marinas <catalin.marinas@arm.com>, Dave Hansen	
- <dave.hansen@linux.intel.com>, David Hildenbrand <david@kernel.org>, Gerald
- Schaefer <gerald.schaefer@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Huacai Chen	 <chenhuacai@kernel.org>, Ingo Molnar
- <mingo@kernel.org>, Kevin Brodsky	 <kevin.brodsky@arm.com>, "Liam R.
- Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>, Madhavan
- Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,  Palmer
- Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>,  Russell King <linux@armlinux.org.uk>,
- Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner	 <tglx@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka	 <vbabka@kernel.org>,
- Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
-Date: Thu, 03 Dec 2026 14:21:53 -0500
-In-Reply-To: <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
-	 <20261126-generic-set-memory-v0-1-v2-9-723f1e33c3d8@kernel.org>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	id 1xZCOw-0000000Fmlr-0r93
+	for linux-arm-kernel@bombadil.infradead.org;
+	Thu, 03 Dec 2026 19:23:31 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Type:Cc:To:From:Subject:
+	Message-ID:References:Mime-Version:In-Reply-To:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=; b=hw0mIyHyngcccsdUUv5yv9jv6Y
+	B8vkOp/3uH75FjWToypj2dmrMU60jhWUwVMuqmn5rLOYijIEVTuLeuJfAEF63M0YwQQSlY7oTHXN3
+	4MRm0UIPDH1ijYnBATtjj+MijUVf6zzWJBOMU1lcqZROiqqOMLuaasQahCu9ccVxizSVkS4b8/i0i
+	cYjB6ElNndaLSpwp3zRdCD9mEbN4E4ntajtjYRJNUKwRekcMZ2rR1JH8iSuH1NeeXNNY6n7cj0VNh
+	dT/vYWKTe3X4gZ6s7Pk6yHqB5YHhRZvKIaQI6RO0+qhoKzHvobrCrhSwfEQ/fkbbGHBYVuJyHSyV1
+	2WL+rjeg==;
+Received: from mail-oo1-xc47.google.com ([2607:f8b0:4864:20::c47])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZCOs-0000000Dc0Q-2hNd
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 03 Dec 2026 19:23:28 +0000
+Received: by mail-oo1-xc47.google.com with SMTP id 006d021491bc7-71be386bb06so185940eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 11:23:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796325804; x=1796930604; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=;
+        b=DkMODdkOnJVrrM1G7RFRfs6E7kRCKJD/JMIL1zPl7Fo98lcji21c+kE1EbYKJY40G1
+         apAsSyltdgP0pplw6C2Fj3f3gwOb0OUMPBaeUtsjf2laopEvVl62XKTx5YVqtr0VRvuy
+         W3FxjYL1MEBbw1jIgJdz43ksPYst34QiT0jVTQZZHoVuiKYF7Wvt+5bcw5FysATPmLvk
+         U4hukd0j4NqriGUNFBOrliMXbW8madc96EPsdcc9VFuf7utRYR0/zplwIs5Ahk8nVgxP
+         QbgeRpnQfxeEFrA8X/Lj3hTH8L+3vqjyBSoz1HCEN2cWUDoa6iQ68L2wVhX6Xbjqe9Ov
+         P/hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325804; x=1796930604;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=;
+        b=Tuxf3d5SJkSEA+0/h7Xhb+VgaTtGGGUw6svSCcUMEZYSRhFGXB9Gv2s8phaisAP2tk
+         83MDreKtX4k7OYQJl+0OhB6V4whvJ3oQaS1jx7C78aIbkogKbHHgkFLsKwna/rPoNsa1
+         aF+F0+okvq8uGyOAUGW2DXEe22AKf6zrJ+dthnNhO1aquyncVKuCV3r8gvTHeaMmUVCc
+         Kph9w1QQgke1uxVMOm7iiF0e8ErDMNmgoxpcF1/5XOvKMRIqwbP7Cadbxo4sNUGoBq2/
+         y7aZ7ZRPjmASycsGHa8nm5f54yG4QqeBLcxOgj2d/w0nFEqYwUqGZQRA8otwdDvr8wbZ
+         ECDg==
+X-Forwarded-Encrypted: i=1; AL+hErFe4bOfn/ev2SHitZWE3b/hFClW8KI6A4h2upqcI0bNHVnj6leOyF6/iqZjeoNQ6a9Mj8qQnpU4M/8Sw7zEYGqD@lists.infradead.org
+X-Gm-Message-State: APuU4Z9fwKoNVA+UqLwZDmHvt09yW2qCSrQfYYWEzD33qN4+CbdxtTAo
+	HRDK7n+CtAK9REAMq+Xahrxfpp5begVjaSYyYMxgcZpr3wt806CzvEa2bZnqf1YWR8+BJonLkOl
+	AC++09PmRAy9Ld8D7hOOFTsgSgA==
+X-Received: from japw3.prod.google.com ([2002:a05:6638:303:b0:619:df4c:2d74])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:a75c:20b0:71a:f235:d69d with SMTP id 006d021491bc7-71b3957d96fmr25961649eaf.71.1796325803463;
+ Thu, 03 Dec 2026 11:23:23 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:23:22 +0000
+In-Reply-To: <aw-aXyxQlurQrbuM@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-19-coltonlewis@google.com> <aw-aXyxQlurQrbuM@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203192322.2294915-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 18/33] KVM: arm64: Enforce PMU event filter at vcpu_load()
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_112259_629925_AFAB885A 
-X-CRM114-Status: GOOD (  10.80  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_192326_785598_5A2451D0 
+X-CRM114-Status: GOOD (  12.94  )
+X-Spam-Score: -7.6 (-------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,44 +118,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-11-26 at 13:14 +0200, Mike Rapoport (Microsoft) wrote:
-> struct cpa_data has a mixture of flags stored in the flags field and
-> in
-> several bitfields, such as .force_split and .force_flush_all.
->=20
-> The use of plain flags and bitfields for caller-requested behaviour
-> and
-> internal state management is inconsistent: .force_split is a caller
-> request, while the other bitfields are managed internally by CPA
-> functions.
->=20
-> The same is true for CPA_ flags: CPA_FLUSHTLB is set internally when
-> a TLB
-> flush is required, while the other flags express the desired
-> behaviour.
->=20
-> Keep caller requests in cpa_data.flags and move internal bookkeeping
-> to
-> cpa_data.state. Replace the bitfields with CPA_ flags.
->=20
-They could probably be a smaller data type and get
-packed into the same unsigned long, but for cpa_data
-it really doesn't matter, so ...
+Oliver Upton <oupton@kernel.org> writes:
 
-> No functional change intended.
->=20
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
->=20
-Reviewed-by: Rik van Riel <riel@surriel.com>
+> On Thu, Nov 19, 2026 at 06:52:00PM +0000, Colton Lewis wrote:
+>> +	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
+>> +	if (!test_bit(idx, (unsigned long *)&guest_counters))
+>> +		return;
+>
+> That's a KVM bug.
 
+Ack, I'll turn this into a KVM_BUG_ON() in v11.
 
---=20
-All Rights Reversed.
+>> +	guest_include_el2 = (val & ARMV8_PMU_INCLUDE_EL2);
+>
+> We have the "kvm_pmc_counts_at_elX()" helpers, those seem like they'd be
+> useful here.
+
+Agreed. I'll switch to those.
+
+>> +	if (unlikely(is_hyp_ctxt(vcpu))) {
+>
+> We can do without the unlikely() here.
+
+Ack, will drop.
 
