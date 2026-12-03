@@ -2,131 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 671CB606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 21:55:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5B1606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 21:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kbvadoED;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DFptfG3f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lKmnEKY4;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=EchmNSS3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
-	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4n49K1U3TFJPrE4vrh2twLhBtj7Fg1cB4NCLWrpNVgU=; b=kbvadoEDdcB2W0s2z3Pf7JE7O5
-	/HBQfnd7CT+9bM4yt90fNl+KiS35CR4eDK9WdpxsZjHjJfXh+P23GoEmK6cK5YSWksQWlTUIlwYsr
-	laJbvrOPS1ogl2QWs9Dx0sNK21Elikqvt6ogkq0mDgoMN55xloRxc2wXrQ1IJnCE9tdaKssW+wSVy
-	ocwi/5gjngPhxQwXJvL4varo3DKEhTjQyQHbDRe1wTHFg0AxUWnDd/5VRBhaUPDcYSEodBrHcLwvK
-	44B6aI3ZTyZvzKshU2BVjmDnOLA21pWmgdR1Nz0WBxx6BxHnn9wsSiCzOQJej4w0kOVgffHqzUcp0
-	zxgbIPcw==;
+	bh=EIsHe1UBluQFs1FjLg65kgaRYsqMGF2sAnbT14vQQ1Q=; b=lKmnEKY43J/guQNR96QbjhTark
+	Kt/ITFLWxjHhQMYWTszPVWZ7Dv1X/kbniK+C2J3I/3V5vv/1aeKVrcRjUPAZADHL0NUZ9QWbM+aSJ
+	I6IdX59xZYZ8r4LM3JuyYgPyEIZUVW57j1FF7xJIbpD+a0UteKR/YOEkZqWKtqPIpZRW5vRyIqSUb
+	+O++KFeUCt+RznoargSGz2rWiwXXYEXAol0RSlO+itsA9mjhuKlABeRiNlN8kGlM6WmwJndSGRyRm
+	b7PhBZhCTvMlDCNKwhn4eTy/V8NlgdxS5e5PgSI01u1Y5ocgPTeeV8YynlsCYWALeDBanpbGhdGuf
+	m2zkK4ow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCYp-0000000Fp4h-2e6H;
-	Thu, 03 Dec 2026 19:33:43 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+	id 1xZEmJ-0000000G3VB-10bU;
+	Thu, 03 Dec 2026 21:55:47 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCYe-0000000Fp1O-0DUT
+	id 1xZEmF-0000000G3UU-3Uxj
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 19:33:36 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso201251f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 11:33:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796326410; x=1796931210; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4n49K1U3TFJPrE4vrh2twLhBtj7Fg1cB4NCLWrpNVgU=;
-        b=DFptfG3fkcacFYjYpIkfhBEv1PSYO26+HiPhqxYEMQD9nTzpFGMXQoGmRHEbkTplxH
-         ut9Nxu3kdPtIEMQcWB2I+35GpSyLCqqJCS/FMk+SQhCgeS3IcBCa51R7kyUCXmtIVl1c
-         MFfAjZMWPstnNRLVHnSoeMjlJKzN/uLoeSjdM5fIvS4C0hXGL9FoxEYMgMTZmdHclSvT
-         ubkajv2qsJ8iiYN4utqawvsdYST/qA8AKlidORa7zj9a4gztdbb7IHmfM/eKqNlNWwue
-         bG52fvGOaRCZSRlKGqQ1oBM9TgLmKrBKH10VjugWG56aeyqAwxMc+c6wG6fvvrEqjTZ0
-         wyUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326410; x=1796931210;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4n49K1U3TFJPrE4vrh2twLhBtj7Fg1cB4NCLWrpNVgU=;
-        b=Bo0OQjKHD1MZEF9T80nPcsfsyMKOmPGtUE8ERYqzIot0zFP8fplDUk4AQIiv7vwyg+
-         QKGSUxTDs3yr1VgKqTs2AHBnpX1HOp+qpAGwUcNfeq4UHjAohWWy8eEBgzFGqvZebDZb
-         JlShjuZwUbgsmE8VI9BmpWSC3Xjc2o1wmGsvEPxObmvon7aPVxRzC6QOcJoS2ZTcmPd8
-         akA3QvUghC5GHDgIdx7AIw9rE0nxoELZWmV8TgOmm8PI1sXUvrFY5gUaWnSmT/qrFuOF
-         Wjo7/Kp9sufzpJkqLwD9rNTtceNyl5CwPy1jIjjsQ8ywckr8rrAOEbEG6HJi8iG7u5uh
-         oaiw==
-X-Forwarded-Encrypted: i=1; AL+hErGIRMleJecdAfLodL8+DcqXxTY9/Ysuhuo+NXamqjWwpCD7xkEOEHl0FBlnDStWxk2/fpOyCU0SNus89a51PNLx@lists.infradead.org
-X-Gm-Message-State: APuU4Z8QLe4uaZ09j+FMLz/C/yXPER58A1S9CBqXNQQhLozvTzpm/FLV
-	M9bM2kakY/7EkxUXUbH+f3+wukyJqxJQ9+cDCGFJwspiYKNEqarIJeI9CQ0r0h1yJSs=
-X-Gm-Gg: AZFdTZdG3jTR2NsAsY9TpJ5NxxLPJgoOjAjasq2SB0Fx/8eDlmUe0ljwu776d1DcR98
-	h8Gwf4YmV4N46TzcSO5DuGRo/eOzXh7BiFWJDDOPpIe03G3+yMA0/iG6i8lxdHvIb7K0K1swCzL
-	jWtLod4CUvNVi+Vnh7Bb1uNfiJnEVsUpdRcVM7EuCZ4bIjHVD8AJiAPSI/kKz8JEDclGBWFkp4i
-	Bd9BEOBfJck1SFmXw8gZ4rbaT+FzSweIRJKgB8DWu54WH2o38/BOEaYg6suVbe2MOIi2mV5KNYh
-	e7Qc/grCJl1B8sJM4QMyoWIlnkuB7vm3zOyt4K09v+HzadAlowSoB3Qx+L8h/TM+puHBJN1+5kL
-	ay0LKW/PLZOieRuwQHqabgKF/XIOpkgpKjczFFlJaqGpBeGUED1gD1QrrfLv7m1UePg99WxN/cm
-	nq4GbHR8Fewg4PZ5YRguSjsS+wDvw73MB3VEqQSKX4ERggwPAssF4/k9KOso/XK5LvLNI3eVC6b
-	w05GurE8p0UatyLIc/JlxXKd/Mqlk8QoNKgsXEE8tPLpiN0fVZQCR/Q1MAd+VqMvfsvB0zfJABg
-	ogm2MJt/hIfPbwewZmg1BvXsfaa7xxFuePs1YxPJyyB+oeKj8dOaLHXrakp2OKh4RcftTmL9v5f
-	3WCZ6MnKM
-X-Received: by 2002:a05:6000:29d3:b0:4a5:4367:dc84 with SMTP id ffacd0b85a97d-4abb400bcd6mr57837814f8f.18.1796326409781;
-        Thu, 03 Dec 2026 11:33:29 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm892299f8f.34.2026.12.03.11.33.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:33:29 -0800 (PST)
-Message-ID: <605cc69b-52e3-42be-8182-20347728ad0f@linaro.org>
-Date: Thu, 3 Dec 2026 20:33:28 +0100
+	Thu, 03 Dec 2026 21:55:46 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SpvtEkj8wFMbD3DGYVLVZT/SYOdQGfOzpAOD0xJ6csUXPttuvZMmlkGrYCqGczFS9suBOSaz2dvB0GENvdONr/nxammkdHQqpEiqoNhpWNgJiPwRcE1hXfYp0DIKBbupgRogSI8Mq/2nxT57cwitwi4iVMjV+vXWSSc/jIxZy6aDFCjBs2iVAx58iXnTlTblNf/FwdvUVVLSjnsR37MM81JuZM9iDqI9KxGfs2SvE2MAXglnv6B2I3uQdWknBoSzfZMY5vABR8E09S8MeFMKuA/jj0YuThw7L/ih9LdLFiSz9jc58Zh2Gg15wutBRFGgYaUK0tMv4YkxezsbudHLJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EIsHe1UBluQFs1FjLg65kgaRYsqMGF2sAnbT14vQQ1Q=;
+ b=xIlc/2sV5sf/EWeq32kxqvAzQWVClDCx13Lw83Hm6ackkEzcxGkPEBcl3OSEFz1mRu+lFrJzBHXvwAgGr5OdozRq5FXSUEOjewEtAzUFegY+lFQFgw+uDcMhiQu+8PA1/hOxCw/fv2vDV3SX3kimeaJ2BUbBXOMEx6TeoWg9gT0SFGJo6ESvewJ3z5i+64dEs3GbYU8PD3a/H3Mv06O6xA1cSCO8EXy7VLp7j31SwIZQEE6nZOKP0ra1IdMgg+nUyAJKQSdmM6iP19sDAK7qE3IZgzB1aVVQBTf2Y8qMevDBU0vRibXZ9UvJWwZpkD+5B21wVYoEi8QQ45fW8JUodQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EIsHe1UBluQFs1FjLg65kgaRYsqMGF2sAnbT14vQQ1Q=;
+ b=EchmNSS3s8nHXVne0lSyD+J5y4B2mdAp12R7BQH1XNv+8ACCsPcfx4TyZG6Wwc+5kRpUT54dxrCsXUj5UF9zOdo7YVHI0nayQJDLbVpSg3wMrka+STrp4J6IP2ygaMIrfGkfbcAaocJ7lye2kx2625rVnqQI2zsp4k4iTiYsz536uFGe3J4djXubjGjCl5OFN3pQ4ezFiLerFm/1bAKtyoA6fos/nEa22j4EEm40YsO351ftG+MgNawEVsZZXDXjsKpZYP6eF8tLjejwnXlMX3gdumBzxhOXY+X+CjP6A5LrpJVhYV8oBK7pPWQ673zvs4ksIZUH6Gb70z6XniRFtQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB11482.eurprd04.prod.outlook.com (2603:10a6:800:2c9::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 3 Dec
+ 2026 21:55:38 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 21:55:38 +0000
+Date: Thu, 3 Dec 2026 15:55:30 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: s-adivi@ti.com
+Cc: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Peter Ujfalusi <peter.ujfalusi@ti.com>, Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, sebin.francis@ti.com
+Subject: Re: [PATCH v13 10/20] dmaengine: ti: k3-udma: refactor resource
+ setup functions
+Message-ID: <axHlUmOb3XHDvIIp@SMW015318>
+References: <20261124-dma-upstream-v13-v13-0-bd4251fdc6d4@ti.com>
+ <20261124-dma-upstream-v13-v13-10-bd4251fdc6d4@ti.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-dma-upstream-v13-v13-10-bd4251fdc6d4@ti.com>
+X-ClientProxiedBy: CPBP307CA0003.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:1::15) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 7/9] drm/meson: serialize OSD state updates with the
- IRQ
-To: Guillaume La Roque <glaroque@baylibre.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Simona Vetter <simona.vetter@ffwll.ch>
-References: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
- <20261203-meson-g12a-osd2-v2-7-8a4a57d32e20@baylibre.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261203-meson-g12a-osd2-v2-7-8a4a57d32e20@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11482:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0c4376a1-728b-4629-4af0-08df51882a9a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|19092799006|261026140227099003|56012099006|10067099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|261102130727099003|261021123027099003|261102123227099003|261026121527099003|261028144727099003|261021121427099003|11063799006|18002099003|22082099003|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: awj0zOZNhc+FQZd0pEn2JZSso69cEkgWSGEa1XXglKIce604JjFG00CbhLrr9LJA5xStKpo0pRYRt9qYRyvfUhm8WxSNFBn9TOws+p1zxW2c2l5SXVHabwM9MjFZQb8RwAN83IdDjZHSPsJyj6r0ASJ9yysGb/zEq/j9GU0tnGb6GW8G/isyK+vmmHbmBvsZDZX+qJkwzBKdVC7p0YWnsxTsjrU8QJ1Xs0ohoMNE0/K69Yzi/AndZIdES3jUeY4Yg4dJ6LgMNdaj/I+ihGhChNdAV9J3bjyDnBHQXntHRY3atDVYBBX+i3yj5pef2hq6uvO8zAlDa85zNdmiaGxb5Xe3rkEi1TV11UefvQcjcxbPCA5LIQQj5jUpukBpz6qUAhSAKbYBE0aPChbpUzytMEWmCEJG/lo2DI07AYaxfXwtnVPqY9Tl5nud+yCsESxCubgQ3yqwP4VYTHJvi6m41HlY+NNSbP7AsaAQP+gI9wHCjONLnwOjJEiu5b+0x2EYbEho1b1wuJ683jsc9EjBHa61uXd8lGfxq3OMjIrsEmM65FQqzAbCvm2NySkQzmNZFGnoat9Q5u2ZLpHj3Dg0CMPmmXGJ53kjYtYtcb/cd9bTw7y9Pm26RSnkDrE3LdFT2+jEEx+fr5kKKYbYgCbuR/7sxGT3PhuZKGGswxIGMiA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(19092799006)(261026140227099003)(56012099006)(10067099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(261102130727099003)(261021123027099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021121427099003)(11063799006)(18002099003)(22082099003)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UHQkNngFohRRSWW2y0qsSS/YUIZnd0aDtnpt1eUuiImVRGsoHvcP/A6XsIlh?=
+ =?us-ascii?Q?nHBiLMnwmculWzJfxxmAe7ceMhZnJM8jDpit2oiXYMBXXP74HmEZeqdvWJf1?=
+ =?us-ascii?Q?JSGS6E8l6cvIBk9/QG72DzqYl+b4GrI/aJR2WZ+oX1jHyIc9BSLL0q+Z1O4M?=
+ =?us-ascii?Q?UI0+YIcO+Q6hcNU/El3re2IFUszphVpJr/4Pa7+SzHlDNm2TQc72AUqB4gIT?=
+ =?us-ascii?Q?jwIQjxtucIKHqeAjMvlmBCcbV/KhQeIyz3I6HfvJ5GbFGh47JWJX05/bG1bp?=
+ =?us-ascii?Q?nLf8hCRqg+ADz8qroPA+w9bzIa9YeSK+cCNPq5YS7eLZtNOjp81f/NgSBSiM?=
+ =?us-ascii?Q?xvCb6srMG732XoYcidunVAecbsjdF6TGRAOUtvzX6oM04AKBu9T2bO6H3LhX?=
+ =?us-ascii?Q?q5UodzS/URizV5eEl+qi6QI1kL78gODyLAfuUmOJa0l5U8f5ZdXaLslx9WBP?=
+ =?us-ascii?Q?2yVnIjgBM/1dibisFTKdOOY/9gp77t/p64Kqfl2h9e7qEfARCy2O0HlTzDzT?=
+ =?us-ascii?Q?JSDSOGyxXsK0N1oSLfVf8mpvF4myYaJMmL7RrgtSFUuFiCd4HhmPu9CsN7vj?=
+ =?us-ascii?Q?eZIjNcwZ3aEmy4rnWlz9NJ3b0ZcKHix9lTkDdMGfq/IxlGBvBjMAb3jWj7p9?=
+ =?us-ascii?Q?61II8HL9A+fI4qzudCpUhKFudyKRavU9LqOc9nN6PGU4IymVZvdZDgSUwAWF?=
+ =?us-ascii?Q?qPEoP+QX5RoKTAlwC1cyb4Q70U1bLgH7m8B+tiA75s8NSznyzaxxrojgiWM9?=
+ =?us-ascii?Q?XDx29frKs5ICkY4Hz4CSJNyiEShx4lpW5uLnjDNy/7+ktNSkFRDLJndrvwgo?=
+ =?us-ascii?Q?wkavfbpWItVk6Fn3A48yI394mmVDZWbsMRY4QDYrW6rVnfrdsDPVwcrT92px?=
+ =?us-ascii?Q?YyFcd/TuesnPMg8/d1IWw50MU8821R7ggMWRA49qJLKb66eCfv1kZPmzZPc8?=
+ =?us-ascii?Q?4QK4+WaSov85ems7mHvA0DMPvo0O8e7bWyEOVpqFUj03utQAXtBl70SG5uFV?=
+ =?us-ascii?Q?Ed8MO0nQSwusPanm6BaRYC0VBkrK2PjxIcQrOPDzNgG3iANhXLkLqdxLwKDq?=
+ =?us-ascii?Q?PZuknJGEOoE8kDQDL2lfwGKGacVZ5qhdWLfu0VakUWx8a9yoHVS3jzrDjPIj?=
+ =?us-ascii?Q?1pQSo2squR5uYss2dhaYZSI7AH3M8qI4yyozzwHms6Lva9ARJsU3BmjR84Cj?=
+ =?us-ascii?Q?ld8kAGb2O2qSBPLdyWqd8IlW+xpXSllrlcq/IQL+G+4jPcEonDzdem9Z+9XN?=
+ =?us-ascii?Q?8bF6I7OvGiMs6a4w26IE1/kTbITNQTwln5LAdPsQWkFionDhbuJEJN3aWKAT?=
+ =?us-ascii?Q?O1eIb6CEYL5J+LLypLb5QEZrldkkBXc8xhlpjgT9VpX5RFEhRy5eaLP2fO0C?=
+ =?us-ascii?Q?jobKWz7GDum/8TTdlkb9/m93wxDLfpgefGahhcZz6qwBKpJ0TXqf9ajkWrs9?=
+ =?us-ascii?Q?rybB7k81kffMG/Yr6dMN4BJiB7qFc0jzMa9u9NFc19g+aZTAxqhE9yeUH4wZ?=
+ =?us-ascii?Q?mksOvFDvqPMIZnKxf0ryXQOHdZTIFyI0Bb59qm0RDFQIrR9HIQDHgA8wP+ML?=
+ =?us-ascii?Q?AE+pGh26B1Kcv6COf+gsP0S9EQwQ0g6d1owCpdOOtDxVjr4uQ7B3lVo91+cC?=
+ =?us-ascii?Q?F63ucuUxMM3w8Qp7g05gVRH1K4T/MG2/rB2QLaJGusg+9OL4ew8Sorup9Pao?=
+ =?us-ascii?Q?ChI2ZNxX7z74Hqqc+aLh4bPYxGwtCmrnDvvyFoUEBQ1tYDstPsSSEqvos6Rs?=
+ =?us-ascii?Q?OI7Aqk5jDqM6utrbZhWptr67+eFJVBNhzV96u2B7j8/R25f0Z+p4?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0c4376a1-728b-4629-4af0-08df51882a9a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:55:38.4453
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: diXj+IHPBqVURRLs667wGXc3Ew5c0OOby2A3XuogFafqjq/ub5N0m5aS/BXXAKXXE78DvISIFslA0ejcFklxpdq0xFFwjCj8dO9L8tyujURcua3cx1OWG+A0580J5w6V
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11482
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_113334_549872_7884762A 
-X-CRM114-Status: GOOD (  18.03  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261203_135544_024595_55C36C21 
+X-CRM114-Status: GOOD (  25.70  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -136,135 +143,522 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 20:21, Guillaume La Roque wrote:
-> Use event_lock when the IRQ consumes the cached OSD state and when atomic
-> flush publishes the commit flags, matching the lock held by plane update.
-> 
-> Clear the cached enable state under the same lock before disabling the
-> primary hardware. This prevents the IRQ from programming it during
-> teardown and prepares the shared state handling for a second OSD.
-> 
-> Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
+On Tue, Nov 24, 2026 at 05:15:12PM +0530, Sai Sree Kartheek Adivi via B4 Relay wrote:
+> [You don't often get email from devnull+s-adivi.ti.com@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+>
+> The implementation of setup_resources, bcdma_setup_resources and
+> pktdma_setup_resources is largely shared between all K3 UDMA variants
+> with the only major difference being SCI resources setup. So,
+> - Move the functions to k3-udma-common.c.
+> - Split SCI resource setup for bcdma and pktdma into separate functions
+>   in variant specific driver (k3-udma.c).
+> - Add function pointers for setup_sci_resources in udma_dev and call
+>   them as part of the actual resource setup implementations in
+>   k3-udma-common.c to retain the existing functionality.
+> - Also since setup_resources call udma_setup_resources which is not
+>   required for all K3 UDMA variants, Add a function pointer in udma_dev
+>   and use that to call udma_setup_resources.
+> - Rename setup_resources to k3_udma_setup_resources to avoid polluting
+>   global kernel namespace with generic symbol.
+>
+> This refactor improves code reuse and maintainability across multiple
+> variants.
+>
+> No functional changes intended.
+>
+> Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 > ---
->   drivers/gpu/drm/meson/meson_crtc.c  | 13 +++++++++++++
->   drivers/gpu/drm/meson/meson_plane.c |  9 ++++++---
->   2 files changed, 19 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-> index 71efaa58c183..70acb034b812 100644
-> --- a/drivers/gpu/drm/meson/meson_crtc.c
-> +++ b/drivers/gpu/drm/meson/meson_crtc.c
-> @@ -168,13 +168,16 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
->   {
->   	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
->   	struct meson_drm *priv = meson_crtc->priv;
-> +	unsigned long flags;
->   
->   	DRM_DEBUG_DRIVER("\n");
->   
->   	drm_crtc_vblank_off(crtc);
->   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
->   	priv->viu.osd[0].enabled = false;
->   	priv->viu.osd[0].commit = false;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->   
->   	priv->viu.vd1_enabled = false;
->   	priv->viu.vd1_commit = false;
-> @@ -193,11 +196,13 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
->   {
->   	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
->   	struct meson_drm *priv = meson_crtc->priv;
-> +	unsigned long flags;
->   
->   	DRM_DEBUG_DRIVER("\n");
->   
->   	drm_crtc_vblank_off(crtc);
->   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
->   	priv->viu.osd[0].enabled = false;
->   	priv->viu.osd[0].commit = false;
->   
-> @@ -208,6 +213,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
->   	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
->   			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
->   			    priv->io_base + _REG(VPP_MISC));
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->   
->   	if (crtc->state->event && !crtc->state->active) {
->   		spin_lock_irq(&crtc->dev->event_lock);
-> @@ -239,9 +245,12 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
->   {
->   	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
->   	struct meson_drm *priv = meson_crtc->priv;
-> +	unsigned long flags;
->   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
->   	priv->viu.osd[0].commit = true;
->   	priv->viu.vd1_commit = true;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->   }
->   
->   static const struct drm_crtc_helper_funcs meson_crtc_helper_funcs = {
-> @@ -333,6 +342,8 @@ void meson_crtc_irq(struct meson_drm *priv)
->   	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
->   	unsigned long flags;
->   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+>  drivers/dma/ti/k3-udma-common.c | 196 ++++++++++++++++++++++++++++++++++++++++
+>  drivers/dma/ti/k3-udma.c        | 174 ++---------------------------------
+>  drivers/dma/ti/k3-udma.h        |   6 ++
+>  3 files changed, 209 insertions(+), 167 deletions(-)
+>
+> diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
+> index fe41c0cdd3c6b..7c44f5dcb117c 100644
+> --- a/drivers/dma/ti/k3-udma-common.c
+> +++ b/drivers/dma/ti/k3-udma-common.c
+> @@ -8,7 +8,9 @@
+>  #include <linux/dmaengine.h>
+>  #include <linux/dma-mapping.h>
+>  #include <linux/dmapool.h>
+> +#include <linux/of.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/soc/ti/ti_sci_inta_msi.h>
+>  #include <linux/soc/ti/k3-ringacc.h>
+>  #include <linux/slab.h>
+>
+> @@ -2340,5 +2342,199 @@ void bcdma_free_bchan_resources(struct udma_chan *uc)
+>  }
+>  EXPORT_SYMBOL_GPL(bcdma_free_bchan_resources);
+>
+> +static int bcdma_setup_resources(struct udma_dev *ud)
+> +{
+> +       int ret;
+> +       struct device *dev = ud->dev;
+> +       u32 cap;
 > +
->   	/* Update the OSD registers */
->   	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
->   		meson_crtc_flush_osd(priv, 0);
-> @@ -393,6 +404,8 @@ void meson_crtc_irq(struct meson_drm *priv)
->   		priv->viu.osd[0].commit = false;
->   	}
->   
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+> +       /* Set up the throughput level start indexes */
+> +       cap = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
+> +       if (BCDMA_CAP3_UBCHAN_CNT(cap)) {
+> +               ud->bchan_tpl.levels = 3;
+> +               ud->bchan_tpl.start_idx[1] = BCDMA_CAP3_UBCHAN_CNT(cap);
+> +               ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
+> +       } else if (BCDMA_CAP3_HBCHAN_CNT(cap)) {
+> +               ud->bchan_tpl.levels = 2;
+> +               ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
+> +       } else {
+> +               ud->bchan_tpl.levels = 1;
+> +       }
 > +
->   	/* Update the VD1 registers */
->   	if (priv->viu.vd1_enabled && priv->viu.vd1_commit) {
->   
-> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-> index 4d8580263d36..ea198582ebbc 100644
-> --- a/drivers/gpu/drm/meson/meson_plane.c
-> +++ b/drivers/gpu/drm/meson/meson_plane.c
-> @@ -413,6 +413,12 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
->   {
->   	struct meson_plane *meson_plane = to_meson_plane(plane);
->   	struct meson_drm *priv = meson_plane->priv;
-> +	unsigned long flags;
+> +       cap = udma_read(ud->mmrs[MMR_GCFG], 0x30);
+> +       if (BCDMA_CAP4_URCHAN_CNT(cap)) {
+> +               ud->rchan_tpl.levels = 3;
+> +               ud->rchan_tpl.start_idx[1] = BCDMA_CAP4_URCHAN_CNT(cap);
+> +               ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
+> +       } else if (BCDMA_CAP4_HRCHAN_CNT(cap)) {
+> +               ud->rchan_tpl.levels = 2;
+> +               ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
+> +       } else {
+> +               ud->rchan_tpl.levels = 1;
+> +       }
 > +
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
-> +	meson_plane->enabled = false;
-> +	priv->viu.osd[meson_plane->index].enabled = false;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->   
->   	if (priv->afbcd.ops) {
->   		priv->afbcd.ops->reset(priv);
-> @@ -426,9 +432,6 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
->   	else
->   		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
->   				    priv->io_base + _REG(VPP_MISC));
+> +       if (BCDMA_CAP4_UTCHAN_CNT(cap)) {
+> +               ud->tchan_tpl.levels = 3;
+> +               ud->tchan_tpl.start_idx[1] = BCDMA_CAP4_UTCHAN_CNT(cap);
+> +               ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
+> +       } else if (BCDMA_CAP4_HTCHAN_CNT(cap)) {
+> +               ud->tchan_tpl.levels = 2;
+> +               ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
+> +       } else {
+> +               ud->tchan_tpl.levels = 1;
+> +       }
+> +
+> +       ud->bchan_map = devm_bitmap_zalloc(dev, ud->bchan_cnt, GFP_KERNEL);
+> +       ud->bchans = devm_kzalloc_objs(dev, *ud->bchans, ud->bchan_cnt);
+> +       ud->tchan_map = devm_bitmap_zalloc(dev, ud->tchan_cnt, GFP_KERNEL);
+> +       ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
+> +       ud->rchan_map = devm_bitmap_zalloc(dev, ud->rchan_cnt, GFP_KERNEL);
+> +       ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+> +       /* BCDMA do not really have flows, but the driver expect it */
+> +       ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
+> +                                            BITS_TO_LONGS(ud->rchan_cnt));
+> +       ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rchan_cnt);
+> +
+> +       if (!ud->bchan_map || !ud->tchan_map || !ud->rchan_map ||
+> +           !ud->rflow_in_use || !ud->bchans || !ud->tchans || !ud->rchans ||
+> +           !ud->rflows)
+> +               return -ENOMEM;
+> +
+> +       if (!ud->bcdma_setup_sci_resources) {
+> +               dev_err(dev, "bcdma_setup_sci_resources is required\n");
+> +               return -EINVAL;
+> +       }
+> +
+> +       ret = ud->bcdma_setup_sci_resources(ud);
+> +       if (ret)
+> +               return ret;
+> +
+> +       return 0;
+> +}
+> +
+> +static int pktdma_setup_resources(struct udma_dev *ud)
+> +{
+> +       int ret;
+> +       struct device *dev = ud->dev;
+> +       u32 cap3;
+> +
+> +       /* Set up the throughput level start indexes */
+> +       cap3 = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
+> +       if (UDMA_CAP3_UCHAN_CNT(cap3)) {
+> +               ud->tchan_tpl.levels = 3;
+> +               ud->tchan_tpl.start_idx[1] = UDMA_CAP3_UCHAN_CNT(cap3);
+> +               ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
+> +       } else if (UDMA_CAP3_HCHAN_CNT(cap3)) {
+> +               ud->tchan_tpl.levels = 2;
+> +               ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
+> +       } else {
+> +               ud->tchan_tpl.levels = 1;
+> +       }
+> +
+> +       ud->rchan_tpl.levels = ud->tchan_tpl.levels;
+> +       ud->rchan_tpl.start_idx[0] = ud->tchan_tpl.start_idx[0];
+> +       ud->rchan_tpl.start_idx[1] = ud->tchan_tpl.start_idx[1];
+> +
+> +       ud->tchan_map = devm_bitmap_zalloc(dev, ud->tchan_cnt, GFP_KERNEL);
+> +       ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
+> +       ud->rchan_map = devm_bitmap_zalloc(dev, ud->rchan_cnt, GFP_KERNEL);
+> +       ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+> +       ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
+> +                                            BITS_TO_LONGS(ud->rflow_cnt));
+> +       ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rflow_cnt);
+> +       ud->tflow_map = devm_bitmap_zalloc(dev, ud->tflow_cnt, GFP_KERNEL);
+> +
+> +       if (!ud->tchan_map || !ud->rchan_map || !ud->tflow_map || !ud->tchans ||
+> +           !ud->rchans || !ud->rflows || !ud->rflow_in_use)
+> +               return -ENOMEM;
+> +
+> +       if (!ud->pktdma_setup_sci_resources) {
+> +               dev_err(dev, "pktdma_setup_sci_resources is required\n");
+> +               return -EINVAL;
+> +       }
+> +
+> +       ret = ud->pktdma_setup_sci_resources(ud);
+> +       if (ret)
+> +               return ret;
+> +
+> +       return 0;
+> +}
+> +
+> +int k3_udma_setup_resources(struct udma_dev *ud)
+> +{
+> +       struct device *dev = ud->dev;
+> +       int ch_count, ret;
+> +
+> +       switch (ud->match_data->type) {
+> +       case DMA_TYPE_UDMA:
+> +               if (!ud->udma_setup_resources)
+> +                       return -EINVAL;
+> +               ret = ud->udma_setup_resources(ud);
+> +               break;
+> +       case DMA_TYPE_BCDMA:
+> +               ret = bcdma_setup_resources(ud);
+> +               break;
+> +       case DMA_TYPE_PKTDMA:
+> +               ret = pktdma_setup_resources(ud);
+> +               break;
+> +       default:
+> +               return -EINVAL;
+> +       }
+> +
+> +       if (ret)
+> +               return ret;
+> +
+> +       ch_count  = ud->bchan_cnt + ud->tchan_cnt + ud->rchan_cnt;
+> +       if (ud->bchan_cnt)
+> +               ch_count -= bitmap_weight(ud->bchan_map, ud->bchan_cnt);
+> +       ch_count -= bitmap_weight(ud->tchan_map, ud->tchan_cnt);
+> +       ch_count -= bitmap_weight(ud->rchan_map, ud->rchan_cnt);
+> +       if (!ch_count)
+> +               return -ENODEV;
+> +
+> +       ud->channels = devm_kzalloc_objs(dev, *ud->channels, ch_count);
+> +       if (!ud->channels)
+> +               return -ENOMEM;
+> +
+> +       switch (ud->match_data->type) {
+> +       case DMA_TYPE_UDMA:
+> +               dev_info(dev,
+> +                        "Channels: %d (tchan: %u, rchan: %u, gp-rflow: %u)\n",
+> +                        ch_count,
+> +                        ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+> +                                                      ud->tchan_cnt),
+> +                        ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+> +                                                      ud->rchan_cnt),
+> +                        ud->rflow_cnt - bitmap_weight(ud->rflow_gp_map,
+> +                                                      ud->rflow_cnt));
+> +               break;
+> +       case DMA_TYPE_BCDMA:
+> +               dev_info(dev,
+> +                        "Channels: %d (bchan: %u, tchan: %u, rchan: %u)\n",
+> +                        ch_count,
+> +                        ud->bchan_cnt - bitmap_weight(ud->bchan_map,
+> +                                                      ud->bchan_cnt),
+> +                        ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+> +                                                      ud->tchan_cnt),
+> +                        ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+> +                                                      ud->rchan_cnt));
+> +               break;
+> +       case DMA_TYPE_PKTDMA:
+> +               dev_info(dev,
+> +                        "Channels: %d (tchan: %u, rchan: %u)\n",
+> +                        ch_count,
+> +                        ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+> +                                                      ud->tchan_cnt),
+> +                        ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+> +                                                      ud->rchan_cnt));
+> +               break;
+> +       default:
+> +               break;
+> +       }
+> +
+> +       return ch_count;
+> +}
+> +EXPORT_SYMBOL_GPL(k3_udma_setup_resources);
+> +
+>  MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
+>  MODULE_LICENSE("GPL v2");
+> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+> index 9805650df3d09..c5de54d2a24a6 100644
+> --- a/drivers/dma/ti/k3-udma.c
+> +++ b/drivers/dma/ti/k3-udma.c
+> @@ -2083,7 +2083,7 @@ static const char * const range_names[] = {
+>         [RM_RANGE_TFLOW] = "ti,sci-rm-range-tflow",
+>  };
+>
+> -static int udma_setup_resources(struct udma_dev *ud)
+> +int udma_setup_resources(struct udma_dev *ud)
+>  {
+>         int ret, i, j;
+>         struct device *dev = ud->dev;
+> @@ -2238,69 +2238,13 @@ static int udma_setup_resources(struct udma_dev *ud)
+>         return 0;
+>  }
+>
+> -static int bcdma_setup_resources(struct udma_dev *ud)
+> +static int bcdma_setup_sci_resources(struct udma_dev *ud)
+>  {
+>         int ret, i, j;
+>         struct device *dev = ud->dev;
+>         struct ti_sci_resource *rm_res, irq_res;
+>         struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
+>         const struct udma_oes_offsets *oes = &ud->soc_data->oes;
+> -       u32 cap;
 > -
-> -	meson_plane->enabled = false;
-> -	priv->viu.osd[meson_plane->index].enabled = false;
->   }
->   
->   static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
-> 
-
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Thanks,
-Neil
+> -       /* Set up the throughput level start indexes */
+> -       cap = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
+> -       if (BCDMA_CAP3_UBCHAN_CNT(cap)) {
+> -               ud->bchan_tpl.levels = 3;
+> -               ud->bchan_tpl.start_idx[1] = BCDMA_CAP3_UBCHAN_CNT(cap);
+> -               ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
+> -       } else if (BCDMA_CAP3_HBCHAN_CNT(cap)) {
+> -               ud->bchan_tpl.levels = 2;
+> -               ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
+> -       } else {
+> -               ud->bchan_tpl.levels = 1;
+> -       }
+> -
+> -       cap = udma_read(ud->mmrs[MMR_GCFG], 0x30);
+> -       if (BCDMA_CAP4_URCHAN_CNT(cap)) {
+> -               ud->rchan_tpl.levels = 3;
+> -               ud->rchan_tpl.start_idx[1] = BCDMA_CAP4_URCHAN_CNT(cap);
+> -               ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
+> -       } else if (BCDMA_CAP4_HRCHAN_CNT(cap)) {
+> -               ud->rchan_tpl.levels = 2;
+> -               ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
+> -       } else {
+> -               ud->rchan_tpl.levels = 1;
+> -       }
+> -
+> -       if (BCDMA_CAP4_UTCHAN_CNT(cap)) {
+> -               ud->tchan_tpl.levels = 3;
+> -               ud->tchan_tpl.start_idx[1] = BCDMA_CAP4_UTCHAN_CNT(cap);
+> -               ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
+> -       } else if (BCDMA_CAP4_HTCHAN_CNT(cap)) {
+> -               ud->tchan_tpl.levels = 2;
+> -               ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
+> -       } else {
+> -               ud->tchan_tpl.levels = 1;
+> -       }
+> -
+> -       ud->bchan_map = devm_kmalloc_objs(dev, unsigned long,
+> -                                         BITS_TO_LONGS(ud->bchan_cnt));
+> -       ud->bchans = devm_kzalloc_objs(dev, *ud->bchans, ud->bchan_cnt);
+> -       ud->tchan_map = devm_kmalloc_objs(dev, unsigned long,
+> -                                         BITS_TO_LONGS(ud->tchan_cnt));
+> -       ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
+> -       ud->rchan_map = devm_kmalloc_objs(dev, unsigned long,
+> -                                         BITS_TO_LONGS(ud->rchan_cnt));
+> -       ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+> -       /* BCDMA do not really have flows, but the driver expect it */
+> -       ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
+> -                                            BITS_TO_LONGS(ud->rchan_cnt));
+> -       ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rchan_cnt);
+> -
+> -       if (!ud->bchan_map || !ud->tchan_map || !ud->rchan_map ||
+> -           !ud->rflow_in_use || !ud->bchans || !ud->tchans || !ud->rchans ||
+> -           !ud->rflows)
+> -               return -ENOMEM;
+>
+>         /* Get resource ranges from tisci */
+>         for (i = 0; i < RM_RANGE_LAST; i++) {
+> @@ -2464,47 +2408,13 @@ static int bcdma_setup_resources(struct udma_dev *ud)
+>         return 0;
+>  }
+>
+> -static int pktdma_setup_resources(struct udma_dev *ud)
+> +static int pktdma_setup_sci_resources(struct udma_dev *ud)
+>  {
+>         int ret, i, j;
+>         struct device *dev = ud->dev;
+>         struct ti_sci_resource *rm_res, irq_res;
+>         struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
+>         const struct udma_oes_offsets *oes = &ud->soc_data->oes;
+> -       u32 cap3;
+> -
+> -       /* Set up the throughput level start indexes */
+> -       cap3 = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
+> -       if (UDMA_CAP3_UCHAN_CNT(cap3)) {
+> -               ud->tchan_tpl.levels = 3;
+> -               ud->tchan_tpl.start_idx[1] = UDMA_CAP3_UCHAN_CNT(cap3);
+> -               ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
+> -       } else if (UDMA_CAP3_HCHAN_CNT(cap3)) {
+> -               ud->tchan_tpl.levels = 2;
+> -               ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
+> -       } else {
+> -               ud->tchan_tpl.levels = 1;
+> -       }
+> -
+> -       ud->rchan_tpl.levels = ud->tchan_tpl.levels;
+> -       ud->rchan_tpl.start_idx[0] = ud->tchan_tpl.start_idx[0];
+> -       ud->rchan_tpl.start_idx[1] = ud->tchan_tpl.start_idx[1];
+> -
+> -       ud->tchan_map = devm_kmalloc_objs(dev, unsigned long,
+> -                                         BITS_TO_LONGS(ud->tchan_cnt));
+> -       ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
+> -       ud->rchan_map = devm_kmalloc_objs(dev, unsigned long,
+> -                                         BITS_TO_LONGS(ud->rchan_cnt));
+> -       ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+> -       ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
+> -                                            BITS_TO_LONGS(ud->rflow_cnt));
+> -       ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rflow_cnt);
+> -       ud->tflow_map = devm_kmalloc_objs(dev, unsigned long,
+> -                                         BITS_TO_LONGS(ud->tflow_cnt));
+> -
+> -       if (!ud->tchan_map || !ud->rchan_map || !ud->tflow_map || !ud->tchans ||
+> -           !ud->rchans || !ud->rflows || !ud->rflow_in_use)
+> -               return -ENOMEM;
+>
+>         /* Get resource ranges from tisci */
+>         for (i = 0; i < RM_RANGE_LAST; i++) {
+> @@ -2615,79 +2525,6 @@ static int pktdma_setup_resources(struct udma_dev *ud)
+>         return 0;
+>  }
+>
+> -static int setup_resources(struct udma_dev *ud)
+> -{
+> -       struct device *dev = ud->dev;
+> -       int ch_count, ret;
+> -
+> -       switch (ud->match_data->type) {
+> -       case DMA_TYPE_UDMA:
+> -               ret = udma_setup_resources(ud);
+> -               break;
+> -       case DMA_TYPE_BCDMA:
+> -               ret = bcdma_setup_resources(ud);
+> -               break;
+> -       case DMA_TYPE_PKTDMA:
+> -               ret = pktdma_setup_resources(ud);
+> -               break;
+> -       default:
+> -               return -EINVAL;
+> -       }
+> -
+> -       if (ret)
+> -               return ret;
+> -
+> -       ch_count  = ud->bchan_cnt + ud->tchan_cnt + ud->rchan_cnt;
+> -       if (ud->bchan_cnt)
+> -               ch_count -= bitmap_weight(ud->bchan_map, ud->bchan_cnt);
+> -       ch_count -= bitmap_weight(ud->tchan_map, ud->tchan_cnt);
+> -       ch_count -= bitmap_weight(ud->rchan_map, ud->rchan_cnt);
+> -       if (!ch_count)
+> -               return -ENODEV;
+> -
+> -       ud->channels = devm_kzalloc_objs(dev, *ud->channels, ch_count);
+> -       if (!ud->channels)
+> -               return -ENOMEM;
+> -
+> -       switch (ud->match_data->type) {
+> -       case DMA_TYPE_UDMA:
+> -               dev_info(dev,
+> -                        "Channels: %d (tchan: %u, rchan: %u, gp-rflow: %u)\n",
+> -                        ch_count,
+> -                        ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+> -                                                      ud->tchan_cnt),
+> -                        ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+> -                                                      ud->rchan_cnt),
+> -                        ud->rflow_cnt - bitmap_weight(ud->rflow_gp_map,
+> -                                                      ud->rflow_cnt));
+> -               break;
+> -       case DMA_TYPE_BCDMA:
+> -               dev_info(dev,
+> -                        "Channels: %d (bchan: %u, tchan: %u, rchan: %u)\n",
+> -                        ch_count,
+> -                        ud->bchan_cnt - bitmap_weight(ud->bchan_map,
+> -                                                      ud->bchan_cnt),
+> -                        ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+> -                                                      ud->tchan_cnt),
+> -                        ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+> -                                                      ud->rchan_cnt));
+> -               break;
+> -       case DMA_TYPE_PKTDMA:
+> -               dev_info(dev,
+> -                        "Channels: %d (tchan: %u, rchan: %u)\n",
+> -                        ch_count,
+> -                        ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+> -                                                      ud->tchan_cnt),
+> -                        ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+> -                                                      ud->rchan_cnt));
+> -               break;
+> -       default:
+> -               break;
+> -       }
+> -
+> -       return ch_count;
+> -}
+> -
+>  static int udma_probe(struct platform_device *pdev)
+>  {
+>         struct device_node *navss_node = pdev->dev.parent->of_node;
+> @@ -2730,6 +2567,9 @@ static int udma_probe(struct platform_device *pdev)
+>         ud->decrement_byte_counters = udma_decrement_byte_counters;
+>         ud->psil_pair = navss_psil_pair;
+>         ud->psil_unpair = navss_psil_unpair;
+> +       ud->udma_setup_resources = udma_setup_resources;
+> +       ud->bcdma_setup_sci_resources = bcdma_setup_sci_resources;
+> +       ud->pktdma_setup_sci_resources = pktdma_setup_sci_resources;
+>
+>         ret = udma_get_mmrs(pdev, ud);
+>         if (ret)
+> @@ -2859,7 +2699,7 @@ static int udma_probe(struct platform_device *pdev)
+>         INIT_LIST_HEAD(&ud->ddev.channels);
+>         INIT_LIST_HEAD(&ud->desc_to_purge);
+>
+> -       ch_count = setup_resources(ud);
+> +       ch_count = k3_udma_setup_resources(ud);
+>         if (ch_count <= 0)
+>                 return ch_count;
+>
+> diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
+> index 0b0626b67ad19..4dd597ef435b8 100644
+> --- a/drivers/dma/ti/k3-udma.h
+> +++ b/drivers/dma/ti/k3-udma.h
+> @@ -358,6 +358,9 @@ struct udma_dev {
+>                          u32 dst_thread);
+>         int (*psil_unpair)(struct udma_dev *ud, u32 src_thread,
+>                            u32 dst_thread);
+> +       int (*udma_setup_resources)(struct udma_dev *ud);
+> +       int (*bcdma_setup_sci_resources)(struct udma_dev *ud);
+> +       int (*pktdma_setup_sci_resources)(struct udma_dev *ud);
+>  };
+>
+>  struct udma_desc {
+> @@ -644,6 +647,9 @@ struct udma_bchan *__udma_reserve_bchan(struct udma_dev *ud, enum udma_tp_level
+>  struct udma_tchan *__udma_reserve_tchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
+>  struct udma_rchan *__udma_reserve_rchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
+>
+> +int udma_setup_resources(struct udma_dev *ud);
+> +int k3_udma_setup_resources(struct udma_dev *ud);
+> +
+>  /* Direct access to UDMA low lever resources for the glue layer */
+>  int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+>  int xudma_navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
+>
+> --
+> 2.55.0
+>
+>
 
