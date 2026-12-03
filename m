@@ -2,69 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A6F606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A10606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3jAZmxIt;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=eTVGAC+y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UdH7OzsV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ESbj7kV6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Oam6EX75Vw2nimUx09bORo3QKcGy906myNLX+hztDMk=; b=3jAZmxItRFFAI2
-	TZFTgT6czzSc7Czpl7HyYwC8ygHAw6Y02N13ceHpy5o/DVfhSPDwIl5HfrHbi49pAgucaM/yaQhkN
-	sZhSXoCEpE2lT83FKRItcq4kllbLhkMGyNxLLA4oUh0IRDMxQiHWmroZn7TKpfDClsBosRbi2kHNv
-	zl7L+qtcZxpP+GhKLOcP3u0h2v1KKZjpk/1BDmkx6plpWbQVFCOId8maezUuNXXRMpEcw2d2+Qfm1
-	+t49pZ89BszUG6S26xaIW9SbrX4Brfxzc86Kd7FQPyc5NT//dtxr6GfQE6x1JsJMNH6K+vu0jgWWc
-	cUzZpQWkk/Cbejpu82og==;
+	List-Owner; bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=; b=UdH7OzsVV2H9hd
+	j/1DYyyOiBYpJ1e0tNV9pfPol7YgSfUeVyQA4zjSTttnxdSWAC8op79BSk5eSwZGABJZGh74eYOCI
+	qn+nujae32RLLstpop9qnbS8K373OP9dzGjrk+jEKd2puex8nXgD4Hma5MJO56BcR6OyrKJYACn1j
+	X4iYx97Z66lm2pELXXNj4Y37wg3/4plZHf/tU1190VspVA/gDu9FmOk5TWNrfY0br71daTymyCDo4
+	jxUVSRgCCffOFL/ojbSQwRMCnYoDcLZiXaHndxMdUjvgqr/AslVdocFMm7ipWOOeRY+MTTQwQZr+S
+	KLGmii1K26sfh31buhzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSEB-00000000FR7-43p1;
-	Fri, 04 Dec 2026 12:17:28 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xZSH9-00000000G7p-3zvt;
+	Fri, 04 Dec 2026 12:20:31 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSDm-00000000FJb-15gd
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 12:17:08 +0000
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 572225168;
-	Fri, 4 Dec 2026 20:16:58 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: vkoul@kernel.org
-Cc: Frank.Li@kernel.org,
-	dmaengine@vger.kernel.org,
-	amelie.delaunay@foss.st.com,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	cedric.madianga@gmail.com,
-	pierre-yves.mordret@st.com,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 6/7] dmaengine: stm32-dmamux: Use managed DMA router registration
-Date: Fri,  4 Dec 2026 20:16:29 +0800
-Message-Id: <20261204121630.1720746-7-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
-References: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
+	id 1xZSH8-00000000G6u-2lHA;
+	Fri, 04 Dec 2026 12:20:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0A5094054D;
+	Fri,  4 Dec 2026 12:20:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76191F000CE;
+	Fri,  4 Dec 2026 12:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796386829;
+	bh=vyHzrjvo7QiqYI9hupKfM2VIybycz/9dLlsjn5zz22Y=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ESbj7kV675TxKduaazMubeEhx1DhIDgoXfXMDDS1+oXJndHV4uE038n4aH04Zhs5C
+	 ifDhq4nqbxjKjZjo9E/RJuBREQ/IBVa95AaEIukcOGE9+ju1cYk7bZr53rNMjSpQSE
+	 B4FK2OKvwU1tqvAN9OGXu3HPDKccqNTkCveh/oP5DSQvFxHCHmcq2kLtzJNhUVja/e
+	 BDLl2b4lPMBmm1oP1nm1F0vgE0JnnxkmRahM9WEJCzwfU6BC8bAeZdRPf/7Xab5fCI
+	 a7HGX3olI8tr7+qB3442/qXnusXwGh+wY9hroTDX11Y2/huN8ELQpqKFIzbhTwTTrW
+	 S0y9q2Z1iSjpg==
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Anton Vorontsov <avorontsov@ru.mvista.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Boris Brezillon <bbrezillon@kernel.org>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Chris Boot <bootc@bootc.net>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Dhruva Gole <d-gole@ti.com>, Felix Gu <ustc.gu@gmail.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Foon Tan <lftan@altera.com>, Frieder Schrempf <frieder.schrempf@kontron.de>, 
+ Gabor Juhos <juhosg@openwrt.org>, 
+ Giulio Benetti <giulio.benetti@benettiengineering.com>, 
+ Graham Moore <grmoore@opensource.altera.com>, 
+ Grant Likely <grant.likely@secretlab.ca>, Han Xu <han.xu@nxp.com>, 
+ imx@lists.linux.dev, Jayshri Pawar <jpawar@cadence.com>, 
+ Jisheng Zhang <jszhang@kernel.org>, Johan Hovold <johan@kernel.org>, 
+ Johannes Thumshirn <jth@kernel.org>, Konrad Kociolek <konrad@cadence.com>, 
+ Linus Walleij <linusw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-rpi-kernel@lists.infradead.org, linux-spi@vger.kernel.org, 
+ Murugan R <vadivel.muruganx.ramuthevar@intel.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, Parshuram Thombare <pthombar@cadence.com>, 
+ Pratyush Yadav <p.yadav@ti.com>, Ray Jui <rjui@broadcom.com>, 
+ Scott Branden <sbranden@broadcom.com>, Suresh Gupta <suresh.gupta@nxp.com>, 
+ Tomoya MORINAGA <tomoya.rohm@gmail.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Witold Sadowski <wsadowski@marvell.com>, 
+ Yogesh Gaur <yogeshnarayan.gaur@nxp.com>
+In-Reply-To: <20261127153158.2969573-1-lee@kernel.org>
+References: <20261127153158.2969573-1-lee@kernel.org>
+Subject: Re: [PATCH v2 00/10] spi: Fix DMA, bounds, clock, and chip-select
+ bugs
+Message-Id: <179632041483.72655.9340505845712827654.b4-ty@b4>
+Date: Thu, 03 Dec 2026 17:53:34 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa240fc7e2203a2kunm1884b721418aa
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDThhIVktCGU5JH0tJSkwdHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=eTVGAC+ybZt9Cd3DsX+OHX35aVuKFZW/hhz4QMZ8+Vyt4RvvfTg0rjjB2YwB4SOiXzuuv9X5JRY4yhLwEL8NQv43yak44vHb6kf4uVd0Ig1uaGpe72kJQXuEztZp8WblGHZ/UImt3uQbN3cfd/JFM8twQRyShGEyVzHXjZXSDhc=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=Oam6EX75Vw2nimUx09bORo3QKcGy906myNLX+hztDMk=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_041706_981276_17F2D2D7 
-X-CRM114-Status: GOOD (  10.07  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,43 +93,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The STM32 DMAMUX registers an OF DMA router backed by managed driver
-data. The router entry can outlive that data when the device is
-detached.
+On Fri, 27 Nov 2026 15:31:03 +0000, Lee Jones wrote:
+> spi: Fix DMA, bounds, clock, and chip-select bugs
+> 
+> These issues were reported by Sashiko.
+> 
+> This v2 series addresses Theo Lebrun's review feedback on
+> cadence-quadspi (patch 06) and rebases onto spi/for-next.
+> 
+> [...]
 
-Use devm_of_dma_router_register() to remove the entry before devres
-releases the router data. Keep the probe error unwind for runtime PM
-and clocks when registration fails.
+Applied to
 
-Fixes: df7e762db5f6 ("dmaengine: Add STM32 DMAMUX driver")
-Cc: stable+noautosel@kernel.org # relies on new API
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/dma/stm32/stm32-dmamux.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-diff --git a/drivers/dma/stm32/stm32-dmamux.c b/drivers/dma/stm32/stm32-dmamux.c
-index b3cacd57b..3cb9d4051 100644
---- a/drivers/dma/stm32/stm32-dmamux.c
-+++ b/drivers/dma/stm32/stm32-dmamux.c
-@@ -290,8 +290,9 @@ static int stm32_dmamux_probe(struct platform_device *pdev)
- 
- 	pm_runtime_put(&pdev->dev);
- 
--	ret = of_dma_router_register(node, stm32_dmamux_route_allocate,
--				     &stm32_dmamux->dmarouter);
-+	ret = devm_of_dma_router_register(&pdev->dev, node,
-+					  stm32_dmamux_route_allocate,
-+					  &stm32_dmamux->dmarouter);
- 	if (ret)
- 		goto pm_disable;
- 
+Thanks!
+
+[01/10] spi: fsl-cpm: Map the zero page's address, not its struct page
+        https://git.kernel.org/broonie/spi/c/52a59f65a90e
+[02/10] spi: bcm2835: Store native chip-select GPIO descriptor per device
+        https://git.kernel.org/broonie/spi/c/f3ca646dc670
+[03/10] spi: ch341: Limit transfers to the hardware packet size
+        https://git.kernel.org/broonie/spi/c/8bde9cf59840
+[04/10] spi: sprd-adi: Do not copy uninitialised data to rx_buf on read failure
+        https://git.kernel.org/broonie/spi/c/f2302b1e9112
+[05/10] spi: topcliff-pch: Advance tx_buf between DMA chunks
+        https://git.kernel.org/broonie/spi/c/0accb66ebf97
+[06/10] spi: cadence-quadspi: Validate num-cs against CQSPI_MAX_CHIPSELECT
+        https://git.kernel.org/broonie/spi/c/c72b22856d2a
+[07/10] spi: cadence-xspi: Zero the tail word in m_iowriteq()
+        https://git.kernel.org/broonie/spi/c/706029b34742
+[08/10] spi: fsl-qspi: Propagate clock errors from fsl_qspi_select_mem()
+        https://git.kernel.org/broonie/spi/c/9d00ac50ec8c
+[09/10] spi: cadence-xspi: Advance tx pointer between Marvell b0 chunks
+        https://git.kernel.org/broonie/spi/c/59c0deee0a5c
+[10/10] spi: cadence-xspi: Skip tail read for qword-aligned Marvell b0 receives
+        https://git.kernel.org/broonie/spi/c/a43aa75bda32
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
