@@ -2,97 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AB3606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22081606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 17:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZgAqhr9O;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0vYaiX7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iBvQL5Oj;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CkkLXKIK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=; b=ZgAqhr9OL7sLjH
-	tKG0qR/Z87Itu+XoNWRny5V61KR/b4vcMpPnuRJzEg/Qeek0RGdJ6F6BgSDk2wvCg2wqotoBI9woM
-	DGPC92xsdwuJ/Og5696UmF75m8IpJFMazzCAVEnJDQWfb9kKchZyDbVn6zQu/iX3IEp6U9w1txN76
-	DN891X1VXyH2Hxv+2hSEYZCUQzg4GV7l9Kz6lTAqepiEo0KVbux6dghaW5mjlD5VnTPdusXICQaro
-	ya1OlZ4GVYvNOcmoFb5HoWLSJIetPQXS77V7V6ggglb8X2t2qabhIf2yVoAW34U/I/RK0XjgaaErv
-	Rx598OFQU1e9xedU6n/A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6bVYyrU1jqbwJ5y61VF2KjF6Aw00qnpO/L7X0TbBsOQ=; b=iBvQL5Oj2MagUG1W7QLI4v4ub9
+	zD94N3ZhSSrQ+/Dstn4WJCEgqwa2wAqo+BVsKesVtfjEe+NKiicA2tXhCfpl6uK+gDXLcRJQdlOLp
+	428iPMSqsQimtH5yHey13ZVdTROjlGm1d8jkAGeboTZtVhPSUW5Zd2ds4bFXgK21yGYu7RmU5YntX
+	0i0ERKmmwIgxhLnTi+W6LSBF+8MW8M4zy8OyXYl7QxeXmBkf5kTdjiO8nyinyd+3EX1i0JRkUMsiB
+	XBXNMnWO8w2NlfSQMBwrtOJXQXqgZqXxEPzTRPct4vDkPffi7Sy6MMuN8MmZME1Srf82ypopIt3eD
+	0mP8WoWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAz7-0000000FVkR-43aI;
-	Thu, 03 Dec 2026 17:52:45 +0000
-Received: from mail-pj1-x102b.google.com ([2607:f8b0:4864:20::102b])
+	id 1xZAzx-0000000FVzH-0UiP;
+	Thu, 03 Dec 2026 17:53:37 +0000
+Received: from mgamail.intel.com ([192.198.163.19])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZAz4-0000000FVia-0I88
+	id 1xZAzr-0000000FVwa-0XJa
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 17:52:43 +0000
-Received: by mail-pj1-x102b.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so734302a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 09:52:41 -0800 (PST)
+	Thu, 03 Dec 2026 17:53:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796320361; x=1796925161; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-        b=X0vYaiX7s0WQqu7fDyfDE5yU3d++JnPTlx2dULoxgIoUlHIY7OocBz4gVXw0CPjrgw
-         zHMZ6hsvgarmeEbGd5mnAcyjzdyUzd4vnksVxgaeo7BJYFkK0TrmBXKGL71NjE5+fGVm
-         6JY8QHqncopRfuDDsXn1a78VAaEjTeU0/srFOAbdxmaOZcYuZYSjhbDVNs09K4qrcG5C
-         7KccqLT2HQW4WqM+H23LEkZ/0bgZ/rPXktHd5plF/Yja91OgpC4WNgQg+/8YL5zHnZD3
-         cY6fDQG8yYZfhaUzqyiPmdCgkiAZzAjFxmOrh0dsao4QZBJ/V//m9CG07DQ2JM1fl61x
-         6TOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320361; x=1796925161;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
-        b=sDzVbaY10FK4qHhE56S3XdQfMtH07uD2Hz8zgIhGIKTRbXtHm6qv/ahV9/MpLJxUMM
-         LleQmB0smPJnl/DIT3weiNZV1GaKRyr9W5/o1AZHexp/10s4PAw1V9aYZQGO+4oj7Sw1
-         rMUWfC6rvre7LJcRvD83UPbLIbMLj5wObMkDVVfrl0sh/ZCm9L7sbZvNlywvuy+OKSAx
-         Zz9/XRC4DRoP6BpQGPl1zWcZdvx4cP+pc7g9D3NQ39ZPBtNaooQnCN7PKuPOj6htHU2H
-         ABtTfjT826uNcU2O9g3hK/JkijXtAkbKui3NpyQ7rk1qhCft9tCUEJAqVbaKhEX59Nuq
-         NEMw==
-X-Forwarded-Encrypted: i=1; AL+hErF8S7t5zrX9BvN7y0XGWyFXylnXc7vbKJE51y4D8DgTSKEG3ZBQZJwOJoBcLFry8pO9GmwVgpGaPG/9wAyRjhQi@lists.infradead.org
-X-Gm-Message-State: APuU4Z9g6fgiDUUqAiCCOy9T6czi0r3vfWjHuEBDfJMktaIHpAi8CVXB
-	5Z9gLlpVn7lxtRIBnS8EW44Laptyt/kA4R/xMXs7DFaJPOfcERlTydTX
-X-Gm-Gg: AZFdTZczoTuNs0OF/2rMpZ2HoOY6YrkDcKO86IWpJXFvYK6nZfQDdxK5amnMIFN5DkW
-	OMjyujevSzeeCRTH/I11nhpQc0+XH9jGaUOv9zBICk+xURv+lf6DQdFDhQs1A5Uce2N64QLJPpY
-	xI0VL202/FrKYN6wMS7Uc8rEycFTwmNZ1pKUqQDh875HL0F9uc8/rZyc5JBTLZG4RbWBabaZ7o4
-	BZloyasL+PoT+fIw2BL/prvryY4vQUgWXTYDe3Tz/XaTL7zNwwHfLZFaLyuoHbCYmsD3XASE/mE
-	59yYT8zTR8s+dZMzFUd4szR0D7cAM3TrBVx8Ys/jzeg3YKjb6LF3Ap/npkwkf6/flyMY3cDKhIP
-	NOpEP8aj+ZZIxLqZtmQvRuL9EyZjJ9TL0seOnwkwyUKSbZxT4TdIMf/Sf6pnLPV6o+LgST0Gaxv
-	Akl9r/kL/ZXnqR/ZO/2Ow2zlppiRfZVj7XUsGsHKiJFJcsb13pZxzygvmu1Vdm4iMDSoM0T/I2T
-	Gowky7e5h/G0lsLSqssfPrgVuCEm0mgeIQdGVWdESDFYlXhTIuJ5ekyrLEjolUZOIKejR3e063A
-	EYVYa4IzZd4EtiSXUy1eqXv8u1og30SEglLbeMzEh0SU4PiVGw==
-X-Received: by 2002:a17:90b:4c86:b0:3b0:9bfa:72ac with SMTP id 98e67ed59e1d1-3b5cb6a5761mr1749552a91.21.1796320360784;
-        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
-Received: from localhost.localdomain ([115.73.20.187])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm5597590a91.3.2026.12.03.09.52.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
-To: afd@ti.com
-Cc: nm@ti.com,
-	ssantosh@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-omap@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796320411; x=1827856411;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=6bVYyrU1jqbwJ5y61VF2KjF6Aw00qnpO/L7X0TbBsOQ=;
+  b=CkkLXKIKAtm0ydJoNV4BMLHlINeuDiyJEjiXqcIjk4DV5xwFquf0Ra9e
+   5nTAlx+a+Mnkn7IsLZE5EbvfAzFGYmSAYGTG/5AdsBUIXTfuNjHuuTNyr
+   6X8v02LoxA+/J+1+cyaMRpo/ce1udc5HkDYtJKDWaxyMDB6j38PLJUHAF
+   dbx9ovLW8h7see5o6SFo7dThKl7uH17dhbsKosroOITJ4m/y4+y/iuGMs
+   AY79zI9O49C6mwF9w4EwqiOOdkTnR9cK+L8Y/jBzSJM68Xx8KC/eHhigG
+   snq17QStAkEPjsinQTUuH/zI90aVi+88zTeFjSOAN6fXJ1ltLGuWo7cEB
+   Q==;
+X-CSE-ConnectionGUID: a78gb9HDSXS6DztI08AcvA==
+X-CSE-MsgGUID: zlL1y7hfR9eBsLHAIznmVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5307291"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5307291"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:53:30 -0800
+X-CSE-ConnectionGUID: H0BYV59tR5+ezQM69Wutdw==
+X-CSE-MsgGUID: 7xg6oL1IRcS1nd4WT6+Dqw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13903426"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:53:26 -0800
+Date: Thu, 3 Dec 2026 19:53:23 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Maxime Ripard <mripard@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: ti: wkup_m3_ipc: Use the device's own state in remove()
-Date: Fri,  4 Dec 2026 00:52:32 +0700
-Message-Id: <20261203175232.57338-1-nhat.tranminhk2@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
-References: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
+Subject: Re: [PATCH v6 1/8] iio: adc: at91_adc: skip unpopulated triggers on
+ teardown
+Message-ID: <axGsk_NzsAqWB9ZJ@ashevche-desk.local>
+References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
+ <20261203-at91-adc-v6-v6-1-bfa754299f54@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-at91-adc-v6-v6-1-bfa754299f54@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_095242_118511_AD87717D 
-X-CRM114-Status: GOOD (  15.95  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261203_095331_185570_60329B25 
+X-CRM114-Status: GOOD (  14.78  )
+X-Spam-Score: -4.6 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,65 +97,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dear Andrew,
+On Thu, Dec 03, 2026 at 07:30:05PM +0200, Abdelnasser Hussein wrote:
+> at91_adc_trigger_init() and at91_adc_trigger_remove() iterate over all
+> st->trig entries.  External trigger slots remain NULL when
+> "atmel,adc-use-external-triggers" is absent, so skip them in both
+> teardown loops.
+> 
+> Keep this as a minimal stable-backportable fix; the devm conversion later
+> in the series removes this teardown code.
 
-> Good find, but this fix is incomplete. You'll end up with the same NULL
-> dereference in `wkup_m3_ipc_resume()` should we go into suspend before
-> firmware is loaded, same for debugfs access before firmware.
+...
 
-Thanks, you're right. I tested it on v1 and resume crashes too when
-the firmware is missing.
+>  error_trigger:
+>  	for (i--; i >= 0; i--) {
+> +		/*
+> +		 * iio_trigger_unregister() is intentionally not NULL-aware so
+> +		 * unregistering an unallocated trigger fails loudly.
+> +		 */
 
-> The core issue is that `m3_ipc_state` being set is used both to signal
-> the core is available, and access the device structure in functions that
-> can't get it through other means. It would be betterto split these two
-> which also solves the issue here.
+No, this comment should be in the kernel-doc for iio_trigger_unregister().
 
-I sent v2 with this approach:
-https://lore.kernel.org/r/20261203174139.55646-1-nhat.tranminhk2@gmail.com
+> +		if (!st->trig[i])
+> +			continue;
 
-I changed a few small things from your diff:
+Then it will automatically explains this check.
 
->>  struct wkup_m3_ipc *wkup_m3_ipc_get(void)
->>  {
->> -       if (m3_ipc_state)
->> +       if (m3_ipc_state->available)
->>                 get_device(m3_ipc_state->dev);
+>  		iio_trigger_unregister(st->trig[i]);
+>  		iio_trigger_free(st->trig[i]);
+>  	}
 
-m3_ipc_state can still be NULL here, e.g. if pm33xx probes before
-wkup_m3_ipc. So I kept the NULL check:
+...
 
-	if (m3_ipc_state && m3_ipc_state->available)
+>  	for (i = 0; i < st->caps->trigger_number; i++) {
+> +		/*
+> +		 * iio_trigger_unregister() is intentionally not NULL-aware so
+> +		 * unregistering an unallocated trigger fails loudly.
+> +		 */
+> +		if (!st->trig[i])
+> +			continue;
+> +
+>  		iio_trigger_unregister(st->trig[i]);
+>  		iio_trigger_free(st->trig[i]);
+>  	}
 
->>  void wkup_m3_ipc_put(struct wkup_m3_ipc *m3_ipc)
->>  {
->> -       if (m3_ipc_state)
->> +       if (m3_ipc_state->available)
->>                 put_device(m3_ipc_state->dev);
->>  }
+Same here.
 
-I left put() as it was. It should drop the reference even if the M3 is
-no longer available. Also m3_ipc_state is NULL again after remove(), so
-this would crash if pm33xx is removed after wkup_m3_ipc.
+-- 
+With Best Regards,
+Andy Shevchenko
 
->> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
->>         if (ret)
->>                 dev_err(dev, "rproc_boot failed\n");
->>         else
->> -               m3_ipc_state = m3_ipc;
->> +               m3_ipc_state->available = true;
 
-The thread starts before probe sets m3_ipc_state, so I used
-m3_ipc->available here instead.
-
-Best Regards,
-Nhat Tran
 
