@@ -2,86 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECD6606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE527606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 14:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jttXPVz5;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=ntD8ljnU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eFuwqWfi;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2mbBkoX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=eQv6+Z7gKzsms4xnfrn70futMlZgoxcidbZTQ12M5Mw=; b=jttXPVz5bqCCNnwhCauDl3+Poy
-	FEoPY7SRvKi9eKse0kqJAIFuP++zSY+6eA/5EWWcI5yGgR3f2ZnlBhFxkv2cJPlQFAfprGvKm1/CM
-	+TjpUwG6kfNv510bnQ2QbgMGSOtOaGb+QRc+E4SmZodEJNR/yPCASh2rDv++er6+4nvQDIDSkE/p6
-	E9EteBsbsyW54hwLVFPA/OosA19UgP0eRrmAxc0XFmrIm+xzjAjJhXoD1/8wjO00X+NEbvliu1L+3
-	Pkqv4gMY/8EHRw0JtBOEEXiyyBBPR37BEhzpGy5CMtg0MK1Fx1yIv/MQ+iOfjTB8AMNQggDZrMRG3
-	YO7cm9HA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=; b=eFuwqWfiDTkjQn
+	nkg/3okXI32ryo9zbEexqa+CwP0WQZwgTl6iz5QASA4joOgzBWu7FWme8Zv+i6mv1uRTq3BopR/jG
+	BC8qnW4U90JUsJGijQE1nkEJtlCvm1VMcYAhMfU2Imw6IJ4Diq7+w/kq76z1xBbBpCxq5gEFU4Z9X
+	kre/AWyJHAyqTLwyfg5v2EdNyayuYImx+xp9oFe6ROp9zIl+PiAcLtR8KBwksGzq7TdKrQQrPHFKH
+	rEUvEhL36wGu/tqNydDp2UIQUcJN4eZ8O/n8mu2Kh7o4jn+oWluETPNeZhZS8Kf9gIWGS9jvPjqI4
+	/q7cKY0tKkoi3U5s0dpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7XM-0000000EshL-1ypi;
-	Thu, 03 Dec 2026 14:11:52 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xZ85t-0000000Ezd7-0WXv;
+	Thu, 03 Dec 2026 14:47:33 +0000
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ7XJ-0000000EsgK-09Vs
+	id 1xZ85p-0000000Ezc9-17gs
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 14:11:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796307108; x=1827843108;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:to:cc;
-  bh=rYJg+E487CD+z9aZdabjUwnTvpW8C0KrblbeV2t7/tY=;
-  b=ntD8ljnUBTkkvLqCYFBH5trxJuKfILkdTclXlEMO1q7uUswtR5nQeCli
-   40fdM9+F7aXI7VdORy/fRwxnr+aVxT5jklVwLdTlrRTOba28hyQBMB97L
-   v4kv2wKP4daAbMlOqnjeOJ6cuJ1CJgW3lIqrOEITg9Gfz9YFYJN58olij
-   /aR1leq5N4NWa5ZgeZWXhAvxcY3rK94FOLyBb4VvLbC5oUZI0j2eWiNx+
-   92BzH09FAiOdVC08SA+2PpHpdZuyfsyGVzk63oT4YC3K7fg/XSUvQ2wFK
-   lW4ItQLRm3Z158ZqERMCXyGSGTjPNZ4l/5Rnl0h//To1J0MIkcpZgfGvZ
-   w==;
-X-CSE-ConnectionGUID: eEbhH4WbTSuilzmoI8Uhcg==
-X-CSE-MsgGUID: IGOjZJ2UQhmbO04cHLNlJA==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
-   d="scan'208";a="67624165"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:11:48 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 07:11:47 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 07:11:45 -0700
-From: Daniel Machon <daniel.machon@microchip.com>
-Date: Thu, 3 Dec 2026 15:11:38 +0100
-Subject: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
- bridge leave
+	Thu, 03 Dec 2026 14:47:31 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so119046755e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 06:47:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796309247; x=1796914047; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
+        b=e2mbBkoXyHCCVa2jy822vEw43E06s3UNA9Ui3kdxzL5/d//RIA9U1MuPQb5Y1f/0JE
+         8dWHt1zVhSVenMIVZIzOCp0750I6XsdbuSttJUzD1UX/+W4KYDhkLAPBFMCmPi5pA3id
+         NL3Jd3sAkQj5Zh4e//r/PhDiLr1PWKcEHScIdW+seQI40mfOPJABpwEcuQicMHM5JBRb
+         yxsHm/tyn7QbC590udcPUtp79/odvf32iZMrxlC4eRN+W1roi8fnpwoFyVQfbM1q2Ph6
+         n7A28Sx60By4FIKhkNhP/2RkXgMnDou0RJaQv9yraJOq5zT0YxWYMYkT7GzIYwmwIrpR
+         YnSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796309247; x=1796914047;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nERZNyOtd4TAgwOjupDuBPmOEVt7HHn4Y/rplsbC8/w=;
+        b=RjaJbooQYKyhH9t1lfaojXk+suefEndYzxoVIy3b0t1PWcB787+THqYPtyRo41XjdP
+         paFEh/jK7BP1bHqlTMNqUq+cF6hdVGkefNCVm3ial9/n0o5fcUZH4/UBmO6aTDcmWhiJ
+         EL+ccDaPlbD4TUn2UEGJu2qfZGJ/AwBmK0Qy0XL6c+exLRXL3kZ9ApUsMpqvC7lEAA/2
+         6G4tHkMq3WIVqqYyuxAJEjEzK7tuI4Y4VtFs9f0UCRKURuR4yqC35MwX27aYuHrnAtMG
+         +kelY26E5K/kWoBTGikfghUzdfvuQZO9ZMr0UPE6BE20B8ncX0knfKe01mtOMKQmPNJw
+         o4JA==
+X-Forwarded-Encrypted: i=1; AL+hErH8A+emmGeUJzILX3jwTpt9AXIdeFyCi+U2D9P6ANvfMido7q1TFPe0PMuma/XFMEefRUFccBAFgde05wFzPT1k@lists.infradead.org
+X-Gm-Message-State: APuU4Z+3xvxre2o2cTxWoxkDUY8NZ8sIxRrmpYrdRAc4vzSGBa5toB/1
+	Z/G+W6r+byamek65Kx8Ykt4+/ALPbtrRAoDLm1/FYYU2rsrWQjGFHQk=
+X-Gm-Gg: AZFdTZdxHsGXNKZSGGahyq1ymooQ/VEocSGd6v4hyPF9yWUi0uByB8ax9DfRip6DYex
+	J4wZVJUV9boAUOqnNl2mB5og4Mx6yiXIl0b6fTIgkCTxyKvVK7KD09RhtZrgSBSYF1fdALvPbpO
+	FD9wHjFtOJUKJcN5CFefSPO6ilOja6Aa9RXxFlA7XsGdk1078Pz6nddUhwTGYFJAKvq8GvNXE1l
+	YTxR/73P3Ea0f1iEQvHqygni1ab/07eYDOvsO0w+FsHuVVEYStApyKUnUFnIcXoch/Em0n6TkK3
+	d6NZjwMVd0w5y8s3gOUNHH5xaq7mS1Og6BHnLchIlNWzvYqrHq0UzGLR83jg69nT+6DoZqfgeeS
+	DR55fbqWudaKqGizBjpD9NX1ydfbtCd088z2NKh/HMukAlCqVnffsLb2FbcTHINDcnojp1ueR6X
+	RQkBPUy0TV33y3aiotkcovoqeGfVZxxRpRsZQETDlq9QHCHAbdrb2lGQo7ok7FxJlCLg5nPo5k4
+	460fl5SZQ7EdCj7gY+LFI6XUfHYKz/7z+XL6Z1B7dKu30YZz+Kq/BFltBP9d4+NsY4P+APKCbHh
+	bQYCLcl+bjVV92y8puS1m/M3dU/HteNe2uzCSpXlP5UoxsHQpPf15z4s5lno4xC7D0tCDgXPfUg
+	Vy3iJ3w==
+X-Received: by 2002:a05:600c:46cb:b0:4bb:e7b4:31e5 with SMTP id 5b1f17b1804b1-4bbe7b432cfmr5832695e9.9.1796309247173;
+        Thu, 03 Dec 2026 06:47:27 -0800 (PST)
+Received: from gm-5411.seco.it ([94.32.53.128])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe06edeb7sm122984675e9.11.2026.12.03.06.47.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:47:25 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: chaoyi.chen@rock-chips.com
+Cc: Laurent.pinchart@ideasonboard.com,
+	airlied@gmail.com,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	gianfranco.mariotti94@gmail.com,
+	heiko@sntech.de,
+	hero.huang@rock-chips.com,
+	jernej.skrabec@gmail.com,
+	krzk+dt@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	luca.ceresoli@bootlin.com,
+	lumag@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	neil.armstrong@linaro.org,
+	rfoss@kernel.org,
+	robh@kernel.org,
+	simona@ffwll.ch,
+	tzimmermann@suse.de,
+	zhibin.huang@rock-chips.com
+Subject: Re: [PATCH 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge driver
+Date: Thu,  3 Dec 2026 15:46:40 +0100
+Message-Id: <20261203144640.22758-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
+References: <20261203013324.30650-1-gianfranco.mariotti94@gmail.com> <20261203013324.30650-3-gianfranco.mariotti94@gmail.com> <438f9a5e-b962-44d4-9618-349c5933bc49@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
-X-B4-Tracking: v=1; b=H4sIAJl4EWsC/4XNzwrCMAwG8FeRnK003bqhJ99DPLRp5wLuD+0ok
- 7F3t/QiCOLxS778skH0gX2Ey2GD4BNHnsYcquMBqDfjwwt2OYOSqkFUlYizCasWg7PCBna58PQ
- meeFsfbaoDVW6hnw9B9/xWuQbjH6Bex72HJcpvMq3hGX1F04oUNTSaula2xqk68AUJup5PtE0F
- Depj6Uk/rZUtlC1ZKgjaxr3be37/gYYrQUSEwEAAA==
-X-Change-ID: 20261123-sparx5-mdb-bridge-leave-db49b15ac354
-To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Steen Hegelund
-	<Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>, "Casper
- Andersson" <casper.casan@gmail.com>
-CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	"Haoxiang Li" <haoxiang_li2024@163.com>
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_061149_394372_F9C739B0 
-X-CRM114-Status: GOOD (  23.75  )
-X-Spam-Score: -4.6 (----)
+X-CRM114-CacheID: sfid-20261203_064729_364504_6C5518D7 
+X-CRM114-Status: GOOD (  21.61  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,218 +123,128 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sparx5_port_bridge_leave() clears hw_bridge_dev when the last port
-leaves the bridge. The bridge deletes the permanent MDB entries of a
-port only after the port has left it, in br_multicast_del_port(), and
-the deletes reach the driver from the switchdev deferred work.
+Hi Chaoyi,
 
-Before this patch, sparx5_handle_port_mdb_del() then calls
-br_vlan_enabled() on the NULL hw_bridge_dev, so deleting a bridge with a
-permanent MDB entry on one of its ports crashes the kernel:
+Thanks for the review.
 
- Unable to handle kernel NULL pointer dereference at virtual address 0000000000000c10
- Workqueue: events switchdev_deferred_process_work
- pc : br_vlan_enabled+0x0/0xc
+On Thu, Dec 03, 2026 at 04:17:52PM +0800, Chaoyi Chen wrote:
+> > +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff701d);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0004);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0080);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0083);
+> > +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff3063);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0005);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0003);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> > +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff1028);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff008b);
+> > +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff1063);
+> > +	usleep_range(1000, 1500);
+> > +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> > +}
+>
+> Add some comment for these config?
+>
+> https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_cru.c
 
-Remove all MDB entries when the last port leaves the bridge, before
-hw_bridge_dev is cleared, and ignore MDB adds and deletes while no
-bridge is offloaded. Disable the CPU copy of a host group before its
-PGID is freed, as sparx5_pgid_alloc_mcast() does not reset it for the
-next group.
+Will do in v2, thank you for the develop-6.12 pointer, I will document
+the glitch-free GPLL/CPLL/pclk_logic ramp sequence (and add the 1 ms
+settle delay after switching CPLL to normal mode).
 
-The flush also removes the host groups, which the bridge keeps. Have the
-bridge replay its MDB when a port joins, so they are offloaded again,
-and ignore replayed objects of other ports. Flush again if the first
-port fails to join, as the bridge does not undo a partial replay. As
-the replay calls the blocking notifier block directly, set it up before
-a port can join.
+> > +	regmap_read_poll_timeout(rk628->regmap, CRU_CPLL_CON1, val,
+> > +				 val & PLL_LOCK, 200, 10000);
+> > +}
+>
+> It would be better to check this return value and print a message if
+> it fails.
 
-Found by an internal test. Reproduced on a lan9698 EV board by deleting
-a bridge with a permanent group on a single port:
+Agreed, I will check the return value and log an error via dev_err() on
+timeout in v2.
 
-  ip link add br0 type bridge
-  ip link set <port> master br0
-  ip link set br0 up
-  ip link set <port> up
-  bridge mdb add dev br0 port <port> grp 239.1.1.1 permanent
-  ip link del br0
+> > +static void rk628_post_process_csc(struct rk628 *rk628)
+> > +{
+> > +	/* BT.709 limited-range YCbCr -> full-range RGB (10-bit fixed point) */
+> > +	static const s16 y2r_bt709[3][3] = {
+> > +		{ 1196,    0, 1841 },
+> > +		{ 1196, -219, -547 },
+> > +		{ 1196, 2169,    0 },
+> > +	};
+>
+> Isn't 13-bit used here?
+>
+> https://github.com/rockchip-linux/kernel/blob/develop-6.12/drivers/misc/rk628/rk628_post_process.c#L1556
 
-Fixes: 3bacfccdcb2d ("net: sparx5: Add mdb handlers")
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
----
-This is fine to take through net-next instead, if preferred.
+Fair point, the comment was referring to the 10 fractional bits (1.0 =
+1024), whereas the RK628F CSC coefficients themselves are 13-bit signed
+Q3.10 (CSC_13BIT_DEPTH / CSC_BT709L_13BIT). Re-checking
+rockchip_calc_post_csc() also caught a small rounding difference in the
+DC offset vector ({ -995, 308, -1159 }); I will update both the comment
+and y2r_bt709_dc[] in v2.
 
-It conflicts with the sparx5 router legs in net-next ("net: sparx5:
-keep router legs in sync with the bridge"). The resolution in
-sparx5_port_bridge_leave() keeps both flushes:
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 3, -1);
+> > +	if (ep) {
+> > +		of_node_put(ep);
+> > +		return dev_err_probe(dev, -EOPNOTSUPP,
+> > +				     "HDMI TX output on port@3 is not supported\n");
+> > +	}
+>
+> Missing of_node_put(ep) here.
+>
+> > +
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 4, -1);
+> > +	if (ep) {
+> > +		of_node_put(ep);
+> > +		return dev_err_probe(dev, -EOPNOTSUPP,
+> > +				     "parallel RGB/BT.1120 on port@4 is not supported\n");
+> > +	}
+> > +
+>
+> Ditto.
+>
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 1, -1);
+> > +	if (ep) {
+> > +		bool has_data_lanes = of_property_present(ep, "data-lanes");
+> > +
+> > +		of_node_put(ep);
+> > +		if (has_data_lanes)
+> > +			return dev_err_probe(dev, -EOPNOTSUPP,
+> > +					     "only LVDS output is supported on port@1\n");
+> > +	}
+>
+> Ditto.
+>
+> > +
+> > +	ep = of_graph_get_endpoint_by_regs(dev->of_node, 2, -1);
+> > +	if (ep) {
+> > +		bool has_data_lanes = of_property_present(ep, "data-lanes");
+> > +
+> > +		of_node_put(ep);
+> > +		if (has_data_lanes)
+> > +			return dev_err_probe(dev, -EOPNOTSUPP,
+> > +					     "only LVDS output is supported on port@2\n");
+> > +	}
+> > +
+>
+> Ditto.
 
-	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
-		/* L3 offload has no datapath left on this bridge. */
-		sparx5_rr_bridge_legs_flush(sparx5, bridge);
-		sparx5_mdb_flush(sparx5);
-		sparx5->hw_bridge_dev = NULL;
-	}
----
-Changes in v3:
-- Set up the blocking notifier block before the netdevice notifier is
-  registered, so a port that joins the bridge during probe does not
-  replay to a NULL notifier_call.
-- Rebase on net.
-- Note the conflict with the sparx5 router legs in net-next, and how to
-  resolve it.
-- Link to v2: https://lore.kernel.org/r/20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d@microchip.com
-
-Changes in v2:
-- Replay the MDB when a port joins the bridge, so host groups are
-  offloaded again when a port rejoins the bridge.
-- Link to v1: https://lore.kernel.org/r/20261123-sparx5-mdb-bridge-leave-v1-1-40b50d7b7a1c@microchip.com
----
- .../ethernet/microchip/sparx5/sparx5_switchdev.c   | 53 ++++++++++++++++++----
- 1 file changed, 43 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-index dac4dd833127a..5bd5d3474e54a 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-@@ -172,6 +172,30 @@ static int sparx5_port_attr_set(struct net_device *dev, const void *ctx,
- 	return 0;
- }
- 
-+static void sparx5_cpu_copy_ena(struct sparx5 *spx5, u16 pgid, bool enable)
-+{
-+	spx5_rmw(ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA_SET(enable),
-+		 ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA, spx5,
-+		 ANA_AC_PGID_MISC_CFG(pgid));
-+}
-+
-+static void sparx5_mdb_flush(struct sparx5 *sparx5)
-+{
-+	struct sparx5_mdb_entry *entry, *tmp;
-+
-+	mutex_lock(&sparx5->mdb_lock);
-+	list_for_each_entry_safe(entry, tmp, &sparx5->mdb_entries, list) {
-+		if (entry->cpu_copy)
-+			sparx5_cpu_copy_ena(sparx5, entry->pgid_idx, false);
-+		sparx5_pgid_clear(sparx5, entry->pgid_idx);
-+		sparx5_mact_forget(sparx5, entry->addr, entry->vid);
-+		list_del(&entry->list);
-+		sparx5_pgid_free(sparx5, entry->pgid_idx);
-+		kfree(entry);
-+	}
-+	mutex_unlock(&sparx5->mdb_lock);
-+}
-+
- static int sparx5_port_bridge_join(struct sparx5_port *port,
- 				   struct net_device *bridge,
- 				   struct netlink_ext_ack *extack)
-@@ -193,7 +217,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
- 
- 	set_bit(port->portno, sparx5->bridge_mask);
- 
--	err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
-+	err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
-+					    &sparx5->switchdev_blocking_nb,
- 					    false, extack);
- 	if (err)
- 		goto err_switchdev_offload;
-@@ -215,6 +240,10 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
- 
- err_switchdev_offload:
- 	clear_bit(port->portno, sparx5->bridge_mask);
-+	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
-+		sparx5_mdb_flush(sparx5);
-+		sparx5->hw_bridge_dev = NULL;
-+	}
- 	return err;
- }
- 
-@@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
- 	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
- 
- 	clear_bit(port->portno, sparx5->bridge_mask);
--	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
-+	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
-+		sparx5_mdb_flush(sparx5);
- 		sparx5->hw_bridge_dev = NULL;
-+	}
- 
- 	/* Clear bridge vlan settings before updating the port settings */
- 	port->vlan_aware = 0;
-@@ -528,13 +559,6 @@ static struct sparx5_mdb_entry *sparx5_mdb_get_entry(struct sparx5 *sparx5,
- 	return found;
- }
- 
--static void sparx5_cpu_copy_ena(struct sparx5 *spx5, u16 pgid, bool enable)
--{
--	spx5_rmw(ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA_SET(enable),
--		 ANA_AC_PGID_MISC_CFG_PGID_CPU_COPY_ENA, spx5,
--		 ANA_AC_PGID_MISC_CFG(pgid));
--}
--
- static int sparx5_handle_port_mdb_add(struct net_device *dev,
- 				      struct notifier_block *nb,
- 				      const struct switchdev_obj_port_mdb *v)
-@@ -549,6 +573,9 @@ static int sparx5_handle_port_mdb_add(struct net_device *dev,
- 	if (!sparx5_netdevice_check(dev))
- 		return -EOPNOTSUPP;
- 
-+	if (!spx5->hw_bridge_dev)
-+		return 0;
-+
- 	is_host = netif_is_bridge_master(v->obj.orig_dev);
- 
- 	/* When VLAN unaware the vlan value is not parsed and we receive vid 0.
-@@ -605,6 +632,9 @@ static int sparx5_handle_port_mdb_del(struct net_device *dev,
- 	if (!sparx5_netdevice_check(dev))
- 		return -EOPNOTSUPP;
- 
-+	if (!spx5->hw_bridge_dev)
-+		return 0;
-+
- 	is_host = netif_is_bridge_master(v->obj.orig_dev);
- 
- 	if (!br_vlan_enabled(spx5->hw_bridge_dev))
-@@ -647,6 +677,9 @@ static int sparx5_handle_port_obj_add(struct net_device *dev,
- 	const struct switchdev_obj *obj = info->obj;
- 	int err;
- 
-+	if (info->info.ctx && info->info.ctx != netdev_priv(dev))
-+		return 0;
-+
- 	switch (obj->id) {
- 	case SWITCHDEV_OBJ_ID_PORT_VLAN:
- 		err = sparx5_handle_port_vlan_add(dev, nb,
-@@ -748,6 +781,7 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
- 	int err;
- 
- 	s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
-+	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
- 	err = register_netdevice_notifier(&s5->netdevice_nb);
- 	if (err)
- 		return err;
-@@ -757,7 +791,6 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
- 	if (err)
- 		goto err_switchdev_nb;
- 
--	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
- 	err = register_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
- 	if (err)
- 		goto err_switchdev_blocking_nb;
-
----
-base-commit: 9d71a9bfd9cb92614d171af1b95b83db6a5d1d25
-change-id: 20261123-sparx5-mdb-bridge-leave-db49b15ac354
+In those four blocks of_node_put(ep) was already called inside the
+if (ep) branch (so when execution continues past the brace, ep is either
+NULL or already released), unlike port@0 above which used if (!ep). To
+make this much cleaner and less error-prone to read, I will switch
+rk628_parse_dt() to scoped __free(device_node) cleanup in v2.
 
 Best regards,
--- 
-Daniel Machon <daniel.machon@microchip.com>
-
+Gianfranco
 
