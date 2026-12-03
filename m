@@ -2,83 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A9B606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:28:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C3606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 12:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mR7tRufK;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=elu5qjIg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eqx8ShAy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ4kqt/+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:CC:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=j1xC0SE2l2Q6l5QSJM2z3v1BXLAO+y8DCX0w/U2qCvA=; b=mR7tRufKipkPmIaIjUImz71UJi
-	HyEzKQKkm/fz2mLqoeEUbbzixtk2K9pcOEY2sJZVZjIGpDhW+0fFzHMNnauCpvTW+m1QFyRxfKYDe
-	lAH1lKhWdAX2vcrQ/jNyu7KAhb3ASUGCBBUuwURJcU6LLm/oXKkYGk+59cUznR/CW2ZQE2ZA5G716
-	zhyBN0q2ueW5Tf8aKhVrAIpn9Idgw8Ef7lMImfXjyRPZp8JpdGGu9QeR1hPUkFh4+rndvV8hUw7PJ
-	wblLGBUNX2ovT9IItd23QjB8ILc86tvGyLNQvgNPvlZKcmPRARCFhXvl9PMEV7YKmGXbLo9HJDHmI
-	mptWegdw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=; b=Eqx8ShAyIJlleP
+	j4dekXzT6UU2x16gcTErt7Smh2NVOODBlI2T11bmHu8rcDBSgHp/ii2QFZUqlyMctYbepqWsAM5K8
+	aC13D+QYBhQanynwBJp7sTKSs8Q8CZYNV9hTfZoPdn50/cKXRnsBWM/uANWmTswTHLj30gXIDaCDV
+	DYyEa2txZivCU0QLQ0GyCrn3iJ6IhnYEbFvQyG8X80L9Tfzp7jAP9hYdHfLyyNtmRzRyUyjKJbRu1
+	KXBG5nHdO2hpXBSy1nF0O3wcZSIsrC/Wk9PyinYxruTQJpOioYjkYBNPVngLOAS+zxtMy6YGKDTd1
+	pddyi8oZkD8Nd63wzG4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5vZ-0000000EahJ-2hJg;
-	Thu, 03 Dec 2026 12:28:45 +0000
-Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	id 1xZ5yp-0000000EbAB-1vgY;
+	Thu, 03 Dec 2026 12:32:07 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5vU-0000000EagN-3CvP
+	id 1xZ5yn-0000000Eb9V-3gm0
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 12:28:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796300921; x=1827836921;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=BXyFvZ/nInRACGCMLu2GGBkdrQtqeHMA/wdOtDTbs/I=;
-  b=elu5qjIgMOL1k1FzKeql+quRj6BE1PhJGOZdTWzSnO+VJppfhFz6JIDG
-   MTBTz/PZK/RyjP9tCCuJKCJCl+cp3WV7XDu/fl2oIZ6G0X7jUgiiHN8X3
-   SGHn6gKItTo0Y+udDywQ/9zX7SpcHbLLgVycHCiGDpPuHlB2N8fz+shdj
-   rJBUCCqq2UbOdQtAelm9w9E91PRmh/xuVplNYmJshTy7JzdBi9OaZdtB0
-   lu5a/qncPWj/xg1h+7qswqzWDFNUrkgkxHWne3a9RLS55et2j22F2Feac
-   WLYkPqlgqwCNwl+ikhINHhoVQoS91s6A+oets9VnQLAe//UyJRw3nNYDl
-   A==;
-X-CSE-ConnectionGUID: ggBfFR+nQXK4MyKDbHLxrg==
-X-CSE-MsgGUID: SOPZfu3aTcazKTRo3GXqcA==
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="67405263"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 05:28:39 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 05:28:38 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex02.mchp-main.com
- (10.10.85.144) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Thu, 3 Dec 2026 05:28:36 -0700
-Date: Thu, 3 Dec 2026 13:28:35 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <Steen.Hegelund@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, <casper.casan@gmail.com>,
-	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<haoxiang_li2024@163.com>
-Subject: Re: [PATCH net v2] net: sparx5/lan969x: remove MDB entries on last
- bridge leave
-Message-ID: <20261203122835.foqxipclrjatk2xb@DEN-DL-M70577>
-References: <20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d@microchip.com>
- <179625482476.3146.10404666530979450675@kernel.org>
+	Thu, 03 Dec 2026 12:32:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0FAF6440BA
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 12:32:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF6C1F0089F
+	for <linux-arm-kernel@lists.infradead.org>; Thu,  3 Dec 2026 12:32:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796301125;
+	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=aJ4kqt/+7g72MmC7D+aroESZe8ZSMvW3ghSU1V1uoXj9+l3f3nn1iQPNhtrM93BZD
+	 xcL8otV1hLPAb06KPt1qrkxB0HOvXnKnKBu9yrGNsfN+8pK244pq7X7zNDFykRB/lK
+	 iq6vwfaXXEAOsyjJn7kV9830r1eKs5zROnzYX92fb0499fHb5plyQQFiPtgxFJUAmP
+	 sIaJae8PGL3Sc3BORSERJxFDKAB1KV9vlIaOZ8VIPifmtMjeCSlViTXXm14mxkY49W
+	 EHcEkQLS9O9mLupBqONwCPRb1wU8CUzlakz2bLyRjYPa+DuZkvMn0GaJQzQGZ31p+k
+	 rr76ctbJsGOhg==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ab4354db11so137644551fa.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 03 Dec 2026 04:32:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFt9+Al/wtu+vUYjD/N72PQC/KQ60HmnXRqDvR2m3Rvn3I5qmIZ1aOq/yT6GQGoZW1r3vPdX5qOssOpAfGd8Pof@lists.infradead.org
+X-Gm-Message-State: APuU4Z/SAIKsmVF0xoe3VQDZkcsZVo7D8DUbmdEQR2spil2vUUGQ5fxT
+	JhsB3dE9PF4a6Fh0NIngu3hgjNME0r8yENHs0DgFXWukPcsukBlOUjtmREWLQOXSTrFh7nGtXAl
+	yYUwj6a/mjFx74rR+ydM+d91uJaWs0R8=
+X-Received: by 2002:a05:6512:b1d:b0:5c3:3af7:6d86 with SMTP id
+ 2adb3069b0e04-5c33af76d9amr6625844e87.11.1796301123395; Thu, 03 Dec 2026
+ 04:32:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179625482476.3146.10404666530979450675@kernel.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_042841_027039_A71639BE 
-X-CRM114-Status: GOOD (  25.94  )
-X-Spam-Score: -4.6 (----)
+References: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 13:31:50 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
+X-Gm-Features: Aa3M54p5XeUc9UETRgkorFRdfNLq1E1clRIQPJTkKgpKzcqkbBr95kPuzMwWpXg
+Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
+Subject: Re: [PATCH] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,120 +81,162 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> EXTERNAL EMAIL: Do not click links or open attachments unless you know the content is safe
-> 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In sparx5_port_bridge_join(), the patch now passes
->   &sparx5->switchdev_blocking_nb as the blocking_nb argument to…
-> 
+On Thu, Dec 3, 2026 at 12:51=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
+>
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
+>
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
+>
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
+>
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
+>  drivers/base/core.c    | 25 ++++++++++++++-----------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 16 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..693c5d645f83 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
+>                 goto out;
+>
+>         list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
+> +               put_device(dev);
+
+Sashiko has feedback on this change:
+
+https://sashiko.dev/#/patchset/20261203115053.300760-1-ulf.hansson%40oss.qu=
+alcomm.com
+
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *de=
+v)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put_device(dev);
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> @@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
 > --
-> 
-> net: sparx5/lan969x: remove MDB entries on last bridge leave
-> 
-> When the last port leaves the bridge, this patch flushes all MDB entries
-> before hw_bridge_dev is cleared. MDB adds and deletes are ignored while no
-> bridge is offloaded. To get host groups offloaded again on rejoin, the
-> bridge is now asked to replay its objects through the blocking switchdev
-> notifier when a port joins.
-> 
-> > diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > index dac4dd833127a..e52e6a7fbe64e 100644
-> > --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> > +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
-> 
-> [ ... ]
-> 
-> > @@ -193,7 +217,8 @@ static int sparx5_port_bridge_join(struct sparx5_port *port,
-> >
-> >       set_bit(port->portno, sparx5->bridge_mask);
-> >
-> > -     err = switchdev_bridge_port_offload(ndev, ndev, NULL, NULL, NULL,
-> > +     err = switchdev_bridge_port_offload(ndev, ndev, port, NULL,
-> > +                                         &sparx5->switchdev_blocking_nb,
-> >                                           false, extack);
-> 
-> [Severity: Medium]
-> Can this call through a NULL notifier_call during probe?
-> 
-> The bridge replay helpers do not go through the notifier chain. They call
-> the nb passed here directly, and they only check that the nb pointer is
-> non-NULL:
-> 
-> net/bridge/br_switchdev.c:br_switchdev_vlan_replay_one() {
->     ...
->         err = nb->notifier_call(nb, action, &obj_info);
->         return notifier_to_errno(err);
-> }
-> 
-> In sparx5_start(), the port netdevs are registered before the notifier
-> blocks are set up:
-> 
->         err = sparx5_register_netdevs(sparx5);
->         ...
->         err = sparx5_register_notifier_blocks(sparx5);
-> 
-> Inside sparx5_register_notifier_blocks(), the netdevice notifier goes live
-> before switchdev_blocking_nb.notifier_call is assigned:
-> 
->         s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
->         err = register_netdevice_notifier(&s5->netdevice_nb);
->         ...
->         s5->switchdev_nb.notifier_call = sparx5_switchdev_event;
->         err = register_switchdev_notifier(&s5->switchdev_nb);
->         ...
->         s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
-> 
-> The sparx5 struct is zero-allocated, so notifier_call stays NULL until that
-> last assignment. If something like udev or networkd enslaves a port during
-> that window, after register_netdevice_notifier() has dropped rtnl, the path
-> would be:
-> 
-> br_add_if()
->   sparx5_netdevice_event()  (NETDEV_CHANGEUPPER)
->     sparx5_port_changeupper()
->       sparx5_port_bridge_join()
->         switchdev_bridge_port_offload()
->           nbp_switchdev_sync_objs()
->             br_switchdev_vlan_replay()
->               br_switchdev_vlan_replay_one()
->                 nb->notifier_call(...)  <-- NULL
-> 
-> With CONFIG_BRIDGE_VLAN_FILTERING, the bridge always has its default VLAN 1
-> entry, so this call is reached for any bridge. It would happen with rtnl
-> held.
-> 
-> Before this patch, blocking_nb was NULL and every replay helper returned
-> early. Would it make sense to assign the notifier_call fields before
-> register_netdevice_notifier(), or to initialize them statically?
-
-Yes, it would. Will do so in v3.
-
-pw-bot: cr
-
-> 
-> >       if (err)
-> >               goto err_switchdev_offload;
-> 
-> [ ... ]
-> 
-> --
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-sparx5-mdb-bridge-leave-v2-1-127cacfcba6d%40microchip.com
-> 
+> 2.43.0
+>
+>
 
