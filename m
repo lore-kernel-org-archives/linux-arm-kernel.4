@@ -2,161 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3D4606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 02:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D41F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Thu,  3 Dec 2026 02:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c8woEy5k;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NMy5QUmI;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NMy5QUmI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aRzeIUA5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pMsM7Bmx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=; b=c8woEy5kYUR38ZIYwmGzu3Rqip
-	AvdOmUgln9TEJF7feiNYkdGcepvucHMUzbl4sgT58hv/8lw+9+XwnrEmqgQs0d4m2zWvoV+2yZAsG
-	GoYWQl+6JBkeMJ4Ud6FSL5Fs3HkHVFu6mLJDLlguIHONfe/lezIdPOWlvJIsgrj2/OOziWhpQVA0n
-	SaHWlFGrUJsZN9EWtdj1dhXDXPI1+Xsau/FCnyiqmZs4S5MkYT+ijA50XuRsop+/kTGBhnm70Yt2V
-	/dl0tjUBlhwxRdlozV2VT6h2d76dpoEpvyXKWlXDlkI8G9HXEbsGGulSrCKsfhwkmb9Zr0rtL3ieR
-	AR5f0YcA==;
+	bh=6FyIrfE9A7+JEMDSVKTKcNNLvB652xcGkzkaE+oTR0o=; b=aRzeIUA5P6i9qm80Q/22EHQKQA
+	j2bd4QZvfMldRWrldmrmGHUyjn3uA6uvL01OGQbFcDKhw2N14Y2GsRKuIfbnxVMdAfQ99j1zVH4r0
+	O/NGwXnvHMu2W5sJzPLuKqKtAI9KmsS1g3wTi+cDbqY83oTQop5A1P8n5LuKm+2iYHcD5BiOWUXnC
+	U8QO9wHl7XOe1a0RAax3EGctl8+vd2NKcoSoy4LXXYnZG7ihpGCxTDYbNe/BnScMdZMWQFmUw6+r7
+	02aHWUhv2YemroI2/3Bo2kI7GSJxfmHazyfxUPNygcmvtmzesbwsngcAZ/S8ZlDmHcNDr/Cq7L6XF
+	GcXNv3PQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwdG-0000000DF2t-3v22;
-	Thu, 03 Dec 2026 02:33:14 +0000
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+	id 1xYwgI-0000000DFQZ-2qqr;
+	Thu, 03 Dec 2026 02:36:22 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYwdC-0000000DF0T-2fwJ
+	id 1xYwgF-0000000DFOx-1PAf
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 03 Dec 2026 02:33:13 +0000
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=AAFrWoq0NtKSAIUeOWwS/VVc9/rBvM3bTIVMiCIIZ3R0v/b0UBSzrYN6PY+Fd/iklLglxFaR5SnMvD/hBsIi2fbLVbv2B3sl65aP6qHXwqI5hawFD9NrTkY3Bt6tdZDznN8BWwssRl3do8y+SabgBW0J9N6GA2TFHdv5my8Gjp+1wv/FHb8n3aR2Wa/40JPQ1b6MRnYd4Nrtfugklv3ppQfmSRH3TpX/21SRSl3Ft0iL2764cVAe5zsndDGRwH6WpyORTxo6fp3Qg42Gi1aqc2lWrWgc2mwb+hv8T4MsIo2ZvRL1PjPsnQUuhvZBV4U4S3/lN2NVHk4zx4q8+LWc3w==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=CiM2hijrlIRgltnzqvB/QbwdwLRMBqjjJnkgeH8tVyFaMIq0e+G0/jFp5tIbT0NI+6vqVmJqdTczK80KwnHdn1lPlytwXsufj83NUnFBSrqM6+FJ2GsbcGdip9mrcEQZfmoy5zbEr+FTTdwVbBmlflyEho0pA3Ob+tnQCcX+1YCxF5DX9Wrndlo4ZGDtx89BMExyawVdHlXHk8/AwjyEnCMotJSrMnvs7d2grfsKi8dXdDhUEqmuJPsid1Gw2qPR9wNa+6oy+2UdxoCKqy71h5Ap2sUJkg/lchJtjGCq7Fk+sayEwc7JIL36LMO2QIIZvxEGI3Q/Jpu6Ckl62ZWMyQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=NMy5QUmIbcpJUV+VVvGdcdUZKBKJSGi2rFU3N/gdAGyZ0D24zGO56xRzX85VgEaJ4vNfTvn6faBWulSzpPmYeGg1Qwz22REakLIig6F/YvAyJYnD5FUkbN47Wfomfo3lsfA7spXirV4che1Z2keID201gjP+rJZRbk7mNlLa1aA=
-Received: from AM6PR08CA0030.eurprd08.prod.outlook.com (2603:10a6:20b:c0::32)
- by FRWPR08MB11635.eurprd08.prod.outlook.com (2603:10a6:d10:1b2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 02:33:01 +0000
-Received: from AM7PEPF00000052.EURPRD83.prod.outlook.com
- (2603:10a6:20b:c0:cafe::7a) by AM6PR08CA0030.outlook.office365.com
- (2603:10a6:20b:c0::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Thu, 3
- Dec 2026 02:33:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- AM7PEPF00000052.mail.protection.outlook.com (10.167.242.38) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.2
- via Frontend Transport; Thu, 3 Dec 2026 02:33:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DIesBmBbrAtwxapXW+jVJCtaqZFi0oBFph6vlTLNXW1vgPNe9yo4XvJYnJeJY4fuzCxh2KnqilRp5O3lK/GrKqDuCVYskVw1tg8Sp8EVW6Xsbo0dMMMDI6OdVGyhYC1l+BXEdTfavAwyKprW304+tVDBGh0Vb6TmhbgCPCS68CENtO2JXyHLOsLGI8KBNVks6DglhNfPY0c5x54nQvUpX0+qwu1DyMV5JUyq7F1nP4EOYAiW6AcS+05bohFqiX5p03Oh7KLw11fTAJxvvh9/k7rihEz1MgksKYHsgdAYfDEhPfy336fYq9tTt2aPOrQpHk44vxoJlYRGbE5iEUTjoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=doGjqcjAyn0doX+R0f1OwErkQ7WICBNwGugOOEvcB2Q+vISVPHqFCg3W44yFGyKv15GpetRpf8QYVTH7OVGjR+WoXWQnNa4DnA5estVFKN5q43ajF6bW7f4kalKNLiNJ8qYcMMYxycAcdgg+okx/CSQI/mlKF4NYOpEH1mfFQot7UjJTe21WTsD9ivqsHKN/3GrxSsTCTQgPMIMGGlhl+S7Jf3DEC6QqHIIjrqw1BFZvkBFb8xuLzkf18WmVPlGMhwp1iIwCyJ2pufLOkd60rGbhEaMqZMRsgQzrYZvJf1RLMlAPDbEeUzzv9KAEDlNrLxq/h+FS2sFjWnezB+jFpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=NMy5QUmIbcpJUV+VVvGdcdUZKBKJSGi2rFU3N/gdAGyZ0D24zGO56xRzX85VgEaJ4vNfTvn6faBWulSzpPmYeGg1Qwz22REakLIig6F/YvAyJYnD5FUkbN47Wfomfo3lsfA7spXirV4che1Z2keID201gjP+rJZRbk7mNlLa1aA=
-Received: from PAVPR08MB9795.eurprd08.prod.outlook.com (2603:10a6:102:31f::12)
- by DBBPR08MB5963.eurprd08.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
- 02:32:24 +0000
-Received: from PAVPR08MB9795.eurprd08.prod.outlook.com
- ([fe80::eb6a:cdda:3446:e445]) by PAVPR08MB9795.eurprd08.prod.outlook.com
- ([fe80::eb6a:cdda:3446:e445%7]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 02:32:23 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: "oupton@kernel.org" <oupton@kernel.org>, "fuad.tabba@linux.dev"
-	<fuad.tabba@linux.dev>, Joey Gouly <Joey.Gouly@arm.com>,
-	"seiden@linux.ibm.com" <seiden@linux.ibm.com>, Suzuki Poulose
-	<Suzuki.Poulose@arm.com>, "yuzenghui@huawei.com" <yuzenghui@huawei.com>,
-	Catalin Marinas <Catalin.Marinas@arm.com>, "will@kernel.org"
-	<will@kernel.org>, Mark Rutland <Mark.Rutland@arm.com>, "pbonzini@redhat.com"
-	<pbonzini@redhat.com>, "seanjc@google.com" <seanjc@google.com>,
-	"shuah@kernel.org" <shuah@kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in
- cacheable PFNMAP memory
-Thread-Topic: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in
- cacheable PFNMAP memory
-Thread-Index: AQHdftYDeaL6AOLYt0icg7bKk+vqX7dJ1k+AgADCsgA=
-Date: Thu, 3 Dec 2026 02:32:23 +0000
-Message-ID: <PAVPR08MB9795C05106A4324E4B27C193F74B2@PAVPR08MB9795.eurprd08.prod.outlook.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-5-justin.he@arm.com> <86a4mnycqc.wl-maz@kernel.org>
-In-Reply-To: <86a4mnycqc.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: PAVPR08MB9795:EE_|DBBPR08MB5963:EE_|AM7PEPF00000052:EE_|FRWPR08MB11635:EE_
-client-request-id: 73bdf59c-064e-4727-b856-fd48359a4c17
-request-id: 66b67f31-cf7b-4144-0d84-08df50e5a9c6
-X-MS-Office365-Filtering-Correlation-Id: ffd34f74-745b-40c1-f379-08df50e5c031
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261022075727099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original: 5N4zhdQCCdAwdN8upFncQsvRsfzGnVF2usISAfqlYb3pgozt4bg/SJN+wl55aUulyAYcOkd4hlJVwnAivE6zQJ9Y2yQVFBeQuIRctKrlcUCo1XI4oqttjJDbpW+62ew88/mM09UEM7ItLurBXXXEYPCTT0yTGSMVuHLxgQfW97uzD2JpFsKiDD/0qDpQ3Yt60CyToJ/Lb1yYrRq50AM85QASnNDi4SpaybXpgEsrs6aDFf312x5xiEkj4pxTHjwSIk5MXQ9obbNDzK9q8GoiTosVpDps4Crn2lA2N7TEXcCIs/5wX2K1xL/sg6zbkr2xl4z4REFFJL4sIt2Ag7F7S0LJVZQc9yBQf/DfV3UAwGerlF7lbxM9x6P1fdkNLyI3aSZoQnCmZo3oAikyrJXR2Y9dk95Ejxrlp45pt+is90KvzC/3F7zVzrJCan6TA7PfwjNAmaxAtpU86+SPOUN9qDDDmkqksrm6r/LjE9SWKfhnsMyhm+ee3HmVY/IFBuDcML1H6ie5lvF2UneoJd370kWrLGFMkgPpxagU/WmtJJuE14YStKsp0hdg/MEgth4Mmvxp9lqRzr0+JNj6dDVCuqAvFw5ldMhRsR2XdWm3Q+z4gXU49JtFGrIDtu9qt8VWlhRTIW3xS2ZIp0FuBngzMcp7g+hxooHdJWz5AiurFjTOF0gjV0WI3GYPKdSdEMqnt85C1WbPdUQW27/U9ux2WFlwClDUM2CWaVDOeyB3APo=
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	Thu, 03 Dec 2026 02:36:21 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso128387215e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 02 Dec 2026 18:36:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796265377; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KX2VJTd765RJQKBFRDE93upy9yGwfitXC7DYAyThcHGQNPNM3VcrYWPmvtlEnGeU6B
+         EIi1SMRQwZ0uSIG0lyd1sp8FmQ8lInxmwQmPgWWDao5Pd867SeDlJmQgPivKbRt62L/z
+         SWg6364xaS5ZY+8pTQMI/76jDhMlquKmnbw+sFDDoxYscQp5yF5cCSElCfC5OhtcvX0a
+         42fPb+e+3W5Y7h8/Alg9DZqW0P/Wop9U9nYanWW7oKROQkFg7ugymkyypbyIIaOMqeND
+         jIlmWJmfJbyngD/Xp3bylUU3nC3t/hdVUXSUiMuxDbsOqXzXjyPPNEmKJhlPclfLppKu
+         xlGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6FyIrfE9A7+JEMDSVKTKcNNLvB652xcGkzkaE+oTR0o=;
+        fh=rZh2LuByX6jmdCd0z6ezxgN8Ktcoa64+XiMoTHlGHkQ=;
+        b=Ed5ItVp2IwwAECUWtgs/zMKR+Mfs10D17geo3PxYV/A/eB+nsf6ibQP2S8Uym3ffzO
+         7lNLnn9uPRFn+yrOmW1c2XakBSIji71zXGeIMgfgAaO+XhkL+g6vF9ggMsPnebpzDhVM
+         n0VdSrojZ2USMI2qB8JcgOmCXRINJKDzYAploUD0jsI7+Aiewm+ubfJzfG46G86tE8AV
+         EF4yebZbagwDSL+EBjXYMjLAulEZiSe+MMoXQdJiG3HgmLrWDx35Vm7tLw9vg4P8sXqp
+         FprfNeowpSD0mQWLISxkaVr7jzsF5GpIsaS1OrboIcsldMon86ox8+DITEQjVqJFj5gB
+         wMwA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796265377; x=1796870177; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6FyIrfE9A7+JEMDSVKTKcNNLvB652xcGkzkaE+oTR0o=;
+        b=pMsM7BmxMCVbHyw5x/JA1UFCraXcC8IcPkqr/MA3Ndlp4Gm1A7mECke2wqdtD3OS+5
+         iVzQIeQ1Su3DyUAYKXE1Zuxxvz3RRpliDOtcoKWJihPX0g9cTgoD03ASMOYCug4LL+q5
+         WjfAd+bXTk88ryI+mpT/5KFuyrYwKqcFhcNJLzpQa//I//Gvgbe7Kv7qVDqmwk5FPufh
+         y9ja/za9VZgCwA+A7B43sgDWsCfqpZz7fJ+N7FMPqVSDlwNwnIgnfNP/7aZ2ki+Hnlom
+         rKGIXY8xy/3lecZ32rK4mYfHtf7983Byt/atF2iU9noQVL56mlyopiYXGro9eXievAry
+         Rwsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796265377; x=1796870177;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6FyIrfE9A7+JEMDSVKTKcNNLvB652xcGkzkaE+oTR0o=;
+        b=Ilb36zenoQS0oo1cY06MY5EYIv1NnswI232UqnGTa4CCnI3RcELlzKtBl3B1RvB7Sy
+         jrKElGSNMupKMAQcNkF6SLuY38o3LviQkm7Ebjr9ayC6FKEapiEgaj3ARdEinX7dUpKa
+         NCzsJbjFh1xXMu7VCtVkkl2CNXaGzym3y7/FLbexHcBGmR5v9RgOW+iiuo2i8RtXVtvW
+         ifsXM41jzmYCrK/rG8p1w45TauSX5wHkJVKcZc9HW8TC1oEvZ3XabSV3ppblDYR7rdJZ
+         yFG07D3+93B0LesEN0w4pdw6zAaLOexhUT6xqcoc9U6zwatTBn555QLdoan428p2ztL6
+         qE0A==
+X-Forwarded-Encrypted: i=1; AL+hErHKJPoEou6oVW/JcXadVDiviB1gDzJt52J/Oh0/+R953uL0I7MVrOqOXtfWrkuEFnXQgDsKiXTuL70rCqeQBZbE@lists.infradead.org
+X-Gm-Message-State: APuU4Z9wGXWzjIszq9CaAo+r2tOudWQQOtLgBDeTJXIIxlbaKZYj2U8m
+	4eSSxn4Zg1zfGuYfUcD1Rv8AEa4qe8JM5f18lxz5OY4LOebePHKBDkMVhOp8h6y48mLhSog3eFZ
+	k6hf14/cwtzGTiRktRMMSebD39O6NjyQ=
+X-Gm-Gg: AZFdTZdZm/E+coO2h855wO0kpwrUjcbvG51U36z2RFwtL+PfLOs0ZFaxT1THsX/3t9D
+	tVMkiizeStus8I/3Osbeyy52TcDEvy5tEEJr7FhRMHLKjfbseaovbzLp+L4fDYU1zkd4cNFw+mM
+	fdVYPcaxheYA6lM1BJnI3OVoPlao95Z9r4/YJ7bfla4Hm76IAndlvy7RbsgzGKLbrOBVqR5mc8h
+	kamRu2b8ZREokG0gn+kPFYb+BEcbEovP7SmKjAQcPuzTVV8VM3wsvKGgZthheBkgngLN7jho2cF
+	PzQrhRut25Se9djEU2jvN9zNifFMESvTuWZ/Ssc334bYP7/AwRcapYEkucVpaaY/AKzJpeicaPC
+	qCdiXgmQB1uRJon9JxyWQW6JZkrwtVx7S7wByvQ==
+X-Received: by 2002:a05:600c:4e02:b0:4bb:8636:dd7d with SMTP id
+ 5b1f17b1804b1-4bb88817f77mr809276495e9.24.1796265377288; Wed, 02 Dec 2026
+ 18:36:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: EziHZRHX4yX54PW+qlHEW5GKsgOSNk0yojLm+bd66lCVnK1XVx1++TOrDJLlo1vac2uSMvvS/tgYN7KewNRV7crpWgbbyoK4Z8ed/+xemt4sKL+VMclrK9OFsNcuotwxl6WF//CZFeA6NAlvfWM1eRkk1x64je0uzbuRGdsJ136HvyLaSEmW3GxtKSl7aMPpoPqhIgXvDGc7pheTnFWkBafKWP4VGtXRXuXXT3l1SPPhwv3MlbxsPE/rt0d8G+NkKJO7hRrKxSOMBEOIQBQ7WG1WG+2Lj3spj4zkkc4rKp5NIsqLq8CZSRG/v7h0m209rJ4HcZJMqveyebhhjJTikw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR08MB5963
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: AM7PEPF00000052.EURPRD83.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 66b67f31-cf7b-4144-0d84-08df50e5a9c6
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|1800799024|35042699022|376014|36860700016|23010399003|14060799003|82310400026|22082099003|56012099006|10067099003|261022105027099003|261021121427099003|261102123227099003|261021123027099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261009223027099003|18002099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: aq5eT9z7Ih/o2wTCDqaXeI12FQux3drDCllkJTuSgA1SRJ74dsOcYgRT3KM/jC0QTrUvo5Ox+x+6lgCpVcdxm/wpNiEMAKjO5AOfmtC7u37cb9nb7TbReFHnep2yuH27CsbZHKjqOEhmTj4hiCaQvVUxaPUmR4nqiVMwFq37K02R7NuaPRPK6yHzGvVb7fsQNs+1QXcg/NVkqXvLNqSn4igYUI4/Z0ZyaoImBh9At5W1mPIbOZVYUaxI/edu26ruwRMVdZNbXgKXSoUpSmnCCLZGJknB8a3lNp7Ii+jE8hu1Hej5kXfWWT76zJnaZMyANfCca3vlD3H+C9ndB0II+nH/2DtEhHwa8956a4rYq7GJTmVR+Z4n3KHZgiDTRtKKfRcmf1Ja+i/U2GtOYNq5Q1dzo720EUuK6IfNneqNZlwJCGS4wZcKUGc30gJSsJ1vYgso0TsQMvlkt7P1i+SciikJ+5SIhqBEJHEb146HHyQ2NmPq2TIZho6rYfhddwV/jIXEdevuTqFBsb+EALRNcvDda322I3X67uRTOfr0MGW1LlbH4/5JO3Nk2wo9FLvHnV/SertHQc50bPih5RqM8XVm66lSBudTTdAocLj4053wkgDxUDQZRvKPVWRXoez0zZvdOsafY28pjqhYzy78/8/PDqdQqIZl2LVuyeUg5jMwc0Q2qAv8NwXSHSvxqcrCRRRIXgnrUsWk97AObeOoEw==
-X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(35042699022)(376014)(36860700016)(23010399003)(14060799003)(82310400026)(22082099003)(56012099006)(10067099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261009223027099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 9CZGSKiRZXfvRoLYyP2VXyJCI3UjOBl2HTx/UQxv8vGfXB/1pdI5meHobRFDv/hfpbeQNLNW19yVk85NNtvwBVkF0W5mf18lcqphr8t1TPUmUz/xQqSLt5KjoyF++puDT2Dmqkcx7oRN2YF2Y8hpQMygIGviDMAODGcGRZBKfG7sF23+HZf9n8A0uetQHu52iHyA5DbrA+XrNmZeYkQ6XFK1bLBNuo4HbgnCvIkrp77wQGIfV4jpQftJUf6c+GtpOFoIK0QpjYKdcsm++GLYUqY1O4bz80XYConINldtzTqjS3NRB0QS0irPfvYGze9Po0XH+reVc6ibihNOql+h0Y9e4rwLJbuqhbWW4/IDG2bk4WX/tf2339DJn81RlubCsM7LRdP6JeZLqbPmQ5F2iVpAApzMBaAi9iVEEJvkheJeSuQCnc6bnjt/0skvczdT
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:33:01.1079
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ffd34f74-745b-40c1-f379-08df50e5c031
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: AM7PEPF00000052.EURPRD83.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR08MB11635
+References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com> <634c3d35-857c-455a-b0aa-3bc14239dff2@arm.com>
+In-Reply-To: <634c3d35-857c-455a-b0aa-3bc14239dff2@arm.com>
+From: Wen Jiang <jiangwenxiaomi@gmail.com>
+Date: Thu, 3 Dec 2026 10:36:05 +0800
+X-Gm-Features: Aa3M54pQ78yAGzdVb4jAp9qvV1dhLdy_0rWQsmzjlJczaoUr72JbVBBYZGaoaLE
+Message-ID: <CAHKocdH1ff59HfGs++agfd9hY-qzE+YAGiMRhAvVYuhwxo+sTA@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/4] mm/vmalloc: Reduce memory usage and speed up huge vmalloc
+To: Dev Jain <dev.jain@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Uladzislau Rezki <urezki@gmail.com>, linux-mm@kvack.org, 
+	Barry Song <baohua@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, David Hildenbrand <david@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Leo Yan <leo.yan@arm.com>, 
+	Xueyuan Chen <xueyuan.chen21@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Wen Jiang <jiangwen6@xiaomi.com>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_183310_935862_BB405FD5 
-X-CRM114-Status: GOOD (  21.55  )
+X-CRM114-CacheID: sfid-20261202_183619_618029_AAAB5CF4 
+X-CRM114-Status: GOOD (  29.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -168,153 +123,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-Hi Marc,
-> -----Original Message-----
-[...]
->=20
-> Same as for patch #1: these two paragraphs are better kept either in
-> the cover letter. Keep the commit message on point.
->=20
-
-Agreed, I will move both test descriptions to the cover letter in v4.
-
+On Wed, 2 Dec 2026 at 20:10, Dev Jain <dev.jain@arm.com> wrote:
+>
+>
+>
+> On 02/12/26 2:42 pm, Wen Jiang wrote:
+> > From: Wen Jiang <jiangwen6@xiaomi.com>
 > >
-> > Signed-off-by: Jia He <justin.he@arm.com>
-> > ---
-> >  arch/arm64/include/asm/kvm_mmu.h |  2 ++
-> >  arch/arm64/kvm/mmu.c             |  2 +-
-> >  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
-> >  3 files changed, 35 insertions(+), 7 deletions(-)
+> > Huge vmalloc (VM_ALLOW_HUGE_VMAP, used by kvmalloc() and vmalloc_huge())
+> > has two problems:
 > >
-> > diff --git a/arch/arm64/include/asm/kvm_mmu.h
-> b/arch/arm64/include/asm/kvm_mmu.h
-> > index 32392abf2e21..e59c6603b137 100644
-> > --- a/arch/arm64/include/asm/kvm_mmu.h
-> > +++ b/arch/arm64/include/asm/kvm_mmu.h
-> > @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm=
-)
-> >  		read_unlock(&kvm->mmu_lock);
-> >  }
+> > 1. The size is rounded up to the mapping size. On arm64 a 2.1MB
+> >    kvmalloc() backs 4MB, and an 8.1MB one backs 10MB. Besides the wasted
+> >    memory, every extra page has to be zeroed on allocation (with
+> >    init_on_alloc or __GFP_ZERO) and freed again by vfree(), so
+> >    allocation and vfree() are also slower.
 > >
-> > +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-> > +
-> >  /*
-> >   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
-> >   * virtual address (KVA) when it does cache maintenance as the CMO
-> > diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> > index 1db10d8d6db7..cbd563ba4dd9 100644
-> > --- a/arch/arm64/kvm/mmu.c
-> > +++ b/arch/arm64/kvm/mmu.c
-> > @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct
-> vm_area_struct *vma)
-> >  	return vma->vm_flags & VM_MTE_ALLOWED;
-> >  }
+> > 2. If a huge page allocation fails halfway, e.g. the first 2MB block
+> >    succeeds but the second does not, everything obtained so far is
+> >    freed and the whole area is allocated again with base pages. The
+> >    time spent on the first block is wasted, and smaller block sizes
+> >    such as arm64 CONT_PTE are never tried.
 > >
-> > -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> > +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> >  {
-> >  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma-
-> >vm_page_prot))) {
-> >  	case MT_NORMAL_NC:
-> > diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> > index 523d71d4df13..d3b77ed53ef6 100644
-> > --- a/arch/arm64/kvm/nested.c
-> > +++ b/arch/arm64/kvm/nested.c
-> > @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
-> >  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
-> >  }
+> > This series allocates and maps an area level by level, e.g.
+> > PMD -> CONT_PTE -> PAGE on arm64, keeping what was already obtained,
+> > and stops rounding the size up, so an area can mix block sizes:
 > >
-> > +/*
-> > + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP
-> or
-> > + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at
-> stage-2. The
-> > + * VMA is looked up after the PFN has been faulted in: the caller must=
- check
-> > + * mmu_invalidate_retry() against a sequence count sampled before the
-> > + * fault-in.
-> > + */
->=20
-> This applies to normal mapping as well, doesn't it? We already have
-> the non-gmem path doing VMA lookups, so this seems rather superfluous.
-> Unless this is covering something else?
->=20
-
-Yes, this adds a second VMA lookup for PFNMAP. The existing lookup
-in hva_to_pfn_remapped() doesn't expose the VMA attributes to
-kvm_translate_vncr(), so the patch looks up vm_page_prot again.
-PFNs in the linear map bypass this lookup.
-
-I'd prefer to keep this local to arm64 for v4 to stay aligned
-with the stage-2 fault path, unless you'd rather extend the
-generic fault-in interface to reuse the existing lookup.
-
-I also reproduced a spurious SEA when replacing PFNMAP with shmem
-using MAP_FIXED. In v4, both PFN fault-in errors and cacheability
-failures are checked after mmu_invalidate_retry() under mmu_lock,
-before SEA injection. If an invalidation is detected, KVM retries
-instead.
-
-> > +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn=
-_t
-> gfn,
-> > +				  kvm_pfn_t pfn)
-> > +{
-> > +	struct vm_area_struct *vma;
-> > +	unsigned long hva;
-> > +	bool ret =3D false;
-> > +
-> > +	if (pfn_is_map_memory(pfn))
-> > +		return true;
-> > +
-> > +	if (!kvm_supports_cacheable_pfnmap())
-> > +		return false;
-> > +
-> > +	hva =3D gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-> > +
-> > +	mmap_read_lock(current->mm);
-> > +	vma =3D vma_lookup(current->mm, hva);
-> > +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-> > +		ret =3D kvm_vma_is_cacheable(vma);
-> > +	mmap_read_unlock(current->mm);
-> > +
-> > +	return ret;
-> > +}
-> > +
-> >  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
-> >  {
-> >  	struct kvm_memory_slot *memslot;
-> > @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu
-> *vcpu, bool *is_gmem)
-> >  		writable =3D !(memslot->flags & KVM_MEM_READONLY);
-> >  	}
+> >   2.1MB area on arm64 (not to scale):
 > >
-> > -	/*
-> > -	 * FIXME: This check is too restrictive as KVM allows cacheable memor=
-y
-> > -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
-> > -	 * stage-1.
-> > -	 */
-> > -	if (!pfn_is_map_memory(pfn)) {
-> > +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
-> >  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
-> >  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-> >  		return -EINVAL;
->=20
-> Otherwise looks OK to me.
->=20
-Thanks for the review.
+> >   baseline, 2MB blocks available: 4MB used, 2 TLB entries
+> >   +--------------------------+--------------------------+
+> >   |         2MB PMD          |  2MB PMD, 1.9MB unused   |
+> >   +--------------------------+--------------------------+
+> >
+> >   baseline, 2MB blocks not available: 537 TLB entries
+> >   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+> >   | | | | | | | | | | | | | | | | | | | | | | | | | | |
+> >   +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+> >                     537 x 4KB PTE
+> >
+> >   this series: 2.1MB used, 11 TLB entries
+> >   +--------------------------+------+-+-+-+-+-+-+-+-+-+
+> >   |         2MB PMD          | 64KB | | | | | | | | | |
+> >   +--------------------------+------+-+-+-+-+-+-+-+-+-+
+> >                               CONT_PTE  9 x 4KB PTE
+> >
+> > Patch 1 extracts the mapping into vmalloc_area_map_range(), so that
+> > an area can be mapped in several runs.
+> >
+> > Patch 2 adds an internal VM_HAS_HUGE_VMAP flag. A mixed area has a
+> > page_order of 0, so vrealloc() and is_vm_area_hugepages() use the flag
+> > to tell whether the area has any block mappings.
+> >
+> > Patch 3 falls back level by level. Each level takes as many whole
+> > blocks as fit the remainder, and since the level only goes down, every
+> > run stays aligned for its shift. It builds on the vmalloc batched
+> > mapping series [1].
+> >
+> > Patch 4 stops rounding the size up, except for VM_REQUIRE_HUGE_VMAP.
+>
+> Just for your note, I had tried this, but with a different motivation:
+>
+> https://lore.kernel.org/all/20251112110807.69958-2-dev.jain@arm.com/
+>
 
-Best Regards,
-Jia He (Justin)
+Thanks for your pointer, I wasn't aware of it. I'll add a link to your
+patch in the next version.
 
+> Now that you are doing this, and with some vmalloc-vfree optimizations
+> done in the past months, we may actually revisit "vmalloc-huge by default".
+>
+
+That would be good. When an order-9 allocation fails, this series keeps
+the PMD and CONT_PTE mappings it already got, and the size is no longer
+rounded up, so enabling it by default should be less risky than before.
+
+Thanks,
+Wen
 
