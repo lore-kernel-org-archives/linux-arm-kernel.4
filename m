@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDF7606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 02:02:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E331D606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 02:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gQxvdsMz;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Gald+MR4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SN1JyCa7;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wck0yaA/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,52 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xnzA4BpwhSUHBS0q6xIAibkDfJRI2M4bikM7ccwuLcU=; b=gQxvdsMzCyAwO32ecQUkFBzsK9
-	3HzccD9Oqsbqh//6GQDoWP5Qfxs3XBuw84rkbSiAqi3PWmGE3brSGe4ws5WzoUx4Mrt590nEnXEZO
-	+Lz4tMqlivXWy16XZITAoqmxoiupUzayC0nkWfpII7SoD83t/17qRt61x8o265wWhrT2H1JffyLA9
-	esMZIvzlis66eSNFGrthiyTM7VtDDjER/5qxAk83cQRm6Z8DeRhGcmPc3ximwVg+Iu9BYPzqKahub
-	7MrTvJAWHpvsI4vZgZ347jh2Lc3F/8uUdJIrTIrjt7vuESe5f5nIG0erfpr/g2Bj07RfTCTeBXpw1
-	z5IPgp+w==;
+	bh=l3xxJT3227cUJ9vk3u2v6H0gsUKNNcf1I0YXjOYX7Kk=; b=SN1JyCa7gNGovTdLueY6mq3xdA
+	2LkxaGeXgwGx2NTzLVdBwlCu6PDH1cDB+fByxNJP4AJGsa0luvLgerM+0AqLvY9e+iAa6V7BFnokj
+	+SoNNKsYtsoirOR/cqMUU8JTfuR8BNDyKIE37sW4DQMyz4Qui/OLZMyd1vBt0nK0L5nk/Zt/aEWYW
+	TB9vvK639ABKAIMRF9OtowJARtHvzrRcCGKIK0NJsBGIrqyDUyCQLAJ1rQVWnv0HmSiT7mjVLmPyO
+	89p5E8aMGTvNu4AbKxnx0mYUJxlTCRcIvai1hmTjQrj3ANEDqVkVWXlpPjtYpixQLSL2Mmsr8rjfi
+	4qEjtfZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZIct-0000000GOEH-0wdL;
-	Fri, 04 Dec 2026 02:02:19 +0000
-Received: from m16.mail.163.com ([117.135.210.3])
+	id 1xZInx-0000000GOoW-2Rb7;
+	Fri, 04 Dec 2026 02:13:45 +0000
+Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZIcX-0000000GODB-0b6G
+	id 1xZInt-0000000GOnq-0sMU
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 02:02:17 +0000
+	Fri, 04 Dec 2026 02:13:44 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=xn
-	zA4BpwhSUHBS0q6xIAibkDfJRI2M4bikM7ccwuLcU=; b=Gald+MR4DcpsPBUOYp
-	HtVL7NXc2pKmo3WMnoWmSVZg5JPZKvcYcR6qzPebOiO4Vx0s0++kE8FeLrvWsdBX
-	ilNbPiqq695q/sIC1VeqfsTRGMGj/rcbScmknBvwdW7DRoPTQy6dIXoeVlcgIK7H
-	jvl9yXNMzWr4ZK3QbQmjUY7m0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l3
+	xxJT3227cUJ9vk3u2v6H0gsUKNNcf1I0YXjOYX7Kk=; b=Wck0yaA/oLdWuAu1d/
+	23LHIKCsAGmbFY+Fe2/oUxqaWSFGs+SvIEE8BIpwo+VKFFKLz0CoBAQzq+TVvb8b
+	s+ZKbA685KYFlVM/z0pYnocLO4/RRSBUcDthdox3ddWnNjCr1WT3J/he4pLEie8p
+	oB5tB4I55NepqiJql620OqNXg=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD33_0HHxJrZMIFLw--.44365S2;
-	Fri, 04 Dec 2026 10:01:43 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCnrxOfIRJrHi7rMA--.54130S2;
+	Fri, 04 Dec 2026 10:12:48 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] arm64: move CFLAGS_REMOVE_insn.o to arch/arm64/lib/Makefile
-Date: Fri,  4 Dec 2026 10:01:41 +0800
-Message-ID: <179634970118.74470.1923533876716280169@163.com>
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>
+Subject: [PATCH] crypto: aspeed - fix debug Kconfig guard in aspeed-hace-crypto.c
+Date: Fri,  4 Dec 2026 10:12:45 +0800
+Message-ID: <179635036578.74470.16637355587084242712@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD33_0HHxJrZMIFLw--.44365S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DGFy7urWUKFWUZF4fXwb_yoW8tF1xpa
-	nYkanrJrWkWay8C3s7XFs3XFy5Aa1qqr1FqFyDWryUtr98Zr1SvFWft34DGayUKr1fZayI
-	vw4Yvr1UJFW5AwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gco8GsSHwfZhAAA3N
+X-CM-TRANSID: _____wCnrxOfIRJrHi7rMA--.54130S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw1fuw4fGFyrAw4rAF1xGrg_yoW8WryDpa
+	yrtFWkJrW5JwsIk34vyFyFgF9Yga9IkFWagFWxJ3WUXFy3Aw4ktr4ak3yjqFyUZF1xZr13
+	X397Gr43ury8ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piT7KcUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QDPmGsSIaCnpwAA3C
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_180158_611750_7DB6A0E4 
-X-CRM114-Status: GOOD (  10.91  )
+X-CRM114-CacheID: sfid-20261203_181341_735825_FFE86C47 
+X-CRM114-Status: GOOD (  10.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,56 +87,41 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ftrace exclusion for insn.o is in arch/arm64/kernel, but the
-instruction encoding object is now built in arch/arm64/lib.
-Object-specific flag removal is evaluated in the directory building the
-object.
+The Aspeed cipher debug macro tests an option that does not exist. The
+driver-wide CRYPTO_DEV_ASPEED_DEBUG option controls the corresponding
+diagnostics elsewhere in HACE.
 
-Move the rule to the lib Makefile. This addresses the stale rule; it
-does not establish that a particular tracing recursion has been
-observed.
+Use that option here too. This changes the diagnostic path, not the
+cipher implementation.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 72fd723694b6 ("arm64: Move instruction encoder/decoder under lib/")
+Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 The original patch was prepared with Gemini. Codex assisted with this
 review and revision (Assisted-by: gpt 5).
-Built the arm64 lib directory with Clang 18, W=1 and dynamic function
-tracing enabled. The compiler command for insn.o included a
-patchable-function-entry option before the change and did not include it
-afterwards. This checks the object-specific rule, not a running tracer.
+Built aspeed-hace-crypto.o on x86-64 with GCC 11.4 and W=1
+(CONFIG_CRYPTO_DEV_ASPEED=m, CONFIG_CRYPTO_DEV_ASPEED_DEBUG=y,
+CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y). No runtime or hardware test was
+performed.
 
- arch/arm64/kernel/Makefile | 1 -
- arch/arm64/lib/Makefile    | 2 ++
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ drivers/crypto/aspeed/aspeed-hace-crypto.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
-index fc5d1a0c38b3c74c2930b32a86bfaa95798baf49..442f628bf9ce062512eeafeb82c75ee2a2b73b60 100644
---- a/arch/arm64/kernel/Makefile
-+++ b/arch/arm64/kernel/Makefile
-@@ -6,7 +6,6 @@
- CFLAGS_armv8_deprecated.o := -I$(src)
+diff --git a/drivers/crypto/aspeed/aspeed-hace-crypto.c b/drivers/crypto/aspeed/aspeed-hace-crypto.c
+index e7d3f611df05cbe3a8ed12f68f4f8e0ce0437b58..f73a46d36a760672ab38cea9dcaad6b3a9e966c3 100644
+--- a/drivers/crypto/aspeed/aspeed-hace-crypto.c
++++ b/drivers/crypto/aspeed/aspeed-hace-crypto.c
+@@ -16,7 +16,7 @@
+ #include <linux/scatterlist.h>
+ #include <linux/string.h>
  
- CFLAGS_REMOVE_ftrace.o = $(CC_FLAGS_FTRACE)
--CFLAGS_REMOVE_insn.o = $(CC_FLAGS_FTRACE)
- CFLAGS_REMOVE_return_address.o = $(CC_FLAGS_FTRACE)
- 
- # Remove stack protector to avoid triggering unneeded stack canary
-diff --git a/arch/arm64/lib/Makefile b/arch/arm64/lib/Makefile
-index 38ffd359123cc39f538cba0a718eae7406bbc700..1616be091886d8e30369fca656b97ac550062ab0 100644
---- a/arch/arm64/lib/Makefile
-+++ b/arch/arm64/lib/Makefile
-@@ -3,6 +3,8 @@
- # KCSAN uses udelay for introducing watchpoint delay; avoid recursion.
- KCSAN_SANITIZE_delay.o := n
- 
-+CFLAGS_REMOVE_insn.o = $(CC_FLAGS_FTRACE)
-+
- lib-y		:= clear_user.o delay.o copy_from_user.o		\
- 		   copy_to_user.o copy_page.o				\
- 		   csum.o insn.o memchr.o memcpy.o			\
+-#ifdef CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO_DEBUG
++#ifdef CONFIG_CRYPTO_DEV_ASPEED_DEBUG
+ #define CIPHER_DBG(h, fmt, ...)	\
+ 	dev_info((h)->dev, "%s() " fmt, __func__, ##__VA_ARGS__)
+ #else
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
