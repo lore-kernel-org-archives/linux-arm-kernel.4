@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE9D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B428F606A330
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iKX8G4nh;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=O7tXoKYY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NaeMCMiX;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ehDkW0dj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=n0EcWnQbQYAzLpDRKPWeGj2scKjeYxLCUp9d04IEwdo=; b=iKX8G4nhxB/h7F
-	sP0hofmEmM9cmZxHDrhfoMRKflIlOtLppz9JxoZsPwQuezwHQdXgcmDem1vCGsePBWnVSRbNWWSG0
-	ar8FR8Ubt1GFxHmkv2onstU3Tm2vzn3Hq1rvr1psEN7om9Wl7ypkyRo2Fh0aHZeNCleUNlKNMq+uX
-	Gq/WCA8PNIbGqMJhoIFMjuR0kdVp7hi6ZlnRWGv/NQ1fD9D5/fysmAoIVpYpJmbmPrTrGKAVuc6w/
-	tTUSt/FtvePRS19K/cRGmA9kN1RF4di+QaIS/2g8WexJw5neBzDOjsG8ws6LEyEJKx5hF2L/0cr29
-	KKVFe1u7DSWTNsuXoyCg==;
+	List-Owner; bh=/Tz9fIK1lgljI4RDmmpqyOma8B5Brq/yCOf+MnIF+bU=; b=NaeMCMiXf9zHfM
+	N4edO4DjU+MvSKX+iHWArK3UQ86HXUePMb5nyLnpDT13BZc/WG/B+AjECZNBVL5nKCqqPejLRGvtY
+	ewaBHm0WKda99Se4biL64glyysYZi0vpkG0T2B38spkMQlJ/A5iYi5FG5mQ/geZLFCqXFNI7xqgwx
+	LZgujoNMtHWNGi5YwbGrMp6TtbPDrZnNKP1AI3XkAAFTRV00U5Vfu1lj2SoD1BXC6UCG2yEvPnwAK
+	MBgF+jeaNwVva/CYAWfRaBDgmu2j8AqB7E/PcHKTlwSj2AIdARN869MVo8Zo/6vJpdxxk0Z0NdwFg
+	Cv00N685wMIzR5Kf2Fig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRvz-00000000Cmm-1F4d;
-	Fri, 04 Dec 2026 11:58:39 +0000
+	id 1xZRvu-00000000Chh-09yw;
+	Fri, 04 Dec 2026 11:58:34 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRvl-00000000Ce4-2205
+	id 1xZRvV-00000000CZ0-3FVd
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:58:37 +0000
+	Fri, 04 Dec 2026 11:58:11 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0A1571684;
-	Fri,  4 Dec 2026 03:58:22 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 62E3D1692;
+	Fri,  4 Dec 2026 03:58:06 -0800 (PST)
 Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7CBC33F632;
-	Fri,  4 Dec 2026 03:58:20 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCE8D3F632;
+	Fri,  4 Dec 2026 03:58:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796385504; bh=0DJQSoqQ2CpZBKGG97reZY+AusMsjOneqRF4jU3K4TY=;
+	t=1796385489; bh=00Bf0zoaDhkiqWB3Pg7Xj4G99WNfOnBhZ09eiNx9iIY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=O7tXoKYYqlbP6XHzFO2z3RP2TOgw3UdCLgbKVnQNFlRvFz+5PLAvjOzJNg5Kk8WKf
-	 DCulhQP4H/LfsTrndTis+3vBiJeSTm3gH3VAC+I4rWUj6WhIom4USOX5+9nkvcDuHv
-	 U2+89iZXIyvRkreh7IvArTfWeHOI0lvJMTaiMrrE=
+	b=ehDkW0djcjN9yxX0k8iFC6oKh5m9v2gVHVYEsBhjZ/45XvzJO40o2U/X0Y9CVLoho
+	 sATvh3uyivcLzrN61PijiJND6mo5RyRhImh0+FvF1gQAFtsmYrSBKMlKHegz+da5+s
+	 CX0sVYSjVJYV/+mHdrVVAIpaj0Uzj2NC5DkmNABk=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
@@ -68,9 +68,9 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v6 09/11] KVM: arm64: Select protected VM behaviour by VM flavour
-Date: Fri,  4 Dec 2026 11:57:16 +0000
-Message-ID: <20261204115725.45272-10-steven.price@arm.com>
+Subject: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
+Date: Fri,  4 Dec 2026 11:57:13 +0000
+Message-ID: <20261204115725.45272-7-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204115725.45272-1-steven.price@arm.com>
 References: <20261204115725.45272-1-steven.price@arm.com>
@@ -78,8 +78,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_035831_854963_A996A645 
-X-CRM114-Status: GOOD (  14.19  )
+X-CRM114-CacheID: sfid-20261204_035809_932775_A6C822AD 
+X-CRM114-Status: GOOD (  23.16  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -99,104 +99,313 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the VM flavour when choosing the stage-2 fault lock, fault memory
-cache, pre-fault policy and ptdump visibility. This prepares these paths
-for Realm VMs, whose stage-2 tables are managed outside the host.
+The RMM owns the stage 2 page tables for a realm, and KVM must request
+that the RMM creates/destroys entries as necessary. The physical pages
+to store the page tables are delegated to the realm as required, and can
+be undelegated when no longer used.
 
-Move the VM flavour helper outside the nVHE guard so the shared
-fault-lock helpers can use it.
+Creating new RTTs is the easy part, destroying them is a little more
+tricky. The result of realm_rtt_destroy() can be used to effectively
+walk the tree and destroy the entries (undelegating pages that were
+given to the realm).
+
+REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
+the protected IPA half, then use REALM_TERMINATE to move the Realm to
+ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
+entries are not live and need no explicit unmap. Undelegate the root
+RTTs only after the RD has gone away.
 
 Signed-off-by: Steven Price <steven.price@arm.com>
 
 ---
 Changes since v5:
-- New patch: select the fault lock, cache, pre-fault policy and
-  stage-2 debugfs visibility by VM flavour.
----
- arch/arm64/include/asm/kvm_host.h | 4 ++--
- arch/arm64/include/asm/kvm_mmu.h  | 4 ++--
- arch/arm64/kvm/mmu.c              | 4 ++--
- arch/arm64/kvm/ptdump.c           | 4 ++--
- 4 files changed, 8 insertions(+), 8 deletions(-)
+- Place RTT teardown after the mapping helpers it calls. Use the
+  Realm unmap helper directly during destruction.
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 55673d08e3eb..505c0c5b7dbb 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -1601,12 +1601,12 @@ struct kvm *kvm_arch_alloc_vm(void);
- #define kvm_vm_is_protected(kvm)	((kvm)->arch.vm_flavor >= __VM_PROTECTED)
- #define vcpu_is_protected(vcpu)		kvm_vm_is_protected((vcpu)->kvm)
+Changes since v4:
+- Clarify Realm liveness and drop the stale start-level explanation.
+- Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
+  only private mappings during teardown.
+
+Changes since v3:
+- Match VTCR's minimum of two stage-2 levels for Realm RTTs.
+- Use explicit config_lock cleanup in Realm destruction.
+
+Changes since v2:
+- Use the actual stage-2 start level and correct the RTT skip
+  granularity. Free SRO state on final teardown errors.
+
+Changes since v1:
+- Tear down created Realms in both NEW and ACTIVE states. Fix the
+  RTT start level, page accounting on failed undelegation, and
+  handling of RTT granules returned by RMI.
+---
+ arch/arm64/include/asm/kvm_rmi.h |   3 +
+ arch/arm64/kvm/mmu.c             |  17 +++-
+ arch/arm64/kvm/rmi.c             | 164 +++++++++++++++++++++++++++++++
+ 3 files changed, 183 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+index 8d23d542bdd0..d23ec620195b 100644
+--- a/arch/arm64/include/asm/kvm_rmi.h
++++ b/arch/arm64/include/asm/kvm_rmi.h
+@@ -58,6 +58,7 @@ enum realm_state {
+  * @state: The lifetime state machine for the realm
+  * @ia_bits: Number of valid Input Address bits in the IPA
+  * @start_level: Starting level of the Realm Translation Table
++ * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
+  */
+ struct realm {
+ 	phys_addr_t rd_phys;
+@@ -72,12 +73,14 @@ struct realm {
+ 	enum realm_state state;
+ 	unsigned int ia_bits;
+ 	int start_level;
++	bool stage2_unmapped;
+ };
  
--#define kvm_vm_hyp_is_distrusting(kvm)	((kvm)->arch.vm_flavor >= __VM_DISTRUSTING_HYP)
--
- #endif	/* __KVM_NVHE_HYPERVISOR__ */
+ u32 kvm_rmm_ipa_limit(void);
  
- #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
+ int kvm_init_realm(struct kvm *kvm);
+ void kvm_destroy_realm(struct kvm *kvm);
++void kvm_realm_unmap_stage2_all(struct kvm *kvm);
  
-+#define kvm_vm_hyp_is_distrusting(kvm)	((kvm)->arch.vm_flavor >= __VM_DISTRUSTING_HYP)
-+
- #define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+ enum kvm_gfn_range_filter;
  
- #define kvm_has_mte(kvm)					\
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..a70f8bd4b2b9 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -371,7 +371,7 @@ static inline bool kvm_is_nested_s2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu)
- 
- static inline void kvm_fault_lock(struct kvm *kvm)
- {
--	if (is_protected_kvm_enabled())
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		write_lock(&kvm->mmu_lock);
- 	else
- 		read_lock(&kvm->mmu_lock);
-@@ -379,7 +379,7 @@ static inline void kvm_fault_lock(struct kvm *kvm)
- 
- static inline void kvm_fault_unlock(struct kvm *kvm)
- {
--	if (is_protected_kvm_enabled())
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		write_unlock(&kvm->mmu_lock);
- 	else
- 		read_unlock(&kvm->mmu_lock);
 diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index ce7cea447f58..a1ae89ce3707 100644
+index 5e34555d4fa6..37adc20f0042 100644
 --- a/arch/arm64/kvm/mmu.c
 +++ b/arch/arm64/kvm/mmu.c
-@@ -2317,7 +2317,7 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
- 	 */
- 	memcache = get_mmu_memcache(s2fd->vcpu);
- 	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
--	    is_protected_kvm_enabled()) {
-+	    kvm_vm_hyp_is_distrusting(s2fd->vcpu->kvm)) {
- 		ret = topup_mmu_memcache(s2fd->mmu, memcache);
- 		if (ret)
- 			return ret;
-@@ -3136,7 +3136,7 @@ pre_fault_bytes_consumed(gpa_t gpa, unsigned long granule_size,
+@@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+ 	return err;
+ }
  
- int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
++static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
++{
++	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
++
++	guard(mutex)(&kvm->arch.config_lock);
++	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
++	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
++		kvm_set_realm_state(kvm, REALM_STATE_DYING);
++		kvm_realm_unmap_stage2_all(kvm);
++	}
++}
++
+ void kvm_uninit_stage2_mmu(struct kvm *kvm)
  {
--	if (is_protected_kvm_enabled())
-+	if (kvm_vm_hyp_is_distrusting(vcpu->kvm))
- 		return -EOPNOTSUPP;
- 	if (!kvm_vcpu_initialized(vcpu))
- 		return -ENOEXEC;
-diff --git a/arch/arm64/kvm/ptdump.c b/arch/arm64/kvm/ptdump.c
-index 9f0aebacea5b..ec3acbefa1be 100644
---- a/arch/arm64/kvm/ptdump.c
-+++ b/arch/arm64/kvm/ptdump.c
-@@ -321,8 +321,8 @@ void kvm_nested_s2_ptdump_create_debugfs(struct kvm_s2_mmu *mmu, int idx)
+-	kvm_free_stage2_pgd(&kvm->arch.mmu);
++	if (kvm_realm_is_created(kvm))
++		kvm_realm_uninit_stage2(&kvm->arch.mmu);
++	else
++		kvm_free_stage2_pgd(&kvm->arch.mmu);
+ 	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+ }
  
- void kvm_s2_ptdump_create_debugfs(struct kvm *kvm)
- {
--	/* pKVM handles the page-tables in the hypervisor */
--	if (is_protected_kvm_enabled())
-+	/* Protected VMs have stage-2 tables outside the host's access. */
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		return;
+diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+index ee16f5364b9a..f176ea9184d7 100644
+--- a/arch/arm64/kvm/rmi.c
++++ b/arch/arm64/kvm/rmi.c
+@@ -102,6 +102,30 @@ static long realm_rtt_create(struct realm *realm,
+ 	return rmi_rtt_create(realm->rd_phys, phys, addr, level);
+ }
  
- 	debugfs_create_file("stage2_page_tables", 0400, kvm->debugfs_dentry,
++/*
++ * realm_rtt_destroy - Destroy an RTT at @level for @addr.
++ *
++ * Returns - Result of the RMI_RTT_DESTROY call, and:
++ * @rtt_granule:	RTT granule, if the RTT was destroyed.
++ * @next_addr:		IPA corresponding to the next possible valid entry we
++ *			can target
++ */
++static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
++			      int level, phys_addr_t *rtt_granule,
++			      unsigned long *next_addr)
++{
++	unsigned long out_rtt;
++	long ret;
++
++	ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
++			      &out_rtt, next_addr);
++
++	if (ret == RMI_SUCCESS)
++		*rtt_granule = out_rtt;
++
++	return ret;
++}
++
+ static int realm_create_rtt_levels(struct realm *realm,
+ 				   unsigned long ipa,
+ 				   int level,
+@@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
+ 	return ret;
+ }
+ 
++static int realm_destroy_rtt_level(struct realm *realm, int level,
++				   unsigned long start, unsigned long end)
++{
++	ssize_t map_size;
++	unsigned long addr, next_addr;
++
++	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
++		return -EINVAL;
++
++	map_size = kvm_granule_size(level - 1);
++	if (WARN_ON(!IS_ALIGNED(start, map_size)))
++		return -EINVAL;
++
++	for (addr = start; addr < end; addr = next_addr) {
++		phys_addr_t rtt_granule;
++		long ret;
++		unsigned long align_addr = ALIGN(addr, map_size);
++
++		next_addr = ALIGN(addr + 1, map_size);
++
++		if (next_addr > end || align_addr != addr) {
++			/*
++			 * The target range is smaller than what this level
++			 * covers, recurse deeper.
++			 */
++			ret = realm_destroy_rtt_level(realm,
++						      level + 1,
++						      addr,
++						      min(next_addr, end));
++			if (ret)
++				return ret;
++			continue;
++		}
++
++		ret = realm_rtt_destroy(realm, addr, level,
++					&rtt_granule, &next_addr);
++		if (ret < 0)
++			return ret;
++
++		switch (RMI_RESULT_STATUS(ret)) {
++		case RMI_SUCCESS:
++			free_rtt(rtt_granule);
++			break;
++		case RMI_ERROR_RTT:
++			if (next_addr > addr) {
++				/* Missing RTT, skip */
++				break;
++			}
++			/*
++			 * We destroy the RTT range for the full IPA
++			 * space, after everything is unmapped. Also we
++			 * descend down only if we cannot destroy a
++			 * top level RTT. Thus RMM must be able to walk
++			 * to the requested level. e.g., a block mapping
++			 * exists at L1 or L2.
++			 */
++			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
++				return -EBUSY;
++			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
++				return -EBUSY;
++
++			/*
++			 * The table has active entries in it, recurse deeper
++			 * and destroy the RTTs.
++			 */
++			next_addr = ALIGN(addr + 1, map_size);
++			ret = realm_destroy_rtt_level(realm,
++						      level + 1,
++						      addr,
++						      next_addr);
++			if (ret)
++				return ret;
++			/*
++			 * Now that the child RTTs are destroyed,
++			 * retry at this level.
++			 */
++			next_addr = addr;
++			break;
++		default:
++			WARN_ON(1);
++			return -ENXIO;
++		}
++	}
++
++	return 0;
++}
++
++static int realm_destroy_rtts(struct kvm *kvm)
++{
++	struct realm *realm = &kvm->arch.realm;
++	unsigned int ia_bits = realm->ia_bits;
++
++	lockdep_assert_held(&kvm->arch.config_lock);
++	if (WARN_ON_ONCE(!realm->stage2_unmapped))
++		return -EINVAL;
++
++	/* Root RTTs remain until after the RD has been destroyed. */
++	return realm_destroy_rtt_level(realm, realm->start_level + 1,
++				       0, 1UL << ia_bits);
++}
++
++void kvm_realm_unmap_stage2_all(struct kvm *kvm)
++{
++	struct realm *realm = &kvm->arch.realm;
++
++	lockdep_assert_held(&kvm->arch.config_lock);
++
++	if (realm->stage2_unmapped)
++		return;
++
++	write_lock(&kvm->mmu_lock);
++	kvm_realm_unmap_range_filter(kvm, 0,
++				     BIT(realm->ia_bits - 1), true,
++				     KVM_FILTER_PRIVATE);
++	write_unlock(&kvm->mmu_lock);
++
++	realm->stage2_unmapped = true;
++}
++
+ static int realm_unmap_cache_topup(struct kvm *kvm,
+ 				   struct kvm_mmu_memory_cache *mc,
+ 				   unsigned int needed, bool *lock_dropped)
+@@ -352,14 +495,32 @@ void kvm_destroy_realm(struct kvm *kvm)
+ 	struct realm *realm = &kvm->arch.realm;
+ 	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+ 
++	/*
++	 * Serialize final Realm destruction with Realm creation and stage-2 unmapping,
++	 * which also access Realm state under config_lock.
++	 */
++	guard(mutex)(&kvm->arch.config_lock);
++
+ 	if (!kvm_realm_is_created(kvm))
+ 		goto out_free_sro;
+ 
+ 	kvm_set_realm_state(kvm, REALM_STATE_DYING);
+ 
++	/*
++	 * REALM_DESTROY requires the realm to be non-live: all RECs must have
++	 * been destroyed and the root RTTs must be empty. Unmap protected IPAs
++	 * and destroy any non-root RTTs before tearing down the RD. The root
++	 * RTT pages are still owned by the RMM at this point, so keep the KVM
++	 * pgtable alive until after REALM_DESTROY and undelegation.
++	 */
++	kvm_realm_unmap_stage2_all(kvm);
++
+ 	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
+ 		goto out_free_sro;
+ 
++	if (WARN_ON(realm_destroy_rtts(kvm)))
++		goto out_free_sro;
++
+ 	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
+ 		goto out_free_sro;
+ 	rmi_free_delegated_page(realm->rd_phys);
+@@ -370,6 +531,9 @@ void kvm_destroy_realm(struct kvm *kvm)
+ 
+ 	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
+ 
++	/* Now that the realm is destroyed, free the entry-level RTTs. */
++	kvm_free_stage2_pgd(&kvm->arch.mmu);
++
+ out_free_sro:
+ 	kfree(realm->sro);
+ 	realm->sro = NULL;
 -- 
 2.43.0
 
