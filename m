@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F043606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BE7606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=It9o8Kbt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mNnUiB1p;
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=KRjtoyI6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,68 +14,79 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=; b=It9o8KbtZeoNqs/mCZUwSZTT8J
-	zlOYIklAdLykFwI7P+yVheMcVxjuFka+NeHXK8ArEfoYFq0K6Eot/H7AYU0RrDri5DpINVxJ0B7rH
-	f/8tx2JALqxth2CocYjNY4PjSh2jvrKn2SYTdx9NvkRucKd+/VHEpyFGqC2kLmhoTVN3nTOAteChC
-	oAgdUS+bdMqT2QI+r6qBmhZNNEvBopB1hKT+OsSST8VQlnEZ0hfHShWCbYV9VK0IbGdAAdaonpgKV
-	bH2yDpUwmmbD5PwB3SZDeoDM8i7X1yZHia1oos/8DEE34QqMSau9p8ejVli0JzX/PmCqxI4Zlh5h5
-	yeOVvnng==;
+	bh=TCep6vRdhBauonk+acS32ihYZ53/qIj5yx2NKBJ3WQY=; b=mNnUiB1pf0sc8cp5z16F3KipLt
+	40TqUCuctAud3S4PX7duHytmeNwBrbWb9mQ5cnJgWBEiDOquZANFh0ko5GPu0NW2SCmhgcF75ZuTz
+	LDsF5bScCQ6rIgIcP4IMdtkEwdzzzpBdWNpDF3XChbix+OBrAt2fDRibXoUnURBwj7poSsJ875kEL
+	Zl1Q/pf13IJy8GiKYB8hejO0pRsKzz2G/xOO8ztXUrgQUKepaKbZRaLdDDezL4iv5AccKgnT40z+D
+	KXP1cyFMX1+l4ynXDVwL5+JppSHlcPAu9LwfnGQ4ffLXnU6NutpIk2tXI5XdMHRnK6KccmzmTMssi
+	ylS0aHIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTfp-00000000TVt-0Na3;
-	Fri, 04 Dec 2026 13:50:05 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZRPq-000000009C0-2h7f;
+	Fri, 04 Dec 2026 11:25:26 +0000
+Received: from esa7.hc1455-7.c3s2.iphmx.com ([139.138.61.252])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTfl-00000000TUO-14kX;
-	Fri, 04 Dec 2026 13:50:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ACFFD43896;
-	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9421F00897;
-	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796392200;
-	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OP77ZnhTbuRnkrxZAt3945B6E0w1+LbnILaaKhLJFkVt2/im+ep0Fb5e6ss5BWIa5
-	 wA0K0/KXWC0kfIC61tA79x9UAl02FHfl4stEScCawz/lzdOWyDUgFlLDXT2UyzyM9t
-	 BzlpyVV740e8rwgeml/4Mbc3/EPHvQgJ9Nk7qncCKRN3OB7QEE2OsLiEOZdmFDvvBR
-	 Lx27m9ukma5RVeOFd9yZ3Y4+vXDR8P9EH1TraaCvkefEo+wIY5htZ2xefx3B5i6VFf
-	 pAKuie23G2QYykBSnf8QdSEhNUAx+MSVgRHQeIF2qPK7hn9AAHXZiHqF56t7AUt9sB
-	 SHewZIjlR2WHQ==
-Date: Fri, 4 Dec 2026 07:49:58 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Cc: Han Gao <gaohan@iscas.ac.cn>, linux-kernel@vger.kernel.org,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	dri-devel@lists.freedesktop.org, Robert Foss <rfoss@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	David Airlie <airlied@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	linux-rockchip@lists.infradead.org,
-	Maxime Ripard <mripard@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
-	Jonas Karlman <jonas@kwiboo.se>, Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Icneowy Zheng <uwu@icenowy.me>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH v3 1/2] dt-bindings: display: bridge: document TH1520
- MIPI DSI controller
-Message-ID: <179639219814.2771467.17084084710525058323.robh@kernel.org>
-References: <20261124-th1520-dw-mipi-dsi-v3-0-ffcf2d87971b@iscas.ac.cn>
- <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
+	id 1xZRPg-000000009AA-1wOh
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 11:25:25 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796383516; x=1827919516;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=n413w2omktDViKeuzwtx1oPXZgW4DN8U8VXQvt4xBkg=;
+  b=KRjtoyI6n4EJImsW94RSV2QsX/6Gu9fpB3k1YcQJ4qvOUY6nwYVUQSE/
+   TccuueEjnAwG/grE4229AkRARHQ21VkoQPJ3/MzcJv5yudAiCjA4UHwpQ
+   2Q+Xo+M72zI96hNNUiH1pTn51moaB7oH08VfwdEWqhNmesycf8AiAjGpz
+   z/Vh9vzMa7nG5XB6u+vJRwqnBcbvWJQddWVSCFxyzaoy98yGsLJgeJf17
+   LPW2kXDZkZBdweAc1j9oNivc6OazKxjKS70AbA/a3Jf3Xnupcbl6FBK/B
+   lOqtTt7+6BCp531vWjX26ZqiBnOqZXbDRkom0GaBGqr2uQCTPXTQYxbL+
+   A==;
+X-CSE-ConnectionGUID: psqPkQQ4SXiNd2+yL5fDqg==
+X-CSE-MsgGUID: NAylBIj2Q7CCuTb9HyGKtg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="243140637"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
+   d="scan'208";a="243140637"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa7.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 20:25:13 +0900
+Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 019371002810
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 11:25:14 +0000 (UTC)
+Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id B5F5E8D82AE
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 11:25:13 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.40.253])
+	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 4DA6D1800656;
+	Fri,  4 Dec 2026 11:25:08 +0000 (UTC)
+Date: Fri, 4 Dec 2026 20:25:05 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, catalin.marinas@arm.com, 
+	will@kernel.org, sudeep.holla@arm.com, maz@kernel.org, aneesh.kumar@kernel.org, 
+	gshan@redhat.com, jonathan.cameron@oss.qualcomm.com, kvmarm@lists.linux.dev, 
+	oupton@kernel.org, linux-coco@lists.linux.dev, alpergun@google.com, 
+	sdonthineni@nvidia.com, lpieralisi@kernel.org
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Message-ID: <axKhzXOwZKl_hnwM@FCCLS0092175.localdomain>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
+In-Reply-To: <9894b893-3911-4cb3-9ff5-3bcecca020ab@arm.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_032523_770894_298BB536 
+X-CRM114-Status: GOOD (  31.96  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,19 +105,119 @@ X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On Tue, 24 Nov 2026 15:56:02 +0800, Icenowy Zheng wrote:
-> T-Head TH1520 SoC contains two DesignWare MIPI DSI host controllers.
+On 12/04 09:57, Steven Price wrote:
+> On 03/12/2026 19:05, Suzuki K Poulose wrote:
+> > Right now, we configure and activate the RMM at boot. This is not ideal
+> > if there are no users for it (e.g, KVM is not enabled in CCA mode with
+> > kvm-arm.mode=rmm). This disables useful features, like kexec reboot and
+> > hibernation. Delay the RMM activation and leave it to a user (KVM or
+> > PCI TSM which may use RMM as the TSM for IDE setup). Use an rmm_mutex
+> > to serialize the activation requests.
+> > 
+> > Suggested-by: Catalin Marinas <catalin.marinas@arm.com>
+> > Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> > ---
+> >  drivers/firmware/arm_rmm/rmi.c | 68 ++++++++++++++++++++++++++--------
+> >  include/linux/arm-rmi-cmds.h   |  1 +
+> >  2 files changed, 54 insertions(+), 15 deletions(-)
+> > 
+> > diff --git a/drivers/firmware/arm_rmm/rmi.c b/drivers/firmware/arm_rmm/rmi.c
+> > index 77255a90e0a6..8e53d4ff9ade 100644
+> > --- a/drivers/firmware/arm_rmm/rmi.c
+> > +++ b/drivers/firmware/arm_rmm/rmi.c
+> > @@ -15,9 +15,12 @@
+> >  
+> >  /* RMM v2.0 defines RmiFeatureRegister0 to RmiFeatureRegister4. */
+> >  static unsigned long rmi_feat_reg_cache[5] __ro_after_init;
+> > +static bool rmm_ready_for_activation;
+> >  static bool arm64_rmm_active;
+> >  static bool arm64_rmi_is_available;
+> >  
+> > +static DEFINE_MUTEX(rmm_mutex);
+> > +
+> >  /* is_rmm_active: Returns if the RMM is ACTIVE */
+> >  bool is_rmm_active(void)
+> >  {
+> > @@ -804,7 +807,7 @@ static int rmi_rmm_config_set(unsigned long cfg_ptr)
+> >  	return regs.a0;
+> >  }
+> >  
+> > -static int rmi_configure(void)
+> > +static int __init rmi_configure(void)
+> >  {
+> >  	unsigned long granule_feature;
+> >  	unsigned long granule_size;
+> > @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+> >  	return register_memory_notifier(&rmi_memory_nb);
+> >  }
+> >  
+> > -static int __init arm64_init_rmi(void)
+> > +static int rmm_do_activate(void)
+> >  {
+> >  	int ret;
+> >  
+> > -	/* If we can't agree on the RMI ABI version, don't proceed further */
+> > -	ret = rmi_check_version();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_read_features();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> > -	ret = rmi_configure();
+> > -	if (ret)
+> > -		return ret;
+> > -
+> >  	/* Activate the RMM */
+> >  	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+> >  	if (!sro)
+> > @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+> >  	/* Mark the RMM is usable */
+> >  	WRITE_ONCE(arm64_rmi_is_available, true);
+> >  	pr_info("RMI configured\n");
+> > +	return 0;
+> > +}
+> > +
+> > +
+> > +/*
+> > + * rmm_activate - Activate the RMM if it is usable.
+> > + *
+> > + * Returns 0 on success. i.e., when the RMM has been activated (or is already
+> > + * ACTIVE).
+> > + */
+> > +int rmm_activate(void)
+> > +{
+> > +	int ret;
+> > +
+> > +	guard(mutex)(&rmm_mutex);
+> > +
+> > +	if (!READ_ONCE(rmm_ready_for_activation))
+> > +		return -ENXIO;
+> > +	if (READ_ONCE(arm64_rmi_is_available))
+> > +		return 0;
+> > +	if (READ_ONCE(arm64_rmm_active))
+> > +		return -ENXIO;
 > 
-> Add a binding document for them, referencing the common dw-mipi-dsi
-> binding file.
+> Since we've now got the rmm_mutex, why do we need these READ_ONCE() calls?
 > 
-> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-> ---
->  .../display/bridge/thead,th1520-dw-mipi-dsi.yaml   | 103 +++++++++++++++++++++
->  1 file changed, 103 insertions(+)
+>  * rmm_ready_for_activation is used only in this function and
+> arm64_init_rmi() both of which hold rmm_mutex. The write also doesn't
+> use WRITE_ONCE() which makes this look extra dodgy.
 > 
+>  * The other two have some minor justification because we have the
+> functions is_rmm_active()/is_rmi_available() which use READ_ONCE() and
+> hence pair with WRITE_ONCE() when setting. Although AFAICT those
+> WRITE_ONCE() calls are protected by rmm_mutex (they are set in the
+> rmm_do_active() call below), so there's no actual need for the
+> READ_ONCE() here. My preference would be to switch to the helpers rather
+> than encode the READ_ONCE here.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+nit:
+KVM now checks the return value of rmm_activate() rather than calling
+is_rmi_available(). Are there any other callers planned? If not, could
+we drop the exported accessor?
 
+Thanks,
+Kohei
 
