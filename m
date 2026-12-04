@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C0A606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37731606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hxjX3joj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABw48zUS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qmKlF9aA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4GTGaJx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,62 +14,63 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=70DIhahmYrixMPtw6VOesnLxh5Hy4yWpnfFN6SCGZ1I=; b=hxjX3joj8TK/HK6zMKWkSg30S7
-	6zpHC4GxViunr1rt+b2km1khfx0BJD9IlLbh+fqf7nPZLI0UQg/HBlM247c7EEQ6DZF8eXA3s/07q
-	prG0a/5dtMmGgwY3shUhUjC+n/8FDZ3Gzzpz4Cr3XnCtyWpkU1fjIieEhlf1iFIEz/8RTeqRz9Szo
-	9jl962tp8rAZ/ojSWPFVYwIVpT6sLBuMPMsCbruWAGjzlKVtVhmYvSA5uADEx3z5c+J1zahKC1229
-	P4hXzB5OZgCqe87zIN0sJkHCSNBAGKcBq1ybB8uuGUhiNnEf5pplqKA34DAnWIxeYXeHQ01J48uac
-	kxmuKeLw==;
+	bh=We/P3+pyJ7hEHTXG7rj1csLHRFaiMqCGUBVHvtQ6kbw=; b=qmKlF9aA4aQZSmrOoAPDHkyX38
+	rlTku5TKf/J4HePxJ58Y7kwsuqFWAL/4Ryi8A01jp9CEhAeNYyK9XajsNVL3mbeXQzPkP6JfM36fn
+	+kde+isXXVmumCfR5Dsm9/DCAum/n+rPTUHnfgbs4silIZ2j9RvDazS+0DXnD6vwH3lQM0G+9EeTM
+	EnIIUJ50AUn/utL+Ub0+OxkAId28pFxq0mJjhbSQZp1wRTncYuV81zMYdexOlIdKArkV3cmoMOmgm
+	It/ye8HZ8tmO3+3VRoyjok6ZqLeoS8yFc+eXc3viXcvf4H+XYPY1jCJjr5J5WrMwgMTW3Di0yQ676
+	1LwjshqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGuq-0000000GDNc-0J3z;
-	Fri, 04 Dec 2026 00:12:44 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZGx2-0000000GDa8-3iBR;
+	Fri, 04 Dec 2026 00:15:01 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGug-0000000GDNA-3MoX;
-	Fri, 04 Dec 2026 00:12:36 +0000
+	id 1xZGwy-0000000GDZN-0K2s;
+	Fri, 04 Dec 2026 00:14:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8C5A94221B;
-	Fri,  4 Dec 2026 00:12:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C261F000CE;
-	Fri,  4 Dec 2026 00:12:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3DE2C612F3;
+	Fri,  4 Dec 2026 00:14:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1DE51F000C2;
+	Fri,  4 Dec 2026 00:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343154;
-	bh=70DIhahmYrixMPtw6VOesnLxh5Hy4yWpnfFN6SCGZ1I=;
+	s=k20260515; t=1796343295;
+	bh=We/P3+pyJ7hEHTXG7rj1csLHRFaiMqCGUBVHvtQ6kbw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ABw48zUSHTSDsFSrN1OgaZEW0Y2HLDBAPlZOGDckq6jP57N669PzMc7rAoMrea3Qr
-	 bkp3w4bM/Q3SL/iZnORyF2CzM8Slz7vOauixfq92XRkkf2A27aHWr7lLv/vXNgGgd1
-	 CFeY3K4OPm8BBFEXyndZXYxsmMWiGSknZZXHwi75q3D1qlNZPCeNrmqyPVurrnWea5
-	 JQDgsbd2SXxJF0OaxjuESAYbuNCQFLV7GnbZmt7c8/LLRBt6ObkPb29OdX1weOL3Hk
-	 A2BNQMvK2AoBgNtH42E1YwqngAaqJKhob1BaJJklLWT7kHSuUafb9NguZJuArak5rd
-	 3tjW5YIr25/8A==
-Date: Thu, 3 Dec 2026 18:12:32 -0600
+	b=h4GTGaJxilvMI1JISB1yI5Q28qDBupGyGGWOg+ULc6o/eu28jO7clJsRI2I0qGZ9A
+	 gELQCwLmGjG3awjK63QDMnzsFY5iERRH/fj0+ae0r68M52W3T/0ZEnLY1NJdXw26y+
+	 Q/l29r4EeYR3MHofRd/pUl7i5R0lnyi5Q29dvaKufwOFnia6/Qs32xvYLCFKU1VuOB
+	 jAvM/CDSJvRoUPB3l9jdZVjqT1RWSFvM+Ri+KhCLov2yPd/Fhy2vK3gaqkHpjG/dCW
+	 hDWOLUDXzRPfbayX6apAb6rmaQFycb9YWMNOFWa9zCBSa1be+04oIKsB0F2T1/YYOR
+	 Ku1SpHFc6mnqQ==
+Date: Thu, 3 Dec 2026 18:14:52 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
 To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Maxime Ripard <mripard@kernel.org>, dmaengine@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>, Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>, Ray Jui <rjui@broadcom.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	devicetree@vger.kernel.org, Stefan Wahren <wahrenst@gmx.net>,
-	linux-rpi-kernel@lists.infradead.org,
-	Saenz Julienne <nsaenz@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+Cc: Phil Elwell <phil@raspberrypi.com>, dmaengine@vger.kernel.org,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	Dom Cobley <popcornmix@gmail.com>, Stefan Wahren <wahrenst@gmx.net>,
 	linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>, linux-kernel@vger.kernel.org,
+	Scott Branden <sbranden@broadcom.com>, Ray Jui <rjui@broadcom.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Subject: Re: [PATCH v4 06/28] dt-bindings: dma: brcm,bcm2835-dma: Allow the
- generic dma-channel-mask
-Message-ID: <179634315162.1888419.9687349120575223163.robh@kernel.org>
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Saenz Julienne <nsaenz@kernel.org>
+Subject: Re: [PATCH v4 21/28] dt-bindings: dma: brcm,bcm2835-dma: Add BCM2711
+ 40-bit DMA
+Message-ID: <179634329146.1906126.9804544773992784867.robh@kernel.org>
 References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-7-andrea.porta@suse.com>
+ <20261127122236.4976-22-andrea.porta@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-7-andrea.porta@suse.com>
+In-Reply-To: <20261127122236.4976-22-andrea.porta@suse.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,18 +90,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 27 Nov 2026 13:21:56 +0100, Andrea della Porta wrote:
-> The available channels are currently described by the vendor specific
-> brcm,dma-channel-mask property, while the generic dma-channel-mask
-> property from dma-common.yaml carries exactly the same information.
-> Allow the generic property and mark the vendor one as deprecated,
-> requiring at least one of them, so that device trees can provide both
-> for compatibility with older kernels.
+On Fri, 27 Nov 2026 13:22:11 +0100, Andrea della Porta wrote:
+> On BCM2711 the last four channels of the DMA block (11 to 14) have a
+> different programming model allowing them to address 40 bits, and are
+> described by a separate node with their own compatible. Each of them
+> has a dedicated interrupt.
+> 
+> Constrain the interrupt names, whose numbering refers to the whole DMA
+> block also for nodes describing a subset of the channels, and require
+> them for the new compatible.
 > 
 > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
 > ---
->  .../devicetree/bindings/dma/brcm,bcm2835-dma.yaml  | 14 ++++++++++++--
->  1 file changed, 12 insertions(+), 2 deletions(-)
+>  .../bindings/dma/brcm,bcm2835-dma.yaml        | 47 ++++++++++++++++++-
+>  1 file changed, 45 insertions(+), 2 deletions(-)
 > 
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
