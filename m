@@ -2,85 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A410D606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:37:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D7B606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LQ2UXRDz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nZQgO0Hr;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=zaJ9T5TI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y8LM3h2b;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NucSqN0u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QUGEItSBguKQ7lu3wEOfliXO5fqLcCHaQW4TkGmciHI=; b=LQ2UXRDzHuZqR+R/PcC5l9U+lk
-	EPxnbvokk9evgrf8wFKXm5DV0+vM+rnhyBu7E95CMVdkEB/Al/HTZ+e2MBTWPGuy+O9ZyDB1zWDCy
-	dBJ93OOp60Qkh5YBw5PDSCMeIEUE37Ig18SG8y9Zy39tRNxtutMplNhD1YaCNiEz+MlpYK/rvt6UL
-	cRo+SIkRtXqKM7Xu32/5PC6uhXyP7WIxx+cD4uJ4t9dHDSdTWe+KqFJvmzn1GVUfdfL4fxo4BreB5
-	0l7jMOC140SKSrPM4n62np9AOpBsTCg1Ufs5VlExAxQf022KU0lMf0rqlTGeJpjbJI4fX9eRcQpoy
-	CqcztqYg==;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=y8LM3h2buUDqUuXzYAcodYhpdv
+	4X4kd/rYJhjNVe+C3ZsP0Z8yL022SUIwh5wlhWXBdWsac0nxKLT14jc8akK6WVB6C9IJ5BVocdIe2
+	gP03yiJ1mDE2eU8KyOwRTGOv82g8svF4JX/b51A8GKez9SZ+o5DhuL0YpPwN5An9+Iyi3fYyz1ggQ
+	kYZ5ffI5HFsOnItVwISZd2maGUzb3NiE6O+F+DiZYz0ItSxP7jNpRGmU7CddwAa/20se++s/MxVcO
+	NTs+DnCZtPv+C/j+t5b12IlmJWz1qUagjqIxmJ9UvVxlCV/OGTAB/8XDMU6C2eZxmISEhmHuzxX2x
+	DHbxGCvw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSW9-00000000ILE-2d4b;
-	Fri, 04 Dec 2026 12:36:28 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZSXq-00000000IjG-2Crq;
+	Fri, 04 Dec 2026 12:37:46 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSW4-00000000IHZ-3T3t;
-	Fri, 04 Dec 2026 12:35:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Type:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=QUGEItSBguKQ7lu3wEOfliXO5fqLcCHaQW4TkGmciHI=; b=nZQgO0HraTSWZM/KQPfhy6HH4z
-	Ot3GcDQnE5mNMUE2rCVZtBQTM0gZTz73UVUCrMIIFEUd019WseSkqt9gl+LLGGLvuV5SBQ7jdKcCD
-	hyg7rcTTwjCYQTcjgm2xyhYBVTR4WHNX1EWVG33oK/7iR2z8YDAfhShbYXG6zn1LWR1sD03MrdEDH
-	WWs3eYwEVzFhuHKGB1+EbscSGtoCvEZEinxEb5tIKhKTs+vjp+OfJSOkvwtwsbmH/st7eNVz6TOI9
-	+uoRydGtT7O/wB8SUWGPa+k5ljy2Yws7PsUVEjS8rnvSWx2q1b3fWPyiPXFZLiXK1prOVo9IJB2zN
-	S0B+bJ/Q==;
-Received: from mail.simonwunderlich.de ([23.88.38.48])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSW1-0000000EOFM-2RAO;
-	Fri, 04 Dec 2026 12:35:55 +0000
-Received: by mail.simonwunderlich.de (Postfix) id 1DA55FA004;
-	Fri, 04 Dec 2026 13:35:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796387749;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QUGEItSBguKQ7lu3wEOfliXO5fqLcCHaQW4TkGmciHI=;
-	b=zaJ9T5TIVe1J+mrobzfOjb8wUvPaKMbihjQOZhZzI2vNb5omvtaGs5sf4iUEgZ7yBZ3JDB
-	m0Z5AuL26A+9ZP+o3AtdzrMk2Vl0c91fMJFowFhHR8XfpOOZ/OJ3uSfgKqgMDGtoBQ+7Vn
-	4+hKmcn/vUhfxkVnUsNjluVwhhoR29X8ntKERa+qBmDbAZ22MkMAf00xNS1EVUHz5MPrPS
-	JWo1SDyZlUBT1FaDF2Qc4rIKIpdtYfXXB0SW4PA24+0FwhC6he0+RPVDurspgM/IlIoqWQ
-	sH8OMmO7b1my7SaGksRauiYEZcOpVtIW/nYQr32lhYXjMyjWoZ5IwUZjuz8LmA==
-From: Sven Eckelmann <se@simonwunderlich.de>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- sw@simonwunderlich.de, Harshal Gohel <hg@simonwunderlich.de>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Subject: Re: [PATCH RFC mt76-next] wifi: mt76: mt7996: support spectrum scan / IQ
- capture
-Date: Fri, 04 Dec 2026 13:35:43 +0100
-Message-ID: <7816043.MhkbZ0Pkbq@ripper>
-In-Reply-To: <20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de>
-References: <20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de>
+	id 1xZSXP-00000000Ico-1EsJ
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 12:37:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DAFCF40B37;
+	Fri,  4 Dec 2026 12:37:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC951F00931;
+	Fri,  4 Dec 2026 12:37:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796387838;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NucSqN0urodGpDD9YkPdfSla3itLxkRAGVJ2tGKUYbeX6U8gfCK4ivpBOgOvb+sLF
+	 jdzHGLpTosFwmXyK+/MHm9RCa2M74btMa4m0c4SZGYFBDDVpSB38XhBwMIYcr0iG9V
+	 EC9V9DUbrx5rwipfjyg0tjs8qJaGa2gAyPC2+Qs+s4V1joKZNtCtTiK1KyCBaBUL6z
+	 s8e9PIByP/Loehm2BxGLEal6qZYfiBpeAqleSPKeDzDbC/Pzzw+ireH6/FxdSPmsbH
+	 bbQMqv9dF4pBwKxUDEMz4uvqgIWxgEKELpzaqlszbhv6qxnEkQZpBa1YgIcglaE7if
+	 uDd8DcJ1hxeOg==
+From: netdev-bot+sinfo@kernel.org
+To: Daniel Machon <daniel.machon@microchip.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>, UNGLinuxDriver@microchip.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Kees Cook <kees+treewide@kernel.org>
+Subject: Re: [PATCH net-next] net: sparx5/lan969x: hold mact_lock while using
+ a MAC table entry
+Date: Fri, 04 Dec 2026 12:37:17 +0000
+Message-ID: <179638783768.3305.5743915267181279892@kernel.org>
+In-Reply-To: <20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56@microchip.com>
+References: <20261204-sparx5-mact-entry-lock-v1-1-2a438292ba56@microchip.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart3473357.VLH7GnMWUR";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_123553_559592_EBFD2E8F 
-X-CRM114-Status: GOOD (  15.42  )
-X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,67 +80,30 @@ X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---nextPart3473357.VLH7GnMWUR
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <se@simonwunderlich.de>
-Date: Fri, 04 Dec 2026 13:35:43 +0100
-Message-ID: <7816043.MhkbZ0Pkbq@ripper>
-MIME-Version: 1.0
+Hi!
 
-On Friday, 4 December 2026 11:55:27 CET Benjamin Koerner wrote:
-> +static u16 mt7996_spectrum_gain_db(u8 gain)
-> +{
-> +       const u16 gain_db[] = { 1, 55, 47, 39 };
-> +
-> +       if (gain < ARRAY_SIZE(gain_db))
-> +               return gain_db[gain];
-> +
-> +       return 1;
-> +}
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-This hardware supports more gains. We already discussed that we might to add 
-them too. But here a specific idea from Simon:
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-The gains are most likely hardware specific. And it is a little bit awkward to 
-remember which name belongs to which gain. It might therefore be a good idea 
-to have a read-only file "gains_available" (like the scaling governor) which 
-shows which gains can be selected. And then the user can then write these 
-values to gain file. Either the actual dB value from this list or the alias. 
-But the aliases high/medium/low can of course also be dropped when this would 
-not be appropriate. If it is not one from the list then the write will be 
-rejected with an -EINVAL.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-And maybe we disallow "auto" because then the samples are returned with a 
-random gain (which we don't know and don't get reported).
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-The list could then for example look like this:
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-55 (high)
-47 (medium)
-39 (low)
-31
-23
-15
-5
-
-Regards,
-	Sven
---nextPart3473357.VLH7GnMWUR
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxKznwAKCRBND3cr0xT1
-y/jyAQDHl8+0wjlK039LFu5b+uaNYSg5ODGtGFDssxmTlMAjSwEAi9S51Qj4gmi7
-IUlOY6TCeNuNy9hu5lVxIMKD7U5+/QM=
-=XuTX
------END PGP SIGNATURE-----
-
---nextPart3473357.VLH7GnMWUR--
-
-
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
