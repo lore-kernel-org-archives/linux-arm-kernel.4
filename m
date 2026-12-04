@@ -2,44 +2,45 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3DC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9416606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EUi73dxv;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Cy3BPXE6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4/K3Kf4J;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tbeUxGiS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ko8lvx9iBpSZmP0j38SKozzd9w2AQptPse2OS8afBgI=; b=EUi73dxvXDNFU0
-	nUVLdEp+PTKLIxYhnqVpHyoEhTMAlrAkM8rqFoSgnMwLoP9B1GecmY801kAYrIqm210OPIdjcLwi7
-	ZnkYHKd9ihUMgiWTwurIybciBYkaKnmjQ6Qbq3m3MqWJwFFcYkln+GmyvaliqNadutf3Wbj328JsS
-	RmvLVtzYVm5XQgEsWmN7NWddgdsRgTG9oG8CBMaIEO1J0gXuMybGr55EvLAdUUGHeb/m/3Jz7Vj42
-	5VStG4ZpPcxochgT3hfruOBTjDVcAGXfuewjq7Rum02oUMk30TnqEIOB5lVqCEA0FBQJz4kjJB5gz
-	SSItYW+1+oaFihU6rGBA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=q0n75DOSMSzUZmURDmSXgeeMi+N5neriIhCY8HAAulQ=; b=4/K3Kf4JcoV36DAI/v/KcahM4D
+	kQFZ5iHlMpAW9dvuNTgss+mTWiu3vQB5dJKXlerkW53k0IzdoLB/ywJSyf8sSB7sLyAlA+c5Sq3P/
+	TZCVGQpsTxr95DJ1RC/RlOaoDf6tdQEihVnV3t0UyDdFwae4uU8dEOTwZ+IEbypmAmWRSyZ8EeipE
+	VUeyVHoheG10W2QwTqDzkRVidzksZi+ZDnG5eIWZdZL2TPgYNuqLaAQbIqGnzxgffcdOGgyNcBxg7
+	S104HHfY5G1RJtqbZQC5SuDXQQTBnMAD33FXH1zLC0dR+AFCLvVPV/HmE+ooJmnofyH2d9KqMkfdE
+	A1NKbRMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQqx-000000002Ld-3QS5;
+	id 1xZQqx-000000002LZ-2tSJ;
 	Fri, 04 Dec 2026 10:49:23 +0000
-Received: from out-167.mta1.migadu.com ([2001:41d0:203:375::a7] helo=mta1.migadu.com)
+Received: from out-91.mta0.migadu.com ([2001:41d0:1004:224b::5b] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQqv-000000002KV-29dJ
+	id 1xZQqu-000000002KN-1ged
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 10:49:22 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=0r71yIMFELZ+bjucGw5kCmqL/DV7rnqeuA+oN1g9JRg=;
+DKIM-Signature: a=rsa-sha256; bh=DiU30XldxAlntVbIIeFJ+OmbxiJQ/0BVsmmfGhohUik=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796381359; v=1; x=1796986159;
- b=Cy3BPXE6tDboAmvlTCjZOSiqwaDrbZ94M+B5fo8DRV8oxjXWLaxb5tmdUfNIF1wj30oXv7sP
- O9teuvYCDFlQzWH2OFM+q05gr/7T29ggOH3VIjhswkZebSHwacZJVe012Wdp8n3NKIc1LoJYXIf
- 7qb9wtSnSR78eZKcmGR6ne44=
+ t=1796381356; v=1; x=1796986156;
+ b=tbeUxGiSO437IPo+otw3FxVxqrfWpJlXYovbgIrtBKwrqLLCgzRmuppDl3fCb0bAP4XNpLaK
+ DYIpllWdu1o22XypyZFBXc+LkywVXtH0ZbO8YZsDaepxcpXREs2ofMFglsL6jAUcRVBxrSI1Vi4
+ 7Mz9bEuBcEINJvPrPFfg5AQg=
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id e5479770fc74a4a5;
-	Fri, 04 Dec 2026 10:49:19 +0000
-X-Mizu-Trace-ID: e5479770fc74a4a5
+Received: by smtp.migadu.com with ESMTPS id bec7d48b4780af29;
+	Fri, 04 Dec 2026 10:49:16 +0000
+X-Mizu-Trace-ID: bec7d48b4780af29
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -61,18 +62,17 @@ Cc: kvmarm@lists.linux.dev,
 	Shuah Khan <shuah@kernel.org>,
 	James Clark <james.clark@linaro.org>,
 	Fuad Tabba <tabba@google.com>
-Subject: [PATCH 1/2] KVM: arm64: Don't copy the PMU registers between the host and hyp vCPU
-Date: Fri,  4 Dec 2026 10:49:10 +0000
-Message-ID: <20261204104911.2797512-2-fuad.tabba@linux.dev>
+Subject: [PATCH 0/2] KVM: arm64: Fix PMU counter overflows for non-protected guests in pKVM
+Date: Fri,  4 Dec 2026 10:49:09 +0000
+Message-ID: <20261204104911.2797512-1-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204104911.2797512-1-fuad.tabba@linux.dev>
-References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_024921_692317_747EFFFE 
-X-CRM114-Status: GOOD (  12.18  )
+X-CRM114-CacheID: sfid-20261204_024920_645799_63116AAF 
+X-CRM114-Status: UNSURE (   9.43  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,64 +84,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The host emulates the PMU of a non-protected guest in pKVM, and EL2
-doesn't access the guest's PMU registers in the hyp vCPU. Lazy state
-sync copies them anyway.
+Hi folks,
 
-Since commit 8ee90ca40b10c ("KVM: arm64: Pass the PMU events to the hyp
-vCPU of non-protected guests") the guest's counters count, and the perf
-overflow handler sets an overflowing counter's bit in the host's copy of
-PMOVSSET_EL0 before the host has synced the guest's state. The next sync
-overwrites it with the hyp vCPU's stale copy, so the guest takes no
-overflow interrupt, or takes it with the overflow bit clear.
+A non-protected guest in pKVM loses PMU counter overflows. When a
+counter overflows, the host sets the counter's bit in its copy of
+PMOVSSET_EL0, and the next lazy state sync overwrites that copy with the
+hyp vCPU's stale one. The guest then takes no overflow interrupt, or
+takes it with the overflow bit clear. Patch 1 leaves the PMU registers
+out of the sync.
 
-Leave the PMU registers out of the copy, like we do for the timer
-registers.
+I went through the other writes the host makes without first syncing
+the guest's state, and they only touch the timer registers, which the
+sync already skips.
 
-Fixes: 734dc8c01c838 ("KVM: arm64: Implement lazy vCPU state sync for non-protected guests")
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
- arch/arm64/kvm/hyp/nvhe/hyp-main.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Patch 2 adds a test case for counter overflow to vpmu_counter_access,
+which fails in pKVM without the fix and passes with it in pKVM, nVHE,
+VHE and NV. On a host with more than one PMU type, the test needs
+James's fix [1].
 
-diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-index 0c023ee0cf42a..2d0401a94246b 100644
---- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-+++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
-@@ -627,7 +627,7 @@ static void __copy_vcpu_state(const struct kvm_vcpu *from_vcpu,
- 	to_vcpu->arch.ctxt.fp_regs	= from_vcpu->arch.ctxt.fp_regs;
- 
- 	/*
--	 * Copy the sysregs, but don't mess with the timer state which
-+	 * Copy the sysregs, but don't mess with the timer and PMU state which
- 	 * is directly handled by EL1 and is expected to be preserved.
- 	 * enum vcpu_sysreg is sparse: VNCR-mapped registers take values
- 	 * derived from their VNCR page offset, so the timer registers do
-@@ -640,6 +640,16 @@ static void __copy_vcpu_state(const struct kvm_vcpu *from_vcpu,
- 		case CNTV_CTL_EL0:
- 		case CNTP_CVAL_EL0:
- 		case CNTP_CTL_EL0:
-+		case PMCR_EL0:
-+		case PMSELR_EL0:
-+		case PMEVCNTR0_EL0 ... PMEVCNTR30_EL0:
-+		case PMCCNTR_EL0:
-+		case PMEVTYPER0_EL0 ... PMEVTYPER30_EL0:
-+		case PMCCFILTR_EL0:
-+		case PMCNTENSET_EL0:
-+		case PMINTENSET_EL1:
-+		case PMOVSSET_EL0:
-+		case PMUSERENR_EL0:
- 			continue;
- 		}
- 		to_vcpu->arch.ctxt.sys_regs[i] = from_vcpu->arch.ctxt.sys_regs[i];
+Based on Linux 7.4-rc5 (fe6ff8d5d675c; also applies to kvmarm/fixes
+012e4bc01e339).
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org/
+
+Fuad Tabba (2):
+  KVM: arm64: Don't copy the PMU registers between the host and hyp vCPU
+  KVM: arm64: selftests: Test PMU counter overflow in
+    vpmu_counter_access
+
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c            |  12 +-
+ .../selftests/kvm/arm64/vpmu_counter_access.c | 214 +++++++++++++++++-
+ 2 files changed, 224 insertions(+), 2 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
 2.47.3
 
