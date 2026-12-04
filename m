@@ -2,62 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD4C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47258606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mWIzrq8A;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=lNZmLmkB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sdJNLDsD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nXqcpYiS;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Pu+tqwWV;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=FiXo5bgF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=L0aGZ4Fso3870MXqX0Efn+lHPPoTGBz8PKP3XNBU+WQ=; b=mWIzrq8AKLPpUM
-	LPZi39gjbu6kBoxa1CdVFIhVX03wI1PiJvo8N7IMQFf+rCh4xyhz5WrDtLt61PTLRWs/jo7I4A80Z
-	0o/9hw/Rsf0ss6NjgRk9td6v/A8osk2hLM/LEjZnG2RWkZMbx1YgAVc9GdVXHXEk5orTkGER+QVyE
-	4dmhhHWeA4SaW6s1pyIIPIAlGgC0xL0UKNgRht/3P/Pa4QmPt6dXS87CN2JJgiQnSF9Jfo3qE7fFC
-	lfZpp6Y3s/LsG3oP+4p8Nb0rbeHgbO7DH45UQI9vZKGnfhDFBlWDRIWeCXC3IDPdsgKLf3rPMo5hm
-	Bv56zfObKriKJoARxMYg==;
+	List-Owner; bh=F+ET2vfkBj+K8Or5+/M3VT/lYmlDSCbRsvYIMkuHGAA=; b=nXqcpYiSnfY7YO
+	v3eVoenFX7/CDTw+2SL0PtAf26K8NXM2Kn4JqcyEDuLOugU//VNn9UOmY1gaXt9QbzyvqDzQ8cWQ9
+	4SAnap/FZtliV+K6psO1VhkWzev9SyWRCzAgxB1lXXP/3UqnDX+pWwX1So0e6M84yDZ7y1XC9ukqv
+	b3AwaVRFWVXno9NvpV6j/Aa+Y4vN9S4Nx21YU4bngT0x/KlZNWTtdcB98EBkpkZd9Ju/r4pQ2v2Fg
+	cPpICwU4aaG/sCPkYZrjAf5jdc6neOUzr6hgVIDoqiNMlghPJ6TfaGo76oVXVxfSFVU9D0rihwO5g
+	/MwtOeCFvuJ9D4u7ie/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNmc-0000000Gx9G-0X3T;
-	Fri, 04 Dec 2026 07:32:42 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xZNmb-0000000Gx7A-1VV9;
+	Fri, 04 Dec 2026 07:32:41 +0000
+Received: from galois.linutronix.de ([193.142.43.55])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNkp-0000000Gwpz-0AA8;
-	Fri, 04 Dec 2026 07:31:30 +0000
+	id 1xZNkq-0000000Gwq4-0B0f;
+	Fri, 04 Dec 2026 07:31:25 +0000
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796369449;
+	s=2020; t=1796369450;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=L0aGZ4Fso3870MXqX0Efn+lHPPoTGBz8PKP3XNBU+WQ=;
-	b=lNZmLmkB9nSxbZNeFrYHKQG4lD7GX0cSzdou+shIcwCx9N9jn6LncSiSnWunbt3oJRfLDw
-	G5k8bDkL0Gsa6Ss+Qe8hvgGpzYKmxao/LX6lnQiLxqqjTl0khhGhdwRcvRfLEdPIBjRktC
-	ZysADIOLL7eKCpJH1YhG00GlHBf/YGssSbd5Awn8fXcQrZ0yaOuE72CoKxqDiQUGQ6CR0O
-	kCZpAfPxC+tdhOvzy3XKel968pJLxsRC7K+9Tk08Jivr/ypUTraL6MtXnUGLHrqlwcFir5
-	7Hsy3K4SNc5DNTVADErUkw2Zcs+DieacRHeFqbCXlmTKB4I50euGz5o7JnaY9w==
+	bh=F+ET2vfkBj+K8Or5+/M3VT/lYmlDSCbRsvYIMkuHGAA=;
+	b=Pu+tqwWVe7WE8U8QwI+xQADpO37GDAAT+O7ugSLCDdqC07N3CndpHYpZ9Vfac86Ks1gV3u
+	4BLPEos5DXZyiL4C6zPTFgdQH0Lh911naZkTmXqpGWCGzZWSxhyodvfXFixdBYk7jwqEcR
+	GS+OR3CFEmPoKVwqKpyrVspM0fwsiFHRZqaaH0OuJ4VIbzfGYqVa2QdKT88Pc8PyASF41M
+	9VBmNNFLCRqOEZ165vbaKuCzkKMf3GvxcJzq4rs8u/p4mhj/8QTa+YvATRHCFVbAq2Ozv1
+	31qKNx0TXkRbmdW3swl80iv28xYMlLkPsoaEuWDOhtmTL3xQMBwLDklLz1ICPA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796369449;
+	s=2020e; t=1796369450;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=L0aGZ4Fso3870MXqX0Efn+lHPPoTGBz8PKP3XNBU+WQ=;
-	b=sdJNLDsDB2neCBenccDIhQ9XYGxaryhqBoS8SfM1YELa5L8aaA+lDozYWdqOXLGvaqwm+p
-	WqPTKAgg9d/OJgCg==
-Date: Fri, 04 Dec 2026 08:30:29 +0100
-Subject: [PATCH 2/9] arm64/vdso: Directly include the generic vDSO
+	bh=F+ET2vfkBj+K8Or5+/M3VT/lYmlDSCbRsvYIMkuHGAA=;
+	b=FiXo5bgFE3yWMTEjUajqg6j1PORldx10MPus73+oCrCYFxkKsJrRutw/2Xmtbxp9iEyeow
+	AAZXNLl/09lXexCQ==
+Date: Fri, 04 Dec 2026 08:30:31 +0100
+Subject: [PATCH 4/9] LoongArch: vDSO: Directly include the generic vDSO
  implementations
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-vdso-generic-include-v1-2-8f4ed31bfbbd@linutronix.de>
+Message-Id: <20261204-vdso-generic-include-v1-4-8f4ed31bfbbd@linutronix.de>
 References: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
 In-Reply-To: <20261204-vdso-generic-include-v1-0-8f4ed31bfbbd@linutronix.de>
 To: Thomas Gleixner <tglx@kernel.org>, Andy Lutomirski <luto@kernel.org>, 
@@ -67,16 +67,16 @@ Cc: linux-csky@vger.kernel.org, linux-kernel@vger.kernel.org,
  linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, 
  linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=3195;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369447; l=2054;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=TmZxgfp85eUyCPXrgd/WTq83PKEDLMiFmJdPM41y5Fw=;
- b=ZRXgacTK48Te7Fjyj5UzpuRd7X6ZqUOXa3Cs0Z8BVFFkQeZYk1gceL1OQR3gboBOpALIfA8kr
- TvSkPPnlZ93BZJblQNtKDD1h3sbfg+PpMEaB0DcGZmuOLTBKSubwnOa
+ bh=liUdTD3LeIWDg9uYZteMpzTzYtMli2R6jkA62MhZML8=;
+ b=tg7QCJHnrPAJWlq64fErqBkPSVzwiyfIYxHjqM2zZ3mANSxXrddWoBTYJ5YD+krVOCtjFdw81
+ UP7bpKbtQuwAchYQjybzT0hsaioDnc9S0Jwm1Z5RPt38er6cuKNr9Sp
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_233113_583120_0333E6A0 
-X-CRM114-Status: UNSURE (   8.35  )
+X-CRM114-CacheID: sfid-20261203_233113_574209_389C1D17 
+X-CRM114-Status: UNSURE (   7.36  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -104,20 +104,18 @@ Directly include the .c files instead.
 
 Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
- arch/arm64/kernel/vdso/Makefile          | 8 --------
- arch/arm64/kernel/vdso/vgetrandom.c      | 2 ++
- arch/arm64/kernel/vdso/vgettimeofday.c   | 2 ++
- arch/arm64/kernel/vdso32/Makefile        | 4 ----
- arch/arm64/kernel/vdso32/vgettimeofday.c | 2 ++
- 5 files changed, 6 insertions(+), 12 deletions(-)
+ arch/loongarch/vdso/Makefile        | 8 --------
+ arch/loongarch/vdso/vgetrandom.c    | 2 ++
+ arch/loongarch/vdso/vgettimeofday.c | 2 ++
+ 3 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm64/kernel/vdso/Makefile b/arch/arm64/kernel/vdso/Makefile
-index f6619e1cb2ce..b119f08a14da 100644
---- a/arch/arm64/kernel/vdso/Makefile
-+++ b/arch/arm64/kernel/vdso/Makefile
-@@ -49,14 +49,6 @@ CFLAGS_REMOVE_vgetrandom.o = $(CC_FLAGS_REMOVE_VDSO)
- CFLAGS_vgettimeofday.o = $(CC_FLAGS_ADD_VDSO)
- CFLAGS_vgetrandom.o = $(CC_FLAGS_ADD_VDSO)
+diff --git a/arch/loongarch/vdso/Makefile b/arch/loongarch/vdso/Makefile
+index 0b84892d084b..7244c6b157a4 100644
+--- a/arch/loongarch/vdso/Makefile
++++ b/arch/loongarch/vdso/Makefile
+@@ -34,14 +34,6 @@ cflags-vdso := $(ccflags-vdso) \
+ aflags-vdso := $(ccflags-vdso) \
+ 	-D__ASSEMBLY__ -Wa,-gdwarf-2
  
 -ifneq ($(c-gettimeofday-y),)
 -  CFLAGS_vgettimeofday.o += -include $(c-gettimeofday-y)
@@ -127,63 +125,35 @@ index f6619e1cb2ce..b119f08a14da 100644
 -  CFLAGS_vgetrandom.o += -include $(c-getrandom-y)
 -endif
 -
- targets += vdso.lds
- CPPFLAGS_vdso.lds += -P -C -U$(ARCH)
- 
-diff --git a/arch/arm64/kernel/vdso/vgetrandom.c b/arch/arm64/kernel/vdso/vgetrandom.c
-index 832fe195292b..e77f45e1fa1d 100644
---- a/arch/arm64/kernel/vdso/vgetrandom.c
-+++ b/arch/arm64/kernel/vdso/vgetrandom.c
-@@ -2,6 +2,8 @@
- 
- #include <uapi/asm-generic/errno.h>
- 
-+#include "../../../../lib/vdso/getrandom.c"
-+
- typeof(__cvdso_getrandom) __kernel_getrandom;
- 
- ssize_t __kernel_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
-diff --git a/arch/arm64/kernel/vdso/vgettimeofday.c b/arch/arm64/kernel/vdso/vgettimeofday.c
-index 9941c5b04f15..090e6a45751d 100644
---- a/arch/arm64/kernel/vdso/vgettimeofday.c
-+++ b/arch/arm64/kernel/vdso/vgettimeofday.c
-@@ -6,6 +6,8 @@
-  *
+ # VDSO linker flags.
+ ldflags-y := -Bsymbolic --no-undefined -soname=linux-vdso.so.1 \
+ 	$(filter -E%,$(KBUILD_CFLAGS)) -shared --build-id --eh-frame-hdr -T
+diff --git a/arch/loongarch/vdso/vgetrandom.c b/arch/loongarch/vdso/vgetrandom.c
+index d5f258ac4a36..e72cdde0b8db 100644
+--- a/arch/loongarch/vdso/vgetrandom.c
++++ b/arch/loongarch/vdso/vgetrandom.c
+@@ -4,6 +4,8 @@
   */
+ #include <linux/types.h>
  
-+#include "../../../../lib/vdso/gettimeofday.c"
++#include "../../../lib/vdso/getrandom.c"
 +
- int __kernel_clock_gettime(clockid_t clock, struct __kernel_timespec *ts);
- int __kernel_gettimeofday(struct __kernel_old_timeval *tv, struct timezone *tz);
- int __kernel_clock_getres(clockid_t clock_id, struct __kernel_timespec *res);
-diff --git a/arch/arm64/kernel/vdso32/Makefile b/arch/arm64/kernel/vdso32/Makefile
-index 00efdc5d2354..f521d5e4b5cd 100644
---- a/arch/arm64/kernel/vdso32/Makefile
-+++ b/arch/arm64/kernel/vdso32/Makefile
-@@ -95,10 +95,6 @@ hostprogs := $(munge)
- c-obj-vdso := note.o
- c-obj-vdso-gettimeofday := vgettimeofday.o
- 
--ifneq ($(c-gettimeofday-y),)
--VDSO_CFLAGS_gettimeofday_o += -include $(c-gettimeofday-y)
--endif
--
- VDSO_CFLAGS_REMOVE_vgettimeofday.o = $(CC_FLAGS_FTRACE) -Os
- 
- # Build rules
-diff --git a/arch/arm64/kernel/vdso32/vgettimeofday.c b/arch/arm64/kernel/vdso32/vgettimeofday.c
-index 12d0255cc2cf..1e3f141f0fd4 100644
---- a/arch/arm64/kernel/vdso32/vgettimeofday.c
-+++ b/arch/arm64/kernel/vdso32/vgettimeofday.c
-@@ -8,6 +8,8 @@
- #define BUILD_VDSO32_64
+ ssize_t __vdso_getrandom(void *buffer, size_t len, unsigned int flags, void *opaque_state, size_t opaque_len)
+ {
+ 	return __cvdso_getrandom(buffer, len, flags, opaque_state, opaque_len);
+diff --git a/arch/loongarch/vdso/vgettimeofday.c b/arch/loongarch/vdso/vgettimeofday.c
+index 0885c1f3a89d..250d188b65af 100644
+--- a/arch/loongarch/vdso/vgettimeofday.c
++++ b/arch/loongarch/vdso/vgettimeofday.c
+@@ -7,6 +7,8 @@
+ #include <linux/types.h>
  #include <vdso/gettime.h>
  
-+#include "../../../../lib/vdso/gettimeofday.c"
++#include "../../../lib/vdso/gettimeofday.c"
 +
- #ifdef CONFIG_COMPAT_32BIT_TIME
- int __vdso_clock_gettime(clockid_t clock,
- 			 struct old_timespec32 *ts)
+ int __vdso_clock_gettime(clockid_t clock, struct __kernel_timespec *ts)
+ {
+ 	return __cvdso_clock_gettime(clock, ts);
 
 -- 
 2.56.1
