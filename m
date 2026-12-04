@@ -2,50 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66943606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D00606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QJKC7pA/;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=tDoVe+HE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gpJpBVuU;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PBVZkPWy;
+	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=qmeAdf1I
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:
 	Message-Id:Date:Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:
 	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WFDFCXSBUfzAcrmB9IwTLlqBBTqofzrYmEenVg5yHWA=; b=QJKC7pA/2+Lns5
-	Yg8LQCfMHNsl/GQ1Kn6fbFmRgchxyb0CYmlIowmLqpYuOjdGDhZOmOg1UWeNK96tqhmlXoX/kAP0Y
-	FM4P4SmL9lnCIvfgmmqFkoNPSkNe022ysSQ/er9MPNtVZD5D/z49opMU3KLFCWzils3enp3XcbvSD
-	Z9ZGrkpwJ4HdIKIOGLWwAkLA0dxVieeJNhHQhftpHi7OEfBEAtxTyERcZA5gQXa/0DRpx6nrFTn0h
-	j/CM2GiRwDXhkw/knObdI0DqD7pjtauU1Z/HFU0hFx1Q0Aw9KvD5Zbl8r4VHupfzXbM2rSItz7F3G
-	Zaoxdc+cwidTQdQRTa5w==;
+	List-Owner; bh=au+n+/YsqqjXM9RH5oxhe/9z0bvoIcND9LmxWsKfd38=; b=gpJpBVuUR8YLd0
+	jn8jMsoE5o01usCOCR9dG30anjjRpzi4qz+EcXcr/VQ6UjOu8jrEOsnyOIUmbn8++/HoWVFFTmQog
+	ThcE+46InZAZaAWsDsSpnTYeEVGDCcHj+A4VXsCtaPnrATkUwMaWmmvXpAdNTnaczetreV3TBipCv
+	arX7f0wOWt5FR/Ir1odj7fCBBoKzT7RBhvCoh6BQGj3kH6TjAJa314HRb/O1mbymTctQgDtGu9vDP
+	EuMRvbwWsAvrgSFjBuxuiCd+AbvyV/kegZmcqfRURdxCA2PaCtVWCEfiXJBgVDDhEFQz7c5Cl3O36
+	02dL8kIKaJmYfxPFAJ5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzm-0000000GEPb-2yd5;
-	Fri, 04 Dec 2026 00:17:50 +0000
-Received: from out-10.mta1.migadu.com ([95.215.58.10] helo=mta1.migadu.com)
+	id 1xZH01-0000000GEZ9-0yM8;
+	Fri, 04 Dec 2026 00:18:05 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzV-0000000GE6c-2kPS
+	id 1xZGzk-0000000GEMS-2YuO
+	for linux-arm-kernel@bombadil.infradead.org;
+	Fri, 04 Dec 2026 00:17:50 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=References:In-Reply-To:Message-Id:Date
+	:Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:Subject:From:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=au+n+/YsqqjXM9RH5oxhe/9z0bvoIcND9LmxWsKfd38=; b=PBVZkPWyvRQN03Y//7Nva0aICs
+	ffPMnv/RXaEwnbLyhIdfCgUxUY0Z5eK3KV8KK99mRTIu45xuU2MLbjERyaygns5Tgz3U/u/nTL6HZ
+	la2rFH5kb0gwmfOzRNoxAvslx8qutO1L04DSqWaIy/unz32Ks6P9qYSOtVxRp/6bz8E8osal+DRBN
+	Mu7i1QT4V3+68bDpC54Ri69DAM2pOqlg8sYazCKrpzxizV9gGME1JTcuq7LYyEkhtDc8FE96fXhNO
+	WE6NUlXXZDLJKep4pXstJniqmTMKmfMOVl7d5QVcIug+mU8TSPUPcSlvRHgJSTxjkYfbAqNFEmXW+
+	iIVhAzCA==;
+Received: from out-130.mta0.migadu.com ([2001:41d0:1004:224b::82] helo=mta0.migadu.com)
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZGzg-0000000Dmgx-0Xza
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 00:17:46 +0000
+	Fri, 04 Dec 2026 00:17:47 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=yFAPeB+5AFkm0K4xbtFSnTSjDK5EnnzKR0ke9yqXooY=;
+DKIM-Signature: a=rsa-sha256; bh=zyuby3buE3YpVUuVZzkZac0YYLmQp9ovXqqhH857DLI=;
  c=simple/simple; d=cressey.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343451; v=1; x=1796948251;
- b=tDoVe+HEYbvGJY2AZweySbz7DPTLQrNvSO+uvrdLKAJ/4fHAT6BCB1MWjQQi6HKsatyhS7o7
- d43ciGlfJVHMu+daRDjIYws48cVP+3+zrmULjSfGZAzsOMtBr2wcfAcw1VQ5wLMsNpOn6TpVZiY
- upjowFDjBwJFMeBoeHPMkVfdT2oWcgLDimDxdoQfs1Y277bCSeT4MXfRn4cVANiW0KLyYQJKrK8
- eeBQ4f2D5AOuYQBtHa+Cwy4r7ugcmNqi45Qxw6NM/pXK9N807FRiyOtekFz+Vu+3aHwqBHSwSYn
- PNKXFDD/DGm+qFvIIjhPkRs8cMBeH4G2cGiGUZX4YffiQ==
+ t=1796343460; v=1; x=1796948260;
+ b=qmeAdf1Ix8ZhnqPYK1UFru2xRChQCoz1Qq0HZwKBbyjhgkaAp/UU7z6XAik4lGRooqBFaMTB
+ cO4TYiOW08SSyd5npG1emDiV01cuvbjxiKwHxZmOpeYfg92/pStEZH47PCg2JcOwhVMuARPeHaq
+ HklfdS0CVXpIHLPVvwjNWqy4VUMPtplZmpypwkYmCJ592zKWZMyfLH+lSIdQkkwJzz+QqzX8lFC
+ 1Fc2Mq9M/5u5R/ADqmGMpX+qZlzPTnvoNQjOZW4DxW4BfDOJ8ivEtI4P4eqtA2V1qn0IMaLUOiQ
+ KijXPClsBwolE1gaabyatrOKe/Xo0cHnfXmkK0rwyWTOA==
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id b10ec1d39e9f9b4c;
-	Fri, 04 Dec 2026 00:17:31 +0000
-X-Mizu-Trace-ID: b10ec1d39e9f9b4c
+Received: by smtp.migadu.com with ESMTPS id a02a8daa7a84db39;
+	Fri, 04 Dec 2026 00:17:40 +0000
+X-Mizu-Trace-ID: a02a8daa7a84db39
 X-Migadu-Flow: FLOW_OUT
 From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 06/11] clk: clocking-wizard: Assign .num before accessing
- .hws
+Subject: [PATCH 07/11] clk: clps711x: Assign .num before accessing .hws
 To: Junhui Liu <junhui.liu@pigmoral.tech>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
  Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
@@ -69,14 +84,14 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:44 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-6-2b0e4e8d9ea6@cressey.dev>
+Date: Thu, 03 Dec 2026 16:15:45 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-7-2b0e4e8d9ea6@cressey.dev>
 In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_161737_055342_938844FA 
-X-CRM114-Status: GOOD (  10.90  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_001744_323063_9B8DB1A1 
+X-CRM114-Status: GOOD (  11.23  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,45 +110,43 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-hws[] is annotated with __counted_by(num), but
-clk_wzrd_register_output_clocks() fills it before clk_wzrd_probe() sets
-num. The count is still zero with Clang 20 and 21, where
-devm_kzalloc_flex() does not set it, and on v6.13 to v7.3, which use
-devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS reports
-the accesses and CONFIG_UBSAN_TRAP makes the first one trap during
-probe. Nodes with xlnx,static-config do not reach this code.
+hws[] is annotated with __counted_by(num), but clps711x_clk_init_dt()
+fills it before it sets num. The count is still zero with Clang 20 and
+21, where kzalloc_flex() does not set it, and on v6.6 to v6.19, which
+use kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS reports
+the accesses and CONFIG_UBSAN_TRAP makes the first one trap during boot.
 
 Set num right after the allocation.
 
 Found by an LLM-assisted check of __counted_by users.
 
-Fixes: bb487924b161 ("clk: clocking-wizard: use newer clk_hw API")
+Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ben Cressey <ben@cressey.dev>
 ---
- drivers/clk/xilinx/clk-xlnx-clock-wizard.c | 2 +-
+ drivers/clk/clk-clps711x.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-index 9f8830b40122a..d1e9b11da2011 100644
---- a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-+++ b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-@@ -1302,6 +1302,7 @@ static int clk_wzrd_probe(struct platform_device *pdev)
- 				     nr_outputs);
- 	if (!clk_wzrd)
- 		return -ENOMEM;
-+	clk_wzrd->clk_data.num = nr_outputs;
- 	platform_set_drvdata(pdev, clk_wzrd);
+diff --git a/drivers/clk/clk-clps711x.c b/drivers/clk/clk-clps711x.c
+index 27a57a9b3cb34..e2185b3daac99 100644
+--- a/drivers/clk/clk-clps711x.c
++++ b/drivers/clk/clk-clps711x.c
+@@ -57,6 +57,7 @@ static void __init clps711x_clk_init_dt(struct device_node *np)
+ 				    CLPS711X_CLK_MAX);
+ 	BUG_ON(!clps711x_clk);
  
- 	clk_wzrd->base = devm_platform_ioremap_resource(pdev, 0);
-@@ -1337,7 +1338,6 @@ static int clk_wzrd_probe(struct platform_device *pdev)
- 		if (ret)
- 			return ret;
++	clps711x_clk->clk_data.num = CLPS711X_CLK_MAX;
+ 	spin_lock_init(&clps711x_clk->lock);
  
--		clk_wzrd->clk_data.num = nr_outputs;
- 		ret = devm_of_clk_add_hw_provider(&pdev->dev, of_clk_hw_onecell_get,
- 						  &clk_wzrd->clk_data);
- 		if (ret) {
+ 	/* Read PLL multiplier value and sanity check */
+@@ -139,7 +140,6 @@ static void __init clps711x_clk_init_dt(struct device_node *np)
+ 			pr_err("clk %i: register failed with %ld\n",
+ 			       tmp, PTR_ERR(clps711x_clk->clk_data.hws[tmp]));
+ 
+-	clps711x_clk->clk_data.num = CLPS711X_CLK_MAX;
+ 	of_clk_add_hw_provider(np, of_clk_hw_onecell_get,
+ 			       &clps711x_clk->clk_data);
+ }
 
 -- 
 2.56.0
