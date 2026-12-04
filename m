@@ -2,54 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B038606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:58:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD46606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kXirod5d;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R/2aphqg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dSGa5Qyv;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vzdZjekK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0lQtKj0BH55yij3lkpnISqr0pOTCbsmHs012jxsTvJo=; b=kXirod5dfx84pJ
-	ka67DJJvcH0w9jQvZm1YI5HEbo+33CcelQG0sQaQqFnBbMJ2xv94j2t96iN816ImPr1r89vUfXwZB
-	3RMGJP/sksHpauScmJqiW9ySTkQ8lkVKkKQHJZu7BBgsb3O3q76Mxcj0HWlIYA8dI2H/Q0Vg3zjQc
-	18GfqKLgCsm4d5GDabX2MkCEQsY/3qTlEcwWKVHGoMqizne6WcxEutaMKUjAuLuIyd++NbVReFCXG
-	yono4L+F/PWXbttlmHXUltmi2UszKOLZyjwESC9iUWlAwRi1fJj+QORqFHJQE/h9JGHtIxnDGmJQC
-	9Ax1YEND1iMv+XILPOfw==;
+	List-Owner; bh=/0Vk3bWAjoEmtCfUgFCuaQaEkgOFYT1LLLyRH37KMo4=; b=dSGa5QyvcmSdK7
+	hLbPg7Ve9x9bjgwZVhR9ArpnIhjL2q4d2xfMFDy7spd8MNadVS2XDaPnr2b6YzV960yCdtOIIR4/R
+	StGM9fLF+yyDbSiGZRCylZj7HLgF0kngINpTe8zMS8b1VGzMHUJpU7NQmCc1enPQeZFFnfGeSzbFr
+	xdCfTe32mnSewuGh2jLnzN0XiCdWj/fTrBPHASn1/0RcBVau3tpSSxcYERB5uAZh08qx50UEG5wnJ
+	T5Hw7KdEcp4lhQr7+hkm0B0uEZ2XvrAWiVyDIj7fuFfuWWzmL5EvXKm4rB3tZrlXKav/hLBVzdp2m
+	jA+PIgNxbwiE/cC91NMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRvT-00000000CXp-41Db;
-	Fri, 04 Dec 2026 11:58:07 +0000
+	id 1xZRvu-00000000Ci0-1MPx;
+	Fri, 04 Dec 2026 11:58:34 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRvG-00000000CTx-3qUw
+	id 1xZRvc-00000000CbW-2MWx
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:58:04 +0000
+	Fri, 04 Dec 2026 11:58:29 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 207241692;
-	Fri,  4 Dec 2026 03:57:51 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5AE3914BF;
+	Fri,  4 Dec 2026 03:58:12 -0800 (PST)
 Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6DB9A3F632;
-	Fri,  4 Dec 2026 03:57:49 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 944DA3F632;
+	Fri,  4 Dec 2026 03:58:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796385473; bh=Q/JRjwX0Ct9iCjGWOr6HnQD3HDVxVBnIjv1gHGs6hPs=;
+	t=1796385495; bh=spK1zIydsEMG6gP3IYCL9XI/jOWcwlf5bKVVgpqdbW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=R/2aphqg7pwDL25PmarE2qYMejnmy3Q0kFixYGIinuzoOvIaxFQCPBk4vG2DoiFqx
-	 l8zOMsuTuxaFiM8kYYcGrUcS4fVHPvvrOVxJgDmc8mRYd4VdBCMjKRqD2onbmRsnLR
-	 r9gHqo2Er043cD6xn02z+OTH6sW6+555+D+s3aY0=
+	b=vzdZjekKIqR17zjU/A8vesm1s95YGUVQRnh3vkajzgRAsBiEtUpguaT+5dKpmoPKc
+	 TsDzjH1iTgkkA2xMnRxAqKCDU5yNgpoYw16wiPRgHTd6TSeoTtPitl2Xpr/jQwOzx4
+	 ClekRCc4RB8TqifY6Jb6BXZMrs4qWB3OvVpRO16Y=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Cc: Steven Price <steven.price@arm.com>,
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Marc Zyngier <maz@kernel.org>,
 	Will Deacon <will@kernel.org>,
 	James Morse <james.morse@arm.com>,
 	Oliver Upton <oliver.upton@linux.dev>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
@@ -68,10 +67,11 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>,
+	Steven Price <steven.price@arm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: [PATCH v6 03/11] KVM: arm64: Dispatch stage-2 destruction by VM flavor
-Date: Fri,  4 Dec 2026 11:57:10 +0000
-Message-ID: <20261204115725.45272-4-steven.price@arm.com>
+Subject: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+Date: Fri,  4 Dec 2026 11:57:14 +0000
+Message-ID: <20261204115725.45272-8-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204115725.45272-1-steven.price@arm.com>
 References: <20261204115725.45272-1-steven.price@arm.com>
@@ -79,8 +79,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_035757_331530_4E92ABAE 
-X-CRM114-Status: GOOD (  13.65  )
+X-CRM114-CacheID: sfid-20261204_035819_321022_4D2EBDA5 
+X-CRM114-Status: GOOD (  14.59  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,123 +100,74 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Select the stage-2 destruction functions through the VM's stage-2
-operations. This keeps the native and pKVM paths explicit and lets a
-Realm provide its own destruction callback when Realm stage-2
-operations are registered.
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+The upper half of a Realm's IPA space aliases its lower, protected
+half. Restrict memslots to the lower half so a memslot cannot be
+created in the shared alias.
+
+Keep the existing post-creation move/delete restriction scoped to
+pKVM. Protected VMs, including Realms, continue to reject dirty
+logging and read-only memslots.
+
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Steven Price <steven.price@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
 ---
+Changes since v4:
+- Remove the Realm guest_memfd memslot change restriction; private
+  Realm faults now validate guest_memfd backing and attributes.
+- Split out private-memory support and drop the unused early
+  memslot validation hook.
+
 Changes since v3:
-- Move before basic Realm infrastructure and declare the page-table
-  type for the new callback.
+- Explain the arm64-wide in-place conversion effect and keep the
+  general IPA limit comment.
 
-Changes since v2:
-- New patch in v3; split stage-2 destruction dispatch out of the
-  Realm stage-2 MMU operations patch.
+Changes since v1:
+- Preserve private mappings if KVM invalidates a Realm guest_memfd
+  slot before the prepare hook rejects its deletion.
 ---
- arch/arm64/include/asm/kvm_host.h |  2 ++
- arch/arm64/kvm/mmu.c              | 30 +++++++++++++++++++++++-------
- 2 files changed, 25 insertions(+), 7 deletions(-)
+ arch/arm64/kvm/mmu.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 9d6258b213d1..3ddeddfacd06 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -234,6 +234,7 @@ struct kvm_vcpu_ops {
- 
- struct kvm_gfn_range;
- enum kvm_gfn_range_filter;
-+struct kvm_pgtable;
- struct kvm_s2_fault_desc;
- 
- struct kvm_vm_s2_ops {
-@@ -242,6 +243,7 @@ struct kvm_vm_s2_ops {
- 	int (*vm_flush_remote_tlbs)(struct kvm *kvm);
- 	int (*vm_flush_remote_tlbs_range)(struct kvm *kvm, gfn_t gfn,
- 					  u64 nr_pages);
-+	void (*vm_stage2_destroy)(struct kvm_pgtable *pgt);
- 	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
- 				      phys_addr_t start, u64 size,
- 				      bool may_block,
 diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1c72c7a622b3..df79d7dfb720 100644
+index 37adc20f0042..ce7cea447f58 100644
 --- a/arch/arm64/kvm/mmu.c
 +++ b/arch/arm64/kvm/mmu.c
-@@ -1018,26 +1018,39 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
-  * cond_resched() periodically to prevent hogging the CPU for a long time
-  * and schedule something else, if required.
-  */
--static void stage2_destroy_range(struct kvm_pgtable *pgt, phys_addr_t addr,
--				   phys_addr_t end)
-+static void stage2_destroy_range(struct kvm_pgtable *pgt,
-+				 void (*destroy_range)(struct kvm_pgtable *pgt,
-+						       u64 addr, u64 size))
+@@ -2860,11 +2860,13 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ 				   enum kvm_mr_change change)
  {
-+	u64 addr = 0;
-+	u64 end = BIT(VTCR_EL2_IPA(pgt->mmu->vtcr));
- 	u64 next;
+ 	hva_t hva, reg_end;
++	gfn_t ipa_limit;
+ 	int ret = 0;
  
- 	do {
- 		next = stage2_range_addr_end(addr, end);
--		KVM_PGT_FN(kvm_pgtable_stage2_destroy_range)(pgt, addr,
--							     next - addr);
-+		destroy_range(pgt, addr, next - addr);
- 		if (next != end)
- 			cond_resched();
- 	} while (addr = next, addr != end);
- }
+ 	if (kvm_vm_is_protected(kvm)) {
+ 		/* Cannot modify memslots once a pVM has run. */
+-		if (pkvm_hyp_vm_is_created(kvm) &&
++		if (kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
++		    pkvm_hyp_vm_is_created(kvm) &&
+ 		    (change == KVM_MR_DELETE || change == KVM_MR_MOVE)) {
+ 			return -EPERM;
+ 		}
+@@ -2881,9 +2883,14 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
  
-+static void kvm_vm_stage2_destroy(struct kvm_pgtable *pgt)
-+{
-+	stage2_destroy_range(pgt, kvm_pgtable_stage2_destroy_range);
-+	kvm_pgtable_stage2_destroy_pgd(pgt);
-+}
-+
-+static void pkvm_stage2_destroy(struct kvm_pgtable *pgt)
-+{
-+	stage2_destroy_range(pgt, pkvm_pgtable_stage2_destroy_range);
-+	pkvm_pgtable_stage2_destroy_pgd(pgt);
-+}
-+
- static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
- {
--	unsigned int ia_bits = VTCR_EL2_IPA(pgt->mmu->vtcr);
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
+ 	/*
+ 	 * Prevent userspace from creating a memory region outside of the IPA
+-	 * space addressable by the KVM guest IPA space.
++	 * space addressable by the KVM guest IPA space. Realm shared IPAs alias
++	 * the corresponding private IPAs, so Realm memslots must reside entirely
++	 * in the lower half of that space.
+ 	 */
+-	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
++	ipa_limit = kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT;
++	if (kvm_vm_is_realm(kvm))
++		ipa_limit >>= 1;
++	if (new->base_gfn + new->npages > ipa_limit)
+ 		return -EFAULT;
  
--	stage2_destroy_range(pgt, 0, BIT(ia_bits));
--	KVM_PGT_FN(kvm_pgtable_stage2_destroy_pgd)(pgt);
-+	kvm->arch.vm_s2_ops->vm_stage2_destroy(pgt);
- }
- 
- /**
-@@ -3146,6 +3159,7 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
- }
- 
- static const struct kvm_vm_s2_ops protected_pkvm_vm_s2_ops = {
-+	.vm_stage2_destroy		= pkvm_stage2_destroy,
- 	.vm_flush_remote_tlbs		= pkvm_flush_remote_tlbs,
- 	.vm_flush_remote_tlbs_range	= pkvm_flush_remote_tlbs_range,
- 	.vm_age_gfn			= no_age_gfn,
-@@ -3155,6 +3169,7 @@ static const struct kvm_vm_s2_ops protected_pkvm_vm_s2_ops = {
- };
- 
- static const struct kvm_vm_s2_ops pkvm_vm_s2_ops = {
-+	.vm_stage2_destroy		= pkvm_stage2_destroy,
- 	.vm_flush_remote_tlbs		= pkvm_flush_remote_tlbs,
- 	.vm_flush_remote_tlbs_range	= pkvm_flush_remote_tlbs_range,
- 	.vm_age_gfn			= pkvm_age_gfn,
-@@ -3164,6 +3179,7 @@ static const struct kvm_vm_s2_ops pkvm_vm_s2_ops = {
- };
- 
- static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
-+	.vm_stage2_destroy		= kvm_vm_stage2_destroy,
- 	.vm_flush_remote_tlbs		= kvm_vm_flush_remote_tlbs,
- 	.vm_flush_remote_tlbs_range	= kvm_vm_flush_remote_tlbs_range,
- 	.vm_age_gfn			= kvm_vm_age_gfn,
+ 	/*
 -- 
 2.43.0
 
