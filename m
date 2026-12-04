@@ -2,140 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ED3606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7833F606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kylFvyCj;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nH5992LX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wzrST66s;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kiFu4qtD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=321zN6uJaFoX6lX5gXFNWoGhDSIYgFyBdjkTHnVkixk=; b=kylFvyCjjMcNByCPg0n2tlWMyV
-	heT7A3hdNQameyvMaIt+N+O1DKWYTpdpTf41I/e/4G+P4WbmMSomMSTkJdNlCg+DQpgpwnCe/Vpz2
-	n2hYdkqmq/c1RzLbtFyDbgaGtOmAqKw7R70iuMZ4fRfQ5aSUhO1Gjfn1+MhhUOgIva6wTIsS3ODe6
-	YFhzP9WFMMDRID6yP6P6qkkFEHfr3GUdGfXU9YWQP7iR7yeSK2bhg5n7OLzLEZyPHRvveRgVCkCyh
-	hsxJzbViPkzdzBev0v0VsR2VhaV3rwOG4S9eZC/u/Pc4CCUaETbdNj94+jyC4eNeuHs1aWm+Ugda9
-	r145iqMw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pt1awIak1CU96k7VyflDKFR9Lv1QfBI/uPXp8jEIgQw=; b=wzrST66skHYwPu
+	uQ/597Tlo+3n8HHm6fyJyDjsCBdFc/v5fOXF5eYJUiZwGvyDU/myF/kqwva0UD0cgKm9WbgAS5MKf
+	ZT/dyiIW0cDJl1lMTzlk/fG5KsfovJED8V906Jz4BPQSTGiT5+TML5jnK2ZAJBbGz651Zk71Ov9dX
+	h7PLdrjPGwH9OTMtpvWCuabPwtXATUoaMKB9+FAmqGetdWZE1I18RCDeK/IAo8DIKOa5ZbZcT7ZSN
+	pP56UBaWOe2CO9L7FIRe9ocD6ii7xn89MCWCYfvlK5zOXdk9N92NvHHoTz+9p2PdoFcaRfp0jx5pv
+	5lWeSr5T5jqj6MNuhXgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX3B-000000013mI-20Pd;
-	Fri, 04 Dec 2026 17:26:25 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX2s-000000013jB-3w9e
+	id 1xZWlz-000000010u7-33WP;
+	Fri, 04 Dec 2026 17:08:39 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWj8-000000010jl-0tuJ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:26:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NNWoqpfw2hGUY8sTvPpo/8tyCM/JeATl8UkJWEUC5SeLyfhzuacAUKkGwWww73U1mHQpoWTUhjm0vf1d/RX1XocJ5nX29OauvLcsLtmdxlm+bGqyhzh30bSqTP5fsomKKFHJtcI9OFBKp0hsvnzZQndE6qDoCmukZgMwwVAtu2KTkXfSsLQpTBqt/zuASkjwW534og63FemYol4otBg1jiwK7sbUv9Yat7Mjcv1j6v+AiEaXPznuqRdeSLvCz8imujF00YC6P6wI/EjhTtm+NR0UXIuaGEbsubMi3J2WZLByo895KtPe7kWjdzOaqHVdP6Q6qv3BkwxYPM0cAShlWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=321zN6uJaFoX6lX5gXFNWoGhDSIYgFyBdjkTHnVkixk=;
- b=mhLBOnoc5GkcaJME4T6lCCtbZsfts8a27s1UR8xoiWtRvUE+k/kidI52Ucp+6X5WhChjyPl5VqeyY2oayBpbnPspJyxZyTO+P4UMk4dH7nbbgMMEF14rliCc9IXBilAa/TiWZDD9Tx1Pa6wvb4nQo/PE9a7GQQy+m/AebaA5kNpobCo4AnK0f8FWxZc7e1kiYWC+eOSQrYXyvdWU76r9EwhyKqyO+QVlD5dePE8bqk+Snpjlq8L7jxef676rXXi7bHPY9VuWKdfO4KPPdGIK/ONnrZX1F0QVKpQHymTs2DLBnBm+4xwjYXtjzlZNWeHU6KiSuVHsYL+8SJ6kwsjkiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=321zN6uJaFoX6lX5gXFNWoGhDSIYgFyBdjkTHnVkixk=;
- b=nH5992LXt1JG+vfN3IfblgbQX7s31lc0IGsEAINL8y6Vc3n3zKGmWASYcqdRwIrRehGz3DY5lViCUiMyUGT3P3gbrrzB/WnZR23prJtpH9+qtTjQvKL76fz8ZYiARtEFne7DzQ3Ex0LhGC5ygS8HDveuLvMN4k6puXTRrQQk7zJYWOzsx9deMcvHFSX2yVWni0bAp38v8yKj3aIvuvGJdaUeuEB/59BuzoPRfUe7ULlm0VI0Lju9maDo5mV1AONOUUJufNwugdxjZJ7v/rBS2AZLt73CrWzbQ61idV4b5oHDzORk/TgXKVaBLITnqASTBxt5FTOr6MlLpuxzCZ3ZZA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM0PR04MB703637.eurprd04.prod.outlook.com (2603:10a6:20b:7f4::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 17:25:33 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
- 17:25:33 +0000
-Date: Fri, 4 Dec 2026 11:25:20 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Golla Nagendra <nagendra.golla@amd.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Michael Tretter <m.tretter@pengutronix.de>,
-	Harini Katakam <harini.katakam@amd.com>,
-	Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>, dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, git@amd.com
-Subject: Re: [PATCH v8 3/3] dmaengine: zynqmp_dma: Add per-channel reset
- support
-Message-ID: <axL3gATGwRqWBBHJ@SMW015318>
-References: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
- <20261204-v7_reser_series_adma-v8-3-f160586a3b9c@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-v7_reser_series_adma-v8-3-f160586a3b9c@amd.com>
-X-ClientProxiedBy: PH0PR07CA0061.namprd07.prod.outlook.com
- (2603:10b6:510:f::6) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	Fri, 04 Dec 2026 17:08:07 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DF3B81576;
+	Fri,  4 Dec 2026 09:05:37 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 39BCD3F86F;
+	Fri,  4 Dec 2026 09:05:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796403940; bh=Rkf/J0AUj1+ZY05NoU3BS1K7H1qwHD5SNglzvd+dnQI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=kiFu4qtDi3lsMpmklxM9NEMRWDEQvi88m02CLBRDorE4kHTxTt2/3FeI1auHkO7jU
+	 w7XjRaQwOkIaRs2nJ7U0eTOg5xMCCltbMMzFHu4pfizgEMwyvO4aiA3ncgDbZ7CFaf
+	 zfJuV9Cm2CVA7bBC5+DR9/p3K68VcVajG5Dw9SQE=
+Message-ID: <91e1565e-47a3-42dc-8476-e64eaff1c68b@arm.com>
+Date: Fri, 4 Dec 2026 17:05:31 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB703637:EE_
-X-MS-Office365-Filtering-Correlation-Id: 18e044ee-683d-40c1-fa2c-08df522b99fa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|19092799006|10067099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261022105027099003|261026140227099003|261022075727099003|261021121427099003|261009223027099003|22082099003|4143699003|11063799006|6133799003|18002099003;
-X-Microsoft-Antispam-Message-Info: sB5/ObZ053OPtWBvPXS9Sx8z3LlaqT7VNftPOlzdEuzlQQx3DVMzyyZspe5qhCdv3Gxj4GdFWHY/HE3wzOa9nCrUkz4LoHrbGRAjwzg3axuSmTXgDEoq/kC/G4LVBz+VEulxSX37Sy9P3rI9lHQKNT2JfRV3E38VH7b/M34geHHU9ayVM/bmRWj4vuYYUkCgIHh6pXgDYYtZiD6bLKXzv/Ap1Jw3DWVjOcwTfPpD+Ch4rASqzU6PPTgXLPexAPO9VaDKX0KM/5Z7i1Dv2n7v+bwI0Z5cc+PDmKjhH93FBHq25HPijCp2fcnzTuWbJ+MnOzULiGcYBeqEkBbqB5EoXTVrP4Xpm2gqwmtBKHvN1MhtTwuML41kAnHVhMQ/9gtqJBPBtppEctIbw+I19JPhvePt4TllX/T1hAXwg3fDmbPWqiEOx74P54T9c5Q/uVmcabt7HPVkts+tkCyB4nqBbS500Qs5Hby/co5sSbyYkt8qi97CxqofZiFpTfSgOHTHi0EzXmjmzGrDzPTrxOdfcFYzHYIFHGvcYPdwl2Mc/Rfa+ilP35TU+DvcjMgUB5qNhb1z1vnZQ/XPNvDiojWF+bmr0LyAkcMCT/Xl/wUoi46m3wWFLCJh8B40QyzuCgjUyw6ED49k4toMWhLQlPMeRD0yg6kNMOK/yobJd/VVxDk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(19092799006)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021121427099003)(261009223027099003)(22082099003)(4143699003)(11063799006)(6133799003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/TpZExBysBCF399DaOBZf5aBz2rqp/CpXPrLOK+YHVRlz0I6r/tZ6JAyiCyo?=
- =?us-ascii?Q?7R7W0JG3FO0L2W47/aULbj53kivxR1KDVvR3gdb8fSimRVA7rHPB8YbMn69H?=
- =?us-ascii?Q?iTdsi25B/L0aLPKPE/VLetcgnQ9QKNQQEq1DncgtnHtGUtV8cINjucb28MBm?=
- =?us-ascii?Q?T6vht9YlEgx+bfXEXvux8NPlWqtWqvZyirQy7blFdimxiKFc4OU8VAssnsop?=
- =?us-ascii?Q?WSQy4IB+kmZWTswdWIorGj8a741jmUYYmhD5mFMG1w62AcIsQWaDcBY6say0?=
- =?us-ascii?Q?glGO9HQgWW6OknTmUyBSql8vuWFwK7qcZydsvh7RiD3zG3rjwe03DPJ39iwF?=
- =?us-ascii?Q?XtGaqIDNH36rYI2/XdA6/rDMuSpCVrDprXtkvUJcX2IUsZlkoDH8VjqYRdlE?=
- =?us-ascii?Q?Cybt4My3S8m6k4uHlRxiyGVxn6RCVmPiKpZ68hegsbIblzIQOhG17TMxJzuf?=
- =?us-ascii?Q?Rq6go7japNzP/ghgkjql7e/OX6NTNWzQOJTiNFTfBSKHVNxZ+ilQHVahMYnT?=
- =?us-ascii?Q?isQ7AP0FwAdN7mKZPoPzLJBjYmiv1Oz8t8PB43BsNp0FbMxd0ENn7YYAHzRm?=
- =?us-ascii?Q?d33WcGIHtKc2ay9DVwGlq+IaYHHMaNcHE6yxTvZRuYzTGZmuv5FpmwNFdQjw?=
- =?us-ascii?Q?Xw4fW8bBv0onAAmWKBKiWZe9Mhfd/SGoBPxL1SjCb2OheQSf36NswsKKrvIL?=
- =?us-ascii?Q?QAvvJMc4pUPsu2cOeNB8Uec0ggnxPbdQ1Ld3LssN29upaBKV547QOff8sJZJ?=
- =?us-ascii?Q?ZxULikyd6MCfzhrCz2HiU0puozvqUamDF6LShW9UxbkgsXznPDgLX6XyO2jV?=
- =?us-ascii?Q?Zo68shQm9BqelG03niqT6YNl+OKki0JPK38834fQr3QJ8hPOaqFXj8Er67GC?=
- =?us-ascii?Q?CgXfXvCsciKJla3yf3rJfKH/IGWrWG3xzHU1+kskYpVyRRQUnheL+GZImNiF?=
- =?us-ascii?Q?NiQI/VsTchNy4U1Ow5C0x4cxrWep5isZmZlOwK1KX0BjAAhqs3OowltR9Rzv?=
- =?us-ascii?Q?+oXVQ0qHVmTP0V5WklwyJ8La89i5et10iyBfgLITdH2+MBBuE5v0f7Boo5zb?=
- =?us-ascii?Q?rE0YvkvvFZBQYoG5ZCeL1cSSA+LU3WJvJizfShK6svP41Prc8l8xh2l5ggwp?=
- =?us-ascii?Q?SvJDMyJtz7mpdX4zxEdp+fft58THJ+TbFWxRHN/+rGivfTIvT2HvWAVfY97w?=
- =?us-ascii?Q?3KRFRMfFB0TnHne6ykuUB8aJ9y+2SIbgzmORJG48XNlGdtvE1gmDZ7yIbqhP?=
- =?us-ascii?Q?B8VhO6uIiXQb3o0k31tSChlkUF9gn1JFSQp5pb+90+Ljj5FvEtMYWfzAT+yn?=
- =?us-ascii?Q?kfjBouLyrfgQjx6bUEKmqkiQDtihggvoFv0cSzu/76BMDZP0MuRSt4AVPBRH?=
- =?us-ascii?Q?j2ElSLwc+voIqjJBy6hNP26gEFjflijz9MFPzVT753epS173by1iCM/XuspD?=
- =?us-ascii?Q?Xakxyf5PLld1T91yNJSLxaAdCuPn4sh7MJrpN6+z0/3P2fdbvwgecpJkBxI2?=
- =?us-ascii?Q?hQckqXK/0po9UzwcpvFSBMPM5AuKibygNSY68yRs88GItYREHnnvtFGJEwGX?=
- =?us-ascii?Q?vbsVSba/YBhcNu6K2lyl+9w+P7RaDK2I/KYpwvK/nACyf0r5/aqNTdZ4c1sK?=
- =?us-ascii?Q?pid50li43vDOQ//J3cytsmGf5fHesg3UOuFZLp+/N9u9eluP9zre/Tj0LXXv?=
- =?us-ascii?Q?plceyqRYKAFmvWUcCPPYhmaI5kW748MljzCsZVFQCFj6yUZ8qdOnmxee6spj?=
- =?us-ascii?Q?08IaDKtCISfwXb+13VMrJdBeegeHTvwnD+LZjxcBXV8x0pLmjnSZ?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 18e044ee-683d-40c1-fa2c-08df522b99fa
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:25:33.2610
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: x2/ptAXbBkYIahqTzVYE8FpisW+BTAoQN8f+dnma6ur3o/9AxaYsQrPzaaABboQSu2kKcqCh16B6w5KyNQBIJCowO477aH9V3DOb4Qmyo9y4XHMl2tO/ga+ADEHr3+Rb
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB703637
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 01/11] KVM: arm64: CCA: Introduce Realms
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-2-steven.price@arm.com>
+ <axLkFZHs49b2qF3Z@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <axLkFZHs49b2qF3Z@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_092622_642942_3AB40536 
-X-CRM114-Status: GOOD (  21.34  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261204_090607_815140_7E6714EB 
+X-CRM114-Status: GOOD (  14.77  )
+X-Spam-Note: SpamAssassin invocation failed
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,82 +84,87 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 02:28:20PM +0530, Golla Nagendra wrote:
-> Versal Gen2 and Versal Net expose a dedicated reset line per ZDMA
-> channel. Trigger a reset pulse during probe using
-> device_reset_optional().
->
-> The binding requires resets for Versal Gen2 and Versal Net and forbids
-> them for the legacy xlnx,zynqmp-dma-1.0 compatible. Since the same probe
-> path serves all three, use device_reset_optional() to reset the channel
-> when a reset is described while allowing legacy devices to continue
-> probing.
->
-> Remove the generic dev_err_probe() from the zynqmp_dma_probe()
-> channel-probe failure path to avoid duplicate error reporting and to
-> preserve the original deferred-probe reason set at the actual failure
-> site in zynqmp_dma_chan_probe().
+On 04/12/2026 16:07, Kohei Enju wrote:
+> On 12/04 11:57, Steven Price wrote:
+>> From: Suzuki K Poulose <suzuki.poulose@arm.com>
+>>
+>> Introduce the Realm VM flavor and per-VM state tracking. Realm and
+>> protected pKVM states are mutually exclusive, so share their storage
+>> in kvm_arch. Update pKVM callers of the protected VM helpers to
+>> check the VM flavor.
+>>
+>> Realm VMs cannot be created yet; RMI initialization and the creation
+>> UABI follow in later patches.
+>>
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> 
+> Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+> 
+> Minor nit below.
+> 
+> [...]
+>> +/**
+>> + * enum realm_state - State of a Realm
+>> + *
+>> + * Mirrors the RMM's Realm lifecycle states where they are meaningful to KVM,
+>> + * with REALM_STATE_DYING being a KVM-internal state used to prevent further
+> 
+> Strictly speaking, REALM_STATE_NONE and REALM_STATE_DEAD are also
+> KVM-internal states, so I think the comment should reflect this if you
+> resend the series.
 
-Use new patch to fix this problem, which is not related with reset.
+Good point - it's a little confusing not mentioning those two other states.
 
->
-> Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-> ---
->  drivers/dma/xilinx/zynqmp_dma.c | 10 +++++++---
->  1 file changed, 7 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-> index 3b7dfa53f972..044e853f7724 100644
-> --- a/drivers/dma/xilinx/zynqmp_dma.c
-> +++ b/drivers/dma/xilinx/zynqmp_dma.c
-> @@ -19,6 +19,7 @@
->  #include <linux/clk.h>
->  #include <linux/io-64-nonatomic-lo-hi.h>
->  #include <linux/pm_runtime.h>
-> +#include <linux/reset.h>
->
->  #include "../dmaengine.h"
->
-> @@ -930,6 +931,11 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
->  	if (IS_ERR(chan->regs))
->  		return PTR_ERR(chan->regs);
->
-> +	err = device_reset_optional(&pdev->dev);
-> +	if (err)
-> +		return dev_err_probe(&pdev->dev, err,
-> +					     "failed to reset channel\n");
+Thanks,
+Steve
 
+> Thanks,
+> Kohei
+> 
+>> + * requests while teardown is in progress. KVM does not track REALM_SYSTEM_OFF
+>> + * or REALM_ZOMBIE separately as they naturally lead to teardown.
+>> + */
+>> +enum realm_state {
+>> +	/**
+>> +	 * @REALM_STATE_NONE:
+>> +	 *      Realm has not yet been created. rmi_realm_create() has not
+>> +	 *      yet been called.
+>> +	 */
+>> +	REALM_STATE_NONE,
+>> +	/**
+>> +	 * @REALM_STATE_NEW:
+>> +	 *      Realm is under construction, Realm Descriptor has been created,
+>> +	 *      but it is not yet activated. Memory may be populated.
+>> +	 */
+>> +	REALM_STATE_NEW,
+>> +	/**
+>> +	 * @REALM_STATE_ACTIVE:
+>> +	 *      Realm has been created and is eligible for execution with
+>> +	 *      rmi_rec_enter(). Memory may no longer be populated with known
+>> +	 *	contents.
+>> +	 */
+>> +	REALM_STATE_ACTIVE,
+>> +	/**
+>> +	 * @REALM_STATE_DYING:
+>> +	 *      Realm is in the process of being destroyed or has already been
+>> +	 *      destroyed.
+>> +	 */
+>> +	REALM_STATE_DYING,
+>> +	/**
+>> +	 * @REALM_STATE_DEAD:
+>> +	 *      Realm has been destroyed.
+>> +	 */
+>> +	REALM_STATE_DEAD
+>> +};
 
-				     align to previous line &
-
-Frank
-
-
-> +
->  	chan->bus_width = ZYNQMP_DMA_BUS_WIDTH_64;
->  	chan->dst_burst_len = ZYNQMP_DMA_MAX_DST_BURST_LEN;
->  	chan->src_burst_len = ZYNQMP_DMA_MAX_SRC_BURST_LEN;
-> @@ -1140,10 +1146,8 @@ static int zynqmp_dma_probe(struct platform_device *pdev)
->  	}
->
->  	ret = zynqmp_dma_chan_probe(zdev, pdev);
-> -	if (ret) {
-> -		dev_err_probe(&pdev->dev, ret, "Probing channel failed\n");
-> +	if (ret)
->  		goto free_chan_resources;
-> -	}
->
->  	p->dst_addr_widths = BIT(zdev->chan->bus_width / 8);
->  	p->src_addr_widths = BIT(zdev->chan->bus_width / 8);
->
-> --
-> 2.43.7
->
 
