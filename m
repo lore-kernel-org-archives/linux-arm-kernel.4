@@ -2,108 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B88606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D653606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QzRG+LqP;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BE++XMqR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NYBwKwAc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gESz7nKD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0HKIR1++fRLrJZHqFTPZoiBJ4/l87mN22/zh+wSycaQ=; b=QzRG+LqPPWpOAk
-	o/qhyqpycKYToAvXbnFRxV2FnDbGGit3YU4LVNiV7y+yYBZ3ZZIupS1q6PqNMTRNbQ464hUgmwGAf
-	jukNz5yY8b/dLv7dE11fnUg7jPsqmn8kr04UQpPFmNnN+PH+8criQeQMmzt+wgTGBKclzRqTsgJaG
-	8hs2w+qxfy2EpHOGYrbl6uVb+4+sdNM6FuGz03wLU+uUzT/Bhm/6Gc8RWFQJhUJeNv7QFbBbprzmQ
-	wSPLfPjqPBI5IjC/tLkiZ+gTOhs3L/aZ82qzviMPl6pxhsu8VZXcjEN7R8ahzXIw5kU7KPtPJZol5
-	utx/hRhQn8+fVPsMsGTg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=nIffP/L4CE0Ole8Jehs07SQIOA5vwUmH88+TO6xhucU=; b=NYBwKwAcU920qjcqAR3FhYcI3w
+	GBpcsu+8xRclYs3b51GjFzO8Tkv5LJ9dfdfbyLRJLOh6yq4ONliHP9YmcGS1NNwmGQYoN1bVbPQcg
+	3/Tj3YMtT3Uq+nnvY8/6KP0YGW+lHlPGzRVfPOF7OHgbHe6IJUb7lMyjUxZnjmmikYbLUPXjQHmfl
+	5pxn1aG6xs5trjEhzY+Qv169U/7bpOCpe5mePHM40d6/AWTnaXa2CL/R5vZGr4UTtalOBvJsh4dLr
+	uSJyWRM2SxcK9HtI5zCLZmgxRjk6yQzNr7UDgAJFJOf5gX4KGSVSXeehG0FgPw1eXbgUnGxdGWmSn
+	N6ODw2nQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUxO-00000000iLn-1Mar;
-	Fri, 04 Dec 2026 15:12:18 +0000
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+	id 1xZUzT-00000000j0F-3eIz;
+	Fri, 04 Dec 2026 15:14:27 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUwB-00000000hzG-1M9B
+	id 1xZUz1-00000000iwv-0TZr
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 15:11:24 +0000
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c525b413cceso181539866b.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 07:11:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796397061; x=1797001861; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0HKIR1++fRLrJZHqFTPZoiBJ4/l87mN22/zh+wSycaQ=;
-        b=BE++XMqRQCKuo3eSf8DtOinkN947DSt5kF5BSHBgDWyvFjMAr7MBg/INUmkR0B0xlx
-         7IeGrkPTr2fyi37ru43RBE1PSP7zEmw7OYQMgyNwi8WLFiU46prfcDZHgzUsbpVYrzhq
-         H48HDn4nmgkx3mlRRGxcVu6z+pe7EeBDYjXsUmCdxDbqtJRIXtop+r5MMsqhH5QYbtML
-         A2SLJCNV65VO0GLuUuSmCKLgOWEA2C3IUt5FLemLO4vfsFDff19fGp3dZHaCqLm34NKk
-         21Vl+kfkNHBnU4MSKAFaeoAAoe2Yb2UzAqrs9d6RrgnGkbE31oGOx4CmlsGr0BRIGWPH
-         gWAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796397061; x=1797001861;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0HKIR1++fRLrJZHqFTPZoiBJ4/l87mN22/zh+wSycaQ=;
-        b=iaanH9FLyesykfOlx5G9FA5tPVmyqpwqFKUqXcxlhxX2GgGH6fYxAy9+oKQ4Xzjasw
-         gRgy0bMUV45lbN1Rro9HK2Xn7MDNM3k6Orop/jCF/0BEsyoLGZhUQSEtbEwjHm59aMIs
-         A++a3sASzy2Al5lng69DFuWE0RJ9w83FTrvRT9tpEevzxop3G2THgDafq0VZX8IjRqzm
-         xsKjxyNVKgXn8ba1IhBzW/YSzNR+lJC3bHlFnB/iDoc0VDZ3boezRboo3it6jPx9yFRc
-         +mH7Z+QB4/3hVfZKDlrk8HF2YKBFLhaNm1JF+GzrYNyHnKHfHyhJsPENi87pHYB7mKVV
-         ChWw==
-X-Gm-Message-State: APuU4Z/POY+akO9WcngvIuzoAaidhud+fA2WWjOk1DjB/qlzayjoQHKR
-	JUrpq9y+McDg3pdYcUh32E5byj/sGc0kpQ37n5DaktuCPVW9jJCbQl+jRTPYhUUL
-X-Gm-Gg: AZFdTZcMUi4l4bvmQ2wQIJbfyeteDVzoKwNsctX8JhiA+8Ht42QGCGOea51wEFrllTl
-	RT1rsrUlNtoeCTV5pkXofMN/OoZZGMesxUXSQ+537saaIGi+WPq6/Tgv8KPigCQiZALhOGOKnGg
-	oIjWtqOYoB9bhK/j/YmcWKV8MKLk0dd/mB6JcdPEGex9O5MezrQTn1Wb09by3XDiUtMMuNeBQqa
-	Q7htBiKlaERYYkPdXUHaKm5l9U/k4esy8NK2Ta83/oKTAFAdmtG1tH60zr704MpGxxBwTMFWji9
-	dZSLa716NMPcDj/HgAA/n76yYkgkOQ9YUE807VD32j+p7MOLw8Zt2hSnDZVN99NOaNTffdJ9j+d
-	J1RZbSA2FUBWpg7WqGaZoG9NckCheIDmaMoafLGWQOFV6F9nM5j3pwtQPJAHGlgQ3fB3cI5mAvX
-	LxsLF5UsXMXRLcOo9IfQt+Udfze24WeFz5X/7E/fgV1qqwgT72v2PO5nts+utvtR6VeSiuEfEDh
-	EpaaNpeuXyti8gacpYGBPnxMa0jtp38+6dUo5zHIpbXYULmpTuCeogKkc6PAHPguvhsKF7EyIoF
-	znXzAJoc9nxda8ioE++S4eLWRXL6
-X-Received: by 2002:a17:907:60c9:b0:c50:62ca:6f7 with SMTP id a640c23a62f3a-c5262571017mr151997466b.25.1796397060927;
-        Fri, 04 Dec 2026 07:11:00 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:a7a0:f785:7f17:f988:40ad])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfa20cfsm961640a12.13.2026.12.04.07.11.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:11:00 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: linux-arm-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	Anand Gore <anand.gore@broadcom.com>,
-	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Scott Branden <scott.branden@broadcom.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [RFC PATCH 2/6] ARM: bcm: Add brcm,bca-smp enable-method
-Date: Fri,  4 Dec 2026 16:10:48 +0100
-Message-ID: <20261204151052.393800-3-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204151052.393800-1-wafgo01@gmail.com>
-References: <20261204151052.393800-1-wafgo01@gmail.com>
+	Fri, 04 Dec 2026 15:14:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 938E845FF1;
+	Fri,  4 Dec 2026 15:13:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3A401F000C2;
+	Fri,  4 Dec 2026 15:13:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397238;
+	bh=nIffP/L4CE0Ole8Jehs07SQIOA5vwUmH88+TO6xhucU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=gESz7nKDg1H7lHEAjqZ2njR0wfE/Xyu+awlBwXcNA+UIKZLBbgVCtEKqc9UZdDkUA
+	 NMP9StgCkWa/lRMS4zRVrTQoj251UNWjeIU3lCiU+OEaw9vbypAkJh7b2TPQxfCvLS
+	 SYQrggu0WZ6rQ50smFcp4O3dQn7f9rAJB59RLI3PdP+c0pX8qjffYjTukpptWcxUPi
+	 HBicA9oQW9xqd+ZB0I2rQ4vymwtLbKUfV6ppWUrOyEcF5dfIGEVoC8YOldiSvxmVj6
+	 RkoMiIcTQaMgLMmHNj/ciH6cSLOnxQAS9iFiINq/YmbMTsC8Cht1SqGHcE1P/Pwgxf
+	 qJjrj0t+tb6kA==
+Subject: Re: [PATCH net v3] net: sparx5/lan969x: remove MDB entries on last
+ bridge leave
+From: netdev-bot+sashiko@kernel.org
+To: daniel.machon@microchip.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, Steen.Hegelund@microchip.com,
+ UNGLinuxDriver@microchip.com, casper.casan@gmail.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, haoxiang_li2024@163.com
+Date: Fri, 04 Dec 2026 15:13:57 +0000
+Message-ID: <179639723737.3146.2801107171885145585@kernel.org>
+In-Reply-To: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+References: <20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_071118_370396_CAC49FD9 
-X-CRM114-Status: GOOD (  20.18  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,169 +71,201 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CFE without secure firmware does not provide PSCI. It keeps the
-secondary cores in WFI and on wakeup they jump to the address in the
-GPIO GeneralPurpose register (0xff800568).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-All cores wake up together, so use a holding pen like mach-versatile.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
 
-Tested on BCM6755 (ASUS RT-AX56U).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- arch/arm/mach-bcm/Makefile         |  1 +
- arch/arm/mach-bcm/headsmp-bcmbca.S | 36 ++++++++++++++
- arch/arm/mach-bcm/platsmp-bcmbca.c | 79 ++++++++++++++++++++++++++++++
- 3 files changed, 116 insertions(+)
- create mode 100644 arch/arm/mach-bcm/headsmp-bcmbca.S
- create mode 100644 arch/arm/mach-bcm/platsmp-bcmbca.c
+- [Medium] The patch flushes all MDB entries, host groups included, on
+  the last bridge leave (sparx5_port_bridge_leave(),…
 
-diff --git a/arch/arm/mach-bcm/Makefile b/arch/arm/mach-bcm/Makefile
-index 6baedf4c6..d13011a8d 100644
---- a/arch/arm/mach-bcm/Makefile
-+++ b/arch/arm/mach-bcm/Makefile
-@@ -60,4 +60,5 @@ endif
- ifeq ($(CONFIG_ARCH_BCMBCA),y)
- obj-$(CONFIG_DEBUG_BCMBCA)	+= board_bcmbca.o
- obj-$(CONFIG_SMP)		+= bcm63xx_smp.o bcm63xx_pmb.o
-+obj-$(CONFIG_ARCH_BCMBCA_CORTEXA7)	+= platsmp-bcmbca.o headsmp-bcmbca.o
- endif
-diff --git a/arch/arm/mach-bcm/headsmp-bcmbca.S b/arch/arm/mach-bcm/headsmp-bcmbca.S
-new file mode 100644
-index 000000000..9e7d462e8
---- /dev/null
-+++ b/arch/arm/mach-bcm/headsmp-bcmbca.S
-@@ -0,0 +1,36 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ *  Copyright (c) 2003 ARM Limited (holding pen from mach-versatile)
-+ *  All Rights Reserved
-+ */
-+#include <linux/linkage.h>
-+#include <linux/init.h>
-+#include <asm/assembler.h>
-+
-+/*
-+ * Entry point for secondary CPUs on BCMBCA (CFE, no PSCI).
-+ * This provides a "holding pen" into which all secondary cores are held
-+ * until we're ready for them to initialise.
-+ */
-+ENTRY(bca_secondary_startup)
-+ ARM_BE8(setend	be)
-+	mrc	p15, 0, r0, c0, c0, 5
-+	bic	r0, #0xff000000
-+	adr	r4, 1f
-+	ldmia	r4, {r5, r6}
-+	sub	r4, r4, r5
-+	add	r6, r6, r4
-+pen:	ldr	r7, [r6]
-+	cmp	r7, r0
-+	bne	pen
-+
-+	/*
-+	 * we've been released from the holding pen: secondary_stack
-+	 * should now contain the SVC stack for this core
-+	 */
-+	b	secondary_startup
-+
-+	.align
-+1:	.long	.
-+	.long	bca_cpu_release
-+ENDPROC(bca_secondary_startup)
-diff --git a/arch/arm/mach-bcm/platsmp-bcmbca.c b/arch/arm/mach-bcm/platsmp-bcmbca.c
-new file mode 100644
-index 000000000..e888a2a37
---- /dev/null
-+++ b/arch/arm/mach-bcm/platsmp-bcmbca.c
-@@ -0,0 +1,79 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SMP for BCMBCA Cortex-A7 SoCs booted by CFE without PSCI.
-+ *
-+ * CFE keeps the secondary cores in WFI. On wakeup all of them jump to the
-+ * address in GPIO GeneralPurpose register, so we hold them in a pen.
-+ */
-+
-+#include <linux/cacheflush.h>
-+#include <linux/delay.h>
-+#include <linux/init.h>
-+#include <linux/io.h>
-+#include <linux/jiffies.h>
-+#include <linux/smp.h>
-+
-+#include <asm/smp_plat.h>
-+
-+#define BCA_SMP_BOOT_ADDR	0xff800568	/* GPIO->GeneralPurpose */
-+
-+asmlinkage void bca_secondary_startup(void);
-+int bca_cpu_release = -1;
-+static DEFINE_RAW_SPINLOCK(bca_lock);
-+
-+/* pen runs with caches off */
-+static void bca_write_cpu_release(int val)
-+{
-+	WRITE_ONCE(bca_cpu_release, val);
-+	smp_wmb();	/* before cache clean */
-+	sync_cache_w(&bca_cpu_release);
-+}
-+
-+static void bca_secondary_init(unsigned int cpu)
-+{
-+	bca_write_cpu_release(-1);
-+
-+	raw_spin_lock(&bca_lock);
-+	raw_spin_unlock(&bca_lock);
-+}
-+
-+static int bca_boot_secondary(unsigned int cpu, struct task_struct *idle)
-+{
-+	unsigned long timeout;
-+	int released;
-+
-+	raw_spin_lock(&bca_lock);
-+
-+	bca_write_cpu_release(cpu_logical_map(cpu));
-+	arch_send_wakeup_ipi_mask(cpumask_of(cpu));
-+
-+	timeout = jiffies + HZ;
-+	do {
-+		smp_rmb();	/* pairs with bca_write_cpu_release() */
-+		released = READ_ONCE(bca_cpu_release) == -1;
-+		if (released)
-+			break;
-+		udelay(10);
-+	} while (time_before(jiffies, timeout));
-+
-+	raw_spin_unlock(&bca_lock);
-+
-+	return released ? 0 : -ETIMEDOUT;
-+}
-+
-+static void __init bca_smp_prepare_cpus(unsigned int max_cpus)
-+{
-+	void __iomem *reg = ioremap(BCA_SMP_BOOT_ADDR, 4);
-+
-+	if (WARN_ON(!reg))
-+		return;
-+	writel(__pa_symbol(bca_secondary_startup), reg);
-+	iounmap(reg);
-+}
-+
-+static const struct smp_operations bca_smp_ops __initconst = {
-+	.smp_prepare_cpus	= bca_smp_prepare_cpus,
-+	.smp_secondary_init	= bca_secondary_init,
-+	.smp_boot_secondary	= bca_boot_secondary,
-+};
-+CPU_METHOD_OF_DECLARE(bca_smp, "brcm,bca-smp", &bca_smp_ops);
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  sparx5_register_notifier_blocks() registers the atomic switchdev…
+- [Low] The new ctx filter in sparx5_handle_port_obj_add() (`if
+  (info->info.ctx && info->info.ctx != netdev_priv(dev)) return 0;`,…
+
+--
+
+net: sparx5/lan969x: remove MDB entries on last bridge leave
+
+This patch flushes all MDB entries when the last sparx5 port leaves the
+bridge, before hw_bridge_dev is cleared. It also ignores MDB add/del while
+no bridge is offloaded. To restore host groups, it has the bridge replay
+its MDB on join and filters out replayed objects that belong to other
+ports.
+
+> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> index dac4dd833127a..5bd5d3474e54a 100644
+> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_switchdev.c
+
+[ ... ]
+
+> @@ -227,8 +256,10 @@ static void sparx5_port_bridge_leave(struct sparx5_port *port,
+>  	switchdev_bridge_port_unoffload(port->ndev, NULL, NULL, NULL);
+>  
+>  	clear_bit(port->portno, sparx5->bridge_mask);
+> -	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS))
+> +	if (bitmap_empty(sparx5->bridge_mask, SPX5_PORTS)) {
+> +		sparx5_mdb_flush(sparx5);
+>  		sparx5->hw_bridge_dev = NULL;
+> +	}
+
+[Severity: Medium]
+This flush also removes the host groups. The commit message relies on the
+MDB replay at the next join to bring them back. Is the replay guaranteed
+to happen?
+
+br_switchdev_mdb_replay() returns early when multicast snooping is off:
+
+net/bridge/br_switchdev.c:br_switchdev_mdb_replay() {
+    ...
+	if (!br_opt_get(br, BROPT_MULTICAST_ENABLED))
+		return 0;
+    ...
+}
+
+Turning snooping back on in br_multicast_toggle() only calls
+br_multicast_open() and br_multicast_enable_all_ports(). Nothing replays
+the MDB to switchdev.
+
+For example:
+
+  bridge mdb add dev br0 port br0 grp 239.1.1.1 permanent
+  ip link set br0 type bridge mcast_snooping 0
+  ip link set <last sparx5 port> nomaster   -> sparx5_mdb_flush()
+  ip link set <port> master br0             -> replay skipped
+  ip link set br0 type bridge mcast_snooping 1
+
+After this, the bridge MDB still has the host group, but the switch has no
+PGID/MAC entry and no CPU copy for it. sparx5_port_bridge_join() unsyncs
+the standalone mc list. Would the host then stop receiving this group's
+traffic from the sparx5 ports?
+
+Before this patch, the host group's hardware entry was not touched on
+leave, so this sequence kept working.
+
+>  
+>  	/* Clear bridge vlan settings before updating the port settings */
+>  	port->vlan_aware = 0;
+
+[ ... ]
+
+> @@ -647,6 +677,9 @@ static int sparx5_handle_port_obj_add(struct net_device *dev,
+>  	const struct switchdev_obj *obj = info->obj;
+>  	int err;
+>  
+> +	if (info->info.ctx && info->info.ctx != netdev_priv(dev))
+> +		return 0;
+> +
+
+[Severity: Low]
+This is a pre-existing issue rather than one introduced by this patch,
+but this ctx check also drops replayed objects whose dev is the bridge
+master.
+
+br_switchdev_vlan_replay() replays the bridge's own VLAN group with dev
+set to the bridge and ctx set to the port:
+
+	err = br_switchdev_vlan_replay_group(nb, br_dev, br_vlan_group(br),
+					     ctx, action, extack);
+
+netdev_priv() of the bridge is a struct net_bridge, which never matches
+ctx. As a result, replay can never reach this branch in
+sparx5_handle_port_vlan_add():
+
+	if (netif_is_bridge_master(dev)) {
+		...
+		sparx5_mact_learn(sparx5, sparx5_get_pgid(sparx5, PGID_BCAST),
+				  dev->broadcast, v->vid);
+		return 0;
+	}
+
+Normal notifications have a NULL ctx, so they still pass the check.
+Before this patch there was no replay at all, so the broadcast entries for
+bridge VLANs that existed before the blocking notifier was registered were
+already missing.
+
+Could bridge master objects be let through here, for example by checking
+netif_is_bridge_master(dev) before the ctx comparison?
+
+>  	switch (obj->id) {
+>  	case SWITCHDEV_OBJ_ID_PORT_VLAN:
+>  		err = sparx5_handle_port_vlan_add(dev, nb,
+> @@ -748,6 +781,7 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+>  	int err;
+>  
+>  	s5->netdevice_nb.notifier_call = sparx5_netdevice_event;
+> +	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+>  	err = register_netdevice_notifier(&s5->netdevice_nb);
+>  	if (err)
+>  		return err;
+> @@ -757,7 +791,6 @@ int sparx5_register_notifier_blocks(struct sparx5 *s5)
+>  	if (err)
+>  		goto err_switchdev_nb;
+>  
+> -	s5->switchdev_blocking_nb.notifier_call = sparx5_switchdev_blocking_event;
+>  	err = register_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
+>  	if (err)
+>  		goto err_switchdev_blocking_nb;
+
+[Severity: High]
+This bug isn't introduced by this patch, but it sits in the ordering this
+hunk touches. sparx5_register_notifier_blocks() registers switchdev_nb
+before it allocates sparx5_owq. In the other direction,
+sparx5_unregister_notifier_blocks() destroys sparx5_owq before it
+unregisters switchdev_nb:
+
+void sparx5_unregister_notifier_blocks(struct sparx5 *s5)
+{
+	destroy_workqueue(sparx5_owq);
+
+	unregister_switchdev_blocking_notifier(&s5->switchdev_blocking_nb);
+	unregister_switchdev_notifier(&s5->switchdev_nb);
+	...
+}
+
+sparx5_switchdev_event() does not check that the device belongs to
+sparx5. For SWITCHDEV_FDB_ADD_TO_DEVICE and SWITCHDEV_FDB_DEL_TO_DEVICE it
+allocates a work item, takes dev_hold(), and calls:
+
+static void sparx5_schedule_work(struct work_struct *work)
+{
+	queue_work(sparx5_owq, work);
+}
+
+br_switchdev_fdb_notify() sends these events for FDB learning and ageing
+on any bridge in the system, including software-only bridges.
+
+During probe, can an FDB event between register_switchdev_notifier() and
+alloc_ordered_workqueue() call queue_work() with a NULL sparx5_owq? The
+window includes register_switchdev_blocking_notifier(), which can sleep.
+mchp_sparx5_probe() has already registered the netdevs by then, so ports
+can be in use.
+
+During remove, can an FDB event between destroy_workqueue() and
+unregister_switchdev_notifier() queue work on the freed workqueue? That
+would also leak the work item and the device reference.
+
+There is a related gap. The blocking notifier is still registered after
+the netdevice notifier. If a port joins a bridge inside that window, could
+objects that are not replayed be missed, such as the PVID VLAN added by
+nbp_vlan_init()?
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-sparx5-mdb-bridge-leave-v3-1-835c752ef628%40microchip.com
 
