@@ -2,90 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99CFC606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1257C606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:42:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UwiiU+vi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=mr/5JDE2;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YbUDR/Qi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=av/kofH0;
+	dkim=pass (2048-bit key) header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b=o9/sOmV5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B/aoN0GoWFW2QGY1nizOFz+0VzaigtTVyKe7/YNUTxU=; b=UwiiU+vi2jQL3v
-	eF280RB9+4xA2N1haShOBhglx8z0at5V/psRGqRoFJ+dJR7VXmQ0T6y7VL5+Xob7oFvpYPnFd9yPN
-	mDzI4wfBlVUGqWqpaFC+xmtRFZFL65VfrrVv9bZf7Ny2jWPirGCz3esYV+eDyFYfuqjkdkwdVS65m
-	09dd0M4sv7qIC2/Vj+R5bg6JfsuQmMeW0Ehv1CdWPQh2f3otCsS3ZwbVEq3R8W181YaFmsccto8Pn
-	pI3rVh5uFIsHI9z6HQaQeOIDiUhSuaR+rbmdb3NZGI6JaZGcEsHTmlXoNiRinu4HSaVbnYH6UtxcD
-	sPAqBWKOlnAEopjJxeQg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:In-Reply-To:References:Cc
+	:Date:Subject:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2SYBiG891qYeFIfb5Xp7TfG0sCGCj5ZcgFRUzuv57iM=; b=av/kofH06YVCmEt6+ILRQI9su+
+	1GpepIZQLeOM3mSc4VRSchmuYLfhOZu2+y5czY6GHjn6HPMeTZCVHrGn+MrUukhXA6fgMdUqreZ83
+	JBjSWDkgt0N/vaeZK39GUGrLQ09C65VDT4TPvbBrdDynwQ4VTPU7bysA+6DYjy5is0MjL0SMu7U/z
+	60YxSdCWpEMxBh07b2OSw2UDk9v/8RbrVj9QyWmBA2hypZMvUVq/rCnmz4qDFNnQ5lDf/OTMmwZ4l
+	uoR9tfrZV8CVSPpRg9pnCURt7Z0MdI32oOYK9tw7JdfDrZ7yyY7NfBUEMKYL4oqJFDfySqFZsFWyo
+	7jp1rnWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZavo-00000001YE4-3UHa;
-	Fri, 04 Dec 2026 21:35:12 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZb33-00000001Zn2-3tv0;
+	Fri, 04 Dec 2026 21:42:33 +0000
+Received: from smtpx.feld.cvut.cz ([147.32.210.153] helo=smtpx.fel.cvut.cz)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZavB-00000001Xj8-3K70;
-	Fri, 04 Dec 2026 21:34:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:To:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=B/aoN0GoWFW2QGY1nizOFz+0VzaigtTVyKe7/YNUTxU=; b=mr/5JDE2tGj1E8v140Sm2ksnng
-	SHennLYlS3bUoKD9KndM2fSg6D/+AJN3e9BAuyZckGaBXfgFfiQF0qeYDQlOzkqfepLA28ytsbD5R
-	YiED8u02mL548bV43DN/R5j8m0T+elCLIgOwHrctDg0+yVmG/sFXLqJ3UShL1+AQRNskJSXnVTyGj
-	ipTYC90VClDbq1H/pLzZ9eWE42zTbK6oqfMMg0JIOfDxVYQitQRXFC8D2GajdV9weD6UvoZDNa+bk
-	BUGHcgw+W3nwKYLXZVkf73AfCK4mOyA+B/tr6ix9N9o919lwebzieamnic14hRXfe9IsOe0figmPX
-	R/E+xGuQ==;
-Received: from smtpout-02.galae.net ([185.246.84.56])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZav8-0000000EoBq-23XU;
-	Fri, 04 Dec 2026 21:34:24 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D55731A1943;
-	Fri,  4 Dec 2026 21:34:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A88DD603C4;
-	Fri,  4 Dec 2026 21:34:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1F8A11EA1870;
-	Fri, 04 Dec 2026 22:34:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420059; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=B/aoN0GoWFW2QGY1nizOFz+0VzaigtTVyKe7/YNUTxU=;
-	b=YbUDR/Qia2ntxqp82LfWbCjFQS/yvYEO1Ccd1hTH3m6clCr6qMdITzbgpHI3VIQqC2sqJA
-	eLMnsKQh1+htx65pGVjRy3XLs/hwt2CdXznovIkfZSqYekYbEhrIyioqhGbJW++WvJwgEC
-	47ebZfz8dF0j6P5hVr2m6Rw5I8CdPTd3NNLBsCeUqbX/hZkpwmITH3e/NktGk1u8hsAR6U
-	dUCdPpy9ZPAobGnAgrDcjK5G7HXIN5uErLPlBxP7uJycyhFowCj9xTKqif56F67mM0YgRE
-	X54nilDy15P5Q9dRPgPmkhqAIc9HedYlRkRviS5L0/g7Awtiev3dQuzJi7wBkg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Cc: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, 
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>
-In-Reply-To: <20261203040615.73775-1-pengpeng@iscas.ac.cn>
-References: <20261203040615.73775-1-pengpeng@iscas.ac.cn>
-Subject: Re: [PATCH] mtd: nand: mtk-ecc: drop inline from
- mtk_ecc_wait_idle()
-Message-Id: <179642005504.1379194.4660928345640950649.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:34:15 +0100
+	id 1xZb2t-00000001ZmR-2lhr
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 21:42:32 +0000
+Received: from localhost (unknown [192.168.200.27])
+	by smtpx.fel.cvut.cz (Postfix) with ESMTP id 9CA6F416F1;
+	Fri, 04 Dec 2026 22:42:16 +0100 (CET)
+X-Virus-Scanned: IMAP STYX AMAVIS
+Received: from smtpx.fel.cvut.cz ([192.168.200.2])
+ by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
+ with ESMTP id cDjQnof460db; Fri,  4 Dec 2026 22:42:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fel.cvut.cz;
+	s=felmail; t=1796420534;
+	bh=2SYBiG891qYeFIfb5Xp7TfG0sCGCj5ZcgFRUzuv57iM=;
+	h=From:To:Subject:Date:Cc:References:In-Reply-To:From;
+	b=o9/sOmV5L8iwv724E6M7achy4lBIgdxfd8hoZMCcblVFK3ktXObIoQtgaGfIFS8nb
+	 Il9zQxVBHZNSBUPSTpTgymHY1pl8CmoBMMmQ18C4N0X+3Bf+OMRK4Qtlrvxm8UiSaT
+	 RIlTFPuAovxVtvT+ikLkbAckqkc55xUzyOS91N50RW8JoIvL+tShY9PDPBBBkG3FXt
+	 ev+i8fT7rqIRgQL6sWXrK3j/Q3DCR7wEphxj74xfh5aUwaEJA/4nn0xCE+GZaIkQ0n
+	 zVeT37oiBclseFMDxPUZiBFic0E7pvjmqJwtn4RGLRuHKSgkjzK/AmXelXW0Lt4GnA
+	 oFFosw97rG8Sw==
+Received: from [147.32.86.179] (unknown [147.32.86.179])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pisa)
+	by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id 2F33A4191B;
+	Fri, 04 Dec 2026 22:42:14 +0100 (CET)
+From: Pavel Pisa <pisa@fel.cvut.cz>
+To: Patrick Zhang <patrzhan@amazon.com>
+Subject: Re: [PATCH v3 0/2] can: enable NAPI before starting the controller in two drivers
+Date: Fri, 4 Dec 2026 22:42:13 +0100
+User-Agent: KMail/1.9.10
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>,
+ linux-can@vger.kernel.org,
+ Ondrej Ille <ondrej.ille@gmail.com>,
+ Harini T <harini.t@amd.com>,
+ Michal Simek <michal.simek@amd.com>,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261102230339.1260288-1-patrzhan@amazon.com> <20261201212436.1669947-1-patrzhan@amazon.com>
+In-Reply-To: <20261201212436.1669947-1-patrzhan@amazon.com>
+X-KMail-QuotePrefix: > 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: Text/Plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <202612042242.13230.pisa@fel.cvut.cz>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_213422_735533_8837ACAB 
-X-CRM114-Status: UNSURE (   8.30  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261204_134225_155820_74907C9A 
+X-CRM114-Status: GOOD (  14.84  )
+X-Spam-Score: -5.4 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,29 +90,64 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 12:06:15 +0800, Pengpeng Hou wrote:
-> mtk_ecc_wait_idle() is local to this translation unit. Drop the
-> inline hint and let the compiler decide whether to inline the poll.
-> 
-> 
+Dear Patrick,
 
-Applied to nand/next, thanks!
+On Tuesday 01 of December 2026 22:24:36 Patrick Zhang wrote:
+> On Mon, 2 Nov 2026 23:03:37 +0000, Patrick Zhang wrote:
+> > ctucanfd and xilinx_can open the device in the order "start the
+> > controller and unmask its RX interrupt, then napi_enable()".
+>
+> Gentle ping on this series. Patch 1 has Acked-by and Tested-by from
+> Pavel, patch 2 has Reviewed-by from Harini, and the netdev AI review
+> has no open items on v3. Is there anything else you need from me?
 
-[1/1] mtd: nand: mtk-ecc: drop inline from mtk_ecc_wait_idle()
-      commit: 2b67775ab62b3f38a9400d1483e046c99364eb0c
+I can confirm that the patch is applied on our can latency
+tester with CTU CAN FD from our last iteration for every
+highly test series on mainline and RT stable and we have
+found no related problem.
 
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
+The lines
 
-Kind regards,
-Miquèl
+Applying: can: ctucanfd: enable NAPI before starting the controller
+
+are there in
+
+https://canbus.pages.fel.cvut.cz/can-latester/
+
+in the log on bottom
+
+There is problem with IPv6 connectivity because due to
+attack I have been asked add strict nftables and
+for some reasons we gen dynamic public IPv6
+instead of assigned ones so I need to solve that
+with our admins...
+
+But I agree that patch is needed for stable setup
+when the bus is busy.
+
+Best wishes,
+
+                Pavel
+
+                Pavel Pisa
+    phone:      +420 603531357
+    e-mail:     pisa@cmp.felk.cvut.cz
+    Department of Control Engineering FEE CVUT
+    Karlovo namesti 13, 121 35, Prague 2
+    university: http://control.fel.cvut.cz/
+    personal:   http://cmp.felk.cvut.cz/~pisa
+    social:     https://social.kernel.org/ppisa
+    projects:   https://www.openhub.net/accounts/ppisa
+    CAN related:http://canbus.pages.fel.cvut.cz/
+    RISC-V education: https://comparch.edu.cvut.cz/
+    Open Technologies Research Education and Exchange Services
+    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
 
 
