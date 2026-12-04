@@ -2,68 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBA6606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FEA606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CuVkCCUE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGrNhZqp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vcWcR3hk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AevABPY5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Js1wYoa7LJ4gU7RQV/Rlu4BB2yQI++mBV3QVKVMVR34=; b=CuVkCCUEmRR3uN
-	NXMYVqTDNx2/91oDzZRp+NiyNQ4kEQBNjCaNV+RtqBsj2wjQXJo3Hgosaqiy7W9EYheMMvyOMNXDX
-	bjNDtE+Gcng3kDus7aXN1rZHN4qXRmULD/l8gXnoQzVxZKdSpn1JL3j9q34CXN3CmnOFN5O7cC+NE
-	x6Nuwx4YGyv9rF/OvyOIxW5s9CBeg03u0RfgUFB+kE4of3Z5yaW2Vu4uTsUdYEeGchC9xfMvZZVJa
-	aTbIEwC133gLlh3b7aiV7eQlIFsN+H7IYSDEQOWYgDlTIEIFBlw7J9WTaRMTp+tyom7CvJB1EJqd/
-	lInJJP9J4zi5oO8DHonw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=yw0yrYgnZJ6o2hgA4zfs58NYae6hb+gAZcYz4MHAupw=; b=vcWcR3hkqE1tvPudhGw7/Sr/G+
+	0OLszowhNRPISpcJLXow0VFg2jF+coLUID5wnRZwTHE8bRNFSLZg2Bl+XPZHQ/K2NqySMU9AMD32S
+	DqEDB03+d2tGzn0dEoZHTXyhgU0fE6GbNhaGHwv87kGbO57xjH0DH7iW9TI33tL2xoNLrTCPgsSrL
+	Ljed8OxK/2qvaYI16gjL8i+RCDqZJJi8nyLHJ2Z1YoVJwQ4upxq0f9PissxA+51m6jxZHDig0M/1R
+	3iK86iqJ8CGmaPkQBffTQU2sGat9UXLylp69Ol0wOrjGjQBAZOjVi5amtgzjOVXSxDUA0OF2S/cK/
+	/FteBSGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWr8-000000011UJ-10il;
-	Fri, 04 Dec 2026 17:13:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZZaD-00000001P1p-2gA1;
+	Fri, 04 Dec 2026 20:08:45 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWqz-000000011SQ-2Bk8
+	id 1xZZa6-00000001P0D-0lPM
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:13:55 +0000
+	Fri, 04 Dec 2026 20:08:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 49C624410B;
-	Fri,  4 Dec 2026 17:13:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258641F00A18;
-	Fri,  4 Dec 2026 17:13:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 902D060F99;
+	Fri,  4 Dec 2026 20:08:33 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796414913;
+	b=GqZHB2sHiIiyGM5kV6LiGoZCuzpurYjQQ4E9/HH2EJ1u3Kbh4oBPCcMpXBkshAHki9x8
+	 PcQWzuZDuv++WRtyIqctaoldFeHU0Zz8wfwtzIjONhGw3RyR/FXtHe3yYKBmgJEqG/0fX
+	 mPlb3ibvr1nzu4C0Ke1DWZQtiRXpmhsJWbD0lQ5QtX8LPW+QxSuFEjrMI6/UtTbDMrbeA
+	 pjvShKvA0JR6ypB+t++H7qvSGPJuDHMM+r50PMqeNKh089e7t0RwD7zrbeO2+1EtXbG7e
+	 JSCPFW3vwU9+RDu4a0tKQ6iQJl62nP8mlR7Zt5cmMKRl9ir5dyul2XzgsL/sSUVA0bQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796414913;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yw0yrYgnZJ6o2hgA4zfs58NYae6hb+gAZcYz4MHAupw=;
+	b=QIIL2tOHK99BOSWpWADyoe+f17HkPLv5t6P7AV8b0qn5S1D5pc5vNAPU4IoTrL2jy3Dl
+	 wNgdwbO2rwGZSMUlTK4mKDNq9qsfW2SAgVOMqTQaiH1nd1/t7NwtmCj2B5/xiTAG/qpdz
+	 ojX22Czmn9H9FCZgw/ab+jv1hSVjzsoQgusF42IU+q6e83f4OuJhof+VDOHzt9d+PevI6
+	 iSXVEY8d0bwX5CSzjBE7gDNWxl3ZquIMjTCTOqqei1yGYAY/FhQpFRDLrMQakgD9GkrsW
+	 3KNWRlTTqzCdcXd29jKZAHED2vYv3hhIEl/4tnmelz9jqR0aHjR3BxKFmJBY2IEdHvg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0107B1F00936;
+	Fri,  4 Dec 2026 20:08:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404429;
-	bh=Js1wYoa7LJ4gU7RQV/Rlu4BB2yQI++mBV3QVKVMVR34=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RGrNhZqpa+j0xmebdqbPLeB0wxO/XgWze7pHLIDo01oJz9q8mshFU1MMgQ+4P4fUm
-	 6NFUR8lyHWFJqjMLo6cAeqmN2B3+DIGlFQ4EMHIoYWCoISA/gZ31dLKuCJ+26aL7Gl
-	 y1/ex9WX+u0OpzIWD2YoJMJS8u0Ncq/+ZwnVVzSiQoRu9CwA4yqoQSE3ydeDMf5z9p
-	 KqOantOPCxEZhSLQvEvi94JPk1SykQLHNK3Eub5oiXdRPRzp3dn3JCcxWlL/AI2bl5
-	 Dj6DWqTFwytMWmw+CaZ8d9GO7yHxRgPGNKcYyDNgxWpFOrkmTpscYxQ7aeklKqcprR
-	 eekwbLElaQxdg==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	=?UTF-8?q?Ond=C5=99ej=20Jirman?= <megi@xff.cz>,
-	=?UTF-8?q?Cl=C3=A9ment=20P=C3=A9ron?= <peron.clem@gmail.com>,
-	Jagan Teki <jagan@edgeble.ai>
-Subject: [PATCH 5/9] arm64: dts: allwinner: h6: orangepi: Move LED pinctrl to common dtsi
-Date: Sat,  5 Dec 2026 01:12:55 +0800
-Message-ID: <20261204171319.745792-6-wens@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
+	s=k20260515; t=1796414913;
+	bh=yw0yrYgnZJ6o2hgA4zfs58NYae6hb+gAZcYz4MHAupw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=AevABPY5ijQAAcEdG7fP1D01mwYfw3L4AByL4zgtoAXQ9TXdQKZ9PPR8wxNTyFWiF
+	 F/XhIwslzTuv7Tsjb8BKI+W81NwV1yeS3DKJOOCp6VttqjUQGi1wu3ID91g5tEq1Rw
+	 YCZHpLAe7iI2gZ7vcgAo3DGqGo5bj0zz8P0NEOqJL7fb+qFdRNbW1g9sd5jI1r9mYf
+	 miFBtxqX6+s/SQKpJPYpJJQjcIbrO1A5mYxRvM1MJWr27WSauvhpRuiJlKNFeQvHnh
+	 enTKe2UFk4pjkDIla/xquCl4ckXw2rHRHj/e0fXce+BzMCGbFCVFeDnIe3fMjVQ+cG
+	 H5q8yYhjjyJEg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4EE1B5001E;
+	Fri,  4 Dec 2026 20:08:31 +0000 (UTC)
+From: Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org>
+Date: Fri, 04 Dec 2026 20:08:27 +0000
+Subject: [PATCH] KVM: arm64: pkvm: Roll back only the caller's own CPU_ON
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-pkvm-cpu-on-rollback-v1-1-958da5cb7337@cs.columbia.edu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBsoFYuuEi1KpxoqFaUIorsnL
+ d/i/wcSRaYEXfFApIsTe5dRlwWYdXQLIdtsEJXQtagUhu060IQTvcPo930azYZStZKUllbNDeQ
+ 0RJr5/rf98L4f7kJza2YAAAA=
+X-Change-ID: 20261204-pkvm-cpu-on-rollback-3483e463d4f7
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Xuheng Li <xuheng@cs.columbia.edu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796414911; l=14986;
+ i=xuheng@cs.columbia.edu; s=20261028; h=from:subject:message-id;
+ bh=PNW1X9gsxfV0IZT5tsG9wo1SJ+kgeVAMBHiTOQ3fRSw=;
+ b=SD7FHAGSqmESTkAAE7I87M5h1di27cVzDqw400fnUaX/IQ/llfhkChcokVSdOTAVO4YBtrvfz
+ rGaTmmuMP3eD3muHJO0yQ/kDTj9Y3AGjZpns293KYy0vNHTcVKMO9l1
+X-Developer-Key: i=xuheng@cs.columbia.edu; a=ed25519;
+ pk=L1HVV+goqxYmEMO/OXakL6uf9isSpgk2QrLlFqyZ2Qs=
+X-Endpoint-Received: by B4 Relay for xuheng@cs.columbia.edu/20261028 with
+ auth_id=1349
+X-Original-From: Xuheng Li <xuheng@cs.columbia.edu>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,6 +114,7 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: xuheng@cs.columbia.edu
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -82,112 +124,364 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On all four Orange Pi H6 boards (One Plus, Lite 2, 3, and 3 LTS), both
-the red power LED (PL4) and green status LED (PL7) are wired directly
-to ground with no current-limiting series resistors.
+From: Xuheng Li <xuheng@cs.columbia.edu>
 
-Move the per-LED pinctrl states selecting the weakest GPIO drive
-strength (10 mA) from sun50i-h6-orangepi-3-lts.dts into the common
-sun50i-h6-orangepi.dtsi.
+When the host answers a protected vCPU's forwarded PSCI CPU_ON with a
+failure, handle_pvm_entry_hvc64() rolls the target back by moving its
+power_state from ON_PENDING to OFF. ON_PENDING does not say whose CPU_ON
+made it so. Between the forward and the caller's next entry the target
+can run, power itself off, and be targeted by another vCPU's CPU_ON. The
+rollback then cancels that other CPU_ON:
 
-Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-3 LTS DTB is identical (aside from phandle numbering), and One Plus,
-Lite 2, and Orange Pi 3 only add the LED pinctrl nodes and references.
+  vCPU i                  vCPU j                  target t
+  CPU_ON(t): OFF ->
+  ON_PENDING, publish;
+  the host fails it but
+  runs t anyway
+                                                  reset, ON, ..., CPU_OFF
+                          CPU_ON(t): OFF ->
+                          ON_PENDING
+  re-entry: rollback
+  ON_PENDING -> OFF
+                          publish pc/r0; SUCCESS
 
-This patch and commit message were drafted by Antigravity (AI coding
-assistant) based on the board schematics and user direction.
+i's caller is told INTERNAL_FAILURE although t ran its CPU_ON, and j's
+caller is told SUCCESS, but t stays OFF and never runs j's entry point.
+As the rollback leaves reset_state.reset set, the next CPU_ON of t can
+also boot it from j's pc/r0, or from a mix of j's and its own values if
+t's reset runs before that CPU_ON has written them.
 
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+Only a host that fails a forwarded CPU_ON yet runs its target can set
+this up, but that is exactly the case to defend against: pKVM does not
+trust the host, and a protected guest must be able to rely on the PSCI
+results and power-on semantics that EL2 gives it, whatever the host
+does with its scheduling or its return values.
+
+Keep the protocol in power_state. An ON_PENDING value now also carries
+its caller (vcpu_idx + 1, or 0 for the first run) and a PUBLISHED bit:
+pvm_psci_vcpu_on() moves OFF to its own pending value, writes
+reset_state, and publishes with a release of the published value; the
+rollback moves only its own published value back to OFF; and
+pkvm_reset_vcpu() resets only a published ON_PENDING, with an acquire
+cmpxchg from the value it read, so the reset_state it reads is the one
+that value published. reset_state.reset is no longer used at EL2.
+
+The caller tag only fits for vcpu_idx below 2^23, so __pkvm_init_vm()
+now also rejects a VM with more than KVM_MAX_VCPUS vCPUs, which the host
+never creates. Without that bound, a host could create a VM in which two
+vCPUs share a tag.
+
+Fixes: 872383bd12e1 ("KVM: arm64: Add per-EC entry/exit state marshalling for protected guests")
+Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
 ---
- .../allwinner/sun50i-h6-orangepi-3-lts.dts    | 26 -------------------
- .../dts/allwinner/sun50i-h6-orangepi.dtsi     | 16 ++++++++++++
- 2 files changed, 16 insertions(+), 26 deletions(-)
+Reproduced under QEMU (TCG, nVHE host, kvm-arm.mode=protected) with a
+three-vCPU protected guest and a test-only change to the host's
+kvm_psci_vcpu_on(). The change fails vCPU 0's CPU_ON of vCPU 2 after
+waking vCPU 2, holds vCPU 0 until vCPU 1's CPU_ON of vCPU 2 has been
+forwarded, and delays that wake-up so that vCPU 0 re-enters EL2 first.
+vCPU 2's first entry point records its context ID and calls CPU_OFF:
+- without this patch, vCPU 0 is told INTERNAL_FAILURE although vCPU 2 ran
+  its entry point, vCPU 1 is told SUCCESS, and vCPU 2 never runs vCPU 1's
+  entry point: its next KVM_RUN fails with -EINVAL;
+- with it, vCPU 0 is told SUCCESS, and vCPU 2 starts at vCPU 1's entry
+  point with its context ID.
+The host change, the VMM and the guest are not part of this patch; I can
+post them if they help.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-index 7e3c8e88d5f4..0d1a899a7446 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-@@ -14,18 +14,6 @@ aliases {
- 		ethernet1 = &aw859a;
- 	};
+arch/arm64/kvm builds with W=1 and no new warnings.
+
+The patch and its commit message were drafted with an AI assistant
+(Claude) and reviewed by me.
+---
+ arch/arm64/kvm/hyp/include/nvhe/pkvm.h | 28 +++++++++++++-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c     | 39 ++++++++++---------
+ arch/arm64/kvm/hyp/nvhe/pkvm.c         | 70 +++++++++++++++++++---------------
+ 3 files changed, 87 insertions(+), 50 deletions(-)
+
+diff --git a/arch/arm64/kvm/hyp/include/nvhe/pkvm.h b/arch/arm64/kvm/hyp/include/nvhe/pkvm.h
+index 0261b2bc681f..25eebaa57c0c 100644
+--- a/arch/arm64/kvm/hyp/include/nvhe/pkvm.h
++++ b/arch/arm64/kvm/hyp/include/nvhe/pkvm.h
+@@ -10,6 +10,8 @@
+ #include <asm/kvm_hcall.h>
+ #include <asm/kvm_pkvm.h>
  
--	leds {
--		led-0 {
--			pinctrl-names = "default";
--			pinctrl-0 = <&led_red_pin>;
--		};
--
--		led-1 {
--			pinctrl-names = "default";
--			pinctrl-0 = <&led_green_pin>;
--		};
--	};
--
- 	reg_gmac_3v3: gmac-3v3 {
- 		compatible = "regulator-fixed";
- 		regulator-name = "gmac-3v3";
-@@ -121,20 +109,6 @@ &mmc2 {
- 	status = "okay";
- };
- 
--&r_pio {
--	led_green_pin: led-green-pin {
--		pins = "PL7";
--		function = "gpio_out";
--		drive-strength = <10>;
--	};
--
--	led_red_pin: led-red-pin {
--		pins = "PL4";
--		function = "gpio_out";
--		drive-strength = <10>;
--	};
--};
--
- &usb2phy {
- 	/delete-property/ usb0_id_det-gpios;
- };
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-index f1ce38fb3e04..fbf881ccaadc 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-@@ -46,12 +46,16 @@ leds {
- 
- 		led-0 {
- 			label = "orangepi:red:power";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&led_red_pin>;
- 			gpios = <&r_pio 0 4 GPIO_ACTIVE_HIGH>; /* PL4 */
- 			default-state = "on";
- 		};
- 
- 		led-1 {
- 			label = "orangepi:green:status";
-+			pinctrl-names = "default";
-+			pinctrl-0 = <&led_green_pin>;
- 			gpios = <&r_pio 0 7 GPIO_ACTIVE_HIGH>; /* PL7 */
- 		};
- 	};
-@@ -244,6 +248,18 @@ &r_ir {
- 
- &r_pio {
- 	vcc-pm-supply = <&reg_bldo3>;
++#include <uapi/linux/psci.h>
 +
-+	led_green_pin: led-green-pin {
-+		pins = "PL7";
-+		function = "gpio_out";
-+		drive-strength = <10>;
-+	};
-+
-+	led_red_pin: led-red-pin {
-+		pins = "PL4";
-+		function = "gpio_out";
-+		drive-strength = <10>;
-+	};
+ #include <nvhe/gfp.h>
+ #include <nvhe/spinlock.h>
+ 
+@@ -42,12 +44,34 @@ struct pkvm_hyp_vcpu {
+ 	u32 exit_code;
+ 
+ 	/*
+-	 * PSCI_0_2_AFFINITY_LEVEL_{OFF, ON_PENDING, ON}. A non-protected
+-	 * vCPU is always ON.
++	 * PSCI_0_2_AFFINITY_LEVEL_{OFF, ON_PENDING, ON}, read with
++	 * pkvm_power_level(). A non-protected vCPU is always ON. ON_PENDING
++	 * also names the CPU_ON that made it so: its caller above
++	 * PKVM_POWER_CALLER_SHIFT (vcpu_idx + 1, or 0 for the first run), and
++	 * PKVM_POWER_PUBLISHED once that CPU_ON has written reset_state.
+ 	 */
+ 	int power_state;
  };
  
- &rtc {
++#define PKVM_POWER_LEVEL_MASK		0x7f
++#define PKVM_POWER_PUBLISHED		0x80
++#define PKVM_POWER_CALLER_SHIFT		8
++
++static inline int pkvm_power_level(int power_state)
++{
++	return power_state & PKVM_POWER_LEVEL_MASK;
++}
++
++/* The ON_PENDING value of a CPU_ON by @caller, before it publishes. */
++static inline int pkvm_power_pending(struct pkvm_hyp_vcpu *caller)
++{
++	/* __pkvm_init_vm() keeps vcpu_idx below KVM_MAX_VCPUS. */
++	BUILD_BUG_ON(KVM_MAX_VCPUS + 1 > (INT_MAX >> PKVM_POWER_CALLER_SHIFT));
++
++	return PSCI_0_2_AFFINITY_LEVEL_ON_PENDING |
++	       ((caller->vcpu.vcpu_idx + 1) << PKVM_POWER_CALLER_SHIFT);
++}
++
+ /*
+  * Holds the relevant data for running a vm in protected mode.
+  */
+diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+index 0c023ee0cf42..ce205ddc4993 100644
+--- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
++++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+@@ -282,7 +282,7 @@ static void handle_pvm_entry_hvc64(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 			unsigned long cpu_id = smccc_get_arg1(vcpu);
+ 			struct pkvm_hyp_vcpu *target_vcpu;
+ 			struct pkvm_hyp_vm *hyp_vm;
+-			int prev;
++			int mine, prev;
+ 
+ 			hyp_vm = pkvm_hyp_vcpu_to_hyp_vm(hyp_vcpu);
+ 			target_vcpu = pkvm_mpidr_to_hyp_vcpu(hyp_vm, cpu_id);
+@@ -292,29 +292,32 @@ static void handle_pvm_entry_hvc64(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 			 * entries are never removed, so the lookup cannot miss.
+ 			 * The release orders this vCPU's reset_state writes
+ 			 * before OFF, for the next CPU_ON.
++			 *
++			 * Roll back only this vCPU's own CPU_ON, which it
++			 * published before returning to the host. This vCPU
++			 * has not run since, so it has made no other one. A
++			 * bare ON_PENDING could be another vCPU's CPU_ON of the
++			 * same target, made after this one's target ran and
++			 * powered off again; cancelling that would report
++			 * SUCCESS to its caller for a target left OFF.
+ 			 */
+-			prev = cmpxchg_release(&target_vcpu->power_state,
+-					       PSCI_0_2_AFFINITY_LEVEL_ON_PENDING,
++			mine = pkvm_power_pending(hyp_vcpu) | PKVM_POWER_PUBLISHED;
++			prev = cmpxchg_release(&target_vcpu->power_state, mine,
+ 					       PSCI_0_2_AFFINITY_LEVEL_OFF);
+-			switch (prev) {
+-			case PSCI_0_2_AFFINITY_LEVEL_ON_PENDING:
++			if (prev == mine) {
+ 				/*
+-				 * Leave reset_state.reset set: a clear races a
+-				 * fresh CPU_ON's publish. The stale pc/r0/be are
+-				 * the guest's own. ALREADY_ON is PSCI's retry
+-				 * signal for a CPU_ON that raced the CPU_OFF.
++				 * The target never ran this CPU_ON. ALREADY_ON
++				 * is PSCI's retry signal for a CPU_ON that raced
++				 * the CPU_OFF.
+ 				 */
+ 				if (ret != PSCI_RET_ALREADY_ON)
+ 					ret = PSCI_RET_INTERNAL_FAILURE;
+-				break;
+-			case PSCI_0_2_AFFINITY_LEVEL_ON:
+-			case PSCI_0_2_AFFINITY_LEVEL_OFF:
+-				/* Target already ran (and may have stopped). */
++			} else {
++				/*
++				 * The target already ran this CPU_ON (and may
++				 * have stopped, or been targeted again since).
++				 */
+ 				ret = PSCI_RET_SUCCESS;
+-				break;
+-			default:
+-				ret = PSCI_RET_INTERNAL_FAILURE;
+-				break;
+ 			}
+ 		}
+ 
+@@ -940,7 +943,7 @@ DEFINE_KVM_HOST_HCALL(int, __kvm_vcpu_run, struct kvm_vcpu __kern *, vcpu)
+ 		 * READ_ONCE suffices. ON_PENDING takes the reset; -ECANCELED
+ 		 * is a rollback that raced it.
+ 		 */
+-		switch (READ_ONCE(hyp_vcpu->power_state)) {
++		switch (pkvm_power_level(READ_ONCE(hyp_vcpu->power_state))) {
+ 		case PSCI_0_2_AFFINITY_LEVEL_ON:
+ 			break;
+ 		case PSCI_0_2_AFFINITY_LEVEL_ON_PENDING:
+diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+index 6442200cd40b..99f469af24bb 100644
+--- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
++++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+@@ -466,7 +466,6 @@ static int pkvm_vcpu_init_psci(struct pkvm_hyp_vcpu *hyp_vcpu, u32 mp_state)
+ 		return -EINVAL;
+ 
+ 	if (mp_state == KVM_MP_STATE_STOPPED) {
+-		reset_state->reset = false;
+ 		hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_OFF;
+ 		return 0;
+ 	}
+@@ -479,8 +478,9 @@ static int pkvm_vcpu_init_psci(struct pkvm_hyp_vcpu *hyp_vcpu, u32 mp_state)
+ 	host_vcpu = hyp_vcpu->host_vcpu;
+ 	reset_state->pc = READ_ONCE(*vcpu_pc(host_vcpu));
+ 	reset_state->r0 = READ_ONCE(vcpu_gp_regs(host_vcpu)[0]);
+-	reset_state->reset = true;
+-	hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_ON_PENDING;
++	/* The first run: published, with no caller to roll it back. */
++	hyp_vcpu->power_state = PSCI_0_2_AFFINITY_LEVEL_ON_PENDING |
++				PKVM_POWER_PUBLISHED;
+ 	return 0;
+ }
+ 
+@@ -929,7 +929,7 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+ 		return ret;
+ 
+ 	nr_vcpus = READ_ONCE(host_kvm->created_vcpus);
+-	if (nr_vcpus < 1) {
++	if (nr_vcpus < 1 || nr_vcpus > KVM_MAX_VCPUS) {
+ 		ret = -EINVAL;
+ 		goto err_unpin_kvm;
+ 	}
+@@ -1225,40 +1225,50 @@ static void pkvm_memunshare_call(u64 *ret, struct kvm_vcpu *vcpu)
+  * target's own CPU. Returns -ECANCELED, with no side effects, if a rollback
+  * raced the reset.
+  *
+- * The requestor's PSCI CPU_ON, in pvm_psci_vcpu_on():
++ * The requestor's PSCI CPU_ON, in pvm_psci_vcpu_on(), where P names the
++ * requestor (pkvm_power_pending()):
+  *
+- *	cmpxchg_relaxed(power_state): OFF -> ON_PENDING
++ *	cmpxchg_relaxed(power_state): OFF -> P
+  *	<ctrl>
+  *	write_reset_state();
+- *	smp_store_release(reset_state->reset, true);
++ *	smp_store_release(power_state, P | PUBLISHED);
+  *
+  * The target coming online here, running, then its PSCI CPU_OFF in
+  * pvm_psci_vcpu_off():
+  *
+- *	smp_load_acquire(reset_state->reset) == true;
+- *	cmpxchg_relaxed(power_state): ON_PENDING -> ON;
++ *	p = READ_ONCE(power_state), a published ON_PENDING;
++ *	cmpxchg_acquire(power_state): p -> ON;
+  *	read_reset_state();
+  *
+  *	<run guest>
+  *
+- *	WRITE_ONCE(reset_state->reset, false);
+  *	smp_store_release(power_state, OFF);
++ *
++ * A rollback in handle_pvm_entry_hvc64() moves only its own requestor's
++ * P | PUBLISHED back to OFF, so it can't cancel another vCPU's CPU_ON.
+  */
+ int pkvm_reset_vcpu(struct pkvm_hyp_vcpu *hyp_vcpu)
+ {
+ 	struct vcpu_reset_state *reset_state = &hyp_vcpu->vcpu.arch.reset_state;
++	int pending;
+ 
+ 	/*
+-	 * Pairs with smp_store_release(&reset_state->reset, true) in
+-	 * pvm_psci_vcpu_on(). The acquire must precede the cmpxchg: reversed, a
+-	 * winning cmpxchg with a false acquire would leave power_state == ON
+-	 * with the reset skipped.
++	 * Only a published ON_PENDING is reset: its CPU_ON has written
++	 * reset_state (or pkvm_vcpu_init_psci() has, for the first run).
+ 	 */
+-	if (!smp_load_acquire(&reset_state->reset))
++	pending = READ_ONCE(hyp_vcpu->power_state);
++	if (pkvm_power_level(pending) != PSCI_0_2_AFFINITY_LEVEL_ON_PENDING ||
++	    !(pending & PKVM_POWER_PUBLISHED))
+ 		return -ECANCELED;
+ 
+-	if (cmpxchg_relaxed(&hyp_vcpu->power_state, PSCI_0_2_AFFINITY_LEVEL_ON_PENDING,
+-			    PSCI_0_2_AFFINITY_LEVEL_ON) != PSCI_0_2_AFFINITY_LEVEL_ON_PENDING)
++	/*
++	 * Pairs with smp_store_release(&power_state, P | PUBLISHED) in
++	 * pvm_psci_vcpu_on(), the store of the value replaced here, so the
++	 * reset_state read below is the one that CPU_ON published. A rollback
++	 * that raced the read makes the cmpxchg fail.
++	 */
++	if (cmpxchg_acquire(&hyp_vcpu->power_state, pending,
++			    PSCI_0_2_AFFINITY_LEVEL_ON) != pending)
+ 		return -ECANCELED;
+ 
+ 	kvm_reset_vcpu_core(&hyp_vcpu->vcpu);
+@@ -1302,7 +1312,7 @@ static bool pvm_psci_vcpu_on(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 	struct vcpu_reset_state *reset_state;
+ 	struct pkvm_hyp_vcpu *target;
+ 	unsigned long cpu_id, ret;
+-	int power_state;
++	int pending, power_state;
+ 
+ 	cpu_id = smccc_get_arg1(&hyp_vcpu->vcpu);
+ 	if (!kvm_psci_valid_affinity(&hyp_vcpu->vcpu, cpu_id)) {
+@@ -1320,12 +1330,13 @@ static bool pvm_psci_vcpu_on(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 	 * vCPUs race to power on the same target. The writes below depend on
+ 	 * the cmpxchg reading OFF, and that control dependency with the release
+ 	 * of OFF in pvm_psci_vcpu_off() orders them after the target's accesses
+-	 * to reset_state, so relaxed suffices.
++	 * to reset_state, so relaxed suffices. The new value names this
++	 * requestor, so that only its own rollback can cancel it.
+ 	 */
++	pending = pkvm_power_pending(hyp_vcpu);
+ 	power_state = cmpxchg_relaxed(&target->power_state,
+-				      PSCI_0_2_AFFINITY_LEVEL_OFF,
+-				      PSCI_0_2_AFFINITY_LEVEL_ON_PENDING);
+-	switch (power_state) {
++				      PSCI_0_2_AFFINITY_LEVEL_OFF, pending);
++	switch (pkvm_power_level(power_state)) {
+ 	case PSCI_0_2_AFFINITY_LEVEL_ON_PENDING:
+ 		ret = PSCI_RET_ON_PENDING;
+ 		goto error;
+@@ -1344,10 +1355,12 @@ static bool pvm_psci_vcpu_on(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 	WRITE_ONCE(reset_state->r0, smccc_get_arg3(&hyp_vcpu->vcpu));
+ 	WRITE_ONCE(reset_state->be, kvm_vcpu_is_be(&hyp_vcpu->vcpu));
+ 	/*
+-	 * Publish reset_state.{pc, r0, be} to the target vCPU. Pairs with
+-	 * smp_load_acquire(&reset_state->reset) in pkvm_reset_vcpu().
++	 * Publish this CPU_ON and its reset_state.{pc, r0, be} to the target
++	 * vCPU. Pairs with cmpxchg_acquire() in pkvm_reset_vcpu(). Nothing
++	 * else writes an unpublished ON_PENDING: the rollback and the reset
++	 * act only on a published one.
+ 	 */
+-	smp_store_release(&reset_state->reset, true);
++	smp_store_release(&target->power_state, pending | PKVM_POWER_PUBLISHED);
+ 
+ 	/* The host requests KVM_REQ_VCPU_RESET and wakes the target. */
+ 	return false;
+@@ -1366,12 +1379,9 @@ static bool pvm_psci_vcpu_off(struct pkvm_hyp_vcpu *hyp_vcpu)
+ 	/* No other writer runs while this vCPU is ON and executing. */
+ 	WARN_ON(READ_ONCE(hyp_vcpu->power_state) != PSCI_0_2_AFFINITY_LEVEL_ON);
+ 
+-	WRITE_ONCE(hyp_vcpu->vcpu.arch.reset_state.reset, false);
+-
+ 	/*
+-	 * Orders pkvm_reset_vcpu()'s accesses to reset_state, and the clear
+-	 * above, before OFF. Pairs with the control dependency in
+-	 * pvm_psci_vcpu_on().
++	 * Orders pkvm_reset_vcpu()'s accesses to reset_state before OFF.
++	 * Pairs with the control dependency in pvm_psci_vcpu_on().
+ 	 */
+ 	smp_store_release(&hyp_vcpu->power_state, PSCI_0_2_AFFINITY_LEVEL_OFF);
+ 
+
+---
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+change-id: 20261204-pkvm-cpu-on-rollback-3483e463d4f7
+
+Best regards,
 -- 
-2.47.3
+Xuheng Li <xuheng@cs.columbia.edu>
+
 
 
