@@ -2,133 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A99606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4156E606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:09:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l6WNCzYU;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ZGdjWoTE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C6X0RTds;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhLzp00e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qlz9OJPCf3Oo41q3CKffSoMOuiXsqb2ADjj3k4X0eLQ=; b=l6WNCzYUsJVTQSGJurSih7eTAs
-	bnuPk71DRT72UzqbcWZ3n71EPDwQ0O7Nr9lZX436JWA0aeoPmippubDee5kz4SjxeML9GZbhJuFuZ
-	+Fw3O3ZWj4RF9F/eaJafU8Up4gmmlwRLmMuCEG1MivWbpAT0DaO1/UnSrV9bqFHky2tEAwju2Xb1E
-	JT3YXvbaxfrtjYCkX9+hObwpeMViMd16AzT1JMC3j3RcN75JwjTXLigezg79+Vjsk7ry83A4XQxyi
-	fWK+VqhgbwWk4S3rhcqDq16yUFfN0gI3dWQkLEe52dNtEDyuIKXxFWb6/qsVXC2o+CEM4Boyp/T7/
-	MvGKnpkg==;
+	bh=SDcmleAuKjhYeTzSP2qzoasRBdJosqyCLsDDreDi9c8=; b=C6X0RTdsNVLMxBqG8xK+9Snvae
+	gAgVp7W+tJAmc6L9IaxrMQGMGQvd3zJSvQnkHkr/4UaIWY6C7zJb2ih5Rw/+XkODjYbulOwlWwqbE
+	yh1DK6m6T2HEQ4qh8OUB2/b/M12Sop52xTSBPm1erEQFaBjbBEBfhkqWnz09xYZZkNfx3Df/BGZ/y
+	GITkGWF90bdZKbmBzxsmgD5lDfjrpdLJdOtcVSuWE4fkRFJqhlaRNvNzld9i3TSA+KV744rlD+twy
+	7VSy72B9Pm8liQTG5+1OTuV9uXEHVGNFw//3Nmk0MBQ7FSLW8Kq/x1l6Lo5kTBzUCfgLK13DRItHm
+	pir2gkXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWle-000000010sH-2hbQ;
-	Fri, 04 Dec 2026 17:08:39 +0000
-Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
+	id 1xZWmN-000000010zi-0cfU;
+	Fri, 04 Dec 2026 17:09:06 +0000
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWjn-000000010ks-32m8
+	id 1xZWlz-000000010sj-0UBx
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:07:50 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tjj2+3LX0OCxObd/gNEuqIH/8OB8f0y5NbVAQrmP9Gm/ibpcK+Dln29HfyUDJtNdyrIWUBwTv1TyAXctmedYbtjElJ+/kLmn55nNuhIzQUlHLVWOnchxztxE6CZMMuK4hQVmXgx0kJxgyN6M38gIBNKygStNmgTI0yXpHJ7+awemcwXbpH/n9iL+TcyCpknLiLQKA5GFSvjT03PUs8Mqbp/6uy9qeOCcK0hUPIhZ7MoaXM/ivvARXY1oUB+Gax0PybzEOFGLaVA8rPbTWbMcZ6ZANLE6TcbsRrYMNaiZ9GTN+xE/94eFW0zYmnKo/SYmY4jh+q2yv6un1O9Os2trqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qlz9OJPCf3Oo41q3CKffSoMOuiXsqb2ADjj3k4X0eLQ=;
- b=b/YpsfaNKin3/ffvYDbAEqHrHyNu5OpV1E9bTVlXdJeqpZOXsOE17HXEivU/qpT+n5ykBqGw4iWpQvExLziB3mJnPdPBN4njBRVtvLolXJuDQxsXQMIQ6CSQPRwJ0nRktOFqUxHJo/ctxN0dGwC9rXyJZubqo1YM+daydjteT/WdbKDyKa4PDnosSrCWOx3VYjXl/Wr3kqmOp/aTGoX9Sd56BxMAhHpxe1ud7gm5hAS94hgSB+3RbIpLSzWAesgIjCeoZf6SzGhRUEuZDh4wAmoHcb54RoXnzpjccUumOn1GOuKlpLVvlfv60RS54ZXXBwkX740th6SKxD4YpP0Z7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qlz9OJPCf3Oo41q3CKffSoMOuiXsqb2ADjj3k4X0eLQ=;
- b=ZGdjWoTEVDmZZ6VETt/uOUUs9n8n/s7qyB0RxSbhQnhdAomTQYB8DUBB2cD9zPnD0PG5cEYO0kd8T4lq/f8fWEofN2r6EsLCmsjF/xPSJWpLqF+ZfBzK7syiHG8gi2rkY41KmA4Itqd0ccmW3MHwwATyg6F9jEbhu1fnxu8JrF8w+PtQLgGOs32dAriFe3CH3VLkuu9zPd85FfZYihY9DNdhAw9wdYNdr2yaHqxhVLC1gRHLr1yzAapLBnD7gFDbUeCGtt6aa8cUlrY8FAAq8uO6y+RNTvHzk3Y9SGBkdc6v/R1Ek6mxuFNapbst4D0FPoC2CNDkPrj/RQdbY3g01Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com (2603:10a6:208:17d::10)
- by AS4PR04MB086827.eurprd04.prod.outlook.com (2603:10a6:20b:4f7::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 17:06:08 +0000
-Received: from AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023]) by AM0PR04MB6900.eurprd04.prod.outlook.com
- ([fe80::7fda:8431:ca1b:b023%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 17:06:07 +0000
-Date: Fri, 4 Dec 2026 19:06:03 +0200
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-To: Anthony Pighin <anthony.pighin@nokia.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
-	Camelia Groza <camelia.groza@nxp.com>, linuxppc-dev@lists.ozlabs.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
- enabling QMan and BMan
-Message-ID: <axLVEuiVAv2MyZQi@lxl00025.wbi.nxp.com>
-References: <axKPkV_IfO9WGtU8@lxl00025.wbi.nxp.com>
- <20261204140329.2269842-1-anthony.pighin@nokia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204140329.2269842-1-anthony.pighin@nokia.com>
-X-ClientProxiedBy: FR4P281CA0219.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e4::9) To AM0PR04MB6900.eurprd04.prod.outlook.com
- (2603:10a6:208:17d::10)
+	Fri, 04 Dec 2026 17:08:58 +0000
+Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so593886a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 09:08:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796404114; x=1797008914; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SDcmleAuKjhYeTzSP2qzoasRBdJosqyCLsDDreDi9c8=;
+        b=IhLzp00elHMQdo0MQnKxk66MDFXSMK5ULPQO+DJFMAab/41EBETIwosF+spF94bAN1
+         ZMd2QZYijbLPuso22PsSRwsjkGTE10ozvAR1raAwlZ4j+1pFEZqKvIJsTdkBBrIpY4Ml
+         kTXNYhORyocVMSNy7W0rRN5GLDHQYAzF4e7WFtU3Gw8ASyVejGiY1hOI2F55mUliNjTp
+         ccIHBFZ1APrCEVak9+KWuzF0ra6SZB22bYm0/A87QsdaXbKwaFAhCoWvbhnIvo+lYD/U
+         zgUx3tdAbdA+g0vBz+u0B3vdG6tmfYn52pv9n4P9I27U3NKgkplKZjdJGaDpzHmSFyCR
+         KtqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404114; x=1797008914;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SDcmleAuKjhYeTzSP2qzoasRBdJosqyCLsDDreDi9c8=;
+        b=xU/3/7kV0/TNJTC545HNcz94j7aF8inNSJXMuDKCiLg8pyBvhfQ/oquVs5qeyYClyf
+         d/eY0hyyZSIDq92itPFdZaCwYPpJsVGjQv3A9IElpygN1s9fhJQ05j6DwQKcUrxACsTv
+         jxzpLyMexcVEQXfLEVO7cF+89QCKHGQxkb5sdZchscaIC1XZ9WDPPaU6yC7H79JL/0my
+         Rg1wBunT9UHjbhNc+PtLcTFvfXCKQSBGNoWhFI4e2F4BNkPUFf8EJpZFlVKvPZ4pF2SK
+         udBJUs6+7fmNgmbod1UkWLbOzhXuNzNFMg2LuAk7M48BxR/aclWzqDsfL8bPg+uisYiw
+         XZQQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0mHpQdU792hDzP4Ml/n4P0WJ3c4U53oAzzRUIsZ0PedvKzwqTdISqPdA7JvSwfanfKapIlkaeurqA7oZ2sw7v@lists.infradead.org
+X-Gm-Message-State: AB4q+uEbzEBOfyNwp+D0+0jJQgURd34QMfpzVExZErsTs5XBff6M4cR/
+	YCyfwcM5LdMvcc0xxOxIL8Gbc9tXOmtPQZzvW9lk8eLDfhUuR7XIXdlf
+X-Gm-Gg: AZFdTZc32mWeNnQ2o3KzZVYyIJrkqY3k/56/AlRQH/KUF24ug5o1kCkkkzxuqhWY75U
+	67i8b2gBEyW9vlLma/axgo0JlSgQRaBqqlEYbdV4AUPGi1xGQWcRYz07vXdOQc8sJpiipW4ZvKN
+	pwaxdvEXVItkaqDT1AH/k91tqltAaudevJ9UkqSTOhBCbBh43HWDG0d7RAdCIkC2w1VSzXRDrtZ
+	7w9EOUWgRdlCmxTbrCJ3cUvUyJbFCdlMhr9gX+rL5wy+rLmItGSB4RjVZtpUStJ3BuJJylvBVrq
+	u2dnqC83tweFksHiaI9fr8oklcV0kTHmPqh5Y8UAr5BtxELDhXCgelSM20tAYV3Oc/TesRM1cmf
+	8LfmsAbn9luRPS3YRI2UEvd6ak4tWCHe3p1u7Z8QaCkjw3JJavjM+PtMI4TOH3ZQrXQ1ee0p+za
+	R49XrDyQZC8u+ZqpJBcbL2ODhkvcHrq/E/5+6xKYBqNGP9tHcaOKAKCr0WtR2qcCDhe90aspoLy
+	lg10+6AlNvI+vLUDFAgadFrYLB6LRMr42BCqMLoa+7xzbvRhxWYbu7pB6cXMEYjj2dRcY9HaW5V
+	XCL0XeSQJ0j4dd+/cybFmLflBc7q78ailv5w
+X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr2292346a91.47.1796404114271;
+        Fri, 04 Dec 2026 09:08:34 -0800 (PST)
+Received: from dell ([58.246.183.50])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm10144560a91.14.2026.12.04.09.08.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:08:33 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Michal Simek <michal.simek@amd.com>
+Cc: linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: xilinx-vipp: fix double fwnode_handle_put() in xvip_graph_parse_one()
+Date: Sat,  5 Dec 2026 01:07:16 +0800
+Message-ID: <20261204170716.1294557-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM0PR04MB6900:EE_|AS4PR04MB086827:EE_
-X-MS-Office365-Filtering-Correlation-Id: e9a79914-a839-4183-8ef2-08df5228e344
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|10070799003|19092799006|1800799024|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026121527099003|261022105027099003|261021123027099003|261022075727099003|261026140227099003|261009223027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: 3vhNiO5WXg2v4m/SAheBScEr8fcxhMjHXlUmQFHgaMpmlUfVBlqCK11si5TXmpW5upDYiQAL1pwBs/V2+mDJK7LuvdRFw4xjtdr+MPSCcW8D93y4iytaVCklTBC/CWxL8xlNIlUSIjZs7/ZX/2Ym1t5vTbR5etByPj5aOUv8Cfi5EroDFX/yxsj26IGg69z0R+P11SNWiIUJelXd8mGAA09HsBkQWkTxYym+r7AfshU3L7hqWVKXGIl6WI2NNGeU+l3URF2otR45NlYeG56xFl73KEYuDMDzx2eJnRlixWdhUNkf/NmOtLDWWhd/xmJxbbMEywRL1r746M8JDZdu50kMnQd4sdFzvrHgYSv0Al9dDWP2/q6UxLcEXZHy/aJxAWInxVxuhYvK4vtcA5V3ho1vMSZdyVzl1RSgoSJoYoIZCAHMR1kIdb7RhhaGIZwUrDj0De2H7l9vJDn+BWyq2tGI696ABsCgLYoZCoD7PTTF6aR3yXjVrYxa+gmFLVnFw198ftTHOSBfCOY8D93sMiaUjhGjrEmTka9y/7u/jAIEm/1J9bPhWuqHloXwlz9qGEbxS547YYqUJtZyj/B2nzIU0O9+CW+lyY5XxFGSMKgUv85uiy7tKUvwscCWa4yki8Ce52TFtKvOMErrD0wZ0Bi3UJyXxYNxpFFxWj/Euh4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM0PR04MB6900.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(10070799003)(19092799006)(1800799024)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?AbcRkKeZUMl5ZLoWjpKjuNftmGq6BjJcbxozmJ9yiVDntobpbhBQLRG6XlYP?=
- =?us-ascii?Q?HWMNQ77YPUORmaWAfKLHUvc7Y/0QWtpa02++8NYiEYMQOght5YG0sTtSECDI?=
- =?us-ascii?Q?Zq3N6tUE6cRhAF77JKVRupU8RMSRR3mbEYKVvfOS/OBOiYULTpyt5j2qYV/L?=
- =?us-ascii?Q?Vu4GoTJrl1yR4NSM11ZmYaIFzwn+4hKTuRGp/WPK81EtPiVJI3WkEaFKf8wb?=
- =?us-ascii?Q?aYR8XjsZHz4cRjPYe1ifWJeqpQEhtJnWKlAZBD+YsW+NY5zaNykgaEnz84/M?=
- =?us-ascii?Q?agKIpVdW/ZywI19sltVMiH3W2kMaPSazand311M8Q9Frke9wW5HvuOkbNUcj?=
- =?us-ascii?Q?UsCQZRDBRBXpPM5nMiC7Zus4O3wfLdDG2asdKV4DL7JFn1r9u/270mcQVnNx?=
- =?us-ascii?Q?JeOHUZtFCrdL+Ld+vWI07V1FLQlXH+Bfh94OnuGvFBv0RCus/ReK3JgzSMgV?=
- =?us-ascii?Q?0lAGoLS7jLvUEfO0VvYkunpOsOwGlUMy+/4vsIe8g+GSnXlKfB8ifMjhLXgT?=
- =?us-ascii?Q?w9pJ+vwjC2x5wEvBF6Kkr7850Bv20RH3atUQgZ/yX5BBL7MITfozV1iJnFfn?=
- =?us-ascii?Q?4/iDAN90ySSHGp4ZiEZEn9CR++MMyqGugaj06/aJVTrZdQr8iP99i29qvZFg?=
- =?us-ascii?Q?aE+Ps6w4P2jv0vjMAHhqOaFJttOQE89pVB/2mrfcYr7g8j2vmlXFg2WOE7cV?=
- =?us-ascii?Q?4uCI0aCvhr9shZLobxFkE1ZICRiJGNoMdyTOcqWVpmuthKwJwz/63SeeZiXL?=
- =?us-ascii?Q?IdtNajJ199sY2mQhHYZvugQjNdn6czLFpNV8RRLsxDbjf+Opv3ZHG2vo/AKg?=
- =?us-ascii?Q?vQG4mG8M+idEeez/N4TfK+DHNE3BUswY53iyc441Es/+cZV27zX61ILQRMCq?=
- =?us-ascii?Q?hTL1L/xmkm2FHc2WaNPWN+aR8GDqWbnN2NMMBUPFUlIA+MkAFI4F7tkShdQ4?=
- =?us-ascii?Q?T6a8K3NzxJvduIc6CV5eJeoZRoYnOXkmbtLdbHqlUgkGt4o+tYLRh+O2UH/5?=
- =?us-ascii?Q?b6zQoh7eDR1fv+xMSTnIXvsUj3Kouq6qsL4m+5/z8Wmc5Q73rUTG2fbU8s/s?=
- =?us-ascii?Q?4stiMORkYtljVCzr4KLJ21wO4XqA5AmhqeXO05GeAt3BmqtPr8O+Ni3JRxPO?=
- =?us-ascii?Q?cnpTE5I1Zot5hHB9Wevpqq7ttkuDMy4ETzbrbpCsNQIJNVMcdVPh6CpA0ym3?=
- =?us-ascii?Q?zlIxQCRRmtbMr6JBqMu83fnYkVwjmOVsYJQNrfmmJR5QYxa/vLXSsFMHU1Rz?=
- =?us-ascii?Q?KTb8emIsMURsT4CXOcVr387lb2sL2oV2tUW0dbfuLwjM7v+romf9rwmTR6Y+?=
- =?us-ascii?Q?JGi+opFnBUNPv+Ebj7mm5k3KqQE5PwcKoPVsExCv14b8HAmWIHNPckPTdtw6?=
- =?us-ascii?Q?hcdOQXUvKYFfJSGhl7/c0F1QgYpL9bTw5w79xFeUW82SY698s5b0/QzEZhNj?=
- =?us-ascii?Q?EWglf1s2Mnt1vCCgAYwmjKTzQhGHTtU+VbwTw9cFGDRw5+m4a6+5ZX+JupZx?=
- =?us-ascii?Q?Obf72c2x2hZvn/tajRNr1xNQUAsGmnPzJOp/P2MbBBNg8vO8M9+xGHbsqa18?=
- =?us-ascii?Q?MHskpxwmN/dZWhygeAo9FLo2ErvnN46HIUOF7Pkd/EMqMvrlBMSsEfItsw36?=
- =?us-ascii?Q?u1lahQY5MBau+u/m45KlcC8lhVL7jNv6OtTufVJ8wMwlred19K9JGnV5UHYh?=
- =?us-ascii?Q?FGEyvWOKcsKOUfMHKBAAMc4ifYTFLvb3lcQCf2YLBvKiyQF4df/kSVQAq19H?=
- =?us-ascii?Q?39P9cKZYa2f5DqxSu1yXgYjwQFHFXcVwlYKK9a9FjFWZDA/z9VBonnYuaego?=
-X-MS-Exchange-AntiSpam-MessageData-1: eNS/HPy8cN5DHeS8zUyP4NF4M+E21/07oUs=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e9a79914-a839-4183-8ef2-08df5228e344
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6900.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:06:07.6771
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zRxoK4Od6ItPk96K/1YvT4DnCwwopbjfUSs6agrPyjpuU8mFOvuh4ptMHq/llq+LGKBAsgyDv+hZS0Ew7+FUKA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB086827
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_090709_568165_E9403410 
-X-CRM114-Status: GOOD (  40.47  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261204_090839_528809_31768E94 
+X-CRM114-Status: GOOD (  10.65  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,199 +101,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 09:03:29AM -0500, Anthony Pighin wrote:
-> Hi Vladimir,
-> 
-> On Fri, Dec 04, 2026 at 12:35:23PM +0200, Vladimir Oltean wrote:
-> > The fact is that I don't see how a zeroed FBPR could possibly fit your
-> > symptoms.
-> 
-> You are right. I tested it on an LS1043A with a private pool (BPID 1)
-> of 4096 dummy addresses. I rewrote one stored FBPR in DRAM through a
-> non-cacheable mapping, then drained the pool, with EMCI masked in
-> ERR_IER so its status stayed latched:
-> 
->   FBPR rewrite                  zero addresses  EMCI  buffers lost
->   BP0-BP7 zeroed                8               no    0
->   BP0-BP7 and FBPR_BPA zeroed   0               yes   3200
->   BP0-BP7 and BPID zeroed       0               yes   2856
->   all 64 bytes zeroed           0               yes   2904
-> 
-> Each time, CEAR held the index of the FBPR I had rewritten. A zeroed
-> FBPR drops the rest of the list and never yields zero addresses. The
-> reproducer behind my commit message zeroed only BP0-BP7, which is the
-> crafted case, so it does not support the field symptom. The BMan half
-> of the patch has no basis, and I'll drop it.
+fwnode_graph_get_next_endpoint() already drops the reference on its
+previous endpoint `ep`, and the `err_notifier_cleanup:` path also calls
+fwnode_handle_put(ep). Calling fwnode_handle_put(ep) inside the loop
+body therefore drops `ep`'s reference a second time both on the next
+iteration and on the v4l2_async_nf_add_fwnode() error path.
 
-If I'm right it also means your patch does not fix the bug you're
-actually trying to track down, correct?
+On OF graphs this underflows the endpoint node's refcount on overlay
+teardown or repeated probes (deadlocking on devtree_lock when
+of_node_release() formats %pOF from inside of_get_next_child()):
 
-> > Did you ever reproduce this problem with the upstream driver
-> > that you're patching?
-> 
-> We hit it with the upstream dpaa_eth driver (fsl_dpa). The oops was on
-> v5.15.135. The NULL buffer log is from v6.6.52, after we added the
-> check, which only drops and logs.
-> 
-> > You also didn't mention which interface was receiving traffic, and what
-> > BPID it was using?
-> 
-> mgmt/eth0, which is fm1-mac3 and the only DPAA interface on the board.
-> Its bpids file reads 0.
-> 
-> > To me, the more mundane explanation that
-> > someone is handing buffers with address 0 to bman_release() seems
-> > infinitely more likely than such an accidental corruption.
-> 
-> Releasing address 0 does reproduce the symptom, but not by any path I
-> can match to the field log. One all-zero FD enqueued to mgmt/eth0's Rx
-> error FQ gave:
-> 
->   fsl_dpaa_mac 1ae4000.ethernet mgmt: Err FD status = 0x00000000
->   rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=590, status=0x4
-> 
-> dpaa_fd_release() put address 0 into pool 0, and FMan received the next
-> frame into it. But that path logs "Err FD status" first, mgmt/eth0's
-> message level includes hw, and the field log has only the NULL buffer
-> lines. An all-zero FD on a Tx FQ was dropped without releasing
-> anything. I have not found what released the zero addresses on the
-> failing boot.
+  refcount_t: underflow; use-after-free.
+  Call Trace:
+   kobject_put
+   of_changeset_destroy
+   free_overlay_changeset
+   of_overlay_remove
 
-There is clearly a misunderstanding here. I never said an all-zero frame
-descriptor. I said the buffer address is zero. They are not one and the
-same data structure. The FD is a QMan data structure, and its ADDRESS
-field may point towards the address of a buffer that FMan acquired from
-BMan on RX, or to something else (system memory that was never in BMan; a
-scatter/gather table, etc).
+  Call Trace:
+   of_get_parent
+   ...
+   of_node_release
+   of_get_next_child
+   of_graph_get_next_endpoint
+   xvip_graph_parse_one
+   xvip_composite_probe
 
-I have no idea what "one all-zero FD enqueued to mgmt/eth0's Rx error FQ"
-means and therefore what you tested.
+Drop the redundant fwnode_handle_put(ep) inside the loop.
 
-I meant that inside the struct bm_buffer that gets passed to bman_release(),
-the "hi" and "lo" fields (in a union with "data") are zero. That was my
-suspicion. This way, a buffer address of 0 enters the BMan BPID that
-fm1-mac3 uses, and FMan will acquire this buffer address when it
-receives frames. No all-zero frame descriptor involved - none is needed.
-The important caller of bman_release() is dpaa_bp_add_8_bufs(), called
-from dpaa_bp_seed() and dpaa_eth_refill_bpool(). I am ignoring the other
-callers from dpaa_fd_release(), those are just some opportunistic buffer
-recycling schemes added for received packets that are otherwise errored
-and their underlying buffers shouldn't be delivered to the network
-stack, so what else to do better with them than to send them back to
-BMan right away, shunting the kernel memory allocator. I was never
-suspecting these other call paths, as there would have been other signs
-you would have noticed first.
-
-Anyway, the explanation from the previous paragraph is irrelevant,
-because what I didn't take into consideration in my previous email is
-the fact that bman_release() itself may be buggy, not the caller. That
-you may tell it to release a valid buffer address in the pool and it
-puts zero instead. After reviewing bman_release() itself, that seems
-even more likely.
-
-I have a suspicion that your problem may be fixed by the patch below.
-Please try.
-
------------------------- >8 ------------------------
-From 59c6172e11768cf49f90232a97994392f503c133 Mon Sep 17 00:00:00 2001
-From: Vladimir Oltean <vladimir.oltean@nxp.com>
-Date: Fri, 4 Dec 2026 17:18:40 +0200
-Subject: [PATCH] soc: fsl: qbman: fix race between finding and filling an RCR
- entry
-
-Software interacts with the BMan through a thing called Software Portal
-(struct bm_portal). There are enough such portals that the driver keeps one
-affine to each CPU, and the locking scheme is such that get_affine_portal()
-calls get_cpu_var() (this disables task preemption and thus migration) and
-local_irq_save() avoids hardirq/softirq context from trying to acquire the same
-portal, resulting in a deadlock. The created context ensures nobody else may
-concurrently interact with the portal as long as they keep using the same
-affine scheme.
-
-One of the things that the BMan software portal contains is the Release Command
-Ring (RCR) with 8 entries, used by bman_release(). Software is the producer and
-QMan the consumer, so bman_release() has logic to wait for rcr->available to be
-updated, indicating that the ring may hold the new RCR entry. If the RCR is not
-available, bman_release() relinquishes the software portal before retrying. If
-available, bm_rcr_start() gives the RCR entry that is available for writing.
-
-The problem is that bman_release() relinquishes the software portal even if a
-RCR entry is available, to quickly re-enter another atomic section which
-actually performs the RCR write outside the "do {} while (--timeout)" loop.
-
-In the window between the first and the second atomic sections, another
-bman_release() call on the same software portal can run concurrently (the
-calling context may be from the task that runs dpaa_eth_probe() -> ... ->
-dpaa_bp_seed(), so both preemptible and interruptible). This second
-bman_release() will find the same RCR entry "r" to be available, as returned by
-bm_rcr_start().
-
-The preempt/interrupt train can continue ad infinitum, but let's assume the
-second bman_release() call, which interrupted the first, manages to enter the
-second critical section, populate and commit the RCR entry. bm_rcr_pvb_commit()
-increments rcr->cursor by calling rcr_inc().
-
-Execution resumes in the first bman_release() context, and this still has a hold
-on the 'r' local variable (representing a RCR entry already committed). What's
-really problematic is that bm_rcr_pvb_commit() does not take this 'r' local
-variable, but it re-reads rcr->cursor, which was already advanced earlier
-rcr_inc()!!
-
-So a RCR entry that nobody wrote anything valid to got committed to BMan.
-
-If the race condition happens quickly after boot (like, during the first 8
-dpaa_bp_add_8_bufs() calls), the rcr->cursor committed by the preempted
-bman_release() call will probably be all zeroes, so this will release 8 buffers
-with address zero to BMan. If the race happens later than that, the stale
-contents of rcr->cursor, from 8 bman_release() calls ago, will be recommitted
-to BMan, resulting in even more hard-to-debug chaos.
-
-The fix seems to be rather simple: if bm_rcr_start() gave us a valid RCR entry,
-keep a tight grip onto the atomic context until we commit it to hardware. No
-two-step nonsense. The vaguely-similar-in-principle qman_enqueue() does the
-same thing when "eq" is non-NULL.
-
-Fixes: 1f9c0a77278b ("soc/fsl: Introduce DPAA 1.x BMan device driver")
-Signed-off-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Fixes: d079f94c9046 ("media: platform: Switch to v4l2_async_notifier_add_subdev")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/soc/fsl/qbman/bman.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Compiled with W=1 on x86_64 (0 warnings) and verified on v7.4-rc5 with a
+DT overlay probing xilinx-video: before the fix, a single probe + overlay
+removal hit refcount_t underflow and repeated rebinds hit the devtree_lock
+stall inside xvip_composite_probe(); after the fix, 10 overlay cycles x 5
+probes passed with 0 errors or warnings.
 
-diff --git a/drivers/soc/fsl/qbman/bman.c b/drivers/soc/fsl/qbman/bman.c
-index f22eff294122..d929c2ce8a5e 100644
---- a/drivers/soc/fsl/qbman/bman.c
-+++ b/drivers/soc/fsl/qbman/bman.c
-@@ -752,19 +752,17 @@ int bman_release(struct bman_pool *pool, const struct bm_buffer *bufs, u8 num)
- 		if (avail < 2)
- 			update_rcr_ci(p, avail);
- 		r = bm_rcr_start(&p->p);
--		local_irq_restore(irqflags);
--		put_affine_portal();
- 		if (likely(r))
- 			break;
+ drivers/media/platform/xilinx/xilinx-vipp.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/drivers/media/platform/xilinx/xilinx-vipp.c b/drivers/media/platform/xilinx/xilinx-vipp.c
+index 786e4f2e6..d997fed57 100644
+--- a/drivers/media/platform/xilinx/xilinx-vipp.c
++++ b/drivers/media/platform/xilinx/xilinx-vipp.c
+@@ -353,8 +353,6 @@ static int xvip_graph_parse_one(struct xvip_composite_device *xdev,
+ 			goto err_notifier_cleanup;
+ 		}
  
-+		local_irq_restore(irqflags);
-+		put_affine_portal();
- 		udelay(1);
- 	} while (--timeout);
- 
- 	if (unlikely(!timeout))
- 		return -ETIMEDOUT;
- 
--	p = get_affine_portal();
--	local_irq_save(irqflags);
- 	/*
- 	 * we can copy all but the first entry, as this can trigger badness
- 	 * with the valid-bit
+-		fwnode_handle_put(ep);
+-
+ 		/* Skip entities that we have already processed. */
+ 		if (remote == of_fwnode_handle(xdev->dev->of_node) ||
+ 		    xvip_graph_find_entity(xdev, remote)) {
 -- 
 2.53.0
------------------------- >8 ------------------------
 
