@@ -2,80 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26923606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:29:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13069606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:32:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M6EJ2L36;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YV0blv88
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nqVgFf17;
+	dkim=pass (2048-bit key, unprotected) header.d=c127.dev header.i=@c127.dev header.a=rsa-sha256 header.s=purelymail1 header.b=hlirZadI;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=O0Lo75JI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dmUbjx2WdB3HCXSVGscXG93h7JNhwxBX2VCgQ1kC5KY=; b=M6EJ2L36YMywYy
-	3ogmsHK9pfBxglh6q4CUm0XIuxHVBLbbfU1hVurQjknNeu7BjWcoAzbmoO2LMygrsMj5wEd9PxD7r
-	IoLL7ZLRAaS0pL+7wemtT0O9hmJKZsMmwTHT/OCHzs870hSCw5+tMaAnuQGFB0vpYoD9y82+sDDlJ
-	aXCWDExTg06oprUWHKNaRjUjBkXKwR8HpTUvjLHzLZHhoVfuppEk/T6Cfp5KIkKQ1MUN8zSMkhxOG
-	dbfaUtsRPWZC/VbdLbL4VwI8buRlv0e9T5DS7qVjcxatuqSLqN83ohH/LLXo6ZBkzoUBEj0qSIzyR
-	xdg19qawxBtbGmikvacQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=21zhWvD2Z8tRPcdxdPZMiuNvr5HEq7gmHq7cbRwVZc0=; b=nqVgFf17AfcL5Zbbu8C34+JEUp
+	EmpgFYNJytn0SJP4RTkDPLrmLy1vXp/p5nfVfu2VN7ueeXpRZzLPOd9efsYfi4f57ppy/eZ/7ZYp6
+	9rNnjOq9XAIJCWDFV0Y/Yh7KtEn3cutjU+joeiu7XZbbar0QjxjFhwGt8GPIGvH3lmHBXjh05Bp/9
+	evWo0x5YCarav98u9Otqv5pEboSjzM/yp6DichoDVjbeG2QdUkhL7cVMVtkRnGk4BJdPJJmNHiNxx
+	k0p/yJdpwutOxKPlMIrymFuxi45KY+d9AxRgJ+CURzU3OjJX0eu2w4clBCcW5qeCo2VPwt5EG8vXv
+	dbUeNfEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZY7Q-00000001B4h-3Ub1;
-	Fri, 04 Dec 2026 18:34:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZZxD-00000001S12-0bEF;
+	Fri, 04 Dec 2026 20:32:27 +0000
+Received: from sendmail.purelymail.com ([34.202.193.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZY6i-00000001AeJ-2w6S
+	id 1xZZx7-00000001RyH-0z7E
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 18:34:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C165460F18
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 18:34:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7716D1F00A2B
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 18:34:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409247;
-	bh=dmUbjx2WdB3HCXSVGscXG93h7JNhwxBX2VCgQ1kC5KY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YV0blv884SXA8EFoR5oVs3xBgqGRq+2xwmXfhDcog5kMNJ7m+y5HTlx5LMkZ5AFnx
-	 o/CBTaPoHIi8ij/JoLNRfxtevesd3iJ3MW14vSlyGCCVyabv4M6jnfIhEYfWgEJb/M
-	 AIKX1NOV7A4g5IVWOl/zY0k/0DxlRlwWU9un1qSgPk6mLVP8QHI5Diy9m0CafZc7Vf
-	 JD8lgEA0TUgmayKszo/Rye4P6VeW/9PkJeajDvx+7rPeUq7f0mxtF6ilMsyAL4d7Kf
-	 MDz4eqdSieAjJogTZ5J41qOWISCEHr/Ih3Et20BVsUAMvWn9BBstSa5rU1ARtZGicQ
-	 X6YZsODFYi2lA==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso984621e87.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 10:34:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH0jNhZN9mraBILjCWVRLPzmP6r6g6l1sp3HEUeT8JG1OinV9gHFadN2+hQFvG6D0h7aj3N6QGbl0uXhlenJ000@lists.infradead.org
-X-Gm-Message-State: APuU4Z9JpXS1U2qssLj6cXtMyvEYm89UdX/JKg0JCedJaYmWDgjBTZPg
-	RuPuRUst7aIRhZfG2VU8NvwhIAFgennNwUt07TQKta69AAK0t51zb+ZnW8Kz0Iod7dB3d7Qs0CV
-	B5S2GZtpypJNn091LRqX8Z3VN7yi/VeU=
-X-Received: by 2002:a05:6512:669c:20b0:5c1:4cce:b97a with SMTP id
- 2adb3069b0e04-5c38887a3d5mr351785e87.64.1796409245890; Fri, 04 Dec 2026
- 10:34:05 -0800 (PST)
+	Fri, 04 Dec 2026 20:32:25 +0000
+DKIM-Signature: a=rsa-sha256; b=hlirZadIhUpbEh+KeII4W8/wQ6dAu1q5I585B5MZWeY2P3WxAcUbzA9bAF2+YFg5eFD2mPSgWK2HVCOfDfF2vmMBfoe3rTdp5lO9V+U0NWUGJ+HSezMGVLbKPj29T8kZQhpIY2z2IN6eg2E/fkM5jw5COEBlCoV3HVM0m7DWQUmOZgQ1iLLN3Vure5g9Xi5is5ymZ9dBun4sAi4L4tuTs5pGMiAsY+QlXaKbAsxxJupeo1nca/T/j2KEd9IJtHfhttmpArdPm221z8OrDHLgPqvPJAis+Ik1ncytD6ciwUmQngrPXlk/VapwY+cGLAmu77qezXUhWJm2G4EdcFtgzw==; s=purelymail1; d=c127.dev; v=1; bh=ATM380pF2T3f6LHFrpY6+8DcLrRDTK+iu9W+ZwNuHSQ=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=O0Lo75JIwR9Sf0A2Q9ecekLXmy4IWNkd7Ixy6E3RWJhwFZs4gLhdao4vmc9bShrcr491MOVMR/aYd+ImcGiw/Z74QboMJuu5ugTzqhRdDR7RYErCza+a01BXU+OXnDkmCdaz7Tu4Kta6lefmV5aQ4aez+kEgq5MOLidI9dwMmqEymnNxiTgs87oQT46gprnuCupx8FEVgmcv7Lg1AMfI/EO68qvXKbNgSaf2iEVeJ+Ih9/5G7gBDIDrEZwgKyfJdmUD6l+m/GSKTI7g9sDHeozWctbURhT0lNuYsSydJyr7ix85fT6hqEMqwkqxQEkE51fQyAGouBq42aJtLzAcDTA==; s=purelymail1; d=purelymail.com; v=1; bh=ATM380pF2T3f6LHFrpY6+8DcLrRDTK+iu9W+ZwNuHSQ=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1017243:43747:null:purelymail
+X-Pm-Original-To: linux-arm-kernel@lists.infradead.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1639315925;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Fri, 04 Dec 2026 20:31:46 +0000 (UTC)
+From: Johan Alvarado <contact@c127.dev>
+To: Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Yao Zi <me@ziyao.cc>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	netdev@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	Johan Alvarado <contact@c127.dev>,
+	Pengfei Zhang <zhangfeionline@gmail.com>
+Subject: [PATCH net-next 3/3] net: stmmac: motorcomm: mask the MSI vector during NAPI
+Date: Fri,  4 Dec 2026 15:31:30 -0500
+Message-ID: <20261204203130.287919-4-contact@c127.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204203130.287919-1-contact@c127.dev>
+References: <20261204203130.287919-1-contact@c127.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <axMETGgCJy3ivXda@ashevche-desk.local>
-In-Reply-To: <axMETGgCJy3ivXda@ashevche-desk.local>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 19:33:52 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0ich6wdKr1+JjSLCXO9a5=tofSMbJwDyut+j4BiKBsosg@mail.gmail.com>
-X-Gm-Features: Aa3M54rNq8NVvBvQ8xU1P6YKBV_StlnVsBtmM5LRKRp2UHYVFVQCfsz6qAGTZbg
-Message-ID: <CAJZ5v0ich6wdKr1+JjSLCXO9a5=tofSMbJwDyut+j4BiKBsosg@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 0/9] ACPI: ARM64: Implement IRQ mapping probe
- deferral for static table devices
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Hanjun Guo <guohanjun@huawei.com>, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Robin Murphy <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_123221_457601_FD8CCBCF 
+X-CRM114-Status: UNSURE (   9.58  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,105 +79,93 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026 at 7:20=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Mon, Nov 30, 2026 at 09:54:32AM +0100, Lorenzo Pieralisi wrote:
-> > On ACPI ARM64 some platform devices (ie SMMUs, MPAM, MMIO MEM timer) ar=
-e
-> > created when the respective static ACPI table (GTDT, IORT, MPAM) entrie=
-s
-> > are parsed and the platform device resources, inclusive of their
-> > IRQ number are stashed in the platform device resources to be used by
-> > device drivers at probe time to retrieve the resource values.
-> >
-> > For IRQs, this works well as long as interrupt controller drivers
-> > managing IRQs for those devices are probed before the code creating
-> > the  IRQ mapping out of static table GSI numbers is run, in that the
-> > interrupt controller drivers create the IRQ domain that allow the actua=
-l
-> > IRQ mappings.
-> >
-> > So far, that's always been the case on ACPI ARM64 systems given that
-> > IRQs were routed to the GICv<5 interrupt controllers (wired and MSI)
-> > and those controllers drivers probe earlier than any code creating
-> > GSI mappings out of static ACPI table entries.
-> >
-> > With the advent of GICv5 - wired IRQs (former GICv3 SPIs) can be routed
-> > to a GICv5 IWB; the IWB is modelled as a device and its IRQ domain
-> > is created when the IWB driver probes - that might be later than
-> > the device drivers for platform devices created out of static ACPI tabl=
-es
-> > probe, resulting in failures to map the IRQs because the IRQ domain is =
-not
-> > registered yet so the IRQ mapping cannot be resolved.
-> >
-> > This RFC series aims at solving this issue and should be used as
-> > a starting point to build a solution and hopefully get some feedback.
-> >
-> > PATCH 4 is a fixlet, I included with the series since I noticed
-> > while updating the arch MEM MMIO timer driver.
-> >
-> > Herein below, some technical details behind the patchset decisions
-> > and questions to be addressed.
-> >
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> > Misc design info
-> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >
-> > The main idea behind the patchset relies in augmenting the ACPI
-> > static fwnode with a structure backing to stash GSI number,
-> > trigger and polarity (and possibly its "name") so that the device drive=
-rs
-> > can retrieve their values in a uniform manner when the device drivers
-> > probe, the same way it is done on OF.
-> >
-> > I converted IORT table platform devices to provide an example of
-> > what it looks like and check whether that's the right direction of trav=
-el.
-> >
-> > A question I have about this approach is that resources for a given
-> > device are stored in separate data, struct resource for MMIO address
-> > space and ACPI static fwnode for GSI data.
-> >
-> > I decided to handle the arch MMIO timer conversion differently as
-> > a point solution. Converting the arch MMIO timer to ACPI static fwnodes
-> > would require creating an ACPI static fwnode per-frame and would
-> > complicate things for not much. Instead, I just stash the GSI
-> > number and properties in static data per frame (that exists already,
-> > struct arch_timer_mem_frame) at GTDT parse time that can be
-> > used by the driver later to map the GSI when the MMIO timer driver
-> > probes.
-> >
-> > acpi_register_gsi() was augmented to return -EPROBE_DEFER to handle
-> > a missing IRQ domain and therefore enabling probe deferral.
-> >
-> > The fwnode API was augmented as well so that device drivers can actuall=
-y
-> > retrieve IRQ numbers using standard platform device APIs:
-> >
-> > platform_get_irq*()
-> >
-> > when the fwnode itself is an ACPI static fwnode value.
-> >
-> > I tested this on a GICv5 FVP model by re-routing MMIO timer and SMMUv3
-> > IRQs to an IWB and checking that IRQ mappings and probe deferral work.
-> >
-> > Feedback more than welcome.
->
-> It doesn't look awful in my opinion. But claiming them ACPI static nodes =
-seems
-> too premature. These are for IRQ so far, perhaps name them accordingly?
+On the YT6801, an RI or TI set while the DMA channel interrupt is
+masked for NAPI raises no MSI on unmask. During a 64-byte UDP TX flood,
+bpftrace shows over 1300 gaps longer than 2 ms between
+stmmac_napi_poll_tx() calls per 10 s run.
 
-I agree.
+The glue INT_MODERATION register, set to 200 us by motorcomm_init(),
+adds up to 200 us of RX latency on top of RIWT (ethtool -C rx-usecs).
+With rx-usecs 33, the median ping RTT is 0.32-0.36 ms with
+INT_MODERATION at 0 and 0.53-0.54 ms at 200.
 
-Making it clear that this is IRQ-specific would help and there are
-some details to iron out, but overall it doesn't look horrible to me.
+Set STMMAC_FLAG_NAPI_MASK_MSI_VEC under MSI-X and INT_MODERATION to 0.
+The vector mask alone keeps ping RTT at 0.80-0.87 ms, and moderation 0
+alone drops 64-byte UDP TX to 50.2-50.8 kpps.
+
+Orange Pi 5 Pro (RK3588S, YT6801 on PCIe 2.0 x1), 7.3.6 backport,
+default coalescing (rx-usecs 328, tx-usecs 5000, tx-frames 25), iperf3
+to a peer one routed hop away, 10 s per test, 5 interleaved runs,
+min-max. TX poll gaps are gaps over 2 ms traced with bpftrace.
+
+                              before        after
+  ping RTT (ms)               0.82-0.86     0.60-0.66
+  TCP RX (Mb/s)               917-923       931-935
+  TCP TX (Mb/s)               826-866       839-867
+  UDP 64B TX (kpps)           67.3-68.1     76.9-78.7
+  TX poll gaps per run        1381-1587     14-298
+  UDP 64B RX loss (%)         0.65-1.60     0.01-0.06
+  CPU, TCP RX (%)             10.1-12.4     11.6-13.9
+  RX interrupts/s, TCP RX     1751-1776     2999-3007
+  TX interrupts/s, UDP TX     884-928       7684-8492
+
+RIWT alone now times RX interrupts, which accounts for the extra CPU.
+
+motorcomm_resume() calls motorcomm_init(), so the setting survives
+resume. Link down/up during a UDP flood left no unbalanced enable_irq()
+warning.
+
+With a single MSI only the moderation change applies:
+
+                              before        after
+  ping RTT (ms)               0.62-0.74     0.63-0.66
+  UDP 64B RX loss (%)         0.68-2.20     0.01-0.03
+  CPU, TCP RX (%)             9.2-13.2      13.6-14.1
+
+TCP throughput did not change.
+
+Signed-off-by: Johan Alvarado <contact@c127.dev>
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c b/driver=
+s/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+index 42f0b11a7b60..627cf4000dea 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c
+@@ -174,8 +174,9 @@ static void motorcomm_init(struct dwmac_motorcomm_priv =
+*priv)
+ {
+ =09writel(0x0, priv->base + MGMT_INT_CTRL0);
+=20
+-=09writel(FIELD_PREP(INT_MODERATION_RX, 200) |
+-=09       FIELD_PREP(INT_MODERATION_TX, 200),
++=09/* Interrupt coalescing is left to the stmmac core */
++=09writel(FIELD_PREP(INT_MODERATION_RX, 0) |
++=09       FIELD_PREP(INT_MODERATION_TX, 0),
+ =09       priv->base + INT_MODERATION);
+=20
+ =09/*
+@@ -272,7 +273,8 @@ static int motorcomm_setup_irq(struct pci_dev *pdev,
+ =09=09res->tx_irq[0]=09=3D pci_irq_vector(pdev, 4);
+ =09=09res->irq=09=3D pci_irq_vector(pdev, 5);
+=20
+-=09=09plat->flags |=3D STMMAC_FLAG_MULTI_MSI_EN;
++=09=09plat->flags |=3D STMMAC_FLAG_MULTI_MSI_EN |
++=09=09=09       STMMAC_FLAG_NAPI_MASK_MSI_VEC;
+ =09} else {
+ =09=09dev_info(&pdev->dev, "failed to allocate MSI-X vector: %d\n",
+ =09=09=09 ret);
+--=20
+2.56.1
+
 
