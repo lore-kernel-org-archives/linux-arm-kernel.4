@@ -2,80 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA7606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3506606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oSqTvIle;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtxdN/v/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uBZy7iW1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASkWemd+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RMLtevl0IyaAX3xUnQa/JhjliYQNJmmGmtGGWiHt8LQ=; b=oSqTvIleMMYw/Z
-	vyQwijW4jco5pQGxYOXdFk11wqRrSxk0kz27aJsTtATSZmJKEpV9+RYJQXnNSPJ9nP/tfTTr8sL08
-	L2vDYKO0Vw1cX6DXjL0dI4PLnptTd7r29t5Nq+Hzueg195F5BUghUBflWB2CWOZ2mCehjY6x2U8mG
-	Mkg2Gx1OSXTDPFAV+N7tprxdb/LsybIDNqab7ESl6wyVicAPLJQjRKMxDPwDFio436pTg+RBs7Glp
-	tmwBJoiRLbZ8771JFhEzDjjFpOzkzClPB81IKs+quAWyqZKa7FdF+ti2ZI7XAlZyv/D6X/frT0Kz8
-	ucfcyxMByrttEo/KL8Ig==;
+	List-Owner; bh=v/pIlC5ID7zKdnqwjgIg93OPHOrnI+C+37tXr/KResI=; b=uBZy7iW1ajzYyq
+	r1Q3MtldIkeqWS20lN7VH0Xk6ruyCT9CeLN4KcsS+/3mh4c6JhRlvLOKpqUBC+8tbwjbQ3wa/vsPL
+	cXW50tqrdsKlesXMK648fcuyvR/o8LtE5N9plR2UyBWyBJibgh9PtO3eBKCrDB7Rk5GCbwh0oEfWX
+	IQ2qh523bUzJVbKsKI4etzqSvJUfLn0HlX5+1FbACLeCF9d5UpV5aIZQCLD18+RiA+8KjBDF1AEqV
+	tELmvjcHi2BcOjuN6fqR334L0OqDRLP738RoYiHydGAJXbyX6qJwnMQunELo3u6ApMBSDsEZkpmd2
+	IkaLx4ZlPNOfTgQwkFNA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVKp-00000000msK-3Gtk;
-	Fri, 04 Dec 2026 15:36:46 +0000
+	id 1xZVLv-00000000n2Z-0bXu;
+	Fri, 04 Dec 2026 15:37:39 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVKf-00000000mpd-0NJG
+	id 1xZVKf-00000000mpf-0NF0
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 15:36:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B9F94606D;
+	by sea.source.kernel.org (Postfix) with ESMTP id B5BC541A38;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6091F000CE;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AD81F0092C;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796398580;
-	bh=RMLtevl0IyaAX3xUnQa/JhjliYQNJmmGmtGGWiHt8LQ=;
+	bh=v/pIlC5ID7zKdnqwjgIg93OPHOrnI+C+37tXr/KResI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HtxdN/v/bZhZH+l1AIOnkQ5g2GgOsffC9NJxQ62RBn3PtImqaFuNn3pG6NevsswiN
-	 crWZ2thoBomTLk7jY6kKFNmYtcX7rW6zOEnxfm2zzxJtNrPAlq7Jk9279YC0jYPYzD
-	 FZW54asetwbSPUYc3LN2dR9fG8wU7TCSkV/bItAsx2olB0BYgQbNud4CI+sfTx8T07
-	 wwfQB0Ma06pY+6ePIKsAEDSfsci3e9EsT3AsdXav2sWkSeSMku73jE9ua0RvO29jc3
-	 P1hdhbwH35Vl5UFXU+pAys2N2k7aBYwqq2U+AnK0kCBL45LJdF+G3epiRi9y7y+9Hu
-	 hauAnq4Ngbt9g==
+	b=ASkWemd+YvLMHmjOvtfdsabOtgEbOtHXfMr6ted6dq9WUAJ4VFy7uLfMy5uB5JjYv
+	 2xfzNqniVNhkeeO4sHW6EQTFvuNMZUjS5Zxt5/lQ9rjPOjYgRqIxiI5llucbAEc2q9
+	 7cQpT82dv04q25b4BnljCsM56t7fqrFNHpBpIIPcinOESpANKTDOLt/O3fNkRK9uvn
+	 1x/QGNuVZRyUgURXJZpqR+TTSP3PpYBZkdnhQB6EYR1DnuVgpi9Ke52ICBP0NGFNvd
+	 DHXbLw9mXoD+KnVGNSHFuwgz2wbuoAI2r6Z/FTo08oR5VP7k6vqYLFKJ9/mm+OZQUe
+	 V/GnrPlgB88Aw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZVKc-00000007BHq-2Cqc;
+	id 1xZVKc-00000007BHq-3F96;
 	Fri, 04 Dec 2026 15:36:18 +0000
 From: Marc Zyngier <maz@kernel.org>
-To: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
+To: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+	Marc Zyngier <maz@kernel.org>
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Dan Carpenter <dan@pereq.eu>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Handle trapped reads of SCTLR2_EL2
-Date: Fri,  4 Dec 2026 15:36:10 +0000
-Message-ID: <179639847313.1420428.13195913163275974743.b4-ty@b4>
+Subject: Re: [PATCH] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+Date: Fri,  4 Dec 2026 15:36:11 +0000
+Message-ID: <179639847298.1420428.11091104148713749935.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
-References: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
+In-Reply-To: <20261123182312.4842-1-maz@kernel.org>
+References: <20261123182312.4842-1-maz@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, broonie@kernel.org, ljs@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, dan@pereq.eu, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -95,27 +93,23 @@ X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 21:33:52 +0000, Mark Brown wrote:
-> A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
-> local emulation.  The descriptor for it uses access_vm_reg(), which
-> is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
-> for a read.
+On Mon, 23 Nov 2026 18:23:12 +0000, Marc Zyngier wrote:
+> Should a guest be slightly foolish and submit a S2 TLBI with a TTL hint
+> that describe a base granule size smaller than the host's page size,
+> we take the resulting size at face value and feed it to the S2 unmapping
+> code. Which legitimately screams about something not being page-aligned.
 > 
-> Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
-> a straightforward read path.  For the write path this drops the use of
-> kvm_toggle_cache() which checks if cache flushes or disabling of
-> HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
-> so a write to it cannot trigger a flush.  If the caches were already on
-> we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
-> present on systems with FEAT_S2FWB this should not occur, but in any
-> case it would be a performance rather than correctness issue.
+> The architecture allows us to drop the TLBI on the floor, as we don't
+> support a S2 granule size smaller than the host's page size. But it turns
+> out that doing so is proving pretty hard (we call compute_tlb_inval_range
+> from a number of places, none of which is amenable to an early out).
 > 
 > [...]
 
 Applied to fixes, thanks!
 
-[1/1] KVM: arm64: Handle trapped reads of SCTLR2_EL2
-      commit: bafb0d70cc7982aff58fb78c08a5c69bf767c812
+[1/1] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+      commit: 8980b5ce58246e7663ac73f1ae73492da1b6d554
 
 Cheers,
 
