@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3B7606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EA3606A686
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CDO5GWCA;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Aws5+27y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YaLkIOeJ;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=HMDB4MRW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jsSYgT8A1+R0yRXM/Xa2wY5JSG9WjFCm8ok8ZCO+nBM=; b=CDO5GWCA0F9Ceo
-	bRQ2K1AeAcMGbHunuwHyr9iOx3W8PpdncUiF31aHX1eFdjuY8HR9/F3IzsFtSqzTqrWFs5XLsJ74e
-	W4rZKPKLnATawq4Qhpfz/0Sxo63TZu96aeHt4rkYa1sVA2ODsKeTyQn+WAthNzYEu7wbLh92Ono/u
-	4ncuDiLgFnm1TWOITrENX1Sddly8sf7PWcFCp+q+z7h2QXhCpt7/yTG9gyAD9RllaqyxoOjEpw4kf
-	Kct+dn0bDqguuQjJIod63CB5Now94JduLjhfht0WwF/o5Fck2M/Z1s3ELKkBFxkkNXK9ZMqEbSLKv
-	NN3MuSbaSgs3JqJzThAA==;
+	List-Owner; bh=zFAbSv4cznoPaem/O+hsty4xOKijYEkCsxbjv+BSZ9k=; b=YaLkIOeJB8S4KU
+	SN4KEK08dBzO9QNvOL5Pydcmk5YK99Z3U+SxzqXZway23t4fjpwUD637/7gtbpmmBZSGKZLQ5PRMM
+	Dfcb114XEsCM6Z6zbJRa5tnpXpq7JvbLuAYqIQOF4HSUhd1ARyJ6Udn4R6ZywHnC516weoA+BClTB
+	uhcStIDI/frVUTWjtQeS4o5JmfRCmMcyfS50uxGSK7viTNYOqtfZZp1BSnCC1X+br1YFd+hXZbNfl
+	2ZvEb+oXeck784Vni6tk6VGy6m0V1s4QOH0fwjwkK1d2iBClcgjC69m8YsrUeFPfxOH+rKoJKQuK6
+	KZPZizUbatBdd87cqlrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOy5-0000000HDF8-3jOx;
-	Fri, 04 Dec 2026 08:48:37 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xZOy6-0000000HDFQ-036P;
+	Fri, 04 Dec 2026 08:48:38 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOxw-0000000HD8j-1kTJ
+	id 1xZOxz-0000000HDB6-1ARP
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 08:48:33 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-491846221ffso563970f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 00:48:27 -0800 (PST)
+	Fri, 04 Dec 2026 08:48:34 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so5957175e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 00:48:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796374106; x=1796978906; darn=lists.infradead.org;
+        d=pereq.eu; s=google; t=1796374109; x=1796978909; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jsSYgT8A1+R0yRXM/Xa2wY5JSG9WjFCm8ok8ZCO+nBM=;
-        b=Aws5+27yodTFWD6HqBVfSqyM11fdq7Vlg1QrWnZFNcN8DuFcHXVx67CHrxGsLBv5tI
-         Y9ssXbfnyFHkb10Jag5xtRXRwrCvViX/PsS3Hoxyob9yuz08sKzUvr8sW7ghM10OyY4b
-         3IPrsJPNMvVNcPGgGNJctjewo4oz92BQneshVw143yOGKIrtDTV5ftHgVL5NAS4H91Cx
-         48ewwRopFOYEwO6eAA+T3fMr+1byeOlQVQoGOvKXwnWcwMLbiK9tHT3GqKWDYY0WNolf
-         49a32gGla3xICP5AMi1zxj0VYLBYhy2oFYsBCmdWodYmaG07eHbUu4dd3CdyVbLYvtw/
-         zh+w==
+        bh=zFAbSv4cznoPaem/O+hsty4xOKijYEkCsxbjv+BSZ9k=;
+        b=HMDB4MRWW5UL1H5IKHLx8JWs/BsGg+hMXZ7ly378UcOrzw1UFSAf4kxrcYKKeO61Ay
+         lVj+0H+bl6r1SU79r/NtIsbWzLHfYSEvx9zrIfnhAzLByvOes/msxdjp34tnKuG+JQ8V
+         Q8eGALW1rpICzJtZq1qKEtK2se4mc1Xk0k1d+WtdB66+mwAG+vylMPDhKKQsskiimbsX
+         /N1DPxzIseWsb9D8bHB5LmmshzFrjisniXzR2azJ8V27LtvnO015ZC+W8HbwdbDXuRFi
+         jRKMqZHx7Ni1yfBEP5whCCa3SzqvYJ5v92wFf8PYL3Z3tPpQrDlbh8KPjATeIf6+c2Rc
+         PBGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796374106; x=1796978906;
+        d=1e100.net; s=20260707; t=1796374109; x=1796978909;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jsSYgT8A1+R0yRXM/Xa2wY5JSG9WjFCm8ok8ZCO+nBM=;
-        b=m6TYRt0URcFpxZha18ap1sDe+nffgJXgaG7VegIeqV57CfOp/Ti4nIxinUI8RWVCIN
-         ZYNVj0cyUk9/3emUYMUmn1Isvt4XqtKgYM56SA6eY2dVmBXavMS8cT7NYKEABj4YiI8W
-         r++qyKmERSiE1AM4j3RpqrXzgquwIn2A0vSQ3UNd6n4GMttstMoVQM5Zx/zM5GP3IQeI
-         xmK0Wm5bBhAoHvxrlnvHkshrFg07ZYteFDOpqLD4C0KoEL3ONSOSKc+sU14FWSM1ebrl
-         pKe3HCz8UQwjUHahqkuZKq8PZ0iNiui2TxvGteniqT7hQdPxYQvL5d9wT5QxVPsAcro7
-         RLTA==
-X-Forwarded-Encrypted: i=1; AL+hErEIJthpMG+YZsHynqLCmZWF2VZS9J1khExrr07a8fpmQD8pgfF7aRFzksyIwc4VOK1cchj8VkpGlyxuEDnSwmcW@lists.infradead.org
-X-Gm-Message-State: APuU4Z9fcIpWFAqpy72X/Lu9tvEWbd/YdIOvmh15bKgkysJF+Ye8lyxN
-	0EXO9V+BlLTIPY8wzz1w2Gl/pz41QDyqzPKrxbBtI5WVW9KB3tF+MTrv24kkySry3vI=
-X-Gm-Gg: AZFdTZfAU05/9vZ7ReJLpTid85ryy0Y2zIKH98n4ArIQYONh3gKmefoZO3X7xFBCtWD
-	xLy3Lc7d+e9e1AyI5TuN9Xrrqajk4bI7wIn1WEy+v9yASF7BPrzDlnxqgw6T9AZa+KGhTrMjI5v
-	rR4EqDe3mpJhqYZKRih8S8klLnBqt+zZr0MnHFfSuJ7oJ8eUDuJwVJp9Ba4AzPd1z3JG90/uwxh
-	7uHyglmmcAi/yr7tskcdmRqoMQYPh7ooe4y0WxnrkJP2wA2I7DTs7/DigqW4hYsoSn4HwHVTKdw
-	YznDf0g/Zsf5kOw4Do2vLcriurFVNG3ESxDMt283a5GZVr+OpbxqHFXboAboBn40nKuvyLq37dt
-	2/tVNfS/uDIjyWEjPmzFN06Bh8oRxxW6jF3xyK8eScmEsvKFoFZyE0exaOHvrV1Q6LsnoCwykBl
-	fqZ/xhQ4VqH0Mq+IJhQlkEGABw48RNft94WmogkvsdbiphYgYGHDmNMUzCjFMrQ2OV3Klt9wRGx
-	VqALuSzzZ3T9QBl+gVrkKKio9dVSG4iT+0zsQZl+i4nt7Wdz4uE29oBFs8Mjg3fzCsz8+THfOZc
-	xAd46d4wvX6oynP2Gyc=
-X-Received: by 2002:a05:6000:4312:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4d1eb4f8c10mr2570871f8f.37.1796374106526;
-        Fri, 04 Dec 2026 00:48:26 -0800 (PST)
+        bh=zFAbSv4cznoPaem/O+hsty4xOKijYEkCsxbjv+BSZ9k=;
+        b=uELVlZaADPQhtImuVgk65QxwSK3Ce19Mp2+KWlw6r4UwHpVxCTe7jf9TS8VoMsTQuE
+         snNarPQGKwk9mbTApj2udPh5SiPbIkbWxj6OjyHoSA5hJTZOj1wHZJGErQBtPqOHdPOz
+         cCCnC5ht/jJosQ0d81EfC9F6uOqHuWKh8niWLQHq3UG9/1Mqot5BRUcmyc74INhmdWtk
+         9EfUonyRp67d8qD090E69eLBWV6UyKU6pXYvQ9NtwARSvmEl+xax1cU0uSj4O6poiXYY
+         qWqRTJ02Whe8DOsOU5GmxC2ai+CfpWFJjcEM78jvuNt64bPCdBpoxkAcuYfvOrzSMIUG
+         Djtg==
+X-Forwarded-Encrypted: i=1; AL+hErEfkTAdJrroIxg9Ico80QbRyNbGAFbzo5FGEOOMBGru4ndQQNYZxdQ5LGmMqEGEy+2fWj3TQSkJOFT7KMUqgkd5@lists.infradead.org
+X-Gm-Message-State: APuU4Z83tlY1aPD41mYPTbq5DUyOY9mWu52vcki5f5O1eEaxY20XcaNZ
+	qkKKhIf1tdZenKU0W0pUtXHJb5hQs2rI+NHQS8x0QHZnkdz67gVcClR/JZAdYpsMBNY=
+X-Gm-Gg: AZFdTZeDbkNCixChxLOTmS4hKHSoMaJGany9Fa1DAj/QNo0nnD8W9ldRk3amXd+ZKGj
+	IipfEte601mCKEtyZIxhs87XA52QIKV2zzei8JSVUGjWH5j8hTMFHzF6kR56cF85m2uP/W/4GXG
+	MMRH5nS6pVJ7gSGFeXiZtrAjn3IYrpXz+CvTgirN8Rqe06LROWJFStKjC4ALiBgWn7xsjlpheqi
+	RESfFGDqb9duXWy17+wEy0lCDYd2HId/zj291orDtX8T0q8CoIliiE3aYDw7FUZQUs2bo3bFmpf
+	alsxF0j1pqxD64anJOXW2vHNIIr1Agc/5eoQU7mak+Ul4yRGnibywSsdHjnnWEUCAoZaPBc/phZ
+	LcIegk7ksHQWbyV+k2VBQ6vWF0o7lcwW9ZDzoziE1M3kKxd9YeT/POUtwwv4DSXpJtiU44OYU/2
+	+L1avFaw2bg47LO/ifMkQMRhBa3Zqn8EjRBgMht1XCtTq3KWyZTZZxFxeFzZi7i0WNfDeo/bMQ5
+	bZSgPK7+yzA8ZOkwbvdvbO/c6B+6BQ5E8dl7KDjqPgIqowWZ1nFyVCSuzjtObh/eMkOrvz00pq2
+	fssmT8Rz87alIZvpmcuwRDSAEBfvJLB8qHE2c7aD
+X-Received: by 2002:a05:600c:6291:b0:4bb:abcd:4233 with SMTP id 5b1f17b1804b1-4bbeb8bb713mr22940815e9.19.1796374109328;
+        Fri, 04 Dec 2026 00:48:29 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm3826655f8f.34.2026.12.04.00.48.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00890f4sm143303625e9.8.2026.12.04.00.48.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:48:26 -0800 (PST)
+        Fri, 04 Dec 2026 00:48:28 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 04 Dec 2026 11:48:08 +0300
-Subject: [PATCH v4 4/9] KVM: arm64: Discard a pending SError when resetting
- a vcpu
+Date: Fri, 04 Dec 2026 11:48:09 +0300
+Subject: [PATCH v4 5/9] KVM: arm64: nv: Discard nested SError in
+ kvm_reset_vcpu()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-double_exception_v4-v4-4-523921511673@pereq.eu>
+Message-Id: <20261204-double_exception_v4-v4-5-523921511673@pereq.eu>
 References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
 In-Reply-To: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -103,8 +103,8 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_004828_483906_1AA62CB3 
-X-CRM114-Status: GOOD (  11.75  )
+X-CRM114-CacheID: sfid-20261204_004831_477560_0461E661 
+X-CRM114-Status: GOOD (  10.35  )
 X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -124,42 +124,33 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Resetting a vcpu with the KVM_ARM_VCPU_INIT ioctl keeps a pending
-SError.  We used to rely on vcpu_reset_hcr() to clear the SError but
-commit f1ff3fc5209a ("KVM: arm64: unify code to prepare traps") changed
-it to only reset HCR_EL2 before the vcpu's very first KVM_RUN.
+Vanilla KVM stores a pending SError in ->hcr_el2 but nested KVM stores
+it in the NESTED_SERROR_PENDING flag.  Clear the flag for nested
+SErrors when we reset the vcpu.
 
-If we reboot a guest while there is a pending SError then KVM delivers
-it to the freshly booted guest.
-
-Clear HCR_EL2.VSE in kvm_reset_vcpu().
-
-Fixes: f1ff3fc5209a ("KVM: arm64: unify code to prepare traps")
+Fixes: 77ee70a07357 ("KVM: arm64: nv: Honor SError exception routing / masking")
 Cc: stable@vger.kernel.org
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
 v4: no change
 v3: no change
-v2: new patch
+v2: New patch.  I split it up like this to make backporting easier.
 ---
- arch/arm64/kvm/reset.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/arm64/kvm/reset.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
-index 26081d273408..4b1917b48edc 100644
+index 4b1917b48edc..1899d927164c 100644
 --- a/arch/arm64/kvm/reset.c
 +++ b/arch/arm64/kvm/reset.c
-@@ -204,6 +204,9 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
- 	/* Reset system registers */
- 	kvm_reset_sys_regs(vcpu);
+@@ -206,6 +206,7 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
  
-+	/* Discard a pending SError */
-+	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
-+
+ 	/* Discard a pending SError */
+ 	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
++	vcpu_clear_flag(vcpu, NESTED_SERROR_PENDING);
+ 
  	/*
  	 * Additional reset state handling that PSCI may have imposed on us.
- 	 * Must be done after all the sys_reg reset.
 
 -- 
 2.53.0
