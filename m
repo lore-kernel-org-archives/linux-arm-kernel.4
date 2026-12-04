@@ -2,83 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C61D3606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C35CA606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a1YffQhq;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QoSJeivI;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=vjsuZY0r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S8S1KGZM;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gwVUPoKu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zg61dJI/9NLP00XQgDbfmZf4Sarvf0DeCwznJnxfxKg=; b=a1YffQhqQeJ2no
-	xAad9CKD+AHHHR4X7/4OOAG3wZIyrkPGwndWSTCp/H2bNd3eufpUIOD3zMduKMj4EKLCme2zHfydC
-	eUd7UNGFIqTMnEKvgnOqU+3owQBTjcbqgRdg4kdLa8WkHRRjaM1WfM0L4YlGiE88ydv7TzRSBNU95
-	Rd2JynIbtawYoUhNvlIQSZr2rWY2qXALO9ul/5K3x2b62grUJQ4crLCVnOrzhrbdTeDBW/N6KTy1P
-	Wf/fsvuZhMWImucUwRESZ3tPT9y/SWYZo6Q5QUtcd0zZRZeUKuUqpzB4RBTH1kWkn9fBvgOHfz/DU
-	ujuctnsP/DEgAYxw3tqw==;
+	List-Owner; bh=4Nxpc7KufTIPzltk/cXfET8JiYPSDSuNAcSsLWOngQM=; b=S8S1KGZMttGW1p
+	1D0a0KklZsoTbC2UKnPexZ9DHlXr76eNH9iZxExK5ahSp0LfdFBg/Rh+Tiki+5ab7d/N0J+5EKxl9
+	B7S8wL87GmnwvGP3xbQWFpha4gZ73tDcns6cHRGgD19zexgJzegEYXEOkCk+dGOF65AU0u3K2n84a
+	4dRvB18Qo4AMmZIgLbYeTyfMSCGZs1Ti8yHoyXC6I61JT6RLVA3SXnIA0QCcRy7Z7AKrLerm1h5s2
+	5GqcGsuLO7iORF2fO7DVVPisD/SZ+l+x50i1C1QcCfAfxOyfyoUNhFwtDra8BI/kpMVtxvBoLvzHX
+	ThDVf9pwFdb0LeKp2RSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNie-0000000Gw0U-1PIL;
-	Fri, 04 Dec 2026 07:28:36 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xZNkj-0000000GwnL-0p9C;
+	Fri, 04 Dec 2026 07:30:45 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNhF-0000000Gvc3-2hXF;
-	Fri, 04 Dec 2026 07:27:35 +0000
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796369186;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zg61dJI/9NLP00XQgDbfmZf4Sarvf0DeCwznJnxfxKg=;
-	b=QoSJeivI06aDQFFyEES/TgrLfvTmQuuauepsMqsRjgEMdTvKDUs3i5eHGgQVZB7dVpvFY/
-	nLvbC7tOscVIagR19WEywHN6jZi7Tc4HX1jGZylfZTSZslDSKmFbtYg8AfjShruBJfnBFB
-	flqr9sbIFIDMcmEyVo/jjCP4iN9CuCseFsk4DCAp74AQ1ejhhRsejmeJ67HHjGtjB0+6Vp
-	YnYpCE4biAOa/3rNTaC2glnrjIegWX0xkyxlahPf8N9cB8b8JjoC9IkIDvtI2zcies4sCr
-	NevTMUgt5MuuBrqeBehLg3T79Qoa8wnpUpYakW3LSORgIQLy2eiLgqLM6sov1Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796369186;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zg61dJI/9NLP00XQgDbfmZf4Sarvf0DeCwznJnxfxKg=;
-	b=vjsuZY0rfrFVPnvCt1ipFh/wFKeJg92H16owHvHt9CiIGDMfQ3rhxYc+fopDJphNRvNb/j
-	ktnlrfZtc4SkI5AQ==
-Date: Fri, 04 Dec 2026 08:26:09 +0100
-Subject: [PATCH 3/3] clocksource: Drop the inclusion of asm/clocksource.h
+	id 1xZNkf-0000000GwjO-2avK
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 07:30:43 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 488621A1946;
+	Fri,  4 Dec 2026 07:30:37 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1A8EF607FC;
+	Fri,  4 Dec 2026 07:30:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7A2F111EA1904;
+	Fri, 04 Dec 2026 08:30:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796369435; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=4Nxpc7KufTIPzltk/cXfET8JiYPSDSuNAcSsLWOngQM=;
+	b=gwVUPoKuQjxXAJ0tDziVSqhBbd1PrlP90LU36prikHYCouGo0XiY9S3Ihbc3kX9x+mGse2
+	5ELD8TNVnITPGW9C8yP2gwf1JfEtRtErotKz3d8j7WD/1oOSLj0lxSU37ehoRvb5reTtGA
+	6R8XTBlu1LmZzqkFWu36osN18WuJ6M2LHwpizqIVtKCrha7ypHDpqfXtutuYXod5znITht
+	e/GrnfXNxs9IsNVIrQDnwM/Z6XAHE+cMv6pCze2B3mXAjxcGNml94GnZGcoeTLNsYMlz14
+	HHZWpYnY8k/DZ3pP5/WKzd0gEFH8HbBQkDc2mp6WjloZ6FBVkCdTv3AgIOeuXg==
+Message-ID: <99e1a252-031d-4d2f-b21f-801e14a0839f@bootlin.com>
+Date: Fri, 4 Dec 2026 08:30:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 07/13] reset: add Synaptics SL2610 reset controller
+ support
+To: Philipp Zabel <p.zabel@pengutronix.de>, Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261130170352.12853-1-jszhang@kernel.org>
+ <20261130170352.12853-8-jszhang@kernel.org>
+ <cebd31b1-a246-4c58-8a97-f784a0c612dd@posteo.net> <axFLENpRAYMS7omd@xhacker>
+ <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
+From: Richard GENOUD <richard.genoud@bootlin.com>
+Content-Language: en-US, fr
+Organization: Bootlin
+In-Reply-To: <28907f7771b114d200baca6dec48d171fe54e0cf.camel@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-vdso-asm-clocksource-v1-3-6fae836f286b@linutronix.de>
-References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
-In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
-To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org, 
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
- sparclinux@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=5390;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=nvhyinRqqGNV77bwPrvZ65o6S9N7lg0KIZ/pCejeLZA=;
- b=joPvNA1FhKjlSdzOap/s/8B50htxFlFpQ1wm/ERvUvPe1IhOGuVYGtg35cnPlHpatNuIqElwW
- RXdxMe9DQ+RD+8kH6OLkSHBukSHo7hKkVEORsHo3rGu0f7Hl+POkU7Y
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_232711_876768_719B3DBB 
-X-CRM114-Status: UNSURE (   8.67  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261203_233041_830602_E845E55B 
+X-CRM114-Status: GOOD (  19.99  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,182 +88,119 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
 
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
 
-Also remove all the now unused architecture-specific files.
+Le 03/12/2026 à 16:11, Philipp Zabel a écrit :
+> On Do, 2026-12-03 at 18:57 +0800, Jisheng Zhang wrote:
+>> On Thu, Dec 03, 2026 at 10:29:02AM +0000, Richard GENOUD wrote:
+>>> Hi Jisheng,
+>>>
+>>> Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+>>>> Support the SoC and MCU reset controls exposed by the SL2610 system
+>>>> controllers. Match the MFD-created platform devices, use the parent
+>>>> syscon regmap and register each reset provider against the parent DT node.
+>>>>
+>>>> Handle both pulse resets and sticky resets with assert/deassert controls.
+>>>>
+>>>> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+>>>> ---
+>>>>    drivers/reset/Kconfig        |  13 ++
+>>>>    drivers/reset/Makefile       |   1 +
+>>>>    drivers/reset/reset-sl2610.c | 224 +++++++++++++++++++++++++++++++++++
+>>>>    3 files changed, 238 insertions(+)
+>>>>    create mode 100644 drivers/reset/reset-sl2610.c
+>>>>
+>>>> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+>>>> index eda9c698a95f..981d3ec29595 100644
+>>>> --- a/drivers/reset/Kconfig
+>>>> +++ b/drivers/reset/Kconfig
+>>>> @@ -358,6 +358,19 @@ config RESET_SUNXI
+>>>>    	help
+>>>>    	  This enables the reset driver for Allwinner SoCs.
+>>>> +config RESET_SL2610
+>>>> +	tristate "Synaptics SL2610 Reset Driver"
+>>>> +	depends on ARCH_BERLIN || COMPILE_TEST
+>>>> +	depends on OF && HAS_IOMEM
+>>>> +	depends on MFD_SL2610_SYSCON
+>>>> +	help
+>>>> +	  Support the reset controllers in the SoC and MCU system control
+>>>> +	  blocks of Synaptics SL2610 SoCs. Both pulse and sticky reset lines
+>>>> +	  are supported.
+>>>> +
+>>>> +	  To compile this driver as a module, choose M here. The module will
+>>>> +	  be called reset-sl2610.
+>>>> +
+>>>>    config RESET_TENSTORRENT_ATLANTIS
+>>>>    	tristate "Tenstorrent atlantis reset driver"
+>>>>    	depends on ARCH_TENSTORRENT || COMPILE_TEST
+>>>> diff --git a/drivers/reset/Makefile b/drivers/reset/Makefile
+>>>> index 489fafd6bbe3..d28276a4f2ea 100644
+>>>> --- a/drivers/reset/Makefile
+>>>> +++ b/drivers/reset/Makefile
+>>>> @@ -42,6 +42,7 @@ obj-$(CONFIG_RESET_SCMI) += reset-scmi.o
+>>>>    obj-$(CONFIG_RESET_SIMPLE) += reset-simple.o
+>>>>    obj-$(CONFIG_RESET_SKY1) += reset-sky1.o
+>>>>    obj-$(CONFIG_RESET_SKY1_AUDSS) += reset-sky1-audss.o
+>>>> +obj-$(CONFIG_RESET_SL2610) += reset-sl2610.o
+>>>>    obj-$(CONFIG_RESET_SOCFPGA) += reset-socfpga.o
+>>>>    obj-$(CONFIG_RESET_SUNPLUS) += reset-sunplus.o
+>>>>    obj-$(CONFIG_RESET_SUNXI) += reset-sunxi.o
+>>>> diff --git a/drivers/reset/reset-sl2610.c b/drivers/reset/reset-sl2610.c
+>>>> new file mode 100644
+>>>> index 000000000000..dc55a05d29d8
+>>>> --- /dev/null
+>>>> +++ b/drivers/reset/reset-sl2610.c
+>>>> @@ -0,0 +1,224 @@
+>>>> +// SPDX-License-Identifier: GPL-2.0
+>>>> +/*
+>>>> + * Copyright (C) 2026 Synaptics Incorporated
+>>>> + *
+>>>> + * Synaptics SL2610 reset driver
+>>>> + *
+>>>> + * Author: Jisheng Zhang <jszhang@kernel.org>
+>>>> + */
+>>>> +
+>>>
+>>> [...]
+>>>
+>>>> +
+>>>> +static int sl2610_reset_assert(struct reset_controller_dev *rcdev,
+>>>> +			       unsigned long id)
+>>>> +{
+>>>> +	struct sl2610_reset_priv *priv = to_sl2610_reset_priv(rcdev);
+>>>> +	const struct sl2610_reset_cfg *cfg = &priv->cfgs[id];
+>>>> +
+>>>> +	if (!cfg->sticky)
+>>>> +		return -ENOTSUPP;
+>>>
+>>> Prefer EOPNOTSUPP over ENOTSUPP
+>>
+>> The reset core use ENOTSUPP, so I follow its style.
+>>
+>> Hi Philipp,
+>>
+>> which do you prefer?
+> 
+> I'd prefer ENOTSUPP for consistency.
+> 
+> I'm not against transitioning to EOPNOTSUPP, but that should also
+> include the reset core, the reset-simple and reset-ti-syscon drivers,
+> and all callers that depend on the specific error code, such as i2c-
+> rcar and stmmac.
+Indeed, I'm a big fan of consistency too.
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- arch/arm/include/asm/clocksource.h       |  7 -------
- arch/arm64/include/asm/clocksource.h     |  7 -------
- arch/csky/include/asm/clocksource.h      |  8 --------
- arch/loongarch/include/asm/clocksource.h | 12 ------------
- arch/mips/include/asm/clocksource.h      | 11 -----------
- arch/powerpc/include/asm/clocksource.h   |  7 -------
- arch/riscv/include/asm/clocksource.h     |  7 -------
- arch/s390/include/asm/clocksource.h      |  7 -------
- arch/sparc/include/asm/clocksource.h     |  8 --------
- include/linux/clocksource.h              |  4 ----
- 10 files changed, 78 deletions(-)
+But in this case, may I suggest to add to a note in the cover letter 
+saying that ENOTSUPP triggers a checkpatch warning, but that it's kept 
+like that for consistency?
 
-diff --git a/arch/arm/include/asm/clocksource.h b/arch/arm/include/asm/clocksource.h
-deleted file mode 100644
-index 13651c731a81..000000000000
---- a/arch/arm/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_CLOCKSOURCE_H */
-diff --git a/arch/arm64/include/asm/clocksource.h b/arch/arm64/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/arm64/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/csky/include/asm/clocksource.h b/arch/csky/include/asm/clocksource.h
-deleted file mode 100644
-index 54da0e49efa1..000000000000
---- a/arch/csky/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--
--#ifndef __ASM_VDSO_CSKY_CLOCKSOURCE_H
--#define __ASM_VDSO_CSKY_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/loongarch/include/asm/clocksource.h b/arch/loongarch/include/asm/clocksource.h
-deleted file mode 100644
-index 58e64aa05d26..000000000000
---- a/arch/loongarch/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * Author: Huacai Chen <chenhuacai@loongson.cn>
-- * Copyright (C) 2020-2022 Loongson Technology Corporation Limited
-- */
--
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/mips/include/asm/clocksource.h b/arch/mips/include/asm/clocksource.h
-deleted file mode 100644
-index 2f1ebbea3d72..000000000000
---- a/arch/mips/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,11 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-or-later */
--/*
-- * Copyright (C) 2015 Imagination Technologies
-- * Author: Alex Smith <alex.smith@imgtec.com>
-- */
--#ifndef __ASM_CLOCKSOURCE_H
--#define __ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* __ASM_CLOCKSOURCE_H */
-diff --git a/arch/powerpc/include/asm/clocksource.h b/arch/powerpc/include/asm/clocksource.h
-deleted file mode 100644
-index 0a26ef13a34a..000000000000
---- a/arch/powerpc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_POWERPC_CLOCKSOURCE_H
--#define _ASM_POWERPC_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif /* _ASM_POWERPC_CLOCKSOURCE_H */
-diff --git a/arch/riscv/include/asm/clocksource.h b/arch/riscv/include/asm/clocksource.h
-deleted file mode 100644
-index 482185566b0c..000000000000
---- a/arch/riscv/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_CLOCKSOURCE_H
--#define _ASM_CLOCKSOURCE_H
--
--#include <asm/vdso/clocksource.h>
--
--#endif
-diff --git a/arch/s390/include/asm/clocksource.h b/arch/s390/include/asm/clocksource.h
-deleted file mode 100644
-index 03434369fce4..000000000000
---- a/arch/s390/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,7 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/* s390-specific clocksource additions */
--
--#ifndef _ASM_S390_CLOCKSOURCE_H
--#define _ASM_S390_CLOCKSOURCE_H
--
--#endif /* _ASM_S390_CLOCKSOURCE_H */
-diff --git a/arch/sparc/include/asm/clocksource.h b/arch/sparc/include/asm/clocksource.h
-deleted file mode 100644
-index 68303ad26eb2..000000000000
---- a/arch/sparc/include/asm/clocksource.h
-+++ /dev/null
-@@ -1,8 +0,0 @@
--/*
-- * Copyright (c) 2017 Oracle and/or its affiliates. All rights reserved.
-- */
--
--#ifndef _ASM_SPARC_CLOCKSOURCE_H
--#define _ASM_SPARC_CLOCKSOURCE_H
--
--#endif /* _ASM_SPARC_CLOCKSOURCE_H */
-diff --git a/include/linux/clocksource.h b/include/linux/clocksource.h
-index 283d7297aa79..f5939229697c 100644
---- a/include/linux/clocksource.h
-+++ b/include/linux/clocksource.h
-@@ -25,10 +25,6 @@ struct clocksource_base;
- struct clocksource;
- struct module;
- 
--#if defined(CONFIG_GENERIC_GETTIMEOFDAY)
--#include <asm/clocksource.h>
--#endif
--
- #include <vdso/clocksource.h>
- 
- /**
-
--- 
-2.56.1
-
+regards,
+Richard
 
