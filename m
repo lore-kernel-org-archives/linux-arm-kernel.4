@@ -2,87 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC29606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B9C606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S+WpD4yZ;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bgUxSNYN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C5YuzrLg;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h4l+b4aJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:From:Subject:Message-ID:Mime-Version:Date:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d5J5JZye12liJkiG82wwLoVHI1/UMIR3c4vQAYZit04=; b=S+WpD4yZ2ByvCCwMTIjvdIuwu8
-	T1j2ilT26S2pzB4xQLado5Xky4I/j5azNVXGTB1tsx9KiFO5+uuUAnbX+K9XJvhsHcyQMWsiSmRVu
-	pb87Js4IPBIVdPX8Ltn6lpf4pfSbmQ01cz5xJsSEfuPnBNTgUjLo/dIfEvSqzOUwkOFaSSy+HYndu
-	5KrLr+ZI/eaqEcQM8VVzgi2Eo67Uykv+GhOP25FUIFHee23n5drN5uO8aTfNDDcMJZqllJcIwes8v
-	j6323vtB+qCl5HV8mjsSVVMQefX55dFw2IgYmewpa6gqCmVh0yNE39Ae2iR5xV4UyR9gHbsYam0VJ
-	bsr8JqyQ==;
+	bh=o+A94oS+xgGZEz1yQRDsrUzZWjtyet/2wf+ig2h5yEU=; b=C5YuzrLgrvqtkiPxLYtqyWFX0y
+	xuMF4HXp6QWtKvIbN5G5OX5+5Aa3Sv7FeO+i1b4XymCNPI+oFdoTXiQ0GoWPKNTUNDoXrU1LxdpU8
+	UgPO96zlFvKMUu3KVk0j4g4Pb4bv1z91q0v6Tfvd88OLHWlmKS07ZyfEAUuQdVAKxMaCi71XHWVT6
+	WckIHM+qRhsp6zropPCG6Rv23WHTOQyavX9bl94KE/M4TQpwXjrae94iMjNM0omOiG1RWSR80McKQ
+	V00t1SxSdsqZxtwRcOW6OaGPbEGeDfvHHlbtdyLpnofZ5jwp6ANFgaDHHV3CAkQk+8IBHpw9XBa4i
+	QGjzIKIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaTA-00000001V6e-41uF;
-	Fri, 04 Dec 2026 21:05:28 +0000
-Received: from mail-wm1-x345.google.com ([2a00:1450:4864:20::345])
+	id 1xZaWv-00000001VK1-3QwF;
+	Fri, 04 Dec 2026 21:09:21 +0000
+Received: from mail-northcentralusazon11012020.outbound.protection.outlook.com ([40.107.200.20] helo=CH5PR02CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaT6-00000001V66-40Xr
+	id 1xZaWr-00000001VJR-29lC
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 21:05:27 +0000
-Received: by mail-wm1-x345.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso8352675e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 13:05:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796418323; x=1797023123; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=d5J5JZye12liJkiG82wwLoVHI1/UMIR3c4vQAYZit04=;
-        b=bgUxSNYN3oh0ZypW/Lh+6PGXZhkO/fb7d6gy8gMh0MF4sNH9s/s5dKmj2AbGPaV8gF
-         wSPvlZ120PJH7QI6AUv68rWR2OmafAc9bl5ddHRjQuD3XL7QDyITrk1Omy/AaWdxAcF1
-         TRu+9mpFx+hA14Ldo1lhXCLmhLsxeWx2CUihXB/uxRh9wyPfQ31z0q/iY3KagN8g/JbB
-         zM/A6U251NvsJC7Ox+PxKbQGnMeJO7WOEjsmAS/szq9K1O/fGUrWpNRvgalR4EN4rMWJ
-         +tfAZ6L6Y6Cbp0pIzRJzi3vvVf7cnecbbnNKRvSpxtIE3KbGq5MwdgpWSYVjDYVoR+PJ
-         Q0GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796418323; x=1797023123;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d5J5JZye12liJkiG82wwLoVHI1/UMIR3c4vQAYZit04=;
-        b=CSNWcN8xuGR7E0k7z5rDppVIaCpOczwEFVOFt2yEu/fMuEOvSpAQq7q3CP7hL4MsBd
-         e/+yIGLXgAT0sVdXxDgVe8wPrRO0bJjGnWKazuRdpF+UeKXrSpc3ChMDXAEPu5J0kd7l
-         BR9GTTYRBFIE9R/2CawOHivAgHgW3r5OaD0iOOzq3uMCHCL1zxyOPCGEWZZ3by2Ul5m9
-         LF159owxsf5ViuaelBgZQ6vGUKa/yWnzkjULQHW3d03bhBGa4RVsv79KPqWfHsv3/Yx1
-         gkDD+DOazMFwaCHpNDXuCeX6Ws1gplOeKT9UmfG+E1cR8Z+AhQJ7J4hwXs3trbDDIQx1
-         gl0g==
-X-Forwarded-Encrypted: i=1; AL+hErH5oX7021cUMZXfIrBpS5RoQLo6G6CdDQ79cvTuxI/Z+CLf2TKrgASr0Z6FClKmW/TIhepb3884S3tLGuXDktuY@lists.infradead.org
-X-Gm-Message-State: APuU4Z+EhZcLIrEMBwMotnKwhLuFqPVBcdmGkDSLxyrmFn0Rg0/S52UH
-	v6u+uWs9KdUrWM3xCIh2rd7ewM/2cteIUgw6Mpcw5bBgO4Xdh6L/By2dLPsYHDoc61w80goSn0g
-	rpw==
-X-Received: from wmbb13.prod.google.com ([2002:a05:600c:588d:b0:4bb:e308:d8de])
- (user=ptosi job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:8b5c:b0:4a1:7e77:c382
- with SMTP id 5b1f17b1804b1-4bbeb8bd7c1mr57533665e9.5.1796418322597; Fri, 04
- Dec 2026 13:05:22 -0800 (PST)
-Date: Fri, 04 Dec 2026 22:05:14 +0100
+	Fri, 04 Dec 2026 21:09:20 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=krWVJPqNJE6Q3fmNf9WlnbIGUKfzSPnPuFL/DpqJqVJOqfG6N+mHbLECF/gPXtBHKVhqUvmDsz26kmbZlphklLqrkaraNvbmusrbvr3QQAEPkevKW2A+fzN19uAOB4rfPegmW+HE6cGSdIr0V1DmkdP4KINHe72tAy0GrPjSX2E8tF1OYUWoIxlN7YEVggR/p9TuKF0YnIygIwB50Axjn2BpNuN1ubJUiYZdAX+awx56EEQQRDRT83hytKznl2EsubUZg1w4iyxRzZb+p4RStxRUpYmba7Aw9Y+rJBlCdM6xGQEkOWkDVZCTsj//V2LtzGJTdmvFKQJxPC4/C8zOQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o+A94oS+xgGZEz1yQRDsrUzZWjtyet/2wf+ig2h5yEU=;
+ b=ZFoFIPFRhp6vL9bVuHYneSID0a2HPmO2R92AXaZrUooQKUjYayPZh+1H+D6xPWYhMTIMOOIuHip8sBpBZjUyhs2N+rilZITx3i4vj0ojlJOm2zSo+2UCZ2FvNEJKffjpIq7+zFN44zc5PUf/yTiXvDvGy/hxCkgzt58VHQdKjHu2GUz4lKhi0RbL2gdtAlAzBmdEzDfd52lffPEjnKulN2D2/fYDJmLCP6q5foKYXMreocrEjl8uk0oc1hahofDJvbgKNZerSOozfIhYLWkXQ7FZZ/eFtmYLP9lYl5QZSqoBFf6QVN8ef7yF7scc3lvbpq+onrXfzXoTgHb19gpG0w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o+A94oS+xgGZEz1yQRDsrUzZWjtyet/2wf+ig2h5yEU=;
+ b=h4l+b4aJJ5T6axvzT4LuVbw4U9vZBYcAD7W0FA10RA5+JDsdCOPyF13yz4NkSd2q6hCn6y+yLa1xu6El88+T/xjURKatz6tJEGAk82b8XZiSksZ+Itta8+2nXsKsCUOc1u4YN45FwzDsbMtO5t2jE+tA3qqqqQNRj4qWNoqwKMIRh05JlIMUqlCwRIT45NCOQNSceBM/TDLZcIToU+WGmRtyMXBX7K37wt2/p010RF0dPf15iLLeJYLmuyHg4hFB2TuTUBwYpMe4SCxPMj6dj4M8ysZ4KhNiBMlG5Stj8cIIMKhpHwJbptYg67P69cYZBaM5GY2TonA4QtErPa04/Q==
+Received: from CH2PR20CA0029.namprd20.prod.outlook.com (2603:10b6:610:58::39)
+ by LV8PR12MB9208.namprd12.prod.outlook.com (2603:10b6:408:182::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 21:09:06 +0000
+Received: from CH2PEPF00016D47.namprd02.prod.outlook.com
+ (2603:10b6:610:58:cafe::52) by CH2PR20CA0029.outlook.office365.com
+ (2603:10b6:610:58::39) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 21:09:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH2PEPF00016D47.mail.protection.outlook.com (10.167.244.116) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:09:06 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 13:08:46 -0800
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 13:08:46 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Fri, 4 Dec 2026 13:08:44 -0800
+Date: Fri, 4 Dec 2026 13:08:43 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, Robin Murphy <robin.murphy@arm.com>,
+	Will Deacon <will@kernel.org>, David Matlack <dmatlack@google.com>, "John
+ Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
+ Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
+Subject: Re: [PATCH v3 08/13] iommupt/armv8: Implement the iommu specific
+ components
+Message-ID: <axMr20tSwAkfO/8j@nvidia.com>
+References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+ <8-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAkrE2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMT3dySVN2MxKKU1DzdnJR0XdNESzNzk2RjizQTcyWgpoKi1LTMCrC B0bG1tQDfo/PrYAAAAA==
-X-Change-Id: 20261204-mte-harden-ldg-5a9674c38f47
-X-Mailer: b4 0.14.3
-Message-ID: <20261204-mte-harden-ldg-v1-1-a0a5d0360f6f@google.com>
-Subject: [PATCH] arm64: Harden MTE inline assembly helpers
-From: "=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	"=?utf-8?q?Pierre-Cl=C3=A9ment_Tosi?=" <ptosi@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <8-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF00016D47:EE_|LV8PR12MB9208:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8b5b338b-67c6-4d83-a071-08df524ad528
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|376014|7416014|23010399003|82310400026|1800799024|11063799006|56012099006|261028144727099003|261026140227099003|261021121427099003|261102123227099003|10067099003|261009223027099003|261021135927099003|261022075727099003|261026121527099003|261022105027099003|18002099003|22082099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: 3FGvqgLPpryyMHka6MxfamERfkLx6efTXe9y0EOIWK71vKgBP3hQrCEmL7uIvSBsK6s+qIzYELKkZCytzTTUMffEQyXWNnpJzItHdjLfCTYjLLZ+MvXcQH5HrWm7y6IRSzhLH9cDKDajErq2/SMk049DIlRxVnDJc5B/NSw/pEEddYl4e78+uoltp6/3FoJu++d9BlmT6H+xPAdz+3BuoDOPTnl5TquNZB+dtQaV6v3u8b+6FatSk4009tbYgOwcJ85vReYBEeSdo/YM/sU7JrXnnTuH7tEjKXiiDbjypp696UO80V2S4q6IaQ0PO1SFXeYcY05s7tTWAxUVtW4r1Is/t+FLsdx+CMyDgLOL87Jpk+aC38xfU+iaJdR/jzkByTClVc01ffU6Jfv/1yzunu5H4FyYMliGL4AB/1/v0zX9ZXNX+JgmnyB6XXeT3IGRWCYoK3jM+I6E0RRY8uIKFZCfG/vOIMOdi5ynxs3MAHR56px9UrGdUJcTQdnMwLP3ozbjmkZv71HaP8GlnUzJbvsrUEJx9N5WLhy8dAo+e9qQZVeyig4qoT2qlNIdgGaTifbbvjlKYOFg4YwsNFxnDZ4TXlCZ2wXWZ41oX9pZEb17BpCsXzSAbFV2thXWZ4P9X7oO35dmWv+us1PHcMuVOWKnyEziiBpuXZ2eyNLG1ry4XJP7a76h/uUbfxqJOPS55b0mk65hbDo+taSVp4ZrPw==
+X-Forefront-Antispam-Report: CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(23010399003)(82310400026)(1800799024)(11063799006)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(10067099003)(261009223027099003)(261021135927099003)(261022075727099003)(261026121527099003)(261022105027099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: Ll/h0rDZxaTt0byMO/0nNwMK06E/OIZoCJH8aQQpHWxoCETuzjTiKSZ5GhVgIWsk6C9sAK7jqiLHBgoSE1kLtgYvyzkcRQik1+RHy+9qZDkyDLMgHvU3MpX/mEc81wHDSVnMxpP9W9QgDnvv7UqEa24XC3FNubAEuH5GJClE3xblTDcqKBZSxQ/nnLRE8bwMMCz3qaQRGfLSyQUL6D2YC9RuTBaVpJE6oXoWSnnBkc1FD4eAeibw8VQ5qjIeeWB2M5Kc0xurqdJlofN6lI3+IC0Eov1qY+DUZRbEpzS4r83oAEhyvj5FQPJ/QwU8bK6jjuyUwrBdHwNXNFcgSd5U1K31EJzXxmWfFiV9FbKd4p+c9lbCm3uj4TA+wpOCW4AuZpJJF65Vm9Ekr4H11MnsWn2vxvFzqS71nnSDLyPbVsVSoxhSUNSgNI5fqI711rEp
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:09:06.5640
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8b5b338b-67c6-4d83-a071-08df524ad528
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF00016D47.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9208
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_130525_014419_54CA6B3C 
-X-CRM114-Status: GOOD (  13.59  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261204_130917_757524_2A4D0AB8 
+X-CRM114-Status: GOOD (  29.25  )
+X-Spam-Score: -2.2 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,74 +133,175 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-26.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Currently, nothing prevents the compiler from treating LDG as a pure
-function of its input and reordering it w.r.t. memory accesses. For
-example, it could treat a LDG-STG-LDG sequence to the same address as
-LDG-LDG-STG and CSE it into LDG-STG (or similarly STG-LDG)!
+On Sun, Nov 15, 2026 at 07:30:38PM -0400, Jason Gunthorpe wrote:
+> The iommu page table is built on top of the generic components, add the
+> peices required to turn that on for ARMv8
 
-We could fix this with the "memory" clobber but that would signal to the
-compiler that LDG might alter values in memory, forcing unnecessary data
-reloads across it. Similarly, 'volatile' would prevent the compiler from
-folding successive LDGs to the same address, which should be sound.
+s/peices/pieces
 
-Instead, indicate that the operand is a memory address ("Q"), which has
-the same ordering requirements w.r.t. memory accesses without discarding
-already-loaded values. Ideally, we'd want to be able to indicate to the
-compiler that LDG supports an immediate offset but there's no way to do
-that as "m" requires the instruction to support all the modes of LDR.
+>  - Makefile and kconfig
+>  - pt_iommu_* functions for ARMv8, including the complicated
+>    initialization of the level and structure from a typical pt_iommu cfg
+>  - pt_iommu_hw_info to return the field values program into the STE
+>  - 12 kunit patterns covering a range of operating modes
+> 
+> Include an inline helper pt_iommu_armv8_choose_granule_lg2sz() that does
+> similar to what iopgtbl does to select an appropriate translation granule
 
-Similarly, use 'volatile' on IRG to indicate that it has architectural
-side effects (PRNG engine) such that successive IRGs wouldn't be folded.
+s/iopgtbl/io-pgtble-arm
 
-Fixes: 2cb34276427a ("arm64: kasan: simplify and inline MTE functions")
-Signed-off-by: Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
----
- arch/arm64/include/asm/mte-kasan.h | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> +config IOMMU_PT_ARMV8
+> +	tristate "IOMMU page table for 64 bit ARMv8"
+> +	depends on !GENERIC_ATOMIC64 # for cmpxchg64
+> +	help
+> +	  iommu_domain implementation for the ARMv8 VMSAv8-64 and the VMSAv8-32
+> +	  long descriptor pagetable format. This format supports both stage-1
+> +	  and stage-2, as well as address spaces up to 48-bits in size with
 
-diff --git a/arch/arm64/include/asm/mte-kasan.h b/arch/arm64/include/asm/mt=
-e-kasan.h
-index de910f1c19e1..3bca8455ff90 100644
---- a/arch/arm64/include/asm/mte-kasan.h
-+++ b/arch/arm64/include/asm/mte-kasan.h
-@@ -100,8 +100,9 @@ static inline u8 mte_get_ptr_tag(void *ptr)
- /* Get allocation tag for the address. */
- static inline u8 mte_get_mem_tag(void *addr)
- {
--	asm(__MTE_PREAMBLE "ldg %0, [%0]"
--		: "+r" (addr));
-+	asm(__MTE_PREAMBLE "ldg %0, %1"
-+		: "+r" (addr)
-+		: "Q" (*(const u8 *)addr));
-=20
- 	return mte_get_ptr_tag(addr);
- }
-@@ -111,8 +112,8 @@ static inline u8 mte_get_random_tag(void)
- {
- 	void *addr;
-=20
--	asm(__MTE_PREAMBLE "irg %0, %0"
--		: "=3Dr" (addr));
-+	asm volatile(__MTE_PREAMBLE "irg %0, %0"
-+		     : "=3Dr" (addr));
-=20
- 	return mte_get_ptr_tag(addr);
- }
+I see this patch supports 52 bits.
 
----
-base-commit: ca56f6d71fa68eee3fe05ba7fc1109d0ae994435
-change-id: 20261204-mte-harden-ldg-5a9674c38f47
+> +static inline void armv8pt_s2_validate_level(unsigned int top_level,
+> +					     unsigned int tgsz_lg2,
+> +					     unsigned int vasz_lg2, bool lpa2)
+> +{
+> +	unsigned int max_top_level;
+> +
+> +	switch (tgsz_lg2) {
+> +	case SZLG2_4K:
+> +		if (lpa2)
+> +			max_top_level =
+> +				vasz_lg2 >= 52 ?
+> +					ARMLn1 :
+> +					(vasz_lg2 >= 44 ? ARML0 : ARML1);
+> +		else
+> +			max_top_level = vasz_lg2 >= 44 ? ARML0 : ARML1;
+> +		break;
+> +	case SZLG2_16K: /* ARM level 1 requires PA >= 42 */
+> +		max_top_level = vasz_lg2 >= 42 ? ARML1 : ARML2;
 
-Best regards,
---=20
-Pierre-Cl=C3=A9ment Tosi <ptosi@google.com>
+max_top_level can be 0 in 16K when vasz_lg2 >= 52.
 
+> +static inline int armv8pt_iommu_fmt_init(struct pt_iommu_armv8 *iommu_table,
+> +					 const struct pt_iommu_armv8_cfg *cfg)
+> +{
+[...]
+> +	/*
+> +	 * R_SRKBC: For the 4KB granule, an initial lookup level of 3 is
+> +	 * only supported if FEAT_TTST is implemented. See Table D8-9 and
+> +	 * Table D8-24. FEAT_TTST is not supported.
+> +	 */
+> +	if (pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) &&
+> +	    tgsz_lg2 == SZLG2_4K && levels == 1)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * D8.2.2: Always use the S2 concatenated tables feature (I_TDMHR)
+> +	 * to fold a top level of up to 16 tables into the next lower
+> +	 * level. Since FEAT_TTST is not supported single level cannot be
+> +	 * selected here either. Notice that there are a number of cases
+> +	 * in the spec that require concatenated tables (eg R_DXBSH),
+> +	 * since this always uses them it is OK. See commit 4dcac8407fe1
+> +	 * ("iommu/io-pgtable-arm: Fix stage-2 concatenation with 16K")
+> +	 */
+> +	if (!pt_feature(&armv8pt->common, PT_FEAT_DYNAMIC_TOP) &&
+> +	    pt_feature(&armv8pt->common, PT_FEAT_ARMV8_S2) && levels > 1) {
+> +		unsigned int topsz_lg2 =
+> +			vasz_lg2 - (tgsz_lg2 + (tgsz_lg2 - ilog2(sizeof(u64))) *
+> +						       (levels - 1));
+> +		if (topsz_lg2 <= ilog2(16))
+> +			levels--;
+> +	}
+
+Should we move the "levels == 1" test (R_SRKBC) after concatenation?
+
+> +static inline void
+> +armv8pt_iommu_fmt_hw_info(struct pt_iommu_armv8 *table,
+> +			  const struct pt_range *top_range,
+> +			  struct pt_iommu_armv8_hw_info *info)
+> +{
+[...]
+> +	if (pt_feature(common, PT_FEAT_ARMV8_S2)) {
+> +		/*
+> +		 * STE S2SL0/S2SL2: Starting level in VTCR_EL2.SL0/SL2
+> +		 * encoding. Table from D24.2.210 SL0:
+> +		 *
+> +		 * 4K:  top_level  ARMLx    S2SL0  S2SL2
+> +		 *      1          ARML2    0      0
+> +		 *      2          ARML1    1      0
+> +		 *      3          ARML0    2      0
+> +		 *      4          ARMLn1   0      1      (FEAT_LPA2)
+> +		 *
+> +		 * 16K/64K:
+> +		 *      0          ARML3    0
+> +		 *      1          ARML2    1
+> +		 *      2          ARML1    2
+
+Is this missing (or on purpose):
+		 *      3          ARML0    3 (16K; FEAT_LPA2)
+?
+
+> +		 */
+> +		info->s2.sl2 = 0;
+> +		if (tgsz_lg2 == SZLG2_4K) {
+> +			if (top_range->top_level == ARMLn1) {
+> +				info->s2.sl0 = 0;
+> +				info->s2.sl2 = 1;
+> +			} else {
+> +				info->s2.sl0 = top_range->top_level - 1;
+
+Though it's not in the list above, top_level can be 0 (ARML3) for
+4K, right? Would 0 - 1 underflow here?
+
+> +#if defined(GENERIC_PT_KUNIT)
+> +static const struct pt_iommu_armv8_cfg armv8_kunit_fmt_cfgs[] = {
+> +	/*
+> +	 * See R_DXBSH: 16K granule + 48-bit S2 is required to start at level 1
+> +	 * with 2 concatenated tables.
+> +	 */
+> +	[4] = { .tgsz_lg2 = 14,
+> +		.common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	[5] = { .tgsz_lg2 = 14,
+> +		.common.features = BIT(PT_FEAT_ARMV8_TTBR1),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	/* 64K granule */
+> +	[6] = { .tgsz_lg2 = 16,
+> +		.common.features = BIT(PT_FEAT_ARMV8_DBM),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	[7] = { .tgsz_lg2 = 16,
+> +		.common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	[8] = { .tgsz_lg2 = 16,
+> +		.common.features = BIT(PT_FEAT_ARMV8_TTBR1),
+> +		.common.hw_max_oasz_lg2 = 48,
+> +		.common.hw_max_vasz_lg2 = 48 },
+> +	/* S2 concatenated table configurations at smaller IPA sizes */
+> +	[9] = { .tgsz_lg2 = 12,
+> +		.common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		.common.hw_max_oasz_lg2 = 40,
+> +		.common.hw_max_vasz_lg2 = 40 },
+> +	[10] = { .tgsz_lg2 = 12,
+> +		 .common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		 .common.hw_max_oasz_lg2 = 42,
+> +		 .common.hw_max_vasz_lg2 = 42 },
+> +	[11] = { .tgsz_lg2 = 14,
+> +		 .common.features = BIT(PT_FEAT_ARMV8_S2),
+> +		 .common.hw_max_oasz_lg2 = 40,
+> +		 .common.hw_max_vasz_lg2 = 40 },
+> +};
+
+Would it be worth adding a 52-bit coverage with PT_FEAT_ARMV8_LPA2?
+
+Nicolin
 
