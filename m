@@ -2,62 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F06606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:13:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94CC9606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:15:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ukjY2LXs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3FChAMP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MYCnuyEJ;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DKHWk2GC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hRNI5TY4rLFTSlTGKv6WdII9IBkcEEq8v7PoGRZ2sWU=; b=ukjY2LXsYbIcEoePgitbvE/+9z
-	SKuR8zE2t7ui6HIQsupuBGScQaci7liIuB5nocQDvk2fXCdBlIWImB3LudN52Tkaiz6h1PoFTnkG7
-	24w+nMqs/YuW98epgIln17U6+Gwbr/9FBePapWt7EvbkM6bcK6ftGv/dLcCZU7uSas9E9IkF0Gl0h
-	0xZVrEJIkzX6plcCI6Y5FPSrzLSj5xY6nanV6g6RMi0vXk2CAWLjsQTys2k73+NiIU4syQLvSgk5o
-	3Nj+qisvFbPkXC8PuTZ5rDvcZR+KI8XvU7nCtg9do8htjWa0OmTiSbdQt/nK/JE9URKHrYd5yyPcO
-	z3HhWJ0g==;
+	bh=EKV3Kpf6iULjD5eKvc7PLHqige3kykaCC4zyfOqxrK8=; b=MYCnuyEJ7q4NCoO55GCXJGIxmd
+	UhW3S0JtQj5RuRKOedyy6xFi0VHZzvbwIA2bPaC0yU4PVsTUFnt7vK3WlqTGaFuq0jPV3frBNE0J+
+	omuWeSY3K2DPt2pazfNyv2aTbzafnWUlL75f3ljDzixUV6pQ3h/iRLiiFrxnk94vXvouzqCsgjgkq
+	6t5dSrxCJijonMRg9oDa6sot4kCPkN11JlW2OHetX5n7iUugjpdmQvDbvgohM5+tUoxXm3nO7NXFq
+	mBGSYNChRNo1jV7b8kNuEV0/HXICgyht2r6ZjMQ4aajWIohjEoDWtxgAmEy1nQm2UzbGFr8kLDD5r
+	9zhDHKbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZREA-000000006kv-1qj8;
-	Fri, 04 Dec 2026 11:13:22 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRE7-000000006iv-44Gs
+	id 1xZRFX-000000006xe-3trq;
+	Fri, 04 Dec 2026 11:14:47 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZRFV-000000006wl-0dne
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:13:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 18CC862F05;
-	Fri,  4 Dec 2026 11:13:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C071F0092C;
-	Fri,  4 Dec 2026 11:13:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382798;
-	bh=hRNI5TY4rLFTSlTGKv6WdII9IBkcEEq8v7PoGRZ2sWU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T3FChAMPk4npbVSWmg8sro/UsUgCuvgy8ddI/HdEEvKhXFC4aL2xa9VW2U64K/alW
-	 QclPrjRPITX2zhLprKQbpYqUzmpjIOSHm38pzSSJtfL07mheUwb3krgZ7tOZDH95Nb
-	 2KgoYhoVNE90ztftF4eDC/QEM/Xe0TekIUOOxrLR7V/chCX5g3TDIE6/BAdoPAg76l
-	 o+qzrELorV/3uxVXFzmESWLET+e6Dnu6zira1fgtMkgJ8XoFyCa4s5AfNBDBiJmOO3
-	 Nnde33rt5DgWRfeHPO3/xRp4lvfqBA7ILe1AB3XtMxDvaJHK3R+Hhq3KdtwrUXk7pJ
-	 2sZZ3acOxjwBQ==
-Date: Fri, 4 Dec 2026 12:13:14 +0100
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: Vladimir Murzin <vladimir.murzin@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	radu@rendec.net, tglx@kernel.org, maz@kernel.org
-Subject: Re: [PATCH v2] irqchip/gic-v5: Rename gicv5_hwirq_init() to
- gicv5_hwirq_set_priority()
-Message-ID: <axKgSgoXJzUYvn7_@red-moon>
-References: <20261203134319.126071-1-vladimir.murzin@arm.com>
+	Fri, 04 Dec 2026 11:14:46 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EBD5914BF;
+	Fri,  4 Dec 2026 03:14:35 -0800 (PST)
+Received: from e121740.manchester.arm.com (e121740.arm.com [10.33.8.69])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D37DC3F632;
+	Fri,  4 Dec 2026 03:14:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796382878; bh=6NPxN7MSh9Qh4AFvcw8Tdv1RH3LX3Sim/lHtPBjFrPE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=DKHWk2GCzIvGjj+oQP3ZOPAg0p8A5YFhXugRO3L9/xLp09mDMYBZ8jP0THGFZQ+XN
+	 v/YGucZmbFA2gpHhQjQ3r96fcXlcMs/8794zbxeiM411yITiA1wvfjDxrU4i5B8XcP
+	 sddCIpPeJ3gXHIV5/wPVVy/0xjo6Q3TKmEvs3Lh0=
+From: Philip Radford <philip.radford@arm.com>
+To: linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	arm-scmi@vger.kernel.org
+Cc: sudeep.holla@arm.com,
+	cristian.marussi@arm.com,
+	Philip Radford <philip.radford@arm.com>
+Subject: [PATCH v1 0/1] firmware: arm_scmi: Lock powercap state updates
+Date: Fri,  4 Dec 2026 11:14:27 +0000
+Message-Id: <20261204111428.1004885-1-philip.radford@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203134319.126071-1-vladimir.murzin@arm.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_031445_254149_DE54E050 
+X-CRM114-Status: UNSURE (   6.19  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,86 +70,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 01:43:19PM +0000, Vladimir Murzin wrote:
-> Since commit a1ee1a1ca75b ("irqchip/gic-v5: Defer default SPI and LPI
-> IAFFID programming"), gicv5_hwirq_init() only sets the interrupt
-> priority. Rename it to reflect its actual functionality.
-> 
-> Once here add compile time check to prevent accidental misuse.
-> 
-> Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-> Acked-by: Marc Zyngier <maz@kernel.org>
+Hi,
 
-Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+This patch addresses an SCMI powercap bug reported by Sashiko.
 
-> ---
-> 
-> Changelog:
-> 
->  v1 -> v2
->     - Turned runtime check into compile time check (Lorenzo)
->     - Added tags, yet please shout if I should have not done that (Marc)
->     - Updated commit message about added check.
-> 
->  drivers/irqchip/irq-gic-v5.c | 19 ++++++++++---------
->  1 file changed, 10 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/irqchip/irq-gic-v5.c b/drivers/irqchip/irq-gic-v5.c
-> index 8c0303af71e7..f51e94f041ae 100644
-> --- a/drivers/irqchip/irq-gic-v5.c
-> +++ b/drivers/irqchip/irq-gic-v5.c
-> @@ -85,16 +85,17 @@ static void gicv5_ppi_priority_init(void)
->  	isb();
->  }
->  
-> -static void gicv5_hwirq_init(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
-> +static __always_inline void gicv5_hwirq_set_priority(irq_hw_number_t hwirq, u8 priority, u8 hwirq_type)
->  {
->  	u64 cdpri;
->  
-> -	if (hwirq_type == GICV5_HWIRQ_TYPE_LPI || hwirq_type == GICV5_HWIRQ_TYPE_SPI) {
-> -		cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
-> -			FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
-> -			FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
-> -		gic_insn(cdpri, CDPRI);
-> -	}
-> +	BUILD_BUG_ON(hwirq_type != GICV5_HWIRQ_TYPE_LPI && hwirq_type != GICV5_HWIRQ_TYPE_SPI);
-> +
-> +	cdpri = FIELD_PREP(GICV5_GIC_CDPRI_PRIORITY_MASK, priority)	|
-> +		FIELD_PREP(GICV5_GIC_CDPRI_TYPE_MASK, hwirq_type)	|
-> +		FIELD_PREP(GICV5_GIC_CDPRI_ID_MASK, hwirq);
-> +
-> +	gic_insn(cdpri, CDPRI);
->  }
->  
->  static void gicv5_ppi_irq_mask(struct irq_data *d)
-> @@ -733,7 +734,7 @@ static int gicv5_irq_spi_domain_alloc(struct irq_domain *domain, unsigned int vi
->  	irq_set_probe(virq);
->  	irqd_set_single_target(irqd);
->  
-> -	gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
-> +	gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_SPI);
->  
->  	return 0;
->  }
-> @@ -824,7 +825,7 @@ static int gicv5_irq_lpi_domain_alloc(struct irq_domain *domain, unsigned int vi
->  				    NULL, handle_fasteoi_irq, NULL, NULL);
->  		irqd_set_single_target(irqd);
->  
-> -		gicv5_hwirq_init(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
-> +		gicv5_hwirq_set_priority(hwirq, GICV5_IRQ_PRI_MI, GICV5_HWIRQ_TYPE_LPI);
->  		gicv5_lpi_config_reset(irqd);
->  	}
->  
-> -- 
-> 2.34.1
-> 
+Concurrent sysfs writes could lead to conflicting cached values in a
+powercap domain, specifically the enabled and last_pcap values. This patch
+adds a mutex lock to avoid this from happening.
+
+Based on v7.4-rc5 and tested on an emulated setup.
+
+Regards,
+Phil
+
+Philip Radford (1):
+  firmware: arm_scmi: Lock powercap state updates
+
+ drivers/firmware/arm_scmi/powercap.c | 37 +++++++++++++++++++++++++---
+ 1 file changed, 33 insertions(+), 4 deletions(-)
+
+--
+2.34.1
+
 
