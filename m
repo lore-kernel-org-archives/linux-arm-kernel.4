@@ -2,66 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905B7606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:18:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BE1606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O7c7FSS0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=QBE6yUHS;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=bJcu4OIw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j1jXqVaP;
+	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=IR+OcPVz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:In-Reply-To:
 	Message-Id:Date:Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:
 	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9UFWeAKRx4/gnJQmPei9RWS7t6vaDuHcaYJmIs+UTEE=; b=O7c7FSS02xDxKg
-	eV46nD5A/P1kU2LyzCanFeVDGKCv4LULtGz3luyzWaHJeXAWOGVIv8yzYwCLLquCzi8uORhdoL8Z9
-	1IpGnGO40HGo8XCnN/G/7CYvj9kauJBAjwHga/Ry79a1e5+022V2zpTAX0JcrD5JhNDAAjaXRiJrN
-	/kqJoQ1hK4AwGLsMaWS8hpOpArfiXfffzyDi6TM45+HXrHEeaIRzXbRPFnmIJMTBva5i87TCua9Bo
-	SGzAkzumn6QtpTH8/L2qzZ+Niih/MUvlyPH9B68Bb5amQKKTnQzJ2bkKw5hqF2g+1JxlziqXtt3po
-	yyCy0Z9QATaADoT4etag==;
+	List-Owner; bh=O2K/A8mvQTc62hkuCTON0P5FcW0uRfySVvnM6wyXdqM=; b=j1jXqVaPgy4dEX
+	S+3KqKb9xYWRCLfVn3uC11XMkhhYdapuWEL7jrkMjhOfe05i6JW/YKBJiJQovr6cj+uwTYk/6GkiK
+	6xeTGwlPY9QJRqiOKBZRgBwaQPXw71qm30G4teDd1pgsMaOpvz+K31xckCqRIZnVyJlyHW6j2Uk+M
+	z7GiDJCSID8m6kNTJWDpq+lkoBCZ3e5FJ3yOYrMpRGaSC6eC5aYpZfkdEA/UxDLG4I7QZkbMZF6us
+	jzNTtonNNA5IIa1KS7V8Lx9ie3sMwFUnFHeSGaHC3kARhoICOWmjsULhB5s6C96pV7uo3SsvtiFyo
+	5GkhTxaLsJb0pz2ofZsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZH07-0000000GEh5-1Eqy;
-	Fri, 04 Dec 2026 00:18:11 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZH0Z-0000000GEw6-3PGU;
+	Fri, 04 Dec 2026 00:18:39 +0000
+Received: from out-58.mta1.migadu.com ([2001:41d0:203:375::3a] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzm-0000000GEMp-2ZkO
-	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 04 Dec 2026 00:17:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=References:In-Reply-To:Message-Id:Date
-	:Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:Subject:From:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=9UFWeAKRx4/gnJQmPei9RWS7t6vaDuHcaYJmIs+UTEE=; b=QBE6yUHS+xb7+0ZhfNCF4rWgG8
-	3L1CwwaPIA6phAjZlUtr5iuXdR1DhLPMJYC6JBqqRNR/JdBnzR/tEYlCPzCNrIFVpKys8j9hEu88E
-	oEI/rSZjJGWVHQg27ahBehEbxzr21TsUlTaduKfy+5PRNL0t2x1NWEdLcremLanasYio1Mq1V95+D
-	Gma+YDg1xiGia36ETm2dF8aSFzgkehIYwFdbsQo4/MEjgejehIAyVgSM1AHXYKqz42X49muybEtA4
-	V58OA6LwxoiTGh8awe03EevWUSoADO768g1k/LisW5d8dkhh2b8AEvTq0i0zkdKRHEb0tx8evRwKL
-	WRXQDfXw==;
-Received: from out-47.mta1.migadu.com ([2001:41d0:203:375::2f] helo=mta1.migadu.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGzj-0000000Dmhw-2BZM
+	id 1xZGzx-0000000GEWi-0umZ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 00:17:49 +0000
+	Fri, 04 Dec 2026 00:18:06 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=LfSV0qQNija+3fqtwhEPvv8ZI6hksmeMy+jN+qOHhPc=;
+DKIM-Signature: a=rsa-sha256; bh=yWPjGqK6by/9xduL1Bx+Br/dtCg1VI+8REo/r3pYBOE=;
  c=simple/simple; d=cressey.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343465; v=1; x=1796948265;
- b=bJcu4OIwSqD1DvXwu3/+dVpvvaSEF8/609/3IvYKGd9GMW5nvWAgNl7rEXY9a50P1Z1k5HW8
- 5FLPBWYt50wzocyKQ2hsU00pvSSQA+Tm/VU3VLovNN8INNlLyldeOyxUTl+sBBt6lQCp0I1cHdD
- 1i9rWFMoggveglamn63fc6C6Z37vFu1K65htynZCkquow2sA2fv6+dxjWJNcp/XKHVJ3/B/3Hnx
- sRFDCGLmIx0m6aan+MdUaChUfBQbgiLbW2sXr8lvhsuw1zTah+aqrVS04acrmUwc8wkiQzr1U7t
- MbCXuWmGGwPcYvG1owJ1b21MUZhJO3R1jjRLqPofuAX+g==
+ t=1796343479; v=1; x=1796948279;
+ b=IR+OcPVz+YN10ht5hS7cHutFULu+BW8E4IxPZfvQamJZjF7YuA/AVuaZ3+oB35faXwjQFnaQ
+ D1LN3IppRBKmUD6C/wtXnbr/5KRgX3H20G1u49NchSLnQpvwpvdtEVhrpruhKq/embJLzOPhRVa
+ t7UkgD9oJXtuq2tnVSiJKDxfGxDglbEA/hBF68sIPA/hcFFbCiI+NUs2TQ2YjjJRfIb4mIXj5zh
+ z7/YJnk1VfoSm8lE6PVGaFwDBHUjC8juLXr5CpDxEf9o7i1nv46qGSrmb2CnC3AYCa1XQfigjL/
+ uxaul0htDXWjhvcJOu2BrMnreDlfu1PQQbRGuyfKPNjXg==
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 63d03206d27dac6b;
-	Fri, 04 Dec 2026 00:17:45 +0000
-X-Mizu-Trace-ID: 63d03206d27dac6b
+Received: by smtp.migadu.com with ESMTPS id c609a6034af4ef88;
+	Fri, 04 Dec 2026 00:17:59 +0000
+X-Mizu-Trace-ID: c609a6034af4ef88
 X-Migadu-Flow: FLOW_OUT
 From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 08/11] clk: starfive: jh7100: Assign .num_reg before
- accessing .reg
+Subject: [PATCH 10/11] clk: bm1880: Assign .num before accessing .hws
 To: Junhui Liu <junhui.liu@pigmoral.tech>, 
  Manivannan Sadhasivam <mani@kernel.org>, 
  Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
@@ -85,15 +68,14 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:46 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-8-2b0e4e8d9ea6@cressey.dev>
+Date: Thu, 03 Dec 2026 16:15:48 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-10-2b0e4e8d9ea6@cressey.dev>
 In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_001747_779853_88363FB8 
-X-CRM114-Status: UNSURE (   8.48  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261203_161804_863269_0AD7E194 
+X-CRM114-Status: GOOD (  10.39  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,36 +94,42 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-reg[] is annotated with __counted_by(num_reg), but
-clk_starfive_jh7100_probe() does not set num_reg. The count stays zero
-with Clang 20 and 21, where devm_kzalloc_flex() does not set it, and on
-v6.14 to v7.3, which use devm_kzalloc(). With __counted_by enabled,
-CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
-probe trap.
+hws[] is annotated with __counted_by(num), but bm1880_clk_probe() fills
+it before it sets num. The count is still zero with Clang 20 and 21,
+where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
+use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
+during probe.
 
-Set num_reg as the other jh71x0 drivers do.
+Set num before the loop that fills hws[].
 
 Found by an LLM-assisted check of __counted_by users.
 
-Fixes: 838c0a41d7ed ("clk: starfive: Make _clk_get become a common helper function")
-Cc: <stable@vger.kernel.org> # 6.14.x
+Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
+Cc: stable@vger.kernel.org
 Signed-off-by: Ben Cressey <ben@cressey.dev>
 ---
- drivers/clk/starfive/clk-starfive-jh7100.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/clk-bm1880.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/clk/starfive/clk-starfive-jh7100.c b/drivers/clk/starfive/clk-starfive-jh7100.c
-index 079da88ec66cf..c16343a41b21c 100644
---- a/drivers/clk/starfive/clk-starfive-jh7100.c
-+++ b/drivers/clk/starfive/clk-starfive-jh7100.c
-@@ -291,6 +291,7 @@ static int __init clk_starfive_jh7100_probe(struct platform_device *pdev)
- 		return -ENOMEM;
+diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
+index dc13d90bdd919..e2511991eeea2 100644
+--- a/drivers/clk/clk-bm1880.c
++++ b/drivers/clk/clk-bm1880.c
+@@ -893,12 +893,11 @@ static int bm1880_clk_probe(struct platform_device *pdev)
  
- 	spin_lock_init(&priv->rmw_lock);
-+	priv->num_reg = JH7100_CLK_PLL0_OUT;
- 	priv->dev = &pdev->dev;
- 	priv->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(priv->base))
+ 	clk_data->pll_base = pll_base;
+ 	clk_data->sys_base = sys_base;
++	clk_data->hw_data.num = num_clks;
+ 
+ 	for (i = 0; i < num_clks; i++)
+ 		clk_data->hw_data.hws[i] = ERR_PTR(-ENOENT);
+ 
+-	clk_data->hw_data.num = num_clks;
+-
+ 	bm1880_clk_register_plls(bm1880_pll_clks,
+ 				 ARRAY_SIZE(bm1880_pll_clks),
+ 				 clk_data);
 
 -- 
 2.56.0
