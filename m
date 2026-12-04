@@ -2,122 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5650F606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC40D606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Htpxh5Qp;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sRjn2PhZ;
+	dkim=pass (1024-bit key) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=bIPRwFrf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pWNsHIY1lG6U6jss7FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=Htpxh5QpZwWdT1
-	T8k5vuVTX74p6qnuewq3QsmuwKZjPPHStfF+ivn6dGhJv9KZztQTuCjsj+H/3u2r52og7ZPhfa8cu
-	G7W83a3/+lhsKMF0OdmQbeEyuGzWMtXgVrT4/BzL0N8spdKm622ILkMy8SNWH3BIdVoyf2ie2LOPb
-	lbsjQUJUAlhbbrdgMBb/oc6g0A5dvYswjeJoiysqoiH5PmQtqUzhx1NSZEzA/10ZS7JBPSkNv1/mc
-	tXFeO0WseT8eV7vk3ybaEdWYm1F9uHWSCB2RB08Z/1ZRsIuWlwiFQYa73U5GB45k0yBk5p8Qs3g2f
-	yOWgZCYVRMTQajtFFfmw==;
+	List-Owner; bh=VXTopgTfhIEY9hNJBJ16wTyMxunoHmb4z98ux6/hX2E=; b=sRjn2PhZCsN+VY
+	oLx2YBjign9h7lrQ8jEcuXp4WaOqvaKrajmoNPOdQ766TUUOEZWs401cqt04pcYEn8ud6NiHuErkT
+	rMOnU5oMHdbQGbg2Kd8/HBZNmnDQZoIq8Z1yBSFE253oTAZOKfeXfckqct/2GbPZsxp0eC7r4A99c
+	wPUeDVKQxlLRVJxN/c994vP0P/W4cTbFChYpiBSrlbfy7yDubqHsK7B4HsCVCuOFzHryQTU2vSewY
+	BwzKnsDLlAgJX0v5HS+9Yn3zHSjgpSfpOxXRE4URTggMbjFm6Gt/6DDityxbFvp5dbd1RNL16wCRo
+	aNTu8LCLQDrnrOM1dwBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSuC-00000000LvN-16kF;
-	Fri, 04 Dec 2026 13:00:52 +0000
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5])
+	id 1xZUOm-00000000dRd-3L1P;
+	Fri, 04 Dec 2026 14:36:32 +0000
+Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSto-00000000Lsf-49EM
+	id 1xZUOe-00000000dQB-45vI
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 13:00:51 +0000
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ2JQ2003204;
-	Fri, 4 Dec 2026 12:59:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=pWNsHIY1lG6U6jss7
-	FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=rd70gAptEpZ8cyXpj48iO6dYccArYFjx0
-	J4NfmmzocJ9OoFD57KTZY9pPOdB9M17JzKEi3ZALBtY6lVX3+TuYpcBeg/tjBFPu
-	5Z2KwnrRHYw4yJuwnt9cs5UPrfhJAhKLjS48VyfmXrPEowtmQRMXWr8/+Kerdb68
-	GnwUt6tICcSUeLrAW2jM+DE3vSQfj96LnlE+5BR7Ex17ihciAEFipxezsiAAwJvt
-	xp82uL9iRkfRZ2L1Us+BssffLLW36tM0oR+AIonTmsjc15yIusC6dBQLyUeQWOCm
-	O56TABcl71B5TZpyOUXCQ8Rkkv2w+Qu+o4CPAPY5CvWi8Gyuu25YA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1kuh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:51 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIJ62050949;
-	Fri, 4 Dec 2026 12:59:51 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cwkf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CxlUB45613452
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 12:59:47 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11DA020043;
-	Fri,  4 Dec 2026 12:59:47 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 965EB20040;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
-        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
-        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
-        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
-        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
-        arnd@arndb.de, pbonzini@redhat.com
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
-Subject: [PATCH] arm64: Remove unused gicv5 include
-Date: Fri,  4 Dec 2026 13:59:45 +0100
-Message-ID: <20261204125945.4088167-1-seiden@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
-References: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+	Fri, 04 Dec 2026 14:36:31 +0000
+Received: by mail-ot1-x32f.google.com with SMTP id 46e09a7af769-8451a619da7so715727a34.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 06:36:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=furiosa.ai; s=google; t=1796394983; x=1796999783; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VXTopgTfhIEY9hNJBJ16wTyMxunoHmb4z98ux6/hX2E=;
+        b=bIPRwFrf8TTI3CwFuZx4hraB3X91W9a3wERbL83iPfO9rH7KnZ6EE1D9qAFE8R64VF
+         gvQYvI4qZ4ncMDsTRJ7R6Qh5SwR3gKc4DkwJzxyy736z3Rt8dakq8x/fA8lJ6VCFg86B
+         WjyKVjxi2CvxtpxA7MCMxds0TW2MziVkdsZdI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796394983; x=1796999783;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VXTopgTfhIEY9hNJBJ16wTyMxunoHmb4z98ux6/hX2E=;
+        b=Re72UNCgj0ljStETcc4lNVnZSZfNXdGypH3k9rhYosnlnLa9uj/f8cfMW8iAEs1Bsa
+         q9u78ES2fMQHTb8IxCl40gjyinXnw+jms12SooxPDAuKJvBVT701beH9m5aejNCAYQgQ
+         6tIFXfyj9C1V5Lp7uQvFHcvvQh5/q2mujXaCeA79Rrvcirejn5qtiG/QIdelhMRUC0Kh
+         dq3TRJ/dBz51QmaYvk8UDEzfK9NneZJ7bVtowcokHWcsXlxvJtUQMTTZ9ELmMv+53SbQ
+         QO0DjoGkT1AI6E/WvTGmPs5GmqnlB3mR0ul5bHflyRgJz0DgLUT77VmJf+6qT3SHuq/K
+         8Muw==
+X-Forwarded-Encrypted: i=1; AL+hErFa18nTh2/Z3R4VSvCsb39OQFaNnzXJNxyRA/RkqnzNynwzx9p0H2Qh1cIKByUIxmDOatmT1hqnY8EhoR7ZReeO@lists.infradead.org
+X-Gm-Message-State: APuU4Z9/LM4/VadtphpZM2Cefx00edMb2os+nCutTNcs0ZNCduyLcdv6
+	36Q6skCd7EjcyT2aVEYFOVMFBFMjq/iwMXP4m5o+iLLCV7/oFAhLP/RIpZlu3stPyJE=
+X-Gm-Gg: AZFdTZddBrQkrmffmSJvpnCb5CEa8twomORbIxEpGt6YBg9hAVPNMtSuQBRl885qRLj
+	0Si2XPWFNdXvrZg0kb/vv4svHaijyrv6K7plfOpZQC1/1qyHHkYJCEk3Bn7exy1bzR1l4YYvbaZ
+	JniMNk4lnzgOA0HLGi61dUIX6Cox3tfX5B/xRb0AQ5GKqz5lPzSYTzRcHsVg6gZgUhMlnsx5FYg
+	BYM6Ftihu42D6XUmZ/wJ5x+d1eshyfArWDWJGf0266kXhe28QnRlgG8qrFBmN+/+N8/jUSkgyJd
+	b5lj6vhVlqPhkLturdIsl10Rn+FzCkKmt9fxoIVexrlfCXnrjIUUCr+t+nfrkwCO3WOsNkOqq0q
+	EdxiLbOfniA1lxIFk8gxYk/Vnkst5AhnCQbQS5ZoNHu1vcHk12zfcCWcMw605yZHHI0iwB3qyn/
+	9dYVSJupT40ljv2wJWn4HTlrkotV04aOsQ9pxoBLJYbo3BfYwpyuh7AvnoJT7e7KNHD8Auj1Nz6
+	WRKTcwXSjsJ1LmduxcYe43EAxWy/hSuCRTtPjKpFilSbuSyLEhdsItp3sXJIu3gflfJGIUO9lHk
+	Kol0Y6Vx4p7v6YSRFOyHp5rlqGFbN7aorAa6kZrWp86GFGVlRKlxd+xwug+DDzPJ7YAUN3wG0Q4
+	duFAgjUPvTdgP
+X-Received: by 2002:a05:6820:5711:10b0:71b:cfa4:c1c0 with SMTP id 006d021491bc7-71bf208a789mr1314021eaf.46.1796394982139;
+        Fri, 04 Dec 2026 06:36:22 -0800 (PST)
+Received: from rock-5b-plus ([61.83.209.48])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef14b2b4sm2708684eaf.13.2026.12.04.06.36.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:36:21 -0800 (PST)
+From: Sidong Yang <sidong.yang@furiosa.ai>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: tomeu@tomeuvizoso.net,
+	heiko@sntech.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	p.zabel@pengutronix.de,
+	ogabbay@kernel.org,
+	zhangqing@rock-chips.com,
+	ddrake@baylibre.com,
+	royalnet026@gmail.com,
+	ulf.hansson@oss.qualcomm.com,
+	abel.vesa@oss.qualcomm.com,
+	sebastian.reichel@collabora.com,
+	chaoyi.chen@rock-chips.com,
+	shawn.lin@rock-chips.com,
+	finley.xiao@rock-chips.com,
+	diederik@cknow-tech.com,
+	alchark@flipper.net,
+	leonard@lausen.nl,
+	vlwwwwww@gmail.com,
+	jeff.hugo@oss.qualcomm.com,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	iommu@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v18 0/8] accel/rocket: RK3576 NPU (RKNN) enablement
+Date: Fri,  4 Dec 2026 23:35:36 +0900
+Message-ID: <20261204143550.252679-1-sidong.yang@furiosa.ai>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1795478392.git.gahing@gahingwoo.com>
+References: <cover.1795478392.git.gahing@gahingwoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5eh1AxXjjiSW
- ZSxBVovIylbqoVfS54uGrABk0EHR6ckgXB5y/2CrgIstTzj7H2PrrDcELbg3t+lMu13LU59RCS1
- lpqC8ZTO200rNNd0XKikdl4SsNP/RaQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX/+E3sL4NPXBy
- w95/YSVLBINec3q/sE2anImFgqHd2s+zdLGHSgVmsf95tE6V4c8WRO4deiE88/OANsRqlv7XsAC
- VIBEJz8xAfw8vUO4RVb+atw0JgJBpyhRcGd5HjWNTG5f8gINIedtHfbHC51a5x4JPAWnVr+WsIN
- +r03xhSnYmS1h8GAP2tCBuot+Y5cAHo2IiAjl7KfKPjnl57xXWW6K7YxB3v95wnSkB0EXge2m2e
- 1V2gH2WxHqJMM6d+j7edowYVE0p14A2c+ozvi/3zjGikLvM1dsHJCdxfgajlvv+1lGh6xIGniik
- Aom1Dz9x26D8kknVSZCVHuDz0Tiy1As1auVGsnwa3mtzZStW7r/EDImkWVQ75IQNZt7AkfFG5rA
- kOc/TgSJW/MHc6l2x0XwSHVnw9qOfJJFCNAWRwvbH5Ukv9G6U/SYMejt5AT9AyW91ucXs3a61Cs
- H4Qlt7SoSJElJTOPDxg==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12b947 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=00yBYZWjQOwLG7g3P7QA:9
-X-Proofpoint-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040050
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_050050_501392_A8E9D3AE 
-X-CRM114-Status: GOOD (  12.72  )
-X-Spam-Score: -2.6 (--)
+X-CRM114-CacheID: sfid-20261204_063627_107520_BF51AEA7 
+X-CRM114-Status: UNSURE (   9.45  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,47 +126,28 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The removed include was not used anyways and hinders s390 to include
-this header.
+On Tue, Nov 24, 2026 at 01:01:35PM +1300, Jiaxing Hu wrote:
+> Sidong, could you test this again on the RK3588? The reset and recovery
+> path after a job timeout matters most, since the deassert order has
+> changed.
 
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
----
+I tested the accel/rocket patches again on a ROCK 5B+ (RK3588). Recovery
+from 474 forced job timeouts, 381 of them with 6 concurrent clients,
+MobileNet inference, runtime PM cycling, core unbind/rebind and
+GET_PARAM (returns 1) all pass, with no warnings.
 
-Fixing up the picked patch [1] as per Marcs suggestion.
+For patches 4-6:
 
-based on kvm-arm64/sysregs-s390
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 
-	Steffen
-[1] https://lore.kernel.org/all/20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com
----
- include/kvm/arm_arch_timer.h | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-index dcffad87b88f..6d8aa34ba78e 100644
---- a/include/kvm/arm_arch_timer.h
-+++ b/include/kvm/arm_arch_timer.h
-@@ -10,11 +10,6 @@
- #include <linux/clocksource.h>
- #include <linux/hrtimer.h>
- 
--/* no GICv5 for s390 */
--#ifndef __s390__
--#include <linux/irqchip/arm-gic-v5.h>
--#endif /* !__s390__ */
--
- enum kvm_arch_timers {
- 	TIMER_PTIMER,
- 	TIMER_VTIMER,
--- 
-2.56.1
-
+Thanks,
+Sidong
 
