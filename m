@@ -2,69 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20650606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E105606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qctlSAek;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNddoJL9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iEWa3sQ0;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ex5dpsA+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
+	Message-Id:Content-Transfer-Encoding:Content-Type:Subject:Date:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YYXXNeQ6E8JL0umgTRGa/Jqxij1nTWEA7JJg8YIch7Y=; b=qctlSAekySFCaA7RJQTuzQyPK6
-	VPRa+i7l7BZwdK7jPDFcJxWHTEbLFXm8ixrBXk4ov4TNxoX1XpGmCOp58slWxhkwKWo+XuYzo+xQK
-	nbF3FYBxnitK5oEx+zS3tHsEnLWMMx+FTfJ4qhjz74oHgfRqUlYysnbuwRO7h2KCQIgQEmJcajUDK
-	CrhhJUKLhbArIeGg8Plag47CUHRvCXZhdn/gelU/Vsgk7iImVhK5B6pz9RL0i/QlPC8dwjcxQYHh1
-	dxZx36QW+MsRIuI9mvJqWKD7K7+rJQ38//gs5j/9dHL80tR3L/mmPWKXwjwiM7dQyV/NEbaRDFoFM
-	LFtdZirg==;
+	bh=/Qo2U/K2dMdRJLfLw5SZAba7fvBc7e94rSrV4Iksokg=; b=iEWa3sQ09TmcqHbiXjk/StKbrz
+	lJFRXvUxM6E8kUALQ6hYVAE88ryPlby4mHVmhn7FxvN9VrTXPCcArEDOZOoIesCaqOJD2PFug0VQo
+	/+hBZXJg2IaoBJM5XcqLKefRS9FIsr1VQ+TOqAm0a7zElxg9tBWOjSSPfQLXXIBF47+dlQEZHGzQZ
+	DN6fx/B2jBXXQhDpmD+6a0Eskj13bsnxWL9GVoPzY8679HOF7QWtPexhtdF0DsYSKpAFdq549FWoI
+	3di5etrlXzZ8jQhzOoZ+TZTcS32VLbAEcZENs1bSRmtgwErV/FEHELP7ls7rbZaR4zE5TlNXHadzD
+	aTeWe3bA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOAd-0000000H2O4-0ODP;
-	Fri, 04 Dec 2026 07:57:31 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xZOC8-0000000H2Ub-1Aja;
+	Fri, 04 Dec 2026 07:59:04 +0000
+Received: from mail-northeuropeazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c200::5] helo=DUZPR83CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOAS-0000000H2Nh-2Rjt
+	id 1xZOC6-0000000H2U1-1omP
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 07:57:23 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AC8DA605EA;
-	Fri,  4 Dec 2026 07:57:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3949C1F000C2;
-	Fri,  4 Dec 2026 07:57:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796371039;
-	bh=YYXXNeQ6E8JL0umgTRGa/Jqxij1nTWEA7JJg8YIch7Y=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cNddoJL9ttAnSReNF40vc8NKb0+pbA9NYj8HaWvHS/EFR3pAVUIJcJD2RCge1Wetu
-	 EpgLn1YaXV6OaHpfUl/WrMrtQdWcGjBIW7kwzNvbBeb0VBJk08mWQvwdrKyMOVHBAW
-	 ATyvy4TJTCyt090ceCs9vu1Ssm8CSjKEU+l8fUkH1WpHs1N8l82R/vDwZsgFPl5z/x
-	 ExTVzez4SeNG9QKddympqR7s6+HAcrUm46sASsnX0bzEtR5xn1gYvjY7QZ94je1epp
-	 E4EewDl1LNAu1pfO47SIx2zQo2Mi02pQ15ebuF5RnPas6SZFfWTlw7qKn+5yiJtnR8
-	 3mRJCYFD4O0MA==
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-From: netdev-bot+sashiko@kernel.org
-To: maxime.chevallier@bootlin.com
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, willemb@google.com,
- wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux@armlinux.org.uk, lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
- thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Date: Fri, 04 Dec 2026 07:57:17 +0000
-Message-ID: <179637103775.3146.6270261810238093842@kernel.org>
-In-Reply-To: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
-X-sashiko-severity: Medium
+	Fri, 04 Dec 2026 07:59:03 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fOPGTFqgOPzYkvrSHM0Yc+fbFI8qwx37e08pOR6LmOCnJazwkgUrFcJLuB/KC2ahdgP0XJpIfzkAPmhUDgHyR/ET/kZxl/PyWGQJfYkQ1g0Y/i1UTn8ZAK6jO3i3lnj2sv0ZjMi82Biz3kEwbZbscdL701+4ZhkKbyJc8IPysOrkm/xij2z081Mio3PyTV4UuX4HDasSWy20bJoNYnNJU5xxKHgDuGX7KAXAM3l2CmJmvNbBy3+VJWCbkBBrpdE8/LH1FfnBC/U57DOlDEic8fcPw4rzeZCHZ7/qUeLYavf8k7qzp2nOQt31ydh4/6npgeG3ajw0Z1Vb4EGx6ExR7w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/Qo2U/K2dMdRJLfLw5SZAba7fvBc7e94rSrV4Iksokg=;
+ b=kq2tss5SnmFB3M3Vzo+t/uUOvS1mZ1eO9bsiyGsFZrJAGQ6Kxm72JHFqNAfdOZUueb4PqYeLAWT3fPJuuWdf0koPIiXWFnyLAze5y5LKhOohDXP7B+iZS5EWqikgJvWwiphqNdbUDR4cs5Sg3OSM+BfGtXuuZK0e4RxYufnyQdzpBuvKy5X9bSOaFOA6/tztePtsIK7O/Vjtcs2bOG8roWhuxTRW9izAhkXQk1gB45jFjJcDgrZZTx1slC4KDuIpItP5LSZQz91Yz6gbjtLFC7TJ/ANluJ1avFNXA7aXV75TNIwzZmpykngHzjapJLy/vor7Fop2NketJEpGxUEJqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/Qo2U/K2dMdRJLfLw5SZAba7fvBc7e94rSrV4Iksokg=;
+ b=ex5dpsA+gGC5MQOhQ754gxYwtfBtnNuoZzXkqZaAOoLVyEGTT+4Hmd1mC3EjDRKdu2UA/Nww/5zLkm8xJN7UX3FNKU4mZJ0/3LKXifWvbR6WSkQQgbOHUuVf4Ee2sEnSkG7o8JvUuHArR4qOuiHk5R6fxVJa1AgFwlAJ2pdIDFAkRKhEg9zVPb6gJpaGuJYaAoBtI21ij7OoDYAHRs98T1JfI4pCxnPkB18jbvuLt2FSO4H+FLUHQnE9BD4Q0nYbInC+EY36jrm6arLWYszPbIKB7egbvUf7D69R2wAafTJtWKiZ+T37CKFxKjxj02tiBbTjtBZJlItUHzSwTUyCpQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VI2PR04MB11276.eurprd04.prod.outlook.com (2603:10a6:800:296::7)
+ by MMZPR04MB147093.eurprd04.prod.outlook.com (2603:10a6:190:51::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 07:58:55 +0000
+Received: from VI2PR04MB11276.eurprd04.prod.outlook.com
+ ([fe80::60d7:a8e5:eb88:9be]) by VI2PR04MB11276.eurprd04.prod.outlook.com
+ ([fe80::60d7:a8e5:eb88:9be%6]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
+ 07:58:55 +0000
+From: "Sherry Sun (OSS)" <sherry.sun@oss.nxp.com>
+Date: Fri, 04 Dec 2026 16:01:37 +0800
+Subject: [PATCH] arm64: dts: imx943-evk: Add Vaux supply to keep M.2 power
+ enabled to avoid false wake-up
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-943-vpcie3v3aux-v1-1-022877cfc1b3@nxp.com>
+X-B4-Tracking: v=1; b=H4sIAGFzEmsC/x3MQQqAIBBA0avIrBMmlaiuEi1kmmo2FkoiSHdPW
+ r7F/xUSR+EEs6oQOUuSKzT0nQI6fThYy9YMBs3QG3R6clbnm4Rttv4pmjySwRHtQA5adUfepfz
+ HZX3fD8JDAMthAAAA
+X-Change-ID: 20261204-943-vpcie3v3aux-ca0c208036c4
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Richard Zhu <hongxing.zhu@nxp.com>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, sherry.sun@nxp.com
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796371313; l=1882;
+ i=sherry.sun@nxp.com; s=20260723; h=from:subject:message-id;
+ bh=OSqioQPWtevAxymuWSoBY523rq5LAV841l6xvLLA3ak=;
+ b=33PclqzIVrQIPlZdOHTVkxn4sRh3P7tesyJikWXutto18/cwB2Agm04fK+skDmKCuedhTskCD
+ RvHuTQJBNOTA2L9Y/bdTKB2aRprlZzF6Ll6E3Tf4H0o63jZB+lTSheI
+X-Developer-Key: i=sherry.sun@nxp.com; a=ed25519;
+ pk=YnYnIFJ2l+5v951x9shBVfHhminNi+3LTfFa3PxSdnI=
+X-ClientProxiedBy: SI3PR02CA0007.apcprd02.prod.outlook.com
+ (2603:1096:4:295::9) To VI2PR04MB11276.eurprd04.prod.outlook.com
+ (2603:10a6:800:296::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: VI2PR04MB11276:EE_|MMZPR04MB147093:EE_
+X-MS-Office365-Filtering-Correlation-Id: bec11f0b-7ced-41a3-0299-08df51dc71ad
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|11063799006|6133799003|261009223027099003|18002099003|56012099006|10067099003|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261026121527099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: ZyRqUEWvckSXpKBcoRSmOGfpgNMAA9h9C98PDyabTPuzNk1wAMxnvIVYbRzviH483fP9Zbqdlsg174bnQF5chHmZAzojbWrBk+IbLDcRuRXx+5MzrkVpwI2tmQnGsNy6bRoOhLD19f2ZBtGvoB/nCvD5CppImbGpkVEw2ggUNYnoOyZm50faoij2bc26yJNTHtsRbMKseLWY6u0cQULlQbn1TMNUmWRl4DTEG4AaBO8oJvwMROxFi2JsO3xAyiA8Hqj8nXd/HcI3ssHLIvXnfhHMYXtb91t+tWzbLiVHgyjhC8vJQkvxenguXE6tRIOSQJBFtHwGX6flRzOiPacy9KGsk/Ewmdv0wealWUgpXsKUYnqudDDRhqFMTszjoe8EGM6N89vDXf2EbGh2wKpYwbMO4X+6L3U8sTgu/nYEaOyRkuMI2sJFLhZQQyOTg2HLn19ps1UYvARvhVOjU8PfpKURP3GQpvqtDrL55Xynqql3+WtSHxUdh7tl+g1g+01R5glK2YfFmp/IbBDQjlizdaa/pS0033fXb2tTCfpPQB4HPWL3TMNwRYhEY2cGSQnQ2KAetw3s3gaokY37ztk9DjZGXk1TR99QbXkVaF5jBYwt3AYHqwhpyfYmqkVHY3gBFPsdB74w/pQmXOmUp/aaHJqwq06axg2UyeebqYUTIgY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VI2PR04MB11276.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(11063799006)(6133799003)(261009223027099003)(18002099003)(56012099006)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261026121527099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cC9aT05jVmh3Q0xwZnpOMk96YnVIeXVKTVVlQTBKdVkwS0ZnU1QzVVpOemMr?=
+ =?utf-8?B?d3hhTVQrbE5zcVpZM0RPRG1IYUwyekVCLzBiVkRXR2Z1YVpaK015YW1GRGk2?=
+ =?utf-8?B?SnFaeE5hSnZDc3A5WWsrbWROa3RpUlYvZ1NxenlzUWJCeWV5K2FkaUJyVjhP?=
+ =?utf-8?B?allXZ1k2SmFxZUgzQUhoS29Ecm9rRGpUTWJ2ckxqR2dRZG1FMS9tYXNjL3dj?=
+ =?utf-8?B?ZE1temNtbE9Qbk0zaVFvRUU3ZC8yNGVFb01kRWtLV2xpMGVZcFU2bW4xRG42?=
+ =?utf-8?B?T1Q3K3ZHL1BZb0JjR0RXS21PUEpFNkxjb3ZBY1RXejkxd2ErQ085YlhJOHQ1?=
+ =?utf-8?B?TUNvRklua0NNK3RrNjlZNFFGWG5pZ24reHZTNXR5bCs4UDhRaVlvYWsxcUx0?=
+ =?utf-8?B?TysvZnVneHBSa3lKZTRrVVNhME5mRXdCczZLYXFGZ3pVWmg5b1NuTzBJbDJi?=
+ =?utf-8?B?K282MTQ5S0RnNW91ZU8yQUh4Sy9GOVBkWDJSSVhSZHJnSzNTYnJzcUFqb1lm?=
+ =?utf-8?B?eVlBalAvOUZVU25EanpBN1A4S2ZPOW9zdmNTdlNJM0NlcG1YYVl2ZDdWODRa?=
+ =?utf-8?B?WktxNGl6ZmJkd3ljMkQ0N3gyYy9JcUFka00wbDc2cDZ5b0RXTDlMa0VhUWgw?=
+ =?utf-8?B?cXIvZTNyalN5TUI0MHQ3QW41ZW0zOFhWc3VSQ1pCWXhtWE84ejBVYUg0Q3RR?=
+ =?utf-8?B?SDMxSEtrZ2ZEcnJvU1J3b1hpTWRzT3RwQTNlcVhGdkt0QVhOSWVjaHJoKzdk?=
+ =?utf-8?B?YVNQVm9XTUZJamw2R1FTb0lGc1JORk5LMFF0enZFSFJnSkJvLzBGTFV4cWdD?=
+ =?utf-8?B?RTJyKzUwQllDaUtVbFJ1U2hDYU9VR3BPUXI5YWVOOUxkM0puZ2E1eUVlQU5z?=
+ =?utf-8?B?Zzk0MlorNXRJYkVaOXk5YlpjRmVQUXVFQjM3L3E4OUk3bHFFMEhVTlFPVG5q?=
+ =?utf-8?B?ODB4UFRIZWU5R2xvaEx4Nkg2Rmp6cmRBejlWMVFsdmtVSkwxMTQ4Z1FoVHNL?=
+ =?utf-8?B?YW00U1JtTDdIRHFFMTE1YmRkbmdrQW8wYmtvNDE2L20zb2h5UzM0R3FVOVR3?=
+ =?utf-8?B?WWtEanRxQlJNaFBIS3lPT1ZMcnRoQmpMSm5aY1gwbXVtazQ3NndiOW4zK2Qz?=
+ =?utf-8?B?RmdaNEZsMWUwYnovM3kyVTlldVprN3lRRlV3QXhHVk1RdHpQQVlzL2FQdXIy?=
+ =?utf-8?B?MEtVSEVaa3RXU2VEQ281aDBVVm85am4vUlBDN1BMaUNmZVdlem9idW9aVXNr?=
+ =?utf-8?B?cThVN0U2aFM0Nnl6N1VrVDAzM2M1YVM4RVRzdVd6LzZkUzAzelN6L0c5aThl?=
+ =?utf-8?B?SEVZT1RBS0pYUVAyRFJkTUxjVjBpYnJnVk45TXRPVFpDOFJwV0dkVWxTV1RW?=
+ =?utf-8?B?MkI3ejdreFZrOWROaVc2eGM4N01qaXRhaVc1ZWlsaDV5OEtSdll6NGZUSXJH?=
+ =?utf-8?B?WEs2SUFBS0N4NTJURnlxRk51S0VNNTN6QVdpWHVSYXlkV2FkSXlvNnUxZEl4?=
+ =?utf-8?B?NXJMRUFYSW5oeEcvV2lub1RQYUFEaXpUemVGdjN1enRvRm5RekZTK3dXUDdl?=
+ =?utf-8?B?WVhPaGpwUXR4Wit0OHFnT0Y3Z1d3aUE1YVQ1bktpazVPWG4zTDJDcnFkYnor?=
+ =?utf-8?B?TFFhZXpSU0dPVERTUHNXdVBJWDBDYy9zdm43SHFPam9zb3pTbzZwdFNFSXdo?=
+ =?utf-8?B?SzBTWWkvZVQwWmo3SFNabWZLNStKT0E2VDhDVXE0VWd4VWFmUEhiRXJoZThX?=
+ =?utf-8?B?eXdYUDRvSWdhVGVvaWFJeThjQUlwc0t0bDVYcDl4ajlOT21wN2lmaURSTExS?=
+ =?utf-8?B?alFrckJHdWtWVlpqamNlRzBzYnA3cUE2N2orM0I2WklQREY3NUJMZGRCbGVz?=
+ =?utf-8?B?T0xpWDVLQnVXeDZOVndjK21mK1NPTkR5NUlPOWFYV3I1NjlTelBFK2k0WnRp?=
+ =?utf-8?B?bnZiWFAzSi9EVWdlOXNSc1AvdG9TcDRsdmd3ZlBnNXZEWDVxZHNuaC8zcEpE?=
+ =?utf-8?B?WFJLdi9zUm1nbis4clVHNHg0THZycGZESURpeWR1WU5PWkVYUzBEL3p4UWlv?=
+ =?utf-8?B?SHA5YUZlTkIvTzNKMlZZdllTNkRrZ0JabEVDekNSN2YyZ0c2VzRNWWdYcmZ2?=
+ =?utf-8?B?dDdzTGk1aEtRRWNpRHNjVzY2UDV0WkFtQnJuNW1tVmxpNzZvMVNUMmlPTHM3?=
+ =?utf-8?B?UDJGUmpYejVYcGZoZkE5L2Fnb1l5emZVLzNObFJ0QVRKdTJHQkl4Uy9kOVRY?=
+ =?utf-8?B?TVMwZUpDNkhtMmVRTmJPeGtuY2VwSWphRyt0bGpPQ2NlSVh5NDlRTkV4WUpC?=
+ =?utf-8?B?dDhiK0RQY2xvR1h3dlNqUXdxQ0Z3dVpNVlVOdjU1b2pHMkhSc3lmWkFOOGh3?=
+ =?utf-8?Q?wMStzWlDbURWoHznWST2IxPcSdo0lKqWwBAvv?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bec11f0b-7ced-41a3-0299-08df51dc71ad
+X-MS-Exchange-CrossTenant-AuthSource: VI2PR04MB11276.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:58:55.5703
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: I5Y74m04PLJftJVq+NbO9gPCfbvJVLE1zuN8amhy0RtT9g3a259tLyqlA4HbHPVpHVcUcOVWoQ95/RJXi0ByPFZEzD4jYhWQ2GzExbJ/l0TvkiREgbJe96TGr5Hl8CVi
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR04MB147093
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_235902_488574_633B2E8C 
+X-CRM114-Status: GOOD (  11.09  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,137 +160,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Sherry Sun <sherry.sun@nxp.com>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+If the i.MX943-EVK installs a PCIe M.2 device that doesn't support wakeup
+or cannot generating PME from D3cold, the skip_pwrctrl_off flag in the PCIe
+driver will be set to false, causing the M.2 power to be turned off. This
+will generate falling edges on the BT_Wake and PCIE1_WAKE pins, falsely
+triggering the wake-up signal and preventing the system from entering sleep
+mode.
+Add vpcie3v3aux-supply property for pcie0 node to keep the reg_m2_pwr
+enabled to work around this issue.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
+Fixes: eeaf1a44be83 ("arm64: dts: imx943-evk: add PCIe root port node and according properties")
+---
+ arch/arm64/boot/dts/freescale/imx943-evk.dts | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-- [Medium] The patch changes behaviour without saying so, and the commit
-  message is inaccurate.
-- [Low] The commit fixes a race that commit 22fc89783468 ("net: stmmac:
-  dwmac-sun8i: emit pause frames when the RX FIFO fills") introduced,…
+diff --git a/arch/arm64/boot/dts/freescale/imx943-evk.dts b/arch/arm64/boot/dts/freescale/imx943-evk.dts
+index d8fe04b64191..2a445d21821e 100644
+--- a/arch/arm64/boot/dts/freescale/imx943-evk.dts
++++ b/arch/arm64/boot/dts/freescale/imx943-evk.dts
+@@ -1428,6 +1428,16 @@ &pcie0 {
+ 	clock-names = "pcie", "pcie_bus", "pcie_phy", "pcie_aux",
+ 		      "ref", "extref";
+ 	supports-clkreq;
++	/*
++	 * If the i.MX943-EVK installs a PCIe M.2 device that doesn't support wakeup
++	 * or cannot generating PME from D3cold, the skip_pwrctrl_off flag in the
++	 * PCIe driver will be set to false, causing the M.2 power to be turned off.
++	 * This will generate falling edges on the BT_Wake and PCIE1_WAKE pins,
++	 * falsely triggering the wake-up signal and preventing the system from
++	 * entering sleep mode. Add this Vaux supply to keep the reg_m2_pwr enabled
++	 * to work around this issue.
++	 */
++	vpcie3v3aux-supply = <&reg_m2_pwr>;
+ 	status = "okay";
+ };
+ 
 
---
+---
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+change-id: 20261204-943-vpcie3v3aux-ca0c208036c4
 
-net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
-
-This patch moves the EMAC_RX_CTL1 RX FIFO flow control threshold setup
-out of sun8i_dwmac_flow_ctrl() and into
-sun8i_dwmac_dma_operation_mode_rx(). The flow control path then no longer
-does a read-modify-write of the register that also holds the RX DMA
-start/enable bits. The thresholds and EMAC_RX_FIFO_FLOW_CTL are now set
-unconditionally.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> index 613199da57c1b..5a660d22b219f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
->  		else if (mode < 128)
->  			v |= EMAC_RX_TH_128;
->  	}
-> +
-> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
-> +	v |= EMAC_RX_FIFO_FLOW_CTL |
-> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
-> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
-
-[Severity: Medium]
-Is this change in behaviour intended? Before this patch,
-sun8i_dwmac_flow_ctrl() cleared EMAC_RX_FIFO_FLOW_CTL unless fc & FLOW_TX
-was set:
-
-    v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
-           EMAC_RX_FLOW_CTL_TH_DEACT);
-    if (fc & FLOW_TX)
-        v |= EMAC_RX_FIFO_FLOW_CTL | ...
-
-Now this code always sets the bit, and the clear mask here does not
-include it. sun8i_dwmac_flow_ctrl() also no longer touches EMAC_RX_CTL1.
-The only thing that clears the bit is the writel(0, ioaddr + EMAC_RX_CTL1)
-in sun8i_dwmac_dma_reset(), and stmmac_hw_setup() sets it again right
-after.
-
-When TX pause is disabled (ethtool -A tx off, or a link partner without
-pause support), only EMAC_TX_FLOW_CTL_EN in EMAC_TX_FLOW_CTL now gates TX
-pause.
-
-If the sun8i EMAC does not gate RX FIFO threshold flow control on
-EMAC_TX_FLOW_CTL_EN, could the MAC now send pause frames in full duplex,
-or apply back-pressure in half duplex, while TX pause is off?
-
-The other Synopsys cores do set the equivalent bit unconditionally in the
-rx mode path (DMA_CONTROL_EFC in dwmac1000, MTL_OP_MODE_EHFC in dwmac4,
-XGMAC_EHFC in dwxgmac2). I couldn't find anything showing that the
-Allwinner EMAC behaves the same way.
-
-The commit message also says:
-
-    Let's move the threshold setup in the DMA configuration path, making it
-    the only piece of code that touches this register. This is OK, as we
-    just set the thresholds, we don't change the FC status.
-
-EMAC_RX_FIFO_FLOW_CTL looks like an enable bit rather than a threshold.
-
-sun8i_dwmac_dma_reset(), sun8i_dwmac_dma_start_rx() and
-sun8i_dwmac_dma_stop_rx() also still write EMAC_RX_CTL1, for example:
-
-sun8i_dwmac_dma_start_rx() {
-    v = readl(ioaddr + EMAC_RX_CTL1);
-    v |= EMAC_RX_DMA_START;
-    v |= EMAC_RX_DMA_EN;
-    writel(v, ioaddr + EMAC_RX_CTL1);
-}
-
-Could the commit message say that the flow control path no longer writes
-EMAC_RX_CTL1, and mention the EMAC_RX_FIFO_FLOW_CTL change?
-
-[ ... ]
-
-> @@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
->  		v &= ~EMAC_RX_FLOW_CTL_EN;
->  	writel(v, ioaddr + EMAC_RX_CTL0);
->  
-> -	v = readl(ioaddr + EMAC_RX_CTL1);
-> -	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
-> -	       EMAC_RX_FLOW_CTL_TH_DEACT);
-> -	if (fc & FLOW_TX)
-> -		v |= EMAC_RX_FIFO_FLOW_CTL |
-> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
-> -				EMAC_RX_FLOW_CTL_TH_2K) |
-> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
-> -				EMAC_RX_FLOW_CTL_TH_4K);
-> -	writel(v, ioaddr + EMAC_RX_CTL1);
-> -
-
-[Severity: Low]
-This isn't a bug, but this removes the EMAC_RX_CTL1 read-modify-write that
-commit 22fc89783468 added. The commit message already names that commit
-as the source of the race. Should this carry a Fixes: tag?
-
-Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
-
-The race comes from the phylink resolve worker calling
-stmmac_mac_link_up()->stmmac_mac_flow_ctrl()->sun8i_dwmac_flow_ctrl()
-without rtnl. That path can run at the same time as
-sun8i_dwmac_dma_start_rx() or sun8i_dwmac_dma_stop_rx(), which modify the
-same register.
-
-[ ... ]
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203073137.958539-1-maxime.chevallier%40bootlin.com
+Sherry Sun <sherry.sun@nxp.com>
+
 
