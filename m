@@ -2,78 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A968A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AE0606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N1A1U+H6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw9xOUMq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ejyxMLO9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZI1hrR6F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6l4tt65M3OCxHjs9Pm0ZymjQBmdgnMpzzZy2D5M+PKE=; b=N1A1U+H69EfQS0
-	r84hC0VJ8nvqz4vncsjAsttYtCfTf/k+pVg/MHqyxvOLWNriygSBitKA4OxIrARZNcqbA9mlYVyD2
-	QJQ0QgbLUbGBuFJUAMhLvInbCq77K+lmJyyqvQIb1BmOIBjTZGwZhB/hPHNk8ugjK9N5M8HJ468nD
-	VDTkSD8tds4uyevluizypQFaHArbzYl8UnhtiML9mOsh9CqVTsrf7Avu9T41jDk/f6WKdTzyE7ePJ
-	aQTFyt1tbFEpEsgjfZvSaWTgLqZFU+CembaotV7TvLkBEkeVCFtTaezJwtt7ePfiDMIao86JEz58H
-	cQwyIN+mJt3eIbuEd/vw==;
+	List-Owner; bh=wmbbOSbQM3Bl+Bb2b6b8vpXHZnZCLtjQB57T5sCTUYE=; b=ejyxMLO9EIsXT2
+	WLYX5ox9z9v/ir9tOuwPPoJ5bWTtD6HsjBUjGVQ9huxe5wu1YFL2o/u4mh56V/NcsuoxLCBzOpZMN
+	TRVPC4dPacNayF3eC0NI2NTMqAu62ZY3i+qg2QqDwgc5PPQB2cNqlJrpW2iJyjJpv0RLjUzB5Cx64
+	GIa5ehkhk1PqHFOGfU7VICNmW5pUfybEedQ8CDyNKFI4rf80ViTpgHvQkrhLr/KKneOj6a60/JOg6
+	baF07e2YF6d//Q5JgPdGvgEDLOuI2sjjK4TfS+kOuPLISCCqsG2u1PSJzf6sPmybK3btmcy/7Pp5b
+	LECDqodiSKKtO6KIZEXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVLU-00000000my3-40DF;
-	Fri, 04 Dec 2026 15:37:28 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZVLv-00000000n30-333x;
+	Fri, 04 Dec 2026 15:37:39 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVKf-00000000mpe-0NGB
+	id 1xZVKf-00000000mpc-0iPh
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 15:36:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8275D462C7;
+	by sea.source.kernel.org (Postfix) with ESMTP id 76C0744188;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620201F00897;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56C671F000C2;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796398580;
-	bh=6l4tt65M3OCxHjs9Pm0ZymjQBmdgnMpzzZy2D5M+PKE=;
+	bh=wmbbOSbQM3Bl+Bb2b6b8vpXHZnZCLtjQB57T5sCTUYE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fw9xOUMqxyzkzugs5gRnCU4lokVD2wjDRWMQ8hLyffVTZdZTdW9OmffvU6AU2z8ao
-	 JXzdnfQGmzDeBpPl8XNBuNWd3fOWRxcOtowQlVMvWUDtDzcb1TVEpxkf4H5AYYhzPn
-	 ehTevmE4DMtbhtcFHjyAEY8NcqvpLAXi060U2ve2B4Cq1XGDs08TPZ7OkQwLQKSAgQ
-	 ow7Ipu/jMnPYoz4bi43CyfTIGvnJYD3NFWQTzBqO83OuIFq/k/42xgMJdIICEDM1x/
-	 6eI6iKTBZ3DzCbHRTbYnMoMgGxtBm0J8C8soOhKIy+gDxBqiDh4vrGw7fzzFreGgHw
-	 rqPiXeSA7DD8g==
+	b=ZI1hrR6F17lIn+rSDpN57MK/E5le/bmocS59LovQ2bks1JqiOQ8TkccXXT1wrsDv7
+	 ieTD4sFksBK2UZiKQr+uHJQPvcznnSE2eMXdR7s+6o559Pn1vcsUudv9qJ9jFMbZ5x
+	 U/zRF5BWdLPF1W/CrrL+zuNB7rld6aIcK9cpp7pl6/zRHH4xemKgC/4m8xEKmk9+BG
+	 R/s34Mh79WBcRx7W+ro4k5P0QReMWvGfNl+cm4vWuy3paaEJ3PWC8kCMC6HvBYJ0Bl
+	 FJEc4DqT8xn646lTIHSlHCFfe61Sf9ndRAjbBq3q6oR2a/6aaduiT3Vqm9aHxPNJru
+	 MbDYRZKXhXbQA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZVKc-00000007BHq-13yl;
+	id 1xZVKb-00000007BHq-469z;
 	Fri, 04 Dec 2026 15:36:18 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: Oliver Upton <oupton@kernel.org>,
-	Ben Avison <bavison@riscosopen.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Aashish Sharma <aashish@aashishsharma.net>
+Cc: Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
 	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Akihiko Odaki <akihiko.odaki@daynix.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ricardo Koller <ricarkol@google.com>,
+	Shaoqin Huang <shahuang@redhat.com>,
+	Gavin Shan <gshan@redhat.com>,
 	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
-Date: Fri,  4 Dec 2026 15:36:09 +0000
-Message-ID: <179639847302.1420428.15817771715875539948.b4-ty@b4>
+Subject: Re: [PATCH v2] KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
+Date: Fri,  4 Dec 2026 15:36:08 +0000
+Message-ID: <179639847318.1420428.2204358328718716160.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201225016.62335-1-bavison@riscosopen.org>
-References: <20261201225016.62335-1-bavison@riscosopen.org>
+In-Reply-To: <20261130221638.3810805-1-aashish@aashishsharma.net>
+References: <20261130221638.3810805-1-aashish@aashishsharma.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, bavison@riscosopen.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, akihiko.odaki@daynix.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: oupton@kernel.org, aashish@aashishsharma.net, weilin.chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, ricarkol@google.com, shahuang@redhat.com, gshan@redhat.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -93,23 +99,20 @@ X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 22:50:16 +0000, Ben Avison wrote:
-> Since commit 7af0c2534f4c ("KVM: arm64: Normalize cache configuration"),
-> access_clidr() returns __vcpu_sys_reg(vcpu, r->reg), but the cp15_regs[]
-> entry for the AArch32 CLIDR (MRC p15, 1, <Rt>, c0, c0, 1) names no
-> register, so r->reg is 0 (__INVALID_SYSREG__) and a 32-bit EL1 guest
-> reads 0: no caches, LoC 0. The register is trapped (HCR_EL2.TID2, or
-> TID4 with FEAT_EVT), so the hardware's value never shows either. The
-> AArch32 CLIDR is architecturally mapped to CLIDR_EL1[31:0], so it should
-> read what the vCPU's CLIDR_EL1 holds, as 64-bit guests already do. Name
-> CLIDR_EL1 in the entry, as its neighbour CSSELR does with CSSELR_EL1.
+On Mon, 30 Nov 2026 14:16:38 -0800, Aashish Sharma wrote:
+> kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
+> callback, which can run concurrently from __mmu_notifier_release() and
+> mmu_notifier_unregister() when the last mm and KVM fd references are
+> dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
+> kvm_mmu_free_memory_cache() without locking, which is not thread-safe
+> and can double-free split_page_cache.
 > 
 > [...]
 
 Applied to fixes, thanks!
 
-[1/1] KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
-      commit: 1eca9d70e9e04e5cbd3a9efc927013b4e94ad889
+[1/1] KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
+      commit: 69d2d6dede2d6e424c58d74031a2680994374b73
 
 Cheers,
 
