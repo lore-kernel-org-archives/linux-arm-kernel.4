@@ -2,69 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEFC606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B54606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 11:28:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lYGzuVgs;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uyqprvi6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BbxSiRjs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+dbp6Ts
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ujm54Q5YSckW3dXFt0wmmMREOLyzplr+oFs/cel0r14=; b=lYGzuVgsGNZp9y
-	V5RTCmg7OFPlT+I3fHuBfalFWIzSM7wC8Umr9w3oBrZ23jvU1IWIdLAYrFgFcSVdm2Q6aRrcHceLR
-	Z1Mnpf8LLR+FkhR4Jkk+m4ChW0zSI/rnLlbVYtni2zswD82+E+80lhU5nZxH06nGXqGKrsxJKJlfT
-	DMTgvT+4JfeATOLISL2fg0IVeoHGp3oMGtmyxKeKdD1XzDiFGWxyt0sQAQxyLNBfyyclBsTRSgbUQ
-	+ojjw01t+5IRWyYVAvNDqoNWyHN/EROffX3TCicbAH1sP6cx997vhMrKpaDZTtc8qlS9mf7reveJI
-	zXnbkBe84m/U+6f4jNqA==;
+	List-Owner; bh=FtaR6H06DI5g4XM9uAcUZ/pnKf9S+9nuF49YeX007K0=; b=BbxSiRjsS2Ziq3
+	mPtsZrCwylnFdqht7oik27zg8V5HczGV90PKCjILpQq2xE7WgeF6jU4QR4rZp9gV7jqHeFLHAWTV1
+	Bn9Rd8cFU9xxv+f+I/E1q4NYivx2I7MffjMD5uqqsbdmR6j8m3pXgNPiDfXZIfetWGAGA9Y2cVf5o
+	xySHwxVND2mC8JHIs+aCMoW/GWnLpj4AdSmi5/QSZo+0t7sGInOr17nkcV/3qXkvUhiPI/qu3IGhn
+	MziQlojEuPFkEI3G9RMqKno1uz4kpQW+TNFsFiWT3mUF8Oe9C93/ha7OE5r88B2G/81BWmz6aSrlt
+	c3RS17erz58nP7jmBdfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWsZ-00000005NS5-2wen;
-	Mon, 07 Dec 2026 11:27:35 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaWsf-00000005NWM-0vH0;
+	Mon, 07 Dec 2026 11:27:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaWsY-00000005NRc-2vc8;
-	Mon, 07 Dec 2026 11:27:34 +0000
+	id 1xaWsd-00000005NUW-230L;
+	Mon, 07 Dec 2026 11:27:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B877D61351;
-	Mon,  7 Dec 2026 11:27:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7CC81F00936;
-	Mon,  7 Dec 2026 11:27:29 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9785C618E5;
+	Mon,  7 Dec 2026 11:27:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8F91F00A12;
+	Mon,  7 Dec 2026 11:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796642853;
-	bh=Ujm54Q5YSckW3dXFt0wmmMREOLyzplr+oFs/cel0r14=;
+	s=k20260515; t=1796642858;
+	bh=FtaR6H06DI5g4XM9uAcUZ/pnKf9S+9nuF49YeX007K0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Uyqprvi6dZNRRhII9rP7KtHGbVYrvISPxSUAqj37fNv7/c5K0ZbCs5OoSToHjy+Pp
-	 yPgUzZbvh+lapPsGHM/r6k8rjtgk7sVqC4xbRU6GcSrSK8VYuq8r/Qwdd6WBXxgCr1
-	 FQZzQhslJDFBS7mw+lW3zPNoIw4eA+8mPju8Kn1h4kMTdFR2bPMHAKSh3uEVlESep2
-	 VxG1prepqrlTuthywYd40HGAzesNT/LNO+VSc5LTJPUeR/fWtVG99nhHV3PUgtMiNo
-	 KAUeK7Hv/NbV1UUWc2pfwRNU2/8viW3v9nQgW1wJ0goRAJm0yTUQC6HtrG024YpLt9
-	 2xt85oOTEQlRA==
+	b=K+dbp6Ts8zagN/t7jlZsp0zb3qPXSi7kr0/L0gf9CIPaiQugP4cBnotEa9QCiJHtD
+	 iz7bij5svvSEyL9AY/L92VPLx4N+/9Z4fxsSB85DXCn9pt424icT9OHtHSkyfVgsXN
+	 JQZqbW10v4pWaTPMKilHEiuJPuazwYVwWfRm6MYnY8c3LcpK95fZDAVoXQFagu6/Iv
+	 lMSFCX/NC7NPvrS0XOdiBzUiiWENQJq5hdkR1gHw9jMGh8ZkEVFCoJQAPcSaR8Yh+n
+	 Ib/isQ+DvLq7vY8IXUPUu18vxpBC1OhFX5BSXKw/SyU2fFU1ApC9ugJiRUKqF/r7tU
+	 GFIsmZef9+51g==
 From: Mark Brown <broonie@kernel.org>
-To: Raju Rangoju <Raju.Rangoju@amd.com>, 
- Krishnamoorthi M <krishnamoorthi.m@amd.com>, CL Wang <cl634@andestech.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Yang Shen <shenyang39@huawei.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Cheng Ming Lin <linchengming884@gmail.com>, 
- Alvin Zhou <alvinzhou@mxic.com.tw>, 
- Cheng Ming Lin <chengminglin@mxic.com.tw>, linux-spi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-riscv@lists.infradead.org
-In-Reply-To: <20261126-macronix-upstreaming-spi-driver-fixes-v1-0-ca8e924cca1b@bootlin.com>
-References: <20261126-macronix-upstreaming-spi-driver-fixes-v1-0-ca8e924cca1b@bootlin.com>
-Subject: Re: [PATCH 00/12] spi: Misc fixes around the dummy buswidth
- handling
-Message-Id: <179639584600.164407.7172610689104842871.b4-ty@b4>
-Date: Fri, 04 Dec 2026 14:50:46 +0000
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Igor Velkov <iav@iav.lv>
+Cc: linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org
+In-Reply-To: <20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv>
+References: <20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv>
+Subject: Re: [PATCH] spi: meson-spifc: round the clock divider up
+Message-Id: <179639399161.164407.342091453224860828.b4-ty@b4>
+Date: Fri, 04 Dec 2026 14:19:51 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -83,27 +72,13 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
 	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 26 Nov 2026 20:10:19 +0100, Miquel Raynal wrote:
-> spi: Misc fixes around the dummy buswidth handling
-> 
-> While working on the dummy.nbytes -> dummy.ncycles conversion and
-> especially the conversion of the spi controller drivers, I realized
-> there were many misuses of the buswidth (plus some misc enhancements).
-> 
-> This series is sometimes limiting the dummy buswidth to be the same as
-> the data buswidth, which means I am now flagging controllers (or at
-> least drivers) which I believe do not support 1-1-2, 1-1-4 or 1-1-8
-> transfers. This is required to avoid issues on the number of dummy
-> cycles on controllers handling the dummy phase as an amount of data
-> ("bytes"). For the controllers managing cycles we now have a much
-> cleaner alternative, which will be implemented in a following series.
-> 
-> [...]
+On Fri, 27 Nov 2026 04:55:38 +0200, Igor Velkov wrote:
+> spi: meson-spifc: round the clock divider up
 
 Applied to
 
@@ -111,30 +86,8 @@ Applied to
 
 Thanks!
 
-[01/12] spi: amd: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/c14fc746cd35
-[02/12] spi: amlogic-spifc-a1: Fix a typo in a macro
-        https://git.kernel.org/broonie/spi/c/ccccf4135a30
-[03/12] spi: atcspi200: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/dc6920076ce4
-[04/12] spi: ath79: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/b9ba494333da
-[05/12] spi: atmel-quadspi: Drop redundant address buswidth check
-        https://git.kernel.org/broonie/spi/c/fe053e61237e
-[06/12] spi: atmel-quadspi: Reject SDR address with DDR data
-        https://git.kernel.org/broonie/spi/c/532ea486477d
-[07/12] spi: atmel-quadspi: Advertise DTR for the octal controller
-        https://git.kernel.org/broonie/spi/c/cf56e1a3679e
-[08/12] spi: hisi-sfc-v3xx: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/3569919c1d0c
-[09/12] spi: mtk-nor: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/9f67233396a6
-[10/12] spi: sg2044-nor: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/8e06e3bbf77a
-[11/12] spi: ti-qspi: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/eb14685d53bb
-[12/12] spi: zynq-qspi: Validate the dummy buswidth
-        https://git.kernel.org/broonie/spi/c/f96e0680783c
+[1/1] spi: meson-spifc: round the clock divider up
+      https://git.kernel.org/broonie/spi/c/e547ac8cabe6
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
