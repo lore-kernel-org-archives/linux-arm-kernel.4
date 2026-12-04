@@ -2,108 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3799606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 22:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3824606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 22:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UiDjSXQv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaSip3aR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UO18I23G;
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=KMP0FRvk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=l8GnAlvktOShgp0JKma4USee7YZmewnHTv5d5/lRdU0=; b=UiDjSXQvOmrd3pojkbHR/8jQwN
-	Va7HiEti6III/q3JAUY+J61jXBqgGzV4/h6FMXM/a66tt4eX1eRSwCnQQOrYB8/F6O9CJL10ewOGr
-	zK/v7DvWDpogFtuLSGTVofoq46my2kqt7smx5LEIQD9OvO/0LugSwk2YLak/syOVCtIbKoJbm1tLU
-	yyyY0MhbearWCPjn6y8QAbHy1OXYMxqjMn+l4j+uUYqQS+hk5L5YLR7liJfT4GZkzw5QjoVdKiIGe
-	RKmqys+nCiw4IOqI6ZlUDubxVE7xapYrR0AbKAUKOiscRu3yULKZwOAwqJXHuFtNcw0OPPepVW+pk
-	rfVIXQpg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=lhB9WoZDl1cQ3FabsE0Wrf+z0bbq8aOkc7jUhu/cKzU=; b=UO18I23GrCbq9l
+	B4YIjhZP1Pthneyo0kZgNug1k63w3p898iqAUFRN/B6Hba9L4Ak2nNJIvtL0p6/ROjYu6TioxGVuM
+	lL2ZSPfBTUMwtRW8ERiF0Dirv5naxvpC4JW54AGfC0T9IoLRVmeMx0xOiv2OhE4MwerMMqSiYTQ/P
+	HcWeSnvPGplyEEwEk1nSZFcASlzRIS6ifgZJ8nyL0olFQ2Kei1YAM5RQhftx2+9R6DIMmZ/dEfxjq
+	4/0wZqsHw8MIy43OSy997yM6IodUN62HoNA5Xc22kQ/zFrEavz6BEGjJ24aS4MiDfJaYv/yx6lIgj
+	IKHEs6tFjzKuOCOsjB3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbgD-00000001e3S-05tM;
-	Fri, 04 Dec 2026 22:23:02 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZbol-00000001fzZ-289A;
+	Fri, 04 Dec 2026 22:31:51 +0000
+Received: from ixit.cz ([2a02:830a:f787:8f00::2])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZbg1-00000001dzE-2jvo;
-	Fri, 04 Dec 2026 22:22:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5B2AF463EB;
-	Fri,  4 Dec 2026 22:22:49 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796422969;
-	b=27aU8p4AnDdZcgrHKncipxcqFtE+AuE1F98FnM8EuzUhkLvSI+fveOrUJf3kpZl5Gl/w
-	 /6E1774tTVN7l6WYQ73uRCQEUxXCNXSBePUbpKaAN68Ed0Cl0A06/6jVUZo4xSwNPXOXb
-	 tp8r5jjdnQXEu6ggZJy364j0CqTJaME6R5LUR/hr6p9J9yN+TivMnmczCh/fMc2HBrgn9
-	 vD9eJfLHiNxLuCHzbZOcUDjojbY35WZdcBm1RbhE8deZyf6wcVWw/oXks/SN14WVLMjI3
-	 GFcf/SshvT9RUpYjB7j/niLGBypDE+Di1QkV/WqhEiYoYYG9SS8k7BwnKaB1xuH4XbA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796422969;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=l8GnAlvktOShgp0JKma4USee7YZmewnHTv5d5/lRdU0=;
-	b=SWVlVaF1+jE/4qu7Ue+8Y7azbY3jVwKUsT/C/FkUZ8SyTOoTRS3MuDUuuV/68lSvj5lL
-	 UrCpTN8nOEEBwXv4rgoA63+4rJVd9EYFMOSS/T+qpXtqhpOzvRHSv35Iuf1QerlnQpohB
-	 AM7kC57C8eTGnHqfF0a2uvdcZTHfh/kbGJKmvN2ZgutKZ6lWvxHpmEEIGPWO4B/IlRs25
-	 RhJ2Nr+2KvmU6Rz7kHzURgnW1wrVG7OQq44ngyhbiXXMndicHvGtjMzN+XkYIefuxhwoa
-	 xnmK6TwoWBKxLHoZi6BtjCGF/fXqbrKZ1OsDQN+dL2Fzb8Q+raNZ+cTEDH3WsKzo/lw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	id 1xZboh-00000001fyJ-3KT2
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 22:31:50 +0000
+Received: from [IPV6:2a03:a780:1ab:100::816] (unknown [IPv6:2a03:a780:1ab:100::816])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 78B9E1F00A07;
-	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796422969;
-	bh=l8GnAlvktOShgp0JKma4USee7YZmewnHTv5d5/lRdU0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jaSip3aRHFjGK6gfB2do9JRfb2dzSQfl7FWOf0RVMITSv0b5WsKhqXFjSwtCzI1ji
-	 EEniX5dkZu86jrHmfOrwEnUHGpU6rmXGhEKJjwzx9KkJW0q8p+mS/1mZbL6F3yjiEc
-	 lMx6JEGU05GJXDUSNQwJ43RDiSI2GtNz4f5dJmkcGRkp9BUGR5/s4RDaoLUHE7O3sJ
-	 6HVYOPC4HApeWblcmj7rV6lmiFzHtVCiIHaqx25tJ+JcVlrpsyhfrb7PUyIk+yhLj4
-	 n16FEolar+k/2FW8oYhrz835e4yaNi8zGgHvXAw0fGNxqgADgoLVsobJdECEeaZwoX
-	 7o4ytlK6n67Yw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08A355009B;
-	Fri,  4 Dec 2026 22:22:47 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 01:22:47 +0300
-Subject: [PATCH v4 3/6] phy: Add CS7542 PCIe SerDes support
+	by ixit.cz (Postfix) with ESMTPSA id 7028453404AA;
+	Fri, 04 Dec 2026 23:31:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796423496;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=lhB9WoZDl1cQ3FabsE0Wrf+z0bbq8aOkc7jUhu/cKzU=;
+	b=KMP0FRvkL9odhAgQgzBUeu8wdsc0sPMRINucgpw6sKwcpwoO1DXzSNH6kSa3fu2xZAdNfF
+	Dbi2V6SL/DYpXGZyaDnpBxkykBByIdCi6fCkH9akLXExDGZHArlgh3HRpcE8XN1IVcBo/q
+	sj/Pdog2wOs2SWF2/qXsuTbKHJh5oyk=
+Message-ID: <1fbe3a82-b7d2-43bc-a90a-73cb6f73f1c0@ixit.cz>
+Date: Fri, 4 Dec 2026 23:31:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-b4-cs7542-pcie-v4-3-6d0101b281b4@gmail.com>
-References: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
-In-Reply-To: <20261205-b4-cs7542-pcie-v4-0-6d0101b281b4@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Krzysztof Wilczynski <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, linux-pci@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796422965; l=9561;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=qmNbeKY+qpP7XHp5uNOEmPPkKPhGO5RFmiAjSODauzU=;
- b=FQwPOEn7YhL1dp4MGpuHbF18wCqtA//4guKLi041C1hnULn1VmQDcJV/eJLwKwPdn8CjZmx1K
- YtecET3FUewBz/B0agX2C+zBh7LXBpVYvU8fzxSem7UQrZ1AwcRGc75
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 5/5] arm64: dts: qcom: sdm845-google: Add STM FTS
+ touchscreen support
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Henrik Rydberg <rydberg@bitmath.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Petr Hodina <petr.hodina@protonmail.com>, linux-input@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, phone-devel@vger.kernel.org,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20260925-stmfts5-v8-0-0fcf49e2c85f@ixit.cz>
+ <20260925-stmfts5-v8-5-0fcf49e2c85f@ixit.cz> <avKYaYOdaeSn2YoN@zenbook>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <avKYaYOdaeSn2YoN@zenbook>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_143148_590109_60EACCC6 
+X-CRM114-Status: GOOD (  19.02  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,308 +129,118 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+On 10/11/2026 05:12, Bjorn Andersson wrote:
+> On Fri, Sep 25, 2026 at 11:22:23PM +0200, David Heidelberg via B4 Relay wrote:
+>> From: Petr Hodina <petr.hodina@protonmail.com>
+>>
+>> Basic touchscreen connected to second i2c bus.
+>>
+>> Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>> Co-developed-by: David Heidelberg <david@ixit.cz>
+>> Signed-off-by: David Heidelberg <david@ixit.cz>
+>> ---
+>>   arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts | 19 ++++++++++++++++++-
+>>   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi  |  2 +-
+>>   2 files changed, 19 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> index fa89be500fb85..51c835dca43f1 100644
+>> --- a/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-blueline.dts
+>> @@ -21,17 +21,34 @@ &framebuffer0 {
+>>   	stride = <(1080 * 4)>;
+>>   };
+>>   
+>>   &i2c2 {
+>>   	clock-frequency = <1000000>;
+>>   
+>>   	status = "okay";
+>>   
+>> -	/* ST,FTS @ 49 */
+>> +	touchscreen@49 {
+>> +		compatible = "st,stmfts5";
+>> +		reg = <0x49>;
+>> +
+>> +		pinctrl-0 = <&touchscreen_irq_n>, <&touchscreen_reset>;
+>> +		pinctrl-names = "default";
+>> +
+>> +		interrupts-extended = <&tlmm 125 IRQ_TYPE_LEVEL_LOW>;
+>> +
+>> +		mode-switch-gpios = <&tlmm 136 GPIO_ACTIVE_HIGH>;
+> 
+> It's not clear to me how this worked or when it started failing, but due
+> to a conflict with the reboot-mode binding dt-validate crashes when we
+> reach this property.
+> 
+> I opened a PR to handle it here:
+> https://github.com/devicetree-org/dt-schema/pull/212
 
-Provide per-lane generic PHYs using the vendor 24 MHz programming table
-and revision-dependent value. Sequence power and reset through the shared
-global regmap and fail on CMU lock timeout with balanced power cleanup.
-Use the shared PHY status bank without overlapping PCIe wrapper resources.
+Thank you,
 
-Release the reference clock if power-on fails, including when the
-power-down register write used for cleanup also fails.
+I see !212 is merged, is this one ready to go?
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
----
- drivers/phy/Kconfig           |  11 ++
- drivers/phy/Makefile          |   2 +
- drivers/phy/phy-cs7542-pcie.c | 236 ++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 249 insertions(+)
+Thanks
+David
 
-diff --git a/drivers/phy/Kconfig b/drivers/phy/Kconfig
-index 105fbe408..77cff94fe 100644
---- a/drivers/phy/Kconfig
-+++ b/drivers/phy/Kconfig
-@@ -204,4 +204,15 @@ source "drivers/phy/tegra/Kconfig"
- source "drivers/phy/ti/Kconfig"
- source "drivers/phy/xilinx/Kconfig"
- 
-+config PHY_CS7542_PCIE
-+	tristate "Cortina Systems CS7542 PCIe SerDes"
-+	depends on OF && HAS_IOMEM && COMMON_CLK
-+	select GENERIC_PHY
-+	select MFD_SYSCON
-+	help
-+	  Support the three CS7542 Snow Bush SerDes lanes in PCIe mode
-+	  with a 24 MHz reference clock. Lane resets share the global syscon.
-+	  SATA mode and other reference frequencies are not supported.
-+	  The module is called phy-cs7542-pcie.
-+
- endmenu
-diff --git a/drivers/phy/Makefile b/drivers/phy/Makefile
-index c6dd02003..54df29e74 100644
---- a/drivers/phy/Makefile
-+++ b/drivers/phy/Makefile
-@@ -55,3 +55,5 @@ obj-$(CONFIG_GENERIC_PHY)		+= allwinner/	\
- 					   tegra/	\
- 					   ti/		\
- 					   xilinx/
-+
-+obj-$(CONFIG_PHY_CS7542_PCIE) += phy-cs7542-pcie.o
-diff --git a/drivers/phy/phy-cs7542-pcie.c b/drivers/phy/phy-cs7542-pcie.c
-new file mode 100644
-index 000000000..71490885e
---- /dev/null
-+++ b/drivers/phy/phy-cs7542-pcie.c
-@@ -0,0 +1,236 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* CS7542 Snow Bush SerDes, PCIe mode with a 24 MHz reference clock. */
-+#include <linux/bitfield.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/mfd/syscon.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+#define GLOBAL_JTAG_ID	0x00
-+#define GLOBAL_PHY_CONTROL 0x14
-+#define PHY_REFCLK_MASK(p) (3U << ((p) * 2))
-+#define PHY_REFCLK_24MHZ(p) (2U << ((p) * 2))
-+#define PHY_PD(p)	BIT(8 + (p))
-+#define PHY_CMU_RESETN(p) BIT(16 + (p) * 4)
-+#define PHY_LN0_RESETN(p) BIT(17 + (p) * 4)
-+#define PHY_POR_N(p)	BIT(19 + (p) * 4)
-+#define PHY_CMU_OK	BIT(18)
-+#define PHY_STATUS_STRIDE 0x80
-+#define SNOW_COM_REG0	0x00
-+#define SNOW_REG0_CFG	0x00090006
-+#define SNOW_REG0_AHB_RESETN BIT(0)
-+#define SNOW_REV_REG	96
-+#define SNOW_REV_REG_A0	0x5e082e00
-+#define SNOW_REV_REG_A1	0x5e080600
-+#define SNOW_COM_LANE_REG0 0xc8
-+#define SNOW_LANE_REG0_CFG 0x400290c0
-+#define SNOW_LANE_REG0_MASTER_RESETN BIT(1)
-+#define CS7542_PORTS	3
-+
-+struct cs7542_serdes;
-+struct cs7542_lane {
-+	struct cs7542_serdes *serdes;
-+	void __iomem *base;
-+	struct phy *phy;
-+	unsigned int id;
-+};
-+
-+struct cs7542_serdes {
-+	struct device *dev;
-+	struct regmap *global;
-+	void __iomem *status;
-+	struct clk *ref;
-+	struct cs7542_lane lanes[CS7542_PORTS];
-+	u32 revision_value;
-+};
-+
-+struct snow_reg {
-+	u16 off;
-+	u32 val;
-+};
-+
-+static const struct snow_reg snow_phy_24mhz[] = {
-+	{ 0,   SNOW_REG0_CFG }, { 4,   0x000e0960 }, { 32,  0x68a00000 },
-+	{ 44,  0x50040000 }, { 48,  0x40250270 }, { 52,  0x00004001 },
-+	{ 100, 0xf0914200 }, { 104, 0x4c0c9048 }, { 108, 0x00000373 },
-+	{ 124, 0x04841000 }, { 128, 0x000000e0 }, { 132, 0x04000023 },
-+	{ 136, 0x68001038 }, { 140, 0x0d181ea2 }, { 144, 0x0000000c },
-+	{ 196, 0x0f600000 }, { 200, SNOW_LANE_REG0_CFG }, { 204, 0x0000003c },
-+	{ 208, 0xc68b8300 }, { 212, 0x98280301 }, { 216, 0xe1782819 },
-+	{ 220, 0x00f410f0 }, { 232, 0xa0a0a000 }, { 236, 0xa0a0a0a0 },
-+	{ 240, 0x9fc00068 }, { 244, 0x00000001 }, { 248, 0x00000000 },
-+	{ 252, 0xd07e4130 }, { 256, 0x935285cc }, { 260, 0xb0dd49e0 },
-+	{ 264, 0x0000020b }, { 300, 0xd8000000 }, { 304, 0x0001ff1a },
-+	{ 308, 0xf0000000 }, { 312, 0xffffffff }, { 316, 0x3fc3c21c },
-+	{ 320, 0x0000000a }, { 324, 0x00f80000 },
-+};
-+
-+static int cs7542_phy_power_off(struct phy *phy)
-+{
-+	struct cs7542_lane *lane = phy_get_drvdata(phy);
-+	unsigned int p = lane->id;
-+	u32 mask = PHY_PD(p) | PHY_CMU_RESETN(p) | PHY_LN0_RESETN(p) | PHY_POR_N(p);
-+	int ret;
-+
-+	ret = regmap_update_bits(lane->serdes->global, GLOBAL_PHY_CONTROL, mask, PHY_PD(p));
-+	if (ret)
-+		return ret;
-+	clk_disable_unprepare(lane->serdes->ref);
-+	return ret;
-+}
-+
-+static int cs7542_phy_power_on(struct phy *phy)
-+{
-+	struct cs7542_lane *lane = phy_get_drvdata(phy);
-+	struct cs7542_serdes *sd = lane->serdes;
-+	unsigned int p = lane->id;
-+	u32 mask, value;
-+	int ret, i;
-+
-+	ret = clk_prepare_enable(sd->ref);
-+	if (ret)
-+		return ret;
-+	mask = PHY_PD(p) | PHY_CMU_RESETN(p) | PHY_LN0_RESETN(p) | PHY_POR_N(p) |
-+	       PHY_REFCLK_MASK(p);
-+	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, mask,
-+				 PHY_PD(p) | PHY_REFCLK_24MHZ(p));
-+	if (ret)
-+		goto power_off;
-+	msleep(100);
-+	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, PHY_PD(p) | PHY_POR_N(p),
-+				 PHY_POR_N(p));
-+	if (ret)
-+		goto power_off;
-+	usleep_range(10, 20);
-+	for (i = 0; i < ARRAY_SIZE(snow_phy_24mhz); i++) {
-+		if (snow_phy_24mhz[i].off == SNOW_REV_REG + 4)
-+			writel(sd->revision_value, lane->base + SNOW_REV_REG);
-+		writel(snow_phy_24mhz[i].val, lane->base + snow_phy_24mhz[i].off);
-+	}
-+	writel(SNOW_REG0_CFG | SNOW_REG0_AHB_RESETN, lane->base + SNOW_COM_REG0);
-+	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, PHY_CMU_RESETN(p),
-+				 PHY_CMU_RESETN(p));
-+	if (ret)
-+		goto power_off;
-+	ret = readl_poll_timeout(sd->status + p * PHY_STATUS_STRIDE, value,
-+				 value & PHY_CMU_OK, 100, 100000);
-+	if (ret) {
-+		dev_err(sd->dev, "lane %u CMU did not lock\n", p);
-+		goto power_off;
-+	}
-+	writel(SNOW_LANE_REG0_CFG | SNOW_LANE_REG0_MASTER_RESETN,
-+	       lane->base + SNOW_COM_LANE_REG0);
-+	ret = regmap_update_bits(sd->global, GLOBAL_PHY_CONTROL, PHY_LN0_RESETN(p),
-+				 PHY_LN0_RESETN(p));
-+	if (ret)
-+		goto power_off;
-+	msleep(100);
-+	return 0;
-+
-+power_off:
-+	/* Failed power_on has no generic PHY power reference to retain. */
-+	if (cs7542_phy_power_off(phy))
-+		clk_disable_unprepare(sd->ref);
-+	return ret;
-+}
-+
-+static int cs7542_phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
-+{
-+	return mode == PHY_MODE_PCIE && !submode ? 0 : -EINVAL;
-+}
-+
-+static const struct phy_ops cs7542_phy_ops = {
-+	.power_on = cs7542_phy_power_on,
-+	.power_off = cs7542_phy_power_off,
-+	.set_mode = cs7542_phy_set_mode,
-+	.owner = THIS_MODULE,
-+};
-+
-+static struct phy *cs7542_phy_xlate(struct device *dev, const struct of_phandle_args *args)
-+{
-+	struct cs7542_serdes *sd = dev_get_drvdata(dev);
-+
-+	if (args->args_count != 1 || args->args[0] >= CS7542_PORTS)
-+		return ERR_PTR(-EINVAL);
-+	return sd->lanes[args->args[0]].phy;
-+}
-+
-+static int cs7542_phy_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct phy_provider *provider;
-+	struct cs7542_serdes *sd;
-+	unsigned int id;
-+	int ret, i;
-+
-+	sd = devm_kzalloc(dev, sizeof(*sd), GFP_KERNEL);
-+	if (!sd)
-+		return -ENOMEM;
-+	sd->dev = dev;
-+	sd->global = syscon_regmap_lookup_by_phandle(dev->of_node, "cortina,global-syscon");
-+	if (IS_ERR(sd->global))
-+		return dev_err_probe(dev, PTR_ERR(sd->global), "global register map\n");
-+	sd->ref = devm_clk_get(dev, NULL);
-+	if (IS_ERR(sd->ref))
-+		return dev_err_probe(dev, PTR_ERR(sd->ref), "reference clock\n");
-+	if (clk_get_rate(sd->ref) != 24000000)
-+		return dev_err_probe(dev, -EINVAL, "only 24 MHz reference supported\n");
-+	ret = regmap_read(sd->global, GLOBAL_JTAG_ID, &id);
-+	if (ret)
-+		return ret;
-+	switch (FIELD_GET(GENMASK(15, 12), id)) {
-+	case 0:
-+	case 1:
-+		sd->revision_value = SNOW_REV_REG_A0;
-+		break;
-+	case 8:
-+	case 9:
-+		sd->revision_value = SNOW_REV_REG_A1;
-+		break;
-+	default:
-+		return dev_err_probe(dev, -ENODEV, "unsupported silicon revision %#x\n", id);
-+	}
-+	sd->status = devm_platform_ioremap_resource(pdev, CS7542_PORTS);
-+	if (IS_ERR(sd->status))
-+		return PTR_ERR(sd->status);
-+	for (i = 0; i < CS7542_PORTS; i++) {
-+		struct cs7542_lane *lane = &sd->lanes[i];
-+
-+		lane->id = i;
-+		lane->serdes = sd;
-+		lane->base = devm_platform_ioremap_resource(pdev, i);
-+		if (IS_ERR(lane->base))
-+			return PTR_ERR(lane->base);
-+		lane->phy = devm_phy_create(dev, NULL, &cs7542_phy_ops);
-+		if (IS_ERR(lane->phy))
-+			return PTR_ERR(lane->phy);
-+		phy_set_drvdata(lane->phy, lane);
-+	}
-+	platform_set_drvdata(pdev, sd);
-+	provider = devm_of_phy_provider_register(dev, cs7542_phy_xlate);
-+	return PTR_ERR_OR_ZERO(provider);
-+}
-+
-+static const struct of_device_id cs7542_phy_match[] = {
-+	{ .compatible = "cortina,cs7542-pcie-phy" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cs7542_phy_match);
-+
-+static struct platform_driver cs7542_phy_driver = {
-+	.probe = cs7542_phy_probe,
-+	.driver = {
-+		.name = "cs7542-pcie-phy",
-+		.of_match_table = cs7542_phy_match,
-+	},
-+};
-+module_platform_driver(cs7542_phy_driver);
-+
-+MODULE_DESCRIPTION("Cortina Systems CS7542 PCIe SerDes");
-+MODULE_LICENSE("GPL");
-
--- 
-2.53.0
-
+> 
+> Regards,
+> Bjorn
+> 
+>> +		reset-gpios = <&tlmm 99 GPIO_ACTIVE_LOW>;
+>> +
+>> +		avdd-supply = <&vreg_l19a_3p3>;
+>> +		vdd-supply = <&vreg_l14a_1p8>;
+>> +
+>> +		touchscreen-size-x = <1080>;
+>> +		touchscreen-size-y = <2160>;
+>> +	};
+>>   };
+>>   
+>>   &mdss_dsi0 {
+>>   	vdda-supply = <&vdda_mipi_dsi0_1p2>;
+>>   
+>>   	status = "okay";
+>>   
+>>   	panel@0 {
+>> diff --git a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> index f1379857e2742..6ae1973aa8ac7 100644
+>> --- a/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi
+>> @@ -504,17 +504,17 @@ firmware-pins {
+>>   
+>>   	touchscreen_reset: ts-reset-state {
+>>   		pins = "gpio99";
+>>   		function = "gpio";
+>>   		drive-strength = <8>;
+>>   		bias-pull-up;
+>>   	};
+>>   
+>> -	touchscreen_pins: ts-pins-gpio-state {
+>> +	touchscreen_irq_n: ts-irq-n-gpio-state {
+>>   		pins = "gpio125";
+>>   		function = "gpio";
+>>   		drive-strength = <2>;
+>>   		bias-disable;
+>>   	};
+>>   
+>>   	touchscreen_i2c_pins: qup-i2c2-gpio-state {
+>>   		pins = "gpio27", "gpio28";
+>>
+>> -- 
+>> 2.55.0
+>>
+>>
 
 
