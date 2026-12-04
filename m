@@ -2,39 +2,39 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D8C606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE07606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kjgFIcn+;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=fPuvVwa1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aGtf/plU;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=QPiU/E0X
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0OLeL8wMrBu19P009svxIbNgP0InRoof7C4zA6n5qtM=; b=kjgFIcn+BWYaQo
-	bYZA7H9knd9Vcd7lChVvjI3WVP9yePovY4MGw0PhiMjgRq2FS0PhGKajr2cR0tM0vDHi2bX6VB/Kr
-	1m1KCmg+MkngVXOIFTG2rSnM2fV8JraR+RyVM1aIFpMpDvOPXAZ5CnZwfOOBm0kW98n7aVKe6pb+P
-	DO5UyLRN6RS5kCgw1+vFbuiXkpQ/wnRxE3K3sb0qFrdjf4sZnf0wtsrh8r3EKh+0YdC++CE1RvzCP
-	WlqxUbbvILNrON7mq++y91FbFdPwIuRpiI6KHe2tqlGW3fLibGwPwe0xrI/gGMEh7qOCd3+sYkz0R
-	C4XBkVRQ5fSPWfitcT+g==;
+	List-Owner; bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=; b=aGtf/plUqkTMC8
+	RRUlh3uxU2YxHNiX37m6eAg0WR93ixk3X+imVYBgbqdZnCH/L21J1Du8yB+o5PMCLPcepeTITTT0X
+	PKKHRCmCVEVVaVJ2DFnrZNyxyEyrzjEEZ5SELZOquPbTXTwXoTDwEqTZyOwScQd6hNkfMxUwFe1FI
+	IKbU0kHisATGVf0xtKLeZYRADbyQlzLvbzu+hN3cH7vqMGEvXnCuY5UfvYtdWbC9bBMTV3qaSWILh
+	jVXphC2DZQnRFoHHNOgv9eo3KFrBD/TgjPxAPpnZqRuDOD0/Wn8sC9OjzpCWNw1ER6AEtR1MWj7fn
+	U3a2l7WmDSrvfzSh642g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRCy-000000005pg-0mMy;
+	id 1xZRCy-000000005pW-0DV9;
 	Fri, 04 Dec 2026 11:12:08 +0000
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRCu-000000005ld-0VMB
+	id 1xZRCu-000000005lc-0XsG
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 11:12:05 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r1HJx4MFr0HxB0GROrZD+DbqH9RKTgwTR9znGBsJRckEFYJYxqX2TX7gvaQBDWAzINJoFcq+qqmJpw0IKyWGOBA+dkjWRoapiv1dgQO+Lyo3jznUv62cUMLpewTQaY2y8Vz1Qw2Ni5VEHo/jYunf+r0Put18EKpozNH2ZHTnlhJfVAnufukjF7jiwxu5af88jdDCDEvrbPlWAh5bUUlVwMWTf/QfJV4mkRFYH8ZaolpakD3QEYfX97rYxoCden0JMSXKMlHQtdIeTjoxijTh5Zckjc6SX9ZJSA1GSMQoxPkXRIQuYmR+o1Hc1qdytzoLOjiZ4rGMQ75dqwTSSfjjcA==
+ b=Qomh33u2JWpK3v0Tbo6ls7q/QkEqONyZZpi6APPrqH/ePmuz01KeK63MRabTW4mHvTGHvbh+DZoMssIn6X48FBgo9R5AqwbfmqI5QG2HJV1KE0tz7ZxectVPDGC+ZTKU2d4HjClusCLXdIc+/3MAtJtBarwh5D4CaLvcCXxQJO6dZRZuebkQfD2us5avRdhYm8fT+HZZ7UBPorcWaNV67BRWIWYWnJ+J1vLQaE2hvWwKh7cDGRHle0Rg61rc2oKWCUKKf/BSksftJsCRTuBAfx4GjfbzrZIjwf1ReiwYni1sTEQIfIN+VTwK17wDb9R11IMXLFDp48/8AzipzT5k5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0OLeL8wMrBu19P009svxIbNgP0InRoof7C4zA6n5qtM=;
- b=JPQBzGLshD1pUbUVh/g+USKO5VMyE30Ovskgk37OAx7RzXQIBHfiWUTY6SeXZyhPIipdaKADHUf+q7qS6eOJRzW6zaoASvzvOwcRyCo0dgfltZeY5H7796ieplfu5izqktqqTGsnqXk1wn1yPgB/BJv9cuaKKfxv0mR4HHvYGhubaJrrnqQXvsX9Ity7KwFnoI7NLh2Ct7fY6HrgHCC1r2YpUyLW+UdDXTAB+tTchDC8rjOeS5rRtpBBLsm1DSyKCfQ6bw67HBZFjbk4dlCVJXZual6FJGm1XPLftO9ZGq42JdmA5BvzU6B3i0xJeEYGeCkA5/DUOlHk1nYp0RVH8g==
+ bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
+ b=bV2oaIls/0HBphMVdZaTJJk4/juRON80OLs+QEOw7eBTpHsGO8PR3yQQX4RGbdntjOr6RBC/G1Lz1/DjCDwgznKMNB7MKDQOB3vuI51kUPhRj/xf38DA9OMKVIDa3qcvooEFY/1boYoH9s5rpv26rbsunClYTFOt9Qoq2Ig+d0G93wus96Xjxfo4spdFwY1b52+pd7i9HtuvAMu1KxJGipmq86Wn5UkqqiECHyyWHhm1vrohs+d2wNw63XhiV/n59fOUWdbOLhtI+Jybk8yQJnK9Miag2ExUHwqS03uCdfUuUQO/lgy6fsKZh4me6zf4T0uc+I/Yk1Ndm0tR4d3XJw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  164.130.1.59) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
@@ -42,18 +42,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0OLeL8wMrBu19P009svxIbNgP0InRoof7C4zA6n5qtM=;
- b=fPuvVwa1IivLakpaR8Ou77U1z6DamUtZhgZCtDzdlkdY/F3uoJOmpK+aGb7HJVilRVtwr4FNekkNSg3+xDNduFSoYT4LIE0Np6C6Stj3tm5cLKu7mX1Tjge2hGokGcVxYIu2xhqLrR/2ajo8/oMD0CKo0eak1bpY1Tpzm0Eun9QEMWqHlJSfKTvTXPbDgPnNcCh5aj7QebnJ4IRH/SbnynVZ35zEqsc/Fy6oky5v1GGfg+pH2OY8KlvoIfgVgZkq5SoDyFG53/lOcN3loxSnnyWCuelBpPPpxXXYqu3ZMe4497frno3Vr3hMzsmj0/gKvEkh7QBP8j/lcmtwAiXHEg==
-Received: from DU2P251CA0030.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:230::30)
- by GV1PR10MB8636.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:1ca::21) with
+ bh=gfYee2RgSWiVA20KDr1cc4kToX/ZlV++j1yyEwJD/m0=;
+ b=QPiU/E0XqR2kPadAmy4Ta4Znz2CQFYmLhUuGkxZFY87wYg57EVcnvUKsZzviAlUG6npltItnviJAJOuwBn2KRmOht6fW2dt2XhJ3QusZhYf88gt2gy+5VP3yMN4Ak+7LR5VDrfnTHOC1mEEKCBM3Jjco4PrV/xpK38i0Rfh+7j4DRIp3Cp+Gryv8UCbxKytri40tuthXgVBgDYuG6i9IVSmWyNH0JBnqhYwntDribsTWUE4+z7peEN6h1XRO6avLuYn/R0Pzuc1OxmjBtJizekLqsDPEUXihQoFRO9HSb/qSmA/64R4tQfbEMnBa4k6np3Tk14Jx/cfZJwFWaSJ4cw==
+Received: from DU2P251CA0008.EURP251.PROD.OUTLOOK.COM (2603:10a6:10:230::10)
+ by VI1PR10MB8253.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:800:119::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.6; Fri, 4 Dec 2026
- 11:11:56 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.7; Fri, 4 Dec 2026
+ 11:11:55 +0000
 Received: from DB3PEPF0000885A.eurprd02.prod.outlook.com
- (2603:10a6:10:230:cafe::12) by DU2P251CA0030.outlook.office365.com
- (2603:10a6:10:230::30) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10a6:10:230:cafe::a4) by DU2P251CA0008.outlook.office365.com
+ (2603:10a6:10:230::10) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 11:11:56 +0000
+ Dec 2026 11:11:55 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
@@ -63,23 +63,24 @@ Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
 Received: from smtpO365.st.com (164.130.1.59) by
  DB3PEPF0000885A.mail.protection.outlook.com (10.167.242.5) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:11:56 +0000
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:11:55 +0000
 Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
  (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 12:13:02 +0100
+ 2026 12:12:59 +0100
 Received: from localhost (10.130.77.105) by STKDAG1NODE2.st.com
  (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 12:11:54 +0100
+ 2026 12:11:52 +0100
 From: Alain Volmat <alain.volmat@foss.st.com>
-Date: Fri, 4 Dec 2026 12:11:37 +0100
-Subject: [PATCH 06/11] media: uapi: add STM32 DCMIPP ISP META formats
+Date: Fri, 4 Dec 2026 12:11:33 +0100
+Subject: [PATCH 02/11] media: stm32: dcmipp: add enum to name ISP subdev
+ pads
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-6-e809f8c193e6@foss.st.com>
+Message-ID: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-2-e809f8c193e6@foss.st.com>
 References: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-0-e809f8c193e6@foss.st.com>
 In-Reply-To: <20261204-stm32mp-dcmipp-isp-stat-ctrls-v1-0-e809f8c193e6@foss.st.com>
 To: Hugues Fruchet <hugues.fruchet@foss.st.com>, Mauro Carvalho Chehab
@@ -93,28 +94,28 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB3PEPF0000885A:EE_|GV1PR10MB8636:EE_
-X-MS-Office365-Filtering-Correlation-Id: 915c11de-69ff-4b93-5cab-08df51f768af
+X-MS-TrafficTypeDiagnostic: DB3PEPF0000885A:EE_|VI1PR10MB8253:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6560f486-6d75-4f8a-c5ba-08df51f76822
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|260925021911599003|260925021311599003|260925022911599003|261026121527099003|56012099006|261026140227099003|261022075727099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|18002099003|22082099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: J5rWBCxssGr6YDVEW4hSSU8+f2C1oGAReaGil94dh+tuZERG1Q0VYLe0p/kgdYM/lFwOyDru6l2LUMhyHJcgMvU5NRNe0okR3aUu3CBjprPLBjC3tzlM4ekym15/kyQ7/ywEyd7c0bOsYsNGu4WIXcMJeGLMRM02lBMqwZBPc94ol7iO43TO7aLxFf/H7AAhwTJ0hu+zwxBsCYeQnc99kGmNOWCopKDYKfhJBmIgJvzNfxGkA4fD0MNVUQdbs9fbQiHX2AfxW1BU3VPQAjPhFev47kQmSTLjBT06eTRZ3pa4fNlJSHvzAxuiM+ppVzhMiQuAKZRNIKj6qglj9D1xTDGdWdL/wmN/IahHf0T4d/1mclUrj7faNq54uUTFJBCV2Tm0iOpIowrQ4/py5g+4oQsNxL+RNqQivinVaSKSTjz7SN0/uEpW/HGaTocewlBgsMskjWWjtYYRQDx8GUeIaCgd26q5Plvb0S66/VRYUyUq+b9Y3WW/DtEb4yKK3dGQekPwyMhfjmBjD2jIZ2LuljuvOPrsBmUfAGGlq7CS/dYI1SF+n1IG1LdjTglMqeJpKHRw502UxpFnk9Mf7SpYl7pOXlr1S3VKeiUwdB0uJYUsx3gsEdUPItnLhN9G18+5C9g6bpfAtvWK1siuOb2vwAgPIKHKLidsDVFnxsov2QYUgKOuDRRaU3keUq0/QdQ8WTIhhCaScYIR5ETOetEPKw==
-X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(261026121527099003)(56012099006)(261026140227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021123027099003|261021121427099003|261022075727099003|261009221727099003|261009223027099003|261009220027099003|261009223327099003|261009221227099003|261102123227099003|261022105027099003|261026140227099003|261022115727099003|261028144727099003|18002099003|22082099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: K0+UxCqdp6MH52TAfNsege/i8DbLQta0riQ6/FRq2LjxxMTnTnladkGmBn1D2cJ+3XRCpu9lKv+SdLZiAb0jRODAB15ZherIXklsI14ePy58mPsiIxD3esIazP04KeXOggsYgFCevc0KMkk87cmH6HYKbGR4qgmjOydEdq1p3LNAysROLBEbmyGYpDPm+bJTg+xhVppxF1oy8rUqfIXzKLx9KXnORsPG0TKEFYs4eIHuZrA9AtBy9oaV3hoyz1tQYKgPkyNNLgEJbcNTA9B7zr8enzenZyL8kuyV3IymQpLTnTddu9iUSSdPTMaJLu9+dUk8JbGpg7DhS7TXjUMbzo829XVzzxBN+U+Eh4UPA3HSlAx/NTAglGMhSSxyUjQbKyQ9m7nFA19MajmABW3lz8K27c/ms+NKVkuhV5CwK7vZY/gugyJXnt+fju8vUNKdqeXu8oM1lxRRq4kwR7tHZyMqAMWdUiq5hWfKoFXFtrcypJuuDq5mZ0YBkWA/QyAbGh3ov/YkndqHuWjVUeKYm6qOwqw2fzG6snOjG+mIQDRm5yLAP7h97o2IwEPhlNoZnqli2oXh1ClUw5O0Vg3gTtzjrrRaK6UtS2h0aX04fGnon9l5jpBoOY95TMaIdOCgZRxkVm0hhqqtxXq2EIwqwsHFPowg4vxJzby1U6YDv7F9A32CAdUvXwRu2Fytuz0IsrJeKhiMYu9/atfq238SCQ==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022075727099003)(261009221727099003)(261009223027099003)(261009220027099003)(261009223327099003)(261009221227099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022115727099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1jt0tc+I2YFktOXrUu/9KW5waB4ZK0SmdO0zLF8Vc0GF4xVLpgK+kUK9Nd/EzILK06qSkjIiODGFzS3sWaxfN8qfGvopeIofj13uShjmhZ/3MXCOJinm6x2wsTPrXsqEH2gQpG/Rh1Naydf3pLDfJ+qXEy8IH/8AFese3qOHEbjPiQKckkhNWfBLc6veH+8xU5k4HYMNgxq3uag7gogk6Ovnwmzbl7NNdkDwpPlfM0kS5GWw9MEJteVvPElytzrzfmO5AkqX9kwgtlvuTwL05HhhQufMrqO26ASFkjJ0cOsGXrljE2THneBXICWHRIJqdZof4Cr9QEkCseyYRxtKV5+TNLczdxjRxw9nfKzh63QygnPf8LcLMXVdRNsDTlEBTgAQ/6YcteTuoce1gRTbvKjp7MI8MypY7d66vnTVCd75VWicWPVTgWi+NpVL/aqn
+X-MS-Exchange-AntiSpam-MessageData-0: gjFZ45ebP0FbnggpnzFgTHloxUKWVVUJP/w2/fnWCVO85WRIGysAr/b+MPynOcZ1Y+vTfvlHp94d8/gq4zrWdm5ggsB6YKgSnyxgJMuJ54IKoRD38PA1UNdb7FQJVCmqGRUdZ3mWTOZb8BThc3x9pGfUVP++bLc4Sr6QXfBbdNMW/rZVLoZ4mJCHl/gACmdlP4q0unog/CCfLvzDLCD0T+65irax2cpof9uQo14wVer75i3dmaD9bytGLLHUGEcjKpP8v+xhJh6FS5/inABCjfvEsZaTiMMPPDXA5H4SuWbltcS6RRmtOILQjeMnucanv3kMkcZZukztpNqA2t8qy+/Nty8Pt05OiQTfF0pN3m5Wf859GTL97rlitjQ5kdxheM5YYYby4GOtff6Ck3PKxmnxdM6Wpcq9VvELOj7xIW9cztgxIRiCzZ07cXxmcLnH
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:11:56.3796
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:11:55.4649
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 915c11de-69ff-4b93-5cab-08df51f768af
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6560f486-6d75-4f8a-c5ba-08df51f76822
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
 X-MS-Exchange-CrossTenant-AuthSource: DB3PEPF0000885A.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB8636
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB8253
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_031204_199161_2F99ED6A 
-X-CRM114-Status: GOOD (  17.93  )
+X-CRM114-CacheID: sfid-20261204_031204_193609_3782280F 
+X-CRM114-Status: GOOD (  13.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,160 +127,151 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add uAPI for STM32 DCMIPP ISP META formats (parameters / statistics)
-  V4L2_META_FMT_ST_DCMIPP_ISP_PARAMS
-  V4L2_META_FMT_ST_DCMIPP_ISP_STAT
+Introduce an enum dcmipp_isp_pad in order to use macros
+to identify a pad instead of magic numbers.
 
-Change-Id: I1baa9f2660e69c4fe7f27ef0828c4d756ba635ef
 Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
 ---
- .../userspace-api/media/v4l/meta-formats.rst       |  1 +
- .../userspace-api/media/v4l/metafmt-st-dcmipp.rst  | 74 ++++++++++++++++++++++
- MAINTAINERS                                        |  1 +
- drivers/media/v4l2-core/v4l2-ioctl.c               |  2 +
- include/uapi/linux/videodev2.h                     |  4 ++
- 5 files changed, 82 insertions(+)
+ .../platform/st/stm32/stm32-dcmipp/dcmipp-isp.c    | 41 +++++++++++++---------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/userspace-api/media/v4l/meta-formats.rst b/Documentation/userspace-api/media/v4l/meta-formats.rst
-index b5455229837e..19f9016076b4 100644
---- a/Documentation/userspace-api/media/v4l/meta-formats.rst
-+++ b/Documentation/userspace-api/media/v4l/meta-formats.rst
-@@ -22,6 +22,7 @@ These formats are used for the :ref:`metadata` interface only.
-     metafmt-pisp-fe
-     metafmt-rkisp1
-     metafmt-rppx1
-+    metafmt-st-dcmipp
-     metafmt-uvc
-     metafmt-uvc-msxu-1-5
-     metafmt-vivid
-diff --git a/Documentation/userspace-api/media/v4l/metafmt-st-dcmipp.rst b/Documentation/userspace-api/media/v4l/metafmt-st-dcmipp.rst
-new file mode 100644
-index 000000000000..5e4157cacf76
---- /dev/null
-+++ b/Documentation/userspace-api/media/v4l/metafmt-st-dcmipp.rst
-@@ -0,0 +1,74 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+.. _v4l2-meta-fmt-st-dcmipp-isp-params:
-+.. _v4l2-meta-fmt-st-dcmipp-isp-stat:
-+
-+*****************************************************************************************
-+V4L2_META_FMT_ST_DCMIPP_ISP_PARAMS ('STIP'), V4L2_META_FMT_ST_DCMIPP_ISP_STAT ('STIS')
-+*****************************************************************************************
-+
-+Configuration Parameters
-+========================
-+
-+The configuration parameters of the STM32 DCMIPP ISP are passed to the
-+``dcmipp_main_isp_params_output`` metadata output video device, using the
-+:c:type:`v4l2_meta_format` interface. Userspace must populate the type member
-+with a value from :c:type:`stm32_dcmipp_params_block_type`.
-+
-+Parameters are applied once per frame and take effect on the frame following
-+the one for which the buffer is returned (see the buffer sequence number).
-+
-+.. code-block:: c
-+
-+	struct v4l2_isp_buffer *params = (struct v4l2_isp_buffer *)buffer;
-+	struct stm32_dcmipp_params_blc *blc;
-+
-+	params->version = V4L2_ISP_VERSION_V1;
-+	params->data_size = 0;
-+
-+	blc = (struct stm32_dcmipp_params_blc *)params->data;
-+	blc->header.type = STM32_DCMIPP_PARAMS_BLOCK_TYPE_BLC;
-+	blc->header.flags = V4L2_ISP_PARAMS_FL_BLOCK_ENABLE;
-+	blc->header.size = sizeof(*blc);
-+	blc->blc_r = 16;
-+	blc->blc_g = 16;
-+	blc->blc_b = 16;
-+
-+	params->data_size += sizeof(*blc);
-+
-+Statistics
-+==========
-+
-+The statistics are captured from the ``dcmipp_main_isp_stat_capture`` metadata
-+capture video node using the :c:type:`v4l2_meta_format` interface.
-+Blocks present within the metadata can be identified via the value
-+:c:type:`stm32_dcmipp_stats_block_type`.  Which blocks are present depends on the
-+statistics profile selected through the ``STM32_DCMIPP_PARAMS_BLOCK_TYPE_STAT``
-+parameters block.
-+
-+.. code-block:: c
-+
-+	const struct v4l2_isp_buffer *stats = (struct v4l2_isp_buffer *)buf;
-+	size_t offset = 0;
-+
-+	while (offset < stats->data_size) {
-+		const union stm32_dcmipp_stats_block *block =
-+			(const void *)(stats->data + offset);
-+
-+		offset += block->header.size;
-+
-+		switch (block->header.type) {
-+		case STM32_DCMIPP_STATS_BLOCK_TYPE_PRE:
-+		case STM32_DCMIPP_STATS_BLOCK_TYPE_POST:
-+			/* block->avr_bins */
-+			break;
-+		case STM32_DCMIPP_STATS_BLOCK_TYPE_BPR:
-+			/* block->bpr */
-+			break;
-+		}
-+	}
-+
-+STM32 DCMIPP uAPI data types
-+============================
-+
-+.. kernel-doc:: include/uapi/linux/media/st/dcmipp_config.h
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cbf3d071801e..f98287fb0843 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16951,6 +16951,7 @@ S:	Supported
- T:	git git://linuxtv.org/media.git
- F:	Documentation/devicetree/bindings/media/st,stm32-dcmi.yaml
- F:	Documentation/devicetree/bindings/media/st,stm32-dcmipp.yaml
-+F:	Documentation/userspace-api/media/v4l/metafmt-st-dcmipp.rst
- F:	drivers/media/platform/st/stm32/stm32-dcmi.c
- F:	drivers/media/platform/st/stm32/stm32-dcmipp/*
- F:	include/uapi/linux/media/st/dcmipp_config.h
-diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index 17ba1ae70735..479c58906a22 100644
---- a/drivers/media/v4l2-core/v4l2-ioctl.c
-+++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -1473,6 +1473,8 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
- 	case V4L2_META_FMT_MALI_C55_STATS:	descr = "ARM Mali-C55 ISP 3A Statistics"; break;
- 	case V4L2_META_FMT_RPPX1_PARAMS:	descr = "Dreamchip RPP-X1 ISP Parameters"; break;
- 	case V4L2_META_FMT_RPPX1_STATS:	descr = "Dreamchip RPP-X1 ISP Statistics"; break;
-+	case V4L2_META_FMT_ST_DCMIPP_ISP_PARAMS: descr = "STM32 DCMIPP ISP Parameters"; break;
-+	case V4L2_META_FMT_ST_DCMIPP_ISP_STAT:	descr = "STM32 DCMIPP ISP Statistics"; break;
- 	case V4L2_PIX_FMT_NV12_8L128:	descr = "NV12 (8x128 Linear)"; break;
- 	case V4L2_PIX_FMT_NV12M_8L128:	descr = "NV12M (8x128 Linear)"; break;
- 	case V4L2_PIX_FMT_NV12_10BE_8L128:	descr = "10-bit NV12 (8x128 Linear, BE)"; break;
-diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 5373dba640fa..61af3fe86f8b 100644
---- a/include/uapi/linux/videodev2.h
-+++ b/include/uapi/linux/videodev2.h
-@@ -893,6 +893,10 @@ struct v4l2_pix_format {
- #define V4L2_META_FMT_RPPX1_PARAMS	v4l2_fourcc('D', 'R', '1', 'P') /* Dreamchip RPP-X1 Parameters */
- #define V4L2_META_FMT_RPPX1_STATS	v4l2_fourcc('D', 'R', '1', 'S') /* Dreamchip RPP-X1 Statistics */
+diff --git a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
+index 2ddb1e27c5bb..d8ce12a2cbcb 100644
+--- a/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
++++ b/drivers/media/platform/st/stm32/stm32-dcmipp/dcmipp-isp.c
+@@ -40,6 +40,14 @@
+ #define ISP_MEDIA_BUS_SINK_FMT_DEFAULT MEDIA_BUS_FMT_RGB565_1X16
+ #define ISP_MEDIA_BUS_SRC_FMT_DEFAULT MEDIA_BUS_FMT_RGB888_1X24
  
-+/* Vendor specific - used for STM32_DCMIPP camera sub-system */
-+#define V4L2_META_FMT_ST_DCMIPP_ISP_PARAMS	v4l2_fourcc('S', 'T', 'I', 'P') /* STM32 DCMIPP ISP Parameters */
-+#define V4L2_META_FMT_ST_DCMIPP_ISP_STAT	v4l2_fourcc('S', 'T', 'I', 'S') /* STM32 DCMIPP ISP Statistics */
++/* enum for the isp pads */
++enum dcmipp_isp_pad {
++	DCMIPP_ISP_PAD_SINK_VIDEO,
++	DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN,
++	DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX,
++	DCMIPP_ISP_PAD_MAX
++};
 +
- #ifdef __KERNEL__
- /*
-  * Line-based metadata formats. Remember to update v4l_fill_fmtdesc() when
+ static const struct v4l2_mbus_framefmt fmt_default = {
+ 	.width = DCMIPP_FMT_WIDTH_DEFAULT,
+ 	.height = DCMIPP_FMT_HEIGHT_DEFAULT,
+@@ -137,7 +145,7 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
+ 
+ 	if (IS_SINK(fmt->pad)) {
+ 		struct v4l2_mbus_framefmt *src_fmt =
+-			v4l2_subdev_state_get_format(state, 1);
++			v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN);
+ 		struct v4l2_rect r = {
+ 			.top = 0,
+ 			.left = 0,
+@@ -146,18 +154,18 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
+ 		};
+ 
+ 		/* Adjust SINK pad crop/compose */
+-		*v4l2_subdev_state_get_crop(state, 0) = r;
+-		*v4l2_subdev_state_get_compose(state, 0) = r;
++		*v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO) = r;
++		*v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO) = r;
+ 
+ 		/* Forward format to SRC pads */
+ 		*src_fmt = fmt->format;
+ 		src_fmt->code = dcmipp_pixelpipe_src_format(fmt->format.code);
+-		*v4l2_subdev_state_get_format(state, 2) = *src_fmt;
++		*v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX) = *src_fmt;
+ 	} else {
+ 		struct v4l2_mbus_framefmt *sink_fmt =
+-			v4l2_subdev_state_get_format(state, 0);
++			v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 		struct v4l2_rect *compose =
+-			v4l2_subdev_state_get_compose(state, 0);
++			v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 
+ 		fmt->format = *sink_fmt;
+ 		fmt->format.code = dcmipp_pixelpipe_src_format(sink_fmt->code);
+@@ -166,8 +174,9 @@ static int dcmipp_isp_set_fmt(struct v4l2_subdev *sd,
+ 			fmt->format.height = compose->height;
+ 		}
+ 		/* Set to the 2nd SRC pad */
+-		*v4l2_subdev_state_get_format(state, fmt->pad == 1 ? 2 : 1) =
+-			fmt->format;
++		*v4l2_subdev_state_get_format(state, fmt->pad == DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN ?
++					      DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX :
++					      DCMIPP_ISP_PAD_SOURCE_VIDEO_MAIN) = fmt->format;
+ 	}
+ 
+ 	/* Update the selected pad format */
+@@ -266,7 +275,7 @@ static int dcmipp_isp_set_selection(struct v4l2_subdev *sd,
+ static void dcmipp_isp_config_demosaicing(struct dcmipp_isp_device *isp,
+ 					  struct v4l2_subdev_state *state)
+ {
+-	__u32 code = v4l2_subdev_state_get_format(state, 0)->code;
++	__u32 code = v4l2_subdev_state_get_format(state, DCMIPP_ISP_PAD_SINK_VIDEO)->code;
+ 	unsigned int val = 0;
+ 
+ 	/* Disable demosaicing */
+@@ -298,7 +307,7 @@ static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
+ 	struct media_link *link;
+ 
+ 	for_each_media_entity_data_link(isp->ved.ent, link) {
+-		if (link->source != &isp->ved.pads[2])
++		if (link->source != &isp->ved.pads[DCMIPP_ISP_PAD_SOURCE_VIDEO_AUX])
+ 			continue;
+ 
+ 		if (!(link->flags & MEDIA_LNK_FL_ENABLED))
+@@ -314,8 +323,8 @@ static bool dcmipp_isp_is_aux_output_enabled(struct dcmipp_isp_device *isp)
+ static void dcmipp_isp_config_decimation(struct dcmipp_isp_device *isp,
+ 					 struct v4l2_subdev_state *state)
+ {
+-	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
+-	struct v4l2_rect *compose = v4l2_subdev_state_get_compose(state, 0);
++	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
++	struct v4l2_rect *compose = v4l2_subdev_state_get_compose(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 	u32 decr;
+ 
+ 	decr = (fls(crop->width / compose->width) - 1) << DCMIPP_P1DECR_HDEC_SHIFT |
+@@ -331,7 +340,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 				     u32 pad, u64 streams_mask)
+ {
+ 	struct dcmipp_isp_device *isp = v4l2_get_subdevdata(sd);
+-	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, 0);
++	struct v4l2_rect *crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 	struct v4l2_subdev *s_subdev;
+ 	struct media_pad *s_pad;
+ 	int ret;
+@@ -341,7 +350,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 		return 0;
+ 
+ 	/* Get source subdev */
+-	s_pad = media_pad_remote_pad_first(&sd->entity.pads[0]);
++	s_pad = media_pad_remote_pad_first(&sd->entity.pads[DCMIPP_ISP_PAD_SINK_VIDEO]);
+ 	if (!s_pad || !is_media_entity_v4l2_subdev(s_pad->entity))
+ 		return -EINVAL;
+ 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
+@@ -353,7 +362,7 @@ static int dcmipp_isp_enable_streams(struct v4l2_subdev *sd,
+ 		reg_set(isp, DCMIPP_P1FSCR, DCMIPP_P1FSCR_PIPEDIFF);
+ 
+ 	/* Configure Statistic Removal */
+-	crop = v4l2_subdev_state_get_crop(state, 0);
++	crop = v4l2_subdev_state_get_crop(state, DCMIPP_ISP_PAD_SINK_VIDEO);
+ 	reg_write(isp, DCMIPP_P1SRCR,
+ 		  ((crop->top << DCMIPP_P1SRCR_FIRSTLINEDEL_SHIFT) |
+ 		   (crop->height << DCMIPP_P1SRCR_LASTLINE_SHIFT) |
+@@ -389,7 +398,7 @@ static int dcmipp_isp_disable_streams(struct v4l2_subdev *sd,
+ 		return 0;
+ 
+ 	/* Get source subdev */
+-	s_pad = media_pad_remote_pad_first(&sd->entity.pads[0]);
++	s_pad = media_pad_remote_pad_first(&sd->entity.pads[DCMIPP_ISP_PAD_SINK_VIDEO]);
+ 	if (!s_pad || !is_media_entity_v4l2_subdev(s_pad->entity))
+ 		return -EINVAL;
+ 	s_subdev = media_entity_to_v4l2_subdev(s_pad->entity);
 
 -- 
 2.34.1
