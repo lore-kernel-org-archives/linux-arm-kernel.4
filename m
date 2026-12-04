@@ -2,75 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2052E606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:15:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27660606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 00:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KcrSq92W;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIK4NmTF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TGN60q+8;
+	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=iRHV5LRT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Cc:To:Subject:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5z6KznWpyhqmPsgVyvMAStGSvo7JHpZ3UYLUKPgCygA=; b=KcrSq92Wcd2H2dwJkzuFh/J9T4
-	PuYzY95BRhu9bKitR2UVMNM9SpHsANUEajZ6/58wUZJRcbNm220SwgqbdQ3xItUDpDlOvYAkhCSsW
-	7ahXc8stzfIIbIxNA1CNXZCWe4xQ5rjllTeKdceJsE01hQfWwNB6YZeH3mYRcfWa60S9MS2Ns+8iT
-	s+4IbKWUdBzy3lB+EoBpwDEOtrt/KdFqjN5swR68rm1PtWrEo6aeMzf3k3rKf4hv6lJRDEHHUn5kh
-	M8GwLeOdxRvR/ri+wcOFjdJo/WvIsaOCi0QGCw8jPgW2doE9zXWAA2X0siV1EmQMLdGc1TjEdW0u8
-	/6+PP25w==;
+	bh=ZKI0cCAwNBqrdWWpslAUx6h1xoStbAH6Oi572djOACQ=; b=TGN60q+8arZUkyDn16JG/HV/zb
+	4NlejQdcjo7iMm78ALAFu5uQ4IB7tqOhB2AIxy/FVv3joyjr9NnR0Jsys9kJrNMY02CRWzAvORnaF
+	B1s05awA1Nip4e5zsPTVi63pVdR71hWr0+FrZucgVZEWJ4z5BsVyJCrXop6Hru4llI3NSNSrJlGx7
+	UJzhyQO0EGnl0Nul3qXlDqUhQ2kDIzoV8jME0Mz40LRGrjYrGuqKb+T6MrhNKTxDiT8sc8YM7wT/A
+	ov7zv/oj8yxopfE+It6k9pu+L0pgnDhh1rN+25eP86zz8RM/cbJElbMVo3ZtIexVhl+1IMa5xUzyq
+	GqEx8A5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGxs-0000000GDeT-12wh;
-	Fri, 04 Dec 2026 00:15:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZGyv-0000000GDm5-3TAY;
+	Fri, 04 Dec 2026 00:17:00 +0000
+Received: from out-91.mta0.migadu.com ([2001:41d0:1004:224b::5b] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZGxr-0000000GDdx-321O;
-	Fri, 04 Dec 2026 00:15:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2464E6133C;
-	Fri,  4 Dec 2026 00:15:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDC71F000C2;
-	Fri,  4 Dec 2026 00:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343350;
-	bh=5z6KznWpyhqmPsgVyvMAStGSvo7JHpZ3UYLUKPgCygA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZIK4NmTFmdq+vXKJd//pUQWXONJjkak5UW1RXWMtBwa6nj09s2sCxTCD6mLfnhChq
-	 9aTG+L5oubM2G10xQ3fV0CV6HrvmI1UKn/mVx6BW3+Zlwb9e3Rlp064vbWOb4EF+dk
-	 lnS2pky4QtdC7155/Z7jY52Id40iPlKlAGhbH9I+arMn7WS8bf9w0xssdjuMGBc2Kb
-	 aOuyfFOsFvuJiB6txMjao08EqC7I+NdYwlxP3X8X/+D63UG/efDRp7+tRvSTMU5KGC
-	 klhIcZ9EsQo2UzIdLASej7PljaVTd/jQQ16ojT9kqxgb0yuLKMZrhSh62HsUoYR0xO
-	 GCWgp3W2HbHdw==
-Date: Thu, 3 Dec 2026 18:15:49 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Dom Cobley <popcornmix@gmail.com>, Stefan Wahren <wahrenst@gmx.net>,
-	Frank Li <Frank.Li@kernel.org>,
-	Scott Branden <sbranden@broadcom.com>, dmaengine@vger.kernel.org,
-	Phil Elwell <phil@raspberrypi.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	linux-rpi-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Vinod Koul <vkoul@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 24/28] dt-bindings: dma: brcm,bcm2835-dma: Add BCM2712
- 40-bit DMA
-Message-ID: <179634334831.1907582.16132825881081395111.robh@kernel.org>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-25-andrea.porta@suse.com>
+	id 1xZGyr-0000000GDlO-35zt
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 00:16:55 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=gVHTuLfgoFmhXozEK79udTl5a49FGpx00ZidggXDYSw=;
+ c=simple/simple; d=cressey.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796343411; v=1; x=1796948211;
+ b=iRHV5LRT8Gfr2z7Du3PPOqB12WGrMFHXErmbVN39w95ZR2Bw5h8GVHRgBkyz2MX57w7IPXvF
+ EwZ3wj5gIF/AND9BHEiZZ32mZIoCASFVx1kSI/ZigvhKI0TlfeUTx0q9zJIram2rhKCzTLG8S2G
+ yGsWkqF0uCbXW0yBvXf+8wZrm6wRsidkX59SpngcTlrwYHbXWDQva4y+ilZUMckMCxMsmpPw5Fk
+ HyBvMXierK4LK+Dmhsl/6ezA2cJTlqRIeYutNMFKibTAigky5LywmRPAwA+YaZ9Tl4plljTZTB0
+ SO9h3XAZ/8VhqYD39c+Eps19g+NydXyG5hXbOOput7Ibw==
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 083ba1c7ab71828d;
+	Fri, 04 Dec 2026 00:16:51 +0000
+X-Mizu-Trace-ID: 083ba1c7ab71828d
+X-Migadu-Flow: FLOW_OUT
+From: Ben Cressey <ben@cressey.dev>
+Subject: [PATCH 00/11] clk: Set __counted_by counts before filling the
+ arrays
+X-Change-ID: 20261203-clk-onecell-count-order-90a91cb82afb
+To: Junhui Liu <junhui.liu@pigmoral.tech>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Emil Renner Berthing <kernel@esmil.dk>, 
+ Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+ Kees Cook <kees@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+ linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+ Changhuang Liang <changhuang.liang@starfivetech.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-25-andrea.porta@suse.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Date: Thu, 03 Dec 2026 16:15:38 -0800
+Message-Id: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_161653_927451_1A6D132D 
+X-CRM114-Status: UNSURE (   8.43  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,26 +88,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Ten clk drivers access an array annotated with __counted_by while its
+count is still zero. CONFIG_UBSAN_BOUNDS reports those accesses, and
+CONFIG_UBSAN_TRAP can stop the boot or the probe on them. In v7.4-rc5,
+this affects Clang 20 and 21, where CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF
+keeps the flex allocators from setting the count. Nine of the drivers
+are also affected in older releases.
 
-On Fri, 27 Nov 2026 13:22:14 +0100, Andrea della Porta wrote:
-> BCM2712 has six DMA channels (6 to 11) with the same 40-bit programming
-> model as the BCM2711 ones, each with a dedicated interrupt. Add a
-> compatible for them.
-> 
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> ---
->  .../bindings/dma/brcm,bcm2835-dma.yaml          | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
-> 
+The bm1880 driver needs two patches, because its array is also one
+element short. Patch 9 fixes the size, and patch 10 sets the count
+earlier.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+The Cadence Sierra PHY driver has the same late count, and its fix goes
+to linux-phy. On next-20261202, patch 3 needs a three-way merge.
+
+Functional tests ran under QEMU TCG on arm64, with RAM-backed registers
+and with stubs for the lmk04832 SPI bus and the zynqmp firmware.
+Mainline with Clang 20 and 21 drew reports before the series and none
+after it. So did backports to v7.3 (GCC 15, Clang 22) and 6.18.y (GCC
+15). The clps711x, mmp, sifive and jh7100 drivers ran outside their
+platforms, and were also built for their own architectures. The sifive
+driver also ran on QEMU's sifive_u. Not tested on hardware.
+
+Code and text developed with LLM assistance.
+
+---
+Ben Cressey (11):
+      clk: anlogic: Assign .num before accessing .hws
+      clk: lmk04832: Assign .num before accessing .hws
+      clk: mmp: audio: Assign .num before accessing .hws
+      clk: sifive: prci: Assign .num before accessing .hws
+      clk: visconti: Assign .num before accessing .hws
+      clk: clocking-wizard: Assign .num before accessing .hws
+      clk: clps711x: Assign .num before accessing .hws
+      clk: starfive: jh7100: Assign .num_reg before accessing .reg
+      clk: bm1880: Size .hws by the highest clock id
+      clk: bm1880: Assign .num before accessing .hws
+      clk: zynqmp: Assign .num before accessing .hws
+
+ drivers/clk/anlogic/cru_dr1.c              |  4 ++--
+ drivers/clk/clk-bm1880.c                   | 11 ++++-------
+ drivers/clk/clk-clps711x.c                 |  2 +-
+ drivers/clk/clk-lmk04832.c                 |  3 ++-
+ drivers/clk/mmp/clk-audio.c                |  2 +-
+ drivers/clk/sifive/sifive-prci.c           |  4 ++--
+ drivers/clk/starfive/clk-starfive-jh7100.c |  1 +
+ drivers/clk/visconti/clkc.c                |  2 +-
+ drivers/clk/xilinx/clk-xlnx-clock-wizard.c |  2 +-
+ drivers/clk/zynqmp/clkc.c                  |  2 +-
+ 10 files changed, 16 insertions(+), 17 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-clk-onecell-count-order-90a91cb82afb
 
 
