@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53DB606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E443F606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rGJ61+CW;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LiJQAQIj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NmeUMqc9;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PDi/8rKn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,82 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lQVS/FqBXkjq5FNvs6mKebK/5Bai03u/TXRC8m96Vw0=; b=rGJ61+CW3cx45dA9+/mJuHvhUj
-	aTA4gsnhBJ1mL9q48PtSgMyT0hNQNgsqDYNhR928cUV8zEIwi6fKBmXUVkzkGZ3YA7jq8bY07KQYt
-	vBinWsGyD6kmm7I66DAAqaxXjl6kX4oeL0yQmbJ5xH5/KLx76SQxALMY6DQhHAfYQ0pY2BB7qa/oC
-	C1kyqDEWSTfbu5brdYn5T+7r/OUa3vBikR3mTHcBBRYnQGhVMrbxaA0ptfHgwxqXIvdsN3wKhtGPq
-	fRWtPehJivAboFUhhGYGaQ6CfIJeqiinLX9cC+3I8GrXUfu2SIMantjvVgeZthIsnAx6z6C4n6l8I
-	25EINZIg==;
+	bh=EvPd4xZ1wFa5dCuAYwXwg0PUAwyh5QAUwNhii6hmDzk=; b=NmeUMqc9gjt/RW3VyYaBLau/hW
+	sayWyPW/2vh5u+2YRKFi8yfAI3WmU+txgKJmkh0X3txypJucBeaZjRFU6pqRPj5KbfrmKq+8Yn0Co
+	V+ISdEZji/W2CbgAOsZR6s2KFqSY1m+7rILg3QxX7/fhiOrfLvs/VScHoMSBJ//cccUuu1oaOJlaQ
+	usGaOucLTyxtQyOecYvHlROdNhK57X2u5UneRLly63U1IwqPpwWE/4KkIsTSNWHy5PEPwCbXQpZ93
+	xd/SvKNBBTeS4ZQYj8lzLrWHpBlmYeoJqn1GBkjmJiUfnK05hy40oV9kseyhIInT8NSltENnduRKC
+	6oEJvGog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOSq-0000000H4tZ-3iKG;
-	Fri, 04 Dec 2026 08:16:20 +0000
+	id 1xZOTA-0000000H520-0Kyo;
+	Fri, 04 Dec 2026 08:16:40 +0000
 Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOSl-0000000H4rP-3Mne
+	id 1xZOT7-0000000H503-0sdS
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 08:16:19 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4a358881793so241663f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 00:16:15 -0800 (PST)
+	Fri, 04 Dec 2026 08:16:38 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4c84abcb549so504536f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 00:16:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796372174; x=1796976974; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796372195; x=1796976995; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lQVS/FqBXkjq5FNvs6mKebK/5Bai03u/TXRC8m96Vw0=;
-        b=LiJQAQIj9mj5HxtmwothENkpO18wM6dfTfXc9tjWL0NQDERT8AzFSjiXRYNKHyNA2c
-         53whsZhnFhBOO2EuF8SvTIkLWpb76LDOkrlgY97ojTPPdn+rIfIuEG3/K9n+4XtlLGZm
-         8nmgKvfgyFpvBuIqb/5enTMqA52C4YkeYyBbF8VCH0ZqITvuomJ7sCr44ldBZV1AUHDm
-         f5igHl5MYKWJo3KK6KLGZFaGO02YzFvI9CodVLp291mpbYSIZZsddk5JxS+BYnVTfea0
-         I8jV1ocavfR7xA2o/G8DcUbnStVLmU2NU/TQitsjNwHNmh/0XW2Z7TdDRmkQonbq+s+b
-         ViGw==
+        bh=EvPd4xZ1wFa5dCuAYwXwg0PUAwyh5QAUwNhii6hmDzk=;
+        b=PDi/8rKn4X7xRAj/V3Rw8EsAYWmY3NHOD3HSozn3b3sazFFmEhHC5YIiZI8z4m/QmX
+         a9OsND4XTDZ8tNCBOjZu9oC6pESeNYlXXrGaJ3tARtb16mRgC1FIFAqB2G7+T0Noc8SL
+         0gHuy3zqmcE95Eroryg/TwIIdBvx/lGPff6aK/ANbXfl6BEBDZQlott4cR/kRd+PHKxL
+         8LWQXahnnWrPtz1u4wXO7UTVQLHvWNn3dTtzF/lsxdJnHVwbi0wBjrSIeZmik7kMddSH
+         HbViPdZjnp0ud5b4t7eAa8vKS1p5hKS47IkEchfrTZyLbviuRHGODiL0Rec1LJjU5Cgu
+         XzVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372174; x=1796976974;
+        d=1e100.net; s=20260707; t=1796372195; x=1796976995;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lQVS/FqBXkjq5FNvs6mKebK/5Bai03u/TXRC8m96Vw0=;
-        b=dNMRrp6ynBEtDpMp6XGK1hi8gGhkRz43x8Kkkw4SQ/qHtDyC439CsbMc06dwSlk1mh
-         urEU2gF+SJTZiEEd71tewiLh40IE6ji69kK3Di0fvdjT+LMsyBm1J+9Xw1BCQLWWIfuJ
-         PSC1ZnxTIsTkeeJPq/urObjWws4HVfEmPPL99OC+/03TkAZTa3le2Z0frxRC4H79PRYF
-         0Zg0xZy5tbNQ30czQLaq+gJ9aLgMp7BcbXG6rxd0HzQMfAGsnZHQUFUA5V5FOifxnnCc
-         +3QFVqTB86j68wUewPYLyRvCzDnRCDqveOQbGKWAYjUyWAaM/dbMjnEVeX23v5sBIQAm
-         MDuw==
-X-Forwarded-Encrypted: i=1; AL+hErGBWDl6GwZNvYqL8r9eRJLg+tZy6D7cGfTzVlRu/SchxY++Za4QMvQDRfwppA734yT/b1kTZee/U4Cq7SiRUATL@lists.infradead.org
-X-Gm-Message-State: APuU4Z9xc6Q+7Lf+c0zZMsXkWIii3oB7dL2XFZLWxqrPEif+1nXijRa4
-	F9Zk0rXXkIM0/lF+0DzE6Eo1ai+K8ifNtrHKxNywJ30vYdBV8VC+LhuqvtPy1iPzO2w=
-X-Gm-Gg: AZFdTZfDaqEkXCVxKhF24YuaCCudNupgrq9VoVoMYB2ZcufAp5GfOSG4WXcT5mq1ztT
-	d3xjfKn1NR3TY5G/MiV81/odv4QwSSd/f7fY1WMVsZZqnFhzox3pm2PAHGLYaZitZTev2aB4wnq
-	SVWqPaDioi4mGkBEQLk1+b6D0d3Mb/cpXKuIP/NGkhKRA4FC9eaS9zVCF7EOp/LStABVUQu7P49
-	aC5dQYI1V0p5uAObv6GKxoxrJz9e+RuSNRkJKSGPGYbdKTJaJ8vcMWGQiU0OodzMFs367a7Jnmt
-	uNY8+BeSZK7C4BxOrXwU6SkDp+MwVyQ7rQ+fED99h+eAWbyEKxO1E8aodGScO54No3tFqWFc3dQ
-	3T7aI0Gyk6uB5GdZ0VKPOMYZ1S4sA6GZ/L7dexG0DKV/WVacQvgUmTGu2d2MvUbXNVV7WV8Vwyr
-	NwyG/WhxwsxmJjo1DQIveciQ5NY3uP+BcVNj/JGNn+Mq0+g47EkESw9uY5YtfZofjFCXT0wtxCv
-	u0EbOvSdruS/ZlBEFJOw6znjAS+mhbojxrTYKjwlLqz0K0D5Lc1nPTb2v46M71H+PTTLnPY1jwb
-	pN7vwdlqxKcq7iD7ayu8dWoBr9Yn5dqWC7390BEzTJiR4WsOG4Ylj4SlzRiYCj7pTIfCF44ZNxW
-	TQHaz85g=
-X-Received: by 2002:a05:6000:18a4:b0:48f:bcbf:26fc with SMTP id ffacd0b85a97d-4d1ecced498mr2391837f8f.53.1796372173636;
-        Fri, 04 Dec 2026 00:16:13 -0800 (PST)
+        bh=EvPd4xZ1wFa5dCuAYwXwg0PUAwyh5QAUwNhii6hmDzk=;
+        b=mrfwveqPEQHjCvgAB+Ouvg4lodv77hiTYW3E09RCSBZomJ/E9ge2iKcZ+XM+KfFrfO
+         aS7leYgS1KYh7Tnz00zlrq2lKA6gy8yOyRvY3uozKl/rwTzwi63VIAlx//pChVQn0D8Z
+         gL42xGWqh+Hjvt9gT7SmDsHf//lRDJPdjX/BCXxDpgc09Na9X3IrTuog2fYY0ZujJCnJ
+         /OjMWSXByMZfDwhi+APbWAVUYaDIuxG5xrjoLl+dcQnB6jtoIxOUkxvVYvBP4gTyI320
+         5DQnSylP5O7/zw0D+q7HFqJG8KYcse7g5zyIfmxD+9r/QXTpE7sNl/qBoVDOtcNmpOdv
+         8cBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLrI33rM298ycr1XcYQic5dmeCDaoo+2aDz+mOFGA2143ez/gRuv96M+CjGe3XBqlY2TLSOIcGKQmXmOngUOQt@lists.infradead.org
+X-Gm-Message-State: APuU4Z8mbiDFXlKKKtK7yn8496q/JbVeXRB10h8ciE2k1Hh5hsue1l6r
+	EkPcYAdCXqmCHUid8Dlgr+rO3g3ASHUM4I+Vy5jd56PMqz4AwCijQNl/uoRHOPEnvyc=
+X-Gm-Gg: AZFdTZePl9qQREk4LuSe8l6mRAEqB6Miz9tiFnOMDuRq8yWQfYPPGE5kCVEETwfqPGZ
+	3Yg3oEF+jvX6Y/TycqdwQ3C9zidu0hamIBA3/vlfWMw8glFIi2bm8GkobcPorHZSCgeKIuOAqZ1
+	dftB7HAdGp3OpmK1RIZVC0TcaEnFDJohizdZti7a/wYOR2CRdScUXlri3XjRKVluANQr5ZFCt7i
+	zQ8J7TdVmMNb4WMzrMpUGtj6d8WUCJvcJ0MCrYMEIMyUVNTXetJHH9a3Pqd/lWEC+aNU2jJPeAz
+	/FHuiIwUPICIXyTmDhymNOUum+31AzgodiuTQWgXE4LQ5RsK2Mw5RoojrB3JhtpZ261CN5nPUi/
+	C4dfj9HF2Quf51qg+aJ4fwjrNWt8eEKV+gsb70MvQu4kstO/fZRmePGt0Y+fk/h1A21bhe6+50+
+	+YsTLB2Qu+R0s15CwLvZtS4m7pc/t/wBSKXPEOeM2hjj6OdsdkaaFuB1dlAGfQ3QwTpBjTmZWth
+	G1etGoI5Hht18V6AyybbuLJPPTaXySpIP+iKsyjty6H+MgONWAwvawfIIRY94n4t5TsjPfJacE7
+	AOEFyEUbj64IEsYFNv4OgiFBYt1RB4365KWokXgSroqigoxWNYYBEJdkUT+3Py1W2N+dk/YCCDQ
+	hBqeTBMA=
+X-Received: by 2002:a5d:460e:0:b0:4ac:2194:755a with SMTP id ffacd0b85a97d-4d1ebc9fe37mr1646970f8f.41.1796372195390;
+        Fri, 04 Dec 2026 00:16:35 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:493e:6a41:27d9:9f19? ([2a01:e0a:106d:1080:493e:6a41:27d9:9f19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm692694f8f.1.2026.12.04.00.16.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8b6fsm4034716f8f.10.2026.12.04.00.16.34
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:16:13 -0800 (PST)
-Message-ID: <4c2d9ea3-e083-4492-8136-c1128424e6b9@linaro.org>
-Date: Fri, 4 Dec 2026 09:16:12 +0100
+        Fri, 04 Dec 2026 00:16:35 -0800 (PST)
+Message-ID: <e04ca770-194a-46ca-a7aa-b187d8929073@linaro.org>
+Date: Fri, 4 Dec 2026 09:16:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] pmdomain: amlogic: meson-ee-pwrc: Power up all SM1 NNA
- memory
-To: Daniel Drake <ddrake@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+Subject: Re: [PATCH 1/2] arm64: dts: amlogic: meson-sm1: Fix the NPU interrupt
+To: Daniel Drake <ddrake@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-amlogic@lists.infradead.org
-References: <20261203-vim3l-npu-pmdomain-v1-1-a84e7b2c567e@baylibre.com>
+References: <20261203-vim3l-npu-dts-v1-0-66070d7ff83e@baylibre.com>
+ <20261203-vim3l-npu-dts-v1-1-66070d7ff83e@baylibre.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -116,12 +118,12 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261203-vim3l-npu-pmdomain-v1-1-a84e7b2c567e@baylibre.com>
+In-Reply-To: <20261203-vim3l-npu-dts-v1-1-66070d7ff83e@baylibre.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_001615_883871_DA392A49 
-X-CRM114-Status: GOOD (  16.96  )
+X-CRM114-CacheID: sfid-20261204_001637_273471_C556DDC7 
+X-CRM114-Status: GOOD (  14.75  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -134,52 +136,40 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-22.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/26 22:46, Daniel Drake wrote:
-> With only the lower 8 bits of the HHI_NANOQ_MEM_PD registers being used
-> to control NPU SRAM power, most of the SRAM was left powered down, and
-> jobs on the NPU would never complete.
+On 12/3/26 23:02, Daniel Drake wrote:
+> On SM1 the NPU interrupt is SPI 186, as confirmed in the Khadas VIM3L
+> vendor device tree (mesonsm1.dtsi in khadas-vims-5.15.y).
 > 
-> Assign all 32 bits here, matching the khadas-vims-5.15.y vendor kernel,
-> and also matching G12A since commit b131329b9bfb ("pmdomain: amlogic:
-> Fix mask for the second NNA mem PD domain"). NPU jobs on the Khadas
-> VIM3L can now run to completion.
+> Override the interrupts property accordingly. This fixes interrupts on
+> the SM1 NPU and allows NPU jobs to run to completion on Khadas VIM3L.
 > 
-> Link: https://github.com/khadas/linux/commit/26880f8932f5a03fce5481ddda29b2ec7ef45c1d
 > Signed-off-by: Daniel Drake <ddrake@baylibre.com>
 > ---
->   drivers/pmdomain/amlogic/meson-ee-pwrc.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
+>   arch/arm64/boot/dts/amlogic/meson-sm1.dtsi | 1 +
+>   1 file changed, 1 insertion(+)
 > 
-> diff --git a/drivers/pmdomain/amlogic/meson-ee-pwrc.c b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-> index 338f70d77bf0..7560603cab4c 100644
-> --- a/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-> +++ b/drivers/pmdomain/amlogic/meson-ee-pwrc.c
-> @@ -199,8 +199,8 @@ static const struct meson_ee_pwrc_mem_domain sm1_pwrc_mem_vpu[] = {
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi b/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi
+> index 8f5b850b1774..dae336d5f820 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-sm1.dtsi
+> @@ -587,5 +587,6 @@ &usb {
 >   };
 >   
->   static const struct meson_ee_pwrc_mem_domain sm1_pwrc_mem_nna[] = {
-> -	{ HHI_NANOQ_MEM_PD_REG0, 0xff },
-> -	{ HHI_NANOQ_MEM_PD_REG1, 0xff },
-> +	{ HHI_NANOQ_MEM_PD_REG0, GENMASK(31, 0) },
-> +	{ HHI_NANOQ_MEM_PD_REG1, GENMASK(31, 0) },
+>   &npu {
+> +	interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>;
+>   	power-domains = <&pwrc PWRC_SM1_NNA_ID>;
 >   };
->   
->   static const struct meson_ee_pwrc_mem_domain sm1_pwrc_mem_usb[] = {
 > 
-> ---
-> base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-> change-id: 20261203-vim3l-npu-pmdomain-dd27e997791b
-> 
-> Best regards,
 
+With the Fixes:
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
 Thanks,
