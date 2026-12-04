@@ -2,64 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9092F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A31606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 07:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PqFFIdkR;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ll0HqO8q;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b3o/jYFF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QMQi2LRd;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OwqEsquH;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=uvBIECab
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ubMwKxo5fvFMCwQLXSCSOnV7giXXWePlqgqSb+TTIJI=; b=PqFFIdkRwiTBl8Gx5VotaM8KhJ
-	x77vPZKd3fJmC+/iShFHzptPBCkJARDlVjq6Fa5kUshcuNu7MGaUxsKIa2gztByfsfPdSskkJHNXy
-	8IOSjcUiBSUEPBCVvN2Jhzd/ObBgkXGW/5BXWcI3J8Qq9ZTka+OOrIa1HIDo97PjkuzJROlKo2a2c
-	DPE3Tdy+0bD4qs9e+xaL7GMP8tvEv0w6MqPGFVxik+74lDkepgq1SDBccrKQ/oEv645JYpGXKWnYs
-	vB9QdQ2YZG8fYFVpt8uybvfYb7R1jcy4WLaeTAaYO/svthiF0XLa1Eb9hlIjHdymF9DjO/9/uDTL6
-	x2YfeVcQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=WJ6HfB3PA2cKnG8gYHzf6VuHym9xnlLfMYptA/7HeeY=; b=QMQi2LRdmR6dQG
+	Q+bplIAlQtFPcmDPDE8T6bc2mn8bmAU4+ZaDa7/wKIlBVg8u3t21fdRIoR0fAFgIEpQMIb2eunzRa
+	rIayNQNc5lN5dY1+8MqMm2KnYFiHbhAdw5LUXo8G0o8i84wQptV1gPz49GwnVxgrXmZU8oaCVBwFE
+	b5GCCrLqlkjTRRLAfV7Li1Mdfx767sRisbByt0GUVD/X2BF919sJO0LxyGkyjGkQ5pVtw1qurf4bV
+	EVkWgAIEo66X9qq2qnpXh4fvl9+3D9PHGpZ+dyLwuj6WVKJz2cZh2GCr5Rw5JTV+GBoTyi15PkE+w
+	blQ2WmUkFszojhlO1Y5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNhg-0000000Gvl4-0BT0;
-	Fri, 04 Dec 2026 07:27:36 +0000
+	id 1xZNhg-0000000Gvla-32xv;
+	Fri, 04 Dec 2026 07:27:44 +0000
 Received: from galois.linutronix.de ([193.142.43.55])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZNhF-0000000Gvbz-2kBi;
-	Fri, 04 Dec 2026 07:27:33 +0000
+	id 1xZNhF-0000000Gvc1-2ikT;
+	Fri, 04 Dec 2026 07:27:34 +0000
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796369182;
+	s=2020; t=1796369185;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ubMwKxo5fvFMCwQLXSCSOnV7giXXWePlqgqSb+TTIJI=;
-	b=ll0HqO8qQ9fxCVX/diYfUt8nUwIcD5trztRyfVmdbKkiUBW2uXBnk6Pj6bXHmGC196VnBr
-	/hfV61jn2J9q2Vzom/g6CUQK+KD9nwH+i7JlLNZvmqPcYb2ZsGybg6jnIJG5BcpYUaHd+T
-	V6PXW+8UL01qpXmn1hSgBywfn2lNtQ08Y/ZHiBNBjZY+zL3Vp1oRMnI4+F9PkLNmIQlrtU
-	RTXlGJOFxmyH25c4eZvVOtG0SmIWnB3FwfvH9ehK3K3mW4wgTuTP1jPWufMdPVAcywgv0L
-	xjLqYDt/R6ptkyweb3npN+RCVpUwm+Oxc9nFt6nPUOYrulYbDcNLeKKzlIxSSA==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WJ6HfB3PA2cKnG8gYHzf6VuHym9xnlLfMYptA/7HeeY=;
+	b=OwqEsquHVwMv+IG5YE818EeaOqGhl3j/wJJOZ7duWNRtEEMzCyyAU5o1u7p44kgE3M/KV0
+	BFg25ahJcmX1T/plhIHWPu6mP79LPYGgt2aWDJkkoX+KzD1OHBPisFf1AxPgl7MF1M3iqN
+	NMfEIu6thI9SteZDExYKnApxToNlneMKx2JxYbQfENxOUmiyKmAnKVcuQeG8RyQRF+Jtqc
+	yXCqdMuaP11CqRsBIbHapJJHHmYx84IlDmLiTzFw2z5D0WuqQ0STEQzr+TepPt7aKRmGt2
+	FBIKvrfryzlm/zZIV4Du1KtYQxR1wLP8aBscS8OQoBLrM2gMzelTbTFCWugdIA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796369182;
+	s=2020e; t=1796369185;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ubMwKxo5fvFMCwQLXSCSOnV7giXXWePlqgqSb+TTIJI=;
-	b=b3o/jYFFYGqzPCHis8E/hNFKATGhYUTXWqKz/9qs3NK7YYNQeiuzjS6Z+uOxJJuhpqym1S
-	twtLDPHAVbD8shCw==
-Subject: [PATCH 0/3] clocksource: Drop the inclusion of asm/clocksource.h
-Date: Fri, 04 Dec 2026 08:26:06 +0100
-Message-Id: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WJ6HfB3PA2cKnG8gYHzf6VuHym9xnlLfMYptA/7HeeY=;
+	b=uvBIECabIP6w1B0tbKFRAFscgFSWJf8wsqrEcWoRLy7rTxLs2G52DYx+4FPfxRAnCsLF9W
+	7LK7e9gyaCR5R+DA==
+Date: Fri, 04 Dec 2026 08:26:07 +0100
+Subject: [PATCH 1/3] MIPS: vdso: Drop the include of asm/clocksource.h
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MwQqDMAyA4VcpOS/QZlCYryI7SJpqmNrRsCKI7
- 27Z8Tv8/wkmVcVgcCdUaWpa9o7wcMDLtM+CmrqBPMVA/oktWcHJNuS18MfKr7KgjzG/OFAin6C
- n3ypZj/92fF/XDWtzK1JmAAAA
-X-Change-ID: 20261203-vdso-asm-clocksource-066f9c12d20d
+Message-Id: <20261204-vdso-asm-clocksource-v1-1-6fae836f286b@linutronix.de>
+References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
 To: Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>, 
  Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
 Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -68,16 +67,16 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org, 
  sparclinux@vger.kernel.org, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=1589;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796369181; l=638;
  i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=UN8saOYIdccXe5JDbV2Nc/exupgJ4bqmYkC1E7FVvdI=;
- b=DJLoe9y2QL82vYYlnrkT7rF71wnMe1mZQFshHrL6wfh+64gzGa96kCZmfPbBpdgaYMYwehYq1
- ubx4dWtxi1SC+1N3DDnqn6aAZYg50CRAIIKVz5u3sFyGWsr4hlBqDrB
+ bh=MHPPDGGVJpLEsrznQRM/BEAZGXldL5lY1EXw5Lwd44U=;
+ b=gT3MA6tmqvmZLJXs935CEOvdIfqCrWsW1iVFeMC3DmOBmjo6AS0DKj9uzWd7j12CDNTHXaWIo
+ 4tnYbAyyBViDK1+LFw+Le6zfYKu5wr49U/GPo11fY1ikZLdu3QDdClD
 X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
  pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_232711_778251_F9102F49 
-X-CRM114-Status: UNSURE (   5.25  )
+X-CRM114-CacheID: sfid-20261203_232711_856020_430C3809 
+X-CRM114-Status: UNSURE (   7.24  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -98,41 +97,27 @@ X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
-includes this header all other architectures are force to provide it.
-But on x86 all users of the header already include it explicitly,
-making the inclusion from linux/clocksource.h unnecessary.
-
-Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
-
-Also remove all the now unused architecture-specific files.
+The inclusion is not necessary and the header will go away soon.
 
 Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
-Thomas Weißschuh (3):
-      MIPS: vdso: Drop the include of asm/clocksource.h
-      x86/vdso: Drop the include of asm/vdso/clocksource.h
-      clocksource: Drop the inclusion of asm/clocksource.h
+ arch/mips/include/asm/vdso/gettimeofday.h | 1 -
+ 1 file changed, 1 deletion(-)
 
- arch/arm/include/asm/clocksource.h        |  7 -------
- arch/arm64/include/asm/clocksource.h      |  7 -------
- arch/csky/include/asm/clocksource.h       |  8 --------
- arch/loongarch/include/asm/clocksource.h  | 12 ------------
- arch/mips/include/asm/clocksource.h       | 11 -----------
- arch/mips/include/asm/vdso/gettimeofday.h |  1 -
- arch/powerpc/include/asm/clocksource.h    |  7 -------
- arch/riscv/include/asm/clocksource.h      |  7 -------
- arch/s390/include/asm/clocksource.h       |  7 -------
- arch/sparc/include/asm/clocksource.h      |  8 --------
- arch/x86/include/asm/clocksource.h        |  2 --
- include/linux/clocksource.h               |  4 ----
- 12 files changed, 81 deletions(-)
----
-base-commit: 13ce64b722d15fc70ba54dd5d4bafc99f2a1bc11
-change-id: 20261203-vdso-asm-clocksource-066f9c12d20d
+diff --git a/arch/mips/include/asm/vdso/gettimeofday.h b/arch/mips/include/asm/vdso/gettimeofday.h
+index 32d2d173fdc0..807cddd090ce 100644
+--- a/arch/mips/include/asm/vdso/gettimeofday.h
++++ b/arch/mips/include/asm/vdso/gettimeofday.h
+@@ -14,7 +14,6 @@
+ #ifndef __ASSEMBLER__
+ 
+ #include <asm/vdso/vdso.h>
+-#include <asm/clocksource.h>
+ #include <asm/unistd.h>
+ #include <asm/vdso.h>
+ 
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+-- 
+2.56.1
 
 
