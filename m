@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3506606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A968A606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uBZy7iW1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ASkWemd+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N1A1U+H6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fw9xOUMq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=v/pIlC5ID7zKdnqwjgIg93OPHOrnI+C+37tXr/KResI=; b=uBZy7iW1ajzYyq
-	r1Q3MtldIkeqWS20lN7VH0Xk6ruyCT9CeLN4KcsS+/3mh4c6JhRlvLOKpqUBC+8tbwjbQ3wa/vsPL
-	cXW50tqrdsKlesXMK648fcuyvR/o8LtE5N9plR2UyBWyBJibgh9PtO3eBKCrDB7Rk5GCbwh0oEfWX
-	IQ2qh523bUzJVbKsKI4etzqSvJUfLn0HlX5+1FbACLeCF9d5UpV5aIZQCLD18+RiA+8KjBDF1AEqV
-	tELmvjcHi2BcOjuN6fqR334L0OqDRLP738RoYiHydGAJXbyX6qJwnMQunELo3u6ApMBSDsEZkpmd2
-	IkaLx4ZlPNOfTgQwkFNA==;
+	List-Owner; bh=6l4tt65M3OCxHjs9Pm0ZymjQBmdgnMpzzZy2D5M+PKE=; b=N1A1U+H69EfQS0
+	r84hC0VJ8nvqz4vncsjAsttYtCfTf/k+pVg/MHqyxvOLWNriygSBitKA4OxIrARZNcqbA9mlYVyD2
+	QJQ0QgbLUbGBuFJUAMhLvInbCq77K+lmJyyqvQIb1BmOIBjTZGwZhB/hPHNk8ugjK9N5M8HJ468nD
+	VDTkSD8tds4uyevluizypQFaHArbzYl8UnhtiML9mOsh9CqVTsrf7Avu9T41jDk/f6WKdTzyE7ePJ
+	aQTFyt1tbFEpEsgjfZvSaWTgLqZFU+CembaotV7TvLkBEkeVCFtTaezJwtt7ePfiDMIao86JEz58H
+	cQwyIN+mJt3eIbuEd/vw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVLv-00000000n2Z-0bXu;
-	Fri, 04 Dec 2026 15:37:39 +0000
+	id 1xZVLU-00000000my3-40DF;
+	Fri, 04 Dec 2026 15:37:28 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVKf-00000000mpf-0NF0
+	id 1xZVKf-00000000mpe-0NGB
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 15:36:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B5BC541A38;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8275D462C7;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AD81F0092C;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620201F00897;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796398580;
-	bh=v/pIlC5ID7zKdnqwjgIg93OPHOrnI+C+37tXr/KResI=;
+	bh=6l4tt65M3OCxHjs9Pm0ZymjQBmdgnMpzzZy2D5M+PKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ASkWemd+YvLMHmjOvtfdsabOtgEbOtHXfMr6ted6dq9WUAJ4VFy7uLfMy5uB5JjYv
-	 2xfzNqniVNhkeeO4sHW6EQTFvuNMZUjS5Zxt5/lQ9rjPOjYgRqIxiI5llucbAEc2q9
-	 7cQpT82dv04q25b4BnljCsM56t7fqrFNHpBpIIPcinOESpANKTDOLt/O3fNkRK9uvn
-	 1x/QGNuVZRyUgURXJZpqR+TTSP3PpYBZkdnhQB6EYR1DnuVgpi9Ke52ICBP0NGFNvd
-	 DHXbLw9mXoD+KnVGNSHFuwgz2wbuoAI2r6Z/FTo08oR5VP7k6vqYLFKJ9/mm+OZQUe
-	 V/GnrPlgB88Aw==
+	b=fw9xOUMqxyzkzugs5gRnCU4lokVD2wjDRWMQ8hLyffVTZdZTdW9OmffvU6AU2z8ao
+	 JXzdnfQGmzDeBpPl8XNBuNWd3fOWRxcOtowQlVMvWUDtDzcb1TVEpxkf4H5AYYhzPn
+	 ehTevmE4DMtbhtcFHjyAEY8NcqvpLAXi060U2ve2B4Cq1XGDs08TPZ7OkQwLQKSAgQ
+	 ow7Ipu/jMnPYoz4bi43CyfTIGvnJYD3NFWQTzBqO83OuIFq/k/42xgMJdIICEDM1x/
+	 6eI6iKTBZ3DzCbHRTbYnMoMgGxtBm0J8C8soOhKIy+gDxBqiDh4vrGw7fzzFreGgHw
+	 rqPiXeSA7DD8g==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZVKc-00000007BHq-3F96;
+	id 1xZVKc-00000007BHq-13yl;
 	Fri, 04 Dec 2026 15:36:18 +0000
 From: Marc Zyngier <maz@kernel.org>
-To: kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Marc Zyngier <maz@kernel.org>
-Cc: Steffen Eiden <seiden@linux.ibm.com>,
+To: Oliver Upton <oupton@kernel.org>,
+	Ben Avison <bavison@riscosopen.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
 	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
 	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
 	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Dan Carpenter <dan@pereq.eu>,
+	Akihiko Odaki <akihiko.odaki@daynix.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
-Date: Fri,  4 Dec 2026 15:36:11 +0000
-Message-ID: <179639847298.1420428.11091104148713749935.b4-ty@b4>
+Subject: Re: [PATCH] KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
+Date: Fri,  4 Dec 2026 15:36:09 +0000
+Message-ID: <179639847302.1420428.15817771715875539948.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261123182312.4842-1-maz@kernel.org>
-References: <20261123182312.4842-1-maz@kernel.org>
+In-Reply-To: <20261201225016.62335-1-bavison@riscosopen.org>
+References: <20261201225016.62335-1-bavison@riscosopen.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, maz@kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, dan@pereq.eu, stable@vger.kernel.org
+X-SA-Exim-Rcpt-To: oupton@kernel.org, bavison@riscosopen.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, akihiko.odaki@daynix.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -93,23 +93,23 @@ X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 23 Nov 2026 18:23:12 +0000, Marc Zyngier wrote:
-> Should a guest be slightly foolish and submit a S2 TLBI with a TTL hint
-> that describe a base granule size smaller than the host's page size,
-> we take the resulting size at face value and feed it to the S2 unmapping
-> code. Which legitimately screams about something not being page-aligned.
-> 
-> The architecture allows us to drop the TLBI on the floor, as we don't
-> support a S2 granule size smaller than the host's page size. But it turns
-> out that doing so is proving pretty hard (we call compute_tlb_inval_range
-> from a number of places, none of which is amenable to an early out).
+On Tue, 01 Dec 2026 22:50:16 +0000, Ben Avison wrote:
+> Since commit 7af0c2534f4c ("KVM: arm64: Normalize cache configuration"),
+> access_clidr() returns __vcpu_sys_reg(vcpu, r->reg), but the cp15_regs[]
+> entry for the AArch32 CLIDR (MRC p15, 1, <Rt>, c0, c0, 1) names no
+> register, so r->reg is 0 (__INVALID_SYSREG__) and a 32-bit EL1 guest
+> reads 0: no caches, LoC 0. The register is trapped (HCR_EL2.TID2, or
+> TID4 with FEAT_EVT), so the hardware's value never shows either. The
+> AArch32 CLIDR is architecturally mapped to CLIDR_EL1[31:0], so it should
+> read what the vCPU's CLIDR_EL1 holds, as 64-bit guests already do. Name
+> CLIDR_EL1 in the entry, as its neighbour CSSELR does with CSSELR_EL1.
 > 
 > [...]
 
 Applied to fixes, thanks!
 
-[1/1] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
-      commit: 8980b5ce58246e7663ac73f1ae73492da1b6d554
+[1/1] KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
+      commit: 1eca9d70e9e04e5cbd3a9efc927013b4e94ad889
 
 Cheers,
 
