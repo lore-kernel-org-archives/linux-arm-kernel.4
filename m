@@ -2,95 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4156E606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E000606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:14:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C6X0RTds;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhLzp00e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RVktUXVm;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=as1pei8F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SDcmleAuKjhYeTzSP2qzoasRBdJosqyCLsDDreDi9c8=; b=C6X0RTdsNVLMxBqG8xK+9Snvae
-	gAgVp7W+tJAmc6L9IaxrMQGMGQvd3zJSvQnkHkr/4UaIWY6C7zJb2ih5Rw/+XkODjYbulOwlWwqbE
-	yh1DK6m6T2HEQ4qh8OUB2/b/M12Sop52xTSBPm1erEQFaBjbBEBfhkqWnz09xYZZkNfx3Df/BGZ/y
-	GITkGWF90bdZKbmBzxsmgD5lDfjrpdLJdOtcVSuWE4fkRFJqhlaRNvNzld9i3TSA+KV744rlD+twy
-	7VSy72B9Pm8liQTG5+1OTuV9uXEHVGNFw//3Nmk0MBQ7FSLW8Kq/x1l6Lo5kTBzUCfgLK13DRItHm
-	pir2gkXg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ORh+Tld0GeWYbQxzAqPlLNJ8zVOMIb98Vhx5qwqcOZk=; b=RVktUXVm3QRErb
+	0ZmS3PQLdE1sHunV+vNv8rr1ljVIyFsyXUxbp+YEu48V6l+1EdjY7y7DfpS7MLt5YqGmYaJb4c6qy
+	k4Ueok0DTLvTQ1COzJzOIIQ6SUhGcihYb9Rq2vBWlR9CXoDfYNUDsxBsivLKzss/6j+xhpaofPlkB
+	1uqQYpFEgfaOzi8PVJpwBTKgITtQfqmOhP48cvksK7BP9XDxQ4LTOYm4xeh6mZg/UdqoUwWHF5RXK
+	suj+yCUEVGP9ZwsSR0jTFUQ2KpvqNtOeHjLXyz/PhHhamLK0iqj2/iVepeofCWSbC5qsg79TwmgVS
+	jjo7WBGb5Z2cx2/A/02A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWmN-000000010zi-0cfU;
-	Fri, 04 Dec 2026 17:09:06 +0000
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+	id 1xZWr7-000000011Tz-3R6q;
+	Fri, 04 Dec 2026 17:13:57 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWlz-000000010sj-0UBx
+	id 1xZWr4-000000011Sa-3k7w
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:08:58 +0000
-Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so593886a91.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 09:08:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796404114; x=1797008914; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SDcmleAuKjhYeTzSP2qzoasRBdJosqyCLsDDreDi9c8=;
-        b=IhLzp00elHMQdo0MQnKxk66MDFXSMK5ULPQO+DJFMAab/41EBETIwosF+spF94bAN1
-         ZMd2QZYijbLPuso22PsSRwsjkGTE10ozvAR1raAwlZ4j+1pFEZqKvIJsTdkBBrIpY4Ml
-         kTXNYhORyocVMSNy7W0rRN5GLDHQYAzF4e7WFtU3Gw8ASyVejGiY1hOI2F55mUliNjTp
-         ccIHBFZ1APrCEVak9+KWuzF0ra6SZB22bYm0/A87QsdaXbKwaFAhCoWvbhnIvo+lYD/U
-         zgUx3tdAbdA+g0vBz+u0B3vdG6tmfYn52pv9n4P9I27U3NKgkplKZjdJGaDpzHmSFyCR
-         KtqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404114; x=1797008914;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SDcmleAuKjhYeTzSP2qzoasRBdJosqyCLsDDreDi9c8=;
-        b=xU/3/7kV0/TNJTC545HNcz94j7aF8inNSJXMuDKCiLg8pyBvhfQ/oquVs5qeyYClyf
-         d/eY0hyyZSIDq92itPFdZaCwYPpJsVGjQv3A9IElpygN1s9fhJQ05j6DwQKcUrxACsTv
-         jxzpLyMexcVEQXfLEVO7cF+89QCKHGQxkb5sdZchscaIC1XZ9WDPPaU6yC7H79JL/0my
-         Rg1wBunT9UHjbhNc+PtLcTFvfXCKQSBGNoWhFI4e2F4BNkPUFf8EJpZFlVKvPZ4pF2SK
-         udBJUs6+7fmNgmbod1UkWLbOzhXuNzNFMg2LuAk7M48BxR/aclWzqDsfL8bPg+uisYiw
-         XZQQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0mHpQdU792hDzP4Ml/n4P0WJ3c4U53oAzzRUIsZ0PedvKzwqTdISqPdA7JvSwfanfKapIlkaeurqA7oZ2sw7v@lists.infradead.org
-X-Gm-Message-State: AB4q+uEbzEBOfyNwp+D0+0jJQgURd34QMfpzVExZErsTs5XBff6M4cR/
-	YCyfwcM5LdMvcc0xxOxIL8Gbc9tXOmtPQZzvW9lk8eLDfhUuR7XIXdlf
-X-Gm-Gg: AZFdTZc32mWeNnQ2o3KzZVYyIJrkqY3k/56/AlRQH/KUF24ug5o1kCkkkzxuqhWY75U
-	67i8b2gBEyW9vlLma/axgo0JlSgQRaBqqlEYbdV4AUPGi1xGQWcRYz07vXdOQc8sJpiipW4ZvKN
-	pwaxdvEXVItkaqDT1AH/k91tqltAaudevJ9UkqSTOhBCbBh43HWDG0d7RAdCIkC2w1VSzXRDrtZ
-	7w9EOUWgRdlCmxTbrCJ3cUvUyJbFCdlMhr9gX+rL5wy+rLmItGSB4RjVZtpUStJ3BuJJylvBVrq
-	u2dnqC83tweFksHiaI9fr8oklcV0kTHmPqh5Y8UAr5BtxELDhXCgelSM20tAYV3Oc/TesRM1cmf
-	8LfmsAbn9luRPS3YRI2UEvd6ak4tWCHe3p1u7Z8QaCkjw3JJavjM+PtMI4TOH3ZQrXQ1ee0p+za
-	R49XrDyQZC8u+ZqpJBcbL2ODhkvcHrq/E/5+6xKYBqNGP9tHcaOKAKCr0WtR2qcCDhe90aspoLy
-	lg10+6AlNvI+vLUDFAgadFrYLB6LRMr42BCqMLoa+7xzbvRhxWYbu7pB6cXMEYjj2dRcY9HaW5V
-	XCL0XeSQJ0j4dd+/cybFmLflBc7q78ailv5w
-X-Received: by 2002:a17:90b:560e:b0:3b0:a757:e372 with SMTP id 98e67ed59e1d1-3b5e068db22mr2292346a91.47.1796404114271;
-        Fri, 04 Dec 2026 09:08:34 -0800 (PST)
-Received: from dell ([58.246.183.50])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d7a6b5sm10144560a91.14.2026.12.04.09.08.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:08:33 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Michal Simek <michal.simek@amd.com>
-Cc: linux-media@vger.kernel.org,
+	Fri, 04 Dec 2026 17:13:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5989661913;
+	Fri,  4 Dec 2026 17:13:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095201F00A13;
+	Fri,  4 Dec 2026 17:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796404434;
+	bh=ORh+Tld0GeWYbQxzAqPlLNJ8zVOMIb98Vhx5qwqcOZk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=as1pei8F6vpqzW//9k5ryvVDicsz92QPlgdhtkneHcWUZxsVpB6++aCeHRlVeiJwQ
+	 XnO+4mgGU4j9OXjfIybjgKp60PUPtQYELJ8HBW6Sd9uy3aeBPQNLiBwC0u3BQzag/J
+	 OvPA6nenBv+jdk0USHBWdrTDuTkRACOwVMKZchaclvq5KrOPrxb+4IDoZKwgcakGYB
+	 OzKtggV19OdrZC07t21kFPhbmAK7NiJ6n0V+WDh8e9KyLAM1O3NGLjg5sI/76Z9bN2
+	 7uwLBLo18v4iTuyH0c73rTJVPvLyTP9wE91ywCOlIjLBjiGTXCVLpYjRk3aoOsq8MC
+	 pHLbaiovOiBhQ==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	linux-sunxi@lists.linux.dev,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: xilinx-vipp: fix double fwnode_handle_put() in xvip_graph_parse_one()
-Date: Sat,  5 Dec 2026 01:07:16 +0800
-Message-ID: <20261204170716.1294557-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Cristian Filipescu <filipescu.cristian@gmail.com>,
+	=?UTF-8?q?Ond=C5=99ej=20Jirman?= <megi@xff.cz>,
+	=?UTF-8?q?Cl=C3=A9ment=20P=C3=A9ron?= <peron.clem@gmail.com>,
+	Jagan Teki <jagan@edgeble.ai>
+Subject: [PATCH 7/9] arm64: dts: allwinner: h6: orangepi: Drop unused usb0_id_det-gpios
+Date: Sat,  5 Dec 2026 01:12:57 +0800
+Message-ID: <20261204171319.745792-8-wens@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
+References: <20261204171319.745792-1-wens@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_090839_528809_31768E94 
-X-CRM114-Status: GOOD (  10.65  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,68 +74,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fwnode_graph_get_next_endpoint() already drops the reference on its
-previous endpoint `ep`, and the `err_notifier_cleanup:` path also calls
-fwnode_handle_put(ep). Calling fwnode_handle_put(ep) inside the loop
-body therefore drops `ep`'s reference a second time both on the next
-iteration and on the v4l2_async_nf_add_fwnode() error path.
+All Orange Pi H6 boards force usb2otg to host-only mode because USB0
+VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
+usb0_id_det-gpios, and because H6 Port C has no interrupt support,
+specifying PC6 or PC15 only forces unnecessary periodic polling (in
+addition to conflicting with eMMC on PC6 for boards with eMMC).
 
-On OF graphs this underflows the endpoint node's refcount on overlay
-teardown or repeated probes (deadlocking on devtree_lock when
-of_node_release() formats %pOF from inside of_get_next_child()):
+Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
+board-specific override and deletion from Orange Pi 3 and 3 LTS.
 
-  refcount_t: underflow; use-after-free.
-  Call Trace:
-   kobject_put
-   of_changeset_destroy
-   free_overlay_changeset
-   of_overlay_remove
+Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only drop
+usb0_id_det-gpios from usb2phy.
 
-  Call Trace:
-   of_get_parent
-   ...
-   of_node_release
-   of_get_next_child
-   of_graph_get_next_endpoint
-   xvip_graph_parse_one
-   xvip_composite_probe
+This patch and commit message were drafted by Antigravity (AI coding
+assistant) based on the board schematics and user direction.
 
-Drop the redundant fwnode_handle_put(ep) inside the loop.
-
-Fixes: d079f94c9046 ("media: platform: Switch to v4l2_async_notifier_add_subdev")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
-Compiled with W=1 on x86_64 (0 warnings) and verified on v7.4-rc5 with a
-DT overlay probing xilinx-video: before the fix, a single probe + overlay
-removal hit refcount_t underflow and repeated rebinds hit the devtree_lock
-stall inside xvip_composite_probe(); after the fix, 10 overlay cycles x 5
-probes passed with 0 errors or warnings.
+ .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++---
+ 3 files changed, 6 insertions(+), 11 deletions(-)
 
- drivers/media/platform/xilinx/xilinx-vipp.c | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/drivers/media/platform/xilinx/xilinx-vipp.c b/drivers/media/platform/xilinx/xilinx-vipp.c
-index 786e4f2e6..d997fed57 100644
---- a/drivers/media/platform/xilinx/xilinx-vipp.c
-+++ b/drivers/media/platform/xilinx/xilinx-vipp.c
-@@ -353,8 +353,6 @@ static int xvip_graph_parse_one(struct xvip_composite_device *xdev,
- 			goto err_notifier_cleanup;
- 		}
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+index 0d1a899a7446..a571fb1adf89 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+@@ -109,10 +109,6 @@ &mmc2 {
+ 	status = "okay";
+ };
  
--		fwnode_handle_put(ep);
+-&usb2phy {
+-	/delete-property/ usb0_id_det-gpios;
+-};
 -
- 		/* Skip entities that we have already processed. */
- 		if (remote == of_fwnode_handle(xdev->dev->of_node) ||
- 		    xvip_graph_find_entity(xdev, remote)) {
+ &usb3phy {
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+index 1b2181ce603d..27bba0455093 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
+@@ -106,10 +106,6 @@ bluetooth {
+ 	};
+ };
+ 
+-&usb2phy {
+-	usb0_id_det-gpios = <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
+-};
+-
+ &usb3phy {
+ 	status = "okay";
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+index f77a6c496a75..7e97d72a7bfa 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+@@ -286,8 +286,7 @@ &uart0 {
+ 
+ &usb2otg {
+ 	/*
+-	 * OrangePi Lite 2 and One Plus, where this DT is used, don't
+-	 * have a controllable VBUS even though they do have an ID pin.
++	 * OrangePi H6 boards don't have a controllable VBUS on USB0.
+ 	 * Using it as anything but a USB host is unsafe.
+ 	 */
+ 	dr_mode = "host";
+@@ -295,7 +294,11 @@ &usb2otg {
+ };
+ 
+ &usb2phy {
+-	usb0_id_det-gpios = <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
++	/*
++	 * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi 3;
++	 * absent on 3 LTS) is not assigned because usb2otg is forced to
++	 * host-only mode and Port C has no IRQ support (causing polling).
++	 */
+ 	usb0_vbus-supply = <&reg_vcc5v>;
+ 	usb3_vbus-supply = <&reg_vcc5v>;
+ 	status = "okay";
 -- 
-2.53.0
+2.47.3
+
 
