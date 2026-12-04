@@ -2,128 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874C8606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:13:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EDE606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 21:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hi5fG4Ya;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JeNvN6CM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AC0BAqk0;
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=HMren/Pt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:CC:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ojhkxQi5SqvKs4embytbthPaqb419umeRHVdfiMmEtc=; b=hi5fG4YaCl5Rq6xs4wUglW15Do
-	tVwTImSDWTRHeiGHMlRndlYZlIYz0mcVJ9YJLWctg8QxWVyMzjTVve5rb3ZfgsgnTZpE10BfX9v3Z
-	i3mEiyIETow0iO/Z580FyeQABirxzrM4HJKCffmuzYHvieMWK9wFap7aT554h2FXSQ1Aw7wg0VuFD
-	EOKdNTHbOBe5+7HYAHc94+2ubSEjz2jfNiX/BX7tsql8uqz5LsSJbdAgRJzKv8Eulsbh57JemNnjB
-	7WVdSIszVg9vCgWYYWeasWWraNdYSKaszVOoUXbCLaJ63dvsZJNNPQt+nscseJixPHYZ3eAUkx3ja
-	SsVCumPw==;
+	bh=7onrmdcikW7ADv+lIac2n0JuJOshihQjiXLljnfewF8=; b=AC0BAqk03gL96q2pkXQrpU94O7
+	6G7bT7Us8hWsEgrT7Kb8tcWAm7aSM/g+sKNXFyzrDvPi10aYhaMvRDwCzN094biOJtjtfrxiQQeU3
+	pRZkAspX31vvcLXn2qji9zQWMAD+cS4KG6Lw8a/mb94ef6VHobwF3oo+izBcOhMpCJg2rIIRmVANh
+	qzM45GA+hMIouzHVOK3iqorIUlZaFuPcgtx+93aWq3pfRhwPdPIXFM99R55lX0bF4OPZomzLnLL5a
+	J80sh3lUg2PbiCbhaA3hNJLx1YkoY9Vyu/cxZZDuykxt4C0rGttBOcofYKCxNdv3WMK1nq5sKZHAl
+	oDKoiUeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZab0-00000001VgI-3P9W;
-	Fri, 04 Dec 2026 21:13:34 +0000
-Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
+	id 1xZag8-00000001WDD-1RQx;
+	Fri, 04 Dec 2026 21:18:52 +0000
+Received: from mail.tipi-net.de ([194.13.80.246])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZaam-00000001Vf9-1pNh
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 21:13:25 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VlzxyIINflz56Qzzwx6a7FFBRc/ljxTJdRTu2bbvdWXsTRnGlYcPvKzo8FQpz0NQkGJJ3e1RkLBdDI+nCg3qN9j+vXsN98DS34i97s/UmoBYWPewJh2lfJAYPqpJwIvJKN3d9IPb3RrEpoH34SC9rO0hFBCAeX81jTLUfO0u5boRLbiPBy8YJNTYFhthczX8/K4hNVb/d90FfvP5L5jQSkCH0aDaWESP52qCiAYlc23SZ4729tcAS4Ok91K+p3AAh9qFjaDDwz3ShWIjUbV2OJteM09x44ROsIDkJuwY/DwIWbLg6kWvWPu7ojTDa4ZqnwFL7Ql/yrtn8aTJrcJHzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ojhkxQi5SqvKs4embytbthPaqb419umeRHVdfiMmEtc=;
- b=U6KZTA9Tj9TNy6YKOX77LjRQc1DcAcgQinapmIHt0KrWUxakSkjzX+Nublt/JALqvSV9lpGz785MLAo7uIEQ92HG7u3F/v6SI9apdcn7W9Jj3wcKINF4t0gvjCeg1NC//GRX2j/lOhXWBA6fhsc1+tigCz89MrvHEBTgsoQi53yAs0JVfdrFlSCmfqICAtKlA5wuk0C0TDV2hM4+3bXumM/IkK9YBOtSDIvSU8wIt8vIDS6coOpj2S04E8KutF2+ha+gF+Gh6K4P45EimY+AJN01pozt02sS4zBd31q7Ql4duONJebMmfR7yQXcJZaEivwvDXKKWQTxUepiQkl5wQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.118.232) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ojhkxQi5SqvKs4embytbthPaqb419umeRHVdfiMmEtc=;
- b=JeNvN6CMBY/ZzzRg/WNGaU8mGbj8g8IR/NzfxjBYrc7mNhf5gwJ1K/e0tcjPj/X4zpY1t+H7xtJA/ko22qsjprWWFZCHyECgHfwmC1PDuDHTtuX1upg4IRCgWETGEmuThBD0qQjWg2zl8cEysGbdF/nM2DXVNE7be61IMTEOyiojtNWiTujwdhuVDlmRZsu3xZaejnsTVNRv97q9ymIoowTqTXT2yydiuAk4GUMpbkCkBmYcE9C85pO9wZQcov5L7hfV17i8kdKfx0MV77fXGV0Ot0BuBePjvPn6Gy4LweLr1OreLuMFZsyn64V0jEKVhNoWqOmM0s+Kf1cAAXHSPA==
-Received: from BN9PR03CA0658.namprd03.prod.outlook.com (2603:10b6:408:13b::33)
- by SA5PPFD8C5D7E64.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8e3) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Fri, 4 Dec 2026
- 21:13:08 +0000
-Received: from BN7PEPF0000009D.namprd04.prod.outlook.com
- (2603:10b6:408:13b:cafe::8) by BN9PR03CA0658.outlook.office365.com
- (2603:10b6:408:13b::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 21:13:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.118.232) by
- BN7PEPF0000009D.mail.protection.outlook.com (10.167.248.149) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 21:13:08 +0000
-Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
- (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 13:12:47 -0800
-Received: from drhqmail203.nvidia.com (10.126.190.182) by
- drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 13:12:46 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.182)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 13:12:45 -0800
-Date: Fri, 4 Dec 2026 13:12:43 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: <iommu@lists.linux.dev>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, Robin Murphy <robin.murphy@arm.com>,
-	Will Deacon <will@kernel.org>, David Matlack <dmatlack@google.com>, "John
- Garry" <john.garry@arm.com>, Pasha Tatashin <pasha.tatashin@soleen.com>,
-	<patches@lists.linux.dev>, Pranjal Shrivastava <praan@google.com>, "Samiullah
- Khawaja" <skhawaja@google.com>, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v3 10/13] iommu/arm-smmu-v3: Move the DMA API comment to
- flush_iotlb_all
-Message-ID: <axMsy7Qj15USXnb6@nvidia.com>
-References: <0-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
- <10-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
+	id 1xZafl-00000001WAv-2S1k;
+	Fri, 04 Dec 2026 21:18:43 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 03CFBA1606;
+	Fri, 04 Dec 2026 22:18:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796419105; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=7onrmdcikW7ADv+lIac2n0JuJOshihQjiXLljnfewF8=;
+	b=HMren/PtEQRmi0A1Nnkk8PPk5Ff6WVE1wxbXcwo5i0v8LIF1dcCNdWw56qyrAUqWIvENNp
+	t1SXz/ZboyDmytRQMiKhyQyG9iFsLsQQmmPZe0IwfHHVe/ETB/l8s+2ymJqhMDjYmGr+7e
+	1jyjOaay7mKZM0r/ZW7x9Qt2eaPdgtpfKExT3+DF8j65DrcwkblanYzsERplMpr/fRLinl
+	MpkqET5XdSvX0ggp9WfgGZWrjbB3RPU9ehstcJKybPqDtV3QB+/wI7HkNrE5wGQO5eIijG
+	H1P8h14x+YPcKf5oHDeQmy7DcussPBZzFM06cdpW+xBw1N+28WBO74xp/BE0XA==
+From: Nicolai Buchwitz <nb@tipi-net.de>
+Subject: [PATCH v2 0/3] irqchip/bcm2712-mip: Expose all 20 MIP1 outputs
+Date: Fri, 04 Dec 2026 22:18:20 +0100
+Message-Id: <20261204-nb-bcm2712-mip-msi-ranges-v2-0-d3f31e52429d@tipi-net.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <10-v3-97feb2edfbab+748d0a-iommupt_armv8_jgg@nvidia.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF0000009D:EE_|SA5PPFD8C5D7E64:EE_
-X-MS-Office365-Filtering-Correlation-Id: 192832e0-df56-46f1-cc58-08df524b651c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|82310400026|1800799024|36860700016|11063799006|4143699003|6133799003|18002099003|22082099003|261009223027099003|261102123227099003|261021135927099003|261022075727099003|261021121427099003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info: Fi1Fb+Z+FxDf24N9ajZdDJi0YsSs0OwTjSi/6o6yhsMXav2yqP7U/h1n8cQizhzEUD0MK9qQM5BzPsFOLPE21G/q66vPQOew/qoN+ow+/4XjMoyR19vpbGwHSe45kUMVc3UKnpinn1ENEzyJ+e9FBanhK021BZ+10anYTzqifRzb9hHiCwdzZua21Gbp+sghTcMKeEZYKfyxgpvagDwP1pOqnMTfKpXbVFjAifp9P7Hqbus7GJrT/EQfDAzXocLI13Ezg6daEMtVpt6hV3kjbMAca5T/EYFnKQs8mPAw/vpx0vfTCG/naF4Y45crOcZ6KYHDNj/oKuznxuqdnhuzCZN3VkkThXH2q1CT1LVr/ftCaab5dM0+/EUtV33CRIa1xDC7tvL6+Pwf80zGb6mv9oIxX5DO9W4oxZcP6RVEAImUfRYsLhBgUl2+BR0ft+WUwS48cCofCPLZLeHKaHQS+Gm3qcNCKnTeVz54NFo9rThn7ojYOX0Mnfm7G+sgLofaPG9EHE2c3y+1zlhZSIy1+fmOTvKAxxbS6dDFhTyaSrdT7WTzyqG0xKMKRLjph56lvGbA92Kw5IVrhnez9nGsW3fAEyxsNTfKuKWD7HyBKaFNnMkgANM8X+VenOntiQSLc7NJeVnQnshSYpggiO1YGzKort/qSa1HgMKisRvjk7JGmq3JC6TW/C98ymWL6FSw3L/QMKtSVwKM7+1FjPzirA==
-X-Forefront-Antispam-Report: CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(82310400026)(1800799024)(36860700016)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(261009223027099003)(261102123227099003)(261021135927099003)(261022075727099003)(261021121427099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: +PjLcW2iBcyrytYbsAthzZWdz4MKO05gfck+PI2KS8PCJjBL+jJE2wmJf9C429sDASuiQ6FKHTIYFjpHEAVk02aW/R2/XzxvE/gLJnZGqpBOS0qYfTXaMjUheVt0+5P4xHLaYoskkM6D52eR75VqPVwBhjcXLLk/EpBkEzD2Xys67XKgMd6wdveClq5GDYoTzIUGvxxLMKLSUoIHVm5ghLa0GOb5B/2D87wqZhPxbjSZlmnMFrv/AJXNh7CVFWG1M39OVo2hN1QPl6MYUj7BJddlO9/1NgDHKB5Vfz85zWAjduXFzDuXAKZbNNnr9qSdwRIadKmAFUDsI2nSvc5vaLRyZTa3EZ7hyw9ar+0kT4IalHtaFS7gUtxUOZXwisBw/7QBiVbSMktRAaJ34j9WWvo3L5VxxlhSE7Y6KOOl31xnZdi2zv87HbHZkFPTnctG
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 21:13:08.0508
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 192832e0-df56-46f1-cc58-08df524b651c
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF0000009D.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFD8C5D7E64
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQqDMBBFryKz7hQzitqueo/iwsSxTsEoSSot4
+ t2b2At08+HB+/9v4NkJe7hmGzhexctsI9ApAzN29sEofWSgnCoVA61GbSaqFeEkC05e0CXPY11
+ yaaqma2rOIfYXx4O8j+17+2P/0k82IQ0mYxQfZvc5zleVvH9+VoU5si56XVyKgZhuQRZBy+HcM
+ 7T7vn8BQr6OxdYAAAA=
+X-Change-ID: 20261202-nb-bcm2712-mip-msi-ranges-74e4c68a87e0
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Stanimir Varbanov <svarbanov@suse.de>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Jonathan Bell <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>, 
+ Nicolai Buchwitz <nb@tipi-net.de>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_131321_487114_4B1924B3 
-X-CRM114-Status: UNSURE (   9.52  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.2 (--)
+X-CRM114-CacheID: sfid-20261204_131830_698701_BD033217 
+X-CRM114-Status: GOOD (  14.61  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,21 +77,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Nov 15, 2026 at 07:30:40PM -0400, Jason Gunthorpe wrote:
-> arm_smmu_tlb_inv_context() is the wrong flush_all for this comment,
-> it is only called during io-pgtable destruction not during the dma-iommu
-> operation. Move it to arm_smmu_flush_iotlb_all() which is the flush
-> that is triggered by the dma-iommu lazy flush thread.
-> 
-> Reviewed-by: Mostafa Saleh <smostafa@google.com>
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+This series makes all 20 outputs of MIP1 (the MSI controller of BCM2712's
+pcie1) usable. Previously it was limited to only 8 of them.
 
-Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
+The remaining outputs are routed to GIC SPIs which are not contiguous, so
+a single msi-ranges entry can't describe them. Jonathan from Raspberry Pi
+checked the mapping against the Broadcom documentation they have and
+confirmed my measurements [1]. The mapping applies to all revisions of
+BCM2712, as every rpi-eeprom release for Pi 5 sets the enable bit on C1
+and D0 has it hardwired [1].
+
+Patch 1 extends the binding to allow multiple msi-ranges entries, patch 2
+adds support for them to the driver and patch 3 adds the missing outputs
+to bcm2712.dtsi. DTs with a single range keep working as before. The
+series is based on tip irq/drivers, as it depends on e5cd48011ba4
+("irqchip/bcm2712-mip: Fix multi-MSI allocation for non-power-of-two
+counts").
+
+Please let me know how the patches should ideally be routed. I guess
+Florian will take the DTS patch through the Broadcom tree and the other
+two will go through the irq tree?
+
+An earlier version of this patchset has already been merged in the
+Raspberry Pi downstream kernel [2] and was also tested there. Additionally
+I've tested the series on a Revolution Pi Connect 5 (CM5), which has three
+LAN7430 (6 MSI-X vectors each) behind a Diodes PCIe switch. With DPC
+enabled the switch ports take another 6 outputs. Vectors per NIC:
+
+                  8 outputs         20 outputs
+  --------------------------------------------
+  without DPC     6, 2, INTx        6, 6, 6
+  with DPC        2, INTx, INTx     6, 6, 2
+
+As the RC MSI interrupt can't be pinned to a certain core, more MIP outputs
+are beneficial for our industrial Ethernet applications. Multiple NVMe
+drives or custom FPGA designs [3] would benefit from these changes as well.
+
+[1] https://github.com/raspberrypi/linux/pull/7729#issuecomment-6581536952
+    https://github.com/raspberrypi/linux/pull/7729#issuecomment-6581999696
+[2] https://github.com/raspberrypi/linux/pull/7729
+[3] https://forums.raspberrypi.com/viewtopic.php?t=398134
+
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
+---
+Changes in v2:
+- Fix style issues pointed out by Thomas
+- Add short explanation for the bitmap setup in probe
+- Link to v1: https://patch.msgid.link/20261202-nb-bcm2712-mip-msi-ranges-v1-0-eb3db393f2e2@tipi-net.de
+
+To: Thomas Gleixner <tglx@kernel.org>
+To: Radu Rendec <radu@rendec.net>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: Stanimir Varbanov <svarbanov@suse.de>
+Cc: linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-rpi-kernel@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Nicolai Buchwitz (3):
+      dt-bindings: interrupt-controller: brcm,bcm2712-msix: Allow multiple ranges
+      irqchip/bcm2712-mip: Support multiple MSI ranges
+      arm64: dts: broadcom: bcm2712: Expose all 20 MIP1 outputs
+
+ .../interrupt-controller/brcm,bcm2712-msix.yaml    |  16 ++-
+ arch/arm64/boot/dts/broadcom/bcm2712.dtsi          |  13 ++-
+ drivers/irqchip/irq-bcm2712-mip.c                  | 126 +++++++++++++--------
+ 3 files changed, 105 insertions(+), 50 deletions(-)
+---
+base-commit: 21f3995610426ef9c930b49b1e8e21eb771d8568
+change-id: 20261202-nb-bcm2712-mip-msi-ranges-74e4c68a87e0
+
+Best regards,
+--  
+Nicolai Buchwitz <nb@tipi-net.de>
+
 
