@@ -2,95 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85825606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9250C606A32C
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:37:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TvagEA9R;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=SyUW4khe;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dA17qlsF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z0RHKHnE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=bgrBsAFU;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=h7WuxeRA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=; b=TvagEA9Rf8hbU4
-	yLDW+kbVusQJFOooiuuG7bpWSf2jMO/tF+y6t5BissXl+W5Y8OMh+Ne0A8L68vWHReiSgsFYN6kni
-	y+dXIJtHOkOUTsn5FsDKFhQL3/EU/du2CxAApaSrdAy+uA8eVNPCB5u2KWsybZ2sb4kURkgfDdRTZ
-	g30ZYXmg4s2v1y5GI6jkC9ZNnTq868IRzcRnCN6nQuyrrsjCHT9esHFDpRkqHFRvnerPiKX5LMK6O
-	C6Ca+A5MW2iBfF4MzfF03fAQUVLj6yhINGBtfWoV7Ou6eeOKs5ldQpuA0Jtv4wOk5+g0Uu+Dq1Wd4
-	pPdCZOQGsmqruE/crJ9g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:Message-ID:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2PMEFJAsyHquqVU1UCMzTBhAqBpdAstKfFqGwqJRTug=; b=z0RHKHnEkY1zUo0yrOshbP+Z8s
+	LFzo7DrUK4nwDupl6fAM+FhAT8AqHC2CfWO8zORnfwEE5sSH8TMkHt8Plh/PvKSJjN68Rw8GV/eRc
+	3Zw3+ecDurgdik4YnCZD1OzTm2nqrRJdwOsGbipxhOCwJyw3rbFba1vweOplXbThkLcx07b9qIuG1
+	IThSglA0QZzM6fyxMpOFnZBOjHcfWIrCTjzMKaATMFp0IRdTXZr+Uh1EvR6c/LS4CMJRcTB643kt0
+	+Ef90m82DRzje9pwt8pDPJyXp9OxGzG8nW91sfJ3rWwC42BD3mmiY9dB7KXpYQjxwTLyQzNx4sia1
+	Gtm/QYWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSWd-00000000IOY-0Wue;
-	Fri, 04 Dec 2026 12:36:31 +0000
+	id 1xZSW8-00000000IKK-2C5y;
+	Fri, 04 Dec 2026 12:36:00 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSVq-00000000IGX-0ypd
+	id 1xZSVf-00000000IDW-0tEj
 	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 04 Dec 2026 12:35:56 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=; b=SyUW4khehhnqMh0nIk/BNxcTte
-	6kg8XuxZfGA36AYpE6MqmIenIZxsXg/grMiQm5Wibrz5U+kICtJwQ6yYDa7oW2sTi+zJqdK/2Q361
-	O5tZjB2X++y9ojbdRynXQu3QdpMM+zxJnciAIoR9ovyBBLYKjHCdMb8dSm2CS8WUOHxD2htaXSBzD
-	yPvoQb8/DozRV1HGJOP4sSV5OZwoZXPryKMp3Oy4AKvmnnCPAhHf6eqULNd6DT6clAYIkZ3FZ2rjU
-	P5bmCUaVzWFB8H9D8gIw5CH/FVgC4Dvc/skO03gxbKYmpg5EmmbwdD4x1eDik86XRnZBOdwLY3n4Q
-	QiKBZ2Mw==;
-Received: from smtpout-03.galae.net ([185.246.85.4])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSVm-0000000EOE4-0Bbq
-	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 12:35:40 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 824614E417AE;
-	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 54974603C4;
-	Fri,  4 Dec 2026 12:35:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0413B11EA16A7;
-	Fri, 04 Dec 2026 13:35:24 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796387735; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=RV5WbfPB7egWLG8gHWwgYew773o+i5SP5npixlR/TX4=;
-	b=dA17qlsFSA+6IzDlbc4SI796AFce3kyujxMa00ZaLWlPVRVtHigaM7OWJPcABvEQ3NmhCH
-	NVYvzmim5z8kFssJaEfe7u90AY54N1O1auQ+B4Rt/oa/0N080WhZEdTK23bjJ9rwT7wL5T
-	A0NaqXQ6QRz3nkbZHaDe86FPmXm3G5mi5fVcI7a+cNczAN3jlfors+rp/ALf/PApImeHvC
-	tvFArlBQ848QilhBQlLuWZWAEqrRh8pQzl6XakbIoMeL9s2i6hPAWT64AXz+uPGm/mj2nL
-	hAZYRT2Vr2G1k2WqdPlOdSyupWRGRwO7CxlBxf8bA75JkrbsWmWg97PIBP6qug==
-Message-ID: <e2b7cae4-92e9-466b-984e-b7331e420e13@bootlin.com>
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=CC:To:Message-ID:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
+	Reply-To:Content-ID:Content-Description:In-Reply-To:References;
+	bh=2PMEFJAsyHquqVU1UCMzTBhAqBpdAstKfFqGwqJRTug=; b=bgrBsAFU5Fo3JWrACL2UvAvBHw
+	COv+NqdTW1/NfsrmYMAou5LKZouWX1U1fjl5TLZyjZEQCRZ9SRCyjpi1SpxBHP3vDeiiyhiXdamD4
+	ckC7JvY1jxzbmDMfFF9ELmgRynN0CzOCDN4iAhnNGUF/ovM+PiYz7mYK18wHw6njHHte2yNNyCnLB
+	17ahUXBMh1XGbZLvqChIbvMqDk3mcqYJ1h/+oq7dm7SR1qFaybVxx5QuxCs34ZTwn8zYANLFaNDsj
+	22vxFQq6Kel8uPpIIIYw7me7hbqZ2G1P/NK1oGR08pwH9dxDV+LmxSxjc9XWeo4EJfe4AufSJTT0p
+	ErL5HEpQ==;
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZSVa-0000000EOCD-3T9B
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 12:35:29 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796387735; x=1827923735;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=SIjEKPzfT6jpyuRINylRfo9S7NBTqZTSSNE39IUNTms=;
+  b=h7WuxeRA3Xneb47/GlRps+G9ovjmVgnZLIN9ZsH0a8yIw9VOz7x4riUf
+   vIfGwF/7RFY24rkKgjc4jFT9lEM8IkOmlau3WCR59G+yKx/LRDQxkMu+j
+   jFdY2fKJfxm/vG+B8oJ+/k6XEBWp+QPVDD5vaicE7cE+m9UY5TLfNsNbl
+   LxPVYwkux9rKm1Q67iULjEOe+89HZu3H2fu0leTvdsiWpS4iboZsCouD3
+   MOPkNhCPxuHXBxUxS9srLbao9dAEjWDfZnXsqM4Y0vjx5r0jAA8X5FIW1
+   unaQhGtrtFYigLT9ab7IIQ5bUhaOTpKtFG3vOcnSJaCHydKpCcuVV8QKU
+   w==;
+X-CSE-ConnectionGUID: Gb6yGFYgRy2srXi0/dn2IA==
+X-CSE-MsgGUID: J86gtr+vSeWyTF/9zr4bzQ==
+X-IronPort-AV: E=Sophos;i="6.29,78,1794898800"; 
+   d="scan'208";a="78372893"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 04 Dec 2026 05:35:30 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Fri, 4 Dec 2026 05:35:21 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Fri, 4 Dec 2026 05:35:19 -0700
+From: Daniel Machon <daniel.machon@microchip.com>
 Date: Fri, 4 Dec 2026 13:35:18 +0100
+Subject: [PATCH net] net: sparx5/lan969x: don't report host FDB entries to
+ the bridge
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/2] net: stmmac: dwmac-socfpga: route the
- auxiliary snapshot trigger from the FPGA
-To: James Clark <jjc@jclark.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <cover.1796106489.git.jjc@jclark.com>
- <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <c0bc9280fa492b03753d6eea686fe387e4373df5.1796106489.git.jjc@jclark.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Message-ID: <20261204-sparx5-host-fdb-report-v1-1-6fb6ec0f9b5f@microchip.com>
+X-B4-Tracking: v=1; b=H4sIAIWzEmsC/x3MMQqAMAxA0atIZgO1YlGvIg5qo2ZpS1JEEO9uc
+ XzD/w8oCZPCWD0gdLFyDAVNXcF2LuEgZF8M1ljXWNOipkXuDs+oGXe/olCKktG0dnB+o94ZByV
+ OQjvf/3iCQBnm9/0A5k3rfG0AAAA=
+X-Change-ID: 20261203-sparx5-host-fdb-report-03296dce8606
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Steen Hegelund
+	<Steen.Hegelund@microchip.com>, <UNGLinuxDriver@microchip.com>, "Casper
+ Andersson" <casper.casan@gmail.com>
+CC: <netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, "Kees
+ Cook" <kees+treewide@kernel.org>
+X-Mailer: b4 0.14.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_123538_031171_46A8821D 
-X-CRM114-Status: GOOD (  19.83  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261204_123527_507023_BC4BD0E7 
+X-CRM114-Status: GOOD (  17.52  )
+X-Spam-Score: -2.7 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,57 +107,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi James,
+Since commit 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for
+managing fdb entries"), the driver handles the FDB events of every
+netdev in the system. The entries of a netdev that is not a sparx5 port
+are trapped to the CPU as host entries, and, like port entries,
+reported back to the bridge with SWITCHDEV_FDB_ADD_TO_BRIDGE on that
+netdev.
 
-On 12/1/26 09:29, James Clark wrote:
-> On Agilex 5, an external timestamp trigger driven by the FPGA design
-> never reaches the EMAC.
-> 
-> The EMAC's trigger input takes its signal from an HPS pin unless the
-> ppstrig_sel bit (bit 4) of the EMAC's tsn register in the System
-> Manager selects the FPGA fabric. Nothing in the kernel sets that bit.
-> 
-> Set the bit when the device tree has altr,f2h-ptp-aux-trig, and clear
-> it otherwise. It has to be written while the EMAC is in reset, which is
-> where the PHY mode is written to the same register.
-> 
-> Tested on a Terasic DE25-Nano, with a separate series that makes
-> external timestamps work on XGMAC: with the property, external
-> timestamp channel 1 reports one event per pulse from a header pin.
-> 
-> Signed-off-by: James Clark <jjc@jclark.com>
+For a foreign bridge port, such as a veth or tap in the offloaded
+bridge, or a port of an unrelated software bridge, the report makes the
+bridge entry extern_learn. On a VLAN-unaware bridge, where the driver
+maps VID 0 to VID 1, it adds a second, extern_learn entry in VLAN 1
+instead. The bridge does not age extern_learn entries, and the driver
+never deletes them, so the learned entries of software bridges
+accumulate, and `bridge fdb show` lists them as offloaded, although they
+are bridged in software.
 
-[...]
+Only report the entries of sparx5 ports. Host entries are trapped to
+the CPU and forwarded by the software bridge, so they are not
+offloaded.
 
-> @@ -481,6 +487,16 @@ static int socfpga_gen10_set_phy_mode(struct socfpga_dwmac *dwmac,
->  		ctrl &= ~SYSMGR_GEN10_EMACGRP_CTRL_PTP_REF_CLK_MASK;
->  	}
->  
-> +	/* Take the trigger of auxiliary snapshot 1 from the FPGA fabric, or
-> +	 * from the HPS I/O pin multiplexer
-> +	 */
-> +	if (dwmac->ops->has_ppstrig_sel) {
-> +		if (dwmac->f2h_ptp_aux_trig)
-> +			ctrl |= SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +		else
-> +			ctrl &= ~SYSMGR_AGILEX5_TSN_PPSTRIG_SEL;
-> +	}
-> +
+The issue was found by Sashiko while preparing LAG support for sparx5
+and lan969x. It was reproduced on a lan9698 EV board with a static entry
+on a veth in a software bridge, which `bridge fdb show` then lists as
+"vlan 1 extern_learn offload":
 
-Do you know if this is "gen 10" specific, or just for the AgileX5 series?
+  ip link add br1 type bridge
+  ip link add veth0 type veth peer name veth1
+  ip link set veth0 master br1
+  ip link set br1 up
+  ip link set veth0 up
+  bridge fdb add 00:11:22:33:44:55 dev veth0 master static
+  bridge fdb show dev veth0
 
-Because if it's only agilex5, then you shoud create a .set_phy_mode()
-specific to agileX5 that could call the gen_10 one, then do this pps
-trigger config.
+An entry the bridge learns on the veth is listed the same way.
 
-Maxime
+Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+---
+ drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+index 57c58a3544714..391b37fb2c726 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+@@ -327,8 +327,10 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 	/* New entry? */
+ 	if (mact_entry->flags == 0) {
+ 		mact_entry->flags |= MAC_ENT_LOCK; /* Don't age this */
+-		sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE, addr, vid,
+-					  dev, true);
++		/* Host entries are bridged in software, don't report them */
++		if (sparx5_netdevice_check(dev))
++			sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
++						  addr, vid, dev, true);
+ 	}
+ 
+ 	return ret;
+
+---
+base-commit: 90ae4042bd9f35a9098d14b1a12a43df9b326e2b
+change-id: 20261203-sparx5-host-fdb-report-03296dce8606
+
+Best regards,
+-- 
+Daniel Machon <daniel.machon@microchip.com>
 
 
