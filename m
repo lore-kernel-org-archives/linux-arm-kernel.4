@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719C1606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C7B606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v1TET4Lm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cs6U9Ff1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UMmmhhCD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOhHbUoe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=F3xADMgktN5s0+7ua7y64TPLC9kTi58w81TTv+ZrNLU=; b=v1TET4LmcWXwIt
-	YP95ObXHIZmWsRZSarI3msf1KAJSmZkabiwks9daWmfdlknZe+MKz9oFBjKagJb9StJ/MOL2sGlBB
-	EpZPbWhgJz8yZbgy5ZGKxpdoMih5kNKaBUx3PxSE1hNd0DbJ5+Z/IaC3Lg47L1DrCQEhWkvAlD+kv
-	m/B7ULStYou+UjxGj/25GufT9UjAkTyZSIuS/cvJmXF/w201U6cU4lSijZRZwvKuTyhuq8FsBGk6M
-	FfOW7wjVzdNKqtsLQruwR4sCCTLLKzM0axMVhuTeKVDC4Ixa2dPc8r7nlAJCUBt7m8HU98E8qw3qF
-	NNixax+S267ovSBVk3RQ==;
+	List-Owner; bh=YkR7rY3RJKlUMhLns3kQHCOb6Hqqddr/VHkyKCC57j4=; b=UMmmhhCDnaOFKy
+	poYxvm6apeQ91F/dXHvNnLpFLF0OQaC+o+sX7+EvM4ybD7UfPG+t9LLYfLjmkxY9SS3/Rj9/9Ppyt
+	mgtJjux8N1QQdblRg64G7QRQ7Bv0ZRh7uoR2AZVYwkJ9x7UjlkEmmG0epv3tD41/U7otTLgjbiuv2
+	jTsGxZ7hPJeM0fvcip+7sF6PoOUcSrdAJsmPpAOnwtrBpn6EEkbP+QDZm/SeZW9eyavJlBKYCjU3g
+	EcywNjKokZQEozyKvsiHaEIF3xFRMq2YTDI3zkGpBPBRs8Z72m1D8uYsgnoFEkepqUnM2XsMLLkJa
+	IKtcKLevftS8Xwdo0rqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUIp-00000000b1O-13Td;
-	Fri, 04 Dec 2026 14:30:23 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZUJG-00000000bEB-0NyK;
+	Fri, 04 Dec 2026 14:30:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUHn-00000000aGL-407h
+	id 1xZUHs-00000000aJu-0ZF0
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:29:20 +0000
+	Fri, 04 Dec 2026 14:29:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AF4A3436FB
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 14:29:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DC881F0092C;
-	Fri,  4 Dec 2026 14:29:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 943F56275A
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 14:29:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 088CB1F00936;
+	Fri,  4 Dec 2026 14:29:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394559;
-	bh=F3xADMgktN5s0+7ua7y64TPLC9kTi58w81TTv+ZrNLU=;
+	s=k20260515; t=1796394563;
+	bh=YkR7rY3RJKlUMhLns3kQHCOb6Hqqddr/VHkyKCC57j4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Cs6U9Ff17WNiCRDvaImkoeqLlzaJ2cUkRiq9l03jmAJP7/lLKVarbvo5yg4Ht/C1a
-	 iVCX2PfOxy4zbsuwGVEiHrn2PYHIjBhh5cCNGMp+TNWoclmOmSENmhp9pq5t7rKDTj
-	 +LzdOGRF7Fg4orZ31R+9XjRXoDUC5Q6tiyvXqHPk0FzUFoustmbhAGqI9B7gD+RhOS
-	 4S6OjnFHiQc50W6prpkKFVxqpXg9ul33tEblgOLJ6nr28CKcTVammBAX9auc/qGhda
-	 Bb+TMJYSuViFsvlB02Ex00zM3ck23hIyTkesc61SYmb0mECyr6d+3nJztIu1bgtwQf
-	 NX5dwVNRR+05A==
+	b=EOhHbUoekTC0uKyirLRUoN2pJdS4t1HgJ0BTFh9smHTyTWP6XarsybYLxS++SXcWs
+	 /UE2qCF5rrIMdPduT+kv78RGhmsX1IKcQ7XF2bHXcB6tB+Dw49R2K3v+VZFTZ6a3Gf
+	 30JdztMwpAipIrNWX6Mii1QLNtGgUtWypBJ+Rcpy+nlzt9ldjor5UsiN0HuNL1cxsl
+	 +eh9Jl5HCnFgLbojeue8TLcl4523XDHUHsFKxIGXyKcjtSB3OzJLu+ejrV+DkgoV2M
+	 IpaGGbxkhY4LHANDWK36MW7uruTA9MTniDDpKBvdOrF7xjIWfOmr1Ml/mD7m7l2SDB
+	 fjSqsJB41yqKA==
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 04 Dec 2026 15:29:01 +0100
-Subject: [PATCH v2 17/20] ARM: dts: nomadik: Correct cache controller and
- clock unit addresses
+Date: Fri, 04 Dec 2026 15:29:03 +0100
+Subject: [PATCH v2 19/20] ARM: dts: ux500: Move addressless devices out of
+ the simple bus
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ux500-dts-after-powerdomains-v2-17-989e676de581@kernel.org>
+Message-Id: <20261204-ux500-dts-after-powerdomains-v2-19-989e676de581@kernel.org>
 References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -77,543 +77,152 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the MMIO address in the cache controller node name. Remove
-frequency and dummy unit addresses from clock nodes without reg. Keep
-the base names used by the clock driver. Found with W=1 CHECK_DTBS=1.
+The PMU, power-domain provider and static CoreSight replicator have
+no register resources. Move them to the root, preserving the PMU
+interrupt parent and the existing power-domain links.
 
-Fixes: f2b56a6b2b07 ("ARM: dts: ste: Align L2 cache-controller nodename with dtschema")
+Fixes: b557457f638b ("ARM: ux500: add CoreSight blocks to DTS file")
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi | 142 +++++++++++++-------------
- 1 file changed, 71 insertions(+), 71 deletions(-)
+ arch/arm/boot/dts/st/ste-dbx5x0.dtsi | 111 ++++++++++++++++++-----------------
+ 1 file changed, 56 insertions(+), 55 deletions(-)
 
-diff --git a/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi b/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-index c02be25b1f21..76db00fcba18 100644
---- a/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-+++ b/arch/arm/boot/dts/st/ste-nomadik-stn8815.dtsi
-@@ -15,7 +15,7 @@ memory@0 {
- 		    <0x08000000 0x04000000>;
+diff --git a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+index a8e91fb26fe1..0ea34968fd6c 100644
+--- a/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
++++ b/arch/arm/boot/dts/st/ste-dbx5x0.dtsi
+@@ -107,6 +107,62 @@ map0 {
+ 		};
  	};
  
--	L2: cache-controller {
-+	L2: cache-controller@10210000 {
- 		compatible = "arm,l210-cache";
- 		reg = <0x10210000 0x1000>;
- 		interrupt-parent = <&vica>;
-@@ -195,7 +195,7 @@ src: src@101e0000 {
- 		 * MXTAL "Main Chrystal" is a chrystal oscillator @19.2 MHz
- 		 * that is parent of TIMCLK, PLL1 and PLL2
- 		 */
--		mxtal: mxtal@19.2M {
-+		mxtal: mxtal {
- 			#clock-cells = <0>;
- 			compatible = "fixed-clock";
- 			clock-frequency = <19200000>;
-@@ -207,7 +207,7 @@ mxtal: mxtal@19.2M {
- 		 * divided by 8. This clock is used by the timers and
- 		 * watchdog. See page 105 ff.
- 		 */
--		timclk: timclk@2.4M {
-+		timclk: timclk {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			clock-div = <8>;
-@@ -216,7 +216,7 @@ timclk: timclk@2.4M {
++	pmu {
++		compatible = "arm,cortex-a9-pmu";
++		interrupt-parent = <&intc>;
++		interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
++	};
++
++	pm_domains: power-controller {
++		compatible = "stericsson,ux500-pm-domains";
++		#power-domain-cells = <1>;
++		power-domains = <&pm_domains DOMAIN_VAPE>,
++				<&pm_domains DOMAIN_VAPE>,
++				<&pm_domains DOMAIN_VAPE>,
++				<&pm_domains DOMAIN_VAPE>,
++				<&pm_domains DOMAIN_VAPE>,
++				<&pm_domains DOMAIN_VAPE>;
++		power-domains-child-ids = <DOMAIN_SVA_MMDSP>,
++					 <DOMAIN_SVA_PIPE>,
++					 <DOMAIN_SIA_MMDSP>,
++					 <DOMAIN_SIA_PIPE>,
++					 <DOMAIN_SGA>,
++					 <DOMAIN_B2R2_MCDE>;
++	};
++
++	replicator {
++		compatible = "arm,coresight-static-replicator";
++		clocks = <&prcmu_clk PRCMU_APEATCLK>;
++		clock-names = "atclk";
++		power-domains = <&pm_domains DOMAIN_VARM>;
++
++		out-ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++				replicator_out_port0: endpoint {
++					remote-endpoint = <&tpiu_in_port>;
++				};
++			};
++			port@1 {
++				reg = <1>;
++				replicator_out_port1: endpoint {
++					remote-endpoint = <&etb_in_port>;
++				};
++			};
++		};
++
++		in-ports {
++			port {
++				replicator_in_port0: endpoint {
++					remote-endpoint = <&funnel_out_port>;
++				};
++			};
++		};
++	};
++
+ 	soc {
+ 		#address-cells = <1>;
+ 		#size-cells = <1>;
+@@ -251,39 +307,6 @@ funnel_in_port1: endpoint {
+ 			};
  		};
  
- 		/* PLL1 is locked to MXTALI and variable from 20.4 to 334 MHz */
--		pll1: pll1@0 {
-+		pll1: pll1 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-pll-clock";
- 			pll-id = <1>;
-@@ -224,13 +224,13 @@ pll1: pll1@0 {
+-		replicator {
+-			compatible = "arm,coresight-static-replicator";
+-			clocks = <&prcmu_clk PRCMU_APEATCLK>;
+-			clock-names = "atclk";
+-			power-domains = <&pm_domains DOMAIN_VARM>;
+-
+-			out-ports {
+-				#address-cells = <1>;
+-				#size-cells = <0>;
+-
+-				port@0 {
+-					reg = <0>;
+-					replicator_out_port0: endpoint {
+-						remote-endpoint = <&tpiu_in_port>;
+-					};
+-				};
+-				port@1 {
+-					reg = <1>;
+-					replicator_out_port1: endpoint {
+-						remote-endpoint = <&etb_in_port>;
+-					};
+-				};
+-			};
+-
+-			in-ports {
+-				port {
+-					replicator_in_port0: endpoint {
+-						remote-endpoint = <&funnel_out_port>;
+-					};
+-				};
+-			};
+-		};
+-
+ 		tpiu@80190000 {
+ 			compatible = "arm,coresight-tpiu", "arm,primecell";
+ 			reg = <0x80190000 0x1000>;
+@@ -349,28 +372,6 @@ L2: cache-controller@a0412000 {
+ 			cache-level = <2>;
  		};
  
- 		/* HCLK divides the PLL1 with 1,2,3 or 4 */
--		hclk: hclk@0 {
-+		hclk: hclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-hclk-clock";
- 			clocks = <&pll1>;
- 		};
- 		/* The PCLK domain uses HCLK right off */
--		pclk: pclk@0 {
-+		pclk: pclk {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			clock-div = <1>;
-@@ -239,27 +239,27 @@ pclk: pclk@0 {
- 		};
- 
- 		/* PLL2 is usually 864 MHz and divided into a few fixed rates */
--		pll2: pll2@0 {
-+		pll2: pll2 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-pll-clock";
- 			pll-id = <2>;
- 			clocks = <&mxtal>;
- 		};
--		clk216: clk216@216M {
-+		clk216: clk216 {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			clock-div = <4>;
- 			clock-mult = <1>;
- 			clocks = <&pll2>;
- 		};
--		clk108: clk108@108M {
-+		clk108: clk108 {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			clock-div = <2>;
- 			clock-mult = <1>;
- 			clocks = <&clk216>;
- 		};
--		clk72: clk72@72M {
-+		clk72: clk72 {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			/* The data sheet does not say how this is derived */
-@@ -267,7 +267,7 @@ clk72: clk72@72M {
- 			clock-mult = <1>;
- 			clocks = <&pll2>;
- 		};
--		clk48: clk48@48M {
-+		clk48: clk48 {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			/* The data sheet does not say how this is derived */
-@@ -275,7 +275,7 @@ clk48: clk48@48M {
- 			clock-mult = <1>;
- 			clocks = <&pll2>;
- 		};
--		clk27: clk27@27M {
-+		clk27: clk27 {
- 			#clock-cells = <0>;
- 			compatible = "fixed-factor-clock";
- 			clock-div = <4>;
-@@ -284,7 +284,7 @@ clk27: clk27@27M {
- 		};
- 
- 		/* This apparently exists as well */
--		ulpiclk: ulpiclk@60M {
-+		ulpiclk: ulpiclk {
- 			#clock-cells = <0>;
- 			compatible = "fixed-clock";
- 			clock-frequency = <60000000>;
-@@ -295,193 +295,193 @@ ulpiclk: ulpiclk@60M {
- 		 * peripheral clocking, clock gates.
- 		 */
- 
--		hclkdma0: hclkdma0@48M {
-+		hclkdma0: hclkdma0 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <0>;
- 			clocks = <&hclk>;
- 		};
--		hclksmc: hclksmc@48M {
-+		hclksmc: hclksmc {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <1>;
- 			clocks = <&hclk>;
- 		};
--		hclksdram: hclksdram@48M {
-+		hclksdram: hclksdram {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <2>;
- 			clocks = <&hclk>;
- 		};
--		hclkdma1: hclkdma1@48M {
-+		hclkdma1: hclkdma1 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <3>;
- 			clocks = <&hclk>;
- 		};
--		hclkclcd: hclkclcd@48M {
-+		hclkclcd: hclkclcd {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <4>;
- 			clocks = <&hclk>;
- 		};
--		pclkirda: pclkirda@48M {
-+		pclkirda: pclkirda {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <5>;
- 			clocks = <&pclk>;
- 		};
--		pclkssp: pclkssp@48M {
-+		pclkssp: pclkssp {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <6>;
- 			clocks = <&pclk>;
- 		};
--		pclkuart0: pclkuart0@48M {
-+		pclkuart0: pclkuart0 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <7>;
- 			clocks = <&pclk>;
- 		};
--		pclksdi: pclksdi@48M {
-+		pclksdi: pclksdi {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <8>;
- 			clocks = <&pclk>;
- 		};
--		pclki2c0: pclki2c0@48M {
-+		pclki2c0: pclki2c0 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <9>;
- 			clocks = <&pclk>;
- 		};
--		pclki2c1: pclki2c1@48M {
-+		pclki2c1: pclki2c1 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <10>;
- 			clocks = <&pclk>;
- 		};
--		pclkuart1: pclkuart1@48M {
-+		pclkuart1: pclkuart1 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <11>;
- 			clocks = <&pclk>;
- 		};
--		pclkmsp0: pclkmsp0@48M {
-+		pclkmsp0: pclkmsp0 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <12>;
- 			clocks = <&pclk>;
- 		};
--		hclkusb: hclkusb@48M {
-+		hclkusb: hclkusb {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <13>;
- 			clocks = <&hclk>;
- 		};
--		hclkdif: hclkdif@48M {
-+		hclkdif: hclkdif {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <14>;
- 			clocks = <&hclk>;
- 		};
--		hclksaa: hclksaa@48M {
-+		hclksaa: hclksaa {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <15>;
- 			clocks = <&hclk>;
- 		};
--		hclksva: hclksva@48M {
-+		hclksva: hclksva {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <16>;
- 			clocks = <&hclk>;
- 		};
--		pclkhsi: pclkhsi@48M {
-+		pclkhsi: pclkhsi {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <17>;
- 			clocks = <&pclk>;
- 		};
--		pclkxti: pclkxti@48M {
-+		pclkxti: pclkxti {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <18>;
- 			clocks = <&pclk>;
- 		};
--		pclkuart2: pclkuart2@48M {
-+		pclkuart2: pclkuart2 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <19>;
- 			clocks = <&pclk>;
- 		};
--		pclkmsp1: pclkmsp1@48M {
-+		pclkmsp1: pclkmsp1 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <20>;
- 			clocks = <&pclk>;
- 		};
--		pclkmsp2: pclkmsp2@48M {
-+		pclkmsp2: pclkmsp2 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <21>;
- 			clocks = <&pclk>;
- 		};
--		pclkowm: pclkowm@48M {
-+		pclkowm: pclkowm {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <22>;
- 			clocks = <&pclk>;
- 		};
--		hclkhpi: hclkhpi@48M {
-+		hclkhpi: hclkhpi {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <23>;
- 			clocks = <&hclk>;
- 		};
--		pclkske: pclkske@48M {
-+		pclkske: pclkske {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <24>;
- 			clocks = <&pclk>;
- 		};
--		pclkhsem: pclkhsem@48M {
-+		pclkhsem: pclkhsem {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <25>;
- 			clocks = <&pclk>;
- 		};
--		hclk3d: hclk3d@48M {
-+		hclk3d: hclk3d {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <26>;
- 			clocks = <&hclk>;
- 		};
--		hclkhash: hclkhash@48M {
-+		hclkhash: hclkhash {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <27>;
- 			clocks = <&hclk>;
- 		};
--		hclkcryp: hclkcryp@48M {
-+		hclkcryp: hclkcryp {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <28>;
- 			clocks = <&hclk>;
- 		};
--		pclkmshc: pclkmshc@48M {
-+		pclkmshc: pclkmshc {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <29>;
- 			clocks = <&pclk>;
- 		};
--		hclkusbm: hclkusbm@48M {
-+		hclkusbm: hclkusbm {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <30>;
- 			clocks = <&hclk>;
- 		};
--		hclkrng: hclkrng@48M {
-+		hclkrng: hclkrng {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <31>;
-@@ -489,159 +489,159 @@ hclkrng: hclkrng@48M {
- 		};
- 
- 		/* IP kernel clocks */
--		clcdclk: clcdclk@0 {
-+		clcdclk: clcdclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <36>;
- 			clocks = <&clk72 &clk48>;
- 		};
--		irdaclk: irdaclk@48M {
-+		irdaclk: irdaclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <37>;
- 			clocks = <&clk48>;
- 		};
--		sspiclk: sspiclk@48M {
-+		sspiclk: sspiclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <38>;
- 			clocks = <&clk48>;
- 		};
--		uart0clk: uart0clk@48M {
-+		uart0clk: uart0clk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <39>;
- 			clocks = <&clk48>;
- 		};
--		sdiclk: sdiclk@48M {
-+		sdiclk: sdiclk {
- 			/* Also called MCCLK in some documents */
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <40>;
- 			clocks = <&clk48>;
- 		};
--		i2c0clk: i2c0clk@48M {
-+		i2c0clk: i2c0clk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <41>;
- 			clocks = <&clk48>;
- 		};
--		i2c1clk: i2c1clk@48M {
-+		i2c1clk: i2c1clk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <42>;
- 			clocks = <&clk48>;
- 		};
--		uart1clk: uart1clk@48M {
-+		uart1clk: uart1clk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <43>;
- 			clocks = <&clk48>;
- 		};
--		mspclk0: mspclk0@48M {
-+		mspclk0: mspclk0 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <44>;
- 			clocks = <&clk48>;
- 		};
--		usbclk: usbclk@48M {
-+		usbclk: usbclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <45>;
- 			clocks = <&clk48>; /* 48 MHz not ULPI */
- 		};
--		difclk: difclk@72M {
-+		difclk: difclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <46>;
- 			clocks = <&clk72>;
- 		};
--		ipi2cclk: ipi2cclk@48M {
-+		ipi2cclk: ipi2cclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <47>;
- 			clocks = <&clk48>; /* Guess */
- 		};
--		ipbmcclk: ipbmcclk@48M {
-+		ipbmcclk: ipbmcclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <48>;
- 			clocks = <&clk48>; /* Guess */
- 		};
--		hsiclkrx: hsiclkrx@216M {
-+		hsiclkrx: hsiclkrx {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <49>;
- 			clocks = <&clk216>;
- 		};
--		hsiclktx: hsiclktx@108M {
-+		hsiclktx: hsiclktx {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <50>;
- 			clocks = <&clk108>;
- 		};
--		uart2clk: uart2clk@48M {
-+		uart2clk: uart2clk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <51>;
- 			clocks = <&clk48>;
- 		};
--		mspclk1: mspclk1@48M {
-+		mspclk1: mspclk1 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <52>;
- 			clocks = <&clk48>;
- 		};
--		mspclk2: mspclk2@48M {
-+		mspclk2: mspclk2 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <53>;
- 			clocks = <&clk48>;
- 		};
--		owmclk: owmclk@48M {
-+		owmclk: owmclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <54>;
- 			clocks = <&clk48>; /* Guess */
- 		};
--		skeclk: skeclk@48M {
-+		skeclk: skeclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <56>;
- 			clocks = <&clk48>; /* Guess */
- 		};
--		x3dclk: x3dclk@48M {
-+		x3dclk: x3dclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <58>;
- 			clocks = <&clk48>; /* Guess */
- 		};
--		pclkmsp3: pclkmsp3@48M {
-+		pclkmsp3: pclkmsp3 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <59>;
- 			clocks = <&pclk>;
- 		};
--		mspclk3: mspclk3@48M {
-+		mspclk3: mspclk3 {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <60>;
- 			clocks = <&clk48>;
- 		};
--		mshcclk: mshcclk@48M {
-+		mshcclk: mshcclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <61>;
- 			clocks = <&clk48>; /* Guess */
- 		};
--		usbmclk: usbmclk@48M {
-+		usbmclk: usbmclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <62>;
- 			/* Stated as "48 MHz not ULPI clock" */
- 			clocks = <&clk48>;
- 		};
--		rngcclk: rngcclk@48M {
-+		rngcclk: rngcclk {
- 			#clock-cells = <0>;
- 			compatible = "st,nomadik-src-clock";
- 			clock-id = <63>;
+-		pmu {
+-			compatible = "arm,cortex-a9-pmu";
+-			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
+-		};
+-
+-		pm_domains: power-controller {
+-			compatible = "stericsson,ux500-pm-domains";
+-			#power-domain-cells = <1>;
+-			power-domains = <&pm_domains DOMAIN_VAPE>,
+-					<&pm_domains DOMAIN_VAPE>,
+-					<&pm_domains DOMAIN_VAPE>,
+-					<&pm_domains DOMAIN_VAPE>,
+-					<&pm_domains DOMAIN_VAPE>,
+-					<&pm_domains DOMAIN_VAPE>;
+-			power-domains-child-ids = <DOMAIN_SVA_MMDSP>,
+-						 <DOMAIN_SVA_PIPE>,
+-						 <DOMAIN_SIA_MMDSP>,
+-						 <DOMAIN_SIA_PIPE>,
+-						 <DOMAIN_SGA>,
+-						 <DOMAIN_B2R2_MCDE>;
+-		};
+-
+ 		clocks@8012f000 {
+ 			compatible = "stericsson,u8500-clks";
+ 			/*
 
 -- 
 2.56.1
