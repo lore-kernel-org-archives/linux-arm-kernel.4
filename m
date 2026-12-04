@@ -2,101 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26FCB606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 23:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81306606BA0E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 23:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UAuFSG8P;
-	dkim=pass (2048-bit key) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CZzyWEAe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m4RZG73f;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3Q/fGwz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=; b=UAuFSG8Pw7Ygll
-	yHq8AxMcS7fBAyIa3Sb1VQnn+QQ9UPpdS0KNLm4G/Oe1KHu//jMIobsRTcPNrFc660eX/udqfGnqw
-	iigCtsDickQTDyffsodOr/4QoufE4WQkkqY+LrNI/PhyKtSjA/T5DVobGnMHVVcOExtsABUE4AG6M
-	fO4bIOfhUW2Kqu6f7ZYHI+ppA4OqFrWOiiUQzRwmIdzWakO8tPsT1+WtsnVPefc/dHR/qDH8buyas
-	I1i8Tb2uMfPh2x88/olxsXzQE2QN+Dt+zEeFad6jfdwHhaa9/84Q+nLt12VpWdAdfaRlU8uiWIwi9
-	qWlObHKrRQOFo0JbWtmQ==;
+	List-Owner; bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=; b=m4RZG73fyA1KCr
+	WDWUUjXuVlvEb710Gi+T7xxSLus1FazgB1uzVH2IdowCOKq9F7mnoGHJxDPCOYgKWa1mGjfQPb89e
+	AvFwR2lU2elugw4X8zZkdJOEBLHIO3xTaGUc75mfH51iA9EYzSBMiTfSr7EWiQQJfv2NAtnayUxII
+	1yEzQCz8skR5L7lut2vM0+hD+6ZWFNeL8ZzBUQd60AbT7l4o2PcY7AGYQctuRG5MfTv6R1IDeyXMv
+	fMYVsEew2uCiDcYwTEaoF7JyXi8ZzeI30ZDHnzZUZDSpf7gsNVyRP7ZNXypA104t9r39sgEB+0pWS
+	IG00KRqpGs7HaBpEaK0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZcTf-00000001jhn-38jA;
-	Fri, 04 Dec 2026 23:14:07 +0000
-Received: from mail-pf1-x42c.google.com ([2607:f8b0:4864:20::42c])
+	id 1xZcpm-00000001kvR-1uJ2;
+	Fri, 04 Dec 2026 23:36:59 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZcTc-00000001jhQ-1go5
+	id 1xZcpg-00000001kuO-0wHx
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 23:14:06 +0000
-Received: by mail-pf1-x42c.google.com with SMTP id d2e1a72fcca58-8b2382bf051so828277b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 15:14:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796426041; x=1797030841; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
-        b=CZzyWEAeTn5BX4sn4pcggLIh4T1VdVuLeF1+QDyyWYfYAAKeXR+GUBZnKdaEIQ0COG
-         nKmeEPb47ZgkenRVzOE7mPEWHAcdxrTWSP5tvCISIYZRe3Q8HE+xR9847GGq1s8i7qSW
-         P246bv9P+k3XIN0hhauIgMzbY0XthRMzW4GfYuVUPXJrLNHE+Mh0pXb36j6EW6Sannqk
-         xbOoeVv8e7tHYkOmelsSFuejhBS8Qlx6SZ9WnXPj09VR9/pnd3TFDpsoX7pgWrG3cYRs
-         ikDG8aAL1oEUdTO+VOgkH+G3tQ/Y/YJM3Jmpdse0mxhf9mg2TQjH0T+4tgqTQbqpyzo7
-         04FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796426041; x=1797030841;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wfgyGuVQpHXcE47L95b8LHmUgJ/zewdwiF+HexXSNDY=;
-        b=VrscSDfqYwzGWLFARGKhS/TELA7VPmq34/cxytOeBjOUHKdz9Bfsxcen7mTuYsV71V
-         WG/z2WHWU+WlHSqwOBzwDRAI/SF0kKJ4C/20KMU65mxGMbvbisycURzLlk2lv9icwKWS
-         d7Ci0aXtjZqLLRj2VK69mJ0G9FQGOZe0h5OpNQz/n8nak9RIy1qwArvt7AU2WO1Hnv5g
-         5gg3my1Rs6YhDDawSpWhOE6VTQOaMxeETB9FCU7hWn/1LyyMcXsv+WvZNNUT/kBDRH9d
-         mB0LOinyi6h2U2uksA7f9AvdDSmgrHHWD1d4rQ9sizRyBjmJ0bLsab9oRIRuEW+WKc/G
-         4gMA==
-X-Forwarded-Encrypted: i=1; AL+hErEz6N7u7nzGv+vZ7jFwNDBAwV4SvXcpzV1FxLuJOtooZll8vpdJZWJufuK2e9ISwCFma18ORz7RfGHDrS8l0BUw@lists.infradead.org
-X-Gm-Message-State: AB4q+uHtWd+hup1dEzLm3SJToeAefdz6iPdhXv2lyDRcMPhe0pawIeps
-	HFIOPmGLIbRx+a1mcVcV0pPjB2EuZEPe8ONpN6rjr9r5MpOW/m203gl61758IXTM3IQ=
-X-Gm-Gg: AZFdTZd5oqxf8p+3zvsga7YfRUeddtFCv7jm3bqwXeoMtcxpNW5/dmMqdxdhoTJ1N1s
-	DYjHrK5osHGlemeiUGDezfzfaGaBZGi5cDJdt6pu/lLDgdc+zLP2fPS32cBEmZPwHWP/EcEn2Ah
-	wA3+Fl8FvMwcERqugja1VzwsoFONF0cz55VNUeK49qQUAbe6epoIS/eKDIc5W8Uz45S5nf6eOvH
-	orsBgJz9S210GiO/41UOpzQ6n43eUGMngT5aTiP557yuX2GjlhCb90JMAafBFFut+QtZRkvvu+T
-	ogiwIgemCA0De6tXXcqoE3ufbO8sdEGHdoihIhXqk79aVjc7/wI2EAVjaDyRueFCxInTmkGlunF
-	IsGwctI700EuLf/sN2iTWXMVScr35nU2KxpQ0Gf6gUEMR1CjGO05mSE3CWSow+A2hhYo6NW4ShD
-	xnlLRSKOcW3M1g+tMTos84REWXrerzuIidWlWcQAihue6zirjnAXJHa7XhD66QEKajm33K5q4DO
-	4n1J768cg1iuXJz0dP3c74Rnr5UqCC7daZ/v8nGvfcO8kHmCE/Rlg8w3YOpdKlhbH/O0QH3oMYT
-	gCoV7aY/bwt5Hy60AZ7/Xguy7sLNIIYUrcHTrJC5wEntT0bzc6s2IDnp+KDqi/DC24F4y8L98Vi
-	OfFbDUZVnAden+A==
-X-Received: by 2002:a17:90b:5488:b0:3b1:64d3:f308 with SMTP id 98e67ed59e1d1-3b5e0626213mr3313446a91.43.1796426041271;
-        Fri, 04 Dec 2026 15:14:01 -0800 (PST)
-Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm5872158a91.9.2026.12.04.15.14.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 15:14:00 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Tomer Maimon <tmaimon77@gmail.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] ARM: npcm: Add CPU hotplug callbacks for kexec support
-Date: Fri,  4 Dec 2026 23:13:58 +0000
-Message-ID: <20261204231358.3790643-1-william@wkennington.com>
-In-Reply-To: <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
-References: <20261128095254.358131-1-william@wkennington.com> <CAP6Zq1hd+6c+Nvn6jO25G+oarp=b0PFApcJi+fT3iLzWUVTiUg@mail.gmail.com>
+	Fri, 04 Dec 2026 23:36:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5950760CD4;
+	Fri,  4 Dec 2026 23:36:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23BE1F00A22;
+	Fri,  4 Dec 2026 23:36:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796427411;
+	bh=NlmLog++TXSRFoZ6x53R08jl7QGEgT7G8tE2E9rBGE8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=P3Q/fGwzCzDe9yhWHsh+8wXXJbpxmjWSguYmoSR4zEpSdzjpLxf5k4QrJgzUFzGyU
+	 63ZBLvdihwq31xqEMdPNY80bpezVftXqVPaJKzI4gzirNDwIAf4SZP3WHOZBa3h0CN
+	 WfsgwLOzwpMZGGKKs0chVuPeDyXvpOjL7fzb6oEc4gGdtsCvGRiX+ryTTXpLOAR22h
+	 VlnY/qWUuXFNJSg2enjWLGisk8JIX7AgPv8HzVBQtRZbPjqwSDBwm5nmWpxxQG0kf4
+	 5rp5OKpHl+dFsy5SJARuMeeQRdTi9kmayzsLAf5FzIRuzAXs4RXd3gPjIXBGOoBlfc
+	 gAe+SkznHJoqQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jingyi Wang <jingyi.wang@oss.qualcomm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Leo Yan <leo.yan@arm.com>,
+	Tingwei Zhang <tingwei.zhang@oss.qualcomm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>,
+	Jie Gan <jie.gan@oss.qualcomm.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: (subset) [PATCH 0/4] Fix the TraceNoC probe issue on QCOM platform
+Date: Fri,  4 Dec 2026 17:36:10 -0600
+Message-ID: <179642739288.1649732.4961249508707856828.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
+References: <20261118-fix-tracenoc-probe-v1-0-0298dc5f05ac@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_151404_592207_59E9C03D 
-X-CRM114-Status: GOOD (  17.09  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,49 +82,33 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 08:17:31PM +0200, Tomer Maimon wrote:
-> Hi William,
->
-> Sorry for the late reply, and thanks for updating the patch.
-> What workflow are you looking to enable with kexec on NPCM7xx? It
-> would help to understand where a normal reboot isn't sufficient.
 
-The primary use case is kdump. Even for crash dumps, kexec -p goes
-through machine_kexec_prepare(), which fails with -EINVAL on SMP ARM
-platforms that do not implement CPU hotplug callbacks. A normal reboot
-loses the crashed kernel's memory state instead of letting a crash
-kernel boot and save a vmcore.
+On Wed, 18 Nov 2026 15:01:42 +0800, Jie Gan wrote:
+> The traceNoC (Trace Network-On-Chip) node on kaanapali, sm8750 and glymur
+> is described with the "qcom,coresight-tnoc", "arm,primecell" compatible,
+> so the device is created on the AMBA bus. To bind an AMBA device, the bus
+> reads the peripheral and component ID registers (PID/CID) at the top of
+> the device's register block and matches them against the primecell ID.
+> On these platforms the Component ID returned by the hardware is
+> 0x00000000 instead of a valid AMBA Component ID, so the AMBA probe fails
+> and the traceNoC is left stuck in deferred probe indefinitely, leaving
+> its trace path unavailable.
+> 
+> [...]
 
-We don't need regular kexec over a normal reboot in production; kdump is
-the real motivation. Rather than resending the old v2 WFI stub (which
-leaves CPU1 stuck in kernel text and breaks CPU hotplug and full kexec),
-it turned out to be straightforward to hand CPU1 back to the boot ROM
-and make full kexec and CPU hotplug work properly.
+Applied, thanks!
 
-> Have you tested repeated CPU1 offline/online cycles and a kexec into a
-> second kernel that successfully brings CPU1 online?
+[1/4] dt-bindings: arm: coresight-tnoc: Allow arm,primecell-periphid
+      commit: 2709244c36f37b8ef01c592afb2736b6060e93ae
 
-Yes, I tested this v3 patch on an NPCM730 board running Linux 7.3.6:
-
-- CPU1 offline/online: 20 cycles before kexec and 50 cycles after kexec,
-  with 0 failures. On each offline, SCRPAD transitioned to the boot ROM
-  parking address (0xffff0218) and CPU1 came back online cleanly. (An
-  earlier revision of the ROM-parking path also passed 200 cycles under
-  load.)
-- SMP kexec: loaded the same 7.3.6 kernel with live /sys/firmware/fdt
-  and initrd via kexec -l and ran kexec -e. The second kernel booted
-  cleanly with both CPUs online ("smp: Brought up 1 node, 2 CPUs") and
-  then passed the 50 post-kexec CPU1 hotplug cycles.
-- kdump: loaded a crash kernel with kexec -p, triggered a panic via
-  sysrq, and captured a vmcore cleanly.
-
-Thanks,
-William
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
 
