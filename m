@@ -2,108 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE10606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3DC606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yug/7fZy;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AMmUb5CN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EUi73dxv;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Cy3BPXE6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PH6tmJdK9rGURguUWg394TeeLGGVc2HCAaMjcynEdzs=; b=Yug/7fZy8SZPFm
-	GiST+L8QNyCCQxIbobZqqam5DTNh2ifVpxW0MqoOMsfhqvUAxjksSek5com3UjgTTlusTYYF/xlfG
-	yww4fWWEmZCt4R1X1+WGq31jN8P0SUB3aj7IldoiHncvscSZYZx2NjeiAzzhpvuKX30m5gibIx9jQ
-	9AEKMR3w9QrYT1+qbrNIyJvkpET6U5SBb/FO3LCZktb+bvYXbfavsMlfaOQoOkzT3yLzno3Db08Ty
-	5QGIXnUHoDjtC5UZuSLn4LYFOidrefiz8wcAWGtlsFCGrBkxXMtkDBI2rSU5nMFGjJwxDxLPZibiz
-	u66C8a4jz4gKOjpabIBA==;
+	List-Owner; bh=Ko8lvx9iBpSZmP0j38SKozzd9w2AQptPse2OS8afBgI=; b=EUi73dxvXDNFU0
+	nUVLdEp+PTKLIxYhnqVpHyoEhTMAlrAkM8rqFoSgnMwLoP9B1GecmY801kAYrIqm210OPIdjcLwi7
+	ZnkYHKd9ihUMgiWTwurIybciBYkaKnmjQ6Qbq3m3MqWJwFFcYkln+GmyvaliqNadutf3Wbj328JsS
+	RmvLVtzYVm5XQgEsWmN7NWddgdsRgTG9oG8CBMaIEO1J0gXuMybGr55EvLAdUUGHeb/m/3Jz7Vj42
+	5VStG4ZpPcxochgT3hfruOBTjDVcAGXfuewjq7Rum02oUMk30TnqEIOB5lVqCEA0FBQJz4kjJB5gz
+	SSItYW+1+oaFihU6rGBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQpk-0000000029M-3p0H;
-	Fri, 04 Dec 2026 10:48:11 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xZQqx-000000002Ld-3QS5;
+	Fri, 04 Dec 2026 10:49:23 +0000
+Received: from out-167.mta1.migadu.com ([2001:41d0:203:375::a7] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQpg-0000000027x-3TX4
+	id 1xZQqv-000000002KV-29dJ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 10:48:07 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-48e47347279so542007f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 02:48:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796381283; x=1796986083; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PH6tmJdK9rGURguUWg394TeeLGGVc2HCAaMjcynEdzs=;
-        b=AMmUb5CNlrEO2DU2euY388sw/V9fFb4JCAVvhKpw7zZPXLyGkJ4xyQmZKVKArxbXV5
-         bctKC9GCXye9YPq2/PhxaDpLK3FrP4RWkT1Fv9cU9DnzF/8gr3e6CAl0iEn965auwpe/
-         GMWl4wQ3DMF9c/dWe1Hbkvk6n7y063bLs3JVeKLoQRM844AFW3S5lqaw6dHTJvgxhn2c
-         m73lc1dnGxZa6CyEenJ0/Dl52qu7iJS/DkuDNC9PtuZXuciB2aRAtPEAThNDJtaPlbrI
-         +mD4rhlX1wZE0CtQ0NwBmTfxGsvEhO42kaUqnNuk57k0fdFb9K3u3wUXXnqeRJEo082s
-         6iwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381283; x=1796986083;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PH6tmJdK9rGURguUWg394TeeLGGVc2HCAaMjcynEdzs=;
-        b=ZWXz59NulKuuFBLDr5Au2DaQ3JSt6tcNTMYEbD62ZUZoGUsPAln1Bl102UNkGZo5+x
-         I5sESlCpjWaOsUjfHzyYP/QuoMeH3cWXtQMW9M7PFcozj411tykkmbDKN/Lsszn9VCKc
-         Ofl7AySUbeGehcswbDlwFqDTq8T09CK58wF77SuF+A3R7HMMjZXjl03rhA5QAaji8nVf
-         Rwh7Id8Qdkb9fpaBnWgykj/hIf5hxQitXCnl0UEI1TKmAPV1JJBAnPUHc3fFBypUDN0u
-         GabN2Kl9D1AaO3G3Davs2aPjDAzgBdQCtLFrLOfh4GosUS3XaEqol+8kx8paSqj/G9Tn
-         9FCA==
-X-Forwarded-Encrypted: i=1; AL+hErFIR9X1nqXAUO52rvZ8fOA1gGG7Qq/wedmirxnTs5MFN/h4qiKY6mJx9ssxAUc80k0KLTu3M4q+BKVgGdZwCMU5@lists.infradead.org
-X-Gm-Message-State: APuU4Z967JmHrqGzbjnkXrkt76wBESe18JdtQl/+pkDzYuN+daaKHZC6
-	7ILIvM7bc5rtYdarWpG8vbV09PJMJzYs6b3x2qxX8K8AYqsIL9VwSPs695IycbDUcp4=
-X-Gm-Gg: AZFdTZfNsTL/tujJPHTtD3wOUrv1RoNq2UdBDWlDqU/+q8aV7ZJtCAnoxgopuN7KOJC
-	Ne3aU38HkU2v63PhG5BvIuoOfF/mh9LKVtmtt5f9+TnkloWNOxd18qBQTlRJk7ZI6tA2Pjn1o8S
-	a6HGmcrL5um4Nt7CisMFRNszaDTsy03jvO+FmOhiLnFTSziT61cmMZS0/6fcPSXe2IpBKghE16k
-	fsxeJAVW5H9+XyI5kHqDNbMGBlIx4JoFul2n39Qju+OLUXELMPE2PJAcv2LnsgzvDmPOITFlOZv
-	1Ce/U58a2pdGH5K9dCLbFYdnv/V3Id2o1skD9kksF6WeGZszmYeVVqHKJ/Vl5KeZRi9cpwA+FYk
-	mo6dg4OXUXVQEC9cJig8hlEzKdGIhAhqT63M+KodBIjEZefCBW4MHdGfiuaS/NSgm8N+Ph3g4Ou
-	wwxYQAHeQg55Fkqo1qRGHgwDQbbzDWIzbNXZHHbZbVlLW6oECyNkWRJBOcmDKA2aLX8rHNUr1PZ
-	MlDfQl7UBQa5vkEjEjX47aFf4BxZAenuBHR025fXwzm0aZ/8HxevSRaIqxZRI5VCoLvAPZcThsf
-	DiKthO+6Dcpo3EsmrpXkRPzMi4ssfr51ZKug5aHAUQv85eVVI/hbqdk/ZdtFzsdp7i1+seY5FOd
-	0bx8RbkgEiCvAHaUM
-X-Received: by 2002:a05:6000:2612:b0:4ab:c3f8:9f65 with SMTP id ffacd0b85a97d-4d1e86121d4mr3319564f8f.26.1796381283066;
-        Fri, 04 Dec 2026 02:48:03 -0800 (PST)
-Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d17435e11fsm4720069f8f.51.2026.12.04.02.48.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:48:02 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3 09/11] clk: imx: scu: Allow untainted use of driver_override
-Date: Fri,  4 Dec 2026 11:47:27 +0100
-Message-ID: <2c1764e0e6be26c67cb27cdea57a42072f45cd5a.1796376468.git.u.kleine-koenig@baylibre.com>
+	Fri, 04 Dec 2026 10:49:22 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=0r71yIMFELZ+bjucGw5kCmqL/DV7rnqeuA+oN1g9JRg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796381359; v=1; x=1796986159;
+ b=Cy3BPXE6tDboAmvlTCjZOSiqwaDrbZ94M+B5fo8DRV8oxjXWLaxb5tmdUfNIF1wj30oXv7sP
+ O9teuvYCDFlQzWH2OFM+q05gr/7T29ggOH3VIjhswkZebSHwacZJVe012Wdp8n3NKIc1LoJYXIf
+ 7qb9wtSnSR78eZKcmGR6ne44=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id e5479770fc74a4a5;
+	Fri, 04 Dec 2026 10:49:19 +0000
+X-Mizu-Trace-ID: e5479770fc74a4a5
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	James Clark <james.clark@linaro.org>,
+	Fuad Tabba <tabba@google.com>
+Subject: [PATCH 1/2] KVM: arm64: Don't copy the PMU registers between the host and hyp vCPU
+Date: Fri,  4 Dec 2026 10:49:10 +0000
+Message-ID: <20261204104911.2797512-2-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+In-Reply-To: <20261204104911.2797512-1-fuad.tabba@linux.dev>
+References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=866; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=Y6VOZUqTw+K0KBYZbH+gqEEZMnlfvl0Duc3lHhd/ogI=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppMRtuYD/NGb1kg64XUmP9m2CZyqucC4mQM9 OyYWiaprE6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaTAAKCRCPgPtYfRL+ Tn1PB/9y07dv6inIH0TwTyGxIkjsOhGBnQ8s8EEzVwbWE49pA0BZBs+QLcTyROE7yF3KujHoiXk fe7htYd77gzTz6cCMrCYilT9djCfghhZvzFmlCGtkk7MPGJFApnuPxcA6gMT7crNz+rukBGEn4f zP7Vss3MwjrV7ma2JhJ2/nJctF3cDuTw8PF8dcBbAOMVMDDYnnSWpXpVjEfaYPeq/cn5z219fZn POMvOOoFb93uYoMJumXNzlXgNMk+YRmGobdhsckvWy/ZuspPkc+mr6GlX71g3zOAGxmNu9CfLad j0cPM3tfdAtTpomGh51tc1EHynIdNCgmlUl8W9Fd7JDRFuVI
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_024806_157916_BDECD037 
-X-CRM114-Status: GOOD (  14.67  )
+X-CRM114-CacheID: sfid-20261204_024921_692317_747EFFFE 
+X-CRM114-Status: GOOD (  12.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,29 +92,56 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver makes use of device_set_driver_override and so should be
-allowed to match via that driver_override. Note that the .probe()
-function assumes that platform_data is set for the device to bind, so it
-can very likely allow root to oops the kernel. This is not a regression
-however.
+The host emulates the PMU of a non-protected guest in pKVM, and EL2
+doesn't access the guest's PMU registers in the hyp vCPU. Lazy state
+sync copies them anyway.
 
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Since commit 8ee90ca40b10c ("KVM: arm64: Pass the PMU events to the hyp
+vCPU of non-protected guests") the guest's counters count, and the perf
+overflow handler sets an overflowing counter's bit in the host's copy of
+PMOVSSET_EL0 before the host has synced the guest's state. The next sync
+overwrites it with the hyp vCPU's stale copy, so the guest takes no
+overflow interrupt, or takes it with the overflow bit clear.
+
+Leave the PMU registers out of the copy, like we do for the timer
+registers.
+
+Fixes: 734dc8c01c838 ("KVM: arm64: Implement lazy vCPU state sync for non-protected guests")
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- drivers/clk/imx/clk-scu.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/imx/clk-scu.c b/drivers/clk/imx/clk-scu.c
-index 0d034e206c6b..7622890d1124 100644
---- a/drivers/clk/imx/clk-scu.c
-+++ b/drivers/clk/imx/clk-scu.c
-@@ -626,6 +626,7 @@ static struct platform_driver imx_clk_scu_driver = {
- 		.name = "imx-scu-clk",
- 		.suppress_bind_attrs = true,
- 		.pm = &imx_clk_scu_pm_ops,
-+		.support_driver_override = true,
- 	},
- 	.probe = imx_clk_scu_probe,
- };
+diff --git a/arch/arm64/kvm/hyp/nvhe/hyp-main.c b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+index 0c023ee0cf42a..2d0401a94246b 100644
+--- a/arch/arm64/kvm/hyp/nvhe/hyp-main.c
++++ b/arch/arm64/kvm/hyp/nvhe/hyp-main.c
+@@ -627,7 +627,7 @@ static void __copy_vcpu_state(const struct kvm_vcpu *from_vcpu,
+ 	to_vcpu->arch.ctxt.fp_regs	= from_vcpu->arch.ctxt.fp_regs;
+ 
+ 	/*
+-	 * Copy the sysregs, but don't mess with the timer state which
++	 * Copy the sysregs, but don't mess with the timer and PMU state which
+ 	 * is directly handled by EL1 and is expected to be preserved.
+ 	 * enum vcpu_sysreg is sparse: VNCR-mapped registers take values
+ 	 * derived from their VNCR page offset, so the timer registers do
+@@ -640,6 +640,16 @@ static void __copy_vcpu_state(const struct kvm_vcpu *from_vcpu,
+ 		case CNTV_CTL_EL0:
+ 		case CNTP_CVAL_EL0:
+ 		case CNTP_CTL_EL0:
++		case PMCR_EL0:
++		case PMSELR_EL0:
++		case PMEVCNTR0_EL0 ... PMEVCNTR30_EL0:
++		case PMCCNTR_EL0:
++		case PMEVTYPER0_EL0 ... PMEVTYPER30_EL0:
++		case PMCCFILTR_EL0:
++		case PMCNTENSET_EL0:
++		case PMINTENSET_EL1:
++		case PMOVSSET_EL0:
++		case PMUSERENR_EL0:
+ 			continue;
+ 		}
+ 		to_vcpu->arch.ctxt.sys_regs[i] = from_vcpu->arch.ctxt.sys_regs[i];
 -- 
 2.47.3
 
