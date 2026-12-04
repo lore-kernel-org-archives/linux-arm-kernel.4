@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA361606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:08:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D41F606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:08:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YskQ3EC+;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EWggkElF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tBNXhl7/;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Et/3MeY8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Uorag8LR926WUddDcJuXFFJReErbubNSLxk26Lf9W+Y=; b=YskQ3EC+UX0+ci
-	HRlRPkMwDGSz9C8DNYb+fCMFCdqNnIPYkK7GbXbZ20XlowQUdHfih4OnymK2zS7l7WQbtQ1D18HAB
-	tGwlFekGQmcJLyr2VKlrbHRCDBt3oKPStURbx42D6QCAWeJHbUzl0AfG2UvWLkk3k7OqaraIfgiDk
-	OT8PhX0uj5C1Yn7GNwW3qkzWAAatDXhrLbSGTDYifROBUMAC2zw11bIXU/eGhYhKvAKI0lwJq7aeN
-	+6k0516mxqDlJU6vJ0i3R6pHjUUuOhAxcocuLGOfYxtbH/r0tOZ+tM3+jk/rM8AEns/ND6hzg2ymn
-	G8uNcA3pTFpJHl5Pcl4Q==;
+	List-Owner; bh=wCsy0Yyu4UPDssEaRPz625yoPhKHJoib15Axlfjm8HI=; b=tBNXhl7/NpLZnA
+	5N5iuV9TsNgCMm1gBPAUwI8NHv5nTQ2mfLs3asofc4BWbfkuffVhsumNfDOS5n+6VDcZSMYvlTA9q
+	U37QEoHxUyawu7FVvUrWMp3uubmS0VMVhF2V3rOXQMprKCgML/r9rVhzLgEwrk3UTaguMhl7rPyt6
+	ZAtquX9p8H0MzK6Ve84LHYJD6qVS4Uu4hMFa/Ome6cvBDzVFYs86+x4p5lE2qu3nXcY5ekI4ltzSn
+	yvDYyZBgq6umUNrJGjghj5HaMpx1rRNo4kRTYFlLxbE/VnnUwEJz21WnIqrscLbsZrQCl/ISAnGox
+	LMBDZOAnCRpEiIIFipdQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR9F-000000004aE-10DM;
-	Fri, 04 Dec 2026 11:08:17 +0000
+	id 1xZR9a-000000004pC-2IyE;
+	Fri, 04 Dec 2026 11:08:38 +0000
 Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR8l-000000004Mi-3jwY
+	id 1xZR9L-000000004dL-1R7e
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:07:50 +0000
+	Fri, 04 Dec 2026 11:08:29 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 401FF4E4185D;
-	Fri,  4 Dec 2026 11:07:46 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id B488B4E4185D;
+	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E2DCE6088A;
-	Fri,  4 Dec 2026 11:07:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6861111EA18ED;
-	Fri, 04 Dec 2026 12:07:35 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 81667603C4;
+	Fri,  4 Dec 2026 11:08:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C747411EA193F;
+	Fri, 04 Dec 2026 12:08:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382462; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796382498; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Uorag8LR926WUddDcJuXFFJReErbubNSLxk26Lf9W+Y=;
-	b=EWggkElF65/1tPNjummAkcf975EPXxgVixG6uhGnLrVYPs8GEwAsJBkNnVnksx5pevKNWf
-	4/1+plwe2zh+jwhr68Ln2vXXUC66q+J+iWz5wkHr/QiXWck++SmdteQSoYfZF7F+EUJhz3
-	fv/v2kzfvA7tWFjcbEkcUKiPg/T3H9yEJ0/4EH8+XytSCmHnOTCEfQIhgfYjNy21FQ850i
-	NjZ1/J63mFDIL8KzhW/KVDfq6534M5eOpNlyZ31u4VjgICwEANxuDJVx90JCG2zuhVNZ+K
-	5enSn8aEXwUTT3fhn3NTSmhX/P+lU7xkYALIHUPbmkToLEsLlYIn5q9W7pwgdw==
+	bh=wCsy0Yyu4UPDssEaRPz625yoPhKHJoib15Axlfjm8HI=;
+	b=Et/3MeY8QqRaYzGAAgUMPEqkuGvYdVFlJ2wAfXIheuLi+Pjb6ehrzAHOa/z/+jqCqMo+uC
+	Y044nUdeOSstwlD1F/XPsbQ72tgiM2QvK5HVg8t32de4VOwXa667zOdGVWioyLHG2urIIz
+	UH0SJTpwYl/z9WEhh98f00EeVsNaZPfnggQntacVC2umxfLjdMPozJB9C5vFizy1srFo3H
+	3BOtmD8M4GF3XGcds1yeBBpF5TO/Qp4QwMhyimqfgFR13lZWujMoAydZCNgM49xX0YIa6N
+	WGUTn+jTAlpqlQJR8sEJiCs672HF5w6HwKZlVCzLIVzA94U8B8AAzdQOXb8Sdg==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: davem@davemloft.net,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -80,9 +80,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Frank Wunderlich <frank.wunderlich@linux.dev>,
 	Pietro Ameruoso <p.ameruoso@live.it>,
 	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 08/12] net: phy: phy_mux: Add phy_mux_set_mac_managed_pm()
-Date: Fri,  4 Dec 2026 12:06:17 +0100
-Message-ID: <20261204110622.1106492-9-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 11/12] net: phy: mux: Add the mii-mux-auto driver
+Date: Fri,  4 Dec 2026 12:06:20 +0100
+Message-ID: <20261204110622.1106492-12-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
@@ -91,8 +91,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_030748_078560_EB7E7B33 
-X-CRM114-Status: GOOD (  12.90  )
+X-CRM114-CacheID: sfid-20261204_030824_726291_A3EDCC27 
+X-CRM114-Status: GOOD (  26.78  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,72 +112,205 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MAC drivers that deal with the suspend/resume of their PHY on their own
-say so with the mac_managed_pm flag, that ends-up being set on the PHY
-when the MAC connects to it.
+Add a driver for the simplest kind of mux, the ones that are switched by
+the hardware without any control from software, described with the
+mii-mux-auto binding.
 
-With a mux, the PHYs are attached by the mux and the parent only gets to
-see the PHY of the selected port. The flag is needed on all of them
-though, as they are all attached to the netdev.
+That's what we have on the Turris Omnia's WAN port, where the mux's
+select line is tied to the SFP cage's mod_def0 signal.
 
-Add a helper for the mux's parent to set the flag on all the PHYs behind
-the mux.
+There's not much to do in the driver: it registers the ports, and looks
+for the takes-precedence property to tell the core which port the
+hardware is going to switch to.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- drivers/net/phy/phy_mux.c | 15 +++++++++++++++
- include/linux/phy_mux.h   |  5 +++++
- 2 files changed, 20 insertions(+)
+ MAINTAINERS                        |  1 +
+ drivers/net/phy/Kconfig            |  2 +
+ drivers/net/phy/Makefile           |  1 +
+ drivers/net/phy/mux/Kconfig        | 18 ++++++
+ drivers/net/phy/mux/Makefile       |  3 +
+ drivers/net/phy/mux/mii_mux_auto.c | 99 ++++++++++++++++++++++++++++++
+ 6 files changed, 124 insertions(+)
+ create mode 100644 drivers/net/phy/mux/Kconfig
+ create mode 100644 drivers/net/phy/mux/Makefile
+ create mode 100644 drivers/net/phy/mux/mii_mux_auto.c
 
-diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
-index de3336970bd9..ed0bb8a3f429 100644
---- a/drivers/net/phy/phy_mux.c
-+++ b/drivers/net/phy/phy_mux.c
-@@ -413,6 +413,21 @@ void phy_mux_detach(struct phy_mux *mux)
- }
- EXPORT_SYMBOL_GPL(phy_mux_detach);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index b2b02a1dbd3a..59017b0f9f86 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -10086,6 +10086,7 @@ M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
++F:	drivers/net/phy/mux/
+ F:	drivers/net/phy/phy_mux.c
+ F:	include/linux/phy_mux.h
  
-+/**
-+ * phy_mux_set_mac_managed_pm() - Leave the PM of the PHYs to the MAC driver
-+ * @mux: The mux, attached
-+ */
-+void phy_mux_set_mac_managed_pm(struct phy_mux *mux)
-+{
-+	struct phy_mux_port *port;
-+	unsigned long id;
-+
-+	xa_for_each(&mux->ports, id, port)
-+		if (port->attached)
-+			port->phydev->mac_managed_pm = true;
-+}
-+EXPORT_SYMBOL_GPL(phy_mux_set_mac_managed_pm);
-+
- /**
-  * phy_mux_start() - Start selecting ports
-  * @mux: The mux, attached
-diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
-index 77cf389b8c77..00703371eea8 100644
---- a/include/linux/phy_mux.h
-+++ b/include/linux/phy_mux.h
-@@ -94,6 +94,7 @@ int fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
- void phy_mux_detach(struct phy_mux *mux);
- void phy_mux_start(struct phy_mux *mux);
- void phy_mux_stop(struct phy_mux *mux);
-+void phy_mux_set_mac_managed_pm(struct phy_mux *mux);
- struct fwnode_handle *
- fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode);
- struct phy_mux_port *phy_mux_get_sfp_port(struct phy_mux *mux);
-@@ -121,6 +122,10 @@ static inline void phy_mux_stop(struct phy_mux *mux)
- {
- }
+diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
+index d8a0131d2aa2..f6397dab2304 100644
+--- a/drivers/net/phy/Kconfig
++++ b/drivers/net/phy/Kconfig
+@@ -29,6 +29,8 @@ config PHY_MUX
+ 	  time. This adds the infrastructure to represent such multiplexers
+ 	  and to select which port carries the link.
  
-+static inline void phy_mux_set_mac_managed_pm(struct phy_mux *mux)
++source "drivers/net/phy/mux/Kconfig"
++
+ config SWPHY
+ 	bool
+ 
+diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
+index b3ec2933fec4..b26b34c93dbc 100644
+--- a/drivers/net/phy/Makefile
++++ b/drivers/net/phy/Makefile
+@@ -21,6 +21,7 @@ obj-$(CONFIG_PHYLINK)		+= phylink.o
+ obj-$(CONFIG_PHYLIB)		+= libphy.o
+ obj-$(CONFIG_PHYLIB)		+= mdio_devres.o
+ obj-$(CONFIG_PHY_PACKAGE)	+= phy_package.o
++obj-$(CONFIG_PHY_MUX)		+= mux/
+ 
+ obj-$(CONFIG_NETWORK_PHY_TIMESTAMPING) += mii_timestamper.o
+ 
+diff --git a/drivers/net/phy/mux/Kconfig b/drivers/net/phy/mux/Kconfig
+new file mode 100644
+index 000000000000..cbfd49fab2ea
+--- /dev/null
++++ b/drivers/net/phy/mux/Kconfig
+@@ -0,0 +1,18 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++if PHY_MUX
++
++config MII_MUX_AUTO
++	tristate "MII multiplexer switched by the hardware"
++	help
++	  Support for the two-port MII multiplexers that the hardware
++	  switches by itself, without any software control.
++
++	  This is typically found on combo ports, where a MAC is wired to
++	  either a PHY or an SFP cage depending on whether a module is
++	  plugged in the cage.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called mii_mux_auto.
++
++endif # PHY_MUX
+diff --git a/drivers/net/phy/mux/Makefile b/drivers/net/phy/mux/Makefile
+new file mode 100644
+index 000000000000..23e8c5029507
+--- /dev/null
++++ b/drivers/net/phy/mux/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++obj-$(CONFIG_MII_MUX_AUTO)	+= mii_mux_auto.o
+diff --git a/drivers/net/phy/mux/mii_mux_auto.c b/drivers/net/phy/mux/mii_mux_auto.c
+new file mode 100644
+index 000000000000..980cc2c242ba
+--- /dev/null
++++ b/drivers/net/phy/mux/mii_mux_auto.c
+@@ -0,0 +1,99 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <linux/module.h>
++#include <linux/phy_mux.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++
++static int mii_mux_auto_init_port(struct phy_mux_port *port,
++				  struct fwnode_handle *child)
 +{
++	port->has_precedence = fwnode_property_read_bool(child,
++							 "takes-precedence");
++
++	return 0;
 +}
 +
- static inline struct fwnode_handle *
- fwnode_phy_mux_find_sfp_port(const struct fwnode_handle *fwnode)
- {
++static int mii_mux_auto_check_ports(struct fwnode_handle *fwnode)
++{
++	struct fwnode_handle *child;
++	int n_sfp = 0, n_phy = 0, n_prec = 0, n_sfp_prec = 0;
++
++	fwnode_for_each_available_child_node(fwnode, child) {
++		if (fwnode_property_read_bool(child, "takes-precedence"))
++			n_prec++;
++
++		if (!fwnode_property_present(child, "sfp")) {
++			n_phy++;
++			continue;
++		}
++
++		n_sfp++;
++		if (fwnode_property_read_bool(child, "takes-precedence"))
++			n_sfp_prec++;
++	}
++
++	if (n_sfp != 1 || n_phy != 1 || n_prec != 1 || n_sfp_prec != 1)
++		return -EOPNOTSUPP;
++
++	return 0;
++}
++
++static int mii_mux_auto_probe(struct platform_device *pdev)
++{
++	struct fwnode_handle *fwnode = dev_fwnode(&pdev->dev);
++	struct phy_mux *mux;
++	int ret;
++
++	ret = mii_mux_auto_check_ports(fwnode);
++	if (ret)
++		return ret;
++
++	mux = phy_mux_alloc(&pdev->dev, 2);
++	if (IS_ERR(mux))
++		return PTR_ERR(mux);
++
++	ret = phy_mux_fwnode_add_ports(mux, fwnode, mii_mux_auto_init_port);
++	if (ret)
++		goto err_free;
++
++	ret = phy_mux_register(mux);
++	if (ret)
++		goto err_free;
++
++	platform_set_drvdata(pdev, mux);
++
++	return 0;
++
++err_free:
++	phy_mux_free(mux);
++	return ret;
++}
++
++static void mii_mux_auto_remove(struct platform_device *pdev)
++{
++	struct phy_mux *mux = platform_get_drvdata(pdev);
++
++	phy_mux_unregister(mux);
++	phy_mux_free(mux);
++}
++
++static const struct of_device_id mii_mux_auto_of_match[] = {
++	{ .compatible = "mii-mux-auto" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mii_mux_auto_of_match);
++
++static struct platform_driver mii_mux_auto_driver = {
++	.probe = mii_mux_auto_probe,
++	.remove = mii_mux_auto_remove,
++	.driver = {
++		.name = "mii-mux-auto",
++		.of_match_table = mii_mux_auto_of_match,
++	},
++};
++module_platform_driver(mii_mux_auto_driver);
++
++MODULE_DESCRIPTION("Ethernet MII multiplexer switched by the hardware");
++MODULE_AUTHOR("Maxime Chevallier <maxime.chevallier@bootlin.com>");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
