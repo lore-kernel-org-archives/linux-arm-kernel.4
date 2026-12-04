@@ -2,101 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61B5606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 04:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23EA606A692
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 04:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PvT9xktB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm2QWp1k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Km3EzzAQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=faMdPR9y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=; b=PvT9xktBXM5u0z
-	JM2gfQ6gNWF7yF2c7rBrxowiA8hvJjQKCyiH3NNWYT0gUrkw+ptFM3dP2ob1Y2IEh2I7AFBY5N/Pu
-	q5WTtJI7bBAsd8efp567pm5UH9ElZOSB/Y12a24KSGZ/t+XyXm/HCmUEP0MjbeXMBKcqDmwAfUACg
-	a7V0ohPRGa62Uy7BCX7xCy57cscacOtcm/OLWVtdQu9A41CHPtpv+IP2Zs/oxpak9Rhhog9kY9a47
-	P+9eR+1VqgwDMnITbyPwnY3/gwU3xf7r04nsl2cx1VBDKH7/pP4i6MNN6e5eevHH7Xl+knJNyofIJ
-	xIhW7Ga/oLfujSmcGX7w==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DjEuj3UnnxAgFayDPBXqVh02BNUtrbEc4arycGcyMn0=; b=Km3EzzAQRgY3Hl/Tm1tcnxtf3v
+	HUuqSa3DxMuVjrVnAYErNULiMaWRUTZ4EYNkmWeXhcjA68LlJTEJRa0c1If9/vnEYnPFt9TfnQGTY
+	UCjrWPSg+9B0xMO4cuF9jgPqJDrCyyWUuR2P26KWvifnJFlnpk67a5K4CrJXFS9kUOTivhfo6Pbns
+	lDVeMBhKXwhhSyebH4yAxRSO3MjzlN/F+abLiT3Twgipcbf1LkPtBthU7lwJt/eK8QRkCqEVYmGec
+	Y/zqOnjtzDpFmzAja6AxvH8gZiZvaZy+BsEVZg1zAkAZ9s6NfmY2ZyJQ+XLnc5UkGVRgtHRy9cf6e
+	eUTfYL8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZKiK-0000000Gazg-3p69;
-	Fri, 04 Dec 2026 04:16:05 +0000
+	id 1xZKQr-0000000GZU6-3WCf;
+	Fri, 04 Dec 2026 03:58:01 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZKiE-0000000GazG-3ADB
+	id 1xZKQq-0000000GZTm-369m
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 04:15:58 +0000
+	Fri, 04 Dec 2026 03:58:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E1D94605FD;
-	Fri,  4 Dec 2026 04:15:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1808D1F000C2;
-	Fri,  4 Dec 2026 04:15:52 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D6A816258A;
+	Fri,  4 Dec 2026 03:57:59 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796356679;
+	b=MjmSaiP4LeywD5FNdHeIbtug1rQ4LxTHXmbuZTeSkHQM0+qhoY4HUs9IsCcdXQpfD7vX
+	 JSKmzoXUWzjeyRprwxws5P4Im9y6DUFGZn2tD3cx8uVcc1a7gDIm7YddiZNb/MWWGiAc2
+	 xuPIlHk9Hz+sE8srUpD75gcOna7Nk5gdj5vwjagqhkr2ANzFfM2wgTkqCGIrsNGy4q5kv
+	 Sc+5XNqWVUHDZ8/x1VjUuoR7CRDDTgwtftZNTb13NDI+ZZApAbXy1jQgjJP5hrNipGD4k
+	 QCMSAUS+HpSzp36JaCw+Cl5PMXVBMFgDB0dFSHUh7ajwofx39QwlYwKFXZq5pLAbDcw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796356679;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DjEuj3UnnxAgFayDPBXqVh02BNUtrbEc4arycGcyMn0=;
+	b=DbZGhvi2A/ZzoVlpekJ7feXLtz/5DhBs97d8QSeaXQB7XwSy7oMwdNVPnqvcXf9mPeDJ
+	 CC4Znv682Dl6psEC0oIROG02H1Duuw87sa9GttdWPqYiXnx5ukPs9EpEbGdGrR9Cn5VMa
+	 utQsovknEkWU/Uvk9YlHU9XYsTZmzWsxnCe2Uxn2lCtE7zMihcxbt5r4GUR68e9f7cBuU
+	 i+a4ypA1nJ85lA9sEsCcyVjWSO8LPmTz9IAzxSDxhUZ2ZpaXRNxNPoVooZ4N93sLL4LmR
+	 IhjOAnckoEBmXvx5vkGYU/jlzt/Gz5MTf4pwMcEJqg8LrI+nUkk3K1n98a1XO3ejT2A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 92D511F000CE;
+	Fri,  4 Dec 2026 03:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796357757;
-	bh=nH1fYq9KOpv+/NRLdV1/jzct92LNZx3GKk3gLWnTb6Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lm2QWp1ke/qxV9ct1umQ0YVbA2krv84l3FKwziixLiuFz4kZUVEz7Uq2VzJkResz2
-	 wIMXODthi6C1+854xHJ0bkeK0AsHWPQIEwA50R59wRKBI/K7MJRK2h1OjcI55UZR07
-	 sRRgBSmMhtRE3EqHYjp77f/fFyBGvfhjBttRsK1S8sfairyRJvW6Y1AuiGmw+eXgjb
-	 RO8zJL1eOzMXOUP6v4HwhJUv3qCf9JYTEEfAe54CiqY3OLOlZRzrnaCExRkgOe2tly
-	 +5feA+Jbf4vIAfb/03+Q8brC8y9PFZ2fSuNBTWCveZjc5dPozuoNcjduwOnmbiQ1VN
-	 rZQi9fieASUrQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@arm.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Alexandre Ghiti <alexghiti@rivosinc.com>,
-	Andrew Jones <ajones@ventanamicro.com>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
-	Atish Patra <atishp@rivosinc.com>,
-	Changbin Du <changbin.du@huawei.com>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	John Garry <john.g.garry@oracle.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kajol Jain <kjain@linux.ibm.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Leo Yan <leo.yan@linaro.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mike Leach <mike.leach@linaro.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paran Lee <p4ranlee@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Sandipan Das <sandipan.das@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	"Steinar H. Gunderson" <sesse@google.com>,
-	Suzuki Poulouse <suzuki.poulose@arm.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Will Deacon <will@kernel.org>,
-	Yang Jihong <yangjihong1@huawei.com>,
-	Yang Li <yang.lee@linux.alibaba.com>,
-	Yanteng Si <siyanteng@loongson.cn>,
-	bpf@vger.kernel.org,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
-Date: Thu,  3 Dec 2026 23:15:50 -0500
-Message-ID: <20261204041543.2574571-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120242-finite-impure-8f05@gregkh>
-References: <2026120242-finite-impure-8f05@gregkh>
+	s=k20260515; t=1796356679;
+	bh=DjEuj3UnnxAgFayDPBXqVh02BNUtrbEc4arycGcyMn0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=faMdPR9ywyUCwaLl2grj2n7d7/tu1uSqzXD05BZs5ZipHgx2wysj/cy2529l4Owt7
+	 1vG2MtQ5qxwaGbWATEPpMxSD387Ox7O+83uzTtaNRfPBBYZUwnxoud/M/QIk6WCY81
+	 ArnQkhxumLqzhM225dx9I9TW0zrojZTlmy2broAHXi9G3FPHa+vXawYIAL+ef0KqSN
+	 HmoPESUWs/mNf+vrBBeUxrWY7UB9Iybn3kEcCYHBDgk0FrAuCWSH7Q6f4eZ+t7/45a
+	 13HSz5z7M9xKBicF+ANwYbCJJ7+b7qj/hYilq9f4kgkJx9JbDiqbye5J75QSt9HOep
+	 /vMJloa3mLV9A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1EE2E4D8D0;
+	Fri,  4 Dec 2026 03:57:58 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH net-next v8 0/3] Add Cortina Systems CS7542 network engine
+ support
+Date: Fri, 04 Dec 2026 06:57:56 +0300
+Message-Id: <20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33R3U7DIBQH8Fdpei0GKF9djPE9jBdwOGwY22rpm
+ i3L3l1aZ9bUxssTOD/+h3MpE/YRU7krLmWPY0yxa3NhHooSDrbdI4k+1yWnXDHGK+IEgaSl4AS
+ HA/YtDkTWwKR3oFFjmRs/ewzxNKOv5XShxdNQvv2cpKN7Rxgm83a3x69jfne4NTibkEDXNHHYF
+ Rat8miDchUYy6ngglsBlgXvuEKDWniUASaqwZTsHHhXPN3y1r9h0zlB15JREUqkrDwIoEwo+rJ
+ vbPx4zO89zwkPMQ1df57/Y2RzoP9GH1n2chaJBriX1Ny9mRv5kpCbBM+Ep2grUOgqLddEtSTUJ
+ lFNU+UUvtIcmfNrQiwJvUmITKAV3oBXGNifQeSd4JRtEjITFKiuQw3GMbcm1JLgm8S0HmuA1VR
+ isHVYE3pJbG9Ez39RWxWCdlCrJXG9Xr8B0IbaJ/ICAAA=
+X-Change-ID: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, 
+ Hans Ulli Kroll <ulli.kroll@googlemail.com>, 
+ Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Willem de Bruijn <willemb@google.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796356676; l=7176;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=uiEPYWzGodz/VoktOk/aC4O4ojqOg3FJ6JasruE6SCM=;
+ b=fksBkmiXA7Ltkbfqbez1HeqW4ZY+hYOYgmIg779kppS3MW6Ak3JgVOtYuYdTuz989eG9GXlYg
+ W+WrxfCtcVxDsB84MhcbLjwUrQaCGIRm4Q2r0bkDnshKgxLS95U/wDC
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,104 +120,148 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ian Rogers <irogers@google.com>
+Add the CS7542 CPU network datapath with phylink for three GMACs.
+Almond+ connects two GMACs to QCA8337 CPU ports handled by DSA.
 
-[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
+This series depends on the combined CS7542 global controls v6 series.
+The six prerequisite patches apply on the current net-next base. The consumer acquires the NI, FE, TM, SCH, QM, DMA and
+NI-XRAM reset controls exclusively. Board DTS
+support is separate. The verified 64 MiB no-map queue-manager reservation
+is required. NAND uses PIO; a separate SSP DMA consumer cannot run
+concurrently with the shared DMA reset domain.
 
-When iterating CPUs in a CPU map it is often desirable to skip the "any
-CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
+Use normal NAPI weight 64 and external-DDR QM/TM setup, with no module
+parameters. Support scatter-gather TX and multi-buffer RX, bounded
+initialization, tracked DMA ownership, shared NI register serialization
+and protective reset before freeing active mappings. No checksum/NAT
+offload or performance capability is added.
 
-Reviewed-by: James Clark <james.clark@arm.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
-Cc: Andrew Jones <ajones@ventanamicro.com>
-Cc: André Almeida <andrealmeid@igalia.com>
-Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Atish Patra <atishp@rivosinc.com>
-Cc: Changbin Du <changbin.du@huawei.com>
-Cc: Darren Hart <dvhart@infradead.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: John Garry <john.g.garry@oracle.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kajol Jain <kjain@linux.ibm.com>
-Cc: Kan Liang <kan.liang@linux.intel.com>
-Cc: Leo Yan <leo.yan@linaro.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Mike Leach <mike.leach@linaro.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Paran Lee <p4ranlee@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ravi Bangoria <ravi.bangoria@amd.com>
-Cc: Sandipan Das <sandipan.das@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>
-Cc: Steinar H. Gunderson <sesse@google.com>
-Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
-Cc: Thomas Gleixner <tglx@linutronix.de>
-Cc: Will Deacon <will@kernel.org>
-Cc: Yang Jihong <yangjihong1@huawei.com>
-Cc: Yang Li <yang.lee@linux.alibaba.com>
-Cc: Yanteng Si <siyanteng@loongson.cn>
-Cc: bpf@vger.kernel.org
-Cc: coresight@lists.linaro.org
-Cc: linux-arm-kernel@lists.infradead.org
-Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The port byte counters previously wrapped at 4 GiB on 32-bit ARM.
+Use the network core's 64-bit per-CPU totals and preserve the existing
+error and drop counters. Allow independent MAC addresses on each
+netdev. With PAUSE temporarily enabled for testing, QCA8337 PAUSE
+frames stopped transmission on both GMACs with different addresses.
+Cortina did not generate PAUSE frames under offered line-rate traffic
+or when NAPI stopped draining the RX ring, so this series leaves hardware
+flow control disabled.
+
+The driver exposes no MAC-level Wake-on-LAN support. The NI
+magic-packet comparator uses the
+shared MAC prefix and cannot follow arbitrary independent netdev MAC
+addresses. PHY-based wake support can be considered separately once
+the PHY capability and board wake path are verified.
+
+The driver compiles for ARM with warnings as errors. On Almond+ an
+OpenWrt RAM build exercised LAN1 over each of the two QCA8337 CPU
+ports with the standard two-byte QCA tag. Five two-packet ICMP
+exchanges succeeded while assigning and changing different MAC
+addresses for the two GMACs. RX/TX counters increased on the
+selected GMAC in each case. All MTD partitions were read-only and
+the watchdog returned to OpenWrt.
+
+Earlier combined-kernel Almond+ checks covered reset/probe/removal, LAN1
+protected-data transfers and automatic watchdog return to normal OpenWrt.
+Separate earlier fixtures checked 600 UDP echoes, 20 ICMPv6 replies and
+448 scatter-gather/jumbo frames. Protected-region hashes and flash layout
+matched; unrelated concurrent settings activity was excluded from any
+unchanged-settings claim. These observations predate the new retry/context
+fixes and are integration/functional checks, not throughput or offload
+results.
+
+Changes in v8:
+- Rebase onto current net-next (Willem de Bruijn).
+- Anchor MAINTAINERS independently of the global-controls entry.
+- Pick up Rob Herring's Reviewed-by on the unchanged binding.
+- Link to v7: https://patch.msgid.link/20261203-b4-cs7542-ethernet-v7-0-5d9a6ff7bc96@gmail.com
+
+Changes in v7:
+- Address Andrew Lunn's review. Simplify the FE return path and order
+  local declarations. Separate RX packet handling from the NAPI loop.
+- Allow independent MAC addresses, retain NVMEM probe deferral and
+  leave hardware pause disabled.
+- Link to v6: https://patch.msgid.link/20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com
+
+Changes in v6:
+- Keep zero-budget NAPI polling limited to TX completions.
+- Link to v5: https://lore.kernel.org/r/20261201-b4-cs7542-ethernet-v5-0-0c079f9c8b1b@gmail.com
+
+Changes in v5:
+- Use the network core's 64-bit per-CPU packet and byte totals.
+- Pack the MAC register value with get_unaligned_le32().
+- Update the global-controls dependency to v6.
+- Link to v4: https://lore.kernel.org/all/20261127-b4-cs7542-ethernet-v4-0-ea4d8cd6ef18@gmail.com/
+
+Changes in v4:
+- Bound DMA-owned RX head polling and defer retries with the IRQ masked.
+- Schedule NAPI with bottom halves disabled from process context.
+- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-ethernet-v3-0-5db5d372e1bd@gmail.com/
+
+Changes in v3:
+- Include FCS in RX buffer recycling and retry transient descriptor ownership.
+- Validate the shared MAC prefix and reject sibling-clobbering changes.
+- Drop the RESET_CONTROLLER select from the Ethernet consumer.
+- Rely on reset provider error propagation instead of redundant status reads.
+- Use bulk deassert on bring-up; preserve all protective assertions on teardown.
+- Link to v2: https://patch.msgid.link/20261125-b4-cs7542-ethernet-v2-0-d0ea3c6eb375@gmail.com
+
+Changes in v2:
+- Use the common parent provider and all seven exclusive reset lines;
+  remove the virtual reset child, duplicate provider and consumer hook.
+- Assert and verify every line without protective-assert rollback;
+  retain active DMA allocations on any error and deassert in reverse order.
+- Use rgmii-id in the binding example for switch-inserted RX/TX delays.
+- Remove module parameters and unused internal-buffer mode; retain the
+  previous default external-DDR initialization policy.
+- Use NAPI weight64, plain static MMIO helpers and goto-based open cleanup;
+  retain the lock-protected publication and stopping gates.
+- Serialize shared NI RMW and stop on the first scheduler command error.
+- Keep MAC preflight before hardware cleanup registration and preserve
+  a late NVMEM probe defer instead of replacing it with a random MAC.
+- Recycle bounded RX fragments also when the frame is dropped.
+- Poll already queued RX after open and retain safe closed-port TX reaping.
+- Review Sashiko 231860: existing NI/SCH/NAPI fixes address the older v1;
+  temporary BM initialization bypass clearing follows the vendor sequence.
+- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-ethernet-v1-0-fdb5e8c2d508@gmail.com/
+
 ---
- tools/lib/perf/include/perf/cpumap.h | 6 ++++++
- tools/perf/builtin-record.c          | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 network engine
+      net: cortina: Add CS7542 CPU network datapath
+      MAINTAINERS: Add CS7542 network engine support
 
-diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
-index e38d859a384d2..4e0e4c3533973 100644
---- a/tools/lib/perf/include/perf/cpumap.h
-+++ b/tools/lib/perf/include/perf/cpumap.h
-@@ -51,6 +51,12 @@ LIBPERF_API bool perf_cpu_map__has_any_cpu(const struct perf_cpu_map *map);
- 	     (idx) < perf_cpu_map__nr(cpus);			\
- 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
- 
-+#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
-+	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
-+	     (idx) < perf_cpu_map__nr(cpus);			\
-+	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
-+		if ((_cpu).cpu != -1)
-+
- #define perf_cpu_map__for_each_idx(idx, cpus)				\
- 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
- 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index ddaf38f92898f..30e57aae7f252 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3531,9 +3531,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
- 	if (cpu_map__is_dummy(cpus))
- 		return 0;
- 
--	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
--		if (cpu.cpu == -1)
--			continue;
-+	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
- 		/* Return ENODEV is input cpu is greater than max cpu */
- 		if ((unsigned long)cpu.cpu > mask->nbits)
- 			return -ENODEV;
--- 
-2.53.0
+ .../bindings/net/cortina,cs7542-ethernet.yaml      |  162 ++
+ MAINTAINERS                                        |    7 +
+ drivers/net/ethernet/cortina/Kconfig               |   13 +
+ drivers/net/ethernet/cortina/Makefile              |    3 +
+ drivers/net/ethernet/cortina/cs752x_fe.c           |  475 +++++
+ drivers/net/ethernet/cortina/cs752x_ne.c           | 1893 ++++++++++++++++++++
+ drivers/net/ethernet/cortina/cs752x_ne.h           |   13 +
+ drivers/net/ethernet/cortina/cs752x_sch_tm.c       |  688 +++++++
+ 8 files changed, 3254 insertions(+)
+---
+base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
+change-id: 20261123-b4-cs7542-ethernet-59c15dbc7e7e
+prerequisite-message-id: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+prerequisite-patch-id: 27fe25055bcadb3c3fbc8b6788f31c2fb791df38
+prerequisite-patch-id: ae69b5cca6f4604972300a89411bdca0ea19ab57
+prerequisite-patch-id: 55dc4f1e91fc85340c4422438225f50fdf636799
+prerequisite-patch-id: 66fccae72a8f951ac0ee182490e98543af29bd89
+prerequisite-patch-id: 7fbe9405265ef3d1ec62811415a46c0061afd7c8
+prerequisite-patch-id: 01ece2c91e080d5cae6af81944159373776484ca
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
 
 
