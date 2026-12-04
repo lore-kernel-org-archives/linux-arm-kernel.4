@@ -2,98 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82DE606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D8A606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CR1mCR7a;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yPtqCZrm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zpM+M8D3;
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=pWMaRvL9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=dgTEcFZyM6a44jCFPnbF/UssVd6JYO/i5Rghno3ZqYY=; b=CR1mCR7af7PepE111MgnXYVIiI
-	gJZWAzUR7np59DstBNF/chnf2NsbOgBW1A6Uh+iIsVHS+CDgswxJzFPumrTDvoEZwabTNJxS0mwVi
-	v9/E2rHb8D7GsN7SCRUlzLvkBiaY5Gd+oykY4nPu22544TwKNxbQ/4kicY1WMPCKNkFz4SQCUxVuT
-	5wGEubThRLuh3uTFoHjzrMPbYZmohf7loli49CbE604DNYAJdLY3jx8uKY495zFUwsLczm10Th8Sd
-	RMOvaTDygtRhHLe3bMfGg6lRH6hmTGl+PV0/NG/+N27eQxbNYwm6YWAdHO9Pgkt8urSqyQcfIh2gl
-	jt07qZLA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ugOgCRcheR0uocruH0DdjQ76ifFd2pK1AspyoN7iqgw=; b=zpM+M8D3Iokihd
+	9RqMxyPeB+D6EDqioPvJKBvFm50Z0olWzdoE7N+SwLiYqAWsdVE/ofl4OJoa4XM7MWrwNoxuyjXza
+	pswt/ER7ic+uZQog9bUszzA7GETdqrXZo79CsC2Iv4kPxF+wGMNACo4H+3SGg9ljDBnvMwzEs1VVt
+	FPAaegP7wUgqrV1J8OXQlCTeaf1T1q/pmPaIBMokqgs2GUYIBHxcnLfXM6um0Bc27fovt+J7tv69N
+	KX3j8fx20x54P2lRIXqDgt3levcfqoRhtmjJK8XF/2R6v/XteOVCApaNavSwHuPovqb4dAxAQib13
+	7uJ5TjNTr/Yk8ZJnTfRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTrR-00000000VoO-3sKb;
-	Fri, 04 Dec 2026 14:02:27 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xZTtN-00000000WMF-49fO;
+	Fri, 04 Dec 2026 14:04:05 +0000
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTpu-00000000VdF-1kX3
+	id 1xZTt6-00000000WJd-2GtD
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:00:43 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5436D1A1951;
-	Fri,  4 Dec 2026 14:00:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1A3A8603C4;
-	Fri,  4 Dec 2026 14:00:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3DEAC11EA180A;
-	Fri, 04 Dec 2026 15:00:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796392820; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=dgTEcFZyM6a44jCFPnbF/UssVd6JYO/i5Rghno3ZqYY=;
-	b=yPtqCZrmvPrlacpOzoCBOkWfKwlroa3z5PLpwAa5SBKhqeVKqw+9kBGh78lTXOiR95vxpw
-	vvKQ4U0oiquOZrkwc8VscL98J2+/DwL66GoYilk5xkHppxfw/l5GrfEhgZE8JkIB3Jl5f5
-	vi6VXVTE4PaWFMnprC8oIEP8GOsscFLwjAf7FCINAjQjsoyZm4fdQo2ELd4k5MvAuKok1F
-	h5QpL1X6aoh+m56yfJDyYJgrwC64xYJ76HwOs2fFYmW7pnG7XjNY7BbIXJ1RKM+dibrN/V
-	QLtP2swU1SooM5K7UeGD1HHpY3O5V0b9M7IWkmN64eDy+TQbGA5h3fI/uXsRgw==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Swapnil Kashinath Jakhade <sjakhade@cadence.com>
-Cc: "thomas.petazzoni@bootlin.com" <thomas.petazzoni@bootlin.com>,
- Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
- Dmitry Guzman <Dmitry.Guzman@mobileye.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- Milind Parab <mparab@cadence.com>
-Subject: Re: [PATCH v2 06/22] phy: torrent: fix `RX_DIAG_NQST_CTRL` register address
-Date: Fri, 04 Dec 2026 15:00:00 +0100
-Message-ID: <h4JgwitLRBSdcLppi-K_Xw@bootlin.com>
-In-Reply-To: <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-6-0b493387347b@bootlin.com>
- <DS0PR07MB11686704DF7F405A563D54C1FC54A2@DS0PR07MB11686.namprd07.prod.outlook.com>
+	Fri, 04 Dec 2026 14:03:55 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cnsVWjS2PbpCeapmq8d2T5/xDYUIvQZVgnRfjlxKv0cVYFUdz4L2qsLRa3uRbPEQVGKgdd+dNiDiiGj7Qb9m3esmDDT9oirzTD78LhcebmWBDgJrJ8s4v4v5P7laJTSyge5xxBn8PKRb3ANkBwUvQ88xAiS7OryfwdgTt7vzEUnTg2YU3A99hNXXlmVhgr3+1sVwYE1VHA87OqDIAgDPb5eXV0n6q3i8QcTpauqPLqwbskVVJqFAlmKi2UddzDkDJdtGIvJzGaHF5piEGeKVrSe/XuRU+oi/v3j4VmlggPj63p+caLatK9ainuWdsHmySfGadC/4Qr9oI99B9dKMhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ugOgCRcheR0uocruH0DdjQ76ifFd2pK1AspyoN7iqgw=;
+ b=FzVcIdEX+H0L0LAwgz4NhbqSiaZCkDD2lMJshieSEdCSovMn17e6Px/m/MmXqxXbepKXkwOqqWOv5q0rDg3y6O8OjXhEDq+KXsSwzZ5DoUyAli3EE1qBvGvdgnJHm7G9Q40HstMjV5PCdQnt7J6LIuRg41hc4gXLhgnprv9K2Nq+C7fIbahrtKstLFLAveiRf0JeFXzy+3k3JM8EocIf8Ii1mnVppjbe74ajeQnceYmDj8OoM7eW1FG/hhwDANJOqqgFDyOCftj3wRVrF9tIbolNJ4HJwKgsfHAJwoKs5xUTQZ9/ozNrXDCgzBXGet0xkh7SvVmg+pDDa+Whboj4ww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ugOgCRcheR0uocruH0DdjQ76ifFd2pK1AspyoN7iqgw=;
+ b=pWMaRvL9LdhIXhjNvsXTin2BfJPaxkGgkfMwUb2B2JzAKkz9kNXJ8SflcXSXDBi8XT9zXLO2QavakbQshcVnZf9ABAp7nhXFyG3y1m5OhTqs/eN6Au72EKopYhyxTK0NNBqpFvqiX0xHVoMgon8D8zoT+GURT1bWRZR3Z9CDY+PqEriTj5wAYDHr3OTkz2gHxBjFzI5tJCzXjkrU0krh6R5dBcbsbJgdgWEpYvLNbZDktN7kIDEmOzISqH9bATMLuv1G6dZJOidLpkEPM4jcPmSL7cJ7dOfssDnrairJONNJmmI6Zg7FufyVGgWpsbhSxY6zlO2WS67UkM6Ugl5fVw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by PH0PR08MB9862.namprd08.prod.outlook.com (2603:10b6:510:332::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 14:03:33 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 14:03:33 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Camelia Groza <camelia.groza@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
+Date: Fri,  4 Dec 2026 09:03:29 -0500
+Message-ID: <20261204140329.2269842-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axKPkV_IfO9WGtU8@lxl00025.wbi.nxp.com>
+References: 
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR03CA0439.namprd03.prod.outlook.com
+ (2603:10b6:610:10e::8) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|PH0PR08MB9862:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7852e9f8-7d3c-4cba-7d14-08df520f61b8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|6133799003|18002099003|22082099003|261026121527099003|10067099003|11063799006|56012099006|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: YbIAmGElWi/ed7mglJejL2IVo800S/VIeDkZFs11rMQ4Q23TdR6PDgC/ub4CnEy/ZlSEnjD4lZfMILnsmKeXVmKEt9rm07g6igxSjoW73Pd2tVgoZpa2YiS5sO4LS67QqHCVzItebzKmi5uJV4P1LC8YaWROizvV7TQzyaEdAut9VHWynlM+/Za+yLx2RO/Mw3vOIIw2Jpiv6rY7v8KiMgx66If1Ampfeb5bw6Vx5eC1gMsDenFzTbQSYv4ywJ3O2T8iPd2jduY3ZNISmN8SYvh6KO6JXeFkvBghVrSOSraa+e4mcZQhfX4Q/93AZkOzxFkgoMc5oQNFZ1v4STKj/XltJpOJBedgvuF48JyChWzeKvu8VEBps8WaGb9C1bsQ6UUl/E7eo/Xz0QmOAWmmwsR58TFl/Pf3kmwhqniq9w5y/vb1zlKApmPegSuGkvHW9pk8USaQH1FHhw5LJc44LrKMFu4baJc4X+qY2odTNKgEfNPd3Io3CLeEInqOSW0dK3r4jf0paV5XYdWaidU1pD6rrr1/7j5u9T4a9lcJrDI3Kt6XPw/bXoWzjBbmLcQka6Xs7G7IeeErWoMoP10428DWwO36vFQuo+q+JgRIuE7XCsHT777fK0tCncYl0+ZnTQ2OjkRG8IsWKEfDMf3I1vguVu5hRqSpt5oF25233wQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(6133799003)(18002099003)(22082099003)(261026121527099003)(10067099003)(11063799006)(56012099006)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?B5pFoNpjcCvSBzut8ZEkMNzdPLkpC20rPcDtHdihJ0H6G5YyMn1/07bs0XCl?=
+ =?us-ascii?Q?kIgT5qvVtWa/IPtCZabMZb0hPq8pAZMeR0qDdZY3EIvZq60VYw4DAHbaK7OF?=
+ =?us-ascii?Q?6oa8E+C3RQrMwoFXIBIIpVCQseU/9ByXb9wyyy6Ci2XPLfRgd5YH9FSOxUb6?=
+ =?us-ascii?Q?DZmirjt4ChcSajXLBLEsHjlAEUNETjUwjuEK8Nbl8nmlmtulkr5eBZMcRSoh?=
+ =?us-ascii?Q?D0kTewUPJ099IlwJeu+avXy35m+ff4A2IZy4zZ4dRUkfEL6wJJpwgU4llznj?=
+ =?us-ascii?Q?gvRA3yHIVF2TDVJYWSv/yafCtYqEHXNk4XUmT/MpLakODn/ddVvY0tLQM+wI?=
+ =?us-ascii?Q?1pWDn6bPUqu7idPDTiMfCzEfJG+cmiFsJtAaXqMoKThcFHbeLmnaDdWDKBGG?=
+ =?us-ascii?Q?ncfEWXvAdGKfRpn28ymVz0cn44ZiGzuv2A87e0OXIFk4uW8ADGPl9xys7ZGE?=
+ =?us-ascii?Q?3pdT0WDMkZMcEt12ty0fm1lDRv6ecBp19gEiGot8YmdLhfEVhl4GehlFlshd?=
+ =?us-ascii?Q?zqPTqn2yFn2VTVPctLCoh8fN5Fu8YDJkAlTvgowgZHWoW9gS5jujLA6jCIOi?=
+ =?us-ascii?Q?STFK42EVK456tRTyJbsNR9viEXf2m1V909I4doqRwWceke/jmceMC0SQZZEt?=
+ =?us-ascii?Q?a+HNDNF3wZXJTBTfox9+WZZMGpsTOCYB/MMUIhqUWkmlCWI4H162OHQDKRyz?=
+ =?us-ascii?Q?nu/cuq3iGYtBWFYexFp8/B/JF98aX5mtAF/0p75wSysQZZ1bD+9tWnscz9RU?=
+ =?us-ascii?Q?54FMMhTosYf+8+Z/lg2mClV0GlybqCKmM9yxdAd8oBKWMTEVEECRhFQkPmjm?=
+ =?us-ascii?Q?kQsicHuQOlmorv9W0zr3ki3rcogETUAvLWm7IudZY4/wDqjSq+PZmyoGjLaP?=
+ =?us-ascii?Q?mXGseVLUW/0Rds1RguCq3dj59d+rfXnPwQXuPXesdVi+dyCscwWJ0V+qfjsP?=
+ =?us-ascii?Q?6Ymy6YcBGvut2jGVDzex55Ac4Ui1ZuE4KOayE/v5AT7SUBESJ1H0e3HyOBB5?=
+ =?us-ascii?Q?+J6iNjU50QHZx4PoAPHPA5pgzzPDCBFKIdY0+VjQisaAkDZYpNyOVBl9T6JS?=
+ =?us-ascii?Q?7SPSsHDmll9TW32SfVnfQCkZabH7AhbPpGwzGjTHqiajPqivNa5ox4jfGPMR?=
+ =?us-ascii?Q?mk5B7ETzCVFA/z5P0FSEfgZAkaRy3jaz9qOZpGng1ZnjnyV5vP9puvMWKnFZ?=
+ =?us-ascii?Q?LUZQk/k870ECWeL4LiMKPU0EptSLfngbaiDIYEKveqGXFc2bOSq+aYis5oIa?=
+ =?us-ascii?Q?oft+TH4Icz3oVtcufXSmPbx3Mk/nGVtErIChch9XnYDNG/xchSTWqSwAHtwp?=
+ =?us-ascii?Q?lARrms49UBob4w0jmsOcd08lmt6ZXNV+HQ4Fo7AUiXQZO4ry8ePlxNTUdoiV?=
+ =?us-ascii?Q?WZObxBcDHfkObToWEmDqyMWkiXkQciSEytjP6WkEE/8pAst4Zrnl0fCGQ4KJ?=
+ =?us-ascii?Q?rHcvAu+kBTD/qVnqssYyqqCaEFNLcT6F//f3l4PxsQEqCsiDtRXFuKycEiBM?=
+ =?us-ascii?Q?Kp8tK1J72bLcRtDD9TbWgzMlo5gyCEwLkYIhEcic469wDj+NKEG04LVelH49?=
+ =?us-ascii?Q?W4iKHkd5Zuugc8+egDWMX2mhfKYvNlVdmJQEjXznjUeM3gVts5AGKd1T3Dx/?=
+ =?us-ascii?Q?728ean6eO+rXFGQ8Hpwzgxu4wxWTkkUFRG4+WD3BNFTes0GlqhjcNpPlFjcK?=
+ =?us-ascii?Q?q28F8ZvIz+YYtrRF4T+UHC4tbGwLODXbcgpJhO4Dkkk7noqJt5o0l/HtZhz2?=
+ =?us-ascii?Q?syHgPKs2Hg=3D=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7852e9f8-7d3c-4cba-7d14-08df520f61b8
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:03:33.0041
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HYZiK5uMZEzYGllWU+aFQpBNdmicXHZmkYqf/plpPzAFRlRYgmWtpUIzhOwbsp7SSHAgUNtxhPRHEHLXR8SRGhpNWigwXN6V28CE5/bBN40=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR08MB9862
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_060031_409226_4C7F077D 
-X-CRM114-Status: GOOD (  24.91  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261204_060352_883505_FEC1D213 
+X-CRM114-Status: GOOD (  18.38  )
+X-Spam-Score: -2.2 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,97 +141,78 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, December 4, 2026 at 12:50=E2=80=AFPM, Swapnil Kashinath Jakhade =
-wrote:
-> > From: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
-> >=20
-> > The address of register `RX_DIAG_NQST_CTRL` is defined as 0x01E5.
-> > According to the datasheet, the correct address is 0x01E6.
-> >=20
-> > Fix the register address value by replacing `0x01E5` with `0x01E6`.
-> >=20
->=20
-> Could you please clarify which datasheet is being referenced here? The ea=
-rlier register
-> offset is correct (as per cdn_sd0801_t16ffc_pmaspec_r130_v0.24.pdf) for t=
-he Torrent (SD0801)
-> PHY implemented on the T16FFC process node.
-> Register offsets may differ slightly across implementations based on diff=
-erent process nodes,
-> so, this may need a proper handling.
+Hi Vladimir,
 
-I have the following versions, provided by Mobileye:
- - cdn_sd0801_t5g_intgrguide_r130_v2.9.pdf (IP Rev: R130 - Doc Rev: V0.11,
-   June 01, 2023)
- - cdn_sd0801_t5g_pmaspec_r130_v0.14.pdf
+On Fri, Dec 04, 2026 at 12:35:23PM +0200, Vladimir Oltean wrote:
+> The fact is that I don't see how a zeroed FBPR could possibly fit your
+> symptoms.
 
-I have not checked, yet, with Dmitry Guzman why this fix was made;
-I'm going to ask him.
+You are right. I tested it on an LS1043A with a private pool (BPID 1)
+of 4096 dummy addresses. I rewrote one stored FBPR in DRAM through a
+non-cacheable mapping, then drained the pool, with EMCI masked in
+ERR_IER so its status stayed latched:
 
-Right after receiving your email, I checked on the J784S4XEVM
-(TSMC-16, rev 130). The address 0x050783CA (register offset 0x01E5)
-returns 0x0B98, which is the default value of RX_DIAG_NQST_CTRL.
+  FBPR rewrite                  zero addresses  EMCI  buffers lost
+  BP0-BP7 zeroed                8               no    0
+  BP0-BP7 and FBPR_BPA zeroed   0               yes   3200
+  BP0-BP7 and BPID zeroed       0               yes   2856
+  all 64 bytes zeroed           0               yes   2904
 
-So it looks like the previous address for RX_DIAG_NQST_CTRL was right
-I will drop that patch (at least in its current form) in v3.
+Each time, CEAR held the index of the FBPR I had rewritten. A zeroed
+FBPR drops the rest of the list and never yields zero addresses. The
+reproducer behind my commit message zeroed only BP0-BP7, which is the
+crafted case, so it does not support the field symptom. The BMan half
+of the patch has no basis, and I'll drop it.
 
-I tried to check the default values of the surrounding registers,
-but most of the expected values do not match. Was the
-RX_DIAG_DFE_AMP_TUNE_4 register dropped?
+> Did you ever reproduce this problem with the upstream driver
+> that you're patching?
 
-Do you know whether a more recent version of the user guide can be shared?
-I will ask Mobileye (again), but they previously said that it is the latest
-version they have for integrating the Torrent PHY in their SoC.
+We hit it with the upstream dpaa_eth driver (fsl_dpa). The oops was on
+v5.15.135. The NULL buffer log is from v6.6.52, after we added the
+check, which only drops and logs.
 
->=20
-> Thanks & regards,
-> Swapnil
->=20
-> > Fixes: 6bcf3cb30037 ("phy: cadence-torrent: Add support for PHY multili=
-nk
-> > configuration")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Dmitry Guzman <Dmitry.Guzman@mobileye.com>
-> > [Benjamin: Commit message reformulated]
-> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > ---
-> >  drivers/phy/cadence/phy-cadence-torrent.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c
-> > b/drivers/phy/cadence/phy-cadence-torrent.c
-> > index 42d60102c0f8..9b3ae73c4d78 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -217,7 +217,7 @@
-> >  #define RX_DIAG_DFE_AMP_TUNE_2		0x01E2U
-> >  #define RX_DIAG_DFE_AMP_TUNE_3		0x01E3U
-> >  #define RX_DIAG_REE_DAC_CTRL		0x01E4U
-> > -#define RX_DIAG_NQST_CTRL		0x01E5U
-> > +#define RX_DIAG_NQST_CTRL		0x01E6U
-> >  #define RX_DIAG_SIGDET_TUNE		0x01E8U
-> >  #define RX_DIAG_PI_RATE			0x01F4U
-> >  #define RX_DIAG_PI_CAP			0x01F5U
-> >=20
-> > --
-> > 2.56.1
->=20
->=20
+> You also didn't mention which interface was receiving traffic, and what
+> BPID it was using?
 
+mgmt/eth0, which is fm1-mac3 and the only DPAA interface on the board.
+Its bpids file reads 0.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> To me, the more mundane explanation that
+> someone is handing buffers with address 0 to bman_release() seems
+> infinitely more likely than such an accidental corruption.
 
+Releasing address 0 does reproduce the symptom, but not by any path I
+can match to the field log. One all-zero FD enqueued to mgmt/eth0's Rx
+error FQ gave:
 
+  fsl_dpaa_mac 1ae4000.ethernet mgmt: Err FD status = 0x00000000
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=590, status=0x4
 
+dpaa_fd_release() put address 0 into pool 0, and FMan received the next
+frame into it. But that path logs "Err FD status" first, mgmt/eth0's
+message level includes hw, and the field log has only the NULL buffer
+lines. An all-zero FD on a Tx FQ was dropped without releasing
+anything. I have not found what released the zero addresses on the
+failing boot.
+
+> Do you see the message below with the port under heavy traffic and the
+> patch attached?
+
+It does not appear to be traffic load dependent. Every hit came just
+after the port was brought up, and in the v6.6.52 log the first NULL
+buffer line is 1.2 s after link up.
+
+The field logs can't show EMCI, since bman_isr() clears it without
+printing it, so your patch would be worth having for that alone.
+
+Thanks,
+Anthony
 
