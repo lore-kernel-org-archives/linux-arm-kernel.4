@@ -2,56 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C4F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68EE606A337
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cjrjC6S1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCQgryPR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wYu0u9/6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h8uhEwG0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=klz0ua7T6gOS3jTSOaOt3eR/Zr0NsCWeM1Q/VVaJnPE=; b=cjrjC6S1b/mJt3
-	f5GKRPyk93FxHLRIUAlyxP224Cl7+0iBxQOioQSji6nuXSEmk8KZ2QqjT50JXh9GYdc60M7XBywB0
-	Lr00ixgXC21CqbLUeoZ2QC/wOfWdHrbThuvLTX+gupcEEVtAhvPMoCgihv2pNrloU1CX76AGIvsdx
-	yEfnpkrOdocPjL6n4hDuCnNGFx7LdbNV6qkF2ToClEJkmko/nuBRL0lbPSMSvb/On65eIEN/zBe78
-	UBu+cO650PHuhC7Eio7qa0nXViEAdXG0Kp7bVXdjKWTFKR/qukDFSR6woCh6Hu5O+gz24NCESbRmN
-	tmpCHTVroFCI7gf7juLg==;
+	List-Owner; bh=NCQTtxn/Sil4DrmbNSeKcCD6R/mM62YVDCQe+KaRvfk=; b=wYu0u9/6V3MVsd
+	ocWyM27O/fyYBwO2HSZ3Z+ppUReBQdCWjxHPN/4jM34jqZPisMcJ01fE6yL2Gr+oBbiZmX6QB8H8p
+	cfP8/Kmr05DQZdoK33oC2yJwRlvoMTDKRZ6RUcvZZaBfW1f9rKlUwlwC2yTTEHEx+8Lj+X72aS8MV
+	MtoNCw3ApFFh2qQ9LBdOfp+Yqlk+QV0PVNVuEyi2PSU9LkcgbZHGr9Zvx5p4mxrU1HDu3PulufUem
+	i3YNNDO1GUGYUWiqAvAs4fEajThIeae0xvMIdl5LVB1AgCDVmLipKpKZnSP8u0JEpEyzm9MWZbpcI
+	PSwHi3U//TGi7g2dEsNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUIK-00000000aWr-1kIW;
-	Fri, 04 Dec 2026 14:29:52 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZUIL-00000000aYa-1i7E;
+	Fri, 04 Dec 2026 14:29:53 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZUHU-00000000a4u-1rVS
+	id 1xZUHX-00000000a5I-3pEQ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:29:06 +0000
+	Fri, 04 Dec 2026 14:29:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3756040AD4
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 14:29:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2481F00933;
-	Fri,  4 Dec 2026 14:28:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A9235452E2
+	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 14:29:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7261F0092C;
+	Fri,  4 Dec 2026 14:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394540;
-	bh=klz0ua7T6gOS3jTSOaOt3eR/Zr0NsCWeM1Q/VVaJnPE=;
+	s=k20260515; t=1796394543;
+	bh=NCQTtxn/Sil4DrmbNSeKcCD6R/mM62YVDCQe+KaRvfk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=GCQgryPRCVkCejH0OsE0CQMiM6VvZpXV6/PNQa+lzEQjqh6VLAoWacpOWM9wZ8Dv9
-	 bqYBt62iKzCh/36r7I1WeCHXsJycfqYM7mLQLeRLPTHG+qgotge+6MtAyhD94JJR/y
-	 M8YFgNfAmZhK3c8T1bwp9jAO6neNbZc9N4BtjVECnongphCPhuWhhwgBuFpj+Gq6JS
-	 3BRcEbSZU/+NIRb1p0Az07nTEkLOWv0Z7tAvcr+3g2bZcXqvYGMZrTNOL1BBB3hz27
-	 4tj4hDXgcXHjbCIC/GhpFGZTXlRr7s5NmEd6pZB+kwmKhH52HKv4tLLFy/k1iyQvYG
-	 bGKbPCNli1xAw==
+	b=h8uhEwG0Q21AVdExbmwKYBitsoHDQVuJ2Z9TRs5HnJOu83/HQ1ezszd8vmZb7+f9k
+	 VJeeTyj726Agr+gGdkSE0ZAbIDoRFBW9OlYN3QOHvla1wKKnZGuR9JCPJ0iCy1bRfe
+	 U4s+TTGzPoMVwvbK78o2XJk5q2fqoCwpou/79dw57+hsvXmrZw2D65SpHRrgDptx2g
+	 r2qt3Eg3B7AZtJ+mR5alYeTNWi+oDfJlej2R3M/OshTYWyLOtU/AkXoN9zlbh5ltNU
+	 3x7q//RYIu2yYUmgG8SUlYKlzT9rHPYYT6mObXcwjA/znAt8euFgSTaBGOHuMKBA51
+	 KTUVmrWc7cC+g==
 From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 04 Dec 2026 15:28:50 +0100
-Subject: [PATCH v2 06/20] ARM: dts: ux500: Correct STUIB magnetometer
- supply names
+Date: Fri, 04 Dec 2026 15:28:52 +0100
+Subject: [PATCH v2 08/20] ARM: dts: ux500: Give DSI panels their unit
+ addresses
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-ux500-dts-after-powerdomains-v2-6-989e676de581@kernel.org>
+Message-Id: <20261204-ux500-dts-after-powerdomains-v2-8-989e676de581@kernel.org>
 References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 In-Reply-To: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
 To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -77,31 +77,84 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AK8974 driver and binding use avdd and dvdd for the analog and
-digital supplies. Name the STUIB supplies accordingly so the driver
-can request them. Found with CHECK_DTBS=1.
+The panel children have reg = <0> and must be named panel@0. This also
+allows the DSI controller schema to match them. Found with CHECK_DTBS=1.
 
-Fixes: df44ad87abcb ("ARM: ux500: add the sensors to the STUIB board")
+Fixes: f4bdfcc29a8b ("ARM: dts: Ux500: Add MCDE and Samsung display")
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- arch/arm/boot/dts/st/ste-href-stuib.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm/boot/dts/st/ste-href-stuib.dtsi          | 2 +-
+ arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi  | 2 +-
+ arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi  | 2 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts   | 2 +-
+ arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/arch/arm/boot/dts/st/ste-href-stuib.dtsi b/arch/arm/boot/dts/st/ste-href-stuib.dtsi
-index 729e7e1fbfa7..a7a7146980bd 100644
+index a7a7146980bd..09c8be0ad7ea 100644
 --- a/arch/arm/boot/dts/st/ste-href-stuib.dtsi
 +++ b/arch/arm/boot/dts/st/ste-href-stuib.dtsi
-@@ -91,8 +91,8 @@ ak8974@f {
- 				/* Magnetometer */
- 				compatible = "asahi-kasei,ak8974";
- 				reg = <0x0f>;
--				vdd-supply = <&ab8500_ldo_aux1_reg>;
--				vddio-supply = <&buck_vio18>;
-+				avdd-supply = <&ab8500_ldo_aux1_reg>;
-+				dvdd-supply = <&buck_vio18>;
- 				pinctrl-names = "default";
- 				pinctrl-0 = <&magneto_stuib_mode>;
- 				interrupt-parent = <&gpio1>;
+@@ -199,7 +199,7 @@ mcde@a0350000 {
+ 			status = "okay";
+ 
+ 			dsi@a0351000 {
+-				panel {
++				panel@0 {
+ 					compatible = "samsung,s6d16d0";
+ 					reg = <0>;
+ 					vdd1-supply = <&ab8500_ldo_aux1_reg>;
+diff --git a/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi b/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi
+index 391e69769941..fb9d796c77cc 100644
+--- a/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi
++++ b/arch/arm/boot/dts/st/ste-href-tvk1281618-r2.dtsi
+@@ -214,7 +214,7 @@ mcde@a0350000 {
+ 			status = "okay";
+ 
+ 			dsi@a0351000 {
+-				panel {
++				panel@0 {
+ 					compatible = "samsung,s6d16d0";
+ 					reg = <0>;
+ 					vdd1-supply = <&ab8500_ldo_aux1_reg>;
+diff --git a/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi b/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi
+index c5acb60c15c9..1764ddcdf08b 100644
+--- a/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi
++++ b/arch/arm/boot/dts/st/ste-href-tvk1281618-r3.dtsi
+@@ -156,7 +156,7 @@ mcde@a0350000 {
+ 			status = "okay";
+ 
+ 			dsi@a0351000 {
+-				panel {
++				panel@0 {
+ 					compatible = "sony,acx424akp";
+ 					reg = <0>;
+ 					vddi-supply = <&ab8500_ldo_aux1_reg>;
+diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
+index dad2844169b1..61023711f113 100644
+--- a/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
++++ b/arch/arm/boot/dts/st/ste-ux500-samsung-kyle.dts
+@@ -481,7 +481,7 @@ mcde@a0350000 {
+ 			pinctrl-0 = <&dsi_default_mode>;
+ 
+ 			dsi@a0351000 {
+-				panel {
++				panel@0 {
+ 					/*
+ 					 * NT35510-based Hydis HVA40WV1
+ 					 * Apparently some Kyle models can have a NT35512 fitted
+diff --git a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
+index 9aaf42014efe..a10710beff32 100644
+--- a/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
++++ b/arch/arm/boot/dts/st/ste-ux500-samsung-skomer.dts
+@@ -472,7 +472,7 @@ mcde@a0350000 {
+ 			pinctrl-0 = <&dsi_default_mode>;
+ 
+ 			dsi@a0351000 {
+-				panel {
++				panel@0 {
+ 					/* NT35510-based Hydis HVA40WV1 */
+ 					compatible = "hydis,hva40wv1", "novatek,nt35510";
+ 					reg = <0>;
 
 -- 
 2.56.1
