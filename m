@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116F7606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 02:23:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604D4606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 02:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QNydNWDl;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SsF5MnVz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kLz9onpw;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VsAN+yWb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,56 +14,60 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=0EPLCdpUrkGcBniwN5sHkgXVjsFGcjpznoG9c6KgL6s=; b=QNydNWDllJjAYHKUu/xfPATlWf
-	NCMmScRfH4HpolIW3x9NHRsKFRpwRRiu/ei/gM8V33X+6PWjXg7HpcvvK6haqHXawj0AlTPOoIgwp
-	SXGIXQB71Aku+SAcL84TAwH2rCqlBK55bOxzybG3tsKzIleZdN/XKafTwQDjMbv58ZtwBnMD799qR
-	u6dQRj877RHf8ATMovOCQVybJ0zllrM7Lp+pGVJ7b+4ac7Jc+H+eQb0kMAqwatA/vyN+hlcmfluQh
-	uo7gnq6B8RfzFxNAjj+OsSLwYDYKGRRCqtGH4aFBZ4IAyTSdw4wv1JJ8ruO8NA7G/roV9JymRUWbC
-	pi4dZJSg==;
+	bh=mioeZVAYAogO9WDsxwQZm6Okgl/EOfNPJEeEEt24TEY=; b=kLz9onpw+nxda5G90Qq7a2AizL
+	5TE9l1mlJpaqRAFh64ji+ytRkOnNwiwrbbjYtCf2yxQbyOPUGQSB1gLZPJIafucHa/j0LxttZ/Aeb
+	LlAr3uw/vYHaCtgauIFffuV8LgtPcN9HB7bJY74WB2bcwPAxB4WjSR3G5oGo9bq72UgulIkF0VA14
+	/OTXbwWstzuMoXloJWj3TQTA7ud3XDckUT1Ef8CT6q1w/7uQbmwHVIB+BB/6utBj1EXuAoNRUnSUS
+	gjJpaLOL1V6hPb6ptyuitxCMgq7gag6c11p7iTgh0AQJmw7IPNMRJxgLe3/g90luPpP/o3ERMq+Yg
+	MS+rhP1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZIwv-0000000GPei-3rz3;
-	Fri, 04 Dec 2026 02:23:01 +0000
+	id 1xZIze-0000000GPs3-2HXo;
+	Fri, 04 Dec 2026 02:25:50 +0000
 Received: from m16.mail.163.com ([117.135.210.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZIws-0000000GPe9-2HhZ
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 02:23:00 +0000
+	id 1xZIzL-0000000GPqS-0GY2;
+	Fri, 04 Dec 2026 02:25:38 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0E
-	PLCdpUrkGcBniwN5sHkgXVjsFGcjpznoG9c6KgL6s=; b=SsF5MnVz5nAQj44Foz
-	Oe1iy9kyN6yKKQM8oUY2XrILctXbu1vjHcArf3fxxSV2/RtaQ7EiuO3+DcQFQkrk
-	50Mc2G7zJ+pxE7P+O43YVHKE+DB+gO+wF3vILlTYNqbfkmfy0/8dsEqudwklaXdM
-	OG6e+Bn4yBbL6edrAkEpgycuU=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mi
+	oeZVAYAogO9WDsxwQZm6Okgl/EOfNPJEeEEt24TEY=; b=VsAN+yWbLsKwoun3a8
+	teTC60U+AvpioEAq02JlPsBtWCz4754h8EpHoyec0QnNNnx1AyVbSQQGdD7n1dgK
+	OMFPGJfCd5ZY4ocAieiXyXk61CMzp/vHjuS3IX42Hdp8mCs40wm2o60cNjeRP2Mc
+	4U1s+F/9yfHfCSn++zbQgGZ4c=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDXn6_yIxJrVTrWLw--.30462S2;
-	Fri, 04 Dec 2026 10:22:43 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3H3qAJBJrr8DtMA--.36588S2;
+	Fri, 04 Dec 2026 10:25:05 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: linux-hwmon@vger.kernel.org,
+To: Sandy Huang <hjc@rock-chips.com>,
+	=?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	Pengpeng Hou <hppiscas@163.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH] hwmon: (vexpress) use IS_ENABLED() for CONFIG_REGULATOR_VEXPRESS
-Date: Fri,  4 Dec 2026 10:22:40 +0800
-Message-ID: <179635096045.74470.14679551183623100373@163.com>
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] drm/rockchip: vop: use IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
+Date: Fri,  4 Dec 2026 10:25:01 +0800
+Message-ID: <179635110183.74470.16936220701661292951@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDXn6_yIxJrVTrWLw--.30462S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uFW5Zw4fGr4rWF4rZr4xWFg_yoW8urWfpa
-	93GayFka18Jr4xWan8KF4a9F45G3WrC348CF18Cw4FvF1Yy3sFqr4DKryUAryDJF4fGwsr
-	KrWUtw1FkFZxCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hNkLWsSI-NM2AAA3J
+X-CM-TRANSID: _____wD3H3qAJBJrr8DtMA--.36588S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr4rCr1fXw4xtr43Xw17GFg_yoW8Zr1Upa
+	1kA39Fqr48KFW7XrsrAFnI9r9aka90ya4xWFs7Gw1avF1xtFnrZ3WkGr98ZrZxXrWxAF4f
+	Z39rJ345AF47Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZ0eDUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gGIUWsSJIFzZwAA3+
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_182258_973428_A079A681 
-X-CRM114-Status: GOOD (  12.01  )
+X-CRM114-CacheID: sfid-20261203_182531_460792_987A5CD1 
+X-CRM114-Status: GOOD (  10.73  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,51 +88,50 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both the Versatile Express regulator and hwmon drivers match the voltage
-node. The hwmon driver is intended to expose voltage only when the
-regulator driver is not configured; its current guard still claims
-voltage when the regulator is modular.
+Rockchip VOP's eDP CRC callbacks return the unavailable result if
+Analogix DP is modular, even when VOP is itself in a module. The
+provider exports the start and stop interfaces.
 
-Use IS_ENABLED for the voltage attributes and match entry. The other
-hwmon sensors remain available.
+Use the same reachability test for both callbacks. Retain the existing
+output and chip checks.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 48ed88772446 ("hwmon: Versatile Express hwmon driver")
+Fixes: 6cca3869c598 ("drm/rockchip: Fix link error when CONFIG_DRM_ANALOGIX_DP undefined")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 The original patch was prepared with Gemini. Codex assisted with this
 review and revision (Assisted-by: gpt 5).
-Built vexpress-hwmon.o for arm64 with Clang 18 and W=1, with
-SENSORS_VEXPRESS=m and REGULATOR_VEXPRESS=m. The arm,vexpress-volt
-string was present before the change and absent afterwards;
-arm,vexpress-temp remained present. No board was used.
+Built rockchip_drm_vop.o for arm64 with Clang 18 and W=1, with
+DRM_ROCKCHIP=m and DRM_ANALOGIX_DP=m. The patched object references both
+Analogix CRC entry points; the original did not reference both. No
+display CRC was measured.
 
- drivers/hwmon/vexpress-hwmon.c | 4 ++--
+ drivers/gpu/drm/rockchip/rockchip_drm_vop.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hwmon/vexpress-hwmon.c b/drivers/hwmon/vexpress-hwmon.c
-index d38ac040eeee4ae529e034c86a17639e01c27a1f..a1da17c245712ca8aa6d148c98c31e850f6781c4 100644
---- a/drivers/hwmon/vexpress-hwmon.c
-+++ b/drivers/hwmon/vexpress-hwmon.c
-@@ -83,7 +83,7 @@ struct vexpress_hwmon_type {
- 	const struct attribute_group **attr_groups;
- };
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+index 69e72727da24f33ced4724b673babb594ab96d07..0860b189918a64a6a5eb1b00545caffbd14b53c6 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop.c
+@@ -32,7 +32,7 @@
+ #include <drm/drm_self_refresh_helper.h>
+ #include <drm/drm_vblank.h>
  
--#if !defined(CONFIG_REGULATOR_VEXPRESS)
-+#if !IS_ENABLED(CONFIG_REGULATOR_VEXPRESS)
- static DEVICE_ATTR(in1_label, 0444, vexpress_hwmon_label_show, NULL);
- static SENSOR_DEVICE_ATTR_RO(in1_input, vexpress_hwmon_u32, 1000);
- static struct attribute *vexpress_hwmon_attrs_volt[] = {
-@@ -181,7 +181,7 @@ static struct vexpress_hwmon_type vexpress_hwmon_energy = {
- };
+-#ifdef CONFIG_DRM_ANALOGIX_DP
++#if IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
+ #include <drm/bridge/analogix_dp.h>
+ #endif
  
- static const struct of_device_id vexpress_hwmon_of_match[] = {
--#if !defined(CONFIG_REGULATOR_VEXPRESS)
-+#if !IS_ENABLED(CONFIG_REGULATOR_VEXPRESS)
- 	{
- 		.compatible = "arm,vexpress-volt",
- 		.data = &vexpress_hwmon_volt,
+@@ -1669,7 +1669,7 @@ static struct drm_crtc_state *vop_crtc_create_state(struct drm_crtc *crtc)
+ 	return &crtc_state->base;
+ }
+ 
+-#ifdef CONFIG_DRM_ANALOGIX_DP
++#if IS_REACHABLE(CONFIG_DRM_ANALOGIX_DP)
+ static struct drm_connector *vop_get_edp_connector(struct vop *vop)
+ {
+ 	struct drm_connector *connector;
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
