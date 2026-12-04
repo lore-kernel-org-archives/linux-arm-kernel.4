@@ -2,77 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABC9606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A85606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:54:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VOXUiDhD;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=eIa3SdRe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UxzcV4LD;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=C0/TUuG8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rK8tGr7AzJYaFxuW5YxrS1hkWRNSWX+wGTJdp0qs1Kk=; b=VOXUiDhDOv7w9R
-	oC7XzBELLlZVvQCuQjfRO/BVdG+sJ79sI1h0DxULZ8jEyYorLjDgqCGSyo1lb9Ue08qYQJ5VRmHJY
-	dSJs1OeJby4QRUDm7FZmyzoqyPecLOFBd8yS+URveEG0f0tMGIhSfQzUgZEKz6HLK+0l2Moi/ekAE
-	x6i7TnYR9KLYvDrWFVtLXahDD/uzlVXXnJL9nODg7KQwtLDF9uLOkby3D39HrrgRiK64xNFxQ6YY1
-	KiKmy6EOzlJVJBtG+kjhIUAxvbxqhLS9PSE9uj7Kz/opHuD9tvJsD20Dkn0MQKRbX8sFmI/+p67bc
-	XkwJaGiVZYeAX3palmEQ==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=; b=UxzcV4LDlc7krADd6cZQ4RBeJZ
+	iCbWL/F3KwDk61WOHDNgVrgcV7tXyqGbVhd65knsulGJLlEhSH4QcwBZsxmD60Y4OmGnS/CvxsYv4
+	TXNfPem8/PtKxtZxlbLoctkNtm6LeZPzpqQpHvYfAc74uvZE0RAv6nOPQdeij14ASKDyVQvcx7IkU
+	3iqNiPTTpdF8JK2AbJQveM1f4IH5X+e6GU5xuWZyhk6Xu1HKrYG0YPk18PKR41lvvNP5WDra14Rwz
+	2MJkxuilZNRzuqGbdf8oTvCuZMlGYXwGXmtUov8fmdJDT6LHTeXfCTzc/j0olllnCIytbrHK64vPm
+	UOIDlEqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXSf-000000016ST-1Jcv;
-	Fri, 04 Dec 2026 17:52:45 +0000
-Received: from mx3.molgen.mpg.de ([141.14.17.11])
+	id 1xZXTq-000000016jI-0Kku;
+	Fri, 04 Dec 2026 17:53:58 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZXQe-000000016Lq-2kqy
+	id 1xZXR9-000000016NI-26DE
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:52:41 +0000
-Received: from abreu (ip-095-090-245-113.vkd79.pools.vodafone-ip.de [95.90.245.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 307B34C5B82709;
-	Fri, 04 Dec 2026 18:48:39 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	David Virag <virag.david003@gmail.com>,
-	Umer Uddin <umer.uddin@mentallysanemainliners.org>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH 2/3] watchdog: s3c2410_wdt: Add Exynos7885 support
-Date: Fri,  4 Dec 2026 18:48:11 +0100
-Message-ID: <20261204174814.453359-3-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
-References: <20261204174814.453359-1-pmenzel@molgen.mpg.de>
+	Fri, 04 Dec 2026 17:52:45 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso14053235e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 09:51:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796406669; x=1797011469; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
+        b=C0/TUuG85Jmu7tK1MbX85AGSqHquatqbKCbvq1h7xha5KnIzDskgS0yuh0zM/n4b/Q
+         VsLQkD0CyrNSDrLToC0yarS7SY2xPB15EtOno9+0TBVyfleQBmiANFnJofe6ihV6tjZb
+         NHd6lHdLAqZrQ6d6pFZobmgFRbERiH5Rn8d9lcfc1YKmFhZgv5a5ttEqXFFPCI9eFlO/
+         /13DwKr6lP25XIJkcOWv8sz51J0hWZ/5AfVjVSdRUHitzbMLPQ74uW+DK08YUSA6TJm0
+         3apQy+FoooP3+NRb6eD+JstOcNRBwbE5qFbwV1ZiujMZJZ+vf3hvlcz6Mp3Q4ZvAWllE
+         DziA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796406669; x=1797011469;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Ul1zyYswS5QqOG3Sx6wxnNUxzWH7hHHwR0FZZ1sMJs=;
+        b=ZAdDz71G7coAi4DcDFEDd80uE/b3OyXloKBBOQ9BHEJEPotaZGjn4RLDP8WHEmrkYY
+         QkOKd4UN7h0uokskrY7huezD6UXQOF7ijgVVBXMt+PH8CP5ljyfN1NHzgqNL9Yh++7ZI
+         S5t9Lug6La5reY7bLz1GRaMN8Jdr+xyXZidTcD5ydN77cQ/4wfA+8YrccZFkpT139fAq
+         jHMiLo5AjjobISS4cpYMMoJQZvK3wFlGUR3JWT7r+DyvtvI6LaDiBL0nGWy309vPHQ1B
+         LfMq87u6bTI1dGWdWulU25ZWGPYJYwrkfFDPB5aCCZyV/LjP8YgIdKBdfoXURJGxh5rP
+         cawQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlSCJDxNSZyRnjY4V793xB26uvHaWH9KfAYpCVm9X9Tv7x/td0pOpV5j4TLU8f0NgDbwmsdUiid1QNg0XwcY9x@lists.infradead.org
+X-Gm-Message-State: APuU4Z+PQEK7sAg09MPxM47p9SN7w9T1cZsYakad3JvTRPMXcwkhiF7k
+	Xg+QpfVLW9WEaH+TQXn7H+Y9Bj9QzwedJ753b+sxqLAtr4YrPZRs8VZsdDh88N1slx8=
+X-Gm-Gg: AZFdTZed85CkQINAl4Dkbi+P6Ko4wg18NXU5sQCIo+iRF10HSjb25C2tfgcXLsTnLvK
+	lHSRCTJsn8O0n3l8N3Ln3Kq+BTfc3CYFji74Bh9oKWYmFcM27u6fNulgqptstjaDDzcfqoDJwFz
+	AJSwN73NiHnzfR8+VKQaqMB4hoAPcgxLrSrbkA6pGwutbCw3KLoJ0Y7iyHIooeJhqs5fugHFGjX
+	mo3nFy9ObEF85rv6edoj4pIknXdGtbLVfD/8w0PZXgqWddnbU9UcV5ssC21ZzjXZi/4FB/r8GYu
+	3KyQkFcTmQG1FU7SBC4Dzrt3eMGSm/4pTOZJbGgCOF+yYz53NVuWMD6cTtz6jYYIs8BrxruDt2b
+	gcegplBPRh/QdHnUuwYgRKjl1sdKQOYTYsbqkCN2cQiXDPiMgGB3nGXjH2mPtjtmM9jho43MCUt
+	KvI8cMhWcBsq0majemAqkxbg9hwdyB9qfYAduyjiOndhyZAZ6kd2IdPxgb6b+DLepZrvZqkBRSp
+	3CuwnzN+N7sxei3yckyiReEIIw3kVrW24mJT8XeON+5b7mdP3yKXCOfDBUC9IOc1r2PtVVN6mdY
+	0oNZFitcEfq5hEwByaOb9aqRX4+qFMT/qHP2hFpg38O7VIE1u8iFckkMcoyZtc+qpBjsjZgyIgq
+	fpI8DA7Srr3fqYPAy
+X-Received: by 2002:a05:600c:b8d:b0:4a1:cfa7:e968 with SMTP id 5b1f17b1804b1-4bbeb8b8b6bmr55368415e9.21.1796406669723;
+        Fri, 04 Dec 2026 09:51:09 -0800 (PST)
+Received: from localhost (p200300f65f125a0859527fc260e5ded0.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:5952:7fc2:60e5:ded0])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbea285a26sm66136965e9.7.2026.12.04.09.51.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:51:09 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Sean Young <sean@mess.org>,
+	linux-pwm@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v1 0/2] pwm: bcm2835: Convert to waveform
+Date: Fri,  4 Dec 2026 18:50:57 +0100
+Message-ID: <cover.1796406346.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=764; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=nSNOGxh136bVYPq1Tk/O1QdRUWR/I3dIdRRZgF98B4A=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEv2Brc2jmYHmItmff76BkfGkCRwTo3N29LErz 0jpc/jjtQOJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxL9gQAKCRCPgPtYfRL+ ThjlB/0XO+Yx5JfZKFw6Cab6xr+9F81dZMa59BYDeYJ6b6gNmcHQc6Ao1V0QgoT1wVJTvYnb4VV DYIkvMnD7E92BRZKtdD9AcVG4m5Kg3WGOni6J42yhSPgDVwPLveNjTVtu64/zK/sLVXgArF2F0a e7IcsdUXapyRKwuN6rTPBSH+VaIWM8nhrayM/e3CZCbq/PfCP3YI0wbsWxQM6fQ7ihRnMgn6LJp KXJ0BzzDrPMtY0jl+wRv6fTPxiKes+TQJlGPrvty5N2DBoWw8Cc+zxQCmOEZ5Q7tj3WQRlIdbVa N27fQukx4AKq9FNIYHwei7Y14r1pA9ZqgEmkZHGRcQ5IJ9kB
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796406520; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=rK8tGr7AzJYaFxuW5YxrS1hkWRNSWX+wGTJdp0qs1Kk=; 
-	b=eIa3SdReL5RomhBQ0RK/ANqYgzdTwvbTsamO+u+MxPG6NFirsUvqOaOd0Oui1QXVbh/HFC9p7Dr+
-	d3yqK0nrYU/sdAWw2CV0vk3b/HkyjQqR9f6MqbKfHCUek829e9dXFRfx250D8xX7x+JGeDDbbHfoQB
-	k41CcWp/iYh+fng0z/l42ZN+3VQVsb0zI32Jj92NxFO5y2wZN+BjugoFRlgS6KVhoQQt7GWJ03ZqK5
-	ISApaenMs3q3NOlV+2v2Khk+NaDEi9lRB0X3765if4XeMAFykExILz7K+gGNl5TXZ4McC0rGtc31y0
-	9nOKQWAw4smsZxyRmylYTdCFpGhcOLHQ==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_095040_875311_99558920 
-X-CRM114-Status: GOOD (  13.80  )
-X-Spam-Note: SpamAssassin invocation failed
+X-CRM114-CacheID: sfid-20261204_095242_054020_A638C730 
+X-CRM114-Status: UNSURE (   8.96  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,77 +108,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The watchdog at 0x10060000 on the Exynos7885 is controlled through the
-same PMU registers as on Exynos7 (DISABLE_WDT 0x408, MASK_WDT_RESET
-0x40c, RST_STAT 0x404), but with bit 24 instead of 23. The values come
-from Samsung’s vendor kernel for the Galaxy Tab A 10.1 (2019), which
-uses its "samsung,exynos8-wdt" variant for this SoC (mask and reset
-status bit 24), and from that kernel’s log on the SM-T510:
+Hello,
 
-    s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:  ffffffff, MASK_WDT_RESET reg val: ffffffff
-    s3c2410-wdt 10060000.watchdog: DISABLE_WDT reg val:  feffffff, MASK_WDT_RESET reg val: feffffff
-    s3c2410-wdt 10060000.watchdog: Mask_wdt_reset set false done, mask = 0
+I have these patches sitting in my worktree for a while now. I didn't
+retest all the corner cases on hardware since I worked on the changes,
+but the behaviour was ok back then.
 
-Tested on the Samsung Galaxy Tab A 10.1 (2019, Wi-Fi, SM-T510) with
-`s3c2410_wdt.tmr_atboot=1 s3c2410_wdt.tmr_margin=60`: the driver
-probes, both PMU registers then read 0xfeffffff (bit 24 clear), and the
-timer is petted through /dev/watchdog:
+Maybe the waveform parts in the core will see more usage with this
+popular platform converted to it.
 
-    s3c2410-wdt 10060000.watchdog: starting watchdog timer
-    s3c2410-wdt 10060000.watchdog: watchdog active, reset enabled, irq disabled
+The nice side-effect of this conversion is that libpwm now works on the
+Raspberry Pi.
 
-After closing /dev/watchdog without the magic character ("watchdog did
-not stop!"), the SoC resets 60 s later. In the next boot, RST_STAT reads
-0x01000000 (bit 24), against 0x20000000 after a software reset.
+Testing and feedback very welcome.
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+Best regards
+Uwe
 
-Notes:
-    Prepared with Claude Code (claude-opus-5-5): vendor source lookup, the change, the commit message, the schema checks and the test runs on the SM-T510.
+Uwe Kleine-König (2):
+  pwm: bcm2835: Adapt register naming to BCM2835 manual
+  pwm: bcm2835: Convert to waveform
 
- drivers/watchdog/s3c2410_wdt.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/pwm/pwm-bcm2835.c | 242 +++++++++++++++++++++++++++++---------
+ 1 file changed, 184 insertions(+), 58 deletions(-)
 
-diff --git a/drivers/watchdog/s3c2410_wdt.c b/drivers/watchdog/s3c2410_wdt.c
-index ab04ae9374d25..67d4e55093b9b 100644
---- a/drivers/watchdog/s3c2410_wdt.c
-+++ b/drivers/watchdog/s3c2410_wdt.c
-@@ -259,6 +259,16 @@ static const struct s3c2410_wdt_variant drv_data_exynos7 = {
- 		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
- };
- 
-+static const struct s3c2410_wdt_variant drv_data_exynos7885 = {
-+	.disable_reg = EXYNOS5_WDT_DISABLE_REG_OFFSET,
-+	.mask_reset_reg = EXYNOS5_WDT_MASK_RESET_REG_OFFSET,
-+	.mask_bit = 24,
-+	.rst_stat_reg = EXYNOS5_RST_STAT_REG_OFFSET,
-+	.rst_stat_bit = 24,
-+	.quirks = QUIRK_HAS_WTCLRINT_REG | QUIRK_HAS_PMU_MASK_RESET |
-+		  QUIRK_HAS_PMU_RST_STAT | QUIRK_HAS_PMU_AUTO_DISABLE,
-+};
-+
- static const struct s3c2410_wdt_variant drv_data_exynos850_cl0 = {
- 	.mask_reset_reg = EXYNOS850_CLUSTER0_NONCPU_INT_EN,
- 	.mask_bit = 2,
-@@ -420,6 +430,8 @@ static const struct of_device_id s3c2410_wdt_match[] = {
- 	  .data = &drv_data_exynos5515 },
- 	{ .compatible = "samsung,exynos7-wdt",
- 	  .data = &drv_data_exynos7 },
-+	{ .compatible = "samsung,exynos7885-wdt",
-+	  .data = &drv_data_exynos7885 },
- 	{ .compatible = "samsung,exynos850-wdt",
- 	  .data = &drv_data_exynos850_cl0 },
- 	{ .compatible = "samsung,exynos8855-wdt",
+
+base-commit: d323c02b23e6fb5fa793da658ca11a50d9dfbee5
 -- 
-2.54.0
+2.47.3
 
 
