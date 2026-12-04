@@ -2,131 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F24BA606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 16:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA293606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 16:48:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G0q5twJm;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=glCcfvbg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3XhaqISA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4d5Anmlf;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=X2HCXpcN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=G0q5twJmb6zLr7
-	bbTSfksw5aqSyhaZaxaIayA1fgCyS/ahJxoFFfZXtsnO72h5Ku4w+adBZ+w9NviGs/AkfRDruCBx1
-	SvuQpv+t1UE2NOWVzQ6jEY7bk7Rm7KbbfjVraKL4hPBAR5jzjXZUlb5Eqr25AXPr9374NpdEdX1P1
-	Z/dFFkx7hh3eNeRWQ8gNZyT68Fqsvb+T7NUaW712rCalAl0+YwgvddqTPNQ7dTgGTQvgLWzMu3jr+
-	oIUJcSbX18fcYAkasR6tgPt+1AvYtNc5VUuPdaVFXTPerCH5w84w+oBaJGT6FCkJs5SAeYkaL5S8u
-	jCE/MNg2XuZxjs9k8ltA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DJPsfPd5AoOBrPh7iTjkCGJfKU1vBqpGKSD+r1ohZh4=; b=4d5AnmlfmEHs6y57+ZZ6yA/eQJ
+	HF5h+zN87uWqWjqskOf5OwDewrTEKIbS+G9Y/fzwuxyy/gHyUGZ+Un+zfh2bHXRJq0UKUevn4J4+W
+	vIjL81/qbHY6xNHL/imF3NMpmhENikV0sWMmdpNmHbGof23CcvlzPKFfqsBxGVSPCge4CKHJpDW2R
+	FSWDZh1C7Otwg9b7roQX9xDPcco+X4zFE8/6qrgqceYTbuoYWRxWoDigEGwroIfYhvJ+sF3ypVakO
+	38/TeLRAPxU3shAM186iwNOKw3t5QJqA0QCtYdS7zVGSWTE3wihhxc+ITRezZbQ+6ZhilWlMQbnRv
+	vuGjKsWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWRl-00000000yYn-3k3D;
-	Fri, 04 Dec 2026 16:47:46 +0000
-Received: from fout-b8-smtp.messagingengine.com ([202.12.124.151])
+	id 1xZWJU-00000000xNe-2hrO;
+	Fri, 04 Dec 2026 16:39:12 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWQR-00000000yQP-2NdY
+	id 1xZWJE-00000000xIv-1Y21
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 16:47:21 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 9D9C91D000E7
-	for <linux-arm-kernel@lists.infradead.org>; Fri,  4 Dec 2026 11:46:22 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 11:46:22 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796402774;
-	 x=1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=
-	glCcfvbgWK9pkZpfQGZmd8qBm0K0WiGtwlYnvsnI2ruTCZdONJI+9WECepJGviEh
-	XpBW26B6pYqMxqw+U1sSz1acOPM90+EaJ0IT49RCLNLg71eroW4dfRacpjXVI4dj
-	EFesARel025yvmMVsLxOZUIufPEtp9zzHAn18l9ns4QoXs7BacCCji3ixJa48SEY
-	qpRT5OuA/wYn96N37NwEZ9Lugp2HgpGsrlqDVfAW2L/WWqT7WRdX1zd/VmZ60KsU
-	M2XUXEdP3ycgmZ6B2/kVYekTe7ZSScXv5stqHDa/gHjG4Nz3KiIpDSW7DstIV5LU
-	Q00WYRKEgVjS55hRMINSbQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796402774; x=
-	1796489174; bh=YmoQmswqTZARNc6mWusSabw2PYstdBiB1OQNGmQIqLY=; b=3
-	XhaqISAhhOa5+Zbe0/pQujm+DuBacuwsfies3HmjKeGg2gydgjAizppBNUcS77SN
-	MwvRhVV7GvnuhJMpMcGMh3/cvFNh5ZDfI9HSDuy4nNEj21g/J3AcEGkfzXAXUThJ
-	uWAltdMCysPzlgIwuuQL1O740qs963ruQ1MbjKD53zGfsc7OLh6chZdzeXpKARaR
-	vwMxYywotswpAX6Oj2IeqNBzTpkdkoRQ4of6AfbFX/4ii013mNqrJQ7cIOKeXwu0
-	ZSWgPJLJkOSpZlOP7vVnYG/7HXuacbQePOf2vzEbi+HefvD/MKTdZSHVkTIFsasV
-	my3AVg8BnGjZgGnNU6q/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796402774; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:svYucf7XE0TDgnfGFhybrHQM9N3JT66YWclCis6QIlHRbxV
-	PdehNVOB9uh3sIIHtcAszN+4MyqZ4gOGcBJBY1GC3F+t6+MIcjC7lm9arCXMl9Oj
-	RWxwqBcV/+EPmAtBp5i1r6WeW/fOPwiN321B7QqVxBHqrDqS9M9gS/COxQp1JbtH
-	zAq9cnvhEnLvPYF2EweMf1KiF8wu2RkwiPO/lm3P1m47Db7Kuh/H0ZCPfJpfPJ8r
-	FLo99vMNJKDHr5YQmsHKkiCv0qfhX0YFA9wxBvmovm0DkyOR/xJA6kF5e+dsESzb
-	iVYul9E0lQVd0pRpunlzz85wHvkdetgXsaTrlJA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IqxMVMmlGCbhyK5fjvZM3AhXTKQHnbctSuUbdUwr9R0=:MIYNDC4l80rJS75nM9d/UB/3nh7kly8ql95mNmn3oao=;
-X-ME-Sender: <xms:UO4Sa01IF3IQYWYR3l8sYiymLPeQ8Ca1RZBhIMUmAdwGdNgZ9qCZAg>
-    <xme:UO4Sa57Kacc1SKA6W825nNyX35Tw1mWO0TO3UuQaQaLk1z-8RZZL-uwUhD2th7U-b
-    -6zqSVdCxiNGSD9Cr-UJMgCTdYdPoCBEoHgRkSXzdWfuGeOOSPMQOc7>
-X-ME-Proxy-Cause: dmFkZTGqJZ8H/l4w2xjGoub6aQlcGTkhj/cxi0KriJlJBGkRY58DtMbl1giFlhRS14EeJZ
-    vD0VTUIiYM5At7JltHjzCwO+vqdN/VGRV+qDnhEuMuJ9O7drQYCDk/kDMdybe058n1XTb6
-    VXn/yThkeLNKNiyzdmIquKQC1oaz+0bZUHP9XgCONloS4+MrACWzVe2o23SGp09mhNwmQl
-    Qfu1c68Q+CPx/o+KgozHL1UzaNW6+ySdwj8wafI+N+hdeHhB4o3WlhTyHmbhK6U6fZ7CRo
-    +hPiqQoGID9O10kzS7RzvU06dKu4NdbatNFrJB4WOkWCuaiuOBqxLuxsiduiFbqiWxZ2ou
-    cUbKDfEAJ9xirIrcWEDTJWmjNNer3rOfVlXug8RgLZV58LJ7O/erIZIk9fwshy0qTxomZx
-    7uWHZ1pHQ3DyoZk9UXc2v2wAOXRXLazj6LIC3glUbO4O981YbdTMdwLRgfX5FyDIYTDlm5
-    Cu5OBkk9lutKuqf1ifvfz5tveQw1/JRWDjZgTet5c8oVRfgUPKjGZ7O7LjTQRtciUUtZtf
-    wCYbjNureFwWt76keGV/O6fqpZwRL2709qqrLd6rFrxet2gLV8Da//N3EumombndgYbOhL
-    fabAvU9Hi3/wGVJidMkvk30lOCHQROt9JXFz24TBsolRl3J2YqyRFvE6ACiw
-X-ME-Proxy: <xmx:Uu4Sa4YJOrsjNTuYXjzUAQfCByyy98gDqVuixnDh1CSjXLfYa8oOaw>
-    <xmx:Uu4Sa8IN9XTEAT_NuZbsfvZO00N8OulhNQ_FabcNPQpKFmzo8Z0chQ>
-    <xmx:Uu4SaxpHKizqWJQJofKMeVg73SCA9-lVHBcndhR1CwDlJ2X94dB8Kg>
-    <xmx:Uu4Sa1A59EMEbq5A3LCK4RODnmsqF14rwMuShyieNgZIpl8lMTWmjQ>
-    <xmx:Vu4Sa-gdHsdsSJUGE_U0VipJK-AYcq_a_jHLl2p3oZa9pUe1ygOVyQnN>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1362932A0099; Fri,  4 Dec 2026 11:46:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Fri, 04 Dec 2026 16:39:10 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ImmcCnFffHupYHRqusndPZ7EVzKINHz3Z6k+lIFvESjLR5IfigP2VAvNQtdcmR5wz38PuPI3E8ajyV64K6MCA/hIxE95anvWAdCqPVGvFWKofV0AVul29ZXipRNGjLXUGWlZ4UaPq+3coECE4Z0AjzJR/nEY2yjQuBAobO79Dh3jmJkxMKdfDx7wqiQtooUJ4bp0I73aHV94fhMCCTsO41BGHyKxqdVYRrjyBO+VmncWzEXsEb/KT57L/s5c7YN0vM3UCfIz1vp+1T4jZ4foQts6bAL3tvoyO1Swi9Za2CpVu9rBL93zUZbIZvKkfoYIuYeU8r02KHXbVn7rK/2CZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DJPsfPd5AoOBrPh7iTjkCGJfKU1vBqpGKSD+r1ohZh4=;
+ b=HYCisZ4oYv/xvoDzNR84K48KW9jAV72Km8fPiY8bOt5lRVNCiVozYxxQmLRA/CECJ4+emuf/AdXdAay0kUWgsBCU6XXg6df3cnk6O4DrGpZi0S1FyaH3U7RT2LUhiE4y7cXWzE3Imt1wOLu29A4sc/SefMRQD2h99b02qjepI3X0dtu9DyqzSL+5J0CO0a5mSTZ7/ep1t1lwR+4JQPGZ0zSUgOSnhcda5zXpNZmjOTR258LjWptxRfn5930q+UagHFDblBAgmE9YuVHm5tbbGAHehmMzHKIIJNo20aFB0nUDKjqL8mx52nV1dvGKk5v56rgUNPYS4fxqV3y3fM+6KA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DJPsfPd5AoOBrPh7iTjkCGJfKU1vBqpGKSD+r1ohZh4=;
+ b=X2HCXpcN6vaMZaLSAFEyE/A9jAiuQrL6/ApeFn8J3yFzn/1ACBsG6n18CZH+QP3x17OxH29qGp+R/hjMRU2M7klIYaVSRgWZtNGhSgBDvfgl5bhADNbu7ziOqO+K2S9QIaaQWx2kDOZYpeeD0rR//VPm1LDK57Z+MCONcGK5cKMTihCBPrU24+6ocYDk2A1xXcdN+9bkpU5HDjg9mJP5nKCAkSUE2KJi7lYydzE8HLcopNbxS7pj5cAAxgOKzureXjSNJWtEO6Y+N30cGnmoWgb0XohNRqeMOEkmk2yblw4cEQ4DsrErzsbaQGxSQlwc4HZNtZw+FqWbuC7wGZIMOA==
+Received: from PAYP264CA0002.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:11e::7)
+ by DB9PR10MB7313.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:45c::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
+ 16:38:48 +0000
+Received: from MAD0EPF000008AC.eurprd04.prod.outlook.com
+ (2603:10a6:102:11e:cafe::3e) by PAYP264CA0002.outlook.office365.com
+ (2603:10a6:102:11e::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 16:38:48 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MAD0EPF000008AC.mail.protection.outlook.com (10.167.241.185) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Fri, 4 Dec 2026 16:38:47 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 17:39:53 +0100
+Received: from localhost (10.252.10.163) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 17:38:45 +0100
+From: Patrice Chotard <patrice.chotard@foss.st.com>
+Subject: [PATCH v8 0/5] Add boot phase tags for STMicroelectronics boards
+Date: Fri, 4 Dec 2026 17:38:27 +0100
+Message-ID: <20261204-upstream_uboot_properties-v8-0-d6d1e68661cc@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: ASOO244DLyLR
-Date: Fri, 04 Dec 2026 17:45:47 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Harry Bit" <idleassetsd@gmail.com>
-Cc: "Rob Herring" <robh@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Will Deacon" <will@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Linus Walleij" <linusw@kernel.org>, "Drew Fustini" <fustini@kernel.org>,
- "Lorenzo Pieralisi" <lpieralisi@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
- soc@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Tao Tang" <tangtao1634@phytium.com.cn>
-Message-Id: <ad074052-c482-4dab-9fa8-fcbec73de1a5@app.fastmail.com>
-In-Reply-To: <20261204155938.29156-1-idleassetsd@gmail.com>
-References: <20261204005905.29740-1-idleassetsd@gmail.com>
- <0791f7d3-67d7-4146-8f05-b70a7ece1a7f@app.fastmail.com>
- <20261204155938.29156-1-idleassetsd@gmail.com>
-Subject: Re: [PATCH v3 0/9] arm64: phytium: add minimal PE2204 SoC and Phytium Pi V2.1
- support
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIPsEmsC/43Q3WrDMAwF4Fcpvl6KJP+mV3uPMUpsK2suWgc7D
+ Rul7z63MNqREXZ5BPqO0EUUzgMXsdtcROZ5KEM61eBeNiIcutMHN0OsWRCQRkRqzmOZMnfH/dm
+ nNO3HnEbOUyUaIuXAg1ceg6j7Y+Z++Lzbb+81H4Yypfx1r5rxNv2POmMDDXhsUUqLwPK1T6Vsy
+ 7QN6Shu7kzPllqzqFrSOtX3xriOYWnJH8sAgluzZLUC+jaqngK7uLTUs9WuWapaVjMYo20w8Md
+ d+skiuWbpamk0tqU26q7XS8s8LIJVy9x+3xE5YKeixKVlH5Yms2bZajHaEBWpqKP/bV2v12+EX
+ CS6jAIAAA==
+X-Change-ID: 20251112-upstream_uboot_properties-22480b0b4b1c
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Maxime Coquelin
+	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>, Christoph Niedermaier
+	<cniedermaier@dh-electronics.com>, Marek Vasut <marex@denx.de>, Marek Vasut
+	<marex@nabladev.com>
+CC: <devicetree@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<kernel@dh-electronics.com>, Patrice Chotard <patrice.chotard@foss.st.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAD0EPF000008AC:EE_|DB9PR10MB7313:EE_
+X-MS-Office365-Filtering-Correlation-Id: 54d42911-8981-4150-5851-08df522511ef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261021123027099003|261022113327099003|261021121427099003|261022075727099003|261021135927099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|18002099003|11063799006|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: zUmuxbsr6MD/FV81iMYeMCdx3UGrLseQgq2J1JZPZ9ihpt3R2aTiUop4i3x3+3NJXbOOF6YXyx41frOPw7M7iMAav6sMVD+nYbhM6mOTudU9Eqa2phpNfedzN6QmgGji5DFKjdAoWWgf1URFu5kmNM0q33Lq5WGe4q7ZzSeZYLZP94FVJDlLJbuCJEIdHemiXbUpNkbtmKo5hXHVkJH2QxtG5bG2sQNatzGOUEGLXohOQGJ3JrxokzZvaXgo6JNZHOiBwEytHRb19CI+e1QrVXVYpZuEuT3Zm0xMcFN+QHtGXpr6elHSe6I6Nu3BrYRjm695X6QxgwZR3HnpbFE22HclBsTyg/MqOE16/r0YEJYazuUfaJgmcG+so4k/iJp2x6XUeDMx6q3oLlGbHAbMS8bjTgllCGCDW7PvQgr5ei+4iKHbMKsHoaTKCSQ2bcofbCm62ajsacQIR0VeD4DkFZpK2jT8q9By3MBFhLFNviVaVn1MFb3ur8pMctFmw18kgOQL8wndPsuuUj/RZS72/f4yYXRPkATz2dFOKm355NPhdk3JQmxHfTblne3dzDZ6HpTl4i6kXMKWcB/o0+QXn6K314sa4a36qzfwmiAelEjvWDph42IQ7esWsOz1su3lsiVjdaGjn0iSfMnYKwGWPw==
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261021123027099003)(261022113327099003)(261021121427099003)(261022075727099003)(261021135927099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: FbPK7A5J/g7LFWM/mdWEhVoB3Wu8rRuwBnSI7B2BDQXsqAWO/JlBB93zUtH/zlLywdOmRiSpqMivBEusXsc3ivueCdGwOoBOWdC2lJtaioRuh2Qn6erX063j5qduYTTS81ZsJoMe1Az6yQgZC59mBxKfeAemFtsmtlRj/TXA7/A6UeSckEgYXt+g3ZHCyM2/yeiJnLeCZXKnOn0prtichIskuyWhYCh0HibvSKm/yNV+d14mtwWKSol2MDMKMX+PJ9AblL9a9L2+S6qXQRugTm7JqgWvaUtVLtFwk2oTkZXbooa1lIpS3zlcYnaUyfqHGNLcpSe62ferDTwrPWWklL9lowjAaRAuOOWjfnBcziIrF5S4WZR0917WeUS6RY8dxC0sydkceEHEoDGaqEeWjp98NJlBUJXrYWB2KpwE3B7G53jksp7b1/plvLaQX/07
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:38:47.6883
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 54d42911-8981-4150-5851-08df522511ef
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008AC.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB7313
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_084627_621258_55153A5A 
-X-CRM114-Status: GOOD (  21.74  )
+X-CRM114-CacheID: sfid-20261204_083856_653781_984EBA10 
+X-CRM114-Status: GOOD (  12.65  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,66 +135,113 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 4, 2026, at 16:59, Harry Bit wrote:
->
-> On Fri, 04 Dec 2026 14:09:29 +0100, Arnd Bergmann wrote:
->> Can you tell us a bit about yourself, what your interest in this
->> platform is and what you plan to do for the remaining device drivers?
->
-> I am an independent developer working on hardware tools, embedded Linux,
-> and application software. My GitHub account is:
-> https://github.com/LHX369963
->
-> My email address was previously kept private on GitHub (and some older
-> repositories were committed under a different address), which is why my
-> name and email did not show up in web searches. My public repositories
-> include STM32 firmware and PCB design (custom-psu-firmware), Linux
-> USBTMC lab instrument CLIs (such as sds824-cli), PCB review tooling, and
-> application software (BIT101-dev/BIT101-iOS).
->
-> I am expanding into upstream Linux kernel development. I started working
-> with the Phytium Pi V2.1 (PE2204) for a performance-oriented embedded
-> development competition, forward-ported the vendor BSP to mainline Linux
-> (v7.4-rc5), and test directly on my own V2.1 board with serial console
-> and cold power-cycle boots. I also recently had my first upstream kernel
-> fix applied to broonie/sound.git for-7.5 (commit e09a197917f5, "ASoC:
-> es8316: fix MCLK_DIV clearing and 20dB mic boost routing").
+The bootph-all flag was introduced in dt-schema
+(dtschema/schemas/bootph.yaml) to define node usage across
+different boot phases.
+    
+To ensure SD boot, timer, gpio, syscfg, clock and uart nodes need to be
+present in all boot stages, so add missing bootph-all phase flag
+to these nodes to support SD boot.
 
-Ok, thanks for the background! I'm mainly checking since this does
-have legal consequences if you use a 'Signed-off-by' on a significant
-contribution but end up being untraceable in case there are legal
-concerns about your work later. While we can take patches from
-developers with established pseudonyms, the DCO doesn't work if
-use an untraceable alias.
+Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
+---
+Changes in v8:
+- Rebase on top of stm32-dt-for-v7.5-1.
+- Fix issues found by Sashiko ran locally.
+- Remove patchs related to STM32 F4/F7/H7 as these platforms are deprecated and will be removed.
+- Link to v7: https://lore.kernel.org/r/20260526-upstream_uboot_properties-v7-0-e17cd424d5db@foss.st.com
 
-> I intend to keep maintaining this platform long-term and submit the
-> remaining device support incrementally by subsystem:
-> 1. Minimal bootable SoC and board support (this v3 series)
-> 2. Core platform infrastructure (pinctrl, GPIO, reset, I2C/MIO)
-> 3. Storage and connectivity (MMC/SDIO, Ethernet/MACB, USB)
-> 4. Audio, display, and multimedia drivers once cleaned up to upstream
->    standards
+Changes in v7:
+- Rebase on top of stm32-next.
+_ Fix sdmmc2_b4_pins_a's node in stm32mp15xx-dhcom-som.dtsi.
+- Link to v6: https://lore.kernel.org/r/20260203-upstream_uboot_properties-v6-0-0a2280e84d31@foss.st.com
 
-Good, I agree that this is the right order to do these in.
+Changes in v6:
+- Add bootph-all property in syscfg node of stm32mp215f-dk.dtsi.
+- Split patch 4 in 2 parts, first part for reordering nodes, second part
+  for adding bootph-all property.
+- Rebase on top of stm32-dt-for-v6.20-1.
+- Link to v5: https://lore.kernel.org/r/20260123-upstream_uboot_properties-v5-0-5167929d5af5@foss.st.com
 
->> Are you coordinating this with the maintainers of the
->> https://gitee.com/phytium_embedded/phytium-linux-kernel tree?
->
-> Not yet. This has been an independent community effort based on their
-> public GPL-2.0 tree (linux-6.6 branch). I would be glad to reach out to
-> the Phytium kernel maintainers and CC them on future series if that
-> helps coordinate upstreaming.
+Changes in v5:
+- Initial implementation allows to factorize and add bootph-* properties in a limited number of DT files.
+  After internal discussion with Alexandre, choice has been done to add bootph-* properties only
+  in board DT files instead of SoCs/pinctrl/boards DT files.This impacts a greater number of DT boards files.
+- Link to v4: https://lore.kernel.org/r/20260109-upstream_uboot_properties-v4-0-75e06657c600@foss.st.com
 
-Yes, that is probably a good idea. I see that they have been contributing
-to the kernel in various places, but those patches seem to be mainly
-for the server chips and I don't know what their plans are for embedded.
+Changes in v4:
+- Remove useless nodes in stm32mp15-scmi.dtsi
+- Link to v3: https://lore.kernel.org/r/20260108-upstream_uboot_properties-v3-0-c1b9d4f2ce8d@foss.st.com
 
-     Arnd
+Changes in v3:
+- Remove duplicate bootph-all property in ltdc node
+- Link to v2: https://lore.kernel.org/r/20251114-upstream_uboot_properties-v2-0-3784ff668ae0@foss.st.com
+
+Changes in v2:
+- Fix 'pinmux' is a required property for arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dtb
+bash: line 1: q: command not found
+
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Christoph Niedermaier <cniedermaier@dh-electronics.com>
+To: Marek Vasut <marex@nabladev.com>
+To: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+To: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: devicetree@vger.kernel.org
+Cc: kernel@dh-electronics.com
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Patrice Chotard (5):
+      arm: dts: st: add bootph properties for STM32MP13 boards
+      arm: dts: st: add bootph properties for STM32MP15 boards
+      arm64: dts: st: add bootph properties for STM32MP21 boards
+      arm64: dts: st: add bootph properties for STM32MP23 boards
+      arm64: dts: st: add bootph properties for STM32MP25 boards
+
+ arch/arm/boot/dts/st/stm32mp135f-dhcor-dhsbc.dts   | 126 ++++++++++
+ arch/arm/boot/dts/st/stm32mp135f-dk.dts            |  96 ++++++++
+ .../boot/dts/st/stm32mp151a-dhcor-testbench.dts    | 259 ++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp153c-dhcom-drc02.dts   | 258 ++++++++++++++++++++
+ .../boot/dts/st/stm32mp153c-dhcor-drc-compact.dts  | 259 ++++++++++++++++++++
+ .../boot/dts/st/stm32mp157a-dhcor-avenger96.dts    | 263 +++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157a-dk1-scmi.dts      |  90 +++++++
+ arch/arm/boot/dts/st/stm32mp157a-dk1.dts           | 157 ++++++++++++
+ .../dts/st/stm32mp157a-icore-stm32mp1-ctouch2.dts  | 180 ++++++++++++++
+ .../dts/st/stm32mp157a-icore-stm32mp1-edimm2.2.dts | 177 ++++++++++++++
+ ...m32mp157a-microgea-stm32mp1-microdev2.0-of7.dts | 146 ++++++++++++
+ .../stm32mp157a-microgea-stm32mp1-microdev2.0.dts  | 152 ++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-dhcom-pdk2.dts    | 258 ++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-dhcom-picoitx.dts | 258 ++++++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-dk2-scmi.dts      |  90 +++++++
+ arch/arm/boot/dts/st/stm32mp157c-dk2.dts           | 154 ++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-ed1-scmi.dts      |  90 +++++++
+ arch/arm/boot/dts/st/stm32mp157c-ed1.dts           | 172 ++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-ev1-scmi.dts      | 119 +++++++++-
+ arch/arm/boot/dts/st/stm32mp157c-ev1.dts           | 221 +++++++++++++++++
+ arch/arm/boot/dts/st/stm32mp157c-odyssey.dts       | 172 ++++++++++++++
+ arch/arm64/boot/dts/st/stm32mp215f-dk.dts          |   5 +
+ arch/arm64/boot/dts/st/stm32mp235f-dk.dts          |  92 +++++++
+ arch/arm64/boot/dts/st/stm32mp257f-dk.dts          | 101 ++++++++
+ arch/arm64/boot/dts/st/stm32mp257f-ev1.dts         | 101 ++++++++
+ 25 files changed, 3994 insertions(+), 2 deletions(-)
+---
+base-commit: be2b11562f8376102c9ec69f7116be873242ba1e
+change-id: 20251112-upstream_uboot_properties-22480b0b4b1c
+
+Best regards,
+--  
+Patrice Chotard <patrice.chotard@foss.st.com>
+
 
