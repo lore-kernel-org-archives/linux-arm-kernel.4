@@ -2,113 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D546606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9149606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 12:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UMvYP/yN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O3oALxRl;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BezckODp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tqtyyx2A46so45cUWvsYqj/CdBtaJWM2MQ4DS97R+1U=; b=UMvYP/yNZ3twKsW4gRQeaHp0nK
-	9g0pWSqokSDC3fvsOigW67w9IcRcUUQ9h+B+aC18odsZcDRDL4tYCHmKHAN44JZIlyCiS4TqpQ3T+
-	yzTqSg3dUtfVithgvpdR+QvZLkA/VfqVTLUrcJgzwLw9q8wqF2IWLA2JoIieSSUZRpluxlKo5RpxO
-	Q4HCbruESC8CH2V2a4CvaUTcFiP4MXClap6HQKFERPhuGb2RXn68sMtSEu+oRoM1aSAJZnSkQ/CWM
-	YNfY4Y2bxpX61pThm/Y7enVweOZcO+ewYPBE9t9fB46vlBmOY7N5HpkxDpaTI8bcrzG4AXDoCaKGh
-	TEFfm2oQ==;
+	bh=P1EBnaA5NhSO0u6NzrwKENDv3FnJpW+lByGFteqV73k=; b=O3oALxRlL3JHNTo3h0lH5EyzSF
+	J+hISaa2kZW8U2/3ABeRx7fn8x67bc/KEChopp5U4dEUGOVyqY2FNNdwrVPkrilZ+108Z80Mpo7Ib
+	FTWz2PGXVNsJA+Oto4g9/fca66rMaEsAIDvPXWvPOLasXCZ7yM62R+GJGaRMcTA+D6ltBoUX/Vikg
+	0PA+pITCaGDGjHAY81tdgnBVEShNOkNzF9DTTyKsW5oh/ucIVkAfiTZXmZnPhpVYZXpujaldAq1Vr
+	o8OdLY+2KWEdWJD9SipOs5+A/upGnY13CL5hl7PVM5xsJGwLnKlQxAJzKYpKv0Z5+DWfKxpQ7XT42
+	ePYIWVJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRlD-00000000AXg-2p47;
-	Fri, 04 Dec 2026 11:47:31 +0000
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xZS9k-00000000EpO-1i6i;
+	Fri, 04 Dec 2026 12:12:52 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZRdL-00000000AHe-36Ie;
-	Fri, 04 Dec 2026 11:39:30 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sEsbg68h+u479BDWMSKa3pHka71Xklx7ZvZOAK5Fkf/FVfZjf3Sxa8EKde9P1S9XtfMK84uuo+H3wk+9yE1kVDmDcaY+fEHfbbFYIYoD7/pt+sPR9QmLYzWS0ZrHfdtqZqxfGCfNA/HExlzBasy2aC9Ba9m2o2fcHfPqTTeSfK+I2BC7Z4JKAbEHTxiBBIlvBV8CaYuLEGiZX5WL/XvBiAL880Yq2LJzBR+JhGvj9+UGzAFx3JQhUCyzgZflczJ163VmARjaySw0I7if7BcEbsU025KPs/I7CjCy5qRgfAmBUvEmpekBiZ5fvRJTN0n0rWeDpFncWtbYtMnX33AwXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tqtyyx2A46so45cUWvsYqj/CdBtaJWM2MQ4DS97R+1U=;
- b=rZYbFJ73qOthgIqHA+PvGDoxdeyaY4pyM5/WaUJqndhSrGUYKjCScCBQgjGDRQ79qkKyPRtEA7mKdsrCVcqzDQ6F/EL34H1top6n+YxUH+btfJvjRPShUQjDt963gAgG0vxzFeFV3ICvfHop5jfgOSooSsf6UwlNlZa7SdrTILkGGXzjFBjxM8JtBL3YKLZqkqLcOBNx2cop3h5yuSaaHatICpZEHdmZCROb1pNzuirFBudriEOOM4OBUioTlqPDbz3yb5UaGZVTij6a4U6aVL9AhI8HzYReaR8c37tLjzhzqWBOZFYU4RPQCrS5+5PTtSens6JhXO8qiVtECdHo2g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 222.71.101.198) smtp.rcpttodomain=cixtech.com smtp.mailfrom=cixtech.com;
- dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
- not signed); arc=none (0)
-Received: from PS2PR02CA0040.apcprd02.prod.outlook.com (2603:1096:300:59::28)
- by TYZPR06MB6467.apcprd06.prod.outlook.com (2603:1096:400:464::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
- 11:39:13 +0000
-Received: from OSA0EPF000000C7.apcprd02.prod.outlook.com
- (2603:1096:300:59:cafe::3c) by PS2PR02CA0040.outlook.office365.com
- (2603:1096:300:59::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 11:39:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
- header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
-Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
- 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
- client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
-Received: from smtprelay.cixcomputing.com (222.71.101.198) by
- OSA0EPF000000C7.mail.protection.outlook.com (10.167.240.53) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 11:39:08 +0000
-Received: from gary-System-Product-Name (unknown [172.16.66.27])
-	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 1DA65427EFC0;
-	Fri,  4 Dec 2026 19:39:07 +0800 (CST)
-From: Gary Yang <gary.yang@cixtech.com>
-To: vkoul@kernel.org,
-	neil.armstrong@linaro.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	fugang.duan@cixtech.com
-Cc: Luo.Liu@cixtech.com,
-	cix-kernel-upstream@cixtech.com,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Gary Yang <gary.yang@cixtech.com>
-Subject: [PATCH v9 0/2] phy: cix: add Sky1 USB/DP combo PHY support
-Date: Fri,  4 Dec 2026 19:39:04 +0800
-Message-ID: <20261204113906.563606-1-gary.yang@cixtech.com>
-X-Mailer: git-send-email 2.50.1
+	id 1xZS9M-00000000EoY-3uOI
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 12:12:51 +0000
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYm5W2008791;
+	Fri, 4 Dec 2026 12:12:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=P1EBnaA5NhSO0u6NzrwKENDv3FnJpW
+	+lByGFteqV73k=; b=BezckODpzIZ0ZCNJmJJR9w2KxkcZu9HEgPV35oiQWfb4/y
+	X7qxDtS4THHzr97H9UOFAhpq1P8/RBIOHUuEfFsLtNWkEnQE64wfGy0NN9p2t3zC
+	iI3hPOZ2+aIF8HKDIVsOlhVM90xQH4fjtKdNPUmDXWSBsv2I32etYT38/W+cD/7W
+	e4MDi71XBNsgdCouXlyLo/Hh07PykTaa2h3XIBVPsY3zrpm9utfadk7DJMtUqMiG
+	5qg4tdxwUBrUKicNmJazr4XD0QXret86cA/79eFWE5hN6dPsssR++3s4IFEhbM0C
+	AsWNTgEMe9lkwg7/ut1ZwW+YDN2TwPoZNJamjx0Q==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgesg65-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:12:03 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJMXa3436058;
+	Fri, 4 Dec 2026 12:12:02 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa5te1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:12:02 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CBwsa40173862
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 12:11:58 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A2E6A20043;
+	Fri,  4 Dec 2026 12:11:58 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A75C220040;
+	Fri,  4 Dec 2026 12:11:57 +0000 (GMT)
+Received: from osiris (unknown [9.111.44.9])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 12:11:57 +0000 (GMT)
+Date: Fri, 4 Dec 2026 13:11:56 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org
+Subject: Re: [PATCH v4 14/25] s390: Query arm guest time
+Message-ID: <20261204121156.18582Ef1-hca@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <20261127-sysreg-v4-14-a6318d18aab5@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSA0EPF000000C7:EE_|TYZPR06MB6467:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 01668c38-d600-4562-3abb-08df51fb3561
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|36860700016|23010399003|7416014|82310400026|1800799024|261026121527099003|261022113327099003|261021121427099003|10067099003|56012099006|261009223027099003|261102123227099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261021123027099003|5023799004|18002099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: 6i+Qe/jix2yOWyDGPCFdN+ZqRFMREbub2AT1HKZSFQcfKtIDp/0tBp/X0DNHTnoV7ADRw81M5HNbvuBy/5yMmxOdsOE7yry814WkPKqE0z0dq/fgRqj90lJtjB0yGsLPO2yboog7ABSvat4rQ19FQdlAUf3tx0w4gpwOV0VCqS0ZaNvrcgJkfOXny5sbGjQ07nHOViOMYFqAl/tSH57FGC2/AXBF+Uat9cZ5U6EJBxAL80qDZ9orQ2ZUmOoAOq4ykvA2azEHNcPiC1+r9Kbsf47QYs23RzR1mqnf5n4cEXa+CoXL8mbsVt585gMiMYjOgZ7Fd3KOi2MsPaznfpLr33jYpBO9ykUfgTUvzcuMK+Yv36VAHXWDc2vQtrXhmwcjoNs5g32eGQAwZg1T5YhrNVLmivtPkpg73749ncIGlYAmB3F2Aa4wvbzUSealbgL54jju468LyMGwmow9WYeeKREBs97Zm1nW0OCDkXh5eB6HMK0OzI75f6ZMGAOlbtPBK1Y298DtNXUBV+lGznwFpw73Ptwvj9h7Wjv8qghbNoTP98fD7GCLP4ptash5sdYqdVhKH2RItvnkFgBE/+Ovg90VDkNeJPGmst3j7aqL0bghakYkn4I6CxMlF7rVccaMGdKLxgaAMptPcM5LVjy5M0Msu5fJBkrQE0JaUmBAHTs=
-X-Forefront-Antispam-Report: CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(7416014)(82310400026)(1800799024)(261026121527099003)(261022113327099003)(261021121427099003)(10067099003)(56012099006)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261021123027099003)(5023799004)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: b6Oko63sjDhsakm1cO6cUggoZSuoFXVgYatWb2QxkS/kG+e8+4wIXnO5x7pGQJhvUMp0LbQNo9ZiTcHhsVOF26WjmZGGYwqGSahZ/dLrBgPpqGr6ARpWljqUgbS0ADDuLSPYVgTTWTkGE1GiFvsJHAiniftIhyXpHihxpeyiKRom1M/FhlR3lchGhRmiyeXOu3/DRAMLZZJqr4sy+pW91c4hC09Is7iMioHXkaEUskHTUrkZsfJNSB37s4Fw5apkatgAvXv6k+Y7Z9AHNKX3Fck0CW67MJ7ynORFrV4b+mNmR8h1AmHtrYXgUKMngSL3ugQmcCvhsGerDL9P78b8SYg7c9PVvFcCJobAlCrRwWbefllOFn22I7+3zQLLW366h98JOIpr3c+81APx9xWu5D8ejMTG9REiPwTQ1wbUqy0xzhZBIE/Pw3Gz2jgFOqDz
-X-OriginatorOrg: cixtech.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 11:39:08.1820
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01668c38-d600-4562-3abb-08df51fb3561
-X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
-X-MS-Exchange-CrossTenant-AuthSource: OSA0EPF000000C7.apcprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR06MB6467
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-sysreg-v4-14-a6318d18aab5@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX1QEYh0KCfbjE
+ ccj2XMPBeZb4AdFr+G4Y1OrX6iI/BHCRldZjryJJJYzoJJfB45lNwWz8z9QFH2Wx/1+WqCqsGo+
+ ycSAQvMAOFJxD9mU4ELK0huT7DCZVfsR+ku5sJySs/Dv8aLM+gtuQ2T531axN3W2TFApVM8pBrl
+ 8C7eW9pR50iclHEOZSzofzF/zDixnEtm8J3vwEYipnbzAlprxo8ys4QsoEAsGRHi1sPEwwPFeuk
+ 0aViiUDKE3oVHWOxZTkjZQnIEdvlNGf5EZigTbX/RjezCPyIvPxJRtbnrkJP1PUSChNzOmz7H2W
+ zEJ7aOuJuwBQwGocQlOeDML3uVHuS+N9MfnF3rHX5nahkB3Ai2vFtlYSzpZgojTZA80El2LqxJP
+ M4V8I0mkv/nyhOHvIw+2DDFTCbPFtBeZcEz+P5kdXw/B9YQW7qBc33Dblb5gTgqSFTsm5y1+oJf
+ XEzSWzHshSyFGKDhtDQ==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12ae14 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=uWn9gPdacVcoj6TliSEA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: pm2bCkwxdxggKdLIgDynPsKuNF_0KZJD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0OCBTYWx0ZWRfX5yhxsSPXTi6N
+ IhI8y1JZYdUTEfleyflxGOtSpYzy0ts1gG3uVT10jNFKV8oLHu2fzJNjNSpV1ZReeDnFPv/Pp0o
+ qOkQya4kVI4jweJ65UTzovd4NMox7/o=
+X-Proofpoint-ORIG-GUID: pm2bCkwxdxggKdLIgDynPsKuNF_0KZJD
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040048
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_033925_557805_3DE19945 
-X-CRM114-Status: GOOD (  30.78  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261204_041240_004865_F2059595 
+X-CRM114-Status: GOOD (  16.53  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,264 +143,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for the USB/DP combo PHY of the CIX Sky1 SoC.
-Each PHY instance drives one SuperSpeedPlus USB lane and up to four
-DisplayPort lanes of a USB Type-C port. The USB and the DP controller get
-their own PHY through the PHY_TYPE_USB3 and PHY_TYPE_DP cells. Plug
-orientation and the USB/DP mode decision are taken by the Type-C connector
-driver; the PHY consumes them through the Type-C switch and mux API.
+On Fri, Nov 27, 2026 at 03:22:17PM +0100, Steffen Eiden wrote:
+> Add functions to convert between ARM guest time (LSB0) and s390 host
+> time (MSB0) using new ptff function codes.
+> 
+> Co-developed-by: Nico Boehr <nrb@linux.ibm.com>
+> Signed-off-by: Nico Boehr <nrb@linux.ibm.com>
+> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+> ---
+>  arch/s390/include/asm/timex.h | 53 +++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 53 insertions(+)
 
-The USB and the DisplayPort controllers and the Type-C connector are not
-yet described in the CIX device trees. The graph links and the consumers
-will be added together with them.
+...
 
-Patch 1 adds the binding and patch 2 the driver. The MAINTAINERS update
-is part of patch 2, so that patch 2 can be applied without patch 1. The
-SoC and board nodes are sent separately as a follow-up, since they go
-through the SoC tree.
+> +/*
+> + * ptff_qagto() - Query Arm Guest Time Offset
+> + *
+> + * @physical_time: Arm guest physical time
+> + *
+> + * Converts the Arm guest physical time into the Arm guest time offset.
+> + *
+> + * The caller must ensure that this PTFF function is available,
+> + * before calling this function. The condition code is discarded.
+> + *
+> + * Return: Arm guest time offset
+> + */
+> +static inline u64 ptff_qagto(u64 physical_time)
 
-Patch 2 builds on Luo Liu's "Add Sky1 DisplayPort PHY support" series:
+FWIW, the above looks like proper kernel-doc.
 
-https://lore.kernel.org/linux-phy/20261102030425.1957585-1-Luo.Liu@cixtech.com
+> +/*
+> + * ptff_qagpt() - Query Arm Guest Physical Time
 
-That series creates drivers/phy/cix/ together with the PHY_CIX_DP Kconfig
-symbol and the CIX SKY1 DISPLAYPORT PHY DRIVER MAINTAINERS entry. This
-series adds the PHY_CIX_USBDP symbol and the new binding, and renames the
-entry to CIX SKY1 PHY DRIVERS. It should be applied on top of Luo's series
-to avoid conflicts in drivers/phy/cix/{Kconfig,Makefile} and MAINTAINERS.
+...
 
-The binding describes only the APB clock. The 24 MHz reference clock of
-the PHY and the per-instance x4 reference clock are gated by gates that
-are enabled by default and that software does not control, so the driver
-never consumes them; the corresponding clock IDs exist to match the
-firmware clock tree and are kept for future use. Describing them would
-model clock inputs that the OS is not supposed to manage and would make
-every DTS carry them.
+This too. It might make sense to convert to "/**" to make that
+official when applying. Or leave it as it is.
 
-Changes in v9:
-- Drive the spread-spectrum modulation of PLL1 from dp->ssc instead of
-  leaving it enabled unconditionally, so that a sink which does not
-  support downspread is not trained against a modulated clock.
-- Wait for the PMA common block through PHY_PMA_CMN_CTRL1 and for PLL1
-  to report disabled and ready through PHY_PMA_CMN_CTRL2 instead of
-  relying on fixed 10-20 us delays, which are shorter than the VCO
-  calibration and lock timers of the mode tables need.
-- Publish the PHY provider only after the Type-C switch and mux have
-  been registered, so that a consumer which probes as soon as the
-  provider is published cannot keep a PHY reference into a failed probe.
-- Do not assert the PHY resets in probe, since the initialization and
-  reprogramming paths assert them before programming the block anyway,
-  and the probe-time assert tears down any link the bootloader set up.
-- Assert the resets and disable the APB clock on driver removal while
-  the PHY is still powered, instead of leaving the block enabled and
-  out of reset after an unbind. Run the power-down from a devres action
-  registered before the Type-C switch, mux and PHY provider, so that it
-  runs after they have been unregistered and a Type-C notification
-  racing with the unbind can no longer power the block back up.
-- Separate the port descriptions of the binding with blank lines, as
-  requested in the v8 review.
+In any case:
 
-Changes in v8:
-- Name the system controller property after the S5 system controller it
-  points to (cix,s5-syscon) instead of cix,usbphy-syscon, which read as
-  if the PHY node referenced a syscon of its own.
-- Drop the redundant type of the orientation-switch and mode-switch
-  properties, which the common USB switch binding already defines.
-- Limit the voltage programming to the lanes that the programmed
-  register table assigns to DisplayPort while the deferred
-  reprogramming is still pending. The lane count of a new mode was
-  committed before the table switch, so a voltage update arriving in
-  between could write DisplayPort levels onto the lines that still
-  carried the USB3 signals. Track the lane count of the table itself,
-  as the mode tracking does not always match the table, and verify and
-  program the same lane count in that window.
-
-Changes in v7:
-- Report the PHY bus width as soon as the mux selects the new mode,
-  instead of waiting for the deferred reprogramming that runs from
-  phy_configure(). The DP controller reads the bus width before
-  configuring the link, so a 2-lane to 4-lane switch trained only two
-  lanes, and a 4-lane to 2-lane switch was rejected before the deferred
-  reprogramming could run.
-- Keep the lane count used for the voltage programming unchanged when
-  the mux switches between the DisplayPort modes. The register table
-  still belongs to the previous mode until the deferred reprogramming
-  runs, and its outer PMA lanes may still carry the USB3 signals, so a
-  voltage update arriving in between would write DisplayPort levels to
-  the USB3 lanes.
-- Commit the lane count of the requested mode only after the DisplayPort
-  power-on succeeded. A failed power-on leaves the register table in the
-  previous mode, and the lane count of the requested mode would let the
-  voltage programming reach the lanes that still belong to USB3.
-- Program the high-speed clock divider of every lane assigned to
-  DisplayPort on a rate change, not only the lanes of the previous
-  configuration, so that a lane count raised in a separate
-  phy_configure() call also gets the new divider.
-- Keep the orientation programmed into the PHY separate from the
-  requested one and only update it when the PHY is actually
-  reprogrammed, so that voltage swing updates arriving while the
-  reprogramming is pending no longer address the lanes of the new
-  orientation before the hardware has switched.
-- Track whether the caller configured the lane count for the current
-  mode, and fall back to the lanes that the new mode assigns to
-  DisplayPort when the deferred reprogramming follows a mode change.
-  A rate-only update after a 2-lane to 4-lane switch otherwise kept the
-  previous two-lane count and left the outer lanes without voltage
-  levels, while a rate-only update in the same mode still keeps the
-  configured count, clamped to the lanes that the mode assigns to
-  DisplayPort.
-
-Changes in v6:
-- Keep the DP lane count, the PHY bus width and the USB mode bit in
-  sync with the requested mode when the deferred reprogramming is
-  applied from the DP configuration path, instead of leaving the values
-  from the previous power-on in place. A rate update that does not
-  repeat set_lanes could otherwise program the USB3 lanes after a
-  4-lane to 2-lane switch, or skip the lanes that became available
-  after a 2-lane to 4-lane switch. Validate the voltage levels against
-  the same lane count, so that the verification and the programming
-  steps agree.
-- Ignore DP configuration requests that arrive after the connector has
-  left the DisplayPort alt mode, so that a stale link-training call
-  cannot reprogram lanes that no longer belong to DisplayPort.
-- Complete a DisplayPort power-on that arrives while the mux still
-  reports a USB-only mode when the mux later selects the DisplayPort
-  mode. The PHY core has already taken the power reference, so without
-  remembering the request the DP PHY would stay unpowered for the
-  session and all link configuration would be dropped.
-- Only remember that power-on once it succeeded or when it has been
-  deferred until the mux selects the DisplayPort mode. A failed
-  power-on does not give the PHY core a reference to account, so
-  remembering it anyway would let the mux path power the block up
-  without a consumer and never power it down again.
-- Drop a pending reprogramming request when the PHY is fully powered
-  down. The next power-on programs the complete register table for the
-  requested mode and orientation, so the request is applied there and
-  must not leak into the next session.
-
-Changes in v5:
-- Attempt the USB restore on every mux event whose requested mode
-  contains USB, instead of only on the plain USB state, so that a
-  configuration change or a disconnect after a 4-lane DP session no
-  longer leaves the initialized USB3 controller attached to a powered
-  down PHY.
-- Do not run the power-on sequence when the DP PHY releases the lanes:
-  the PHY is still powered at that point, so restoring the USB mode
-  there would enable the APB clock a second time and leak a
-  prepare/enable reference. Account the USB mode again instead and only
-  apply a deferred reprogramming.
-- Drop the USB mode bit and power the PHY down when the mux switches to a
-  DP-only configuration while USB3 is the only user, instead of keeping
-  the PHY powered with a USB bit that the DP-only register table has
-  already disconnected. The DP PHY powers the block up again when it is
-  powered on.
-- Apply a deferred mode or plug orientation reprogramming when the DP
-  link parameters are configured, before the link training starts,
-  instead of leaving it pending while the DP PHY is powered. A mode
-  change that arrives after the DP PHY has been powered on with the
-  previous table cannot be applied from the mux notification, and the
-  link would otherwise be trained against the previous lane mapping.
-
-Changes in v4:
-- Map the safe and USB states signalled by the DP altmode driver to the
-  USB+DP mode instead of the USB-only mode, so that a DP PHY power-on
-  request that races with the altmode notification no longer leaves the
-  PHY unpowered and silently drops the link training writes. Handle the
-  deprecated pin assignments A and B the same way as C and D instead of
-  mapping them to USB only.
-- Apply a deferred mode table or plug orientation reprogramming as soon as
-  the DP PHY stops using the lanes, instead of waiting for a USB3 power-on
-  that is not guaranteed while the PHY stays initialized.
-- Drop the USB mode bit when a 4-lane DP configuration takes over all the
-  lanes, so that releasing the DP PHY powers the combo PHY down instead
-  of leaving it and its apb clock enabled. Remember whether the USB3
-  controller still holds the PHY initialized and power the PHY back up
-  to USB once the last DP user releases the lanes, including when the DP
-  altmode driver switches the sink back to USB before the DP PHY is
-  powered off, so that the controller does not end up driving an
-  unpowered PHY.
-
-Changes in v3:
-- Drop the inline keyword from the register access helpers, drop the
-  udphy_write() wrapper and use writel() directly.
-- Return the actual clk_prepare_enable() error instead of initialising
-  the return value to -EBUSY, and reflow the retry comment to use the
-  full 80 columns.
-- Initialise the PHY mutex with devm_mutex_init().
-
-Changes in v2:
-- Replace the hand-written regmap backend over the PHY registers with
-  direct writel()/readl() access.
-- Take the DP link rate in Mb/s, as defined by struct
-  phy_configure_opts_dp, and select the register table from the link
-  configuration entry instead of repeating it per case.
-- Protect the PHY state with guard(mutex) and drop the goto-based unlock
-  paths.
-- Use dev_err_probe() consistently in probe().
-- Fix local variable ordering in probe() and sky1_udphy_init(), and
-  drop the unused register read.
-- Lowercase hex constants, fix overlong lines, add the missing copyright
-  header and a missing newline before return.
-- Move the driver out of ARM/CIX SOC SUPPORT into the CIX SKY1 PHY DRIVERS
-  entry, and drop the commit message claim about the bootloader handing
-  over an initialized port.
-- Validate the DP link rate before the PLL is touched, so that an
-  unsupported rate no longer leaves PLL1 disabled.
-- Honour set_rate, set_lanes and set_voltages independently, and keep the
-  negotiated lane count in the driver, so that a caller that only updates
-  the voltage swing and pre-emphasis levels, as dw-dp does, works with an
-  uninitialised lanes field. Validate all of the options before any of
-  them is applied.
-- Program the TX voltage swing and pre-emphasis levels per lane instead
-  of applying the settings of lane 0 to all lanes.
-- Add .init to the USB3 PHY ops and only touch the PHY registers while
-  the PHY is powered.
-- Track the active and the requested mode separately and reprogram the
-  PHY on the next power-on only when the alt mode or the plug orientation
-  has changed, instead of enabling the APB clock a second time.
-- Reset the PHY when it is reprogrammed, and only reprogram it when the
-  register table actually changes, so that an active USB link is left
-  alone when the mode changes between USB and USB+DisplayPort.
-- Handle the deprecated DisplayPort pin assignment F as a USB+DP state,
-  like the other Type-C mux drivers do.
-- Report the DisplayPort lane count only after the PHY has been powered
-  on.
-- Ignore Type-C mux states of alt modes other than DisplayPort, which
-  used to be mistaken for a DisplayPort state because the state numbers
-  overlap.
-- Describe the two PHYs with #phy-cells = <1> instead of child nodes,
-  reference the common USB switch binding, describe the Type-C graph
-  connection, and drop the cix,default-conf property.
-- Keep the binding example limited to the PHY node and its graph ports,
-  and drop the stubbed USB and DisplayPort consumers.
-
-
-
-
-
-Gary Yang (2):
-  dt-bindings: phy: add CIX Sky1 USB/DP combo PHY
-  phy: cix: add Sky1 USB/DP combo PHY driver
-
- .../bindings/phy/cix,sky1-usbdp-phy.yaml      |  150 ++
- MAINTAINERS                                   |    4 +-
- drivers/phy/cix/Kconfig                       |   16 +
- drivers/phy/cix/Makefile                      |    1 +
- drivers/phy/cix/phy-cix-usbdp.c               | 1839 +++++++++++++++++++
- drivers/phy/cix/phy-cix-usbdp.h               |  266 +++
- 6 files changed, 2275 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/phy/cix,sky1-usbdp-phy.yaml
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.c
- create mode 100644 drivers/phy/cix/phy-cix-usbdp.h
-
--- 
-2.50.1
-
+Acked-by: Heiko Carstens <hca@linux.ibm.com>
 
