@@ -2,92 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC3B606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D57606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 09:41:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HgG97B7+;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KfYet7mr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iURdpllu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU7nF7JB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Id/aVoj5luts2jYOmByfLcxP+UU354PfhNzwaRigAWQ=; b=HgG97B7+1LgdOlSDHMXBORJZ+2
-	z3lWHeiDEw3Ym8N9H/T9NmhcEpicUNTdYbYMYyduJE5rlcoip0+vVh+KwZwm8Q1QDDseAgF8rGj8P
-	DzoDFSqDr3igEP2gySGEenTP4iyOQuskw2X8TsXaG34IcgkZbNAJec/UaoFpTVsuwpuxcEAoGStCW
-	mUvkmxNrbkPUeIr15tFaYc6rMTURQiUTHM+q8OTBFST0m4pnEaDx0sE9DadCYLCtev0J4C7o9VPcf
-	aE9tQJVhjyRJm/51t+n+wDPc7foP3MLmnyaDHQJo4bZk+sALqhJvFbfH01jzvyblNHOp+uN8U+xOt
-	dTIfkL4A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=; b=iURdplluXJc4LK
+	tsm+4tuWTogu54iXstlCtSDmKwRzAb8AyIkeMqC2Dw4cPN6b8yFzlktFqMYqAgDzpEzu31kIwkHc8
+	wZN7jFaOYNFB+ZAvxIRfzd5nvUoqQzYPVHaL1Vg7FgQmM0eGr/i7pmEIAwNol4ZB5vDTJ5K/xHOfD
+	V0B1d5qC9IBroEGB+aeq4u8fAKoDzIC0dBQXAvR+FUPGCRRvYe/LV5x7M+v8r5ejsmW7egpSHK6Vu
+	4kVOwQsg6PjHD7IGitDNeu4M1apE+ssNGYM5aLjJi/qCNDR1W5YwVhdDZJGhnOnpJ05FRSj+jho8Y
+	j8G9Mthp0ZG/O38XQhAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPmi-0000000HOYZ-0kAV;
-	Fri, 04 Dec 2026 09:40:56 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xZPn0-0000000HObZ-1CLO;
+	Fri, 04 Dec 2026 09:41:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPmd-0000000HOXL-17Bl
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 09:40:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796377252; x=1827913252;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Id/aVoj5luts2jYOmByfLcxP+UU354PfhNzwaRigAWQ=;
-  b=KfYet7mr+hGIHyfJq3z9Yobpqe1AX5LiYiN3KHUGHdw8NVQWIZWtPcrr
-   477Vus9ykz3vmKAj1XAhbat7hWaGV2rYEJ00Twd6eGu2IKXPuaiAytcmz
-   sEaBiz5RNk9J4IckzVXiVID4qmc6Rc8r5RhcwSmx+UDlkUFEn5NzGxYyh
-   g4SmYy6LKdujPcnimTPDm25aWMjAKJccHP8MOvxCREeNGd7lbnk1gevub
-   Sc0yjDJxIhZxXQiWNp0V1djZ3rPuepR2aEcaoYwwoclr0iw3H4d5sJ0VH
-   PlxRViTber3IyPSM7LDFhIxgEcPp292eP+2mRMxSvx+HbcB9f9vew4pwn
-   Q==;
-X-CSE-ConnectionGUID: yFV7FhqAQN6rGPSbN+X8fg==
-X-CSE-MsgGUID: NqZiZAJSSsSeYgJtqa5jww==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5255202"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5255202"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:40:51 -0800
-X-CSE-ConnectionGUID: 13S+56EySC2Dn7889+muMQ==
-X-CSE-MsgGUID: xscg+6DhST2Ob9dSI4ZLdA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="13868942"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 01:40:47 -0800
-Date: Fri, 4 Dec 2026 11:40:44 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Maxime Ripard <mripard@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Joshua Crofts <crofts@kernel.org>
-Subject: Re: [PATCH v6 6/8] iio: adc: at91_adc: pass struct device to
- at91_ts_register()
-Message-ID: <axKKnJa5F5ngvBSB@ashevche-desk.local>
-References: <20261203-at91-adc-v6-v6-0-bfa754299f54@gmail.com>
- <20261203-at91-adc-v6-v6-6-bfa754299f54@gmail.com>
+	id 1xZPmv-0000000HOaa-3UF2;
+	Fri, 04 Dec 2026 09:41:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B27F40DC7;
+	Fri,  4 Dec 2026 09:41:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60F81F000C2;
+	Fri,  4 Dec 2026 09:41:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796377269;
+	bh=ckT589NiZA+Qa4qNF6J/0MPfTBKHQrxqzNCPw9h5Oyg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LU7nF7JBpyj01lraF4xUTq0JhPQaYVATObGnT/QL3N5hw1J975FgQhnKLNAKWFXt8
+	 o6vH/IS9s9up5CzFnQ3yYdDKTUlV+1AR3T5sIbxE9iTd6js2pYSFa9/n3tnfEJuu1y
+	 wxGbFcnpzZwZb5R/WbtB3ImvmSbRzJeSs42yI98fQBJotaeWnSYPfhRR/OG/n26qza
+	 LyJhXdyektUEgEEsXokUTxblwQDga1UXgkedVMy2zuMJ++Ssxg+7+rk+yCLHBWraow
+	 YwOOFQukjd0WFxZArLvps78078bzPY0GGnBiiWHQdPvDwpp0R7ZnplCkBPij0Y5uh9
+	 jnz5XtnYGVnTQ==
+Message-ID: <3c6ff1c3-817b-4417-acce-90a1b3231a89@kernel.org>
+Date: Fri, 4 Dec 2026 10:40:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-at91-adc-v6-v6-6-bfa754299f54@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_014052_539556_F15E71C0 
-X-CRM114-Status: UNSURE (   8.47  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.5 (----)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 46/54] s390: remove set_memory_rwnx()
+To: Mike Rapoport <rppt@kernel.org>, Heiko Carstens <hca@linux.ibm.com>
+Cc: linux-mm@kvack.org, =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+ Kevin Brodsky <kevin.brodsky@arm.com>, "Liam R. Howlett"
+ <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <20261126-generic-set-memory-v0-1-v2-46-723f1e33c3d8@kernel.org>
+ <20261203104925.77590A0b-hca@linux.ibm.com> <axF9BESVLl_aMnLm@kernel.org>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axF9BESVLl_aMnLm@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,22 +88,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 07:30:10PM +0200, Abdelnasser Hussein wrote:
-> at91_ts_register() only needs the parent struct device.  Pass it
-> directly from at91_adc_probe() and drop the platform_device round-trip.
-
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
 
 
+Le 03/12/2026 à 15:30, Mike Rapoport a écrit :
+> On Thu, Dec 03, 2026 at 11:49:25AM +0100, Heiko Carstens wrote:
+>> On Thu, Nov 26, 2026 at 01:14:59PM +0200, Mike Rapoport (Microsoft) wrote:
+>>> set_memory_rwnx() has no users since commit 33bd8d153c33 ("s390: Keep
+>>> inittext section writable").
+>>>
+>>> Remove it.
+>>>
+>>> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+>>> ---
+>>>   arch/s390/include/asm/set_memory.h | 1 -
+>>>   1 file changed, 1 deletion(-)
+>>
+>> I'd rather keep it, since it would be useful for execmem_force_rw(), which
+>> is doing set_memory_nx() + set_memory_rw(), which could be replaced with
+>> set_memory_rwnx().
+>>
+>> set_memory*() calls are quite expensive on s390 (I guess that's true for all
+>> architectures). Collapsing calls doesn't seem to be the worst idea.
+> 
+> I agree that it makes sense. riscv also has set_memory_rwnx() and it can be
+> added on x86 and maybe others as well.
+> 
+> Since the rework is going to be slow, I can take it from here and post
+> a more general patch that updates other architectures too.
+
+RISCV names it set_memory_rw_nx() not set_memory_rwnx().
+
+>   
+>> Something like the below maybe?
+
+Yes would be nice to just do like for set_memory_rox(), with a fallback 
+in include/linux/set_memory.h
+
+Christophe
 
