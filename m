@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A20A606A691
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2CE606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 11:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IBYdFeMW;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jQiO9/7j
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DrOmA+Lb;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Q8x9kPzf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uG0iiwzVBc8cBg4Lc7arl6djnP6qGY7pNO7sn0/p+zY=; b=IBYdFeMWOaRWdt
-	Uz7GRw3R+VD+jrU57qdnlqDsCYyEioidg4j6cWba0AaRQ0BzPWjOmjEA2yZQyQ5siZR4WASrlAO1u
-	d7UeF4okQAU73JrSBUCuXF9RoU/ToQ+dSv3pE5MvJmYX/Qjyeo5juS8cwhyD1xgtpKbUSJuqUS6Ga
-	73qgvSUhftSEB0j/kCTihXznQwYtFCRmPOoNoRaysKYJHtVMwixt8Nex3Cuc/+m1H5e4kyhCPQ/CF
-	ybwY5++P8ckGBWVxHXowiCR1Kt/TAg9JGjZiHfs8FeCmKTUMpZshG6ALj88/E4T59IqhTqcSMiW+o
-	LFPl+kF8DbcD1mtE4MLQ==;
+	List-Owner; bh=nC8EOp5uJkLf4DZDBkITEJ7omvhj/1PRQsjmNya4Cko=; b=DrOmA+Lby2NK58
+	pp70tKo0uSi8KMeq+k+q/I9Yai3yUr1+RSrXIwaSAWypUF4P6tYtUirrcX2jPZnjgYwtk19r2zK2E
+	q1SLqxld14YQgQ1AXBiAalCMgfHJ4CrYlzoPM3DeYsxK/P4Y2hZD0t3TtJzrpdJxoF1u4aVLMYzsA
+	4d0XfcO7oCVhC2y+rh2yeFascvcu/3uNXupAWiV1+v3JqFRy6PYqNN2kch7nVHsE4o+hKKjgWdjyR
+	+P8sn6PFNtymW50LDGFbc1dyXpfljYM6EtbKIIL21CLiqxFue15Yzgwhy7noqGozKp7SKy5kfhMWM
+	1XGQXXIRmz3/Va8OCnfg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR8V-000000004J2-3nUW;
-	Fri, 04 Dec 2026 11:07:35 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xZR8l-000000004OK-0zvU;
+	Fri, 04 Dec 2026 11:07:47 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZR85-000000004EA-1KXT
+	id 1xZR8P-000000004HF-0IQv
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 11:07:19 +0000
+	Fri, 04 Dec 2026 11:07:31 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C189E4E4185D;
-	Fri,  4 Dec 2026 11:07:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 399DCC026D7;
+	Fri,  4 Dec 2026 11:07:35 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8EDFD603C4;
-	Fri,  4 Dec 2026 11:07:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5CE4311EA193F;
-	Fri, 04 Dec 2026 12:06:52 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 65045603C4;
+	Fri,  4 Dec 2026 11:07:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A13FF11EA187F;
+	Fri, 04 Dec 2026 12:07:14 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796382420; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796382440; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=uG0iiwzVBc8cBg4Lc7arl6djnP6qGY7pNO7sn0/p+zY=;
-	b=jQiO9/7jBhHJxcBO81q+vZ/yXbe6YNgkWIlAjbO84YB3s6Tt3e9oNpfldyLtuCPwFt0KK3
-	2iM8wIlaWef190PdgRMgwfg2DB06WE8EEosbeDDUmagt4pCOj8PUGuCW5ecOT53zyk+8Ai
-	/8JFj1YfVpoF5TK1yk7C/LZgl55Hb/nS/DsSOxuTg47Y5JHxlRJIqKUYCwtRg1HUMfm3Yg
-	gPQxvmkr8URk3j5Iu4VGOHkLSNABKWmArXIlf4jbeP+6EJLnc0vrK5kbgWSjfqnBGaaYCl
-	kC6GE2lFSdBooKY0zOcLfm4ZQSG6KUq6BBeW4plZ2t7KYPQz/wJg+VffCKad1g==
+	bh=nC8EOp5uJkLf4DZDBkITEJ7omvhj/1PRQsjmNya4Cko=;
+	b=Q8x9kPzf1h2fHJh/9pb73awcy///Mg9UyU4tJxIZMSlXrqgU999cqb6ELehn6coPdbBo8p
+	rXnWdAGmd0NpsWNPxy00Lq+I0iDUwG3MEXHaknPQHagljBB73OvnLDDIUcJiDUFR9Uah03
+	dd8QYVOY/ZhQqLUKEZomiMJg3OEkZjaza8vJzl4iFX6nljZWa3sL4G98Y90exKGlupZmUD
+	ZAhnbTBRZZKYlorkmzhsYQV50N81tFqjgfBdl5x7vGJi0JV5u+IZqGy9Wv0QmW2iZdwJKa
+	emvwbiq0G3uPdzJyIDt6kN9pULw8mX37R/eSutOk10sm56DPjXggc/U1OYOakg==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: davem@davemloft.net,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -80,9 +80,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Frank Wunderlich <frank.wunderlich@linux.dev>,
 	Pietro Ameruoso <p.ameruoso@live.it>,
 	Aleksei Sviridkin <f@lex.la>
-Subject: [PATCH net-next 02/12] net: phy: Introduce phy_mux, a MII multiplexer representation
-Date: Fri,  4 Dec 2026 12:06:11 +0100
-Message-ID: <20261204110622.1106492-3-maxime.chevallier@bootlin.com>
+Subject: [PATCH net-next 05/12] net: phy: phy_mux: Add port selection logic
+Date: Fri,  4 Dec 2026 12:06:14 +0100
+Message-ID: <20261204110622.1106492-6-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
 References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
@@ -91,8 +91,8 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_030705_667748_079A1FE7 
-X-CRM114-Status: GOOD (  30.94  )
+X-CRM114-CacheID: sfid-20261204_030729_893228_C92AA7AE 
+X-CRM114-Status: GOOD (  27.12  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,338 +112,330 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The implementation of combo-port and multi-PHY interfaces can be done
-either by having the MAC's MII interface muxed to 2 different
-destinations, or by having a PHY with 2 outputs.
+As Muxes drive multiple MII ports but only one can be used at a time, we
+need logic to select which one to use, and notify the parent (i.e. the
+netdev).
 
-Let's introduce a framework to deal with the first case: muxing the MII
-bus. Here again, we can mux it with different techniques:
+Selecting a port tells the MAC to start using what's at the end of the
+MII line (a PHY, an SFP cage, etc.), so that it can start configuring
+its MAC, PCS, Serdes and so on accordingly.
 
- - A Mux block in the SoC, after the MAC, MMIO-mapped like we have on
-   banana Pi R4 for example
+Deselecting it tells the parent to stop using it.
 
- - A gpio-driven Mux, can be some high speed analog switch for example.
-   Here again, we have 2 options:
-    - The switch can be controlled by Linux
-    - The switch is controlled through another means, that's the case
-      for Turris Omnia for example, the control pin is tied to the SFP
-      cage's mod_def0 pin that indicates if a module is present
+All the ports are deselected when the mux gets attached, and nothing is
+selected until the parent starts the mux with phy_mux_start(), which it
+is expected to do when the interface is brought up.
 
- - No mux at all, the mux is just the MII going to 2 PHYs, one of them
-   needing to isolate its MII.
+The selection policy is as simple as it gets for now, the first port is
+selected.
 
-The plan is to support all these cases, with the uAPI interface being
-phy_port as it'll also allow supporting phy-driven muxes.
+For that, we introduce mux_port_ops:
 
-Introduce the framework for the muxes, named phy_mux, for now without
-users, they'll be added in the next commits.
+      /--- parent_ops
+      |
+      |                    / phy_mux_port_ops
+      v     +-----+        v
++-----+     |     |------ PHY
+| MAC | ----| MUX |
++-----+     |     |------ SFP
+            +-----+        ^
+                           \ phy_mux_port_ops
 
-The mux is represented in DT, and is parsed using the fwnode logic.
+They allow notifying what's at the end of a mux'd MII line (a PHY, an SFP)
+that it has been selected or deselected. That way it can act accordingly
+to stop trying to reach the MAC.
 
-A mux has multiple "ports" represented by "struct phy_mux_port", that
-correspond to the PHY-side MII busses, only one of these can be active
-at any given time.
+For now, only deselect is implemented, the rest will come later.
 
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- MAINTAINERS               |   2 +
- drivers/net/phy/Kconfig   |   8 ++
- drivers/net/phy/Makefile  |   1 +
- drivers/net/phy/phy_mux.c | 189 ++++++++++++++++++++++++++++++++++++++
- include/linux/phy_mux.h   |  44 +++++++++
- 5 files changed, 244 insertions(+)
- create mode 100644 drivers/net/phy/phy_mux.c
- create mode 100644 include/linux/phy_mux.h
+ drivers/net/phy/phy_mux.c | 134 +++++++++++++++++++++++++++++++++++++-
+ include/linux/phy_mux.h   |  29 +++++++++
+ 2 files changed, 162 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8685ed44840a..b2b02a1dbd3a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -10086,6 +10086,8 @@ M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/net/mii-mux*.yaml
-+F:	drivers/net/phy/phy_mux.c
-+F:	include/linux/phy_mux.h
- 
- EXEC & BINFMT API, ELF
- M:	Kees Cook <kees@kernel.org>
-diff --git a/drivers/net/phy/Kconfig b/drivers/net/phy/Kconfig
-index 30e9d22c8d1a..d8a0131d2aa2 100644
---- a/drivers/net/phy/Kconfig
-+++ b/drivers/net/phy/Kconfig
-@@ -21,6 +21,14 @@ menuconfig PHYLIB
- 
- if PHYLIB
- 
-+config PHY_MUX
-+	bool "PHY multiplexing support"
-+	help
-+	  Some boards route several PHYs or SFP cages to the same MAC
-+	  through a multiplexer, only one of them being usable at a
-+	  time. This adds the infrastructure to represent such multiplexers
-+	  and to select which port carries the link.
-+
- config SWPHY
- 	bool
- 
-diff --git a/drivers/net/phy/Makefile b/drivers/net/phy/Makefile
-index 579066a638f0..b3ec2933fec4 100644
---- a/drivers/net/phy/Makefile
-+++ b/drivers/net/phy/Makefile
-@@ -5,6 +5,7 @@ libphy-y			:= phy.o phy-c45.o phy-core.o phy_device.o \
- 				   linkmode.o phy_link_topology.o \
- 				   phy_caps.o mdio_bus_provider.o phy_port.o \
- 				   mdio_device.o
-+libphy-$(CONFIG_PHY_MUX)	+= phy_mux.o
- 
- ifdef CONFIG_PHYLIB
- # built-in whenever PHYLIB is built-in or module
 diff --git a/drivers/net/phy/phy_mux.c b/drivers/net/phy/phy_mux.c
-new file mode 100644
-index 000000000000..e259eb4e271a
---- /dev/null
+index 691bca09e0af..407269980edc 100644
+--- a/drivers/net/phy/phy_mux.c
 +++ b/drivers/net/phy/phy_mux.c
-@@ -0,0 +1,189 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+#include <linux/device.h>
-+#include <linux/list.h>
-+#include <linux/mutex.h>
-+#include <linux/phy.h>
-+#include <linux/phy_mux.h>
-+#include <linux/property.h>
-+#include <linux/slab.h>
-+#include <linux/xarray.h>
-+
-+static LIST_HEAD(phy_muxes);
-+static DEFINE_MUTEX(phy_mux_mutex);
-+
-+struct phy_mux {
-+	struct list_head node;
-+	struct device *dev;
-+
-+	struct xarray ports;
-+	int n_ports;
-+	int max_n_ports;
-+
+@@ -14,6 +14,11 @@
+ static LIST_HEAD(phy_muxes);
+ static DEFINE_MUTEX(phy_mux_mutex);
+ 
++enum phy_mux_state {
++	PHY_MUX_STOPPED,
++	PHY_MUX_STARTED,
 +};
 +
-+/**
-+ * phy_mux_alloc() - Allocate a mux
-+ * @dev: The mux device
-+ * @max_n_ports: How many ports the mux accepts
-+ *
-+ * The mux is freed with phy_mux_free().
-+ *
-+ * Returns: the mux, or an ERR_PTR.
-+ */
-+struct phy_mux *phy_mux_alloc(struct device *dev, int max_n_ports)
+ struct phy_mux {
+ 	struct list_head node;
+ 	struct device *dev;
+@@ -26,12 +31,97 @@ struct phy_mux {
+ 	struct xarray ports;
+ 	int n_ports;
+ 	int max_n_ports;
++
++	struct phy_mux_port *current_port;
++	enum phy_mux_state state;
+ };
+ 
++static void phy_mux_port_deselect(struct phy_mux_port *port)
 +{
-+	struct phy_mux *mux;
-+
-+	mux = kzalloc_obj(*mux);
-+	if (!mux)
-+		return ERR_PTR(-ENOMEM);
-+
-+	xa_init_flags(&mux->ports, XA_FLAGS_ALLOC1);
-+
-+	mux->dev = dev;
-+	mux->max_n_ports = max_n_ports;
-+
-+	return mux;
++	if (port->ops && port->ops->deselect)
++		port->ops->deselect(port);
 +}
-+EXPORT_SYMBOL_GPL(phy_mux_alloc);
 +
-+static void phy_mux_port_destroy(struct phy_mux_port *mux_port)
+ static void phy_mux_phy_link_change(struct phy_device *phydev, bool up)
+ {
+ }
+ 
++static void phy_mux_port_set_parent_phy(struct phy_mux *mux,
++					struct phy_mux_port *port, bool used)
 +{
-+	switch (mux_port->type) {
-+	case PHY_MUX_PORT_PHY:
-+		fwnode_handle_put(mux_port->fwnode);
-+		break;
++	if (port->type != PHY_MUX_PORT_PHY)
++		return;
++
++	if (!used)
++		port->phydev->phy_link_change = phy_mux_phy_link_change;
++
++	if (mux->netdev)
++		mux->netdev->phydev = used ? port->phydev : NULL;
++}
++
++static void __phy_mux_deselect_port(struct phy_mux *mux,
++				    struct phy_mux_port *port)
++{
++	if (mux->pops && mux->pops->deselect) {
++		mux->pops->deselect(mux, port, mux->parent_priv);
++		phy_mux_port_set_parent_phy(mux, port, false);
 +	}
 +
-+	kfree(mux_port);
++	phy_mux_port_deselect(port);
++
++	port->selected = false;
 +}
 +
-+/**
-+ * phy_mux_register_port() - Add a port to a mux
-+ * @mux: The mux, not registered yet
-+ * @port: The port, allocated with kzalloc(). The mux owns it from then on
-+ *	  and frees it in phy_mux_free().
-+ *
-+ * Returns: 0 on success, -EBUSY if the mux is full, or a negative error.
-+ */
-+static int phy_mux_register_port(struct phy_mux *mux,
++static int __phy_mux_select_port(struct phy_mux *mux,
 +				 struct phy_mux_port *port)
 +{
 +	int ret;
 +
-+	if (mux->n_ports >= mux->max_n_ports)
-+		return -EBUSY;
++	if (mux->pops && mux->pops->select) {
++		ret = mux->pops->select(mux, port, mux->parent_priv);
++		phy_mux_port_set_parent_phy(mux, port, !ret);
++		if (ret)
++			return ret;
++	}
 +
-+	ret = xa_alloc(&mux->ports, &port->id, port, xa_limit_16b, GFP_KERNEL);
++	port->selected = true;
++
++	return 0;
++}
++
++static int phy_mux_select(struct phy_mux *mux, struct phy_mux_port *port)
++{
++	int ret;
++
++	if (mux->current_port == port)
++		return 0;
++
++	if (mux->current_port) {
++		__phy_mux_deselect_port(mux, mux->current_port);
++		mux->current_port = NULL;
++	}
++
++	if (!port)
++		return 0;
++
++	ret = __phy_mux_select_port(mux, port);
 +	if (ret)
 +		return ret;
 +
-+	mux->n_ports++;
++	mux->current_port = port;
 +
 +	return 0;
 +}
 +
-+/**
-+ * phy_mux_fwnode_add_ports() - Create the ports described under a fwnode
-+ * @mux: The mux
-+ * @fwnode: The mux device's fwnode, each child being a port with a
-+ *	    phy-handle and a phy-mode
-+ *
-+ * The PHYs themselves are only looked up when the mux gets attached.
-+ *
-+ * Returns: 0 on success or a negative error.
-+ */
-+int phy_mux_fwnode_add_ports(struct phy_mux *mux,
-+			     const struct fwnode_handle *fwnode)
++static void phy_mux_phy_power_down(struct phy_mux_port *port)
 +{
-+	struct fwnode_handle *child, *phy_fwnode;
-+	struct phy_mux_port *port;
-+	int ret;
-+
-+	fwnode_for_each_available_child_node(fwnode, child) {
-+		phy_fwnode = fwnode_get_phy_node(child);
-+		if (IS_ERR(phy_fwnode)) {
-+			ret = PTR_ERR(phy_fwnode);
-+			goto err;
-+		}
-+
-+		port = kzalloc_obj(*port);
-+		if (!port) {
-+			fwnode_handle_put(phy_fwnode);
-+			ret = -ENOMEM;
-+			goto err;
-+		}
-+
-+		port->type = PHY_MUX_PORT_PHY;
-+		port->fwnode = phy_fwnode;
-+		port->mux = mux;
-+
-+		ret = fwnode_get_phy_mode(child);
-+		if (ret < 0) {
-+			phy_mux_port_destroy(port);
-+			goto err;
-+		}
-+		port->interface = ret;
-+
-+		ret = phy_mux_register_port(mux, port);
-+		if (ret) {
-+			phy_mux_port_destroy(port);
-+			goto err;
-+		}
-+	}
-+
-+	return 0;
-+
-+err:
-+	fwnode_handle_put(child);
-+	return ret;
++	phy_suspend(port->phydev);
 +}
-+EXPORT_SYMBOL_GPL(phy_mux_fwnode_add_ports);
 +
-+/**
-+ * phy_mux_register() - Make the mux available to its parent
-+ * @mux: The mux, with all its ports added
-+ *
-+ * Returns: 0 on success or a negative error.
-+ */
-+int phy_mux_register(struct phy_mux *mux)
-+{
-+	mutex_lock(&phy_mux_mutex);
-+	list_add(&mux->node, &phy_muxes);
-+	mutex_unlock(&phy_mux_mutex);
++static const struct phy_mux_port_ops phy_mux_phy_power_ops = {
++	.deselect = phy_mux_phy_power_down,
++};
 +
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(phy_mux_register);
-+
-+/**
-+ * phy_mux_unregister() - Make the mux unavailable to its parent
-+ * @mux: The mux, registered
-+ *
-+ * The mux still has to be freed with phy_mux_free().
-+ */
-+void phy_mux_unregister(struct phy_mux *mux)
-+{
-+	mutex_lock(&phy_mux_mutex);
-+	list_del(&mux->node);
-+	mutex_unlock(&phy_mux_mutex);
-+}
-+EXPORT_SYMBOL_GPL(phy_mux_unregister);
-+
-+/**
-+ * phy_mux_free() - Free a mux and its ports
-+ * @mux: The mux, not registered
-+ */
-+void phy_mux_free(struct phy_mux *mux)
-+{
-+	struct phy_mux_port *port;
-+	unsigned long id;
-+
+ static int phy_mux_port_bind_phy(struct phy_mux_port *mux_port)
+ {
+ 	struct phy_device *phydev;
+@@ -129,6 +219,9 @@ static int phy_mux_attach(struct phy_mux *mux, struct net_device *dev,
+ 	if (has_phys)
+ 		dev->phydev = NULL;
+ 
 +	xa_for_each(&mux->ports, id, port)
-+		phy_mux_port_destroy(port);
++		phy_mux_port_deselect(port);
 +
-+	xa_destroy(&mux->ports);
-+	kfree(mux);
+ 	if (dev->dev.parent)
+ 		mux->devlink = device_link_add(dev->dev.parent, mux->dev,
+ 					       DL_FLAG_STATELESS);
+@@ -188,13 +281,15 @@ EXPORT_SYMBOL_GPL(fwnode_phy_mux_attach);
+  * phy_mux_detach() - Detach the mux from its parent
+  * @mux: The mux
+  *
+- * The PHYs behind the mux are detached.
++ * The mux is stopped and its PHYs are detached. Caller must hold rtnl when
++ * the mux was started.
+  */
+ void phy_mux_detach(struct phy_mux *mux)
+ {
+ 	if (!mux->netdev)
+ 		return;
+ 
++	phy_mux_stop(mux);
+ 	phy_mux_detach_phys(mux);
+ 
+ 	if (mux->devlink) {
+@@ -208,6 +303,41 @@ void phy_mux_detach(struct phy_mux *mux)
+ }
+ EXPORT_SYMBOL_GPL(phy_mux_detach);
+ 
++/**
++ * phy_mux_start() - Start selecting ports
++ * @mux: The mux, attached
++ *
++ * To be called when the parent is ready to use the PHY of the selected
++ * port, typically when the interface is brought up. Caller must hold rtnl.
++ */
++void phy_mux_start(struct phy_mux *mux)
++{
++	struct phy_mux_port *port;
++	unsigned long id = 0;
++
++	mux->state = PHY_MUX_STARTED;
++
++	port = xa_find(&mux->ports, &id, ULONG_MAX, XA_PRESENT);
++	phy_mux_select(mux, port);
 +}
-+EXPORT_SYMBOL_GPL(phy_mux_free);
-diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
-new file mode 100644
-index 000000000000..3dde6dd57faf
---- /dev/null
-+++ b/include/linux/phy_mux.h
-@@ -0,0 +1,44 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+
-+#ifndef __PHY_MUX_H
-+#define __PHY_MUX_H
-+
-+#include <linux/phy.h>
-+
-+struct device;
-+struct fwnode_handle;
-+struct phy_mux;
-+struct phy_mux_port;
-+
-+enum phy_mux_port_type {
-+	PHY_MUX_PORT_PHY,
-+};
++EXPORT_SYMBOL_GPL(phy_mux_start);
 +
 +/**
-+ * struct phy_mux_port - One of the multiplexed channels of a MII multiplexer
-+ * @id: Identifier of the port, unique within the mux
-+ * @mux: The mux this port belongs to
-+ * @type: What sits behind that port
-+ * @phydev: For PHY_MUX_PORT_PHY, the PHY device behind the port, while the
-+ *	    mux is attached
-+ * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY
-+ * @interface: The MII mode the link runs in when this port is selected
++ * phy_mux_stop() - Deselect the port in use and stop selecting ports
++ * @mux: The mux
++ *
++ * Does nothing when the mux isn't started. Caller must hold rtnl otherwise.
 + */
-+struct phy_mux_port {
-+	u32 id;
-+	struct phy_mux *mux;
-+	enum phy_mux_port_type type;
-+	struct phy_device *phydev;
-+	struct fwnode_handle *fwnode;
++void phy_mux_stop(struct phy_mux *mux)
++{
++	if (mux->state < PHY_MUX_STARTED)
++		return;
 +
-+	phy_interface_t interface;
++	mux->state = PHY_MUX_STOPPED;
++	phy_mux_select(mux, NULL);
++}
++EXPORT_SYMBOL_GPL(phy_mux_stop);
++
+ /**
+  * phy_mux_alloc() - Allocate a mux
+  * @dev: The mux device
+@@ -305,6 +435,7 @@ int phy_mux_fwnode_add_ports(struct phy_mux *mux,
+ 		port->type = PHY_MUX_PORT_PHY;
+ 		port->fwnode = phy_fwnode;
+ 		port->mux = mux;
++		port->ops = &phy_mux_phy_power_ops;
+ 
+ 		ret = fwnode_get_phy_mode(child);
+ 		if (ret < 0) {
+@@ -357,6 +488,7 @@ void phy_mux_unregister(struct phy_mux *mux)
+ 	rtnl_lock();
+ 	if (mux->netdev && mux->pops && mux->pops->detach)
+ 		mux->pops->detach(mux, mux->parent_priv);
++	phy_mux_stop(mux);
+ 	rtnl_unlock();
+ }
+ EXPORT_SYMBOL_GPL(phy_mux_unregister);
+diff --git a/include/linux/phy_mux.h b/include/linux/phy_mux.h
+index cdc58b56a3b4..6a42ffff02b7 100644
+--- a/include/linux/phy_mux.h
++++ b/include/linux/phy_mux.h
+@@ -11,6 +11,14 @@ struct net_device;
+ struct phy_mux;
+ struct phy_mux_port;
+ 
++/**
++ * struct phy_mux_port_ops - ops for the multiplexed mii ports of the mux
++ * @deselect: Disconnect the port from the MII
++ */
++struct phy_mux_port_ops {
++	void (*deselect)(struct phy_mux_port *port);
 +};
 +
-+struct phy_mux *phy_mux_alloc(struct device *dev, int max_n_ports);
-+int phy_mux_fwnode_add_ports(struct phy_mux *mux,
-+			     const struct fwnode_handle *fwnode);
-+int phy_mux_register(struct phy_mux *mux);
-+void phy_mux_unregister(struct phy_mux *mux);
-+void phy_mux_free(struct phy_mux *mux);
+ enum phy_mux_port_type {
+ 	PHY_MUX_PORT_PHY,
+ };
+@@ -23,8 +31,10 @@ enum phy_mux_port_type {
+  * @phydev: For PHY_MUX_PORT_PHY, the PHY device behind the port, while the
+  *	    mux is attached
+  * @fwnode: For PHY_MUX_PORT_PHY, the firmware node of that PHY
++ * @ops: How to drive that port
+  * @interface: The MII mode the link runs in when this port is selected
+  * @attached: For PHY_MUX_PORT_PHY, the PHY is attached to the mux's netdev
++ * @selected: The port currently drives the MII
+  */
+ struct phy_mux_port {
+ 	u32 id;
+@@ -33,20 +43,29 @@ struct phy_mux_port {
+ 	struct phy_device *phydev;
+ 	struct fwnode_handle *fwnode;
+ 
++	const struct phy_mux_port_ops *ops;
+ 	phy_interface_t interface;
+ 
+ 	bool attached;
++	bool selected;
+ };
+ 
+ /**
+  * struct phy_mux_parent_ops - Ops for the device providing the single MII
+  *				that's multiplexed, usually the MAC
+  * @attach: The mux is attached to the parent.
++ * @select: A port was selected, the parent must now use it (e.g. connect
++ *	    to its PHY)
++ * @deselect: The port is no longer in use
+  * @detach: The mux is going away, the parent must detach from it. Called with
+  *	    rtnl held.
+  */
+ struct phy_mux_parent_ops {
+ 	void (*attach)(struct phy_mux *mux, void *priv);
++	int (*select)(struct phy_mux *mux, struct phy_mux_port *port,
++		      void *priv);
++	void (*deselect)(struct phy_mux *mux, struct phy_mux_port *port,
++			 void *priv);
+ 	void (*detach)(struct phy_mux *mux, void *priv);
+ };
+ 
+@@ -63,6 +82,8 @@ int fwnode_phy_mux_attach(const struct fwnode_handle *fwnode,
+ 			  struct net_device *dev, u32 phy_flags,
+ 			  const struct phy_mux_parent_ops *pops, void *priv);
+ void phy_mux_detach(struct phy_mux *mux);
++void phy_mux_start(struct phy_mux *mux);
++void phy_mux_stop(struct phy_mux *mux);
+ 
+ #else
+ 
+@@ -78,6 +99,14 @@ static inline void phy_mux_detach(struct phy_mux *mux)
+ {
+ }
+ 
++static inline void phy_mux_start(struct phy_mux *mux)
++{
++}
 +
-+#endif /* __PHY_MUX_H */
++static inline void phy_mux_stop(struct phy_mux *mux)
++{
++}
++
+ #endif /* CONFIG_PHY_MUX */
+ 
+ #endif /* __PHY_MUX_H */
 -- 
 2.56.1
 
