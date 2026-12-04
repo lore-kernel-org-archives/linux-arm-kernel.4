@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6001B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA7606A32D
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 15:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h147+rdV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XezDXnP3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oSqTvIle;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtxdN/v/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+/v04keVGNElpkV3A+Gf/vT9aMtECcWY9IW6H+I5ZN8=; b=h147+rdVF7xhGQ
-	Tbbf2GB7624UhrWWDoVZpmzdOqAewtzCiqml7t0JUDtFTleGcqWhZRkOVMjregAgaPYP4y4cJm1wq
-	oXeClSCM819ncm8DHpVcOMW5J+QB4ibSOmAg7wXssVB/6YXcmydziINpylQMW4SL4NzQSwf4uVB3K
-	sTquxjj8QSZARtVFuC51+4LvEzMW1hWJGPKN4xj0fBPuc9Fmbm6ibdK9ySNbAdlNU0x+ygky3MEQR
-	v1bWqJWCL8uUSVdOviaBzWk8WsZMy7razFtHAUsOntBuBDuX4MP5AjLtaQ0IrEoasM4PaPKKuhuPL
-	FzsCtyn6L6pV/zndryIQ==;
+	List-Owner; bh=RMLtevl0IyaAX3xUnQa/JhjliYQNJmmGmtGGWiHt8LQ=; b=oSqTvIleMMYw/Z
+	vyQwijW4jco5pQGxYOXdFk11wqRrSxk0kz27aJsTtATSZmJKEpV9+RYJQXnNSPJ9nP/tfTTr8sL08
+	L2vDYKO0Vw1cX6DXjL0dI4PLnptTd7r29t5Nq+Hzueg195F5BUghUBflWB2CWOZ2mCehjY6x2U8mG
+	Mkg2Gx1OSXTDPFAV+N7tprxdb/LsybIDNqab7ESl6wyVicAPLJQjRKMxDPwDFio436pTg+RBs7Glp
+	tmwBJoiRLbZ8771JFhEzDjjFpOzkzClPB81IKs+quAWyqZKa7FdF+ti2ZI7XAlZyv/D6X/frT0Kz8
+	ucfcyxMByrttEo/KL8Ig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVL6-00000000mvB-1Xjo;
-	Fri, 04 Dec 2026 15:36:48 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZVKp-00000000msK-3Gtk;
+	Fri, 04 Dec 2026 15:36:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZVKf-00000000mpg-1X9E
+	id 1xZVKf-00000000mpd-0NJG
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 04 Dec 2026 15:36:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1321A45F1D;
-	Fri,  4 Dec 2026 15:36:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B781F0092C;
+	by sea.source.kernel.org (Postfix) with ESMTP id 7B9F94606D;
+	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6091F000CE;
 	Fri,  4 Dec 2026 15:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796398581;
-	bh=+/v04keVGNElpkV3A+Gf/vT9aMtECcWY9IW6H+I5ZN8=;
+	s=k20260515; t=1796398580;
+	bh=RMLtevl0IyaAX3xUnQa/JhjliYQNJmmGmtGGWiHt8LQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XezDXnP3rNbv9a6SjOegtW22nO6U7Y61qsehtKyhMOOFjSIw/sYbdgmBIWhrd18LE
-	 hUOOKl93V6hyACcQapJ569KbW+pCAyTgFZzdP+8M6KKrOmSVt4mMlw+XaiMkX5CRBp
-	 JEDakAkDrrA2CWmjB5ZhjanBhyaZsYx7pEX5p3R0tkvatb6gt+ZYrICxHObmDNwanu
-	 szzYoBzQNjPE2nYDuGHW3Hpm6hKr0boAspxdJ+rxDlrOMT4aXVEVEt+bsYSOCgZLBa
-	 mUYMSDWhjZwftp9jj98zlnO6KAnyzOkwsfM5b5bmREQy9DHeSTVA8+jSYcZnhk+w0n
-	 uC2RuYzS+Y38A==
+	b=HtxdN/v/bZhZH+l1AIOnkQ5g2GgOsffC9NJxQ62RBn3PtImqaFuNn3pG6NevsswiN
+	 crWZ2thoBomTLk7jY6kKFNmYtcX7rW6zOEnxfm2zzxJtNrPAlq7Jk9279YC0jYPYzD
+	 FZW54asetwbSPUYc3LN2dR9fG8wU7TCSkV/bItAsx2olB0BYgQbNud4CI+sfTx8T07
+	 wwfQB0Ma06pY+6ePIKsAEDSfsci3e9EsT3AsdXav2sWkSeSMku73jE9ua0RvO29jc3
+	 P1hdhbwH35Vl5UFXU+pAys2N2k7aBYwqq2U+AnK0kCBL45LJdF+G3epiRi9y7y+9Hu
+	 hauAnq4Ngbt9g==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xZVKd-00000007BHq-0ODT;
-	Fri, 04 Dec 2026 15:36:19 +0000
+	id 1xZVKc-00000007BHq-2Cqc;
+	Fri, 04 Dec 2026 15:36:18 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: Oliver Upton <oupton@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
@@ -59,29 +59,23 @@ To: Oliver Upton <oupton@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
+	Mark Brown <broonie@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/2] KVM: arm64: vgic-v3: Fix redistributor region indices above 255
-Date: Fri,  4 Dec 2026 15:36:12 +0000
-Message-ID: <179639847310.1420428.14982921754133566910.b4-ty@b4>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Handle trapped reads of SCTLR2_EL2
+Date: Fri,  4 Dec 2026 15:36:10 +0000
+Message-ID: <179639847313.1420428.13195913163275974743.b4-ty@b4>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
-References: <20261201-vgic-rdist-index-v1-0-1a2264239600@gmail.com>
+In-Reply-To: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
+References: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, christoffer.dall@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, raffaele.tranfaglia@gmail.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Rcpt-To: oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, broonie@kernel.org, ljs@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -101,26 +95,27 @@ X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 08:30:09 +0000, Raffaele Tranfaglia wrote:
-> The index field of KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION is 12 bits wide,
-> but kvm_vgic_addr() keeps it in a u8, so indices from 256 upwards alias
-> indices 0 to 255. Reading region 256 returns region 0, the first region
-> can be registered with index 256, and region 256 can never be
-> registered.
+On Sat, 28 Nov 2026 21:33:52 +0000, Mark Brown wrote:
+> A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
+> local emulation.  The descriptor for it uses access_vm_reg(), which
+> is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
+> for a read.
 > 
-> Patch 1 keeps the index in a u32, the type the redistributor region
-> helpers already take.
-> Patch 2 extends the vgic_init selftest to cover index 256, which fails
-> without patch 1.
+> Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
+> a straightforward read path.  For the write path this drops the use of
+> kvm_toggle_cache() which checks if cache flushes or disabling of
+> HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
+> so a write to it cannot trigger a flush.  If the caches were already on
+> we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
+> present on systems with FEAT_S2FWB this should not occur, but in any
+> case it would be a performance rather than correctness issue.
 > 
 > [...]
 
 Applied to fixes, thanks!
 
-[1/2] KVM: arm64: vgic-v3: Don't truncate the redistributor region index
-      commit: 7aefef11bab0197242ad95f981df1a2250c74b10
-[2/2] KVM: arm64: selftests: Test redistributor region indices above 255
-      commit: 62e5609d453f15d4caec25d46204b957d7dc5b3a
+[1/1] KVM: arm64: Handle trapped reads of SCTLR2_EL2
+      commit: bafb0d70cc7982aff58fb78c08a5c69bf767c812
 
 Cheers,
 
