@@ -2,73 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616A6606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D33A606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon,  7 Dec 2026 12:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eYjLCsWa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oy/tPrnc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Tv0/3Jj8;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwSvEAc0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=; b=eYjLCsWaBz6dVP
-	FWWHF6R63QkXEtc4KSvw6KpHGZYY6AXGro9HRYTGf9rHu2umMZXVDI6uGenEpUU4GdSBlALHcg/3J
-	BE1wEQ7mkaLAcnFk3+D+Lu7HmmzEvb2RD/bbKhnrvBjx+NPyYnoXWeJwEMDB+DkEEiEjOJCnyuirx
-	aj0PtWCEnEkDUnu5sp9Enw7ULpFOidSulbdDT7jMQZNV2IpujGsu9gahWzu2twLfSw1B3ztCJ30Dw
-	D6SOxGhf4Lwp2Z2wNSCwtjd5sCaxsw85BH6sQ6ZQfk8W6MiMwm7Y3CWAl1FHpyhBsAIbiwKufs7kf
-	XPo+1rEs+j094GL2wyJQ==;
+	List-Owner; bh=ZRswfuI7SqA6Qfz/8CmyNaVEqlX7iD6F0aQkGJBXowo=; b=Tv0/3Jj85bXUxA
+	sNWIWB+slpeWxossAT7txjzRRnUxqL13CmP40Ma/098G9ujw3zt0hyWFEpex8rseAiGD0CcPfer2f
+	6Hq11X974FTZzrPP1Hzb74dBd1TDTE5BgyWZ2rodbQaA4QcFV2B20XwvkyvHBQByY6NL4BDwBn0cl
+	AMtEtNFTSLAUsqszkZ2d6bZCq2olTL821CT7V124btTczUUvEub1X92nKnQkOb2d7NX6id/955kVV
+	c+jk2WXrLWLSVAqAB/BdNj+QRnurhC4TBzynsagsOc1Y+igvMkj5K8tcz5iyNDiZH6SVo0KBFbWSJ
+	M50PdJweAhxCMFzg+dEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYF0-00000005htw-2A8d;
-	Mon, 07 Dec 2026 12:54:50 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xaYF9-00000005hwH-2jS0;
+	Mon, 07 Dec 2026 12:54:59 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYEz-00000005htX-0g6a
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 07 Dec 2026 12:54:49 +0000
+	id 1xaYF8-00000005hvu-0R34;
+	Mon, 07 Dec 2026 12:54:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5CF2C61FFC;
-	Mon,  7 Dec 2026 12:54:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BB61F00A12;
-	Mon,  7 Dec 2026 12:54:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D8D2A40456;
+	Mon,  7 Dec 2026 12:54:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CDF1F00936;
+	Mon,  7 Dec 2026 12:54:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648088;
-	bh=7I2pujMOtIMHp5HVvjZM6cYS/b5uv3C67Smd/CPA5jU=;
+	s=k20260515; t=1796648097;
+	bh=ZRswfuI7SqA6Qfz/8CmyNaVEqlX7iD6F0aQkGJBXowo=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Oy/tPrncVBWbG7Y3WKbr7bu0b4XD57xzZekJwjjh1q1FUJBSldrCoYi2vFOC4AV5U
-	 rNySCO8L6t6/OpkHc+a0GbqBDix3/5QfSLFLf/GnMEY0AZogG5d5Ubg/FXGKO5BJKs
-	 J85iU5rrbpiVjHULWA1I3PukrUOBKIxYOmsz9SWRQae+CWLQ9MiSfK6ROsxV3wtuah
-	 vdMAuaBxbZ/iIoJSr1WrewWLCYD2Soa6YCZBR72cgAvtVrl9vsna12GHoTdMozSJfE
-	 jf4kR4oJ+Gs1BLkDBAc2JWBx1Wbvm3Kvv12wYZIkgtylHMvSCGcFGDuz6Igxl6ambl
-	 IMVIjUO3/iXag==
+	b=EwSvEAc0UGq/ZghhNhc8CFqUQ4kGZukXkG+sTLpEOEbTaMTDQPf8TOsdBrGMfjb41
+	 8twNZbK/vl1Uv+DWHrnNFaFB5gth+wRCfJn1HaIGaLhO5XDwIwht0sNeEAmfXT/HH0
+	 L7w7l1JHk0dDM1WEPcwJoaQLzONA2Z+U9OFdJElpOheqcOS4+4PEW4yHtVyGfWjmGC
+	 ZrPbACHzEBmgL4za92SuyPXRHjSJcRSa1av3zDo7B//5WfktDJZ/rGKECH0pogAnmt
+	 RpgUl/x6HHFHEffUj9qky7SHZ6I8jskoFxgr8wmVKkjFiNdCXvIV3VZ/qyOXBYZXTD
+	 4uicKaQSwtb4Q==
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Michal Simek <michal.simek@amd.com>, 
- Dhanunjanrao Katta <katta.dhanunjanrao@amd.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- naveen.gaddipati@amd.com, git@amd.com
-In-Reply-To: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
-References: <20261130071020.2144873-1-katta.dhanunjanrao@amd.com>
-Subject: Re: [PATCH v2 0/6] ASoC: xlnx: update audio formatter support
-Message-Id: <179640923340.164407.15561516038239678505.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:33:53 +0000
+To: Yang Siyuan <hsyysy@163.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, 
+ Nicolas Frattaroli <frattaroli.nicolas@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
+ linux-sound@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261127153024.2348805-1-hsyysy@163.com>
+References: <20261127153024.2348805-1-hsyysy@163.com>
+Subject: Re: [PATCH] ASoC: rockchip: i2s-tdm: add I2S_XFER to register
+ defaults
+Message-Id: <179641086940.164407.13443811624907943907.b4-ty@b4>
+Date: Fri, 04 Dec 2026 19:01:09 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2027; i=broonie@kernel.org;
- h=from:subject:message-id; bh=oA2VrmgSrXcqJUhhwrZyIXJRT9PuXByMJIf9UXDw6Q0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1ky2+JfxLaWgaKvnYcvf3MLibyvEk1t4d089Lxtc+
- 611xRHJjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykz5SR4airdd1q01lhXYof
- 9119rxTBNfH9Dbl1ipenN37tCWdqXcnwP+UI//EnDawbLD6nxrrpRRtc8rE7t/na5zYRi2dKE+o
- fcwEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1133; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=oSwuN4dPbGUgR9iKTUEXyYWrPaqEEHz6BkRgiNl3iyg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1syzWsuW4Omctyer7F39u6yeD9/P5b+LPDpFaP46k
+ WNnMqYd6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEuPYw/JW3692zZNMvhz0H
+ l7sd2fPcrtg0+O2+4NPPGQ5OtWiQ22HHyHAw2VOD7enu/SJ6/I4VfnOnv+y7qH9zJl/kS5sOnrc
+ B71kA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -89,16 +87,8 @@ X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 12:40:14 +0530, Dhanunjanrao Katta wrote:
-> ASoC: xlnx: update audio formatter support
-> 
-> This series updates the Xilinx audio formatter driver and bindings.
-> 
-> It adds the AXI4-Stream clocks, enables the required clocks in the
-> driver, takes the DMA address width from the device tree, and adds
-> support for up to eight channels.
-> 
-> [...]
+On Fri, 27 Nov 2026 23:30:24 +0800, Yang Siyuan wrote:
+> ASoC: rockchip: i2s-tdm: add I2S_XFER to register defaults
 
 Applied to
 
@@ -106,18 +96,8 @@ Applied to
 
 Thanks!
 
-[1/6] ASoC: dt-bindings: xlnx,audio-formatter: move allOf to the bottom
-      https://git.kernel.org/broonie/sound/c/5cd76f2e304a
-[2/6] ASoC: dt-bindings: xlnx,audio-formatter: add the AXI4-Stream clocks
-      https://git.kernel.org/broonie/sound/c/6fd68981ecbc
-[3/6] ASoC: dt-bindings: xlnx,audio-formatter: add xlnx,addrwidth
-      https://git.kernel.org/broonie/sound/c/43ea69e5eb27
-[4/6] ASoC: xlnx: formatter: get the stream and audio clocks
-      https://git.kernel.org/broonie/sound/c/441913a93646
-[5/6] ASoC: xlnx: formatter: set the DMA mask from xlnx,addrwidth
-      https://git.kernel.org/broonie/sound/c/c08293505965
-[6/6] ASoC: xlnx: formatter: advertise up to eight channels
-      https://git.kernel.org/broonie/sound/c/6cfd4e521f07
+[1/1] ASoC: rockchip: i2s-tdm: add I2S_XFER to register defaults
+      https://git.kernel.org/broonie/sound/c/56d213a97606
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
