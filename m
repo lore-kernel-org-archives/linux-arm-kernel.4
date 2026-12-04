@@ -2,248 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CE7606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 22:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950BD606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 23:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sNFTFJGI;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=udmQPXqw;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=AgU3slKH;
-	dkim=neutral header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=sTPkrpyU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LZyc03T/;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gttHO4oL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=53M5/nYAwU6bB3sIR9xOsVa+ZIpE6jdQqceTib19A7s=; b=sNFTFJGIKAA9JV9zPPLt2gPpbn
-	TwW4Y/tj2KAHAKeXgKE+k8httv5m8LXMst0qYtrMjnS06UXLIEtf+nVlrXWCg76x30jMNhBI5KPrg
-	JwMTyu/2GromeCn51M06pQzV0V1EFUtvIyunRDdXlPAr3Ls97WMWFM7vNXY6xAESc6ZzmXSYEziaO
-	YnG1GWFszu0qbrUUQt19VLd9wx48UfifOhxO5UqaEDotzPTjktro12+ZVm80mTyms39wV2g15gsym
-	VjHdpSXOuiMplHoZQa5DI73RAB3IFMduvQIXh+u5fExN5gBn4fVkx/Ukn9i7gzAOtU87rMsfirEG3
-	CaYujNZA==;
+	bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; b=LZyc03T/zwQoUEW7i7dUacqo8U
+	mNobcLXK7cPCcZmKDdeARkAHUvNW7s2hHeosouvf7X5GUPPNSRav94rqPPL0jBf6DzbCfe/NyA+Mf
+	fdeZiRInNZhUslXMYlt/PmDq/WmGgxr4ZgYSYWSf29Y7NcIXFa6f/S/1aDmyUkv77R7zAwlWKuNpd
+	vlP9FrvVx0WbNwzZo00VCQHF66Rl7OkWFeyjNQg6v7GaYLSUJsghHy5U54C2T720Dg0gqwA6+Ounq
+	nwa0tPC3qz6N6OBx5wrRPvY8yGitA38S9pAHLUPhiIkPl4ddCDQoUFfR0uF4xhKsnnn9bJtanFj7J
+	PZOgxr0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZc2v-00000001hI8-0EKD;
-	Fri, 04 Dec 2026 22:46:29 +0000
-Received: from mx0a-00230701.pphosted.com ([148.163.156.19])
+	id 1xZcHV-00000001iZx-05Vr;
+	Fri, 04 Dec 2026 23:01:33 +0000
+Received: from sender6-op-o11.zoho.com ([165.173.180.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZc2c-00000001hEd-1jXT;
-	Fri, 04 Dec 2026 22:46:21 +0000
-Received: from pps.filterd (m0297266.ppops.net [127.0.0.1])
-	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4LdOMp3818989;
-	Fri, 4 Dec 2026 14:46:02 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-id:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	pfptdkimsnps; bh=53M5/nYAwU6bB3sIR9xOsVa+ZIpE6jdQqceTib19A7s=; b=
-	udmQPXqw9g6AEW8lOCf0erPmLs9qAoJoB/oVUvg27K5pwJKopujrWCGE7ZNppi2w
-	lEux3PYhwrmWoGs5Ls6QdDUW0a6zJqkxuIw9BJXKgEyI70d8y2y9lRYXMyjlXmlo
-	g+3P21k59Tvf87moIdlbxAeB8r3TBBj6qUrEPNtWb7RLXHHmkAAPUSMxj3NV8eQc
-	tF0l6JEfMzyQXDiTfAkjJrem8HG2dIDGsXIDekU03PSKKr/5uazBX3TBQ6wem1Lm
-	tj/zxyYdrhKHeM71AG9xFzg6OyQ85pQKSHcncJWCC44uV0fQ7kvYKvKX6tStQSRY
-	B3McpzNPyN5rmh5HyKBrRA==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.87.133])
-	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jc3vg0xka-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:46:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1796424361; bh=53M5/nYAwU6bB3sIR9xOsVa+ZIpE6jdQqceTib19A7s=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
-	b=AgU3slKHl4bQjxIH6fTLF6K+7Cv45UsvzABZO9lIVJcsgB3Mby+FjU7QCJ+aNVLD/
-	 q8UnX1s8quJqhaE8SotsV3Dxu/wpkDkrBfbiUTdv+osjMgMbis3qPqQxDUDTKTf0qZ
-	 V3eVwWz8F0SMI2ZDZXFh6hZ2KnnF/d+gaSCBkCqBl2Ud5anbV7+ppITftbR4biBTGA
-	 0KSU3CGnOQL4goa+KKTxpcbzoMQcUsEqEqmvbyZgWRhz2QjoGZDalMnJIXD1vmgM5Y
-	 Txw1aQKgbRluxweH/K+OAL2DiQTSBSVtLypzL0uWNQbxFw2OaIyuPnTu3AqkcYeWSr
-	 poQZbqopy9XKw==
-Received: from mailhost.synopsys.com (badc-mailhost3.synopsys.com [10.192.0.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 1404F4019C;
-	Fri,  4 Dec 2026 22:46:00 +0000 (UTC)
-Received: from o365relay-in.synopsys.com (sv2-o365relay1.synopsys.com [10.202.1.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
-	by mailhost.synopsys.com (Postfix) with ESMTPS id 4DED6A0076;
-	Fri,  4 Dec 2026 22:45:59 +0000 (UTC)
-Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com;
-	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=sTPkrpyU;
-	dkim-atps=neutral
-Received: from SN1PR07CU001.outbound.protection.outlook.com (mail-sn1pr07cu00103.outbound.protection.outlook.com [40.93.14.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
-	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
-	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
-	by o365relay-in.synopsys.com (Postfix) with ESMTPS id CDE1B401C5;
-	Fri,  4 Dec 2026 22:45:56 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UAEEyjTJi3kOWkuZzaWYXTgGq4lGQurV4T4Nn2O5aJlY3BZPiUUzAr5NHwR+imdaaDwUXcfFN77P7kRsF3odoJPgxgSO1ApJTfN393esLCJtEaS/9S9hdqVvwKPBQ05P3fPIK/syU4csc2ZP5v88HMzXBHOAkhzkFqNvmVpOiDGxhbKqR/yDxB0Lg3S5MjNiwTAN2YZznofBYIrKcJ3KamY99C1xuYG8KAwlTl/ip+3+Nysnub1o68ZdJCtUsBLAxNC0OnQLkW/XcoIAwslU2n6zQtX1hMQ9jj44c59l0lG1Ucbg5qbKcMXv/SO7tPm7uFmGNOXrFZ5lgp9iSGDObA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=53M5/nYAwU6bB3sIR9xOsVa+ZIpE6jdQqceTib19A7s=;
- b=r5sYKHFwYkexpzUPhwQyMCN/XceLlMT+f6A/qfeMyhRK4Mu4IoxzaXH5r4bWLD4zmJRvx7HwIaVTz0kwG/vacQ1JUVgIi6UtAz9YR6qgBZmIwmfdX2KYGQseg72BtXwiJwm6Rq/qN+zZmjsoodM4wMyWrbH08Jz3KPoScpDNSpGUcSmjUipOTf46H7u/Dszh57XCwRf9eFQblG16ed/3eFFnNqjTu9nCF3czaFIwsyqKSjN7b694obCqOFkm8cQro70qwIRJsSIJc71oTmTjbZiG/GjTMMWEtySEA0C5rEyCkw87y59gUAA/Qnwp4P0HX6tmPZJgWIUG79cgYsHUzg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
- dkim=pass header.d=synopsys.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=53M5/nYAwU6bB3sIR9xOsVa+ZIpE6jdQqceTib19A7s=;
- b=sTPkrpyUEHPRdtRhiEvrPKOYsazAI9xVb5jvsVnFa3T5kw6n+st0F4HldcfyrEnfAnOXgSZED32UJVI0G+n28NOSZCFScXiyW3jJ7jFDXKZYmlkYNG6u8jOV4D+sKyTxZskaHysNLfhp2kjVYsz4VmNq8E1iPlhJJtzPCeztzbs=
-Received: from DS7PR12MB9525.namprd12.prod.outlook.com (2603:10b6:8:251::12)
- by DS0PR12MB6653.namprd12.prod.outlook.com (2603:10b6:8:cf::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 22:45:46 +0000
-Received: from DS7PR12MB9525.namprd12.prod.outlook.com
- ([fe80::4125:6ab7:5608:96c4]) by DS7PR12MB9525.namprd12.prod.outlook.com
- ([fe80::4125:6ab7:5608:96c4%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 22:45:45 +0000
-X-SNPS-Relay: synopsys.com
-From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-To: Sebastian Reichel <sebastian.reichel@collabora.com>
-CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-        Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-        Igor Paunovic <royalnet026@gmail.com>,
-        Alexey Charkov <alchark@flipper.net>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-        "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-        "linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>,
-        "linux-phy@lists.infradead.org" <linux-phy@lists.infradead.org>,
-        "kernel@collabora.com" <kernel@collabora.com>
-Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-Thread-Topic: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
- lock
-Thread-Index: AQHdc9Pk32LkdelSTkinviTE+u26cbdLpLOAgAGVNwCAACK+gIAAPeiA
-Date: Fri, 4 Dec 2026 22:45:44 +0000
-Message-ID: <axM_nFg9Ob8hmrXA@vbox>
-References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
- <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
- <2026120340-designing-playroom-0d07@gregkh> <axLsanr0m83u7uEd@venus>
- <axMMyT5G4TPrGvO5@vbox>
-In-Reply-To: <axMMyT5G4TPrGvO5@vbox>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=synopsys.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS7PR12MB9525:EE_|DS0PR12MB6653:EE_
-x-ms-office365-filtering-correlation-id: 9a92a7c4-4e3a-45a3-8198-08df52585538
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|18002099003|22082099003|11063799006|56012099006|10067099003|261026121527099003|261022075727099003|261021121427099003|261021135927099003|261021123027099003|261102123227099003|38070700021;
-x-microsoft-antispam-message-info: eRjx2ND7sbpynXywc9cl00is4tt603KxKDfpsrcxeY51qx7KGaL3IQE0YiN0rw4mq0+FTH/cmI+etqUSK/WMisdiE3d1Nzi8Oxw1Ow+cmgrmU0HJaQippGIuhrLSHeEL+pR71K44SIfV9TgWSvpgoHM4yyxSO0cIm5n5CGAIg0u/n/pWkxVhv/aqvJowCeG43SjN/mT54kIf710zT0X2oZnz9/xeTBy5GOxqT7LWQqELyrzP1bc6I8/Wu/FHi7/G+C2M64tLP7hZKxAP5j4wNSyM2mL6NeqamrtRYtYZqaIoUGEh0bEhSUriJNGrO+9Al0iCXJjVRLD48u3yLPHQzAXx05rSbIyfJVU3fYeUpYrpk4wOKSb9tBJA7+vaOyDiGa74lzvxSNWNO8ehI45puR6yeBkgWhEXOW98Z5rj94raiZ5YheyHxMF8Ioe8sKAh8mMtL6R6SdASQPd45jKoFA2to17nmmqgE2ZC8kpocdiMu1oJWn1aBDo6y35J/xo/PzWGTMZQVBVHtD6IEWBYG/8EBPkHKFjkzTnQqPWHs5/ikUqRGN2lOFVigEOObqoRHlvQa2eZj4Osi04IbtSxVuQmvUJHF+DrBwB+gYMENM7uZgVHwJzlk6vzqixCqVX49q93V63DVfUCkOiM3o35P5/1sPPH44UIQ3neRpzP76x+j2rqaxiQL4UwOcz75Xc36dXsZOeiaIS3JliRG/9t74FCTMX3RzRC7MHUFI7R94k=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9525.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(18002099003)(22082099003)(11063799006)(56012099006)(10067099003)(261026121527099003)(261022075727099003)(261021121427099003)(261021135927099003)(261021123027099003)(261102123227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?eHh4ZE9OTXpqNUJvMDFpSjVvbmp6YXo3cmNacHRkaFVjelVEb1g2dlFKMHgr?=
- =?utf-8?B?d0hpYUxzMncwQ1NrWm1QMDZoSzN0V0tmL291VExRNzVhL1piUHhoekRoVkJT?=
- =?utf-8?B?OE41bUsrUXVqNmQvRHUyOUtqYTZXZXZBSkV4UWJ2NStQNUUxYld5aFVJNmxq?=
- =?utf-8?B?NVBxaDdCT28rUERMUVJJditCL0tYclhVZzBIV1dvRmZlV2ZVYUNGNllPMGtW?=
- =?utf-8?B?N2Q1SitGaHVCZ280QUdFMFE2cWRqWU8yZWk0MW9EaFE0bkpZMTRnUXcxWjdE?=
- =?utf-8?B?KzgzRWZ5V1lrc0JvKzhGdFhlVE1RUlZHUHhlemFEOWVmMXNIOS9lZ1RyRnpB?=
- =?utf-8?B?UmZtcGJFUkp4NkJPT3Z4ZzNSRXlOa2lVM2VQSUlDajh1WUJpN3pyd1N4elpI?=
- =?utf-8?B?ZEpHcXpNTkNCRWNvSCtPcEVIQ2Zsd2VybjEvRHZ1N3RTZnVweWs2WmJBQ21J?=
- =?utf-8?B?YVc5cXB6ckRRWnIvS29pbG8zZ082L1hlQ2tlaXh1N2FoeTZrLzJqWksrOTNF?=
- =?utf-8?B?Zlp2dkZpTHRlZkZOL0k1VHZnTE1FV29qZEJiaTBsMW0zY0wzWXNHNHo5U0Ew?=
- =?utf-8?B?aldtaWpUcm1XY2RHc0ZHVTUrb3hUU2dLUFNabkNCWmh6cjFYZWVZckFnSk9k?=
- =?utf-8?B?MkdONWF3eDQxSVpUcGZpcVorcUEyQ1ZNZmhZa0U4N0Y5bFlqeHpkMFd6RDFL?=
- =?utf-8?B?QUJ6TVpKVEo2QUtPZUZjbTRLTmZrS3NFUlpwVVBWalByYllub0RnMkZ2MzNh?=
- =?utf-8?B?bHpzSGRNZk1XVlM3Q3hUVlU5RmtZWnA3SGlvOUozeU1EdlpWZmVQWU5QS1ox?=
- =?utf-8?B?NndrbjY0aUxuN1Flc3B2YUZyOGJEem93Qm82M3oySERIQkdmYlorNHBLckRO?=
- =?utf-8?B?aXpZU3pDQ0pOc21MT3A4bmFrYWEvbGVRODVlYVc0ajdSczhoaGQ4am96MXpW?=
- =?utf-8?B?QzNnREJOemx5Ris2blVkb3AydGVqT1ZFRGR1eDFicHdmcTM4MU93U281emZC?=
- =?utf-8?B?OGJ3Q3JrQlpsWE5rMlphREx1Q0QraFphanExYTQyaEtTbEN1WXpIbnhva0ho?=
- =?utf-8?B?UjExaHpXa0NROTJYZnNzRDdxcXhSWkNscVh2SFlkZi8zSzdJNzg4Z08rMk9L?=
- =?utf-8?B?MzhSOFp0ODF0TlhwdEsyMXdSUkhLdVNqQXVyWGVDaDFXT1NpMVF2cHlkUitE?=
- =?utf-8?B?VWtLRGhwZHU2NW5wQW8zeHphYXhCejU5N0p2ZTVpWkFubTh3ZW1hS0ZtZFln?=
- =?utf-8?B?V3ZyTmY0cE5xZ05DZ0orMEJxaHd1KzhwRXdCSUowdUFmN2NoT1dGT1Q4ejBI?=
- =?utf-8?B?MFlVTUJneC9peEh2S01WNUcyZUltN1YySTdFSVFSWkNLeE01V252WFRCL3Nx?=
- =?utf-8?B?cDBlcmxvdUY2MGF1R21xWEJ6TXZIa2R2bENZRmVjV3hqVkt5TENyMjFISlFN?=
- =?utf-8?B?TFA3VE43Vmt1Q3B1N2ZmVW8zVDA2TTlJOWtYT2M0M2thcFNvd0hIcDJBdmtR?=
- =?utf-8?B?Skx4dkwwYWxDMDY5NzBmS011SXhFaUt4NGV0SFpCb0JWV3pYay91WCtZa3V3?=
- =?utf-8?B?b2xaOFJiM0p3UUxjMml2NFcySStSRmtuN3N5RVZnc25CZm8ybVJXUnRVQmll?=
- =?utf-8?B?b21PM2NuRGRPVWZuVTF5TE9XUXRhcnlyaldReUhPSXN6WVFQMzZlS1ZqNW9Z?=
- =?utf-8?B?ZE1Vb2ZMZnJqL0dIeWdEcjJJZkVXTnNJVzUzK0RBRXAvckhtY2xjM20wQk1K?=
- =?utf-8?B?YWROSGp4Rjhvd0hEclB0Vk5CemlYTXNibHFMU0xSVWV6OURmSkVpVEFxakVL?=
- =?utf-8?B?SFhtVEZHM1FYZ05oTW91QnJjUDVDWGVHd25qdDloTWM2NEdlMlRuMkk3dnI1?=
- =?utf-8?B?ZkNIZE1HQ2VKK2hycTl4TzV5QUIydFhFRlNFdjM4U0lLcXpnVm9TeUZjYkR2?=
- =?utf-8?B?MDJCbHhPczMxcDU1RXBobTVGZE9NNU9vamRVK094QVREdGZDZW9KQk1OUjNU?=
- =?utf-8?B?aFR0MkM1bFhmR2Z0SWQ0T3NQcFJUSHlyUzI4akZJblFocTNuL0wwbTVQZFFZ?=
- =?utf-8?B?N00vS3lIYkRnbHpQS0ozYkZvYkFMZEx6N0haSFMyMlJBVGxiNVVxY3hTWGlE?=
- =?utf-8?B?ckpZcklhVGlrbXVSam9IL21oeXB2RXNHUExnanNsYzF4NXhjVGN1ckFnZkRa?=
- =?utf-8?B?VzNDZ0QxQ2FkM3NzcjNPemp1d0NJRllBQ2xPaUc0TnRjQWF0YlJiYjh4WlFP?=
- =?utf-8?B?eU1aZXdBQmF4eVVpVnltcnRoY3lkUmlEbFd4VllldWkyZEdWRHJVVzBIUDRK?=
- =?utf-8?B?cnIxTnl4dXhJelRVLzlGcllwZVJkRUpFSHYvTlY1cGtxOU4rWlRkdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <646F2350F5F0FF4182886C3DCBE26182@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	id 1xZcHR-00000001iZ2-37B1;
+	Fri, 04 Dec 2026 23:01:31 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1796425280; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Jm7mDuzZTi/Sg5L5oePGrGtWP1lvlw2JspxOWv93U0ajp2PLnvs1FH/XYpk6cx9oz7pVImZarXZg0Rw0YsKT29fZpDb9WEDFfGDkllJ2TiPDordBOqAsRH/XcWADir32E0Q+gvAoQq+wzIHPd6nC0lLKT5oCp1O5U82HP+uRgxo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796425280; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; 
+	b=P2B07g6SAUFSyTGJJ/q+BNIxWFhRqPmWD6WVGOq9L0cyPJS6D0OagOJdYrTfHxsztxDaoL6H/Ll01KYslxqjauMBFfJToJZALOQ1TBpECVE08y7oe+ODA+lsZiIkaBDn8B1B5CltRAKrBXaYVFSU0Htj7nfNqsY+TkpF3YAtYVM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=gttHO4oLzxs0pRBWh9BlhG5gJZd4M2zaRLUxDRU7Dj3/XegCh4gKEk7351xjd2HVorTx7sHpCl9mDMV8o32o6amFxN/nt07FWGoZFao/0tQBaLF6LU5NcJc4bSb0FJZGs75brmLj9n7A0pILDIevzF2OAwiRTimzTHhGR3+tYE0=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=8pmnwgCxQ7kckcKp9RZqIe4zN3p4WWEAi8gf4bXFUu8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796425277650312.83747197888715;
+	Fri, 4 Dec 2026 15:01:17 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 5E5AD18205D; Sat, 05 Dec 2026 00:01:12 +0100 (CET)
+Date: Sat, 5 Dec 2026 00:01:12 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Jason Yang <jason98166@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Guochun Huang <hero.huang@rock-chips.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Michael Riesch <michael.riesch@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+Message-ID: <axNDWigNGkmijrtu@venus>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: EqcGvkYScuK+MqQLxOqbvUnodjip3DjGBA18H7rVxA58W1JtExDWO6S4USL6YeuXSwywihIeVEktmw4/VE1aBJLxzJODF8DSlqfYt+8Kdeb/6FskqKvRFvcvdQJkhTWDGDowzkEvHH2ft7oPN6uvxauKAC7dp064FF7ZTOBlMReFIEZjvkaSIckOVT9q9xphCSZS6cTBrmZt2+JYcieQ/gMbzRfh6BO14S6wE/iOZQkXslWQ8IMze/+Eesnnuk1t19NWn8znHGnRKQdrs6k80f8AFb623t3oBnJYLtdZ5FI30ozUbgsUggtClz/xpk0Kag8a6UOviVEm6qwIDn0Cdg==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: eFYqrPAemhSGxxxrv36gG7s8G14ZsgsboCPwf90Fb42TLtXbqfcJTl7kFbQXpyJZ5+D5u4iZSlM5nUHJQt/eNphJJ+10oygpbee1m62WOIc83ir/77G6HaLPjIrnRcaFdtU4zND1RJR2cd1819Fbr2XX/zCn/eFXAGQLcBTDDDRuNyFMl7RtTogOzg1pU4c6xWM6mivlJYSUCAxWfgFrpJdJ6HXDc0GRvC0hgW4v3p0FHcC68XL2kTszYD3ZcnbngXf1WRWyVF7gS/nfaz4E+cIB0CJ6xrsZfWpnQR1UYGVgderLoPW/z2QBBfeuF9vOmdkI+e3vg95HXW6BOpaSSeK9FEI3MMo1bcOSYi+MUP7BbC3Ee1So9QzHdMO1ToeH4hGXXsoomQBDzGLGYiaPyZ58WsTni/dCJjNZQdYsIe0/NtwQh24C2JULZf+joIPn1QalQB5H8SOupPDOAHr2JO6taKbRhqIxIBgZlchJ+lUkvaSLEwFTsMfykapnhK+duM+3Ym+qd3mQ1Cma9kVjZ2idbEP2vGY+iTG/yq5ZS4RdQ/C2GJXUETdrt2D+IOCNVN3/gDBqcWwzkhYDQy8C4zkFOZfuWL+OygzweUH+iLFVX5EuJ37tcFS5n2EuLnocquM0QBO0fZaNOGKPH4jo2A==
-X-OriginatorOrg: synopsys.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9525.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9a92a7c4-4e3a-45a3-8198-08df52585538
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 22:45:44.9796
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: kB/dppxoe240pZZJ+xudmquVk581hoboDIfcmRwJfoBLaB032YHjmsQ0WRg/lxFUxlPSnRszyIrae6BC7lwPvw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6653
-X-Authority-Analysis: v=2.4 cv=KaRHIgYD c=1 sm=1 tr=0 ts=6b1342aa cx=c_pps
- a=t4gDRyhI9k+KZ5gXRQysFQ==:117 a=t4gDRyhI9k+KZ5gXRQysFQ==:17
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=qPHU084jO2kA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22 a=Wo6YDfOMAEstGd-0DxeT:22
- a=QX4gbG5DAAAA:8 a=jIQo8A4GAAAA:8 a=W79rZ8JsdvZQ-bIloNUA:9 a=QEXdDO2ut3YA:10
- a=AbAUZ8qAyYyZVLSsDulk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA5MCBTYWx0ZWRfX0jQqkNbSIsbk
- iDBP/9jCdFVH+4hdoSIplQSMjFa6sM5d/cHusBfzMopoPbjwixY69H8ImLorpkkNwqmCySUpyuh
- VJy/2mzFSbdPv7MPCtU0/6AcSaMPzcWK6MKtsQZ+hx0BAeEx2A3cA4c0WHikLl8v+LQkwaGsEwq
- D0gmRDWDtfFgcjYw2ziFKnR74iv1bkly/NEwIbJ9yUjiEj2rUgM2kgGIXlrgSDyNoLWNCbpe4LE
- eBEVZFvX2amImGXASKohWnLI0DMKrkU/9KP8U26hpS+avhBenFp3gcL98O9E7GM7A5Y1A29zJ8f
- XeP14x4WG8+NytUtp+Ez/xailHtDjBB+KbonejJm10GkLXUkKE7iGiOi9G1wz/rF6tj6YksoaPl
- cnmgTuGQ8zgnd+juqUicJ50xk/wgXMQVV7MPuWsYxVNGFafPnlVP2EkyIjG/j2dBG8iy1B5T5QM
- XolRIKGp2JrRYLb2b+g==
-X-Proofpoint-ORIG-GUID: lQ8jM48sfSCZqALgxEh20U8ry2nU6wGG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA5MCBTYWx0ZWRfXwMF/sEGfGM+S
- PbJFR23oFuuSDjPr1neDVTSeZbAsne72kAVBvSFasS99FJJD2QChRtqi+Wq1c7gRWCNFeuHKzZK
- WBZq/rYjGh1fCXrItnTsDpx9HS5hSqE=
-X-Proofpoint-GUID: lQ8jM48sfSCZqALgxEh20U8ry2nU6wGG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_05,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 impostorscore=0 bulkscore=0
- adultscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0 spamscore=0
- suspectscore=0 priorityscore=1501 phishscore=0 classifier=typeunknown
- authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612040090
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="a4qqh3ragpqzh5la"
+Content-Disposition: inline
+In-Reply-To: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.417.51
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_144619_437458_112DD180 
-X-CRM114-Status: UNSURE (   7.43  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261204_150129_872804_5B5CFDE4 
+X-CRM114-Status: GOOD (  48.43  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -254,55 +83,277 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpLCBEZWMgMDQsIDIwMjYsIFRoaW5oIE5ndXllbiB3cm90ZToNCj4gT24gRnJpLCBEZWMg
-MDQsIDIwMjYsIFNlYmFzdGlhbiBSZWljaGVsIHdyb3RlOg0KPiA+IEhlbGxvIEdyZWcsDQo+ID4g
-DQo+ID4gT24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMDU6NDg6NTNQTSArMDEwMCwgR3JlZyBLcm9h
-aC1IYXJ0bWFuIHdyb3RlOg0KPiA+ID4gT24gU2F0LCBOb3YgMTQsIDIwMjYgYXQgMDI6MDI6MDRB
-TSArMDEwMCwgU2ViYXN0aWFuIFJlaWNoZWwgd3JvdGU6DQo+ID4gPiA+IFVwZGF0ZSBkd2MzX2Vu
-YWJsZV9zdXNwaHkoKSB0byB0YWtlIGR3Yy0+bG9jayB3aGlsZSB1cGRhdGluZw0KPiA+ID4gPiBH
-VVNCM1BJUEVDVEwgdG8gcHJvdGVjdCB0aGUgcmVhZC1tb2RpZnktd3JpdGUgY3ljbGUgZnJvbSBv
-dGhlciB1c2Vycw0KPiA+ID4gPiBhY2Nlc3NpbmcgdGhlIHNhbWUgcmVnaXN0ZXIsIHdoaWNoIGlz
-IHNvb24gaW50cm9kdWNlZC4NCj4gPiA+ID4gDQo+ID4gPiA+IE5vdGU6IHRlY2huaWNhbGx5IHRo
-ZXJlIGlzIGFscmVhZHkgZHdjM19zc19waHlfc2V0dXAoKSBhcyBhIHNlY29uZCB1c2VyLA0KPiA+
-ID4gPiBidXQgaXQgcnVucyBhbmQgZmluaXNoZXMgYmVmb3JlIGFueSBjYWxsIHRvIGR3YzNfZW5h
-YmxlX3N1c3BoeSgpIHNob3VsZA0KPiA+ID4gPiBoYXBwZW4uDQo+ID4gPiA+IA0KPiA+ID4gPiBT
-aWduZWQtb2ZmLWJ5OiBTZWJhc3RpYW4gUmVpY2hlbCA8c2ViYXN0aWFuLnJlaWNoZWxAY29sbGFi
-b3JhLmNvbT4NCj4gPiA+ID4gLS0tDQo+ID4gPiA+ICBkcml2ZXJzL3VzYi9kd2MzL2NvcmUuYyB8
-IDE5ICsrKysrKysrKysrKysrKy0tLS0NCj4gPiA+ID4gIGRyaXZlcnMvdXNiL2R3YzMvZ2x1ZS5o
-IHwgIDIgKy0NCj4gPiA+ID4gIDIgZmlsZXMgY2hhbmdlZCwgMTYgaW5zZXJ0aW9ucygrKSwgNSBk
-ZWxldGlvbnMoLSkNCj4gPiA+ID4gDQo+ID4gPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3VzYi9k
-d2MzL2NvcmUuYyBiL2RyaXZlcnMvdXNiL2R3YzMvY29yZS5jDQo+ID4gPiA+IGluZGV4IGRhZjVh
-ZWMwN2ZiZi4uMGNiMWIzM2E3Yzk4IDEwMDY0NA0KPiA+ID4gPiAtLS0gYS9kcml2ZXJzL3VzYi9k
-d2MzL2NvcmUuYw0KPiA+ID4gPiArKysgYi9kcml2ZXJzL3VzYi9kd2MzL2NvcmUuYw0KPiA+ID4g
-PiBAQCAtMTA4LDExICsxMDgsMTMgQEAgc3RhdGljIGludCBkd2MzX2dldF9kcl9tb2RlKHN0cnVj
-dCBkd2MzICpkd2MpDQo+ID4gPiA+ICAJcmV0dXJuIDA7DQo+ID4gPiA+ICB9DQo+ID4gPiA+ICAN
-Cj4gPiA+ID4gLXZvaWQgZHdjM19lbmFibGVfc3VzcGh5KHN0cnVjdCBkd2MzICpkd2MsIGJvb2wg
-ZW5hYmxlKQ0KPiA+ID4gPiArc3RhdGljIHZvaWQgX19kd2MzX2VuYWJsZV9zdXNwaHkoc3RydWN0
-IGR3YzMgKmR3YywgYm9vbCBlbmFibGUpDQo+ID4gPiA+ICB7DQo+ID4gPiA+ICAJdTMyIHJlZzsN
-Cj4gPiA+ID4gIAlpbnQgaTsNCj4gPiA+ID4gIA0KPiA+ID4gPiArCWxvY2tkZXBfYXNzZXJ0X2hl
-bGQoJmR3Yy0+bG9jayk7DQo+ID4gPiANCj4gPiA+IENhbid0IHlvdSBhbHNvIHVzZSBfX211c3Rf
-aG9sZCgpPw0KPiA+IA0KPiA+IFRoYXQgc3VyZSB3b3JrcyBhbmQgbG9va3MgcXVpdGUgc2Vuc2li
-bGUgdG8gbWUuIEFzIHRoaXMgaXMgdGhlIG9ubHkNCj4gPiBmZWVkYmFjayBmb3IgdGhlIHYxOSwg
-d291bGQgaXQgYmUgb2theSB0byBzZW5kIHRoYXQgYXMgZm9sbG93LXVwPw0KPiANCj4gSSBkb24n
-dCB0aGluayBfX211c3RfaG9sZCgpIGlzIG5lZWRlZCBoZXJlLiBkd2MzIGRvZXNuJ3QgdXNlIGl0
-DQo+IGFueXdoZXJlLCBhbmQgZHdjM19zZXRfcHJ0Y2FwKCkgb25seSBuZWVkcyB0aGUgbG9jayB3
-aGVuIGlnbm9yZV9zdXNwaHkNCj4gaXMgZmFsc2UsIHNvIGxvY2tkZXBfYXNzZXJ0X2hlbGQoKSBm
-aXRzIGJldHRlci4NCg0KT24gc2Vjb25kIHRob3VnaHQsIGEgbG9jayB0aGF0IGR3YzNfc2V0X3By
-dGNhcCgpIG5lZWRzIG9ubHkgZm9yIHNvbWUNCmlnbm9yZV9zdXNwaHkgdmFsdWVzIGlzIGEgYmFk
-IGludGVyZmFjZSwgYW5kIHRoZSBHQ1RMIHJlYWQtbW9kaWZ5LXdyaXRlDQpuZWVkcyB0aGUgbG9j
-ayBhbnl3YXkuDQoNCkFzIGEgZm9sbG93LXVwLCBwbGVhc2UgbWFrZSBpdCB1bmNvbmRpdGlvbmFs
-LiBBZGQNCl9fbXVzdF9ob2xkKCZkd2MtPmxvY2spIHRvIGR3YzNfc2V0X3BydGNhcCgpIGFuZCBf
-X2R3YzNfZW5hYmxlX3N1c3BoeSgpLA0KYW5kIHRha2UgdGhlIGxvY2sgaW4gdGhlIGNhbGxlcnMg
-dGhhdCBwYXNzIGlnbm9yZV9zdXNwaHkgPT0gdHJ1ZS4NCg0KRG9jdW1lbnQgdGhhdCBkd2MzX3Nl
-dF9wcnRjYXAoKSBtdXN0IGJlIGNhbGxlZCB3aXRoIHRoZSBsb2NrIGhlbGQuDQoNCj4gDQo+IEFj
-a2VkLWJ5OiBUaGluaCBOZ3V5ZW4gPFRoaW5oLk5ndXllbkBzeW5vcHN5cy5jb20+DQo+IA0KDQpU
-aGUgYWNrIG9uIHRoaXMgcGF0Y2ggc3RhbmRzLg0KDQpUaGFua3MsDQpUaGluaA==
+
+--a4qqh3ragpqzh5la
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v9 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+MIME-Version: 1.0
+
+Hi,
+
+On Fri, Dec 04, 2026 at 11:18:50AM +0800, Jason Yang wrote:
+> The Samsung MIPI D-/C-PHY block on RK3588 and RK3576 has a transmitter
+> for DSI and a receiver for CSI-2. Both can be used at the same time.
+>=20
+> Mainline only supports the transmitter and models the block as a single
+> struct phy. The PHY core refcounts power_on() per struct phy, so the
+> receiver cannot be powered independently of it, and the single
+> devicetree cell selects the mode, so the provider cannot tell which of
+> the two a consumer refers to.
+>=20
+> This series registers a struct phy for the PHY transmitter and one for
+> the PHY receiver, and implements the D-PHY receiver. As suggested in
+> the v5 review, the single cell of the binding now selects the PHY
+> transmitter or the PHY receiver. The cell values are the new generic
+> PHY_DIRECTION_TX and PHY_DIRECTION_RX constants. The PHY transmitter
+> and the PHY receiver cannot run in different modes. A phy-type property
+> of the PHY node therefore sets the mode of the whole block, D-PHY by
+> default.
+>=20
+>   1/10  adds PHY_DIRECTION_TX and PHY_DIRECTION_RX to the generic header
+>   2/10  changes the single cell of the rockchip,rk3588-mipi-dcphy binding
+>         to select PHY_DIRECTION_TX or PHY_DIRECTION_RX, adds phy-type for
+>         the mode of the whole block, and keeps PHY_TYPE_DPHY and
+>         PHY_TYPE_CPHY as deprecated values
+>   3/10  unwinds the PHY transmitter power-on when the PLL fails to lock
+>   4/10  always writes the rate-dependent registers of the PHY transmitter
+>   5/10  moves the block-level setup (APB reset, BIAS) to runtime resume
+>   6/10  explicitly requests exclusive reset controls (no functional chang=
+e)
+>   7/10  names the transmitter helpers and ops (no functional change)
+>   8/10  takes the PHY mode from phy-type and the PHY from the cell, and
+>         keeps the deprecated cell values on the PHY transmitter
+>   9/10  registers the receiver's struct phy, takes PHY_DIRECTION_RX in
+>         of_xlate() and implements the D-PHY receiver bring-up
+>   10/10 adds the MIPI CSI-2 receiver nodes on RK3588 and connects them
+>         to VICAP
+>=20
+> 10/10 has to wait for 1/10 to 9/10. It uses PHY_DIRECTION_RX from 1/10,
+> and the csi nodes need a PHY driver with receiver support.
+>=20
+> Compatibility
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>=20
+> In 2/10 and 8/10, the old cell values PHY_TYPE_DPHY and PHY_TYPE_CPHY
+> remain valid as deprecated values. They select the PHY transmitter, so
+> existing DTs keep working on a newer kernel.
+>=20
+> New DTs following 1/10 and 2/10 are an ABI break on an older kernel. The
+> older kernel ignores phy-type and takes any cell value as the mode of
+> the block. A DSI node with PHY_DIRECTION_TX therefore gets no display,
+> and a CSI-2 node with PHY_DIRECTION_RX gets no camera.
+>=20
+> In 10/10, the dsi nodes keep PHY_TYPE_DPHY, which older and newer kernels
+> both accept. With the csi nodes disabled, the display therefore keeps
+> working on either kernel.
+>=20
+> The csi nodes in 10/10 have no older value to keep and have to use
+> PHY_DIRECTION_RX. Enabling csi0 or csi1 therefore needs a PHY driver
+> with receiver support. Since v7.0, a CSI-2 host driver probes the csi
+> nodes. An older PHY driver then gives the CSI-2 host the PHY transmitter
+> that drives the display. The camera gets no frames, and the display can
+> stop working as well.
+>=20
+> Testing
+> =3D=3D=3D=3D=3D=3D=3D
+>=20
+> Tested on an RK3588 board, with a DSI panel and an IMX219 camera on
+> DCPHY0, and an LVDS panel behind a DSI-to-LVDS bridge on DCPHY1.
+>=20
+>   - The PHY transmitter and the PHY receiver run at the same time: with
+>     9/10 and 10/10, both panels light from boot, and the camera stream is
+>     shown live on the DCPHY0 panel.
+>   - The two can be powered independently: the DCPHY0 panel is turned
+>     off and back on during a 1200-frame capture, and the capture
+>     completes.
+>   - The PHY receiver does not need the PHY transmitter: with dsi0
+>     disabled, the camera alone brings the block up and streams, which
+>     relies on 5/10 moving the block-level setup to runtime resume.
+>   - Existing device trees keep working: with a single PHY_TYPE_DPHY
+>     cell in dsi0 as before this series, the DCPHY0 panel lights.
+>   - The DT of 10/10 keeps the display working on an older kernel: with
+>     the csi nodes disabled and without this series, both panels light.
+>   - The new cell works for the PHY transmitter: with PHY_DIRECTION_TX
+>     in dsi0, with and without phy-type =3D <PHY_TYPE_DPHY>, the DCPHY0
+>     panel lights.
+>=20
+> No WARNING, underflow, "Internal error" or Oops in dmesg in any of
+> these.
+>=20
+> Not covered: the receiver of DCPHY1 (tested by Quentin Schulz on v6),
+> the 3- and 4-lane receiver paths, and RK3576. 3/10 and 4/10 fix states
+> found by reading the code. Those states were not reproduced on
+> hardware.
+
+Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # RK3588 EVB1
+
+That's DCPHY0 with IMX415 (4 lane mode) with the DCPHY0 also driving
+a DSI panel in parallel.
+
+Greetings,
+
+-- Sebastian
+
+> This series was prepared with Claude through Claude Code:
+>=20
+>   - It checked the driver against the vendor driver and the TRM.
+>   - It drafted the code. I reviewed and reworked it before committing it
+>     to my tree.
+>   - It checked the wording and spelling of the commit messages and this
+>     cover letter.
+>   - After I ran the basic pipeline tests, it generated more test cases
+>     and ran them on my board.
+>=20
+> ---
+> Changes in v9:
+> - New 6/10: use devm_reset_control_get_exclusive() for all four reset
+>   controls instead of devm_reset_control_get(). (Philipp)
+> - Keep the Reviewed-by tags on 7/10 and 9/10, as the changes there only
+>   follow the getter change of 6/10.
+> - Link to v8: https://patch.msgid.link/20261127-dcphy-rx-v1-v8-0-9ddfef99=
+221d@gmail.com
+>=20
+> Changes in v8:
+> - 1/9 and 2/9: drop the Tested-by tag. (Krzysztof)
+> - Link to v7: https://patch.msgid.link/20261118-dcphy-rx-v1-v7-0-8de1adac=
+3a74@gmail.com
+>=20
+> Changes in v7:
+> - Collect the Reviewed-by and Tested-by tags. Keep them on 6/9 and 8/9,
+>   as the changes there only rename and move fields as Michael suggested.
+> - 6/9: also give the PLL helpers the tx_ prefix, and move the master
+>   reset and the PLL state, which only the transmitter uses, into
+>   struct samsung_mipi_phy. (Michael)
+> - 8/9: put the receiver-only and the transmitter-only fields of struct
+>   samsung_mipi_phy in a union, and move the slave reset there as well.
+>   (Michael)
+> - 8/9: use a single space before =3D in the receiver's phy_ops. (Michael)
+> - 9/9: restrict the commit message to what the patch does and how it
+>   affects an older kernel. (Michael)
+> - Thanks to Quentin Schulz for testing v6 and for pointing out that the
+>   U-Boot SPLL fix is merged.
+> - Test with mainline U-Boot v2027.01-rc2 and drop the note about the
+>   SPLL fix.
+> - Link to v6: https://patch.msgid.link/20261110-dcphy-rx-v1-v6-0-d681ba20=
+b36a@gmail.com
+>=20
+> Changes in v6:
+> - Rebase onto phy/next (v7.4-rc1).
+> - Collect the Reviewed-by tags on 1/9 and 6/9.
+> - 2/9: move the mode from the first cell to a phy-type property.
+>   (Michael, Heiko, Rob)
+> - New 3/9: power_on relied on the APB reset, which 5/9 moves to
+>   runtime resume, to clean up after a PLL lock failure. (Sashiko)
+> - New 4/9: power_on also relied on that reset to clear the
+>   rate-dependent registers, found while checking power_on for 3/9.
+> - 5/9: keep BIAS_CON4 with the other BIAS writes. (Michael)
+> - New 7/9: support the new phy-type and direction binding of 2/9.
+> - 8/9: merge v5's 5/8 and 6/8. (Michael)
+> - 8/9: trim the comments and name the magic numbers.
+> - Drop v5's 7/8: the dsi nodes keep PHY_TYPE_DPHY. (Michael, Krzysztof)
+> - 9/9: use a single PHY_DIRECTION_RX cell in the csi nodes.
+> - Describe the ABI break of new DTs in 2/9, 9/9 and the cover letter.
+>   (Rob, Krzysztof)
+> - Drop the Assisted-by tags.
+> - Link to v5: https://patch.msgid.link/20261016-dcphy-rx-v1-v5-0-e63b49ea=
+be2d@gmail.com
+>=20
+> Changes in v5:
+> - Rebase onto phy/next. The runtime PM fix this series applied on top
+>   of is now commit 261e84f9278f ("phy: rockchip-samsung-dcphy: Enable
+>   runtime PM at PHY core level"), so it is no longer carried here.
+> - 1/8: use PHY_DIRECTION_TX and PHY_DIRECTION_RX instead of
+>   PHY_TYPE_DSI and PHY_TYPE_CSI. (Michael)
+> - 2/8: use PHY_DIRECTION_* for the second cell and rewrite the
+>   description.
+> - Drop v4's 5/7: it has no benefit over the switch, and it moved a
+>   DC-PHY shared function into a D-PHY helper. (Michael)
+> - 5/8: rename protocol to direction in of_xlate() to follow 1/8.
+> - 6/8: use a switch in the receiver's power_on() and power_off(), as
+>   the transmitter does.
+> - New patches 7/8 and 8/8: switch the RK3588 DC-PHYs to two cells and
+>   add the MIPI CSI-2 receiver nodes.
+> - Link to v4: https://lore.kernel.org/r/20260821-dcphy-rx-v1-v4-0-f179763=
+4233d@gmail.com
+>=20
+> Changes in v4:
+> - Put the second cell back: the first cell selects the mode, the
+>   second the transmitter or the receiver.
+> - Drop the private use count and mutex; the runtime PM usage count
+>   does the same job.
+> - New patch 3/7: move the block-level setup to runtime resume.
+> - Split v3's 3/5 into 4/7 and 5/7.
+> - of_xlate() rejects a mix of D-PHY and C-PHY consumers.
+> - The runtime PM probe-order fix is now a separate patch [1] that this
+>   series applies on top of.
+> - Bryan O'Donoghue's Reviewed-by from v2 is not carried over; that
+>   patch was rewritten.
+> - Link to v3: https://lore.kernel.org/r/20260810-dcphy-rx-v1-v3-0-a2d25c2=
+9adfc@gmail.com
+>=20
+> ---
+> Jason Yang (10):
+>       dt-bindings: phy: Add PHY_DIRECTION_TX/RX definitions
+>       dt-bindings: phy: rockchip,rk3588-mipi-dcphy: Select TX or RX, add =
+phy-type
+>       phy: rockchip-samsung-dcphy: Unwind power-on on PLL lock failure
+>       phy: rockchip-samsung-dcphy: Always write the rate-dependent regist=
+ers
+>       phy: rockchip-samsung-dcphy: Move block-level setup to runtime resu=
+me
+>       phy: rockchip-samsung-dcphy: Explicitly request exclusive reset con=
+trols
+>       phy: rockchip-samsung-dcphy: Name the transmitter helpers and ops
+>       phy: rockchip-samsung-dcphy: Support the new phy-type and direction=
+ binding
+>       phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
+>       arm64: dts: rockchip: add the dcphy mipi csi-2 receiver nodes to rk=
+3588
+>=20
+>  .../bindings/phy/rockchip,rk3588-mipi-dcphy.yaml   |  18 +-
+>  arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |  68 +++
+>  drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c  | 663 +++++++++++++++=
+++----
+>  include/dt-bindings/phy/phy.h                      |   3 +
+>  4 files changed, 636 insertions(+), 116 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20260721-dcphy-rx-v1-9af57f3edfd9
+>=20
+> Best regards,
+> -- =20
+> Jason Yang <jason98166@gmail.com>
+>=20
+
+--a4qqh3ragpqzh5la
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsTRjQACgkQ2O7X88g7
++ppBahAAoTvFw3NQeJSMT70vY17GfMK1XbvHQSE3V7XpATcLdgySRXB6tbLzBYku
+bqARSk3zv/B7wT8Ekr30YKpHHg3CBkeThS2KRQDZxJDlVy4laVuSV21ccEegNGi/
+ASAnyaFIraN+KCHzduKM8qbpvGVqnzCbRCrYui6bs2PxB3kxejp1FPNYIpSWI0YW
+N62W6NDV2T3OGDnGxWAzdXkYeHPYE4xCj+D7tvlliJeIb27y4uST+iIsGQQkPH3P
+vJ9+uVaTgUCN3gHqEV6FV7nmVjAxw8mPpgn2bb5hLhB3HD8BPVFhzmmrpsspysYA
+rXJGlufTcyZ7uH6kFzOJbGJhdfZ6PyLT+l+z1wpeR0yzsaha+94Wo0C+arYLhHq1
+w7A43boL65fSNgclES8OiCjFkSzxmo0A9dtHCrE4wBEMe87SjrJQ+oe0T9R5K9ic
+lkeEv59BTD3prd+3S0VqWNRVBx50upspme1KBtmTSq85Fa3Uocxh0hlM/jLVR6My
+yoTzsKAILGGPEU9r/ruleDj0WQfwO5Hp4dJtJK25TLsBQXVwUEeLeWofXppPVcWS
+O9il/sVykwMtL0hbH1cE7hEpUuM38LpQi7TlB+0KMCLNm5SldptB46TEvHF/8orF
+MEOVxB30QkG3o7m3SmTFjf9pK9psUiTDaU3lGad0BSY5PJmF3cg=
+=pMQ/
+-----END PGP SIGNATURE-----
+
+--a4qqh3ragpqzh5la--
 
