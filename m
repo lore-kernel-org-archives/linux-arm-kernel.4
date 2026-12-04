@@ -2,77 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE923606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:15:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BFB606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 08:16:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q/CFfHqx;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lpNbv/H8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1f/7zldk;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=brPBq5rx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=; b=Q/CFfHqxiZv5cj
-	TF8HtPDbKb8dHLzO9JGL7I44gsbzfs2wWxUkKliXplYnUu7iOn9KsWZWvG66HdTpkk5gAZARreU0K
-	Yxls2IEeiLI5try2to5bTL5Q2viW6KAMxAMqNynzxS0oE19ilzOkwQP6IWSvZH+8mtnuK60SaMqOE
-	n+AmdYyb/8h1aDQZ6Hp2auVPkMEW0Nl0nB6JsLxG4+ohfXw4YCHK1necjHa3VP3huwtp6cakapg5M
-	HSJGlo3pWRe1/5G64Kuj5h6RsKsbeAZfDR/Kt7sBs9OoX/uXHWdmzMDDXonaqooUa6GF6fz3vJ59L
-	u1rijCbOQW3JYOJ8SZ7g==;
+	List-Owner; bh=xOzy1OeuGH/XTI9qVGJOzwgN/dNKaVNVemKtQfzAKfY=; b=1f/7zldku45GiA
+	umRE7PWC78Y7phKfhJLg2UqsYekv3lU/lOtCsBCqbKFqBZBDjCCd1NPaGxFDH5OMHS3Zmxa0UOeAy
+	xX37jRIctz3yIb4EcD0jLspglcKtiU+GfjoedQJD+LbeogSVpOyOvL66RsFuyyAzBdVDc0sjYBHJ6
+	KSDGUZGxV0BrPT8XdmsvfZ0Z2zrWK61gFHXlmADmoNeJhD3uB/piWiofMB8RMzzmP0Ay2qJpA7pXo
+	9gGLN9Sgd/x+UguMlihdWCUVHZ3poQMZmv0PxQnmrxxNzVUmfn/6Gf5XRGp5TroZYEctzdOQJu5SZ
+	uJTZhrqupdM58T6k3vQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZORl-0000000H4do-2A3q;
-	Fri, 04 Dec 2026 08:15:13 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xZOSX-0000000H4n2-3Aio;
+	Fri, 04 Dec 2026 08:16:01 +0000
+Received: from mail-norwayeastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20f::7] helo=OSPPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZORg-0000000H4cZ-3ZK1
+	id 1xZOSQ-0000000H4l5-0YK5
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 08:15:12 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 654B44E4187C;
-	Fri,  4 Dec 2026 08:15:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 30876607FC;
-	Fri,  4 Dec 2026 08:15:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C9FCD11EA187F;
-	Fri, 04 Dec 2026 09:14:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796372103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
-	b=lpNbv/H8yAhgvMXepn1h7VVttOHLfin889vOJlBxx84KE0ULO3bjYJ1BdWgbNEKLWGGe5Z
-	YVRAKDR1e1vEmkdBVxM9qc+o9bCEm7ONyZthy/3VizwCuSfCyXV6X5isQvYaF8EXGtfO0U
-	nNJhOgw81o4R89ytCSGpQ0lSSSlmlHmIYoVUKhevemVc6KFLQVR3THP3/Sd0vIH/LuYds8
-	+ZCDFWo/1XPpJvykWRNqsjGIfUFw5uX+W+FPiiornB9CtBP8HADDCI4BBluxXrkKGq+xKy
-	VzXkXJLPHFLRblKDJp3qTcjmFHAXemH7Bp6riIuAI7iULkoQ2ach1+xbwMQh7g==
-Message-ID: <2cd00a15-ab7e-43bc-8b87-7ebd6428e586@bootlin.com>
-Date: Fri, 4 Dec 2026 09:14:44 +0100
+	Fri, 04 Dec 2026 08:16:01 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eVAIPyN+qHOYsnmIVXqAlKEdx4YaQx3jRwYISaayLEw7BbJoPRXk44ud32How3RAkAWD5bgBeGAIMqEjWAmPCl2ariGKLVlDJCPVkuGxhQJsdhEa9VLmnyvK/Q3/x5pc3Gd/+V68H7WivnzDCqTZnEuail24cP53S4kLIw7V6bSh6ZJZDPI1ZesBrIq94xPGSBwl0f0/WnjN1nMpfmPCTOWko8t3fAAm48pmahO0zTsvxaBAbimTJdEiTwzQwEDCuA68OfcLk+8X9/R9YMCr0yGiCXt1YYKlidAr7A8PwOSSe8DvQIqJEzmeU818CCsjiQVf14UIGu4D2MI6NU4hbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xOzy1OeuGH/XTI9qVGJOzwgN/dNKaVNVemKtQfzAKfY=;
+ b=dGmsPE3iFZvm6SN7PSmu/ziKEsIjaSxnBK90hbjEgdfRq89xFCCAZQJ2VZvV8+vb1d9GYQbxX2fmM81nj4IqKIU7m/2TrEtNf3x8VAYx8nWnzb98ycnGT8Yi4H6/mBG/Fg0XLNU2j6LlpXIOg89b8I8oJlHq3Ax46XR1ehEdJGshrgE5ZUHaJf51EFvYD7lDvJSJ2TumTXTIEi3lPqnULp2FGgVN70q32xnPCGqxsR3eo1CYNWLcydXh6MvEUlM0yb9h4cqllGTmYnIEDKB+AkegDiUOf8qhfdkFyiHrD0ITbZNnlpLtw9TJR92lvbSNPsW0+j16f7y6rnMj9aUU7g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kemnade.info smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xOzy1OeuGH/XTI9qVGJOzwgN/dNKaVNVemKtQfzAKfY=;
+ b=brPBq5rxo/kFbs3vVzw/op7YYR81e/gGBsoX4lpu8Hz39R0Y7eYaSStpyEtflC7KNveS8ZdVC7N/inxLXUqMNIY44Bq4ViO0jX3nlntM4kGvCxWWwlTn8OyTTdPjUvJYBBwhuJN6mg8L+TJ11PPQO9XYEtzdUpxXGI7cJD8IHiT9J4Qc4pLL5mfYzYP6W/mPtjtsN+OkLmueQmY9AYHGpzqa4ACpdJmtqOFfYc/iOGzNUqPvXZKvzDjMumSukCiRF1tRK9kloPI20LUPJxI7wRDuG5UhkMNmVO/pTG3pQfHSpFLybCEXexFUpRhn0G2GUAH9+U1UVKc2YTly68tZZw==
+Received: from OS6P279CA0011.NORP279.PROD.OUTLOOK.COM (2603:10a6:e10:30::14)
+ by AS8PR10MB7374.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:616::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
+ 08:15:44 +0000
+Received: from CPH1EPF0000052C.eurprd05.prod.outlook.com
+ (2603:10a6:e10:30:cafe::32) by OS6P279CA0011.outlook.office365.com
+ (2603:10a6:e10:30::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 08:15:44 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ CPH1EPF0000052C.mail.protection.outlook.com (10.167.241.167) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:15:44 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 09:16:51 +0100
+Received: from [10.48.86.79] (10.48.86.79) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 09:15:42 +0100
+Message-ID: <1633a685-9cb9-4278-8fd0-12ee7dd29226@foss.st.com>
+Date: Fri, 4 Dec 2026 09:15:42 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, wens@kernel.org, jernej.skrabec@gmail.com,
- samuel@sholland.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, linux@armlinux.org.uk,
- lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
- thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
- <179637103775.3146.6270261810238093842@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH v2 2/2] ARM: dts: st: stm32mp15xx-dhsom: fix bridge reset
+ polarity
+To: Andreas Kemnade <andreas@kemnade.info>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Robert Foss
+	<rfoss@kernel.org>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli
+	<luca.ceresoli@bootlin.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	"Christoph Niedermaier" <cniedermaier@dh-electronics.com>, Marek Vasut
+	<marex@nabladev.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, "Tomi
+ Valkeinen" <tomi.valkeinen@ideasonboard.com>, Linus Walleij
+	<linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
+CC: <dri-devel@lists.freedesktop.org>, <devicetree@vger.kernel.org>,
+	<kernel@dh-electronics.com>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-gpio@vger.kernel.org>
+References: <20261125-tc3-reset-v2-0-32eefcaf1460@kemnade.info>
+ <20261125-tc3-reset-v2-2-32eefcaf1460@kemnade.info>
 Content-Language: en-US
-In-Reply-To: <179637103775.3146.6270261810238093842@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+From: Alexandre TORGUE <alexandre.torgue@foss.st.com>
+In-Reply-To: <20261125-tc3-reset-v2-2-32eefcaf1460@kemnade.info>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF0000052C:EE_|AS8PR10MB7374:EE_
+X-MS-Office365-Filtering-Correlation-Id: b4be85b3-ff11-4ba4-8d9c-08df51decb2e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|23010399003|7416014|376014|36860700016|1800799024|4143699003|22082099003|18002099003|921020|56012099006|10067099003|11063799006|261021121427099003|261021123027099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: pb03aJIBxw2HXROr5Z010e1NA8OkXZPDk49PmcQa4wWoGzCofZ7Oq8xJgx9EvDdqaaQ9JRY4tcwXDQEXnWPFipsFrFttVUmGsf7sxU0j/HRxpyxF4hiFELhhhkW0sIbNkMHVk2iAGhAzBUqjdDnhRhyxkOAmLR7M9XqYYBbAtxQSSTKFDnfaToFnLs0lBPvDr/UJBx6927AA34sBak9WH4MOI924GqSJh5nq7XRsd7seSC4fCmyCuVIwt+jap06vjB61eOQ/rdCCP3jC58ZO89xWnIYilC9Gq+ampsa58cTzKOaGiMzqqYiwVryQCJyMvqvOzNiazTapSdO274rNvFLXC+0lalufPbRyozSeeev52LIdTpeCKJAQQLwvYENAdnktXK9A/xt9p128CMdxQYj33ABT0veHv4Ei0MhT6JqN3389yWFq5rl77/2tXxI9XSFlu080jfQerapaibW47ujEOFEweFyVx1hpyU3y2ljLPcPCzLtGanKL402A1rtk0A4Y3s1M3Bwoz542nisRz1MCbrH1TnvXTjTAT8XuEFza/beFeVPF/BZ48aUTI7RrOl3dDIeC7UwaDSStowHtqPkOR9ZH/5GWpy5pIl4qSiA3YwPRl1vTnfBVyyP8bM7pHWlJO9vpPtxQh2pyQ3hw038GLbr0NJTrFqqIpa1zUtI50+9h8z/xVt6l8PlB5rCjFBqXgRDzhaYqBQUEEWtyL96m2jP06DmW16/SnO5zm/0/BwL2e9kM0QJVRRgsed7k
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(376014)(36860700016)(1800799024)(4143699003)(22082099003)(18002099003)(921020)(56012099006)(10067099003)(11063799006)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: X0YL9EhxfVvaueZVNMoHRl551h+/Rb7Co4K0lBcjbjOSdt5re4VG4kyqsTr0OZcxJr1nl5KsWuANs0cc7rnFIORhUEa4baYREeZLh50fnfzIdA6Y8Z9tnJWurKcjuUqeAD7MjawiNGsg97LEScgdlnko6DmOUadTWUTec0shSlU1ULhS+RfUXOBCJKhF26TIrPlCRHlzFk1EswNaSuTEYY7GpRv/RGuAqlKX9rYBku96LjL4n6Y9r5j6G105volH9u38xSk33qJmSxzkjJJ56wYMZQ3uzmR+w6MQJ6lxOiA4pMXfj2MwoWAg83FPw3aFZSXTxH9uV7INCua/9ookkZSX83KXPuXgeLLPrmEqxSUQigbjcryWj3qkNxR1VOhQ45apNWBuuLepozJDX3fsFnYtXd/GEyjIBOn7KnUHr6Ach1CPHHOpcB+tbvGxeqlE
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:15:44.2290
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4be85b3-ff11-4ba4-8d9c-08df51decb2e
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF0000052C.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB7374
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_001509_457942_6FDE521A 
-X-CRM114-Status: GOOD (  31.76  )
+X-CRM114-CacheID: sfid-20261204_001554_898527_52B7339E 
+X-CRM114-Status: GOOD (  15.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -84,144 +139,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Andreas
 
+On 11/25/26 12:37, Andreas Kemnade wrote:
+> Reset is active low. It is apparently set to active high to work around
+> a driver bug but not to indicate an additional inverter in the signal
+> path. Correcly describe the hardware.
+> 
+> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> ---
+>   arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> index 518c269a1dba1..6342a6e757c12 100644
+> --- a/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> +++ b/arch/arm/boot/dts/st/stm32mp15xx-dhsom-overlay-panel-dsi-rpi7inch.dtsi
+> @@ -35,7 +35,7 @@ &dsi {
+>   	bridge@0 {
+>   		compatible = "toshiba,tc358762";
+>   		reg = <0>;
+> -		reset-gpios = <&attiny 0 GPIO_ACTIVE_HIGH>;
+> +		reset-gpios = <&attiny 0 GPIO_ACTIVE_LOW>;
+>   		vddc-supply = <&attiny>;
+>   		status = "okay";
+>   
+> 
 
-On 12/4/26 08:57, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch changes behaviour without saying so, and the commit
->   message is inaccurate.
-> - [Low] The commit fixes a race that commit 22fc89783468 ("net: stmmac:
->   dwmac-sun8i: emit pause frames when the RX FIFO fills") introduced,…
-> 
-> --
-> 
-> net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
-> 
-> This patch moves the EMAC_RX_CTL1 RX FIFO flow control threshold setup
-> out of sun8i_dwmac_flow_ctrl() and into
-> sun8i_dwmac_dma_operation_mode_rx(). The flow control path then no longer
-> does a read-modify-write of the register that also holds the RX DMA
-> start/enable bits. The thresholds and EMAC_RX_FIFO_FLOW_CTL are now set
-> unconditionally.
-> 
->> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> index 613199da57c1b..5a660d22b219f 100644
->> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
->>  		else if (mode < 128)
->>  			v |= EMAC_RX_TH_128;
->>  	}
->> +
->> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
->> +	v |= EMAC_RX_FIFO_FLOW_CTL |
->> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
->> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
-> 
-> [Severity: Medium]
-> Is this change in behaviour intended?
+What are the changes since v1 ? As Sashiko mentions, it looks like a fix.
 
-There's no change in behaviour.
-
- Before this patch,
-> sun8i_dwmac_flow_ctrl() cleared EMAC_RX_FIFO_FLOW_CTL unless fc & FLOW_TX
-> was set:
-> 
->     v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
->            EMAC_RX_FLOW_CTL_TH_DEACT);
->     if (fc & FLOW_TX)
->         v |= EMAC_RX_FIFO_FLOW_CTL | ...
-> 
-> Now this code always sets the bit, and the clear mask here does not
-> include it. sun8i_dwmac_flow_ctrl() also no longer touches EMAC_RX_CTL1.
-> The only thing that clears the bit is the writel(0, ioaddr + EMAC_RX_CTL1)
-> in sun8i_dwmac_dma_reset(), and stmmac_hw_setup() sets it again right
-> after.
-> 
-> When TX pause is disabled (ethtool -A tx off, or a link partner without
-> pause support), only EMAC_TX_FLOW_CTL_EN in EMAC_TX_FLOW_CTL now gates TX
-> pause.
-> 
-> If the sun8i EMAC does not gate RX FIFO threshold flow control on
-> EMAC_TX_FLOW_CTL_EN, could the MAC now send pause frames in full duplex,
-> or apply back-pressure in half duplex, while TX pause is off?
-> 
-> The other Synopsys cores do set the equivalent bit unconditionally in the
-> rx mode path (DMA_CONTROL_EFC in dwmac1000, MTL_OP_MODE_EHFC in dwmac4,
-> XGMAC_EHFC in dwxgmac2). I couldn't find anything showing that the
-> Allwinner EMAC behaves the same way.
-
-see my reply to Nicolai, "gating TX pause" with EMAC_TX_FLOW_CTL is
-enough.
-
-> 
-> The commit message also says:
-> 
->     Let's move the threshold setup in the DMA configuration path, making it
->     the only piece of code that touches this register. This is OK, as we
->     just set the thresholds, we don't change the FC status.
-> 
-> EMAC_RX_FIFO_FLOW_CTL looks like an enable bit rather than a threshold.
-> 
-> sun8i_dwmac_dma_reset(), sun8i_dwmac_dma_start_rx() and
-> sun8i_dwmac_dma_stop_rx() also still write EMAC_RX_CTL1, for example:
-> 
-> sun8i_dwmac_dma_start_rx() {
->     v = readl(ioaddr + EMAC_RX_CTL1);
->     v |= EMAC_RX_DMA_START;
->     v |= EMAC_RX_DMA_EN;
->     writel(v, ioaddr + EMAC_RX_CTL1);
-> }
-> 
-> Could the commit message say that the flow control path no longer writes
-> EMAC_RX_CTL1, and mention the EMAC_RX_FIFO_FLOW_CTL change?
-> 
-> [ ... ]
-> 
->> @@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
->>  		v &= ~EMAC_RX_FLOW_CTL_EN;
->>  	writel(v, ioaddr + EMAC_RX_CTL0);
->>  
->> -	v = readl(ioaddr + EMAC_RX_CTL1);
->> -	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
->> -	       EMAC_RX_FLOW_CTL_TH_DEACT);
->> -	if (fc & FLOW_TX)
->> -		v |= EMAC_RX_FIFO_FLOW_CTL |
->> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
->> -				EMAC_RX_FLOW_CTL_TH_2K) |
->> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
->> -				EMAC_RX_FLOW_CTL_TH_4K);
->> -	writel(v, ioaddr + EMAC_RX_CTL1);
->> -
-> 
-> [Severity: Low]
-> This isn't a bug, but this removes the EMAC_RX_CTL1 read-modify-write that
-> commit 22fc89783468 added. The commit message already names that commit
-> as the source of the race. Should this carry a Fixes: tag?
-> 
-> Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
-
-it's net-next, I can add it but not super necessary, no need to
-backport or anything.
-
-Maxime
-
+regards
+Alex
 
