@@ -2,63 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E97606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F043606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 13:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pXGhYV5i;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=c1j5k3Ky
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=It9o8Kbt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OP77ZnhT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BLxqPpjHxIRWwkWsCq/A8l445f28XTo8DyPzcE297Wo=; b=pXGhYV5iUEaO2d/vrkLynP7Hea
-	QJbIxo3wxbxAEsa8O65wILKapIaZzPcqjKSQEqybYBWA5SW2AnkJhnbDwflcoSg6ZMs7Hr8ySCgBd
-	oji4CuExZ420JqzFKNLFbnfGolRDotkzcK+Zw4ur0jBEMaB2TvcE50eqFbDE10SNISGngZa3kITkc
-	c/oYHpJKlZxfT0mKeqPRRI7uKsHc0/n+u6ZoDt5mjbxq3YW5jy0eYK/pVFaNLVjeO3h8FYcGc3Jrn
-	74bVZ0CXMQajljk5FQme69gHLNde0S2CI718T4T8IHGmRX8/qWePU1gAC4+0Puk8H+9Nw+di/zSeI
-	B9soeHFQ==;
+	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=; b=It9o8KbtZeoNqs/mCZUwSZTT8J
+	zlOYIklAdLykFwI7P+yVheMcVxjuFka+NeHXK8ArEfoYFq0K6Eot/H7AYU0RrDri5DpINVxJ0B7rH
+	f/8tx2JALqxth2CocYjNY4PjSh2jvrKn2SYTdx9NvkRucKd+/VHEpyFGqC2kLmhoTVN3nTOAteChC
+	oAgdUS+bdMqT2QI+r6qBmhZNNEvBopB1hKT+OsSST8VQlnEZ0hfHShWCbYV9VK0IbGdAAdaonpgKV
+	bH2yDpUwmmbD5PwB3SZDeoDM8i7X1yZHia1oos/8DEE34QqMSau9p8ejVli0JzX/PmCqxI4Zlh5h5
+	yeOVvnng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTf5-00000000TKY-1fdA;
-	Fri, 04 Dec 2026 13:49:19 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xZTfp-00000000TVt-0Na3;
+	Fri, 04 Dec 2026 13:50:05 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTeg-00000000TFm-2Kq8;
-	Fri, 04 Dec 2026 13:49:18 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=BLxqPpjHxIRWwkWsCq/A8l445f28XTo8DyPzcE297Wo=; b=c1j5k3KyKf9QUCv0C1PdNaXoSY
-	z780GO8JacQDrPld7Ern1SrFpKscNcSEP7L54Lj63ST3Exl/Onz3ABbSueFICYvutl360QG8QA7eh
-	94mJ780J6j/KWwUnNbPYAl1SsSU2/n0LFnA67gHKwqJOJYTpv8Eb/+ZJeY908dlhIBWf4LgOILIuK
-	CBVvt+l5i6WBch2lubibbS7M3jRi9buRcKy3Zk//427mwQqRonsgUNdanRmaCXvR5Dcdd0iadmukx
-	4k9qM9rz8Bstw8e2cQR6tbFbXo9TGZMvFH4FhvBUdnXOkTdy/v+1Agr0Ro+Rsw38BLQnRIIGAh63R
-	UhmV5paA==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, John Clark <inindev@gmail.com>,
- Detlev Casanova <detlev.casanova@collabora.com>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 0/7] arm64: dts: rockchip: Updates to RGMII PHYs on Sige5 and
- NanoPi M5
-Date: Fri, 04 Dec 2026 14:48:46 +0100
-Message-ID: <AXdsrwhBTt6858K1mivVWA@sntech.de>
-In-Reply-To: <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
-References: <20261120-rk3576-phys-v1-0-6382cd14e3dc@flipper.net>
- <Cu3H0uEZRa63R-pg_rJRCw@sntech.de>
- <CAKTNdwG470DfHBHOxsDs=dtoYT6_DHCEnYLuq9s1PmHn5mOKiw@mail.gmail.com>
+	id 1xZTfl-00000000TUO-14kX;
+	Fri, 04 Dec 2026 13:50:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id ACFFD43896;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9421F00897;
+	Fri,  4 Dec 2026 13:50:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392200;
+	bh=ImN0TcX6i/lzeOPz2ki6W0L23IqXCCwSdQDiCoKh8/w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OP77ZnhTbuRnkrxZAt3945B6E0w1+LbnILaaKhLJFkVt2/im+ep0Fb5e6ss5BWIa5
+	 wA0K0/KXWC0kfIC61tA79x9UAl02FHfl4stEScCawz/lzdOWyDUgFlLDXT2UyzyM9t
+	 BzlpyVV740e8rwgeml/4Mbc3/EPHvQgJ9Nk7qncCKRN3OB7QEE2OsLiEOZdmFDvvBR
+	 Lx27m9ukma5RVeOFd9yZ3Y4+vXDR8P9EH1TraaCvkefEo+wIY5htZ2xefx3B5i6VFf
+	 pAKuie23G2QYykBSnf8QdSEhNUAx+MSVgRHQeIF2qPK7hn9AAHXZiHqF56t7AUt9sB
+	 SHewZIjlR2WHQ==
+Date: Fri, 4 Dec 2026 07:49:58 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Cc: Han Gao <gaohan@iscas.ac.cn>, linux-kernel@vger.kernel.org,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	dri-devel@lists.freedesktop.org, Robert Foss <rfoss@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-rockchip@lists.infradead.org,
+	Maxime Ripard <mripard@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Sandy Huang <hjc@rock-chips.com>, Andy Yan <andyshrk@163.com>,
+	Jonas Karlman <jonas@kwiboo.se>, Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Icneowy Zheng <uwu@icenowy.me>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Subject: Re: [PATCH v3 1/2] dt-bindings: display: bridge: document TH1520
+ MIPI DSI controller
+Message-ID: <179639219814.2771467.17084084710525058323.robh@kernel.org>
+References: <20261124-th1520-dw-mipi-dsi-v3-0-ffcf2d87971b@iscas.ac.cn>
+ <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_054855_830000_1C8C9974 
-X-CRM114-Status: GOOD (  21.07  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-th1520-dw-mipi-dsi-v3-1-ffcf2d87971b@iscas.ac.cn>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,89 +86,27 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hey Alexey,
 
-Am Donnerstag, 3. Dezember 2026, 15:54:17 Mitteleurop=C3=A4ische Normalzeit=
- schrieb Alexey Charkov:
-> On Thu, Nov 26, 2026 at 2:08=E2=80=AFAM Heiko St=C3=BCbner <heiko@sntech.=
-de> wrote:
-> > Am Mittwoch, 25. November 2026, 22:58:09 Mitteleurop=C3=A4ische Normalz=
-eit schrieb Alexey Charkov:
-> > > On Thu, Nov 26, 2026 at 12:21=E2=80=AFAM Heiko Stuebner <heiko@sntech=
-=2Ede> wrote:
-> > > >
-> > > >
-> > > > On Fri, 20 Nov 2026 14:48:08 +0400, Alexey Charkov wrote:
-> > > > > Both ArmSoM Sige5 and NanoPi M5 boards use the same Realtek RGMII=
- PHYs
-> > > > > which currently share an issue preventing them from enumeration u=
-nless an
-> > > > > earlier boot stage left them out of reset: at power-on, their res=
-et lines
-> > > > > are asserted, so they cannot answer an MDIO probe. Until they ans=
-wer, the
-> > > > > OS cannot look up the ID to match a driver. And until the OS has =
-a driver,
-> > > > > nothing releases their reset line.
-> > > > >
-> > > > > [...]
-> > > >
-> > > > Applied, thanks!
-> > > >
-> > > > [1/7] arm64: dts: rockchip: Describe NanoPi M5 Ethernet PHYs by the=
-ir ID
-> > > >       commit: 693e0c4f00389a097d710577ed5c24c4ac3f75a7
-> > > > [2/7] arm64: dts: rockchip: Describe Sige5 Ethernet PHYs by their ID
-> > > >       commit: 5d839ad9553f90c727157c45471a911f64cd067a
-> > > > [3/7] arm64: dts: rockchip: Drop NanoPi M5 PHY reference clocks
-> > > >       commit: 9c83b53e6c858a9a8f00ca82ecd1f46d2d723b70
-> > > > [4/7] arm64: dts: rockchip: Enable ALDPS on NanoPi M5 Ethernet PHYs
-> > > >       commit: 620ad5b09bec5abd83d35bf23c1af1fb68eed80b
-> > > > [5/7] arm64: dts: rockchip: Enable ALDPS on Sige5 Ethernet PHYs
-> > > >       commit: e48f1d304f7b69b47c6f98b701aa6f8c84ffbb9a
-> > > > [6/7] arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset to=
- datasheet timing
-> > > >       commit: 5efab9e7c28448f6035e7216255f7b76b28ff97b
-> > > > [7/7] arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to dat=
-asheet timing
-> > > >       commit: a2a390e7fa9e73ff07d2a9fc002114e299483202
-> > >
-> > > Would you mind dropping the last two patches here? Sashiko pointed out
-> > > that a later revision of the datasheet prescribes longer reset timings
-> > > vs. those in the revision I had, and with those in mind it's not worth
-> > > the churn.
-> > >
-> > > The rest should be fine.
-> >
-> > I've now dropped
-> > a2a390e7fa9e arm64: dts: rockchip: Shorten Sige5 Ethernet PHY reset to =
-datasheet timing
-> > 5efab9e7c284 arm64: dts: rockchip: Shorten NanoPi M5 Ethernet PHY reset=
- to datasheet timing
-> >
-> > force-pushed the branch and re-created my for-next branch, so they
-> > should be gone now :-)
->=20
-> Sorry for the back and forth here. I've just run into a Sige5 board
-> which carries Motorcomm PHYs instead of Realtek, so patch 2 breaks its
-> Ethernet connection. It's revision 1.3 and the schematic still names
-> RTL8211F-CG (like the one I have on my "main" Sige5), but apparently
-> ArmSoM swaps them randomly.
->=20
-> Could you please drop "[2/7] arm64: dts: rockchip: Describe Sige5
-> Ethernet PHYs by their ID" and "[5/7] arm64: dts: rockchip: Enable
-> ALDPS on Sige5 Ethernet PHYs", too?
+On Tue, 24 Nov 2026 15:56:02 +0800, Icenowy Zheng wrote:
+> T-Head TH1520 SoC contains two DesignWare MIPI DSI host controllers.
+> 
+> Add a binding document for them, referencing the common dw-mipi-dsi
+> binding file.
+> 
+> Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+> ---
+>  .../display/bridge/thead,th1520-dw-mipi-dsi.yaml   | 103 +++++++++++++++++++++
+>  1 file changed, 103 insertions(+)
+> 
 
-dropped now. Hopefully that'll be the last changes :-)
-
-Heiko
-
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
