@@ -2,101 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7265C606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:16:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C53606A32C
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 20:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mtU2Dl2B;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Kj/U+fql
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oN/nkuPP;
+	dkim=pass (2048-bit key) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=CBvvA48C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=d/6vXK28oiVhQ3uR+mE+kvGa0LuE1mQB4oc18a8DVsg=; b=mtU2Dl2BpSqMq4f6A7L6W+l9G4
-	Q4f3uqF+k187GCj1IExiBYQCe1uTFp7SEK/bhpK8WIjXf77RVHVy/t1jhbgCvcSjkb2FCZt79hGW3
-	d2KnUSEw+qagHVWUsuIRrC08AY7107JI0cI5Jy0W9Y4/PM9oaM8/bM5l7tBpubYKon7NOs82FzRr/
-	uO9P73+uKlSfLq+gJWdkEDcJW8z/4v9gwsUsRyMVudJUxkVH5+Qy9sFecH8dwXLL169+2jNfNI7vF
-	ha8JDbqagnjY+mr/i2VGELeFK4qxbR0/cuM64Y3Fwjm0muPANmqFe0K6Zl1O7/d08TlirZHc7zF4m
-	c3f4SmCA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Message-ID:References:In-Reply-To:Subject:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=nrz7wWBbcmrOoutoKqseubTDGDalmVn1Hz0VvhVXGEc=; b=oN/nkuPPVjqbGG
+	IDUGmCIZ9ZrQaMDjBLWWXFMgvgVDvSq5QJQzrUqVa+kogx9VA0xqtWnyMgAevYS0jknfppe056yie
+	E4wFNVqY5Sb+89stY63uC8zda96Py2nTdd5BPlnXvczaNf1If/k5qFMx2L0VwUr29SFTPhmYWiTI+
+	4P/tZdminRWq95QUqGN4IeeN1JcyNGdrRyb7Qa9WC5+e92nxnJTBIqB7F08L6LH84Pw+rAdy4kdRr
+	IJ7HZMzS+v7s6T9Bh10VUK8d0OnX9DeH8BKNV35cjS4ZyMT8wzXZ11KMxZiFmyzYa7pvD9KxNt3g2
+	Kycwl854P9f7RcbPX/Jw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWrn-00000001268-28yl;
-	Fri, 04 Dec 2026 17:14:39 +0000
-Received: from mail-lf1-x132.google.com ([2a00:1450:4864:20::132])
+	id 1xZZjB-00000001Po5-0uul;
+	Fri, 04 Dec 2026 20:18:00 +0000
+Received: from mail.tipi-net.de ([2a03:4000:43:185::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWrj-000000011ya-0RG0
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 17:14:38 +0000
-Received: by mail-lf1-x132.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so1242755e87.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 09:14:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796404472; x=1797009272; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d/6vXK28oiVhQ3uR+mE+kvGa0LuE1mQB4oc18a8DVsg=;
-        b=Kj/U+fqlTo5QkMUvUl1n3TGz+t4NP1yPXzEpBsE5puUNegxULjSYrFYgS0bX9QOste
-         pHJxygE4MpRChCuUOG1P2DuXtyj+38dIn+ySxWyyvieKT6Gus2e0zCeYp+5/Rm7NmxKU
-         uRB2FYDmCT1A9SL23pHLlJrxggbDTO5M2Q/2DpEzipIZk5oLvFHlvOsSxN62UrnLfuZP
-         z5btu2XdFi7adsjjPerYQXuTmkkN8pkgV8SfRNfTkji55Qt/4vNNOfEPzsPUecDLitQJ
-         6zuvYkchLZ09vNrmfr0hrkhN+7eZ/lgCzAJ7HvqsNoKtlKAlrp1CQkCKnJ6TXvmwXbh9
-         v1NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796404472; x=1797009272;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d/6vXK28oiVhQ3uR+mE+kvGa0LuE1mQB4oc18a8DVsg=;
-        b=qSLlGqBI/kjWrviSu7u7cGFPLWyQjIpXUltzGtVKUcLc5Cca0gtAF0eZW2xzcG2CGc
-         UQbM0yRzMtLa7BJA0n7rOHR4NmQCUw+Pln7zaxZMYWHI5of796d78LDKDJhOBa6WkQd5
-         p2R6eGrm+r+coQRuqe61lu0wnao2bFL05yPMjmnvXN4oFkbYPPxtp6qpq1wik7pO9Yjn
-         4+3DVInP7q4VvMhyDLrOW6aFws/Wo84uA92PPmhGM4196YgGdoAOVG/7Ita6OJTki70U
-         dvT9IcsZzwOg53Y5O6KxvO2t9GE/qHK8XRT9c+ur1xNO/+4PpErVpYn44NpK5VWXzZUE
-         Y9sw==
-X-Forwarded-Encrypted: i=1; AL+hErFrmeIUyRajjdCZKcUCDD1YhuAWdkkQ63PSWAysTFF2eba+RCiB7gLSgccStNDzf42ygLDIFK63Z+8EJOBzfsZC@lists.infradead.org
-X-Gm-Message-State: APuU4Z/iLEFW8qFPN154XRSdDRz12yS04L7tTadzw46vGldn2pQ11Kg8
-	CjEwHIahdGknQU/hmAdfNKiHcXwRg9hhrzn4gzGTAUZwB6d1J1FGeC9FaxNe0j7pEQU=
-X-Gm-Gg: AZFdTZcyKxkfTTtjcW1CvYgJm+KCVbRbVlH9r8ubIv0B/abQt5NmJ78n20Iwurei/2i
-	nJ8VdN7tEj9jD55Ip/0nnFx7U6oFD/jn0sIXfbxZiBBERV4AZeBFRgK6m6DVXDCc6qaHcHarmvc
-	8R3T7mK3KF1yon+5xPfXE/cgj5uBkBCJETGsyNta6Ob3Sr29hGWNswcErqqDWAD5+59yMqRyYp1
-	7Q6ClWFTRx3lVeKeLz08a539BDimxR3VzpDurRijhV36uMPoch0a/K/Yf7Vlw7MJMv0i8cdWs/b
-	b0MNAYKrtEgghD4IetCkwOae+ZDPHmFE5zmq4YJpi8ZK78EyeNN3HlTmIYGZHtExoHbPjVXkmGL
-	FWeKTjaKlLu6te3QjXFEBBU/BW+e2n3UCIXbQdmSYZv5W5Hrh7srRoKKZT2irmFCahJTkEpij3i
-	uuou5/MyWKR7Qy9BLN/i08hAopT84a/UL0Tc8YiOmwXvUm+ahxtAO91GOgJg5wgevNe7phm1W4R
-	pWAj4f6/xAHtNHGwF680VhB704nwM9I0a9r2pMMU2prPMFbMA/ZfHan20wW2JATYSNh2mcw4UD3
-	IL9ZZYg+1CoiHQcKG1H2b2b+rgywQzXcL4heiD0=
-X-Received: by 2002:a05:6512:1048:b0:5c1:4ef7:d9d with SMTP id 2adb3069b0e04-5c3861f5f0amr599644e87.53.1796404471835;
-        Fri, 04 Dec 2026 09:14:31 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a8947fsm769923e87.55.2026.12.04.09.14.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 09:14:31 -0800 (PST)
-Date: Fri, 4 Dec 2026 18:14:26 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Suzuki Poulose <suzuki.poulose@arm.com>, Steven Price <steven.price@arm.com>, 
-	Sami Mujawar <sami.mujawar@arm.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	GONG Ruiqi <gongruiqi1@huawei.com>, Jason Gunthorpe <jgg@ziepe.ca>, Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH RFC v2 0/6] firmware: arm_firme: introduce FIRME support
- for host attestation
-Message-ID: <axL0blLOaEtoika5@FV6GYCPJ69>
-References: <20261127-firme_interface-v2-0-ab88b2d0b4e0@arm.com>
- <20261202141657.000002ba@oss.qualcomm.com>
- <axGd1rT5M64jXE0M@e129823.arm.com>
+	id 1xZZho-00000001PlG-35uh;
+	Fri, 04 Dec 2026 20:17:28 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3806BA012B;
+	Fri, 04 Dec 2026 21:16:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1796415378; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=nrz7wWBbcmrOoutoKqseubTDGDalmVn1Hz0VvhVXGEc=;
+	b=CBvvA48CKKSzX4Tk0rOmQL+dGmvrpgUcltGRTJiEXkw9aYDxpJD2ozO9G0fye19du/Wrvh
+	Y2uz0XqN1d+uVyA+2YKJv2Eth+qq4ywgwbYUqFIxwyEJAsMt2/JWfwmoV4fL4j6pjDnhcG
+	2DVhN82Fw9qtBCY6vBEwSfdjlrXq3P8xcueGiqtKYGYMSjl0zxrCvV1GJwDt/Y8JJoGXNk
+	Owr8rIr2xNn4EKINJwKkfeX6SuVXAHTDAwwisQMNkpccE2CLSw1zuokF8X8JY1yLdwUfrE
+	YUmfMI5jP31jY8twd+2oCk5BMqqUF/t9Lmo0qqCo2NMdCez4jyiqDoI8TJHkDA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axGd1rT5M64jXE0M@e129823.arm.com>
+Date: Fri, 04 Dec 2026 21:16:17 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Florian
+ Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
+ list <bcm-kernel-feedback-list@broadcom.com>, Stanimir Varbanov
+ <svarbanov@suse.de>, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Jonathan Bell
+ <jonathan@raspberrypi.com>, Stefan Wahren <wahrenst@gmx.net>
+Subject: Re: [PATCH 2/3] irqchip/bcm2712-mip: Support multiple MSI ranges
+In-Reply-To: <87cxrgn83r.ffs@fw13>
+References: <20261202-nb-bcm2712-mip-msi-ranges-v1-0-eb3db393f2e2@tipi-net.de>
+ <20261202-nb-bcm2712-mip-msi-ranges-v1-2-eb3db393f2e2@tipi-net.de>
+ <87cxrgn83r.ffs@fw13>
+Message-ID: <237a3034c656b213b93c0b66f519d2a1@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_091435_825473_57675AC9 
-X-CRM114-Status: GOOD (  24.62  )
+X-CRM114-CacheID: sfid-20261204_121727_266825_5AB159F5 
+X-CRM114-Status: GOOD (  20.97  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,119 +76,218 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thu, Dec 03, 2026 at 05:50:30PM +0100, yeoreum.yun@arm.com wrote:
->Hi Jonathan
->
+On 4.12.2026 20:44, Thomas Gleixner wrote:
+> On Wed, Dec 02 2026 at 11:12, Nicolai Buchwitz wrote:
+>>  /**
+>>   * struct mip_priv - MSI-X interrupt controller data
+>>   * @lock:	Used to protect bitmap alloc/free
+>>   * @base:	Base address of MMIO area
+>>   * @msg_addr:	PCIe MSI-X address
+>> - * @msi_base:	MSI base
+>> + * @parent_irqs:	GIC SPI numbers indexed by MIP message data
+> 
+> Please realign these entries so they are all tabular.
+> 
+>>   * @num_msis:	Count of MSIs
+>>   * @msi_offset:	MSI offset
+>>   * @bitmap:	A bitmap for hwirqs
+> 
+>> @@ -96,7 +97,7 @@ static int mip_middle_domain_alloc(struct irq_domain 
+>> *domain, unsigned int virq,
+>>  {
+>>  	struct mip_priv *mip = domain->host_data;
+>>  	struct irq_fwspec fwspec = {0};
+>> -	unsigned int hwirq, i;
+>> +	unsigned int hwirq, i, allocated = 0;
+> 
+> Reverse fir tree order. See
+> 
+>   https://docs.kernel.org/process/maintainer-tip.html
+> 
+>>  	struct irq_data *irqd;
+>>  	int irq, ret;
 >> 
->> > This RFC patch series introduces the arm_firme, which provides
->> > the common APIs used to firme service driver implementation.
->> > each firme service driver would be implmented based on the smccc-bus
->> > with common APIs and add firme attestation provider with smccc driver.
+>> @@ -104,21 +105,24 @@ static int mip_middle_domain_alloc(struct 
+>> irq_domain *domain, unsigned int virq,
+>>  	if (irq < 0)
+>>  		return irq;
 >> 
->> Hi Yeoreum,
+>> -	hwirq = irq + mip->msi_offset;
+>> +	hwirq = irq;
 >> 
->> For an RFC I like to see something that tells me why you don't consider
->> it ready to merge.  Is it spec isn't finalized, or your have questions?
+>>  	fwspec.fwnode = domain->parent->fwnode;
+>>  	fwspec.param_count = 3;
+>>  	fwspec.param[0] = 0;
+>> -	fwspec.param[1] = hwirq + mip->msi_base;
+>>  	fwspec.param[2] = IRQ_TYPE_EDGE_RISING;
 >> 
->> If questions I would expect to either see them here, or a statement that
->> they are in 'patch X'.
+>> -	ret = irq_domain_alloc_irqs_parent(domain, virq, nr_irqs, &fwspec);
+>> -	if (ret)
+>> -		goto err_free_hwirq;
+>> -
+>>  	for (i = 0; i < nr_irqs; i++) {
+>> +		fwspec.param[1] = mip->parent_irqs[hwirq + i];
+>> +		ret = irq_domain_alloc_irqs_parent(domain, virq + i, 1, &fwspec);
+>> +		if (ret)
+>> +			goto err_free;
+>> +		allocated++;
+>> +
+>>  		irqd = irq_domain_get_irq_data(domain->parent, virq + i);
+>> -		irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
+>> +		ret = irqd->chip->irq_set_type(irqd, IRQ_TYPE_EDGE_RISING);
+>> +		if (ret)
+>> +			goto err_free;
 >> 
->> If you are just being nervous about reception hence RFC then don't be!
->> Lots of series evolve a lot after the author first posts them - that's
->> the normal process, but it isn't what RFC is meant for.
+>>  		ret = irq_domain_set_hwirq_and_chip(domain, virq + i, hwirq + i,
+>>  						    &mip_middle_irq_chip, mip);
+>> @@ -133,8 +137,8 @@ static int mip_middle_domain_alloc(struct 
+>> irq_domain *domain, unsigned int virq,
+>>  	return 0;
 >> 
->> Thanks,
->
->This is because of attestation platform from Jiri isn't yet merged.
+>>  err_free:
+>> -	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
+>> -err_free_hwirq:
+>> +	if (allocated)
+>> +		irq_domain_free_irqs_parent(domain, virq, allocated);
+>>  	mip_free_hwirq(mip, irq, nr_irqs);
+>>  	return ret;
+>>  }
+>> @@ -152,7 +156,7 @@ static void mip_middle_domain_free(struct 
+>> irq_domain *domain, unsigned int virq,
+>>  	mip = irq_data_get_irq_chip_data(irqd);
+>>  	hwirq = irqd_to_hwirq(irqd);
+>>  	irq_domain_free_irqs_parent(domain, virq, nr_irqs);
+>> -	mip_free_hwirq(mip, hwirq - mip->msi_offset, nr_irqs);
+>> +	mip_free_hwirq(mip, hwirq, nr_irqs);
+>>  }
+>> 
+>>  static const struct irq_domain_ops mip_middle_domain_ops = {
+>> @@ -185,7 +189,7 @@ static int mip_init_domains(struct mip_priv *mip, 
+>> struct device_node *np)
+>>  		.fwnode		= of_fwnode_handle(np),
+>>  		.ops		= &mip_middle_domain_ops,
+>>  		.host_data	= mip,
+>> -		.size		= mip->num_msis,
+>> +		.size		= MIP_NUM_IRQS,
+>>  		.parent		= mip->parent,
+>>  		.dev		= mip->dev,
+>>  	};
+>> @@ -209,32 +213,59 @@ static int mip_init_domains(struct mip_priv 
+>> *mip, struct device_node *np)
+>>  static int mip_parse_dt(struct mip_priv *mip, struct device_node *np)
+>>  {
+>>  	struct of_phandle_args args;
+>> +	struct irq_domain *parent;
+>> +	u32 first, span, i, cells;
+>>  	u64 size;
+>> -	int ret;
+>> +	int ret, count, range;
+> 
+> Please declare the variables which are only used in the for() loop in
+> that scope and not here.
+> 
+>>  	ret = of_property_read_u32(np, "brcm,msi-offset", &mip->msi_offset);
+>>  	if (ret)
+>>  		mip->msi_offset = 0;
+>> -
+>> -	ret = of_parse_phandle_with_args(np, "msi-ranges", 
+>> "#interrupt-cells",
+>> -					 0, &args);
+>> -	if (ret)
+>> -		return ret;
+>> -
+>> -	ret = of_property_read_u32_index(np, "msi-ranges", args.args_count + 
+>> 1,
+>> -					 &mip->num_msis);
+>> -	if (ret)
+>> -		goto err_put;
+>> +	if (mip->msi_offset >= MIP_NUM_IRQS)
+>> +		return -EINVAL;
+>> 
+>>  	ret = of_property_read_reg(np, 1, &mip->msg_addr, &size);
+>>  	if (ret)
+>> -		goto err_put;
+>> +		return ret;
+>> 
+>> -	mip->msi_base = args.args[1];
+>> +	/* <&gic type spi flags span> per range */
+>> +	count = of_property_count_u32_elems(np, "msi-ranges");
+>> +	if (count <= 0 || count % 5)
+>> +		return -EINVAL;
+>> +	if (count > 5 && of_property_present(np, "brcm,msi-offset"))
+>> +		return -EINVAL;
+>> +
+>> +	first = mip->msi_offset;
+>> +	for (range = 0; range < count / 5; range++) {
+> 
+>   for (int range = 0; ....
+> 
+>> +		ret = of_parse_phandle_with_fixed_args(np, "msi-ranges", 4,
+>> +						       range, &args);
+>> +		if (ret)
+>> +			return ret;
+>> 
+>> -	mip->parent = irq_find_host(args.np);
+>> -	if (!mip->parent)
+>> +		ret = of_property_read_u32(args.np, "#interrupt-cells", &cells);
+>> +		if (ret)
+>> +			goto err_put;
+>>  		ret = -EINVAL;
+>> +		span = args.args[3];
+>> +		if (cells != 3 || args.args[0] != 0 ||
+>> +		    args.args[2] != IRQ_TYPE_EDGE_RISING ||
+>> +		    !span || span > MIP_NUM_IRQS - first)
+>> +			goto err_put;
+>> +
+> 
+> You have 100 characters. Please make it use of them
+> 
+> 
+>> +		parent = irq_find_host(args.np);
+>> +		if (!parent || (mip->parent && parent != mip->parent))
+>> +			goto err_put;
+>> +		mip->parent = parent;
+>> +
+>> +		/* The legacy offset shifts the SPI as well as the message data */
+>> +		for (i = 0; i < span; i++)
+>> +			mip->parent_irqs[first + i] = args.args[1] +
+>> +						    mip->msi_offset + i;
+> 
+> See bracket rules in documentation.
+> 
+>> +		first += span;
+>> +		of_node_put(args.np);
+>> +	}
+>> +	mip->num_msis = first - mip->msi_offset;
+>> +	return 0;
+>> 
+>>  err_put:
+>>  	of_node_put(args.np);
+>> @@ -264,18 +295,20 @@ static int mip_msi_probe(struct platform_device 
+>> *pdev, struct device_node *paren
+>>  		goto err_priv;
+>>  	}
+>> 
+>> -	mip->bitmap = bitmap_zalloc(mip->num_msis, GFP_KERNEL);
+>> +	mip->bitmap = bitmap_alloc(MIP_NUM_IRQS, GFP_KERNEL);
+>>  	if (!mip->bitmap) {
+>>  		ret = -ENOMEM;
+>>  		goto err_base;
+>>  	}
+>> +	bitmap_fill(mip->bitmap, MIP_NUM_IRQS);
+>> +	bitmap_clear(mip->bitmap, mip->msi_offset, mip->num_msis);
+> 
+> That want's a comment.
 
-Right. FYI, I'm not aiming at this release cycle. Will send RFCv3 of my
-stuff next week. Then I would like to get v1/X merged early during
-the next cycle.
+Thanks, I will send a v2 with the style fixups + comment.
 
-
->Though spec is currently 1.0-alp-v4, It's ready to merge.
->
->Thanks.
->
->> 
->> > 
->> > This patch based on arm64/for-next/smccc-bus and attestation branch [1-3].
->> > 
->> > To: linux-kernel@vger.kernel.org
->> > To: linux-arm-kernel@lists.infradead.org
->> > Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
->> > Cc: Catalin Marinas <catalin.marinas@arm.com>
->> > Cc: Suzuki Poulose <suzuki.poulose@arm.com>
->> > Cc: Steven Price <steven.price@arm.com>
->> > Cc: Sami Mujawar <sami.mujawar@arm.com>
->> > Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
->> > Cc: Jiri Pirko <jiri@resnulli.us>
->> > Cc: GONG Ruiqi <gongruiqi1@huawei.com>
->> > Cc: Jason Gunthorpe <jgg@ziepe.ca>
->> > Cc: Mark Brown <broonie@kernel.org>
->> > 
->> > Link: [0] https://support.arm.com/documentation/den0149/latest
->> > Link: [1] https://github.com/jpirko/linux_mlxsw/tree/wip_attestation_all_2
->> > Link: [2] https://lore.kernel.org/all/20261113155515.2510194-1-jiri@resnulli.us/
->> > Link: [3] https://lore.kernel.org/all/20261113160838.2512652-1-jiri@resnulli.us/
->> > ---
->> > Changes in RFCv2:
->> > - rebase on the attestation infrastructure.
->> > - librarise arm_firme.c from firme driver.
->> > - add firme attestation provider.
->> > - Link to RFCv1: https://lore.kernel.org/r/20261019-firme_interface-v1-0-27895c9cebaa@arm.com
->> > 
->> > ---
->> > Yeoreum Yun (6):
->> >       firmware: arm-smccc: introduce match function
->> >       firmware: arm_firme: introduce arm_firme
->> >       Documentation/ctlv: introduce ctlv-attestation-firme family
->> >       ctlv: add auto-generated files for ctlv-attestation-firme
->> >       attestation: providers: introduce FIRME attestation provider
->> >       selftest: attestation: add firme_attestation_test selftest
->> > 
->> >  Documentation/ctlv/abi/ctlv-attestation-firme.yaml |   19 +
->> >  Documentation/ctlv/abi/families.registry.yaml      |    1 +
->> >  Documentation/ctlv/families.yaml                   |    1 +
->> >  Documentation/ctlv/generated-files.yaml            |   11 +
->> >  .../ctlv/specs/ctlv-attestation-firme.yaml         |   20 +
->> >  drivers/attestation/Kconfig                        |    9 +
->> >  drivers/attestation/Makefile                       |    5 +
->> >  .../generated/ctlv_attestation_firme_gen.c         |   64 +
->> >  .../generated/ctlv_attestation_firme_gen.h         |   40 +
->> >  drivers/attestation/providers/firme.c              |  292 ++++
->> >  drivers/firmware/Kconfig                           |   36 +
->> >  drivers/firmware/Makefile                          |    1 +
->> >  drivers/firmware/arm_firme.c                       |  275 ++++
->> >  drivers/firmware/smccc/bus.c                       |   24 +-
->> >  drivers/firmware/smccc/smccc.c                     |    3 +-
->> >  include/linux/arm-smccc-bus.h                      |    5 +-
->> >  include/linux/arm-smccc.h                          |    1 +
->> >  include/linux/arm_firme.h                          |  261 ++++
->> >  include/uapi/ctlv/ctlv_attestation_firme_gen.h     |   34 +
->> >  include/uapi/ctlv/ctlv_families_gen.h              |    1 +
->> >  tools/testing/selftests/attestation/.gitignore     |    1 +
->> >  tools/testing/selftests/attestation/Makefile       |   10 +-
->> >  .../attestation/ctlv_attestation_firme_user_gen.c  | 1547 ++++++++++++++++++++
->> >  .../attestation/ctlv_attestation_firme_user_gen.h  |   47 +
->> >  .../selftests/attestation/firme_attestation_test.c |  232 +++
->> >  25 files changed, 2928 insertions(+), 12 deletions(-)
->> > ---
->> > base-commit: 7ff5e548abbc2312431d4eea9ad283347963a6e2
->> > change-id: 20260729-firme_interface-75616c45a203
->> > 
->> > Best regards,
->> 
->
->-- 
->Sincerely,
->Yeoreum Yun
+Regards
+Nicolai
 
