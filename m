@@ -2,135 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D8A606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA27606A322
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 14:04:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zpM+M8D3;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=pWMaRvL9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B1Gi42QW;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt/uIt15
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ugOgCRcheR0uocruH0DdjQ76ifFd2pK1AspyoN7iqgw=; b=zpM+M8D3Iokihd
-	9RqMxyPeB+D6EDqioPvJKBvFm50Z0olWzdoE7N+SwLiYqAWsdVE/ofl4OJoa4XM7MWrwNoxuyjXza
-	pswt/ER7ic+uZQog9bUszzA7GETdqrXZo79CsC2Iv4kPxF+wGMNACo4H+3SGg9ljDBnvMwzEs1VVt
-	FPAaegP7wUgqrV1J8OXQlCTeaf1T1q/pmPaIBMokqgs2GUYIBHxcnLfXM6um0Bc27fovt+J7tv69N
-	KX3j8fx20x54P2lRIXqDgt3levcfqoRhtmjJK8XF/2R6v/XteOVCApaNavSwHuPovqb4dAxAQib13
-	7uJ5TjNTr/Yk8ZJnTfRQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TEHQSibMMgXZHvP7mwrNDBL+Xji9ePW4x3gz9DzY94U=; b=B1Gi42QWQPYSRun8h/TaR0zLZL
+	8ezeYW0Q+dyC9wwfsdHR7wBM74hp8JjMUdvLG19eMEaoDK0IC9kk9QjBodN8yn6DmQ8EAIJxaaMKZ
+	yPerrRrpBG333scxGJ/CbaCWFJemw8wII8SqwhusKjE1TA1ZZFyqslRXpFEXsqKz4oTHdADfPYZmy
+	4Yru6dBU5NiDW6k2X2b38lcXbneKaNo2P/flWBsPiUTJ1g6vuYnhT0LEInhpShcxQAOtM6ikNq9T+
+	QeuxeUaDvyqaSwSWiU5GPf8QofmZdGvaTGr8dNpKFjCxNOHDiGeryKIi+EwfZ8o2jyizn131R5YqM
+	r6hRbnFw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTtN-00000000WMF-49fO;
-	Fri, 04 Dec 2026 14:04:05 +0000
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+	id 1xZTtZ-00000000WV0-3jEQ;
+	Fri, 04 Dec 2026 14:04:17 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTt6-00000000WJd-2GtD
+	id 1xZTtW-00000000WS5-2ueU
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 14:03:55 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cnsVWjS2PbpCeapmq8d2T5/xDYUIvQZVgnRfjlxKv0cVYFUdz4L2qsLRa3uRbPEQVGKgdd+dNiDiiGj7Qb9m3esmDDT9oirzTD78LhcebmWBDgJrJ8s4v4v5P7laJTSyge5xxBn8PKRb3ANkBwUvQ88xAiS7OryfwdgTt7vzEUnTg2YU3A99hNXXlmVhgr3+1sVwYE1VHA87OqDIAgDPb5eXV0n6q3i8QcTpauqPLqwbskVVJqFAlmKi2UddzDkDJdtGIvJzGaHF5piEGeKVrSe/XuRU+oi/v3j4VmlggPj63p+caLatK9ainuWdsHmySfGadC/4Qr9oI99B9dKMhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ugOgCRcheR0uocruH0DdjQ76ifFd2pK1AspyoN7iqgw=;
- b=FzVcIdEX+H0L0LAwgz4NhbqSiaZCkDD2lMJshieSEdCSovMn17e6Px/m/MmXqxXbepKXkwOqqWOv5q0rDg3y6O8OjXhEDq+KXsSwzZ5DoUyAli3EE1qBvGvdgnJHm7G9Q40HstMjV5PCdQnt7J6LIuRg41hc4gXLhgnprv9K2Nq+C7fIbahrtKstLFLAveiRf0JeFXzy+3k3JM8EocIf8Ii1mnVppjbe74ajeQnceYmDj8OoM7eW1FG/hhwDANJOqqgFDyOCftj3wRVrF9tIbolNJ4HJwKgsfHAJwoKs5xUTQZ9/ozNrXDCgzBXGet0xkh7SvVmg+pDDa+Whboj4ww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ugOgCRcheR0uocruH0DdjQ76ifFd2pK1AspyoN7iqgw=;
- b=pWMaRvL9LdhIXhjNvsXTin2BfJPaxkGgkfMwUb2B2JzAKkz9kNXJ8SflcXSXDBi8XT9zXLO2QavakbQshcVnZf9ABAp7nhXFyG3y1m5OhTqs/eN6Au72EKopYhyxTK0NNBqpFvqiX0xHVoMgon8D8zoT+GURT1bWRZR3Z9CDY+PqEriTj5wAYDHr3OTkz2gHxBjFzI5tJCzXjkrU0krh6R5dBcbsbJgdgWEpYvLNbZDktN7kIDEmOzISqH9bATMLuv1G6dZJOidLpkEPM4jcPmSL7cJ7dOfssDnrairJONNJmmI6Zg7FufyVGgWpsbhSxY6zlO2WS67UkM6Ugl5fVw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
- by PH0PR08MB9862.namprd08.prod.outlook.com (2603:10b6:510:332::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 14:03:33 +0000
-Received: from BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
- ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 14:03:33 +0000
-From: Anthony Pighin <anthony.pighin@nokia.com>
-To: Vladimir Oltean <vladimir.oltean@nxp.com>
-Cc: Madalin Bucur <madalin.bucur@nxp.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	Claudiu Manoil <claudiu.manoil@nxp.com>,
-	Camelia Groza <camelia.groza@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
-Date: Fri,  4 Dec 2026 09:03:29 -0500
-Message-ID: <20261204140329.2269842-1-anthony.pighin@nokia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axKPkV_IfO9WGtU8@lxl00025.wbi.nxp.com>
-References: 
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR03CA0439.namprd03.prod.outlook.com
- (2603:10b6:610:10e::8) To BN0PR08MB6951.namprd08.prod.outlook.com
- (2603:10b6:408:128::14)
+	Fri, 04 Dec 2026 14:04:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 74E9A41909;
+	Fri,  4 Dec 2026 14:04:14 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796393054;
+	b=vWRPtQMJOczhJ/Ey1AF4HFewevVa7FdwtKfYkRBivsmbUaItSTUIdw91BuR//n2aZgPM
+	 pteNLAPnW+bd2ga9letpgGSduP0ASlkzYuCGyQ2kvvXIC4slVitSVnzA1O7+5x1JBiI9a
+	 j/hPwkyFgbCC+ycYnG8Kur6KE9KCoAwrQnYRSLdZ0LSZtEpHk2TKVRZuVrH2I+57KknP6
+	 asq31gRTRYx2wsMSlFTCB+Gb+CYuTA9aS5ziT2mKUVbx9QKqx+N3fRqhL6STTC7oNhzmS
+	 aidtydHWfWogXl2EvM7EpQv4o4nw8C3f3XwhoOqgAjyeLWE8zjcQcAh9nJSHFV2Dj8w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796393054;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=TEHQSibMMgXZHvP7mwrNDBL+Xji9ePW4x3gz9DzY94U=;
+	b=RXksVrozpOrXSC+hl9y41DOjSmIwXZAMF3lVcAn4yth1ppulGLSnHegyW/AViu/FSRvy
+	 rmLGf5n0eg6pnM9PQdozgXnt0iNtlnq9Wk6THjcC22HBDkUjQscnlPftcgXOGP0YE8epz
+	 nLLYx8clsh+jL99kWfn6aInfMI12EL9FYnypDCfWF15a9N1V6Aon7qHlVvbHBxL86wD1Q
+	 TYOFFHcE5xhTKNm4z1l01RivnTNGncitdP+N+kJQwaqlxNETGfYxSsFDM6sgcZFNsyFmA
+	 ItT998F7F39jFnWlxgrDY2TCiPJK1nhRWsy9KmlaR2j8ZW9NegmLT510EwLJMDnllQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F17311F00897;
+	Fri,  4 Dec 2026 14:04:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393054;
+	bh=TEHQSibMMgXZHvP7mwrNDBL+Xji9ePW4x3gz9DzY94U=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Mt/uIt15HidL8dspAR4WaQEGozeqGc7LHq5a/xiJGTZgDILjkuhZ5tfWzlhCEooU7
+	 n32s9iREqoLtgQmJVUva0LoZ9JAvoJsfckK3o0/aCDT6IL0z8BZMXZo+uOsIWWjhPN
+	 XL6TFjelHhN93C2lGsFCXQ6p/12dkpSe4reqWcA65VKWtD8+S/gwE0jzuCVUCSIc/5
+	 d/kraVwl2LQdlSAx5KprQH9ntMzHr7TDgrAVZKJL11WaTGcEs/e36UmXiTdh6eoWMN
+	 ZB6qprSGttGVuHfbDGxLtQ/dDyc4pXYbTwfe1v6Kj/95vu6S/MaD7kblyqBIqQMrit
+	 VS1OFnaVW0+dQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 097A84DB34;
+	Fri,  4 Dec 2026 14:03:58 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v7 0/3] rtc: Add Cortina Systems CS7542 calendar clock
+ support
+Date: Fri, 04 Dec 2026 17:03:56 +0300
+Message-Id: <20261204-b4-cs7542-rtc-v7-0-21a0bd289ab8@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|PH0PR08MB9862:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7852e9f8-7d3c-4cba-7d14-08df520f61b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|6133799003|18002099003|22082099003|261026121527099003|10067099003|11063799006|56012099006|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: YbIAmGElWi/ed7mglJejL2IVo800S/VIeDkZFs11rMQ4Q23TdR6PDgC/ub4CnEy/ZlSEnjD4lZfMILnsmKeXVmKEt9rm07g6igxSjoW73Pd2tVgoZpa2YiS5sO4LS67QqHCVzItebzKmi5uJV4P1LC8YaWROizvV7TQzyaEdAut9VHWynlM+/Za+yLx2RO/Mw3vOIIw2Jpiv6rY7v8KiMgx66If1Ampfeb5bw6Vx5eC1gMsDenFzTbQSYv4ywJ3O2T8iPd2jduY3ZNISmN8SYvh6KO6JXeFkvBghVrSOSraa+e4mcZQhfX4Q/93AZkOzxFkgoMc5oQNFZ1v4STKj/XltJpOJBedgvuF48JyChWzeKvu8VEBps8WaGb9C1bsQ6UUl/E7eo/Xz0QmOAWmmwsR58TFl/Pf3kmwhqniq9w5y/vb1zlKApmPegSuGkvHW9pk8USaQH1FHhw5LJc44LrKMFu4baJc4X+qY2odTNKgEfNPd3Io3CLeEInqOSW0dK3r4jf0paV5XYdWaidU1pD6rrr1/7j5u9T4a9lcJrDI3Kt6XPw/bXoWzjBbmLcQka6Xs7G7IeeErWoMoP10428DWwO36vFQuo+q+JgRIuE7XCsHT777fK0tCncYl0+ZnTQ2OjkRG8IsWKEfDMf3I1vguVu5hRqSpt5oF25233wQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(6133799003)(18002099003)(22082099003)(261026121527099003)(10067099003)(11063799006)(56012099006)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?B5pFoNpjcCvSBzut8ZEkMNzdPLkpC20rPcDtHdihJ0H6G5YyMn1/07bs0XCl?=
- =?us-ascii?Q?kIgT5qvVtWa/IPtCZabMZb0hPq8pAZMeR0qDdZY3EIvZq60VYw4DAHbaK7OF?=
- =?us-ascii?Q?6oa8E+C3RQrMwoFXIBIIpVCQseU/9ByXb9wyyy6Ci2XPLfRgd5YH9FSOxUb6?=
- =?us-ascii?Q?DZmirjt4ChcSajXLBLEsHjlAEUNETjUwjuEK8Nbl8nmlmtulkr5eBZMcRSoh?=
- =?us-ascii?Q?D0kTewUPJ099IlwJeu+avXy35m+ff4A2IZy4zZ4dRUkfEL6wJJpwgU4llznj?=
- =?us-ascii?Q?gvRA3yHIVF2TDVJYWSv/yafCtYqEHXNk4XUmT/MpLakODn/ddVvY0tLQM+wI?=
- =?us-ascii?Q?1pWDn6bPUqu7idPDTiMfCzEfJG+cmiFsJtAaXqMoKThcFHbeLmnaDdWDKBGG?=
- =?us-ascii?Q?ncfEWXvAdGKfRpn28ymVz0cn44ZiGzuv2A87e0OXIFk4uW8ADGPl9xys7ZGE?=
- =?us-ascii?Q?3pdT0WDMkZMcEt12ty0fm1lDRv6ecBp19gEiGot8YmdLhfEVhl4GehlFlshd?=
- =?us-ascii?Q?zqPTqn2yFn2VTVPctLCoh8fN5Fu8YDJkAlTvgowgZHWoW9gS5jujLA6jCIOi?=
- =?us-ascii?Q?STFK42EVK456tRTyJbsNR9viEXf2m1V909I4doqRwWceke/jmceMC0SQZZEt?=
- =?us-ascii?Q?a+HNDNF3wZXJTBTfox9+WZZMGpsTOCYB/MMUIhqUWkmlCWI4H162OHQDKRyz?=
- =?us-ascii?Q?nu/cuq3iGYtBWFYexFp8/B/JF98aX5mtAF/0p75wSysQZZ1bD+9tWnscz9RU?=
- =?us-ascii?Q?54FMMhTosYf+8+Z/lg2mClV0GlybqCKmM9yxdAd8oBKWMTEVEECRhFQkPmjm?=
- =?us-ascii?Q?kQsicHuQOlmorv9W0zr3ki3rcogETUAvLWm7IudZY4/wDqjSq+PZmyoGjLaP?=
- =?us-ascii?Q?mXGseVLUW/0Rds1RguCq3dj59d+rfXnPwQXuPXesdVi+dyCscwWJ0V+qfjsP?=
- =?us-ascii?Q?6Ymy6YcBGvut2jGVDzex55Ac4Ui1ZuE4KOayE/v5AT7SUBESJ1H0e3HyOBB5?=
- =?us-ascii?Q?+J6iNjU50QHZx4PoAPHPA5pgzzPDCBFKIdY0+VjQisaAkDZYpNyOVBl9T6JS?=
- =?us-ascii?Q?7SPSsHDmll9TW32SfVnfQCkZabH7AhbPpGwzGjTHqiajPqivNa5ox4jfGPMR?=
- =?us-ascii?Q?mk5B7ETzCVFA/z5P0FSEfgZAkaRy3jaz9qOZpGng1ZnjnyV5vP9puvMWKnFZ?=
- =?us-ascii?Q?LUZQk/k870ECWeL4LiMKPU0EptSLfngbaiDIYEKveqGXFc2bOSq+aYis5oIa?=
- =?us-ascii?Q?oft+TH4Icz3oVtcufXSmPbx3Mk/nGVtErIChch9XnYDNG/xchSTWqSwAHtwp?=
- =?us-ascii?Q?lARrms49UBob4w0jmsOcd08lmt6ZXNV+HQ4Fo7AUiXQZO4ry8ePlxNTUdoiV?=
- =?us-ascii?Q?WZObxBcDHfkObToWEmDqyMWkiXkQciSEytjP6WkEE/8pAst4Zrnl0fCGQ4KJ?=
- =?us-ascii?Q?rHcvAu+kBTD/qVnqssYyqqCaEFNLcT6F//f3l4PxsQEqCsiDtRXFuKycEiBM?=
- =?us-ascii?Q?Kp8tK1J72bLcRtDD9TbWgzMlo5gyCEwLkYIhEcic469wDj+NKEG04LVelH49?=
- =?us-ascii?Q?W4iKHkd5Zuugc8+egDWMX2mhfKYvNlVdmJQEjXznjUeM3gVts5AGKd1T3Dx/?=
- =?us-ascii?Q?728ean6eO+rXFGQ8Hpwzgxu4wxWTkkUFRG4+WD3BNFTes0GlqhjcNpPlFjcK?=
- =?us-ascii?Q?q28F8ZvIz+YYtrRF4T+UHC4tbGwLODXbcgpJhO4Dkkk7noqJt5o0l/HtZhz2?=
- =?us-ascii?Q?syHgPKs2Hg=3D=3D?=
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7852e9f8-7d3c-4cba-7d14-08df520f61b8
-X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:03:33.0041
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HYZiK5uMZEzYGllWU+aFQpBNdmicXHZmkYqf/plpPzAFRlRYgmWtpUIzhOwbsp7SSHAgUNtxhPRHEHLXR8SRGhpNWigwXN6V28CE5/bBN40=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR08MB9862
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_060352_883505_FEC1D213 
-X-CRM114-Status: GOOD (  18.38  )
-X-Spam-Score: -2.2 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QSU4DMRAF0KtEXmPkoTzAinugLDyUEyOSRnanB
+ Yr67thhQWREL7/03y+prqRiyVjJ8+5KCi655uncgnnYkXB05wPSHFsmggnNuZDUAw3VKBC0zIE
+ mZrmNxqToBGnmo2DKn7e91/1Prhf/hmHuI71xzHWeytft4MJ777/thVNGdVDSaJ6SY/LlcHL5/
+ TFMJ9K3F7GpRdOSOw8yiRAsjlreaxi1bFrJJyZ88sjcHw2bGpr2ATFFC8AMjFr9asH4qFXT4Kw
+ GzZAnr0atN7XuX3PRMaeTRu7v9bqu34BFBzzyAQAA
+X-Change-ID: 20261123-b4-cs7542-rtc-f0818d77fda2
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796393036; l=6609;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=eTdpNSR5s16zW70l+ouXm6P9DGlBtTT50SwbtZlmMvM=;
+ b=WCXEtqaTFFBGso240ZgcX/6Fs+oTk9wtFskT6hedtiU3ukjEq3XEWZoAjhs9A3AGigA7O5Q3s
+ hDMXZXWuXFDA7axVOie2YB1nhz3MS5xbXbknCAOJLQy7i1Xs9ra4kow
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -140,79 +114,153 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: filipp.dunsky@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Vladimir,
+Add the memory-mapped calendar clock of the CS7542, based on the GPL
+vendor and OpenWrt implementation. Use an independent OF/HAS_IOMEM
+Kconfig option so the driver can be reviewed without the pending
+platform series.
 
-On Fri, Dec 04, 2026 at 12:35:23PM +0200, Vladimir Oltean wrote:
-> The fact is that I don't see how a zeroed FBPR could possibly fit your
-> symptoms.
+Decode the four-digit BCD year, bound retries across second changes and
+retain RTCEN after programming. Keep the control state unchanged during
+probe and reads. A retained calendar can be read with RTCEN clear. Reads
+fail while CLKRST is asserted or a BCD digit is invalid. The RTC core
+validates the decoded calendar and handles absent alarm callbacks.
 
-You are right. I tested it on an LS1043A with a private pool (BPID 1)
-of 4096 dummy addresses. I rewrote one stored FBPR in DRAM through a
-non-cacheable mapping, then drained the pool, with EMCI masked in
-ERR_IER so its status stayed latched:
+Validate each BCD digit before decoding. Advertise the physical
+0000-9999 range and let the RTC core apply any offset before it
+validates the calendar.
+Alarm interrupts and suspend wake are not implemented.
 
-  FBPR rewrite                  zero addresses  EMCI  buffers lost
-  BP0-BP7 zeroed                8               no    0
-  BP0-BP7 and FBPR_BPA zeroed   0               yes   3200
-  BP0-BP7 and BPID zeroed       0               yes   2856
-  all 64 bytes zeroed           0               yes   2904
+The three patches are the binding, driver/Kconfig/Makefile and a
+MAINTAINERS entry, based on v7.4-rc4 without the pending CS75xx platform
+or clock/pinctrl series.
 
-Each time, CEAR held the index of the FBPR I had rewritten. A zeroed
-FBPR drops the rest of the list and never yields zero addresses. The
-reproducer behind my commit message zeroed only BP0-BP7, which is the
-crafted case, so it does not support the field symptom. The BMan half
-of the patch has no basis, and I'll drop it.
+Validation for v7: dt-doc-validate, the compiled binding example, a
+common start-year property and rejection of an unknown property. The
+RTC driver is unchanged from v6. On Almond+ running Debian, the RTC
+seconds advance and rtc0 reports hctosys=1.
 
-> Did you ever reproduce this problem with the upstream driver
-> that you're patching?
+Validation for v6:
+- ARM driver object compilation against Linux and OpenWrt headers with
+  -Werror, plus strict checkpatch.
+- actual read/set/probe functions and core calendar validation helpers
+  with mocked MMIO and UBSAN: 10000 BCD-year round trips from 0000 through
+  9999, all 256 control-byte patterns, valid reads with RTCEN clear,
+  reset rejection, read-only register access, known-time writes, future
+  boundaries and error paths;
+  ordinary pre-1970 core rejection and malformed BCD are tested separately
+  from callback decoding.
 
-We hit it with the upstream dpaa_eth driver (fsl_dpa). The oops was on
-v5.15.135. The NULL buffer log is from v6.6.52, after we added the
-check, which only drops and logs.
+On Almond+, a normal OpenWrt boot produced RTCCON=0 with a valid,
+retained calendar, which the previous driver rejected at hctosys.
+With the RTC driver briefly unbound, clearing RTCEN left the raw BCD
+seconds advancing on each of three one-second samples. The original
+control value was restored before rebinding the driver.
 
-> You also didn't mention which interface was receiving traffic, and what
-> BPID it was using?
+Earlier hardware validation
 
-mgmt/eth0, which is fm1-mac3 and the only DPAA interface on the board.
-Its bpids file reads 0.
+On Almond+, an additional Linux 7.4-rc4 RAM-only fixture called the actual
+RTC callbacks under ops_lock to check the physical lower range. It
+bypassed core calendar validation only inside the separate test module.
+These six transitions passed, with raw BCDYEAR and decoded callback
+fields recorded:
+- 0000-01-01, 00:00:00 to 00:00:01, with raw year 0
+- 0000-02-28 to February 29
+- 0099-12-31 to 0100-01-01
+- 0100-02-28 to March 1
+- 0400-02-28 to February 29
+- 1969-12-31 to 1970-01-01
+The module recorded 219 checks, no failures, and verified current-UTC
+restoration. The outer RAM supervisor independently verified restoration
+before watchdog return, followed by fresh host-UTC restoration in
+installed OpenWrt. Firmware was not flashed. Direct pre-1970 callback
+reads succeeded while the unchanged core validator returned EINVAL;
+the transition into 1970 became core-valid.
 
-> To me, the more mundane explanation that
-> someone is handing buffers with address 0 to bman_release() seems
-> infinitely more likely than such an accidental corruption.
+The v3 review run had already checked disabled/reset reprobe, invalid
+reads, known-current-time set/enable and counting. Its separate range
+fixture passed 1970 and 2038 ticks, year 2000 leap day, century carries into
+2100/2200/2400, non-leap 2100/2200, leap 2400, and 9999-12-31 at 23:59:58 to
+23:59:59. These are targeted hardware cases. The 10000-year round trips
+above are software encoding checks, not a hardware sweep of every year.
 
-Releasing address 0 does reproduce the symptom, but not by any path I
-can match to the field log. One all-zero FD enqueued to mgmt/eth0's Rx
-error FQ gave:
+---
+Changes in v7:
+- Close the binding with unevaluatedProperties after composing rtc.yaml.
+- Carry the conditional binding Reviewed-by after making that change.
+- Link to v6: https://patch.msgid.link/20261201-b4-cs7542-rtc-v6-0-6ada0a6f6e1b@gmail.com
 
-  fsl_dpaa_mac 1ae4000.ethernet mgmt: Err FD status = 0x00000000
-  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=590, status=0x4
+Changes in v6:
+- Read a valid warm-boot calendar with RTCEN clear, as verified on Almond+.
+- Restore the physical lower bound (year 0000).
+- Return the decoded calendar directly so the core can apply an offset
+  before validating it. Keep the invalid-BCD check from v5.
+- Link to v5: https://patch.msgid.link/20261201-b4-cs7542-rtc-v5-0-4a86460e1fb5@gmail.com
 
-dpaa_fd_release() put address 0 into pool 0, and FMan received the next
-frame into it. But that path logs "Err FD status" first, mgmt/eth0's
-message level includes hw, and the field log has only the NULL buffer
-lines. An all-zero FD on a Tx FQ was dropped without releasing
-anything. I have not found what released the zero addresses on the
-failing boot.
+Changes in v5:
+- Reject invalid BCD digits before decoding, populate weekday and day
+  of year, and use the core default lower time bound.
+- Link to v4: https://patch.msgid.link/20261124-b4-cs7542-rtc-v4-0-bceefd844074@gmail.com
 
-> Do you see the message below with the port under heavy traffic and the
-> patch attached?
+Changes in v4:
+- Describe the hardware's 0000-9999 range using RTC_TIMESTAMP_BEGIN_0000;
+  keep the core's ordinary pre-1970 calendar validation unchanged.
+- Check year 0000, early-century carry/leap transitions and 1969 to 1970
+  through direct callbacks in a guarded RAM-only fixture.
+- State the hardware calendar range explicitly in Kconfig help.
+- Link to v3: https://patch.msgid.link/20261124-b4-cs7542-rtc-v3-0-53902bfbe0ae@gmail.com
 
-It does not appear to be traffic load dependent. Every hit came just
-after the port was brought up, and in the v6.6.52 log the first NULL
-buffer line is 1.2 s after link up.
+Changes in v3:
+- Preserve RTC enable/reset state at probe; report disabled/reset time
+  as invalid and initialise it only when setting a known time.
+- Let the core validate calendar fields and remove redundant ALARM
+  feature clearing and the two noisy probe messages.
+- Advertise 1970-9999 after checking the 16-bit BCD field, critical century
+  carries, Gregorian century leap rules and the 9999 endpoint on hardware.
+- Link to v2: https://patch.msgid.link/20261123-b4-cs7542-rtc-v2-0-31ab43f2cc8e@gmail.com
 
-The field logs can't show EMCI, since bman_isr() clears it without
-printing it, so your patch would be worth having for that alone.
+Changes in v2:
+- Place RTC_DRV_CS75XX in the on-CPU RTC section, outside the HID section.
+- Keep the Makefile entry alphabetical. Driver C code is unchanged.
+- Link to v1: https://patch.msgid.link/20261123-b4-cs7542-rtc-v1-0-6c53761ffa03@gmail.com
 
-Thanks,
-Anthony
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+Cc: linux-rtc@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Fil Dunsky (3):
+      dt-bindings: rtc: Add Cortina Systems CS7542 RTC
+      rtc: Add Cortina Systems CS7542 RTC driver
+      MAINTAINERS: Add Cortina Systems CS7542 RTC support
+
+ .../bindings/rtc/cortina,cs7542-rtc.yaml           |  48 ++++++
+ MAINTAINERS                                        |   7 +
+ drivers/rtc/Kconfig                                |   9 ++
+ drivers/rtc/Makefile                               |   1 +
+ drivers/rtc/rtc-cs75xx.c                           | 170 +++++++++++++++++++++
+ 5 files changed, 235 insertions(+)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261123-b4-cs7542-rtc-f0818d77fda2
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
+
 
