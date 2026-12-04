@@ -2,140 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891DC606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91669606A33A
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 10:14:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JfvULugq;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cqJ5toDY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JbpJFT6R;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFqZSGuR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=di3rYNewruly+hE/rvlT9tUgb8P7b9RwZBhf6O1eHKw=; b=JfvULugqGOZeSC
-	TGZ1CkJ9rf6QOvENZgAeU879tcNqJDxwdhaBJfRDRmkv5Z3+9Q82DOm8MLdVxyMoL1pGQeX59gqXl
-	z+nOXb11/I3hY0VciMa2mXoiAGXqRMwrcWPOV4VW6Utox8Ckr6X4jY61NMg8frrdvJr9hUDteVVz5
-	3jHBKGHgVnBTG/5OV4zk/rIyXeHe1PNqTcVaDYbtNdR9NmAxR2UayccfEWahNWd5csNdac99vOdyK
-	BDe1EPX2lyxfgG6uRvmYB83LcqI0sxVHve6YAn4IRstcEDspyVcP7YqHRjRDkm2LM3dhPyu53/UiN
-	efkcGHGJnIOvS53OuPAw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=o/TUJnYWaD4bGIrpQg64CE8AwKYD9sBE3fTVBPmi5OE=; b=JbpJFT6RamiIGgMKe3QElKSl+E
+	u5iiW9wYMJy1cRYI/mdKAB5q3F2AgubEFZQKHGi2Zd7107OH4s16jj+rv0BgG7BepTqIYPcauBYwh
+	3ys/MXbgxsE/HccUTE7yvD7ZxW5sYbb5AT9qr83h3E+Y9aOhApdXsBswfcVWHs4ji++4uA0HZJ5Q/
+	yHsUSC514SiQ4DoWxTWuTfGUOULv+UTYuWXDsapsZzXT/1TBCO/bGmBWGaQka1GB3/OxPSRu+UO6B
+	YZDtLmw6RKogMlDp/GtTEiA7WmpfL603SpNYCgrWX5qkvB8PJ98z8RDvrYpVvPWP1PSXEdPLI1smV
+	M22oXR3Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQJ0-0000000HV1Z-3LDO;
-	Fri, 04 Dec 2026 10:14:23 +0000
-Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
+	id 1xZQJA-0000000HV3F-0Cr1;
+	Fri, 04 Dec 2026 10:14:28 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZQIU-0000000HUxM-0boI
+	id 1xZQJ8-0000000HV2h-1FJt
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 10:14:17 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zShEneRR0BJanL5pfpn092/UY6OcwTwWNpSEGO63JlyVmBTcpSBT4ILm1RF5F203yiNgrv/uL97fwWYxCFY2CqQS5Nsw1uaGRjFepoAROYCox3gPIcgM2qxsLE6vk1w2qn24jIvFaJ9WxMVcpVgx1xtqrqtavQSAgH93yaA5tSfWoiXwOiUeQvnmSurg33h99WpysphNjDlrSvSPdQWsYqsDJPR+DRfHjf24XWdHaCnTjmH8s1PfkuOLnqGbwhfs+jdmvokD9ngOCp52nnZM1IVrn61GeRCH8pInmKxY5V0JfgifIiRJQNM+TD7Ioi1of+tDLSqZ+aLU1ho5xUzm/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=di3rYNewruly+hE/rvlT9tUgb8P7b9RwZBhf6O1eHKw=;
- b=nLdj3UEwCt6ZSUdjcK1JowRHzrGWsnti3uc7hXzExbVWshSzybtyYV3+w0rz37LpGwMBRvDhHgMjQ9v0hvSSuI9T49Zhoo9ib51prRozkoMLCZmeC6cnoxx1zp2KFL20LYxeJFQfkTtACIR8lQ8q1Zg+4zfTB/w0enMW60xPNj4P7ICMrtiFeYDZVzlKZ8KTXWaGjt6VTCONy4Q7kIYGKgkrK9IqPC2I0iMDuGfbvBTY9OTr5F8QFZ63DGgoV5GDXfaR3ImaUiz2g96L48KkZ36HningEmV3MyHomJ/ADchW1ebIDt6TUiMSyyHyECKoQjIlP8MfBAOwxnemI9B7CQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=di3rYNewruly+hE/rvlT9tUgb8P7b9RwZBhf6O1eHKw=;
- b=cqJ5toDYcTMvMbNMNPFhaY9rS7M0nQozc4vPGXQaAn7sVOBsbw6aUwojy2iyvgwtuhYUW4rJUhMUI2Mzy1FB6elYBOBnXqHOqkBI/ezcZ4ms5j4lOh/MHd6cV+/LjBqYAvU4aB0LdWyU1hzqFFYo1kanvEJKYJGG+/5D3+61/nMFjvY8Io7wIvkhGlAVJCCaDcfYba5m97dZ60LkwYBi9OecFGc7xtc0gu7YQACyJFHf5V1SwqXTRc67/tkp96tz8TZowrm/WETBl02IBm4yvoJucX+ldinlZI3s++Pt0+G9sVdKIxlhBclqHsb9/eOLkHbotc7I1sD+YvjYgs6JlA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
- by GVXPR04MB11692.eurprd04.prod.outlook.com (2603:10a6:150:2e5::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:13:37 +0000
-Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
- ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:13:37 +0000
-From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-To: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Cc: Peng Fan <peng.fan@oss.nxp.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	arm-scmi@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	Zijie Zhao <zzjas98@gmail.com>
-Subject: Re: [PATCH] firmware: arm_scmi: imx: Check syslog reply length against word count
-Date: Fri,  4 Dec 2026 18:10:15 +0800
-Message-ID: <20261204101017.481016-1-peng.fan@oss.nxp.com>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261203-kbug-l1808-v1-1-bc6587da52ca@gmail.com>
-References: 
+	Fri, 04 Dec 2026 10:14:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B04E14389E;
+	Fri,  4 Dec 2026 10:14:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1611F00897;
+	Fri,  4 Dec 2026 10:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379265;
+	bh=o/TUJnYWaD4bGIrpQg64CE8AwKYD9sBE3fTVBPmi5OE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nFqZSGuRMtRXuu3QvaBMoYgc7x3a8PlKzqQJl/nBPrBecYTKoSkdp7xY8foNzZCMu
+	 W3WtPy1vUFO9XyuWMadlBhmU1TKRsXEmg/CsAKed/oYSobuw+Nz9Md+k41wcyRU3iW
+	 baMy7Tu9bfjhe4W7T766+5odROfDA8mmgcUaH5eWh3TGFyzgnGLfJ0RRNuBt6Dploz
+	 QbVsWt54EfpoHAMv+vzxpev8j1ybSDbh/JikP+TI52U/5C4F6frTbJEY0mn9lsFiPW
+	 P6hXlhpq1uZsHZ6IZQIGHD+mFRt+V5Fe53I1SsZUvn4jZFlRvCL5Gi2Hpc8SyCH0ue
+	 NaIk/acRp02Rw==
+Subject: Re: [PATCH net 2/5] net: sxgbe: free the interrupts in sxgbe_release()
+From: netdev-bot+sashiko@kernel.org
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com, esben@geanix.com,
+ david@ixit.cz, xujialu@vimux.org, linusw@kernel.org,
+ bartosz.golaszewski@oss.qualcomm.com, bh74.an@samsung.com,
+ niklas.soderlund@ragnatech.se, niklas.soderlund+renesas@ragnatech.se,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, oe-linux-nfc@lists.linux.dev
+Date: Fri, 04 Dec 2026 10:14:24 +0000
+Message-ID: <179637926416.3146.11823472949499832087@kernel.org>
+In-Reply-To: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
+References: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2PR02CA0131.apcprd02.prod.outlook.com
- (2603:1096:4:188::6) To AM8PR04MB7874.eurprd04.prod.outlook.com
- (2603:10a6:20b:24d::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|GVXPR04MB11692:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2bb96e75-9783-41f8-d179-08df51ef430b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|7416014|376014|11063799006|6133799003|22082099003|261009223027099003|18002099003|3023799007|56012099006|10067099003|261022105027099003|261102123227099003|261026121527099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: hgwf8Q3V66WLNNzYsZcNAQ5q+vkdXcIL243JG3LMjl+Nh7tCdYyaozWmFF9Fn1x+tkBcqdkfnMpfsTQNBzG0mvF32GzL3G+OvrwYkGzdPQ2kLgsRL+YlUPbIrwezPUtT6ftWNkuLfAS35qYy/sn0rlFVF3T89c9Quo+7kgU8LNUUht7T7mdzk5BEvZV/9XIRZmQvuWmxhhJcapIUhGlVynLJgJ7VOuS4j/w1KN5GW8gRxtdFfOw8nhGNXBTPBtKjKjl98z3GWfw3YAlnZ5B7VeZnERgcMukbfBobUYW0dHwWAF+qhk5owXTlMTGBv1L7t4rLBpeFDQKv7PRDVcUkSHOwmfuR5gYuFNaRp3I8jv89gekchoCVbRh6i7TrL02x8v9ByH2SNNTxna6FUn7VTXa+EdHMMbeP6rxPHht6vj5HA45heKJSetzyy/VzdXNSsUBndTdjpLMfJKL+IT35PbeM9jaXDuh98c2k3RGSMFFG4+XnIVFJ1kTdQViobIQNlLCsfpYH/0YI9k/jUqUweyyaU2kfqOplKksA0DESymW2y8jVJhC+SME4LKuR4kgCvKqwswKQNvVEFJ3PsWLEP5bBhqUzE/laa35kI76K1A6xlCejT0WxWx7wXnUaIhdeDtjcChJ1/Gh+NwDqIBPG/iBHVhJlw/eMR4fqG4/nLpA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM8PR04MB7874.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(6133799003)(22082099003)(261009223027099003)(18002099003)(3023799007)(56012099006)(10067099003)(261022105027099003)(261102123227099003)(261026121527099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+YNFKMVEL6K716dJQPW23YWz7wrIPEqfD+fOkHFW2JHg3AUqncJbPNYXPzsx?=
- =?us-ascii?Q?TDDF78We6tIyU69tqMow4e8HItllD7XDRD+vzbJXMzEBYYvzaz5pkMq65/FR?=
- =?us-ascii?Q?DNSoqzMIqltd2cQYHQov+kvDBJNeILthn5qehzPpP1zY26XGecacL7YwltTU?=
- =?us-ascii?Q?iTmDx+OtnT5grgmYxNhOWCEMdl+4txXYyFEse7FjepFbYEmietZIXHN1pTCt?=
- =?us-ascii?Q?FHInAa127qpm+oYKwdM7UTP9uH4UrY9WaZO5qmDlLQVtP8HvKOHokEKc7Lh5?=
- =?us-ascii?Q?aAo2FV9lFXkPN2ZsaEU2ZY7HrJ7SeWvZkRlTJBuquReCOntfDmtGXMdaknNe?=
- =?us-ascii?Q?EOhdm6z+QG6SencKRo6Yizo2lyvmZeqxHD840tjHYRZAySj5dKBm600o9OHQ?=
- =?us-ascii?Q?mel4ekB34M+ZHZMJcrT6w0zejc/FIwpR5xgLGwY+rXHpl+mbDa50rktSsgCI?=
- =?us-ascii?Q?9FiMZoYt/YzbBvc98rEqrEir/1+2SxVi2Ud97Aj0IR4DqiyNo/DneEwNvMkp?=
- =?us-ascii?Q?MbDbt8mwjKwxJFosY/uMe0T+nVUBFbKbCHYnFyHsPJeF0AR/DCsvJG6CGbzA?=
- =?us-ascii?Q?SicRv/a6m8AFDNu3Re5Gqgmxh1raeStDaQV+w9e5q0nzd7X7xwMME05iY73G?=
- =?us-ascii?Q?sCDE8zC1Y9iGOMfPP5Uchv1U6xum8t8yWL5e/1D4iCIqq9o0kLDTvMj68H/D?=
- =?us-ascii?Q?sEIhZQcM8O9ReDCB+fh4oSlDu4TAAYPQBBKKfSSxA/tItw3Op4sy3utzBEPP?=
- =?us-ascii?Q?WeQBXWdW3+xFRsnFwrIeopJcB/WJWkVfffSSR/gPSKyz43Sx6tIdcTcaLvk/?=
- =?us-ascii?Q?f+raZlw4civElQHIGVMDgj7Xwkhfo17VMhkHReY9SOn6RD/rrk27rGroWszd?=
- =?us-ascii?Q?60XlratmJaxWu3iE/SFl2iiBIyWGqKFlIeGFo2eMaUDpT6rpZ1OSmwuqT89p?=
- =?us-ascii?Q?PY6mY/wQ2BvhUCgcdL3eeIfMcBEsOt7Xwgt2TvPts3EsD0IufRSuvr8bON5x?=
- =?us-ascii?Q?0wjscXzFPMIplLAGYnmaMPPefJGjMRIXZ38h+1X4X6xEfzrBFhZnMmt1IhTB?=
- =?us-ascii?Q?yd0ULaIk1Yl7ZTWy5MpwbfqafBFTeagYVE5f8yUz05UWhnraoazk5L1YpJbv?=
- =?us-ascii?Q?bc/RmN/3/XFxnDZge+52aNpWs9M092vIwLw8/b2IuQYCxuJoCZbdecxd1fjx?=
- =?us-ascii?Q?IoG8DkxQa2/SCCoFafUk0upMsuThGP/fi23XLX0iTN+1gs97VNYCM4cym8xK?=
- =?us-ascii?Q?8L5X14LVGHQezp7uG982wNjLx16SqDorIccnWbgILSDFSNxXKq/yWySKoMcr?=
- =?us-ascii?Q?i0bYSiIikiVnSdd61gF3UZ7Ant49V8PTQAehq5EBrJQRkfL49S+5GPgMzlRa?=
- =?us-ascii?Q?FFqZuSfiEdtrju4jij6U8Qc2nwTLhW9PXo2HsfJucv8sspPYU7ume6qvolhw?=
- =?us-ascii?Q?Z6aVpQcQxPid7ltrFc5RBDQfhH48qBJtdXO5R33IpFpfYVRXTjwNPZ28nDeO?=
- =?us-ascii?Q?X0/6k7tRWORL271g1EyZEF01mh29JDfUDkVE73BWPQJLWDsYgpltYXERnbYi?=
- =?us-ascii?Q?BJo5ORFgRNV5TR/YaZPvWjg1dcbpSeMDAPzxJDwCH1n/+Xe4m83QzM7le9Dc?=
- =?us-ascii?Q?9Y7lgn0RX9nUcdA/oweAQJud1FGIz0fux5Tevy6ciAwS+EUvbasG2ZYzbVxS?=
- =?us-ascii?Q?lE/dMU52ZNfoCjKHj5n7a+T6Xzys67Ar3lVx/+az3LBwQvFLWrFJcLfr+Zl9?=
- =?us-ascii?Q?SUvO3FBYcUNwxFU8qDiH8Z23SbavjQ+F2gAHR1G6o0JxfH0gt80P?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2bb96e75-9783-41f8-d179-08df51ef430b
-X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:13:37.6596
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fdtNjzME/lyZ79QrlsoU45h9HSXp+80mt3VjBn7jxijIlHdGNHNt4IPSE1ceE5XfgeoOQ/ujwWu16xl+8GFULFJr+3za3MetWj5nQ5dyVqba7CQFxtzdIEU32/x8WxWp
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB11692
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_021346_195661_F6503F73 
-X-CRM114-Status: GOOD (  18.80  )
-X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,58 +73,273 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 03 Dec 2026 17:29:25 -0600 Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> From: Zijie Zhao <zzjas98@gmail.com>
-> 
-> iter_misc_syslog_update_state() takes the number of returned words from
-> the SYSLOG_GET reply and the iterator then copies that many words from
-> the RX buffer without checking the reply length. A reply announcing more
-> words than it carries copies stale data, or memory past the RX buffer,
-> into the syslog dumped to debugfs. Reject such replies.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: 4fa62e80c7db ("firmware: arm_scmi: imx: Support getting syslog of MISC protocol")
-> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
-> ---
-> The patch is against mainline. In linux-next the file has moved to
-> drivers/firmware/arm/scmi/vendors/imx/ by 49c49ca0c4d0 ("firmware: arm:
-> Group interface drivers under arm/"); the changed function is identical there.
-> 
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-> index ed7499d72f19..ad338fc23f72 100644
-> --- a/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-> +++ b/drivers/firmware/arm_scmi/vendors/imx/imx-sm-misc.c
-> @@ -446,6 +446,10 @@ static int iter_misc_syslog_update_state(struct scmi_iterator_state *st,
+Critical: 0 · High: 0 (3) · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Now that this patch makes back-to-back
+  sxgbe_release()/sxgbe_open() succeed, for example from…
+- [Low] The commit message leaves out two user-visible effects of the
+  devm IRQ leak that this patch fixes.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  sxgbe_change_mtu() (sxgbe_main.c:1836-1837) calls sxgbe_release(dev)…
+- [High] This problem wasn't introduced by this patch, but
+  sxgbe_poll_controller() (sxgbe_main.c:1941-1948, wired as…
+- [High] This problem wasn't introduced by this patch, but
+  sxgbe_release() (sxgbe_main.c:1218-1219) calls…
+
+--
+
+net: sxgbe: free the interrupts in sxgbe_release()
+
+This patch converts the IRQ requests in sxgbe_open() from
+devm_request_irq() to request_irq(). It frees the common, LPI, TX queue
+and RX queue interrupts in sxgbe_release() and on the sxgbe_open() error
+path, so that the interface can be brought up again after being stopped.
+
+> The handlers stay installed after the interface is stopped, and the
+> next sxgbe_open() fails with -EBUSY on the first TX queue interrupt,
+> which is not shared. The interface cannot be brought up again until
+> the driver is rebound.
+
+[Severity: Low]
+Could the commit message also mention two other effects of the leaked devm
+IRQs that this patch fixes?
+
+The first is MTU changes. sxgbe_change_mtu() does this on a running
+interface:
+
+	sxgbe_release(dev);
+	return sxgbe_open(dev);
+
+Before this patch the reopen always failed with -EBUSY, so every MTU change
+on a running interface failed. The netdev was then left marked running with
+the PHY disconnected, the DMA rings freed, NAPI disabled and the clock
+gated.
+
+The second is unbind. sxgbe_drv_remove() calls unregister_netdev() and then
+free_netdev(ndev), but the devm IRQ actions are only released after
+remove() returns. Until then sxgbe_common_interrupt() was still registered
+on the IRQF_SHARED common and LPI lines, with dev_id pointing at the freed
+net_device. With CONFIG_DEBUG_SHIRQ, __free_irq() calls shared handlers
+once on free, which makes this use-after-free deterministic.
+
+Would stable backporters want both of these described?
+
+> diff --git a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+> index f2fecc3bcea12..4a7d149149ad8 100644
+> --- a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+> +++ b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+
+[ ... ]
+
+> @@ -1112,39 +1112,36 @@ static int sxgbe_open(struct net_device *dev)
+
+[ ... ]
+
+>  	/* Request RX DMA irq lines */
+>  	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num) {
+> -		ret = devm_request_irq(priv->device,
+> -				       (priv->rxq[queue_num])->irq_no,
+> -				       sxgbe_rx_interrupt, 0,
+> -				       dev->name, priv->rxq[queue_num]);
+> +		ret = request_irq((priv->rxq[queue_num])->irq_no,
+> +				  sxgbe_rx_interrupt, 0,
+> +				  dev->name, priv->rxq[queue_num]);
+
+[Severity: High]
+This is a pre-existing issue, but the RX handler is registered here with
+priv->rxq[queue_num] as dev_id. sxgbe_poll_controller() calls the same
+handler with the net_device instead:
+
+drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c:sxgbe_poll_controller() {
+	...
+	disable_irq(priv->irq);
+	sxgbe_rx_interrupt(priv->irq, dev);
+	enable_irq(priv->irq);
+}
+
+sxgbe_rx_interrupt() casts dev_id back to a queue and then dereferences
+priv->hw:
+
+	struct sxgbe_rx_queue *rxq = (struct sxgbe_rx_queue *)dev_id;
+	struct sxgbe_priv_data *priv = rxq->priv_ptr;
+
+priv_ptr is the first member of struct sxgbe_rx_queue, so priv becomes the
+first word of struct net_device (the priv_flags_fast bitfields).
+
+Can this oops when netconsole is bound to an sxgbe interface and the TX
+queue is busy?
+
+__netpoll_send_skb()
+  netpoll_poll_dev()
+    ndo_poll_controller()
+      sxgbe_poll_controller()
+        sxgbe_rx_interrupt(priv->irq, dev)
+
+Two related points:
+
+- sxgbe_poll_controller() disables priv->irq, the common line, not an RX
+  line.
+- The kernel-doc for sxgbe_tx_interrupt() and sxgbe_rx_interrupt() says
+  "@dev_id: to pass the net device pointer". That matches neither the
+  registration nor the casts.
+
+This patch rewrites the request_irq() calls that define the dev_id
+contract. Should sxgbe_poll_controller() be updated to match?
+
+[ ... ]
+
+> @@ -1205,6 +1213,7 @@ static int sxgbe_open(struct net_device *dev)
+>  static int sxgbe_release(struct net_device *dev)
+>  {
+>  	struct sxgbe_priv_data *priv = netdev_priv(dev);
+> +	int queue_num;
 >  
->  	st->num_returned = RETURNED(r->numlogflags);
->  	st->num_remaining = REMAINING(r->numlogflags);
-> +
-> +	if (st->rx_len < sizeof(*r) + sizeof(r->syslog[0]) * st->num_returned)
-> +		return -EINVAL;
-> +
->  	*p->size = st->desc_index + st->num_returned;
+>  	if (priv->eee_enabled)
+>  		timer_delete_sync(&priv->eee_ctrl_timer);
 
-Fine as defensive programming logic.
+[Severity: High]
+This isn't a bug introduced by this patch, but the EEE timer is deleted
+before phy_stop(), phy_disconnect() and napi_disable(). At that point the
+RX and TX handlers are still installed and NAPI is still enabled.
 
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Can an RX or TX interrupt in that window re-arm the timer? sxgbe_poll()
+calls sxgbe_tx_all_clean(), which does:
+
+	if ((priv->eee_enabled) && (!priv->tx_path_in_lpi_mode)) {
+		sxgbe_enable_eee_mode(priv);
+		mod_timer(&priv->eee_ctrl_timer, SXGBE_LPI_TIMER(eee_timer));
+	}
+
+sxgbe_eee_ctrl_timer() also re-arms itself unconditionally:
+
+	sxgbe_enable_eee_mode(priv);
+	mod_timer(&priv->eee_ctrl_timer, SXGBE_LPI_TIMER(eee_timer));
+
+Once re-armed, the timer keeps running after close and accesses
+priv->ioaddr after clk_disable_unprepare(). That leads to two further
+problems:
+
+- On the next sxgbe_open() (or ethtool set_eee), sxgbe_eee_init() calls
+  timer_setup() and add_timer() on the still-pending timer. That would
+  corrupt the timer wheel.
+- On unbind, sxgbe_drv_remove() calls free_netdev() while the timer is
+  still pending.
+
+Before this patch, reopen failed at the TX request_irq() before it reached
+sxgbe_eee_init(). Now reopen succeeds, so sxgbe_open() is a new way to call
+timer_setup() on a pending timer.
+
+Would it be better to stop the timer with timer_shutdown_sync() or
+timer_delete_sync() after napi_disable() and after the IRQs are freed?
+
+> @@ -1229,6 +1238,15 @@ static int sxgbe_release(struct net_device *dev)
+>  	/* disable MTL queue */
+>  	sxgbe_disable_mtl_engine(priv);
+>  
+> +	/* Free the IRQ lines */
+> +	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num)
+> +		free_irq(priv->rxq[queue_num]->irq_no, priv->rxq[queue_num]);
+> +	SXGBE_FOR_EACH_QUEUE(SXGBE_TX_QUEUES, queue_num)
+> +		free_irq(priv->txq[queue_num]->irq_no, priv->txq[queue_num]);
+> +	if (priv->lpi_irq != dev->irq)
+> +		free_irq(priv->lpi_irq, dev);
+> +	free_irq(priv->irq, dev);
+
+[Severity: Medium]
+sxgbe_release() followed directly by sxgbe_open() now succeeds, for example
+from sxgbe_change_mtu(). Does anything clear the DMA channel interrupt
+state between the two calls?
+
+The channel IRQs are freed here after stop_tx() and stop_rx(), without
+masking SXGBE_DMA_CHA_INT_ENABLE_REG or clearing SXGBE_DMA_CHA_STATUS_REG.
+SXGBE_DMA_ENA_INT includes TSE/RSE (transmit and receive stopped).
+
+sxgbe_open() does no DMA soft reset; sxgbe_sw_reset() is only called from
+sxgbe_drv_probe(). It also rewrites the enable register before any
+request_irq():
+
+sxgbe_open()
+  sxgbe_init_dma_engine()
+    sxgbe_dma_channel_init()
+      writel(SXGBE_DMA_ENA_INT,
+             ioaddr + SXGBE_DMA_CHA_INT_ENABLE_REG(cha_num));
+
+Suppose a TPS status latches after the TX free_irq() here. The TX
+request_irq() in the next sxgbe_open() would then unmask a pending source.
+sxgbe_tx_interrupt() would decode TPS as tx_hard_error and call
+sxgbe_restart_tx_queue(). That starts the TX queue DMA, increments
+tx_errors and wakes the queue. All of this would happen before
+sxgbe_mtl_operation_mode(), start_tx(), the MAC TX enable and
+napi_enable().
+
+If a later RX request_irq() then fails, the new rx_irq_error and
+tx_irq_error unwind frees the descriptor rings but does not stop the TX
+DMA that the handler re-enabled. Could that leave the channel enabled with
+its descriptor registers pointing at freed memory?
+
+Whether the hardware can latch TPS after the TX handler is removed depends
+on DMA stop timing.
+
+> +
+>  	/* Release and free the Rx/Tx resources */
+>  	free_dma_desc_resources(priv);
+
+[Severity: High]
+This is a pre-existing issue, but what happens in sxgbe_change_mtu() if
+the reopen fails?
+
+	sxgbe_release(dev);
+	return sxgbe_open(dev);
+
+sxgbe_release() calls napi_disable(). Every failure path in sxgbe_open()
+returns before napi_enable():
+
+- init_dma_desc_rings() failure
+- sxgbe_init_phy() failure
+- any request_irq() failure, through the new labels
+
+Those paths free the DMA rings, IRQs and PHY and gate the clock, but the
+netdev stays netif_running(). The next ndo_stop (ifdown or unregister)
+calls sxgbe_release() again:
+
+dev_close()
+  sxgbe_release()
+    napi_disable()
+      napi_disable_locked()
+        while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
+            usleep_range(20, 200);
+            val = READ_ONCE(n->state);
+        }
+
+The first napi_disable() left both bits set. Can this loop forever while
+rtnl and the netdev instance lock are held?
+
+Even without the hang, sxgbe_release() would go on to call the newly added
+free_irq() on IRQs that are already freed, and free_dma_desc_resources()
+on rings that are already freed.
+
+Before this patch, any MTU change on a running interface followed by
+ifdown hit this, because the reopen always failed with -EBUSY. With this
+patch it only happens when sxgbe_open() fails inside sxgbe_change_mtu().
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-s2p-lpr-net-v1-0-6d9279b0f3f1%40mbzuai.ac.ae
 
