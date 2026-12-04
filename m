@@ -2,69 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8557E606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 19:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A2E606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 19:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sqbQMmW6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/0u+SEu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EnmXtLXH;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jBF7ZuS2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5GuHRkDqtxt3yACbgnY9tBwc14DoRptF3WKq6tNt3cE=; b=sqbQMmW6aewJPc1Sik1eVpuc50
-	OdpQ/pfPlhm1X1Ts6yWc1m/RmpgilQ7s3AEKd/0NA5+fjbtCfjXLdeRj7kQqa+L2Tpx9GwtZcwK/e
-	CGKebD8dAgcafDRYcNjs6J9tcFsV10oV3sWGjYrj5JZ0j0kq6MNyNIznwHtZmTET5P+eSbylXVRLz
-	NfO6kTBm637pCs2l6RXEu7/uvfDEGvDI0M1us1mzTLZrAjE7tlq1Ef/yYrixuzpG6xST4jqQk7Eq0
-	DnPZv4ZcNd2C5rtUfmbxLJzsD7M41ONyw5cnylVnZEgFT298IwYyHRkZZCbY2e+5w3tYtlKV5RL/g
-	svN4vcpA==;
+	bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=; b=EnmXtLXHXRjvha42E2ESGIN8h6
+	O1BzJwk8nZtotsRb/OJIBqzdI9oTxF7jnJ8kq8m530DzsPcNb0WDiL0NFDy2GM/wG3ciybNluqmhb
+	EqCgKAJW0rvHOefPbwjeu5TAhCcL6XnqDroyZMq6inDWi8kPACOqsjWt7SXbIWLst5zMqpN5lnYLj
+	Zpy61nigU05Ni5Ht5dBWfUSOigI2qpBB/ntGxKZ3XhgMsPW3r0UMzOTX5va1wYHWgWcVIIoXOxwYo
+	gQKubp2EcUZksyXStLmzX08QCF4BnNMEieFYlvemCi0WbY3tgSssee0hCq4lDEzrxTJAVa/OARR/G
+	g8RewxIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYvk-00000001HcA-1jIu;
-	Fri, 04 Dec 2026 19:26:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xZYwC-00000001HgI-2sra;
+	Fri, 04 Dec 2026 19:27:20 +0000
+Received: from mail-oo1-xc48.google.com ([2607:f8b0:4864:20::c48])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZYv4-00000001HZ9-2GK5
+	id 1xZYvj-00000001HZ5-1Gjy
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 04 Dec 2026 19:26:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A02316182B;
-	Fri,  4 Dec 2026 19:26:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888AB1F0093B;
-	Fri,  4 Dec 2026 19:26:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796412369;
-	bh=5GuHRkDqtxt3yACbgnY9tBwc14DoRptF3WKq6tNt3cE=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z/0u+SEuys7fzcHB42k7Se7vpjDcxi6gHByOUbSgXAgIUWA3Ka/UcOB1FRCl1zPX7
-	 RznlK3sJIStkVkA4IhRfd3QlyBhznOlbyxDH0CqhF/Yk5VVCb8Bj7kROwke/MTZZwc
-	 z/TJB1YWrcJ7ExgWJtemxpFt3T0/i9tE2DWRlnwWitbcKqfqAcuwuQf3Fy70W4fdXK
-	 E+OUtdPVcheSfdbMzxsfatez9sq8FgMEOCV5qZrpJco/27+lWJSG+GbiUP9lRtN3J3
-	 Ilnck9IAkGDsmBruf7/i2m19Vrf1XvIJGiaWecuCRCXjFtjAIogRuyjCXBaE+3nk7D
-	 hy7z5evMJre9w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Ghennadi Procopciuc via B4 Relay
- <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring
- <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, Conor Dooley
- <conor+dt@kernel.org>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, imx@lists.linux.dev,
- devicetree@vger.kernel.org, NXP S32 Linux Team <s32@nxp.com>,
- linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, Radu
- Rendec <radu@rendec.net>, linux-arm-kernel@lists.infradead.org,
- echanude@redhat.com, clizzi@redhat.com, aruizrui@redhat.com,
- ghennadi.procopciuc@oss.nxp.com, eballetb@redhat.com
-Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
-In-Reply-To: <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
-References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
- <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
-Date: Fri, 04 Dec 2026 20:26:05 +0100
-Message-ID: <87fqwcn8z6.ffs@fw13>
+	Fri, 04 Dec 2026 19:27:14 +0000
+Received: by mail-oo1-xc48.google.com with SMTP id 006d021491bc7-71be386bb06so1652530eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 04 Dec 2026 11:26:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796412364; x=1797017164; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
+        b=jBF7ZuS290PY65psF5Y1HIx8Cp9ipaFHEDL1Xw5gx8ki76g3vSn9nzmZFoWRT1um07
+         2G4gpE+JqljKVZZjPWI6IzywM7MpasfkgeezNru/RFJkl8xn6eEfvUn2q2XKxJRQzGbe
+         e4T5qJI4HGeR9Q3TVhHzkBD3iCSNbgTtdJsnE4PHYAtGvoEDVWgtktqpbkE9/p7IfbUe
+         y1meMR5R8bsQfVb5rQAV/wU85Uz1ud2Wagv89sQHbRitH2pSfW+8mip1u0b08yAbD5/i
+         hfsKW6R0y0Q6XWmfX0U//PaY3p5TwuR/Tz8WH1kvHTFnbWww1FFg3MA/rbDJNuX3cfD/
+         yVCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796412364; x=1797017164;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HPPGpH/5fw6fnkXxGqM02iFTobIJXO9Xf4bRphmCi/8=;
+        b=DZHsi3DmCkRq9WxB67Gah8D1CDtJyiNoP30EDEpPkawNnpbfyPKprT0UwffQlPljy3
+         WfqHw7NhWzNTnZH5ZWFBVYoW+ynVGN83gtRRWobsF762k2Vx1W32fhO18uJqoHXYMfHq
+         ihq6v6JlWX+A8IPkgJoVRwR7Y4bw+5e4c+ZCka9JkRheORK9BXxzcsLW3wPAqTbxtvwB
+         wqGtm7mfrq1I2dDrXt6lNHuKxjaN1qPTV47iGxJ/MRNXUm1gJz1V4dc4sitMrLO1zWrQ
+         239nEwTvxTNcrnWqdAGQATqRO6g4eHkRnPiWNnHdiTSUpf0ymYnRB+tOqP2K6HhYZBpp
+         J5lA==
+X-Forwarded-Encrypted: i=1; AL+hErEBoKhqdTaNA9aXIsSi7oK74XgNQE9qRARmwTJDGqf1Hd08tzW/4cf7KTfD1ataVdbtPNank4D/4pSbgKzl7+LA@lists.infradead.org
+X-Gm-Message-State: APuU4Z9sVQ6EWZcUqzZdCgoEXGfBkEnAFj9+XyRzOCvIYneEzBjgNTzD
+	aw8S7UDTPYDfpknaI13y3E9wpUMeAgr2hLQ+1GFoJhA1H9M/uq5QATNPnR2w/r+wfBN5+U3W07M
+	KdtoXc+Iwj+VIkmeUNRgD4el8rA==
+X-Received: from iobhd10.prod.google.com ([2002:a05:6602:680a:b0:9ea:3fb0:262])
+ (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:c446:10b0:71a:e74b:f97e with SMTP id 006d021491bc7-71bf203aa78mr1896235eaf.23.1796412363659;
+ Fri, 04 Dec 2026 11:26:03 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:26:03 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-4-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMTwh59WGgZs4wo@google.com>
+Subject: Re: [PATCH 04/11] clk: sifive: prci: Assign .num before accessing .hws
+From: Justin Stitt <justinstitt@google.com>
+To: Ben Cressey <ben@cressey.dev>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
+	Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_112651_424237_8928992D 
+X-CRM114-Status: GOOD (  20.15  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,116 +99,63 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04 2026 at 14:56, Ghennadi Procopciuc via wrote:
+Hi,
+
+On Thu, Dec 03, 2026 at 04:15:42PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but __prci_register_clocks()
+> fills it before it sets num. The count is still zero with Clang 20 and
+> 21, where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3,
+> which use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+> reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
+> during probe.
+> 
+> Set num right after the allocation.
+> 
+> Found by an LLM-assisted check of __counted_by users.
+> 
+> Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ben Cressey <ben@cressey.dev>
+> ---
+>  drivers/clk/sifive/sifive-prci.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/clk/sifive/sifive-prci.c b/drivers/clk/sifive/sifive-prci.c
+> index 402b905d010ed..b4544d024dd88 100644
+> --- a/drivers/clk/sifive/sifive-prci.c
+> +++ b/drivers/clk/sifive/sifive-prci.c
+> @@ -540,8 +540,6 @@ static int __prci_register_clocks(struct device *dev, struct __prci_data *pd,
+>  		pd->hw_clks.hws[i] = &pic->hw;
+>  	}
+>  
+> -	pd->hw_clks.num = i;
+> -
+>  	r = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+>  					&pd->hw_clks);
+>  	if (r) {
+> @@ -571,6 +569,8 @@ static int sifive_prci_probe(struct platform_device *pdev)
+>  	if (!pd)
+>  		return -ENOMEM;
+>  
+> +	pd->hw_clks.num = desc->num_clks;
 > +
-> +struct mru_msi;
-> +
-> +struct mru {
-> +	struct mru_msi *priv;
-> +	void __iomem *base;
-> +	phys_addr_t addr;
-> +	unsigned int index;
-> +	int irq;
-> +};
-> +
-> +struct mru_msi {
-> +	struct irq_domain *domain;
-> +	unsigned long *chans_bitmap;
-> +	struct device *dev;
-> +	struct mru *mrus;
-> +	unsigned int nmrus;
-> +	unsigned int nchans;
-> +};
+>  	pd->va = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(pd->va))
+>  		return PTR_ERR(pd->va);
+> 
+> -- 
+> 2.56.0
+> 
 
-Please read and follow:
+Reviewed-by: Justin Stitt <justinstitt@google.com>
 
-  https://docs.kernel.org/process/maintainer-tip.html
-
-Especially struct definitions and bracket rules. Also you have 100
-characters so please get rid of pointless line breaks.
-
-> +/*
-> + * The chained handler clears the status of the channel before it dispatches
-> + * the vector. The vector can run later on another CPU, and by then the next
-> + * message must be able to raise the SPI again. The flow handler of the device
-> + * domain still needs an irq_ack() to call.
-> + */
-> +static void mru_msi_irq_ack(struct irq_data *d)
-> +{
-> +}
-
-It's amazing how much comment an empty callback needs. The two lines of
-code doing the ACK in the callback wouldn't need any and would actually
-do it in the right context :)
-
-> +static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
-> +{
-> +	struct mru_msi *priv = irq_data_get_irq_chip_data(d);
-> +
-> +	msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
-> +			 mru_mailbox_phys(priv, d->hwirq));
-> +	msg->data = 0;
-> +}
-> +
-> +static const struct irq_chip mru_msi_parent_chip = {
-> +	.name			= "MRU",
-> +	.irq_ack		= mru_msi_irq_ack,
-> +	.irq_compose_msi_msg	= mru_msi_compose_msg,
-> +#ifdef CONFIG_SMP
-> +	.irq_set_affinity	= irq_chip_redirect_set_affinity,
-> +#endif
-> +};
-
-As there are no mask/unmask callbacks, this relies fully on the device
-MSI implementation to provide them. MSI-X must provide masking, but MSI
-does not, which can be a real pain as you have no way to prevent an
-interrupt storm from a malfunctioning device.
-
-Aside of that usually the on-SOC registers are faster to access than the
-PCI registers for masking. MSI_FLAG_PCI_MSI_MASK_PARENT makes this work
-so that only on startup/shutdown the masking happens at the PCI device
-level, but run-time mask/unmask goes to the parent domain chip.
-
-Just a hint. I personally don't care about debugging an interrupt storm
-on your SoC :)
-
-> +static void mru_msi_irq_handler(struct irq_desc *desc)
-> +{
-> +	struct mru *mru = irq_desc_get_handler_data(desc);
-> +	struct irq_chip *chip = irq_desc_get_chip(desc);
-> +	struct mru_msi *priv = mru->priv;
-> +	unsigned int chan, pos;
-> +
-> +	chained_irq_enter(chip, desc);
-
-guard_chained_irq()
-
-> +	for (chan = 0; chan < MRU_CHANS_PER_MRU; chan++) {
-> +		void __iomem *mbstat = mru->base + chan * MRU_CH_STRIDE +
-> +				       MRU_CH_MBSTAT;
-> +
-> +		if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
-> +			continue;
-> +
-> +		writel(MRU_MBSTAT_MBS0, mbstat);
-> +
-> +		pos = mru_mru2pos(priv, mru->index, chan);
-> +		if (!generic_handle_demux_domain_irq(priv->domain, pos))
-> +			dev_err_ratelimited(priv->dev,
-> +					    "unexpected message on MRU%u channel %u\n",
-> +					    mru->index, chan);
-
-That message is nice, but that happens when an interrupt is not
-mapped. But what masks the interrupt channel?
-
-Thanks,
-
-        tglx
+Justin
 
