@@ -2,75 +2,152 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07352606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E1E606A336
 	for <linux-arm-kernel@archiver.kernel.org>; Fri,  4 Dec 2026 17:30:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wh5v/i/o;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rjWC7sJh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tQ0M2ZtN;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qxurMEwx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=PHGAYJfHwKbDJ0OasXCSHfIHLdg4PPQp1WUb9hpDG6g=; b=Wh5v/i/oBihb7L35Y2DoUEcUCU
-	q28C9K9u24fy1v0GR7Ouy3zOt5viUuV2sh/PqFKNlYxje5LcjtW5b0f3grNkXqmC4u7qRhvHb7Zmq
-	H5a6ukPhNCnk5gBYXVGvckEsOIzqHLJibi1M76LAWS8rHISQA3mddzPDyonrbpqr/yCRmVJLgEK1Z
-	Ws0BApfkU+JshnqrhTFExo2EnWaL/dyjIJi6TIGAV7zSGqdagAUquZPN70ttELkT6xLEC+vii2hLT
-	dDxczvPF2kVw2Zg+oIt9Qu+B1PCdlsb57voobClCY3X6zscTJ1XrAM1rVEBs0pjg5k6j4Y43NimDh
-	6yzZPOvg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:References:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=; b=tQ0M2ZtNvNOPgR
+	2GIGHKMgNgYdA45D9UiV/oKXd+tsKSxz95/yBhzH/QSORmgUIW8f/sIFGrOnKbKAElow2YVRbRuRL
+	EdUoWcnP77Vu+8NacqaSIR8+NS71JaTCiMp0egZMwYWC6lYeR2VmHlxYFUBihIzof5u8LLWnAo4fq
+	KQ/09yzHosHLg61qWuhMxETsi9P3WgIi3LiJZBl/F0C+DHzNuGMoaOerapuRelfUaQjSm1eDJ/Zs+
+	0agmc2zp0uxC8jp9NQEk689szFI0Wr2U63rrTIvTQHhnq0N8xOUNXF8GfUF32A9KMxMQ8FvIhA8P9
+	0m7Z2rQiskuCP4Crr1Fw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX6C-0000000146v-2476;
-	Fri, 04 Dec 2026 17:29:32 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZX5k-0000000141h-1IOV
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xZX69-0000000145j-0ZMw;
 	Fri, 04 Dec 2026 17:29:29 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BF67514BF;
-	Fri,  4 Dec 2026 09:28:59 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 299EA3F86F;
-	Fri,  4 Dec 2026 09:29:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796405342; bh=ile15RQnynAam6+V4+UM65sCMXEjabBZIJNVfZdEUnY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rjWC7sJhAE1VyjZNdnkw8GZFSJY/x1G0dbU8Mw0wiD6aYnB7i1ZADbK23CBS03riM
-	 USMNxEqwU8Daxf8bLktO9iuHU7EbaSIHRfjNXKYtxE9I9umoR0pbEvoeL1KartsUw2
-	 +9h11oSPKckD/vzPDADxV/nEOvQ6gXS0WbCALjvg=
-Date: Fri, 4 Dec 2026 17:28:59 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: iav@iav.lv
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Petr Mladek <pmladek@suse.com>,
-	Feng Tang <feng.tang@linux.alibaba.com>
-Subject: Re: [PATCH RFC 04/10] coresight: cpu-debug: Bound the power up
- retries
-Message-ID: <20261204172859.GG3159023@e132581.arm.com>
-References: <20261127-b4-coresight-cpu-debug-lockup-v1-0-69d3ad1e0fc8@iav.lv>
- <20261127-b4-coresight-cpu-debug-lockup-v1-4-69d3ad1e0fc8@iav.lv>
+Received: from mail-swedencentralazon11013001.outbound.protection.outlook.com ([52.101.83.1] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZX48-000000013r9-40p1
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 04 Dec 2026 17:28:37 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hrB8BWvWWbXUiWKXwBJQXCLxOXzmqsu9DT9gLL4cHqRX/3Am6tCvgUyyBZyTF+vGyjkVv1ITWI4kgiBUct5yU5vd5nWfJ/cr74ZQu9eHhw+wFPg5ubhXzm+2JxycWYepuRS9dwXEO5sI7garz2NXzlIy8XUNfk7xlm8DBUaWLxeqiA4MEOTpLwaxp3QfuYJ2Kdrhyyxnr+RZenSh9yOdijsrX1rxwyidC7e81l4oiCxJ1UZsnby1VY1LWDnEqRM7H0l0cop/QYdLh73e07SlZrm4cZt6VhWYLVTclMmDLifcjjNBM+XESE+ZHwFe+doDUIiNvLWU5mEmefmV7SM4uw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+ b=n5ZTwUQSPKP/yHmKSydlctNVnfGBriQIvohljEtCZlRMisv+FG/wxbiiUPPKn18QxrdTmmoI4AEmGh/dctK5aDClN453t75HUmn3HIOM/Qvx7PSD5NeBN9vaDpNB3Pe7c0w7wejYkN+kGiNDvlfOhA1xeFpzeaL7vWIOeIXztDAjiTIV1JfZuCpV2XhsCz/JCkHr6vZaMJTcUKb1ddzqFno2V+V1htlH5BkjnWY+oshCwYnzgLN8/Erl1qW/9uCPl+U7xa39/iHBL4WP30OCgj/c3K2sZFb/usz0wW5dsAR3Mo+iZZtdQ4dZZi+WguCLEh0vnQ2nS0czS+hbsRUHOQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sH08zpNQEaiAoSI4xcQh1zOvXDsV8d+DG4umdNNmDUk=;
+ b=qxurMEwxJBIrR0CxjrR7syBLmTTmfcLS4vNa5O2TEamLiSTi7kFk4nR4a1T0RBOOKWCZe1SeX3mm8wUgUEV6yEaE6s+3WmkEknYFYlNOZ7kAd45uHXp6u3tt5JVKU/lSAPP9jojdO5O3p2JcMqJYZoZehkjnqmu99atRZzJOIiyc+y8tspkqIjmsWYspPMx+W+cyH/DLThEASfZIwJNuiO/WIR8rcab5DGT4VhlnBLo3ZVO/Jswskt4HdudwtHQvW5LGpZcqm1kuRh6kkQo4DivF9UaD7I32EkoUQwjHGTtnInpXIxKfVVOgLEu+EzOd1Uf7QDAVnLECAn7JotZmBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB12210.eurprd04.prod.outlook.com (2603:10a6:800:335::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 17:27:15 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Fri, 4 Dec 2026
+ 17:27:15 +0000
+Date: Fri, 4 Dec 2026 11:27:02 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@kernel.org>,
+	Hyun Kwon <hyun.kwon@xilinx.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
+	Sean Anderson <sean.anderson@linux.dev>,
+	LKML <linux-kernel@vger.kernel.org>,
+	kernel-janitors@vger.kernel.org,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Subject: Re: [PATCH v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
+Message-ID: <axL35g4qQ5fUxGeO@SMW015318>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+X-ClientProxiedBy: PH8P221CA0060.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:349::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-b4-coresight-cpu-debug-lockup-v1-4-69d3ad1e0fc8@iav.lv>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB12210:EE_
+X-MS-Office365-Filtering-Correlation-Id: a304176d-7efa-44c0-2fb5-08df522bd731
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|376014|7416014|261102123227099003|261021121427099003|261021123027099003|11063799006|56012099006|10067099003|22082099003|18002099003|261009223027099003|6133799003;
+X-Microsoft-Antispam-Message-Info: YDjD6wbux8s9Gna/YfvdQlW8I1bfirCTfIba7SvvTPWBrfPICKkZYgsWAskeZ4Ecl+/UF1RrDqxVkZgAIIaNncj0JJ8XOL2Cd7Lwch/WHWPs/qvpRtCKD7YJeo4UGFfd4oczWaHcKvNQseEEoaOUcidGd7xQn0eAhHWNgVv7m2BUch/iQCZf9O5NVKCWFjbbB+ISvIfZt0JuZogq+59Cqe9cLjeWsrwj5beENvFBVi5XxI49Wxh/rhNTi886FEl1+2zztdpNJXbmDBjOH/yL4gYAAWkGT0C2NQAA6Agaa189gI7RE2ZAcywJOXbtFWLUyCaiNvQdPsPywZzWcA98nnNe3y5oiQ9CQ5RL20xMLsf/Wxjj/iAMeydiTBCz2wm8QwAynG1GTwR33scq89Z5r5lOX4wuqnU+5CTShdSLr6xI7gos7KO8Clm63AEorHYQzLJ+hXlhVudeGuHDPtkeUkLDCwpBcspoq0drlXw+VJ305dCq/KAV/Hmke+aj+/rB+xxlzM1byuBFs3EnrxGkybeR2NkEQdgqh39fJY32oeViM0FWmkmqc3Fg7iz4GHIKTtLe7dGK5S8XR4dGVk236szuw9TsX6LBGoGCmtQPr2Bqz8n0+r7h9klEFZeG9lpIR2OQHjUWz0KFLZZzhfZiCuVWSKpvCQG4YYrhx3N7kJc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(376014)(7416014)(261102123227099003)(261021121427099003)(261021123027099003)(11063799006)(56012099006)(10067099003)(22082099003)(18002099003)(261009223027099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TXUwVWV2bG5tdDNsdWNsZzBxSC8zK3YvdEJPR2gzaWgvM09tZWZ6UHhYd0Mr?=
+ =?utf-8?B?cm0yRnVYYUx1VHZERGEwQjROZ2ZDcXhhUDlFSUlKZGtGVWg4ZDB3NmJXUnpa?=
+ =?utf-8?B?eTV2RmVadjg1OXRHNFAwT1dGOUg2YWJkZVJsY2xCM2NzTWtMOVJqc2p1VldS?=
+ =?utf-8?B?Ukx3SGNiUWFNRnhCSmxIRFQvYW1Wa2YrbndNNUJHZTVLSHlWNWZXcWt1U0lM?=
+ =?utf-8?B?NHpYOExZdzZBWGU5SWY0V1RHM0FrYlA5VHN1MGUvTGRTR1BsKzZLNDRKV01h?=
+ =?utf-8?B?SnlzQmJndkJ3NnE0K3NoV01ZdlYySE1FV2JvY0p5bTViMVluRGt0dFJHUGZP?=
+ =?utf-8?B?SlRxRCtzdVRrRVo3UUlvaGJXOUUxMXV3R25iK3ZuZTZHTnh6cU14S2xHRmMy?=
+ =?utf-8?B?ZXE1KzUxMXI1ZEVJM0t3Wng4VE1Xa1JRaTJMU05wRTNNVVg1SE9SMEg2SEhL?=
+ =?utf-8?B?dEsvRTZWZURpcjRERzBYcFArclFHRllYZ2duSEU1dlppU3M1d0dYd0s3dlQy?=
+ =?utf-8?B?QnlHTXIwcWlWb0hUQ2pobkZSRXRTMWUwcWUzVktOWlFra2ZCRlBBaUNTYklG?=
+ =?utf-8?B?aTVXaWo0c0FoUXdMYndIeTcyd3loRXZHd1huQVpPbnVtRUl4eFprNTNqSXls?=
+ =?utf-8?B?blZzalcvWTI0eHVYa0lIQ1NERnc5V1ljOVVacWh3ZnFZdk0vN3V4S2hKTU43?=
+ =?utf-8?B?dFE0a2d2cHJpZU9PYXFYM0orU2VtSFJzamdSSG40dVN4WjJrK0ppbWlDa0lF?=
+ =?utf-8?B?TnIvb2taV1J3RUM2NTExU3VUaVVpUGk3bXhtWWl5YzN1c3BpMklYd0YzRnVJ?=
+ =?utf-8?B?V3VXNWxjL2xqY0NRbUZRVnpaQWd1S2tocUE4T0ZqSXRLWG12RXZ2KzJqM3pz?=
+ =?utf-8?B?U0pMOWNFWEN1TmZ0MkVJbTFEcXZPQ29JMjJoblhvWm9PVXRDVTRTamRtUFF0?=
+ =?utf-8?B?bmJJVlJIb1M2RGk1bHJ5TXBkN3YveWdiVys3Z1Fvc2VmeXl2dmc3QlZFMUk4?=
+ =?utf-8?B?QzF4MzBaSHgxNjh2T3lkbHV0aXN0d01RT01GYmsxbzB1cndrb1FFZVl0aitn?=
+ =?utf-8?B?eCtSQllLQ2V0SmNFazk4SG5lZVVMMTJlbU1SOEtFbUMzVkhCakpmY3VYVnFh?=
+ =?utf-8?B?d1dTRlhZREV0TWxYckNJSUJYZmJubGhsQjdVWW5GMVdhaSt1Q3h6S21Cd3VW?=
+ =?utf-8?B?MHkxLzFCSEtKamRlQTZ3eHpHSHdMaU9GbTZwajh3SVpVYnVYQ1diL0JPanV4?=
+ =?utf-8?B?b0h2aWdjbEZNTEhoaHhtYmpLVlUrenFRNTIzUkdDQ3NZTXdJZjhqTHFsTW9R?=
+ =?utf-8?B?RWUxdjRKWVhpT2xvL3Z0VVc5UkJRYWNxaEhVYnI4N0RXRzZFWkRmU2ZlUTBq?=
+ =?utf-8?B?djlETm5DK2tpelpZZDhORWh0ZjRKRVBvYWNUYUpubHRESXd2dk9OYXFWUDhs?=
+ =?utf-8?B?OWlWQ0thcXBQSkFEeGJVOGFVWmFlNGg5ekZmNkpkUEIzMDhOS09VekhRaEIv?=
+ =?utf-8?B?dGFTUHhHSmtwMEtaN3lKTWtUWFgrQUlwUXhUbWJoRW43a2VCS1JhK3NvR0pj?=
+ =?utf-8?B?alEzakFvMGVJU24zZ3hvOTJIblVXTDRMWkZyYjc4SWZ4aDhPL2lmOWpvbEVL?=
+ =?utf-8?B?ZS9mbDg4SDQyU25Ld0ZhSG9sMDVId3VzOVBCNTNReUhIT1Nsenp3a2RVNFNQ?=
+ =?utf-8?B?WmlDNG53b0NUMDl2OXZNZkFUdlorN0ZNY2ZySUd1Y0IzWEFGdUxIaThCZkxU?=
+ =?utf-8?B?Zkozb09qR08yM2Nad0txL2hWR1YvdGxpZ1BkZUVhWWRtb01kZkswd3VLdWpl?=
+ =?utf-8?B?eGh1a0dDYXRHTG9zUDlOQ2dhTU1CVmFNWEFUUUx6RHYwZUFlckZ5Z1FyeC91?=
+ =?utf-8?B?cFVSNGFSbHloeGRYVmZVV2FwWTRYZEE3VHZHKzhtdE5Ydlc2bHc4MU1NaU1s?=
+ =?utf-8?B?OEsyNFI3VkFlUzlxS0JRbGdGa1phZU1uRnh6MmJjQjhGNGxtUDNqcHdvU2hu?=
+ =?utf-8?B?VVd2K3M3NmFjbkhiZ3kvYlA0RUI0cTNORW4xQURxa08xcElSTXdkdnNXK1Q1?=
+ =?utf-8?B?OC9VTlV2ZXpDK3FLZktNTENqMTJ4VkplV25reEF6TmZzZjRJMmVULy9sUk8v?=
+ =?utf-8?B?Y3Z6V296Y2pxb2xLM2NvQitiRUJZUmFnNWR3NWNkK1lwU0JTRXF5TjZjNXZR?=
+ =?utf-8?B?a3BONjJqWThnRUYvL3ZMSDN6dU9EOEZ4dW1qUGZHSk9ncGV2ODhDLzMzY0cz?=
+ =?utf-8?B?SVBzcUhUZlpTOERhV2V1VHRuZzh0RDNQSC9WMmFWWXpHZnkxMDQycjN1cjF4?=
+ =?utf-8?B?QU9qckViQndzN2kyZDd2Ylg1RTJaU2NwT0J5UkpvNWRqOG00R3ZIVlErdDFR?=
+ =?utf-8?Q?BPDLD7FDn3ZRQy6lNuCnaTeYwevFFbxiU9jVF?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a304176d-7efa-44c0-2fb5-08df522bd731
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:27:15.9299
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DDaGh4jwFLukf5Ds/L2MSzW+7NAHYW0546hLLuVIuq3E5/bFuN1CDpCS8Ro5XY85/MxClFQx7uiMGHB9I5+xOHcP8SWfbSqb/9/wEfL7WQXR24+QzKsL2aT3aIuaJa1w
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB12210
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_092912_865719_25F98A1F 
-X-CRM114-Status: GOOD (  11.30  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261204_092726_585062_76839D42 
+X-CRM114-Status: GOOD (  20.85  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,45 +158,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 08:38:41AM +0200, Igor Velkov via B4 Relay wrote:
+On Fri, Dec 04, 2026 at 03:22:39PM +0100, Markus Elfring wrote:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Fri, 4 Dec 2026 15:00:34 +0100
+>
+> Replace the combination of devm_clk_get() and clk_prepare_enable()
+> by a devm_clk_get_enabled() call.
 
-[...]
+Nit: Need a empty line between paragraph.
 
->  static void debug_force_cpu_powered_up(struct debug_drvdata *drvdata)
->  {
-> +	int tries = DEBUG_POWER_UP_TRIES;
->  	u32 edprcr;
->  
->  try_again:
-> @@ -186,8 +188,8 @@ static void debug_force_cpu_powered_up(struct debug_drvdata *drvdata)
->  
->  	drvdata->edprsr = readl_relaxed(drvdata->base + EDPRSR);
->  
-> -	/* The core power domain got switched off on use, try again */
-> -	if (unlikely(!(drvdata->edprsr & EDPRSR_PU)))
-> +	/* The core power domain got switched off on use, try again if allowed */
-> +	if (unlikely(!(drvdata->edprsr & EDPRSR_PU)) && --tries)
->  		goto try_again;
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function “nwl_pcie_remove”.
+> Drop the label “err_clk”.
+>
+> This issue was detected by using the Coccinelle software.
+>
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+> ---
 
-I'd add a helper to poll the CPU power state:
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-static int debug_poll_cpu_power_state(struct debug_drvdata *drvdata)
-{
-        return readx_poll_timeout_atomic(readl_relaxed, drvdata->base + EDPRSR,
-                                         drvdata->edprsr, drvdata->edprsr & EDPRSR_PU,
-                                         DEBUG_WAIT_SLEEP, DEBUG_WAIT_TIMEOUT);
-}
-
-We can then call it twice (one is after setting EDPRCR_COREPURQ and
-again after setting EDPRCR_COREPURQ | EDPRCR_CORENPDRQ).
-
-Thanks,
-Leo
+>
+> V2:
+> Frank Li and Manivannan Sadhasivam requested a different change description.
+>
+>
+>  drivers/pci/controller/pcie-xilinx-nwl.c | 13 ++-----------
+>  1 file changed, 2 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/pci/controller/pcie-xilinx-nwl.c b/drivers/pci/controller/pcie-xilinx-nwl.c
+> index 0dee19fa24ca..fd134317e9c4 100644
+> --- a/drivers/pci/controller/pcie-xilinx-nwl.c
+> +++ b/drivers/pci/controller/pcie-xilinx-nwl.c
+> @@ -844,20 +844,14 @@ static int nwl_pcie_probe(struct platform_device *pdev)
+>  		return err;
+>  	}
+>
+> -	pcie->clk = devm_clk_get(dev, NULL);
+> +	pcie->clk = devm_clk_get_enabled(dev, NULL);
+>  	if (IS_ERR(pcie->clk))
+>  		return PTR_ERR(pcie->clk);
+>
+> -	err = clk_prepare_enable(pcie->clk);
+> -	if (err) {
+> -		dev_err(dev, "can't enable PCIe ref clock\n");
+> -		return err;
+> -	}
+> -
+>  	err = nwl_pcie_phy_enable(pcie);
+>  	if (err) {
+>  		dev_err(dev, "could not enable PHYs\n");
+> -		goto err_clk;
+> +		return err;
+>  	}
+>
+>  	err = nwl_pcie_bridge_init(pcie);
+> @@ -889,8 +883,6 @@ static int nwl_pcie_probe(struct platform_device *pdev)
+>
+>  err_phy:
+>  	nwl_pcie_phy_disable(pcie);
+> -err_clk:
+> -	clk_disable_unprepare(pcie->clk);
+>  	return err;
+>  }
+>
+> @@ -899,7 +891,6 @@ static void nwl_pcie_remove(struct platform_device *pdev)
+>  	struct nwl_pcie *pcie = platform_get_drvdata(pdev);
+>
+>  	nwl_pcie_phy_disable(pcie);
+> -	clk_disable_unprepare(pcie->clk);
+>  }
+>
+>  static struct platform_driver nwl_pcie_driver = {
+> --
+> 2.56.1
+>
 
